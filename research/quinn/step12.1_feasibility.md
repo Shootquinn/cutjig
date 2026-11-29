@@ -21,7 +21,7 @@ Check pass (`cr_scratch/step12.1b_check_results.md`, signed by the Software Engi
 | PSRU CF-PC | worst 0.952, output sun at K_γ 1.5 | Loftsman 3d |
 | Kinematics | inner/spider = (θ_iris − θ_drill)/6; 0.050 deg per NEMA 17 full step of offset; 0 at equal steps | Motor Designer 3a |
 | Spider torque at rated current (info) | hold 57.3, running 20.1 (handoff 40.1 corrected), braking 63.7 N m | Motor Designer 3a |
-| Stabilizer ring | on the outer barrel at z_F −840 (tip + 88.5), three eccentric-stud rollers, ≥ 22.5 N/µm roller to ring; at 50 N/µm coaxiality (a) 0.044, (b) 0.559 (chain 1.012) | Engineer 3b |
+| Stabilizer ring | on the outer barrel at z_F −840 (tip + 88.5), three eccentric-stud rollers, ≥ 22.5 N/µm roller to ring; at 50 N/µm coaxiality (a) 0.0498 (reported), (b) 0.570 (chain 1.023), signed values | Engineer 3b |
 | Rod and sun shaft socket | Hex 8 A/F engagement deepened to 22.1 into the Ø24.8 section of the CF-PC sun shaft (hoop 49.4 MPa against 27.5 at 15 mm; bearing 14.75 against 10); rod 81.24 long (was 66.11). Ruling R15 | Check run |
 | Section | `cr_scratch/step12.1b_back_cap/back_cap_section.png`, YZ plane, tip down | Engineer 3c |
 
