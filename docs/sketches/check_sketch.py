@@ -36,16 +36,52 @@ docs/sketches/. Options --params and --overlay point the loader at other files; 
 and --stale at other directories (temporary copies for the H1 controls).
 Exit 0 when every result matches its expectation (controls), or every check passes (sN), else 1.
 """
-import argparse
-import datetime
-import hashlib
-import importlib.util
-import json
-import re
-import shutil
+import os
 import sys
-import traceback
-from pathlib import Path
+
+# 1.5 step 0 R5 / selector (P0S-a section 5): every file open of this process is logged from here on (audit "open"
+# events), so a worker's import-time reads (module sources, module-level loads such as DEPS_EXEMPT) are recorded before
+# its first control. Entries are raw path arguments; control_row resolves and filters them.
+_OPEN_LOG = []
+_OPEN_STATE = {"marks": None}
+_IMPORT_LOADS = []   # opens of live-record names made while a module was being imported (module-level loads)
+_LIVE_NAME = None    # set below once re is imported: the LIVE_RECORD_RE match on a basename
+
+
+def _during_import():
+    f = sys._getframe(2)
+    while f is not None:
+        if f.f_code.co_filename.startswith("<frozen importlib"):
+            return True
+        f = f.f_back
+    return False
+
+
+def _open_audit(event, args):
+    if event == "open" and args and isinstance(args[0], (str, bytes, os.PathLike)):
+        a = args[0]
+        if _LIVE_NAME is not None:
+            try:
+                nm = os.path.basename(os.fsdecode(a))
+            except (TypeError, ValueError):
+                nm = ""
+            if _LIVE_NAME(nm) and _during_import():
+                _IMPORT_LOADS.append(a)
+                return
+        _OPEN_LOG.append(a)
+
+
+sys.addaudithook(_open_audit)
+
+import argparse  # noqa: E402
+import datetime  # noqa: E402
+import hashlib  # noqa: E402
+import importlib.util  # noqa: E402
+import json  # noqa: E402
+import re  # noqa: E402
+import shutil  # noqa: E402
+import traceback  # noqa: E402
+from pathlib import Path  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -371,9 +407,31 @@ def safe(fn, cid, *a):
 
 # ---------------------------------------------------------------- controls
 
+def builders_module():
+    """fixtures/builders.py as one module object per process (1.5 step 0 R1, P0S-a 6.1 (i)): registered as
+    sys.modules["builders"] and ["fixture_builders"], so the fixture modules that `import builders` and run_control share
+    one module, one _DRAW_CACHE."""
+    key = str(HERE / "fixtures" / "builders.py")
+    if key not in _MODS:
+        fx = str(HERE / "fixtures")
+        if fx not in sys.path:
+            sys.path.insert(0, fx)
+        if "builders" in sys.modules:
+            _MODS[key] = sys.modules["builders"]
+        else:
+            spec = importlib.util.spec_from_file_location("builders", key)
+            mod = importlib.util.module_from_spec(spec)
+            sys.modules["builders"] = mod
+            spec.loader.exec_module(mod)
+            _MODS[key] = mod
+        sys.modules.setdefault("fixture_builders", _MODS[key])
+    return _MODS[key]
+
+
 def run_control(entry):
     file, fn = entry["fixture"].split("::")
-    mod = load_module(HERE / "fixtures" / file, "fixture_builders" if file == "builders.py" else Path(file).stem)
+    bmod = builders_module()   # first, so a fixture module's `import builders` finds the registered module
+    mod = bmod if file == "builders.py" else load_module(HERE / "fixtures" / file, Path(file).stem)
     built = getattr(mod, fn)()
     if isinstance(built, dict) and "result" in built:   # harness controls (H1, H5): the fixture returns a check result
         return {"states": [], "failing": 0, "measured": None, "threshold": None, **built}
@@ -436,6 +494,28 @@ MANIFEST = HERE / "fixtures" / "manifest.yaml"
 # Per-control equality between --jobs 1 and --jobs N (1.3 step 0 R1 b) covers these row fields; "seconds" (wall time of
 # the control in its worker) is excluded, as is the file timestamp.
 CONTROL_EQ_FIELDS = ("id", "expected", "observed", "reason", "match")
+# 1.5 step 0 R1 item 4 (P0S-a Corrections 3): temporary names normalised before row equality (H1-B5 temporary docs/ path,
+# K1-B3 temporary script name); "reads", "seconds", "build_seconds", "temp_left" are outside CONTROL_EQ_FIELDS.
+_EQ_TMP = re.compile(r"[A-Za-z]:[\\/][^\s,;'\"()]*[\\/]tmp[a-z0-9_]{8}(?=[\\/])")
+_EQ_PID = re.compile(r"(s4_savefig_dpi)_\d+(\.py)")
+
+
+def eq_norm(v):
+    """A row field as compared for per-control equality between runs (temporary names normalised)."""
+    return _EQ_PID.sub(r"\1\2", _EQ_TMP.sub("<TMP>", v)) if isinstance(v, str) else v
+
+
+def row_diffs(a_rows, b_rows):
+    """[(id, field, a, b)] over CONTROL_EQ_FIELDS (normalised by eq_norm) for two lists of control rows; an id present in
+    one list only is a diff on field "id"."""
+    ra, rb = {r["id"]: r for r in a_rows}, {r["id"]: r for r in b_rows}
+    out = [(i, "id", i in ra, i in rb) for i in sorted(set(ra) ^ set(rb))]
+    for i in [r["id"] for r in a_rows if r["id"] in rb]:
+        for f in CONTROL_EQ_FIELDS:
+            x, y = eq_norm(ra[i].get(f)), eq_norm(rb[i].get(f))
+            if x != y:
+                out.append((i, f, x, y))
+    return out
 
 
 def default_jobs():
@@ -443,24 +523,185 @@ def default_jobs():
     return max(1, min((os.cpu_count() or 1) - 2, 12))
 
 
+PROJECT_ROOT = HERE.parent.parent   # docs/sketches/ -> project root (reads recorded relative to it)
+RUN_TMP_ENV = "CUTJIG_RUN_TMP"       # 1.5 step 0 R3: the per-run temporary root (created and removed by controls())
+DRAW_CACHE_ENV = "CUTJIG_DRAW_CACHE"  # 1.5 step 0 R1 b1 (ii): the disk drawing cache, under the run root
+# 1.5 step 0 R5 (ORCH-B class 2): the live record set, top level of docs/sketches/ (the DEPS guard's set, step14_fixtures).
+LIVE_RECORD_RE = re.compile(r"^(s\d+_checks_r\d+\.json|s\d+_mass_report_r\d+\.json|s\d+_summary_r\d+\.md|s\d+_visual_gate_r\d+\.md|"
+                            r"s\d+_.*_r\d+\.png|deps_exempt\.json)$")
+_LIVE_NAME = LIVE_RECORD_RE.match
+_SHA_CACHE = {}
+
+
+def _sha_cached(p):
+    st = os.stat(p)
+    k = (str(p), st.st_mtime_ns, st.st_size)
+    if k not in _SHA_CACHE:
+        _SHA_CACHE[k] = _sha(p)
+    return _SHA_CACHE[k]
+
+
+def _resolve_reads(raw, tmp_roots=()):
+    """Raw open arguments -> sorted unique paths under the project root, wip/, __pycache__ and the temporary roots
+    excluded."""
+    out = set()
+    root = str(PROJECT_ROOT).lower()
+    tmps = [os.path.normcase(os.path.abspath(str(t))) for t in tmp_roots if t]
+    for a in raw:
+        try:
+            p = os.path.normcase(os.path.abspath(os.fsdecode(a)))
+        except (TypeError, ValueError):
+            continue
+        if not p.lower().startswith(root + os.sep) or "__pycache__" in p:
+            continue
+        if any(p.startswith(t + os.sep) or p == t for t in tmps):
+            continue
+        out.add(p)
+    rel = []
+    for p in sorted(out):
+        q = Path(p)
+        r = str(q.relative_to(PROJECT_ROOT) if q.is_absolute() else q).replace("\\", "/")
+        if r.startswith("docs/sketches/wip/"):
+            continue
+        rel.append((r, q))
+    return rel
+
+
+def live_record_reads(paths):
+    """Names of the live record set among resolved paths (top level of docs/sketches/, LIVE_RECORD_RE)."""
+    return sorted({q.name for _, q in paths if q.parent == HERE and LIVE_RECORD_RE.match(q.name)})
+
+
+def _ctl_tmp_name(cid):
+    return re.sub(r"[^A-Za-z0-9_.-]", "_", cid) + f"_{os.getpid()}"
+
+
 def control_row(e):
-    """One manifest entry run and compared; the row as written to the results file, plus the printed line."""
+    """One manifest entry run and compared; the row as written to the results file, plus the printed line.
+    1.5 step 0: the control runs with tempfile rooted at its own folder under the run root (R3; entries left there are
+    counted in temp_left and removed); its file opens are recorded (reads: path relative to the project root and SHA-256,
+    the worker's import-time reads included, selector P0S-a section 5); a control that opens a file of the live record set
+    fails unless its manifest entry carries reads_live: <reason> (R5); build_seconds is the time inside drawing builds
+    (b3)."""
+    import tempfile
     import time
     t0 = time.perf_counter()
-    res = safe(run_control, e["check"], e)
+    if _OPEN_STATE["marks"] is None:   # import-time reads of this process: every open before its first control
+        _OPEN_STATE["marks"] = list(_OPEN_LOG)
+    del _OPEN_LOG[:]
+    run_root = os.environ.get(RUN_TMP_ENV)
+    ctl = None
+    saved_tmp = (tempfile.tempdir, os.environ.get("TMP"), os.environ.get("TEMP"))
+    if run_root and Path(run_root).is_dir():
+        ctl = Path(run_root) / _ctl_tmp_name(e["id"])
+        ctl.mkdir(exist_ok=True)
+        tempfile.tempdir = str(ctl)
+        os.environ["TMP"] = os.environ["TEMP"] = str(ctl)
+    b0 = _build_seconds()
+    try:
+        res = safe(run_control, e["check"], e)
+    finally:
+        tempfile.tempdir = saved_tmp[0]
+        for k, v in zip(("TMP", "TEMP"), saved_tmp[1:]):
+            if v is not None:
+                os.environ[k] = v
+    build = round(_build_seconds() - b0, 3)
+    raw = list(_OPEN_LOG)
+    del _OPEN_LOG[:]
+    tmp_roots = [run_root, str(ctl) if ctl else None]
+    reads = _resolve_reads(raw, tmp_roots)
+    # import-time reads, plus the source of every project module loaded in this process (a module another control
+    # imported first is read by this one too): selection fails safe (selects more)
+    srcs = [getattr(m, "__file__", None) for m in list(sys.modules.values())]
+    imp = _resolve_reads(list(_OPEN_STATE["marks"]) + list(_IMPORT_LOADS) + [s for s in srcs if isinstance(s, str)] +
+                         [k for k in list(_MODS)], tmp_roots)
     ok, observed = compare(e, res)
+    live = live_record_reads(reads)
+    if live and not e.get("reads_live"):
+        ok = False
+        observed = f"read the live record set without reads_live: {', '.join(live)}; " + observed
     row = {"id": e["id"], "check": e["check"], "control": e["control"], "expected": e["expected"],
            "observed": observed, "reason": res["reason"], "match": "yes" if ok else "no", "gameplan_line": e.get("gameplan_line"),
            "finding": e.get("finding")}
     if "per_check" in res:
         row["reported"] = [{k: r.get(k) for k in ("id", "result", "cause", "measured", "reason")} for r in res["per_check"]]
+    if live:
+        row["live_reads"] = live
+    left = 0
+    if ctl is not None:
+        try:
+            left = len(list(ctl.iterdir()))
+        except OSError:
+            left = 0
+        shutil.rmtree(ctl, ignore_errors=True)
+    row["temp_left"] = left
+    seen, rr = set(), []
+    for r, q in reads + imp:
+        if r in seen:
+            continue
+        seen.add(r)
+        try:
+            rr.append({"path": r, "sha256": _sha_cached(q)})
+        except OSError:
+            rr.append({"path": r, "sha256": None})
+    row["reads"] = sorted(rr, key=lambda x: x["path"])
+    row["build_seconds"] = build
     row["seconds"] = round(time.perf_counter() - t0, 3)
     return row
 
 
+def _build_seconds():
+    m = sys.modules.get("builders")
+    return float(getattr(m, "BUILD_SECONDS", [0.0])[0]) if m is not None else 0.0
+
+
 def _control_task(item):   # worker entry (spawn start method: module-level, picklable)
     i, e = item
+    if e.get("_prebuild"):   # b1 (iv): a drawing-cache prebuild task, no row
+        return i, prebuild_task(e["_prebuild"])
     return i, control_row(e)
+
+
+def _worker_init(run_root):
+    """Pool initializer (R3): the run root is the worker's TMP, TEMP and tempfile root; the disk drawing cache sits under
+    it (b1 ii)."""
+    import tempfile
+    if not run_root:
+        return
+    os.environ[RUN_TMP_ENV] = run_root
+    os.environ["TMP"] = os.environ["TEMP"] = run_root
+    os.environ[DRAW_CACHE_ENV] = str(Path(run_root) / "draw_cache")
+    tempfile.tempdir = run_root
+
+
+def prebuild_task(name):
+    """b1 (iv): fill the disk drawing cache for key name (builders.prebuild); returns {prebuild, ok, seconds, reason}."""
+    import tempfile
+    import time
+    t0 = time.perf_counter()
+    if _OPEN_STATE["marks"] is None:
+        _OPEN_STATE["marks"] = list(_OPEN_LOG)
+    run_root = os.environ.get(RUN_TMP_ENV)
+    ctl = Path(run_root) / _ctl_tmp_name("prebuild_" + name) if run_root else None
+    saved = tempfile.tempdir
+    try:
+        if ctl:
+            ctl.mkdir(exist_ok=True)
+            tempfile.tempdir = str(ctl)
+        builders_module().prebuild(name)
+        ok, why = True, ""
+    except Exception as x:  # noqa: BLE001
+        ok, why = False, f"{type(x).__name__}: {x}"
+        try:
+            builders_module().prebuild_failed(name)
+        except Exception:  # noqa: BLE001
+            pass
+    finally:
+        tempfile.tempdir = saved
+        if ctl:
+            shutil.rmtree(ctl, ignore_errors=True)
+    del _OPEN_LOG[:]
+    return {"prebuild": name, "ok": ok, "reason": why, "seconds": round(time.perf_counter() - t0, 3)}
 
 
 def select_controls(man, only):
@@ -472,13 +713,19 @@ def select_controls(man, only):
 
 
 def prior_seconds():
-    """{control id: seconds} from the last full controls results (wip/ first, then the committed copy); {} when absent
-    or unreadable. Used only to order pool submission (1.4 step 0 R1 e)."""
+    """{control id: warm seconds} from the last full controls results (wip/ first, then the committed copy): seconds minus
+    build_seconds (1.5 step 0 R1 b3; a row without build_seconds counts 0 build); {} when absent or unreadable. Used only
+    to order pool submission (1.4 step 0 R1 e)."""
     p = find_output(CONTROLS_RESULTS)
     try:
-        return {r["id"]: float(r.get("seconds") or 0) for r in json.loads(p.read_text(encoding="utf-8"))["controls"]}
+        return {r["id"]: max(0.0, float(r.get("seconds") or 0) - float(r.get("build_seconds") or 0))
+                for r in json.loads(p.read_text(encoding="utf-8"))["controls"]}
     except Exception:  # noqa: BLE001
         return {}
+
+
+# b1 (iv): drawing-cache keys built ahead of the controls (builders.prebuild names), one task each, submitted first
+PREBUILD_KEYS = ("script s2", "s2 fixture", "script s3", "s3 fixture", "script s4", "s4 fixture", "script s1")
 
 
 def submit_order(man, secs):
@@ -487,7 +734,7 @@ def submit_order(man, secs):
     return sorted(range(len(man)), key=lambda i: (-(secs.get(man[i]["id"], float("inf"))), i))
 
 
-def run_controls_rows(man, jobs):
+def run_controls_rows(man, jobs, prebuild=False):
     """Rows in manifest order. jobs 1: in this process; jobs > 1: a spawn pool, one entry per task (each worker keeps
     its own module cache, so a control never sees another's state except through its own worker's caches). Tasks are
     submitted longest first by the last run's seconds (submit_order); the order of the returned rows is the manifest's."""
@@ -496,19 +743,31 @@ def run_controls_rows(man, jobs):
     import multiprocessing as mp
     out = [None] * len(man)
     order = submit_order(man, prior_seconds())
-    with mp.get_context("spawn").Pool(min(jobs, len(man))) as pool:
-        for i, row in pool.imap_unordered(_control_task, [(i, man[i]) for i in order], chunksize=1):
-            out[i] = row
+    run_root = os.environ.get(RUN_TMP_ENV) or ""
+    tasks = [(i, man[i]) for i in order]
+    if prebuild:   # b1 (iv): one prebuild task per drawing-cache key, ahead of every control
+        tasks = [(-1 - k, {"_prebuild": n}) for k, n in enumerate(PREBUILD_KEYS)] + tasks
+    pre = []
+    with mp.get_context("spawn").Pool(min(jobs, len(tasks)), initializer=_worker_init, initargs=(run_root,)) as pool:
+        for i, row in pool.imap_unordered(_control_task, tasks, chunksize=1):
+            if i < 0:
+                pre.append(row)
+            else:
+                out[i] = row
+    PREBUILD_LOG[:] = pre
     return out
 
 
-def controls_dst(man_path, only, fast=False):
+PREBUILD_LOG = []
+
+
+def controls_dst(man_path, only, fast=False, changed=None):
     """Where a --controls run writes (SW P0S FIX 1), pure: ("record", CONTROLS_RESULTS) only for the full live manifest;
     ("partial", CONTROLS_PARTIAL) for --only or --fast (1.4 step 0 R1 c) on the live manifest; ("other", <manifest
     dir>/controls_results.json) for any other manifest. Record and partial paths are relative to wip/
     (sketch_loader.output_path)."""
     live = Path(man_path).resolve() == MANIFEST.resolve()
-    if live and not only and not fast:
+    if live and not only and not fast and changed is None:
         return "record", CONTROLS_RESULTS
     if live:
         return "partial", CONTROLS_PARTIAL
@@ -531,13 +790,102 @@ def select_fast(man, ids):
     return [e for e in man if e["id"] in keep]
 
 
+HARNESS_GLOBS = ("fixtures/manifest.yaml", "fixtures/fast.yaml", "fixtures/*.py", "check_sketch.py", "sketch_common.py",
+                 "sketch_loader.py", "check_stack.py", "checks_s*.py")
+
+
+def harness_files(base=None):
+    """1.5 step 0 R5: the files the controls fingerprint covers, {path relative to docs/sketches/: sha256}."""
+    base = Path(base or HERE)
+    out = {}
+    for g in HARNESS_GLOBS:
+        for p in sorted(base.glob(g)):
+            if p.is_file():
+                out[str(p.relative_to(base)).replace("\\", "/")] = _sha(p)
+    return out
+
+
+def harness_sha256(base=None):
+    """SHA-256 over the sorted (path, sha256) pairs of harness_files: the harness a controls results file was run on."""
+    h = hashlib.sha256()
+    for k, v in sorted(harness_files(base).items()):
+        h.update(f"{k}\0{v}\n".encode())
+    return h.hexdigest()
+
+
+def select_changed(man, files, results_path, fast=None, root=None):
+    """Selector (P0S-a section 5, --changed): [(entry, cause)] from the last full results' per-row reads. A control is
+    selected when (a) a FILE given is among its reads, (b) with no FILE, a recorded read's current SHA-256 differs or the
+    file is absent, (c) it is absent from the results or was recorded without reads, (d) it is in the fast tier. Raises
+    LookupError when the results file is absent or unreadable (fail closed) and ValueError for a FILE outside the project
+    root."""
+    root = Path(root or PROJECT_ROOT)
+    try:
+        data = json.loads(Path(results_path).read_text(encoding="utf-8"))
+        rows = {r["id"]: r for r in data["controls"]}
+    except Exception as x:  # noqa: BLE001
+        raise LookupError(f"no record of reads ({type(x).__name__}); run the full set or select by family")
+    want = set()
+    for f in files or []:
+        p = Path(f)
+        p = (p if p.is_absolute() else Path.cwd() / p).resolve()
+        if not _inside_by_identity(p, root):
+            raise ValueError(f"{f}: outside the project root {root}")
+        want.add(str(p.relative_to(root.resolve())).replace("\\", "/"))
+    fs = set(fast_ids() if fast is None else fast)
+    shas = {}
+
+    def cur(path):
+        if path not in shas:
+            q = root / path
+            shas[path] = _sha(q) if q.is_file() else None
+        return shas[path]
+    out = []
+    for e in man:
+        r = rows.get(e["id"])
+        cause = None
+        if r is None or r.get("reads") is None:
+            cause = "unrecorded"
+        elif files:
+            hit = sorted(want & {x["path"] for x in r["reads"]})
+            if hit:
+                cause = f"file {hit[0]}"
+        else:
+            ch = [x["path"] for x in r["reads"] if cur(x["path"]) != x.get("sha256")]
+            if ch:
+                cause = f"sha changed {ch[0]}" + (f" (+{len(ch) - 1})" if len(ch) > 1 else "")
+        if cause is None and e["id"] in fs:
+            cause = "fast"
+        if cause:
+            out.append((e, cause))
+    return out
+
+
 def controls(args):
+    import tempfile
     import time
     t0 = time.perf_counter()
     man_path = Path(args.manifest) if getattr(args, "manifest", None) else MANIFEST
     man = load_yaml(man_path)["controls"]
     only = getattr(args, "only", None)
     fast = bool(getattr(args, "fast", False))
+    changed = getattr(args, "changed", None)
+    if changed is not None:   # 1.5 step 0 R1 item 6: the selector, PARTIAL, not a record
+        try:
+            sel = select_changed(man, changed, find_output(CONTROLS_RESULTS))
+        except LookupError as x:
+            print(f"--changed: {x}")
+            return 1
+        except ValueError as x:
+            print(f"--changed: {x}")
+            return 2
+        for e, cause in sel:
+            print(f"selected {e['id']:10s} {cause}")
+        print(f"--changed: {len(sel)} control(s) selected")
+        man = [e for e, _ in sel]
+        if not man:
+            print("no control selected by --changed")
+            return 1
     if fast:   # 1.4 step 0 R1 c: the fast tier, PARTIAL, not a record
         try:
             man = select_fast(man, fast_ids())
@@ -555,32 +903,59 @@ def controls(args):
     elif jobs < 1:   # SW P0S NOTE 1
         print(f"--jobs {jobs}: needs at least 1")
         return 2
-    rows = run_controls_rows(man, jobs)
+    kind, dst = controls_dst(man_path, only, fast, changed)   # 1.4 step 0 R3: control figures moved to --m1-controls (blinded)
+    # 1.5 step 0 R3: one temporary root per run, created here and removed at the end (workers included); each control's
+    # tempfile root is a folder under it (control_row); entries left there are reported with the control id
+    saved_env = {k: os.environ.get(k) for k in (RUN_TMP_ENV, DRAW_CACHE_ENV)}
+    run_root = tempfile.mkdtemp(prefix="cutjig_run_")
+    no_cache = bool(getattr(args, "no_draw_cache", False))
+    os.environ[RUN_TMP_ENV] = run_root
+    if no_cache:
+        os.environ.pop(DRAW_CACHE_ENV, None)
+    else:
+        os.environ[DRAW_CACHE_ENV] = str(Path(run_root) / "draw_cache")
+    try:
+        rows = run_controls_rows(man, jobs, prebuild=(kind == "record" and not no_cache))
+    finally:
+        shutil.rmtree(run_root, ignore_errors=True)
+        for k, v in saved_env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
     if [r["id"] for r in rows] != [e["id"] for e in man]:   # SW P0S NOTE 1: rows back in manifest order, fail closed
         print("runner error: result rows not in manifest order")
         return 1
     for r in rows:
         print(f"{r['id']:9s} {r['control']} expected {r['expected']:16s} observed {r['observed'][:40]:40s} match {'yes' if r['match'] == 'yes' else 'NO'}")
+    leaks = {r["id"]: r["temp_left"] for r in rows if r.get("temp_left")}
+    for cid, n in leaks.items():
+        print(f"temp left by {cid}: {n} entr{'y' if n == 1 else 'ies'} (removed by the runner)")
+    live = {r["id"]: r["live_reads"] for r in rows if r.get("live_reads")}
     z = [r for r in rows if r["control"] == "Z"]
     b = [r for r in rows if r["control"] == "B"]
     sm = [r for r in rows if r["control"] == "smoke"]
     summary = {"z_clean": sum(r["match"] == "yes" for r in z), "z_total": len(z),
                "b_fired": sum(r["match"] == "yes" for r in b), "b_total": len(b),
                "smoke_ok": sum(r["match"] == "yes" for r in sm), "smoke_total": len(sm)}
-    kind, dst = controls_dst(man_path, only, fast)   # 1.4 step 0 R3: control figures moved to --m1-controls (blinded)
     wall = round(time.perf_counter() - t0, 1)
-    summary.update(jobs=jobs, wall_seconds=wall)
-    out = {"run": 1, "timestamp": TIMESTAMP(), "summary": summary, "controls": rows}
+    summary.update(jobs=jobs, wall_seconds=wall, control_seconds=round(sum(r["seconds"] for r in rows), 1),
+                   temp_left=leaks, live_reads=live, prebuild=list(PREBUILD_LOG) if jobs > 1 else [])
+    hbase = None
+    out = {"run": 1, "timestamp": TIMESTAMP(), "harness_sha256": harness_sha256(hbase), "harness_files": harness_files(hbase),
+           "summary": summary, "controls": rows}
     if kind == "partial":
-        out["partial"] = {"only": only, "fast": fast, "note": "PARTIAL, not a record (never read by control_tally or --accept)"}
+        out["partial"] = {"only": only, "fast": fast, "changed": changed,
+                          "note": "PARTIAL, not a record (never read by control_tally or --accept)"}
     elif kind == "other":
         out["manifest"] = str(man_path)
     dst = output_path(dst) if kind in ("record", "partial") else dst
     dst.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(f"Z clean {summary['z_clean']}/{summary['z_total']}, B fired {summary['b_fired']}/{summary['b_total']}, "
-          f"smoke {summary['smoke_ok']}/{summary['smoke_total']}; jobs {jobs}; wall {wall} s")
-    if only or fast:
-        sel = " and ".join(x for x in ((f"--only {only!r}" if only else ""), ("--fast (fixtures/fast.yaml)" if fast else "")) if x)
+          f"smoke {summary['smoke_ok']}/{summary['smoke_total']}; jobs {jobs}; wall {wall} s; control-seconds {summary['control_seconds']}")
+    if only or fast or changed is not None:
+        sel = " and ".join(x for x in ((f"--only {only!r}" if only else ""), ("--fast (fixtures/fast.yaml)" if fast else ""),
+                                       ("--changed" if changed is not None else "")) if x)
         print(f"PARTIAL, not a record: {len(rows)} control(s) selected by {sel}; written to {dst}")
     return 0 if all(r["match"] == "yes" for r in rows) else 1
 
@@ -1221,6 +1596,8 @@ def main(argv=None):
     ap.add_argument("--only", help="--controls subset: comma-separated id globs or check ids; PARTIAL, not a record")
     ap.add_argument("--manifest", help="--controls on another manifest (runner controls); results beside it")
     ap.add_argument("--fast", action="store_true", help="--controls fast tier (fixtures/fast.yaml); PARTIAL, not a record")
+    ap.add_argument("--changed", nargs="*", metavar="FILE", help="--controls selector (reads of the last full results); PARTIAL, not a record")
+    ap.add_argument("--no-draw-cache", action="store_true", help="--controls without the disk drawing cache (DRAW-Z comparison)")
     ap.add_argument("--m1-controls", action="store_true", help="draw the four M1 reviewer control figures, blinded")
     ap.add_argument("--out", help="--m1-controls: empty output folder for the figures")
     ap.add_argument("--key", help="--m1-controls: key JSON path, outside the project root and the out folder")

@@ -293,7 +293,7 @@ def s3_ctx(spec_mut=None, values=None, mutate=None, render=True, subs=True, skip
             fig = figs[pid]
             mutate(fig, _axes(fig, MAIN), _axes(fig, INSET), P, spec, stack, pid)
     else:
-        P, spec, stack, figs = make(mutate)
+        P, spec, stack, figs = _builders()._timed(lambda: make(mutate))
     c = _ctx_of(P, spec, stack, figs)
     if records is not None:
         c.records_dir, c.wip_dir = records, records

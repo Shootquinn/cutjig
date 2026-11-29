@@ -1523,7 +1523,7 @@ def _s2_ctx(spec_mut=None, values=None, skip=(), note=None, cache=False):
     if spec_mut is None and not values and not skip and note is None:   # 1.4 step 0 R1 e
         P, spec, stack, figs = draw_cache("s2 fixture", [S2_SPEC], make)
     else:
-        P, spec, stack, figs = make()
+        P, spec, stack, figs = _timed(make)
     ctx = sc.Ctx(P=P, spec=spec, figs=figs, stack=stack, view=spec["view"], script_paths=[], check_stack_path=CHECK_STACK_PATH)
     if cache:
         _S2_LIVE["ctx"] = ctx
@@ -2014,6 +2014,8 @@ S1_SPEC = HERE.parent / "s1_spec.yaml"
 
 
 _DRAW_CACHE = {}   # 1.4 step 0 R1 e: unmutated live drawings per worker process, pickled; every call gets a fresh copy
+BUILD_SECONDS = [0.0]   # 1.5 step 0 R1 b3: seconds spent inside drawing builds in this process (control_row reads it)
+DRAW_LOG = []   # 1.5 step 0 R1 b1: disk-cache events of this process ("hit", "miss", "bypass: patched <module>.<name>")
 
 
 def _fingerprint(mod):
@@ -2024,28 +2026,209 @@ def _fingerprint(mod):
     return tuple(sorted((k, id(v)) for k, v in d.items() if callable(v)))
 
 
+def _timed(make):
+    import time
+    t0 = time.perf_counter()
+    try:
+        return make()
+    finally:
+        BUILD_SECONDS[0] += time.perf_counter() - t0
+
+
+def _code_digest(code):
+    """SHA-256 of a code object's bytecode, names and constants (nested code objects by their own digest): equal for the
+    same source compiled twice, whatever the file path."""
+    import hashlib
+    h = hashlib.sha256(code.co_code)
+    h.update(repr(code.co_names).encode())
+    for c in code.co_consts:
+        h.update(_code_digest(c).encode() if hasattr(c, "co_code") else repr(c).encode())
+    return h.hexdigest()
+
+
+_SOURCE_DEFS = {}
+
+
+def _source_defs(path):
+    """{qualified name: code digest} of every function defined in the module source at path (compiled fresh), keyed by
+    the file's SHA-256: the callables a module holds at its import."""
+    import hashlib
+    raw = Path(path).read_bytes()
+    k = (str(path), hashlib.sha256(raw).hexdigest())
+    if k not in _SOURCE_DEFS:
+        out = {}
+
+        def walk(code, prefix):
+            for c in code.co_consts:
+                if hasattr(c, "co_code"):
+                    q = c.co_qualname if hasattr(c, "co_qualname") else c.co_name
+                    out[q] = _code_digest(c)
+                    walk(c, q)
+        walk(compile(raw, str(path), "exec"), "")
+        _SOURCE_DEFS[k] = out
+    return _SOURCE_DEFS[k]
+
+
+def _mod_name_file(m):
+    d = m if isinstance(m, dict) else vars(m)
+    return d.get("__name__"), d.get("__file__"), d
+
+
+def patched_callables(mods):
+    """b1 (iii), the patch guard: [<module>.<name>] for every top-level function of a module whose current object differs
+    from the one its source defines: (name, __module__, __qualname__, code digest) against the module source compiled
+    fresh. A closure or another module's function set in place of a defined function (the k8_b51 form) is patched."""
+    import inspect
+    out = []
+    for m in mods:
+        name, f, d = _mod_name_file(m)
+        if not f or not Path(f).is_file():
+            continue
+        defs = _source_defs(f)
+        short = Path(f).stem
+        for k, v in list(d.items()):
+            if k not in defs or not callable(v) or isinstance(v, type):
+                continue
+            try:
+                v = inspect.unwrap(v)   # a functools.wraps decorator (the DEPS _frozen guard) is the function it wraps
+            except ValueError:
+                pass
+            code = getattr(v, "__code__", None)
+            if (getattr(v, "__module__", None) != name or getattr(v, "__qualname__", None) != k or code is None
+                    or _code_digest(code) != defs[k]):
+                out.append(f"{short}.{k}")
+    return sorted(out)
+
+
+def disk_key(name, files, src_paths):
+    """b1 (ii): the disk-cache key of a drawing: the cache name, the SHA-256 of params, overlay and the cache's files, and
+    the SHA-256 of the source of sketch_common.py, check_stack.py, builders.py and each drawing module (src_paths)."""
+    import hashlib
+    from sketch_loader import default_overlay_path, default_params_path
+    h = hashlib.sha256(name.encode())
+    for f in [default_params_path(), default_overlay_path()] + [Path(x) for x in files]:
+        h.update(b"\0data\0" + (hashlib.sha256(Path(f).read_bytes()).hexdigest().encode() if Path(f).is_file() else b"absent"))
+    for f in [Path(sc.__file__), Path(check_stack.__file__), Path(__file__)] + [Path(x) for x in src_paths]:
+        h.update(b"\0src\0" + hashlib.sha256(Path(f).read_bytes()).hexdigest().encode())
+    return h.hexdigest()
+
+
+def _mod_files(mods):
+    return [f for f in (_mod_name_file(m)[1] for m in mods) if f]
+
+
+def disk_status(name, files, mods=()):
+    """b1: what draw_cache would do for this call on disk, without building: "off" (no cache folder), "bypass: patched
+    <module>.<name>" (patch guard), "hit" (blob present) or "miss"."""
+    import os
+    d = os.environ.get("CUTJIG_DRAW_CACHE")
+    if not d:
+        return "off"
+    pat = patched_callables((sc, check_stack, globals()) + tuple(mods))
+    if pat:
+        return "bypass: patched " + ", ".join(pat)
+    k = disk_key(name, files, _mod_files(mods))
+    return "hit" if (Path(d) / f"{k}.pkl").is_file() else "miss"
+
+
+PREBUILD_WAIT = 1200.0   # s: a worker waits this long for a prebuild holding the lock, then builds itself
+
+
+def _disk_blob(name, files, mods, make):
+    """b1 (ii) to (iv): the pickled drawing from the disk cache under CUTJIG_DRAW_CACHE (the run's temporary root), one
+    builder per key under an O_EXCL lock; the patch guard bypasses the disk; a worker finding the lock held waits for the
+    blob and builds itself only after the holder failed (marker <key>.failed) or PREBUILD_WAIT ran out."""
+    import os
+    import pickle
+    import time
+    d = os.environ.get("CUTJIG_DRAW_CACHE")
+    pat = patched_callables((sc, check_stack, globals()) + tuple(mods)) if d else []
+    if not d or pat:
+        if pat:
+            DRAW_LOG.append("bypass: patched " + ", ".join(pat))
+        return pickle.dumps(_timed(make), protocol=pickle.HIGHEST_PROTOCOL)
+    k = disk_key(name, files, _mod_files(mods))
+    d = Path(d)
+    d.mkdir(parents=True, exist_ok=True)
+    blob_p, lock_p, fail_p = d / f"{k}.pkl", d / f"{k}.lock", d / f"{k}.failed"
+    if blob_p.is_file():
+        DRAW_LOG.append(f"hit {name}")
+        return blob_p.read_bytes()
+    try:
+        fd = os.open(str(lock_p), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        t0 = time.time()
+        while time.time() - t0 < PREBUILD_WAIT:
+            if blob_p.is_file():
+                DRAW_LOG.append(f"hit {name} (waited)")
+                return blob_p.read_bytes()
+            if fail_p.is_file():
+                break
+            time.sleep(0.2)
+        DRAW_LOG.append(f"miss {name} (built here: lock holder failed or timed out)")
+        return pickle.dumps(_timed(make), protocol=pickle.HIGHEST_PROTOCOL)
+    os.close(fd)
+    DRAW_LOG.append(f"miss {name}")
+    try:
+        blob = pickle.dumps(_timed(make), protocol=pickle.HIGHEST_PROTOCOL)
+    except BaseException:
+        fail_p.write_text("failed", encoding="utf-8")
+        raise
+    part = blob_p.with_suffix(f".part{os.getpid()}")
+    part.write_bytes(blob)
+    os.replace(part, blob_p)
+    return blob
+
+
 def draw_cache(name, files, make, mods=()):
     """(P, spec, stack, figs) from make(), cached per process under name, the SHA-256 of files (params.yaml, the overlay,
     the spec, the drawing script) and the fingerprints of sketch_common, check_stack, this module and mods (the drawing
     modules); each call returns an independent copy (pickle round trip, an Agg canvas re-attached to every figure), so a
     control that mutates its copy never reaches another control's. Used only for drawings made with no spec_mut, values
     or skip; a mutate step runs on the copy after it is returned. Controls rows are equal to the uncached run (1.4 step 0
-    R1 e)."""
-    import hashlib
+    R1 e). 1.5 step 0 R1 b1: a process miss reads the run's disk cache (_disk_blob), one build per key per run."""
     import pickle
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from sketch_loader import default_overlay_path, default_params_path
+    import hashlib
     key = (name,) + tuple(hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in
                           [default_params_path(), default_overlay_path()] + [Path(f) for f in files])
     key += tuple(_fingerprint(m) for m in (sc, check_stack, globals()) + tuple(mods))
     blob = _DRAW_CACHE.get(key)
     if blob is None:
-        blob = pickle.dumps(make(), protocol=pickle.HIGHEST_PROTOCOL)
+        blob = _disk_blob(name, files, mods, make)
         _DRAW_CACHE[key] = blob
     P, spec, stack, figs = pickle.loads(blob)
     for f in figs.values():
         FigureCanvasAgg(sc.real_figure(f))
     return P, spec, stack, figs
+
+
+def prebuild(name):
+    """b1 (iv): fill the disk cache for one key (check_sketch.PREBUILD_KEYS) through the call a control makes."""
+    if name.startswith("script "):
+        _script_ctx(name.split()[1])
+    elif name == "s2 fixture":
+        _s2_ctx()
+    elif name == "s3 fixture":
+        import s3_fixtures
+        s3_fixtures.s3_ctx()
+    elif name == "s4 fixture":
+        import s4_fixtures
+        s4_fixtures.s4_ctx()
+    else:
+        raise ValueError(f"prebuild: unknown key {name!r}")
+
+
+def prebuild_failed(name):
+    """b1 (iv): a failed prebuild marks its keys failed, so waiting workers build themselves."""
+    import os
+    d = os.environ.get("CUTJIG_DRAW_CACHE")
+    if not d:
+        return
+    for p in Path(d).glob("*.lock"):
+        if not p.with_suffix(".pkl").is_file():
+            p.with_suffix(".failed").write_text(f"prebuild {name} failed", encoding="utf-8")
 
 
 def _script_ctx(s, spec_mut=None, script_paths=None):
@@ -2065,7 +2248,7 @@ def _script_ctx(s, spec_mut=None, script_paths=None):
     if spec_mut is None:
         P, spec, stack, figs = draw_cache(f"script {s}", [HERE.parent / f"{s}_spec.yaml", HERE.parent / f"{name}.py"], make, mods=(mod,))
     else:
-        P, spec, stack, figs = make()
+        P, spec, stack, figs = _timed(make)
     paths = [HERE.parent / f"{name}.py"] if script_paths is None else script_paths
     return sc.Ctx(P=P, spec=spec, figs=figs, stack=stack, view=spec["view"], script_paths=paths, check_stack_path=CHECK_STACK_PATH)
 

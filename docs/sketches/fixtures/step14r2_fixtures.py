@@ -369,12 +369,12 @@ def outline_absent_s4_b():
 
 def k1_savefig_dpi_b():
     """K1 B (Topologist FIX TP1.4r2-2, R1 premise "every script saves at the figure dpi"): a copy of the live
-    s4_base_section.py with savefig(path, bbox_inches="tight", dpi=300); the copy is written under wip/fixtures/k1/."""
-    import os
-    import sketch_loader
+    s4_base_section.py with savefig(path, bbox_inches="tight", dpi=300); the copy is written to a temporary folder under
+    the run's temporary root (1.5 step 0 R1 item 4; at 1.4 it went to wip/fixtures/k1/ with the pid in its name)."""
+    import tempfile
     src = (SK / "s4_base_section.py").read_text(encoding="utf-8")
     old = 'fig.savefig(path, bbox_inches="tight")'
     assert src.count(old) == 1
-    dst = sketch_loader.output_path(f"fixtures/k1/s4_savefig_dpi_{os.getpid()}.py")
+    dst = Path(tempfile.mkdtemp(prefix="k1_b3_")) / "s4_savefig_dpi.py"
     dst.write_text(src.replace(old, 'fig.savefig(path, bbox_inches="tight", dpi=300)'), encoding="utf-8")
     return sc.Ctx(script_paths=[dst])

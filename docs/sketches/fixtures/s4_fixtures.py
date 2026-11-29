@@ -254,7 +254,7 @@ def s4_ctx(spec_mut=None, values=None, mutate=None, render=True, skip=()):
     if plain:
         P, spec, stack, figs = _builders().draw_cache("s4 fixture", [S4_SPEC], make, mods=(globals(),))
     else:
-        P, spec, stack, figs = make()
+        P, spec, stack, figs = _builders()._timed(make)
     if mutate:
         mutate(figs, P, spec, stack)
     return _ctx_of(P, spec, stack, figs)
