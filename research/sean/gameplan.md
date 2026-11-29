@@ -1,5 +1,29 @@
 # Cut Jig Configuration and 2D Sketch Gameplan (sean)
 
+## Notes from Quinn, 2026-11-28 (read first; these override anything below they touch)
+
+Written into this file by Quinn's session on Quinn's authority (DECLARED). Source: research/quinn/gameplan.md Design Notes 24 and Step 12.1.
+
+1. **Test runs.** Run checks and controls only on what changed. Run the full suite (`check_sketch.py --controls`, 596 controls, 471.5 s at the Step 1.4 close) only at major design reviews. During a step, select the controls whose inputs the change touched, plus the fast tier. The rule "full `--controls` after every `--accept`" (Step 1.4 close, D2) is replaced by this one.
+2. **Iris drive (answers DN23-e).** The drill is held from the very back.
+   - **Drill bevel.** The drill flange (the current BCTJ part, `C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\BCTJ`) gets an integral bevel ring gear facing down, at most 340 mm OD. Three NEMA 23 pinions, the ring and the rod bushings, where fitted, carry it.
+   - **Iris bevel.** A second bevel ring gear faces up and turns about the flange, not with it. It may run on an integral V-groove race with 1/2 in balls, as in the borebot bearing (`CD Bearing *.step`, root). Three NEMA 17 steppers drive it with no gearbox; the back-cap planetary supplies the reduction, and these NEMA 17s supply the iris braking torque.
+   - **Linkage.** The iris bevel drives a separate flange and a steel rod, which runs down inside the drill flange to the sun gear of a planetary in a new back cap. Equal rotation of the two bevels holds the iris; relative rotation opens or closes it.
+3. **Back cap.** The old back cap is deprecated and gets redesigned. It holds Quinn's PSRU double planetary (`Double Planetary - Helical Gear Remix.step`, root), printed in CF-PC for testing:
+   - Input stage: sun 60, five planets 20, ring 100.
+   - Output stage: sun 20, three planets 40, ring 100.
+   - Combined ratio 2.25.
+   - The rings are 220 mm OD blanks, so the back cap may be larger than the borehole for testing.
+4. **Effect on your plan.** S6 (Step 1.5, ring-gear close-up) is redefined: two bevel rings, three NEMA 23 drill pinions, three NEMA 17 iris pinions, the race, the rod and the new back cap. Quinn's Step 12.1 sizes the gears, the race and the motors and checks the fit against your S2. Your S2 plan gains three more pinions and motors around the ring.
+   - Open S6 on `research/quinn/cr_scratch/step12.1a_s6_handoff.md`: gear, pinion, motor, race, rod and back cap numbers.
+   - If that file is not in the repo when you start, close the Step 1.4 items (item 6) first. Do not draw S6 from guesses.
+5. **Speed, wiring, stage.**
+   - Drill rpm is slow: whatever suits the motors.
+   - Assume NEMA 17s and NEMA 23s are on hand in any count the design needs. This closes DN23-c (rpm and torque target) and the NEMA count questions.
+   - Any electronics on the drill run on a battery inside the drill. There is no slip ring and no cable path to draw.
+   - This build is a breadboard. It evolves into the unified coring head, or an engineering development unit, by the end of the study. Draw for a working test, not for flight form.
+6. **Your Step 1.4 gate.** Step 1.4 is still waiting on N2 (temp-folder cleanup) and decisions D1 to D5. Under item 1, the outstanding Software Engineer check of P10f is a check of the changed DEPS controls only.
+
 **Document(s) under work:** cut jig configuration: 2D sketch set (LLM-PLM section 8.4), then the upper assembly and any base redesign it requires
 **Operational guide:** method/operational_guide.md. Contributor: sean. Scratch: research/sean/cr_scratch/. Repository sync rules: section "Repository Sync" at the end of this file; they apply to every step.
 **Accumulator file:** research/sean/accumulator.md
