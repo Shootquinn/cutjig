@@ -280,22 +280,18 @@ Split, so Sean is not blocked (Sean's S6, his Step 1.5, opens on this step's num
 |---|---|---|---|---|
 | 1 | Open | The Manager | `step12.1b_manager_open.md` | Done |
 | 2 | T12b test plan (17 checks, 33 controls) | The Software Engineer | `step12.1b_test_plan.md` | Done; corrections accepted (R11), amended by R12 |
-| 2a | Amend the plan for R12: drop the socket tilt term from T12b-7/-8; T12b-2, T12b-3 and T12a-16 information only; T12b-12 loads from the 12.1a bounds; fix candidate in T12b-8 is the adjustable roller stabilizer ring | The Software Engineer | `step12.1b_test_plan.md` | Not started |
-| 3a | Kinematics (item 2), NEMA 17 running load (info) | The Motor Designer | `step12.1b_motor_designer_kinematics.md` | Running (background) |
-| 3b | Loads (A) and coaxiality (item 5, C4) | The Engineer | `step12.1b_engineer_loads.md` | Running (background) |
-| 3c | Back cap concept, planet retention (C1), YZ section | The Engineer | `step12.1b_engineer_back_cap.md`, `step12.1b_back_cap/` | Running (background) |
-| 3d | Materials (item 7) | The Loftsman | `step12.1b_loftsman_materials.md` | Running (background) |
-| 4 | Cross-review of the back cap section and retention | The Topologist, Loftsman, Engineer | `step12.1b_topologist_crossreview.md` | Not started |
-| 5 | Check run, T12b plus changed T12a rows | The Engineer | `step12.1b_checks.py`, `step12.1b_check_results.md` | Not started |
-| 6 | Sign the results | The Software Engineer | sign-off in the results file | Not started |
-| 7 | Save point | Orchestrator | commit, push | Not started |
-| 8 | Wave 2: system review, item 8 effects, 1000 N table, overlay draft; image review of the section (opus); source check | Systems Engineer; Designer; Fact-Checker | `step12.1b_systems_engineer_review.md`, `step12.1_proposed_params_overlay.yaml`, `step12.1b_designer_section_review.md`, `step12.1b_factchecker_review.md` | Not started |
-| 9 | Revision, re-run changed checks | Orchestrator, Engineer, Software Engineer | in place | Not started |
-| 10 | Feasibility file, overlay final, Sean's "Notes from Quinn" block | Orchestrator | `step12.1_feasibility.md` | Not started |
-| 11 | Section orientation check | Quinn | progress log | Not started |
-| 12 | Full T12a plus T12b run | The Engineer; Software Engineer signs | `step12.1_full_check_results.md` | Not started |
-| 13 | Save point | Orchestrator | commit, push | Not started |
-| 14 | Manager close of 12.1; accumulator entries for 12.1a and 12.1b | The Manager | `step12.1_manager_close.md`, accumulator | Not started; then the gate |
+| 2a | Amend the plan for R12: drop the socket tilt term from T12b-7/-8; T12b-2, T12b-3 and T12a-16 information only; T12b-12 loads from the 12.1a bounds; fix candidate in T12b-8 is the adjustable roller stabilizer ring | The Software Engineer | `step12.1b_test_plan.md` | Done (R12, R14): 17 checks, 31 controls; T12b-2/-3/T12a-16 information only; socket tilt and iris required side deleted |
+| 3a | Kinematics (item 2), NEMA 17 running load (info) | The Motor Designer | `step12.1b_motor_designer_kinematics.md` | Done: inner barrel = (θ_iris - θ_drill)/6, 0.050 deg per NEMA 17 full step of offset, zero at equal steps; inner barrel 57.3 hold / 20.1 running / 63.7 braking N m at rated current (info); running load 3.3 to 3.5 percent of pull-out (info); iris required torque and angle UNVERIFIED; handoff 40.1 N m running corrected to 20.1 |
+| 3b | Loads (A) and coaxiality (item 5, C4) | The Engineer | `step12.1b_engineer_loads.md` | Done (R12, R14): every member passes under weight, drive and iris hold (worst drill pinion root 0.211); 933 N fault worst 0.385, no yield; 100 N lateral at the tip (Detail 2 item 3(a)) exceeds the top end as drawn (NEMA 23 demand 2.49 x hold); coaxiality as drawn (a) 0.958 vs 0.047, (b) 0.896 pass without lateral, 6.35 fail with it; fix: adjustable-roller stabilizer ring at z_F -840, >= 22.5 N/um, gives (a) 0.044, (b) 0.559 (chain 1.012); open: hanger design, Sean's guide-rod lateral compliance 1.16 to 4.62 |
+| 3c | Back cap concept, planet retention (C1), YZ section | The Engineer | `step12.1b_engineer_back_cap.md`, `step12.1b_back_cap/` | Done (R12, R14): envelope 236 x 128.5 stands (T12a-13 passes, length margin 0.39); cap splits into cup plus 12 mm bottom plate; C1 passes (0.231 MPa output planet face); rings need axial location and 3 x Ø4 anti-rotation pins each (sun thrust ±209 N, ring torque 53.1 N m); flag: sun shaft top Ø14.8, hex socket wall 2.78 over 8.0 mm, hoop check in sub-step 4; section `back_cap_section.png`, YZ, tip down |
+| 3d | Materials (item 7) | The Loftsman | `step12.1b_loftsman_materials.md` | Done (R12, R14 applied): CF-PC planetary worst 0.952 (output sun, K_γ 1.5); bevel rings 6061-T6 hard-anodized, pinions 4140 QT; printed rings out on runout; race 52100 balls on hardened steel inserts, worst 0.581 at the 997.7 N fault; planet net axial 0, tilting couple 5.58 N m, face outer r >= 11.49; insert recesses in both bevels (no tooth, pitch or ball change; Topologist re-signature dropped by R13, recorded in the feasibility file) |
+| 4 | One check run (T12b plus changed T12a rows) and the Software Engineer's sign in the same file | The Engineer, The Software Engineer | `step12.1b_check_results.md` | Running (background); adds the hex socket hoop check |
+| 5 | Quinn looks at the section sketch (orientation) | Quinn | progress log | Waived (human, 2026-11-29: step gates waived); orchestrator orientation look: tip down, drill teeth down, iris teeth up |
+| 6 | Sean block update; one-page `step12.1_feasibility.md` (verdict, 1000 N disposition, effects list); short Manager close with accumulator entries | Orchestrator, The Manager | research/sean/gameplan.md top block, `step12.1_feasibility.md`, `step12.1_manager_close.md` | Last |
+| 7 | Push | Orchestrator | commit | Then 12.1 is closed |
+
+Cut by R13 (human, 2026-11-29): Topologist cross-review, Wave 2 (Systems Engineer, Designer, Fact-Checker), revision round, separate full run.
+Scope by R14 (human, 2026-11-29): this project ends at the output spider; the spider-to-inner-barrel attachment, the inner barrel and the iris belong to another developer. No iris torque or angle items.
 Files to process:
 - `Double Planetary - Helical Gear Remix.step` (root, 9.8 MB): the PSRU double planetary, production-ready.
 - `CD Bearing Inner Race (Fore).step`, `CD Bearing Outer Race (Aft).step`, `CD Bearing Outer Race.step` (root): the borebot V-groove ball bearing that held the drill.

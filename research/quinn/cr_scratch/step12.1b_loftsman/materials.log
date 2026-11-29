@@ -1,0 +1,36 @@
+PSRU T_sun cases {'a_rod_hold_10.62': 10.62, 'b_spider_brake_63.7': 10.617}
+a_rod_hold_10.62 Ft/pl Kg1.5 265.5 {'sun': (26.17, 0.952), 'planet': (21.82, 0.793), 'ring': (18.35, 0.667)} sH sp 48.6 pr 21.7 Fa 104.6 M 8.367 pin 531 carrierT 63.72 ringT 53.10 sunFa 209.2
+   Kg1.0 sun sigma 17.45 ratio 0.634 sH 39.7
+b_spider_brake_63.7 Ft/pl Kg1.5 265.4 {'sun': (26.16, 0.951), 'planet': (21.81, 0.793), 'ring': (18.34, 0.667)} sH sp 48.6 pr 21.7 Fa 104.6 M 8.364 pin 531 carrierT 63.70 ringT 53.08 sunFa 209.1
+   Kg1.0 sun sigma 17.44 ratio 0.634 sH 39.7
+Zv/Y sun 24.68 0.340 planet 49.36 0.408
+psru worst gate 0.952 incl bound 0.952 ctrl_a passes(should be False) False face29 sigma 14.44
+bevel Y p 0.298 g 0.480 m_mean 3.192 r_mean 153.20
+drill_WT_steel V 110.2 T 10.00 Wt 21.8 Fn 174.9 Fl 164.3 sp 5.77 sg 3.57 {'st_on_al': 111.7, 'cfpc_on_cfpc': 22.3, 'st_on_cfpc': 31.3, 'st_on_st': 157.6}
+drill_WT_cfpc V 81.9 T 10.00 Wt 21.8 Fn 132.9 Fl 124.9 sp 4.38 sg 2.72 {'st_on_al': 97.4, 'cfpc_on_cfpc': 19.5, 'st_on_cfpc': 27.3, 'st_on_st': 137.4}
+iris_F_bound V 311.0 T 10.62 Wt 23.1 Fn 473.2 Fl 444.7 sp 15.61 sg 9.68 {'st_on_al': 183.8, 'cfpc_on_cfpc': 36.8, 'st_on_cfpc': 51.5, 'st_on_st': 259.3}
+bevel ratio CFPC {'drill_pinion': 0.21, 'drill_ring': 0.13, 'iris_pinion': 0.284, 'iris_ring': 0.176}
+bevel ratio AL6061 {'drill_pinion': 0.042, 'drill_ring': 0.026, 'iris_pinion': 0.057, 'iris_ring': 0.035}
+bevel ratio ST4140 {'drill_pinion': 0.018, 'drill_ring': 0.011, 'iris_pinion': 0.024, 'iris_ring': 0.015}
+runout term {'printed_0.10': 0.78, 'machined_0.02': 0.156} ctrl_bev passes(False) False
+race W_iris 39.85 Fa_mesh_hold 24.88 F_weight 64.7 F_fault 997.7
+n74_weight_ST52100 Q 0.87 lim 2100 {'arc': (115.0, 0.055, 0.286), 'V_inner': (337.0, 0.16, 0.03), 'V_outer': (330.0, 0.157, 0.031)}
+n74_weight_AL6061 Q 0.87 lim 221 {'arc': (73.0, 0.33, 0.36), 'V_inner': (213.0, 0.964, 0.038), 'V_outer': (209.0, 0.945, 0.039)}
+n74_weight_AL7075 Q 0.87 lim 402 {'arc': (74.0, 0.185, 0.357), 'V_inner': (217.0, 0.539, 0.038), 'V_outer': (213.0, 0.529, 0.038)}
+n74_weight_CFPC Q 0.87 lim 35 {'arc': (13.0, 0.381, 0.842), 'V_inner': (39.0, 1.114, 0.089), 'V_outer': (38.0, 1.092, 0.09)}
+n74_fault_ST52100 Q 13.48 lim 4200 {'arc': (287.0, 0.068, 0.713), 'V_inner': (838.0, 0.2, 0.076), 'V_outer': (822.0, 0.196, 0.076)}
+n74_fault_AL6061 Q 13.48 lim 442 {'arc': (181.0, 0.411, 0.896), 'V_inner': (530.0, 1.2, 0.095), 'V_outer': (519.0, 1.176, 0.096)}
+n74_fault_AL7075 Q 13.48 lim 805 {'arc': (185.0, 0.23, 0.888), 'V_inner': (540.0, 0.671, 0.094), 'V_outer': (529.0, 0.658, 0.095)}
+n74_fault_CFPC Q 13.48 lim 35 {'arc': (33.0, 0.949, 2.095), 'V_inner': (97.0, 2.773, 0.222), 'V_outer': (95.0, 2.718, 0.225)}
+n3_weight_ST52100 Q 21.58 lim 2100 {'arc': (336.0, 0.16, 0.833), 'V_inner': (981.0, 0.467, 0.088), 'V_outer': (961.0, 0.458, 0.089)}
+n3_weight_AL6061 Q 21.58 lim 221 {'arc': (212.0, 0.961, 1.048), 'V_inner': (620.0, 2.807, 0.111), 'V_outer': (608.0, 2.752, 0.112)}
+n3_weight_AL7075 Q 21.58 lim 402 {'arc': (216.0, 0.537, 1.038), 'V_inner': (632.0, 1.57, 0.11), 'V_outer': (619.0, 1.539, 0.111)}
+n3_weight_CFPC Q 21.58 lim 35 {'arc': (39.0, 1.11, 2.45), 'V_inner': (114.0, 3.243, 0.26), 'V_outer': (111.0, 3.179, 0.263)}
+n3_fault_ST52100 Q 332.58 lim 4200 {'arc': (835.0, 0.199, 2.074), 'V_inner': (2441.0, 0.581, 0.22), 'V_outer': (2393.0, 0.57, 0.222)}
+n3_fault_AL6061 Q 332.58 lim 442 {'arc': (528.0, 1.195, 2.609), 'V_inner': (1543.0, 3.493, 0.277), 'V_outer': (1512.0, 3.424, 0.28)}
+n3_fault_AL7075 Q 332.58 lim 805 {'arc': (538.0, 0.669, 2.584), 'V_inner': (1572.0, 1.954, 0.274), 'V_outer': (1541.0, 1.915, 0.277)}
+n3_fault_CFPC Q 332.58 lim 35 {'arc': (97.0, 2.762, 6.097), 'V_inner': (282.0, 8.071, 0.647), 'V_outer': (277.0, 7.912, 0.654)}
+arc half width 5.9 web under V insert 4.21, Al above arc insert 6.80
+mass {'AL6061_bevels_steel_inserts': (35.16, 26.51), 'CFPC_bevels_steel_inserts': (31.69, 23.04), 'steel_bevels': (46.01, 37.36), 'fit_r6': (33.69, 25.04), 'dm_inserts': 1.469}
+C1 {'F': 68.7, 'p_allow': 10.0, 'PV_allow': 0.05, 'A_min_axial': 6.87, 'rpm_planet_rel_spider': 25.0, 'M_bound_Nmm': 5577.772, 'M_stepstick_Nmm': 5577.772, 'ro_min_p_bound': 11.49, 'ro_min_pv_bound': 19.88, 'ro_min_p_ss': 11.49, 'ro_min_pv_ss': 19.88, 'pin_edge_force_bound': 192.337, 'hub_ro': 29.4, 'A_min_tilt_bound': 113.035} ctrl_c1 passes(False) False
+SENTINEL materials.py done

@@ -1,0 +1,105 @@
+{
+ "T12b-10": {
+  "i": true,
+  "ii": true,
+  "iii": "True",
+  "iv": true,
+  "v": true,
+  "vi": true
+ },
+ "T12b-10 ctrl (a) cylinder as Circle, (i)": false,
+ "T12b-10 ctrl (b) z negated, (iii), (iv)": [
+  "False",
+  false
+ ],
+ "T12b-10 ctrl (c) one label removed, (v)": false,
+ "T12b-9": {
+  "categories": true,
+  "fields": true,
+  "bands": true,
+  "overlaps_unnamed": [],
+  "missing": [],
+  "passed": true
+ },
+ "T12b-9 ctrl (a) planet retention deleted": false,
+ "T12b-9 ctrl (b) empty face": false,
+ "T12b-11": true,
+ "T12b-11 ctrl (a) +Z face removed, output": false,
+ "T12b-11 ctrl (b) A = 0.99 F/p_allow": false,
+ "T12a-13": {
+  "dia_margin": 16.0,
+  "dia_pass": true,
+  "dL": 0.4,
+  "dL_minus_tol": 0.39,
+  "len_pass": true,
+  "gaps": 4.4,
+  "float_after_shims": 0.05
+ },
+ "T12a-13 ctrl core +0.5 (100.60)": false
+}
+[
+ {
+  "stage": "output",
+  "planets": 3,
+  "dir": "+Z",
+  "F": 68.7,
+  "face": "planet top face z_F -72.30 / upper washer \u00d828 / retainer underside z_F -71.10",
+  "A": 298.1,
+  "p": 0.2305,
+  "allow": 30.0,
+  "ok": true
+ },
+ {
+  "stage": "output",
+  "planets": 3,
+  "dir": "-Z",
+  "F": 68.7,
+  "face": "planet hub bottom z_F -101.30 / lower washer \u00d840 / spider top z_F -102.30",
+  "A": 934.6,
+  "p": 0.0735,
+  "allow": 30.0,
+  "ok": true
+ },
+ {
+  "stage": "input",
+  "planets": 5,
+  "dir": "+Z",
+  "F": 0.505,
+  "face": "planet hub top z_F -27.20 / upper washer \u00d830 / spider underside z_F -26.20",
+  "A": 526.1,
+  "p": 0.00096,
+  "allow": 30.0,
+  "ok": true
+ },
+ {
+  "stage": "input",
+  "planets": 5,
+  "dir": "-Z",
+  "F": 0.505,
+  "face": "planet bottom face z_F -56.20 / lower washer \u00d822 / retainer top z_F -57.40",
+  "A": 201.1,
+  "p": 0.00251,
+  "allow": 30.0,
+  "ok": true
+ }
+]
+{
+ "m_in_kg": 0.0296,
+ "T_c_drag_Nm": 0.435,
+ "Ft_in_N": 0.544,
+ "Fa_in_mesh_N": 0.214,
+ "F_in_N": 0.505,
+ "out_planet_couple_Nm": 5.496,
+ "couple_pin_pair_N": 189.5,
+ "out_pin_radial_N": 354.0,
+ "out_bore_p_MPa": 0.623,
+ "ring_axial_N": 209.2,
+ "ring_torque_Nm": 53.1,
+ "ring_pin_shear_N": 160.9,
+ "ring_pin_tau_MPa": 12.8,
+ "ring_pin_bearing_MPa": 10.06,
+ "spacer_p_MPa": 0.0447,
+ "pv_out_MPa_m_s": 0.00181,
+ "planet_rel_rpm": 6.25
+}
+SENTINEL back_cap_section done

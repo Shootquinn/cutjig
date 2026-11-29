@@ -82,3 +82,11 @@ The Software Engineer's corrections 1 to 10 in `step12.1b_test_plan.md` are acce
 - If runout needs reducing, the fix is a stabilizer ring on the outer barrel with adjustable rollers. No other fix is sized.
 - NEMA 17 drivers: the human's parts, not a design item. The step-stick chip, sense resistor and current bounds (R11) are withdrawn. No check gates on NEMA 17 driver current. T12b-2 reports the available torque at the R5 placeholder motor's rated current, information only; T12b-3 / T12a-16 report the running load, information only. Iris torque checks through the CF-PC planetary (T12b-12) use the 12.1a bounds (rod 10.62 N m, inner barrel 63.7 N m) as the load.
 - Do not raise motor driver, current-setting or hardware-on-hand items with the human.
+
+## R13 (human, 2026-11-29: cut 12.1b to what Sean needs)
+
+12.1b is a tidy-up for Sean. Remainder: Wave 1 files land (3b, 3c, 3d, and the 2a plan amendment, already running); one check run with the Software Engineer's sign in the same file; Quinn's look at the section sketch; the orchestrator writes the Sean block update, a one-page feasibility verdict with the 1000 N disposition and effects list, and a short Manager close with accumulator entries; push. Dropped: Topologist cross-review (no build; Quinn's look is the orientation check), Wave 2 (Systems Engineer, Designer, Fact-Checker), the revision round, the separate full run.
+
+## R14 (human, 2026-11-29: scope boundary)
+
+This project ends at the output spider. The spider-to-inner-barrel attachment is designed by another developer in another session; the inner barrel and the iris are outside this project. Consequences: no iris required torque or closing angle is asked for, reported as PENDING or tagged UNVERIFIED (T12b-2 required side deleted); outputs are stated at the output spider (angle relative to the cap, torque available); the spider spigot and dowels (Ø133.35 f7, 6 x Ø4) are withdrawn as a design item and appear only as "interface: other developer"; no check, member row or load case continues past the spider face.

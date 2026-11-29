@@ -65,24 +65,24 @@ for name, ang in (("leaf_closed_62", 62.0), ("insitu2_test_90", 90.0)):
                       rod_turns=6 * ang / 360, s_at_half=ang / (abs(ACT["half"]["ib_ob_rpm"]) * 6),
                       s_at_stop=ang / (abs(ACT["stop"]["ib_ob_rpm"]) * 6))
 
-# ---- actuator capacity: step-stick at Vref 0.75 ----
+# ---- actuator capacity at the R5 placeholder rated current (R12: information only) ----
 m17 = MOTORS["17HS19-2004S1"]; KT = m17["Th"] / (math.sqrt(2) * m17["Ir"])   # 0.2086 N m/A pk
-DERATE, ETA_B, MARGIN, VREF = 0.7, 0.90, 0.5, 0.75
-CASES = [("A4988_Rs0.05", VREF / (8 * 0.05)), ("A4988_Rs0.068", VREF / (8 * 0.068)),
-         ("A4988_Rs0.1", VREF / (8 * 0.1)), ("A4988_Rs0.2", VREF / (8 * 0.2)), ("DRV8825", 2 * VREF)]
-def t_po(I, rpm=180.0, Vs=12.0):
+DERATE, ETA_B, MARGIN = 0.7, 0.90, 0.5
+CASES = [("17HS19_rated_2.0A_rms", math.sqrt(2) * m17["Ir"])]
+def t_po(I, rpm=180.0, Vs=48.0):
     Imod = pullout("17HS19-2004S1", rpm, Vs) / KT           # current the supply can force at this speed
     return DERATE * KT * min(I, Imod), Imod
 ACTU = []
 for name, I in CASES:
-    Th = KT * I; Tpo, Imod12 = t_po(I); Tpo24, Imod24 = t_po(I, Vs=24.0)
-    ACTU.append(dict(case=name, I_pk=I, T_hold=Th, T_po_180_12V=Tpo, I_model_12V=Imod12, T_po_180_24V=Tpo24,
+    Th = KT * I; Tpo, Imod48 = t_po(I); Tpo12, Imod12 = t_po(I, Vs=12.0)
+    ACTU.append(dict(case=name, I_pk=I, T_hold=Th, T_po_180_48V=Tpo, I_model_48V=Imod48, T_po_180_12V=Tpo12, I_model_12V=Imod12,
                      rod_hold=3 * Th * I_B * ETA_B, rod_run=3 * MARGIN * Tpo * I_B * ETA_B, rod_brake=3 * Th * I_B,
                      ib_hold=3 * Th * 36 * ETA_B, ib_run=3 * MARGIN * Tpo * 36 * ETA_B, ib_brake=3 * Th * 36))
 LOW = min(ACTU, key=lambda r: r["I_pk"]); HIGH = max(ACTU, key=lambda r: r["I_pk"])
 REF_283 = dict(I_pk=2 * math.sqrt(2), rod_hold_eta1=3 * KT * 2 * math.sqrt(2) * 6)
-ctrl_rated = 3 * KT * 2.0 * 36 * ETA_B                     # control (a): rated 2.0 A in place of Vref current
+ctrl_rated = 3 * KT * 2.0 * 36 * ETA_B                     # control: 2.0 A taken as peak must mismatch the 2.83 A pk row
 assert abs(ctrl_rated - LOW["ib_hold"]) / LOW["ib_hold"] > 0.01
+assert abs(LOW["rod_brake"] - 10.62) < 0.01 and abs(LOW["ib_brake"] - 63.7) < 0.05   # 12.1a bounds reproduce
 
 # ---- C2 / T12a-16 running load per NEMA 17 ----
 g0 = 9.81
@@ -123,12 +123,12 @@ ctrl_race_abs = MU_ROLL * W_RACE * D_RACE / 2               # control (a): race 
 assert ctrl_race_abs > 0 and C2["idle"]["T_race_bevel"] == 0.0
 GATE = []
 for row in ACTU:
-    Tpo = row["T_po_180_12V"]; lim = MARGIN * Tpo
+    Tpo = row["T_po_180_48V"]; lim = MARGIN * Tpo
     for s in ("idle", "half", "half_mu_roll_x10"):
         Trun = C2[s]["T_run_motor"]; left = lim - Trun
         GATE.append(dict(case=row["case"], state=s, T_run=Trun, half_Tpo=lim, ratio=Trun / Tpo, passes=Trun <= lim,
                          left_motor=left, left_rod=3 * left * I_B * ETA_B, left_ib=3 * left * 36 * ETA_B))
-ctrl_b = 1.01 * MARGIN * LOW["T_po_180_12V"] <= MARGIN * LOW["T_po_180_12V"]   # control (b) must FAIL
+ctrl_b = 1.01 * MARGIN * LOW["T_po_180_48V"] <= MARGIN * LOW["T_po_180_48V"]   # control (b) must FAIL
 assert not ctrl_b
 
 OUT = dict(teeth=TEETH, teeth_json_has=TEETH_JSON_HAS, kin=K, act=ACT, iris=IRIS, kt=KT, actuator=ACTU,
@@ -139,7 +139,7 @@ OUT = dict(teeth=TEETH, teeth_json_has=TEETH_JSON_HAS, kin=K, act=ACT, iris=IRIS
                             low_case_ib_brake_Nm=LOW["ib_brake"], bound_12_1a=dict(rod=10.62, ib=63.7)),
            ref_283=REF_283, ctrl_rated_ib_hold=ctrl_rated, c2=C2, ctrl_race_abs_idle=ctrl_race_abs, gate=GATE,
            inputs=dict(MU_B=MU_B, MU_ROLL=MU_ROLL, ETA_M=ETA_M, W_RACE=W_RACE, m_pin=m_pin, m_stub=m_stub, m_cpl=m_cpl,
-                       Vs_gate=12.0, derate=DERATE, margin=MARGIN, R_FL=R_FL))
+                       Vs=48.0, derate=DERATE, margin=MARGIN, R_FL=R_FL))
 json.dump(OUT, open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "kinematics.json"), "w"), indent=1)
 f = lambda d: {k: (round(v, 5) if isinstance(v, float) else v) for k, v in d.items()}
 print("teeth_json_has", TEETH_JSON_HAS)

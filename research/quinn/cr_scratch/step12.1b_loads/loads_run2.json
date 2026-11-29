@@ -1,0 +1,2611 @@
+{
+ "inputs": {
+  "W_steel": 330.5,
+  "W_cfpc": 245.6,
+  "T_cap_Nm": 0.556,
+  "Ft_drill_cap": 21.77,
+  "T17": 0.59,
+  "Ft_iris": 23.11,
+  "L_tip": 100.0,
+  "F_stall": 933.0,
+  "r_p_mm": 25.534,
+  "x_mean": 153.2,
+  "overhang": 30.63,
+  "span": 30.0,
+  "lever": 896.5
+ },
+ "member_ids": [
+  "bplate_out",
+  "column",
+  "coupling_d",
+  "coupling_i",
+  "drill_hub",
+  "drill_pinion",
+  "iris_hub",
+  "iris_pinion",
+  "mplate",
+  "nema17",
+  "nema23",
+  "ring",
+  "stub_d",
+  "stub_i",
+  "bush_d_in",
+  "bush_d_out",
+  "bush_i_in",
+  "bush_i_out",
+  "side_plate_a",
+  "side_plate_b",
+  "box_bolts",
+  "lobe"
+ ],
+ "cases": {
+  "W": {
+   "forces": {
+    "Vd": 110.17,
+    "Ftd": 0.0,
+    "Vi": 0.0,
+    "Fti": 0.0,
+    "dV": 0.0,
+    "thrust_d": 18.36,
+    "thrust_i": 0.0
+   },
+   "members": {
+    "drill_pinion": [
+     {
+      "quantity": "mesh: vertical / tangential / pinion axial (N)",
+      "value": 110.167,
+      "unit": "N",
+      "allowable": null,
+      "ratio": null,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle",
+      "tangential": 0.0,
+      "axial": 18.36,
+      "Fn_flank": 163.3
+     },
+     {
+      "quantity": "Lewis root stress (Y 0.296)",
+      "value": 4.937,
+      "unit": "MPa",
+      "allowable": 25.0,
+      "ratio": 0.197,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle"
+     }
+    ],
+    "iris_pinion": [
+     {
+      "quantity": "mesh: vertical / tangential / pinion axial (N)",
+      "value": 0.0,
+      "unit": "N",
+      "allowable": null,
+      "ratio": null,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle",
+      "tangential": 0.0,
+      "axial": 0.0,
+      "Fn_flank": 0.0
+     },
+     {
+      "quantity": "Lewis root stress (Y 0.296)",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 25.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle"
+     }
+    ],
+    "stub_d": [
+     {
+      "quantity": "bending at inner bushing",
+      "value": 19.89,
+      "unit": "MPa",
+      "allowable": 265.0,
+      "ratio": 0.075,
+      "allow_tag": "ASSUMED",
+      "allow_src": "1045 cold drawn Sy, ASTM A108; not on disk",
+      "defl_at_pinion_mm": 0.0103,
+      "M_Nm": 3.374,
+      "P_N": 110.2
+     }
+    ],
+    "stub_i": [
+     {
+      "quantity": "bending at inner bushing",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 265.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "1045 cold drawn Sy, ASTM A108; not on disk",
+      "defl_at_pinion_mm": 0.0,
+      "M_Nm": 0.0,
+      "P_N": 0.0
+     }
+    ],
+    "bush_d_in": [
+     {
+      "quantity": "pressure",
+      "value": 1.855,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.133,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 222.6,
+      "PV": 0.21,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "bush_d_out": [
+     {
+      "quantity": "pressure",
+      "value": 0.937,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.067,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 112.5,
+      "PV": 0.106,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "bush_i_in": [
+     {
+      "quantity": "pressure",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 0.0,
+      "PV": 0.0,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "bush_i_out": [
+     {
+      "quantity": "pressure",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 0.0,
+      "PV": 0.0,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "drill_hub": [
+     {
+      "quantity": "hub face on bushing flange (\u00d812-20)",
+      "value": 0.091,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.007,
+      "allow_tag": "ASSUMED",
+      "allow_src": "same as bush_p"
+     },
+     {
+      "quantity": "\u00d83 cross pin shear, hub to stub",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 189.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "hardened dowel, 0.577 x 655 (4140 Sy, Loftsman r6 rod basis)"
+     }
+    ],
+    "iris_hub": [
+     {
+      "quantity": "hub face on bushing flange (\u00d812-20)",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "same as bush_p"
+     },
+     {
+      "quantity": "\u00d83 cross pin shear, hub to stub",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 189.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "hardened dowel, 0.577 x 655 (4140 Sy, Loftsman r6 rod basis)"
+     }
+    ],
+    "column": [
+     {
+      "quantity": "out-of-plane bending at ring top (thrust)",
+      "value": 0.808,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.006,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     },
+     {
+      "quantity": "in-plane direct (bushing loads)",
+      "value": 0.371,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.003,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "bplate_out": [
+     {
+      "quantity": "in-plane direct (bushing loads)",
+      "value": 0.187,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.001,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "mplate": [
+     {
+      "quantity": "out-of-plane bending, motor weight",
+      "value": 1.264,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.009,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "side_plate_a": [
+     {
+      "quantity": "in-plane shear tying plates",
+      "value": 0.019,
+      "unit": "MPa",
+      "allowable": 79.626,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "side_plate_b": [
+     {
+      "quantity": "in-plane shear tying plates",
+      "value": 0.019,
+      "unit": "MPa",
+      "allowable": 79.626,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "coupling_d": [
+     {
+      "quantity": "torque",
+      "value": 0.0,
+      "unit": "N m",
+      "allowable": 1.5,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "jaw coupling \u00d825 class (Lovejoy L-050 rating), catalog not on disk"
+     }
+    ],
+    "coupling_i": [
+     {
+      "quantity": "torque",
+      "value": 0.0,
+      "unit": "N m",
+      "allowable": 1.5,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "jaw coupling \u00d825 class (Lovejoy L-050 rating), catalog not on disk"
+     }
+    ],
+    "nema23": [
+     {
+      "quantity": "shaft torque demand vs holding at R4 cap",
+      "value": 0.0,
+      "unit": "N m",
+      "allowable": 0.556,
+      "ratio": 0.0,
+      "allow_tag": "DERIVED",
+      "allow_src": "R4 cap: 10 N m / (3 x 6); recheck r6 H11"
+     }
+    ],
+    "nema17": [
+     {
+      "quantity": "shaft torque vs 12.1a hold bound",
+      "value": 0.0,
+      "unit": "N m",
+      "allowable": 0.59,
+      "ratio": 0.0,
+      "allow_tag": "DERIVED",
+      "allow_src": "12.1a bound: rod 10.62 = 3 x 0.59 x 6 (R12)"
+     }
+    ],
+    "box_bolts": [
+     {
+      "quantity": "tension per bolt (worst support)",
+      "value": 11.569,
+      "unit": "N",
+      "allowable": 4118.0,
+      "ratio": 0.003,
+      "allow_tag": "ASSUMED",
+      "allow_src": "M5 class 8.8 proof 580 MPa x 14.2 mm2, ISO 898-1, not on disk",
+      "shear_per_bolt_N": 4.6,
+      "R_in": 169.6,
+      "R_out": -23.1
+     }
+    ],
+    "lobe": [
+     {
+      "quantity": "cantilever r 200 to 254.83 bending",
+      "value": 0.881,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.006,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk",
+      "tip_load_N": 23.1,
+      "defl_mm": 0.0021
+     }
+    ],
+    "ring": [
+     {
+      "quantity": "plate between screws, SS beam chord 355.1",
+      "value": 7.738,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.056,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk",
+      "box_load_N": 146.5,
+      "defl_mm": 0.1967
+     }
+    ]
+   },
+   "sf": 2.0
+  },
+  "W_cf": {
+   "forces": {
+    "Vd": 81.87,
+    "Ftd": 0.0,
+    "Vi": 0.0,
+    "Fti": 0.0,
+    "dV": 0.0,
+    "thrust_d": 13.64,
+    "thrust_i": 0.0
+   },
+   "members": {
+    "drill_pinion": [
+     {
+      "quantity": "mesh: vertical / tangential / pinion axial (N)",
+      "value": 81.867,
+      "unit": "N",
+      "allowable": null,
+      "ratio": null,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle",
+      "tangential": 0.0,
+      "axial": 13.64,
+      "Fn_flank": 121.3
+     },
+     {
+      "quantity": "Lewis root stress (Y 0.296)",
+      "value": 3.668,
+      "unit": "MPa",
+      "allowable": 25.0,
+      "ratio": 0.147,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle"
+     }
+    ],
+    "iris_pinion": [
+     {
+      "quantity": "mesh: vertical / tangential / pinion axial (N)",
+      "value": 0.0,
+      "unit": "N",
+      "allowable": null,
+      "ratio": null,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle",
+      "tangential": 0.0,
+      "axial": 0.0,
+      "Fn_flank": 0.0
+     },
+     {
+      "quantity": "Lewis root stress (Y 0.296)",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 25.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle"
+     }
+    ],
+    "stub_d": [
+     {
+      "quantity": "bending at inner bushing",
+      "value": 14.781,
+      "unit": "MPa",
+      "allowable": 265.0,
+      "ratio": 0.056,
+      "allow_tag": "ASSUMED",
+      "allow_src": "1045 cold drawn Sy, ASTM A108; not on disk",
+      "defl_at_pinion_mm": 0.0076,
+      "M_Nm": 2.508,
+      "P_N": 81.9
+     }
+    ],
+    "stub_i": [
+     {
+      "quantity": "bending at inner bushing",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 265.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "1045 cold drawn Sy, ASTM A108; not on disk",
+      "defl_at_pinion_mm": 0.0,
+      "M_Nm": 0.0,
+      "P_N": 0.0
+     }
+    ],
+    "bush_d_in": [
+     {
+      "quantity": "pressure",
+      "value": 1.379,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.098,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 165.5,
+      "PV": 0.156,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "bush_d_out": [
+     {
+      "quantity": "pressure",
+      "value": 0.697,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.05,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 83.6,
+      "PV": 0.079,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "bush_i_in": [
+     {
+      "quantity": "pressure",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 0.0,
+      "PV": 0.0,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "bush_i_out": [
+     {
+      "quantity": "pressure",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 0.0,
+      "PV": 0.0,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "drill_hub": [
+     {
+      "quantity": "hub face on bushing flange (\u00d812-20)",
+      "value": 0.068,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.005,
+      "allow_tag": "ASSUMED",
+      "allow_src": "same as bush_p"
+     },
+     {
+      "quantity": "\u00d83 cross pin shear, hub to stub",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 189.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "hardened dowel, 0.577 x 655 (4140 Sy, Loftsman r6 rod basis)"
+     }
+    ],
+    "iris_hub": [
+     {
+      "quantity": "hub face on bushing flange (\u00d812-20)",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "same as bush_p"
+     },
+     {
+      "quantity": "\u00d83 cross pin shear, hub to stub",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 189.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "hardened dowel, 0.577 x 655 (4140 Sy, Loftsman r6 rod basis)"
+     }
+    ],
+    "column": [
+     {
+      "quantity": "out-of-plane bending at ring top (thrust)",
+      "value": 0.6,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.004,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     },
+     {
+      "quantity": "in-plane direct (bushing loads)",
+      "value": 0.276,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.002,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "bplate_out": [
+     {
+      "quantity": "in-plane direct (bushing loads)",
+      "value": 0.139,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.001,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "mplate": [
+     {
+      "quantity": "out-of-plane bending, motor weight",
+      "value": 1.264,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.009,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "side_plate_a": [
+     {
+      "quantity": "in-plane shear tying plates",
+      "value": 0.014,
+      "unit": "MPa",
+      "allowable": 79.626,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "side_plate_b": [
+     {
+      "quantity": "in-plane shear tying plates",
+      "value": 0.014,
+      "unit": "MPa",
+      "allowable": 79.626,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "coupling_d": [
+     {
+      "quantity": "torque",
+      "value": 0.0,
+      "unit": "N m",
+      "allowable": 1.5,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "jaw coupling \u00d825 class (Lovejoy L-050 rating), catalog not on disk"
+     }
+    ],
+    "coupling_i": [
+     {
+      "quantity": "torque",
+      "value": 0.0,
+      "unit": "N m",
+      "allowable": 1.5,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "jaw coupling \u00d825 class (Lovejoy L-050 rating), catalog not on disk"
+     }
+    ],
+    "nema23": [
+     {
+      "quantity": "shaft torque demand vs holding at R4 cap",
+      "value": 0.0,
+      "unit": "N m",
+      "allowable": 0.556,
+      "ratio": 0.0,
+      "allow_tag": "DERIVED",
+      "allow_src": "R4 cap: 10 N m / (3 x 6); recheck r6 H11"
+     }
+    ],
+    "nema17": [
+     {
+      "quantity": "shaft torque vs 12.1a hold bound",
+      "value": 0.0,
+      "unit": "N m",
+      "allowable": 0.59,
+      "ratio": 0.0,
+      "allow_tag": "DERIVED",
+      "allow_src": "12.1a bound: rod 10.62 = 3 x 0.59 x 6 (R12)"
+     }
+    ],
+    "box_bolts": [
+     {
+      "quantity": "tension per bolt (worst support)",
+      "value": 5.464,
+      "unit": "N",
+      "allowable": 4118.0,
+      "ratio": 0.001,
+      "allow_tag": "ASSUMED",
+      "allow_src": "M5 class 8.8 proof 580 MPa x 14.2 mm2, ISO 898-1, not on disk",
+      "shear_per_bolt_N": 3.4,
+      "R_in": 129.1,
+      "R_out": -10.9
+     }
+    ],
+    "lobe": [
+     {
+      "quantity": "cantilever r 200 to 254.83 bending",
+      "value": 0.416,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.003,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk",
+      "tip_load_N": 10.9,
+      "defl_mm": 0.001
+     }
+    ],
+    "ring": [
+     {
+      "quantity": "plate between screws, SS beam chord 355.1",
+      "value": 6.243,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.045,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk",
+      "box_load_N": 118.2,
+      "defl_mm": 0.1587
+     }
+    ]
+   },
+   "sf": 2.0
+  },
+  "WT": {
+   "forces": {
+    "Vd": 110.17,
+    "Ftd": 21.77,
+    "Vi": 0.0,
+    "Fti": 0.0,
+    "dV": 0.0,
+    "thrust_d": 19.66,
+    "thrust_i": 0.0
+   },
+   "members": {
+    "drill_pinion": [
+     {
+      "quantity": "mesh: vertical / tangential / pinion axial (N)",
+      "value": 110.167,
+      "unit": "N",
+      "allowable": null,
+      "ratio": null,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle",
+      "tangential": 21.77,
+      "axial": 19.66,
+      "Fn_flank": 174.9
+     },
+     {
+      "quantity": "Lewis root stress (Y 0.296)",
+      "value": 5.287,
+      "unit": "MPa",
+      "allowable": 25.0,
+      "ratio": 0.211,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle"
+     }
+    ],
+    "iris_pinion": [
+     {
+      "quantity": "mesh: vertical / tangential / pinion axial (N)",
+      "value": 0.0,
+      "unit": "N",
+      "allowable": null,
+      "ratio": null,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle",
+      "tangential": 0.0,
+      "axial": 0.0,
+      "Fn_flank": 0.0
+     },
+     {
+      "quantity": "Lewis root stress (Y 0.296)",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 25.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle"
+     }
+    ],
+    "stub_d": [
+     {
+      "quantity": "bending at inner bushing",
+      "value": 20.275,
+      "unit": "MPa",
+      "allowable": 265.0,
+      "ratio": 0.077,
+      "allow_tag": "ASSUMED",
+      "allow_src": "1045 cold drawn Sy, ASTM A108; not on disk",
+      "defl_at_pinion_mm": 0.0105,
+      "M_Nm": 3.44,
+      "P_N": 112.3
+     }
+    ],
+    "stub_i": [
+     {
+      "quantity": "bending at inner bushing",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 265.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "1045 cold drawn Sy, ASTM A108; not on disk",
+      "defl_at_pinion_mm": 0.0,
+      "M_Nm": 0.0,
+      "P_N": 0.0
+     }
+    ],
+    "bush_d_in": [
+     {
+      "quantity": "pressure",
+      "value": 1.891,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.135,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 227.0,
+      "PV": 0.214,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "bush_d_out": [
+     {
+      "quantity": "pressure",
+      "value": 0.955,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.068,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 114.7,
+      "PV": 0.108,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "bush_i_in": [
+     {
+      "quantity": "pressure",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 0.0,
+      "PV": 0.0,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "bush_i_out": [
+     {
+      "quantity": "pressure",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 0.0,
+      "PV": 0.0,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "drill_hub": [
+     {
+      "quantity": "hub face on bushing flange (\u00d812-20)",
+      "value": 0.098,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.007,
+      "allow_tag": "ASSUMED",
+      "allow_src": "same as bush_p"
+     },
+     {
+      "quantity": "\u00d83 cross pin shear, hub to stub",
+      "value": 3.277,
+      "unit": "MPa",
+      "allowable": 189.0,
+      "ratio": 0.017,
+      "allow_tag": "ASSUMED",
+      "allow_src": "hardened dowel, 0.577 x 655 (4140 Sy, Loftsman r6 rod basis)"
+     }
+    ],
+    "iris_hub": [
+     {
+      "quantity": "hub face on bushing flange (\u00d812-20)",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "same as bush_p"
+     },
+     {
+      "quantity": "\u00d83 cross pin shear, hub to stub",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 189.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "hardened dowel, 0.577 x 655 (4140 Sy, Loftsman r6 rod basis)"
+     }
+    ],
+    "column": [
+     {
+      "quantity": "out-of-plane bending at ring top (thrust)",
+      "value": 0.865,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.006,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     },
+     {
+      "quantity": "in-plane direct (bushing loads)",
+      "value": 0.378,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.003,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "bplate_out": [
+     {
+      "quantity": "in-plane direct (bushing loads)",
+      "value": 0.191,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.001,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "mplate": [
+     {
+      "quantity": "out-of-plane bending, motor weight",
+      "value": 1.264,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.009,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "side_plate_a": [
+     {
+      "quantity": "in-plane shear tying plates",
+      "value": 0.044,
+      "unit": "MPa",
+      "allowable": 79.626,
+      "ratio": 0.001,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "side_plate_b": [
+     {
+      "quantity": "in-plane shear tying plates",
+      "value": 0.044,
+      "unit": "MPa",
+      "allowable": 79.626,
+      "ratio": 0.001,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "coupling_d": [
+     {
+      "quantity": "torque",
+      "value": 0.556,
+      "unit": "N m",
+      "allowable": 1.5,
+      "ratio": 0.371,
+      "allow_tag": "ASSUMED",
+      "allow_src": "jaw coupling \u00d825 class (Lovejoy L-050 rating), catalog not on disk"
+     }
+    ],
+    "coupling_i": [
+     {
+      "quantity": "torque",
+      "value": 0.0,
+      "unit": "N m",
+      "allowable": 1.5,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "jaw coupling \u00d825 class (Lovejoy L-050 rating), catalog not on disk"
+     }
+    ],
+    "nema23": [
+     {
+      "quantity": "shaft torque demand vs holding at R4 cap",
+      "value": 0.556,
+      "unit": "N m",
+      "allowable": 0.556,
+      "ratio": 1.0,
+      "allow_tag": "DERIVED",
+      "allow_src": "R4 cap: 10 N m / (3 x 6); recheck r6 H11"
+     }
+    ],
+    "nema17": [
+     {
+      "quantity": "shaft torque vs 12.1a hold bound",
+      "value": 0.0,
+      "unit": "N m",
+      "allowable": 0.59,
+      "ratio": 0.0,
+      "allow_tag": "DERIVED",
+      "allow_src": "12.1a bound: rod 10.62 = 3 x 0.59 x 6 (R12)"
+     }
+    ],
+    "box_bolts": [
+     {
+      "quantity": "tension per bolt (worst support)",
+      "value": 11.569,
+      "unit": "N",
+      "allowable": 4118.0,
+      "ratio": 0.003,
+      "allow_tag": "ASSUMED",
+      "allow_src": "M5 class 8.8 proof 580 MPa x 14.2 mm2, ISO 898-1, not on disk",
+      "shear_per_bolt_N": 10.4,
+      "R_in": 169.6,
+      "R_out": -23.1
+     }
+    ],
+    "lobe": [
+     {
+      "quantity": "cantilever r 200 to 254.83 bending",
+      "value": 0.881,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.006,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk",
+      "tip_load_N": 23.1,
+      "defl_mm": 0.0021
+     }
+    ],
+    "ring": [
+     {
+      "quantity": "plate between screws, SS beam chord 355.1",
+      "value": 7.738,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.056,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk",
+      "box_load_N": 146.5,
+      "defl_mm": 0.1967
+     }
+    ]
+   },
+   "sf": 2.0
+  },
+  "WTI": {
+   "forces": {
+    "Vd": 110.17,
+    "Ftd": 21.77,
+    "Vi": 8.3,
+    "Fti": 23.11,
+    "dV": 0.0,
+    "thrust_d": 19.66,
+    "thrust_i": 1.38
+   },
+   "members": {
+    "drill_pinion": [
+     {
+      "quantity": "mesh: vertical / tangential / pinion axial (N)",
+      "value": 110.167,
+      "unit": "N",
+      "allowable": null,
+      "ratio": null,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle",
+      "tangential": 21.77,
+      "axial": 19.66,
+      "Fn_flank": 174.9
+     },
+     {
+      "quantity": "Lewis root stress (Y 0.296)",
+      "value": 5.287,
+      "unit": "MPa",
+      "allowable": 25.0,
+      "ratio": 0.211,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle"
+     }
+    ],
+    "iris_pinion": [
+     {
+      "quantity": "mesh: vertical / tangential / pinion axial (N)",
+      "value": 8.296,
+      "unit": "N",
+      "allowable": null,
+      "ratio": null,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle",
+      "tangential": 23.11,
+      "axial": 1.38,
+      "Fn_flank": 24.6
+     },
+     {
+      "quantity": "Lewis root stress (Y 0.296)",
+      "value": 0.743,
+      "unit": "MPa",
+      "allowable": 25.0,
+      "ratio": 0.03,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle"
+     }
+    ],
+    "stub_d": [
+     {
+      "quantity": "bending at inner bushing",
+      "value": 20.275,
+      "unit": "MPa",
+      "allowable": 265.0,
+      "ratio": 0.077,
+      "allow_tag": "ASSUMED",
+      "allow_src": "1045 cold drawn Sy, ASTM A108; not on disk",
+      "defl_at_pinion_mm": 0.0105,
+      "M_Nm": 3.44,
+      "P_N": 112.3
+     }
+    ],
+    "stub_i": [
+     {
+      "quantity": "bending at inner bushing",
+      "value": 4.433,
+      "unit": "MPa",
+      "allowable": 265.0,
+      "ratio": 0.017,
+      "allow_tag": "ASSUMED",
+      "allow_src": "1045 cold drawn Sy, ASTM A108; not on disk",
+      "defl_at_pinion_mm": 0.0023,
+      "M_Nm": 0.752,
+      "P_N": 24.6
+     }
+    ],
+    "bush_d_in": [
+     {
+      "quantity": "pressure",
+      "value": 1.891,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.135,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 227.0,
+      "PV": 0.214,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "bush_d_out": [
+     {
+      "quantity": "pressure",
+      "value": 0.955,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.068,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 114.7,
+      "PV": 0.108,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "bush_i_in": [
+     {
+      "quantity": "pressure",
+      "value": 0.413,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.03,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 49.6,
+      "PV": 0.047,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "bush_i_out": [
+     {
+      "quantity": "pressure",
+      "value": 0.209,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.015,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 25.1,
+      "PV": 0.024,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "drill_hub": [
+     {
+      "quantity": "hub face on bushing flange (\u00d812-20)",
+      "value": 0.098,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.007,
+      "allow_tag": "ASSUMED",
+      "allow_src": "same as bush_p"
+     },
+     {
+      "quantity": "\u00d83 cross pin shear, hub to stub",
+      "value": 3.277,
+      "unit": "MPa",
+      "allowable": 189.0,
+      "ratio": 0.017,
+      "allow_tag": "ASSUMED",
+      "allow_src": "hardened dowel, 0.577 x 655 (4140 Sy, Loftsman r6 rod basis)"
+     }
+    ],
+    "iris_hub": [
+     {
+      "quantity": "hub face on bushing flange (\u00d812-20)",
+      "value": 0.007,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "same as bush_p"
+     },
+     {
+      "quantity": "\u00d83 cross pin shear, hub to stub",
+      "value": 3.478,
+      "unit": "MPa",
+      "allowable": 189.0,
+      "ratio": 0.018,
+      "allow_tag": "ASSUMED",
+      "allow_src": "hardened dowel, 0.577 x 655 (4140 Sy, Loftsman r6 rod basis)"
+     }
+    ],
+    "column": [
+     {
+      "quantity": "out-of-plane bending at ring top (thrust)",
+      "value": 1.053,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.008,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     },
+     {
+      "quantity": "in-plane direct (bushing loads)",
+      "value": 0.461,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.003,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "bplate_out": [
+     {
+      "quantity": "in-plane direct (bushing loads)",
+      "value": 0.233,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.002,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "mplate": [
+     {
+      "quantity": "out-of-plane bending, motor weight",
+      "value": 1.264,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.009,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "side_plate_a": [
+     {
+      "quantity": "in-plane shear tying plates",
+      "value": 0.07,
+      "unit": "MPa",
+      "allowable": 79.626,
+      "ratio": 0.001,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "side_plate_b": [
+     {
+      "quantity": "in-plane shear tying plates",
+      "value": 0.07,
+      "unit": "MPa",
+      "allowable": 79.626,
+      "ratio": 0.001,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "coupling_d": [
+     {
+      "quantity": "torque",
+      "value": 0.556,
+      "unit": "N m",
+      "allowable": 1.5,
+      "ratio": 0.371,
+      "allow_tag": "ASSUMED",
+      "allow_src": "jaw coupling \u00d825 class (Lovejoy L-050 rating), catalog not on disk"
+     }
+    ],
+    "coupling_i": [
+     {
+      "quantity": "torque",
+      "value": 0.59,
+      "unit": "N m",
+      "allowable": 1.5,
+      "ratio": 0.393,
+      "allow_tag": "ASSUMED",
+      "allow_src": "jaw coupling \u00d825 class (Lovejoy L-050 rating), catalog not on disk"
+     }
+    ],
+    "nema23": [
+     {
+      "quantity": "shaft torque demand vs holding at R4 cap",
+      "value": 0.556,
+      "unit": "N m",
+      "allowable": 0.556,
+      "ratio": 1.0,
+      "allow_tag": "DERIVED",
+      "allow_src": "R4 cap: 10 N m / (3 x 6); recheck r6 H11"
+     }
+    ],
+    "nema17": [
+     {
+      "quantity": "shaft torque vs 12.1a hold bound",
+      "value": 0.59,
+      "unit": "N m",
+      "allowable": 0.59,
+      "ratio": 1.0,
+      "allow_tag": "DERIVED",
+      "allow_src": "12.1a bound: rod 10.62 = 3 x 0.59 x 6 (R12)"
+     }
+    ],
+    "box_bolts": [
+     {
+      "quantity": "tension per bolt (worst support)",
+      "value": 9.779,
+      "unit": "N",
+      "allowable": 4118.0,
+      "ratio": 0.002,
+      "allow_tag": "ASSUMED",
+      "allow_src": "M5 class 8.8 proof 580 MPa x 14.2 mm2, ISO 898-1, not on disk",
+      "shear_per_bolt_N": 16.5,
+      "R_in": 157.7,
+      "R_out": -19.6
+     }
+    ],
+    "lobe": [
+     {
+      "quantity": "cantilever r 200 to 254.83 bending",
+      "value": 0.745,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.005,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk",
+      "tip_load_N": 19.6,
+      "defl_mm": 0.0018
+     }
+    ],
+    "ring": [
+     {
+      "quantity": "plate between screws, SS beam chord 355.1",
+      "value": 7.3,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.053,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk",
+      "box_load_N": 138.2,
+      "defl_mm": 0.1855
+     }
+    ]
+   },
+   "sf": 2.0
+  },
+  "WTIL": {
+   "forces": {
+    "Vd": 500.28,
+    "Ftd": 21.77,
+    "Vi": 288.24,
+    "Fti": 23.11,
+    "dV": 390.11,
+    "thrust_d": 84.68,
+    "thrust_i": 48.04
+   },
+   "members": {
+    "drill_pinion": [
+     {
+      "quantity": "mesh: vertical / tangential / pinion axial (N)",
+      "value": 500.279,
+      "unit": "N",
+      "allowable": null,
+      "ratio": null,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle",
+      "tangential": 21.77,
+      "axial": 84.68,
+      "Fn_flank": 753.0
+     },
+     {
+      "quantity": "Lewis root stress (Y 0.296)",
+      "value": 22.768,
+      "unit": "MPa",
+      "allowable": 25.0,
+      "ratio": 0.911,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle"
+     }
+    ],
+    "iris_pinion": [
+     {
+      "quantity": "mesh: vertical / tangential / pinion axial (N)",
+      "value": 288.241,
+      "unit": "N",
+      "allowable": null,
+      "ratio": null,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle",
+      "tangential": 23.11,
+      "axial": 48.04,
+      "Fn_flank": 439.5
+     },
+     {
+      "quantity": "Lewis root stress (Y 0.296)",
+      "value": 13.288,
+      "unit": "MPa",
+      "allowable": 25.0,
+      "ratio": 0.532,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle"
+     }
+    ],
+    "stub_d": [
+     {
+      "quantity": "bending at inner bushing",
+      "value": 90.409,
+      "unit": "MPa",
+      "allowable": 265.0,
+      "ratio": 0.341,
+      "allow_tag": "ASSUMED",
+      "allow_src": "1045 cold drawn Sy, ASTM A108; not on disk",
+      "defl_at_pinion_mm": 0.0466,
+      "M_Nm": 15.338,
+      "P_N": 500.8
+     }
+    ],
+    "stub_i": [
+     {
+      "quantity": "bending at inner bushing",
+      "value": 52.208,
+      "unit": "MPa",
+      "allowable": 265.0,
+      "ratio": 0.197,
+      "allow_tag": "ASSUMED",
+      "allow_src": "1045 cold drawn Sy, ASTM A108; not on disk",
+      "defl_at_pinion_mm": 0.0269,
+      "M_Nm": 8.857,
+      "P_N": 289.2
+     }
+    ],
+    "bush_d_in": [
+     {
+      "quantity": "pressure",
+      "value": 8.433,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.602,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 1012.0,
+      "PV": 0.954,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "bush_d_out": [
+     {
+      "quantity": "pressure",
+      "value": 4.26,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.304,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 511.3,
+      "PV": 0.482,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "bush_i_in": [
+     {
+      "quantity": "pressure",
+      "value": 4.87,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.348,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 584.4,
+      "PV": 0.551,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "bush_i_out": [
+     {
+      "quantity": "pressure",
+      "value": 2.46,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.176,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 295.2,
+      "PV": 0.278,
+      "PV_allow": 1.75,
+      "PV_gated": true
+     }
+    ],
+    "drill_hub": [
+     {
+      "quantity": "hub face on bushing flange (\u00d812-20)",
+      "value": 0.421,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.03,
+      "allow_tag": "ASSUMED",
+      "allow_src": "same as bush_p"
+     },
+     {
+      "quantity": "\u00d83 cross pin shear, hub to stub",
+      "value": 3.277,
+      "unit": "MPa",
+      "allowable": 189.0,
+      "ratio": 0.017,
+      "allow_tag": "ASSUMED",
+      "allow_src": "hardened dowel, 0.577 x 655 (4140 Sy, Loftsman r6 rod basis)"
+     }
+    ],
+    "iris_hub": [
+     {
+      "quantity": "hub face on bushing flange (\u00d812-20)",
+      "value": 0.239,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.017,
+      "allow_tag": "ASSUMED",
+      "allow_src": "same as bush_p"
+     },
+     {
+      "quantity": "\u00d83 cross pin shear, hub to stub",
+      "value": 3.478,
+      "unit": "MPa",
+      "allowable": 189.0,
+      "ratio": 0.018,
+      "allow_tag": "ASSUMED",
+      "allow_src": "hardened dowel, 0.577 x 655 (4140 Sy, Loftsman r6 rod basis)"
+     }
+    ],
+    "column": [
+     {
+      "quantity": "out-of-plane bending at ring top (thrust)",
+      "value": 10.255,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.074,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     },
+     {
+      "quantity": "in-plane direct (bushing loads)",
+      "value": 2.661,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.019,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "bplate_out": [
+     {
+      "quantity": "in-plane direct (bushing loads)",
+      "value": 1.344,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.01,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "mplate": [
+     {
+      "quantity": "out-of-plane bending, motor weight",
+      "value": 1.264,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.009,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "side_plate_a": [
+     {
+      "quantity": "in-plane shear tying plates",
+      "value": 0.187,
+      "unit": "MPa",
+      "allowable": 79.626,
+      "ratio": 0.002,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "side_plate_b": [
+     {
+      "quantity": "in-plane shear tying plates",
+      "value": 0.187,
+      "unit": "MPa",
+      "allowable": 79.626,
+      "ratio": 0.002,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "coupling_d": [
+     {
+      "quantity": "torque",
+      "value": 0.556,
+      "unit": "N m",
+      "allowable": 1.5,
+      "ratio": 0.371,
+      "allow_tag": "ASSUMED",
+      "allow_src": "jaw coupling \u00d825 class (Lovejoy L-050 rating), catalog not on disk"
+     }
+    ],
+    "coupling_i": [
+     {
+      "quantity": "torque",
+      "value": 0.59,
+      "unit": "N m",
+      "allowable": 1.5,
+      "ratio": 0.393,
+      "allow_tag": "ASSUMED",
+      "allow_src": "jaw coupling \u00d825 class (Lovejoy L-050 rating), catalog not on disk"
+     }
+    ],
+    "nema23": [
+     {
+      "quantity": "shaft torque demand vs holding at R4 cap",
+      "value": 1.382,
+      "unit": "N m",
+      "allowable": 0.556,
+      "ratio": 2.485,
+      "allow_tag": "DERIVED",
+      "allow_src": "R4 cap: 10 N m / (3 x 6); recheck r6 H11"
+     }
+    ],
+    "nema17": [
+     {
+      "quantity": "shaft torque vs 12.1a hold bound",
+      "value": 0.59,
+      "unit": "N m",
+      "allowable": 0.59,
+      "ratio": 1.0,
+      "allow_tag": "DERIVED",
+      "allow_src": "12.1a bound: rod 10.62 = 3 x 0.59 x 6 (R12)"
+     }
+    ],
+    "box_bolts": [
+     {
+      "quantity": "tension per bolt (worst support)",
+      "value": 33.542,
+      "unit": "N",
+      "allowable": 4118.0,
+      "ratio": 0.008,
+      "allow_tag": "ASSUMED",
+      "allow_src": "M5 class 8.8 proof 580 MPa x 14.2 mm2, ISO 898-1, not on disk",
+      "shear_per_bolt_N": 44.4,
+      "R_in": 315.4,
+      "R_out": -67.1
+     }
+    ],
+    "lobe": [
+     {
+      "quantity": "cantilever r 200 to 254.83 bending",
+      "value": 2.554,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.019,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk",
+      "tip_load_N": 67.1,
+      "defl_mm": 0.0062
+     }
+    ],
+    "ring": [
+     {
+      "quantity": "plate between screws, SS beam chord 355.1",
+      "value": 13.121,
+      "unit": "MPa",
+      "allowable": 138.0,
+      "ratio": 0.095,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk",
+      "box_load_N": 248.3,
+      "defl_mm": 0.3335
+     }
+    ]
+   },
+   "sf": 2.0
+  },
+  "F": {
+   "forces": {
+    "Vd": 0.0,
+    "Ftd": 0.0,
+    "Vi": 319.3,
+    "Fti": 23.11,
+    "dV": 0.0,
+    "thrust_d": 0.0,
+    "thrust_i": 53.21
+   },
+   "members": {
+    "drill_pinion": [
+     {
+      "quantity": "mesh: vertical / tangential / pinion axial (N)",
+      "value": 0.0,
+      "unit": "N",
+      "allowable": null,
+      "ratio": null,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle",
+      "tangential": 0.0,
+      "axial": 0.0,
+      "Fn_flank": 0.0
+     },
+     {
+      "quantity": "Lewis root stress (Y 0.296)",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 50.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle"
+     }
+    ],
+    "iris_pinion": [
+     {
+      "quantity": "mesh: vertical / tangential / pinion axial (N)",
+      "value": 319.296,
+      "unit": "N",
+      "allowable": null,
+      "ratio": null,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle",
+      "tangential": 23.11,
+      "axial": 53.21,
+      "Fn_flank": 485.5
+     },
+     {
+      "quantity": "Lewis root stress (Y 0.296)",
+      "value": 14.679,
+      "unit": "MPa",
+      "allowable": 50.0,
+      "ratio": 0.294,
+      "allow_tag": "ASSUMED",
+      "allow_src": "CF-PC tensile, worst gear material pending item 7 (3d); datasheet would settle"
+     }
+    ],
+    "stub_d": [
+     {
+      "quantity": "bending at inner bushing",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 530.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "1045 cold drawn Sy, ASTM A108; not on disk",
+      "defl_at_pinion_mm": 0.0,
+      "M_Nm": 0.0,
+      "P_N": 0.0
+     }
+    ],
+    "stub_i": [
+     {
+      "quantity": "bending at inner bushing",
+      "value": 57.799,
+      "unit": "MPa",
+      "allowable": 530.0,
+      "ratio": 0.109,
+      "allow_tag": "ASSUMED",
+      "allow_src": "1045 cold drawn Sy, ASTM A108; not on disk",
+      "defl_at_pinion_mm": 0.0298,
+      "M_Nm": 9.805,
+      "P_N": 320.1
+     }
+    ],
+    "bush_d_in": [
+     {
+      "quantity": "pressure",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 0.0,
+      "PV": 0.0,
+      "PV_allow": 1.75,
+      "PV_gated": false
+     }
+    ],
+    "bush_d_out": [
+     {
+      "quantity": "pressure",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 0.0,
+      "PV": 0.0,
+      "PV_allow": 1.75,
+      "PV_gated": false
+     }
+    ],
+    "bush_i_in": [
+     {
+      "quantity": "pressure",
+      "value": 5.391,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.385,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 647.0,
+      "PV": 0.61,
+      "PV_allow": 1.75,
+      "PV_gated": false
+     }
+    ],
+    "bush_i_out": [
+     {
+      "quantity": "pressure",
+      "value": 2.724,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.195,
+      "allow_tag": "ASSUMED",
+      "allow_src": "sintered bronze catalog class, fit r6 l.187; bushing catalog would settle",
+      "load_N": 326.8,
+      "PV": 0.308,
+      "PV_allow": 1.75,
+      "PV_gated": false
+     }
+    ],
+    "drill_hub": [
+     {
+      "quantity": "hub face on bushing flange (\u00d812-20)",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "same as bush_p"
+     },
+     {
+      "quantity": "\u00d83 cross pin shear, hub to stub",
+      "value": 0.0,
+      "unit": "MPa",
+      "allowable": 378.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "hardened dowel, 0.577 x 655 (4140 Sy, Loftsman r6 rod basis)"
+     }
+    ],
+    "iris_hub": [
+     {
+      "quantity": "hub face on bushing flange (\u00d812-20)",
+      "value": 0.265,
+      "unit": "MPa",
+      "allowable": 14.0,
+      "ratio": 0.019,
+      "allow_tag": "ASSUMED",
+      "allow_src": "same as bush_p"
+     },
+     {
+      "quantity": "\u00d83 cross pin shear, hub to stub",
+      "value": 3.478,
+      "unit": "MPa",
+      "allowable": 378.0,
+      "ratio": 0.009,
+      "allow_tag": "ASSUMED",
+      "allow_src": "hardened dowel, 0.577 x 655 (4140 Sy, Loftsman r6 rod basis)"
+     }
+    ],
+    "column": [
+     {
+      "quantity": "out-of-plane bending at ring top (thrust)",
+      "value": 7.232,
+      "unit": "MPa",
+      "allowable": 276.0,
+      "ratio": 0.026,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     },
+     {
+      "quantity": "in-plane direct (bushing loads)",
+      "value": 1.078,
+      "unit": "MPa",
+      "allowable": 276.0,
+      "ratio": 0.004,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "bplate_out": [
+     {
+      "quantity": "in-plane direct (bushing loads)",
+      "value": 0.545,
+      "unit": "MPa",
+      "allowable": 276.0,
+      "ratio": 0.002,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "mplate": [
+     {
+      "quantity": "out-of-plane bending, motor weight",
+      "value": 1.264,
+      "unit": "MPa",
+      "allowable": 276.0,
+      "ratio": 0.005,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "side_plate_a": [
+     {
+      "quantity": "in-plane shear tying plates",
+      "value": 0.081,
+      "unit": "MPa",
+      "allowable": 159.252,
+      "ratio": 0.001,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "side_plate_b": [
+     {
+      "quantity": "in-plane shear tying plates",
+      "value": 0.081,
+      "unit": "MPa",
+      "allowable": 159.252,
+      "ratio": 0.001,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk"
+     }
+    ],
+    "coupling_d": [
+     {
+      "quantity": "torque",
+      "value": 0.0,
+      "unit": "N m",
+      "allowable": 3.0,
+      "ratio": 0.0,
+      "allow_tag": "ASSUMED",
+      "allow_src": "jaw coupling \u00d825 class (Lovejoy L-050 rating), catalog not on disk"
+     }
+    ],
+    "coupling_i": [
+     {
+      "quantity": "torque",
+      "value": 0.59,
+      "unit": "N m",
+      "allowable": 3.0,
+      "ratio": 0.197,
+      "allow_tag": "ASSUMED",
+      "allow_src": "jaw coupling \u00d825 class (Lovejoy L-050 rating), catalog not on disk"
+     }
+    ],
+    "nema23": [
+     {
+      "quantity": "shaft torque demand vs holding at R4 cap",
+      "value": 0.0,
+      "unit": "N m",
+      "allowable": 0.556,
+      "ratio": 0.0,
+      "allow_tag": "DERIVED",
+      "allow_src": "R4 cap: 10 N m / (3 x 6); recheck r6 H11"
+     }
+    ],
+    "nema17": [
+     {
+      "quantity": "shaft torque vs 12.1a hold bound",
+      "value": 0.59,
+      "unit": "N m",
+      "allowable": 0.59,
+      "ratio": 1.0,
+      "allow_tag": "DERIVED",
+      "allow_src": "12.1a bound: rod 10.62 = 3 x 0.59 x 6 (R12)"
+     }
+    ],
+    "box_bolts": [
+     {
+      "quantity": "tension per bolt (worst support)",
+      "value": 222.568,
+      "unit": "N",
+      "allowable": 8236.0,
+      "ratio": 0.027,
+      "allow_tag": "ASSUMED",
+      "allow_src": "M5 class 8.8 proof 580 MPa x 14.2 mm2, ISO 898-1, not on disk",
+      "shear_per_bolt_N": 19.1,
+      "R_in": -445.1,
+      "R_out": 162.1
+     }
+    ],
+    "lobe": [
+     {
+      "quantity": "cantilever r 200 to 254.83 bending",
+      "value": 6.174,
+      "unit": "MPa",
+      "allowable": 276.0,
+      "ratio": 0.022,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk",
+      "tip_load_N": 162.1,
+      "defl_mm": 0.015
+     }
+    ],
+    "ring": [
+     {
+      "quantity": "plate between screws, SS beam chord 355.1",
+      "value": 14.953,
+      "unit": "MPa",
+      "allowable": 276.0,
+      "ratio": 0.054,
+      "allow_tag": "ASSUMED",
+      "allow_src": "6061-T6 Sy; ASM Handbook vol 2 / MatWeb, not on disk",
+      "box_load_N": 283.0,
+      "defl_mm": 0.38
+     }
+    ]
+   },
+   "sf": 1.0
+  }
+ },
+ "fit_check_WT_bush_d_in_N": 227.0,
+ "fit_check_W_bush_d_in_N": 222.6,
+ "coax": {
+  "k_s_req_840_N_per_um": 22.5,
+  "terms": {
+   "bevel_axial_runout": {
+    "frame": "drill",
+    "tip": 0.1463,
+    "inp": 0.05,
+    "tag": "ASSUMED",
+    "src": "ISO 17485 grade 8 class for m 3.5, d 336; not on disk",
+    "how": "wobble amplitude Fr/2 over r 153.2, x 896.5"
+   },
+   "bevel_radial_ecc": {
+    "frame": "drill",
+    "tip": 0.025,
+    "inp": 0.05,
+    "tag": "ASSUMED",
+    "src": "same",
+    "how": "eccentricity Fr/2, 1:1 at tip"
+   },
+   "pinion_angle_error": {
+    "frame": "ring_cyc",
+    "tip": 0.0267,
+    "inp": 0.0401,
+    "tag": "ASSUMED",
+    "src": "hybrid stepper step accuracy 5 percent (R5 placeholder class), catalog not on disk",
+    "how": "one pinion off: ring translation 2/3 e"
+   },
+   "bushing_clearance_diff": {
+    "frame": "ring",
+    "tip": 0.2136,
+    "inp": 0.0548,
+    "tag": "ASSUMED",
+    "src": "\u00d812 F7 bore / h7 shaft, clearance 0.016 to 0.052, ISO 286; bushing catalog would settle",
+    "how": "dz/(1.5 r) x 896.5"
+   },
+   "tooth_thickness_diff": {
+    "frame": "ring",
+    "tip": 0.2711,
+    "inp": 0.0695,
+    "tag": "ASSUMED",
+    "src": "tooth thickness tolerance 0.05 per pinion, ISO 23509 class; 1.39 axial per unit (fit r6)",
+    "how": "dz/(1.5 r) x 896.5"
+   },
+   "pinion_axis_height": {
+    "frame": "ring",
+    "tip": 0.156,
+    "inp": 0.04,
+    "tag": "ASSUMED",
+    "src": "bushing bore position +/-0.02 in each box, box seat on ring",
+    "how": "dz/(1.5 r) x 896.5"
+   },
+   "pinion_axial_position": {
+    "frame": "ring",
+    "tip": 0.065,
+    "inp": 0.0167,
+    "tag": "ASSUMED",
+    "src": "hub face / flange 1.5 +/-0.05; dz = d_e_r tan gamma",
+    "how": "dz/(1.5 r) x 896.5"
+   },
+   "wear_diff": {
+    "frame": "ring",
+    "tip": 0.0542,
+    "inp": 0.0139,
+    "tag": "DECLARED",
+    "src": "B1 case 0.01 wear difference (test plan T12b-8)",
+    "how": "dz/(1.5 r) x 896.5"
+   }
+  },
+  "e_rot": 0.1713,
+  "e_cyc": 0.0267,
+  "e_static": 0.7599,
+  "asis": {
+   "lateral": {
+    "k_m": 128.58,
+    "u": 0.7777,
+    "theta": -0.0037,
+    "tip_rigid": 4.095,
+    "bend": 0.0841,
+    "tip": 4.1791,
+    "H_mesh": 100.0,
+    "R_stab": 0.0,
+    "dV": 390.1119,
+    "n23_demand": 1.0009
+   },
+   "clamp_play_mm": 0.3273,
+   "tilt_play_tip": 1.277,
+   "de_L": 5.456,
+   "e_a_WT": 0.9579,
+   "e_a_WTIL": 6.414,
+   "e_b_WT": 0.896,
+   "e_b_WTIL": 6.352,
+   "e_b_chain_WTIL": 6.805,
+   "liftoff_L_steel": 28.2,
+   "liftoff_L_cfpc": 21.0,
+   "skip_L_running": 46.1,
+   "skip_L_idle": 67.3,
+   "barrel_bend_800": 0.0598
+  },
+  "stabilizer": {
+   "z-540_k5": {
+    "z_s": -540.0,
+    "k_s_N_per_um": 5.0,
+    "lever_ratio": 0.4334,
+    "e_rot": 0.0734,
+    "e_static": 0.3393,
+    "de_L": 0.3109,
+    "roller_load_N": 142.7,
+    "mesh_lateral_N": -42.65,
+    "dV_pinion_N": 74.8,
+    "n23_demand_Nm": 0.527,
+    "bend": 0.0068,
+    "e_a_WT": 0.4127,
+    "e_a_WTIL": 0.7236,
+    "e_b": 0.9577,
+    "e_b_chain": 1.4107,
+    "e_a_tipset_WT": 0.0834,
+    "e_a_tipset_WTIL": 0.3943
+   },
+   "z-540_k20": {
+    "z_s": -540.0,
+    "k_s_N_per_um": 20.0,
+    "lever_ratio": 0.4334,
+    "e_rot": 0.0734,
+    "e_static": 0.3393,
+    "de_L": 0.2801,
+    "roller_load_N": 143.8,
+    "mesh_lateral_N": -43.81,
+    "dV_pinion_N": 72.2,
+    "n23_demand_Nm": 0.537,
+    "bend": 0.0068,
+    "e_a_WT": 0.4127,
+    "e_a_WTIL": 0.6928,
+    "e_b": 0.9269,
+    "e_b_chain": 1.3799,
+    "e_a_tipset_WT": 0.0834,
+    "e_a_tipset_WTIL": 0.3635
+   },
+   "z-540_k50": {
+    "z_s": -540.0,
+    "k_s_N_per_um": 50.0,
+    "lever_ratio": 0.4334,
+    "e_rot": 0.0734,
+    "e_static": 0.3393,
+    "de_L": 0.2739,
+    "roller_load_N": 144.0,
+    "mesh_lateral_N": -44.05,
+    "dV_pinion_N": 71.7,
+    "n23_demand_Nm": 0.539,
+    "bend": 0.0068,
+    "e_a_WT": 0.4127,
+    "e_a_WTIL": 0.6866,
+    "e_b": 0.9207,
+    "e_b_chain": 1.3737,
+    "e_a_tipset_WT": 0.0834,
+    "e_a_tipset_WTIL": 0.3573
+   },
+   "z-740_k5": {
+    "z_s": -740.0,
+    "k_s_N_per_um": 5.0,
+    "lever_ratio": 0.2103,
+    "e_rot": 0.0408,
+    "e_static": 0.1698,
+    "de_L": 0.0691,
+    "roller_load_N": 118.5,
+    "mesh_lateral_N": -18.52,
+    "dV_pinion_N": 25.0,
+    "n23_demand_Nm": 0.328,
+    "bend": 0.0008,
+    "e_a_WT": 0.2105,
+    "e_a_WTIL": 0.2797,
+    "e_b": 0.6507,
+    "e_b_chain": 1.1037,
+    "e_a_tipset_WT": 0.0508,
+    "e_a_tipset_WTIL": 0.1199
+   },
+   "z-740_k20": {
+    "z_s": -740.0,
+    "k_s_N_per_um": 20.0,
+    "lever_ratio": 0.2103,
+    "e_rot": 0.0408,
+    "e_static": 0.1698,
+    "de_L": 0.048,
+    "roller_load_N": 119.1,
+    "mesh_lateral_N": -19.14,
+    "dV_pinion_N": 23.1,
+    "n23_demand_Nm": 0.333,
+    "bend": 0.0008,
+    "e_a_WT": 0.2105,
+    "e_a_WTIL": 0.2585,
+    "e_b": 0.6295,
+    "e_b_chain": 1.0825,
+    "e_a_tipset_WT": 0.0508,
+    "e_a_tipset_WTIL": 0.0987
+   },
+   "z-740_k50": {
+    "z_s": -740.0,
+    "k_s_N_per_um": 50.0,
+    "lever_ratio": 0.2103,
+    "e_rot": 0.0408,
+    "e_static": 0.1698,
+    "de_L": 0.0437,
+    "roller_load_N": 119.3,
+    "mesh_lateral_N": -19.27,
+    "dV_pinion_N": 22.7,
+    "n23_demand_Nm": 0.334,
+    "bend": 0.0008,
+    "e_a_WT": 0.2105,
+    "e_a_WTIL": 0.2542,
+    "e_b": 0.6252,
+    "e_b_chain": 1.0782,
+    "e_a_tipset_WT": 0.0508,
+    "e_a_tipset_WTIL": 0.0945
+   },
+   "z-840_k5": {
+    "z_s": -840.0,
+    "k_s_N_per_um": 5.0,
+    "lever_ratio": 0.0987,
+    "e_rot": 0.0244,
+    "e_static": 0.085,
+    "de_L": 0.0307,
+    "roller_load_N": 107.9,
+    "mesh_lateral_N": -7.88,
+    "dV_pinion_N": 10.8,
+    "n23_demand_Nm": 0.24,
+    "bend": 0.0001,
+    "e_a_WT": 0.1095,
+    "e_a_WTIL": 0.1402,
+    "e_b": 0.5796,
+    "e_b_chain": 1.0326,
+    "e_a_tipset_WT": 0.0344,
+    "e_a_tipset_WTIL": 0.0652
+   },
+   "z-840_k20": {
+    "z_s": -840.0,
+    "k_s_N_per_um": 20.0,
+    "lever_ratio": 0.0987,
+    "e_rot": 0.0244,
+    "e_static": 0.085,
+    "de_L": 0.0132,
+    "roller_load_N": 108.3,
+    "mesh_lateral_N": -8.34,
+    "dV_pinion_N": 9.2,
+    "n23_demand_Nm": 0.244,
+    "bend": 0.0001,
+    "e_a_WT": 0.1095,
+    "e_a_WTIL": 0.1227,
+    "e_b": 0.5621,
+    "e_b_chain": 1.0151,
+    "e_a_tipset_WT": 0.0344,
+    "e_a_tipset_WTIL": 0.0476
+   },
+   "z-840_k50": {
+    "z_s": -840.0,
+    "k_s_N_per_um": 50.0,
+    "lever_ratio": 0.0987,
+    "e_rot": 0.0244,
+    "e_static": 0.085,
+    "de_L": 0.0097,
+    "roller_load_N": 108.4,
+    "mesh_lateral_N": -8.44,
+    "dV_pinion_N": 8.8,
+    "n23_demand_Nm": 0.245,
+    "bend": 0.0001,
+    "e_a_WT": 0.1095,
+    "e_a_WTIL": 0.1191,
+    "e_b": 0.5586,
+    "e_b_chain": 1.0116,
+    "e_a_tipset_WT": 0.0344,
+    "e_a_tipset_WTIL": 0.0441
+   }
+  },
+  "stiffness": {
+   "c_stub": 9.3e-05,
+   "c_lobe": 1.7e-05,
+   "c_lobe_tip": 9.2e-05,
+   "c_ring": 0.001343,
+   "c_v": 0.001453,
+   "k_v": 688.161371,
+   "k_theta": 24228198.714625,
+   "k_t23": 42.638974,
+   "k_t17": 45.246393,
+   "k_lat": 131.82805,
+   "chord": 355.070416,
+   "I_ring": 10080.0,
+   "I_lobe": 8640.0,
+   "arm_lobe": 54.833
+  }
+ },
+ "worst": {
+  "W": [
+   0.197,
+   "drill_pinion",
+   "Lewis root stress (Y 0.296)"
+  ],
+  "W_cf": [
+   0.147,
+   "drill_pinion",
+   "Lewis root stress (Y 0.296)"
+  ],
+  "WT": [
+   1.0,
+   "nema23",
+   "shaft torque demand vs holding at R4 cap"
+  ],
+  "WTI": [
+   1.0,
+   "nema23",
+   "shaft torque demand vs holding at R4 cap"
+  ],
+  "WTIL": [
+   2.485,
+   "nema23",
+   "shaft torque demand vs holding at R4 cap"
+  ],
+  "F": [
+   1.0,
+   "nema17",
+   "shaft torque vs 12.1a hold bound"
+  ]
+ },
+ "torque_loop": {
+  "drive": [
+   [
+    "nema23_rotor",
+    "coupling_d",
+    "C",
+    "motor shaft \u00d88 flat / coupling hub set screw"
+   ],
+   [
+    "coupling_d",
+    "stub_d",
+    "C",
+    "jaw spider / hub bore \u00d812 with set screw on flat"
+   ],
+   [
+    "stub_d",
+    "drill_pinion",
+    "C",
+    "\u00d83 cross pin through pinion hub and stub"
+   ],
+   [
+    "drill_pinion",
+    "drill_bevel_flange",
+    "C",
+    "drill mesh, drive flanks (both flanks seated)"
+   ],
+   [
+    "drill_bevel_flange",
+    "back_cap",
+    "C",
+    "flange underside / cap aft face z_F 0, 12 x M6 clamp friction, pilot \u00d8236 H7"
+   ],
+   [
+    "back_cap",
+    "outer_barrel",
+    "C",
+    "barrel-to-cap joint, bond and 6 x \u00d84 dowels z_F -123.5"
+   ],
+   [
+    "outer_barrel",
+    "cutter",
+    "C",
+    "cutter to barrel tip joint (cutter drawing)"
+   ],
+   [
+    "cutter",
+    "core",
+    "C",
+    "kerf contact, cutter teeth on core"
+   ],
+   [
+    "core",
+    "collet",
+    "C",
+    "collet bore on core OD, clamped"
+   ],
+   [
+    "collet",
+    "holder",
+    "C",
+    "collet cone / holder cone"
+   ],
+   [
+    "holder",
+    "receiver",
+    "C",
+    "holder pilot in receiver register bore, nut clamp"
+   ],
+   [
+    "receiver",
+    "base_plate",
+    "C",
+    "receiver spigot in plate hole, bolts"
+   ],
+   [
+    "base_plate",
+    "frame",
+    "C",
+    "plate keys in rail slot line C, bolts"
+   ],
+   [
+    "frame",
+    "screw_anchors",
+    "C",
+    "anchor blocks on frame members, bolts"
+   ],
+   [
+    "screw_anchors",
+    "jack_screws",
+    "C",
+    "anchor bearings, lateral"
+   ],
+   [
+    "jack_screws",
+    "nuts",
+    "C",
+    "Tr12 thread flanks, lateral at r 205"
+   ],
+   [
+    "nuts",
+    "ring",
+    "C",
+    "nut housings \u00d850 on ring lobes, r 205"
+   ],
+   [
+    "ring",
+    "lobe",
+    "C",
+    "integral, lobe root r 200"
+   ],
+   [
+    "lobe",
+    "support_box",
+    "C",
+    "box base on lobe top face z_F -76, 4 x M5"
+   ],
+   [
+    "support_box",
+    "motor_plate",
+    "C",
+    "motor plate to side plates, bolts"
+   ],
+   [
+    "motor_plate",
+    "nema23_stator",
+    "C",
+    "NEMA 23 face pilot and 4 x M5 on motor plate face r 257.83"
+   ]
+  ],
+  "iris_to_spider": [
+   [
+    "nema17_rotor",
+    "coupling_i",
+    "C",
+    "motor shaft \u00d85 flat / coupling hub set screw"
+   ],
+   [
+    "coupling_i",
+    "stub_i",
+    "C",
+    "jaw spider / hub bore \u00d812"
+   ],
+   [
+    "stub_i",
+    "iris_pinion",
+    "C",
+    "\u00d83 cross pin"
+   ],
+   [
+    "iris_pinion",
+    "iris_bevel",
+    "C",
+    "iris mesh, drive flank"
+   ],
+   [
+    "iris_bevel",
+    "iris_flange",
+    "C",
+    "iris flange disc on iris bevel, z_F 23.91 to 31.91"
+   ],
+   [
+    "iris_flange",
+    "rod",
+    "C",
+    "\u00d83 dowel through flange hub and rod"
+   ],
+   [
+    "rod",
+    "sun_shaft",
+    "C",
+    "hex 8 A/F x 15 in sun-shaft socket, flats"
+   ],
+   [
+    "sun_shaft",
+    "psru_input_stage",
+    "C",
+    "input sun teeth / 5 planets; free input carrier"
+   ],
+   [
+    "psru_input_stage",
+    "psru_output_stage",
+    "C",
+    "sun shaft output sun / 3 planets on spider pins"
+   ],
+   [
+    "psru_output_stage",
+    "output_spider",
+    "C",
+    "planet pins in output spider plate"
+   ],
+   [
+    "output_spider",
+    "INTERFACE_other_developer",
+    "C",
+    "spider plate underside z_F -114.30: interface, other developer (R14)"
+   ]
+  ],
+  "reaction_to_cap": [
+   [
+    "psru_ring_gears",
+    "back_cap",
+    "C",
+    "ring gears fixed in cap bore \u00d8220, anti-rotation"
+   ],
+   [
+    "back_cap",
+    "drill_bevel_flange",
+    "C",
+    "12 x M6 clamp, z_F 0"
+   ],
+   [
+    "drill_bevel_flange",
+    "drill_pinion",
+    "C",
+    "drill mesh"
+   ],
+   [
+    "drill_pinion",
+    "support_box",
+    "C",
+    "stub, bushings, plates"
+   ],
+   [
+    "support_box",
+    "nema17_stator",
+    "C",
+    "NEMA 17 face on motor plate"
+   ]
+  ]
+ }
+}

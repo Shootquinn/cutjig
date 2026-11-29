@@ -1,0 +1,87 @@
+members 22 ['bplate_out', 'column', 'coupling_d', 'coupling_i', 'drill_hub', 'drill_pinion', 'iris_hub', 'iris_pinion', 'mplate', 'nema17', 'nema23', 'ring', 'stub_d', 'stub_i', 'bush_d_in', 'bush_d_out', 'bush_i_in', 'bush_i_out', 'side_plate_a', 'side_plate_b', 'box_bolts', 'lobe']
+fit check W+T bush_d_in 227.0 W 222.6
+worst W (0.197, 'drill_pinion', 'Lewis root stress (Y 0.296)')
+worst W_cf (0.147, 'drill_pinion', 'Lewis root stress (Y 0.296)')
+worst WT (1.0, 'nema23', 'shaft torque demand vs holding at R4 cap')
+worst WTI (1.0, 'nema23', 'shaft torque demand vs holding at R4 cap')
+worst WTIL (2.485, 'nema23', 'shaft torque demand vs holding at R4 cap')
+worst F (1.0, 'nema17', 'shaft torque vs 12.1a hold bound')
+terms {
+"bevel_axial_runout": {
+"frame": "drill",
+"tip": 0.1463,
+"inp": 0.05,
+"tag": "ASSUMED",
+"src": "ISO 17485 grade 8 class for m 3.5, d 336; not on disk",
+"how": "wobble amplitude Fr/2 over r 153.2, x 896.5"
+},
+"bevel_radial_ecc": {
+"frame": "drill",
+"tip": 0.025,
+"inp": 0.05,
+"tag": "ASSUMED",
+"src": "same",
+"how": "eccentricity Fr/2, 1:1 at tip"
+},
+"pinion_angle_error": {
+"frame": "ring_cyc",
+"tip": 0.0267,
+"inp": 0.0401,
+"tag": "ASSUMED",
+"src": "hybrid stepper step accuracy 5 percent (R5 placeholder class), catalog not on disk",
+"how": "one pinion off: ring translation 2/3 e"
+},
+"bushing_clearance_diff": {
+"frame": "ring",
+"tip": 0.2136,
+"inp": 0.0548,
+"tag": "ASSUMED",
+"src": "\u00d812 F7 bore / h7 shaft, clearance 0.016 to 0.052, ISO 286; bushing catalog would settle",
+"how": "dz/(1.5 r) x 896.5"
+},
+"tooth_thickness_diff": {
+"frame": "ring",
+"tip": 0.2711,
+"inp": 0.0695,
+"tag": "ASSUMED",
+"src": "tooth thickness tolerance 0.05 per pinion, ISO 23509 class; 1.39 axial per unit (fit r6)",
+"how": "dz/(1.5 r) x 896.5"
+},
+"pinion_axis_height": {
+"frame": "ring",
+"tip": 0.156,
+"inp": 0.04,
+"tag": "ASSUMED",
+"src": "bushing bore position +/-0.02 in each box, box seat on ring",
+"how": "dz/(1.5 r) x 896.5"
+},
+"pinion_axial_position": {
+"frame": "ring",
+"tip": 0.065,
+"inp": 0.0167,
+"tag": "ASSUMED",
+"src": "hub face / flange 1.5 +/-0.05; dz = d_e_r tan gamma",
+"how": "dz/(1.5 r) x 896.5"
+},
+"wear_diff": {
+"frame": "ring",
+"tip": 0.0542,
+"inp": 0.0139,
+"tag": "DECLARED",
+"src": "B1 case 0.01 wear difference (test plan T12b-8)",
+"how": "dz/(1.5 r) x 896.5"
+}
+}
+e_rot 0.1713 e_cyc 0.0267 e_static 0.7599
+asis {"lateral": {"k_m": 128.58, "u": 0.7777, "theta": -0.0037, "tip_rigid": 4.095, "bend": 0.0841, "tip": 4.1791, "H_mesh": 100.0, "R_stab": 0.0, "dV": 390.1119, "n23_demand": 1.0009}, "clamp_play_mm": 0.3273, "tilt_play_tip": 1.277, "de_L": 5.456, "e_a_WT": 0.9579, "e_a_WTIL": 6.414, "e_b_WT": 0.896, "e_b_WTIL": 6.352, "e_b_chain_WTIL": 6.805, "liftoff_L_steel": 28.2, "liftoff_L_cfpc": 21.0, "skip_L_running": 46.1, "skip_L_idle": 67.3, "barrel_bend_800": 0.0598}
+z-540_k5 {'z_s': -540.0, 'k_s_N_per_um': 5.0, 'lever_ratio': 0.4334, 'e_rot': 0.0734, 'e_static': 0.3393, 'de_L': 0.3109, 'roller_load_N': 142.7, 'mesh_lateral_N': -42.65, 'dV_pinion_N': 74.8, 'n23_demand_Nm': 0.527, 'bend': 0.0068, 'e_a_WT': 0.4127, 'e_a_WTIL': 0.7236, 'e_b': 0.9577, 'e_b_chain': 1.4107, 'e_a_tipset_WT': 0.0834, 'e_a_tipset_WTIL': 0.3943}
+z-540_k20 {'z_s': -540.0, 'k_s_N_per_um': 20.0, 'lever_ratio': 0.4334, 'e_rot': 0.0734, 'e_static': 0.3393, 'de_L': 0.2801, 'roller_load_N': 143.8, 'mesh_lateral_N': -43.81, 'dV_pinion_N': 72.2, 'n23_demand_Nm': 0.537, 'bend': 0.0068, 'e_a_WT': 0.4127, 'e_a_WTIL': 0.6928, 'e_b': 0.9269, 'e_b_chain': 1.3799, 'e_a_tipset_WT': 0.0834, 'e_a_tipset_WTIL': 0.3635}
+z-540_k50 {'z_s': -540.0, 'k_s_N_per_um': 50.0, 'lever_ratio': 0.4334, 'e_rot': 0.0734, 'e_static': 0.3393, 'de_L': 0.2739, 'roller_load_N': 144.0, 'mesh_lateral_N': -44.05, 'dV_pinion_N': 71.7, 'n23_demand_Nm': 0.539, 'bend': 0.0068, 'e_a_WT': 0.4127, 'e_a_WTIL': 0.6866, 'e_b': 0.9207, 'e_b_chain': 1.3737, 'e_a_tipset_WT': 0.0834, 'e_a_tipset_WTIL': 0.3573}
+z-740_k5 {'z_s': -740.0, 'k_s_N_per_um': 5.0, 'lever_ratio': 0.2103, 'e_rot': 0.0408, 'e_static': 0.1698, 'de_L': 0.0691, 'roller_load_N': 118.5, 'mesh_lateral_N': -18.52, 'dV_pinion_N': 25.0, 'n23_demand_Nm': 0.328, 'bend': 0.0008, 'e_a_WT': 0.2105, 'e_a_WTIL': 0.2797, 'e_b': 0.6507, 'e_b_chain': 1.1037, 'e_a_tipset_WT': 0.0508, 'e_a_tipset_WTIL': 0.1199}
+z-740_k20 {'z_s': -740.0, 'k_s_N_per_um': 20.0, 'lever_ratio': 0.2103, 'e_rot': 0.0408, 'e_static': 0.1698, 'de_L': 0.048, 'roller_load_N': 119.1, 'mesh_lateral_N': -19.14, 'dV_pinion_N': 23.1, 'n23_demand_Nm': 0.333, 'bend': 0.0008, 'e_a_WT': 0.2105, 'e_a_WTIL': 0.2585, 'e_b': 0.6295, 'e_b_chain': 1.0825, 'e_a_tipset_WT': 0.0508, 'e_a_tipset_WTIL': 0.0987}
+z-740_k50 {'z_s': -740.0, 'k_s_N_per_um': 50.0, 'lever_ratio': 0.2103, 'e_rot': 0.0408, 'e_static': 0.1698, 'de_L': 0.0437, 'roller_load_N': 119.3, 'mesh_lateral_N': -19.27, 'dV_pinion_N': 22.7, 'n23_demand_Nm': 0.334, 'bend': 0.0008, 'e_a_WT': 0.2105, 'e_a_WTIL': 0.2542, 'e_b': 0.6252, 'e_b_chain': 1.0782, 'e_a_tipset_WT': 0.0508, 'e_a_tipset_WTIL': 0.0945}
+z-840_k5 {'z_s': -840.0, 'k_s_N_per_um': 5.0, 'lever_ratio': 0.0987, 'e_rot': 0.0244, 'e_static': 0.085, 'de_L': 0.0307, 'roller_load_N': 107.9, 'mesh_lateral_N': -7.88, 'dV_pinion_N': 10.8, 'n23_demand_Nm': 0.24, 'bend': 0.0001, 'e_a_WT': 0.1095, 'e_a_WTIL': 0.1402, 'e_b': 0.5796, 'e_b_chain': 1.0326, 'e_a_tipset_WT': 0.0344, 'e_a_tipset_WTIL': 0.0652}
+z-840_k20 {'z_s': -840.0, 'k_s_N_per_um': 20.0, 'lever_ratio': 0.0987, 'e_rot': 0.0244, 'e_static': 0.085, 'de_L': 0.0132, 'roller_load_N': 108.3, 'mesh_lateral_N': -8.34, 'dV_pinion_N': 9.2, 'n23_demand_Nm': 0.244, 'bend': 0.0001, 'e_a_WT': 0.1095, 'e_a_WTIL': 0.1227, 'e_b': 0.5621, 'e_b_chain': 1.0151, 'e_a_tipset_WT': 0.0344, 'e_a_tipset_WTIL': 0.0476}
+z-840_k50 {'z_s': -840.0, 'k_s_N_per_um': 50.0, 'lever_ratio': 0.0987, 'e_rot': 0.0244, 'e_static': 0.085, 'de_L': 0.0097, 'roller_load_N': 108.4, 'mesh_lateral_N': -8.44, 'dV_pinion_N': 8.8, 'n23_demand_Nm': 0.245, 'bend': 0.0001, 'e_a_WT': 0.1095, 'e_a_WTIL': 0.1191, 'e_b': 0.5586, 'e_b_chain': 1.0116, 'e_a_tipset_WT': 0.0344, 'e_a_tipset_WTIL': 0.0441}
+stiff {'c_stub': 9.3e-05, 'c_lobe': 1.7e-05, 'c_lobe_tip': 9.2e-05, 'c_ring': 0.001343, 'c_v': 0.001453, 'k_v': 688.161371, 'k_theta': 24228198.714625, 'k_t23': 42.638974, 'k_t17': 45.246393, 'k_lat': 131.82805, 'chord': 355.070416, 'I_ring': 10080.0, 'I_lobe': 8640.0, 'arm_lobe': 54.833}
+SENTINEL loads.py done

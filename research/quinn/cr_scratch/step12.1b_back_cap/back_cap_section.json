@@ -1,0 +1,5559 @@
+{
+ "frame": "z_F = 0 back cap aft face, +Z aft; r signed: +r theta 90, -r theta 270",
+ "plane": "YZ, theta 90 / 270",
+ "members": [
+  {
+   "member": "Back cap cup",
+   "kind": "tube",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "tube",
+     "vertices": [
+      [
+       110.0,
+       -128.5
+      ],
+      [
+       118.0,
+       -128.5
+      ],
+      [
+       118.0,
+       -40.2
+      ],
+      [
+       110.0,
+       -40.2
+      ]
+     ]
+    },
+    {
+     "kind": "tube",
+     "vertices": [
+      [
+       -110.0,
+       -128.5
+      ],
+      [
+       -118.0,
+       -128.5
+      ],
+      [
+       -118.0,
+       -40.2
+      ],
+      [
+       -110.0,
+       -40.2
+      ]
+     ]
+    },
+    {
+     "kind": "tube",
+     "vertices": [
+      [
+       103.0,
+       -40.2
+      ],
+      [
+       118.0,
+       -40.2
+      ],
+      [
+       118.0,
+       -12.0
+      ],
+      [
+       103.0,
+       -12.0
+      ]
+     ]
+    },
+    {
+     "kind": "tube",
+     "vertices": [
+      [
+       -103.0,
+       -40.2
+      ],
+      [
+       -118.0,
+       -40.2
+      ],
+      [
+       -118.0,
+       -12.0
+      ],
+      [
+       -103.0,
+       -12.0
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       6.0,
+       -12.0
+      ],
+      [
+       118.0,
+       -12.0
+      ],
+      [
+       118.0,
+       0.0
+      ],
+      [
+       6.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       -6.0,
+       -12.0
+      ],
+      [
+       -118.0,
+       -12.0
+      ],
+      [
+       -118.0,
+       0.0
+      ],
+      [
+       -6.0,
+       0.0
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Bottom plate (socket plate)",
+   "kind": "plate",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       70.5,
+       -118.5
+      ],
+      [
+       110.0,
+       -118.5
+      ],
+      [
+       110.0,
+       -116.5
+      ],
+      [
+       70.5,
+       -116.5
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       -70.5,
+       -118.5
+      ],
+      [
+       -110.0,
+       -118.5
+      ],
+      [
+       -110.0,
+       -116.5
+      ],
+      [
+       -70.5,
+       -116.5
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       76.3,
+       -128.5
+      ],
+      [
+       110.0,
+       -128.5
+      ],
+      [
+       110.0,
+       -118.5
+      ],
+      [
+       76.3,
+       -118.5
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       -76.3,
+       -128.5
+      ],
+      [
+       -110.0,
+       -128.5
+      ],
+      [
+       -110.0,
+       -118.5
+      ],
+      [
+       -76.3,
+       -118.5
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Outer barrel socket bond",
+   "kind": "socket",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "socket",
+     "vertices": [
+      [
+       76.2,
+       -128.5
+      ],
+      [
+       76.3,
+       -128.5
+      ],
+      [
+       76.3,
+       -118.5
+      ],
+      [
+       76.2,
+       -118.5
+      ]
+     ]
+    },
+    {
+     "kind": "socket",
+     "vertices": [
+      [
+       -76.2,
+       -128.5
+      ],
+      [
+       -76.3,
+       -128.5
+      ],
+      [
+       -76.3,
+       -118.5
+      ],
+      [
+       -76.2,
+       -118.5
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Socket dowels 6 x \u00d84",
+   "kind": "bolt",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "bolt",
+     "vertices": [
+      [
+       73.5,
+       -125.5
+      ],
+      [
+       118.0,
+       -125.5
+      ],
+      [
+       118.0,
+       -121.5
+      ],
+      [
+       73.5,
+       -121.5
+      ]
+     ]
+    },
+    {
+     "kind": "bolt",
+     "vertices": [
+      [
+       -73.5,
+       -125.5
+      ],
+      [
+       -118.0,
+       -125.5
+      ],
+      [
+       -118.0,
+       -121.5
+      ],
+      [
+       -73.5,
+       -121.5
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Outer barrel",
+   "kind": "tube",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "tube",
+     "vertices": [
+      [
+       73.025,
+       -150.0
+      ],
+      [
+       76.2,
+       -150.0
+      ],
+      [
+       76.2,
+       -118.5
+      ],
+      [
+       73.025,
+       -118.5
+      ]
+     ]
+    },
+    {
+     "kind": "tube",
+     "vertices": [
+      [
+       -73.025,
+       -150.0
+      ],
+      [
+       -76.2,
+       -150.0
+      ],
+      [
+       -76.2,
+       -118.5
+      ],
+      [
+       -73.025,
+       -118.5
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "PTFE sleeve",
+   "kind": "sleeve",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "sleeve",
+     "vertices": [
+      [
+       69.85,
+       -150.0
+      ],
+      [
+       73.025,
+       -150.0
+      ],
+      [
+       73.025,
+       -118.5
+      ],
+      [
+       69.85,
+       -118.5
+      ]
+     ]
+    },
+    {
+     "kind": "sleeve",
+     "vertices": [
+      [
+       -69.85,
+       -150.0
+      ],
+      [
+       -73.025,
+       -150.0
+      ],
+      [
+       -73.025,
+       -118.5
+      ],
+      [
+       -69.85,
+       -118.5
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Output spider",
+   "kind": "plate",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       10.0,
+       -114.3
+      ],
+      [
+       84.0,
+       -114.3
+      ],
+      [
+       84.0,
+       -102.3
+      ],
+      [
+       10.0,
+       -102.3
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       -10.0,
+       -114.3
+      ],
+      [
+       -84.0,
+       -114.3
+      ],
+      [
+       -84.0,
+       -102.3
+      ],
+      [
+       -10.0,
+       -102.3
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       0.0,
+       -114.3
+      ],
+      [
+       10.0,
+       -114.3
+      ],
+      [
+       10.0,
+       -113.3
+      ],
+      [
+       0.0,
+       -113.3
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       -0.0,
+       -114.3
+      ],
+      [
+       -10.0,
+       -114.3
+      ],
+      [
+       -10.0,
+       -113.3
+      ],
+      [
+       -0.0,
+       -113.3
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Bottom shim",
+   "kind": "washer",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       70.5,
+       -114.5
+      ],
+      [
+       84.0,
+       -114.5
+      ],
+      [
+       84.0,
+       -114.3
+      ],
+      [
+       70.5,
+       -114.3
+      ]
+     ]
+    },
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       -70.5,
+       -114.5
+      ],
+      [
+       -84.0,
+       -114.5
+      ],
+      [
+       -84.0,
+       -114.3
+      ],
+      [
+       -70.5,
+       -114.3
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Bottom PTFE thrust washer",
+   "kind": "washer",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       70.5,
+       -116.5
+      ],
+      [
+       84.0,
+       -116.5
+      ],
+      [
+       84.0,
+       -114.5
+      ],
+      [
+       70.5,
+       -114.5
+      ]
+     ]
+    },
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       -70.5,
+       -116.5
+      ],
+      [
+       -84.0,
+       -116.5
+      ],
+      [
+       -84.0,
+       -114.5
+      ],
+      [
+       -70.5,
+       -114.5
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Sun shaft lower bushing",
+   "kind": "bushing",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       7.4,
+       -113.3
+      ],
+      [
+       10.0,
+       -113.3
+      ],
+      [
+       10.0,
+       -102.3
+      ],
+      [
+       7.4,
+       -102.3
+      ]
+     ]
+    },
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       -7.4,
+       -113.3
+      ],
+      [
+       -10.0,
+       -113.3
+      ],
+      [
+       -10.0,
+       -102.3
+      ],
+      [
+       -7.4,
+       -102.3
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Sun thrust washer 1.0",
+   "kind": "washer",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       7.5,
+       -102.3
+      ],
+      [
+       16.0,
+       -102.3
+      ],
+      [
+       16.0,
+       -101.3
+      ],
+      [
+       7.5,
+       -101.3
+      ]
+     ]
+    },
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       -7.5,
+       -102.3
+      ],
+      [
+       -16.0,
+       -102.3
+      ],
+      [
+       -16.0,
+       -101.3
+      ],
+      [
+       -7.5,
+       -101.3
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Sun shaft (COMPOUND001)",
+   "kind": "shaft",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "shaft",
+     "vertices": [
+      [
+       0.0,
+       -113.25
+      ],
+      [
+       7.4,
+       -113.25
+      ],
+      [
+       7.4,
+       -63.0
+      ],
+      [
+       0.0,
+       -63.0
+      ]
+     ]
+    },
+    {
+     "kind": "shaft",
+     "vertices": [
+      [
+       -0.0,
+       -113.25
+      ],
+      [
+       -7.4,
+       -113.25
+      ],
+      [
+       -7.4,
+       -63.0
+      ],
+      [
+       -0.0,
+       -63.0
+      ]
+     ]
+    },
+    {
+     "kind": "shaft",
+     "vertices": [
+      [
+       0.0,
+       -63.0
+      ],
+      [
+       12.4,
+       -63.0
+      ],
+      [
+       12.4,
+       -36.2
+      ],
+      [
+       0.0,
+       -36.2
+      ]
+     ]
+    },
+    {
+     "kind": "shaft",
+     "vertices": [
+      [
+       -0.0,
+       -63.0
+      ],
+      [
+       -12.4,
+       -63.0
+      ],
+      [
+       -12.4,
+       -36.2
+      ],
+      [
+       -0.0,
+       -36.2
+      ]
+     ]
+    },
+    {
+     "kind": "shaft",
+     "vertices": [
+      [
+       4.0,
+       -36.2
+      ],
+      [
+       12.4,
+       -36.2
+      ],
+      [
+       12.4,
+       -27.2
+      ],
+      [
+       4.0,
+       -27.2
+      ]
+     ]
+    },
+    {
+     "kind": "shaft",
+     "vertices": [
+      [
+       -4.0,
+       -36.2
+      ],
+      [
+       -12.4,
+       -36.2
+      ],
+      [
+       -12.4,
+       -27.2
+      ],
+      [
+       -4.0,
+       -27.2
+      ]
+     ]
+    },
+    {
+     "kind": "shaft",
+     "vertices": [
+      [
+       4.0,
+       -27.2
+      ],
+      [
+       7.4,
+       -27.2
+      ],
+      [
+       7.4,
+       -19.2
+      ],
+      [
+       4.0,
+       -19.2
+      ]
+     ]
+    },
+    {
+     "kind": "shaft",
+     "vertices": [
+      [
+       -4.0,
+       -27.2
+      ],
+      [
+       -7.4,
+       -27.2
+      ],
+      [
+       -7.4,
+       -19.2
+      ],
+      [
+       -4.0,
+       -19.2
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Rod hex (slip joint)",
+   "kind": "rod",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "rod",
+     "vertices": [
+      [
+       0.0,
+       -34.2
+      ],
+      [
+       4.0,
+       -34.2
+      ],
+      [
+       4.0,
+       -19.2
+      ],
+      [
+       0.0,
+       -19.2
+      ]
+     ]
+    },
+    {
+     "kind": "rod",
+     "vertices": [
+      [
+       -0.0,
+       -34.2
+      ],
+      [
+       -4.0,
+       -34.2
+      ],
+      [
+       -4.0,
+       -19.2
+      ],
+      [
+       -0.0,
+       -19.2
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Rod",
+   "kind": "rod",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "rod",
+     "vertices": [
+      [
+       0.0,
+       -19.2
+      ],
+      [
+       4.0,
+       -19.2
+      ],
+      [
+       4.0,
+       31.91
+      ],
+      [
+       0.0,
+       31.91
+      ]
+     ]
+    },
+    {
+     "kind": "rod",
+     "vertices": [
+      [
+       -0.0,
+       -19.2
+      ],
+      [
+       -4.0,
+       -19.2
+      ],
+      [
+       -4.0,
+       31.91
+      ],
+      [
+       -0.0,
+       31.91
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Output sun 20T",
+   "kind": "gear",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       7.5,
+       -101.3
+      ],
+      [
+       16.0,
+       -101.3
+      ],
+      [
+       16.0,
+       -88.3
+      ],
+      [
+       7.5,
+       -88.3
+      ]
+     ]
+    },
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       -7.5,
+       -101.3
+      ],
+      [
+       -16.0,
+       -101.3
+      ],
+      [
+       -16.0,
+       -88.3
+      ],
+      [
+       -7.5,
+       -88.3
+      ]
+     ]
+    },
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       7.5,
+       -88.3
+      ],
+      [
+       22.0,
+       -88.3
+      ],
+      [
+       22.0,
+       -72.3
+      ],
+      [
+       7.5,
+       -72.3
+      ]
+     ]
+    },
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       -7.5,
+       -88.3
+      ],
+      [
+       -22.0,
+       -88.3
+      ],
+      [
+       -22.0,
+       -72.3
+      ],
+      [
+       -7.5,
+       -72.3
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Output planet 40T (theta 270)",
+   "kind": "gear",
+   "mirror": false,
+   "external": false,
+   "polys": [
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       -30.6,
+       -101.3
+      ],
+      [
+       -50.2,
+       -101.3
+      ],
+      [
+       -50.2,
+       -88.3
+      ],
+      [
+       -30.6,
+       -88.3
+      ]
+     ]
+    },
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       -69.8,
+       -101.3
+      ],
+      [
+       -89.4,
+       -101.3
+      ],
+      [
+       -89.4,
+       -88.3
+      ],
+      [
+       -69.8,
+       -88.3
+      ]
+     ]
+    },
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       -18.840000000000003,
+       -88.3
+      ],
+      [
+       -50.2,
+       -88.3
+      ],
+      [
+       -50.2,
+       -72.3
+      ],
+      [
+       -18.840000000000003,
+       -72.3
+      ]
+     ]
+    },
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       -69.8,
+       -88.3
+      ],
+      [
+       -101.16,
+       -88.3
+      ],
+      [
+       -101.16,
+       -72.3
+      ],
+      [
+       -69.8,
+       -72.3
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Output ring 100T",
+   "kind": "gear",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       97.5,
+       -88.3
+      ],
+      [
+       110.0,
+       -88.3
+      ],
+      [
+       110.0,
+       -72.3
+      ],
+      [
+       97.5,
+       -72.3
+      ]
+     ]
+    },
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       -97.5,
+       -88.3
+      ],
+      [
+       -110.0,
+       -88.3
+      ],
+      [
+       -110.0,
+       -72.3
+      ],
+      [
+       -97.5,
+       -72.3
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Lower ring spacer",
+   "kind": "tube",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "tube",
+     "vertices": [
+      [
+       103.0,
+       -116.5
+      ],
+      [
+       110.0,
+       -116.5
+      ],
+      [
+       110.0,
+       -88.3
+      ],
+      [
+       103.0,
+       -88.3
+      ]
+     ]
+    },
+    {
+     "kind": "tube",
+     "vertices": [
+      [
+       -103.0,
+       -116.5
+      ],
+      [
+       -110.0,
+       -116.5
+      ],
+      [
+       -110.0,
+       -88.3
+      ],
+      [
+       -103.0,
+       -88.3
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Mid ring spacer",
+   "kind": "tube",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "tube",
+     "vertices": [
+      [
+       103.0,
+       -56.2
+      ],
+      [
+       110.0,
+       -56.2
+      ],
+      [
+       110.0,
+       -72.3
+      ],
+      [
+       103.0,
+       -72.3
+      ]
+     ]
+    },
+    {
+     "kind": "tube",
+     "vertices": [
+      [
+       -103.0,
+       -56.2
+      ],
+      [
+       -110.0,
+       -56.2
+      ],
+      [
+       -110.0,
+       -72.3
+      ],
+      [
+       -103.0,
+       -72.3
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Ring pins 2 x 3 x \u00d84 (theta 90/210/330)",
+   "kind": "bolt",
+   "mirror": false,
+   "external": false,
+   "polys": [
+    {
+     "kind": "bolt",
+     "vertices": [
+      [
+       106.0,
+       -82.3
+      ],
+      [
+       118.0,
+       -82.3
+      ],
+      [
+       118.0,
+       -78.3
+      ],
+      [
+       106.0,
+       -78.3
+      ]
+     ]
+    },
+    {
+     "kind": "bolt",
+     "vertices": [
+      [
+       106.0,
+       -50.2
+      ],
+      [
+       118.0,
+       -50.2
+      ],
+      [
+       118.0,
+       -46.2
+      ],
+      [
+       106.0,
+       -46.2
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Input sun 60T",
+   "kind": "gear",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       12.5,
+       -40.2
+      ],
+      [
+       32.5,
+       -40.2
+      ],
+      [
+       32.5,
+       -27.2
+      ],
+      [
+       12.5,
+       -27.2
+      ]
+     ]
+    },
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       -12.5,
+       -40.2
+      ],
+      [
+       -32.5,
+       -40.2
+      ],
+      [
+       -32.5,
+       -27.2
+      ],
+      [
+       -12.5,
+       -27.2
+      ]
+     ]
+    },
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       12.5,
+       -56.2
+      ],
+      [
+       62.0,
+       -56.2
+      ],
+      [
+       62.0,
+       -40.2
+      ],
+      [
+       12.5,
+       -40.2
+      ]
+     ]
+    },
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       -12.5,
+       -56.2
+      ],
+      [
+       -62.0,
+       -56.2
+      ],
+      [
+       -62.0,
+       -40.2
+      ],
+      [
+       -12.5,
+       -40.2
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Input planet 20T (theta 90)",
+   "kind": "gear",
+   "mirror": false,
+   "external": false,
+   "polys": [
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       64.48,
+       -40.2
+      ],
+      [
+       72.725,
+       -40.2
+      ],
+      [
+       72.725,
+       -27.2
+      ],
+      [
+       64.48,
+       -27.2
+      ]
+     ]
+    },
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       87.275,
+       -40.2
+      ],
+      [
+       95.52,
+       -40.2
+      ],
+      [
+       95.52,
+       -27.2
+      ],
+      [
+       87.275,
+       -27.2
+      ]
+     ]
+    },
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       58.66,
+       -56.2
+      ],
+      [
+       72.725,
+       -56.2
+      ],
+      [
+       72.725,
+       -40.2
+      ],
+      [
+       58.66,
+       -40.2
+      ]
+     ]
+    },
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       87.275,
+       -56.2
+      ],
+      [
+       101.34,
+       -56.2
+      ],
+      [
+       101.34,
+       -40.2
+      ],
+      [
+       87.275,
+       -40.2
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Input ring 100T",
+   "kind": "gear",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       97.5,
+       -56.2
+      ],
+      [
+       110.0,
+       -56.2
+      ],
+      [
+       110.0,
+       -40.2
+      ],
+      [
+       97.5,
+       -40.2
+      ]
+     ]
+    },
+    {
+     "kind": "gear",
+     "vertices": [
+      [
+       -97.5,
+       -56.2
+      ],
+      [
+       -110.0,
+       -56.2
+      ],
+      [
+       -110.0,
+       -40.2
+      ],
+      [
+       -97.5,
+       -40.2
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Input spider",
+   "kind": "plate",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       9.0,
+       -26.2
+      ],
+      [
+       96.0,
+       -26.2
+      ],
+      [
+       96.0,
+       -14.2
+      ],
+      [
+       9.0,
+       -14.2
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       -9.0,
+       -26.2
+      ],
+      [
+       -96.0,
+       -26.2
+      ],
+      [
+       -96.0,
+       -14.2
+      ],
+      [
+       -9.0,
+       -14.2
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       6.0,
+       -18.7
+      ],
+      [
+       9.0,
+       -18.7
+      ],
+      [
+       9.0,
+       -14.2
+      ],
+      [
+       6.0,
+       -14.2
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       -6.0,
+       -18.7
+      ],
+      [
+       -9.0,
+       -18.7
+      ],
+      [
+       -9.0,
+       -14.2
+      ],
+      [
+       -6.0,
+       -14.2
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Input spider bushing (flanged)",
+   "kind": "bushing",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       7.4,
+       -26.2
+      ],
+      [
+       9.0,
+       -26.2
+      ],
+      [
+       9.0,
+       -19.2
+      ],
+      [
+       7.4,
+       -19.2
+      ]
+     ]
+    },
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       -7.4,
+       -26.2
+      ],
+      [
+       -9.0,
+       -26.2
+      ],
+      [
+       -9.0,
+       -19.2
+      ],
+      [
+       -7.4,
+       -19.2
+      ]
+     ]
+    },
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       7.4,
+       -27.2
+      ],
+      [
+       20.0,
+       -27.2
+      ],
+      [
+       20.0,
+       -26.2
+      ],
+      [
+       7.4,
+       -26.2
+      ]
+     ]
+    },
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       -7.4,
+       -27.2
+      ],
+      [
+       -20.0,
+       -27.2
+      ],
+      [
+       -20.0,
+       -26.2
+      ],
+      [
+       -7.4,
+       -26.2
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Aft PTFE thrust washer",
+   "kind": "washer",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       8.0,
+       -14.2
+      ],
+      [
+       30.0,
+       -14.2
+      ],
+      [
+       30.0,
+       -12.2
+      ],
+      [
+       8.0,
+       -12.2
+      ]
+     ]
+    },
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       -8.0,
+       -14.2
+      ],
+      [
+       -30.0,
+       -14.2
+      ],
+      [
+       -30.0,
+       -12.2
+      ],
+      [
+       -8.0,
+       -12.2
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Aft shim",
+   "kind": "washer",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       8.0,
+       -12.2
+      ],
+      [
+       30.0,
+       -12.2
+      ],
+      [
+       30.0,
+       -12.05
+      ],
+      [
+       8.0,
+       -12.05
+      ]
+     ]
+    },
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       -8.0,
+       -12.2
+      ],
+      [
+       -30.0,
+       -12.2
+      ],
+      [
+       -30.0,
+       -12.05
+      ],
+      [
+       -8.0,
+       -12.05
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Output planet pin",
+   "kind": "shaft",
+   "mirror": false,
+   "external": false,
+   "polys": [
+    {
+     "kind": "shaft",
+     "vertices": [
+      [
+       -52.0,
+       -112.3
+      ],
+      [
+       -68.0,
+       -112.3
+      ],
+      [
+       -68.0,
+       -102.3
+      ],
+      [
+       -52.0,
+       -102.3
+      ]
+     ]
+    },
+    {
+     "kind": "shaft",
+     "vertices": [
+      [
+       -50.2,
+       -102.3
+      ],
+      [
+       -69.8,
+       -102.3
+      ],
+      [
+       -69.8,
+       -71.1
+      ],
+      [
+       -50.2,
+       -71.1
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Output planet lower thrust washer",
+   "kind": "washer",
+   "mirror": false,
+   "external": false,
+   "polys": [
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       -40.0,
+       -102.3
+      ],
+      [
+       -50.1,
+       -102.3
+      ],
+      [
+       -50.1,
+       -101.3
+      ],
+      [
+       -40.0,
+       -101.3
+      ]
+     ]
+    },
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       -69.9,
+       -102.3
+      ],
+      [
+       -80.0,
+       -102.3
+      ],
+      [
+       -80.0,
+       -101.3
+      ],
+      [
+       -69.9,
+       -101.3
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Output planet upper thrust washer",
+   "kind": "washer",
+   "mirror": false,
+   "external": false,
+   "polys": [
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       -46.0,
+       -72.3
+      ],
+      [
+       -50.1,
+       -72.3
+      ],
+      [
+       -50.1,
+       -71.3
+      ],
+      [
+       -46.0,
+       -71.3
+      ]
+     ]
+    },
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       -69.9,
+       -72.3
+      ],
+      [
+       -74.0,
+       -72.3
+      ],
+      [
+       -74.0,
+       -71.3
+      ],
+      [
+       -69.9,
+       -71.3
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Output planet retainer + M5",
+   "kind": "bolt",
+   "mirror": false,
+   "external": false,
+   "polys": [
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       -46.0,
+       -71.1
+      ],
+      [
+       -74.0,
+       -71.1
+      ],
+      [
+       -74.0,
+       -69.1
+      ],
+      [
+       -46.0,
+       -69.1
+      ]
+     ]
+    },
+    {
+     "kind": "bolt",
+     "vertices": [
+      [
+       -55.75,
+       -69.1
+      ],
+      [
+       -64.25,
+       -69.1
+      ],
+      [
+       -64.25,
+       -64.1
+      ],
+      [
+       -55.75,
+       -64.1
+      ]
+     ]
+    },
+    {
+     "kind": "bolt",
+     "vertices": [
+      [
+       -57.5,
+       -79.1
+      ],
+      [
+       -62.5,
+       -79.1
+      ],
+      [
+       -62.5,
+       -71.1
+      ],
+      [
+       -57.5,
+       -71.1
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Input planet pin",
+   "kind": "shaft",
+   "mirror": false,
+   "external": false,
+   "polys": [
+    {
+     "kind": "shaft",
+     "vertices": [
+      [
+       74.0,
+       -26.2
+      ],
+      [
+       86.0,
+       -26.2
+      ],
+      [
+       86.0,
+       -16.2
+      ],
+      [
+       74.0,
+       -16.2
+      ]
+     ]
+    },
+    {
+     "kind": "shaft",
+     "vertices": [
+      [
+       72.725,
+       -57.4
+      ],
+      [
+       87.275,
+       -57.4
+      ],
+      [
+       87.275,
+       -26.2
+      ],
+      [
+       72.725,
+       -26.2
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Input planet upper thrust washer",
+   "kind": "washer",
+   "mirror": false,
+   "external": false,
+   "polys": [
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       65.0,
+       -27.2
+      ],
+      [
+       72.6,
+       -27.2
+      ],
+      [
+       72.6,
+       -26.2
+      ],
+      [
+       65.0,
+       -26.2
+      ]
+     ]
+    },
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       87.4,
+       -27.2
+      ],
+      [
+       95.0,
+       -27.2
+      ],
+      [
+       95.0,
+       -26.2
+      ],
+      [
+       87.4,
+       -26.2
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Input planet lower thrust washer",
+   "kind": "washer",
+   "mirror": false,
+   "external": false,
+   "polys": [
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       69.0,
+       -57.2
+      ],
+      [
+       72.6,
+       -57.2
+      ],
+      [
+       72.6,
+       -56.2
+      ],
+      [
+       69.0,
+       -56.2
+      ]
+     ]
+    },
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       87.4,
+       -57.2
+      ],
+      [
+       91.0,
+       -57.2
+      ],
+      [
+       91.0,
+       -56.2
+      ],
+      [
+       87.4,
+       -56.2
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Input planet retainer + M4",
+   "kind": "bolt",
+   "mirror": false,
+   "external": false,
+   "polys": [
+    {
+     "kind": "washer",
+     "vertices": [
+      [
+       69.0,
+       -59.4
+      ],
+      [
+       91.0,
+       -59.4
+      ],
+      [
+       91.0,
+       -57.4
+      ],
+      [
+       69.0,
+       -57.4
+      ]
+     ]
+    },
+    {
+     "kind": "bolt",
+     "vertices": [
+      [
+       76.5,
+       -63.4
+      ],
+      [
+       83.5,
+       -63.4
+      ],
+      [
+       83.5,
+       -59.4
+      ],
+      [
+       76.5,
+       -59.4
+      ]
+     ]
+    },
+    {
+     "kind": "bolt",
+     "vertices": [
+      [
+       78.0,
+       -57.4
+      ],
+      [
+       82.0,
+       -57.4
+      ],
+      [
+       82.0,
+       -49.4
+      ],
+      [
+       78.0,
+       -49.4
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Drill flange + drill bevel 96T (teeth down)",
+   "kind": "bevel",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       6.0,
+       0.0
+      ],
+      [
+       168.32,
+       0.0
+      ],
+      [
+       168.32,
+       12.0
+      ],
+      [
+       6.0,
+       12.0
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       -6.0,
+       0.0
+      ],
+      [
+       -168.32,
+       0.0
+      ],
+      [
+       -168.32,
+       12.0
+      ],
+      [
+       -6.0,
+       12.0
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       118.0,
+       -4.0
+      ],
+      [
+       124.0,
+       -4.0
+      ],
+      [
+       124.0,
+       0.0
+      ],
+      [
+       118.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       -118.0,
+       -4.0
+      ],
+      [
+       -124.0,
+       -4.0
+      ],
+      [
+       -124.0,
+       0.0
+      ],
+      [
+       -118.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "kind": "bevel",
+     "vertices": [
+      [
+       138.67,
+       0.0
+      ],
+      [
+       168.32,
+       0.0
+      ],
+      [
+       168.32,
+       -5.91
+      ],
+      [
+       138.67,
+       -10.5
+      ]
+     ]
+    },
+    {
+     "kind": "bevel",
+     "vertices": [
+      [
+       -138.67,
+       0.0
+      ],
+      [
+       -168.32,
+       0.0
+      ],
+      [
+       -168.32,
+       -5.91
+      ],
+      [
+       -138.67,
+       -10.5
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": [
+    [
+     143.5,
+     12.0
+    ],
+    [
+     151.0,
+     4.5
+    ],
+    [
+     158.5,
+     12.0
+    ]
+   ],
+   "tooth_face": [
+    [
+     138.67,
+     -10.5
+    ],
+    [
+     168.32,
+     -5.91
+    ]
+   ]
+  },
+  {
+   "member": "Flange bolts 12 x M6 SHCS",
+   "kind": "bolt",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "bolt",
+     "vertices": [
+      [
+       66.005,
+       12.0
+      ],
+      [
+       76.005,
+       12.0
+      ],
+      [
+       76.005,
+       18.0
+      ],
+      [
+       66.005,
+       18.0
+      ]
+     ]
+    },
+    {
+     "kind": "bolt",
+     "vertices": [
+      [
+       -66.005,
+       12.0
+      ],
+      [
+       -76.005,
+       12.0
+      ],
+      [
+       -76.005,
+       18.0
+      ],
+      [
+       -66.005,
+       18.0
+      ]
+     ]
+    },
+    {
+     "kind": "bolt",
+     "vertices": [
+      [
+       68.005,
+       -10.0
+      ],
+      [
+       74.005,
+       -10.0
+      ],
+      [
+       74.005,
+       12.0
+      ],
+      [
+       68.005,
+       12.0
+      ]
+     ]
+    },
+    {
+     "kind": "bolt",
+     "vertices": [
+      [
+       -68.005,
+       -10.0
+      ],
+      [
+       -74.005,
+       -10.0
+      ],
+      [
+       -74.005,
+       12.0
+      ],
+      [
+       -68.005,
+       12.0
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Race balls 74 x 12.7",
+   "kind": "ball",
+   "mirror": true,
+   "external": false,
+   "polys": [],
+   "circles": [
+    {
+     "centre": [
+      151.0,
+      13.48
+     ],
+     "radius": 6.35
+    },
+    {
+     "centre": [
+      -151.0,
+      13.48
+     ],
+     "radius": 6.35
+    }
+   ],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Iris bevel 96T (teeth up)",
+   "kind": "bevel",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       137.0,
+       15.91
+      ],
+      [
+       168.32,
+       15.91
+      ],
+      [
+       168.32,
+       27.91
+      ],
+      [
+       137.0,
+       27.91
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       -137.0,
+       15.91
+      ],
+      [
+       -168.32,
+       15.91
+      ],
+      [
+       -168.32,
+       27.91
+      ],
+      [
+       -137.0,
+       27.91
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       114.0,
+       15.91
+      ],
+      [
+       137.0,
+       15.91
+      ],
+      [
+       137.0,
+       23.91
+      ],
+      [
+       114.0,
+       23.91
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       -114.0,
+       15.91
+      ],
+      [
+       -137.0,
+       15.91
+      ],
+      [
+       -137.0,
+       23.91
+      ],
+      [
+       -114.0,
+       23.91
+      ]
+     ]
+    },
+    {
+     "kind": "bevel",
+     "vertices": [
+      [
+       138.67,
+       27.91
+      ],
+      [
+       168.32,
+       27.91
+      ],
+      [
+       168.32,
+       33.82
+      ],
+      [
+       138.67,
+       38.41
+      ]
+     ]
+    },
+    {
+     "kind": "bevel",
+     "vertices": [
+      [
+       -138.67,
+       27.91
+      ],
+      [
+       -168.32,
+       27.91
+      ],
+      [
+       -168.32,
+       33.82
+      ],
+      [
+       -138.67,
+       38.41
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": [
+    [
+     168.32,
+     33.82
+    ],
+    [
+     138.67,
+     38.41
+    ]
+   ]
+  },
+  {
+   "member": "Iris flange",
+   "kind": "plate",
+   "mirror": true,
+   "external": false,
+   "polys": [
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       4.0,
+       23.91
+      ],
+      [
+       126.0,
+       23.91
+      ],
+      [
+       126.0,
+       31.91
+      ],
+      [
+       4.0,
+       31.91
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       -4.0,
+       23.91
+      ],
+      [
+       -126.0,
+       23.91
+      ],
+      [
+       -126.0,
+       31.91
+      ],
+      [
+       -4.0,
+       31.91
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       4.0,
+       15.91
+      ],
+      [
+       15.0,
+       15.91
+      ],
+      [
+       15.0,
+       23.91
+      ],
+      [
+       4.0,
+       23.91
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       -4.0,
+       15.91
+      ],
+      [
+       -15.0,
+       15.91
+      ],
+      [
+       -15.0,
+       23.91
+      ],
+      [
+       -4.0,
+       23.91
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Rod cross pin \u00d83",
+   "kind": "bolt",
+   "mirror": false,
+   "external": false,
+   "polys": [
+    {
+     "kind": "bolt",
+     "vertices": [
+      [
+       -15.0,
+       18.41
+      ],
+      [
+       15.0,
+       18.41
+      ],
+      [
+       15.0,
+       21.41
+      ],
+      [
+       -15.0,
+       21.41
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Drill pinion 16T",
+   "kind": "pinion",
+   "mirror": false,
+   "external": true,
+   "polys": [
+    {
+     "kind": "pinion",
+     "vertices": [
+      [
+       137.72,
+       -59.19
+      ],
+      [
+       168.83,
+       -65.0
+      ],
+      [
+       168.83,
+       1.0
+      ],
+      [
+       137.72,
+       -4.809999999999999
+      ]
+     ]
+    },
+    {
+     "kind": "tube",
+     "vertices": [
+      [
+       168.83,
+       -47.0
+      ],
+      [
+       177.33,
+       -47.0
+      ],
+      [
+       177.33,
+       -17.0
+      ],
+      [
+       168.83,
+       -17.0
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Drill stub shaft \u00d812",
+   "kind": "shaft",
+   "mirror": false,
+   "external": true,
+   "polys": [
+    {
+     "kind": "shaft",
+     "vertices": [
+      [
+       137.72,
+       -38.0
+      ],
+      [
+       230.83,
+       -38.0
+      ],
+      [
+       230.83,
+       -26.0
+      ],
+      [
+       137.72,
+       -26.0
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Drill inner bushing",
+   "kind": "bushing",
+   "mirror": false,
+   "external": true,
+   "polys": [
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       178.83,
+       -26.0
+      ],
+      [
+       188.83,
+       -26.0
+      ],
+      [
+       188.83,
+       -24.0
+      ],
+      [
+       178.83,
+       -24.0
+      ]
+     ]
+    },
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       178.83,
+       -40.0
+      ],
+      [
+       188.83,
+       -40.0
+      ],
+      [
+       188.83,
+       -38.0
+      ],
+      [
+       178.83,
+       -38.0
+      ]
+     ]
+    },
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       177.33,
+       -26.0
+      ],
+      [
+       178.83,
+       -26.0
+      ],
+      [
+       178.83,
+       -21.0
+      ],
+      [
+       177.33,
+       -21.0
+      ]
+     ]
+    },
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       177.33,
+       -43.0
+      ],
+      [
+       178.83,
+       -43.0
+      ],
+      [
+       178.83,
+       -38.0
+      ],
+      [
+       177.33,
+       -38.0
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Drill outer bushing",
+   "kind": "bushing",
+   "mirror": false,
+   "external": true,
+   "polys": [
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       208.83,
+       -26.0
+      ],
+      [
+       218.83,
+       -26.0
+      ],
+      [
+       218.83,
+       -24.0
+      ],
+      [
+       208.83,
+       -24.0
+      ]
+     ]
+    },
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       208.83,
+       -40.0
+      ],
+      [
+       218.83,
+       -40.0
+      ],
+      [
+       218.83,
+       -38.0
+      ],
+      [
+       208.83,
+       -38.0
+      ]
+     ]
+    },
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       207.33,
+       -26.0
+      ],
+      [
+       208.83,
+       -26.0
+      ],
+      [
+       208.83,
+       -21.0
+      ],
+      [
+       207.33,
+       -21.0
+      ]
+     ]
+    },
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       207.33,
+       -43.0
+      ],
+      [
+       208.83,
+       -43.0
+      ],
+      [
+       208.83,
+       -38.0
+      ],
+      [
+       207.33,
+       -38.0
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Drill jaw coupling",
+   "kind": "shaft",
+   "mirror": false,
+   "external": true,
+   "polys": [
+    {
+     "kind": "shaft",
+     "vertices": [
+      [
+       220.83,
+       -44.5
+      ],
+      [
+       250.83,
+       -44.5
+      ],
+      [
+       250.83,
+       -19.5
+      ],
+      [
+       220.83,
+       -19.5
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Iris pinion 16T",
+   "kind": "pinion",
+   "mirror": false,
+   "external": true,
+   "polys": [
+    {
+     "kind": "pinion",
+     "vertices": [
+      [
+       137.72,
+       32.72
+      ],
+      [
+       168.83,
+       26.909999999999997
+      ],
+      [
+       168.83,
+       92.91
+      ],
+      [
+       137.72,
+       87.1
+      ]
+     ]
+    },
+    {
+     "kind": "tube",
+     "vertices": [
+      [
+       168.83,
+       44.91
+      ],
+      [
+       177.33,
+       44.91
+      ],
+      [
+       177.33,
+       74.91
+      ],
+      [
+       168.83,
+       74.91
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Iris stub shaft \u00d812",
+   "kind": "shaft",
+   "mirror": false,
+   "external": true,
+   "polys": [
+    {
+     "kind": "shaft",
+     "vertices": [
+      [
+       137.72,
+       53.91
+      ],
+      [
+       230.83,
+       53.91
+      ],
+      [
+       230.83,
+       65.91
+      ],
+      [
+       137.72,
+       65.91
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Iris inner bushing",
+   "kind": "bushing",
+   "mirror": false,
+   "external": true,
+   "polys": [
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       178.83,
+       65.91
+      ],
+      [
+       188.83,
+       65.91
+      ],
+      [
+       188.83,
+       67.91
+      ],
+      [
+       178.83,
+       67.91
+      ]
+     ]
+    },
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       178.83,
+       51.91
+      ],
+      [
+       188.83,
+       51.91
+      ],
+      [
+       188.83,
+       53.91
+      ],
+      [
+       178.83,
+       53.91
+      ]
+     ]
+    },
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       177.33,
+       65.91
+      ],
+      [
+       178.83,
+       65.91
+      ],
+      [
+       178.83,
+       70.91
+      ],
+      [
+       177.33,
+       70.91
+      ]
+     ]
+    },
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       177.33,
+       48.91
+      ],
+      [
+       178.83,
+       48.91
+      ],
+      [
+       178.83,
+       53.91
+      ],
+      [
+       177.33,
+       53.91
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Iris outer bushing",
+   "kind": "bushing",
+   "mirror": false,
+   "external": true,
+   "polys": [
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       208.83,
+       65.91
+      ],
+      [
+       218.83,
+       65.91
+      ],
+      [
+       218.83,
+       67.91
+      ],
+      [
+       208.83,
+       67.91
+      ]
+     ]
+    },
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       208.83,
+       51.91
+      ],
+      [
+       218.83,
+       51.91
+      ],
+      [
+       218.83,
+       53.91
+      ],
+      [
+       208.83,
+       53.91
+      ]
+     ]
+    },
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       207.33,
+       65.91
+      ],
+      [
+       208.83,
+       65.91
+      ],
+      [
+       208.83,
+       70.91
+      ],
+      [
+       207.33,
+       70.91
+      ]
+     ]
+    },
+    {
+     "kind": "bushing",
+     "vertices": [
+      [
+       207.33,
+       48.91
+      ],
+      [
+       208.83,
+       48.91
+      ],
+      [
+       208.83,
+       53.91
+      ],
+      [
+       207.33,
+       53.91
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Iris jaw coupling",
+   "kind": "shaft",
+   "mirror": false,
+   "external": true,
+   "polys": [
+    {
+     "kind": "shaft",
+     "vertices": [
+      [
+       220.83,
+       47.41
+      ],
+      [
+       250.83,
+       47.41
+      ],
+      [
+       250.83,
+       72.41
+      ],
+      [
+       220.83,
+       72.41
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Inner bushing plate",
+   "kind": "plate",
+   "mirror": false,
+   "external": true,
+   "polys": [
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       178.83,
+       -76.0
+      ],
+      [
+       188.83,
+       -76.0
+      ],
+      [
+       188.83,
+       -40.0
+      ],
+      [
+       178.83,
+       -40.0
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       178.83,
+       -24.0
+      ],
+      [
+       188.83,
+       -24.0
+      ],
+      [
+       188.83,
+       51.91
+      ],
+      [
+       178.83,
+       51.91
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       178.83,
+       67.91
+      ],
+      [
+       188.83,
+       67.91
+      ],
+      [
+       188.83,
+       84.06
+      ],
+      [
+       178.83,
+       84.06
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Outer bushing plate",
+   "kind": "plate",
+   "mirror": false,
+   "external": true,
+   "polys": [
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       208.83,
+       -76.0
+      ],
+      [
+       218.83,
+       -76.0
+      ],
+      [
+       218.83,
+       -40.0
+      ],
+      [
+       208.83,
+       -40.0
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       208.83,
+       -24.0
+      ],
+      [
+       218.83,
+       -24.0
+      ],
+      [
+       218.83,
+       51.91
+      ],
+      [
+       208.83,
+       51.91
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       208.83,
+       67.91
+      ],
+      [
+       218.83,
+       67.91
+      ],
+      [
+       218.83,
+       84.06
+      ],
+      [
+       208.83,
+       84.06
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Motor plate",
+   "kind": "plate",
+   "mirror": false,
+   "external": true,
+   "polys": [
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       251.83,
+       -76.0
+      ],
+      [
+       257.83,
+       -76.0
+      ],
+      [
+       257.83,
+       -51.05
+      ],
+      [
+       251.83,
+       -51.05
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       251.83,
+       -12.95
+      ],
+      [
+       257.83,
+       -12.95
+      ],
+      [
+       257.83,
+       48.91
+      ],
+      [
+       251.83,
+       48.91
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       251.83,
+       70.91
+      ],
+      [
+       257.83,
+       70.91
+      ],
+      [
+       257.83,
+       84.06
+      ],
+      [
+       251.83,
+       84.06
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "NEMA 23 body",
+   "kind": "motor",
+   "mirror": false,
+   "external": true,
+   "polys": [
+    {
+     "kind": "motor",
+     "vertices": [
+      [
+       257.83,
+       -60.6
+      ],
+      [
+       333.83,
+       -60.6
+      ],
+      [
+       333.83,
+       -3.4
+      ],
+      [
+       257.83,
+       -3.4
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "NEMA 17 body",
+   "kind": "motor",
+   "mirror": false,
+   "external": true,
+   "polys": [
+    {
+     "kind": "motor",
+     "vertices": [
+      [
+       257.83,
+       38.76
+      ],
+      [
+       305.83,
+       38.76
+      ],
+      [
+       305.83,
+       81.06
+      ],
+      [
+       257.83,
+       81.06
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Lift ring + lobe",
+   "kind": "plate",
+   "mirror": false,
+   "external": true,
+   "polys": [
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       130.0,
+       -88.0
+      ],
+      [
+       262.0,
+       -88.0
+      ],
+      [
+       262.0,
+       -76.0
+      ],
+      [
+       130.0,
+       -76.0
+      ]
+     ]
+    },
+    {
+     "kind": "plate",
+     "vertices": [
+      [
+       -130.0,
+       -88.0
+      ],
+      [
+       -230.0,
+       -88.0
+      ],
+      [
+       -230.0,
+       -76.0
+      ],
+      [
+       -130.0,
+       -76.0
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Nut housing \u00d850 (theta 270)",
+   "kind": "tube",
+   "mirror": false,
+   "external": true,
+   "polys": [
+    {
+     "kind": "tube",
+     "vertices": [
+      [
+       -180.0,
+       -97.0
+      ],
+      [
+       -230.0,
+       -97.0
+      ],
+      [
+       -230.0,
+       -67.0
+      ],
+      [
+       -180.0,
+       -67.0
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  },
+  {
+   "member": "Jack screw Tr12 (theta 270)",
+   "kind": "rod",
+   "mirror": false,
+   "external": true,
+   "polys": [
+    {
+     "kind": "rod",
+     "vertices": [
+      [
+       -199.0,
+       -150.0
+      ],
+      [
+       -211.0,
+       -150.0
+      ],
+      [
+       -211.0,
+       100.0
+      ],
+      [
+       -199.0,
+       100.0
+      ]
+     ]
+    }
+   ],
+   "circles": [],
+   "groove": null,
+   "tooth_face": null
+  }
+ ],
+ "reference": {
+  "name": "Inner barrel and iris drive: other developer (R14)",
+  "poly": [
+   [
+    -69.85,
+    -150.0
+   ],
+   [
+    69.85,
+    -150.0
+   ],
+   [
+    69.85,
+    -114.3
+   ],
+   [
+    -69.85,
+    -114.3
+   ]
+  ]
+ },
+ "interfaces": [
+  {
+   "pair": [
+    "Back cap cup",
+    "Socket dowels 6 x \u00d84"
+   ],
+   "face": "dowel in cup wall"
+  },
+  {
+   "pair": [
+    "Bottom plate (socket plate)",
+    "Socket dowels 6 x \u00d84"
+   ],
+   "face": "dowel in plate"
+  },
+  {
+   "pair": [
+    "Outer barrel",
+    "Socket dowels 6 x \u00d84"
+   ],
+   "face": "dowel in barrel wall"
+  },
+  {
+   "pair": [
+    "Outer barrel socket bond",
+    "Socket dowels 6 x \u00d84"
+   ],
+   "face": "dowel through bond line"
+  },
+  {
+   "pair": [
+    "Drill flange + drill bevel 96T (teeth down)",
+    "Flange bolts 12 x M6 SHCS"
+   ],
+   "face": "shank in \u00d86.3"
+  },
+  {
+   "pair": [
+    "Back cap cup",
+    "Flange bolts 12 x M6 SHCS"
+   ],
+   "face": "M6 thread in aft wall"
+  },
+  {
+   "pair": [
+    "Output planet 40T (theta 270)",
+    "Output sun 20T"
+   ],
+   "face": "mesh"
+  },
+  {
+   "pair": [
+    "Output planet 40T (theta 270)",
+    "Output ring 100T"
+   ],
+   "face": "mesh"
+  },
+  {
+   "pair": [
+    "Input planet 20T (theta 90)",
+    "Input sun 60T"
+   ],
+   "face": "mesh"
+  },
+  {
+   "pair": [
+    "Input planet 20T (theta 90)",
+    "Input ring 100T"
+   ],
+   "face": "mesh"
+  },
+  {
+   "pair": [
+    "Back cap cup",
+    "Ring pins 2 x 3 x \u00d84 (theta 90/210/330)"
+   ],
+   "face": "pin in cup wall"
+  },
+  {
+   "pair": [
+    "Output ring 100T",
+    "Ring pins 2 x 3 x \u00d84 (theta 90/210/330)"
+   ],
+   "face": "pin in ring OD"
+  },
+  {
+   "pair": [
+    "Input ring 100T",
+    "Ring pins 2 x 3 x \u00d84 (theta 90/210/330)"
+   ],
+   "face": "pin in ring OD"
+  },
+  {
+   "pair": [
+    "Output planet pin",
+    "Output spider"
+   ],
+   "face": "press shank"
+  },
+  {
+   "pair": [
+    "Output planet pin",
+    "Output planet retainer + M5"
+   ],
+   "face": "M5 in pin"
+  },
+  {
+   "pair": [
+    "Input planet pin",
+    "Input spider"
+   ],
+   "face": "press shank"
+  },
+  {
+   "pair": [
+    "Input planet pin",
+    "Input planet retainer + M4"
+   ],
+   "face": "M4 in pin"
+  },
+  {
+   "pair": [
+    "Iris flange",
+    "Rod cross pin \u00d83"
+   ],
+   "face": "pin in hub"
+  },
+  {
+   "pair": [
+    "Rod",
+    "Rod cross pin \u00d83"
+   ],
+   "face": "pin in rod"
+  },
+  {
+   "pair": [
+    "Drill flange + drill bevel 96T (teeth down)",
+    "Drill pinion 16T"
+   ],
+   "face": "drill mesh"
+  },
+  {
+   "pair": [
+    "Iris bevel 96T (teeth up)",
+    "Iris pinion 16T"
+   ],
+   "face": "iris mesh"
+  },
+  {
+   "pair": [
+    "Drill pinion 16T",
+    "Drill stub shaft \u00d812"
+   ],
+   "face": "pinion on shaft"
+  },
+  {
+   "pair": [
+    "Iris pinion 16T",
+    "Iris stub shaft \u00d812"
+   ],
+   "face": "pinion on shaft"
+  },
+  {
+   "pair": [
+    "Drill jaw coupling",
+    "Drill stub shaft \u00d812"
+   ],
+   "face": "shaft in coupling"
+  },
+  {
+   "pair": [
+    "Iris jaw coupling",
+    "Iris stub shaft \u00d812"
+   ],
+   "face": "shaft in coupling"
+  },
+  {
+   "pair": [
+    "Lift ring + lobe",
+    "Nut housing \u00d850 (theta 270)"
+   ],
+   "face": "housing in lobe"
+  },
+  {
+   "pair": [
+    "Jack screw Tr12 (theta 270)",
+    "Nut housing \u00d850 (theta 270)"
+   ],
+   "face": "screw through nut"
+  },
+  {
+   "pair": [
+    "Jack screw Tr12 (theta 270)",
+    "Lift ring + lobe"
+   ],
+   "face": "screw through lobe bore"
+  },
+  {
+   "pair": [
+    "Drill flange + drill bevel 96T (teeth down)",
+    "Race balls 74 x 12.7"
+   ],
+   "face": "ball in V groove (groove cut drawn)"
+  },
+  {
+   "pair": [
+    "Iris bevel 96T (teeth up)",
+    "Race balls 74 x 12.7"
+   ],
+   "face": "ball in arc groove"
+  }
+ ],
+ "table": [
+  {
+   "member": "Back cap cup",
+   "category": [
+    "cap",
+    "grounded"
+   ],
+   "external": false,
+   "z_band": [
+    -128.5,
+    0.0
+   ],
+   "r_band": [
+    6.0,
+    118.0
+   ],
+   "material": "6061-T6 Al (ASSUMED, fit r6 densities)",
+   "face": "aft face z_F 0 on flange underside; shoulder z_F -40.20 on input ring top; bore \u00d8220 on ring ODs",
+   "tag": "DECLARED (R8 OD 236 x 128.5, walls 12); DERIVED (shoulder)",
+   "source": "R8; this file",
+   "label": "Back cap cup OD 236, bore \u00d8220 / \u00d8206, aft wall 12"
+  },
+  {
+   "member": "Bottom plate (socket plate)",
+   "category": [
+    "cap"
+   ],
+   "external": false,
+   "z_band": [
+    -128.5,
+    -116.5
+   ],
+   "r_band": [
+    70.5,
+    110.0
+   ],
+   "material": "6061-T6 Al (ASSUMED, fit r6 densities)",
+   "face": "spigot OD \u00d8220 in cup bore; top face z_F -116.5 under PTFE washer and lower spacer",
+   "tag": "DECLARED (12 thick = R8 end wall)",
+   "source": "R8; fit r6 H7",
+   "label": "Bottom plate 12 thick, bore \u00d8141"
+  },
+  {
+   "member": "Outer barrel socket bond",
+   "category": [
+    "socket"
+   ],
+   "external": false,
+   "z_band": [
+    -128.5,
+    -118.5
+   ],
+   "r_band": [
+    76.2,
+    76.3
+   ],
+   "material": "structural epoxy (ASSUMED)",
+   "face": "barrel OD on socket bore; barrel top end on floor underside z_F -118.5",
+   "tag": "DECLARED",
+   "source": "handoff Joints row; R12",
+   "label": "Socket \u00d8152.60 x 10, bonded"
+  },
+  {
+   "member": "Socket dowels 6 x \u00d84",
+   "category": [
+    "socket",
+    "cap"
+   ],
+   "external": false,
+   "z_band": [
+    -125.5,
+    -121.5
+   ],
+   "r_band": [
+    73.5,
+    118.0
+   ],
+   "material": "steel (ASSUMED)",
+   "face": "dowel shank in cup wall, bottom plate and outer barrel wall at z_F -123.5",
+   "tag": "DECLARED",
+   "source": "handoff Joints row (6 x \u00d84 at z_F -123.5)",
+   "label": "Dowels 6 x \u00d84 at z -123.5"
+  },
+  {
+   "member": "Outer barrel",
+   "category": [
+    "socket"
+   ],
+   "external": false,
+   "z_band": [
+    -150.0,
+    -118.5
+   ],
+   "r_band": [
+    73.03,
+    76.2
+   ],
+   "material": "Al tube (ASSUMED, R7)",
+   "face": "top end on socket floor underside z_F -118.5; OD on socket bore",
+   "tag": "DECLARED (R7 152.40 / 146.05)",
+   "source": "R7; handoff Barrels",
+   "label": "Outer barrel 152.40 / 146.05"
+  },
+  {
+   "member": "PTFE sleeve",
+   "category": [
+    "ptfe_sleeve_end"
+   ],
+   "external": false,
+   "z_band": [
+    -150.0,
+    -118.5
+   ],
+   "r_band": [
+    69.85,
+    73.03
+   ],
+   "material": "PTFE (DECLARED, R7)",
+   "face": "top end face z_F -118.5 on socket floor underside, r 70.5 to 73.03; bonded in outer barrel",
+   "tag": "DECLARED (R7 1/8 wall)",
+   "source": "R7",
+   "label": "PTFE sleeve 3.175 wall, top end z -118.5"
+  },
+  {
+   "member": "Output spider",
+   "category": [
+    "spider_out",
+    "spider_barrel_joint",
+    "iris_output_path"
+   ],
+   "external": false,
+   "z_band": [
+    -114.3,
+    -102.3
+   ],
+   "r_band": [
+    0.0,
+    84.0
+   ],
+   "material": "CF-PC print (DECLARED, standing fact)",
+   "face": "lower face z_F -114.30: interface: other developer (R14); r 70.5 to 84 on bottom shim",
+   "tag": "DECLARED (disc \u00d8168 x 12, new part)",
+   "source": "intake (\u00d8168 MEASURED); R14",
+   "label": "Output spider \u00d8168 x 12; lower face: interface: other developer"
+  },
+  {
+   "member": "Bottom shim",
+   "category": [
+    "thrust_washer",
+    "sun_stop"
+   ],
+   "external": false,
+   "z_band": [
+    -114.5,
+    -114.3
+   ],
+   "r_band": [
+    70.5,
+    84.0
+   ],
+   "material": "steel (ASSUMED)",
+   "face": "spider underside z_F -114.30 on shim; shim on PTFE washer",
+   "tag": "DECLARED (0.20, ground at assembly)",
+   "source": "Topologist ruling (float <= 0.05)",
+   "label": "Bottom shim 0.20"
+  },
+  {
+   "member": "Bottom PTFE thrust washer",
+   "category": [
+    "thrust_washer",
+    "sun_stop"
+   ],
+   "external": false,
+   "z_band": [
+    -116.5,
+    -114.5
+   ],
+   "r_band": [
+    70.5,
+    84.0
+   ],
+   "material": "PTFE (DECLARED, fit r6 H7)",
+   "face": "washer underside on bottom plate top z_F -116.5",
+   "tag": "DECLARED",
+   "source": "fit r6 H7, chain (ii)",
+   "label": "PTFE washer 2.0, r 70.5-84"
+  },
+  {
+   "member": "Sun shaft lower bushing",
+   "category": [
+    "bearing"
+   ],
+   "external": false,
+   "z_band": [
+    -113.3,
+    -102.3
+   ],
+   "r_band": [
+    7.4,
+    10.0
+   ],
+   "material": "sintered bronze (ASSUMED)",
+   "face": "bore \u00d814.8 on sun shaft journal; OD \u00d820 pressed in output spider",
+   "tag": "DECLARED",
+   "source": "this file",
+   "label": "Bushing \u00d814.8 / \u00d820 x 11"
+  },
+  {
+   "member": "Sun thrust washer 1.0",
+   "category": [
+    "thrust_washer",
+    "sun_stop"
+   ],
+   "external": false,
+   "z_band": [
+    -102.3,
+    -101.3
+   ],
+   "r_band": [
+    7.5,
+    16.0
+   ],
+   "material": "sintered bronze (ASSUMED)",
+   "face": "output sun hub bottom z_F -101.30 on washer; washer on output spider top z_F -102.30 (sun -Z stop)",
+   "tag": "DECLARED",
+   "source": "Loftsman r6 5a; R8 integration",
+   "label": "Sun washer 1.0, r 7.5-16"
+  },
+  {
+   "member": "Sun shaft (COMPOUND001)",
+   "category": [
+    "sun_shaft"
+   ],
+   "external": false,
+   "z_band": [
+    -113.25,
+    -19.2
+   ],
+   "r_band": [
+    0.0,
+    12.4
+   ],
+   "material": "steel 4140 (ASSUMED)",
+   "face": "\u00d814.8 journals in two bushings; hex socket 8 A/F x 17, floor z_F -36.20",
+   "tag": "MEASURED (\u00d814.8 / \u00d824.8, z -113.25 to -19.20)",
+   "source": "carrier_profile.json COMPOUND001; fit r6 H7",
+   "label": "Sun shaft \u00d814.8 / \u00d824.8, top z -19.20"
+  },
+  {
+   "member": "Rod hex (slip joint)",
+   "category": [
+    "slip_joint"
+   ],
+   "external": false,
+   "z_band": [
+    -34.2,
+    -19.2
+   ],
+   "r_band": [
+    0.0,
+    4.0
+   ],
+   "material": "4140 (DECLARED, R9)",
+   "face": "hex flats on socket flats, 8 A/F, axially free, floor gap 2.0",
+   "tag": "DECLARED",
+   "source": "R9; fit r6 H6",
+   "label": "Hex 8 A/F x 15 in socket x 17"
+  },
+  {
+   "member": "Rod",
+   "category": [
+    "iris_input"
+   ],
+   "external": false,
+   "z_band": [
+    -19.2,
+    31.91
+   ],
+   "r_band": [
+    0.0,
+    4.0
+   ],
+   "material": "4140 (DECLARED, R9)",
+   "face": "\u00d812 clear bores, 2.0 radial; \u00d88 H7 seat in iris flange hub",
+   "tag": "DECLARED (\u00d88, 66.11 overall)",
+   "source": "R9; fit r6 H6",
+   "label": "Rod \u00d88, top z 31.91"
+  },
+  {
+   "member": "Output sun 20T",
+   "category": [
+    "sun_out"
+   ],
+   "external": false,
+   "z_band": [
+    -101.3,
+    -72.3
+   ],
+   "r_band": [
+    7.5,
+    22.0
+   ],
+   "material": "CF-PC print (DECLARED, standing fact)",
+   "face": "bore \u00d815 on shaft (bonded + \u00d83 cross pin, ASSUMED); hub bottom on 1.0 washer",
+   "tag": "MEASURED",
+   "source": "psru_gears.json",
+   "label": "Output sun 20T, tip \u00d844, face 16"
+  },
+  {
+   "member": "Output planet 40T (theta 270)",
+   "category": [
+    "planet_out"
+   ],
+   "external": false,
+   "z_band": [
+    -101.3,
+    -72.3
+   ],
+   "r_band": [
+    18.84,
+    101.16
+   ],
+   "material": "CF-PC print (DECLARED, standing fact)",
+   "face": "bore \u00d819.6 on pin journal; hub bottom on lower washer; top face on upper washer",
+   "tag": "MEASURED",
+   "source": "psru_gears.json",
+   "label": "Output planet 40T x3, tip \u00d882.3, r 60"
+  },
+  {
+   "member": "Output ring 100T",
+   "category": [
+    "ring_out",
+    "grounded"
+   ],
+   "external": false,
+   "z_band": [
+    -88.3,
+    -72.3
+   ],
+   "r_band": [
+    97.5,
+    110.0
+   ],
+   "material": "CF-PC print (DECLARED, standing fact)",
+   "face": "OD \u00d8220 in cup bore; top on mid spacer; bottom on lower spacer",
+   "tag": "MEASURED",
+   "source": "psru_gears.json",
+   "label": "Output ring 100T, OD 220, face 16"
+  },
+  {
+   "member": "Lower ring spacer",
+   "category": [
+    "ring_axial"
+   ],
+   "external": false,
+   "z_band": [
+    -116.5,
+    -88.3
+   ],
+   "r_band": [
+    103.0,
+    110.0
+   ],
+   "material": "6061-T6 Al (ASSUMED, fit r6 densities)",
+   "face": "bottom on bottom plate top z_F -116.5; top on output ring bottom z_F -88.30",
+   "tag": "DECLARED",
+   "source": "this file",
+   "label": "Lower spacer r 103-110 x 28.2"
+  },
+  {
+   "member": "Mid ring spacer",
+   "category": [
+    "ring_axial"
+   ],
+   "external": false,
+   "z_band": [
+    -72.3,
+    -56.2
+   ],
+   "r_band": [
+    103.0,
+    110.0
+   ],
+   "material": "6061-T6 Al (ASSUMED, fit r6 densities)",
+   "face": "between output ring top z_F -72.30 and input ring bottom z_F -56.20",
+   "tag": "DECLARED",
+   "source": "this file",
+   "label": "Mid spacer r 103-110 x 16.1"
+  },
+  {
+   "member": "Ring pins 2 x 3 x \u00d84 (theta 90/210/330)",
+   "category": [
+    "ring_antirotation"
+   ],
+   "external": false,
+   "z_band": [
+    -82.3,
+    -46.2
+   ],
+   "r_band": [
+    106.0,
+    118.0
+   ],
+   "material": "steel (ASSUMED)",
+   "face": "radial pin through cup wall, 4 deep into ring OD, mid-face of each ring",
+   "tag": "DECLARED",
+   "source": "this file",
+   "label": "Ring pins \u00d84, 3 per ring"
+  },
+  {
+   "member": "Input sun 60T",
+   "category": [
+    "sun_in"
+   ],
+   "external": false,
+   "z_band": [
+    -56.2,
+    -27.2
+   ],
+   "r_band": [
+    12.5,
+    62.0
+   ],
+   "material": "CF-PC print (DECLARED, standing fact)",
+   "face": "bore \u00d825 on shaft \u00d824.8 (bonded, ASSUMED); hub top on bushing flange z_F -27.20",
+   "tag": "MEASURED",
+   "source": "psru_gears.json",
+   "label": "Input sun 60T, tip \u00d8124"
+  },
+  {
+   "member": "Input planet 20T (theta 90)",
+   "category": [
+    "planet_in"
+   ],
+   "external": false,
+   "z_band": [
+    -56.2,
+    -27.2
+   ],
+   "r_band": [
+    58.66,
+    101.34
+   ],
+   "material": "CF-PC print (DECLARED, standing fact)",
+   "face": "bore \u00d814.55 on pin journal; hub top on upper washer; bottom face on lower washer",
+   "tag": "MEASURED",
+   "source": "psru_gears.json",
+   "label": "Input planet 20T x5, tip \u00d842.7, r 80"
+  },
+  {
+   "member": "Input ring 100T",
+   "category": [
+    "ring_in",
+    "grounded"
+   ],
+   "external": false,
+   "z_band": [
+    -56.2,
+    -40.2
+   ],
+   "r_band": [
+    97.5,
+    110.0
+   ],
+   "material": "CF-PC print (DECLARED, standing fact)",
+   "face": "OD \u00d8220 in cup bore; top z_F -40.20 on cup shoulder; bottom on mid spacer",
+   "tag": "MEASURED",
+   "source": "psru_gears.json",
+   "label": "Input ring 100T, OD 220, face 16"
+  },
+  {
+   "member": "Input spider",
+   "category": [
+    "spider_in"
+   ],
+   "external": false,
+   "z_band": [
+    -26.2,
+    -14.2
+   ],
+   "r_band": [
+    6.0,
+    96.0
+   ],
+   "material": "CF-PC print (DECLARED, standing fact)",
+   "face": "counterbore \u00d818 on bushing; top z_F -14.20 on aft PTFE washer; \u00d812 rod bore",
+   "tag": "DECLARED (disc \u00d8192 x 12, new part)",
+   "source": "intake (\u00d8192 MEASURED)",
+   "label": "Input spider \u00d8192 x 12 (free carrier)"
+  },
+  {
+   "member": "Input spider bushing (flanged)",
+   "category": [
+    "bearing",
+    "sun_stop"
+   ],
+   "external": false,
+   "z_band": [
+    -27.2,
+    -19.2
+   ],
+   "r_band": [
+    7.4,
+    20.0
+   ],
+   "material": "sintered bronze (ASSUMED)",
+   "face": "flange underside on input sun hub top z_F -27.20 (sun +Z stop); bore on \u00d814.8 journal",
+   "tag": "DECLARED",
+   "source": "fit r6 chain (iv)",
+   "label": "Flanged bushing \u00d814.8 / \u00d818, flange \u00d840 x 1"
+  },
+  {
+   "member": "Aft PTFE thrust washer",
+   "category": [
+    "thrust_washer",
+    "sun_stop"
+   ],
+   "external": false,
+   "z_band": [
+    -14.2,
+    -12.2
+   ],
+   "r_band": [
+    8.0,
+    30.0
+   ],
+   "material": "PTFE (DECLARED, fit r6 H7)",
+   "face": "input spider top z_F -14.20 on washer",
+   "tag": "DECLARED",
+   "source": "fit r6 H7; Loftsman r6 5a",
+   "label": "PTFE washer 2.0, r 8-30"
+  },
+  {
+   "member": "Aft shim",
+   "category": [
+    "thrust_washer",
+    "sun_stop"
+   ],
+   "external": false,
+   "z_band": [
+    -12.2,
+    -12.05
+   ],
+   "r_band": [
+    8.0,
+    30.0
+   ],
+   "material": "steel (ASSUMED)",
+   "face": "shim on PTFE; 0.05 float to aft wall underside z_F -12.00",
+   "tag": "DECLARED (0.15, ground at assembly)",
+   "source": "Topologist ruling (float <= 0.05)",
+   "label": "Aft shim 0.15, float 0.05"
+  },
+  {
+   "member": "Output planet pin",
+   "category": [
+    "planet_retention_out"
+   ],
+   "external": false,
+   "z_band": [
+    -112.3,
+    -71.1
+   ],
+   "r_band": [
+    50.2,
+    69.8
+   ],
+   "material": "steel (ASSUMED)",
+   "face": "shank \u00d816 H7/p6 in spider; journal \u00d819.6 g6 in planet bore H7",
+   "tag": "DECLARED",
+   "source": "this file (C1)",
+   "label": "Pin \u00d819.6 g6 / \u00d816 p6"
+  },
+  {
+   "member": "Output planet lower thrust washer",
+   "category": [
+    "thrust_washer",
+    "planet_retention_out"
+   ],
+   "external": false,
+   "z_band": [
+    -102.3,
+    -101.3
+   ],
+   "r_band": [
+    40.0,
+    80.0
+   ],
+   "material": "sintered bronze (ASSUMED)",
+   "face": "-Z: planet hub bottom z_F -101.30 on washer; washer on spider top z_F -102.30",
+   "tag": "DECLARED",
+   "source": "this file (C1)",
+   "label": "Planet washer \u00d840 / \u00d819.8 x 1.0"
+  },
+  {
+   "member": "Output planet upper thrust washer",
+   "category": [
+    "thrust_washer",
+    "planet_retention_out"
+   ],
+   "external": false,
+   "z_band": [
+    -72.3,
+    -71.3
+   ],
+   "r_band": [
+    46.0,
+    74.0
+   ],
+   "material": "sintered bronze (ASSUMED)",
+   "face": "+Z: planet top face z_F -72.30 on washer; washer on retainer underside z_F -71.10",
+   "tag": "DECLARED",
+   "source": "this file (C1)",
+   "label": "Planet washer \u00d828 / \u00d819.8 x 1.0"
+  },
+  {
+   "member": "Output planet retainer + M5",
+   "category": [
+    "planet_retention_out"
+   ],
+   "external": false,
+   "z_band": [
+    -79.1,
+    -64.1
+   ],
+   "r_band": [
+    46.0,
+    74.0
+   ],
+   "material": "steel (ASSUMED)",
+   "face": "retainer \u00d828 x 2 clamped on pin top z_F -71.10 by M5 SHCS",
+   "tag": "DECLARED",
+   "source": "this file (C1)",
+   "label": "Retainer \u00d828 x 2 + M5"
+  },
+  {
+   "member": "Input planet pin",
+   "category": [
+    "planet_retention_in"
+   ],
+   "external": false,
+   "z_band": [
+    -57.4,
+    -16.2
+   ],
+   "r_band": [
+    72.72,
+    87.28
+   ],
+   "material": "steel (ASSUMED)",
+   "face": "shank \u00d812 H7/p6 in input spider; journal \u00d814.55 g6 in planet bore H7",
+   "tag": "DECLARED",
+   "source": "this file (C1)",
+   "label": "Pin \u00d814.55 g6 / \u00d812 p6"
+  },
+  {
+   "member": "Input planet upper thrust washer",
+   "category": [
+    "thrust_washer",
+    "planet_retention_in"
+   ],
+   "external": false,
+   "z_band": [
+    -27.2,
+    -26.2
+   ],
+   "r_band": [
+    65.0,
+    95.0
+   ],
+   "material": "sintered bronze (ASSUMED)",
+   "face": "+Z: planet hub top z_F -27.20 on washer; washer on spider underside z_F -26.20",
+   "tag": "DECLARED",
+   "source": "this file (C1)",
+   "label": "Planet washer \u00d830 / \u00d814.8 x 1.0"
+  },
+  {
+   "member": "Input planet lower thrust washer",
+   "category": [
+    "thrust_washer",
+    "planet_retention_in"
+   ],
+   "external": false,
+   "z_band": [
+    -57.2,
+    -56.2
+   ],
+   "r_band": [
+    69.0,
+    91.0
+   ],
+   "material": "sintered bronze (ASSUMED)",
+   "face": "-Z: planet bottom face z_F -56.20 on washer; washer on retainer top z_F -57.40",
+   "tag": "DECLARED",
+   "source": "this file (C1)",
+   "label": "Planet washer \u00d822 / \u00d814.8 x 1.0"
+  },
+  {
+   "member": "Input planet retainer + M4",
+   "category": [
+    "planet_retention_in"
+   ],
+   "external": false,
+   "z_band": [
+    -63.4,
+    -49.4
+   ],
+   "r_band": [
+    69.0,
+    91.0
+   ],
+   "material": "steel (ASSUMED)",
+   "face": "retainer \u00d822 x 2 clamped on pin bottom z_F -57.40 by M4 SHCS",
+   "tag": "DECLARED",
+   "source": "this file (C1)",
+   "label": "Retainer \u00d822 x 2 + M4"
+  },
+  {
+   "member": "Drill flange + drill bevel 96T (teeth down)",
+   "category": [
+    "flange",
+    "cap_flange_joint"
+   ],
+   "external": false,
+   "z_band": [
+    -10.5,
+    12.0
+   ],
+   "r_band": [
+    6.0,
+    168.32
+   ],
+   "material": "6061-T6 Al (ASSUMED; Loftsman 3d names it)",
+   "face": "underside z_F 0 on cap aft face; pilot \u00d8236 H7 x 4 on cap OD; back face z_F 12 V groove",
+   "tag": "DERIVED (Loftsman r6 s3)",
+   "source": "handoff H1, H8",
+   "label": "Drill flange + bevel 96T m3.5 OD 337.15"
+  },
+  {
+   "member": "Flange bolts 12 x M6 SHCS",
+   "category": [
+    "cap_flange_joint"
+   ],
+   "external": false,
+   "z_band": [
+    -10.0,
+    18.0
+   ],
+   "r_band": [
+    66.0,
+    76.0
+   ],
+   "material": "steel 12.9 (ASSUMED)",
+   "face": "head underside on flange top z_F 12; thread in cap aft wall, 10 deep",
+   "tag": "DECLARED",
+   "source": "handoff H8 (PCD 142.01, 0 + 30n deg)",
+   "label": "12 x M6 on PCD 142.01"
+  },
+  {
+   "member": "Race balls 74 x 12.7",
+   "category": [
+    "bearing",
+    "iris_input"
+   ],
+   "external": false,
+   "z_band": [
+    7.13,
+    19.83
+   ],
+   "r_band": [
+    144.65,
+    157.35
+   ],
+   "material": "steel balls (DECLARED, H5)",
+   "face": "V flanks on drill bevel back; R 6.40 arc on iris bevel underside",
+   "tag": "DECLARED; DERIVED",
+   "source": "handoff H5",
+   "label": "Race 74 x \u00d812.7 on \u00d8302"
+  },
+  {
+   "member": "Iris bevel 96T (teeth up)",
+   "category": [
+    "iris_input"
+   ],
+   "external": false,
+   "z_band": [
+    15.91,
+    38.41
+   ],
+   "r_band": [
+    114.0,
+    168.32
+   ],
+   "material": "6061-T6 Al (ASSUMED; Loftsman 3d names it)",
+   "face": "underside z_F 15.91 arc groove on balls; ledge top z_F 23.91 under iris flange",
+   "tag": "DERIVED (Loftsman r6 s3)",
+   "source": "handoff H2",
+   "label": "Iris bevel 96T m3.5 OD 337.15"
+  },
+  {
+   "member": "Iris flange",
+   "category": [
+    "iris_input"
+   ],
+   "external": false,
+   "z_band": [
+    15.91,
+    31.91
+   ],
+   "r_band": [
+    4.0,
+    126.0
+   ],
+   "material": "6061-T6 Al (ASSUMED, fit r6 densities)",
+   "face": "disc underside on iris bevel ledge r 114-126; hub bore \u00d88 H7 on rod",
+   "tag": "DERIVED (Loftsman r6 s3); DECLARED hub",
+   "source": "handoff H2, H6",
+   "label": "Iris flange \u00d8252 x 8, hub \u00d830"
+  },
+  {
+   "member": "Rod cross pin \u00d83",
+   "category": [
+    "iris_input"
+   ],
+   "external": false,
+   "z_band": [
+    18.41,
+    21.41
+   ],
+   "r_band": [
+    0.0,
+    15.0
+   ],
+   "material": "hardened steel dowel (DECLARED)",
+   "face": "pin through hub boss and rod at z_F 19.91",
+   "tag": "DECLARED",
+   "source": "handoff H6",
+   "label": "Cross pin \u00d83 at z 19.91"
+  },
+  {
+   "member": "Drill pinion 16T",
+   "category": [
+    "external"
+   ],
+   "external": true,
+   "z_band": [
+    -65.0,
+    1.0
+   ],
+   "r_band": [
+    137.72,
+    177.33
+   ],
+   "material": "steel (ASSUMED)",
+   "face": "hub face r 177.33 on inner bushing flange",
+   "tag": "DERIVED",
+   "source": "handoff H3; fit r6 (A)",
+   "label": "Drill pinion 16T m3.5, axis z -32"
+  },
+  {
+   "member": "Drill stub shaft \u00d812",
+   "category": [
+    "external"
+   ],
+   "external": true,
+   "z_band": [
+    -38.0,
+    -26.0
+   ],
+   "r_band": [
+    137.72,
+    230.83
+   ],
+   "material": "steel (ASSUMED)",
+   "face": "journals in two bushings",
+   "tag": "DECLARED",
+   "source": "fit r6 (A) item 2",
+   "label": "Drill stub shaft \u00d812"
+  },
+  {
+   "member": "Drill inner bushing",
+   "category": [
+    "external",
+    "bearing"
+   ],
+   "external": true,
+   "z_band": [
+    -43.0,
+    -21.0
+   ],
+   "r_band": [
+    177.33,
+    188.83
+   ],
+   "material": "sintered bronze (ASSUMED)",
+   "face": "bore \u00d812 on stub shaft; OD \u00d816 in plate",
+   "tag": "DECLARED",
+   "source": "fit r6 (A) item 2",
+   "label": "Drill inner bushing \u00d812/\u00d816 x 10"
+  },
+  {
+   "member": "Drill outer bushing",
+   "category": [
+    "external",
+    "bearing"
+   ],
+   "external": true,
+   "z_band": [
+    -43.0,
+    -21.0
+   ],
+   "r_band": [
+    207.33,
+    218.83
+   ],
+   "material": "sintered bronze (ASSUMED)",
+   "face": "bore \u00d812 on stub shaft; OD \u00d816 in plate",
+   "tag": "DECLARED",
+   "source": "fit r6 (A) item 2",
+   "label": "Drill outer bushing \u00d812/\u00d816 x 10"
+  },
+  {
+   "member": "Drill jaw coupling",
+   "category": [
+    "external"
+   ],
+   "external": true,
+   "z_band": [
+    -44.5,
+    -19.5
+   ],
+   "r_band": [
+    220.83,
+    250.83
+   ],
+   "material": "Al / elastomer (ASSUMED)",
+   "face": "stub shaft to motor shaft",
+   "tag": "DECLARED",
+   "source": "fit r6 (A) item 2",
+   "label": "Drill coupling \u00d825 x 30"
+  },
+  {
+   "member": "Iris pinion 16T",
+   "category": [
+    "external"
+   ],
+   "external": true,
+   "z_band": [
+    26.91,
+    92.91
+   ],
+   "r_band": [
+    137.72,
+    177.33
+   ],
+   "material": "steel (ASSUMED)",
+   "face": "hub face r 177.33 on inner bushing flange",
+   "tag": "DERIVED",
+   "source": "handoff H3; fit r6 (A)",
+   "label": "Iris pinion 16T m3.5, axis z 59.91"
+  },
+  {
+   "member": "Iris stub shaft \u00d812",
+   "category": [
+    "external"
+   ],
+   "external": true,
+   "z_band": [
+    53.91,
+    65.91
+   ],
+   "r_band": [
+    137.72,
+    230.83
+   ],
+   "material": "steel (ASSUMED)",
+   "face": "journals in two bushings",
+   "tag": "DECLARED",
+   "source": "fit r6 (A) item 2",
+   "label": "Iris stub shaft \u00d812"
+  },
+  {
+   "member": "Iris inner bushing",
+   "category": [
+    "external",
+    "bearing"
+   ],
+   "external": true,
+   "z_band": [
+    48.91,
+    70.91
+   ],
+   "r_band": [
+    177.33,
+    188.83
+   ],
+   "material": "sintered bronze (ASSUMED)",
+   "face": "bore \u00d812 on stub shaft; OD \u00d816 in plate",
+   "tag": "DECLARED",
+   "source": "fit r6 (A) item 2",
+   "label": "Iris inner bushing \u00d812/\u00d816 x 10"
+  },
+  {
+   "member": "Iris outer bushing",
+   "category": [
+    "external",
+    "bearing"
+   ],
+   "external": true,
+   "z_band": [
+    48.91,
+    70.91
+   ],
+   "r_band": [
+    207.33,
+    218.83
+   ],
+   "material": "sintered bronze (ASSUMED)",
+   "face": "bore \u00d812 on stub shaft; OD \u00d816 in plate",
+   "tag": "DECLARED",
+   "source": "fit r6 (A) item 2",
+   "label": "Iris outer bushing \u00d812/\u00d816 x 10"
+  },
+  {
+   "member": "Iris jaw coupling",
+   "category": [
+    "external"
+   ],
+   "external": true,
+   "z_band": [
+    47.41,
+    72.41
+   ],
+   "r_band": [
+    220.83,
+    250.83
+   ],
+   "material": "Al / elastomer (ASSUMED)",
+   "face": "stub shaft to motor shaft",
+   "tag": "DECLARED",
+   "source": "fit r6 (A) item 2",
+   "label": "Iris coupling \u00d825 x 30"
+  },
+  {
+   "member": "Inner bushing plate",
+   "category": [
+    "external"
+   ],
+   "external": true,
+   "z_band": [
+    -76.0,
+    84.06
+   ],
+   "r_band": [
+    178.83,
+    188.83
+   ],
+   "material": "6061-T6 Al (ASSUMED, fit r6 densities)",
+   "face": "bottom on ring lobe top z_F -76; side plates at x \u00b130 (beyond plane)",
+   "tag": "DECLARED",
+   "source": "fit r6 (A) item 2",
+   "label": "Inner bushing plate 10"
+  },
+  {
+   "member": "Outer bushing plate",
+   "category": [
+    "external"
+   ],
+   "external": true,
+   "z_band": [
+    -76.0,
+    84.06
+   ],
+   "r_band": [
+    208.83,
+    218.83
+   ],
+   "material": "6061-T6 Al (ASSUMED, fit r6 densities)",
+   "face": "bottom on ring lobe top z_F -76; side plates at x \u00b130 (beyond plane)",
+   "tag": "DECLARED",
+   "source": "fit r6 (A) item 2",
+   "label": "Outer bushing plate 10"
+  },
+  {
+   "member": "Motor plate",
+   "category": [
+    "external"
+   ],
+   "external": true,
+   "z_band": [
+    -76.0,
+    84.06
+   ],
+   "r_band": [
+    251.83,
+    257.83
+   ],
+   "material": "6061-T6 Al (ASSUMED, fit r6 densities)",
+   "face": "bottom on ring lobe top z_F -76; side plates at x \u00b130 (beyond plane)",
+   "tag": "DECLARED",
+   "source": "fit r6 (A) item 2",
+   "label": "Motor plate 6, face r 257.83"
+  },
+  {
+   "member": "NEMA 23 body",
+   "category": [
+    "external"
+   ],
+   "external": true,
+   "z_band": [
+    -60.6,
+    -3.4
+   ],
+   "r_band": [
+    257.83,
+    333.83
+   ],
+   "material": "motor",
+   "face": "face on motor plate",
+   "tag": "DECLARED (R5)",
+   "source": "handoff H4",
+   "label": "NEMA 23 57.2 sq x 76"
+  },
+  {
+   "member": "NEMA 17 body",
+   "category": [
+    "external"
+   ],
+   "external": true,
+   "z_band": [
+    38.76,
+    81.06
+   ],
+   "r_band": [
+    257.83,
+    305.83
+   ],
+   "material": "motor",
+   "face": "face on motor plate",
+   "tag": "DECLARED (R5)",
+   "source": "handoff H4",
+   "label": "NEMA 17 42.3 sq x 48"
+  },
+  {
+   "member": "Lift ring + lobe",
+   "category": [
+    "external"
+   ],
+   "external": true,
+   "z_band": [
+    -88.0,
+    -76.0
+   ],
+   "r_band": [
+    130.0,
+    262.0
+   ],
+   "material": "6061-T6 Al (ASSUMED, fit r6 densities)",
+   "face": "lobe top z_F -76 under support box",
+   "tag": "DECLARED",
+   "source": "fit r6 H4, (A)",
+   "label": "Lift ring 12, lobe to r 262"
+  },
+  {
+   "member": "Nut housing \u00d850 (theta 270)",
+   "category": [
+    "external"
+   ],
+   "external": true,
+   "z_band": [
+    -97.0,
+    -67.0
+   ],
+   "r_band": [
+    180.0,
+    230.0
+   ],
+   "material": "6061-T6 Al (ASSUMED, fit r6 densities)",
+   "face": "in ring nut lobe",
+   "tag": "DECLARED",
+   "source": "fit r6 H4",
+   "label": "Nut housing \u00d850 at r 205"
+  },
+  {
+   "member": "Jack screw Tr12 (theta 270)",
+   "category": [
+    "external"
+   ],
+   "external": true,
+   "z_band": [
+    -150.0,
+    100.0
+   ],
+   "r_band": [
+    199.0,
+    211.0
+   ],
+   "material": "steel (ASSUMED)",
+   "face": "nut in housing",
+   "tag": "DECLARED",
+   "source": "handoff H4",
+   "label": "Jack screw Tr12 at r 205"
+  }
+ ],
+ "c1": [
+  {
+   "stage": "output",
+   "planets": 3,
+   "dir": "+Z",
+   "F": 68.7,
+   "face": "planet top face z_F -72.30 / upper washer \u00d828 / retainer underside z_F -71.10",
+   "A": 298.1,
+   "p": 0.2305,
+   "allow": 30.0,
+   "ok": true
+  },
+  {
+   "stage": "output",
+   "planets": 3,
+   "dir": "-Z",
+   "F": 68.7,
+   "face": "planet hub bottom z_F -101.30 / lower washer \u00d840 / spider top z_F -102.30",
+   "A": 934.6,
+   "p": 0.0735,
+   "allow": 30.0,
+   "ok": true
+  },
+  {
+   "stage": "input",
+   "planets": 5,
+   "dir": "+Z",
+   "F": 0.505,
+   "face": "planet hub top z_F -27.20 / upper washer \u00d830 / spider underside z_F -26.20",
+   "A": 526.1,
+   "p": 0.00096,
+   "allow": 30.0,
+   "ok": true
+  },
+  {
+   "stage": "input",
+   "planets": 5,
+   "dir": "-Z",
+   "F": 0.505,
+   "face": "planet bottom face z_F -56.20 / lower washer \u00d822 / retainer top z_F -57.40",
+   "A": 201.1,
+   "p": 0.00251,
+   "allow": 30.0,
+   "ok": true
+  }
+ ],
+ "c1_extra": {
+  "m_in_kg": 0.0296,
+  "T_c_drag_Nm": 0.435,
+  "Ft_in_N": 0.544,
+  "Fa_in_mesh_N": 0.214,
+  "F_in_N": 0.505,
+  "out_planet_couple_Nm": 5.496,
+  "couple_pin_pair_N": 189.5,
+  "out_pin_radial_N": 354.0,
+  "out_bore_p_MPa": 0.623,
+  "ring_axial_N": 209.2,
+  "ring_torque_Nm": 53.1,
+  "ring_pin_shear_N": 160.9,
+  "ring_pin_tau_MPa": 12.8,
+  "ring_pin_bearing_MPa": 10.06,
+  "spacer_p_MPa": 0.0447,
+  "pv_out_MPa_m_s": 0.00181,
+  "planet_rel_rpm": 6.25
+ },
+ "checks": {
+  "T12b-10": {
+   "i": true,
+   "ii": true,
+   "iii": "True",
+   "iv": true,
+   "v": true,
+   "vi": true
+  },
+  "T12b-10 ctrl (a) cylinder as Circle, (i)": false,
+  "T12b-10 ctrl (b) z negated, (iii), (iv)": [
+   "False",
+   false
+  ],
+  "T12b-10 ctrl (c) one label removed, (v)": false,
+  "T12b-9": {
+   "categories": true,
+   "fields": true,
+   "bands": true,
+   "overlaps_unnamed": [],
+   "missing": [],
+   "passed": true
+  },
+  "T12b-9 ctrl (a) planet retention deleted": false,
+  "T12b-9 ctrl (b) empty face": false,
+  "T12b-11": true,
+  "T12b-11 ctrl (a) +Z face removed, output": false,
+  "T12b-11 ctrl (b) A = 0.99 F/p_allow": false,
+  "T12a-13": {
+   "dia_margin": 16.0,
+   "dia_pass": true,
+   "dL": 0.4,
+   "dL_minus_tol": 0.39,
+   "len_pass": true,
+   "gaps": 4.4,
+   "float_after_shims": 0.05
+  },
+  "T12a-13 ctrl core +0.5 (100.60)": false
+ }
+}
