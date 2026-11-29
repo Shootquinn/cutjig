@@ -1,0 +1,52 @@
+[
+ {
+  "pair": "out planet a / out sun",
+  "overlap_mm3": 3.1993092679820365,
+  "min_dist": 0.0
+ },
+ {
+  "pair": "out planet a / out ring",
+  "overlap_mm3": 0.0,
+  "min_dist": 0.0207
+ },
+ {
+  "pair": "out planet b / out ring",
+  "overlap_mm3": 0.0,
+  "min_dist": 0.0378
+ },
+ {
+  "pair": "in planet a / in sun",
+  "overlap_mm3": 29.563603853283904,
+  "min_dist": 0.0
+ },
+ {
+  "pair": "in planet a / in ring",
+  "overlap_mm3": 0.0023103924374766605,
+  "min_dist": 0.0
+ },
+ {
+  "pair": "in planet c / in ring",
+  "overlap_mm3": 0.0023103924323608638,
+  "min_dist": 0.0
+ },
+ {
+  "pair": "out carrier SOLID / out planet a",
+  "overlap_mm3": 0.0,
+  "min_dist": 1.0
+ },
+ {
+  "pair": "in carrier COMPOUND / in planet a",
+  "overlap_mm3": 0.0,
+  "min_dist": 1.0
+ },
+ {
+  "pair": "COMPOUND001 shaft / out sun",
+  "overlap_mm3": 0.0,
+  "min_dist": 0.1
+ },
+ {
+  "pair": "COMPOUND001 shaft / in sun",
+  "overlap_mm3": 0.0,
+  "min_dist": 0.1
+ }
+]

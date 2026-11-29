@@ -1,0 +1,62 @@
+A_0_120_240|under_hat|raise0: fails 18/1726, least hat_body|back_cap -42.1, least plan (z overlap) hat_body|back_cap -53.65, need_top_raise 107.75
+    FAIL hat_body back_cap moving-moving plan -53.65 z -42.1
+    FAIL back_cap ring moving-moving plan -18.0 z -40.35
+    FAIL drill_bevel back_cap moving-moving plan -36.56 z -15.05
+    FAIL pinion_d_0 back_cap moving-moving plan -7.4 z -68.6
+    FAIL pinion_d_1 back_cap moving-moving plan -7.4 z -68.6
+    FAIL pinion_d_2 back_cap moving-moving plan -7.4 z -68.6
+    FAIL drill_bevel guide_a moving-fixed (swept) plan -1.7 z -60.84
+    FAIL drill_bevel guide_b moving-fixed (swept) plan -1.7 z -60.84
+A_0_120_240|below_ring|raise0: fails 11/1726, least drill_bevel|guide_a -1.7, least plan (z overlap) drill_bevel|guide_a -1.7, need_top_raise 107.75
+    FAIL drill_bevel guide_a moving-fixed (swept) plan -1.7 z -60.84
+    FAIL drill_bevel guide_b moving-fixed (swept) plan -1.7 z -60.84
+    FAIL drill_bevel guide_c moving-fixed (swept) plan -1.7 z -60.84
+    FAIL iris_bevel guide_a moving-fixed (swept) plan -1.7 z -86.15
+    FAIL iris_bevel guide_b moving-fixed (swept) plan -1.7 z -86.15
+    FAIL iris_bevel guide_c moving-fixed (swept) plan -1.7 z -86.15
+    FAIL motor17_0 guide_tie_a moving-fixed (swept) plan -1.16 z -97.75
+    FAIL mount17_0 guide_tie_a moving-fixed (swept) plan -1.16 z -55.75
+A_0_120_240|below_ring|raise107.75: fails 0/1726, least ring|guide_member 9.99, least plan (z overlap) ring|guide_member 9.99, need_top_raise 107.75
+A_0_120_240|below_ring|raise107.75|bearing: fails 0/1786, least ring|guide_member 9.99, least plan (z overlap) ring|guide_member 9.99, need_top_raise 107.75
+B_60_180_300|under_hat|raise0: fails 18/1726, least hat_body|back_cap -42.1, least plan (z overlap) hat_body|back_cap -53.65, need_top_raise 107.75
+    FAIL hat_body back_cap moving-moving plan -53.65 z -42.1
+    FAIL back_cap ring moving-moving plan -18.0 z -40.35
+    FAIL drill_bevel back_cap moving-moving plan -36.56 z -15.05
+    FAIL pinion_d_0 back_cap moving-moving plan -7.4 z -68.6
+    FAIL pinion_d_1 back_cap moving-moving plan -7.4 z -68.6
+    FAIL pinion_d_2 back_cap moving-moving plan -7.4 z -68.6
+    FAIL drill_bevel guide_a moving-fixed (swept) plan -1.7 z -60.84
+    FAIL drill_bevel guide_b moving-fixed (swept) plan -1.7 z -60.84
+B_60_180_300|below_ring|raise0: fails 11/1726, least drill_bevel|guide_a -1.7, least plan (z overlap) drill_bevel|guide_a -1.7, need_top_raise 107.75
+    FAIL drill_bevel guide_a moving-fixed (swept) plan -1.7 z -60.84
+    FAIL drill_bevel guide_b moving-fixed (swept) plan -1.7 z -60.84
+    FAIL drill_bevel guide_c moving-fixed (swept) plan -1.7 z -60.84
+    FAIL iris_bevel guide_a moving-fixed (swept) plan -1.7 z -86.15
+    FAIL iris_bevel guide_b moving-fixed (swept) plan -1.7 z -86.15
+    FAIL iris_bevel guide_c moving-fixed (swept) plan -1.7 z -86.15
+    FAIL motor17_1 guide_tie_b moving-fixed (swept) plan -1.16 z -97.75
+    FAIL mount17_1 guide_tie_b moving-fixed (swept) plan -1.16 z -55.75
+B_60_180_300|below_ring|raise107.75: fails 0/1726, least ring|guide_member 9.99, least plan (z overlap) ring|guide_member 9.99, need_top_raise 107.75
+B_60_180_300|below_ring|raise107.75|bearing: fails 0/1786, least ring|guide_member 9.99, least plan (z overlap) ring|guide_member 9.99, need_top_raise 107.75
+C_stacked_90_210_330|under_hat|raise0: fails 16/1723, least hat_body|back_cap -42.1, least plan (z overlap) hat_body|back_cap -53.65, need_top_raise 96.15
+    FAIL hat_body back_cap moving-moving plan -53.65 z -42.1
+    FAIL back_cap ring moving-moving plan -18.0 z -40.35
+    FAIL drill_bevel back_cap moving-moving plan -36.56 z -15.05
+    FAIL pinion_d_0 back_cap moving-moving plan -7.4 z -68.6
+    FAIL pinion_d_1 back_cap moving-moving plan -7.4 z -68.6
+    FAIL pinion_d_2 back_cap moving-moving plan -7.4 z -68.6
+    FAIL drill_bevel guide_a moving-fixed (swept) plan -1.7 z -60.84
+    FAIL drill_bevel guide_b moving-fixed (swept) plan -1.7 z -60.84
+C_stacked_90_210_330|below_ring|raise0: fails 9/1723, least drill_bevel|guide_a -1.7, least plan (z overlap) drill_bevel|guide_a -1.7, need_top_raise 96.15
+    FAIL drill_bevel guide_a moving-fixed (swept) plan -1.7 z -60.84
+    FAIL drill_bevel guide_b moving-fixed (swept) plan -1.7 z -60.84
+    FAIL drill_bevel guide_c moving-fixed (swept) plan -1.7 z -60.84
+    FAIL iris_bevel guide_a moving-fixed (swept) plan -1.7 z -86.15
+    FAIL iris_bevel guide_b moving-fixed (swept) plan -1.7 z -86.15
+    FAIL iris_bevel guide_c moving-fixed (swept) plan -1.7 z -86.15
+    FAIL race_balls guide_a moving-fixed (swept) plan 7.64 z -68.67
+    FAIL race_balls guide_b moving-fixed (swept) plan 7.64 z -68.67
+C_stacked_90_210_330|below_ring|raise96.15: fails 0/1723, least ring|guide_member 9.99, least plan (z overlap) ring|guide_member 9.99, need_top_raise 96.15
+C_stacked_90_210_330|below_ring|raise96.15|bearing: fails 0/1783, least ring|guide_member 9.99, least plan (z overlap) ring|guide_member 9.99, need_top_raise 96.15
+control fails: 12
+SENTINEL fit done

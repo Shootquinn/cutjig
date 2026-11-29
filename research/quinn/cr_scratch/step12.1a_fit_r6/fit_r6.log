@@ -1,0 +1,5 @@
+DECL least 10.0 ('drill_pinion', 'column') fails [] | pos 840.5 | W 44.36 | motor equiv 20mm 177.6
+A least 10.0 ('drill_pinion', 'column') fails [] | pos 840.5 | W 48.43 | motor equiv 20mm 0.0
+B least 10.0 ('drill_pinion', 'column') fails [] | pos 769.0 | W 46.65 | motor equiv 20mm 36.6
+controls {'T12a-4_first_pass_toe': -8.198999999999998, 'column_at_loftsman_face': 6.257499999999993, 'T12a-11_nema17_on_screw': 0.0, 'T12a-20_ptfe_1_16_mismatch': 3.1750000000000114, 'T12a-22_bore_minus_2_wall': 1.0}
+SENTINEL fit_r6 done

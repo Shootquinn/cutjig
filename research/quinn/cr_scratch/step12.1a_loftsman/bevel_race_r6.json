@@ -1,0 +1,539 @@
+{
+ "REC_i6": {
+  "i": 6.0,
+  "Zp": 16,
+  "Zg": 96,
+  "m": 3.5,
+  "alpha": 20.0,
+  "b": 30.0,
+  "bmax": 35.0,
+  "Gamma": 80.538,
+  "gamma": 9.462,
+  "dg": 336.0,
+  "dp": 56.0,
+  "R": 170.317,
+  "aG": 1.935,
+  "aP": 5.065,
+  "h": 7.708,
+  "bG": 5.773,
+  "bP": 2.643,
+  "od_t3": 337.151,
+  "od_g": 336.636,
+  "od_p": 65.993,
+  "back_cone_g": 1021.904,
+  "back_cone_p": 28.386,
+  "zv_p": 16.221,
+  "zv_g": 583.945,
+  "x_need": 0.051,
+  "x_have": 0.447,
+  "r_toe_pitch": 138.408,
+  "pin_toe_x": 137.722,
+  "pin_heel_crown_x": 168.833,
+  "pin_half_height": 32.996,
+  "heel_tip_r": 168.318,
+  "tanG_err": 0.0,
+  "toe_clear_cap": 19.722,
+  "motor_face_x": 180.833,
+  "motor_rim_gap": 12.515,
+  "ok": true,
+  "gleason_min_ok": true
+ },
+ "ALT_i3": {
+  "i": 3.0,
+  "Zp": 18,
+  "Zg": 54,
+  "m": 6.0,
+  "alpha": 20.0,
+  "b": 30.0,
+  "bmax": 56.921,
+  "Gamma": 71.565,
+  "gamma": 18.435,
+  "dg": 324.0,
+  "dp": 108.0,
+  "R": 170.763,
+  "aG": 3.547,
+  "aP": 8.453,
+  "h": 13.178,
+  "bG": 9.631,
+  "bP": 4.725,
+  "od_t3": 327.795,
+  "od_g": 326.243,
+  "od_p": 124.039,
+  "back_cone_g": 512.289,
+  "back_cone_p": 56.921,
+  "zv_p": 18.974,
+  "zv_g": 170.763,
+  "x_need": 0,
+  "x_have": 0.409,
+  "r_toe_pitch": 133.54,
+  "pin_toe_x": 131.336,
+  "pin_heel_crown_x": 164.673,
+  "pin_half_height": 62.02,
+  "heel_tip_r": 163.122,
+  "tanG_err": 0.0,
+  "toe_clear_cap": 13.336,
+  "motor_face_x": 176.673,
+  "motor_rim_gap": 13.552,
+  "ok": true,
+  "gleason_min_ok": true
+ },
+ "ALT_i8": {
+  "i": 8.0,
+  "Zp": 14,
+  "Zg": 112,
+  "m": 3.0,
+  "alpha": 20.0,
+  "b": 30.0,
+  "bmax": 30.0,
+  "Gamma": 82.875,
+  "gamma": 7.125,
+  "dg": 336.0,
+  "dp": 42.0,
+  "R": 169.307,
+  "aG": 1.642,
+  "aP": 4.358,
+  "h": 6.614,
+  "bG": 4.972,
+  "bP": 2.256,
+  "od_t3": 336.744,
+  "od_g": 336.407,
+  "od_p": 50.65,
+  "back_cone_g": 1354.459,
+  "back_cone_p": 21.163,
+  "zv_p": 14.109,
+  "zv_g": 902.973,
+  "x_need": 0.175,
+  "x_have": 0.453,
+  "r_toe_pitch": 138.232,
+  "pin_toe_x": 137.787,
+  "pin_heel_crown_x": 168.541,
+  "pin_half_height": 25.325,
+  "heel_tip_r": 168.204,
+  "tanG_err": 0.0,
+  "toe_clear_cap": 19.787,
+  "motor_face_x": 180.541,
+  "motor_rim_gap": 12.337,
+  "ok": true,
+  "gleason_min_ok": true
+ },
+ "ctrl_i5_16_80_m35": {
+  "i": 5.0,
+  "Zp": 16,
+  "Zg": 80,
+  "m": 3.5,
+  "alpha": 20.0,
+  "b": 30.0,
+  "bmax": 35.0,
+  "Gamma": 78.69,
+  "gamma": 11.31,
+  "dg": 280.0,
+  "dp": 56.0,
+  "R": 142.773,
+  "aG": 1.954,
+  "aP": 5.046,
+  "h": 7.708,
+  "bG": 5.754,
+  "bP": 2.662,
+  "od_t3": 281.373,
+  "od_g": 280.767,
+  "od_p": 65.895,
+  "back_cone_g": 713.863,
+  "back_cone_p": 28.555,
+  "zv_p": 16.317,
+  "zv_g": 407.922,
+  "x_need": 0.046,
+  "x_have": 0.442,
+  "r_toe_pitch": 110.583,
+  "pin_toe_x": 109.801,
+  "pin_heel_crown_x": 140.99,
+  "pin_half_height": 32.948,
+  "heel_tip_r": 140.383,
+  "tanG_err": 0.0,
+  "toe_clear_cap": -8.199,
+  "motor_face_x": 152.99,
+  "motor_rim_gap": 12.606,
+  "ok": false,
+  "gleason_min_ok": true
+ },
+ "ctrl_i6_15_90": {
+  "i": 6.0,
+  "Zp": 15,
+  "Zg": 90,
+  "m": 3.5,
+  "alpha": 20.0,
+  "b": 30.0,
+  "bmax": 35.0,
+  "Gamma": 80.538,
+  "gamma": 9.462,
+  "dg": 315.0,
+  "dp": 52.5,
+  "R": 159.673,
+  "aG": 1.935,
+  "aP": 5.065,
+  "h": 7.708,
+  "bG": 5.773,
+  "bP": 2.643,
+  "od_t3": 316.151,
+  "od_g": 315.636,
+  "od_p": 62.493,
+  "back_cone_g": 958.035,
+  "back_cone_p": 26.612,
+  "zv_p": 15.207,
+  "zv_g": 547.449,
+  "x_need": 0.111,
+  "x_have": 0.447,
+  "r_toe_pitch": 127.908,
+  "pin_toe_x": 127.232,
+  "pin_heel_crown_x": 158.333,
+  "pin_half_height": 31.246,
+  "heel_tip_r": 157.818,
+  "tanG_err": 0.0,
+  "toe_clear_cap": 9.232,
+  "motor_face_x": 170.333,
+  "motor_rim_gap": 12.515,
+  "ok": false,
+  "gleason_min_ok": true
+ },
+ "n_passing_sets": 445,
+ "passing_i_range": [
+  3.0,
+  8.0
+ ],
+ "passing_integer_i": [
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  7.0,
+  8.0
+ ],
+ "stack_REC": {
+  "flange_underside": 0.0,
+  "drill_back_face": 12.0,
+  "drill_heel_pitch": [
+   168.0,
+   -4.0
+  ],
+  "drill_apex": -32.0,
+  "drill_heel_tip": [
+   168.318,
+   -5.908
+  ],
+  "drill_toe_tip": [
+   138.67,
+   -10.504
+  ],
+  "drill_heel_root_z": 1.695,
+  "drill_pinion_z": [
+   -64.996,
+   0.996
+  ],
+  "n23_z": [
+   -60.6,
+   -3.4
+  ],
+  "n23_r": [
+   180.833,
+   256.833
+  ],
+  "race": {
+   "r_pc": 151.0,
+   "d_pc": 302.0,
+   "V_apex_z": 4.5,
+   "web_V_to_root": 6.215,
+   "ball_centre_z": 13.48,
+   "V_contact": [
+    146.51,
+    155.49,
+    8.99
+   ],
+   "arc_crown_z": 19.83,
+   "arc_centre_z": 13.43,
+   "iris_underside": 15.91,
+   "face_gap": 3.91,
+   "arc_width": 11.8,
+   "V_width": 15.0,
+   "n": 74,
+   "gap_pitch": 0.117,
+   "gap_total": 8.676,
+   "ctrl_n_plus_1": -0.054,
+   "nmax": 74,
+   "conformity": 1.008,
+   "band": [
+    138.408,
+    168.0
+   ]
+  },
+  "iris_heel_pitch": [
+   168.0,
+   31.91
+  ],
+  "iris_apex": 59.91,
+  "iris_heel_tip_z": 33.819,
+  "iris_toe_tip_z": 38.414,
+  "iris_pinion_z": [
+   26.914,
+   92.907
+  ],
+  "n17_z": [
+   38.76,
+   81.06
+  ],
+  "n17_r": [
+   180.833,
+   228.833
+  ],
+  "clear_drill_pinion_cap": 19.722,
+  "drill_pinion_in_cap_band": true,
+  "clear_n23_cap": 62.833,
+  "clear_n23_rim": 12.515,
+  "clear_n17_rim": 12.515,
+  "clear_iris_pinion_cap_z": 26.914,
+  "z_gap_pinions": 25.918,
+  "z_gap_motors": 42.16,
+  "clear_pinion_skirt": 13.722,
+  "iris_flange_z": [
+   23.91,
+   31.91
+  ],
+  "clear_iris_flange_pinion": 11.722
+ },
+ "stack_ALT_i3": {
+  "flange_underside": 0.0,
+  "drill_back_face": 12.0,
+  "drill_heel_pitch": [
+   162.0,
+   -8.0
+  ],
+  "drill_apex": -62.0,
+  "drill_heel_tip": [
+   163.122,
+   -11.365
+  ],
+  "drill_toe_tip": [
+   134.464,
+   -20.26
+  ],
+  "drill_heel_root_z": 1.137,
+  "drill_pinion_z": [
+   -124.02,
+   0.02
+  ],
+  "n23_z": [
+   -90.6,
+   -33.4
+  ],
+  "n23_r": [
+   176.673,
+   252.673
+  ],
+  "iris_heel_pitch": [
+   162.0,
+   35.91
+  ],
+  "iris_apex": 89.91,
+  "iris_heel_tip_z": 39.275,
+  "iris_toe_tip_z": 48.171,
+  "iris_pinion_z": [
+   27.891,
+   151.93
+  ],
+  "n17_z": [
+   68.76,
+   111.06
+  ],
+  "n17_r": [
+   176.673,
+   224.673
+  ],
+  "clear_drill_pinion_cap": 13.336,
+  "drill_pinion_in_cap_band": true,
+  "clear_n23_cap": 58.673,
+  "clear_n23_rim": 22.035,
+  "clear_n17_rim": 29.485,
+  "clear_iris_pinion_cap_z": 27.891,
+  "z_gap_pinions": 27.871,
+  "z_gap_motors": 102.16,
+  "clear_pinion_skirt": 7.336,
+  "iris_flange_z": [
+   23.91,
+   31.91
+  ],
+  "clear_iris_flange_pinion": 5.336
+ },
+ "stack_ALT_i8": {
+  "flange_underside": 0.0,
+  "drill_back_face": 12.0,
+  "drill_heel_pitch": [
+   168.0,
+   -4.0
+  ],
+  "drill_apex": -25.0,
+  "drill_heel_tip": [
+   168.204,
+   -5.629
+  ],
+  "drill_toe_tip": [
+   138.399,
+   -9.061
+  ],
+  "drill_heel_root_z": 0.934,
+  "drill_pinion_z": [
+   -50.325,
+   0.325
+  ],
+  "n23_z": [
+   -53.6,
+   3.6
+  ],
+  "n23_r": [
+   180.541,
+   256.541
+  ],
+  "iris_heel_pitch": [
+   168.0,
+   31.91
+  ],
+  "iris_apex": 52.91,
+  "iris_heel_tip_z": 33.539,
+  "iris_toe_tip_z": 36.972,
+  "iris_pinion_z": [
+   27.585,
+   78.235
+  ],
+  "n17_z": [
+   31.76,
+   74.06
+  ],
+  "n17_r": [
+   180.541,
+   228.541
+  ],
+  "clear_drill_pinion_cap": 19.787,
+  "drill_pinion_in_cap_band": true,
+  "clear_n23_cap": 62.541,
+  "clear_n23_rim": 12.337,
+  "clear_n17_rim": 12.337,
+  "clear_iris_pinion_cap_z": 27.585,
+  "z_gap_pinions": 27.261,
+  "z_gap_motors": 28.16,
+  "clear_pinion_skirt": 13.787,
+  "iris_flange_z": [
+   23.91,
+   31.91
+  ],
+  "clear_iris_flange_pinion": 11.787
+ },
+ "cap_map_offset": -100.4,
+ "cap_map": {
+  "out_spider_plate": [
+   -114.0,
+   -102.17
+  ],
+  "out_gears": [
+   -101.17,
+   -72.16
+  ],
+  "in_sun_toothed": [
+   -56.06,
+   -40.06
+  ],
+  "in_gears": [
+   -56.06,
+   -27.06
+  ],
+  "in_spider_plate": [
+   -26.06,
+   -14.3
+  ],
+  "sun_shaft": [
+   -113.12,
+   -19.06
+  ]
+ },
+ "rod": {
+  "top": 31.91,
+  "bottom": -34.06,
+  "length": 65.97,
+  "free_span": 42.97,
+  "T": 10.62,
+  "tau": 105.639,
+  "SF": 3.578,
+  "ctrl_d4_SF": 0.447
+ },
+ "motor": {
+  "REC_i6": {
+   "i": 6.0,
+   "n23_rpm_at_30": 180.0,
+   "I_hold_cap": 1.24,
+   "I_dyn_cap": 1.772,
+   "rod_T": 10.62
+  },
+  "ALT_i3": {
+   "i": 3.0,
+   "n23_rpm_at_30": 90.0,
+   "I_hold_cap": 2.48,
+   "I_dyn_cap": 3.543,
+   "rod_T": 5.31
+  },
+  "ALT_i8": {
+   "i": 8.0,
+   "n23_rpm_at_30": 240.0,
+   "I_hold_cap": 0.93,
+   "I_dyn_cap": 1.329,
+   "rod_T": 14.16
+  }
+ },
+ "sense": {
+  "drill": [
+   1.0
+  ],
+  "iris": [
+   -1.0
+  ]
+ },
+ "ctrl_iris_below": 1.0,
+ "face_normal_z": {
+  "drill": -0.986,
+  "iris": 0.986
+ },
+ "thrust_z": {
+  "drill": 1,
+  "iris": -1,
+  "product": -1
+ },
+ "halfspace": {
+  "drill": 1.48,
+  "iris": 2.43
+ },
+ "sun_thrust": {
+  "T": 10.62,
+  "Fa_iris": 24.887,
+  "iris_per_Nm": 2.343,
+  "cases": {
+   "meas_21.2": {
+    "Ft": 531.0,
+    "Fa": 205.961,
+    "Fz_on_sun_Tpos": -205.961,
+    "Fz_on_sun_Tneg": 205.961,
+    "per_Nm": 19.394,
+    "net_lift_per_Nm": 17.05
+   },
+   "decl_21.5": {
+    "Ft": 531.0,
+    "Fa": 209.166,
+    "Fz_on_sun_Tpos": -209.166,
+    "Fz_on_sun_Tneg": 209.166,
+    "per_Nm": 19.696,
+    "net_lift_per_Nm": 17.352
+   }
+  },
+  "planet_each": 68.654,
+  "hex8_Zt_lower": 100.531,
+  "hex8_tau": 105.639,
+  "hex8_corner": 9.238,
+  "hex8_socket_wall": 7.781,
+  "washer_up_float": 0.3,
+  "washer_dn_gap": 1.0
+ }
+}

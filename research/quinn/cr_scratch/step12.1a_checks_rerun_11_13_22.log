@@ -1,0 +1,7 @@
+T12a-11 [A]: PASS | measured least 10.00 (drill_pinion_2|column_2, all) over 5055 pairs x poses; ties at least: drill_pinion_0|column_0, drill_pinion_1|column_1, drill_pinion_2|column_2, iris_pinion_0|column_0, iris_pinion_1|column_1, iris_pinion_2|column_2 | threshold >= 9.95 | control 'NEMA 17 body on a screw axis' -> 0.00 fired=True
+T12a-11 [B]: PASS | measured least 10.00 (drill_pinion_2|column_2, all) over 3627 pairs x poses; ties at least: drill_pinion_0|column_0, drill_pinion_1|column_1, drill_pinion_2|column_2, iris_pinion_0|column_0, iris_pinion_1|column_1, iris_pinion_2|column_2 | threshold >= 9.95 | control 'NEMA 17 body on a screw axis' -> 0.00 fired=True
+T12a-13: FAIL | measured OD margin 16.0 vs 2 x wall 16.0 (margin 0.0); L 128.0 - stack 128.1 = -0.10 (core 100.100 ±0.01: worst -0.11); cap short by 0.11, least cap length 128.11 | threshold >= 2 x wall; dL - core_tol >= 0 | control 'cap sized on 2 x 16 faces against 2 x 29 bodies' -> 102.1 - 128.1 = -26.0 fired=True
+T12a-22: PASS | measured sun top z_F -19.06, rod bottom -34.06, length 65.97 vs model 65.97 (diff 0.000); engagement 15 in socket 17; walls drill_flange 2.00, cap_aft_wall 2.00, input_spider_plate 2.00 | threshold length 0.5 mm; engagement >= 15; wall >= 2 | control 'rod OD = bore - 2' -> wall 1.00 fired=True
+rerun [11, 13, 22]: rows 4, PASS 3, FAIL 1; controls fired 4/4
+file rows 25: PASS 22, FAIL 1
+SENTINEL step12.1a_checks rerun done

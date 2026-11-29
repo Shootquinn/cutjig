@@ -1,0 +1,4067 @@
+{
+ "DECL": {
+  "ring_zF": [
+   -88.0,
+   -76
+  ],
+  "least": 9.999999999999975,
+  "least_pair": [
+   "drill_pinion",
+   "column"
+  ],
+  "pairs": {
+   "drill_pinion|column": [
+    10.0,
+    "all"
+   ],
+   "iris_pinion|column": [
+    10.0,
+    "all"
+   ],
+   "drill_flange_bevel|column": [
+    10.26,
+    "all"
+   ],
+   "iris_bevel_flange|column": [
+    10.26,
+    "all"
+   ],
+   "nut_housing|anchor": [
+    10.84,
+    "capture_end"
+   ],
+   "nut_housing|arm_anchor": [
+    10.84,
+    "capture_end"
+   ],
+   "iris_bevel_flange|iris_hub": [
+    11.0,
+    "all"
+   ],
+   "ring|drill_pinion": [
+    11.0,
+    "all"
+   ],
+   "drill_flange_bevel|drill_hub": [
+    11.04,
+    "all"
+   ],
+   "back_cap|ring": [
+    12.0,
+    "all"
+   ],
+   "ring|member": [
+    14.0,
+    "load"
+   ],
+   "nut_housing|member": [
+    14.0,
+    "load"
+   ],
+   "drill_flange_bevel|iris_pinion": [
+    14.91,
+    "all"
+   ],
+   "iris_bevel_flange|drill_pinion": [
+    14.91,
+    "all"
+   ],
+   "ring|nema23": [
+    15.4,
+    "all"
+   ],
+   "iris_pinion|nema17": [
+    16.0,
+    "all"
+   ],
+   "drill_pinion|nema23": [
+    16.0,
+    "all"
+   ],
+   "drill_flange_bevel|nema23": [
+    16.26,
+    "all"
+   ],
+   "drill_flange_bevel|guide_blk": [
+    16.91,
+    "load"
+   ],
+   "iris_bevel_flange|nema17": [
+    16.99,
+    "all"
+   ],
+   "back_cap|drill_pinion": [
+    19.72,
+    "all"
+   ],
+   "ring|anchor": [
+    19.84,
+    "capture_end"
+   ],
+   "ring|arm_anchor": [
+    19.84,
+    "capture_end"
+   ],
+   "nut_housing|guide_blk": [
+    24.16,
+    "load"
+   ],
+   "nut_housing|arm_guide": [
+    24.16,
+    "load"
+   ],
+   "iris_bevel_flange|nema23": [
+    25.24,
+    "all"
+   ],
+   "drill_pinion|iris_pinion": [
+    25.92,
+    "all"
+   ],
+   "ring|drill_hub": [
+    29.0,
+    "all"
+   ],
+   "iris_pinion|nema23": [
+    30.31,
+    "all"
+   ],
+   "drill_flange_bevel|screw": [
+    30.42,
+    "start"
+   ],
+   "iris_bevel_flange|screw": [
+    30.42,
+    "start"
+   ],
+   "drill_flange_bevel|nema17": [
+    31.31,
+    "all"
+   ],
+   "drill_flange_bevel|tie": [
+    31.47,
+    "load"
+   ],
+   "iris_bevel_flange|tie": [
+    31.47,
+    "load"
+   ],
+   "iris_bevel_flange|guide_blk": [
+    32.63,
+    "load"
+   ],
+   "drill_flange_bevel|iris_hub": [
+    32.91,
+    "all"
+   ],
+   "iris_bevel_flange|drill_hub": [
+    32.91,
+    "all"
+   ],
+   "ring|guide_blk": [
+    33.16,
+    "load"
+   ],
+   "ring|arm_guide": [
+    33.16,
+    "load"
+   ],
+   "back_cap|iris_pinion": [
+    33.37,
+    "all"
+   ],
+   "drill_pinion|nema17": [
+    37.76,
+    "all"
+   ],
+   "nema23|nema17": [
+    42.16,
+    "all"
+   ],
+   "drill_pinion|iris_hub": [
+    43.91,
+    "all"
+   ],
+   "iris_pinion|drill_hub": [
+    43.91,
+    "all"
+   ],
+   "back_cap|drill_hub": [
+    50.83,
+    "all"
+   ],
+   "drill_flange_bevel|guide_rod": [
+    51.42,
+    "load"
+   ],
+   "iris_bevel_flange|guide_rod": [
+    51.42,
+    "load"
+   ],
+   "nut_housing|tie": [
+    54.16,
+    "load"
+   ],
+   "drill_flange_bevel|arm_guide": [
+    57.84,
+    "load"
+   ],
+   "back_cap|column": [
+    60.83,
+    "all"
+   ],
+   "drill_hub|iris_hub": [
+    61.91,
+    "all"
+   ],
+   "back_cap|nut_housing": [
+    62.0,
+    "all"
+   ],
+   "drill_flange_bevel|nut_housing": [
+    62.15,
+    "all"
+   ],
+   "ring|tie": [
+    63.16,
+    "load"
+   ],
+   "bushing|tie": [
+    63.16,
+    "load"
+   ],
+   "iris_bevel_flange|arm_guide": [
+    64.22,
+    "load"
+   ],
+   "bushing|liftmotor": [
+    65.45,
+    "capture_end"
+   ],
+   "drill_flange_bevel|ring": [
+    65.5,
+    "all"
+   ],
+   "back_cap|guide_blk": [
+    66.0,
+    "load"
+   ],
+   "back_cap|anchor": [
+    66.0,
+    "capture_end"
+   ],
+   "column|bushing": [
+    66.2,
+    "all"
+   ],
+   "nema23|bushing": [
+    66.4,
+    "all"
+   ],
+   "back_cap|nema23": [
+    66.83,
+    "all"
+   ],
+   "outer_barrel|ring": [
+    67.34,
+    "all"
+   ],
+   "drill_pinion|bushing": [
+    67.44,
+    "all"
+   ],
+   "back_cap|iris_hub": [
+    67.83,
+    "all"
+   ],
+   "drill_pinion|tie": [
+    68.5,
+    "load"
+   ],
+   "iris_pinion|tie": [
+    68.5,
+    "load"
+   ],
+   "bushing|arm_anchor": [
+    69.13,
+    "capture_end"
+   ],
+   "bushing|arm_guide": [
+    69.13,
+    "load"
+   ],
+   "nut_housing|bushing": [
+    70.15,
+    "all"
+   ],
+   "column|tie": [
+    71.69,
+    "load"
+   ],
+   "back_cap|liftmotor": [
+    73.07,
+    "capture_end"
+   ],
+   "nema23|tie": [
+    73.85,
+    "load"
+   ],
+   "bushing|anchor": [
+    74.0,
+    "capture_end"
+   ],
+   "bushing|guide_blk": [
+    74.15,
+    "load"
+   ],
+   "drill_flange_bevel|member": [
+    75.42,
+    "load"
+   ],
+   "iris_bevel_flange|member": [
+    75.42,
+    "load"
+   ],
+   "bushing|member": [
+    76.09,
+    "load"
+   ],
+   "column|guide_rod": [
+    76.2,
+    "load"
+   ],
+   "nema23|guide_rod": [
+    76.4,
+    "load"
+   ],
+   "nut_housing|liftmotor": [
+    76.84,
+    "capture_end"
+   ],
+   "back_cap|nema17": [
+    77.26,
+    "all"
+   ],
+   "drill_pinion|guide_rod": [
+    77.44,
+    "load"
+   ],
+   "iris_pinion|guide_rod": [
+    77.44,
+    "load"
+   ],
+   "nut_housing|guide_rod": [
+    80.15,
+    "load"
+   ],
+   "back_cap|screw": [
+    81.0,
+    "load"
+   ],
+   "nema17|tie": [
+    81.2,
+    "load"
+   ],
+   "drill_hub|bushing": [
+    81.33,
+    "all"
+   ],
+   "drill_flange_bevel|bushing": [
+    81.42,
+    "all"
+   ],
+   "back_cap|tie": [
+    82.05,
+    "load"
+   ],
+   "iris_bevel_flange|nut_housing": [
+    83.69,
+    "all"
+   ],
+   "nema17|guide_rod": [
+    83.85,
+    "load"
+   ],
+   "ring|liftmotor": [
+    85.84,
+    "capture_end"
+   ],
+   "drill_hub|tie": [
+    86.4,
+    "load"
+   ],
+   "iris_hub|tie": [
+    86.4,
+    "load"
+   ],
+   "outer_barrel|drill_pinion": [
+    88.42,
+    "all"
+   ],
+   "bushing|screw": [
+    89.15,
+    "load"
+   ],
+   "drill_hub|guide_rod": [
+    91.33,
+    "load"
+   ],
+   "iris_hub|guide_rod": [
+    91.33,
+    "load"
+   ],
+   "iris_bevel_flange|ring": [
+    91.91,
+    "all"
+   ],
+   "back_cap|bushing": [
+    92.0,
+    "all"
+   ],
+   "outer_barrel|liftmotor": [
+    99.1,
+    "start"
+   ],
+   "iris_bevel_flange|bushing": [
+    100.81,
+    "all"
+   ],
+   "back_cap|guide_rod": [
+    102.0,
+    "load"
+   ],
+   "ring|iris_pinion": [
+    102.91,
+    "all"
+   ],
+   "iris_pinion|bushing": [
+    102.91,
+    "all"
+   ],
+   "drill_flange_bevel|anchor": [
+    103.09,
+    "capture_end"
+   ],
+   "outer_barrel|anchor": [
+    107.8,
+    "load"
+   ],
+   "back_cap|arm_anchor": [
+    108.0,
+    "capture_end"
+   ],
+   "back_cap|arm_guide": [
+    108.0,
+    "load"
+   ],
+   "outer_barrel|nut_housing": [
+    108.47,
+    "all"
+   ],
+   "ring|nema17": [
+    114.76,
+    "all"
+   ],
+   "nema17|bushing": [
+    114.76,
+    "all"
+   ],
+   "outer_barrel|column": [
+    115.28,
+    "all"
+   ],
+   "drill_flange_bevel|arm_anchor": [
+    116.99,
+    "capture_end"
+   ],
+   "drill_pinion|liftmotor": [
+    119.07,
+    "capture_end"
+   ],
+   "drill_pinion|anchor": [
+    119.08,
+    "capture_end"
+   ],
+   "ring|iris_hub": [
+    120.91,
+    "all"
+   ],
+   "iris_hub|bushing": [
+    120.91,
+    "all"
+   ],
+   "outer_barrel|screw": [
+    122.8,
+    "load"
+   ],
+   "outer_barrel|drill_hub": [
+    123.38,
+    "all"
+   ],
+   "drill_pinion|nut_housing": [
+    123.77,
+    "all"
+   ],
+   "iris_pinion|nut_housing": [
+    123.77,
+    "all"
+   ],
+   "iris_bevel_flange|anchor": [
+    124.71,
+    "capture_end"
+   ],
+   "back_cap|member": [
+    126.0,
+    "load"
+   ],
+   "drill_pinion|guide_blk": [
+    127.77,
+    "load"
+   ],
+   "iris_pinion|guide_blk": [
+    127.77,
+    "load"
+   ],
+   "outer_barrel|nema23": [
+    128.11,
+    "all"
+   ],
+   "outer_barrel|bushing": [
+    134.21,
+    "all"
+   ],
+   "iris_pinion|anchor": [
+    134.75,
+    "capture_end"
+   ],
+   "column|liftmotor": [
+    136.41,
+    "capture_end"
+   ],
+   "iris_bevel_flange|arm_anchor": [
+    136.42,
+    "capture_end"
+   ],
+   "column|anchor": [
+    137.25,
+    "capture_end"
+   ],
+   "outer_barrel|guide_blk": [
+    137.69,
+    "load"
+   ],
+   "nema23|liftmotor": [
+    140.48,
+    "capture_end"
+   ],
+   "column|nut_housing": [
+    141.11,
+    "all"
+   ],
+   "nema23|anchor": [
+    141.53,
+    "capture_end"
+   ],
+   "drill_pinion|screw": [
+    142.77,
+    "load"
+   ],
+   "iris_pinion|screw": [
+    142.77,
+    "load"
+   ],
+   "outer_barrel|guide_rod": [
+    143.8,
+    "load"
+   ],
+   "column|guide_blk": [
+    145.11,
+    "load"
+   ],
+   "nema23|nut_housing": [
+    145.18,
+    "all"
+   ],
+   "drill_hub|liftmotor": [
+    145.85,
+    "capture_end"
+   ],
+   "drill_hub|anchor": [
+    146.13,
+    "capture_end"
+   ],
+   "drill_pinion|arm_anchor": [
+    147.73,
+    "capture_end"
+   ],
+   "iris_pinion|arm_anchor": [
+    147.73,
+    "capture_end"
+   ],
+   "drill_pinion|arm_guide": [
+    147.73,
+    "load"
+   ],
+   "iris_pinion|arm_guide": [
+    147.73,
+    "load"
+   ],
+   "nema17|anchor": [
+    147.92,
+    "capture_end"
+   ],
+   "nema23|guide_blk": [
+    149.18,
+    "load"
+   ],
+   "outer_barrel|arm_anchor": [
+    149.8,
+    "capture_end"
+   ],
+   "drill_hub|nut_housing": [
+    150.55,
+    "all"
+   ],
+   "iris_hub|nut_housing": [
+    150.55,
+    "all"
+   ],
+   "nema17|nut_housing": [
+    151.73,
+    "all"
+   ],
+   "iris_hub|anchor": [
+    152.75,
+    "capture_end"
+   ],
+   "drill_hub|guide_blk": [
+    154.55,
+    "load"
+   ],
+   "iris_hub|guide_blk": [
+    154.55,
+    "load"
+   ],
+   "nema17|guide_blk": [
+    155.73,
+    "load"
+   ],
+   "column|arm_anchor": [
+    155.9,
+    "capture_end"
+   ],
+   "column|arm_guide": [
+    155.9,
+    "load"
+   ],
+   "nema23|arm_anchor": [
+    158.88,
+    "capture_end"
+   ],
+   "nema23|arm_guide": [
+    158.88,
+    "load"
+   ],
+   "column|screw": [
+    160.11,
+    "load"
+   ],
+   "drill_pinion|member": [
+    163.31,
+    "load"
+   ],
+   "iris_pinion|member": [
+    163.31,
+    "load"
+   ],
+   "nema23|screw": [
+    164.18,
+    "load"
+   ],
+   "nema17|arm_anchor": [
+    166.03,
+    "capture_end"
+   ],
+   "nema17|arm_guide": [
+    166.03,
+    "load"
+   ],
+   "drill_flange_bevel|liftmotor": [
+    167.02,
+    "capture_end"
+   ],
+   "outer_barrel|iris_pinion": [
+    167.15,
+    "all"
+   ],
+   "outer_barrel|member": [
+    167.8,
+    "load"
+   ],
+   "drill_hub|arm_anchor": [
+    168.39,
+    "capture_end"
+   ],
+   "iris_hub|arm_anchor": [
+    168.39,
+    "capture_end"
+   ],
+   "drill_hub|arm_guide": [
+    168.39,
+    "load"
+   ],
+   "iris_hub|arm_guide": [
+    168.39,
+    "load"
+   ],
+   "column|member": [
+    169.15,
+    "load"
+   ],
+   "outer_barrel|tie": [
+    169.46,
+    "load"
+   ],
+   "drill_hub|screw": [
+    169.55,
+    "load"
+   ],
+   "iris_hub|screw": [
+    169.55,
+    "load"
+   ],
+   "nema17|screw": [
+    170.73,
+    "load"
+   ],
+   "nema23|member": [
+    171.71,
+    "load"
+   ],
+   "outer_barrel|arm_guide": [
+    172.56,
+    "load"
+   ],
+   "nema17|member": [
+    178.99,
+    "load"
+   ],
+   "drill_hub|member": [
+    182.51,
+    "load"
+   ],
+   "iris_hub|member": [
+    182.51,
+    "load"
+   ],
+   "iris_bevel_flange|liftmotor": [
+    189.87,
+    "capture_end"
+   ],
+   "outer_barrel|iris_hub": [
+    196.6,
+    "all"
+   ],
+   "outer_barrel|nema17": [
+    199.44,
+    "all"
+   ],
+   "iris_pinion|liftmotor": [
+    200.75,
+    "capture_end"
+   ],
+   "drill_pinion|drill_pinion": [
+    205.55,
+    "all"
+   ],
+   "iris_pinion|drill_pinion": [
+    205.55,
+    "all"
+   ],
+   "iris_pinion|iris_pinion": [
+    205.55,
+    "all"
+   ],
+   "nema17|liftmotor": [
+    212.6,
+    "capture_end"
+   ],
+   "iris_hub|liftmotor": [
+    218.75,
+    "capture_end"
+   ],
+   "drill_pinion|drill_hub": [
+    241.49,
+    "all"
+   ],
+   "iris_pinion|iris_hub": [
+    241.49,
+    "all"
+   ],
+   "drill_hub|drill_pinion": [
+    241.49,
+    "all"
+   ],
+   "drill_hub|iris_pinion": [
+    241.49,
+    "all"
+   ],
+   "iris_hub|drill_pinion": [
+    241.49,
+    "all"
+   ],
+   "iris_hub|iris_pinion": [
+    241.49,
+    "all"
+   ],
+   "column|drill_pinion": [
+    243.31,
+    "all"
+   ],
+   "column|iris_pinion": [
+    243.31,
+    "all"
+   ],
+   "nema23|drill_pinion": [
+    249.33,
+    "all"
+   ],
+   "nema23|iris_pinion": [
+    249.33,
+    "all"
+   ],
+   "nema17|drill_pinion": [
+    252.62,
+    "all"
+   ],
+   "nema17|iris_pinion": [
+    252.62,
+    "all"
+   ],
+   "drill_hub|drill_hub": [
+    277.43,
+    "all"
+   ],
+   "iris_hub|drill_hub": [
+    277.43,
+    "all"
+   ],
+   "iris_hub|iris_hub": [
+    277.43,
+    "all"
+   ],
+   "drill_hub|column": [
+    279.17,
+    "all"
+   ],
+   "iris_hub|column": [
+    279.17,
+    "all"
+   ],
+   "column|drill_hub": [
+    279.17,
+    "all"
+   ],
+   "column|iris_hub": [
+    279.17,
+    "all"
+   ],
+   "column|column": [
+    279.75,
+    "all"
+   ],
+   "drill_hub|nema23": [
+    285.17,
+    "all"
+   ],
+   "iris_hub|nema23": [
+    285.17,
+    "all"
+   ],
+   "nema23|drill_hub": [
+    285.17,
+    "all"
+   ],
+   "nema23|iris_hub": [
+    285.17,
+    "all"
+   ],
+   "column|nema23": [
+    285.65,
+    "all"
+   ],
+   "nema23|column": [
+    285.65,
+    "all"
+   ],
+   "drill_hub|nema17": [
+    288.52,
+    "all"
+   ],
+   "iris_hub|nema17": [
+    288.52,
+    "all"
+   ],
+   "nema17|drill_hub": [
+    288.52,
+    "all"
+   ],
+   "nema17|iris_hub": [
+    288.52,
+    "all"
+   ],
+   "column|nema17": [
+    289.41,
+    "all"
+   ],
+   "nema17|column": [
+    289.41,
+    "all"
+   ],
+   "nema23|nema23": [
+    291.54,
+    "all"
+   ],
+   "nema17|nema23": [
+    295.34,
+    "all"
+   ],
+   "nema17|nema17": [
+    298.99,
+    "all"
+   ],
+   "nut_housing|nut_housing": [
+    305.07,
+    "all"
+   ],
+   "nut_housing|screw": [
+    324.07,
+    "load"
+   ],
+   "bushing|bushing": [
+    420.0,
+    "all"
+   ],
+   "bushing|guide_rod": [
+    430.0,
+    "load"
+   ]
+  },
+  "fails": {},
+  "cap": {
+   "back_cap|ring": 12.0,
+   "back_cap|drill_pinion": 19.72,
+   "back_cap|iris_pinion": 33.37,
+   "back_cap|drill_hub": 50.83,
+   "back_cap|column": 60.83,
+   "back_cap|nut_housing": 62.0,
+   "back_cap|guide_blk": 66.0,
+   "back_cap|anchor": 66.0,
+   "back_cap|nema23": 66.83,
+   "outer_barrel|ring": 67.34,
+   "back_cap|iris_hub": 67.83,
+   "back_cap|liftmotor": 73.07,
+   "back_cap|nema17": 77.26,
+   "back_cap|screw": 81.0,
+   "back_cap|tie": 82.05,
+   "outer_barrel|drill_pinion": 88.42,
+   "back_cap|bushing": 92.0,
+   "outer_barrel|liftmotor": 99.1,
+   "back_cap|guide_rod": 102.0,
+   "outer_barrel|anchor": 107.8,
+   "back_cap|arm_anchor": 108.0,
+   "back_cap|arm_guide": 108.0,
+   "outer_barrel|nut_housing": 108.47,
+   "outer_barrel|column": 115.28,
+   "outer_barrel|screw": 122.8,
+   "outer_barrel|drill_hub": 123.38,
+   "back_cap|member": 126.0,
+   "outer_barrel|nema23": 128.11,
+   "outer_barrel|bushing": 134.21,
+   "outer_barrel|guide_blk": 137.69,
+   "outer_barrel|guide_rod": 143.8,
+   "outer_barrel|arm_anchor": 149.8,
+   "outer_barrel|iris_pinion": 167.15,
+   "outer_barrel|member": 167.8,
+   "outer_barrel|tie": 169.46,
+   "outer_barrel|arm_guide": 172.56,
+   "outer_barrel|iris_hub": 196.6,
+   "outer_barrel|nema17": 199.44
+  },
+  "s1": {
+   "pos_above_tip": 840.5,
+   "delta": 710.5,
+   "anchor_z": 975.5,
+   "top_guide_z": 1875.5,
+   "thread_start": 1010.5,
+   "thread_end": 1830.5,
+   "anchor_brg": 990.5,
+   "guide_brg": 1860.5,
+   "rod_top": 1922.5,
+   "member": 1923.5,
+   "member_rail": 1935.5,
+   "rod_len": 1910.5,
+   "frame_top_zS": 1995.5,
+   "drill_top_F": 92.906,
+   "highest_zS": {
+    "load": 2041.246,
+    "start": 1995.5,
+    "capture_end": 1995.5,
+    "park": 2041.246
+   },
+   "drill_top_zS": {
+    "load": 2041.246,
+    "start": 1916.246,
+    "capture_end": 1266.2459999999999,
+    "park": 2041.246
+   },
+   "cap_underside_zA_ce": 984.84,
+   "inner_ceiling_zA_ce": 987.0400000000001,
+   "core750_top": 792.5,
+   "core500_top": 542.5,
+   "clr750_cap": 192.34000000000003,
+   "clr500_cap": 442.34000000000003,
+   "clr750_ceiling": 194.54000000000008,
+   "ring_zA": {
+    "load": [
+     1800.3400000000001,
+     1812.3400000000001
+    ],
+    "start": [
+     1675.3400000000001,
+     1687.3400000000001
+    ],
+    "capture_end": [
+     1025.34,
+     1037.34
+    ],
+    "park": [
+     1800.3400000000001,
+     1812.3400000000001
+    ]
+   },
+   "descent_pad_top_zA": 1025.34
+  },
+  "lift_items": {
+   "ring_plate": 2.604,
+   "columns_3": 0.467,
+   "nema23_3": 3.0,
+   "nema17_3": 1.05,
+   "pinions_6": 3.0,
+   "nuts_3": 0.15,
+   "bushings_2": 0.4
+  },
+  "W_moving_steel_kg": 44.36,
+  "W_moving_cfpc_kg": 35.71,
+  "loads_steel": {
+   "W_N": 330.5,
+   "per_pinion_N": 110.2,
+   "T_motor_cap_Nm": 0.556,
+   "Ft_cap_N": 21.8,
+   "mesh_vertical_N": 110.2,
+   "Fn_static_each_flank_N": 163.3,
+   "Fn_drive_flank_N": 174.9,
+   "Fn_coast_flank_N": 151.7,
+   "pinion_axial_out_N": 18.4,
+   "single_flank_hold_motor_Nm": 7.84,
+   "wear_drop_per_0p1_mm": 0.139,
+   "pinion_radial_N": 112.3,
+   "motor_lever_mm": 31.6,
+   "motor_equiv_20mm_N": 177.6,
+   "motor_equiv_20mm_static_N": 174.2
+  },
+  "loads_cfpc": {
+   "W_N": 245.6,
+   "per_pinion_N": 81.9,
+   "T_motor_cap_Nm": 0.556,
+   "Ft_cap_N": 21.8,
+   "mesh_vertical_N": 81.9,
+   "Fn_static_each_flank_N": 121.4,
+   "Fn_drive_flank_N": 132.9,
+   "Fn_coast_flank_N": 109.8,
+   "pinion_axial_out_N": 13.6,
+   "single_flank_hold_motor_Nm": 5.82,
+   "wear_drop_per_0p1_mm": 0.139,
+   "pinion_radial_N": 84.7,
+   "motor_lever_mm": 31.6,
+   "motor_equiv_20mm_N": 134.0,
+   "motor_equiv_20mm_static_N": 129.5
+  },
+  "f6_n23": {
+   "r_out": 260.83299999999997,
+   "axis": 1575.8,
+   "rim": 1815.2
+  }
+ },
+ "A": {
+  "ring_zF": [
+   -88.0,
+   -76
+  ],
+  "least": 9.999999999999975,
+  "least_pair": [
+   "drill_pinion",
+   "column"
+  ],
+  "pairs": {
+   "drill_pinion|column": [
+    10.0,
+    "all"
+   ],
+   "iris_pinion|column": [
+    10.0,
+    "all"
+   ],
+   "drill_flange_bevel|column": [
+    10.26,
+    "all"
+   ],
+   "iris_bevel_flange|column": [
+    10.26,
+    "all"
+   ],
+   "nut_housing|anchor": [
+    10.84,
+    "capture_end"
+   ],
+   "nut_housing|arm_anchor": [
+    10.84,
+    "capture_end"
+   ],
+   "iris_bevel_flange|iris_hub": [
+    11.0,
+    "all"
+   ],
+   "ring|drill_pinion": [
+    11.0,
+    "all"
+   ],
+   "drill_flange_bevel|drill_hub": [
+    11.04,
+    "all"
+   ],
+   "back_cap|ring": [
+    12.0,
+    "all"
+   ],
+   "ring|member": [
+    14.0,
+    "load"
+   ],
+   "nut_housing|member": [
+    14.0,
+    "load"
+   ],
+   "drill_flange_bevel|iris_pinion": [
+    14.91,
+    "all"
+   ],
+   "iris_bevel_flange|drill_pinion": [
+    14.91,
+    "all"
+   ],
+   "ring|nema23": [
+    15.4,
+    "all"
+   ],
+   "drill_flange_bevel|guide_blk": [
+    16.91,
+    "load"
+   ],
+   "back_cap|drill_pinion": [
+    19.72,
+    "all"
+   ],
+   "ring|anchor": [
+    19.84,
+    "capture_end"
+   ],
+   "ring|arm_anchor": [
+    19.84,
+    "capture_end"
+   ],
+   "nut_housing|guide_blk": [
+    24.16,
+    "load"
+   ],
+   "nut_housing|arm_guide": [
+    24.16,
+    "load"
+   ],
+   "drill_pinion|iris_pinion": [
+    25.92,
+    "all"
+   ],
+   "ring|drill_hub": [
+    29.0,
+    "all"
+   ],
+   "drill_flange_bevel|screw": [
+    30.42,
+    "start"
+   ],
+   "iris_bevel_flange|screw": [
+    30.42,
+    "start"
+   ],
+   "drill_flange_bevel|tie": [
+    31.47,
+    "load"
+   ],
+   "iris_bevel_flange|tie": [
+    31.47,
+    "load"
+   ],
+   "ring|coupling_d": [
+    31.5,
+    "all"
+   ],
+   "iris_bevel_flange|guide_blk": [
+    32.63,
+    "load"
+   ],
+   "drill_flange_bevel|iris_hub": [
+    32.91,
+    "all"
+   ],
+   "iris_bevel_flange|drill_hub": [
+    32.91,
+    "all"
+   ],
+   "ring|guide_blk": [
+    33.16,
+    "load"
+   ],
+   "ring|arm_guide": [
+    33.16,
+    "load"
+   ],
+   "back_cap|iris_pinion": [
+    33.37,
+    "all"
+   ],
+   "drill_pinion|bplate_out": [
+    40.0,
+    "all"
+   ],
+   "iris_pinion|bplate_out": [
+    40.0,
+    "all"
+   ],
+   "drill_flange_bevel|bplate_out": [
+    40.26,
+    "all"
+   ],
+   "iris_bevel_flange|bplate_out": [
+    40.26,
+    "all"
+   ],
+   "nema23|nema17": [
+    42.16,
+    "all"
+   ],
+   "drill_pinion|iris_hub": [
+    43.91,
+    "all"
+   ],
+   "iris_pinion|drill_hub": [
+    43.91,
+    "all"
+   ],
+   "back_cap|drill_hub": [
+    50.83,
+    "all"
+   ],
+   "drill_flange_bevel|guide_rod": [
+    51.42,
+    "load"
+   ],
+   "iris_bevel_flange|guide_rod": [
+    51.42,
+    "load"
+   ],
+   "drill_pinion|coupling_d": [
+    52.0,
+    "all"
+   ],
+   "drill_pinion|coupling_i": [
+    52.0,
+    "all"
+   ],
+   "iris_pinion|coupling_d": [
+    52.0,
+    "all"
+   ],
+   "iris_pinion|coupling_i": [
+    52.0,
+    "all"
+   ],
+   "iris_bevel_flange|coupling_i": [
+    54.0,
+    "all"
+   ],
+   "drill_flange_bevel|coupling_d": [
+    54.0,
+    "all"
+   ],
+   "nut_housing|tie": [
+    54.16,
+    "load"
+   ],
+   "drill_flange_bevel|arm_guide": [
+    57.84,
+    "load"
+   ],
+   "back_cap|column": [
+    60.83,
+    "all"
+   ],
+   "drill_hub|iris_hub": [
+    61.91,
+    "all"
+   ],
+   "back_cap|nut_housing": [
+    62.0,
+    "all"
+   ],
+   "drill_flange_bevel|nut_housing": [
+    62.15,
+    "all"
+   ],
+   "drill_flange_bevel|coupling_i": [
+    63.12,
+    "all"
+   ],
+   "iris_bevel_flange|coupling_d": [
+    63.12,
+    "all"
+   ],
+   "ring|tie": [
+    63.16,
+    "load"
+   ],
+   "bushing|tie": [
+    63.16,
+    "load"
+   ],
+   "iris_bevel_flange|arm_guide": [
+    64.22,
+    "load"
+   ],
+   "bushing|liftmotor": [
+    65.45,
+    "capture_end"
+   ],
+   "drill_flange_bevel|ring": [
+    65.5,
+    "all"
+   ],
+   "bplate_out|bushing": [
+    65.55,
+    "all"
+   ],
+   "column|bushing": [
+    65.63,
+    "all"
+   ],
+   "back_cap|guide_blk": [
+    66.0,
+    "load"
+   ],
+   "back_cap|anchor": [
+    66.0,
+    "capture_end"
+   ],
+   "outer_barrel|ring": [
+    67.34,
+    "all"
+   ],
+   "drill_pinion|bushing": [
+    67.44,
+    "all"
+   ],
+   "back_cap|iris_hub": [
+    67.83,
+    "all"
+   ],
+   "drill_pinion|tie": [
+    68.5,
+    "load"
+   ],
+   "iris_pinion|tie": [
+    68.5,
+    "load"
+   ],
+   "bushing|arm_anchor": [
+    69.13,
+    "capture_end"
+   ],
+   "bushing|arm_guide": [
+    69.13,
+    "load"
+   ],
+   "nut_housing|bushing": [
+    70.15,
+    "all"
+   ],
+   "column|tie": [
+    71.69,
+    "load"
+   ],
+   "back_cap|liftmotor": [
+    73.07,
+    "capture_end"
+   ],
+   "bushing|anchor": [
+    74.0,
+    "capture_end"
+   ],
+   "bushing|guide_blk": [
+    74.15,
+    "load"
+   ],
+   "drill_flange_bevel|member": [
+    75.42,
+    "load"
+   ],
+   "iris_bevel_flange|member": [
+    75.42,
+    "load"
+   ],
+   "bplate_out|guide_rod": [
+    75.55,
+    "load"
+   ],
+   "column|guide_rod": [
+    75.63,
+    "load"
+   ],
+   "bushing|member": [
+    76.09,
+    "load"
+   ],
+   "nut_housing|liftmotor": [
+    76.84,
+    "capture_end"
+   ],
+   "drill_pinion|guide_rod": [
+    77.44,
+    "load"
+   ],
+   "iris_pinion|guide_rod": [
+    77.44,
+    "load"
+   ],
+   "mplate|bushing": [
+    79.98,
+    "all"
+   ],
+   "bplate_out|tie": [
+    80.14,
+    "load"
+   ],
+   "nut_housing|guide_rod": [
+    80.15,
+    "load"
+   ],
+   "back_cap|screw": [
+    81.0,
+    "load"
+   ],
+   "drill_flange_bevel|bushing": [
+    81.42,
+    "all"
+   ],
+   "back_cap|tie": [
+    82.05,
+    "load"
+   ],
+   "drill_hub|bushing": [
+    82.36,
+    "all"
+   ],
+   "drill_pinion|mplate": [
+    83.0,
+    "all"
+   ],
+   "iris_pinion|mplate": [
+    83.0,
+    "all"
+   ],
+   "drill_flange_bevel|mplate": [
+    83.26,
+    "all"
+   ],
+   "iris_bevel_flange|mplate": [
+    83.26,
+    "all"
+   ],
+   "iris_bevel_flange|nut_housing": [
+    83.69,
+    "all"
+   ],
+   "nema23|bushing": [
+    84.42,
+    "all"
+   ],
+   "coupling_d|bushing": [
+    84.76,
+    "all"
+   ],
+   "ring|liftmotor": [
+    85.84,
+    "capture_end"
+   ],
+   "drill_hub|tie": [
+    86.4,
+    "load"
+   ],
+   "iris_hub|tie": [
+    86.4,
+    "load"
+   ],
+   "outer_barrel|drill_pinion": [
+    88.42,
+    "all"
+   ],
+   "drill_pinion|nema23": [
+    89.0,
+    "all"
+   ],
+   "drill_pinion|nema17": [
+    89.0,
+    "all"
+   ],
+   "iris_pinion|nema23": [
+    89.0,
+    "all"
+   ],
+   "iris_pinion|nema17": [
+    89.0,
+    "all"
+   ],
+   "bushing|screw": [
+    89.15,
+    "load"
+   ],
+   "drill_flange_bevel|nema23": [
+    89.26,
+    "all"
+   ],
+   "iris_bevel_flange|nema17": [
+    89.39,
+    "all"
+   ],
+   "mplate|guide_rod": [
+    89.98,
+    "load"
+   ],
+   "back_cap|bplate_out": [
+    90.83,
+    "all"
+   ],
+   "iris_bevel_flange|nema23": [
+    91.32,
+    "all"
+   ],
+   "iris_bevel_flange|ring": [
+    91.91,
+    "all"
+   ],
+   "back_cap|bushing": [
+    92.0,
+    "all"
+   ],
+   "drill_hub|guide_rod": [
+    92.36,
+    "load"
+   ],
+   "iris_hub|guide_rod": [
+    92.36,
+    "load"
+   ],
+   "drill_flange_bevel|nema17": [
+    93.18,
+    "all"
+   ],
+   "nema23|guide_rod": [
+    94.42,
+    "load"
+   ],
+   "coupling_d|guide_rod": [
+    94.76,
+    "load"
+   ],
+   "coupling_i|guide_rod": [
+    94.76,
+    "load"
+   ],
+   "outer_barrel|liftmotor": [
+    99.1,
+    "start"
+   ],
+   "mplate|tie": [
+    99.63,
+    "load"
+   ],
+   "nema17|guide_rod": [
+    100.67,
+    "load"
+   ],
+   "iris_bevel_flange|bushing": [
+    100.81,
+    "all"
+   ],
+   "coupling_d|tie": [
+    101.18,
+    "load"
+   ],
+   "coupling_i|tie": [
+    101.18,
+    "load"
+   ],
+   "back_cap|guide_rod": [
+    102.0,
+    "load"
+   ],
+   "back_cap|coupling_d": [
+    102.83,
+    "all"
+   ],
+   "ring|iris_pinion": [
+    102.91,
+    "all"
+   ],
+   "iris_pinion|bushing": [
+    102.91,
+    "all"
+   ],
+   "drill_flange_bevel|anchor": [
+    103.09,
+    "capture_end"
+   ],
+   "nema23|tie": [
+    103.6,
+    "load"
+   ],
+   "outer_barrel|anchor": [
+    107.8,
+    "load"
+   ],
+   "back_cap|arm_anchor": [
+    108.0,
+    "capture_end"
+   ],
+   "back_cap|arm_guide": [
+    108.0,
+    "load"
+   ],
+   "outer_barrel|nut_housing": [
+    108.47,
+    "all"
+   ],
+   "nema17|tie": [
+    110.24,
+    "load"
+   ],
+   "back_cap|coupling_i": [
+    113.24,
+    "all"
+   ],
+   "ring|nema17": [
+    114.76,
+    "all"
+   ],
+   "nema17|bushing": [
+    114.76,
+    "all"
+   ],
+   "outer_barrel|column": [
+    115.28,
+    "all"
+   ],
+   "drill_flange_bevel|arm_anchor": [
+    116.99,
+    "capture_end"
+   ],
+   "drill_pinion|liftmotor": [
+    119.07,
+    "capture_end"
+   ],
+   "drill_pinion|anchor": [
+    119.08,
+    "capture_end"
+   ],
+   "ring|iris_hub": [
+    120.91,
+    "all"
+   ],
+   "iris_hub|bushing": [
+    120.91,
+    "all"
+   ],
+   "outer_barrel|screw": [
+    122.8,
+    "load"
+   ],
+   "outer_barrel|drill_hub": [
+    123.38,
+    "all"
+   ],
+   "ring|coupling_i": [
+    123.41,
+    "all"
+   ],
+   "coupling_i|bushing": [
+    123.41,
+    "all"
+   ],
+   "drill_pinion|nut_housing": [
+    123.77,
+    "all"
+   ],
+   "iris_pinion|nut_housing": [
+    123.77,
+    "all"
+   ],
+   "iris_bevel_flange|anchor": [
+    124.71,
+    "capture_end"
+   ],
+   "back_cap|member": [
+    126.0,
+    "load"
+   ],
+   "drill_pinion|guide_blk": [
+    127.77,
+    "load"
+   ],
+   "iris_pinion|guide_blk": [
+    127.77,
+    "load"
+   ],
+   "back_cap|mplate": [
+    133.83,
+    "all"
+   ],
+   "outer_barrel|bushing": [
+    134.21,
+    "all"
+   ],
+   "iris_pinion|anchor": [
+    134.75,
+    "capture_end"
+   ],
+   "column|liftmotor": [
+    136.41,
+    "capture_end"
+   ],
+   "iris_bevel_flange|arm_anchor": [
+    136.42,
+    "capture_end"
+   ],
+   "column|anchor": [
+    137.25,
+    "capture_end"
+   ],
+   "outer_barrel|guide_blk": [
+    137.69,
+    "load"
+   ],
+   "back_cap|nema23": [
+    139.83,
+    "all"
+   ],
+   "column|nut_housing": [
+    141.11,
+    "all"
+   ],
+   "outer_barrel|bplate_out": [
+    142.65,
+    "all"
+   ],
+   "drill_pinion|screw": [
+    142.77,
+    "load"
+   ],
+   "iris_pinion|screw": [
+    142.77,
+    "load"
+   ],
+   "outer_barrel|guide_rod": [
+    143.8,
+    "load"
+   ],
+   "back_cap|nema17": [
+    145.11,
+    "all"
+   ],
+   "column|guide_blk": [
+    145.11,
+    "load"
+   ],
+   "drill_hub|liftmotor": [
+    145.85,
+    "capture_end"
+   ],
+   "drill_hub|anchor": [
+    146.13,
+    "capture_end"
+   ],
+   "drill_pinion|arm_anchor": [
+    147.73,
+    "capture_end"
+   ],
+   "iris_pinion|arm_anchor": [
+    147.73,
+    "capture_end"
+   ],
+   "drill_pinion|arm_guide": [
+    147.73,
+    "load"
+   ],
+   "iris_pinion|arm_guide": [
+    147.73,
+    "load"
+   ],
+   "outer_barrel|arm_anchor": [
+    149.8,
+    "capture_end"
+   ],
+   "drill_hub|nut_housing": [
+    150.55,
+    "all"
+   ],
+   "iris_hub|nut_housing": [
+    150.55,
+    "all"
+   ],
+   "bplate_out|liftmotor": [
+    152.16,
+    "capture_end"
+   ],
+   "iris_hub|anchor": [
+    152.75,
+    "capture_end"
+   ],
+   "bplate_out|anchor": [
+    154.45,
+    "capture_end"
+   ],
+   "drill_hub|guide_blk": [
+    154.55,
+    "load"
+   ],
+   "iris_hub|guide_blk": [
+    154.55,
+    "load"
+   ],
+   "column|arm_anchor": [
+    155.9,
+    "capture_end"
+   ],
+   "column|arm_guide": [
+    155.9,
+    "load"
+   ],
+   "bplate_out|nut_housing": [
+    156.86,
+    "all"
+   ],
+   "column|screw": [
+    160.11,
+    "load"
+   ],
+   "bplate_out|guide_blk": [
+    160.86,
+    "load"
+   ],
+   "drill_pinion|member": [
+    163.31,
+    "load"
+   ],
+   "iris_pinion|member": [
+    163.31,
+    "load"
+   ],
+   "bplate_out|arm_anchor": [
+    166.12,
+    "capture_end"
+   ],
+   "bplate_out|arm_guide": [
+    166.12,
+    "load"
+   ],
+   "drill_flange_bevel|liftmotor": [
+    167.02,
+    "capture_end"
+   ],
+   "outer_barrel|iris_pinion": [
+    167.15,
+    "all"
+   ],
+   "outer_barrel|coupling_d": [
+    167.26,
+    "all"
+   ],
+   "outer_barrel|member": [
+    167.8,
+    "load"
+   ],
+   "drill_hub|arm_anchor": [
+    168.39,
+    "capture_end"
+   ],
+   "iris_hub|arm_anchor": [
+    168.39,
+    "capture_end"
+   ],
+   "drill_hub|arm_guide": [
+    168.39,
+    "load"
+   ],
+   "iris_hub|arm_guide": [
+    168.39,
+    "load"
+   ],
+   "column|member": [
+    169.15,
+    "load"
+   ],
+   "outer_barrel|tie": [
+    169.46,
+    "load"
+   ],
+   "drill_hub|screw": [
+    169.55,
+    "load"
+   ],
+   "iris_hub|screw": [
+    169.55,
+    "load"
+   ],
+   "outer_barrel|arm_guide": [
+    172.56,
+    "load"
+   ],
+   "coupling_d|liftmotor": [
+    173.38,
+    "capture_end"
+   ],
+   "coupling_d|anchor": [
+    175.59,
+    "capture_end"
+   ],
+   "coupling_i|anchor": [
+    175.59,
+    "capture_end"
+   ],
+   "bplate_out|screw": [
+    175.86,
+    "load"
+   ],
+   "bplate_out|member": [
+    177.09,
+    "load"
+   ],
+   "coupling_d|nut_housing": [
+    178.07,
+    "all"
+   ],
+   "coupling_i|nut_housing": [
+    178.07,
+    "all"
+   ],
+   "mplate|liftmotor": [
+    180.22,
+    "capture_end"
+   ],
+   "coupling_d|guide_blk": [
+    182.07,
+    "load"
+   ],
+   "coupling_i|guide_blk": [
+    182.07,
+    "load"
+   ],
+   "drill_hub|member": [
+    182.51,
+    "load"
+   ],
+   "iris_hub|member": [
+    182.51,
+    "load"
+   ],
+   "outer_barrel|mplate": [
+    183.31,
+    "all"
+   ],
+   "mplate|anchor": [
+    184.9,
+    "capture_end"
+   ],
+   "mplate|nut_housing": [
+    184.92,
+    "all"
+   ],
+   "nema23|liftmotor": [
+    185.5,
+    "capture_end"
+   ],
+   "coupling_d|arm_anchor": [
+    187.08,
+    "capture_end"
+   ],
+   "coupling_i|arm_anchor": [
+    187.08,
+    "capture_end"
+   ],
+   "coupling_d|arm_guide": [
+    187.08,
+    "load"
+   ],
+   "coupling_i|arm_guide": [
+    187.08,
+    "load"
+   ],
+   "mplate|arm_anchor": [
+    188.29,
+    "capture_end"
+   ],
+   "mplate|arm_guide": [
+    188.29,
+    "load"
+   ],
+   "mplate|guide_blk": [
+    188.92,
+    "load"
+   ],
+   "iris_bevel_flange|liftmotor": [
+    189.87,
+    "capture_end"
+   ],
+   "nema23|nut_housing": [
+    190.2,
+    "all"
+   ],
+   "nema23|anchor": [
+    190.42,
+    "capture_end"
+   ],
+   "nema23|arm_anchor": [
+    193.05,
+    "capture_end"
+   ],
+   "nema23|arm_guide": [
+    193.05,
+    "load"
+   ],
+   "outer_barrel|nema23": [
+    193.91,
+    "all"
+   ],
+   "nema23|guide_blk": [
+    194.2,
+    "load"
+   ],
+   "nema17|anchor": [
+    195.21,
+    "capture_end"
+   ],
+   "nema17|nut_housing": [
+    195.42,
+    "all"
+   ],
+   "mplate|member": [
+    196.07,
+    "load"
+   ],
+   "outer_barrel|iris_hub": [
+    196.6,
+    "all"
+   ],
+   "coupling_d|screw": [
+    197.07,
+    "load"
+   ],
+   "coupling_i|screw": [
+    197.07,
+    "load"
+   ],
+   "coupling_d|member": [
+    197.72,
+    "load"
+   ],
+   "coupling_i|member": [
+    197.72,
+    "load"
+   ],
+   "nema17|arm_anchor": [
+    198.97,
+    "capture_end"
+   ],
+   "nema17|arm_guide": [
+    198.97,
+    "load"
+   ],
+   "nema17|guide_blk": [
+    199.42,
+    "load"
+   ],
+   "nema23|member": [
+    200.48,
+    "load"
+   ],
+   "iris_pinion|liftmotor": [
+    200.75,
+    "capture_end"
+   ],
+   "mplate|screw": [
+    203.92,
+    "load"
+   ],
+   "drill_pinion|drill_pinion": [
+    205.55,
+    "all"
+   ],
+   "iris_pinion|drill_pinion": [
+    205.55,
+    "all"
+   ],
+   "iris_pinion|iris_pinion": [
+    205.55,
+    "all"
+   ],
+   "nema17|member": [
+    206.76,
+    "load"
+   ],
+   "nema23|screw": [
+    209.2,
+    "load"
+   ],
+   "nema17|liftmotor": [
+    212.6,
+    "capture_end"
+   ],
+   "nema17|screw": [
+    214.42,
+    "load"
+   ],
+   "iris_hub|liftmotor": [
+    218.75,
+    "capture_end"
+   ],
+   "coupling_i|liftmotor": [
+    221.25,
+    "capture_end"
+   ],
+   "outer_barrel|coupling_i": [
+    227.73,
+    "all"
+   ],
+   "drill_pinion|drill_hub": [
+    241.49,
+    "all"
+   ],
+   "iris_pinion|iris_hub": [
+    241.49,
+    "all"
+   ],
+   "drill_hub|drill_pinion": [
+    241.49,
+    "all"
+   ],
+   "drill_hub|iris_pinion": [
+    241.49,
+    "all"
+   ],
+   "iris_hub|drill_pinion": [
+    241.49,
+    "all"
+   ],
+   "iris_hub|iris_pinion": [
+    241.49,
+    "all"
+   ],
+   "column|drill_pinion": [
+    243.31,
+    "all"
+   ],
+   "column|iris_pinion": [
+    243.31,
+    "all"
+   ],
+   "outer_barrel|nema17": [
+    246.91,
+    "all"
+   ],
+   "bplate_out|drill_pinion": [
+    270.64,
+    "all"
+   ],
+   "bplate_out|iris_pinion": [
+    270.64,
+    "all"
+   ],
+   "drill_hub|drill_hub": [
+    277.43,
+    "all"
+   ],
+   "iris_hub|drill_hub": [
+    277.43,
+    "all"
+   ],
+   "iris_hub|iris_hub": [
+    277.43,
+    "all"
+   ],
+   "drill_hub|column": [
+    279.17,
+    "all"
+   ],
+   "iris_hub|column": [
+    279.17,
+    "all"
+   ],
+   "column|drill_hub": [
+    279.17,
+    "all"
+   ],
+   "column|iris_hub": [
+    279.17,
+    "all"
+   ],
+   "column|column": [
+    279.75,
+    "all"
+   ],
+   "coupling_d|drill_pinion": [
+    288.75,
+    "all"
+   ],
+   "coupling_d|iris_pinion": [
+    288.75,
+    "all"
+   ],
+   "coupling_i|drill_pinion": [
+    288.75,
+    "all"
+   ],
+   "coupling_i|iris_pinion": [
+    288.75,
+    "all"
+   ],
+   "nut_housing|nut_housing": [
+    305.07,
+    "all"
+   ],
+   "column|bplate_out": [
+    306.1,
+    "all"
+   ],
+   "bplate_out|column": [
+    306.1,
+    "all"
+   ],
+   "drill_hub|bplate_out": [
+    306.35,
+    "all"
+   ],
+   "iris_hub|bplate_out": [
+    306.35,
+    "all"
+   ],
+   "bplate_out|drill_hub": [
+    306.35,
+    "all"
+   ],
+   "bplate_out|iris_hub": [
+    306.35,
+    "all"
+   ],
+   "mplate|drill_pinion": [
+    310.68,
+    "all"
+   ],
+   "mplate|iris_pinion": [
+    310.68,
+    "all"
+   ],
+   "nema23|drill_pinion": [
+    316.8,
+    "all"
+   ],
+   "nema23|iris_pinion": [
+    316.8,
+    "all"
+   ],
+   "nema17|drill_pinion": [
+    319.39,
+    "all"
+   ],
+   "nema17|iris_pinion": [
+    319.39,
+    "all"
+   ],
+   "nut_housing|screw": [
+    324.07,
+    "load"
+   ],
+   "coupling_d|drill_hub": [
+    324.59,
+    "all"
+   ],
+   "coupling_d|iris_hub": [
+    324.59,
+    "all"
+   ],
+   "coupling_i|drill_hub": [
+    324.59,
+    "all"
+   ],
+   "coupling_i|iris_hub": [
+    324.59,
+    "all"
+   ],
+   "drill_hub|coupling_d": [
+    324.59,
+    "all"
+   ],
+   "drill_hub|coupling_i": [
+    324.59,
+    "all"
+   ],
+   "iris_hub|coupling_d": [
+    324.59,
+    "all"
+   ],
+   "iris_hub|coupling_i": [
+    324.59,
+    "all"
+   ],
+   "column|coupling_d": [
+    324.92,
+    "all"
+   ],
+   "column|coupling_i": [
+    324.92,
+    "all"
+   ],
+   "coupling_d|column": [
+    324.92,
+    "all"
+   ],
+   "coupling_i|column": [
+    324.92,
+    "all"
+   ],
+   "bplate_out|bplate_out": [
+    331.71,
+    "all"
+   ],
+   "column|mplate": [
+    344.9,
+    "all"
+   ],
+   "mplate|column": [
+    344.9,
+    "all"
+   ],
+   "mplate|drill_hub": [
+    346.12,
+    "all"
+   ],
+   "mplate|iris_hub": [
+    346.12,
+    "all"
+   ],
+   "drill_hub|mplate": [
+    346.12,
+    "all"
+   ],
+   "iris_hub|mplate": [
+    346.12,
+    "all"
+   ],
+   "column|nema23": [
+    350.96,
+    "all"
+   ],
+   "nema23|column": [
+    350.96,
+    "all"
+   ],
+   "bplate_out|coupling_d": [
+    350.97,
+    "all"
+   ],
+   "bplate_out|coupling_i": [
+    350.97,
+    "all"
+   ],
+   "coupling_d|bplate_out": [
+    350.97,
+    "all"
+   ],
+   "coupling_i|bplate_out": [
+    350.97,
+    "all"
+   ],
+   "drill_hub|nema23": [
+    352.23,
+    "all"
+   ],
+   "iris_hub|nema23": [
+    352.23,
+    "all"
+   ],
+   "nema23|drill_hub": [
+    352.23,
+    "all"
+   ],
+   "nema23|iris_hub": [
+    352.23,
+    "all"
+   ],
+   "column|nema17": [
+    354.02,
+    "all"
+   ],
+   "nema17|column": [
+    354.02,
+    "all"
+   ],
+   "nema17|drill_hub": [
+    354.94,
+    "all"
+   ],
+   "nema17|iris_hub": [
+    354.94,
+    "all"
+   ],
+   "drill_hub|nema17": [
+    354.94,
+    "all"
+   ],
+   "iris_hub|nema17": [
+    354.94,
+    "all"
+   ],
+   "bplate_out|mplate": [
+    369.57,
+    "all"
+   ],
+   "mplate|bplate_out": [
+    369.57,
+    "all"
+   ],
+   "coupling_d|coupling_d": [
+    369.99,
+    "all"
+   ],
+   "coupling_d|coupling_i": [
+    369.99,
+    "all"
+   ],
+   "coupling_i|coupling_d": [
+    369.99,
+    "all"
+   ],
+   "coupling_i|coupling_i": [
+    369.99,
+    "all"
+   ],
+   "nema23|bplate_out": [
+    375.57,
+    "all"
+   ],
+   "bplate_out|nema23": [
+    375.57,
+    "all"
+   ],
+   "bplate_out|nema17": [
+    378.94,
+    "all"
+   ],
+   "nema17|bplate_out": [
+    378.94,
+    "all"
+   ],
+   "mplate|coupling_d": [
+    389.3,
+    "all"
+   ],
+   "mplate|coupling_i": [
+    389.3,
+    "all"
+   ],
+   "coupling_d|mplate": [
+    389.3,
+    "all"
+   ],
+   "coupling_i|mplate": [
+    389.3,
+    "all"
+   ],
+   "coupling_d|nema23": [
+    395.32,
+    "all"
+   ],
+   "coupling_i|nema23": [
+    395.32,
+    "all"
+   ],
+   "nema23|coupling_d": [
+    395.32,
+    "all"
+   ],
+   "nema23|coupling_i": [
+    395.32,
+    "all"
+   ],
+   "coupling_d|nema17": [
+    398.56,
+    "all"
+   ],
+   "coupling_i|nema17": [
+    398.56,
+    "all"
+   ],
+   "nema17|coupling_d": [
+    398.56,
+    "all"
+   ],
+   "nema17|coupling_i": [
+    398.56,
+    "all"
+   ],
+   "mplate|mplate": [
+    406.19,
+    "all"
+   ],
+   "mplate|nema23": [
+    412.09,
+    "all"
+   ],
+   "nema23|mplate": [
+    412.09,
+    "all"
+   ],
+   "mplate|nema17": [
+    415.83,
+    "all"
+   ],
+   "nema17|mplate": [
+    415.83,
+    "all"
+   ],
+   "nema23|nema23": [
+    417.98,
+    "all"
+   ],
+   "bushing|bushing": [
+    420.0,
+    "all"
+   ],
+   "nema17|nema23": [
+    421.75,
+    "all"
+   ],
+   "nema17|nema17": [
+    425.43,
+    "all"
+   ],
+   "bushing|guide_rod": [
+    430.0,
+    "load"
+   ]
+  },
+  "fails": {},
+  "cap": {
+   "back_cap|ring": 12.0,
+   "back_cap|drill_pinion": 19.72,
+   "back_cap|iris_pinion": 33.37,
+   "back_cap|drill_hub": 50.83,
+   "back_cap|column": 60.83,
+   "back_cap|nut_housing": 62.0,
+   "back_cap|guide_blk": 66.0,
+   "back_cap|anchor": 66.0,
+   "outer_barrel|ring": 67.34,
+   "back_cap|iris_hub": 67.83,
+   "back_cap|liftmotor": 73.07,
+   "back_cap|screw": 81.0,
+   "back_cap|tie": 82.05,
+   "outer_barrel|drill_pinion": 88.42,
+   "back_cap|bplate_out": 90.83,
+   "back_cap|bushing": 92.0,
+   "outer_barrel|liftmotor": 99.1,
+   "back_cap|guide_rod": 102.0,
+   "back_cap|coupling_d": 102.83,
+   "outer_barrel|anchor": 107.8,
+   "back_cap|arm_anchor": 108.0,
+   "back_cap|arm_guide": 108.0,
+   "outer_barrel|nut_housing": 108.47,
+   "back_cap|coupling_i": 113.24,
+   "outer_barrel|column": 115.28,
+   "outer_barrel|screw": 122.8,
+   "outer_barrel|drill_hub": 123.38,
+   "back_cap|member": 126.0,
+   "back_cap|mplate": 133.83,
+   "outer_barrel|bushing": 134.21,
+   "outer_barrel|guide_blk": 137.69,
+   "back_cap|nema23": 139.83,
+   "outer_barrel|bplate_out": 142.65,
+   "outer_barrel|guide_rod": 143.8,
+   "back_cap|nema17": 145.11,
+   "outer_barrel|arm_anchor": 149.8,
+   "outer_barrel|iris_pinion": 167.15,
+   "outer_barrel|coupling_d": 167.26,
+   "outer_barrel|member": 167.8,
+   "outer_barrel|tie": 169.46,
+   "outer_barrel|arm_guide": 172.56,
+   "outer_barrel|mplate": 183.31,
+   "outer_barrel|nema23": 193.91,
+   "outer_barrel|iris_hub": 196.6,
+   "outer_barrel|coupling_i": 227.73,
+   "outer_barrel|nema17": 246.91
+  },
+  "s1": {
+   "pos_above_tip": 840.5,
+   "delta": 710.5,
+   "anchor_z": 975.5,
+   "top_guide_z": 1875.5,
+   "thread_start": 1010.5,
+   "thread_end": 1830.5,
+   "anchor_brg": 990.5,
+   "guide_brg": 1860.5,
+   "rod_top": 1922.5,
+   "member": 1923.5,
+   "member_rail": 1935.5,
+   "rod_len": 1910.5,
+   "frame_top_zS": 1995.5,
+   "drill_top_F": 92.906,
+   "highest_zS": {
+    "load": 2041.246,
+    "start": 1995.5,
+    "capture_end": 1995.5,
+    "park": 2041.246
+   },
+   "drill_top_zS": {
+    "load": 2041.246,
+    "start": 1916.246,
+    "capture_end": 1266.2459999999999,
+    "park": 2041.246
+   },
+   "cap_underside_zA_ce": 984.84,
+   "inner_ceiling_zA_ce": 987.0400000000001,
+   "core750_top": 792.5,
+   "core500_top": 542.5,
+   "clr750_cap": 192.34000000000003,
+   "clr500_cap": 442.34000000000003,
+   "clr750_ceiling": 194.54000000000008,
+   "ring_zA": {
+    "load": [
+     1800.3400000000001,
+     1812.3400000000001
+    ],
+    "start": [
+     1675.3400000000001,
+     1687.3400000000001
+    ],
+    "capture_end": [
+     1025.34,
+     1037.34
+    ],
+    "park": [
+     1800.3400000000001,
+     1812.3400000000001
+    ]
+   },
+   "descent_pad_top_zA": 1025.34
+  },
+  "lift_items": {
+   "ring_plate": 2.97,
+   "columns_3": 3.252,
+   "nema23_3": 3.0,
+   "nema17_3": 1.05,
+   "pinions_6": 3.0,
+   "nuts_3": 0.15,
+   "bushings_2": 0.4,
+   "stub_shafts_6": 0.496,
+   "bronze_bushings_12": 0.12,
+   "jaw_couplings_6": 0.3
+  },
+  "W_moving_steel_kg": 48.43,
+  "W_moving_cfpc_kg": 39.78,
+  "loads_steel": {
+   "W_N": 330.5,
+   "per_pinion_N": 110.2,
+   "T_motor_cap_Nm": 0.556,
+   "Ft_cap_N": 21.8,
+   "mesh_vertical_N": 110.2,
+   "Fn_static_each_flank_N": 163.3,
+   "Fn_drive_flank_N": 174.9,
+   "Fn_coast_flank_N": 151.7,
+   "pinion_axial_out_N": 18.4,
+   "single_flank_hold_motor_Nm": 7.84,
+   "wear_drop_per_0p1_mm": 0.139,
+   "pinion_radial_N": 112.3,
+   "motor_shaft_radial_N": 0.0,
+   "motor_equiv_20mm_N": 0.0,
+   "overhang_mm": 30.6,
+   "span_mm": 30.0,
+   "bush_inner_N": 227.0,
+   "bush_outer_N": 114.7,
+   "bush_inner_static_N": 222.7,
+   "bush_outer_static_N": 112.5,
+   "bush_p_MPa": 1.89,
+   "bush_v_ms": 0.113,
+   "bush_PV": 0.214,
+   "PV_limit": 1.75,
+   "p_limit_MPa": 14.0,
+   "stub_M_Nm": 3.44,
+   "stub_sigma_MPa": 20.3,
+   "flange_thrust_N": 18.4
+  },
+  "loads_cfpc": {
+   "W_N": 245.6,
+   "per_pinion_N": 81.9,
+   "T_motor_cap_Nm": 0.556,
+   "Ft_cap_N": 21.8,
+   "mesh_vertical_N": 81.9,
+   "Fn_static_each_flank_N": 121.4,
+   "Fn_drive_flank_N": 132.9,
+   "Fn_coast_flank_N": 109.8,
+   "pinion_axial_out_N": 13.6,
+   "single_flank_hold_motor_Nm": 5.82,
+   "wear_drop_per_0p1_mm": 0.139,
+   "pinion_radial_N": 84.7,
+   "motor_shaft_radial_N": 0.0,
+   "motor_equiv_20mm_N": 0.0,
+   "overhang_mm": 30.6,
+   "span_mm": 30.0,
+   "bush_inner_N": 171.2,
+   "bush_outer_N": 86.5,
+   "bush_inner_static_N": 165.5,
+   "bush_outer_static_N": 83.6,
+   "bush_p_MPa": 1.43,
+   "bush_v_ms": 0.113,
+   "bush_PV": 0.161,
+   "PV_limit": 1.75,
+   "p_limit_MPa": 14.0,
+   "stub_M_Nm": 2.59,
+   "stub_sigma_MPa": 15.3,
+   "flange_thrust_N": 13.6
+  },
+  "f6_n23": {
+   "r_out": 333.83299999999997,
+   "axis": 1284.8,
+   "rim": 1347.2
+  }
+ },
+ "B": {
+  "ring_zF": [
+   -159.5,
+   -147.5
+  ],
+  "least": 9.999999999999975,
+  "least_pair": [
+   "drill_pinion",
+   "column"
+  ],
+  "pairs": {
+   "drill_pinion|column": [
+    10.0,
+    "all"
+   ],
+   "iris_pinion|column": [
+    10.0,
+    "all"
+   ],
+   "drill_flange_bevel|column": [
+    10.26,
+    "all"
+   ],
+   "iris_bevel_flange|column": [
+    10.26,
+    "all"
+   ],
+   "nut_housing|anchor": [
+    10.84,
+    "capture_end"
+   ],
+   "nut_housing|arm_anchor": [
+    10.84,
+    "capture_end"
+   ],
+   "iris_bevel_flange|iris_hub": [
+    11.0,
+    "all"
+   ],
+   "drill_flange_bevel|drill_hub": [
+    11.04,
+    "all"
+   ],
+   "ring|member": [
+    14.0,
+    "load"
+   ],
+   "nut_housing|member": [
+    14.0,
+    "load"
+   ],
+   "drill_flange_bevel|iris_pinion": [
+    14.91,
+    "all"
+   ],
+   "iris_bevel_flange|drill_pinion": [
+    14.91,
+    "all"
+   ],
+   "drill_flange_bevel|guide_blk": [
+    15.42,
+    "start"
+   ],
+   "iris_bevel_flange|guide_blk": [
+    15.42,
+    "start"
+   ],
+   "outer_barrel|ring": [
+    15.8,
+    "all"
+   ],
+   "iris_pinion|nema17": [
+    16.0,
+    "all"
+   ],
+   "drill_pinion|nema23": [
+    16.0,
+    "all"
+   ],
+   "drill_flange_bevel|nema23": [
+    16.26,
+    "all"
+   ],
+   "iris_bevel_flange|nema17": [
+    16.99,
+    "all"
+   ],
+   "back_cap|ring": [
+    19.0,
+    "all"
+   ],
+   "back_cap|drill_pinion": [
+    19.72,
+    "all"
+   ],
+   "ring|anchor": [
+    19.84,
+    "capture_end"
+   ],
+   "ring|arm_anchor": [
+    19.84,
+    "capture_end"
+   ],
+   "nut_housing|guide_blk": [
+    24.16,
+    "load"
+   ],
+   "nut_housing|arm_guide": [
+    24.16,
+    "load"
+   ],
+   "iris_bevel_flange|nema23": [
+    25.24,
+    "all"
+   ],
+   "drill_pinion|iris_pinion": [
+    25.92,
+    "all"
+   ],
+   "iris_pinion|nema23": [
+    30.31,
+    "all"
+   ],
+   "drill_flange_bevel|screw": [
+    30.42,
+    "start"
+   ],
+   "iris_bevel_flange|screw": [
+    30.42,
+    "start"
+   ],
+   "drill_flange_bevel|nema17": [
+    31.31,
+    "all"
+   ],
+   "iris_bevel_flange|tie": [
+    32.21,
+    "start"
+   ],
+   "drill_flange_bevel|iris_hub": [
+    32.91,
+    "all"
+   ],
+   "iris_bevel_flange|drill_hub": [
+    32.91,
+    "all"
+   ],
+   "ring|guide_blk": [
+    33.16,
+    "load"
+   ],
+   "ring|arm_guide": [
+    33.16,
+    "load"
+   ],
+   "back_cap|iris_pinion": [
+    33.37,
+    "all"
+   ],
+   "drill_flange_bevel|tie": [
+    36.47,
+    "load"
+   ],
+   "drill_pinion|nema17": [
+    37.76,
+    "all"
+   ],
+   "nema23|nema17": [
+    42.16,
+    "all"
+   ],
+   "drill_pinion|iris_hub": [
+    43.91,
+    "all"
+   ],
+   "iris_pinion|drill_hub": [
+    43.91,
+    "all"
+   ],
+   "back_cap|drill_hub": [
+    50.83,
+    "all"
+   ],
+   "drill_flange_bevel|guide_rod": [
+    51.42,
+    "start"
+   ],
+   "iris_bevel_flange|guide_rod": [
+    51.42,
+    "start"
+   ],
+   "nut_housing|tie": [
+    54.16,
+    "load"
+   ],
+   "drill_flange_bevel|arm_guide": [
+    57.42,
+    "start"
+   ],
+   "iris_bevel_flange|arm_guide": [
+    57.42,
+    "start"
+   ],
+   "back_cap|column": [
+    60.83,
+    "all"
+   ],
+   "drill_hub|iris_hub": [
+    61.91,
+    "all"
+   ],
+   "back_cap|nut_housing": [
+    62.8,
+    "all"
+   ],
+   "ring|tie": [
+    63.16,
+    "load"
+   ],
+   "bushing|tie": [
+    63.16,
+    "load"
+   ],
+   "bushing|liftmotor": [
+    65.45,
+    "capture_end"
+   ],
+   "back_cap|guide_blk": [
+    66.0,
+    "load"
+   ],
+   "column|bushing": [
+    66.2,
+    "all"
+   ],
+   "back_cap|nema23": [
+    66.83,
+    "all"
+   ],
+   "back_cap|iris_hub": [
+    67.83,
+    "all"
+   ],
+   "drill_pinion|tie": [
+    68.5,
+    "load"
+   ],
+   "iris_pinion|tie": [
+    68.5,
+    "load"
+   ],
+   "bushing|arm_anchor": [
+    69.13,
+    "capture_end"
+   ],
+   "bushing|arm_guide": [
+    69.13,
+    "load"
+   ],
+   "nut_housing|bushing": [
+    70.15,
+    "all"
+   ],
+   "column|tie": [
+    71.69,
+    "load"
+   ],
+   "nema23|tie": [
+    73.85,
+    "load"
+   ],
+   "bushing|anchor": [
+    74.0,
+    "capture_end"
+   ],
+   "bushing|guide_blk": [
+    74.15,
+    "load"
+   ],
+   "drill_flange_bevel|member": [
+    75.42,
+    "start"
+   ],
+   "iris_bevel_flange|member": [
+    75.42,
+    "start"
+   ],
+   "bushing|member": [
+    76.09,
+    "load"
+   ],
+   "column|guide_rod": [
+    76.2,
+    "load"
+   ],
+   "nema23|guide_rod": [
+    76.4,
+    "load"
+   ],
+   "nut_housing|liftmotor": [
+    76.84,
+    "capture_end"
+   ],
+   "back_cap|nema17": [
+    77.26,
+    "all"
+   ],
+   "drill_pinion|guide_rod": [
+    77.44,
+    "load"
+   ],
+   "iris_pinion|guide_rod": [
+    77.44,
+    "load"
+   ],
+   "nut_housing|guide_rod": [
+    80.15,
+    "load"
+   ],
+   "back_cap|screw": [
+    81.0,
+    "load"
+   ],
+   "nema17|tie": [
+    81.2,
+    "load"
+   ],
+   "thrust_bearing_inner|drill_pinion": [
+    81.78,
+    "all"
+   ],
+   "back_cap|tie": [
+    82.05,
+    "load"
+   ],
+   "ring|drill_pinion": [
+    82.5,
+    "all"
+   ],
+   "drill_pinion|bushing": [
+    82.5,
+    "all"
+   ],
+   "back_cap|anchor": [
+    83.31,
+    "capture_end"
+   ],
+   "nema17|guide_rod": [
+    83.85,
+    "load"
+   ],
+   "ring|liftmotor": [
+    85.84,
+    "capture_end"
+   ],
+   "drill_hub|tie": [
+    86.4,
+    "load"
+   ],
+   "iris_hub|tie": [
+    86.4,
+    "load"
+   ],
+   "ring|nema23": [
+    86.9,
+    "all"
+   ],
+   "nema23|bushing": [
+    86.9,
+    "all"
+   ],
+   "outer_barrel|drill_pinion": [
+    88.42,
+    "all"
+   ],
+   "bushing|screw": [
+    89.15,
+    "load"
+   ],
+   "drill_hub|guide_rod": [
+    91.33,
+    "load"
+   ],
+   "iris_hub|guide_rod": [
+    91.33,
+    "load"
+   ],
+   "thrust_bearing_inner|column": [
+    92.63,
+    "all"
+   ],
+   "thrust_bearing_inner|nut_housing": [
+    93.8,
+    "all"
+   ],
+   "back_cap|bushing": [
+    93.94,
+    "all"
+   ],
+   "thrust_bearing_inner|guide_blk": [
+    98.82,
+    "load"
+   ],
+   "outer_barrel|liftmotor": [
+    99.1,
+    "start"
+   ],
+   "ring|drill_hub": [
+    100.5,
+    "all"
+   ],
+   "drill_hub|bushing": [
+    100.5,
+    "all"
+   ],
+   "thrust_bearing_inner|anchor": [
+    101.16,
+    "capture_end"
+   ],
+   "back_cap|guide_rod": [
+    102.0,
+    "load"
+   ],
+   "outer_barrel|column": [
+    102.63,
+    "all"
+   ],
+   "outer_barrel|nut_housing": [
+    103.8,
+    "all"
+   ],
+   "outer_barrel|anchor": [
+    107.8,
+    "start"
+   ],
+   "back_cap|arm_guide": [
+    108.0,
+    "load"
+   ],
+   "outer_barrel|guide_blk": [
+    108.73,
+    "load"
+   ],
+   "thrust_bearing_inner|screw": [
+    112.8,
+    "load"
+   ],
+   "thrust_bearing_inner|drill_hub": [
+    116.06,
+    "all"
+   ],
+   "drill_pinion|anchor": [
+    119.08,
+    "capture_end"
+   ],
+   "back_cap|arm_anchor": [
+    119.37,
+    "capture_end"
+   ],
+   "thrust_bearing_inner|nema23": [
+    119.75,
+    "all"
+   ],
+   "thrust_bearing_inner|tie": [
+    122.11,
+    "load"
+   ],
+   "outer_barrel|screw": [
+    122.8,
+    "start"
+   ],
+   "outer_barrel|drill_hub": [
+    123.38,
+    "all"
+   ],
+   "drill_pinion|nut_housing": [
+    123.77,
+    "all"
+   ],
+   "thrust_bearing_inner|bushing": [
+    123.8,
+    "all"
+   ],
+   "back_cap|member": [
+    126.0,
+    "load"
+   ],
+   "drill_pinion|guide_blk": [
+    127.77,
+    "load"
+   ],
+   "iris_pinion|guide_blk": [
+    127.77,
+    "load"
+   ],
+   "thrust_bearing_inner|liftmotor": [
+    127.96,
+    "capture_end"
+   ],
+   "outer_barrel|nema23": [
+    128.11,
+    "all"
+   ],
+   "back_cap|liftmotor": [
+    130.13,
+    "capture_end"
+   ],
+   "outer_barrel|tie": [
+    131.49,
+    "load"
+   ],
+   "drill_flange_bevel|nut_housing": [
+    132.82,
+    "all"
+   ],
+   "outer_barrel|bushing": [
+    133.8,
+    "all"
+   ],
+   "thrust_bearing_inner|guide_rod": [
+    133.8,
+    "load"
+   ],
+   "column|liftmotor": [
+    136.41,
+    "capture_end"
+   ],
+   "drill_flange_bevel|ring": [
+    137.0,
+    "all"
+   ],
+   "column|anchor": [
+    137.25,
+    "capture_end"
+   ],
+   "thrust_bearing_inner|arm_guide": [
+    140.52,
+    "load"
+   ],
+   "column|nut_housing": [
+    141.11,
+    "all"
+   ],
+   "nema23|anchor": [
+    141.53,
+    "capture_end"
+   ],
+   "thrust_bearing_inner|arm_anchor": [
+    142.17,
+    "capture_end"
+   ],
+   "drill_pinion|screw": [
+    142.77,
+    "load"
+   ],
+   "iris_pinion|screw": [
+    142.77,
+    "load"
+   ],
+   "outer_barrel|guide_rod": [
+    143.8,
+    "load"
+   ],
+   "column|guide_blk": [
+    145.11,
+    "load"
+   ],
+   "nema23|nut_housing": [
+    145.18,
+    "all"
+   ],
+   "drill_hub|anchor": [
+    146.13,
+    "capture_end"
+   ],
+   "drill_flange_bevel|bushing": [
+    147.53,
+    "all"
+   ],
+   "drill_pinion|arm_anchor": [
+    147.73,
+    "capture_end"
+   ],
+   "drill_pinion|arm_guide": [
+    147.73,
+    "load"
+   ],
+   "iris_pinion|arm_guide": [
+    147.73,
+    "load"
+   ],
+   "nema23|guide_blk": [
+    149.18,
+    "load"
+   ],
+   "outer_barrel|arm_anchor": [
+    149.8,
+    "start"
+   ],
+   "outer_barrel|arm_guide": [
+    150.47,
+    "load"
+   ],
+   "drill_hub|nut_housing": [
+    150.55,
+    "all"
+   ],
+   "drill_hub|guide_blk": [
+    154.55,
+    "load"
+   ],
+   "iris_hub|guide_blk": [
+    154.55,
+    "load"
+   ],
+   "iris_bevel_flange|nut_housing": [
+    154.83,
+    "all"
+   ],
+   "nema17|guide_blk": [
+    155.73,
+    "load"
+   ],
+   "column|arm_anchor": [
+    155.9,
+    "capture_end"
+   ],
+   "column|arm_guide": [
+    155.9,
+    "load"
+   ],
+   "thrust_bearing_inner|member": [
+    157.8,
+    "load"
+   ],
+   "nema23|arm_anchor": [
+    158.88,
+    "capture_end"
+   ],
+   "nema23|arm_guide": [
+    158.88,
+    "load"
+   ],
+   "column|screw": [
+    160.11,
+    "load"
+   ],
+   "drill_pinion|member": [
+    163.31,
+    "load"
+   ],
+   "iris_pinion|member": [
+    163.31,
+    "load"
+   ],
+   "iris_bevel_flange|ring": [
+    163.41,
+    "all"
+   ],
+   "thrust_bearing_inner|iris_pinion": [
+    163.73,
+    "all"
+   ],
+   "nema23|screw": [
+    164.18,
+    "load"
+   ],
+   "iris_pinion|nut_housing": [
+    165.41,
+    "all"
+   ],
+   "nema17|arm_guide": [
+    166.03,
+    "load"
+   ],
+   "outer_barrel|iris_pinion": [
+    167.15,
+    "all"
+   ],
+   "outer_barrel|member": [
+    167.8,
+    "load"
+   ],
+   "drill_hub|arm_anchor": [
+    168.39,
+    "capture_end"
+   ],
+   "drill_hub|arm_guide": [
+    168.39,
+    "load"
+   ],
+   "iris_hub|arm_guide": [
+    168.39,
+    "load"
+   ],
+   "iris_bevel_flange|bushing": [
+    168.58,
+    "all"
+   ],
+   "column|member": [
+    169.15,
+    "load"
+   ],
+   "drill_hub|screw": [
+    169.55,
+    "load"
+   ],
+   "iris_hub|screw": [
+    169.55,
+    "load"
+   ],
+   "nema17|screw": [
+    170.73,
+    "load"
+   ],
+   "nema23|member": [
+    171.71,
+    "load"
+   ],
+   "drill_flange_bevel|anchor": [
+    173.79,
+    "capture_end"
+   ],
+   "ring|iris_pinion": [
+    174.41,
+    "all"
+   ],
+   "iris_pinion|bushing": [
+    174.41,
+    "all"
+   ],
+   "nema17|nut_housing": [
+    177.26,
+    "all"
+   ],
+   "nema17|member": [
+    178.99,
+    "load"
+   ],
+   "drill_pinion|liftmotor": [
+    180.34,
+    "capture_end"
+   ],
+   "drill_hub|member": [
+    182.51,
+    "load"
+   ],
+   "iris_hub|member": [
+    182.51,
+    "load"
+   ],
+   "drill_flange_bevel|arm_anchor": [
+    182.69,
+    "capture_end"
+   ],
+   "iris_hub|nut_housing": [
+    183.41,
+    "all"
+   ],
+   "nema23|liftmotor": [
+    184.74,
+    "capture_end"
+   ],
+   "ring|nema17": [
+    186.26,
+    "all"
+   ],
+   "nema17|bushing": [
+    186.26,
+    "all"
+   ],
+   "thrust_bearing_inner|iris_hub": [
+    192.09,
+    "all"
+   ],
+   "ring|iris_hub": [
+    192.41,
+    "all"
+   ],
+   "iris_hub|bushing": [
+    192.41,
+    "all"
+   ],
+   "thrust_bearing_inner|nema17": [
+    194.18,
+    "all"
+   ],
+   "iris_bevel_flange|anchor": [
+    195.86,
+    "capture_end"
+   ],
+   "outer_barrel|iris_hub": [
+    196.6,
+    "all"
+   ],
+   "drill_hub|liftmotor": [
+    198.34,
+    "capture_end"
+   ],
+   "outer_barrel|nema17": [
+    199.44,
+    "all"
+   ],
+   "iris_bevel_flange|arm_anchor": [
+    203.52,
+    "capture_end"
+   ],
+   "drill_pinion|drill_pinion": [
+    205.55,
+    "all"
+   ],
+   "iris_pinion|drill_pinion": [
+    205.55,
+    "all"
+   ],
+   "iris_pinion|iris_pinion": [
+    205.55,
+    "all"
+   ],
+   "iris_pinion|anchor": [
+    206.25,
+    "capture_end"
+   ],
+   "iris_pinion|arm_anchor": [
+    206.25,
+    "capture_end"
+   ],
+   "nema17|anchor": [
+    218.1,
+    "capture_end"
+   ],
+   "nema17|arm_anchor": [
+    218.1,
+    "capture_end"
+   ],
+   "iris_hub|anchor": [
+    224.25,
+    "capture_end"
+   ],
+   "iris_hub|arm_anchor": [
+    224.25,
+    "capture_end"
+   ],
+   "drill_flange_bevel|liftmotor": [
+    237.68,
+    "capture_end"
+   ],
+   "drill_pinion|drill_hub": [
+    241.49,
+    "all"
+   ],
+   "iris_pinion|iris_hub": [
+    241.49,
+    "all"
+   ],
+   "drill_hub|drill_pinion": [
+    241.49,
+    "all"
+   ],
+   "drill_hub|iris_pinion": [
+    241.49,
+    "all"
+   ],
+   "iris_hub|drill_pinion": [
+    241.49,
+    "all"
+   ],
+   "iris_hub|iris_pinion": [
+    241.49,
+    "all"
+   ],
+   "column|drill_pinion": [
+    243.31,
+    "all"
+   ],
+   "column|iris_pinion": [
+    243.31,
+    "all"
+   ],
+   "nema23|drill_pinion": [
+    249.33,
+    "all"
+   ],
+   "nema23|iris_pinion": [
+    249.33,
+    "all"
+   ],
+   "nema17|drill_pinion": [
+    252.62,
+    "all"
+   ],
+   "nema17|iris_pinion": [
+    252.62,
+    "all"
+   ],
+   "iris_bevel_flange|liftmotor": [
+    261.34,
+    "capture_end"
+   ],
+   "iris_pinion|liftmotor": [
+    272.25,
+    "capture_end"
+   ],
+   "drill_hub|drill_hub": [
+    277.43,
+    "all"
+   ],
+   "iris_hub|drill_hub": [
+    277.43,
+    "all"
+   ],
+   "iris_hub|iris_hub": [
+    277.43,
+    "all"
+   ],
+   "drill_hub|column": [
+    279.17,
+    "all"
+   ],
+   "iris_hub|column": [
+    279.17,
+    "all"
+   ],
+   "column|drill_hub": [
+    279.17,
+    "all"
+   ],
+   "column|iris_hub": [
+    279.17,
+    "all"
+   ],
+   "column|column": [
+    279.75,
+    "all"
+   ],
+   "nema17|liftmotor": [
+    284.1,
+    "capture_end"
+   ],
+   "drill_hub|nema23": [
+    285.17,
+    "all"
+   ],
+   "iris_hub|nema23": [
+    285.17,
+    "all"
+   ],
+   "nema23|drill_hub": [
+    285.17,
+    "all"
+   ],
+   "nema23|iris_hub": [
+    285.17,
+    "all"
+   ],
+   "column|nema23": [
+    285.65,
+    "all"
+   ],
+   "nema23|column": [
+    285.65,
+    "all"
+   ],
+   "drill_hub|nema17": [
+    288.52,
+    "all"
+   ],
+   "iris_hub|nema17": [
+    288.52,
+    "all"
+   ],
+   "nema17|drill_hub": [
+    288.52,
+    "all"
+   ],
+   "nema17|iris_hub": [
+    288.52,
+    "all"
+   ],
+   "column|nema17": [
+    289.41,
+    "all"
+   ],
+   "nema17|column": [
+    289.41,
+    "all"
+   ],
+   "iris_hub|liftmotor": [
+    290.25,
+    "capture_end"
+   ],
+   "nema23|nema23": [
+    291.54,
+    "all"
+   ],
+   "nema17|nema23": [
+    295.34,
+    "all"
+   ],
+   "nema17|nema17": [
+    298.99,
+    "all"
+   ],
+   "nut_housing|nut_housing": [
+    305.07,
+    "all"
+   ],
+   "nut_housing|screw": [
+    324.07,
+    "load"
+   ],
+   "bushing|bushing": [
+    420.0,
+    "all"
+   ],
+   "bushing|guide_rod": [
+    430.0,
+    "load"
+   ]
+  },
+  "fails": {},
+  "cap": {
+   "outer_barrel|ring": 15.8,
+   "back_cap|ring": 19.0,
+   "back_cap|drill_pinion": 19.72,
+   "back_cap|iris_pinion": 33.37,
+   "back_cap|drill_hub": 50.83,
+   "back_cap|column": 60.83,
+   "back_cap|nut_housing": 62.8,
+   "back_cap|guide_blk": 66.0,
+   "back_cap|nema23": 66.83,
+   "back_cap|iris_hub": 67.83,
+   "back_cap|nema17": 77.26,
+   "back_cap|screw": 81.0,
+   "back_cap|tie": 82.05,
+   "back_cap|anchor": 83.31,
+   "outer_barrel|drill_pinion": 88.42,
+   "back_cap|bushing": 93.94,
+   "outer_barrel|liftmotor": 99.1,
+   "back_cap|guide_rod": 102.0,
+   "outer_barrel|column": 102.63,
+   "outer_barrel|nut_housing": 103.8,
+   "outer_barrel|anchor": 107.8,
+   "back_cap|arm_guide": 108.0,
+   "outer_barrel|guide_blk": 108.73,
+   "back_cap|arm_anchor": 119.37,
+   "outer_barrel|screw": 122.8,
+   "outer_barrel|drill_hub": 123.38,
+   "back_cap|member": 126.0,
+   "outer_barrel|nema23": 128.11,
+   "back_cap|liftmotor": 130.13,
+   "outer_barrel|tie": 131.49,
+   "outer_barrel|bushing": 133.8,
+   "outer_barrel|guide_rod": 143.8,
+   "outer_barrel|arm_anchor": 149.8,
+   "outer_barrel|arm_guide": 150.47,
+   "outer_barrel|iris_pinion": 167.15,
+   "outer_barrel|member": 167.8,
+   "outer_barrel|iris_hub": 196.6,
+   "outer_barrel|nema17": 199.44
+  },
+  "s1": {
+   "pos_above_tip": 769.0,
+   "delta": 639.0,
+   "anchor_z": 904.0,
+   "top_guide_z": 1804.0,
+   "thread_start": 939.0,
+   "thread_end": 1759.0,
+   "anchor_brg": 919.0,
+   "guide_brg": 1789.0,
+   "rod_top": 1851.0,
+   "member": 1852.0,
+   "member_rail": 1864.0,
+   "rod_len": 1839.0,
+   "frame_top_zS": 1924.0,
+   "drill_top_F": 92.906,
+   "highest_zS": {
+    "load": 2041.246,
+    "start": 1924.0,
+    "capture_end": 1924.0,
+    "park": 2041.246
+   },
+   "drill_top_zS": {
+    "load": 2041.246,
+    "start": 1916.246,
+    "capture_end": 1266.2459999999999,
+    "park": 2041.246
+   },
+   "cap_underside_zA_ce": 984.84,
+   "inner_ceiling_zA_ce": 987.0400000000001,
+   "core750_top": 792.5,
+   "core500_top": 542.5,
+   "clr750_cap": 192.34000000000003,
+   "clr500_cap": 442.34000000000003,
+   "clr750_ceiling": 194.54000000000008,
+   "ring_zA": {
+    "load": [
+     1728.8400000000001,
+     1740.8400000000001
+    ],
+    "start": [
+     1603.8400000000001,
+     1615.8400000000001
+    ],
+    "capture_end": [
+     953.84,
+     965.84
+    ],
+    "park": [
+     1728.8400000000001,
+     1740.8400000000001
+    ]
+   },
+   "descent_pad_top_zA": 953.84
+  },
+  "lift_items": {
+   "ring_plate": 3.385,
+   "columns_3": 0.467,
+   "nema23_3": 3.0,
+   "nema17_3": 1.05,
+   "pinions_6": 3.0,
+   "nuts_3": 0.15,
+   "bushings_2": 0.4,
+   "thrust_bearing": 1.5
+  },
+  "W_moving_steel_kg": 46.65,
+  "W_moving_cfpc_kg": 37.99,
+  "loads_steel": {
+   "W_N": 330.5,
+   "per_pinion_N": 110.2,
+   "T_motor_cap_Nm": 0.556,
+   "Ft_cap_N": 21.8,
+   "mesh_vertical_N": 0.0,
+   "Fn_drive_N": 23.2,
+   "pinion_radial_N": 23.1,
+   "pinion_axial_out_N": 1.3,
+   "motor_lever_mm": 31.6,
+   "motor_equiv_20mm_N": 36.6,
+   "bearing_axial_N": 330.5,
+   "bearing_rating_N": 2000.0
+  },
+  "loads_cfpc": {
+   "W_N": 245.6,
+   "per_pinion_N": 81.9,
+   "T_motor_cap_Nm": 0.556,
+   "Ft_cap_N": 21.8,
+   "mesh_vertical_N": 0.0,
+   "Fn_drive_N": 23.2,
+   "pinion_radial_N": 23.1,
+   "pinion_axial_out_N": 1.3,
+   "motor_lever_mm": 31.6,
+   "motor_equiv_20mm_N": 36.6,
+   "bearing_axial_N": 245.6,
+   "bearing_rating_N": 2000.0
+  },
+  "f6_n23": {
+   "r_out": 260.83299999999997,
+   "axis": 1575.8,
+   "rim": 1815.2
+  }
+ },
+ "capmap": {
+  "end_walls": [
+   [
+    -128.5,
+    -116.5
+   ],
+   [
+    -12.0,
+    0.0
+   ]
+  ],
+  "output_spider_plate": [
+   -114.3,
+   -102.3
+  ],
+  "output_gears": [
+   -101.3,
+   -72.3
+  ],
+  "input_gears": [
+   -56.2,
+   -27.2
+  ],
+  "input_sun_teeth": [
+   -56.2,
+   -40.2
+  ],
+  "input_spider_plate": [
+   -26.2,
+   -14.2
+  ],
+  "sun_shaft": [
+   -113.25,
+   -19.2
+  ],
+  "washer_out_sun": [
+   -102.3,
+   -101.3
+  ],
+  "ptfe_aft": [
+   -14.2,
+   -12.2
+  ],
+  "ptfe_bottom": [
+   -116.5,
+   -114.5
+  ],
+  "gap_bottom": 2.2,
+  "gap_aft": 2.2,
+  "float_each_end": 0.2,
+  "map_offset": -100.5349,
+  "stack_solid": 128.1,
+  "margin": 0.4,
+  "spigot": [
+   -126.3,
+   -114.3
+  ],
+  "socket": [
+   -128.5,
+   -118.5
+  ],
+  "socket_floor": [
+   -118.5,
+   -116.5
+  ],
+  "dowel_z": -123.5,
+  "rod_bottom": -34.2,
+  "socket_floor_sun": -36.2,
+  "rod_len": 66.11,
+  "rod_alt_input_plate": 61.11
+ },
+ "controls": {
+  "T12a-4_first_pass_toe": -8.198999999999998,
+  "column_at_loftsman_face": 6.257499999999993,
+  "T12a-11_nema17_on_screw": 0.0,
+  "T12a-20_ptfe_1_16_mismatch": 3.1750000000000114,
+  "T12a-22_bore_minus_2_wall": 1.0
+ },
+ "mass_drill_items": {
+  "outer_barrel_810": 3.255,
+  "ptfe_sleeve_800": 2.508,
+  "inner_barrel_814": 2.993,
+  "cap_shell_and_end_walls": 4.451,
+  "ring_gears_2": 2.047,
+  "out_sun_and_3_planets": 3.981,
+  "in_sun_and_5_planets": 4.266,
+  "spider_plates_2_al": 1.635,
+  "sun_shaft": 0.357,
+  "drill_flange_bevel": 3.516,
+  "iris_bevel": 2.943,
+  "iris_flange": 1.093,
+  "balls_74": 0.623,
+  "rod": 0.026
+ },
+ "mass_drill": 33.69,
+ "mass_lift_items": {
+  "ring_plate": 2.604,
+  "columns_3": 0.467,
+  "nema23_3": 3.0,
+  "nema17_3": 1.05,
+  "pinions_6": 3.0,
+  "nuts_3": 0.15,
+  "bushings_2": 0.4
+ },
+ "mass_moving": 44.36,
+ "gear_basis": {
+  "steel_gears_kg": 10.294,
+  "rho_steel": 7850,
+  "rho_cfpc": 1250,
+  "drill_steel_kg": 33.69,
+  "drill_cfpc_kg": 25.04
+ },
+ "mesh": {
+  "W_N": 330.5,
+  "per_pinion_N": 110.2,
+  "Ft_single_flank_N": 306.9,
+  "drill_torque_single_flank_Nm": 141.1,
+  "motor_torque_single_flank_Nm": 7.84,
+  "Fn_double_flank_per_pinion_N": 326.6,
+  "lever_mm": 31.6,
+  "equiv_at_20mm_N": 174.2,
+  "hold_drill_Nm": 34.2
+ },
+ "spider_torque_Nm": 63.72,
+ "spider_joint": {
+  "F_tan_N": 955.0,
+  "bond_MPa": 0.19,
+  "pin_bearing_MPa": 12.5
+ },
+ "rod_pin": {
+  "F_plane_N": 1328.0,
+  "tau_pin_MPa": 187.8,
+  "Z_net_mm3": 68.5,
+  "tau_net_MPa": 155.0
+ },
+ "lift_stall_per_screw_N": 311.0,
+ "f6": {
+  "ring_axis": 1925.8,
+  "ring_rim": 2598.4,
+  "n23_axis": 1575.8,
+  "n23_rim": 1815.2
+ },
+ "sector_liftmotor": 23.36
+}

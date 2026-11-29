@@ -1,0 +1,264 @@
+# Step 12.1a check inputs (The Engineer, 2026-11-29). One entry per handoff value.
+# Each entry: v (value), tag (MEASURED / DERIVED / DECLARED / ASSUMED as filed), src (signed file).
+# Frame: z_F = 0 at back cap aft face, +Z aft; theta CCW from +X seen from +Z (R6).
+# Source short names:
+#   INTAKE = step12.1_engineer_cad_intake.md (+ step12.1a_intake/*.json)
+#   LOFT   = step12.1a_loftsman_gears_race_r6.md / step12.1a_loftsman/bevel_race_r6.json
+#   MOTOR  = step12.1a_motor_designer_speed.md ; RECHK = step12.1a_motor_designer_recheck_r6.md
+#   FIT    = step12.1a_fit_r6.md / step12.1a_fit_r6/fit_r6.json ; TOPO = step12.1a_topologist_crossreview.md
+#   RUL    = step12.1a_orch_rulings.md ; PLAN = step12.1a_test_plan.md
+
+files:
+  orch_script:   {v: step12.1_orch_count_teeth.py, tag: DECLARED, src: PLAN T12a-1}
+  orch_teeth:    {v: step12.1_orch_teeth.json, tag: MEASURED, src: gameplan Detail 12.1}
+  intake_scripts: {v: [step12.1a_intake/psru_gears.py, step12.1a_intake/psru_dump.py, step12.1a_intake/psru_interference.py, step12.1a_intake/probe_hand.py, step12.1a_intake/carrier_profile.py, step12.1a_intake/races_flange.py, step12.1a_intake/flange_races_profile.py], tag: DECLARED, src: INTAKE run record}
+  intake_teeth:  {v: step12.1a_intake/psru_gears.json, tag: MEASURED, src: INTAKE s1}
+  flange_stl:    {v: step12.1a_intake/bctj_copy/Flange.stl, tag: DECLARED, src: INTAKE s4 (copy of BCTJ Flange.stl)}
+  flange_3mf:    {v: "C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/BCTJ/Flange.3mf", tag: DECLARED, src: RUL R3 (read only)}
+
+psru:   # H7, T12a-2
+  out_stage: {v: {Zs: 20, Zp: 40, Zr: 100, np: 3, hands: [L, R, R], role: reduction}, tag: MEASURED, src: INTAKE s1 table}
+  in_stage:  {v: {Zs: 60, Zp: 20, Zr: 100, np: 5, hands: [L, R, R], role: increase}, tag: MEASURED, src: INTAKE s1 table}
+  out_planet_xy: {v: [[51.9615, 30.0], [-51.9615, 30.0], [0.0, -60.0]], tag: MEASURED, src: INTAKE psru_gears.json}
+  in_planet_xy:  {v: [[0.0, 80.0], [-76.0845, 24.7214], [-47.0228, -64.7214], [47.0228, -64.7214], [76.0845, 24.7214]], tag: MEASURED, src: INTAKE psru_gears.json}
+  m_n:   {v: 1.8608, tag: DECLARED, src: INTAKE s1 (STEP label)}
+  beta:  {v: 21.5, tag: DECLARED, src: INTAKE s1 (STEP label)}
+  combined_stated: {v: 2.25, tag: DERIVED, src: INTAKE correction 3}
+  combination_rule: {v: "quotient: stage 1 inverted (increaser) in series with stage 2", tag: DECLARED, src: INTAKE correction 3; PLAN correction 2}
+  ctrl_out_planet: {v: 60, tag: DECLARED, src: docx l.61 typo (PLAN T12a-2 control)}
+
+bevel:  # H1, H2, H3 (REC both pairs)
+  Zg:    {v: 96, tag: DECLARED, src: LOFT s2}
+  Zp:    {v: 16, tag: DECLARED, src: LOFT s2}
+  m:     {v: 3.5, tag: DECLARED, src: LOFT s2}
+  m_pinion: {v: 3.5, tag: DECLARED, src: LOFT s2}
+  alpha: {v: 20.0, tag: DECLARED, src: LOFT s1}
+  b:     {v: 30.0, tag: DECLARED, src: LOFT s2}
+  Gamma_stated: {v: 80.538, tag: DERIVED, src: LOFT s2}
+  gamma_stated: {v: 9.462, tag: DERIVED, src: LOFT s2}
+  dg_stated: {v: 336.0, tag: DERIVED, src: LOFT s2}
+  dp_stated: {v: 56.0, tag: DERIVED, src: LOFT s2}
+  aP:    {v: 5.065, tag: DERIVED, src: LOFT bevel_race_r6.json REC_i6.aP (Gleason)}
+  od_t3_stated: {v: 337.151, tag: DERIVED, src: LOFT bevel_race_r6.json}
+  od_limit: {v: 340.0, tag: DECLARED, src: RUL R1 (human upper limit)}
+  drill_heel_pitch_zF: {v: -4.0, tag: DERIVED, src: LOFT s3}
+  iris_heel_pitch_zF:  {v: 31.91, tag: DERIVED, src: LOFT s3}
+  drill_apex_zF: {v: -32.0, tag: DERIVED, src: LOFT s2}
+  iris_apex_zF:  {v: 59.91, tag: DERIVED, src: LOFT s2}
+  drill_pinion_axis_zF: {v: -32.0, tag: DERIVED, src: LOFT H3}
+  iris_pinion_axis_zF:  {v: 59.91, tag: DERIVED, src: LOFT H3}
+  drill_mount_face_zF: {v: 0.0, tag: DECLARED, src: LOFT s2 / RUL R6}
+  drill_back_face_zF:  {v: 12.0, tag: DERIVED, src: LOFT s3}
+  iris_underside_zF:   {v: 15.91, tag: DERIVED, src: LOFT s3}
+  drill_band_zF: {v: [-10.50, 12.00], tag: DERIVED, src: FIT H4 (Loftsman)}
+  iris_band_zF:  {v: [15.91, 38.41], tag: DERIVED, src: FIT H4 (Loftsman)}
+  pinion_toe_stated: {v: 137.722, tag: DERIVED, src: LOFT bevel_race_r6.json}
+  sense_stated:  {v: {drill: 1, iris: -1}, tag: DERIVED, src: LOFT s7 (Topologist signed)}
+  thrust_stated: {v: {drill: 1, iris: -1}, tag: DERIVED, src: LOFT s7}
+  azimuths_check: {v: [0, 45, 90, 210, 330], tag: DECLARED, src: LOFT s7}
+  ctrl_first_pass: {v: {Zg: 80, Zp: 16, m: 3.5, b: 30.0, od: 281.373}, tag: DERIVED, src: LOFT ctrl row (superseded set)}
+
+motors_layout:  # H4
+  pinion_azimuths: {v: [90.0, 210.0, 330.0], tag: DECLARED, src: FIT H4 (Sean S2-1 phase)}
+  motor_face_r_DECL_B: {v: 184.83, tag: DECLARED, src: FIT correction 2}
+  motor_face_r_A: {v: 257.83, tag: DECLARED, src: FIT gate (A) item 2}
+  nema23: {v: {L: 76.0, sq: 57.2, z: [-60.6, -3.4]}, tag: DECLARED, src: RUL R5; FIT H4 (z DERIVED)}
+  nema17: {v: {L: 48.0, sq: 42.3, z: [38.76, 81.06]}, tag: DECLARED, src: RUL R5; FIT H4 (z DERIVED)}
+  pinion_box_halfwidth: {v: 32.996, tag: DERIVED, src: LOFT bevel_race_r6.json pin_half_height}
+  pinion_heel_crown_x: {v: 168.833, tag: DERIVED, src: LOFT bevel_race_r6.json}
+  drill_pinion_z: {v: [-64.996, 0.996], tag: DERIVED, src: LOFT bevel_race_r6.json}
+  iris_pinion_z:  {v: [26.914, 92.907], tag: DERIVED, src: LOFT bevel_race_r6.json}
+  back_cap: {v: {r: 118.0, z: [-128.5, 0.0], od: 236.0, len: 128.5}, tag: DECLARED, src: RUL R8 (was 128, R6)}
+  g_min: {v: 10.0, tag: DECLARED, src: s2_spec.yaml l.77 (S2-2)}
+  g_min_T11: {v: 9.95, tag: DECLARED, src: PLAN T12a-11 (s2_spec.yaml l.31, l.77)}
+  screw: {v: {r: 205.0, th: [30.0, 150.0, 270.0], d: 12.0}, tag: DECLARED, src: FIT H4}
+  nut_housing: {v: {d: 50.0, h: 30.0}, tag: DECLARED, src: FIT H4 (Sean ring.nut_housing_*)}
+  liftmotor: {v: {sq: 42.0, L: 48.0, coupling: 36.0}, tag: DECLARED, src: FIT H4 (Sean liftmotor.*)}
+  guide_rod: {v: {r: 230.0, th: [0.0, 180.0], d: 20.0}, tag: DECLARED, src: FIT H4 (Sean guide.*)}
+  ring_zF:   {v: {A: [-88.0, -76.0], B: [-159.5, -147.5]}, tag: DERIVED, src: FIT gate (A) item 1, (B) item 2}
+  anchor_zA: {v: {A: 975.5, B: 904.0}, tag: DERIVED, src: FIT Sean table}
+  top_guide_zA: {v: {A: 1875.5, B: 1804.0}, tag: DERIVED, src: FIT Sean table}
+  rod_top_zA: {v: {A: 1922.5, B: 1851.0}, tag: DERIVED, src: FIT Sean table}
+  poses_tip_zA: {v: {load: 959.84, start: 834.84, capture_end: 184.84, park: 959.84}, tag: DECLARED, src: FIT (Sean s1_summary_r10)}
+  tip_to_capface: {v: 928.5, tag: DECLARED, src: "RUL R8 (800 tip to cap + 128.5)"}
+  # T12a-11 body set = fit_r6.py ring_bodies / fixed_bodies / axi_bodies (SE FIX 1). Plan shapes: box = [r1, r2] x half-width about e_r at theta.
+  pinion_toe_x: {v: 137.722, tag: DERIVED, src: "LOFT bevel_race_r6.json REC_i6.pin_toe_x (FIT X_TOE)"}
+  axis_zF: {v: {drill: -32.0, iris: 59.91}, tag: DERIVED, src: "LOFT stack_REC drill_apex, iris_apex (FIT Z_AX_D, Z_AX_I)"}
+  column: {v: {r: [178.833, 184.833], hw: 30.0, z_top: 84.06}, tag: DECLARED, src: "FIT COL (PLATE 6, FACE_SHIFT 4), z_top = iris axis + 21.15 + 3 DERIVED"}
+  hub: {v: {r_half: 15.0, end_DECL_B: 182.833}, tag: DECLARED, src: "FIT HUB_R; hub_end FACE - 2 (DERIVED)"}
+  support_A: {v: {hub_end: 177.333, in_plate: [178.833, 188.833], out_plate: [208.833, 218.833], m_plate: [251.833, 257.833], cpl: [220.833, 250.833], cpl_r: 12.5, plate_hw: 30.0, lobe_ro: 262.0, lobe_hw: 30.0}, tag: DECLARED, src: "FIT SUP (A) support box (stations from COL[0] 178.833)"}
+  ring: {v: {ri: {A: 130.0, B: 92.0}, ro: 200.0, housing_bridge_hw: 25.0, lug_ro: 250.0, lug_hw: 20.0, bridge_r0: 195.0}, tag: DECLARED, src: "FIT RING_RI, RING_RO, BRG.seat_r (B), ring_poly (lobes, housings, lugs from ro - 5)"}
+  rod_bushing: {v: {r: 230.0, th: [0.0, 180.0], d: 40.0, drop: 30.0}, tag: DECLARED, src: "FIT ROD_R, BUSH_D, BUSH_DROP"}
+  anchor_block: {v: {w: 42.0, allow: 30.0}, tag: DECLARED, src: "FIT ANCH_W, ALLOW (Sean)"}
+  guide_block: {v: {d: 42.0, allow: 30.0}, tag: DECLARED, src: "FIT GUIDE_D, ALLOW (Sean)"}
+  member: {v: {r: 274.0, w: 60.0, z0: 12.0, above_guide: 60.0}, tag: DECLARED, src: "FIT MEM_R, MEM_W (Sean frame_upper)"}
+  arm_w: {v: 60.0, tag: DECLARED, src: "FIT arm_anchor / arm_guide (MEM_W)"}
+  ties: {v: {pairs: [[0.0, 30.0], [180.0, 150.0]], hw: 30.0, h: 60.0}, tag: DECLARED, src: "FIT fixed_bodies tie_k (rod theta to member theta, at top guide)"}
+  axi_profiles: {v: {back_cap: [[0, -128.5], [118.0, -128.5], [118.0, 0.0], [0, 0.0]], outer_barrel: [[73.025, -928.5], [76.2, -928.5], [76.2, -128.5], [73.025, -128.5]], drill_bevel: [[118.0, -4.0], [124.0, -4.0], [124.0, 0.0], [138.67, -10.504], [168.318, -5.908], [168.5755, -5.908], [168.5755, 12.0], [0, 12.0], [0, 0.0], [118.0, 0.0]], iris_bevel: [[114.0, 15.91], [168.5755, 15.91], [168.5755, 33.819], [138.67, 38.414], [114.0, 38.414], [114.0, 31.91], [0, 31.91], [0, 15.91], [15.0, 15.91]], bearing_inner_B: [[76.2, -153.5], [86.2, -153.5], [86.2, -128.5], [76.2, -128.5]]}, tag: DERIVED, src: "FIT axi_bodies (r-z, z_F) from LOFT stack_REC tips; R_RIM = od_t3/2"}
+
+race:   # H5
+  r_pc: {v: 151.0, tag: DECLARED, src: LOFT s4}
+  n: {v: 74, tag: DERIVED, src: LOFT s4}
+  ball_d: {v: 12.7, tag: DECLARED, src: LOFT s4 / INTAKE}
+  V_included: {v: 90.0, tag: MEASURED, src: INTAKE s3}
+  V_apex_zF: {v: 4.5, tag: DERIVED, src: LOFT s4}
+  ball_centre_zF: {v: 13.48, tag: DERIVED, src: LOFT s4}
+  arc_R: {v: 6.40, tag: MEASURED, src: INTAKE s3 (CD outer race)}
+  arc_R_loft: {v: 6.40, tag: DECLARED, src: LOFT s4}
+  arc_centre_zF: {v: 13.43, tag: DERIVED, src: LOFT s4}
+  contact_stated: {v: {V: 45.0, arc: 90.0}, tag: DERIVED, src: LOFT s4 / H5}
+  conformity_stated: {v: 1.008, tag: DERIVED, src: INTAKE s3; LOFT s4}
+  load_dir_stated: {v: "axial compression: iris load -Z, arc face down onto balls onto V face", tag: DERIVED, src: LOFT s4}
+
+rod:    # H6
+  d: {v: 8.0, tag: DECLARED, src: LOFT s5}
+  T17_hold: {v: 0.59, tag: DECLARED, src: MOTOR s1 (catalog)}
+  i_i: {v: 6, tag: DECLARED, src: LOFT s2}
+  sigma_y: {v: 655.0, tag: DECLARED, src: LOFT s5 (4140)}
+  SF: {v: 2.0, tag: DECLARED, src: PLAN T12a-12}
+  cross_pin_d: {v: 3.0, tag: DECLARED, src: FIT H6}
+  top_zF: {v: 31.91, tag: DECLARED, src: LOFT s5}
+  sun_shaft_top_intake_z: {v: 81.34, tag: MEASURED, src: INTAKE H7 table}
+  cap_map_offset: {v: -100.5349, tag: DERIVED, src: "FIT fit_r6.json capmap (R8): input spider plate top STEP z 86.3349 MEASURED to z_F -14.20 (-12 - 2.2); was -100.4 (LOFT, intake ≈86.1)"}
+  engagement: {v: 15.0, tag: DECLARED, src: LOFT s5}
+  engagement_min: {v: 15.0, tag: DECLARED, src: LOFT s5a (hex 8 A/F x 15)}
+  socket_depth: {v: 17.0, tag: DECLARED, src: LOFT s5a}
+  length_model: {v: 66.11, tag: DERIVED, src: "FIT fit_r6.json (R8); LOFT r6 R8 integration section (was 65.97 pre-R8)"}
+  bores_passed: {v: {drill_flange: 12.0, cap_aft_wall: 12.0, input_spider_plate: 12.0}, tag: DECLARED, src: FIT H6; LOFT s5}
+  wall_min: {v: 2.0, tag: DECLARED, src: PLAN T12a-22}
+  fit_H6_sun_joint_text: {v: "Sun shaft hex socket 8 A/F x 17, axially free slip joint, no pin, floor z_F -36.20, corner wall 7.78", tag: DECLARED, src: "FIT H6 table (R8 map (corrected row; floor, wall DERIVED)"}
+  loft_sun_joint_text: {v: "hex 8 A/F slip x 17, axially free, no cross pin", tag: DECLARED, src: LOFT s5a}
+
+cap:    # H7
+  od: {v: 236.0, tag: DECLARED, src: RUL R6}
+  ring_blank_od: {v: 220.0, tag: MEASURED, src: INTAKE s1}
+  wall: {v: 8.0, tag: DECLARED, src: FIT T12a-13}
+  len: {v: 128.5, tag: DECLARED, src: RUL R8 (was 128, R6)}
+  end_wall: {v: 12.0, tag: DECLARED, src: FIT / LOFT correction 3}
+  gap: {v: 2.0, tag: DECLARED, src: "FIT / LOFT correction 3: PTFE washer, solid element in the stack"}
+  axial_gap: {v: 2.2, tag: DECLARED, src: "RUL R8: wall to core each end; float 0.20 each end DERIVED"}
+  core: {v: 100.100, tag: MEASURED, src: "step12.1a_intake/core_length_r6.json: output spider plate face z -13.7651 (s005 face 13, -Z) to input spider plate face z 86.3349 (s013 face 3, +Z); supersedes INTAKE 99.7 ±1"}
+  core_tol: {v: 0.01, tag: DECLARED, src: "read resolution; both faces planar, z spread 0.000 MEASURED (core_length_r6.json)"}
+  gear_body: {v: 29.0, tag: MEASURED, src: INTAKE correction 1}
+  gear_face: {v: 16.0, tag: MEASURED, src: INTAKE correction 1}
+  sun_float_shim: {v: 0.05, tag: DECLARED, src: TOPO orchestrator ruling item 3}
+
+flange_n42:   # H8, intake MEASURED from N42_flange.step
+  volume: {v: 199461.5, tag: MEASURED, src: INTAKE s4}
+  xy_half: {v: 81.44, tag: MEASURED, src: INTAKE s4 (optimal bbox)}
+  z: {v: [-20.767, 27.686], tag: MEASURED, src: INTAKE s4}
+  brim_od: {v: 162.88, tag: MEASURED, src: INTAKE s4}
+  tube_od: {v: 107.30, tag: MEASURED, src: INTAKE s4}
+  bore: {v: 97.30, tag: MEASURED, src: INTAKE s4}
+  brim_z: {v: [21.336, 27.686], tag: MEASURED, src: INTAKE s4}
+  tube_z: {v: [-18.77, 13.34], tag: MEASURED, src: INTAKE s4}
+  bolt: {v: {n: 12, d: 6.3, pcd: 142.01}, tag: MEASURED, src: INTAKE s4}
+
+speed:  # H9, H10, H11
+  drill_rpm: {v: 30.0, tag: DECLARED, src: MOTOR s2; RECHK H9}
+  i_d: {v: 6, tag: DECLARED, src: LOFT s2}
+  g: {v: 1, tag: DERIVED, src: LOFT correction 8; MOTOR s3}
+  microstep: {v: 8, tag: DECLARED, src: MOTOR s1}
+  Vs: {v: 48.0, tag: DECLARED, src: MOTOR s1}
+  mod: {v: 0.9, tag: DECLARED, src: MOTOR s1 (pullout.py MOD)}
+  derate: {v: 0.7, tag: DECLARED, src: MOTOR s1}
+  eta: {v: 0.90, tag: DECLARED, src: MOTOR s2}
+  nr: {v: 50, tag: DECLARED, src: MOTOR pullout.py}
+  m23: {v: {Th: 1.9, Ir: 3.0, R: 1.12, L: 0.0048}, tag: DECLARED, src: MOTOR s1 (catalog)}
+  m17: {v: {Th: 0.59, Ir: 2.0, R: 1.4, L: 0.0030}, tag: DECLARED, src: MOTOR s1 (catalog)}
+  torque_design: {v: 10.0, tag: DECLARED, src: params.yaml l.48 loads.torque_design; RUL R4}
+  pullout_margin: {v: 0.5, tag: DECLARED, src: PLAN correction 4}
+  I_cap: {v: 1.24, tag: DERIVED, src: RECHK H11 (governs at i 6)}
+  n23_idle: {v: 180.0, tag: DERIVED, src: RECHK H9}
+  n17_idle: {v: -180.0, tag: DERIVED, src: RECHK H10 sync (DIR inverted)}
+  rod_ratio_iris_to_sun: {v: 1.0, tag: DECLARED, src: LOFT s5/5a (rod pinned to iris flange, hex in sun shaft)}
+  n17_running_load: {v: null, tag: DECLARED, src: MOTOR s4 (no source; PENDING 12.1b)}
+  sync_tol: {v: 1.0e-4, tag: DECLARED, src: PLAN T12a-19}
+  ctrl_flag_inputs: {v: {T: 1.0, i: 8, g: 1}, tag: DECLARED, src: PLAN T12a-17}
+
+barrels:  # R7
+  outer_od: {v: 152.40, tag: DECLARED, src: RUL R7 (workorder.md)}
+  outer_wall: {v: 3.175, tag: DECLARED, src: RUL R7}
+  inner_od: {v: 139.70, tag: DECLARED, src: RUL R7 (human)}
+  inner_wall: {v: 3.175, tag: DECLARED, src: RUL R7 (human)}
+  ptfe_wall: {v: 3.175, tag: DERIVED, src: RUL R7}
+  core_max: {v: 105.0, tag: DECLARED, src: RUL R7}
+  ptfe_ctrl_wall: {v: 1.5875, tag: DECLARED, src: PLAN T12a-20 control}
+
+joints:   # T12a-21
+  spider_interface_measured: {v: {plate: 168.0, shaft: 32.0}, tag: MEASURED, src: INTAKE H7 table}
+  spigot: {v: {d: 133.35, es: -0.043, ei: -0.083, cls: f7}, tag: DECLARED, src: FIT H7 (new spigot)}
+  barrel_id_tol: {v: {es: 0.250, ei: 0.0, cls: H11}, tag: DECLARED, src: FIT H7 (accepted as H11)}
+  iso286_120_180: {v: {f7: [-0.043, -0.083], H11: [0.0, 0.250]}, tag: DECLARED, src: ISO 286-2 table}
+  spider_joint: {v: "bonded plus 6 x Ø4 radial dowels", tag: DECLARED, src: FIT H7}
+  outer_socket: {v: {d: 152.60, cls: H9, joint: "bonded plus 6 x Ø4 radial dowels at z_F -123"}, tag: DECLARED, src: FIT H7}
+  flange_bolts: {v: "12 x M6 SHCS, PCD 142.01, blind M6 in cap aft end wall", tag: DECLARED, src: LOFT s6}
+
+weight:   # H12
+  drill_kg_steel: {v: 33.69, tag: DERIVED, src: FIT correction 6}
+  drill_kg_cfpc: {v: 25.04, tag: DERIVED, src: "FIT fit_r6.json gear_basis (R8: cap 128.5, rod 66.11)"}
+  gacc: {v: 9.81, tag: DECLARED, src: standard}
+  T_cap_per_motor: {v: 0.5556, tag: DERIVED, src: FIT gate common (10 / 18)}
+  A_overhang: {v: 30.6, tag: DERIVED, src: FIT gate (A) item 2}
+  A_span: {v: 30.0, tag: DECLARED, src: FIT gate (A) item 2}
+  A_bush: {v: {d: 12.0, l: 10.0}, tag: DECLARED, src: FIT gate (A) item 2}
+  A_bush_limits: {v: {p: 14.0, PV: 1.75}, tag: ASSUMED, src: FIT gate (A) item 3 (sintered bronze class)}
+  A_motor_overhung: {v: 0.0, tag: DERIVED, src: FIT gate (A) item 3 (jaw coupling)}
+  B_motor_radial: {v: 23.1, tag: DERIVED, src: FIT gate (B) item 3}
+  B_motor_lever: {v: 31.6, tag: DERIVED, src: FIT gate (B) item 3}
+  B_bearing_rating: {v: 2000.0, tag: ASSUMED, src: FIT gate (B) item 2 (Sean bearing.*)}
+  motor_shaft_limit: {v: {F: 75.0, at: 20.0}, tag: ASSUMED, src: FIT H12 (datasheet 403)}
+  lift_stall_N: {v: 933.0, tag: DERIVED, src: FIT H12 lift stall}
+
+chains:   # H12; links [from, to, class, named face]; following links must reach "frame"
+  i_A:
+    - [outer barrel, back cap, C, "socket bond and 6 x Ø4 dowels, z_F -128.5 to -118.5"]
+    - [PTFE sleeve, outer barrel, C, "bond in outer barrel bore"]
+    - [back cap, M6 bolts, C, "cap M6 threads (12 x), bolts in tension"]
+    - [M6 bolts, drill flange+bevel, C, "head underside / flange top, z_F 12"]
+    - [drill flange+bevel, drill pinion, C, "drill bevel teeth, both flanks (drill mesh)"]
+    - [drill pinion, stub shaft, C, "pinion bore on Ø12 stub shaft"]
+    - [stub shaft, bushings, C, "inner (r 183.83) and outer (r 213.83) bushing bores"]
+    - [bushings, bushing plates, C, "bushing OD and flange in plates"]
+    - [bushing plates, side plates, C, "plate-to-side-plate bolted faces"]
+    - [side plates, ring, C, "ring lobe top face, z_F -76"]
+    - [ring, nut housings, C, "nut housing seats, r 205"]
+    - [nut housings, nuts, C, "nut shoulders"]
+    - [nuts, screws, C, "Tr12 thread flanks"]
+    - [screws, anchor bearings, C, "anchor bearing faces"]
+    - [anchor bearings, frame, C, "anchor blocks on frame members"]
+  i_B:
+    - [outer barrel, back cap, C, "socket bond and 6 x Ø4 dowels, z_F -128.5 to -118.5"]
+    - [PTFE sleeve, outer barrel, C, "bond in outer barrel bore"]
+    - [drill flange+bevel, back cap, C, "flange underside / cap aft face, z_F 0, 12 x M6 clamp"]
+    - [back cap, bearing.* inner race, C, "cap underside z_F -128.5, r 76.3 to 86.2 / inner race top face"]
+    - [bearing.* inner race, bearing.* balls, C, "inner raceway"]
+    - [bearing.* balls, bearing.* outer race, C, "outer raceway"]
+    - [bearing.* outer race, ring, C, "outer race bottom face / ring seat shoulder z_F -153.5, r 92 to 100"]
+    - [ring, nut housings, C, "nut housing seats, r 205"]
+    - [nut housings, nuts, C, "floating nut shoulders"]
+    - [nuts, screws, C, "Tr12 thread flanks"]
+    - [screws, anchor bearings, C, "anchor bearing faces"]
+    - [anchor bearings, frame, C, "anchor blocks on frame members"]
+  ii:
+    - [inner barrel, output spider, C, "spigot Ø133.35 f7 bond and 6 x Ø4 dowels; barrel end on spider plate underside z_F -114.30"]
+    - [output spider, PTFE thrust washer, C, "spider plate underside, z_F -114.30 (0.20 float)"]
+    - [PTFE thrust washer, back cap, C, "cap bottom end-wall top face, z_F -116.5"]
+  iii:
+    - [rod, iris flange, C, "rod seat Ø8 H7 x 16 with Ø3 cross pin (sun end axially free, hex slip)"]
+    - [iris flange, iris bevel, C, "iris flange ledge on iris ring, z_F 15.91 to 23.91"]
+    - [iris bevel, race balls, C, "arc groove R 6.40, iris underside, z_F 19.83 crown"]
+    - [race balls, drill flange+bevel, C, "90° V groove, drill bevel back face, contacts z_F 8.99"]
+  iv:
+    - [input spider, bushing on sun shaft, C, "flanged bushing bore on sun shaft"]
+    - [bushing on sun shaft, sun shaft, C, "bushing flange underside / input sun hub top face, z_F -27.20"]
+    - [sun shaft, output sun washer, C, "output sun hub bottom face, z_F -101.30"]
+    - [output sun washer, output spider, C, "1.0 washer / output spider plate top, z_F -102.30"]
+  lift_stall_fault:
+    - [ring, column plate, C, "column plate on ring"]
+    - [column plate, iris pinion, C, "NEMA 17 mount / pinion"]
+    - [iris pinion, iris bevel, C, "iris mesh"]
+    - [iris bevel, race balls, C, "arc groove"]
+    - [race balls, drill flange+bevel, C, "V groove"]
+  mesh_pairs: {v: {drill: [drill flange+bevel, drill pinion], iris: [iris bevel, iris pinion]}, tag: DECLARED, src: PLAN T12a-18}
+  expected_flags: {v: {A: {drill_mesh: true, iris_mesh: false, bearing: false}, B: {drill_mesh: false, iris_mesh: false, bearing: true}}, tag: DECLARED, src: PLAN T12a-18; FIT gate items 6}

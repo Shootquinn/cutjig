@@ -1,0 +1,70 @@
+{
+ "H9": {
+  "drill_rpm": 30.0,
+  "motor_rpm": 150.0,
+  "step_hz": 4000.0,
+  "gearbox": 1.0
+ },
+ "H11": {
+  "uncapped_hold": 28.499999999999996,
+  "uncapped_pullout": 19.950000000000003,
+  "kt23": 0.44783429475148,
+  "I_cap_MD": 2.3629299287771013,
+  "drill_hold_at_MD_cap": 15.87301587301587,
+  "drill_hold_at_MD_cap_eta": 14.285714285714283,
+  "I_cap_hold": 1.488645855129574,
+  "T23_cap_hold": 0.6666666666666666,
+  "usable_cut_at_hold_cap": 3.1499999999999995,
+  "per_motor_running_at_5Nm": 0.37037037037037035,
+  "frac_MDcap": 0.5
+ },
+ "H10": {
+  "rod_hold": 7.965,
+  "rod_run": 5.535,
+  "out_hold": 17.92125,
+  "out_run": 12.45375,
+  "rod_T_T12a12": 8.85,
+  "lost_step_bevel_deg": 0.36,
+  "lost_step_out_deg": 0.16,
+  "slip4_bevel": 1.44
+ },
+ "H6_rod": {
+  "4140 pre-hardened": {
+   "sigma_y": 655.0,
+   "tau_allow": 188.96749999999997,
+   "d_min": 6.20167144691247
+  },
+  "1045 cold drawn": {
+   "sigma_y": 530.0,
+   "tau_allow": 152.905,
+   "d_min": 6.655242701935684
+  },
+  "S235": {
+   "sigma_y": 235.0,
+   "tau_allow": 67.7975,
+   "d_min": 8.727701820799272
+  },
+  "chosen": {
+   "d": 8.0,
+   "tau": 88.03257789770461,
+   "sf_4140": 4.293126579107645,
+   "control_d4_tau": 704.2606231816369
+  }
+ },
+ "zstack": {
+  "ring_top_above_tip_s2": 142.0,
+  "ring_top_above_tip_new": 712.35,
+  "delta": 570.35,
+  "position_above_tip_new": 700.35,
+  "ring_top_park_zS": 1732.19,
+  "iris_pinion_top_park": 1905.05,
+  "tie_top_park": 1963.1,
+  "screw_len_new": 1007.75
+ },
+ "H7": {
+  "od": 236,
+  "len": 127.7,
+  "od_margin": 16,
+  "len_margin": 28.0
+ }
+}

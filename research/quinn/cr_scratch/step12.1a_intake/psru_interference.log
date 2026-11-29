@@ -1,0 +1,15 @@
+out planet a / out sun 3.1993092679820365 0.0
+out planet a / out ring 0.0 0.0207
+out planet b / out ring 0.0 0.0378
+in planet a / in sun 29.563603853283904 0.0
+in planet a / in ring 0.0023103924374766605 0.0
+in planet c / in ring 0.0023103924323608638 0.0
+out carrier SOLID / out planet a 0.0 1.0
+in carrier COMPOUND / in planet a 0.0 1.0
+COMPOUND001 shaft / out sun 0.0 0.1
+COMPOUND001 shaft / in sun 0.0 0.1
+SENTINEL psru_interference done
+FreeCAD 1.1.4, Libs: 1.1.4R20260928 (Git shallow)
+(C) 2001-2026 FreeCAD contributors
+FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
+

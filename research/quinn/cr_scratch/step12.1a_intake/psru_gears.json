@@ -1,0 +1,442 @@
+{
+ "out planet 40 (a)": {
+  "k": 0,
+  "label": "KHG2-40R_On v1",
+  "center": [
+   51.9615,
+   30.0
+  ],
+  "z": [
+   -0.765,
+   28.235
+  ],
+  "body_len": 29.0,
+  "teeth_z": [
+   12.23,
+   28.235
+  ],
+  "face": 16.005,
+  "tip_r": 41.16,
+  "root_r": 36.637,
+  "outer_r": 41.16,
+  "r_mid": 38.898,
+  "teeth": 40,
+  "teeth_lo": 40,
+  "teeth_hi": 40,
+  "dtheta_deg": 7.8455,
+  "dz": 14.0,
+  "lead": 642.4,
+  "beta_at_rmid": 20.83,
+  "hand": "R",
+  "coax_cyl_r": [
+   9.8,
+   29.4,
+   41.16
+  ],
+  "offaxis_holes": [],
+  "vol": 104133.5
+ },
+ "out planet 40 (b)": {
+  "k": 1,
+  "label": "KHG2-40R_On v001",
+  "center": [
+   -51.9615,
+   30.0
+  ],
+  "z": [
+   -0.765,
+   28.235
+  ],
+  "body_len": 29.0,
+  "teeth_z": [
+   12.23,
+   28.235
+  ],
+  "face": 16.005,
+  "tip_r": 41.16,
+  "root_r": 36.637,
+  "outer_r": 41.16,
+  "r_mid": 38.898,
+  "teeth": 40,
+  "teeth_lo": 40,
+  "teeth_hi": 40,
+  "dtheta_deg": 7.8455,
+  "dz": 14.0,
+  "lead": 642.4,
+  "beta_at_rmid": 20.83,
+  "hand": "R",
+  "coax_cyl_r": [
+   9.8,
+   29.4,
+   41.16
+  ],
+  "offaxis_holes": [],
+  "vol": 104133.5
+ },
+ "out planet 40 (c)": {
+  "k": 2,
+  "label": "KHG2-40R_On v002",
+  "center": [
+   -0.0,
+   -60.0
+  ],
+  "z": [
+   -0.765,
+   28.235
+  ],
+  "body_len": 29.0,
+  "teeth_z": [
+   12.23,
+   28.235
+  ],
+  "face": 16.005,
+  "tip_r": 41.16,
+  "root_r": 36.637,
+  "outer_r": 41.16,
+  "r_mid": 38.898,
+  "teeth": 40,
+  "teeth_lo": 40,
+  "teeth_hi": 40,
+  "dtheta_deg": 7.8455,
+  "dz": 14.0,
+  "lead": 642.4,
+  "beta_at_rmid": 20.83,
+  "hand": "R",
+  "coax_cyl_r": [
+   9.8,
+   29.4,
+   41.16
+  ],
+  "offaxis_holes": [],
+  "vol": 104133.5
+ },
+ "out sun 20": {
+  "k": 3,
+  "label": "KHG2-20R_On v1 (1)",
+  "center": [
+   0.0,
+   -0.0
+  ],
+  "z": [
+   -0.765,
+   28.235
+  ],
+  "body_len": 29.0,
+  "teeth_z": [
+   12.231,
+   28.235
+  ],
+  "face": 16.004,
+  "tip_r": 22.0,
+  "root_r": 17.285,
+  "outer_r": 22.0,
+  "r_mid": 19.642,
+  "teeth": 20,
+  "teeth_lo": 20,
+  "teeth_hi": 20,
+  "dtheta_deg": -15.5558,
+  "dz": 14.0,
+  "lead": -323.99,
+  "beta_at_rmid": 20.853,
+  "hand": "L",
+  "coax_cyl_r": [
+   7.5,
+   16.0,
+   22.0
+  ],
+  "offaxis_holes": [],
+  "vol": 25175.6
+ },
+ "out ring 100": {
+  "k": 4,
+  "label": "Healical Gear (100R@21.50 m=1.8608) (2)",
+  "center": [
+   -0.0,
+   0.0
+  ],
+  "z": [
+   12.235,
+   28.235
+  ],
+  "body_len": 16.0,
+  "teeth_z": [
+   12.235,
+   28.235
+  ],
+  "face": 16.0,
+  "tip_r": 97.5,
+  "root_r": 102.0,
+  "outer_r": 110.0,
+  "r_mid": 99.75,
+  "teeth": 100,
+  "teeth_lo": 100,
+  "teeth_hi": 100,
+  "dtheta_deg": 3.1525,
+  "dz": 14.0,
+  "lead": 1598.71,
+  "beta_at_rmid": 21.407,
+  "hand": "R",
+  "coax_cyl_r": [
+   110.0
+  ],
+  "offaxis_holes": [],
+  "vol": 105157.8
+ },
+ "in planet 20 (a)": {
+  "k": 6,
+  "label": "KHG2-20R_On v1",
+  "center": [
+   0.0,
+   80.0
+  ],
+  "z": [
+   44.335,
+   73.335
+  ],
+  "body_len": 29.0,
+  "teeth_z": [
+   44.335,
+   60.338
+  ],
+  "face": 16.004,
+  "tip_r": 21.34,
+  "root_r": 16.766,
+  "outer_r": 21.34,
+  "r_mid": 19.053,
+  "teeth": 20,
+  "teeth_lo": 20,
+  "teeth_hi": 20,
+  "dtheta_deg": 15.6629,
+  "dz": 14.0,
+  "lead": 321.78,
+  "beta_at_rmid": 20.407,
+  "hand": "R",
+  "coax_cyl_r": [
+   7.275,
+   15.52,
+   21.34
+  ],
+  "offaxis_holes": [],
+  "vol": 23691.8
+ },
+ "in planet 20 (b)": {
+  "k": 7,
+  "label": "KHG2-20R_On v001",
+  "center": [
+   -76.0845,
+   24.7214
+  ],
+  "z": [
+   44.335,
+   73.335
+  ],
+  "body_len": 29.0,
+  "teeth_z": [
+   44.335,
+   60.338
+  ],
+  "face": 16.004,
+  "tip_r": 21.34,
+  "root_r": 16.766,
+  "outer_r": 21.34,
+  "r_mid": 19.053,
+  "teeth": 20,
+  "teeth_lo": 20,
+  "teeth_hi": 20,
+  "dtheta_deg": 15.6629,
+  "dz": 14.0,
+  "lead": 321.78,
+  "beta_at_rmid": 20.407,
+  "hand": "R",
+  "coax_cyl_r": [
+   7.275,
+   15.52,
+   21.34
+  ],
+  "offaxis_holes": [],
+  "vol": 23691.8
+ },
+ "in planet 20 (c)": {
+  "k": 8,
+  "label": "KHG2-20R_On v002",
+  "center": [
+   -47.0228,
+   -64.7214
+  ],
+  "z": [
+   44.335,
+   73.335
+  ],
+  "body_len": 29.0,
+  "teeth_z": [
+   44.335,
+   60.338
+  ],
+  "face": 16.004,
+  "tip_r": 21.34,
+  "root_r": 16.766,
+  "outer_r": 21.34,
+  "r_mid": 19.053,
+  "teeth": 20,
+  "teeth_lo": 20,
+  "teeth_hi": 20,
+  "dtheta_deg": 15.6629,
+  "dz": 14.0,
+  "lead": 321.78,
+  "beta_at_rmid": 20.407,
+  "hand": "R",
+  "coax_cyl_r": [
+   7.275,
+   15.52,
+   21.34
+  ],
+  "offaxis_holes": [],
+  "vol": 23691.8
+ },
+ "in planet 20 (d)": {
+  "k": 9,
+  "label": "KHG2-20R_On v003",
+  "center": [
+   47.0228,
+   -64.7214
+  ],
+  "z": [
+   44.335,
+   73.335
+  ],
+  "body_len": 29.0,
+  "teeth_z": [
+   44.335,
+   60.338
+  ],
+  "face": 16.004,
+  "tip_r": 21.34,
+  "root_r": 16.766,
+  "outer_r": 21.34,
+  "r_mid": 19.053,
+  "teeth": 20,
+  "teeth_lo": 20,
+  "teeth_hi": 20,
+  "dtheta_deg": 15.6629,
+  "dz": 14.0,
+  "lead": 321.78,
+  "beta_at_rmid": 20.407,
+  "hand": "R",
+  "coax_cyl_r": [
+   7.275,
+   15.52,
+   21.34
+  ],
+  "offaxis_holes": [],
+  "vol": 23691.8
+ },
+ "in planet 20 (e)": {
+  "k": 10,
+  "label": "KHG2-20R_On v004",
+  "center": [
+   76.0845,
+   24.7214
+  ],
+  "z": [
+   44.335,
+   73.335
+  ],
+  "body_len": 29.0,
+  "teeth_z": [
+   44.335,
+   60.338
+  ],
+  "face": 16.004,
+  "tip_r": 21.34,
+  "root_r": 16.766,
+  "outer_r": 21.34,
+  "r_mid": 19.053,
+  "teeth": 20,
+  "teeth_lo": 20,
+  "teeth_hi": 20,
+  "dtheta_deg": 15.6629,
+  "dz": 14.0,
+  "lead": 321.78,
+  "beta_at_rmid": 20.407,
+  "hand": "R",
+  "coax_cyl_r": [
+   7.275,
+   15.52,
+   21.34
+  ],
+  "offaxis_holes": [],
+  "vol": 23691.8
+ },
+ "in sun 60": {
+  "k": 11,
+  "label": "60t pinion khk",
+  "center": [
+   0.0,
+   0.0
+  ],
+  "z": [
+   44.335,
+   73.335
+  ],
+  "body_len": 29.0,
+  "teeth_z": [
+   44.335,
+   60.341
+  ],
+  "face": 16.006,
+  "tip_r": 62.0,
+  "root_r": 57.421,
+  "outer_r": 62.0,
+  "r_mid": 59.711,
+  "teeth": 60,
+  "teeth_lo": 60,
+  "teeth_hi": 60,
+  "dtheta_deg": -5.2199,
+  "dz": 14.0,
+  "lead": -965.54,
+  "beta_at_rmid": 21.234,
+  "hand": "L",
+  "coax_cyl_r": [
+   12.5,
+   32.5,
+   62.0
+  ],
+  "offaxis_holes": [],
+  "vol": 211591.8
+ },
+ "in ring 100": {
+  "k": 12,
+  "label": "Healical Gear (100R@21.50 m=1.8608) (1)",
+  "center": [
+   -0.0,
+   -0.0
+  ],
+  "z": [
+   44.335,
+   60.335
+  ],
+  "body_len": 16.0,
+  "teeth_z": [
+   44.335,
+   60.335
+  ],
+  "face": 16.0,
+  "tip_r": 97.5,
+  "root_r": 102.0,
+  "outer_r": 110.0,
+  "r_mid": 99.75,
+  "teeth": 100,
+  "teeth_lo": 100,
+  "teeth_hi": 100,
+  "dtheta_deg": 3.1524,
+  "dz": 14.0,
+  "lead": 1598.8,
+  "beta_at_rmid": 21.406,
+  "hand": "R",
+  "coax_cyl_r": [
+   110.0
+  ],
+  "offaxis_holes": [],
+  "vol": 106053.9
+ }
+}
