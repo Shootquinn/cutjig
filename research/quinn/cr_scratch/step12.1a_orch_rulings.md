@@ -67,3 +67,18 @@ The PSRU planetary core re-measured from the STEP is 100.10 +/- 0.01 (MEASURED, 
 - Rod connects to the sun shaft: iris ratio 6 at the inner barrel, the point of moving from the current jig's single planetary to the compound.
 - NEMA 17 drive: they run only to hold sync with the drill. Drivers are the human's step-stick drivers ("AXXX") with Vref about 0.75 V on the trim pot. The NEMA 17 current item (rod reaction against the capped drill) is closed.
 - Core jam at the iris end stop: out of scope (iris is a separate project). Closed.
+
+## R10 (12.1b B1, coaxiality basis; orchestrator, 2026-11-29)
+
+The Step 2 chain (`icd.coaxiality_chain`, 0.953 against 1.0) was written for a drill guided at the carriage; the R6/R9 drill hangs from its top end and has no entry in that chain. T12b coaxiality is written and reported on both bases from the Manager open B1: (a) top-end tip runout <= 0.047; (b) chain plus top-end runout within the iris slack per side under the U12 lead-in rule. Basis (b) gates the 12.1b pass. Basis (a) is reported; if it fails, the Engineer gives the failing number and sizes a fix (a lower radial guide on the outer barrel is the first candidate). Whether the 1.0 budget changes is Quinn's call at the 12.1 gate.
+
+## R11 (12.1b test plan corrections; orchestrator, 2026-11-29)
+
+The Software Engineer's corrections 1 to 10 in `step12.1b_test_plan.md` are accepted. R10 basis (b) is the U12 lead-in form: r_lead 0.50 + top-end term <= 1.29 (allowance 0.79) gates; the chain form (0.953 + e <= 1.29) is reported. The socket tilt term (Ø152.60 H9 x 10) is in both bases. Section plane is YZ (theta 90 / 270). Step-stick chip and sense resistor are not on file: the Motor Designer reports the A4988 range (Rs 0.05 / 0.068 / 0.1 / 0.2) and the DRV8825 case at Vref 0.75 as ASSUMED bounds, gates on the lowest current, and Quinn names the board at the 12.1 gate.
+
+## R12 (human, 2026-11-29, DECLARED; supersedes parts of R10 and R11)
+
+- The drill is suspended and located only by the drill bevel ring gear (the three meshes). The outer-barrel joint to the back cap carries no tilt or clearance term: the "socket tilt" term (Ø152.60 H9 x 10) is withdrawn from both coaxiality bases and from every 12.1b file. Coaxiality terms come from the top end only (meshes, pinion supports, wear and tolerance differences, lobe deflection, barrel bending under lateral load).
+- If runout needs reducing, the fix is a stabilizer ring on the outer barrel with adjustable rollers. No other fix is sized.
+- NEMA 17 drivers: the human's parts, not a design item. The step-stick chip, sense resistor and current bounds (R11) are withdrawn. No check gates on NEMA 17 driver current. T12b-2 reports the available torque at the R5 placeholder motor's rated current, information only; T12b-3 / T12a-16 report the running load, information only. Iris torque checks through the CF-PC planetary (T12b-12) use the 12.1a bounds (rod 10.62 N m, inner barrel 63.7 N m) as the load.
+- Do not raise motor driver, current-setting or hardware-on-hand items with the human.
