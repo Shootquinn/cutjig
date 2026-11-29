@@ -31,6 +31,8 @@ Sources: `research/quinn/step12.1_feasibility.md` (wins), `research/quinn/cr_scr
 
 ## 2. Key table
 
+Count (leaves): 75 added (2.3, hanger.* as six), 44 moved (2.2; `drill.length` and `drill.bore_ceiling_above_tip` re-sourced at the same value, not counted), 25 voided (2.4: 24 overlay leaves plus params `loads.axial_design` to the Step 4 list).
+
 ### 2.1 Frame conversion (Design Notes 17: one conversion)
 
 Tip at z_F -928.5 (DERIVED twice: ring underside z_F -88 at tip + 840.5, handoff (A); outer barrel 800 tip to cap underside z_F -128.5, handoff Barrels row). Every z_F value enters as an above-tip key:
@@ -54,7 +56,7 @@ Status after the value: D = DECLARED, De = DERIVED, A = ASSUMED. Records: S1 = S
 | `jackscrew.thread_start_z` / `thread_end_z` | 300 / 1120 | 1010.50 / 1830.50 | mm z_A | handoff | De | +710.50 | S3 screw_c thread band, S1 screw lead ticks |
 | `frame_upper.member_length` | 1213 | 1923.50 | mm | handoff | De | expr | S1 frame_upper_a/b, S2 member z bands, mass report |
 | `frame_upper.member_length_rail` | 1225 | 1935.50 | mm | handoff | De | expr | S2 frame_upper_c, S3 member c |
-| `guide.length` | 1200 | 1910.50 | mm | handoff (rod top 1922.5) | De | `jackscrew.top_guide_z + profile.height - base.plate_thickness - 3` as the r5 form | S1 guide_member(_b), guide ties; mass report |
+| `guide.length` | 1200 | 1910.50 | mm | handoff (rod top 1922.5) | De | old + 710.50; rod top 1922.5, 13 below the member top as at S1 r5 | S1 guide_member(_b), guide ties; mass report |
 | `guide.top_support` (text) | tie z_A 1165 to 1225, rod top 1212 | tie z_A 1875.5 to 1935.5, rod top 1922.5 | | handoff | De | text | S1, S2 guide_tie_a/_b |
 | `guide.radius` | 230 | 255 | mm | ring rim r 230 under (A) + LM30UU housing r 27.5 - 2.5 overlap into a lug | A | plan key | S1, S2 guide_member, guide_bushing, guide_lug rows (section 5) |
 | `guide.rod_od` | 20 | 30 | mm | section 5 (Decision 4) | A | | S1, S2 guide rows; mass report (2 x 10.67 kg, De) |
@@ -221,9 +223,9 @@ Part list for the (b) sign-off: back_cap, cap_dowels, barrel_socket, drill_flang
 | Lateral stiffness, struts only, pinned ideal joints: 3 k_s sin² alpha | 25.4 N/µm (Ø40 x 4: 23.8; Ø45 x 4: 27.1) | De |
 | Strut mass, six off | 17.7 kg | De |
 | Lower bound on strut mass for 22.5 N/µm, any section, this geometry | 15.7 kg (k per kg 1.43 N/µm, De); 14.0 kg with top nodes at r 250 | De |
-| Sector intrusion (theta 90 +- 45) | struts from the theta 90 node lie inside the sector from the ring underside down to 1224 z_S at load, r 130 to 250 (De); above the hand band | De |
+| Sector intrusion (theta 90 +- 45) | struts from the theta 90 node lie inside the sector from the ring underside down to 1231 z_S at load, r 128 to 235 (De); above the hand band | De |
 
-Margins: 25.4 against 22.5 (struts only). Node blocks, pin clearance and the 12 mm lobe in bending take the remainder; the Loftsman's estimate includes them. Below 22.5 with joints included, the next step is Ø48.3 x 4 (k 29.9 struts only, De; mass 20.2 kg).
+Margins: 25.4 against 22.5 (struts only). Node blocks, pin clearance and the 12 mm lobe in bending take the remainder; the Loftsman's estimate includes them. Below 22.5 with joints included, the next step is Ø48.3 x 4 (k 29.3 struts only, De; mass 20.4 kg).
 
 Why this form: three plain cantilevers need I about 5.0e6 mm⁴ each (Systems Engineer finding 7), 100 x 100 x 8 box, over 50 kg. A cylindrical skirt reaches 22.5 at about 12 kg (steel, r 125, bending only, De) but closes the barrel from view and access and carries the same mass class. The hexapod carries the lateral load axially, leaves the barrel visible, and its bottom nodes sit on Quinn's roller azimuths.
 
@@ -300,11 +302,11 @@ Values DERIVED from the stack (tip at load 959.84 z_A, ring underside load / sta
 
 | Task | Pose | Sketch | Reach height and stance | Sightline | Hazard | Check or rubric |
 |---|---|---|---|---|---|---|
-| Lift a 0.75 m core (15.6 kg) into the collet under the parked ring | load | S1, S2, S6 | as before: core bottom over the collar top 219.84 z_S, core top at entry 969.84 z_S, 50.00 below the tip 1019.84; stance in the theta 90 +- 45 sector, torso at r >= 304, hands 0.5 to 1.0 m | down the holder bore from the sector, under the stabilizer ring (1098.34 to 1118.34 z_S, r 100 to 140) | stabilizer ring 98 above the hand band; hanger struts from the theta 90 node inside the sector from 1.22 to 1.86 m z_S at r 130 to 250 (face height when leaning in); ring underside 1860.34 z_S, NEMA 23 at theta 90 over the stance at 1887.7 to 1944.9 z_S (r to 333.83): head strike for operators taller than about 1.85 m; highest point 2041.25 z_S (iris pinion tip at theta 90); outer barrel r 76.2 from 1019.84 to 1819.84 z_S idle at load; W about 50 to 70 kg overhead on the self-locking lead | S1-3, S2-5, S2-5b, V10 |
+| Lift a 0.75 m core (15.6 kg) into the collet under the parked ring | load | S1, S2, S6 | as before: core bottom over the collar top 219.84 z_S, core top at entry 969.84 z_S, 50.00 below the tip 1019.84; stance in the theta 90 +- 45 sector, torso at r >= 304, hands 0.5 to 1.0 m | down the holder bore from the sector, under the stabilizer ring (1098.34 to 1118.34 z_S, r 100 to 140) | stabilizer ring 98 above the hand band; hanger struts from the theta 90 node inside the sector from 1.23 to 1.86 m z_S at r 128 to 235 (face height when leaning in); ring underside 1860.34 z_S, NEMA 23 at theta 90 over the stance at 1887.7 to 1944.9 z_S (r to 333.83): head strike for operators taller than about 1.85 m; highest point 2041.25 z_S (iris pinion tip at theta 90); outer barrel r 76.2 from 1019.84 to 1819.84 z_S idle at load; W about 50 to 70 kg overhead on the self-locking lead | S1-3, S2-5, S2-5b, V10 |
 | Change a collet (wing nut, 230 span) beneath the ring | load | S1, S2 | wing nut 157 to 213 z_S, sweep r 115; kneel in the sector | wing nut from the sector at knee height | lift motors and couplings now at about 951 to 1035 z_S at r 205, theta 30 / 150 (chest height at the sector edges, 23.36 in plan); anchor arms 1035.5 to 1065.5 z_S; drill head overhead at 1019.84 z_S; stabilizer ring above it | S1-5b, S2-5, V10 |
 | Stand and watch during a cut | start to capture_end | S1, S2, S6 | r 400, theta 60, eye 1.6 m | the stabilizer ring hides the cutter from any standing eye: axis limit 1.12 m at start, 0.47 m at capture_end; rim 1.37 / 0.72 m (section 6) | drill bevel r 168.58 and six pinions turning (drill 30 rpm, pinions 180 rpm) at 1.09 to 1.27 m z_S at capture_end; NEMA 23 / 17 bodies ride with the ring; barrel and rollers turning at the stabilizer; gear guard and interlock (Step 2) | K7 swept case, V10; T2-a camera |
 | Load a core under the parked ring held by the power-off hold | load | S3 | as the load row | hold state not visible | ring assembly W 49.90 kg (67 to 70 kg with the hanger) at 1860.34 z_S and the drill hanging to 1019.84 z_S on the self-locking lead; homing interlock and visible hold state to Step 2 | V10 |
-| Change a collet beside the lift motors and couplings | load | S3 | kneel in the sector, hands at r <= 115 | couplings at screws a, b at the sector edges | couplings at about 1011 to 1031 z_S (r 195.5 to 214.5), 0.8 m above the hand zone: knee-height hazard gone; lift motors at chest height when standing | V10 |
+| Change a collet beside the lift motors and couplings | load | S3 | kneel in the sector, hands at r <= 115 | couplings at screws a, b at the sector edges | couplings at 1013.5 to 1033.5 z_S (r 195.5 to 214.5), 0.8 m above the hand zone: knee-height hazard gone; lift motors at chest height when standing | V10 |
 | Install or remove the drill | capture_end (ring lowest) | S6, S1 | drill 35.16 kg (26.51 CF-PC) lowered from above through the ring bore Ø260 (cap Ø236, 12 a side) and the stabilizer bore Ø200 (head Ø177.8, 11.1 a side) until the flange seats on the three drill pinions; flange at about 2.0 m z_S at entry | flange to pinions from the sector | overhead lift of 35 kg to 2 m: hoist or two people (Step 2 row); rollers backed off on their eccentrics before entry; flange can meet one pinion first (no lead-in): a pilot cone or three guide pins on the flange OD to Step 2 | V10 |
 | Set the stabilizer rollers | park, drill unpowered | S6 | stand in the sector; rollers at 1098 to 1118 z_S, r 92, theta 30 / 150 / 270 | rollers through the hanger struts | eccentric studs set with the tip indicated (12.1b); 30 and 150 reachable from the sector, 270 from the rear; lockout of the NEMA 23 drivers | V10 |
 
@@ -342,3 +344,84 @@ Values DERIVED from the stack (tip at load 959.84 z_A, ring underside load / sta
 9. **drill.mass case.** Options: steel PSRU 35.16 kg (worst case for W and lift); CF-PC 26.51 kg (the test build). **Recommend 35.16** in the overlay, CF-PC recorded in `drill.mass_cfpc`.
 
 ## Gameplan lines to change
+
+1. Detail 1 common, operator-task table, line 215 (applies the (A) values; S6-A adoption).
+Old:
+```
+| Lift a 0.75 m core (15.6 kg) into the collet under the parked ring | load | S1, S2 | Core bottom passes over the collar top at 219.84. The core top at entry is 969.84, 50.00 below the tip at 1019.84 (tilt costs at most 6.64). Operator stands in the S2-5 sector (theta 90 +- 45, the screw gap with no guide rod), torso outside the frame members (r >= 304 at frame_upper.radius 274), arms reaching about 330 to the axis with the core upright; hands 0.5 to 1.0 m | down into the holder bore from the sector, between the base (213) and the bearing bottom at 1136.84 | 15.6 kg held about 330 mm out, about 50 N m at the shoulder (Step 2 loading aid). Ring assembly at 1136.84 to 1275.84, with the NEMA 23 at theta 90 in the sector at 1185.34 to 1242.34 (r 142 to 218), above the ring rim that overhangs every sector at 1136.84 to 1161.84: head strike when leaning in (Step 2 guard; S2-5b keeps it above the hand band). Ring overhead on the power-off hold (Step 2) | S1-3, S2-5, V10 |
+```
+New:
+```
+| Lift a 0.75 m core (15.6 kg) into the collet under the parked ring | load | S1, S2, S6 | as before: core bottom over the collar top 219.84 z_S, core top at entry 969.84 z_S, 50.00 below the tip 1019.84; stance in the theta 90 +- 45 sector, torso at r >= 304, hands 0.5 to 1.0 m | down the holder bore from the sector, under the stabilizer ring (1098.34 to 1118.34 z_S, r 100 to 140) | stabilizer ring 98 above the hand band; hanger struts from the theta 90 node inside the sector from 1.23 to 1.86 m z_S at r 128 to 235 (face height when leaning in); ring underside 1860.34 z_S, NEMA 23 at theta 90 over the stance at 1887.7 to 1944.9 z_S (r to 333.83): head strike for operators taller than about 1.85 m; highest point 2041.25 z_S (iris pinion tip at theta 90); outer barrel r 76.2 from 1019.84 to 1819.84 z_S idle at load; W about 50 to 70 kg overhead on the self-locking lead | S1-3, S2-5, S2-5b, V10 |
+```
+
+2. Detail 1 common, operator-task table, line 216 (applies the (A) values; S6-A adoption).
+Old:
+```
+| Change a collet (wing nut, 230 span) beneath the ring, between screws | load | S1, S2 | Wing nut body 157 to 213, sweep radius 115. Kneel or crouch in the sector (theta 90 +- 45), hands at r <= 115, reach about 190 from r 304 | wing nut from the sector at knee height | Either side of the sector: lift motors and couplings at the screw azimuths (252 to 325, r 160), anchor arms (325 to 355, r 181 to 244), descent-stop pad (363 to 375, theta 150, r 200 to 215). Drill head overhead at 1019.84 | S1-5b, S2-5, V10 |
+```
+New:
+```
+| Change a collet (wing nut, 230 span) beneath the ring, between screws | load | S1, S2 | wing nut 157 to 213 z_S, sweep r 115; kneel in the sector | wing nut from the sector at knee height | lift motors and couplings now at about 951 to 1035 z_S at r 205, theta 30 / 150 (chest height at the sector edges, 23.36 in plan); anchor arms 1035.5 to 1065.5 z_S; drill head overhead at 1019.84 z_S; stabilizer ring above it | S1-5b, S2-5, V10 |
+```
+
+3. Detail 1 common, operator-task table, line 222 (applies the (A) values; S6-A adoption).
+Old:
+```
+| Stand and watch during a cut | start to capture_end | S1, S2 | outside the frame at r 400, theta 60 (operator.watch_*), eye 1.6 m, standing | At start the cutter (894.84 to 1001.21) is in view under the ring. At capture_end the ring rim (r 210, underside 374.84) hides the cutter (244.84 to 351.21) from any eye above about 0.49 m at r 400 (0.58 m for the cutter rim r 88.9; S2 sightline_f6); a standing observer cannot see the end of the cut | The gear (r <= 126.32) and three pinions turn at drill.rpm 60, and the NEMA 23s (r <= 218) ride with them. The gear passes 1150.84 to 467.07 through the open operator sector, so a guard or interlock is needed (Step 2 row) | K7 swept case, V10 |
+```
+New:
+```
+| Stand and watch during a cut | start to capture_end | S1, S2, S6 | r 400, theta 60, eye 1.6 m | the stabilizer ring hides the cutter from any standing eye: axis limit 1.12 m at start, 0.47 m at capture_end; rim 1.37 / 0.72 m (section 6) | drill bevel r 168.58 and six pinions turning (drill 30 rpm, pinions 180 rpm) at 1.09 to 1.27 m z_S at capture_end; NEMA 23 / 17 bodies ride with the ring; barrel and rollers turning at the stabilizer; gear guard and interlock (Step 2) | K7 swept case, V10; T2-a camera |
+```
+
+4. Detail 1 common, operator-task table, line 223 (applies the (A) values; S6-A adoption).
+Old:
+```
+| Load a core under the parked ring held by the power-off hold | load | S3 | as the S1/S2 load row | ring and housings visible from the sector; the hold state is not visible (self-locking lead) | ring assembly 24.25 kg plus drill overhead at 1136.84 to 1275.84 on the lead alone; homing moves the ring up to the switches while the operator may be under it: interlock and a visible hold state (park pin flag or enable lamp) to Step 2 | V10 |
+```
+New:
+```
+| Load a core under the parked ring held by the power-off hold | load | S3 | as the load row | hold state not visible | ring assembly W 49.90 kg (67 to 70 kg with the hanger) at 1860.34 z_S and the drill hanging to 1019.84 z_S on the self-locking lead; homing interlock and visible hold state to Step 2 | V10 |
+```
+
+5. Detail 1 common, operator-task table, line 224 (applies the (A) values; S6-A adoption).
+Old:
+```
+| Change a collet beside the lift motors and couplings | load | S3 | kneel in the sector, hands at r <= 115, knee height | couplings at screws a, b in view at the sector edges | couplings (r 150.5 to 169.5, z_S 303 to 323) 35.5 radially from the hand zone, exposed between the 36-long standoffs, with 12 of bare 5 mm motor shaft below each (z_S 291 to 303); the lift is idle at load; coupling guard sleeve to Step 2 | V10 |
+```
+New:
+```
+| Change a collet beside the lift motors and couplings | load | S3 | kneel in the sector, hands at r <= 115 | couplings at screws a, b at the sector edges | couplings at 1013.5 to 1033.5 z_S (r 195.5 to 214.5), 0.8 m above the hand zone: knee-height hazard gone; lift motors at chest height when standing | V10 |
+```
+
+6. Detail 1 common, operator-task table, after line 224.
+Insert after:
+```
+| Change a collet beside the lift motors and couplings | load | S3 | kneel in the sector, hands at r <= 115, knee height | couplings at screws a, b in view at the sector edges | couplings (r 150.5 to 169.5, z_S 303 to 323) 35.5 radially from the hand zone, exposed between the 36-long standoffs, with 12 of bare 5 mm motor shaft below each (z_S 291 to 303); the lift is idle at load; coupling guard sleeve to Step 2 | V10 |
+```
+New:
+```
+| Install or remove the drill | capture_end (ring lowest) | S6, S1 | drill 35.16 kg (26.51 CF-PC) lowered from above through the ring bore Ø260 (cap Ø236, 12 a side) and the stabilizer bore Ø200 (head Ø177.8, 11.1 a side) until the flange seats on the three drill pinions; flange at about 2.0 m z_S at entry | flange to pinions from the sector | overhead lift of 35 kg to 2 m: hoist or two people (Step 2 row); rollers backed off on their eccentrics before entry; flange can meet one pinion first (no lead-in): a pilot cone or three guide pins on the flange OD to Step 2 | V10 |
+| Set the stabilizer rollers | park, drill unpowered | S6 | stand in the sector; rollers at 1098 to 1118 z_S, r 92, theta 30 / 150 / 270 | rollers through the hanger struts | eccentric studs set with the tip indicated (12.1b); 30 and 150 reachable from the sector, 270 from the rear; lockout of the NEMA 23 drivers | V10 |
+```
+
+7. Detail 1.0, K7 g_min seed list, line 181.
+Old:
+```
+- Any part other than the core, the collet (slice mode) and the gear hub against the drill swept envelope at `icd.keepout_radius` 86.2: G, g_min 0. The keep-out already carries the 10 mm face margin in `drill.r_face`.
+```
+New:
+```
+- Any part other than the core, the collet (slice mode), the gear hub (pre-1.5 sketches) and the S6 stabilizer rollers (C on the outer barrel at r 76.2) against the drill swept envelope at `icd.keepout_radius` 86.2: G, g_min 0. The keep-out already carries the 10 mm face margin in `drill.r_face`. From 1.5 the keep-out band ends at the back-cap underside (`drill.length` above the tip); above it the drill's own parts (cap, flange, bevels) are the envelope, and fixed-to-ring parts take G 10 against them (Designer 1.5 (a) section 2.5).
+```
+
+8. Detail 1.0, K7 g_min seed list, line 182.
+Old:
+```
+- Moving parts (ring, gear, pinions, NEMA 23 motors, lead-screw nuts) against fixed frame members and lift motors: G, 10 mm.
+```
+New:
+```
+- Moving parts (ring, gear, pinions, NEMA 23 motors, lead-screw nuts; from 1.5 also the support boxes, NEMA 17 motors, hanger struts and stabilizer ring) against fixed frame members and lift motors: G, 10 mm.
+```
