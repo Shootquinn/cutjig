@@ -327,6 +327,8 @@ SOURCES = {
     "S4-3": "ASSEMBLY.md; critical-path 7.1 (backcap failure); Designer 1.4 (a) section 12; S4-d (Design Notes 34)",
 }
 
+RECORD_SET = ()   # 1.5 step 0 R4: no side file of an S4 revision is read downstream
+
 CHECKS = [("S4-1", s4_1), ("S4-2", s4_2), ("S4-3", s4_3)]
 
 

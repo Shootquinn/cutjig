@@ -166,13 +166,15 @@ def draw_trap(ax, fid, x0, x1, h0, h1, z0, **kw):
     return draw(fid, Polygon([(x0, z0), (x1, z0), (x1, z0 + h1), (x0, z0 + h0)], closed=True, **kw), ax)
 
 
-def draw_gear_section(ax, fid, r_in, r_out, z0, z1, rise=None, **kw):
+def draw_gear_section(ax, fid, r_in, r_out, z0, z1, rise, **kw):
     """Bevel ring gear in side section, teeth facing down onto pinions below (TP-2 ruling, gameplan Design Notes 22):
     two four-vertex pieces mirrored about x = 0; flat back face on top (z1) from r_in to r_out; bore edge vertical;
-    tooth face underneath rising outward from (r_in, z0) to (r_out, z0 + rise). Each piece narrows downward."""
+    tooth face underneath rising outward from (r_in, z0) (toe) to (r_out, z0 + rise) (heel). Each piece narrows downward.
+    1.5 step 0 R8 (S6-b, TP1.1-6): every geometric parameter is an argument, rise (the face slope) included; the former
+    literal default (rise = half the gear height) sat outside the K1 scan, so a caller passes it from keys."""
     kw.setdefault("fill", False)
-    h = z1 - z0
-    rise = h / 2 if rise is None else rise
+    if rise is None:
+        raise ValueError("draw_gear_section: rise (tooth face slope) is required; pass it from keys")
     right = [(r_in, z0), (r_out, z0 + rise), (r_out, z1), (r_in, z1)]
     left = [(-x, z) for x, z in right]
     return [draw(fid, Polygon(right, closed=True, **kw), ax), draw(fid, Polygon(left, closed=True, **kw), ax)]
@@ -682,7 +684,7 @@ def place_labels(ax, spec, P, pose=None, margin=False, stack_pose=None, notes=()
     if not margin:
         for (x, z), txt, gid in items:
             ann = ax.annotate(txt, xy=(x, z), xytext=(x + 60, z + 20), fontsize=LABEL_FONTSIZE,
-                              arrowprops={"arrowstyle": "-", "linewidth": 0.5}, zorder=LEADER_ZORDER)
+                              arrowprops=_leader_arrowprops({"arrowstyle": "-", "linewidth": 0.5}), zorder=LEADER_ZORDER)
             ann.set_gid(gid)
         return
     items += [(n[0], n[1], n[2] if len(n) > 2 else None) for n in notes if n[0]]
@@ -719,7 +721,7 @@ def place_labels(ax, spec, P, pose=None, margin=False, stack_pose=None, notes=()
         left, left_z, order, zs = _side_collinear(ax, spec, left, order, x_left, x_col, zlo, zhi, gap, line, record)
     for it, z in zip(left, left_z):
         ann = ax.annotate(it[1], xy=it[0], xytext=(x_left, z), fontsize=LABEL_FONTSIZE, ha="right", va="center",
-                          zorder=LEADER_ZORDER, annotation_clip=False, arrowprops={"arrowstyle": "-", "linewidth": 0.4, "color": "0.35"})
+                          zorder=LEADER_ZORDER, annotation_clip=False, arrowprops=_leader_arrowprops({"arrowstyle": "-", "linewidth": 0.4, "color": "0.35"}))
         ann.set_gid(it[2])
     # notes without an anchor: same column, below the axes bottom, so no leader crosses them
     z = zlo - gap
@@ -731,7 +733,7 @@ def place_labels(ax, spec, P, pose=None, margin=False, stack_pose=None, notes=()
     for (anc, txt, gid), z in zip(order, zs):
         if anc:
             ann = ax.annotate(txt, xy=anc, xytext=(x_col, z), fontsize=LABEL_FONTSIZE, ha="left", va="center", zorder=LEADER_ZORDER,
-                              annotation_clip=False, arrowprops={"arrowstyle": "-", "linewidth": 0.4, "color": "0.35"})
+                              annotation_clip=False, arrowprops=_leader_arrowprops({"arrowstyle": "-", "linewidth": 0.4, "color": "0.35"}))
         else:
             ann = ax.annotate(txt, xy=(x_col, z), fontsize=LABEL_FONTSIZE, ha="left", va="center", annotation_clip=False)
         if gid:
@@ -1291,8 +1293,10 @@ def angled_candidates(ink, cands, D):
     for col, src, anc in cands:
         mid = None
         if src not in ("label_anchor_frac", "label_theta"):
+            # 1.5 step 0 R1 b2 (iv): an edge whose box lies more than 1e-6 from the anchor is farther than 1e-6 from it
             thin = [(math.hypot(b[0] - a[0], b[1] - a[1]), a, b) for a, b in edges
-                    if _pt_seg(anc, a, b) <= 1e-6 and abs(b[0] - a[0]) <= math.tan(math.radians(COLLINEAR_DEG)) * abs(b[1] - a[1])
+                    if min(a[0], b[0]) - 1e-6 <= anc[0] <= max(a[0], b[0]) + 1e-6 and min(a[1], b[1]) - 1e-6 <= anc[1] <= max(a[1], b[1]) + 1e-6
+                    and _pt_seg(anc, a, b) <= 1e-6 and abs(b[0] - a[0]) <= math.tan(math.radians(COLLINEAR_DEG)) * abs(b[1] - a[1])
                     and math.hypot(b[0] - a[0], b[1] - a[1]) < 2 * D]
             if thin:
                 _, a, b = min(thin)
@@ -1389,6 +1393,26 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
     # place as accepted, their rule (l) firings held by spec anchors (Designer P0D section 4).
     col_every = collinear_lines(ctx, ax, None) if collinear else None
     col_D, col_R, _prem = collinear_scale(ax) if collinear else (None, None, None)
+    # 1.5 step 0 R1 b2 (P0S-a section 3 (b) b2 (i), (ii)): per line its bounding box and direction, computed once; the row
+    # filter of collinear_lines cached per row. A line whose box lies farther than D from the leader's box is farther than
+    # D from the leader (seg_distance > D), so the skip is the one the full test makes; the direction is the same
+    # expression _angle_off evaluates. Placements unchanged.
+    col_geo = {}
+    col_rows = {}
+
+    def col_lines(f):
+        if f not in col_rows:
+            ls = collinear_lines(ctx, ax, f, every=col_every)
+            out_ = []
+            for ln in ls:
+                (a_, b_) = ln[2]
+                k_ = id(ln)
+                if k_ not in col_geo:
+                    col_geo[k_] = (min(a_[0], b_[0]), max(a_[0], b_[0]), min(a_[1], b_[1]), max(a_[1], b_[1]),
+                                   math.degrees(math.atan2(b_[1] - a_[1], b_[0] - a_[0])))
+                out_.append((ln, col_geo[k_]))
+            col_rows[f] = out_
+        return col_rows[f]
 
     def col_fail(f, txy, anc):
         """K4 rule (l) on one leader at this text position (the test of collinear_issues, without the leader family)."""
@@ -1397,8 +1421,13 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
         if seg is None or math.hypot(seg[1][0] - seg[0][0], seg[1][1] - seg[0][1]) <= col_R:
             return None
         p0, p1 = seg
-        for fam, nm, (a_, b_), reg in collinear_lines(ctx, ax, f, every=col_every):
-            if _angle_off(p0, p1, a_, b_) > COLLINEAR_DEG or seg_distance(p0, p1, a_, b_) > col_D:
+        bx0, bx1 = min(p0[0], p1[0]) - col_D, max(p0[0], p1[0]) + col_D
+        by0, by1 = min(p0[1], p1[1]) - col_D, max(p0[1], p1[1]) + col_D
+        la = math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0]))
+        for (fam, nm, (a_, b_), reg), (lx0, lx1, ly0, ly1, lb) in col_lines(f):
+            if lx0 > bx1 or lx1 < bx0 or ly0 > by1 or ly1 < by0:
+                continue   # box gap > D on an axis: seg_distance > D
+            if abs((la - lb + 90) % 180 - 90) > COLLINEAR_DEG or seg_distance(p0, p1, a_, b_) > col_D:
                 continue
             if _run_near_vis(p0, p1, a_, b_, reg, mm=col_D) > col_R:
                 return ("rule (l)", f"{fam} {nm}")
@@ -1481,8 +1510,8 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
             record["placed"][f]["leader_angle"] = cand_angle(src)
         kw = {"ha": "left" if col == "right" else "right", "va": "center"} if margin else {}
         ann = ax.annotate(texts[f], xy=anc, xytext=pos[f], fontsize=LABEL_FONTSIZE, zorder=LEADER_ZORDER, annotation_clip=False,
-                          arrowprops={"arrowstyle": "-", "linewidth": 0.4 if margin else 0.5, **({"color": "0.35"} if margin else {}),
-                                      **({"relpos": (0.0, 0.5) if col == "right" else (1.0, 0.5)} if edge_leaders and margin else {})}, **kw)
+                          arrowprops=_leader_arrowprops({"arrowstyle": "-", "linewidth": 0.4 if margin else 0.5, **({"color": "0.35"} if margin else {}),
+                                      **({"relpos": (0.0, 0.5) if col == "right" else (1.0, 0.5)} if edge_leaders and margin else {})}), **kw)
         ann.set_gid(f"label:{f}")
     if margin:
         z = zlo - gap
@@ -2270,6 +2299,31 @@ def duplicate_ids(rows):
 
 # ======================================================================== K1 literals, soft keys, figure settings
 
+# 1.5 step 0 R8 (S6-b, TP1.1-6): the drawing helpers a script calls take every geometric parameter from the script (keys
+# or arguments K1 scans); a default value in the helper is a number K1 never sees. {helper: geometric parameters}.
+GEOM_HELPERS = {"draw_gear_section": ("r_in", "r_out", "z0", "z1", "rise")}
+
+
+def helper_default_issues(tree):
+    """K1 premise (R8): for each GEOM_HELPERS helper the script calls, every geometric parameter of the helper as it
+    stands in this module has no default."""
+    import inspect
+    called = {n.func.attr if isinstance(n.func, ast.Attribute) else getattr(n.func, "id", "")
+              for n in ast.walk(tree) if isinstance(n, ast.Call)}
+    out = []
+    for h, params in GEOM_HELPERS.items():
+        if h not in called:
+            continue
+        sig = inspect.signature(globals()[h])
+        for p in params:
+            q = sig.parameters.get(p)
+            if q is None:
+                out.append(f"{h}() has no parameter {p} (geometric parameter outside the K1 scan)")
+            elif q.default is not inspect.Parameter.empty:
+                out.append(f"{h}() parameter {p} defaults to {q.default!r} inside sketch_common (outside the K1 scan)")
+    return out
+
+
 FIG_CALLS = {"figure", "subplots", "set_aspect", "grid", "set_size_inches", "set_dpi", "set_figwidth",
              "set_figheight", "minorticks_on", "minorticks_off", "Figure"}
 FIG_KWARGS = {"figsize", "dpi"}
@@ -2295,6 +2349,7 @@ def k1(ctx):
                 for kw in node.keywords:
                     if kw.arg in FIG_KWARGS:
                         issues.append(f"{name}:{node.lineno} figure keyword {kw.arg}= outside setup_figure")
+        issues += [f"{name}: {m}" for m in helper_default_issues(tree)]
     files = ", ".join(Path(p).name for p in ctx.script_paths) or "no script"
     return result("K1", not issues, _summ(issues) if issues else f"no literal outside {sorted(K1_ALLOWED)}, no soft-key comparison, no figure setting ({files})",
                   measured=len(issues), threshold=0, n_issues=len(issues))
@@ -2529,11 +2584,18 @@ def k4(ctx):
         issues += load_literal_issues(ctx.spec, ctx.P)
     issues += anchor_record_issues(ctx)
     issues += collinear_issues(ctx)
+    np_iss, np_rec, np_fir = k4_np(ctx)   # 1.5 step 0 R2: K4 (n) to (p) on the drawn leader, with their premise
+    issues += np_iss
     extra = {}
+    if np_rec:
+        extra["k4_np_exempt"] = {"record": np_rec, "note": K4NP_EXEMPT[np_rec], "firings": np_fir}
     for pose, fig in ctx.figs.items():   # 1.3 P1R: the placer's UNPLACEABLE candidate tables go into the record
         for fid, u in ((getattr(fig.axes[0], "_sc_placer", None) or {}).get("unplaceable") or {}).items():
             extra.setdefault("unplaceable", {})[f"{pose}/{fid}"] = u
-    return result("K4", not issues, _summ(issues) if issues else f"{n} label(s) carry their key value, each leader ends on its part, no two leaders cross; figure note names every not_drawn part",
+    ok_txt = f"{n} label(s) carry their key value, each leader ends on its part, no two leaders cross; figure note names every not_drawn part"
+    if np_rec:
+        ok_txt += f"; K4 (n) to (p): exempt, accepted before K4 (n) to (p): {np_rec} ({len(np_fir)} firing(s) listed)"
+    return result("K4", not issues, _summ(issues) if issues else ok_txt,
                   measured=len(issues), threshold=0, n_issues=len(issues), **extra)
 
 
@@ -2899,6 +2961,414 @@ def collinear_issues(ctx):
                        "leader": f"leader of {nm[1] if fam == 'leader' else ''}"}.get(fam, nm)
                 out.append(f"{pose}/{fid}: label leader runs {run:.1f} mm along {lab} within {D:.2f} mm (K4 collinear)")
     return out
+
+
+# ======================================================================== K4 (n) to (p): the drawn leader (1.5 step 0 R2)
+# Step 1.4 gate D3 A; docs/sketches/s4_visual_gate_r2.md F1, s3_visual_gate_r9.md F1 and F2, s1_visual_gate_r10.md F1.
+# Each clause reads the leader as drawn: the FancyArrowPatch path of the label annotation after matplotlib's shrink
+# (shrinkA, shrinkB, the text-box clip) in display coordinates of the saved figure (Agg renderer at the figure dpi; a
+# tight bounding box crops without scaling), mapped to the Axes' data coordinates, and the artists as drawn (zorder, draw
+# order, clip region, later Axes). Thresholds in mm on paper at the figure dpi, converted per Axes (equal-aspect premise,
+# collinear_scale); every message prints the px equivalent. Values DECLARED by the gate findings, for The Designer's
+# signature at P0D.
+NP_VERTEX_MM = 0.5     # (n2) least distance from a leader to a drawn vertex of another row
+NP_EDGE_DEG = 5.0      # (n3) a leader inside another row's part within this angle of one of its straight edges
+NP_INSIDE_MM = 2.0756  # (n3) least run inside the part that counts (COLLINEAR_PAPER_RUN_MM, rule (l) R)
+NP_CROSS_MM = 0.5      # (n1) a leader crosses u = 0 when it reaches this far on both sides
+NP_END_MM = 0.5        # (p) the drawn end within this of its row's drawn ink
+NP_OTHER_MM = 1.0      # (p) no other row's drawn line within this of the drawn end
+NP_STEP_MM = 0.25      # sample step along the drawn path (paper mm)
+NP_CORNER_DEG = 30.0   # (n2) a polygon vertex is a drawn vertex where the outline turns by at least this
+NP_STRAIGHT_DEG = 15.0  # (n3) an edge is straight when an end of it turns by at least this (a curve's chords turn less)
+NP_MERGE_DEG = 0.5     # (n3) consecutive collinear edges within this merge into one edge
+# Records accepted before K4 (n) to (p): their figures carry matplotlib's default 2 pt shrink and the routes the gate
+# findings name; K4 reads the clauses on them as exempt by record name (the RPT_EXEMPT pattern). A later revision of an
+# exempt sketch is judged.
+K4NP_EXEMPT = {"s1_checks_r10.json": "S1 r10 accepted before K4 (n) to (p)",
+               "s2_checks_r11.json": "S2 r11 accepted before K4 (n) to (p)",
+               "s3_checks_r9.json": "S3 r9 accepted before K4 (n) to (p)",
+               "s4_checks_r2.json": "S4 r2 accepted before K4 (n) to (p)"}
+# The remedy for the 2 pt end gap (s1_visual_gate_r10.md F1): shrinkA = shrinkB = this (points) at the four placer
+# annotate sites. None keeps matplotlib's default (the drawings of record); P6 sets it to 0.
+LEADER_SHRINK_PT = None
+
+
+def _leader_arrowprops(props):
+    """arrowprops of a placer leader with the end-gap remedy applied when LEADER_SHRINK_PT is set."""
+    if LEADER_SHRINK_PT is None:
+        return props
+    return dict(props, shrinkA=LEADER_SHRINK_PT, shrinkB=LEADER_SHRINK_PT)
+
+
+def drawn_leader(ann, renderer):
+    """The drawn path of a label annotation's leader: display points (N x 2 array) after update_positions and the shrink
+    at the renderer's dpi, start (text end) first; None without an arrow."""
+    ap = getattr(ann, "arrow_patch", None)
+    if ap is None:
+        return None
+    ann.update_positions(renderer)
+    old = ap._dpi_cor
+    ap._dpi_cor = renderer.points_to_pixels(1.0)
+    try:
+        path, _ = ap._get_path_in_displaycoord()
+    finally:
+        ap._dpi_cor = old
+    pts = []
+    for p in (path if isinstance(path, (list, tuple)) else [path]):
+        for poly in p.to_polygons(closed_only=False):
+            pts += [tuple(map(float, v)) for v in poly]
+    return np.asarray(pts, dtype=float) if len(pts) >= 2 else None
+
+
+def _np_judged(ctx):
+    """K4 (n) to (p) run on every sketch run (run_sketch sets record_name) and on a control context that sets
+    leader_drawn; returns (judged, record name or None)."""
+    c = ctx
+    rec = getattr(c, "record_name", None) or getattr(getattr(c, "parent", None), "record_name", None)
+    on = rec is not None or getattr(c, "leader_drawn", False) or getattr(getattr(c, "parent", None), "leader_drawn", False)
+    return on, rec
+
+
+def _turns(ring, closed=True):
+    """Turn angle (deg) at each vertex of a polyline (closed: every vertex; open: interior vertices, ends 180)."""
+    n = len(ring)
+    out = []
+    for i in range(n):
+        if not closed and (i == 0 or i == n - 1):
+            out.append(180.0)
+            continue
+        a, b, c = ring[i - 1], ring[i], ring[(i + 1) % n]
+        d1 = math.atan2(b[1] - a[1], b[0] - a[0])
+        d2 = math.atan2(c[1] - b[1], c[0] - b[0])
+        if math.hypot(b[0] - a[0], b[1] - a[1]) < 1e-12 or math.hypot(c[0] - b[0], c[1] - b[1]) < 1e-12:
+            out.append(0.0)
+            continue
+        out.append(abs(math.degrees((d2 - d1 + math.pi) % (2 * math.pi) - math.pi)))
+    return out
+
+
+def drawn_vertices(a):
+    """(n2) Drawn vertices of an artist in data coordinates: corners of each closed ring (turn >= NP_CORNER_DEG) of a Patch,
+    interior corners and both ends of each open polyline of a Line2D or Collection; a vertex outside the artist's clip
+    region is not drawn."""
+    out = []
+    reg = drawn_region(a)
+    for q in artist_polys(a):
+        if len(q) < 2:
+            continue
+        closed = isinstance(a, Patch) and len(q) >= 3
+        for v, t in zip(q, _turns(q, closed)):
+            if t >= NP_CORNER_DEG and (reg is None or reg.contains(v)):
+                out.append((float(v[0]), float(v[1])))
+    return out
+
+
+def straight_edges(ring, min_len):
+    """(n3) Straight edges of a closed ring: consecutive collinear edges (turn < NP_MERGE_DEG) merged; a merged edge counts
+    when it is at least min_len long and an end of it turns by NP_STRAIGHT_DEG or more (a polygon standing for a circle or
+    an arc turns less at every vertex)."""
+    n = len(ring)
+    if n < 3:
+        return []
+    t = _turns(ring, True)
+    corners = [i for i in range(n) if t[i] >= NP_MERGE_DEG]
+    if not corners:
+        return []
+    out = []
+    for j, i0 in enumerate(corners):
+        i1 = corners[(j + 1) % len(corners)]
+        a, b = ring[i0], ring[i1]
+        if math.hypot(b[0] - a[0], b[1] - a[1]) < min_len:
+            continue
+        if t[i0] >= NP_STRAIGHT_DEG or t[i1] >= NP_STRAIGHT_DEG:
+            # the merged edge must be one straight run: every vertex between the ends within NP_MERGE_DEG
+            out.append((tuple(a), tuple(b)))
+    return out
+
+
+def _seg_pts_dist(P, a, b):
+    """Distances (array) from points P (N x 2) to segment a-b."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    d = b - a
+    L2 = float(d @ d)
+    if L2 == 0:
+        return np.hypot(P[:, 0] - a[0], P[:, 1] - a[1])
+    t = np.clip(((P - a) @ d) / L2, 0.0, 1.0)
+    C = a + t[:, None] * d
+    return np.hypot(P[:, 0] - C[:, 0], P[:, 1] - C[:, 1])
+
+
+def _poly_dist(P, path):
+    """Distances from points P to a polyline path (M x 2)."""
+    return np.min(np.vstack([_seg_pts_dist(P, path[i], path[i + 1]) for i in range(len(path) - 1)]), axis=0)
+
+
+def _samples(path, step):
+    """Points along a polyline every step (ends included), with the index of the segment each lies on."""
+    out, seg = [], []
+    for i in range(len(path) - 1):
+        a, b = path[i], path[i + 1]
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        n = max(2, int(L / step) + 1)
+        for k in range(n if i == len(path) - 2 else n - 1):
+            s = k / (n - 1)
+            out.append((a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s))
+            seg.append(i)
+    return out, seg
+
+
+def leader_premise_issues(ctx):
+    """Premise of K4 (n) to (p) (rule (h)): every leader in a script-drawn figure is an annotation whose drawn path K4
+    reads. (a) An artist other than text carrying a label: or leader: gid (a leader drawn as a bare Line2D) is refused;
+    (b) a text carrying a label: gid is an annotation; (c) an annotation whose text stands off its anchor draws its leader
+    (arrowprops)."""
+    out = []
+    for pose, fig in (ctx.figs or {}).items():
+        ax = fig.axes[0]
+        for a in artists(ax):
+            g = a.get_gid() or ""
+            if g.startswith("label:") or g.startswith("leader:"):
+                out.append(f"{pose}/{g}: leader drawn as a bare {type(a).__name__}, not an annotation K4 reads (K4 premise of (n) to (p))")
+        for t in ax.texts:
+            g = t.get_gid() or ""
+            if not g.startswith("label:"):
+                continue
+            if not hasattr(t, "xy"):
+                out.append(f"{pose}/{g}: label drawn as a bare Text, not an annotation (K4 premise of (n) to (p))")
+                continue
+            xt = getattr(t, "xyann", None)
+            if xt is not None and (abs(xt[0] - t.xy[0]) > 1e-9 or abs(xt[1] - t.xy[1]) > 1e-9) and getattr(t, "arrow_patch", None) is None:
+                out.append(f"{pose}/{g}: label off its anchor without a drawn leader (K4 premise of (n) to (p))")
+    return out
+
+
+def _later_axes(fig, ax):
+    """Axes of the figure drawn after ax (figure draw order: zorder, then order of addition)."""
+    order = sorted(enumerate(fig.axes), key=lambda p: (p[1].get_zorder(), p[0]))
+    idx = [a for _, a in order]
+    return idx[idx.index(ax) + 1:] if ax in idx else []
+
+
+def leader_drawn_issues(ctx):
+    """K4 (n) to (p) on the drawn leader of every label annotation (gid label:<id>) of every Axes of the context, on a
+    script-drawn figure (the context's script or its parent's):
+    (n1) section views (section_yz, section_xz): the drawn leader crosses u = 0 (reaches NP_CROSS_MM on both sides);
+    (n2) the drawn leader passes within NP_VERTEX_MM of a drawn vertex of another row (drawn_vertices), a vertex within
+         NP_VERTEX_MM of its own drawn end excepted;
+    (n3) the drawn leader runs inside a drawn part of another row (an artist whose boundary is drawn: strokes_boundary,
+         as drawn: rings and clip region) over at least NP_INSIDE_MM, within NP_EDGE_DEG of one of that part's straight
+         edges (straight_edges), at any distance;
+    (o)  a sample of the drawn leader (every NP_STEP_MM) lies under a filled or hatched artist of another row that renders
+         above it (higher zorder, or equal zorder drawn later), or under an Axes drawn after its own (its background or a
+         filled or hatched artist of it);
+    (p)  the drawn end lies within NP_END_MM of its row's drawn ink (ink_distance), and no drawn line of another row (a
+         Line2D, a Collection, or an edge of a Patch whose boundary is drawn) lies within NP_OTHER_MM of it.
+    One issue per leader and clause (per leader and other row for n2, n3, o). Thresholds in paper mm at the figure dpi,
+    the px equivalent printed."""
+    sp = getattr(ctx, "script_paths", None) or getattr(getattr(ctx, "parent", None), "script_paths", None)
+    if not sp:
+        return []
+    out = []
+    for pose, fig in (ctx.figs or {}).items():
+        ax = fig.axes[0]
+        rf = real_figure(fig)
+        D, R, prem = collinear_scale(ax)
+        if prem:
+            continue   # rule (l) reports the equal-aspect premise
+        kx = ax.transData.transform([(1, 0)])[0][0] - ax.transData.transform([(0, 0)])[0][0]
+        f = rf.dpi / 25.4                       # px per paper mm
+        mm = lambda v: v * f / abs(kx)          # noqa: E731  paper mm -> data mm
+        to_mm = lambda d: d * abs(kx) / f       # noqa: E731  data mm -> paper mm
+        px = lambda v: v * f                    # noqa: E731  paper mm -> px
+        renderer = rf.canvas.get_renderer()
+        inv = ax.transData.inverted()
+        section = ctx.view in ("section_yz", "section_xz")
+        rank = _rank(ax)
+        kids = ax.get_children()
+        arts = [a for a in artists(ax) if a.get_gid() and a.get_visible()]
+        later = _later_axes(rf, ax)
+        for t in ax.texts:
+            g = t.get_gid() or ""
+            if not g.startswith("label:") or not hasattr(t, "xy"):
+                continue
+            fid = g[len("label:"):]
+            disp = drawn_leader(t, renderer)
+            if disp is None:
+                continue
+            path = inv.transform(disp)
+            path = np.asarray([p for i, p in enumerate(path) if i == 0 or math.hypot(*(p - path[i - 1])) > 1e-12])
+            if len(path) < 2:
+                continue
+            end = (float(path[-1][0]), float(path[-1][1]))
+            # (n1)
+            if section:
+                tu = mm(NP_CROSS_MM)
+                lo, hi = float(path[:, 0].min()), float(path[:, 0].max())
+                if lo < -tu and hi > tu:
+                    m = to_mm(min(-lo, hi))
+                    out.append(f"{pose}/{fid}: drawn leader crosses u = 0 (u {lo:.1f} to {hi:.1f}; {m:.2f} mm, {px(m):.1f} px past it on the shorter side) (K4 n1)")
+            # (n2)
+            best = {}
+            lim, own = mm(NP_VERTEX_MM), mm(NP_VERTEX_MM)
+            pb = (path[:, 0].min() - lim, path[:, 0].max() + lim, path[:, 1].min() - lim, path[:, 1].max() + lim)
+            for a in arts:
+                ga = a.get_gid()
+                if _own_gid(ga, fid) or isinstance(a, FancyArrowPatch) or not isinstance(a, (Patch, Line2D, Collection)):
+                    continue
+                vs = [v for v in drawn_vertices(a) if pb[0] <= v[0] <= pb[1] and pb[2] <= v[1] <= pb[3]
+                      and math.hypot(v[0] - end[0], v[1] - end[1]) > own]
+                if not vs:
+                    continue
+                V = np.asarray(vs)
+                d = _poly_dist(V, path)
+                i = int(np.argmin(d))
+                if d[i] < lim:
+                    row = ga.split(":")[0]
+                    if row not in best or d[i] < best[row][0]:
+                        best[row] = (float(d[i]), vs[i])
+            for row, (d, v) in sorted(best.items()):
+                m = to_mm(d)
+                out.append(f"{pose}/{fid}: drawn leader passes {m:.2f} mm ({px(m):.1f} px) from a drawn vertex of {row} at ({v[0]:.1f}, {v[1]:.1f}) "
+                           f"(K4 n2, least {NP_VERTEX_MM} mm, {px(NP_VERTEX_MM):.1f} px)")
+            # samples of the drawn path
+            S, seg = _samples([tuple(p) for p in path], mm(NP_STEP_MM))
+            Sx = np.asarray(S)
+            sb = (Sx[:, 0].min(), Sx[:, 0].max(), Sx[:, 1].min(), Sx[:, 1].max())
+            step_d = mm(NP_STEP_MM)
+            # (n3)
+            found3 = {}
+            for a in arts:
+                ga = a.get_gid()
+                if _own_gid(ga, fid) or not strokes_boundary(a):
+                    continue
+                polys = [q for q in artist_polys(a) if len(q) >= 3]
+                if not polys:
+                    continue
+                xs = [p[0] for q in polys for p in q]
+                ys = [p[1] for q in polys for p in q]
+                if max(xs) < sb[0] or min(xs) > sb[1] or max(ys) < sb[2] or min(ys) > sb[3]:
+                    continue
+                edges = [e for q in polys for e in straight_edges(q, mm(NP_INSIDE_MM))]
+                if not edges:
+                    continue
+                inside = [in_drawn(a, q, polys) for q in S]
+                runs, cur, cseg = [], 0, None
+                for k, ins in enumerate(inside):
+                    if ins and (cseg is None or seg[k] == cseg):
+                        cur += 1
+                        cseg = seg[k]
+                    else:
+                        if cur:
+                            runs.append((cur, cseg))
+                        cur, cseg = (1, seg[k]) if ins else (0, None)
+                if cur:
+                    runs.append((cur, cseg))
+                for cnt, si in runs:
+                    L = (cnt - 1) * step_d
+                    if L < mm(NP_INSIDE_MM):
+                        continue
+                    p0, p1 = path[si], path[si + 1]
+                    ang = min(_angle_off(p0, p1, e0, e1) for e0, e1 in edges)
+                    if ang <= NP_EDGE_DEG:
+                        row = ga.split(":")[0]
+                        if row not in found3 or L > found3[row][0]:
+                            found3[row] = (L, ang)
+            for row, (L, ang) in sorted(found3.items()):
+                m = to_mm(L)
+                out.append(f"{pose}/{fid}: drawn leader runs {m:.1f} mm ({px(m):.0f} px) inside the part of {row} within {ang:.1f} deg of its edge "
+                           f"(K4 n3, {NP_EDGE_DEG:g} deg, any distance)")
+            # (o)
+            lz = (t.get_zorder(), max(i for i, k in enumerate(kids) if k is t))
+            over = {}
+            for a in arts:
+                ga = a.get_gid()
+                if _own_gid(ga, fid) or not is_area(a) or rank[id(a)] <= lz:
+                    continue
+                polys = artist_polys(a)
+                n_ = sum(1 for q in S if in_drawn(a, q, polys))
+                if n_:
+                    over[ga.split(":")[0]] = over.get(ga.split(":")[0], 0) + n_
+            for ax2 in later:
+                aid = getattr(ax2, "sketch_axes", None) or "Axes"
+                inv2 = ax2.transData.inverted()
+                bb = ax2.get_window_extent(renderer)
+                inb = [(bb.x0 <= x <= bb.x1 and bb.y0 <= y <= bb.y1) for x, y in disp_samples(disp, f * NP_STEP_MM)]
+                D2 = inv2.transform(disp_samples(disp, f * NP_STEP_MM))
+                fc = ax2.patch.get_facecolor()
+                if ax2.patch.get_visible() and fc is not None and fc[3] > 0 and any(inb):
+                    over[f"{aid} Axes background"] = sum(inb)
+                for a in artists(ax2):
+                    if not a.get_gid() or not a.get_visible() or not is_area(a):
+                        continue
+                    polys = artist_polys(a)
+                    n_ = sum(1 for k, q in enumerate(D2) if inb[k] and in_drawn(a, (float(q[0]), float(q[1])), polys))
+                    if n_:
+                        key = f"{a.get_gid().split(':')[0]} ({aid})"
+                        over[key] = over.get(key, 0) + n_
+            for row, n_ in sorted(over.items()):
+                m = n_ * NP_STEP_MM
+                out.append(f"{pose}/{fid}: drawn leader runs under {row} over about {m:.1f} mm ({px(m):.0f} px) (K4 o)")
+            # (p)
+            ink = ink_pieces(ax, fid)
+            if ink:
+                d = ink_distance(end, ink)
+                if d > mm(NP_END_MM):
+                    m = to_mm(d)
+                    out.append(f"{pose}/{fid}: drawn leader ends {m:.2f} mm ({px(m):.1f} px) off its part (K4 p, least {NP_END_MM} mm, {px(NP_END_MM):.1f} px)")
+            E = np.asarray([end])
+            near = {}
+            for a in arts:
+                ga = a.get_gid()
+                if _own_gid(ga, fid) or isinstance(a, FancyArrowPatch):
+                    continue
+                if isinstance(a, Patch):
+                    if not strokes_boundary(a):
+                        continue
+                    rings = [list(q) + [q[0]] for q in artist_polys(a) if len(q) >= 2]
+                elif isinstance(a, (Line2D, Collection)):
+                    rings = [list(q) for q in artist_polys(a) if len(q) >= 2]
+                else:
+                    continue
+                reg = drawn_region(a)
+                for q in rings:
+                    for i in range(len(q) - 1):
+                        dd = float(_seg_pts_dist(E, q[i], q[i + 1])[0])
+                        if dd < mm(NP_OTHER_MM):
+                            c = _closest_on(end, q[i], q[i + 1])
+                            if reg is not None and not reg.contains(c):
+                                continue
+                            row = ga.split(":")[0]
+                            near[row] = min(near.get(row, dd), dd)
+            for row, dd in sorted(near.items()):
+                m = to_mm(dd)
+                out.append(f"{pose}/{fid}: drawn leader end {m:.2f} mm ({px(m):.1f} px) from a drawn line of {row} "
+                           f"(K4 p, least {NP_OTHER_MM} mm, {px(NP_OTHER_MM):.1f} px)")
+    return out
+
+
+def _closest_on(p, a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    L2 = dx * dx + dy * dy
+    s = 0.0 if L2 == 0 else max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2))
+    return (a[0] + s * dx, a[1] + s * dy)
+
+
+def disp_samples(disp, step):
+    """Display points along the drawn path every step px."""
+    S, _ = _samples([tuple(p) for p in disp], step)
+    return S
+
+
+def k4_np(ctx):
+    """K4 (n) to (p) with their premise for a context: (issues, exempt record or None, firings). A record in K4NP_EXEMPT
+    reads exempt: its firings are listed, not issues."""
+    on, rec = _np_judged(ctx)
+    if not on:
+        return [], None, []
+    fir = leader_premise_issues(ctx) + leader_drawn_issues(ctx)
+    if rec in K4NP_EXEMPT:
+        return [], rec, fir
+    return fir, None, fir
 
 
 TEXT_TOL_PX = 1.0   # 1.3 (h) r2 (Designer M1 S3 r1 F2, F3): text boxes shrunk by 1 px before a crossing or overlap counts

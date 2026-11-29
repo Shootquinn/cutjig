@@ -8,6 +8,11 @@
                                    outputs up to docs/sketches/ with SHA-256 equality, marks earlier accepted records of
                                    the sketch superseded_by k. Refused (exit 1) when the record is absent, a check is not
                                    pass (RPT included; a record without an RPT row), the note is empty, or a PNG of the same name in docs/sketches/ differs in pixels.
+                                   1.5 step 0 R4: refused when a file of the sketch's declared record set (checks_sN.py
+                                   RECORD_SET; S1: s1_mass_report_r<k>.json) is absent at rev k, or when the sketch declares
+                                   none and a downstream deps entry names a side file of it. R5: the wip/ controls results
+                                   are read and copied only when their harness_sha256 equals the live tree's; otherwise
+                                   "controls record not current" and nothing copied.
   check_sketch.py --stale          recorded key values of the latest accepted, unsuperseded record per sketch (docs/sketches/)
                                    against live params and overlay; then the deps branch (1.4 step 0 R2): each such record's
                                    spec, script and spec_read SHA-256 and its certifier records (latest accepted, recorded
@@ -23,9 +28,23 @@
                                    wip/fixtures/controls_results_partial.json, "PARTIAL, not a record": never read by
                                    control_tally() or --accept. --manifest runs another manifest and writes its results
                                    beside it (runner controls).
+                                   1.5 step 0: one temporary root per run (TMP of every worker; each control's tempfile
+                                   root a folder under it, entries left there reported "temp left by <id>" and removed; R3);
+                                   a disk drawing cache under it, one build per key per run, prebuild tasks first on a
+                                   record run, a patched module bypasses it (R1 b1; --no-draw-cache turns it off); rows
+                                   carry reads (file, SHA-256, import-time reads included), build_seconds and temp_left;
+                                   submission ordered by seconds minus build_seconds (b3); a control that opens a file of the
+                                   live record set fails unless its entry carries reads_live: <reason> (R5); the results
+                                   carry harness_sha256 (R5).
+  check_sketch.py --controls --changed [FILE ...]
+                                   the selector (P0S-a section 5): controls whose recorded reads hold a FILE given, or (no
+                                   FILE) whose recorded reads changed, plus unrecorded controls and the fast tier; PARTIAL;
+                                   exit 1 without a readable full results file, 2 for a FILE outside the project root.
   check_sketch.py --m1-controls --out <dir> --key <path>
-                                   the four M1 reviewer control figures as m1c_<token>.png (fresh tokens) into an empty
-                                   <dir>, the key (token, role, criterion, expected verdict) to <path>; refused when <dir>
+                                   the M1 reviewer control figures as m1c_<token>.png (fresh tokens) into an empty <dir>:
+                                   1.5 step 0 R6, n from {4, 5, 6}, each figure's kind and verdict drawn independently
+                                   (redrawn without a side, a plan, a pass and a fail); the key {n, counts, figures: token,
+                                   role, criterion, expected verdict} to <path>; refused when <dir>
                                    is not empty or <path> lies inside the project root or inside <dir>, tested by file
                                    identity and by the spelling-free path (1.4 step 0 R3; P0f, SW P0S FIX 5); figures
                                    written in a shuffled order.
@@ -58,6 +77,8 @@ def _during_import():
 
 
 def _open_audit(event, args):
+    if getattr(sys, "_cutjig_hashing", 0):   # the runner hashing recorded reads (any copy of this module) is no read
+        return
     if event == "open" and args and isinstance(args[0], (str, bytes, os.PathLike)):
         a = args[0]
         if _LIVE_NAME is not None:
@@ -496,7 +517,7 @@ MANIFEST = HERE / "fixtures" / "manifest.yaml"
 CONTROL_EQ_FIELDS = ("id", "expected", "observed", "reason", "match")
 # 1.5 step 0 R1 item 4 (P0S-a Corrections 3): temporary names normalised before row equality (H1-B5 temporary docs/ path,
 # K1-B3 temporary script name); "reads", "seconds", "build_seconds", "temp_left" are outside CONTROL_EQ_FIELDS.
-_EQ_TMP = re.compile(r"[A-Za-z]:[\\/][^\s,;'\"()]*[\\/]tmp[a-z0-9_]{8}(?=[\\/])")
+_EQ_TMP = re.compile(r"[A-Za-z]:[\\/][^,;'\"()\n]*[\\/]tmp[a-z0-9_]{8}(?=[\\/])")
 _EQ_PID = re.compile(r"(s4_savefig_dpi)_\d+(\.py)")
 
 
@@ -537,7 +558,11 @@ def _sha_cached(p):
     st = os.stat(p)
     k = (str(p), st.st_mtime_ns, st.st_size)
     if k not in _SHA_CACHE:
-        _SHA_CACHE[k] = _sha(p)
+        sys._cutjig_hashing = getattr(sys, "_cutjig_hashing", 0) + 1
+        try:
+            _SHA_CACHE[k] = _sha(p)
+        finally:
+            sys._cutjig_hashing -= 1
     return _SHA_CACHE[k]
 
 
@@ -962,7 +987,7 @@ def controls(args):
 
 # ---------------------------------------------------------------- M1 reviewer controls, blinded (1.4 step 0 R3; gate G2)
 
-def m1_controls(out_dir, key_path, token=None, root=None):
+def m1_controls(out_dir, key_path, token=None, root=None, draw=None):
     """Draws the four reviewer control figures (fixtures/builders.control_figures) into out_dir as m1c_<token>.png, a
     fresh token per figure (secrets.token_hex(3)), and writes the key [{token, role, criterion, expected}] as JSON to
     key_path. Refused, with nothing written, when out_dir exists and is not empty, key_path lies inside the project root
@@ -983,23 +1008,86 @@ def m1_controls(out_dir, key_path, token=None, root=None):
         msgs.append(f"refused: key path {key_path} lies inside the out folder {out_dir}")
     if msgs:
         return 1, msgs, []
-    mod = load_module(HERE / "fixtures" / "builders.py", "fixture_builders")
+    mod = builders_module()
     figs = mod.control_figures()
+    roles = m1_composition(draw)
     out_dir.mkdir(parents=True, exist_ok=True)
     key, tokens = [], []
-    order = list(figs.items())
-    secrets.SystemRandom().shuffle(order)   # SW P0S NOTE 2: write order (file times) carries no role
-    for role, (fig, crit, verdict) in order:
+    for role in roles:   # roles in a random order (SW P0S NOTE 2: write order carries no role)
+        fig, crit, verdict = figs[role]
         t = token()
         while t in tokens:
             t = token()
         tokens.append(t)
         fig.savefig(out_dir / f"m1c_{t}.png")
         key.append({"token": t, "role": role, "criterion": crit, "expected": verdict})
+    counts = m1_counts([k["role"] for k in key])
     key_path.parent.mkdir(parents=True, exist_ok=True)
-    key_path.write_text(json.dumps(sorted(key, key=lambda k: k["token"]), indent=1), encoding="utf-8")
+    key_path.write_text(json.dumps({"n": len(key), "counts": counts, "figures": sorted(key, key=lambda k: k["token"])}, indent=1),
+                        encoding="utf-8")
     msgs.append(f"wrote {len(tokens)} control figure(s) to {out_dir}; key to {key_path}")
     return 0, msgs, tokens
+
+
+# 1.5 step 0 R6 (Step 1.4 gate D4): the role of each (kind, verdict); a composition draws n from M1_N, then kind and verdict
+# per figure independently, redrawn until it holds a side, a plan, a pass and a fail.
+M1_ROLE = {("side", "PASS"): "side_correct", ("side", "FAIL"): "side_drill_tip_up",
+           ("plan", "PASS"): "plan_ccw", ("plan", "FAIL"): "plan_mirrored"}
+M1_N = (4, 5, 6)
+
+
+def m1_composition(draw=None):
+    """[role] of one round's control figures (R6): n from M1_N by secrets.SystemRandom, each figure's kind (side, plan)
+    and verdict (PASS, FAIL) drawn independently; a composition without a side, a plan, a pass or a fail is redrawn.
+    draw(rng) -> [(kind, verdict)] replaces the drawing (B1 fixed-composition plant)."""
+    import secrets
+    rng = secrets.SystemRandom()
+    while True:
+        if draw is not None:
+            kv = list(draw(rng))
+        else:
+            n = rng.choice(M1_N)
+            kv = [(rng.choice(("side", "plan")), rng.choice(("PASS", "FAIL"))) for _ in range(n)]
+        ks, vs = {k for k, _ in kv}, {v for _, v in kv}
+        if ks == {"side", "plan"} and vs == {"PASS", "FAIL"}:
+            return [M1_ROLE[x] for x in kv]
+        if draw is not None and not kv:
+            raise ValueError("m1_composition: empty composition")
+
+
+def m1_counts(roles):
+    """{"side": n, "plan": n, "PASS": n, "FAIL": n} of a list of roles."""
+    inv = {r: kv for kv, r in M1_ROLE.items()}
+    out = {"side": 0, "plan": 0, "PASS": 0, "FAIL": 0}
+    for r in roles:
+        k, v = inv[r]
+        out[k] += 1
+        out[v] += 1
+    return out
+
+
+def m1_key_issues(key):
+    """Key lint (R6 B2): n equals the figure count, n in M1_N, tokens distinct, each figure's role and expected verdict
+    agree with M1_ROLE, and the recorded counts equal the counts of the roles."""
+    out = []
+    figs = key.get("figures") if isinstance(key, dict) else None
+    if not isinstance(figs, list):
+        return ["key: no figures list"]
+    if key.get("n") != len(figs):
+        out.append(f"key: n {key.get('n')!r} against {len(figs)} figure(s)")
+    if len(figs) not in M1_N:
+        out.append(f"key: {len(figs)} figure(s), not in {list(M1_N)}")
+    if len({f.get('token') for f in figs}) != len(figs):
+        out.append("key: tokens not distinct")
+    inv = {r: kv for kv, r in M1_ROLE.items()}
+    for f in figs:
+        if f.get("role") not in inv:
+            out.append(f"key: token {f.get('token')}: unknown role")
+        elif inv[f["role"]][1] != f.get("expected"):
+            out.append(f"key: token {f.get('token')}: expected verdict disagrees with its role")
+    if not out and m1_counts([f["role"] for f in figs]) != key.get("counts"):
+        out.append(f"key: counts {key.get('counts')} disagree with the roles {m1_counts([f['role'] for f in figs])}")
+    return out
 
 
 def _norm_path(p):
@@ -1076,6 +1164,7 @@ def run_sketch(args):
     figs = mod.build(P, spec, stack)
     ctx = sc.Ctx(P=P, spec=spec, figs=figs, stack=stack, view=spec["view"], script_paths=[script],
                  overlay_path=P.overlay_path, check_stack_path=HERE / "check_stack.py")
+    ctx.record_name = record_name(s, rev)   # 1.5 step 0 R2: K4 (n) to (p) judged on every run; exempt by record name
     results = [safe(sc.CHECKS[k], k, ctx) for k in k_checks(s)]
     for r in results:   # Loftsman 1.2 (e) LF1.2-1: the K7 record carries every test by pose and pair
         if r["id"] == "K7" and r["result"] != "error":
@@ -1382,10 +1471,69 @@ def _json_field_diffs(a, b, prefix=""):
     return [] if a == b else [prefix.rstrip(".")]
 
 
-def revision_outputs(d, s, k):
-    """Outputs of revision k of sketch s in directory d: checks JSON, summary, PNGs, mass report, visual-gate file."""
+def record_set(s, docs=None):
+    """1.5 step 0 R4: the record set sketch s declares (checks_sN.py RECORD_SET, patterns with {rev}): the side files of a
+    revision that a downstream check or a deps entry reads. Read from docs/checks_sN.py when docs holds one (temporary
+    trees), else beside this file. None when the module or the declaration is absent."""
+    for d in ([Path(docs)] if docs else []) + [HERE]:
+        p = d / f"checks_{s}.py"
+        if p.is_file():
+            mod = load_module(p, f"checks_{s}" if d == HERE else f"checks_{s}_{abs(hash(str(d)))}")
+            v = getattr(mod, "RECORD_SET", None)
+            return None if v is None else list(v)
+    return None
+
+
+def downstream_side_files(s, docs, wip):
+    """[(record, side file)] for every deps entry (certifier files of sketch s) in the records under docs and wip and in
+    DEPS_EXEMPT: the side files of s that a downstream record reads."""
+    out = []
+    recs = []
+    for d in (Path(docs), Path(wip)):
+        for p in sorted(d.glob("s*_checks_r*.json")):
+            try:
+                recs.append((p.name, json.loads(p.read_text(encoding="utf-8")).get("deps")))
+            except (OSError, ValueError):
+                continue
+    recs += [(n, (e or {}).get("deps")) for n, e in sorted(DEPS_EXEMPT.items()) if isinstance(e, dict)]
+    for name, deps in recs:
+        for c in (deps or {}).get("certifiers") or []:
+            if c.get("sketch") == s:
+                out += [(name, f.get("path")) for f in c.get("files") or []]
+    return sorted(set(out))
+
+
+def record_set_issues(s, k, base, docs, wip):
+    """--accept precondition (R4): every file of the declared record set at rev k present in base (wip/, or docs/ for an
+    in-place accept); a sketch without a declaration is refused when a downstream deps entry names a side file of it."""
+    decl = record_set(s, docs)
+    if decl is None:
+        ds = downstream_side_files(s, docs, wip)
+        return [f"{s} declares no record set (checks_{s}.py RECORD_SET) and {r} deps names its side file {f}" for r, f in ds]
+    return [f"record set of {s} r{k}: {n.format(rev=k)} absent in {Path(base).name}/" for n in decl
+            if not (Path(base) / n.format(rev=k)).is_file()]
+
+
+def controls_current(path):
+    """1.5 step 0 R5: (current, message) for a controls results file: current when its harness_sha256 equals the live
+    tree's (harness_sha256())."""
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as x:
+        return False, f"controls record not current ({Path(path).name} unreadable: {type(x).__name__})"
+    got = data.get("harness_sha256")
+    live = harness_sha256()
+    if got != live:
+        return False, f"controls record not current ({Path(path).name} harness_sha256 {str(got)[:12]}, live tree {live[:12]})"
+    return True, f"controls record current (harness_sha256 {live[:12]})"
+
+
+def revision_outputs(d, s, k, docs=None):
+    """Outputs of revision k of sketch s in directory d: checks JSON, summary, PNGs, mass report, visual-gate file, and the
+    declared record set (R4)."""
     d = Path(d)
     names = [record_name(s, k), f"{s}_summary_r{k}.md", f"{s}_mass_report_r{k}.json", f"{s}_visual_gate_r{k}.md"]
+    names += [n.format(rev=k) for n in (record_set(s, docs) or []) if n.format(rev=k) not in names]
     out = [d / n for n in names if (d / n).is_file()]
     out += sorted(p for p in d.glob(f"{s}_*_r{k}.png"))
     return out
@@ -1398,6 +1546,8 @@ def harness_outputs(wip):
     wip = Path(wip)
     ctrl = wip / CONTROLS_RESULTS
     if not ctrl.is_file():
+        return []
+    if not controls_current(ctrl)[0]:   # 1.5 step 0 R5: a results file from another harness is never copied
         return []
     data = json.loads(ctrl.read_text(encoding="utf-8"))
     if any(r.get("match") != "yes" for r in data.get("controls", [])):
@@ -1439,11 +1589,16 @@ def accept(s, k, note, docs, wip, out=print):
     if bad:
         say(f"refused: {src.name} has checks not pass: {', '.join(bad)}")
         return 1, msgs
+    rsi = record_set_issues(s, k, src.parent, docs, wip)   # 1.5 step 0 R4: the declared record set is complete
+    if rsi:
+        for m in rsi:
+            say(f"refused: {m}")
+        return 1, msgs
     exs = x1_exemptions(specs_in(docs))   # 1.3 P4 (Loftsman (b) sign-off): no record is accepted while an exemption remains
     if exs:
         say(f"refused: x1_exempt remains on {len(exs)} row(s): " + ", ".join(f"{nm} {fid}" for nm, fid, _ in exs))
         return 1, msgs
-    ups = revision_outputs(wip, s, k) if src.parent == wip else []
+    ups = revision_outputs(wip, s, k, docs) if src.parent == wip else []
     blocks, plan = [], []
     for p in ups:
         dst = docs / p.name
@@ -1463,7 +1618,10 @@ def accept(s, k, note, docs, wip, out=print):
             say(f"refused: {b}")
         return 1, msgs
     ctrl = wip / CONTROLS_RESULTS   # SW 1.2 (c) FIX 4: a revision is not accepted on a red harness
-    if ctrl.is_file():
+    cur_ok, cur_msg = controls_current(ctrl) if ctrl.is_file() else (False, "")
+    if ctrl.is_file() and not cur_ok:   # 1.5 step 0 R5: read only a results file of the live harness; never copied
+        say(cur_msg + "; copies nothing")
+    if ctrl.is_file() and cur_ok:
         rows = json.loads(ctrl.read_text(encoding="utf-8")).get("controls", [])
         nbad = sum(1 for r in rows if r.get("match") != "yes")
         if nbad:

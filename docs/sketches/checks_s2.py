@@ -388,6 +388,8 @@ SOURCES = {
 }
 
 
+RECORD_SET = ()   # 1.5 step 0 R4: no side file of an S2 revision is read downstream
+
 CHECKS = [("S2-1", s2_1), ("S2-2", s2_2), ("S2-3", s2_3), ("S2-4", s2_4), ("S2-5a", s2_5a), ("S2-5b", s2_5b), ("S2-6", s2_6)]
 
 

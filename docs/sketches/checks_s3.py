@@ -207,7 +207,13 @@ def _records(ctx):
     wip = Path(getattr(ctx, "wip_dir", None) or (docs / "wip"))
     out = {}
     for p, rec in cs.stale_records(docs, wip):
-        out[rec.get("sketch", Path(p).name.split("_")[0]).upper()] = (Path(p), rec, cs.stale_diffs(ctx.P, [(p, rec)]))
+        # 1.5 step 0 R7: the staleness test reads every key of the certifier record; those reads are not S3 inputs (they
+        # reach S3 through deps.certifiers and the certifier's own keys_read), so P.accessed is restored after it
+        acc = dict(ctx.P.accessed)
+        d = cs.stale_diffs(ctx.P, [(p, rec)])
+        ctx.P.accessed.clear()
+        ctx.P.accessed.update(acc)
+        out[rec.get("sketch", Path(p).name.split("_")[0]).upper()] = (Path(p), rec, d)
     return out
 
 
@@ -522,6 +528,8 @@ SOURCES = {
     "S3-2": "[DN23]; Design Notes 31 (SF 3 every case, K 0.7 on L_t, F_bind 300 N); E, d_r, mu, masses ASSUMED",
     "S3-3": "SE-2; gameplan detail 1.3 S3-3; 1.3 open O11 (cross-record); Designer 1.3 (a) section 11",
 }
+
+RECORD_SET = ()   # 1.5 step 0 R4: no side file of an S3 revision is read downstream
 
 CHECKS = [("S3-1", s3_1), ("S3-2", s3_2), ("S3-3", s3_3)]
 

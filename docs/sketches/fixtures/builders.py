@@ -120,7 +120,10 @@ def draw_mini(P, spec, stack, mutate=None, title=None, labels=True, gear=None):
         fid = row["id"]
         z0, z1 = feats[fid]["z_min"], feats[fid]["z_max"]
         if row["kind"] == "gear":
-            (gear or sc.draw_gear_section)(ax, fid, P.get("gear.bore") / 2, P.get("gear.pitch_diameter") / 2, z0, z1)
+            if gear:   # a planted gear drawer keeps its six-argument form
+                gear(ax, fid, P.get("gear.bore") / 2, P.get("gear.pitch_diameter") / 2, z0, z1)
+            else:   # 1.5 step 0 R8: the face rise passed from the fixture (half the section height)
+                sc.draw_gear_section(ax, fid, P.get("gear.bore") / 2, P.get("gear.pitch_diameter") / 2, z0, z1, (z1 - z0) / 2)
             continue
         x0, x1 = _x_extents(P, fid, feats)
         if mutate is not None:
@@ -749,7 +752,7 @@ def k8_z2():
 def k8_b5():
     """SW-4: one gear section piece shifted 1 mm in x (mirror_about_axis)."""
     def gear(ax, fid, r_in, r_pitch, z0, z1):
-        right, left = sc.draw_gear_section(ax, fid, r_in, r_pitch, z0, z1)
+        right, left = sc.draw_gear_section(ax, fid, r_in, r_pitch, z0, z1, (z1 - z0) / 2)
         left.set_xy([(x + 1, z) for x, z in left.get_xy()])
     return mini_ctx(gear=gear)
 
@@ -829,7 +832,7 @@ def _ring_on_tube(shift=None):
         dz = (shift or {}).get(fid, 0)
         z0, z1 = f[fid]["z_min"] + dz, f[fid]["z_max"] + dz
         if fid == "gear":
-            sc.draw_gear_section(ax, fid, P.get("gear.bore") / 2, P.get("gear.pitch_diameter") / 2, z0, z1)
+            sc.draw_gear_section(ax, fid, P.get("gear.bore") / 2, P.get("gear.pitch_diameter") / 2, z0, z1, (z1 - z0) / 2)
         elif fid == "bearing":
             for s in (-1, 1):
                 sc.draw_rect(ax, fid, s * P.get("bearing.bore") / 2, s * P.get("bearing.od") / 2, z0, z1)
@@ -964,7 +967,7 @@ def _s1_draw_pose(P, spec, stack, pid):
             continue
         if row["kind"] == "gear" and row.get("axis") == "Z":
             r_out = P.get("gear.od") / 2 if P.has("gear.od") else P.get("gear.pitch_diameter") / 2
-            sc.draw_gear_section(ax, fid, P.get("gear.bore") / 2, r_out, z0, z1)
+            sc.draw_gear_section(ax, fid, P.get("gear.bore") / 2, r_out, z0, z1, (z1 - z0) / 2)
             continue
         if row.get("section"):
             _draw_section(ax, P, spec, stack, pid, row, z0, z1)

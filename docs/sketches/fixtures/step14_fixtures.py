@@ -423,8 +423,9 @@ def _m1(out, key, **kw):
 
 
 def m1c_z():
-    """M1C Z: one run into an empty folder, key beside it (outside the project root): four PNGs m1c_<token>.png, no other
-    file, four distinct tokens, four key entries naming the four roles."""
+    """M1C Z (1.5 step 0 R6, Step 1.4 gate D4): one run into an empty folder, key beside it (outside the project root): n
+    PNGs m1c_<token>.png (n in {4, 5, 6}) and no other file, n distinct tokens, the key's n and counts equal to its roles,
+    and the composition holds a side, a plan, a pass and a fail (counts only in the reason)."""
     t = _tmp()
     out, key = t / "out", t / "key.json"
     r = _m1(out, key)
@@ -432,17 +433,24 @@ def m1c_z():
         return _res("M1C", True, "no --m1-controls command", 1)
     rc, msgs, toks = r
     files = sorted(p.name for p in out.iterdir()) if out.is_dir() else []
-    k = json.loads(key.read_text(encoding="utf-8")) if key.is_file() else []
+    k = json.loads(key.read_text(encoding="utf-8")) if key.is_file() else {}
+    figs = k.get("figures", []) if isinstance(k, dict) else []
+    n = len(toks)
     iss = []
     if rc != 0:
         iss.append(f"exit {rc}: {msgs}")
-    if len(files) != 4 or not all(f.startswith("m1c_") and f.endswith(".png") for f in files):
-        iss.append(f"{len(files)} file(s) in the out folder, need four m1c_<token>.png")
-    if len(set(toks)) != 4 or len(k) != 4 or {e["token"] for e in k} != set(toks):
-        iss.append(f"{len(set(toks))} distinct token(s), {len(k)} key entr(ies)")
-    if {e.get("role") for e in k} != {"side_drill_tip_up", "side_correct", "plan_ccw", "plan_mirrored"}:
-        iss.append("key roles differ from the four control roles")
-    return _res("M1C", bool(iss), sc._summ(iss) if iss else "4 PNGs, 4 distinct tokens, 4 key entries, no other file", len(iss))
+    if n not in (4, 5, 6):
+        iss.append(f"{n} figure(s), not in 4 to 6")
+    if len(files) != n or not all(f.startswith("m1c_") and f.endswith(".png") for f in files):
+        iss.append(f"{len(files)} file(s) in the out folder, need {n} m1c_<token>.png")
+    if len(set(toks)) != n or len(figs) != n or {e.get("token") for e in figs} != set(toks):
+        iss.append(f"{len(set(toks))} distinct token(s), {len(figs)} key entr(ies)")
+    lint = cs.m1_key_issues(k) if hasattr(cs, "m1_key_issues") else ["no key lint"]
+    iss += lint
+    c = k.get("counts") or {} if isinstance(k, dict) else {}
+    if not lint and not all(c.get(x, 0) >= 1 for x in ("side", "plan", "PASS", "FAIL")):
+        iss.append("composition lacks a side, a plan, a pass or a fail")
+    return _res("M1C", bool(iss), sc._summ(iss) if iss else "n PNGs (n in 4 to 6), n distinct tokens, key counts equal to its roles, no other file", len(iss))
 
 
 def _nopath(m, *paths):
@@ -498,18 +506,28 @@ def m1c_z2_disjoint():
         return _res("M1C", True, "no --m1-controls command", 1)
     a, b = r
     sh = len(a & b)
-    return _res("M1C", sh > 0, f"token sets {len(a)} and {len(b)}, {sh} shared", int(sh > 0))
+    return _res("M1C", sh > 0, f"token sets of two runs: {'shared tokens present' if sh else 'disjoint'}", int(sh > 0))   # 1.5 R6: no count (n varies)
 
 
 def m1c_b4_fixed_token():
     """M1C B4: the token source pinned (a stand-in for a non-random generator): the two runs share tokens."""
-    seq = iter(["aaaaaa", "bbbbbb", "cccccc", "dddddd"] * 2)
-    r = _two_runs(token=lambda: next(seq))
+    pins = ["aaaaaa", "bbbbbb", "cccccc", "dddddd", "eeeeee", "ffffff"]   # 1.5 R6: restarts per run (n up to 6)
+    state = {"i": 0}
+
+    def tok():
+        v = pins[state["i"] % len(pins)]
+        state["i"] += 1
+        return v
+    t = _tmp()
+    a = _m1(t / "a", t / "ka.json", token=tok)
+    state["i"] = 0
+    b = _m1(t / "b", t / "kb.json", token=tok)
+    r = None if a is None or b is None else (set(a[2]), set(b[2]))
     if r is None:
         return _res("M1C", False, "no --m1-controls command", 0)
     a, b = r
     sh = len(a & b)
-    return _res("M1C", sh > 0, f"token sets overlap: {sh} shared of {len(a)} and {len(b)}", int(sh > 0))
+    return _res("M1C", sh > 0, f"token sets overlap: {'shared tokens present' if sh else 'none shared'}", int(sh > 0))   # 1.5 R6: no count
 
 
 # ======================================================================== R4: K4 rule (l) by class

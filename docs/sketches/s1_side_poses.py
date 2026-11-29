@@ -174,7 +174,7 @@ def draw_pose(P, spec, stack, pose):
 
     # bevel ring gear (teeth down, TP-2) on its hub; pinions toe inward; NEMA 23 bodies outboard
     z0, z1 = z("gear")
-    sc.draw_gear_section(ax, "gear", g("gear.bore") / 2, g("gear.od") / 2, z0, z1, hatch=HATCH_GEAR)
+    sc.draw_gear_section(ax, "gear", g("gear.bore") / 2, g("gear.od") / 2, z0, z1, (z1 - z0) / 2, hatch=HATCH_GEAR)   # R8: face rise half the section height, in the script
     z0, z1 = z("gear_hub")
     _sides(ax, "gear_hub", g("drill.tube_od") / 2, g("gear.bore") / 2, z0, z1)
     for fid in ("pinion_a", "pinion_b"):

@@ -2,7 +2,8 @@
 {id, result, reason, n_issues}: result "pass" = clean, "fail" = fires (check_sketch.run_control takes it as is).
 
 H1 controls run check_sketch.accept / stale_records / stale_diffs / write_record on temporary copies (a docs/ and a
-wip/ directory under tempfile), never on the live records. The record template is docs/sketches/s1_checks_r4.json,
+wip/ directory under tempfile), never on the live records. The record template is fixtures/record_tree/s1_checks_r4.json
+(1.5 step 0 R5: byte copy of docs/sketches/s1_checks_r4.json),
 read only, with its accepted fields removed and its keys_read values set from the live params and overlay, so the
 controls do not drift when the overlay changes. H5 controls read the live s1_spec.yaml through check_stack.
 """
@@ -24,6 +25,9 @@ import check_stack  # noqa: E402
 from sketch_loader import Params, load_spec  # noqa: E402
 
 NOTE = "Design Notes 24"
+# 1.5 step 0 R5 (ORCH-B class 2): the template records are byte copies of the accepted records in fixtures/record_tree/,
+# never the live record set (the live-record guard fails a control that opens one without reads_live)
+RECORD_TREE = HERE / "record_tree"
 PNG = "s1_pose_load_r4.png"
 
 
@@ -32,7 +36,7 @@ def _res(cid, fired, reason, n_issues):
 
 
 def _template(rev=4):
-    rec = json.loads((SK / "s1_checks_r4.json").read_text(encoding="utf-8"))
+    rec = json.loads((RECORD_TREE / "s1_checks_r4.json").read_text(encoding="utf-8"))   # 1.5 step 0 R5: frozen byte copy
     for k in ("accepted_note", "accepted_at", "superseded_by"):
         rec.pop(k, None)
     rec["accepted"], rec["rev"] = False, rev
@@ -48,8 +52,12 @@ def _template(rev=4):
 
 
 def _write(d, rec):
+    """The record, and (1.5 step 0 R4) a stand-in file for each name of the sketch's declared record set at its rev (the
+    S1 mass report), so a template record is a complete revision for --accept."""
     p = Path(d) / cs.record_name(rec["sketch"], rec["rev"])
     p.write_text(json.dumps(rec, indent=1), encoding="utf-8")
+    for n in (cs.record_set(rec["sketch"]) if hasattr(cs, "record_set") else None) or []:
+        (Path(d) / n.format(rev=rec["rev"])).write_text(json.dumps({"fixture": "record set stand-in"}), encoding="utf-8")
     return p
 
 
@@ -195,7 +203,10 @@ def _harness_wip(wip, mismatch=0):
     rows = [{"id": f"K0-B{i}", "match": "no" if i < mismatch else "yes"} for i in range(3)]
     ctrl = wip / cs.CONTROLS_RESULTS
     ctrl.parent.mkdir(parents=True, exist_ok=True)
-    ctrl.write_text(json.dumps({"controls": rows}, indent=1), encoding="utf-8")
+    data = {"controls": rows}
+    if hasattr(cs, "harness_sha256"):   # 1.5 step 0 R5: a results file of the live harness (fingerprint equal)
+        data = {"harness_sha256": cs.harness_sha256(), "controls": rows}
+    ctrl.write_text(json.dumps(data, indent=1), encoding="utf-8")
     (wip / cs.BASELINE).write_text(json.dumps({"s1": {"run2": "fixture"}}, indent=1), encoding="utf-8")
     return ctrl, wip / cs.BASELINE
 

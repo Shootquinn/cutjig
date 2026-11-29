@@ -77,3 +77,16 @@ def deps_b16_frozen_edited():
         r["edited"] = "one field"
         p.write_text(json.dumps(r), encoding="utf-8")
     return _lint_res(_LINT([], t) if _LINT else [], "lint absent")
+
+
+@_GUARD
+def deps_z7_empty_live_exemption():
+    """DEPS Z7 (1.5 step 0 R1 item 5; P0S-a section 1 FIX 1): cs.DEPS_EXEMPT set to {} (a planted empty live exemption, the
+    post-accept state), then the guarded DEPS-Z3 fixture: the guard swaps the frozen exemption in, so the S3 r7 record reads
+    exempt through its entry: clean. With the swap deleted it reads "s3_checks_r7.json: deps not recorded"."""
+    saved = s14.cs.DEPS_EXEMPT
+    s14.cs.DEPS_EXEMPT = {}
+    try:
+        return s14.deps_z3_s3_exempt()
+    finally:
+        s14.cs.DEPS_EXEMPT = saved

@@ -206,6 +206,9 @@ def s1_6(ctx):
                      measured=len(issues), threshold=0, n_issues=len(issues))
 
 
+RECORD_SET = ("s1_mass_report_r{rev}.json",)   # 1.5 step 0 R4: side files of a revision that a downstream check or deps entry reads
+# (S2 RPT through checks_s2.accepted_s1_mass_report; S2 deps certifier files); --accept s1 refuses without them
+
 CHECKS = [("S1-1", s1_1), ("S1-2", s1_2), ("S1-3", s1_3), ("S1-4", s1_4), ("S1-5a", s1_5a), ("S1-5b", s1_5b), ("S1-6", s1_6),
           ("S1-7", s1_7)]
 

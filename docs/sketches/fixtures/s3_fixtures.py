@@ -133,7 +133,7 @@ def _draw_section_row(ax, P, spec, stack, pid, row):
         return
     if kind == "gear" and row.get("axis") == "Z":
         r_out = P.get("gear.od") / 2 if P.has("gear.od") else P.get("gear.pitch_diameter") / 2
-        sc.draw_gear_section(ax, fid, P.get("gear.bore") / 2, r_out, z0, z1)
+        sc.draw_gear_section(ax, fid, P.get("gear.bore") / 2, r_out, z0, z1, (z1 - z0) / 2)
         return
     if fr.get("u"):
         u0, u1 = fr["u"]
@@ -519,7 +519,7 @@ def _records_dir(t, s1_mut=None, s2_mut=None):
     overlay (standing for S1 r8 / S2 r9 with the same K7 entries), each optionally mutated."""
     P = Params()
     for name, mut in (("s1_checks_r7.json", s1_mut), ("s2_checks_r5.json", s2_mut)):
-        rec = json.loads((SK / name).read_text(encoding="utf-8"))
+        rec = json.loads((HERE / "record_tree" / name).read_text(encoding="utf-8"))   # 1.5 step 0 R5: frozen byte copy
         rec.pop("superseded_by", None)
         rec["accepted"] = True
         for k, v in rec["keys_read"].items():

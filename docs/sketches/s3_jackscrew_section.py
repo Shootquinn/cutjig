@@ -189,7 +189,7 @@ def draw_section_row(ax, pz, spec, row):
                 _mirror(ax, fid, r0, r1, lo, hi)
         return
     if fid == "gear":
-        sc.draw_gear_section(ax, fid, g("gear.bore") / 2, g("gear.od") / 2, z0, z1)
+        sc.draw_gear_section(ax, fid, g("gear.bore") / 2, g("gear.od") / 2, z0, z1, (z1 - z0) / 2)   # R8: face rise in the script
         return
     if fid == "core_750":
         u0, u1 = f["depth"]
