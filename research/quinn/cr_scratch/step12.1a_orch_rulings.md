@@ -57,3 +57,13 @@ Human, 2026-11-28: "the flange goes on the top, aft, up surface of the back cap.
 ## R8 (back cap length; 2026-11-29)
 
 The PSRU planetary core re-measured from the STEP is 100.10 +/- 0.01 (MEASURED, step12.1a_intake/core_length_r6.json), not 99.7. The stack 12 + 2 + 100.10 + 2 + 12 = 128.10 fails T12a-13 by 0.11. The back cap is a new part: length 128.5 (DECLARED, orchestrator), end walls 12, axial gaps re-split to 2.2 each. Cap underside at z_F -128.5; outer barrel tip at z_F -928.5 (outer barrel 800 ASSUMED). Values downstream of the cap length are re-derived.
+
+## R9 (12.1a gate decisions; human, 2026-11-29, DECLARED)
+
+- Weight path (A): the drill pinions run on stub shafts in bronze bushings in support boxes on the ring (Design Notes 23 fallback). The drill mesh carries the drill weight. Tooth wear drop (0.139 per 0.1 mm of wear) is accepted. Ring underside tip + 840.5. Configuration (B), the thrust bearing under the back cap, is dropped; Sean's `bearing.*` has no role in the top end.
+- If a NEMA 23 gearbox is fitted later, the gearbox housing is supported in place of the pinion shafts (large output shaft). Spare motors and gearboxes on hand.
+- The 75 N motor shaft limit is moot under (A): motor overhung load is 0 N through the jaw couplings. Motor models stay the R5 placeholders.
+- Highest point 2041.25 over the soft 2000 is accepted (human is 203 cm).
+- Rod connects to the sun shaft: iris ratio 6 at the inner barrel, the point of moving from the current jig's single planetary to the compound.
+- NEMA 17 drive: they run only to hold sync with the drill. Drivers are the human's step-stick drivers ("AXXX") with Vref about 0.75 V on the trim pot. The NEMA 17 current item (rod reaction against the capped drill) is closed.
+- Core jam at the iris end stop: out of scope (iris is a separate project). Closed.
