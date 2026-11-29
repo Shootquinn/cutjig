@@ -2302,15 +2302,32 @@ def duplicate_ids(rows):
 # 1.5 step 0 R8 (S6-b, TP1.1-6): the drawing helpers a script calls take every geometric parameter from the script (keys
 # or arguments K1 scans); a default value in the helper is a number K1 never sees. {helper: geometric parameters}.
 GEOM_HELPERS = {"draw_gear_section": ("r_in", "r_out", "z0", "z1", "rise")}
+# 1.5 P0F (TP1.5-5): numeric defaults of sketch_common functions a script calls are refused unless listed here
+# {function: {parameter: reason}}; each is a tolerance or a sampling step, no geometry (AST scan of the four scripts' calls).
+HELPER_DEFAULT_EXEMPT = {"poly_chord": {"tol": "chord tolerance (data mm), not geometry"},
+                         "union_boundary": {"tol": "vertex merge tolerance, not geometry"},
+                         "sector_boundary": {"step": "arc sampling step (deg), not geometry"}}
 
 
 def helper_default_issues(tree):
-    """K1 premise (R8): for each GEOM_HELPERS helper the script calls, every geometric parameter of the helper as it
-    stands in this module has no default."""
+    """K1 premise (R8, TP1.5-5): for each GEOM_HELPERS helper the script calls, every geometric parameter of the helper as
+    it stands in this module has no default; and every sketch_common function the script calls (by name, as the call
+    set reads it) carries no numeric default outside HELPER_DEFAULT_EXEMPT."""
     import inspect
     called = {n.func.attr if isinstance(n.func, ast.Attribute) else getattr(n.func, "id", "")
               for n in ast.walk(tree) if isinstance(n, ast.Call)}
     out = []
+    g = globals()
+    for h in sorted(called):
+        fn = g.get(h)
+        if not inspect.isfunction(fn):   # a function the module holds by that name (one planted on it included)
+            continue
+        for p, q in inspect.signature(fn).parameters.items():
+            d = q.default
+            if (isinstance(d, (int, float)) and not isinstance(d, bool) and p not in HELPER_DEFAULT_EXEMPT.get(h, {})
+                    and not (h in GEOM_HELPERS and p in GEOM_HELPERS[h])):
+                out.append(f"{h}() parameter {p} defaults to {d!r} inside sketch_common (numeric default outside the K1 scan, "
+                           f"not in HELPER_DEFAULT_EXEMPT)")
     for h, params in GEOM_HELPERS.items():
         if h not in called:
             continue
@@ -2971,12 +2988,23 @@ def collinear_issues(ctx):
 # order, clip region, later Axes). Thresholds in mm on paper at the figure dpi, converted per Axes (equal-aspect premise,
 # collinear_scale); every message prints the px equivalent. Values DECLARED by the gate findings, for The Designer's
 # signature at P0D.
-NP_VERTEX_MM = 0.5     # (n2) least distance from a leader to a drawn vertex of another row
+# 1.5 P0F: values signed by The Designer at P0D (research/sean/cr_scratch/step1.5_designer_step0_signoff.md): n1 0.5 mm,
+# n2 corner 30 deg, n3 5 deg, 2.0756 mm and the straight-edge rule, o step 0.25 mm, p end 0.5 mm SIGNED; FIX N2-1 (n2 1.0 mm,
+# own-end radius NP_OTHER_MM), N3-1 (band 8.0 mm), P-1 (p other line 0.75 mm), O-1 (o2), N1-1 / TP1.5-4 (n1 side views).
+NP_VERTEX_MM = 1.0     # (n2) least distance from a leader to a drawn vertex of another row (P0D FIX N2-1)
 NP_EDGE_DEG = 5.0      # (n3) a leader inside another row's part within this angle of one of its straight edges
-NP_INSIDE_MM = 2.0756  # (n3) least run inside the part that counts (COLLINEAR_PAPER_RUN_MM, rule (l) R)
+NP_INSIDE_MM = 2.0756  # (n3) least run inside the part that counts (COLLINEAR_PAPER_RUN_MM, rule (l) R); (o2) least run
+NP_EDGE_BAND_MM = 8.0  # (n3) the run's median distance to that straight edge segment at most this (P0D FIX N3-1)
 NP_CROSS_MM = 0.5      # (n1) a leader crosses u = 0 when it reaches this far on both sides
+NP_N1_VIEWS = ("section_yz", "section_xz", "side_xz", "side_yz")   # (n1) views drawn about the drill axis u = 0 (N1-1, TP1.5-4)
 NP_END_MM = 0.5        # (p) the drawn end within this of its row's drawn ink
-NP_OTHER_MM = 1.0      # (p) no other row's drawn line within this of the drawn end
+NP_OTHER_MM = 0.75     # (p) no other row's drawn line within this of the drawn end; (n2) own-end radius (P0D FIX P-1, N2-1)
+NP_O2_GREY = 0.40      # (o2) least grey difference between the leader stroke and the face of the area under it (P0D FIX O-1)
+NP_O2_HATCH_DEG = 15.0  # (o2) a leader within this of a hatch direction of the area under it merges with it (P0D FIX O-1)
+# (o2) hatch directions (deg on paper) per hatch character; dot and circle hatches carry none (P0D FIX O-1). Premise: a
+# hatch character outside this table is refused (leader_premise_issues).
+NP_HATCH_DIRS = {"/": (45.0,), "\\": (135.0,), "|": (90.0,), "-": (0.0,), "+": (0.0, 90.0), "x": (45.0, 135.0),
+                 "X": (45.0, 135.0), ".": (), "o": (), "O": (), "*": ()}
 NP_STEP_MM = 0.25      # sample step along the drawn path (paper mm)
 NP_CORNER_DEG = 30.0   # (n2) a polygon vertex is a drawn vertex where the outline turns by at least this
 NP_STRAIGHT_DEG = 15.0  # (n3) an edge is straight when an end of it turns by at least this (a curve's chords turn less)
@@ -3000,11 +3028,36 @@ def _leader_arrowprops(props):
     return dict(props, shrinkA=LEADER_SHRINK_PT, shrinkB=LEADER_SHRINK_PT)
 
 
-def drawn_leader(ann, renderer):
-    """The drawn path of a label annotation's leader: display points (N x 2 array) after update_positions and the shrink
-    at the renderer's dpi, start (text end) first; None without an arrow."""
+def leader_piece_issue(ann):
+    """K4 premise (d) (TP1.5-1): the arrow of a label annotation is one open piece, the path drawn_leader reads: arrowstyle
+    '-' (no head, whose wings would join the shaft and move the end), a straight or polyline connection (Arc3 or Angle with
+    rad 0), the arrow patch visible, line width > 0 and alpha > 0. Returns the reason it is not, or None."""
+    from matplotlib.patches import ArrowStyle, ConnectionStyle
     ap = getattr(ann, "arrow_patch", None)
     if ap is None:
+        return None
+    st = ap.get_arrowstyle()
+    if not isinstance(st, ArrowStyle.Curve) or type(st) is not ArrowStyle.Curve:
+        return f"arrowstyle {type(st).__name__}, not '-' (one open piece)"
+    cn = ap.get_connectionstyle()
+    if not isinstance(cn, (ConnectionStyle.Arc3, ConnectionStyle.Angle)) or abs(float(getattr(cn, "rad", 0.0) or 0.0)) > 1e-12:
+        return f"connection {type(cn).__name__} rad {getattr(cn, 'rad', None)}, not straight or polyline"
+    if not ap.get_visible():
+        return "arrow patch not visible"
+    if not ap.get_linewidth() > 0:
+        return "arrow line width 0"
+    al = ap.get_alpha()
+    if al is not None and not al > 0:
+        return "arrow alpha 0"
+    return None
+
+
+def drawn_leader(ann, renderer):
+    """The drawn path of a label annotation's leader: display points (N x 2 array) after update_positions and the shrink
+    at the renderer's dpi, start (text end) first; None without an arrow, or when the arrow is not one open piece
+    (leader_piece_issue; the premise lint names it)."""
+    ap = getattr(ann, "arrow_patch", None)
+    if ap is None or leader_piece_issue(ann) is not None:
         return None
     ann.update_positions(renderer)
     old = ap._dpi_cor
@@ -3139,6 +3192,24 @@ def leader_premise_issues(ctx):
             xt = getattr(t, "xyann", None)
             if xt is not None and (abs(xt[0] - t.xy[0]) > 1e-9 or abs(xt[1] - t.xy[1]) > 1e-9) and getattr(t, "arrow_patch", None) is None:
                 out.append(f"{pose}/{g}: label off its anchor without a drawn leader (K4 premise of (n) to (p))")
+            why = leader_piece_issue(t)   # (d) TP1.5-1
+            if why:
+                out.append(f"{pose}/{g}: leader not one open piece: {why} (K4 premise of (n) to (p))")
+        # (o2) premise (P0D FIX O-1): one leader stroke (colour, line width) per figure; hatch characters from NP_HATCH_DIRS
+        strokes = {}
+        for t in ax.texts:
+            g = t.get_gid() or ""
+            ap = getattr(t, "arrow_patch", None)
+            if g.startswith("label:") and ap is not None:
+                strokes.setdefault((tuple(round(float(c), 4) for c in ap.get_edgecolor()), round(float(ap.get_linewidth()), 4)), []).append(g)
+        if len(strokes) > 1:
+            out.append(f"{pose}: {len(strokes)} leader strokes in one figure: " +
+                       "; ".join(f"{k[0]} lw {k[1]} ({v[0]})" for k, v in sorted(strokes.items())) + " (K4 premise of (o2))")
+        for a in artists(ax):
+            h = a.get_hatch() if isinstance(a, Patch) else None
+            bad = sorted(set(ch for ch in (h or "") if ch not in NP_HATCH_DIRS))
+            if bad and a.get_gid():
+                out.append(f"{pose}/{a.get_gid()}: hatch {h!r} holds {bad}, outside the (o2) hatch table (K4 premise of (o2))")
     return out
 
 
@@ -3149,22 +3220,75 @@ def _later_axes(fig, ax):
     return idx[idx.index(ax) + 1:] if ax in idx else []
 
 
+def _clip_ok(a, ax, P):
+    """(TP1.5-3 b) Bool array: points P (data, N x 2) inside the artist's Axes clip box when clipping is on (matplotlib
+    clips an added Patch to the Axes box; get_clip_path() is then None, so drawn_region alone counts a part lying past the
+    Axes limits as drawn)."""
+    P = np.asarray(P, dtype=float).reshape(-1, 2)
+    if not a.get_clip_on():
+        return np.ones(len(P), dtype=bool)
+    bb = a.get_clip_box()
+    if bb is None:
+        return np.ones(len(P), dtype=bool)
+    Dp = ax.transData.transform(P)
+    e = 1e-6
+    return (Dp[:, 0] >= bb.x0 - e) & (Dp[:, 0] <= bb.x1 + e) & (Dp[:, 1] >= bb.y0 - e) & (Dp[:, 1] <= bb.y1 + e)
+
+
+def _np_drawn(a, ax, S, polys=None):
+    """Bool array: samples S (data) inside the area artist a as drawn: rings (even-odd), clip region and Axes clip box."""
+    S = np.asarray(S, dtype=float).reshape(-1, 2)
+    polys = polys if polys is not None else artist_polys(a)
+    m = in_drawn_np(a, polys, S[:, 0], S[:, 1])
+    if m.any():
+        m &= _clip_ok(a, ax, S)
+    return m
+
+
+def _grey(rgba):
+    """Grey of a colour composited over white paper (0.299 R + 0.587 G + 0.114 B; P0D FIX O-1)."""
+    r, g, b, al = (float(c) for c in rgba)
+    al = 1.0 if al is None else al
+    y = 0.299 * r + 0.587 * g + 0.114 * b
+    return y * al + (1.0 - al)
+
+
+def hatch_dirs(h):
+    """(o2) Directions (deg) of a hatch string from NP_HATCH_DIRS (characters outside the table carry none; the premise
+    lint refuses them)."""
+    return sorted(set(d for ch in (h or "") for d in NP_HATCH_DIRS.get(ch, ())))
+
+
+def _dir_off(theta, d):
+    """Least angle (deg, 0 to 90) between a line at theta and a line at d."""
+    x = abs((theta - d) % 180.0)
+    return min(x, 180.0 - x)
+
+
 def leader_drawn_issues(ctx):
     """K4 (n) to (p) on the drawn leader of every label annotation (gid label:<id>) of every Axes of the context, on a
     script-drawn figure (the context's script or its parent's):
-    (n1) section views (section_yz, section_xz): the drawn leader crosses u = 0 (reaches NP_CROSS_MM on both sides);
-    (n2) the drawn leader passes within NP_VERTEX_MM of a drawn vertex of another row (drawn_vertices), a vertex within
-         NP_VERTEX_MM of its own drawn end excepted;
+    (n1) views drawn about the drill axis (NP_N1_VIEWS: section_yz, section_xz, side_xz, side_yz; P0D FIX N1-1, TP1.5-4):
+         the drawn leader crosses u = 0 (the view's horizontal data coordinate; reaches NP_CROSS_MM on both sides);
+    (n2) the drawn leader passes within NP_VERTEX_MM of a drawn vertex of another row (drawn_vertices, inside the Axes
+         clip box), a vertex within NP_OTHER_MM of its own drawn end excepted (P0D FIX N2-1);
     (n3) the drawn leader runs inside a drawn part of another row (an artist whose boundary is drawn: strokes_boundary,
-         as drawn: rings and clip region) over at least NP_INSIDE_MM, within NP_EDGE_DEG of one of that part's straight
-         edges (straight_edges), at any distance;
-    (o)  a sample of the drawn leader (every NP_STEP_MM) lies under a filled or hatched artist of another row that renders
-         above it (higher zorder, or equal zorder drawn later), or under an Axes drawn after its own (its background or a
-         filled or hatched artist of it);
+         as drawn: rings, clip region and Axes clip box) over at least NP_INSIDE_MM, within NP_EDGE_DEG of one of that
+         part's straight edges (straight_edges) whose segment lies within NP_EDGE_BAND_MM of the run (median sample
+         distance; P0D FIX N3-1);
+    (o)  a sample of the drawn leader (every NP_STEP_MM) lies, inside the artist's drawn region, under an opaque fill
+         (rendered alpha at least OPAQUE_ALPHA, the renderer rule) or a hatch of another row that renders above it (higher
+         zorder, or equal zorder drawn later), or under an Axes drawn after its own (its background or such an artist of
+         it) (TP1.5-2, TP1.5-3); premise: no fill of rendered alpha in (TRANSLUCENT_MAX, OPAQUE_ALPHA) renders above a
+         leader sample;
+    (o2) over at least NP_INSIDE_MM the topmost area drawn below the leader (fill or hatch, every row; judged when it is
+         another row's) has a face grey within NP_O2_GREY of the leader's stroke grey, or a hatch direction within
+         NP_O2_HATCH_DEG of the leader (P0D FIX O-1);
     (p)  the drawn end lies within NP_END_MM of its row's drawn ink (ink_distance), and no drawn line of another row (a
-         Line2D, a Collection, or an edge of a Patch whose boundary is drawn) lies within NP_OTHER_MM of it.
-    One issue per leader and clause (per leader and other row for n2, n3, o). Thresholds in paper mm at the figure dpi,
-    the px equivalent printed."""
+         Line2D, a Collection, or an edge of a Patch whose boundary is drawn; inside its clip region and Axes clip box)
+         lies within NP_OTHER_MM of it (P0D FIX P-1).
+    One issue per leader and clause (per leader and other row for n2, n3, o, o2). Thresholds in paper mm at the figure
+    dpi, the px equivalent printed."""
     sp = getattr(ctx, "script_paths", None) or getattr(getattr(ctx, "parent", None), "script_paths", None)
     if not sp:
         return []
@@ -3182,11 +3306,17 @@ def leader_drawn_issues(ctx):
         px = lambda v: v * f                    # noqa: E731  paper mm -> px
         renderer = rf.canvas.get_renderer()
         inv = ax.transData.inverted()
-        section = ctx.view in ("section_yz", "section_xz")
+        section = ctx.view in NP_N1_VIEWS
         rank = _rank(ax)
         kids = ax.get_children()
         arts = [a for a in artists(ax) if a.get_gid() and a.get_visible()]
         later = _later_axes(rf, ax)
+        polys_of = {}
+
+        def polys(a):
+            if id(a) not in polys_of:
+                polys_of[id(a)] = artist_polys(a)
+            return polys_of[id(a)]
         for t in ax.texts:
             g = t.get_gid() or ""
             if not g.startswith("label:") or not hasattr(t, "xy"):
@@ -3206,10 +3336,10 @@ def leader_drawn_issues(ctx):
                 lo, hi = float(path[:, 0].min()), float(path[:, 0].max())
                 if lo < -tu and hi > tu:
                     m = to_mm(min(-lo, hi))
-                    out.append(f"{pose}/{fid}: drawn leader crosses u = 0 (u {lo:.1f} to {hi:.1f}; {m:.2f} mm, {px(m):.1f} px past it on the shorter side) (K4 n1)")
+                    out.append(f"{pose}/{fid}: drawn leader crosses u = 0 (u {lo:.1f} to {hi:.1f}; {m:.2f} mm, {px(m):.1f} px past it on the shorter side) (K4 n1, {ctx.view})")
             # (n2)
             best = {}
-            lim, own = mm(NP_VERTEX_MM), mm(NP_VERTEX_MM)
+            lim, own = mm(NP_VERTEX_MM), mm(NP_OTHER_MM)
             pb = (path[:, 0].min() - lim, path[:, 0].max() + lim, path[:, 1].min() - lim, path[:, 1].max() + lim)
             for a in arts:
                 ga = a.get_gid()
@@ -3217,6 +3347,9 @@ def leader_drawn_issues(ctx):
                     continue
                 vs = [v for v in drawn_vertices(a) if pb[0] <= v[0] <= pb[1] and pb[2] <= v[1] <= pb[3]
                       and math.hypot(v[0] - end[0], v[1] - end[1]) > own]
+                if vs:
+                    ok = _clip_ok(a, ax, vs)
+                    vs = [v for v, k in zip(vs, ok) if k]
                 if not vs:
                     continue
                 V = np.asarray(vs)
@@ -3235,79 +3368,154 @@ def leader_drawn_issues(ctx):
             Sx = np.asarray(S)
             sb = (Sx[:, 0].min(), Sx[:, 0].max(), Sx[:, 1].min(), Sx[:, 1].max())
             step_d = mm(NP_STEP_MM)
+
+            def near_box(a):
+                qs = [q for q in polys(a) if len(q) >= 3]
+                if not qs:
+                    return None
+                xs = [p[0] for q in qs for p in q]
+                ys = [p[1] for q in qs for p in q]
+                if max(xs) < sb[0] or min(xs) > sb[1] or max(ys) < sb[2] or min(ys) > sb[3]:
+                    return None
+                return qs
             # (n3)
             found3 = {}
             for a in arts:
                 ga = a.get_gid()
                 if _own_gid(ga, fid) or not strokes_boundary(a):
                     continue
-                polys = [q for q in artist_polys(a) if len(q) >= 3]
-                if not polys:
+                qs = near_box(a)
+                if qs is None:
                     continue
-                xs = [p[0] for q in polys for p in q]
-                ys = [p[1] for q in polys for p in q]
-                if max(xs) < sb[0] or min(xs) > sb[1] or max(ys) < sb[2] or min(ys) > sb[3]:
-                    continue
-                edges = [e for q in polys for e in straight_edges(q, mm(NP_INSIDE_MM))]
+                edges = [e for q in qs for e in straight_edges(q, mm(NP_INSIDE_MM))]
                 if not edges:
                     continue
-                inside = [in_drawn(a, q, polys) for q in S]
-                runs, cur, cseg = [], 0, None
+                inside = list(_np_drawn(a, ax, Sx, qs))
+                runs, cur, cseg = [], [], None
                 for k, ins in enumerate(inside):
                     if ins and (cseg is None or seg[k] == cseg):
-                        cur += 1
+                        cur.append(k)
                         cseg = seg[k]
                     else:
                         if cur:
                             runs.append((cur, cseg))
-                        cur, cseg = (1, seg[k]) if ins else (0, None)
+                        cur, cseg = ([k], seg[k]) if ins else ([], None)
                 if cur:
                     runs.append((cur, cseg))
-                for cnt, si in runs:
-                    L = (cnt - 1) * step_d
+                for ks, si in runs:
+                    L = (len(ks) - 1) * step_d
                     if L < mm(NP_INSIDE_MM):
                         continue
                     p0, p1 = path[si], path[si + 1]
-                    ang = min(_angle_off(p0, p1, e0, e1) for e0, e1 in edges)
-                    if ang <= NP_EDGE_DEG:
+                    Pr = Sx[ks]
+                    cand = []
+                    for e0, e1 in edges:
+                        ang = _angle_off(p0, p1, e0, e1)
+                        if ang <= NP_EDGE_DEG:
+                            cand.append((float(np.median(_seg_pts_dist(Pr, e0, e1))), ang))
+                    band = [c for c in cand if c[0] <= mm(NP_EDGE_BAND_MM)]
+                    if band:
+                        dist, ang = min(band)
                         row = ga.split(":")[0]
                         if row not in found3 or L > found3[row][0]:
-                            found3[row] = (L, ang)
-            for row, (L, ang) in sorted(found3.items()):
-                m = to_mm(L)
-                out.append(f"{pose}/{fid}: drawn leader runs {m:.1f} mm ({px(m):.0f} px) inside the part of {row} within {ang:.1f} deg of its edge "
-                           f"(K4 n3, {NP_EDGE_DEG:g} deg, any distance)")
-            # (o)
+                            found3[row] = (L, ang, dist)
+            for row, (L, ang, dist) in sorted(found3.items()):
+                m, dm = to_mm(L), to_mm(dist)
+                out.append(f"{pose}/{fid}: drawn leader runs {m:.1f} mm ({px(m):.0f} px) inside the part of {row} within {ang:.1f} deg of its edge, "
+                           f"{dm:.2f} mm ({px(dm):.0f} px) from it (K4 n3, {NP_EDGE_DEG:g} deg, band {NP_EDGE_BAND_MM:g} mm)")
+            # (o) and its premise
             lz = (t.get_zorder(), max(i for i, k in enumerate(kids) if k is t))
-            over = {}
+            over, transl = {}, {}
             for a in arts:
                 ga = a.get_gid()
                 if _own_gid(ga, fid) or not is_area(a) or rank[id(a)] <= lz:
                     continue
-                polys = artist_polys(a)
-                n_ = sum(1 for q in S if in_drawn(a, q, polys))
-                if n_:
+                al = fill_alpha(a)
+                hides = is_opaque(a) or bool(a.get_hatch())
+                tr = TRANSLUCENT_MAX + 1e-9 < al < OPAQUE_ALPHA - 1e-9
+                if not hides and not tr:
+                    continue
+                n_ = int(_np_drawn(a, ax, Sx, polys(a)).sum())
+                if n_ and hides:
                     over[ga.split(":")[0]] = over.get(ga.split(":")[0], 0) + n_
+                if n_ and tr:
+                    transl[ga.split(":")[0]] = al
             for ax2 in later:
                 aid = getattr(ax2, "sketch_axes", None) or "Axes"
                 inv2 = ax2.transData.inverted()
                 bb = ax2.get_window_extent(renderer)
-                inb = [(bb.x0 <= x <= bb.x1 and bb.y0 <= y <= bb.y1) for x, y in disp_samples(disp, f * NP_STEP_MM)]
-                D2 = inv2.transform(disp_samples(disp, f * NP_STEP_MM))
+                DS = disp_samples(disp, f * NP_STEP_MM)
+                inb = np.asarray([(bb.x0 <= x <= bb.x1 and bb.y0 <= y <= bb.y1) for x, y in DS])
+                D2 = inv2.transform(DS)
                 fc = ax2.patch.get_facecolor()
-                if ax2.patch.get_visible() and fc is not None and fc[3] > 0 and any(inb):
-                    over[f"{aid} Axes background"] = sum(inb)
+                if ax2.patch.get_visible() and fc is not None and fc[3] > 0 and inb.any():
+                    over[f"{aid} Axes background"] = int(inb.sum())
                 for a in artists(ax2):
-                    if not a.get_gid() or not a.get_visible() or not is_area(a):
+                    if not a.get_gid() or not a.get_visible() or not is_area(a) or not (is_opaque(a) or a.get_hatch()):
                         continue
-                    polys = artist_polys(a)
-                    n_ = sum(1 for k, q in enumerate(D2) if inb[k] and in_drawn(a, (float(q[0]), float(q[1])), polys))
+                    n_ = int((inb & _np_drawn(a, ax2, D2, artist_polys(a))).sum())
                     if n_:
                         key = f"{a.get_gid().split(':')[0]} ({aid})"
                         over[key] = over.get(key, 0) + n_
             for row, n_ in sorted(over.items()):
                 m = n_ * NP_STEP_MM
                 out.append(f"{pose}/{fid}: drawn leader runs under {row} over about {m:.1f} mm ({px(m):.0f} px) (K4 o)")
+            for row, al in sorted(transl.items()):
+                out.append(f"{pose}/{fid}: a fill of {row} at rendered alpha {al:.2f} renders above the drawn leader "
+                           f"(between {TRANSLUCENT_MAX} and {OPAQUE_ALPHA}) (K4 premise of (o))")
+            # (o2) contrast against the topmost area below the leader
+            ap = t.arrow_patch
+            lg = _grey(ap.get_edgecolor())
+            below = []
+            for a in arts:
+                if not is_area(a) or rank[id(a)] >= lz:
+                    continue
+                qs = near_box(a)
+                if qs is None:
+                    continue
+                m_ = _np_drawn(a, ax, Sx, polys(a))
+                if m_.any():
+                    below.append((rank[id(a)], a, m_))
+            below.sort(key=lambda x: x[0])
+            top = [None] * len(S)
+            for _, a, m_ in below:   # later (higher rank) overwrites: the topmost area at each sample
+                for k in np.nonzero(m_)[0]:
+                    top[k] = a
+            bad = []
+            for k, a in enumerate(top):
+                why = None
+                if a is not None and not _own_gid(a.get_gid(), fid):
+                    si = seg[k]
+                    dd = path[si + 1] - path[si]   # equal-aspect premise: data direction is paper direction
+                    th = math.degrees(math.atan2(float(dd[1]), float(dd[0])))
+                    hd = [d for d in hatch_dirs(a.get_hatch()) if _dir_off(th, d) <= NP_O2_HATCH_DEG]
+                    if hd:
+                        why = ("hatch", a.get_hatch(), min(_dir_off(th, d) for d in hd))
+                    elif fill_alpha(a) > 0 and abs(_grey(a.get_facecolor()) - lg) < NP_O2_GREY:
+                        why = ("fill", None, abs(_grey(a.get_facecolor()) - lg))
+                bad.append((a.get_gid().split(":")[0], why) if why else None)
+            found2 = {}
+            k = 0
+            while k < len(bad):
+                if bad[k] is None:
+                    k += 1
+                    continue
+                row, kind = bad[k][0], bad[k][1][0]
+                j = k
+                while j + 1 < len(bad) and bad[j + 1] is not None and bad[j + 1][0] == row and bad[j + 1][1][0] == kind:
+                    j += 1
+                L = j - k   # sample steps
+                Lm = L * NP_STEP_MM
+                if Lm >= NP_INSIDE_MM - 1e-9 and ((row, kind) not in found2 or Lm > found2[(row, kind)][0]):
+                    found2[(row, kind)] = (Lm, bad[k][1])
+                k = j + 1
+            for (row, kind), (Lm, why) in sorted(found2.items()):
+                if kind == "fill":
+                    out.append(f"{pose}/{fid}: drawn leader runs {Lm:.1f} mm ({px(Lm):.0f} px) over the fill of {row} at grey difference {why[2]:.2f} "
+                               f"(K4 o2, fill, least {NP_O2_GREY})")
+                else:
+                    out.append(f"{pose}/{fid}: drawn leader runs {Lm:.1f} mm ({px(Lm):.0f} px) over the hatch {why[1]!r} of {row} within {why[2]:.1f} deg of its direction "
+                               f"(K4 o2, hatch, {NP_O2_HATCH_DEG:g} deg)")
             # (p)
             ink = ink_pieces(ax, fid)
             if ink:
@@ -3324,9 +3532,9 @@ def leader_drawn_issues(ctx):
                 if isinstance(a, Patch):
                     if not strokes_boundary(a):
                         continue
-                    rings = [list(q) + [q[0]] for q in artist_polys(a) if len(q) >= 2]
+                    rings = [list(q) + [q[0]] for q in polys(a) if len(q) >= 2]
                 elif isinstance(a, (Line2D, Collection)):
-                    rings = [list(q) for q in artist_polys(a) if len(q) >= 2]
+                    rings = [list(q) for q in polys(a) if len(q) >= 2]
                 else:
                     continue
                 reg = drawn_region(a)
@@ -3336,6 +3544,8 @@ def leader_drawn_issues(ctx):
                         if dd < mm(NP_OTHER_MM):
                             c = _closest_on(end, q[i], q[i + 1])
                             if reg is not None and not reg.contains(c):
+                                continue
+                            if not _clip_ok(a, ax, [c])[0]:
                                 continue
                             row = ga.split(":")[0]
                             near[row] = min(near.get(row, dd), dd)

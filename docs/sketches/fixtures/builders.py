@@ -2077,12 +2077,83 @@ def _mod_name_file(m):
     return d.get("__name__"), d.get("__file__"), d
 
 
+_SOURCE_CONSTS = {}
+_CONST_SNAPSHOT = {}
+_IMMUTABLE = (int, float, str, bytes, bool, tuple, frozenset, type(None))   # {module file: {NAME: repr}} of UPPER_CASE names not literal in the source, taken at first sight
+
+
+def _is_const_name(k):
+    return k.isupper() and not k.startswith("_") and any(c.isalpha() for c in k)
+
+
+def _source_consts(path):
+    """{NAME: value} of every top-level UPPER_CASE name the module source assigns a literal (ast.literal_eval; a negative
+    number or a tuple, list, dict or set of literals included), keyed by the file's SHA-256 (1.5 P0F, SE FIX 1 a)."""
+    import ast
+    import hashlib
+    raw = Path(path).read_bytes()
+    k = (str(path), hashlib.sha256(raw).hexdigest())
+    if k not in _SOURCE_CONSTS:
+        out, assigned = {}, set()
+        for n in ast.parse(raw).body:
+            tg = n.targets if isinstance(n, ast.Assign) else ([n.target] if isinstance(n, ast.AnnAssign) and n.value is not None else [])
+            for t in tg:
+                if isinstance(t, ast.Name) and _is_const_name(t.id):
+                    if t.id in assigned:
+                        out.pop(t.id, None)   # assigned twice: not a literal constant
+                        continue
+                    assigned.add(t.id)
+                    try:
+                        out[t.id] = ast.literal_eval(n.value)
+                    except (ValueError, TypeError, SyntaxError, RecursionError):
+                        pass
+        _SOURCE_CONSTS[k] = out
+    return _SOURCE_CONSTS[k]
+
+
+def patched_constants(mods):
+    """b1 (iii) for module-level constants (1.5 P0F, SE FIX 1 a): [<module>.<NAME>] for every UPPER_CASE name whose value
+    differs from the literal its source assigns (_source_consts), or, for a name the source does not assign a literal,
+    from the repr taken when the guard first saw the module. A fixture that sets sc.LEADER_SHRINK_PT (or any constant a
+    drawing reads) bypasses the disk."""
+    out = []
+    for m in mods:
+        name, f, d = _mod_name_file(m)
+        if not f or not Path(f).is_file():
+            continue
+        lit = _source_consts(f)
+        short = Path(f).stem
+        snap = _CONST_SNAPSHOT.setdefault(str(f), None)
+        cur = {}
+        for k, v in list(d.items()):
+            if not _is_const_name(k) or not isinstance(v, _IMMUTABLE):   # lists and dicts are process state or tables
+                continue
+            if k in lit:
+                try:
+                    same = type(v) is type(lit[k]) and v == lit[k]
+                except Exception:  # noqa: BLE001
+                    same = False
+                if not same:
+                    out.append(f"{short}.{k}")
+            else:
+                try:
+                    cur[k] = repr(v)
+                except Exception:  # noqa: BLE001
+                    continue
+        if snap is None:
+            _CONST_SNAPSHOT[str(f)] = cur
+        else:
+            out += [f"{short}.{k}" for k, r in cur.items() if k in snap and snap[k] != r]
+    return sorted(out)
+
+
 def patched_callables(mods):
     """b1 (iii), the patch guard: [<module>.<name>] for every top-level function of a module whose current object differs
     from the one its source defines: (name, __module__, __qualname__, code digest) against the module source compiled
-    fresh. A closure or another module's function set in place of a defined function (the k8_b51 form) is patched."""
+    fresh. A closure or another module's function set in place of a defined function (the k8_b51 form) is patched.
+    1.5 P0F (SE FIX 1 a): a module-level constant changed from its source value is patched too (patched_constants)."""
     import inspect
-    out = []
+    out = patched_constants(mods)
     for m in mods:
         name, f, d = _mod_name_file(m)
         if not f or not Path(f).is_file():
@@ -2137,7 +2208,7 @@ def disk_status(name, files, mods=()):
 PREBUILD_WAIT = 1200.0   # s: a worker waits this long for a prebuild holding the lock, then builds itself
 
 
-def _disk_blob(name, files, mods, make):
+def _disk_blob(name, files, mods, make, wait=None):
     """b1 (ii) to (iv): the pickled drawing from the disk cache under CUTJIG_DRAW_CACHE (the run's temporary root), one
     builder per key under an O_EXCL lock; the patch guard bypasses the disk; a worker finding the lock held waits for the
     blob and builds itself only after the holder failed (marker <key>.failed) or PREBUILD_WAIT ran out."""
@@ -2161,14 +2232,16 @@ def _disk_blob(name, files, mods, make):
         fd = os.open(str(lock_p), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except FileExistsError:
         t0 = time.time()
-        while time.time() - t0 < PREBUILD_WAIT:
+        why = "lock wait timed out"
+        while time.time() - t0 < (PREBUILD_WAIT if wait is None else wait):
             if blob_p.is_file():
                 DRAW_LOG.append(f"hit {name} (waited)")
                 return blob_p.read_bytes()
             if fail_p.is_file():
+                why = "lock holder failed"
                 break
             time.sleep(0.2)
-        DRAW_LOG.append(f"miss {name} (built here: lock holder failed or timed out)")
+        DRAW_LOG.append(f"miss {name} (built here: {why})")
         return pickle.dumps(_timed(make), protocol=pickle.HIGHEST_PROTOCOL)
     os.close(fd)
     DRAW_LOG.append(f"miss {name}")
@@ -2197,6 +2270,11 @@ def draw_cache(name, files, make, mods=()):
     key = (name,) + tuple(hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in
                           [default_params_path(), default_overlay_path()] + [Path(f) for f in files])
     key += tuple(_fingerprint(m) for m in (sc, check_stack, globals()) + tuple(mods))
+    if patched_constants((sc, check_stack, globals()) + tuple(mods)):   # 1.5 P0F (SE FIX 1 a): a patched constant is no
+        P, spec, stack, figs = pickle.loads(_disk_blob(name, files, mods, make))   # cached drawing (disk bypass logged)
+        for f in figs.values():
+            FigureCanvasAgg(sc.real_figure(f))
+        return P, spec, stack, figs
     blob = _DRAW_CACHE.get(key)
     if blob is None:
         blob = _disk_blob(name, files, mods, make)

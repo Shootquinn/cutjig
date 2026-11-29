@@ -537,7 +537,8 @@ def _live_draw(s, remedy=False):
 
 
 def _np_select(iss, clause, row=None, pose=None):
-    return [m for m in iss if f"(K4 {clause}" in m and (row is None or f"/{row}: " in m) and (pose is None or m.startswith(f"{pose}/"))]
+    # 1.5 P0F: the clause tag ends at ")" or "," ("(K4 o)" is not "(K4 o2, ...")
+    return [m for m in iss if (f"(K4 {clause})" in m or f"(K4 {clause}," in m) and (row is None or f"/{row}: " in m) and (pose is None or m.startswith(f"{pose}/"))]
 
 
 def _np_b(s, clause, row, pose=None, axes=None):
@@ -642,9 +643,22 @@ def k4np_z_n1():
     return _res("K4", bool(iss), sc._summ(iss) if iss else "remedied live S4, u > 0 routes: no K4 n1 firing", len(iss))
 
 
+NP_S4_N2_TRUE = ("core_seat", "washer")   # 1.5 P0F: the two carrier leaders that touch a corner at 1.0 mm (P0D crops)
+
+
 def k4np_z_n2():
-    """K4 (n2) Z: S4 figure 1 (carrier) drawn with the remedy: no leader within 0.5 mm of another row's drawn vertex."""
-    iss = _np_select(_np_issues(_live_draw("s4", remedy=True), "section"), "n2", pose=NP_S4_FIG1)
+    """K4 (n2) Z: S4 figure 1 (carrier) drawn with the remedy, the two leaders the P0D crops read as touching a corner
+    (core stop 0.56 mm, washer 0.73 mm: true firings at 1.0 mm, P0D FIX N2-1) removed: no other leader within 1.0 mm of
+    another row's drawn vertex."""
+    c = _live_draw("s4", remedy=True)
+    for aid, cc in _axes_ctxs(c):
+        for pose, fig in cc.figs.items():
+            if pose != NP_S4_FIG1:
+                continue
+            for t in list(fig.axes[0].texts):
+                if (t.get_gid() or "") in tuple("label:" + r for r in NP_S4_N2_TRUE):
+                    t.remove()
+    iss = _np_select(_np_issues(c, "section"), "n2", pose=NP_S4_FIG1)
     return _res("K4", bool(iss), sc._summ(iss) if iss else "remedied live S4 carrier: no K4 n2 firing", len(iss))
 
 
@@ -689,10 +703,10 @@ def _plan(case):
         L = math.hypot(dx, dy)
         m = (anc[0] + dx * 0.5 - dy / L * 0.3, anc[1] + dy * 0.5 + dx / L * 0.3)   # 0.3 data mm off the line
         sc.draw("tab", Rectangle((m[0] - 8, m[1]), 8, 8, fill=False, edgecolor="k", zorder=2), ax)   # corner m, square away
-    if case == "n3":   # the text moved so the leader runs along the plate inside it, parallel to its top edge
-        anc = (100.0, 120.0)
-        txt = (260.0, 120.0 + 1e-6)
-        sc.draw("boss", Rectangle((90, 110), 20, 10, fill=False, edgecolor="k", zorder=2), ax)
+    if case == "n3":   # the text moved so the leader runs along the plate inside it, parallel to its top edge, 4 data mm
+        anc = (100.0, 196.0)   # below it (1.5 P0F: inside the 8.0 mm band of P0D FIX N3-1; was 80 data mm, y 120)
+        txt = (260.0, 196.0 + 1e-6)
+        sc.draw("boss", Rectangle((90, 186), 20, 10, fill=False, edgecolor="k", zorder=2), ax)
     if case == "o":
         sc.draw("cover", Rectangle((150, 140), 40, 40, fill=True, facecolor="0.5", edgecolor="k", zorder=200), ax)
     if case == "n1":   # the same figure; n1 judges section views only

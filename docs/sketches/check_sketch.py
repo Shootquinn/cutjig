@@ -1505,18 +1505,26 @@ def downstream_side_files(s, docs, wip):
 
 def record_set_issues(s, k, base, docs, wip):
     """--accept precondition (R4): every file of the declared record set at rev k present in base (wip/, or docs/ for an
-    in-place accept); a sketch without a declaration is refused when a downstream deps entry names a side file of it."""
+    in-place accept); a downstream deps entry naming a side file of the sketch that matches no declared pattern (at any
+    rev) is refused, with or without a declaration (1.5 P0F, SE FIX 4: the ORCH-B class)."""
     decl = record_set(s, docs)
+    ds = downstream_side_files(s, docs, wip)
     if decl is None:
-        ds = downstream_side_files(s, docs, wip)
         return [f"{s} declares no record set (checks_{s}.py RECORD_SET) and {r} deps names its side file {f}" for r, f in ds]
-    return [f"record set of {s} r{k}: {n.format(rev=k)} absent in {Path(base).name}/" for n in decl
-            if not (Path(base) / n.format(rev=k)).is_file()]
+    pats = [re.compile("^" + re.escape(n).replace(re.escape("{rev}"), r"\d+") + "$") for n in decl]
+    out = [f"record set of {s} r{k}: {n.format(rev=k)} absent in {Path(base).name}/" for n in decl
+           if not (Path(base) / n.format(rev=k)).is_file()]
+    out += [f"{r} deps names side file {f} of {s}, outside its declared record set {decl}" for r, f in ds
+            if not any(p.match(Path(str(f)).name) for p in pats)]
+    return out
 
 
-def controls_current(path):
-    """1.5 step 0 R5: (current, message) for a controls results file: current when its harness_sha256 equals the live
-    tree's (harness_sha256())."""
+def controls_current(path, root=None):
+    """1.5 step 0 R5: (current, message) for a controls results file: current when (1) its harness_sha256 equals the live
+    tree's (harness_sha256()) and (2) every read a row recorded (path relative to the project root, SHA-256) is present at
+    that SHA-256 under root (default PROJECT_ROOT) (1.5 P0F, SE FIX 5: specs, params, overlay, scripts and the frozen
+    trees are read, not fingerprinted). Reads of live-record-set files by rows that carry live_reads (reads_live
+    controls) are not compared: an accept sets superseded_by on the old record."""
     try:
         data = json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, ValueError) as x:
@@ -1525,7 +1533,23 @@ def controls_current(path):
     live = harness_sha256()
     if got != live:
         return False, f"controls record not current ({Path(path).name} harness_sha256 {str(got)[:12]}, live tree {live[:12]})"
-    return True, f"controls record current (harness_sha256 {live[:12]})"
+    root = Path(root or PROJECT_ROOT)
+    shas, changed = {}, []
+    for r in data.get("controls", []):
+        for x in r.get("reads") or []:
+            p = x.get("path")
+            if not p or (r.get("live_reads") and LIVE_RECORD_RE.match(Path(p).name)):
+                continue
+            if p not in shas:
+                q = root / p
+                shas[p] = _sha(q) if q.is_file() else None
+            if shas[p] != x.get("sha256"):
+                changed.append((r.get("id"), p))
+    if changed:
+        files = sorted(set(p for _, p in changed))
+        return False, (f"controls record not current ({Path(path).name}: {len(files)} read file(s) changed or absent since the run, "
+                       f"{files[0]}{' (+' + str(len(files) - 1) + ')' if len(files) > 1 else ''}; first row {changed[0][0]})")
+    return True, f"controls record current (harness_sha256 {live[:12]}; recorded reads unchanged)"
 
 
 def revision_outputs(d, s, k, docs=None):
