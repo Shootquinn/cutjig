@@ -23,6 +23,13 @@ Written into this file by Quinn's session on Quinn's authority (DECLARED). Sourc
    - Any electronics on the drill run on a battery inside the drill. There is no slip ring and no cable path to draw.
    - This build is a breadboard. It evolves into the unified coring head, or an engineering development unit, by the end of the study. Draw for a working test, not for flight form.
 6. **Your Step 1.4 gate.** Step 1.4 is still waiting on N2 (temp-folder cleanup) and decisions D1 to D5. Under item 1, the outstanding Software Engineer check of P10f is a check of the changed DEPS controls only.
+7. **Step 12.1 closed (2026-11-29).** Open S6 on `research/quinn/step12.1_feasibility.md` together with the 12.1a handoff. The feasibility file wins where they differ. Changes since the handoff:
+   - **Stabilizer ring added.** The drill hangs only from the drill bevel ring gear. A 100 N lateral load at the tip is more than the three meshes can hold. Add a ring on the outer barrel at 88.5 above the tip with three adjustable eccentric-stud rollers, at least 22.5 N/µm from roller to ring. The hanger from the support ring, about 750 mm, is yours to draw (S2/S6).
+   - **Guide rods.** Under 100 N your two Ø20 guide rods let the ring move 1.16 to 4.62 mm, more than the 0.79 coaxiality allowance. This is an S2 item.
+   - **1000 N retired.** No drilling, precast cores. Axial loads are drill weight (330.5 N steel PSRU / 245.6 N CF-PC) and the 933 N lift stall as a fault case. `loads.axial_design`, `bearing.axial_rating_up` and the "cut 1000 N up on the ring" case in your S3 detail go. Your Tr12x3 choice stands.
+   - **Parts.** Bevels are 6061-T6 machined and hard-anodized, pinions 4140. Hardened steel race inserts sit in both bevels. Drill mass is 35.16 kg (steel PSRU) or 26.51 kg (CF-PC). The rod is 81.24 long (was 66.11) because the hex socket in the sun shaft is deeper.
+   - **Running torque.** The handoff's inner-barrel running torque of 40.1 N m is corrected to 20.1.
+   - **Scope.** Quinn's work ends at the output spider. The spider-to-inner-barrel joint and the iris belong to another developer.
 
 **Document(s) under work:** cut jig configuration: 2D sketch set (LLM-PLM section 8.4), then the upper assembly and any base redesign it requires
 **Operational guide:** method/operational_guide.md. Contributor: sean. Scratch: research/sean/cr_scratch/. Repository sync rules: section "Repository Sync" at the end of this file; they apply to every step.
