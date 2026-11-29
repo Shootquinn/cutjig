@@ -6,7 +6,7 @@ Scope: the drill bevel, the iris bevel, the race, the six pinions on configurati
 
 **Feasible, with one added part: the adjustable-roller stabilizer ring (R12).** Weight, drive and iris hold pass on every member. The lift-stall fault (933 N) yields nothing. The 100 N lateral tip load (Detail 2 item 3(a)) exceeds the top end as drawn, because the three meshes are the only lateral location. With the stabilizer ring, both coaxiality bases pass.
 
-CHECK_VERDICT_LINE
+Check pass (`cr_scratch/step12.1b_check_results.md`, signed by the Software Engineer): **PASS WITH FIXES**. 13 pass, 4 pass with fix (stabilizer ring, lateral load, race inserts, hex socket), 4 info, 4 not run (Wave 2 items cut by R13; T12a-4/-11 wait on the hanger). 31 of 31 controls fire. Basis (a), reported only (R10), is 0.0498 against 0.047. It closes if band roundness plus roller set residual stays at or below 0.017. Basis (b) gates and passes at 0.570.
 
 ## Numbers for Sean
 
@@ -22,6 +22,7 @@ CHECK_VERDICT_LINE
 | Kinematics | inner/spider = (θ_iris − θ_drill)/6; 0.050 deg per NEMA 17 full step of offset; 0 at equal steps | Motor Designer 3a |
 | Spider torque at rated current (info) | hold 57.3, running 20.1 (handoff 40.1 corrected), braking 63.7 N m | Motor Designer 3a |
 | Stabilizer ring | on the outer barrel at z_F −840 (tip + 88.5), three eccentric-stud rollers, ≥ 22.5 N/µm roller to ring; at 50 N/µm coaxiality (a) 0.044, (b) 0.559 (chain 1.012) | Engineer 3b |
+| Rod and sun shaft socket | Hex 8 A/F engagement deepened to 22.1 into the Ø24.8 section of the CF-PC sun shaft (hoop 49.4 MPa against 27.5 at 15 mm; bearing 14.75 against 10); rod 81.24 long (was 66.11). Ruling R15 | Check run |
 | Section | `cr_scratch/step12.1b_back_cap/back_cap_section.png`, YZ plane, tip down | Engineer 3c |
 
 ## Open items
@@ -29,7 +30,7 @@ CHECK_VERDICT_LINE
 1. Stabilizer ring hanger: about 750 mm from the support ring to z_F −840 at ≥ 22.5 N/µm. Braced design not done. Sean's S2/S6.
 2. Guide rods: the two Ø20 rods over 1910.5 let the ring move 1.16 (ends fixed) to 4.62 mm (ends pinned) under 100 N, more than the 0.79 allowance in basis (b). Sean's S2.
 3. Re-run the 12.1a fit and T12a-4/-11/-18 once the hanger is drawn.
-HEX_SOCKET_LINE
+4. Basis (a) at 0.0498 against 0.047 is reported, not gated. Roller band roundness plus set residual of 0.017 or less closes it.
 
 ## 1000 N disposition
 

@@ -1,0 +1,258 @@
+{
+ "run": "2026-11-29",
+ "results": {
+  "T12b-1": {
+   "ok": true,
+   "coef": 0.16666666666666666,
+   "c1": 0.375,
+   "idle_spider": 0.0,
+   "per_full_step": 0.049999999999999996
+  },
+  "T12b-2": {
+   "ok": true,
+   "ib_hold": 57.348,
+   "ib_run": 20.0718,
+   "ib_brake": 63.72
+  },
+  "T12b-3": {
+   "ok": true,
+   "T_run_idle": 0.013711344391367968,
+   "T_run_act": 0.014553516650791489,
+   "ratio_idle": 0.03319938109290065,
+   "ratio_act": 0.03523853910603267
+  },
+  "T12b-4": {
+   "ok": true,
+   "set_ok": true,
+   "worst_nonmotor": [
+    0.393,
+    "coupling_i"
+   ],
+   "W_bush_d_in": 222.6,
+   "WT_bush_d_in": 227.0,
+   "mass_scale": 1.043633125556545,
+   "worst_scaled": 0.4101478183437222
+  },
+  "L100_asdrawn": {
+   "n23_ratio": 2.485,
+   "n23_fix": 0.245,
+   "n23_cap": 0.556
+  },
+  "T12b-5": {
+   "ok": true,
+   "worst": [
+    0.385,
+    "bush_i_in"
+   ],
+   "F": 933.0
+  },
+  "T12b-6": {
+   "ok": true
+  },
+  "T12b-7": {
+   "termset": true,
+   "arith": true,
+   "e_rot": 0.1713,
+   "e_cyc": 0.0267,
+   "e_static": 0.7599,
+   "eb_WT": 0.896,
+   "eb_WTIL_asdrawn": 6.352,
+   "eb_fix_engineer": 0.5585,
+   "eb_fix": 0.5698253712871287,
+   "eb_fix_chain": 1.0228253712871287,
+   "ok_asdrawn": false,
+   "ok_fix": true,
+   "extra_rot": 0.002738242574257426,
+   "extra_cyc": 0.002924443069306931,
+   "k_req_engineer": 22.5
+  },
+  "T12b-8": {
+   "ea_WT_asdrawn": 0.9579,
+   "ea_WTIL_asdrawn": 6.414,
+   "ea_fix_engineer": 0.0441,
+   "ea_fix": 0.04976268564356436,
+   "ea_rigid": 0.047438261680695204,
+   "resid_budget": 0.017237314356435638,
+   "ok": false
+  },
+  "T12b-9": {
+   "ok": true,
+   "missing": [],
+   "overlaps": []
+  },
+  "T12b-10": {
+   "ok": true,
+   "parts": {
+    "i": true,
+    "ii": true,
+    "iii": true,
+    "iv": true,
+    "v": true,
+    "vi": true
+   }
+  },
+  "T12b-11": {
+   "ok": true,
+   "allow": 10.0,
+   "p_eng": 0.2305,
+   "p_axial_K15": 0.3508327114249151,
+   "couple_eng": 5.496,
+   "couple_loft": 5.577772334707585,
+   "fa_212": 68.65377545985723,
+   "M_K15": 8.366658502061377,
+   "p_tilt_face": 5.330821635163733,
+   "p_pin": 3.9796495311927154
+  },
+  "T12b-12": {
+   "ok": true,
+   "sigma": 26.169611703618767,
+   "ratio": 0.9516222437679551,
+   "sigma_b": 26.161397763975447
+  },
+  "T12b-13": {
+   "ok": true,
+   "worst": 0.2837773809150806,
+   "mass": {
+    "AL6061_bevels_steel_inserts": [
+     35.16,
+     26.51
+    ],
+    "CFPC_bevels_steel_inserts": [
+     31.69,
+     23.04
+    ],
+    "steel_bevels": [
+     46.01,
+     37.36
+    ],
+    "fit_r6": [
+     33.69,
+     25.04
+    ],
+    "dm_inserts": 1.469
+   }
+  },
+  "T12b-14": {
+   "ok": true,
+   "worst_steel": 0.5811000531930883,
+   "al6061_n74_fault": 1.1999950973879625,
+   "F_fault": 997.73088
+  },
+  "hex": {
+   "cfpc": {
+    "F_flat": 1021.9099764656374,
+    "t": 2.7811978464829936,
+    "sigma": 49.447243025013364,
+    "ratio": 1.7980815645459405,
+    "p_flat": 14.749999999999996,
+    "p_ratio": 1.4749999999999996,
+    "ok": false
+   },
+   "cfpc_all_in_thin": {
+    "F_flat": 1021.9099764656374,
+    "t": 2.7811978464829936,
+    "sigma": 92.71358067190005,
+    "ratio": 3.371402933523638,
+    "p_flat": 14.749999999999996,
+    "p_ratio": 1.4749999999999996,
+    "ok": false
+   },
+   "fix_shift8": {
+    "F_flat": 1021.9099764656374,
+    "t": 7.781197846482994,
+    "sigma": 12.689796391757703,
+    "ratio": 0.46144714151846195,
+    "p_flat": 14.749999999999996,
+    "p_ratio": 1.4749999999999996,
+    "ok": true
+   },
+   "L_bearing": 22.124999999999993,
+   "fix_bearing": {
+    "F_flat": 1021.9099764656374,
+    "t": 7.781197846482994,
+    "sigma": 8.603251791022174,
+    "ratio": 0.31284551967353363,
+    "p_flat": 10.0,
+    "p_ratio": 1.0,
+    "ok": true
+   },
+   "steel": {
+    "F_flat": 1021.9099764656374,
+    "t": 2.7811978464829936,
+    "sigma": 49.447243025013364,
+    "ratio": 0.15098394816797975,
+    "p_flat": 14.749999999999996,
+    "p_ratio": 1.4749999999999996,
+    "ok": true
+   },
+   "rod_fix_shift8": 74.11,
+   "rod_fix_bearing": 81.23499999999999
+  },
+  "T12a-13": {
+   "ok": true,
+   "dia_margin": 16.0,
+   "dia_pass": true,
+   "dL": 0.4,
+   "dL_minus_tol": 0.39,
+   "len_pass": true,
+   "gaps": 4.4,
+   "float_after_shims": 0.05
+  },
+  "T12a-22": {
+   "ok": true,
+   "L": 66.11,
+   "wall": 2.0
+  },
+  "T12a-3..11": {
+   "ok": true,
+   "inputs_unchanged": true,
+   "web_V": 4.215,
+   "web_arc": 6.795000000000002
+  },
+  "T12a-18 (ii)": {
+   "ok": true
+  },
+  "T12a-16": {
+   "info": true,
+   "ratio_idle": 0.03319938109290065,
+   "ratio_act": 0.03523853910603267
+  },
+  "controls_plan_run": 26,
+  "controls_plan_fired": 26,
+  "controls_all_fired": 31,
+  "controls_all": 31
+ },
+ "controls": {
+  "T12b-1 (a) rod on input carrier": true,
+  "T12b-1 (b) iris sense +1": true,
+  "T12b-2 (a) one value x 1.01": true,
+  "T12b-3 (a) race at absolute 30 rpm at idle": true,
+  "T12b-4 (a) side plate removed": true,
+  "T12b-4 (b) each member load x 1.01/ratio": true,
+  "T12b-5 (a) worst load x 1.01/ratio": true,
+  "T12b-5 (b) iris pinion removed": true,
+  "T12b-6 (a) socket bond and dowels removed": true,
+  "T12b-6 (b) one pair class G": true,
+  "T12b-7 (a) lobe deflection deleted": true,
+  "T12b-7 (b) r_lead -> 0.953 + 0.805": true,
+  "T12b-8 (a) wear 0.01 alone, no fix row": true,
+  "T12b-8 (b) fix of another kind": true,
+  "T12b-9 (a) planet retention deleted": true,
+  "T12b-9 (b) one empty face": true,
+  "T12b-10 (a) cylinder as Circle": true,
+  "T12b-10 (b) z negated": true,
+  "T12b-10 (c) label removed": true,
+  "T12b-11 (a) +Z face removed": true,
+  "T12b-11 (b) A = 0.99 F/p_allow": true,
+  "T12b-12 (a) allow 0.9 sigma": true,
+  "T12b-12 (b) face 29": true,
+  "T12b-13 allow 0.9 sigma": true,
+  "T12b-14 (a) V side omitted": true,
+  "T12b-14 (b) allow 0.9 p_max": true,
+  "hex (added) fix case, allow 0.9 sigma": true,
+  "T12a-13 core 100.60": true,
+  "T12a-22 rod OD = bore - 2": true,
+  "T12a-3..11 web 0": true,
+  "T12a-18 shim removed": true
+ }
+}

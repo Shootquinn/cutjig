@@ -90,3 +90,7 @@ The Software Engineer's corrections 1 to 10 in `step12.1b_test_plan.md` are acce
 ## R14 (human, 2026-11-29: scope boundary)
 
 This project ends at the output spider. The spider-to-inner-barrel attachment is designed by another developer in another session; the inner barrel and the iris are outside this project. Consequences: no iris required torque or closing angle is asked for, reported as PENDING or tagged UNVERIFIED (T12b-2 required side deleted); outputs are stated at the output spider (angle relative to the cap, torque available); the spider spigot and dowels (Ø133.35 f7, 6 x Ø4) are withdrawn as a design item and appear only as "interface: other developer"; no check, member row or load case continues past the spider face.
+
+## R15 (orchestrator, 2026-11-29): sun shaft hex socket
+
+The check run (`step12.1b_check_results.md`) fails the hex socket in the CF-PC sun shaft: 49.4 MPa hoop against 27.5 at 15 mm engagement in the Ø14.8 top, and 14.75 MPa bearing against 10. Ruling: deepen the hex 8 A/F socket to 22.1 mm of engagement into the Ø24.8 section. That clears hoop and bearing in CF-PC, and the rod goes from 66.11 to 81.24. The shaft stays printed. A 4140 sun shaft passes as drawn. Basis (a) at 0.0498 against 0.047 is reported only (R10). No further work on it in 12.1.
