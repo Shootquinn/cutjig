@@ -504,7 +504,7 @@ def draw_b3_constant():
     t = _tmp("draw_")
     old_env, old = os.environ.get("CUTJIG_DRAW_CACHE"), sc.LEADER_SHRINK_PT
     os.environ["CUTJIG_DRAW_CACHE"] = str(t)
-    sc.LEADER_SHRINK_PT = 0
+    sc.LEADER_SHRINK_PT = 1   # 1.5 (d) P6: the disk value is 0 (the remedy); the plant patches it to another value
     try:
         st = b.disk_status("script s4", [SK / "s4_spec.yaml", SK / "s4_base_section.py"], mods=(s4_base_section,))
     finally:

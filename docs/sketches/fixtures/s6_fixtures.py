@@ -137,6 +137,11 @@ def draw_section_row(ax, P, spec, stack, pid, row):
     if kind == "gear" and row.get("vertices"):
         _poly(ax, fid, _pinion_rz(P, stack, pid, row, f))
         return
+    if kind == "sphere" and row.get("balls"):   # 1.5 (d) P6: the race row drawn as its two in-plane ball circles (s6_ring_gear.py)
+        b = row["balls"]
+        for s in (1, -1):
+            sc.draw(fid, Circle((s * _ev(P, stack, pid, b["r"]), _zs(P, stack, pid, b["z"])), _ev(P, stack, pid, b["d"]) / 2, fill=False), ax)
+        return
     if any(row.get(k) for k in getattr(sc, "GROOVE_TYPES", ())) and hasattr(sc, "groove_section_polys"):
         for _s, pts in sc.groove_section_polys(P, _names(stack, pid), row):
             _poly(ax, fid, pts)
@@ -351,7 +356,8 @@ def s6_1_b2():
     """S6-1 B: pilot bore = cap OD - 1 (drill.flange_pilot_wall unchanged, lip moved 0.5 inward)."""
     def mut(sp):
         r = next(r for r in sp["features"] if r["id"] == "drill_flange")
-        r["section"][1] = ["drill.cap_od / 2 - 0.5", "drill.cap_od / 2 - 0.5 + drill.flange_pilot_wall", r["section"][1][2], r["section"][1][3]]
+        i = next(k for k, pc in enumerate(r["section"]) if str(pc[0]).strip() == "drill.cap_od / 2")   # 1.5 (d) P6: the pilot-lip piece by its key
+        r["section"][i] = ["drill.cap_od / 2 - 0.5", "drill.cap_od / 2 - 0.5 + drill.flange_pilot_wall", r["section"][i][2], r["section"][i][3]]
     return s6_ctx(spec_mut=mut)
 
 
@@ -916,7 +922,7 @@ S6_VERDICTS = {
     "K1": "pass", "K2": "pass", "K3": "pass",
     "K4": "fail",   # fixture shortcut: the fixture draws no labels or figure note (S6 r1 draws them); spec content: figure_note lacks 7 not_drawn heads
     "K5": "pass",   # 1.5 (c) P5f2: stand-in centrelines admitted by Designer R1 (stand_in, callout_hanger; pending the Topologist's co-sign)
-    "K6": "fail",   # spec content: iris_flange hub drawn 8.00 below its z_rule (z_rule from the disc only)
+    "K6": "pass",   # 1.5 (d) P6: iris_flange z_rule from the hub bottom (spec); was fail (hub drawn 8.00 below the disc-only z_rule)
     "K7": "fail",   # spec content: drill_flange section overlaps the v_insert pocket, stub / coupling / bolt C overlaps; fixture shortcut: race body rectangle
     "K8": "fail",   # fixture shortcut: renderer conventions (hatch, zorder); harness item: section convention 4 converse on the multi-Axes figure
     "K9": "pass",

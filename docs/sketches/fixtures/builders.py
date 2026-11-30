@@ -2394,6 +2394,29 @@ S1 r11 / S2 r12 is accepted and re-plant those controls on the successor rows.""
 SCRIPT_NAMES = ("s1_side_poses", "s2_plan", "s3_jackscrew_section", "s4_base_section")
 
 
+RECORD_SCRIPTS = {"s1": HERE / "record_scripts" / "s1_side_poses_pre_r11.py"}
+"""1.5 (d) P6: the script a script-drawn control runs with a RECORD_SPECS entry when the live script draws the 1.5 spec only
+(S1 r11 draws back_cap, the bevels and the box ring; the r10 inputs of record hold drill_top_block and gear). Drop with the
+RECORD_SPECS entry."""
+
+
+def record_script_module(s):
+    """The frozen script module of RECORD_SCRIPTS[s] (loaded once by path under its own name), or None."""
+    path = RECORD_SCRIPTS.get(s)
+    if path is None or s not in RECORD_SPECS:
+        return None
+    import importlib.util
+    nm = path.stem
+    mod = sys.modules.get(nm)
+    if mod is not None and Path(getattr(mod, "__file__", "")).resolve() == path.resolve():
+        return mod
+    spec = importlib.util.spec_from_file_location(nm, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[nm] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def script_module(name):
     """The live sketch script docs/sketches/<name>.py, loaded by path (1.5 (c) P5f2, Software Engineer NEW 1): a module
     found in sys.modules under the name is reused only when its file is the live script; else the live file is loaded and
@@ -2421,7 +2444,7 @@ def _script_ctx(s, spec_mut=None, script_paths=None):
     spec_mut the drawing comes from draw_cache (one build per worker, a fresh copy per call). The spec is the live one,
     or the RECORD_SPECS copy for a sketch whose accepted script predates the live spec."""
     name = {"s1": "s1_side_poses", "s2": "s2_plan", "s3": "s3_jackscrew_section", "s4": "s4_base_section"}[s]
-    mod = script_module(name)
+    mod = record_script_module(s) or script_module(name)
     spec_path, overlay = RECORD_SPECS.get(s, (HERE.parent / f"{s}_spec.yaml", None))
 
     def make():
@@ -2430,9 +2453,16 @@ def _script_ctx(s, spec_mut=None, script_paths=None):
         if spec_mut:
             spec_mut(spec)
         stack = check_stack.evaluate_spec(P, spec)
+        if s in RECORD_SCRIPTS and s in RECORD_SPECS:   # 1.5 (d) P6: the inputs of record drawn as of record (default shrink, no reroute)
+            old = sc.LEADER_SHRINK_PT
+            sc.LEADER_SHRINK_PT = None
+            try:
+                return P, spec, stack, mod.build(P, spec, stack)
+            finally:
+                sc.LEADER_SHRINK_PT = old
         return P, spec, stack, mod.build(P, spec, stack)
     if spec_mut is None:
-        P, spec, stack, figs = draw_cache(f"script {s}", [spec_path, HERE.parent / f"{name}.py"] + ([overlay] if overlay else []), make, mods=(mod,))
+        P, spec, stack, figs = draw_cache(f"script {s}", [spec_path, Path(mod.__file__)] + ([overlay] if overlay else []), make, mods=(mod,))
     else:
         P, spec, stack, figs = _timed(make)
     paths = [HERE.parent / f"{name}.py"] if script_paths is None else script_paths

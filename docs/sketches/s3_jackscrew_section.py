@@ -1,6 +1,6 @@
 """S3 section A-A through jack screw c (contributor gameplan (sean) detail 1.3; Design Notes 4: screw c, theta 270, YZ
 plane): section_yz (plane x = 0 seen from +X, u = +Y right, z up, z_S plotted) at the spec section_figure pose
-(capture_end, cut case), with the plan inset of all three screws (inset_plan, seen from +Z).
+(capture_end, stall-down fault), with the plan inset of all three screws (inset_plan, seen from +Z).
 
 One figure through sketch_common.setup_figure (the spec view and its insets); every artist through sc.draw with gid =
 spec row id (sub-artists <row>:line, <row>:balls, <row>:lever as the spec declares them). Every z comes from check_stack
@@ -133,7 +133,7 @@ def draw_section_row(ax, pz, spec, row):
         return
     if kind == "arrow":
         d = next((p["dir"] for p in row.get("sense") or [] if p.get("pred") == "points"), "+Z")
-        if fid == "load_cut":
+        if fid in ("load_cut", "load_stall_down"):   # 1.5 (d): the stall-down reaction up at the cutter (S3-1, Design Note 37 A4)
             _arrow(ax, fid, (0, z0), (0, z1))
         elif d == "apart":                               # tension in the segment: heads apart, on the screw axis
             zm = (z0 + z1) / 2
@@ -149,6 +149,16 @@ def draw_section_row(ax, pz, spec, row):
         sc.draw(fid, Line2D([u0, u0 + g("profile.width") / 2], [zc, zc], color=CALLOUT, linewidth=1), ax)
         return
     if z0 is None:
+        return
+    if fid in ("back_cap", "drill_flange", "drill_bevel", "iris_bevel"):   # 1.5 (d): 12.1 top end in true section (S6 pieces)
+        for pc in sc.top_end_half_pieces(P, pz.names, row, (z0, z1)):
+            rs, zz_ = sorted({r for r, _ in pc}), sorted({z for _, z in pc})
+            for s_ in (1, -1):
+                if len(pc) == len(rs) * len(zz_) == len(rs) + len(zz_):   # an axis-aligned piece: a Rectangle (as every S3 section piece)
+                    sc.draw_rect(ax, fid, s_ * rs[0], s_ * rs[-1], zz_[0], zz_[-1])
+                else:
+                    pts = [(s_ * r, zz) for r, zz in pc]
+                    sc.draw(fid, Polygon(pts if s_ > 0 else pts[::-1], closed=True, fill=False), ax)
         return
     if row.get("section_u"):
         kw = {}
@@ -201,7 +211,7 @@ def draw_section_row(ax, pz, spec, row):
         teeth = (g("drill.head_od") - g("drill.tube_od")) / 2
         sc.draw_rect(ax, fid, u0, u1, z0, z0 + teeth)
         return
-    if fid == "pinion_c":                                # bevel pinion, toe toward the drill axis (TP-2 narrows inward)
+    if fid in ("pinion_c", "iris_pinion_c"):             # bevel pinions, toe toward the drill axis (TP-2 narrows inward)
         u0, u1 = pz.u(fid)
         inner, outer = (u0, u1) if abs(u0) < abs(u1) else (u1, u0)
         zc, h = (z0 + z1) / 2, (z1 - z0) * g("pinion.r_toe") / g("pinion.r_heel")
@@ -221,7 +231,7 @@ def draw_section_row(ax, pz, spec, row):
         return
     if f.get("place"):
         u0, u1 = pz.u(fid)
-        kw = {"fill": True, "facecolor": GREY} if fid == "motor23_c" else {}
+        kw = {"fill": True, "facecolor": GREY} if fid in ("motor23_c", "motor17_c") else {}
         if fid == "motor_shaft_c":
             kw = {"fill": True, "facecolor": DARK}
         sc.draw_rect(ax, fid, u0, u1, z0, z1, **kw)
@@ -377,10 +387,9 @@ def _inset_right_of_labels(fig, ax, axi):
     axi.set_position([right + gap + max(lead, 0.0), p.y0, p.width, p.height])
 
 
-AXIAL_LOOP_NOTE = ("axial loop (cut): head - core 750 - core seat - collet - receiver shoulder - base plate - base frame (off the plane, S1/S2) -\n"
-                   "member c - anchor arm - anchor block - bearing pair - locknut - screw c (tension) - nut c - boss - ring - bearing - drill tube - head")
-# F6 (Designer M1 S3 r1): the loop note; route as in s3_spec chains c after the 1.3 (h) r2 reroute (TP1.3-10: the collet foot
-# seats on the receiver floor; the holder carries no cut-case axial load in the drawing).
+AXIAL_LOOP_NOTE = ("stall-down loop, screw segment (S3-3 local segment): head - core 750 - core seat - collet - receiver - base plate - base frame (off the plane, S1/S2) -\n"
+                   "member c - anchor arm - anchor block - bearing pair - locknut - screw c (tension) - nut c - housing - ring; ring to head through the iris path in S6 (S6-5)")
+# 1.5 (d): the loop note follows s3_spec chains c (Design Note 37 A4, B1: the cut case retired, the stall-down fault loads the loop in the same sense).
 
 
 def build(P, spec, stack):
@@ -388,7 +397,7 @@ def build(P, spec, stack):
     sf = spec.get("section_figure") or {}
     pid = sf.get("pose", "capture_end")
     pz = Pose(P, stack, pid)
-    title = f"section A-A through screw c (x = 0, seen from +X; u = +Y), pose {pid}: cut case, tip {stack['poses'][pid]['tip_z_S']:.2f} z_S"
+    title = f"section A-A through screw c (x = 0, seen from +X; u = +Y), pose {pid}: stall-down fault, tip {stack['poses'][pid]['tip_z_S']:.2f} z_S"
     fig, ax = sc.setup_figure(spec["view"], title=title, insets=spec.get("insets"))
     axi = next(a for a in fig.axes if getattr(a, "sketch_axes", None) == INSET)
     main_rows = [r for r in spec["features"] if MAIN in (r.get("axes") or [MAIN])]

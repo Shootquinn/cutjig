@@ -102,7 +102,7 @@ def _style_visible(row):
         return {"edgecolor": RING_EDGE, "linewidth": 1, "zorder": Z_ON_RING}
     if fid == "bearing":
         return {"edgecolor": DARK, "linewidth": 0.5, "zorder": Z_ON_RING}
-    if fid == "gear":   # light plain fill so the dashed tooth ticks read (Designer M1 r1 F1)
+    if fid in ("gear", "drill_bevel"):   # light plain fill so the dashed tooth ticks read (Designer M1 r1 F1; 1.5 (d) drill bevel)
         return {"fill": True, "facecolor": GEAR_FILL, "edgecolor": "k", "linewidth": 1, "zorder": Z_DRIVE}
     if fid == "gear_hub":
         return {"edgecolor": "k", "linewidth": 1, "zorder": Z_DRIVE}
@@ -229,6 +229,8 @@ def draw_row(ax, P, stack, pid, row):
         sc.draw(fid, Annulus((cx, cy), w, w - P.get("drill.tube_id") / 2, **kw), ax)
     else:
         sc.draw(fid, Circle((cx, cy), w, **kw), ax)
+    if row["kind"] == "gear" and any(p.get("pred") == "ticks_radial" for p in row.get("sense") or []):   # 1.5 (d): drill bevel
+        _gear_ticks(ax, P, row, kw)
 
 
 def _plate_outline(ax, feats, spec):

@@ -315,7 +315,7 @@ def k1_b4_gear_default():
     old = sc.draw_gear_section
     sc.draw_gear_section = _old_gear
     try:
-        r = sc.k1(sc.Ctx(script_paths=[SK / "s1_side_poses.py"]))
+        r = sc.k1(sc.Ctx(script_paths=[SK / "s3_jackscrew_section.py"]))   # 1.5 (d) P6: S1 r11 calls no draw_gear_section (gear row retired); S3 r10 keeps the call
     finally:
         sc.draw_gear_section = old
     return {k: r[k] for k in ("id", "result", "reason", "n_issues")}
@@ -526,8 +526,13 @@ def _np_issues(c, axes="main", record=None):
 
 def _live_draw(s, remedy=False):
     b = _b()
-    if not remedy:
-        return b._script_ctx(s)
+    if not remedy:   # 1.5 (d) P6: the disk value is the remedy (0); the plants read the drawing of record form (default shrink, no reroute)
+        old = sc.LEADER_SHRINK_PT
+        sc.LEADER_SHRINK_PT = None
+        try:
+            return b._script_ctx(s, spec_mut=lambda sp: None)
+        finally:
+            sc.LEADER_SHRINK_PT = old
     old = sc.LEADER_SHRINK_PT
     sc.LEADER_SHRINK_PT = 0
     try:

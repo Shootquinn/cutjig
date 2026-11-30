@@ -26,6 +26,7 @@ from sketch_loader import Params, find_output, load_spec, output_path  # noqa: E
 G = 9.81
 WORKING = {  # ASSUMED working values for the mass report only
     "rho_al_kg_m3": 2700, "rho_steel_kg_m3": 7850,
+    "column_wall_mm": 4,   # 1.5 (d): steel tube 60 x 60 x 4 (frame_upper.member_material text; no wall key)
 }
 W_TAG = "W"   # status prefix of the items summed into W (s3_spec.yaml load_cases.W_kg)
 
@@ -35,24 +36,29 @@ def mid(f):
 
 
 def masses(P, feats):
-    """(name, kg, z_S, status) per item. Moving masses from the overlay (status starts with W for the W_kg items), fixed
-    structure from geometry."""
+    """(name, kg, z_S, status) per item. Moving masses from the overlay (status starts with W for the W_kg items of
+    s3_spec.yaml load_cases, 1.5 (b): drill, ring, support boxes, NEMA 23 and NEMA 17, both pinion sets, nuts, rail
+    carriages, stub shafts, bushings, couplings, stabilizer ring, hanger), fixed structure from geometry."""
     g = P.get
     out = []
     n_scr, n_pin = g("jackscrew.count"), g("pinion.count")
-    # moving: the W_kg items (s3_spec.yaml load_cases)
-    dz = (feats["drill_head"]["z_min"] + feats["drill_tube"]["z_max"]) / 2
-    out.append(("drill (head + tube)", g("drill.mass"), dz, "W, overlay ASSUMED"))
+    zd, zi = mid(feats["pinion_a"]), mid(feats["iris_pinion_a"])
+    # moving: the W_kg items (s3_spec.yaml load_cases.W_kg, 1.5 (b))
+    dz = (feats["drill_head"]["z_min"] + feats["back_cap"]["z_max"]) / 2
+    out.append(("drill (steel PSRU)", g("drill.mass"), dz, "W, overlay ASSUMED"))
     out.append(("ring", g("ring.mass"), mid(feats["ring"]), "W, overlay ASSUMED"))
-    out.append(("ring gear", g("gear.mass"), mid(feats["gear"]), "W, overlay ASSUMED"))
-    out.append(("gear hub", g("gear.hub_mass"), mid(feats["gear_hub"]), "W, overlay ASSUMED"))
+    out.append((f"support boxes x{g('supportbox.count')}", g("supportbox.count") * g("supportbox.mass"), mid(feats["support_box_a"]), "W, overlay ASSUMED"))
     out.append((f"NEMA 23 x{n_pin}", n_pin * g("pinion.motor_mass"), mid(feats["motor23_a"]), "W, overlay ASSUMED"))
-    out.append((f"pinions x{n_pin}", n_pin * g("pinion.mass"), mid(feats["pinion_a"]), "W, overlay ASSUMED"))
+    out.append((f"NEMA 17 (iris) x{n_pin}", n_pin * g("pinion.iris_motor_mass"), mid(feats["motor17_a"]), "W, overlay ASSUMED"))
+    out.append((f"drill pinions x{n_pin}", n_pin * g("pinion.mass"), zd, "W, overlay ASSUMED"))
+    out.append((f"iris pinions x{n_pin}", n_pin * g("pinion.mass"), zi, "W, overlay ASSUMED"))
     out.append((f"nuts x{n_scr}", n_scr * g("jackscrew.nut_mass"), mid(feats["nut_a"]), "W, overlay ASSUMED"))
-    out.append(("drill-to-ring bearing", g("bearing.mass"), mid(feats["bearing"]), "W, overlay ASSUMED"))
-    out.append((f"guide bushings with housings x{g('guide.count')}", g("guide.count") * g("guide.bushing_mass"), mid(feats["guide_bushing_a"]), "W, overlay ASSUMED"))
-    # 1.3 (h) r3 (Designer r2 pick 7, Loftsman LF1.3-2): the top-end block rides on the drill and is in W_kg
-    out.append(("top-end block", g("drill.top_block_mass"), mid(feats["drill_top_block"]), "W, overlay ASSUMED"))
+    out.append((f"rail carriages x{g('guide.count')}", g("guide.count") * g("guide.carriage_mass"), mid(feats["carriage_a"]), "W, overlay ASSUMED"))
+    for nm, k, per in (("stub shafts", "pinion.stub_shaft_mass", 1), ("bronze bushings", "pinion.bushing_mass", 2), ("jaw couplings", "pinion.coupling_mass", 1)):
+        out.append((f"{nm} x{2 * per * n_pin}", per * n_pin * g(k), zd, "W, overlay ASSUMED (drill set)"))
+        out.append((f"{nm} (iris set)", per * n_pin * g(k), zi, "W, overlay ASSUMED (iris set)"))
+    out.append(("stabilizer ring", g("stabilizer.mass"), mid(feats["stabilizer_ring"]), "W, overlay ASSUMED"))
+    out.append(("hanger (hexapod stand-in)", g("hanger.mass"), (feats["ring"]["z_min"] + feats["stabilizer_ring"]["z_max"]) / 2, "W, overlay ASSUMED"))
     if "core_750" in feats and "z_min" in feats["core_750"]:
         out.append(("0.75 m core", g("core.mass_kg_d105")[1], mid(feats["core_750"]), "params DERIVED (d 105)"))
     # fixed
@@ -60,13 +66,14 @@ def masses(P, feats):
     out.append(("base frame 30-6060", frame_len * g("profile.mass_per_m_catalog"), mid(feats["base_frame"]), "DERIVED (frame.members, catalog kg/m)"))
     plate = g("icd.footprint_x") * g("icd.footprint_y") * g("base.plate_thickness") * 1e-9 * WORKING["rho_al_kg_m3"]
     out.append(("base plate", plate, mid(feats["base_plate"]), "DERIVED, aluminium ASSUMED"))
-    out.append((f"screw frame members x{n_scr}", n_scr * g("frame_upper.member_length") / 1000 * g("profile.mass_per_m_catalog"),
-                mid(feats["frame_upper_a"]), "DERIVED (catalog kg/m)"))
-    rod = math.pi * (g("guide.rod_od") / 2000) ** 2 * g("guide.length") / 1000 * WORKING["rho_steel_kg_m3"]
-    out.append((f"guide rods x{g('guide.count')}", g("guide.count") * rod, mid(feats["guide_member"]), "DERIVED, steel ASSUMED"))
+    w, t = g("profile.width"), WORKING["column_wall_mm"]
+    col = (w * w - (w - 2 * t) ** 2) * 1e-6 * WORKING["rho_steel_kg_m3"]   # kg/m of the steel tube column
+    out.append((f"steel-tube columns x{n_scr}", n_scr * (g("frame_upper.top_tie_z") - feats["frame_upper_a"]["z_min"] + P.get("jig.datum_a_above_floor")) / 1000 * col,
+                (feats["frame_upper_a"]["z_min"] + feats["tie_post_a"]["z_max"]) / 2, "DERIVED (60 x 60 tube, wall and steel ASSUMED)"))
+    out.append(("box tie ring", g("frame_upper.tie_box_mass"), mid(feats["top_tie_plate"]), "overlay (Designer, DERIVED)"))
     scr = math.pi * (g("jackscrew.nominal") / 2000) ** 2 * g("jackscrew.length") / 1000 * WORKING["rho_steel_kg_m3"]
-    out.append((f"Tr12x3 screws x{n_scr}", n_scr * scr, mid(feats["screw_a"]), "DERIVED (d jackscrew.nominal), steel ASSUMED"))
-    out.append((f"NEMA 17 x{g('liftmotor.count')}", g("liftmotor.count") * g("liftmotor.mass"), mid(feats["liftmotor_a"]), "overlay ASSUMED"))
+    out.append((f"Tr{g('jackscrew.nominal'):g}x{g('jackscrew.lead'):g} screws x{n_scr}", n_scr * scr, mid(feats["screw_a"]), "DERIVED (d jackscrew.nominal), steel ASSUMED"))
+    out.append((f"NEMA 17 (lift) x{g('liftmotor.count')}", g("liftmotor.count") * g("liftmotor.mass"), mid(feats["liftmotor_a"]), "overlay ASSUMED"))
     return out
 
 
@@ -135,7 +142,7 @@ def main(argv=None):
              f"top guides: jackscrew.top_guide_z {g('jackscrew.top_guide_z')} z_A, drawn {f0['guide_a']['z_min']:.2f} to {f0['guide_a']['z_max']:.2f} z_S; "
              f"screw length jackscrew.length {g('jackscrew.length')}.",
              f"- Park rule for Step 4: {spec['park_rule']['for_step4']}",
-             f"- Moving mass W (s3_spec.yaml load_cases.W_kg items): {data['load']['W_kg']:.2f} kg, the top-end block {g('drill.top_block_mass')} kg included (1.3 (h) r3, LF1.3-2).",
+             f"- Moving mass W (s3_spec.yaml load_cases.W_kg items, 1.5 (b)): {data['load']['W_kg']:.2f} kg (steel PSRU drill {g('drill.mass')} kg; CF-PC {g('drill.mass_cfpc')} kg not summed).",
              f"- Tip force: horizontal force that tips the unbolted jig about the nearest base edge, lever {half_a:.0f} mm "
              f"(min footprint / 2, COM on the drill axis by three-fold symmetry), g {G}. Masses: overlay ASSUMED; structure DERIVED; "
              f"working densities {WORKING} ASSUMED. Receiver, collet, holder, wing nut, anchor and guide blocks omitted.",

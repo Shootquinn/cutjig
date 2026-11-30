@@ -137,7 +137,8 @@ def draw_pose(P, spec, stack, pose):
         r_core = g("core.diameter_nominal") / 2
         sc.draw_rect(ax, "core_750", -r_core, r_core, z0, z1, linewidth=2)
 
-    # drill: head (cutter teeth strip, iris throat dashed), tube (bore dashed), top-end block (solid)
+    # drill: head (cutter teeth strip, iris throat dashed), outer barrel (bore dashed); 1.5 (d): the top-end block retired
+    # (Quinn 12.1 (A)); back cap, flange and the two bevels in true section below
     z0, z1 = z("drill_head")
     x0, x1 = px("drill_head")
     sc.draw_rect(ax, "drill_head", x0, x1, z0, z1, linewidth=2)
@@ -148,55 +149,55 @@ def draw_pose(P, spec, stack, pose):
     x0, x1 = px("drill_tube")
     sc.draw_rect(ax, "drill_tube", x0, x1, z0, z1)
     sc.draw_rect(ax, "drill_tube", -g("drill.tube_id") / 2, g("drill.tube_id") / 2, z0, z1, linestyle="--")
-    z0, z1 = z("drill_top_block")
-    x0, x1 = px("drill_top_block")
-    sc.draw_rect(ax, "drill_top_block", x0, x1, z0, z1, fill=True, facecolor=DARK)
     z0, _ = z("bore_ceiling")
     sc.draw_hline(ax, "bore_ceiling", -g("drill.tube_id") / 2, g("drill.tube_id") / 2, z0, linestyle="--", color=DARK)
     z0, z1 = z("keepout")
     for s in (-1, 1):
         sc.draw(ax=ax, feature_id="keepout", artist=sc.Line2D([s * g("icd.keepout_radius")] * 2, [z0, z1], linestyle="--", linewidth=0.5))
+    done = {"drill_head", "drill_tube", "bore_ceiling", "keepout"}
 
-    # ring structure: plate in section either side of the clearance bore, bosses, lugs, standoffs, bearing
+    # 1.5 (d): drill-axis rows of the 12.1 top end in true section (sketch_common.top_end_half_pieces), mirrored about x = 0
+    for fid in ("back_cap", "drill_flange", "drill_bevel", "iris_bevel"):
+        kw = {"hatch": HATCH_GEAR} if fid in ("drill_bevel", "iris_bevel") else {}
+        for pc in sc.top_end_half_pieces(P, pr["vars_z_A"], rows[fid]):
+            for s in (-1, 1):
+                sc.draw(fid, Polygon([(s * r, zz) for r, zz in pc], closed=True, fill=False, **kw), ax)
+        done.add(fid)
+
+    # ring plate in section either side of the clearance bore (to r_base); lobes, ears, housings, boxes as placed parts
     z0, z1 = z("ring")
-    _sides(ax, "ring", g("ring.clearance_bore") / 2, g("ring.od") / 2, z0, z1, hatch="//")
-    # r5: LM20UU housings under the lugs (rows guide_bushing_a, _b; Loftsman 1.2 (b) FIX 1)
-    for fid in ("nut_housing_a", "nut_housing_b", "guide_lug_a", "guide_lug_b", "guide_bushing_a", "guide_bushing_b",
-                "motor_mount_a", "motor_mount_b"):
-        z0, z1 = z(fid)
-        x0, x1 = px(fid)
-        sc.draw_rect(ax, fid, x0, x1, z0, z1)
-    z0, z1 = z("bearing")
-    rb_in, rb_out = g("bearing.bore") / 2, g("bearing.od") / 2
-    rb_mid = (rb_in + rb_out) / 2
-    _sides(ax, "bearing", rb_in, rb_mid, z0, z1)
-    _sides(ax, "bearing", rb_mid, rb_out, z0, z1)
+    _sides(ax, "ring", g("ring.clearance_bore") / 2, g("ring.r_base"), z0, z1, hatch="//")
+    done.add("ring")
+    for fid in ("stabilizer_ring", "top_tie_plate"):
+        for r0, r1, lo, hi in sc.section_pieces(P, pr["vars_z_A"], rows[fid], z(fid)):
+            _sides(ax, fid, r0, r1, lo, hi)
+        done.add(fid)
 
-    # bevel ring gear (teeth down, TP-2) on its hub; pinions toe inward; NEMA 23 bodies outboard
-    z0, z1 = z("gear")
-    sc.draw_gear_section(ax, "gear", g("gear.bore") / 2, g("gear.od") / 2, z0, z1, (z1 - z0) / 2, hatch=HATCH_GEAR)   # R8: face rise half the section height, in the script
-    z0, z1 = z("gear_hub")
-    _sides(ax, "gear_hub", g("drill.tube_od") / 2, g("gear.bore") / 2, z0, z1)
-    for fid in ("pinion_a", "pinion_b"):
+    # bevel pinions (drill and iris sets) toe inward; NEMA 23 and NEMA 17 bodies outboard
+    for fid in ("pinion_a", "pinion_b", "iris_pinion_a", "iris_pinion_b"):
         z0, z1 = z(fid)
         x0, x1 = px(fid)
         _pinion(ax, fid, x0, x1, z0, z1, g("pinion.r_toe") / g("pinion.r_heel"), hatch=HATCH_PINION)
-    for fid in ("motor23_a", "motor23_b"):
+        done.add(fid)
+    for fid in ("motor23_a", "motor23_b", "motor17_a", "motor17_b", "liftmotor_a", "liftmotor_b"):
         z0, z1 = z(fid)
         x0, x1 = px(fid)
         sc.draw_rect(ax, fid, x0, x1, z0, z1, fill=True, facecolor=GREY, edgecolor="k")
+        done.add(fid)
     # F1 (a): NEMA 23 output shaft, radial, from motor_r_in - shaft_length to the flange face, on the pinion axis
     for fid in ("motor_shaft_a", "motor_shaft_b"):
         z0, z1 = z(fid)
         x0, x1 = px(fid)
         sc.draw_rect(ax, fid, x0, x1, z0, z1, fill=True, facecolor=DARK, edgecolor="k")
+        done.add(fid)
     # F1 (b): pinion centreline, dash-dot, toe tip to the motor outer end
     for fid in ("pinion_axis_a", "pinion_axis_b"):
         z0, _ = z(fid)
         x0, x1 = px(fid)
         sc.draw(ax=ax, feature_id=fid, artist=sc.Line2D([x0, x1], [z0, z0], linestyle="-.", color="k"))
+        done.add(fid)
 
-    # jack screws (lead hatch), nuts, anchors (thrust-bearing line), top guides, lift motors, guide rods, frame members
+    # jack screws (lead hatch), nuts, anchors (thrust-bearing line), top guides, frame members
     for s in ("a", "b"):
         z0, z1 = z(f"screw_{s}")
         x0, x1 = px(f"screw_{s}")
@@ -218,34 +219,31 @@ def draw_pose(P, spec, stack, pose):
             z0, z1 = z(arm)
             x0, x1 = px(arm)
             sc.draw_rect(ax, arm, x0, x1, z0, z1, linestyle="--" if _hidden_by_nearer(feats, arm) else "-")
-        z0, z1 = z(f"liftmotor_{s}")
-        x0, x1 = px(f"liftmotor_{s}")
-        sc.draw_rect(ax, f"liftmotor_{s}", x0, x1, z0, z1, fill=True, facecolor=GREY, edgecolor="k")
-        z0, z1 = z(f"frame_upper_{s}")
-        x0, x1 = px(f"frame_upper_{s}")
-        sc.draw_rect(ax, f"frame_upper_{s}", x0, x1, z0, z1)
-    for fid in ("guide_member", "guide_member_b"):
-        z0, z1 = z(fid)
-        x0, x1 = px(fid)
-        sc.draw_rect(ax, fid, x0, x1, z0, z1)
-    # r5: rod top ties on the top-guide arms (Designer 1.2 (b) FIX 1), x over the plan_poly extent, dashed (Step 2 stand-in)
-    for fid in ("guide_tie_a", "guide_tie_b"):
-        z0, z1 = z(fid)
-        x0, x1 = feats[fid]["plan_x"]
-        sc.draw_rect(ax, fid, x0, x1, z0, z1, linestyle="--")
+        done |= {f"screw_{s}", f"nut_{s}", f"anchor_{s}", f"guide_{s}", f"bracket_anchor_{s}", f"bracket_guide_{s}"}
 
-    # descent stop pad (metal hatch)
+    # descent stop pad (metal hatch) and its post
     z0, z1 = z("descent_stop")
     x0, x1 = px("descent_stop")
     sc.draw_rect(ax, "descent_stop", x0, x1, z0, z1, hatch=HATCH_PINION)   # 1.4 P6 (Designer P2r 1.4 item 5): metal pad, off the ring's / family
-    # F3: post from the anchor arm top to the pad bottom
     z0, z1 = z("descent_stop_post")
     x0, x1 = px("descent_stop_post")
     sc.draw_rect(ax, "descent_stop_post", x0, x1, z0, z1, fill=True, facecolor=DARK)
+    done |= {"descent_stop", "descent_stop_post"}
+
+    # 1.5 (d): every other placed or plan_poly row (housings, lobes, support boxes, rails, carriages, ears, columns, tie
+    # posts, stop sleeves, descent arm) as its projected x extent over its z band; plan_poly rows over the plan x extent
+    for row in spec["features"]:
+        fid = row["id"]
+        if fid in done or not on(fid) or row.get("section_true") or row["kind"] == "line" or fid in ("floor", "height_target", "base_frame", "base_plate", "core_750", "wingnut_sweep"):
+            continue
+        z0, z1 = z(fid)
+        f = feats[fid]
+        x0, x1 = f["place"]["x"] if f.get("place") else f["plan_x"]
+        sc.draw_rect(ax, fid, x0, x1, z0, z1)
 
     # V9 (F2, F5): the axial loop, named along the drawn members (margin note under the axes)
-    notes.append((None, "axial loop: ring nut - Tr12x3 screw - anchor and guide blocks - bracket arms -\n"
-                        "screw frame 30-6060 - base plate - base frame - floor"))
+    notes.append((None, f"axial loop: ring nut - Tr{g('jackscrew.nominal'):g}x{g('jackscrew.lead'):g} screw - anchor and guide blocks - bracket arms -\n"
+                        "steel-tube columns - base plate - base frame - floor"))
     # F4: on the park figure, the lift stroke and the park rule (spec park_rule.park)
     if pid == "park":
         glob = stack["global_z_A"]

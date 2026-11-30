@@ -37,7 +37,7 @@ section:
   handedness: "u x z = toward viewer: Y x Z = X (right-handed); u equals plan y, as S3 section A-A"
   convention: {cut: "hatched, one pattern per material, legend in the figure note", unsectioned: "stub shafts, rod, bolts, motor shafts, couplings, balls (circles): outline over the hatch (ASME Y14.3)", beyond: "struts and parts within the declared band behind the plane drawn as outlines, edges behind a cut part dashed", omitted: "parts in front of the plane (x > 0) cut away and parts beyond the band: not drawn, listed in the figure note"}
   source: "Design Note 37 A1; Designer 1.5 (a) section 1"
-  hatch_alt: {aluminium: "||", plastic: "--", steel: "++", extrusion: "**", bronze: "xx", brass: "//"}
+  hatch_alt: {aluminium: "||", plastic: "--", steel: "++", extrusion: "**", bronze: "OO"}   # 1.5 (d) P6: bronze xx and brass // fail the line-family lint (extrusion xx, aluminium //); bronze OO, brass alternate dropped (no S6 brass row carries hatch_variant); to The Designer
   hatch_adjacency_gap: 0.5
 section_figure: {name: s6_ring_gear, pose: capture_end, png: "s6_ring_gear_r<k>.png", note: "one figure at capture_end (the stall-down pose, the pose of S3 section A-A): Axes 1 top-end close-up, Axes 2 whole drill with the stabilizer and hanger, Axes 3 plan inset"}
 crop:
@@ -144,17 +144,17 @@ reported:
   - "the reported_items above (RPT); no threshold, never asserted"
 
 not_drawn:
-  - {part: "pinion sets a and b (drill and iris pinions, stub shafts, bushings, couplings, NEMA 23 / 17 a, b, support boxes a, b, lobes a, b)", omit: off_plane, reason: "at theta 210 and 330, beyond and in front of the plane; the plan inset draws pinions, boxes, motors and lobes; stubs, bushings and couplings a, b off plane"}
+  - {part: "pinion sets a and b (drill and iris pinions, stub shafts, bushings, couplings, NEMA 23 / 17 a, b, support boxes a, b, lobes a, b)", omit: off_plane, reason: "at theta 210 and 330, beyond and in front of the plane; the plan inset draws pinions, boxes, motors and lobes; stubs, bushings and couplings a, b off plane", rows: [pinion_a, pinion_b, iris_pinion_a, iris_pinion_b, support_box_a, support_box_b, motor23_a, motor23_b, motor17_a, motor17_b, ring_lobe_a, ring_lobe_b]}
   - {part: "72 race balls off the plane", omit: off_plane, reason: "the two in-plane balls stand for the 74 (label 74 x D12.7 on D302)"}
   - {part: "10 flange bolts off the plane", omit: off_plane, reason: "two in plane at theta 90 / 270 stand for the 12 on PCD 142.01"}
   - {part: "support-box side plates (both) and 4 x M5 foot bolts per plate", omit: off_plane, reason: "side plates cut away / beyond, bolts below the scale (Designer 1.5 (b) FIX 10)"}
   - {part: "PSRU internals, input spider bore, sun-shaft socket", omit: deferred, owner: "Quinn 12.1 (research/quinn/cr_scratch/step12.1b_back_cap/back_cap_section.png)", reason: "one hatched block in the cap labelled 'PSRU double planetary, Quinn 12.1' (back_cap sub-artist psru), both Axes"}
   - {part: "iris, spider and spider-to-inner-barrel joint", omit: deferred, owner: "other developer (Notes from Quinn item 7)", reason: "callout_iris (K9); Design Note 37 A15"}
-  - {part: "screw a, b sets, members a, b", omit: off_plane, reason: "plan inset draws screws, housings and members; side and section in S1, S2, S3"}
+  - {part: "screw a, b sets, members a, b", omit: off_plane, reason: "plan inset draws screws, housings and members; side and section in S1, S2, S3", rows: [screw_a, screw_b, nut_housing_a, nut_housing_b, frame_upper_a, frame_upper_b, anchor_a, anchor_b, liftmotor_a, liftmotor_b]}
   - {part: "nut shoulder screws, guide bearing, power-off hold callout", omit: off_plane, reason: "drawn in S3 r10 at the S3 scale (Designer 1.5 (b) FIX 13 (b))"}
-  - {part: "rails, carriages, ring ears, box tie ring", omit: off_plane, reason: "rail c on the column c side face in front of the plane; the plan inset draws all three, the box tie ring as its annulus; elevations in S1"}
+  - {part: "rails, carriages, ring ears, box tie ring", omit: off_plane, reason: "rail c on the column c side face in front of the plane; the plan inset draws all three, the box tie ring as its annulus; elevations in S1", rows: [rail_a, rail_b, rail_c, carriage_a, carriage_b, carriage_c, ring_ear_a, ring_ear_b, ring_ear_c]}
   - {part: "ear flexures (two spring-steel blades per ear)", omit: off_plane, reason: "below the inset scale (Designer 1.5 (b) FIX 5)"}
-  - {part: "stabilizer rollers a, b and roller carriers a, b", omit: off_plane, reason: "theta 30 and 150, in front of / beyond the plane; plan inset"}
+  - {part: "stabilizer rollers a, b and roller carriers a, b", omit: off_plane, reason: "theta 30 and 150, in front of / beyond the plane; plan inset", rows: [roller_a, roller_b, roller_carrier_a, roller_carrier_b]}
   - {part: "eccentric studs a, b and their lock nuts; 2 x M6 fitted shoulder screws per roller carrier", omit: off_plane, reason: "inside the carrier at the Axes 2 scale (Designer 1.5 (b) FIX 13 (f); P2 re-check R1)"}
   - {part: "hanger clevis tabs, pins, node blocks (steel 30 x 40 x 20 under each bottom clevis, hanger.node_block_height)", omit: deferred, owner: "The Designer (designed-hanger revision, Design Note 37 A12)", reason: "stand-in struts only (callout_hanger); the strut bottom ends are drawn at the node-block top (Designer P2 re-check R1)"}
   - {part: "base parts (core, collet, receiver, plate, frame)", omit: deferred, owner: "S3 r10 and S4 r3 (S6-5 reads their records)", reason: "below Axes 2; the stall-down chain reads the S3 and S4 records for the base routes"}
@@ -350,10 +350,13 @@ features:
     axes: [section, section_full]
     section_class: cut
     hatch: aluminium
+    hatch_variant: alt   # 1.5 (d) P6: K8 hatch adjacency; the neighbouring cut body keeps the base pattern (Designer P3a FIX 2 rule)
     section:
     - [drill.cap_bore / 2, drill.cap_od / 2, drill_top + drill.cap_wall, tip + drill.cap_shoulder_above_tip]
     - [drill.cap_shoulder_bore / 2, drill.cap_od / 2, tip + drill.cap_shoulder_above_tip, tip + drill.cap_top_above_tip - drill.cap_wall]
-    - [drill.rod_bore / 2, drill.cap_od / 2, tip + drill.cap_top_above_tip - drill.cap_wall, tip + drill.cap_top_above_tip]
+    - [drill.rod_bore / 2, drill.flange_bolt_pcd / 2 - drill.flange_bolt_d / 2, tip + drill.cap_top_above_tip - drill.cap_wall, tip + drill.cap_top_above_tip]   # 1.5 (d) P6: aft wall split at the in-plane bolt thread (K7 flange_bolts|back_cap C)
+    - [drill.flange_bolt_pcd / 2 - drill.flange_bolt_d / 2, drill.flange_bolt_pcd / 2 + drill.flange_bolt_d / 2, tip + drill.cap_top_above_tip - drill.cap_wall, tip + drill.cap_top_above_tip - drill.flange_bolt_engagement]
+    - [drill.flange_bolt_pcd / 2 + drill.flange_bolt_d / 2, drill.cap_od / 2, tip + drill.cap_top_above_tip - drill.cap_wall, tip + drill.cap_top_above_tip]
     - [drill.barrel_socket_d / 2, drill.cap_od / 2, drill_top, drill_top + drill.barrel_socket_depth]
     - [drill.cap_plate_bore / 2, drill.cap_od / 2, drill_top + drill.barrel_socket_depth, drill_top + drill.cap_wall]
     sub_artists: [dowels, psru]
@@ -383,7 +386,10 @@ features:
     section_class: cut
     hatch: aluminium
     section:
-    - [drill.rod_bore / 2, gear.heel_tip_r, tip + drill.cap_top_above_tip, tip + drill.flange_top_above_tip]
+    - [drill.rod_bore / 2, drill.flange_bolt_pcd / 2 - drill.flange_bolt_d / 2, tip + drill.cap_top_above_tip, tip + drill.flange_top_above_tip]   # 1.5 (d) P6: disc split at the bolt holes and the V-insert pocket (K7 C pairs)
+    - [drill.flange_bolt_pcd / 2 + drill.flange_bolt_d / 2, race.v_insert_r_in, tip + drill.cap_top_above_tip, tip + drill.flange_top_above_tip]
+    - [race.v_insert_r_in, race.v_insert_r_out, tip + drill.cap_top_above_tip, tip + race.v_insert_bottom_above_tip]
+    - [race.v_insert_r_out, gear.heel_tip_r, tip + drill.cap_top_above_tip, tip + drill.flange_top_above_tip]
     - [drill.cap_od / 2, drill.cap_od / 2 + drill.flange_pilot_wall, tip + drill.cap_top_above_tip - drill.flange_pilot_depth, tip + drill.cap_top_above_tip]
   - id: drill_bevel
     name: drill bevel (96 T, teeth down)
@@ -444,9 +450,9 @@ features:
   - id: race
     name: 74-ball race
     shape: one ball D12.7 per side at r 151, z_F 13.48, drawn as a section circle (steel); label '74 x D12.7 on D302'; 72 balls off the plane not drawn
-    kind: cylinder
-    axis: Z
-    projection: rectangle
+    kind: sphere   # 1.5 (d) P6 (TP1.5c-9 g): the race is drawn as its two in-plane balls, section circles (shape text)
+    axis: null
+    projection: circle
     keys: [race.ball_count, race.ball_d, race.ball_circle_d, race.ball_centre_above_tip]
     z_rule: {z_min: tip + race.ball_centre_above_tip - race.ball_d / 2, z_max: tip + race.ball_centre_above_tip + race.ball_d / 2}
     place: {r_in: 0, theta: 0, half_width: race.ball_circle_d / 2 + race.ball_d / 2, footprint: round}
@@ -535,7 +541,7 @@ features:
     axis: Z
     projection: rectangle
     keys: [iris_flange.od, iris_flange.thickness, iris_flange.hub_od, iris_flange.pin_d, gear.iris_ledge_top_above_tip, gear.iris_underside_above_tip]
-    z_rule: {z_min: tip + gear.iris_ledge_top_above_tip, z_max: tip + gear.iris_ledge_top_above_tip + iris_flange.thickness}
+    z_rule: {z_min: tip + gear.iris_underside_above_tip, z_max: tip + gear.iris_ledge_top_above_tip + iris_flange.thickness}
     place: {r_in: 0, theta: 0, half_width: iris_flange.od / 2, footprint: round}
     label: null
     neighbours:
@@ -548,6 +554,7 @@ features:
     axes: [section]
     section_class: cut
     hatch: aluminium
+    hatch_variant: alt   # 1.5 (d) P6: K8 hatch adjacency; the neighbouring cut body keeps the base pattern (Designer P3a FIX 2 rule)
     section:
     - [drill.rod_d / 2, iris_flange.od / 2, tip + gear.iris_ledge_top_above_tip, tip + gear.iris_ledge_top_above_tip + iris_flange.thickness]
     - [drill.rod_d / 2, iris_flange.hub_od / 2, tip + gear.iris_underside_above_tip, tip + gear.iris_ledge_top_above_tip]
@@ -795,6 +802,8 @@ features:
         half_width: hanger.strut_od / 2
     label: null
     neighbours:
+    - {id: hanger_330_30, class: N, source: 'stand-in struts meet at a shared node (plan strips cross there; node detail deferred to the designed hanger, 1.5 (d) P6)'}
+    - {id: hanger_90_150, class: N, source: 'stand-in struts meet at a shared node (plan strips cross there; node detail deferred to the designed hanger, 1.5 (d) P6)'}
     - {id: ring, class: C, g_min: 0, source: 'top node under the lobe, own bolts through the lobe; box feet removable', kind: fastened}
     - {id: stabilizer_ring, class: C, g_min: 0, source: bottom node clevis on the ring top, kind: fastened}
     - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
@@ -836,6 +845,7 @@ features:
         half_width: hanger.strut_od / 2
     label: null
     neighbours:
+    - {id: hanger_210_150, class: N, source: 'stand-in struts meet at a shared node (plan strips cross there; node detail deferred to the designed hanger, 1.5 (d) P6)'}
     - {id: ring, class: C, g_min: 0, source: 'top node under the lobe, own bolts through the lobe; box feet removable', kind: fastened}
     - {id: stabilizer_ring, class: C, g_min: 0, source: bottom node clevis on the ring top, kind: fastened}
     - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
@@ -877,6 +887,7 @@ features:
         half_width: hanger.strut_od / 2
     label: null
     neighbours:
+    - {id: hanger_210_270, class: N, source: 'stand-in struts meet at a shared node (plan strips cross there; node detail deferred to the designed hanger, 1.5 (d) P6)'}
     - {id: ring, class: C, g_min: 0, source: 'top node under the lobe, own bolts through the lobe; box feet removable', kind: fastened}
     - {id: stabilizer_ring, class: C, g_min: 0, source: bottom node clevis on the ring top, kind: fastened}
     - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
@@ -918,6 +929,7 @@ features:
         half_width: hanger.strut_od / 2
     label: null
     neighbours:
+    - {id: hanger_330_270, class: N, source: 'stand-in struts meet at a shared node (plan strips cross there; node detail deferred to the designed hanger, 1.5 (d) P6)'}
     - {id: ring, class: C, g_min: 0, source: 'top node under the lobe, own bolts through the lobe; box feet removable', kind: fastened}
     - {id: stabilizer_ring, class: C, g_min: 0, source: bottom node clevis on the ring top, kind: fastened}
     - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
@@ -959,6 +971,7 @@ features:
         half_width: hanger.strut_od / 2
     label: null
     neighbours:
+    - {id: hanger_330_30, class: N, source: 'stand-in struts meet at a shared node (plan strips cross there; node detail deferred to the designed hanger, 1.5 (d) P6)'}
     - {id: ring, class: C, g_min: 0, source: 'top node under the lobe, own bolts through the lobe; box feet removable', kind: fastened}
     - {id: stabilizer_ring, class: C, g_min: 0, source: bottom node clevis on the ring top, kind: fastened}
     - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
@@ -1035,14 +1048,19 @@ features:
     z_rule: {z_min: ring_bottom, z_max: ring_top}
     label: {text: ring underside above tip, key: ring.position_above_tip, fmt: .1f}
     neighbours:
-    - {id: nut_housing_c, class: C, g_min: 0, source: one body, kind: one_body}
+    - {id: nut_housing_b, class: N, source: 'nut-housing boss through the ring plate (1.5 (d) P6, as s2_spec)'}
+    - {id: nut_housing_a, class: N, source: 'nut-housing boss through the ring plate (1.5 (d) P6, as s2_spec)'}
+    - {id: screw_c, class: N, source: 'screw passes through the ring at the nut (1.5 (d) P6, as s2_spec)'}
+    - {id: screw_b, class: N, source: 'screw passes through the ring at the nut (1.5 (d) P6, as s2_spec)'}
+    - {id: screw_a, class: N, source: 'screw passes through the ring at the nut (1.5 (d) P6, as s2_spec)'}
+    - {id: nut_housing_c, class: N, source: 'one body; plan: the boss lies in the plate annulus (N as s2_spec); the section pieces meet on the housing outline (S3 record certifies; 1.5 (d) P6)', kind: one_body}
     - {id: ring_lobe_c, class: C, g_min: 0, source: one body, kind: one_body}
     - {id: back_cap, class: G, g_min: 10, source: 'cap r 118 in the bore r 130: 12.00'}
     - {id: ring_lobe_a, class: C, g_min: 0, source: one body, kind: one_body}
     - {id: ring_lobe_b, class: C, g_min: 0, source: one body, kind: one_body}
-    - {id: ring_ear_a, class: C, g_min: 0, source: one body, kind: one_body}
-    - {id: ring_ear_b, class: C, g_min: 0, source: one body, kind: one_body}
-    - {id: ring_ear_c, class: C, g_min: 0, source: one body, kind: one_body}
+    - {id: ring_ear_a, class: N, source: 'one body (plan: the ear starts inside the ring rim r 230, N as s2_spec; 1.5 (d) P6)', kind: one_body}
+    - {id: ring_ear_b, class: N, source: 'one body (plan: the ear starts inside the ring rim r 230, N as s2_spec; 1.5 (d) P6)', kind: one_body}
+    - {id: ring_ear_c, class: N, source: 'one body (plan: the ear starts inside the ring rim r 230, N as s2_spec; 1.5 (d) P6)', kind: one_body}
     sense: []
     chain: [torque, weight, stall_down, stall_up, lateral]
     moves: true
@@ -1369,6 +1387,7 @@ features:
     axes: [section, section_full, inset_plan]
     section_class: cut
     hatch: aluminium
+    hatch_variant: alt   # 1.5 (d) P6: K8 hatch adjacency; the neighbouring cut body keeps the base pattern (Designer P3a FIX 2 rule)
     projection_by_axes: {section: rectangle, section_full: rectangle, inset_plan: rectangle}
     section_u:
     - [supportbox.inner_plate_r_in, supportbox.inner_plate_r_in + supportbox.bushing_plate_thickness, ring_top, 'ring_top + pinion.axis_above_ring_top - pinion.bushing_od / 2']
@@ -1746,6 +1765,7 @@ features:
     place: {r_in: jackscrew.pitch_radius, theta: 'jackscrew.angle[2]', half_width: ring.nut_housing_od / 2, footprint: round}
     label: null
     neighbours:
+    - {id: screw_c, class: N, source: 'screw through the housing (1.5 (d) P6, as s2_spec)'}
     - id: nut_c
       class: C
       g_min: 0
@@ -1757,7 +1777,7 @@ features:
       source: 'designed top stop: housing top on the stop-sleeve face at park + jackscrew.top_stop_overtravel (S6-6 at the stack park + overtravel; Design Note 37 A10; Designer 1.5 (b) FIX 2)'
       poses: [park]
       stop_overtravel: true
-    - {id: ring, class: C, g_min: 0, source: one body, kind: one_body}
+    - {id: ring, class: N, source: 'one body; plan: the boss lies in the plate annulus (N as s2_spec); the section pieces meet on the housing outline (S3 record certifies; 1.5 (d) P6)', kind: one_body}
     sense: []
     chain: [stall_down, stall_up]
     moves: true
@@ -1808,6 +1828,7 @@ features:
     place: {r_in: jackscrew.pitch_radius, theta: 'jackscrew.angle[2]', half_width: jackscrew.nominal / 2, footprint: round}
     label: null
     neighbours:
+    - {id: anchor_c, class: N, source: 'screw journal in the anchor block (1.5 (d) P6, as s2_spec)'}
     - {id: nut_c, class: C, g_min: 0, source: thread contact}
     - {id: guide_c, class: F, source: block bore clears the journal}
     sense: []
@@ -1907,6 +1928,7 @@ features:
     axes: [section_full]
     section_class: cut
     hatch: extrusion
+    hatch_variant: alt   # 1.5 (d) P6: K8 hatch adjacency; the neighbouring cut body keeps the base pattern (Designer P3a FIX 2 rule)
   - id: screw_a
     name: Tr14x3 jack screw
     shape: 'Tr14x3 screw seen end-on: circle d jackscrew.nominal 14 at the pitch radius (inset)'
@@ -1917,7 +1939,8 @@ features:
     z_rule: {z_min: jackscrew.anchor_z, z_max: jackscrew.top_guide_z}
     place: {r_in: jackscrew.pitch_radius, theta: 'jackscrew.angle[1]', half_width: jackscrew.nominal / 2, footprint: round}
     label: null
-    neighbours: []
+    neighbours:
+    - {id: anchor_a, class: N, source: 'screw journal in the anchor block (1.5 (d) P6, as s2_spec)'}
     sense: []
     chain: []
     moves: false
@@ -1932,7 +1955,8 @@ features:
     z_rule: {z_min: nut_z - ring.nut_housing_height / 2, z_max: nut_z + ring.nut_housing_height / 2}
     place: {r_in: jackscrew.pitch_radius, theta: 'jackscrew.angle[1]', half_width: ring.nut_housing_od / 2, footprint: round}
     label: null
-    neighbours: []
+    neighbours:
+    - {id: screw_a, class: N, source: 'screw through the housing (1.5 (d) P6, as s2_spec)'}
     sense: []
     chain: []
     moves: true
@@ -1963,7 +1987,8 @@ features:
     z_rule: {z_min: jackscrew.anchor_z, z_max: jackscrew.top_guide_z}
     place: {r_in: jackscrew.pitch_radius, theta: 'jackscrew.angle[0]', half_width: jackscrew.nominal / 2, footprint: round}
     label: null
-    neighbours: []
+    neighbours:
+    - {id: anchor_b, class: N, source: 'screw journal in the anchor block (1.5 (d) P6, as s2_spec)'}
     sense: []
     chain: []
     moves: false
@@ -1978,7 +2003,8 @@ features:
     z_rule: {z_min: nut_z - ring.nut_housing_height / 2, z_max: nut_z + ring.nut_housing_height / 2}
     place: {r_in: jackscrew.pitch_radius, theta: 'jackscrew.angle[0]', half_width: ring.nut_housing_od / 2, footprint: round}
     label: null
-    neighbours: []
+    neighbours:
+    - {id: screw_b, class: N, source: 'screw through the housing (1.5 (d) P6, as s2_spec)'}
     sense: []
     chain: []
     moves: true

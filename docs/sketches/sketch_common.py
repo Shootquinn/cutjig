@@ -87,7 +87,7 @@ def _cause(n_absent, n_total):
 
 # ======================================================================== figure and drawing helpers
 
-def setup_figure(view, title="", insets=None):
+def setup_figure(view, title="", insets=None, layout=None):
     """Sole owner of figsize, dpi, aspect and grid (K3). Side views are seen from -Y looking along +Y (+X right, +Z up);
     section_yz from +X looking along -X (+Y right, +Z up). 1.3 P4 (TP-7): every Axes carries its view and its Axes id
     (sketch_view, sketch_axes); insets (the spec's insets list) are added by add_inset with their own view."""
@@ -104,12 +104,20 @@ def setup_figure(view, title="", insets=None):
     ax.grid(True, which="minor", linewidth=0.3, alpha=0.5)
     fig.sketch_view = view
     ax.sketch_view, ax.sketch_axes = view, main_axes_id(view)
+    rects = FIGURE_LAYOUTS.get(layout) or {}
+    if rects.get(ax.sketch_axes):   # 1.5 (d) P6: per-Axes rectangle of a multi-Axes figure (harness item 1.5 (b) section 7, 8)
+        ax.set_position(list(rects[ax.sketch_axes]))
     for d in insets or []:
-        add_inset(fig, d)
+        add_inset(fig, d, rect=rects.get(d["id"], INSET_RECT))
     return fig, ax
 
 
 INSET_RECT = (0.60, 0.50, 0.36, 0.42)   # figure fraction (left, bottom, width, height): upper right, height >= 0.3 (s3_spec)
+# 1.5 (d) P6 (harness item, 1.5 (b) section 7 item 8: per-inset rectangle): figure-fraction rectangles per Axes id of a
+# sketch whose figure holds more than one inset. S6: Axes 1 (section, top-end close-up) upper left; Axes 2 (section_full)
+# lower left at full drill height; Axes 3 (inset_plan) lower right (s6_spec insets[].position). Label columns right of each.
+FIGURE_LAYOUTS = {"s6": {"section": (0.05, 0.80, 0.50, 0.17), "section_full": (0.05, 0.05, 0.40, 0.70),
+                         "inset_plan": (0.62, 0.40, 0.25, 0.25)}}
 
 
 def main_axes_id(view):
@@ -743,6 +751,7 @@ def place_labels(ax, spec, P, pose=None, margin=False, stack_pose=None, notes=()
             ann = ax.annotate(txt, xy=(x_col, z), fontsize=LABEL_FONTSIZE, ha="left", va="center", annotation_clip=False)
         if gid:
             ann.set_gid(gid)
+    reroute_leaders(ax, P, spec, pose, getattr(ax, "sketch_view", None))   # 1.5 (d) P6: K4 (n) to (p) remedy, routes
 
 
 SIDE_EXTRA_ANGLES = (35.0, -35.0)   # deg: 1.4 (h) r2, side placer only (a long S1 leader between stacked labels)
@@ -1530,6 +1539,8 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
                 ann.set_gid(gid)
             z -= h + gap
     ax._sc_placer = record
+    if margin:   # 1.5 (d) P6: K4 (n) to (p) remedy, routes (script layouts; margin=False is the fixture layout)
+        reroute_leaders(ax, P, spec, pose, getattr(ctx, "view", None) or getattr(ax, "sketch_view", None))
     return record
 
 
@@ -2393,7 +2404,8 @@ GEOM_HELPERS = {"draw_gear_section": ("r_in", "r_out", "z0", "z1", "rise")}
 # {function: {parameter: reason}}; each is a tolerance or a sampling step, no geometry (AST scan of the four scripts' calls).
 HELPER_DEFAULT_EXEMPT = {"poly_chord": {"tol": "chord tolerance (data mm), not geometry"},
                          "union_boundary": {"tol": "vertex merge tolerance, not geometry"},
-                         "sector_boundary": {"step": "arc sampling step (deg), not geometry"}}
+                         "sector_boundary": {"step": "arc sampling step (deg), not geometry"},
+                         "groove_section_polys": {"n_arc": "arc sample count of the drawn and checked groove piece (1.5 (d) P6), not geometry"}}
 
 
 def helper_default_issues(tree):
@@ -3111,7 +3123,7 @@ K4NP_EXEMPT = {"s1_checks_r10.json": "S1 r10 accepted before K4 (n) to (p)",
                "s4_checks_r2.json": "S4 r2 accepted before K4 (n) to (p)"}
 # The remedy for the 2 pt end gap (s1_visual_gate_r10.md F1): shrinkA = shrinkB = this (points) at the four placer
 # annotate sites. None keeps matplotlib's default (the drawings of record); P6 sets it to 0.
-LEADER_SHRINK_PT = None
+LEADER_SHRINK_PT = 0   # 1.5 (d) P6: the K4 (n) to (p) remedy at every placer annotate site
 
 
 def _leader_arrowprops(props):
@@ -3439,11 +3451,14 @@ def leader_drawn_issues(ctx):
             if id(a) not in polys_of:
                 polys_of[id(a)] = artist_polys(a)
             return polys_of[id(a)]
+        only = getattr(ctx, "np_only", None)   # 1.5 (d) P6: reroute_leaders judges one leader at a time
         for t in ax.texts:
             g = t.get_gid() or ""
             if not g.startswith("label:") or not hasattr(t, "xy"):
                 continue
             fid = g[len("label:"):]
+            if only is not None and fid != only:
+                continue
             disp = drawn_leader(t, renderer)
             if disp is None:
                 continue
@@ -3704,6 +3719,70 @@ def disp_samples(disp, step):
     """Display points along the drawn path every step px."""
     S, _ = _samples([tuple(p) for p in disp], step)
     return S
+
+
+REROUTE_MAX = 48   # 1.5 (d) P6: anchors tried per leader by reroute_leaders, nearest the placed anchor first
+
+
+def reroute_leaders(ax, P, spec, pose, view):
+    """1.5 (d) P6, the K4 (n) to (p) remedy, routes (Step 1.4 gate D3 A; brief 1.5 (d)): after a placer has drawn its
+    labels (shrinkA = shrinkB = 0, LEADER_SHRINK_PT), every label whose drawn leader fires a clause of
+    leader_drawn_issues gets the first anchor on its own ink (edge samples, ANCHOR_SAMPLES per segment, nearest the placed
+    anchor first, at most REROUTE_MAX, none covered by another row's area) whose drawn leader fires none; the text stays
+    where the placer stacked it. A row whose spec fixes the anchor (label_anchor_frac, label_theta) keeps it; a leader
+    with no clean anchor keeps the placer's (the K4 issue stands). The placer record notes source 'reroute' with the
+    anchor taken. Returns {fid: 'moved' | 'kept'}."""
+    if LEADER_SHRINK_PT is None:
+        return {}
+    c = Ctx(P=P, spec=spec, figs={pose: AxesFig(real_figure(ax.figure), ax)}, view=view, script_paths=["reroute"])
+    rows = {r["id"]: r for r in (spec or {}).get("features", [])}
+    rec = (getattr(ax, "_sc_placer", None) or {}).get("placed") or {}
+    issues = leader_drawn_issues(c)
+    bad = []
+    for m in issues:
+        head = m.split(": ", 1)[0]
+        fid = head.split("/", 1)[1] if "/" in head else None
+        if fid and fid not in bad:
+            bad.append(fid)
+    anns = {t.get_gid()[len("label:"):]: t for t in ax.texts if (t.get_gid() or "").startswith("label:") and hasattr(t, "xy")}
+    rank = _rank(ax)
+    out = {}
+    for fid in bad:
+        row, t = rows.get(fid) or {}, anns.get(fid)
+        if t is None or ":" in fid or row.get("label_anchor_frac") is not None or row.get("label_theta") is not None:
+            continue   # sub-artist labels (label.on) and spec-fixed anchors keep the placer's anchor
+        orig = tuple(t.xy)
+        txy = tuple(t.xyann) if getattr(t, "xyann", None) is not None else orig
+        same_side = view in NP_N1_VIEWS and abs(orig[0]) > TOL_Z
+        cands = []
+        for poly, closed in ink_pieces(ax, fid):
+            segs = _edges(poly) if closed else [(poly[i], poly[i + 1]) for i in range(len(poly) - 1)]
+            for a, b in segs:
+                cands += [(a[0] + (b[0] - a[0]) * k / ANCHOR_SAMPLES, a[1] + (b[1] - a[1]) * k / ANCHOR_SAMPLES) for k in range(ANCHOR_SAMPLES + 1)]
+        cands.sort(key=lambda q: math.hypot(q[0] - orig[0], q[1] - orig[1]))
+        c.np_only = fid
+        took = None
+        if same_side:   # (n1): the anchor stays on its side of u = 0
+            cands = [q for q in cands if (q[0] > 0) == (orig[0] > 0) and abs(q[0]) > TOL_Z]
+        hatches = hatch_areas(ax)
+        for q in [q for q in cands if math.hypot(q[0] - orig[0], q[1] - orig[1]) > 1e-9][:REROUTE_MAX]:
+            if covering_areas(ax, fid, q, rank) or leader_hatch(fid, txy, q, hatches):
+                continue
+            t.xy = q
+            if not leader_drawn_issues(c):
+                took = q
+                break
+        c.np_only = None
+        if took is None:
+            t.xy = orig
+            out[fid] = "kept"
+            continue
+        out[fid] = "moved"
+        if fid in rec:
+            rec[fid].update(source="reroute", anchor=[round(took[0], 2), round(took[1], 2)], rerouted_from=[round(orig[0], 2), round(orig[1], 2)])
+    if getattr(ax, "_sc_placer", None) is not None:
+        ax._sc_placer["reroute"] = out
+    return out
 
 
 def k4_np(ctx):
@@ -6581,12 +6660,12 @@ def _behind(a, cut):
     return ins, len(smp) - ins
 
 
-def render_section(ctx, ax, pose):
+def render_section(ctx, ax, pose, aid=None):
     """1.3 P4 renderer section convention (s3_spec section.convention): cut rows hatched with their material pattern
     (HATCH[row.hatch]); unsectioned rows unhatched, outline drawn above the cut rows (zorder 3); beyond rows unhatched,
     solid where visible and dashed where every sample lies inside a drawn cut piece; reference rows untouched. Rows in
     front of the plane or past one profile width are not drawn by the script (figure note); the check reports any."""
-    sctx = axes_context(ctx, main_axes_id(ctx.spec.get("view"))) if needs_split(ctx) else ctx
+    sctx = axes_context(ctx, aid or main_axes_id(ctx.spec.get("view"))) if needs_split(ctx) else ctx   # 1.5 (d) P6: aid, a second section Axes
     rows = sctx.spec.get("features", [])
     for r in rows:
         if r.get("section_class") == "cut":
@@ -7308,6 +7387,8 @@ def cut_hatch(ctx, pose, row, a):
         polys = [q for q in artist_polys(a) if len(q) >= 3]
         if polys and min(v[1] for q in polys for v in q) >= zs - TOL_Z:
             return alt
+    if mat not in HATCH and alt:   # 1.5 (d) P6: a material with no base pattern (S6 bronze) carries its declared alternate
+        return alt
     return HATCH.get(mat)
 
 
@@ -7367,11 +7448,14 @@ def omitted_row_issues(ctx, parent):
     section band that is not drawn in the section is an issue."""
     main_id = main_axes_id(parent.spec.get("view"))
     pw = ctx.P.get("profile.width") if ctx.P is not None and ctx.P.has("profile.width") else 60.0
+    # 1.5 (d) P6 (harness item, 1.5 (b) section 7 item 8: the converse on the multi-Axes figure): a row drawn in another
+    # declared section Axes of the same plane (S6 section_full) is drawn in the section
+    sec_ids = {d["id"] for d in declared_axes(parent.spec) if d["view"] in SECTION_VIEWS}
     out = []
     for pose in ctx.figs:
         feats = parent.stack["poses"][pose]["features"]
         for r in parent.spec.get("features", []):
-            if main_id in row_axes(r, main_id) or r.get("reference") or r.get("kind") in NO_AREA_KINDS:
+            if set(row_axes(r, main_id)) & sec_ids or r.get("reference") or r.get("kind") in NO_AREA_KINDS:
                 continue
             f = feats.get(r["id"]) or {}
             xb = (f.get("place") or {}).get("x") or f.get("plan_x")
@@ -7776,6 +7860,54 @@ def poly_match(a, b, tol=TOL_Z):
     return all(near(p, b) for p in a) and all(near(q, a) for q in b)
 
 
+def section_pieces(P, names, row, zr):
+    """1.5 (d) P6: a round row's spec section as [(r_in, r_out, z_lo, z_hi)] in z_S: section [r_in, r_out] spans the row's
+    drawn z band zr = (z_min, z_max) (z_S); section [[r_in, r_out, z_lo, z_hi], ...] carries z_A expressions."""
+    import check_stack as _cs
+    ev = lambda e: float(_cs.eval_expr(str(e), P, names))  # noqa: E731
+    sec = row.get("section") or []
+    pcs = sec if sec and isinstance(sec[0], (list, tuple)) else ([sec] if sec else [])
+    out = []
+    for pc in pcs:
+        r0, r1 = sorted((ev(pc[0]), ev(pc[1])))
+        lo, hi = (_cs.to_shop_floor(ev(pc[2]), P), _cs.to_shop_floor(ev(pc[3]), P)) if len(pc) > 2 else tuple(zr)
+        out.append((r0, r1, lo, hi))
+    return out
+
+
+def bevel_tooth_rim(P, names, fid):
+    """1.5 (d) P6: +r tooth-rim section [(r, z_S)] of the drill bevel (teeth down, rim top on the flange underside) or the
+    iris bevel (teeth up, rim bottom on the rim top) from the tooth-corner keys; the four-vertex piece K8 face_rises and
+    taper read (TP1.5c-1). None for any other row."""
+    import check_stack as _cs
+    zs = lambda e: _cs.to_shop_floor(float(_cs.eval_expr(e, P, names)), P)  # noqa: E731
+    toe, heel = P.get("gear.toe_tip_r"), P.get("gear.heel_tip_r")
+    if fid == "drill_bevel":
+        zb = zs("tip + drill.cap_top_above_tip")
+        return [(toe, zs("tip + gear.toe_tip_above_tip")), (heel, zs("tip + gear.heel_tip_above_tip")), (heel, zb), (toe, zb)]
+    if fid == "iris_bevel":
+        zb = zs("tip + gear.iris_rim_top_above_tip")
+        return [(toe, zb), (heel, zb), (heel, zs("tip + gear.iris_heel_tip_above_tip")), (toe, zs("tip + gear.iris_toe_tip_above_tip"))]
+    return None
+
+
+def top_end_half_pieces(P, names, row, zr=None):
+    """1.5 (d) P6: +r half-section polygons [[(r, z_S)]] of a drill-axis row of the 12.1 top end (back cap, flange, drill and
+    iris bevels): the spec section pieces, plus the bevel tooth rim (bevel_tooth_rim); a row with neither is one piece
+    from the axis to its place half_width over its z_rule band (zr, z_S; evaluated from the row when None)."""
+    import check_stack as _cs
+    if zr is None:
+        zr = tuple(_cs.to_shop_floor(float(_cs.eval_expr(str(row["z_rule"][k]), P, names)), P) for k in ("z_min", "z_max"))
+    out = [[(r0, lo), (r1, lo), (r1, hi), (r0, hi)] for r0, r1, lo, hi in section_pieces(P, names, row, zr)]
+    rim = bevel_tooth_rim(P, names, row["id"])
+    if rim:
+        out.append(rim)
+    if not out:
+        hw = float(_cs.eval_expr(str(row["place"]["half_width"]), P, names))
+        out.append([(0.0, zr[0]), (hw, zr[0]), (hw, zr[1]), (0.0, zr[1])])
+    return out
+
+
 def section_true_polys(P, names, row, z_S=True):
     """1.4 P4 (s4_spec section_true): [(piece name, side, polygon)] of a row's true section in the view plane, mirrored
     about u = 0 (side +1 at u > 0, -1 at u < 0), z in z_S (z_A when z_S is False). A rectangle piece is [r_in, r_out,
@@ -7800,10 +7932,11 @@ def section_true_polys(P, names, row, z_S=True):
     return out
 
 
+GROOVE_N_ARC = 32   # 1.5 (d) P6: arc samples of a section_arc groove piece (the drawn and the checked piece; not geometry)
 GROOVE_TYPES = ("section_poly", "section_arc")   # 1.5 (c) section-piece types (Designer FIX 8, Loftsman FIX 6)
 
 
-def groove_section_polys(P, names, row, z_S=True, n_arc=32):
+def groove_section_polys(P, names, row, z_S=True, n_arc=GROOVE_N_ARC):
     """1.5 (c) section-piece types the race inserts need (Designer 1.5 (b) FIX 8; Loftsman 1.5 (b) FIX 6, P2 re-check
     FIX 6): [(side, polygon)] of a round row's cut, mirrored about u = 0, with its groove taken out of the rectangle
     [section r_in, r_out] x [z_rule z_min, z_max]. section_poly {points: [[r, z], ...]}: a polygon notch whose end points

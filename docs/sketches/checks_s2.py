@@ -304,9 +304,13 @@ def reported(ctx):
         z, k = max(tops)
         out.append((f"Highest point over parts, {pid}", f"{z:.2f} z_S ({k})", "MEASURED (check_stack)"))
     # tight spots
-    hub = _outline(ctx, "gear_hub")
-    toe = min(sc.outline_measure(_outline(ctx, p), hub, sc.TOL_C)[0] for p in ("pinion_a", "pinion_b", "pinion_c"))
-    out.append(("Tight spot: pinion toe to gear hub (plan, G g_min 3 ASSUMED)", f"{toe:.2f}", "MEASURED; basis circumscribed outline (pinion radial footprint) against the hub annulus; the toe edge midpoint is on the drawn trapezoid, so the bound equals the drawn gap (DERIVED 95.22 - 90.00)"))
+    # 1.5 (d): the drill pinion toe against the back cap OD (handoff H3) and the pinion against its support box
+    cap = _outline(ctx, "back_cap")
+    toe = min(sc.outline_measure(_outline(ctx, p), cap, sc.TOL_C)[0] for p in ("pinion_a", "pinion_b", "pinion_c"))
+    box = min(sc.outline_measure(_outline(ctx, f"pinion_{s}"), _outline(ctx, f"support_box_{s}"), sc.TOL_C)[0] for s in ("a", "b", "c"))
+    toe = (toe, box)
+    out.append(("Tight spot: drill pinion toe to the back cap OD; pinion to its support box (plan)", f"{toe[0]:.2f}; {toe[1]:.2f}",
+                "MEASURED; circumscribed outline (pinion radial footprint) against the cap circle and the support-box footprint"))
     S = ("polys", _pieces(ctx, "operator_sector"), True)
     lm = min(sc.outline_measure(S, _outline(ctx, f), sc.TOL_C)[0] for f in ("liftmotor_a", "liftmotor_b"))
     lm_d = min(min(sc.min_distance(p, q) for p in _pieces(ctx, f) for q in S[1]) for f in ("liftmotor_a", "liftmotor_b"))
@@ -354,21 +358,29 @@ def _reported_items(ctx, rows, toe, lm, lm_d):
     items["cutter_overhang"] = {"value": f"{P.get('drill.head_od') / 2 - P.get('icd.keepout_radius'):.2f}",
                                 "basis": "drill.head_od / 2 - icd.keepout_radius (drill.head_od ASSUMED, Q2)", "tag": "DERIVED"}
     ce = ctx.stack["poses"]["capture_end"]["features"]
-    zt, zr, R, w = ce["drill_head"]["z_min"], ce["ring"]["z_min"], P.get("ring.od") / 2, P.get("operator.watch_r")
-    eye = [(zt + (zr - zt) * (w - rt) / (R - rt)) / 1000 for rt in (0.0, P.get("drill.head_od") / 2)]
-    items["f6_eye_limits"] = {"value": f"{eye[0]:.2f} m (axis), {eye[1]:.2f} m (cutter rim) z_S",
-                              "basis": "line from the cut at capture_end (drill_head z_min; r 0 or drill.head_od / 2) through the ring rim "
-                                       "(ring.od / 2, ring z_min at capture_end) to r = operator.watch_r (check_stack, z_S)",
+    zt, w = ce["drill_head"]["z_min"], P.get("operator.watch_r")
+    lim = []
+    for nm, zr, R in (("stabilizer ring", ce["stabilizer_ring"]["z_min"], P.get("stabilizer.ring_od") / 2),
+                      ("ring rim", ce["ring"]["z_min"], P.get("ring.r_base"))):
+        eye = [(zt + (zr - zt) * (w - rt) / (R - rt)) / 1000 for rt in (0.0, P.get("drill.head_od") / 2)]
+        lim.append(f"{nm}: {eye[0]:.2f} m (axis), {eye[1]:.2f} m (cutter rim) z_S")
+    items["f6_eye_limits"] = {"value": "; ".join(lim),
+                              "basis": "line from the cut at capture_end (drill_head z_min; r 0 or drill.head_od / 2) through the stabilizer ring rim "
+                                       "(stabilizer.ring_od / 2, its z_min) and the ring rim (ring.r_base, ring z_min) to r = operator.watch_r "
+                                       "(check_stack, z_S); the lower limit governs (sightline_f6: the stabilizer ring)",
                               "tag": "DERIVED"}
     v, b = row("S2-5b strike list")
     items["s2_5b_strike_list"] = {"value": v, "basis": b, "tag": "MEASURED"}
     ring = _outline(ctx, "ring")
-    rod = min(sc.outline_measure(ring, _outline(ctx, g), sc.TOL_C)[0] for g in ("guide_member", "guide_member_b"))
+    rod = min(sc.outline_measure(_outline(ctx, f"{p}_{s}"), _outline(ctx, f"{q}_{s}"), sc.TOL_C)[0]
+              for s in ("a", "b", "c") for p in ("ring_ear", "carriage") for q in ("rail", "frame_upper") if (p, q) != ("carriage", "rail"))
     mem = min(sc.outline_measure(ring, _outline(ctx, g), sc.TOL_C)[0] for g in ("frame_upper_a", "frame_upper_b", "frame_upper_c"))
-    items["tight_rim_to_rod"] = {"value": f"{rod:.2f}", "basis": "plan outlines ring and guide_member, the K7 plan measure (G, g_min 10 identity)", "tag": "MEASURED"}
+    items["tight_rim_to_rod"] = {"value": f"{rod:.2f}", "basis": "plan outlines ring_ear_a/_b/_c and carriage_a/_b/_c against rail and frame_upper of the same set (carriage on its rail excluded), the K7 plan measure", "tag": "MEASURED"}
     items["tight_rim_to_member"] = {"value": f"{mem:.2f}", "basis": "plan outlines ring and frame_upper_a/b/c, the K7 plan measure", "tag": "MEASURED"}
     items["tight_liftmotor_sector"] = {"value": f"{lm:.2f} (bound) / {lm_d:.2f} (drawn square)", "basis": "circumscribed outline (S2-5a) / drawn pieces", "tag": "MEASURED"}
-    items["tight_pinion_toe_hub"] = {"value": f"{toe:.2f}", "basis": "circumscribed outline (pinion radial footprint) against the hub annulus", "tag": "MEASURED"}
+    items["tight_pinion_toe_hub"] = {"value": f"toe to cap OD {toe[0]:.2f}; pinion to support box {toe[1]:.2f}",
+                                     "basis": "circumscribed outline (pinion radial footprint) against back_cap and support_box_a/_b/_c (plan); "
+                                              "the hub-to-bushing thrust face is an S6 section contact", "tag": "MEASURED"}
     hp = [(q, v) for q, v, _ in rows if q.startswith("Highest point over parts")]
     items["highest_point_parts"] = {"value": "; ".join(f"{q.split(', ')[-1]} {v}" for q, v in hp),
                                     "basis": "check_stack, reference rows excluded (LF1.2-5)", "tag": "MEASURED"}

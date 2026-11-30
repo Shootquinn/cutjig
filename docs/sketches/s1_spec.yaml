@@ -503,7 +503,7 @@ features:
     label: {text: tube OD, key: drill.tube_od, fmt: .1f, suffix: (keep-out basis)}
     label_anchor_frac: 0.45
     neighbours:
-    - {id: back_cap, class: C, g_min: 0, source: 'barrel in the cap socket (bond, 6 dowels)'}
+    - {id: back_cap, class: G, g_min: 0, source: 'socket mouth at drill_top: the barrel end in the socket D152.60 x 10 (bond, 6 dowels) is row barrel_socket_end in S6, not drawn in S1 (1.5 (d) P6; s6_spec drill_tube|back_cap G 0)'}
     - {id: stabilizer_ring, class: N, source: rollers between barrel and ring (S6)}
     sense: []
     chain: [axial]
@@ -1102,12 +1102,13 @@ features:
     kind: cylinder
     axis: Z
     projection: rectangle
-    keys: [drill.length, drill.cap_length, drill.cap_top_above_tip, drill.cap_od, drill.cap_bore, drill.cap_wall, drill.cap_shoulder_bore, drill.cap_shoulder_above_tip, drill.barrel_socket_d, drill.barrel_socket_depth, drill.cap_dowel_count, drill.cap_dowel_d, drill.cap_dowel_above_tip, drill.rod_bore]
+    keys: [drill.length, drill.cap_length, drill.cap_top_above_tip, drill.cap_od, drill.cap_bore, drill.cap_wall, drill.cap_shoulder_bore, drill.cap_shoulder_above_tip, drill.barrel_socket_d, drill.barrel_socket_depth, drill.cap_dowel_count, drill.cap_dowel_d, drill.cap_dowel_above_tip, drill.rod_bore, drill.cap_plate_bore]
     z_rule: {z_min: drill_top, z_max: tip + drill.cap_top_above_tip}
     place: {r_in: 0, theta: 0, half_width: drill.cap_od / 2, footprint: round}
+    section: [[drill.cap_bore / 2, drill.cap_od / 2, drill_top + drill.cap_wall, tip + drill.cap_shoulder_above_tip], [drill.cap_shoulder_bore / 2, drill.cap_od / 2, tip + drill.cap_shoulder_above_tip, tip + drill.cap_top_above_tip - drill.cap_wall], [drill.rod_bore / 2, drill.cap_od / 2, tip + drill.cap_top_above_tip - drill.cap_wall, tip + drill.cap_top_above_tip], [drill.barrel_socket_d / 2, drill.cap_od / 2, drill_top, drill_top + drill.barrel_socket_depth], [drill.cap_plate_bore / 2, drill.cap_od / 2, drill_top + drill.barrel_socket_depth, drill_top + drill.cap_wall]]   # 1.5 (d) P6: true section pieces as s6_spec.yaml (the S1 r11 script draws them)
     label: null
     neighbours:
-    - {id: drill_tube, class: C, g_min: 0, source: 'outer barrel in the socket D152.60 x 10, bond and 6 x D4 dowels (Quinn 12.1 Joints row)'}
+    - {id: drill_tube, class: G, g_min: 0, source: 'socket mouth at drill_top; the barrel end in the socket D152.60 x 10, bond and 6 x D4 dowels (Quinn 12.1 Joints row), is row barrel_socket_end in S6 (1.5 (d) P6)'}
     - {id: drill_flange, class: C, g_min: 0, source: 'flange underside on the cap aft face z_F 0, pilot over the cap OD (H8); 12 x M6'}
     - {id: ring, class: G, g_min: 10, source: 'cap r 118 in the ring bore r 130: 12.00 (rotating drill part against a fixed-to-ring part, Designer 1.5 (a) 2.5 item 2)'}
     sense:
@@ -1124,6 +1125,7 @@ features:
     keys: [drill.flange_thickness, drill.flange_top_above_tip, drill.flange_pilot_depth, drill.flange_pilot_wall, drill.cap_od, drill.rod_bore, gear.heel_tip_r, drill.flange_bolt_count, drill.flange_bolt_pcd]
     z_rule: {z_min: tip + drill.cap_top_above_tip - drill.flange_pilot_depth, z_max: tip + drill.flange_top_above_tip}
     place: {r_in: 0, theta: 0, half_width: gear.heel_tip_r, footprint: round}
+    section: [[drill.rod_bore / 2, gear.heel_tip_r, tip + drill.cap_top_above_tip, tip + drill.flange_top_above_tip], [drill.cap_od / 2, drill.cap_od / 2 + drill.flange_pilot_wall, tip + drill.cap_top_above_tip - drill.flange_pilot_depth, tip + drill.cap_top_above_tip]]   # 1.5 (d) P6: true section pieces as s6_spec.yaml (the S1 r11 script draws them)
     label: null
     neighbours:
     - {id: drill_bevel, class: C, g_min: 0, source: 'integral bevel: one body, one hatch (Quinn H1)', kind: one_body}
