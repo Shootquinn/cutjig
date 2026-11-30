@@ -45,6 +45,7 @@ section:
   source: "Designer 1.3 (a) section 2; gameplan Design Notes 4 (screw c, Sean STOP S3-0)"
   hatch_alt: {aluminium: "||", plastic: "--", steel: "++", extrusion: "**"}   # 1.4 P6 (Designer P2r 1.4 item 3): steel ++ (bearing, pinion c, anchor locknut), extrusion ** (frame member c), plastic as S4; 1.3 (h) r4 (orchestrator ruling on the Designer objection D-r3-2: '--' read as a doubled joint line); 1.3 (h) r3: anchor cover above the joint (Designer r2 pick 4; '////' refused by the line-family lint, Topologist R2-4; orchestrator ruling '--')
   hatch_adjacency_gap: 0.5   # 1.4 P6 (Designer P2r 1.4, carried from S4 P2f): separate cut bodies with one hatch line family within 0.5 are an issue
+scale_premise: {lower: anchor_c, upper: nut_c, clearances: 2}   # 1.5 (d) P6d (Designer P6k-des 1): K3; 2 x 12 px in the anchor-block-top to nut-bottom gap at every pose (figsize 20 x 44)
 section_figure: {name: s3_jackscrew_section, pose: capture_end, png: "s3_jackscrew_section_r<k>.png", note: "one figure: section A-A at capture_end (stall-down fault, loop closed) with the plan inset; nut stations at start and park as dash-dot ticks (rows nut_station_start, nut_station_park)"}
 insets:
   - id: inset_plan
@@ -850,7 +851,6 @@ features:
   - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) + ring.nut_screw_pcd / 2 + (ring.nut_screw_shoulder_d / 2 + ring.nut_float)', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.nut_flange_od / 2', nut_z + jackscrew.nut_length / 2 - jackscrew.nut_flange_thickness, nut_z + jackscrew.nut_length / 2]
   hatch: brass
   label: {text: 'floating nut, radial float', key: ring.nut_float, fmt: .1f}
-  label_anchor_frac: 0.85   # 1.3 (h) r7 (M1 S3 r6, Sean M2): leader on the flange face at z_S 391.34, 4.50 above the ring top
 - id: nut_screws_c
   name: nut shoulder screws
   shape: shoulder screw d 6 x 8.05, M5 into the counterbore floor, head D10 x 4.5 over the nut flange, 0.05 axial play; the one on the inboard radial drawn (unsectioned), two at +-60 deg from the outboard radial off the plane (not_drawn); the nut's upward seat in every lifting case (Designer 1.3 (b) re-sign FIX A)
@@ -1048,7 +1048,7 @@ features:
   keys: [gear.module, gear.tooth_count, gear.pitch_diameter, gear.pitch_angle, gear.od, gear.toe_tip_r, gear.heel_tip_r, gear.toe_tip_above_tip, gear.heel_tip_above_tip, gear.apex_above_tip, gear.face_width]
   z_rule: {z_min: tip + gear.toe_tip_above_tip, z_max: tip + drill.cap_top_above_tip}
   place: {r_in: 0, theta: 0, half_width: gear.heel_tip_r, footprint: round}
-  label: {text: 'drill bevel 96 T m 3.5, teeth down; PD', key: gear.pitch_diameter, fmt: .0f}
+  label: null   # 1.5 (d) P6d (Designer P6k-des 1): S6 section C-C names it
   neighbours:
   - {id: pinion_c, class: N, source: 'tooth mesh, overlap in z by design (drill pinion below the bevel, teeth down)'}
   - &id002 {use: s1_5b_base}
@@ -1074,7 +1074,7 @@ features:
   - [gear.iris_ledge_r_in, gear.iris_rim_r_in, tip + gear.iris_underside_above_tip, tip + gear.iris_ledge_top_above_tip]
   - [gear.iris_rim_r_in, gear.heel_tip_r, tip + gear.iris_underside_above_tip, tip + gear.iris_rim_top_above_tip]
   place: {r_in: 0, theta: 0, half_width: gear.heel_tip_r, footprint: round}
-  label: {text: 'iris bevel 96 T, teeth up, on the 74-ball race', key: race.ball_count, fmt: d}
+  label: null   # 1.5 (d) P6d (Designer P6k-des 1): S6 section C-C names it
   neighbours:
   - {id: iris_pinion_c, class: N, source: 'tooth mesh, overlap in z by design (iris pinion above the bevel, teeth up)'}
   - *id001
@@ -1299,7 +1299,6 @@ features:
   - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.anchor_cover_bore / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.anchor_block_width / 2', jackscrew.anchor_bearing_z + jackscrew.anchor_bearing_width, jackscrew.anchor_z + jackscrew.anchor_allowance]
   hatch: aluminium
   label: {text: 'fixed anchor (2 x angular contact, back-to-back), block', key: jackscrew.anchor_block_width, fmt: .0f}
-  label_anchor_frac: 0.95   # 1.3 (h) r5 (Designer DR4-1): leader on the cover face at z_S 353.5, 13.5 above the span extension line at 340 (0.88 failed the stacked-layout leader separation, dry run)
   hatch_split: {at: jackscrew.anchor_bearing_z + jackscrew.anchor_bearing_width, above: 'section.hatch_alt (aluminium ||, cover)', joint_line: true, source: 'Designer 1.3 (b) re-sign FIX C; the cover pieces stay in anchor_c.section_u so the row extent matches the shared z_rule (X1, K6)'}
 - id: anchor_bearing_c
   name: anchor bearings
@@ -1383,7 +1382,6 @@ features:
   - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.guide_bearing_od / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.nut_flange_od / 2', jackscrew.top_guide_z - jackscrew.guide_allowance, jackscrew.top_guide_z]
   hatch: aluminium
   label: {text: top guide (radial only), key: jackscrew.guide_bearing_z, fmt: .0f, z_S: true}
-  label_anchor_frac: 0.83   # 1.3 (h) r5 (Designer DR4-1): leader on the block face at about z_S 1220, off the span extension line at 1210
   notes: ['place and section_u read jackscrew.nut_flange_od / 2 for the block radius (value 21 = jackscrew.guide_block_od / 2): kept equal to s2_spec.yaml guide_c for X1; the rename to guide_block_od lands in all three specs at P6 (open item 7)']
 - id: stop_sleeve_c
   name: top stop sleeve
@@ -2026,7 +2024,6 @@ features:
   keys: [liftload.f_bind, liftmotor.holding_torque, jackscrew.lead, jackscrew.thread_mu]
   z_rule: {z_min: nut_z + ring.nut_housing_height / 2, z_max: nut_z + ring.nut_housing_height / 2 + ring.nut_housing_height}
   label: {text: 'compression per screw:', key: liftload.f_bind, fmt: .0f, value_from: s3_checks.load_cases, cases: [[static, static], [capture_lift, capture], [retract_bind, 'retract (F_bind {liftload.f_bind})'], [stall_up, stall up]], suffix: N}
-  label_anchor_frac: 0.3   # 1.3 (h) r7 (M1 S3 r6, Sean M2 'Apply fixes as r7'): leader on the arrow shaft at z_S 404.84, 4.84 above the z 400 gridline (r6: 0.5, 410.84)
   neighbours: []
   sense:
   - {pred: points, dir: -Z}

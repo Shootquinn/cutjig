@@ -2299,14 +2299,17 @@ def _disk_blob(name, files, mods, make, wait=None):
     except FileExistsError:
         t0 = time.time()
         why = "lock wait timed out"
-        while time.time() - t0 < (PREBUILD_WAIT if wait is None else wait):
-            if blob_p.is_file():
-                DRAW_LOG.append(f"hit {name} (waited)")
-                return blob_p.read_bytes()
-            if fail_p.is_file():
-                why = "lock holder failed"
-                break
-            time.sleep(0.2)
+        try:   # P6k-swe 1: a wait on another worker's build counts as build time (submission order, prior_seconds)
+            while time.time() - t0 < (PREBUILD_WAIT if wait is None else wait):
+                if blob_p.is_file():
+                    DRAW_LOG.append(f"hit {name} (waited)")
+                    return blob_p.read_bytes()
+                if fail_p.is_file():
+                    why = "lock holder failed"
+                    break
+                time.sleep(0.2)
+        finally:
+            BUILD_SECONDS[0] += time.time() - t0
         DRAW_LOG.append(f"miss {name} (built here: {why})")
         return pickle.dumps(_timed(make), protocol=pickle.HIGHEST_PROTOCOL)
     os.close(fd)
@@ -2353,7 +2356,10 @@ def draw_cache(name, files, make, mods=()):
 
 def prebuild(name):
     """b1 (iv): fill the disk cache for one key (check_sketch.PREBUILD_KEYS) through the call a control makes."""
-    if name.startswith("script "):
+    if name == "s6 script":   # P6k-swe 1: the S6 script drawing (step15d_fixtures.s6_script)
+        import step15d_fixtures
+        step15d_fixtures.s6_script()
+    elif name.startswith("script "):
         _script_ctx(name.split()[1])
     elif name == "s2 fixture":
         _s2_ctx()

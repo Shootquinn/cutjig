@@ -82,7 +82,7 @@ BUDGET_VIEWS_RULE = ("plan_xy", "side_xz")   # the views the rule admits a budge
 def _script_live(s):
     """(P, spec, stack, figs) of the live sN script build with the placer judge on (draw_cache, one build per run)."""
     import builders
-    name = {"s1": "s1_side_poses", "s2": "s2_plan", "s3": "s3_jackscrew_section", "s6": "s6_ring_gear"}[s]
+    name = {"s1": "s1_side_poses", "s2": "s2_plan", "s3": "s3_jackscrew_section", "s4": "s4_base_section", "s6": "s6_ring_gear"}[s]
     path = SK / f"{name}.py"
 
     def make():
@@ -93,11 +93,12 @@ def _script_live(s):
     return builders.draw_cache(f"{s} script live", [SK / f"{s}_spec.yaml", path], make)
 
 
-def budget_issues(figs, view):
+def budget_issues(figs, view, spec=None):
     """BUDGET rule: per placer record, a label is drawn at its judge-off choice (placed budget true), or keeps its choice
-    with its search stopped in the placer passes (budget_stop), exactly when its judge calls reached NP_BUDGET in a budget
-    view; no label without the flag has more judge calls than NP_BUDGET; no flag
-    outside BUDGET_VIEWS_RULE."""
+    with its search stopped in the placer passes (budget_stop), exactly when its judge calls reached its budget (the row's
+    label_budget, else NP_BUDGET; 1.5 (d) P6d) in a budget view; no label without the flag has more judge calls than its
+    budget; no flag outside BUDGET_VIEWS_RULE."""
+    rows_ = {r["id"]: r for r in (spec or {}).get("features", [])}
     out = []
     for pid, fig in figs.items():
         for ax in sc.real_figure(fig).axes:
@@ -109,12 +110,13 @@ def budget_issues(figs, view):
             stop = set(rec.get("budget_stop") or [])
             for f, n in sorted(calls.items()):
                 flag = (rec.get("placed", {}).get(f) or {}).get("budget") or f in stop
+                nb_ = sc.np_budget(rows_.get(f))
                 if flag and v not in BUDGET_VIEWS_RULE:
                     out.append(f"{pid}/{f}: budget label in {v}, outside the budget views {BUDGET_VIEWS_RULE}")
-                elif v in BUDGET_VIEWS_RULE and n >= sc.NP_BUDGET and not flag:
+                elif v in BUDGET_VIEWS_RULE and n >= nb_ and not flag:
                     out.append(f"{pid}/{f}: budget label not at its judge-off choice ({n} judge calls, no budget flag)")
-                elif not flag and n > sc.NP_BUDGET:
-                    out.append(f"{pid}/{f}: {n} judge calls over NP_BUDGET {sc.NP_BUDGET} without the budget flag")
+                elif not flag and n > nb_:
+                    out.append(f"{pid}/{f}: {n} judge calls over its budget {nb_} without the budget flag")
     return out
 
 
@@ -122,23 +124,25 @@ def budget_z():
     """BUDGET-Z (P6j-swe 2.4): the S2 r12 plan drawing (judge on): every label recorded budget true is drawn at its
     judge-off choice, no label without the flag has a judge count over NP_BUDGET."""
     P, spec, stack, figs = _script_live("s2")
-    return _res("BUDGET", budget_issues(figs, "plan_xy"), "budget flags where the judge budget was spent, none elsewhere (S2)")
+    return _res("BUDGET", budget_issues(figs, "plan_xy", spec), "budget flags where the judge budget was spent, none elsewhere (S2)")
 
 
 def budget_z2():
     """BUDGET-Z2: the same on the S1 r11 side drawings (four poses)."""
     P, spec, stack, figs = _script_live("s1")
-    return _res("BUDGET", budget_issues(figs, "side_xz"), "budget flags where the judge budget was spent, none elsewhere (S1)")
+    return _res("BUDGET", budget_issues(figs, "side_xz", spec), "budget flags where the judge budget was spent, none elsewhere (S1)")
 
 
 def budget_b1():
-    """BUDGET-B1: the fallback deleted (BUDGET_FALLBACK False): a label over budget is left unplaceable at cands[0]."""
-    with _flag(sc, "BUDGET_FALLBACK", False):
+    """BUDGET-B1: the fallback deleted (BUDGET_FALLBACK False): a label over budget is left unplaceable at cands[0].
+    1.5 (d) P6d: NP_BUDGET 32 planted with it (no S2 r12 label reaches 64 since frame_upper_c's label is null; drill_tube
+    reaches 32 with no passing candidate)."""
+    with _flag(sc, "BUDGET_FALLBACK", False), _flag(sc, "NP_BUDGET", 32):
         P = Params()
         spec = load_spec(SK / "s2_spec.yaml")
         stack = check_stack.evaluate_spec(P, spec)
         figs = cs.load_module(SK / "s2_plan.py", "s2_plan").build(P, spec, stack)
-    return _res("BUDGET", budget_issues(figs, "plan_xy"), "budget flags where the judge budget was spent")
+        return _res("BUDGET", budget_issues(figs, "plan_xy", spec), "budget flags where the judge budget was spent")   # judged at the planted budget
 
 
 def budget_b2():
@@ -499,6 +503,51 @@ def rcv2_b():
     return _res("RCV2", _k3crop(ctx), "")
 
 
+def _rcv_above(ctx):
+    """(ax, artist) pairs in section_full whose drawn extent reaches above that Axes' view top (the above-crop artists)."""
+    out = []
+    for f in ctx.figs.values():
+        for ax in sc.real_figure(f).axes:
+            if getattr(ax, "sketch_axes", None) != "section_full":
+                continue
+            for gid, arts in sc.tagged(ax).items():
+                for a in arts:
+                    ys = [p[1] for poly in sc.artist_polys(a) for p in poly]
+                    if ys and max(ys) > max(ax.get_ylim()) + 0.05:
+                        out.append((ax, a))
+    return out
+
+
+def rcv2_b2():
+    """RCV2-B2 (FIX TP-P6k-1 v2): on a copy, every above-crop artist of section_full clipped to the figure box: the screw and
+    column run above the Axes to the figure top. Silent on the P6c relief (CROPK3_P6C: no clip path passes)."""
+    ctx = _d().s6_script(fresh=True)[4]
+    for ax, a in _rcv_above(ctx):
+        a.set_clip_box(ax.figure.bbox)
+    return _res("RCV2", _k3crop(ctx), "")
+
+
+def rcv2_b3():
+    """RCV2-B3 (FIX TP-P6k-1 v1): on a copy, section_full set to adjustable 'datalim' and judged undrawn: the view as drawn
+    ends above the crop. Silent on the P6c relief (CROPK3_P6C: the top read before the draw)."""
+    ctx = _d().s6_script(fresh=True)[4]
+    for f in ctx.figs.values():
+        for ax in sc.real_figure(f).axes:
+            if getattr(ax, "sketch_axes", None) == "section_full":
+                ax.set_adjustable("datalim")
+    return _res("RCV2", _k3crop(ctx), "")
+
+
+def rcv2_z2():
+    """RCV2-Z2 (FIX TP-P6k-1 v2): on a copy, a clip path in data on every above-crop artist of section_full, the Axes clip box
+    kept: matplotlib clips by both, nothing is visible above the crop. Fires 5 on the P6c relief (CROPK3_P6C)."""
+    from matplotlib.path import Path as MP
+    ctx = _d().s6_script(fresh=True)[4]
+    for ax, a in _rcv_above(ctx):
+        a.set_clip_path(MP([(-1000, 0), (1000, 0), (1000, 3000), (-1000, 3000), (-1000, 0)], closed=True), ax.transData)
+    return _res("RCV2", _k3crop(ctx), "the crop drawn in both section Axes, clip path with the Axes clip box")
+
+
 # ---------------------------------------------------------------- SIBL-RUN-B (P6j-swe 5.3)
 
 def sibl_run_b():
@@ -553,3 +602,64 @@ def plc_z2():
             c.record_name = ctx.record_name
             out += [f"{s} {m}" for m in sc.k4_np(c)[2] if m.split(": ", 1)[0].split("/", 1)[-1] not in skip]
     return _res("PLC", out, "every judge-placed S2 and S1 label has no K4 (n) to (p) firing")
+
+
+# ---------------------------------------------------------------- P6k-swe 1: fast-tier Bs, plants on a copy of the cached S6 drawing
+# Each B below plants after the build on a copy (s6_script(fresh=True)) and judges the same check branch as the build-time B
+# it stands beside (STUB-B, ARROWV-B, RHUB-B, PLC-B stay in the full set for the build-time path).
+
+def stub_b2():
+    """STUB-B2: every stub_at point of the copy moved 10 in u after the build (the premise read, STUB-B's branch)."""
+    ctx = _d().s6_script(fresh=True)[4]
+    for f in ctx.figs.values():
+        for ax in sc.real_figure(f).axes:
+            st = getattr(ax, "_sc_stub_at", None)
+            if st:
+                ax._sc_stub_at = {c: {t: (p[0] + 10.0, p[1]) for t, p in m.items()} for c, m in st.items()}
+    return _res("STUB", [m for m in call_issues(ctx, judge=False) if "stub_at premise" in m], "stub_at points on the target ink")
+
+
+def arrowv_b2():
+    """ARROWV-B2: on the copy, load_stall_down in section_full moved 400 in u (past the view edge u 340): both ends outside
+    the Axes view."""
+    ctx = _d().s6_script(fresh=True)[4]
+    from matplotlib.patches import FancyArrowPatch
+    for f in ctx.figs.values():
+        for ax in sc.real_figure(f).axes:
+            if getattr(ax, "sketch_axes", None) != "section_full":
+                continue
+            for a in sc.tagged(ax).get("load_stall_down", []):
+                if isinstance(a, FancyArrowPatch) and getattr(a, "_posA_posB", None) is not None:
+                    (x0, y0), (x1, y1) = a._posA_posB
+                    a.set_positions((x0 + 400.0, y0), (x1 + 400.0, y1))
+    return _res("ARROWV", _arrow_issues(ctx), "every arrow inside its Axes view")
+
+
+def rhub_b2():
+    """RHUB-B2: on the copy, pinion_c vertices.hub_h + 1.5 after the build: the drawn hub (15) differs from the key in every
+    Axes that draws it."""
+    ctx = _d().s6_script(fresh=True)[4]
+    v = _row(ctx.spec, "pinion_c")["vertices"]
+    v["hub_h"] = f"({v['hub_h']}) + 1.5"
+    return _res("RHUB", _hub(ctx), "")
+
+
+def plc_b2():
+    """PLC-B2: on the copy, the leader end of the first score-0 label of the section Axes moved to the Axes view's lower
+    left corner: K4 (n) to (p) fires on a label placed with score 0."""
+    P, spec, stack, figs, ctx = _d().s6_script(fresh=True)
+    un = _d()._unplaceable(figs)
+    done = False
+    for f in figs.values():
+        for ax in sc.real_figure(f).axes:
+            if done or getattr(ax, "sketch_axes", None) != "section":
+                continue
+            for t in ax.texts:
+                g = t.get_gid() or ""
+                if g.startswith("label:") and "@" not in g and hasattr(t, "xy") and g[len("label:"):] not in un:
+                    (x0, x1), (y0, y1) = sorted(ax.get_xlim()), sorted(ax.get_ylim())
+                    t.xy = (x0 + 0.02 * (x1 - x0), y0 + 0.02 * (y1 - y0))
+                    done = True
+                    break
+    fir = [m for m in _d()._np_firings(ctx) if m.split(": ", 1)[0].split("/", 1)[-1] not in un]
+    return _res("PLC", fir, "no firing")

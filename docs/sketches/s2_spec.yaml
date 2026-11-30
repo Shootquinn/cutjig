@@ -228,7 +228,7 @@ features:
       - [["-(icd.footprint_x / 2)", "-(icd.footprint_y / 2)"], ["-base.column_notch_x", "-(icd.footprint_y / 2)"], ["-base.column_notch_x", "-(icd.footprint_y / 2 - base.column_notch[1])"], ["-(icd.footprint_x / 2)", "-(icd.footprint_y / 2 - base.column_notch[1])"]]
       - [[base.column_notch_x, "-(icd.footprint_y / 2)"], ["icd.footprint_x / 2", "-(icd.footprint_y / 2)"], ["icd.footprint_x / 2", "-(icd.footprint_y / 2 - base.column_notch[1])"], [base.column_notch_x, "-(icd.footprint_y / 2 - base.column_notch[1])"]]
     label: {text: "base plate (open), x", key: icd.footprint_x, fmt: ".0f"}
-    label_theta: 5   # 1.4 P6 rule (l) anchor (Designer P0D section 4): off gridline y 0
+    label_theta: 12   # 1.5 (d) P6d (Designer P6k-des 1): the screw_b leader clear of the text (i1); off gridline y 0 (was 5)
     neighbours:
       - {id: base_frame, class: C, g_min: 0, source: "icd.datum_a: frame top plane = plate underside (S1 base_frame|base_plate)"}
     sense:
@@ -426,8 +426,7 @@ features:
     keys: [frame_upper.radius, frame_upper.member_length_rail, frame_upper.orientation, frame_upper.foot, profile.width, jackscrew.angle, base.column_notch, base.column_notch_x]
     z_rule: {z_min: 0, z_max: frame_upper.member_length_rail}
     place: {r_in: "frame_upper.radius - profile.width / 2", r_out: "frame_upper.radius + profile.width / 2", theta: "jackscrew.angle[2]", half_width: "profile.width / 2", footprint: radial}
-    label: {text: "member c on the rail top in the notch, length", key: frame_upper.member_length_rail, fmt: ".0f", suffix: '(under top-tie post)'}
-    label_anchor: centroid   # 1.5 (d) P6c (Designer P6j-des 1.10): inside its own outline at the footprint centroid (dry run dryA: S2 K4 8 to 5)
+    label: null   # 1.5 (d) P6d (Designer P6k-des 1): every plan edge coincides with tie_post_c; S3 names column c (frame_upper.member_length_rail)
     neighbours:
       - {id: base_frame, class: C, g_min: 0, source: "member c foot on the -Y rail top (z_A 0) inside base.column_notch (Sean STOP S2-A, Design Notes 27; frame_upper.foot)"}
     sense: [{pred: azimuth, expr: "jackscrew.angle[2]", tol_deg: 0.1}]
@@ -1698,7 +1697,7 @@ features:
     z_rule: {z_min: head_top, z_max: drill_top}
     place: {r_in: 0, theta: 0, half_width: drill.tube_od / 2, footprint: round}
     label: {text: tube OD, key: drill.tube_od, fmt: .1f, suffix: '(keep-out basis; under back cap (PSRU housing))'}
-    label_theta: 340
+    label_side: left   # 1.5 (d) P6d (Designer P6k-des 1): the left column (label_theta 340 deleted)
     neighbours:
     - {id: back_cap, class: C, g_min: 0, source: barrel in the cap socket}
     - {id: stabilizer_ring, class: N, source: rollers between barrel and ring (S6)}

@@ -402,7 +402,7 @@ def build(P, spec, stack):
     pid = sf.get("pose", "capture_end")
     pz = Pose(P, stack, pid)
     title = f"section A-A through screw c (x = 0, seen from +X; u = +Y), pose {pid}: stall-down fault, tip {stack['poses'][pid]['tip_z_S']:.2f} z_S"
-    fig, ax = sc.setup_figure(spec["view"], title=title, insets=spec.get("insets"))
+    fig, ax = sc.setup_figure(spec["view"], title=title, insets=spec.get("insets"), layout=spec["sketch"])   # 1.5 (d) P6d: per-sketch figsize
     axi = next(a for a in fig.axes if getattr(a, "sketch_axes", None) == INSET)
     main_rows = [r for r in spec["features"] if MAIN in (r.get("axes") or [MAIN])]
     inset_rows = [r for r in spec["features"] if INSET in (r.get("axes") or [])]

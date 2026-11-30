@@ -279,16 +279,28 @@ def _s3_live(build=False):
     return cs.load_module(SK / "s3_jackscrew_section.py", "s3_jackscrew_section").build(P, spec, stack)
 
 
+def _s4_live(build=False):
+    """1.5 (d) P6d: the live S4 r3 script drawing with the placer judge (S3 r10 and S6 r1 have no unplaceable label since
+    P6d; S4 r3 has the bore-family labels unplaceable, so SCORE judges S4 as well)."""
+    import step15e_fixtures as e
+    if not build:
+        return e._script_live("s4")[3]
+    P = Params()
+    spec = load_spec(SK / "s4_spec.yaml")
+    stack = check_stack.evaluate_spec(P, spec)
+    return cs.load_module(SK / "s4_base_section.py", "s4_base_section").build(P, spec, stack)
+
+
 def score_z():
-    """SCORE-Z (P6i-swe 1.5): every unplaceable label is drawn at its least-score candidate (S3 r10 and S6 r1 scripts)."""
-    out = _score_issues(_s3_live()) + _score_issues(s6_script()[3])
+    """SCORE-Z (P6i-swe 1.5): every unplaceable label is drawn at its least-score candidate (S3 r10, S4 r3, S6 r1 scripts)."""
+    out = _score_issues(_s3_live()) + _score_issues(_s4_live()) + _score_issues(s6_script()[3])
     return _res("SCORE", out, "unplaceable labels at the least score")
 
 
 def score_b():
-    """SCORE-B: the fallback to cands[0] restored: an unplaceable S3 label scores above the least."""
+    """SCORE-B: the fallback to cands[0] restored: an unplaceable S4 label scores above the least (P6d: S3 r10 has none)."""
     with _flag(sc, "SCORE_B", True):
-        figs = _s3_live(build=True)
+        figs = _s4_live(build=True)
     return _res("SCORE", _score_issues(figs)[:1], "unplaceable labels at the least score")
 
 

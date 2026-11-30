@@ -774,7 +774,7 @@ def prior_seconds():
 
 
 # b1 (iv): drawing-cache keys built ahead of the controls (builders.prebuild names), one task each, submitted first
-PREBUILD_KEYS = ("script s2", "s2 fixture", "script s3", "s3 fixture", "script s4", "s4 fixture", "script s1")
+PREBUILD_KEYS = ("s6 script", "script s2", "s2 fixture", "script s3", "s3 fixture", "script s4", "s4 fixture", "script s1")
 
 
 def submit_order(man, secs):
@@ -1031,7 +1031,7 @@ def _observed_n(row):
     return int(m.group(1)) if m else None
 
 
-FAST_WALL_MAX = 150.0   # s, --controls --fast at 12 jobs (1.5 (d) P6c, P6j-swe 1.5; a reported value, no control)
+FAST_WALL_MAX = 180.0   # s, --controls --fast at 12 jobs (1.5 (d) P6c, P6j-swe 1.5; 180 until the S6 build is <= 60 s alone, P6k-swe 1.4; a reported value, no control)
 FAST_CS_MAX = 1400.0    # control-seconds
 FAST_CONTROL_BAR = 60.0   # s: over budget, every control over this is listed (the full_only bar, P6j-swe 1.3)
 
@@ -1163,7 +1163,7 @@ def _controls_run(man, man_path, kind, dst, only, fast, changed, args, t0):
     else:
         os.environ[DRAW_CACHE_ENV] = str(Path(run_root) / "draw_cache")
     try:
-        rows = run_controls_rows(man, jobs, prebuild=(kind == "record" and not no_cache))
+        rows = run_controls_rows(man, jobs, prebuild=((kind == "record" or fast) and not no_cache))   # P6k-swe 1: --fast too
     finally:
         shutil.rmtree(run_root, ignore_errors=True)
         for k, v in saved_env.items():

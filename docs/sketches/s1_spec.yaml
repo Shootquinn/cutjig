@@ -549,8 +549,7 @@ features:
     z_rule: {z_min: ring_bottom, z_max: ring_top}
     section: [ring.clearance_bore / 2, ring.r_base]
     depth: [-ring.r_base, ring.r_base]
-    label: {text: ring above tip, key: ring.position_above_tip, fmt: .0f}
-    label_anchor_frac: 0.5   # P6j-des: the outboard end face at mid height
+    label: null   # 1.5 (d) P6d (Designer P6k-des 1): no S1 leader passes K4 at the saved scale; S3 names it (ring above tip, ring.position_above_tip)
     neighbours:
     - {use: s1_5b_base}
     - {use: fixed_g10}
@@ -617,7 +616,7 @@ features:
   # r5 (Loftsman 1.2 (b) FIX 1, option A): LM20UU housings, place and z_rule as s2_spec.yaml guide_bushing_a/_b
   - id: pinion_a
     name: bevel pinion
-    shape: 'drill bevel pinion (16 T) below the drill bevel as projected at its azimuth: four-vertex trapezoid, toe toward the axis (place r_in pinion.r_toe_tip 137.72), heel r 168.83, hub to r 177.33; toothed flank UP under the drill bevel; on its stub shaft in the support box'
+    shape: 'drill bevel pinion (16 T) below the drill bevel as projected at its azimuth: four-vertex trapezoid, toe toward the axis (place r_in pinion.r_toe_tip 137.72), heel r 168.83, hub to r 177.33; toothed flank UP under the drill bevel; on its stub shaft in the support box; hub D30 hidden inside the heel silhouette in this view'
     kind: gear
     axis: X
     projection: trapezoid
@@ -636,7 +635,7 @@ features:
 
   - id: pinion_b
     name: bevel pinion
-    shape: 'drill bevel pinion (16 T) below the drill bevel as projected at its azimuth: four-vertex trapezoid, toe toward the axis (place r_in pinion.r_toe_tip 137.72), heel r 168.83, hub to r 177.33; toothed flank UP under the drill bevel; on its stub shaft in the support box'
+    shape: 'drill bevel pinion (16 T) below the drill bevel as projected at its azimuth: four-vertex trapezoid, toe toward the axis (place r_in pinion.r_toe_tip 137.72), heel r 168.83, hub to r 177.33; toothed flank UP under the drill bevel; on its stub shaft in the support box; hub D30 hidden inside the heel silhouette in this view'
     kind: gear
     axis: X
     projection: trapezoid
@@ -837,8 +836,7 @@ features:
     keys: [jackscrew.top_guide_z, jackscrew.guide_allowance]
     z_rule: {z_min: "jackscrew.top_guide_z - jackscrew.guide_allowance", z_max: "jackscrew.top_guide_z"}
     place: {r_in: jackscrew.pitch_radius, theta: "jackscrew.angle[0]", half_width: "jackscrew.nut_flange_od / 2", footprint: round}
-    label: {text: "top guide", key: jackscrew.top_guide_z, fmt: ".0f", z_S: true}   # r3 F4
-    label_anchor_frac: 0.75   # 1.4 P6 rule (l) anchor (Designer P0D section 4, FIX L2): off the pinion_axis_b line
+    label: null   # 1.5 (d) P6d (Designer P6k-des 1): no S1 leader passes K4 at the saved scale; S3 guide_c names the top guide
     neighbours: []
     sense: []
     chain: []
@@ -1196,6 +1194,7 @@ features:
     place: {r_in: 0, theta: 0, half_width: stabilizer.ring_od / 2, footprint: round}
     section: [stabilizer.ring_id / 2, stabilizer.ring_od / 2]   # 1.5 (c) p5f-B: the bore r 100 from the existing keys, as s3_spec.yaml (the shape text r 100 to 165)
     label: {text: stabilizer ring at tip +, key: stabilizer.position_above_tip, fmt: .1f}
+    label_budget: 128   # 1.5 (d) P6d (Designer P6k-des 1; Software Engineer value): judge calls before the judge-off choice (NP_BUDGET 64)
     neighbours:
     - {use: s1_5b_base}
     - {id: drill_tube, class: N, source: rides on the outer barrel through the three rollers (S6 rows roller_a to _c); bore r 100 over the barrel r 76.2}
@@ -1249,7 +1248,7 @@ features:
 
   - id: iris_pinion_a
     name: iris pinion (16 T)
-    shape: 'iris bevel pinion above the iris bevel: four-vertex trapezoid, toe toward the axis, heel r 168.83, hub to r 177.33, toothed flank DOWN toward the iris bevel; 4 ticks on the toothed flank pointing at the bevel; on its stub shaft in the support box (Designer 1.5 (a) 3)'
+    shape: 'iris bevel pinion above the iris bevel: four-vertex trapezoid, toe toward the axis, heel r 168.83, hub to r 177.33, toothed flank DOWN toward the iris bevel; 4 ticks on the toothed flank pointing at the bevel; on its stub shaft in the support box (Designer 1.5 (a) 3); hub D30 hidden inside the heel silhouette in this view'
     kind: gear
     axis: X
     projection: trapezoid
@@ -1418,7 +1417,7 @@ features:
 
   - id: iris_pinion_b
     name: iris pinion (16 T)
-    shape: 'iris bevel pinion above the iris bevel: four-vertex trapezoid, toe toward the axis, heel r 168.83, hub to r 177.33, toothed flank DOWN toward the iris bevel; 4 ticks on the toothed flank pointing at the bevel; on its stub shaft in the support box (Designer 1.5 (a) 3)'
+    shape: 'iris bevel pinion above the iris bevel: four-vertex trapezoid, toe toward the axis, heel r 168.83, hub to r 177.33, toothed flank DOWN toward the iris bevel; 4 ticks on the toothed flank pointing at the bevel; on its stub shaft in the support box (Designer 1.5 (a) 3); hub D30 hidden inside the heel silhouette in this view'
     kind: gear
     axis: X
     projection: trapezoid

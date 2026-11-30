@@ -48,7 +48,7 @@ VIEW_LABELS = {"side_xz": ("x (mm)", "z (mm)"), "section_xz": ("x (mm)", "z (mm)
                "plan_xy": ("x (mm)", "y (mm)"), "stock": ("length (mm)", "bar (mm)")}
 FIGSIZE = {"plan_xy": (10, 10), "section_yz": (20, 30)}   # 1.3 (h) r3: section_yz per Designer r2 pick 1 (M1 S3 r1 F1, option A, about 2.45 px/mm)
 FIGSIZE_DEFAULT = (14, 10)
-FIGSIZE_SKETCH = {"s1": {"side_xz": (14, 30)}, "s2": {"plan_xy": (13, 13)}}   # 1.5 (d) P6c (Designer P6j-des 1.9, 1.10): per sketch,
+FIGSIZE_SKETCH = {"s1": {"side_xz": (14, 30)}, "s2": {"plan_xy": (13, 13)}, "s3": {"section_yz": (20, 44)}}   # 1.5 (d) P6c (Designer P6j-des 1.9, 1.10; s3 P6d, P6k-des 1): per sketch,
 # read through setup_figure(layout=<sketch>); record scripts and fixture drawers call setup_figure without it and keep FIGSIZE
 
 
@@ -1407,6 +1407,12 @@ ANCHOR_IN_VIEW = True   # plan placer: candidates with the anchor inside the Axe
 NP_PLAN = True   # plan_xy placer judge: on with the judge budget (P6j-swe 2.1; P6b: off, S2 K4 39 with the full search in 1462 s)
 NP_BUDGET = 64   # 1.5 (d) P6c (P6j-swe 2.1): judge calls per label before the judge-off choice, in NP_BUDGET_VIEWS
 NP_BUDGET_VIEWS = ("plan_xy", "side_xz")   # BUDGET-B2 adds "section_yz"
+
+
+def np_budget(row):
+    """1.5 (d) P6d (Designer P6k-des 1, S1 stabilizer_ring): a row's judge budget, spec `label_budget` or NP_BUDGET."""
+    b = (row or {}).get("label_budget")
+    return NP_BUDGET if b is None else int(b)
 BUDGET_FALLBACK = True   # BUDGET-B1 plants False: a label over budget is left unplaceable at cands[0]
 N1F_FLIP = False   # N1F-B plants True (pre-filter sign flipped); None turns the pre-filter off (N1F-Z compares)
 
@@ -1635,6 +1641,7 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
 
     nojudge, judged, budget_stop = set(), {}, set()   # 1.5 (d) P6c (P6j-swe 2.1): labels over the judge budget; judge calls per label
     budget_on = npj is not None and np_view in NP_BUDGET_VIEWS
+    bud = {f: np_budget(byid.get(f)) for f in order}   # 1.5 (d) P6d: per-row label_budget
 
     def fail1(f, txy, anc):
         k = (f, round(txy[0], 9), round(txy[1], 9), anc, f in nojudge)
@@ -1677,12 +1684,12 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
     for f in order:
         choice[f] = None
         for c in cands[f]:
-            if budget_on and f not in nojudge and judged.get(f, 0) >= NP_BUDGET:
+            if budget_on and f not in nojudge and judged.get(f, 0) >= bud[f]:
                 break
             if not fail1(f, wanted(f, c), c[2]) and not tick_clash(f, c[0], wanted(f, c)):
                 choice[f] = c
                 break
-        if choice[f] is None and budget_on and BUDGET_FALLBACK and judged.get(f, 0) >= NP_BUDGET:   # judge-off choice
+        if choice[f] is None and budget_on and BUDGET_FALLBACK and judged.get(f, 0) >= bud[f]:   # judge-off choice
             nojudge.add(f)
             choice[f] = next((c for c in cands[f] if not fail1(f, wanted(f, c), c[2]) and not tick_clash(f, c[0], wanted(f, c))), None)
     for _ in range(PLACER_PASSES):
@@ -1695,7 +1702,7 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
         for f in bad:
             base = {g: set(v) for g, v in iss.items() if g != f}
             for c in cands[f]:
-                if budget_on and f not in nojudge and judged.get(f, 0) >= NP_BUDGET:
+                if budget_on and f not in nojudge and judged.get(f, 0) >= bud[f]:
                     if choice[f] is not None:   # a judged choice kept; a label with none is left to the record (BUDGET-B1)
                         budget_stop.add(f)
                     break   # 1.5 (d) P6c: the judge budget holds in the passes too (the label keeps its choice)
@@ -1722,7 +1729,7 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
             record["unplaceable"][f] = {"candidates": len(table), "table": table,
                                         "final": [" / ".join(map(str, x)) for x in iss.get(f, [])]}
             if choice[f] is None:
-                if npj is not None and not (budget_on and (f in nojudge or judged.get(f, 0) >= NP_BUDGET)):   # least-firing candidate, then candidate order
+                if npj is not None and not (budget_on and (f in nojudge or judged.get(f, 0) >= bud[f])):   # least-firing candidate, then candidate order
                     sc_ = []
                     for j, c_ in enumerate(cands[f]):
                         w_ = wanted(f, c_)
@@ -2915,8 +2922,48 @@ def k3(ctx):
             issues.append(f"{name}: dpi {fig.dpi:g} not {DPI}")
     if getattr(ctx, "axes_role", "main") == "main":
         issues += text_clip_issues(ctx)
+        issues += scale_premise_issues(ctx)
     return result("K3", not issues, _summ(issues) if issues else f"{len(ctx.figs)} figure(s): one Axes, title, (mm) labels, equal aspect, grids, figsize, dpi {DPI}; every text inside the saved image",
                   measured=len(issues), threshold=0, n_issues=len(issues))
+
+
+SCALE_PREMISE_OFF = False   # SCALE-B form by deletion: True skips the lint (pre-P6d)
+
+
+def scale_premise_issues(ctx):
+    """1.5 (d) P6d (Designer P6k-des 1, S3): spec `scale_premise: {lower, upper, clearances}`: the first Axes of every
+    figure draws at least clearances x COLLINEAR_PX_MIN px per the least free gap (upper z_min - lower z_max over every
+    stack pose), so that many rule (l) clearances fit in the gap at the saved scale (S3: 2 x 12 px in the 10.84 mm between
+    the anchor-block top and the nut bottom at capture_end, 2.214 px/mm). Judged on figures drawn with the sketch layout
+    (the sketch script); fixture and record drawers keep FIGSIZE."""
+    sp = (ctx.spec or {}).get("scale_premise")
+    if not sp or SCALE_PREMISE_OFF:
+        return []
+    out, gaps = [], []
+    for pz, v in ((ctx.stack or {}).get("poses") or {}).items():
+        f = v.get("features") or {}
+        lo, up = f.get(sp["lower"]) or {}, f.get(sp["upper"]) or {}
+        if lo.get("z_max") is None or up.get("z_min") is None:
+            out.append(f"scale premise: {sp['lower']} or {sp['upper']} has no z band at {pz}")
+            continue
+        gaps.append((up["z_min"] - lo["z_max"], pz))
+    if not gaps:
+        return out
+    g, gp = min(gaps)
+    if g <= 0:
+        return out + [f"scale premise: no free gap between {sp['lower']} and {sp['upper']} at {gp} ({g:.2f} mm)"]
+    need = float(sp.get("clearances", 2)) * COLLINEAR_PX_MIN / g
+    for name, fig in ctx.figs.items():
+        if getattr(real_figure(fig), "sketch_layout", None) != ctx.spec.get("sketch"):
+            continue   # a fixture or record drawer (setup_figure without the sketch layout, FIGSIZE; P6c Correction 8)
+        ax = fig.axes[0]
+        ax.apply_aspect()
+        (a, b) = ax.transData.transform([(0, 0), (1, 0)])
+        k = math.hypot(b[0] - a[0], b[1] - a[1])
+        if k < need - 1e-9:
+            out.append(f"{name}: scale {k:.3f} px/mm below the scale premise {need:.3f} ({sp.get('clearances', 2)} x "
+                       f"{COLLINEAR_PX_MIN:g} px in the {g:.2f} mm gap {sp['lower']} to {sp['upper']} at {gp})")
+    return out
 
 
 def saves_tight(paths):
@@ -3024,6 +3071,7 @@ def k4(ctx):
         issues += load_literal_issues(ctx.spec, ctx.P)
     issues += anchor_record_issues(ctx)
     issues += callout_leg_issues(ctx)   # 1.5 (d) P6c (P6j-swe 4.4, Designer P6j-des 1.3 premise)
+    issues += own_callout_issues(ctx)   # 1.5 (d) P6d (Designer P6k-des 2): the S3 own-artist callout form
     issues += collinear_issues(ctx)
     np_iss, np_rec, np_fir = k4_np(ctx)   # 1.5 step 0 R2: K4 (n) to (p) on the drawn leader, with their premise
     issues += np_iss
@@ -3042,6 +3090,37 @@ def k4(ctx):
 
 NOTE_GID = "note:figure_note"
 CALL_START_PX = 0.05   # px: the legs of one callout start at one point (P6j-swe 4.4)
+
+
+OWNCALL_OFF = False   # OWNCALL-B form by deletion: True skips the lint (pre-P6d)
+
+
+def own_callout_issues(ctx):
+    """1.5 (d) P6d (Designer P6k-des 2, S3 callout scope): a callout row either draws no own artist (the S6 form, judged by
+    callout_leg_issues) or draws its own Line2D leaders (the S3 form: hold_callout stub, sync_callout dotted leaders), each
+    with one end on a leaders_to row's drawn ink (within TOL_Z) or inside a closed piece of it."""
+    if OWNCALL_OFF:
+        return []
+    out = []
+    rows = {r["id"]: r for r in ctx.spec.get("features", []) if r.get("kind") == "callout"}
+    for pose, fig in (ctx.figs or {}).items():
+        ax = fig.axes[0]
+        if getattr(ax, "_sc_stub_at", None) is not None:
+            continue
+        tg = tagged(ax)
+        for cid, row in rows.items():
+            tgts = list(row.get("leaders_to") or [])
+            for a in tg.get(cid) or []:
+                if not hasattr(a, "get_xydata"):
+                    continue
+                xy = [tuple(map(float, p)) for p in a.get_xydata()]
+                if len(xy) < 2:
+                    continue
+                inks = [ink_pieces(ax, t) for t in tgts]
+                if not any(ink_distance(e, ink) <= TOL_Z for e in (xy[0], xy[-1]) for ink in inks if ink):
+                    out.append(f"{pose}/{cid}: own leader ({xy[0][0]:.2f}, {xy[0][1]:.2f}) to ({xy[-1][0]:.2f}, {xy[-1][1]:.2f}) "
+                               f"has no end on the ink of {', '.join(tgts) or 'a leaders_to row'} (own-artist callout form)")
+    return out
 
 
 def callout_leg_issues(ctx):
@@ -8836,6 +8915,8 @@ def cropped_entry_issues(ctx, parent, e, head, pose, feats):
         if not CROPK3_MAIN_ONLY:   # 1.5 (d) P6c (Topologist P6i-top R-CV rule 2): every declared section Axes of the figure
             axs += [a_ for a_ in real_figure(fig).axes if a_ is not fig.axes[0] and getattr(a_, "sketch_axes", None) in sec_ids]
         for ax in axs:
+            if ax is not fig.axes[0] and not CROPK3_P6C:
+                ax.apply_aspect()   # FIX TP-P6k-1 (v1): the view as drawn (an adjustable 'datalim' aspect moves the limits at draw)
             top = max(ax.get_ylim())
             aid = getattr(ax, "sketch_axes", None) or "main"
             for gid, arts in tagged(ax).items():
@@ -8846,16 +8927,25 @@ def cropped_entry_issues(ctx, parent, e, head, pose, feats):
                     ys = [p[1] for poly in artist_polys(a) for p in poly]
                     if not ys or max(ys) <= crop + TOL_Z:
                         continue
-                    if ax is not fig.axes[0] and top <= crop + TOL_Z and a.get_clip_on() and a.get_clip_path() is None:
-                        continue   # visible crop: the Axes ends at the crop and clips the artist at its box (R-CV rule 2 premise)
+                    boxed = (a.get_clip_path() is None) if CROPK3_P6C else _clip_box_is_axes(a, ax)
+                    if ax is not fig.axes[0] and top <= crop + TOL_Z and a.get_clip_on() and boxed:
+                        continue   # visible crop: the Axes ends at the crop and clips the artist at its box (R-CV rule 2 premise, TP-P6k-1 v2)
                     why = (f"Axes {aid} top {top:.2f} above the crop" if top > crop + TOL_Z else
-                           ("drawn unclipped" if not a.get_clip_on() else "clipped to a path, not the Axes box")) if ax is not fig.axes[0] else "above the crop"
+                           ("drawn unclipped" if not a.get_clip_on() else "clip box is not the Axes box")) if ax is not fig.axes[0] else "above the crop"
                     out.append(f"{pose}: not_drawn {head!r} cropped at {crop:.2f}, but {gid} is drawn to z {max(ys):.2f} in Axes {aid}, {why} (k3)")
                     break
     return out
 
 
 CROPK3_MAIN_ONLY = False   # RCV2-B form by deletion: True judges k3 on the first Axes only (pre-P6c)
+CROPK3_P6C = False   # RCV2-B2 / B3 form by deletion: True restores the P6c relief (view top before the draw; any clip box without a clip path)
+
+
+def _clip_box_is_axes(a, ax):
+    """FIX TP-P6k-1 (v2): the artist's clip box is the Axes box within 0.5 px (matplotlib clips by the clip box and any clip
+    path together, so a clip path does not void the relief)."""
+    cb = a.get_clip_box()
+    return cb is not None and max(abs(p - q) for p, q in zip(cb.extents, ax.bbox.extents)) <= 0.5
 
 
 DEFERRED_OWNER = re.compile(r"^S(\d+)\b")
