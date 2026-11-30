@@ -1023,6 +1023,59 @@ def reason_lint(man):
     return out
 
 
+_OBS_N = re.compile(r"fires \((\d+) issue")
+
+
+def _observed_n(row):
+    m = _OBS_N.match(str(row.get("observed") or ""))
+    return int(m.group(1)) if m else None
+
+
+def sibling_lint(man, rows):
+    """Sibling discrimination of every B (1.5 (c) P5f4; Software Engineer P5f3 sign-off NEW 1, class SW-2: a B matches its
+    own reason and planted count only). For each B entry and each other B entry of the same `check` whose observed firing
+    is in rows (a controls results list), the entry's compare() test is applied to the sibling's firing: every reason
+    substring in the sibling's observed reason and the sibling's issue count equal to the entry's planted count. A pass is
+    a cross-match: the entry would pass on its sibling's plant. Issue "<id>: reason and planted count match sibling
+    <sib>'s observed firing (SW-2 ...)".
+    Admission `same_firing: [<sib>, ...]`, premise: the entry's own observed reason is contained in the sibling's observed
+    reason and the two issue counts are equal, so no reason substring can tell the two plants apart (two construction
+    paths to one firing). A declared sibling whose firing does not meet the premise, that is not a B of the same check, or
+    that has no observed row (with the entry's own row present) is an issue (stale admission).
+    Returns (issues, n_tested): n_tested counts the (entry, sibling) pairs tested."""
+    obs = {r.get("id"): r for r in rows or [] if r.get("control") == "B"}
+    bs = [e for e in man or [] if e.get("control") == "B"]
+    by_id = {e["id"]: e for e in bs}
+    out, n = [], 0
+    for e in bs:
+        ps = [str(s) for s in e.get("reason") or []]
+        want = e.get("planted", 1)
+        same = [str(s) for s in e.get("same_firing") or []]
+        own = obs.get(e["id"])
+        for sid in same:
+            f = by_id.get(sid)
+            if f is None or f.get("check") != e.get("check") or sid == e["id"]:
+                out.append(f"{e['id']}: same_firing {sid} is not a sibling B of check {e.get('check')} (stale admission)")
+                continue
+            so = obs.get(sid)
+            if own is None or so is None:
+                if own is not None:
+                    out.append(f"{e['id']}: same_firing {sid} has no observed firing (stale admission)")
+                continue
+            if not (str(own.get("reason")) in str(so.get("reason")) and _observed_n(own) == _observed_n(so)):
+                out.append(f"{e['id']}: same_firing {sid}: own firing not contained in the sibling's firing at an equal issue "
+                           f"count (same_firing premise: no reason substring can tell the plants apart; stale admission)")
+        for f in bs:
+            if f is e or f.get("check") != e.get("check") or f["id"] in same or f["id"] not in obs:
+                continue
+            n += 1
+            t = obs[f["id"]].get("reason")
+            if ps and isinstance(t, str) and all(p in t for p in ps) and _observed_n(obs[f["id"]]) == want:
+                out.append(f"{e['id']}: reason and planted count match sibling {f['id']}'s observed firing (SW-2: a B matches "
+                           f"its own plant only; name the plant value or declare same_firing)")
+    return out, n
+
+
 def controls(args):
     import tempfile
     import time

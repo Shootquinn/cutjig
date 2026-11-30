@@ -154,3 +154,5 @@ fast:
   - ACC-B4
   - RSN-Z   # 1.5 (c) P5f3: the B reason lint (FIX 5)
   - RSN-B1
+  - SIBL-Z   # 1.5 (c) P5f4: sibling discrimination (SW P5f3 NEW 1)
+  - SIBL-B1
