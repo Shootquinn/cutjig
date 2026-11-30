@@ -4427,11 +4427,11 @@ def root_issues(ctx, ax, pose, prow, arts, own):
     return out
 
 
-STAND_IN_R1 = "pending Topologist co-sign"   # Designer 1.5 (c) re-check R1 (V7): status of the stand-in admission
+STAND_IN_R1 = "co-signed Topologist P5f3"   # Designer 1.5 (c) re-check R1 (V7): status of the stand-in admission
 
 
 def stand_in_issue(row, a, rows):
-    """Designer 1.5 (c) re-check R1 (V7; 1.5 (c) P5f2; STAND_IN_R1: pending the Topologist's co-sign): a strut row that
+    """Designer 1.5 (c) re-check R1 (V7; 1.5 (c) P5f2; STAND_IN_R1: co-signed by the Topologist, 1.5 (c) P5f3): a strut row that
     carries stand_in {callout, owner, retires} may draw its node-to-node centreline (one two-point Line2D) under its own id;
     a second Line2D under the id in the same Axes fails each of them (Topologist TP-P5f2-1, 1.5 (c) P5f3; K5SI-B3).
     Premise: the named row is a callout (kind callout) declared in the same Axes (its axes name the Axes the line is drawn
@@ -4462,7 +4462,7 @@ def zero_area_issue(row, a, rows=None):
     kind = row.get("kind")
     if kind in NO_AREA_KINDS:
         return None
-    if kind == "strut" and row.get("stand_in") and isinstance(a, Line2D):   # Designer 1.5 (c) R1 (pending co-sign)
+    if kind == "strut" and row.get("stand_in") and isinstance(a, Line2D):   # Designer 1.5 (c) R1 (co-signed Topologist P5f3)
         return stand_in_issue(row, a, rows)
     if not isinstance(a, Patch):   # Topologist P0T FIX 1 (c): a line under a part row's own id draws no area
         return f"{type(a).__name__} on a {kind} row draws no area (TP1.1-9)"
