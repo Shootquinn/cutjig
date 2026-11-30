@@ -292,6 +292,7 @@ liftsync:
   lever_r_tip: {value: 218, unit: "mm", source: "lever tip on the ring top outside the sleeve footprint, lever 20.62 long (Designer P2 re-check R2); was 227", status: ASSUMED}
   lever_free_gap: {value: 1.16, unit: mm, source: "lever tip above the nut-housing top at park in the free state (Designer 1.3 (b) FIX 4; re-sign FIX A); the ring trips it about 2 above park when homing", status: ASSUMED}
   switch_width: {value: 6, unit: mm, source: "Designer 1.3 (a) section 1 row 13", status: ASSUMED}
+  switch_bracket_thickness: {value: 3, unit: mm, source: "home-switch bracket, 3 mm steel angle: switch leg on the switch's screw-side face (t +3 to +6 of the switch line, r 190 to 210), block leg to the guide-block clockwise side, top at the block top (Designer 1.5 (c) re-check)", status: ASSUMED}
   switch_theta_offset: {value: -11, unit: "deg", source: "switch clockwise of each screw radial, all three; mount a 3 mm steel angle on the guide block clockwise face (not drawn) (Designer P2 re-check (research/sean/cr_scratch/step1.5_designer_p2_recheck.md) R2)", status: ASSUMED}
 
 liftload:
@@ -429,6 +430,9 @@ stabilizer:
   material: {value: "6061-T6", unit: "", source: "Designer 1.5 (b) sign-off (research/sean/cr_scratch/step1.5_designer_spec_signoff.md) FIX 1 (aluminium hatch)", status: ASSUMED}
   pocket_r_out: {value: 112, unit: "mm", source: "three full-depth bore pockets at stabilizer.roller_angle, r ring_id / 2 to 112; roller to pocket wall 3.8 (Designer 1.5 (b) sign-off (research/sean/cr_scratch/step1.5_designer_spec_signoff.md) FIX 1)", status: ASSUMED}
   pocket_half_width: {value: 18, unit: "mm", source: "Designer 1.5 (b) sign-off (research/sean/cr_scratch/step1.5_designer_spec_signoff.md) FIX 1", status: ASSUMED}
+  stud_d: {value: 12, unit: "mm", source: "KRE32 eccentric stud thread M12x1.5, shank D12 through the carrier (catalogue class; confirm on the KRE32 sheet at Step 2) (Designer 1.5 (c) re-check, Systems Engineer 1.5 (c) FIX 1 form)", status: ASSUMED}
+  stud_nut_height: {value: 8, unit: "mm", source: "M12x1.5 thin hex lock nut 7 on the carrier top plus 1 thread past it (Designer 1.5 (c) re-check)", status: ASSUMED}
+  stud_nut_af: {value: 19, unit: "mm", source: "M12x1.5 thin hex nut across flats 19, drawn as its flats width in section (Designer 1.5 (c) re-check)", status: ASSUMED}
   stud_r: {value: 92.2, expr: "drill.tube_od / 2 + stabilizer.roller_od / 2", unit: "mm", source: "eccentric stud axis (roller centre) radius (Designer 1.5 (b) sign-off (research/sean/cr_scratch/step1.5_designer_spec_signoff.md) FIX 1)", status: DERIVED}
   carrier_r_in: {value: 82, unit: "mm", source: "removable steel roller carrier r 82 to 112, 64 wide, held and located by 2 x M6 fitted shoulder screws at r 106, t +-25 (no dowels), bearing on the ring at |t| 18 to 32, r 100 to 112 (336 mm2); lifts straight off past the struts, plan 3.11 (Designer P2 re-check (research/sean/cr_scratch/step1.5_designer_p2_recheck.md) R1); carrier to barrel 5.8", status: ASSUMED}
   carrier_r_out: {value: 112, unit: "mm", source: "Designer P2 re-check R1; was 122 (strut over the carrier 4.44 mm2 in plan)", status: ASSUMED}

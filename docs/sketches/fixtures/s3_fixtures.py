@@ -252,7 +252,7 @@ def s3_draw(P, spec, stack, mutate=None, render=True, subs=True, skip=()):
     fig, ax = _figure(spec, f"S3 fixture, section A-A at pose {pid}")
     axi = _axes(fig, INSET)
     for row in _rows_of(spec, MAIN):
-        if row["id"] not in skip:
+        if row["id"] not in skip and sc.body_drawn(row, MAIN):   # 1.5 (c) P5f2 (Designer N1): body_axes
             _draw_section_row(ax, P, spec, stack, pid, row)
     if subs:
         _draw_subs(ax, P, spec, stack, pid)
@@ -417,11 +417,18 @@ def conv_unsectioned_under():
     return s3_ctx(mutate=lambda fig, ax, axi, *a: sc.tagged(ax)["coupling_c"][0].set_zorder(0.5))
 
 
+def _anchor_bottom(ax):
+    """z_S of the drawn anchor_c block underside (1.5 (c) P5f2: the standoff plants are placed from the drawing, not from
+    a literal; Software Engineer re-check FIX 7)."""
+    return min(p[1] for a in sc.tagged(ax)["anchor_c"] for poly in sc.artist_polys(a) for p in poly)
+
+
 def conv_beyond_hidden_solid():
-    """B (convention 3): one standoff (beyond) drawn wholly behind the anchor block (cut), solid."""
+    """B (convention 3): one standoff (beyond) drawn wholly behind the anchor block (cut), solid: z from the block
+    underside + 2 to + 22."""
     def m(fig, ax, axi, *a):
         art = sc.tagged(ax)["standoffs_c"][0]
-        art.set_y(330.0)
+        art.set_y(_anchor_bottom(ax) + 2.0)
         art.set_height(20.0)
         art.set_linestyle("-")
     return s3_ctx(mutate=m)
@@ -900,10 +907,10 @@ def conv_past_width():
 
 
 def conv_beyond_partly():
-    """K8 B (convention 3, M10): one standoff moved to straddle the anchor block underside (z_S 315 to 335), solid."""
+    """K8 B (convention 3, M10): one standoff moved to straddle the anchor block underside (10 below to 10 above it), solid."""
     def m(fig, ax, axi, *a):
         art = sc.tagged(ax)["standoffs_c"][0]
-        art.set_y(315.0)
+        art.set_y(_anchor_bottom(ax) - 10.0)
         art.set_height(20.0)
         art.set_linestyle("-")
     return s3_ctx(mutate=m)
@@ -1267,13 +1274,15 @@ def nd_no_omit():
 
 
 def nd_pinion_footprint():
-    """K8 B (TP1.3-12, NOTE case): pinions a and b read on their footprint (x1 -59.66) instead of the true trapezoid:
-    enters the band by 0.34."""
+    """K8 B (TP1.3-12, the rows_s2 branch): the 'pinions a and b' entry read on S2 rows (true plan outline) with pinion_c
+    (in the plane) named: its outline lies in the section band. 1.5 (c) P5f2 (Software Engineer re-check FIX 7): the 1.3
+    plant (pinion_a, pinion_b footprint 0.34 into the band) is lost on the 1.5 pinion geometry (heel r 168.83, the six-
+    vertex outline), so the branch is planted with the in-plane pinion."""
     def sm(sp):
         for e in sp["not_drawn"]:
             if e.get("part") == "pinions a and b":
                 e.pop("x", None)
-                e["rows_s2"] = ["pinion_a", "pinion_b"]
+                e["rows_s2"] = ["pinion_a", "pinion_c"]
     return s3_ctx(spec_mut=sm)
 
 
@@ -1473,8 +1482,7 @@ def k4_live_s3():
 def k4_ring_mass():
     """K4 B (Rule 1 fix): the live S3 drawn with ring.mass + 4 kg, the spec per_screw literals unchanged (static, capture,
     retract and cut move; the labels print the new loads, the literals fail against loads())."""
-    import importlib
-    mod = importlib.import_module("s3_jackscrew_section")
+    mod = _builders().script_module("s3_jackscrew_section")
     P = Params()
     P.leaves["ring.mass"] = dict(P.leaves["ring.mass"], value=P.get("ring.mass") + 4)
     spec = load_spec(S3_SPEC)
@@ -1518,11 +1526,13 @@ def k4_leader_on_grid():
 
 
 def k4_start_label_wrong():
-    """K4 B (F2): the start label printing 1020.84 against check_stack nut_z at start 1030.84 z_S."""
+    """K4 B (F2): the start label printing its z_S 10.00 below the value drawn (check_stack nut_z at start). 1.5 (c) P5f2
+    (Software Engineer FIX 5): the plant is relative to the drawn value, and the reason reads the delta (off -10.00)."""
+    import re
     c = _live_s3()
     ax = next(a for a in sc.real_figure(list(c.figs.values())[0]).axes if getattr(a, "sketch_axes", None) == MAIN)
     t = next(x for x in ax.texts if x.get_gid() == "label:nut_station_start")
-    t.set_text(t.get_text().replace("1030.84", "1020.84"))
+    t.set_text(re.sub(r"z_S (-?\d+(?:\.\d+)?)", lambda m: f"z_S {float(m.group(1)) - 10.0:.2f}", t.get_text(), count=1))
     return c
 
 

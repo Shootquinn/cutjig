@@ -261,7 +261,8 @@ reported:
 not_drawn:
   - {part: "screw a set", omit: off_plane, rows: [screw_a, nut_housing_a, anchor_a, liftmotor_a, frame_upper_a], reason: "beyond the plane past one profile width (x -138.6): screw, nut, housing, anchor, guide, arms, lift motor, member a; inset draws screw a, housing, block, motor, member, switch"}
   - {part: "screw b set", omit: off_plane, rows: [screw_b, nut_housing_b, anchor_b, liftmotor_b, frame_upper_b], reason: "in front of the plane (x +138.6); inset draws screw b, housing, block, motor, member, switch"}
-  - {part: "home-switch bracket (3 mm steel angle on the guide-block clockwise face, one per screw)", omit: deferred, owner: "The Designer (bracket extents not keyed: an omit hidden entry or a beyond row needs its r, z and t keys)", reason: "beyond the plane between the guide-block clockwise face (x -21) and the switch (x -33 to -43), inside the 60 band, behind the cut sleeve and guide block; below the inset scale (Designer P2 re-check R2); deferred at 1.5 (c) p5f-B"}
+  - {part: "home switch c body (section)", omit: hidden, body_of: home_switch_c, rows: [stop_sleeve_c, guide_c], theta: ["jackscrew.angle[2] + liftsync.switch_theta_offset"], r: [liftsync.switch_r_in, liftsync.switch_r_out], z: ["jackscrew.top_guide_z - jackscrew.guide_allowance - liftsync.switch_height", "jackscrew.top_guide_z - jackscrew.guide_allowance"], t: "liftsync.switch_width / 2", source: "Designer 1.5 (c) re-check N1 (home_switch_c body_axes [inset_plan])", reason: "x -36 to -42 behind the cut stop sleeve, its top plate and the guide block: hidden detail behind a cut face; its roller lever is drawn in the section, the body in the inset"}
+  - {part: "home-switch bracket (3 mm steel angle from the switch's screw-side face to the guide-block clockwise side, one per screw)", omit: hidden, rows: [stop_sleeve_c, guide_c], theta: ["jackscrew.angle[2] + liftsync.switch_theta_offset"], r: [liftsync.switch_r_in, liftsync.switch_r_out], z: ["jackscrew.top_guide_z - jackscrew.guide_allowance - liftsync.switch_height", jackscrew.top_guide_z], t: "liftsync.switch_width / 2 + liftsync.switch_bracket_thickness", source: "Designer 1.5 (c) re-check (liftsync.switch_bracket_thickness)", reason: "behind the plane (x -21 to -43.01) behind the cut stop sleeve, its plate and the guide block: hidden detail behind a cut face"}
   - {part: "pinions a and b", omit: off_plane, x: [["(pinion.r_heel + pinion.hub_length) * cosd(pinion.angle[1]) + (pinion.outer_diameter / 2) * sind(pinion.angle[1])", "(pinion.r_toe_tip) * cosd(pinion.angle[1]) - (pinion.outer_diameter / 2 * (pinion.r_toe_tip) / pinion.r_heel) * sind(pinion.angle[1])"], ["(pinion.r_toe_tip) * cosd(pinion.angle[2]) + (pinion.outer_diameter / 2 * (pinion.r_toe_tip) / pinion.r_heel) * sind(pinion.angle[2])", "(pinion.r_heel + pinion.hub_length) * cosd(pinion.angle[2]) - (pinion.outer_diameter / 2) * sind(pinion.angle[2])"]], x_source: "true trapezoid toe corner r_toe_in cos 30 - hw_toe sin 30 = 95.22 cos 30 - 34.75 sin 30 = 65.09 (Topologist TP1.3-12, DERIVED; the footprint x1 59.66 enters the band by 0.34); outer end the S2 radial footprint corner (r_heel + hub_length) cos 30 + outer_diameter / 2 sin 30 = 144.05 (DERIVED); expressions over the pinion keys at 1.4 step 0 (Topologist NOTE R2-6, --stale reach)", reason: "pinion a at theta 210 beyond, pinion b at theta 330 in front; drawn in S1, S2"}
   - {part: "NEMA 23 a and b", omit: off_plane, rows_s2: [motor23_a, motor23_b, motor_shaft_a, motor_shaft_b], reason: "with their pinions, off the plane; drawn in S1, S2"}
   - {part: "steel-tube column tops and tie plate", omit: cropped, rows_s2: [tie_post_a, tie_post_b, tie_post_c, top_tie_plate], z_above: jackscrew.top_guide_z + profile.height, reason: "the section is cropped at the member c top (the top-guide arm level, jackscrew.top_guide_z + profile.height): column top c (x -30 to +30, cut by the plane) and the box tie ring above it are not drawn; drawn in S1, S2, S6 (stated convention, 1.5 (c) p5f-B)"}
@@ -274,7 +275,7 @@ not_drawn:
   - {part: "+X wing of the wing nut", omit: off_plane, x: [["wingnut.body_od / 2", "wingnut.span / 2"]], reason: "in front of the plane (x > 0), cut away; the -X wing is drawn beyond, hidden (Designer P3a O3, FIX 5 b; as s4_spec.yaml)"}
   - {part: "front nut shoulder screw", omit: off_plane, x: [["ring.nut_screw_pcd / 2 * sind(60) - ring.nut_screw_head_d / 2", "ring.nut_screw_pcd / 2 * sind(60) + ring.nut_screw_head_d / 2"]], x_source: "PCD 32 at +60 deg from the outboard radial, head D10 (Topologist TP1.3-12)", reason: "x +13.86, in front of the plane (cut away); leaf ring.nut_screw"}
   - {part: "rear nut shoulder screw", omit: deferred, owner: "Step 2 (nut housing model, ring.nut_screw)", reason: "x -13.86, beyond the plane inside the 60 band: by the stated convention the inboard screw (row nut_screws_c) stands for the set of three; head D10 behind the screw and nut outline adds no reading (Designer 1.3 (h) r2 item 5)"}
-figure_note: "Not drawn: screw a set (beyond); screw b set (in front); pinions a and b, iris pinions a and b, support boxes a and b; NEMA 23 a and b, NEMA 17 a and b; profile rails, carriages, ring ears, steel-tube column tops and tie plate (cropped above member c); descent-stop pad and post, descent arm (beyond); home-switch bracket (beyond, deferred); base-frame end members and plate supports; front M3 standoffs; front nut shoulder screw (cut away); rear nut shoulder screw (the inboard screw stands for the set); receiver shoulder bolts 4 x M5 (off the plane, PCD 180); receiver spigot below the plate top (S4-a); +X wing of the wing nut (cut away); race, iris flange, rod, stub shafts, bushings, couplings, stabilizer rollers, hanger (S6). Iris and spider-to-inner-barrel joint: other developer (Quinn note 7). Hatch: aluminium, extrusion, steel, brass, plastic (legend)."
+figure_note: "Not drawn: screw a set (beyond); screw b set (in front); pinions a and b, iris pinions a and b, support boxes a and b; NEMA 23 a and b, NEMA 17 a and b; profile rails, carriages, ring ears, steel-tube column tops and tie plate (cropped above member c); descent-stop pad and post, descent arm (beyond); home switch c body and home-switch bracket (hidden; lever drawn); base-frame end members and plate supports; front M3 standoffs; front nut shoulder screw (cut away); rear nut shoulder screw (the inboard screw stands for the set); receiver shoulder bolts 4 x M5 (off the plane, PCD 180); receiver spigot below the plate top (S4-a); +X wing of the wing nut (cut away); race, iris flange, rod, stub shafts, bushings, couplings, stabilizer rollers, hanger (S6). Iris and spider-to-inner-barrel joint: other developer (Quinn note 7). Hatch: aluminium, extrusion, steel, brass, plastic (legend)."
 
 part_list:
   - {part: "base frame rails (cut across, slot notches, centre bore lines)", row: base_frame}
@@ -301,7 +302,7 @@ part_list:
   - {part: "NEMA 17 c, pilot, shaft", row: "liftmotor_c, liftmotor_pilot_c, liftmotor_shaft_c"}
   - {part: "beam coupling", row: coupling_c}
   - {part: "rear M3 standoffs", row: standoffs_c}
-  - {part: "home switch c and lever (beyond the plane); home-switch bracket", row: "home_switch_c (sub-artist lever); bracket in not_drawn"}
+  - {part: "home switch c lever (section) and body (inset; hidden in the section); home-switch bracket", row: "home_switch_c (sub-artist lever; body_axes inset_plan); body (section) and bracket in not_drawn"}
   - {part: "power-off hold callout", row: hold_callout}
   - {part: "nut stations at start and park; L_t dimension", row: "nut_station_start, nut_station_park, span_lt"}
   - {part: "load arrows (stall-down reaction, tension, compression)", row: "load_stall_down, load_tension_c, load_comp_c"}
@@ -713,7 +714,8 @@ features:
   place: {r_in: 0, theta: 0, half_width: drill.tube_od / 2, footprint: round}
   label: {text: tube OD, key: drill.tube_od, fmt: .1f, suffix: (keep-out basis)}
   neighbours:
-  - {id: back_cap, class: C, g_min: 0, source: 'barrel in the cap socket (bond, 6 dowels)'}
+  - {id: back_cap, class: G, g_min: 0, source: 'socket mouth at drill_top; the barrel end in the socket is row barrel_socket_end (as S6, Loftsman 1.5 (b) FIX 5; Designer 1.5 (c) re-check)'}
+  - {id: barrel_socket_end, class: C, g_min: 0, source: one body, kind: one_body}
   - {id: stabilizer_ring, class: F, source: rollers between barrel and ring (S6); two section rows, N refused}
   sense: []
   chain: [axial]
@@ -958,6 +960,30 @@ features:
   moves: true
   axes: [section]
   section_class: reference
+- id: barrel_socket_end
+  name: outer-barrel end in the cap socket
+  shape: 'outer-barrel top end inside the back-cap socket D152.60 x 10, tube_id / 2 to tube_od / 2 either side of the axis from the socket mouth (drill_top) to the socket floor; one body with the outer barrel; 0.10 radial bond line to the socket wall; aluminium hatch (as S6 row barrel_socket_end, Loftsman 1.5 (b) FIX 5; Designer 1.5 (c) re-check)'
+  kind: cylinder
+  axis: Z
+  projection: rectangle
+  keys: [drill.tube_od, drill.tube_id, drill.length, drill.barrel_socket_floor_above_tip]
+  z_rule: {z_min: drill_top, z_max: tip + drill.barrel_socket_floor_above_tip}
+  place: {r_in: 0, theta: 0, half_width: drill.tube_od / 2, footprint: round}
+  label: null
+  neighbours:
+  - {id: drill_tube, class: C, g_min: 0, source: one body, kind: one_body}
+  - id: back_cap
+    class: C
+    g_min: 0
+    source: barrel end on the socket floor; bond and dowels
+    face: {z: tip + drill.barrel_socket_floor_above_tip, side: barrel end under the socket floor}
+  sense: []
+  chain: []
+  moves: true
+  axes: [section]
+  section_class: cut
+  hatch: aluminium
+  section: [drill.tube_id / 2, drill.tube_od / 2]
 - id: back_cap
   name: back cap (PSRU housing)
   shape: 'back cap in true section: cup wall r 110 to 118 from the underside (z_F -128.5, tip + drill.length) to the shoulder z_F -40.2, shoulder r 103 to 118 to the aft end wall, aft end wall 12 thick r 6 to 118 with the rod bore D12; bottom plate 12 thick with the barrel socket D152.60 x 10 and bore D141; six D4 dowels at z_F -123.5 as short cross lines (two in plane); PSRU interior hatched as one block ''PSRU double planetary, Quinn 12.1'' in Axes 2, Quinn''s section in Axes 1; aluminium hatch (Designer 1.5 (a) 3)'
@@ -969,7 +995,12 @@ features:
   place: {r_in: 0, theta: 0, half_width: drill.cap_od / 2, footprint: round}
   label: null
   neighbours:
-  - {id: drill_tube, class: C, g_min: 0, source: 'outer barrel in the socket D152.60 x 10, bond and 6 x D4 dowels (Quinn 12.1 Joints row)'}
+  - {id: drill_tube, class: G, g_min: 0, source: 'socket mouth; the barrel end in the socket is row barrel_socket_end (as S6)'}
+  - id: barrel_socket_end
+    class: C
+    g_min: 0
+    source: 'barrel end on the socket floor; socket D152.60 over the barrel D152.4 (0.10 radial bond line), bond and 6 x D4 dowels (Quinn 12.1 Joints row)'
+    face: {z: tip + drill.barrel_socket_floor_above_tip, side: barrel end under the socket floor}
   - {id: drill_flange, class: C, g_min: 0, source: 'flange underside on the cap aft face z_F 0, pilot over the cap OD (H8); 12 x M6'}
   - {id: ring, class: G, g_min: 10, source: 'cap r 118 in the ring bore r 130: 12.00 (rotating drill part against a fixed-to-ring part, Designer 1.5 (a) 2.5 item 2)'}
   sense:
@@ -1340,6 +1371,7 @@ features:
   - {id: bracket_guide_c, class: C, source: 'block on the arm end, faces touch at r 226 (S2 plan-contact)'}
   - {id: guide_bearing_c, class: C, source: bearing outer race in the block bore}
   - {id: screw_c, class: F, source: bore clears the journal}
+  - {id: stop_sleeve_c, class: C, g_min: 0, source: "top plate on the guide-block underside over r 9 to 21 (3 x M4 on PCD 34)", kind: fastened}
   sense: []
   chain: []
   moves: false
@@ -1354,18 +1386,18 @@ features:
   notes: ['place and section_u read jackscrew.nut_flange_od / 2 for the block radius (value 21 = jackscrew.guide_block_od / 2): kept equal to s2_spec.yaml guide_c for X1; the rename to guide_block_od lands in all three specs at P6 (open item 7)']
 - id: stop_sleeve_c
   name: top stop sleeve
-  shape: steel stop sleeve D50 / D45 coaxial with screw c, hanging from a D50 x 5 plate under the top-guide block; its lower face meets the nut-housing top annulus r 22.5 to 25 at park + jackscrew.top_stop_overtravel 5 (clear of the nut flange r 21 and the shoulder-screw heads by 1.5); the designed top stop (Design Note 37 A10; Designer 1.5 (b) sign-off FIX 2)
+  shape: steel stop sleeve D50 / D45 coaxial with screw c, hanging from a D50 x 5 top plate (bore D18) drawn under the top-guide block, plate top on the block underside over r 9 to 21, 3 x M4 on PCD 34; its lower face meets the nut-housing top annulus r 22.5 to 25 at park + jackscrew.top_stop_overtravel 5 (clear of the nut flange r 21 and the shoulder-screw heads by 1.5); the designed top stop (Design Note 37 A10; Designer 1.5 (b) sign-off FIX 2)
   kind: cylinder
   axis: Z
   projection: rectangle
-  keys: [jackscrew.stop_sleeve_od, jackscrew.stop_sleeve_id, jackscrew.top_stop_overtravel, jackscrew.top_guide_z, jackscrew.guide_allowance, jackscrew.pitch_radius, jackscrew.angle, ring.position_above_tip, ring.thickness, ring.nut_housing_height]
+  keys: [jackscrew.stop_sleeve_od, jackscrew.stop_sleeve_id, jackscrew.stop_plate_thickness, jackscrew.stop_plate_bore, jackscrew.top_stop_overtravel, jackscrew.top_guide_z, jackscrew.guide_allowance, jackscrew.pitch_radius, jackscrew.angle, ring.position_above_tip, ring.thickness, ring.nut_housing_height]
   z_rule: {z_min: park_tip + ring.position_above_tip + ring.thickness / 2 + ring.nut_housing_height / 2 + jackscrew.top_stop_overtravel, z_max: jackscrew.top_guide_z - jackscrew.guide_allowance}
   place: {r_in: jackscrew.pitch_radius, theta: 'jackscrew.angle[2]', half_width: jackscrew.stop_sleeve_od / 2, footprint: round}
   label: null
   neighbours:
   - {id: guide_c, class: C, g_min: 0, source: sleeve plate on the guide-block underside, kind: fastened}
   - {id: nut_housing_c, class: G, g_min: 5, source: 'stop face: housing top to sleeve face 5.00 at park (jackscrew.top_stop_overtravel); contact at park + overtravel is S6-6 (Designer 1.5 (b) FIX 2)'}
-  - {id: screw_c, class: F, source: sleeve bore D45 clears the screw}
+  - {id: screw_c, class: F, source: "sleeve bore D45 and plate bore D18 clear the D14 collar (2.0 radial at the plate)"}
   sense: []
   chain: []
   moves: false
@@ -1375,6 +1407,8 @@ features:
   section_u:
   - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.stop_sleeve_od / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.stop_sleeve_id / 2', park_tip + ring.position_above_tip + ring.thickness / 2 + ring.nut_housing_height / 2 + jackscrew.top_stop_overtravel, jackscrew.top_guide_z - jackscrew.guide_allowance]
   - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.stop_sleeve_id / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.stop_sleeve_od / 2', park_tip + ring.position_above_tip + ring.thickness / 2 + ring.nut_housing_height / 2 + jackscrew.top_stop_overtravel, jackscrew.top_guide_z - jackscrew.guide_allowance]
+  - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.stop_sleeve_id / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.stop_plate_bore / 2', jackscrew.top_guide_z - jackscrew.guide_allowance - jackscrew.stop_plate_thickness, jackscrew.top_guide_z - jackscrew.guide_allowance]
+  - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.stop_plate_bore / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.stop_sleeve_id / 2', jackscrew.top_guide_z - jackscrew.guide_allowance - jackscrew.stop_plate_thickness, jackscrew.top_guide_z - jackscrew.guide_allowance]
 - id: guide_bearing_c
   name: top-guide bearing
   shape: 'deep-groove radial bearing 10 x 26 x 8 at the block mid-height (1860.5 z_A): races hatched, ball circles (sub-artist guide_bearing_c:balls); journal free axially (Designer 1.3 (a) section 7)'
@@ -1580,7 +1614,7 @@ features:
   notes: ['beyond the plane within one profile width (0 > x >= -profile.width): plan_poly gives the two rear standoff squares (x -18.25 to -12.75); drawn in elevation, edges behind a cut part dashed (renderer section convention, P4)']
 - id: home_switch_c
   name: home switch
-  shape: 'hinge roller-lever micro switch, body 13 x 20 x 6 at r 190 to 210 at jackscrew.angle[2] + liftsync.switch_theta_offset (-11 deg, clockwise of the screw radial), 1832.50 to 1845.50 z_A, on a 3 mm steel angle on the guide-block clockwise face (home-switch bracket, not drawn); beyond the plane at x -36 to -42 behind the cut sleeve; roller lever (sub-artist home_switch_c:lever, a line, no area, outside K7) in its free state from (r liftsync.switch_r_out, switch bottom) to (r liftsync.lever_r_tip 218, ring top at park + liftsync.lever_free_gap = 1813.50 z_A), its tip on the ring top outside the sleeve footprint, 20.62 long; the ring trips it about 2 above park when homing and drives it 3.84 past contact at the stop (Designer P2 re-check R2)'
+  shape: 'hinge roller-lever micro switch, body 13 x 20 x 6 at r 190 to 210 at jackscrew.angle[2] + liftsync.switch_theta_offset (-11 deg, clockwise of the screw radial), 1832.50 to 1845.50 z_A, on a 3 mm steel angle on the guide-block clockwise face (home-switch bracket, not drawn); beyond the plane at x -36 to -42 behind the cut sleeve: body drawn in the inset only, hidden in the section (not_drawn; Designer 1.5 (c) re-check N1); roller lever (sub-artist home_switch_c:lever, a line, no area, outside K7) in its free state from (r liftsync.switch_r_out, switch bottom) to (r liftsync.lever_r_tip 218, ring top at park + liftsync.lever_free_gap = 1813.50 z_A), its tip on the ring top outside the sleeve footprint, 20.62 long; the ring trips it about 2 above park when homing and drives it 3.84 past contact at the stop (Designer P2 re-check R2)'
   kind: prism
   axis: null
   projection: rectangle
@@ -1595,6 +1629,7 @@ features:
   chain: []
   moves: false
   axes: [section, inset_plan]
+  body_axes: [inset_plan]   # Designer 1.5 (c) re-check N1: the body is hidden behind the cut stop sleeve in the section (not_drawn hidden entry); the lever is drawn there
   section_class: beyond
   hatch: plastic   # 1.4 P6 (Designer P2r 1.4 item 1)
   projection_by_axes: {section: rectangle, inset_plan: rectangle}

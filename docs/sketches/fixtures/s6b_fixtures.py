@@ -14,7 +14,7 @@ for p in (str(SK), str(HERE)):
 import sketch_common as sc  # noqa: E402
 from matplotlib.patches import Circle  # noqa: E402
 import s6_fixtures as s6  # noqa: E402
-from s6_fixtures import FULL, MAIN, PLAN, _link, _shift_art, _zs, s6_ctx, spec_fixes  # noqa: E402,F401
+from s6_fixtures import FULL, MAIN, PLAN, _link, _shift_art, _zs, s6_ctx  # noqa: E402,F401
 
 
 def _row(sp, fid):
@@ -160,12 +160,12 @@ def s6_7_b4():
             if isinstance(art, Circle):
                 r = math.hypot(*art.center)
                 art.center = (r * math.cos(math.radians(100)), r * math.sin(math.radians(100)))
-    return s6_ctx(mutate=m, spec_mut=spec_fixes)
+    return s6_ctx(mutate=m)
 
 
 def s6_7_b5():
     """S6-7 B (s): rollers a and b not drawn (one roller in the plan inset)."""
-    return s6_ctx(skip=("roller_a", "roller_b"), spec_mut=spec_fixes)
+    return s6_ctx(skip=("roller_a", "roller_b"))
 
 
 # ---------------------------------------------------------------- S6-9 (tag k)

@@ -75,8 +75,10 @@ def depth_st_s1_b():
 
 
 def depth_st_s3_b():
-    """K7 B (TP1.4-3): live S3, core_seat depth +-50.00 (the r8 band)."""
-    return _script("s3", _seat_narrow)
+    """K7 B (TP1.4-3): live S3, core_seat depth +-50.00 (the r8 band). 1.5 (c) P5f2 (Software Engineer re-check FIX 7):
+    on the faithful S3 fixture, whose K7 base is clean (K7-Z18); the S3 r9 script does not draw the 1.5 rows."""
+    import s3_fixtures
+    return s3_fixtures.s3_ctx(spec_mut=_seat_narrow)
 
 
 def depth_st_s4_b():

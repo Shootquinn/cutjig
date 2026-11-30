@@ -327,8 +327,8 @@ def draw_b1_patched():
     """DRAW B1: s2_plan._style_visible patched with a fixture closure; the disk cache, asked for the S2 drawing, reports
     the bypass (patch guard, b1 iii). Restored before return."""
     import os
-    import s2_plan
     b = _b()
+    s2_plan = b.script_module("s2_plan")
     t = _tmp("draw_")
     old_env, old = os.environ.get("CUTJIG_DRAW_CACHE"), s2_plan._style_visible
     os.environ["CUTJIG_DRAW_CACHE"] = str(t)

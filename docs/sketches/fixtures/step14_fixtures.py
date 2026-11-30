@@ -38,6 +38,13 @@ from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Polygon, Rectangle  # noqa: E402
 
 
+def _partial_written(wip):
+    """A partial results file in wip/: the per-run name (1.5 (c) P5f2, NEW 3) or the pre-P5f2 fixed name."""
+    d = (wip / cs.CONTROLS_PARTIAL).parent
+    stem = Path(cs.CONTROLS_PARTIAL).stem
+    return d.is_dir() and any(d.glob(f"{stem}*.json"))
+
+
 def _res(cid, fired, reason, n_issues):
     return {"id": cid, "result": "fail" if fired else "pass", "reason": reason, "n_issues": n_issues}
 
@@ -135,7 +142,7 @@ def run_fast_call_site():
             rc = cs.controls(argparse.Namespace(manifest=None, only=None, fast=True, jobs=1))
     finally:
         cs.MANIFEST, cs.output_path, cs.fast_ids = saved
-    rec, part = (t / "wip" / cs.CONTROLS_RESULTS).is_file(), (t / "wip" / cs.CONTROLS_PARTIAL).is_file()
+    rec, part = (t / "wip" / cs.CONTROLS_RESULTS).is_file(), _partial_written(t / "wip")
     fired = rc == 0 and part and not rec
     return _res("RUN", fired, f"fast run: exit {rc}; partial file written {part}; full-results path written {rec}", 1 if fired else 0)
 
@@ -848,12 +855,18 @@ def deps_run_s2():
     docs, t = _frozen_docs()
     live = {(cs.HERE / "s2_spec.yaml").resolve(): FROZEN / "s2_spec.yaml", (cs.HERE / "s2_plan.py").resolve(): FROZEN / "s2_plan.py"}
     real_spec, real_mod = cs.load_spec, cs.load_module
+    saved_path, saved_s2 = list(sys.path), sys.modules.get("s2_plan")
     cs.load_spec = lambda p, *a, **k: real_spec(live.get(Path(p).resolve(), p), *a, **k)
     cs.load_module = lambda p, *a, **k: real_mod(live.get(Path(p).resolve(), p), *a, **k)
     try:
         cs.main(["s2", "--rev", "9", "--docs-dir", str(docs), "--wip-dir", str(t)])
-    finally:
+    finally:   # 1.5 (c) P5f2 (NEW 1): the frozen s2_plan.py inserts fixtures/deps_tree at sys.path[0] on import
         cs.load_spec, cs.load_module = real_spec, real_mod
+        sys.path[:] = saved_path
+        if saved_s2 is None:
+            sys.modules.pop("s2_plan", None)
+        else:
+            sys.modules["s2_plan"] = saved_s2
     d = json.loads((t / "s2_checks_r9.json").read_text(encoding="utf-8")).get("deps") or {}
     got = [(c.get("sketch"), c.get("path"), c.get("sha256"), tuple((f.get("path"), f.get("sha256")) for f in c.get("files") or []))
            for c in d.get("certifiers") or []]

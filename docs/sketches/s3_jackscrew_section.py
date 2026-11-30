@@ -394,7 +394,8 @@ def build(P, spec, stack):
     main_rows = [r for r in spec["features"] if MAIN in (r.get("axes") or [MAIN])]
     inset_rows = [r for r in spec["features"] if INSET in (r.get("axes") or [])]
     for row in main_rows:
-        draw_section_row(ax, pz, spec, row)
+        if sc.body_drawn(row, MAIN):   # 1.5 (c) P5f2 (Designer 1.5 (c) re-check N1): body_axes
+            draw_section_row(ax, pz, spec, row)
     draw_subs(ax, pz, spec)
     for row in inset_rows:
         r2 = dict(row)

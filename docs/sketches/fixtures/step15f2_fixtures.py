@@ -28,8 +28,8 @@ _r, _sel, _fig, _fig_np, _paper, _on_leader = f1._r, f1._sel, f1._fig, f1._fig_n
 # ======================================================================== DRAW: SE FIX 1 (a), ruling A.4 (1)
 
 def _draw_guard(mutate, restore, want, prime=False):
-    import s4_base_section
     b = s15._b()
+    s4_base_section = b.script_module("s4_base_section")
     t = f1._tmp("draw_")
     old_env = os.environ.get("CUTJIG_DRAW_CACHE")
     os.environ["CUTJIG_DRAW_CACHE"] = str(t)

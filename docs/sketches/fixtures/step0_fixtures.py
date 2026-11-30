@@ -31,6 +31,13 @@ RECORD_TREE = HERE / "record_tree"
 PNG = "s1_pose_load_r4.png"
 
 
+def _partial_written(wip):
+    """A partial results file in wip/: the per-run name (1.5 (c) P5f2, NEW 3) or the pre-P5f2 fixed name."""
+    d = (wip / cs.CONTROLS_PARTIAL).parent
+    stem = Path(cs.CONTROLS_PARTIAL).stem
+    return d.is_dir() and any(d.glob(f"{stem}*.json"))
+
+
 def _res(cid, fired, reason, n_issues):
     return {"id": cid, "result": "fail" if fired else "pass", "reason": reason, "n_issues": n_issues}
 
@@ -411,11 +418,12 @@ def run_b3():
     import contextlib
     import io
     buf = io.StringIO()
-    part = cs.output_path(cs.CONTROLS_PARTIAL)
-    before = part.read_bytes() if part.is_file() else None
+    part = cs.output_path(cs.CONTROLS_PARTIAL).parent   # 1.5 (c) P5f2 (NEW 3): every partial file, per-run names included
+    snap = lambda: {q.name: q.stat().st_mtime_ns for q in part.glob(Path(cs.CONTROLS_PARTIAL).stem + "*.json")}  # noqa: E731
+    before = snap()
     with contextlib.redirect_stdout(buf):
         rc = cs.controls(argparse.Namespace(only="K2-b4", manifest=None, jobs=1))
-    after = part.read_bytes() if part.is_file() else None
+    after = snap()
     out = buf.getvalue().strip().splitlines()
     fired = rc == 1 and any("no control selected" in ln for ln in out) and before == after
     return _res("RUN", fired, f"--only 'K2-b4': exit {rc}; {out[-1] if out else ''}; partial file {'unchanged' if before == after else 'written'}",
@@ -519,6 +527,6 @@ def run_b4():
         finally:
             cs.MANIFEST, cs.output_path = old_man, old_out
         rec = (tmp / "wip" / cs.CONTROLS_RESULTS).is_file()
-        part = (tmp / "wip" / cs.CONTROLS_PARTIAL).is_file()
+        part = _partial_written(tmp / "wip")
     fired = rc == 0 and part and not rec
     return _res("RUN", fired, f"partial run: exit {rc}; partial file written {part}; full-results path written {rec}", 1 if fired else 0)

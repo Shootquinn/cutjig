@@ -25,7 +25,8 @@
                                    equal to --jobs 1; submitted longest first by the last run's seconds); writes
                                    wip/fixtures/controls_results.json (each row with its seconds). --only (comma-separated
                                    id globs or check ids) or --fast (the fast tier, fixtures/fast.yaml) runs a subset to
-                                   wip/fixtures/controls_results_partial.json, "PARTIAL, not a record": never read by
+                                   wip/fixtures/controls_results_partial_<UTC stamp>_<pid>_<token>.json (one name per run,
+                                   1.5 (c) P5f2 NEW 3), "PARTIAL, not a record": never read by
                                    control_tally() or --accept. --manifest runs another manifest and writes its results
                                    beside it (runner controls).
                                    1.5 step 0: one temporary root per run (TMP of every worker; each control's tempfile
@@ -449,7 +450,30 @@ def builders_module():
     return _MODS[key]
 
 
+SCRIPT_MODULES = ("s1_side_poses", "s2_plan", "s3_jackscrew_section", "s4_base_section")
+
+
 def run_control(entry):
+    """One control, with the worker's import state restored after it (1.5 (c) P5f2, Software Engineer NEW 1): sys.path
+    and the sys.modules entries of the four sketch scripts are snapshot before the control and put back after, so a
+    control that runs a frozen or temporary tree (DEPS-Z4: fixtures/deps_tree/s2_plan.py inserts its folder at
+    sys.path[0]) cannot bind a later control's script import to that copy. The snapshot is taken after builders_module(),
+    whose first call puts fixtures/ on sys.path for the fixture modules' sibling imports."""
+    builders_module()
+    saved_path = list(sys.path)
+    saved_mods = {n: sys.modules.get(n) for n in SCRIPT_MODULES}
+    try:
+        return _run_control(entry)
+    finally:
+        sys.path[:] = saved_path
+        for n, m in saved_mods.items():
+            if m is None:
+                sys.modules.pop(n, None)
+            else:
+                sys.modules[n] = m
+
+
+def _run_control(entry):
     file, fn = entry["fixture"].split("::")
     bmod = builders_module()   # first, so a fixture module's `import builders` finds the registered module
     mod = bmod if file == "builders.py" else load_module(HERE / "fixtures" / file, Path(file).stem)
@@ -799,6 +823,79 @@ def controls_dst(man_path, only, fast=False, changed=None):
     return "other", Path(man_path).parent / "controls_results.json"
 
 
+def run_id():
+    """A run-unique id (1.5 (c) P5f2, Software Engineer NEW 3): UTC timestamp, pid and a random token, so two runs in the
+    same second (or the same process) never share a partial results file."""
+    import secrets
+    return f"{datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')}_{os.getpid()}_{secrets.token_hex(3)}"
+
+
+def partial_path(rid):
+    """The partial results path of run rid, relative to wip/ (beside CONTROLS_PARTIAL, the name pattern's stem)."""
+    stem = Path(CONTROLS_PARTIAL)
+    return str(stem.with_name(f"{stem.stem}_{rid}{stem.suffix}")).replace("\\", "/")
+
+
+RECORD_LOCK_SUFFIX = ".lock"
+
+
+def _pid_alive(pid):
+    """True when process pid exists (Windows: OpenProcess; else os.kill 0). Unknown is taken as alive."""
+    try:
+        pid = int(pid)
+    except (TypeError, ValueError):
+        return True
+    if os.name == "nt":
+        import ctypes
+        h = ctypes.windll.kernel32.OpenProcess(0x1000, False, pid)   # PROCESS_QUERY_LIMITED_INFORMATION
+        if not h:
+            return False
+        code = ctypes.c_ulong()
+        ok = ctypes.windll.kernel32.GetExitCodeProcess(h, ctypes.byref(code))
+        ctypes.windll.kernel32.CloseHandle(h)
+        return not ok or code.value == 259   # STILL_ACTIVE
+    try:
+        os.kill(pid, 0)
+    except OSError:
+        return False
+    return True
+
+
+def acquire_record_lock(rec_path):
+    """O_EXCL lock beside the record path for the run's duration (1.5 (c) P5f2, Software Engineer NEW 3). Returns
+    (lock path, None) when taken, (None, refusal text) when another live process holds it. A lock left by a process
+    that no longer exists is taken over (named in the text of the next print)."""
+    lock = Path(str(rec_path) + RECORD_LOCK_SUFFIX)
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    for _ in range(2):
+        try:
+            fd = os.open(str(lock), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            try:
+                holder = lock.read_text(encoding="utf-8").strip()
+            except OSError:
+                holder = "?"
+            if holder.isdigit() and not _pid_alive(holder):
+                try:
+                    lock.unlink()
+                except OSError:
+                    pass
+                continue
+            return None, f"refused: the controls record {rec_path} is locked by pid {holder} ({lock})"
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(str(os.getpid()))
+        return lock, None
+    return None, f"refused: the controls record lock {lock} could not be taken"
+
+
+def release_record_lock(lock):
+    if lock is not None:
+        try:
+            Path(lock).unlink()
+        except OSError:
+            pass
+
+
 def fast_ids(path=None):
     """The fast tier (1.4 step 0 R1 c): control ids listed in fixtures/fast.yaml (key fast), in manifest order when
     selected. Raises ValueError on a listed id the manifest does not hold."""
@@ -929,6 +1026,25 @@ def controls(args):
         print(f"--jobs {jobs}: needs at least 1")
         return 2
     kind, dst = controls_dst(man_path, only, fast, changed)   # 1.4 step 0 R3: control figures moved to --m1-controls (blinded)
+    lock = None
+    if kind == "record":   # 1.5 (c) P5f2 (NEW 3): one record run at a time
+        lock, refusal = acquire_record_lock(output_path(dst))
+        if refusal:
+            print(refusal)
+            return 1
+    elif kind == "partial":   # 1.5 (c) P5f2 (NEW 3): a partial file per run
+        dst = partial_path(run_id())
+    try:
+        return _controls_run(man, man_path, kind, dst, only, fast, changed, args, t0)
+    finally:
+        release_record_lock(lock)
+
+
+def _controls_run(man, man_path, kind, dst, only, fast, changed, args, t0):
+    import tempfile
+    import time
+    jobs = getattr(args, "jobs", None)
+    jobs = default_jobs() if jobs is None else jobs
     # 1.5 step 0 R3: one temporary root per run, created here and removed at the end (workers included); each control's
     # tempfile root is a folder under it (control_row); entries left there are reported with the control id
     saved_env = {k: os.environ.get(k) for k in (RUN_TMP_ENV, DRAW_CACHE_ENV)}
@@ -975,7 +1091,9 @@ def controls(args):
     elif kind == "other":
         out["manifest"] = str(man_path)
     dst = output_path(dst) if kind in ("record", "partial") else dst
-    dst.write_text(json.dumps(out, indent=1), encoding="utf-8")
+    part = Path(str(dst) + f".{os.getpid()}.tmp")   # 1.5 (c) P5f2 (NEW 3): written whole, then moved into place
+    part.write_text(json.dumps(out, indent=1), encoding="utf-8")
+    os.replace(part, dst)
     print(f"Z clean {summary['z_clean']}/{summary['z_total']}, B fired {summary['b_fired']}/{summary['b_total']}, "
           f"smoke {summary['smoke_ok']}/{summary['smoke_total']}; jobs {jobs}; wall {wall} s; control-seconds {summary['control_seconds']}")
     if only or fast or changed is not None:

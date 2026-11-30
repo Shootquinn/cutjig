@@ -863,11 +863,15 @@ def x1_presence_b():
 
 
 def k8_material_s3_b():
-    """K8 B (Designer P2r 1.4 item 1, material truth): live S3 drawn by its script with the gear hatch field removed (the
-    renderer's default steel draws it): a cut row with no hatch in a spec that declares the gap."""
+    """K8 B (Designer P2r 1.4 item 1, material truth): live S3 with the drill_bevel hatch field removed (the renderer's
+    default steel draws it): a cut row with no hatch in a spec that declares the gap. 1.5 (c) P5f2 (Software Engineer
+    re-check FIX 7): re-planted from the retired row gear on its successor drill_bevel, on the faithful S3 fixture (the S3
+    r9 script does not draw the 1.5 rows)."""
+    import s3_fixtures
+
     def sm(sp):
-        next(r for r in sp["features"] if r["id"] == "gear").pop("hatch")
-    return _script("s3", sm)
+        next(r for r in sp["features"] if r["id"] == "drill_bevel").pop("hatch")
+    return s3_fixtures.s3_ctx(spec_mut=sm)
 
 
 def k8_adj_s3_receiver_b():

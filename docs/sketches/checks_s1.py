@@ -173,7 +173,8 @@ def s1_5b(ctx):
     for a, nb in pairs:
         PA, PB = _pieces(ctx, pose, a), _pieces(ctx, pose, nb["id"])
         gap = sc.band_gap(sc._depth(ctx, pose, a), sc._depth(ctx, pose, nb["id"]))
-        ok, st, txt, lb = sc.assess_pair(nb["class"], nb.get("g_min"), PA, PB, gap, (a, nb["id"]))
+        ok, st, txt, lb = sc.assess_pair(nb["class"], nb.get("g_min"), PA, PB, gap, (a, nb["id"]),
+                                         groove=sc.groove_rows(ctx.spec["features"]))
         tested += 1
         if lb is not None:
             worst = lb if worst is None else min(worst, lb)

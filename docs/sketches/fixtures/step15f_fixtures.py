@@ -499,8 +499,8 @@ def k1f_b_bevel_default():
 def draw_b3_constant():
     """DRAW B3 (SE FIX 1 a): sc.LEADER_SHRINK_PT set to 0, then disk_status on script s4: the patch guard reports the
     constant (restored before return)."""
-    import s4_base_section
     b = s15._b()
+    s4_base_section = b.script_module("s4_base_section")
     t = _tmp("draw_")
     old_env, old = os.environ.get("CUTJIG_DRAW_CACHE"), sc.LEADER_SHRINK_PT
     os.environ["CUTJIG_DRAW_CACHE"] = str(t)

@@ -1898,7 +1898,12 @@ def pair_measure(PA, PB):
     return dist, area
 
 
-GROOVE_ROWS = set()   # row ids with a groove section-piece type in the spec K7 reads (set by k7; 1.5 (c) fix pass)
+def groove_rows(rows_list):
+    """Row ids with a groove section-piece type (GROOVE_TYPES) in a spec's features: the rows whose non-convex section
+    pieces K7 measures as simple polygons (1.5 (c) fix pass, Software Engineer FIX 2). Passed to assess_pair per call
+    (1.5 (c) P5f2, Software Engineer NEW 2); no module state, so K7 leaves nothing for the draw-cache patch guard or for
+    a later assess_pair caller (checks_s1) to read."""
+    return frozenset(r["id"] for r in rows_list or [] if any(r.get(k) for k in GROOVE_TYPES))
 
 
 def _in_poly_any(p, P):
@@ -1960,7 +1965,7 @@ def band_gap(da, db):
     return max(db[0] - da[1], da[0] - db[1])
 
 
-def assess_pair(cls, g_min, PA, PB, gap, names=("a", "b"), plan_gap=None, plan_contact=None):
+def assess_pair(cls, g_min, PA, PB, gap, names=("a", "b"), plan_gap=None, plan_contact=None, groove=frozenset()):
     """One judgement for K7 static, K7 swept and S1-5b (LF-1, LF-4, TP-11).
     gap: band gap along the view direction (side: depth bands; plan: z bands); disjoint bands settle F only.
     C: fails when the bands are more than TOL_C apart. G: the 3D distance is at least max(gap, projected distance),
@@ -1975,8 +1980,9 @@ def assess_pair(cls, g_min, PA, PB, gap, names=("a", "b"), plan_gap=None, plan_c
     interiors cannot interpenetrate, and touching footprints with overlapping z extents (the side-view overlap
     proves it) are in contact on a vertical face. A side-view overlap at an oblique azimuth is then a projection
     artefact (bracket arm on its block and frame member at theta 150; motor shaft on its flange).
+    groove: row ids measured as simple polygons when a piece is non-convex (groove_rows of the spec; empty: refused).
     Returns (ok, state, text, lower_bound)."""
-    ok, st, txt, lb = _assess_pair(cls, g_min, PA, PB, gap, names)
+    ok, st, txt, lb = _assess_pair(cls, g_min, PA, PB, gap, names, groove)
     if not ok and cls == "C" and st == "overlap" and plan_contact is not None:
         pc = plan_contact() if callable(plan_contact) else plan_contact
         if pc is None:
@@ -2292,7 +2298,7 @@ def plan_fig(ctx, pose):
     return next(iter(ctx.figs.values())) if len(ctx.figs) == 1 else None
 
 
-def _assess_pair(cls, g_min, PA, PB, gap, names=("a", "b")):
+def _assess_pair(cls, g_min, PA, PB, gap, names=("a", "b"), groove=frozenset()):
     g = g_min or 0
     if cls == "N":
         return True, "N", "nested (declared)", None
@@ -2306,7 +2312,7 @@ def _assess_pair(cls, g_min, PA, PB, gap, names=("a", "b")):
         if cls == "C" and gap > TOL_C:
             return False, "depth-separated", f"C pair depth-separated by {gap:.3f} mm (contact needs bands within {TOL_C})", gap
     nonconv = [n for n, PP in zip(names, (PA, PB)) if any(not is_convex(p) for p in PP)]
-    if nonconv and not all(str(n).split()[0] in GROOVE_ROWS for n in nonconv):
+    if nonconv and not all(str(n).split()[0] in groove for n in nonconv):
         return False, "non-convex", f"non-convex piece in {nonconv}; split it in the spec", None
     if nonconv:   # 1.5 (c) fix pass (Software Engineer FIX 2): a groove piece measured as the simple polygon it is
         if all(any(not is_convex(p) for p in PP) for PP in (PA, PB)):
@@ -2654,7 +2660,7 @@ def k4(ctx):
                     issues.append(f"{pose}/{row['id']}: label {txt!r} stack_z without a z_S value or pose_of {pz_!r}")
                 elif abs(float(m_.group(1)) - _cs.to_shop_floor(vz, ctx.P)) > TOL_Z:
                     issues.append(f"{pose}/{row['id']}: label {txt!r} z_S {m_.group(1)} against check_stack {lab.get('stack_name', 'nut_z')} "
-                                  f"at {pz_} {_cs.to_shop_floor(vz, ctx.P):.2f} (K4 stack_z)")
+                                  f"at {pz_} {_cs.to_shop_floor(vz, ctx.P):.2f}, off {float(m_.group(1)) - _cs.to_shop_floor(vz, ctx.P):+.2f} (K4 stack_z)")
                 continue
             if lab.get("cases"):   # 1.3 (h) r5 (M1 S3 r4 F1): every case value as load_cases per_screw prints it
                 for cid, nm, v in label_cases(lab, ctx.P, ctx.spec):
@@ -4159,7 +4165,7 @@ def sub_artist_issues(ctx, ax, pose, rows, gid, arts):
     if sub == "ext":   # 1.3 (h) r3 (Designer r2 item 3): dimension extension lines, the parent is a line row
         return ext_issues(ctx, ax, pose, prow, arts)
     own = [x for x in tagged(ax).get(fid, []) if isinstance(x, Patch) and not getattr(x, "_sc_hidden_copy", False)]
-    if not own:
+    if not own and not prow.get("body_out"):
         return [f"{sub} on {fid}: parent {fid} not drawn at this pose"]
     if sub == "pin":   # 1.5 (c) fix pass (TP1.5c-9 b): cross pin through the named row
         return pin_sub_issues(ctx, ax, pose, prow, arts)
@@ -4421,7 +4427,30 @@ def root_issues(ctx, ax, pose, prow, arts, own):
     return out
 
 
-def zero_area_issue(row, a):
+STAND_IN_R1 = "pending Topologist co-sign"   # Designer 1.5 (c) re-check R1 (V7): status of the stand-in admission
+
+
+def stand_in_issue(row, a, rows):
+    """Designer 1.5 (c) re-check R1 (V7; 1.5 (c) P5f2; STAND_IN_R1: pending the Topologist's co-sign): a strut row that
+    carries stand_in {callout, owner, retires} may draw its node-to-node centreline (one two-point Line2D) under its own id.
+    Premise: the named row is a callout (kind callout) declared in the same Axes (its axes name the Axes the line is drawn
+    in) whose leaders_to names a stand-in strut. Else the existing TP1.1-9 issue stands. Retired at the designed-hanger
+    revision (Design Note 37 A12), where the strut is drawn as its projected tube outline."""
+    si = row.get("stand_in") or {}
+    if not (si.get("callout") and si.get("owner") and si.get("retires")):
+        return f"stand_in on {row['id']} without callout, owner or retires (spec error)"
+    aid = getattr(getattr(a, "axes", None), "sketch_axes", None)
+    c = (rows or {}).get(si["callout"]) or {}
+    lead = [i for i in c.get("leaders_to") or [] if ((rows or {}).get(i) or {}).get("stand_in")]
+    if c.get("kind") != "callout" or aid not in (c.get("axes") or []) or not lead:
+        return (f"stand-in {row['id']}: callout {si['callout']} is no callout in Axes {aid} leading to a stand-in strut; "
+                f"Line2D on a strut row draws no area (TP1.1-9)")
+    if len(a.get_xdata()) != 2:
+        return f"stand-in {row['id']}: centreline with {len(a.get_xdata())} points (node to node needs 2)"
+    return None
+
+
+def zero_area_issue(row, a, rows=None):
     """TP1.1-9 (1.3 step 0 R5 a; Topologist P0T FIX 1): on a row whose kind draws an area (not line, arrow or callout),
     (1) a non-Patch artist (Line2D, Collection) under the row's own id draws no area and fails; (2) a Patch whose least
     drawn thickness (least_thickness: least 2A/P over its pieces in data coordinates, transform chain applied; Annulus:
@@ -4429,6 +4458,8 @@ def zero_area_issue(row, a):
     kind = row.get("kind")
     if kind in NO_AREA_KINDS:
         return None
+    if kind == "strut" and row.get("stand_in") and isinstance(a, Line2D):   # Designer 1.5 (c) R1 (pending co-sign)
+        return stand_in_issue(row, a, rows)
     if not isinstance(a, Patch):   # Topologist P0T FIX 1 (c): a line under a part row's own id draws no area
         return f"{type(a).__name__} on a {kind} row draws no area (TP1.1-9)"
     t = least_thickness(a)
@@ -4534,6 +4565,10 @@ def k5(ctx):
     the placed azimuth (radial axis, RADIAL_TOL_DEG). A gear row's rectangle piece is admitted as its hub when it starts
     on the heel edge of the row's trapezoid piece and is no wider than the heel."""
     issues, n = [], 0
+    if ctx.view in SECTION_VIEWS and ctx.stack and not str(ctx.stack.get("frame_view") or "").startswith(REFLECTED_FRAME):
+        # 1.5 (c) P5f2 (Topologist re-check N1): axis_parallel reads the reflected record (theta' = 90 - theta); a section
+        # context whose stack is not reflected (k5 called unsplit) would test the wrong normal
+        return result("K5", False, "section record not reflected (run K5 per Axes: per_axes)", n_issues=1, cause="content")
     rows_list = ctx.spec.get("features", [])
     rows = {r["id"]: r for r in rows_list}
     plan = ctx.view == "plan_xy"
@@ -4577,7 +4612,7 @@ def k5(ctx):
                         issues.append(f"{pose}/{gid}: {t}")
                 continue
             n += 1
-            za = zero_area_issue(row, a)
+            za = zero_area_issue(row, a, rows)
             if za:
                 issues.append(f"{pose}/{gid}: {za}")
                 continue
@@ -4770,11 +4805,12 @@ def k6(ctx):
                 issues.append("stack anchors: " + "; ".join(bad))
     if ctx.view == "plan_xy":
         return _k6_plan(ctx, issues)
+    body_out = {r["id"] for r in ctx.spec.get("features", []) if r.get("body_out")}   # 1.5 (c) P5f2 (Designer N1)
     for pose, fig in ctx.figs.items():
         feats = ctx.stack["poses"][pose]["features"]
         drawn = tagged(fig.axes[0])
         for fid, rec in feats.items():
-            if "z_min" not in rec:
+            if "z_min" not in rec or fid in body_out:
                 continue
             n += 1
             if fid not in drawn:
@@ -4959,8 +4995,7 @@ def k7_record_issues(res):
 def k7(ctx):
     rows_list = ctx.spec.get("features", [])
     rows = {r["id"]: r for r in rows_list}
-    GROOVE_ROWS.clear()
-    GROOVE_ROWS.update(r["id"] for r in rows_list if any(r.get(k) for k in GROOVE_TYPES))
+    groove = groove_rows(rows_list)
     side = ctx.view in SIDE_VIEWS
     issues, states, tested, failing, absent = [], [], 0, 0, 0
     tests = []
@@ -5042,7 +5077,8 @@ def k7(ctx):
                     continue
                 ok, st, txt, lb = assess_pair(nb["class"], nb.get("g_min"), PA, PB, gap, (a, b),
                                               plan_gap=plan_gap_fn(ctx, rows, pose, a, b) if side else None,
-                                              plan_contact=plan_contact_fn(ctx, rows, pose, a, b) if side else None)
+                                              plan_contact=plan_contact_fn(ctx, rows, pose, a, b) if side else None,
+                                              groove=groove)
                 tested += st not in ("depth-separated",)
                 log(pose, a, b, nb["class"], st, gap, lb)
                 if not ok:
@@ -5059,7 +5095,8 @@ def k7(ctx):
                         continue
                     gap = band_gap(_sep_band(ctx, pose, a), _sep_band(ctx, pose, b))
                     ok, st, txt, lb = assess_pair("F", 0, drawn[a], drawn[b], gap, (a, b),
-                                                  plan_gap=plan_gap_fn(ctx, rows, pose, a, b) if side else None)
+                                                  plan_gap=plan_gap_fn(ctx, rows, pose, a, b) if side else None,
+                                                  groove=groove)
                     d, ar, basis = _side_measure(st, lb, _fp_basis(ctx, pose, a, b))
                     states.append(f"undeclared:{st}")
                     tests.append([pose, f"{a}|{b}", "F (undeclared)", f"undeclared:{st}", _r3(gap), _r3(d), _r3(ar), basis])
@@ -5126,7 +5163,8 @@ def k7(ctx):
                     continue
                 hulls = [convex_hull(list(p) + list(q)) for p, q in zip(PL, PH)]
                 ok, st, txt, lb = assess_pair(nb["class"], nb.get("g_min"), hulls, PB, gap, (f"{a} swept", b),
-                                              plan_gap=plan_gap_fn(ctx, rows, lo, a, b) if side else None)
+                                              plan_gap=plan_gap_fn(ctx, rows, lo, a, b) if side else None,
+                                              groove=groove)
                 tested += st not in ("depth-separated",)
                 d, ar, basis = _side_measure(st, lb, _fp_basis(ctx, lo, a, b))
                 states.append(f"swept:{st}")
@@ -6199,7 +6237,7 @@ def k8(ctx):
         if ax.xaxis_inverted() or ax.yaxis_inverted():
             issues.append(f"{pose}: axis inverted (x {ax.xaxis_inverted()}, y {ax.yaxis_inverted()})")
         for fid, row in rows.items():
-            if not applies(row, pose):
+            if not applies(row, pose) or row.get("body_out"):   # 1.5 (c) P5f2 (Designer N1): body not drawn in this Axes
                 continue
             me = pieces(ax, fid)
             if row.get("kind") == "line" and row.get("reference") and side:
@@ -8246,6 +8284,9 @@ def k9(ctx):
     ids = {r["id"] for r in rows}
     kinds = {r["id"]: r.get("kind") for r in rows}
     issues = [f"spec error: id {d} appears on more than one row" for d in duplicate_ids(rows)]
+    if getattr(ctx, "parent", None) is None or getattr(ctx, "axes_role", None) == "main":   # 1.5 (c) P5f2 (Designer N1)
+        top = ctx.parent if getattr(ctx, "parent", None) is not None else ctx
+        issues += body_axes_issues(top.spec or {}, main_axes_id((top.spec or {}).get("view")))
     for pose, fig in ctx.figs.items():
         ax = fig.axes[0]
         gids = set(tagged(ax))
@@ -8259,8 +8300,10 @@ def k9(ctx):
             else:
                 text_gids.add(g)
         for r in rows:
-            if applies(r, pose) and r["id"] not in gids:
+            if applies(r, pose) and r["id"] not in gids and not r.get("body_out"):
                 issues.append(f"{pose}: spec row {r['id']} has no patch" + (" (a Text carries its gid)" if r["id"] in text_gids else ""))
+            if r.get("body_out") and r["id"] in gids:   # 1.5 (c) P5f2 (Designer N1)
+                issues.append(f"{pose}: {r['id']} body drawn in an Axes its body_axes leave out")
             # TP1.1-2: the half-space of the pose set; a row with `poses` has no artist at a pose outside it
             if not applies(r, pose) and (r["id"] in gids or r["id"] in text_gids):
                 issues.append(f"{pose}: {r['id']} drawn at a pose outside its poses {r.get('poses')}")
@@ -8271,7 +8314,7 @@ def k9(ctx):
             if ":" in g and g in gids:
                 par, sub = g.rsplit(":", 1)
                 pr = rows_by.get(par)
-                if pr is not None and par in gids and (sub == MARK_SUB or sub in (pr.get("sub_artists") or [])):
+                if pr is not None and (par in gids or pr.get("body_out")) and (sub == MARK_SUB or sub in (pr.get("sub_artists") or [])):
                     continue  # 1.3 P4: mark (P0T section 4) or declared sub-artist with its parent drawn; K5 rules admission
             other = (getattr(ctx, "other_axes", None) or {}).get(g)
             issues.append(f"{pose}: tagged artist {g} has no spec row" + (f" in this Axes (declared in {', '.join(other)})" if other else ""))
@@ -8313,6 +8356,31 @@ def row_axes(row, main_id):
     return list(row.get("axes") or [main_id])
 
 
+def body_drawn(row, aid):
+    """Designer 1.5 (c) re-check N1 (1.5 (c) P5f2): a row's own body (artists under its id) is drawn in Axes aid unless the
+    row declares body_axes without aid; its declared sub-artists are drawn in every Axes of `axes`. Premise (K9,
+    body_axes_issues): only the main Axes may be left out, and that figure's not_drawn carries an omit: hidden entry with
+    body_of: <row id> (its samples judged hidden by K8 like any omit: hidden entry)."""
+    ba = row.get("body_axes")
+    return ba is None or aid in ba
+
+
+def body_axes_issues(spec, main_id):
+    """Premise of body_axes (Designer 1.5 (c) re-check N1): every row whose body_axes leave out an Axes of its `axes`
+    leaves out only the main Axes, and the spec's not_drawn holds an omit: hidden entry with body_of naming it."""
+    out = []
+    nd = {e.get("body_of"): e for e in spec.get("not_drawn") or [] if e.get("body_of")}
+    for r in spec.get("features", []):
+        if r.get("body_axes") is None:
+            continue
+        left = [a for a in row_axes(r, main_id) if a not in r["body_axes"]]
+        if any(a != main_id for a in left):
+            out.append(f"{r['id']}: body_axes leave out {left}; only the main Axes {main_id} may be left out (body_axes premise)")
+        if main_id in left and (nd.get(r["id"]) or {}).get("omit") != "hidden":
+            out.append(f"{r['id']}: body not drawn in {main_id} without a not_drawn omit: hidden entry body_of {r['id']} (body_axes premise)")
+    return out
+
+
 def needs_split(ctx):
     """Per-Axes evaluation applies when the spec declares insets or the view is a section view (TP-7, O4). S1 and S2 (one
     Axes, side_xz or plan_xy) are evaluated as before."""
@@ -8342,15 +8410,18 @@ def sub_spec(spec, decl):
     main_id = main_axes_id(spec.get("view"))
     aid = decl["id"]
     rows_in = [r for r in spec.get("features", []) if aid in row_axes(r, main_id)]
-    ids = {r["id"] for r in rows_in}
+    out_ids = {r["id"] for r in rows_in if not body_drawn(r, aid)}   # 1.5 (c) P5f2 (Designer N1): body_axes
+    ids = {r["id"] for r in rows_in} - out_ids
     rows = []
     for r in rows_in:
         r2 = dict(r)
+        if r["id"] in out_ids:   # body not drawn here: no pair, z_rule, placement or patch test; sub-artists stay
+            r2["body_out"] = True
         pba = r.get("projection_by_axes") or {}
         if aid in pba:
             r2["projection"] = pba[aid]
         r2["neighbours"] = [dict(nb, **{"class": nb["class_by_axes"][aid]}) if aid in (nb.get("class_by_axes") or {}) else nb
-                            for nb in (r.get("neighbours") or []) if nb.get("id") in ids]   # P5f (TP FIX 7): class per Axes
+                            for nb in (r.get("neighbours") or []) if nb.get("id") in ids and r["id"] not in out_ids]   # P5f (TP FIX 7): class per Axes
         r2["sense"] = [pr for pr in (r.get("sense") or []) if _pred_in_axes(pr, aid, decl["view"], ids)]
         if row_axes(r, main_id)[0] != aid:
             if r.get("label"):
@@ -8478,10 +8549,13 @@ def reflect_record(rec, row):
     return r
 
 
+REFLECTED_FRAME = "section_yz"   # reflect_stack's frame_view head (the K5 reflected-frame guard reads it)
+
+
 def reflect_stack(stack, rows):
     """check_stack record in the section frame (reflect_record per feature); z values and stack names unchanged."""
     out = dict(stack)
-    out["frame_view"] = "section_yz (reflected: x' = y, y' = x)"
+    out["frame_view"] = REFLECTED_FRAME + " (reflected: x' = y, y' = x)"
     out["poses"] = {pid: dict(pr, features={k: reflect_record(v, rows.get(k, {})) for k, v in pr["features"].items()})
                     for pid, pr in stack["poses"].items()}
     return out

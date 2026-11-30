@@ -340,27 +340,6 @@ def s6_live():
     return s6_ctx()
 
 
-def spec_fixes(sp):
-    """The spec finding still open (research/sean/cr_scratch/step1.5_engineer_redfirst.md section 3; F1 and F3 landed at
-    the 1.5 (c) fix pass, Designer redfirst check FIX 1 and FIX 2): F2 roller_c|roller_carrier_c through the undrawn M12
-    eccentric stud (declared), returned to the Designer with the Systems Engineer's drawn-row form (roller_stud_c)."""
-    _link(sp, "lateral", "roller_c", "roller_carrier_c")["certifiers"] = ["declared: M12 eccentric stud in the carrier, not drawn (figure note)"]
-
-
-def s6_fixed():
-    """Z for S6-7: the signed spec with the open spec finding F2 applied (spec_fixes), drawn faithfully; the live spec
-    reads one open link (roller_c|roller_carrier_c, 3.00 apart)."""
-    return s6_ctx(spec_mut=spec_fixes)
-
-
-def _fx(extra):
-    """spec_fixes then extra(sp): the B plants of S6-6, S6-7, S6-9 on the fixed spec."""
-    def m(sp):
-        spec_fixes(sp)
-        extra(sp)
-    return m
-
-
 # ---------------------------------------------------------------- S6-1
 
 def s6_1_b1():
@@ -525,7 +504,7 @@ def s6_6_b2():
 
 def s6_7_b1():
     """S6-7 B: one roller removed (roller_b at theta 30: two rollers 120 deg apart leave one direction free)."""
-    return s6_ctx(skip=("roller_b",), spec_mut=spec_fixes)
+    return s6_ctx(skip=("roller_b",))
 
 
 def s6_7_b2():
@@ -540,12 +519,12 @@ def s6_7_b2():
         ys[i] = ys[i] + (ys[j] - ys[i]) / L
         ln.set_xdata(xs)
         ln.set_ydata(ys)
-    return s6_ctx(mutate=m, spec_mut=spec_fixes)
+    return s6_ctx(mutate=m)
 
 
 def s6_7_b3():
     """S6-7 B: hanger removed (lateral only through the meshes): the six struts not drawn."""
-    return s6_ctx(skip=("hanger_90_30", "hanger_90_150", "hanger_210_150", "hanger_210_270", "hanger_330_270", "hanger_330_30"), spec_mut=spec_fixes)
+    return s6_ctx(skip=("hanger_90_30", "hanger_90_150", "hanger_210_150", "hanger_210_270", "hanger_330_270", "hanger_330_30"))
 
 
 def s6_9_b1():
@@ -936,27 +915,78 @@ def k5adm_z():
 S6_VERDICTS = {
     "K1": "pass", "K2": "pass", "K3": "pass",
     "K4": "fail",   # fixture shortcut: the fixture draws no labels or figure note (S6 r1 draws them); spec content: figure_note lacks 7 not_drawn heads
-    "K5": "fail",   # spec content: hanger struts projection line in section_full against K5 TP1.1-9 (strut rows draw an area)
+    "K5": "pass",   # 1.5 (c) P5f2: stand-in centrelines admitted by Designer R1 (stand_in, callout_hanger; pending the Topologist's co-sign)
     "K6": "fail",   # spec content: iris_flange hub drawn 8.00 below its z_rule (z_rule from the disc only)
     "K7": "fail",   # spec content: drill_flange section overlaps the v_insert pocket, stub / coupling / bolt C overlaps; fixture shortcut: race body rectangle
     "K8": "fail",   # fixture shortcut: renderer conventions (hatch, zorder); harness item: section convention 4 converse on the multi-Axes figure
     "K9": "pass",
     "S6-1": "pass", "S6-2": "pass", "S6-3": "pass", "S6-4": "pass", "S6-5": "pass", "S6-6": "pass",
-    "S6-7": "fail",   # spec content: F2 roller_c|roller_carrier_c through the undrawn stud (returned to the Designer)
+    "S6-7": "pass",   # 1.5 (c) P5f2: F2 closed by roller_stud_c (Designer V1)
     "S6-8": "pass", "S6-9": "pass", "S6-10": "pass", "S6-11": "pass",
 }
 
 
+S6_VERD_ISSUES = HERE / "s6_verd_issues.json"   # 1.5 (c) P5f2 (Software Engineer FIX 2 (c)): issue identity per expected-fail K check
+S6_VERD_IDENTITY = ("K4", "K5", "K6", "K7", "K8")
+
+
+def verd_issue_list(reason):
+    """The issues of an unshortened check reason (_full_issues form): per-Axes segments split on " | [" and issues on
+    " ;; ", each kept with its "[axes] " head, so one issue reads the same wherever it sits in the reason."""
+    import re
+    out, ax = [], ""
+    for seg in re.split(r" \| (?=\[)", str(reason)):
+        m = re.match(r"\[([^\]]+)\] ", seg)
+        if m:
+            ax, seg = m.group(1), seg[m.end():]
+        out += [f"[{ax}] {t}" if ax else t for t in seg.split(" ;; ") if t]
+    return out
+
+
+def s6_verd_issue_sets(c):
+    """{check: [issue, ...]} for the S6_VERD_IDENTITY checks on ctx c (unshortened reasons; pass reads as [])."""
+    out = {}
+    for k in S6_VERD_IDENTITY:
+        old = sc._summ
+        sc._summ = lambda issues, n=6: " ;; ".join(map(str, issues))
+        try:
+            r = sc.CHECKS[k](c)
+        finally:
+            sc._summ = old
+        out[k] = [] if r["result"] == "pass" else verd_issue_list(r["reason"])
+    return out
+
+
+def write_s6_verd_issues(path=None):
+    """Writes the S6-VERD issue record from the faithful S6 drawing (run by the Engineer when a recorded K content change
+    is signed; never by a control). LF, sorted, one issue per line."""
+    rec = {k: sorted(v) for k, v in s6_verd_issue_sets(s6_live()).items()}
+    Path(path or S6_VERD_ISSUES).write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    return rec
+
+
 def s6_verdicts(c=None):
     """S6-VERD (Software Engineer FIX 2): K1 to K9 and S6-1 to S6-11 on the faithful S6 drawing against S6_VERDICTS;
-    every difference is an issue (a K change on the faithful drawing is a mismatch, not hidden by the smoke test)."""
+    every difference is an issue (a K change on the faithful drawing is a mismatch, not hidden by the smoke test).
+    1.5 (c) P5f2 (Software Engineer FIX 2 (c)): for K4 to K8 the issue identity is recorded too (S6_VERD_ISSUES, one
+    issue text per line, a multiset): a new issue, or a recorded issue gone, inside a check whose verdict stays "fail" is
+    an issue of S6-VERD ("K7: new issue ..."; "K7: issue gone ...")."""
+    import collections
     import check_sketch as cs
     import checks_s6
     c = c or s6_live()
-    got = {k: cs.safe(sc.CHECKS[k], k, c)["result"] for k in ("K1", "K2", "K3", "K4", "K5", "K6", "K7", "K8", "K9")}
+    got = {k: cs.safe(sc.CHECKS[k], k, c)["result"] for k in ("K1", "K2", "K3", "K9")}
+    sets = s6_verd_issue_sets(c)
+    got.update({k: ("fail" if v else "pass") for k, v in sets.items()})
     got.update({r["id"]: r["result"] for r in checks_s6.run(c)})
     bad = [f"{k}: {got.get(k)} against {v}" for k, v in S6_VERDICTS.items() if got.get(k) != v]
-    return _hres("S6-VERD", bad, "per-check verdicts as recorded: " + ", ".join(f"{k} {v}" for k, v in got.items()))
+    rec = json.loads(S6_VERD_ISSUES.read_text(encoding="utf-8"))
+    for k in S6_VERD_IDENTITY:
+        now, was = collections.Counter(sets[k]), collections.Counter(rec.get(k) or [])
+        bad += [f"{k}: new issue {t}" for t in sorted((now - was).elements())]
+        bad += [f"{k}: issue gone {t}" for t in sorted((was - now).elements())]
+    return _hres("S6-VERD", bad, "per-check verdicts as recorded: " + ", ".join(f"{k} {v}" for k, v in got.items())
+                 + "; K4 to K8 issues as recorded (" + ", ".join(f"{k} {len(sets[k])}" for k in S6_VERD_IDENTITY) + ")")
 
 
 def s6_verdicts_b():

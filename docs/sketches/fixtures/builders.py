@@ -2391,13 +2391,37 @@ script-drawn control then reads the drawing of record and its plants keep their 
 S1 r11 / S2 r12 is accepted and re-plant those controls on the successor rows."""
 
 
+SCRIPT_NAMES = ("s1_side_poses", "s2_plan", "s3_jackscrew_section", "s4_base_section")
+
+
+def script_module(name):
+    """The live sketch script docs/sketches/<name>.py, loaded by path (1.5 (c) P5f2, Software Engineer NEW 1): a module
+    found in sys.modules under the name is reused only when its file is the live script; else the live file is loaded and
+    registered under the name, so `import <name>` elsewhere in the worker returns the same object. sys.path order (a
+    frozen or temporary tree inserted ahead of docs/sketches) cannot bind a script import to another copy."""
+    import importlib.util
+    path = (HERE.parent / f"{name}.py").resolve()
+    mod = sys.modules.get(name)
+    f = getattr(mod, "__file__", None) if mod is not None else None
+    if f and Path(f).resolve() == path:
+        return mod
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    try:
+        spec.loader.exec_module(mod)
+    except BaseException:
+        sys.modules.pop(name, None)
+        raise
+    return mod
+
+
 def _script_ctx(s, spec_mut=None, script_paths=None):
     """Live sketch drawn by its own script (s1_side_poses.py or s2_plan.py build), the drawing of record. With no
     spec_mut the drawing comes from draw_cache (one build per worker, a fresh copy per call). The spec is the live one,
     or the RECORD_SPECS copy for a sketch whose accepted script predates the live spec."""
-    import importlib
     name = {"s1": "s1_side_poses", "s2": "s2_plan", "s3": "s3_jackscrew_section", "s4": "s4_base_section"}[s]
-    mod = importlib.import_module(name)
+    mod = script_module(name)
     spec_path, overlay = RECORD_SPECS.get(s, (HERE.parent / f"{s}_spec.yaml", None))
 
     def make():
@@ -3167,8 +3191,7 @@ def k8_b52():
 def k8_b51():
     """TP1.3-2 B: live S2 with the operator sector fill at alpha 0.95 set in the style before the renderer: the sector (a
     zone, no z_max) is taken as an opaque cover and the plate pieces under it are dashed."""
-    import importlib
-    mod = importlib.import_module("s2_plan")
+    mod = script_module("s2_plan")
     orig = mod._style_visible
 
     def style(row):

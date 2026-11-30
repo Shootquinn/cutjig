@@ -155,10 +155,10 @@ not_drawn:
   - {part: "rails, carriages, ring ears, box tie ring", omit: off_plane, reason: "rail c on the column c side face in front of the plane; the plan inset draws all three, the box tie ring as its annulus; elevations in S1"}
   - {part: "ear flexures (two spring-steel blades per ear)", omit: off_plane, reason: "below the inset scale (Designer 1.5 (b) FIX 5)"}
   - {part: "stabilizer rollers a, b and roller carriers a, b", omit: off_plane, reason: "theta 30 and 150, in front of / beyond the plane; plan inset"}
-  - {part: "eccentric studs and lock nuts; 2 x M6 fitted shoulder screws per roller carrier", omit: off_plane, reason: "inside the carrier at the Axes 2 scale (Designer 1.5 (b) FIX 13 (f); P2 re-check R1)"}
+  - {part: "eccentric studs a, b and their lock nuts; 2 x M6 fitted shoulder screws per roller carrier", omit: off_plane, reason: "inside the carrier at the Axes 2 scale (Designer 1.5 (b) FIX 13 (f); P2 re-check R1)"}
   - {part: "hanger clevis tabs, pins, node blocks (steel 30 x 40 x 20 under each bottom clevis, hanger.node_block_height)", omit: deferred, owner: "The Designer (designed-hanger revision, Design Note 37 A12)", reason: "stand-in struts only (callout_hanger); the strut bottom ends are drawn at the node-block top (Designer P2 re-check R1)"}
   - {part: "base parts (core, collet, receiver, plate, frame)", omit: deferred, owner: "S3 r10 and S4 r3 (S6-5 reads their records)", reason: "below Axes 2; the stall-down chain reads the S3 and S4 records for the base routes"}
-figure_note: "Not drawn: pinion sets a and b (plan inset); 72 race balls and 10 flange bolts off the plane; support-box side plates and foot bolts; PSRU internals (Quinn 12.1 back_cap_section.png); iris, spider and spider-to-inner-barrel joint (other developer, Quinn note 7); nut shoulder screws, guide bearing and hold callout (S3); screw a, b sets, members a, b, rails, carriages, ring ears, ear flexures, box tie ring, rollers and roller carriers a, b (plan inset); eccentric studs and carrier shoulder screws; hanger nodes and node blocks; base parts (S3, S4). Hanger: hexapod stand-in (The Designer), stiffness DERIVED struts only 28.72 N/um. Hatch: aluminium ||, steel ++, bronze xx, brass //, plastic --, extrusion ** (legend)."
+figure_note: "Not drawn: pinion sets a and b (plan inset); 72 race balls and 10 flange bolts off the plane; support-box side plates and foot bolts; PSRU internals (Quinn 12.1 back_cap_section.png); iris, spider and spider-to-inner-barrel joint (other developer, Quinn note 7); nut shoulder screws, guide bearing and hold callout (S3); screw a, b sets, members a, b, rails, carriages, ring ears, ear flexures, box tie ring, rollers and roller carriers a, b (plan inset); eccentric studs a, b and carrier shoulder screws; hanger nodes and node blocks; base parts (S3, S4). Hanger: hexapod stand-in (The Designer), stiffness DERIVED struts only 28.72 N/um. Hatch: aluminium ||, steel ++, bronze xx, brass //, plastic --, extrusion ** (legend)."
 
 part_list:   # detail 1 common (b): every part a shape string names, with its row or its not_drawn entry (Designer 1.5 (b) sign-off part list)
   - {part: "back cap with dowels, barrel socket, bore D141, PSRU block", row: "back_cap (sub-artists dowels, psru)"}
@@ -169,7 +169,7 @@ part_list:   # detail 1 common (b): every part a shape string names, with its ro
   - {part: "support box c (inner, outer and motor plates), NEMA 23 c and its shaft, NEMA 17 c and its shaft, pinion axis c", row: "support_box_c, motor23_c, motor_shaft_c, motor17_c, motor17_shaft_c, pinion_axis_c"}
   - {part: "lobed ring, lobe c, nut housing c, nut c, screw c, member c, top-guide block c and arm, top stop sleeve c", row: "ring, ring_lobe_c, nut_housing_c, nut_c, screw_c, frame_upper_c, guide_c, bracket_guide_c, stop_sleeve_c"}
   - {part: "outer barrel, PTFE sleeve, inner barrel (other developer), head with cutter ticks, stall-down reaction arrow", row: "drill_tube, sleeve, inner_barrel, drill_head (sub-artist ticks), load_stall_down"}
-  - {part: "stabilizer ring with pockets, roller c (section), rollers a, b (inset), roller carriers", row: "stabilizer_ring, roller_a, roller_b, roller_c, roller_carrier_a, roller_carrier_b, roller_carrier_c"}
+  - {part: "stabilizer ring with pockets, roller c (section), rollers a, b (inset), eccentric stud c with its lock nut, roller carriers", row: "stabilizer_ring, roller_a, roller_b, roller_c, roller_stud_c, roller_carrier_a, roller_carrier_b, roller_carrier_c"}
   - {part: "hanger struts (six, stand-in)", row: "hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30"}
   - {part: "plan inset: bevels, six pinions, boxes, motors, lobes, screws, housings, members, rails, carriages, ears, column-top stubs, box tie ring, rollers, carriers, struts; lift motors, anchor blocks, descent arm, post and pad (X1 shared, swept against the struts)", row: "inset_plan rows; liftmotor_a/_b/_c, anchor_a/_b/_c, descent_arm, descent_stop_post, descent_stop"}
   - {part: "drill axis; callouts (other developer, cutter joint, hanger stand-in)", row: "drill_axis, callout_iris, callout_cutter_joint, callout_hanger"}
@@ -722,6 +722,7 @@ features:
     neighbours:
     - {id: drill_tube, class: C, g_min: 0, source: rolling contact on the barrel OD r 76.2, kind: rolling}
     - {id: roller_carrier_c, class: N, source: eccentric stud in the carrier}
+    - {id: roller_stud_c, class: N, source: roller on the stud}
     - {id: stabilizer_ring, class: G, g_min: 3, source: 'roller to the pocket wall 3.80 (Designer 1.5 (b) FIX 1)'}
     sense:
     - {pred: azimuth, expr: 'stabilizer.roller_angle[2]', tol_deg: 0.1, axes: inset_plan}
@@ -731,6 +732,29 @@ features:
     section_class: cut
     hatch: steel
     projection_by_axes: {section_full: rectangle, inset_plan: circle}
+  - id: roller_stud_c
+    name: eccentric stud c
+    shape: 'KRE32 eccentric stud M12x1.5 of roller c, axis vertical at r 92.2 (theta 270, in plane): unsectioned, shank D12 from the roller underside (tip + 81.5) up through the roller and the carrier to the carrier top (tip + 108.5), M12x1.5 thin lock nut AF 19 x 8 on the carrier top (tip + 108.5 to 116.5); roller c turns on it, the eccentric collar (+-0.5) sets the roller on the barrel (Designer 1.5 (c) re-check; Systems Engineer 1.5 (c) FIX 1 form)'
+    kind: cylinder
+    axis: Z
+    projection: rectangle
+    keys: [stabilizer.stud_d, stabilizer.stud_nut_height, stabilizer.stud_nut_af, stabilizer.stud_r, stabilizer.roller_angle, stabilizer.roller_width, stabilizer.position_above_tip, stabilizer.ring_thickness, stabilizer.carrier_thickness]
+    z_rule: {z_min: tip + stabilizer.position_above_tip - stabilizer.roller_width / 2, z_max: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stabilizer.carrier_thickness + stabilizer.stud_nut_height}
+    place: {r_in: stabilizer.stud_r, theta: 'stabilizer.roller_angle[2]', half_width: stabilizer.stud_nut_af / 2, footprint: round}
+    label: null
+    neighbours:
+    - {id: roller_c, class: N, source: stud in the roller bore (the roller turns on it)}
+    - {id: roller_carrier_c, class: N, source: shank through the carrier bore, nut on the carrier top}
+    sense: []
+    chain: [lateral]
+    moves: true
+    axes: [section_full]
+    section_class: unsectioned
+    hatch: steel
+    projection_by_axes: {section_full: rectangle}
+    section_u:
+    - ['stabilizer.stud_r * sind(stabilizer.roller_angle[2]) - stabilizer.stud_d / 2', 'stabilizer.stud_r * sind(stabilizer.roller_angle[2]) + stabilizer.stud_d / 2', tip + stabilizer.position_above_tip - stabilizer.roller_width / 2, tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stabilizer.carrier_thickness]
+    - ['stabilizer.stud_r * sind(stabilizer.roller_angle[2]) - stabilizer.stud_nut_af / 2', 'stabilizer.stud_r * sind(stabilizer.roller_angle[2]) + stabilizer.stud_nut_af / 2', tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stabilizer.carrier_thickness, tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stabilizer.carrier_thickness + stabilizer.stud_nut_height]
   - id: roller_carrier_c
     name: roller carrier
     shape: 'removable steel roller carrier r 82 to 112, 64 wide, 10 thick, on the stabilizer-ring top at theta 270 (tip + 98.5 to 108.5), held and located by 2 x M6 fitted shoulder screws at r 106, t +-25 (no dowels), bearing on the ring at |t| 18 to 32; lifts straight off past the struts (plan 3.11); carries the M12 eccentric stud vertical at r 92.2 with roller c hanging into the pocket; off for drill install (Designer 1.5 (b) FIX 1, FIX 18; P2 re-check R1)'
@@ -744,6 +768,7 @@ features:
     neighbours:
     - {id: stabilizer_ring, class: C, g_min: 0, source: carrier on the ring top face, kind: fastened}
     - {id: roller_c, class: N, source: eccentric stud in the carrier}
+    - {id: roller_stud_c, class: N, source: stud through the carrier bore, nut on the carrier top}
     - {id: drill_tube, class: G, g_min: 5, source: 'carrier r 82 to the barrel r 76.2: 5.80'}
     sense: []
     chain: [lateral]
@@ -756,10 +781,11 @@ features:
     - ['-stabilizer.carrier_r_out', '-stabilizer.carrier_r_in', tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2, tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stabilizer.carrier_thickness]
   - id: hanger_90_30
     name: hanger strut (stand-in)
-    shape: steel tube strut 42.4 x 4.0, top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned, the strut drawn as its projected outline, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3)
+    shape: steel tube strut 42.4 x 4.0, top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
     projection: line
+    stand_in: {callout: callout_hanger, owner: The Designer, retires: 'designed-hanger revision (Design Note 37 A12): the strut drawn as its projected tube outline'}
     keys: [hanger.strut_od, hanger.strut_wall, hanger.top_node_r, hanger.bottom_node_r, hanger.strut_length, pinion.angle, stabilizer.roller_angle, stabilizer.position_above_tip, stabilizer.ring_thickness, hanger.node_block_height]
     z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height, z_max: ring_bottom}
     plan_poly:
@@ -796,10 +822,11 @@ features:
     projection_by_axes: {section_full: line, inset_plan: rectangle}
   - id: hanger_90_150
     name: hanger strut (stand-in)
-    shape: steel tube strut 42.4 x 4.0, top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 150 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned, the strut drawn as its projected outline, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3)
+    shape: steel tube strut 42.4 x 4.0, top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 150 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
     projection: line
+    stand_in: {callout: callout_hanger, owner: The Designer, retires: 'designed-hanger revision (Design Note 37 A12): the strut drawn as its projected tube outline'}
     keys: [hanger.strut_od, hanger.strut_wall, hanger.top_node_r, hanger.bottom_node_r, hanger.strut_length, pinion.angle, stabilizer.roller_angle, stabilizer.position_above_tip, stabilizer.ring_thickness, hanger.node_block_height]
     z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height, z_max: ring_bottom}
     plan_poly:
@@ -836,10 +863,11 @@ features:
     projection_by_axes: {section_full: line, inset_plan: rectangle}
   - id: hanger_210_150
     name: hanger strut (stand-in)
-    shape: steel tube strut 42.4 x 4.0, top node on the ring underside under the lobe at theta 210 (r 235) to the bottom node on the stabilizer top at theta 150 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned, the strut drawn as its projected outline, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3)
+    shape: steel tube strut 42.4 x 4.0, top node on the ring underside under the lobe at theta 210 (r 235) to the bottom node on the stabilizer top at theta 150 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
     projection: line
+    stand_in: {callout: callout_hanger, owner: The Designer, retires: 'designed-hanger revision (Design Note 37 A12): the strut drawn as its projected tube outline'}
     keys: [hanger.strut_od, hanger.strut_wall, hanger.top_node_r, hanger.bottom_node_r, hanger.strut_length, pinion.angle, stabilizer.roller_angle, stabilizer.position_above_tip, stabilizer.ring_thickness, hanger.node_block_height]
     z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height, z_max: ring_bottom}
     plan_poly:
@@ -876,10 +904,11 @@ features:
     projection_by_axes: {section_full: line, inset_plan: rectangle}
   - id: hanger_210_270
     name: hanger strut (stand-in)
-    shape: steel tube strut 42.4 x 4.0, top node on the ring underside under the lobe at theta 210 (r 235) to the bottom node on the stabilizer top at theta 270 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned, the strut drawn as its projected outline, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3)
+    shape: steel tube strut 42.4 x 4.0, top node on the ring underside under the lobe at theta 210 (r 235) to the bottom node on the stabilizer top at theta 270 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
     projection: line
+    stand_in: {callout: callout_hanger, owner: The Designer, retires: 'designed-hanger revision (Design Note 37 A12): the strut drawn as its projected tube outline'}
     keys: [hanger.strut_od, hanger.strut_wall, hanger.top_node_r, hanger.bottom_node_r, hanger.strut_length, pinion.angle, stabilizer.roller_angle, stabilizer.position_above_tip, stabilizer.ring_thickness, hanger.node_block_height]
     z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height, z_max: ring_bottom}
     plan_poly:
@@ -916,10 +945,11 @@ features:
     projection_by_axes: {section_full: line, inset_plan: rectangle}
   - id: hanger_330_270
     name: hanger strut (stand-in)
-    shape: steel tube strut 42.4 x 4.0, top node on the ring underside under the lobe at theta 330 (r 235) to the bottom node on the stabilizer top at theta 270 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned, the strut drawn as its projected outline, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3)
+    shape: steel tube strut 42.4 x 4.0, top node on the ring underside under the lobe at theta 330 (r 235) to the bottom node on the stabilizer top at theta 270 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
     projection: line
+    stand_in: {callout: callout_hanger, owner: The Designer, retires: 'designed-hanger revision (Design Note 37 A12): the strut drawn as its projected tube outline'}
     keys: [hanger.strut_od, hanger.strut_wall, hanger.top_node_r, hanger.bottom_node_r, hanger.strut_length, pinion.angle, stabilizer.roller_angle, stabilizer.position_above_tip, stabilizer.ring_thickness, hanger.node_block_height]
     z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height, z_max: ring_bottom}
     plan_poly:
@@ -956,10 +986,11 @@ features:
     projection_by_axes: {section_full: line, inset_plan: rectangle}
   - id: hanger_330_30
     name: hanger strut (stand-in)
-    shape: steel tube strut 42.4 x 4.0, top node on the ring underside under the lobe at theta 330 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned, the strut drawn as its projected outline, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3)
+    shape: steel tube strut 42.4 x 4.0, top node on the ring underside under the lobe at theta 330 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
     projection: line
+    stand_in: {callout: callout_hanger, owner: The Designer, retires: 'designed-hanger revision (Design Note 37 A12): the strut drawn as its projected tube outline'}
     keys: [hanger.strut_od, hanger.strut_wall, hanger.top_node_r, hanger.bottom_node_r, hanger.strut_length, pinion.angle, stabilizer.roller_angle, stabilizer.position_above_tip, stabilizer.ring_thickness, hanger.node_block_height]
     z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height, z_max: ring_bottom}
     plan_poly:
@@ -2444,7 +2475,7 @@ s6_checks:
     name: "ring guide displacement gate (premise of the floating-nut S3-2 model)"
     pose: "every pose capture_end to park, governing at park (ring highest on the columns); Sean took 2E, so the 100 N case is not pinned to the severing pose (Systems Engineer 1.5 (b) FIX 8)"
     rule: "delta_nut = delta_lat(stabilizer.lateral_tip_load at the ring height) + delta_rot(10 N m) x jackscrew.pitch_radius / r_guide at every pose capture_end to park, from the drawn rail and column rows and the declared end fixity (fixed column base, tops welded into the box tie ring); the lateral term delta_lat gates at most min(guide.lateral_allowance, ring.nut_float - guide.e_align); the torque term and the rule sum are reported beside it (Sean addendum after P2f2, Lateral term only); both models computed and reported"
-    premise: "(1) moment-fixed column base (welded foot plate, 4 x M8 into the base frame), frame_upper.member_material (Designer 1.5 (b) FIX 4, rule (h)); (2) column top rotation fixed by the tie: rotational stiffness per column top at least frame_upper.top_restraint_min (2.47e8 N mm/rad for the lateral term 0.300 at park; Sean: about 2.4e8; 2.469e8 by the Loftsman closed-form solve, Loftsman P2f2 sign-off), gated with its own Z and B on the lateral term only (Sean addendum after P2f2); the drawn box tie ring (S355, 50 high, flanges 5, webs 3, column tops welded with stubs) gives frame_upper.top_restraint_plate 5.12e8 per top, lateral term 0.263 (Designer P2f2 sign-off R5; Design Note 37 addendum after the P2f2 sign-offs, Adopt box ring)"
+    premise: "(1) moment-fixed column base (welded foot plate, 4 x M8 into the base frame), frame_upper.member_material (Designer 1.5 (b) FIX 4, rule (h)); (2) column top rotation fixed by the tie: rotational stiffness per column top at least frame_upper.top_restraint_min (2.47e8 N mm/rad for the lateral term 0.300 at park; Sean: about 2.4e8; 2.469e8 by the Loftsman closed-form solve, Loftsman P2f2 sign-off), gated with its own Z and B on the lateral term only (Sean addendum after P2f2); the drawn box tie ring (S355, 50 high, flanges 5, webs 3, column tops welded with stubs) gives frame_upper.top_restraint_plate 5.12e8 per top, lateral term 0.263 (Designer P2f2 sign-off R5; Design Note 37 addendum after the P2f2 sign-offs, Adopt box ring); (3) torque basis: delta_rot is taken at the 10 N m core holding torque (NEMA 23 driver cap, handoff H11), the torque the ring guide carries while the core is held; at Quinn's 20.1 N m running torque the torque term reads 0.1435 and the rule sum 0.407, report only, not gated (Loftsman 1.5 (c) re-check NOTE 2, DERIVED)"
     models:
       designer_steel_tube: {value_mm: "lateral term at the park ring height 0.217 (L 1975.40) / 0.221 (L 1987.40) with the tops fixed (FE 0.222), gated at 0.30; torque term 0.059 / 0.061 reported beside it (FE at fixed tops, L 1975.40 / 1987.40; sum 0.277 / 0.282); member-top lateral term 0.227 / 0.232", tag: DERIVED, basis: "Designer 1.5 (b) FIX 4: steel tube 60 x 60 x 4, I 4.707e5, E 200000 (as loaded after the duplicate frame_upper keys were deleted), three fixed-guided columns, tops tied, top rotation fixed (premise 2); governing; Loftsman P2 re-check FIX 8"}
       drawn_box_ring: {value_mm: "lateral term at park 0.263 at the box ring 5.12e8 (torque term 0.071, rule sum 0.335, reported; FE = Loftsman closed form, 1.5 (c)); 0.300 at 2.47e8 (premise floor), 0.302 at 2.4e8, 0.222 fixed, 0.700 free; retired 10 mm plate 7.62e6 at 0.634", tag: DERIVED, basis: "Designer P2f2 sign-off R5 (3D FE tie3d.py / box.py, kt_eq); Systems Engineer P2 re-check N3 FE form, reproduced by checks_s6.guide_lateral at 1.5 (c)"}
@@ -2528,7 +2559,7 @@ chains:
     - {pair: [drill_tube, barrel_socket_end], kind: one_body, certifiers: ["S6 barrel_socket_end|drill_tube"]}
     - {pair: [barrel_socket_end, back_cap], kind: fastened, certifiers: ["S6 back_cap|barrel_socket_end"], note: "bond and dowels"}
     - {pair: [back_cap, flange_bolts], kind: thread, certifiers: ["S6 back_cap|flange_bolts"], note: "the cap hangs on the bolts (Topologist 1.5 (c) TP1.5c-7; link text to the Systems Engineer for signature)"}
-    - {pair: [flange_bolts, drill_flange], kind: fastened, certifiers: ["S6 drill_flange|flange_bolts"], note: "12 x M6 in tension"}
+    - {pair: [flange_bolts, drill_flange], kind: fastened, certifiers: ["S6 drill_flange|flange_bolts"], note: "12 x M6 in tension, heads on the flange top"}
     - {pair: [drill_flange, drill_bevel], kind: one_body, certifiers: ["S6 drill_flange|drill_bevel"]}
     - {pair: [iris_bevel, arc_insert], kind: one_body, branch: iris_weight, joins: drill_flange, certifiers: ["S6 iris_bevel|arc_insert"], note: "iris assembly weight joins through the race (Systems Engineer 1.5 (b) FIX 1)"}
     - {pair: [arc_insert, race], kind: rolling, branch: iris_weight, certifiers: ["S6 arc_insert|race"]}
@@ -2554,14 +2585,16 @@ chains:
     - {pair: [ring, nut_housing_a], kind: one_body, parallel: screw_a, certifiers: ["S3 record ring|nut_housing_c (SYM)"], note: "Systems Engineer P2 re-check FIX 2: the parallel starts at the ring"}
     - {pair: [nut_housing_a, nut_a], kind: thread, parallel: screw_a, certifiers: ["S3 record nut_housing_c|nut_screws_c (SYM)"]}
     - {pair: [nut_a, screw_a], kind: thread, parallel: screw_a, certifiers: ["S3 record screw_c|nut_c (SYM)"]}
-    - {pair: [screw_a, anchor_a], kind: face_record, parallel: screw_a, certifiers: ["S3 record anchor_c|anchor_bearing_c (SYM)"]}
+    - {pair: [screw_a, anchor_bearing_a], kind: face_record, parallel: screw_a, certifiers: ["S3 record anchor_bearing_c|screw_c (SYM)"], note: "screw shoulder on the upper inner race, compression (Systems Engineer 1.5 (c) re-check FIX 4, a / b paths)"}
+    - {pair: [anchor_bearing_a, anchor_a], kind: face_record, parallel: screw_a, certifiers: ["S3 record anchor_bearing_c|anchor_c (SYM)"], note: "block shoulder, compression"}
     - {pair: [anchor_a, bracket_anchor_a], kind: fastened, parallel: screw_a, certifiers: ["S1 record bracket_anchor_a|anchor_a", "S2 record bracket_anchor_a|anchor_a"]}
     - {pair: [bracket_anchor_a, frame_upper_a], kind: fastened, parallel: screw_a, certifiers: ["S1 record bracket_anchor_a|frame_upper_a", "S2 record bracket_anchor_a|frame_upper_a"]}
     - {pair: [frame_upper_a, base_plate], kind: face_record, parallel: screw_a, certifiers: ["S1 record frame_upper_a|base_plate", "S2 record frame_upper_a|base_plate"]}
     - {pair: [ring, nut_housing_b], kind: one_body, parallel: screw_b, certifiers: ["S3 record ring|nut_housing_c (SYM)"], note: "Systems Engineer P2 re-check FIX 2: the parallel starts at the ring"}
     - {pair: [nut_housing_b, nut_b], kind: thread, parallel: screw_b, certifiers: ["S3 record nut_housing_c|nut_screws_c (SYM)"]}
     - {pair: [nut_b, screw_b], kind: thread, parallel: screw_b, certifiers: ["S3 record screw_c|nut_c (SYM)"]}
-    - {pair: [screw_b, anchor_b], kind: face_record, parallel: screw_b, certifiers: ["S3 record anchor_c|anchor_bearing_c (SYM)"]}
+    - {pair: [screw_b, anchor_bearing_b], kind: face_record, parallel: screw_b, certifiers: ["S3 record anchor_bearing_c|screw_c (SYM)"], note: "screw shoulder on the upper inner race, compression (Systems Engineer 1.5 (c) re-check FIX 4, a / b paths)"}
+    - {pair: [anchor_bearing_b, anchor_b], kind: face_record, parallel: screw_b, certifiers: ["S3 record anchor_bearing_c|anchor_c (SYM)"], note: "block shoulder, compression"}
     - {pair: [anchor_b, bracket_anchor_b], kind: fastened, parallel: screw_b, certifiers: ["S1 record bracket_anchor_b|anchor_b", "S2 record bracket_anchor_b|anchor_b"]}
     - {pair: [bracket_anchor_b, frame_upper_b], kind: fastened, parallel: screw_b, certifiers: ["S1 record bracket_anchor_b|frame_upper_b", "S2 record bracket_anchor_b|frame_upper_b"]}
     - {pair: [frame_upper_b, base_plate], kind: face_record, parallel: screw_b, certifiers: ["S1 record frame_upper_b|base_plate", "S2 record frame_upper_b|base_plate"]}
@@ -2622,7 +2655,8 @@ chains:
   lateral:
     - {pair: [drill_head, drill_tube], kind: declared, certifiers: ["declared: 100 N lateral at the tip (severing), with W and T only (A8); no joint on file (A11)"]}
     - {pair: [drill_tube, roller_c], kind: rolling, certifiers: ["S6 drill_tube|roller_c"], note: "three rollers at 30 / 150 / 270, 108.4 N worst roller (12.1b)"}
-    - {pair: [roller_c, roller_carrier_c], kind: fastened, certifiers: ["S6 roller_c|roller_carrier_c"], note: "eccentric stud in the carrier (Designer 1.5 (b) FIX 1)"}
+    - {pair: [roller_c, roller_stud_c], kind: journal, certifiers: ["S6 roller_c|roller_stud_c"], note: "roller c turns on its KRE32 stud (Designer 1.5 (c) re-check)"}
+    - {pair: [roller_stud_c, roller_carrier_c], kind: fastened, certifiers: ["S6 roller_stud_c|roller_carrier_c"], note: "stud through the carrier, lock nut on the carrier top (Designer 1.5 (c) re-check)"}
     - {pair: [roller_carrier_c, stabilizer_ring], kind: fastened, certifiers: ["S6 roller_carrier_c|stabilizer_ring"], note: "2 x M6 fitted shoulder screws (Designer P2 re-check R1)"}
     - {pair: [stabilizer_ring, hanger_210_270], kind: fastened, all_of: [hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30], certifiers: ["S6 stabilizer_ring|hanger_210_270"], note: "six struts, each closed at both nodes (Systems Engineer 1.5 (b) FIX 7); bottom nodes on 20 mm node blocks"}
     - {pair: [hanger_210_270, ring], kind: fastened, all_of: [hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30], certifiers: ["S6 hanger_210_270|ring"], note: "top nodes on the ring underside on their own bolts (Designer 1.5 (b) FIX 18, 19)"}
