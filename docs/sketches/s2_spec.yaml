@@ -410,6 +410,7 @@ features:
     z_rule: {z_min: base.plate_thickness, z_max: "base.plate_thickness + frame_upper.member_length"}
     place: {r_in: "frame_upper.radius - profile.width / 2", r_out: "frame_upper.radius + profile.width / 2", theta: "jackscrew.angle[0]", half_width: "profile.width / 2", footprint: radial}
     label: {text: "screw frame steel tube 60 x 60 x 4 r", key: frame_upper.radius, fmt: ".0f", suffix: '(under top-tie post)'}
+    label_anchor: centroid   # 1.5 (d) P6c (Designer P6j-des 1.10): inside its own outline at the footprint centroid (dry run dryA: S2 K4 8 to 5)
     neighbours:
       - {id: base_plate, class: C, g_min: 0, source: "member foot bolted on the plate top (Designer 1.1 (b) F4; frame_upper.foot)"}
     sense: [{pred: azimuth, expr: "jackscrew.angle[0]", tol_deg: 0.1}]
@@ -426,6 +427,7 @@ features:
     z_rule: {z_min: 0, z_max: frame_upper.member_length_rail}
     place: {r_in: "frame_upper.radius - profile.width / 2", r_out: "frame_upper.radius + profile.width / 2", theta: "jackscrew.angle[2]", half_width: "profile.width / 2", footprint: radial}
     label: {text: "member c on the rail top in the notch, length", key: frame_upper.member_length_rail, fmt: ".0f", suffix: '(under top-tie post)'}
+    label_anchor: centroid   # 1.5 (d) P6c (Designer P6j-des 1.10): inside its own outline at the footprint centroid (dry run dryA: S2 K4 8 to 5)
     neighbours:
       - {id: base_frame, class: C, g_min: 0, source: "member c foot on the -Y rail top (z_A 0) inside base.column_notch (Sean STOP S2-A, Design Notes 27; frame_upper.foot)"}
     sense: [{pred: azimuth, expr: "jackscrew.angle[2]", tol_deg: 0.1}]
@@ -818,6 +820,7 @@ features:
     z_rule: {z_min: ring_bottom_low - stop.pad_thickness, z_max: ring_bottom_low}
     place: {r_in: frame_upper.stop_pad_r_in, r_out: frame_upper.stop_pad_r_out, theta: frame_upper.stop_pad_theta, half_width: frame_upper.stop_pad_width / 2, footprint: radial}
     label: {text: descent stop (one pad) r, key: frame_upper.stop_pad_r_in, fmt: .0f, suffix: '(dashed, under ring structure)'}   # 1.5 (c) p5f-B
+    label_anchor: centroid   # 1.5 (d) P6c (Designer P6j-des 1.10): inside its own outline at the footprint centroid (dry run dryA: S2 K4 8 to 5)
     label_side: left
     label_theta: 150
     neighbours: []
@@ -1173,8 +1176,7 @@ features:
     keys: [gear.module, gear.tooth_count, gear.pitch_diameter, gear.pitch_angle, gear.od, gear.toe_tip_r, gear.heel_tip_r, gear.toe_tip_above_tip, gear.heel_tip_above_tip, gear.apex_above_tip, gear.face_width, pinion.r_toe]
     z_rule: {z_min: tip + gear.toe_tip_above_tip, z_max: tip + drill.cap_top_above_tip}
     place: {r_in: 0, theta: 0, half_width: gear.heel_tip_r, footprint: round}
-    label: {text: 'drill bevel 96 T m 3.5, teeth down; PD', key: gear.pitch_diameter, fmt: .0f, suffix: '(under drill flange)'}
-    label_theta: 120   # 1.5 (c) p5f-B: leaders of the drill-axis rows at least 4 apart (K4 h)
+    label: null   # P6j-des: heel circle coincides with the drill flange OD; labelled in S6 section C-C
     neighbours:
     - {id: pinion_a, class: N, source: 'tooth mesh, overlap in z by design (drill pinion below the bevel, teeth down)'}
     - {id: pinion_b, class: N, source: 'tooth mesh, overlap in z by design (drill pinion below the bevel, teeth down)'}
@@ -1193,8 +1195,7 @@ features:
     keys: [gear.iris_underside_above_tip, gear.iris_ledge_top_above_tip, gear.iris_rim_top_above_tip, gear.iris_heel_tip_above_tip, gear.iris_toe_tip_above_tip, gear.iris_ledge_r_in, gear.iris_rim_r_in, gear.toe_tip_r, gear.heel_tip_r, gear.iris_apex_above_tip]
     z_rule: {z_min: tip + gear.iris_underside_above_tip, z_max: tip + gear.iris_toe_tip_above_tip}
     place: {r_in: 0, theta: 0, half_width: gear.heel_tip_r, footprint: round}
-    label: {text: 'iris bevel 96 T, teeth up, on the 74-ball race', key: race.ball_count, fmt: d}
-    label_theta: 60   # 1.5 (c) p5f-B: leaders of the drill-axis rows at least 4 apart (K4 h)
+    label: null   # P6j-des: heel circle coincides with the drill flange OD; labelled in S6 section C-C
     neighbours:
     - {id: iris_pinion_a, class: N, source: 'tooth mesh, overlap in z by design (iris pinion above the bevel, teeth up)'}
     - {id: iris_pinion_b, class: N, source: 'tooth mesh, overlap in z by design (iris pinion above the bevel, teeth up)'}

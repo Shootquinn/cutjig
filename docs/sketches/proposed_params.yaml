@@ -8,6 +8,7 @@ jig:
   datum_a_above_floor: {value: 60, unit: mm, source: "params profile.height; base frame on the shop floor, no feet; batch 1 N10; gameplan Design Notes 17", status: ASSUMED}
 
 drill:
+  reaction_arrow_length: {value: 25, unit: "mm", source: "drafting: stall-down reaction arrow under the cutter face, tail inside the section_full crop (tip - 30) (Designer P6j-des)", status: ASSUMED}
   length: {value: 800, unit: "mm", source: "outer barrel exposed length, cutter tip to the back-cap underside (Quinn 12.1 (research/quinn/step12.1_feasibility.md wins over research/quinn/cr_scratch/step12.1a_s6_handoff.md), handoff Barrels row, ASSUMED by Quinn); was 'cutter tip to top end of the drill' [CP §3.2, 18:20]; re-sourced at the same value, Designer 1.5 (a) (research/sean/cr_scratch/step1.5_designer_params_review.md) 2.2; Design Note 37 A2", status: ASSUMED}
   mass: {value: 35.16, unit: "kg", source: "drill with steel PSRU and race inserts, Quinn 12.1 (research/quinn/step12.1_feasibility.md wins over research/quinn/cr_scratch/step12.1a_s6_handoff.md) feasibility F1 (DECLARED by Quinn; overlay status ASSUMED under the K2 citation rule ([CP] or [DN23] only)); CF-PC build 26.51 in drill.mass_cfpc; Design Note 37 A2; was 8 (batch 1 Q2b, no source)", status: ASSUMED}
   head_od: {value: 177.8, unit: mm, source: "cutter OD ASSUMED; params drill.cutter_od_7in (7 in generation) as upper bound; 152.4 is the tube OD, not a cutter OD; batch 1 Q2d", status: ASSUMED}
@@ -442,6 +443,8 @@ stabilizer:
   carrier_thickness: {value: 10, unit: "mm", source: "Designer 1.5 (b) sign-off (research/sean/cr_scratch/step1.5_designer_spec_signoff.md) FIX 1 (tip + 98.5 to 108.5)", status: ASSUMED}
   carrier_screw_r: {value: 106, unit: "mm", source: "2 x M6 fitted shoulder screws per carrier at r 106 (Designer P2 re-check R1, stabilizer.carrier_r_in source); keyed at P6b for the not_drawn x bands (Topologist P6i-top R-PT)", status: ASSUMED}
   carrier_screw_t: {value: 25, unit: "mm", source: "shoulder screws at t +-25 (Designer P2 re-check R1); keyed at P6b (Topologist P6i-top R-PT)", status: ASSUMED}
+  carrier_screw_head_d: {value: 13, unit: "mm", source: "ISO 7379 fitted shoulder screw, shoulder D8, M6 thread, head D13 x 5.5 (Designer P6j-des 1.7)", status: ASSUMED}
+  carrier_screw_head_h: {value: 5.5, unit: "mm", source: "ISO 7379 head height 5.5 (Designer P6j-des 1.7)", status: ASSUMED}
 
 hanger:
   form: {value: "hexapod: six steel tube struts, three top nodes on the ring underside under the lobes (pinion.angle, r hanger.top_node_r), three bottom nodes on the stabilizer ring top (stabilizer.roller_angle, r hanger.bottom_node_r); each top node feeds the two bottom nodes 60 deg either side; welded clevis tabs, reamed D12 pins", unit: "", source: "Design Note 37 B3 'Hexapod' (stand-in, owner The Designer); Designer 1.5 (a) (research/sean/cr_scratch/step1.5_designer_params_review.md) 4", status: ASSUMED}

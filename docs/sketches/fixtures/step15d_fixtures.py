@@ -60,13 +60,19 @@ _SCRIPT = {}
 
 def s6_script(fresh=False):
     """(P, spec, stack, figs, ctx) of the live S6 script build (s6_ring_gear.build), cached per worker process unless fresh."""
-    if _SCRIPT and not fresh:
+    if _SCRIPT and fresh is False:
         return _SCRIPT["v"]
-    P = Params()
-    spec = load_spec(S6)
-    stack = check_stack.evaluate_spec(P, spec)
-    mod = cs.load_module(SK / "s6_ring_gear.py", "s6_ring_gear")
-    figs = mod.build(P, spec, stack)
+
+    def make():
+        P_ = Params()
+        sp_ = load_spec(S6)
+        st_ = check_stack.evaluate_spec(P_, sp_)
+        return P_, sp_, st_, cs.load_module(SK / "s6_ring_gear.py", "s6_ring_gear").build(P_, sp_, st_)
+    if fresh == "build":   # P6j-swe 1: a build-time plant (NP_PLACER, SCORE_B) builds; every other caller gets a cache copy
+        P, spec, stack, figs = make()
+    else:
+        import builders
+        P, spec, stack, figs = builders.draw_cache("s6 script", [S6, SK / "s6_ring_gear.py"], make)
     ctx = sc.Ctx(P=P, spec=spec, figs=figs, stack=stack, view=spec["view"], script_paths=[SK / "s6_ring_gear.py"],
                  overlay_path=P.overlay_path, check_stack_path=SK / "check_stack.py")
     ctx.record_name = cs.record_name("s6", 99)
@@ -105,7 +111,7 @@ def plc_z():
 def plc_b():
     """PLC-B: NP_PLACER False (the placer judge deleted): placed labels fire K4 (n) to (p)."""
     with _flag(sc, "NP_PLACER", False):
-        P, spec, stack, figs, ctx = s6_script(fresh=True)
+        P, spec, stack, figs, ctx = s6_script(fresh="build")
         un = _unplaceable(figs)
         fir = [m for m in _np_firings(ctx) if m.split(": ", 1)[0].split("/", 1)[-1] not in un]
     return _res("PLC", ["K4 (n) to (p) firings on labels placed with score 0"] if fir else [], "no firing")
@@ -160,7 +166,7 @@ def leg_b2():
     return _res("LEG", ["relpos centre under edge_leaders deviates"] if dev else [], "no deviation")
 
 
-def _n1f_issues():
+def _n1f_issues(stop_first=False):
     """For every label of the S6 section Axes and each anchor on its ink (one per piece vertex), both columns: a pair the
     pre-filter drops must fire the judge's (n1) clause on the straight leg."""
     P, spec, stack, figs, ctx = s6_script()
@@ -188,8 +194,10 @@ def _n1f_issues():
                                 continue
                             n += 1
                             disp = ax.transData.transform([txy, anc])
-                            if not any("(K4 n1" in m for m in j("p", fid, disp, (sc.LEADER_ZORDER, 10 ** 9), 0.35)):
+                            if not j("p", fid, disp, (sc.LEADER_ZORDER, 10 ** 9), 0.35, only=("n1",)):
                                 out.append(f"{fid}: pre-filter drops a leg the judge passes")
+                                if stop_first:
+                                    return out, n
     return out, n
 
 
@@ -201,8 +209,9 @@ def n1f_z():
 
 def n1f_b():
     """N1F-B: the pre-filter sign flipped: it drops legs the judge passes."""
+    s6_script()   # the drawing as placed; only the pre-filter sign is planted
     with _flag(sc, "N1F_FLIP", True):
-        out, n = _n1f_issues()
+        out, n = _n1f_issues(stop_first=True)
     return _res("N1F", out[:1], "no wrong drop")
 
 
@@ -258,15 +267,28 @@ def _score_issues(figs):
     return out
 
 
+def _s3_live(build=False):
+    """1.5 (d) P6c: the live S3 script drawing with the placer judge (S6 r1 has no unplaceable label since P6c; S3 r10 has
+    four, so SCORE judges S3)."""
+    import step15e_fixtures as e
+    if not build:
+        return e._script_live("s3")[3]
+    P = Params()
+    spec = load_spec(SK / "s3_spec.yaml")
+    stack = check_stack.evaluate_spec(P, spec)
+    return cs.load_module(SK / "s3_jackscrew_section.py", "s3_jackscrew_section").build(P, spec, stack)
+
+
 def score_z():
-    """SCORE-Z (P6i-swe 1.5): every unplaceable label is drawn at its least-score candidate."""
-    return _res("SCORE", _score_issues(s6_script()[3]), "unplaceable labels at the least score")
+    """SCORE-Z (P6i-swe 1.5): every unplaceable label is drawn at its least-score candidate (S3 r10 and S6 r1 scripts)."""
+    out = _score_issues(_s3_live()) + _score_issues(s6_script()[3])
+    return _res("SCORE", out, "unplaceable labels at the least score")
 
 
 def score_b():
-    """SCORE-B: the fallback to cands[0] restored: an unplaceable label scores above the least."""
+    """SCORE-B: the fallback to cands[0] restored: an unplaceable S3 label scores above the least."""
     with _flag(sc, "SCORE_B", True):
-        figs = s6_script(fresh=True)[3]
+        figs = _s3_live(build=True)
     return _res("SCORE", _score_issues(figs)[:1], "unplaceable labels at the least score")
 
 
@@ -403,52 +425,88 @@ def narc_b():
     return _res("NARC", _groove_n_arc(16), "arc piece at GROOVE_N_ARC")
 
 
-def _help(offset=0.0, swap=False):
-    """S1 r11, S3 r10 and S6 r1 pieces of back_cap, drill_flange, drill_bevel, iris_bevel from the shared helper (spec
-    section pieces through sc.section_pieces at capture_end), compared to S6."""
+HELP_SPLIT_BY = {"back_cap": ["flange_bolts"], "drill_flange": ["flange_bolts", "v_insert"], "iris_bevel": ["arc_insert"]}
+HELP_TOL = 1e-6   # mm2
+
+
+def _help_rects(s, offset=0.0):
+    """Spec section rectangles (u_in, u_out, z_lo, z_hi) of one sketch at capture_end, tip-relative, u >= 0 half; the fill
+    rows read section_u (flange_bolts) or r_in..r_out over their z_rule (v_insert, arc_insert) (P6j-swe 3.1)."""
+    P = Params()
+    spec = load_spec(SK / f"{s}_spec.yaml")
+    stack = check_stack.evaluate_spec(P, spec)
+    pose = "capture_end" if "capture_end" in stack["poses"] else next(iter(stack["poses"]))
+    names = stack["poses"][pose]["vars_z_A"]
+    zt = stack["poses"][pose]["tip_z_S"]
+    fills = {"flange_bolts": None, "v_insert": ["race.v_insert_r_in", "race.v_insert_r_out"],
+             "arc_insert": ["race.arc_insert_r_in", "race.arc_insert_r_out"]}
+    out = {}
+    for r in spec["features"]:
+        if r["id"] in fills:
+            r = dict(r, section=r.get("section_u") or fills[r["id"]])
+        if not r.get("section"):
+            continue
+        f = stack["poses"][pose]["features"].get(r["id"])
+        if f is None or f.get("z_min") is None:
+            continue
+        got = sc.section_pieces(P, names, r, (f["z_min"], f["z_max"]))
+        off = offset if s == "s1" else 0.0
+        out[r["id"]] = [(max(a, 0.0) + off, b + off, c - zt, d - zt) for a, b, c, d in got if b > 0]
+    return out
+
+
+def _help_area(rects, outside):
+    """Area of U(rects) - U(outside), exact for rectangles by coordinate compression."""
+    xs = sorted({v for r in rects + outside for v in (r[0], r[1])})
+    zs = sorted({v for r in rects + outside for v in (r[2], r[3])})
+    A = 0.0
+    for i in range(len(xs) - 1):
+        cx = (xs[i] + xs[i + 1]) / 2
+        for j in range(len(zs) - 1):
+            cz = (zs[j] + zs[j + 1]) / 2
+            hit = lambda R: any(r[0] < cx < r[1] and r[2] < cz < r[3] for r in R)  # noqa: E731
+            if hit(rects) and not hit(outside):
+                A += (xs[i + 1] - xs[i]) * (zs[j + 1] - zs[j])
+    return A
+
+
+def _help(offset=0.0, split_by=None):
+    """1.5 (d) P6c (P6j-swe 3.1, region rule): for each row R of HELP_SPLIT_BY and each sketch k in S1, S3, at
+    capture_end, tip-relative, u >= 0: (a) U(S6 R) - U(Sk R) has area 0 (S6 adds no material); (b) U(Sk R) - U(S6 R) -
+    U(S6 rows in SPLIT_BY[R]) has area 0 (every region S6 removes is held by a named row S6 draws). Tolerance HELP_TOL."""
+    split_by = HELP_SPLIT_BY if split_by is None else split_by
+    p6 = _help_rects("s6")
     out = []
-    pcs = {}
-    for s in ("s1", "s3", "s6"):
-        P = Params()
-        spec = load_spec(SK / f"{s}_spec.yaml")
-        stack = check_stack.evaluate_spec(P, spec)
-        pose = "capture_end" if "capture_end" in stack["poses"] else next(iter(stack["poses"]))
-        names = stack["poses"][pose]["vars_z_A"]
-        rows = {r["id"]: r for r in spec["features"]}
-        for rid in ("back_cap", "drill_flange"):
-            r = rows.get(rid)
-            if not r or not r.get("section"):
+    for k in ("s1", "s3"):
+        pk = _help_rects(k, offset)
+        for R in HELP_SPLIT_BY:
+            a6, ak = p6.get(R, []), pk.get(R, [])
+            if not ak or not a6:
+                out.append(f"{k} {R}: no section pieces" + (" in S6" if not a6 else ""))
                 continue
-            f = stack["poses"][pose]["features"][rid]
-            zr = (f["z_min"], f["z_max"])
-            if swap and s == "s1":
-                zr = (zr[1], zr[0])
-            got = sc.section_pieces(P, names, r, zr)
-            if offset and s == "s1":
-                got = [(a + offset, b + offset, c, d) for a, b, c, d in got]
-            zt = stack["poses"][pose]["tip_z_S"]
-            pcs[(s, rid)] = sorted((round(a, 4), round(b, 4), round(c - zt, 4), round(d - zt, 4)) for a, b, c, d in got)
-    for rid in ("back_cap", "drill_flange"):
-        ref = pcs.get(("s6", rid))
-        for s in ("s1", "s3"):
-            if (s, rid) in pcs and pcs[(s, rid)] != ref:
-                out.append(f"{s} {rid} pieces differ from S6")
+            fill = [q for b_ in split_by.get(R, []) for q in p6.get(b_, [])]
+            extra = _help_area(a6, ak)
+            miss = _help_area(ak, a6 + fill)
+            if extra > HELP_TOL:
+                out.append(f"{k} {R}: (a) S6 draws {extra:.3f} mm2 outside {k}")
+            if miss > HELP_TOL:
+                out.append(f"{k} {R}: (b) {miss:.3f} mm2 of {k} neither in S6 {R} nor in {split_by.get(R, [])}")
     return out
 
 
 def help_z():
-    """HELP-Z (P6i-swe 2.7): S1 and S3 back_cap and drill_flange section pieces equal S6's (one helper, tip-relative)."""
-    return _res("HELP", _help(), "pieces equal across S1, S3, S6")
+    """HELP-Z (P6j-swe 3.1): the region rule on the live specs."""
+    return _res("HELP", _help(), "S1 and S3 regions of back_cap, drill_flange, iris_bevel equal S6's with its split rows")
 
 
 def help_b1():
-    """HELP-B1: a +1 mm offset in S1's pieces: the comparison fires."""
-    return _res("HELP", _help(offset=1.0)[:1], "pieces equal")
+    """HELP-B1 (P6j-swe 3.3): S1's pieces offset +1 mm: (a) and (b) fire."""
+    return _res("HELP", _help(offset=1.0), "regions equal")
 
 
 def help_b2():
-    """HELP-B2: z_lo and z_hi swapped in S1's section_pieces call: the comparison fires."""
-    return _res("HELP", _help(swap=True)[:1], "pieces equal")
+    """HELP-B2 (P6j-swe 3.3, new form): SPLIT_BY emptied: every split row fires (b)."""
+    return _res("HELP", _help(split_by={}), "regions equal")
 
 
 # ---------------------------------------------------------------- Topologist P6i-top rules

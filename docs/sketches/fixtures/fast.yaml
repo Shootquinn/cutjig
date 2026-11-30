@@ -4,7 +4,11 @@
 # A --fast run is PARTIAL, not a record: it writes wip/fixtures/controls_results_partial.json, never read by
 # control_tally or --accept. Runs of record (end of (c), each revision's final run, accept, close) use the full set.
 # FAST-Z fails while a family's Z or B or a smoke control is missing.
+# Budget (1.5 (d) P6c, P6j-swe 1.5): --controls --fast at 12 jobs, wall <= 150 s and control-seconds <= 1400 (a reported value;
+# over budget the run lists every control over 60 s). full_only bar: a family whose least-time Z or B exceeds 60 control-seconds.
 # 77 of 479 controls (37 families) at P0f; 1.4 P4 adds S4-1, S4-2, S4-3 (Z and B each) and S4-FULL; 130 control-seconds at the last full run (DERIVED).
+full_only:   # P6j-swe 1: families whose least-time Z and B exceed 60 control-seconds each; run at the three runs of record
+  DET: "two spawn builds per control (111.8 / 110.8 s at P6b); determinism changes only with the placer candidate code"
 fast:
   - K1-Z
   - K1-B1
@@ -174,5 +178,28 @@ fast:
   - PREM-B   # 1.5 (d) P6b family
   - SCORE-Z   # 1.5 (d) P6b family
   - SCORE-B   # 1.5 (d) P6b family
-  - DET-Z   # 1.5 (d) P6b family
-  - DET-B   # 1.5 (d) P6b family
+  - FAST-B4   # 1.5 (d) P6c family
+  - BUDGET-Z   # 1.5 (d) P6c family (P6j-swe 2.4)
+  - BUDGET-B1
+  - CALL-Z   # 1.5 (d) P6c family (P6j-swe 4.4)
+  - CALL-B3
+  - STUB-Z   # 1.5 (d) P6c family (Designer P6j-des 1.3)
+  - STUB-B
+  - K4UNPL-Z   # 1.5 (d) P6c family (Designer P6j-des C1)
+  - K4UNPL-B
+  - ARROWV-Z   # 1.5 (d) P6c family (Designer P6j-des 1.2)
+  - ARROWV-B
+  - SYMOF-Z   # 1.5 (d) P6c family (Topologist P6j-top 1)
+  - SYMOF-B1
+  - NF-Z   # 1.5 (d) P6c family (Topologist P6j-top 2)
+  - NF-B
+  - CUTC-Z   # 1.5 (d) P6c family (TP-P6j-1)
+  - CUTC-B
+  - ZHULL-Z   # 1.5 (d) P6c family (TP-P6j-2)
+  - ZHULL-B
+  - RHUB-Z   # 1.5 (d) P6c family (R-HUB)
+  - RHUB-B
+  - RCV2-Z   # 1.5 (d) P6c family (R-CV rule 2)
+  - RCV2-B
+  - HELP-Z   # 1.5 (d) P6c family (P6j-swe 3.3)
+  - HELP-B1

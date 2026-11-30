@@ -990,7 +990,7 @@ features:
   kind: cylinder
   axis: Z
   projection: rectangle
-  keys: [drill.length, drill.cap_length, drill.cap_top_above_tip, drill.cap_od, drill.cap_bore, drill.cap_wall, drill.cap_shoulder_bore, drill.cap_shoulder_above_tip, drill.barrel_socket_d, drill.barrel_socket_depth, drill.cap_dowel_count, drill.cap_dowel_d, drill.cap_dowel_above_tip, drill.rod_bore]
+  keys: [drill.length, drill.cap_length, drill.cap_top_above_tip, drill.cap_od, drill.cap_bore, drill.cap_wall, drill.cap_shoulder_bore, drill.cap_shoulder_above_tip, drill.barrel_socket_d, drill.barrel_socket_depth, drill.cap_dowel_count, drill.cap_dowel_d, drill.cap_dowel_above_tip, drill.rod_bore, drill.cap_plate_bore]
   z_rule: {z_min: drill_top, z_max: tip + drill.cap_top_above_tip}
   place: {r_in: 0, theta: 0, half_width: drill.cap_od / 2, footprint: round}
   label: null
@@ -1016,7 +1016,7 @@ features:
   - [drill.cap_shoulder_bore / 2, drill.cap_od / 2, tip + drill.cap_shoulder_above_tip, tip + drill.cap_top_above_tip - drill.cap_wall]
   - [drill.rod_bore / 2, drill.cap_od / 2, tip + drill.cap_top_above_tip - drill.cap_wall, tip + drill.cap_top_above_tip]
   - [drill.barrel_socket_d / 2, drill.cap_od / 2, drill_top, drill_top + drill.barrel_socket_depth]
-  - [drill.inner_barrel_od / 2, drill.cap_od / 2, drill_top + drill.barrel_socket_depth, drill_top + drill.cap_wall]
+  - [drill.cap_plate_bore / 2, drill.cap_od / 2, drill_top + drill.barrel_socket_depth, drill_top + drill.cap_wall]
 - id: drill_flange
   name: drill flange
   shape: flange disc r 6 to the bevel heel (gear.heel_tip_r), z_F 0 to 12, one body and one hatch with the drill bevel (row drill_bevel); pilot lip r 118 to 124 down 4 over the cap OD; V-groove insert outline on the back face (row v_insert in S6); 12 x M6 heads on the top face at PCD 142.01, two in plane (S6) (Designer 1.5 (a) 3)
@@ -1172,9 +1172,10 @@ features:
   kind: gear
   axis: X
   projection: trapezoid
-  keys: [pinion.r_toe_tip, pinion.angle, pinion.tooth_count, pinion.pitch_angle, pinion.pitch_diameter, pinion.outer_diameter, pinion.addendum, pinion.r_toe, pinion.r_heel, pinion.hub_length, pinion.iris_axis_above_ring_top]
+  keys: [pinion.r_toe_tip, pinion.angle, pinion.tooth_count, pinion.pitch_angle, pinion.pitch_diameter, pinion.outer_diameter, pinion.addendum, pinion.r_toe, pinion.r_heel, pinion.hub_length, pinion.iris_axis_above_ring_top, pinion.r_heel_tip, pinion.hub_d, pinion.stub_shaft_d, pinion.bushing_r, pinion.bushing_length, pinion.bushing_flange_thickness, pinion.bushing_flange_d]
   z_rule: {z_min: ring_top + pinion.iris_axis_above_ring_top - pinion.outer_diameter / 2, z_max: ring_top + pinion.iris_axis_above_ring_top + pinion.outer_diameter / 2}
   place: {r_in: pinion.r_toe_tip, r_out: pinion.r_heel + pinion.hub_length, theta: 'pinion.angle[0]', half_width: pinion.outer_diameter / 2, footprint: radial}
+  vertices: {toe_tip: [pinion.r_toe_tip, 27.18], heel_tip: [pinion.r_heel_tip, 32.995], back_face: pinion.r_heel, hub_to: 'pinion.bushing_r[0] - pinion.bushing_length / 2 - pinion.bushing_flange_thickness', hub_h: pinion.hub_d / 2, bore_h: pinion.stub_shaft_d / 2, note: 'as S6 iris_pinion_c (Designer P6j-des 1.6: plane A-A cuts the theta 90 iris pinion; sketch_common.pinion_section_pieces, hub D30, D12 bore; 1.5 (d) P6c dry run dryH clean)'}
   label: null
   neighbours:
   - {id: support_box_c, class: N, source: on its stub shaft in the box bushings}
@@ -1476,14 +1477,14 @@ features:
   hatch: extrusion
 - id: frame_upper_c
   name: screw frame member on the rail
-  shape: 30-6060 member c cut lengthwise at its centre, 60 wide (u -304 to -244), on the -Y rail top, z_A 0 to 1935.5, extrusion hatch; 60 square in the inset (Designer 1.3 (a) section 7)
+  shape: 'steel tube 60 x 60 x 4 column c cut lengthwise at its centre: walls u -304 to -300 and -248 to -244, steel hatch, on the -Y rail top (as S6 frame_upper_c; Designer P6j-des)'
   kind: prism
   axis: Z
   projection: rectangle
-  keys: [frame_upper.radius, frame_upper.member_length_rail, frame_upper.orientation, frame_upper.foot, profile.width, jackscrew.angle, base.column_notch, base.column_notch_x]
+  keys: [frame_upper.radius, frame_upper.member_length_rail, frame_upper.member_wall, frame_upper.orientation, frame_upper.foot, profile.width, jackscrew.angle, base.column_notch, base.column_notch_x]
   z_rule: {z_min: 0, z_max: frame_upper.member_length_rail}
   place: {r_in: frame_upper.radius - profile.width / 2, r_out: frame_upper.radius + profile.width / 2, theta: 'jackscrew.angle[2]', half_width: profile.width / 2, footprint: radial}
-  label: {text: 'member c on the rail top in the notch, length', key: frame_upper.member_length_rail, fmt: .0f}
+  label: {text: 'column c steel tube 60 x 60 x 4 on the rail top in the notch, length', key: frame_upper.member_length_rail, fmt: .0f}
   neighbours:
   - {id: base_frame, class: C, source: member c foot on the -Y rail top inside base.column_notch (S2 r5 z-contact; Design Notes 27)}
   sense:
@@ -1496,10 +1497,10 @@ features:
   axes: [section, inset_plan]
   section_class: cut
   projection_by_axes: {section: rectangle, inset_plan: rectangle}
-  section_u:
-  - [-(frame_upper.radius + profile.width / 2), -(frame_upper.radius - profile.width / 2), 0, frame_upper.member_length_rail]
-  hatch: extrusion
-  hatch_variant: alt   # 1.4 P6 (Designer P2r 1.4 item 3)
+  section_u:   # P6j-des: steel tube walls as S6
+  - [-(frame_upper.radius + profile.width / 2), -(frame_upper.radius + profile.width / 2 - frame_upper.member_wall), 0, frame_upper.member_length_rail]
+  - [-(frame_upper.radius - profile.width / 2 + frame_upper.member_wall), -(frame_upper.radius - profile.width / 2), 0, frame_upper.member_length_rail]
+  hatch: steel
 - id: liftmotor_c
   name: NEMA 17 lift motor
   shape: 'NEMA 17 cut through its axis: body 42 x 48 (z 181 to 229 at liftmotor.coupling_length 36), pilot (row liftmotor_pilot_c), shaft (row liftmotor_shaft_c) up into the coupling, hung on four M3 standoffs 36 long from the block underside; 42 square dashed under the block in the inset (Designer 1.3 (a) section 7)'
@@ -1707,7 +1708,7 @@ features:
   axes: [inset_plan]
 - id: frame_upper_a
   name: screw frame member
-  shape: 30-6060 member end-on, 60 square (inset)
+  shape: steel tube 60 x 60 x 4 column end-on, 60 square (inset)
   kind: prism
   axis: Z
   projection: rectangle
@@ -1810,14 +1811,14 @@ features:
   axes: [inset_plan]
 - id: frame_upper_b
   name: screw frame member
-  shape: 30-6060 member end-on, 60 square (inset)
+  shape: steel tube 60 x 60 x 4 column end-on, 60 square (inset)
   kind: prism
   axis: Z
   projection: rectangle
   keys: [frame_upper.radius, frame_upper.member_length, frame_upper.orientation, frame_upper.foot, profile.width, jackscrew.angle, base.plate_thickness]
   z_rule: {z_min: base.plate_thickness, z_max: base.plate_thickness + frame_upper.member_length}
   place: {r_in: frame_upper.radius - profile.width / 2, r_out: frame_upper.radius + profile.width / 2, theta: 'jackscrew.angle[0]', half_width: profile.width / 2, footprint: radial}
-  label: {text: screw frame 30-6060 r, key: frame_upper.radius, fmt: .0f}
+  label: {text: screw frame steel tube 60 x 60 x 4 r, key: frame_upper.radius, fmt: .0f}
   neighbours: []
   sense:
   - {pred: mirror_about_radial, axes: inset_plan, source: 'Topologist 1.3 (c) P5T FIX 6 (P6 declaration)'}
@@ -1992,8 +1993,8 @@ features:
   kind: arrow
   axis: Z
   projection: line
-  keys: [liftmotor.holding_torque, jackscrew.lead, jackscrew.thread_mu]
-  z_rule: {z_min: tip, z_max: tip + drill.head_length}
+  keys: [liftmotor.holding_torque, jackscrew.lead, jackscrew.thread_mu, drill.reaction_arrow_length]
+  z_rule: {z_min: tip - drill.reaction_arrow_length, z_max: tip}
   label: {text: stall-down reaction 3 F_stall + W, key: liftmotor.holding_torque, fmt: s, value_from: s3_checks.load_cases.stall_down.kept_parts, suffix: N up}
   neighbours: []
   sense:

@@ -1031,7 +1031,12 @@ def _observed_n(row):
     return int(m.group(1)) if m else None
 
 
-def sibling_lint(man, rows):
+FAST_WALL_MAX = 150.0   # s, --controls --fast at 12 jobs (1.5 (d) P6c, P6j-swe 1.5; a reported value, no control)
+FAST_CS_MAX = 1400.0    # control-seconds
+FAST_CONTROL_BAR = 60.0   # s: over budget, every control over this is listed (the full_only bar, P6j-swe 1.3)
+
+
+def sibling_lint(man, rows, partial=False, untested=None):
     """Sibling discrimination of every B (1.5 (c) P5f4; Software Engineer P5f3 sign-off NEW 1, class SW-2: a B matches its
     own reason and planted count only). For each B entry and each other B entry of the same `check` whose observed firing
     is in rows (a controls results list), the entry's compare() test is applied to the sibling's firing: every reason
@@ -1059,7 +1064,10 @@ def sibling_lint(man, rows):
                 continue
             so = obs.get(sid)
             if own is None or so is None:
-                if own is not None:
+                if own is not None and partial:   # 1.5 (d) P6c (P6j-swe 5.1): a sibling not selected in a partial run
+                    if untested is not None:
+                        untested.append((e["id"], sid))
+                elif own is not None:
                     out.append(f"{e['id']}: same_firing {sid} has no observed firing (stale admission)")
                 continue
             if not (str(own.get("reason")) in str(so.get("reason")) and _observed_n(own) == _observed_n(so)):
@@ -1181,6 +1189,18 @@ def _controls_run(man, man_path, kind, dst, only, fast, changed, args, t0):
     wall = round(time.perf_counter() - t0, 1)
     summary.update(jobs=jobs, wall_seconds=wall, control_seconds=round(sum(r["seconds"] for r in rows), 1),
                    temp_left=leaks, live_reads=live, prebuild=list(PREBUILD_LOG) if jobs > 1 else [])
+    # 1.5 (d) P6c (P6j-swe 5.1): sibling_lint as a run post-pass on the rows of this run (full manifest for the siblings)
+    unt = []
+    try:
+        full_man = load_yaml(man_path)["controls"]
+    except OSError:
+        full_man = man
+    sl, sl_n = sibling_lint(full_man, rows, partial=kind != "record", untested=unt)
+    summary["sibling_lint"] = {"issues": sl, "pairs": sl_n, "untested": [list(u) for u in unt]}
+    over = []
+    if fast and (wall > FAST_WALL_MAX or summary["control_seconds"] > FAST_CS_MAX):   # 1.5 (d) P6c (P6j-swe 1.5): budget
+        over = sorted(((r["id"], r["seconds"]) for r in rows if r["seconds"] > FAST_CONTROL_BAR), key=lambda x: -x[1])
+        summary["fast_budget"] = {"wall_max": FAST_WALL_MAX, "control_seconds_max": FAST_CS_MAX, "over_bar": over}
     hbase = None
     out = {"run": 1, "timestamp": TIMESTAMP(), "harness_sha256": harness_sha256(hbase), "harness_files": harness_files(hbase),
            "summary": summary, "controls": rows}
@@ -1195,11 +1215,17 @@ def _controls_run(man, man_path, kind, dst, only, fast, changed, args, t0):
     os.replace(part, dst)
     print(f"Z clean {summary['z_clean']}/{summary['z_total']}, B fired {summary['b_fired']}/{summary['b_total']}, "
           f"smoke {summary['smoke_ok']}/{summary['smoke_total']}; jobs {jobs}; wall {wall} s; control-seconds {summary['control_seconds']}")
+    print(f"sibling_lint: {len(sl)} issue(s) over {sl_n} pair(s)" + (f"; {len(unt)} same_firing pair(s) untested (sibling not in this run)" if unt else ""))
+    for t in sl:
+        print(f"  {t}")
+    if fast and "fast_budget" in summary:
+        print(f"fast tier over budget (wall <= {FAST_WALL_MAX:g} s, control-seconds <= {FAST_CS_MAX:g} at 12 jobs): controls over {FAST_CONTROL_BAR:g} s: "
+              + (", ".join(f"{i} {t:.1f} s" for i, t in over) or "none"))
     if only or fast or changed is not None:
         sel = " and ".join(x for x in ((f"--only {only!r}" if only else ""), ("--fast (fixtures/fast.yaml)" if fast else ""),
                                        ("--changed" if changed is not None else "")) if x)
         print(f"PARTIAL, not a record: {len(rows)} control(s) selected by {sel}; written to {dst}")
-    return 0 if all(r["match"] == "yes" for r in rows) else 1
+    return 0 if all(r["match"] == "yes" for r in rows) and not sl else 1
 
 
 # ---------------------------------------------------------------- M1 reviewer controls, blinded (1.4 step 0 R3; gate G2)

@@ -978,7 +978,7 @@ def s6_9_extra(ctx, c):
             out.append("iris_flange:pin not through the rod")
     try:
         ax, _ = _ax(ctx, FULL_AXES)
-        has = any(getattr(t, "get_gid", lambda: None)() == "callout_iris" for t in ax.texts + list(ax.artists) + list(ax.patches))
+        has = any(getattr(t, "get_gid", lambda: None)() in ("callout_iris", "label:callout_iris") for t in ax.texts + list(ax.artists) + list(ax.patches))   # 1.5 (d) P6c: drawn as its leader
         has = has or bool(sc.tagged(ax).get("callout_iris"))
     except (Absent, Content):
         has = False

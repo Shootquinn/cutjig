@@ -1,0 +1,88 @@
+{
+ "controls": [
+  {
+   "id": "K6-B1",
+   "check": "K6",
+   "control": "B",
+   "observed": "fires (3 issue(s), planted 3)",
+   "reason": "capture_end/drill_head: drawn z [251.59, 321.59] vs stack [244.84, 314.84] z_S, off 6.75; capture_end/drill_tube: drawn z [321.59, 1051.59] vs stack [314.84, 1044.84] z_S, off 6.75; capture_end/drill_top_block: drawn z [1051.59, 1201.59] vs stack [1044.84, 1194.84] z_S, off 6.75"
+  },
+  {
+   "id": "K6-B2",
+   "check": "K6",
+   "control": "B",
+   "observed": "fires (1 issue(s), planted 1)",
+   "reason": "capture_end/core_500: drawn z [42.50, 542.50] vs stack [102.50, 602.50] z_S, off 60.00"
+  },
+  {
+   "id": "K6-B2b",
+   "check": "K6",
+   "control": "B",
+   "observed": "fires (1 issue(s), planted 1)",
+   "reason": "capture_end/core_500: drawn z [2.50, 502.50] vs stack [102.50, 602.50] z_S, off 100.00"
+  },
+  {
+   "id": "K6-B3",
+   "check": "K6",
+   "control": "B",
+   "observed": "fires (1 issue(s), planted 1)",
+   "reason": "import guard: k6_b3_check_stack.py:6 imports stubs"
+  },
+  {
+   "id": "K6-B4",
+   "check": "K6",
+   "control": "B",
+   "observed": "fires (1 issue(s), planted 1)",
+   "reason": "stack anchors: to_shop_floor(0) = -60.00, want +60; floor_z_S -120.00, hand 0; datum_a_z_S -60.00, hand 60; receiver_floor_z_S -20.00, hand 100; collar_top_z_S 99.84, hand 219.84"
+  },
+  {
+   "id": "K6-B5",
+   "check": "K6",
+   "control": "B",
+   "observed": "fires (1 issue(s), planted 1)",
+   "reason": "LF-16 load_plane: term core_stop 42.50 z_A vs wingnut.z_max + offset 159.84 z_A, 117.34 apart"
+  },
+  {
+   "id": "K6-B6",
+   "check": "K6",
+   "control": "B",
+   "observed": "fires (1 issue(s), planted 1)",
+   "reason": "LF-16 entry_plane: term collar_top 159.84 z_A vs core_seat.z_max + offset 42.50 z_A, 117.34 apart"
+  },
+  {
+   "id": "K6-B7",
+   "check": "K6",
+   "control": "B",
+   "observed": "fires (1 issue(s), planted 1)",
+   "reason": "LF-16 stack_tie holder_flange: term collar_top 159.84 z_A vs holder.z_max + offset 143.09 z_A, 16.75 apart"
+  },
+  {
+   "id": "K6-B8",
+   "check": "K6",
+   "control": "B",
+   "observed": "fires (1 issue(s), planted 1)",
+   "reason": "load/frame_upper_c: drawn centre u 274.00, t 6.75 vs r_c 274.00, t 0 at theta 270, off 6.75"
+  },
+  {
+   "id": "K6-B9",
+   "check": "K6",
+   "control": "B",
+   "observed": "fires (1 issue(s), planted 1)",
+   "reason": "LF-16 load_plane: feature 'core_seat' is not a row of this spec and no other spec with that row carries an equal load_plane"
+  },
+  {
+   "id": "K6-B10",
+   "check": "K6",
+   "control": "B",
+   "observed": "fires (2 issue(s), planted 2)",
+   "reason": "LF-16 stack_tie member_top_a: term top_guide 1875.50 z_A vs frame_upper_a.z_max + offset 1862.50 z_A, 13.00 apart; LF-16 stack_tie member_top_b: term top_guide 1875.50 z_A vs frame_upper_b.z_max + offset 1862.50 z_A, 13.00 apart"
+  },
+  {
+   "id": "K6-B11",
+   "check": "K6",
+   "control": "B",
+   "observed": "fires (1 issue(s), planted 1)",
+   "reason": "LF-16 stack_tie member_top_c: term top_guide 1875.50 z_A vs frame_upper_c.z_max + offset 1860.50 z_A, 15.00 apart"
+  }
+ ]
+}

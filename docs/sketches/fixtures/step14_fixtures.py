@@ -72,13 +72,24 @@ def _families(man):
     return out, smoke
 
 
-def fast_issues(man, fast):
+def full_only_families():
+    import yaml as _y
+    d = _y.safe_load(open(cs.FAST_LIST, encoding="utf-8"))
+    return {k: v for k, v in (d.get("full_only") or {}).items()}
+
+
+def fast_issues(man, fast, full_only=None):
     """Software Engineer P0S fast-tier ruling (FIX 2): every check family with a Z keeps a Z, every family with a B keeps a
     B, and every smoke control is listed; branch coverage is the full set's job at every run of record."""
     fs = set(fast)
     issues = [f"fast.yaml id {i} not in the manifest" for i in sorted(fs - {e['id'] for e in man})]
     fam, smoke = _families(man)
+    full_only = full_only_families() if full_only is None else full_only   # P6j-swe 1: tier move, each with a reason
+    issues += [f"full_only {c} is not a check family" for c in sorted(set(full_only) - set(fam))]
+    issues += [f"full_only {c} also listed in the fast tier" for c in sorted(full_only) if fs & set(sum(fam.get(c, {}).values(), []))]
     for chk, t in sorted(fam.items()):
+        if chk in full_only:
+            continue
         if t.get("Z") and not fs & set(t["Z"]):
             issues.append(f"{chk} has no Z in the fast tier")
         if t.get("B") and not fs & set(t["B"]):
@@ -87,9 +98,9 @@ def fast_issues(man, fast):
     return issues
 
 
-def _fast_res(fast):
+def _fast_res(fast, full_only=None):
     man = load_yaml(cs.MANIFEST)["controls"]
-    iss = fast_issues(man, fast)
+    iss = fast_issues(man, fast, full_only)
     return _res("FAST", bool(iss), sc._summ(iss) if iss else f"{len(fast)} fast control(s): every family's Z and B, every smoke control", len(iss))
 
 
@@ -115,6 +126,16 @@ def fast_b_family_b():
 def fast_b_smoke():
     """FAST B (P0S FIX 2): fast.yaml with S2-FULL removed."""
     return _fast_res([i for i in cs.fast_ids() if i != "S2-FULL"])
+
+
+def fast_b_full_only_empty():
+    """FAST B4 (1.5 (d) P6c, P6j-swe 1.3): the full_only exemption emptied; every full_only family then lacks its fast Z and B."""
+    return _fast_res(cs.fast_ids(), full_only={})
+
+
+def fast_b_full_only_listed():
+    """FAST B5 (1.5 (d) P6c, P6j-swe 1.3): DET-Z listed in the fast tier while DET is full_only."""
+    return _fast_res(list(cs.fast_ids()) + ["DET-Z"])
 
 
 def run_fast_call_site():

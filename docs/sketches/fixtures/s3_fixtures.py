@@ -138,6 +138,10 @@ def _draw_section_row(ax, P, spec, stack, pid, row):
         r_out = P.get("gear.od") / 2 if P.has("gear.od") else P.get("gear.pitch_diameter") / 2
         sc.draw_gear_section(ax, fid, P.get("gear.bore") / 2, r_out, z0, z1, (z1 - z0) / 2)
         return
+    if kind == "gear" and (row.get("vertices") or {}).get("hub_h"):   # 1.5 (d) P6c: iris_pinion_c with hub and bore, as the script
+        for _n, q in sc.pinion_section_pieces(P, names, row, f):
+            sc.draw(fid, Polygon(q, closed=True, fill=False), ax)
+        return
     if fr.get("u"):
         u0, u1 = fr["u"]
         if kind == "gear":

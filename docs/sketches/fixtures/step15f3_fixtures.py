@@ -342,9 +342,11 @@ def k5si_z():
 
 
 def k5si_b1():
-    """K5SI-B1 (R1): stand_in dropped on hanger_90_150: its Line2D is a part row without area (TP1.1-9)."""
+    """K5SI-B1 (R1): stand_in dropped on hanger_210_270: its Line2D is a part row without area (TP1.1-9). 1.5 (d) P6c:
+    re-planted from hanger_90_150, the callout_hanger target (dropping it there also leaves the callout leading to no
+    stand-in, a second firing)."""
     import s6_fixtures as f6
-    c = f6.s6_ctx(spec_mut=lambda sp: next(r for r in sp["features"] if r["id"] == "hanger_90_150").pop("stand_in"))
+    c = f6.s6_ctx(spec_mut=lambda sp: next(r for r in sp["features"] if r["id"] == "hanger_210_270").pop("stand_in"))
     iss = _k5_full(c)
     return _res("K5SI", bool(iss), sc._summ(iss) if iss else "no strut issue", len(iss))
 

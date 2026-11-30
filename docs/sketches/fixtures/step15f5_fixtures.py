@@ -1,7 +1,7 @@
 """Controls registered at the 1.5 (c) pass P5f4 (research/sean/cr_scratch/step1.5_engineer_redfirst_fixes4.md):
 Software Engineer P5f3 sign-off NEW 1 (class SW-2, a B matches its own reason and planted count only): the sibling
-discrimination lint, SIBL-Z, SIBL-B1, SIBL-B2. Observed firings are read from the last full controls record
-(find_output: wip/ first, then the committed copy)."""
+discrimination lint, SIBL-Z, SIBL-B1, SIBL-B2. 1.5 (d) P6c (P6j-swe 5.2): observed firings are the frozen K6 rows of
+fixtures/sibl_rows_k6.json, judged against the live K6 entries; no control reads a stored record."""
 import json
 import sys
 from pathlib import Path
@@ -20,12 +20,16 @@ def _res(cid, fired, reason, n_issues):
     return {"id": cid, "result": "fail" if fired else "pass", "reason": reason, "n_issues": n_issues}
 
 
+SIBL_ROWS = HERE / "sibl_rows_k6.json"   # 1.5 (d) P6c (P6j-swe 5.2): the 12 K6 B rows of the P6b full1 record, frozen
+
+
 def _man():
-    return load_yaml(cs.MANIFEST)["controls"]
+    """The live K6 manifest entries (P6j-swe 5.2: the controls are self-contained on frozen K6 rows)."""
+    return [e for e in load_yaml(cs.MANIFEST)["controls"] if e.get("check") == "K6"]
 
 
 def _rows():
-    return json.loads(find_output(cs.CONTROLS_RESULTS).read_text(encoding="utf-8"))["controls"]
+    return json.loads(SIBL_ROWS.read_text(encoding="utf-8"))["controls"]
 
 
 def _entry(man, cid):

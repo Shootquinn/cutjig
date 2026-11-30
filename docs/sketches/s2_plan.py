@@ -271,7 +271,7 @@ def build(P, spec, stack):
     pr = stack["poses"][pid]
     feats = pr["features"]
     title = f"S2 plan seen from +Z, pose {pid} (ring at {feats['ring']['z_min']:.2f} to {feats['ring']['z_max']:.2f} z_S)"
-    fig, ax = sc.setup_figure(spec["view"], title=title)
+    fig, ax = sc.setup_figure(spec["view"], title=title, layout=spec["sketch"])   # 1.5 (d) P6c: per-sketch figsize
     for row in spec["features"]:
         if sc.applies(row, pid):
             draw_row(ax, P, stack, pid, row)

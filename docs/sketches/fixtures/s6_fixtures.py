@@ -230,6 +230,15 @@ def draw_plan_row(ax, P, spec, stack, pid, row):
     if not f.get("place") and not f.get("plan_pieces") and not sec and f.get("depth"):
         sc.draw(fid, Circle((0, 0), max(abs(v) for v in f["depth"]), fill=False), ax)
         return
+    if row.get("kind") == "gear" and f.get("place") and f["place"]["footprint"] == "radial":   # 1.5 (d) P6c: as s6_ring_gear (hub D30, R-HUB)
+        pl = f["place"]
+        th, w, heel = pl["theta"], pl["half_width"], P.get("pinion.r_heel")
+        c_, s_ = check_stack.cosd(th), check_stack.sind(th)
+        rp = lambda r0, r1, w0, w1: [(u * c_ - v * s_, u * s_ + v * c_) for u, v in ((r0, -w0), (r1, -w1), (r1, w1), (r0, w0))]  # noqa: E731
+        sc.draw(fid, Polygon(rp(pl["r_in"], heel, w * pl["r_in"] / heel, w), closed=True, fill=False), ax)
+        hh = P.get("pinion.hub_d") / 2
+        sc.draw(fid, Polygon(rp(heel, pl["r_out"], hh, hh), closed=True, fill=False), ax)
+        return
     if r2.get("projection") == "circle" and f.get("place") and f["place"]["footprint"] == "round":
         pl = f["place"]
         sc.draw(fid, Circle((pl["r_c"] * check_stack.cosd(pl["theta"]), pl["r_c"] * check_stack.sind(pl["theta"])), pl["half_width"], fill=False), ax)
@@ -256,6 +265,12 @@ def s6_draw(P, spec, stack, mutate=None, skip=()):
         if axes.get(aid) is not None:
             draw_subs(axes[aid], aid, P, spec, stack, pid, skip=skip)
     sc.finish_axes(ax)
+    for aid in (MAIN, FULL):   # 1.5 (d) P6c: the spec crop, as s6_ring_gear._crop (R-CV rule 2 judges both section Axes)
+        cr = (spec.get("crop") or {}).get(aid) or {}
+        if axes.get(aid) is not None and cr.get("z_A_expr"):
+            if cr.get("u"):
+                axes[aid].set_xlim(*cr["u"])
+            axes[aid].set_ylim(*(check_stack.to_shop_floor(float(check_stack.eval_expr(str(e), P, _names(stack, pid))), P) for e in cr["z_A_expr"]))
     if mutate:
         mutate(fig, axes, P, spec, stack, pid)
     return {pid: fig}

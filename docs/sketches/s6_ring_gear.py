@@ -103,8 +103,9 @@ def pinion_uz(pz, row):
 def draw_section_row(ax, pz, row):
     fid, kind = row["id"], row.get("kind")
     f = pz.feats.get(fid)
-    if kind == "callout":   # leaders from the label anchor to each leaders_to row; the text by the placer
-        draw_callout(ax, pz, row)
+    if kind == "callout":   # 1.5 (d) P6c (P6j-swe 4.1): no artist under the callout id; its leaders by the placer (stub_points)
+        if sc.CALLOUT_STUB_B:
+            draw_callout(ax, pz, row)
         return
     if f is None or f.get("z_min") is None:
         return
@@ -206,9 +207,31 @@ def draw_plane_cc(ax, pz):
         ax.text(-a, s * L, "C", ha="right", va="center", fontsize=sc.LABEL_FONTSIZE)
 
 
+def stub_points(ax, pz, spec):
+    """1.5 (d) P6c (Designer P6j-des 1.3, P6j-swe 4.3): {callout: {target: (u, z_S)}}: the point stub_at names on each
+    leaders_to row's drawn ink, [u, z_A] expressions or {frac} along the target's two-point Line2D. The placer puts it
+    first among that target's anchors."""
+    out = {}
+    for row in spec["features"]:
+        if row.get("kind") != "callout" or not row.get("stub_at"):
+            continue
+        for tid, at in row["stub_at"].items():
+            if isinstance(at, dict):
+                ln = [a for a in sc.tagged(ax).get(tid, []) if isinstance(a, Line2D)]
+                if not ln:
+                    continue
+                xs, zs = ln[0].get_xdata(), ln[0].get_ydata()
+                f = float(at["frac"])
+                q = (xs[0] + f * (xs[-1] - xs[0]), zs[0] + f * (zs[-1] - zs[0]))
+            else:
+                q = (pz.ev(at[0]), pz.zs(at[1]))
+            out.setdefault(row["id"], {})[tid] = (float(q[0]) + sc.STUB_OFFSET_B, float(q[1]))
+    return out
+
+
 def draw_callout(ax, pz, row):
-    """A callout row: one leader Line2D per leaders_to row, from the row's drawn ink toward the left of the Axes by one
-    profile width (the label is placed at that end by the placer)."""
+    """Pre-P6c callout stub (CALL-B1 plant only): one Line2D per leaders_to row, from the row's drawn ink toward the
+    left of the Axes by one profile width."""
     L = pz.P.get("profile.width")
     for tid in row.get("leaders_to") or []:
         ink = [p for a in sc.tagged(ax).get(tid, []) for poly in sc.artist_polys(a) for p in poly]
@@ -312,7 +335,7 @@ def draw_inset_row(ax, pz, row):
     if pl["footprint"] == "radial" and row.get("kind") == "gear":   # toothed piece narrowing to the toe, hub piece (as S2)
         heel = P.get("pinion.r_heel")
         sc.draw(fid, Polygon(_radial_poly(pl["r_in"], heel, th, w * pl["r_in"] / heel, w), closed=True, **kw), ax)
-        hh = P.get("pinion.hub_d") / 2   # hub D30 in every view (Topologist P6i-top R-HUB)
+        hh = P.get("pinion.hub_d") / 2 if not sc.HUB_INSET_W_B else w / 2   # hub D30 in every view (Topologist P6i-top R-HUB; RHUB-B plants w / 2)
         sc.draw(fid, Polygon(_radial_poly(heel, pl["r_out"], th, hh, hh), closed=True, **kw), ax)
         return
     if pl["footprint"] == "radial":
@@ -374,6 +397,8 @@ def build(P, spec, stack):
         (None, hatch_legend(spec, (axes[MAIN], axes[FULL])), sc.LEGEND_GID),
         (None, spec["figure_note"].replace("; ", ";\n"), sc.NOTE_GID),
     ]
+    for aid in (MAIN, FULL):
+        axes[aid]._sc_stub_at = stub_points(axes[aid], pz, spec)
     for aid in (MAIN, FULL, PLAN):
         actx = sc.axes_context(ctx, aid)
         sc.place_plan_labels(axes[aid], actx, pid, margin=True, stack_pose=pz.feats, notes=notes if aid == MAIN else (),

@@ -211,6 +211,10 @@ def draw_section_row(ax, pz, spec, row):
         teeth = (g("drill.head_od") - g("drill.tube_od")) / 2
         sc.draw_rect(ax, fid, u0, u1, z0, z0 + teeth)
         return
+    if fid == "iris_pinion_c":                           # 1.5 (d) P6c (Designer P6j-des 1.6): hub D30 and D12 bore, the S6 pieces
+        for _n, q in sc.pinion_section_pieces(P, pz.names, row, f):
+            sc.draw(fid, Polygon(q, closed=True, fill=False), ax)
+        return
     if fid in ("pinion_c", "iris_pinion_c"):             # bevel pinions, toe toward the drill axis (TP-2 narrows inward)
         u0, u1 = pz.u(fid)
         inner, outer = (u0, u1) if abs(u0) < abs(u1) else (u1, u0)

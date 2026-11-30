@@ -48,6 +48,12 @@ VIEW_LABELS = {"side_xz": ("x (mm)", "z (mm)"), "section_xz": ("x (mm)", "z (mm)
                "plan_xy": ("x (mm)", "y (mm)"), "stock": ("length (mm)", "bar (mm)")}
 FIGSIZE = {"plan_xy": (10, 10), "section_yz": (20, 30)}   # 1.3 (h) r3: section_yz per Designer r2 pick 1 (M1 S3 r1 F1, option A, about 2.45 px/mm)
 FIGSIZE_DEFAULT = (14, 10)
+FIGSIZE_SKETCH = {"s1": {"side_xz": (14, 30)}, "s2": {"plan_xy": (13, 13)}}   # 1.5 (d) P6c (Designer P6j-des 1.9, 1.10): per sketch,
+# read through setup_figure(layout=<sketch>); record scripts and fixture drawers call setup_figure without it and keep FIGSIZE
+
+
+def figsize_for(view, sketch=None):
+    return (FIGSIZE_SKETCH.get(sketch) or {}).get(view) or FIGSIZE.get(view, FIGSIZE_DEFAULT)
 DPI = 150
 CITATION = re.compile(r"\[CP §\s*\d+(\.\d+)*,\s*\d{1,2}:\d{2}\]|\[DN23\]")
 NUMBER = re.compile(r"-?\d+(?:\.\d+)?")
@@ -91,7 +97,7 @@ def setup_figure(view, title="", insets=None, layout=None):
     """Sole owner of figsize, dpi, aspect and grid (K3). Side views are seen from -Y looking along +Y (+X right, +Z up);
     section_yz from +X looking along -X (+Y right, +Z up). 1.3 P4 (TP-7): every Axes carries its view and its Axes id
     (sketch_view, sketch_axes); insets (the spec's insets list) are added by add_inset with their own view."""
-    fig = Figure(figsize=FIGSIZE.get(view, FIGSIZE_DEFAULT), dpi=DPI)
+    fig = Figure(figsize=figsize_for(view, layout), dpi=DPI)
     FigureCanvasAgg(fig)
     ax = fig.add_subplot(111)
     ax.set_title(f"{view}: {title}" if title else view)
@@ -103,6 +109,7 @@ def setup_figure(view, title="", insets=None, layout=None):
     ax.grid(True, which="major", linewidth=0.6)
     ax.grid(True, which="minor", linewidth=0.3, alpha=0.5)
     fig.sketch_view = view
+    fig.sketch_layout = layout
     ax.sketch_view, ax.sketch_axes = view, main_axes_id(view)
     rects = FIGURE_LAYOUTS.get(layout) or {}
     if rects.get(ax.sketch_axes):   # 1.5 (d) P6: per-Axes rectangle of a multi-Axes figure (harness item 1.5 (b) section 7, 8)
@@ -116,8 +123,8 @@ INSET_RECT = (0.60, 0.50, 0.36, 0.42)   # figure fraction (left, bottom, width, 
 # 1.5 (d) P6 (harness item, 1.5 (b) section 7 item 8: per-inset rectangle): figure-fraction rectangles per Axes id of a
 # sketch whose figure holds more than one inset. S6: Axes 1 (section, top-end close-up) upper left; Axes 2 (section_full)
 # lower left at full drill height; Axes 3 (inset_plan) lower right (s6_spec insets[].position). Label columns right of each.
-FIGURE_LAYOUTS = {"s6": {"section": (0.04, 0.73, 0.70, 0.25), "section_full": (0.04, 0.03, 0.44, 0.58),
-                         "inset_plan": (0.68, 0.28, 0.28, 0.28)}}   # 1.5 (d) P6b (Designer P6i-des 3.7): close-up across the width, notes under it, Axes 2 and the inset in the lower band
+FIGURE_LAYOUTS = {"s6": {"section": (0.04, 0.73, 0.78, 0.25), "section_full": (0.04, 0.04, 0.56, 0.62),
+                         "inset_plan": (0.70, 0.36, 0.26, 0.26)}}   # 1.5 (d) P6c (Designer P6j-des 1.4): no white band, close-up 0.78 wide;   # 1.5 (d) P6b (Designer P6i-des 3.7): close-up across the width, notes under it, Axes 2 and the inset in the lower band
 
 
 def main_axes_id(view):
@@ -563,6 +570,43 @@ def _own_gid(g, fid):
     return g == fid or g.startswith(fid + ":")
 
 
+CALLOUT_STUB_B = False   # CALL-B1 plants True: s6_ring_gear draws the pre-P6c stub Line2D under the callout id
+STUB_OFFSET_B = 0.0   # STUB-B plants 10: the stub_at point moved 10 in u off the target's ink (Designer P6j-des 1.3 B)
+CALLOUT_ALIAS = True   # CALL-B2 plants False: a callout leader's own row is the callout (no ink: (p) fires on each leg)
+_CALLOUT_CACHE = {}
+
+
+def _callouts(spec):
+    k = id(spec)
+    if k not in _CALLOUT_CACHE:
+        _CALLOUT_CACHE[k] = (spec, {r["id"]: list(r.get("leaders_to") or []) for r in (spec or {}).get("features", [])
+                                    if r.get("kind") == "callout"})
+    return _CALLOUT_CACHE[k][1]
+
+
+def leader_own_row(gid, spec, ax=None):
+    """1.5 (d) P6c (P6j-swe 4.2): the row whose ink a label leader names. gid 'label:<id>' or '<id>'; for a callout row
+    (kind callout) that draws no artist of its own in the Axes (the S6 form; S3's callouts draw their own stub and dotted
+    leaders and keep them as ink) leg 0 'label:<callout>' belongs to leaders_to[0] and leg k 'label:<callout>@<target>'
+    to that target; every other label to its own row."""
+    g = gid[len("label:"):] if gid.startswith("label:") else gid
+    base, _, tgt = g.partition("@")
+    if not CALLOUT_ALIAS:
+        return base
+    if tgt:
+        return tgt
+    lt = _callouts(spec).get(base)
+    if not lt or (ax is not None and tagged(ax).get(base)):
+        return base
+    return lt[0]
+
+
+def callout_leg_gids(spec, fid):
+    """gids of the drawn leaders of a callout row: label:<id> and label:<id>@<target> for leaders_to[1:]."""
+    lt = _callouts(spec).get(fid) or []
+    return [f"label:{fid}"] + [f"label:{fid}@{t}" for t in lt[1:]]
+
+
 def covering_areas(ax, fid, p, rank=None):
     """gids of area artists of other rows that contain p and draw above every artist of row fid that carries ink at p.
     1.3 P1R: containment as drawn (even-odd rings, clip region of a renderer piece)."""
@@ -835,31 +879,8 @@ def _side_collinear(ax, spec, left, order, x_left, x_col, zlo, zhi, gap, line, r
             hmemo[k] = bool(leader_hatch(fid, t, a_, hatches))
         return hmemo[k]
 
-    npj = None   # 1.5 (d) P6b (P6i-swe 1.3, 1.4): K4 (n1) to (p) on the predicted leg after rule (l) and the hatch rule
-    if NP_PLACER and NP_SIDE and LEADER_SHRINK_PT is not None:
-        npj = _np_axes_judge(ax, cx.view)
-        np_r = ax.figure.canvas.get_renderer()
-        np_wh = {}
-        for _c, its_, _x in cols:
-            for it in its_:
-                if (it[2] or "").startswith("label:") and it[2] not in np_wh:
-                    tt = ax.text(0, 0, it[1], fontsize=LABEL_FONTSIZE, va="center")
-                    e_ = tt.get_window_extent(np_r)
-                    np_wh[it[2]] = (e_.width, e_.height)
-                    tt.remove()
-        np_lg = _grey(__import__("matplotlib").colors.to_rgba("0.35"))
-        np_lz = (LEADER_ZORDER, 10 ** 9)
-    npmemo = {}
-
-    def np_fail(gid, t, a_):
-        if npj is None:
-            return False
-        k = (gid, round(t[0], 6), round(t[1], 6), round(a_[0], 6), round(a_[1], 6))
-        if k not in npmemo:
-            ha = "left" if t[0] >= a_[0] else "right"
-            disp = np_leg(ax, np_r, np_wh[gid], t, a_, ha, (0.5, 0.5))
-            npmemo[k] = bool(npj(record.get("pose"), gid[len("label:"):], disp, np_lz, np_lg, first=True))
-        return npmemo[k]
+    def np_fail(gid, t, a_):   # 1.5 (d) P6c (P6j-swe 2.3): the side judge retired; S1 places through place_plan_labels
+        return False
 
     def failing(pos):
         L = legs(pos)
@@ -1292,6 +1313,13 @@ def anchor_candidates(lc, row, column, zr=None):
     if not ink:
         return []
     out = []
+    if row.get("label_anchor") == "centroid":   # 1.5 (d) P6c (Designer P6j-des 1.10): inside the row's own outline at its
+        cl = [poly for poly, closed in ink if closed and len(poly) >= 3]   # footprint centroid; K4 (p) judges the end (NP_OTHER_MM)
+        if cl:
+            P_ = max(cl, key=lambda q: abs(poly_area(q)))
+            q = centroid([P_])
+            if q is not None and ink_distance(q, ink) <= TOL_Z:
+                out.append(("centroid", q))
     if row.get("label_theta") is not None:
         hit = _ray_hit(ink, float(row["label_theta"]))
         if hit is not None:
@@ -1376,8 +1404,10 @@ def angled_candidates(ink, cands, D):
 
 NP_PLACER = True   # 1.5 (d) P6b (P6i-swe 1.1 to 1.8): both placers judge K4 (n1) to (p) per candidate (PLC-B: False)
 ANCHOR_IN_VIEW = True   # plan placer: candidates with the anchor inside the Axes limits first (only when one exists)
-NP_PLAN = False   # plan_xy placer judge: off (S2 r12 K4 39 with it, 1462 s under load; 37 without, 54 s; up to 8078 candidates per label, P6b MEASURED)
-NP_SIDE = False   # side placer judge: off until the column alternative is signed (P6i-swe 1.3; S1 K4 172 with it, 150 without, P6b MEASURED)
+NP_PLAN = True   # plan_xy placer judge: on with the judge budget (P6j-swe 2.1; P6b: off, S2 K4 39 with the full search in 1462 s)
+NP_BUDGET = 64   # 1.5 (d) P6c (P6j-swe 2.1): judge calls per label before the judge-off choice, in NP_BUDGET_VIEWS
+NP_BUDGET_VIEWS = ("plan_xy", "side_xz")   # BUDGET-B2 adds "section_yz"
+BUDGET_FALLBACK = True   # BUDGET-B1 plants False: a label over budget is left unplaceable at cands[0]
 N1F_FLIP = False   # N1F-B plants True (pre-filter sign flipped); None turns the pre-filter off (N1F-Z compares)
 
 
@@ -1457,7 +1487,10 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
     outl, zmx = leader_outlines(ctx, pose)
     vis = row_visibility(ctx, ax, pose) if ctx.view == "plan_xy" and ctx.stack is not None else {}
     lc = _LeaderCtx(ax, outl, zmx, vis)
-    rows = [r for r in spec.get("features", []) if r.get("label") and applies(r, pose) and lc.ink(r["id"])]
+    own_ = {}
+    own = lambda f: own_.setdefault(f, leader_own_row(f, spec, ax))  # noqa: E731  1.5 (d) P6c (P6j-swe 4.2): a callout's leader names leaders_to[0]
+    stub_at = getattr(ax, "_sc_stub_at", None) or {}   # 1.5 (d) P6c (Designer P6j-des 1.3): {callout: {target: (u, z)}} from the script
+    rows = [r for r in spec.get("features", []) if r.get("label") and applies(r, pose) and lc.ink(own(r["id"]))]
     rows += [r for r in sub_label_rows(spec) if applies(r, pose) and lc.ink(r["id"])]   # 1.4 P6 (Designer P3a FIX 1)
     order = [r["id"] for r in rows]
     byid = {r["id"]: r for r in rows}
@@ -1467,7 +1500,10 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
         cols = ["left", "right"] if r.get("label_side") == "left" else ["right", "left"]
         f_ = (stack_pose or {}).get(r["id"]) or {}
         zr_ = (f_["z_min"], f_["z_max"]) if f_.get("z_min") is not None and f_.get("z_max") is not None and f_["z_max"] > f_["z_min"] else None
-        cands[r["id"]] = [(col, src, anc) for col in cols for src, anc in anchor_candidates(lc, r, col, zr_)]
+        r_own = r if own(r["id"]) == r["id"] else {**r, "id": own(r["id"])}
+        st_ = (stub_at.get(r["id"]) or {}).get(own(r["id"]))
+        st_ = [("stub_at", (float(st_[0]), float(st_[1])))] if st_ is not None else []
+        cands[r["id"]] = [(col, src, anc) for col in cols for src, anc in st_ + anchor_candidates(lc, r_own, col, zr_)]
         if r.get("on") in ("+u", "-u"):   # 1.4 P6: a sub-artist label ends on the side its label.on names
             sg = 1 if r["on"] == "+u" else -1
             cands[r["id"]] = [c for c in cands[r["id"]] if c[2][0] * sg > TOL_Z]
@@ -1481,7 +1517,7 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
         D_ = collinear_scale(ax)[0]
         if D_ is not None:
             for r in rows:
-                cands[r["id"]] = angled_candidates(ink_pieces(ax, r["id"]), cands[r["id"]], D_)
+                cands[r["id"]] = angled_candidates(ink_pieces(ax, own(r["id"])), cands[r["id"]], D_)
     (_, y0), (_, y1) = ax.transData.transform([(0, 0), (0, 1)])
     line = LABEL_FONTSIZE * ax.figure.dpi / 72 * LABEL_LINESPACING / abs(y1 - y0)
     gap = line * LABEL_GAP_LINES
@@ -1533,7 +1569,7 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
 
     def col_lines(f):
         if f not in col_rows:
-            ls = collinear_lines(ctx, ax, f, every=col_every)
+            ls = collinear_lines(ctx, ax, own(f), every=col_every)
             out_ = []
             for ln in ls:
                 (a_, b_) = ln[2]
@@ -1590,18 +1626,22 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
         ha = "left" if right else "right"
         rel = ((0.0, 0.5) if right else (1.0, 0.5)) if edge_leaders else (0.5, 0.5)
         disp = np_leg(ax, np_r, np_wh[f], txy, anc, ha, rel)
-        return npj(pose, f, disp, np_lz, np_lg, first=first)
+        return npj(pose, own(f), disp, np_lz, np_lg, first=first)
 
     def n1_pre(f, txy, anc):
         if npj is None or np_view not in NP_N1_VIEWS or N1F_FLIP is None:
             return None
         return ("K4 np", "(n1) pre-filter: the leg crosses u = 0") if n1_prefilter(txy, anc, np_cross_d) else None
 
+    nojudge, judged, budget_stop = set(), {}, set()   # 1.5 (d) P6c (P6j-swe 2.1): labels over the judge budget; judge calls per label
+    budget_on = npj is not None and np_view in NP_BUDGET_VIEWS
+
     def fail1(f, txy, anc):
-        k = (f, round(txy[0], 9), round(txy[1], 9), anc)
+        k = (f, round(txy[0], 9), round(txy[1], 9), anc, f in nojudge)
         if k not in memo:
-            r_ = n1_pre(f, txy, anc) or lc.fail(f, txy, anc) or (col_fail(f, txy, anc) if collinear and not _prem else None)
-            if r_ is None and npj is not None:   # 1.5 (d) P6b (P6i-swe 1.4): K4 (n1) to (p) on the predicted leg, after the existing rules
+            r_ = (n1_pre(f, txy, anc) if f not in nojudge else None) or lc.fail(own(f), txy, anc) or (col_fail(f, txy, anc) if collinear and not _prem else None)
+            if r_ is None and npj is not None and f not in nojudge:   # 1.5 (d) P6b (P6i-swe 1.4): K4 (n1) to (p) on the predicted leg, after the existing rules
+                judged[f] = judged.get(f, 0) + 1
                 ms = np_fail(f, txy, anc)
                 if ms:
                     r_ = ("K4 np", ms[0].split(": ", 1)[1])
@@ -1635,7 +1675,16 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
 
     choice = {}
     for f in order:
-        choice[f] = next((c for c in cands[f] if not fail1(f, wanted(f, c), c[2]) and not tick_clash(f, c[0], wanted(f, c))), None)
+        choice[f] = None
+        for c in cands[f]:
+            if budget_on and f not in nojudge and judged.get(f, 0) >= NP_BUDGET:
+                break
+            if not fail1(f, wanted(f, c), c[2]) and not tick_clash(f, c[0], wanted(f, c)):
+                choice[f] = c
+                break
+        if choice[f] is None and budget_on and BUDGET_FALLBACK and judged.get(f, 0) >= NP_BUDGET:   # judge-off choice
+            nojudge.add(f)
+            choice[f] = next((c for c in cands[f] if not fail1(f, wanted(f, c), c[2]) and not tick_clash(f, c[0], wanted(f, c))), None)
     for _ in range(PLACER_PASSES):
         pos = layout(choice)
         iss = issues(choice, pos)
@@ -1646,6 +1695,10 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
         for f in bad:
             base = {g: set(v) for g, v in iss.items() if g != f}
             for c in cands[f]:
+                if budget_on and f not in nojudge and judged.get(f, 0) >= NP_BUDGET:
+                    if choice[f] is not None:   # a judged choice kept; a label with none is left to the record (BUDGET-B1)
+                        budget_stop.add(f)
+                    break   # 1.5 (d) P6c: the judge budget holds in the passes too (the label keeps its choice)
                 if c == choice[f] or fail1(f, wanted(f, c), c[2]) or tick_clash(f, c[0], wanted(f, c)):
                     continue
                 trial = dict(choice)
@@ -1659,7 +1712,7 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
             break
     pos = layout(choice)
     iss = issues(choice, pos)
-    record = {"pose": pose, "placed": {}, "unplaceable": {}}
+    record = {"pose": pose, "placed": {}, "unplaceable": {}, "judge_calls": dict(judged), "budget_stop": sorted(budget_stop - nojudge)}
     for f in order:
         if choice[f] is None or iss.get(f):
             table = [{"column": col, "source": src, "anchor": [round(anc[0], 2), round(anc[1], 2)],
@@ -1669,11 +1722,11 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
             record["unplaceable"][f] = {"candidates": len(table), "table": table,
                                         "final": [" / ".join(map(str, x)) for x in iss.get(f, [])]}
             if choice[f] is None:
-                if npj is not None:   # least-firing candidate, then candidate order
+                if npj is not None and not (budget_on and (f in nojudge or judged.get(f, 0) >= NP_BUDGET)):   # least-firing candidate, then candidate order
                     sc_ = []
                     for j, c_ in enumerate(cands[f]):
                         w_ = wanted(f, c_)
-                        r_ = lc.fail(f, w_, c_[2]) or (col_fail(f, w_, c_[2]) if collinear and not _prem else None)
+                        r_ = lc.fail(own(f), w_, c_[2]) or (col_fail(f, w_, c_[2]) if collinear and not _prem else None)
                         sc_.append((1000 if r_ else len(np_fail(f, w_, c_[2], first=False)), j))   # score: 1000 x an existing rule fails + clause firings
                     least = min(sc_)
                     pick = 0 if SCORE_B else least[1]
@@ -1682,17 +1735,25 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
                 else:
                     choice[f] = cands[f][0]
     pos = layout(choice)
+    placed_ann = {}
     for f in order:
         col, src, anc = choice[f]
         record["placed"][f] = {"column": col, "source": cand_source(src), "anchor": [round(anc[0], 2), round(anc[1], 2)],
                                "text": [round(pos[f][0], 2), round(pos[f][1], 2)]}
         if cand_angle(src):   # 1.4 (h) r2: the angled candidate taken (Design Notes 35 R1)
             record["placed"][f]["leader_angle"] = cand_angle(src)
+        if f in nojudge:   # 1.5 (d) P6c (P6j-swe 2.1): judge budget spent, judge-off choice
+            record["placed"][f]["budget"] = True
+            record["placed"][f]["judge_calls"] = judged.get(f, 0)
         kw = {"ha": "left" if col == "right" else "right", "va": "center"} if margin else {}
         ann = ax.annotate(texts[f], xy=anc, xytext=pos[f], fontsize=LABEL_FONTSIZE, zorder=LEADER_ZORDER, annotation_clip=False,
                           arrowprops=_leader_arrowprops({"arrowstyle": "-", "linewidth": 0.4 if margin else 0.5, **({"color": "0.35"} if margin else {}),
                                       **({"relpos": (0.0, 0.5) if col == "right" else (1.0, 0.5)} if edge_leaders and margin else {})}), **kw)
         ann.set_gid(f"label:{f}")
+        placed_ann[f] = ann
+    if margin and CALLOUT_LEGS:
+        jl = (npj, np_lz, np_lg) if npj is not None else (None, None, None)
+        _callout_legs(ax, ctx, pose, spec, lc, placed_ann, record, choice, *jl, stub_at)
     if margin:
         z = zlo - gap
         for n_ in notes:
@@ -1706,6 +1767,59 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
             z -= h + gap
     ax._sc_placer = record
     return record
+
+
+CALLOUT_LEGS = True   # CALL-B3 plants False: a callout draws leg 0 only
+
+
+def _callout_legs(ax, ctx, pose, spec, lc, placed_ann, record, choice, npj, np_lz, np_lg, stub_at):
+    """1.5 (d) P6c (P6j-swe 4.3): after the final layout, each further target k of a placed callout row gets an empty-text
+    annotation from the drawn start of leg 0 (gid label:<callout>@<target>, the leader's arrowprops, shrink 0). Its anchor:
+    the stub_at point on the target (Designer P6j-des 1.3) and then anchor_candidates in leg 0's column; the first the
+    judge passes whose leg crosses no placed leader; else the least judge score. The record writes legs {target: {anchor,
+    score}}."""
+    rnd = ax.figure.canvas.get_renderer()
+    inv = ax.transData.inverted()
+    segs = [(tuple(map(float, a.xyann)), tuple(map(float, a.xy))) for a in placed_ann.values()]
+    for f, ann in list(placed_ann.items()):
+        lt = _callouts(spec).get(f) or []
+        if len(lt) < 2 or tagged(ax).get(f):   # a callout with its own ink (S3) keeps its drawn leaders
+            continue
+        d0 = drawn_leader(ann, rnd)
+        if d0 is None:
+            continue
+        s0 = tuple(float(v) for v in inv.transform([d0[0]])[0])
+        col = choice[f][0]
+        legs = record.setdefault("legs", {}).setdefault(f, {})
+        for tk in lt[1:]:
+            st_ = (stub_at.get(f) or {}).get(tk)
+            cand = ([("stub_at", (float(st_[0]), float(st_[1])))] if st_ is not None else []) + anchor_candidates(lc, {"id": tk}, col)
+            best = None
+            for j, (src, anc) in enumerate(cand):
+                if lc.fail(tk, s0, anc):
+                    continue
+                if any(_segs_cross(s0, anc, a0, a1) for a0, a1 in segs):
+                    continue
+                if npj is None:
+                    best = (0, j, anc)
+                    break
+                disp = np.asarray([ax.transData.transform([s0])[0], ax.transData.transform([anc])[0]])
+                ms = npj(pose, tk, disp, np_lz, np_lg, first=False)
+                if not ms:
+                    best = (0, j, anc)
+                    break
+                if best is None or len(ms) < best[0]:
+                    best = (len(ms), j, anc)
+            if best is None:
+                best = (1000, 0, cand[0][1]) if cand else None
+            if best is None:
+                continue
+            a2 = ax.annotate("", xy=best[2], xytext=s0, fontsize=LABEL_FONTSIZE, zorder=LEADER_ZORDER, annotation_clip=False,
+                             arrowprops=_leader_arrowprops({"arrowstyle": "-", "linewidth": ann.arrow_patch.get_linewidth(),
+                                                            "color": ann.arrow_patch.get_edgecolor()}))
+            a2.set_gid(f"label:{f}@{tk}")
+            segs.append((s0, best[2]))
+            legs[tk] = {"anchor": [round(best[2][0], 2), round(best[2][1], 2)], "score": best[0]}
 
 
 def finish_axes(ax):
@@ -2214,6 +2328,25 @@ def plan_footprint(row, rec):
     if dep and (round_z or row.get("section")) and abs(dep[0] + dep[1]) < 1e-9:
         return _ngon(0.0, 0.0, dep[1])
     return None
+
+
+CUTC_OFF = False   # CUTC-B form by deletion: True restores the plan reliefs between two true-section rows
+
+
+def true_section_row(ctx, row):
+    """A row drawn as a true section in a side or section Axes: section_true (S1 side_xz), or section_class cut in a
+    section view."""
+    return bool(row.get("section_true")) or (ctx.view in SECTION_VIEWS and row.get("section_class") == "cut")
+
+
+def cut_pair(ctx, rows, a, b):
+    """1.5 (d) P6c (Topologist P6j-top TP-P6j-1, FIX): in a side or section Axes the plan-contact and plan-gap reliefs of
+    assess_pair are refused when both rows are true sections there; the pair is judged on the drawn pieces only.
+    Premise: two pieces cut by one plane lie in that plane, so a drawn overlap is a 3D overlap (the TP1.1-3 class)."""
+    if CUTC_OFF:
+        return False
+    ra, rb = rows.get(a) or {}, rows.get(b) or {}
+    return true_section_row(ctx, ra) and true_section_row(ctx, rb)
 
 
 def plan_gap_fn(ctx, rows, pose, a, b):
@@ -2774,7 +2907,7 @@ def k3(ctx):
                 issues.append(f"{name}: {which} grid off")
         if getattr(ctx, "axes_role", "main") == "inset":
             continue   # 1.3 P4 (TP-7): figure size and dpi belong to the figure, judged with the main Axes
-        need = FIGSIZE.get(view, FIGSIZE_DEFAULT)
+        need = figsize_for(view, getattr(real_figure(fig), "sketch_layout", None))   # the size setup_figure drew it for
         w, h = fig.get_size_inches()
         if w < need[0] - 1e-9 or h < need[1] - 1e-9:
             issues.append(f"{name}: figsize ({w:.1f}, {h:.1f}) below {need}")
@@ -2890,6 +3023,7 @@ def k4(ctx):
     if getattr(ctx, "axes_role", "main") == "main":   # 1.3 (h) r6: load literals, anchor record, frac lint, collinearity
         issues += load_literal_issues(ctx.spec, ctx.P)
     issues += anchor_record_issues(ctx)
+    issues += callout_leg_issues(ctx)   # 1.5 (d) P6c (P6j-swe 4.4, Designer P6j-des 1.3 premise)
     issues += collinear_issues(ctx)
     np_iss, np_rec, np_fir = k4_np(ctx)   # 1.5 step 0 R2: K4 (n) to (p) on the drawn leader, with their premise
     issues += np_iss
@@ -2907,6 +3041,63 @@ def k4(ctx):
 
 
 NOTE_GID = "note:figure_note"
+CALL_START_PX = 0.05   # px: the legs of one callout start at one point (P6j-swe 4.4)
+
+
+def callout_leg_issues(ctx):
+    """1.5 (d) P6c (P6j-swe 4.1 to 4.4; Designer P6j-des 1.3): a callout row drawn in the S6 form (scripts that set
+    ax._sc_stub_at, the stub_at points of its callouts) draws no artist under its own id and len(leaders_to) leaders
+    (label:<id>, label:<id>@<target> for the further targets) from one drawn start (within CALL_START_PX), each ending
+    within NP_END_MM (paper) of its target's drawn ink. Premise of stub_at (Designer 1.3): the stub_at point lies within
+    TOL_Z of the target's drawn ink (the placer offers it first; a leg that fails the leader rules there takes the next
+    anchor on the target)."""
+    out = []
+    rows = {r["id"]: r for r in ctx.spec.get("features", [])}
+    for pose, fig in (ctx.figs or {}).items():
+        ax = fig.axes[0]
+        stubs = getattr(ax, "_sc_stub_at", None)
+        if stubs is None:
+            continue
+        rnd = real_figure(ax.figure).canvas.get_renderer()
+        kx = abs(ax.transData.transform([(1, 0)])[0][0] - ax.transData.transform([(0, 0)])[0][0])
+        end_d = NP_END_MM * real_figure(ax.figure).dpi / 25.4 / kx
+        anns = {t.get_gid(): t for t in ax.texts if (t.get_gid() or "").startswith("label:") and hasattr(t, "xy")}
+        for cid, row in rows.items():
+            if row.get("kind") != "callout":
+                continue
+            aid = getattr(ax, "sketch_axes", None)
+            if aid is not None and row.get("axes") and aid not in row["axes"]:
+                continue
+            if f"label:{cid}" not in anns and not tagged(ax).get(cid):
+                continue
+            lt = list(row.get("leaders_to") or [])
+            if tagged(ax).get(cid):
+                out.append(f"{pose}/{cid}: {cid} draws its own artist ({len(tagged(ax)[cid])}); a callout is drawn as its leaders (P6j-swe 4.1)")
+            legs = [g for g in callout_leg_gids(ctx.spec, cid) if g in anns]
+            if len(legs) != len(lt):
+                out.append(f"{pose}/{cid}: {len(legs)} leader{'s' if len(legs) != 1 else ''} for {len(lt)} target{'s' if len(lt) != 1 else ''}")
+            starts = []
+            for g in legs:
+                t = anns[g]
+                tgt = leader_own_row(g, ctx.spec, ax)
+                d = drawn_leader(t, rnd)
+                if d is not None:
+                    starts.append(d[0])
+                xy = tuple(float(v) for v in t.xy)
+                ink = ink_pieces(ax, tgt)
+                dd = ink_distance(xy, ink) if ink else float("inf")
+                if dd > end_d:
+                    out.append(f"{pose}/{g[len('label:'):]}: leg ends {dd:.2f} off {tgt}'s drawn ink (callout leg)")
+                st = (stubs.get(cid) or {}).get(tgt)
+                if st is not None:
+                    ds = ink_distance(tuple(st), ink) if ink else float("inf")
+                    if ds > TOL_Z:
+                        out.append(f"{pose}/{cid}: stub_at point ({st[0]:.2f}, {st[1]:.2f}) {ds:.2f} off {tgt}'s drawn ink (stub_at premise)")
+            for q in starts[1:]:
+                if math.hypot(q[0] - starts[0][0], q[1] - starts[0][1]) > CALL_START_PX:
+                    out.append(f"{pose}/{cid}: legs start {math.hypot(q[0] - starts[0][0], q[1] - starts[0][1]):.2f} px apart (one start)")
+    return out
+K4B_SKIP_UNPL = False   # K4UNPL-B plants True: an unplaceable label's leg is left out of the crossing test (pre-P6c)
 
 
 def leader_issues(ctx):
@@ -2941,18 +3132,22 @@ def leader_issues(ctx):
             g = t.get_gid() or ""
             if not g.startswith("label:") or not hasattr(t, "xy"):
                 continue
-            fid = g[len("label:"):]
+            lid = g[len("label:"):]
+            fid = leader_own_row(g, ctx.spec, ax)   # 1.5 (d) P6c (P6j-swe 4.2): a callout leg is judged on its target's ink
             ink = ink_pieces(ax, fid)
             xy = tuple(float(v) for v in t.xy)
-            if not ink or fid in unpl:
+            xt0 = getattr(t, "xyann", None)
+            if lid.partition("@")[0] in unpl and not K4B_SKIP_UNPL and xt0 is not None and (abs(xt0[0] - xy[0]) > 1e-9 or abs(xt0[1] - xy[1]) > 1e-9):
+                legs.append((lid, (float(xt0[0]), float(xt0[1])), xy))   # 1.5 (d) P6c (Designer P6j-des C1): (b) judges its fallback leg
+            if not ink or lid.partition("@")[0] in unpl:
                 continue          # K9 reports an undrawn row; an unplaceable label is reported once, above
             d = ink_distance(xy, ink)
             if d > TOL_Z:
-                out.append(f"{pose}/{fid}: label leader ends at ({xy[0]:.2f}, {xy[1]:.2f}), {d:.2f} off the drawn part")
+                out.append(f"{pose}/{lid}: label leader ends at ({xy[0]:.2f}, {xy[1]:.2f}), {d:.2f} off the drawn part")
             else:
                 cov = covering_areas(ax, fid, xy, rank)
                 if cov:
-                    out.append(f"{pose}/{fid}: label anchor ({xy[0]:.2f}, {xy[1]:.2f}) under the area of {', '.join(sorted(set(cov)))}")
+                    out.append(f"{pose}/{lid}: label anchor ({xy[0]:.2f}, {xy[1]:.2f}) under the area of {', '.join(sorted(set(cov)))}")
             xt = getattr(t, "xyann", None)
             if xt is not None and (abs(xt[0] - xy[0]) > 1e-9 or abs(xt[1] - xy[1]) > 1e-9):
                 lz = (t.get_zorder(), max(i for i, k in enumerate(ax.get_children()) if k is t))
@@ -2966,18 +3161,18 @@ def leader_issues(ctx):
                             over.add(a.get_gid())
                             break
                 if over:
-                    out.append(f"{pose}/{fid}: label leader runs under the area of {', '.join(sorted(over))}")
+                    out.append(f"{pose}/{lid}: label leader runs under the area of {', '.join(sorted(over))}")
                 hx = leader_hatch(fid, (float(xt[0]), float(xt[1])), xy, hatches)
                 if hx:
-                    out.append(f"{pose}/{fid}: label leader ends across the hatch of {', '.join(sorted(hx))}")
+                    out.append(f"{pose}/{lid}: label leader ends across the hatch of {', '.join(sorted(hx))}")
                 if plan:   # 1.3 P1Rf (Designer FIX D1): (e1) visible ink, (g) a wholly hidden row names its cover
                     for msg in (anchor_visibility_issue(vis, fid, xy), cover_name_issue(ctx, vis, outl, zmx, fid, xy, t.get_text())):
                         if msg:
-                            out.append(f"{pose}/{fid}: {msg}")
+                            out.append(f"{pose}/{lid}: {msg}")
                 for oid, mm in leader_outline_issue(outl, fid, (float(xt[0]), float(xt[1])), xy, zmx):   # 1.3 P1R, Design Notes 30
-                    out.append(f"{pose}/{fid}: label leader ends inside the outline of {oid} ({mm:.1f} mm of its last quarter)")
+                    out.append(f"{pose}/{lid}: label leader ends inside the outline of {oid} ({mm:.1f} mm of its last quarter)")
             if xt is not None and (abs(xt[0] - xy[0]) > 1e-9 or abs(xt[1] - xy[1]) > 1e-9):
-                legs.append((fid, (float(xt[0]), float(xt[1])), xy))
+                legs.append((lid, (float(xt[0]), float(xt[1])), xy))
         for i in range(len(legs)):
             for j in range(i + 1, len(legs)):
                 (fa, a0, a1), (fb, b0, b1) = legs[i], legs[j]
@@ -3243,9 +3438,10 @@ def collinear_issues(ctx):
         every = collinear_lines(ctx, ax, None)
         pairs = set()
         for i, (fid, p0, p1, t) in enumerate(legs):
-            lines = collinear_lines(ctx, ax, fid, every=every) + [
+            orow = leader_own_row(fid, ctx.spec, ax)   # 1.5 (d) P6c: a callout leg's own-row families are its target's
+            lines = collinear_lines(ctx, ax, orow, every=every) + [
                 ("leader", (j, ofid), (q0, q1), None) for j, (ofid, q0, q1, _) in enumerate(legs) if j != i]
-            own = own_continuation(ax, rows_.get(fid) or {}, t)
+            own = own_continuation(ax, rows_.get(orow) or {}, t)
             seen = set()
             for fam, nm, (a, b), reg in lines:
                 if _angle_off(p0, p1, a, b) > COLLINEAR_DEG or seg_distance(p0, p1, a, b) > D:
@@ -3702,7 +3898,7 @@ def _np_axes_judge(ax, view):
     def hit_box(b, box, r=0.0):
         return b is not None and not (b[1] < box[0] - r or b[0] > box[1] + r or b[3] < box[2] - r or b[2] > box[3] + r)
 
-    def judge(pose, fid, disp, lz, lg, first=False):
+    def judge(pose, fid, disp, lz, lg, first=False, only=None):
         """Messages of every clause in the order n1, n2, n3, o, o2, p; first=True (placer pass / fail): the clauses in
         the order n1, p, n2, n3, o, o2, returning at the first that fires (the same messages that clause gives)."""
         path = inv.transform(disp)
@@ -3922,6 +4118,8 @@ def _np_axes_judge(ax, view):
                 if d > mm(NP_END_MM):
                     m = to_mm(d)
                     out.append(f"{pose}/{fid}: drawn leader ends {m:.2f} mm ({px(m):.1f} px) off its part (K4 p, least {NP_END_MM} mm, {px(NP_END_MM):.1f} px)")
+            else:   # 1.5 (d) P6c (P6j-swe 4.4, CALL-B2): a leader whose row draws no ink here ends on no part of its own
+                out.append(f"{pose}/{fid}: drawn leader end not on its row's ink ({fid} draws no ink in this Axes) (K4 p)")
             near = {}
             for o in I:
                 if o.pseg is None or _own_gid(o.gid, fid):
@@ -3944,6 +4142,8 @@ def _np_axes_judge(ax, view):
                            f"(K4 p, least {NP_OTHER_MM} mm, {px(NP_OTHER_MM):.1f} px)")
             return out
 
+        if only:   # P6j-swe 1 (dry run): the named clauses only
+            return [m for nm in only for m in {"n1": c_n1, "n2": c_n2, "n3": c_n3, "o": c_o, "o2": c_o2, "p": c_p}[nm]()]
         if first:
             for c_ in (c_n1, c_p, c_n2, c_n3, c_o, c_o2):
                 r_ = c_()
@@ -4276,7 +4476,7 @@ def leader_drawn_issues(ctx):
             g = t.get_gid() or ""
             if not g.startswith("label:") or not hasattr(t, "xy"):
                 continue
-            fid = g[len("label:"):]
+            fid = leader_own_row(g, ctx.spec, ax)   # 1.5 (d) P6c (P6j-swe 4.2): a callout leg judged on its target's ink
             if only is not None and fid != only:
                 continue
             disp = drawn_leader(t, renderer)
@@ -5375,6 +5575,67 @@ def section_piece_admission(ctx, pose, row, a):
     return None
 
 
+HUB_LINT_OFF = False   # True drops the cross-view hub lint
+HUB_LINT_TRACE = None   # a list: the measured hub halves per row and Axes are appended (RHUB-Z reports them)
+HUB_INSET_W_B = False   # RHUB-B plants True: s6_ring_gear draws the inset hub at the pre-P6b w / 2
+
+
+def hub_view_issues(ctx):
+    """1.5 (d) P6c (Topologist P6i-top R-HUB, cross-view lint): one key for the pinion hub in every view. For each gear row
+    with vertices.hub_h, in every Axes of the figure that draws it: in plan, the piece lying wholly outboard of the heel
+    (radial distance along its own centroid direction >= vertices.back_face) has half-width vertices.hub_h; in a section
+    Axes, the pieces wholly outboard of the back face (|u| >= back_face) reach vertices.hub_h above and below the row's
+    mid-height. Each within TOL_Z. A view that draws no hub piece is not judged (S1 and S3 hub held, Designer P6j-des 1.6)."""
+    if HUB_LINT_OFF:
+        return []
+    import check_stack as _cs
+    top = ctx.parent if getattr(ctx, "parent", None) is not None else ctx
+    rows = [r for r in (top.spec or {}).get("features", []) if r.get("kind") == "gear" and (r.get("vertices") or {}).get("hub_h")]
+    out = []
+    for pose, fig in (top.figs or {}).items():
+        names = ((top.stack or {}).get("poses", {}).get(pose) or {}).get("vars_z_A", {})
+        for r in rows:
+            v = r["vertices"]
+            try:
+                hh = float(_cs.eval_expr(str(v["hub_h"]), top.P, names))
+                rb = float(_cs.eval_expr(str(v["back_face"]), top.P, names))
+            except Exception as e:   # noqa: BLE001
+                out.append(f"{r['id']}: hub lint cannot evaluate vertices ({e})")
+                continue
+            got = {}
+            for ax in real_figure(fig).axes:
+                polys = [q for a in tagged(ax).get(r["id"], []) if isinstance(a, Patch) for q in artist_polys(a) if len(q) >= 3]
+                if not polys:
+                    continue
+                aid = getattr(ax, "sketch_axes", None) or "main"
+                if getattr(ax, "sketch_view", None) == "plan_xy" or aid.startswith("inset_plan") or ctx.view == "plan_xy" and len(real_figure(fig).axes) == 1:
+                    vals = []
+                    for q in polys:
+                        cx, cy = sum(p[0] for p in q) / len(q), sum(p[1] for p in q) / len(q)
+                        L = math.hypot(cx, cy)
+                        if L < 1e-9:
+                            continue
+                        ux, uy = cx / L, cy / L
+                        rad = [p[0] * ux + p[1] * uy for p in q]
+                        if min(rad) >= rb - TOL_Z:
+                            vals.append(max(abs(-p[0] * uy + p[1] * ux) for p in q))
+                    if vals:
+                        got[aid] = max(vals)
+                else:
+                    zs = [p[1] for q in polys for p in q]
+                    zc = (min(zs) + max(zs)) / 2
+                    hub = [q for q in polys if min(abs(p[0]) for p in q) >= rb - TOL_Z]
+                    if hub:
+                        got[aid] = max(abs(p[1] - zc) for q in hub for p in q)
+            if HUB_LINT_TRACE is not None:
+                HUB_LINT_TRACE.append((pose, r["id"], dict(got)))
+            for aid, m in sorted(got.items()):
+                if abs(m - hh) > TOL_Z:
+                    out.append(f"{pose}/{r['id']}: hub half {m:.3f} in Axes {aid} against vertices.hub_h {hh:.3f} "
+                               f"({', '.join(f'{k} {x:.3f}' for k, x in sorted(got.items()))}; R-HUB one key in every view)")
+    return out
+
+
 def k5(ctx):
     """1.2 (c) plan rules (TP-13): in plan_xy a row with axis X or Y is a radial-axis part (the spec's X means radial,
     as in S1). Premise: its place footprint is radial (spec lint). Its four-vertex pieces have a tangential edge pair at
@@ -5395,6 +5656,8 @@ def k5(ctx):
             fp = (r.get("place") or {}).get("footprint")
             if fp != "radial":
                 issues.append(f"{r['id']}: spec error, radial-axis {r.get('kind')} row in plan_xy needs a radial place footprint (TP-13; has {fp!r})")
+    if getattr(ctx, "axes_role", "main") == "main":   # 1.5 (d) P6c (R-HUB cross-view lint), once per figure
+        issues += hub_view_issues(ctx)
     normal = VIEW_NORMAL.get(ctx.view)
     sub_seen = {}
     for pose, fig in ctx.figs.items():
@@ -5614,6 +5877,9 @@ def plane_agreement_issues(ctx):
     return issues
 
 
+ARROW_VIEW_OFF = False   # ARROWV-B form by deletion: True drops the arrow-in-view premise
+
+
 def k6(ctx):
     issues, worst, n, absent = [], 0.0, 0, 0
     issues += plane_agreement_issues(ctx)
@@ -5643,6 +5909,13 @@ def k6(ctx):
                 continue
             if any(isinstance(a, FancyArrowPatch) for a in drawn[fid]):   # 1.3 P4: an arrow spans tail to head
                 ez = extent_z([list(e) for e in (arrow_ends(a) for a in drawn[fid]) if e])
+                if not ARROW_VIEW_OFF:   # 1.5 (d) P6c (Designer P6j-des 1.2 premise): the whole arrow inside its Axes view
+                    (vx0, vx1), (vy0, vy1) = sorted(fig.axes[0].get_xlim()), sorted(fig.axes[0].get_ylim())
+                    for e in (arrow_ends(a) for a in drawn[fid] if isinstance(a, FancyArrowPatch)):
+                        for q in (e or ()):
+                            if not (vx0 - TOL_Z <= q[0] <= vx1 + TOL_Z and vy0 - TOL_Z <= q[1] <= vy1 + TOL_Z):
+                                issues.append(f"{pose}/{fid}: arrow end ({q[0]:.2f}, {q[1]:.2f}) outside the Axes view "
+                                              f"u [{vx0:.2f}, {vx1:.2f}], z [{vy0:.2f}, {vy1:.2f}] (arrow cropped)")
             else:
                 ez = extent_z([p for a in drawn[fid] for p in artist_polys(a)])
             d = max(abs(ez[0] - rec["z_min"]), abs(ez[1] - rec["z_max"]))
@@ -5839,7 +6112,46 @@ def c_pair_axes_issues(spec):
             if nb.get("axes"):
                 shared &= set(nb["axes"])
             if not shared:
+                if nb.get("sym_of") and not SYMOF_OFF:   # 1.5 (d) P6c (Topologist P6j-top item 1): certified by symmetry
+                    out += sym_of_issues(spec, rows, a, b, nb, main_id)
+                    continue
                 out.append(f"{a}|{b} C: the two rows share no Axes; the contact is judged nowhere (R-HN converse)")
+    return out
+
+
+SYMOF_OFF = False   # SYMOF-B1 form by deletion: True drops the sym_of admission (a sym_of pair reads as sharing no Axes)
+_THETA_IDX = re.compile(r"^\s*'?([A-Za-z_][\w.]*)\[(\d+)\]'?\s*$")
+
+
+def sym_of_issues(spec, rows, a, b, nb, main_id):
+    """1.5 (d) P6c (Topologist P6j-top item 1, amends R-HN rule 3): a C pair a|b whose rows share no Axes passes the
+    converse when the entry names sym_of: ref and (s1) a and ref are equal in z_rule and in place but theta, and each theta
+    names its own index of one key list; (s2) b is a body of revolution on the pattern axis (axis Z, place r_in 0, theta
+    0, footprint round); (s3) ref|b is declared C of the same kind, and ref and b share an Axes (K7 judges it there).
+    Premise: the distance from a part at (R, theta) to a body of revolution about the same axis depends on R only."""
+    ref = nb["sym_of"]
+    out = []
+    ra, rr, rb = rows.get(a) or {}, rows.get(ref), rows.get(b) or {}
+    tag = f"{a}|{b} C sym_of {ref}"
+    if rr is None:
+        return [f"{tag}: (s1) {ref} is not a row"]
+    if (ra.get("z_rule") or {}) != (rr.get("z_rule") or {}):
+        out.append(f"{tag}: (s1) z_rule differs from {ref}")
+    pa, pr = dict(ra.get("place") or {}), dict(rr.get("place") or {})
+    ta, tr = pa.pop("theta", None), pr.pop("theta", None)
+    if pa != pr:
+        out.append(f"{tag}: (s1) place differs from {ref} beyond theta")
+    ma, mr = _THETA_IDX.match(str(ta)), _THETA_IDX.match(str(tr))
+    if not (ma and mr and ma.group(1) == mr.group(1) and ma.group(2) != mr.group(2)):
+        out.append(f"{tag}: (s1) theta {ta!r} and {tr!r} are not two indices of one key list")
+    pb = rb.get("place") or {}
+    if not (rb.get("axis") == "Z" and str(pb.get("r_in")) == "0" and str(pb.get("theta")) == "0" and pb.get("footprint") == "round"):
+        out.append(f"{tag}: (s2) {b} is not a body of revolution on the pattern axis (axis Z, place r_in 0, theta 0, round)")
+    ent = [n for n in (rr.get("neighbours") or []) if n.get("id") == b] + [n for n in (rb.get("neighbours") or []) if n.get("id") == ref]
+    if not any(n.get("class") == "C" and n.get("kind") == nb.get("kind") for n in ent):
+        out.append(f"{tag}: (s3) {ref}|{b} is not declared C {nb.get('kind')}")
+    elif not set(row_axes(rr, main_id)) & set(row_axes(rb, main_id)):
+        out.append(f"{tag}: (s3) {ref} and {b} share no Axes (judged nowhere)")
     return out
 
 
@@ -5931,8 +6243,8 @@ def k7(ctx):
                     absent += 1
                     continue
                 ok, st, txt, lb = assess_pair(nb["class"], nb.get("g_min"), PA, PB, gap, (a, b),
-                                              plan_gap=plan_gap_fn(ctx, rows, pose, a, b) if side else None,
-                                              plan_contact=plan_contact_fn(ctx, rows, pose, a, b) if side else None,
+                                              plan_gap=plan_gap_fn(ctx, rows, pose, a, b) if side and not cut_pair(ctx, rows, a, b) else None,
+                                              plan_contact=plan_contact_fn(ctx, rows, pose, a, b) if side and not cut_pair(ctx, rows, a, b) else None,
                                               groove=groove)
                 tested += st not in ("depth-separated",)
                 log(pose, a, b, nb["class"], st, gap, lb)
@@ -5950,7 +6262,7 @@ def k7(ctx):
                         continue
                     gap = band_gap(_sep_band(ctx, pose, a), _sep_band(ctx, pose, b))
                     ok, st, txt, lb = assess_pair("F", 0, drawn[a], drawn[b], gap, (a, b),
-                                                  plan_gap=plan_gap_fn(ctx, rows, pose, a, b) if side else None,
+                                                  plan_gap=plan_gap_fn(ctx, rows, pose, a, b) if side and not cut_pair(ctx, rows, a, b) else None,
                                                   groove=groove)
                     d, ar, basis = _side_measure(st, lb, _fp_basis(ctx, pose, a, b))
                     states.append(f"undeclared:{st}")
@@ -6018,7 +6330,7 @@ def k7(ctx):
                     continue
                 hulls = [convex_hull(list(p) + list(q)) for p, q in zip(PL, PH)]
                 ok, st, txt, lb = assess_pair(nb["class"], nb.get("g_min"), hulls, PB, gap, (f"{a} swept", b),
-                                              plan_gap=plan_gap_fn(ctx, rows, lo, a, b) if side else None,
+                                              plan_gap=plan_gap_fn(ctx, rows, lo, a, b) if side and not cut_pair(ctx, rows, a, b) else None,
                                               groove=groove)
                 tested += st not in ("depth-separated",)
                 d, ar, basis = _side_measure(st, lb, _fp_basis(ctx, lo, a, b))
@@ -7419,6 +7731,7 @@ SECTION_CLASSES = ("cut", "unsectioned", "beyond", "reference")
 
 LEGEND_GID = "note:hatch_legend"
 LEGEND_NAMES = {"plastic": "PTFE"}   # printed material names (spec material plastic is the PTFE sleeve)
+LEGEND_TAIL_OFF = False   # LEGEND-B2 plants True: the generator without the row-name tail (the pre-change legend)
 
 
 def hatch_legend_text(spec, section_axes):
@@ -7426,7 +7739,7 @@ def hatch_legend_text(spec, section_axes):
     with a cut piece inside the saved view limits of a section Axes, its base pattern and, when a hatch_variant piece is
     drawn, its second pattern. Premise (hatch_legend_issues): each legend pattern equals the pattern on every drawn
     piece of that material."""
-    base, alt = {}, {}
+    base, alt, drawn_by = {}, {}, {}
     rows = {r["id"]: r for r in spec.get("features", [])}
     for ax in section_axes:
         (x0, x1), (y0, y1) = sorted(ax.get_xlim()), sorted(ax.get_ylim())
@@ -7440,8 +7753,15 @@ def hatch_legend_text(spec, section_axes):
                     continue
                 m = r["hatch"]
                 (alt if r.get("hatch_variant") == "alt" else base).setdefault(m, set()).add(h)
+                drawn_by.setdefault(m, set()).add(gid)
     nm = lambda m: LEGEND_NAMES.get(m, m)  # noqa: E731
-    one = lambda d: ", ".join(f"{nm(m)} {' / '.join(sorted(v))}" for m, v in sorted(d.items()))  # noqa: E731
+
+    def tail(m):   # 1.5 (d) P6c (Designer P6j-des 1.1): a material none of whose drawn cut rows carries a label names its rows
+        ids = sorted(drawn_by.get(m, ()))
+        if LEGEND_TAIL_OFF or not ids or any(rows[i].get("label") for i in ids):
+            return ""
+        return " (" + ", ".join(sorted({rows[i].get("legend_name") or rows[i].get("name") or i for i in ids})) + ")"
+    one = lambda d: ", ".join(f"{nm(m)} {' / '.join(sorted(v))}{tail(m)}" for m, v in sorted(d.items()))  # noqa: E731
     txt = "Hatch, cut parts by material: " + one(base)
     if alt:
         txt += "; second of two touching cut parts of one material: " + one(alt)
@@ -8510,16 +8830,32 @@ def cropped_entry_issues(ctx, parent, e, head, pose, feats):
         elif z < crop - TOL_Z:
             out.append(f"{pose}: not_drawn {head!r} ({nm}) z_min {z:.2f} below the crop {zx} = {crop:.2f}: draw it or crop above it (k2)")
     rows = {r["id"]: r for r in (parent.spec or {}).get("features", [])}
+    sec_ids = {d["id"] for d in declared_axes(parent.spec) if d["view"] in SECTION_VIEWS}
     for fig in ctx.figs.values():
-        ax = fig.axes[0]
-        for gid, arts in tagged(ax).items():
-            r = rows.get(gid.split(":")[0]) or {}
-            if r.get("kind") in NO_AREA_KINDS or r.get("reference"):
-                continue
-            ys = [p[1] for a in arts for poly in artist_polys(a) for p in poly]
-            if ys and max(ys) > crop + TOL_Z:
-                out.append(f"{pose}: not_drawn {head!r} cropped at {crop:.2f}, but {gid} is drawn to z {max(ys):.2f} above the crop (k3)")
+        axs = [fig.axes[0]]
+        if not CROPK3_MAIN_ONLY:   # 1.5 (d) P6c (Topologist P6i-top R-CV rule 2): every declared section Axes of the figure
+            axs += [a_ for a_ in real_figure(fig).axes if a_ is not fig.axes[0] and getattr(a_, "sketch_axes", None) in sec_ids]
+        for ax in axs:
+            top = max(ax.get_ylim())
+            aid = getattr(ax, "sketch_axes", None) or "main"
+            for gid, arts in tagged(ax).items():
+                r = rows.get(gid.split(":")[0]) or {}
+                if r.get("kind") in NO_AREA_KINDS or r.get("reference"):
+                    continue
+                for a in arts:
+                    ys = [p[1] for poly in artist_polys(a) for p in poly]
+                    if not ys or max(ys) <= crop + TOL_Z:
+                        continue
+                    if ax is not fig.axes[0] and top <= crop + TOL_Z and a.get_clip_on() and a.get_clip_path() is None:
+                        continue   # visible crop: the Axes ends at the crop and clips the artist at its box (R-CV rule 2 premise)
+                    why = (f"Axes {aid} top {top:.2f} above the crop" if top > crop + TOL_Z else
+                           ("drawn unclipped" if not a.get_clip_on() else "clipped to a path, not the Axes box")) if ax is not fig.axes[0] else "above the crop"
+                    out.append(f"{pose}: not_drawn {head!r} cropped at {crop:.2f}, but {gid} is drawn to z {max(ys):.2f} in Axes {aid}, {why} (k3)")
+                    break
     return out
+
+
+CROPK3_MAIN_ONLY = False   # RCV2-B form by deletion: True judges k3 on the first Axes only (pre-P6c)
 
 
 DEFERRED_OWNER = re.compile(r"^S(\d+)\b")
@@ -9376,6 +9712,9 @@ def k9(ctx):
         text_gids = set()
         for t in ax.texts:
             g = t.get_gid()
+            if g and g.startswith("label:") and kinds.get(g[len("label:"):].partition("@")[0]) == "callout":
+                gids.add(g[len("label:"):].partition("@")[0])   # 1.5 (d) P6c (P6j-swe 4.2): a callout is drawn as its leaders
+                continue
             if not g or g.startswith("label:") or g.startswith("note:"):
                 continue
             if kinds.get(g) == "callout":

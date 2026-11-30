@@ -518,7 +518,7 @@ features:
     keys: [drill.bore_ceiling_above_tip, drill.tube_id]
     z_rule: {z_min: bore_ceiling, z_max: bore_ceiling}
     depth: ["-drill.tube_id / 2", "drill.tube_id / 2"]
-    label: {text: "bore ceiling above tip", key: drill.bore_ceiling_above_tip, fmt: ".0f"}
+    label: null   # P6j-des: the line is the back-cap underside (S6 back cap 128.5); value in the figure note
     neighbours: []
     sense: []
     chain: []
@@ -550,6 +550,7 @@ features:
     section: [ring.clearance_bore / 2, ring.r_base]
     depth: [-ring.r_base, ring.r_base]
     label: {text: ring above tip, key: ring.position_above_tip, fmt: .0f}
+    label_anchor_frac: 0.5   # P6j-des: the outboard end face at mid height
     neighbours:
     - {use: s1_5b_base}
     - {use: fixed_g10}
@@ -706,6 +707,7 @@ features:
     z_rule: {z_min: "jackscrew.anchor_z", z_max: "jackscrew.top_guide_z"}
     place: {r_in: jackscrew.pitch_radius, theta: "jackscrew.angle[1]", half_width: "jackscrew.nominal / 2", footprint: round}
     label: {text: "Tr14x3 screw L", key: jackscrew.length, fmt: ".0f"}
+    label_side: left   # P6j-des: anchor at u < 0
     neighbours:
       - {id: nut_a, class: N, source: "R6: screw in its nut"}
       - {id: anchor_a, class: N, source: "R6: screw bottom in the anchor thrust bearing"}
@@ -1145,7 +1147,7 @@ features:
     keys: [gear.module, gear.tooth_count, gear.pitch_diameter, gear.pitch_angle, gear.od, gear.toe_tip_r, gear.heel_tip_r, gear.toe_tip_above_tip, gear.heel_tip_above_tip, gear.apex_above_tip, gear.face_width]
     z_rule: {z_min: tip + gear.toe_tip_above_tip, z_max: tip + drill.cap_top_above_tip}
     place: {r_in: 0, theta: 0, half_width: gear.heel_tip_r, footprint: round}
-    label: {text: 'drill bevel 96 T m 3.5, teeth down; PD', key: gear.pitch_diameter, fmt: .0f}
+    label: null   # P6j-des: labelled in S6 section C-C
     neighbours:
     - {id: pinion_a, class: N, source: 'tooth mesh, overlap in z by design (drill pinion below the bevel, teeth down)'}
     - {id: pinion_b, class: N, source: 'tooth mesh, overlap in z by design (drill pinion below the bevel, teeth down)'}
@@ -1170,7 +1172,7 @@ features:
     - [gear.iris_ledge_r_in, gear.iris_rim_r_in, tip + gear.iris_underside_above_tip, tip + gear.iris_ledge_top_above_tip]
     - [gear.iris_rim_r_in, gear.heel_tip_r, tip + gear.iris_underside_above_tip, tip + gear.iris_rim_top_above_tip]
     place: {r_in: 0, theta: 0, half_width: gear.heel_tip_r, footprint: round}
-    label: {text: 'iris bevel 96 T, teeth up, on the 74-ball race', key: race.ball_count, fmt: d}
+    label: null   # P6j-des: labelled in S6 section C-C
     neighbours:
     - {id: iris_pinion_a, class: N, source: 'tooth mesh, overlap in z by design (iris pinion above the bevel, teeth up)'}
     - {id: iris_pinion_b, class: N, source: 'tooth mesh, overlap in z by design (iris pinion above the bevel, teeth up)'}

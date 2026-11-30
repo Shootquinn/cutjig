@@ -77,7 +77,7 @@ def draw_pose(P, spec, stack, pose):
     feats = pr["features"]
     g = P.get
     title = f"S1 pose {pid}, tip {pr['tip_z_S']:.2f} z_S ({pose.get('purpose', '')})"
-    fig, ax = sc.setup_figure(spec["view"], title=title)
+    fig, ax = sc.setup_figure(spec["view"], title=title, layout=spec["sketch"])   # 1.5 (d) P6c: per-sketch figsize
     half_fp = g("icd.footprint_x") / 2
     rows = {r["id"]: r for r in spec["features"]}
 
@@ -259,7 +259,11 @@ def draw_pose(P, spec, stack, pose):
         notes.append((None, spec["figure_note"], sc.NOTE_GID))
 
     sc.finish_axes(ax)
-    sc.place_labels(ax, spec, P, pid, margin=True, stack_pose=feats, notes=notes, collinear=True)   # 1.4 (h) r2 (Design Notes 35 R1)
+    # 1.5 (d) P6c (P6j-swe 2.2, column alternative signed by the Designer P6j-des 1.9): the section placer (both columns,
+    # predicted legs, the judge with the side_xz budget); the park lift-stroke note is a free note (no anchored notes there)
+    cx_ = sc.Ctx(P=P, spec=spec, stack=stack, view=spec["view"])
+    sc.place_plan_labels(ax, cx_, pid, margin=True, stack_pose=feats, notes=[(None,) + tuple(n[1:]) for n in notes],
+                         edge_leaders=True, collinear=True)
     return fig
 
 
