@@ -18,7 +18,7 @@ script: s2_plan.py
 view: plan_xy
 z_rule_frame: z_A
 plot_frame: z_S
-plan_figure: {name: s2_plan, pose: load, note: "one plan figure (PNG s2_plan_r<k>.png); z bands per pose for the plan K7 and the swept case; the moving parts' plan positions do not change with pose", figure_note: "Not drawn: wing nut, collet, holder (below the drill path, S1); power-off hold device (Step 2); descent-stop pads at 30 and 270 (one pad, Design Notes 27); receiver shoulder bolts 4 x M5 (layout open); race, iris flange, rod, stub shafts, bushings, couplings (S6); stabilizer rollers and hanger (S6, stand-in)"}
+plan_figure: {name: s2_plan, pose: load, note: "one plan figure (PNG s2_plan_r<k>.png); z bands per pose for the plan K7 and the swept case; the moving parts' plan positions do not change with pose", figure_note: "Not drawn: wing nut, collet, holder (below the drill path, S1); power-off hold device (Step 2); descent-stop pads at 30 and 270 (one pad, Design Notes 27); receiver shoulder bolts 4 x M5 (layout open); race, race inserts, iris flange, rod, stub shafts, bronze bushings, jaw couplings (S6); stabilizer rollers and the hexapod hanger (S6, stand-in)"}
 # figure_note (detail 1 common (b), second clause; Designer 1.2 (b) FIX 3): s2_plan.py prints it on the figure; it names
 # every not_drawn part. At 1.2 (c) K4 (or a label check) verifies the drawn text against not_drawn, with Z and B.
 question: >-
@@ -75,7 +75,7 @@ poses:
 s2_checks:
   S2-1: {screws: [screw_a, screw_b, screw_c], pinions: [pinion_a, pinion_b, pinion_c], spacing_deg: 120, phase_deg: 60, tol_deg: 0.1, source: "[DN23], [CP §15]; phase Designer 1.2 (a) section 4, Design Notes 27"}
   S2-2: {screws: [screw_a, screw_b, screw_c], expr: "jackscrew.pitch_radius - jackscrew.nut_flange_od / 2 - icd.keepout_radius", g_min: 10, source: "keep-out DERIVED; 10 mm ASSUMED"}
-  S2-3: {pinions: [pinion_a, pinion_b, pinion_c], gear: drill_bevel, pitch_r: "gear.pitch_diameter / 2", tol: 0.05, source: "overlay gear.* ASSUMED"}
+  S2-3: {pinions: [pinion_a, pinion_b, pinion_c, iris_pinion_a, iris_pinion_b, iris_pinion_c], gear: drill_bevel, pitch_r: "gear.pitch_diameter / 2", heel_offset: "pinion.addendum * sind(pinion.pitch_angle)", tol: 0.05, source: "overlay gear.*, pinion.addendum ASSUMED; drawn heel edge = pinion blank back face at R + a_p sin(gamma_p) (Gleason); pitch point = heel-edge midpoint radius - a_p sin(gamma_p) (Loftsman 1.5 (c) FIX 1 expression, Designer 1.5 (c) FIX 3 geometry)"}
   S2-4: {rows: [drill_tube, collet_axis, ring, drill_bevel], tol: 0.05, source: "R13 ASSUMED [CP §14]; nominal only"}
   S2-5a: {sector: operator_sector, against: fixed, fixed: [frame_upper_a, frame_upper_b, frame_upper_c, liftmotor_a, liftmotor_b, liftmotor_c, anchor_a, anchor_b, anchor_c, guide_a, guide_b, guide_c, bracket_anchor_a, bracket_anchor_b, bracket_anchor_c, bracket_guide_a, bracket_guide_b, bracket_guide_c, descent_stop_post, descent_arm, rail_a, rail_b, rail_c, screw_a, screw_b, screw_c, descent_stop], class: F, z: all, source: "Designer 1.2 (a) section 5; Design Notes 27 O1-B"}
   S2-5b: {sector: operator_sector, pose: load, parts: moves, band: operator.hand_band, g_min: 10, source: "premise of the S2-5a relief (detail 1 common (h)); Designer 1.2 (a) section 5 raises and signs; Design Notes 27 O1-B; parts: every row with moves: true, not reference, not a line kind (Topologist 1.2 (e) FIX TP1.2-3)"}
@@ -409,7 +409,7 @@ features:
     keys: [frame_upper.radius, frame_upper.member_length, frame_upper.orientation, frame_upper.foot, profile.width, jackscrew.angle, base.plate_thickness]
     z_rule: {z_min: base.plate_thickness, z_max: "base.plate_thickness + frame_upper.member_length"}
     place: {r_in: "frame_upper.radius - profile.width / 2", r_out: "frame_upper.radius + profile.width / 2", theta: "jackscrew.angle[0]", half_width: "profile.width / 2", footprint: radial}
-    label: {text: "screw frame 30-6060 r", key: frame_upper.radius, fmt: ".0f"}
+    label: {text: "screw frame 30-6060 r", key: frame_upper.radius, fmt: ".0f", suffix: '(under top-tie post)'}
     neighbours:
       - {id: base_plate, class: C, g_min: 0, source: "member foot bolted on the plate top (Designer 1.1 (b) F4; frame_upper.foot)"}
     sense: [{pred: azimuth, expr: "jackscrew.angle[0]", tol_deg: 0.1}]
@@ -425,7 +425,7 @@ features:
     keys: [frame_upper.radius, frame_upper.member_length_rail, frame_upper.orientation, frame_upper.foot, profile.width, jackscrew.angle, base.column_notch, base.column_notch_x]
     z_rule: {z_min: 0, z_max: frame_upper.member_length_rail}
     place: {r_in: "frame_upper.radius - profile.width / 2", r_out: "frame_upper.radius + profile.width / 2", theta: "jackscrew.angle[2]", half_width: "profile.width / 2", footprint: radial}
-    label: {text: "member c on the rail top in the notch, length", key: frame_upper.member_length_rail, fmt: ".0f"}
+    label: {text: "member c on the rail top in the notch, length", key: frame_upper.member_length_rail, fmt: ".0f", suffix: '(under top-tie post)'}
     neighbours:
       - {id: base_frame, class: C, g_min: 0, source: "member c foot on the -Y rail top (z_A 0) inside base.column_notch (Sean STOP S2-A, Design Notes 27; frame_upper.foot)"}
     sense: [{pred: azimuth, expr: "jackscrew.angle[2]", tol_deg: 0.1}]
@@ -506,7 +506,7 @@ features:
     neighbours:
     - {id: guide_a, class: C, g_min: 0, source: sleeve plate on the guide-block underside, kind: fastened}
     - {id: nut_housing_a, class: G, g_min: 5, source: 'stop face: housing top to sleeve face 5.00 at park (jackscrew.top_stop_overtravel); contact at park + overtravel is S6-6 (Designer 1.5 (b) FIX 2)'}
-    - {id: screw_a, class: F, source: sleeve bore D45 clears the screw}
+    - {id: screw_a, class: N, source: 'sleeve bore D45 clears the screw; coaxial, the sleeve silhouette contains the screw: N as nut_housing|screw (F on the true section in S3, 1.5 (c) p5f-B)'}
     sense: []
     chain: []
     moves: false
@@ -632,7 +632,7 @@ features:
     neighbours:
     - {id: guide_b, class: C, g_min: 0, source: sleeve plate on the guide-block underside, kind: fastened}
     - {id: nut_housing_b, class: G, g_min: 5, source: 'stop face: housing top to sleeve face 5.00 at park (jackscrew.top_stop_overtravel); contact at park + overtravel is S6-6 (Designer 1.5 (b) FIX 2)'}
-    - {id: screw_b, class: F, source: sleeve bore D45 clears the screw}
+    - {id: screw_b, class: N, source: 'sleeve bore D45 clears the screw; coaxial, the sleeve silhouette contains the screw: N as nut_housing|screw (F on the true section in S3, 1.5 (c) p5f-B)'}
     sense: []
     chain: []
     moves: false
@@ -756,7 +756,7 @@ features:
     neighbours:
     - {id: guide_c, class: C, g_min: 0, source: sleeve plate on the guide-block underside, kind: fastened}
     - {id: nut_housing_c, class: G, g_min: 5, source: 'stop face: housing top to sleeve face 5.00 at park (jackscrew.top_stop_overtravel); contact at park + overtravel is S6-6 (Designer 1.5 (b) FIX 2)'}
-    - {id: screw_c, class: F, source: sleeve bore D45 clears the screw}
+    - {id: screw_c, class: N, source: 'sleeve bore D45 clears the screw; coaxial, the sleeve silhouette contains the screw: N as nut_housing|screw (F on the true section in S3, 1.5 (c) p5f-B)'}
     sense: []
     chain: []
     moves: false
@@ -817,7 +817,7 @@ features:
     keys: [stop.pad_thickness, frame_upper.stop_pad_width, ring.position_above_tip, upper.metal_stop, frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out, frame_upper.stop_pad_count, frame_upper.stop_pad_theta]
     z_rule: {z_min: ring_bottom_low - stop.pad_thickness, z_max: ring_bottom_low}
     place: {r_in: frame_upper.stop_pad_r_in, r_out: frame_upper.stop_pad_r_out, theta: frame_upper.stop_pad_theta, half_width: frame_upper.stop_pad_width / 2, footprint: radial}
-    label: {text: descent stop (one pad) r, key: frame_upper.stop_pad_r_in, fmt: .0f, suffix: '(dashed, under top-guide bracket arm)'}
+    label: {text: descent stop (one pad) r, key: frame_upper.stop_pad_r_in, fmt: .0f, suffix: '(dashed, under ring structure)'}   # 1.5 (c) p5f-B
     label_side: left
     label_theta: 150
     neighbours: []
@@ -852,7 +852,7 @@ features:
     z_rule: {z_min: ring_bottom, z_max: ring_top}
     section: [ring.clearance_bore / 2, ring.r_base]
     depth: [-ring.r_base, ring.r_base]
-    label: {text: ring base r, key: ring.r_base, fmt: .0f}
+    label: null   # 1.5 (c) p5f-B: in plan the ring edges r 130 and r_base 230 lie under the drill flange and the box tie ring; its visible band r 168 to 200 carries no ink to anchor on (K4 e1). Labelled in S1 and S3
     neighbours:
     - {use: fixed_g10}
     - id: descent_stop
@@ -872,9 +872,9 @@ features:
     - {id: ring_lobe_a, class: C, g_min: 0, source: one body, kind: one_body}
     - {id: ring_lobe_b, class: C, g_min: 0, source: one body, kind: one_body}
     - {id: ring_lobe_c, class: C, g_min: 0, source: one body, kind: one_body}
-    - {id: ring_ear_a, class: C, g_min: 0, source: one body, kind: one_body}
-    - {id: ring_ear_b, class: C, g_min: 0, source: one body, kind: one_body}
-    - {id: ring_ear_c, class: C, g_min: 0, source: one body, kind: one_body}
+    - {id: ring_ear_a, class: N, source: 'one body (plan: the ear starts inside the ring rim r 230, N as the nut-housing bosses; C on the true section pieces in S3, 1.5 (c) p5f-B)', kind: one_body}
+    - {id: ring_ear_b, class: N, source: 'one body (plan: the ear starts inside the ring rim r 230, N as the nut-housing bosses; C on the true section pieces in S3, 1.5 (c) p5f-B)', kind: one_body}
+    - {id: ring_ear_c, class: N, source: 'one body (plan: the ear starts inside the ring rim r 230, N as the nut-housing bosses; C on the true section pieces in S3, 1.5 (c) p5f-B)', kind: one_body}
     sense: []
     chain: [axial]
     moves: true
@@ -1133,17 +1133,17 @@ features:
     shape: 'back cap in true section: cup wall r 110 to 118 from the underside (z_F -128.5, tip + drill.length) to the shoulder z_F -40.2, shoulder r 103 to 118 to the aft end wall, aft end wall 12 thick r 6 to 118 with the rod bore D12; bottom plate 12 thick with the barrel socket D152.60 x 10 and bore D141; six D4 dowels at z_F -123.5 as short cross lines (two in plane); PSRU interior hatched as one block ''PSRU double planetary, Quinn 12.1'' in Axes 2, Quinn''s section in Axes 1; aluminium hatch (Designer 1.5 (a) 3)'
     kind: cylinder
     axis: Z
-    projection: rectangle
+    projection: circle   # 1.5 (c) p5f-B: an axis-Z round part projects to a circle in plan (K5)
     keys: [drill.length, drill.cap_length, drill.cap_top_above_tip, drill.cap_od, drill.cap_bore, drill.cap_wall, drill.cap_shoulder_bore, drill.cap_shoulder_above_tip, drill.barrel_socket_d, drill.barrel_socket_depth, drill.cap_dowel_count, drill.cap_dowel_d, drill.cap_dowel_above_tip, drill.rod_bore]
     z_rule: {z_min: drill_top, z_max: tip + drill.cap_top_above_tip}
     place: {r_in: 0, theta: 0, half_width: drill.cap_od / 2, footprint: round}
     label: null
     neighbours:
     - {id: drill_tube, class: C, g_min: 0, source: 'outer barrel in the socket D152.60 x 10, bond and 6 x D4 dowels (Quinn 12.1 Joints row)'}
-    - {id: drill_flange, class: C, g_min: 0, source: 'flange underside on the cap aft face z_F 0, pilot over the cap OD (H8); 12 x M6'}
+    - {id: drill_flange, class: N, source: 'plan: coaxial stack, the disks nest and the z bands overlap at the pilot lip; C on the true section in S1, S3 (1.5 (c) p5f-B); flange underside on the cap aft face z_F 0, pilot over the cap OD (H8); 12 x M6'}
+    - {id: drill_bevel, class: N, source: 'plan: coaxial stack, the disks nest and the z bands overlap (bevel rim r 138.67 to 168.32 clear of the cap r 118); C on the true section in S1, S3 (1.5 (c) p5f-B)'}
     - {id: ring, class: G, g_min: 10, source: 'cap r 118 in the ring bore r 130: 12.00 (rotating drill part against a fixed-to-ring part, Designer 1.5 (a) 2.5 item 2)'}
-    sense:
-    - {pred: above, of: drill_tube}
+    sense: []   # 1.5 (c) p5f-B: side-view predicates (above, below, mirror_about_axis, taper up / down, face_rises) are read in S1, S3 and S6; a plan cannot show z
     chain: [axial]
     moves: true
   - id: drill_flange
@@ -1151,15 +1151,17 @@ features:
     shape: flange disc r 6 to the bevel heel (gear.heel_tip_r), z_F 0 to 12, one body and one hatch with the drill bevel (row drill_bevel); pilot lip r 118 to 124 down 4 over the cap OD; V-groove insert outline on the back face (row v_insert in S6); 12 x M6 heads on the top face at PCD 142.01, two in plane (S6) (Designer 1.5 (a) 3)
     kind: cylinder
     axis: Z
-    projection: rectangle
+    projection: circle   # 1.5 (c) p5f-B: an axis-Z round part projects to a circle in plan (K5)
     keys: [drill.flange_thickness, drill.flange_top_above_tip, drill.flange_pilot_depth, drill.flange_pilot_wall, drill.cap_od, drill.rod_bore, gear.heel_tip_r, drill.flange_bolt_count, drill.flange_bolt_pcd]
     z_rule: {z_min: tip + drill.cap_top_above_tip - drill.flange_pilot_depth, z_max: tip + drill.flange_top_above_tip}
     place: {r_in: 0, theta: 0, half_width: gear.heel_tip_r, footprint: round}
     label: null
     neighbours:
-    - {id: drill_bevel, class: C, g_min: 0, source: 'integral bevel: one body, one hatch (Quinn H1)', kind: one_body}
-    sense:
-    - {pred: above, of: back_cap}
+    - {id: drill_bevel, class: N, source: 'integral bevel: one body, one hatch (Quinn H1); plan: coaxial stack, the disks nest and the z bands overlap at the pilot lip; C on the true section in S1, S3 (1.5 (c) p5f-B)', kind: one_body}
+    - {id: pinion_a, class: N, source: 'one body with drill_bevel: the pinion teeth run in the tooth spaces of the integral bevel above its heel tip (tooth mesh, as drill_bevel|pinion; 1.5 (c) p5f-B)'}
+    - {id: pinion_b, class: N, source: 'one body with drill_bevel: the pinion teeth run in the tooth spaces of the integral bevel above its heel tip (tooth mesh, as drill_bevel|pinion; 1.5 (c) p5f-B)'}
+    - {id: pinion_c, class: N, source: 'one body with drill_bevel: the pinion teeth run in the tooth spaces of the integral bevel above its heel tip (tooth mesh, as drill_bevel|pinion; 1.5 (c) p5f-B)'}
+    sense: []   # 1.5 (c) p5f-B: side-view predicates (above, below, mirror_about_axis, taper up / down, face_rises) are read in S1, S3 and S6; a plan cannot show z
     chain: [axial]
     moves: true
   - id: drill_bevel
@@ -1167,20 +1169,19 @@ features:
     shape: 'drill bevel rim in section, integral with the flange: four-vertex section per side, toe corner (gear.toe_tip_r 138.67, z_F -10.50) to heel corner (gear.heel_tip_r 168.32, z_F -5.91), top on the flange underside z_F 0; tooth face underneath rising outward (teeth DOWN onto the drill pinions); 6 tooth ticks normal to the face pointing down, length = whole depth 7.7, at least 12 px; pitch line dashed (Designer 1.5 (a) 3)'
     kind: gear
     axis: Z
-    projection: trapezoid
-    keys: [gear.module, gear.tooth_count, gear.pitch_diameter, gear.pitch_angle, gear.od, gear.toe_tip_r, gear.heel_tip_r, gear.toe_tip_above_tip, gear.heel_tip_above_tip, gear.apex_above_tip, gear.face_width]
+    projection: circle   # 1.5 (c) p5f-B: an axis-Z round part projects to a circle in plan (K5)
+    keys: [gear.module, gear.tooth_count, gear.pitch_diameter, gear.pitch_angle, gear.od, gear.toe_tip_r, gear.heel_tip_r, gear.toe_tip_above_tip, gear.heel_tip_above_tip, gear.apex_above_tip, gear.face_width, pinion.r_toe]
     z_rule: {z_min: tip + gear.toe_tip_above_tip, z_max: tip + drill.cap_top_above_tip}
     place: {r_in: 0, theta: 0, half_width: gear.heel_tip_r, footprint: round}
-    label: {text: 'drill bevel 96 T m 3.5, teeth down; PD', key: gear.pitch_diameter, fmt: .0f}
+    label: {text: 'drill bevel 96 T m 3.5, teeth down; PD', key: gear.pitch_diameter, fmt: .0f, suffix: '(under drill flange)'}
+    label_theta: 120   # 1.5 (c) p5f-B: leaders of the drill-axis rows at least 4 apart (K4 h)
     neighbours:
     - {id: pinion_a, class: N, source: 'tooth mesh, overlap in z by design (drill pinion below the bevel, teeth down)'}
     - {id: pinion_b, class: N, source: 'tooth mesh, overlap in z by design (drill pinion below the bevel, teeth down)'}
     - {id: pinion_c, class: N, source: 'tooth mesh, overlap in z by design (drill pinion below the bevel, teeth down)'}
     - &id001 {use: fixed_g10}
-    sense:
-    - {pred: mirror_about_axis, axis: drill_tube}
-    - {pred: taper, narrows: down, source: teeth face down onto the drill pinions (Quinn H1; TP-2 sense kept)}
-    - {pred: face_rises, toward: outward, source: 'tooth face toe (138.67, z_F -10.50) to heel (168.32, z_F -5.91): dz/dr > 0, apex below at z_F -32'}
+    sense:   # 1.5 (c) p5f-B: side-view predicates (mirror_about_axis, taper down, face_rises) are read in S1, S3 and S6; a plan cannot show z
+    - {pred: ticks_radial, r_in: pinion.r_toe, r_out: "gear.pitch_diameter / 2", count: gear.tooth_count, source: "part_list: dashed tooth ticks on the underside face (sub-artist drill_bevel:ticks); toe pitch point pinion.r_toe to the pitch circle, as the retired gear row (Designer M1 r1 F1); 1.5 (c) p5f-B"}
     chain: []
     moves: true
   - id: iris_bevel
@@ -1188,21 +1189,18 @@ features:
     shape: 'iris bevel ring section per side: ledge r 114 to 137 at z_F 15.91 to 23.91, rim r 137 to the heel at 15.91 to 27.91, tooth rim heel corner (168.32, z_F 33.82) to toe corner (138.67, z_F 38.41), teeth UP onto the iris pinions; R 6.40 arc groove on the underside over the ball; 6 tooth ticks pointing up; pitch line dashed (Designer 1.5 (a) 3)'
     kind: gear
     axis: Z
-    projection: trapezoid
+    projection: circle   # 1.5 (c) p5f-B: an axis-Z round part projects to a circle in plan (K5)
     keys: [gear.iris_underside_above_tip, gear.iris_ledge_top_above_tip, gear.iris_rim_top_above_tip, gear.iris_heel_tip_above_tip, gear.iris_toe_tip_above_tip, gear.iris_ledge_r_in, gear.iris_rim_r_in, gear.toe_tip_r, gear.heel_tip_r, gear.iris_apex_above_tip]
     z_rule: {z_min: tip + gear.iris_underside_above_tip, z_max: tip + gear.iris_toe_tip_above_tip}
     place: {r_in: 0, theta: 0, half_width: gear.heel_tip_r, footprint: round}
     label: {text: 'iris bevel 96 T, teeth up, on the 74-ball race', key: race.ball_count, fmt: d}
+    label_theta: 60   # 1.5 (c) p5f-B: leaders of the drill-axis rows at least 4 apart (K4 h)
     neighbours:
     - {id: iris_pinion_a, class: N, source: 'tooth mesh, overlap in z by design (iris pinion above the bevel, teeth up)'}
     - {id: iris_pinion_b, class: N, source: 'tooth mesh, overlap in z by design (iris pinion above the bevel, teeth up)'}
     - {id: iris_pinion_c, class: N, source: 'tooth mesh, overlap in z by design (iris pinion above the bevel, teeth up)'}
     - *id001
-    sense:
-    - {pred: mirror_about_axis, axis: drill_tube}
-    - {pred: above, of: drill_bevel}
-    - {pred: taper, narrows: up, source: teeth face up onto the iris pinions (Quinn H2)}
-    - {pred: face_rises, toward: inward, source: 'tooth face heel (168.32, z_F 33.82) to toe (138.67, z_F 38.41): dz/dr < 0, apex above at z_F 59.91; predicate value ''inward'' new at 1.5 (Z and B at (c))'}
+    sense: []   # 1.5 (c) p5f-B: side-view predicates (above, below, mirror_about_axis, taper up / down, face_rises) are read in S1, S3 and S6; a plan cannot show z
     chain: []
     moves: true
   - id: stabilizer_ring
@@ -1210,16 +1208,15 @@ features:
     shape: '6061-T6 stabilizer ring r 100 to 165, tip + 78.5 to 98.5, three roller pockets r 100 to 112 at 30 / 150 / 270, removable roller carriers on its top face, hanger bottom nodes at r 140 on 20 mm node blocks (Designer 1.5 (b) FIX 1; Quinn 12.1 R12)'
     kind: cylinder
     axis: Z
-    projection: rectangle
+    projection: circle   # 1.5 (c) p5f-B: an axis-Z round part projects to a circle in plan (K5)
     keys: [stabilizer.position_above_tip, stabilizer.ring_id, stabilizer.ring_od, stabilizer.ring_thickness]
     z_rule: {z_min: tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2, z_max: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2}
     place: {r_in: 0, theta: 0, half_width: stabilizer.ring_od / 2, footprint: round}
-    label: {text: stabilizer ring at tip +, key: stabilizer.position_above_tip, fmt: .1f}
+    label: {text: stabilizer ring at tip +, key: stabilizer.position_above_tip, fmt: .1f, suffix: '(under drill flange)'}
+    label_theta: 240   # 1.5 (c) p5f-B: leaders of the drill-axis rows at least 4 apart (K4 h)
     neighbours:
     - {id: drill_tube, class: N, source: rides on the outer barrel through the three rollers (S6 rows roller_a to _c); bore r 100 over the barrel r 76.2}
-    sense:
-    - {pred: above, of: drill_head}
-    - {pred: below, of: back_cap}
+    sense: []   # 1.5 (c) p5f-B: side-view predicates (above, below, mirror_about_axis, taper up / down, face_rises) are read in S1, S3 and S6; a plan cannot show z
     chain: []
     moves: true
   - id: ring_lobe_a
@@ -1292,7 +1289,6 @@ features:
     - {id: support_box_a, class: C, g_min: 0, source: face on the motor plate}
     - *id001
     sense:
-    - {pred: above, of: motor23_a, source: NEMA 17 above the NEMA 23 on each motor plate (Quinn H4)}
     - {pred: outboard, of: iris_pinion_a}
     chain: []
     moves: true
@@ -1341,7 +1337,7 @@ features:
     place: {r_in: 'sqrt(((ring.ear_s_in + ring.ear_s_out) / 2) * ((ring.ear_s_in + ring.ear_s_out) / 2) + (ring.ear_face_offset + ring.ear_thickness / 2) * (ring.ear_face_offset + ring.ear_thickness / 2)) - ((ring.ear_s_out - ring.ear_s_in) / 2)', r_out: 'sqrt(((ring.ear_s_in + ring.ear_s_out) / 2) * ((ring.ear_s_in + ring.ear_s_out) / 2) + (ring.ear_face_offset + ring.ear_thickness / 2) * (ring.ear_face_offset + ring.ear_thickness / 2)) + ((ring.ear_s_out - ring.ear_s_in) / 2)', theta: 'jackscrew.angle[1] + atand((ring.ear_face_offset + ring.ear_thickness / 2) / ((ring.ear_s_in + ring.ear_s_out) / 2))', half_width: ring.ear_thickness / 2, footprint: radial, rot: '-atand((ring.ear_face_offset + ring.ear_thickness / 2) / ((ring.ear_s_in + ring.ear_s_out) / 2))'}
     label: null
     neighbours:
-    - {id: ring, class: C, g_min: 0, source: one body with the ring plate, kind: one_body}
+    - {id: ring, class: N, source: 'one body with the ring plate (plan: the ear starts inside the ring rim r 230, N as the nut-housing bosses; C on the true section pieces in S3, 1.5 (c) p5f-B)', kind: one_body}
     - {id: carriage_a, class: C, g_min: 0, source: carriage bolted to the ear face}
     - *id001
     sense: []
@@ -1433,7 +1429,6 @@ features:
     - {id: support_box_b, class: C, g_min: 0, source: face on the motor plate}
     - *id001
     sense:
-    - {pred: above, of: motor23_b, source: NEMA 17 above the NEMA 23 on each motor plate (Quinn H4)}
     - {pred: outboard, of: iris_pinion_b}
     chain: []
     moves: true
@@ -1482,7 +1477,7 @@ features:
     place: {r_in: 'sqrt(((ring.ear_s_in + ring.ear_s_out) / 2) * ((ring.ear_s_in + ring.ear_s_out) / 2) + (ring.ear_face_offset + ring.ear_thickness / 2) * (ring.ear_face_offset + ring.ear_thickness / 2)) - ((ring.ear_s_out - ring.ear_s_in) / 2)', r_out: 'sqrt(((ring.ear_s_in + ring.ear_s_out) / 2) * ((ring.ear_s_in + ring.ear_s_out) / 2) + (ring.ear_face_offset + ring.ear_thickness / 2) * (ring.ear_face_offset + ring.ear_thickness / 2)) + ((ring.ear_s_out - ring.ear_s_in) / 2)', theta: 'jackscrew.angle[0] - atand((ring.ear_face_offset + ring.ear_thickness / 2) / ((ring.ear_s_in + ring.ear_s_out) / 2))', half_width: ring.ear_thickness / 2, footprint: radial, rot: 'atand((ring.ear_face_offset + ring.ear_thickness / 2) / ((ring.ear_s_in + ring.ear_s_out) / 2))'}
     label: null
     neighbours:
-    - {id: ring, class: C, g_min: 0, source: one body with the ring plate, kind: one_body}
+    - {id: ring, class: N, source: 'one body with the ring plate (plan: the ear starts inside the ring rim r 230, N as the nut-housing bosses; C on the true section pieces in S3, 1.5 (c) p5f-B)', kind: one_body}
     - {id: carriage_b, class: C, g_min: 0, source: carriage bolted to the ear face}
     - *id001
     sense: []
@@ -1574,7 +1569,6 @@ features:
     - {id: support_box_c, class: C, g_min: 0, source: face on the motor plate}
     - *id001
     sense:
-    - {pred: above, of: motor23_c, source: NEMA 17 above the NEMA 23 on each motor plate (Quinn H4)}
     - {pred: outboard, of: iris_pinion_c}
     chain: []
     moves: true
@@ -1623,7 +1617,7 @@ features:
     place: {r_in: 'sqrt(((ring.ear_s_in + ring.ear_s_out) / 2) * ((ring.ear_s_in + ring.ear_s_out) / 2) + (ring.ear_face_offset + ring.ear_thickness / 2) * (ring.ear_face_offset + ring.ear_thickness / 2)) - ((ring.ear_s_out - ring.ear_s_in) / 2)', r_out: 'sqrt(((ring.ear_s_in + ring.ear_s_out) / 2) * ((ring.ear_s_in + ring.ear_s_out) / 2) + (ring.ear_face_offset + ring.ear_thickness / 2) * (ring.ear_face_offset + ring.ear_thickness / 2)) + ((ring.ear_s_out - ring.ear_s_in) / 2)', theta: 'jackscrew.angle[2] + atand((ring.ear_face_offset + ring.ear_thickness / 2) / ((ring.ear_s_in + ring.ear_s_out) / 2))', half_width: ring.ear_thickness / 2, footprint: radial, rot: '-atand((ring.ear_face_offset + ring.ear_thickness / 2) / ((ring.ear_s_in + ring.ear_s_out) / 2))'}
     label: null
     neighbours:
-    - {id: ring, class: C, g_min: 0, source: one body with the ring plate, kind: one_body}
+    - {id: ring, class: N, source: 'one body with the ring plate (plan: the ear starts inside the ring rim r 230, N as the nut-housing bosses; C on the true section pieces in S3, 1.5 (c) p5f-B)', kind: one_body}
     - {id: carriage_c, class: C, g_min: 0, source: carriage bolted to the ear face}
     - *id001
     sense: []
@@ -1650,11 +1644,12 @@ features:
     shape: 'S355 welded box tie ring, annulus r 200 to 310, 50 high: bottom and top flanges 5 thick (laser-cut annuli), webs 3 thick at r 200 to 203 and r 307 to 310 (closed section, continuous fillet welds); underside frame_upper.top_tie_z (support-box tops at park + top-stop overtravel 5 + 10; clearances 10.00 at the stop, 15.00 at park unchanged); column tops butt-welded to the bottom-flange underside with a 60 x 60 x 4 stub inside the box over each column (rows tie_post_x); the drill passes the opening D400 (31.7 a side); frame top 2097.40 z_S; 16.85 kg, fixed, outside W; per-top restraint 5.12e8 N mm/rad (Designer P2f2 sign-off R5; Design Note 37 addendum after the P2f2 sign-offs, Adopt box ring)'
     kind: plate
     axis: Z
-    projection: rectangle
+    projection: circle   # 1.5 (c) p5f-B: round part, circle in plan (K7 z-contact on the plan outline)
     keys: [frame_upper.top_tie_z, frame_upper.tie_plate_r_in, frame_upper.tie_plate_r_out, frame_upper.tie_box_height, frame_upper.tie_flange_thickness, frame_upper.tie_web_thickness]
     z_rule: {z_min: frame_upper.top_tie_z, z_max: frame_upper.top_tie_z + frame_upper.tie_box_height}
     place: {r_in: 0, theta: 0, half_width: frame_upper.tie_plate_r_out, footprint: round}
     label: {text: box tie ring underside z_A, key: frame_upper.top_tie_z, fmt: .2f}
+    label_theta: 300   # 1.5 (c) p5f-B: leaders of the drill-axis rows at least 4 apart (K4 h)
     neighbours:
     - {id: tie_post_a, class: C, g_min: 0, source: 'column top butt-welded to the bottom-flange underside'}
     - {id: tie_post_b, class: C, g_min: 0, source: 'column top butt-welded to the bottom-flange underside'}
@@ -1701,7 +1696,7 @@ features:
     keys: [drill.tube_od, drill.tube_id, drill.length, drill.head_length]
     z_rule: {z_min: head_top, z_max: drill_top}
     place: {r_in: 0, theta: 0, half_width: drill.tube_od / 2, footprint: round}
-    label: {text: tube OD, key: drill.tube_od, fmt: .1f, suffix: (keep-out basis)}
+    label: {text: tube OD, key: drill.tube_od, fmt: .1f, suffix: '(keep-out basis; under back cap (PSRU housing))'}
     label_theta: 340
     neighbours:
     - {id: back_cap, class: C, g_min: 0, source: barrel in the cap socket}
@@ -1762,7 +1757,7 @@ features:
     keys: [drill.head_od, drill.head_length]
     z_rule: {z_min: tip, z_max: head_top}
     place: {r_in: 0, theta: 0, half_width: "drill.head_od / 2", footprint: round}
-    label: {text: "cutter OD ASSUMED", key: drill.head_od, fmt: ".1f", suffix: "(dotted, under ring gear)"}   # 1.3 P1Rf, Designer FIX D2
+    label: {text: "cutter OD ASSUMED", key: drill.head_od, fmt: ".1f", suffix: "(dotted, under back cap (PSRU housing))"}   # 1.3 P1Rf, Designer FIX D2
     label_theta: 0   # Designer M1 r1 F5
     neighbours: []
     sense: []

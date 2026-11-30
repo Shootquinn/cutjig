@@ -20,6 +20,7 @@ branch deletion where the branch existed; observed results in the step 0 file, s
 import copy
 import json
 import math
+import re
 import shutil
 import sys
 import tempfile
@@ -733,12 +734,13 @@ def term_curved():
 
 
 def stall_second_number():
-    """K4 B (r6 reviewer NOTE on rule (j)): the live S3 with the stall_up literal's second number 282.21 written 283.21."""
+    """K4 B (r6 reviewer NOTE on rule (j)): the live S3 with the stall_up literal's second number (mu 0.2) written 1 higher."""
     def sm(sp):
         for c in sp["load_cases"]["cases"]:
             if c["id"] == "stall_up":
-                c["per_screw"] = c["per_screw"].replace("282.21", "283.21")
-    return _builders()._script_ctx("s3", spec_mut=sm)
+                v = _stall_values(c["per_screw"])   # 1.5 (c) p5f-B: the live second number + 1 (FIX 5: no pre-1.5 literal)
+                c["per_screw"] = c["per_screw"].replace(v[1], f"{float(v[1]) + 1:.2f}", 1)
+    return _s3_fixture(sm)
 
 
 # ======================================================================== P0f: deps (Software Engineer FIX 3, 4; Loftsman FIX 1 to 3)
@@ -840,9 +842,18 @@ def deps_b13_name_only():
 def deps_run_s2():
     """DEPS Z4 (Loftsman P0L FIX 3): a live s2 run writes deps with certifier s1 s1_checks_r8.json and its file
     s1_mass_report_r8.json, each with its SHA-256; N1 (P10f): records from the frozen tree (--docs-dir, _frozen_docs);
-    record to a temporary wip/."""
+    record to a temporary wip/. 1.5 (c) p5f-B (Software Engineer FIX 6): the run reads its spec and script inputs from the
+    frozen tree too (FROZEN s2_spec.yaml and s2_plan.py, the save-point copies the exemption records), so a live S2 spec
+    or script edit cannot reach it; checks_s2.py and the harness stay live."""
     docs, t = _frozen_docs()
-    cs.main(["s2", "--rev", "9", "--docs-dir", str(docs), "--wip-dir", str(t)])
+    live = {(cs.HERE / "s2_spec.yaml").resolve(): FROZEN / "s2_spec.yaml", (cs.HERE / "s2_plan.py").resolve(): FROZEN / "s2_plan.py"}
+    real_spec, real_mod = cs.load_spec, cs.load_module
+    cs.load_spec = lambda p, *a, **k: real_spec(live.get(Path(p).resolve(), p), *a, **k)
+    cs.load_module = lambda p, *a, **k: real_mod(live.get(Path(p).resolve(), p), *a, **k)
+    try:
+        cs.main(["s2", "--rev", "9", "--docs-dir", str(docs), "--wip-dir", str(t)])
+    finally:
+        cs.load_spec, cs.load_module = real_spec, real_mod
     d = json.loads((t / "s2_checks_r9.json").read_text(encoding="utf-8")).get("deps") or {}
     got = [(c.get("sketch"), c.get("path"), c.get("sha256"), tuple((f.get("path"), f.get("sha256")) for f in c.get("files") or []))
            for c in d.get("certifiers") or []]
@@ -1110,32 +1121,68 @@ def k4_l_relief_slant():
 
 # ======================================================================== P0f: rule (j) (Designer FIX J1; Software Engineer FIX 9)
 
+def _s3_fixture(spec_mut):
+    """1.5 (c) p5f-B: a rule (j) control reads the judge itself (sketch_common.load_literal_issues, the K4 rule (j) and
+    load-literal branch) on the live S3 spec with the plant, live keys: the S3 r9 script's label anchor records on the
+    live spec are S3 r10 drawing items, not rule (j) content."""
+    sp = load_spec(SK / "s3_spec.yaml")
+    spec_mut(sp)
+    iss = sc.load_literal_issues(sp, Params())
+    return _res("K4", bool(iss), sc._summ(iss) if iss else "load_cases literals hold (rule (j))", len(iss))
+
+
+def _stall_values(lit):
+    """The numbers of a stall_up per_screw literal before its '(mu ...)' list, as written."""
+    return re.findall(r"\d+(?:\.\d+)?", str(lit).split("(")[0])
+
+
 def _stall(new):
+    """1.5 (c) p5f-B (SE FIX 5): new is a format string over the live literal's two values a and b (the plants keep the
+    live numbers, so only the planted form fires)."""
     def sm(sp):
         for c in sp["load_cases"]["cases"]:
             if c["id"] == "stall_up":
-                c["per_screw"] = new
-    return _builders()._script_ctx("s3", spec_mut=sm)
+                a, b = _stall_values(c["per_screw"])[:2]
+                c["per_screw"] = new.format(a=a, b=b)
+    return _s3_fixture(sm)
 
 
 def stall_no_mu():
-    """K4 B (Designer P0D FIX J1; P0S FIX 9, no mu list): stall_up per_screw written '343.18 / 282.21' (mu list removed)."""
-    return _stall("343.18 / 282.21")
+    """K4 B (Designer P0D FIX J1; P0S FIX 9, no mu list): stall_up per_screw written 'a / b' (mu list removed)."""
+    return _stall("{a} / {b}")
 
 
 def stall_count():
-    """K4 B (P0S FIX 9, value and mu counts differ): stall_up per_screw '343.18 / 282.21 / 250.00 (mu 0.15 / 0.20)'."""
-    return _stall("343.18 / 282.21 / 250.00 (mu 0.15 / 0.20)")
+    """K4 B (P0S FIX 9, value and mu counts differ): stall_up per_screw 'a / b / b (mu 0.15 / 0.20)'."""
+    return _stall("{a} / {b} / {b} (mu 0.15 / 0.20)")
 
 
 def stall_mu_unknown():
-    """K4 B (P0S FIX 9, a mu that is not a thread_mu value): stall_up per_screw '343.18 / 282.21 (mu 0.15 / 0.25)'."""
-    return _stall("343.18 / 282.21 (mu 0.15 / 0.25)")
+    """K4 B (P0S FIX 9, a mu that is not a thread_mu value): stall_up per_screw 'a / b (mu 0.15 / 0.25)'."""
+    return _stall("{a} / {b} (mu 0.15 / 0.25)")
 
 
 def stall_mu_bare():
-    """K4 B (rule (j), malformed mu list): stall_up per_screw '343.18 / 282.21 mu 0.15 / 0.20' (no parentheses)."""
-    return _stall("343.18 / 282.21 mu 0.15 / 0.20")
+    """K4 B (rule (j), malformed mu list): stall_up per_screw 'a / b mu 0.15 / 0.20' (no parentheses)."""
+    return _stall("{a} / {b} mu 0.15 / 0.20")
+
+
+def stall_up_at_holding():
+    """K4 B (1.5 (c) p5f-B, rule (j) torque premise): the stall_up literal's second number (mu 0.2) written at F_stall
+    for the holding torque (loads() F_stall_per_screw), not at its own torque_up (F_stall_up_per_screw). Clean on the
+    pre-change stall_literal_issues, which held every case to the holding torque."""
+    import checks_s3
+    from sketch_loader import Params as _P
+    P = _P()
+    th = checks_s3.loads(P, load_spec(SK / "s3_spec.yaml"))["thread"]
+    hold = next(v["F_stall_per_screw"] for k, v in th.items() if abs(float(k) - 0.2) < 1e-9)
+
+    def sm(sp):
+        for c in sp["load_cases"]["cases"]:
+            if c["id"] == "stall_up":
+                v = _stall_values(c["per_screw"])
+                c["per_screw"] = c["per_screw"].replace(v[1], f"{hold:.2f}", 1)
+    return _s3_fixture(sm)
 
 
 # ======================================================================== P0f: DR4-2 sub-conditions (Software Engineer FIX 8)

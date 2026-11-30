@@ -225,3 +225,53 @@ def k4f3_b_premise_ec_none_alpha():
         a = {k: v for k, v in info["arrow"].items() if k != "color"}
         info["arrow"] = dict(a, edgecolor="none", facecolor="none", alpha=0.5)
     return _r("K4", _sel(_fig_np(case), tag="arrow stroke alpha 0"), "no premise issue")
+
+
+# ======================================================================== 1.5 (c) p5f-B: not_drawn omit: cropped (SE FIX 7 step 1)
+# Premise (sketch_common.cropped_entry_issues): an S3 not_drawn part in the section band may be omitted when the section is
+# cropped at a stated level (z_above, an expression over keys) and the part lies wholly above it; the crop is drawn (no
+# area ink above it). Harness controls on the S3 fixture drawing, the cropped entry's issues only.
+
+CROP_HEAD = "steel-tube column tops and tie plate"
+
+
+def _crop(spec_mut=None, mutate=None):
+    import s3_fixtures as s3
+    c = s3.s3_ctx(spec_mut=spec_mut, mutate=mutate)
+    iss = [i for i in sc.not_drawn_band_issues(sc.axes_context(c, "section"), c) if CROP_HEAD in i]
+    return {"id": "K8", "result": "fail" if iss else "pass", "reason": sc._summ(iss) if iss else "cropped entry holds (k1 to k3)",
+            "n_issues": len(iss)}
+
+
+def _crop_entry(fn):
+    def mut(sp):
+        fn(next(e for e in sp["not_drawn"] if isinstance(e, dict) and str(e.get("part", "")).startswith(CROP_HEAD)))
+    return mut
+
+
+def k8crop_z():
+    """K8 Z: the live S3 entry (tie posts and box tie ring, z_above jackscrew.top_guide_z + profile.height) on the faithful
+    S3 fixture drawing: clean."""
+    return _crop()
+
+
+def k8crop_b1_crop_high():
+    """K8 B (k2): z_above raised by 100: every named row's z_min lies below the crop (tie posts a, b, c and the ring)."""
+    return _crop(spec_mut=_crop_entry(lambda e: e.__setitem__("z_above", f"{e['z_above']} + 100")))
+
+
+def k8crop_b2_ink_above():
+    """K8 B (k3): the screw c line drawn 10 above the crop (one extra Line2D under screw_c's gid): the figure is not
+    cropped there."""
+    from matplotlib.patches import Rectangle
+
+    def m(fig, ax, axi, P, spec, stack, pid):
+        import check_stack
+        z = check_stack.to_shop_floor(P.get("jackscrew.top_guide_z") + P.get("profile.height"), P)
+        sc.draw("screw_c", Rectangle((-207.0, z - 5), 14.0, 15.0, fill=False), ax)
+    return _crop(mutate=m)
+
+
+def k8crop_b3_literal():
+    """K8 B (k1): z_above written as the literal 1995.5: reads no key (R2-6)."""
+    return _crop(spec_mut=_crop_entry(lambda e: e.__setitem__("z_above", 1995.5)))

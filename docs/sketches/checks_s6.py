@@ -88,8 +88,12 @@ def _run(cid, fn, ctx):
 def chain_spec_issues(spec):
     """Every chain link has a pair of two row ids or record ids, a kind in CHAIN_KINDS and at least one certifier whose head
     is in CERT_HEADS; a face link names a face {z} (own certifier S6) or a record certifier. A pair a chain names that is not
-    a row of this spec must have a record certifier or be declared."""
+    a row of this spec must have a record certifier or be declared. 1.5 (c) fix pass: a link of kind declared carries no
+    S1 to S6 certifier (Systems Engineer FIX 5); an S6 face link names face.upper, one of its pair, and in an open chain
+    (chain_closure.open, written load-side first) the main-path upper is the load-side member pair[0] (Topologist
+    TP1.5c-6)."""
     rows = {r["id"] for r in spec.get("features", [])}
+    opened = set((spec.get("chain_closure") or {}).get("open") or [])
     out = []
     for ch, lst in (spec.get("chains") or {}).items():
         if not isinstance(lst, list):
@@ -108,6 +112,18 @@ def chain_spec_issues(spec):
                 out.append(f"chain {ch}: {pr[0]}|{pr[1]} spec error, certifier heads {heads}")
             if "S6" in heads and any(p not in rows for p in pr):
                 out.append(f"chain {ch}: {pr[0]}|{pr[1]} certified by S6 but not both rows are S6 rows")
+            rec_heads = [h for h in heads if h in ("S1", "S2", "S3", "S4", "S6")]
+            if k == "declared" and rec_heads:   # Systems Engineer 1.5 (c) FIX 5: a declared link passes whatever a record says
+                out.append(f"chain {ch}: {pr[0]}|{pr[1]} spec error, kind declared with a {rec_heads[0]} certifier (declared links carry declared text only)")
+            if k == "face" and "S6" in heads:   # Topologist 1.5 (c) TP1.5c-6: the face sense is read, not prose
+                fb = link.get("face") if isinstance(link.get("face"), dict) else {}
+                up = fb.get("upper")
+                if up is None:
+                    out.append(f"chain {ch}: {pr[0]}|{pr[1]} spec error, S6 face link without face.upper (load sense)")
+                elif up not in pr:
+                    out.append(f"chain {ch}: {pr[0]}|{pr[1]} spec error, face.upper {up} not in the pair")
+                elif ch in opened and up != pr[0] and not link.get("branch"):
+                    out.append(f"chain {ch}: {pr[0]}|{pr[1]} load sense, upper {up} is not the load-side member {pr[0]} (open chain written load-side first: F(lower on upper) . z > 0)")
     return out + chain_continuity_issues(spec)
 
 
@@ -260,16 +276,26 @@ def _overlap_u(sa, sb):
     return max([min(a1, b1) - max(a0, b0) for a0, a1 in sa for b0, b1 in sb] or [0.0])
 
 
-def face_issue(PX, PY, z, x, y):
+def face_issue(PX, PY, z, x, y, upper=None):
     """A named axial face at z (z_S): one row has a bottom edge at z (its piece above) and the other a top edge at z (its
-    piece below), overlapping in u by more than TOL_Z (a corner is no seat). Either row may be the upper one."""
-    for up, lo, nu, nl in ((PX, PY, x, y), (PY, PX, y, x)):
+    piece below), overlapping in u by more than TOL_Z (a corner is no seat). With upper (Topologist 1.5 (c) TP1.5c-6,
+    the load sense of the face) the named row must be the one above (its bottom edge at z) and the other below; without
+    upper either row may be the upper one (S6-1 reads the joint geometry only)."""
+    order = ((PX, PY, x, y), (PY, PX, y, x))
+    if upper is not None:
+        order = tuple(o for o in order if o[2] == upper)
+        if not order:
+            return f"face sense: upper {upper!r} is neither {x} nor {y}"
+    for up, lo, nu, nl in order:
         su, sl = _hedges(up, z, "bottom"), _hedges(lo, z, "top")
         if su and sl:
             ov = _overlap_u(su, sl)
             if ov > sc.TOL_Z:
                 return None
             return f"faces of {nu} and {nl} at z {z:.2f} overlap by {ov:.2f} in u (no more than {sc.TOL_Z}: a corner is no seat)"
+    if upper is not None:
+        other = y if upper == x else x
+        return f"face sense: {upper} not above / {other} not below the face z {z:.2f} z_S (no bottom edge of {upper} over a top edge of {other})"
     return f"no pair of a bottom edge and a top edge of {x} and {y} at the face z {z:.2f} z_S"
 
 
@@ -297,11 +323,30 @@ def _pt_poly_dist(p, poly):
     return min(sc._pt_seg(p, poly[i], poly[(i + 1) % n]) for i in range(n))
 
 
+def _contacts(c, polys, r, tol):
+    """Boundary points of polys at distance r from c within tol: per edge, the closest point when it lies within tol of r
+    (a run of arc chords near tangency each gives one)."""
+    out = []
+    for P in polys:
+        for i in range(len(P)):
+            a, b = P[i], P[(i + 1) % len(P)]
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            L2 = dx * dx + dy * dy
+            t = 0.0 if L2 <= 1e-18 else max(0.0, min(1.0, ((c[0] - a[0]) * dx + (c[1] - a[1]) * dy) / L2))
+            q = (a[0] + t * dx, a[1] + t * dy)
+            if abs(math.dist(q, c) - r) <= tol:
+                out.append(q)
+    return out
+
+
 def ball_seat_issue(ctx, ball_row, seat_row, aid=SECTION_AXES):
     """Rolling link through a race ball (row with sub-artist balls): every drawn ball circle on the +u side sits on the seat
     row's drawn groove: the ball centre lies outside every seat piece and the least distance from the centre to a seat piece
     boundary equals the ball radius within TOL_C (tangent; penetration or a gap fails). The groove surfaces are the
-    section-piece types section_poly (V) and section_arc (arc notch) (sketch_common.groove_section_polys)."""
+    section-piece types section_poly (V) and section_arc (arc notch) (sketch_common.groove_section_polys).
+    1.5 (c) Topologist TP1.5c-3 (contact sense): the contacts are the seat boundary points at distance r from the centre o
+    (within TOL_C); every contact c has sign((c - o) . z) = the groove's seat side (sketch_common.groove_seat_side: V -1,
+    arc open underside +1); a V seat has contacts with (c - o) . r of both signs (one on each flank)."""
     ax, _ = _ax(ctx, aid)
     balls = [a for a in sc.tagged(ax).get(f"{ball_row}:balls", []) if hasattr(a, "center")]
     if not balls:
@@ -309,6 +354,11 @@ def ball_seat_issue(ctx, ball_row, seat_row, aid=SECTION_AXES):
     seat = sc.pieces(ax, seat_row)
     if not seat:
         raise Absent(f"{seat_row} not drawn in Axes {aid}")
+    srow = _rows(ctx).get(seat_row) or {}
+    try:
+        side = sc.groove_seat_side(srow)
+    except ValueError as e:
+        return f"{seat_row}: spec error, {e}"
     out = []
     for b in balls:
         (cx, cz), r = b.center, b.radius
@@ -322,6 +372,18 @@ def ball_seat_issue(ctx, ball_row, seat_row, aid=SECTION_AXES):
         if d is None or abs(d - r) > sc.TOL_C:
             out.append(f"ball of {ball_row} (r {r:.2f}) to {seat_row}: least distance {d if d is None else round(d, 3)} "
                        f"({'penetrates the seat' if d is not None and d < r else 'clear of the seat'}; groove not drawn as its section piece)")
+            continue
+        if side is None:
+            out.append(f"ball of {ball_row} to {seat_row}: seat row has no groove type (section_poly or section_arc), contact sense unread")
+            continue
+        cs_ = _contacts((cx, cz), near, r, sc.TOL_C)
+        wrong = [q for q in cs_ if (q[1] - cz) * side <= 0]
+        if wrong:
+            out.append(f"ball of {ball_row} to {seat_row}: contact at z {wrong[0][1] - cz:+.2f} from the centre, seat side {'+' if side > 0 else '-'}")
+        if srow.get("section_poly"):
+            flanks = {1 if q[0] - cx > sc.TOL_Z else -1 if q[0] - cx < -sc.TOL_Z else 0 for q in cs_} - {0}
+            if len(flanks) < 2:
+                out.append(f"ball of {ball_row} to {seat_row}: V seat contacts on {len(flanks)} flank(s)")
     return "; ".join(out) or None
 
 
@@ -498,7 +560,8 @@ def _s6_cert(ctx, link, text):
             fz = _face_of(ctx, link, x, y)
             if fz is None:
                 return False, f"S6 face link names no face z ({x} -> {y})"
-            why = face_issue(PX, PY, _zS(ctx, fz), pr[0], pr[1])
+            up = (link.get("face") or {}).get("upper") if isinstance(link.get("face"), dict) else None
+            why = face_issue(PX, PY, _zS(ctx, fz), pr[0], pr[1], upper=up)
             return (why is None), (f"S6 {aid} face: {why}" if why else None)
         d, area = _touch(PX, PY)
         if d is not None and (d <= sc.TOL_C or area > sc.TOL_AREA):
@@ -714,11 +777,14 @@ def _pitch_line(ctx, fid):
 
 
 def _tooth_face(ctx, fid, body_z):
-    """The two vertices of the drawn +u gear section piece off the body plane body_z (the tooth corners), sorted by r."""
+    """The two vertices of the drawn +u tooth-rim piece off the body plane body_z (the tooth corners), sorted by r. The
+    tooth piece is the one whose off-plane corners include one at r = gear.toe_tip_r within TOL_Z (Topologist 1.5 (c)
+    TP1.5c-2: chosen by its toe corner, so a ledge or rim rectangle drawn before or after it is never read)."""
+    toe = abs(ctx.P.get("gear.toe_tip_r"))
     for Q in _plus_u(_pieces(ctx, fid)):
         off = [v for v in Q if abs(v[1] - body_z) > sc.TOL_Z]
         on = [v for v in Q if abs(v[1] - body_z) <= sc.TOL_Z]
-        if len(off) == 2 and len(on) == 2:
+        if len(off) == 2 and len(on) == 2 and any(abs(abs(v[0]) - toe) <= sc.TOL_Z for v in off):
             return sorted(off)
     return None
 
@@ -1016,6 +1082,23 @@ def _s3_loads(ctx):
     return m.loads(ctx.P, load_spec(p))
 
 
+def spin_text(ctx):
+    """RPT s6_spin (Topologist 1.5 (c) TP1.5c-5): per set, dz = z of the drawn pinion pitch line's heel end (the pitch
+    contact) - the drawn pinion axis z (outline centre); w_p / w_g = -R / dz about the outward radial axis, R the gear
+    pitch radius. Reported only."""
+    R = ctx.P.get("gear.pitch_diameter") / 2
+    out = []
+    for name, pin in (("drill", "pinion_c"), ("iris", "iris_pinion_c")):
+        try:
+            pl = _pitch_line(ctx, pin)
+        except Absent:
+            return None
+        heel = max(pl, key=lambda v: abs(v[0]))
+        dz = heel[1] - _centre_z(_pieces(ctx, pin))
+        out.append(f"{name} set dz {dz:+.2f}, w_p / w_g {-R / dz:+.2f}")
+    return "; ".join(out) + " (about the outward radial axis)"
+
+
 def reported(ctx):
     """RPT values: key-only items from the overlay and the S3 load table (checks_s3.loads, the computing function);
     needs_drawing items from the drawn rows, 'not drawn' when the figure lacks them (the stub)."""
@@ -1088,6 +1171,8 @@ def reported(ctx):
         top = max(hi) if hi else None
         put("s6_highest", f"highest moving point at park {top[0]:.2f} z_S ({top[1]}); frame top {ctx.stack['poses']['park']['features']['top_tie_plate']['z_max']:.2f} z_S" if top else None,
             "check_stack park features (parts only)")
+        put("s6_spin", spin_text(ctx), "drawn pitch sub-artists of pinion_c and iris_pinion_c (pitch contact z) and the drawn pinion axis "
+            "(outline centre); R gear.pitch_diameter / 2 (Topologist 1.5 (c) TP1.5c-5)", "MEASURED")
         put("s6_f6", spec_items.get("s6_f6", {}).get("text"), "Designer 1.5 (a) section 6 (DECLARED)", "DECLARED")
         put("s6_clearances", spec_items.get("s6_clearances", {}).get("text"), "drawn K7 measure at (d) (DECLARED values from the dry runs)", "DECLARED")
     else:

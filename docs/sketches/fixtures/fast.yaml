@@ -51,6 +51,7 @@ fast:
   - S2-2-B1
   - S2-3-Z
   - S2-3-B1
+  - S2-3-B2
   - S2-4-Z
   - S2-4-B1
   - S2-5a-Z
@@ -137,3 +138,9 @@ fast:
   - S6-FULL
   - K8AZ-Z
   - K8AZ-B
+  - FACE-Z
+  - FACE-B
+  - K5ADM-Z
+  - K5ADM-B2
+  - S6-VERD
+  - S6-VERD-B

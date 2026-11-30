@@ -806,8 +806,11 @@ def k8_b11():
 
 
 def _ring_on_tube(shift=None):
-    """TP-9 ring_on_tube (Designer 1.1 (a) section 6): bearing clears_above drill_head, gear top_within drill_tube.
-    shift: {fid: dz} moves one drawn row (the planted defect); the stack is unchanged."""
+    """TP-9 ring_on_tube (Designer 1.1 (a) section 6): a ring-side part riding on the tube clears_above drill_head and its
+    top is top_within drill_tube. 1.5 (c) p5f-B: re-based from the retired bearing and ring gear rows (the ring now stands
+    above the drill top) onto their successor on the tube, the stabilizer ring (stabilizer.* keys, true section r
+    ring_id / 2 to ring_od / 2), which carries both predicates. shift: {fid: dz} moves one drawn row (the planted defect);
+    the stack is unchanged."""
     P = Params()
     on_axis = lambda w: {"r_in": 0, "theta": 0, "half_width": w, "footprint": "round"}  # noqa: E731
     zr = lambda a, b: {"z_min": a, "z_max": b}  # noqa: E731
@@ -816,12 +819,10 @@ def _ring_on_tube(shift=None):
          "keys": ["drill.head_od", "drill.head_length"], "z_rule": zr("tip", "head_top"), "place": on_axis("drill.head_od / 2")},
         {"id": "drill_tube", "name": "drill tube", "kind": "cylinder", "axis": "Z", "projection": "rectangle",
          "keys": ["drill.tube_od"], "z_rule": zr("head_top", "drill_top"), "place": on_axis("drill.tube_od / 2")},
-        {"id": "bearing", "name": "bearing", "kind": "cylinder", "axis": "Z", "projection": "rectangle",
-         "keys": ["bearing.height", "bearing.od"], "z_rule": zr("ring_top - bearing.height", "ring_top"),
-         "sense": [{"pred": "clears_above", "of": "drill_head"}]},
-        {"id": "gear", "name": "ring gear", "kind": "gear", "axis": "Z", "projection": "trapezoid",
-         "keys": ["gear.bore", "gear.pitch_diameter"], "z_rule": zr("ring_top", "gear_top"),
-         "sense": [{"pred": "top_within", "of": "drill_tube"}]},
+        {"id": "stabilizer_ring", "name": "stabilizer ring", "kind": "cylinder", "axis": "Z", "projection": "rectangle",
+         "keys": ["stabilizer.position_above_tip", "stabilizer.ring_thickness", "stabilizer.ring_id", "stabilizer.ring_od"],
+         "z_rule": zr("tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2", "tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2"),
+         "sense": [{"pred": "clears_above", "of": "drill_head"}, {"pred": "top_within", "of": "drill_tube"}]},
     ]
     spec = {"sketch": "ring_on_tube", "view": "side_xz", "poses": [{"id": "capture_end", "tip_z": "stop.height_z"}], "features": rows}
     stack = check_stack.evaluate_spec(P, spec)
@@ -831,35 +832,31 @@ def _ring_on_tube(shift=None):
         fid = row["id"]
         dz = (shift or {}).get(fid, 0)
         z0, z1 = f[fid]["z_min"] + dz, f[fid]["z_max"] + dz
-        if fid == "gear":
-            sc.draw_gear_section(ax, fid, P.get("gear.bore") / 2, P.get("gear.pitch_diameter") / 2, z0, z1, (z1 - z0) / 2)
-        elif fid == "bearing":
+        if fid == "stabilizer_ring":
             for s in (-1, 1):
-                sc.draw_rect(ax, fid, s * P.get("bearing.bore") / 2, s * P.get("bearing.od") / 2, z0, z1)
+                sc.draw_rect(ax, fid, s * P.get("stabilizer.ring_id") / 2, s * P.get("stabilizer.ring_od") / 2, z0, z1)
         else:
             x0, x1 = f[fid]["place"]["x"]
             sc.draw_rect(ax, fid, x0, x1, z0, z1)
     sc.finish_axes(ax)
-    return _ctx(P, spec, {"capture_end": fig})
+    return _ctx(P, spec, {"capture_end": fig}), f
 
 
 def k8_z3():
-    return _ring_on_tube()
+    return _ring_on_tube()[0]
 
 
 def k8_b12():
-    """Bearing (ring assembly) slid down onto the drill head: its bottom 5 mm below the head top."""
-    P = Params()
-    drop = P.get("ring.position_above_tip") - (P.get("bearing.height") - P.get("ring.thickness")) - P.get("drill.head_length") + 5
-    return _ring_on_tube({"bearing": -drop})
+    """Stabilizer ring (ring-side part on the tube) slid down onto the drill head: its bottom 5 mm below the head top
+    (1.5 (c) p5f-B: was the retired bearing row)."""
+    f = _ring_on_tube()[1]
+    return _ring_on_tube({"stabilizer_ring": -(f["stabilizer_ring"]["z_min"] - f["drill_head"]["z_max"] + 5)})[0]
 
 
 def k8_b13():
-    """Gear drawn 5 mm above the tube top (ring assembly off the drill end)."""
-    P = Params()
-    s = check_stack.evaluate_spec(P, {"poses": [{"id": "x", "tip_z": "stop.height_z"}], "features": [], "view": "side_xz"})
-    v = s["poses"]["x"]["vars_z_A"]
-    return _ring_on_tube({"gear": v["drill_top"] - v["gear_top"] + 5})
+    """Stabilizer ring drawn 5 mm above the tube top (off the drill end; 1.5 (c) p5f-B: was the retired ring gear row)."""
+    f = _ring_on_tube()[1]
+    return _ring_on_tube({"stabilizer_ring": f["drill_tube"]["z_max"] - f["stabilizer_ring"]["z_max"] + 5})[0]
 
 
 # ---------------------------------------------------------------- K9
@@ -939,6 +936,53 @@ def _draw_section(ax, P, spec, stack, pid, row, z0, z1):
             sc.draw_rect(ax, fid, s * r0, s * r1, lo, hi)
 
 
+R15_DRILL_ROWS = ("drill_flange", "drill_bevel", "iris_bevel")
+
+
+def r15_half_pieces(P, fid):
+    """1.5 (c) p5f-B (SE FIX 7 step 3): the true half-sections (r, z above the tip) of the 1.5 drill-axis rows from their
+    keys, as the spec shape text states them. drill_flange: disc r rod_bore / 2 to gear.heel_tip_r from the cap top to
+    the flange top, pilot lip r cap_od / 2 to + flange_pilot_wall down flange_pilot_depth. drill_bevel: the four-vertex
+    tooth rim toe corner (gear.toe_tip_r, toe_tip_above_tip), heel corner (gear.heel_tip_r, heel_tip_above_tip), top on
+    the flange underside. iris_bevel: ledge (iris_ledge_r_in to iris_rim_r_in), rim (iris_rim_r_in to the heel) and the
+    tooth rim from the rim top to the heel corner (heel_tip_r, iris_heel_tip_above_tip) and toe corner (toe_tip_r,
+    iris_toe_tip_above_tip). None for any other row."""
+    g = P.get
+    if fid == "drill_flange":
+        ct = g("drill.cap_top_above_tip")
+        r_lip = g("drill.cap_od") / 2
+        return [[(g("drill.rod_bore") / 2, ct), (g("gear.heel_tip_r"), ct), (g("gear.heel_tip_r"), g("drill.flange_top_above_tip")),
+                 (g("drill.rod_bore") / 2, g("drill.flange_top_above_tip"))],
+                [(r_lip, ct - g("drill.flange_pilot_depth")), (r_lip + g("drill.flange_pilot_wall"), ct - g("drill.flange_pilot_depth")),
+                 (r_lip + g("drill.flange_pilot_wall"), ct), (r_lip, ct)]]
+    if fid == "drill_bevel":
+        ct, toe, heel = g("drill.cap_top_above_tip"), g("gear.toe_tip_r"), g("gear.heel_tip_r")
+        return [[(toe, g("gear.toe_tip_above_tip")), (heel, g("gear.heel_tip_above_tip")), (heel, ct), (toe, ct)]]
+    if fid == "iris_bevel":
+        z0, zl, zr = g("gear.iris_underside_above_tip"), g("gear.iris_ledge_top_above_tip"), g("gear.iris_rim_top_above_tip")
+        r_l, r_r, toe, heel = g("gear.iris_ledge_r_in"), g("gear.iris_rim_r_in"), g("gear.toe_tip_r"), g("gear.heel_tip_r")
+        return [[(r_l, z0), (r_r, z0), (r_r, zl), (r_l, zl)],
+                [(r_r, z0), (heel, z0), (heel, zr), (r_r, zr)],
+                [(toe, zr), (heel, zr), (heel, g("gear.iris_heel_tip_above_tip")), (toe, g("gear.iris_toe_tip_above_tip"))]]
+    return None
+
+
+def draw_r15_side(ax, P, pr, fid, f):
+    """Draw the r15_half_pieces of row fid mirrored about the drill axis in a side or section frame (x, z_S), moved by
+    any plant shift of the drawn record f (z: drawn z_min minus the keyed z_min; x: the drawn place x centre). Returns
+    True when the row is one of R15_DRILL_ROWS."""
+    half = r15_half_pieces(P, fid)
+    if half is None:
+        return False
+    tip = pr["tip_z_S"]
+    dz = f["z_min"] - (tip + min(z for pc in half for _, z in pc))
+    dx = sum(f["place"]["x"]) / 2 if f.get("place") else 0.0
+    for pc in half:
+        for s in (-1, 1):
+            sc.draw(fid, Polygon([(dx + s * r, tip + z + dz) for r, z in pc], closed=True, fill=False), ax)
+    return True
+
+
 def _s1_draw_pose(P, spec, stack, pid):
     fig, ax = sc.setup_figure(spec["view"], title=f"S1 full draw, pose {pid}")
     feats = stack["poses"][pid]["features"]
@@ -964,6 +1008,8 @@ def _s1_draw_pose(P, spec, stack, pid):
             # r3: a placed line (pinion centreline) runs over its projected x; else over its depth band or the footprint
             x0, x1 = f["place"]["x"] if f.get("place") else (f["depth"] if f.get("depth") else (-half_fp, half_fp))
             sc.draw_hline(ax, fid, x0, x1, z0)
+            continue
+        if draw_r15_side(ax, P, stack["poses"][pid], fid, f):   # 1.5 (c) p5f-B: flange, drill and iris bevels in true section
             continue
         if row["kind"] == "gear" and row.get("axis") == "Z":
             r_out = P.get("gear.od") / 2 if P.has("gear.od") else P.get("gear.pitch_diameter") / 2
@@ -1042,8 +1088,16 @@ def s1_4_b1():
 
 
 def s1_5b_b1():
-    """FIX 1 (Loftsman): collar ring drawn 133 high at capture_end, bearing bottom 9 above the collar top (g_min 10)."""
-    return _s1_ctx({("capture_end", "collar"): (133, 133)})
+    """FIX 1 (Loftsman); 1.5 (c) p5f-B re-plant: the S1 stabilizer ring carries its bore (section r ring_id / 2 to ring_od /
+    2), so it clears the collar, wing nut and holder radially (all inside r 100); the S1-5b parts under its annulus are
+    the receiver shoulder (to r 100) and the base plate. Plant: the stabilizer ring drawn lowered at capture_end to 3.50
+    above the highest drawn receiver piece reaching the ring bore (the shoulder top), g_min 10; the stack unchanged."""
+    c0 = _s1_ctx()
+    ax = c0.figs["capture_end"].axes[0]
+    bore = Params().get("stabilizer.ring_id") / 2
+    top = max(max(p[1] for p in pc) for pc in sc.pieces(ax, "receiver") if max(abs(p[0]) for p in pc) >= bore - 1e-6)
+    d = min(p[1] for pc in sc.pieces(ax, "stabilizer_ring") for p in pc) - top - 3.5
+    return _s1_ctx({("capture_end", "stabilizer_ring"): (-d, -d)})
 
 
 def k7_b12():
@@ -1343,19 +1397,17 @@ def k4_b6():
 
 
 def k8_b17():
-    """1.2 (b) B (detail 1 common (h)): guide_tie_a (plan_poly row, no place) drawn 10 wider at each end in x; the
-    plan_poly extent is unchanged. Premise check of the plan_poly footprint in K7 plan-contact and plan-separated."""
-    return _widen("guide_tie_a", 10)
+    """1.2 (b) B (detail 1 common (h)): the plan_poly row with no place drawn 10 wider at each end in x; the plan_poly
+    extent is unchanged. Premise check of the plan_poly footprint in K7 plan-contact and plan-separated. 1.5 (c) p5f-B
+    re-plant: descent_arm (the guide ties are retired; descent_arm is the S1 plan_poly row with no place)."""
+    return _widen("descent_arm", 10)
 
 
 def k7_b21():
-    """1.2 (b) B (Designer 1.2 (b) Correction 1): guide_tie_a strip run to the member centre (stop_at removed), drawn
-    faithfully. The tie end lies inside the 60 x 60 member square, so tie|frame_upper_b C overlaps in plan at every pose."""
-    def mut(r):
-        st = dict(r["plan_poly"][0]["strip"])
-        st.pop("stop_at")
-        r["plan_poly"] = [{"strip": st}]
-    return _s1_ctx(spec_mut=_mut_row("guide_tie_a", mut))
+    """1.2 (b) B (Designer 1.2 (b) Correction 1), 1.5 (c) p5f-B re-plant (the guide ties are retired; successor rail_a): the
+    rail a footprint half-width guide.rail_height / 2 + 5, drawn faithfully. The rail then runs 5 into the member face, so
+    rail_a|frame_upper_a C overlaps in plan at every pose, and ring_ear_a|rail_a G is short in plan."""
+    return _s1_ctx(spec_mut=_mut_row("rail_a", lambda r: r.__setitem__("place", dict(r["place"], half_width="guide.rail_height / 2 + 5"))))
 
 
 def s1_full_draw():
@@ -1404,6 +1456,12 @@ def _s2_draw_row(ax, P, spec, stack, pid, row):
         return
     if row.get("section") and not f.get("place"):
         a, b = sorted(ev(e) for e in row["section"])
+        sc.draw(fid, Annulus((0, 0), b, b - a, fill=False) if a > 0 else Circle((0, 0), b, fill=False), ax)
+        return
+    pl0 = f.get("place") or {}
+    if row.get("section") and isinstance(row["section"][0], (list, tuple)) and pl0.get("footprint") == "round" \
+            and abs(pl0.get("r_c", 1.0)) < 1e-9:   # 1.5 (c) p5f-B: a piecewise revolve on the axis (box tie ring) in plan
+        a, b = min(ev(pc[0]) for pc in row["section"]), max(ev(pc[1]) for pc in row["section"])
         sc.draw(fid, Annulus((0, 0), b, b - a, fill=False) if a > 0 else Circle((0, 0), b, fill=False), ax)
         return
     if f.get("plan_pieces"):
@@ -1571,8 +1629,9 @@ def _shift(c, fid, dx, dy):
 # K4 (figure note, detail 1 common (b) second clause; Designer 1.2 (b) FIX 3)
 
 def k4_b4():
-    """Figure note drawn without the LM20UU bushing (the spec figure_note and not_drawn unchanged)."""
-    note = load_spec(S2_SPEC)["plan_figure"]["figure_note"].replace("; LM20UU bushing (inside housing and lug)", "")
+    """Figure note drawn without the power-off hold device (the spec figure_note and not_drawn unchanged; 1.5 (c) p5f-B:
+    the LM20UU bushing entry is retired)."""
+    note = load_spec(S2_SPEC)["plan_figure"]["figure_note"].replace("; power-off hold device (Step 2)", "")
     return _s2_ctx(note=note)
 
 
@@ -1783,13 +1842,15 @@ def k8_b20():
     def fn(c):
         pl = _s2_place(c, "motor23_a")
         return [Polygon(check_stack.radial_corners(pl["r_in"], pl["r_out"], pl["theta"], pl["half_width"] + 10), closed=True, fill=False)]
-    return _s2_replace(_s2_ctx(), "motor23_a", fn)
+    return _s2_replace(_s2_ctx(), "motor23_a", fn, render=True)   # 1.5 (c) p5f-B: motor23_a is partly under motor17_a
 
 
 def k8_b21():
-    """Outboard (radial form): NEMA 23 c placed inboard of its pinion (motor23_c r 20 to 96, drawn faithfully)."""
+    """Outboard (radial form): NEMA 23 c placed inboard of its pinion, ending at the pinion toe (motor23_c r
+    pinion.r_toe_tip - pinion.motor_length to pinion.r_toe_tip, drawn faithfully; 1.5 (c) p5f-B: re-based on the toe key,
+    the motor plate moved out to r 257.83 at 1.5)."""
     return _s2_ctx(spec_mut=_mut_row("motor23_c", lambda r: r.__setitem__(
-        "place", dict(r["place"], r_in="pinion.motor_r_in - 122", r_out="pinion.motor_r_in - 122 + pinion.motor_length"))))
+        "place", dict(r["place"], r_in="pinion.r_toe_tip - pinion.motor_length", r_out="pinion.r_toe_tip"))))
 
 
 def k8_b22():
@@ -1820,20 +1881,20 @@ def _annulus_row(fid, d_in=0.0, d_out=0.0):
         a, b = sorted(check_stack.eval_expr(e, c.P, names) for e in row["section"])
         a, b = a + d_in, b + d_out
         return [Annulus((0, 0), b, b - a, fill=False)]
-    return _s2_replace(_s2_ctx(), fid, fn)
+    return _s2_replace(_s2_ctx(), fid, fn, render=True)   # 1.5 (c) p5f-B: the ring is partly covered (the retired gear was not)
 
 
 def k8_b25():
-    """SW 1.2 (c) FIX 1 (4g annulus containment): gear drawn with outer radius OD / 2 + 5 (section r 90 to 126.32)."""
-    return _annulus_row("gear", d_out=5)
+    """SW 1.2 (c) FIX 1 (4g annulus containment): ring drawn with outer radius ring.r_base + 5 (section r
+    ring.clearance_bore / 2 to ring.r_base); 1.5 (c) p5f-B: re-planted from the retired gear row on the ring, the S2 section
+    annulus row."""
+    return _annulus_row("ring", d_out=5)
 
 
 def k8_b26():
-    """SW 1.2 (c) FIX 1 (4g annulus containment): bearing drawn with its bore radius 5 under its section."""
-    c = _annulus_row("bearing", d_in=-5)
-    for a in sc.tagged(_s2_ax(c)).get("bearing", []):   # r2: the bearing is hidden under the gear and hub (K8 cover)
-        a.set_linestyle("--")
-    return c
+    """SW 1.2 (c) FIX 1 (4g annulus containment): ring drawn with its bore radius 5 under its section (ring.clearance_bore
+    / 2 - 5); 1.5 (c) p5f-B: re-planted from the retired bearing row on the ring, the S2 section annulus row."""
+    return _annulus_row("ring", d_in=-5)
 
 
 def k8_b27():
@@ -2317,22 +2378,37 @@ def prebuild_failed(name):
             p.with_suffix(".failed").write_text(f"prebuild {name} failed", encoding="utf-8")
 
 
+RECORD_SPECS = {"s1": (HERE / "deps_tree" / "s1_spec_r10.yaml", HERE / "deps_tree" / "proposed_params_r10.yaml"),
+                "s2": (HERE / "deps_tree" / "s2_spec_r11.yaml", HERE / "deps_tree" / "proposed_params_r10.yaml")}
+"""1.5 (c) p5f-B (Software Engineer FIX 7 step 3): the spec and overlay a script-drawn control reads when the accepted script
+cannot draw the live spec. s1: the S1 r10 inputs of record (byte copies: s1_spec.yaml SHA-256 2ee60503fb3b..., the spec
+deps of s1_checks_r10.json; proposed_params.yaml b2488c014c25..., its files_sha256; params.yaml is unchanged since r10);
+s1_side_poses.py (r10) draws the retired drill_top_block row, which the 1.5 spec no longer has (KeyError). s2: the S2 r11
+inputs of record (s2_spec.yaml SHA-256 0777e4232c46..., the spec deps of s2_checks_r11.json; the same overlay, its
+files_sha256); s2_plan.py (r11) draws none of the 1.5 rows' plan forms (bevel ticks, box tie ring).
+S3 has no entry: its K8 not_drawn bands read the live S2 spec and keys (rows_s2), which the r9 inputs do not hold. A
+script-drawn control then reads the drawing of record and its plants keep their rows (gear, bearing, guide ties). Drop each entry when
+S1 r11 / S2 r12 is accepted and re-plant those controls on the successor rows."""
+
+
 def _script_ctx(s, spec_mut=None, script_paths=None):
     """Live sketch drawn by its own script (s1_side_poses.py or s2_plan.py build), the drawing of record. With no
-    spec_mut the drawing comes from draw_cache (one build per worker, a fresh copy per call)."""
+    spec_mut the drawing comes from draw_cache (one build per worker, a fresh copy per call). The spec is the live one,
+    or the RECORD_SPECS copy for a sketch whose accepted script predates the live spec."""
     import importlib
     name = {"s1": "s1_side_poses", "s2": "s2_plan", "s3": "s3_jackscrew_section", "s4": "s4_base_section"}[s]
     mod = importlib.import_module(name)
+    spec_path, overlay = RECORD_SPECS.get(s, (HERE.parent / f"{s}_spec.yaml", None))
 
     def make():
-        P = Params()
-        spec = load_spec(HERE.parent / f"{s}_spec.yaml")
+        P = Params(None, overlay)
+        spec = load_spec(spec_path)
         if spec_mut:
             spec_mut(spec)
         stack = check_stack.evaluate_spec(P, spec)
         return P, spec, stack, mod.build(P, spec, stack)
     if spec_mut is None:
-        P, spec, stack, figs = draw_cache(f"script {s}", [HERE.parent / f"{s}_spec.yaml", HERE.parent / f"{name}.py"], make, mods=(mod,))
+        P, spec, stack, figs = draw_cache(f"script {s}", [spec_path, HERE.parent / f"{name}.py"] + ([overlay] if overlay else []), make, mods=(mod,))
     else:
         P, spec, stack, figs = _timed(make)
     paths = [HERE.parent / f"{name}.py"] if script_paths is None else script_paths
@@ -2407,21 +2483,26 @@ def k4_b8():
 
 # K5 tick admission and K9 sub-gid (Designer M1 r1 F1)
 
+TICK_ROW = "drill_bevel"
+"""1.5 (c) p5f-B (SE FIX 7 step 3): the S2 row carrying ticks_radial and the :ticks sub-artist; successor of the retired
+ring gear row (S2 part_list: drill bevel with dashed tooth ticks on the underside face)."""
+
+
 def _gear_ticks_pr(c):
-    return next(p for p in next(r for r in c.spec["features"] if r["id"] == "gear")["sense"] if p["pred"] == "ticks_radial")
+    return next(p for p in next(r for r in c.spec["features"] if r["id"] == TICK_ROW)["sense"] if p["pred"] == "ticks_radial")
 
 
 def _replace_ticks(c, artists):
     ax = _s2_ax(c)
-    for a in sc.tagged(ax).get("gear" + sc.TICKS_SUFFIX, []):
+    for a in sc.tagged(ax).get(TICK_ROW + sc.TICKS_SUFFIX, []):
         a.remove()
     for a in artists:
-        sc.draw("gear" + sc.TICKS_SUFFIX, a, ax)
+        sc.draw(TICK_ROW + sc.TICKS_SUFFIX, a, ax)
     return c
 
 
 def k5_b14():
-    """Gear ticks drawn as one Line2D under gid gear:ticks (not a LineCollection)."""
+    """Bevel ticks drawn as one Line2D under gid drill_bevel:ticks (not a LineCollection)."""
     c = _s2_ctx()
     segs = _ticks(c.P, _gear_ticks_pr(c)).get_segments()
     xs, ys = [], []
@@ -2432,29 +2513,29 @@ def k5_b14():
 
 
 def k5_b15():
-    """Gear ticks drawn while the gear row carries no ticks_radial predicate (premise unenforced)."""
+    """Bevel ticks drawn while the drill_bevel row carries no ticks_radial predicate (premise unenforced)."""
     pr = {}
 
     def mut(spec):
-        row = next(r for r in spec["features"] if r["id"] == "gear")
+        row = next(r for r in spec["features"] if r["id"] == TICK_ROW)
         pr.update(next(p for p in row["sense"] if p["pred"] == "ticks_radial"))
         row["sense"] = []
     c = _s2_ctx(spec_mut=mut)
-    sc.draw("gear" + sc.TICKS_SUFFIX, _ticks(c.P, pr), _s2_ax(c))
+    sc.draw(TICK_ROW + sc.TICKS_SUFFIX, _ticks(c.P, pr), _s2_ax(c))
     return c
 
 
 def k5_b16():
-    """Two tick LineCollections under gear:ticks (the set drawn twice)."""
+    """Two tick LineCollections under drill_bevel:ticks (the set drawn twice)."""
     c = _s2_ctx()
-    sc.draw("gear" + sc.TICKS_SUFFIX, _ticks(c.P, _gear_ticks_pr(c)), _s2_ax(c))
+    sc.draw(TICK_ROW + sc.TICKS_SUFFIX, _ticks(c.P, _gear_ticks_pr(c)), _s2_ax(c))
     return c
 
 
 def k9_b6():
-    """A tick sub-artist under gid gear2:ticks, a row the spec does not have."""
+    """A tick sub-artist under gid drill_bevel2:ticks, a row the spec does not have."""
     c = _s2_ctx()
-    sc.draw("gear2" + sc.TICKS_SUFFIX, _ticks(c.P, _gear_ticks_pr(c)), _s2_ax(c))
+    sc.draw(TICK_ROW + "2" + sc.TICKS_SUFFIX, _ticks(c.P, _gear_ticks_pr(c)), _s2_ax(c))
     return c
 
 
@@ -2467,7 +2548,7 @@ def k8_b29():
 
 
 def k8_b30():
-    """Tick 0 runs 5 past the heel (r_out gear.pitch_diameter / 2 + 5); the other ticks as drawn."""
+    """Tick 0 runs 5 past the pitch circle (r_out gear.pitch_diameter / 2 + 5); the other ticks as drawn."""
     c = _s2_ctx()
     pr = _gear_ticks_pr(c)
     segs = [list(s) for s in _ticks(c.P, pr).get_segments()]
@@ -2543,12 +2624,19 @@ def k7_b32():
 
 
 def k7_b33():
-    """pinion_a/_b/_c|gear_hub declared G g_min 6 (toe gap 5.22): short at every pose."""
+    """1.5 (c) p5f-B re-plant (gear_hub retired): iris_pinion_a|frame_upper_c declared G with g_min = their plan footprint
+    distance + 5 (pose-independent: the member is fixed, the pinion moves in z): short by 5.000 at every pose."""
+    c0 = _s2_ctx()
+    pid = _s2_pose(c0.spec)
+    rows = {r["id"]: r for r in c0.spec["features"]}
+    fe = c0.stack["poses"][pid]["features"]
+    d = sc.min_distance(sc.plan_footprint(rows["iris_pinion_a"], fe["iris_pinion_a"]), sc.plan_footprint(rows["frame_upper_c"], fe["frame_upper_c"]))
+
     def mut(spec):
-        row = next(r for r in spec["features"] if r["id"] == "gear_hub")
+        row = next(r for r in spec["features"] if r["id"] == "iris_pinion_a")
         for nb in row["neighbours"]:
-            if nb["id"].startswith("pinion_"):
-                nb["g_min"] = 6
+            if nb.get("id") == "frame_upper_c":
+                nb["g_min"] = round(d + 5, 3)
     return _s2_ctx(spec_mut=mut)
 
 
@@ -3193,3 +3281,25 @@ def k4_b19():
     for f, (xy, xt) in _R7.items():
         _set_label(ax, f, xy, xt)
     return c
+
+
+# ---------------------------------------------------------------- 1.5 (c) p5f-B second pass: K7 plan geometry rules (rule (h))
+# plan_contact_fn reads every convex piece of a multi-piece plan_poly row (Z: K7-Z10, live S1, descent_arm|frame_upper_a
+# plan-contact); plan_outline reads a round centred place with a piecewise revolve section as its annulus (Z: K7-Z15, live
+# S2, iris pinions inside the box tie ring opening). Each B below is red on the pre-change code (see the redfirst log).
+
+def k7_b_multipiece_contact():
+    """K7 B: descent_arm cleat (plan_poly piece 0) moved 5 into member a (its from point at profile.width / 2 - 5): the
+    piece overlaps the member footprint, so descent_arm|frame_upper_a C fails plan-contact at every pose. Pre-change:
+    'no placed plan footprints' (a two-piece row was not placed)."""
+    def mut(r):
+        st = r["plan_poly"][0]["strip"]
+        st["from"] = [e.replace("(profile.width / 2)", "(profile.width / 2 - 5)") for e in st["from"]]
+    return _s1_ctx(spec_mut=_mut_row("descent_arm", mut))
+
+
+def k7_b_revolve_annulus():
+    """K7 B: box tie ring inner radius frame_upper.tie_plate_r_in set to 170 (values): the annulus 170 to 310 now covers the
+    iris pinion heels (to r 177.33), so iris_pinion_x|top_tie_plate G is short (z gap 6.155 against g_min 10) with the
+    overlap of the annulus only. Pre-change: the full disk overlap."""
+    return _s2_ctx(values={"frame_upper.tie_plate_r_in": 170})

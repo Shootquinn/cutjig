@@ -1,6 +1,7 @@
 """S3 checks S3-1 to S3-3 (contributor gameplan (sean) detail 1.3 table; Design Notes 4 and 31).
-Skeleton written at 1.3 (b) from the spec blocks s3_checks, load_cases and chains; drawn readers and S3-3's cross-record
-reader landed at 1.3 (c) (P4). The arithmetic (load cases, F_stall, P_cr, critical speed, back-drive) feeds reported(ctx)
+Skeleton written at 1.3 (b) from the spec blocks s3_checks, load_cases and chains; drawn readers landed at 1.3 (c) (P4);
+S3-3 is a local segment since 1.5 (c) (Design Note 37 B1; the cross-record reader was deleted at the 1.5 (c) fix pass,
+_records is kept for the step 1.5 R7 staleness fixture). The arithmetic (load cases, F_stall, P_cr, critical speed, back-drive) feeds reported(ctx)
 for RPT. The checks read drawn patches located by gid in the section Axes (sketch_common.axes_context, TP-7: the Axes
 declared `section`, u = +Y, depth along X) and fail closed (cause "absent") when a part they need is not drawn, so they
 are red on the floor-only stub. Heights z_A from check_stack unless stated.
@@ -164,12 +165,19 @@ def anchor_line_z(ctx, fid):
 
 # ---------------------------------------------------------------- checks
 
-def case_flag_issues(spec):
+def case_flag_issues(spec, P=None):
     """1.5 (c) (Design Note 37 A4; Systems Engineer 1.5 (b) FIX 11): every load case carries s3_2: true (compression, S3-2)
-    or a tension segment with s3_1: true (S3-1); both flags are legal only on a case whose segment text names compression
-    and tension (static_lateral, the couple above W / 3); a case with neither fails, s3_1 without a tension segment fails,
-    and static_lateral with a tension leg but s3_2 only fails."""
+    or a tension segment with s3_1: true (S3-1); a case with neither fails, s3_1 without a tension segment fails, and a
+    tension segment with s3_2 only fails. Both flags are legal only on a case with a tension leg by the computing function:
+    1.5 (c) fix pass (Systems Engineer FIX 6), loads(P, spec)["tension_per_screw"] > 0 (the couple above W / n), not the
+    segment text."""
     out = []
+    tens = None
+    if P is not None:
+        try:
+            tens = loads(P, spec)["tension_per_screw"]
+        except Exception as e:  # noqa: BLE001
+            out.append(f"case-flag lint: loads failed ({type(e).__name__}: {e})")
     for c in (spec.get("load_cases") or {}).get("cases") or []:
         cid, f2, f1 = c.get("id"), bool(c.get("s3_2")), bool(c.get("s3_1"))
         seg = str(c.get("segment_below_nut", ""))
@@ -177,8 +185,9 @@ def case_flag_issues(spec):
             out.append(f"case {cid}: spec error, neither s3_2 nor s3_1 (case-flag lint)")
         elif f1 and "tension" not in seg:
             out.append(f"case {cid}: spec error, s3_1 without a tension segment ({seg!r})")
-        elif f2 and f1 and "compression" not in seg:
-            out.append(f"case {cid}: spec error, both flags without a compression and a tension segment")
+        elif f2 and f1 and (tens is None or not tens > 0):
+            out.append(f"case {cid}: spec error, both flags but loads tension_per_screw "
+                       f"{'unread' if tens is None else f'{tens:.2f}'} not above 0 (couple not above W / n)")
         elif f2 and not f1 and "tension" in seg:
             out.append(f"case {cid}: spec error, a tension segment but s3_1 is not set")
     return out
@@ -190,7 +199,7 @@ def s3_1(ctx):
     below the nut bottom (check_stack nut_z per pose) and the drawn stall-down reaction arrow (s3_checks.S3-1.load_arrow)
     pointing +Z (K8 points form); plus the case-flag lint (case_flag_issues)."""
     c = _cfg(ctx, "S3-1")
-    issues = list(case_flag_issues(ctx.spec))
+    issues = list(case_flag_issues(ctx.spec, ctx.P))
     ax, _ = _ax(ctx)
     _pieces(ctx, c["load_arrow"])
     z_line = anchor_line_z(ctx, c["anchor_line"])
@@ -229,6 +238,9 @@ def s3_2(ctx):
         if m < sf:
             issues.append(f"{k}: P_cr {Pcr:.1f} / {ld['per_screw'][k]:.2f} = {m:.2f} < SF {sf}")
     ck = c.get("cap_key")
+    has_up = "stall_up" in (c.get("cases") or []) or any(k.get("id") == "stall_up" for k in (ctx.spec.get("load_cases") or {}).get("cases") or [])
+    if has_up and not ck:   # 1.5 (c) fix pass (Software Engineer NOTE 2): the cap is asserted while a stall_up case exists
+        issues.append("stall_up cap: spec error, s3_checks.S3-2 has no cap_key while a stall_up case exists")
     if ck:   # 1.5 (c) (Sean 1A; Systems Engineer P2 re-check N4): the homing cap is asserted on its own, not by the margin
         k = ck["key"]
         hold = ctx.P.get(c["stall"]["torque"])
@@ -279,9 +291,9 @@ LINK_KINDS = ("face", "face_record", "thread", "one_body", "fastened", "declared
 def _face_issue(ctx, sec, ax, pose, x, y, face, sense=False):
     """The named face of an S3 certifier (s3_spec chains field face, or the neighbour entry's face z): the drawn pieces of
     x and y each have a horizontal edge at the face z (z_A expression, or the expression in the text before ',') within
-    TOL_Z, overlapping in u: the axial face that carries the cut-case load. sense (1.3 (h) r2, Topologist TP1.3-10, a
+    TOL_Z, overlapping in u: the axial face that carries the stall-down load. sense (1.3 (h) r2, Topologist TP1.3-10, a
     link of kind face written x -> y in chain order): the edge of x is a bottom edge of a drawn piece of x (the piece
-    lies above the face) and the edge of y a top edge of a piece of y (below it), so x holds y down under the cut-case
+    lies above the face) and the edge of y a top edge of a piece of y (below it), so x holds y down under the stall-down
     loop force (-Z of x on y); a face with x below it is loaded in tension and opens."""
     expr = face.get("z") if isinstance(face, dict) else None
     if expr is None:
@@ -303,7 +315,7 @@ def _face_issue(ctx, sec, ax, pose, x, y, face, sense=False):
     if not spans[0] or not spans[1]:
         what = "bottom " if sense and not spans[0] else ("top " if sense else "")
         return (f"no {what}horizontal edge of {x if not spans[0] else y} at the face z {z:.2f} z_S ({expr})"
-                + (f"; {x} must lie above the face and {y} below it (cut-case sense)" if sense else ""))
+                + (f"; {x} must lie above the face and {y} below it (stall-down sense)" if sense else ""))
     if not any(min(a1, b1) - max(a0, b0) > sc.TOL_Z for a0, a1 in spans[0] for b0, b1 in spans[1]):   # P5f (LF FIX 2)
         return f"faces of {x} and {y} at z {z:.2f} overlap by no more than {sc.TOL_Z} in u (a corner is no axial seat)"
     return None
@@ -394,17 +406,17 @@ def _c_range(chains, xc, yc):
 
 
 def s3_3(ctx):
-    """Axial loop closed in the cut case (spec chains, 1.3 open O11): every consecutive pair of each screw chain is class
-    C in at least one certifier named for it: a record certifier "S1 a|b" or "S2 a|b" reads the K7 entries (pose of the
-    section figure) of the latest accepted record of that sketch, which must not be stale (a stale record certifies
-    nothing); "S3 a|b" reads this run's K7 entries in the section Axes, and a link that names a face (neighbour face z)
+    """Axial screw segment closed in the stall-down fault, a local segment (Design Note 37 B1; 1.5 (c) fix pass: any form
+    other than local_segment is a spec error and no record is read): every consecutive pair of each screw chain is class
+    C in at least one certifier named for it; a certifier with the head S1, S2, S4 or S6 is a spec error
+    (local_segment_issues) and certifies nothing; "S3 a|b" reads this run's K7 entries in the section Axes, and a link that names a face (neighbour face z)
     has the two drawn pieces meeting on a horizontal edge at that z; an S3 certifier whose test fails opens the link (the
     drawing contradicts the record); "declared ..." passes as declared and is listed; "none" certifies nothing, except a,
     b links certified by symmetry from the c chain under SYM (check_sketch.sym_lint) when every c link between the two
     rows' c counterparts passes. P5f: the S3 verdict is per pair (a failing section test opens the pair in every chain),
     a named face needs an overlap in u above TOL_Z, the veto premise is linted (true_cut_issues), the symmetry range is
     p(x_c) to p(y_c) - 1 along chain c. 1.3 (h) r2 (Topologist TP1.3-10): every link has a kind (link_kind_issues); an S3
-    certifier of a face link reads the face with its sense (x above the face, y below: compression under the cut-case
+    certifier of a face link reads the face with its sense (x above the face, y below: compression under the stall-down
     loop force); fastened, face_record and declared links are listed."""
     c = _cfg(ctx, "S3-3")
     chains = ctx.spec.get("chains") or {}
@@ -416,13 +428,11 @@ def s3_3(ctx):
     sec = _section(ctx)
     k7 = sc.k7(sec)
     s3_tests = [dict(zip(k7.get("test_fields") or sc.K7_TEST_FIELDS, t)) for t in (k7.get("tests") or [])]
-    local = c.get("form") == "local_segment"   # 1.5 (c) (Design Note 37 B1): no record is read, no record certifier is legal
-    recs = {} if local else _records(ctx)
+    form_issue = [] if c.get("form") == "local_segment" else [   # 1.5 (c) fix pass (Software Engineer FIX 4, Systems Engineer FIX 7)
+        f"S3-3: spec error, form {c.get('form')!r} (local_segment only, Design Note 37 B1; the cross_record reader is retired)"]
     import check_sketch as cs
     sym = cs.sym_lint(getattr(ctx, "specs", None))
-    issues, listed, n = list(true_cut_issues(ctx)) + link_kind_issues(chains), [], 0
-    if local:
-        issues += local_segment_issues(chains)
+    issues, listed, n = form_issue + list(true_cut_issues(ctx)) + link_kind_issues(chains) + local_segment_issues(chains), [], 0
     passed = {}
     # P5f (Loftsman FIX 1): the S3 verdict is per pair. A pair any link certifies with "S3 x|y" is judged once by the
     # section (K7 state, named face); a failing verdict opens that pair in every chain where it occurs.
@@ -452,24 +462,8 @@ def s3_3(ctx):
             for cert in link.get("certifiers") or []:
                 w = str(cert).split()
                 head = w[0] if w else ""
-                if head in ("S1", "S2"):
-                    if head not in recs:
-                        why.append(f"{head}: no accepted record")
-                        continue
-                    p, rec, diffs = recs[head]
-                    if not hasattr(ctx, "certifiers"):   # 1.4 step 0 R2: run_sketch records every resolved record in deps
-                        ctx.certifiers = {}
-                    ctx.certifiers[head.lower()] = p
-                    if diffs:
-                        why.append(f"{head} {p.name} stale ({len(diffs)} key(s), e.g. {diffs[0].split(': ', 1)[-1]})")
-                        continue
-                    found, good, st = _pair_ok(_k7_tests(rec), x, y, pose)
-                    if not found:
-                        why.append(f"{head} {p.name}: pair absent")
-                    elif good:
-                        ok = True
-                    else:
-                        why.append(f"{head} {p.name}: states {sorted(set(st))}")
+                if head in ("S1", "S2", "S4", "S6"):   # a record certifier is not read (local_segment_issues names it)
+                    why.append(f"{head}: not read in a local segment")
                 elif head == "S3":
                     v = s3v.get(frozenset((x, y)))
                     if v and v[0] == "pass":
@@ -509,7 +503,7 @@ def s3_3(ctx):
             if not ok:
                 issues.append(f"chain {ch}: {x}|{y} not certified ({'; '.join(why) or 'no certifier'})")
     return sc.result("S3-3", not issues, sc._summ(issues) if issues else
-                     f"{n} chain link(s) closed in the {c.get('case', 'cut')} case ({c.get('form', 'cross_record')}); listed: {'; '.join(listed) or 'none'}",
+                     f"{n} chain link(s) closed in the {c.get('case', 'stall_down')} case (local segment); listed: {'; '.join(listed) or 'none'}",
                      measured=len(issues), threshold=0, n_issues=len(issues), listed=listed)
 
 

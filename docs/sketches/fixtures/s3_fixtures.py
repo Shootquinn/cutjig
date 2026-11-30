@@ -14,6 +14,7 @@ the 42-square anchors in all three specs, so every fixture draws the live specs.
 import copy
 import json
 import math
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -128,6 +129,8 @@ def _draw_section_row(ax, P, spec, stack, pid, row):
             lo, hi = ev(pc[2]) + shift, ev(pc[3]) + shift
             sc.draw_rect(ax, fid, u0, u1, lo, hi)
         return
+    if b.draw_r15_side(ax, P, pr, fid, f):   # 1.5 (c) p5f-B: flange, drill and iris bevels in true section from their keys,
+        return                                # ahead of a section field (iris_bevel's carries the ledge and rim only)
     if row.get("section"):
         b._draw_section(ax, P, spec, stack, pid, row, z0, z1)
         return
@@ -515,50 +518,13 @@ def check_sketch_mod():
     return check_sketch
 
 
-def _records_dir(t, s1_mut=None, s2_mut=None):
-    """Temporary docs directory with the accepted S1 r7 and S2 r5 records, keys_read refreshed to the live params and
-    overlay (standing for S1 r8 / S2 r9 with the same K7 entries), each optionally mutated."""
-    P = Params()
-    for name, mut in (("s1_checks_r7.json", s1_mut), ("s2_checks_r5.json", s2_mut)):
-        rec = json.loads((HERE / "record_tree" / name).read_text(encoding="utf-8"))   # 1.5 step 0 R5: frozen byte copy
-        rec.pop("superseded_by", None)
-        rec["accepted"] = True
-        for k, v in rec["keys_read"].items():
-            if P.has(k):
-                v["value"] = P.get(k)
-        if mut:
-            mut(rec)
-        (Path(t) / name).write_text(json.dumps(rec), encoding="utf-8")
-    return Path(t)
 
 
-_TMP = []
-
-
-def _new_tmp():
-    """A fresh records directory; the previous fixture's directory (its control already judged) is removed first."""
-    _cleanup_tmp()
-    del _TMP[:]
-    t = tempfile.mkdtemp(prefix="s3_3_")
-    _TMP.append(t)
-    return t
-
-
-def _cleanup_tmp():
-    """P5f: the S3-3 fixtures' temporary record directories are removed at interpreter exit (they leaked at P4)."""
-    import shutil
-    for t in _TMP:
-        shutil.rmtree(t, ignore_errors=True)
-
-
-import atexit  # noqa: E402
-atexit.register(_cleanup_tmp)
-
-
-def _s3_3_ctx(s1_mut=None, s2_mut=None, mutate=None):
-    t = _new_tmp()
+def _s3_3_ctx(mutate=None):
+    """S3-3 context: the live specs, no records directory (S3-3 is a local segment and reads no record, Design Note 37
+    B1; 1.5 (c) fix pass, Software Engineer FIX 4: no temporary directory is made)."""
     sp = _live_specs()
-    return s3_ctx(spec=sp["s3"], mutate=mutate, records=_records_dir(t, s1_mut, s2_mut), specs=sp)
+    return s3_ctx(spec=sp["s3"], mutate=mutate, specs=sp)
 
 
 def s3_3_z():
@@ -574,38 +540,6 @@ def s3_3_b1():
             art.set_y(art.get_y() + 1.0)
     return _s3_3_ctx(mutate=m)
 
-
-def _drop_pair(pairs):
-    def m(rec):
-        k7 = next(c for c in rec["checks"] if c["id"] == "K7")
-        keep = [i for i, t in enumerate(k7["tests"]) if t[1] not in pairs]
-        k7["tests"] = [k7["tests"][i] for i in keep]
-        k7["states"] = [k7["states"][i] for i in keep]
-    return m
-
-
-BP_BF = ("base_frame|base_plate", "base_plate|base_frame")
-
-
-def s3_3_b2():
-    """S3-3 B: a chain pair absent from every record. 1.3 (h) r2 re-plant (the base route no longer runs through the
-    holder, TP1.3-10): the S1 and S2 records without base_plate|base_frame (chain c link 7, face_record, no other
-    certifier)."""
-    return _s3_3_ctx(s1_mut=_drop_pair(BP_BF), s2_mut=_drop_pair(BP_BF))
-
-
-def s3_3_b3():
-    """S3-3 B: stale records: the S1 record with jackscrew.lead recorded 8 (the T8x8 value) against the live 3. 1.3 (h) r2
-    re-plant: the S2 record stale too (jackscrew.nominal recorded 8), since every record-certified link of the rerouted
-    chains names both records."""
-    def m(rec):
-        rec["keys_read"]["jackscrew.lead"]["value"] = 8
-    def m2(rec):
-        rec["keys_read"]["jackscrew.nominal"]["value"] = 8
-    return _s3_3_ctx(s1_mut=m, s2_mut=m2)
-
-
-# ---------------------------------------------------------------- SYM
 
 def sym_z():
     """SYM Z: the three specs in the post-P6 state (no exemption, anchor place and key lists equal across a, b, c)."""
@@ -892,20 +826,27 @@ def _k4_one(fid, text_fn, axes=MAIN):
         tgt = ax if axes == MAIN else axi
         art = sc.tagged(tgt)[fid][0]
         x, z = sc.arrow_ends(art)[0] if isinstance(art, FancyArrowPatch) else sc.artist_polys(art)[0][0]
-        ann = tgt.annotate(text_fn(spec, P), xy=(x, z), xytext=(x - 120, z + 40), fontsize=6, zorder=sc.LEADER_ZORDER,
+        # 1.5 (c) p5f-B: text 60 left, 120 up (was 120 left, 40 up: the leaders of the load arrows ended across the hatch
+        # of bracket_anchor_c and frame_upper_c at the 1.5 geometry)
+        ann = tgt.annotate(text_fn(spec, P), xy=(x, z), xytext=(x - 60, z + 120), fontsize=6, zorder=sc.LEADER_ZORDER,
                            arrowprops={"arrowstyle": "-", "lw": 0.5})
         ann.set_gid(f"label:{fid}")
     return s3_ctx(spec_mut=sm, mutate=m)
 
 
 def k4_value_from_z():
-    """K4 Z (SW FIX 5, M17): load_tension_c prints its value_from value (load_cases cut per_screw 247.5 at W 26.25 kg, 1.3 (h) r3)."""
-    return _k4_one("load_tension_c", lambda sp, P: f"{_row(sp, 'load_tension_c')['label']['text']} 247.5")
+    """K4 Z (SW FIX 5, M17): load_tension_c prints its value_from value (1.5 (c) p5f-B: the computed label value,
+    sc.label_value, not a literal)."""
+    return _k4_one("load_tension_c", lambda sp, P: sc.label_text(_row(sp, "load_tension_c"), P, spec=sp))
 
 
 def k4_value_from_b():
-    """K4 B (SW FIX 5, M17): load_tension_c prints 300 against its value_from value 247.5."""
-    return _k4_one("load_tension_c", lambda sp, P: f"{_row(sp, 'load_tension_c')['label']['text']} 300")
+    """K4 B (SW FIX 5, M17): load_tension_c prints its value_from value + 50 (1.5 (c) p5f-B: a delta on the computed
+    value, no literal)."""
+    def t(sp, P):
+        r = _row(sp, "load_tension_c")
+        return f"{r['label']['text']} {float(sc.label_value(r['label'], P, spec=sp)) + 50:g}"
+    return _k4_one("load_tension_c", t)
 
 
 def k4_label_off_home():
@@ -1067,20 +1008,18 @@ def s3_2_b2():
 
 def s3_3_face_off():
     """S3-3 B (SW FIX 3 a, M02): the nut face named 1 above the counterbore shoulder (spec neighbour face z + 1)."""
-    t = _new_tmp()
     sp = _live_specs()
     for nb in _row(sp["s3"], "nut_housing_c")["neighbours"]:
         if nb.get("id") == "nut_c" and isinstance(nb.get("face"), dict):
             nb["face"]["z"] = nb["face"]["z"] + " + 1"
-    return s3_ctx(spec=sp["s3"], records=_records_dir(t), specs=sp)
+    return s3_ctx(spec=sp["s3"], specs=sp)
 
 
 def s3_3_sym_fail():
     """S3-3 B (SW FIX 3 b, M03): x1_exempt left on S3 anchor_b: SYM fails, no a, b link certifies by symmetry."""
-    t = _new_tmp()
     sp = _live_specs()
     _row(sp["s3"], "anchor_b")["x1_exempt"] = {"reason": "planted"}
-    return s3_ctx(spec=sp["s3"], records=_records_dir(t), specs=sp)
+    return s3_ctx(spec=sp["s3"], specs=sp)
 
 
 def s3_3_c_open():
@@ -1090,33 +1029,6 @@ def s3_3_c_open():
         for art in sc.tagged(ax)["nut_housing_c"]:
             art.set_y(art.get_y() - 1.0)
     return _s3_3_ctx(mutate=m)
-
-
-def _set_state(pair, pose, state, only_pose=None):
-    def mut(rec):
-        k7 = next(c for c in rec["checks"] if c["id"] == "K7")
-        keep = []
-        for i, t in enumerate(k7["tests"]):
-            if t[1] in pair:
-                if only_pose and t[0] != only_pose:
-                    continue
-                if pose and t[0] == pose:
-                    t[3] = state
-                    k7["states"][i] = state
-            keep.append(i)
-        k7["tests"] = [k7["tests"][i] for i in keep]
-        k7["states"] = [k7["states"][i] for i in keep]
-    return mut
-
-
-def s3_3_record_not_c():
-    """S3-3 B (SW FIX 3 d, M05): the S1 record with collet|holder at capture_end in state F."""
-    return _s3_3_ctx(s1_mut=_set_state(BP_BF, "capture_end", "F"), s2_mut=_set_state(BP_BF, "capture_end", "F"))   # 1.3 (h) r2 re-plant
-
-
-def s3_3_pose_only():
-    """S3-3 B (SW NOTE 7, M07): the S1 record carrying collet|holder at pose load only (absent at the figure pose)."""
-    return _s3_3_ctx(s1_mut=_set_state(BP_BF, None, None, only_pose="load"), s2_mut=_set_state(BP_BF, None, None, only_pose="load"))   # 1.3 (h) r2 re-plant
 
 
 def s3_3_veto_pair():
@@ -1130,10 +1042,9 @@ def s3_3_veto_pair():
 def s3_3_true_cut():
     """S3-3 B (LF FIX 3): bracket_anchor_c, a row of an S3-certified pair, placed at jackscrew.angle[1] (150): off the
     plane, not its true cut (drawn faithfully)."""
-    t = _new_tmp()
     sp = _live_specs()
     _row(sp["s3"], "bracket_anchor_c")["place"]["theta"] = "jackscrew.angle[1]"
-    return s3_ctx(spec=sp["s3"], records=_records_dir(t), specs=sp)
+    return s3_ctx(spec=sp["s3"], specs=sp)
 
 
 def s3_3_face_corner():
@@ -1304,14 +1215,12 @@ def hatch_alt_z():
 
 
 def _anchor_pieces(ax, above):
-    out = []
-    for art in sc.tagged(ax)["anchor_c"]:
-        if getattr(art, "_sc_hidden_copy", False):
-            continue
-        y0 = min(v[1] for v in sc.artist_polys(art)[0])
-        if (y0 >= 348.0 - 1e-6) == above:
-            out.append(art)
-    return out
+    """anchor_c cover pieces (above=True: the drawn pieces whose bottom is the highest piece bottom, the cover over the
+    block) or block pieces (the rest). 1.5 (c) p5f-B: read from the drawn pieces (the pre-1.5 literal z 348 retired)."""
+    arts = [a for a in sc.tagged(ax)["anchor_c"] if not getattr(a, "_sc_hidden_copy", False)]
+    y0 = {id(a): min(v[1] for v in sc.artist_polys(a)[0]) for a in arts}
+    top = max(y0.values())
+    return [a for a in arts if (abs(y0[id(a)] - top) <= 1e-6) == above]
 
 
 def hatch_cover_plain():
@@ -1369,10 +1278,9 @@ def nd_pinion_footprint():
 
 
 def _s33_spec_mut(fn):
-    t = _new_tmp()
     sp = _live_specs()
     fn(sp["s3"])
-    return s3_ctx(spec=sp["s3"], records=_records_dir(t), specs=sp)
+    return s3_ctx(spec=sp["s3"], specs=sp)
 
 
 def s3_3_face_sense_z():
@@ -1540,8 +1448,13 @@ def k4_cases_z():
 
 
 def k4_cases_b():
-    """K4 B (M1 S3 r4 F1): load_comp_c prints the W 24.25 kg static value 79 (the r4 label)."""
-    return _k4_one("load_comp_c", lambda sp, P: sc.label_text(_row(sp, "load_comp_c"), P, spec=sp).replace("static 86", "static 79"))
+    """K4 B (M1 S3 r4 F1): load_comp_c prints its static value 7 low (the r4 label printed the W 24.25 kg value; 1.5 (c)
+    p5f-B: a delta on the computed value, no literal)."""
+    def t(sp, P):
+        txt = sc.label_text(_row(sp, "load_comp_c"), P, spec=sp)
+        v = re.search(r"static (\d+)", txt).group(1)
+        return txt.replace(f"static {v}", f"static {int(v) - 7}", 1)
+    return _k4_one("load_comp_c", t)
 
 
 # ======================================================================== 1.3 (h) r6 (step1.3_engineer_revision_r3.md section r6)
@@ -1659,5 +1572,4 @@ def s3_3_record_cert():
 def s3_3_local_z():
     """S3-3 Z (local segment): the signed spec drawn faithfully, no records directory (S3 reads no record)."""
     sp = _live_specs()
-    t = _new_tmp()   # an empty records directory: a record read would find nothing
-    return s3_ctx(spec=sp["s3"], specs=sp, records=Path(t))
+    return s3_ctx(spec=sp["s3"], specs=sp)

@@ -5,7 +5,10 @@ when a part it needs is not drawn, so it is red on the floor-only stub. Plan coo
 in z_A (S2-5b is a z premise and has no drawn z in plan).
 S2-3 (1.2 (c)): the drawn pitch point is the midpoint of the heel edge of each pinion's toothed trapezoid (the outer of its
 two edges across the radial direction; sketch_common.heel_point); the pinion is drawn as that trapezoid (toe to
-pinion.r_heel, narrowing inward) plus its hub rectangle to the place r_out (K5 hub admission).
+pinion.r_heel, narrowing inward) plus its hub rectangle to the place r_out (K5 hub admission). 1.5 (c) fix pass
+(Loftsman FIX 1 expression, Designer FIX 3 geometry): the drawn heel edge is the pinion blank back face (Gleason) at
+R + a_p sin(gamma_p); pitch point = heel-edge midpoint radius - pinion.addendum sin(pinion.pitch_angle) (blank back face
+to the heel pitch circle), at the gear pitch radius R within tol; drill and iris pinions.
 1.2 (c) tables: STUB_EXPECT, STUB_CAUSE and SOURCES for check_sketch.py (run_sketch, --baseline s2).
 """
 import math
@@ -119,12 +122,15 @@ def s2_2(ctx):
 
 
 def s2_3(ctx):
-    """Pinion mesh: each drawn pinion pitch point (heel-edge midpoint of its toothed trapezoid, at the placed azimuth) lies
-    at the gear pitch radius (spec expression pitch_r) within tol; the gear must be drawn."""
+    """Pinion mesh: each drawn pinion pitch point lies at the gear pitch radius (spec expression pitch_r) within tol; the
+    gear must be drawn. Pitch point = heel-edge midpoint radius of the toothed trapezoid (the blank back face, at the
+    placed azimuth) - heel_offset (spec expression pinion.addendum * sind(pinion.pitch_angle): blank back face to the heel
+    pitch circle; Loftsman 1.5 (c) FIX 1, Designer 1.5 (c) FIX 3)."""
     c = _cfg(ctx, "S2-3")
     _pieces(ctx, c["gear"])
     pose = _fig_pose(ctx)
     want = check_stack.eval_expr(c["pitch_r"], ctx.P, {})
+    off = check_stack.eval_expr(c["heel_offset"], ctx.P, {}) if c.get("heel_offset") else 0.0
     issues, worst, got = [], 0.0, {}
     for p in c["pinions"]:
         polys = _pieces(ctx, p)
@@ -139,7 +145,7 @@ def s2_3(ctx):
         if hp is None:
             issues.append(f"{p}: trapezoid has no edge pair across the radial direction (no heel edge)")
             continue
-        r = math.hypot(*hp)
+        r = math.hypot(*hp) - off   # heel edge = blank back face, off outboard of the heel pitch point
         got[p] = round(r, 3)
         worst = max(worst, abs(r - want))
         if abs(r - want) > c["tol"]:
@@ -380,7 +386,7 @@ STUB_CAUSE = {"K6": _ABS_K, "K7": _ABS_K, "K8": _ABS_K,
 SOURCES = {
     "S2-1": "[DN23], [CP §15]; phase 60 Designer 1.2 (a) section 4, Design Notes 27 (O1-B) ASSUMED",
     "S2-2": "keep-out DERIVED; 10 mm ASSUMED",
-    "S2-3": "overlay gear.*, pinion.r_heel ASSUMED/DERIVED; drawn pitch point = heel-edge midpoint (1.2 (c))",
+    "S2-3": "overlay gear.*, pinion.r_heel, pinion.addendum ASSUMED/DERIVED; pitch point = heel-edge midpoint radius - pinion.addendum sin(pinion.pitch_angle) (blank back face to the heel pitch circle, Loftsman 1.5 (c) FIX 1; Designer 1.5 (c) FIX 3)",
     "S2-4": "R13 ASSUMED [CP §14]; nominal only",
     "S2-5a": "sector ASSUMED (operator.*, Designer 1.2 (a) section 5; Design Notes 27 O1-B)",
     "S2-5b": "hand band ASSUMED (operator.hand_band); premise of S2-5a (detail 1 common (h)); every moves: true row (TP1.2-3)",

@@ -276,13 +276,18 @@ def stall_literal_issues(c, spec, P):
     if str(HERE) not in sys.path:
         sys.path.insert(0, str(HERE))
     th = importlib.import_module("checks_s3").loads(P, spec)["thread"]
+    # 1.5 (c) p5f-B: premise, a case driven at s3_checks.S3-2.stall.torque_up (its torque field names that key: stall_up,
+    # the homing cap) is held to F_stall at that torque (loads() F_stall_up_per_screw), as its first number already is
+    # (computed_per_screw stall_up); every other case to F_stall at the holding torque.
+    tup = (((spec or {}).get("s3_checks") or {}).get("S3-2") or {}).get("stall", {}).get("torque_up")
+    fkey = "F_stall_up_per_screw" if tup and c.get("torque") == tup else "F_stall_per_screw"
     out = []
     for i, (v, mu) in enumerate(zip(vals, mus)):
         k = next((x for x in th if abs(float(x) - mu) < 1e-9), None)
         if k is None:
             out.append(f"load_cases {c['id']} per_screw literal mu {mu:g} is not a thread_mu value {sorted(th)} (rule (j))")
             continue
-        f = th[k]["F_stall_per_screw"]
+        f = th[k][fkey]
         if i and abs(v - f) > LOAD_TOL:
             out.append(f"load_cases {c['id']} per_screw literal {v:g} at mu {mu:g} against loads() F_stall {f:.4f} N (rule (j), every number)")
     return out
@@ -1893,6 +1898,45 @@ def pair_measure(PA, PB):
     return dist, area
 
 
+GROOVE_ROWS = set()   # row ids with a groove section-piece type in the spec K7 reads (set by k7; 1.5 (c) fix pass)
+
+
+def _in_poly_any(p, P):
+    """Point in a simple polygon (ray cast; boundary counts as outside, the distance reads 0 there)."""
+    x, y, inside = p[0], p[1], False
+    n = len(P)
+    for i in range(n):
+        (x0, y0), (x1, y1) = P[i], P[(i + 1) % n]
+        if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
+            inside = not inside
+    return inside
+
+
+def pair_measure_nonconvex(PA, PB):
+    """1.5 (c) fix pass (Software Engineer FIX 2): (distance, overlap area) when one side holds simple non-convex groove
+    pieces (sketch_common.groove_section_polys; premise: simple polygons, TP1.5c-4) and the other only convex pieces.
+    Distance: 0 when a vertex of one lies inside the other or two edges cross, else the least vertex-to-edge distance
+    (exact for simple polygons). Area: the non-convex piece clipped by the convex one (Sutherland-Hodgman with a convex
+    clipper is exact for any simple subject)."""
+    if all(is_convex(p) for p in PA):
+        PA, PB = PB, PA
+    area, dist = 0.0, float("inf")
+    for a in PA:
+        for b in PB:
+            if len(a) >= 3 and len(b) >= 3:
+                area += abs(poly_area(clip(a, b)))
+            if any(_in_poly_any(v, b) for v in a) or any(_in_poly_any(v, a) for v in b):
+                dist = 0.0
+                continue
+            EA, EB = _edges(a), _edges(b)
+            if any(_segs_cross(p, q, c, d) for p, q in EA for c, d in EB):
+                dist = 0.0
+                continue
+            d = min(min(_pt_seg(v, c, e) for v in a for c, e in EB), min(_pt_seg(v, p, q) for v in b for p, q in EA))
+            dist = min(dist, d)
+    return dist, area
+
+
 def pair_state(dist, area):
     if area > TOL_AREA:
         return "overlap"
@@ -2001,16 +2045,22 @@ def plan_contact_fn(ctx, rows, pose, a, b):
     """Callable for assess_pair: (plan distance, plan overlap area) of rows a and b at pose from their `place`
     footprints, or None unless both rows are placed (a depth-band disk is a containment bound, no contact proof).
     1.2 (b): a plan_poly row of exactly one convex piece (guide tie strip) counts as placed; its containment premise is
-    K8 projected_extent on plan_x (K8-B17)."""
-    def placed(r):
-        return bool(r.get("place")) or len(r.get("plan_pieces") or []) == 1
+    K8 projected_extent on plan_x (K8-B17).
+    1.5 (c) p5f-B: a plan_poly row of several convex pieces counts as placed too (descent_arm: cleat and arm). Premise: each
+    plan_poly piece is the row's true plan section of that piece (plan_outline: polys, true) and the K8 projected_extent
+    premise holds on plan_x, the pieces' hull. The pair's plan distance is the least over the pieces, its overlap the sum
+    over the pieces; a two-point piece (a line) carries no area and is left out. A single-piece row reads as before."""
+    def pieces_of(row, r):
+        if r.get("place"):
+            return [plan_footprint(row, r)]
+        return [list(p) for p in r.get("plan_pieces") or [] if len(p) >= 3]
 
     def f():
         ra, rb = _feat(ctx, pose, a), _feat(ctx, pose, b)
-        if not (placed(ra) and placed(rb)):
+        pa, pb = pieces_of(rows.get(a, {}), ra), pieces_of(rows.get(b, {}), rb)
+        if not (pa and pb):
             return None
-        fa, fb = plan_footprint(rows.get(a, {}), ra), plan_footprint(rows.get(b, {}), rb)
-        return min_distance(fa, fb), overlap_area(fa, fb)
+        return min(min_distance(x, y) for x in pa for y in pb), sum(overlap_area(x, y) for x in pa for y in pb)
     return f
 
 
@@ -2039,6 +2089,29 @@ def _eval_section(ctx, row, pose):
     return float(min(a, b)), float(max(a, b))
 
 
+def _revolve_annulus(ctx, row, pose):
+    """1.5 (c) p5f-B: plan annulus (a, b) of a row with a round place centred on the drill axis and a piecewise section
+    [r_in, r_out, z_lo, z_hi] (a revolve, box tie ring): a = least r_in, b = greatest r_out. Premise: the pieces' r
+    intervals cover [a, b] with no gap (their union is the plan section; a gap would be a second annulus) and b equals
+    the place half_width within TOL_Z (the footprint the K8 plan extent reads). None when the row has no piecewise
+    section or the premise fails (the full-disk footprint is then the containment bound, as before)."""
+    sec = row.get("section")
+    if not sec or not isinstance(sec[0], (list, tuple)):
+        return None
+    import check_stack as cs  # stdlib + sketch_loader only; no cycle
+    names = (ctx.stack or {}).get("poses", {}).get(pose, {}).get("vars_z_A", {})
+    iv = sorted(tuple(sorted(float(cs.eval_expr(e, ctx.P, names)) for e in pc[:2])) for pc in sec)
+    a, b = iv[0][0], iv[0][1]
+    for lo, hi in iv[1:]:
+        if lo > b + TOL_Z:
+            return None
+        b = max(b, hi)
+    pl = (_feat(ctx, pose, row["id"]) or {}).get("place") or {}
+    if abs(b - float(pl.get("half_width", b))) > TOL_Z:
+        return None
+    return (a, b)
+
+
 def plan_outline(ctx, row, pose):
     """Plan outline of a row from the spec, the K7 plan test geometry (1.2 (c), LF-8: true XY outlines). Returns
     (kind, data, true) or None. kind 'annulus': data (a, b), the radial interval about the drill axis (a section row:
@@ -2056,6 +2129,9 @@ def plan_outline(ctx, row, pose):
     if pl:
         centred = abs(pl["r_in"]) < 1e-9 and abs(pl["r_out"]) < 1e-9
         if pl["footprint"] == "round" and centred:
+            ab = _revolve_annulus(ctx, row, pose)   # 1.5 (c) p5f-B: piecewise revolve on the axis (box tie ring)
+            if ab is not None:
+                return ("annulus", ab, proj == "circle")
             return ("annulus", (0.0, float(pl["half_width"])), proj == "circle")
         true = (pl["footprint"] == "radial" and proj == "rectangle") or \
                (pl["footprint"] == "round" and proj == "circle" and abs(pl["r_in"] - pl["r_out"]) < 1e-9)
@@ -2230,9 +2306,14 @@ def _assess_pair(cls, g_min, PA, PB, gap, names=("a", "b")):
         if cls == "C" and gap > TOL_C:
             return False, "depth-separated", f"C pair depth-separated by {gap:.3f} mm (contact needs bands within {TOL_C})", gap
     nonconv = [n for n, PP in zip(names, (PA, PB)) if any(not is_convex(p) for p in PP)]
-    if nonconv:
+    if nonconv and not all(str(n).split()[0] in GROOVE_ROWS for n in nonconv):
         return False, "non-convex", f"non-convex piece in {nonconv}; split it in the spec", None
-    dist, area = pair_measure(PA, PB)
+    if nonconv:   # 1.5 (c) fix pass (Software Engineer FIX 2): a groove piece measured as the simple polygon it is
+        if all(any(not is_convex(p) for p in PP) for PP in (PA, PB)):
+            return False, "non-convex", f"non-convex pieces on both sides {list(names)}; no measure", None
+        dist, area = pair_measure_nonconvex(PA, PB)
+    else:
+        dist, area = pair_measure(PA, PB)
     if gap is not None and gap > 0:
         if cls == "G":
             lb = max(gap, dist)
@@ -2392,6 +2473,10 @@ def k2(ctx):
         issues.append(f"overlay key {k} shadows params.yaml")
     for d in getattr(P, "duplicates", None) or []:   # 1.5 (c) duplicate-key lint (Loftsman P2f2 N1)
         issues.append(f"overlay duplicate key {d}")
+    for d in getattr(P, "params_duplicates", None) or []:   # 1.5 (c) fix pass (Software Engineer FIX 3): every YAML loaded
+        issues.append(f"params.yaml duplicate key {d}")
+    for d in getattr(ctx.spec, "duplicates", None) or []:
+        issues.append(f"{getattr(getattr(ctx.spec, 'path', None), 'name', None) or 'spec'} duplicate key {d}")
     for k, leaf in P.overlay.items():
         if leaf.get("_malformed"):
             issues.append(f"overlay {k}: {leaf['_malformed']}")
@@ -3965,7 +4050,9 @@ def expected_projection_par(kind, axis, parallel):
 def axis_parallel(row, rec, view, normal):
     """1.3 P4 (O4): is the row's axis along the view normal? In a section view (reflected frame, normal along y') a row
     with axis X or Y and a place is radial (X) or tangential (Y) at its placed theta (S1, S2 meaning of X); without a
-    place X and Y are literal. Axis Z lies in every vertical section plane."""
+    place X and Y are literal. Axis Z lies in every vertical section plane. The record is in the reflected section frame
+    (reflect_record: theta' = 90 - theta, normal along y'), so |sin t'| > |cos t'| is |a . n| > |a x n| for the true
+    normal X (1.5 (c) fix pass: Topologist TP1.5c-8 returned with this measurement)."""
     axis = row.get("axis")
     if axis is None:
         return None
@@ -4074,6 +4161,8 @@ def sub_artist_issues(ctx, ax, pose, rows, gid, arts):
     own = [x for x in tagged(ax).get(fid, []) if isinstance(x, Patch) and not getattr(x, "_sc_hidden_copy", False)]
     if not own:
         return [f"{sub} on {fid}: parent {fid} not drawn at this pose"]
+    if sub == "pin":   # 1.5 (c) fix pass (TP1.5c-9 b): cross pin through the named row
+        return pin_sub_issues(ctx, ax, pose, prow, arts)
     if sub == "root":   # 1.3 (h) r2 (Topologist TP1.3-15): the simplified thread, two dashed root lines
         return root_issues(ctx, ax, pose, prow, arts, own)
     if sub == "slits":   # 1.4 P4: section-view tick class (Topologist P2r 3.1, form (a))
@@ -4093,6 +4182,8 @@ def sub_artist_issues(ctx, ax, pose, rows, gid, arts):
             if bad:
                 out.append(f"ball at ({a.center[0]:.2f}, {a.center[1]:.2f}) outside the drawn {fid} ({len(bad)} points)")
         return out
+    if sub == "pitch":   # 1.5 (c) fix pass (TP1.5c-9 a): the dashed pitch line from the spec pitch block
+        return pitch_sub_issues(ctx, pose, prow, arts)
     if sub == "lever":
         lv = prow.get("lever") or {}
         if not lv.get("from") or not lv.get("to"):
@@ -4109,6 +4200,66 @@ def sub_artist_issues(ctx, ax, pose, rows, gid, arts):
                 out.append(f"lever {nm} drawn ({g[0]:.2f}, {g[1]:.2f}) vs spec ({w[0]:.2f}, {w[1]:.2f})")
         return out
     return [f"sub-artist {sub} has no admission rule"]
+
+
+def pitch_sub_issues(ctx, pose, prow, arts):
+    """1.5 (c) fix pass (Topologist TP1.5c-9 (a)): <gear>:pitch admitted as dashed two-vertex Line2D, one per side for a
+    gear row (two), one for a pinion row (spec vertices); one end equals the spec pitch heel point (u = +-heel r, z_S)
+    within TOL_Z; the slope equals the spec angle within 0.5 percent (gear: |dr / dz| = tan(angle), the gear cone
+    generator; pinion: |dz / dr| = tan(angle))."""
+    import check_stack as _cs
+    pt = prow.get("pitch")
+    if not pt:
+        return [f"pitch on {prow['id']} without a spec pitch block"]
+    names = ((ctx.stack or {}).get("poses", {}).get(pose, {}) or {}).get("vars_z_A", {})
+    r_h = float(_cs.eval_expr(str(pt["heel"][0]), ctx.P, names))
+    z_h = _cs.to_shop_floor(float(_cs.eval_expr(str(pt["heel"][1]), ctx.P, names)), ctx.P)
+    tn = math.tan(math.radians(float(_cs.eval_expr(str(pt["angle"]), ctx.P, names))))
+    pinion = bool(prow.get("vertices"))
+    want_n = 1 if pinion else 2
+    out = []
+    if len(arts) != want_n:
+        out.append(f"pitch on {prow['id']}: {len(arts)} line(s), {want_n} expected")
+    for a in arts:
+        if not isinstance(a, Line2D) or len(artist_polys(a)[0]) != 2:
+            out.append(f"pitch on {prow['id']}: needs a two-vertex Line2D ({type(a).__name__})")
+            continue
+        if a.get_linestyle() in ("-", "solid", "None", "none"):
+            out.append(f"pitch on {prow['id']}: line not dashed")
+        (u0, z0), (u1, z1) = artist_polys(a)[0]
+        if not any(math.hypot(abs(u) - r_h, z - z_h) <= TOL_Z for u, z in ((u0, z0), (u1, z1))):
+            out.append(f"pitch on {prow['id']}: no end at the spec heel point (r {r_h:.2f}, z {z_h:.2f})")
+        du, dz = abs(u1 - u0), abs(z1 - z0)
+        got = (dz / du if du > 1e-12 else float("inf")) if pinion else (du / dz if dz > 1e-12 else float("inf"))
+        if abs(got - tn) > 0.005 * tn:
+            out.append(f"pitch on {prow['id']}: slope {got:.4f} against tan(angle) {tn:.4f}")
+    return out
+
+
+def pin_sub_issues(ctx, ax, pose, prow, arts):
+    """1.5 (c) fix pass (Topologist TP1.5c-9 (b)): <row>:pin admitted as one Circle of radius pin.d / 2 (within TOL_Z) at
+    z = pin.z (z_S, within TOL_Z), its centre inside the drawn u extent of the row named by pin.through."""
+    import check_stack as _cs
+    pn = prow.get("pin") or {}
+    if not pn.get("through"):
+        return [f"pin on {prow['id']}: spec error, pin block without through (the row the pin crosses)"]
+    names = ((ctx.stack or {}).get("poses", {}).get(pose, {}) or {}).get("vars_z_A", {})
+    zp = _cs.to_shop_floor(float(_cs.eval_expr(str(pn["z"]), ctx.P, names)), ctx.P)
+    rp = float(_cs.eval_expr(str(pn["d"]), ctx.P, names)) / 2
+    host = pieces(ax, pn["through"])
+    if len(arts) != 1 or not isinstance(arts[0], Circle):
+        return [f"pin on {prow['id']}: needs one Circle ({len(arts)} artists)"]
+    out = []
+    c = arts[0]
+    if abs(c.center[1] - zp) > TOL_Z or abs(c.radius - rp) > TOL_Z:
+        out.append(f"pin on {prow['id']}: centre z {c.center[1]:.2f} r {c.radius:.2f} against spec z {zp:.2f} r {rp:.2f}")
+    if not host:
+        out.append(f"pin on {prow['id']}: {pn['through']} not drawn")
+    else:
+        ex = extent_x(host)
+        if not ex[0] - TOL_Z <= c.center[0] <= ex[1] + TOL_Z:
+            out.append(f"pin on {prow['id']}: centre u {c.center[0]:.2f} outside {pn['through']} u [{ex[0]:.2f}, {ex[1]:.2f}]")
+    return out
 
 
 ARC_DEG_TOL = 0.1   # deg: the arc ends at theta0 and theta1 within this
@@ -4309,6 +4460,74 @@ def least_thickness(a):
     return min(ts) if ts else 0.0
 
 
+def _pinion_outline(P, names, row, rec):
+    """Section outline (u, z_S) of a pinion row from its spec vertices (offsets from the pinion axis): toe tip, heel tip
+    and back face, mirrored about the axis, on the side of its place footprint (u = plan y; in a reflected record,
+    place x = plan y)."""
+    import check_stack as _cs
+    v = row["vertices"]
+    ev = lambda e: float(_cs.eval_expr(str(e), P, names))  # noqa: E731
+    pl = rec.get("place") or {}
+    uu = pl.get("x") if rec.get("depth_true") is not None else pl.get("y")
+    side = 1 if sum(uu or [1.0]) > 0 else -1
+    zc = (rec["z_min"] + rec["z_max"]) / 2
+    r_toe, h_toe = ev(v["toe_tip"][0]), float(v["toe_tip"][1])
+    r_ht, h_heel = ev(v["heel_tip"][0]), float(v["heel_tip"][1])
+    r_back = ev(v["back_face"])
+    rz = [(r_toe, zc - h_toe), (r_ht, zc - h_heel), (r_back, zc - h_heel), (r_back, zc + h_heel), (r_ht, zc + h_heel), (r_toe, zc + h_toe)]
+    return [(side * r, z) for r, z in rz]
+
+
+def section_piece_admission(ctx, pose, row, a):
+    """1.5 (c) fix pass, K5 admissions in a side or section view (Topologist TP1.5c-9 (c), (d), (e); Software Engineer FIX 2).
+    None when no admission applies; "" when admitted; else the reason. Each premise is the equality itself:
+    (c) a row with a groove type (section_poly, section_arc): every drawn polygon equals a groove_section_polys piece within
+        TOL_Z (poly_match), the piece type's premise read there (TP1.5c-4);
+    (d) a gear row's rectangle listed in its `section` field (ledge, rim: true-cut body pieces under the tooth rim) equals
+        that rectangle, mirrored about u = 0, within TOL_Z;
+    (e) a gear row with spec `vertices` (pinion: tooth trapezoid with its blank back face) drawn as one outline equal to
+        the vertices outline within TOL_Z."""
+    if ctx.view not in SIDE_VIEWS:
+        return None
+    import check_stack as _cs
+    names = ((ctx.stack or {}).get("poses", {}).get(pose, {}) or {}).get("vars_z_A", {})
+    polys = [Q for Q in artist_polys(a) if len(Q) >= 3]
+    if not polys:
+        return None
+    if any(row.get(k) for k in GROOVE_TYPES):
+        try:
+            gp = [pts for _s, pts in groove_section_polys(ctx.P, names, row)]
+        except ValueError as e:
+            return f"groove piece: {e}"
+        if all(any(poly_match(Q, g) for g in gp) for Q in polys):
+            return ""
+        return "groove piece differs from groove_section_polys (TP1.5c-9 c)"
+    if row.get("kind") != "gear":
+        return None
+    got = classify(a)
+    sec = row.get("section")
+    if got == "rectangle" and sec and isinstance(sec[0], list):
+        ev = lambda e: float(_cs.eval_expr(str(e), ctx.P, names))  # noqa: E731
+        rects = []
+        for pc in sec:
+            r0, r1 = ev(pc[0]), ev(pc[1])
+            z0, z1 = _cs.to_shop_floor(ev(pc[2]), ctx.P), _cs.to_shop_floor(ev(pc[3]), ctx.P)
+            for sd in (1, -1):
+                rects.append([(sd * r0, z0), (sd * r1, z0), (sd * r1, z1), (sd * r0, z1)])
+        if all(any(poly_match(Q, R) for R in rects) for Q in polys):
+            return ""
+        return "gear rectangle is no piece of the row's section field (TP1.5c-9 d)"
+    if row.get("vertices") and got == "polygon":
+        rec = _feat(ctx, pose, row["id"])
+        if not rec or rec.get("z_min") is None:
+            return None
+        want = _pinion_outline(ctx.P, names, row, rec)
+        if all(poly_match(Q, want) for Q in polys):
+            return ""
+        return "pinion outline differs from its spec vertices (TP1.5c-9 e)"
+    return None
+
+
 def k5(ctx):
     """1.2 (c) plan rules (TP-13): in plan_xy a row with axis X or Y is a radial-axis part (the spec's X means radial,
     as in S1). Premise: its place footprint is radial (spec lint). Its four-vertex pieces have a tangential edge pair at
@@ -4363,6 +4582,11 @@ def k5(ctx):
                 issues.append(f"{pose}/{gid}: {za}")
                 continue
             if ctx.view in SIDE_VIEWS and st_admitted(ctx, pose, row, a):   # 1.4 P4 (O7): true-section piece
+                continue
+            adm = section_piece_admission(ctx, pose, row, a)   # 1.5 (c) fix pass (TP1.5c-9 c, d, e)
+            if adm is not None:
+                if adm:
+                    issues.append(f"{pose}/{gid}: {adm}")
                 continue
             if ctx.view in SECTION_VIEWS:   # 1.3 P4 (O4): a radial axis X at its placed theta, against the section normal
                 want = expected_projection_par(row.get("kind"), row.get("axis"), axis_parallel(row, _feat(ctx, pose, gid), ctx.view, normal))
@@ -4735,6 +4959,8 @@ def k7_record_issues(res):
 def k7(ctx):
     rows_list = ctx.spec.get("features", [])
     rows = {r["id"]: r for r in rows_list}
+    GROOVE_ROWS.clear()
+    GROOVE_ROWS.update(r["id"] for r in rows_list if any(r.get(k) for k in GROOVE_TYPES))
     side = ctx.view in SIDE_VIEWS
     issues, states, tested, failing, absent = [], [], 0, 0, 0
     tests = []
@@ -5154,22 +5380,35 @@ def taper_issue(polys, narrows):
     return None
 
 
+def tooth_rim_pieces(polys):
+    """1.5 (c) TP1.5c-1: the tooth-rim pieces of a gear row in a side or section view, the four-vertex non-rectangular
+    pieces (a ledge or rim rectangle in the same row carries no taper and no tooth face)."""
+    return [P for P in polys if len(_dedup(P)) == 4 and not _is_rect(_dedup(P))]
+
+
 def face_rises_issue(polys, toward):
-    """TP1.1-1 (Designer TP-2 sign check (b)): per piece, the face edge leaves the lowest vertex a along the adjacent
-    edge with the larger radial change, to b; outward requires (z_b - z_a)(|x_b| - |x_a|) > 0 (the tooth face rises
-    with r, cone apex below), inward requires < 0."""
-    for k, poly in enumerate(polys):
+    """TP1.1-1 (Designer TP-2 sign check (b)); 1.5 (c) TP1.5c-1: per tooth-rim piece (tooth_rim_pieces), the tooth face is
+    the unique slanted edge (dz and d|x| both non-zero beyond TOL_Z; premise: exactly one, else an issue); outward
+    requires s = dz * d|x| > 0 (the tooth face rises with r, cone apex below), inward requires s < 0. The sign of s does
+    not depend on the edge direction, so the draw order and which vertex is lowest do not enter."""
+    if toward not in ("outward", "inward"):
+        return f"unknown face_rises {toward!r}"
+    rim = tooth_rim_pieces(polys)
+    if not rim:
+        return "no four-vertex tooth-rim piece drawn"
+    for k, poly in enumerate(rim):
+        poly = _dedup(poly)
         n = len(poly)
-        i = min(range(n), key=lambda j: (poly[j][1], -abs(poly[j][0])))
-        a = poly[i]
-        b = max((poly[(i - 1) % n], poly[(i + 1) % n]), key=lambda q: abs(abs(q[0]) - abs(a[0])))
-        s = (b[1] - a[1]) * (abs(b[0]) - abs(a[0]))
-        ok = s > 0 if toward == "outward" else s < 0 if toward == "inward" else None
-        if ok is None:
-            return f"unknown face_rises {toward!r}"
-        if not ok:
-            return (f"piece {k}: face from ({a[0]:.2f}, {a[1]:.2f}) to ({b[0]:.2f}, {b[1]:.2f}), "
-                    f"dz {b[1] - a[1]:+.2f} over d|x| {abs(b[0]) - abs(a[0]):+.2f}")
+        sl = [(poly[i], poly[(i + 1) % n]) for i in range(n)
+              if abs(poly[(i + 1) % n][1] - poly[i][1]) > TOL_Z and abs(abs(poly[(i + 1) % n][0]) - abs(poly[i][0])) > TOL_Z]
+        if len(sl) != 1:
+            return f"tooth-rim piece {k}: {len(sl)} slanted edges (premise: exactly one tooth face)"
+        a, b = sl[0]
+        dz, dx = b[1] - a[1], abs(b[0]) - abs(a[0])
+        s_ = dz * dx
+        if (toward == "outward" and not s_ > 0) or (toward == "inward" and not s_ < 0):
+            return (f"tooth-rim piece {k}: face from ({a[0]:.2f}, {a[1]:.2f}) to ({b[0]:.2f}, {b[1]:.2f}), "
+                    f"dz {dz:+.2f} over d|x| {dx:+.2f}")
     return None
 
 
@@ -6166,8 +6405,9 @@ def k8(ctx):
                     t = taper_issue(tp, pr["narrows"]) if tp else "no four-vertex tapered piece drawn"
                     if t:
                         issues.append(f"{pose}/{fid} taper narrows {pr['narrows']} (radial frame): {t}")
-                elif kind == "taper":
-                    t = taper_issue(me, pr["narrows"])
+                elif kind == "taper":   # 1.5 (c) TP1.5c-1: the non-rectangular pieces only (ledge and rim rectangles carry no taper)
+                    tp = [P for P in me if not (len(_dedup(P)) == 4 and _is_rect(_dedup(P)))]
+                    t = taper_issue(tp, pr["narrows"]) if tp else "no four-vertex tapered piece drawn"
                     if t:
                         issues.append(f"{pose}/{fid} taper narrows {pr['narrows']}: {t}")
                 elif kind == "face_rises":
@@ -7100,7 +7340,7 @@ def omitted_row_issues(ctx, parent):
     return out
 
 
-ND_OMIT = ("off_plane", "deferred", "hidden")
+ND_OMIT = ("off_plane", "deferred", "hidden", "cropped")
 _OTHER_STACKS = {}
 ND_SAMPLE = 2.5   # omit: hidden sample step along r and z (mm), ends included
 
@@ -7251,6 +7491,47 @@ def _other_sketch_bands(P, sketch, ids, pose):
 ND_KEY_REF = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\.[A-Za-z_]")   # a dotted params or overlay key inside an expression
 
 
+def cropped_entry_issues(ctx, parent, e, head, pose, feats):
+    """1.5 (c) p5f-B (Software Engineer FIX 7 step 1): not_drawn omit: cropped. Premise of omitting a part that lies in the
+    section band: the section is cropped at a stated level and the part lies wholly above it. Entry {rows (S3 row ids)
+    and/or rows_s2 (S2 row ids), z_above (z_A expression over keys, R2-6)}. (k1) z_above reads a key; (k2) every named
+    row's z_min at the figure pose (its own sketch's stack) is at or above the crop, z_S, within TOL_Z; (k3) the crop is
+    drawn: no tagged area artist (not a line, arrow, callout or reference row) of the section Axes reaches above the crop
+    by more than TOL_Z. x bands are not judged: the crop removes the part at every x."""
+    import check_stack as _cs
+    zx = e.get("z_above")
+    ids = list(e.get("rows") or []) + [f"s2 {i}" for i in e.get("rows_s2") or []]
+    if zx is None or not ids:
+        return [f"spec error: not_drawn {head!r} cropped without " + ("z_above" if zx is None else "rows or rows_s2")]
+    if not ND_KEY_REF.search(str(zx)):
+        return [f"spec error: not_drawn {head!r} z_above {zx!r} reads no key: write it as an expression over keys (R2-6)"]
+    names = parent.stack["poses"][pose]["vars_z_A"] if parent.stack and pose in parent.stack["poses"] else {}
+    crop = _cs.to_shop_floor(float(_cs.eval_expr(str(zx), ctx.P, names)), ctx.P)
+    out = []
+    zmins = [(i, (feats.get(i) or {}).get("z_min")) for i in e.get("rows") or []]
+    if e.get("rows_s2"):
+        _other_sketch_bands(ctx.P, "s2", e["rows_s2"], pose)
+        st = _OTHER_STACKS[(id(ctx.P), "s2")][1]
+        pz = pose if pose in st["poses"] else next(iter(st["poses"]))
+        zmins += [(f"s2 {i}", (st["poses"][pz]["features"].get(i) or {}).get("z_min")) for i in e["rows_s2"]]
+    for nm, z in zmins:
+        if z is None:
+            out.append(f"spec error: not_drawn {head!r} names {nm} with no z band")
+        elif z < crop - TOL_Z:
+            out.append(f"{pose}: not_drawn {head!r} ({nm}) z_min {z:.2f} below the crop {zx} = {crop:.2f}: draw it or crop above it (k2)")
+    rows = {r["id"]: r for r in (parent.spec or {}).get("features", [])}
+    for fig in ctx.figs.values():
+        ax = fig.axes[0]
+        for gid, arts in tagged(ax).items():
+            r = rows.get(gid.split(":")[0]) or {}
+            if r.get("kind") in NO_AREA_KINDS or r.get("reference"):
+                continue
+            ys = [p[1] for a in arts for poly in artist_polys(a) for p in poly]
+            if ys and max(ys) > crop + TOL_Z:
+                out.append(f"{pose}: not_drawn {head!r} cropped at {crop:.2f}, but {gid} is drawn to z {max(ys):.2f} above the crop (k3)")
+    return out
+
+
 def not_drawn_band_issues(ctx, parent):
     """1.3 (h) r2 (Topologist TP1.3-12): the not_drawn converse of the section convention. Premise of omitting a part
     from a section: it lies wholly in front of the plane or wholly past one profile width behind it (clause 4), or its
@@ -7278,6 +7559,9 @@ def not_drawn_band_issues(ctx, parent):
             continue
         if om == "hidden":   # P5f (Topologist F5, Designer section 3)
             out += hidden_entry_issues(ctx, parent, e, head)
+            continue
+        if om == "cropped":   # 1.5 (c) p5f-B (Software Engineer FIX 7 step 1): the section cropped above a stated z
+            out += cropped_entry_issues(ctx, parent, e, head, pose, feats)
             continue
         bands = []
         for i in e.get("rows") or []:
@@ -7483,7 +7767,10 @@ def groove_section_polys(P, names, row, z_S=True, n_arc=32):
     [section r_in, r_out] x [z_rule z_min, z_max]. section_poly {points: [[r, z], ...]}: a polygon notch whose end points
     lie on the top face (the V groove, cut from the top); section_arc {centre: [r, z], r: R, open: underside}: the part of
     the rectangle inside the circle is removed (the arc notch, open on the underside). z in z_S (z_A when z_S False).
-    A row with neither field returns []. The polygon is not convex (sketch_common.min_distance does not apply to it)."""
+    A row with neither field returns []. The polygon is not convex (sketch_common.min_distance does not apply to it).
+    1.5 (c) fix pass (Topologist TP1.5c-4), premise of the piece type: section_arc.open is read and only `underside` has a
+    drawer (any other value raises ValueError); the first and last section_poly points lie on the top face (z_rule z_max)
+    within TOL_Z (else ValueError). groove_seat_side gives the side of the ball centre the seat contacts lie on."""
     import check_stack as _cs
     ev = lambda e: float(_cs.eval_expr(str(e), P, names))  # noqa: E731
     zc = (lambda z: _cs.to_shop_floor(z, P)) if z_S else (lambda z: z)
@@ -7493,10 +7780,16 @@ def groove_section_polys(P, names, row, z_S=True, n_arc=32):
     r0, r1 = ev(sec[0]), ev(sec[1])
     z0, z1 = zc(ev(row["z_rule"]["z_min"])), zc(ev(row["z_rule"]["z_max"]))
     if row.get("section_poly"):
+        pts = [(ev(r), zc(ev(z))) for r, z in row["section_poly"]["points"]]
+        for nm, v in (("first", pts[0]), ("last", pts[-1])):
+            if abs(v[1] - z1) > TOL_Z:
+                raise ValueError(f"{row['id']}: section_poly {nm} point z {v[1]:.2f} not on the top face {z1:.2f} (TP1.5c-4 premise)")
         notch = sorted([(ev(r), zc(ev(z))) for r, z in row["section_poly"]["points"]], key=lambda v: -v[0])
         rz = [(r0, z0), (r1, z0), (r1, z1)] + notch + [(r0, z1)]
     else:
         a = row["section_arc"]
+        if a.get("open", "underside") != "underside":
+            raise ValueError(f"{row['id']}: section_arc open {a.get('open')!r} has no drawer (underside only; TP1.5c-4)")
         cr, cz, R = ev(a["centre"][0]), zc(ev(a["centre"][1])), ev(a["r"])
         if abs(z0 - cz) >= R:
             rz = [(r0, z0), (r1, z0), (r1, z1), (r0, z1)]
@@ -7513,6 +7806,19 @@ def groove_section_polys(P, names, row, z_S=True, n_arc=32):
         pts = [(side * r, z) for r, z in rz]
         out.append((side, pts if side > 0 else pts[::-1]))
     return out
+
+
+def groove_seat_side(row):
+    """1.5 (c) TP1.5c-3 / -4: the side of a seated ball's centre its contacts lie on, from the groove type: section_poly
+    (V cut from the top face) -1 (contacts below the centre); section_arc open underside +1 (contacts above); None for a
+    row without a groove type."""
+    if row.get("section_poly"):
+        return -1
+    if row.get("section_arc"):
+        if row["section_arc"].get("open", "underside") != "underside":
+            raise ValueError(f"{row['id']}: section_arc open {row['section_arc'].get('open')!r} has no drawer (underside only)")
+        return 1
+    return None
 
 
 def st_polys(ctx, pose, row):

@@ -10,15 +10,14 @@ tooth-corner keys, pinions from the spec `vertices`), the race inserts by the gr
 their `ends`; sub-artists pitch (spec pitch blocks), balls, pin; the stall-down arrow; callouts as tagged text. Each B
 plants one defect on that drawing, or edits the spec / params and draws faithfully.
 
-Records: the record certifiers read a temporary records directory holding frozen copies of the accepted S1 r10, S2 r11,
-S3 r9 and S4 r2 records (fixtures/record_tree), keys_read refreshed to the live params and overlay (standing for S1 r11,
-S2 r12, S3 r10, S4 r3 with the same K7 entries); the live records are stale at 1.5 (c).
+Records: the record certifiers read frozen copies of the accepted S1 r10, S2 r11, S3 r9 and S4 r2 records
+(fixtures/record_tree) held in memory (ctx.records_mem), keys_read refreshed to the live params and overlay (standing for
+S1 r11, S2 r12, S3 r10, S4 r3 with the same K7 entries); the live records are stale at 1.5 (c).
 """
 import copy
 import json
 import math
 import sys
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -289,27 +288,6 @@ def s6_ctx(spec_mut=None, values=None, mutate=None, skip=(), records=True, drop=
 
 # ---------------------------------------------------------------- records
 
-_TMP = []
-
-
-def _new_tmp():
-    _cleanup_tmp()
-    del _TMP[:]
-    t = tempfile.mkdtemp(prefix="s6_rec_")
-    _TMP.append(t)
-    return t
-
-
-def _cleanup_tmp():
-    import shutil
-    for t in _TMP:
-        shutil.rmtree(t, ignore_errors=True)
-
-
-import atexit  # noqa: E402
-atexit.register(_cleanup_tmp)
-
-
 def _records_mem(P, mut=None):
     """[(path, record)] of frozen copies of the accepted S1 r10, S2 r11, S3 r9, S4 r2 records (fixtures/record_tree),
     accepted, keys_read refreshed to the live params and overlay; mut(name, rec) edits one. Held in memory
@@ -326,22 +304,6 @@ def _records_mem(P, mut=None):
             mut(name, rec)
         out.append((HERE / "record_tree" / name, rec))
     return out
-
-
-def _records_dir(t, P, mut=None):
-    """Temporary docs directory with frozen copies of the accepted S1 r10, S2 r11, S3 r9, S4 r2 records
-    (fixtures/record_tree), accepted, keys_read refreshed to the live params and overlay; mut(name, rec) edits one."""
-    for name in RECORDS:
-        rec = json.loads((HERE / "record_tree" / name).read_text(encoding="utf-8"))
-        rec.pop("superseded_by", None)
-        rec["accepted"] = True
-        for k, v in rec["keys_read"].items():
-            if P.has(k):
-                v["value"] = P.get(k)
-        if mut:
-            mut(name, rec)
-        (Path(t) / name).write_text(json.dumps(rec), encoding="utf-8")
-    return Path(t)
 
 
 # ---------------------------------------------------------------- plants (helpers)
@@ -379,21 +341,15 @@ def s6_live():
 
 
 def spec_fixes(sp):
-    """The three spec findings of this pass applied (research/sean/cr_scratch/step1.5_engineer_redfirst.md section 3,
-    returned to the Designer and the Systems Engineer): F1 the top-guide block c drawn to the stop-sleeve OD (the sleeve
-    annulus r 22.5 to 25 lies outside the drawn block r 13 to 21: no seat); F2 roller_c|roller_carrier_c through the
-    undrawn M12 eccentric stud (declared); F3 motor17_c|iris_coupling_c through the undrawn NEMA 17 shaft across the
-    7 mm motor plate (declared)."""
-    g = next(r for r in sp["features"] if r["id"] == "guide_c")
-    for pc in g["section_u"]:
-        pc[0 if "- jackscrew.nut_flange_od" in str(pc[0]) else 1] = str(pc[0 if "- jackscrew.nut_flange_od" in str(pc[0]) else 1]).replace("jackscrew.nut_flange_od", "jackscrew.stop_sleeve_od")
+    """The spec finding still open (research/sean/cr_scratch/step1.5_engineer_redfirst.md section 3; F1 and F3 landed at
+    the 1.5 (c) fix pass, Designer redfirst check FIX 1 and FIX 2): F2 roller_c|roller_carrier_c through the undrawn M12
+    eccentric stud (declared), returned to the Designer with the Systems Engineer's drawn-row form (roller_stud_c)."""
     _link(sp, "lateral", "roller_c", "roller_carrier_c")["certifiers"] = ["declared: M12 eccentric stud in the carrier, not drawn (figure note)"]
-    _link(sp, "iris", "motor17_c", "iris_coupling_c")["certifiers"] = ["declared: NEMA 17 shaft through the motor plate into the hub, not drawn (Designer 1.5 (b) FIX 13 (e))"]
 
 
 def s6_fixed():
-    """Z for S6-6, S6-7, S6-9: the signed spec with the three spec findings F1 to F3 applied (spec_fixes), drawn
-    faithfully; the live spec reads one open link in each (section 3 of the redfirst file)."""
+    """Z for S6-7: the signed spec with the open spec finding F2 applied (spec_fixes), drawn faithfully; the live spec
+    reads one open link (roller_c|roller_carrier_c, 3.00 apart)."""
     return s6_ctx(spec_mut=spec_fixes)
 
 
@@ -512,7 +468,7 @@ def s6_5_b2():
 def s6_5_b3():
     """S6-5 B: rod bottomed in the sun-shaft socket: link rod|back_cap (an excluded pair) in the stall-down chain."""
     def mut(sp):
-        sp["chains"]["stall_down"].insert(0, {"pair": ["rod", "back_cap"], "kind": "face", "certifiers": ["S6 rod|back_cap"]})
+        sp["chains"]["stall_down"].insert(0, {"pair": ["rod", "back_cap"], "kind": "face", "face": {"z": "tip + drill.rod_top_above_tip - drill.rod_length", "upper": "rod"}, "certifiers": ["S6 rod|back_cap"]})
     return s6_ctx(spec_mut=mut)
 
 
@@ -559,12 +515,12 @@ def s6_6_b1():
     """S6-6 B: stop faces removed (stop sleeve c not in the stack: the first contact is another body)."""
     def mut(sp):
         sp["features"] = [r for r in sp["features"] if r["id"] != "stop_sleeve_c"]
-    return s6_ctx(spec_mut=_fx(mut))
+    return s6_ctx(spec_mut=mut)
 
 
 def s6_6_b2():
     """S6-6 B: box-ring underside at 1981.25 z_A (below the support-box tops at park + overtravel + 10)."""
-    return s6_ctx(values={"frame_upper.top_tie_z": 1981.25}, spec_mut=spec_fixes)
+    return s6_ctx(values={"frame_upper.top_tie_z": 1981.25})
 
 
 def s6_7_b1():
@@ -599,22 +555,22 @@ def s6_9_b1():
         for art in sc.tagged(ax[MAIN])["rod"]:
             art.set_y(art.get_y() + 15.13)
             art.set_height(art.get_height() - 15.13)
-    return s6_ctx(mutate=m, spec_mut=spec_fixes)
+    return s6_ctx(mutate=m)
 
 
 def s6_9_b2():
     """S6-9 B: callout_iris removed."""
-    return s6_ctx(skip=("callout_iris",), spec_mut=spec_fixes)
+    return s6_ctx(skip=("callout_iris",))
 
 
 def s6_9_b3():
     """S6-9 B: iris flange cross pin removed."""
-    return s6_ctx(mutate=lambda fig, ax, *a: _remove(ax[MAIN], "iris_flange:pin"), spec_mut=spec_fixes)
+    return s6_ctx(mutate=lambda fig, ax, *a: _remove(ax[MAIN], "iris_flange:pin"))
 
 
 def s6_9_b4():
     """S6-9 B: NEMA 23 c not drawn (reaction unclosed: motor23_c|support_box_c open)."""
-    return s6_ctx(skip=("motor23_c",), spec_mut=spec_fixes)
+    return s6_ctx(skip=("motor23_c",))
 
 
 # ---------------------------------------------------------------- S6-8
@@ -710,3 +666,299 @@ def s6_full_draw():
     on an absent part."""
     import checks_s6
     return s6_live(), checks_s6.run
+
+
+# ---------------------------------------------------------------- 1.5 (c) fix pass (research/sean/cr_scratch/step1.5_engineer_redfirst_fixes.md)
+
+def _full_issues(fn, ctx):
+    """Every issue of check fn on ctx (sketch_common._summ unshortened for the call)."""
+    old = sc._summ
+    sc._summ = lambda issues, n=6: " ;; ".join(map(str, issues))
+    try:
+        r = fn(ctx)
+    finally:
+        sc._summ = old
+    return [] if r["result"] == "pass" else [t for t in str(r["reason"]).split(" ;; ") if t]
+
+
+def _hres(cid, issues, ok_text):
+    return {"id": cid, "result": "pass" if not issues else "fail", "reason": sc._summ(issues) if issues else ok_text,
+            "measured": len(issues), "threshold": 0, "n_issues": len(issues)}
+
+
+def fx_s6_6_b3():
+    """S6-6 B (Designer 1.5 (c) FIX 1): the stop-sleeve top plate pieces removed from the spec (the sleeve hangs from
+    nothing drawn: stop_sleeve_c|guide_c 1.50 apart in u, the pre-fix spec)."""
+    def mut(sp):
+        r = next(r for r in sp["features"] if r["id"] == "stop_sleeve_c")
+        r["section_u"] = [pc for pc in r["section_u"] if "stop_plate" not in str(pc)]
+    return s6_ctx(spec_mut=mut)
+
+
+def fx_s6_6_b4():
+    """S6-6 B (Systems Engineer 1.5 (c) FIX 4; evaluator branch g, record pair absent): the S3 record without the K7 pair
+    anchor_bearing_c|screw_c (the screw shoulder on the upper inner race)."""
+    def mut(name, rec):
+        if name.startswith("s3_"):
+            k7 = next(c for c in rec["checks"] if c["id"] == "K7")
+            f = k7.get("test_fields") or ["pose", "pair", "class", "state"]
+            i = f.index("pair")
+            k7["tests"] = [t for t in k7["tests"] if t[i] not in ("anchor_bearing_c|screw_c", "screw_c|anchor_bearing_c")]
+    return s6_ctx(records=mut)
+
+
+def fx_s6_9_b5():
+    """S6-9 B (Designer 1.5 (c) FIX 2, Systems Engineer FIX 2): NEMA 17 shaft not drawn."""
+    return s6_ctx(skip=("motor17_shaft_c",))
+
+
+def fx_s6_3_b3():
+    """S6-3 B (Systems Engineer 1.5 (c) FIX 3): NEMA 23 shaft not drawn (the torque chain reads it since the fix pass)."""
+    return s6_ctx(skip=("motor_shaft_c",))
+
+
+def fx_s6_3_b6():
+    """S6-3 B (Systems Engineer 1.5 (c) FIX 5): the S4 record without the K7 pairs core_100|carrier and carrier|collet
+    (face_record links gated by the S4 record)."""
+    def mut(name, rec):
+        if name.startswith("s4_"):
+            k7 = next(c for c in rec["checks"] if c["id"] == "K7")
+            f = k7.get("test_fields") or ["pose", "pair", "class", "state"]
+            i = f.index("pair")
+            drop = {"core_100|carrier", "carrier|core_100", "carrier|collet", "collet|carrier"}
+            k7["tests"] = [t for t in k7["tests"] if t[i] not in drop]
+    return s6_ctx(records=mut)
+
+
+def fx_s6_5_b8():
+    """S6-5 B (Topologist 1.5 (c) TP1.5c-6, plant P5): the stall-down iris stub face z sign flipped (stub resting on the
+    bore bottom: - pinion.stub_shaft_d / 2), upper iris_bush_out_c unchanged."""
+    def mut(sp):
+        lk = _link(sp, "stall_down", "iris_stub_c", "iris_bush_out_c")
+        lk["face"]["z"] = lk["face"]["z"].replace("+ pinion.stub_shaft_d / 2", "- pinion.stub_shaft_d / 2")
+    return s6_ctx(spec_mut=mut)
+
+
+def fx_s6_4_b5():
+    """S6-4 B (Topologist 1.5 (c) TP1.5c-6, plant P6): the weight drill stub face z sign flipped (+ pinion.stub_shaft_d
+    / 2: the stub top on the bore top), upper drill_stub_c unchanged."""
+    def mut(sp):
+        lk = _link(sp, "weight", "drill_stub_c", "drill_bush_in_c")
+        lk["face"]["z"] = lk["face"]["z"].replace("- pinion.stub_shaft_d / 2", "+ pinion.stub_shaft_d / 2")
+    return s6_ctx(spec_mut=mut)
+
+
+def fx_s6_2_z2():
+    """S6-2 Z2 (Topologist 1.5 (c) TP1.5c-2, plant P1): the iris tooth trapezoid drawn after the ledge and rim (geometry
+    unchanged, artist order changed): the tooth piece is found by its toe corner."""
+    def m(fig, ax, *a):
+        arts = list(sc.tagged(ax[MAIN])["iris_bevel"])
+        traps = [x for x in arts if len(sc.artist_polys(x)[0]) == 4 and not sc._is_rect(sc.artist_polys(x)[0])]
+        for x in traps:
+            xy = x.get_xy()
+            x.remove()
+            sc.draw("iris_bevel", Polygon(xy, closed=True, fill=False), ax[MAIN])
+    return s6_ctx(mutate=m)
+
+
+def _ball_plant(fn):
+    """mutate: move the +u race ball by fn(ax, (cx, cz), r) -> (cx, cz) on the drawing copy."""
+    def m(fig, ax, *a):
+        for b in sc.tagged(ax[MAIN])["race:balls"]:
+            if b.center[0] > 0:
+                b.center = fn(ax[MAIN], b.center, b.radius)
+    return m
+
+
+def _seat(ctx, rows):
+    import checks_s6
+    out = [checks_s6.ball_seat_issue(ctx, "race", s) for s in rows]
+    return [o for o in out if o]
+
+
+def _zx(ax, fid, i):
+    return sc.extent_z([P for P in sc.pieces(ax, fid) if sum(v[0] for v in P) > 0])[i]
+
+
+def groove_b4():
+    """GROOVE-B4 (TP1.5c-3, plant P2): the ball drawn under v_insert, tangent to its underside: contact above the centre
+    on a V seat (seat side -), no flank contact."""
+    c = s6_ctx(mutate=_ball_plant(lambda ax, o, r: (o[0], _zx(ax, "v_insert", 0) - r)))
+    return _hres("GROOVE", _seat(c, ("v_insert",)), "ball seated")
+
+
+def groove_b5():
+    """GROOVE-B5 (TP1.5c-3, plant P3): the ball drawn on the arc_insert top face: contact below the centre on an arc seat
+    open underside (seat side +)."""
+    c = s6_ctx(mutate=_ball_plant(lambda ax, o, r: (o[0], _zx(ax, "arc_insert", 1) + r)))
+    return _hres("GROOVE", _seat(c, ("arc_insert",)), "ball seated")
+
+
+def groove_b6():
+    """GROOVE-B6 (TP1.5c-3, plant P4): the ball slid 1.0 up the outer V flank (45 deg): one flank contact."""
+    import math as _m
+    c = s6_ctx(mutate=_ball_plant(lambda ax, o, r: (o[0] + 1.0 / _m.sqrt(2), o[1] + 1.0 / _m.sqrt(2))))
+    return _hres("GROOVE", _seat(c, ("v_insert",)), "ball seated")
+
+
+def _groove_premise(mut):
+    from sketch_loader import Params, load_spec
+    P = Params()
+    sp = load_spec(S6_SPEC)
+    mut(sp)
+    stack = check_stack.evaluate_spec(P, sp)
+    names = stack["poses"]["capture_end"]["vars_z_A"]
+    out = []
+    for r in sp["features"]:
+        if any(r.get(k) for k in sc.GROOVE_TYPES):
+            try:
+                sc.groove_section_polys(P, names, r)
+                sc.groove_seat_side(r)
+            except ValueError as e:
+                out.append(str(e))
+    return _hres("GROOVE", out, "groove piece premises hold (section_arc.open underside; V end points on the top face)")
+
+
+def groove_z3():
+    """GROOVE-Z3 (TP1.5c-4): the live spec: section_arc.open is underside, the V end points lie on the top face."""
+    return _groove_premise(lambda sp: None)
+
+
+def groove_b7():
+    """GROOVE-B7 (TP1.5c-4): arc_insert section_arc.open set to top (no drawer: the arc would still be cut from the
+    underside)."""
+    return _groove_premise(lambda sp: next(r for r in sp["features"] if r["id"] == "arc_insert")["section_arc"].__setitem__("open", "top"))
+
+
+def groove_b8():
+    """GROOVE-B8 (TP1.5c-4): the last V end point 1.0 under the top face."""
+    def mut(sp):
+        pts = next(r for r in sp["features"] if r["id"] == "v_insert")["section_poly"]["points"]
+        pts[-1] = [pts[-1][0], f"({pts[-1][1]}) - 1.0"]
+    return _groove_premise(mut)
+
+
+def _k_section(cid, ctx, aid=MAIN, pick=None):
+    sub = sc.axes_context(ctx, aid)
+    fn = {"K5": sc.k5, "K7": sc.k7, "K8": sc.k8}[cid]
+    iss = _full_issues(fn, sub)
+    if pick:
+        iss = [t for t in iss if pick(t)]
+    return iss
+
+
+def groove_z2():
+    """GROOVE-Z2 (Software Engineer FIX 2): on the faithful S6 drawing the groove pieces are admitted by K5 (no K5 issue
+    in Axes section) and measured by K7 (no 'non-convex' refusal on a v_insert or arc_insert pair against a convex row)."""
+    c = s6_live()
+    k5 = _k_section("K5", c)
+    k7 = _k_section("K7", c, pick=lambda t: "non-convex piece in" in t)
+    return _hres("GROOVE", k5 + k7, "K5 admits the groove pieces; K7 measures them")
+
+
+def groove_b2():
+    """GROOVE-B2 (Software Engineer FIX 2, K5): v_insert drawn as its plain rectangle on the +u side (the V not cut)."""
+    def m(fig, ax, P, spec, stack, pid):
+        for a in list(sc.tagged(ax[MAIN])["v_insert"]):
+            xy = a.get_xy()
+            if sum(x for x, _ in xy) > 0:
+                xs, zs = [x for x, _ in xy], [z for _, z in xy]
+                a.set_xy([(min(xs), min(zs)), (max(xs), min(zs)), (max(xs), max(zs)), (min(xs), max(zs))])
+                a._sc_groove_plant = True
+    c = s6_ctx(mutate=m)
+    return _hres("GROOVE", _k_section("K5", c), "K5 clean")
+
+
+def face_z():
+    """FACE-Z (Topologist 1.5 (c) TP1.5c-1): K8 face_rises and taper on the faithful S6 bevels (Axes section): no issue
+    (the iris bevel teeth up read on the tooth-rim piece, its ledge and rim rectangles out of the taper test)."""
+    c = s6_live()
+    return _hres("FACE", _k_section("K8", c, pick=lambda t: "face_rises" in t or "taper" in t), "K8 face_rises and taper hold on both bevels")
+
+
+def face_b():
+    """FACE-B (TP1.5c-1): the iris tooth rim mirrored teeth down (S6-2-B2 plant): K8 face_rises inward and taper narrows
+    up fire on the tooth-rim piece."""
+    c = s6_2_b2()
+    return _hres("FACE", _k_section("K8", c, pick=lambda t: "face_rises" in t or "taper" in t), "clean")
+
+
+def k5adm_b1():
+    """K5ADM-B1 (TP1.5c-9 a): the drawn drill_bevel pitch lines with their toward-axis end raised 5 (slope off the spec
+    angle; heel end unchanged)."""
+    def m(fig, ax, *a):
+        for ln in sc.tagged(ax[MAIN])["drill_bevel:pitch"]:
+            xs, ys = list(ln.get_xdata()), list(ln.get_ydata())
+            i = 0 if abs(xs[0]) < abs(xs[1]) else 1
+            ys[i] += 5.0
+            ln.set_ydata(ys)
+    c = s6_ctx(mutate=m)
+    return _hres("K5ADM", _k_section("K5", c, pick=lambda t: "pitch on" in t), "clean")
+
+
+def k5adm_b2():
+    """K5ADM-B2 (TP1.5c-9 b): the cross pin drawn 20 off the rod axis: K5 pin outside the rod."""
+    c = s6_ctx(mutate=lambda fig, ax, *a: _shift_art(sc.tagged(ax[MAIN])["iris_flange:pin"], du=20.0))
+    return _hres("K5ADM", _k_section("K5", c), "clean")
+
+
+def k5adm_b3():
+    """K5ADM-B3 (TP1.5c-9 d): the iris bevel ledge rectangles drawn 1.0 wider outward than the section field."""
+    def m(fig, ax, P, spec, stack, pid):
+        for a in sc.tagged(ax[MAIN])["iris_bevel"]:
+            xy = a.get_xy()
+            pts = sc.artist_polys(a)[0]
+            if len(pts) == 4 and sc._is_rect(pts) and min(abs(x) for x, _ in xy) < 120:
+                a.set_xy([(x + (1.0 if x > 0 else -1.0) if abs(x) > 130 else x, z) for x, z in xy])
+    c = s6_ctx(mutate=m)
+    return _hres("K5ADM", _k_section("K5", c), "clean")
+
+
+def k5adm_b4():
+    """K5ADM-B4 (TP1.5c-9 e): pinion_c outline with its back face moved 1.0 outboard."""
+    def m(fig, ax, *a):
+        for x in sc.tagged(ax[MAIN])["pinion_c"]:
+            xy = x.get_xy()
+            mx = max(abs(u) for u, _ in xy)
+            x.set_xy([((u + (1.0 if u > 0 else -1.0)) if abs(abs(u) - mx) < 1e-6 else u, z) for u, z in xy])
+    c = s6_ctx(mutate=m)
+    return _hres("K5ADM", _k_section("K5", c), "clean")
+
+
+def k5adm_z():
+    """K5ADM-Z (TP1.5c-9 a to e): K5 in Axes section on the faithful S6 drawing: pitch lines, cross pin, groove pieces,
+    gear section rectangles and pinion outlines admitted."""
+    return _hres("K5ADM", _k_section("K5", s6_live()), "K5 section clean")
+
+
+# S6-FULL expected per-check verdicts (Software Engineer FIX 2): every K check on the faithful drawing as it stands at the
+# 1.5 (c) fix pass, each red one classified. A verdict or cause that moves is a mismatch of S6-VERD.
+S6_VERDICTS = {
+    "K1": "pass", "K2": "pass", "K3": "pass",
+    "K4": "fail",   # fixture shortcut: the fixture draws no labels or figure note (S6 r1 draws them); spec content: figure_note lacks 7 not_drawn heads
+    "K5": "fail",   # spec content: hanger struts projection line in section_full against K5 TP1.1-9 (strut rows draw an area)
+    "K6": "fail",   # spec content: iris_flange hub drawn 8.00 below its z_rule (z_rule from the disc only)
+    "K7": "fail",   # spec content: drill_flange section overlaps the v_insert pocket, stub / coupling / bolt C overlaps; fixture shortcut: race body rectangle
+    "K8": "fail",   # fixture shortcut: renderer conventions (hatch, zorder); harness item: section convention 4 converse on the multi-Axes figure
+    "K9": "pass",
+    "S6-1": "pass", "S6-2": "pass", "S6-3": "pass", "S6-4": "pass", "S6-5": "pass", "S6-6": "pass",
+    "S6-7": "fail",   # spec content: F2 roller_c|roller_carrier_c through the undrawn stud (returned to the Designer)
+    "S6-8": "pass", "S6-9": "pass", "S6-10": "pass", "S6-11": "pass",
+}
+
+
+def s6_verdicts(c=None):
+    """S6-VERD (Software Engineer FIX 2): K1 to K9 and S6-1 to S6-11 on the faithful S6 drawing against S6_VERDICTS;
+    every difference is an issue (a K change on the faithful drawing is a mismatch, not hidden by the smoke test)."""
+    import check_sketch as cs
+    import checks_s6
+    c = c or s6_live()
+    got = {k: cs.safe(sc.CHECKS[k], k, c)["result"] for k in ("K1", "K2", "K3", "K4", "K5", "K6", "K7", "K8", "K9")}
+    got.update({r["id"]: r["result"] for r in checks_s6.run(c)})
+    bad = [f"{k}: {got.get(k)} against {v}" for k, v in S6_VERDICTS.items() if got.get(k) != v]
+    return _hres("S6-VERD", bad, "per-check verdicts as recorded: " + ", ".join(f"{k} {v}" for k, v in got.items()))
+
+
+def s6_verdicts_b():
+    """S6-VERD-B: the iris tooth rim mirrored teeth down (S6-2-B2 plant): the S6-2 verdict moves."""
+    return s6_verdicts(s6_2_b2())

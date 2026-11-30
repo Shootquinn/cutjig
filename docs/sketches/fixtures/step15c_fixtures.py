@@ -58,8 +58,9 @@ def lint_b2():
 
 
 def lint_b3():
-    """LINT-B3: lateral moment branch ends at screw_c (its to-ground links and closes_on removed)."""
-    s = _drop(load_spec(S6_SPEC), "lateral", lambda l: l.get("branch") == "moment" and l["pair"] in (["screw_c", "frame_upper_c"], ["frame_upper_c", "base_frame"]))
+    """LINT-B3: lateral moment branch ends at frame_upper_c (its to-ground link frame_upper_c|base_frame and closes_on
+    removed; the anchor segment is four S3 record links since the 1.5 (c) fix pass, Systems Engineer FIX 4)."""
+    s = _drop(load_spec(S6_SPEC), "lateral", lambda l: l.get("branch") == "moment" and l["pair"] == ["frame_upper_c", "base_frame"])
     for l in s["chains"]["lateral"]:
         if l.get("branch") == "moment":
             l.pop("closes_on", None)
@@ -162,3 +163,68 @@ def k8az_b():
         r = next(r for r in sp["features"] if r["id"] == "home_switch_c")
         r["place"]["theta"] = "jackscrew.angle[2]"
     return _k8_inset(F.s3_ctx(spec_mut=mut))
+
+
+# ---------------------------------------------------------------- 1.5 (c) fix pass (step1.5_engineer_redfirst_fixes.md)
+
+def lint_b5():
+    """LINT-B5 (Systems Engineer 1.5 (c) FIX 5): torque core_750|collet kind declared with an S3 record certifier."""
+    s = copy.deepcopy(load_spec(S6_SPEC))
+    lk = next(l for l in s["chains"]["torque"] if l["pair"] == ["core_750", "collet"])
+    lk["certifiers"] = ["S3 record core_750|collet"]
+    return _lint(s)
+
+
+def lint_b6():
+    """LINT-B6 (Topologist 1.5 (c) TP1.5c-6, -7): the pre-fix weight link back_cap|drill_flange (face, upper drill_flange)
+    in place of back_cap|flange_bolts + flange_bolts|drill_flange: the upper is not the load-side member."""
+    s = copy.deepcopy(load_spec(S6_SPEC))
+    w = s["chains"]["weight"]
+    i = next(k for k, l in enumerate(w) if l["pair"] == ["back_cap", "flange_bolts"])
+    w[i:i + 2] = [{"pair": ["back_cap", "drill_flange"], "kind": "face", "face": {"z": "tip + drill.cap_top_above_tip", "upper": "drill_flange"},
+                   "certifiers": ["S6 back_cap|drill_flange"]}]
+    return _lint(s)
+
+
+def lint_b7():
+    """LINT-B7 (TP1.5c-6): the weight face link support_box_c|ring_lobe_c without face.upper."""
+    s = copy.deepcopy(load_spec(S6_SPEC))
+    next(l for l in s["chains"]["weight"] if l["pair"] == ["support_box_c", "ring_lobe_c"])["face"].pop("upper")
+    return _lint(s)
+
+
+def dupkey_b2():
+    """DUPKEY-B2 (Software Engineer FIX 3): a byte copy of s6_spec.yaml with a second `section:` key on the v_insert row:
+    K2 names it as an s6_spec.yaml duplicate key."""
+    t = S6_SPEC.read_text(encoding="utf-8")
+    i = t.index("  - id: v_insert")
+    j = t.index("    section_poly:", i)
+    t = t[:j] + "    section: [race.v_insert_r_in, race.v_insert_r_out]\n" + t[j:]
+    d = Path(tempfile.mkdtemp(prefix="dupkey_"))
+    try:
+        q = d / "s6_spec.yaml"
+        q.write_text(t, encoding="utf-8")
+        sp = load_spec(q)
+    finally:
+        import shutil
+        shutil.rmtree(d, ignore_errors=True)
+    return sc.Ctx(P=Params(), spec=sp)
+
+
+def dupkey_b3():
+    """DUPKEY-B3 (Software Engineer FIX 3): a byte copy of params.yaml with its first top-level key's first leaf written
+    twice: K2 names it as a params.yaml duplicate key."""
+    from sketch_loader import default_params_path
+    src = default_params_path()
+    lines = src.read_text(encoding="utf-8").split("\n")
+    k = next(i for i, l in enumerate(lines) if l.startswith("  ") and not l.startswith("   ") and ":" in l and not l.strip().startswith("#"))
+    lines.insert(k + 1, lines[k])
+    d = Path(tempfile.mkdtemp(prefix="dupkey_"))
+    try:
+        q = d / "params.yaml"
+        q.write_text("\n".join(lines), encoding="utf-8")
+        P = Params(params_path=q)
+    finally:
+        import shutil
+        shutil.rmtree(d, ignore_errors=True)
+    return sc.Ctx(P=P, spec=load_spec(S6_SPEC))

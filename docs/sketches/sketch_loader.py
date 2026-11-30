@@ -112,10 +112,21 @@ def duplicate_keys(path):
     return out
 
 
+class SpecDict(dict):
+    """A loaded spec (a dict) carrying .path and .duplicates (1.5 (c) fix pass, Software Engineer FIX 3: the
+    duplicate-key lint reads every YAML file the harness loads; K2 names them). copy.deepcopy keeps the class and both
+    attributes."""
+    path = None
+    duplicates = ()
+
+
 def load_spec(path):
     """A sketch spec. Rejects non-string keys in feature rows and their sense and neighbour entries (SW-1: YAML 1.1
-    reads an unquoted on/off/yes/no key as a boolean, so `on: core_seat` arrives as {True: 'core_seat'})."""
-    spec = load_yaml(path)
+    reads an unquoted on/off/yes/no key as a boolean, so `on: core_seat` arrives as {True: 'core_seat'}). The result is a
+    SpecDict whose .duplicates lists every key written twice in one mapping of the file (duplicate_keys)."""
+    spec = SpecDict(load_yaml(path))
+    spec.path = Path(path)
+    spec.duplicates = tuple(duplicate_keys(path))
     expand_neighbour_groups(spec)
     bad = []
     for row in spec.get("features") or []:
@@ -198,6 +209,7 @@ class Params:
         # 1.5 (c) (Loftsman P2f2 N1): a key written twice in one mapping of the overlay is a K2 issue (yaml.safe_load keeps
         # the last one silently, so the triple frame_upper.member_E / member_I_designer / member_I loaded the wrong values)
         self.duplicates = duplicate_keys(self.overlay_path) if self.overlay_path.is_file() else []
+        self.params_duplicates = duplicate_keys(self.params_path)   # 1.5 (c) fix pass (Software Engineer FIX 3)
         self.leaves = dict(self.base)
         for k, v in self.overlay.items():
             if k not in self.base:

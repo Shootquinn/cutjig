@@ -183,7 +183,7 @@ not_drawn:   # 1.5 (b) (The Engineer, research/sean/cr_scratch/step1.5_engineer_
   - {part: "top-tie chords bc and ca, tie post c, rail c, carriage c, ring ear c", reason: "member c set is drawn in S2 and S3, not here (S2-f); chord ab drawn"}
 # r5 (Designer 1.2 (c) FIX R1): detail 1 common (b) second clause; s1_side_poses.py draws it on each pose figure as
 # Text gid note:figure_note, and K4 checks both against not_drawn.
-figure_note: "Not drawn: receiver shoulder bolts 4 x M5 (layout open); race, iris flange, rod, stub shafts, bushings, couplings (S6); stabilizer rollers and hanger (S6, stand-in); member c set and top-tie chords bc, ca (S2, S3). Iris and spider-to-inner-barrel joint: other developer (Quinn note 7)"
+figure_note: "Not drawn: receiver shoulder bolts 4 x M5 (layout open); race balls and inserts, iris flange, rod, stub shafts, bronze bushings, jaw couplings (S6); stabilizer rollers and the hexapod hanger (S6, stand-in); top-tie chords bc and ca, tie post c, rail c, carriage c, ring ear c (member c set, S2, S3). Iris and spider-to-inner-barrel joint: other developer (Quinn note 7)"
 
 # Neighbour groups (sketch_loader.expand_neighbour_groups): {use: <group>} in a row's neighbours expands to these.
 neighbour_groups:
@@ -564,10 +564,10 @@ features:
     - {id: nut_b, class: N, source: 'R6: nut in the ring housing'}
     - {id: screw_a, class: N, source: 'R6: screw passes through the ring at the nut'}
     - {id: screw_b, class: N, source: 'R6: screw passes through the ring at the nut'}
-    - {id: ring_lobe_a, class: C, g_min: 0, source: one body, kind: one_body}
-    - {id: ring_lobe_b, class: C, g_min: 0, source: one body, kind: one_body}
-    - {id: ring_ear_a, class: C, g_min: 0, source: one body, kind: one_body}
-    - {id: ring_ear_b, class: C, g_min: 0, source: one body, kind: one_body}
+    - {id: ring_lobe_a, class: N, source: 'one body (side view: the lobe and ear silhouettes lie inside the ring plate silhouette, N as the nut-housing bosses; C on the true section pieces in S3, 1.5 (c) p5f-B)', kind: one_body}
+    - {id: ring_lobe_b, class: N, source: 'one body (side view: the lobe and ear silhouettes lie inside the ring plate silhouette, N as the nut-housing bosses; C on the true section pieces in S3, 1.5 (c) p5f-B)', kind: one_body}
+    - {id: ring_ear_a, class: N, source: 'one body (side view: the lobe and ear silhouettes lie inside the ring plate silhouette, N as the nut-housing bosses; C on the true section pieces in S3, 1.5 (c) p5f-B)', kind: one_body}
+    - {id: ring_ear_b, class: N, source: 'one body (side view: the lobe and ear silhouettes lie inside the ring plate silhouette, N as the nut-housing bosses; C on the true section pieces in S3, 1.5 (c) p5f-B)', kind: one_body}
     - {id: back_cap, class: G, g_min: 10, source: 'cap r 118 in the ring bore r 130: 12.00 (Designer 1.5 (a) 2.5 item 2)'}
     sense:
     - {pred: above, of: core_seat}
@@ -822,7 +822,7 @@ features:
     neighbours:
     - {id: guide_a, class: C, g_min: 0, source: sleeve plate on the guide-block underside, kind: fastened}
     - {id: nut_housing_a, class: G, g_min: 5, source: 'stop face: housing top to sleeve face 5.00 at park (jackscrew.top_stop_overtravel); contact at park + overtravel is S6-6 (Designer 1.5 (b) FIX 2)'}
-    - {id: screw_a, class: F, source: sleeve bore D45 clears the screw}
+    - {id: screw_a, class: N, source: 'sleeve bore D45 clears the screw; coaxial, the sleeve silhouette contains the screw: N as nut_housing|screw (F on the true section in S3, 1.5 (c) p5f-B)'}
     sense: []
     chain: []
     moves: false
@@ -855,7 +855,7 @@ features:
     neighbours:
     - {id: guide_b, class: C, g_min: 0, source: sleeve plate on the guide-block underside, kind: fastened}
     - {id: nut_housing_b, class: G, g_min: 5, source: 'stop face: housing top to sleeve face 5.00 at park (jackscrew.top_stop_overtravel); contact at park + overtravel is S6-6 (Designer 1.5 (b) FIX 2)'}
-    - {id: screw_b, class: F, source: sleeve bore D45 clears the screw}
+    - {id: screw_b, class: N, source: 'sleeve bore D45 clears the screw; coaxial, the sleeve silhouette contains the screw: N as nut_housing|screw (F on the true section in S3, 1.5 (c) p5f-B)'}
     sense: []
     chain: []
     moves: false
@@ -1127,6 +1127,8 @@ features:
     label: null
     neighbours:
     - {id: drill_bevel, class: C, g_min: 0, source: 'integral bevel: one body, one hatch (Quinn H1)', kind: one_body}
+    - {id: pinion_a, class: N, source: 'one body with drill_bevel: the pinion teeth run in the tooth spaces of the integral bevel above its heel tip (tooth mesh, as drill_bevel|pinion; 1.5 (c) p5f-B)'}
+    - {id: pinion_b, class: N, source: 'one body with drill_bevel: the pinion teeth run in the tooth spaces of the integral bevel above its heel tip (tooth mesh, as drill_bevel|pinion; 1.5 (c) p5f-B)'}
     sense:
     - {pred: above, of: back_cap}
     chain: [axial]
@@ -1162,6 +1164,9 @@ features:
     projection: trapezoid
     keys: [gear.iris_underside_above_tip, gear.iris_ledge_top_above_tip, gear.iris_rim_top_above_tip, gear.iris_heel_tip_above_tip, gear.iris_toe_tip_above_tip, gear.iris_ledge_r_in, gear.iris_rim_r_in, gear.toe_tip_r, gear.heel_tip_r, gear.iris_apex_above_tip]
     z_rule: {z_min: tip + gear.iris_underside_above_tip, z_max: tip + gear.iris_toe_tip_above_tip}
+    section:   # ledge and rim, true-cut body pieces under the tooth rim (as s6_spec; K5 admission TP1.5c-9 (d), 1.5 (c) fix pass)
+    - [gear.iris_ledge_r_in, gear.iris_rim_r_in, tip + gear.iris_underside_above_tip, tip + gear.iris_ledge_top_above_tip]
+    - [gear.iris_rim_r_in, gear.heel_tip_r, tip + gear.iris_underside_above_tip, tip + gear.iris_rim_top_above_tip]
     place: {r_in: 0, theta: 0, half_width: gear.heel_tip_r, footprint: round}
     label: {text: 'iris bevel 96 T, teeth up, on the 74-ball race', key: race.ball_count, fmt: d}
     neighbours:
@@ -1185,6 +1190,7 @@ features:
     keys: [stabilizer.position_above_tip, stabilizer.ring_id, stabilizer.ring_od, stabilizer.ring_thickness]
     z_rule: {z_min: tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2, z_max: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2}
     place: {r_in: 0, theta: 0, half_width: stabilizer.ring_od / 2, footprint: round}
+    section: [stabilizer.ring_id / 2, stabilizer.ring_od / 2]   # 1.5 (c) p5f-B: the bore r 100 from the existing keys, as s3_spec.yaml (the shape text r 100 to 165)
     label: {text: stabilizer ring at tip +, key: stabilizer.position_above_tip, fmt: .1f}
     neighbours:
     - {use: s1_5b_base}
@@ -1206,7 +1212,7 @@ features:
     place: {r_in: ring.r_base, r_out: ring.lobe_r_out, theta: 'pinion.angle[1]', half_width: ring.lobe_half_width, footprint: radial}
     label: null
     neighbours:
-    - {id: ring, class: C, g_min: 0, source: one body with the ring plate, kind: one_body}
+    - {id: ring, class: N, source: 'one body with the ring plate (side view: the lobe and ear silhouettes lie inside the ring plate silhouette, N as the nut-housing bosses; C on the true section pieces in S3, 1.5 (c) p5f-B)', kind: one_body}
     - {id: support_box_a, class: C, g_min: 0, source: 'box plate feet on the lobe top (4 x M5, Engineer 12.1b correction 4)'}
     - {use: s1_5b_base}
     - {use: fixed_g10}
@@ -1233,8 +1239,7 @@ features:
     - {id: motor_shaft_a, class: N, source: NEMA 23 shaft through the motor plate into the jaw coupling}
     - {use: s1_5b_base}
     - {use: fixed_g10}
-    sense:
-    - {pred: azimuth, expr: 'pinion.angle[1]', tol_deg: 0.1}
+    sense: []   # 1.5 (c) p5f-B: azimuth is read in plan (S2) and section (S3); a side view cannot show it
     chain: []
     moves: true
 
@@ -1341,7 +1346,7 @@ features:
     place: {r_in: 'sqrt(((ring.ear_s_in + ring.ear_s_out) / 2) * ((ring.ear_s_in + ring.ear_s_out) / 2) + (ring.ear_face_offset + ring.ear_thickness / 2) * (ring.ear_face_offset + ring.ear_thickness / 2)) - ((ring.ear_s_out - ring.ear_s_in) / 2)', r_out: 'sqrt(((ring.ear_s_in + ring.ear_s_out) / 2) * ((ring.ear_s_in + ring.ear_s_out) / 2) + (ring.ear_face_offset + ring.ear_thickness / 2) * (ring.ear_face_offset + ring.ear_thickness / 2)) + ((ring.ear_s_out - ring.ear_s_in) / 2)', theta: 'jackscrew.angle[1] + atand((ring.ear_face_offset + ring.ear_thickness / 2) / ((ring.ear_s_in + ring.ear_s_out) / 2))', half_width: ring.ear_thickness / 2, footprint: radial, rot: '-atand((ring.ear_face_offset + ring.ear_thickness / 2) / ((ring.ear_s_in + ring.ear_s_out) / 2))'}
     label: null
     neighbours:
-    - {id: ring, class: C, g_min: 0, source: one body with the ring plate, kind: one_body}
+    - {id: ring, class: N, source: 'one body with the ring plate (side view: the lobe and ear silhouettes lie inside the ring plate silhouette, N as the nut-housing bosses; C on the true section pieces in S3, 1.5 (c) p5f-B)', kind: one_body}
     - {id: carriage_a, class: C, g_min: 0, source: carriage bolted to the ear face}
     - {use: s1_5b_base}
     - {use: fixed_g10}
@@ -1376,7 +1381,7 @@ features:
     place: {r_in: ring.r_base, r_out: ring.lobe_r_out, theta: 'pinion.angle[2]', half_width: ring.lobe_half_width, footprint: radial}
     label: null
     neighbours:
-    - {id: ring, class: C, g_min: 0, source: one body with the ring plate, kind: one_body}
+    - {id: ring, class: N, source: 'one body with the ring plate (side view: the lobe and ear silhouettes lie inside the ring plate silhouette, N as the nut-housing bosses; C on the true section pieces in S3, 1.5 (c) p5f-B)', kind: one_body}
     - {id: support_box_b, class: C, g_min: 0, source: 'box plate feet on the lobe top (4 x M5, Engineer 12.1b correction 4)'}
     - {use: s1_5b_base}
     - {use: fixed_g10}
@@ -1403,8 +1408,7 @@ features:
     - {id: motor_shaft_b, class: N, source: NEMA 23 shaft through the motor plate into the jaw coupling}
     - {use: s1_5b_base}
     - {use: fixed_g10}
-    sense:
-    - {pred: azimuth, expr: 'pinion.angle[2]', tol_deg: 0.1}
+    sense: []   # 1.5 (c) p5f-B: azimuth is read in plan (S2) and section (S3); a side view cannot show it
     chain: []
     moves: true
 
@@ -1511,7 +1515,7 @@ features:
     place: {r_in: 'sqrt(((ring.ear_s_in + ring.ear_s_out) / 2) * ((ring.ear_s_in + ring.ear_s_out) / 2) + (ring.ear_face_offset + ring.ear_thickness / 2) * (ring.ear_face_offset + ring.ear_thickness / 2)) - ((ring.ear_s_out - ring.ear_s_in) / 2)', r_out: 'sqrt(((ring.ear_s_in + ring.ear_s_out) / 2) * ((ring.ear_s_in + ring.ear_s_out) / 2) + (ring.ear_face_offset + ring.ear_thickness / 2) * (ring.ear_face_offset + ring.ear_thickness / 2)) + ((ring.ear_s_out - ring.ear_s_in) / 2)', theta: 'jackscrew.angle[0] - atand((ring.ear_face_offset + ring.ear_thickness / 2) / ((ring.ear_s_in + ring.ear_s_out) / 2))', half_width: ring.ear_thickness / 2, footprint: radial, rot: 'atand((ring.ear_face_offset + ring.ear_thickness / 2) / ((ring.ear_s_in + ring.ear_s_out) / 2))'}
     label: null
     neighbours:
-    - {id: ring, class: C, g_min: 0, source: one body with the ring plate, kind: one_body}
+    - {id: ring, class: N, source: 'one body with the ring plate (side view: the lobe and ear silhouettes lie inside the ring plate silhouette, N as the nut-housing bosses; C on the true section pieces in S3, 1.5 (c) p5f-B)', kind: one_body}
     - {id: carriage_b, class: C, g_min: 0, source: carriage bolted to the ear face}
     - {use: s1_5b_base}
     - {use: fixed_g10}
