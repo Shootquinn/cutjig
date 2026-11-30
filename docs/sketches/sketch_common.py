@@ -3031,7 +3031,10 @@ def _leader_arrowprops(props):
 def leader_piece_issue(ann):
     """K4 premise (d) (TP1.5-1): the arrow of a label annotation is one open piece, the path drawn_leader reads: arrowstyle
     '-' (no head, whose wings would join the shaft and move the end), a straight or polyline connection (Arc3 or Angle with
-    rad 0), the arrow patch visible, line width > 0 and alpha > 0. Returns the reason it is not, or None."""
+    rad 0), the arrow patch visible, line width > 0 and alpha > 0. Returns the reason it is not, or None.
+    1.5 P0F2 (TP1.5r-2, ruling A.4 (4)): the stroke as rendered: the alpha is the artist alpha, else the edge colour's
+    alpha (an edge colour 'none' or of alpha 0 draws nothing), and a line style 'None' (set as 'none', ' ' or '') or a
+    dash pattern with no ink draws nothing at any width."""
     from matplotlib.patches import ArrowStyle, ConnectionStyle
     ap = getattr(ann, "arrow_patch", None)
     if ap is None:
@@ -3047,8 +3050,16 @@ def leader_piece_issue(ann):
     if not ap.get_linewidth() > 0:
         return "arrow line width 0"
     al = ap.get_alpha()
-    if al is not None and not al > 0:
-        return "arrow alpha 0"
+    if al is None:
+        ec = ap.get_edgecolor()
+        al = 0.0 if ec is None else float(ec[3])
+    if not al > 0:
+        return "arrow stroke alpha 0 (artist alpha or edge colour; nothing renders)"
+    ls = ap.get_linestyle()
+    if ls is None or (isinstance(ls, str) and ls.strip().lower() in ("none", "")):
+        return f"arrow line style {ls!r} (nothing renders)"
+    if isinstance(ls, tuple) and len(ls) == 2 and ls[1] is not None and not sum(float(v) for v in ls[1][0::2]) > 0:
+        return f"arrow dash pattern {ls!r} has no ink (nothing renders)"
     return None
 
 
@@ -3195,15 +3206,20 @@ def leader_premise_issues(ctx):
             why = leader_piece_issue(t)   # (d) TP1.5-1
             if why:
                 out.append(f"{pose}/{g}: leader not one open piece: {why} (K4 premise of (n) to (p))")
-        # (o2) premise (P0D FIX O-1): one leader stroke (colour, line width) per figure; hatch characters from NP_HATCH_DIRS
-        strokes = {}
-        for t in ax.texts:
-            g = t.get_gid() or ""
-            ap = getattr(t, "arrow_patch", None)
-            if g.startswith("label:") and ap is not None:
-                strokes.setdefault((tuple(round(float(c), 4) for c in ap.get_edgecolor()), round(float(ap.get_linewidth()), 4)), []).append(g)
-        if len(strokes) > 1:
-            out.append(f"{pose}: {len(strokes)} leader strokes in one figure: " +
+        # (o2) premise (P0D FIX O-1): one leader stroke (colour, line width) per figure; hatch characters from NP_HATCH_DIRS.
+        # 1.5 P0F2 (P0R-1): the figure is the real figure: the strokes of every Axes of it (a split context judges each
+        # Axes as an AxesFig); reported once, by the context of the first Axes of the figure that holds a label leader.
+        strokes, first = {}, None
+        for ax_ in real_figure(fig).axes:
+            for t in ax_.texts:
+                g = t.get_gid() or ""
+                ap = getattr(t, "arrow_patch", None)
+                if g.startswith("label:") and ap is not None:
+                    first = ax_ if first is None else first
+                    strokes.setdefault((tuple(round(float(c), 4) for c in ap.get_edgecolor()), round(float(ap.get_linewidth()), 4)), []).append(g)
+        if len(strokes) > 1 and first is ax:
+            n_ax = len(real_figure(fig).axes)
+            out.append(f"{pose}: {len(strokes)} leader strokes in one figure ({n_ax} Axes): " +
                        "; ".join(f"{k[0]} lw {k[1]} ({v[0]})" for k, v in sorted(strokes.items())) + " (K4 premise of (o2))")
         for a in artists(ax):
             h = a.get_hatch() if isinstance(a, Patch) else None
@@ -3253,6 +3269,18 @@ def _grey(rgba):
     return y * al + (1.0 - al)
 
 
+def _paper_grey(rf, ax):
+    """(o2) Grey under every area of an Axes: paper white, then the figure background, then the Axes background, each
+    composited at its alpha when visible (1.5 P0F2, TP1.5r-1)."""
+    g = 1.0
+    for p in (rf.patch, ax.patch):
+        fc = p.get_facecolor() if p.get_visible() else None
+        if fc is not None and float(fc[3]) > 0:
+            al = float(fc[3])
+            g = g * (1.0 - al) + _grey(tuple(fc[:3]) + (1.0,)) * al
+    return g
+
+
 def hatch_dirs(h):
     """(o2) Directions (deg) of a hatch string from NP_HATCH_DIRS (characters outside the table carry none; the premise
     lint refuses them)."""
@@ -3281,9 +3309,12 @@ def leader_drawn_issues(ctx):
          zorder, or equal zorder drawn later), or under an Axes drawn after its own (its background or such an artist of
          it) (TP1.5-2, TP1.5-3); premise: no fill of rendered alpha in (TRANSLUCENT_MAX, OPAQUE_ALPHA) renders above a
          leader sample;
-    (o2) over at least NP_INSIDE_MM the topmost area drawn below the leader (fill or hatch, every row; judged when it is
-         another row's) has a face grey within NP_O2_GREY of the leader's stroke grey, or a hatch direction within
-         NP_O2_HATCH_DEG of the leader (P0D FIX O-1);
+    (o2) over at least NP_INSIDE_MM the colour under the leader merges with it (P0D FIX O-1; 1.5 P0F2 TP1.5r-1, DN35
+         R4): the face grey composited in draw order from paper white, the figure and Axes backgrounds and every area
+         drawn below the leader at the sample (g = g (1 - alpha) + g_a alpha, rendered fill alpha; a hatch-only area
+         adds alpha 0) lies within NP_O2_GREY of the leader's stroke grey, judged against the topmost filled area of
+         another row with no opaque area above it; or a hatch of another row not covered by an opaque fill above it
+         (any row) runs within NP_O2_HATCH_DEG of the leader;
     (p)  the drawn end lies within NP_END_MM of its row's drawn ink (ink_distance), and no drawn line of another row (a
          Line2D, a Collection, or an edge of a Patch whose boundary is drawn; inside its clip region and Axes clip box)
          lies within NP_OTHER_MM of it (P0D FIX P-1).
@@ -3477,23 +3508,38 @@ def leader_drawn_issues(ctx):
                 if m_.any():
                     below.append((rank[id(a)], a, m_))
             below.sort(key=lambda x: x[0])
-            top = [None] * len(S)
-            for _, a, m_ in below:   # later (higher rank) overwrites: the topmost area at each sample
+            stack_at = [[] for _ in S]   # areas under each sample, bottom (drawn first) to top
+            for _, a, m_ in below:
                 for k in np.nonzero(m_)[0]:
-                    top[k] = a
+                    stack_at[k].append(a)
+            g_paper = _paper_grey(rf, ax)
             bad = []
-            for k, a in enumerate(top):
-                why = None
-                if a is not None and not _own_gid(a.get_gid(), fid):
+            for k, st in enumerate(stack_at):
+                why, judged = None, None
+                if st:
                     si = seg[k]
                     dd = path[si + 1] - path[si]   # equal-aspect premise: data direction is paper direction
                     th = math.degrees(math.atan2(float(dd[1]), float(dd[0])))
-                    hd = [d for d in hatch_dirs(a.get_hatch()) if _dir_off(th, d) <= NP_O2_HATCH_DEG]
-                    if hd:
-                        why = ("hatch", a.get_hatch(), min(_dir_off(th, d) for d in hd))
-                    elif fill_alpha(a) > 0 and abs(_grey(a.get_facecolor()) - lg) < NP_O2_GREY:
-                        why = ("fill", None, abs(_grey(a.get_facecolor()) - lg))
-                bad.append((a.get_gid().split(":")[0], why) if why else None)
+                    hit, fill_a = None, None
+                    for a in reversed(st):   # top down; nothing under an opaque fill renders
+                        if not _own_gid(a.get_gid(), fid):
+                            hd = [d for d in hatch_dirs(a.get_hatch()) if _dir_off(th, d) <= NP_O2_HATCH_DEG]
+                            if hd and hit is None:
+                                hit = (a, min(_dir_off(th, d) for d in hd))
+                            if fill_a is None and fill_alpha(a) > 0:
+                                fill_a = a
+                        if is_opaque(a):
+                            break
+                    g = g_paper
+                    for a in st:   # bottom up
+                        al = fill_alpha(a)
+                        if al > 0:
+                            g = g * (1.0 - al) + _grey(tuple(a.get_facecolor()[:3]) + (1.0,)) * al
+                    if hit is not None:
+                        why, judged = ("hatch", hit[0].get_hatch(), hit[1]), hit[0]
+                    elif fill_a is not None and abs(g - lg) < NP_O2_GREY:
+                        why, judged = ("fill", None, abs(g - lg)), fill_a
+                bad.append((judged.get_gid().split(":")[0], why) if why else None)
             found2 = {}
             k = 0
             while k < len(bad):

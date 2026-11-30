@@ -2079,7 +2079,7 @@ def _mod_name_file(m):
 
 _SOURCE_CONSTS = {}
 _CONST_SNAPSHOT = {}
-_IMMUTABLE = (int, float, str, bytes, bool, tuple, frozenset, type(None))   # {module file: {NAME: repr}} of UPPER_CASE names not literal in the source, taken at first sight
+_PROCESS_STATE = ("DRAW_LOG", "BUILD_SECONDS")   # this module's per-process counters, not constants (1.5 P0F2)
 
 
 def _is_const_name(k):
@@ -2114,8 +2114,12 @@ def _source_consts(path):
 def patched_constants(mods):
     """b1 (iii) for module-level constants (1.5 P0F, SE FIX 1 a): [<module>.<NAME>] for every UPPER_CASE name whose value
     differs from the literal its source assigns (_source_consts), or, for a name the source does not assign a literal,
-    from the repr taken when the guard first saw the module. A fixture that sets sc.LEADER_SHRINK_PT (or any constant a
-    drawing reads) bypasses the disk."""
+    from the SHA-256 of its repr taken when the guard first saw the module ({module file: {NAME: digest}} in
+    _CONST_SNAPSHOT). A fixture that sets sc.LEADER_SHRINK_PT (or any constant a drawing reads) bypasses the disk.
+    1.5 P0F2 (SE FIX 1 a, orchestrator ruling A.4 (1)): every value is judged, list, dict and set included (sc.FIGSIZE
+    reassigned or sc.VIEW_NORMAL changed in place); functions, classes and modules are left to patched_callables, and
+    this module's process counters _PROCESS_STATE are skipped."""
+    import hashlib
     out = []
     for m in mods:
         name, f, d = _mod_name_file(m)
@@ -2125,9 +2129,10 @@ def patched_constants(mods):
         short = Path(f).stem
         snap = _CONST_SNAPSHOT.setdefault(str(f), None)
         cur = {}
+        state = _PROCESS_STATE if Path(f) == Path(__file__) else ()
         for k, v in list(d.items()):
-            if not _is_const_name(k) or not isinstance(v, _IMMUTABLE):   # lists and dicts are process state or tables
-                continue
+            if not _is_const_name(k) or k in state or callable(v) or isinstance(v, type(sys)):
+                continue   # 1.5 P0F2 (SE FIX 1 a, ruling A.4 (1)): every value, lists, dicts and sets included; functions by _source_defs
             if k in lit:
                 try:
                     same = type(v) is type(lit[k]) and v == lit[k]
@@ -2137,7 +2142,7 @@ def patched_constants(mods):
                     out.append(f"{short}.{k}")
             else:
                 try:
-                    cur[k] = repr(v)
+                    cur[k] = hashlib.sha256(repr(v).encode("utf-8", "backslashreplace")).hexdigest()
                 except Exception:  # noqa: BLE001
                     continue
         if snap is None:
