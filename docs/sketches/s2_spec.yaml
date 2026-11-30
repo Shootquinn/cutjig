@@ -1,5 +1,5 @@
 # S2 spec, plan XY (contributor gameplan (sean) detail 1.2, lines 243-261).
-status: "1.5 (b) edits for S2 r12, sign-off due (Designer part list, Loftsman placement): lobed ring, support boxes, both pinion sets, NEMA 17s, bevels, stabilizer ring, rails on tied members, descent pad at theta 168 (Design Note 37); history: signed (Designer, Loftsman 1.2 (b), with re-check sections; step1.2_designer_spec_signoff.md, step1.2_loftsman_spec_signoff.md); 1.2 (c) gear section field added for the plan annulus (signed at (c) by the Loftsman, Designer, Topologist and Software Engineer after P5f); 1.2 (h) r2 edits (gear ticks and shape text, label_theta, reference rows, F6 label text, pinion|gear_hub G 3, S2-5b over moves: true) re-checked by the Loftsman and the Topologist; r3 edits (tick toe pinion.r_toe 96.54 per Design Notes 29, plan_style: stand_in on the ties) signed by the Designer (sign-off r3); r4 edits (outline_matches on base_plate, stand_in_owner on the ties, label_side left on descent_stop) signed by the Designer (sign-off r4); r5 edit (label_theta 150 on descent_stop, Designer sign-off r4 FIX D4-1; step1.2_engineer_revision_r5.md); 1.3 P1Rf: reported_items (Designer P1Rd section 5) and label suffixes on drill_head and descent_stop (Designer P1Rd FIX D2)"
+status: "1.5 (b) edits for S2 r12, sign-off due (Designer part list, Loftsman placement): lobed ring, support boxes, both pinion sets, NEMA 17s, bevels, stabilizer ring, rails on tied members, descent pad at theta 176 (Design Note 37 addendum after P2r); history: signed (Designer, Loftsman 1.2 (b), with re-check sections; step1.2_designer_spec_signoff.md, step1.2_loftsman_spec_signoff.md); 1.2 (c) gear section field added for the plan annulus (signed at (c) by the Loftsman, Designer, Topologist and Software Engineer after P5f); 1.2 (h) r2 edits (gear ticks and shape text, label_theta, reference rows, F6 label text, pinion|gear_hub G 3, S2-5b over moves: true) re-checked by the Loftsman and the Topologist; r3 edits (tick toe pinion.r_toe 96.54 per Design Notes 29, plan_style: stand_in on the ties) signed by the Designer (sign-off r3); r4 edits (outline_matches on base_plate, stand_in_owner on the ties, label_side left on descent_stop) signed by the Designer (sign-off r4); r5 edit (label_theta 150 on descent_stop, Designer sign-off r4 FIX D4-1; step1.2_engineer_revision_r5.md); 1.3 P1Rf: reported_items (Designer P1Rd section 5) and label suffixes on drill_head and descent_stop (Designer P1Rd FIX D2)"
 # Written at 1.2 (b) by The Engineer, 2026-11-25, from research/sean/cr_scratch/step1.2_designer_params_review.md and Sean's
 # STOP S2-A rulings (gameplan Design Notes 27): frame_upper.radius 274 with member c on the rail top in base.column_notch;
 # O1-B (pinion phase 60, S2-5 split into S2-5a and S2-5b); one descent-stop pad. No drawing before the signed spec.
@@ -107,9 +107,9 @@ reported:
   - "cutter overhang of the keep-out: drill.head_od / 2 - icd.keepout_radius = 2.70 (S2-a; Step 4 ICD row icd.keepout_radius)"
   - "F6 eye limits at r 400: 0.49 m z_S to the axis, 0.58 m z_S to the cutter rim (Designer 1.2 (a) section 6)"
   - "S2-5b overhead strike list in the sector at load (ring, lobe, support box, pinions, NEMA 23 / 17, bevels, stabilizer ring z bands) and the drill tip above the hand band"
-  - "tight spots with their basis (1.5 (b) fix pass: rails on tied steel-tube columns, back cap; values DERIVED, S2 r12 run measures): ring rim to member 14.00, ear to rail 13.00, lift motors to the sector edge 23.36, descent pad to nut housing a 18.66 (theta 168, width 40) (Designer 1.5 (b) FIX 16)"
+  - "tight spots with their basis (1.5 (b) fix pass: rails on tied steel-tube columns, back cap; values DERIVED, S2 r12 run measures): ring rim to member 14.00, ear to rail 13.00, lift motors to the sector edge 23.36, descent pad to ring ear a 14.43 and to nut housing a 46.62 (theta 176, width 40), descent arm to bracket_anchor_a 10.00 (Designer 1.5 (b) FIX 16; P2 re-check R3)"
   - "highest point and outline extents over parts only: rows with reference: true (operator_sector, sightline_f6, collet_axis, keepout) are excluded (Designer M1 r1 ruling 3; Loftsman LF1.2-5)"
-descent_stop: "one pad (frame_upper.stop_pad_count 1; Sean STOP S2-A, Design Notes 27): rows descent_stop and descent_stop_post at frame_upper.stop_pad_theta 168 on the short arm descent_arm from member a (Design Note 37 C3), as S1"
+descent_stop: "one pad (frame_upper.stop_pad_count 1; Sean STOP S2-A, Design Notes 27): rows descent_stop and descent_stop_post at frame_upper.stop_pad_theta 176 on the short arm descent_arm from member a (Design Note 37 C3), as S1"
 
 not_drawn:   # 1.5 (b) (The Engineer, research/sean/cr_scratch/step1.5_engineer_spec.md)
   - {part: "wing nut", reason: "below the drill path, drawn in S1 (side view); not a plan item (Designer 1.2 (a) section 8)"}
@@ -167,7 +167,7 @@ part_list:
   - {part: "plate notch outline round member c", row: base_plate}
   - {part: "end member under members a, b", row: base_frame}
   - {part: "rail top under member c", row: base_frame}
-  - {part: "Tr12x3 screws", row: "screw_a, screw_b, screw_c"}
+  - {part: "Tr14x3 screws", row: "screw_a, screw_b, screw_c"}
   - {part: "nut flanges", row: "nut_a, nut_b, nut_c"}
   - {part: "nut-housing bosses", row: "nut_housing_a, nut_housing_b, nut_housing_c"}
   - {part: "anchor bracket arms", row: "bracket_anchor_a, _b, _c"}
@@ -520,7 +520,7 @@ features:
     z_rule: {z_min: jackscrew.anchor_z, z_max: "jackscrew.anchor_z + jackscrew.anchor_allowance"}
     place: {r_in: "jackscrew.pitch_radius + jackscrew.nut_flange_od / 2", r_out: "frame_upper.radius - profile.width / 2", theta: "jackscrew.angle[1]", half_width: "profile.width / 2", footprint: radial}
     neighbours:
-      - {id: anchor_a, class: C, g_min: 0, source: "Designer M1 r2 F2: block on the arm end, plan faces touch at r 181"}
+      - {id: anchor_a, class: C, g_min: 0, source: "Designer M1 r2 F2: block on the arm end, plan faces touch at r 226"}
       - {id: frame_upper_a, class: C, g_min: 0, source: "Designer M1 r2 F2: arm on the member face at r 244 (frame_upper.radius 274); axial loop to the plate or rail"}
     sense: [{pred: azimuth, expr: "jackscrew.angle[1]", tol_deg: 0.1}]
     chain: [axial]
@@ -536,7 +536,7 @@ features:
     z_rule: {z_min: "jackscrew.top_guide_z - jackscrew.guide_allowance", z_max: jackscrew.top_guide_z}
     place: {r_in: "jackscrew.pitch_radius + jackscrew.nut_flange_od / 2", r_out: "frame_upper.radius - profile.width / 2", theta: "jackscrew.angle[1]", half_width: "profile.width / 2", footprint: radial}
     neighbours:
-      - {id: guide_a, class: C, g_min: 0, source: "Designer M1 r2 F2: block on the arm end, plan faces touch at r 181"}
+      - {id: guide_a, class: C, g_min: 0, source: "Designer M1 r2 F2: block on the arm end, plan faces touch at r 226"}
       - {id: frame_upper_a, class: C, g_min: 0, source: "Designer M1 r2 F2: arm on the member face at r 244 (frame_upper.radius 274); axial loop to the plate or rail"}
     sense: [{pred: azimuth, expr: "jackscrew.angle[1]", tol_deg: 0.1}]
     chain: [axial]
@@ -646,7 +646,7 @@ features:
     z_rule: {z_min: jackscrew.anchor_z, z_max: "jackscrew.anchor_z + jackscrew.anchor_allowance"}
     place: {r_in: "jackscrew.pitch_radius + jackscrew.nut_flange_od / 2", r_out: "frame_upper.radius - profile.width / 2", theta: "jackscrew.angle[0]", half_width: "profile.width / 2", footprint: radial}
     neighbours:
-      - {id: anchor_b, class: C, g_min: 0, source: "Designer M1 r2 F2: block on the arm end, plan faces touch at r 181"}
+      - {id: anchor_b, class: C, g_min: 0, source: "Designer M1 r2 F2: block on the arm end, plan faces touch at r 226"}
       - {id: frame_upper_b, class: C, g_min: 0, source: "Designer M1 r2 F2: arm on the member face at r 244 (frame_upper.radius 274); axial loop to the plate or rail"}
     sense: [{pred: azimuth, expr: "jackscrew.angle[0]", tol_deg: 0.1}]
     chain: [axial]
@@ -662,7 +662,7 @@ features:
     z_rule: {z_min: "jackscrew.top_guide_z - jackscrew.guide_allowance", z_max: jackscrew.top_guide_z}
     place: {r_in: "jackscrew.pitch_radius + jackscrew.nut_flange_od / 2", r_out: "frame_upper.radius - profile.width / 2", theta: "jackscrew.angle[0]", half_width: "profile.width / 2", footprint: radial}
     neighbours:
-      - {id: guide_b, class: C, g_min: 0, source: "Designer M1 r2 F2: block on the arm end, plan faces touch at r 181"}
+      - {id: guide_b, class: C, g_min: 0, source: "Designer M1 r2 F2: block on the arm end, plan faces touch at r 226"}
       - {id: frame_upper_b, class: C, g_min: 0, source: "Designer M1 r2 F2: arm on the member face at r 244 (frame_upper.radius 274); axial loop to the plate or rail"}
     sense: [{pred: azimuth, expr: "jackscrew.angle[0]", tol_deg: 0.1}]
     chain: [axial]
@@ -770,7 +770,7 @@ features:
     z_rule: {z_min: jackscrew.anchor_z, z_max: "jackscrew.anchor_z + jackscrew.anchor_allowance"}
     place: {r_in: "jackscrew.pitch_radius + jackscrew.nut_flange_od / 2", r_out: "frame_upper.radius - profile.width / 2", theta: "jackscrew.angle[2]", half_width: "profile.width / 2", footprint: radial}
     neighbours:
-      - {id: anchor_c, class: C, g_min: 0, source: "Designer M1 r2 F2: block on the arm end, plan faces touch at r 181"}
+      - {id: anchor_c, class: C, g_min: 0, source: "Designer M1 r2 F2: block on the arm end, plan faces touch at r 226"}
       - {id: frame_upper_c, class: C, g_min: 0, source: "Designer M1 r2 F2: arm on the member face at r 244 (frame_upper.radius 274); axial loop to the plate or rail"}
     sense: [{pred: azimuth, expr: "jackscrew.angle[2]", tol_deg: 0.1}]
     chain: [axial]
@@ -786,7 +786,7 @@ features:
     z_rule: {z_min: "jackscrew.top_guide_z - jackscrew.guide_allowance", z_max: jackscrew.top_guide_z}
     place: {r_in: "jackscrew.pitch_radius + jackscrew.nut_flange_od / 2", r_out: "frame_upper.radius - profile.width / 2", theta: "jackscrew.angle[2]", half_width: "profile.width / 2", footprint: radial}
     neighbours:
-      - {id: guide_c, class: C, g_min: 0, source: "Designer M1 r2 F2: block on the arm end, plan faces touch at r 181"}
+      - {id: guide_c, class: C, g_min: 0, source: "Designer M1 r2 F2: block on the arm end, plan faces touch at r 226"}
       - {id: frame_upper_c, class: C, g_min: 0, source: "Designer M1 r2 F2: arm on the member face at r 244 (frame_upper.radius 274); axial loop to the plate or rail"}
     sense: [{pred: azimuth, expr: "jackscrew.angle[2]", tol_deg: 0.1}]
     chain: [axial]
@@ -810,7 +810,7 @@ features:
 
   - id: descent_stop
     name: descent stop
-    shape: metal descent-stop pad, radial r 200 to 215 x 60 on the anchor arm at jackscrew.angle[1] (one pad, Sean STOP S2-A, Design Notes 27), metal hatch, under the ring rim; post below it (row descent_stop_post)
+    shape: metal descent-stop pad, radial r 200 to 215 x 40 at frame_upper.stop_pad_theta 176 (one pad, Sean STOP S2-A, Design Notes 27; Design Note 37 C3 with the addendum after P2r), metal hatch, under the ring rim; post below it (row descent_stop_post) on the two-piece arm descent_arm
     kind: prism
     axis: null
     projection: rectangle
@@ -822,18 +822,18 @@ features:
     label_theta: 150
     neighbours: []
     sense:
-    - {pred: azimuth, expr: 'jackscrew.angle[1]', tol_deg: 0.1}
+    - {pred: azimuth, expr: frame_upper.stop_pad_theta, tol_deg: 0.1, source: 'pad at frame_upper.stop_pad_theta (Design Note 37 C3; P2f2: the sense read jackscrew.angle[1] since C3)'}
     chain: [axial]
     moves: false
 
   - id: descent_stop_post
     name: descent-stop post
-    shape: descent-stop post, r 200 to 215 x 60 under the pad (same plan footprint, hidden by it)
+    shape: descent-stop post, r 200 to 215 x 40 under the pad (same plan footprint, hidden by it)
     kind: prism
     axis: null
     projection: rectangle
-    keys: [frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out, frame_upper.stop_pad_width, stop.pad_thickness, jackscrew.anchor_z, jackscrew.anchor_allowance, ring.position_above_tip, frame_upper.stop_pad_theta]
-    z_rule: {z_min: jackscrew.anchor_z + jackscrew.anchor_allowance, z_max: ring_bottom_low - stop.pad_thickness}
+    keys: [frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out, frame_upper.stop_pad_width, stop.pad_thickness, ring.position_above_tip, ring.thickness, guide.carriage_length, guide.rail_end_margin, frame_upper.descent_arm_gap, frame_upper.stop_pad_theta]
+    z_rule: {z_min: ring_bottom_low + ring.thickness / 2 - guide.carriage_length / 2 - guide.rail_end_margin - frame_upper.descent_arm_gap, z_max: ring_bottom_low - stop.pad_thickness}
     place: {r_in: frame_upper.stop_pad_r_in, r_out: frame_upper.stop_pad_r_out, theta: frame_upper.stop_pad_theta, half_width: frame_upper.stop_pad_width / 2, footprint: radial}
     neighbours:
     - {id: descent_arm, class: C, g_min: 0, source: post foot on the arm top (Design Note 37 C3)}
@@ -1207,7 +1207,7 @@ features:
     moves: true
   - id: stabilizer_ring
     name: stabilizer ring
-    shape: '6061-T6 stabilizer ring r 100 to 165, tip + 78.5 to 98.5, three roller pockets r 100 to 112 at 30 / 150 / 270, removable roller carriers on its top face, hanger bottom nodes at r 145 (Designer 1.5 (b) FIX 1; Quinn 12.1 R12)'
+    shape: '6061-T6 stabilizer ring r 100 to 165, tip + 78.5 to 98.5, three roller pockets r 100 to 112 at 30 / 150 / 270, removable roller carriers on its top face, hanger bottom nodes at r 140 on 20 mm node blocks (Designer 1.5 (b) FIX 1; Quinn 12.1 R12)'
     kind: cylinder
     axis: Z
     projection: rectangle
@@ -1665,17 +1665,21 @@ features:
     section: [frame_upper.tie_plate_r_in, frame_upper.tie_plate_r_out]
   - id: descent_arm
     name: descent-stop arm
-    shape: short arm from the inner face of member a to the descent-stop post at theta 168 (Design Note 37 C3), 60 wide, at the anchor-arm height; carries the post
+    shape: 'descent-stop arm, steel flat bar 40 x 20 in two pieces in member-a coordinates: a cleat on the member a counter-clockwise face (s frame_upper.radius, t 30 to t_c - 10) and an arm parallel to the member radial at t_c 90.96 from s 264 to the post, 965.64 to 985.64 z_A (10 below the rail-a bottom end); carries the post at theta 176; 10.00 clear of bracket_anchor_a (Designer P2 re-check R3)'
     kind: prism
     axis: null
     projection: rectangle
-    keys: [frame_upper.radius, profile.width, frame_upper.stop_pad_theta, frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out, stop.pad_width, jackscrew.anchor_z, jackscrew.anchor_allowance, jackscrew.angle]
-    z_rule: {z_min: jackscrew.anchor_z, z_max: jackscrew.anchor_z + jackscrew.anchor_allowance}
+    keys: [frame_upper.radius, profile.width, frame_upper.stop_pad_theta, frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out, frame_upper.descent_arm_width, frame_upper.descent_arm_thickness, frame_upper.descent_arm_gap, guide.carriage_length, guide.rail_end_margin, ring.thickness, ring.position_above_tip, jackscrew.angle]
+    z_rule: {z_min: ring_bottom_low + ring.thickness / 2 - guide.carriage_length / 2 - guide.rail_end_margin - frame_upper.descent_arm_gap - frame_upper.descent_arm_thickness, z_max: ring_bottom_low + ring.thickness / 2 - guide.carriage_length / 2 - guide.rail_end_margin - frame_upper.descent_arm_gap}
     plan_poly:
     - strip:
-        from: ['(frame_upper.radius - profile.width / 2) * cosd(jackscrew.angle[1])', '(frame_upper.radius - profile.width / 2) * sind(jackscrew.angle[1])']
-        to: [(frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * cosd(frame_upper.stop_pad_theta), (frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(frame_upper.stop_pad_theta)]
-        half_width: stop.pad_width / 2
+        from: ['(frame_upper.radius) * cosd(jackscrew.angle[1]) - (profile.width / 2) * sind(jackscrew.angle[1])', '(frame_upper.radius) * sind(jackscrew.angle[1]) + (profile.width / 2) * cosd(jackscrew.angle[1])']
+        to: ['(frame_upper.radius) * cosd(jackscrew.angle[1]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(frame_upper.stop_pad_theta - jackscrew.angle[1]) - frame_upper.descent_arm_width / 2 + 10) * sind(jackscrew.angle[1])', '(frame_upper.radius) * sind(jackscrew.angle[1]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(frame_upper.stop_pad_theta - jackscrew.angle[1]) - frame_upper.descent_arm_width / 2 + 10) * cosd(jackscrew.angle[1])']
+        half_width: frame_upper.descent_arm_width / 2
+    - strip:
+        from: ['(frame_upper.radius + profile.width / 2 - 10) * cosd(jackscrew.angle[1]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(frame_upper.stop_pad_theta - jackscrew.angle[1])) * sind(jackscrew.angle[1])', '(frame_upper.radius + profile.width / 2 - 10) * sind(jackscrew.angle[1]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(frame_upper.stop_pad_theta - jackscrew.angle[1])) * cosd(jackscrew.angle[1])']
+        to: ['(frame_upper.stop_pad_r_in * cosd(frame_upper.stop_pad_theta - jackscrew.angle[1]) - 6) * cosd(jackscrew.angle[1]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(frame_upper.stop_pad_theta - jackscrew.angle[1])) * sind(jackscrew.angle[1])', '(frame_upper.stop_pad_r_in * cosd(frame_upper.stop_pad_theta - jackscrew.angle[1]) - 6) * sind(jackscrew.angle[1]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(frame_upper.stop_pad_theta - jackscrew.angle[1])) * cosd(jackscrew.angle[1])']
+        half_width: frame_upper.descent_arm_width / 2
     label: null
     neighbours:
     - {id: frame_upper_a, class: C, g_min: 0, source: arm bolted to the member inner face}

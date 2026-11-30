@@ -106,6 +106,99 @@ def chain_spec_issues(spec):
                 out.append(f"chain {ch}: {pr[0]}|{pr[1]} spec error, certifier heads {heads}")
             if "S6" in heads and any(p not in rows for p in pr):
                 out.append(f"chain {ch}: {pr[0]}|{pr[1]} certified by S6 but not both rows are S6 rows")
+    return out + chain_continuity_issues(spec)
+
+
+def _members(links):
+    return {p for l in links for p in l["pair"]}
+
+
+def _seq_breaks(links):
+    return [(links[i - 1]["pair"], links[i]["pair"]) for i in range(1, len(links))
+            if not set(links[i - 1]["pair"]) & set(links[i]["pair"])]
+
+
+def _path_ends(links):
+    """Members met an odd number of times: the two ends of an open path (orientation-free)."""
+    n = {}
+    for l in links:
+        for p in l["pair"]:
+            n[p] = n.get(p, 0) + 1
+    return sorted(p for p, c in n.items() if c % 2)
+
+
+def chain_continuity_issues(spec):
+    """Continuity lint (Systems Engineer 1.5 (b) FIX 1, P2 re-check FIX 1, 2, 7; orchestrator ruling A.4, P2f2).
+    Main path = links with no branch, route or parallel. route = alternatives (one per configuration), parallel = members
+    all present at once. (1) main links consecutive except at a break that a route bridges (one end in each link); (2)
+    every route and every parallel is one connected path whose BOTH ends lie on its host (the main path, or main path plus
+    its branch when the route is inside a branch); (3) a branch is connected, its joins member is on the main path and is
+    an end of the branch; closes_on (if given) appears in the branch and lies on the main path or another branch; a branch
+    of a closed chain carries closes_on or ends on an interface link (other developer's face); (4) a
+    chain named in chain_closure.closed returns to its first member: first and last main links share a member, or a
+    route joins them, or a branch joins one and closes_on the other."""
+    out = []
+    closed = set((spec.get("chain_closure") or {}).get("closed") or [])
+    for ch, lst in (spec.get("chains") or {}).items():
+        if not isinstance(lst, list):
+            continue
+        lst = [l for l in lst if len(l.get("pair") or []) == 2]
+        main = [l for l in lst if not (l.get("branch") or l.get("route") or l.get("parallel"))]
+        mm = _members(main)
+        groups = {}
+        for l in lst:
+            if l.get("route"):
+                groups.setdefault(("route", l["route"], l.get("branch")), []).append(l)
+            elif l.get("parallel"):
+                groups.setdefault(("parallel", l["parallel"], l.get("branch")), []).append(l)
+            elif l.get("branch"):
+                groups.setdefault(("branch", l["branch"], None), []).append(l)
+        bmem = {k[1]: _members(g) for k, g in groups.items() if k[0] == "branch"}   # branch body: no route or parallel links
+        routes = []
+        for (kind, name, host_b), g in groups.items():
+            br = _seq_breaks(g)
+            if br:
+                out.append(f"chain {ch}: continuity, {kind} {name} broken between {br[0][0][0]}|{br[0][0][1]} and {br[0][1][0]}|{br[0][1][1]}")
+            if kind in ("route", "parallel"):
+                host = mm | (bmem.get(host_b, set()) if host_b else set())
+                ends = _path_ends(g)
+                off = [e for e in ends if e not in host]
+                if len(ends) != 2 or off:
+                    out.append(f"chain {ch}: continuity, {kind} {name} joins the {'branch ' + host_b if host_b else 'main path'} at "
+                               f"{'one end only' if len(off) == 1 else 'neither end'} (ends {ends}; off the path: {off})")
+                if kind == "route":
+                    routes.append((name, ends))
+            else:
+                j = g[0].get("joins") or next((l.get("joins") for l in g if l.get("joins")), None)
+                ends = _path_ends([l for l in g])
+                if j is None or j not in mm:
+                    out.append(f"chain {ch}: continuity, branch {name} joins {j!r}, not a main-path member")
+                elif j not in ends:
+                    out.append(f"chain {ch}: continuity, branch {name} joins at {j}, not an end of the branch (ends {ends})")
+                co = next((l.get("closes_on") for l in g if l.get("closes_on")), None)
+                if co is None and ch in closed and not any(l.get("kind") == "interface" for l in g):
+                    far = [e for e in ends if e != j]
+                    out.append(f"chain {ch}: continuity, branch {name} of a closed chain ends at {far[0] if far else '?'} with no closes_on and no interface link")
+                if co is not None:
+                    allb = bmem[name] | _members([l for l in lst if l.get("branch") == name])
+                    others = set().union(*[v for k, v in bmem.items() if k != name]) if len(bmem) > 1 else set()
+                    if co not in allb or co not in (mm | others):
+                        out.append(f"chain {ch}: continuity, branch {name} closes_on {co}, not reached by the branch or not on the main path or another branch")
+        for a, b in _seq_breaks(main):
+            if not any((e[0] in a and e[1] in b) or (e[1] in a and e[0] in b) for _, e in routes if len(e) == 2):
+                out.append(f"chain {ch}: continuity, main path broken between {a[0]}|{a[1]} and {b[0]}|{b[1]} (no route bridges it)")
+        if ch in closed and main:
+            f, z = set(main[0]["pair"]), set(main[-1]["pair"])
+            ok = bool(f & z) or any((e[0] in f and e[1] in z) or (e[1] in f and e[0] in z) for _, e in routes if len(e) == 2)
+            for (kind, name, _), g in groups.items():
+                if kind == "branch":
+                    j = next((l.get("joins") for l in g if l.get("joins")), None)
+                    co = next((l.get("closes_on") for l in g if l.get("closes_on")), None)
+                    if j and co and ((j in z and co in f) or (j in f and co in z)):
+                        ok = True
+            if not ok:
+                out.append(f"chain {ch}: continuity, closed chain does not return to its first member ({main[0]['pair'][0]}): "
+                           f"first link {main[0]['pair'][0]}|{main[0]['pair'][1]}, last link {main[-1]['pair'][0]}|{main[-1]['pair'][1]}")
     return out
 
 

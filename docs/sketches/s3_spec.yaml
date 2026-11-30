@@ -1,6 +1,6 @@
 # S3 spec, section A-A through jack screw c with a plan inset of all three screws (contributor gameplan (sean) detail 1.3).
 # Written at 1.3 (b) by The Engineer, 2026-11-26, from research/sean/cr_scratch/step1.3_designer_params_review.md and Sean's
-# rulings (gameplan Design Notes 4: section through screw c, theta 270, YZ plane; Design Notes 31: Tr12x3 single start,
+# rulings (gameplan Design Notes 4: section through screw c, theta 270, YZ plane; Design Notes 31: Tr12x3 single start, Tr14x3 from Design Note 37 addendum 2E,
 # fixed anchor of two angular-contact bearings back-to-back in a 42-square block 30 tall, K 0.7 on L_t 870, floating nut,
 # self-locking lead as the power-off hold, SF 3 in every case incl. stall, F_bind 300 N, single controller with a home
 # switch per screw). No drawing before the signed spec. Report: research/sean/cr_scratch/step1.3_engineer_spec.md.
@@ -31,7 +31,7 @@
 #   sub_artists: <row>:<sub> sub-artists the row may carry (balls, line, lever), admitted by K5 / K9 at P4 under the
 #     Topologist P0T section 4 pattern (mark admission); each needs its own Z and B there.
 #   leaders_to, value_from (callout and arrow labels), sense predicates look_direction, axes_not_inverted, points: P4.
-status: "1.5 (b) edits for S3 r10, sign-off due (Designer part list, Loftsman, Systems Engineer load table and chains): load table without the cut case, S3-1 on stall_down, S3-3 local segment (Design Note 37 A3, A4, A8, A9, B1, C2); history: accepted at S3 r7 (Sean M2 2026-11-26, 'Apply fixes as r7, accept'; Design Notes 13; --accept s3 --rev 7 at 1.3 ORCH-B); signed by The Designer (part list) and The Loftsman at 1.3 (b) P2f2. History: 1.3 (b), The Engineer, 2026-11-26; P2f fix pass (Designer FIX 1 to 6, Loftsman FIX 1 to 6, orchestrator rulings); P2f2 (Designer re-sign FIX A to D, Loftsman FIX 8; nut shoulder screws per the revised orchestrator ruling), research/sean/cr_scratch/step1.3_engineer_spec_fixes.md; 1.3 P6 edits (a), (e), (f), step1.3_engineer_draw_r1.md; 1.3 (h) r2 edits for Designer re-sign (chain link kinds and the base-route reroute TP1.3-10, not_drawn omit fields TP1.3-12, plan_axes arc TP1.3-13, screw_c root lines TP1.3-15, lever u expressions TP1.3-19), step1.3_engineer_revision_r2.md; 1.3 (h) r6 edits (labels print computed loads; nut station labels with z_S from the stack; load_comp_c leader on the arrow shaft); 1.3 (h) r5 edits (load_comp_c cases label M1 S3 r4 F1, hold label lead angle from stall.lead_angle N5, label anchors DR4-1); 1.3 (h) r4 edits (span_lt label text M1 S3 r3 F1, hatch_alt '||'); 1.3 (h) r3 edits (Designer r2 values picks 2, 3 (offset per orchestrator ruling u -110), 4 ('--' per orchestrator ruling), 5, 7, 8, 9; Loftsman LF1.3-10; Topologist R2-5), step1.3_engineer_revision_r3.md"
+status: "1.5 P2f2 residual pass by The Engineer, 2026-11-30 (research/sean/cr_scratch/step1.5_engineer_spec_fixes2.md: W 71.32 kg on the Designer R1 hanger and stabilizer, Tr14x3 nut D24, KM 0 locknut, home switches at screw angle - 11 deg, S3-2 cap-key check, lift_pullout, Tr12x3 and cut-case text replaced); 1.5 (b) edits for S3 r10, sign-off due (Designer part list, Loftsman, Systems Engineer load table and chains): load table without the cut case, S3-1 on stall_down, S3-3 local segment (Design Note 37 A3, A4, A8, A9, B1, C2); history: accepted at S3 r7 (Sean M2 2026-11-26, 'Apply fixes as r7, accept'; Design Notes 13; --accept s3 --rev 7 at 1.3 ORCH-B); signed by The Designer (part list) and The Loftsman at 1.3 (b) P2f2. History: 1.3 (b), The Engineer, 2026-11-26; P2f fix pass (Designer FIX 1 to 6, Loftsman FIX 1 to 6, orchestrator rulings); P2f2 (Designer re-sign FIX A to D, Loftsman FIX 8; nut shoulder screws per the revised orchestrator ruling), research/sean/cr_scratch/step1.3_engineer_spec_fixes.md; 1.3 P6 edits (a), (e), (f), step1.3_engineer_draw_r1.md; 1.3 (h) r2 edits for Designer re-sign (chain link kinds and the base-route reroute TP1.3-10, not_drawn omit fields TP1.3-12, plan_axes arc TP1.3-13, screw_c root lines TP1.3-15, lever u expressions TP1.3-19), step1.3_engineer_revision_r2.md; 1.3 (h) r6 edits (labels print computed loads; nut station labels with z_S from the stack; load_comp_c leader on the arrow shaft); 1.3 (h) r5 edits (load_comp_c cases label M1 S3 r4 F1, hold label lead angle from stall.lead_angle N5, label anchors DR4-1); 1.3 (h) r4 edits (span_lt label text M1 S3 r3 F1, hatch_alt '||'); 1.3 (h) r3 edits (Designer r2 values picks 2, 3 (offset per orchestrator ruling u -110), 4 ('--' per orchestrator ruling), 5, 7, 8, 9; Loftsman LF1.3-10; Topologist R2-5), step1.3_engineer_revision_r3.md"
 sketch: s3
 script: s3_jackscrew_section.py    # K1 scans this file at 1.3 (d)
 view: section_yz
@@ -45,7 +45,7 @@ section:
   source: "Designer 1.3 (a) section 2; gameplan Design Notes 4 (screw c, Sean STOP S3-0)"
   hatch_alt: {aluminium: "||", plastic: "--", steel: "++", extrusion: "**"}   # 1.4 P6 (Designer P2r 1.4 item 3): steel ++ (bearing, pinion c, anchor locknut), extrusion ** (frame member c), plastic as S4; 1.3 (h) r4 (orchestrator ruling on the Designer objection D-r3-2: '--' read as a doubled joint line); 1.3 (h) r3: anchor cover above the joint (Designer r2 pick 4; '////' refused by the line-family lint, Topologist R2-4; orchestrator ruling '--')
   hatch_adjacency_gap: 0.5   # 1.4 P6 (Designer P2r 1.4, carried from S4 P2f): separate cut bodies with one hatch line family within 0.5 are an issue
-section_figure: {name: s3_jackscrew_section, pose: capture_end, png: "s3_jackscrew_section_r<k>.png", note: "one figure: section A-A at capture_end (cut case, loop closed) with the plan inset; nut stations at start and park as dash-dot ticks (rows nut_station_start, nut_station_park)"}
+section_figure: {name: s3_jackscrew_section, pose: capture_end, png: "s3_jackscrew_section_r<k>.png", note: "one figure: section A-A at capture_end (stall-down fault, loop closed) with the plan inset; nut stations at start and park as dash-dot ticks (rows nut_station_start, nut_station_park)"}
 insets:
   - id: inset_plan
     view: plan_xy
@@ -65,7 +65,7 @@ question: >-
 closes:
   R: [R14]
   Q: [Q7, Q8]
-  design_notes: ["DN23 sync and anchoring items", "TR10/TR12 fallback check (Tr12x3 adopted, Design Notes 31)", "axial-loop half of SE-2 (Design Notes 16)"]
+  design_notes: ["DN23 sync and anchoring items", "TR10/TR12 fallback check (Tr12x3 adopted at Design Notes 31; Tr14x3 from Design Note 37 addendum 2E)", "axial-loop half of SE-2 (Design Notes 16)"]
   carries_assumed: [Q2]
 k7_tolerance: "G passes at distance >= g_min - 0.05 mm; C at distance <= 0.05 mm and overlap <= 0.01 mm2; F at overlap <= 0.01 mm2 (sketch_common TOL_C, TOL_AREA; LF-9). Section view: disjoint depth bands along X (plane normal) settle F only; a G pair passes on max(band gap, in-plane distance) >= g_min - 0.05; a C pair fails when the band gap exceeds 0.05 (LF-1 rule, depth along X). Every place footprint contains its part; plan-contact as S1 on true plan sections. A neighbour with poses declares the pair at those poses only. Inset: plan rules of S2 per Axes."
 
@@ -107,43 +107,44 @@ poses:
   - id: capture_end
     tip_z: "stop.height_z"
     vars: {capture_core_bottom: core_stop}
-    purpose: "the drawn pose: cut case at the end of the cut, loop closed, ring low beside the anchor (ring 314.84 to 326.84, nut c centre 320.84 z_A)"
+    purpose: "the drawn pose: stall-down fault on an obstruction under the tip, loop closed, ring low beside the anchor (ring 1025.34 to 1037.34, nut c centre 1031.34 z_A)"
   - id: park
     tip_z: park_tip
     purpose: "stack only (S3-1, S3-2 rigid segment, home-switch G pairs, swept case top); nut station tick, row nut_station_park; not drawn"
 
 # Load cases (gameplan detail 1.3; Designer 1.3 (a) section 6; Sean STOP S3-A, Design Notes 31). Per screw = load / 3 (equal
-# share ASSUMED), two-screw = load / 2 (reported). W from the overlay masses (W_kg below, 26.25 kg with the top-end block, 1.3 (h) r3; M1 S3 r6 N4). g = 9.81 m/s2 (standard
+# share ASSUMED), two-screw = load / 2 (reported). W from the overlay masses (W_kg below). g = 9.81 m/s2 (standard
 # gravity; no params key). F_stall per screw = 2 pi liftmotor.holding_torque eta / lead, eta = tan(lambda) / tan(lambda +
 # phi_n), lambda = atan(lead / (pi mean_diameter)), phi_n = atan(mu / cos(thread_half_angle)), at both ends of thread_mu.
 # Values DERIVED (hand, step1.3_engineer_spec.md section 4); checks_s3 computes them from the keys at run time.
 # Load cases (gameplan detail 1.3; rewritten at 1.5 (b), The Engineer, research/sean/cr_scratch/step1.5_engineer_spec.md, under
 # Design Note 37 A3 (cut case retired: precast cores, no drilling, Quinn 12.1 R2a), A4 (S3-1 on stall_down with the
 # case-flag lint), A8 (the 100 N lateral case coexists with W and T only), A9 (this table governs F_stall; Quinn's 933 N
-# is 3 x 311 at eta 0.33, inside the band), B3 (hanger 17.7 kg in W), C2 (lift motors NEMA 17 about 0.6 N m holding)).
+# is 3 x 311 at eta 0.33: 11.76 N above the Tr14x3 stall-up band, inside the Tr12x3 band only), B3 (hanger in W), C2 (lift motors
+# NEMA 17 about 0.6 N m holding)).
 # Per screw = load / 3 (equal share ASSUMED), two-screw = load / 2 (reported). g = 9.81 m/s2 (no params key).
 # F_stall per screw = 2 pi liftmotor.holding_torque eta / lead, eta = tan(lambda) / tan(lambda + phi_n),
 # lambda = atan(lead / (pi mean_diameter)), phi_n = atan(mu / cos(thread_half_angle)), at both ends of thread_mu.
 # Case-flag lint (A4; S3-1 reads it): every case carries s3_2: true (compression, S3-2) or segment_below_nut: tension
 # with s3_1: true (S3-1); a case with neither is a spec error.
-# Values DERIVED at the 1.5 (b) fix-pass overlay (W 71.45 kg, Tr14x3, T 0.6 N m for travel and stall-down, T 0.45 for the stall-up homing approach: Sean 1A, 2E); checks_s3 computes them from the keys at run time.
+# Values DERIVED at the P2f2 overlay (research/sean/cr_scratch/step1.5_engineer_spec_fixes2.md; W 71.32 kg: hanger 17.06 at bottom nodes r 140 on 20 mm node blocks, stabilizer 4.17, Designer P2 re-check R1; g 9.81), Tr14x3, T 0.6 N m for travel and stall-down, T 0.45 for the stall-up homing approach: Sean 1A, 2E); checks_s3 computes them from the keys at run time.
 load_cases:
-  W_kg: "drill.mass + ring.mass + supportbox.count * supportbox.mass + pinion.count * pinion.motor_mass + pinion.count * pinion.iris_motor_mass + 2 * pinion.count * pinion.mass + jackscrew.count * jackscrew.nut_mass + guide.count * guide.carriage_mass + 2 * pinion.count * pinion.stub_shaft_mass + 4 * pinion.count * pinion.bushing_mass + 2 * pinion.count * pinion.coupling_mass + stabilizer.mass + hanger.mass"   # 71.45 kg: 50.10 ring side and drill (Loftsman 1.5 (a) 2.1 term list, rails for rods) + stabilizer 3.85 (Designer 1.5 (b) FIX 1) + hanger 17.50 (B3; drop 742 to the drawn nodes, Loftsman 1.5 (b) FIX 1; bottom nodes r 145, Designer FIX 1)
-  ring_side_kg: "ring.mass + supportbox.count * supportbox.mass + pinion.count * pinion.motor_mass + pinion.count * pinion.iris_motor_mass + 2 * pinion.count * pinion.mass + jackscrew.count * jackscrew.nut_mass + guide.count * guide.carriage_mass + 2 * pinion.count * pinion.stub_shaft_mass + 4 * pinion.count * pinion.bushing_mass + 2 * pinion.count * pinion.coupling_mass + stabilizer.mass + hanger.mass"   # 36.29 kg: W less drill.mass; the stall-down force on the iris mesh and race is 3 F_stall + this weight (Loftsman 1.5 (a) 3; Systems Engineer 1.5 (a) 1.3)
+  W_kg: "drill.mass + ring.mass + supportbox.count * supportbox.mass + pinion.count * pinion.motor_mass + pinion.count * pinion.iris_motor_mass + 2 * pinion.count * pinion.mass + jackscrew.count * jackscrew.nut_mass + guide.count * guide.carriage_mass + 2 * pinion.count * pinion.stub_shaft_mass + 4 * pinion.count * pinion.bushing_mass + 2 * pinion.count * pinion.coupling_mass + stabilizer.mass + hanger.mass"   # 71.32 kg (71.325): 50.10 ring side and drill (Loftsman 1.5 (a) 2.1 term list, rails for rods) + stabilizer 4.17 + hanger 17.06 (B3; drop 722 to the node blocks, bottom nodes r 140; Designer P2 re-check R1)
+  ring_side_kg: "ring.mass + supportbox.count * supportbox.mass + pinion.count * pinion.motor_mass + pinion.count * pinion.iris_motor_mass + 2 * pinion.count * pinion.mass + jackscrew.count * jackscrew.nut_mass + guide.count * guide.carriage_mass + 2 * pinion.count * pinion.stub_shaft_mass + 4 * pinion.count * pinion.bushing_mass + 2 * pinion.count * pinion.coupling_mass + stabilizer.mass + hanger.mass"   # 36.17 kg (36.165): W less drill.mass; the stall-down force on the iris mesh and race is 3 F_stall + this weight (Loftsman 1.5 (a) 3; Systems Engineer 1.5 (a) 1.3)
   g: 9.81
   lateral:
     load: stabilizer.lateral_tip_load      # 100 N at the tip (Quinn gameplan Detail 2 item 3(a), severing)
     lever: "ring.position_above_tip + ring.thickness / 2"   # tip to the carriage plane (ring mid-plane, rails at Design Note 37 B2): 846.5
-    couple_per_screw: "stabilizer.lateral_tip_load * (ring.position_above_tip + ring.thickness / 2) / (1.5 * jackscrew.pitch_radius)"   # 275.28 N on the worst screw, rigid ring; premise: the carriages take a small share of the tilt (S6-10 entry, Loftsman 1.5 (b) FIX 9)
-    couple_two_screw: "stabilizer.lateral_tip_load * (ring.position_above_tip + ring.thickness / 2) / jackscrew.pitch_radius"   # two-screw rule: W / 2 + M / r = 350.44 + 412.93 (Loftsman 1.5 (b) note 3)
+    couple_per_screw: "stabilizer.lateral_tip_load * (ring.position_above_tip + ring.thickness / 2) / (1.5 * jackscrew.pitch_radius)"   # 275.28 N on the worst screw, rigid ring; premise: screw force taken without the carriage share (conservative for S3-2; carriage share up to 56 percent at park with rigid ears, S6-10 entry, Loftsman P2 re-check FIX 9)
+    couple_two_screw: "stabilizer.lateral_tip_load * (ring.position_above_tip + ring.thickness / 2) / jackscrew.pitch_radius"   # two-screw rule: W / 2 + M / r = 349.85 + 412.93 = 762.78 (margin 4.16) (Loftsman 1.5 (b) note 3)
     premise: "the lateral case coexists with W and the 10 N m cutting torque only (severing); it is not combined with capture lift, retract with bind or the stall faults (Design Note 37 A8)"
   cases:
-    - {id: static, total: "W", direction: down, per_screw: 233.63, two_screw: 350.44, segment_below_nut: compression, kept_parts: 0, s3_2: true}
-    - {id: capture_lift, total: "W + liftload.core_mass_capture (10.4 kg)", direction: down, per_screw: 267.64, two_screw: 401.46, segment_below_nut: compression, kept_parts: 0, s3_2: true}
-    - {id: retract_bind, total: "W + liftload.f_bind", direction: down, per_screw: 333.63, cap: "F_stall per screw at liftmotor.holding_torque (409.44 at mu 0.15)", two_screw: 500.44, segment_below_nut: compression, kept_parts: 0, s3_2: true}
-    - {id: static_lateral, total: "W + lateral couple (100 N at the tip, W and T only)", direction: "down; the couple adds to the worst screw and lifts the opposite one", per_screw: 508.91, two_screw: 763.37, tension_per_screw: 41.65, segment_below_nut: "compression (worst screw) and tension (opposite screw, W / 3 - couple = -41.65)", kept_parts: 0, s3_2: true, s3_1: true, premise: "Design Note 37 A8 (load_cases.lateral.premise); both flags legal while the couple exceeds W / 3 (Systems Engineer 1.5 (b) FIX 11); the tension leg crosses the 0.05 nut play"}
-    - {id: stall_down, total: "3 F_stall at liftmotor.holding_torque", direction: "down into an obstruction under the tip (lift motors driving down at stall, full current); the screws push the ring down, the obstruction pushes the cutter up", per_screw: "409.44 / 333.33 (mu 0.15 / 0.20)", segment_below_nut: tension, s3_1: true, kept_parts: "3 F_stall + W = 1929.21 / 1700.87 (core, core seat, collet, receiver, base plate; compression)", iris_mesh_race: "3 F_stall + ring-side weight = 1584.29 / 1355.95 (528.10 / 451.98 per iris pinion)"}
-    - {id: stall_up, total: "3 F_stall at liftmotor.stall_torque_up (homing current cap)", torque: liftmotor.stall_torque_up, direction: "up into the top stop on the homing approach (homing runs to the top limit every run)", per_screw: "307.08 / 250.00 (mu 0.15 / 0.20)", segment_below_nut: compression, kept_parts: 0, s3_2: true, uplift: "receiver uplift while bound 3 F_stall - W = 220.35 (steel PSRU) / 305.20 (CF-PC drill)"}
+    - {id: static, total: "W", direction: down, per_screw: 233.23, two_screw: 349.85, segment_below_nut: compression, kept_parts: 0, s3_2: true}
+    - {id: capture_lift, total: "W + liftload.core_mass_capture (10.4 kg)", direction: down, per_screw: 267.24, two_screw: 400.86, segment_below_nut: compression, kept_parts: 0, s3_2: true}
+    - {id: retract_bind, total: "W + liftload.f_bind", direction: down, per_screw: 333.23, cap: "F_stall per screw at liftmotor.holding_torque (409.44 at mu 0.15)", two_screw: 499.85, segment_below_nut: compression, kept_parts: 0, s3_2: true}
+    - {id: static_lateral, total: "W + lateral couple (100 N at the tip, W and T only)", direction: "down; the couple adds to the worst screw and lifts the opposite one", per_screw: 508.52, two_screw: 762.78, tension_per_screw: 42.05, segment_below_nut: "compression (worst screw) and tension (opposite screw, W / 3 - couple = -42.05)", kept_parts: 0, s3_2: true, s3_1: true, premise: "Design Note 37 A8 (load_cases.lateral.premise); both flags legal while the couple exceeds W / 3 (Systems Engineer 1.5 (b) FIX 11); the tension leg crosses the 0.05 nut play"}
+    - {id: stall_down, total: "3 F_stall at liftmotor.holding_torque", direction: "down into an obstruction under the tip (lift motors driving down at stall, full current); the screws push the ring down, the obstruction pushes the cutter up", per_screw: "409.44 / 333.33 (mu 0.15 / 0.20)", segment_below_nut: tension, s3_1: true, kept_parts: "3 F_stall + W = 1928.01 / 1699.68 (core, core seat, collet, receiver, base plate; compression)", iris_mesh_race: "3 F_stall + ring-side weight = 1583.09 / 1354.76 (527.70 / 451.59 per iris pinion)"}
+    - {id: stall_up, total: "3 F_stall at liftmotor.stall_torque_up (homing current cap)", torque: liftmotor.stall_torque_up, direction: "up into the top stop on the homing approach (homing runs to the top limit every run)", per_screw: "307.08 / 250.00 (mu 0.15 / 0.20)", segment_below_nut: compression, kept_parts: 0, s3_2: true, uplift: "receiver uplift while bound 3 F_stall - W = 221.54 (steel PSRU) / 306.40 (CF-PC drill)"}
   retired: [{id: cut, reason: "1000 N cut case retired (precast cores, no drilling; Quinn 12.1 R2a); loads.axial_design is not read (Design Note 37 A3; params key to the Step 4 list)"}]
   source: "gameplan detail 1.3 load cases; Design Note 37 A3, A4, A8, A9, B3, C2; Loftsman 1.5 (a) sections 2, 3; Systems Engineer 1.5 (a) sections 1.3, 2; Sean STOP S3-A, Design Notes 31 (F_bind 300 N, SF 3, masses ASSUMED)"
 
@@ -169,9 +170,10 @@ s3_checks:
     sf: jackscrew.buckling_sf
     cases: [static, capture_lift, retract_bind, static_lateral, stall_up]   # 1.5 (b): static_lateral added (Design Note 37 A8)
     core_mass: liftload.core_mass_capture   # 10.4 kg (Designer 1.3 (b) section 7 item 9)
-    stall: {lead_angle: 'atand(jackscrew.lead / (pi * jackscrew.mean_diameter))', torque: liftmotor.holding_torque, torque_up: liftmotor.stall_torque_up, torque_note: 'stall_up reads torque_up (Sean 1A; rule (h): Z cap key present and below holding, B key absent reads holding); retract cap and stall_down read torque', lead: jackscrew.lead, starts: jackscrew.starts, mean_diameter: jackscrew.mean_diameter, mu: jackscrew.thread_mu, half_angle: jackscrew.thread_half_angle, governing: "mu low end (largest F_stall)"}
-    rule: "P_cr = pi^2 E I / (K L)^2, I = pi d_r^4 / 64; pass when P_cr / F >= sf for every case at the per-screw force; retract capped at F_stall per screw"
-    expected: {P_cr_N: 3175.6, least_margin: "6.24 (static_lateral), pass SF 3 (Tr14x3, d3 10.5, Sean 2E; W 71.45 kg; stall_up at the 0.45 homing cap, Sean 1A); self-locking: lead angle 4.37 deg against friction angle 8.83 deg", margins: {static: 13.59, capture_lift: 11.87, retract_bind: 9.52, static_lateral: 6.24, stall_up: 10.34}}
+    stall: {lead_angle: 'atand(jackscrew.lead / (pi * jackscrew.mean_diameter))', torque: liftmotor.holding_torque, torque_up: liftmotor.stall_torque_up, torque_note: 'stall_up reads torque_up (Sean 1A); under 2E the cap no longer carries the S3-2 margin (stall_up at holding reads 7.76, above SF 3), so the premise is asserted by cap_key, independent of margin; retract cap and stall_down read torque', lead: jackscrew.lead, starts: jackscrew.starts, mean_diameter: jackscrew.mean_diameter, mu: jackscrew.thread_mu, half_angle: jackscrew.thread_half_angle, governing: "mu low end (largest F_stall)"}
+    cap_key: {key: liftmotor.stall_torque_up, rule: "present in the overlay and below liftmotor.holding_torque (0.45 < 0.6); a failure reads 'stall_up cap'", Z: "overlay as filed (0.45)", B: ["key absent", "key set to 0.6 (equal to holding)"], basis: "Sean 1A; it sets the stall-up band (749.99 to 921.24 N), the top-stop load and the receiver uplift; Systems Engineer P2 re-check N4; orchestrator ruling A.4 (P2r); reader in checks_s3.s3_2 at (c)"}
+    rule: "P_cr = pi^2 E I / (K L)^2, I = pi d_r^4 / 64; pass when P_cr / F >= sf for every case at the per-screw force; retract capped at F_stall per screw; and cap_key holds"
+    expected: {P_cr_N: 3175.6, least_margin: "6.24 (static_lateral), pass SF 3 (Tr14x3, d3 10.5, Sean 2E; W 71.32 kg; stall_up at the 0.45 homing cap, Sean 1A); self-locking: lead angle 4.37 deg against friction angle 8.83 deg", margins: {static: 13.62, capture_lift: 11.88, retract_bind: 9.53, static_lateral: 6.24, stall_up: 10.34}}
     source: "[DN23]; Design Notes 31 (SF 3, K 0.7 credit, F_bind 300 N); inputs ASSUMED"
   S3-3:
     form: local_segment                  # Design Note 37 B1 (1.5 (b)): was cross_record (1.3 open O11)
@@ -246,18 +248,20 @@ reported_items:
   - {id: n_crit, text: "critical speed over L_t with the end factor stated, against the rapid traverse", source: "jackscrew.root_diameter, youngs_modulus, density, anchor_bearing_z, guide_bearing_z; liftload.rapid_speed, jackscrew.lead", needs_drawing: false}
   - {id: pcr_margin, text: "P_cr / F per compression case (static, capture lift, retract with bind, stall up), per mounting and K, per screw and two-screw", source: "s3_checks.S3-2 inputs; load_cases", needs_drawing: false}
   - {id: f_stall, text: "F_stall total and per screw, both directions, mu range", source: "liftmotor.holding_torque, jackscrew.lead, mean_diameter, thread_mu, thread_half_angle", needs_drawing: false}
-  - {id: wob_max, text: "stall-down obstruction force 3 F_stall + W per mu, with Quinn's 933 N (3 x 311 at eta 0.33) recorded inside the F_stall band (Design Note 37 A9); id kept for RPT continuity, loads.axial_design not read (A3)", source: "F_stall, W (load_cases.W_kg)", needs_drawing: false}
-  - {id: lift_torque, text: "motor torque per screw for static W and for capture lift, against liftmotor.holding_torque (NEMA 17 about 0.6 N m, Design Note 37 C2; the rapid on a motor curve, Systems Engineer re-run)", source: "load_cases, jackscrew.lead, eta over thread_mu", needs_drawing: false}
+  - {id: wob_max, text: "stall-down obstruction force 3 F_stall + W per mu, with Quinn's 933 N (3 x 311 at eta 0.33, mu 0.147 on Tr14x3) recorded 11.76 N above the stall-up band at the 0.45 cap (749.99 to 921.24) and below the stall-down band (999.98 to 1228.32) (Design Note 37 A9; Systems Engineer P2 re-check N1); id kept for RPT continuity, loads.axial_design not read (A3)", source: "F_stall, W (load_cases.W_kg)", needs_drawing: false}
+  - {id: lift_torque, text: "motor torque per screw for static W and for capture lift, against liftmotor.holding_torque (NEMA 17 about 0.6 N m, Design Note 37 C2); the speed basis is lift_pullout", source: "load_cases, jackscrew.lead, eta over thread_mu", needs_drawing: false}
+  - {id: lift_pullout, text: "loaded lift at liftload.lift_speed_loaded (liftload.lift_rpm_loaded rpm): torque per screw, capture lift, at each end of thread_mu, at W; required pull-out = the larger, as N m and as percent of liftmotor.holding_torque; liftmotor.pullout_torque_loaded and margin (pull-out / required) when the curve is read, else 'curve not read (Step 2 row)'; empty-ring rapid at liftload.rapid_speed: static torque per screw and percent of holding (P2f2 values at W 71.32: 0.481 N m, 80.2 percent at mu 0.20, 0.392 at mu 0.15; rapid 0.342 / 0.420, 57 / 70 percent; DERIVED)", source: "load_cases (W_kg, capture_lift), jackscrew.lead, mean_diameter, thread_mu, thread_half_angle; liftload.lift_speed_loaded, rapid_speed; liftmotor.holding_torque, pullout_torque_loaded (enters with the curve read); Design Note 37 addendum after P2f; Systems Engineer P2 re-check section 4", needs_drawing: false}
   - {id: kept_axial, text: "axial force in collet (core seat), receiver, base plate in the stall-down fault, 3 F_stall + W per mu (N5); the holder is outside the route (Topologist TP1.3-10 (a)); the 1000 N cut is retired (Design Note 37 A3)", source: "F_stall + W (load_cases)", needs_drawing: false}
   - {id: backdrive, text: "lead angle against friction angle, back-drive efficiency", source: "jackscrew.lead, mean_diameter, thread_mu, thread_half_angle", needs_drawing: false}
   - {id: screw_share, text: "per-screw (load / 3) and two-screw (load / 2) force per case", source: "load_cases", needs_drawing: false}
-  - {id: tension_segment, text: "screw length in tension below the nut per S1 pose in the cut case", source: "drawn anchor bearing line (anchor_bearing_c:line) and check_stack nut_z per pose", needs_drawing: true}
+  - {id: tension_segment, text: "screw length in tension below the nut per S1 pose in the stall-down fault", source: "drawn anchor bearing line (anchor_bearing_c:line) and check_stack nut_z per pose", needs_drawing: true}
 reported:
   - "the reported_items above (RPT); no threshold, never asserted"
 
 not_drawn:
   - {part: "screw a set", omit: off_plane, rows: [screw_a, nut_housing_a, anchor_a, liftmotor_a, frame_upper_a], reason: "beyond the plane past one profile width (x -138.6): screw, nut, housing, anchor, guide, arms, lift motor, member a; inset draws screw a, housing, block, motor, member, switch"}
   - {part: "screw b set", omit: off_plane, rows: [screw_b, nut_housing_b, anchor_b, liftmotor_b, frame_upper_b], reason: "in front of the plane (x +138.6); inset draws screw b, housing, block, motor, member, switch"}
+  - {part: "home-switch bracket (3 mm steel angle on the guide-block clockwise face, one per screw)", omit: off_plane, reason: "beyond the plane with the switch (x -36 to -42), hidden by the cut sleeve; below the inset scale (Designer P2 re-check R2)"}
   - {part: "pinions a and b", omit: off_plane, x: [["(pinion.r_heel + pinion.hub_length) * cosd(pinion.angle[1]) + (pinion.outer_diameter / 2) * sind(pinion.angle[1])", "(pinion.r_toe_tip) * cosd(pinion.angle[1]) - (pinion.outer_diameter / 2 * (pinion.r_toe_tip) / pinion.r_heel) * sind(pinion.angle[1])"], ["(pinion.r_toe_tip) * cosd(pinion.angle[2]) + (pinion.outer_diameter / 2 * (pinion.r_toe_tip) / pinion.r_heel) * sind(pinion.angle[2])", "(pinion.r_heel + pinion.hub_length) * cosd(pinion.angle[2]) - (pinion.outer_diameter / 2) * sind(pinion.angle[2])"]], x_source: "true trapezoid toe corner r_toe_in cos 30 - hw_toe sin 30 = 95.22 cos 30 - 34.75 sin 30 = 65.09 (Topologist TP1.3-12, DERIVED; the footprint x1 59.66 enters the band by 0.34); outer end the S2 radial footprint corner (r_heel + hub_length) cos 30 + outer_diameter / 2 sin 30 = 144.05 (DERIVED); expressions over the pinion keys at 1.4 step 0 (Topologist NOTE R2-6, --stale reach)", reason: "pinion a at theta 210 beyond, pinion b at theta 330 in front; drawn in S1, S2"}
   - {part: "NEMA 23 a and b", omit: off_plane, rows_s2: [motor23_a, motor23_b, motor_shaft_a, motor_shaft_b], reason: "with their pinions, off the plane; drawn in S1, S2"}
   - {part: "profile rails, carriages, ring ears, steel-tube column tops and tie plate", omit: off_plane, rows_s2: [rail_a, rail_b, rail_c, carriage_a, carriage_b, carriage_c, ring_ear_a, ring_ear_b, ring_ear_c, tie_post_a, tie_post_b, tie_post_c, top_tie_plate], reason_15b: "rails on the counter-clockwise side faces of the members (Design Note 37 B2): rail c at x +30 to +45 in front of the plane; a, b off the plane; tie posts above the crop; drawn in S1, S2, S6 inset", reason: "rods at 0 and 180 deg: the 180 rod (x -230) beyond, the 0 rod (x +230) in front; with lugs, LM20UU housings and ties a, b; drawn in S1, S2"}
@@ -296,7 +300,7 @@ part_list:
   - {part: "NEMA 17 c, pilot, shaft", row: "liftmotor_c, liftmotor_pilot_c, liftmotor_shaft_c"}
   - {part: "beam coupling", row: coupling_c}
   - {part: "rear M3 standoffs", row: standoffs_c}
-  - {part: "home switch c and lever", row: "home_switch_c (sub-artist lever)"}
+  - {part: "home switch c and lever (beyond the plane); home-switch bracket", row: "home_switch_c (sub-artist lever); bracket in not_drawn"}
   - {part: "power-off hold callout", row: hold_callout}
   - {part: "nut stations at start and park; L_t dimension", row: "nut_station_start, nut_station_park, span_lt"}
   - {part: "load arrows (stall-down reaction, tension, compression)", row: "load_stall_down, load_tension_c, load_comp_c"}
@@ -324,7 +328,7 @@ neighbour_groups:
     - {id: guide_bearing_c, class: G, g_min: 10, source: "g_min seed l.148 ASSUMED"}
     - {id: bracket_anchor_c, class: G, g_min: 10, source: "g_min seed l.148 ASSUMED; ring 19.84 above the arm at capture_end"}
     - {id: bracket_guide_c, class: G, g_min: 10, source: "g_min seed l.148 ASSUMED; nut housing 24.16 at park"}
-    - {id: home_switch_c, class: G, g_min: 10, source: "g_min seed l.148 ASSUMED; housing 11.16, ring 20.16 at park (Designer 1.3 (a) section 9)"}
+    - {id: home_switch_c, class: G, g_min: 10, source: "g_min seed l.148 ASSUMED; switch c to housing c 11.12 in plan (Designer P2 re-check R2)"}
     - {id: coupling_c, class: G, g_min: 10, source: "g_min seed l.148 ASSUMED"}
     - {id: liftmotor_pilot_c, class: G, g_min: 10, source: "g_min seed l.148 ASSUMED"}
     - {id: liftmotor_shaft_c, class: G, g_min: 10, source: "g_min seed l.148 ASSUMED"}
@@ -429,8 +433,8 @@ features:
   neighbours:
   - id: receiver
     class: C
-    source: 'receiver shoulder underside on the plate top, annulus r 80.2 to 100 either side of the spigot hole: the cut-case seat (Design Notes 32; Designer 1.3 receiver shoulder; OD 200 per Sean); spigot r 80 in the hole r 80.2 is the radial fit, drawn at S4-a'
-    face: {z: receiver.shoulder_z, side: shoulder underside on the plate top (cut case)}
+    source: 'receiver shoulder underside on the plate top, annulus r 80.2 to 100 either side of the spigot hole: the stall-down seat (Design Notes 32; Designer 1.3 receiver shoulder; OD 200 per Sean); spigot r 80 in the hole r 80.2 is the radial fit, drawn at S4-a'
+    face: {z: receiver.shoulder_z, side: shoulder underside on the plate top (stall-down fault)}
   - {id: base_frame, class: F, source: contact off the plane; certified by S1/S2 (Loftsman 1.3 (b) FIX 5)}
   sense: []
   chain: [axial]
@@ -444,7 +448,7 @@ features:
   hatch: aluminium
 - id: receiver
   name: receiver
-  shape: 'receiver cup in section: walls to the rim, floor at icd.floor_above_datum_a with the debris-hole gap, shoulder D200 x 8 resting on the plate top either side of the spigot hole (seat face at receiver.shoulder_z, the cut-case seat; Design Notes 32), 4 x M5 into the plate not drawn (layout open), spigot below the plate top not drawn (S4-a), thread ticks on the outer wall'
+  shape: 'receiver cup in section: walls to the rim, floor at icd.floor_above_datum_a with the debris-hole gap, shoulder D200 x 8 resting on the plate top either side of the spigot hole (seat face at receiver.shoulder_z, the stall-down seat; Design Notes 32), 4 x M5 into the plate not drawn (layout open), spigot below the plate top not drawn (S4-a), thread ticks on the outer wall'
   kind: cylinder
   axis: Z
   projection: rectangle
@@ -765,7 +769,7 @@ features:
   - {id: nut_housing_c, class: C, kind: one_body, source: 'one body: the ring pieces stop at the housing outline u -185 and -135 (Designer 1.3 (a) section 2); two section rows, N refused'}
   - {id: nut_c, class: F, source: 'nut inside the housing bore, clear of the ring pieces'}
   - {id: screw_c, class: F, source: 'screw through the housing bore, clear of the ring pieces'}
-  - {id: home_switch_c, class: G, g_min: 10, source: 'g_min seed l.148 (moving part against a fixed part); ring top at park 1101.84 to switch bottom 1122: 20.16 (Designer 1.3 (a) section 9)'}
+  - {id: home_switch_c, class: G, g_min: 10, source: 'g_min seed l.148 (moving part against a fixed part); ring top at the stop to the switch bottom 15.16 (Designer P2 re-check R2)'}
   - {id: ring_lobe_c, class: C, g_min: 0, source: one body (lobe c hatched with the ring), kind: one_body}
   - {id: back_cap, class: G, g_min: 10, source: 'cap r 118 in the ring bore r 130: 12.00 (Designer 1.5 (a) 2.5 item 2)'}
   sense:
@@ -780,7 +784,7 @@ features:
   hatch: aluminium
 - id: nut_housing_c
   name: nut housing
-  shape: 'ring boss D50 x 30 at the screw (u -230 to -180), hatched with the ring: bore D23 over the nut body (0.5 float), counterbore D43 x 8 at the top for the flange, flange seated on the counterbore shoulder (cut-case seat); three M5 tapped holes in the counterbore floor on PCD 32 for the nut shoulder screws (row nut_screws_c); circle d 50 in the inset (Designer 1.3 (b) FIX 1, re-sign FIX A; Loftsman 1.3 (b) FIX 3, re-sign FIX 7 (a))'
+  shape: 'ring boss D50 x 30 at the screw (u -230 to -180), hatched with the ring: bore D25 over the Tr14x3 nut body D24 (0.5 float), counterbore D43 x 8 at the top for the flange, flange seated on the counterbore shoulder (stall-down seat); three M5 tapped holes in the counterbore floor on PCD 32 for the nut shoulder screws (row nut_screws_c); circle d 50 in the inset (Designer 1.3 (b) FIX 1, re-sign FIX A; Loftsman 1.3 (b) FIX 3, re-sign FIX 7 (a))'
   kind: cylinder
   axis: Z
   projection: circle
@@ -792,12 +796,12 @@ features:
   - {use: fixed_g10}
   - {id: screw_c, class: F, source: screw passes the housing bore (bore radius nut_body_od / 2 + float > nominal / 2), class_by_axes: {inset_plan: N}, class_by_axes_source: 'plan nesting in the inset, F on the true section pieces (Topologist 1.3 (c) P5T F5; P5f)'}
   - {id: anchor_c, class: G, g_min: 10, source: 'g_min seed l.148; housing bottom 305.84 to block top 295 at capture_end: 10.84 (S1)'}
-  - {id: guide_c, class: G, g_min: 10, source: 'g_min seed l.148; housing top at park 1110.84 to block bottom 1135: 24.16 (S1)'}
-  - {id: home_switch_c, class: G, g_min: 10, source: 'g_min seed l.148; housing top at park 1110.84 to switch bottom 1122: 11.16 (Designer 1.3 (a) section 9)'}
+  - {id: guide_c, class: G, g_min: 10, source: 'g_min seed l.148; housing top at park 1821.34 to block bottom 1845.5: 24.16 (S1; at the stop the sleeve, S6-6)'}
+  - {id: home_switch_c, class: G, g_min: 10, source: 'g_min seed l.148; switch c 11.12 in plan, z gap 11.16 at park, 6.16 at the stop (Designer P2 re-check R2)'}
   - id: nut_c
     class: C
-    source: 'flange on the counterbore shoulder at nut_z + nut_length / 2 - nut_flange_thickness: the cut-case seat (the nut pushes the ring down); 0.5 radial float at the body and the flange (Designer 1.3 (b) FIX 1)'
-    face: {z: nut_z + jackscrew.nut_length / 2 - jackscrew.nut_flange_thickness, side: counterbore shoulder under the flange (cut case)}
+    source: 'flange on the counterbore shoulder at nut_z + nut_length / 2 - nut_flange_thickness: the stall-down seat (the nut pushes the ring down); 0.5 radial float at the body and the flange (Designer 1.3 (b) FIX 1)'
+    face: {z: nut_z + jackscrew.nut_length / 2 - jackscrew.nut_flange_thickness, side: counterbore shoulder under the flange (stall-down fault)}
   - {id: nut_screws_c, class: C, source: 'M5 in the floor, shoulder on the counterbore floor (Designer re-sign FIX A)'}
   sense:
   - {pred: below, of: guide_c}
@@ -817,7 +821,7 @@ features:
   hatch: aluminium
 - id: nut_c
   name: lead-screw nut
-  shape: 'brass flange nut D22 body, D42 x 8 flange, 30 long, hatched either side of the screw: body from the thread (nominal / 2) to nut_body_od / 2, flange step to nut_flange_od / 2 at the top with three D7 holes on PCD 32 (one cut by the plane, inboard), seated on the counterbore shoulder; shoulder screws (row nut_screws_c) through the holes, 0.5 radial and 0.05 axial play; floating = radial float only, axially located with 0.05 play (Design Notes 31 as re-ruled); rotation located by the screws (Designer 1.3 (a) section 7, 1.3 (b) FIX 1, re-sign FIX A)'
+  shape: 'brass Tr14x3 flange nut D24 body, D42 x 8 flange, 30 long, hatched either side of the screw: body from the thread (nominal / 2) to nut_body_od / 2, flange step to nut_flange_od / 2 at the top with three D7 holes on PCD 32 (one cut by the plane, inboard), seated on the counterbore shoulder; shoulder screws (row nut_screws_c) through the holes, 0.5 radial and 0.05 axial play; floating = radial float only, axially located with 0.05 play (Design Notes 31 as re-ruled); rotation located by the screws (Designer 1.3 (a) section 7, 1.3 (b) FIX 1, re-sign FIX A)'
   kind: cylinder
   axis: Z
   projection: rectangle
@@ -826,7 +830,7 @@ features:
   place: {r_in: jackscrew.pitch_radius, theta: 'jackscrew.angle[2]', half_width: jackscrew.nut_flange_od / 2, footprint: round}
   neighbours:
   - {id: screw_c, class: C, source: thread contact (Designer 1.3 (a) section 9)}
-  - {id: nut_housing_c, class: C, source: 'flange on the counterbore shoulder: cut-case axial seat (Designer 1.3 (b) FIX 1)'}
+  - {id: nut_housing_c, class: C, source: 'flange on the counterbore shoulder: stall-down axial seat (Designer 1.3 (b) FIX 1)'}
   - {id: nut_screws_c, class: F, source: 'shoulder in the flange hole 0.5 radial, head 0.05 above the flange top (axial play, Loftsman NOTE 3); the lifting cases close the 0.05 against the head'}
   sense:
   - {pred: below, of: guide_c}
@@ -860,8 +864,8 @@ features:
   - {id: nut_c, class: F, source: '0.5 radial in the flange hole, head 0.05 above the flange top (axial play)'}
   - {id: screw_c, class: F, source: clears the lead screw}
   - {id: ring, class: F, source: above and inboard of the ring pieces}
-  - {id: home_switch_c, class: G, g_min: 10, source: g_min seed l.148 (Designer re-sign dry run 41.53 at park)}
-  - {id: guide_c, class: G, g_min: 10, source: 'g_min seed l.148; head top 1115.39 at park to block bottom 1135: 19.61'}
+  - {id: home_switch_c, class: G, g_min: 10, source: 'g_min seed l.148; off radially, at least 15 (Designer P2 re-check R2)'}
+  - {id: guide_c, class: G, g_min: 10, source: 'g_min seed l.148; head top 1825.89 at park to block bottom 1845.5: 19.61'}
   sense:
   - {pred: below, of: guide_c}
   chain: [axial]
@@ -875,7 +879,7 @@ features:
   - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) + ring.nut_screw_pcd / 2 - ring.nut_screw_head_d / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) + ring.nut_screw_pcd / 2 + ring.nut_screw_head_d / 2', nut_z + jackscrew.nut_length / 2 + ring.nut_axial_play, nut_z + jackscrew.nut_length / 2 + ring.nut_axial_play + ring.nut_screw_head_height]
 - id: pinion_c
   name: bevel pinion
-  shape: 'drill bevel pinion c (theta 90, axis radial along +u, in the plane): true half-section, four-vertex trapezoid narrowing toward the axis, toe r 137.83, heel r 168.83, hub to r 177.33; toothed flank up under the drill bevel; on its stub shaft in support box c'
+  shape: 'drill bevel pinion c (theta 90, axis radial along +u, in the plane): true half-section, four-vertex trapezoid narrowing toward the axis, toe r pinion.r_toe_tip 137.72, heel r 168.83, hub to r 177.33; toothed flank up under the drill bevel; on its stub shaft in support box c'
   kind: gear
   axis: X
   projection: trapezoid
@@ -889,7 +893,7 @@ features:
   sense:
   - {pred: azimuth, expr: 'pinion.angle[0]', tol_deg: 0.1}
   - {pred: taper, narrows: inward, source: bevel pinion apex on the drill axis (Designer 1.1 (a) TP-2); plan form at (c)}
-  - {pred: side, of: drill_tube, sign: 1, axes: section, source: u 95.22 to 140 > 0 (Designer 1.3 (b) FIX 6)}
+  - {pred: side, of: drill_tube, sign: 1, axes: section, source: 'u 137.72 to 177.33 > 0 (Designer 1.3 (b) FIX 6; 12.1 radii, Loftsman P2 re-check FIX 11)'}
   chain: []
   moves: true
   axes: [section]
@@ -1050,7 +1054,7 @@ features:
   hatch: aluminium
 - id: stabilizer_ring
   name: stabilizer ring
-  shape: '6061-T6 stabilizer ring r 100 to 165, tip + 78.5 to 98.5, three roller pockets r 100 to 112 at 30 / 150 / 270, removable roller carriers on its top face, hanger bottom nodes at r 145 (Designer 1.5 (b) FIX 1; Quinn 12.1 R12)'
+  shape: '6061-T6 stabilizer ring r 100 to 165, tip + 78.5 to 98.5, three roller pockets r 100 to 112 at 30 / 150 / 270, removable roller carriers on its top face, hanger bottom nodes at r 140 on 20 mm node blocks (Designer 1.5 (b) FIX 1; Quinn 12.1 R12)'
   kind: cylinder
   axis: Z
   projection: rectangle
@@ -1196,7 +1200,7 @@ features:
   axes: [section, inset_plan]
   section_class: unsectioned
   projection_by_axes: {section: rectangle, inset_plan: circle}
-  label: {text: Tr12x3 screw L, key: jackscrew.length, fmt: .0f, suffix: lead 3}
+  label: {text: Tr14x3 screw L, key: jackscrew.length, fmt: .0f, suffix: lead 3}
   section_u:
   - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.journal_d / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.journal_d / 2', jackscrew.anchor_z, jackscrew.anchor_bearing_z + jackscrew.anchor_bearing_width]
   - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.nominal / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.nominal / 2', jackscrew.anchor_bearing_z + jackscrew.anchor_bearing_width, jackscrew.top_guide_z - jackscrew.guide_allowance]
@@ -1230,14 +1234,14 @@ features:
   z_rule: {z_min: jackscrew.anchor_z, z_max: jackscrew.anchor_z + jackscrew.anchor_allowance}
   place: {r_in: jackscrew.pitch_radius - jackscrew.anchor_block_width / 2, r_out: jackscrew.pitch_radius + jackscrew.anchor_block_width / 2, theta: 'jackscrew.angle[2]', half_width: jackscrew.anchor_block_width / 2, footprint: radial}
   neighbours:
-  - {id: bracket_anchor_c, class: C, source: 'block on the arm end, faces touch at r 181 (S2 r5 plan-contact)'}
+  - {id: bracket_anchor_c, class: C, source: 'block on the arm end, faces touch at r 226 (S2 plan-contact)'}
   - {id: standoffs_c, class: C, source: standoff tops on the block underside}
   - {id: coupling_c, class: G, g_min: 1, source: '2.0 below the block underside (2.06 at the shoulder-bore corner) at liftmotor.coupling_length 36 (Designer 1.3 (b) FIX 2; g_min 1 Designer 1.3 (a) section 9, ASSUMED)'}
   - {id: screw_c, class: F, source: bore clears the journal, class_by_axes: {inset_plan: N}, class_by_axes_source: 'plan nesting in the inset, F on the true section pieces (Topologist 1.3 (c) P5T F5; P5f)'}
   - id: anchor_bearing_c
     class: C
-    source: 'outer races in the bore: axial faces at the shoulder (272, compression cases, screw pushed down) and the cover (288, cut case, screw pulled up) (Designer 1.3 (b) FIX 3)'
-    face: {z: jackscrew.anchor_bearing_z + jackscrew.anchor_bearing_width, side: cover underside on the upper outer race (cut case)}
+    source: 'outer races in the bore: axial faces at the shoulder (272, compression cases, screw pushed down) and the cover (288, stall-down fault, screw pulled up) (Designer 1.3 (b) FIX 3)'
+    face: {z: jackscrew.anchor_bearing_z + jackscrew.anchor_bearing_width, side: cover underside on the upper outer race (stall-down fault)}
   - {id: anchor_locknut_c, class: F, source: locknut r 9 inside the shoulder bore r 10}
   sense:
   - {pred: mirror_about_radial, axes: inset_plan, source: 'Topologist 1.3 (c) P5T FIX 6 (P6 declaration)'}
@@ -1270,11 +1274,11 @@ features:
   label: null
   neighbours:
   - {id: anchor_c, class: C, source: outer races in the block bore}
-  - {id: screw_c, class: C, source: 'inner races on the journal 10; axial faces: screw shoulder on the upper inner race at 288 (compression cases) and the locknut under the lower inner race at 272 (cut case) (Designer 1.3 (b) FIX 3)'}
+  - {id: screw_c, class: C, source: 'inner races on the journal 10 (D14 screw end, KM 0 M10x0.75 locknut); axial faces: screw shoulder on the upper inner race at 288 (compression cases) and the locknut under the lower inner race at 272 (stall-down fault) (Designer 1.3 (b) FIX 3)'}
   - id: anchor_locknut_c
     class: C
     source: locknut clamps the inner races from below (272)
-    face: {z: jackscrew.anchor_bearing_z - jackscrew.anchor_bearing_width, side: locknut top under the lower inner race (cut case)}
+    face: {z: jackscrew.anchor_bearing_z - jackscrew.anchor_bearing_width, side: locknut top under the lower inner race (stall-down fault)}
   sense:
   - {pred: below, of: nut_c}
   chain: [axial]
@@ -1327,7 +1331,7 @@ features:
   z_rule: {z_min: jackscrew.top_guide_z - jackscrew.guide_allowance, z_max: jackscrew.top_guide_z}
   place: {r_in: jackscrew.pitch_radius, theta: 'jackscrew.angle[2]', half_width: jackscrew.nut_flange_od / 2, footprint: round}
   neighbours:
-  - {id: bracket_guide_c, class: C, source: 'block on the arm end, faces touch at r 181 (S2 r5 plan-contact)'}
+  - {id: bracket_guide_c, class: C, source: 'block on the arm end, faces touch at r 226 (S2 plan-contact)'}
   - {id: guide_bearing_c, class: C, source: bearing outer race in the block bore}
   - {id: screw_c, class: F, source: bore clears the journal}
   sense: []
@@ -1399,7 +1403,7 @@ features:
   z_rule: {z_min: jackscrew.anchor_z, z_max: jackscrew.anchor_z + jackscrew.anchor_allowance}
   place: {r_in: jackscrew.pitch_radius + jackscrew.nut_flange_od / 2, r_out: frame_upper.radius - profile.width / 2, theta: 'jackscrew.angle[2]', half_width: profile.width / 2, footprint: radial}
   neighbours:
-  - {id: anchor_c, class: C, source: 'block on the arm end, faces touch at r 181 (S2 r5)'}
+  - {id: anchor_c, class: C, source: 'block on the arm end, faces touch at r 226 (S2)'}
   - {id: frame_upper_c, class: C, source: arm on the member face at r 244 (S2 r5); axial loop to the rail}
   sense:
   - {pred: below, of: nut_c}
@@ -1411,7 +1415,7 @@ features:
   hatch: extrusion
 - id: bracket_guide_c
   name: top-guide bracket arm
-  shape: 30-6060 stub cut lengthwise, extrusion hatch, r 226 to 244 (u -244 to -226) at the guide block height 1845.5 to 1875.5 z_A; home switch c under it (Designer 1.3 (a) section 7)
+  shape: 30-6060 stub cut lengthwise, extrusion hatch, r 226 to 244 (u -244 to -226) at the guide block height 1845.5 to 1875.5 z_A; home switch c beside the guide block, off the arm (Designer 1.3 (a) section 7)
   kind: prism
   axis: null
   projection: rectangle
@@ -1421,7 +1425,7 @@ features:
   neighbours:
   - {id: guide_c, class: C, source: block on the arm end (S2 r5)}
   - {id: frame_upper_c, class: C, source: arm on the member face at r 244 (S2 r5)}
-  - {id: home_switch_c, class: C, source: switch body top on the arm underside (Designer 1.3 (a) section 9)}
+  - {id: home_switch_c, class: G, g_min: 10, source: 'switch off the arm, on its own bracket at the guide block: at least 15 in plan (Designer P2 re-check R2)'}
   sense:
   - {pred: above, of: nut_c}
   - {pred: outboard, of: guide_c}
@@ -1570,30 +1574,29 @@ features:
   notes: ['beyond the plane within one profile width (0 > x >= -profile.width): plan_poly gives the two rear standoff squares (x -18.25 to -12.75); drawn in elevation, edges behind a cut part dashed (renderer section convention, P4)']
 - id: home_switch_c
   name: home switch
-  shape: micro switch under the top-guide arm, body 13 x 20 x 6 at r 190 to 210, top on the arm underside; roller lever (sub-artist home_switch_c:lever, a line, no area, outside K7) in its free state from the body bottom inboard corner (r 190, 1122) to (r liftsync.lever_r_tip 182, z of the housing top at park + liftsync.lever_free_gap = 1112.00 z_A), over the housing rim; the ring trips it about 2 above park when homing (Designer 1.3 (b) FIX 4; re-sign FIX A)
+  shape: 'hinge roller-lever micro switch, body 13 x 20 x 6 at r 190 to 210 at jackscrew.angle[2] + liftsync.switch_theta_offset (-11 deg, clockwise of the screw radial), 1832.50 to 1845.50 z_A, on a 3 mm steel angle on the guide-block clockwise face (home-switch bracket, not drawn); beyond the plane at x -36 to -42 behind the cut sleeve; roller lever (sub-artist home_switch_c:lever, a line, no area, outside K7) in its free state from (r liftsync.switch_r_out, switch bottom) to (r liftsync.lever_r_tip 218, ring top at park + liftsync.lever_free_gap = 1813.50 z_A), its tip on the ring top outside the sleeve footprint, 20.62 long; the ring trips it about 2 above park when homing and drives it 3.84 past contact at the stop (Designer P2 re-check R2)'
   kind: prism
   axis: null
   projection: rectangle
-  keys: [liftsync.home_switch, liftsync.switch_r_in, liftsync.switch_r_out, liftsync.switch_height, liftsync.switch_width, jackscrew.top_guide_z, jackscrew.guide_allowance, jackscrew.angle, liftsync.lever_r_tip, liftsync.lever_free_gap]
+  keys: [liftsync.home_switch, liftsync.switch_r_in, liftsync.switch_r_out, liftsync.switch_height, liftsync.switch_width, jackscrew.top_guide_z, jackscrew.guide_allowance, jackscrew.angle, liftsync.lever_r_tip, liftsync.lever_free_gap, liftsync.switch_theta_offset, ring.position_above_tip, ring.thickness]
   z_rule: {z_min: jackscrew.top_guide_z - jackscrew.guide_allowance - liftsync.switch_height, z_max: jackscrew.top_guide_z - jackscrew.guide_allowance}
   label: null
   neighbours:
-  - {id: bracket_guide_c, class: C, source: switch body top on the arm underside}
-  - {id: nut_screws_c, class: G, g_min: 10, source: 'g_min seed l.148; head top at park 1115.39 to switch, off radially (Designer re-sign dry run 41.53)'}
+  - {id: bracket_guide_c, class: G, g_min: 10, source: 'switch off the arm (r 226 to 244), on its own bracket at the guide block: at least 15 in plan (Designer P2 re-check R2)'}
+  - {id: nut_screws_c, class: G, g_min: 10, source: 'g_min seed l.148; head top at park 1825.89 to switch, off radially: at least 15 (Designer P2 re-check R2)'}
   sense:
-  - {pred: mirror_about_radial, axes: inset_plan, source: 'Topologist 1.3 (c) P5T FIX 6 (P6 declaration)'}
-  - {pred: azimuth, expr: 'jackscrew.angle[2]', tol_deg: 0.1, axes: inset_plan}
+  - {pred: azimuth, expr: 'jackscrew.angle[2] + liftsync.switch_theta_offset', tol_deg: 0.1, axes: inset_plan, source: 'Designer P2 re-check R2 (was mirror_about_radial at the screw radial)'}
   chain: []
   moves: false
   axes: [section, inset_plan]
-  section_class: cut
+  section_class: beyond
   hatch: plastic   # 1.4 P6 (Designer P2r 1.4 item 1)
   projection_by_axes: {section: rectangle, inset_plan: rectangle}
-  place: {r_in: liftsync.switch_r_in, r_out: liftsync.switch_r_out, theta: 'jackscrew.angle[2]', half_width: liftsync.switch_width / 2, footprint: radial}
+  place: {r_in: liftsync.switch_r_in, r_out: liftsync.switch_r_out, theta: 'jackscrew.angle[2] + liftsync.switch_theta_offset', half_width: liftsync.switch_width / 2, footprint: radial}
   sub_artists: [lever]
   lever:
-    from: ['liftsync.switch_r_in * sind(jackscrew.angle[2])', jackscrew.top_guide_z - jackscrew.guide_allowance - liftsync.switch_height]
-    to: ['liftsync.lever_r_tip * sind(jackscrew.angle[2])', park_tip + ring.position_above_tip + ring.thickness / 2 + ring.nut_housing_height / 2 + liftsync.lever_free_gap]
+    from: ['liftsync.switch_r_out * sind(jackscrew.angle[2] + liftsync.switch_theta_offset)', jackscrew.top_guide_z - jackscrew.guide_allowance - liftsync.switch_height]
+    to: ['liftsync.lever_r_tip * sind(jackscrew.angle[2] + liftsync.switch_theta_offset)', park_tip + ring.position_above_tip + ring.thickness + liftsync.lever_free_gap]
     frame: section (u, z_A)
 - id: screw_a
   name: Tr14x3 jack screw
@@ -1679,23 +1682,22 @@ features:
   axes: [inset_plan]
 - id: home_switch_a
   name: home switch
-  shape: home switch 20 x 6 radial rectangle at r 190 to 210 under the top-guide arm (inset; no lever drawn in plan) (Designer 1.3 (b) FIX 4)
+  shape: home switch 20 x 6 radial rectangle at r 190 to 210 at the screw angle - 11 deg, on its bracket at the guide block (inset; no lever drawn in plan) (Designer 1.3 (b) FIX 4; P2 re-check R2)
   kind: prism
   axis: null
   projection: rectangle
-  keys: [liftsync.home_switch, liftsync.switch_r_in, liftsync.switch_r_out, liftsync.switch_height, liftsync.switch_width, jackscrew.top_guide_z, jackscrew.guide_allowance, jackscrew.angle]
+  keys: [liftsync.home_switch, liftsync.switch_r_in, liftsync.switch_r_out, liftsync.switch_height, liftsync.switch_width, jackscrew.top_guide_z, jackscrew.guide_allowance, jackscrew.angle, liftsync.switch_theta_offset]
   z_rule: {z_min: jackscrew.top_guide_z - jackscrew.guide_allowance - liftsync.switch_height, z_max: jackscrew.top_guide_z - jackscrew.guide_allowance}
   label: null
   neighbours: []
   sense:
-  - {pred: mirror_about_radial, axes: inset_plan, source: 'Topologist 1.3 (c) P5T FIX 6 (P6 declaration)'}
-  - {pred: azimuth, expr: 'jackscrew.angle[1]', tol_deg: 0.1, axes: inset_plan}
+  - {pred: azimuth, expr: 'jackscrew.angle[1] + liftsync.switch_theta_offset', tol_deg: 0.1, axes: inset_plan, source: 'Designer P2 re-check R2 (was mirror_about_radial at the screw radial)'}
   chain: []
   moves: false
   axes: [inset_plan]
   section_class: null
   projection_by_axes: {inset_plan: rectangle}
-  place: {r_in: liftsync.switch_r_in, r_out: liftsync.switch_r_out, theta: 'jackscrew.angle[1]', half_width: liftsync.switch_width / 2, footprint: radial}
+  place: {r_in: liftsync.switch_r_in, r_out: liftsync.switch_r_out, theta: 'jackscrew.angle[1] + liftsync.switch_theta_offset', half_width: liftsync.switch_width / 2, footprint: radial}
   sub_artists: []
 - id: screw_b
   name: Tr14x3 jack screw
@@ -1784,23 +1786,22 @@ features:
   axes: [inset_plan]
 - id: home_switch_b
   name: home switch
-  shape: home switch 20 x 6 radial rectangle at r 190 to 210 under the top-guide arm (inset; no lever drawn in plan) (Designer 1.3 (b) FIX 4)
+  shape: home switch 20 x 6 radial rectangle at r 190 to 210 at the screw angle - 11 deg, on its bracket at the guide block (inset; no lever drawn in plan) (Designer 1.3 (b) FIX 4; P2 re-check R2)
   kind: prism
   axis: null
   projection: rectangle
-  keys: [liftsync.home_switch, liftsync.switch_r_in, liftsync.switch_r_out, liftsync.switch_height, liftsync.switch_width, jackscrew.top_guide_z, jackscrew.guide_allowance, jackscrew.angle]
+  keys: [liftsync.home_switch, liftsync.switch_r_in, liftsync.switch_r_out, liftsync.switch_height, liftsync.switch_width, jackscrew.top_guide_z, jackscrew.guide_allowance, jackscrew.angle, liftsync.switch_theta_offset]
   z_rule: {z_min: jackscrew.top_guide_z - jackscrew.guide_allowance - liftsync.switch_height, z_max: jackscrew.top_guide_z - jackscrew.guide_allowance}
   label: null
   neighbours: []
   sense:
-  - {pred: mirror_about_radial, axes: inset_plan, source: 'Topologist 1.3 (c) P5T FIX 6 (P6 declaration)'}
-  - {pred: azimuth, expr: 'jackscrew.angle[0]', tol_deg: 0.1, axes: inset_plan}
+  - {pred: azimuth, expr: 'jackscrew.angle[0] + liftsync.switch_theta_offset', tol_deg: 0.1, axes: inset_plan, source: 'Designer P2 re-check R2 (was mirror_about_radial at the screw radial)'}
   chain: []
   moves: false
   axes: [inset_plan]
   section_class: null
   projection_by_axes: {inset_plan: rectangle}
-  place: {r_in: liftsync.switch_r_in, r_out: liftsync.switch_r_out, theta: 'jackscrew.angle[0]', half_width: liftsync.switch_width / 2, footprint: radial}
+  place: {r_in: liftsync.switch_r_in, r_out: liftsync.switch_r_out, theta: 'jackscrew.angle[0] + liftsync.switch_theta_offset', half_width: liftsync.switch_width / 2, footprint: radial}
   sub_artists: []
 - id: ring_ref
   name: ring base reference
@@ -1887,7 +1888,7 @@ features:
   projection: line
   keys: [hold.device, jackscrew.lead, jackscrew.mean_diameter, jackscrew.thread_mu, jackscrew.thread_half_angle]
   z_rule: null
-  label: {text: 'power-off hold: self-locking Tr12x3 lead, lambda', key: hold.device, fmt: .2f, expr_ref: s3_checks.S3-2.stall.lead_angle, suffix: 'deg < phi_n (self-locking, RPT backdrive); options brake on each NEMA 17, park pin with visible state; Step 2 decides'}
+  label: {text: 'power-off hold: self-locking Tr14x3 lead, lambda', key: hold.device, fmt: .2f, expr_ref: s3_checks.S3-2.stall.lead_angle, suffix: 'deg < phi_n (self-locking, RPT backdrive); options brake on each NEMA 17, park pin with visible state; Step 2 decides'}
   neighbours: []
   sense: []
   chain: []
