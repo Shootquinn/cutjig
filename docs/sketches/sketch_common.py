@@ -4432,7 +4432,8 @@ STAND_IN_R1 = "pending Topologist co-sign"   # Designer 1.5 (c) re-check R1 (V7)
 
 def stand_in_issue(row, a, rows):
     """Designer 1.5 (c) re-check R1 (V7; 1.5 (c) P5f2; STAND_IN_R1: pending the Topologist's co-sign): a strut row that
-    carries stand_in {callout, owner, retires} may draw its node-to-node centreline (one two-point Line2D) under its own id.
+    carries stand_in {callout, owner, retires} may draw its node-to-node centreline (one two-point Line2D) under its own id;
+    a second Line2D under the id in the same Axes fails each of them (Topologist TP-P5f2-1, 1.5 (c) P5f3; K5SI-B3).
     Premise: the named row is a callout (kind callout) declared in the same Axes (its axes name the Axes the line is drawn
     in) whose leaders_to names a stand-in strut. Else the existing TP1.1-9 issue stands. Retired at the designed-hanger
     revision (Design Note 37 A12), where the strut is drawn as its projected tube outline."""
@@ -4447,6 +4448,9 @@ def stand_in_issue(row, a, rows):
                 f"Line2D on a strut row draws no area (TP1.1-9)")
     if len(a.get_xdata()) != 2:
         return f"stand-in {row['id']}: centreline with {len(a.get_xdata())} points (node to node needs 2)"
+    n_ln = sum(isinstance(x, Line2D) for x in tagged(a.axes).get(row["id"], []))   # TP-P5f2-1: one centreline per Axes
+    if n_ln != 1:
+        return f"stand-in {row['id']}: {n_ln} Line2D in Axes {aid} (the admission is one centreline)"
     return None
 
 
@@ -8365,9 +8369,18 @@ def body_drawn(row, aid):
     return ba is None or aid in ba
 
 
+def _body_expr(v):
+    """Whitespace-normalised expression text of a body_of entry field or a row field (a list item by item)."""
+    if isinstance(v, (list, tuple)):
+        return [_body_expr(x) for x in v]
+    return None if v is None else " ".join(str(v).split())
+
+
 def body_axes_issues(spec, main_id):
     """Premise of body_axes (Designer 1.5 (c) re-check N1): every row whose body_axes leave out an Axes of its `axes`
-    leaves out only the main Axes, and the spec's not_drawn holds an omit: hidden entry with body_of naming it."""
+    leaves out only the main Axes, and the spec's not_drawn holds an omit: hidden entry with body_of naming it whose
+    theta, r, z and t expressions equal the row's place.theta, [place.r_in, place.r_out], [z_rule.z_min, z_rule.z_max]
+    and place.half_width after whitespace normalisation (Topologist TP-P5f2-2, 1.5 (c) P5f3; BODYAX-B4)."""
     out = []
     nd = {e.get("body_of"): e for e in spec.get("not_drawn") or [] if e.get("body_of")}
     for r in spec.get("features", []):
@@ -8378,6 +8391,13 @@ def body_axes_issues(spec, main_id):
             out.append(f"{r['id']}: body_axes leave out {left}; only the main Axes {main_id} may be left out (body_axes premise)")
         if main_id in left and (nd.get(r["id"]) or {}).get("omit") != "hidden":
             out.append(f"{r['id']}: body not drawn in {main_id} without a not_drawn omit: hidden entry body_of {r['id']} (body_axes premise)")
+        e, pl, zr = nd.get(r["id"]) or {}, r.get("place") or {}, r.get("z_rule") or {}
+        if main_id in left and e.get("omit") == "hidden":   # Topologist TP-P5f2-2 (1.5 (c) P5f3): the hidden entry is the body
+            want = {"theta": [pl.get("theta")], "r": [pl.get("r_in"), pl.get("r_out")], "z": [zr.get("z_min"), zr.get("z_max")],
+                    "t": pl.get("half_width")}
+            bad = [k for k, w in want.items() if _body_expr(e.get(k)) != _body_expr(w)]
+            if bad:
+                out.append(f"{r['id']}: body_of entry {bad} differ from the row's place / z_rule (body_axes premise: the hidden entry is the body)")
     return out
 
 

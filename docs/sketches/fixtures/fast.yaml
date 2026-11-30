@@ -152,3 +152,5 @@ fast:
   - BODYAX-B3
   - SEL-Z3
   - ACC-B4
+  - RSN-Z   # 1.5 (c) P5f3: the B reason lint (FIX 5)
+  - RSN-B1

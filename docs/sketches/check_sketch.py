@@ -983,12 +983,58 @@ def select_changed(man, files, results_path, fast=None, root=None):
     return out
 
 
+# 1.5 (c) P5f3 (Software Engineer P5f2 sign-off FIX 5, class repeat): a decimal number in a B reason substring. The
+# harness prints measured lengths, areas, angles and ratios in fixed-point (:.Nf) or exponent form; finding ids
+# (TP1.1-9, 1.4r2) are not numbers here (a letter or digit-dot before or after the token excludes it).
+_REASON_NUM = re.compile(r"(?<![\w.])[-+]?\d+\.\d+(?:e[-+]?\d+)?(?![\w.])")
+REASON_VALUE_TAGS = ("plant", "threshold", "frozen")
+
+
+def reason_lint(man):
+    """Premise of every B reason (1.5 (c) P5f3; Software Engineer P5f2 FIX 5: "B reason texts, key names and deltas
+    only"): a B reason substring carries no live absolute measurement, a value read off the live spec, params or drawing
+    that any dimension edit moves (and so turns the control red with nothing planted). Every decimal number in a B
+    reason substring is declared in the entry's reason_values {"<token>": tag}, tag one of
+    plant (the planted offset or value written by the fixture itself),
+    threshold (a check constant or gated limit the reason compares against),
+    frozen (geometry or a record the fixture builds or reads frozen, no live spec or params value).
+    An undeclared number, a tag outside those three, or a declared token found in no reason substring is an issue.
+    Returns the issue list (empty: clean)."""
+    out = []
+    for e in man or []:
+        rv = e.get("reason_values") or {}
+        if not isinstance(rv, dict):
+            out.append(f"{e.get('id')}: reason_values is not a mapping")
+            continue
+        rv = {str(k): v for k, v in rv.items()}
+        seen = set()
+        for s in e.get("reason") or []:
+            for m in _REASON_NUM.finditer(str(s)):
+                tok = m.group(0)
+                seen.add(tok)
+                if e.get("control") == "B" and tok not in rv:
+                    out.append(f"{e.get('id')}: B reason {str(s)!r} carries {tok} with no reason_values tag (a live absolute "
+                               f"measurement; write the key name, the plant offset or the comparison against the threshold)")
+        for tok, tag in rv.items():
+            if tag not in REASON_VALUE_TAGS:
+                out.append(f"{e.get('id')}: reason_values {tok}: tag {tag!r} not one of {', '.join(REASON_VALUE_TAGS)}")
+            if tok not in seen:
+                out.append(f"{e.get('id')}: reason_values {tok} is in no reason substring (stale tag)")
+    return out
+
+
 def controls(args):
     import tempfile
     import time
     t0 = time.perf_counter()
     man_path = Path(args.manifest) if getattr(args, "manifest", None) else MANIFEST
     man = load_yaml(man_path)["controls"]
+    rl = reason_lint(man)
+    if rl:   # 1.5 (c) P5f3 (FIX 5): the manifest is refused before any control runs
+        print(f"manifest refused: {len(rl)} B reason issue(s) (reason_lint)")
+        for t in rl:
+            print(f"  {t}")
+        return 2
     only = getattr(args, "only", None)
     fast = bool(getattr(args, "fast", False))
     changed = getattr(args, "changed", None)
