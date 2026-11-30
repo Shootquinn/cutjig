@@ -1391,6 +1391,8 @@ def run_sketch(args):
     smod_path = HERE / f"checks_{s}.py"
     smod = load_module(smod_path, f"checks_{s}")
     ctx.records_dir, ctx.wip_dir = _dirs(args)   # 1.3 P4: S3-3 reads the latest accepted records there (--docs-dir)
+    if hasattr(smod, "resolve_certifiers") and not getattr(sc, "_CERT_B", False):   # 1.5 (d) P6b (P6i-swe 3.1): certifiers before any check body; CERT-B deletes the call
+        smod.resolve_certifiers(ctx)
     results += smod.run(ctx)
     results.append(safe(x1_lint, "X1"))
     if spec.get("chains"):   # 1.3 P4: SYM, the premise of the a, b chain pairs certified from screw c (S3-3)

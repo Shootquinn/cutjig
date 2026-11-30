@@ -134,13 +134,11 @@ def draw_section_row(ax, P, spec, stack, pid, row):
             lo, hi = _zs(P, stack, pid, pc[2]), _zs(P, stack, pid, pc[3])
             _mirror(ax, fid, [(r0, lo), (r1, lo), (r1, hi), (r0, hi)])
         return
-    if kind == "gear" and row.get("vertices"):
-        _poly(ax, fid, _pinion_rz(P, stack, pid, row, f))
+    if kind == "gear" and row.get("vertices"):   # 1.5 (d) P6b: bored, hubbed pieces (sketch_common.pinion_section_pieces, R-SP)
+        for _n, q in sc.pinion_section_pieces(P, _names(stack, pid), row, f):
+            _poly(ax, fid, q)
         return
-    if kind == "sphere" and row.get("balls"):   # 1.5 (d) P6: the race row drawn as its two in-plane ball circles (s6_ring_gear.py)
-        b = row["balls"]
-        for s in (1, -1):
-            sc.draw(fid, Circle((s * _ev(P, stack, pid, b["r"]), _zs(P, stack, pid, b["z"])), _ev(P, stack, pid, b["d"]) / 2, fill=False), ax)
+    if kind == "sphere":   # 1.5 (d) P6b (TP1.5c-9 g): no body piece; the balls are <row>:balls only (s6_ring_gear.py)
         return
     if any(row.get(k) for k in getattr(sc, "GROOVE_TYPES", ())) and hasattr(sc, "groove_section_polys"):
         for _s, pts in sc.groove_section_polys(P, _names(stack, pid), row):
@@ -169,11 +167,11 @@ def draw_section_row(ax, P, spec, stack, pid, row):
     sc.draw_rect(ax, fid, u0, u1, z0, z1)
 
 
-def draw_subs(ax, aid, P, spec, stack, pid):
+def draw_subs(ax, aid, P, spec, stack, pid, skip=()):
     """Sub-artists: pitch (gear pitch line from the spec pitch block: heel point, angle, toward the axis), balls (one
     circle per side at the race radius), pin (cross pin circle on the axis)."""
     for row in spec["features"]:
-        if aid not in (row.get("axes") or [MAIN]):
+        if aid not in (row.get("axes") or [MAIN]) or row["id"] in skip:   # 1.5 (d) P6b: a skipped row draws no sub-artists (R-RB: race is its balls)
             continue
         fid = row["id"]
         pt = row.get("pitch")
@@ -194,6 +192,10 @@ def draw_subs(ax, aid, P, spec, stack, pid):
             r, z, d = _ev(P, stack, pid, b["r"]), _zs(P, stack, pid, b["z"]), _ev(P, stack, pid, b["d"])
             for s in (1, -1):
                 sc.draw(f"{fid}:balls", Circle((s * r, z), d / 2, fill=False), ax)
+        tk = row.get("ticks") or {}
+        if "ticks" in (row.get("sub_artists") or []) and tk.get("count") and aid in (tk.get("axes") or [MAIN]):   # 1.5 (d) P6b
+            for (x0, z0), (x1, z1) in sc.section_tick_segments(P, _names(stack, pid), row):
+                sc.draw(f"{fid}:ticks", Line2D([x0, x1], [z0, z1]), ax)
         pn = row.get("pin")
         if pn and "pin" in (row.get("sub_artists") or []):
             sc.draw(f"{fid}:pin", Circle((0.0, _zs(P, stack, pid, pn["z"])), _ev(P, stack, pid, pn["d"]) / 2, fill=False), ax)
@@ -210,6 +212,10 @@ def draw_plan_row(ax, P, spec, stack, pid, row):
     if PLAN in pba:
         r2["projection"] = pba[PLAN]
     if row.get("kind") == "callout":
+        return
+    if fid == "plane_cc":   # 1.5 (d) P6b: the cutting-plane line x = 0 (s6_ring_gear.draw_plane_cc)
+        L = P.get("frame_upper.radius") + P.get("profile.width")
+        sc.draw(fid, Line2D([0, 0], [-L, L], linestyle="-."), ax)
         return
     if fid in ("drill_bevel", "iris_bevel"):
         sc.draw(fid, Circle((0, 0), P.get("gear.heel_tip_r"), fill=False), ax)
@@ -248,7 +254,7 @@ def s6_draw(P, spec, stack, mutate=None, skip=()):
                 draw_section_row(a, P, spec, stack, pid, row)
     for aid in (MAIN, FULL):
         if axes.get(aid) is not None:
-            draw_subs(axes[aid], aid, P, spec, stack, pid)
+            draw_subs(axes[aid], aid, P, spec, stack, pid, skip=skip)
     sc.finish_axes(ax)
     if mutate:
         mutate(fig, axes, P, spec, stack, pid)
@@ -514,9 +520,9 @@ def s6_7_b1():
 
 
 def s6_7_b2():
-    """S6-7 B: strut hanger_90_30 drawn 1 short of its bottom pin (section_full)."""
+    """S6-7 B: strut hanger_90_150 drawn 1 short of its bottom pin (section_full)."""
     def m(fig, ax, *a):
-        ln = sc.tagged(ax[FULL])["hanger_90_30"][0]
+        ln = sc.tagged(ax[FULL])["hanger_90_150"][0]
         xs, ys = list(ln.get_xdata()), list(ln.get_ydata())
         i = 0 if ys[0] < ys[1] else 1
         L = math.hypot(xs[1] - xs[0], ys[1] - ys[0])
@@ -959,8 +965,13 @@ def s6_verd_issue_sets(c):
             r = sc.CHECKS[k](c)
         finally:
             sc._summ = old
-        out[k] = [] if r["result"] == "pass" else verd_issue_list(r["reason"])
+        ok_axes = set() if VERDF_B else {a for a, v in (r.get("by_axes") or {}).items() if v.get("result") == "pass"}   # 1.5 (d) P6b (P6i-swe 3.3): a passing Axes' summary is no issue
+        out[k] = [] if r["result"] == "pass" else [t for t in verd_issue_list(r["reason"])
+                                                  if not (t.startswith("[") and t[1:t.find("]")] in ok_axes)]
     return out
+
+
+VERDF_B = False   # VERDF-B: True deletes the passing-Axes filter
 
 
 def write_s6_verd_issues(path=None):

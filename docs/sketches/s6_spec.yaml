@@ -35,7 +35,7 @@ section:
   look: "from +X toward -X"
   axes: {u: "+Y, right", z: "+Z, up (z_S plotted)", toward_viewer: "+X"}
   handedness: "u x z = toward viewer: Y x Z = X (right-handed); u equals plan y, as S3 section A-A"
-  convention: {cut: "hatched, one pattern per material, legend in the figure note", unsectioned: "stub shafts, rod, bolts, motor shafts, couplings, balls (circles): outline over the hatch (ASME Y14.3)", beyond: "struts and parts within the declared band behind the plane drawn as outlines, edges behind a cut part dashed", omitted: "parts in front of the plane (x > 0) cut away and parts beyond the band: not drawn, listed in the figure note"}
+  convention: {cut: "hatched, one pattern per material, legend in the figure note", unsectioned: "stub shafts, rod, bolts, motor shafts, balls (circles): outline over the hatch (ASME Y14.3)", beyond: "struts and parts within the declared band behind the plane drawn as outlines, edges behind a cut part dashed", omitted: "parts in front of the plane (x > 0) cut away and parts beyond the band: not drawn, listed in the figure note"}
   source: "Design Note 37 A1; Designer 1.5 (a) section 1"
   hatch_alt: {aluminium: "||", plastic: "--", steel: "++", extrusion: "**", bronze: "OO"}   # 1.5 (d) P6: bronze xx and brass // fail the line-family lint (extrusion xx, aluminium //); bronze OO, brass alternate dropped (no S6 brass row carries hatch_variant); to The Designer
   hatch_adjacency_gap: 0.5
@@ -59,7 +59,7 @@ insets:
     extent: {x: [-340, 340], y: [-340, 340], aspect: equal}
     position: "upper right, height at least 0.3 of the figure height"
     pose: capture_end
-    rows: [drill_bevel, iris_bevel, pinion_a, pinion_b, pinion_c, iris_pinion_a, iris_pinion_b, iris_pinion_c, support_box_a, support_box_b, support_box_c, motor23_a, motor23_b, motor23_c, motor17_a, motor17_b, motor17_c, ring, ring_lobe_a, ring_lobe_b, ring_lobe_c, screw_a, screw_b, screw_c, nut_housing_a, nut_housing_b, frame_upper_a, frame_upper_b, rail_a, rail_b, rail_c, carriage_a, carriage_b, carriage_c, ring_ear_a, ring_ear_b, ring_ear_c, tie_post_a, tie_post_b, tie_post_c, stabilizer_ring, roller_a, roller_b, roller_c, hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30, nut_housing_c, frame_upper_c, stop_sleeve_c, top_tie_plate, roller_carrier_a, roller_carrier_b, roller_carrier_c, liftmotor_a, liftmotor_b, liftmotor_c, anchor_a, anchor_b, anchor_c, descent_arm, descent_stop_post, descent_stop]
+    rows: [plane_cc, drill_bevel, iris_bevel, pinion_a, pinion_b, pinion_c, iris_pinion_a, iris_pinion_b, iris_pinion_c, support_box_a, support_box_b, support_box_c, motor23_a, motor23_b, motor23_c, motor17_a, motor17_b, motor17_c, ring, ring_lobe_a, ring_lobe_b, ring_lobe_c, screw_a, screw_b, screw_c, nut_housing_a, nut_housing_b, frame_upper_a, frame_upper_b, rail_a, rail_b, rail_c, carriage_a, carriage_b, carriage_c, ring_ear_a, ring_ear_b, ring_ear_c, tie_post_a, tie_post_b, tie_post_c, stabilizer_ring, roller_a, roller_b, roller_c, hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30, nut_housing_c, frame_upper_c, stop_sleeve_c, top_tie_plate, roller_carrier_a, roller_carrier_b, roller_carrier_c, node_block_30, node_block_150, node_block_270, liftmotor_a, liftmotor_b, liftmotor_c, anchor_a, anchor_b, anchor_c, descent_arm, descent_stop_post, descent_stop]
     checks: "its own Axes: K3 to K9 per Axes (TP-7); circles admitted here; K8 handedness and azimuths (pinions 90 / 210 / 330, screws and rollers 30 / 150 / 270)"
     source: "Designer 1.5 (a) section 1 Axes 3; gameplan detail 1.5 Shows (plan inset of both bevels and the six pinions, circles allowed)"
 z_rule_frame: z_A
@@ -145,20 +145,25 @@ reported:
 
 not_drawn:
   - {part: "pinion sets a and b (drill and iris pinions, stub shafts, bushings, couplings, NEMA 23 / 17 a, b, support boxes a, b, lobes a, b)", omit: off_plane, reason: "at theta 210 and 330, beyond and in front of the plane; the plan inset draws pinions, boxes, motors and lobes; stubs, bushings and couplings a, b off plane", rows: [pinion_a, pinion_b, iris_pinion_a, iris_pinion_b, support_box_a, support_box_b, motor23_a, motor23_b, motor17_a, motor17_b, ring_lobe_a, ring_lobe_b]}
-  - {part: "72 race balls off the plane", omit: off_plane, reason: "the two in-plane balls stand for the 74 (label 74 x D12.7 on D302)"}
-  - {part: "10 flange bolts off the plane", omit: off_plane, reason: "two in plane at theta 90 / 270 stand for the 12 on PCD 142.01"}
-  - {part: "support-box side plates (both) and 4 x M5 foot bolts per plate", omit: off_plane, reason: "side plates cut away / beyond, bolts below the scale (Designer 1.5 (b) FIX 10)"}
-  - {part: "PSRU internals, input spider bore, sun-shaft socket", omit: deferred, owner: "Quinn 12.1 (research/quinn/cr_scratch/step12.1b_back_cap/back_cap_section.png)", reason: "one hatched block in the cap labelled 'PSRU double planetary, Quinn 12.1' (back_cap sub-artist psru), both Axes"}
+  - {part: "72 race balls (off the plane)", omit: pattern, of: race, count: race.ball_count, r: race.ball_circle_d / 2, phase: free, reason: "the two in-plane balls stand for the 74 (label 74 x D12.7 on D302); a rotating set, one ball per side at u = +-r (Topologist P6i-top R-PT)"}
+  - {part: "10 flange bolts (off the plane)", omit: pattern, of: flange_bolts, count: drill.flange_bolt_count, r: drill.flange_bolt_pcd / 2, phase: 0, reason: "12 on PCD 142.01 at 0 + 30n deg; the two at theta 90 / 270 are drawn (Topologist P6i-top R-PT)"}
+  - {part: "support-box side plates and foot bolts (4 x M5 per plate)", omit: deferred, owner: "The Designer (box detail: the far side plate x -30 to -24 as a beyond row, its visible top edge between the cut plates; foot bolts)", reason: "near plate in front of the plane; the far plate lies in the band (Topologist P6i-top R-PT); returned at P6b: the beyond row needs its visible and hidden pieces split around the cut bushings and couplings"}
+  - {part: "PSRU internals (input spider bore, sun-shaft socket)", omit: deferred, owner: "Quinn 12.1 (research/quinn/cr_scratch/step12.1b_back_cap/back_cap_section.png)", reason: "one hatched block in the cap labelled 'PSRU double planetary, Quinn 12.1' (back_cap sub-artist psru), both Axes"}
   - {part: "iris, spider and spider-to-inner-barrel joint", omit: deferred, owner: "other developer (Notes from Quinn item 7)", reason: "callout_iris (K9); Design Note 37 A15"}
-  - {part: "screw a, b sets, members a, b", omit: off_plane, reason: "plan inset draws screws, housings and members; side and section in S1, S2, S3", rows: [screw_a, screw_b, nut_housing_a, nut_housing_b, frame_upper_a, frame_upper_b, anchor_a, anchor_b, liftmotor_a, liftmotor_b]}
-  - {part: "nut shoulder screws, guide bearing, power-off hold callout", omit: off_plane, reason: "drawn in S3 r10 at the S3 scale (Designer 1.5 (b) FIX 13 (b))"}
-  - {part: "rails, carriages, ring ears, box tie ring", omit: off_plane, reason: "rail c on the column c side face in front of the plane; the plan inset draws all three, the box tie ring as its annulus; elevations in S1", rows: [rail_a, rail_b, rail_c, carriage_a, carriage_b, carriage_c, ring_ear_a, ring_ear_b, ring_ear_c]}
-  - {part: "ear flexures (two spring-steel blades per ear)", omit: off_plane, reason: "below the inset scale (Designer 1.5 (b) FIX 5)"}
-  - {part: "stabilizer rollers a, b and roller carriers a, b", omit: off_plane, reason: "theta 30 and 150, in front of / beyond the plane; plan inset", rows: [roller_a, roller_b, roller_carrier_a, roller_carrier_b]}
-  - {part: "eccentric studs a, b and their lock nuts; 2 x M6 fitted shoulder screws per roller carrier", omit: off_plane, reason: "inside the carrier at the Axes 2 scale (Designer 1.5 (b) FIX 13 (f); P2 re-check R1)"}
-  - {part: "hanger clevis tabs, pins, node blocks (steel 30 x 40 x 20 under each bottom clevis, hanger.node_block_height)", omit: deferred, owner: "The Designer (designed-hanger revision, Design Note 37 A12)", reason: "stand-in struts only (callout_hanger); the strut bottom ends are drawn at the node-block top (Designer P2 re-check R1)"}
+  - {part: "screw a, b sets and members a, b (anchors and lift motors a, b)", omit: off_plane, reason: "plan inset draws screws, housings and members; side and section in S1, S2, S3", rows: [screw_a, screw_b, nut_housing_a, nut_housing_b, frame_upper_a, frame_upper_b, anchor_a, anchor_b, liftmotor_a, liftmotor_b]}
+  - {part: "nut shoulder screws (S3)", omit: deferred, owner: "S3 r10 section A-A", rows: [nut_screws_c], reason: "drawn in S3 r10 at the S3 scale (Designer 1.5 (b) FIX 13 (b); Topologist P6i-top R-CV rule 3)"}
+  - {part: "guide bearing (S3)", omit: deferred, owner: "S3 r10 section A-A", rows: [guide_bearing_c], reason: "top guide 1905.5 z_S, above the Axes 2 crop; drawn in S3 r10 (Topologist P6i-top R-PT)"}
+  - {part: "rails, carriages and ring ears (plan inset)", omit: off_plane, reason: "rail c on the column c side face in front of the plane; the plan inset draws all three; elevations in S1", rows: [rail_a, rail_b, rail_c, carriage_a, carriage_b, carriage_c, ring_ear_a, ring_ear_b, ring_ear_c]}
+  - {part: "box tie ring and tie post c above Axes 2 (S1)", omit: cropped, rows: [tie_post_c, top_tie_plate], z_above: stop.height_z + drill.cap_top_above_tip + 100, reason: "z_S 1995.50 and 2047.40 above the crop 1273.34 of both section Axes (S3 l.268 precedent; Topologist P6i-top R-CV)"}
+  - {part: "ear flexures (two spring-steel blades per ear)", omit: off_plane, rows: [ring_ear_a, ring_ear_b, ring_ear_c], reason: "below the inset scale, on the ears (Designer 1.5 (b) FIX 5; Topologist P6i-top R-PT: the bands of the ear rows)"}
+  - {part: "anchor block c and lift motor c (S3)", omit: deferred, owner: "S3 r10 section A-A", rows: [anchor_c, liftmotor_c], reason: "in the plane inside the Axes 2 crop; drawn in S3 r10 section A-A at the S3 scale (Designer P6i-des 1.10; Topologist P6i-top R-CV rule 3)"}
+  - {part: "stabilizer rollers a, b and roller carrier b (plan inset)", omit: off_plane, reason: "theta 150 past the band and theta 30 in front; carrier a is drawn beyond in Axes 2 (Topologist P6i-top R-CV)", rows: [roller_a, roller_b, roller_carrier_b]}
+  - {part: "eccentric studs a, b and carrier shoulder screws a, b", omit: off_plane, x: [["stabilizer.stud_r * cosd(stabilizer.roller_angle[0]) - stabilizer.stud_nut_af / 2", "stabilizer.stud_r * cosd(stabilizer.roller_angle[0]) + stabilizer.stud_nut_af / 2"], ["stabilizer.stud_r * cosd(stabilizer.roller_angle[1]) - stabilizer.stud_nut_af / 2", "stabilizer.stud_r * cosd(stabilizer.roller_angle[1]) + stabilizer.stud_nut_af / 2"], ["stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[1]) - stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[1])", "stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[1]) + stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[1])"], ["stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[0]) - stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[0])", "stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[0]) + stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[0])"]], reason: "studs at r stabilizer.stud_r, screws at r 106, t +-25 (Designer P2 re-check R1); a past the band, b in front (Topologist P6i-top R-PT)"}
+  - {part: "carrier c shoulder screws (2 x M6)", omit: deferred, owner: "The Designer (head size: the x -25 screw head stands above the carrier top in the band and is drawn beyond once sized; the x +25 screw is in front)", reason: "Topologist P6i-top R-PT; returned at P6b for the head size"}
+  - {part: "hanger struts in front of the plane or past the band (plan inset)", omit: off_plane, rows: [hanger_90_30, hanger_330_270, hanger_330_30, hanger_210_150], reason: "judged on the centreline band (Topologist P6i-top R-ST): 90_30, 330_270, 330_30 front, 210_150 past"}
+  - {part: "hanger clevis tabs and pins (designed hanger)", omit: deferred, owner: "The Designer (designed-hanger revision, Design Note 37 A12)", reason: "stand-in struts only (callout_hanger); node blocks drawn (Designer P6i-des 1.5)"}
   - {part: "base parts (core, collet, receiver, plate, frame)", omit: deferred, owner: "S3 r10 and S4 r3 (S6-5 reads their records)", reason: "below Axes 2; the stall-down chain reads the S3 and S4 records for the base routes"}
-figure_note: "Not drawn: pinion sets a and b (plan inset); 72 race balls and 10 flange bolts off the plane; support-box side plates and foot bolts; PSRU internals (Quinn 12.1 back_cap_section.png); iris, spider and spider-to-inner-barrel joint (other developer, Quinn note 7); nut shoulder screws, guide bearing and hold callout (S3); screw a, b sets, members a, b, rails, carriages, ring ears, ear flexures, box tie ring, rollers and roller carriers a, b (plan inset); eccentric studs a, b and carrier shoulder screws; hanger nodes and node blocks; base parts (S3, S4). Hanger: hexapod stand-in (The Designer), stiffness DERIVED struts only 28.72 N/um. Hatch: aluminium ||, steel ++, bronze xx, brass //, plastic --, extrusion ** (legend)."
+figure_note: "Not drawn: pinion sets a and b (plan inset); 72 race balls and 10 flange bolts (off the plane); support-box side plates and foot bolts (The Designer); PSRU internals (Quinn 12.1 back_cap_section.png); iris, spider and spider-to-inner-barrel joint (other developer, Quinn note 7); screw a, b sets and members a, b (plan inset); nut shoulder screws and guide bearing (S3); rails, carriages and ring ears (plan inset); box tie ring and tie post c above Axes 2 (S1); ear flexures; anchor block c and lift motor c (S3); stabilizer rollers a, b and roller carrier b (plan inset); eccentric studs a, b and carrier shoulder screws a, b; carrier c shoulder screws (The Designer); hanger struts in front of the plane or past the band (plan inset); hanger clevis tabs and pins (designed hanger); base parts (S3, S4). Hanger: six-strut stand-in (The Designer); struts behind the plane drawn as node-to-node centrelines."   # 1.5 (d) P6b (Designer P6i-des 1.11 with the Topologist P6i-top amendments; one head per not_drawn entry, in entry order; the hatch legend is generated by the script)
 
 part_list:   # detail 1 common (b): every part a shape string names, with its row or its not_drawn entry (Designer 1.5 (b) sign-off part list)
   - {part: "back cap with dowels, barrel socket, bore D141, PSRU block", row: "back_cap (sub-artists dowels, psru)"}
@@ -194,6 +199,22 @@ features:
     axes: [section, section_full]
     section_class: reference
     reference: true
+  - id: plane_cc
+    name: cutting plane C-C
+    shape: 'cutting-plane line x = 0 across the plan inset, chain, with view arrows toward -X at both ends, lettered C (Designer P6i-des 3.11)'
+    kind: line
+    axis: null
+    projection: line
+    keys: [frame_upper.radius, profile.width]
+    z_rule: null
+    label: null
+    neighbours: []
+    sense: []
+    chain: []
+    moves: false
+    axes: [inset_plan]
+    section_class: reference
+    reference: true
   - id: drill_head
     name: drill head
     shape: 'cutter and iris head at capture_end (tip 184.84 z_A): drill.head_od x drill.head_length 70 (Design Note 37 C1), cutter teeth ticks on the bottom edge; outline over the core; stall-down reaction arrow up at the cutter (row load_stall_down)'
@@ -223,7 +244,7 @@ features:
     projection: line
     keys: [liftmotor.holding_torque, jackscrew.lead, jackscrew.thread_mu]
     z_rule: {z_min: tip, z_max: tip + drill.head_length}
-    label: {text: stall-down reaction 3 F_stall + W, key: liftmotor.holding_torque, fmt: s, value_from: s3_checks.load_cases.stall_down.kept_parts, suffix: N up}
+    label: {text: 'stall-down reaction 3 F_stall + W at mu 0.15:', key: liftmotor.holding_torque, fmt: .2f, value_from: s3_checks.load_cases.stall_down.kept_parts, suffix: N up}   # value from checks_s3.loads on s3_spec (Designer P6i-des 3.10)
     neighbours: []
     sense:
     - {pred: points, dir: +Z}
@@ -393,7 +414,7 @@ features:
     - [drill.cap_od / 2, drill.cap_od / 2 + drill.flange_pilot_wall, tip + drill.cap_top_above_tip - drill.flange_pilot_depth, tip + drill.cap_top_above_tip]
   - id: drill_bevel
     name: drill bevel (96 T, teeth down)
-    shape: 'drill bevel rim in section, integral with the flange: four-vertex section per side, toe corner (gear.toe_tip_r 138.67, z_F -10.50) to heel corner (gear.heel_tip_r 168.32, z_F -5.91), top on the flange underside z_F 0; tooth face underneath rising outward (teeth DOWN onto the drill pinions); 6 tooth ticks normal to the face pointing down, length = whole depth 7.7, at least 12 px; pitch line dashed (Designer 1.5 (a) 3)'
+    shape: 'drill bevel rim in section, integral with the flange: four-vertex section per side, toe corner (gear.toe_tip_r 138.67, z_F -10.50) to heel corner (gear.heel_tip_r 168.32, z_F -5.91), top on the flange underside z_F 0; tooth face underneath rising outward (teeth DOWN onto the drill pinions); 3 tooth ticks on the -u half normal to the face pointing down, length = whole depth 7.7, at least 12 px (Designer P6i-des 1.7); pitch line dashed (Designer 1.5 (a) 3)'
     kind: gear
     axis: Z
     projection: trapezoid
@@ -418,7 +439,7 @@ features:
     hatch: aluminium
     projection_by_axes: {section: trapezoid, section_full: trapezoid, inset_plan: circle}
     sub_artists: [ticks, pitch]
-    ticks: {count: 6, dir: down, length: 2.2 * gear.module, min_px: 12, source: Designer 1.5 (a) 3; Design Notes 35 carry}
+    ticks: {count: 3, side: -u, dir: down, axes: [section], length: 2.2 * gear.module, min_px: 12, face: [[gear.toe_tip_r, tip + gear.toe_tip_above_tip], [gear.heel_tip_r, tip + gear.heel_tip_above_tip]], source: 'Designer P6i-des 1.7, Topologist R-TK (TP1.5c-9 f): three per bevel on the -u half (theta 270, no mate in the plane), feet at 0.25 / 0.5 / 0.75 of the face, outward normal, whole depth 7.7 (17 px at 2.2 px/mm)'}
     pitch:
       heel: [gear.heel_tip_r - gear.addendum * cosd(gear.pitch_angle), tip + gear.heel_tip_above_tip + gear.addendum * sind(gear.pitch_angle)]
       angle: gear.pitch_angle
@@ -485,6 +506,7 @@ features:
     neighbours:
     - {id: iris_bevel, class: C, g_min: 0, source: pressed and bonded, kind: one_body}
     - {id: race, class: C, g_min: 0, source: balls in the arc groove, kind: rolling}
+    - {id: v_insert, class: G, g_min: 3, source: 'arc insert underside z_F 15.91 to the V insert top z_F 12.00: 3.91, measured on the convex hulls of both groove pieces (lower bound; Topologist P6i-top R-CT, Designer P6i-des 1.3)'}
     sense: []
     chain: [stall_down, weight]
     moves: true
@@ -495,11 +517,11 @@ features:
     section_arc: {centre: [race.ball_circle_d / 2, tip + race.ball_centre_above_tip + race.ball_d / 2 - race.arc_r], r: race.arc_r, open: underside, role: groove cut from the section piece, note: 'R 6.40 arc groove, centre z_F 13.43, crown on the ball top z_F 19.83 (Designer 1.5 (b) FIX 8; Loftsman 1.5 (b) FIX 6, P2 re-check FIX 6); arc notch section piece is a harness item at (c)'}
   - id: iris_bevel
     name: iris bevel (96 T, teeth up)
-    shape: 'iris bevel ring section per side: ledge r 114 to 137 at z_F 15.91 to 23.91, rim r 137 to the heel at 15.91 to 27.91, tooth rim heel corner (168.32, z_F 33.82) to toe corner (138.67, z_F 38.41), teeth UP onto the iris pinions; R 6.40 arc groove on the underside over the ball; 6 tooth ticks pointing up; pitch line dashed (Designer 1.5 (a) 3)'
+    shape: 'iris bevel ring section per side: ledge r 114 to 137 at z_F 15.91 to 23.91, rim r 137 to the heel at 15.91 to 27.91, tooth rim heel corner (168.32, z_F 33.82) to toe corner (138.67, z_F 38.41), teeth UP onto the iris pinions; R 6.40 arc groove on the underside over the ball; 3 tooth ticks on the -u half pointing up (Designer P6i-des 1.7); pitch line dashed (Designer 1.5 (a) 3)'
     kind: gear
     axis: Z
     projection: trapezoid
-    keys: [gear.iris_underside_above_tip, gear.iris_ledge_top_above_tip, gear.iris_rim_top_above_tip, gear.iris_heel_tip_above_tip, gear.iris_toe_tip_above_tip, gear.iris_ledge_r_in, gear.iris_rim_r_in, gear.toe_tip_r, gear.heel_tip_r, gear.iris_apex_above_tip]
+    keys: [gear.iris_underside_above_tip, gear.iris_ledge_top_above_tip, gear.iris_rim_top_above_tip, gear.iris_heel_tip_above_tip, gear.iris_toe_tip_above_tip, gear.iris_ledge_r_in, gear.iris_rim_r_in, gear.toe_tip_r, gear.heel_tip_r, gear.iris_apex_above_tip, race.arc_insert_r_in, race.arc_insert_r_out, race.arc_insert_top_above_tip]
     z_rule: {z_min: tip + gear.iris_underside_above_tip, z_max: tip + gear.iris_toe_tip_above_tip}
     place: {r_in: 0, theta: 0, half_width: gear.heel_tip_r, footprint: round}
     label: {text: 'iris bevel 96 T, teeth up; apex above tip', key: gear.iris_apex_above_tip, fmt: .2f}
@@ -522,7 +544,7 @@ features:
     hatch: aluminium
     projection_by_axes: {section: trapezoid, section_full: trapezoid, inset_plan: circle}
     sub_artists: [ticks, pitch]
-    ticks: {count: 6, dir: up, length: 2.2 * gear.module, min_px: 12}
+    ticks: {count: 3, side: -u, dir: up, axes: [section], length: 2.2 * gear.module, min_px: 12, face: [[gear.toe_tip_r, tip + gear.iris_toe_tip_above_tip], [gear.heel_tip_r, tip + gear.iris_heel_tip_above_tip]], source: 'Designer P6i-des 1.7, Topologist R-TK (TP1.5c-9 f): three per bevel on the -u half, outward normal'}
     pitch:
       heel: [gear.heel_tip_r - gear.addendum * cosd(gear.pitch_angle), tip + gear.iris_heel_tip_above_tip - gear.addendum * sind(gear.pitch_angle)]
       angle: gear.pitch_angle
@@ -532,8 +554,10 @@ features:
       source: 'heel pitch point from the drawn heel tip corner and the addendum (z_F 31.91); S6-2 estimate (ii) extends it at gear.pitch_angle to r 0 and never reads the apex key (Loftsman P2 re-check FIX 3)'
     section:
     - [gear.iris_ledge_r_in, gear.iris_rim_r_in, tip + gear.iris_underside_above_tip, tip + gear.iris_ledge_top_above_tip]
-    - [gear.iris_rim_r_in, gear.heel_tip_r, tip + gear.iris_underside_above_tip, tip + gear.iris_rim_top_above_tip]
-    section_note: 'ledge and rim drawn as section pieces under the tooth trapezoid (Designer 1.5 (b) FIX 9, inserted by block position at P2f2); the insert pocket r 143 to 159, z_F 15.91 to 22.83 is excluded with the race arc piece (harness item, FIX 8)'
+    - [gear.iris_rim_r_in, race.arc_insert_r_in, tip + gear.iris_underside_above_tip, tip + gear.iris_rim_top_above_tip]
+    - [race.arc_insert_r_in, race.arc_insert_r_out, tip + race.arc_insert_top_above_tip, tip + gear.iris_rim_top_above_tip]
+    - [race.arc_insert_r_out, gear.heel_tip_r, tip + gear.iris_underside_above_tip, tip + gear.iris_rim_top_above_tip]
+    section_note: 'ledge and rim drawn as section pieces under the tooth trapezoid (Designer 1.5 (b) FIX 9, inserted by block position at P2f2); the rim split at the arc-insert pocket r 143 to 159, z_F 15.91 to 22.83 into three convex pieces, wall over the pocket 5.08 (Designer P6i-des 1.3, Topologist R-SP)'
   - id: iris_flange
     name: iris flange
     shape: iris flange disc r 4 to 126, z_F 23.91 to 31.91 on the iris-bevel ledge, hub r 4 to 15 down to z_F 15.91, D3 cross pin at z_F 19.91 through hub and rod (sub-artist pin)
@@ -616,10 +640,13 @@ features:
     label: {text: stabilizer ring at tip +, key: stabilizer.position_above_tip, fmt: .1f}
     neighbours:
     - {id: drill_tube, class: G, g_min: 10, source: 'ring bore r 100 to the barrel r 76.2: 23.80 (Designer 1.5 (b) FIX 1)'}
-    - {id: roller_c, class: G, g_min: 3, source: 'roller r 108.2 to the pocket wall r 112: 3.80 (Designer 1.5 (b) FIX 1)'}
+    - {id: roller_c, class: G, g_min: 3, source: 'least 3.03 at the slot mouth, 3.80 at the back wall (Designer P6i-des 1.4; Topologist R-PK 3.027 on the 5 deg chords)'}
     - {id: roller_carrier_c, class: C, g_min: 0, source: 'carrier on the ring top face, 2 x M6 fitted shoulder screws (Designer P2 re-check R1)', kind: fastened}
-    - {id: hanger_330_270, class: C, g_min: 0, source: bottom node clevis on the ring top, kind: fastened}
-    - {id: hanger_210_270, class: C, g_min: 0, source: bottom node clevis on the ring top, kind: fastened}
+    - {id: hanger_330_270, class: N, source: 'bottom node on node_block_270 (Topologist P6i-top R-HN)'}
+    - {id: hanger_210_270, class: N, source: 'bottom node on node_block_270 (Topologist P6i-top R-HN)'}
+    - {id: node_block_30, class: C, g_min: 0, source: block on the ring top face, kind: fastened}
+    - {id: node_block_150, class: C, g_min: 0, source: block on the ring top face, kind: fastened}
+    - {id: node_block_270, class: C, g_min: 0, source: block on the ring top face, kind: fastened}
     sense:
     - {pred: above, of: drill_head}
     - {pred: below, of: back_cap}
@@ -631,7 +658,9 @@ features:
     section_u:
     - ['-stabilizer.ring_od / 2', '-stabilizer.pocket_r_out', tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2, tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2]
     - [stabilizer.ring_id / 2, stabilizer.ring_od / 2, tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2, tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2]
-    projection_by_axes: {section_full: rectangle, inset_plan: circle}
+    projection_by_axes: {section_full: rectangle, inset_plan: polygon}
+    plan_poly:   # 1.5 (d) P6b (Topologist P6i-top R-PK, Designer P6i-des 1.4): plan silhouette, bore r 100 and OD r 165 with the three roller slots, as convex pieces on chords of at most 5 deg
+    - annulus_slots: {r_in: stabilizer.ring_id / 2, r_out: stabilizer.ring_od / 2, slot_r: stabilizer.pocket_r_out, half_width: stabilizer.pocket_half_width, angles: ['stabilizer.roller_angle[0]', 'stabilizer.roller_angle[1]', 'stabilizer.roller_angle[2]'], max_deg: 5}
   - id: roller_a
     name: stabilizer roller
     shape: cam follower OD 32 x 14, axis vertical, rolling on the barrel OD at tip + 88.5, on an M12 eccentric stud (+-0.5) in roller carrier a, hanging into the ring pocket (Designer 1.5 (b) FIX 1); the theta 270 roller in section, 30 and 150 beyond (plan inset)
@@ -643,7 +672,7 @@ features:
     place: {r_in: drill.tube_od / 2 + stabilizer.roller_od / 2, theta: 'stabilizer.roller_angle[1]', half_width: stabilizer.roller_od / 2, footprint: round}
     label: null
     neighbours:
-    - {id: drill_tube, class: C, g_min: 0, source: rolling contact on the barrel OD r 76.2, kind: rolling}
+    - {id: drill_tube, class: N, source: 'rolling contact on the barrel OD r 76.2; roller a, b and the barrel share no Axes (R-HN converse, P6b): the contact is measured on roller c in section_full, a and b by symmetry (stabilizer.roller_angle 120 deg apart)'}
     - {id: roller_carrier_a, class: N, source: eccentric stud in the carrier}
     - {id: stabilizer_ring, class: G, g_min: 3, source: 'roller to the pocket wall 3.80 (Designer 1.5 (b) FIX 1)'}
     sense:
@@ -665,14 +694,14 @@ features:
     place: {r_in: stabilizer.carrier_r_in, r_out: stabilizer.carrier_r_out, theta: 'stabilizer.roller_angle[1]', half_width: stabilizer.carrier_width / 2, footprint: radial}
     label: null
     neighbours:
-    - {id: stabilizer_ring, class: C, g_min: 0, source: carrier on the ring top face, kind: fastened}
+    - {id: stabilizer_ring, class: C, g_min: 0, source: carrier on the ring top face, kind: fastened, axes: [inset_plan]}   # judged in the inset; in section_full the ring top face under carrier a lies behind the plane, not drawn (R-HN rule 3)
     - {id: roller_a, class: N, source: eccentric stud in the carrier}
     - {id: drill_tube, class: G, g_min: 5, source: 'carrier r 82 to the barrel r 76.2: 5.80'}
     sense: []
     chain: [lateral]
     moves: true
-    axes: [inset_plan]
-    section_class: cut
+    axes: [section_full, inset_plan]   # 1.5 (d) P6b (Topologist P6i-top R-CV): x -112.99 to -55.01 in the band, drawn beyond; hidden parts dashed by the renderer
+    section_class: beyond
     hatch: steel
   - id: roller_b
     name: stabilizer roller
@@ -685,7 +714,7 @@ features:
     place: {r_in: drill.tube_od / 2 + stabilizer.roller_od / 2, theta: 'stabilizer.roller_angle[0]', half_width: stabilizer.roller_od / 2, footprint: round}
     label: null
     neighbours:
-    - {id: drill_tube, class: C, g_min: 0, source: rolling contact on the barrel OD r 76.2, kind: rolling}
+    - {id: drill_tube, class: N, source: 'rolling contact on the barrel OD r 76.2; roller a, b and the barrel share no Axes (R-HN converse, P6b): the contact is measured on roller c in section_full, a and b by symmetry (stabilizer.roller_angle 120 deg apart)'}
     - {id: roller_carrier_b, class: N, source: eccentric stud in the carrier}
     - {id: stabilizer_ring, class: G, g_min: 3, source: 'roller to the pocket wall 3.80 (Designer 1.5 (b) FIX 1)'}
     sense:
@@ -786,6 +815,74 @@ features:
     projection_by_axes: {section_full: rectangle, inset_plan: rectangle}
     section_u:
     - ['-stabilizer.carrier_r_out', '-stabilizer.carrier_r_in', tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2, tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stabilizer.carrier_thickness]
+  - id: node_block_30
+    name: hanger node block
+    shape: 'steel node block r 120 to 160, tangential +-15, 20 high (tip + 98.5 to 118.5) on the stabilizer-ring top at theta 30, under the bottom clevises of hanger_90_30 and hanger_330_30; block to carrier 8.00, to the ring OD 5.00 (Designer P6i-des 1.5; Topologist P6i-top R-HN)'
+    kind: plate
+    axis: null
+    projection: rectangle
+    keys: [hanger.bottom_node_r, hanger.node_block_radial, hanger.node_block_width, hanger.node_block_height, stabilizer.position_above_tip, stabilizer.ring_thickness, stabilizer.roller_angle]
+    z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2, z_max: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height}
+    place: {r_in: hanger.bottom_node_r - hanger.node_block_radial / 2, r_out: hanger.bottom_node_r + hanger.node_block_radial / 2, theta: 'stabilizer.roller_angle[0]', half_width: hanger.node_block_width / 2, footprint: radial}
+    label: null
+    neighbours:
+    - {id: stabilizer_ring, class: C, g_min: 0, source: 'block bottom on the ring top face, fastened', kind: fastened}
+    - {id: hanger_90_30, class: C, g_min: 0, source: bottom clevis on the block top, kind: fastened}
+    - {id: hanger_330_30, class: C, g_min: 0, source: bottom clevis on the block top, kind: fastened}
+    - {id: roller_carrier_a, class: G, g_min: 5, source: 'block r 120 to the carrier r 112: 8.00 (Designer P6i-des 1.5)'}
+    sense: []
+    chain: [lateral, weight]
+    moves: true
+    axes: [inset_plan]   # in front of the plane (x > 0)
+    section_class: cut
+    hatch: steel
+    projection_by_axes: {section_full: rectangle, inset_plan: rectangle}
+  - id: node_block_150
+    name: hanger node block
+    shape: 'steel node block r 120 to 160, tangential +-15, 20 high (tip + 98.5 to 118.5) on the stabilizer-ring top at theta 150, under the bottom clevises of hanger_90_150 and hanger_210_150; block to carrier 8.00, to the ring OD 5.00 (Designer P6i-des 1.5; Topologist P6i-top R-HN)'
+    kind: plate
+    axis: null
+    projection: rectangle
+    keys: [hanger.bottom_node_r, hanger.node_block_radial, hanger.node_block_width, hanger.node_block_height, stabilizer.position_above_tip, stabilizer.ring_thickness, stabilizer.roller_angle]
+    z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2, z_max: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height}
+    place: {r_in: hanger.bottom_node_r - hanger.node_block_radial / 2, r_out: hanger.bottom_node_r + hanger.node_block_radial / 2, theta: 'stabilizer.roller_angle[1]', half_width: hanger.node_block_width / 2, footprint: radial}
+    label: null
+    neighbours:
+    - {id: stabilizer_ring, class: C, g_min: 0, source: 'block bottom on the ring top face, fastened', kind: fastened}
+    - {id: hanger_90_150, class: C, g_min: 0, source: bottom clevis on the block top, kind: fastened}
+    - {id: hanger_210_150, class: C, g_min: 0, source: bottom clevis on the block top, kind: fastened}
+    - {id: roller_carrier_b, class: G, g_min: 5, source: 'block r 120 to the carrier r 112: 8.00 (Designer P6i-des 1.5)'}
+    sense: []
+    chain: [lateral, weight]
+    moves: true
+    axes: [inset_plan]   # x -146.06 to -96.42, past the band (Topologist P6i-top R-HN amends Designer 1.5)
+    section_class: cut
+    hatch: steel
+    projection_by_axes: {section_full: rectangle, inset_plan: rectangle}
+  - id: node_block_270
+    name: hanger node block
+    shape: 'steel node block r 120 to 160, tangential +-15, 20 high (tip + 98.5 to 118.5) on the stabilizer-ring top at theta 270, under the bottom clevises of hanger_210_270 and hanger_330_270; block to carrier 8.00, to the ring OD 5.00 (Designer P6i-des 1.5; Topologist P6i-top R-HN)'
+    kind: plate
+    axis: null
+    projection: rectangle
+    keys: [hanger.bottom_node_r, hanger.node_block_radial, hanger.node_block_width, hanger.node_block_height, stabilizer.position_above_tip, stabilizer.ring_thickness, stabilizer.roller_angle]
+    z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2, z_max: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height}
+    place: {r_in: hanger.bottom_node_r - hanger.node_block_radial / 2, r_out: hanger.bottom_node_r + hanger.node_block_radial / 2, theta: 'stabilizer.roller_angle[2]', half_width: hanger.node_block_width / 2, footprint: radial}
+    label: null
+    neighbours:
+    - {id: stabilizer_ring, class: C, g_min: 0, source: 'block bottom on the ring top face, fastened', kind: fastened}
+    - {id: hanger_210_270, class: C, g_min: 0, source: bottom clevis on the block top, kind: fastened}
+    - {id: hanger_330_270, class: C, g_min: 0, source: bottom clevis on the block top, kind: fastened}
+    - {id: roller_carrier_c, class: G, g_min: 5, source: 'block r 120 to the carrier r 112: 8.00 (Designer P6i-des 1.5)'}
+    sense: []
+    chain: [lateral, weight]
+    moves: true
+    axes: [section_full, inset_plan]
+    section_class: cut
+    hatch: steel
+    projection_by_axes: {section_full: rectangle, inset_plan: rectangle}
+    section_u:
+    - ['-(hanger.bottom_node_r + hanger.node_block_radial / 2)', '-(hanger.bottom_node_r - hanger.node_block_radial / 2)', tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2, tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height]
   - id: hanger_90_30
     name: hanger strut (stand-in)
     shape: steel tube strut 42.4 x 4.0, top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
@@ -804,8 +901,10 @@ features:
     neighbours:
     - {id: hanger_330_30, class: N, source: 'stand-in struts meet at a shared node (plan strips cross there; node detail deferred to the designed hanger, 1.5 (d) P6)'}
     - {id: hanger_90_150, class: N, source: 'stand-in struts meet at a shared node (plan strips cross there; node detail deferred to the designed hanger, 1.5 (d) P6)'}
-    - {id: ring, class: C, g_min: 0, source: 'top node under the lobe, own bolts through the lobe; box feet removable', kind: fastened}
-    - {id: stabilizer_ring, class: C, g_min: 0, source: bottom node clevis on the ring top, kind: fastened}
+    - {id: ring, class: N, source: 'top node r 235 lies in the lobe r 230 to 262, past the plate r_base 230 (Topologist P6i-top R-HN; Designer P6i-des 1.5)'}
+    - {id: ring_lobe_c, class: C, g_min: 0, source: 'top node under lobe at theta 90 (r 235 in the lobe r 230 to 262), own bolts through the lobe (Topologist P6i-top R-HN)', kind: fastened}
+    - {id: stabilizer_ring, class: N, source: 'bottom node on the node block, the block on the ring top (Topologist P6i-top R-HN)'}
+    - {id: node_block_30, class: C, g_min: 0, source: 'bottom node clevis on the node-block top (Topologist P6i-top R-HN; Designer P6i-des 1.5)', kind: fastened}
     - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
     - {id: roller_carrier_b, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
     - {id: roller_carrier_c, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
@@ -821,7 +920,7 @@ features:
     sense: []
     chain: [lateral]
     moves: true
-    axes: [section_full, inset_plan]
+    axes: [inset_plan]   # 1.5 (d) P6b (Topologist P6i-top R-ST): centreline front (x > 0), omitted from section_full
     section_class: beyond
     hatch: steel
     stand_in_owner: The Designer
@@ -846,8 +945,10 @@ features:
     label: null
     neighbours:
     - {id: hanger_210_150, class: N, source: 'stand-in struts meet at a shared node (plan strips cross there; node detail deferred to the designed hanger, 1.5 (d) P6)'}
-    - {id: ring, class: C, g_min: 0, source: 'top node under the lobe, own bolts through the lobe; box feet removable', kind: fastened}
-    - {id: stabilizer_ring, class: C, g_min: 0, source: bottom node clevis on the ring top, kind: fastened}
+    - {id: ring, class: N, source: 'top node r 235 lies in the lobe r 230 to 262, past the plate r_base 230 (Topologist P6i-top R-HN; Designer P6i-des 1.5)'}
+    - {id: ring_lobe_c, class: C, g_min: 0, source: 'top node under lobe at theta 90 (r 235 in the lobe r 230 to 262), own bolts through the lobe (Topologist P6i-top R-HN)', kind: fastened}
+    - {id: stabilizer_ring, class: N, source: 'bottom node on the node block, the block on the ring top (Topologist P6i-top R-HN)'}
+    - {id: node_block_150, class: C, g_min: 0, source: 'bottom node clevis on the node-block top (Topologist P6i-top R-HN; Designer P6i-des 1.5)', kind: fastened}
     - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
     - {id: roller_carrier_b, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
     - {id: roller_carrier_c, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
@@ -863,7 +964,7 @@ features:
     sense: []
     chain: [lateral]
     moves: true
-    axes: [section_full, inset_plan]
+    axes: [section_full, inset_plan]   # R-ST: beyond (centreline x <= 0 within the band)
     section_class: beyond
     hatch: steel
     stand_in_owner: The Designer
@@ -888,8 +989,10 @@ features:
     label: null
     neighbours:
     - {id: hanger_210_270, class: N, source: 'stand-in struts meet at a shared node (plan strips cross there; node detail deferred to the designed hanger, 1.5 (d) P6)'}
-    - {id: ring, class: C, g_min: 0, source: 'top node under the lobe, own bolts through the lobe; box feet removable', kind: fastened}
-    - {id: stabilizer_ring, class: C, g_min: 0, source: bottom node clevis on the ring top, kind: fastened}
+    - {id: ring, class: N, source: 'top node r 235 lies in the lobe r 230 to 262, past the plate r_base 230 (Topologist P6i-top R-HN; Designer P6i-des 1.5)'}
+    - {id: ring_lobe_a, class: C, g_min: 0, source: 'top node under lobe at theta 210 (r 235 in the lobe r 230 to 262), own bolts through the lobe (Topologist P6i-top R-HN)', kind: fastened}
+    - {id: stabilizer_ring, class: N, source: 'bottom node on the node block, the block on the ring top (Topologist P6i-top R-HN)'}
+    - {id: node_block_150, class: C, g_min: 0, source: 'bottom node clevis on the node-block top (Topologist P6i-top R-HN; Designer P6i-des 1.5)', kind: fastened}
     - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
     - {id: roller_carrier_b, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
     - {id: roller_carrier_c, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
@@ -905,7 +1008,7 @@ features:
     sense: []
     chain: [lateral]
     moves: true
-    axes: [section_full, inset_plan]
+    axes: [inset_plan]   # 1.5 (d) P6b (Topologist P6i-top R-ST): centreline past (beyond the band), omitted from section_full
     section_class: beyond
     hatch: steel
     stand_in_owner: The Designer
@@ -930,8 +1033,10 @@ features:
     label: null
     neighbours:
     - {id: hanger_330_270, class: N, source: 'stand-in struts meet at a shared node (plan strips cross there; node detail deferred to the designed hanger, 1.5 (d) P6)'}
-    - {id: ring, class: C, g_min: 0, source: 'top node under the lobe, own bolts through the lobe; box feet removable', kind: fastened}
-    - {id: stabilizer_ring, class: C, g_min: 0, source: bottom node clevis on the ring top, kind: fastened}
+    - {id: ring, class: N, source: 'top node r 235 lies in the lobe r 230 to 262, past the plate r_base 230 (Topologist P6i-top R-HN; Designer P6i-des 1.5)'}
+    - {id: ring_lobe_a, class: C, g_min: 0, source: 'top node under lobe at theta 210 (r 235 in the lobe r 230 to 262), own bolts through the lobe (Topologist P6i-top R-HN)', kind: fastened}
+    - {id: stabilizer_ring, class: N, source: 'bottom node on the node block, the block on the ring top (Topologist P6i-top R-HN)'}
+    - {id: node_block_270, class: C, g_min: 0, source: 'bottom node clevis on the node-block top (Topologist P6i-top R-HN; Designer P6i-des 1.5)', kind: fastened}
     - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
     - {id: roller_carrier_b, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
     - {id: roller_carrier_c, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
@@ -947,7 +1052,7 @@ features:
     sense: []
     chain: [lateral]
     moves: true
-    axes: [section_full, inset_plan]
+    axes: [section_full, inset_plan]   # R-ST: beyond (centreline x <= 0 within the band)
     section_class: beyond
     hatch: steel
     stand_in_owner: The Designer
@@ -972,8 +1077,10 @@ features:
     label: null
     neighbours:
     - {id: hanger_330_30, class: N, source: 'stand-in struts meet at a shared node (plan strips cross there; node detail deferred to the designed hanger, 1.5 (d) P6)'}
-    - {id: ring, class: C, g_min: 0, source: 'top node under the lobe, own bolts through the lobe; box feet removable', kind: fastened}
-    - {id: stabilizer_ring, class: C, g_min: 0, source: bottom node clevis on the ring top, kind: fastened}
+    - {id: ring, class: N, source: 'top node r 235 lies in the lobe r 230 to 262, past the plate r_base 230 (Topologist P6i-top R-HN; Designer P6i-des 1.5)'}
+    - {id: ring_lobe_b, class: C, g_min: 0, source: 'top node under lobe at theta 330 (r 235 in the lobe r 230 to 262), own bolts through the lobe (Topologist P6i-top R-HN)', kind: fastened}
+    - {id: stabilizer_ring, class: N, source: 'bottom node on the node block, the block on the ring top (Topologist P6i-top R-HN)'}
+    - {id: node_block_270, class: C, g_min: 0, source: 'bottom node clevis on the node-block top (Topologist P6i-top R-HN; Designer P6i-des 1.5)', kind: fastened}
     - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
     - {id: roller_carrier_b, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
     - {id: roller_carrier_c, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
@@ -989,7 +1096,7 @@ features:
     sense: []
     chain: [lateral]
     moves: true
-    axes: [section_full, inset_plan]
+    axes: [inset_plan]   # 1.5 (d) P6b (Topologist P6i-top R-ST): centreline front (x > 0), omitted from section_full
     section_class: beyond
     hatch: steel
     stand_in_owner: The Designer
@@ -1013,8 +1120,10 @@ features:
         half_width: hanger.strut_od / 2
     label: null
     neighbours:
-    - {id: ring, class: C, g_min: 0, source: 'top node under the lobe, own bolts through the lobe; box feet removable', kind: fastened}
-    - {id: stabilizer_ring, class: C, g_min: 0, source: bottom node clevis on the ring top, kind: fastened}
+    - {id: ring, class: N, source: 'top node r 235 lies in the lobe r 230 to 262, past the plate r_base 230 (Topologist P6i-top R-HN; Designer P6i-des 1.5)'}
+    - {id: ring_lobe_b, class: C, g_min: 0, source: 'top node under lobe at theta 330 (r 235 in the lobe r 230 to 262), own bolts through the lobe (Topologist P6i-top R-HN)', kind: fastened}
+    - {id: stabilizer_ring, class: N, source: 'bottom node on the node block, the block on the ring top (Topologist P6i-top R-HN)'}
+    - {id: node_block_30, class: C, g_min: 0, source: 'bottom node clevis on the node-block top (Topologist P6i-top R-HN; Designer P6i-des 1.5)', kind: fastened}
     - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
     - {id: roller_carrier_b, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
     - {id: roller_carrier_c, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
@@ -1030,7 +1139,7 @@ features:
     sense: []
     chain: [lateral]
     moves: true
-    axes: [section_full, inset_plan]
+    axes: [inset_plan]   # 1.5 (d) P6b (Topologist P6i-top R-ST): centreline front (x > 0), omitted from section_full
     section_class: beyond
     hatch: steel
     stand_in_owner: The Designer
@@ -1126,7 +1235,7 @@ features:
     kind: gear
     axis: X
     projection: trapezoid
-    keys: [pinion.r_toe_tip, pinion.angle, pinion.tooth_count, pinion.pitch_angle, pinion.pitch_diameter, pinion.outer_diameter, pinion.r_toe, pinion.r_heel, pinion.hub_length, pinion.axis_above_ring_top]
+    keys: [pinion.r_toe_tip, pinion.angle, pinion.tooth_count, pinion.pitch_angle, pinion.pitch_diameter, pinion.outer_diameter, pinion.r_toe, pinion.r_heel, pinion.hub_length, pinion.axis_above_ring_top, pinion.hub_d, pinion.stub_shaft_d, pinion.bushing_r, pinion.bushing_length, pinion.bushing_flange_thickness, pinion.bushing_flange_d]
     z_rule: {z_min: ring_top + pinion.axis_above_ring_top - pinion.outer_diameter / 2, z_max: ring_top + pinion.axis_above_ring_top + pinion.outer_diameter / 2}
     place: {r_in: pinion.r_toe_tip, r_out: pinion.r_heel + pinion.hub_length, theta: 'pinion.angle[1]', half_width: pinion.outer_diameter / 2, footprint: radial}
     label: null
@@ -1143,11 +1252,11 @@ features:
     projection_by_axes: {section: trapezoid, section_full: trapezoid, inset_plan: trapezoid}
   - id: iris_pinion_a
     name: iris pinion (16 T)
-    shape: 'iris bevel pinion above the iris bevel: four-vertex trapezoid, toe toward the axis, heel r 168.83, hub to r 177.33, toothed flank DOWN toward the iris bevel; 4 ticks on the toothed flank pointing at the bevel; on its stub shaft in the support box (Designer 1.5 (a) 3)'
+    shape: 'iris bevel pinion above the iris bevel: true half-section above and below the D12 bore: toe face r 137.72, toothed flank to the heel tip (167.17), back face r 168.83, hub D30 to r 177.33 on the inner bushing flange; toothed flank DOWN toward the iris bevel; stub shaft through the bore, outline (Designer P6i-des 1.1, 1.2)'
     kind: gear
     axis: X
     projection: trapezoid
-    keys: [pinion.r_toe_tip, pinion.angle, pinion.tooth_count, pinion.pitch_angle, pinion.pitch_diameter, pinion.outer_diameter, pinion.addendum, pinion.r_toe, pinion.r_heel, pinion.hub_length, pinion.iris_axis_above_ring_top]
+    keys: [pinion.r_toe_tip, pinion.angle, pinion.tooth_count, pinion.pitch_angle, pinion.pitch_diameter, pinion.outer_diameter, pinion.addendum, pinion.r_toe, pinion.r_heel, pinion.hub_length, pinion.iris_axis_above_ring_top, pinion.hub_d, pinion.stub_shaft_d, pinion.bushing_r, pinion.bushing_length, pinion.bushing_flange_thickness, pinion.bushing_flange_d]
     z_rule: {z_min: ring_top + pinion.iris_axis_above_ring_top - pinion.outer_diameter / 2, z_max: ring_top + pinion.iris_axis_above_ring_top + pinion.outer_diameter / 2}
     place: {r_in: pinion.r_toe_tip, r_out: pinion.r_heel + pinion.hub_length, theta: 'pinion.angle[1]', half_width: pinion.outer_diameter / 2, footprint: radial}
     label: null
@@ -1256,7 +1365,7 @@ features:
     kind: gear
     axis: X
     projection: trapezoid
-    keys: [pinion.r_toe_tip, pinion.angle, pinion.tooth_count, pinion.pitch_angle, pinion.pitch_diameter, pinion.outer_diameter, pinion.r_toe, pinion.r_heel, pinion.hub_length, pinion.axis_above_ring_top]
+    keys: [pinion.r_toe_tip, pinion.angle, pinion.tooth_count, pinion.pitch_angle, pinion.pitch_diameter, pinion.outer_diameter, pinion.r_toe, pinion.r_heel, pinion.hub_length, pinion.axis_above_ring_top, pinion.hub_d, pinion.stub_shaft_d, pinion.bushing_r, pinion.bushing_length, pinion.bushing_flange_thickness, pinion.bushing_flange_d]
     z_rule: {z_min: ring_top + pinion.axis_above_ring_top - pinion.outer_diameter / 2, z_max: ring_top + pinion.axis_above_ring_top + pinion.outer_diameter / 2}
     place: {r_in: pinion.r_toe_tip, r_out: pinion.r_heel + pinion.hub_length, theta: 'pinion.angle[2]', half_width: pinion.outer_diameter / 2, footprint: radial}
     label: null
@@ -1273,11 +1382,11 @@ features:
     projection_by_axes: {section: trapezoid, section_full: trapezoid, inset_plan: trapezoid}
   - id: iris_pinion_b
     name: iris pinion (16 T)
-    shape: 'iris bevel pinion above the iris bevel: four-vertex trapezoid, toe toward the axis, heel r 168.83, hub to r 177.33, toothed flank DOWN toward the iris bevel; 4 ticks on the toothed flank pointing at the bevel; on its stub shaft in the support box (Designer 1.5 (a) 3)'
+    shape: 'iris bevel pinion above the iris bevel: true half-section above and below the D12 bore: toe face r 137.72, toothed flank to the heel tip (167.17), back face r 168.83, hub D30 to r 177.33 on the inner bushing flange; toothed flank DOWN toward the iris bevel; stub shaft through the bore, outline (Designer P6i-des 1.1, 1.2)'
     kind: gear
     axis: X
     projection: trapezoid
-    keys: [pinion.r_toe_tip, pinion.angle, pinion.tooth_count, pinion.pitch_angle, pinion.pitch_diameter, pinion.outer_diameter, pinion.addendum, pinion.r_toe, pinion.r_heel, pinion.hub_length, pinion.iris_axis_above_ring_top]
+    keys: [pinion.r_toe_tip, pinion.angle, pinion.tooth_count, pinion.pitch_angle, pinion.pitch_diameter, pinion.outer_diameter, pinion.addendum, pinion.r_toe, pinion.r_heel, pinion.hub_length, pinion.iris_axis_above_ring_top, pinion.hub_d, pinion.stub_shaft_d, pinion.bushing_r, pinion.bushing_length, pinion.bushing_flange_thickness, pinion.bushing_flange_d]
     z_rule: {z_min: ring_top + pinion.iris_axis_above_ring_top - pinion.outer_diameter / 2, z_max: ring_top + pinion.iris_axis_above_ring_top + pinion.outer_diameter / 2}
     place: {r_in: pinion.r_toe_tip, r_out: pinion.r_heel + pinion.hub_length, theta: 'pinion.angle[2]', half_width: pinion.outer_diameter / 2, footprint: radial}
     label: null
@@ -1367,7 +1476,7 @@ features:
     keys: [supportbox.inner_plate_r_in, supportbox.outer_plate_r_in, supportbox.bushing_plate_thickness, supportbox.motor_plate_r_in, supportbox.motor_plate_thickness, supportbox.half_width, supportbox.side_plate_thickness, supportbox.top_above_ring_top, supportbox.motor23_pilot_d, supportbox.motor17_pilot_d, pinion.bushing_od, pinion.axis_above_ring_top, pinion.iris_axis_above_ring_top, pinion.angle]
     z_rule: {z_min: ring_top, z_max: ring_top + supportbox.top_above_ring_top}
     place: {r_in: supportbox.inner_plate_r_in, r_out: supportbox.motor_plate_r_in + supportbox.motor_plate_thickness, theta: 'pinion.angle[0]', half_width: supportbox.half_width, footprint: radial}
-    label: null
+    label: {text: 'support box on lobe c, top above ring top', key: supportbox.top_above_ring_top, fmt: .2f}   # 1.5 (d) P6b (Designer P6i-des 3.1)
     neighbours:
     - {id: ring_lobe_c, class: C, g_min: 0, source: 'plate feet on the lobe top (face under weight; fastened, 4 x M5, in tension in the stall-down fault)'}
     - {id: pinion_c, class: N, source: drill pinion inside the box; hub on the inner bushing flange (thrust face)}
@@ -1401,14 +1510,14 @@ features:
     - [supportbox.motor_plate_r_in, supportbox.motor_plate_r_in + supportbox.motor_plate_thickness, 'ring_top + pinion.iris_axis_above_ring_top + supportbox.motor17_pilot_d / 2', 'ring_top + supportbox.top_above_ring_top']
   - id: pinion_c
     name: bevel pinion
-    shape: 'drill bevel pinion c (theta 90, axis radial along +u, in the plane): true half-section, four-vertex trapezoid narrowing toward the axis, toe r pinion.r_toe_tip 137.72, heel r 168.83, hub to r 177.33; toothed flank up under the drill bevel; on its stub shaft in support box c'
+    shape: 'drill bevel pinion c (theta 90, axis radial along +u, in the plane): true half-section above and below the D12 bore: toe face r 137.72, toothed flank to the heel tip (167.17), back face r 168.83, hub D30 to r 177.33 on the inner bushing flange; toothed flank up under the drill bevel; stub shaft through the bore, outline (Designer P6i-des 1.1, 1.2)'
     kind: gear
     axis: X
     projection: trapezoid
-    keys: [pinion.r_toe_tip, pinion.angle, pinion.tooth_count, pinion.pitch_angle, pinion.pitch_diameter, pinion.outer_diameter, pinion.r_toe, pinion.r_heel, pinion.hub_length, pinion.axis_above_ring_top]
+    keys: [pinion.r_toe_tip, pinion.angle, pinion.tooth_count, pinion.pitch_angle, pinion.pitch_diameter, pinion.outer_diameter, pinion.r_toe, pinion.r_heel, pinion.hub_length, pinion.axis_above_ring_top, pinion.hub_d, pinion.stub_shaft_d, pinion.bushing_r, pinion.bushing_length, pinion.bushing_flange_thickness, pinion.bushing_flange_d]
     z_rule: {z_min: ring_top + pinion.axis_above_ring_top - pinion.outer_diameter / 2, z_max: ring_top + pinion.axis_above_ring_top + pinion.outer_diameter / 2}
     place: {r_in: pinion.r_toe_tip, r_out: pinion.r_heel + pinion.hub_length, theta: 'pinion.angle[0]', half_width: pinion.outer_diameter / 2, footprint: radial}
-    label: null
+    label: {text: 'drill pinion 16 T, axis above ring top', key: pinion.axis_above_ring_top, fmt: .1f}   # 1.5 (d) P6b (Designer P6i-des 3.1)
     neighbours:
     - {id: drill_flange, class: N, source: 'Gleason heel tip z_F +0.995 and gear root z_F +1.64 above the flange underside: tooth spaces cut into the flange rim (Loftsman 1.5 (b) FIX 2 (f))'}
     - {id: support_box_c, class: N, source: on its stub shaft in the box bushings}
@@ -1424,9 +1533,9 @@ features:
     section_class: cut
     hatch: steel
     projection_by_axes: {section: trapezoid, section_full: trapezoid, inset_plan: trapezoid}
-    sub_artists: [ticks, pitch]
-    ticks: {count: 4, flank: upper, dir: toward drill_bevel}
-    vertices: {toe_tip: [pinion.r_toe_tip, 27.18], heel_tip: [pinion.r_heel_tip, 32.995], back_face: pinion.r_heel, hub_to: 177.33, note: 'offsets from the pinion axis, +- either side (Loftsman 1.5 (b) FIX 2 (e)); renderer reader at (c)'}
+    sub_artists: [pitch]
+    ticks: {count: 0, note: 'pinion ticks 0: an outward tick ends in the mating bevel in section (Designer P6i-des 1.7, Topologist R-TK)'}
+    vertices: {toe_tip: [pinion.r_toe_tip, 27.18], heel_tip: [pinion.r_heel_tip, 32.995], back_face: pinion.r_heel, hub_to: 'pinion.bushing_r[0] - pinion.bushing_length / 2 - pinion.bushing_flange_thickness', hub_h: pinion.hub_d / 2, bore_h: pinion.stub_shaft_d / 2, note: 'offsets from the pinion axis, +- either side (Loftsman 1.5 (b) FIX 2 (e)); hub_to = the inner bushing flange face (thrust-face identity), hub D30, D12 bore splitting the section (Topologist P6i-top R-SP, R-CT, R-HUB; Designer P6i-des 1.1, 1.2); sketch_common.pinion_section_pieces'}
     pitch:
       heel: [gear.pitch_diameter / 2, ring_top + pinion.axis_above_ring_top + pinion.pitch_diameter / 2]
       angle: pinion.pitch_angle
@@ -1436,14 +1545,14 @@ features:
       source: 'pinion pitch line from the pinion keys: heel point at gear.pitch_diameter / 2, pinion axis + pinion.pitch_diameter / 2, slope tan(pinion.pitch_angle); S6-2 estimate (iii) (Loftsman P2 re-check FIX 3)'
   - id: iris_pinion_c
     name: iris pinion (16 T)
-    shape: 'iris bevel pinion above the iris bevel: four-vertex trapezoid, toe toward the axis, heel r 168.83, hub to r 177.33, toothed flank DOWN toward the iris bevel; 4 ticks on the toothed flank pointing at the bevel; on its stub shaft in the support box (Designer 1.5 (a) 3)'
+    shape: 'iris bevel pinion above the iris bevel: true half-section above and below the D12 bore: toe face r 137.72, toothed flank to the heel tip (167.17), back face r 168.83, hub D30 to r 177.33 on the inner bushing flange; toothed flank DOWN toward the iris bevel; stub shaft through the bore, outline (Designer P6i-des 1.1, 1.2)'
     kind: gear
     axis: X
     projection: trapezoid
-    keys: [pinion.r_toe_tip, pinion.angle, pinion.tooth_count, pinion.pitch_angle, pinion.pitch_diameter, pinion.outer_diameter, pinion.addendum, pinion.r_toe, pinion.r_heel, pinion.hub_length, pinion.iris_axis_above_ring_top]
+    keys: [pinion.r_toe_tip, pinion.angle, pinion.tooth_count, pinion.pitch_angle, pinion.pitch_diameter, pinion.outer_diameter, pinion.addendum, pinion.r_toe, pinion.r_heel, pinion.hub_length, pinion.iris_axis_above_ring_top, pinion.hub_d, pinion.stub_shaft_d, pinion.bushing_r, pinion.bushing_length, pinion.bushing_flange_thickness, pinion.bushing_flange_d]
     z_rule: {z_min: ring_top + pinion.iris_axis_above_ring_top - pinion.outer_diameter / 2, z_max: ring_top + pinion.iris_axis_above_ring_top + pinion.outer_diameter / 2}
     place: {r_in: pinion.r_toe_tip, r_out: pinion.r_heel + pinion.hub_length, theta: 'pinion.angle[0]', half_width: pinion.outer_diameter / 2, footprint: radial}
-    label: null
+    label: {text: 'iris pinion 16 T, axis above ring top', key: pinion.iris_axis_above_ring_top, fmt: .1f}   # 1.5 (d) P6b (Designer P6i-des 3.1)
     neighbours:
     - {id: iris_flange, class: G, g_min: 10, source: 'iris pinion toe tip r 137.72 to the iris flange OD r 126: 11.72 at the Gleason toe (Designer 1.5 (b) FIX 11; P2 re-check correction 5)'}
     - {id: support_box_c, class: N, source: on its stub shaft in the box bushings}
@@ -1459,9 +1568,9 @@ features:
     section_class: cut
     hatch: steel
     projection_by_axes: {section: trapezoid, section_full: trapezoid, inset_plan: trapezoid}
-    sub_artists: [ticks, pitch]
-    ticks: {count: 4, flank: lower, dir: toward iris_bevel}
-    vertices: {toe_tip: [pinion.r_toe_tip, 27.18], heel_tip: [pinion.r_heel_tip, 32.995], back_face: pinion.r_heel, hub_to: 177.33, note: 'offsets from the pinion axis, +- either side (Loftsman 1.5 (b) FIX 2 (e)); renderer reader at (c)'}
+    sub_artists: [pitch]
+    ticks: {count: 0, note: 'pinion ticks 0: an outward tick ends in the mating bevel in section (Designer P6i-des 1.7, Topologist R-TK)'}
+    vertices: {toe_tip: [pinion.r_toe_tip, 27.18], heel_tip: [pinion.r_heel_tip, 32.995], back_face: pinion.r_heel, hub_to: 'pinion.bushing_r[0] - pinion.bushing_length / 2 - pinion.bushing_flange_thickness', hub_h: pinion.hub_d / 2, bore_h: pinion.stub_shaft_d / 2, note: 'offsets from the pinion axis, +- either side (Loftsman 1.5 (b) FIX 2 (e)); hub_to = the inner bushing flange face (thrust-face identity), hub D30, D12 bore splitting the section (Topologist P6i-top R-SP, R-CT, R-HUB; Designer P6i-des 1.1, 1.2); sketch_common.pinion_section_pieces'}
     pitch:
       heel: [gear.pitch_diameter / 2, ring_top + pinion.iris_axis_above_ring_top - pinion.pitch_diameter / 2]
       angle: pinion.pitch_angle
@@ -1478,7 +1587,7 @@ features:
     keys: [pinion.motor_body, pinion.motor_length, pinion.angle, pinion.motor_class, pinion.motor_r_in, pinion.axis_above_ring_top]
     z_rule: {z_min: ring_top + pinion.axis_above_ring_top - pinion.motor_body / 2, z_max: ring_top + pinion.axis_above_ring_top + pinion.motor_body / 2}
     place: {r_in: pinion.motor_r_in, r_out: pinion.motor_r_in + pinion.motor_length, theta: 'pinion.angle[0]', half_width: pinion.motor_body / 2, footprint: radial}
-    label: null
+    label: {text: 'NEMA 23 (drill), frame', key: pinion.motor_body, fmt: .1f}   # 1.5 (d) P6b (Designer P6i-des 3.1)
     neighbours:
     - {id: support_box_c, class: C, g_min: 0, source: face on the motor plate}
     - {id: drill_coupling_c, class: G, g_min: 6, source: "face to hub end 7.00 across the 6 mm motor plate and the 1.00 gap; the shaft row spans it"}
@@ -1489,7 +1598,7 @@ features:
     chain: [torque]
     moves: true
     axes: [section, section_full, inset_plan]
-    section_class: cut
+    section_class: unsectioned   # bought motor body: grey fill, no hatch (Designer P6i-des 1.12)
     hatch: steel
     projection_by_axes: {section: rectangle, section_full: rectangle, inset_plan: rectangle}
   - id: motor17_c
@@ -1501,7 +1610,7 @@ features:
     keys: [pinion.iris_motor_class, pinion.iris_motor_body, pinion.iris_motor_length, pinion.motor_r_in, pinion.angle, pinion.iris_axis_above_ring_top]
     z_rule: {z_min: ring_top + pinion.iris_axis_above_ring_top - pinion.iris_motor_body / 2, z_max: ring_top + pinion.iris_axis_above_ring_top + pinion.iris_motor_body / 2}
     place: {r_in: pinion.motor_r_in, r_out: pinion.motor_r_in + pinion.iris_motor_length, theta: 'pinion.angle[0]', half_width: pinion.iris_motor_body / 2, footprint: radial}
-    label: null
+    label: {text: 'NEMA 17 (iris), frame', key: pinion.iris_motor_body, fmt: .1f}   # 1.5 (d) P6b (Designer P6i-des 3.1)
     neighbours:
     - {id: support_box_c, class: C, g_min: 0, source: face on the motor plate}
     - {id: iris_coupling_c, class: G, g_min: 6, source: "face to hub end 7.00 across the 6 mm motor plate and the 1.00 gap; the shaft row spans it"}
@@ -1512,7 +1621,7 @@ features:
     chain: [iris]
     moves: true
     axes: [section, section_full, inset_plan]
-    section_class: cut
+    section_class: unsectioned   # bought motor body: grey fill, no hatch (Designer P6i-des 1.12)
     hatch: steel
     projection_by_axes: {section: rectangle, section_full: rectangle, inset_plan: rectangle}
   - id: motor_shaft_c
@@ -1601,7 +1710,7 @@ features:
     keys: [supportbox.inner_plate_r_in, supportbox.outer_plate_r_in, pinion.stub_shaft_d, pinion.bushing_od, pinion.bushing_length, pinion.bushing_flange_d, pinion.bushing_flange_thickness, pinion.bushing_r, pinion.angle]
     z_rule: {z_min: ring_top + pinion.axis_above_ring_top - pinion.bushing_flange_d / 2, z_max: ring_top + pinion.axis_above_ring_top + pinion.bushing_flange_d / 2}
     place: {r_in: 'pinion.bushing_r[0] - pinion.bushing_length / 2 - pinion.bushing_flange_thickness', r_out: 'pinion.bushing_r[0] + pinion.bushing_length / 2', theta: 'pinion.angle[0]', half_width: pinion.bushing_flange_d / 2, footprint: radial}
-    label: null
+    label: {text: 'bronze bushings D12 / D16 x', key: pinion.bushing_length, fmt: .0f}   # 1.5 (d) P6b (Designer P6i-des 3.1)
     neighbours:
     - {id: support_box_c, class: C, g_min: 0, source: pressed in the plate, kind: one_body}
     - {id: drill_stub_c, class: C, g_min: 0, source: 'journal (radial; shaft bottom on the bore bottom carries the weight, drill set)', kind: journal}
@@ -1643,25 +1752,31 @@ features:
     - ['supportbox.outer_plate_r_in - pinion.bushing_flange_thickness', 'supportbox.outer_plate_r_in - pinion.bushing_flange_thickness + pinion.bushing_flange_thickness', 'ring_top + pinion.axis_above_ring_top - pinion.bushing_flange_d / 2', 'ring_top + pinion.axis_above_ring_top - pinion.stub_shaft_d / 2']
   - id: drill_coupling_c
     name: jaw coupling (drill)
-    shape: 'jaw coupling D25 x 30 r 220.83 to 250.83: two hubs and a spider band as three rectangles; unsectioned'
+    shape: 'jaw coupling D25 x 30 r 220.83 to 250.83, cut: hub 1 r 220.83 to 230.83 with the D12 stub bore, spider band r 230.83 to 236.83 (elastomer, drawn with the hub hatch), hub 2 r 236.83 to 250.83 with the motor-shaft bore; aluminium hatch (Designer P6i-des 1.2)'
     kind: cylinder
     axis: X
     projection: rectangle
-    keys: [pinion.coupling_od, pinion.coupling_length, pinion.coupling_r_in, pinion.angle]
+    keys: [pinion.coupling_od, pinion.coupling_length, pinion.coupling_r_in, pinion.angle, pinion.axis_above_ring_top, pinion.stub_shaft_d, pinion.stub_shaft_r_out, pinion.motor_r_in, pinion.motor_shaft_length, pinion.motor_shaft_od]
     z_rule: {z_min: ring_top + pinion.axis_above_ring_top - pinion.coupling_od / 2, z_max: ring_top + pinion.axis_above_ring_top + pinion.coupling_od / 2}
     place: {r_in: pinion.coupling_r_in, r_out: pinion.coupling_r_in + pinion.coupling_length, theta: 'pinion.angle[0]', half_width: pinion.coupling_od / 2, footprint: radial}
-    label: null
+    label: {text: 'jaw couplings D25 x', key: pinion.coupling_length, fmt: .0f}   # 1.5 (d) P6b (Designer P6i-des 3.1)
     neighbours:
     - {id: drill_stub_c, class: C, g_min: 0, source: stub in the hub, kind: fastened}
     - {id: motor23_c, class: G, g_min: 6, source: "face to hub end 7.00 across the 6 mm motor plate and the 1.00 gap; the shaft row spans it"}
-    - {id: motor_shaft_c, class: N, source: motor shaft in the hub}
+    - {id: motor_shaft_c, class: C, g_min: 0, source: 'motor shaft in the hub 2 bore, line contact on the bore lines (Topologist P6i-top R-CT)', kind: fastened}
     - {id: support_box_c, class: N, source: between the outer and motor plates}
     sense: []
     chain: [torque]
     moves: true
     axes: [section]
-    section_class: unsectioned
-    hatch: steel
+    section_class: cut
+    hatch: aluminium
+    section_u:   # 1.5 (d) P6b (Designer P6i-des 1.2, Topologist R-SP): hub 1 with the D12 stub bore, spider band, hub 2 with the motor-shaft bore, about the pinion axis
+    - [pinion.coupling_r_in, pinion.stub_shaft_r_out, ring_top + pinion.axis_above_ring_top + pinion.stub_shaft_d / 2, ring_top + pinion.axis_above_ring_top + pinion.coupling_od / 2]
+    - [pinion.coupling_r_in, pinion.stub_shaft_r_out, ring_top + pinion.axis_above_ring_top - pinion.coupling_od / 2, ring_top + pinion.axis_above_ring_top - pinion.stub_shaft_d / 2]
+    - [pinion.stub_shaft_r_out, pinion.motor_r_in - pinion.motor_shaft_length, ring_top + pinion.axis_above_ring_top - pinion.coupling_od / 2, ring_top + pinion.axis_above_ring_top + pinion.coupling_od / 2]
+    - [pinion.motor_r_in - pinion.motor_shaft_length, pinion.coupling_r_in + pinion.coupling_length, ring_top + pinion.axis_above_ring_top + pinion.motor_shaft_od / 2, ring_top + pinion.axis_above_ring_top + pinion.coupling_od / 2]
+    - [pinion.motor_r_in - pinion.motor_shaft_length, pinion.coupling_r_in + pinion.coupling_length, ring_top + pinion.axis_above_ring_top - pinion.coupling_od / 2, ring_top + pinion.axis_above_ring_top - pinion.motor_shaft_od / 2]
   - id: iris_stub_c
     name: iris stub shaft
     shape: D12 r6 radial stub shaft r pinion toe to 230.83 on the iris pinion axis, centre line extended dash-dot through pinion, bushings and coupling; unsectioned
@@ -1735,25 +1850,31 @@ features:
     - ['supportbox.outer_plate_r_in - pinion.bushing_flange_thickness', 'supportbox.outer_plate_r_in - pinion.bushing_flange_thickness + pinion.bushing_flange_thickness', 'ring_top + pinion.iris_axis_above_ring_top - pinion.bushing_flange_d / 2', 'ring_top + pinion.iris_axis_above_ring_top - pinion.stub_shaft_d / 2']
   - id: iris_coupling_c
     name: jaw coupling (iris)
-    shape: 'jaw coupling D25 x 30 r 220.83 to 250.83: two hubs and a spider band as three rectangles; unsectioned'
+    shape: 'jaw coupling D25 x 30 r 220.83 to 250.83, cut: hub 1 r 220.83 to 230.83 with the D12 stub bore, spider band r 230.83 to 236.83 (elastomer, drawn with the hub hatch), hub 2 r 236.83 to 250.83 with the motor-shaft bore; aluminium hatch (Designer P6i-des 1.2)'
     kind: cylinder
     axis: X
     projection: rectangle
-    keys: [pinion.coupling_od, pinion.coupling_length, pinion.coupling_r_in, pinion.angle]
+    keys: [pinion.coupling_od, pinion.coupling_length, pinion.coupling_r_in, pinion.angle, pinion.iris_axis_above_ring_top, pinion.stub_shaft_d, pinion.stub_shaft_r_out, pinion.motor_r_in, pinion.motor_shaft_length, pinion.iris_motor_shaft_od]
     z_rule: {z_min: ring_top + pinion.iris_axis_above_ring_top - pinion.coupling_od / 2, z_max: ring_top + pinion.iris_axis_above_ring_top + pinion.coupling_od / 2}
     place: {r_in: pinion.coupling_r_in, r_out: pinion.coupling_r_in + pinion.coupling_length, theta: 'pinion.angle[0]', half_width: pinion.coupling_od / 2, footprint: radial}
     label: null
     neighbours:
     - {id: iris_stub_c, class: C, g_min: 0, source: stub in the hub, kind: fastened}
     - {id: motor17_c, class: G, g_min: 6, source: "face to hub end 7.00 across the 6 mm motor plate and the 1.00 gap; the shaft row spans it"}
-    - {id: motor17_shaft_c, class: N, source: motor shaft in the hub}
+    - {id: motor17_shaft_c, class: C, g_min: 0, source: 'motor shaft in the hub 2 bore, line contact on the bore lines (Topologist P6i-top R-CT)', kind: fastened}
     - {id: support_box_c, class: N, source: between the outer and motor plates}
     sense: []
     chain: [iris]
     moves: true
     axes: [section]
-    section_class: unsectioned
-    hatch: steel
+    section_class: cut
+    hatch: aluminium
+    section_u:   # 1.5 (d) P6b (Designer P6i-des 1.2, Topologist R-SP): hub 1 with the D12 stub bore, spider band, hub 2 with the motor-shaft bore, about the pinion axis
+    - [pinion.coupling_r_in, pinion.stub_shaft_r_out, ring_top + pinion.iris_axis_above_ring_top + pinion.stub_shaft_d / 2, ring_top + pinion.iris_axis_above_ring_top + pinion.coupling_od / 2]
+    - [pinion.coupling_r_in, pinion.stub_shaft_r_out, ring_top + pinion.iris_axis_above_ring_top - pinion.coupling_od / 2, ring_top + pinion.iris_axis_above_ring_top - pinion.stub_shaft_d / 2]
+    - [pinion.stub_shaft_r_out, pinion.motor_r_in - pinion.motor_shaft_length, ring_top + pinion.iris_axis_above_ring_top - pinion.coupling_od / 2, ring_top + pinion.iris_axis_above_ring_top + pinion.coupling_od / 2]
+    - [pinion.motor_r_in - pinion.motor_shaft_length, pinion.coupling_r_in + pinion.coupling_length, ring_top + pinion.iris_axis_above_ring_top + pinion.iris_motor_shaft_od / 2, ring_top + pinion.iris_axis_above_ring_top + pinion.coupling_od / 2]
+    - [pinion.motor_r_in - pinion.motor_shaft_length, pinion.coupling_r_in + pinion.coupling_length, ring_top + pinion.iris_axis_above_ring_top - pinion.coupling_od / 2, ring_top + pinion.iris_axis_above_ring_top - pinion.iris_motor_shaft_od / 2]
   - id: nut_housing_c
     name: nut housing
     shape: 'ring boss D50 x 30 at the screw (u -230 to -180), hatched with the ring: bore D25 over the Tr14x3 nut body D24 (0.5 float), counterbore D43 x 8 at the top for the flange, flange seated on the counterbore shoulder (stall-down seat); three M5 tapped holes in the counterbore floor on PCD 32 for the nut shoulder screws (row nut_screws_c); circle d 50 in the inset (Designer 1.3 (b) FIX 1, re-sign FIX A; Loftsman 1.3 (b) FIX 3, re-sign FIX 7 (a))'
@@ -1843,11 +1964,11 @@ features:
     - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.journal_d / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.journal_d / 2', jackscrew.top_guide_z - jackscrew.guide_allowance, jackscrew.top_guide_z]
   - id: frame_upper_c
     name: screw frame member on the rail
-    shape: 30-6060 member c cut lengthwise at its centre, 60 wide (u -304 to -244), on the -Y rail top, z_A 0 to 1935.5, extrusion hatch; 60 square in the inset (Designer 1.3 (a) section 7)
+    shape: 'steel tube 60 x 60 x 4 column c cut lengthwise at its centre: walls u -304 to -300 and -248 to -244, steel hatch, the far inner face beyond as an outline; on the -Y rail top from z_A 0, welded into the box tie ring at frame_upper.top_tie_z 1987.40 (above the Axes 2 crop); 60 square in the inset (Design Note 37 addendum Steel tube + tie plate; Designer P6i-des section 2)'
     kind: prism
     axis: Z
     projection: rectangle
-    keys: [frame_upper.radius, frame_upper.member_length_rail, frame_upper.orientation, frame_upper.foot, profile.width, jackscrew.angle, base.column_notch, base.column_notch_x]
+    keys: [frame_upper.radius, frame_upper.member_length_rail, frame_upper.member_wall, frame_upper.top_tie_z, frame_upper.orientation, frame_upper.foot, profile.width, jackscrew.angle, base.column_notch, base.column_notch_x]
     z_rule: {z_min: 0, z_max: frame_upper.member_length_rail}
     place: {r_in: frame_upper.radius - profile.width / 2, r_out: frame_upper.radius + profile.width / 2, theta: 'jackscrew.angle[2]', half_width: profile.width / 2, footprint: radial}
     label: null
@@ -1858,9 +1979,10 @@ features:
     moves: true
     axes: [section_full, inset_plan]
     section_class: cut
-    hatch: extrusion
-    section_u:
-    - [-(frame_upper.radius + profile.width / 2), -(frame_upper.radius - profile.width / 2), 0, frame_upper.member_length_rail]
+    hatch: steel
+    section_u:   # tube walls (Designer P6i-des section 2); z to member_length_rail as the X1 z_rule (the column top at top_tie_z lies above the Axes 2 crop)
+    - [-(frame_upper.radius + profile.width / 2), -(frame_upper.radius + profile.width / 2 - frame_upper.member_wall), 0, frame_upper.member_length_rail]
+    - [-(frame_upper.radius - profile.width / 2 + frame_upper.member_wall), -(frame_upper.radius - profile.width / 2), 0, frame_upper.member_length_rail]
   - id: guide_c
     name: top guide (radial only)
     shape: 'top-guide block D42 x 30 hatched, one radial bearing (row guide_bearing_c), journal through with no shoulder: radial support only (Designer 1.3 (a) section 7)'
@@ -2412,9 +2534,9 @@ features:
     kind: callout
     axis: null
     projection: line
-    keys: [drill.head_length]
+    keys: []
     z_rule: null
-    label: {text: 'cutter-to-outer-barrel joint: owner open (Quinn asked)', key: drill.head_length, fmt: .0f}
+    label: {text: 'cutter-to-outer-barrel joint: owner open (Quinn asked)', key: null}   # no value printed (Designer P6i-des 3.10: the head length is not the joint)
     neighbours: []
     sense: []
     chain: []
@@ -2429,13 +2551,13 @@ features:
     projection: line
     keys: [hanger.stiffness_struts, hanger.stiffness_loftsman, stabilizer.stiffness_min]
     z_rule: null
-    label: {text: 'hanger stand-in: struts-only stiffness N/um', key: hanger.stiffness_struts, fmt: .1f}
+    label: {text: 'hanger stand-in (six struts): struts-only stiffness', key: hanger.stiffness_struts, fmt: .2f, suffix: N/um against 22.5}
     neighbours: []
     sense: []
     chain: []
     moves: false
     axes: [section_full]
-    leaders_to: [hanger_90_30, hanger_210_270]
+    leaders_to: [hanger_90_150, hanger_210_270]   # the two struts drawn in section_full (Designer P6i-des 1.6, Topologist R-ST)
 
 # S6 checks (gameplan detail 1.5 table as rewritten at 1.5 (b): the P1 (Designer 1.5 (a) section 7) and P1S (Systems
 # Engineer 1.5 (a) section 3) sets merged, Design Note 37 A6; read by checks_s6.py at (c)). One chain evaluator serves
@@ -2560,7 +2682,7 @@ chains:
     - {pair: [carrier, collet], kind: face_record, route: short_core, certifiers: ["S4 record carrier|collet"], note: "Systems Engineer 1.5 (c) FIX 5"}
     - {pair: [collet, receiver], kind: declared, certifiers: ["declared: collet foot key at theta 37, not drawn (S4 figure note); Step 2 bolt / key row"]}
     - {pair: [receiver, base_plate], kind: fastened, certifiers: ["declared: 4 x M5 on PCD 180, off the plane (Design Notes 32)"]}
-    - {pair: [base_plate, base_frame], kind: face_record, certifiers: ["S1 record base_plate|base_frame", "S2 record base_plate|base_frame"], note: "Systems Engineer 1.5 (b) FIX 2: base links split"}
+    - {pair: [base_plate, base_frame], kind: face_record, certifiers: ["S1 record base_plate|base_frame", "S2 record base_plate|base_frame"], note: "Systems Engineer 1.5 (b) FIX 2: base links split; shear across the plate-to-frame joint (reaction torque, 100 N lateral) needs the plate-to-frame fastener named: declared shear by that fastener once the Designer names it (Systems Engineer P6i-sys N2, recorded at P6b, no revision)"}
     - {pair: [base_frame, frame_upper_c], kind: fastened, certifiers: ["S2 record frame_upper_c|base_frame", "S3 record frame_upper_c|base_frame"]}
     - {pair: [frame_upper_c, rail_c], kind: fastened, certifiers: ["S2 record frame_upper_c|rail_c", "S6 frame_upper_c|rail_c (inset)"]}
     - {pair: [rail_c, carriage_c], kind: journal, certifiers: ["S6 rail_c|carriage_c (inset)"], note: "tangential load on the carriage"}
@@ -2597,7 +2719,8 @@ chains:
     - {pair: [drill_bush_in_c, support_box_c], kind: one_body, certifiers: ["S6 drill_bush_in_c|support_box_c"]}
     - {pair: [support_box_c, ring_lobe_c], kind: face, face: {z: ring_top, upper: support_box_c, side: "box plate feet on the lobe top (compression)"}, certifiers: ["S6 support_box_c|ring_lobe_c"]}
     - {pair: [ring_lobe_c, ring], kind: one_body, certifiers: ["S6 ring|ring_lobe_c"]}
-    - {pair: [stabilizer_ring, hanger_210_270], kind: fastened, branch: stabilizer_weight, joins: ring, all_of: [hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30], certifiers: ["S6 stabilizer_ring|hanger_210_270"], note: "stabilizer 4.17 + hanger 17.06 kg of W 71.32 (Systems Engineer 1.5 (b) FIX 5; Designer P2 re-check R1)"}
+    - {pair: [stabilizer_ring, node_block_270], kind: fastened, branch: stabilizer_weight, joins: ring, certifiers: ["S6 stabilizer_ring|node_block_270"], note: "stabilizer 4.17 + hanger 17.06 kg of W 71.32 (Systems Engineer 1.5 (b) FIX 5; Designer P2 re-check R1); block on the ring top (Designer P6i-des 1.5)"}
+    - {pair: [node_block_270, hanger_210_270], kind: fastened, branch: stabilizer_weight, all_of: [hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30], certifiers: ["S6 node_block_270|hanger_210_270"], note: "bottom clevises on the node blocks (Designer P6i-des 1.5)"}
     - {pair: [hanger_210_270, ring], kind: fastened, branch: stabilizer_weight, all_of: [hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30], certifiers: ["S6 hanger_210_270|ring"], note: "top nodes on the ring underside, struts in tension"}
     - {pair: [ring, nut_housing_c], kind: one_body, certifiers: ["S3 record ring|nut_housing_c"]}
     - {pair: [nut_housing_c, nut_c], kind: thread, certifiers: ["S3 record nut_housing_c|nut_screws_c"], note: "shoulder-screw heads on the flange top (lifting sense)"}
@@ -2668,7 +2791,7 @@ chains:
     - {pair: [support_box_c, ring_lobe_c], kind: fastened, certifiers: ["S6 support_box_c|ring_lobe_c"], note: "box lifts off the lobe face: 4 x M5 in tension"}
     - {pair: [ring_lobe_c, ring], kind: one_body, certifiers: ["S6 ring_lobe_c|ring"]}
   stall_up:
-    - {pair: [nut_housing_c, stop_sleeve_c], kind: face, pose: "park + overtravel", face: {z: "park_tip + ring.position_above_tip + ring.thickness / 2 + ring.nut_housing_height / 2 + jackscrew.top_stop_overtravel", upper: stop_sleeve_c, side: "nut-housing top annulus r 22.5 to 25 against the stop-sleeve face (designed top stop, A10)"}, certifiers: ["S6 stack park+overtravel nut_housing_c|stop_sleeve_c"], note: "stack certifier read at pose park shifted up by jackscrew.top_stop_overtravel (Systems Engineer 1.5 (b) FIX 6 (a); Designer 1.5 (b) FIX 2)"}
+    - {pair: [nut_housing_c, stop_sleeve_c], kind: face, pose: "park + overtravel", face: {z: "park_tip + ring.position_above_tip + ring.thickness / 2 + ring.nut_housing_height / 2 + jackscrew.top_stop_overtravel", upper: stop_sleeve_c, side: "nut-housing top annulus r 22.5 to 25 against the stop-sleeve face (designed top stop, A10)"}, certifiers: ["S6 stack park+overtravel nut_housing_c|stop_sleeve_c"], note: "stack certifier read at pose park shifted up by jackscrew.top_stop_overtravel (Systems Engineer 1.5 (b) FIX 6 (a); Designer 1.5 (b) FIX 2); one stop_sleeve per screw (jackscrew.stop_sleeve_od, coaxial with the screw), a, b by symmetry; the 10-link loop is per screw at F_up - W / 3 (Systems Engineer P6i-sys N1, recorded at P6b, no revision)"}
     - {pair: [stop_sleeve_c, guide_c], kind: fastened, certifiers: ["S6 stop_sleeve_c|guide_c"], note: "sleeve plate under the top-guide block"}
     - {pair: [guide_c, bracket_guide_c], kind: fastened, certifiers: ["S6 guide_c|bracket_guide_c"]}
     - {pair: [bracket_guide_c, frame_upper_c], kind: fastened, certifiers: ["S6 bracket_guide_c|frame_upper_c", "S3 record bracket_guide_c|frame_upper_c"]}
@@ -2684,14 +2807,15 @@ chains:
     - {pair: [roller_c, roller_stud_c], kind: journal, certifiers: ["S6 roller_c|roller_stud_c"], note: "roller c turns on its KRE32 stud (Designer 1.5 (c) re-check)"}
     - {pair: [roller_stud_c, roller_carrier_c], kind: fastened, certifiers: ["S6 roller_stud_c|roller_carrier_c"], note: "stud through the carrier, lock nut on the carrier top (Designer 1.5 (c) re-check)"}
     - {pair: [roller_carrier_c, stabilizer_ring], kind: fastened, certifiers: ["S6 roller_carrier_c|stabilizer_ring"], note: "2 x M6 fitted shoulder screws (Designer P2 re-check R1)"}
-    - {pair: [stabilizer_ring, hanger_210_270], kind: fastened, all_of: [hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30], certifiers: ["S6 stabilizer_ring|hanger_210_270"], note: "six struts, each closed at both nodes (Systems Engineer 1.5 (b) FIX 7); bottom nodes on 20 mm node blocks"}
+    - {pair: [stabilizer_ring, node_block_270], kind: fastened, certifiers: ["S6 stabilizer_ring|node_block_270"], note: "block on the ring top (Designer P6i-des 1.5)"}
+    - {pair: [node_block_270, hanger_210_270], kind: fastened, all_of: [hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30], certifiers: ["S6 node_block_270|hanger_210_270"], note: "six struts, each closed at both nodes (Systems Engineer 1.5 (b) FIX 7); bottom nodes on 20 mm node blocks"}
     - {pair: [hanger_210_270, ring], kind: fastened, all_of: [hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30], certifiers: ["S6 hanger_210_270|ring"], note: "top nodes on the ring underside on their own bolts (Designer 1.5 (b) FIX 18, 19)"}
     - {pair: [ring, ring_ear_c], kind: one_body, branch: force, joins: ring, closes_on: drill_head, certifiers: ["S6 ring|ring_ear_c (inset)"], note: "force branch closes to the head through the base and the core (Systems Engineer P2 re-check FIX 7)"}
     - {pair: [ring_ear_c, carriage_c], kind: fastened, branch: force, certifiers: ["S6 ring_ear_c|carriage_c (inset)"], note: "radial flexure: tangential force only"}
     - {pair: [carriage_c, rail_c], kind: journal, branch: force, certifiers: ["S6 carriage_c|rail_c (inset)"]}
     - {pair: [rail_c, frame_upper_c], kind: fastened, branch: force, certifiers: ["S6 rail_c|frame_upper_c (inset)"]}
     - {pair: [frame_upper_c, base_frame], kind: fastened, branch: force, certifiers: ["S2 record frame_upper_c|base_frame", "S3 record frame_upper_c|base_frame"], note: "fixed column base (S6-8 premise 1); the tie plate is a parallel member, not ground"}
-    - {pair: [base_frame, base_plate], kind: face_record, branch: force, certifiers: ["S1 record base_plate|base_frame", "S2 record base_plate|base_frame"]}
+    - {pair: [base_frame, base_plate], kind: face_record, branch: force, certifiers: ["S1 record base_plate|base_frame", "S2 record base_plate|base_frame"], note: "shear across the plate-to-frame joint (reaction torque, 100 N lateral) needs the plate-to-frame fastener named: declared shear by that fastener once the Designer names it (Systems Engineer P6i-sys N2, recorded at P6b, no revision)"}
     - {pair: [base_plate, receiver], kind: fastened, branch: force, certifiers: ["declared: 4 x M5 on PCD 180, off the plane (Design Notes 32)"], note: "radial load on the 4 x M5 clamp friction until the 0.20 spigot gap (S4 receiver_spigot) closes (Systems Engineer P2f2 N6)"}
     - {pair: [receiver, collet], kind: face_record, branch: force, certifiers: ["S4 record collet|receiver (register bore, radial)"], note: "a radial 100 N goes through the collet in the receiver register bore (receiver.register_bore_radius, S4); the foot key reacts the moment about Z only (Systems Engineer P2f2 N6)"}
     - {pair: [collet, core_750], kind: declared, branch: force, route: long_core, certifiers: ["declared: collet radial grip on core_750 (S3 K7 declared N, no measured contact)"], note: "radial grip (as torque); Systems Engineer 1.5 (c) FIX 5"}

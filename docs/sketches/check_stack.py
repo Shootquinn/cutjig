@@ -484,6 +484,43 @@ def strip_corners(a, b, w):
     return [(a[0] - nx, a[1] - ny), (b[0] - nx, b[1] - ny), (b[0] + nx, b[1] + ny), (a[0] + nx, a[1] + ny)]
 
 
+def annulus_slot_pieces(a, P, names):
+    """1.5 (d) P6b (Topologist P6i-top R-PK): convex plan pieces of an annulus (bore r_in, OD r_out) with radial slots open
+    to the bore (back wall at slot_r, half-width half_width, at each angle of `angles`). Per slot: the back piece (slot
+    back wall to the OD, |t| <= half_width) and, between slots, quadrilaterals between the bore and the OD on chords of
+    at most max_deg (default 5) each, the first and last ending on the slot side wall t = +-half_width. The chords stand
+    for the arcs (sagitta r (1 - cos(max_deg / 2)), 0.095 at r 100, 5 deg). Returns lists of (x, y)."""
+    ev = lambda e: eval_expr(e, P, names)  # noqa: E731
+    ri, ro, rs, hw = ev(a["r_in"]), ev(a["r_out"]), ev(a["slot_r"]), ev(a["half_width"])
+    angs = sorted(ev(x) for x in a["angles"])
+    md = float(ev(a.get("max_deg", 5)))
+    pt = lambda r, th: (r * cosd(th), r * sind(th))  # noqa: E731
+    loc = lambda th0, s_, t_: (s_ * cosd(th0) - t_ * sind(th0), s_ * sind(th0) + t_ * cosd(th0))  # noqa: E731
+    a_in, a_out = math.degrees(math.asin(hw / ri)), math.degrees(math.asin(hw / ro))
+    s_in, s_out = math.sqrt(ri * ri - hw * hw), math.sqrt(ro * ro - hw * hw)
+    out = []
+    for k, th in enumerate(angs):
+        # back piece: (slot_r, -hw), OD at -a_out ... OD at +a_out, (slot_r, +hw)
+        n = max(1, math.ceil(2 * a_out / md))
+        back = [loc(th, rs, -hw)] + [pt(ro, th - a_out + 2 * a_out * i / n) for i in range(n + 1)] + [loc(th, rs, hw)]
+        out.append(back)
+        th1 = angs[(k + 1) % len(angs)] + (360.0 if k == len(angs) - 1 else 0.0)
+        # side span from this slot's +hw wall to the next slot's -hw wall
+        lo, hi = th + a_in, th1 - a_in
+        n = max(1, math.ceil((hi - lo) / md))
+        bores = [lo + (hi - lo) * i / n for i in range(n + 1)]
+        for i in range(n):
+            b0, b1 = bores[i], bores[i + 1]
+            o0 = th + a_out if i == 0 else b0
+            o1 = th1 - a_out if i == n - 1 else b1
+            p0 = loc(th, s_in, hw) if i == 0 else pt(ri, b0)
+            q0 = loc(th, s_out, hw) if i == 0 else pt(ro, o0)
+            q1 = loc(th1, s_out, -hw) if i == n - 1 else pt(ro, o1)
+            p1 = loc(th1, s_in, -hw) if i == n - 1 else pt(ri, b1)
+            out.append([p0, q0, q1, p1])
+    return out
+
+
 def plan_poly_pieces(row, P, names):
     """Spec field plan_poly (1.2 (b), plan rows with no radial or round footprint: base plate less the column notches,
     base frame members, plate holes, slot lines, guide ties). A list of convex pieces; each piece is a list of [x, y]
@@ -494,6 +531,9 @@ def plan_poly_pieces(row, P, names):
     mm."""
     out = []
     for pc in row.get("plan_poly") or []:
+        if isinstance(pc, dict) and "annulus_slots" in pc:   # 1.5 (d) P6b (Topologist P6i-top R-PK)
+            out += annulus_slot_pieces(pc["annulus_slots"], P, names)
+            continue
         if isinstance(pc, dict) and "strip" in pc:
             st = pc["strip"]
             a = tuple(eval_expr(e, P, names) for e in st["from"])

@@ -490,6 +490,16 @@ def _strut_issue(ctx, sid):
     names = ctx.stack["poses"][pose]["vars_z_A"]
     ev = lambda e: float(check_stack.eval_expr(str(e), ctx.P, names))  # noqa: E731
     want = [(ev(row["ends"][k][1]), check_stack.to_shop_floor(ev(row["ends"][k][2]), ctx.P)) for k in ("top", "bottom")]
+    if FULL_AXES not in (row.get("axes") or []):   # 1.5 (d) P6b (Topologist P6i-top R-ST): an omitted strut, its inset strip
+        try:
+            axp, _ = _ax(ctx, PLAN_AXES)
+        except (Absent, Content):
+            return f"{sid}: Axes inset_plan absent"
+        want_p = ctx.stack["poses"][pose]["features"].get(sid, {}).get("plan_pieces") or []
+        got_p = [q for a in sc.tagged(axp).get(sid, []) for q in sc.artist_polys(a) if len(q) >= 3]
+        if want_p and got_p and all(any(sc.poly_match(g, list(w)) for g in got_p) for w in want_p):
+            return None
+        return f"{sid}: inset strip ({len(got_p)} piece(s)) differs from the spec plan_poly strip ({len(want_p)}) (omitted from section_full, R-ST)"
     try:
         ax, _ = _ax(ctx, FULL_AXES)
     except (Absent, Content):

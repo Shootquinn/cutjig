@@ -156,3 +156,23 @@ fast:
   - RSN-B1
   - SIBL-Z   # 1.5 (c) P5f4: sibling discrimination (SW P5f3 NEW 1)
   - SIBL-B1
+  - LAYOUT-Z   # 1.5 (d) P6b family
+  - LAYOUT-B   # 1.5 (d) P6b family
+  - NARC-Z   # 1.5 (d) P6b family
+  - NARC-B   # 1.5 (d) P6b family
+  - HALT-Z   # 1.5 (d) P6b family
+  - HALT-B2   # 1.5 (d) P6b family
+  - LEGEND-Z   # 1.5 (d) P6b family
+  - LEGEND-B   # 1.5 (d) P6b family
+  - PLC-Z   # 1.5 (d) P6b family
+  - PLC-B   # 1.5 (d) P6b family
+  - LEG-Z   # 1.5 (d) P6b family
+  - LEG-B2   # 1.5 (d) P6b family
+  - N1F-Z   # 1.5 (d) P6b family
+  - N1F-B   # 1.5 (d) P6b family
+  - PREM-Z   # 1.5 (d) P6b family
+  - PREM-B   # 1.5 (d) P6b family
+  - SCORE-Z   # 1.5 (d) P6b family
+  - SCORE-B   # 1.5 (d) P6b family
+  - DET-Z   # 1.5 (d) P6b family
+  - DET-B   # 1.5 (d) P6b family

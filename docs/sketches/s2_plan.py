@@ -216,7 +216,7 @@ def draw_row(ax, P, stack, pid, row):
         elif row["kind"] == "gear":
             heel = P.get("pinion.r_heel")   # toothed piece; its part under the gear annulus drawn hidden by the renderer
             sc.draw(fid, Polygon(_radial_poly(r0, heel, th, w * r0 / heel, w), closed=True, **kw), ax)
-            sc.draw(fid, Polygon(_radial_poly(heel, r1, th, w / 2), closed=True, **kw), ax)
+            sc.draw(fid, Polygon(_radial_poly(heel, r1, th, P.get("pinion.hub_d") / 2), closed=True, **kw), ax)   # hub D30 (R-HUB)
         else:
             sc.draw(fid, Polygon(check_stack.radial_corners(r0, r1, th, w, pl.get("rot", 0)), closed=True, **kw), ax)
         return

@@ -2394,7 +2394,8 @@ S1 r11 / S2 r12 is accepted and re-plant those controls on the successor rows.""
 SCRIPT_NAMES = ("s1_side_poses", "s2_plan", "s3_jackscrew_section", "s4_base_section")
 
 
-RECORD_SCRIPTS = {"s1": HERE / "record_scripts" / "s1_side_poses_pre_r11.py"}
+RECORD_SCRIPTS = {"s1": HERE / "record_scripts" / "s1_side_poses_pre_r11.py",
+                  "s2": HERE / "record_scripts" / "s2_plan_pre_r12.py"}   # 1.5 (d) P6b: the P6 s2_plan.py (the P6b script reads pinion.hub_d, absent from the r10 overlay of record)
 """1.5 (d) P6: the script a script-drawn control runs with a RECORD_SPECS entry when the live script draws the 1.5 spec only
 (S1 r11 draws back_cap, the bevels and the box ring; the r10 inputs of record hold drill_top_block and gear). Drop with the
 RECORD_SPECS entry."""
@@ -2448,12 +2449,20 @@ def _script_ctx(s, spec_mut=None, script_paths=None):
     spec_path, overlay = RECORD_SPECS.get(s, (HERE.parent / f"{s}_spec.yaml", None))
 
     def make():
+        old_np = sc.NP_PLACER   # 1.5 (d) P6b: script-drawn controls draw as of record (no placer judge; K4 (n) to (p) exempt by record)
+        sc.NP_PLACER = False
+        try:
+            return _make()
+        finally:
+            sc.NP_PLACER = old_np
+
+    def _make():
         P = Params(None, overlay)
         spec = load_spec(spec_path)
         if spec_mut:
             spec_mut(spec)
         stack = check_stack.evaluate_spec(P, spec)
-        if s in RECORD_SCRIPTS and s in RECORD_SPECS:   # 1.5 (d) P6: the inputs of record drawn as of record (default shrink, no reroute)
+        if s in RECORD_SCRIPTS and s in RECORD_SPECS and spec_mut is None:   # 1.5 (d) P6b (P6i-swe 3.2): the cached drawing of record only; a fresh build keeps the caller's LEADER_SHRINK_PT. P6: the inputs of record drawn as of record (default shrink, no reroute)
             old = sc.LEADER_SHRINK_PT
             sc.LEADER_SHRINK_PT = None
             try:
@@ -3221,7 +3230,7 @@ def k8_b52():
 def k8_b51():
     """TP1.3-2 B: live S2 with the operator sector fill at alpha 0.95 set in the style before the renderer: the sector (a
     zone, no z_max) is taken as an opaque cover and the plate pieces under it are dashed."""
-    mod = script_module("s2_plan")
+    mod = record_script_module("s2") or script_module("s2_plan")   # 1.5 (d) P6b: the module _script_ctx("s2") draws with
     orig = mod._style_visible
 
     def style(row):

@@ -387,7 +387,7 @@ features:
 
   - id: frame_upper_a
     name: "screw frame member"
-    shape: "screw frame member, 30-6060 seen end-on: 60 x 60 square, one face toward the axis, at frame_upper.radius on the screw azimuth, on the plate top over the end member"
+    shape: "screw frame member, steel tube 60 x 60 x 4 seen end-on: 60 x 60 square, one face toward the axis, at frame_upper.radius on the screw azimuth, on the plate top over the end member"
     kind: prism
     axis: Z
     projection: rectangle
@@ -402,14 +402,14 @@ features:
 
   - id: frame_upper_b
     name: "screw frame member"
-    shape: "screw frame member, 30-6060 seen end-on: 60 x 60 square, one face toward the axis, at frame_upper.radius on the screw azimuth, on the plate top over the end member"
+    shape: "screw frame member, steel tube 60 x 60 x 4 seen end-on: 60 x 60 square, one face toward the axis, at frame_upper.radius on the screw azimuth, on the plate top over the end member"
     kind: prism
     axis: Z
     projection: rectangle
     keys: [frame_upper.radius, frame_upper.member_length, frame_upper.orientation, frame_upper.foot, profile.width, jackscrew.angle, base.plate_thickness]
     z_rule: {z_min: base.plate_thickness, z_max: "base.plate_thickness + frame_upper.member_length"}
     place: {r_in: "frame_upper.radius - profile.width / 2", r_out: "frame_upper.radius + profile.width / 2", theta: "jackscrew.angle[0]", half_width: "profile.width / 2", footprint: radial}
-    label: {text: "screw frame 30-6060 r", key: frame_upper.radius, fmt: ".0f", suffix: '(under top-tie post)'}
+    label: {text: "screw frame steel tube 60 x 60 x 4 r", key: frame_upper.radius, fmt: ".0f", suffix: '(under top-tie post)'}
     neighbours:
       - {id: base_plate, class: C, g_min: 0, source: "member foot bolted on the plate top (Designer 1.1 (b) F4; frame_upper.foot)"}
     sense: [{pred: azimuth, expr: "jackscrew.angle[0]", tol_deg: 0.1}]
@@ -418,7 +418,7 @@ features:
 
   - id: frame_upper_c
     name: "screw frame member on the rail"
-    shape: "screw frame member, 30-6060 end-on, 60 x 60 square on the rail top inside the column notch at theta 270; plate notch outline drawn around it (base_plate pieces)"
+    shape: "screw frame member, steel tube 60 x 60 x 4 end-on, 60 x 60 square on the rail top inside the column notch at theta 270; plate notch outline drawn around it (base_plate pieces)"
     kind: prism
     axis: Z
     projection: rectangle

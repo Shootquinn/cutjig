@@ -68,7 +68,7 @@ def rsn_b2():
 # ---------------------------------------------------------------- TP-P5f2-1: one stand-in centreline per Axes
 
 def k5si_b3():
-    """K5SI-B3 (Topologist TP-P5f2-1): a second two-point Line2D under hanger_90_30 in section_full, 60 mm off in u: K5
+    """K5SI-B3 (Topologist TP-P5f2-1): a second two-point Line2D under hanger_90_150 in section_full, 60 mm off in u: K5
     names the count on both lines of the strut."""
     import s6_fixtures as f6
     import step15f3_fixtures as f3
@@ -77,8 +77,8 @@ def k5si_b3():
     def m(fig, ax, *a):
         A = ax["section_full"] if isinstance(ax, dict) else next(
             x for x in sc.real_figure(fig).axes if getattr(x, "sketch_axes", None) == "section_full")
-        ln = sc.tagged(A)["hanger_90_30"][0]
-        sc.draw("hanger_90_30", Line2D([v + 60 for v in ln.get_xdata()], list(ln.get_ydata())), A)
+        ln = sc.tagged(A)["hanger_90_150"][0]
+        sc.draw("hanger_90_150", Line2D([v + 60 for v in ln.get_xdata()], list(ln.get_ydata())), A)
     iss = f3._k5_full(f6.s6_ctx(mutate=m))
     return _res("K5SI", bool(iss), sc._summ(iss) if iss else "no strut issue", len(iss))
 

@@ -893,7 +893,7 @@ features:
   # guide_tie_a/_b. Side view: x from the plan_poly extent, depth band = plan y extent (check_stack).
   - id: frame_upper_a
     name: screw frame member
-    shape: "screw frame member: vertical 30-6060, 60 wide, from the plate top to top_guide_z + 60, with the anchor and guide bracket arms drawn to the screw"
+    shape: "screw frame member: vertical steel tube 60 x 60 x 4, 60 wide, from the plate top to top_guide_z + 60, with the anchor and guide bracket arms drawn to the screw"
     kind: prism
     axis: Z
     projection: rectangle
@@ -909,7 +909,7 @@ features:
 
   - id: frame_upper_b
     name: screw frame member
-    shape: "screw frame member: vertical 30-6060, 60 wide, from the plate top to top_guide_z + 60, with the anchor and guide bracket arms drawn to the screw"
+    shape: "screw frame member: vertical steel tube 60 x 60 x 4, 60 wide, from the plate top to top_guide_z + 60, with the anchor and guide bracket arms drawn to the screw"
     kind: prism
     axis: Z
     projection: rectangle
@@ -917,7 +917,7 @@ features:
     z_rule: {z_min: base.plate_thickness, z_max: "base.plate_thickness + frame_upper.member_length"}
     # r4 (LF1.1-8 = TP1.1-12): 30-6060 square in plan, one face toward the axis: radial r 244 to 304 at frame_upper.radius 274 (r5; r 270 to 330 at r4), half-width 30
     place: {r_in: "frame_upper.radius - profile.width / 2", r_out: "frame_upper.radius + profile.width / 2", theta: "jackscrew.angle[0]", half_width: "profile.width / 2", footprint: radial}
-    label: {text: "screw frame 30-6060 r", key: frame_upper.radius, fmt: ".0f"}   # r3 F4
+    label: {text: "screw frame steel tube 60 x 60 x 4 r", key: frame_upper.radius, fmt: ".0f"}   # r3 F4
     neighbours: [{id: base_plate, class: C, g_min: 0, source: "member foot bolted on the plate top; axial loop through the plate to the base frame (Designer 1.1 (b) F4)"}]
     sense: []
     chain: [axial]

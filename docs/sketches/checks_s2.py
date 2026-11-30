@@ -406,6 +406,12 @@ SOURCES = {
 }
 
 
+def resolve_certifiers(ctx):
+    """1.5 (d) P6b (Software Engineer P6i-swe 3.1): the S1 certifier of an S2 run is a read of the run, resolved by
+    run_sketch before any check body (never as the side effect of a reported item succeeding)."""
+    accepted_s1_mass_report(ctx)
+
+
 RECORD_SET = ()   # 1.5 step 0 R4: no side file of an S2 revision is read downstream
 
 CHECKS = [("S2-1", s2_1), ("S2-2", s2_2), ("S2-3", s2_3), ("S2-4", s2_4), ("S2-5a", s2_5a), ("S2-5b", s2_5b), ("S2-6", s2_6)]

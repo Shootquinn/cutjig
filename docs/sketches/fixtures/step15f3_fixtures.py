@@ -99,19 +99,21 @@ def run_z4_deps_then_k4():
 
 def run_z5_script_by_path():
     """RUN-Z5 (NEW 1): with fixtures/deps_tree at sys.path[0] and the script modules dropped, the next
-    builders._script_ctx("s1") draws with the live s1_side_poses.py (sys.modules entry read after the call)."""
+    builders._script_ctx("s3") draws with the live s3_jackscrew_section.py (sys.modules entry read after the call).
+    1.5 (d) P6b: re-targeted from s1 to s3; s1 and s2 draw with their RECORD_SCRIPTS frozen copies while those entries
+    stand, so no live S1 module is bound by design."""
     b = _b()
 
     def go():
         err = None
         try:
-            b._script_ctx("s1")
+            b._script_ctx("s3")
         except Exception as e:  # noqa: BLE001
             err = f"{type(e).__name__}: {e}"
-        return _bound("s1_side_poses"), err
+        return _bound("s3_jackscrew_section"), err
     where, err = _polluted(go)
-    iss = [] if where == "live" else [f"s1_side_poses bound to {where}" + (f" ({err[:100]})" if err else "")]
-    return _res("RUN", bool(iss), iss[0] if iss else "_script_ctx('s1') reads the live s1_side_poses.py", len(iss))
+    iss = [] if where == "live" else [f"s3_jackscrew_section bound to {where}" + (f" ({err[:100]})" if err else "")]
+    return _res("RUN", bool(iss), iss[0] if iss else "_script_ctx('s3') reads the live s3_jackscrew_section.py", len(iss))
 
 
 # ---------------------------------------------------------------- NEW 2: no K7 process state
@@ -340,9 +342,9 @@ def k5si_z():
 
 
 def k5si_b1():
-    """K5SI-B1 (R1): stand_in dropped on hanger_90_30: its Line2D is a part row without area (TP1.1-9)."""
+    """K5SI-B1 (R1): stand_in dropped on hanger_90_150: its Line2D is a part row without area (TP1.1-9)."""
     import s6_fixtures as f6
-    c = f6.s6_ctx(spec_mut=lambda sp: next(r for r in sp["features"] if r["id"] == "hanger_90_30").pop("stand_in"))
+    c = f6.s6_ctx(spec_mut=lambda sp: next(r for r in sp["features"] if r["id"] == "hanger_90_150").pop("stand_in"))
     iss = _k5_full(c)
     return _res("K5SI", bool(iss), sc._summ(iss) if iss else "no strut issue", len(iss))
 

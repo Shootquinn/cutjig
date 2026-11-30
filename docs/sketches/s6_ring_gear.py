@@ -35,7 +35,7 @@ PLAN = "inset_plan"
 CHAIN = "-."
 HIDDEN = "--"
 DARK = "0.3"
-GREY = "0.6"
+GREY = "0.8"   # motor body fill: grey difference to the 0.35 leader stroke at least NP_O2_GREY (K4 o2)
 LOAD = "#b2182b"
 CALLOUT = "0.35"
 RING_EDGE = "#1f4e79"
@@ -93,18 +93,9 @@ def bevel_rz(pz, fid):
 
 
 def pinion_uz(pz, row):
-    """Section polygon (u, z_S) of a pinion from the spec vertices (offsets from the pinion axis), on the side of its
-    place footprint (u = plan y)."""
-    f = pz.feats[row["id"]]
-    v = row["vertices"]
-    zc = (f["z_min"] + f["z_max"]) / 2
-    side = 1 if sum(f["place"]["y"]) > 0 else -1
-    r_toe, h_toe = pz.ev(v["toe_tip"][0]), float(v["toe_tip"][1])
-    r_heel_tip, h_heel = pz.ev(v["heel_tip"][0]), float(v["heel_tip"][1])
-    r_back = pz.ev(v["back_face"])
-    rz = [(r_toe, zc - h_toe), (r_heel_tip, zc - h_heel), (r_back, zc - h_heel), (r_back, zc + h_heel), (r_heel_tip, zc + h_heel),
-          (r_toe, zc + h_toe)]
-    return [(side * r, z) for r, z in rz]
+    """Section pieces (u, z_S) of a pinion from the spec vertices: toothed piece and hub piece above and below the D12 bore
+    (sketch_common.pinion_section_pieces, Topologist P6i-top R-SP, R-HUB), on the side of its place footprint."""
+    return [q for _n, q in sc.pinion_section_pieces(pz.P, pz.names, row, pz.feats[row["id"]])]
 
 
 # ---------------------------------------------------------------- section Axes (section and section_full)
@@ -140,7 +131,8 @@ def draw_section_row(ax, pz, row):
             _mirror(ax, fid, [(r0, lo), (r1, lo), (r1, hi), (r0, hi)])
         return
     if kind == "gear" and row.get("vertices"):
-        _poly(ax, fid, pinion_uz(pz, row))
+        for q in pinion_uz(pz, row):
+            _poly(ax, fid, q)
         return
     if any(row.get(k) for k in sc.GROOVE_TYPES):
         for _s, pts in sc.groove_section_polys(pz.P, pz.names, row, z_S=True, n_arc=sc.GROOVE_N_ARC):
@@ -155,20 +147,63 @@ def draw_section_row(ax, pz, row):
         for r0, r1, lo, hi in sc.section_pieces(pz.P, pz.names, row, (z0, z1)):
             _mirror(ax, fid, [(r0, lo), (r1, lo), (r1, hi), (r0, hi)])
         return
-    if row.get("kind") == "sphere":   # 1.5 (d): race balls in section, one circle per side (row balls block)
-        b = row["balls"]
-        for s in (1, -1):
-            sc.draw(fid, Circle((s * pz.ev(b["r"]), pz.zs(b["z"])), pz.ev(b["d"]) / 2, fill=False, edgecolor="k", linewidth=1), ax)
+    if row.get("kind") == "sphere":   # 1.5 (d) P6b (TP1.5c-9 g; Designer P6i-des 1.8): no body piece; the balls are <row>:balls only
+        return
+    if f.get("place") and row.get("section_class") == "beyond":   # drawn after every cut row, split where it passes behind one
+        BEYOND.append((ax, fid, pz.u(fid), (z0, z1)))
         return
     if f.get("place"):
         u0, u1 = pz.u(fid)
         kw = {"fill": True, "facecolor": GREY} if fid.startswith("motor") and not fid.startswith("motor_shaft") and "_shaft" not in fid else {}
-        if "_shaft" in fid:
-            kw = {"fill": True, "facecolor": DARK}
+        if "_shaft" in fid:   # unsectioned shaft: outline over the hatch (Designer P6i-des 1.12)
+            kw = {}
         sc.draw_rect(ax, fid, u0, u1, z0, z1, **kw)
         return
     u0, u1 = f.get("depth") or (-pz.P.get("profile.width") / 2, pz.P.get("profile.width") / 2)
     sc.draw_rect(ax, fid, u0, u1, z0, z1)
+
+
+BEYOND = []
+
+
+def draw_beyond(spec):
+    """1.5 (d) P6b (Topologist P6i-top R-CV: roller_carrier_a beyond in section_full): a placed beyond row as u pieces split
+    at the u edges of the drawn cut pieces whose z band covers it; the renderer dashes a piece whose samples all lie
+    behind a cut part (section convention 3)."""
+    cut_ids = {r["id"] for r in spec["features"] if r.get("section_class") == "cut"}
+    for ax, fid, (u0, u1), (z0, z1) in BEYOND:
+        cuts = []
+        for gid, arts in sc.tagged(ax).items():
+            if gid not in cut_ids:
+                continue
+            for a in arts:
+                for q in sc.artist_polys(a):
+                    xs, ys = [p[0] for p in q], [p[1] for p in q]
+                    if len(q) > 2 and min(ys) <= z0 + sc.TOL_Z and max(ys) >= z1 - sc.TOL_Z and max(xs) > u0 and min(xs) < u1:
+                        cuts.append((max(min(xs), u0), min(max(xs), u1)))
+        cuts_u = sorted({u0, u1} | {v for c in cuts for v in c})
+        for a_, b_ in zip(cuts_u, cuts_u[1:]):
+            if b_ - a_ > sc.TOL_Z:
+                sc.draw_rect(ax, fid, a_, b_, z0, z1)
+    BEYOND.clear()
+
+
+def hatch_legend(spec, section_axes):
+    """1.5 (d) P6b (Designer P6i-des 1.12): one hatch legend generated from the patterns cut_hatch drew (sketch_common
+    hatch_legend_text: materials with a cut piece inside the saved view limits, base and second patterns)."""
+    return sc.hatch_legend_text(spec, section_axes)
+
+
+def draw_plane_cc(ax, pz):
+    """Cutting plane C-C in the plan inset (Designer P6i-des 3.11): chain line x = 0 across the inset, view arrows toward
+    -X at both ends (the viewer at +X looks toward -X), lettered C."""
+    L = pz.P.get("frame_upper.radius") + pz.P.get("profile.width")
+    a = pz.P.get("profile.width") / 2
+    sc.draw("plane_cc", Line2D([0, 0], [-L, L], color="k", linestyle=CHAIN, linewidth=1), ax)
+    for s in (1, -1):
+        sc.draw("plane_cc", Line2D([0, -a], [s * L, s * L], color="k", linewidth=1), ax)
+        sc.draw("plane_cc", Line2D([-a / 2, -a, -a / 2], [s * L + a / 2 / 2, s * L, s * L - a / 2 / 2], color="k", linewidth=1), ax)
+        ax.text(-a, s * L, "C", ha="right", va="center", fontsize=sc.LABEL_FONTSIZE)
 
 
 def draw_callout(ax, pz, row):
@@ -211,6 +246,10 @@ def draw_subs(ax, aid, pz, spec):
             r, z, d = pz.ev(b["r"]), pz.zs(b["z"]), pz.ev(b["d"])
             for s in (1, -1):
                 sc.draw(f"{fid}:balls", Circle((s * r, z), d / 2, fill=False, edgecolor="k", linewidth=1), ax)
+        tk = row.get("ticks") or {}
+        if "ticks" in subs and tk.get("count") and aid in (tk.get("axes") or [MAIN]):   # 1.5 (d) P6b (Designer P6i-des 1.7)
+            for (x0, z0), (x1, z1) in sc.section_tick_segments(pz.P, pz.names, row):
+                sc.draw(f"{fid}:ticks", Line2D([x0, x1], [z0, z1], color="k", linewidth=1), ax)
         pn = row.get("pin")
         if pn and "pin" in subs:
             sc.draw(f"{fid}:pin", Circle((0, pz.zs(pn["z"])), pz.ev(pn["d"]) / 2, fill=False, edgecolor="k", linewidth=1), ax)
@@ -246,6 +285,9 @@ def draw_inset_row(ax, pz, row):
     proj = (row.get("projection_by_axes") or {}).get(PLAN, row.get("projection"))
     if row.get("kind") == "callout":
         return
+    if fid == "plane_cc":
+        draw_plane_cc(ax, pz)
+        return
     if fid in ("drill_bevel", "iris_bevel"):
         sc.draw(fid, Circle((0, 0), P.get("gear.heel_tip_r"), **kw), ax)
         return
@@ -270,7 +312,8 @@ def draw_inset_row(ax, pz, row):
     if pl["footprint"] == "radial" and row.get("kind") == "gear":   # toothed piece narrowing to the toe, hub piece (as S2)
         heel = P.get("pinion.r_heel")
         sc.draw(fid, Polygon(_radial_poly(pl["r_in"], heel, th, w * pl["r_in"] / heel, w), closed=True, **kw), ax)
-        sc.draw(fid, Polygon(_radial_poly(heel, pl["r_out"], th, w / 2, w / 2), closed=True, **kw), ax)
+        hh = P.get("pinion.hub_d") / 2   # hub D30 in every view (Topologist P6i-top R-HUB)
+        sc.draw(fid, Polygon(_radial_poly(heel, pl["r_out"], th, hh, hh), closed=True, **kw), ax)
         return
     if pl["footprint"] == "radial":
         sc.draw(fid, Polygon(check_stack.radial_corners(pl["r_in"], pl["r_out"], th, w, pl.get("rot", 0)), closed=True, **kw), ax)
@@ -315,6 +358,7 @@ def build(P, spec, stack):
                 draw_inset_row(a, pz, row)
             else:
                 draw_section_row(a, pz, row)
+    draw_beyond(spec)
     for aid in (MAIN, FULL):
         draw_subs(axes[aid], aid, pz, spec)
     ctx = sc.Ctx(P=P, spec=spec, figs={pid: fig}, stack=stack, view=spec["view"])
@@ -327,8 +371,7 @@ def build(P, spec, stack):
     notes = [
         (None, f"section C-C: plane x = 0 through the drill axis, the theta {g('pinion.angle')[0]:g} pinion pair (u > 0) and screw c at theta "
                f"{g('jackscrew.angle')[2]:g} (u = {g('jackscrew.pitch_radius') * check_stack.sind(g('jackscrew.angle')[2]):g}); viewer at +X, u = +Y right, z up (z_S plotted)"),
-        (None, "hatch by material (renderer): aluminium //, steel \\\\, brass .., plastic oo, extrusion xx; bronze bushings OO (section.hatch_alt); hatch_variant alt rows: aluminium ||, steel ++, extrusion **; unsectioned (rod, bolts, stub shafts,\n"
-               "couplings, motor shafts, balls, screw): outline over the hatch; dashed: pitch lines and hidden edges"),
+        (None, hatch_legend(spec, (axes[MAIN], axes[FULL])), sc.LEGEND_GID),
         (None, spec["figure_note"].replace("; ", ";\n"), sc.NOTE_GID),
     ]
     for aid in (MAIN, FULL, PLAN):
