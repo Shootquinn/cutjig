@@ -403,7 +403,8 @@ def deps_run_s3():
     if d.get("script", {}).get("path") != "s3_jackscrew_section.py" or d.get("script", {}).get("sha256") != cs._sha(SK / "s3_jackscrew_section.py"):
         iss.append(f"deps script {d.get('script')}")
     got = {(c["sketch"], c["path"], c["sha256"]) for c in d.get("certifiers") or []}
-    want = {(s, n, cs._sha(FROZEN / n)) for s, n in (("s1", "s1_checks_r8.json"), ("s2", "s2_checks_r9.json"))}
+    # 1.5 (c) (Design Note 37 B1): S3-3 is a local segment and reads no record, so an S3 run records no certifier
+    want = set() if (load_spec(SK / "s3_spec.yaml").get("s3_checks", {}).get("S3-3", {}).get("form") == "local_segment") else         {(s, n, cs._sha(FROZEN / n)) for s, n in (("s1", "s1_checks_r8.json"), ("s2", "s2_checks_r9.json"))}
     if got != want:
         iss.append(f"deps certifiers {sorted(got)} against {sorted(want)}")
     sr = {(x.get("path"), x.get("sha256")) for x in d.get("spec_read") or []}   # P0f (Loftsman P0L FIX 2)

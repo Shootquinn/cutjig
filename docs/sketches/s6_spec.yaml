@@ -25,7 +25,7 @@
 #   chain link fields (P2f2): route (alternatives, one per configuration), parallel (all present), branch / joins / closes_on;
 #     chain_closure lists the chains that return to their first member; checks_s6.chain_continuity_issues lints both
 #     ends of every route and parallel and the closure (Systems Engineer P2 re-check FIX 1, 2, 7; orchestrator ruling A.4).
-status: "1.5 P2f2 residual pass by The Engineer, 2026-11-30 (research/sean/cr_scratch/step1.5_engineer_spec_fixes2.md: Designer R1 to R4, FIX 9, 13 (h), 15, 17, N1, N2; Loftsman FIX 3, 6, 8, 9, 11, N1 to N3; Systems Engineer FIX 1, 2, 7, N1 to N5; Sean addendum after P2r: Gate top restraint, Accept 176); 1.5 (b) fix pass by The Engineer, 2026-11-29 (research/sean/cr_scratch/step1.5_engineer_spec_fixes.md: Designer FIX 1 to 19, Loftsman FIX 1 to 12, Systems Engineer FIX 1 to 12, Sean rulings 1A, 2E, columns; acceptance order at M2: S1 r11, S2 r12, S3 r10, S4 r3 accepted first, S6 re-run on those records, then S6 r1, Systems Engineer FIX 12); 1.5 (b) draft by The Engineer, 2026-11-29; sign-off due at 1.5 (b): The Designer (part list, shape notes, view), The Loftsman (placement, bevel arithmetic), The Systems Engineer (chains, S3 load table), The Topologist (senses, link kinds), The Software Engineer (skeleton, record set)"
+status: "1.5 (c) red-first by The Engineer, 2026-11-30 (research/sean/cr_scratch/step1.5_engineer_redfirst.md: box tie ring (Designer P2f2 R5), S6-8 lateral term only (Sean after P2f2), S6-2 hand values (Loftsman P2f2 N1), lateral receiver|collet (Systems Engineer P2f2 N6)); 1.5 P2f2 residual pass by The Engineer, 2026-11-30 (research/sean/cr_scratch/step1.5_engineer_spec_fixes2.md: Designer R1 to R4, FIX 9, 13 (h), 15, 17, N1, N2; Loftsman FIX 3, 6, 8, 9, 11, N1 to N3; Systems Engineer FIX 1, 2, 7, N1 to N5; Sean addendum after P2r: Gate top restraint, Accept 176); 1.5 (b) fix pass by The Engineer, 2026-11-29 (research/sean/cr_scratch/step1.5_engineer_spec_fixes.md: Designer FIX 1 to 19, Loftsman FIX 1 to 12, Systems Engineer FIX 1 to 12, Sean rulings 1A, 2E, columns; acceptance order at M2: S1 r11, S2 r12, S3 r10, S4 r3 accepted first, S6 re-run on those records, then S6 r1, Systems Engineer FIX 12); 1.5 (b) draft by The Engineer, 2026-11-29; sign-off due at 1.5 (b): The Designer (part list, shape notes, view), The Loftsman (placement, bevel arithmetic), The Systems Engineer (chains, S3 load table), The Topologist (senses, link kinds), The Software Engineer (skeleton, record set)"
 sketch: s6
 script: s6_ring_gear.py           # K1 scans this file at 1.5 (d); the stub stubs/s6_stub.py runs at rev 0
 view: section_yz
@@ -131,14 +131,14 @@ reported_items:
   - {id: s6_race_fault, text: "Stall-down force on the race and iris mesh: 3 F_stall + ring-side weight (1583.09 / 1354.76 N at T 0.6, Tr14x3, W 71.32 kg), against Quinn's 997.7 N race check (cube root) and the iris inner bushing (linear); stall band at the torque each case runs at: stall-up 749.99 to 921.24 N at T 0.45 (homing cap, liftmotor.stall_torque_up), stall-down 999.98 to 1228.32 N at T 0.6; Quinn's 933 N (eta 0.33, mu 0.147 on Tr14x3) lies 11.76 N above the stall-up band and below the stall-down band, inside the Tr12x3 band only (Design Note 37 A9 with the 1A and 2E addendum; Systems Engineer P2 re-check N1)", source: "S3 load table load_cases.ring_side_kg and F_stall (checks_s3.loads); Loftsman 1.5 (a) 3", needs_drawing: false}
   - {id: s6_wear_drop, text: "Drill drops 0.139 per 0.1 mm tooth wear (the mesh is the axial bearing)", source: "handoff configuration (A)", needs_drawing: false}
   - {id: s6_hanger_stiffness, text: "Hanger lateral stiffness against 22.5 N/um on the drawn stand-in (drop 722 to 20 mm node blocks, bottom nodes r 140): struts only 28.72, six-DOF 28.37 on the drawn geometry (DERIVED); Loftsman 1.5 (a) geometry 13.0 (reported); strut mass 17.06 kg in W; roller, node and ring compliance not counted; reported at r1, gated at the revision that draws the designed hanger (Design Note 37 A12, B3)", source: "hanger.stiffness_struts, hanger.stiffness_loftsman, hanger.mass, stabilizer.stiffness_min", needs_drawing: false}
-  - {id: s6_guide_deflection, text: "Ring deflection at the nut under 100 N lateral at every pose capture_end to park, governing at park, steel-tube columns with fixed bases and tops tied by the plate: rule quantity at the park ring height 0.275 (L 1975.40) / 0.280 (L 1987.40) mm = lateral 0.217 / 0.221 + torque term 0.058 / 0.059, against min(0.79, ring.nut_float - guide.e_align) = 0.30 (member-top lateral 0.227 / 0.232); premise: column top rotation fixed by the tie (S6-8, at least frame_upper.top_restraint_min per top); the drawn 10 mm plate gives frame_upper.top_restraint_plate 1.07e7 N mm/rad per top and a lateral term 0.613 at park (Systems Engineer P2 re-check N3; 0.302 at 2.4e8, rule quantity needs 1.11e9 per top); 30-6060 models reported: Designer 1.117 / 1.208, Loftsman tied tops 0.112 / 0.169; rail and carriage compliance not counted", source: "frame_upper.member_I, member_E, member_I_6060, member_E_6060, member_I_designer, column lengths; S6-8", needs_drawing: true}
-  - {id: s6_frame_sway, text: "Frame top sway under 100 N, steel tube 60 x 60 x 4, I 4.707e5, E 200000 (frame_upper.member_I, member_E as loaded after the duplicate keys were deleted), fixed column bases, tops tied by the plate, top rotation restraint per frame_upper.top_restraint_min (premise) and per the drawn plate (frame_upper.top_restraint_plate)", source: "frame_upper.member_I, member_E, top_restraint_min, top_restraint_plate, column lengths", needs_drawing: false}
+  - {id: s6_guide_deflection, text: "Ring deflection at the nut under 100 N lateral at every pose capture_end to park, governing at park, steel-tube columns with fixed bases and tops welded into the box tie ring: the lateral term gates at 0.30 = min(0.79, ring.nut_float - guide.e_align) (Sean addendum after P2f2, Lateral term only): 0.263 at park at the drawn box ring (frame_upper.top_restraint_plate 5.12e8 N mm/rad per top, Designer P2f2 sign-off R5), 0.222 with the tops fixed (hand 0.217 / 0.221 at the park ring height, member-top 0.227 / 0.232); the torque term 0.058 / 0.059 is reported beside it (rule sum 0.321 at the box ring, 0.275 / 0.280 fixed); premise: column top rotation restraint at least frame_upper.top_restraint_min 2.47e8 per top (S6-8 premise 2); the retired 10 mm plate gave 7.62e6 and 0.634 (Designer P2f2 sign-off R5); 30-6060 models reported: Designer 1.117 / 1.208, Loftsman tied tops 0.112 / 0.169; rail and carriage compliance not counted", source: "frame_upper.member_I, member_E, member_I_6060, member_E_6060, member_I_designer, column lengths; S6-8", needs_drawing: true}
+  - {id: s6_frame_sway, text: "Frame top sway under 100 N, steel tube 60 x 60 x 4, I 4.707e5, E 200000 (frame_upper.member_I, member_E as loaded after the duplicate keys were deleted), fixed column bases, tops welded into the box tie ring, top rotation restraint per frame_upper.top_restraint_min (premise) and per the drawn box ring (frame_upper.top_restraint_plate 5.12e8)", source: "frame_upper.member_I, member_E, top_restraint_min, top_restraint_plate, column lengths", needs_drawing: false}
   - {id: s6_coax_a, text: "Coaxiality basis (a) 0.0498 against 0.047 (reported only, R10); closes at roller band roundness plus set residual <= 0.017", source: "Quinn 12.1 feasibility", needs_drawing: false}
-  - {id: s6_highest, text: "Highest moving point at load and park: 2041.25 z_S (iris pinion tip), +41.25 over the soft 2000, accepted by Quinn (R9); 2046.25 at the top stop (overtravel 5); frame top (tie plate) 2057.40 z_S", source: "drawn extents (check_stack, parts only)", needs_drawing: true}
-  - {id: s6_members_stock, text: "Columns: steel tube 60 x 60 x 4, a, b 1975.40 and c 1987.40 long, one 6 m length (41.8 kg, fixed); tie plate 4.76 kg; the 30-6060 on hand (longest 1540) is not needed for the columns (Design Note 37 C4 closes on bought tube)", source: "frame_upper.member_length, member_length_rail, top_tie_z, member_material; params stock.on_hand", needs_drawing: false}
+  - {id: s6_highest, text: "Highest moving point at load and park: 2041.25 z_S (iris pinion tip), +41.25 over the soft 2000, accepted by Quinn (R9); 2046.25 at the top stop (overtravel 5); frame top (box tie ring top) 2097.40 z_S (Designer P2f2 sign-off R5; the hoist clears it, operator task)", source: "drawn extents (check_stack, parts only)", needs_drawing: true}
+  - {id: s6_members_stock, text: "Columns: steel tube 60 x 60 x 4, a, b 1975.40 and c 1987.40 long, one 6 m length (41.8 kg, fixed), three 60 x 60 x 4 stubs 40 long (120 offcut); box tie ring 16.85 kg (frame_upper.tie_box_mass, Designer P2f2 sign-off R5); the 30-6060 on hand (longest 1540) is not needed for the columns (Design Note 37 C4 closes on bought tube)", source: "frame_upper.member_length, member_length_rail, top_tie_z, member_material; params stock.on_hand", needs_drawing: false}
   - {id: s6_W, text: "Moving mass W itemised (S3 load_cases.W_kg: 71.32 kg = 50.10 drill and ring side + stabilizer 4.17 + hanger 17.06); lift torque per screw at Tr14x3: static 0.342 / 0.420, capture lift 0.392 / 0.481 N m (mu 0.15 / 0.20) against the NEMA 17 holding 0.6 N m; the speed basis is S3 RPT lift_pullout", source: "S3 load table; Loftsman 1.5 (a) 2.1; Systems Engineer 1.5 (b) lift table method", needs_drawing: false}
   - {id: s6_f6, text: "F6 eye limits at start and capture_end with the stabilizer ring (axis 1.12 / 0.47 m z_S, rim 1.37 / 0.72 m); T2-a by a camera on the stabilizer ring (Design Note 37 A13)", source: "Designer 1.5 (a) section 6; drawn stabilizer ring", needs_drawing: true}
-  - {id: s6_clearances, text: "Least clearances: cap to ring bore 12.00, drill pinion toe to cap 19.72, ring rim to member 14.00, head top to stabilizer 8.50, bevel heel to inner plate 10.51, ear to rail 13.00, pad to ring ear a 14.43 and to housing a 46.62 (theta 176, width 40), descent arm to bracket_anchor_a 10.00, struts to lift motors 14.30 (swept), strut to carrier z gap 10.00, stop overtravel 5.00, tie-plate clearance 10.00 at the stop, 15.00 at park", source: "drawn (K7 measure)", needs_drawing: true}
+  - {id: s6_clearances, text: "Least clearances: cap to ring bore 12.00, drill pinion toe to cap 19.72, ring rim to member 14.00, head top to stabilizer 8.50, bevel heel to inner plate 10.51, ear to rail 13.00, pad to ring ear a 14.43 and to housing a 46.62 (theta 176, width 40), descent arm to bracket_anchor_a 10.00, struts to lift motors 14.30 (swept), strut to carrier z gap 10.00, stop overtravel 5.00, box-ring underside clearance 10.00 at the stop, 15.00 at park", source: "drawn (K7 measure)", needs_drawing: true}
 reported:
   - "the reported_items above (RPT); no threshold, never asserted"
 
@@ -152,13 +152,13 @@ not_drawn:
   - {part: "screw a, b sets, members a, b", omit: off_plane, reason: "plan inset draws screws, housings and members; side and section in S1, S2, S3"}
   - {part: "nut shoulder screws, guide bearing, power-off hold callout", omit: off_plane, reason: "drawn in S3 r10 at the S3 scale (Designer 1.5 (b) FIX 13 (b))"}
   - {part: "NEMA 17 shaft", omit: off_plane, reason: "inside the coupling hub (Designer 1.5 (b) FIX 13 (e))"}
-  - {part: "rails, carriages, ring ears, tie plate", omit: off_plane, reason: "rail c on the column c side face in front of the plane; the plan inset draws all three, the tie plate as its annulus; elevations in S1"}
+  - {part: "rails, carriages, ring ears, box tie ring", omit: off_plane, reason: "rail c on the column c side face in front of the plane; the plan inset draws all three, the box tie ring as its annulus; elevations in S1"}
   - {part: "ear flexures (two spring-steel blades per ear)", omit: off_plane, reason: "below the inset scale (Designer 1.5 (b) FIX 5)"}
   - {part: "stabilizer rollers a, b and roller carriers a, b", omit: off_plane, reason: "theta 30 and 150, in front of / beyond the plane; plan inset"}
   - {part: "eccentric studs and lock nuts; 2 x M6 fitted shoulder screws per roller carrier", omit: off_plane, reason: "inside the carrier at the Axes 2 scale (Designer 1.5 (b) FIX 13 (f); P2 re-check R1)"}
   - {part: "hanger clevis tabs, pins, node blocks (steel 30 x 40 x 20 under each bottom clevis, hanger.node_block_height)", omit: deferred, owner: "The Designer (designed-hanger revision, Design Note 37 A12)", reason: "stand-in struts only (callout_hanger); the strut bottom ends are drawn at the node-block top (Designer P2 re-check R1)"}
   - {part: "base parts (core, collet, receiver, plate, frame)", omit: deferred, owner: "S3 r10 and S4 r3 (S6-5 reads their records)", reason: "below Axes 2; the stall-down chain reads the S3 and S4 records for the base routes"}
-figure_note: "Not drawn: pinion sets a and b (plan inset); 72 race balls and 10 flange bolts off the plane; support-box side plates and foot bolts; PSRU internals (Quinn 12.1 back_cap_section.png); iris, spider and spider-to-inner-barrel joint (other developer, Quinn note 7); nut shoulder screws, guide bearing and hold callout (S3); NEMA 17 shaft; screw a, b sets, members a, b, rails, carriages, ring ears, ear flexures, tie plate, rollers and roller carriers a, b (plan inset); eccentric studs and carrier shoulder screws; hanger nodes and node blocks; base parts (S3, S4). Hanger: hexapod stand-in (The Designer), stiffness DERIVED struts only 28.72 N/um. Hatch: aluminium ||, steel ++, bronze xx, brass //, plastic --, extrusion ** (legend)."
+figure_note: "Not drawn: pinion sets a and b (plan inset); 72 race balls and 10 flange bolts off the plane; support-box side plates and foot bolts; PSRU internals (Quinn 12.1 back_cap_section.png); iris, spider and spider-to-inner-barrel joint (other developer, Quinn note 7); nut shoulder screws, guide bearing and hold callout (S3); NEMA 17 shaft; screw a, b sets, members a, b, rails, carriages, ring ears, ear flexures, box tie ring, rollers and roller carriers a, b (plan inset); eccentric studs and carrier shoulder screws; hanger nodes and node blocks; base parts (S3, S4). Hanger: hexapod stand-in (The Designer), stiffness DERIVED struts only 28.72 N/um. Hatch: aluminium ||, steel ++, bronze xx, brass //, plastic --, extrusion ** (legend)."
 
 part_list:   # detail 1 common (b): every part a shape string names, with its row or its not_drawn entry (Designer 1.5 (b) sign-off part list)
   - {part: "back cap with dowels, barrel socket, bore D141, PSRU block", row: "back_cap (sub-artists dowels, psru)"}
@@ -171,7 +171,7 @@ part_list:   # detail 1 common (b): every part a shape string names, with its ro
   - {part: "outer barrel, PTFE sleeve, inner barrel (other developer), head with cutter ticks, stall-down reaction arrow", row: "drill_tube, sleeve, inner_barrel, drill_head (sub-artist ticks), load_stall_down"}
   - {part: "stabilizer ring with pockets, roller c (section), rollers a, b (inset), roller carriers", row: "stabilizer_ring, roller_a, roller_b, roller_c, roller_carrier_a, roller_carrier_b, roller_carrier_c"}
   - {part: "hanger struts (six, stand-in)", row: "hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30"}
-  - {part: "plan inset: bevels, six pinions, boxes, motors, lobes, screws, housings, members, rails, carriages, ears, tie posts, tie plate, rollers, carriers, struts; lift motors, anchor blocks, descent arm, post and pad (X1 shared, swept against the struts)", row: "inset_plan rows; liftmotor_a/_b/_c, anchor_a/_b/_c, descent_arm, descent_stop_post, descent_stop"}
+  - {part: "plan inset: bevels, six pinions, boxes, motors, lobes, screws, housings, members, rails, carriages, ears, column-top stubs, box tie ring, rollers, carriers, struts; lift motors, anchor blocks, descent arm, post and pad (X1 shared, swept against the struts)", row: "inset_plan rows; liftmotor_a/_b/_c, anchor_a/_b/_c, descent_arm, descent_stop_post, descent_stop"}
   - {part: "drill axis; callouts (other developer, cutter joint, hanger stand-in)", row: "drill_axis, callout_iris, callout_cutter_joint, callout_hanger"}
 
 # Neighbour groups (sketch_loader.expand_neighbour_groups).
@@ -1991,7 +1991,7 @@ features:
     axes: [inset_plan]
   - id: tie_post_a
     name: top-tie post
-    shape: upper length of steel-tube column a (one tube with the member row) above the top-guide arm to the tie plate underside; one 6 m length cuts all three columns (Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4)
+    shape: 'upper length of steel-tube column a (one tube with the member row) above the top-guide arm to the box tie ring underside, butt-welded all round to the bottom-flange underside; a 60 x 60 x 4 stub 40 long inside the box over the column, welded to both flanges (in the box row); one 6 m length cuts all three columns (Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4; Designer P2f2 sign-off R5)'
     kind: prism
     axis: Z
     projection: rectangle
@@ -2000,7 +2000,7 @@ features:
     place: {r_in: frame_upper.radius - profile.width / 2, r_out: frame_upper.radius + profile.width / 2, theta: 'jackscrew.angle[1]', half_width: profile.width / 2, footprint: radial}
     label: null
     neighbours:
-    - {id: top_tie_plate, class: C, g_min: 0, source: plate on the column top}
+    - {id: top_tie_plate, class: C, g_min: 0, source: 'column top butt-welded to the bottom-flange underside (Designer P2f2 sign-off R5)'}
     sense: []
     chain: [lateral]
     moves: false
@@ -2056,7 +2056,7 @@ features:
     axes: [inset_plan]
   - id: tie_post_b
     name: top-tie post
-    shape: upper length of steel-tube column b (one tube with the member row) above the top-guide arm to the tie plate underside; one 6 m length cuts all three columns (Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4)
+    shape: 'upper length of steel-tube column b (one tube with the member row) above the top-guide arm to the box tie ring underside, butt-welded all round to the bottom-flange underside; a 60 x 60 x 4 stub 40 long inside the box over the column, welded to both flanges (in the box row); one 6 m length cuts all three columns (Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4; Designer P2f2 sign-off R5)'
     kind: prism
     axis: Z
     projection: rectangle
@@ -2065,7 +2065,7 @@ features:
     place: {r_in: frame_upper.radius - profile.width / 2, r_out: frame_upper.radius + profile.width / 2, theta: 'jackscrew.angle[0]', half_width: profile.width / 2, footprint: radial}
     label: null
     neighbours:
-    - {id: top_tie_plate, class: C, g_min: 0, source: plate on the column top}
+    - {id: top_tie_plate, class: C, g_min: 0, source: 'column top butt-welded to the bottom-flange underside (Designer P2f2 sign-off R5)'}
     sense: []
     chain: [lateral]
     moves: false
@@ -2121,7 +2121,7 @@ features:
     axes: [inset_plan]
   - id: tie_post_c
     name: top-tie post
-    shape: upper length of steel-tube column c (one tube with the member row) above the top-guide arm to the tie plate underside; one 6 m length cuts all three columns (Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4)
+    shape: 'upper length of steel-tube column c (one tube with the member row) above the top-guide arm to the box tie ring underside, butt-welded all round to the bottom-flange underside; a 60 x 60 x 4 stub 40 long inside the box over the column, welded to both flanges (in the box row); one 6 m length cuts all three columns (Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4; Designer P2f2 sign-off R5)'
     kind: prism
     axis: Z
     projection: rectangle
@@ -2130,29 +2130,33 @@ features:
     place: {r_in: frame_upper.radius - profile.width / 2, r_out: frame_upper.radius + profile.width / 2, theta: 'jackscrew.angle[2]', half_width: profile.width / 2, footprint: radial}
     label: null
     neighbours:
-    - {id: top_tie_plate, class: C, g_min: 0, source: plate on the column top}
+    - {id: top_tie_plate, class: C, g_min: 0, source: 'column top butt-welded to the bottom-flange underside (Designer P2f2 sign-off R5)'}
     sense: []
     chain: [lateral]
     moves: false
     axes: [inset_plan]
   - id: top_tie_plate
-    name: tie plate
-    shape: 6061-T6 tie plate, annulus r 200 to 310, 10 thick, bolted to the three steel-tube column tops; underside frame_upper.top_tie_z (support-box tops at park + top-stop overtravel 5 + 10); the drill passes the opening D400 (31.7 a side); frame top 2057.40 z_S (Design Note 37 B2; Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 3)
+    name: box tie ring
+    shape: 'S355 welded box tie ring, annulus r 200 to 310, 50 high: bottom and top flanges 5 thick (laser-cut annuli), webs 3 thick at r 200 to 203 and r 307 to 310 (closed section, continuous fillet welds); underside frame_upper.top_tie_z (support-box tops at park + top-stop overtravel 5 + 10; clearances 10.00 at the stop, 15.00 at park unchanged); column tops butt-welded to the bottom-flange underside with a 60 x 60 x 4 stub inside the box over each column (rows tie_post_x); the drill passes the opening D400 (31.7 a side); frame top 2097.40 z_S; 16.85 kg, fixed, outside W; per-top restraint 5.12e8 N mm/rad (Designer P2f2 sign-off R5; Design Note 37 addendum after the P2f2 sign-offs, Adopt box ring)'
     kind: plate
     axis: Z
     projection: rectangle
-    keys: [frame_upper.top_tie_z, frame_upper.tie_plate_r_in, frame_upper.tie_plate_r_out, frame_upper.tie_plate_thickness]
-    z_rule: {z_min: frame_upper.top_tie_z, z_max: frame_upper.top_tie_z + frame_upper.tie_plate_thickness}
+    keys: [frame_upper.top_tie_z, frame_upper.tie_plate_r_in, frame_upper.tie_plate_r_out, frame_upper.tie_box_height, frame_upper.tie_flange_thickness, frame_upper.tie_web_thickness]
+    z_rule: {z_min: frame_upper.top_tie_z, z_max: frame_upper.top_tie_z + frame_upper.tie_box_height}
     place: {r_in: 0, theta: 0, half_width: frame_upper.tie_plate_r_out, footprint: round}
-    label: {text: tie plate underside z_A, key: frame_upper.top_tie_z, fmt: .2f}
+    label: {text: box tie ring underside z_A, key: frame_upper.top_tie_z, fmt: .2f}
     neighbours:
-    - {id: tie_post_a, class: C, g_min: 0, source: plate on the column top}
-    - {id: tie_post_b, class: C, g_min: 0, source: plate on the column top}
-    - {id: tie_post_c, class: C, g_min: 0, source: plate on the column top}
+    - {id: tie_post_a, class: C, g_min: 0, source: 'column top butt-welded to the bottom-flange underside'}
+    - {id: tie_post_b, class: C, g_min: 0, source: 'column top butt-welded to the bottom-flange underside'}
+    - {id: tie_post_c, class: C, g_min: 0, source: 'column top butt-welded to the bottom-flange underside'}
     sense: []
     chain: []
     moves: false
-    section: [frame_upper.tie_plate_r_in, frame_upper.tie_plate_r_out]
+    section:
+    - [frame_upper.tie_plate_r_in, frame_upper.tie_plate_r_out, frame_upper.top_tie_z, frame_upper.top_tie_z + frame_upper.tie_flange_thickness]
+    - [frame_upper.tie_plate_r_in, frame_upper.tie_plate_r_out, frame_upper.top_tie_z + frame_upper.tie_box_height - frame_upper.tie_flange_thickness, frame_upper.top_tie_z + frame_upper.tie_box_height]
+    - [frame_upper.tie_plate_r_in, frame_upper.tie_plate_r_in + frame_upper.tie_web_thickness, frame_upper.top_tie_z + frame_upper.tie_flange_thickness, frame_upper.top_tie_z + frame_upper.tie_box_height - frame_upper.tie_flange_thickness]
+    - [frame_upper.tie_plate_r_out - frame_upper.tie_web_thickness, frame_upper.tie_plate_r_out, frame_upper.top_tie_z + frame_upper.tie_flange_thickness, frame_upper.top_tie_z + frame_upper.tie_box_height - frame_upper.tie_flange_thickness]
     axes: [inset_plan]
   - id: liftmotor_a
     name: "NEMA 17 lift motor"
@@ -2365,7 +2369,7 @@ s6_checks:
     hand_values: {drill_apex_miss: 0.00, iris_apex_miss: 0.00, tan_pitch: 6.000, source: "Loftsman 1.5 (a) 4.2 (DERIVED)"}
     Z: "fixture from the spec as drawn"
     B: ["gear and pinion pitch angles swapped (tan 0.1667, 97.2 percent off)", "iris bevel drawn teeth down", "gear.toe_tip_above_tip moved 1 mm (tip-line apex miss 5.68)"]
-    apex_estimates: "three per set, each against gear.apex_above_tip / gear.iris_apex_above_tip within 0.5: (i) the gear tip line through the drawn tooth corners (gear.toe_tip_r, gear.heel_tip_r, toe and heel tip z) extended to r = 0; (ii) the gear pitch line through (gear.pitch_diameter / 2, heel pitch z) at gear.pitch_angle; (iii) the pinion pitch block of pinion_c / iris_pinion_c from pinion keys (heel point at gear.pitch_diameter / 2, axis z +- pinion.pitch_diameter / 2, slope tan(pinion.pitch_angle)); estimates (ii) and (iii) never read the apex keys (pitch blocks carry check_against only, Loftsman P2 re-check FIX 3); tan from (ii) against 96 / 16 within 0.5 percent; hand values tip-line apex z_F -31.997 (drill) / 59.906 (iris), pitch apex -32.00 / 59.91, tan 6.000 (Loftsman 1.5 (b) FIX 3)"
+    apex_estimates: "three per set, each against gear.apex_above_tip / gear.iris_apex_above_tip within 0.5: (i) the gear tip line through the drawn tooth corners (gear.toe_tip_r, gear.heel_tip_r, toe and heel tip z) extended to r = 0; (ii) the gear pitch line through (gear.pitch_diameter / 2, heel pitch z) at gear.pitch_angle; (iii) the pinion pitch block of pinion_c / iris_pinion_c from pinion keys (heel point at gear.pitch_diameter / 2, axis z +- pinion.pitch_diameter / 2, slope tan(pinion.pitch_angle)); estimates (ii) and (iii) never read the apex keys (pitch blocks carry check_against only, Loftsman P2 re-check FIX 3); tan from (ii) against 96 / 16 within 0.5 percent; hand values tip-line apex z_F -31.967 (drill) / 59.877 (iris), pitch apex -32.00 / 59.91, tan 6.000 (Loftsman 1.5 (b) FIX 3)"
     source: "Quinn 12.1 handoff H1, H2, H3; Designer 1.5 (a) 7; Loftsman 1.5 (a) 4"
   S6-3:
     name: "torque chain"
@@ -2395,10 +2399,10 @@ s6_checks:
     name: "stall-up chain at the designed top stop"
     chain: stall_up
     stop: {face_ring: "nut_housing_c top annulus r 22.5 to 25 from the screw axis, nut_z + ring.nut_housing_height / 2", face_frame: "stop_sleeve_c lower face, park nut-housing top + jackscrew.top_stop_overtravel", overtravel: "jackscrew.top_stop_overtravel 5.0 (ASSUMED, Designer 1.5 (b) FIX 2)", certifier: "S6 stack park+overtravel (stack of pose park shifted up by the overtravel; Systems Engineer 1.5 (b) FIX 6 (a))"}
-    rule: "chain stall_up closed at the named stop faces at pose park + overtravel; at stop contact every other moving body clears every fixed part by at least g_min (10, seed l.148), the tie plate included; the tie-plate underside is at least the support-box top at park + overtravel + 10 (frame_upper.top_tie_z expr); read at the stack of pose park shifted up by the overtravel"
-    premise: "rule (h): every moving body under the tie-plate footprint clears it at the stop (Designer 1.5 (b) FIX 3)"
+    rule: "chain stall_up closed at the named stop faces at pose park + overtravel; at stop contact every other moving body clears every fixed part by at least g_min (10, seed l.148), the box tie ring included; the box-ring underside is at least the support-box top at park + overtravel + 10 (frame_upper.top_tie_z expr); read at the stack of pose park shifted up by the overtravel"
+    premise: "rule (h): every moving body under the box-ring footprint clears it at the stop (Designer 1.5 (b) FIX 3; box ring Designer P2f2 sign-off R5, underside unchanged)"
     Z: "fixture from the spec"
-    B: ["stop faces removed (first contact is another moving body on the tie plate)", "tie-plate underside at 1981.25 z_A (below the overtravel + 10)"]
+    B: ["stop faces removed (first contact is another moving body on the box tie ring)", "box-ring underside at 1981.25 z_A (below the overtravel + 10)"]
     source: "Quinn 12.1 H12 homing; S3 stall_up; Design Note 37 A10; Designer 1.5 (b) FIX 2, FIX 3; Systems Engineer 1.5 (b) FIX 6"
   S6-7:
     name: "lateral chain"
@@ -2410,16 +2414,16 @@ s6_checks:
   S6-8:
     name: "ring guide displacement gate (premise of the floating-nut S3-2 model)"
     pose: "every pose capture_end to park, governing at park (ring highest on the columns); Sean took 2E, so the 100 N case is not pinned to the severing pose (Systems Engineer 1.5 (b) FIX 8)"
-    rule: "delta_nut = delta_lat(stabilizer.lateral_tip_load at the ring height) + delta_rot(10 N m) x jackscrew.pitch_radius / r_guide at every pose capture_end to park, from the drawn rail and column rows and the declared end fixity (fixed column base, tops tied by the plate), at most min(guide.lateral_allowance, ring.nut_float - guide.e_align); both models computed and reported"
-    premise: "(1) moment-fixed column base (welded foot plate, 4 x M8 into the base frame), frame_upper.member_material (Designer 1.5 (b) FIX 4, rule (h)); (2) column top rotation fixed by the tie: rotational stiffness per column top at least frame_upper.top_restraint_min (2.47e8 N mm/rad for the lateral term 0.300 at park; Sean: about 2.4e8), gated with its own Z and B; against the rule quantity (lateral + torque term 0.058) the top needs 1.11e9, sent to Sean (Sean addendum after P2r: Gate top restraint; Systems Engineer P2 re-check N3); the drawn 10 mm tie plate gives frame_upper.top_restraint_plate 1.07e7 and fails the premise: tie plate and top joint returned to the Designer with a dry run, to Sean if no practical plate reaches it"
+    rule: "delta_nut = delta_lat(stabilizer.lateral_tip_load at the ring height) + delta_rot(10 N m) x jackscrew.pitch_radius / r_guide at every pose capture_end to park, from the drawn rail and column rows and the declared end fixity (fixed column base, tops welded into the box tie ring); the lateral term delta_lat gates at most min(guide.lateral_allowance, ring.nut_float - guide.e_align); the torque term and the rule sum are reported beside it (Sean addendum after P2f2, Lateral term only); both models computed and reported"
+    premise: "(1) moment-fixed column base (welded foot plate, 4 x M8 into the base frame), frame_upper.member_material (Designer 1.5 (b) FIX 4, rule (h)); (2) column top rotation fixed by the tie: rotational stiffness per column top at least frame_upper.top_restraint_min (2.47e8 N mm/rad for the lateral term 0.300 at park; Sean: about 2.4e8; 2.469e8 by the Loftsman closed-form solve, Loftsman P2f2 sign-off), gated with its own Z and B on the lateral term only (Sean addendum after P2f2); the drawn box tie ring (S355, 50 high, flanges 5, webs 3, column tops welded with stubs) gives frame_upper.top_restraint_plate 5.12e8 per top, lateral term 0.263 (Designer P2f2 sign-off R5; Design Note 37 addendum after the P2f2 sign-offs, Adopt box ring)"
     models:
-      designer_steel_tube: {value_mm: "rule quantity at the park ring height 0.275 (L 1975.40) / 0.280 (L 1987.40) = lateral 0.217 / 0.221 + torque term 0.058 / 0.059; member-top lateral term 0.227 / 0.232", tag: DERIVED, basis: "Designer 1.5 (b) FIX 4: steel tube 60 x 60 x 4, I 4.707e5, E 200000 (as loaded after the duplicate frame_upper keys were deleted), three fixed-guided columns, tops tied, top rotation fixed (premise 2); governing; Loftsman P2 re-check FIX 8"}
-      drawn_tie_plate: {value_mm: "lateral term at park 0.613 at the plate estimate 1.07e7, 0.580 at 1.6e7, 0.700 free; 0.302 at 2.4e8, 0.222 fixed", tag: DERIVED, basis: "Systems Engineer P2 re-check N3 FE (p2rs/s68.py), reproduced at P2f2; fails 0.30: returned"}
+      designer_steel_tube: {value_mm: "lateral term at the park ring height 0.217 (L 1975.40) / 0.221 (L 1987.40) with the tops fixed (FE 0.222), gated at 0.30; torque term 0.058 / 0.059 reported beside it (sum 0.275 / 0.280); member-top lateral term 0.227 / 0.232", tag: DERIVED, basis: "Designer 1.5 (b) FIX 4: steel tube 60 x 60 x 4, I 4.707e5, E 200000 (as loaded after the duplicate frame_upper keys were deleted), three fixed-guided columns, tops tied, top rotation fixed (premise 2); governing; Loftsman P2 re-check FIX 8"}
+      drawn_box_ring: {value_mm: "lateral term at park 0.263 at the box ring 5.12e8 (rule sum 0.321 with the torque term 0.058, reported); 0.300 at 2.47e8 (premise floor), 0.302 at 2.4e8, 0.222 fixed, 0.700 free; retired 10 mm plate 7.62e6 at 0.634", tag: DERIVED, basis: "Designer P2f2 sign-off R5 (3D FE tie3d.py / box.py, kt_eq); Systems Engineer P2 re-check N3 FE form, reproduced by checks_s6.guide_lateral at 1.5 (c)"}
       designer_6060_reported: {value_mm: "1.117 (L 1923.5) / 1.208 (L 2039.25) at the worst station with the torque term; member top 1.395 / 1.663", tag: DERIVED, basis: "Loftsman 1.5 (b) FIX 8, I 2.6e5, E 69000 (retired column form)"}
       loftsman_tied_tops: {value_mm: "0.112 (3 rails) / 0.169 (2 rails)", tag: DERIVED, basis: "Loftsman 1.5 (a) 5.1, reported only: the tie is not braced to ground"}
       limit_mm: {value: "min(0.79, 0.5 - 0.2) = 0.30", tag: "DERIVED from ASSUMED inputs"}
-    Z: "fixture from the spec (steel-tube columns, fixed bases, top restraint frame_upper.top_restraint_min)"
-    B: ["column base pinned (about 4x deflection)", "30-6060 columns (1.117 against 0.30)", "tie as a pin, free top rotation (0.700 against 0.30)", "top restraint frame_upper.top_restraint_plate 1.07e7 (0.613 against 0.30)"]
+    Z: "fixture from the spec (steel-tube columns, fixed bases, the drawn box ring frame_upper.top_restraint_plate 5.12e8: lateral term 0.263; premise floor frame_upper.top_restraint_min 2.47e8: 0.300)"
+    B: ["column base pinned (about 4x deflection)", "30-6060 columns (1.117 against 0.30)", "tie as a pin, free top rotation (0.700 against 0.30)", "retired 10 mm plate, top restraint 7.62e6 (0.634 against 0.30)", "box ring joint S_j 2e8, kt_eq 1.62e8 (0.331 against 0.30; Designer P2f2 sign-off R5)"]
     source: "12.1b finding 7; Design Notes 31 floating-nut premise; rule (h); Design Note 37 B2 and addendum (columns; Gate top restraint after P2r); Designer 1.5 (b) FIX 4; Loftsman 1.5 (b) FIX 8, P2 re-check FIX 8, N1; Systems Engineer 1.5 (b) FIX 8, P2 re-check N2, N3"
   S6-9:
     name: "iris chain to the spider-face interface"
@@ -2591,8 +2595,8 @@ chains:
     - {pair: [rail_c, frame_upper_c], kind: fastened, branch: force, certifiers: ["S6 rail_c|frame_upper_c (inset)"]}
     - {pair: [frame_upper_c, base_frame], kind: fastened, branch: force, certifiers: ["S2 record frame_upper_c|base_frame", "S3 record frame_upper_c|base_frame"], note: "fixed column base (S6-8 premise 1); the tie plate is a parallel member, not ground"}
     - {pair: [base_frame, base_plate], kind: face_record, branch: force, certifiers: ["S1 record base_plate|base_frame", "S2 record base_plate|base_frame"]}
-    - {pair: [base_plate, receiver], kind: fastened, branch: force, certifiers: ["declared: 4 x M5 on PCD 180, off the plane (Design Notes 32)"], note: "as the torque chain"}
-    - {pair: [receiver, collet], kind: declared, branch: force, certifiers: ["declared: collet foot key at theta 37, not drawn (S4 figure note); Step 2 bolt / key row"], note: "as the torque chain"}
+    - {pair: [base_plate, receiver], kind: fastened, branch: force, certifiers: ["declared: 4 x M5 on PCD 180, off the plane (Design Notes 32)"], note: "radial load on the 4 x M5 clamp friction until the 0.20 spigot gap (S4 receiver_spigot) closes (Systems Engineer P2f2 N6)"}
+    - {pair: [receiver, collet], kind: face_record, branch: force, certifiers: ["S4 record collet|receiver (register bore, radial)"], note: "a radial 100 N goes through the collet in the receiver register bore (receiver.register_bore_radius, S4); the foot key reacts the moment about Z only (Systems Engineer P2f2 N6)"}
     - {pair: [collet, core_750], kind: declared, branch: force, route: long_core, certifiers: ["S3 record core_750|collet"], note: "radial grip (as torque)"}
     - {pair: [core_750, drill_head], kind: declared, branch: force, route: long_core, certifiers: ["declared: 100 N lateral reaction at the kerf (severing)"]}
     - {pair: [collet, carrier], kind: declared, branch: force, route: short_core, certifiers: ["S4 record carrier|collet"]}

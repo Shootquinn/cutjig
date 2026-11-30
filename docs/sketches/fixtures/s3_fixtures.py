@@ -105,7 +105,7 @@ def _draw_section_row(ax, P, spec, stack, pid, row):
     if kind == "arrow":
         us = P.get("jackscrew.pitch_radius") * check_stack.sind(P.get("jackscrew.angle")[2])
         d = next((p["dir"] for p in row.get("sense") or [] if p.get("pred") == "points"), "+Z")
-        if fid == "load_cut":
+        if fid in ("load_cut", "load_stall_down"):   # 1.5 (c): the stall-down reaction arrow on the axis (Design Note 37 A4)
             _arrow(ax, fid, (0.0, z0), (0.0, z1))
         elif d == "apart":
             zm = (z0 + z1) / 2
@@ -481,9 +481,10 @@ def s3_1_b1():
 
 
 def s3_1_b2():
-    """S3-1 B: the cut arrow drawn pointing down (-Z): the cut-case sign of the load reversed."""
+    """S3-1 B: the stall-down reaction arrow drawn pointing down (-Z): the sign of the stall-down load reversed (1.5 (c),
+    re-based from the retired cut arrow load_cut, Design Note 37 A4)."""
     def m(fig, ax, axi, *a):
-        art = sc.tagged(ax)["load_cut"][0]
+        art = sc.tagged(ax)[_row_arrow(spec_s3())][0]
         (x0, y0), (x1, y1) = art._posA_posB
         art.set_positions((x1, y1), (x0, y0))
     return s3_ctx(mutate=m)
@@ -1119,17 +1120,11 @@ def s3_3_pose_only():
 
 
 def s3_3_veto_pair():
-    """S3-3 B (LF FIX 1; redefined at 1.3 P6 for Design Notes 32, Designer receiver shoulder section 2): the shoulder seat
-    face 1 above the plate top (receiver.shoulder_z 13) with chains a and b certified by "S1 base_plate|receiver C" only,
-    fresh records: the section reads receiver|base_plate open (F), so the pair is open in chains c, a and b."""
-    t = _new_tmp()
+    """S3-3 B (LF FIX 1; redefined at 1.3 P6 for Design Notes 32; 1.5 (c) local segment, Design Note 37 B1): the shoulder
+    seat face 1 above the plate top (receiver.shoulder_z 13): the section reads receiver|base_plate open (F), so the pair
+    is open in chains c, a and b (the S1 record certifier of chains a, b is gone with B1)."""
     sp = _live_specs()
-    for ch in ("a", "b"):
-        for link in sp["s3"]["chains"][ch]:
-            if link["pair"] == ["receiver", "base_plate"]:
-                link["certifiers"] = ["S1 base_plate|receiver C"]
-                link["kind"] = "face_record"   # 1.3 (h) r2: a record-only face (the kind lint holds a face link to S3)
-    return s3_ctx(spec=sp["s3"], values={"receiver.shoulder_z": 13}, records=_records_dir(t), specs=sp)
+    return s3_ctx(spec=sp["s3"], values={"receiver.shoulder_z": 13}, specs=sp)
 
 
 def s3_3_true_cut():
@@ -1142,17 +1137,21 @@ def s3_3_true_cut():
 
 
 def s3_3_face_corner():
-    """S3-3 B (LF FIX 2): the anchor cover pieces (bottom at 348 z_S) drawn with the bore widened to the bearing OD, so
-    the cover meets the bearing top at u -173 and -147 only."""
-    def m(fig, ax, axi, *a):
+    """S3-3 B (LF FIX 2): the anchor cover pieces whose bottom is the named face (jackscrew.anchor_bearing_z +
+    jackscrew.anchor_bearing_width) drawn with the bore widened to the bearing OD, so the cover meets the bearing top at
+    its corners only (1.5 (c): positions from the keys, the pre-1.5 literals 348 / -173 / -147 retired)."""
+    def m(fig, ax, axi, P, spec, stack, pid):
+        z = P.get("jackscrew.anchor_bearing_z") + P.get("jackscrew.anchor_bearing_width") + P.get("jig.datum_a_above_floor")
+        uc = P.get("jackscrew.pitch_radius") * check_stack.sind(P.get("jackscrew.angle")[2])
+        rb = P.get("jackscrew.anchor_bearing_od") / 2
         for art in sc.tagged(ax)["anchor_c"]:
-            if abs(art.get_y() - 348.0) <= 1e-6:
+            if hasattr(art, "get_y") and abs(art.get_y() - z) <= 1e-6:
                 x0, x1 = art.get_x(), art.get_x() + art.get_width()
-                if x1 <= -160:
-                    art.set_width(-173.0 - x0)
+                if x1 <= uc:
+                    art.set_width(uc - rb - x0)
                 else:
-                    art.set_x(-147.0)
-                    art.set_width(x1 + 147.0)
+                    art.set_x(uc + rb)
+                    art.set_width(x1 - (uc + rb))
     return _s3_3_ctx(mutate=m)
 
 
@@ -1612,3 +1611,53 @@ def k4_start_label_wrong():
     t = next(x for x in ax.texts if x.get_gid() == "label:nut_station_start")
     t.set_text(t.get_text().replace("1030.84", "1020.84"))
     return c
+
+
+# ======================================================================== 1.5 (c) red-first (S3 re-base, Design Note 37 A4, B1)
+# research/sean/cr_scratch/step1.5_engineer_redfirst.md: S3-1 case-flag lint, S3-2 cap_key (Systems Engineer P2 re-check
+# N4), S3-3 local segment (Design Note 37 B1). Each B run on the pre-change checks_s3.py first.
+
+def spec_s3():
+    return load_spec(S3_SPEC)
+
+
+def _row_arrow(spec):
+    return spec["s3_checks"]["S3-1"]["load_arrow"]
+
+
+def s3_1_b3():
+    """S3-1 B (case-flag lint, Design Note 37 A4): the stall_down case with neither s3_1 nor s3_2."""
+    def mut(sp):
+        c = next(c for c in sp["load_cases"]["cases"] if c["id"] == "stall_down")
+        c.pop("s3_1", None)
+        c.pop("s3_2", None)
+    return s3_ctx(spec_mut=mut)
+
+
+def s3_2_cap_absent():
+    """S3-2 B1 cap_key (Systems Engineer P2 re-check N4): liftmotor.stall_torque_up absent from the overlay."""
+    c = s3_ctx(spec_mut=lambda sp: None)
+    c.P.leaves.pop("liftmotor.stall_torque_up", None)
+    c.P.overlay.pop("liftmotor.stall_torque_up", None)
+    return c
+
+
+def s3_2_cap_equal():
+    """S3-2 B2 cap_key: liftmotor.stall_torque_up 0.6, equal to liftmotor.holding_torque (no homing cap)."""
+    return s3_ctx(values={"liftmotor.stall_torque_up": 0.6})
+
+
+def s3_3_record_cert():
+    """S3-3 B (Design Note 37 B1, local segment): chain c base_plate|base_frame certified by "S1 record base_plate|base_frame"
+    (a record certifier in a local segment is a spec error)."""
+    sp = _live_specs()
+    lk = next(l for l in sp["s3"]["chains"]["c"] if l["pair"] == ["base_plate", "base_frame"])
+    lk["certifiers"] = ["S1 record base_plate|base_frame"]
+    return s3_ctx(spec=sp["s3"], specs=sp)
+
+
+def s3_3_local_z():
+    """S3-3 Z (local segment): the signed spec drawn faithfully, no records directory (S3 reads no record)."""
+    sp = _live_specs()
+    t = _new_tmp()   # an empty records directory: a record read would find nothing
+    return s3_ctx(spec=sp["s3"], specs=sp, records=Path(t))

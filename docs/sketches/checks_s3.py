@@ -78,11 +78,16 @@ def _run(cid, fn, ctx):
 # ---------------------------------------------------------------- arithmetic from the keys (no drawing)
 
 def loads(P, spec):
-    """Load cases, F_stall, eta and thread angles from the overlay (spec load_cases, s3_checks.S3-2). Forces in N."""
+    """Load cases, F_stall, eta and thread angles from the overlay (spec load_cases, s3_checks.S3-2). Forces in N.
+    1.5 (c) (Design Note 37 A3, A4, A8, A9; Sean 1A): the cut case is retired (loads.axial_design is not read);
+    static_lateral = W / n + load_cases.lateral.couple_per_screw (worst screw; the opposite screw W / n - couple);
+    stall_down = F_stall per screw at liftmotor.holding_torque (tension below the nut, S3-1); stall_up = F_stall per
+    screw at s3_checks.S3-2.stall.torque_up (the homing cap). F_stall per screw at torque T = 2 pi T eta / lead."""
     lc = spec["load_cases"]
     g = float(lc["g"])
     W_kg = check_stack.eval_expr(lc["W_kg"], P, {})
     W = W_kg * g
+    side_kg = check_stack.eval_expr(lc["ring_side_kg"], P, {}) if lc.get("ring_side_kg") else None
     c2 = spec["s3_checks"]["S3-2"]
     st = c2["stall"]
     lead, starts = P.get(st["lead"]), P.get(st["starts"])
@@ -90,21 +95,30 @@ def loads(P, spec):
     lam = math.radians(check_stack.eval_expr(st["lead_angle"], P, {})) if st.get("lead_angle") else math.atan(lead / (math.pi * d2))   # 1.3 (h) r5 (N5): the one expression the hold label prints
     half = math.radians(P.get(st["half_angle"]))
     T = P.get(st["torque"])
+    T_up = P.get(st["torque_up"]) if st.get("torque_up") and P.has(st["torque_up"]) else T
     mus = list(P.get(st["mu"]))
     thread = {}
     for mu in mus:
         phin = math.atan(mu / math.cos(half))
         eta = math.tan(lam) / math.tan(lam + phin)
         thread[mu] = {"phi_n_deg": math.degrees(phin), "eta": eta, "F_stall_per_screw": 2 * math.pi * T * eta / (lead / 1000.0),
+                      "F_stall_up_per_screw": 2 * math.pi * T_up * eta / (lead / 1000.0),
                       "eta_back": math.tan(lam - phin) / math.tan(lam)}
     n = P.get("jackscrew.count")
     fst = max(v["F_stall_per_screw"] for v in thread.values())     # governing: low mu (largest stall thrust)
+    fup = max(v["F_stall_up_per_screw"] for v in thread.values())
     core = P.get(c2["core_mass"]) * g    # liftload.core_mass_capture (P2f, Designer 1.3 (b) section 7 item 9)
+    lat = lc.get("lateral") or {}
+    couple = check_stack.eval_expr(lat["couple_per_screw"], P, {}) if lat.get("couple_per_screw") else 0.0
+    couple2 = check_stack.eval_expr(lat["couple_two_screw"], P, {}) if lat.get("couple_two_screw") else 0.0
     per = {"static": W / n, "capture_lift": (W + core) / n, "retract_bind": min((W + P.get("liftload.f_bind")) / n, fst),
-           "cut": (P.get("loads.axial_design") - W) / n, "stall_up": fst}
-    two = {k: v * n / 2 for k, v in per.items() if k != "stall_up"}
-    return {"W_kg": W_kg, "W": W, "lambda_deg": math.degrees(lam), "thread": thread, "per_screw": per, "two_screw": two,
-            "F_stall_max": fst, "lead": lead, "starts": starts, "T": T, "n": n}
+           "static_lateral": W / n + couple, "stall_down": fst, "stall_up": fup}
+    two = {"static": W / 2, "capture_lift": (W + core) / 2, "retract_bind": min((W + P.get("liftload.f_bind")) / 2, fst * n / 2),
+           "static_lateral": W / 2 + couple2}
+    return {"W_kg": W_kg, "W": W, "ring_side_kg": side_kg, "ring_side": side_kg * g if side_kg is not None else None,
+            "lambda_deg": math.degrees(lam), "thread": thread, "per_screw": per, "two_screw": two, "couple_per_screw": couple,
+            "tension_per_screw": couple - W / n, "F_stall_max": fst, "F_stall_up_max": fup, "lead": lead, "starts": starts,
+            "T": T, "T_up": T_up, "n": n}
 
 
 def euler(P, spec, L, K):
@@ -150,25 +164,47 @@ def anchor_line_z(ctx, fid):
 
 # ---------------------------------------------------------------- checks
 
+def case_flag_issues(spec):
+    """1.5 (c) (Design Note 37 A4; Systems Engineer 1.5 (b) FIX 11): every load case carries s3_2: true (compression, S3-2)
+    or a tension segment with s3_1: true (S3-1); both flags are legal only on a case whose segment text names compression
+    and tension (static_lateral, the couple above W / 3); a case with neither fails, s3_1 without a tension segment fails,
+    and static_lateral with a tension leg but s3_2 only fails."""
+    out = []
+    for c in (spec.get("load_cases") or {}).get("cases") or []:
+        cid, f2, f1 = c.get("id"), bool(c.get("s3_2")), bool(c.get("s3_1"))
+        seg = str(c.get("segment_below_nut", ""))
+        if not f2 and not f1:
+            out.append(f"case {cid}: spec error, neither s3_2 nor s3_1 (case-flag lint)")
+        elif f1 and "tension" not in seg:
+            out.append(f"case {cid}: spec error, s3_1 without a tension segment ({seg!r})")
+        elif f2 and f1 and "compression" not in seg:
+            out.append(f"case {cid}: spec error, both flags without a compression and a tension segment")
+        elif f2 and not f1 and "tension" in seg:
+            out.append(f"case {cid}: spec error, a tension segment but s3_1 is not set")
+    return out
+
+
 def s3_1(ctx):
-    """Sign: the screw segment from the nut down to the anchor bearing line is in tension in the cut case at every nut
-    position from the S1 poses: the drawn bearing line (anchor_bearing_c:line) below the nut bottom (check_stack nut_z per
-    pose) and the drawn cut arrow pointing +Z (K8 points form)."""
+    """Sign: the screw segment from the nut down to the anchor bearing line is in tension in the stall-down fault (Design
+    Note 37 A4; was the cut case) at every nut position from the S1 poses: the drawn bearing line (anchor_bearing_c:line)
+    below the nut bottom (check_stack nut_z per pose) and the drawn stall-down reaction arrow (s3_checks.S3-1.load_arrow)
+    pointing +Z (K8 points form); plus the case-flag lint (case_flag_issues)."""
     c = _cfg(ctx, "S3-1")
+    issues = list(case_flag_issues(ctx.spec))
     ax, _ = _ax(ctx)
     _pieces(ctx, c["load_arrow"])
     z_line = anchor_line_z(ctx, c["anchor_line"])
-    issues, worst = [], None
-    for t in sc.points_issues(ax, c["load_arrow"], "+Z"):
-        issues.append(f"cut arrow {c['load_arrow']}: {t}")
+    worst = None
+    for t_ in sc.points_issues(ax, c["load_arrow"], "+Z"):
+        issues.append(f"stall-down arrow {c['load_arrow']}: {t_}")
     for pose in c["nut_positions"]:
         nz = check_stack.to_shop_floor(ctx.stack["poses"][pose]["vars_z_A"]["nut_z"] - ctx.P.get("jackscrew.nut_length") / 2, ctx.P)
         m = nz - z_line
         worst = m if worst is None else min(worst, m)
         if m <= 0:
             issues.append(f"{pose}: nut bottom {nz:.2f} not above the anchor line {z_line:.2f} z_S (compression)")
-    return sc.result("S3-1", not issues, sc._summ(issues) if issues else f"tension segment least {worst:.2f} mm (nut bottom above the anchor line in every pose; cut arrow +Z)",
-                     measured=round(worst, 3), threshold=0, n_issues=len(issues))
+    return sc.result("S3-1", not issues, sc._summ(issues) if issues else f"tension segment least {worst:.2f} mm (nut bottom above the anchor line in every pose; stall-down arrow +Z; case flags set)",
+                     measured=round(worst, 3) if worst is not None else None, threshold=0, n_issues=len(issues))
 
 
 def s3_2(ctx):
@@ -192,6 +228,14 @@ def s3_2(ctx):
     for k, m in margins.items():
         if m < sf:
             issues.append(f"{k}: P_cr {Pcr:.1f} / {ld['per_screw'][k]:.2f} = {m:.2f} < SF {sf}")
+    ck = c.get("cap_key")
+    if ck:   # 1.5 (c) (Sean 1A; Systems Engineer P2 re-check N4): the homing cap is asserted on its own, not by the margin
+        k = ck["key"]
+        hold = ctx.P.get(c["stall"]["torque"])
+        if not ctx.P.has(k):
+            issues.append(f"stall_up cap: {k} absent from the overlay (homing current cap not filed)")
+        elif not ctx.P.get(k) < hold:
+            issues.append(f"stall_up cap: {k} {ctx.P.get(k):g} not below {c['stall']['torque']} {hold:g}")
     least = min(margins.values())
     return sc.result("S3-2", not issues, sc._summ(issues) if issues else
                      f"P_cr {Pcr:.1f} N (K {K}, L_t {L_spec:.2f}); least margin {least:.2f} ({min(margins, key=margins.get)}) against SF {sf}",
@@ -326,6 +370,19 @@ def true_cut_issues(ctx):
     return out
 
 
+def local_segment_issues(chains):
+    """1.5 (c) (Design Note 37 B1): S3-3 is a local segment check. A certifier with the head S1, S2, S4 or S6 (a record or
+    another sketch's figure) is a spec error: S3 carries no certifier edge to another sketch; S6-5 asserts the loop."""
+    out = []
+    for ch, lst in (chains or {}).items():
+        for link in lst:
+            heads = [str(q).split()[0].rstrip(":") for q in link.get("certifiers") or [] if str(q).split()]
+            bad = [h for h in heads if h in ("S1", "S2", "S4", "S6")]
+            if bad:
+                out.append(f"chain {ch}: {link['pair'][0]}|{link['pair'][1]} spec error, certifier {bad[0]} in a local segment (Design Note 37 B1)")
+    return out
+
+
 def _c_range(chains, xc, yc):
     """P5f (Loftsman NOTE 1): the c links between the c counterparts of a link's rows, p(x_c) to p(y_c) - 1 along the
     rows of chain c."""
@@ -359,10 +416,13 @@ def s3_3(ctx):
     sec = _section(ctx)
     k7 = sc.k7(sec)
     s3_tests = [dict(zip(k7.get("test_fields") or sc.K7_TEST_FIELDS, t)) for t in (k7.get("tests") or [])]
-    recs = _records(ctx)
+    local = c.get("form") == "local_segment"   # 1.5 (c) (Design Note 37 B1): no record is read, no record certifier is legal
+    recs = {} if local else _records(ctx)
     import check_sketch as cs
     sym = cs.sym_lint(getattr(ctx, "specs", None))
     issues, listed, n = list(true_cut_issues(ctx)) + link_kind_issues(chains), [], 0
+    if local:
+        issues += local_segment_issues(chains)
     passed = {}
     # P5f (Loftsman FIX 1): the S3 verdict is per pair. A pair any link certifies with "S3 x|y" is judged once by the
     # section (K7 state, named face); a failing verdict opens that pair in every chain where it occurs.
@@ -449,7 +509,7 @@ def s3_3(ctx):
             if not ok:
                 issues.append(f"chain {ch}: {x}|{y} not certified ({'; '.join(why) or 'no certifier'})")
     return sc.result("S3-3", not issues, sc._summ(issues) if issues else
-                     f"{n} chain link(s) closed in the cut case; listed: {'; '.join(listed) or 'none'}",
+                     f"{n} chain link(s) closed in the {c.get('case', 'cut')} case ({c.get('form', 'cross_record')}); listed: {'; '.join(listed) or 'none'}",
                      measured=len(issues), threshold=0, n_issues=len(issues), listed=listed)
 
 
@@ -491,13 +551,29 @@ def reported(ctx):
     th = ld["thread"]
     items["f_stall"] = {"value": "; ".join(f"mu {mu}: {v['F_stall_per_screw']:.2f} per screw, {ld['n'] * v['F_stall_per_screw']:.2f} total, both directions" for mu, v in th.items()),
                         "basis": "2 pi T eta / lead, eta over jackscrew.thread_mu", "tag": "DERIVED"}
-    items["wob_max"] = {"value": "; ".join(f"mu {mu}: {ld['n'] * v['F_stall_per_screw'] + ld['W']:.2f} N" for mu, v in th.items()) + f" against {P.get('loads.axial_design'):g} N",
-                        "basis": f"F_stall total + W ({ld['W_kg']:.2f} kg, {ld['W']:.2f} N)", "tag": "DERIVED"}
+    up_band = sorted(ld["n"] * v["F_stall_up_per_screw"] for v in th.values())
+    dn_band = sorted(ld["n"] * v["F_stall_per_screw"] for v in th.values())
+    items["wob_max"] = {"value": "; ".join(f"mu {mu}: {ld['n'] * v['F_stall_per_screw'] + ld['W']:.2f} N" for mu, v in th.items())
+                        + f" (stall-down obstruction force 3 F_stall + W); stall-up band {up_band[0]:.2f} to {up_band[-1]:.2f} N at T {ld['T_up']:g}, "
+                        f"stall-down band {dn_band[0]:.2f} to {dn_band[-1]:.2f} N at T {ld['T']:g}; Quinn 933 N {933 - up_band[-1]:+.2f} against the stall-up band top",
+                        "basis": f"F_stall total + W ({ld['W_kg']:.2f} kg, {ld['W']:.2f} N); loads.axial_design not read (Design Note 37 A3)", "tag": "DERIVED"}
     lead = ld["lead"] / 1000.0
-    items["lift_torque"] = {"value": "; ".join(f"mu {mu}: cut {ld['per_screw']['cut'] * lead / (2 * math.pi * v['eta']):.3f}, capture lift {ld['per_screw']['capture_lift'] * lead / (2 * math.pi * v['eta']):.3f} N m" for mu, v in th.items()) + f" against {ld['T']} N m",
+    items["lift_torque"] = {"value": "; ".join(f"mu {mu}: static {ld['per_screw']['static'] * lead / (2 * math.pi * v['eta']):.3f}, capture lift {ld['per_screw']['capture_lift'] * lead / (2 * math.pi * v['eta']):.3f} N m" for mu, v in th.items()) + f" against {ld['T']} N m",
                             "basis": "T = F lead / (2 pi eta), per screw", "tag": "DERIVED"}
-    items["kept_axial"] = {"value": f"{P.get('loads.axial_design'):g} N at the cut; " + "; ".join(f"mu {mu}: {ld['n'] * v['F_stall_per_screw'] + ld['W']:.2f} N at F_stall + W" for mu, v in th.items()) + " (collet with its core seat, receiver, base plate, compression; the holder is outside the cut-case route, Topologist TP1.3-10 (a))",
-                           "basis": "loads.axial_design; F_stall + W (N5)", "tag": "DERIVED"}
+    items["kept_axial"] = {"value": "; ".join(f"mu {mu}: {ld['n'] * v['F_stall_per_screw'] + ld['W']:.2f} N at 3 F_stall + W" for mu, v in th.items()) + " in the stall-down fault (collet with its core seat, receiver, base plate, compression; the holder is outside the route, Topologist TP1.3-10 (a)); the 1000 N cut is retired (Design Note 37 A3)",
+                           "basis": "3 F_stall + W (N5); loads.axial_design not read", "tag": "DERIVED"}
+    try:   # lift_pullout (Design Note 37 addendum after P2f): loaded lift at liftload.lift_speed_loaded, empty-ring rapid
+        req = {mu: ld["per_screw"]["capture_lift"] * lead / (2 * math.pi * v["eta"]) for mu, v in th.items()}
+        rap = {mu: ld["per_screw"]["static"] * lead / (2 * math.pi * v["eta"]) for mu, v in th.items()}
+        rq = max(req.values())
+        po = P.get("liftmotor.pullout_torque_loaded") if P.has("liftmotor.pullout_torque_loaded") else None
+        items["lift_pullout"] = {"value": f"loaded lift {P.get('liftload.lift_speed_loaded'):g} mm/s ({P.get('liftload.lift_rpm_loaded'):g} rpm): " + ", ".join(f"mu {mu} {v:.3f}" for mu, v in req.items())
+                                 + f" N m per screw; required pull-out {rq:.3f} N m ({100 * rq / ld['T']:.1f} percent of {ld['T']:g}); "
+                                 + (f"pull-out {po:g}, margin {po / rq:.2f}" if po is not None else "curve not read (Step 2 row)")
+                                 + f"; empty-ring rapid {P.get('liftload.rapid_speed'):g} mm/s: " + ", ".join(f"mu {mu} {v:.3f} N m ({100 * v / ld['T']:.0f} percent)" for mu, v in rap.items()),
+                                 "basis": "T = F lead / (2 pi eta), capture lift and static per screw; liftload.lift_speed_loaded, rapid_speed", "tag": "DERIVED"}
+    except KeyError as e:
+        items["lift_pullout"] = {"value": None, "basis": f"key missing: {e}", "tag": None}
     items["backdrive"] = {"value": f"lambda {ld['lambda_deg']:.2f} deg; " + "; ".join(f"mu {mu}: phi_n {v['phi_n_deg']:.2f} deg, back-drive efficiency {v['eta_back']:.3f} (self-locking)" if v["eta_back"] < 0 else f"mu {mu}: phi_n {v['phi_n_deg']:.2f} deg, back-drive efficiency {v['eta_back']:.3f} (back-drives)" for mu, v in th.items()),
                           "basis": "lambda = atan(lead / (pi d2)), phi_n = atan(mu / cos 15)", "tag": "DERIVED"}
     items["screw_share"] = {"value": "; ".join(f"{k} {v:.2f}" + (f" / {ld['two_screw'][k]:.2f}" if k in ld["two_screw"] else "") for k, v in ld["per_screw"].items()),

@@ -81,6 +81,37 @@ def load_yaml(path):
     return pickle.loads(blob)
 
 
+_DUP_CACHE = {}
+
+
+def duplicate_keys(path):
+    """1.5 (c) (Loftsman P2f2 N1; Systems Engineer P2f2 N2): every key written more than once in one YAML mapping of the
+    file, as 'dotted.path (lines a, b)'. Read from the composed node tree (yaml.compose), so the result does not depend on
+    the loader's last-key-wins rule. Cached per process under the SHA-256 of the file's bytes."""
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    key = hashlib.sha256(raw).hexdigest()
+    if key in _DUP_CACHE:
+        return list(_DUP_CACHE[key])
+    out = []
+    root = yaml.compose(raw.decode("utf-8"))
+    stack = [("", root)]
+    while stack:
+        at, node = stack.pop()
+        if isinstance(node, yaml.MappingNode):
+            seen = {}
+            for kn, vn in node.value:
+                k = kn.value if isinstance(kn, yaml.ScalarNode) else str(kn)
+                seen.setdefault(k, []).append(kn.start_mark.line + 1)
+                stack.append((f"{at}.{k}" if at else k, vn))
+            out += [f"{at + '.' if at else ''}{k} (lines {', '.join(str(x) for x in ls)})" for k, ls in seen.items() if len(ls) > 1]
+        elif isinstance(node, yaml.SequenceNode):
+            stack += [(f"{at}[{i}]", v) for i, v in enumerate(node.value)]
+    out.sort()
+    _DUP_CACHE[key] = tuple(out)
+    return out
+
+
 def load_spec(path):
     """A sketch spec. Rejects non-string keys in feature rows and their sense and neighbour entries (SW-1: YAML 1.1
     reads an unquoted on/off/yes/no key as a boolean, so `on: core_seat` arrives as {True: 'core_seat'})."""
@@ -164,6 +195,9 @@ class Params:
         self.base = flatten(load_yaml(self.params_path))
         self.overlay = flatten(load_yaml(self.overlay_path)) if self.overlay_path.is_file() else {}
         self.shadowed = sorted(set(self.base) & set(self.overlay))
+        # 1.5 (c) (Loftsman P2f2 N1): a key written twice in one mapping of the overlay is a K2 issue (yaml.safe_load keeps
+        # the last one silently, so the triple frame_upper.member_E / member_I_designer / member_I loaded the wrong values)
+        self.duplicates = duplicate_keys(self.overlay_path) if self.overlay_path.is_file() else []
         self.leaves = dict(self.base)
         for k, v in self.overlay.items():
             if k not in self.base:

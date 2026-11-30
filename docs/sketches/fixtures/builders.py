@@ -2743,12 +2743,12 @@ def k2_z2():
 def k2_b4():
     """R2 B: jackscrew.length 950 with jackscrew.top_guide_z left at 1165: top_guide_z disagrees with its expr by 50.
     member_length and member_length_rail read top_guide_z (1165) and stay consistent: planted 1."""
-    return _k2_overlay({"jackscrew.length": 950})
+    return _k2_overlay({"jackscrew.length": Params().get("jackscrew.length") + 50})   # 1.5 (c): from the live length
 
 
 def k2_b5():
     """R2 B: frame_upper.member_length_rail 1230 against top_guide_z 1165 + profile.height 60 = 1225: planted 1."""
-    return _k2_overlay({"frame_upper.member_length_rail": 1230})
+    return _k2_overlay({"frame_upper.member_length_rail": Params().get("frame_upper.member_length_rail") + 5})   # 1.5 (c): live + 5
 
 
 def _tie_ctx(s, values):
@@ -2766,13 +2766,13 @@ def k6_b10():
     """R2 B: S1 with frame_upper.member_length 1200: members a and b top at 12 + 1200 = 1212 z_A against top_guide 1165 +
     profile.height 60 = 1225, 13.00 apart on each tie (planted 2). K2 fires on the same values too (member_length expr,
     a separate check, not counted here)."""
-    return _tie_ctx("s1", {"frame_upper.member_length": 1200})
+    return _tie_ctx("s1", {"frame_upper.member_length": Params().get("frame_upper.member_length") - 13})   # 1.5 (c): live - 13
 
 
 def k6_b11():
     """R2 B: S2 with frame_upper.member_length_rail 1210: member c top 1210 z_A against 1225, 15.00 apart (planted 1;
     K2 also fires on the rail expr, a separate check)."""
-    return _tie_ctx("s2", {"frame_upper.member_length_rail": 1210})
+    return _tie_ctx("s2", {"frame_upper.member_length_rail": Params().get("frame_upper.member_length_rail") - 15})   # 1.5 (c): live - 15
 
 
 def k5_b19():

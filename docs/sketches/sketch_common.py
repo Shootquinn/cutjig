@@ -2390,6 +2390,8 @@ def k2(ctx):
             issues.append(f"spec key {k} resolves in neither params.yaml nor the overlay")
     for k in P.shadowed:
         issues.append(f"overlay key {k} shadows params.yaml")
+    for d in getattr(P, "duplicates", None) or []:   # 1.5 (c) duplicate-key lint (Loftsman P2f2 N1)
+        issues.append(f"overlay duplicate key {d}")
     for k, leaf in P.overlay.items():
         if leaf.get("_malformed"):
             issues.append(f"overlay {k}: {leaf['_malformed']}")
@@ -5116,6 +5118,9 @@ def _k7_plan(ctx, rows_list, rows, issues, failing):
 
 def _key_index(P, expr):
     m = re.fullmatch(r"([\w.]+)(?:\[(\d+)\])?", str(expr).strip())
+    if m is None:   # 1.5 (c): an arithmetic azimuth (Designer P2 re-check R2: jackscrew.angle[k] + liftsync.switch_theta_offset)
+        import check_stack as _cs
+        return float(_cs.eval_expr(str(expr), P, {}))
     v = P.get(m.group(1))
     return float(v[int(m.group(2))] if m.group(2) is not None else v)
 
@@ -7466,6 +7471,47 @@ def section_true_polys(P, names, row, z_S=True):
                 continue
             pts = [(side * r, z) for r, z in rz]
             out.append((name, side, pts if side > 0 else pts[::-1]))
+    return out
+
+
+GROOVE_TYPES = ("section_poly", "section_arc")   # 1.5 (c) section-piece types (Designer FIX 8, Loftsman FIX 6)
+
+
+def groove_section_polys(P, names, row, z_S=True, n_arc=32):
+    """1.5 (c) section-piece types the race inserts need (Designer 1.5 (b) FIX 8; Loftsman 1.5 (b) FIX 6, P2 re-check
+    FIX 6): [(side, polygon)] of a round row's cut, mirrored about u = 0, with its groove taken out of the rectangle
+    [section r_in, r_out] x [z_rule z_min, z_max]. section_poly {points: [[r, z], ...]}: a polygon notch whose end points
+    lie on the top face (the V groove, cut from the top); section_arc {centre: [r, z], r: R, open: underside}: the part of
+    the rectangle inside the circle is removed (the arc notch, open on the underside). z in z_S (z_A when z_S False).
+    A row with neither field returns []. The polygon is not convex (sketch_common.min_distance does not apply to it)."""
+    import check_stack as _cs
+    ev = lambda e: float(_cs.eval_expr(str(e), P, names))  # noqa: E731
+    zc = (lambda z: _cs.to_shop_floor(z, P)) if z_S else (lambda z: z)
+    if not (row.get("section_poly") or row.get("section_arc")):
+        return []
+    sec = row["section"]
+    r0, r1 = ev(sec[0]), ev(sec[1])
+    z0, z1 = zc(ev(row["z_rule"]["z_min"])), zc(ev(row["z_rule"]["z_max"]))
+    if row.get("section_poly"):
+        notch = sorted([(ev(r), zc(ev(z))) for r, z in row["section_poly"]["points"]], key=lambda v: -v[0])
+        rz = [(r0, z0), (r1, z0), (r1, z1)] + notch + [(r0, z1)]
+    else:
+        a = row["section_arc"]
+        cr, cz, R = ev(a["centre"][0]), zc(ev(a["centre"][1])), ev(a["r"])
+        if abs(z0 - cz) >= R:
+            rz = [(r0, z0), (r1, z0), (r1, z1), (r0, z1)]
+        else:
+            h = math.sqrt(R * R - (z0 - cz) ** 2)
+            t0 = math.atan2(z0 - cz, -h)          # left end on the underside
+            t1 = math.atan2(z0 - cz, h)           # right end
+            if t0 < t1:
+                t0 += 2 * math.pi
+            arc = [(cr + R * math.cos(t0 + (t1 - t0) * k / n_arc), cz + R * math.sin(t0 + (t1 - t0) * k / n_arc)) for k in range(n_arc + 1)]
+            rz = [(r0, z0)] + arc + [(r1, z0), (r1, z1), (r0, z1)]
+    out = []
+    for side in (1, -1):
+        pts = [(side * r, z) for r, z in rz]
+        out.append((side, pts if side > 0 else pts[::-1]))
     return out
 
 

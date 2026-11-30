@@ -1,5 +1,5 @@
 # S1 spec, side XZ, whole jig, four poses (contributor gameplan (sean) detail 1.1, lines 207-239).
-status: "1.5 (b) edits for S1 r11, sign-off due (Designer part list, Loftsman placement): upper assembly under Quinn 12.1 configuration (A) (Design Note 37); history: signed (Designer, Loftsman; pose table confirmed by Sean 2026-11-25); r8 edits at 1.3 P6 under the orchestrator-named exceptions (a) to (f)"
+status: "1.5 (c) red-first by The Engineer, 2026-11-30 (research/sean/cr_scratch/step1.5_engineer_redfirst.md: box tie ring rows top_tie_plate and tie_post_x (Designer P2f2 R5), screw shape text (Systems Engineer P2f2 N7)); 1.5 (b) edits for S1 r11, sign-off due (Designer part list, Loftsman placement): upper assembly under Quinn 12.1 configuration (A) (Design Note 37); history: signed (Designer, Loftsman; pose table confirmed by Sean 2026-11-25); r8 edits at 1.3 P6 under the orchestrator-named exceptions (a) to (f)"
 # r2 edits (The Engineer, 2026-11-25, step1.1_engineer_revision_r2.md), re-sign due (Designer; Loftsman for placement):
 # stack_ties (LF1.1-1), holder z_max + flange (LF1.1-1), section on receiver, collet, core_seat, holder, collar and
 # bore_cone on holder (TP1.1-3), N -> C/F between section rows (TP1.1-3), gear face_rises (TP1.1-1), rubric line (TP1.1-2).
@@ -698,7 +698,7 @@ features:
 
   - id: screw_a
     name: Tr14x3 jack screw
-    shape: "Tr14x3 jack screw: rectangle 12 wide from the anchor to the top guide, lead ticks at jackscrew.lead; label 'Tr14x3 screw L'"
+    shape: "Tr14x3 jack screw: rectangle jackscrew.nominal (14) wide from the anchor (Systems Engineer P2f2 N7) to the top guide, lead ticks at jackscrew.lead; label 'Tr14x3 screw L'"
     kind: screw
     axis: Z
     projection: rectangle
@@ -716,7 +716,7 @@ features:
 
   - id: screw_b
     name: Tr14x3 jack screw
-    shape: "Tr14x3 jack screw: rectangle 12 wide from the anchor to the top guide, lead ticks at jackscrew.lead"
+    shape: "Tr14x3 jack screw: rectangle jackscrew.nominal (14) wide from the anchor (Systems Engineer P2f2 N7) to the top guide, lead ticks at jackscrew.lead"
     kind: screw
     axis: Z
     projection: rectangle
@@ -1351,7 +1351,7 @@ features:
 
   - id: tie_post_a
     name: top-tie post
-    shape: upper length of steel-tube column a (one tube with the member row) above the top-guide arm to the tie plate underside; one 6 m length cuts all three columns (Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4)
+    shape: 'upper length of steel-tube column a (one tube with the member row) above the top-guide arm to the box tie ring underside, butt-welded all round to the bottom-flange underside; a 60 x 60 x 4 stub 40 long inside the box over the column, welded to both flanges (in the box row); one 6 m length cuts all three columns (Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4; Designer P2f2 sign-off R5)'
     kind: prism
     axis: Z
     projection: rectangle
@@ -1360,8 +1360,8 @@ features:
     place: {r_in: frame_upper.radius - profile.width / 2, r_out: frame_upper.radius + profile.width / 2, theta: 'jackscrew.angle[1]', half_width: profile.width / 2, footprint: radial}
     label: null
     neighbours:
-    - {id: top_tie_plate, class: C, g_min: 0, source: plate on the column top}
-    - {id: frame_upper_a, class: C, g_min: 0, source: 'post on the member top, bolted splice plate (C4 stock decision)'}
+    - {id: top_tie_plate, class: C, g_min: 0, source: 'column top butt-welded to the bottom-flange underside (Designer P2f2 sign-off R5)'}
+    - {id: frame_upper_a, class: C, g_min: 0, source: 'one tube with the member row (the member top is the top-guide arm level; one 6 m length, C4)'}
     sense: []
     chain: []
     moves: false
@@ -1521,7 +1521,7 @@ features:
 
   - id: tie_post_b
     name: top-tie post
-    shape: upper length of steel-tube column b (one tube with the member row) above the top-guide arm to the tie plate underside; one 6 m length cuts all three columns (Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4)
+    shape: 'upper length of steel-tube column b (one tube with the member row) above the top-guide arm to the box tie ring underside, butt-welded all round to the bottom-flange underside; a 60 x 60 x 4 stub 40 long inside the box over the column, welded to both flanges (in the box row); one 6 m length cuts all three columns (Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4; Designer P2f2 sign-off R5)'
     kind: prism
     axis: Z
     projection: rectangle
@@ -1530,28 +1530,32 @@ features:
     place: {r_in: frame_upper.radius - profile.width / 2, r_out: frame_upper.radius + profile.width / 2, theta: 'jackscrew.angle[0]', half_width: profile.width / 2, footprint: radial}
     label: null
     neighbours:
-    - {id: top_tie_plate, class: C, g_min: 0, source: plate on the column top}
-    - {id: frame_upper_b, class: C, g_min: 0, source: 'post on the member top, bolted splice plate (C4 stock decision)'}
+    - {id: top_tie_plate, class: C, g_min: 0, source: 'column top butt-welded to the bottom-flange underside (Designer P2f2 sign-off R5)'}
+    - {id: frame_upper_b, class: C, g_min: 0, source: 'one tube with the member row (the member top is the top-guide arm level; one 6 m length, C4)'}
     sense: []
     chain: []
     moves: false
   - id: top_tie_plate
-    name: tie plate
-    shape: 6061-T6 tie plate, annulus r 200 to 310, 10 thick, bolted to the three steel-tube column tops; underside frame_upper.top_tie_z (support-box tops at park + top-stop overtravel 5 + 10); the drill passes the opening D400 (31.7 a side); frame top 2057.40 z_S (Design Note 37 B2; Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 3)
+    name: box tie ring
+    shape: 'S355 welded box tie ring, annulus r 200 to 310, 50 high: bottom and top flanges 5 thick (laser-cut annuli), webs 3 thick at r 200 to 203 and r 307 to 310 (closed section, continuous fillet welds); underside frame_upper.top_tie_z (support-box tops at park + top-stop overtravel 5 + 10; clearances 10.00 at the stop, 15.00 at park unchanged); column tops butt-welded to the bottom-flange underside with a 60 x 60 x 4 stub inside the box over each column (rows tie_post_x); the drill passes the opening D400 (31.7 a side); frame top 2097.40 z_S; 16.85 kg, fixed, outside W; per-top restraint 5.12e8 N mm/rad (Designer P2f2 sign-off R5; Design Note 37 addendum after the P2f2 sign-offs, Adopt box ring)'
     kind: plate
     axis: Z
     projection: rectangle
-    keys: [frame_upper.top_tie_z, frame_upper.tie_plate_r_in, frame_upper.tie_plate_r_out, frame_upper.tie_plate_thickness]
-    z_rule: {z_min: frame_upper.top_tie_z, z_max: frame_upper.top_tie_z + frame_upper.tie_plate_thickness}
+    keys: [frame_upper.top_tie_z, frame_upper.tie_plate_r_in, frame_upper.tie_plate_r_out, frame_upper.tie_box_height, frame_upper.tie_flange_thickness, frame_upper.tie_web_thickness]
+    z_rule: {z_min: frame_upper.top_tie_z, z_max: frame_upper.top_tie_z + frame_upper.tie_box_height}
     place: {r_in: 0, theta: 0, half_width: frame_upper.tie_plate_r_out, footprint: round}
-    label: {text: tie plate underside z_A, key: frame_upper.top_tie_z, fmt: .2f}
+    label: {text: box tie ring underside z_A, key: frame_upper.top_tie_z, fmt: .2f}
     neighbours:
-    - {id: tie_post_a, class: C, g_min: 0, source: plate on the column top}
-    - {id: tie_post_b, class: C, g_min: 0, source: plate on the column top}
+    - {id: tie_post_a, class: C, g_min: 0, source: 'column top butt-welded to the bottom-flange underside'}
+    - {id: tie_post_b, class: C, g_min: 0, source: 'column top butt-welded to the bottom-flange underside'}
     sense: []
     chain: []
     moves: false
-    section: [frame_upper.tie_plate_r_in, frame_upper.tie_plate_r_out]
+    section:
+    - [frame_upper.tie_plate_r_in, frame_upper.tie_plate_r_out, frame_upper.top_tie_z, frame_upper.top_tie_z + frame_upper.tie_flange_thickness]
+    - [frame_upper.tie_plate_r_in, frame_upper.tie_plate_r_out, frame_upper.top_tie_z + frame_upper.tie_box_height - frame_upper.tie_flange_thickness, frame_upper.top_tie_z + frame_upper.tie_box_height]
+    - [frame_upper.tie_plate_r_in, frame_upper.tie_plate_r_in + frame_upper.tie_web_thickness, frame_upper.top_tie_z + frame_upper.tie_flange_thickness, frame_upper.top_tie_z + frame_upper.tie_box_height - frame_upper.tie_flange_thickness]
+    - [frame_upper.tie_plate_r_out - frame_upper.tie_web_thickness, frame_upper.tie_plate_r_out, frame_upper.top_tie_z + frame_upper.tie_flange_thickness, frame_upper.top_tie_z + frame_upper.tie_box_height - frame_upper.tie_flange_thickness]
   - id: descent_arm
     name: descent-stop arm
     shape: 'descent-stop arm, steel flat bar 40 x 20 in two pieces in member-a coordinates: a cleat on the member a counter-clockwise face (s frame_upper.radius, t 30 to t_c - 10) and an arm parallel to the member radial at t_c 90.96 from s 264 to the post, 965.64 to 985.64 z_A (10 below the rail-a bottom end); carries the post at theta 176; 10.00 clear of bracket_anchor_a (Designer P2 re-check R3)'

@@ -253,8 +253,8 @@ def reported(ctx):
                          "basis": "Designer 1.4 (a) section 7", "tag": "DERIVED"}
     items["liner_wall"] = {"value": f"D = d + {P.get('liner.od_offset'):g}, free wall {P.get('liner.wall'):.2f}; d 105 core: no liner ({105 + P.get('liner.od_offset'):g} > collets.envelope_max {P.get('collets.envelope_max'):g})",
                            "basis": "liner.od_offset, liner.wall", "tag": "DERIVED"}
-    items["kept_axial"] = {"value": f"as S3 r7 kept_axial ({P.get('loads.axial_design'):g} N at the cut; F_stall + W " + " / ".join(f"{kept[mu]:.2f}" for mu in sorted(kept)) + " N)",
-                           "basis": "checks_s3.loads on s3_spec.yaml (F_stall total + W per mu; spec read recorded in deps)", "tag": "DERIVED"}
+    items["kept_axial"] = {"value": "as S3 kept_axial in the stall-down fault (3 F_stall + W " + " / ".join(f"{kept[mu]:.2f}" for mu in sorted(kept)) + " N; the 1000 N cut is retired, Design Note 37 A3)",
+                           "basis": "checks_s3.loads on s3_spec.yaml (F_stall total + W per mu; spec read recorded in deps); loads.axial_design not read", "tag": "DERIVED"}
     for k, txt in (("q10_core_top", None), ("q10_exposed", None), ("grip_length", None), ("cut_case_seat", None), ("seat_bearing", None)):
         items[k] = {"value": None, "basis": "needs the drawing (1.4 (d))", "tag": None}
     try:   # Designer P3a FIX 3: drawn bearing widths (sketch_common.bearing_width, the K8 rests_on min_bearing read)

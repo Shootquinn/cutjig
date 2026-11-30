@@ -70,7 +70,7 @@ fast:
   - S3-1-B2
   - S3-2-Z
   - S3-3-Z
-  - S3-3-B3
+  - S3-3-B18
   - SYM-Z
   - SYM-B1
   - S3-FULL
@@ -106,3 +106,34 @@ fast:
   - FPR-B
   - R7-Z
   - R7-B
+  - S6-1-Z   # 1.5 (c): S6-x families, GROOVE, LINT, N1 (a Z and a B each), S6-FULL; S3-3-B18 replaces the retired S3-3-B3
+  - S6-1-B3
+  - S6-2-Z
+  - S6-2-B3
+  - S6-3-Z
+  - S6-3-B2
+  - S6-4-Z
+  - S6-4-B1
+  - S6-5-Z
+  - S6-5-B4
+  - S6-6-Z
+  - S6-6-B2
+  - S6-7-Z
+  - S6-7-B1
+  - S6-8-Z
+  - S6-8-B2
+  - S6-9-Z
+  - S6-9-B2
+  - S6-10-Z
+  - S6-10-B1
+  - S6-11-Z
+  - S6-11-B1
+  - GROOVE-Z
+  - GROOVE-B
+  - LINT-Z
+  - LINT-B1
+  - N1-Z
+  - N1-B
+  - S6-FULL
+  - K8AZ-Z
+  - K8AZ-B
