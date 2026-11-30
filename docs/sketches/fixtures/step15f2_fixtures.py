@@ -216,3 +216,12 @@ def k4f2_b_premise_edge_alpha0():
 def k4f2_b_premise_linestyle_none():
     """K4 premise (d) B (TP1.5r-2): the label leader drawn with linestyle 'none': nothing renders."""
     return _r("K4", _sel(_fig_np(_arrow(linestyle="none")), tag="arrow line style"), "no premise issue")
+
+
+def k4f3_b_premise_ec_none_alpha():
+    """K4 premise (d) B (TP1.5r2-1, P0F3): the label leader's edge colour 'none' under artist alpha 0.5: matplotlib keeps
+    an edge colour 'none' at (0, 0, 0, 0) at any artist alpha, so nothing renders."""
+    def case(ax, fig, info):
+        a = {k: v for k, v in info["arrow"].items() if k != "color"}
+        info["arrow"] = dict(a, edgecolor="none", facecolor="none", alpha=0.5)
+    return _r("K4", _sel(_fig_np(case), tag="arrow stroke alpha 0"), "no premise issue")

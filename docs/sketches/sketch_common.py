@@ -3032,9 +3032,10 @@ def leader_piece_issue(ann):
     """K4 premise (d) (TP1.5-1): the arrow of a label annotation is one open piece, the path drawn_leader reads: arrowstyle
     '-' (no head, whose wings would join the shaft and move the end), a straight or polyline connection (Arc3 or Angle with
     rad 0), the arrow patch visible, line width > 0 and alpha > 0. Returns the reason it is not, or None.
-    1.5 P0F2 (TP1.5r-2, ruling A.4 (4)): the stroke as rendered: the alpha is the artist alpha, else the edge colour's
-    alpha (an edge colour 'none' or of alpha 0 draws nothing), and a line style 'None' (set as 'none', ' ' or '') or a
-    dash pattern with no ink draws nothing at any width."""
+    1.5 P0F2 (TP1.5r-2, ruling A.4 (4)): the stroke as rendered: a line style 'None' (set as 'none', ' ' or '') or a dash
+    pattern with no ink draws nothing at any width. 1.5 P0F3 (TP1.5r2-1, Sean): the rendered alpha is the edge colour's
+    alpha alone, as fill_alpha reads the face: matplotlib folds a set artist alpha into the edge colour, except an edge
+    colour 'none', which stays (0, 0, 0, 0) at any artist alpha."""
     from matplotlib.patches import ArrowStyle, ConnectionStyle
     ap = getattr(ann, "arrow_patch", None)
     if ap is None:
@@ -3049,12 +3050,9 @@ def leader_piece_issue(ann):
         return "arrow patch not visible"
     if not ap.get_linewidth() > 0:
         return "arrow line width 0"
-    al = ap.get_alpha()
-    if al is None:
-        ec = ap.get_edgecolor()
-        al = 0.0 if ec is None else float(ec[3])
-    if not al > 0:
-        return "arrow stroke alpha 0 (artist alpha or edge colour; nothing renders)"
+    ec = ap.get_edgecolor()
+    if not (0.0 if ec is None else float(ec[3])) > 0:
+        return "arrow stroke alpha 0 (edge colour alpha; nothing renders)"
     ls = ap.get_linestyle()
     if ls is None or (isinstance(ls, str) and ls.strip().lower() in ("none", "")):
         return f"arrow line style {ls!r} (nothing renders)"
