@@ -743,6 +743,7 @@ Human gate: Sean, then pushed for Quinn.
 | S1-r10 | 2026-11-27 | M2, Step 1.4: "Accept all three" (covers S1 r10, S2 r11, S3 r9). S1-r10 accepted: base stack in true section, wing-nut wings in plane, washer, 12 px leader clearance; the tube OD / TOP-END BLOCK leader end gap carried as a NOTE | accepted (`step1.4_engineer_revision_r2.md`) |
 | S2-r11 | 2026-11-27 | M2, Step 1.4: S2-r11 accepted with S1-r10 (rule (l) anchors, 12 px leader clearance; no key value) | accepted |
 | S3-r9 | 2026-11-27 | M2, Step 1.4: S3-r9 accepted with S1-r10 (true base-stack section, one outline per cut body, hatch alternates, wingnut_sweep reference row, 12 px leader clearance; fan-leader and span-leader notes carried) | accepted |
+| S6-r1 | 2026-11-30 | STOP-T5 preview: "Orientation correct" (V1 to V3: floor at the bottom; drill axis vertical, bevels symmetric, pinion axes radial; drill bevel teeth down with NEMA 23 pinions below, iris bevel teeth up with NEMA 17 pinions above, cutter at the bottom) | no change |
 
 **14. Test-design decisions (The Software Engineer, Step 0).**
 - The sketch spec `sN_spec.yaml` is also the feature table every check reads. One file, so the spec and the checks cannot disagree; K9 checks the figure against the spec as an outline is checked against its suite.
