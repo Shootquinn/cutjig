@@ -846,18 +846,23 @@ def _k4_one(fid, text_fn, axes=MAIN):
 
 
 def k4_value_from_z():
-    """K4 Z (SW FIX 5, M17): load_tension_c prints its value_from value (1.5 (c) p5f-B: the computed label value,
-    sc.label_value, not a literal)."""
-    return _k4_one("load_tension_c", lambda sp, P: sc.label_text(_row(sp, "load_tension_c"), P, spec=sp))
+    """K4 Z (SW FIX 5, M17): the screw c load label prints its computed case values (1.5 (c) p5f-B: sc.label_value, not
+    a literal). P9b re-plant: load_tension_c's label is null (Designer r2 S3); load_comp_c carries the stall-down
+    tension as its case stall_down."""
+    return _k4_one("load_comp_c", lambda sp, P: sc.label_text(_row(sp, "load_comp_c"), P, spec=sp))
 
 
 def k4_value_from_b():
-    """K4 B (SW FIX 5, M17): load_tension_c prints its value_from value + 50 (1.5 (c) p5f-B: a delta on the computed
-    value, no literal)."""
+    """K4 B (SW FIX 5, M17): load_comp_c printed with its stall_down case value + 50 (a delta on the computed value, no
+    literal)."""
     def t(sp, P):
-        r = _row(sp, "load_tension_c")
-        return f"{r['label']['text']} {float(sc.label_value(r['label'], P, spec=sp)) + 50:g}"
-    return _k4_one("load_tension_c", t)
+        r = _row(sp, "load_comp_c")
+        txt = sc.label_text(r, P, spec=sp)
+        for cid, nm, v in sc.label_cases(r["label"], P, sp):
+            if cid == "stall_down":
+                txt = txt.replace(f"{nm} {v}", f"{nm} {float(v) + 50:g}")
+        return txt
+    return _k4_one("load_comp_c", t)
 
 
 def k4_label_off_home():

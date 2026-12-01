@@ -12,6 +12,26 @@ full_only:   # P6j-swe 1: families whose least-time Z and B exceed 60 control-se
   DET: "two spawn builds per control (111.8 / 110.8 s at P6b); determinism changes only with the placer candidate code"
   SCORE: "S3 r10 and S6 r1 have no unplaceable label since P6d; the least-time Z and B need an S4 judge-on build (SCORE-Z 106.0 s, SCORE-B 109.2 s at 12 jobs, P6d --fast); the score changes only with the placer fallback code"
   BUDGET: "least-time Z needs a judge-on S2 or S1 build (BUDGET-Z 76.7 s alone, 139.8 s at 12 jobs; BUDGET-Z2 S1 94 s); the flags change only with the plan placer code (P6k-swe 1)"
+  CUTC: "P9i-swe 2: least-time Z 203.6 s at 12 jobs (an S4 judge-on build); full_only bar 60 s"
+  RHUB: "P9i-swe 2: least-time Z 119.6 s (S4 build)"
+  S4-3: "P9i-swe 2: least-time Z 92.1 s (S4 build)"
+  SCRIPT: "P9i-swe 2: least-time Z 63.6 s (live script builds)"
+  SUBH: "P9i-swe 2: least-time B 70.3 s (S4 copy)"
+  ONEB: "P9i-swe 2: least-time B 148.3 s (fresh S4 build)"
+  SUBP: "P9i-swe 2: least-time B 122.1 s (fresh S4 build)"
+  WFRAC: "P9i-swe 2: least-time B 127.4 s (fresh S4 build)"
+  FREE: "P9b: least-time Z and B need live S3 script builds (FREE-B a fresh judge-on S3 build, 359.6 s loaded); placer code only"
+  YLAB: "P9b: least-time Z a live S2 script build (135.5 s loaded), B a fresh S2 build (137.6 s)"
+  LAT: "P9b: least-time Z a live S3 script build (144.2 s loaded)"
+  LWITH: "P9b: least-time Z a live S2 script build (142.5 s loaded); B a fresh S2 build (191.8 s)"
+  LPOSES: "P9b: least-time Z a live S1 script build (75.1 s loaded)"
+  KEYMARK: "P9b: least-time Z a live S6 script build (about 150 s alone)"
+  BLOCK: "P9b: least-time Z a live S6 script build; B a fresh S6 build (70.7 s after the cache)"
+  DETT: "P9b: least-time Z a live S6 script build"
+  HDEP: "P9b: least-time Z live S6 and S3 script builds (221.1 s loaded)"
+  NODE: "P9b: least-time Z a live S6 script build (75.7 s loaded)"
+full_only_smoke:   # orchestrator ruling (P9b brief, 1.5 (h)): smoke controls run at the runs of record only
+  S4-FULL: "long pole of --fast after P9i-swe 2 (159.1 s at 12 jobs, 204.2 s wall against 180 s); S4 drawing changes select it by family"
 fast:
   - K1-Z
   - K1-B1
@@ -95,12 +115,9 @@ fast:
   - S4-1-B1
   - S4-2-Z
   - S4-2-B2
-  - S4-3-Z
-  - S4-3-B2
-  - S4-FULL
   - SPEC-Z   # 1.4 P6: family SPEC (nested spec keys)
   - SPEC-B1
-  - DRAW-Z   # 1.5 step 0: families DRAW, SEL, TMP, ACC, LIVE, FPR, R7 (a Z and a B each; DRAW has one Z)
+  - DRAW-Z2   # P9i-swe 2: least-time DRAW Z (DRAW-Z 990.9 s, DRAW-Z2 6.7 s at the r2 full run). 1.5 step 0: families DRAW, SEL, TMP, ACC, LIVE, FPR, R7 (a Z and a B each; DRAW has one Z)
   - DRAW-B2
   - SEL-Z
   - SEL-B2
@@ -192,12 +209,8 @@ fast:
   - SYMOF-B1
   - NF-Z   # 1.5 (d) P6c family (Topologist P6j-top 2)
   - NF-B
-  - CUTC-Z   # 1.5 (d) P6c family (TP-P6j-1)
-  - CUTC-B
   - ZHULL-Z   # 1.5 (d) P6c family (TP-P6j-2)
   - ZHULL-B
-  - RHUB-Z   # 1.5 (d) P6c family (R-HUB)
-  - RHUB-B2   # P6k-swe 1
   - RCV2-Z   # 1.5 (d) P6c family (R-CV rule 2)
   - RCV2-B
   - HELP-Z   # 1.5 (d) P6c family (P6j-swe 3.3)
@@ -206,14 +219,8 @@ fast:
   - SCALE-B
   - OWNCALL-Z   # 1.5 (d) P6d family (Designer P6k-des 2)
   - OWNCALL-B1
-  - SCRIPT-Z   # 1.5 (d) P6l family (P6l-swe 1)
-  - SCRIPT-B
   - SCALE4-Z   # 1.5 (d) P6e family (Designer P6l-des 7)
   - SCALE4-B
-  - SUBH-B2   # 1.5 (d) P6e family (P6l-swe 2.1, a copy plant)
-  - ONEB-B   # 1.5 (d) P6e family (P6l-des 3, a fresh S4 build)
-  - SUBP-B   # 1.5 (d) P6e family (P6l-des 4, a fresh S4 build)
-  - WFRAC-B   # 1.5 (d) P6e family (P6l-des 6, a fresh S4 build)
   - S1HUB-Z   # 1.5 (d) P6d family (Designer P6k-des 2)
   - S1HUB-B
   - Q-HATCH-Z
@@ -224,3 +231,15 @@ fast:
   - SUPS-B1
   - M1PX-Z
   - M1PX-B
+  - POC-Z   # 1.5 (h) P9b families (planted or synthetic, no build)
+  - POC-B
+  - STUBE-Z
+  - STUBE-B
+  - TXA-Z
+  - TXA-B3
+  - WRAP-Z
+  - WRAP-B
+  - M1PXK-Z
+  - M1PXK-B
+  - SUPSP-Z
+  - SUPSP-B1

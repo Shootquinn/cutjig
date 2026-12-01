@@ -52,9 +52,11 @@ def _q_fig(case, view="section_yz"):
         sc.draw("wall", Rectangle((20, 20), 30, 30, fill=False, hatch="//" if case == "cut" else None, edgecolor="k", zorder=2), ax)
         on_path.set(fill=False, edgecolor="k", zorder=2)
         sc.draw("wall:skin", on_path, ax)
-    if case in ("uncut_end", "nested"):   # an unfilled solid outline of row bracket around the leader end
+    if case in ("uncut_end", "nested", "nested_straddle"):   # an unfilled solid outline of row bracket around the leader end
         if case == "uncut_end":   # holds the end; the boss reaches out of it (a clean end outside exists)
             br = Rectangle((105, 105), 40, 40, fill=False, edgecolor="k", zorder=2)
+        elif case == "nested_straddle":   # P9i-top 3: low corner 81, the boss 1.00 outside the bracket edge
+            br = Rectangle((81, 81), 60, 60, fill=False, edgecolor="k", zorder=2)
         else:   # holds the whole boss
             br = Rectangle((70, 70), 60, 60, fill=False, edgecolor="k", zorder=2)
         sc.draw("bracket", br, ax)
@@ -64,6 +66,8 @@ def _q_fig(case, view="section_yz"):
     if case in ("under", "over"):   # plan: a filled plate drawn below (under) or above (over) the boss, across the path
         on_path.set(fill=True, facecolor="0.6", edgecolor="k", zorder=1 if case == "under" else 9)
         sc.draw("deck", on_path, ax)
+    if case == "under_encl":   # P9i-top 2: a filled deck 60..210 square drawn below, enclosing the boss
+        sc.draw("deck", Polygon([(60, 60), (210, 60), (210, 210), (60, 210)], closed=True, fill=True, facecolor="0.6", edgecolor="k", zorder=1), ax)
     sc.draw("boss", Circle((100, 100), 20, **boss_kw), ax)
     a = ax.annotate("boss 40", xy=anc, xytext=txt, fontsize=sc.LABEL_FONTSIZE, zorder=sc.LEADER_ZORDER, annotation_clip=False,
                     ha="center", va="center", arrowprops={"arrowstyle": "-", "linewidth": 0.5, "shrinkA": 0, "shrinkB": 0})
@@ -138,13 +142,30 @@ def q_own_b():
 
 
 def q_under_z():
-    """Q Z (plan underlay): plan view, a filled deck drawn below the target across the path: no firing."""
-    return _q("under", view="plan_xy")
+    """Q Z (plan underlay, P9i-top 2): plan view, a filled deck drawn below the target that encloses it (60..210 square):
+    no firing."""
+    return _q("under_encl", view="plan_xy")
 
 
 def q_under_b():
-    """Q B (plan underlay, by deletion): the same figure with NPQ_UNDERLAY False: fires."""
-    return _q("under", view="plan_xy", flags={"NPQ_UNDERLAY": False})
+    """Q B (plan underlay, by deletion): the enclosing deck with NPQ_UNDERLAY False: fires."""
+    return _q("under_encl", view="plan_xy", flags={"NPQ_UNDERLAY": False})
+
+
+def q_under_b2():
+    """Q B2 (plan underlay premise, P9i-top 2): a filled deck drawn below the target, across the path but off the target
+    (the r2 Q-UNDER-Z figure, admitted on draw rank alone): fires."""
+    return _q("under", view="plan_xy")
+
+
+def q_under_b2_pre_z():
+    """Q-UNDER-B2 plant with NPQ_UNDER_ENCL False (the r2 rank-only underlay): silent."""
+    return _q("under", view="plan_xy", flags={"NPQ_UNDER_ENCL": False})
+
+
+def q_nested_b2():
+    """Q B2 (q3 nested premise, P9i-top 3): the bracket moved to low corner 81, the boss 1.00 outside its edge: fires."""
+    return _q("nested_straddle")
 
 
 def q_over_b():

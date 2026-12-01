@@ -129,7 +129,7 @@ INSET_RECT = (0.60, 0.50, 0.36, 0.42)   # figure fraction (left, bottom, width, 
 # lower left at full drill height; Axes 3 (inset_plan) lower right (s6_spec insets[].position). Label columns right of each.
 FIGURE_LAYOUTS = {"s4": {"section": (0.03, 0.04, 0.42, 0.92), "detail_d": (0.64, 0.04, 0.33, 0.92)},   # P6l-des: detail D right of the main label column
                   "s6": {"section": (0.04, 0.73, 0.78, 0.25), "section_full": (0.04, 0.04, 0.56, 0.62),
-                         "inset_plan": (0.70, 0.36, 0.26, 0.26)}}   # 1.5 (d) P6c (Designer P6j-des 1.4): no white band, close-up 0.78 wide;   # 1.5 (d) P6b (Designer P6i-des 3.7): close-up across the width, notes under it, Axes 2 and the inset in the lower band
+                         "inset_plan": (0.70, 0.36, 0.26, 0.26), "detail_t": (0.70, 0.13, 0.22, 0.16)}}   # P9b (Designer r2 inputs F7): detail T under the plan inset   # 1.5 (d) P6c (Designer P6j-des 1.4): no white band, close-up 0.78 wide;   # 1.5 (d) P6b (Designer P6i-des 3.7): close-up across the width, notes under it, Axes 2 and the inset in the lower band
 
 
 def main_axes_id(view):
@@ -430,7 +430,7 @@ def sub_label_rows(spec):
             lab = blk.get("label") if isinstance(blk, dict) else None
             if lab:
                 out.append({"id": f"{r['id']}:{sub}", "label": lab, "poses": r.get("poses"), "sub_of": r["id"], "on": lab.get("on"),
-                            "kind": "sub"})
+                            "kind": "sub", "label_poses": blk.get("label_poses"), "label_poses_note": blk.get("label_poses_note")})
     return out
 
 
@@ -589,8 +589,161 @@ def _p_parent(g, fid, ax=None):
 
 def _own_gid(g, fid):
     """g is ink of the labelled row fid: the row itself or one of its sub-artists (a sub-artist label's parent row is not
-    its own ink; no relief for it, 1.4 P6). A one_body group outline is relieved at the (p) end only (_p_relief)."""
-    return g == fid or g.startswith(fid + ":")
+    its own ink; no relief for it, 1.4 P6). A one_body group outline is relieved at the (p) end only (_p_relief).
+    1.5 (h) P9b (Designer r2 inputs R1): the rows a label_with names are the target's own ink for K4."""
+    return g == fid or g.startswith(fid + ":") or any(g == t or g.startswith(t + ":") for t in LABEL_WITH.get(fid, ()))
+
+
+# 1.5 (h) P9b, Designer r2 inputs section 1 (rules for enclosed targets; premise lints in k4 with their own Z and B):
+#   R1 label_with: [rows]  the named rows (enclosing, or equal footprint) are the target's own ink for K4: (p) end relief,
+#                          (q2) and (q3); a named row drawn as an uncut outline is crossed with no (q2) (LABELWITH_Q2).
+#                          Premise (K4 label_with): every ink sample of the target lies inside a named row's outline or
+#                          within TOL_Z of it, or the two rows have equal `place`.
+#   R2 label_poses: [poses]  the label is placed and judged at those poses only (row or sub-artist block). Premise
+#                          (K4 label_poses): the row does not move (moves: false); at the other poses the figure's notes
+#                          carry the row's label_poses_note.
+#   R3 key mark: label {text: <one character>, key: null, mark: {text, key, fmt}}: the figure note carries the line
+#                          "<mark>: <mark.text> <value>" (key_mark_notes); K4 reads the value there (K4 key mark).
+LABEL_WITH = {}    # label row -> rows its label_with names (set per spec by set_label_rules)
+LABEL_POSES = {}   # label row (or <row>:<sub>) -> poses that carry its label
+LABELWITH_ON = True    # LABELWITH-B by deletion: False
+LABELWITH_Q2 = True    # the (q2) relief on a named uncut outline (LABELWITH-B3 by deletion: False)
+LABELPOSES_ON = True   # LABELPOSES-B by deletion: False
+LAT_CHECK = True       # P9b: the label_at lint (LAT-PRE-Z: False)
+KEYMARK_ON = True      # KEYMARK-B2 by deletion (the note lint): False
+
+
+def set_label_rules(spec):
+    """Reads label_with and label_poses from a spec (rows and sub-artist blocks) into LABEL_WITH and LABEL_POSES."""
+    LABEL_WITH.clear()
+    LABEL_POSES.clear()
+    for r in (spec or {}).get("features", []) or []:
+        if LABELWITH_ON and r.get("label_with"):
+            LABEL_WITH[r["id"]] = tuple(r["label_with"])
+        if LABELPOSES_ON and r.get("label_poses"):
+            LABEL_POSES[r["id"]] = tuple(r["label_poses"])
+    for sr in sub_label_rows(spec):
+        if LABELPOSES_ON and sr.get("label_poses"):
+            LABEL_POSES[sr["id"]] = tuple(sr["label_poses"])
+
+
+def label_applies(row, pose):
+    """applies() for a label: the row's poses, narrowed by its label_poses (R2)."""
+    return applies(row, pose) and (not LABEL_POSES.get(row["id"]) or pose in LABEL_POSES[row["id"]])
+
+
+def key_mark_notes(spec, P):
+    """R3: the figure-note lines of key marks, "<mark>: <mark.text> <value>" (the value from mark.key in mark.fmt)."""
+    out = []
+    for r in (spec or {}).get("features", []) or []:
+        lab = r.get("label") or {}
+        mk = lab.get("mark") if isinstance(lab, dict) else None
+        if mk:
+            v = label_value(mk, P, spec)
+            out.append(f"{lab['text']}: {mk['text']}" + (f" {v}" if v is not None else ""))
+    return out
+
+
+def label_poses_notes(spec, pose):
+    """R2: the figure-note lines of label_poses rows at a pose outside their label_poses."""
+    out = []
+    for r in list((spec or {}).get("features", []) or []) + sub_label_rows(spec):
+        lp = r.get("label_poses")
+        if lp and applies(r, pose) and pose not in lp and r.get("label_poses_note"):
+            out.append(r["label_poses_note"])
+    return out
+
+
+def label_rule_issues(ctx):
+    """K4 premise lints of R1, R2, R3 (Designer r2 inputs section 1) on one Axes context."""
+    issues = []
+    spec = ctx.spec or {}
+    rows = {r["id"]: r for r in spec.get("features", []) or []}
+    for pose, fig in ctx.figs.items():
+        ax = fig.axes[0]
+        t_ = tagged(ax)
+        texts = [" ".join(t.get_text().split()) for a_ in fig.axes for t in a_.texts] + \
+                [" ".join(t.get_text().split()) for t in fig.texts]
+        noted = any(t.get_gid() == NOTE_GID for a_ in fig.axes for t in a_.texts) or any(t.get_gid() == NOTE_GID for t in fig.texts)
+        for fid, named in list(LABEL_WITH.items()):
+            r = rows.get(fid)
+            if r is None or not label_applies(r, pose) or not t_.get(fid):
+                continue
+            ink = ink_pieces(ax, fid)
+            pts = []
+            for poly, closed in ink:
+                pl = list(poly) + ([poly[0]] if closed and len(poly) > 2 else [])
+                for i in range(len(pl) - 1):
+                    a_, b_ = np.asarray(pl[i], dtype=float), np.asarray(pl[i + 1], dtype=float)
+                    n_ = max(1, int(math.ceil(float(np.hypot(*(b_ - a_))) / 0.5)))
+                    pts += [tuple(a_ + (b_ - a_) * k / n_) for k in range(n_ + 1)]
+            _nrm = lambda d: {k: " ".join(str(v).split()) for k, v in (d or {}).items()}   # noqa: E731
+            if any(rows.get(t) is not None and r.get("place") and _nrm(rows[t].get("place")) == _nrm(r.get("place")) for t in named):
+                continue   # equal footprints after normalisation
+            rings = [np.asarray(q, dtype=float) for t in named for a_ in t_.get(t, []) for q in artist_polys(a_) if len(q) >= 3]
+            if not rings:
+                continue   # no named row drawn in this Axes: the relief grants nothing here
+            ok = bool(pts)
+            if ok:
+                P_ = np.asarray(pts, dtype=float)
+                ins = np.zeros(len(P_), dtype=bool)
+                for q in rings:
+                    ins |= MPath(q).contains_points(P_, radius=0.0)
+                if not ins.all():
+                    A_ = np.vstack(rings)
+                    B_ = np.vstack([np.roll(q, -1, axis=0) for q in rings])
+                    for i in np.nonzero(~ins)[0]:
+                        if float(_np_seg_dists(P_[i], A_, B_).min()) > TOL_Z:
+                            ok = False
+                            break
+            if not ok:
+                issues.append(f"{pose}/{fid}: label_with {', '.join(named)}: the target's ink is not inside the named outlines (TOL_Z) "
+                              f"and no named row has its place (K4 label_with premise)")
+        for fid, lp in list(LABEL_POSES.items()):
+            r = rows.get(fid)
+            if r is None and ":" in fid:
+                par = rows.get(fid.split(":")[0])
+                r = next((x for x in sub_label_rows(spec) if x["id"] == fid), None) if par is not None else None
+                mover = par
+            else:
+                mover = r
+            if r is None:
+                continue
+            if mover is not None and mover.get("moves") is not False:
+                issues.append(f"{pose}/{fid}: label_poses on a row that moves (moves: {mover.get('moves')!r}; K4 label_poses premise)")
+            if applies(r, pose) and pose not in lp and t_.get(fid) and noted:   # the script's figure note drawn (a fixture drawing without notes is not read)
+                nt = r.get("label_poses_note")
+                if not nt or " ".join(str(nt).split()) not in " ".join(texts):
+                    issues.append(f"{pose}/{fid}: labelled at {', '.join(lp)} only; the figure note lacks its label_poses_note "
+                                  f"{nt!r} (K4 label_poses)")
+        anns_ = {t.get_gid(): t for t in ax.texts if t.get_gid()}
+        lat_rec = set((getattr(ax, "_sc_placer", None) or {}).get("label_at") or [])
+        if LABEL_AT and LAT_CHECK:   # P9b (LAT): a row the placer put at its label_at point keeps its text there
+            for r in rows.values():
+                la = r.get("label_at")
+                t = anns_.get(f"label:{r['id']}")
+                if not la or t is None or not label_applies(r, pose) or r["id"] not in lat_rec:
+                    continue
+                f_ = _feat(ctx, pose, r["id"])
+                zt = float(la["z"]) if "z" in la else float(f_.get(la.get("ref", "z_min")) or 0.0) + float(la["dz"])
+                xt, yt = (t.xyann if hasattr(t, "xyann") else t.get_position())
+                if math.hypot(float(xt) - float(la["x"]), float(yt) - zt) > TOL_Z:
+                    issues.append(f"{pose}/{r['id']}: label text at ({float(xt):.2f}, {float(yt):.2f}), not at its label_at point ({float(la['x']):.2f}, {zt:.2f}) (K4 label_at)")
+        if KEYMARK_ON and getattr(ctx, "axes_role", "main") == "main":
+            for r in rows.values():
+                lab = r.get("label") or {}
+                mk = lab.get("mark") if isinstance(lab, dict) else None
+                if not mk or not applies(r, pose):
+                    continue
+                if len(str(lab.get("text", ""))) != 1:
+                    issues.append(f"{pose}/{r['id']}: key mark {lab.get('text')!r} is not one character (K4 key mark)")
+                if not noted:
+                    continue
+                v = label_value(mk, ctx.P, spec)
+                want = f"{lab['text']}: {mk['text']}" + (f" {v}" if v is not None else "")
+                if " ".join(want.split()) not in " ".join(texts):
+                    issues.append(f"{pose}/{r['id']}: key mark {lab['text']!r}: the figure note lacks {want!r} (K4 key mark)")
+    return issues
 
 
 def _p_relief(g, fid, ax=None):
@@ -1434,6 +1587,7 @@ def angled_candidates(ink, cands, D):
 NP_PLACER = True   # 1.5 (d) P6b (P6i-swe 1.1 to 1.8): both placers judge K4 (n1) to (p) per candidate (PLC-B: False)
 ANCHOR_IN_VIEW = True   # plan placer: candidates with the anchor inside the Axes limits first (only when one exists)
 NP_PLAN = True   # plan_xy placer judge: on with the judge budget (P6j-swe 2.1; P6b: off, S2 K4 39 with the full search in 1462 s)
+BUDGET_FREE = True   # P9i-swe 3 D: a budget label the white-space search placed keeps budget: True and adds free: True (False: r2)
 NP_BUDGET = 64   # 1.5 (d) P6c (P6j-swe 2.1): judge calls per label before the judge-off choice, in NP_BUDGET_VIEWS
 NP_BUDGET_VIEWS = ("plan_xy", "side_xz")   # BUDGET-B2 adds "section_yz"
 
@@ -1456,6 +1610,8 @@ def n1_prefilter(txy, anc, tu):
 
 DET_B = False   # DET-B plants True: candidate order tie-broken by hash(str), not candidate index
 SCORE_B = False   # SCORE-B plants True: an unplaceable label falls back to cands[0] (the least-score record kept)
+LEAST_CAP = True   # P9i-swe 2: a scored candidate's clause count stops at the held least score (exact argmin; False: full count)
+LEAST_EARLY = True   # P9i-swe 2: the least-score scan skips a candidate the first-firing judge failed once a score <= 1 is held (exact; False: the r2 full scan)
 
 
 def placer_fingerprint(fig):
@@ -1518,6 +1674,7 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
     text position to the anchor; without it matplotlib starts the leader at the text centre and a long label's leader
     leaves through its bottom edge into the label below (S3 r1 hold_callout through span_lt). S2 r9 keeps the default
     (K4 (i) passes on its pixels)."""
+    set_label_rules(ctx.spec)   # P9b: R1, R2 read from this spec
     spec, P = ctx.spec, ctx.P
     outl, zmx = leader_outlines(ctx, pose)
     vis = row_visibility(ctx, ax, pose) if ctx.view == "plan_xy" and ctx.stack is not None else {}
@@ -1525,8 +1682,8 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
     own_ = {}
     own = lambda f: own_.setdefault(f, leader_own_row(f, spec, ax))  # noqa: E731  1.5 (d) P6c (P6j-swe 4.2): a callout's leader names leaders_to[0]
     stub_at = getattr(ax, "_sc_stub_at", None) or {}   # 1.5 (d) P6c (Designer P6j-des 1.3): {callout: {target: (u, z)}} from the script
-    rows = [r for r in spec.get("features", []) if r.get("label") and applies(r, pose) and lc.ink(own(r["id"]))]
-    rows += [r for r in sub_label_rows(spec) if applies(r, pose) and lc.ink(r["id"])]   # 1.4 P6 (Designer P3a FIX 1)
+    rows = [r for r in spec.get("features", []) if r.get("label") and label_applies(r, pose) and lc.ink(own(r["id"]))]   # P9b R2
+    rows += [r for r in sub_label_rows(spec) if label_applies(r, pose) and lc.ink(r["id"])]   # 1.4 P6 (Designer P3a FIX 1)
     order = [r["id"] for r in rows]
     byid = {r["id"]: r for r in rows}
     texts = {r["id"]: label_text(r, P, (stack_pose or {}).get(r["id"]), ctx.spec) for r in rows}
@@ -1543,6 +1700,7 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
             sg = 1 if r["on"] == "+u" else -1
             cands[r["id"]] = [c for c in cands[r["id"]] if c[2][0] * sg > TOL_Z]
     fixed = {}   # 1.5 (h) r2: label_at, the text at a spec point inside the Axes (Designer-signed white space)
+    lat_ids = []
     if LABEL_AT:
         for r in rows:
             la = r.get("label_at")
@@ -1554,6 +1712,7 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
             else:
                 zt = float(f_.get(la.get("ref", "z_min")) or 0.0) + float(la["dz"])
             fixed[r["id"]] = (float(la["x"]), zt)
+            lat_ids.append(r["id"])
             cands[r["id"]] = [("right" if fixed[r["id"]][0] >= anc[0] else "left", src, anc) for _c, src, anc in cands[r["id"]]]
             seen_ = set()
             cands[r["id"]] = [c for c in cands[r["id"]] if not (c[1:] in seen_ or seen_.add(c[1:]))]
@@ -1686,12 +1845,12 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
         _kx = ax.transData.transform([(1, 0)])[0][0] - ax.transData.transform([(0, 0)])[0][0]
         np_cross_d = NP_CROSS_MM * ax.figure.dpi / 25.4 / abs(_kx)
 
-    def np_fail(f, txy, anc, first=True):
+    def np_fail(f, txy, anc, first=True, cap=None):
         right = txy[0] >= anc[0]
         ha = "left" if right else "right"
         rel = ((0.0, 0.5) if right else (1.0, 0.5)) if edge_leaders else (0.5, 0.5)
         disp = np_leg(ax, np_r, np_wh[f], txy, anc, ha, rel)
-        return npj(pose, own(f), disp, np_lz, np_lg, first=first)
+        return npj(pose, own(f), disp, np_lz, np_lg, first=first) if cap is None else npj(pose, own(f), disp, np_lz, np_lg, first=first, cap=cap)
 
     def n1_pre(f, txy, anc):
         if npj is None or np_view not in NP_N1_VIEWS or N1F_FLIP is None:
@@ -1778,7 +1937,7 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
                     break
         if not changed:
             break
-    free_rec = {}
+    free_rec, held_free = {}, set()
     if LABEL_FREE and npj is not None and margin and np_view in LABEL_FREE_VIEWS:
         pos = layout(choice)
         iss = issues(choice, pos)
@@ -1788,11 +1947,14 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
             nojudge.difference_update(held)   # judged in the white-space search (a label over its budget included)
             free_rec = _free_space(ax, ctx, bad, order, cands, fixed, choice, pos, np_wh, np_r, fail1, issues, layout, own, texts, memo, hgt, line)
             nojudge.update(f for f in held if (free_rec.get(f) or {}).get("text") is None)
+            held_free = {f for f in held if (free_rec.get(f) or {}).get("text") is not None} if BUDGET_FREE else set()
     pos = layout(choice)
     iss = issues(choice, pos)
     record = {"pose": pose, "placed": {}, "unplaceable": {}, "judge_calls": dict(judged), "budget_stop": sorted(budget_stop - nojudge)}
     if free_rec:
         record["free_space"] = free_rec
+    if lat_ids:
+        record["label_at"] = sorted(lat_ids)   # P9b: the rows placed at their label_at point (the LAT lint reads them)
     for f in order:
         if choice[f] is None or iss.get(f):
             table = [{"column": col, "source": src, "anchor": [round(anc[0], 2), round(anc[1], 2)],
@@ -1804,10 +1966,17 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
             if choice[f] is None:
                 if npj is not None and not (budget_on and (f in nojudge or judged.get(f, 0) >= bud[f])):   # least-firing candidate, then candidate order
                     sc_ = []
+                    best_ = None
                     for j, c_ in enumerate(cands[f]):
                         w_ = wanted(f, c_)
                         r_ = lc.fail(own(f), w_, c_[2]) or (col_fail(f, w_, c_[2]) if collinear and not _prem else None)
-                        sc_.append((1000 if r_ else len(np_fail(f, w_, c_[2], first=False)), j))   # score: 1000 x an existing rule fails + clause firings
+                        if not r_ and LEAST_EARLY and best_ is not None and best_ <= 1:   # P9i-swe 2: a candidate the first-firing judge failed scores >= 1 and cannot beat best_ <= 1 at a later index
+                            r1_ = fail1(f, w_, c_[2])
+                            if r1_ is not None and r1_[0] == "K4 np" and not str(r1_[1]).startswith("(n1) pre-filter"):
+                                sc_.append((10 ** 6, j))   # not scored (bound >= 1 >= best_)
+                                continue
+                        sc_.append((1000 if r_ else len(np_fail(f, w_, c_[2], first=False, cap=best_ if (LEAST_CAP and best_ is not None) else None)), j))   # score: 1000 x an existing rule fails + clause firings
+                        best_ = sc_[-1][0] if best_ is None else min(best_, sc_[-1][0])
                     least = min(sc_)
                     pick = 0 if SCORE_B else least[1]
                     choice[f] = cands[f][pick]
@@ -1824,6 +1993,10 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
             record["placed"][f]["leader_angle"] = cand_angle(src)
         if f in nojudge:   # 1.5 (d) P6c (P6j-swe 2.1): judge budget spent, judge-off choice
             record["placed"][f]["budget"] = True
+            record["placed"][f]["judge_calls"] = judged.get(f, 0)
+        elif f in held_free:   # P9i-swe 3 D: over its budget, placed by the white-space search (budget kept, free added)
+            record["placed"][f]["budget"] = True
+            record["placed"][f]["free"] = True
             record["placed"][f]["judge_calls"] = judged.get(f, 0)
         kw = {"ha": "left" if col == "right" else "right", "va": "center"} if margin else {}
         ann = ax.annotate(texts[f], xy=anc, xytext=pos[f], fontsize=LABEL_FONTSIZE, zorder=LEADER_ZORDER, annotation_clip=False,
@@ -1857,6 +2030,7 @@ LABEL_FREE_ANCHORS = 8  # anchors judged per text position, nearest it first
 LABEL_FREE_PAD_PX = 3.0  # px of white kept round the text box (inside the Axes, off every area, line and text)
 LABEL_FREE_STEP = 1.0    # grid step in text lines
 LABEL_FREE_WRAP = True   # a label with no white-space position is tried once more on two lines (broken at " (" or the middle space)
+LABEL_FREE_VEC = True    # P9i-swe 2: white() over every grid position at once (False: the per-box loop of r2)
 
 
 def _free_space(ax, ctx, bad, order, cands, fixed, choice, pos, wh, renderer, fail1, issues, layout, own, texts, memo=None, hgt=None, line=None):
@@ -1929,6 +2103,57 @@ def _free_space(ax, ctx, bad, order, cands, fixed, choice, pos, wh, renderer, fa
                 return False
         return True
 
+    def white_np(B):
+        """white() over boxes B (N x 4, display), the same tests vectorised (P9i-swe 2, the --fast cost): Axes window,
+        texts, drawn segments (_seg_box: strict inside or an edge crossing, orient tolerance 1e-12), part areas on the
+        TEXT_AREA_GRID samples (even-odd, clip region, Axes clip box)."""
+        B = np.asarray(B, dtype=float).reshape(-1, 4)
+        x0, y0, x1, y1 = B[:, 0] - pad, B[:, 1] - pad, B[:, 2] + pad, B[:, 3] + pad
+        ok = ~((x0 < wb.x0) | (x1 > wb.x1) | (y0 < wb.y0) | (y1 > wb.y1))
+        for o in taken:
+            ok &= ~((np.minimum(x1, o[2]) > np.maximum(x0, o[0])) & (np.minimum(y1, o[3]) > np.maximum(y0, o[1])))
+
+        def orient(px, py, qx, qy, rx, ry):
+            v = (qx - px) * (ry - py) - (qy - py) * (rx - px)
+            return np.where(np.abs(v) < 1e-12, 0, np.sign(v))
+        for c0 in range(0, len(B), 256):
+            ii = np.nonzero(ok[c0:c0 + 256])[0] + c0
+            if not len(ii) or not len(SA):
+                continue
+            M = (SX1[None, :] >= x0[ii, None]) & (SX0[None, :] <= x1[ii, None]) & (SY1[None, :] >= y0[ii, None]) & (SY0[None, :] <= y1[ii, None])
+            bi, sk = np.nonzero(M)
+            if not len(bi):
+                continue
+            I = ii[bi]
+            bx0, by0, bx1, by1 = x0[I], y0[I], x1[I], y1[I]
+            ax_, ay_, bx_, by_ = SA[sk, 0], SA[sk, 1], SB[sk, 0], SB[sk, 1]
+            hit = ((bx0 < ax_) & (ax_ < bx1) & (by0 < ay_) & (ay_ < by1)) | ((bx0 < bx_) & (bx_ < bx1) & (by0 < by_) & (by_ < by1))
+            cs_ = [(bx0, by0), (bx1, by0), (bx1, by1), (bx0, by1)]
+            for e_ in range(4):
+                (cx, cy), (dx, dy) = cs_[e_], cs_[(e_ + 1) % 4]
+                hit |= ((orient(ax_, ay_, bx_, by_, cx, cy) * orient(ax_, ay_, bx_, by_, dx, dy)) < 0) & \
+                       ((orient(cx, cy, dx, dy, ax_, ay_) * orient(cx, cy, dx, dy, bx_, by_)) < 0)
+            ok[np.unique(I[hit])] = False
+        n = TEXT_AREA_GRID
+        fi, fj = np.meshgrid(np.arange(n) / (n - 1), np.arange(n) / (n - 1), indexing="ij")
+        fi, fj = fi.ravel(), fj.ravel()
+        for a, paths, bb, reg in areas:
+            ii = np.nonzero(ok & ~((bb[1] < x0) | (bb[0] > x1) | (bb[3] < y0) | (bb[2] > y1)))[0]
+            if not len(ii):
+                continue
+            G = np.stack([(x0[ii, None] + (x1 - x0)[ii, None] * fi[None, :]).ravel(), (y0[ii, None] + (y1 - y0)[ii, None] * fj[None, :]).ravel()], axis=1)
+            Gd = Ti.transform(G)
+            cnt = np.zeros(len(Gd), dtype=int)
+            for pth in paths:
+                cnt += pth.contains_points(Gd)
+            m = cnt % 2 == 1
+            if reg is not None and m.any():
+                m &= reg.contains_np(Gd)
+            if m.any():
+                m &= _clip_ok(a, ax, Gd)
+            ok[ii[m.reshape(len(ii), n * n).any(axis=1)]] = False
+        return ok
+
     out = {}
 
     def attempt(f):
@@ -1953,10 +2178,16 @@ def _free_space(ax, ctx, bad, order, cands, fixed, choice, pos, wh, renderer, fa
             return None, 0
         Q = Q[np.argsort(np.hypot(Q[:, 0] - C[0], Q[:, 1] - C[1]))][:LABEL_FREE_MAX]
         tried = 0
-        for q in Q:
+        Wm = {}
+        if LABEL_FREE_VEC:
+            Wm["right"] = white_np(np.stack([Q[:, 0], Q[:, 1] - h / 2, Q[:, 0] + w, Q[:, 1] + h / 2], axis=1))
+            Wm["left"] = white_np(np.stack([Q[:, 0] - w, Q[:, 1] - h / 2, Q[:, 0], Q[:, 1] + h / 2], axis=1))
+            if not (Wm["right"].any() or Wm["left"].any()):
+                return None, 0   # early exit: no white box of this size in the Axes
+        for qi, q in enumerate(Q):
             for side in ("right", "left"):   # right: the text runs right of q (ha left), its anchor left of q
                 box = (q[0], q[1] - h / 2, q[0] + w, q[1] + h / 2) if side == "right" else (q[0] - w, q[1] - h / 2, q[0], q[1] + h / 2)
-                if not white(box):
+                if not (Wm[side][qi] if LABEL_FREE_VEC else white(box)):
                     continue
                 ok_side = (AD[:, 0] < q[0] - 1.0) if side == "right" else (AD[:, 0] > q[0] + 1.0)
                 idx = [i for i in np.argsort(np.hypot(AD[:, 0] - q[0], AD[:, 1] - q[1])) if ok_side[i]][:LABEL_FREE_ANCHORS]
@@ -3247,12 +3478,13 @@ def applies(row, pose):
 def k4(ctx):
     """Each labelled row's annotation is located by gid label:<id> (SW-3) and must carry the row's text and key value."""
     issues, n = [], 0
+    set_label_rules(ctx.spec)   # P9b: R1, R2 read from this spec
     for pose, fig in ctx.figs.items():
         anns = {t.get_gid(): t.get_text() for t in fig.axes[0].texts if t.get_gid()}
         for row in ctx.spec.get("features", []):
             if row.get("label_home") and f"label:{row['id']}" in anns:   # P5f (SW FIX 5)
                 issues.append(f"{pose}/{row['id']}: label drawn outside its home Axes {row['label_home']}")
-            if not row.get("label") or not applies(row, pose):
+            if not row.get("label") or not label_applies(row, pose):
                 continue
             n += 1
             lab = row["label"]
@@ -3300,11 +3532,12 @@ def k4(ctx):
             if (SUBLABEL_HOME and SUBH_DRAWN and getattr(ctx, "axes_id", None) is not None and applies(sr, pose)
                     and drawn_.get(sr["sub_of"]) and not drawn_.get(sr["id"])):   # P6l-swe 4: premise of SUBLABEL_HOME
                 issues.append(f"{pose}/{sr['id']}: labelled sub-artist not drawn in its row's label home {ctx.axes_id} (K4 sub home)")
-            if not applies(sr, pose) or not drawn_.get(sr["id"]):
+            if not label_applies(sr, pose) or not drawn_.get(sr["id"]):
                 continue
             n += 1
             issues += [f"{pose}/{sr['id']}: {m}" for m in sub_label_issues(ctx, ax_, sr, anns_.get(f"label:{sr['id']}"))]
     issues += figure_note_issues(ctx)
+    issues += label_rule_issues(ctx)   # P9b: R1, R2, R3 premises
     issues += leader_issues(ctx)
     issues += text_overlap_issues(ctx)   # 1.3 (h) r2: K4 (i), Designer M1 S3 r1 F2, F3
     if getattr(ctx, "axes_role", "main") == "main":   # 1.3 (h) r6: load literals, anchor record, frac lint, collinearity
@@ -3841,6 +4074,7 @@ NP_MERGE_DEG = 0.5     # (n3) consecutive collinear edges within this merge into
 NPQ_OFF = False
 NPQ_UNDERLAY = True
 NPQ_UNDERLAY_VIEWS = ("plan_xy",)
+NPQ_UNDER_ENCL = True   # (q1) Topologist P9i-top 2: the underlay admits only an area whose outer boundary encloses the target's ink (False: the r2 rank-only form, Q-UNDER-B2)
 NPQ_NESTED = True   # (q3) a target wholly inside another row's uncut outline is admitted (QN-B by deletion: False)
 # Records accepted before K4 (n) to (p): their figures carry matplotlib's default 2 pt shrink and the routes the gate
 # findings name; K4 reads the clauses on them as exempt by record name (the RPT_EXEMPT pattern). A later revision of an
@@ -4304,6 +4538,33 @@ def _np_axes_judge(ax, view):
             nested_of[key] = ok
         return nested_of[key]
 
+    encl_of = {}
+
+    def npq_enclosed(o, fid):
+        """(q1 plan underlay, Topologist P9i-top 2) every ink sample of the target (ink_pieces at NP_STEP_MM, as
+        npq_nested) lies inside, or within TOL_Z of, o's outer boundary: a sample is inside when any ring of o holds it
+        (holes ignored, so a target in a ring bore is enclosed). Jordan premise: a path from outside to the target then
+        crosses that boundary."""
+        key = (id(o), fid)
+        if key not in encl_of:
+            if fid not in ink_of:
+                ink_of[fid] = ink_pieces(ax, fid)
+            pts = []
+            for poly, closed in ink_of[fid]:
+                pl = list(poly) + ([poly[0]] if closed and len(poly) > 2 else [])
+                pts += _samples(pl, step_d)[0] if len(pl) >= 2 else list(pl)
+            P_ = np.asarray(pts, dtype=float).reshape(-1, 2)
+            ok = bool(len(P_))
+            if ok:
+                if not hasattr(o, "_qp"):
+                    o._qp = [MPath(np.asarray(q, dtype=float)) for q in o.polys if len(q) >= 3]
+                ins = np.zeros(len(P_), dtype=bool)
+                for pth in o._qp:
+                    ins |= pth.contains_points(P_, radius=0.0)
+                ok = all(ins[i] or npq_edge_dist(o, P_[i]) <= TOL_Z for i in range(len(P_)))
+            encl_of[key] = ok
+        return encl_of[key]
+
     def npq_mask(o, P):
         """(q) samples P (data) inside the area as drawn: even-odd over its rings (general polygons, MPath), its clip
         region and the Axes clip box."""
@@ -4321,7 +4582,7 @@ def _np_axes_judge(ax, view):
             m &= o.clip(P)
         return m
 
-    def judge(pose, fid, disp, lz, lg, first=False, only=None):
+    def judge(pose, fid, disp, lz, lg, first=False, only=None, cap=None):
         """Messages of every clause in the order n1, n2, n3, o, o2, p; first=True (placer pass / fail): the clauses in
         the order n1, p, n2, n3, o, o2, returning at the first that fires (the same messages that clause gives)."""
         path = inv.transform(disp)
@@ -4570,7 +4831,8 @@ def _np_axes_judge(ax, view):
             crosses or runs inside, per artist kind (npq_kind), samples within the (p) end relief NP_OTHER_MM of the
             drawn end excepted:
             (q1) another row's cut-part area (a hatch, a fill, or a solid outline of a row cut in this Axes): any run;
-                 in plan views (NPQ_UNDERLAY_VIEWS) an area drawn below the target's top piece (draw rank) is admitted
+                 in plan views (NPQ_UNDERLAY_VIEWS) an area drawn below the target's top piece (draw rank) whose outer
+                 boundary encloses every ink sample of the target (TOL_Z; P9i-top 2, NPQ_UNDER_ENCL) is admitted
                  (the stack the target is drawn on; premise: in plan the later-drawn part covers, the K8 cover reading);
             (q2) its own row's area (its pieces and sub-artists, its one_body group and parent, _p_relief), every kind
                  including a dashed outline: any run;
@@ -4594,6 +4856,9 @@ def _np_axes_judge(ax, view):
                     continue
                 mine = _own_gid(o.gid, fid) or _p_relief(o.gid, fid, ax)
                 cut = kind in ("hatch", "fill") or (kind == "outline" and o.row in cut_rows)
+                if (LABELWITH_Q2 and mine and kind == "outline" and not cut and not (o.gid == fid or o.gid.startswith(fid + ":"))
+                        and any(o.gid == t or o.gid.startswith(t + ":") for t in LABEL_WITH.get(fid, ()))):
+                    continue   # P9b R1: a named enclosing uncut outline (white inside) is crossed to reach the target
                 if not mine and not cut and (kind != "outline" or under):
                     continue
                 m_ = npq_mask(o, Sx) & far
@@ -4610,8 +4875,8 @@ def _np_axes_judge(ax, view):
                     L = float(last - k) * step_d
                     tag = "q3"
                 else:
-                    if not mine and under and o.rank is not None and o.rank < npq_top(fid):
-                        continue   # plan underlay: drawn below the target, the stack it stands on
+                    if not mine and under and o.rank is not None and o.rank < npq_top(fid) and (not NPQ_UNDER_ENCL or npq_enclosed(o, fid)):
+                        continue   # plan underlay: drawn below the target and enclosing its ink (P9i-top 2), the stack it stands on
                     L = float(m_.sum()) * step_d
                     tag = "q2" if mine else "q1"
                 key = (o.row, kind, tag)
@@ -4633,6 +4898,13 @@ def _np_axes_judge(ax, view):
                 if r_:
                     return r_
             return []
+        if cap is not None:   # P9i-swe 2: count with a ceiling (least-score scan): stop once cap messages are held
+            out = []
+            for c_ in (c_n1, c_p, c_q, c_n2, c_n3, c_o, c_o2):
+                out += c_()
+                if len(out) >= cap:
+                    return out
+            return out
         return c_n1() + c_n2() + c_n3() + c_o() + c_o2() + c_p() + c_q()
     return judge
 
@@ -4942,6 +5214,7 @@ def leader_drawn_issues(ctx):
          lies within NP_OTHER_MM of it (P0D FIX P-1).
     One issue per leader and clause (per leader and other row for n2, n3, o, o2). Thresholds in paper mm at the figure
     dpi, the px equivalent printed."""
+    set_label_rules(ctx.spec)   # P9b: R1, R2 read from this spec
     sp = getattr(ctx, "script_paths", None) or getattr(getattr(ctx, "parent", None), "script_paths", None)
     if not sp:
         return []
@@ -5050,6 +5323,7 @@ def reroute_leaders(ax, P, spec, pose, view):
 def k4_np(ctx):
     """K4 (n) to (p) with their premise for a context: (issues, exempt record or None, firings). A record in K4NP_EXEMPT
     reads exempt: its firings are listed, not issues."""
+    set_label_rules(ctx.spec)   # P9b: R1, R2 read from this spec
     on, rec = _np_judged(ctx)
     if not on:
         return [], None, []
@@ -5141,8 +5415,9 @@ def text_overlap_issues(ctx):
     return out
 
 
-TEXT_AREA_OFF = False   # 1.5 (h) r2 (premise of label_at): True drops (i4) (TXA-B silent)
+TEXT_AREA_OFF = False   # 1.5 (h) r2 (premise: a label text inside an Axes, white-space placer; P9i-swe 1.4): True drops (i4) (TXA-PRE-Z)
 TEXT_AREA_GRID = 7      # (i4) samples per text-box side
+TXA_LABELS_ONLY = False  # P9i-swe 1.4: (i4) reads every Axes text in section and side views (TXA-B3 by deletion: True)
 
 
 def _text_area_issues(name, fig, tx):
@@ -5154,8 +5429,11 @@ def _text_area_issues(name, fig, tx):
     for t, e in tx:
         g = t.get_gid() or ""
         ax = t.axes
-        if not g.startswith("label:") or ax is None or t not in ax.texts:
+        if ax is None or t not in ax.texts or not t.get_text().strip():
             continue
+        lab = g.startswith("label:")
+        if not lab and (TXA_LABELS_ONLY or getattr(ax, "sketch_view", None) not in SIDE_VIEWS):
+            continue   # P9i-swe 1.4: every Axes text in section and side views; plan views read labels only
         wb = ax.get_window_extent()
         x0, y0, x1, y1 = (max(e.x0 + TEXT_TOL_PX, wb.x0), max(e.y0 + TEXT_TOL_PX, wb.y0), min(e.x1 - TEXT_TOL_PX, wb.x1), min(e.y1 - TEXT_TOL_PX, wb.y1))
         if x1 <= x0 or y1 <= y0:
@@ -5187,7 +5465,10 @@ def _text_area_issues(name, fig, tx):
             if m.any():
                 hit.add(row)
         for row in sorted(hit):
-            out.append(f"{name}/{g[len('label:'):]}: the label text lies over the part area of {row} (i4)")
+            if lab:
+                out.append(f"{name}/{g[len('label:'):]}: the label text lies over the part area of {row} (i4)")
+            else:
+                out.append(f"{name}: text {t.get_text()[:40]!r} lies over the part area of {row} (i4)")
     return out
 
 
@@ -5667,7 +5948,60 @@ def sub_artist_issues(ctx, ax, pose, rows, gid, arts):
             if math.hypot(w[0] - g[0], w[1] - g[1]) > TOL_Z:
                 out.append(f"lever {nm} drawn ({g[0]:.2f}, {g[1]:.2f}) vs spec ({w[0]:.2f}, {w[1]:.2f})")
         return out
+    if sub == "beyond_edge":   # P9b (Topologist P9i-top 5): horizontal Line2D pieces, each from a drawn piece of the row toward a strut node
+        out = []
+        for a in arts:
+            if not isinstance(a, Line2D) or len(artist_polys(a)[0]) != 2:
+                out.append(f"beyond_edge on {fid}: needs two-vertex Line2D pieces")
+                continue
+            (u0, z0), (u1, z1) = artist_polys(a)[0]
+            if abs(z1 - z0) > TOL_Z:
+                out.append(f"beyond_edge on {fid}: not along a face (dz {z1 - z0:.2f})")
+        return out
+    blk = prow.get(sub)
+    if BLOCK_ADMIT and isinstance(blk, dict) and blk.get("u") and blk.get("z") and ctx.view in SIDE_VIEWS:   # P9b (Designer r2 R4)
+        return block_sub_issues(ctx, ax, pose, prow, sub, blk, arts, own)
     return [f"sub-artist {sub} has no admission rule"]
+
+
+BLOCK_ADMIT = True   # P9b (Designer r2 inputs R4): the block sub-artist admission (BLOCK-B by deletion: False)
+
+
+def block_sub_issues(ctx, ax, pose, prow, sub, blk, arts, own):
+    """R4 block sub-artist (Designer r2 inputs section 1; S6 F8 PSRU): <sub>: {u: [a, b], z: [c, d], hatch} is one closed
+    hatched rectangle under gid <row>:<sub>, its corners at the spec u (section frame) and z (z_A expr, plotted z_S)
+    within TOL_Z. Premise: the block lies inside the parent's bore at every z, i.e. no interior point of the block lies
+    in a drawn piece of the parent row."""
+    import check_stack as _cs
+    fid = prow["id"]
+    names = ((ctx.stack or {}).get("poses", {}).get(pose, {}) or {}).get("vars_z_A", {})
+    u0, u1 = sorted(float(_cs.eval_expr(e, ctx.P, names)) for e in blk["u"])
+    z0, z1 = sorted(_z_S_expr(ctx, pose, e) for e in blk["z"])
+    if len(arts) != 1 or not isinstance(arts[0], Patch):
+        return [f"block {sub} on {fid}: needs one closed Patch ({len(arts)} artists) (R4)"]
+    a = arts[0]
+    out = []
+    if not a.get_hatch():
+        out.append(f"block {sub} on {fid}: not hatched (R4)")
+    P_ = np.asarray(artist_polys(a)[0], dtype=float)
+    if len(P_) >= 2 and np.allclose(P_[0], P_[-1]):
+        P_ = P_[:-1]
+    want = [(u0, z0), (u1, z0), (u1, z1), (u0, z1)]
+    if len(P_) != 4 or any(min(math.hypot(w[0] - q[0], w[1] - q[1]) for q in P_) > TOL_Z for w in want):
+        out.append(f"block {sub} on {fid}: drawn corners {[(round(float(q[0]), 2), round(float(q[1]), 2)) for q in P_]} against the spec "
+                   f"u {u0:.2f} to {u1:.2f}, z {z0:.2f} to {z1:.2f} (R4)")
+    polys = [q for x in own for q in artist_polys(x) if len(q) >= 3]
+    n = 9
+    hit = []
+    for i in range(n):
+        for j in range(n):
+            v = (u0 + TOL_Z + (u1 - u0 - 2 * TOL_Z) * i / (n - 1), z0 + TOL_Z + (z1 - z0 - 2 * TOL_Z) * j / (n - 1))
+            if any(_inside(v, q) for q in polys):
+                hit.append(v)
+    if hit:
+        out.append(f"block {sub} on {fid}: {len(hit)} interior point(s) inside a drawn piece of {fid}, first "
+                   f"({hit[0][0]:.2f}, {hit[0][1]:.2f}) (R4 premise: the block lies in the parent's bore)")
+    return out
 
 
 TICK_PREMISE_STEP = 0.25   # mm: sample step along a section tooth tick for the R-TK premise
@@ -6017,7 +6351,7 @@ def stand_in_issue(row, a, rows):
                 f"Line2D on a strut row draws no area (TP1.1-9)")
     if len(a.get_xdata()) != 2:
         return f"stand-in {row['id']}: centreline with {len(a.get_xdata())} points (node to node needs 2)"
-    n_ln = sum(isinstance(x, Line2D) for x in tagged(a.axes).get(row["id"], []))   # TP-P5f2-1: one centreline per Axes
+    n_ln = sum(isinstance(x, Line2D) and not getattr(x, "_sc_hidden_copy", False) for x in tagged(a.axes).get(row["id"], []))   # TP-P5f2-1: one centreline per Axes (a renderer hidden copy is its dashed part, P9b)
     if n_ln != 1:
         return f"stand-in {row['id']}: {n_ln} Line2D in Axes {aid} (the admission is one centreline)"
     return None
@@ -8029,6 +8363,9 @@ def k8(ctx):
         n += 1
         if ax.xaxis_inverted() or ax.yaxis_inverted():
             issues.append(f"{pose}: axis inverted (x {ax.xaxis_inverted()}, y {ax.yaxis_inverted()})")
+        if ctx.stack is not None:
+            issues += depth_issues(ctx, ax, pose)   # P9b (Topologist P9i-top 4): section convention (3) by depth
+            issues += node_issues(ctx, ax, pose)   # P9b (Topologist P9i-top 5): strut node on a drawn partner line
         for fid, row in rows.items():
             if not applies(row, pose) or row.get("body_out"):   # 1.5 (c) P5f2 (Designer N1): body not drawn in this Axes
                 continue
@@ -8446,14 +8783,452 @@ def render_section(ctx, ax, pose, aid=None):
                 a.set_hatch(None)
                 a.set_zorder(3)
     cut = _cut_polys(sctx, ax)
+    if HDEP_SPLIT:   # P9b (Topologist P9i-top 4, M1 s15r1 S6 F5): section convention (3) by depth
+        depth_split(sctx, ax, pose, cut)
+    if NODE_DRAW:   # P9b (Topologist P9i-top 5, M1 s15r1 S6 F6): partner edge through a strut node
+        node_edges(sctx, ax, pose, cut)
     for r in rows:
         if r.get("section_class") == "beyond":
             for a in _area_artists(ax, r["id"]):
                 a.set_hatch(None)
+                if getattr(a, "_sc_depth", None) is not None:
+                    continue   # styled by depth_split
                 ins, outs = _behind(a, cut)
                 a.set_linestyle("--" if ins and not outs else "-")
     draw_cut_outlines(sctx.spec, ax)   # 1.4 (h) r2 (M1 S4 F3): one outlined region per cut body, before the occlusion split
     render_occlusion(sctx, ax)
+
+
+# ---------------------------------------------------------------- P9b: section convention (3) by depth (Topologist P9i-top 4)
+# In a section Axes a drawn sample of a row behind the plane (a section_class beyond row, a stand-in strut) is dashed
+# exactly where it is hidden and solid elsewhere. A sample (x < -TOL_Z, u, z) is taken at its own depth: a beyond row at
+# the front-most point of its plan footprint at that u, a strut on its node-to-node centreline. Hidden by (i) a drawn cut
+# piece holding (u, z) in the picture; (ii) the far half of an axisymmetric cut row (place r_in 0, theta 0, footprint
+# round), a drawn u > 0 piece whose chord [a, b] at z has b > |u| + TOL_Z and a < hypot(x, u) - TOL_Z (the (h3) chord);
+# (iii) an unsectioned row in front (render_occlusion, TP1.4-4, unchanged). Premise lint: a revolved cut row (section or
+# section_true) drawn in such an Axes without the axisymmetric place is a spec error; a beyond row with no plan
+# footprint, or a strut with no ends, is a spec error.
+HDEP_SPLIT = True    # renderer (HDEP-B: False, the r2 drawing)
+HDEP_CHECK = True    # K8 depth convention check (HDEP-PRE-Z: False)
+HDEP_STEP = 0.25     # mm: sample step for the hidden-state split
+HDEP_NZ = 5          # z samples per beyond piece
+HDEP_BAND = 2.0      # mm: half-width of the clip band round a hidden strut interval
+
+
+def _axisym(r):
+    pl = r.get("place") or {}
+    return str(pl.get("r_in", "")).strip() in ("0", "0.0") and str(pl.get("theta", "")).strip() in ("0", "0.0") and pl.get("footprint") == "round"
+
+
+def depth_rows(spec):
+    """Rows behind the plane in a section Axes: beyond rows and stand-in struts."""
+    return [r for r in (spec or {}).get("features", []) if r.get("section_class") == "beyond" or (r.get("kind") == "strut" and r.get("stand_in"))]
+
+
+def depth_occluders(sctx, ax):
+    """(ii) occluders: [(row id, [(u, z) polys])] the drawn u > 0 pieces of each axisymmetric revolved cut row."""
+    out = []
+    t_ = tagged(ax)
+    for r in sctx.spec.get("features", []):
+        if r.get("section_class") != "cut" or not (r.get("section") or r.get("section_true")) or not _axisym(r):
+            continue
+        ps = [q for a in _area_artists(ax, r["id"]) if not getattr(a, "_sc_hidden_copy", False) for q in artist_polys(a)
+              if len(q) >= 3 and min(v[0] for v in q) >= -TOL_Z]
+        if ps and r["id"] in t_:
+            out.append((r["id"], ps))
+    return out
+
+
+def depth_premise_issues(sctx, ax):
+    """Premise lint of the depth convention (spec errors)."""
+    if not depth_rows(sctx.spec):
+        return []
+    t_ = tagged(ax)
+    out = []
+    for r in sctx.spec.get("features", []):
+        if r["id"] not in t_:
+            continue
+        if r.get("section_class") == "cut" and (r.get("section") or r.get("section_true")) and not _axisym(r) and r.get("place"):
+            out.append(f"{r['id']}: revolved cut row used as a depth occluder without place r_in 0, theta 0, footprint round (spec error, HDEP premise)")
+    return out
+
+
+def _depth_hidden(occ, cut, x, u, z):
+    if x >= -TOL_Z:
+        return False
+    if any(_inside((u, z), P) for P in cut):   # (i)
+        return True
+    rs = math.hypot(x, u)
+    for _rid, ps in occ:   # (ii)
+        for q in ps:
+            c = poly_chord(q, z)
+            if c is not None and c[1] > abs(u) + TOL_Z and c[0] < rs - TOL_Z:
+                return True
+    return False
+
+
+def _fp_front_x(fp, u):
+    """Front-most depth of footprint polygon fp on the line u = const. fp is the stack's plan footprint in the view frame
+    (first coordinate the drawn horizontal u, second the depth, larger toward the viewer; plan_footprint of the stack
+    place record). None when the line misses it."""
+    xs = []
+    n = len(fp)
+    for i in range(n):
+        (u0, y0), (u1, y1) = fp[i], fp[(i + 1) % n]
+        if abs(u1 - u0) <= 1e-12:
+            if abs(u - u0) <= 1e-9:
+                xs += [y0, y1]
+            continue
+        if min(u0, u1) - 1e-9 <= u <= max(u0, u1) + 1e-9:
+            xs.append(y0 + (y1 - y0) * (u - u0) / (u1 - u0))
+    return max(xs) if xs else None
+
+
+def _strut_xyz(sctx, pose, row):
+    import check_stack as _cs
+    names = ((sctx.stack or {}).get("poses", {}).get(pose, {}) or {}).get("vars_z_A", {})
+    e = row.get("ends") or {}
+    if not e.get("top") or not e.get("bottom"):
+        return None
+    return [(float(_cs.eval_expr(str(e[k][0]), sctx.P, names)), float(_cs.eval_expr(str(e[k][1]), sctx.P, names)),
+             _z_S_expr(sctx, pose, str(e[k][2]))) for k in ("top", "bottom")]
+
+
+def _breaks(f, a, b, step):
+    """Parameter values in (a, b) where the boolean f changes, refined by bisection to 1e-4 of the step."""
+    n = max(2, int(math.ceil((b - a) / step)))
+    ts = [a + (b - a) * k / n for k in range(n + 1)]
+    vs = [f(t) for t in ts]
+    out = []
+    for k in range(n):
+        if vs[k] != vs[k + 1]:
+            lo, hi = ts[k], ts[k + 1]
+            for _ in range(30):
+                mid = (lo + hi) / 2
+                if f(mid) == vs[k]:
+                    lo = mid
+                else:
+                    hi = mid
+                if hi - lo < step * 1e-4:
+                    break
+            out.append((lo + hi) / 2)
+    return out
+
+
+def _dedupe(bs, eps):
+    """Sorted breakpoints with neighbours closer than eps merged (the first kept; the ends stay)."""
+    out = []
+    for v in bs:
+        if out and abs(v - out[-1]) < eps:
+            if v == bs[-1]:
+                out[-1] = v
+            continue
+        out.append(v)
+    return out
+
+
+def depth_split(sctx, ax, pose, cut):
+    """Renderer of the depth convention: each beyond area artist and each stand-in strut Line2D in this section Axes is
+    replaced by pieces split where the hidden state ((i) or (ii)) changes, each piece solid or dashed by its state
+    (artist attribute _sc_depth = True / False for hidden / visible)."""
+    rows = depth_rows(sctx.spec)
+    if not rows:
+        return
+    occ = depth_occluders(sctx, ax)
+    t_ = tagged(ax)
+    for r in rows:
+        fid = r["id"]
+        if fid not in t_:
+            continue
+        if r.get("kind") == "strut":
+            xyz = _strut_xyz(sctx, pose, r)
+            if xyz is None:
+                continue
+            (xa, ua, za), (xb, ub, zb) = xyz
+            P3 = lambda t: (xa + (xb - xa) * t, ua + (ub - ua) * t, za + (zb - za) * t)  # noqa: E731
+            hid = lambda t: _depth_hidden(occ, cut, *P3(t))  # noqa: E731
+            L = math.dist((ua, za), (ub, zb))
+            for a in [x for x in t_[fid] if isinstance(x, Line2D) and not getattr(x, "_sc_hidden_copy", False) and x.get_clip_path() is None]:
+                if len(a.get_xdata()) != 2:
+                    continue
+                cuts_ = _dedupe([0.0] + _breaks(hid, 0.0, 1.0, HDEP_STEP / max(L, 1e-9)) + [1.0], 0.01 / max(L, 1e-9))
+                hid_iv = [(t0, t1) for t0, t1 in zip(cuts_, cuts_[1:]) if hid((t0 + t1) / 2)]
+                a._sc_depth = False
+                if not hid_iv:
+                    continue
+                # one node-to-node centreline kept (the stand-in admission), clipped to its visible region; a dashed
+                # hidden copy clipped to the hidden region (the render_occlusion form)
+                du, dz = ub - ua, zb - za
+                nn = math.hypot(du, dz) or 1.0
+                pu, pz = -dz / nn * HDEP_BAND, du / nn * HDEP_BAND
+                quads = []
+                for t0, t1 in hid_iv:
+                    p0, p1 = P3(t0), P3(t1)
+                    quads.append([[(p0[1] + pu, p0[2] + pz), (p1[1] + pu, p1[2] + pz), (p1[1] - pu, p1[2] - pz), (p0[1] - pu, p0[2] - pz)]])
+                xs = [ua, ub] + [v[0] for q in quads for v in q[0]]
+                ys = [za, zb] + [v[1] for q in quads for v in q[0]]
+                box = (min(xs) - RENDER_MARGIN, max(xs) + RENDER_MARGIN, min(ys) - RENDER_MARGIN, max(ys) + RENDER_MARGIN)
+                hidr, visr = region_split(quads, box)
+                cp = Line2D(list(a.get_xdata()), list(a.get_ydata()), color=a.get_color(), linewidth=a.get_linewidth(), linestyle="--",
+                            zorder=a.get_zorder())
+                cp._sc_hidden_copy = True
+                cp._sc_depth = True
+                cp._sc_depth_iv = hid_iv
+                a._sc_depth_iv = hid_iv
+                a.set_clip_path(region_path(visr), ax.transData)
+                draw(fid, cp, ax)
+                cp.set_clip_path(region_path(hidr), ax.transData)
+                kids = ax._children
+                kids.remove(cp)
+                kids.insert(kids.index(a) + 1, cp)
+            continue
+        fp = plan_footprint(r, _feat(sctx, pose, fid))
+        if not fp:
+            continue
+        for a in list(_area_artists(ax, fid)):
+            if getattr(a, "_sc_hidden_copy", False):
+                continue
+            ps = [q for q in artist_polys(a) if len(q) >= 3]
+            if len(ps) != 1:
+                continue
+            u0, u1, z0, z1 = bbox(ps)
+            zs_ = [z0 + (z1 - z0) * (k + 0.5) / HDEP_NZ for k in range(HDEP_NZ)]
+
+            def col(u):
+                x = _fp_front_x(fp, u)
+                return tuple(x is not None and _depth_hidden(occ, cut, x, u, z) for z in zs_)
+            ub = _dedupe([u0] + _breaks(col, u0, u1, HDEP_STEP) + [u1], 0.01)
+            kw = {"fill": False, "edgecolor": a.get_edgecolor(), "linewidth": a.get_linewidth(), "zorder": a.get_zorder()}
+            a.remove()
+            for a_, b_ in zip(ub, ub[1:]):
+                if b_ - a_ <= 1e-9:
+                    continue
+                um = (a_ + b_) / 2
+                x = _fp_front_x(fp, um)
+
+                def rowf(z):
+                    return x is not None and _depth_hidden(occ, cut, x, um, z)
+                zb = _dedupe([z0] + _breaks(rowf, z0, z1, HDEP_STEP) + [z1], 0.01)
+                for c_, d_ in zip(zb, zb[1:]):
+                    h = rowf((c_ + d_) / 2)
+                    pc = Rectangle((a_, c_), b_ - a_, d_ - c_, linestyle="--" if h else "-", **kw)
+                    pc._sc_depth = h
+                    draw(fid, pc, ax)
+
+
+# P9b (Topologist P9i-top 5, M1 s15r1 S6 F6): when a drawn strut node's C partner (or a one_body partner of it) has no
+# drawn piece holding the node's projected point, the partner's edge through the node is drawn along the partner face
+# (the node's z), from the partner's nearest drawn piece to the node, as sub-artist <partner>:beyond_edge (declared in the
+# partner's sub_artists), split by the depth convention (a sample at u lies on the edge circle of radius r0, the |u| of
+# the piece edge it starts from, at x = -sqrt(r0^2 - u^2)). Check (K7 C-pair converse, node form; NODE): each drawn strut
+# node lies within TOL_Z of a drawn line of a partner, and that line meets a drawn piece of the partner within TOL_Z;
+# a partner listed in a not_drawn entry is judged by its entry.
+NODE_DRAW = True    # renderer (NODE-B: False, the r2 drawing)
+NODE_CHECK = True   # NODE-PRE-Z: False
+
+
+def _node_partners(spec, row):
+    rows = {r["id"]: r for r in (spec or {}).get("features", [])}
+    out = []
+    for nb in row.get("neighbours") or []:
+        if nb.get("class") == "C" and nb.get("id") in rows:
+            out.append(nb["id"])
+            for nb2 in rows[nb["id"]].get("neighbours") or []:
+                if nb2.get("kind") == "one_body" and nb2.get("id") in rows:
+                    out.append(nb2["id"])
+    for r in rows.values():   # one_body declared on the other side
+        for nb in r.get("neighbours") or []:
+            if nb.get("kind") == "one_body" and nb.get("id") in out and r["id"] not in out:
+                out.append(r["id"])
+    return list(dict.fromkeys(out))
+
+
+def _end_partners(sctx, pose, row, z):
+    """Partners of a strut end at plotted z: the C partners (and their one_body rows) of the full spec whose stack z band
+    at the pose holds z within TOL_Z (a row with no band is kept)."""
+    top = sctx if getattr(sctx, "parent", None) is None else sctx.parent
+    full = top.spec
+    row = next((x for x in full.get("features", []) if x.get("id") == row["id"]), row)   # the full row (sub_spec filters neighbours)
+    out = []
+    for p in _node_partners(full, row):
+        f = _feat(top, pose, p)
+        if f.get("z_min") is None or f.get("z_max") is None or min(f["z_min"], f["z_max"]) - TOL_Z <= z <= max(f["z_min"], f["z_max"]) + TOL_Z:
+            out.append(p)
+    return out
+
+
+def _strut_nodes(sctx, pose, row):
+    xyz = _strut_xyz(sctx, pose, row)
+    return [] if xyz is None else [("top", xyz[0]), ("bottom", xyz[1])]
+
+
+def node_edges(sctx, ax, pose, cut):
+    t_ = tagged(ax)
+    rows = {r["id"]: r for r in sctx.spec.get("features", [])}
+    occ = None
+    for r in depth_rows(sctx.spec):
+        if r.get("kind") != "strut" or r["id"] not in t_:
+            continue
+        for _end, (x, u, z) in _strut_nodes(sctx, pose, r):
+            parts = _end_partners(sctx, pose, r, z)
+            pcs = [q for p in parts for a in _area_artists(ax, p) for q in artist_polys(a) if len(q) >= 3]
+            if any(_inside((u, z), q) or min_distance([(u, z)], q) <= TOL_Z for q in pcs):
+                continue
+            host = next((p for p in parts if p in rows and "beyond_edge" in (rows[p].get("sub_artists") or []) and _area_artists(ax, p)), None)
+            if host is None:
+                continue
+            best = None
+            for a in _area_artists(ax, host):
+                for q in artist_polys(a):
+                    c = poly_chord(q, z, tol=TOL_Z) if len(q) >= 3 else None
+                    if c is None:
+                        continue
+                    for e in c:
+                        if best is None or abs(e - u) < abs(best - u):
+                            best = e
+            if best is None:
+                continue
+            if occ is None:
+                occ = depth_occluders(sctx, ax)
+            r0 = abs(best)
+            hid = lambda v: _depth_hidden(occ, cut, -math.sqrt(max(r0 * r0 - v * v, 0.0)), v, z)  # noqa: E731
+            br = [best] + (_breaks(hid, min(best, u), max(best, u), HDEP_STEP) if best < u else _breaks(hid, min(best, u), max(best, u), HDEP_STEP)[::-1]) + [u]
+            for a_, b_ in zip(br, br[1:]):
+                h = hid((a_ + b_) / 2)
+                ln = Line2D([a_, b_], [z, z], color="k", linewidth=1, linestyle="--" if h else "-")
+                ln._sc_depth = h
+                draw(f"{host}:beyond_edge", ln, ax)
+
+
+def node_issues(ctx, ax, pose):
+    """NODE check (see node_edges)."""
+    if not NODE_CHECK or ctx.view not in SECTION_VIEWS:
+        return []
+    out = []
+    t_ = tagged(ax)
+    nd = {i for e in ((ctx if getattr(ctx, "parent", None) is None else ctx.parent).spec.get("not_drawn") or []) if isinstance(e, dict) for i in (e.get("rows") or [])}
+    for r in depth_rows(ctx.spec):
+        if r.get("kind") != "strut" or r["id"] not in t_:
+            continue
+        for end, (x, u, z) in _strut_nodes(ctx, pose, r):
+            parts = [p for p in _end_partners(ctx, pose, r, z) if p not in nd]   # a not_drawn partner is judged by its entry
+            if not parts or not any(g == p or g.startswith(p + ":") for p in parts for g in t_):
+                continue   # no partner of this end drawn in this Axes (band convention or not_drawn): judged by its entry
+            pcs = [q for p in parts for a in _area_artists(ax, p) for q in artist_polys(a) if len(q) >= 3]
+            ok = any(min_distance([(u, z)], q) <= TOL_Z for q in pcs)
+            if not ok:
+                for p in parts:
+                    for g, arts in t_.items():
+                        if not (g == p or g.startswith(p + ":")):
+                            continue
+                        for a in arts:
+                            if not isinstance(a, Line2D):
+                                continue
+                            ln = [tuple(v) for v in artist_polys(a)[0]]
+                            if len(ln) >= 2 and min_distance([(u, z)], ln) <= TOL_Z and any(
+                                    min_distance([v], q) <= TOL_Z for v in (ln[0], ln[-1]) for q in pcs):
+                                ok = True
+                if not ok:
+                    # a line that reaches the node through a chain of partner lines: the far end on a piece
+                    segs = sorted((min(v[0] for v in ln), max(v[0] for v in ln)) for p in parts for a in t_.get(p + ":beyond_edge", [])
+                                  if isinstance(a, Line2D) for ln in [[tuple(v) for v in artist_polys(a)[0]]]
+                                  if len(ln) == 2 and abs(ln[0][1] - z) <= TOL_Z and abs(ln[1][1] - z) <= TOL_Z)
+                    run = []   # contiguous runs of the partner-edge pieces along the face at z
+                    for a_, b_ in segs:
+                        if run and a_ <= run[-1][1] + TOL_Z:
+                            run[-1] = (run[-1][0], max(run[-1][1], b_))
+                        else:
+                            run.append((a_, b_))
+                    ok = any(lo - TOL_Z <= u <= hi + TOL_Z and any(min_distance([(e_, z)], q) <= TOL_Z for e_ in (lo, hi) for q in pcs)
+                             for lo, hi in run)
+            if not ok:
+                dist = min((min_distance([(u, z)], q) for q in pcs), default=math.inf)
+                out.append(f"{pose}/{r['id']}: {end} node ({u:.2f}, {z:.2f}) lies {dist:.2f} from the drawn ink of its partner(s) "
+                           f"{', '.join(parts)} and no partner line reaches it (K7 C-pair converse, node form, NODE)")
+    return out
+
+
+def depth_issues(ctx, ax, pose):
+    """K8 check of the depth convention: every drawn piece of a beyond row or stand-in strut in a section Axes (no
+    render_occlusion clip, no hidden copy) is dashed exactly where (i) or (ii) hides its samples: a hidden sample drawn
+    solid, or a visible one drawn dashed, is refused (one issue per row and kind)."""
+    if not HDEP_CHECK or ctx.view not in SECTION_VIEWS:
+        return []
+    sctx = ctx
+    rows = depth_rows(sctx.spec)
+    if not rows:
+        return []
+    out = depth_premise_issues(sctx, ax)
+    cut = _cut_polys(sctx, ax)
+    occ = depth_occluders(sctx, ax)
+    t_ = tagged(ax)
+    for r in rows:
+        fid = r["id"]
+        arts = [a for a in t_.get(fid, []) if not getattr(a, "_sc_hidden_copy", False)
+                and isinstance(a, (Line2D, Patch)) and not isinstance(a, FancyArrowPatch)]
+        if not arts:
+            continue
+        bad = {}
+        if r.get("kind") == "strut":
+            xyz = _strut_xyz(sctx, pose, r)
+            if xyz is None:
+                out.append(f"{pose}/{fid}: stand-in strut with no ends in a section Axes (spec error, HDEP premise)")
+                continue
+            (xa, ua, za), (xb, ub, zb) = xyz
+            lines = [a for a in t_.get(fid, []) if isinstance(a, Line2D)]
+            sol = [a for a in lines if not getattr(a, "_sc_hidden_copy", False)]
+            dsh = [a for a in lines if getattr(a, "_sc_hidden_copy", False) and a.get_linestyle() not in ("-", "solid")]
+            if not sol:
+                continue
+            (p0u, p1u), (p0z, p1z) = sol[0].get_xdata(), sol[0].get_ydata()
+            n = max(2, int(math.dist((p0u, p0z), (p1u, p1z)) / HDEP_STEP))
+
+            def shown(a, uu, zz):
+                cp_ = a.get_clip_path()
+                if cp_ is None:
+                    return True
+                q = ax.transData.transform([(uu, zz)])[0]
+                return bool(cp_.get_fully_transformed_path().contains_point(q))
+            for k in range(1, n):
+                uu, zz = p0u + (p1u - p0u) * k / n, p0z + (p1z - p0z) * k / n
+                t = ((uu - ua) * (ub - ua) + (zz - za) * (zb - za)) / max((ub - ua) ** 2 + (zb - za) ** 2, 1e-12)
+                h = _depth_hidden(occ, cut, xa + (xb - xa) * t, uu, zz)
+                d_shown = any(shown(a, uu, zz) for a in dsh)
+                s_shown = any(shown(a, uu, zz) and a.get_linestyle() in ("-", "solid") for a in sol)
+                dashed = d_shown and not s_shown
+                if h != dashed:
+                    kind = "hidden drawn solid" if h else "visible drawn dashed"
+                    bad.setdefault(kind, []).append((uu, zz))
+        else:
+            fp = plan_footprint(r, _feat(sctx, pose, fid))
+            if not fp:
+                out.append(f"{pose}/{fid}: beyond row with no plan footprint in a section Axes (spec error, HDEP premise)")
+                continue
+            pieces_ = [a for a in t_.get(fid, []) if isinstance(a, Patch) and not isinstance(a, FancyArrowPatch)
+                       and not getattr(a, "_sc_hidden_copy", False)]
+
+            def in_clip(a, uu, zz):
+                cp_ = a.get_clip_path()
+                if cp_ is None:
+                    return True
+                q = ax.transData.transform([(uu, zz)])[0]
+                return bool(cp_.get_fully_transformed_path().contains_point(q))
+            for a in pieces_:
+                dashed = a.get_linestyle() not in ("-", "solid")
+                for (uu, zz) in _cover_samples(a):
+                    if not in_clip(a, uu, zz):
+                        continue   # (iii): the render_occlusion hidden copy holds this sample (TP1.4-4 judges it)
+                    x = _fp_front_x(fp, uu)
+                    h = x is not None and _depth_hidden(occ, cut, x, uu, zz)
+                    if h != dashed:
+                        kind = "hidden drawn solid" if h else "visible drawn dashed"
+                        bad.setdefault(kind, []).append((uu, zz))
+        for kind, pts in sorted(bad.items()):
+            us = [p[0] for p in pts]
+            zs = [p[1] for p in pts]
+            out.append(f"{pose}/{fid}: {len(pts)} sample(s) {kind}, u {min(us):.2f} to {max(us):.2f}, z {min(zs):.2f} to {max(zs):.2f} "
+                       f"(section convention (3) by depth, HDEP)")
+    return out
 
 
 # ---------------------------------------------------------------- 1.4 (h) r2: one outlined region per cut body
@@ -9016,6 +9791,8 @@ def converse_records(ctx, ax, occ=None):
         for a in arts:
             if not isinstance(a, (Patch, Line2D)) or isinstance(a, FancyArrowPatch) or not a.get_visible():
                 continue
+            if getattr(a, "_sc_depth", None) is not None:
+                continue   # P9b: split by the depth convention (ii); judged by HDEP (depth_issues)
             kind = artist_kind(a)
             if kind is None:
                 continue
@@ -9734,6 +10511,8 @@ def section_convention_issues(ctx, ax, pose):
             elif cls == "beyond":
                 if h:
                     out.append(f"{pose}/{fid}: beyond row hatched {h!r} (section convention 3)")
+                if getattr(a, "_sc_depth", None) is not None:
+                    continue   # P9b: styled by the depth convention ((i) and (ii)); judged by HDEP (depth_issues)
                 ins, outs = _behind(a, cut)
                 dashed = a.get_linestyle() not in SOLID_STYLES
                 if ins and outs:

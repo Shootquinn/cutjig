@@ -92,6 +92,8 @@ def _style_visible(row):
         return {"fill": True, "facecolor": BRASS, "edgecolor": "k", "linewidth": 0.5, "zorder": Z_ON_RING}
     if fid in ("guide_member", "guide_member_b"):
         return {"fill": True, "facecolor": DARK, "edgecolor": "k", "zorder": Z_FIXED + Z_RING + 1}
+    if row.get("plan_style") == "stand_in":   # p9ides: S6 stand-in struts in plan, phantom brown
+        return {"edgecolor": sc.STAND_IN_COLOR, "linestyle": sc.PHANTOM, "linewidth": 1, "zorder": Z_FIXED + Z_RING + 1}
     if fid in ("guide_tie_a", "guide_tie_b"):   # Step 2 stand-in: phantom line, brown (1.3 P1Rf, Designer FIX D3)
         return {"edgecolor": sc.STAND_IN_COLOR, "linestyle": sc.PHANTOM, "linewidth": 1, "zorder": Z_FIXED + Z_RING + 1}
     if fid == "ring":
@@ -323,9 +325,11 @@ def build(P, spec, stack):
         (None, "dashed, no fill: the part of a piece under a nearer part (base frame, pockets, lift motors, anchor arms and blocks, nut flanges, descent-stop\n"
                "pad, motor mounts, guide lugs and rods, bushings, bearing, pinion teeth and motor shafts under the gear, ring rim under the guide arms);\n"
                "dotted: cutter rim, descent-stop post\n"
-               "phantom, brown: Step 2 stand-in (rod top ties)\n"
+               "phantom, brown: S6 stand-in hanger struts 90-30 and 90-150 (the load-sector pair)\n"
                "dashed radial ticks: gear teeth on the underside face (teeth face down); chain: slot lines, pinion axes"),
         (None, f"plan at pose {pid}; plan positions do not change with pose (z bands per pose in the checks)"),
+        (None, f"lobed ring (pale fill between the drill bevel and the box tie ring): base r {P.get('ring.r_base'):g}, "
+               f"lobes to r {P.get('ring.lobe_r_out'):g} under the support boxes; its outline dashed under the nearer parts"),
     ]
     if pf.get("figure_note"):
         notes.append((None, pf["figure_note"].replace("; ", ";\n"), sc.NOTE_GID))

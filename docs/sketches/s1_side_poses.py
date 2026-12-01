@@ -254,6 +254,7 @@ def draw_pose(P, spec, stack, pose):
         notes.append((None, f"park rule (option R, Design Notes 22):\npark = {spec['park_rule']['park']}\n"
                             f"= {glob['park_tip']:.2f} z_A = {pr['tip_z_S']:.2f} z_S"))
 
+    notes += [(None, t) for t in sc.label_poses_notes(spec, pid) + sc.key_mark_notes(spec, P)]   # P9b (Designer r2 inputs R2, R3)
     # Designer 1.2 (c) FIX R1: the spec figure note (not_drawn parts) on every pose figure, tagged for K4
     if spec.get("figure_note"):
         notes.append((None, spec["figure_note"], sc.NOTE_GID))

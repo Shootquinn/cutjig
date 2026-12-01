@@ -475,6 +475,7 @@ features:
     axis: Z
     projection: rectangle
     keys: [drill.head_od, drill.head_length]
+    label_budget: 4096
     z_rule: {z_min: tip, z_max: head_top}
     place: {r_in: 0, theta: 0, half_width: drill.head_od / 2, footprint: round}
     label: {text: 'HEAD (cutter, tip); cutter OD ASSUMED', key: drill.head_od, fmt: .1f, z_edge: z_min, z_edge_text: tip}
@@ -498,10 +499,10 @@ features:
     axis: Z
     projection: rectangle
     keys: [drill.tube_od, drill.length, drill.head_length]
+    label_at: {x: 93, dz: 328.5, ref: z_min}
     z_rule: {z_min: head_top, z_max: drill_top}
     place: {r_in: 0, theta: 0, half_width: drill.tube_od / 2, footprint: round}
-    label: {text: tube OD, key: drill.tube_od, fmt: .1f, suffix: (keep-out basis)}
-    label_anchor_frac: 0.45
+    label: {text: tube OD, key: drill.tube_od, fmt: .1f}
     neighbours:
     - {id: back_cap, class: G, g_min: 0, source: 'socket mouth at drill_top: the barrel end in the socket D152.60 x 10 (bond, 6 dowels) is row barrel_socket_end in S6, not drawn in S1 (1.5 (d) P6; s6_spec drill_tube|back_cap G 0)'}
     - {id: stabilizer_ring, class: N, source: rollers between barrel and ring (S6)}
@@ -786,10 +787,12 @@ features:
     axis: null
     projection: rectangle
     keys: [jackscrew.anchor_z, jackscrew.anchor_allowance, jackscrew.anchor_block_width, jackscrew.pitch_radius, jackscrew.angle]
+    label_budget: 4096
     z_rule: {z_min: "jackscrew.anchor_z", z_max: "jackscrew.anchor_z + jackscrew.anchor_allowance"}
     place: {r_in: jackscrew.pitch_radius - jackscrew.anchor_block_width / 2, r_out: jackscrew.pitch_radius + jackscrew.anchor_block_width / 2, theta: 'jackscrew.angle[0]', half_width: jackscrew.anchor_block_width / 2, footprint: radial}
     mark: {sub: line, z: "jackscrew.anchor_z + jackscrew.anchor_allowance / 2", source: "Topologist P0T section 4 (K5 mark admission, signed in advance; clause and controls land at P4, drawn at P6 in S1 r8): back-to-back bearing contact plane at block mid-height, 280 z_A (= jackscrew.anchor_bearing_z)"}
-    label: {text: "anchor", key: jackscrew.anchor_z, fmt: ".0f", z_S: true}   # r3 F4: dimensioned, right-hand instance
+    label: {text: '1', key: null, mark: {text: 'anchor block b (in bracket b), z_A', key: jackscrew.anchor_z, fmt: .0f}}   # P9b: R3 key mark in place of the Designer's R1 [bracket_anchor_b], whose premise fails (block x 148.85 to 184 outside the bracket box); Designer re-sign
+    label_at: {x: 136, z: 1043}   # white column between the cap OD and the block at every pose (P9b dry run)
     neighbours: []
     sense: [{pred: below, of: nut_b}]
     chain: [axial]
@@ -837,6 +840,8 @@ features:
     z_rule: {z_min: "jackscrew.top_guide_z - jackscrew.guide_allowance", z_max: "jackscrew.top_guide_z"}
     place: {r_in: jackscrew.pitch_radius, theta: "jackscrew.angle[0]", half_width: "jackscrew.nut_flange_od / 2", footprint: round}
     label: {text: "top guide bearing line", key: jackscrew.guide_bearing_z, fmt: ".0f", z_S: true}   # 1.5 (h) r2 (M1 s15r1 S1 F3): restored on the bearing line key
+    label_poses: [start, capture_end]   # P9b (Designer r2 inputs R2): at load and park the guide stands behind the drive
+    label_poses_note: "top guide: labelled at start and capture_end (at load and park it stands behind the drive)"
     neighbours: []
     sense: []
     chain: []

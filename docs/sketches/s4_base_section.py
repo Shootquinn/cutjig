@@ -187,13 +187,13 @@ def build(P, spec, stack):
                 a.set_xlim(*ext[aid]["x"])
                 a.set_ylim(*ext[aid]["y"])
         notes = [
-            (None, f"section B-B: plane x = 0 through the drill axis (the S3 plane); viewer at +X, u = +Y right, z up (z_S plotted); "
-                   f"{fd.get('note') or spec['section_figure'].get('note', '')}"),
+            (None, (f"section B-B: plane x = 0 through the drill axis (the S3 plane); viewer at +X, u = +Y right, z up (z_S plotted); "
+                    f"{fd.get('note') or spec['section_figure'].get('note', '')}").replace("; ", ";\n")),   # P9b (Designer r2 inputs S4): the first note one clause per line
             (None, "cut: hatched by material (legend in the note below); unsectioned (carrier, core, drill head): outline over the hatch;\n"
                    "dashed: slit ticks behind the plane, receiver thread root lines, the -X wing of the wing nut (behind its own body),\n"
                    "sweep r lines, edges behind an unsectioned outline; dash-dot: cutter stop and kerf-centre lines"),
             (None, spec["figure_note"].replace("; ", ";\n"), sc.NOTE_GID),
-        ]
+        ] + [(None, t) for t in sc.label_poses_notes(spec, pid)]   # P9b (Designer r2 inputs R2): labelled elsewhere
         for aid, a in axes.items():
             sc.place_plan_labels(a, sc.axes_context(ctx, aid), pid, margin=True, stack_pose=pzs[pid].feats,
                                  notes=notes if aid == MAIN else (), edge_leaders=True, collinear=True)

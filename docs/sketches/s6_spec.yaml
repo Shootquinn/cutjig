@@ -42,6 +42,7 @@ section:
 section_figure: {name: s6_ring_gear, pose: capture_end, png: "s6_ring_gear_r<k>.png", note: "one figure at capture_end (the stall-down pose, the pose of S3 section A-A): Axes 1 top-end close-up, Axes 2 whole drill with the stabilizer and hanger, Axes 3 plan inset"}
 crop:
   section: {u: [-200, 340], z_F: [-150, 100], z_A_expr: ["stop.height_z + drill.cap_top_above_tip - 150", "stop.height_z + drill.cap_top_above_tip + 100"], source: "Designer 1.5 (a) section 1 Axes 1"}
+  detail_t: {u: [-320, -130], z_A_expr: ["jackscrew.top_guide_z - 90", "jackscrew.top_guide_z + 10"], source: "Designer r2 inputs F7"}
   section_full: {u: [-340, 340], z_A_expr: ["stop.height_z - 30", "stop.height_z + drill.cap_top_above_tip + 100"], source: "Designer 1.5 (a) section 1 Axes 2"}
 insets:
   - id: section_full
@@ -52,6 +53,14 @@ insets:
     position: "left of the main Axes, full figure height (harness item 1.5 (c): per-inset rectangle)"
     pose: capture_end
     source: "Designer 1.5 (a) section 1 Axes 2"
+  - id: detail_t
+    view: section_yz
+    title: "detail T: top stop (A10) at screw c, plane x = 0; the nut-housing top meets the sleeve face at park + overtravel"
+    look: "+X toward -X, as the main Axes"
+    extent: {x: [-320, -130], y: [1845, 1945]}
+    position: "lower right, under the plan inset"
+    pose: capture_end
+    source: "Designer r2 inputs F7 (M1 s15r1 S6 F7; Design Note 37 A10)"
   - id: inset_plan
     view: plan_xy
     title: "end view (plan, seen from +Z)"
@@ -128,7 +137,7 @@ reported_items:
   - {id: s6_iris_torque, text: "Spider torque at rated current: hold 57.3, running 20.1, braking 63.7 N m (info); rod 10.62 hold / 7.43 running; the rod hold 10.62 N m reacts on the drill body, held by the three NEMA 23 to 10.0 N m (H11): per NEMA 23 10.62 / (6 x 3) = 0.590 against 0.556 N m, the drill held 6 percent below the iris reaction (for Quinn; Systems Engineer 1.5 (b) FIX 9)", source: "Quinn 12.1 feasibility; handoff H10, H11", needs_drawing: false}
   - {id: s6_reaction_torque, text: "Reaction torque per rail carriage at the drawn carriage radius (12.2 N at the 10 N m driver cap, Designer 1.5 (b) item 4); carriages tangential only through the radial ear flexures", source: "S6-3 chain; drawn carriage_a/_b/_c radius", needs_drawing: true}
   - {id: s6_pinion_forces, text: "Vertical, tangential and separating force per drill pinion, static (114.97 N vertical at 35.16 kg); per iris pinion in stall-down (3 F_stall + ring-side weight over 3: 527.70 / 451.59 N at T 0.6, Tr14x3, W 71.32 kg)", source: "drill.mass, S3 load table (checks_s3.loads), drawn pitch radius", needs_drawing: true}
-  - {id: s6_race_fault, text: "Stall-down force on the race and iris mesh: 3 F_stall + ring-side weight (1583.09 / 1354.76 N at T 0.6, Tr14x3, W 71.32 kg), against Quinn's 997.7 N race check (cube root) and the iris inner bushing (linear); stall band at the torque each case runs at: stall-up 749.99 to 921.24 N at T 0.45 (homing cap, liftmotor.stall_torque_up), stall-down 999.98 to 1228.32 N at T 0.6; Quinn's 933 N (eta 0.33, mu 0.147 on Tr14x3) lies 11.76 N above the stall-up band and below the stall-down band, inside the Tr12x3 band only (Design Note 37 A9 with the 1A and 2E addendum; Systems Engineer P2 re-check N1)", source: "S3 load table load_cases.ring_side_kg and F_stall (checks_s3.loads); Loftsman 1.5 (a) 3", needs_drawing: false}
+  - {id: s6_race_fault, text: "Stall-down force on the race and iris mesh: 3 F_stall + ring-side weight (1583.09 / 1354.76 N at T 0.6, Tr14x3, W 71.32 kg), against Quinn's 997.7 N race check (cube root) and the iris inner bushing at k_lever x F (s6_pinion_forces); stall band at the torque each case runs at: stall-up 749.99 to 921.24 N at T 0.45 (homing cap, liftmotor.stall_torque_up), stall-down 999.98 to 1228.32 N at T 0.6; Quinn's 933 N (eta 0.33, mu 0.147 on Tr14x3) lies 11.76 N above the stall-up band and below the stall-down band, inside the Tr12x3 band only (Design Note 37 A9 with the 1A and 2E addendum; Systems Engineer P2 re-check N1)", source: "S3 load table load_cases.ring_side_kg and F_stall (checks_s3.loads); Loftsman 1.5 (a) 3", needs_drawing: false}
   - {id: s6_spin, text: "Pinion spin sense per set from the drawn sides: w_p / w_g = -R / dz, dz = z_pitch_contact - z_pinion_axis (drill +28.00, ratio -6; iris -28.00, ratio +6), each about its outward radial axis; with every motor outboard, holding the iris still on the drill turns each NEMA 17 opposite to its NEMA 23 about the common radial direction; the three motors of one set turn the same sense (one step clock); firmware direction to Step 2 (Topologist 1.5 (c) TP1.5c-5)", source: "drawn pinion_c, iris_pinion_c pitch sub-artists and the gear pitch radius", needs_drawing: true}
   - {id: s6_wear_drop, text: "Drill drops 0.139 per 0.1 mm tooth wear (the mesh is the axial bearing)", source: "handoff configuration (A)", needs_drawing: false}
   - {id: s6_hanger_stiffness, text: "Hanger lateral stiffness against 22.5 N/um on the drawn stand-in (drop 722 to 20 mm node blocks, bottom nodes r 140): struts only 28.72, six-DOF 28.37 on the drawn geometry (DERIVED); Loftsman 1.5 (a) geometry 13.0 (reported); strut mass 17.06 kg in W; roller, node and ring compliance not counted; reported at r1, gated at the revision that draws the designed hanger (Design Note 37 A12, B3)", source: "hanger.stiffness_struts, hanger.stiffness_loftsman, hanger.mass, stabilizer.stiffness_min", needs_drawing: false}
@@ -136,7 +145,7 @@ reported_items:
   - {id: s6_frame_sway, text: "Frame top sway under 100 N, steel tube 60 x 60 x 4, I 4.707e5, E 200000 (frame_upper.member_I, member_E as loaded after the duplicate keys were deleted), fixed column bases, tops welded into the box tie ring, top rotation restraint per frame_upper.top_restraint_min (premise) and per the drawn box ring (frame_upper.top_restraint_plate 5.12e8)", source: "frame_upper.member_I, member_E, top_restraint_min, top_restraint_plate, column lengths", needs_drawing: false}
   - {id: s6_coax_a, text: "Coaxiality basis (a) 0.0498 against 0.047 (reported only, R10); closes at roller band roundness plus set residual <= 0.017", source: "Quinn 12.1 feasibility", needs_drawing: false}
   - {id: s6_highest, text: "Highest moving point at load and park: 2041.25 z_S (iris pinion tip), +41.25 over the soft 2000, accepted by Quinn (R9); 2046.25 at the top stop (overtravel 5); frame top (box tie ring top) 2097.40 z_S (Designer P2f2 sign-off R5; the hoist clears it, operator task)", source: "drawn extents (check_stack, parts only)", needs_drawing: true}
-  - {id: s6_members_stock, text: "Columns: steel tube 60 x 60 x 4, a, b 1975.40 and c 1987.40 long, 5938.20 of column tube (41.8 kg, fixed) from one 6 m length (61.80 left before kerfs), three 60 x 60 x 4 stubs 40 long (120) from a second length or offcut; box tie ring 16.85 kg (frame_upper.tie_box_mass, Designer P2f2 sign-off R5); the 30-6060 on hand (longest 1540) is not needed for the columns (Design Note 37 C4 closes on bought tube)", source: "frame_upper.member_length, member_length_rail, top_tie_z, member_material; params stock.on_hand", needs_drawing: false}
+  - {id: s6_members_stock, text: "Columns: steel tube 60 x 60 x 4, a, b 1975.40 and c 1987.40 long, 5938.20 of column tube (41.8 kg, columns only; fixed frame, outside W) from one 6 m length (61.80 left before kerfs), three 60 x 60 x 4 stubs 40 long (120) from a second length or offcut; box tie ring 16.85 kg (frame_upper.tie_box_mass, Designer P2f2 sign-off R5); the 30-6060 on hand (longest 1540) is not needed for the columns (Design Note 37 C4 closes on bought tube)", source: "frame_upper.member_length, member_length_rail, top_tie_z, member_material; params stock.on_hand", needs_drawing: false}
   - {id: s6_W, text: "Moving mass W itemised (S3 load_cases.W_kg: 71.32 kg = 50.10 drill and ring side + stabilizer 4.17 + hanger 17.06); lift torque per screw at Tr14x3: static 0.342 / 0.420, capture lift 0.392 / 0.481 N m (mu 0.15 / 0.20) against the NEMA 17 holding 0.6 N m; the speed basis is S3 RPT lift_pullout", source: "S3 load table; Loftsman 1.5 (a) 2.1; Systems Engineer 1.5 (b) lift table method", needs_drawing: false}
   - {id: s6_f6, text: "F6 eye limits at start and capture_end with the stabilizer ring (axis 1.09 / 0.44 m z_S, rim 1.22 / 0.57 m; S2 f6_eye_limits rule, stabilizer ring z_min and r stabilizer.ring_od / 2); T2-a by a camera on the stabilizer ring (Design Note 37 A13)", source: "Designer 1.5 (a) section 6; drawn stabilizer ring", needs_drawing: true}
   - {id: s6_clearances, text: "Least clearances: cap to ring bore 12.00, drill pinion toe to cap 19.72, ring rim to member 14.00, head top to stabilizer 8.50, bevel heel to inner plate 10.51, ear to rail 13.00, pad to ring ear a 14.43 and to housing a 46.62 (theta 176, width 40), descent arm to bracket_anchor_a 10.00, struts to lift motors 14.30 (swept), strut to carrier z gap 10.00, stop overtravel 5.00, box-ring underside clearance 10.00 at the stop, 15.00 at park", source: "drawn (K7 measure)", needs_drawing: true}
@@ -154,7 +163,7 @@ not_drawn:
   - {part: "nut shoulder screws (S3)", omit: deferred, owner: "S3 r10 section A-A", rows: [nut_screws_c], reason: "drawn in S3 r10 at the S3 scale (Designer 1.5 (b) FIX 13 (b); Topologist P6i-top R-CV rule 3)"}
   - {part: "guide bearing (S3)", omit: deferred, owner: "S3 r10 section A-A", rows: [guide_bearing_c], reason: "top guide 1905.5 z_S, above the Axes 2 crop; drawn in S3 r10 (Topologist P6i-top R-PT)"}
   - {part: "rails, carriages and ring ears (plan inset)", omit: off_plane, reason: "rail c on the column c side face in front of the plane; the plan inset draws all three; elevations in S1", rows: [rail_a, rail_b, rail_c, carriage_a, carriage_b, carriage_c, ring_ear_a, ring_ear_b, ring_ear_c]}
-  - {part: "box tie ring and tie post c above Axes 2 (S1)", omit: cropped, rows: [tie_post_c, top_tie_plate], z_above: stop.height_z + drill.cap_top_above_tip + 100, reason: "z_S 1995.50 and 2047.40 above the crop 1273.34 of both section Axes (S3 l.268 precedent; Topologist P6i-top R-CV)"}
+  - {part: "box tie ring and tie post c above detail T (S1)", omit: cropped, rows: [tie_post_c, top_tie_plate], z_above: jackscrew.top_guide_z + 10, reason: "z_S 1995.50 and 2047.40 above the crop 1945.50 of detail T, the highest section Axes (S3 l.268 precedent; Topologist P6i-top R-CV)"}
   - {part: "ear flexures (two spring-steel blades per ear)", omit: off_plane, rows: [ring_ear_a, ring_ear_b, ring_ear_c], reason: "below the inset scale, on the ears (Designer 1.5 (b) FIX 5; Topologist P6i-top R-PT: the bands of the ear rows)"}
   - {part: "anchor block c and lift motor c (S3)", omit: deferred, owner: "S3 r10 section A-A", rows: [anchor_c, liftmotor_c], reason: "in the plane inside the Axes 2 crop; drawn in S3 r10 section A-A at the S3 scale (Designer P6i-des 1.10; Topologist P6i-top R-CV rule 3)"}
   - {part: "stabilizer rollers a, b and roller carrier b (plan inset)", omit: off_plane, reason: "theta 150 past the band and theta 30 in front; carrier a is drawn beyond in Axes 2 (Topologist P6i-top R-CV)", rows: [roller_a, roller_b, roller_carrier_b]}
@@ -163,7 +172,7 @@ not_drawn:
   - {part: "hanger struts in front of the plane or past the band (plan inset)", omit: off_plane, rows: [hanger_90_30, hanger_330_270, hanger_330_30, hanger_210_150], reason: "judged on the centreline band (Topologist P6i-top R-ST): 90_30, 330_270, 330_30 front, 210_150 past"}
   - {part: "hanger clevis tabs and pins (designed hanger)", omit: deferred, owner: "The Designer (designed-hanger revision, Design Note 37 A12)", reason: "stand-in struts only (callout_hanger); node blocks drawn (Designer P6i-des 1.5)"}
   - {part: "base parts (core, collet, receiver, plate, frame)", omit: deferred, owner: "S3 r10 and S4 r3 (S6-5 reads their records)", reason: "below Axes 2; the stall-down chain reads the S3 and S4 records for the base routes"}
-figure_note: "Not drawn: pinion sets a and b (plan inset); 72 race balls and 10 flange bolts (off the plane); support-box side plates and foot bolts (The Designer); PSRU internals (Quinn 12.1 back_cap_section.png); iris, spider and spider-to-inner-barrel joint (other developer, Quinn note 7); screw a, b sets and members a, b (plan inset); nut shoulder screws and guide bearing (S3); rails, carriages and ring ears (plan inset); box tie ring and tie post c above Axes 2 (S1); ear flexures; anchor block c and lift motor c (S3); stabilizer rollers a, b and roller carrier b (plan inset); eccentric studs a, b and carrier shoulder screws a, b; carrier c shoulder screws (The Designer); hanger struts in front of the plane or past the band (plan inset); hanger clevis tabs and pins (designed hanger); base parts (S3, S4). Hanger: six-strut stand-in (The Designer); struts behind the plane drawn as node-to-node centrelines."   # 1.5 (d) P6b (Designer P6i-des 1.11 with the Topologist P6i-top amendments; one head per not_drawn entry, in entry order; the hatch legend is generated by the script)
+figure_note: "Not drawn: pinion sets a and b (plan inset); 72 race balls and 10 flange bolts (off the plane); support-box side plates and foot bolts (The Designer); PSRU internals (Quinn 12.1 back_cap_section.png); iris, spider and spider-to-inner-barrel joint (other developer, Quinn note 7); screw a, b sets and members a, b (plan inset); nut shoulder screws and guide bearing (S3); rails, carriages and ring ears (plan inset); box tie ring and tie post c above detail T (S1); ear flexures; anchor block c and lift motor c (S3); stabilizer rollers a, b and roller carrier b (plan inset); eccentric studs a, b and carrier shoulder screws a, b; carrier c shoulder screws (The Designer); hanger struts in front of the plane or past the band (plan inset); hanger clevis tabs and pins (designed hanger); base parts (S3, S4). Hanger: six-strut stand-in (The Designer); struts behind the plane drawn as node-to-node centrelines."   # 1.5 (d) P6b (Designer P6i-des 1.11 with the Topologist P6i-top amendments; one head per not_drawn entry, in entry order; the hatch legend is generated by the script)
 
 part_list:   # detail 1 common (b): every part a shape string names, with its row or its not_drawn entry (Designer 1.5 (b) sign-off part list)
   - {part: "back cap with dowels, barrel socket, bore D141, PSRU block", row: "back_cap (sub-artists dowels, psru)"}
@@ -271,7 +280,7 @@ features:
     sense: []
     chain: [torque, stall_down, lateral]
     moves: true
-    axes: [section, section_full]
+    axes: [section_full, section]
     section_class: cut
     hatch: aluminium
     section: [drill.tube_id / 2, drill.tube_od / 2]
@@ -348,7 +357,7 @@ features:
     keys: [drill.length, drill.cap_length, drill.cap_top_above_tip, drill.cap_od, drill.cap_bore, drill.cap_wall, drill.cap_shoulder_bore, drill.cap_shoulder_above_tip, drill.barrel_socket_d, drill.barrel_socket_depth, drill.cap_dowel_count, drill.cap_dowel_d, drill.cap_dowel_above_tip, drill.rod_bore, drill.cap_plate_bore]
     z_rule: {z_min: drill_top, z_max: tip + drill.cap_top_above_tip}
     place: {r_in: 0, theta: 0, half_width: drill.cap_od / 2, footprint: round}
-    label: {text: back cap D236 x 128.5 (PSRU), key: drill.cap_length, fmt: .1f}
+    label: {text: 'back cap D236 x', key: drill.cap_length, fmt: .1f, suffix: '(PSRU double planetary inside, hatched block; Quinn 12.1)'}
     neighbours:
     - {id: drill_tube, class: G, g_min: 0, source: 'socket mouth; the barrel end in the socket is row barrel_socket_end'}
     - id: barrel_socket_end
@@ -383,7 +392,7 @@ features:
     - [drill.cap_plate_bore / 2, drill.cap_od / 2, drill_top + drill.barrel_socket_depth, drill_top + drill.cap_wall]
     sub_artists: [dowels, psru]
     dowels: {z: tip + drill.cap_dowel_above_tip, d: drill.cap_dowel_d, count: drill.cap_dowel_count, in_plane: 2}
-    psru: {text: 'PSRU double planetary, Quinn 12.1 (see research/quinn/cr_scratch/step12.1b_back_cap/back_cap_section.png)', hatch: steel}
+    psru: {text: 'PSRU double planetary, Quinn 12.1 (see research/quinn/cr_scratch/step12.1b_back_cap/back_cap_section.png)', hatch: steel, u: ['-(drill.cap_shoulder_bore / 2 - 3)', 'drill.cap_shoulder_bore / 2 - 3'], z: ['drill_top + drill.cap_wall + 5', 'tip + drill.rod_top_above_tip - drill.rod_length + drill.hex_engagement']}
   - id: drill_flange
     name: drill flange
     shape: flange disc r 6 to the bevel heel (gear.heel_tip_r), z_F 0 to 12, one body and one hatch with the drill bevel (row drill_bevel); pilot lip r 118 to 124 down 4 over the cap OD; V-groove insert outline on the back face (row v_insert in S6); 12 x M6 heads on the top face at PCD 142.01, two in plane (S6) (Designer 1.5 (a) 3)
@@ -476,6 +485,7 @@ features:
     axis: null
     projection: circle
     keys: [race.ball_count, race.ball_d, race.ball_circle_d, race.ball_centre_above_tip]
+    label_at: {x: -201, z: 1190.3}
     z_rule: {z_min: tip + race.ball_centre_above_tip - race.ball_d / 2, z_max: tip + race.ball_centre_above_tip + race.ball_d / 2}
     place: {r_in: 0, theta: 0, half_width: race.ball_circle_d / 2 + race.ball_d / 2, footprint: round}
     label: {text: race 74 x D12.7 on D, key: race.ball_circle_d, fmt: .0f}
@@ -595,7 +605,7 @@ features:
     z_rule: {z_min: tip + drill.rod_top_above_tip - drill.rod_length, z_max: tip + drill.rod_top_above_tip}
     place: {r_in: 0, theta: 0, half_width: drill.rod_d / 2, footprint: round}
     label: {text: 'rod D8 x 81.24, hex engagement', key: drill.hex_engagement, fmt: .1f}
-    label_anchor_frac: 0.1   # P6j-des: below the flange bore, inside the cap
+    label_anchor_frac: 0.37
     neighbours:
     - {id: iris_flange, class: C, g_min: 0, source: cross pin, kind: fastened}
     - {id: back_cap, class: N, source: 'through the aft-wall bore, 2.0 radial; the hex is axially free in the sun-shaft socket (H6): the rod-to-socket-floor gap stays open (S6-5 exclusion)'}
@@ -1197,6 +1207,8 @@ features:
     section_class: cut
     hatch: aluminium
     depth: [-ring.lobe_r_out, ring.lobe_r_out]
+    sub_artists: [beyond_edge]   # P9b (Topologist P9i-top 5, M1 s15r1 S6 F6): the far-bore underside edge through a strut node behind the plane
+    beyond_edge: {source: 'Topologist P9i-top 5: drawn from the nearest ring piece to the node, split by the depth convention'}
     section_u:
     - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) + ring.nut_housing_od / 2', -ring.clearance_bore / 2, ring_bottom, ring_top]
     - [ring.clearance_bore / 2, ring.r_base, ring_bottom, ring_top]
@@ -1535,9 +1547,10 @@ features:
     axis: X
     projection: trapezoid
     keys: [pinion.r_toe_tip, pinion.angle, pinion.tooth_count, pinion.pitch_angle, pinion.pitch_diameter, pinion.outer_diameter, pinion.r_toe, pinion.r_heel, pinion.hub_length, pinion.axis_above_ring_top, pinion.hub_d, pinion.stub_shaft_d, pinion.bushing_r, pinion.bushing_length, pinion.bushing_flange_thickness, pinion.bushing_flange_d]
+    label_at: {x: 128, z: 1156}
     z_rule: {z_min: ring_top + pinion.axis_above_ring_top - pinion.outer_diameter / 2, z_max: ring_top + pinion.axis_above_ring_top + pinion.outer_diameter / 2}
     place: {r_in: pinion.r_toe_tip, r_out: pinion.r_heel + pinion.hub_length, theta: 'pinion.angle[0]', half_width: pinion.outer_diameter / 2, footprint: radial}
-    label: {text: 'drill pinion 16 T, axis above ring top', key: pinion.axis_above_ring_top, fmt: .1f}   # 1.5 (d) P6b (Designer P6i-des 3.1)
+    label: {text: '1', key: null, mark: {text: 'drill pinion 16 T, axis above ring top', key: pinion.axis_above_ring_top, fmt: .1f}}   # P9b (Designer r2 inputs R3): key mark; the note line carries the text and value
     neighbours:
     - {id: drill_flange, class: N, source: 'Gleason heel tip z_F +0.995 and gear root z_F +1.64 above the flange underside: tooth spaces cut into the flange rim (Loftsman 1.5 (b) FIX 2 (f))'}
     - {id: support_box_c, class: N, source: on its stub shaft in the box bushings}
@@ -1979,7 +1992,7 @@ features:
     sense: []
     chain: [stall_down, stall_up]
     moves: true
-    axes: [section_full, inset_plan]
+    axes: [section_full, inset_plan, detail_t]
     projection_by_axes: {section_full: rectangle, inset_plan: circle}
     section_class: unsectioned
     section_u:
@@ -2001,7 +2014,7 @@ features:
     sense: []
     chain: [stall_down, stall_up]
     moves: true
-    axes: [section_full, inset_plan]
+    axes: [section_full, inset_plan, detail_t]
     section_class: cut
     hatch: steel
     section_u:   # tube walls (Designer P6i-des section 2); z to member_length_rail as the X1 z_rule (the column top at top_tie_z lies above the Axes 2 crop)
@@ -2024,7 +2037,7 @@ features:
     sense: []
     chain: [stall_down, stall_up]
     moves: true
-    axes: [section_full]
+    axes: [section_full, detail_t]
     section_class: cut
     hatch: aluminium
     section_u:
@@ -2039,7 +2052,7 @@ features:
     keys: [jackscrew.stop_sleeve_od, jackscrew.stop_sleeve_id, jackscrew.stop_plate_thickness, jackscrew.stop_plate_bore, jackscrew.top_stop_overtravel, jackscrew.top_guide_z, jackscrew.guide_allowance, jackscrew.pitch_radius, jackscrew.angle, ring.position_above_tip, ring.thickness, ring.nut_housing_height]
     z_rule: {z_min: park_tip + ring.position_above_tip + ring.thickness / 2 + ring.nut_housing_height / 2 + jackscrew.top_stop_overtravel, z_max: jackscrew.top_guide_z - jackscrew.guide_allowance}
     place: {r_in: jackscrew.pitch_radius, theta: 'jackscrew.angle[2]', half_width: jackscrew.stop_sleeve_od / 2, footprint: round}
-    label: null
+    label: {text: 'top stop (A10): nut-housing top stops on the sleeve face at park + overtravel', key: jackscrew.top_stop_overtravel, fmt: .0f}
     neighbours:
     - {id: guide_c, class: C, g_min: 0, source: sleeve plate on the guide-block underside, kind: fastened}
     - {id: nut_housing_c, class: G, g_min: 5, source: 'stop face: housing top to sleeve face 5.00 at park (jackscrew.top_stop_overtravel); contact at park + overtravel is S6-6 (Designer 1.5 (b) FIX 2)'}
@@ -2047,7 +2060,7 @@ features:
     sense: []
     chain: [stall_up]
     moves: false
-    axes: [section_full]
+    axes: [detail_t, section_full]
     section_class: cut
     hatch: steel
     section_u:
@@ -2071,7 +2084,7 @@ features:
     sense: []
     chain: [stall_down, stall_up]
     moves: true
-    axes: [section_full]
+    axes: [section_full, detail_t]
     section_class: cut
     hatch: extrusion
     hatch_variant: alt   # 1.5 (d) P6: K8 hatch adjacency; the neighbouring cut body keeps the base pattern (Designer P3a FIX 2 rule)
@@ -2552,8 +2565,7 @@ features:
     moves: false
     axes: [section_full]
     leaders_to: [back_cap]
-    label_side: left
-    stub_at: {back_cap: ['-drill.cap_od / 2', 'tip + drill.cap_top_above_tip - drill.cap_length / 2']}
+    stub_at: {back_cap: ['drill.cap_od / 2', 'drill_top + 20']}
   - id: callout_cutter_joint
     name: cutter-joint callout
     shape: 'callout ''cutter-to-outer-barrel joint: no joint on file; Quinn asked for the joint and its owner (Design Note 37 A11)'' with a leader to the head top'
@@ -2561,6 +2573,7 @@ features:
     axis: null
     projection: line
     keys: []
+    label_at: {x: 345, z: 292}
     z_rule: null
     label: {text: 'cutter-to-outer-barrel joint: owner open (Quinn asked)', key: null}   # no value printed (Designer P6i-des 3.10: the head length is not the joint)
     neighbours: []
@@ -2569,8 +2582,7 @@ features:
     moves: false
     axes: [section_full]
     leaders_to: [drill_tube]
-    label_side: left
-    stub_at: {drill_tube: ['-drill.tube_od / 2', 'tip + drill.head_length + 5']}
+    stub_at: {drill_tube: ['drill.tube_od / 2', 'tip + drill.head_length + 6']}
   - id: callout_hanger
     name: hanger stand-in callout
     shape: 'callout ''hanger: hexapod stand-in (The Designer); stiffness DERIVED struts only 28.72 N/um, six-DOF 28.37, Loftsman estimate 13.0; against 22.5'' with leaders to two struts (Design Note 37 B3, A12)'

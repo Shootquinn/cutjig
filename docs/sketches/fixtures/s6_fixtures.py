@@ -34,6 +34,7 @@ from matplotlib.patches import Circle, FancyArrowPatch, Polygon  # noqa: E402
 S6_SPEC = SK / "s6_spec.yaml"
 CHECK_STACK_PATH = SK / "check_stack.py"
 MAIN, FULL, PLAN = "section", "section_full", "inset_plan"
+DET = "detail_t"   # P9b (Designer r2 inputs F7): detail T, the top stop
 RECORDS = ("s1_checks_r10.json", "s2_checks_r11.json", "s3_checks_r9.json", "s4_checks_r2.json")
 
 
@@ -249,7 +250,7 @@ def draw_plan_row(ax, P, spec, stack, pid, row):
 def s6_draw(P, spec, stack, mutate=None, skip=()):
     pid = (spec.get("section_figure") or {}).get("pose", "capture_end")
     fig, ax = sc.setup_figure(spec["view"], title=f"S6 fixture, section C-C at pose {pid}", insets=spec.get("insets"))
-    axes = {MAIN: ax, FULL: _axes(fig, FULL), PLAN: _axes(fig, PLAN)}
+    axes = {MAIN: ax, FULL: _axes(fig, FULL), PLAN: _axes(fig, PLAN), DET: _axes(fig, DET)}   # P9b: detail T (S6 F7)
     for row in spec["features"]:
         if row["id"] in skip:
             continue
@@ -261,11 +262,11 @@ def s6_draw(P, spec, stack, mutate=None, skip=()):
                 draw_plan_row(a, P, spec, stack, pid, row)
             else:
                 draw_section_row(a, P, spec, stack, pid, row)
-    for aid in (MAIN, FULL):
+    for aid in (MAIN, FULL, DET):
         if axes.get(aid) is not None:
             draw_subs(axes[aid], aid, P, spec, stack, pid, skip=skip)
     sc.finish_axes(ax)
-    for aid in (MAIN, FULL):   # 1.5 (d) P6c: the spec crop, as s6_ring_gear._crop (R-CV rule 2 judges both section Axes)
+    for aid in (MAIN, FULL, DET):   # 1.5 (d) P6c: the spec crop, as s6_ring_gear._crop (R-CV rule 2 judges both section Axes)
         cr = (spec.get("crop") or {}).get(aid) or {}
         if axes.get(aid) is not None and cr.get("z_A_expr"):
             if cr.get("u"):
@@ -303,7 +304,7 @@ def s6_ctx(spec_mut=None, values=None, mutate=None, skip=(), records=True, drop=
         if mutate:
             pid = next(iter(figs))
             fig = figs[pid]
-            mutate(fig, {MAIN: _axes(fig, MAIN), FULL: _axes(fig, FULL), PLAN: _axes(fig, PLAN)}, P, spec, stack, pid)
+            mutate(fig, {MAIN: _axes(fig, MAIN), FULL: _axes(fig, FULL), PLAN: _axes(fig, PLAN), DET: _axes(fig, DET)}, P, spec, stack, pid)
     else:
         P, spec, stack, figs = _builders()._timed(lambda: make(mutate))
     c = _ctx_of(P, spec, stack, figs)

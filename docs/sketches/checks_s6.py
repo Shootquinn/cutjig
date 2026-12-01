@@ -590,6 +590,16 @@ def _journals(ctx, shaft):
     return [r for r, row in _rows(ctx).items() if any(nb.get("id") == shaft and nb.get("kind") == "journal" for nb in row.get("neighbours") or [])]
 
 
+SUPSP_OFF = False   # P9b (Systems Engineer FIX SE1.5r2-1): True drops the lever-clause premise tests (SUPSP-B1, B2 by deletion)
+
+
+def k_lever(um, uk, uj):
+    """Systems Engineer r2 inputs 3a: the share of a shaft load F at u_m borne by support k of a rigid two-support shaft
+    (supports at u_k, u_j): k_lever = (u_j - u_m) / (u_j - u_k). The bushing load is k_lever x F (support_sense_issue
+    and RPT s6_pinion_forces call this one function)."""
+    return (uj - um) / (uj - uk)
+
+
 def support_sense_issue(ctx, link, aid):
     """1.5 (h) r2 (Topologist 1.5 (e) TP1.5e-1): a face link between a shaft and one of its two journal supports. The load F on
     the shaft acts at u_m (centre of the drawn load sub-artist, face.support.load); the supports' drawn centres are u_k
@@ -608,6 +618,13 @@ def support_sense_issue(ctx, link, aid):
     if not sup:
         return f"support sense: {x}|{y} face on shaft {shaft} with supports {_journals(ctx, shaft)} names no face.support (load, other, load_sense)"
     named = y if shaft == x else x
+    if not SUPSP_OFF:   # P9b (Systems Engineer FIX SE1.5r2-1): premise of the lever clause (rigid stub, exactly two journals, other = the other one)
+        js = _journals(ctx, shaft)
+        if len(js) != 2:
+            return f"support sense: spec error, shaft {shaft} has {len(js)} journal supports {js}; the lever clause needs exactly two (SUPSP premise)"
+        if named not in js or sup.get("other") not in js or sup.get("other") == named:
+            return (f"support sense: spec error, face.support.other {sup.get('other')!r} is not the journal of {shaft} other than {named} "
+                    f"(journals {js}; SUPSP premise)")
     cu = lambda polys: (min(p[0] for q in polys for p in q) + max(p[0] for q in polys for p in q)) / 2  # noqa: E731
     ld = sup["load"].split(":")
     la = [a for a in _sub(ctx, ld[0], ld[1], aid) if isinstance(a, Line2D)] if len(ld) == 2 else []
@@ -617,7 +634,7 @@ def support_sense_issue(ctx, link, aid):
     if not lp or not PK or not PJ:
         return f"support sense: load {sup['load']} or supports {named}, {sup['other']} not drawn in {aid}"
     um, uk, uj = cu(lp[:1]), cu(PK), cu(PJ)
-    k = (uj - um) / (uj - uk)
+    k = k_lever(um, uk, uj)
     sF = 1 if sup["load_sense"] == "up" else -1
     want_upper = named if k * sF > 0 else shaft
     if face.get("upper") != want_upper:
@@ -1191,6 +1208,13 @@ def reported(ctx):
         tang = P.get("loads.torque_design") * 1000 / (P.get("pinion.count") * rm)
         pinion_txt = (f"drill pinion static vertical {vert:.2f} N at drill.mass {P.get('drill.mass'):g} kg, axial thrust {vert / math.tan(Gam):.2f}, cone normal {vert / math.sin(Gam):.2f}, tangential {tang:.2f} at the driver cap (mean pitch r {rm:.2f}); iris pinion stall-down "
                       + ", ".join(f"mu {mu} vertical {race[mu] / 3:.2f} N, axial thrust {race[mu] / 3 / math.tan(Gam):.2f}" for mu in th))   # 1.5 (h) r2 (Loftsman 1.5 (e) FIX 4)
+        ui, uo = P.get("pinion.bushing_r")   # P9b (Systems Engineer r2 inputs 3a): both bushing loads, k_lever x F at the mean point
+        ki, ko = k_lever(rm, ui, uo), k_lever(rm, uo, ui)
+        ab = P.get("pinion.stub_shaft_d") * P.get("pinion.bushing_length")
+        pinion_txt += (f"; bushing loads k_lever x F (load at u {rm:.2f}, sleeve centres {ui:g} / {uo:g}; k {ki:+.3f} / {ko:+.3f}): "
+                       f"drill pinion static inner {ki * vert:.1f} N, outer {abs(ko) * vert:.1f} N; iris pinion stall-down "
+                       + ", ".join(f"mu {mu} inner {ki * race[mu] / 3:.1f} N ({ki * race[mu] / 3 / ab:.2f} MPa on {ab:g} mm2), outer {abs(ko) * race[mu] / 3:.1f} N" for mu in th)
+                       + " (reported, no threshold)")
     except Exception as e:  # noqa: BLE001
         put("s6_race_fault", None, f"checks_s3.loads failed: {type(e).__name__}: {e}")
         put("s6_W", None, f"checks_s3.loads failed: {type(e).__name__}: {e}")
@@ -1205,7 +1229,7 @@ def reported(ctx):
         put("s6_frame_sway", None, f"guide model failed: {type(e).__name__}: {e}")
     oh = P.get("stock.on_hand") if P.has("stock.on_hand") else None
     lens = [v for d in (oh if isinstance(oh, list) else []) for k, v in (d.items() if isinstance(d, dict) else []) if "length" in str(k) and isinstance(v, (int, float))]
-    put("s6_members_stock", f"columns a, b {P.get('frame_upper.top_tie_z') - P.get('base.plate_thickness'):.2f} and c {P.get('frame_upper.top_tie_z'):.2f} long ({P.get('frame_upper.member_material')}); box tie ring {P.get('frame_upper.tie_box_mass'):g} kg; on-hand stock longest {max(lens) if lens else 'n/a'}",
+    put("s6_members_stock", f"columns a, b {P.get('frame_upper.top_tie_z') - P.get('base.plate_thickness'):.2f} and c {P.get('frame_upper.top_tie_z'):.2f} long ({P.get('frame_upper.member_material')}); box tie ring {P.get('frame_upper.tie_box_mass'):g} kg; on-hand stock longest {max(lens) if lens else 'n/a'}; columns {2 * (P.get('frame_upper.top_tie_z') - P.get('base.plate_thickness')) + P.get('frame_upper.top_tie_z'):.2f} from one 6 m length, three 60 x 60 x 4 stubs 40 long from a second length or offcut",   # P9b (Loftsman FIX 6, Designer-signed)
         "frame_upper.top_tie_z, base.plate_thickness, member_material, tie_box_mass; params stock.on_hand")
     # needs_drawing items
     drawn = bool(ctx.figs) and bool(_maybe(ctx, "pinion_c", SECTION_AXES))
@@ -1235,7 +1259,7 @@ def reported(ctx):
             "check_stack park features (parts only)")
         put("s6_spin", spin_text(ctx), "drawn pitch sub-artists of pinion_c and iris_pinion_c (pitch contact z) and the drawn pinion axis "
             "(outline centre); R gear.pitch_diameter / 2 (Topologist 1.5 (c) TP1.5c-5)", "MEASURED")
-        put("s6_f6", spec_items.get("s6_f6", {}).get("text"), "Designer 1.5 (a) section 6 (DECLARED)", "DECLARED")
+        put("s6_f6", spec_items.get("s6_f6", {}).get("text"), "S2 f6_eye_limits rule (Loftsman 1.5 (e) FIX 5); DECLARED text", "DECLARED")
         put("s6_clearances", spec_items.get("s6_clearances", {}).get("text"), "drawn K7 measure at (d) (DECLARED values from the dry runs)", "DECLARED")
     else:
         for k, it in spec_items.items():

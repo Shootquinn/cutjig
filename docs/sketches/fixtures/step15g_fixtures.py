@@ -138,6 +138,9 @@ def budget_b3():
     e = _e()
     P, spec, stack, figs = e._script_live("s1")
     for r in spec["features"]:
-        if r["id"] == "stabilizer_ring":
+        if r["id"] == BUDGET_B3_ROW:
             r.pop("label_budget", None)
     return _res("BUDGET", e.budget_issues(figs, "side_xz", spec), "")
+
+
+BUDGET_B3_ROW = "drill_head"   # P9b re-plant (P9i-swe 3 D): stabilizer_ring is placed by the white-space search (budget and free flags), drill_head by the judge (866 calls at start, label_budget 4096)

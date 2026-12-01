@@ -18,7 +18,7 @@ script: s2_plan.py
 view: plan_xy
 z_rule_frame: z_A
 plot_frame: z_S
-plan_figure: {name: s2_plan, pose: load, note: "one plan figure (PNG s2_plan_r<k>.png); z bands per pose for the plan K7 and the swept case; the moving parts' plan positions do not change with pose", figure_note: "Not drawn: wing nut, collet, holder (below the drill path, S1); power-off hold device (Step 2); descent-stop pads at 30 and 270 (one pad, Design Notes 27); receiver shoulder bolts 4 x M5 (layout open); race, race inserts, iris flange, rod, stub shafts, bronze bushings, jaw couplings (S6); stabilizer rollers and the hexapod hanger (S6, stand-in)"}
+plan_figure: {name: s2_plan, pose: load, note: "one plan figure (PNG s2_plan_r<k>.png); z bands per pose for the plan K7 and the swept case; the moving parts' plan positions do not change with pose", figure_note: "Not drawn: wing nut, collet, holder (below the drill path, S1); power-off hold device (Step 2); descent-stop pads at 30 and 270 (one pad, Design Notes 27); receiver shoulder bolts 4 x M5 (layout open); race, race inserts, iris flange, rod, stub shafts, bronze bushings, jaw couplings (S6); stabilizer rollers and hanger struts 210-150, 210-270, 330-270, 330-30 (S6, stand-in)"}
 # figure_note (detail 1 common (b), second clause; Designer 1.2 (b) FIX 3): s2_plan.py prints it on the figure; it names
 # every not_drawn part. At 1.2 (c) K4 (or a label check) verifies the drawn text against not_drawn, with Z and B.
 question: >-
@@ -119,7 +119,7 @@ not_drawn:   # 1.5 (b) (The Engineer, research/sean/cr_scratch/step1.5_engineer_
   - {part: "descent-stop pads at jackscrew.angle[0] and [2]", reason: "declined by Sean (STOP S2-A, Design Notes 27): one pad"}
   - {part: "receiver shoulder bolts 4 x M5", reason: "PCD and azimuths open (receiver.shoulder_bolts, The Designer); Design Notes 32"}
   - {part: "race, race inserts, iris flange, rod, stub shafts, bronze bushings, jaw couplings", reason: "under the iris bevel and inside the support boxes; drawn in S6"}
-  - {part: "stabilizer rollers and the hexapod hanger (six struts)", reason: "stand-in owned by The Designer (Design Note 37 B3); drawn in S6 r1 (plan inset); S2 draws the designed hanger"}
+  - {part: "stabilizer rollers and hanger struts 210-150, 210-270, 330-270, 330-30", reason: "stand-in owned by The Designer (Design Note 37 B3); drawn in S6 r1 (plan inset); S2 draws the designed hanger"}
 
 # Neighbour groups (sketch_loader.expand_neighbour_groups).
 neighbour_groups:
@@ -357,9 +357,10 @@ features:
     axis: null
     projection: line
     keys: [icd.footprint_x, base.key_pocket_xy, profile.slot_pitch, icd.datum_c]
+    label_budget: 4096
     z_rule: {z_min: 0, z_max: 0}
     plan_poly:
-      - [["-(icd.footprint_x / 2)", "base.key_pocket_xy[1]"], ["icd.footprint_x / 2", "base.key_pocket_xy[1]"]]
+      - [["-(icd.footprint_x / 2 + profile.slot_pitch / 2)", "base.key_pocket_xy[1]"], ["icd.footprint_x / 2 + profile.slot_pitch / 2", "base.key_pocket_xy[1]"]]
     label: {text: "slot line C, +X; slot pitch", key: profile.slot_pitch, fmt: ".0f"}
     neighbours: []
     sense: []
@@ -407,10 +408,11 @@ features:
     axis: Z
     projection: rectangle
     keys: [frame_upper.radius, frame_upper.member_length, frame_upper.orientation, frame_upper.foot, profile.width, jackscrew.angle, base.plate_thickness]
+    label_budget: 4096
     z_rule: {z_min: base.plate_thickness, z_max: "base.plate_thickness + frame_upper.member_length"}
     place: {r_in: "frame_upper.radius - profile.width / 2", r_out: "frame_upper.radius + profile.width / 2", theta: "jackscrew.angle[0]", half_width: "profile.width / 2", footprint: radial}
     label: {text: "screw frame steel tube 60 x 60 x 4 r", key: frame_upper.radius, fmt: ".0f", suffix: '(under top-tie post)'}
-    label_anchor: centroid   # 1.5 (d) P6c (Designer P6j-des 1.10): inside its own outline at the footprint centroid (dry run dryA: S2 K4 8 to 5)
+    label_with: [tie_post_b]   # P9b (Designer r2 inputs R1): equal footprint, one ink for K4
     neighbours:
       - {id: base_plate, class: C, g_min: 0, source: "member foot bolted on the plate top (Designer 1.1 (b) F4; frame_upper.foot)"}
     sense: [{pred: azimuth, expr: "jackscrew.angle[0]", tol_deg: 0.1}]
@@ -816,10 +818,11 @@ features:
     axis: null
     projection: rectangle
     keys: [stop.pad_thickness, frame_upper.stop_pad_width, ring.position_above_tip, upper.metal_stop, frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out, frame_upper.stop_pad_count, frame_upper.stop_pad_theta]
+    label_budget: 4096
     z_rule: {z_min: ring_bottom_low - stop.pad_thickness, z_max: ring_bottom_low}
     place: {r_in: frame_upper.stop_pad_r_in, r_out: frame_upper.stop_pad_r_out, theta: frame_upper.stop_pad_theta, half_width: frame_upper.stop_pad_width / 2, footprint: radial}
     label: {text: descent stop (one pad) r, key: frame_upper.stop_pad_r_in, fmt: .0f, suffix: '(dashed, under ring structure)'}   # 1.5 (c) p5f-B
-    label_anchor: centroid   # 1.5 (d) P6c (Designer P6j-des 1.10): inside its own outline at the footprint centroid (dry run dryA: S2 K4 8 to 5)
+    label_with: [descent_stop_post]   # P9b (Designer r2 inputs R1): equal footprint, one ink for K4
     label_side: left
     label_theta: 150
     neighbours: []
@@ -1203,6 +1206,50 @@ features:
     sense: []   # 1.5 (c) p5f-B: side-view predicates (above, below, mirror_about_axis, taper up / down, face_rises) are read in S1, S3 and S6; a plan cannot show z
     chain: []
     moves: true
+  - id: hanger_90_30
+    name: hanger strut (stand-in)
+    shape: 'steel tube strut 42.4 x 4.0 from the ring-lobe node at theta 90 (r 235) down to the stabilizer node at theta 30 (r 140), in the load and collet sector: its projected strip drawn phantom (S6 stand-in, Design Note 37 B3; M1 s15r1 S2 F4)'
+    kind: strut
+    axis: null
+    projection: rectangle
+    keys: [hanger.strut_od, hanger.strut_wall, hanger.top_node_r, hanger.bottom_node_r, hanger.strut_length, pinion.angle, stabilizer.roller_angle, stabilizer.position_above_tip, stabilizer.ring_thickness, hanger.node_block_height]
+    z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height, z_max: ring_bottom}
+    plan_poly:
+    - strip:
+        from: ['hanger.top_node_r * cosd(pinion.angle[0])', 'hanger.top_node_r * sind(pinion.angle[0])']
+        to: ['hanger.bottom_node_r * cosd(stabilizer.roller_angle[0])', 'hanger.bottom_node_r * sind(stabilizer.roller_angle[0])']
+        half_width: hanger.strut_od / 2
+    label: null
+    neighbours:
+    - {id: hanger_90_150, class: N, source: 'stand-in struts share the top node at theta 90 (node detail deferred to the designed hanger, as S6)'}
+    - {id: back_cap, class: N, source: 'plan strip end at the bottom node r 140 touches the cap circle r 118 (0.32 mm2); in the cap z band the strut runs at r 225.9 to 235 (DERIVED from the node line), clear'}
+    sense: []
+    chain: []
+    moves: true
+    plan_style: stand_in
+    stand_in_owner: S6
+  - id: hanger_90_150
+    name: hanger strut (stand-in)
+    shape: 'steel tube strut 42.4 x 4.0 from the ring-lobe node at theta 90 (r 235) down to the stabilizer node at theta 150 (r 140), in the load and collet sector: its projected strip drawn phantom (S6 stand-in, Design Note 37 B3; M1 s15r1 S2 F4)'
+    kind: strut
+    axis: null
+    projection: rectangle
+    keys: [hanger.strut_od, hanger.strut_wall, hanger.top_node_r, hanger.bottom_node_r, hanger.strut_length, pinion.angle, stabilizer.roller_angle, stabilizer.position_above_tip, stabilizer.ring_thickness, hanger.node_block_height]
+    z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height, z_max: ring_bottom}
+    plan_poly:
+    - strip:
+        from: ['hanger.top_node_r * cosd(pinion.angle[0])', 'hanger.top_node_r * sind(pinion.angle[0])']
+        to: ['hanger.bottom_node_r * cosd(stabilizer.roller_angle[1])', 'hanger.bottom_node_r * sind(stabilizer.roller_angle[1])']
+        half_width: hanger.strut_od / 2
+    label: null
+    neighbours:
+    - {id: hanger_90_30, class: N, source: 'stand-in struts share the top node at theta 90 (node detail deferred to the designed hanger, as S6)'}
+    - {id: back_cap, class: N, source: 'plan strip end at the bottom node r 140 touches the cap circle r 118 (0.32 mm2); in the cap z band the strut runs at r 225.9 to 235 (DERIVED from the node line), clear'}
+    sense: []
+    chain: []
+    moves: true
+    plan_style: stand_in
+    stand_in_owner: S6
   - id: stabilizer_ring
     name: stabilizer ring
     shape: '6061-T6 stabilizer ring r 100 to 165, tip + 78.5 to 98.5, three roller pockets r 100 to 112 at 30 / 150 / 270, removable roller carriers on its top face, hanger bottom nodes at r 140 on 20 mm node blocks (Designer 1.5 (b) FIX 1; Quinn 12.1 R12)'
@@ -1646,10 +1693,10 @@ features:
     axis: Z
     projection: circle   # 1.5 (c) p5f-B: round part, circle in plan (K7 z-contact on the plan outline)
     keys: [frame_upper.top_tie_z, frame_upper.tie_plate_r_in, frame_upper.tie_plate_r_out, frame_upper.tie_box_height, frame_upper.tie_flange_thickness, frame_upper.tie_web_thickness]
+    label_budget: 4096
     z_rule: {z_min: frame_upper.top_tie_z, z_max: frame_upper.top_tie_z + frame_upper.tie_box_height}
     place: {r_in: 0, theta: 0, half_width: frame_upper.tie_plate_r_out, footprint: round}
     label: {text: box tie ring underside z_A, key: frame_upper.top_tie_z, fmt: .2f}
-    label_theta: 300   # 1.5 (c) p5f-B: leaders of the drill-axis rows at least 4 apart (K4 h)
     neighbours:
     - {id: tie_post_a, class: C, g_min: 0, source: 'column top butt-welded to the bottom-flange underside'}
     - {id: tie_post_b, class: C, g_min: 0, source: 'column top butt-welded to the bottom-flange underside'}
@@ -1694,6 +1741,7 @@ features:
     axis: Z
     projection: circle
     keys: [drill.tube_od, drill.tube_id, drill.length, drill.head_length]
+    label_budget: 4096
     z_rule: {z_min: head_top, z_max: drill_top}
     place: {r_in: 0, theta: 0, half_width: drill.tube_od / 2, footprint: round}
     label: {text: tube OD, key: drill.tube_od, fmt: .1f, suffix: '(keep-out basis; under back cap (PSRU housing))'}

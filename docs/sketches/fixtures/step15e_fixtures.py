@@ -110,6 +110,11 @@ def budget_issues(figs, view, spec=None):
             stop = set(rec.get("budget_stop") or [])
             for f, n in sorted(calls.items()):
                 flag = (rec.get("placed", {}).get(f) or {}).get("budget") or f in stop
+                pl_ = rec.get("placed", {}).get(f) or {}
+                if pl_.get("free"):   # P9i-swe 3 D: a budget label at its free_space text
+                    ft = ((rec.get("free_space") or {}).get(f) or {}).get("text")
+                    if ft is None or any(abs(float(a_) - float(b_)) > 0.01 for a_, b_ in zip(ft, pl_.get("text") or [])):
+                        out.append(f"{pid}/{f}: budget label flagged free, not at its free_space text")
                 nb_ = sc.np_budget(rows_.get(f))
                 if flag and v not in BUDGET_VIEWS_RULE:
                     out.append(f"{pid}/{f}: budget label in {v}, outside the budget views {BUDGET_VIEWS_RULE}")
@@ -140,6 +145,9 @@ def budget_b1():
     with _flag(sc, "BUDGET_FALLBACK", False), _flag(sc, "NP_BUDGET", 32):
         P = Params()
         spec = load_spec(SK / "s2_spec.yaml")
+        for r in spec["features"]:   # P9b re-plant: drill_tube's label_budget 4096 (Designer r2 S2) deleted with the fallback
+            if r["id"] == "drill_tube":
+                r.pop("label_budget", None)
         stack = check_stack.evaluate_spec(P, spec)
         figs = cs.load_module(SK / "s2_plan.py", "s2_plan").build(P, spec, stack)
         return _res("BUDGET", budget_issues(figs, "plan_xy", spec), "budget flags where the judge budget was spent")   # judged at the planted budget
@@ -499,8 +507,11 @@ def rcv2_b():
         for ax in sc.real_figure(f).axes:
             if getattr(ax, "sketch_axes", None) == "section_full":
                 y0, y1 = ax.get_ylim()
-                ax.set_ylim(y0, y1 + 200.0)
+                ax.set_ylim(y0, y1 + RCV2_RAISE)
     return _res("RCV2", _k3crop(ctx), "")
+
+
+RCV2_RAISE = 700.0   # P9b: re-planted from 200 (the crop entry now reads detail T's top, jackscrew.top_guide_z + 10, Designer r2 F7)
 
 
 def _rcv_above(ctx):
@@ -534,6 +545,8 @@ def rcv2_b3():
     for f in ctx.figs.values():
         for ax in sc.real_figure(f).axes:
             if getattr(ax, "sketch_axes", None) == "section_full":
+                y0, y1 = ax.get_ylim()
+                ax.set_ylim(y0, y1 + RCV2_RAISE)   # P9b: re-planted with the RCV2-B raise (the crop entry at detail T's top)
                 ax.set_adjustable("datalim")
     return _res("RCV2", _k3crop(ctx), "")
 

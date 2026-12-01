@@ -276,7 +276,7 @@ def k4f_b_o2_hatch():
 
 def k4f_z_o2_tint():
     """K4 (o2) Z (O-1): planted plan, the leader over a 0.87 plate tint (difference 0.52): no (n) to (p) firing."""
-    return _r("K4", _fig_np(_face("0.87")), "0.87 tint: no K4 (n) to (p) firing")
+    return _r("K4", [i for i in _fig_np(_face("0.87")) if "(K4 q" not in i], "0.87 tint: no K4 (n) to (p) firing")   # P9b: the (q1) crossing of the non-enclosing tint is K4 q (P9i-top 2), outside this (o2) control
 
 
 def k4f_z_o2_live():

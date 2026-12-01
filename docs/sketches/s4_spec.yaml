@@ -58,7 +58,7 @@ scale_premise: {axes: detail_d, gap_key: nut.washer_pocket_depth, clearances: 2}
 section_figure: {name: s4_base_section, pose: carrier, png: "s4_base_section_r<k>.png", note: "figure 1: the base stack at K d+1 with the d 100 collet, the 160 carrier and the 100 mm core; drill at the stop (tip stop.height_z)"}
 section_figures:
   - {name: s4_base_section, pose: carrier, png: "s4_base_section_r<k>.png"}
-  - {name: s4_liner_section, pose: liner, png: "s4_liner_section_r<k>.png", note: "figure 2: cast-on liner OD 105 nominal (drawn 106 x 2.50 at K d+1) gripped by the d 105 collet, carrier d 101 inside, the same 100 mm core (Sean STOP S4-A 'Cast-on liner', second figure)"}
+  - {name: s4_liner_section, pose: liner, png: "s4_liner_section_r<k>.png", note: "figure 2: cast-on liner OD 105 nominal; drawn 106 x 2.50 at K d+1; gripped by the d 105 collet; carrier d 101 inside; the same 100 mm core (Sean STOP S4-A 'Cast-on liner', second figure)"}   # P9b (Designer r2 inputs S4): one clause per line
 z_rule_frame: z_A
 plot_frame: z_S
 question: >-
@@ -472,7 +472,7 @@ features:
   - {pred: taper, narrows: up, piece: cone, edge: inner, source: "Designer 1.4 (a) section 12: holder bore cone narrows up, the same sign as the collet cone (mating sense)"}
   chain: [axial]
   moves: false
-  axes: [section, detail_d]
+  axes: [detail_d, section]
   section_class: cut
   hatch: aluminium
 - id: collar
@@ -527,7 +527,7 @@ features:
   depth: [-wingnut.sweep_clear_radius, wingnut.sweep_clear_radius]
   label: null   # 1.4 (h) r2 (M1 S4 r1 F1, Design Notes 35 R3): the sweep label is on the wingnut:sweep sub-artist
   sub_artists: [wing, sweep]
-  wing: {u: ["-wingnut.wing_thickness / 2", "wingnut.wing_thickness / 2"], z: ["collar_top - collar.top_above_plate - wingnut.wing_root_width", collar_top - collar.top_above_plate], x_band: ["-wingnut.span / 2", "-wingnut.body_od / 2"], style: "hidden: dashed outline over the whole extent, unfilled (occluded by the row's own body and plate, Designer P3a D3)", label: {text: "-X wing (behind), span", key: wingnut.span, fmt: .0f, source: "Designer P3a FIX 4: the leader lands outside the carrier outline"}, admission: "P3a O3 (Topologist signs at (c)); P5f (Topologist F2, Designer D-c1, N1): (i) dashed, unfilled and unhatched; (ii) drawn u and z extents equal the spec within 0.05; (iii) every drawn edge covered over its whole z extent (gaps > 0.05 fail) by the z bands of this row's section_true revolve pieces (plane_cuts ignored) with r_out > max |u| of the edge and r_out <= -x_band[1], premise asin(max |u| / r_in) < 45 deg for every occluder read (plane_cuts at theta 90 / 270, K8 lint); Bs: wing solid, wing hatched, wing u at 9, x_band deleted, plate and body pieces deleted, relief deleted, wing u +-90, x_band near end -70, wing u +-60", source: "Designer 1.4 (a) section 2 row wingnut; Designer P3a O3 ruling (Sean: wings drawn beyond, Design Notes 34)"}
+  wing: {u: ["-wingnut.wing_thickness / 2", "wingnut.wing_thickness / 2"], z: ["collar_top - collar.top_above_plate - wingnut.wing_root_width", collar_top - collar.top_above_plate], x_band: ["-wingnut.span / 2", "-wingnut.body_od / 2"], style: "hidden: dashed outline over the whole extent, unfilled (occluded by the row's own body and plate, Designer P3a D3)", label: {text: "-X wing (behind), span", key: wingnut.span, fmt: .0f, source: "Designer P3a FIX 4: the leader lands outside the carrier outline"}, label_poses: [carrier], label_poses_note: "-X wing: see figure 1", admission: "P3a O3 (Topologist signs at (c)); P5f (Topologist F2, Designer D-c1, N1): (i) dashed, unfilled and unhatched; (ii) drawn u and z extents equal the spec within 0.05; (iii) every drawn edge covered over its whole z extent (gaps > 0.05 fail) by the z bands of this row's section_true revolve pieces (plane_cuts ignored) with r_out > max |u| of the edge and r_out <= -x_band[1], premise asin(max |u| / r_in) < 45 deg for every occluder read (plane_cuts at theta 90 / 270, K8 lint); Bs: wing solid, wing hatched, wing u at 9, x_band deleted, plate and body pieces deleted, relief deleted, wing u +-90, x_band near end -70, wing u +-60", source: "Designer 1.4 (a) section 2 row wingnut; Designer P3a O3 ruling (Sean: wings drawn beyond, Design Notes 34)"}
   sweep: {r: wingnut.sweep_clear_radius, style: dashed, label: {template: "wing nut sweep r {wingnut.sweep_clear_radius:.0f}", keys: [wingnut.sweep_clear_radius], source: "M1 S4 r1 F1; Design Notes 35 R3 (label to the sub-artist, the S1 / S3 landing)"}, source: "S3 form"}
   neighbours:
   - {id: washer, class: C, source: "S4-c: washer in the pocket, three press pads 2.40 mm3 designed (contact class P, ASSEMBLY.md)"}
@@ -572,7 +572,9 @@ features:
   keys: [carrier.length, carrier.diameter, collet.core_stop_z]
   z_rule: {z_min: core_stop, z_max: core_stop + carrier.length}
   depth: [-carrier.diameter / 2, carrier.diameter / 2]
-  label: {text: "carrier", key: carrier.length, fmt: .0f}
+  label: {text: "carrier", key: carrier.length, fmt: .0f, suffix: "(cast-on liner in figure 2; top inside the drill head)"}
+  label_poses: [carrier]   # P9b: R2 in place of the Designer's R1 [drill_head, liner], whose premise fails (carrier sides free of both outlines in figure 1, bottom face free in figure 2); Designer re-sign
+  label_poses_note: "carrier: labelled in figure 1 (in figure 2 it lies inside the cast-on liner)"
   sub_artists: [line]
   mark: {sub: line, z: core_stop + carrier.length, source: "bond line at the carrier top (mark admission M1 to M5, Topologist 1.3 P0T section 4)"}
   neighbours:
@@ -596,7 +598,8 @@ features:
   keys: [core.length_short, core.diameter_nominal, collet.grip_window_hi, carrier.length, collet.core_stop_z, core.top_chamfer]
   z_rule: {z_min: core_stop + carrier.length, z_max: core_stop + carrier.length + core.length_short}
   depth: ["-(core.diameter_nominal + collet.grip_window_hi) / 2", "(core.diameter_nominal + collet.grip_window_hi) / 2"]
-  label: {text: "core", key: core.length_short, fmt: .0f}
+  label: {text: "core", key: core.length_short, fmt: .0f, suffix: "(dashed, inside the drill head)"}
+  label_with: [drill_head, drill_tube_stub]   # P9b (Designer r2 inputs R1)
   sub_artists: [line]
   mark: {sub: line, z: "core_stop + carrier.length + core.length_short - core.top_chamfer", source: "chamfer mark at the top end (core.top_chamfer 3.0), mark admission M1 to M5"}
   neighbours:
@@ -699,7 +702,7 @@ features:
   keys: [stop.height_z, drill.kerf_standoff]
   z_rule: {z_min: tip + drill.kerf_standoff, z_max: tip + drill.kerf_standoff}
   depth: [-130, 130]
-  label: {text: "kerf standoff", key: drill.kerf_standoff, fmt: .2f}
+  label: {text: "kerf centre at stop + kerf standoff, ASSUMED", key: drill.kerf_standoff, fmt: .2f, suffix: "(drill.kerf_standoff, own key; not the head length)"}
   neighbours: []
   sense: []
   chain: []

@@ -473,7 +473,54 @@ def run_control(entry):
                 sys.modules[n] = m
 
 
+POC_OFF = False   # P9i-swe 3 (plant-only counting): True drops the base subtraction (POC-B)
+POC_SEP = " § "
+_POC_BASE = {}
+
+
+def _poc_issues(res):
+    if res.get("result") == "pass":
+        return []
+    return [i for part in str(res.get("reason", "")).split(" || ") for i in part.split(POC_SEP) if i]
+
+
+def plant_only(res, bres):
+    """P9i-swe 3: a B on a live drawing counts its plant only. Issues of the base drawing (the same builder, no plant;
+    manifest field `base`) are removed from the control's issues by text (multiset); the reason and n_issues are the
+    remainder's. The premise (the base is the plant's drawing less the plant) is the row's: a plant that re-lays the
+    whole drawing keeps an absolute count (no base field)."""
+    left = list(_poc_issues(bres))
+    out = []
+    for i in _poc_issues(res):
+        if i in left:
+            left.remove(i)
+        else:
+            out.append(i)
+    r = dict(res)
+    r["result"] = "fail" if out else "pass"
+    r["reason"] = sc._summ(out) if out else f"plant-only: no issue beyond the base ({len(_poc_issues(bres))} base issue(s))"
+    r["n_issues"] = len(out)
+    r["base_issues"] = len(_poc_issues(bres))
+    return r
+
+
 def _run_control(entry):
+    base = entry.get("base")
+    if not base or POC_OFF:
+        return _run_control1(entry)
+    old = sc._summ
+    sc._summ = lambda issues, n=6: POC_SEP.join(issues)
+    try:
+        res = _run_control1(entry)
+        if base not in _POC_BASE:
+            _POC_BASE[base] = _run_control1({**entry, "fixture": base, "base": None})
+        bres = _POC_BASE[base]
+    finally:
+        sc._summ = old
+    return plant_only(res, bres)
+
+
+def _run_control1(entry):
     file, fn = entry["fixture"].split("::")
     bmod = builders_module()   # first, so a fixture module's `import builders` finds the registered module
     mod = bmod if file == "builders.py" else load_module(HERE / "fixtures" / file, Path(file).stem)
@@ -1255,16 +1302,17 @@ def m1_controls(out_dir, key_path, token=None, root=None, draw=None):
     figs = mod.control_figures()
     roles = m1_composition(draw)
     out_dir.mkdir(parents=True, exist_ok=True)
-    key, tokens = [], []
+    key, tokens, gaps_all = [], [], []
     for role in roles:   # roles in a random order (SW P0S NOTE 2: write order carries no role)
         fig, crit, verdict = figs[role]
         t = token()
         while t in tokens:
             t = token()
         tokens.append(t)
-        m1_save(fig, out_dir / f"m1c_{t}.png", t)
+        gap_iss = m1_save(fig, out_dir / f"m1c_{t}.png", t)
         key.append({"token": t, "role": role, "criterion": crit, "expected": verdict})
-    dup = m1_distinct_issues([out_dir / f"m1c_{t}.png" for t in tokens])
+        gaps_all += gap_iss or []
+    dup = m1_distinct_issues([out_dir / f"m1c_{t}.png" for t in tokens]) + gaps_all   # P9i-swe 1.10: M1PX-K refuses the round as M1PX does
     if dup:
         for t in tokens:
             (out_dir / f"m1c_{t}.png").unlink()
@@ -1281,26 +1329,76 @@ M1_PERTURB = True    # 1.5 (h) r2 (Software Engineer note, M1 s15r1 Correction 1
 M1_SHIFT = 0.03      # fraction of each Axes' x and y range by which an instance's view is shifted (seeded by its token)
 
 
+M1PX_K = True   # P9i-swe 1.10: the shift-gap lint (M1PX-K-B by deletion: False)
+
+
+def m1_ink_gaps(ax):
+    """(x-, x+, y-, y+) gap between the tagged ink of an Axes (labels, leaders and notes excluded) and its view limits,
+    as fractions of the x and y ranges; None when the Axes holds no tagged ink."""
+    import numpy as np
+    (x0, x1), (y0, y1) = ax.get_xlim(), ax.get_ylim()
+    P = []
+    for a in sc.artists(ax):
+        g = a.get_gid() or ""
+        if not g or g.startswith(("label:", "leader:", "note:")) or not a.get_visible():
+            continue
+        for q in sc.artist_polys(a):
+            if len(q):
+                P.append(np.asarray(q, dtype=float).reshape(-1, 2))
+    if not P:
+        return None
+    P = np.vstack(P)
+    P = P[np.isfinite(P).all(axis=1)]
+    if not len(P):
+        return None
+    rx, ry = abs(x1 - x0), abs(y1 - y0)
+    return ((P[:, 0].min() - min(x0, x1)) / rx, (max(x0, x1) - P[:, 0].max()) / rx,
+            (P[:, 1].min() - min(y0, y1)) / ry, (max(y0, y1) - P[:, 1].max()) / ry)
+
+
+def m1_gap_issues(fig, shifts, name=""):
+    """M1PX-K (P9i-swe 1.10, premise of M1PX: the shift keeps the parts): per Axes, the tagged ink keeps a gap to the view
+    limit on the side the view moves toward at least the applied shift (fractions of the range). shifts: [(fx, fy)]."""
+    out = []
+    for i, (a, (fx, fy)) in enumerate(zip(fig.axes, shifts)):
+        g = m1_ink_gaps(a)
+        if g is None:
+            continue
+        need = [(g[0], -fx, "x-"), (g[1], fx, "x+"), (g[2], -fy, "y-"), (g[3], fy, "y+")]
+        for gap, sh, side in need:
+            if sh > 0 and gap < sh - 1e-9:
+                out.append(f"control figure {name} Axes {i}: tagged ink {gap:.4f} of the range from the {side} limit against the applied shift {sh:.4f} (M1PX-K)")
+    return out
+
+
 def m1_save(fig, path, token):
     """Saves one control instance. With M1_PERTURB, every Axes' view limits are shifted by a seeded random fraction
     (up to M1_SHIFT of the range, seed = the token) for this save and restored after it: the same role drawn twice in a
-    round gives two images with distinct pixels and the same content (orientation, handedness, parts)."""
+    round gives two images with distinct pixels and the same content (orientation, handedness, parts). Returns the
+    M1PX-K issues of the shift (an empty list when the shift keeps every part in view)."""
     import random
     saved = [(a, a.get_xlim(), a.get_ylim()) for a in fig.axes]
+    issues = []
     try:
         if M1_PERTURB:
             rng = random.Random(int(hashlib.sha256(str(token).encode()).hexdigest(), 16))
+            shifts = []
             for a, (x0, x1), (y0, y1) in saved:
                 dx, dy = rng.uniform(-M1_SHIFT, M1_SHIFT) * (x1 - x0), rng.uniform(-M1_SHIFT, M1_SHIFT) * (y1 - y0)
                 if abs(dx) < 1e-3 * abs(x1 - x0):
                     dx = 1e-3 * (x1 - x0)
-                a.set_xlim(x0 + dx, x1 + dx)
-                a.set_ylim(y0 + dy, y1 + dy)
+                shifts.append((dx / (x1 - x0), dy / (y1 - y0)))
+            if M1PX_K:
+                issues = m1_gap_issues(fig, shifts, Path(path).name)
+            for (a, (x0, x1), (y0, y1)), (fx, fy) in zip(saved, shifts):
+                a.set_xlim(x0 + fx * (x1 - x0), x1 + fx * (x1 - x0))
+                a.set_ylim(y0 + fy * (y1 - y0), y1 + fy * (y1 - y0))
         fig.savefig(path)
     finally:
         for a, xl, yl in saved:
             a.set_xlim(*xl)
             a.set_ylim(*yl)
+    return issues
 
 
 def m1_distinct_issues(paths):

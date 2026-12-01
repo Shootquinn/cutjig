@@ -1465,11 +1465,12 @@ def _s2_draw_row(ax, P, spec, stack, pid, row):
         sc.draw(fid, Annulus((0, 0), b, b - a, fill=False) if a > 0 else Circle((0, 0), b, fill=False), ax)
         return
     if f.get("plan_pieces"):
+        si = {"edgecolor": sc.STAND_IN_COLOR, "linestyle": sc.PHANTOM} if row.get("plan_style") == "stand_in" else {}   # P9b: S2 F4 stand-in struts phantom, as s2_plan draws them
         for pc in f["plan_pieces"]:
             if len(pc) == 2:
-                sc.draw(fid, Line2D([pc[0][0], pc[1][0]], [pc[0][1], pc[1][1]]), ax)
+                sc.draw(fid, Line2D([pc[0][0], pc[1][0]], [pc[0][1], pc[1][1]], **({"color": si["edgecolor"], "linestyle": si["linestyle"]} if si else {})), ax)
             else:
-                sc.draw(fid, Polygon(pc, closed=True, fill=False), ax)
+                sc.draw(fid, Polygon(pc, closed=True, fill=False, **si), ax)
         return
     pl = f.get("place")
     if not pl:

@@ -78,7 +78,13 @@ def full_only_families():
     return {k: v for k, v in (d.get("full_only") or {}).items()}
 
 
-def fast_issues(man, fast, full_only=None):
+def full_only_smoke_ids():
+    import yaml as _y
+    d = _y.safe_load(open(cs.FAST_LIST, encoding="utf-8"))
+    return dict(d.get("full_only_smoke") or {})
+
+
+def fast_issues(man, fast, full_only=None, full_only_smoke=None):
     """Software Engineer P0S fast-tier ruling (FIX 2): every check family with a Z keeps a Z, every family with a B keeps a
     B, and every smoke control is listed; branch coverage is the full set's job at every run of record."""
     fs = set(fast)
@@ -94,13 +100,16 @@ def fast_issues(man, fast, full_only=None):
             issues.append(f"{chk} has no Z in the fast tier")
         if t.get("B") and not fs & set(t["B"]):
             issues.append(f"{chk} has no B in the fast tier")
-    issues += [f"smoke {i} not in the fast tier" for i in smoke if i not in fs]
+    fos = full_only_smoke_ids() if full_only_smoke is None else full_only_smoke   # P9b: S4-FULL full_only (orchestrator ruling)
+    issues += [f"full_only_smoke {i} is not a smoke control" for i in sorted(set(fos) - set(smoke))]
+    issues += [f"full_only_smoke {i} also listed in the fast tier" for i in sorted(fos) if i in fs]
+    issues += [f"smoke {i} not in the fast tier" for i in smoke if i not in fs and i not in fos]
     return issues
 
 
-def _fast_res(fast, full_only=None):
+def _fast_res(fast, full_only=None, full_only_smoke=None):
     man = load_yaml(cs.MANIFEST)["controls"]
-    iss = fast_issues(man, fast, full_only)
+    iss = fast_issues(man, fast, full_only, full_only_smoke)
     return _res("FAST", bool(iss), sc._summ(iss) if iss else f"{len(fast)} fast control(s): every family's Z and B, every smoke control", len(iss))
 
 
@@ -130,7 +139,7 @@ def fast_b_smoke():
 
 def fast_b_full_only_empty():
     """FAST B4 (1.5 (d) P6c, P6j-swe 1.3): the full_only exemption emptied; every full_only family then lacks its fast Z and B."""
-    return _fast_res(cs.fast_ids(), full_only={})
+    return _fast_res(cs.fast_ids(), full_only={}, full_only_smoke={})
 
 
 def fast_b_full_only_listed():
@@ -587,13 +596,19 @@ def _clip(p0, p1, x0, x1, y0, y1):
     return (p0[0] + t0 * dx, p0[1] + t0 * dy), (p0[0] + t1 * dx, p0[1] + t1 * dy)
 
 
+LEADER_SKIP = ("load_comp_c", "nut_c")   # P9b: the two S3 label_at leaders run side by side along screw c (Designer r2 S3); a plant beside one lies along the other, so the longest-leader plants take the next leader
+
+
 def _leader(ax, fid=None):
-    """(fid, p0, p1): the label leader of fid (or the longest leader in the Axes), text end clipped to the Axes box."""
+    """(fid, p0, p1): the label leader of fid (or the longest leader in the Axes, LEADER_SKIP excepted), text end clipped
+    to the Axes box."""
     (x0, x1), (y0, y1) = sorted(ax.get_xlim()), sorted(ax.get_ylim())
     best = None
     for t in ax.texts:
         g = t.get_gid() or ""
         if not g.startswith("label:") or getattr(t, "xyann", None) is None or (fid and g != f"label:{fid}"):
+            continue
+        if not fid and g[6:] in LEADER_SKIP:
             continue
         seg = _clip((float(t.xyann[0]), float(t.xyann[1])), (float(t.xy[0]), float(t.xy[1])), x0, x1, y0, y1)
         if seg is None:

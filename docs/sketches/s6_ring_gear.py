@@ -32,6 +32,8 @@ from matplotlib.patches import Annulus, Circle, FancyArrowPatch, Polygon  # noqa
 MAIN = "section"
 FULL = "section_full"
 PLAN = "inset_plan"
+DET = "detail_t"   # p9ides F7: top stop detail
+SECS = (MAIN, FULL, DET)
 CHAIN = "-."
 HIDDEN = "--"
 DARK = "0.3"
@@ -273,6 +275,12 @@ def draw_subs(ax, aid, pz, spec):
         if "ticks" in subs and tk.get("count") and aid in (tk.get("axes") or [MAIN]):   # 1.5 (d) P6b (Designer P6i-des 1.7)
             for (x0, z0), (x1, z1) in sc.section_tick_segments(pz.P, pz.names, row):
                 sc.draw(f"{fid}:ticks", Line2D([x0, x1], [z0, z1], color="k", linewidth=1), ax)
+        bk = row.get("psru")
+        if bk and "psru" in subs and bk.get("u"):   # p9ides: PSRU block sub-artist (Designer r2 F8)
+            u0, u1 = pz.ev(bk["u"][0]), pz.ev(bk["u"][1])
+            z0, z1 = pz.zs(bk["z"][0]), pz.zs(bk["z"][1])
+            sc.draw(f"{fid}:psru", Polygon([(u0, z0), (u1, z0), (u1, z1), (u0, z1)], closed=True, fill=False, edgecolor="k",
+                                         linewidth=1, hatch=sc.HATCH.get(bk.get("hatch", "steel"))), ax)
         pn = row.get("pin")
         if pn and "pin" in subs:
             sc.draw(f"{fid}:pin", Circle((0, pz.zs(pn["z"])), pz.ev(pn["d"]) / 2, fill=False, edgecolor="k", linewidth=1), ax)
@@ -370,7 +378,7 @@ def build(P, spec, stack):
     fig, ax = sc.setup_figure(spec["view"], title=title, insets=spec.get("insets"), layout=spec["sketch"])
     axes = {MAIN: ax}
     for a in fig.axes:
-        if getattr(a, "sketch_axes", None) in (FULL, PLAN):
+        if getattr(a, "sketch_axes", None) in (FULL, PLAN, DET):
             axes[a.sketch_axes] = a
     for row in spec["features"]:
         for aid in row.get("axes") or [MAIN]:
@@ -382,10 +390,10 @@ def build(P, spec, stack):
             else:
                 draw_section_row(a, pz, row)
     draw_beyond(spec)
-    for aid in (MAIN, FULL):
+    for aid in [x for x in SECS if x in axes]:
         draw_subs(axes[aid], aid, pz, spec)
     ctx = sc.Ctx(P=P, spec=spec, figs={pid: fig}, stack=stack, view=spec["view"])
-    for aid in (MAIN, FULL):
+    for aid in [x for x in SECS if x in axes]:
         sc.render_section(ctx, axes[aid], pid, aid=aid)
         _crop(axes[aid], pz, spec, aid)
     sc.render_plan(sc.axes_context(ctx, PLAN), axes[PLAN], pid)
@@ -394,12 +402,12 @@ def build(P, spec, stack):
     notes = [
         (None, f"section C-C: plane x = 0 through the drill axis, the theta {g('pinion.angle')[0]:g} pinion pair (u > 0) and screw c at theta "
                f"{g('jackscrew.angle')[2]:g} (u = {g('jackscrew.pitch_radius') * check_stack.sind(g('jackscrew.angle')[2]):g}); viewer at +X, u = +Y right, z up (z_S plotted)"),
-        (None, hatch_legend(spec, (axes[MAIN], axes[FULL])), sc.LEGEND_GID),
-        (None, spec["figure_note"].replace("; ", ";\n"), sc.NOTE_GID),
+        (None, hatch_legend(spec, tuple(axes[x] for x in SECS if x in axes)), sc.LEGEND_GID),
+        (None, "\n".join([spec["figure_note"].replace("; ", ";\n")] + sc.key_mark_notes(spec, P)), sc.NOTE_GID),   # P9b (Designer r2 inputs R3): key-mark lines under the figure note
     ]
-    for aid in (MAIN, FULL):
+    for aid in [x for x in SECS if x in axes]:
         axes[aid]._sc_stub_at = stub_points(axes[aid], pz, spec)
-    for aid in (MAIN, FULL, PLAN):
+    for aid in [x for x in (MAIN, FULL, PLAN, DET) if x in axes]:
         actx = sc.axes_context(ctx, aid)
         sc.place_plan_labels(axes[aid], actx, pid, margin=True, stack_pose=pz.feats, notes=notes if aid == MAIN else (),
                              edge_leaders=True, collinear=True)
