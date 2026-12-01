@@ -68,7 +68,7 @@ def masses(P, feats):
     out.append(("base plate", plate, mid(feats["base_plate"]), "DERIVED, aluminium ASSUMED"))
     w, t = g("profile.width"), WORKING["column_wall_mm"]
     col = (w * w - (w - 2 * t) ** 2) * 1e-6 * WORKING["rho_steel_kg_m3"]   # kg/m of the steel tube column
-    out.append((f"steel-tube columns x{n_scr}", n_scr * (g("frame_upper.top_tie_z") - feats["frame_upper_a"]["z_min"] + P.get("jig.datum_a_above_floor")) / 1000 * col,
+    out.append((f"steel-tube columns x{n_scr}", (2 * (g("frame_upper.top_tie_z") - g("base.plate_thickness")) + g("frame_upper.top_tie_z")) / 1000 * col,
                 (feats["frame_upper_a"]["z_min"] + feats["tie_post_a"]["z_max"]) / 2, "DERIVED (60 x 60 tube, wall and steel ASSUMED)"))
     out.append(("box tie ring", g("frame_upper.tie_box_mass"), mid(feats["top_tie_plate"]), "overlay (Designer, DERIVED)"))
     scr = math.pi * (g("jackscrew.nominal") / 2000) ** 2 * g("jackscrew.length") / 1000 * WORKING["rho_steel_kg_m3"]
@@ -104,7 +104,7 @@ def pose_data(P, spec, stack, figs):
         M = sum(m for _, m, _, _ in ms)
         W = sum(m for _, m, _, s in ms if s.startswith(W_TAG + ","))
         zc = sum(m * z for _, m, z, _ in ms) / M
-        h_top = feats["frame_upper_a"]["z_max"]
+        h_top = feats["top_tie_plate"]["z_max"] if "top_tie_plate" in feats else feats["frame_upper_a"]["z_max"]   # 1.5 (h) r2 (Loftsman 1.5 (e) FIX 1): the frame top is the box-ring top
         data[pid] = {"highest_drawn_z_S": hz, "highest_part": hid, "margin": target - hz, "mass_kg": M, "W_kg": W, "com_z_S": zc,
                      "frame_top_z_S": h_top, "tip_force_frame_top_N": M * G * half_a / h_top, "tip_force_at_com_N": M * G * half_a / zc,
                      "ring_bottom_z_S": feats["ring"]["z_min"], "ring_top_z_S": feats["ring"]["z_max"],

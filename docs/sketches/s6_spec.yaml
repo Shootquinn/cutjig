@@ -136,9 +136,9 @@ reported_items:
   - {id: s6_frame_sway, text: "Frame top sway under 100 N, steel tube 60 x 60 x 4, I 4.707e5, E 200000 (frame_upper.member_I, member_E as loaded after the duplicate keys were deleted), fixed column bases, tops welded into the box tie ring, top rotation restraint per frame_upper.top_restraint_min (premise) and per the drawn box ring (frame_upper.top_restraint_plate 5.12e8)", source: "frame_upper.member_I, member_E, top_restraint_min, top_restraint_plate, column lengths", needs_drawing: false}
   - {id: s6_coax_a, text: "Coaxiality basis (a) 0.0498 against 0.047 (reported only, R10); closes at roller band roundness plus set residual <= 0.017", source: "Quinn 12.1 feasibility", needs_drawing: false}
   - {id: s6_highest, text: "Highest moving point at load and park: 2041.25 z_S (iris pinion tip), +41.25 over the soft 2000, accepted by Quinn (R9); 2046.25 at the top stop (overtravel 5); frame top (box tie ring top) 2097.40 z_S (Designer P2f2 sign-off R5; the hoist clears it, operator task)", source: "drawn extents (check_stack, parts only)", needs_drawing: true}
-  - {id: s6_members_stock, text: "Columns: steel tube 60 x 60 x 4, a, b 1975.40 and c 1987.40 long, one 6 m length (41.8 kg, fixed), three 60 x 60 x 4 stubs 40 long (120 offcut); box tie ring 16.85 kg (frame_upper.tie_box_mass, Designer P2f2 sign-off R5); the 30-6060 on hand (longest 1540) is not needed for the columns (Design Note 37 C4 closes on bought tube)", source: "frame_upper.member_length, member_length_rail, top_tie_z, member_material; params stock.on_hand", needs_drawing: false}
+  - {id: s6_members_stock, text: "Columns: steel tube 60 x 60 x 4, a, b 1975.40 and c 1987.40 long, 5938.20 of column tube (41.8 kg, fixed) from one 6 m length (61.80 left before kerfs), three 60 x 60 x 4 stubs 40 long (120) from a second length or offcut; box tie ring 16.85 kg (frame_upper.tie_box_mass, Designer P2f2 sign-off R5); the 30-6060 on hand (longest 1540) is not needed for the columns (Design Note 37 C4 closes on bought tube)", source: "frame_upper.member_length, member_length_rail, top_tie_z, member_material; params stock.on_hand", needs_drawing: false}
   - {id: s6_W, text: "Moving mass W itemised (S3 load_cases.W_kg: 71.32 kg = 50.10 drill and ring side + stabilizer 4.17 + hanger 17.06); lift torque per screw at Tr14x3: static 0.342 / 0.420, capture lift 0.392 / 0.481 N m (mu 0.15 / 0.20) against the NEMA 17 holding 0.6 N m; the speed basis is S3 RPT lift_pullout", source: "S3 load table; Loftsman 1.5 (a) 2.1; Systems Engineer 1.5 (b) lift table method", needs_drawing: false}
-  - {id: s6_f6, text: "F6 eye limits at start and capture_end with the stabilizer ring (axis 1.12 / 0.47 m z_S, rim 1.37 / 0.72 m); T2-a by a camera on the stabilizer ring (Design Note 37 A13)", source: "Designer 1.5 (a) section 6; drawn stabilizer ring", needs_drawing: true}
+  - {id: s6_f6, text: "F6 eye limits at start and capture_end with the stabilizer ring (axis 1.09 / 0.44 m z_S, rim 1.22 / 0.57 m; S2 f6_eye_limits rule, stabilizer ring z_min and r stabilizer.ring_od / 2); T2-a by a camera on the stabilizer ring (Design Note 37 A13)", source: "Designer 1.5 (a) section 6; drawn stabilizer ring", needs_drawing: true}
   - {id: s6_clearances, text: "Least clearances: cap to ring bore 12.00, drill pinion toe to cap 19.72, ring rim to member 14.00, head top to stabilizer 8.50, bevel heel to inner plate 10.51, ear to rail 13.00, pad to ring ear a 14.43 and to housing a 46.62 (theta 176, width 40), descent arm to bracket_anchor_a 10.00, struts to lift motors 14.30 (swept), strut to carrier z gap 10.00, stop overtravel 5.00, box-ring underside clearance 10.00 at the stop, 15.00 at park", source: "drawn (K7 measure)", needs_drawing: true}
 reported:
   - "the reported_items above (RPT); no threshold, never asserted"
@@ -2222,7 +2222,7 @@ features:
     axes: [inset_plan]
   - id: tie_post_a
     name: top-tie post
-    shape: 'upper length of steel-tube column a (one tube with the member row) above the top-guide arm to the box tie ring underside, butt-welded all round to the bottom-flange underside; a 60 x 60 x 4 stub 40 long inside the box over the column, welded to both flanges (in the box row); one 6 m length cuts all three columns (Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4; Designer P2f2 sign-off R5)'
+    shape: 'upper length of steel-tube column a (one tube with the member row) above the top-guide arm to the box tie ring underside, butt-welded all round to the bottom-flange underside; a 60 x 60 x 4 stub 40 long inside the box over the column, welded to both flanges (in the box row); one 6 m length cuts all three columns, the three stubs from a second length or offcut (Loftsman 1.5 (e) FIX 6; Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4; Designer P2f2 sign-off R5)'
     kind: prism
     axis: Z
     projection: rectangle
@@ -2287,7 +2287,7 @@ features:
     axes: [inset_plan]
   - id: tie_post_b
     name: top-tie post
-    shape: 'upper length of steel-tube column b (one tube with the member row) above the top-guide arm to the box tie ring underside, butt-welded all round to the bottom-flange underside; a 60 x 60 x 4 stub 40 long inside the box over the column, welded to both flanges (in the box row); one 6 m length cuts all three columns (Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4; Designer P2f2 sign-off R5)'
+    shape: 'upper length of steel-tube column b (one tube with the member row) above the top-guide arm to the box tie ring underside, butt-welded all round to the bottom-flange underside; a 60 x 60 x 4 stub 40 long inside the box over the column, welded to both flanges (in the box row); one 6 m length cuts all three columns, the three stubs from a second length or offcut (Loftsman 1.5 (e) FIX 6; Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4; Designer P2f2 sign-off R5)'
     kind: prism
     axis: Z
     projection: rectangle
@@ -2352,7 +2352,7 @@ features:
     axes: [inset_plan]
   - id: tie_post_c
     name: top-tie post
-    shape: 'upper length of steel-tube column c (one tube with the member row) above the top-guide arm to the box tie ring underside, butt-welded all round to the bottom-flange underside; a 60 x 60 x 4 stub 40 long inside the box over the column, welded to both flanges (in the box row); one 6 m length cuts all three columns (Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4; Designer P2f2 sign-off R5)'
+    shape: 'upper length of steel-tube column c (one tube with the member row) above the top-guide arm to the box tie ring underside, butt-welded all round to the bottom-flange underside; a 60 x 60 x 4 stub 40 long inside the box over the column, welded to both flanges (in the box row); one 6 m length cuts all three columns, the three stubs from a second length or offcut (Loftsman 1.5 (e) FIX 6; Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4; Designer P2f2 sign-off R5)'
     kind: prism
     axis: Z
     projection: rectangle
@@ -2744,7 +2744,7 @@ chains:
     - {pair: [v_insert, drill_flange], kind: one_body, branch: iris_weight, certifiers: ["S6 v_insert|drill_flange"]}
     - {pair: [drill_bevel, pinion_c], kind: mesh, certifiers: ["S6 drill_bevel|pinion_c"], note: "two-flank seat, 114.97 N vertical per pinion at 35.16 kg (Loftsman 1.5 (a) 4.4); bevel pushes the pinion down"}
     - {pair: [pinion_c, drill_stub_c], kind: fastened, certifiers: ["S6 pinion_c|drill_stub_c"]}
-    - {pair: [drill_stub_c, drill_bush_in_c], kind: face, face: {z: "ring_top + pinion.axis_above_ring_top - pinion.stub_shaft_d / 2", upper: drill_stub_c, side: "stub underside on the bushing bore bottom (stub above, bore below; vertical load is radial to the stub)"}, certifiers: ["S6 drill_stub_c|drill_bush_in_c"], note: "Systems Engineer 1.5 (b) FIX 4; the pinion hub on the inner-bushing flange is the axial thrust face of the pinion (Designer ruling on item 10), a different load direction"}
+    - {pair: [drill_stub_c, drill_bush_in_c], kind: face, face: {z: "ring_top + pinion.axis_above_ring_top - pinion.stub_shaft_d / 2", upper: drill_stub_c, side: "stub underside on the bushing bore bottom (stub above, bore below; vertical load is radial to the stub)", support: {load: "pinion_c:pitch", other: drill_bush_out_c, load_sense: down}}, certifiers: ["S6 drill_stub_c|drill_bush_in_c"], note: "Systems Engineer 1.5 (b) FIX 4; the pinion hub on the inner-bushing flange is the axial thrust face of the pinion (Designer ruling on item 10), a different load direction"}
     - {pair: [drill_bush_in_c, support_box_c], kind: one_body, certifiers: ["S6 drill_bush_in_c|support_box_c"]}
     - {pair: [support_box_c, ring_lobe_c], kind: face, face: {z: ring_top, upper: support_box_c, side: "box plate feet on the lobe top (compression)"}, certifiers: ["S6 support_box_c|ring_lobe_c"]}
     - {pair: [ring_lobe_c, ring], kind: one_body, certifiers: ["S6 ring|ring_lobe_c"]}
@@ -2815,8 +2815,8 @@ chains:
     - {pair: [arc_insert, iris_bevel], kind: one_body, certifiers: ["S6 arc_insert|iris_bevel"]}
     - {pair: [iris_bevel, iris_pinion_c], kind: mesh, certifiers: ["S6 iris_bevel|iris_pinion_c"], note: "iris pinion pushes the bevel down; 527.70 / 451.59 N per pinion at T 0.6, Tr14x3, W 71.32 (S3 load table)"}
     - {pair: [iris_pinion_c, iris_stub_c], kind: fastened, certifiers: ["S6 iris_pinion_c|iris_stub_c"]}
-    - {pair: [iris_stub_c, iris_bush_out_c], kind: face, face: {z: "ring_top + pinion.iris_axis_above_ring_top + pinion.stub_shaft_d / 2", upper: iris_bush_out_c, side: "stub top bears up on the bushing bore top (stub below, bore above)"}, certifiers: ["S6 iris_stub_c|iris_bush_out_c"], note: "Systems Engineer 1.5 (b) FIX 4"}
-    - {pair: [iris_bush_out_c, support_box_c], kind: one_body, certifiers: ["S6 iris_bush_out_c|support_box_c"]}
+    - {pair: [iris_stub_c, iris_bush_in_c], kind: face, face: {z: "ring_top + pinion.iris_axis_above_ring_top + pinion.stub_shaft_d / 2", upper: iris_bush_in_c, side: "stub top bears up on the inner bushing bore top (stub below, bore above); the pinion overhangs inboard of both bushings, the outer bushing reacts down (stub on its bore bottom)", support: {load: "iris_pinion_c:pitch", other: iris_bush_out_c, load_sense: up}}, certifiers: ["S6 iris_stub_c|iris_bush_in_c"], note: "Systems Engineer 1.5 (b) FIX 4; Topologist 1.5 (e) TP1.5e-1 (overhung pinion: inner bushing 2.03 F up, outer 1.03 F down)"}
+    - {pair: [iris_bush_in_c, support_box_c], kind: one_body, certifiers: ["S6 iris_bush_in_c|support_box_c"]}
     - {pair: [support_box_c, ring_lobe_c], kind: fastened, certifiers: ["S6 support_box_c|ring_lobe_c"], note: "box lifts off the lobe face: 4 x M5 in tension"}
     - {pair: [ring_lobe_c, ring], kind: one_body, certifiers: ["S6 ring_lobe_c|ring"]}
   stall_up:

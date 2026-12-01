@@ -3607,6 +3607,14 @@ NP_STEP_MM = 0.25      # sample step along the drawn path (paper mm)
 NP_CORNER_DEG = 30.0   # (n2) a polygon vertex is a drawn vertex where the outline turns by at least this
 NP_STRAIGHT_DEG = 15.0  # (n3) an edge is straight when an end of it turns by at least this (a curve's chords turn less)
 NP_MERGE_DEG = 0.5     # (n3) consecutive collinear edges within this merge into one edge
+# (q) 1.5 (h) r2 (orchestrator A.4 on the M1 s15r1 leader findings): a drawn leader against every part area it crosses or
+# runs inside, per artist kind (hatch, fill, outline; a dashed outline on its own row only). NPQ_OFF True is the
+# pre-change reader. Plan underlay: in NPQ_UNDERLAY_VIEWS another row's area drawn below the target's top piece is
+# admitted (the stack the target is drawn on; QU-B by deletion: NPQ_UNDERLAY False).
+NPQ_OFF = False
+NPQ_UNDERLAY = True
+NPQ_UNDERLAY_VIEWS = ("plan_xy",)
+NPQ_NESTED = True   # (q3) a target wholly inside another row's uncut outline is admitted (QN-B by deletion: False)
 # Records accepted before K4 (n) to (p): their figures carry matplotlib's default 2 pt shrink and the routes the gate
 # findings name; K4 reads the clauses on them as exempt by record name (the RPT_EXEMPT pattern). A later revision of an
 # exempt sketch is judged.
@@ -3940,7 +3948,7 @@ def _np_axes_judge(ax, view):
 
     class _A:
         __slots__ = ("a", "gid", "row", "polys", "rings", "box", "reg", "clip", "verts", "edges", "pseg", "area",
-                     "alpha", "opaque", "hatch", "rank", "fc")
+                     "alpha", "opaque", "hatch", "rank", "fc", "_q", "_qp", "_qe")
 
     def info(a, axx):
         o = _A()
@@ -4006,9 +4014,82 @@ def _np_axes_judge(ax, view):
         LA.append((ax2, getattr(ax2, "sketch_axes", None) or "Axes", ax2.transData.inverted(), ax2.get_window_extent(renderer), a2))
     g_paper = _paper_grey(rf, ax)
     ink_of = {}
+    cut_rows = {o.row for o in I if o.hatch}   # (q) rows cut in this Axes: a row with a hatched piece
 
     def hit_box(b, box, r=0.0):
         return b is not None and not (b[1] < box[0] - r or b[0] > box[1] + r or b[3] < box[2] - r or b[2] > box[3] + r)
+
+    def npq_kind(o):
+        """(q) kind of an area artist (cached): hatch, fill (rendered fill alpha > 0), outline (a solid stroked boundary,
+        no fill or hatch; judged on another row when that row is cut in this Axes, cut_rows), hidden outline (a dashed
+        one: judged on its own row only), or None."""
+        if not hasattr(o, "_q"):
+            a = o.a
+            k = None
+            if isinstance(a, Patch) and not isinstance(a, FancyArrowPatch) and o.box is not None:
+                if o.hatch:
+                    k = "hatch"
+                elif o.area and o.alpha > 0:
+                    k = "fill"
+                elif strokes_boundary(a):
+                    ls = a.get_linestyle()
+                    k = "outline" if ls in SOLID_STYLES or (isinstance(ls, tuple) and not ls[1]) else "hidden outline"
+            o._q = k
+        return o._q
+
+    def npq_edge_dist(o, p):
+        """(q3) least distance from point p (data) to the edges of the area's rings."""
+        if not hasattr(o, "_qe"):
+            A_ = [q[i] for q in o.polys if len(q) >= 3 for i in range(len(q))]
+            B_ = [q[(i + 1) % len(q)] for q in o.polys if len(q) >= 3 for i in range(len(q))]
+            o._qe = (np.asarray(A_, dtype=float).reshape(-1, 2), np.asarray(B_, dtype=float).reshape(-1, 2))
+        A_, B_ = o._qe
+        return float(_np_seg_dists(np.asarray(p, dtype=float), A_, B_).min()) if len(A_) else math.inf
+
+    nested_of = {}
+    top_of = {}
+
+    def npq_top(fid):
+        """(q1 plan) draw rank of the target row's top piece (its own gid and sub-artists)."""
+        if fid not in top_of:
+            rs = [o.rank for o in I if _own_gid(o.gid, fid) and o.rank is not None]
+            top_of[fid] = max(rs) if rs else (math.inf, 0)
+        return top_of[fid]
+
+    def npq_nested(o, fid):
+        """(q3) the row's own ink (ink_pieces, sampled every NP_STEP_MM) lies inside o's outline or within TOL_Z of it."""
+        key = (id(o), fid)
+        if key not in nested_of:
+            if fid not in ink_of:
+                ink_of[fid] = ink_pieces(ax, fid)
+            pts = []
+            for poly, closed in ink_of[fid]:
+                pl = list(poly) + ([poly[0]] if closed and len(poly) > 2 else [])
+                pts += _samples(pl, step_d)[0] if len(pl) >= 2 else list(pl)
+            P_ = np.asarray(pts, dtype=float).reshape(-1, 2)
+            ok = bool(len(P_))
+            if ok:
+                ins = npq_mask(o, P_)
+                ok = all(ins[i] or npq_edge_dist(o, P_[i]) <= TOL_Z for i in range(len(P_)))
+            nested_of[key] = ok
+        return nested_of[key]
+
+    def npq_mask(o, P):
+        """(q) samples P (data) inside the area as drawn: even-odd over its rings (general polygons, MPath), its clip
+        region and the Axes clip box."""
+        P = np.asarray(P, dtype=float).reshape(-1, 2)
+        if not hasattr(o, "_qp"):
+            o._qp = [MPath(np.asarray(q, dtype=float)) for q in o.polys if len(q) >= 3]
+        cnt = np.zeros(len(P), dtype=int)
+        for pth in o._qp:
+            cnt += pth.contains_points(P, radius=0.0)
+        m = cnt % 2 == 1
+        if o.reg is not None and m.any():
+            idx = np.nonzero(m)[0]
+            m[idx] = [o.reg.contains((float(P[i, 0]), float(P[i, 1]))) for i in idx]
+        if m.any():
+            m &= o.clip(P)
+        return m
 
     def judge(pose, fid, disp, lz, lg, first=False, only=None):
         """Messages of every clause in the order n1, n2, n3, o, o2, p; first=True (placer pass / fail): the clauses in
@@ -4254,15 +4335,75 @@ def _np_axes_judge(ax, view):
                            f"(K4 p, least {NP_OTHER_MM} mm, {px(NP_OTHER_MM):.1f} px)")
             return out
 
+        def c_q():
+            """(q) 1.5 (h) r2 (orchestrator A.4, M1 s15r1 leader findings): the drawn leader against every part area it
+            crosses or runs inside, per artist kind (npq_kind), samples within the (p) end relief NP_OTHER_MM of the
+            drawn end excepted:
+            (q1) another row's cut-part area (a hatch, a fill, or a solid outline of a row cut in this Axes): any run;
+                 in plan views (NPQ_UNDERLAY_VIEWS) an area drawn below the target's top piece (draw rank) is admitted
+                 (the stack the target is drawn on; premise: in plan the later-drawn part covers, the K8 cover reading);
+            (q2) its own row's area (its pieces and sub-artists, its one_body group and parent, _p_relief), every kind
+                 including a dashed outline: any run;
+            (q3) another row's uncut solid outline holding the last sample before the end relief (the leader ends inside
+                 another part), outside the underlay views: the final run; a target nested inside that part (every
+                 sample of its own ink inside that outline or on it, NPQ_NESTED) is admitted."""
+            out = []
+            if NPQ_OFF:
+                return out
+            sm = sampled()
+            S, seg, Sx, sb = sm["S"], sm["seg"], sm["Sx"], sm["sb"]
+            far = np.hypot(Sx[:, 0] - E[0], Sx[:, 1] - E[1]) > own
+            if not far.any():
+                return out
+            last = int(np.nonzero(far)[0].max())
+            under = NPQ_UNDERLAY and view in NPQ_UNDERLAY_VIEWS
+            found = {}
+            for o in I:
+                kind = npq_kind(o)
+                if kind is None or not hit_box(o.box, sb):
+                    continue
+                mine = _own_gid(o.gid, fid) or _p_relief(o.gid, fid, ax)
+                cut = kind in ("hatch", "fill") or (kind == "outline" and o.row in cut_rows)
+                if not mine and not cut and (kind != "outline" or under):
+                    continue
+                m_ = npq_mask(o, Sx) & far
+                if not m_.any():
+                    continue
+                if not mine and not cut:   # (q3) uncut outline: the final run only, when it holds the end
+                    if not m_[last]:
+                        continue
+                    if NPQ_NESTED and npq_nested(o, fid):
+                        continue   # the target lies wholly inside the other part (nested): no end outside it exists
+                    k = last
+                    while k >= 0 and m_[k]:
+                        k -= 1
+                    L = float(last - k) * step_d
+                    tag = "q3"
+                else:
+                    if not mine and under and o.rank is not None and o.rank < npq_top(fid):
+                        continue   # plan underlay: drawn below the target, the stack it stands on
+                    L = float(m_.sum()) * step_d
+                    tag = "q2" if mine else "q1"
+                key = (o.row, kind, tag)
+                if key not in found or L > found[key]:
+                    found[key] = L
+            for (row, kind, tag), L in sorted(found.items()):
+                m = to_mm(L)
+                where = {"q2": f"inside its own part {row} ({kind}) past the (p) end relief {NP_OTHER_MM} mm",
+                         "q1": f"through the {kind} of {row}",
+                         "q3": f"and ends inside the {kind} of {row}"}[tag]
+                out.append(f"{pose}/{fid}: drawn leader runs {m:.2f} mm ({px(m):.0f} px) {where} (K4 q, {kind})")
+            return out
+
         if only:   # P6j-swe 1 (dry run): the named clauses only
-            return [m for nm in only for m in {"n1": c_n1, "n2": c_n2, "n3": c_n3, "o": c_o, "o2": c_o2, "p": c_p}[nm]()]
+            return [m for nm in only for m in {"n1": c_n1, "n2": c_n2, "n3": c_n3, "o": c_o, "o2": c_o2, "p": c_p, "q": c_q}[nm]()]
         if first:
-            for c_ in (c_n1, c_p, c_n2, c_n3, c_o, c_o2):
+            for c_ in (c_n1, c_p, c_q, c_n2, c_n3, c_o, c_o2):
                 r_ = c_()
                 if r_:
                     return r_
             return []
-        return c_n1() + c_n2() + c_n3() + c_o() + c_o2() + c_p()
+        return c_n1() + c_n2() + c_n3() + c_o() + c_o2() + c_p() + c_q()
     return judge
 
 
@@ -4761,6 +4902,58 @@ def text_overlap_issues(ctx):
                 (ta, a), (tb, b) = boxes[i], boxes[j]
                 if min(a[2], b[2]) > max(a[0], b[0]) and min(a[3], b[3]) > max(a[1], b[1]):
                     out.append(f"{name}: text {tname(ta)} overlaps text {tname(tb)} (i2)")
+        if not TEXT_LINE_OFF:
+            out += _text_line_issues(name, fig, tx)
+    return out
+
+
+TEXT_LINE_OFF = False   # 1.5 (h) r2 (M1 s15r1 S2 F1): True is the pre-change K4 (i) (TXL-B silent)
+TEXT_LINE_PX = 0.0      # (i3) a drawn part line within this of a label's text box (px, box shrunk by TEXT_TOL_PX) runs through it
+
+
+def _text_line_issues(name, fig, tx):
+    """(i3) 1.5 (h) r2 (M1 s15r1 S2 F1, the drawn-line class of the leader rule): no drawn line of a part (a visible
+    Line2D of a tagged row, or the stroked boundary of a tagged Patch, solid or dashed: strokes_boundary; inside its Axes
+    clip box) runs through the text box of a text drawn in an Axes (ax.texts: label annotations, theta labels, notes)
+    of the same Axes. One issue per text and row."""
+    out = []
+    for t, e in tx:
+        ax = t.axes
+        if ax is None or t not in ax.texts:
+            continue
+        g = t.get_gid() or ("label:" + repr(t.get_text().splitlines()[0][:40]))
+        box = (e.x0 + TEXT_TOL_PX - TEXT_LINE_PX, e.y0 + TEXT_TOL_PX - TEXT_LINE_PX, e.x1 - TEXT_TOL_PX + TEXT_LINE_PX, e.y1 - TEXT_TOL_PX + TEXT_LINE_PX)
+        clip = ax.get_window_extent()
+        hit = {}
+        for a in artists(ax):
+            gid = a.get_gid() or ""
+            if not gid or gid.startswith(("label:", "leader:", "note:")) or not a.get_visible():
+                continue
+            if isinstance(a, Line2D):
+                if not float(a.get_linewidth() or 0) > 0 or str(a.get_linestyle()).lower() in ("none", "", " "):
+                    continue
+                rings = [list(q) for q in artist_polys(a) if len(q) >= 2]
+            elif strokes_boundary(a):
+                rings = [list(q) + [q[0]] for q in artist_polys(a) if len(q) >= 2]
+            else:
+                continue
+            for q in rings:
+                D_ = ax.transData.transform(np.asarray(q, dtype=float))
+                for k in range(len(D_) - 1):
+                    a0, b0 = tuple(D_[k]), tuple(D_[k + 1])
+                    if max(a0[0], b0[0]) < box[0] or min(a0[0], b0[0]) > box[2] or max(a0[1], b0[1]) < box[1] or min(a0[1], b0[1]) > box[3]:
+                        continue
+                    if a.get_clip_on():
+                        mid = ((a0[0] + b0[0]) / 2, (a0[1] + b0[1]) / 2)
+                        if not (clip.x0 - 1e-6 <= mid[0] <= clip.x1 + 1e-6 and clip.y0 - 1e-6 <= mid[1] <= clip.y1 + 1e-6):
+                            continue
+                    if _seg_box(a0, b0, box):
+                        hit[gid.split(":")[0]] = True
+                        break
+                if gid.split(":")[0] in hit:
+                    break
+        for row in sorted(hit):
+            out.append(f"{name}/{g[len('label:'):]}: a drawn line of {row} runs through the label text (i3)")
     return out
 
 

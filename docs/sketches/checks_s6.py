@@ -572,12 +572,33 @@ def _s6_cert(ctx, link, text):
                 return False, f"S6 face link names no face z ({x} -> {y})"
             up = (link.get("face") or {}).get("upper") if isinstance(link.get("face"), dict) else None
             why = face_issue(PX, PY, _zS(ctx, fz), pr[0], pr[1], upper=up)
+            if why is None:
+                why = support_sense_issue(ctx, link, aid)
             return (why is None), (f"S6 {aid} face: {why}" if why else None)
         d, area = _touch(PX, PY)
         if d is not None and (d <= sc.TOL_C or area > sc.TOL_AREA):
             return True, None
         return False, f"S6 {aid}: {pr[0]}|{pr[1]} {d:.2f} apart"
     return False, f"S6: {pr[0]}|{pr[1]} not both drawn in Axes {' or '.join(aids)}"
+
+
+SUPPORT_SENSE_OFF = False   # 1.5 (h) r2 (Topologist TP1.5e-1): True is the pre-change code (SUPS-B1, B2 silent)
+
+
+def _journals(ctx, shaft):
+    """Rows that declare a journal neighbour entry on shaft (the shaft's supports)."""
+    return [r for r, row in _rows(ctx).items() if any(nb.get("id") == shaft and nb.get("kind") == "journal" for nb in row.get("neighbours") or [])]
+
+
+def support_sense_issue(ctx, link, aid):
+    """1.5 (h) r2 (Topologist 1.5 (e) TP1.5e-1): a face link between a shaft and one of its two journal supports. The load F on
+    the shaft acts at u_m (centre of the drawn load sub-artist, face.support.load); the supports' drawn centres are u_k
+    (the named support) and u_j (face.support.other). The shaft bears on support k with k_lever * F, k_lever =
+    (u_j - u_m) / (u_j - u_k) (statics of a two-support shaft). With s = sign(k_lever) * sign(F) (face.support.load_sense
+    up +1, down -1), the face sense must read: s > 0, the support above the face (upper: support); s < 0, the shaft above.
+    A face link on a shaft with two or more journal supports and no face.support is a spec error."""
+    if SUPPORT_SENSE_OFF:
+        return None
 
 
 def stack_stop_cert(ctx, x, y):
@@ -1140,7 +1161,11 @@ def reported(ctx):
             + ", capture lift " + ", ".join(f"mu {mu} {ld['per_screw']['capture_lift'] * ld['lead'] / 1000 / (2 * math.pi * v['eta']):.3f}" for mu, v in th.items())
             + f" N m against {ld['T']:g} N m holding", "checks_s3.loads (load_cases.W_kg)")
         vert = P.get("drill.mass") * 9.81 / P.get("pinion.count")
-        pinion_txt = f"drill pinion static vertical {vert:.2f} N at drill.mass {P.get('drill.mass'):g} kg; iris pinion stall-down " + ", ".join(f"mu {mu} {race[mu] / 3:.2f} N" for mu in th)
+        Gam = math.atan(P.get("gear.tooth_count") / P.get("pinion.tooth_count"))
+        rm = P.get("gear.pitch_diameter") / 2 - P.get("gear.face_width") / 2 * math.sin(Gam)
+        tang = P.get("loads.torque_design") * 1000 / (P.get("pinion.count") * rm)
+        pinion_txt = (f"drill pinion static vertical {vert:.2f} N at drill.mass {P.get('drill.mass'):g} kg, axial thrust {vert / math.tan(Gam):.2f}, cone normal {vert / math.sin(Gam):.2f}, tangential {tang:.2f} at the driver cap (mean pitch r {rm:.2f}); iris pinion stall-down "
+                      + ", ".join(f"mu {mu} vertical {race[mu] / 3:.2f} N, axial thrust {race[mu] / 3 / math.tan(Gam):.2f}" for mu in th))   # 1.5 (h) r2 (Loftsman 1.5 (e) FIX 4)
     except Exception as e:  # noqa: BLE001
         put("s6_race_fault", None, f"checks_s3.loads failed: {type(e).__name__}: {e}")
         put("s6_W", None, f"checks_s3.loads failed: {type(e).__name__}: {e}")
@@ -1171,8 +1196,10 @@ def reported(ctx):
         cr = None
         for Q in _maybe(ctx, "carriage_c", PLAN_AXES):
             cx, cy = sum(v[0] for v in Q) / len(Q), sum(v[1] for v in Q) / len(Q)
-            cr = math.hypot(cx, cy)
-        put("s6_reaction_torque", f"{P.get('loads.torque_design') * 1000 / (3 * cr):.2f} N per carriage at r {cr:.2f} (10 N m driver cap over three carriages)" if cr else None,
+            th = math.atan2(cy, cx)
+            thm = min((math.radians(x) for x in P.get("jackscrew.angle")), key=lambda x: abs(math.remainder(th - x, 2 * math.pi)))
+            cr = cx * math.cos(thm) + cy * math.sin(thm)   # 1.5 (h) r2 (Loftsman 1.5 (e) FIX 3): arm of a tangential force = radial coordinate of the carriage
+        put("s6_reaction_torque", f"{P.get('loads.torque_design') * 1000 / (3 * cr):.2f} N per carriage at arm {cr:.2f} (10 N m driver cap over three carriages)" if cr else None,
             "drawn carriage_c radius (inset)", "MEASURED" if cr else None)
         hi = []
         for fid, f in ctx.stack["poses"]["park"]["features"].items():

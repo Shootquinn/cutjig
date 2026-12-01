@@ -1359,7 +1359,7 @@ features:
 
   - id: tie_post_a
     name: top-tie post
-    shape: 'upper length of steel-tube column a (one tube with the member row) above the top-guide arm to the box tie ring underside, butt-welded all round to the bottom-flange underside; a 60 x 60 x 4 stub 40 long inside the box over the column, welded to both flanges (in the box row); one 6 m length cuts all three columns (Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4; Designer P2f2 sign-off R5)'
+    shape: 'upper length of steel-tube column a (one tube with the member row) above the top-guide arm to the box tie ring underside, butt-welded all round to the bottom-flange underside; a 60 x 60 x 4 stub 40 long inside the box over the column, welded to both flanges (in the box row); one 6 m length cuts all three columns, the three stubs from a second length or offcut (Loftsman 1.5 (e) FIX 6; Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4; Designer P2f2 sign-off R5)'
     kind: prism
     axis: Z
     projection: rectangle
@@ -1528,7 +1528,7 @@ features:
 
   - id: tie_post_b
     name: top-tie post
-    shape: 'upper length of steel-tube column b (one tube with the member row) above the top-guide arm to the box tie ring underside, butt-welded all round to the bottom-flange underside; a 60 x 60 x 4 stub 40 long inside the box over the column, welded to both flanges (in the box row); one 6 m length cuts all three columns (Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4; Designer P2f2 sign-off R5)'
+    shape: 'upper length of steel-tube column b (one tube with the member row) above the top-guide arm to the box tie ring underside, butt-welded all round to the bottom-flange underside; a 60 x 60 x 4 stub 40 long inside the box over the column, welded to both flanges (in the box row); one 6 m length cuts all three columns, the three stubs from a second length or offcut (Loftsman 1.5 (e) FIX 6; Design Note 37 addendum columns; Designer 1.5 (b) sign-off FIX 4; Designer P2f2 sign-off R5)'
     kind: prism
     axis: Z
     projection: rectangle
