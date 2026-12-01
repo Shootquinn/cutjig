@@ -216,3 +216,11 @@ fast:
   - WFRAC-B   # 1.5 (d) P6e family (P6l-des 6, a fresh S4 build)
   - S1HUB-Z   # 1.5 (d) P6d family (Designer P6k-des 2)
   - S1HUB-B
+  - Q-HATCH-Z
+  - Q-HATCH-B
+  - TXL-Z
+  - TXL-B
+  - SUPS-Z
+  - SUPS-B1
+  - M1PX-Z
+  - M1PX-B

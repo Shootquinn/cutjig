@@ -738,9 +738,10 @@ def fx_s6_3_b6():
 
 def fx_s6_5_b8():
     """S6-5 B (Topologist 1.5 (c) TP1.5c-6, plant P5): the stall-down iris stub face z sign flipped (stub resting on the
-    bore bottom: - pinion.stub_shaft_d / 2), upper iris_bush_out_c unchanged."""
+    bore bottom: - pinion.stub_shaft_d / 2), upper unchanged. 1.5 (h) r2 re-plant: the link is iris_stub_c|iris_bush_in_c
+    since TP1.5e-1."""
     def mut(sp):
-        lk = _link(sp, "stall_down", "iris_stub_c", "iris_bush_out_c")
+        lk = _link(sp, "stall_down", "iris_stub_c", "iris_bush_in_c")
         lk["face"]["z"] = lk["face"]["z"].replace("+ pinion.stub_shaft_d / 2", "- pinion.stub_shaft_d / 2")
     return s6_ctx(spec_mut=mut)
 

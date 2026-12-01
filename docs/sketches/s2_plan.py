@@ -152,9 +152,42 @@ def _datum_b(ax, P, kw):
     sc.draw(fid, Line2D([p[0] for p in arc], [p[1] for p in arc], **lk), ax)
     sc.draw(fid, Line2D([hd / 2, 0, hd / 2], [ra + hd / 2, ra, ra - hd / 2], **lk), ax)
     t = {"fontsize": "x-small", "zorder": Z_SIGN}
-    ax.text(L, -hd, "+X", ha="right", va="top", **t)
-    ax.text(hd / 2, L, "+Y", ha="left", va="top", **t)
-    ax.text(ra * math.cos(math.pi / 2 / 2), ra * math.sin(math.pi / 2 / 2), "theta", ha="left", va="bottom", **t)
+    ax._s2_datum_texts = [   # 1.5 (h) r2 (K4 (i3), M1 s15r1 S2 F1 class): placed by _datum_texts after every part is drawn
+        ("+X", [(L - hd * k, -hd * j) for j in sc.DATUM_KS[1:] for k in sc.DATUM_KS], dict(ha="right", va="top", **t)),
+        ("+Y", [(hd * j, L - hd * k) for j in sc.DATUM_KS[:-1] for k in sc.DATUM_KS], dict(ha="left", va="top", **t)),
+        ("theta", _grid_pts(ra * sc.DATUM_GRID[2], ra * sc.DATUM_GRID[2], hd / sc.DATUM_GRID[1], sc.DATUM_GRID[0]),
+         dict(ha="left", va="bottom", **t))]
+
+
+def _grid_pts(x, y, stp, n):
+    """1.5 (h) r2: points of a square grid of half-count n and step stp round (x, y), nearest first."""
+    pts = [(x + i * stp, y + j * stp) for i in range(-n, n + 1) for j in range(-n, n + 1)]
+    pts.sort(key=lambda q: math.hypot(q[0] - x, q[1] - y))
+    return pts
+
+
+def _datum_texts(ax):
+    """1.5 (h) r2: the datum B texts, each at the first point of its list clear of drawn lines and texts (_clear_text)."""
+    for txt, pts, kw in getattr(ax, "_s2_datum_texts", []):
+        _clear_text(ax, txt, pts, **kw)
+
+
+def _clear_text(ax, txt, pts, **kw):
+    """1.5 (h) r2 (K4 (i3)): the text at the first of pts whose box meets no drawn line of a tagged row and no other text
+    of the Axes; the first point when none is clear (K4 (i3) then names it)."""
+    r = ax.figure.canvas.get_renderer()
+    others = [x.get_window_extent(r) for x in ax.texts]
+    tt = None
+    for p in pts:
+        if tt is None:
+            tt = ax.text(p[0], p[1], txt, **kw)
+        else:
+            tt.set_position(p)
+        e = tt.get_window_extent(r)
+        if not sc.text_line_rows(ax, e) and not any(e.overlaps(o) for o in others):
+            return tt
+    tt.set_position(pts[0])
+    return tt
 
 
 def _gear_ticks(ax, P, row, kw):
@@ -261,7 +294,8 @@ def _tags(ax, P, feats):
         u = (pl["r_in"] + pl["r_out"]) / 2
         sides = [(u * c - v * sn, u * sn + v * c) for v in (pl["half_width"] + off, -(pl["half_width"] + off))]
         x, y = max(sides, key=lambda q: min(sc.min_distance([q], a) for a in avoid))
-        ax.text(x, y, f"pinion {s}\n{pl['theta']:g} deg", **t)
+        pts = _grid_pts(x, y, off / sc.TAG_GRID[1], sc.TAG_GRID[0])   # 1.5 (h) r2: nearest white space round the r12 point (K4 (i3))
+        _clear_text(ax, f"pinion {s}\n{pl['theta']:g} deg", pts, **t)   # 1.5 (h) r2 (K4 (i3), M1 s15r1 S2 F1)
 
 
 def build(P, spec, stack):
@@ -278,7 +312,6 @@ def build(P, spec, stack):
     ctx = sc.Ctx(P=P, spec=spec, stack=stack, view=spec["view"])
     sc.render_plan(ctx, ax, pid)   # 1.3 P1R hidden-line renderer
     _plate_outline(ax, feats, spec)
-    _tags(ax, P, feats)
     s21 = spec["s2_checks"]["S2-1"]
     ang = lambda k, ids: ", ".join(f"{i[-1]} {feats[i]['place']['theta']:g}" for i in ids)  # noqa: E731
     yc = feats["slot_line_c"]["plan_pieces"][0][0][1]
@@ -299,6 +332,9 @@ def build(P, spec, stack):
     sc.finish_axes(ax)
     y0, y1 = ax.get_ylim()   # room for the screw c tag outboard of member c (below the plate edge)
     ax.set_ylim(y0 - P.get("profile.width"), y1)
+    ax.apply_aspect()
+    _tags(ax, P, feats)   # 1.5 (h) r2: after the final limits, so the white-space test (K4 (i3)) reads the saved scale
+    _datum_texts(ax)
     sc.place_plan_labels(ax, ctx, pid, margin=True, stack_pose=feats, notes=notes, collinear=True)   # 1.3 P1R leader placer; 1.4 (h) r2 rule (l) at 12 px (Design Notes 35 R1)
     return {pid: fig}
 

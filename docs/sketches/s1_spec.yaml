@@ -549,7 +549,7 @@ features:
     z_rule: {z_min: ring_bottom, z_max: ring_top}
     section: [ring.clearance_bore / 2, ring.r_base]
     depth: [-ring.r_base, ring.r_base]
-    label: null   # 1.5 (d) P6d (Designer P6k-des 1): no S1 leader passes K4 at the saved scale; S3 names it (ring above tip, ring.position_above_tip)
+    label: {text: ring above tip, key: ring.position_above_tip, fmt: .0f}   # 1.5 (h) r2 (M1 s15r1 S1 F3): restored; the free-space placer (K4 (q)) finds its route
     neighbours:
     - {use: s1_5b_base}
     - {use: fixed_g10}
@@ -836,7 +836,7 @@ features:
     keys: [jackscrew.top_guide_z, jackscrew.guide_allowance]
     z_rule: {z_min: "jackscrew.top_guide_z - jackscrew.guide_allowance", z_max: "jackscrew.top_guide_z"}
     place: {r_in: jackscrew.pitch_radius, theta: "jackscrew.angle[0]", half_width: "jackscrew.nut_flange_od / 2", footprint: round}
-    label: null   # 1.5 (d) P6d (Designer P6k-des 1): no S1 leader passes K4 at the saved scale; S3 guide_c names the top guide
+    label: {text: "top guide bearing line", key: jackscrew.guide_bearing_z, fmt: ".0f", z_S: true}   # 1.5 (h) r2 (M1 s15r1 S1 F3): restored on the bearing line key
     neighbours: []
     sense: []
     chain: []

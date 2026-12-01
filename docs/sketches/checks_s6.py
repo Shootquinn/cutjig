@@ -599,6 +599,31 @@ def support_sense_issue(ctx, link, aid):
     A face link on a shaft with two or more journal supports and no face.support is a spec error."""
     if SUPPORT_SENSE_OFF:
         return None
+    x, y = link["pair"]
+    face = link.get("face") if isinstance(link.get("face"), dict) else {}
+    shaft = next((f for f in (x, y) if len(_journals(ctx, f)) >= 2), None)
+    if shaft is None:
+        return None
+    sup = face.get("support")
+    if not sup:
+        return f"support sense: {x}|{y} face on shaft {shaft} with supports {_journals(ctx, shaft)} names no face.support (load, other, load_sense)"
+    named = y if shaft == x else x
+    cu = lambda polys: (min(p[0] for q in polys for p in q) + max(p[0] for q in polys for p in q)) / 2  # noqa: E731
+    ld = sup["load"].split(":")
+    la = [a for a in _sub(ctx, ld[0], ld[1], aid) if isinstance(a, Line2D)] if len(ld) == 2 else []
+    lp = [sc.artist_polys(a)[0] for a in la]
+    lp = [q for q in lp if sum(v[0] for v in q) / len(q) > 0]
+    PK, PJ = _maybe(ctx, named, aid), _maybe(ctx, sup["other"], aid)
+    if not lp or not PK or not PJ:
+        return f"support sense: load {sup['load']} or supports {named}, {sup['other']} not drawn in {aid}"
+    um, uk, uj = cu(lp[:1]), cu(PK), cu(PJ)
+    k = (uj - um) / (uj - uk)
+    sF = 1 if sup["load_sense"] == "up" else -1
+    want_upper = named if k * sF > 0 else shaft
+    if face.get("upper") != want_upper:
+        return (f"support sense: {shaft} bears {'up' if k * sF > 0 else 'down'} on {named} (k_lever {k:+.3f}, load at u {um:.2f}, "
+                f"{named} at {uk:.2f}, {sup['other']} at {uj:.2f}); upper must be {want_upper}, spec names {face.get('upper')}")
+    return None
 
 
 def stack_stop_cert(ctx, x, y):

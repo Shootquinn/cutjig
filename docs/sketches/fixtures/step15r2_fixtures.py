@@ -2,8 +2,7 @@
 
 Q: K4 (q), the drawn leader against every part area it crosses or runs inside (orchestrator A.4 on the M1 s15r1 leader
 findings), one Z and one B per artist kind (hatch, fill, cut outline, own part, uncut end-inside, plan underlay, nested
-target), on a planted figure; every B is silent with sc.NPQ_OFF True (the pre-change reader). QL: the same clause on the
-live drawings, each B a leader of the live drawing moved to its r1 route (the M1 s15r1 finding it reproduces).
+target), on a planted figure; every B is silent with sc.NPQ_OFF True (the pre-change reader, Q-PRE-Z).
 TXL: K4 (i3), a drawn part line through a label's text (M1 s15r1 S2 F1).
 SUPS: the support-sense clause of checks_s6 (Topologist 1.5 (e) TP1.5e-1).
 M1PX: distinct pixels per M1 control instance (Software Engineer note on byte-identical M1 control figures)."""
@@ -164,46 +163,6 @@ def q_pre_z():
     return _res("Q", bool(fired), "; ".join(fired) if fired else "NPQ_OFF: six plants silent (the pre-change reader)", len(fired))
 
 
-# ---------------------------------------------------------------- QL: live drawings, r1 routes re-planted
-
-# r1 routes (MEASURED, dump of the P6e drawings with NPQ_OFF True; logs r1_labels_*.json in the r2 scratch folder):
-# (sketch, pose, Axes, label gid): (anchor xy, text xyann) in data mm.
-R1_ROUTES = {}
-
-
-def _live(s):
-    import step15e_fixtures as e
-    P, spec, stack, figs = e._script_live(s)
-    import copy
-    return P, spec, stack, figs
-
-
-def _ql(s, pose, aid, gid, clause_kind=None):
-    import step15_fixtures as f15
-    import builders
-    c = builders._script_ctx(s)
-    fig = sc.real_figure(c.figs[pose])
-    ax = next(a for a in fig.axes if (getattr(a, "sketch_axes", None) or "main") == aid)
-    t = next(x for x in ax.texts if x.get_gid() == gid)
-    xy, xt = R1_ROUTES[(s, pose, aid, gid)]
-    old = (tuple(t.xy), tuple(t.xyann))
-    t.xy, t.xyann = tuple(xy), tuple(xt)
-    try:
-        iss = [m for m in f15._np_issues(c, aid) if "(K4 q" in m and f"/{gid[len('label:'):]}: " in m
-               and (clause_kind is None or f"(K4 q, {clause_kind})" in m)]
-    finally:
-        t.xy, t.xyann = old
-    return _res("QL", bool(iss), sc._summ(iss) if iss else f"{s} {gid}: no K4 q firing", len(iss))
-
-
-def _ql_z(s):
-    import step15_fixtures as f15
-    import builders
-    c = builders._script_ctx(s)
-    iss = [m for m in f15._np_issues(c, None) if "(K4 q" in m]
-    return _res("QL", bool(iss), sc._summ(iss) if iss else f"live {s}: no K4 q firing in any Axes", len(iss))
-
-
 # ---------------------------------------------------------------- TXL: K4 (i3)
 
 def _txl(case, flags=None):
@@ -222,6 +181,7 @@ def _txl(case, flags=None):
     ax.add_line(ln)
     fig.canvas.draw()
     c = sc.Ctx(P=None, spec={"view": "plan_xy", "features": []}, figs={"plan": fig}, view="plan_xy", script_paths=[HERE / "step15r2_fixtures.py"])
+    c.leader_drawn = True
     old = {k: getattr(sc, k) for k in (flags or {})}
     try:
         for k, v in (flags or {}).items():
@@ -312,3 +272,31 @@ def sups_pre_z():
     a, b = _sups(_filed_outer, off=True), _sups(_no_support, off=True)
     n = a["n_issues"] + b["n_issues"]
     return _res("SUPS", n > 0, (a["reason"] + " | " + b["reason"]) if n else "SUPPORT_SENSE_OFF: B1, B2 plants silent", n)
+
+
+# ---------------------------------------------------------------- M1PX: distinct pixels per control instance
+
+def _m1px(perturb):
+    import tempfile
+    import check_sketch as cs
+    t = Path(tempfile.mkdtemp(prefix="m1px_"))
+    old = cs.M1_PERTURB
+    cs.M1_PERTURB = perturb
+    try:
+        roles = [("side", "FAIL")] * 3 + [("plan", "PASS"), ("side", "PASS")]   # the s15r1 case: side_drill_tip_up three times
+        code, msgs, toks = cs.m1_controls(t / "out", t / "key" / "key.json", draw=lambda rng: roles)
+    finally:
+        cs.M1_PERTURB = old
+    dup = [m for m in msgs if "byte-identical" in m]
+    return _res("M1PX", bool(dup) or code != 0, "; ".join(msgs), len(dup))
+
+
+def m1px_z():
+    """M1PX Z: five control figures with side_drill_tip_up three times: written, every file distinct (MD5)."""
+    return _m1px(True)
+
+
+def m1px_b():
+    """M1PX B (by deletion): the same round with M1_PERTURB False: the three side_drill_tip_up files are byte-identical,
+    two issues, nothing written."""
+    return _m1px(False)

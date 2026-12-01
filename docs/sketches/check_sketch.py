@@ -1262,14 +1262,57 @@ def m1_controls(out_dir, key_path, token=None, root=None, draw=None):
         while t in tokens:
             t = token()
         tokens.append(t)
-        fig.savefig(out_dir / f"m1c_{t}.png")
+        m1_save(fig, out_dir / f"m1c_{t}.png", t)
         key.append({"token": t, "role": role, "criterion": crit, "expected": verdict})
+    dup = m1_distinct_issues([out_dir / f"m1c_{t}.png" for t in tokens])
+    if dup:
+        for t in tokens:
+            (out_dir / f"m1c_{t}.png").unlink()
+        return 1, [f"refused: {d}" for d in dup], []
     counts = m1_counts([k["role"] for k in key])
     key_path.parent.mkdir(parents=True, exist_ok=True)
     key_path.write_text(json.dumps({"n": len(key), "counts": counts, "figures": sorted(key, key=lambda k: k["token"])}, indent=1),
                         encoding="utf-8")
     msgs.append(f"wrote {len(tokens)} control figure(s) to {out_dir}; key to {key_path}")
     return 0, msgs, tokens
+
+
+M1_PERTURB = True    # 1.5 (h) r2 (Software Engineer note, M1 s15r1 Correction 1): each control instance drawn with distinct pixels (M1PX-B: False)
+M1_SHIFT = 0.03      # fraction of each Axes' x and y range by which an instance's view is shifted (seeded by its token)
+
+
+def m1_save(fig, path, token):
+    """Saves one control instance. With M1_PERTURB, every Axes' view limits are shifted by a seeded random fraction
+    (up to M1_SHIFT of the range, seed = the token) for this save and restored after it: the same role drawn twice in a
+    round gives two images with distinct pixels and the same content (orientation, handedness, parts)."""
+    import random
+    saved = [(a, a.get_xlim(), a.get_ylim()) for a in fig.axes]
+    try:
+        if M1_PERTURB:
+            rng = random.Random(int(hashlib.sha256(str(token).encode()).hexdigest(), 16))
+            for a, (x0, x1), (y0, y1) in saved:
+                dx, dy = rng.uniform(-M1_SHIFT, M1_SHIFT) * (x1 - x0), rng.uniform(-M1_SHIFT, M1_SHIFT) * (y1 - y0)
+                if abs(dx) < 1e-3 * abs(x1 - x0):
+                    dx = 1e-3 * (x1 - x0)
+                a.set_xlim(x0 + dx, x1 + dx)
+                a.set_ylim(y0 + dy, y1 + dy)
+        fig.savefig(path)
+    finally:
+        for a, xl, yl in saved:
+            a.set_xlim(*xl)
+            a.set_ylim(*yl)
+
+
+def m1_distinct_issues(paths):
+    """M1PX lint: the control figures of one round are pairwise distinct files (MD5 of the bytes)."""
+    seen, out = {}, []
+    for p in paths:
+        h = hashlib.md5(Path(p).read_bytes()).hexdigest()
+        if h in seen:
+            out.append(f"control figures {Path(seen[h]).name} and {Path(p).name} are byte-identical (MD5 {h})")
+        else:
+            seen[h] = p
+    return out
 
 
 # 1.5 step 0 R6 (Step 1.4 gate D4): the role of each (kind, verdict); a composition draws n from M1_N, then kind and verdict

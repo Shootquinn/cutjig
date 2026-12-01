@@ -38,6 +38,10 @@ TOL_C = 0.05          # K7 contact distance, mm
 TOL_AREA = 0.01       # K7 overlap area, mm^2
 TOL_ANCHOR = 0.01     # K6 stack anchors (test_P18 tolerance)
 K1_ALLOWED = {0, 1, -1, 2, 0.5}
+TAG_GRID = (30, 6)   # 1.5 (h) r2: script tag search grid (half-count of steps per side, steps per profile width; s2_plan._tags)
+DATUM_KS = (0.5, 1.0, 1.5, 2.0)   # 1.5 (h) r2: datum-text offsets in arrowhead lengths (s2_plan._datum_b)
+DATUM_ANGLES = (45, 35, 55, 25, 65)   # deg, theta text candidates (s2_plan._datum_b)
+DATUM_GRID = (12, 4, 0.7)   # theta text grid: half-count, steps per arrowhead, start radius fraction
 SOFT_KEYS = ("jig.height_target", "jig.height_is_soft", "core.length_install", "core.length_optional")
 SIDE_VIEWS = ("side_xz", "section_xz", "section_yz")
 # 1.3 P4 (O4): section_yz, plane x = 0 seen from +X, u = +Y right, z up, depth along X (Design Notes 4, s3_spec section).
@@ -1538,6 +1542,21 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
         if r.get("on") in ("+u", "-u"):   # 1.4 P6: a sub-artist label ends on the side its label.on names
             sg = 1 if r["on"] == "+u" else -1
             cands[r["id"]] = [c for c in cands[r["id"]] if c[2][0] * sg > TOL_Z]
+    fixed = {}   # 1.5 (h) r2: label_at, the text at a spec point inside the Axes (Designer-signed white space)
+    if LABEL_AT:
+        for r in rows:
+            la = r.get("label_at")
+            if not la:
+                continue
+            f_ = (stack_pose or {}).get(r["id"]) or {}
+            if "z" in la:
+                zt = float(la["z"])
+            else:
+                zt = float(f_.get(la.get("ref", "z_min")) or 0.0) + float(la["dz"])
+            fixed[r["id"]] = (float(la["x"]), zt)
+            cands[r["id"]] = [("right" if fixed[r["id"]][0] >= anc[0] else "left", src, anc) for _c, src, anc in cands[r["id"]]]
+            seen_ = set()
+            cands[r["id"]] = [c for c in cands[r["id"]] if not (c[1:] in seen_ or seen_.add(c[1:]))]
     ax.apply_aspect()
     if margin and ANCHOR_IN_VIEW:   # 1.5 (d) P6b (Designer P6i-des 3.3): an anchor outside the Axes limits ends in white space
         (vx0, vx1), (vy0, vy1) = sorted(ax.get_xlim()), sorted(ax.get_ylim())
@@ -1563,10 +1582,24 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
                 ya, yb = (float(v[1]) for v in ax.transData.inverted().transform([(e.x0, e.y0), (e.x1, e.y1)]))
                 if zlo <= (ya + yb) / 2 <= zhi:
                     ticks.append((min(ya, yb), max(ya, yb)))
+    ylab, wd_ = None, {}   # 1.5 (h) r2 (K4 i2 on S2 r13): the y axis label box (data) a left-column text must clear
+    if margin and TICK_YLABEL and ax.yaxis.label.get_visible() and ax.yaxis.label.get_text():
+        rnd = ax.figure.canvas.get_renderer()
+        e = ax.yaxis.label.get_window_extent(rnd)
+        (xa, ya), (xb, yb) = ax.transData.inverted().transform([(e.x0, e.y0), (e.x1, e.y1)])
+        ylab = (min(xa, xb), max(xa, xb), min(ya, yb), max(ya, yb))
+        inv_ = ax.transData.inverted()
+        for f_ in order:
+            tt = ax.text(0, 0, texts[f_], fontsize=LABEL_FONTSIZE, va="center")
+            ew = tt.get_window_extent(rnd)
+            tt.remove()
+            wd_[f_] = abs(inv_.transform([(ew.x1, 0)])[0][0] - inv_.transform([(ew.x0, 0)])[0][0])
     hgt = {f: line * (texts[f].count("\n") + 1) for f in order}
 
     def wanted(f, c):
         col, src, anc = c
+        if f in fixed:
+            return fixed[f]
         if not margin:
             return (anc[0] + (60 if col == "right" else -60), anc[1] + 20)
         h = hgt[f]
@@ -1578,8 +1611,9 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
         pos = {}
         if not margin:
             return {f: wanted(f, c) for f, c in choice.items() if c}
+        pos.update({f: fixed[f] for f in fixed if choice.get(f)})
         for col, xx in (("right", x_col), ("left", x_left)):
-            items = sorted([f for f in order if choice.get(f) and choice[f][0] == col], key=lambda f: -wanted(f, choice[f])[1])
+            items = sorted([f for f in order if choice.get(f) and choice[f][0] == col and f not in fixed], key=lambda f: -wanted(f, choice[f])[1])
             zs = _stack_z([wanted(f, choice[f])[1] for f in items], [hgt[f] for f in items], zlo, zhi, gap)
             pos.update({f: (xx, z) for f, z in zip(items, zs)})
         return pos
@@ -1681,10 +1715,12 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
         return memo[k]
 
     def tick_clash(f, col, txy):
-        if col != "left" or not margin:
+        if col != "left" or not margin or f in fixed:
             return None
         h = hgt[f]
         hit = [f"{(a + b) / 2:.0f}" for a, b in ticks if a < txy[1] + h / 2 and b > txy[1] - h / 2]
+        if not hit and ylab is not None and ylab[2] < txy[1] + h / 2 and ylab[3] > txy[1] - h / 2 and txy[0] - wd_[f] < ylab[1]:
+            return ("text over the y axis label", ax.yaxis.label.get_text())
         return ("text over y tick label", ", ".join(hit)) if hit else None
 
     def issues(choice, pos):
@@ -1742,9 +1778,21 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
                     break
         if not changed:
             break
+    free_rec = {}
+    if LABEL_FREE and npj is not None and margin and np_view in LABEL_FREE_VIEWS:
+        pos = layout(choice)
+        iss = issues(choice, pos)
+        bad = [f for f in order if (iss.get(f) or choice[f] is None or f in nojudge) and f not in fixed]
+        if bad:
+            held = {f for f in bad if f in nojudge}
+            nojudge.difference_update(held)   # judged in the white-space search (a label over its budget included)
+            free_rec = _free_space(ax, ctx, bad, order, cands, fixed, choice, pos, np_wh, np_r, fail1, issues, layout, own, texts, memo, hgt, line)
+            nojudge.update(f for f in held if (free_rec.get(f) or {}).get("text") is None)
     pos = layout(choice)
     iss = issues(choice, pos)
     record = {"pose": pose, "placed": {}, "unplaceable": {}, "judge_calls": dict(judged), "budget_stop": sorted(budget_stop - nojudge)}
+    if free_rec:
+        record["free_space"] = free_rec
     for f in order:
         if choice[f] is None or iss.get(f):
             table = [{"column": col, "source": src, "anchor": [round(anc[0], 2), round(anc[1], 2)],
@@ -1801,7 +1849,166 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
     return record
 
 
+TICK_YLABEL = True   # 1.5 (h) r2 (K4 i2 on S2 r13): a left-column label clears the y axis label as it clears the tick labels
+LABEL_FREE = True   # 1.5 (h) r2: a label with no clean margin candidate is searched in the Axes' white space (FREE-B: False)
+LABEL_FREE_VIEWS = ("section_yz", "section_xz", "side_xz")
+LABEL_FREE_MAX = 2500   # text positions tried per label, nearest the target's ink first
+LABEL_FREE_ANCHORS = 8  # anchors judged per text position, nearest it first
+LABEL_FREE_PAD_PX = 3.0  # px of white kept round the text box (inside the Axes, off every area, line and text)
+LABEL_FREE_STEP = 1.0    # grid step in text lines
+LABEL_FREE_WRAP = True   # a label with no white-space position is tried once more on two lines (broken at " (" or the middle space)
+
+
+def _free_space(ax, ctx, bad, order, cands, fixed, choice, pos, wh, renderer, fail1, issues, layout, own, texts, memo=None, hgt=None, line=None):
+    """1.5 (h) r2 (K4 (q), M1 s15r1 leader findings): for each label in bad (no clean margin candidate after the placer
+    passes), the text is moved inside the Axes to the nearest white-space position whose leader passes every placer rule
+    and K4 (n1) to (q) (fail1) and leaves the stacked layout clean (issues). White space: the text box grown by
+    LABEL_FREE_PAD_PX lies inside the Axes window, over no part area (a hatch, a fill or a solid stroked outline of a
+    tagged Patch: the K4 (i4) kinds), meets no drawn line of a tagged row (K4 (i3)) and no other text. Positions on a
+    grid of one text line, nearest the target's ink first (LABEL_FREE_MAX); per position the LABEL_FREE_ANCHORS anchors
+    nearest it on the side the text faces. Returns {fid: {text, anchor, tried}} (the placer record's free_space)."""
+    from matplotlib.transforms import Bbox
+    T, Ti = ax.transData, ax.transData.inverted()
+    wb = ax.get_window_extent(renderer)
+    pad = LABEL_FREE_PAD_PX
+    areas, segs = [], []
+    for a in artists(ax):
+        g = a.get_gid() or ""
+        if not g or g.startswith(("label:", "leader:", "note:")) or not a.get_visible():
+            continue
+        polys = artist_polys(a)
+        if isinstance(a, Patch) and not isinstance(a, FancyArrowPatch):
+            ls = a.get_linestyle()
+            solid = ls in SOLID_STYLES or (isinstance(ls, tuple) and not ls[1])
+            if a.get_hatch() or (is_area(a) and fill_alpha(a) > 0) or (strokes_boundary(a) and solid):
+                qs = [np.asarray(q, dtype=float) for q in polys if len(q) >= 3]
+                if qs:
+                    D_ = T.transform(np.vstack(qs))
+                    areas.append((a, [MPath(q) for q in qs], (D_[:, 0].min(), D_[:, 0].max(), D_[:, 1].min(), D_[:, 1].max()), drawn_region(a)))
+            if strokes_boundary(a):
+                for q in polys:
+                    if len(q) >= 2:
+                        D_ = T.transform(np.asarray(list(q) + [q[0]], dtype=float))
+                        segs += [(D_[k], D_[k + 1]) for k in range(len(D_) - 1)]
+        elif isinstance(a, Line2D) and float(a.get_linewidth() or 0) > 0 and str(a.get_linestyle()).lower() not in ("none", "", " "):
+            for q in polys:
+                if len(q) >= 2:
+                    D_ = T.transform(np.asarray(q, dtype=float))
+                    segs += [(D_[k], D_[k + 1]) for k in range(len(D_) - 1)]
+    SA = np.asarray([s_[0] for s_ in segs]).reshape(-1, 2)
+    SB = np.asarray([s_[1] for s_ in segs]).reshape(-1, 2)
+    SX0, SX1 = np.minimum(SA[:, 0], SB[:, 0]), np.maximum(SA[:, 0], SB[:, 0])
+    SY0, SY1 = np.minimum(SA[:, 1], SB[:, 1]), np.maximum(SA[:, 1], SB[:, 1])
+    taken = [t.get_window_extent(renderer) for t in ax.texts if t.get_visible() and t.get_text().strip()]
+    taken = [(e.x0, e.y0, e.x1, e.y1) for e in taken]
+
+    def white(b):
+        x0, y0, x1, y1 = b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad
+        if x0 < wb.x0 or x1 > wb.x1 or y0 < wb.y0 or y1 > wb.y1:
+            return False
+        if any(min(x1, o[2]) > max(x0, o[0]) and min(y1, o[3]) > max(y0, o[1]) for o in taken):
+            return False
+        k = np.nonzero((SX1 >= x0) & (SX0 <= x1) & (SY1 >= y0) & (SY0 <= y1))[0]
+        if any(_seg_box(tuple(SA[i]), tuple(SB[i]), (x0, y0, x1, y1)) for i in k):
+            return False
+        n = TEXT_AREA_GRID
+        G = np.asarray([(x0 + (x1 - x0) * i / (n - 1), y0 + (y1 - y0) * j / (n - 1)) for i in range(n) for j in range(n)])
+        Gd = None
+        for a, paths, bb, reg in areas:
+            if bb[1] < x0 or bb[0] > x1 or bb[3] < y0 or bb[2] > y1:
+                continue
+            if Gd is None:
+                Gd = Ti.transform(G)
+            cnt = np.zeros(len(Gd), dtype=int)
+            for pth in paths:
+                cnt += pth.contains_points(Gd)
+            m = cnt % 2 == 1
+            if reg is not None and m.any():
+                m = np.asarray([bool(m[i]) and reg.contains((float(Gd[i, 0]), float(Gd[i, 1]))) for i in range(len(Gd))])
+            if m.any() and (_clip_ok(a, ax, Gd) & m).any():
+                return False
+        return True
+
+    out = {}
+
+    def attempt(f):
+        w, h = wh[f]
+        ink = ink_pieces(ax, own(f))
+        pts = [p for poly, _c in ink for p in poly]
+        if not pts:
+            return None, 0
+        C = T.transform(np.mean(np.asarray(pts, dtype=float), axis=0).reshape(1, 2))[0]
+        ancs = []
+        for _col, src, anc in cands[f]:
+            if (src, anc) not in ancs:
+                ancs.append((src, anc))
+        if any(cand_source(a_[0]) in ("label_anchor_frac", "label_theta") for a_ in ancs):   # a spec-fixed anchor stays fixed (K4 anchor record)
+            ancs = [a_ for a_ in ancs if cand_source(a_[0]) in ("label_anchor_frac", "label_theta")]
+        AD = T.transform(np.asarray([a_[1] for a_ in ancs], dtype=float).reshape(-1, 2)) if ancs else np.zeros((0, 2))
+        step = h * LABEL_LINESPACING / max(1, texts[f].count("\n") + 1) * LABEL_FREE_STEP
+        xs = np.arange(wb.x0 + pad, wb.x1 - pad, step)
+        ys = np.arange(wb.y0 + pad + h / 2, wb.y1 - pad - h / 2, step)
+        Q = np.asarray([(x, y) for x in xs for y in ys])
+        if not len(Q):
+            return None, 0
+        Q = Q[np.argsort(np.hypot(Q[:, 0] - C[0], Q[:, 1] - C[1]))][:LABEL_FREE_MAX]
+        tried = 0
+        for q in Q:
+            for side in ("right", "left"):   # right: the text runs right of q (ha left), its anchor left of q
+                box = (q[0], q[1] - h / 2, q[0] + w, q[1] + h / 2) if side == "right" else (q[0] - w, q[1] - h / 2, q[0], q[1] + h / 2)
+                if not white(box):
+                    continue
+                ok_side = (AD[:, 0] < q[0] - 1.0) if side == "right" else (AD[:, 0] > q[0] + 1.0)
+                idx = [i for i in np.argsort(np.hypot(AD[:, 0] - q[0], AD[:, 1] - q[1])) if ok_side[i]][:LABEL_FREE_ANCHORS]
+                txy = tuple(map(float, Ti.transform([q])[0]))
+                for i in idx:
+                    tried += 1
+                    src, anc = ancs[i]
+                    if fail1(f, txy, anc):
+                        continue
+                    old_c, old_f = choice[f], fixed.get(f)
+                    choice[f], fixed[f] = (side, src, anc), txy
+                    if issues(choice, layout(choice)).get(f):
+                        choice[f] = old_c
+                        if old_f is None:
+                            fixed.pop(f, None)
+                        else:
+                            fixed[f] = old_f
+                        continue
+                    taken.append(box)
+                    return {"text": [round(txy[0], 2), round(txy[1], 2)], "anchor": [round(anc[0], 2), round(anc[1], 2)], "tried": tried}, tried
+        return None, tried
+
+    for f in bad:
+        r_, n_ = attempt(f)
+        if r_ is None and LABEL_FREE_WRAP and ":" not in f and "\n" not in texts[f] and " " in texts[f]:
+            t0, wh0, h0 = texts[f], wh[f], (hgt or {}).get(f)
+            cut = t0.find(" (") if " (" in t0 else min((k for k, ch in enumerate(t0) if ch == " "), key=lambda k: abs(k - len(t0) / 2))
+            t1 = t0[:cut] + "\n" + t0[cut + 1:]
+            tt = ax.text(0, 0, t1, fontsize=LABEL_FONTSIZE, va="center")
+            e_ = tt.get_window_extent(renderer)
+            tt.remove()
+            texts[f], wh[f] = t1, (e_.width, e_.height)
+            if hgt is not None and line is not None:
+                hgt[f] = line * 2
+            for k_ in [k_ for k_ in (memo or {}) if k_[0] == f]:
+                memo.pop(k_)
+            r_, n2_ = attempt(f)
+            n_ += n2_
+            if r_ is None:
+                texts[f], wh[f] = t0, wh0
+                if hgt is not None and h0 is not None:
+                    hgt[f] = h0
+                for k_ in [k_ for k_ in (memo or {}) if k_[0] == f]:
+                    memo.pop(k_)
+            else:
+                r_["wrapped"] = True
+        out[f] = r_ if r_ is not None else {"text": None, "tried": n_}
+    return out
+
+
 CALLOUT_LEGS = True   # CALL-B3 plants False: a callout draws leg 0 only
+LABEL_AT = True   # 1.5 (h) r2: a row's label_at {x, z} or {x, dz, ref} places its text at that point of its home Axes (LAT-B: False)
 
 
 def _callout_legs(ax, ctx, pose, spec, lc, placed_ann, record, choice, npj, np_lz, np_lg, stub_at):
@@ -3054,7 +3261,7 @@ def k4(ctx):
             if txt is None:
                 issues.append(f"{pose}/{row['id']}: no annotation label:{row['id']}")
                 continue
-            if lab["text"] not in txt:
+            if " ".join(lab["text"].split()) not in " ".join(txt.split()):   # 1.5 (h) r2: a label wrapped on two lines by the white-space search reads as one
                 issues.append(f"{pose}/{row['id']}: label {txt!r} lacks text {lab['text']!r}")
                 continue
             if lab.get("stack_z"):   # 1.3 (h) r6 (M1 S3 r5 F2): the printed z_S against check_stack nut_z at the named pose
@@ -3323,7 +3530,27 @@ def anchor_record_issues(ctx):
             if got.get("source") != "label_anchor_frac" or q is None or math.hypot(got["anchor"][0] - q[0], got["anchor"][1] - q[1]) > TOL_Z + 0.01:
                 out.append(f"{pose}/{row['id']}: label leader ends at {got['anchor']} ({got.get('source')}), not at its label_anchor_frac {fr:g} anchor "
                            f"{None if q is None else [round(q[0], 2), round(q[1], 2)]} (K4 anchor record)")
+        if STUB_END:   # 1.5 (h) r2 (M1 s15r1 S6 F3): a callout leg ends at its stub_at point (the feature the callout names)
+            stubs = getattr(ax, "_sc_stub_at", None) or {}
+            anns = {t.get_gid(): t for t in ax.texts if (t.get_gid() or "").startswith("label:") and hasattr(t, "xy")}
+            for row in ctx.spec.get("features", []):
+                st = stubs.get(row["id"]) or {}
+                legs = row.get("leaders_to") or []
+                for k, tid in enumerate(legs):
+                    if tid not in st:
+                        continue
+                    t = anns.get(f"label:{row['id']}" if k == 0 else f"label:{row['id']}@{tid}")
+                    if t is None:
+                        continue
+                    q = st[tid]
+                    d = math.hypot(float(t.xy[0]) - q[0], float(t.xy[1]) - q[1])
+                    if d > TOL_Z + 0.01:
+                        out.append(f"{pose}/{row['id']}: callout leg to {tid} ends at ({t.xy[0]:.2f}, {t.xy[1]:.2f}), {d:.2f} from its stub_at point "
+                                   f"({q[0]:.2f}, {q[1]:.2f}) (K4 stub end)")
     return out
+
+
+STUB_END = True   # 1.5 (h) r2 (M1 s15r1 S6 F3): K4 stub end lint (STUBE-B by deletion: False)
 
 
 # P0D FIX L1: thresholds in mm on paper at the figure dpi, converted per Axes to data mm. Premise of the FIX (Designer P0D
@@ -3774,14 +4001,17 @@ def _poly_dist(P, path):
 def _samples(path, step):
     """Points along a polyline every step (ends included), with the index of the segment each lies on."""
     out, seg = [], []
-    for i in range(len(path) - 1):
+    for i in range(len(path) - 1):   # 1.5 (h) r2: numpy per segment, the same float operations in the same order
         a, b = path[i], path[i + 1]
         L = math.hypot(b[0] - a[0], b[1] - a[1])
         n = max(2, int(L / step) + 1)
-        for k in range(n if i == len(path) - 2 else n - 1):
-            s = k / (n - 1)
-            out.append((a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s))
-            seg.append(i)
+        m = n if i == len(path) - 2 else n - 1
+        sv = np.arange(m) / (n - 1)
+        ax_, ay_ = float(a[0]), float(a[1])
+        xs = ax_ + (float(b[0]) - ax_) * sv
+        ys = ay_ + (float(b[1]) - ay_) * sv
+        out += list(zip(xs.tolist(), ys.tolist()))
+        seg += [i] * m
     return out, seg
 
 
@@ -3980,7 +4210,7 @@ def _np_axes_judge(ax, view):
         m = _np_inside_rings(o.rings, S[:, 0], S[:, 1]) % 2 == 1
         if o.reg is not None and m.any():
             idx = np.nonzero(m)[0]
-            m[idx] = [o.reg.contains((float(S[i, 0]), float(S[i, 1]))) for i in idx]
+            m[idx] = o.reg.contains_np(S[idx])   # 1.5 (h) r2: vectorised, the same inclusive tests
         if m.any():
             m &= o.clip(S)
         return m
@@ -4086,7 +4316,7 @@ def _np_axes_judge(ax, view):
         m = cnt % 2 == 1
         if o.reg is not None and m.any():
             idx = np.nonzero(m)[0]
-            m[idx] = [o.reg.contains((float(P[i, 0]), float(P[i, 1]))) for i in idx]
+            m[idx] = o.reg.contains_np(P[idx])
         if m.any():
             m &= o.clip(P)
         return m
@@ -4902,8 +5132,62 @@ def text_overlap_issues(ctx):
                 (ta, a), (tb, b) = boxes[i], boxes[j]
                 if min(a[2], b[2]) > max(a[0], b[0]) and min(a[3], b[3]) > max(a[1], b[1]):
                     out.append(f"{name}: text {tname(ta)} overlaps text {tname(tb)} (i2)")
-        if not TEXT_LINE_OFF:
-            out += _text_line_issues(name, fig, tx)
+        on_, rec_ = _np_judged(ctx)   # (i3), (i4) judged as K4 (n) to (q): records accepted before r2 read exempt
+        if on_ and rec_ not in K4NP_EXEMPT:
+            if not TEXT_LINE_OFF:
+                out += _text_line_issues(name, fig, tx)
+            if not TEXT_AREA_OFF:
+                out += _text_area_issues(name, fig, tx)
+    return out
+
+
+TEXT_AREA_OFF = False   # 1.5 (h) r2 (premise of label_at): True drops (i4) (TXA-B silent)
+TEXT_AREA_GRID = 7      # (i4) samples per text-box side
+
+
+def _text_area_issues(name, fig, tx):
+    """(i4) 1.5 (h) r2, premise of label_at (a label text inside an Axes): the text box of a label annotation (gid
+    label:..., shrunk by TEXT_TOL_PX) covers no part area of its Axes as drawn: a hatch, a fill (rendered alpha > 0) or
+    the interior of a solid stroked outline, inside the area's clip region and the Axes clip box. Samples: a
+    TEXT_AREA_GRID square grid over the box. One issue per label and row."""
+    out = []
+    for t, e in tx:
+        g = t.get_gid() or ""
+        ax = t.axes
+        if not g.startswith("label:") or ax is None or t not in ax.texts:
+            continue
+        wb = ax.get_window_extent()
+        x0, y0, x1, y1 = (max(e.x0 + TEXT_TOL_PX, wb.x0), max(e.y0 + TEXT_TOL_PX, wb.y0), min(e.x1 - TEXT_TOL_PX, wb.x1), min(e.y1 - TEXT_TOL_PX, wb.y1))
+        if x1 <= x0 or y1 <= y0:
+            continue
+        n = TEXT_AREA_GRID
+        D_ = np.asarray([(x0 + (x1 - x0) * i / (n - 1), y0 + (y1 - y0) * j / (n - 1)) for i in range(n) for j in range(n)])
+        S_ = ax.transData.inverted().transform(D_)
+        arts = [a for a in artists(ax) if a.get_gid() and a.get_visible() and isinstance(a, Patch) and not isinstance(a, FancyArrowPatch)]
+        hit = set()
+        for a in arts:
+            gid = a.get_gid()
+            if gid.startswith(("label:", "leader:", "note:")):
+                continue
+            row = gid.split(":")[0]
+            ls = a.get_linestyle()
+            solid = ls in SOLID_STYLES or (isinstance(ls, tuple) and not ls[1])
+            if not (a.get_hatch() or (is_area(a) and fill_alpha(a) > 0) or (strokes_boundary(a) and solid)):
+                continue
+            polys = [q for q in artist_polys(a) if len(q) >= 3]
+            cnt = np.zeros(len(S_), dtype=int)
+            for q in polys:
+                cnt += MPath(np.asarray(q, dtype=float)).contains_points(S_)
+            m = cnt % 2 == 1
+            reg = drawn_region(a)
+            if reg is not None and m.any():
+                m = np.asarray([bool(m[i]) and reg.contains((float(S_[i, 0]), float(S_[i, 1]))) for i in range(len(S_))])
+            if m.any():
+                m &= _clip_ok(a, ax, S_)
+            if m.any():
+                hit.add(row)
+        for row in sorted(hit):
+            out.append(f"{name}/{g[len('label:'):]}: the label text lies over the part area of {row} (i4)")
     return out
 
 
@@ -4922,39 +5206,50 @@ def _text_line_issues(name, fig, tx):
         if ax is None or t not in ax.texts:
             continue
         g = t.get_gid() or ("label:" + repr(t.get_text().splitlines()[0][:40]))
-        box = (e.x0 + TEXT_TOL_PX - TEXT_LINE_PX, e.y0 + TEXT_TOL_PX - TEXT_LINE_PX, e.x1 - TEXT_TOL_PX + TEXT_LINE_PX, e.y1 - TEXT_TOL_PX + TEXT_LINE_PX)
-        clip = ax.get_window_extent()
-        hit = {}
-        for a in artists(ax):
-            gid = a.get_gid() or ""
-            if not gid or gid.startswith(("label:", "leader:", "note:")) or not a.get_visible():
-                continue
-            if isinstance(a, Line2D):
-                if not float(a.get_linewidth() or 0) > 0 or str(a.get_linestyle()).lower() in ("none", "", " "):
-                    continue
-                rings = [list(q) for q in artist_polys(a) if len(q) >= 2]
-            elif strokes_boundary(a):
-                rings = [list(q) + [q[0]] for q in artist_polys(a) if len(q) >= 2]
-            else:
-                continue
-            for q in rings:
-                D_ = ax.transData.transform(np.asarray(q, dtype=float))
-                for k in range(len(D_) - 1):
-                    a0, b0 = tuple(D_[k]), tuple(D_[k + 1])
-                    if max(a0[0], b0[0]) < box[0] or min(a0[0], b0[0]) > box[2] or max(a0[1], b0[1]) < box[1] or min(a0[1], b0[1]) > box[3]:
-                        continue
-                    if a.get_clip_on():
-                        mid = ((a0[0] + b0[0]) / 2, (a0[1] + b0[1]) / 2)
-                        if not (clip.x0 - 1e-6 <= mid[0] <= clip.x1 + 1e-6 and clip.y0 - 1e-6 <= mid[1] <= clip.y1 + 1e-6):
-                            continue
-                    if _seg_box(a0, b0, box):
-                        hit[gid.split(":")[0]] = True
-                        break
-                if gid.split(":")[0] in hit:
-                    break
-        for row in sorted(hit):
+        for row in text_line_rows(ax, e):
             out.append(f"{name}/{g[len('label:'):]}: a drawn line of {row} runs through the label text (i3)")
     return out
+
+
+def text_line_rows(ax, e):
+    """(i3) Rows of ax whose drawn line meets the display box e (a window extent; shrunk by TEXT_TOL_PX, grown by
+    TEXT_LINE_PX). Also the scripts' tag placer test (s2_plan._tags)."""
+    box = (e.x0 + TEXT_TOL_PX - TEXT_LINE_PX, e.y0 + TEXT_TOL_PX - TEXT_LINE_PX, e.x1 - TEXT_TOL_PX + TEXT_LINE_PX, e.y1 - TEXT_TOL_PX + TEXT_LINE_PX)
+    clip = ax.get_window_extent()
+    hit = []
+    for a in artists(ax):
+        gid = a.get_gid() or ""
+        if not gid or gid.startswith(("label:", "leader:", "note:")) or not a.get_visible():
+            continue
+        row = gid.split(":")[0]
+        if row in hit:
+            continue
+        if isinstance(a, Line2D):
+            if not float(a.get_linewidth() or 0) > 0 or str(a.get_linestyle()).lower() in ("none", "", " "):
+                continue
+            rings = [list(q) for q in artist_polys(a) if len(q) >= 2]
+        elif strokes_boundary(a):
+            rings = [list(q) + [q[0]] for q in artist_polys(a) if len(q) >= 2]
+        else:
+            continue
+        done = False
+        for q in rings:
+            D_ = ax.transData.transform(np.asarray(q, dtype=float))
+            for k in range(len(D_) - 1):
+                a0, b0 = tuple(D_[k]), tuple(D_[k + 1])
+                if max(a0[0], b0[0]) < box[0] or min(a0[0], b0[0]) > box[2] or max(a0[1], b0[1]) < box[1] or min(a0[1], b0[1]) > box[3]:
+                    continue
+                if a.get_clip_on():
+                    mid = ((a0[0] + b0[0]) / 2, (a0[1] + b0[1]) / 2)
+                    if not (clip.x0 - 1e-6 <= mid[0] <= clip.x1 + 1e-6 and clip.y0 - 1e-6 <= mid[1] <= clip.y1 + 1e-6):
+                        continue
+                if _seg_box(a0, b0, box):
+                    hit.append(row)
+                    done = True
+                    break
+            if done:
+                break
+    return sorted(hit)
 
 
 def part_head(part):
@@ -7232,6 +7527,31 @@ class RegionIndex:
 
     def _b(self, x):
         return int(math.floor((x - self.x0) / self.w))
+
+    def contains_np(self, P):
+        """contains for an array of points (N x 2): the same inclusive tests, the trapezoids vectorised (1.5 (h) r2, K4
+        (q) cost), the other pieces by _pip on the points their box holds."""
+        P = np.asarray(P, dtype=float).reshape(-1, 2)
+        e = self.eps
+        m = np.zeros(len(P), dtype=bool)
+        if not len(P):
+            return m
+        if self.traps:
+            T = getattr(self, "_T", None)
+            if T is None:
+                T = self._T = np.asarray(self.traps, dtype=float)
+            x, y = P[:, 0][:, None], P[:, 1][:, None]
+            xa, xb, ya0, yb0, ya1, yb1 = (T[:, k][None, :] for k in range(6))
+            dx = xb - xa
+            f = np.where(dx < 1e-15, 0.0, np.clip((x - xa) / np.where(dx < 1e-15, 1.0, dx), 0.0, 1.0))
+            ins = (x >= xa - e) & (x <= xb + e) & (y >= ya0 + f * (yb0 - ya0) - e) & (y <= ya1 + f * (yb1 - ya1) + e)
+            m |= ins.any(axis=1)
+        for (x0, x1, y0, y1), q in self.polys:
+            k = np.nonzero(~m & (P[:, 0] >= x0 - e) & (P[:, 0] <= x1 + e) & (P[:, 1] >= y0 - e) & (P[:, 1] <= y1 + e))[0]
+            for i in k:
+                if _pip((float(P[i, 0]), float(P[i, 1])), q):
+                    m[i] = True
+        return m
 
     def contains(self, p):
         x, y = p
