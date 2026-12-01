@@ -261,8 +261,9 @@ def s4_ctx(spec_mut=None, values=None, mutate=None, render=True, skip=()):
 
 
 def s4_live():
-    """Z: the signed S4 spec (P6 state) drawn faithfully in both figures, renderer section convention applied."""
-    return s4_ctx()
+    """Z: the signed S4 spec drawn in both figures, renderer section convention applied. 1.5 (d) P6e: drawn by the live
+    script (main section and detail D); the fixture drawer s4_ctx draws the main Axes only."""
+    return _script("s4")
 
 
 # ---------------------------------------------------------------- plant helpers
@@ -913,8 +914,8 @@ def k4_sub_z():
 
 
 def _s4_label(c, pose, gid):
-    ax = c.figs[pose].axes[0]
-    return next(t for t in ax.texts if t.get_gid() == gid)
+    """The label annotation in whichever Axes holds it (1.5 (d) P6e: detail D is the label home of the nested rows)."""
+    return next(t for ax in sc.real_figure(c.figs[pose]).axes for t in ax.texts if t.get_gid() == gid)
 
 
 def k4_sub_b_text():
@@ -925,12 +926,12 @@ def k4_sub_b_text():
 
 
 def k4_sub_b_side():
-    """K4 B (s3): the carrier-figure slit label's leader ended on the +u slit line (u +57.40), not on the -u line its
-    label.on names."""
+    """K4 B (s3): the carrier-figure slit label's leader ended on the -u slit line, not on the +u line its label.on names
+    (1.5 (d) P6e re-plant: label.on +u since P6l-des; the label in detail D, the -u line in the main section Axes)."""
     c = _script("s4")
-    ax = c.figs["carrier"].axes[0]
+    ax = next(a for a in sc.real_figure(c.figs["carrier"]).axes if getattr(a, "sketch_axes", None) == "section")
     t = _s4_label(c, "carrier", "label:collet:slits")
-    xs = [v for a in sc.tagged(ax).get("collet:slits", []) for P_ in sc.artist_polys(a) for v in P_ if v[0] > 0]
+    xs = [v for a in sc.tagged(ax).get("collet:slits", []) for P_ in sc.artist_polys(a) for v in P_ if v[0] < 0]
     top = max(xs, key=lambda v: v[1])
     t.xy = (top[0], top[1])
     return c
@@ -975,8 +976,8 @@ def spec_keys_z():
 
 
 def spec_keys_b():
-    """SPEC B: the live s4_spec.yaml with the collet.slits.label key written unquoted, `on: "-u"` (the P2 to P5f text):
-    YAML 1.1 reads it as True; load_spec refuses the spec and names the path."""
+    """SPEC B: the live s4_spec.yaml with the collet.slits.label key written unquoted, `on: "+u"` (the P2 to P5f form;
+    1.5 (d) P6e: the value is +u since P6l-des): YAML 1.1 reads it as True; load_spec refuses the spec and names the path."""
     t = S4_SPEC.read_text(encoding="utf-8")
-    assert t.count('"on": "-u"') == 1
-    return _load_res(t.replace('"on": "-u"', 'on: "-u"'))
+    assert t.count('"on": "+u"') == 1
+    return _load_res(t.replace('"on": "+u"', 'on: "+u"'))

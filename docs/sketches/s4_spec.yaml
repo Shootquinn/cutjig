@@ -46,6 +46,15 @@ section:
   hatch_alt: {aluminium: "||", plastic: "--"}   # Designer P3a FIX 2: receiver and spigot ||, liner --
   hatch_adjacency_gap: 0.5   # Designer P3a FIX 2 (rule (h) premise lint, K8 hatch_adjacency_issues); S3 r8 carried to P6 by name
 crop: {u: [-130, 130], z_A: [-60, 330], source: "Designer 1.4 (a) section 10: floor to about 330, u +-130; base-frame rails (|u| 244 to 304) outside the crop; 1.4 (h) r2 (M1 S4 r1 F4): the plate ends square at the crop (break lines not drawn, figure note), the drill tube drawn to the crop top (row drill_tube_stub)"}
+insets:
+  - id: detail_d
+    view: section_yz
+    title: "detail D: +u side of the nested base parts (bore side open: carrier, core and liner in the main Axes)"
+    look: "+X toward -X, as the main Axes"
+    extent: {x: [44, 100], y: [96, 224]}
+    position: "right of the main Axes and its label column, label column on its left over the open bore"
+    source: "Designer P6l-des (S4 K4 nested family)"
+scale_premise: {axes: detail_d, gap_key: nut.washer_pocket_depth, clearances: 2}   # P6l-des: K3; 2 x 12 px in the 0.80 washer slot (washer leader, label_anchor_frac 0.69)
 section_figure: {name: s4_base_section, pose: carrier, png: "s4_base_section_r<k>.png", note: "figure 1: the base stack at K d+1 with the d 100 collet, the 160 carrier and the 100 mm core; drill at the stop (tip stop.height_z)"}
 section_figures:
   - {name: s4_base_section, pose: carrier, png: "s4_base_section_r<k>.png"}
@@ -289,7 +298,7 @@ features:
   - {pred: below, of: collet_105, poses: [liner], piece: floor, source: "as above (liner figure)"}
   chain: [axial]
   moves: false
-  axes: [section]
+  axes: [section, detail_d]
   section_class: cut
   hatch: aluminium
   hatch_variant: alt   # Designer P3a FIX 2: || against the holder // (0.25) and the plate // (0.00)
@@ -328,7 +337,7 @@ features:
     tick: wall   # P5f (Topologist P5T F1 a, d): the dashed tick spans the wall at the closed end (the 8.00 tick_length form left the part at d 100 by 0.187 and cannot fit the d 105 wall 6.234); shape to The Designer for confirmation
     u: "+u: the top-face mid-radius (top piece r_in + r_out) / 2, the line revolved into the plane at its own side (Designer/Topologist P2r form (a)); -u: r_mid sin(theta), r_mid the wall mid-radius at the line's mid-height"
     admission: "sketch_common.slit_issues (1.4 P4; Topologist P2r 3.1; P5f Topologist F1): (i0) every line behind the plane, cos(theta) < 0; (n) count_drawn lines and ticks; (i) sin(theta) x u > 0; (ii) every point of the line (sampled at <= 0.5) inside the union of the row's drawn pieces on that side within 0.05; (iii) the u > 0 line touching the top face, the u < 0 line the floor (open end on a face edge); (iv) line and tick dashed; (t) closed end at the spec z with one horizontal tick spanning the wall chord that holds the line (tick: wall)"
-    label: {template: "{collet.slit_count:.0f} slits, alternating, {collet.slit_length:.0f} long", keys: [collet.slit_count, collet.slit_length], "on": "-u", source: "Designer P3a FIX 1 (printed from the keys); anchored on the -u line, which passes its admission in either +u form"}
+    label: {template: "{collet.slit_count:.0f} slits, alternating, {collet.slit_length:.0f} long", keys: [collet.slit_count, collet.slit_length], "on": "+u", source: "Designer P3a FIX 1 (printed from the keys); P6l-des: +u in detail D (the -u line lies outside it); was anchored on the -u line, which passes its admission in either +u form"}
     source: "Designer 1.4 (a) section 2a: nearest slit behind the plane on each side, opposite types (theta 112 top-open, z 47.00 to 72.00; theta 262 bottom-open, z 40.00 to 65.00); one dashed vertical line per side from the open face to the relief-hole centre, a dashed horizontal tick across the wall at the closed end (P5f, Topologist F1; P4 drew 8.0, collet.relief_hole_dia); label '12 slits, alternating, 25 long'. The Topologist signs the admission at (c). Slit k at phi0 + 360 k / collet.slit_count, phi0 = receiver.key_offset_deg + 15 (build_parts/collet_family.py build_solid; the 15 is a literal there, no params leaf); even k opens at the top face (k 2, theta 112), odd k at the foot (k 7, theta 262)"
   neighbours:
   - {id: core_seat, class: C, kind: one_body, g_min: 0, source: "S4-c: one body, the ledge is the collet bore bottom"}
@@ -342,7 +351,7 @@ features:
   chain: [axial]
   moves: false
   poses: [carrier]
-  axes: [section]
+  axes: [detail_d, section]
   section_class: cut
   hatch: plastic
 - id: core_seat
@@ -363,7 +372,7 @@ features:
   chain: [axial]
   moves: false
   poses: [carrier]
-  axes: [section]
+  axes: [detail_d, section]
   section_class: cut
   hatch: plastic
 - id: collet_105
@@ -404,7 +413,7 @@ features:
   chain: [axial]
   moves: false
   poses: [liner]
-  axes: [section]
+  axes: [detail_d, section]
   section_class: cut
   hatch: plastic
 - id: core_seat_105
@@ -424,7 +433,7 @@ features:
   chain: [axial]
   moves: false
   poses: [liner]
-  axes: [section]
+  axes: [detail_d, section]
   section_class: cut
   hatch: plastic
 - id: holder
@@ -463,7 +472,7 @@ features:
   - {pred: taper, narrows: up, piece: cone, edge: inner, source: "Designer 1.4 (a) section 12: holder bore cone narrows up, the same sign as the collet cone (mating sense)"}
   chain: [axial]
   moves: false
-  axes: [section]
+  axes: [section, detail_d]
   section_class: cut
   hatch: aluminium
 - id: collar
@@ -490,7 +499,7 @@ features:
   - {pred: clears_above, of: holder, of_piece: flange, source: "Designer 1.4 (a) section 12: collar above the flange"}
   chain: [axial]
   moves: false
-  axes: [section]
+  axes: [detail_d, section]
   section_class: cut
   hatch: aluminium
 - id: wingnut
@@ -529,7 +538,7 @@ features:
   - {pred: clears_above, of: holder, piece: pocket_rim, of_piece: flange, source: "Designer 1.4 (a) section 12: nut above the holder flange, z_min(pocket rim) - z_max(flange) = +0.50 > 0"}
   chain: []
   moves: false
-  axes: [section]
+  axes: [section, detail_d]
   section_class: cut
   hatch: brass
 - id: washer
@@ -544,13 +553,14 @@ features:
     ring: [washer.id / 2, washer.od / 2, holder_bottom + holder.length + holder.flange_thickness, holder_bottom + holder.length + holder.flange_thickness + washer.thickness]
   depth: [-washer.od / 2, washer.od / 2]
   label: {text: "PTFE washer", key: washer.thickness, fmt: .1f}
+  label_anchor_frac: 0.69   # P6l-des: washer +u face at the centre of the 0.80 slot (relief top to plate underside), z_S 205.99; detail D at >= 30 px/mm
   # 1.4 (h) r2 (Design Notes 35 R1): label_anchor_frac 0.69 removed; at the 12 px clearance (1.47 mm) no leader reaches the +u face through the 0.80 slot (relief top 145.59, plate underside 146.39); the placer lands it at mid-height of a face (thin-face rule), angled
   neighbours: []
   sense:
   - {pred: between, below: holder, below_piece: flange, above: wingnut, above_piece: plate, source: "Designer 1.4 (a) section 12: (z_mid(washer) - z_max(flange)) x (z_min(nut plate) - z_mid(washer)) > 0"}
   chain: [axial]
   moves: false
-  axes: [section]
+  axes: [detail_d, section]
   section_class: cut
   hatch: plastic
 - id: carrier

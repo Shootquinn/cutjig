@@ -145,10 +145,10 @@ def k4f_b_n1_side_yz():
 # ======================================================================== (n2): N2-1 and SE FIX 3
 
 def k4f_b_n2_s4_drawn():
-    """K4 (n2) B (N2-1): S4 r2 figure 1 (carrier) drawn by the live script: the "core stop" (core_seat) leader as drawn
-    passes 0.56 mm (3.3 px) from the spigot corner (u 40, z 60), inside 1.0 mm."""
-    iss = s15._np_issues(s15._live_draw("s4"), "section")
-    return _r("K4", _sel(iss, "n2", "core_seat", s15.NP_S4_FIG1), "no K4 n2 firing on core_seat")
+    """K4 (n2) B (N2-1): S4 figure 1 (carrier). 1.5 (d) P6e re-plant: the S4 r2 core stop leader as drawn (0.56 mm from the
+    spigot corner) is gone at r3; planted: the collet leader in detail D passing 0.56 mm on paper from the receiver vertex, inside
+    the 1.0 mm threshold and outside the pre-N2-1 0.5 mm."""
+    return s15.plant_n2_s4(0.56)
 
 
 def _n2_line(ax, fig, info):

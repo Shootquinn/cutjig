@@ -274,6 +274,7 @@ def k4_frac_record_b():
     rec = getattr(ax, "_sc_placer", None)
     if rec is not None:
         rec["placed"]["anchor_c"].update(source="ink", anchor=[round(q[0], 2), round(q[1], 2)])
+    _row(c.spec, "anchor_c")["label_anchor_frac"] = 0.88   # P6l-swe 1: the r9 frac on the copy's spec (P6d deleted it live)
     return c
 
 

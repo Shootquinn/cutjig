@@ -2446,6 +2446,17 @@ def script_module(name):
     return mod
 
 
+SCRIPT_JUDGE_ALL_OFF = False   # P6l-swe 1 B: True restores the P6b form (every script-drawn control judge-off)
+SCRIPT_JUDGE_HOLD = ()   # P6l-swe 1: was ("s4",) until the live S4 drawing passed K4; dropped at P6e with detail D (Designer P6l-des)
+
+
+def script_judge_off(s):
+    """1.5 (d) P6l-swe 1: a script-drawn control of sketch s draws with NP_PLACER False only when s draws through a frozen
+    record script (RECORD_SCRIPTS, the inputs of record predate the placer judge). A sketch drawn by its live script draws
+    as that script's main writes the PNG of record (sc.NP_PLACER as set). Premise lint: script_draw_issues."""
+    return SCRIPT_JUDGE_ALL_OFF or s in SCRIPT_JUDGE_HOLD or record_script_module(s) is not None
+
+
 def _script_ctx(s, spec_mut=None, script_paths=None):
     """Live sketch drawn by its own script (s1_side_poses.py or s2_plan.py build), the drawing of record. With no
     spec_mut the drawing comes from draw_cache (one build per worker, a fresh copy per call). The spec is the live one,
@@ -2455,7 +2466,9 @@ def _script_ctx(s, spec_mut=None, script_paths=None):
     spec_path, overlay = RECORD_SPECS.get(s, (HERE.parent / f"{s}_spec.yaml", None))
 
     def make():
-        old_np = sc.NP_PLACER   # 1.5 (d) P6b: script-drawn controls draw as of record (no placer judge; K4 (n) to (p) exempt by record)
+        if not script_judge_off(s):   # 1.5 (d) P6l-swe 1: a live-script drawing draws as the script's main does (placer judge as set)
+            return _make()
+        old_np = sc.NP_PLACER   # 1.5 (d) P6b: a RECORD_SCRIPTS drawing draws as of record (no placer judge; K4 (n) to (p) exempt by record)
         sc.NP_PLACER = False
         try:
             return _make()
@@ -2476,7 +2489,10 @@ def _script_ctx(s, spec_mut=None, script_paths=None):
             finally:
                 sc.LEADER_SHRINK_PT = old
         return P, spec, stack, mod.build(P, spec, stack)
-    if spec_mut is None:
+    if spec_mut is None and not script_judge_off(s):   # P6l-swe 1: the live script build itself (one build with step15e SCRIPT, SCALE, OWNCALL)
+        import step15e_fixtures
+        P, spec, stack, figs = step15e_fixtures._script_live(s)
+    elif spec_mut is None:
         P, spec, stack, figs = draw_cache(f"script {s}", [spec_path, Path(mod.__file__)] + ([overlay] if overlay else []), make, mods=(mod,))
     else:
         P, spec, stack, figs = _timed(make)

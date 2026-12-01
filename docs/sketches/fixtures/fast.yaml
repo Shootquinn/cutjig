@@ -206,5 +206,13 @@ fast:
   - SCALE-B
   - OWNCALL-Z   # 1.5 (d) P6d family (Designer P6k-des 2)
   - OWNCALL-B1
+  - SCRIPT-Z   # 1.5 (d) P6l family (P6l-swe 1)
+  - SCRIPT-B
+  - SCALE4-Z   # 1.5 (d) P6e family (Designer P6l-des 7)
+  - SCALE4-B
+  - SUBH-B2   # 1.5 (d) P6e family (P6l-swe 2.1, a copy plant)
+  - ONEB-B   # 1.5 (d) P6e family (P6l-des 3, a fresh S4 build)
+  - SUBP-B   # 1.5 (d) P6e family (P6l-des 4, a fresh S4 build)
+  - WFRAC-B   # 1.5 (d) P6e family (P6l-des 6, a fresh S4 build)
   - S1HUB-Z   # 1.5 (d) P6d family (Designer P6k-des 2)
   - S1HUB-B

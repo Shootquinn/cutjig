@@ -553,30 +553,60 @@ def _np_b(s, clause, row, pose=None, axes=None):
 
 
 def k4np_b_n1_s4():
-    """K4 (n1) B: S4 r2 drawing of record (live s4 script), figure 1 (carrier): the "collet d 100" leader crosses u = 0."""
-    return _np_b("s4", "n1", "collet", pose=NP_S4_FIG1)
+    """K4 (n1) B: S4 figure 1 (carrier). 1.5 (d) P6e re-plant: the S4 r2 "collet d 100" leader that crossed u = 0 is gone
+    (the collet label is in detail D at r3); planted: the "carrier 160" text moved to the -u label column (u -150) in the
+    main section, its leader from the +u carrier ink across u = 0."""
+    c = _live_draw("s4")
+    ax = next(a for a in sc.real_figure(c.figs[NP_S4_FIG1]).axes if getattr(a, "sketch_axes", None) == "section")
+    t = next(x for x in ax.texts if x.get_gid() == "label:carrier")
+    assert t.xy[0] > 0
+    t.xyann = (-150.0, float(t.xyann[1]))
+    sel = _np_select(_np_issues(c, "section"), "n1", "carrier", NP_S4_FIG1)
+    return _res("K4", bool(sel), sc._summ(sel) if sel else "no K4 n1 firing on carrier", len(sel))
+
+
+NP_S4_N2_VERTEX = (67.29, 100.0)   # receiver bore-top corner (u > 0) in detail D, right of the collet anchor (57.83, 102.0)
+
+
+def plant_n2_s4(d_paper):
+    """1.5 (d) P6e: S4 figure 1, detail D: the "collet d 100" text moved along z in its right label column so the drawn
+    leader passes d_paper mm on paper (the K4 n2 unit, NP_VERTEX_MM) from the receiver vertex NP_S4_N2_VERTEX. Returns the
+    K4 (n2) firings on collet."""
+    import numpy as np
+    c = _live_draw("s4")
+    rf = sc.real_figure(c.figs[NP_S4_FIG1])
+    ax = next(a for a in rf.axes if getattr(a, "sketch_axes", None) == "detail_d")
+    r = rf.canvas.get_renderer()
+    t = next(x for x in ax.texts if x.get_gid() == "label:collet")
+    v = np.array(NP_S4_N2_VERTEX)
+    inv = ax.transData.inverted()
+    ax.apply_aspect()
+    (p0, p1) = ax.transData.transform([(0, 0), (1, 0)])
+    d = d_paper * rf.dpi / 25.4 / float(np.hypot(*(p1 - p0)))   # data mm
+
+    def dist(y):
+        t.xyann = (float(t.xyann[0]), y)
+        p = inv.transform(sc.drawn_leader(t, r))
+        a_, b_ = p[-1], p[0]   # anchor end to text end
+        w = b_ - a_
+        return float((w[0] * (v[1] - a_[1]) - w[1] * (v[0] - a_[0])) / np.hypot(*w))   # > 0: the vertex left of a->b
+    lo, hi = float(t.xyann[1]) - 40.0, float(t.xyann[1])   # the leader below the vertex at lo, above at hi
+    for _ in range(60):
+        m = (lo + hi) / 2
+        if dist(m) > -d:   # the vertex nearer than d below the line, or above it: raise the text
+            lo = m
+        else:
+            hi = m
+    dist((lo + hi) / 2)
+    sel = _np_select(_np_issues(c, "detail_d"), "n2", "collet", NP_S4_FIG1)
+    return _res("K4", bool(sel), sc._summ(sel) if sel else "no K4 n2 firing on collet", len(sel))
 
 
 def k4np_b_n2_s4():
-    """K4 (n2) B: S4 r2 figure 1: the "core stop" (core_seat) leader as drawn passes 0.56 mm from the spigot corner (u 40,
-    z 60), outside the 0.5 mm threshold (dry run); planted: its text moved so the drawn leader passes 0.2 data mm from that
-    corner."""
-    c = _live_draw("s4")
-    fig = c.figs[NP_S4_FIG1]
-    ax = fig.axes[0]
-    rf = sc.real_figure(fig)
-    r = rf.canvas.get_renderer()
-    t = next(x for x in ax.texts if x.get_gid() == "label:core_seat")
-    v = (40.0, 60.0)   # the spigot's bottom inner corner (u > 0)
-    inv = ax.transData.inverted()
-    for _ in range(6):   # move the text along z until the drawn leader passes 0.2 data mm above the corner
-        p = inv.transform(sc.drawn_leader(t, r))
-        a, b = p[0], p[-1]
-        zline = a[1] + (b[1] - a[1]) * (v[0] - a[0]) / (b[0] - a[0])
-        lever = abs(a[0] - b[0]) / abs(v[0] - b[0])
-        t.xyann = (float(t.xyann[0]), float(t.xyann[1]) + (v[1] + 0.2 - zline) * lever)
-    sel = _np_select(_np_issues(c, "section"), "n2", "core_seat", NP_S4_FIG1)
-    return _res("K4", bool(sel), sc._summ(sel) if sel else "no K4 n2 firing on core_seat", len(sel))
+    """K4 (n2) B: S4 figure 1. 1.5 (d) P6e re-plant: the S4 r2 core stop leader near the spigot corner is gone (core_seat
+    is labelled in detail D at r3); planted: the collet leader in detail D passing 0.25 mm on paper from the receiver
+    vertex (67.29, 100.00)."""
+    return plant_n2_s4(0.25)
 
 
 def k4np_b_n3_s4():

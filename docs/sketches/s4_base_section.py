@@ -156,27 +156,36 @@ def draw_subs(ax, pz, spec, rows_here):
 
 
 def build(P, spec, stack):
-    """check_sketch.py entry point: {pose id: Figure}, one figure per spec section_figures entry."""
-    figs, pzs = {}, {}
+    """check_sketch.py entry point: {pose id: Figure}, one figure per spec section_figures entry. P6l-des: the main Axes and
+    the insets the spec declares (detail D); each row is drawn in every Axes of its `axes` field, labels in its home Axes."""
+    figs, pzs, axs = {}, {}, {}
+    ext = {d["id"]: d.get("extent") or {} for d in spec.get("insets") or []}
     for fd in spec.get("section_figures") or [spec["section_figure"]]:
         pid = fd["pose"]
         pz = Pose(P, stack, pid)
         tip = stack["poses"][pid]["tip_z_S"]
         title = f"section B-B through the base (x = 0, seen from +X; u = +Y), pose {pid}: drill at the stop, tip {tip:.2f} z_S"
-        fig, ax = sc.setup_figure(spec["view"], title=title, insets=spec.get("insets"))
-        here = [r for r in spec["features"] if sc.applies(r, pid) and MAIN in (r.get("axes") or [MAIN])]
-        for row in here:
-            draw_row(ax, pz, row)
-        draw_subs(ax, pz, spec, here)
-        figs[pid], pzs[pid] = fig, pz
+        fig, ax = sc.setup_figure(spec["view"], title=title, insets=spec.get("insets"), layout=spec["sketch"])
+        axes = {MAIN: ax}
+        for a in fig.axes:
+            if getattr(a, "sketch_axes", None) in ext:
+                axes[a.sketch_axes] = a
+        for aid, a in axes.items():
+            here = [r for r in spec["features"] if sc.applies(r, pid) and aid in (r.get("axes") or [MAIN])]
+            for row in here:
+                draw_row(a, pz, row)
+            draw_subs(a, pz, spec, here)
+        figs[pid], pzs[pid], axs[pid] = fig, pz, axes
     ctx = sc.Ctx(P=P, spec=spec, figs=figs, stack=stack, view=spec["view"])
-    sctx = sc.axes_context(ctx, MAIN)
     for fd in spec.get("section_figures") or [spec["section_figure"]]:
         pid = fd["pose"]
-        fig = figs[pid]
-        ax = next(a for a in fig.axes if getattr(a, "sketch_axes", None) == MAIN)
-        sc.render_section(ctx, ax, pid)
-        sc.finish_axes(ax)
+        axes = axs[pid]
+        for aid, a in axes.items():
+            sc.render_section(ctx, a, pid, aid=aid)
+            sc.finish_axes(a)
+            if ext.get(aid):
+                a.set_xlim(*ext[aid]["x"])
+                a.set_ylim(*ext[aid]["y"])
         notes = [
             (None, f"section B-B: plane x = 0 through the drill axis (the S3 plane); viewer at +X, u = +Y right, z up (z_S plotted); "
                    f"{fd.get('note') or spec['section_figure'].get('note', '')}"),
@@ -185,7 +194,9 @@ def build(P, spec, stack):
                    "sweep r lines, edges behind an unsectioned outline; dash-dot: cutter stop and kerf-centre lines"),
             (None, spec["figure_note"].replace("; ", ";\n"), sc.NOTE_GID),
         ]
-        sc.place_plan_labels(ax, sctx, pid, margin=True, stack_pose=pzs[pid].feats, notes=notes, edge_leaders=True, collinear=True)
+        for aid, a in axes.items():
+            sc.place_plan_labels(a, sc.axes_context(ctx, aid), pid, margin=True, stack_pose=pzs[pid].feats,
+                                 notes=notes if aid == MAIN else (), edge_leaders=True, collinear=True)
     return figs
 
 

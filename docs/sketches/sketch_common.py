@@ -48,7 +48,7 @@ VIEW_LABELS = {"side_xz": ("x (mm)", "z (mm)"), "section_xz": ("x (mm)", "z (mm)
                "plan_xy": ("x (mm)", "y (mm)"), "stock": ("length (mm)", "bar (mm)")}
 FIGSIZE = {"plan_xy": (10, 10), "section_yz": (20, 30)}   # 1.3 (h) r3: section_yz per Designer r2 pick 1 (M1 S3 r1 F1, option A, about 2.45 px/mm)
 FIGSIZE_DEFAULT = (14, 10)
-FIGSIZE_SKETCH = {"s1": {"side_xz": (14, 30)}, "s2": {"plan_xy": (13, 13)}, "s3": {"section_yz": (20, 44)}}   # 1.5 (d) P6c (Designer P6j-des 1.9, 1.10; s3 P6d, P6k-des 1): per sketch,
+FIGSIZE_SKETCH = {"s1": {"side_xz": (14, 30)}, "s2": {"plan_xy": (13, 13)}, "s3": {"section_yz": (20, 44)}, "s4": {"section_yz": (44, 38)}}   # 1.5 (d) P6c (Designer P6j-des 1.9, 1.10; s3 P6d, P6k-des 1): per sketch,
 # read through setup_figure(layout=<sketch>); record scripts and fixture drawers call setup_figure without it and keep FIGSIZE
 
 
@@ -123,7 +123,8 @@ INSET_RECT = (0.60, 0.50, 0.36, 0.42)   # figure fraction (left, bottom, width, 
 # 1.5 (d) P6 (harness item, 1.5 (b) section 7 item 8: per-inset rectangle): figure-fraction rectangles per Axes id of a
 # sketch whose figure holds more than one inset. S6: Axes 1 (section, top-end close-up) upper left; Axes 2 (section_full)
 # lower left at full drill height; Axes 3 (inset_plan) lower right (s6_spec insets[].position). Label columns right of each.
-FIGURE_LAYOUTS = {"s6": {"section": (0.04, 0.73, 0.78, 0.25), "section_full": (0.04, 0.04, 0.56, 0.62),
+FIGURE_LAYOUTS = {"s4": {"section": (0.03, 0.04, 0.42, 0.92), "detail_d": (0.64, 0.04, 0.33, 0.92)},   # P6l-des: detail D right of the main label column
+                  "s6": {"section": (0.04, 0.73, 0.78, 0.25), "section_full": (0.04, 0.04, 0.56, 0.62),
                          "inset_plan": (0.70, 0.36, 0.26, 0.26)}}   # 1.5 (d) P6c (Designer P6j-des 1.4): no white band, close-up 0.78 wide;   # 1.5 (d) P6b (Designer P6i-des 3.7): close-up across the width, notes under it, Axes 2 and the inset in the lower band
 
 
@@ -564,10 +565,34 @@ def in_drawn(a, p, polys=None):
     return reg is None or reg.contains(p)
 
 
+SUBH_DRAWN = True   # P6l-swe 4 (SUBH-B2 by deletion: False)
+SUBLABEL_HOME = True   # P6l-des (SUBH-B by deletion: False): sub-artist labels follow the row label home (sub_spec)
+ONEBODY_OWN = True   # P6l-des, P6l-swe 3 (ONEB-B by deletion: False): K4 (p) relief at the end for the row's one_body group outline
+
+
+SUBP_PARENT = True   # P6l-des (SUBP-B by deletion: False): K4 (p) relief, a sub-artist label's end on its parent's lines
+
+
+def _p_parent(g, fid, ax=None):
+    """K4 (p) only (P6l-des): for a sub-artist label <row>:<sub>, the lines of the parent row (its pieces, its :outline and
+    the outline of its one_body group) are not 'another row' at the leader end; (p) still needs the end on the sub-artist's
+    own ink within NP_END_MM. The hatch, cover and (n) clauses keep the parent as another row (1.4 P6)."""
+    if not SUBP_PARENT or ":" not in fid:
+        return False
+    par = fid.split(":")[0]
+    return (_own_gid(g, par) or (getattr(ax, "_sc_one_body", None) or {}).get(par) == g) and not g.startswith(fid)
+
+
 def _own_gid(g, fid):
     """g is ink of the labelled row fid: the row itself or one of its sub-artists (a sub-artist label's parent row is not
-    its own ink; no relief for it, 1.4 P6)."""
+    its own ink; no relief for it, 1.4 P6). A one_body group outline is relieved at the (p) end only (_p_relief)."""
     return g == fid or g.startswith(fid + ":")
+
+
+def _p_relief(g, fid, ax=None):
+    """K4 (p) other-line relief at the leader end (P6l-swe 3): the parent's lines for a sub-artist label (_p_parent), and
+    the outline of the row's one_body group. The end-on-own-ink test reads the row's own pieces only (ink_pieces)."""
+    return _p_parent(g, fid, ax) or (ONEBODY_OWN and (getattr(ax, "_sc_one_body", None) or {}).get(fid) == g)
 
 
 CALLOUT_STUB_B = False   # CALL-B1 plants True: s6_ring_gear draws the pre-P6c stub Line2D under the callout id
@@ -2922,7 +2947,9 @@ def k3(ctx):
             issues.append(f"{name}: dpi {fig.dpi:g} not {DPI}")
     if getattr(ctx, "axes_role", "main") == "main":
         issues += text_clip_issues(ctx)
-        issues += scale_premise_issues(ctx)
+    sp_ = (ctx.spec or {}).get("scale_premise") or {}
+    if sp_ and (sp_.get("axes") or main_axes_id((ctx.spec or {}).get("view"))) == getattr(ctx, "axes_id", main_axes_id((ctx.spec or {}).get("view"))):
+        issues += scale_premise_issues(ctx)   # P6l-des: judged in the Axes the premise names (default the main Axes)
     return result("K3", not issues, _summ(issues) if issues else f"{len(ctx.figs)} figure(s): one Axes, title, (mm) labels, equal aspect, grids, figsize, dpi {DPI}; every text inside the saved image",
                   measured=len(issues), threshold=0, n_issues=len(issues))
 
@@ -2940,7 +2967,10 @@ def scale_premise_issues(ctx):
     if not sp or SCALE_PREMISE_OFF:
         return []
     out, gaps = [], []
-    for pz, v in ((ctx.stack or {}).get("poses") or {}).items():
+    if sp.get("gap_key"):   # P6l-des: a gap given by a params key (S4 detail D: nut.washer_pocket_depth, the washer slot)
+        gaps.append((float(ctx.P.get(sp["gap_key"])), "every pose"))
+        sp = dict(sp, lower=sp["gap_key"], upper="(key)")
+    for pz, v in ((ctx.stack or {}).get("poses") or {}).items() if not sp.get("gap_key") else ():
         f = v.get("features") or {}
         lo, up = f.get(sp["lower"]) or {}, f.get(sp["upper"]) or {}
         if lo.get("z_max") is None or up.get("z_min") is None:
@@ -3060,6 +3090,9 @@ def k4(ctx):
         drawn_ = tagged(ax_)
         anns_ = {t.get_gid(): t for t in ax_.texts if t.get_gid()}
         for sr in sub_label_rows(ctx.spec):
+            if (SUBLABEL_HOME and SUBH_DRAWN and getattr(ctx, "axes_id", None) is not None and applies(sr, pose)
+                    and drawn_.get(sr["sub_of"]) and not drawn_.get(sr["id"])):   # P6l-swe 4: premise of SUBLABEL_HOME
+                issues.append(f"{pose}/{sr['id']}: labelled sub-artist not drawn in its row's label home {ctx.axes_id} (K4 sub home)")
             if not applies(sr, pose) or not drawn_.get(sr["id"]):
                 continue
             n += 1
@@ -4201,7 +4234,7 @@ def _np_axes_judge(ax, view):
                 out.append(f"{pose}/{fid}: drawn leader end not on its row's ink ({fid} draws no ink in this Axes) (K4 p)")
             near = {}
             for o in I:
-                if o.pseg is None or _own_gid(o.gid, fid):
+                if o.pseg is None or _own_gid(o.gid, fid) or _p_relief(o.gid, fid, ax):
                     continue
                 A_, B_, bx = o.pseg
                 if end[0] < bx[0] - thr_p or end[0] > bx[1] + thr_p or end[1] < bx[2] - thr_p or end[1] > bx[3] + thr_p:
@@ -4481,7 +4514,7 @@ def _np_axes_judge_ref(ax, view):
         near = {}
         for a in arts:
             ga = a.get_gid()
-            if _own_gid(ga, fid) or isinstance(a, FancyArrowPatch):
+            if _own_gid(ga, fid) or _p_relief(ga, fid, ax) or isinstance(a, FancyArrowPatch):
                 continue
             if isinstance(a, Patch):
                 if not strokes_boundary(a):
@@ -8051,6 +8084,10 @@ def draw_cut_outlines(spec, ax):
     drawn as solid Line2D polylines tagged <first row>:outline at the pieces' edge colour and width. Idempotent."""
     out = {}
     for ids in one_body_groups(spec):
+        for i_ in ids:
+            if not hasattr(ax, "_sc_one_body"):
+                ax._sc_one_body = {}
+            ax._sc_one_body[i_] = ids[0] + OUTLINE_SUFFIX   # P6l-swe 3: per Axes, pickled with the drawing
         arts, polys = _body_pieces(ax, ids)
         if not arts or tagged(ax).get(ids[0] + OUTLINE_SUFFIX):
             continue
@@ -9955,6 +9992,10 @@ def sub_spec(spec, decl):
             if r.get("label"):
                 r2["label_home"] = row_axes(r, main_id)[0]   # P5f (SW FIX 5): a label drawn here is refused by K4
             r2["label"] = None
+            for sub in (r.get("sub_artists") or []) if SUBLABEL_HOME else ():   # P6l-des: a sub-artist label is placed in its row's home Axes only
+                blk = r.get(sub)
+                if isinstance(blk, dict) and blk.get("label"):
+                    r2[sub] = dict(blk, label=None)
         rows.append(r2)
     out = dict(spec)
     out["features"] = rows
