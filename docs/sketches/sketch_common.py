@@ -9,6 +9,8 @@ Geometry (K7) in plain Python: Sutherland-Hodgman convex clipping, convex polygo
 All measurements are in rendered data coordinates: each artist's own transform is applied (TP-1).
 """
 import ast
+import contextlib
+import functools
 import importlib.util
 import math
 import re
@@ -627,6 +629,7 @@ LABELWITH_Q2 = True    # the (q2) relief on a named uncut outline (LABELWITH-B3 
 LABELPOSES_ON = True   # LABELPOSES-B by deletion: False
 LAT_CHECK = True       # P9b: the label_at lint (LAT-PRE-Z: False)
 KEYMARK_ON = True      # KEYMARK-B2 by deletion (the note lint): False
+SUBNOTE_ON = True      # P9r3b (Designer r3 FIX W1): K4 reads the sub-artist note line (SUBNOTE-PRE-Z: False, the pre-change K4)
 
 
 def set_label_rules(spec):
@@ -641,6 +644,38 @@ def set_label_rules(spec):
     for sr in sub_label_rows(spec):
         if LABELPOSES_ON and sr.get("label_poses"):
             LABEL_POSES[sr["id"]] = tuple(sr["label_poses"])
+
+
+@contextlib.contextmanager
+def label_rules(spec):
+    """P9r3b (Design Note 40 R1; Software Engineer r3 FIX 3, finding P9r3-1): LABEL_WITH and LABEL_POSES hold the rules of
+    spec inside the block (set_label_rules); on exit their saved contents are put back. Restore, not clear: k4 calls
+    leader_issues while its own rules are in force. Every entry point that reads the rules runs under it
+    (_scoped_label_rules), so no spec's rules outlive the call (DRAW-Z3, DRAW-B7)."""
+    saved = (dict(LABEL_WITH), dict(LABEL_POSES))
+    try:
+        set_label_rules(spec)
+        yield
+    finally:
+        LABEL_WITH.clear()
+        LABEL_WITH.update(saved[0])
+        LABEL_POSES.clear()
+        LABEL_POSES.update(saved[1])
+
+
+def _scoped_label_rules(spec_of):
+    """P9r3b: decorator running the function under label_rules(spec_of(*args, **kwargs))."""
+    def deco(f):
+        @functools.wraps(f)
+        def run(*a, **k):
+            with label_rules(spec_of(*a, **k)):
+                return f(*a, **k)
+        return run
+    return deco
+
+
+def _ctx_spec(*a, **k):
+    return getattr(a[0] if a else k.get("ctx"), "spec", None)
 
 
 def label_applies(row, pose):
@@ -732,6 +767,21 @@ def label_rule_issues(ctx):
                 if not nt or " ".join(str(nt).split()) not in " ".join(texts):
                     issues.append(f"{pose}/{fid}: labelled at {', '.join(lp)} only; the figure note lacks its label_poses_note "
                                   f"{nt!r} (K4 label_poses)")
+        if SUBNOTE_ON and noted:   # P9r3b (Designer r3 FIX W1): a sub-artist labelled in the note ({note: {template, keys}})
+            joined = " ".join(texts)
+            for r in rows.values():
+                if not applies(r, pose):
+                    continue
+                for sub in r.get("sub_artists") or []:
+                    blk = r.get(sub)
+                    nt = blk.get("note") if isinstance(blk, dict) else None
+                    if not nt or not t_.get(f"{r['id']}:{sub}"):
+                        continue
+                    want = " ".join(label_template_text(nt, ctx.P).split())
+                    k_ = joined.count(want)
+                    if k_ != 1:
+                        issues.append(f"{pose}/{r['id']}:{sub}: sub-artist note {want!r} printed {k_} time(s) in the figure texts, "
+                                      f"want once (K4 sub note)")
         anns_ = {t.get_gid(): t for t in ax.texts if t.get_gid()}
         lat_rec = set((getattr(ax, "_sc_placer", None) or {}).get("label_at") or [])
         if LABEL_AT and LAT_CHECK:   # P9b (LAT): a row the placer put at its label_at point keeps its text there
@@ -929,6 +979,7 @@ def _stack_z(wants, hs, zlo, zhi, gap):
     return zs
 
 
+@_scoped_label_rules(lambda *a, **k: a[1] if len(a) > 1 else k.get("spec"))   # P9r3b (Design Note 40 R1)
 def place_labels(ax, spec, P, pose=None, margin=False, stack_pose=None, notes=(), collinear=False):
     """One annotation per spec row with a label, gid label:<id>, anchored at the right edge of the row's drawn pieces.
     margin=True (S1 r3, Designer M1 r2 F4): every label and every note goes into one column right of the axes, each
@@ -1678,6 +1729,7 @@ def np_leg(ax, renderer, wh, txy, anc, ha, relpos):
     t = max(0.0, min(1.0, t))
     return np.asarray([(bx + t * dx, by + t * dy), (ex, ey)])
 
+@_scoped_label_rules(lambda *a, **k: getattr(a[1] if len(a) > 1 else k.get("ctx"), "spec", None))   # P9r3b (Design Note 40 R1)
 def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edge_leaders=False, collinear=False):
     """The plan leader placer (1.3 P1R R3; rules in the block comment above). margin=True: labels in a right column
     (x = right axes limit + one text line, left-aligned) and a left column (left limit - one line, right-aligned),
@@ -1690,7 +1742,7 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
     text position to the anchor; without it matplotlib starts the leader at the text centre and a long label's leader
     leaves through its bottom edge into the label below (S3 r1 hold_callout through span_lt). S2 r9 keeps the default
     (K4 (i) passes on its pixels)."""
-    set_label_rules(ctx.spec)   # P9b: R1, R2 read from this spec
+    # P9b: R1, R2 read from this spec (P9r3b: set by the label_rules scope of the decorator)
     spec, P = ctx.spec, ctx.P
     outl, zmx = leader_outlines(ctx, pose)
     vis = row_visibility(ctx, ax, pose) if ctx.view == "plan_xy" and ctx.stack is not None else {}
@@ -3462,10 +3514,11 @@ def applies(row, pose):
     return not row.get("poses") or pose in row["poses"]
 
 
+@_scoped_label_rules(_ctx_spec)   # P9r3b (Design Note 40 R1): the label rules scoped to this call
 def k4(ctx):
     """Each labelled row's annotation is located by gid label:<id> (SW-3) and must carry the row's text and key value."""
     issues, n = [], 0
-    set_label_rules(ctx.spec)   # P9b: R1, R2 read from this spec
+    # P9b: R1, R2 read from this spec (P9r3b: set by the label_rules scope of the decorator)
     for pose, fig in ctx.figs.items():
         anns = {t.get_gid(): t.get_text() for t in fig.axes[0].texts if t.get_gid()}
         for row in ctx.spec.get("features", []):
@@ -3639,6 +3692,7 @@ def callout_leg_issues(ctx):
 K4B_SKIP_UNPL = False   # K4UNPL-B plants True: an unplaceable label's leg is left out of the crossing test (pre-P6c)
 
 
+@_scoped_label_rules(_ctx_spec)   # P9r3b (Design Note 40 R1): the label rules scoped to this call
 def leader_issues(ctx):
     """1.2 (h), Designer M1 r1 F4 and F5. (a) Every label annotation (gid label:<id>) ends its leader (xy) on the ink of
     its row, within TOL_Z: on a closed outline or inside it, or on a drawn line. (b) No two label leaders cross: the
@@ -5174,6 +5228,7 @@ def _np_axes_judge_ref(ax, view):
     return judge
 
 
+@_scoped_label_rules(_ctx_spec)   # P9r3b (Design Note 40 R1): the label rules scoped to this call
 def leader_drawn_issues(ctx):
     """K4 (n) to (p) on the drawn leader of every label annotation (gid label:<id>) of every Axes of the context, on a
     script-drawn figure (the context's script or its parent's):
@@ -5201,7 +5256,7 @@ def leader_drawn_issues(ctx):
          lies within NP_OTHER_MM of it (P0D FIX P-1).
     One issue per leader and clause (per leader and other row for n2, n3, o, o2). Thresholds in paper mm at the figure
     dpi, the px equivalent printed."""
-    set_label_rules(ctx.spec)   # P9b: R1, R2 read from this spec
+    # P9b: R1, R2 read from this spec (P9r3b: set by the label_rules scope of the decorator)
     sp = getattr(ctx, "script_paths", None) or getattr(getattr(ctx, "parent", None), "script_paths", None)
     if not sp:
         return []
@@ -5307,10 +5362,11 @@ def reroute_leaders(ax, P, spec, pose, view):
     return out
 
 
+@_scoped_label_rules(_ctx_spec)   # P9r3b (Design Note 40 R1): the label rules scoped to this call
 def k4_np(ctx):
     """K4 (n) to (p) with their premise for a context: (issues, exempt record or None, firings). A record in K4NP_EXEMPT
     reads exempt: its firings are listed, not issues."""
-    set_label_rules(ctx.spec)   # P9b: R1, R2 read from this spec
+    # P9b: R1, R2 read from this spec (P9r3b: set by the label_rules scope of the decorator)
     on, rec = _np_judged(ctx)
     if not on:
         return [], None, []

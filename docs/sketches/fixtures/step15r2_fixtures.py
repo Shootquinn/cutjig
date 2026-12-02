@@ -325,31 +325,42 @@ def m1px_b():
 
 # ---------------------------------------------------------------- TXCL: K4 (i3) rule (l) text clearance (P9r3)
 
-def _txcl(gap_px, flags=None):
+def _txcl(gap_px, flags=None, margin=False, inside_deleted=False):
     """P9r3 (M1 s15r2 S1 F4, S3 F4, S6 F4): a label text inside the Axes and a drawn line of row rail parallel to the
-    text box's bottom edge, gap_px below it (display px at the figure dpi, the saved scale)."""
+    text box's bottom edge, gap_px below it (display px at the figure dpi, the saved scale).
+    P9r3b (Software Engineer r3 FIX 1): margin=True puts the text in a margin column (xytext (322, 230), ha left, outside
+    xlim -20 to 320) and the rail vertical, gap_px left of the text box and inside the Axes; inside_deleted=True replaces
+    sc._inside_axes by always True (the margin exemption deleted)."""
     from matplotlib.lines import Line2D
     fig, ax = sc.setup_figure("plan_xy", "planted figure (i3 text clearance)")
     ax.set_xlim(-20, 320)
     ax.set_ylim(-20, 320)
     from matplotlib.patches import Circle
     sc.draw("boss", Circle((100, 100), 20, fill=False, edgecolor="k", zorder=5), ax)
-    a = ax.annotate("boss 40", xy=(114.14, 114.14), xytext=(260.0, 230.0), fontsize=sc.LABEL_FONTSIZE, zorder=sc.LEADER_ZORDER,
-                    annotation_clip=False, ha="center", va="center", arrowprops={"arrowstyle": "-", "linewidth": 0.5, "shrinkA": 0, "shrinkB": 0})
+    a = ax.annotate("boss 40", xy=(114.14, 114.14), xytext=(322.0, 230.0) if margin else (260.0, 230.0), fontsize=sc.LABEL_FONTSIZE,
+                    zorder=sc.LEADER_ZORDER, annotation_clip=False, ha="left" if margin else "center", va="center",
+                    arrowprops={"arrowstyle": "-", "linewidth": 0.5, "shrinkA": 0, "shrinkB": 0})
     a.set_gid("label:boss")
     fig.canvas.draw()
     from matplotlib.text import Text
     e = Text.get_window_extent(a, fig.canvas.get_renderer())   # the letters only (an Annotation's own extent includes its arrow)
-    y = float(ax.transData.inverted().transform([(e.x0, e.y0 - gap_px)])[0][1])
-    ln = Line2D([200, 320], [y, y], color="k", linewidth=1)
+    if margin:
+        x = float(ax.transData.inverted().transform([(e.x0 - gap_px, e.y0)])[0][0])
+        ln = Line2D([x, x], [0, 320], color="k", linewidth=1)
+    else:
+        y = float(ax.transData.inverted().transform([(e.x0, e.y0 - gap_px)])[0][1])
+        ln = Line2D([200, 320], [y, y], color="k", linewidth=1)
     ln.set_gid("rail")
     ax.add_line(ln)
     fig.canvas.draw()
     c = sc.Ctx(P=None, spec={"view": "plan_xy", "features": []}, figs={"plan": fig}, view="plan_xy", script_paths=[HERE / "step15r2_fixtures.py"])
     c.leader_drawn = True
-    old = {k: getattr(sc, k) for k in (flags or {})}
+    fl = dict(flags or {})
+    if inside_deleted:
+        fl["_inside_axes"] = lambda ax_, e_: True
+    old = {k: getattr(sc, k) for k in fl}
     try:
-        for k, v in (flags or {}).items():
+        for k, v in fl.items():
             setattr(sc, k, v)
         iss = [m for m in sc.text_overlap_issues(c) if "(i3" in m]
     finally:
@@ -359,15 +370,30 @@ def _txcl(gap_px, flags=None):
 
 
 def txcl_z():
-    """TXCL Z: a drawn line 20 px below the label text (outside the 12 px clearance): no firing."""
-    return _txcl(20.0)
+    """TXCL Z: a drawn line 14 px below the label text (outside the 12 px clearance): no firing. P9r3b (Software Engineer
+    r3 FIX 2): 14 px with TXCL-B at 10 px brackets the rule value 12 (the pair 20 / 6 passed any value from 7 to 19)."""
+    return _txcl(14.0)
 
 
 def txcl_b():
-    """TXCL B: a drawn line 6 px below the label text (inside the 12 px rule (l) clearance; M1 s15r2 S3 F4 measured 10 px)."""
-    return _txcl(6.0)
+    """TXCL B: a drawn line 10 px below the label text (inside the 12 px rule (l) clearance; the M1 s15r2 S3 F4 measured
+    case). P9r3b (Software Engineer r3 FIX 2): was 6 px."""
+    return _txcl(10.0)
 
 
 def txcl_pre_z():
     """TXCL pre-change: the B plant with TEXT_LABEL_CLEAR_PX 0 (the K4 (i3) before P9r3) is silent."""
-    return _txcl(6.0, flags={"TEXT_LABEL_CLEAR_PX": 0.0})
+    return _txcl(10.0, flags={"TEXT_LABEL_CLEAR_PX": 0.0})
+
+
+def txcl_z2():
+    """TXCL Z2 (P9r3b, Software Engineer r3 FIX 1): the label text in the right margin column (outside the Axes window,
+    _inside_axes False) and a vertical drawn line of rail 10 px left of the text box inside the Axes: the margin
+    exemption holds, no firing."""
+    return _txcl(10.0, margin=True)
+
+
+def txcl_b2():
+    """TXCL B2 (P9r3b, Software Engineer r3 FIX 1, by deletion): the TXCL-Z2 plant with sc._inside_axes always True (the
+    margin exemption deleted): the rail fires once."""
+    return _txcl(10.0, margin=True, inside_deleted=True)

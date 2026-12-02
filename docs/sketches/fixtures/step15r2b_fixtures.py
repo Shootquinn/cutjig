@@ -82,8 +82,8 @@ def _k4(ctx, needle=None):
 def _rules(ctx):
     out = []
     for c in _subs(ctx):
-        sc.set_label_rules(c.spec)
-        out += sc.label_rule_issues(c)
+        with sc.label_rules(c.spec):   # P9r3b (Design Note 40 R1): the rules scoped, not left in the worker
+            out += sc.label_rule_issues(c)
     return out
 
 
@@ -725,3 +725,140 @@ def budget_b5():
     t = rec["free_space"]["stabilizer_ring"]["text"]
     rec["free_space"]["stabilizer_ring"]["text"] = [t[0] + 10.0, t[1]]
     return _res("BUDGET", [i for i in e.budget_issues(figs, "side_xz", spec) if "flagged free" in i], "")
+
+
+# ---------------------------------------------------------------- P9r3b (research/sean/cr_scratch/step1.5_engineer_revision_r3b.md)
+#   SUBNOTE  K4 reads the sub-artist note line (Designer r3 FIX W1).
+#   DRAW     DRAW-Z3, DRAW-B7: the label rules scoped by sketch_common.label_rules (Software Engineer r3 FIX 3, Design Note 40 R1).
+#   SLICE    checks_s4.slice_numbers reads one kerf datum (Loftsman LF1.5r3-1, Designer K1; Design Note 40 R2).
+#   K2-B8    drill.kerf_standoff_jig held to drill.head_length by its expr (Designer r3 FIX K2).
+
+def _subnote_drop(c, poses=None):
+    """The live drawing with the script's sub_note_lines append deleted: every figure text equal to a sub-artist note
+    line (sketch_common.sub_note_lines) removed at poses (every pose when None)."""
+    lines = {" ".join(t.split()) for t in sc.sub_note_lines(c.spec, c.P)}
+    for pose, fig in c.figs.items():
+        if poses is not None and pose not in poses:
+            continue
+        for ax in sc.real_figure(fig).axes:
+            for t in list(ax.texts):
+                if " ".join(t.get_text().split()) in lines:
+                    t.remove()
+    return c
+
+
+def _subnote(c):
+    return [i for i in _rules(c) if "(K4 sub note)" in i]
+
+
+def subnote_z():
+    """SUBNOTE Z: live S3 (one figure) and live S4 (figures carrier and liner): the -X wing note line printed once in
+    each figure that draws the wing: clean."""
+    return _res("SUBNOTE", _subnote(_live("s3")) + _subnote(_live("s4")), "S3 and S4: the sub-artist note line once per figure")
+
+
+def subnote_b():
+    """SUBNOTE B: live S3 with the sub_note_lines append deleted (the wing drawn, no text names it): fires once."""
+    return _res("SUBNOTE", _subnote(_subnote_drop(_live("s3"))), "")
+
+
+def subnote_b2():
+    """SUBNOTE B2: live S4 with the note line removed from figure 2 (pose liner) only: fires once."""
+    return _res("SUBNOTE", _subnote(_subnote_drop(_live("s4"), poses=("liner",))), "")
+
+
+def subnote_pre_z():
+    """SUBNOTE pre-change: the B plant with SUBNOTE_ON False (K4 before P9r3b reads no note line): silent."""
+    with _flags(sc, SUBNOTE_ON=False):
+        return subnote_b() | {"id": "SUBNOTE"}
+
+
+def _label_state(plant=False):
+    """DRAW-Z3 / DRAW-B7: k4, k4_np, leader_drawn_issues and leader_issues on the live S1, S2 and S4 specs (the specs
+    with label_with or label_poses; no figures), place_labels on a blank Axes with the S4 spec; then the patch guard
+    (builders.patched_callables over sketch_common and check_stack) and the contents of LABEL_WITH and LABEL_POSES.
+    plant: set_label_rules(S4 spec) called outside label_rules after the calls (the pre-P9r3b state every entry point
+    left). The dicts are cleared on exit, so the plant reaches no later control in the worker."""
+    import check_stack
+    from sketch_loader import Params, load_spec
+    b = sys.modules.get("builders") or __import__("builders")
+    P = Params()
+    mods = (sc, check_stack)
+    try:
+        before = set(b.patched_callables(mods))
+        s4 = None
+        for s in ("s1", "s2", "s4"):
+            spec = load_spec(SK / f"{s}_spec.yaml")
+            s4 = spec
+            c = sc.Ctx(P=P, spec=spec, figs={}, view=spec["view"])
+            sc.k4(c)
+            sc.k4_np(c)
+            sc.leader_drawn_issues(c)
+            sc.leader_issues(c)
+        fig, ax = sc.setup_figure("section_yz", "blank (label state)")
+        sc.place_labels(ax, s4, P)
+        if plant:
+            sc.set_label_rules(s4)
+        new = set(b.patched_callables(mods)) - before
+        state = {"LABEL_WITH": len(sc.LABEL_WITH), "LABEL_POSES": len(sc.LABEL_POSES)}
+    finally:
+        sc.LABEL_WITH.clear()
+        sc.LABEL_POSES.clear()
+    iss = [f"label rules left set: sketch_common.{k} ({n} entries; patch guard {'lists it' if f'sketch_common.{k}' in new else 'silent'})"
+           for k, n in state.items() if n or f"sketch_common.{k}" in new]
+    return _res("DRAW", iss, "LABEL_WITH and LABEL_POSES {} after every entry point; the patch guard lists neither")
+
+
+def draw_z3_label_rules():
+    """DRAW-Z3 (Software Engineer r3 FIX 3, Design Note 40 R1): every label-rule entry point leaves LABEL_WITH and
+    LABEL_POSES as it found them ({}): clean. Red on the pre-P9r3b code (k4 left the S4 rules set)."""
+    return _label_state()
+
+
+def draw_b7_label_rules():
+    """DRAW-B7: the DRAW-Z3 calls, then set_label_rules(S4 spec) outside label_rules: the dicts stay set and the patch
+    guard lists them (the P9r3-1 state that made DRAW-Z2 order-dependent)."""
+    return _label_state(plant=True)
+
+
+def _slice(kerf=None):
+    """SLICE: checks_s4.slice_numbers on the live keys (params drill.kerf_standoff set to kerf when given) judged for one
+    kerf datum: the kerf centre and the dome pole one iris.face_radius_core apart, and the dish the right way round
+    (the slice at r 50 not longer than on the axis, the surface stubs not shorter than the axis stubs)."""
+    import check_sketch as cs
+    from sketch_loader import Params
+    s4 = cs.load_module(SK / "checks_s4.py", "checks_s4")
+    P = Params()
+    if kerf is not None:
+        P.leaves["drill.kerf_standoff"] = dict(P.leaves["drill.kerf_standoff"], value=kerf)
+    n = s4.slice_numbers(P)
+    r_s = P.get("iris.face_radius_core")
+    iss = []
+    if abs(n["kerf_centre"] - n["dome_pole"] - r_s) > 0.01:
+        iss.append(f"kerf centre {n['kerf_centre']:.3f} - dome pole {n['dome_pole']:.3f} = {n['kerf_centre'] - n['dome_pole']:.3f}, "
+                   f"not iris.face_radius_core {r_s:.4f} (two kerf data)")
+    for a, b_, what in (("slice_min_surface", "slice_min_axis", "least slice"), ("stub_075_axis", "stub_075_surface", "0.75 m stub on the stop"),
+                        ("stub_axis", "stub_surface", "100 mm core stub on the carrier")):
+        if n[a] > n[b_] + 1e-9:
+            iss.append(f"{what}: {a} {n[a]:.3f} > {b_} {n[b_]:.3f} (dish inverted)")
+    return _res("SLICE", iss, f"one kerf datum: kerf centre {n['kerf_centre']:.3f}, pole {n['dome_pole']:.3f}; least slice "
+                              f"{n['slice_min_axis']:.2f} (axis) / {n['slice_min_surface']:.2f} (r 50)")
+
+
+def slice_z():
+    """SLICE Z (Design Note 40 R2): live keys: slice_numbers on the params kerf and pole (106.369 basis): clean. Red on the
+    P9r3 form (kerf centre from drill.kerf_standoff_jig 70, pole from params drill.dome_pole_offset)."""
+    return _slice()
+
+
+def slice_b():
+    """SLICE B: params drill.kerf_standoff set to the jig value 70 with drill.dome_pole_offset left at 34.93 (the P9r3
+    mixed form, LF1.5r3-1): kerf centre and pole 35.07 apart, the three dish pairs inverted: fires 4."""
+    return _slice(kerf=70.0)
+
+
+def k2_b8():
+    """K2-B8 (Designer r3 FIX K2): live overlay with drill.kerf_standoff_jig 71 (its expr drill.head_length kept): the
+    kerf line no longer follows the head top: K2 fires once. On the P9r3 overlay (no expr) the same edit passes K2."""
+    b = sys.modules.get("builders") or __import__("builders")
+    return b._k2_overlay({"drill.kerf_standoff_jig": 71})

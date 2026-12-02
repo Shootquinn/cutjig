@@ -30,6 +30,7 @@ full_only:   # P6j-swe 1: families whose least-time Z and B exceed 60 control-se
   DETT: "P9b: least-time Z a live S6 script build"
   HDEP: "P9b: least-time Z live S6 and S3 script builds (221.1 s loaded)"
   NODE: "P9b: least-time Z a live S6 script build (75.7 s loaded)"
+  SUBNOTE: "P9r3b: least-time Z a live S3 and S4 script build (SUBNOTE-Z 99.4 s at 12 jobs), B a live S4 build (SUBNOTE-B2 22.1 s after the cache, 98.7 s for SUBNOTE-B)"
 full_only_smoke:   # orchestrator ruling (P9b brief, 1.5 (h)): smoke controls run at the runs of record only
   S4-FULL: "long pole of --fast after P9i-swe 2 (159.1 s at 12 jobs, 204.2 s wall against 180 s); S4 drawing changes select it by family"
 fast:
@@ -245,3 +246,5 @@ fast:
   - SUPSP-B1
   - TXCL-Z   # 1.5 (h) P9r3 family (rule (l) text clearance, planted, no build)
   - TXCL-B
+  - SLICE-Z   # 1.5 (h) P9r3b family (one kerf datum in checks_s4.slice_numbers, no build)
+  - SLICE-B

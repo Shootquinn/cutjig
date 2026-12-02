@@ -211,7 +211,9 @@ def draw_plane_cc(ax, pz):
 
 def hidden_nodes(pz, spec):
     """P9r3 (M1 s15r2 S6 F5): "; <strut> bottom node hidden behind the outer barrel at u .., z_S .." for each strut drawn
-    in section_full whose bottom node lies inside the barrel silhouette (|u| < drill.tube_od / 2), from its spec ends."""
+    in section_full whose bottom node lies inside the barrel silhouette (|u| < drill.tube_od / 2), from its spec ends.
+    P9r3b (Designer r3 N2): the strut is named by its part name and node angles ("hanger strut (stand-in) 90-150"),
+    not its row id."""
     out = []
     for row in spec["features"]:
         if row.get("kind") != "strut" or FULL not in (row.get("axes") or []):
@@ -219,7 +221,8 @@ def hidden_nodes(pz, spec):
         e = row["ends"]["bottom"]
         u, z = pz.ev(e[1]), pz.zs(e[2])
         if abs(u) < pz.P.get("drill.tube_od") / 2:
-            out.append(f"; {row['id']} bottom node hidden behind the outer barrel at u {u:.1f}, z_S {z:.2f}")
+            ang = "-".join(row["id"].split("_")[1:])   # hanger_90_150 -> 90-150 (top node theta, bottom node theta)
+            out.append(f"; {row.get('name') or row['id']} {ang} bottom node hidden behind the outer barrel at u {u:.1f}, z_S {z:.2f}")
     return out
 
 

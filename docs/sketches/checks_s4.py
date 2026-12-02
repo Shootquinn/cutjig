@@ -84,10 +84,12 @@ def collar_top_formula(P):
 
 def slice_numbers(P):
     """Q10 and advance arithmetic (Designer 1.4 (a) sections 6, 9): least slice under F4, sliceable length of the 0.75 m
-    core, minimum core on the stop, stubs. All DERIVED from the keys; reported, never asserted."""
+    core, minimum core on the stop, stubs. All DERIVED from the keys; reported, never asserted. One kerf datum: kerf
+    centre and dome pole both from params (drill.kerf_standoff, drill.dome_pole_offset; Design Note 40 R2, SLICE-Z)."""
     g = P.get
     tip = g("stop.height_z")
-    kc = tip + g("drill.kerf_standoff_jig")   # P9r3 (Design Note 38 R3): kerf centre at the head top (params drill.kerf_standoff 106.369 to Step 4)
+    kc = tip + g("drill.kerf_standoff")   # P9r3b (Design Note 40 R2): params kerf and pole (106.369 basis) until Step 4c; the
+                                          # figure's kerf line alone reads drill.kerf_standoff_jig (head top, Design Note 38 R3)
     pole = tip + g("drill.dome_pole_offset")
     r_core = g("core.diameter_nominal") / 2
     r_s = g("iris.face_radius_core")

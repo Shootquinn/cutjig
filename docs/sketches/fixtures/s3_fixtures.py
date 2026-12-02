@@ -742,7 +742,7 @@ def _k4_expr(number):
                 r["label"] = None
                 for sub in r.get("sub_artists") or []:   # 1.4 P6: sub-artist labels (Designer P3a FIX 1) removed with the row's
                     if isinstance(r.get(sub), dict):
-                        r[sub] = {k: v for k, v in r[sub].items() if k != "label"}
+                        r[sub] = {k: v for k, v in r[sub].items() if k not in ("label", "note")}   # P9r3b: the note form (Designer r3 W1) goes with the label
 
     def m(fig, ax, axi, P, spec, stack, pid):
         ln = sc.tagged(ax)["span_lt"][0]
@@ -831,7 +831,7 @@ def _k4_one(fid, text_fn, axes=MAIN):
                 r["label"] = None
                 for sub in r.get("sub_artists") or []:   # 1.4 P6: sub-artist labels (Designer P3a FIX 1) removed with the row's
                     if isinstance(r.get(sub), dict):
-                        r[sub] = {k: v for k, v in r[sub].items() if k != "label"}
+                        r[sub] = {k: v for k, v in r[sub].items() if k not in ("label", "note")}   # P9r3b: the note form (Designer r3 W1) goes with the label
 
     def m(fig, ax, axi, P, spec, stack, pid):
         tgt = ax if axes == MAIN else axi
@@ -881,7 +881,7 @@ def k4_label_off_home():
                 r["label"] = None
                 for sub in r.get("sub_artists") or []:   # 1.4 P6: sub-artist labels (Designer P3a FIX 1) removed with the row's
                     if isinstance(r.get(sub), dict):
-                        r[sub] = {k: v for k, v in r[sub].items() if k != "label"}
+                        r[sub] = {k: v for k, v in r[sub].items() if k not in ("label", "note")}   # P9r3b: the note form (Designer r3 W1) goes with the label
     return s3_ctx(spec_mut=sm, mutate=m)
 
 
