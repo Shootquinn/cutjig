@@ -329,7 +329,7 @@ def build(P, spec, stack):
                "dashed radial ticks: gear teeth on the underside face (teeth face down); chain: slot lines, pinion axes"),
         (None, f"plan at pose {pid}; plan positions do not change with pose (z bands per pose in the checks)"),
         (None, f"lobed ring (pale fill between the drill bevel and the box tie ring): base r {P.get('ring.r_base'):g}, "
-               f"lobes to r {P.get('ring.lobe_r_out'):g} under the support boxes; its outline dashed under the nearer parts"),
+               f"lobes to r {P.get('ring.lobe_r_out'):g} under the support boxes"),   # P9d: outline clause removed (the lobes meet the base circle at one point each; no one-ring union outline)
     ]
     if pf.get("figure_note"):
         notes.append((None, pf["figure_note"].replace("; ", ";\n"), sc.NOTE_GID))

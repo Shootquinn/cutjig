@@ -539,18 +539,29 @@ def block_b():
         return _res("BLOCK", _k5(_live("s6"), "psru"), "")
 
 
-def block_b2():
-    """BLOCK B2 (premise): the drawn block widened to u +-112 (spec and drawing), across the cup wall r 110 to 118."""
+def _block_wide(hw):
     c = _live("s6")
     for r in c.spec["features"]:
         if r["id"] == "back_cap":
-            r["psru"] = dict(r["psru"], u=["-112", "112"])
+            r["psru"] = dict(r["psru"], u=[f"-{hw:g}", f"{hw:g}"])
     for fig in c.figs.values():
         for ax in fig.axes:
             for a in sc.tagged(ax).get("back_cap:psru", []):
                 xy = a.get_xy()
-                a.set_xy([(math.copysign(112.0, x) if abs(x) > 1 else x, y) for x, y in xy])
+                a.set_xy([(math.copysign(hw, x) if abs(x) > 1 else x, y) for x, y in xy])
     return _res("BLOCK", _k5(c, "R4 premise"), "")
+
+
+def block_b2():
+    """BLOCK B2 (premise): the drawn block widened to u +-112 (spec and drawing), across the cup wall r 110 to 118."""
+    return _block_wide(112.0)
+
+
+def block_b3():
+    """BLOCK B3 (premise, 1.5 (h) P9d, Topologist FIX TP1.5r2-1): the block widened to u +-125 (spec and drawing), across
+    the cup wall r 110 to 118 and between the columns of the 9 x 9 grid (u +-124.9, +-93.7): silent on the grid code,
+    2 overlaps (one per section Axes) on the exact path test."""
+    return _block_wide(125.0)
 
 
 def dett_z():

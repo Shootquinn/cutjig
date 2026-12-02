@@ -403,7 +403,8 @@ def build(P, spec, stack):
         (None, f"section C-C: plane x = 0 through the drill axis, the theta {g('pinion.angle')[0]:g} pinion pair (u > 0) and screw c at theta "
                f"{g('jackscrew.angle')[2]:g} (u = {g('jackscrew.pitch_radius') * check_stack.sind(g('jackscrew.angle')[2]):g}); viewer at +X, u = +Y right, z up (z_S plotted)"),
         (None, hatch_legend(spec, tuple(axes[x] for x in SECS if x in axes)), sc.LEGEND_GID),
-        (None, "\n".join([spec["figure_note"].replace("; ", ";\n")] + sc.key_mark_notes(spec, P)), sc.NOTE_GID),   # P9b (Designer r2 inputs R3): key-mark lines under the figure note
+    ] + [(None, t) for t in sc.key_mark_notes(spec, P)] + [   # P9d (Designer r2 re-check FIX D1): key-mark lines as their own note entries, before the figure note (as S1)
+        (None, spec["figure_note"].replace("; ", ";\n"), sc.NOTE_GID),
     ]
     for aid in [x for x in SECS if x in axes]:
         axes[aid]._sc_stub_at = stub_points(axes[aid], pz, spec)

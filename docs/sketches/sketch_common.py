@@ -1610,8 +1610,8 @@ def n1_prefilter(txy, anc, tu):
 
 DET_B = False   # DET-B plants True: candidate order tie-broken by hash(str), not candidate index
 SCORE_B = False   # SCORE-B plants True: an unplaceable label falls back to cands[0] (the least-score record kept)
-LEAST_CAP = True   # P9i-swe 2: a scored candidate's clause count stops at the held least score (exact argmin; False: full count)
-LEAST_EARLY = True   # P9i-swe 2: the least-score scan skips a candidate the first-firing judge failed once a score <= 1 is held (exact; False: the r2 full scan)
+# P9i-swe 2 (flags deleted at 1.5 (h) P9d, SWE r2 re-check NOTE 1): the least-score scan skips a candidate the first-firing
+# judge failed once a score <= 1 is held, and a scored candidate's clause count stops at the held least score (exact argmin)
 
 
 def placer_fingerprint(fig):
@@ -1970,12 +1970,12 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
                     for j, c_ in enumerate(cands[f]):
                         w_ = wanted(f, c_)
                         r_ = lc.fail(own(f), w_, c_[2]) or (col_fail(f, w_, c_[2]) if collinear and not _prem else None)
-                        if not r_ and LEAST_EARLY and best_ is not None and best_ <= 1:   # P9i-swe 2: a candidate the first-firing judge failed scores >= 1 and cannot beat best_ <= 1 at a later index
+                        if not r_ and best_ is not None and best_ <= 1:   # P9i-swe 2: a candidate the first-firing judge failed scores >= 1 and cannot beat best_ <= 1 at a later index
                             r1_ = fail1(f, w_, c_[2])
                             if r1_ is not None and r1_[0] == "K4 np" and not str(r1_[1]).startswith("(n1) pre-filter"):
                                 sc_.append((10 ** 6, j))   # not scored (bound >= 1 >= best_)
                                 continue
-                        sc_.append((1000 if r_ else len(np_fail(f, w_, c_[2], first=False, cap=best_ if (LEAST_CAP and best_ is not None) else None)), j))   # score: 1000 x an existing rule fails + clause firings
+                        sc_.append((1000 if r_ else len(np_fail(f, w_, c_[2], first=False, cap=best_)), j))   # score: 1000 x an existing rule fails + clause firings
                         best_ = sc_[-1][0] if best_ is None else min(best_, sc_[-1][0])
                     least = min(sc_)
                     pick = 0 if SCORE_B else least[1]
@@ -2030,7 +2030,6 @@ LABEL_FREE_ANCHORS = 8  # anchors judged per text position, nearest it first
 LABEL_FREE_PAD_PX = 3.0  # px of white kept round the text box (inside the Axes, off every area, line and text)
 LABEL_FREE_STEP = 1.0    # grid step in text lines
 LABEL_FREE_WRAP = True   # a label with no white-space position is tried once more on two lines (broken at " (" or the middle space)
-LABEL_FREE_VEC = True    # P9i-swe 2: white() over every grid position at once (False: the per-box loop of r2)
 
 
 def _free_space(ax, ctx, bad, order, cands, fixed, choice, pos, wh, renderer, fail1, issues, layout, own, texts, memo=None, hgt=None, line=None):
@@ -2076,35 +2075,8 @@ def _free_space(ax, ctx, bad, order, cands, fixed, choice, pos, wh, renderer, fa
     taken = [t.get_window_extent(renderer) for t in ax.texts if t.get_visible() and t.get_text().strip()]
     taken = [(e.x0, e.y0, e.x1, e.y1) for e in taken]
 
-    def white(b):
-        x0, y0, x1, y1 = b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad
-        if x0 < wb.x0 or x1 > wb.x1 or y0 < wb.y0 or y1 > wb.y1:
-            return False
-        if any(min(x1, o[2]) > max(x0, o[0]) and min(y1, o[3]) > max(y0, o[1]) for o in taken):
-            return False
-        k = np.nonzero((SX1 >= x0) & (SX0 <= x1) & (SY1 >= y0) & (SY0 <= y1))[0]
-        if any(_seg_box(tuple(SA[i]), tuple(SB[i]), (x0, y0, x1, y1)) for i in k):
-            return False
-        n = TEXT_AREA_GRID
-        G = np.asarray([(x0 + (x1 - x0) * i / (n - 1), y0 + (y1 - y0) * j / (n - 1)) for i in range(n) for j in range(n)])
-        Gd = None
-        for a, paths, bb, reg in areas:
-            if bb[1] < x0 or bb[0] > x1 or bb[3] < y0 or bb[2] > y1:
-                continue
-            if Gd is None:
-                Gd = Ti.transform(G)
-            cnt = np.zeros(len(Gd), dtype=int)
-            for pth in paths:
-                cnt += pth.contains_points(Gd)
-            m = cnt % 2 == 1
-            if reg is not None and m.any():
-                m = np.asarray([bool(m[i]) and reg.contains((float(Gd[i, 0]), float(Gd[i, 1]))) for i in range(len(Gd))])
-            if m.any() and (_clip_ok(a, ax, Gd) & m).any():
-                return False
-        return True
-
     def white_np(B):
-        """white() over boxes B (N x 4, display), the same tests vectorised (P9i-swe 2, the --fast cost): Axes window,
+        """White-space test over boxes B (N x 4, display), vectorised (P9i-swe 2; the per-box white() deleted at P9d): Axes window,
         texts, drawn segments (_seg_box: strict inside or an edge crossing, orient tolerance 1e-12), part areas on the
         TEXT_AREA_GRID samples (even-odd, clip region, Axes clip box)."""
         B = np.asarray(B, dtype=float).reshape(-1, 4)
@@ -2178,17 +2150,15 @@ def _free_space(ax, ctx, bad, order, cands, fixed, choice, pos, wh, renderer, fa
             return None, 0
         Q = Q[np.argsort(np.hypot(Q[:, 0] - C[0], Q[:, 1] - C[1]))][:LABEL_FREE_MAX]
         tried = 0
-        Wm = {}
-        if LABEL_FREE_VEC:
-            Wm["right"] = white_np(np.stack([Q[:, 0], Q[:, 1] - h / 2, Q[:, 0] + w, Q[:, 1] + h / 2], axis=1))
-            Wm["left"] = white_np(np.stack([Q[:, 0] - w, Q[:, 1] - h / 2, Q[:, 0], Q[:, 1] + h / 2], axis=1))
-            if not (Wm["right"].any() or Wm["left"].any()):
-                return None, 0   # early exit: no white box of this size in the Axes
+        Wm = {"right": white_np(np.stack([Q[:, 0], Q[:, 1] - h / 2, Q[:, 0] + w, Q[:, 1] + h / 2], axis=1)),
+              "left": white_np(np.stack([Q[:, 0] - w, Q[:, 1] - h / 2, Q[:, 0], Q[:, 1] + h / 2], axis=1))}
+        if not (Wm["right"].any() or Wm["left"].any()):
+            return None, 0   # early exit: no white box of this size in the Axes
         for qi, q in enumerate(Q):
             for side in ("right", "left"):   # right: the text runs right of q (ha left), its anchor left of q
-                box = (q[0], q[1] - h / 2, q[0] + w, q[1] + h / 2) if side == "right" else (q[0] - w, q[1] - h / 2, q[0], q[1] + h / 2)
-                if not (Wm[side][qi] if LABEL_FREE_VEC else white(box)):
+                if not Wm[side][qi]:
                     continue
+                box = (q[0], q[1] - h / 2, q[0] + w, q[1] + h / 2) if side == "right" else (q[0] - w, q[1] - h / 2, q[0], q[1] + h / 2)
                 ok_side = (AD[:, 0] < q[0] - 1.0) if side == "right" else (AD[:, 0] > q[0] + 1.0)
                 idx = [i for i in np.argsort(np.hypot(AD[:, 0] - q[0], AD[:, 1] - q[1])) if ok_side[i]][:LABEL_FREE_ANCHORS]
                 txy = tuple(map(float, Ti.transform([q])[0]))
@@ -5970,8 +5940,8 @@ BLOCK_ADMIT = True   # P9b (Designer r2 inputs R4): the block sub-artist admissi
 def block_sub_issues(ctx, ax, pose, prow, sub, blk, arts, own):
     """R4 block sub-artist (Designer r2 inputs section 1; S6 F8 PSRU): <sub>: {u: [a, b], z: [c, d], hatch} is one closed
     hatched rectangle under gid <row>:<sub>, its corners at the spec u (section frame) and z (z_A expr, plotted z_S)
-    within TOL_Z. Premise: the block lies inside the parent's bore at every z, i.e. no interior point of the block lies
-    in a drawn piece of the parent row."""
+    within TOL_Z. Premise: the block lies inside the parent's bore at every z: the block shrunk by TOL_Z on every side
+    overlaps no drawn piece of the parent row (exact path intersection, filled; P9d FIX TP1.5r2-1)."""
     import check_stack as _cs
     fid = prow["id"]
     names = ((ctx.stack or {}).get("poses", {}).get(pose, {}) or {}).get("vars_z_A", {})
@@ -5990,17 +5960,18 @@ def block_sub_issues(ctx, ax, pose, prow, sub, blk, arts, own):
     if len(P_) != 4 or any(min(math.hypot(w[0] - q[0], w[1] - q[1]) for q in P_) > TOL_Z for w in want):
         out.append(f"block {sub} on {fid}: drawn corners {[(round(float(q[0]), 2), round(float(q[1]), 2)) for q in P_]} against the spec "
                    f"u {u0:.2f} to {u1:.2f}, z {z0:.2f} to {z1:.2f} (R4)")
-    polys = [q for x in own for q in artist_polys(x) if len(q) >= 3]
-    n = 9
+    # 1.5 (h) P9d (Topologist FIX TP1.5r2-1): exact polygon overlap of the block shrunk by TOL_Z with every drawn piece
+    # of the parent (hidden copies excluded), in place of the 9 x 9 grid that missed a block across the cup wall
+    bp = MPath([(u0 + TOL_Z, z0 + TOL_Z), (u1 - TOL_Z, z0 + TOL_Z), (u1 - TOL_Z, z1 - TOL_Z), (u0 + TOL_Z, z1 - TOL_Z)], closed=True)
     hit = []
-    for i in range(n):
-        for j in range(n):
-            v = (u0 + TOL_Z + (u1 - u0 - 2 * TOL_Z) * i / (n - 1), z0 + TOL_Z + (z1 - z0 - 2 * TOL_Z) * j / (n - 1))
-            if any(_inside(v, q) for q in polys):
-                hit.append(v)
+    for q in (q for x in own for q in artist_polys(x) if len(q) >= 3):
+        Q = np.asarray(q, dtype=float)
+        if bp.intersects_path(MPath(np.vstack([Q, Q[:1]]), closed=True), filled=True):
+            hit.append(Q)
     if hit:
-        out.append(f"block {sub} on {fid}: {len(hit)} interior point(s) inside a drawn piece of {fid}, first "
-                   f"({hit[0][0]:.2f}, {hit[0][1]:.2f}) (R4 premise: the block lies in the parent's bore)")
+        out.append(f"block {sub} on {fid} (u {u0:.2f} to {u1:.2f}): overlaps {len(hit)} drawn piece(s) of {fid}, first u "
+                   f"{hit[0][:, 0].min():.2f} to {hit[0][:, 0].max():.2f}, z {hit[0][:, 1].min():.2f} to {hit[0][:, 1].max():.2f} "
+                   f"(R4 premise: the block lies in the parent's bore)")
     return out
 
 
