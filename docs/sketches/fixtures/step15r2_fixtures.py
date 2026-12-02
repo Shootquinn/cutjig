@@ -321,3 +321,53 @@ def m1px_b():
     """M1PX B (by deletion): the same round with M1_PERTURB False: the three side_drill_tip_up files are byte-identical,
     two issues, nothing written."""
     return _m1px(False)
+
+
+# ---------------------------------------------------------------- TXCL: K4 (i3) rule (l) text clearance (P9r3)
+
+def _txcl(gap_px, flags=None):
+    """P9r3 (M1 s15r2 S1 F4, S3 F4, S6 F4): a label text inside the Axes and a drawn line of row rail parallel to the
+    text box's bottom edge, gap_px below it (display px at the figure dpi, the saved scale)."""
+    from matplotlib.lines import Line2D
+    fig, ax = sc.setup_figure("plan_xy", "planted figure (i3 text clearance)")
+    ax.set_xlim(-20, 320)
+    ax.set_ylim(-20, 320)
+    from matplotlib.patches import Circle
+    sc.draw("boss", Circle((100, 100), 20, fill=False, edgecolor="k", zorder=5), ax)
+    a = ax.annotate("boss 40", xy=(114.14, 114.14), xytext=(260.0, 230.0), fontsize=sc.LABEL_FONTSIZE, zorder=sc.LEADER_ZORDER,
+                    annotation_clip=False, ha="center", va="center", arrowprops={"arrowstyle": "-", "linewidth": 0.5, "shrinkA": 0, "shrinkB": 0})
+    a.set_gid("label:boss")
+    fig.canvas.draw()
+    from matplotlib.text import Text
+    e = Text.get_window_extent(a, fig.canvas.get_renderer())   # the letters only (an Annotation's own extent includes its arrow)
+    y = float(ax.transData.inverted().transform([(e.x0, e.y0 - gap_px)])[0][1])
+    ln = Line2D([200, 320], [y, y], color="k", linewidth=1)
+    ln.set_gid("rail")
+    ax.add_line(ln)
+    fig.canvas.draw()
+    c = sc.Ctx(P=None, spec={"view": "plan_xy", "features": []}, figs={"plan": fig}, view="plan_xy", script_paths=[HERE / "step15r2_fixtures.py"])
+    c.leader_drawn = True
+    old = {k: getattr(sc, k) for k in (flags or {})}
+    try:
+        for k, v in (flags or {}).items():
+            setattr(sc, k, v)
+        iss = [m for m in sc.text_overlap_issues(c) if "(i3" in m]
+    finally:
+        for k, v in old.items():
+            setattr(sc, k, v)
+    return _res("TXCL", bool(iss), sc._summ(iss) if iss else f"gap {gap_px} px: no K4 i3 firing", len(iss))
+
+
+def txcl_z():
+    """TXCL Z: a drawn line 20 px below the label text (outside the 12 px clearance): no firing."""
+    return _txcl(20.0)
+
+
+def txcl_b():
+    """TXCL B: a drawn line 6 px below the label text (inside the 12 px rule (l) clearance; M1 s15r2 S3 F4 measured 10 px)."""
+    return _txcl(6.0)
+
+
+def txcl_pre_z():
+    """TXCL pre-change: the B plant with TEXT_LABEL_CLEAR_PX 0 (the K4 (i3) before P9r3) is silent."""
+    return _txcl(6.0, flags={"TEXT_LABEL_CLEAR_PX": 0.0})

@@ -209,6 +209,20 @@ def draw_plane_cc(ax, pz):
         ax.text(-a, s * L, "C", ha="right", va="center", fontsize=sc.LABEL_FONTSIZE)
 
 
+def hidden_nodes(pz, spec):
+    """P9r3 (M1 s15r2 S6 F5): "; <strut> bottom node hidden behind the outer barrel at u .., z_S .." for each strut drawn
+    in section_full whose bottom node lies inside the barrel silhouette (|u| < drill.tube_od / 2), from its spec ends."""
+    out = []
+    for row in spec["features"]:
+        if row.get("kind") != "strut" or FULL not in (row.get("axes") or []):
+            continue
+        e = row["ends"]["bottom"]
+        u, z = pz.ev(e[1]), pz.zs(e[2])
+        if abs(u) < pz.P.get("drill.tube_od") / 2:
+            out.append(f"; {row['id']} bottom node hidden behind the outer barrel at u {u:.1f}, z_S {z:.2f}")
+    return out
+
+
 def stub_points(ax, pz, spec):
     """1.5 (d) P6c (Designer P6j-des 1.3, P6j-swe 4.3): {callout: {target: (u, z_S)}}: the point stub_at names on each
     leaders_to row's drawn ink, [u, z_A] expressions or {frac} along the target's two-point Line2D. The placer puts it
@@ -322,6 +336,10 @@ def draw_inset_row(ax, pz, row):
     if fid in ("drill_bevel", "iris_bevel"):
         sc.draw(fid, Circle((0, 0), P.get("gear.heel_tip_r"), **kw), ax)
         return
+    if fid == "top_tie_plate":   # P9r3 (M1 s15r2 S6 F6): the box tie ring as its annulus, inner edge r tie_plate_r_in drawn (was the r_out circle)
+        ro, ri = P.get("frame_upper.tie_plate_r_out"), P.get("frame_upper.tie_plate_r_in")
+        sc.draw(fid, Annulus((0, 0), ro, ro - ri, **kw), ax)
+        return
     if fid == "ring":   # ring plate annulus, bore to r_base, as S2 (lobes, ears and housings are their own rows)
         sc.draw(fid, Annulus((0, 0), P.get("ring.r_base"), P.get("ring.r_base") - P.get("ring.clearance_bore") / 2, **kw), ax)
         return
@@ -405,7 +423,7 @@ def build(P, spec, stack):
         (None, hatch_legend(spec, tuple(axes[x] for x in SECS if x in axes)), sc.LEGEND_GID),
     ] + [(None, t) for t in sc.key_mark_notes(spec, P)] + [   # P9d (Designer r2 re-check FIX D1): key-mark lines as their own note entries, before the figure note (as S1)
         (None, spec["figure_note"].replace("; ", ";\n"), sc.NOTE_GID),
-    ]
+    ] + ([(None, (spec["figure_note_drawn"] + "".join(hidden_nodes(pz, spec))).replace("; ", ";\n"))] if spec.get("figure_note_drawn") else [])   # P9r3 (brief item 5, S6 F5)
     for aid in [x for x in SECS if x in axes]:
         axes[aid]._sc_stub_at = stub_points(axes[aid], pz, spec)
     for aid in [x for x in (MAIN, FULL, PLAN, DET) if x in axes]:

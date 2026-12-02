@@ -7,6 +7,7 @@
   "[section] capture_end/drill_coupling_c: no annotation label:drill_coupling_c",
   "[section] capture_end/drill_flange: no annotation label:drill_flange",
   "[section] capture_end/iris_bevel: no annotation label:iris_bevel",
+  "[section] capture_end/iris_coupling_c: no annotation label:iris_coupling_c",
   "[section] capture_end/iris_pinion_c: no annotation label:iris_pinion_c",
   "[section] capture_end/motor17_c: no annotation label:motor17_c",
   "[section] capture_end/motor23_c: no annotation label:motor23_c",

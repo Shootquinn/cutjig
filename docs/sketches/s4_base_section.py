@@ -193,7 +193,7 @@ def build(P, spec, stack):
                    "dashed: slit ticks behind the plane, receiver thread root lines, the -X wing of the wing nut (behind its own body),\n"
                    "sweep r lines, edges behind an unsectioned outline; dash-dot: cutter stop and kerf-centre lines"),
             (None, spec["figure_note"].replace("; ", ";\n"), sc.NOTE_GID),
-        ] + [(None, t) for t in sc.label_poses_notes(spec, pid)]   # P9b (Designer r2 inputs R2): labelled elsewhere
+        ] + [(None, t) for t in sc.label_poses_notes(spec, pid)] + [(None, t) for t in sc.sub_note_lines(spec, P, pid)]   # P9b (Designer r2 inputs R2): labelled elsewhere; P9r3 (M1 s15r2 S4 F2): the -X wing in the note
         for aid, a in axes.items():
             sc.place_plan_labels(a, sc.axes_context(ctx, aid), pid, margin=True, stack_pose=pzs[pid].feats,
                                  notes=notes if aid == MAIN else (), edge_leaders=True, collinear=True)

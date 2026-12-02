@@ -87,7 +87,7 @@ def slice_numbers(P):
     core, minimum core on the stop, stubs. All DERIVED from the keys; reported, never asserted."""
     g = P.get
     tip = g("stop.height_z")
-    kc = tip + g("drill.kerf_standoff")
+    kc = tip + g("drill.kerf_standoff_jig")   # P9r3 (Design Note 38 R3): kerf centre at the head top (params drill.kerf_standoff 106.369 to Step 4)
     pole = tip + g("drill.dome_pole_offset")
     r_core = g("core.diameter_nominal") / 2
     r_s = g("iris.face_radius_core")

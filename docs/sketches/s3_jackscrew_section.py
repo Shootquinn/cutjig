@@ -430,7 +430,7 @@ def build(P, spec, stack):
                "dash-dot: nut stations at start and park; red: loads and the S3-2 span; dashed: hidden edges (inside an unsectioned outline), thread root inside screw c"),
         (None, AXIAL_LOOP_NOTE),
         (None, spec["figure_note"].replace("; ", ";\n"), sc.NOTE_GID),
-    ]
+    ] + [(None, t) for t in sc.sub_note_lines(spec, P, pid)]   # P9r3 (M1 s15r2 S3 F5): the -X wing in the note
     sc.place_plan_labels(ax, sctx, pid, margin=True, stack_pose=pz.feats, notes=notes, edge_leaders=True, collinear=True)   # 1.4 (h) r2 (Design Notes 35 R1)
     _inset_right_of_labels(fig, ax, axi)
     sc.place_plan_labels(axi, ictx, pid, margin=True, stack_pose=pz.feats, edge_leaders=True, collinear=True)

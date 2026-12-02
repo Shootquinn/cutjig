@@ -573,7 +573,7 @@ features:
   section_true_note: 'true section in S4, S1 and S3 (Designer P3a O4: follows from the S4-c fits Sean adopted; X1 class); revolve half-profile from build_parts/nut.py (relief bore r nut.relief_r over nut.relief_z to the pocket floor; skirt rim nut.skirt_rim then a slope to the body, Loftsman P3b FIX 3, 4)'
   plane_cuts: [{piece: pocket_rim, side: +u, theta: 180 / wingnut.wing_count, reason: 'washer window at theta 180 / wingnut.wing_count + 360 / nut.washer_window_count * k = 90 (k 0) lies on the plane, u = +Y: build_parts/nut.py box_at(90, r_pk - 1, r_body + 1, nut.washer_window_width / 2, z_pu, z_pu + pd) removes the +u pocket rim over r 70.90 to 84.14, z 145.59 to 146.39; theta 270 is solid (windows at 210, 330 are 60 deg off) (Loftsman P3b FIX 2; Designer rules the form at P2r, the alternative is the rim drawn with a drafting reason)'}]
   sub_artists: [wing]
-  wing: {u: [-wingnut.wing_thickness / 2, wingnut.wing_thickness / 2], z: [collar_top - collar.top_above_plate - wingnut.wing_root_width, collar_top - collar.top_above_plate], x_band: [-wingnut.span / 2, -wingnut.body_od / 2], style: 'hidden: dashed outline over the whole extent, unfilled (occluded by the row''s own body and plate, Designer P3a D3)', label: {text: '-X wing (behind), span', key: wingnut.span, fmt: .0f, source: 'Designer P3a FIX 4: the leader lands outside the carrier outline'}, admission: 'P3a O3 (Topologist signs at (c)); P5f (Topologist F2, Designer D-c1, N1): (i) dashed, unfilled and unhatched; (ii) drawn u and z extents equal the spec within 0.05; (iii) every drawn edge covered over its whole z extent (gaps > 0.05 fail) by the z bands of this row''s section_true revolve pieces (plane_cuts ignored) with r_out > max |u| of the edge and r_out <= -x_band[1], premise asin(max |u| / r_in) < 45 deg for every occluder read (plane_cuts at theta 90 / 270, K8 lint); Bs: wing solid, wing hatched, wing u at 9, x_band deleted, plate and body pieces deleted, relief deleted, wing u +-90, x_band near end -70, wing u +-60', source: 'Designer 1.4 (a) section 2 row wingnut; Designer P3a O3 ruling (Sean: wings drawn beyond, Design Notes 34)'}
+  wing: {u: [-wingnut.wing_thickness / 2, wingnut.wing_thickness / 2], z: [collar_top - collar.top_above_plate - wingnut.wing_root_width, collar_top - collar.top_above_plate], x_band: [-wingnut.span / 2, -wingnut.body_od / 2], style: 'hidden: dashed outline over the whole extent, unfilled (occluded by the row''s own body and plate, Designer P3a D3)', note: {template: '-X wing of the wing nut: dashed, behind the plane, span {wingnut.span:.0f}', keys: [wingnut.span], source: 'P9r3 (M1 s15r2 S3 F5): labelled in the figure note (the leader crossed the keep-out line, the collet lip and the core); was label -X wing (behind), span (Designer P3a FIX 4)'}, admission: 'P3a O3 (Topologist signs at (c)); P5f (Topologist F2, Designer D-c1, N1): (i) dashed, unfilled and unhatched; (ii) drawn u and z extents equal the spec within 0.05; (iii) every drawn edge covered over its whole z extent (gaps > 0.05 fail) by the z bands of this row''s section_true revolve pieces (plane_cuts ignored) with r_out > max |u| of the edge and r_out <= -x_band[1], premise asin(max |u| / r_in) < 45 deg for every occluder read (plane_cuts at theta 90 / 270, K8 lint); Bs: wing solid, wing hatched, wing u at 9, x_band deleted, plate and body pieces deleted, relief deleted, wing u +-90, x_band near end -70, wing u +-60', source: 'Designer 1.4 (a) section 2 row wingnut; Designer P3a O3 ruling (Sean: wings drawn beyond, Design Notes 34)'}
   label: null   # 1.4 P6: the sweep label is on row wingnut_sweep (TP1.4-2)
   neighbours:
   - {id: washer, class: C, source: "S4-c: washer in the pocket, three press pads (contact class P, ASSEMBLY.md; as s4_spec.yaml)"}
@@ -830,7 +830,7 @@ features:
   axis: Z
   projection: rectangle
   keys: [jackscrew.nut_length, jackscrew.nut_flange_od, jackscrew.nut_body_od, jackscrew.nut_flange_thickness, jackscrew.nominal, jackscrew.pitch_radius, jackscrew.angle, ring.thickness, ring.nut_screw_pcd, ring.nut_screw_shoulder_d, ring.nut_float]
-  label_at: {x: -150, z: 1410}
+  label_at: {x: -145, z: 1410}   # P9r3 (M1 s15r2 S3 F4): 12 px clear of the S3-2 span line at u -155 (was x -150, 10 px)
   z_rule: {z_min: nut_z - jackscrew.nut_length / 2, z_max: nut_z + jackscrew.nut_length / 2}
   place: {r_in: jackscrew.pitch_radius, theta: 'jackscrew.angle[2]', half_width: jackscrew.nut_flange_od / 2, footprint: round}
   neighbours:
@@ -1270,7 +1270,7 @@ features:
   axis: null
   projection: rectangle
   keys: [jackscrew.anchor_z, jackscrew.anchor_allowance, jackscrew.anchor_block_width, jackscrew.anchor_bearing_od, jackscrew.pitch_radius, jackscrew.angle, jackscrew.anchor_shoulder_bore, jackscrew.anchor_cover_bore, jackscrew.anchor_bearing_z, jackscrew.anchor_bearing_width]
-  label_at: {x: -183, z: 1015}
+  label_at: {x: -181, z: 1015}   # P9r3 (TXCL): 12 px clear of the standoffs at u -186.8 (was x -183, 8.7 px)
   z_rule: {z_min: jackscrew.anchor_z, z_max: jackscrew.anchor_z + jackscrew.anchor_allowance}
   place: {r_in: jackscrew.pitch_radius - jackscrew.anchor_block_width / 2, r_out: jackscrew.pitch_radius + jackscrew.anchor_block_width / 2, theta: 'jackscrew.angle[2]', half_width: jackscrew.anchor_block_width / 2, footprint: radial}
   neighbours:
@@ -2024,7 +2024,7 @@ features:
   axis: Z
   projection: line
   keys: [liftload.f_bind, liftmotor.holding_torque, jackscrew.lead, jackscrew.thread_mu]
-  label_at: {x: -150, z: 1440}
+  label_at: {x: -145, z: 1440}   # P9r3 (M1 s15r2 S3 F4): 12 px clear of the S3-2 span line (was x -150)
   z_rule: {z_min: nut_z + ring.nut_housing_height / 2, z_max: nut_z + ring.nut_housing_height / 2 + ring.nut_housing_height}
   label: {text: 'screw c per screw:', key: liftload.f_bind, fmt: .0f, value_from: s3_checks.load_cases, cases: [[static, compression static], [capture_lift, capture], [retract_bind, 'retract (F_bind {liftload.f_bind})'], [stall_up, stall up], [stall_down, tension stall down (opposed arrows under the nut)]], suffix: N}
   neighbours: []

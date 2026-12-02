@@ -499,10 +499,10 @@ features:
     axis: Z
     projection: rectangle
     keys: [drill.tube_od, drill.length, drill.head_length]
-    label_at: {x: 93, dz: 328.5, ref: z_min}
+    label_at: {x: 96, dz: 328.5, ref: z_min}   # P9r3 (K4 i3 rule (l) text clearance, TXCL): 12 px clear of the keep-out line at 86.2 (was x 93, 10 px), text on two lines
     z_rule: {z_min: head_top, z_max: drill_top}
     place: {r_in: 0, theta: 0, half_width: drill.tube_od / 2, footprint: round}
-    label: {text: tube OD, key: drill.tube_od, fmt: .1f}
+    label: {text: "tube\nOD", key: drill.tube_od, fmt: .1f}   # P9r3 (TXCL): two lines, 12 px clear of the keep-out line and screw b (one line 114 px in 127 px)
     neighbours:
     - {id: back_cap, class: G, g_min: 0, source: 'socket mouth at drill_top: the barrel end in the socket D152.60 x 10 (bond, 6 dowels) is row barrel_socket_end in S6, not drawn in S1 (1.5 (d) P6; s6_spec drill_tube|back_cap G 0)'}
     - {id: stabilizer_ring, class: N, source: rollers between barrel and ring (S6)}
@@ -1198,7 +1198,7 @@ features:
     z_rule: {z_min: tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2, z_max: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2}
     place: {r_in: 0, theta: 0, half_width: stabilizer.ring_od / 2, footprint: round}
     section: [stabilizer.ring_id / 2, stabilizer.ring_od / 2]   # 1.5 (c) p5f-B: the bore r 100 from the existing keys, as s3_spec.yaml (the shape text r 100 to 165)
-    label: {text: stabilizer ring at tip +, key: stabilizer.position_above_tip, fmt: .1f}
+    label: {text: "stabilizer\nring at\ntip +", key: stabilizer.position_above_tip, fmt: .1f}   # P9r3 (M1 s15r2 S1 F4; TXCL): three lines, so the white-space placer fits it 12 px clear between the keep-out line and screw a (one wrapped line pair 99 px in 127 px)
     label_budget: 128   # 1.5 (d) P6d (Designer P6k-des 1; Software Engineer value): judge calls before the judge-off choice (NP_BUDGET 64)
     neighbours:
     - {use: s1_5b_base}

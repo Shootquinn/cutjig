@@ -243,3 +243,5 @@ fast:
   - M1PXK-B
   - SUPSP-Z
   - SUPSP-B1
+  - TXCL-Z   # 1.5 (h) P9r3 family (rule (l) text clearance, planted, no build)
+  - TXCL-B

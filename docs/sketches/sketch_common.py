@@ -434,6 +434,22 @@ def sub_label_rows(spec):
     return out
 
 
+def sub_note_lines(spec, P, pose=None):
+    """P9r3 (M1 s15r2 S3 F5, S4 F2): figure-note lines of declared sub-artists labelled in the note: a sub-artist block
+    {note: {template, keys}} prints label_template_text in the figure notes (the -X wing of the wing nut, whose leader
+    would run inside the carrier or the core). Rows outside the pose (applies) give none."""
+    out = []
+    for r in (spec or {}).get("features", []):
+        if pose is not None and not applies(r, pose):
+            continue
+        for sub in r.get("sub_artists") or []:
+            blk = r.get(sub)
+            nt = blk.get("note") if isinstance(blk, dict) else None
+            if nt:
+                out.append(label_template_text(nt, P))
+    return out
+
+
 def sub_label_issues(ctx, ax, sr, ann):
     """1.4 P6 (Designer P3a FIX 1), the K4 reader of a sub-artist label (sr from sub_label_rows; ann the Text gid
     label:<row>:<sub> or None): (s1) the annotation exists; (s2) a template label prints label_template_text exactly and
@@ -2027,7 +2043,8 @@ LABEL_FREE = True   # 1.5 (h) r2: a label with no clean margin candidate is sear
 LABEL_FREE_VIEWS = ("section_yz", "section_xz", "side_xz")
 LABEL_FREE_MAX = 2500   # text positions tried per label, nearest the target's ink first
 LABEL_FREE_ANCHORS = 8  # anchors judged per text position, nearest it first
-LABEL_FREE_PAD_PX = 3.0  # px of white kept round the text box (inside the Axes, off every area, line and text)
+LABEL_FREE_PAD_PX = 12.0  # px of white kept round the text box (inside the Axes, off every area, line and text); P9r3: rule (l) 12 px
+                          # (M1 s15r2 S1 F4, S3 F4, S6 F4: free-placed text 3 to 10 px from an outline; was 3.0; TXCL)
 LABEL_FREE_STEP = 1.0    # grid step in text lines
 LABEL_FREE_WRAP = True   # a label with no white-space position is tried once more on two lines (broken at " (" or the middle space)
 
@@ -5444,6 +5461,8 @@ def _text_area_issues(name, fig, tx):
 
 TEXT_LINE_OFF = False   # 1.5 (h) r2 (M1 s15r1 S2 F1): True is the pre-change K4 (i) (TXL-B silent)
 TEXT_LINE_PX = 0.0      # (i3) a drawn part line within this of a label's text box (px, box shrunk by TEXT_TOL_PX) runs through it
+TEXT_LABEL_CLEAR_PX = 12.0   # P9r3 (TXCL; M1 s15r2 S1 F4, S3 F4, S6 F4): rule (l) clearance of a label text (gid label:) inside its
+                             # Axes from every drawn part line, saved-scale px (Design Note 35 R1); TXCL-B by deletion: 0.0
 
 
 def _text_line_issues(name, fig, tx):
@@ -5457,15 +5476,29 @@ def _text_line_issues(name, fig, tx):
         if ax is None or t not in ax.texts:
             continue
         g = t.get_gid() or ("label:" + repr(t.get_text().splitlines()[0][:40]))
-        for row in text_line_rows(ax, e):
+        through = text_line_rows(ax, e)
+        for row in through:
             out.append(f"{name}/{g[len('label:'):]}: a drawn line of {row} runs through the label text (i3)")
+        if TEXT_LABEL_CLEAR_PX > 0 and (t.get_gid() or "").startswith("label:") and _inside_axes(ax, e):
+            for row in text_line_rows(ax, e, px=TEXT_LABEL_CLEAR_PX + TEXT_TOL_PX):
+                if row not in through:
+                    out.append(f"{name}/{g[len('label:'):]}: a drawn line of {row} lies within {TEXT_LABEL_CLEAR_PX:g} px of the label text "
+                               f"(i3, rule (l) text clearance)")
     return out
 
 
-def text_line_rows(ax, e):
+def _inside_axes(ax, e):
+    """P9r3 (TXCL): the text box e (display) lies inside the Axes window: a label placed in the Axes (white space or
+    label_at), not in a margin column."""
+    w = ax.get_window_extent()
+    return e.x0 >= w.x0 and e.x1 <= w.x1 and e.y0 >= w.y0 and e.y1 <= w.y1
+
+
+def text_line_rows(ax, e, px=None):
     """(i3) Rows of ax whose drawn line meets the display box e (a window extent; shrunk by TEXT_TOL_PX, grown by
-    TEXT_LINE_PX). Also the scripts' tag placer test (s2_plan._tags)."""
-    box = (e.x0 + TEXT_TOL_PX - TEXT_LINE_PX, e.y0 + TEXT_TOL_PX - TEXT_LINE_PX, e.x1 - TEXT_TOL_PX + TEXT_LINE_PX, e.y1 - TEXT_TOL_PX + TEXT_LINE_PX)
+    TEXT_LINE_PX, or by px when given: P9r3 rule (l) text clearance). Also the scripts' tag placer test (s2_plan._tags)."""
+    g_ = TEXT_LINE_PX if px is None else px
+    box = (e.x0 + TEXT_TOL_PX - g_, e.y0 + TEXT_TOL_PX - g_, e.x1 - TEXT_TOL_PX + g_, e.y1 - TEXT_TOL_PX + g_)
     clip = ax.get_window_extent()
     hit = []
     for a in artists(ax):
@@ -5962,7 +5995,10 @@ def block_sub_issues(ctx, ax, pose, prow, sub, blk, arts, own):
                    f"u {u0:.2f} to {u1:.2f}, z {z0:.2f} to {z1:.2f} (R4)")
     # 1.5 (h) P9d (Topologist FIX TP1.5r2-1): exact polygon overlap of the block shrunk by TOL_Z with every drawn piece
     # of the parent (hidden copies excluded), in place of the 9 x 9 grid that missed a block across the cup wall
-    bp = MPath([(u0 + TOL_Z, z0 + TOL_Z), (u1 - TOL_Z, z0 + TOL_Z), (u1 - TOL_Z, z1 - TOL_Z), (u0 + TOL_Z, z1 - TOL_Z)], closed=True)
+    # P9r3 (Design Note 38 R2, TP1.5r2-1 repeat): the first vertex repeated, as for the parent pieces; with closed=True the
+    # last vertex becomes CLOSEPOLY and its coordinates are dropped (4 vertices lost the u0 edge)
+    bp = MPath([(u0 + TOL_Z, z0 + TOL_Z), (u1 - TOL_Z, z0 + TOL_Z), (u1 - TOL_Z, z1 - TOL_Z), (u0 + TOL_Z, z1 - TOL_Z),
+                (u0 + TOL_Z, z0 + TOL_Z)], closed=True)
     hit = []
     for q in (q for x in own for q in artist_polys(x) if len(q) >= 3):
         Q = np.asarray(q, dtype=float)
@@ -8898,6 +8934,10 @@ def _dedupe(bs, eps):
     return out
 
 
+STRUT_HIDDEN_LS = (0, (10.0, 3.0))   # P9r3 (M1 s15r2 S6 F5): a strut's hidden run long-dashed, apart from the "--" of hidden
+                                     # edges and the "oo" sleeve hatch it crosses (was "--")
+
+
 def depth_split(sctx, ax, pose, cut):
     """Renderer of the depth convention: each beyond area artist and each stand-in strut Line2D in this section Axes is
     replaced by pieces split where the hidden state ((i) or (ii)) changes, each piece solid or dashed by its state
@@ -8940,8 +8980,8 @@ def depth_split(sctx, ax, pose, cut):
                 ys = [za, zb] + [v[1] for q in quads for v in q[0]]
                 box = (min(xs) - RENDER_MARGIN, max(xs) + RENDER_MARGIN, min(ys) - RENDER_MARGIN, max(ys) + RENDER_MARGIN)
                 hidr, visr = region_split(quads, box)
-                cp = Line2D(list(a.get_xdata()), list(a.get_ydata()), color=a.get_color(), linewidth=a.get_linewidth(), linestyle="--",
-                            zorder=a.get_zorder())
+                cp = Line2D(list(a.get_xdata()), list(a.get_ydata()), color=a.get_color(), linewidth=a.get_linewidth(),
+                            linestyle=STRUT_HIDDEN_LS, zorder=a.get_zorder())
                 cp._sc_hidden_copy = True
                 cp._sc_depth = True
                 cp._sc_depth_iv = hid_iv

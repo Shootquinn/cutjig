@@ -333,11 +333,13 @@ def m1pxk_b():
 
 def m1pxk_pre_z():
     """M1PXK pre-change: the B plant saved by m1_save with M1PX_K False returns no issue."""
+    import os
     import tempfile
     import check_sketch as cs
-    with _flags(cs, M1PX_K=False):
-        d = Path(tempfile.mkdtemp(prefix="m1pxk_"))
-        iss = cs.m1_save(_m1pxk_plant(), d / "p.png", "planted-token")
+    # P9r3 (Software Engineer r2c NOTE 2): under the harness temp root (the run's per-control folder), removed on exit
+    root = os.environ.get(cs.RUN_TMP_ENV) or tempfile.gettempdir()
+    with _flags(cs, M1PX_K=False), tempfile.TemporaryDirectory(prefix="m1pxk_", dir=root) as d:
+        iss = cs.m1_save(_m1pxk_plant(), Path(d) / "p.png", "planted-token")
     return _res("M1PXK", iss, "M1PX_K False: no issue")
 
 
@@ -562,6 +564,30 @@ def block_b3():
     the cup wall r 110 to 118 and between the columns of the 9 x 9 grid (u +-124.9, +-93.7): silent on the grid code,
     2 overlaps (one per section Axes) on the exact path test."""
     return _block_wide(125.0)
+
+
+def _block_piece(pts):
+    """A drawn back_cap piece (closed Polygon under gid back_cap) planted in every S6 Axes that holds back_cap:psru."""
+    from matplotlib.patches import Polygon
+    c = _live("s6")
+    for fig in c.figs.values():
+        for ax in fig.axes:
+            if sc.tagged(ax).get("back_cap:psru"):
+                sc.draw("back_cap", Polygon(pts, closed=True, fill=False, edgecolor="k"), ax)
+    return _res("BLOCK", _k5(c, "R4 premise"), "")
+
+
+def block_b4():
+    """BLOCK B4 (P9r3, Design Note 38 R2, Topologist TP1.5r2-1 repeat): a back_cap lug at u -112 to -95, z 1120 to 1130
+    (z_S), across only the block's u0 edge: silent on the 4-vertex closed block path (CLOSEPOLY drops the u0 edge), 2
+    overlaps (one per section Axes) with the first vertex repeated."""
+    return _block_piece([(-112, 1120), (-95, 1120), (-95, 1130), (-112, 1130)])
+
+
+def block_b5():
+    """BLOCK B5 (P9r3, Design Note 38 R2): a back_cap piece wholly inside the block, u -98 to -90, z 1120 to 1130 (z_S),
+    in its upper-left half: silent on the 4-vertex path (containment read the triangle (u0, z0), (u1, z0), (u1, z1))."""
+    return _block_piece([(-98, 1120), (-90, 1120), (-90, 1130), (-98, 1130)])
 
 
 def dett_z():
