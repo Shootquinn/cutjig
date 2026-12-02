@@ -259,6 +259,7 @@ def draw_pose(P, spec, stack, pose):
     if spec.get("figure_note"):
         notes.append((None, spec["figure_note"], sc.NOTE_GID))
 
+    sc.side_restack(spec, ax, feats)   # P9r4 (Design Note 41 R2, M1 s15r3 S1 F1): the nearer part on top, the hidden part dashed
     sc.finish_axes(ax)
     # 1.5 (d) P6c (P6j-swe 2.2, column alternative signed by the Designer P6j-des 1.9): the section placer (both columns,
     # predicted legs, the judge with the side_xz budget); the park lift-stroke note is a free note (no anchored notes there)

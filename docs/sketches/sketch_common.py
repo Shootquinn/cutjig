@@ -8421,6 +8421,7 @@ def k8(ctx):
                 if pr.get("pred") == "outboard" and pr.get("frame") == "radial" and id(pr) not in bad:
                     issues.append(f"{fid} outboard of {pr.get('of')}: spec error, frame radial needs plan_xy (view {ctx.view})")
                     bad.add(id(pr))
+    issues += side_extent_issues(ctx)   # P9r4 (Design Note 41 R2): side extent by pose (SIDEXT)
     for pose, fig in ctx.figs.items():
         ax = fig.axes[0]
         n += 1
@@ -8428,6 +8429,7 @@ def k8(ctx):
             issues.append(f"{pose}: axis inverted (x {ax.xaxis_inverted()}, y {ax.yaxis_inverted()})")
         if ctx.stack is not None:
             issues += depth_issues(ctx, ax, pose)   # P9b (Topologist P9i-top 4): section convention (3) by depth
+            issues += strut_px_issues(ctx, ax, pose)   # P9r4 (Design Note 41 R1): strut hidden run in pixels (HDPX)
             issues += node_issues(ctx, ax, pose)   # P9b (Topologist P9i-top 5): strut node on a drawn partner line
         for fid, row in rows.items():
             if not applies(row, pose) or row.get("body_out"):   # 1.5 (c) P5f2 (Designer N1): body not drawn in this Axes
@@ -8992,6 +8994,15 @@ def _dedupe(bs, eps):
 
 STRUT_HIDDEN_LS = (0, (10.0, 3.0))   # P9r3 (M1 s15r2 S6 F5): a strut's hidden run long-dashed, apart from the "--" of hidden
                                      # edges and the "oo" sleeve hatch it crosses (was "--")
+STRUT_SPLIT = True   # P9r4 (Design Note 41 R1, M1 s15r3 S6 F1): each hidden run its own dashed Line2D from the break at the
+                     # occluder face (HDPX-B3: False, the r4 form: one node-to-node copy dashed from the top node)
+
+
+def strut_hidden_style(at_break):
+    """Line style of a strut's hidden run: STRUT_HIDDEN_LS; a run that starts at a break with a visible run opens on its
+    gap (dash offset = the dash length), so the solid run ends at the occluder face and the dashes start one gap later."""
+    off, seq = STRUT_HIDDEN_LS
+    return (seq[0], seq) if at_break else (off, seq)
 
 
 def depth_split(sctx, ax, pose, cut):
@@ -9029,25 +9040,38 @@ def depth_split(sctx, ax, pose, cut):
                 nn = math.hypot(du, dz) or 1.0
                 pu, pz = -dz / nn * HDEP_BAND, du / nn * HDEP_BAND
                 quads = []
+                ex = HDEP_BAND / nn if STRUT_SPLIT else 0.0   # P9r4 (HDPX p1): a hidden node end takes the stroke cap
                 for t0, t1 in hid_iv:
-                    p0, p1 = P3(t0), P3(t1)
+                    p0, p1 = P3(t0 - ex if t0 <= 1e-9 else t0), P3(t1 + ex if t1 >= 1.0 - 1e-9 else t1)
                     quads.append([[(p0[1] + pu, p0[2] + pz), (p1[1] + pu, p1[2] + pz), (p1[1] - pu, p1[2] - pz), (p0[1] - pu, p0[2] - pz)]])
                 xs = [ua, ub] + [v[0] for q in quads for v in q[0]]
                 ys = [za, zb] + [v[1] for q in quads for v in q[0]]
                 box = (min(xs) - RENDER_MARGIN, max(xs) + RENDER_MARGIN, min(ys) - RENDER_MARGIN, max(ys) + RENDER_MARGIN)
                 hidr, visr = region_split(quads, box)
-                cp = Line2D(list(a.get_xdata()), list(a.get_ydata()), color=a.get_color(), linewidth=a.get_linewidth(),
-                            linestyle=STRUT_HIDDEN_LS, zorder=a.get_zorder())
-                cp._sc_hidden_copy = True
-                cp._sc_depth = True
-                cp._sc_depth_iv = hid_iv
                 a._sc_depth_iv = hid_iv
                 a.set_clip_path(region_path(visr), ax.transData)
-                draw(fid, cp, ax)
-                cp.set_clip_path(region_path(hidr), ax.transData)
-                kids = ax._children
-                kids.remove(cp)
-                kids.insert(kids.index(a) + 1, cp)
+                at = kids_at = None
+                for t0, t1 in hid_iv:
+                    if STRUT_SPLIT:   # P9r4 (Design Note 41 R1): one run per hidden interval, from its break with a
+                        # visible run (the occluder face), dashes phased to open on the gap there
+                        s0, s1 = (t1, t0) if t0 <= 1e-9 < 1.0 - t1 else (t0, t1)
+                        p0, p1 = P3(s0), P3(s1)
+                        xs_, ys_, ls_ = [p0[1], p1[1]], [p0[2], p1[2]], strut_hidden_style(s0 > 1e-9 and s0 < 1.0 - 1e-9)
+                    elif at is not None:
+                        break
+                    else:   # pre-P9r4 form (STRUT_SPLIT False): one node-to-node copy, phase from the top node
+                        xs_, ys_, ls_ = list(a.get_xdata()), list(a.get_ydata()), STRUT_HIDDEN_LS
+                    cp = Line2D(xs_, ys_, color=a.get_color(), linewidth=a.get_linewidth(), linestyle=ls_, zorder=a.get_zorder())
+                    cp._sc_hidden_copy = True
+                    cp._sc_depth = True
+                    cp._sc_depth_iv = hid_iv
+                    draw(fid, cp, ax)
+                    cp.set_clip_path(region_path(hidr), ax.transData)
+                    kids = ax._children
+                    kids.remove(cp)
+                    kids_at = kids.index(a) + 1 if kids_at is None else kids_at + 1
+                    kids.insert(kids_at, cp)
+                    at = cp
             continue
         fp = plan_footprint(r, _feat(sctx, pose, fid))
         if not fp:
@@ -9295,6 +9319,275 @@ def depth_issues(ctx, ax, pose):
             zs = [p[1] for p in pts]
             out.append(f"{pose}/{fid}: {len(pts)} sample(s) {kind}, u {min(us):.2f} to {max(us):.2f}, z {min(zs):.2f} to {max(zs):.2f} "
                        f"(section convention (3) by depth, HDEP)")
+    return out
+
+
+# ---------------------------------------------------------------- P9r4: strut hidden run in pixels (Design Note 41 R1)
+# M1 s15r3 S6 F1 (class repeat of s15r2 S6 F5): the 90-150 strut read solid across the outer barrel cut wall to its
+# hidden node. HDEP reads samples on the centreline against the clip regions; this check reads the saved pixels. Per
+# stand-in strut drawn in a section Axes, the strut's artists are rendered alone at the figure dpi and every ink pixel
+# within the stroke width of the centreline is projected onto it (parameter t, node to node). The hidden intervals are
+# recomputed from the depth rule (_depth_hidden on the centreline, as depth_split). (p1) No pixel of a solid strut
+# artist (any Line2D of the row with a solid style, renderer copies included) projects into a hidden interval more than
+# HDPX_TOL_PX past its ends. (p2) Where a hidden interval meets a visible run (the occluder face), the first
+# HDPX_GAP_PX along the hidden side past HDPX_TOL_PX carry no strut ink: the split reads at the face.
+HDPX_CHECK = True    # HDPX-PRE-Z: False
+HDPX_TOL_PX = 1.5    # px: stroke end and antialias band at a break
+HDPX_INK = 64        # alpha (0 to 255) above which a pixel is ink
+HDPX_GAP_PX = 3.0    # px of the opening gap read past HDPX_TOL_PX (the gap is 3 pt = 6.25 px at 150 dpi)
+
+
+def _render_alone(fig, arts):
+    """RGBA buffer (rows top down) of the given artists alone on a transparent canvas at the figure size and dpi."""
+    from matplotlib.backends.backend_agg import RendererAgg
+    fig.draw_without_rendering()
+    w, h = int(round(fig.bbox.width)), int(round(fig.bbox.height))
+    rnd = RendererAgg(w, h, fig.dpi)
+    for a in arts:
+        if a.get_visible():
+            a.draw(rnd)
+    return np.asarray(rnd.buffer_rgba())
+
+
+def strut_px_issues(ctx, ax, pose):
+    """HDPX check (see the block comment)."""
+    if not HDPX_CHECK or ctx.view not in SECTION_VIEWS or ctx.stack is None:
+        return []
+    t_ = tagged(ax)
+    rows = [r for r in depth_rows(ctx.spec) if r.get("kind") == "strut" and any(isinstance(a, Line2D) for a in t_.get(r["id"], []))]
+    if not rows:
+        return []
+    cut, occ = _cut_polys(ctx, ax), depth_occluders(ctx, ax)
+    fig = ax.figure
+    out = []
+    for r in rows:
+        fid = r["id"]
+        xyz = _strut_xyz(ctx, pose, r)
+        if xyz is None:
+            continue
+        (xa, ua, za), (xb, ub, zb) = xyz
+        P3 = lambda t: (xa + (xb - xa) * t, ua + (ub - ua) * t, za + (zb - za) * t)  # noqa: E731
+        hid = lambda t: _depth_hidden(occ, cut, *P3(t))  # noqa: E731
+        L = math.dist((ua, za), (ub, zb))
+        cuts_ = _dedupe([0.0] + _breaks(hid, 0.0, 1.0, HDEP_STEP / max(L, 1e-9)) + [1.0], 0.01 / max(L, 1e-9))
+        hid_iv = [(t0, t1) for t0, t1 in zip(cuts_, cuts_[1:]) if hid((t0 + t1) / 2)]
+        if not hid_iv:
+            continue
+        lines = [a for a in t_.get(fid, []) if isinstance(a, Line2D)]
+        sol = [a for a in lines if a.get_linestyle() in SOLID_STYLES]
+        img_s = _render_alone(fig, sol)
+        img_a = _render_alone(fig, lines)
+        H = img_s.shape[0]
+        A = np.array(ax.transData.transform((ua, za)))
+        B = np.array(ax.transData.transform((ub, zb)))
+        d = B - A
+        Lpx = float(np.hypot(*d))
+        if Lpx < 1e-9:
+            continue
+        e = d / Lpx
+        nrm = np.array([-e[1], e[0]])
+        half = max(float(a.get_linewidth()) for a in lines) * fig.dpi / 72.0 / 2.0 + 1.0
+        # (p1) solid pixels on a hidden interval
+        ys_, xs_ = np.nonzero(img_s[:, :, 3] > HDPX_INK)
+        bad = []
+        if len(xs_):
+            pc = np.stack([xs_ + 0.5, H - (ys_ + 0.5)], axis=1) - A
+            s_ = pc @ e
+            dn = np.abs(pc @ nrm)
+            for (t0, t1) in hid_iv:
+                lo = t0 * Lpx + (HDPX_TOL_PX if t0 > 1e-9 else -half)
+                hi = t1 * Lpx - (HDPX_TOL_PX if t1 < 1.0 - 1e-9 else -half)
+                m = (s_ > lo) & (s_ < hi) & (dn <= half)
+                bad += [tuple(ax.transData.inverted().transform((xs_[k] + 0.5, H - (ys_[k] + 0.5)))) for k in np.nonzero(m)[0]]
+        if bad:
+            us = [p[0] for p in bad]
+            zs = [p[1] for p in bad]
+            out.append(f"{pose}/{fid}: {len(bad)} solid strut pixel(s) on the hidden run, u {min(us):.2f} to {max(us):.2f}, "
+                       f"z {min(zs):.2f} to {max(zs):.2f} (section convention (3) by depth, pixel form, HDPX)")
+        # (p2) the hidden run opens on a gap at a break with a visible run
+        for (t0, t1) in hid_iv:
+            for tb, sgn in ((t0, 1.0), (t1, -1.0)):
+                if not (1e-9 < tb < 1.0 - 1e-9):
+                    continue
+                ink = []
+                k = 0.0
+                while k <= HDPX_GAP_PX + 1e-9:
+                    q = A + e * (tb * Lpx + sgn * (HDPX_TOL_PX + k))
+                    c_, r_ = int(math.floor(q[0])), int(math.floor(H - q[1]))
+                    if 0 <= r_ < H and 0 <= c_ < img_a.shape[1] and img_a[r_, c_, 3] > HDPX_INK:
+                        ink.append(HDPX_TOL_PX + k)
+                    k += 0.5
+                if ink:
+                    pu, pz = P3(tb)[1], P3(tb)[2]
+                    out.append(f"{pose}/{fid}: hidden run opens on ink at its break (u {pu:.2f}, z {pz:.2f}), {min(ink):.1f} to "
+                               f"{max(ink):.1f} px past it: no gap at the occluder face (section convention (3) by depth, pixel form, HDPX)")
+    return out
+
+
+# ---------------------------------------------------------------- P9r4: side-view stacking by depth (Design Note 41 R2)
+# M1 s15r3 S1 F1: at start the stabilizer ring (r 165, front surface at y = -sqrt(165^2 - x^2) <= 0) ran under the
+# grey fill of the lift motors (round footprint, front y >= 72.80) and read cut short at x +-146 in that pose only.
+# Renderer (side_restack, side views drawn by script): for every solid area artist T and every opaque fill O of another
+# row drawn above it, overlapping by more than TOL_AREA, where T is nearer than O over the x overlap (front depth from
+# the pose's placed footprint: a round footprint at y_c - sqrt(R^2 - (x - x_c)^2), any other at its depth band low end;
+# scope: T and O in relative motion (spec moves differs), the pairs whose overlap, and so whose drawn extent, changes by pose;
+# viewer at -Y, so a smaller y is nearer, as _hidden_by_nearer), O keeps its style outside T's pieces (clip), a dashed
+# unfilled copy of O draws its hidden edges inside them, and T is drawn on top of O. Check (SIDEXT, K8 on a side view
+# with more than one pose figure): a row whose projected x band is equal in every pose that draws it has its visible
+# drawn x extent equal in each of them within TOL_Z; a drawn edge sample is visible when it lies inside its artist's
+# drawn region and under no opaque fill of another row drawn above it (strictly, edge depth > TOL_Z).
+SIDE_RESTACK = True   # renderer (SIDEXT-B: False, the r13 drawing)
+SIDEXT_CHECK = True   # SIDEXT-PRE-Z: False
+SIDEXT_STEP = 0.5     # mm: edge sample step
+SIDE_FRONT_N = 24     # x samples over the overlap of two bodies
+
+
+def side_front(spec_row, feat, x):
+    """Front depth (y, viewer at -Y) of a placed row at x in a side view, or None when the row has no depth."""
+    pl = (feat or {}).get("place") or {}
+    if (spec_row.get("place") or {}).get("footprint") == "round" and pl.get("x") and pl.get("y"):
+        xc, R = (pl["x"][0] + pl["x"][1]) / 2, (pl["x"][1] - pl["x"][0]) / 2
+        yc = (pl["y"][0] + pl["y"][1]) / 2
+        return yc - math.sqrt(max(R * R - (x - xc) ** 2, 0.0))
+    d = (feat or {}).get("depth")
+    return min(d) if d else None
+
+
+def _nearer(rt, ft, ro, fo, lo, hi, n=SIDE_FRONT_N):
+    """True when row rt (feature ft) is nearer than ro (fo) at every x sample over [lo, hi]."""
+    if hi <= lo:
+        return False
+    for k in range(n):
+        x = lo + (hi - lo) * (k + 0.5) / n
+        a, b = side_front(rt, ft, x), side_front(ro, fo, x)
+        if a is None or b is None or not (a < b - TOL_Z):
+            return False
+    return True
+
+
+def side_restack(spec, ax, feats):
+    """Renderer (see the block comment). Returns {O gid: [T gids]} of the splits made."""
+    if not SIDE_RESTACK:
+        return {}
+    rows = {r["id"]: r for r in spec.get("features", [])}
+    t_ = tagged(ax)
+    rank = _rank(ax)
+    out = {}
+    for og, oarts in list(t_.items()):
+        if og not in rows or og not in feats:
+            continue
+        for o in list(oarts):
+            if not isinstance(o, Patch) or isinstance(o, FancyArrowPatch) or getattr(o, "_sc_hidden_copy", False) \
+                    or o.get_clip_path() is not None or not is_opaque(o):
+                continue
+            oq = [q for q in artist_polys(o) if len(q) >= 3]
+            ro_ = rank.get(id(o))
+            hits = []
+            for tg, tarts in t_.items():
+                if tg == og or tg not in rows or tg not in feats or rows[tg].get("reference") or rows[tg].get("kind") in NO_AREA_KINDS:
+                    continue
+                if bool(rows[tg].get("moves")) == bool(rows[og].get("moves")):
+                    continue   # scope: a pair in relative motion (the overlap, and so the drawn extent, changes by pose)
+                for a in tarts:
+                    if not isinstance(a, Patch) or isinstance(a, FancyArrowPatch) or getattr(a, "_sc_hidden_copy", False) \
+                            or not _solid(a) or rank.get(id(a)) is None or ro_ is None or rank[id(a)] >= ro_:
+                        continue
+                    for p in artist_polys(a):
+                        if len(p) < 3 or not any(overlap_area(p, q) > TOL_AREA for q in oq):
+                            continue
+                        lo = max(min(v[0] for v in p), min(v[0] for q in oq for v in q))
+                        hi = min(max(v[0] for v in p), max(v[0] for q in oq for v in q))
+                        if _nearer(rows[tg], feats[tg], rows[og], feats[og], lo, hi):
+                            hits.append((tg, a, p))
+            if not hits:
+                continue
+            x0, x1, y0, y1 = bbox(oq + [p for _, _, p in hits])
+            hid, vis = region_split([[p] for _, _, p in hits], (x0 - RENDER_MARGIN, x1 + RENDER_MARGIN, y0 - RENDER_MARGIN, y1 + RENDER_MARGIN))
+            cp = _patch_copy(o)
+            cp.set_edgecolor(o.get_edgecolor())
+            cp.set_linewidth(o.get_linewidth())
+            cp.set_linestyle("--")
+            cp.set_fill(False)
+            cp.set_hatch(None)
+            cp.set_zorder(o.get_zorder())
+            cp._sc_hidden_copy = True
+            o.set_clip_path(region_path(vis), ax.transData)
+            draw(og, cp, ax)
+            cp.set_clip_path(region_path(hid), ax.transData)
+            kids = ax._children
+            kids.remove(cp)
+            kids.insert(kids.index(o) + 1, cp)
+            for tg, a, _p in hits:   # the nearer part on top: drawn after O and its copy, at O's zorder at least
+                if a.get_zorder() < o.get_zorder():
+                    a.set_zorder(o.get_zorder())
+                kids.remove(a)
+                kids.insert(kids.index(cp) + 1, a)
+            out.setdefault(og, []).extend(sorted({tg for tg, _, _ in hits}))
+            rank = _rank(ax)
+    return out
+
+
+def _edge_samples(a, step=SIDEXT_STEP):
+    out = []
+    for q in artist_polys(a):
+        ring = list(q) + ([q[0]] if len(q) >= 3 else [])
+        for (x0, y0), (x1, y1) in zip(ring, ring[1:]):
+            k = max(1, int(math.hypot(x1 - x0, y1 - y0) / step))
+            out += [(x0 + (x1 - x0) * i / k, y0 + (y1 - y0) * i / k) for i in range(k + 1)]
+    return out
+
+
+def side_visible_extent(ax, fid):
+    """(x_min, x_max) of the visible drawn edge samples of row fid in ax (renderer copies included), or None."""
+    t_ = tagged(ax)
+    rank = _rank(ax)
+    opq = [(o, [q for q in artist_polys(o) if len(q) >= 3]) for g, arts in t_.items() if g != fid and not g.startswith(fid + ":")
+           for o in arts if isinstance(o, Patch) and is_opaque(o)]
+    xs = []
+    for a in t_.get(fid, []):
+        if not isinstance(a, (Patch, Line2D)) or isinstance(a, FancyArrowPatch) or not a.get_visible():
+            continue
+        reg = drawn_region(a)
+        ra = rank.get(id(a))
+        above = [(o, qs, drawn_region(o)) for o, qs in opq if rank.get(id(o)) is not None and ra is not None and rank[id(o)] > ra]
+        for p in (_edge_samples(a) if isinstance(a, Patch) else _stroke_samples(a, SIDEXT_STEP)):
+            if reg is not None and not reg.contains(p):
+                continue
+            if any((ro is None or ro.contains(p)) and any(_inside(p, q) and _edge_depth(p, [q]) > TOL_Z for q in qs) for o, qs, ro in above):
+                continue
+            xs.append(p[0])
+    return (min(xs), max(xs)) if xs else None
+
+
+def side_extent_issues(ctx):
+    """SIDEXT check (see the block comment): over the pose figures of a side view."""
+    if not SIDEXT_CHECK or ctx.view not in SIDE_VIEWS or ctx.stack is None or len(ctx.figs) < 2:
+        return []
+    out = []
+    for r in ctx.spec.get("features", []):
+        fid = r["id"]
+        if r.get("reference") or r.get("kind") in NO_AREA_KINDS:
+            continue
+        ext, band = {}, {}
+        for pose, fig in ctx.figs.items():
+            if not applies(r, pose) or r.get("body_out"):
+                continue
+            f = _feat(ctx, pose, fid)
+            b = ((f.get("place") or {}).get("x")) or f.get("plan_x")
+            e = side_visible_extent(fig.axes[0], fid)
+            if b is None or e is None:
+                continue
+            band[pose], ext[pose] = tuple(sorted(b)), e
+        if len(ext) < 2:
+            continue
+        b0 = next(iter(band.values()))
+        if any(abs(b[0] - b0[0]) > TOL_Z or abs(b[1] - b0[1]) > TOL_Z for b in band.values()):
+            continue
+        lo, hi = min(e[0] for e in ext.values()), max(e[1] for e in ext.values())
+        for pose, (a, b) in ext.items():
+            if a > lo + TOL_Z or b < hi - TOL_Z:
+                out.append(f"{pose}/{fid}: visible drawn x extent {a:.2f} to {b:.2f}, {lo:.2f} to {hi:.2f} in another pose, projected "
+                           f"x band {b0[0]:.2f} to {b0[1]:.2f} equal in every pose (side extent by pose, SIDEXT)")
     return out
 
 
