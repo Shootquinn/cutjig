@@ -3212,5 +3212,6 @@
   "certifiers": []
  },
  "accepted_note": "Design Notes 13 S4-r2",
- "accepted_at": "2026-11-27T21:55:36"
+ "accepted_at": "2026-11-27T21:55:36",
+ "superseded_by": 6
 }

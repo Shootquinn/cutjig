@@ -64825,5 +64825,6 @@
   "certifiers": []
  },
  "accepted_note": "Design Notes 13 S1-r10 (mass report r10 added at ORCH-B)",
- "accepted_at": "2026-11-27T21:51:23"
+ "accepted_at": "2026-11-27T21:51:23",
+ "superseded_by": 14
 }
