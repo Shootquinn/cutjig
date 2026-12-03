@@ -5,7 +5,7 @@ Tags: MEASURED (record field, file or run), DERIVED (arithmetic, premise stated;
 1. **D5 B moves no W.** Design Note 46 lists D5 B among the picks that move W. The pads, posts, arms and cleats are frame-mounted (on members a, b, c); the S1 mass report lists no pad item and W_kg holds only ring-side and drill items (MEASURED, s1_mass_report_r14 `items`). D5 B changes drawn members and the jig mass outside W; W from D5 B is 0 (option sheet step (i) row R2-10 B agrees).
 2. **One W is stated with three masses missing.** D6 C (park pin), D10 A (ring-mounted guards, camera) add masses not on file; the Designer forms them at 2.R. The record states W 74.22 kg (DERIVED: 71.3252 + 2.621 hanger + 0.270 nuts) and carries the rest at the per-kg slopes (record DV-1). Batch 5 is regenerated at 74.22 kg.
 3. **Three ruled values were stated at the accepted W and move at 74.22 kg** (DERIVED): D4 rapid threshold 0.420 N m becomes 0.437 N m; D8 N5 provisional 1928.02 N becomes 1956.38 N; D1 race 0.922 becomes 0.938 (6.2 percent left). The record cites the ruled values against the accepted records and shows the new-W values in section 3.2. No check is red; items to Sean, section 5. Sean held all three at the new W (Design Note 46 addendum (b)); PF2 writes 0.938, 0.437 N m and 1956.38 N into R2-5, R2-8, R2-13 as ruled.
-4. **R2-16i is not decided by D11 A.** D11 A adopts the R2-16 dispositions conditional on D5, D6, D7, D10; none of those picks the U15 jam-force replacement (retract current limit or F_bind with the jam limit dropped). The row carries owner Sean, due Step 4a. Ruled by the Design Note 46 addendum (c): retract current limit; the band at mu 0.20 is with Sean (step2_engineer_fixes2.md section 3 item 1).
+4. **R2-16i is not decided by D11 A.** D11 A adopts the R2-16 dispositions conditional on D5, D6, D7, D10; none of those picks the U15 jam-force replacement (retract current limit or F_bind with the jam limit dropped). The row carries owner Sean, due Step 4a. Ruled by the Design Note 46 addendum (c): retract current limit. Band ruled by the Design Note 46 addendum 2 (e): set and checked at mu 0.15 inside 0.502 to 0.6 N m, 300 N freed up to mu 0.193; no core on retract (addendum 2 (f)).
 5. **Record numbers at the new W are outside X2-6.** X2-6 resolves only fields of files in docs/sketches/. New-W and declared values sit in record section 3.2 (DV-1 to DV-13) with source and premise; section 2 holds 61 lines, 125 numbers, all accepted-record fields (MEASURED, run_live.json).
 6. **First live run: X2-6 red on two of my lines, record errors.** `kept_axial:mu 0.15:` printed without the "3 F_stall + W" token that sits between the numbers; an anchor holding a comma ("mm2), outer") split the Field cell at the comma. Both lines rewritten (the outer bushing joined the inner line); second run green. Script unchanged, SHA-256 fe3cfc79bbf33e0d608117955753f8ad806d8607365a795c8600487e4e2fe688 before and after (MEASURED).
 7. Batch 5 B5-2, B5-3, B5-6 now state Sean's picks (D5 B, D6 C, D9 B) as the ASSUMED value; B5-2 asks Quinn to accept three pads and lists (a), (c), (d) as the options raised.
@@ -37,14 +37,14 @@ Checklist (detail 2): (a) a consolidating row cites the accepted revision and th
 | R2-7 | (b) Design Note 45 item 6 | X2-4 | one item | choice | pass |
 | R2-7a | (b) D3 Design Note 46; B5-1 | RPT lift_torque, lift_pullout, s6_iris_torque; DV-7 | one item | owner Sean, 2.R | pass |
 | R2-8 | (b) D4 Design Note 46; B5-1 | RPT lift_pullout; DV-7, DV-13 (P4L) | one item | choice; owner Sean, 2.R (curve) | pass |
-| R2-9 | (b) Design Note 45 item 6 | S3-2 | one item | choice | pass |
-| R2-10 | (b) D5 Design Note 46; B5-2 | RPT wob_max, S6-5; DV-10 (P2Y-R), DV-11 (P2L) | one item | choice; owner Designer and Engineer, 2.R | pass |
+| R2-9 | (b) Design Note 45 item 6; Design Note 46 addendum 2 (e), (f) | S3-2; DV-14 | one item | choice; owner Sean (R2-7a model read), 2.R | pass |
+| R2-10 | (b) D5 Design Note 46, addendum 2 (g), (h); B5-2 | RPT wob_max, S6-5; DV-10 (P2Y-R), DV-11 (P2L), DV-16 | one item | choice; owner Designer and Engineer, 2.R | pass |
 | R2-11 | (b) D6 Design Note 46; B5-3 | RPT backdrive, wob_max; DV-12 | one item | choice; owner Designer, 2.R | pass |
 | R2-12 | (b) D7 Design Note 46; N10 | RPT tip_force, tip_force_footprint; R1 DECLARED | one item | choice | pass |
 | R2-13 | (b) D8 Design Note 46; B5-8 | S6-5, RPT kept_axial, seat_bearing; DV-4 | one item | choice; owner Quinn, Step 3 | pass |
 | R2-14 | (b) D9 Design Note 46; B5-6, B5-7 | RPT s6_hanger_stiffness; DV-2 | one item | choice; owner Engineer and Designer, 2.R | pass |
 | R2-15a to f | (b) D10 Design Note 46; operator-task table, Design Notes 13 S3-r7, Design Note 27 O1-B, Design Note 37 A13 | operator-task table (DECLARED rows), RPT s2_5b_strike_list, s6_f6 | split a to f | a, b, c, e, f owner Designer, 2.R; d choice | pass |
-| R2-16a to o | (b) D11 Design Note 46 on D5, D6, D7, D10; Design Note 2 | Design Note 2 and the Step 4 list; S6-3, S6-5, s6_coax_a where a value is quoted | split a to o | a to h, j to o choice (disposition) with owner Engineer, Step 4a; i owner Sean, Step 4a | pass |
+| R2-16a to o | (b) D11 Design Note 46 on D5, D6, D7, D10; Design Note 2 | Design Note 2 and the Step 4 list; S6-3, S6-5, s6_coax_a where a value is quoted | split a to o | a to o choice (disposition) with owner Engineer, Step 4a; i limit check Engineer, 2.R, model read Sean, 2.R; o nut pull-out rating Designer, 2.R | pass |
 | R2-17a to j | (b) D12 Design Note 46 | s6_clearances, keys_read, Design Note 43, option sheet corrections | split a to j | owner and step each | pass |
 
 All rows pass by self-run. Rows whose Sketch revision cell is empty (R2-15d, R2-16b to g, l, n, R2-17c, h) carry no sketch pick; their source is the Design Note in the Reason.
@@ -76,14 +76,14 @@ Executed at 4c after Quinn's review (Design Notes 15 T4).
 | params `icd.stop_rating` | REWRITE | equals `stop.rated_load` | R2-16e |
 | ASSEMBLY.md ICD row "stop rating 1000 N" | REWRITE | the R2-16d value | R2-16f |
 | params `icd.column_foot_moment` | REWRITE | steel-tube column foot moment from its pad force, three pads bearing under drive (about 82.3 N m per member at 74.22 kg, offset ASSUMED until the azimuths are set) | R2-16g |
-| params `icd.coaxiality_chain` (column foot, carriage guide entries) | REWRITE | rails on steel-tube columns in the box tie ring; carrier the stabilizer ring and rollers, basis (a) 0.0498 against 0.047 reported | R2-16h |
-| U15 jam-force limit (`upper.raise_fuse`) | REWRITE | firmware retract current limit, checked against F_bind 300 N (Design Note 46 addendum (c)); band at mu 0.20 with Sean (record DV-14) | R2-16i |
+| params `icd.coaxiality_chain` (column foot, carriage guide entries) | REWRITE | rails on steel-tube columns in the box tie ring; carrier the stabilizer ring and rollers, basis (a) 0.0498 against 0.047 reported; entries 0.283 and 0.15 kept, sum 0.953 (Design Note 46 addendum 2 (h)) | R2-16h |
+| U15 jam-force limit (`upper.raise_fuse`) | REWRITE | firmware retract current limit, checked against F_bind 300 N (Design Note 46 addendum (c)), set and checked at mu 0.15 inside 0.502 to 0.6 N m; 300 N freed up to mu 0.193; no core on retract (addendum 2 (e), (f); record DV-14) | R2-16i |
 | params `icd.torque_reaction` | REWRITE | carried by the base through the carriages, rails, steel-tube columns, base frame, base plate, receiver, collet and core (S6-3) | R2-16j |
 | params `icd.tipover_statement` | REWRITE | free-standing per R1 on 644 x 608; unbolted tip forces from the S1 mass report of the accepted revision at 4c (the 2.R revision) | R2-16k |
 | ASSEMBLY.md Load path "Hard stop means ..." | REWRITE | the three metal descent pads on the column members, owned by the upper assembly | R2-16l |
 | ASSEMBLY.md Descent | REWRITE | stall-down fault 3 F_stall + W; S6-5 obstruction loop; one descent-end loop per pad; drill torque carried by the base (S6-3) | R2-16m |
 | ASSEMBLY.md Manual raise | RETIRE | superseded (Design Note 2); the powered lift carries the function; jam limit per R2-16i | R2-16n |
-| ASSEMBLY.md Column feet | REWRITE | steel-tube columns on moment-fixed welded foot plates; a, b on the base plate (joint per R2-10, with Sean), c on the base frame; foot moment per R2-16g | R2-16o |
+| ASSEMBLY.md Column feet | REWRITE | steel-tube columns on moment-fixed welded foot plates; a, b on the base plate, foot plates through-bolted 4 x M8 through the 12 mm base plate into the end members (Design Note 46 addendum 2 (g); R2-10), c on the base frame; foot moment per R2-16g | R2-16o |
 
 Open Questions the record changes: N2 (consolidated, R2-4), N5 (provisional acceptance, R2-13), N7 (three pads, park pin, R2-10, R2-11), Q8 (R2-8), DN23-a (R2-7, R2-7a). Echo rows: moving mass W, sync, power-off hold, descent pad, footprint, screw length (section 6).
 
@@ -91,10 +91,10 @@ Open Questions the record changes: N2 (consolidated, R2-4), N5 (provisional acce
 
 1. **Homing headroom.** Ruled: Design Note 46 addendum (a), D13 (ii), homing at full current; DV-8 retired. At W 74.22 kg the empty-ring static lift at mu 0.20 needs 0.437 N m, 97.1 percent of the 0.45 N m homing cap; the cap is reached at W 76.45 kg, 2.23 kg above for the park pin, ring guards and camera together (DERIVED; pull-out at homing speed sits below holding, so the real headroom is smaller). D13 (i) rests on empty-ring homing. Options raised: a 2.23 kg mass budget to the Designer at 2.R, or D13 (ii) (reopen Design Note 37 addendum 1A, homing at full current).
 2. **Ruled values at the new W** (Correction 3): ruled, addendum (b), all three hold. D4 rapid threshold 0.437 N m in place of 0.420; D8 N5 provisional acceptance at 1956.38 N in place of 1928.02; D1 race 0.938 in place of 0.922. Confirm each ruling carries to 74.22 kg.
-3. **R2-16i U15 jam-force limit**: ruled, addendum (c), retract current limit; no working band at mu 0.20 (step2_engineer_fixes2.md section 3 item 1). retract current limit (reopens 1A) or F_bind 300 N with the jam limit recorded as dropped. Owner Sean, due Step 4a.
+3. **R2-16i U15 jam-force limit**: ruled, addendum (c), retract current limit; band ruled, addendum 2 (e): limit set and checked at mu 0.15 inside 0.502 to 0.6 N m, 300 N freed up to mu 0.193. retract current limit (reopens 1A) or F_bind 300 N with the jam limit recorded as dropped. Owner Sean, due Step 4a.
 4. **D5 B moves no W** (Correction 1); W from the picks is 74.22 kg plus pin, guards, camera. Agreed, addendum (d).
 5. **Due at 2.R**: Tr14x3 vendor and bar length (R2-6a) and the lift NEMA 17 model and curve (R2-7a, R2-8). On a 0.45 N m class the capture lift needs 110.7 percent of holding at 74.22 kg.
-6. **PF2 items** (step2_engineer_fixes2.md section 3): retract with bind at mu 0.20 (R2-9, R2-16i); member a and b foot joint; pad-face height tolerance; coaxiality chain entries [2] and [3] (R2-16h).
+6. **PF2 items** (step2_engineer_fixes2.md section 3): retract with bind at mu 0.20 (R2-9, R2-16i); member a and b foot joint; pad-face height tolerance; coaxiality chain entries [2] and [3] (R2-16h). Ruled, Design Note 46 addendum 2: (e) A, (f) never with the core, (g) A, (h) both A; written into the record by PF2b (step2_engineer_fixes2b.md).
 
 ## 6 Gameplan lines to change
 
