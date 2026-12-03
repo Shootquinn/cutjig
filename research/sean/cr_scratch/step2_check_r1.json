@@ -1,0 +1,1515 @@
+{
+ "script": "research/sean/cr_scratch/step2_check.py",
+ "script_sha256": "fe3cfc79bbf33e0d608117955753f8ad806d8607365a795c8600487e4e2fe688",
+ "z_record_sha256": "06da923e826e525c2459dc20f1f837a877d89d0f193f23e62a6332f3c67780e7",
+ "pre_change_sha256": "46fa0806ada97f5a28413b1707eaff4fe7b818caeb6ccc4dc4e66f3fdc1151de",
+ "fix_pass": "PF, P2S FIX 1 to 7",
+ "empty": {
+  "record": "research/sean/cr_scratch/step2_fixtures/empty_record.md",
+  "results": [
+   {
+    "id": "X2-1",
+    "result": "fail",
+    "reason": "row absent: R2-6",
+    "n_issues": 0,
+    "cause": "row absent: R2-6",
+    "issues": [],
+    "kinds": {}
+   },
+   {
+    "id": "X2-2",
+    "result": "fail",
+    "reason": "row absent: R2-1",
+    "n_issues": 0,
+    "cause": "row absent: R2-1",
+    "issues": [],
+    "kinds": {}
+   },
+   {
+    "id": "X2-3",
+    "result": "fail",
+    "reason": "row absent: R2-4",
+    "n_issues": 0,
+    "cause": "row absent: R2-4",
+    "issues": [],
+    "kinds": {}
+   },
+   {
+    "id": "X2-4",
+    "result": "fail",
+    "reason": "row absent: R2-7",
+    "n_issues": 0,
+    "cause": "row absent: R2-7",
+    "issues": [],
+    "kinds": {}
+   },
+   {
+    "id": "X2-5",
+    "result": "fail",
+    "reason": "row absent: no Sketch revision or Cited values record cited",
+    "n_issues": 0,
+    "cause": "row absent: no Sketch revision or Cited values record cited",
+    "issues": [],
+    "kinds": {}
+   },
+   {
+    "id": "X2-6",
+    "result": "fail",
+    "reason": "row absent: Cited values table has no line",
+    "n_issues": 0,
+    "cause": "row absent: Cited values table has no line",
+    "issues": [],
+    "kinds": {}
+   }
+  ],
+  "stale_runs": [],
+  "mode": "live",
+  "sketches": "D:\\Unleashed Robotics\\cutjig\\docs\\sketches",
+  "timestamp": "2026-12-03T01:55:28",
+  "seconds": 0.3,
+  "temp_root": null
+ },
+ "missing": {
+  "record": "D:/Unleashed Robotics/_scratch/cutjig/open2/pf/no_such.md",
+  "results": [
+   {
+    "id": "X2-1",
+    "result": "fail",
+    "reason": "record missing: D:\\Unleashed Robotics\\_scratch\\cutjig\\open2\\pf\\no_such.md",
+    "n_issues": 0,
+    "cause": "record missing: D:\\Unleashed Robotics\\_scratch\\cutjig\\open2\\pf\\no_such.md",
+    "issues": [],
+    "kinds": {}
+   },
+   {
+    "id": "X2-2",
+    "result": "fail",
+    "reason": "record missing: D:\\Unleashed Robotics\\_scratch\\cutjig\\open2\\pf\\no_such.md",
+    "n_issues": 0,
+    "cause": "record missing: D:\\Unleashed Robotics\\_scratch\\cutjig\\open2\\pf\\no_such.md",
+    "issues": [],
+    "kinds": {}
+   },
+   {
+    "id": "X2-3",
+    "result": "fail",
+    "reason": "record missing: D:\\Unleashed Robotics\\_scratch\\cutjig\\open2\\pf\\no_such.md",
+    "n_issues": 0,
+    "cause": "record missing: D:\\Unleashed Robotics\\_scratch\\cutjig\\open2\\pf\\no_such.md",
+    "issues": [],
+    "kinds": {}
+   },
+   {
+    "id": "X2-4",
+    "result": "fail",
+    "reason": "record missing: D:\\Unleashed Robotics\\_scratch\\cutjig\\open2\\pf\\no_such.md",
+    "n_issues": 0,
+    "cause": "record missing: D:\\Unleashed Robotics\\_scratch\\cutjig\\open2\\pf\\no_such.md",
+    "issues": [],
+    "kinds": {}
+   },
+   {
+    "id": "X2-5",
+    "result": "fail",
+    "reason": "record missing: D:\\Unleashed Robotics\\_scratch\\cutjig\\open2\\pf\\no_such.md",
+    "n_issues": 0,
+    "cause": "record missing: D:\\Unleashed Robotics\\_scratch\\cutjig\\open2\\pf\\no_such.md",
+    "issues": [],
+    "kinds": {}
+   },
+   {
+    "id": "X2-6",
+    "result": "fail",
+    "reason": "record missing: D:\\Unleashed Robotics\\_scratch\\cutjig\\open2\\pf\\no_such.md",
+    "n_issues": 0,
+    "cause": "record missing: D:\\Unleashed Robotics\\_scratch\\cutjig\\open2\\pf\\no_such.md",
+    "issues": [],
+    "kinds": {}
+   }
+  ],
+  "stale_runs": [],
+  "mode": "live",
+  "sketches": "D:\\Unleashed Robotics\\cutjig\\docs\\sketches",
+  "timestamp": "2026-12-03T01:55:28",
+  "seconds": 0.0,
+  "temp_root": null
+ },
+ "z_live": {
+  "record": "research/sean/cr_scratch/step2_fixtures/z_record.md",
+  "results": [
+   {
+    "id": "X2-1",
+    "result": "pass",
+    "reason": "clean",
+    "n_issues": 0,
+    "cause": null,
+    "issues": [],
+    "kinds": {},
+    "designation": "Tr14x3",
+    "mounting": "floating",
+    "K": 0.7,
+    "sf": 3,
+    "margins": {
+     "static": 13.62,
+     "capture_lift": 11.88,
+     "retract_bind": 9.53,
+     "static_lateral": 6.24,
+     "stall_up": 10.34
+    }
+   },
+   {
+    "id": "X2-2",
+    "result": "pass",
+    "reason": "clean",
+    "n_issues": 0,
+    "cause": null,
+    "issues": [],
+    "kinds": {},
+    "method": "one controller, three drivers, home switch per screw at park; no belt"
+   },
+   {
+    "id": "X2-3",
+    "result": "deferred",
+    "reason": "S5 branch deferred to 1.6 close",
+    "n_issues": 0,
+    "cause": null,
+    "issues": [],
+    "kinds": {},
+    "members": [
+     "rail_c",
+     "carriage_c",
+     "ring_ear_c"
+    ],
+    "branches": {
+     "s6": "pass",
+     "s5": "deferred"
+    },
+    "s5_record": null
+   },
+   {
+    "id": "X2-4",
+    "result": "pass",
+    "reason": "clean",
+    "n_issues": 0,
+    "cause": null,
+    "issues": [],
+    "kinds": {},
+    "required": {
+     "23": 3,
+     "17": 6
+    },
+    "on_hand": {
+     "17": 6,
+     "23": 3
+    },
+    "roles": {
+     "liftmotor_a": "17",
+     "liftmotor_b": "17",
+     "liftmotor_c": "17",
+     "motor17_a": "17",
+     "motor17_b": "17",
+     "motor17_c": "17",
+     "motor23_a": "23",
+     "motor23_b": "23",
+     "motor23_c": "23"
+    }
+   },
+   {
+    "id": "X2-5",
+    "result": "pass",
+    "reason": "clean",
+    "n_issues": 0,
+    "cause": null,
+    "issues": [],
+    "kinds": {},
+    "cited": [
+     "S1 r14",
+     "S2 r14",
+     "S3 r12",
+     "S4 r6",
+     "S6 r5"
+    ],
+    "stale_returncode": 0,
+    "stale_seconds": 15.1
+   },
+   {
+    "id": "X2-6",
+    "result": "pass",
+    "reason": "clean",
+    "n_issues": 0,
+    "cause": null,
+    "issues": [],
+    "kinds": {},
+    "lines": 7,
+    "numbers": 8
+   }
+  ],
+  "stale_runs": [
+   {
+    "dir": "D:\\Unleashed Robotics\\cutjig\\docs\\sketches",
+    "returncode": 0,
+    "seconds": 15.1
+   }
+  ],
+  "mode": "live",
+  "sketches": "D:\\Unleashed Robotics\\cutjig\\docs\\sketches",
+  "timestamp": "2026-12-03T01:55:46",
+  "seconds": 17.8,
+  "temp_root": null
+ },
+ "controls": {
+  "controls": [
+   {
+    "id": "X2-1-Z",
+    "check": "X2-1",
+    "kind": "Z",
+    "branch": null,
+    "expect": {
+     "result": "pass"
+    },
+    "match": true,
+    "note": "result pass (expected pass)",
+    "result": "pass",
+    "n_issues": 0,
+    "kinds": {},
+    "reason": "clean",
+    "sketches": "live",
+    "seconds": 1.06
+   },
+   {
+    "id": "X2-1-B1",
+    "check": "X2-1",
+    "kind": "B",
+    "branch": "X2-1b",
+    "expect": {
+     "kind": "record_screw",
+     "count": 1,
+     "substr": "R2-6 names Tr12x3"
+    },
+    "match": true,
+    "note": "result fail, record_screw 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "record_screw": 1
+    },
+    "reason": "R2-6 names Tr12x3; accepted S3 (s3_checks_r12.json) draws Tr14x3",
+    "sketches": "live",
+    "seconds": 1.16
+   },
+   {
+    "id": "X2-1-B2",
+    "check": "X2-1",
+    "kind": "B",
+    "branch": "X2-1d",
+    "expect": {
+     "kind": "margin_below_sf",
+     "count": 1,
+     "substr": "stall_up"
+    },
+    "match": true,
+    "note": "result fail, margin_below_sf 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "margin_below_sf": 1
+    },
+    "reason": "s3_checks_r12.json pcr_margin floating (K 0.7) stall_up 2.70 below SF 3",
+    "sketches": "copy",
+    "seconds": 3.04
+   },
+   {
+    "id": "X2-1-B3",
+    "check": "X2-1",
+    "kind": "B",
+    "branch": "X2-1c",
+    "expect": {
+     "kind": "s3_2_result",
+     "count": 1,
+     "substr": "S3-2 result None"
+    },
+    "match": true,
+    "note": "result fail, s3_2_result 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "s3_2_result": 1
+    },
+    "reason": "s3_checks_r12.json S3-2 result None, not pass",
+    "sketches": "copy",
+    "seconds": 1.92
+   },
+   {
+    "id": "X2-1-B4",
+    "check": "X2-1",
+    "kind": "B",
+    "branch": "X2-1a",
+    "expect": {
+     "kind": "spec_screw",
+     "count": 1,
+     "substr": "row screw_a name"
+    },
+    "match": true,
+    "note": "result fail, spec_screw 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "spec_screw": 1
+    },
+    "reason": "s3_spec.yaml row screw_a name 'Tr99x9 jack screw' does not name Tr14x3 (overlay jackscrew.nominal, lead)",
+    "sketches": "copy",
+    "seconds": 1.83
+   },
+   {
+    "id": "X2-1-B5",
+    "check": "X2-1",
+    "kind": "B",
+    "branch": "X2-1e",
+    "expect": {
+     "kind": "margin_missing",
+     "count": 1,
+     "substr": "case stall_up absent"
+    },
+    "match": true,
+    "note": "result fail, margin_missing 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "margin_missing": 1
+    },
+    "reason": "s3_checks_r12.json pcr_margin floating: case stall_up absent",
+    "sketches": "copy",
+    "seconds": 2.92
+   },
+   {
+    "id": "X2-2-Z",
+    "check": "X2-2",
+    "kind": "Z",
+    "branch": null,
+    "expect": {
+     "result": "pass"
+    },
+    "match": true,
+    "note": "result pass (expected pass)",
+    "result": "pass",
+    "n_issues": 0,
+    "kinds": {},
+    "reason": "clean",
+    "sketches": "live",
+    "seconds": 1.09
+   },
+   {
+    "id": "X2-2-B1",
+    "check": "X2-2",
+    "kind": "B",
+    "branch": "X2-2a",
+    "expect": {
+     "kind": "method_mismatch",
+     "count": 1,
+     "substr": "R2-1 choice does not carry liftsync.method"
+    },
+    "match": true,
+    "note": "result fail, method_mismatch 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "method_mismatch": 1
+    },
+    "reason": "R2-1 choice does not carry liftsync.method 'one controller, three drivers, home switch per screw at park; no belt' (accepted S3 sync_callout, s3_checks_r12.json)",
+    "sketches": "live",
+    "seconds": 1.16
+   },
+   {
+    "id": "X2-3-Z1",
+    "check": "X2-3",
+    "kind": "Z",
+    "branch": null,
+    "expect": {
+     "result": "deferred",
+     "substr": "S5 branch deferred to 1.6 close"
+    },
+    "match": true,
+    "note": "result deferred (expected deferred)",
+    "result": "deferred",
+    "n_issues": 0,
+    "kinds": {},
+    "reason": "S5 branch deferred to 1.6 close",
+    "sketches": "live",
+    "seconds": 1.53
+   },
+   {
+    "id": "X2-3-Z2",
+    "check": "X2-3",
+    "kind": "Z",
+    "branch": null,
+    "expect": {
+     "result": "pass"
+    },
+    "match": true,
+    "note": "result pass (expected pass)",
+    "result": "pass",
+    "n_issues": 0,
+    "kinds": {},
+    "reason": "clean",
+    "sketches": "copy",
+    "seconds": 2.03
+   },
+   {
+    "id": "X2-3-B1",
+    "check": "X2-3",
+    "kind": "B",
+    "branch": "X2-3a",
+    "expect": {
+     "kind": "absent_s6_spec",
+     "count": 1,
+     "substr": "is not a row id of s6_spec.yaml"
+    },
+    "match": true,
+    "note": "result fail, absent_s6_spec 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "absent_s6_spec": 1
+    },
+    "reason": "R2-4 member rail_c is not a row id of s6_spec.yaml",
+    "sketches": "copy",
+    "seconds": 2.35
+   },
+   {
+    "id": "X2-3-B2",
+    "check": "X2-3",
+    "kind": "B",
+    "branch": "X2-3d",
+    "expect": {
+     "kind": "absent_s5",
+     "count": 1,
+     "substr": "is not allocated in s5_checks_r1.json"
+    },
+    "match": true,
+    "note": "result fail, absent_s5 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "absent_s5": 1
+    },
+    "reason": "R2-4 member ring_ear_c is not allocated in s5_checks_r1.json",
+    "sketches": "copy",
+    "seconds": 2.09
+   },
+   {
+    "id": "X2-3-B3",
+    "check": "X2-3",
+    "kind": "B",
+    "branch": "X2-3c",
+    "expect": {
+     "kind": "absent_s6_3_links",
+     "count": 1,
+     "substr": "is not in the S6-3 listed links"
+    },
+    "match": true,
+    "note": "result fail, absent_s6_3_links 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "absent_s6_3_links": 1
+    },
+    "reason": "R2-4 member rail_c is not in the S6-3 listed links of s6_checks_r5.json",
+    "sketches": "copy",
+    "seconds": 2.48
+   },
+   {
+    "id": "X2-3-B4",
+    "check": "X2-3",
+    "kind": "B",
+    "branch": "X2-3b",
+    "expect": {
+     "kind": "s6_3_result",
+     "count": 1,
+     "substr": "S6-3 result None"
+    },
+    "match": true,
+    "note": "result fail, s6_3_result 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 4,
+    "kinds": {
+     "absent_s6_3_links": 3,
+     "s6_3_result": 1
+    },
+    "reason": "R2-4 member rail_c is not in the S6-3 listed links of s6_checks_r5.json; R2-4 member carriage_c is not in the S6-3 listed links of s6_checks_r5.json; R2-4 member ring_ear_c is not in the S6-3 listed links of s6_checks_r5.json; s6_checks_r5.json S6-3 result None, not pass",
+    "sketches": "copy",
+    "seconds": 2.57
+   },
+   {
+    "id": "X2-3-B5",
+    "check": "X2-3",
+    "kind": "B",
+    "branch": "X2-3e",
+    "expect": {
+     "kind": "s5_format",
+     "count": 1,
+     "substr": "carries no allocation list"
+    },
+    "match": true,
+    "note": "result fail, s5_format 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "s5_format": 1
+    },
+    "reason": "s5_checks_r1.json carries no allocation list (Step 2 interface ASSUMED: allocation [{member, stock}])",
+    "sketches": "copy",
+    "seconds": 1.98
+   },
+   {
+    "id": "X2-4-Z1",
+    "check": "X2-4",
+    "kind": "Z",
+    "branch": null,
+    "expect": {
+     "result": "pass"
+    },
+    "match": true,
+    "note": "result pass (expected pass)",
+    "result": "pass",
+    "n_issues": 0,
+    "kinds": {},
+    "reason": "clean",
+    "sketches": "live",
+    "seconds": 2.29
+   },
+   {
+    "id": "X2-4-Z2",
+    "check": "X2-4",
+    "kind": "Z",
+    "branch": null,
+    "expect": {
+     "result": "pass"
+    },
+    "match": true,
+    "note": "result pass (expected pass)",
+    "result": "pass",
+    "n_issues": 0,
+    "kinds": {},
+    "reason": "clean",
+    "sketches": "live",
+    "seconds": 2.44
+   },
+   {
+    "id": "X2-4-B1",
+    "check": "X2-4",
+    "kind": "B",
+    "branch": "X2-4b",
+    "expect": {
+     "kind": "shortfall_no_plan",
+     "count": 1,
+     "substr": "NEMA 17 on hand 5 < required"
+    },
+    "match": true,
+    "note": "result fail, shortfall_no_plan 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "shortfall_no_plan": 1
+    },
+    "reason": "NEMA 17 on hand 5 < required 6 and R2-7 states no 'shortfall:' plan",
+    "sketches": "live",
+    "seconds": 2.37
+   },
+   {
+    "id": "X2-4-B2",
+    "check": "X2-4",
+    "kind": "B",
+    "branch": "X2-4a",
+    "expect": {
+     "kind": "count_missing",
+     "count": 1,
+     "substr": "R2-7 states no NEMA 23 on-hand count"
+    },
+    "match": true,
+    "note": "result fail, count_missing 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "count_missing": 1
+    },
+    "reason": "R2-7 states no NEMA 23 on-hand count (required 3: motor23_a, motor23_b, motor23_c)",
+    "sketches": "live",
+    "seconds": 2.25
+   },
+   {
+    "id": "X2-4-B3",
+    "check": "X2-4",
+    "kind": "B",
+    "branch": "X2-4c",
+    "expect": {
+     "kind": "role_lost",
+     "count": 1,
+     "substr": "NEMA 23"
+    },
+    "match": true,
+    "note": "result fail, role_lost 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "role_lost": 1
+    },
+    "reason": "R2-7 names NEMA 23; the accepted S3 and S6 specs carry no row named 'NEMA 23 ...' (role rows lost or renamed)",
+    "sketches": "copy",
+    "seconds": 3.45
+   },
+   {
+    "id": "X2-5-Z",
+    "check": "X2-5",
+    "kind": "Z",
+    "branch": null,
+    "expect": {
+     "result": "pass"
+    },
+    "match": true,
+    "note": "result pass (expected pass)",
+    "result": "pass",
+    "n_issues": 0,
+    "kinds": {},
+    "reason": "clean",
+    "sketches": "copy",
+    "seconds": 16.0
+   },
+   {
+    "id": "X2-5-B1",
+    "check": "X2-5",
+    "kind": "B",
+    "branch": "X2-5a",
+    "expect": {
+     "kind": "stale_key",
+     "count": 1,
+     "substr": "stop.collar_top_z recorded"
+    },
+    "match": true,
+    "note": "result fail, stale_key 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 3,
+    "kinds": {
+     "stale_key": 1,
+     "stale_deps": 2
+    },
+    "reason": "S1 r14 (R2-10 Sketch revision): sk_X2-5-B1/s1_checks_r14.json: stop.collar_top_z recorded 160.84, live 159.84; S2 r14 (R2-12 Sketch revision): STALE deps s2_checks_r14.json: deps certifier s1_checks_r14.json sha256 recorded 3b7514c6fb8b, live 55b407ae8463; S6 r5 (R2-4 Sketch revision): STALE deps s6_checks_r5.json: deps certifier s1_checks_r14.json sha256 recorded 3b7514c6fb8b, live 55b407ae8463",
+    "sketches": "copy",
+    "seconds": 16.36
+   },
+   {
+    "id": "X2-5-B2",
+    "check": "X2-5",
+    "kind": "B",
+    "branch": "X2-5b",
+    "expect": {
+     "kind": "superseded",
+     "count": 1,
+     "substr": "s1_checks_r10.json superseded_by"
+    },
+    "match": true,
+    "note": "result fail, superseded 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "superseded": 1
+    },
+    "reason": "S1 r10 (R2-10 Sketch revision): s1_checks_r10.json superseded_by 14",
+    "sketches": "copy",
+    "seconds": 0.31
+   },
+   {
+    "id": "X2-5-B3",
+    "check": "X2-5",
+    "kind": "B",
+    "branch": "X2-5d",
+    "expect": {
+     "kind": "chain_check",
+     "count": 1,
+     "substr": "S6-5 result None"
+    },
+    "match": true,
+    "note": "result fail, chain_check 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "chain_check": 1
+    },
+    "reason": "s6_checks_r5.json S6-5 result None, not pass",
+    "sketches": "copy",
+    "seconds": 16.51
+   },
+   {
+    "id": "X2-5-B4",
+    "check": "X2-5",
+    "kind": "B",
+    "branch": "X2-5d",
+    "expect": {
+     "kind": "chain_check",
+     "count": 1,
+     "substr": "S3-3 result None"
+    },
+    "match": true,
+    "note": "result fail, chain_check 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 2,
+    "kinds": {
+     "chain_check": 1,
+     "stale_deps": 1
+    },
+    "reason": "s3_checks_r12.json S3-3 result None, not pass; S6 r5 (R2-4 Sketch revision): STALE deps s6_checks_r5.json: deps certifier s3_checks_r12.json sha256 recorded 41a4c9d55753, live f2bd3776898f",
+    "sketches": "copy",
+    "seconds": 16.83
+   },
+   {
+    "id": "X2-5-B5",
+    "check": "X2-5",
+    "kind": "B",
+    "branch": "X2-5e",
+    "expect": {
+     "kind": "record_absent",
+     "count": 1,
+     "substr": "s3_checks_r99.json absent"
+    },
+    "match": true,
+    "note": "result fail, record_absent 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "record_absent": 1
+    },
+    "reason": "S3 r99 (R2-1 Sketch revision): s3_checks_r99.json absent or unreadable in sk_shared/",
+    "sketches": "copy",
+    "seconds": 0.32
+   },
+   {
+    "id": "X2-5-B6",
+    "check": "X2-5",
+    "kind": "B",
+    "branch": "X2-5f",
+    "expect": {
+     "kind": "not_accepted",
+     "count": 1,
+     "substr": "s1_checks_r0.json accepted False"
+    },
+    "match": true,
+    "note": "result fail, not_accepted 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "not_accepted": 1
+    },
+    "reason": "S1 r0 (R2-10 Sketch revision): s1_checks_r0.json accepted False",
+    "sketches": "copy",
+    "seconds": 0.3
+   },
+   {
+    "id": "X2-6-Z",
+    "check": "X2-6",
+    "kind": "Z",
+    "branch": null,
+    "expect": {
+     "result": "pass"
+    },
+    "match": true,
+    "note": "result pass (expected pass)",
+    "result": "pass",
+    "n_issues": 0,
+    "kinds": {},
+    "reason": "clean",
+    "sketches": "live",
+    "seconds": 0.16
+   },
+   {
+    "id": "X2-6-B1",
+    "check": "X2-6",
+    "kind": "B",
+    "branch": "X2-6a",
+    "expect": {
+     "kind": "value_mismatch",
+     "count": 1,
+     "substr": "printed 258, 531 against"
+    },
+    "match": true,
+    "note": "result fail, value_mismatch 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "value_mismatch": 1
+    },
+    "reason": "'Tip force at the COM, park to capture_end' 258 to 531 N (s1_mass_report_r14.json *.tip_force_at_com_N): printed 258, 531 against 364.192, 582.358 (half a unit of the last printed digit)",
+    "sketches": "live",
+    "seconds": 0.14
+   },
+   {
+    "id": "X2-6-B2",
+    "check": "X2-6",
+    "kind": "B",
+    "branch": "X2-6b",
+    "expect": {
+     "kind": "field_absent",
+     "count": 1,
+     "substr": "field reported.no_such_field does not resolve"
+    },
+    "match": true,
+    "note": "result fail, field_absent 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "field_absent": 1
+    },
+    "reason": "'Lift stroke' 775 mm (s1_checks_r14.json reported.no_such_field): field reported.no_such_field does not resolve",
+    "sketches": "live",
+    "seconds": 0.14
+   },
+   {
+    "id": "X2-6-B3",
+    "check": "X2-6",
+    "kind": "B",
+    "branch": "X2-6c",
+    "expect": {
+     "kind": "record_absent",
+     "count": 1,
+     "substr": "record absent"
+    },
+    "match": true,
+    "note": "result fail, record_absent 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "record_absent": 1
+    },
+    "reason": "'Lift stroke' 775 mm (s1_checks_r99.json reported.lift_stroke_mm): record absent in sketches/",
+    "sketches": "live",
+    "seconds": 0.13
+   },
+   {
+    "id": "X2-6-B4",
+    "check": "X2-6",
+    "kind": "B",
+    "branch": "X2-6a",
+    "expect": {
+     "kind": "value_mismatch",
+     "count": 1,
+     "substr": "printed 1556.0 against 3175.6"
+    },
+    "match": true,
+    "note": "result fail, value_mismatch 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "value_mismatch": 1
+    },
+    "reason": "'P_cr, floating' 1556.0 N (s3_checks_r12.json pcr_margin:P_cr): printed 1556.0 against 3175.6 (half a unit of the last printed digit)",
+    "sketches": "live",
+    "seconds": 0.14
+   },
+   {
+    "id": "X2-6-B5",
+    "check": "X2-6",
+    "kind": "B",
+    "branch": "X2-6d",
+    "expect": {
+     "kind": "field_absent",
+     "count": 1,
+     "substr": "a text item needs :<anchor>"
+    },
+    "match": true,
+    "note": "result fail, field_absent 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "field_absent": 1
+    },
+    "reason": "'P_cr, floating' 3175.6 N (s3_checks_r12.json pcr_margin): field pcr_margin is a text item; a text item needs :<anchor>",
+    "sketches": "live",
+    "seconds": 0.15
+   }
+  ],
+  "tally": {
+   "Z": "8/8 clean",
+   "B": "25/25 fired",
+   "mismatches": []
+  },
+  "stale_runs": [
+   {
+    "dir": "D:\\Unleashed Robotics\\_scratch\\cutjig\\tmp\\step2chk_3sw_38hd\\sk_shared",
+    "returncode": 0,
+    "seconds": 15.2
+   },
+   {
+    "dir": "D:\\Unleashed Robotics\\_scratch\\cutjig\\tmp\\step2chk_3sw_38hd\\sk_X2-5-B1",
+    "returncode": 1,
+    "seconds": 15.1
+   },
+   {
+    "dir": "D:\\Unleashed Robotics\\_scratch\\cutjig\\tmp\\step2chk_3sw_38hd\\sk_X2-5-B3",
+    "returncode": 0,
+    "seconds": 15.1
+   },
+   {
+    "dir": "D:\\Unleashed Robotics\\_scratch\\cutjig\\tmp\\step2chk_3sw_38hd\\sk_X2-5-B4",
+    "returncode": 1,
+    "seconds": 15.7
+   }
+  ],
+  "rev_map": {
+   "s1": 14,
+   "s2": 14,
+   "s3": 12,
+   "s4": 6,
+   "s6": 5
+  },
+  "mode": "controls",
+  "sketches": "D:\\Unleashed Robotics\\cutjig\\docs\\sketches",
+  "timestamp": "2026-12-03T01:57:41",
+  "seconds": 109.8,
+  "temp_root": "D:\\Unleashed Robotics\\_scratch\\cutjig\\tmp\\step2chk_3sw_38hd"
+ },
+ "pre_change_red": {
+  "pre_checks": [
+   {
+    "id": "X2-1-B3",
+    "check": "X2-1",
+    "kind": "B",
+    "branch": "X2-1c",
+    "expect": {
+     "kind": "s3_2_result",
+     "count": 1,
+     "substr": "S3-2 result None"
+    },
+    "match": true,
+    "note": "result fail, s3_2_result 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "s3_2_result": 1
+    },
+    "reason": "s3_checks_r12.json S3-2 result None, not pass",
+    "sketches": "copy",
+    "seconds": 1.98
+   },
+   {
+    "id": "X2-1-B5",
+    "check": "X2-1",
+    "kind": "B",
+    "branch": "X2-1e",
+    "expect": {
+     "kind": "margin_missing",
+     "count": 1,
+     "substr": "case stall_up absent"
+    },
+    "match": true,
+    "note": "result fail, margin_missing 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "margin_missing": 1
+    },
+    "reason": "s3_checks_r12.json pcr_margin floating: case stall_up absent",
+    "sketches": "copy",
+    "seconds": 3.03
+   },
+   {
+    "id": "X2-3-B4",
+    "check": "X2-3",
+    "kind": "B",
+    "branch": "X2-3b",
+    "expect": {
+     "kind": "s6_3_result",
+     "count": 1,
+     "substr": "S6-3 result None"
+    },
+    "match": true,
+    "note": "result fail, s6_3_result 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 4,
+    "kinds": {
+     "absent_s6_3_links": 3,
+     "s6_3_result": 1
+    },
+    "reason": "R2-4 member rail_c is not in the S6-3 listed links of s6_checks_r5.json; R2-4 member carriage_c is not in the S6-3 listed links of s6_checks_r5.json; R2-4 member ring_ear_c is not in the S6-3 listed links of s6_checks_r5.json; s6_checks_r5.json S6-3 result None, not pass",
+    "sketches": "copy",
+    "seconds": 2.7
+   },
+   {
+    "id": "X2-3-B5",
+    "check": "X2-3",
+    "kind": "B",
+    "branch": "X2-3e",
+    "expect": {
+     "kind": "s5_format",
+     "count": 1,
+     "substr": "carries no allocation list"
+    },
+    "match": true,
+    "note": "result fail, s5_format 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "s5_format": 1
+    },
+    "reason": "s5_checks_r1.json carries no allocation list (Step 2 interface ASSUMED: allocation [{member, stock}])",
+    "sketches": "copy",
+    "seconds": 2.38
+   },
+   {
+    "id": "X2-4-B3",
+    "check": "X2-4",
+    "kind": "B",
+    "branch": "X2-4c",
+    "expect": {
+     "kind": "role_lost",
+     "count": 1,
+     "substr": "NEMA 23"
+    },
+    "match": false,
+    "note": "result pass, role_lost 0 (expected 1), substring absent",
+    "result": "pass",
+    "n_issues": 0,
+    "kinds": {},
+    "reason": "clean",
+    "sketches": "copy",
+    "seconds": 3.65
+   },
+   {
+    "id": "X2-5-B3",
+    "check": "X2-5",
+    "kind": "B",
+    "branch": "X2-5d",
+    "expect": {
+     "kind": "chain_check",
+     "count": 1,
+     "substr": "S6-5 result None"
+    },
+    "match": true,
+    "note": "result fail, chain_check 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "chain_check": 1
+    },
+    "reason": "s6_checks_r5.json S6-5 result None, not pass",
+    "sketches": "copy",
+    "seconds": 16.59
+   },
+   {
+    "id": "X2-5-B4",
+    "check": "X2-5",
+    "kind": "B",
+    "branch": "X2-5d",
+    "expect": {
+     "kind": "chain_check",
+     "count": 1,
+     "substr": "S3-3 result None"
+    },
+    "match": true,
+    "note": "result fail, chain_check 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 2,
+    "kinds": {
+     "chain_check": 1,
+     "stale_deps": 1
+    },
+    "reason": "s3_checks_r12.json S3-3 result None, not pass; S6 r5 (R2-4 Sketch revision): STALE deps s6_checks_r5.json: deps certifier s3_checks_r12.json sha256 recorded 41a4c9d55753, live f2bd3776898f",
+    "sketches": "copy",
+    "seconds": 16.37
+   },
+   {
+    "id": "X2-6-B4",
+    "check": "X2-6",
+    "kind": "B",
+    "branch": "X2-6a",
+    "expect": {
+     "kind": "value_mismatch",
+     "count": 1,
+     "substr": "printed 1556.0 against 3175.6"
+    },
+    "match": false,
+    "note": "result fail, value_mismatch 0 (expected 1), substring absent",
+    "result": "fail",
+    "n_issues": 2,
+    "kinds": {
+     "field_absent": 2
+    },
+    "reason": "'P_cr, floating' 1556.0 N (s3_checks_r12.json pcr_margin:P_cr): field pcr_margin:P_cr does not resolve; 'Required pull-out' 0.481 N m (s3_checks_r12.json lift_pullout:required pull-out): field lift_pullout:required pull-out does not resolve",
+    "sketches": "live",
+    "seconds": 0.12
+   },
+   {
+    "id": "X2-6-B5",
+    "check": "X2-6",
+    "kind": "B",
+    "branch": "X2-6d",
+    "expect": {
+     "kind": "field_absent",
+     "count": 1,
+     "substr": "a text item needs :<anchor>"
+    },
+    "match": false,
+    "note": "result fail, field_absent 1 (expected 1), substring absent",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "field_absent": 1
+    },
+    "reason": "'Required pull-out' 0.481 N m (s3_checks_r12.json lift_pullout:required pull-out): field lift_pullout:required pull-out does not resolve",
+    "sketches": "live",
+    "seconds": 0.11
+   }
+  ],
+  "fix4_pre": [
+   {
+    "id": "X2-5-Z",
+    "check": "X2-5",
+    "kind": "Z",
+    "branch": null,
+    "expect": {
+     "result": "pass"
+    },
+    "match": false,
+    "note": "result fail (expected pass)",
+    "result": "fail",
+    "n_issues": 2,
+    "kinds": {
+     "superseded": 1,
+     "stale_deps": 1
+    },
+    "reason": "S3 r12 (R2-1 Sketch revision): s3_checks_r12.json superseded_by 13; S6 r5 (R2-4 Sketch revision): STALE deps s6_checks_r5.json: deps certifier s3 recorded s3_checks_r12.json, latest accepted is s3_checks_r13.json (certifier superseded)",
+    "sketches": "copy",
+    "seconds": 16.07
+   },
+   {
+    "id": "X2-5-B5",
+    "check": "X2-5",
+    "kind": "B",
+    "branch": "X2-5e",
+    "expect": {
+     "kind": "record_absent",
+     "count": 1,
+     "substr": "s3_checks_r99.json absent"
+    },
+    "match": true,
+    "note": "result fail, record_absent 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 3,
+    "kinds": {
+     "superseded": 1,
+     "record_absent": 1,
+     "stale_deps": 1
+    },
+    "reason": "S3 r12 (R2-2 Sketch revision): s3_checks_r12.json superseded_by 13; S3 r99 (R2-1 Sketch revision): s3_checks_r99.json absent or unreadable in sk_shared/; S6 r5 (R2-4 Sketch revision): STALE deps s6_checks_r5.json: deps certifier s3 recorded s3_checks_r12.json, latest accepted is s3_checks_r13.json (certifier superseded)",
+    "sketches": "copy",
+    "seconds": 0.3
+   }
+  ],
+  "fix4_fixed": [
+   {
+    "id": "X2-5-Z",
+    "check": "X2-5",
+    "kind": "Z",
+    "branch": null,
+    "expect": {
+     "result": "pass"
+    },
+    "match": false,
+    "note": "result fail (expected pass)",
+    "result": "fail",
+    "n_issues": 1,
+    "kinds": {
+     "stale_deps": 1
+    },
+    "reason": "S6 r5 (R2-4 Sketch revision): STALE deps s6_checks_r5.json: deps certifier s3 recorded s3_checks_r12.json, latest accepted is s3_checks_r13.json (certifier superseded)",
+    "sketches": "copy",
+    "seconds": 16.04
+   },
+   {
+    "id": "X2-5-B5",
+    "check": "X2-5",
+    "kind": "B",
+    "branch": "X2-5e",
+    "expect": {
+     "kind": "record_absent",
+     "count": 1,
+     "substr": "s3_checks_r99.json absent"
+    },
+    "match": true,
+    "note": "result fail, record_absent 1 (expected 1), substring found",
+    "result": "fail",
+    "n_issues": 2,
+    "kinds": {
+     "record_absent": 1,
+     "stale_deps": 1
+    },
+    "reason": "S3 r99 (R2-1 Sketch revision): s3_checks_r99.json absent or unreadable in sk_shared/; S6 r5 (R2-4 Sketch revision): STALE deps s6_checks_r5.json: deps certifier s3 recorded s3_checks_r12.json, latest accepted is s3_checks_r13.json (certifier superseded)",
+    "sketches": "copy",
+    "seconds": 0.31
+   }
+  ],
+  "fix4_rev_map": {
+   "s1": 14,
+   "s2": 14,
+   "s3": 13,
+   "s4": 6,
+   "s6": 5
+  }
+ },
+ "branch_delete": [
+  {
+   "branch": "X2-1a",
+   "controls": [
+    "X2-1-B4"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-1-B4 [B X2-1a] result pass, spec_screw 0 (expected 1), substring absent: clean"
+   ],
+   "seconds": 2.7
+  },
+  {
+   "branch": "X2-1b",
+   "controls": [
+    "X2-1-B1"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-1-B1 [B X2-1b] result pass, record_screw 0 (expected 1), substring absent: clean"
+   ],
+   "seconds": 1.8
+  },
+  {
+   "branch": "X2-1c",
+   "controls": [
+    "X2-1-B3"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-1-B3 [B X2-1c] result pass, s3_2_result 0 (expected 1), substring absent: clean"
+   ],
+   "seconds": 2.8
+  },
+  {
+   "branch": "X2-1d",
+   "controls": [
+    "X2-1-B2"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-1-B2 [B X2-1d] result pass, margin_below_sf 0 (expected 1), substring absent: clean"
+   ],
+   "seconds": 3.8
+  },
+  {
+   "branch": "X2-1e",
+   "controls": [
+    "X2-1-B5"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-1-B5 [B X2-1e] result pass, margin_missing 0 (expected 1), substring absent: clean"
+   ],
+   "seconds": 3.9
+  },
+  {
+   "branch": "X2-2a",
+   "controls": [
+    "X2-2-B1"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-2-B1 [B X2-2a] result pass, method_mismatch 0 (expected 1), substring absent: clean"
+   ],
+   "seconds": 1.9
+  },
+  {
+   "branch": "X2-3a",
+   "controls": [
+    "X2-3-B1"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-3-B1 [B X2-3a] result deferred, absent_s6_spec 0 (expected 1), substring absent: S5 branch deferred to 1.6 close"
+   ],
+   "seconds": 3.2
+  },
+  {
+   "branch": "X2-3b",
+   "controls": [
+    "X2-3-B4"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-3-B4 [B X2-3b] result fail, s6_3_result 0 (expected 1), substring absent: R2-4 member rail_c is not in the S6-3 listed links of s6_checks_r5.json; R2-4 member carriage_c is not in the S6-3 listed links of s6_checks_r5.json; R2-4 member ring_ear_c is not in the S6-3 listed l"
+   ],
+   "seconds": 3.5
+  },
+  {
+   "branch": "X2-3c",
+   "controls": [
+    "X2-3-B3"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-3-B3 [B X2-3c] result deferred, absent_s6_3_links 0 (expected 1), substring absent: S5 branch deferred to 1.6 close"
+   ],
+   "seconds": 3.3
+  },
+  {
+   "branch": "X2-3d",
+   "controls": [
+    "X2-3-B2"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-3-B2 [B X2-3d] result pass, absent_s5 0 (expected 1), substring absent: clean"
+   ],
+   "seconds": 2.9
+  },
+  {
+   "branch": "X2-3e",
+   "controls": [
+    "X2-3-B5"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-3-B5 [B X2-3e] result pass, s5_format 0 (expected 1), substring absent: clean"
+   ],
+   "seconds": 2.9
+  },
+  {
+   "branch": "X2-4a",
+   "controls": [
+    "X2-4-B2"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-4-B2 [B X2-4a] result pass, count_missing 0 (expected 1), substring absent: clean"
+   ],
+   "seconds": 3.2
+  },
+  {
+   "branch": "X2-4b",
+   "controls": [
+    "X2-4-B1"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-4-B1 [B X2-4b] result pass, shortfall_no_plan 0 (expected 1), substring absent: clean"
+   ],
+   "seconds": 3.0
+  },
+  {
+   "branch": "X2-4c",
+   "controls": [
+    "X2-4-B3"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-4-B3 [B X2-4c] result pass, role_lost 0 (expected 1), substring absent: clean"
+   ],
+   "seconds": 4.5
+  },
+  {
+   "branch": "X2-5a",
+   "controls": [
+    "X2-5-B1"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-5-B1 [B X2-5a] result fail, stale_key 0 (expected 1), substring absent: S2 r14 (R2-12 Sketch revision): STALE deps s2_checks_r14.json: deps certifier s1_checks_r14.json sha256 recorded 3b7514c6fb8b, live 55b407ae8463; S6 r5 (R2-4 Sketch revision): STALE deps s6_checks_r5."
+   ],
+   "seconds": 17.4
+  },
+  {
+   "branch": "X2-5b",
+   "controls": [
+    "X2-5-B2"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-5-B2 [B X2-5b] result pass, superseded 0 (expected 1), substring absent: clean"
+   ],
+   "seconds": 17.0
+  },
+  {
+   "branch": "X2-5d",
+   "controls": [
+    "X2-5-B3",
+    "X2-5-B4"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-5-B3 [B X2-5d] result pass, chain_check 0 (expected 1), substring absent: clean",
+    "MISMATCH X2-5-B4 [B X2-5d] result fail, chain_check 0 (expected 1), substring absent: S6 r5 (R2-4 Sketch revision): STALE deps s6_checks_r5.json: deps certifier s3_checks_r12.json sha256 recorded 41a4c9d55753, live f2bd3776898f"
+   ],
+   "seconds": 34.0
+  },
+  {
+   "branch": "X2-5e",
+   "controls": [
+    "X2-5-B5"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-5-B5 [B X2-5e] result pass, record_absent 0 (expected 1), substring absent: clean"
+   ],
+   "seconds": 16.8
+  },
+  {
+   "branch": "X2-5f",
+   "controls": [
+    "X2-5-B6"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-5-B6 [B X2-5f] result pass, not_accepted 0 (expected 1), substring absent: clean"
+   ],
+   "seconds": 17.7
+  },
+  {
+   "branch": "X2-6a",
+   "controls": [
+    "X2-6-B1",
+    "X2-6-B4"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-6-B1 [B X2-6a] result pass, value_mismatch 0 (expected 1), substring absent: clean",
+    "MISMATCH X2-6-B4 [B X2-6a] result pass, value_mismatch 0 (expected 1), substring absent: clean"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "branch": "X2-6b",
+   "controls": [
+    "X2-6-B2"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-6-B2 [B X2-6b] result fail, field_absent 0 (expected 1), substring absent: 'Lift stroke' 775 mm (s1_checks_r14.json reported.no_such_field): printed 775 against no number (half a unit of the last printed digit)"
+   ],
+   "seconds": 0.8
+  },
+  {
+   "branch": "X2-6c",
+   "controls": [
+    "X2-6-B3"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-6-B3 [B X2-6c] result pass, record_absent 0 (expected 1), substring absent: clean"
+   ],
+   "seconds": 0.8
+  },
+  {
+   "branch": "X2-6d",
+   "controls": [
+    "X2-6-B5"
+   ],
+   "b_clean_after_delete": true,
+   "lines": [
+    "MISMATCH X2-6-B5 [B X2-6d] result fail, field_absent 0 (expected 1), substring absent: 'P_cr, floating' 3175.6 N (s3_checks_r12.json pcr_margin): printed 3175.6 against 0.7 (half a unit of the last printed digit)"
+   ],
+   "seconds": 0.8
+  }
+ ]
+}

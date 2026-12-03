@@ -15,6 +15,9 @@ Tags: MEASURED (read from the named record field or file), DERIVED (arithmetic o
 11. **Strap keys are a loading aid.** `strap.rating` 80 kg "4 x the 20.8 kg core" and `strap.handle_radial` 250 "rigid side handle" (params, ASSUMED, U14). Detail 4a ties them to the hold row; their content belongs to the R2-15 loading aid. Section 7 item 5.
 12. **Echo footprint row cites S2 r5 extents.** S2 r14 reports parts above the plate at x -310.09 to 310.00, y -310.00 to 333.83, past the plate y edges at 304 (MEASURED, s2_summary_r14 `outline_extents_above_plate`). Section 7 item 1.
 13. Temp: `D:\Unleashed Robotics\_scratch\cutjig\tmp` held 1 entry before and after the one Python run (MEASURED). No `check_sketch.py` run.
+14. **Fix pass PF (2026-12-03).** P2Y FIX 1 to 8 (step2_systems_engineer_options_review.md) and P2L FIX 1 to 3 (step2_loftsman_hand_values.md) applied; each changed passage carries its FIX tag. Dry runs: `D:\Unleashed Robotics\_scratch\cutjig\open2\pf\calc.py` (log calc.log). Gameplan line numbers in this sheet are as read at P1O; at or above l.752 the gameplan now reads one higher (P2Y correction 1).
+15. **Batch 2 B2-3 to B2-6 are Sean's rows** (Owner column "Sean", MEASURED, step1_quinn_batch2.md l.9 to 12). B2-3 F_bind is answered by Design Note 45 item 6 ("Keep 300 N"), B2-4 SF 3 by Design Note 31, B2-5 rapid by the Design Note 37 addendum after P2f ("Slow rapid, curve later"); B2-6 asks the mass of a drill-to-ring bearing that configuration (A) removed. Section 4 lists them as Sean-owned (P2Y FIX 7).
+16. **The 1A homing cap no longer has its Tr12x3 reason.** On Tr14x3 at T 0.6 the stall_up margin is 3175.6 / 409.44 = 7.76 against SF 3 (DERIVED); 1A was taken when stall_up was 2.98 at T 0.6 on Tr12x3 (P2Y 2.3 item 1). R2-1 carries the cost (P2Y FIX 2).
 
 ## 1 Inventory
 
@@ -108,6 +111,16 @@ Assigned to Step 2 in files outside the gameplan:
 
 Unmapped: item 78 (KRE32 stud sheet). Added by this sheet: the S4 r6 stale item text (Correction 10) to R2-17.
 
+Added at the fix pass (P2Y section 1, M1 to M5):
+
+| # | Source | Item | Maps to |
+|---|---|---|---|
+| 79 (M1) | params l.180, l.424; ASSEMBLY.md l.116 | `icd.stop_rating` 1000 N ("equals stop.rated_load"), `stop.rated_load` 1000 N ("equals loads.axial_design", retired by Design Note 37 A3), ICD row "stop rating 1000 N" | R2-10, R2-16d to R2-16f |
+| 80 (M2) | s6_spec.yaml chains torque, weight, stall_down, lateral; batch 4 B4-2 | cutter-to-outer-barrel joint (`drill_head|drill_tube` "declared: no joint on file (A11)"); barrel-socket face ("bottoms; else bond shear") | R2-5, section 4 |
+| 81 (M3) | step1_quinn_batch2.md B2-3 to B2-6 | bind force, buckling SF, rapid, masses (drill-to-ring bearing removed by configuration (A)) | R2-9, R2-6, R2-8, R2-17h; Correction 15 |
+| 82 (M4) | params l.414 to 449; detail 4a seed list | `icd.column_foot_moment` 100 N m (slot-line column), `icd.coaxiality_chain` entries 0.283 (column foot) and 0.15 (carriage guide) | R2-4, R2-16g, R2-16h |
+| 83 (M5) | critical path section 14 | R-row departures: R14 (1000 N axial, retired by A3), R16 (frame from on-hand 30-6060; columns are bought steel tube, Design Note 37 C4) | R2-4 reason (R16); R2-16d (R14) |
+
 ## 2 Option sheet
 
 Consolidated rows (R2-1 to R2-4, R2-6) state the pick and the evidence; they are not re-decided (one decision locus).
@@ -118,9 +131,21 @@ Pick: one controller, three drivers, home switch per screw at park, no belt (Des
 
 Step-loss handling: a lost step is not detected during travel (open loop, SE-16); every return to park re-homes each screw on its own switch, which re-levels the ring. One full step moves a nut 0.015 mm (DERIVED: lead 3 / 200 steps, 1.8 deg motor ASSUMED). The case that matters is one motor stalling while two drive on; it tilts the ring until the floating-nut play and screw bending bind it (R2-10 carries the same mechanism at the pad).
 
-Firmware direction (S6 r5 `s6_spin`, MEASURED): drill set dz +28.00, w_p / w_g -6.00; iris set dz -28.00, w_p / w_g +6.00, each about the outward radial axis. Holding the iris still on the drill turns each NEMA 17 opposite to its NEMA 23 about the common radial direction; the three motors of a set turn the same sense. The three lift screws share thread hand; one step direction for all three.
+Firmware direction (S6 r5 `s6_spin`, MEASURED): drill set dz +28.00, w_p / w_g -6.00; iris set dz -28.00, w_p / w_g +6.00, each about the outward radial axis. Holding the iris still on the drill turns each NEMA 17 opposite to its NEMA 23 about the common radial direction; the three motors of a set turn the same sense. The three lift screws share thread hand; one step direction for all three. The iris open or close sense depends on the spider, which belongs to the other developer (Quinn note 7); the sheet gives the pinion sense only (P2Y NOTE 1).
 
-Record fields: s3_checks_r12.json S3-2 (stall_up 10.34 at the 0.45 cap); s6_checks_r5.json S6-6; reported_items `s6_spin`.
+Homing capacity at the 0.45 N m cap (P2Y FIX 2). Homing lifts the ring to the switch at the cap. Lift need per screw, static (DERIVED, calc.py: T = F lead / (2 pi eta), F = m g / 3, eta 0.32582 / 0.26525 at mu 0.15 / 0.20; S3 r12 `lift_torque` reproduces):
+
+| Load on the ring | mu 0.15 | mu 0.20 |
+|---|---|---|
+| empty ring, W 71.33 kg | 0.342 N m, 76.0 percent of 0.45 | 0.420 N m, 93.3 percent |
+| with the captured core, W + 10.4 kg | 0.392 N m, 87.0 percent | 0.481 N m, **106.9 percent** |
+
+Pull-out at homing speed sits below holding, so the margins are smaller than shown. Conflict: "every return to park re-homes" (above), and the return after a capture carries the core (operator row "Remove the 500 mm captured core from the raised drill", at park). At mu 0.20 the homing move with a core aboard needs more than the cap gives. The 1A cap was taken for stall_up 2.98 at T 0.6 on Tr12x3; on Tr14x3 stall_up at T 0.6 is 7.76 against SF 3 (Correction 16). Options for Sean at STOP S2-A:
+- (i) home only with no core aboard: firmware sequence rule, the core is removed at park before the re-home. Cost: none drawn; one sequence rule.
+- (ii) reopen Design Note 37 1A (homing at full current), stall_up 7.76 against SF 3 at T 0.6 (DERIVED). Step (i): S3 re-run (the stall_up case reads `liftmotor.stall_torque_up`), S6-6 loads.
+Under R2-11 C the pin-in switch inhibits both up and down motion (R2-11). The pick is Sean's.
+
+Record fields: s3_checks_r12.json S3-2 (stall_up 10.34 at the 0.45 cap); s6_checks_r5.json S6-6; reported_items `s6_spin`, `lift_torque`.
 
 ### R2-2 Anchoring and top guide (consolidated)
 
@@ -133,6 +158,8 @@ Pick: floating brass Tr14x3 flange nut (body D24, flange D42 x 8, length 30) on 
 ### R2-4 Ring guidance (consolidated)
 
 Pick: HGR15 rails on steel-tube columns 60 x 60 x 4, HGH15CA carriages on ring ears, column tops welded into the S355 box tie ring r 200 to 310, 50 high (Design Note 37 B2 "Rails on tied members", "Steel tube + tie plate", "Adopt box ring"; drawn S6 r5, S1 r14, S2 r14; accepted Design Note 43). Anti-rotation and torque reaction: S6-3, 27 links (pass); reaction 12.17 N per carriage at arm 274.00 at the 10 N m driver cap (`s6_reaction_torque`, MEASURED). Lateral guide: S6-7, 29 links; S6-8 lateral term 0.263 against 0.30 at park, torque term 0.071, sum 0.335 reported (MEASURED). Coaxiality carrier: stabilizer ring and rollers; basis (a) 0.0498 against 0.047, reported (`s6_coax_a`, DECLARED Quinn); basis (b) 0.570 passes (feasibility, DECLARED). Superseded: Design Notes 27 guide rods (rods let the ring move 1.16 to 4.62 mm under 100 N against 0.79, feasibility open item 2). Options raised before the pick: Ø35 fixed rods (orchestrator), three rods (Designer G3), 30-6060 tied tops (Loftsman 0.169), paired 30-6060 (G5).
+
+Members named in the record (P2S section 5 item 1, ruling recommended): rail_c, carriage_c, ring_ear_c, the set S6-3 lists (s6_checks_r5.json S6-3 `listed`, MEASURED); the a and b sets follow by the S6 symmetry premise (rows rail_a, carriage_a, ring_ear_a and the b rows exist in s6_spec.yaml). X2-3 reads the c set. Critical-path R16 (frame from the on-hand 30-6060) is departed by Design Note 37 C4: the columns are bought steel tube (P2Y NOTE 2, M5). `icd.column_foot_moment` and `icd.coaxiality_chain` name members this pick replaced: R2-16g, R2-16h.
 
 ### R2-5 Drill weight and stall-fault path, ratings
 
@@ -154,12 +181,15 @@ Ratings (DERIVED unless tagged):
    - Premise P1, 0.581 is a Hertz contact-stress ratio (stress ∝ F^(1/3)): 0.581 x 1.5867^(1/3) = **0.678** (mu 0.15); 0.643 at 1354.76 N.
    - Premise P2, 0.581 is a load ratio against a static rating: 0.581 x 1.5867 = **0.922**; 0.789 at 1354.76 N.
    - Both below 1.0. P2 leaves 8 percent. Quinn states the basis (B5-4 (a)).
+   - Governing ASSUMED value: **0.922 (P2)** until Quinn states the basis; 0.678 reported beside it (P2L FIX 2). Neither premise reproduces 0.581: per-ball Hertz at 13.48 N (uniform over 74 balls) gives p0 about 950 MPa, which needs an allowable of about 1640 MPa; an ISO 76 thrust rating for 74 x Ø12.7 (about 2.6 MN) makes any 1 kN ratio negligible (Loftsman P2L section 4, DERIVED there). B5-4 (a) asks for the quantity, the allowable and the ball-load distribution.
 2. Iris inner bushing. 1066.4 N on 12 x 10 = 120 mm2 = **8.89 MPa** (7.61 at mu 0.20). Allowable not on file. ASSUMED catalogue class: oil-impregnated sintered bronze (SAE 841 class) 14 MPa static, ratio 0.64; cast bronze (C93200 class) 27.6 MPa, ratio 0.32. The fault is static (motors stalled), so PV does not apply. Drill pinion running: 232.3 / 120 = 1.94 MPa at 0.113 m/s (180 rpm on D12), PV 0.219 MPa m/s.
 3. Stub shafts D12 (overlay `pinion.stub_shaft_d`, ASSUMED). Overhang from the pitch load at u 153.20 to the inner bushing at 183.83 = 30.63 mm (MEASURED radii). Iris, stall-down mu 0.15: M = 527.70 x 30.63 = 16163 N mm, σ = 32 M / (π 12³) = **95.3 MPa** (81.5 at mu 0.20). Drill, static: 3522 N mm, 20.8 MPa. Shaft material not on file.
 4. Mesh. No tooth rating on file. The iris mesh sees 1.587 x Quinn's fault load; Quinn's 12.1 verdict "weight, drive and iris hold pass on every member" was at 997.7 N (DECLARED). Quinn re-checks (B5-4 (d)).
 5. Drill weight: 3 x 114.97 = 344.92 N = 35.16 kg x 9.81 (DERIVED). Quinn's 330.5 N excludes the 1.47 kg of race inserts (33.69 kg x 9.81 = 330.5, DERIVED).
+6. Undesigned links in both loops (P2Y FIX 3). The weight (S6-4), stall-down (S6-5), torque (S6-3) and lateral (S6-7) chains pass `drill_head|drill_tube`, "declared: no joint on file (A11)", and the barrel-socket face, "barrel end on the socket floor if it bottoms; else bond shear (Quinn asked)" (s6_spec.yaml `chains:`, MEASURED). In the stall-down fault the joint carries between 1583.10 N (the race load, S6 r5 `s6_race_fault`) and 1928.02 N (the kept-part load, S3 r12 `kept_axial`); no record splits the drill-side weight below the race. In the weight loop it carries the drill weight below it, at most 344.92 N (S6-4). The joint form and owner are batch 4 B4-2 (open, Quinn and Sean); no rating is possible before it.
+7. Bushings and stubs with the thrust couple (P2L section 5, NOTE): the S6 r5 figures take the vertical mesh force alone and are upper bounds; with the axial thrust at the pinion mean pitch radius the iris inner bushing is 991.6 N, 8.26 MPa and the iris stub 82.0 MPa at mu 0.15 (DERIVED there).
 
-Options raised: (a) accept the path (configuration (A), answered) with the ratings reported and Quinn's re-check in batch 5 (F2-8, manager section 4); (b) a stall current cap that lowers the iris-path fault (Quinn 12.1 H12 current cap and stall stop; B2-7 "or a current limit"). At a 0.45 N m descent cap the race load falls to 921.24 + 354.78 = 1276.02 N at mu 0.15 (DERIVED: ring-side weight 1583.10 - 1228.32 = 354.78 N).
+Options raised: (a) accept the path (configuration (A), answered) with the ratings reported and Quinn's re-check in batch 5 (F2-8, manager section 4); (b) a stall current cap that lowers the iris-path fault (Quinn 12.1 H12 current cap and stall stop; B2-7 "or a current limit"); **reopens Design Note 37 addendum 1A** (P2Y FIX 6). At a 0.45 N m descent cap the race load falls to 921.24 + 354.78 = 1276.02 N at mu 0.15 (DERIVED: ring-side weight 1583.10 - 1228.32 = 354.78 N).
 
 ### R2-6 Screw size and vendor length (consolidated; vendor open)
 
@@ -174,7 +204,7 @@ Class and model:
 - Iris NEMA 17: Quinn H4 class (DECLARED); T12a-16 running load open (B5-1 (a)).
 - NEMA 23: driver cap 1.24 A for 10 N m at the core (DN23-c answered); S6 r5 `s6_iris_torque`: 0.590 N m needed per NEMA 23 against 0.556 to hold the drill against the rod hold 10.62 N m, 6 percent short (MEASURED, "for Quinn"): B5-1 (b).
 
-Options raised: (a) on-hand stock as counted, model named by Sean (Design Note 45); (b) brake NEMA 17 for the lift (overlay `hold.device` option; R2-11), bought (B2-2 "no brake").
+Options raised: on-hand stock as counted, model named by Sean (Design Note 45). The brake NEMA 17 is R2-11 B (reopens Design Note 31 M2); it is not repeated here (P2Y FIX 6). Quinn: B5-1 (class and the iris running load; the on-hand class is unconfirmed, Correction 9).
 
 ### R2-8 Lift speed, feed and pull-out (Q8)
 
@@ -184,11 +214,11 @@ Needed to close: the named NEMA 17's pull-out torque at 150 rpm and at 500 rpm, 
 
 Feed: the cut case is retired (Design Note 37 A3, precast cores); feed during capture is the loaded lift descent. Descent needs 0.114 / 0.187 N m with W, 0.130 / 0.215 N m with W and the 10.4 kg core, to drive the self-locking lead down (DERIVED: T = F (d2 / 2) tan(phi_n - lambda), F = W / 3 or (W + core) / 3, mu 0.15 / 0.20 ASSUMED).
 
-Options raised: (a) 7.5 mm/s loaded, rapid as ASSUMED, fixed when the curve is read (Design Note 37 addendum "Slow rapid, curve later"); (b) rapid 25 mm/s (Design Note 31, B2-5, ASSUMED). Speed change opens nothing a record detects (Correction 8); adding `liftmotor.pullout_torque_loaded` makes S3 print a margin (S3 re-run, values only).
+Options raised: (a) 7.5 mm/s loaded, rapid as ASSUMED, fixed when the curve is read (Design Note 37 addendum "Slow rapid, curve later"); (b) rapid 25 mm/s with W on board (Design Note 31, B2-5, ASSUMED): **reopens the Design Note 37 addendum after P2f** ("Slow rapid, curve later") (P2Y FIX 6). Speed change opens nothing a record detects (Correction 8); adding `liftmotor.pullout_torque_loaded` makes S3 print a margin (S3 re-run, values only). The curve read must include descent pull-out at the capped current if R2-10 D is picked: descent with W and the core needs 0.130 / 0.215 N m; on the Designer's ASSUMED 40 to 60 percent at 500 rpm, 0.45 N m gives 0.18 to 0.27 N m, which brackets 0.215 (P2Y 2.3 item 4). Quinn: B5-1 (motor class). Batch 2 B2-5 (rapid) is Sean's row, answered by the addendum (Correction 15).
 
 ### R2-9 F_bind (ruled at STOP S2-0)
 
-300 N kept (Design Note 45 item 6, DECLARED Sean). Retract-with-bind margin 9.53 at K 0.7 (S3 r12, MEASURED). No option open.
+300 N kept (Design Note 45 item 6, DECLARED Sean). Retract-with-bind margin 9.53 at K 0.7 (S3 r12, MEASURED). No option open. Batch 2 B2-3 (bind force) is Sean's row, answered by the same ruling (Correction 15). U15 carried a jam-force limit (`upper.raise_fuse` 300 N, "jam force on the core at most 150 N"); the powered lift meets a bound cutter on retract with its full stall-up force (749.99 to 921.24 N, S3 r12). The replacing limit is unnamed: R2-16i.
 
 ### R2-10 Descent end
 
@@ -198,7 +228,7 @@ Options raised (with source):
 - **A. Keep one pad, re-rate to the stall-down fault** (detail 2 "hard stop kept ... rating against 3 F_stall + W"; Quinn feasibility "replace the rating with the 933 N stall fault"; drawn).
 - **B. Three pads** (Designer 1.2 (a) Correction 6; declined by Sean, Design Note 27; listed because the one-pad moment is now quantified; reopening is Sean's call).
 - **C. Limits in place of the stop: per-screw lower limit switches and per-screw homing** (detail 2; N7).
-- **D. Descent current cap** (B2-7 "or a current limit"; Quinn 12.1 H12 current cap and stall stop; the 0.45 N m value exists for homing, Design Note 37 1A). Combines with A, B or C.
+- **D. Descent current cap** (B2-7 "or a current limit"; Quinn 12.1 H12 current cap and stall stop; the 0.45 N m value exists for homing, Design Note 37 1A). Combines with A, B or C. **Reopens Design Note 37 addendum 1A** ("lift drivers at full current for travel and the rapid") (P2Y FIX 6).
 
 Rating at 3 F_stall + W (DERIVED):
 
@@ -212,25 +242,33 @@ Rating at 3 F_stall + W (DERIVED):
 
 Where the moment goes. Premises: rigid ring, W on the axis, pad force at r 207.5, three nuts at r 205 as the only other vertical supports, carriages vertical-free.
 - Carriages and rails: 0. Carriages slide vertically and take tangential force through the radial ear flexures (S6 r5 `s6_reaction_torque` basis, DECLARED); they carry no vertical force and no moment about a horizontal axis by design.
-- Columns: none directly; they receive the pad force through the cleat on member a and the anchor reactions through the brackets.
-- Nuts, with the motors stopped and the self-locking lead holding each nut (statically determinate, three equations, three nut forces; positive = nut pushes the ring down):
+- Member a (P2Y FIX 1 (c)): the pad force enters member a off its axis. Pad mid-point (r 207.5, theta 176) to the member a centre (`frame_upper.radius` 274, `jackscrew.angle[1]` 150, MEASURED overlay): 126.2 mm. Moment on member a, its weld and its 4 x M8 foot plate: 243.3 N m at 1928.02 N, 214.5 at 1699.68, 204.6 at 1620.94 (D), 183.0 at 1449.69 (DERIVED, calc.py). No record carries it; the only foot-moment value on file is `icd.column_foot_moment` 100 N m for the retired slot-line column (ASSUMED; R2-16g). The cleat weld and the column section under the 168.7 N m cleat torsion are not on file (P2L section 3).
+- Nuts, **stopped-driver case** (P2Y FIX 1 (b)): all three motors stopped at the instant of contact and the self-locking lead holding each nut (statically determinate, three equations, three nut forces; positive = nut pushes the ring down). A driven landing does not reach this state: a driven nut pushes down at most F_stall, and screw b's negative force is a pull up against its own drive.
 
 | Case | Screw a (150) | Screw b (30) | Screw c (270) | F_stall per screw |
 |---|---|---|---|---|
 | T 0.6, mu 0.15 | +1578.79 N | -669.15 N | +318.69 N | 409.44 N |
 | T 0.6, mu 0.20 | +1364.19 | -617.53 | +253.32 | 333.33 |
 | T 0.45, mu 0.15 | +1290.18 | -599.72 | +230.78 | 307.08 |
+| T 0.45, mu 0.20 | +1129.24 | -561.01 | +181.76 | 250.00 |
+
+  Row T 0.45, mu 0.20 added (P2L FIX 1; calc.py reproduces all four rows, screw c at T 0.6, mu 0.15 reads 318.68 unrounded).
 
   Screw a: 1578.79 N tension below the nut, 3.86 x its stall share; 18.2 MPa on the d3 10.5 root (86.59 mm2); nut flank 2.68 MPa on 589 mm2 (Designer R4 area); anchor pair a axial 1578.79 N (rating not on file). Screw b: 669.15 N compression on the 40.84 mm segment below the nut at capture_end (S3 r12 `tension_segment`, MEASURED); no buckling concern on that length.
-- With the motors still driving (over-run fault): screw b must hold the ring up against its own drive direction, which a driven motor does not do. The ring tilts about the pad-and-nut-a line, side b descending, until the nut's 0.05 axial play and the shoulder screws bind, then the screws bend. Hard bound: nut-housing bottom to anchor-block top 10.84 at capture_end (overlay `jackscrew.anchor_z` source, DERIVED by the Designer). No member is designed for this tilt; the Loftsman's hand value is needed (P2L).
+- With the motors still driving (over-run fault, driven landing): screw b must hold the ring up against its own drive direction, which a driven motor does not do. With motor a stalled at the pad and motors b and c stepping on, the ring turns about the pad-to-nut-a line until motors b and c stall, each nut then pushing down at F_stall. Binding couple about that line, M_ov = F_stall (336.71 + 265.95) + W g x 200.89 (distances in mm from the line to nut b, nut c and the axis): **387.3 N m** (T 0.6, mu 0.15), 341.4 (mu 0.20), 325.6 / 291.2 at T 0.45 (Loftsman P2L section 2, DERIVED; calc.py reproduces). The W term alone is 140.6 N m, so a current cap removes at most 16 percent. The floating nut tilts past its 0.05 axial play (0.09 deg on PCD 32) and the three screws bend: elastic root stress 1136 MPa at 0.61 deg; the three d3 10.5 roots hold M_ov plastically only at sigma_y at or above 669 MPa (T 0.6) or 563 MPa (T 0.45); screw material is not on file. Geometric bound: housing b on anchor block b after 10.84 of descent, 1.84 deg. **The screws yield before the geometric bound; no designed member carries the couple, with or without D.** Under B the over-run reaction centroid sits on the axis and M_ov falls to about 0 with all three pads bearing.
+- Closure condition of each option (P2Y FIX 1 (a)):
+  - A and A + D close the landing loop only if all three drivers stop at contact. Means that make the stopped premise true: a pad contact switch that cuts all three drivers, or per-driver stall detection that stops the other two when one stalls. Without either, an over-run is a driven landing and the loop is unclosed (screw yield is the failure mode). A firmware step-count soft limit above contact makes the pad an over-run device only; an over-run past it is again a driven landing.
+  - B closes by geometry: each screw drives its side to its own pad and the stall reacts near its own member, centroid on the axis.
+  - C: no pad; an over-run past capture_end meets the collet nut collar after `stop.g_stop` 25 (ASSEMBLY.md feature row "nut collar top | cutter lowest point ... the metal stop bears, not the nut"); the core top is 192.34 below the bore ceiling at capture_end (800 - 607.66, DERIVED P2Y). The first contact is the collet nut, against the DECLARED half of `upper.metal_stop`, "the nut is never a stop" (P2Y FIX 1 (d)).
+- Landing loop for the 2.R chain (P2Y FIX 1 (c)): ring, pad, post, arm, cleat, member a, bracket_anchor_a, anchor a, screw a, nut a, ring; parallels through b and c. `descent_arm`, `descent_stop_post`, `descent_stop` carry `chain: []` (s6_spec.yaml l.2519, 2536, 2551, P2Y MEASURED); S6-5 is the cutter-obstruction loop.
 
 Hard stop against limits:
 
 | | A one pad | B three pads | C limits, no stop | D cap (with A, B or C) |
 |---|---|---|---|---|
-| What stops an over-run | pad, mechanical | pads, mechanical | switch and firmware; on failure the cutter on the core (S6-5 path, kept parts, R2-13) | lowers force only |
-| Force | 1928.02 N on one pad | 1928.02 N shared; centroid on the axis | 1928.02 N into the kept parts on failure | 1620.94 N at T 0.45 |
-| Off-axis moment | 400.06 N m, unasserted path | about 0 with all three in contact | 0 | 336.34 N m with A |
+| What stops an over-run | pad, mechanical; closes only with the drivers stopped at contact | pads, mechanical; closes by geometry | switch and firmware; on failure the collet nut collar after 25 mm (against "the nut is never a stop"), then the kept parts (R2-13) | lowers force only |
+| Force | 1928.02 N on one pad | 1928.02 N shared; centroid on the axis | 1928.02 N into the collet nut and kept parts on failure | 1620.94 N at T 0.45 |
+| Off-axis moment | 400.06 N m stopped; 387.3 N m binding couple driven (screws yield); 243.3 N m into member a | about 0 with all three in contact | 0 | 336.34 N m stopped, 325.6 N m driven, with A |
 | Every capture ends on contact (Correction 5) | yes unless a step-count soft limit ends the move above it | same | n/a | bounds the contact force |
 | Drawn change | none | two arms, cleats, pads on members b, c | pad, arm, post removed; three lower switches added | none (firmware); new key read by S3 |
 | `upper.metal_stop` | REWRITE to the re-rated text | REWRITE | RETIRE, replacing function named; Quinn consulted | REWRITE carries the cap |
@@ -242,10 +280,10 @@ Drawn: self-locking Tr14x3 lead (Design Note 31 M2; Design Note 37 2E; overlay `
 
 Options raised:
 - **A. Self-locking lead only** (drawn; B2-8 working value "no visible state").
-- **B. Brake on each lift NEMA 17** (overlay `hold.device` option; detail 2). Holds independent of mu. Three brake motors bought (B2-2 "no brake"); `liftmotor.length` likely grows (read by S1, S2, S3, S6).
+- **B. Brake on each lift NEMA 17** (overlay `hold.device` option; detail 2). **Reopens Design Note 31 M2** (hold device = self-locking lead, "Adopt all four") (P2Y FIX 6). Holds independent of mu. Three brake motors bought (B2-2 "no brake"); `liftmotor.length` likely grows (read by S1, S2, S3, S6).
 - **C. Park pin with visible state** (params `upper.park_lock` "metal pin latch above the working range, visible locked flag", ASSUMED, flagged; detail 2; N7 "park pin flag"). Positive mechanical; drawn member on ring and frame; W rises by the ring-side hardware.
 - **D. Enable lamp** (N7 "park pin flag or enable lamp"). Shows driver state, holds nothing.
-- Homing interlock (T2-c, operator table l.223, N7 "interlock on homing"): no form raised beyond "interlock". Homing moves the ring up at most 2 to the switch and 5 to the top stop from park (overlay `liftsync.lever_free_gap`, `top_stop_overtravel`, ASSUMED); the hazard under the parked ring is descent. Pin C carries the interlock naturally (pin-in switch inhibits the drivers).
+- Homing interlock (T2-c, operator table l.223, N7 "interlock on homing"): no form raised beyond "interlock". Homing moves the ring up at most 2 to the switch and 5 to the top stop from park (overlay `liftsync.lever_free_gap`, `top_stop_overtravel`, ASSUMED); the hazard under the parked ring is descent. Pin C carries the interlock naturally: the pin-in switch inhibits up and down motion. Up must be inhibited too: a homing move with the pin engaged drives the ring into the pin at the stall-up band 749.99 to 921.24 N (S3 r12, MEASURED) (P2Y 2.3 item 2). `upper.park_lock` carries "visible locked flag"; under A and B nothing replaces the visibility (R2-16b).
 
 ### R2-12 Bolt-down or footprint
 
@@ -295,40 +333,54 @@ W effects (DERIVED; T 0.6; lift torques from the S3 r12 per-N slope):
 
 ### R2-15 Guards and operator
 
-Items and the options raised:
-- Gear guard and interlock (operator table l.222): drill bevel r 168.58 and six pinions turning at 1.09 to 1.27 m z_S at capture_end (operator table, DECLARED). No form raised. A guard on the ring is moving mass (W, step (i)).
-- Coupling guard (Design Notes 13 S3-r7): 12 mm bare shaft under each coupling; couplings at 1013.5 to 1033.5 z_S, r 195.5 to 214.5 (operator table). No form raised. Fixed part, outside W.
-- Strike hazard (T2-d, S2-e, Design Note 27 O1-B): NEMA 23 at theta 90 over the stance at 1887.7 to 1944.9 z_S, head strike above about 1.85 m operator height (operator table). Option raised and taken: O1-B (keep the 60 deg pinion phase, guard at Step 2). No guard form raised.
-- Loading aid (T2-d): 15.6 kg core (20.8 kg 1 m class). Option on file: core strap 80 kg with rigid side handle at r 250 (params `strap.*`, ASSUMED, U14).
-- Hoist for drill install (operator table l.225): 35.16 kg lifted through the frame top 2097.40 z_S, tie-ring opening D400. No hoist form raised.
-- End-of-cut sight (T2-a, F6): options raised: sight window, camera, end-of-cut by the descent stop with an indicator (Design Notes 25 T2-a); picked: camera on the stabilizer ring (Design Note 37 A13; S6 r5 `s6_f6`). The camera is moving mass not in W_kg.
+Items and the options raised, one item per line (P2Y FIX 8):
+- R2-15a Gear guard and interlock (operator table l.222): drill bevel r 168.58 and six pinions turning at 1.09 to 1.27 m z_S at capture_end (operator table, DECLARED). No form raised. A guard on the ring is moving mass (W, step (i)).
+- R2-15b Coupling guard (Design Notes 13 S3-r7): 12 mm bare shaft under each coupling; couplings at 1013.5 to 1033.5 z_S, r 195.5 to 214.5 (operator table). No form raised. Fixed part, outside W.
+- R2-15c Strike hazard (T2-d, S2-e, Design Note 27 O1-B): NEMA 23 at theta 90 over the stance at 1887.7 to 1944.9 z_S, head strike above about 1.85 m operator height (operator table). Option raised and taken: O1-B (keep the 60 deg pinion phase, guard at Step 2). No guard form raised.
+- R2-15d Loading aid (T2-d): 15.6 kg core (20.8 kg 1 m class). Option on file: core strap 80 kg with rigid side handle at r 250 (params `strap.*`, ASSUMED, U14).
+- R2-15e Hoist for drill install (operator table l.225): 35.16 kg lifted through the frame top 2097.40 z_S, tie-ring opening D400. No hoist form raised. A hoist eye on the box ring adds a vertical case (35.16 kg drill plus hoist) to a member sized for the 100 N lateral restraint (P2Y 2.3 item 6).
+- R2-15f End-of-cut sight (T2-a, F6): options raised: sight window, camera, end-of-cut by the descent stop with an indicator (Design Notes 25 T2-a); picked: camera on the stabilizer ring (Design Note 37 A13; S6 r5 `s6_f6`). The camera is moving mass not in W_kg.
+
+Premises any guard form proposed at 2.R meets (P2Y 2.3 item 6, operator table): removable for "Install or remove the drill" (boxes slide in radially, carriers set straight down past the struts at 3.11 plan clearance); clear of the roller-setting sightline "rollers through the hanger struts"; outside the strut sweep (struts to lift motors 14.30, S6 r5 `s6_clearances`); mass in W_kg if ring-mounted.
 
 ### R2-16 Statuses set at Step 2 (proposed, for the 4a list; executed at 4c after Quinn's review)
 
+One item per line (P2Y FIX 8). Rows d to i and the texts of b, m, n, o changed at the fix pass (P2Y FIX 5).
+
 | Key or line | Current | Proposed disposition | Replacing function or new text | Depends on |
 |---|---|---|---|---|
-| `upper.metal_stop` | DECLARED "rated 1000 N axial; the nut is never a stop" | REWRITE (R2-10 A, B, D) or RETIRE (C) | A: "one metal descent pad on member a at theta 176, rated to the stall-down fault 3 F_stall + W 1928.02 N (Tr14x3, T 0.6); the nut is never a stop"; C: retired, replaced by per-screw lower limits and firmware travel limits | R2-10; B5-2 |
-| `upper.park_lock` | ASSUMED flagged "metal pin latch above the working range (above start_z 800), visible locked flag" | RETIRE (R2-11 A, B, D) or REWRITE (C) | A: "power-off hold by the self-locking Tr14x3 lead (S3 r12 backdrive)"; C: pin at park 959.84 z_A tip (start z now 834.84, the "800" text is stale) | R2-11; B5-3 |
-| `strap.rating`, `strap.handle_radial` | ASSUMED, U14 core strap | KEEP pending R2-15 loading aid; RETIRE if Sean picks another aid | core strap as the loading aid for 15.6 / 20.8 kg cores; test_A1e re-checked against the parked ring | R2-15 (Correction 11) |
-| `icd.torque_reaction` | ASSUMED "not carried by the base" | REWRITE (detail 4a) | "carried by the base: drill torque reacts through the carriages, rails, steel-tube columns, base frame, base plate, receiver, collet and core (S6-3, S6 r5)" | none |
-| `icd.tipover_statement` | ASSUMED "158 N at COM ... bolt-down required with cutter above z = 400 mm" | REWRITE | "unbolted tip force at COM 364 to 582 N over lever 304, 221 to 243 N at the frame top (S1 r14 mass report); " + R2-12 ruling | R2-12 |
-| ASSEMBLY.md l.103 last sentence | "Hard stop means the metal descent stop owned by the upper assembly." | REWRITE (A, B) or RETIRE (C) | per R2-10 | R2-10; N8 |
-| ASSEMBLY.md l.109 Descent | "1000 N path is cutter, carriage, metal stop, columns, frame. It never enters the nut, holder, collet, receiver or base plate. Drill torque is not carried by the base." | REWRITE | "Stall-down fault 3 F_stall + W up to 1928.02 N: obstruction path cutter, core, collet core seat, receiver, base plate, base frame, columns, anchors, screws in tension, nuts, ring (S3 kept_axial, S6-5); descent-end path ring, pad, arm, cleat, member a, base frame (R2-10). Drill torque is carried by the base through the rails and columns (S6-3)." | R2-10; N5, N8 |
-| ASSEMBLY.md l.111 Manual raise | U15 hoist, cross member | RETIRE | superseded (Design Note 2: `hoist.*`, `upper.manual_raise`); replaced by the powered lift | N8 |
-| ASSEMBLY.md l.112 Column feet | "stand on the frame slot lines ... never on the base plate" | REWRITE | steel-tube columns on moment-fixed welded foot plates, 4 x M8 into the base frame (overlay `frame_upper.member_material`) | N8 |
+| R2-16a `upper.metal_stop` | DECLARED "rated 1000 N axial; the nut is never a stop" | REWRITE (R2-10 A, B, D) or RETIRE (C) | A: "one metal descent pad on member a at theta 176, rated to the stall-down fault 3 F_stall + W 1928.02 N (Tr14x3, T 0.6); the nut is never a stop"; C: retired, replaced by per-screw lower limits and firmware travel limits; under C `stop.g_stop` and `icd.stop_height` lose the member that enforces them (A2b) | R2-10; B5-2 |
+| R2-16b `upper.park_lock` | ASSUMED flagged "metal pin latch above the working range (above start_z 800), visible locked flag" | RETIRE (R2-11 A, B, D) or REWRITE (C) | A, B: "power-off hold by the self-locking Tr14x3 lead (S3 r12 backdrive)" (B: plus brakes); the visible locked flag is recorded as dropped by Sean's ruling. D: hold by the lead, visibility by the enable lamp (driver state, holds nothing). C: pin at park 959.84 z_A tip with the visible flag (start z now 834.84, the "800" text is stale) | R2-11; B5-3 |
+| R2-16c `strap.rating`, `strap.handle_radial` | ASSUMED, U14 core strap | KEEP pending R2-15 loading aid; RETIRE if Sean picks another aid | core strap as the loading aid for 15.6 / 20.8 kg cores; test_A1e re-checked against the parked ring | R2-15d (Correction 11) |
+| R2-16d `stop.rated_load` | 1000 N, "equals loads.axial_design" (params l.424; source key retired by Design Note 37 A3; critical-path R14 retired with it, M5) | REWRITE with R2-16a, or RETIRE under C | A, B, D: the R2-16a rating (1928.02 N at T 0.6; 1620.94 N under D); C: retired with `upper.metal_stop` | R2-10; B5-2 |
+| R2-16e `icd.stop_rating` | 1000 N, "equals stop.rated_load" (params l.180) | follows R2-16d | equals `stop.rated_load` | R2-16d |
+| R2-16f ASSEMBLY.md l.116 ICD row "stop rating 1000 N" | 1000 N | follows R2-16d | the R2-16d value | R2-16d; N8 |
+| R2-16g `icd.column_foot_moment` | 100 N m, "column foot on the frame slot lines" (params l.414 to 449, ASSUMED) | REWRITE | the steel-tube column foot moment from the R2-10 pick: 243.3 N m into member a under A at 1928.02 N (204.6 N m under A + D), DERIVED; about 0 by symmetry under B with all pads bearing; no pad load under C | R2-10; R2-4 |
+| R2-16h `icd.coaxiality_chain` entries 0.283 (column foot), 0.15 (carriage guide) | name the slot-line column and carriage guide R2-4 replaced; basis (a) "0.0498 against 0.047" | REWRITE | replacing function R2-4: rails on steel-tube columns in the box tie ring; coaxiality carrier stabilizer ring and rollers, basis (a) 0.0498 against 0.047 reported (S6 r5 `s6_coax_a`), basis (b) 0.570 | R2-4; B5-7 |
+| R2-16i U15 jam-force limit (`upper.raise_fuse` 300 N, "jam force on the core at most 150 N") | carried by the manual raise ASSEMBLY.md l.111 | REWRITE or record as dropped | the powered lift meets a bound cutter on retract with its full stall-up force, 749.99 to 921.24 N (S3 r12); replacing function for Sean: a retract current limit, or F_bind 300 N as the design bind (R2-9) with the jam limit recorded as dropped | R2-9; R2-1 |
+| R2-16j `icd.torque_reaction` | ASSUMED "not carried by the base" | REWRITE (detail 4a) | "carried by the base: drill torque reacts through the carriages, rails, steel-tube columns, base frame, base plate, receiver, collet and core (S6-3, S6 r5)" | none |
+| R2-16k `icd.tipover_statement` | ASSUMED "158 N at COM ... bolt-down required with cutter above z = 400 mm" | REWRITE | "unbolted tip force at COM 364 to 582 N over lever 304, 221 to 243 N at the frame top (S1 r14 mass report); " + R2-12 ruling | R2-12 |
+| R2-16l ASSEMBLY.md l.103 last sentence | "Hard stop means the metal descent stop owned by the upper assembly." | REWRITE (A, B) or RETIRE (C) | per R2-10 | R2-10; N8 |
+| R2-16m ASSEMBLY.md l.109 Descent | "1000 N path is cutter, carriage, metal stop, columns, frame. It never enters the nut, holder, collet, receiver or base plate. Drill torque is not carried by the base." | REWRITE | "Stall-down fault 3 F_stall + W up to 1928.02 N (Tr14x3, T 0.6). Obstruction loop (S6-5): ring, support boxes, iris pinions, iris mesh, race, drill flange, back cap, barrel, drill head, cutter, core, collet core seat, receiver, base plate; members a and b stand on the base plate, member c on the base frame; brackets, anchors, screws in tension, nuts, ring (S3 kept_axial, S6-5). Descent-end loop (R2-10): ring, pad, post, arm, cleat, member a, bracket_anchor_a, anchor a, screw a, nut a, ring, parallels through b and c. Drill torque is carried by the base through the carriages, rails and columns (S6-3)." Under configuration (A) the N5 chain runs ring, boxes, iris pinions, iris mesh, race; Design Notes 1 and 16 still name the drill-to-ring bearing (P2Y NOTE 3) | R2-10; N5, N8 |
+| R2-16n ASSEMBLY.md l.111 Manual raise | U15 hoist, cross member | RETIRE | superseded (Design Note 2: `hoist.*`, `upper.manual_raise`); the lift function passes to the powered lift; its jam-force limit does not (R2-16i) | N8; R2-16i |
+| R2-16o ASSEMBLY.md l.112 Column feet | "stand on the frame slot lines ... never on the base plate" | REWRITE | steel-tube columns on moment-fixed welded foot plates, 4 x M8 into the base frame (overlay `frame_upper.member_material`); members a and b on the base plate, member c on the base frame (S6-5 face records); foot moment per R2-16g | N8; R2-16g |
 
 ### R2-17 Carried small items
 
+One item per line (P2Y FIX 8).
+
 | Item | Status | Proposed owner and step |
 |---|---|---|
-| T2-b, LF1.1-11 (descent post against block a) | blocks and motor closed at 1.3; S6 r5 measures descent arm to bracket_anchor_a 10.00 (`s6_clearances`, DECLARED from the dry run) | The Loftsman confirms closed on S1 r14 / S6 r5 at P2L, else 2.R |
-| LF1.3-12 (anchor faces against a bearing drawn solid) | drawing note | 2.R if S3 opens, else Step 4c |
-| T2-e (zero margins are identities) | open by nature | The Engineer, step (i) on any edit (2.R) |
-| Nut mass 0.14 kg | overlay `jackscrew.nut_mass` 0.05 (ASSUMED, "no source"); W +0.27 kg to 71.60, stall-down 1930.67 N (DERIVED) | 2.R if opened, else Step 4c; Tr14x3 vendor mass from Sean supersedes 0.14 |
-| Design Notes 38 R1, 39, 43 drawing NOTEs | carried | fold into any 2.R revision of the sketch, else Step 4c (STOP S2-0 item 4 A) |
-| KRE32 stud sheet (`stabilizer.stud_d` "confirm at Step 2") | unmapped until now | The Designer, at 2.R if S6 opens, else Step 4c |
-| S4 r6 stale item text (Correction 10) | spec literals | 2.R if S4 opens, else Step 4c |
-| `--stale` blind spots (Corrections 7, 8) | harness | 2.R first harness edit (with `K4NP_EXEMPT`, Design Note 44 D2), else 1.6 step 0 |
+| R2-17a T2-b, LF1.1-11 (descent post against block a) | closed by hand on S1 r14 / S6 r5: post at t 90.96 +- 20 against anchor block a at t +- 21 leaves 49.96 in t; `s6_clearances` arm to bracket_anchor_a 10.00, pad to housing a 46.62 (Loftsman P2L section 8) | closed (Loftsman P2L) |
+| R2-17b LF1.3-12 (anchor faces against a bearing drawn solid) | drawing note | 2.R if S3 opens, else Step 4c |
+| R2-17c T2-e (zero margins are identities) | open by nature | The Engineer, step (i) on any edit (2.R) |
+| R2-17d Nut mass 0.14 kg | overlay `jackscrew.nut_mass` 0.05 (ASSUMED, "no source"); W +0.27 kg to 71.60, stall-down 1930.67 N (DERIVED) | 2.R if opened, else Step 4c; Tr14x3 vendor mass from Sean supersedes 0.14 |
+| R2-17e Design Notes 38 R1, 39, 43 drawing NOTEs | carried | fold into any 2.R revision of the sketch, else Step 4c (STOP S2-0 item 4 A) |
+| R2-17f KRE32 stud sheet (`stabilizer.stud_d` "confirm at Step 2") | unmapped until now | The Designer, at 2.R if S6 opens, else Step 4c |
+| R2-17g S4 r6 stale item text (Correction 10) | spec literals | 2.R if S4 opens, else Step 4c |
+| R2-17h Batch 2 B2-6 drill-to-ring bearing mass (1.5 kg) | withdrawn: configuration (A) has no drill-to-ring bearing; the other B2-6 masses stay Sean's row | batch 5 header (withdrawal) |
+| R2-17i `--stale` blind spots (Corrections 7, 8) | harness | 2.R first harness edit (with `K4NP_EXEMPT`, Design Note 44 D2), else 1.6 step 0 |
+| R2-17j Stale overlay source texts (P2L FIX 3; values unchanged): `frame_upper.descent_arm_thickness` "1928.01" (live 1928.02, arm.py 1927.77); `frame_upper.stop_pad_r_in` "15 clear of the nut housing (r 185)" (housings now at r 205, OD 50, r 180 to 230; clearance is angular, pad to housing a 46.62); `frame_upper.stop_pad_r_out` "ring.od / 2 210 + 5" (`ring.od` has NO ROLE; ring base r 230); `jackscrew.lead`, `jackscrew.starts` "Tr12x3 single start" (Tr14x3, 2E; lead 3 unchanged); `jackscrew.length` "L_min 885.84 at anchor_z 265" (anchor_z 975.5 since the ring shift; value stands) | source texts | The Engineer, at 2.R if S1, S3 or S6 opens, else Step 4c |
 
 ## 3 Step (i) table
 
@@ -336,12 +388,14 @@ Keys from each record's `keys_read` (MEASURED). "Opens" means a new revision whe
 
 | Row, option | Keys an accepted spec reads that move | Members added or changed | W change | Opens |
 |---|---|---|---|---|
+| R2-1 (i) home with no core aboard | none (firmware sequence) | none | 0 | none |
+| R2-1 (ii) reopen 1A, homing at full current | `liftmotor.stall_torque_up` (S3, S6) | none | 0 | S3, S6 re-run (stall_up case, S6-6 loads) |
 | R2-5 (a) | none | none | 0 | none |
 | R2-5 (b) / R2-10 D cap | new key (descent torque cap) read by the S3 load table | none | 0 | S3, S6, S4 re-run (reported) |
 | R2-6 vendor length ≠ 911.00 | `jackscrew.length` (S1, S3, S6), bar rows | screw bar | 0 | S1, S2, S3, S6 if L or anchor heights move; none if the bar is cut to 911.00 |
 | R2-7 model ≠ 0.6 N m | `liftmotor.holding_torque` (S3, S6), `liftmotor.length`, `body` (S1, S2, S3, S6) | lift motors if the frame differs | 0 | S3, S6 (loads); S1, S2 if the body differs |
 | R2-8 curve read | new `liftmotor.pullout_torque_loaded` (S3 spec text) | none | 0 | S3 re-run |
-| R2-10 A | none now; `upper.metal_stop` text at 4c (S1, S2, S6 read it) | none | 0 | none now; S1, S2, S6 re-run at 4c |
+| R2-10 A | none now; `upper.metal_stop` text at 4c (S1, S2, S6 read it); landing-loop chain added to S6 (P2Y FIX 1 (c)); pad switch or stall-detect keys if picked | none, or one pad switch | 0 | S6 (chain red-first); S1, S2, S6 re-run at 4c |
 | R2-10 B | `frame_upper.stop_pad_count` (S2, S6), `stop_pad_theta` and `stop_pad_*` (S1, S2, S3, S6) | two pads, arms, cleats | 0 | S1, S2, S3, S6 |
 | R2-10 C | `stop_pad_*`, `descent_arm_*` void (S1, S2, S3, S6); new lower-switch keys (S3) | pad, arm, post removed; three switches | 0 | S1, S2, S3, S6 |
 | R2-11 A, D | none | none | 0 | none |
@@ -366,28 +420,32 @@ Under STOP S2-0 item 3 A each row proceeds on the ASSUMED value.
 
 | Row | Batch item | ASSUMED value | What changes on a different answer |
 |---|---|---|---|
-| R2-5 | B5-4 | race 0.678 (P1) or 0.922 (P2); bushing 8.89 MPa against 14 to 27.6 MPa ASSUMED; stub 95.3 MPa | A failed rating moves Quinn's 12.1 race, bushing or stub parts, or forces a descent cap (R2-10 D) |
+| R2-5 | B5-4; batch 4 B4-2 (cutter-to-barrel joint) | race 0.922 (P2, governing; 0.678 P1 reported); bushing 8.89 MPa against 14 to 27.6 MPa ASSUMED; stub 95.3 MPa; joint as declared in 12.1, no rating | A failed rating moves Quinn's 12.1 race, bushing or stub parts, or forces a descent cap (R2-10 D); the joint form sets the one undesigned link of the stall-down and weight loops |
+| R2-4 | B5-7 | basis (a) reported | A gated basis (a) adds an S6 predicate at the designed-hanger revision |
 | R2-6 | B5-5 | Tr14x3 | An objection reopens Design Note 37 2E and the A8 lateral case (S3-2 static_lateral 2.71 at Tr12x3) |
-| R2-7 | B5-1 | NEMA 17 about 0.6 N m x 6, NEMA 23 x 3 at the H11 cap | Another iris class moves the S6 iris pinion row and `s6_iris_torque`; a raised NEMA 23 cap moves the driver setting only |
-| R2-10 | B5-2 (gate B5); B4-4 | one pad kept, re-rated to 1928.02 N; nothing retires | Three pads or limits open S1, S2, S3, S6 (2.R); limits retire `upper.metal_stop` and change S6-5's end link |
+| R2-7 | B5-1 | NEMA 17 about 0.6 N m x 6 (class on hand unconfirmed, Correction 9), NEMA 23 x 3 at the H11 cap | Another iris class moves the S6 iris pinion row and `s6_iris_torque`; a raised NEMA 23 cap moves the driver setting only |
+| R2-8 | B5-1 | lift NEMA 17 about 0.6 N m, pull-out curve not read | Another lift class moves `lift_pullout` margins and the rapid rule (D4) |
+| R2-10 | B5-2 (gate B5); B4-4 | Sean's STOP S2-A pick (STOP S2-0 item 3 A); until then the drawn state, one pad, nothing retires | Three pads or limits open S1, S2, S3, S6 (2.R); limits retire `upper.metal_stop` and change S6-5's end link |
 | R2-11 | B5-3 (re-asks B2-8) | self-locking lead | A required positive latch adds a pin on the ring (W, 2.R) |
 | R2-12 | batch 1 N10 | datum A 60, no feet | Feet change the tip lever and every z_S height (S1 to S6) |
 | R2-13 | B5-8 (re-states B2-7), batch 1 N5 | accept with no rating check; OWNED by Quinn, due Step 3 | A rating check adds a Step 3 or 4a item; a current limit is R2-10 D |
 | R2-14 | B5-6, B5-7 | Sean's designed hanger at 22.5 N/µm; basis (a) reported | A failed 12.1a re-run reopens R2-14 and S6; a gated basis (a) adds an S6 predicate |
 | R2-16 | batch 1 N8, N9 | statuses land in ASSEMBLY.md and params at 4c | Another ICD authority moves where the statuses land |
 
-No Quinn dependency: R2-1, R2-2, R2-3, R2-4, R2-8, R2-9, R2-15, R2-17.
+No Quinn dependency: R2-2, R2-3, R2-9, R2-15, R2-17. R2-1 waits on Quinn only for the iris open or close sense (Quinn note 7, spider owned by the other developer).
+
+Batch 2 rows owned by Sean, not Quinn (Correction 15; P2Y FIX 7): R2-9 / B2-3 bind force (answered, Design Note 45 item 6, 300 N); R2-6 / B2-4 buckling SF (answered, Design Note 31, SF 3); R2-8 / B2-5 rapid (answered by the Design Note 37 addendum after P2f, "Slow rapid, curve later"; the curve stays open, D3, D4); R2-17h / B2-6 masses (drill-to-ring bearing mass withdrawn, configuration (A)).
 
 ## 5 Batch 5
 
-Path: `research/sean/cr_scratch/step1_quinn_batch5.md` (draft, unsent; Sean sends at STOP S2-A). Supersedes batch 1 N7 and N5, batch 2 B2-7, B2-8, B2-9.
+Path: `research/sean/cr_scratch/step1_quinn_batch5.md` (draft, unsent; Sean sends at STOP S2-A). Supersedes batch 1 N7 and N5, batch 2 B2-7, B2-8, B2-9. Every load in it is stated at W 71.33 kg with its slope per kg of W (P2Y FIX 4).
 
 | ID | Item |
 |---|---|
-| B5-1 | Motors: T12a-16 iris NEMA 17 running load on the 0.6 N m class; NEMA 23 hold 0.590 against 0.556 N m |
-| B5-2 | Descent stop under gate B5: kept and re-rated, three pads, limits, descent cap; one-pad moment 400.06 N m |
+| B5-1 | Motors: on-hand class unconfirmed; T12a-16 iris NEMA 17 running load on the 0.6 N m class; NEMA 23 hold 0.590 against 0.556 N m |
+| B5-2 | Descent stop under gate B5: kept and re-rated, three pads, limits, descent cap; one-pad moment 400.06 N m in the stopped-driver case, 387.3 N m binding couple under drive; ASSUMED value Sean's S2-A pick |
 | B5-3 | Hold visibility on Tr14x3 (B2-8 re-asked) |
-| B5-4 | Race basis (0.678 or 0.922), iris bushing grade at 8.89 MPa, stub shaft 95.3 MPa, iris mesh at 1.587 x |
+| B5-4 | Race basis (0.922 governing, 0.678 reported; quantity, allowable and ball-load distribution asked), iris bushing grade at 8.89 MPa, stub shaft 95.3 MPa, iris mesh at 1.587 x |
 | B5-5 | Tr14x3 in place of Tr12x3 (B2-9) |
 | B5-6 | Hanger re-run of the 12.1a fit and T12a-4 / -11 / -18 on the designed hanger |
 | B5-7 | Basis (a) 0.0498 against 0.047: reported or gated |
@@ -395,10 +453,12 @@ Path: `research/sean/cr_scratch/step1_quinn_batch5.md` (draft, unsent; Sean send
 
 ## 6 Decisions for Sean
 
-Consolidated rows R2-1 to R2-4 and R2-6's screw size, and R2-9 (F_bind 300 N, Design Note 45), need no decision.
+Consolidated rows R2-1 to R2-4 and R2-6's screw size, and R2-9 (F_bind 300 N, Design Note 45), need no decision, apart from the R2-1 homing capacity (D13).
+
+One W for all rows (P2Y FIX 4). D6 C, D9 B, D10 A and D12 A move W (pin hardware, +2.62 kg, guards and camera, +0.27 kg); every value in this section and in batch 5 is at W 71.33 kg. Either Sean fixes those rows first at STOP S2-A and the W-dependent rows (R2-5, R2-7, R2-8, R2-10, R2-13; B5-2, B5-4, B5-8) are regenerated at the new W before batch 5 goes, or batch 5 goes with each value and its slope per kg of W: 9.81 N per kg on 3 F_stall + W and the kept load; 9.81 N per kg of ring-side mass on the race; 2.036 N m per kg on the pad moment about the axis; 1.238 N m per kg into member a; 4.79 / 5.89 mN m per kg on the static lift torque at mu 0.15 / 0.20 (DERIVED, calc.py). Batch 5 carries the slopes.
 
 **D1. R2-5 Ratings of the weight and stall path.** Race 0.678 (contact-stress premise) or 0.922 (load premise) at 1583.10 N; iris inner bushing 8.89 MPa, allowable not on file; stub shaft 95.3 MPa.
-- A. Accept the path (configuration (A)) with the ratings reported; Quinn re-checks in B5-4. **Rec.** Cost: none now. Step (i): none.
+- A. Accept the path (configuration (A)) with the ratings reported, race 0.922 governing (P2, 8 percent left) until Quinn states the basis; Quinn re-checks in B5-4; the cutter-to-barrel joint (B4-2) is the one undesigned link. **Rec.** Cost: none now. Step (i): none.
 - B. Accept, and add a descent current cap (R2-10 D) to lower the race load to 1276.02 N. Cost: one firmware setting and a key. Step (i): S3, S6, S4 re-run.
 - Quinn: B5-4.
 
@@ -414,20 +474,20 @@ Consolidated rows R2-1 to R2-4 and R2-6's screw size, and R2-9 (F_bind 300 N, De
 
 **D4. R2-8 Lift speed and pull-out.**
 - A. Keep 7.5 mm/s loaded ASSUMED; Sean reads the curve at 150 and 500 rpm with D3; the rapid runs only with the ring unloaded until the 500 rpm pull-out is shown ≥ 0.420 N m. **Rec.** Cost: slower empty-ring moves if the curve is short. Step (i): S3 re-run when the curve enters.
-- B. Keep 25 mm/s rapid with W on board (Design Note 31). Cost: on the Designer's ASSUMED 40 to 60 percent pull-out at 500 rpm it stalls.
+- B. Keep 25 mm/s rapid with W on board (Design Note 31). **Reopens the Design Note 37 addendum after P2f.** Cost: on the Designer's ASSUMED 40 to 60 percent pull-out at 500 rpm it stalls.
 - Quinn: none.
 
-**D5. R2-10 Descent end.** One pad at 1928.02 N gives 400.06 N m; held statically it puts 1578.79 N in screw a; under continued drive the ring tilts with no designed member to stop it; the landing loop has no check.
-- A. Keep one pad, re-rate to 1928.02 N; firmware ends every capture by step count above contact. Cost: none drawn; moment path unchanged. Step (i): none now.
-- B. Three pads. Cost: two arms, cleats and pads; reopens Design Note 27. Step (i): S1, S2, S3, S6.
-- C. Limits in place of the stop. Cost: three switches; an over-run on a failed switch lands on the kept parts (R2-13). Step (i): S1, S2, S3, S6; Quinn must consent to the retirement.
-- D. Add a descent current cap at 0.45 N m to A, B or C: 1620.94 N, 336.34 N m; descent needs 0.114 to 0.215 N m. Cost: one key, firmware.
-- **Rec.: A + D**, with a landing-loop chain (ring, pad, arm, cleat, member a, base) added to S6 at 2.R and the tilt hand value from the Loftsman; B if the Loftsman finds the tilt unbounded. Quinn: B5-2.
+**D5. R2-10 Descent end.** One pad at 1928.02 N gives 400.06 N m with all drivers stopped at contact (1578.79 N in screw a; member a 243.3 N m). Under continued drive the binding couple about the pad-to-nut-a line is 387.3 N m (325.6 N m at the 0.45 cap); the three Tr14x3 roots carry it only at sigma_y at or above 669 MPa (563 at T 0.45), and the geometric bound (1.84 deg, housing b on block b) is reached after the screws yield (Loftsman P2L, DERIVED). The landing loop has no check.
+- A. Keep one pad, re-rate to 1928.02 N. Closes only if all three drivers stop at contact: pad contact switch or per-driver stall detection; with a firmware soft limit above contact the pad is the over-run device and screw yield is the over-run failure mode, accepted by Sean or not. Cost: none drawn (one switch if picked); member a carries 243.3 N m. Step (i): S6 (landing-loop chain); none drawn.
+- B. Three pads. Closes by geometry; over-run couple about 0. Cost: two arms, cleats and pads; pad azimuths to be set on the rails and box ring (the Designer's 1.2 proposal predates them, P2Y NOTE 4). **Reopens Design Note 27.** Step (i): S1, S2, S3, S6.
+- C. Limits in place of the stop. Cost: three switches; an over-run on a failed switch lands on the collet nut collar after 25 mm, against "the nut is never a stop", then the kept parts (R2-13). Step (i): S1, S2, S3, S6; Quinn must consent to the retirement.
+- D. Add a descent current cap at 0.45 N m to A, B or C: 1620.94 N, 336.34 N m stopped, 325.6 N m driven; descent needs 0.114 to 0.215 N m. **Reopens Design Note 37 addendum 1A.** Cost: one key, firmware.
+- **Rec.: B** (P2L FIX 1, by the D5 rule "B if the Loftsman finds the tilt unbounded": the tilt is bounded only by screw yield), with the landing-loop chain (ring, pad, post, arm, cleat, member, bracket_anchor, anchor, screw, nut, ring, per pad) added to S6 at 2.R. A + D stays an option only with a stop-at-contact means or with screw yield accepted as the over-run failure mode: Sean's call. Quinn: B5-2.
 
 **D6. R2-11 Hold and interlock.** Self-locks above mu 0.0738, 2.03 x margin at the low ASSUMED mu; friction unmeasured.
 - A. Self-locking lead only. Cost: none; hold state not visible.
-- B. Brakes on the three lift NEMA 17. Cost: three brake motors; S1, S2, S3, S6 if longer.
-- C. Park pin with visible flag and a pin-in switch that inhibits the drivers (homing interlock). **Rec.** Cost: pin, latch, flag, switch; W rises slightly. Step (i): S1, S2, S3, S4, S6 (2.R).
+- B. Brakes on the three lift NEMA 17. **Reopens Design Note 31 M2.** Cost: three brake motors; S1, S2, S3, S6 if longer.
+- C. Park pin with visible flag and a pin-in switch that inhibits up and down motion (homing interlock). **Rec.** Cost: pin, latch, flag, switch; W rises slightly. Step (i): S1, S2, S3, S4, S6 (2.R).
 - D. Self-locking lead plus enable lamp and a driver-disable interlock. Cost: electrical only. Step (i): none.
 - Quinn: B5-3.
 
@@ -464,6 +524,11 @@ Consolidated rows R2-1 to R2-4 and R2-6's screw size, and R2-9 (F_bind 300 N, De
 - B. All to Step 4c. Cost: W stays 0.27 kg low in every record through S5.
 - Quinn: none.
 
+**D13. R2-1 Homing capacity at the 0.45 N m cap** (P2Y FIX 2). With a captured core the homing lift needs 0.392 / 0.481 N m per screw (87.0 / 106.9 percent of the cap at mu 0.15 / 0.20, static); every return to park re-homes and the return after a capture carries the core.
+- (i) Home only with no core aboard (firmware sequence: the core comes off at park before the re-home). Cost: one sequence rule. Step (i): none.
+- (ii) Reopen Design Note 37 addendum 1A: home at full current; stall_up at T 0.6 is 7.76 against SF 3 on Tr14x3 (DERIVED). **Reopens Design Note 37 1A.** Step (i): S3, S6 re-run.
+- No Rec.: the pick is Sean's. Quinn: none.
+
 ## 7 Gameplan lines to change
 
 1. Echo Site Registry, row "Footprint **644 x 608 mm** (open)", status cell.
@@ -496,7 +561,7 @@ New:
 axis limit 1.09 m at start, 0.44 m at capture_end; rim 1.22 / 0.57 m (S6 r5 s6_f6)
 ```
 
-4. Detail 2, descent-end row (l.453).
+4. Detail 2, descent-end row (l.453). Superseded by step2_engineer_fixes.md item 1.
 Old:
 ```
 and the off-axis moment of the one pad at theta 176, Design Notes 27, 37)

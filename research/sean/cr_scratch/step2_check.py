@@ -12,6 +12,9 @@
 Read-only on DIR. Values come from the accepted files (keys_read, specs, checks, reported_drawn); no check holds a value
 literal of an accepted file. The record format is fixed for Step 2 (sections "1 Decision table", "2 Cited values").
 Branch markers "# BRANCH <id>" name each firing branch; each B control names the branch it plants.
+X2-6 Field: a JSON path or RPT item id; an RPT text item takes "<item>:<anchor>" and its printed numbers match, in
+order, the numbers that follow the first occurrence of the anchor in the item text.
+The X2-5 controls run on the Z record re-based to the latest accepted revisions in DIR; X2-6-Z stays pinned.
 """
 import argparse
 import atexit
@@ -247,7 +250,8 @@ def x2_1(record, sk, ctx):
         for case in cases:
             m = re.search(rf"\b{re.escape(case)} (-?\d+(?:\.\d+)?)", per)
             if m is None:
-                issues.append(_issue("margin_missing", f"{name3} pcr_margin {mounting}: case {case} absent"))
+                if True:   # BRANCH X2-1e
+                    issues.append(_issue("margin_missing", f"{name3} pcr_margin {mounting}: case {case} absent"))
                 continue
             margins[case] = float(m.group(1))
             if margins[case] < sf:   # BRANCH X2-1d
@@ -314,9 +318,9 @@ def x2_3(record, sk, ctx):
         deferred = S5_DEFERRED
     else:
         alloc = rec5.get("allocation")
-        if not isinstance(alloc, list):
+        if not isinstance(alloc, list):   # BRANCH X2-3e
             issues.append(_issue("s5_format", f"{name5} carries no allocation list (Step 2 interface ASSUMED: allocation [{{member, stock}}])"))
-        else:
+        if isinstance(alloc, list):
             have = {str(a.get("member")) for a in alloc if isinstance(a, dict)}
             for m in members:
                 if m not in have:   # BRANCH X2-3d
@@ -347,6 +351,9 @@ def x2_4(record, sk, ctx):
     text = row["Choice"]
     plan = re.search(r"shortfall\s*:\s*\S", text + " " + row["Reason"], re.I)
     issues, on_hand = [], {}
+    for cls in sorted(set(re.findall(r"NEMA\s*(\d+)\s*[x×]\s*\d+", text))):
+        if cls not in required:   # BRANCH X2-4c
+            issues.append(_issue("role_lost", f"R2-7 names NEMA {cls}; the accepted S3 and S6 specs carry no row named 'NEMA {cls} ...' (role rows lost or renamed)"))
     for cls, req in sorted(required.items()):
         m = re.search(rf"NEMA\s*{cls}\s*[x×]\s*(\d+)", text)
         if m is None:
@@ -405,7 +412,6 @@ def x2_5(record, sk, ctx):
         return _result("X2-5", issues, "row absent: no Sketch revision or Cited values record cited")
     st = run_stale(sk.d, ctx)
     lines = st["stdout"].splitlines()
-    checked = {l.split("/", 1)[-1].strip() for l in lines if l.startswith("checked ")}
     for (s, k), where in sorted(cites.items()):
         name = f"{s}_checks_r{k}.json"
         rec = sk.records().get(name)
@@ -420,8 +426,6 @@ def x2_5(record, sk, ctx):
         if rec.get("superseded_by") is not None:   # BRANCH X2-5b
             issues.append(_issue("superseded", f"{tag}: {name} superseded_by {rec.get('superseded_by')!r}"))
             continue
-        if name not in checked:
-            issues.append(_issue("not_latest", f"{tag}: {name} not among the records --stale checked"))
         for l in lines:
             if l.startswith("STALE deps "):
                 if l[len("STALE deps "):].startswith(name + ":"):
@@ -525,33 +529,44 @@ def x2_6(record, sk, ctx):
                 issues.append(_issue("record_absent", f"{tag}: record absent in {sk.d.name}/"))
             continue
         rec = json.loads(p.read_text(encoding="utf-8"))
-        vals, pool, bad = [], [], None
+        vals, anchored, bad, why = [], False, None, "does not resolve"
         for f in [x.strip() for x in c["Field"].split(",") if x.strip()]:
+            path, anchor = (f.split(":", 1) + [""])[:2]
+            anchor = anchor.strip()
             try:
-                v = _field_value(rec, f)
+                v = _field_value(rec, path.strip())
             except KeyError:
                 bad = f
                 break
             nums = _flat_nums(v)
             if nums is None:
-                pool += [float(x) for x in NUM_RE.findall(str(v))]
+                # text item: the numbers that follow the first occurrence of the anchor, in order
+                if not anchor:   # BRANCH X2-6d
+                    bad, why = f, "is a text item; a text item needs :<anchor>"
+                    break
+                pos = str(v).find(anchor)
+                if pos < 0:
+                    bad, why = f, f"anchor '{anchor}' not in the item text"
+                    break
+                vals += [float(x) for x in NUM_RE.findall(str(v)[pos + len(anchor):])]
+                anchored = True
             elif isinstance(v, list):
                 vals += [min(nums), max(nums)] if nums else []
             else:
                 vals += nums
         if bad is not None or not c["Field"].strip():   # BRANCH X2-6b
-            issues.append(_issue("field_absent", f"{tag}: field {bad or '(empty)'} does not resolve"))
+            issues.append(_issue("field_absent", f"{tag}: field {bad or '(empty)'} {why}"))
             continue
         printed = NUM_RE.findall(c["Value"])
         n_nums += len(printed)
-        if pool:
-            miss = [s for s in printed if not any(abs(float(s) - x) <= _tol(s) for x in pool + vals)]
-        elif len(printed) != len(vals):
+        if anchored:
+            vals = vals[:len(printed)]
+        if len(printed) != len(vals):
             miss = printed or ["(none)"]
         else:
             miss = [s for s, x in zip(printed, vals) if abs(float(s) - x) > _tol(s)]
         if miss:   # BRANCH X2-6a
-            got = ", ".join(_g(round(x, 4)) for x in vals) if vals else f"{len(pool)} number(s) in the field text"
+            got = ", ".join(_g(round(x, 4)) for x in vals) if vals else "no number"
             issues.append(_issue("value_mismatch", f"{tag}: printed {', '.join(miss)} against {got} (half a unit of the last printed digit)"))
     return _result("X2-6", issues, extra={"lines": len(record.cited), "numbers": n_nums})
 
@@ -628,30 +643,33 @@ def _latest_name(d, s):
     return Sketches(d).latest_accepted(s)[0]
 
 
-def _set_check(d, s, cid, **kw):
+def _drop_check(d, s, cid):
+    """The check entry cid removed from the latest accepted record copy of sketch s (a renumbering or rewrite that
+    drops the id, as at the S6-3 rewrite)."""
     name = _latest_name(d, s)
     def fn(rec):
-        for c in rec["checks"]:
-            if c["id"] == cid:
-                c.update(kw)
+        n = len(rec["checks"])
+        rec["checks"] = [c for c in rec["checks"] if c.get("id") != cid]
+        assert len(rec["checks"]) == n - 1, (name, cid)
     _jmut(d, name, fn)
 
 
-def b_x21_margin(d):
-    """Floating-segment stall_up margin of the accepted S3 record set below SF (SF read from keys_read)."""
+def _pcr_sub(d, seg_fn):
+    """Apply seg_fn(segment, sf) to the drawn-mounting segment of RPT pcr_margin (item value and rows) of the
+    accepted S3 record copy."""
     name = _latest_name(d, "s3")
-    spec = Sketches(d).spec_of("s3")
-    c = spec["s3_checks"]["S3-2"]
+    c = Sketches(d).spec_of("s3")["s3_checks"]["S3-2"]
     def fn(rec):
         kr = rec["keys_read"]
         sf, K = kr[c["sf"]]["value"], kr[c["column"]["K"]]["value"]
-        low = f"{0.9 * sf:.2f}"
         head = f"{c['mounting']} (K {_g(K)},"
         def sub(text):
             segs = text.split(" | ")
             for i, s in enumerate(segs):
                 if s.startswith(head):
-                    segs[i] = re.sub(r"\bstall_up -?\d+(?:\.\d+)?", f"stall_up {low}", s, count=1)
+                    s2 = seg_fn(s, sf)
+                    assert s2 != s
+                    segs[i] = s2
             return " | ".join(segs)
         it = rec["reported_drawn"]["items"]["pcr_margin"]
         it["value"] = sub(it["value"])
@@ -659,6 +677,55 @@ def b_x21_margin(d):
             if r[0] == "pcr_margin":
                 r[1] = sub(r[1])
     _jmut(d, name, fn)
+
+
+def b_x21_margin(d):
+    """Floating-segment stall_up margin of the accepted S3 record set below SF (SF read from keys_read)."""
+    _pcr_sub(d, lambda s, sf: re.sub(r"\bstall_up -?\d+(?:\.\d+)?", f"stall_up {0.9 * sf:.2f}", s, count=1))
+
+
+def b_x21_case_absent(d):
+    """Case stall_up removed from the per-screw part of the drawn-mounting segment (a case dropped from the print)."""
+    _pcr_sub(d, lambda s, sf: re.sub(r",?\s*\bstall_up -?\d+(?:\.\d+)?", "", s, count=1))
+
+
+def b_x24_role_lost(d, cls):
+    """Every row named 'NEMA <cls> ...' in the S3 and S6 spec copies renamed so the class prefix is lost."""
+    for s in ("s3", "s6"):
+        p = d / Sketches(d).latest_accepted(s)[1]["spec"]
+        t = p.read_text(encoding="utf-8")
+        t2 = re.sub(rf"(\bname: )NEMA {cls}\b", rf"\1Drill motor NEMA {cls}", t)
+        assert t2 != t, s
+        p.write_text(t2, encoding="utf-8")
+
+
+def rev_map(d):
+    """{sketch: latest accepted, unsuperseded revision} in DIR (check_sketch.stale_records rule)."""
+    sk = Sketches(d)
+    out = {}
+    for s in sorted({n.split("_")[0] for n in sk.records()}):
+        name = sk.latest_accepted(s)[0]
+        if name:
+            out[s] = int(Path(name).stem.rsplit("_r", 1)[1])
+    return out
+
+
+def rebase(text, rev):
+    """The Z record text with each S<N> r<k> in Sketch revision cells and each s<N>_..._r<k>.json in Cited values
+    Record cells set to the latest accepted revision of sketch N in DIR (P2S FIX 4)."""
+    out = []
+    for line in text.splitlines():
+        c = _cells(line) if line.strip().startswith("|") else None
+        if c and len(c) == len(DECISION_HEADER) and not _is_sep(c) and c[0] != "ID":
+            i = DECISION_HEADER.index("Sketch revision")
+            c[i] = re.sub(r"\bS(\d+)\s*r(\d+)\b", lambda m: f"S{m.group(1)} r{rev.get('s' + m.group(1), m.group(2))}", c[i])
+            line = "| " + " | ".join(c) + " |"
+        elif c and len(c) == len(CITED_HEADER) and not _is_sep(c) and c[0] != "Quantity":
+            i = CITED_HEADER.index("Record")
+            c[i] = re.sub(r"^(s(\d+)_.*_r)(\d+)(\.json)$", lambda m: f"{m.group(1)}{rev.get('s' + m.group(2), m.group(3))}{m.group(4)}", c[i])
+            line = "| " + " | ".join(c) + " |"
+        out.append(line)
+    return "\n".join(out) + "\n"
 
 
 def b_x21_spec(d):
@@ -688,8 +755,10 @@ def b_x23_links(d, member):
 
 
 def write_s5(d, members):
-    rec = {"sketch": "s5", "rev": 1, "accepted": True, "superseded_by": None, "checks": [],
-           "allocation": [{"member": m, "stock": "fixture"} for m in members]}
+    """An accepted S5 record fixture; members None writes it with no allocation list."""
+    rec = {"sketch": "s5", "rev": 1, "accepted": True, "superseded_by": None, "checks": []}
+    if members is not None:
+        rec["allocation"] = [{"member": m, "stock": "fixture"} for m in members]
     (d / "s5_checks_r1.json").write_text(json.dumps(rec, indent=1), encoding="utf-8")
 
 
@@ -701,9 +770,13 @@ def b_x25_key(d):
     _jmut(d, name, fn)
 
 
-def controls_table():
+def controls_table(rev=None):
     """(id, check, kind, branch, record_fn(text) -> text | None, sketch_fn(dir, record_text) | None, shared copy,
-    expect). expect: Z {'result': r, 'substr': s?}; B {'kind': k, 'count': n, 'substr': s}."""
+    expect). expect: Z {'result': r, 'substr': s?}; B {'kind': k, 'count': n, 'substr': s}. rev: rev_map of the
+    sketches directory; the X2-5 controls run on the Z text re-based to it (run_controls) and take their source
+    revisions from it."""
+    rev = rev if rev is not None else rev_map(DEFAULT_SKETCHES)
+    S1, S3 = f"S1 r{rev.get('s1')}", f"S3 r{rev.get('s3')}"
     R4 = lambda t: re.findall(r"\b(?:rail|carriage|ring_ear)_[a-z]\b", get_cell(t, "R2-4", "Choice"))
     def swap_choice(row, fn):
         return lambda t: set_cell(t, row, "Choice", fn(get_cell(t, row, "Choice")))
@@ -721,10 +794,12 @@ def controls_table():
          {"kind": "record_screw", "count": 1, "substr": "R2-6 names Tr12x3"}),
         ("X2-1-B2", "X2-1", "B", "X2-1d", None, lambda d, t: b_x21_margin(d), False,
          {"kind": "margin_below_sf", "count": 1, "substr": "stall_up"}),
-        ("X2-1-B3", "X2-1", "B", "X2-1c", None, lambda d, t: _set_check(d, "s3", "S3-2", result="fail"), False,
-         {"kind": "s3_2_result", "count": 1, "substr": "S3-2 result 'fail'"}),
+        ("X2-1-B3", "X2-1", "B", "X2-1c", None, lambda d, t: _drop_check(d, "s3", "S3-2"), False,
+         {"kind": "s3_2_result", "count": 1, "substr": "S3-2 result None"}),
         ("X2-1-B4", "X2-1", "B", "X2-1a", None, lambda d, t: b_x21_spec(d), False,
          {"kind": "spec_screw", "count": 1, "substr": "row screw_a name"}),
+        ("X2-1-B5", "X2-1", "B", "X2-1e", None, lambda d, t: b_x21_case_absent(d), False,
+         {"kind": "margin_missing", "count": 1, "substr": "case stall_up absent"}),
         ("X2-2-Z", "X2-2", "Z", None, None, None, False, {"result": "pass"}),
         ("X2-2-B1", "X2-2", "B", "X2-2a", swap_choice("R2-1", lambda c: "belt link between the three screws, one motor"),
          None, False, {"kind": "method_mismatch", "count": 1, "substr": "R2-1 choice does not carry liftsync.method"}),
@@ -736,8 +811,10 @@ def controls_table():
          {"kind": "absent_s5", "count": 1, "substr": "is not allocated in s5_checks_r1.json"}),
         ("X2-3-B3", "X2-3", "B", "X2-3c", None, lambda d, t: b_x23_links(d, R4(t)[0]), False,
          {"kind": "absent_s6_3_links", "count": 1, "substr": "is not in the S6-3 listed links"}),
-        ("X2-3-B4", "X2-3", "B", "X2-3b", None, lambda d, t: _set_check(d, "s6", "S6-3", result="fail"), False,
-         {"kind": "s6_3_result", "count": 1, "substr": "S6-3 result 'fail'"}),
+        ("X2-3-B4", "X2-3", "B", "X2-3b", None, lambda d, t: _drop_check(d, "s6", "S6-3"), False,
+         {"kind": "s6_3_result", "count": 1, "substr": "S6-3 result None"}),
+        ("X2-3-B5", "X2-3", "B", "X2-3e", None, lambda d, t: write_s5(d, None), False,
+         {"kind": "s5_format", "count": 1, "substr": "carries no allocation list"}),
         ("X2-4-Z1", "X2-4", "Z", None, None, None, False, {"result": "pass"}),
         ("X2-4-Z2", "X2-4", "Z", None, swap_choice("R2-7", lambda c: re.sub(r"(NEMA\s*17\s*x\s*)\d+", r"\g<1>5", c)
                                                      + "; shortfall: one NEMA 17 bought before Step 6"), None, False,
@@ -746,18 +823,20 @@ def controls_table():
          None, False, {"kind": "shortfall_no_plan", "count": 1, "substr": "NEMA 17 on hand 5 < required"}),
         ("X2-4-B2", "X2-4", "B", "X2-4a", swap_choice("R2-7", lambda c: re.sub(r",?\s*NEMA\s*23\s*x\s*\d+\+?", "", c)),
          None, False, {"kind": "count_missing", "count": 1, "substr": "R2-7 states no NEMA 23 on-hand count"}),
+        ("X2-4-B3", "X2-4", "B", "X2-4c", None, lambda d, t: b_x24_role_lost(d, "23"), False,
+         {"kind": "role_lost", "count": 1, "substr": "NEMA 23"}),
         ("X2-5-Z", "X2-5", "Z", None, None, None, True, {"result": "pass"}),
         ("X2-5-B1", "X2-5", "B", "X2-5a", None, lambda d, t: b_x25_key(d), False,
          {"kind": "stale_key", "count": 1, "substr": "stop.collar_top_z recorded"}),
-        ("X2-5-B2", "X2-5", "B", "X2-5b", cite_first(("S1 r14", "S1 r10")), None, True,
+        ("X2-5-B2", "X2-5", "B", "X2-5b", cite_first((S1, "S1 r10")), None, True,
          {"kind": "superseded", "count": 1, "substr": "s1_checks_r10.json superseded_by"}),
-        ("X2-5-B3", "X2-5", "B", "X2-5d", None, lambda d, t: _set_check(d, "s6", "S6-5", result="fail"), False,
-         {"kind": "chain_check", "count": 1, "substr": "S6-5 result 'fail'"}),
-        ("X2-5-B4", "X2-5", "B", "X2-5d", None, lambda d, t: _set_check(d, "s3", "S3-3", result="fail"), False,
-         {"kind": "chain_check", "count": 1, "substr": "S3-3 result 'fail'"}),
-        ("X2-5-B5", "X2-5", "B", "X2-5e", cite_first(("S3 r12", "S3 r99")), None, True,
+        ("X2-5-B3", "X2-5", "B", "X2-5d", None, lambda d, t: _drop_check(d, "s6", "S6-5"), False,
+         {"kind": "chain_check", "count": 1, "substr": "S6-5 result None"}),
+        ("X2-5-B4", "X2-5", "B", "X2-5d", None, lambda d, t: _drop_check(d, "s3", "S3-3"), False,
+         {"kind": "chain_check", "count": 1, "substr": "S3-3 result None"}),
+        ("X2-5-B5", "X2-5", "B", "X2-5e", cite_first((S3, "S3 r99")), None, True,
          {"kind": "record_absent", "count": 1, "substr": "s3_checks_r99.json absent"}),
-        ("X2-5-B6", "X2-5", "B", "X2-5f", cite_first(("S1 r14", "S1 r0")), None, True,
+        ("X2-5-B6", "X2-5", "B", "X2-5f", cite_first((S1, "S1 r0")), None, True,
          {"kind": "not_accepted", "count": 1, "substr": "s1_checks_r0.json accepted False"}),
         ("X2-6-Z", "X2-6", "Z", None, None, None, False, {"result": "pass"}),
         ("X2-6-B1", "X2-6", "B", "X2-6a", lambda t: set_cited(t, "Tip force at the COM, park to capture_end", "Value",
@@ -767,6 +846,10 @@ def controls_table():
          None, False, {"kind": "field_absent", "count": 1, "substr": "field reported.no_such_field does not resolve"}),
         ("X2-6-B3", "X2-6", "B", "X2-6c", lambda t: set_cited(t, "Lift stroke", "Record", "s1_checks_r99.json"),
          None, False, {"kind": "record_absent", "count": 1, "substr": "record absent"}),
+        ("X2-6-B4", "X2-6", "B", "X2-6a", lambda t: set_cited(t, "P_cr, floating", "Value", "1556.0 N"), None, False,
+         {"kind": "value_mismatch", "count": 1, "substr": "printed 1556.0 against 3175.6"}),
+        ("X2-6-B5", "X2-6", "B", "X2-6d", lambda t: set_cited(t, "P_cr, floating", "Field", "pcr_margin"), None, False,
+         {"kind": "field_absent", "count": 1, "substr": "a text item needs :<anchor>"}),
     ]
 
 
@@ -784,14 +867,17 @@ def match(ctl, res):
 def run_controls(sketches_dir, only=None):
     ctx = {}
     base_text = (FIXTURES / "z_record.md").read_text(encoding="utf-8")
+    rev = rev_map(sketches_dir)
+    rebased = rebase(base_text, rev)
     shared = None
     rows = []
-    for ctl in controls_table():
+    for ctl in controls_table(rev):
         cid, check, kind, branch, rfn, sfn, use_shared, exp = ctl
         if only and cid not in only and check not in only:
             continue
         t0 = time.time()
-        text = rfn(base_text) if rfn else base_text
+        base = rebased if check == "X2-5" else base_text   # X2-6-Z stays pinned to the cited files
+        text = rfn(base) if rfn else base
         if sfn:
             d = copy_sketches(sketches_dir, cid)
             sfn(d, text)
@@ -814,7 +900,7 @@ def run_controls(sketches_dir, only=None):
     tally = {"Z": f"{sum(r['match'] for r in z)}/{len(z)} clean", "B": f"{sum(r['match'] for r in b)}/{len(b)} fired",
              "mismatches": [r["id"] for r in rows if not r["match"]]}
     print(f"controls: Z {tally['Z']}, B {tally['B']}")
-    return {"controls": rows, "tally": tally, "stale_runs": ctx.get("stale_runs", [])}
+    return {"controls": rows, "tally": tally, "stale_runs": ctx.get("stale_runs", []), "rev_map": rev}
 
 
 # ---------------------------------------------------------------- main

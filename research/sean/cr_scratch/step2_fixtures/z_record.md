@@ -29,8 +29,8 @@ Fixture for step2_check.py controls. Rows other than R2-1, R2-4, R2-6, R2-7 carr
 | Quantity | Value | Record | Field |
 |---|---|---|---|
 | S3-2 least buckling margin | 6.245 | s3_checks_r12.json | checks[S3-2].measured |
-| P_cr, floating | 3175.6 N | s3_checks_r12.json | pcr_margin |
-| Required pull-out | 0.481 N m | s3_checks_r12.json | lift_pullout |
+| P_cr, floating | 3175.6 N | s3_checks_r12.json | pcr_margin:P_cr |
+| Required pull-out | 0.481 N m | s3_checks_r12.json | lift_pullout:required pull-out |
 | S6-8 lateral term | 0.2632 | s6_checks_r5.json | checks[S6-8].measured |
 | Tip force at the COM, park to capture_end | 364 to 582 N | s1_mass_report_r14.json | *.tip_force_at_com_N |
 | Lift stroke | 775 mm | s1_checks_r14.json | reported.lift_stroke_mm |
