@@ -246,6 +246,9 @@ def s3_2(ctx):
         hold = ctx.P.get(c["stall"]["torque"])
         if not ctx.P.has(k):
             issues.append(f"stall_up cap: {k} absent from the overlay (homing current cap not filed)")
+        elif ck.get("relation") == "equal":   # 2.R R1 (Design Note 46 addendum (a), D13 (ii)): homing at full current
+            if abs(ctx.P.get(k) - hold) > 1e-9:
+                issues.append(f"stall_up cap: {k} {ctx.P.get(k):g} not equal to {c['stall']['torque']} {hold:g} (homing at full current, D13 (ii))")
         elif not ctx.P.get(k) < hold:
             issues.append(f"stall_up cap: {k} {ctx.P.get(k):g} not below {c['stall']['torque']} {hold:g}")
     least = min(margins.values())
@@ -568,6 +571,25 @@ def reported(ctx):
                                  "basis": "T = F lead / (2 pi eta), capture lift and static per screw; liftload.lift_speed_loaded, rapid_speed", "tag": "DERIVED"}
     except KeyError as e:
         items["lift_pullout"] = {"value": None, "basis": f"key missing: {e}", "tag": None}
+    try:   # 2.R R1 (Step 2 R2-16i; Design Note 46 addendum 2 (e), (f)): retract current limit band, no core aboard
+        fb = P.get("liftload.f_bind")
+        mu_l = P.get("liftload.retract_limit_mu")
+        F_r = (ld["W"] + fb) / ld["n"]
+        tq = {mu: F_r * lead / (2 * math.pi * v["eta"]) for mu, v in th.items()}
+        lam = math.radians(ld["lambda_deg"])
+        half = math.radians(P.get(c2["stall"]["half_angle"]))
+        eta_req = F_r * lead / (2 * math.pi * ld["T"])
+        mu_max = math.tan(math.atan(math.tan(lam) / eta_req) - lam) * math.cos(half)
+        free = {mu: ld["n"] * v["F_stall_per_screw"] - ld["W"] for mu, v in th.items()}
+        k_l = next((m for m in tq if abs(float(m) - mu_l) < 1e-9), None)
+        band = (f"limit band {tq[k_l]:.3f} to {ld['T']:g} N m per screw at mu {mu_l:g}" if k_l is not None and tq[k_l] <= ld["T"]
+                else f"no band at mu {mu_l:g}")
+        items["retract_limit"] = {"value": f"retract with bind, no core: per screw (W + {fb:g}) / {ld['n']:g} = {F_r:.2f} N; torque to free it "
+                                  + ", ".join(f"mu {mu} {v:.3f}" for mu, v in tq.items()) + f" N m; {band}; full current frees {fb:g} N up to mu {mu_max:.3f}; "
+                                  + ", ".join(f"mu {mu}: bind freed {v:.2f} N" for mu, v in free.items()),
+                                  "basis": "T = F lead / (2 pi eta), F = (W g + liftload.f_bind) / 3; mu limit where T equals liftmotor.holding_torque; freed bind 3 F_stall - W; liftload.retract_limit_mu", "tag": "DERIVED"}
+    except KeyError as e:
+        items["retract_limit"] = {"value": None, "basis": f"key missing: {e}", "tag": None}
     items["backdrive"] = {"value": f"lambda {ld['lambda_deg']:.2f} deg; " + "; ".join(f"mu {mu}: phi_n {v['phi_n_deg']:.2f} deg, back-drive efficiency {v['eta_back']:.3f} (self-locking)" if v["eta_back"] < 0 else f"mu {mu}: phi_n {v['phi_n_deg']:.2f} deg, back-drive efficiency {v['eta_back']:.3f} (back-drives)" for mu, v in th.items()),
                           "basis": "lambda = atan(lead / (pi d2)), phi_n = atan(mu / cos 15)", "tag": "DERIVED"}
     items["screw_share"] = {"value": "; ".join(f"{k} {v:.2f}" + (f" / {ld['two_screw'][k]:.2f}" if k in ld["two_screw"] else "") for k, v in ld["per_screw"].items()),

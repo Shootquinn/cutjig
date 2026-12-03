@@ -174,12 +174,12 @@ reported_items:   # 1.3 (b) Designer sign-off section 8; gameplan detail 1.1 Rep
   - {id: screw_length_q9, text: "Screw length L_min and L at the drawn anchor per Q9 option (detail 1.3 expression), against the drawn jackscrew.length 900 and DN23 800 to 900", source: "check_stack.reported q9_options L (spec screw_length); jackscrew.length", needs_drawing: false}
   - {id: com_height, text: "Centre-of-mass height per pose (overlay masses, ASSUMED)", source: "s1_mass_report.py logic, same revision: com_z_S per pose", needs_drawing: false}
   - {id: tip_force, text: "Unbolted tip force at the frame top and at the CoM height per pose (icd.tipover_statement is the old-design reference)", source: "s1_mass_report.py logic: tip_force_frame_top_N, tip_force_at_com_N", needs_drawing: false}
-descent_stop: "drawn: row descent_stop, metal pad on post descent_stop_post on the short arm descent_arm from member a, at frame_upper.stop_pad_theta 176, r 200 to 215 under the ring base (Design Note 37 C3; N7 stand-in, upper.metal_stop DECLARED gate B5); Step 2 rules"
+descent_stop: "drawn: three pads (frame_upper.stop_pad_count 3; Design Note 46 D5 B, 2.R R1): rows descent_stop, descent_stop_post, descent_arm on member a at frame_upper.stop_pad_theta 176 and rows _b, _c on members b and c at descent.pad_theta 4 and 296, r 200 to 215 under the ring base; the ring lands on all three at capture_end (S2-7 asserts the azimuth rule); upper.metal_stop text REWRITE at Step 4c (Step 2 R2-16a)"
 # r5 (detail 1 common (b)): parts a shape string names that have no row.
 not_drawn:   # 1.5 (b) (The Engineer, research/sean/cr_scratch/step1.5_engineer_spec.md)
   - {part: "receiver shoulder bolts 4 x M5", reason: "PCD and azimuths open (receiver.shoulder_bolts, The Designer); Design Notes 32"}
   - {part: "race balls and inserts, iris flange, rod, stub shafts, bronze bushings, jaw couplings", reason: "inside the support boxes and between the bevels; drawn in S6 (section_yz, Design Note 37 A1)"}
-  - {part: "stabilizer rollers and the hexapod hanger (six struts)", reason: "stand-in hanger owned by The Designer (Design Note 37 B3); drawn in S6 r1; S1 draws the designed hanger at the revision that gates its stiffness (A12)"}
+  - {part: "stabilizer rollers and the hexapod hanger (six struts)", reason: "stand-in hanger owned by The Designer (Design Note 37 B3); drawn in S6 r1; S1 draws the designed hanger at the revision that gates its stiffness (A12): that is this revision (Design Note 46 D9 B, S6-12); the six strut rows enter S1 from S6 under X1 at the 2.R S1 drawing pass"}
   - {part: "top-tie chords bc and ca, tie post c, rail c, carriage c, ring ear c", reason: "member c set is drawn in S2 and S3, not here (S2-f); chord ab drawn"}
 # r5 (Designer 1.2 (c) FIX R1): detail 1 common (b) second clause; s1_side_poses.py draws it on each pose figure as
 # Text gid note:figure_note, and K4 checks both against not_drawn.
@@ -559,6 +559,14 @@ features:
       g_min: 0
       poses: [capture_end]
       source: 'R6, Designer 1.1 (b) F5: ring underside lands on the pad top at capture_end (contact strip r 200 to 210 x 60)'
+    - id: descent_stop_b
+      class: C
+      g_min: 0
+      poses: [capture_end]
+      source: '2.R R1: member b pad set (Design Note 46 D5 B), as the member a entry; re-measured at the drawing pass: ring underside lands on pad b at capture_end'
+    # descent_stop_c: no C entry in this view. Pad c (theta 296) projects inside the bore band where the ring section is
+    # cut away, 17.77 mm from the drawn ring pieces at capture_end (K7, live S1, 2.R R1); its landing is asserted in plan
+    # (S2 ring entry, S2-7) and the pads are coplanar (descent.pad_coplanar_tol).
     - {id: nut_housing_a, class: N, source: 'R6: nut-housing boss through the ring plate'}
     - {id: nut_housing_b, class: N, source: 'R6: nut-housing boss through the ring plate'}
     - {id: nut_a, class: N, source: 'R6: nut in the ring housing'}
@@ -943,6 +951,36 @@ features:
     chain: [axial]
     moves: false
 
+  - id: descent_stop_b
+    name: descent stop
+    shape: metal descent-stop pad, 12 thick, r 200 to 215 at theta 4 under the ring base (Design Note 37 C3 with the addendum after P2r, Accept 176), on post descent_stop_post_b; the ring underside lands on it at capture_end (member b set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [stop.pad_thickness, frame_upper.stop_pad_width, ring.position_above_tip, upper.metal_stop, frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out, descent.pad_theta]
+    z_rule: {z_min: ring_bottom_low - stop.pad_thickness, z_max: ring_bottom_low}
+    place: {r_in: frame_upper.stop_pad_r_in, r_out: frame_upper.stop_pad_r_out, theta: "descent.pad_theta[0]", half_width: frame_upper.stop_pad_width / 2, footprint: radial}
+    label: null
+    neighbours: []
+    sense: []
+    chain: [axial]
+    moves: false
+
+  - id: descent_stop_c
+    name: descent stop
+    shape: metal descent-stop pad, 12 thick, r 200 to 215 at theta 296 under the ring base (Design Note 37 C3 with the addendum after P2r, Accept 176), on post descent_stop_post_c; the ring underside lands on it at capture_end (member c set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [stop.pad_thickness, frame_upper.stop_pad_width, ring.position_above_tip, upper.metal_stop, frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out, descent.pad_theta]
+    z_rule: {z_min: ring_bottom_low - stop.pad_thickness, z_max: ring_bottom_low}
+    place: {r_in: frame_upper.stop_pad_r_in, r_out: frame_upper.stop_pad_r_out, theta: "descent.pad_theta[2]", half_width: frame_upper.stop_pad_width / 2, footprint: radial}
+    label: null
+    neighbours: []
+    sense: []
+    chain: [axial]
+    moves: false
+
   - id: bracket_anchor_a
     name: anchor bracket arm
     shape: "anchor bracket arm: radial 30-6060 stub from the anchor block face (r 226) to the screw frame member face (r 244), 60 wide, at the block height (975.5 to 1005.5 z_A), top flush with the block top; dashed where a nearer part covers it (Designer M1 r2 F2)"
@@ -1030,6 +1068,42 @@ features:
     - {id: descent_stop, class: C, g_min: 0, source: pad on the post top}
     sense:
     - {pred: below, of: descent_stop}
+    chain: [axial]
+    moves: false
+
+  - id: descent_stop_post_b
+    name: descent-stop post
+    shape: descent-stop post r 200 to 215, 40 wide, from the descent arm top to the pad bottom at theta 4 (Design Note 37 C3; Designer P2 re-check R3) (member b set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out, frame_upper.stop_pad_width, stop.pad_thickness, ring.position_above_tip, ring.thickness, guide.carriage_length, guide.rail_end_margin, frame_upper.descent_arm_gap, descent.pad_theta]
+    z_rule: {z_min: ring_bottom_low + ring.thickness / 2 - guide.carriage_length / 2 - guide.rail_end_margin - frame_upper.descent_arm_gap, z_max: ring_bottom_low - stop.pad_thickness}
+    place: {r_in: frame_upper.stop_pad_r_in, r_out: frame_upper.stop_pad_r_out, theta: "descent.pad_theta[0]", half_width: frame_upper.stop_pad_width / 2, footprint: radial}
+    label: null
+    neighbours:
+    - {id: descent_arm_b, class: C, g_min: 0, source: post foot on the arm top (Design Note 37 C3)}
+    - {id: descent_stop_b, class: C, g_min: 0, source: pad on the post top}
+    sense:
+    - {pred: below, of: descent_stop_b}
+    chain: [axial]
+    moves: false
+
+  - id: descent_stop_post_c
+    name: descent-stop post
+    shape: descent-stop post r 200 to 215, 40 wide, from the descent arm top to the pad bottom at theta 296 (Design Note 37 C3; Designer P2 re-check R3) (member c set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out, frame_upper.stop_pad_width, stop.pad_thickness, ring.position_above_tip, ring.thickness, guide.carriage_length, guide.rail_end_margin, frame_upper.descent_arm_gap, descent.pad_theta]
+    z_rule: {z_min: ring_bottom_low + ring.thickness / 2 - guide.carriage_length / 2 - guide.rail_end_margin - frame_upper.descent_arm_gap, z_max: ring_bottom_low - stop.pad_thickness}
+    place: {r_in: frame_upper.stop_pad_r_in, r_out: frame_upper.stop_pad_r_out, theta: "descent.pad_theta[2]", half_width: frame_upper.stop_pad_width / 2, footprint: radial}
+    label: null
+    neighbours:
+    - {id: descent_arm_c, class: C, g_min: 0, source: post foot on the arm top (Design Note 37 C3)}
+    - {id: descent_stop_c, class: C, g_min: 0, source: pad on the post top}
+    sense:
+    - {pred: below, of: descent_stop_c}
     chain: [axial]
     moves: false
 
@@ -1589,6 +1663,56 @@ features:
     neighbours:
     - {id: frame_upper_a, class: C, g_min: 0, source: arm bolted to the member inner face}
     - {id: descent_stop_post, class: C, g_min: 0, source: post foot on the arm top}
+    sense: []
+    chain: []
+    moves: false
+
+  - id: descent_arm_b
+    name: descent-stop arm
+    shape: 'descent-stop arm, steel flat bar 40 x 20 in two pieces in member-b coordinates: a cleat on the member b clockwise face (mirror of a, guide.rail_side -1) (s frame_upper.radius, t 30 to t_c - 10) and an arm parallel to the member radial at t_c 90.96 from s 264 to the post, 965.64 to 985.64 z_A (10 below the rail-a bottom end); carries the post at theta 4; 10.00 clear of bracket_anchor_b (Designer P2 re-check R3) (member b set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [frame_upper.radius, profile.width, descent.pad_theta, frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out, frame_upper.descent_arm_width, frame_upper.descent_arm_thickness, frame_upper.descent_arm_gap, guide.carriage_length, guide.rail_end_margin, ring.thickness, ring.position_above_tip, jackscrew.angle, guide.rail_side]
+    z_rule: {z_min: ring_bottom_low + ring.thickness / 2 - guide.carriage_length / 2 - guide.rail_end_margin - frame_upper.descent_arm_gap - frame_upper.descent_arm_thickness, z_max: ring_bottom_low + ring.thickness / 2 - guide.carriage_length / 2 - guide.rail_end_margin - frame_upper.descent_arm_gap}
+    plan_poly:
+    - strip:
+        from: ['(frame_upper.radius) * cosd(jackscrew.angle[0]) - (guide.rail_side[0] * profile.width / 2) * sind(jackscrew.angle[0])', '(frame_upper.radius) * sind(jackscrew.angle[0]) + (guide.rail_side[0] * profile.width / 2) * cosd(jackscrew.angle[0])']
+        to: ['(frame_upper.radius) * cosd(jackscrew.angle[0]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[0] - jackscrew.angle[0]) - guide.rail_side[0] * (frame_upper.descent_arm_width / 2 - 10)) * sind(jackscrew.angle[0])', '(frame_upper.radius) * sind(jackscrew.angle[0]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[0] - jackscrew.angle[0]) - guide.rail_side[0] * (frame_upper.descent_arm_width / 2 - 10)) * cosd(jackscrew.angle[0])']
+        half_width: frame_upper.descent_arm_width / 2
+    - strip:
+        from: ['(frame_upper.radius + profile.width / 2 - 10) * cosd(jackscrew.angle[0]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[0] - jackscrew.angle[0])) * sind(jackscrew.angle[0])', '(frame_upper.radius + profile.width / 2 - 10) * sind(jackscrew.angle[0]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[0] - jackscrew.angle[0])) * cosd(jackscrew.angle[0])']
+        to: ['(frame_upper.stop_pad_r_in * cosd(descent.pad_theta[0] - jackscrew.angle[0]) - 6) * cosd(jackscrew.angle[0]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[0] - jackscrew.angle[0])) * sind(jackscrew.angle[0])', '(frame_upper.stop_pad_r_in * cosd(descent.pad_theta[0] - jackscrew.angle[0]) - 6) * sind(jackscrew.angle[0]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[0] - jackscrew.angle[0])) * cosd(jackscrew.angle[0])']
+        half_width: frame_upper.descent_arm_width / 2
+    label: null
+    neighbours:
+    - {id: frame_upper_b, class: C, g_min: 0, source: arm bolted to the member inner face}
+    - {id: descent_stop_post_b, class: C, g_min: 0, source: post foot on the arm top}
+    sense: []
+    chain: []
+    moves: false
+
+  - id: descent_arm_c
+    name: descent-stop arm
+    shape: 'descent-stop arm, steel flat bar 40 x 20 in two pieces in member-c coordinates: a cleat on the member c counter-clockwise face (s frame_upper.radius, t 30 to t_c - 10) and an arm parallel to the member radial at t_c 90.96 from s 264 to the post, 965.64 to 985.64 z_A (10 below the rail-a bottom end); carries the post at theta 296; 10.00 clear of bracket_anchor_c (Designer P2 re-check R3) (member c set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [frame_upper.radius, profile.width, descent.pad_theta, frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out, frame_upper.descent_arm_width, frame_upper.descent_arm_thickness, frame_upper.descent_arm_gap, guide.carriage_length, guide.rail_end_margin, ring.thickness, ring.position_above_tip, jackscrew.angle, guide.rail_side]
+    z_rule: {z_min: ring_bottom_low + ring.thickness / 2 - guide.carriage_length / 2 - guide.rail_end_margin - frame_upper.descent_arm_gap - frame_upper.descent_arm_thickness, z_max: ring_bottom_low + ring.thickness / 2 - guide.carriage_length / 2 - guide.rail_end_margin - frame_upper.descent_arm_gap}
+    plan_poly:
+    - strip:
+        from: ['(frame_upper.radius) * cosd(jackscrew.angle[2]) - (guide.rail_side[2] * profile.width / 2) * sind(jackscrew.angle[2])', '(frame_upper.radius) * sind(jackscrew.angle[2]) + (guide.rail_side[2] * profile.width / 2) * cosd(jackscrew.angle[2])']
+        to: ['(frame_upper.radius) * cosd(jackscrew.angle[2]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[2] - jackscrew.angle[2]) - guide.rail_side[2] * (frame_upper.descent_arm_width / 2 - 10)) * sind(jackscrew.angle[2])', '(frame_upper.radius) * sind(jackscrew.angle[2]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[2] - jackscrew.angle[2]) - guide.rail_side[2] * (frame_upper.descent_arm_width / 2 - 10)) * cosd(jackscrew.angle[2])']
+        half_width: frame_upper.descent_arm_width / 2
+    - strip:
+        from: ['(frame_upper.radius + profile.width / 2 - 10) * cosd(jackscrew.angle[2]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[2] - jackscrew.angle[2])) * sind(jackscrew.angle[2])', '(frame_upper.radius + profile.width / 2 - 10) * sind(jackscrew.angle[2]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[2] - jackscrew.angle[2])) * cosd(jackscrew.angle[2])']
+        to: ['(frame_upper.stop_pad_r_in * cosd(descent.pad_theta[2] - jackscrew.angle[2]) - 6) * cosd(jackscrew.angle[2]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[2] - jackscrew.angle[2])) * sind(jackscrew.angle[2])', '(frame_upper.stop_pad_r_in * cosd(descent.pad_theta[2] - jackscrew.angle[2]) - 6) * sind(jackscrew.angle[2]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[2] - jackscrew.angle[2])) * cosd(jackscrew.angle[2])']
+        half_width: frame_upper.descent_arm_width / 2
+    label: null
+    neighbours:
+    - {id: frame_upper_c, class: C, g_min: 0, source: arm bolted to the member inner face}
+    - {id: descent_stop_post_c, class: C, g_min: 0, source: post foot on the arm top}
     sense: []
     chain: []
     moves: false

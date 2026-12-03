@@ -1564,8 +1564,9 @@ def run_sketch(args):
     results.append(safe(x1_lint, "X1"))
     if spec.get("chains"):   # 1.3 P4: SYM, the premise of the a, b chain pairs certified from screw c (S3-3)
         results.append(safe(sym_lint, "SYM"))
-    acc = dict(P.accessed)   # keys_read keeps its pre-RPT scope: keys the reported values read are not added
+    acc = dict(P.accessed)   # keys read by the checks; the keys the reported values read are kept apart (rpt_acc)
     rd = safe(smod.reported, "reported", ctx) if hasattr(smod, "reported") else None
+    rpt_acc = {k: v for k, v in P.accessed.items() if k not in acc}   # 2.R R1 (R2-17i): keys_read takes them (KEYS_READ_RPT)
     P.accessed.clear()
     P.accessed.update(acc)
     items = rd.get("items") if isinstance(rd, dict) else None
@@ -1575,10 +1576,7 @@ def run_sketch(args):
         r["z_result"] = tally.get(r["id"], {}).get("Z", "not run at 1.0 (Z fixture from the signed spec, 1.1)")
         r["b_result"] = tally.get(r["id"], {}).get("B", "not run at 1.0 (B fixture from the signed spec, 1.1)")
         r["source"] = source_of(s, r["id"])
-    keys_read = {}
-    for k in sorted(set(sc.spec_keys(spec)) | set(P.accessed)):
-        if P.has(k):
-            keys_read[k] = {"value": P.get(k), "origin": P.origin(k), "status": P.leaf(k).get("status")}
+    keys_read = sc.keys_read_of(spec, P, set(P.accessed), set(rpt_acc))   # 2.R R1 (R2-17i, Design Note 46 D12 A)
     rec = {"sketch": s, "rev": rev, "timestamp": TIMESTAMP(), "spec": spec_path.name, "spec_status": spec.get("status"),
            "script": str(script.relative_to(HERE)), "accepted": False, "frame": "z_S = z_A + jig.datum_a_above_floor",
            "files_sha256": P.hashes(), "keys_read": keys_read, "reported": check_stack.reported(P, spec, stack), "checks": results}

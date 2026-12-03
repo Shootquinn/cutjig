@@ -3300,6 +3300,24 @@ def k1(ctx):
 
 # ======================================================================== K2 provenance
 
+KEYS_READ_RPT = True   # Step 2 2.R R1 (R2-17i, Design Note 46 D12 A): a record's keys_read takes the keys its reported()
+# reads (the --stale blind spots: the S1 W_kg items read through the mass report, the S3 lift-speed keys of lift_pullout and
+# n_crit); False is the pre-2.R scope, checks and spec rows only (KRS-B by deletion)
+
+
+def keys_read_of(spec, P, check_keys, rpt_keys):
+    """keys_read of a record: {key: {value, origin, status}} over the spec row keys, the keys the checks read and, with
+    KEYS_READ_RPT, the keys reported() read; keys in neither params.yaml nor the overlay are left out."""
+    keys = set(spec_keys(spec)) | set(check_keys)
+    if KEYS_READ_RPT:
+        keys |= set(rpt_keys)
+    out = {}
+    for k in sorted(keys):
+        if P.has(k):
+            out[k] = {"value": P.get(k), "origin": P.origin(k), "status": P.leaf(k).get("status")}
+    return out
+
+
 def spec_keys(spec):
     keys = []
     for row in spec.get("features", []):
@@ -4117,13 +4135,11 @@ NPQ_UNDERLAY = True
 NPQ_UNDERLAY_VIEWS = ("plan_xy",)
 NPQ_UNDER_ENCL = True   # (q1) Topologist P9i-top 2: the underlay admits only an area whose outer boundary encloses the target's ink (False: the r2 rank-only form, Q-UNDER-B2)
 NPQ_NESTED = True   # (q3) a target wholly inside another row's uncut outline is admitted (QN-B by deletion: False)
-# Records accepted before K4 (n) to (p): their figures carry matplotlib's default 2 pt shrink and the routes the gate
-# findings name; K4 reads the clauses on them as exempt by record name (the RPT_EXEMPT pattern). A later revision of an
-# exempt sketch is judged.
-K4NP_EXEMPT = {"s1_checks_r10.json": "S1 r10 accepted before K4 (n) to (p)",
-               "s2_checks_r11.json": "S2 r11 accepted before K4 (n) to (p)",
-               "s3_checks_r9.json": "S3 r9 accepted before K4 (n) to (p)",
-               "s4_checks_r2.json": "S4 r2 accepted before K4 (n) to (p)"}
+# Records exempt from K4 (n) to (p) by record name (the RPT_EXEMPT pattern). Emptied at Step 2 2.R R1 (Design Note 44 D2):
+# the four records it named (s1_checks_r10, s2_checks_r11, s3_checks_r9, s4_checks_r2) are superseded and no run judges
+# them (--stale reads the accepted records S1 r14, S2 r14, S3 r12, S4 r6, S6 r5, all drawn under K4 (n) to (p)); K4-Z22
+# (the exemption Z) retired with it, K4-B106 shows a formerly exempt record judged, K4-B76 a later revision judged.
+K4NP_EXEMPT = {}
 # The remedy for the 2 pt end gap (s1_visual_gate_r10.md F1): shrinkA = shrinkB = this (points) at the four placer
 # annotate sites. None keeps matplotlib's default (the drawings of record); P6 sets it to 0.
 LEADER_SHRINK_PT = 0   # 1.5 (d) P6: the K4 (n) to (p) remedy at every placer annotate site

@@ -252,6 +252,46 @@ def s2_6(ctx):
                      measured=len(issues), threshold=0, n_issues=len(issues))
 
 
+def _wrap(d):
+    return (d + 180.0) % 360.0 - 180.0
+
+
+def s2_7(ctx):
+    """2.R R1 (Design Note 46 D5 B; Step 2 R2-10): the descent pad set. One pad row per member, as many as the count key
+    (frame_upper.stop_pad_count); each pad azimuth key entry follows the rule angle[k] + offset x side[k] (jackscrew.angle,
+    descent.pad_offset_deg, guide.rail_side: the pad on the member face away from the operator sector, Designer 2.R R0 1.1); each drawn
+    pad centroid sits at its key azimuth; the axis lies inside the triangle of the drawn pad centroids (premise of 'closes
+    by geometry': the over-run reaction of the three pads brackets the axis). The sector itself is S2-5a (pads in its list)."""
+    c = _cfg(ctx, "S2-7")
+    P = ctx.P
+    tol = float(c.get("tol_deg", 0.1))
+    pads = c["pads"]
+    issues = []
+    n = int(round(P.get(c["count"])))
+    if len(pads) != n:
+        issues.append(f"{len(pads)} pad row(s) against {c['count']} {n}")
+    th, ang, side, off = list(P.get(c["theta"])), list(P.get(c["angle"])), list(P.get(c["side"])), P.get(c["offset"])
+    cents = []
+    for fid, k in pads.items():
+        rule = (ang[k] + off * side[k]) % 360
+        if abs(_wrap(th[k] - rule)) > tol:
+            issues.append(f"{fid}: {c['theta']}[{k}] {th[k]:g} against the rule {c['angle']}[{k}] + {c['offset']} x {c['side']}[{k}] = {rule:g}")
+        xy = _centre(ctx, fid)
+        a = _az(xy)
+        if abs(_wrap(a - th[k])) > tol:
+            issues.append(f"{fid}: drawn centroid azimuth {a:.2f} against {c['theta']}[{k}] {th[k]:g}")
+        cents.append(xy)
+    inside = None
+    if len(cents) == 3 and len(pads) == n:
+        cr = [(cents[(i + 1) % 3][0] - cents[i][0]) * (0 - cents[i][1]) - (cents[(i + 1) % 3][1] - cents[i][1]) * (0 - cents[i][0]) for i in range(3)]
+        inside = all(v > 0 for v in cr) or all(v < 0 for v in cr)
+        if not inside:
+            issues.append("axis outside the triangle of the drawn pad centroids (the pad set does not close by geometry)")
+    return sc.result("S2-7", not issues, sc._summ(issues) if issues else
+                     f"{len(pads)} pads at " + ", ".join(f"{fid} {th[k]:g}" for fid, k in pads.items()) + " on the rule and drawn there; axis inside the pad triangle",
+                     measured=None, threshold=tol, n_issues=len(issues))
+
+
 def accepted_s1_mass_report(ctx):
     """1.3 (h) r2 (Loftsman LF1.3-3): s1_mass_report_r<k>.json of the latest accepted, unsuperseded S1 record in the records
     directory (ctx.records_dir, default docs/sketches/; --docs-dir), so the S2 tip force follows the S1 revision Sean
@@ -392,10 +432,11 @@ def _reported_items(ctx, rows, toe, lm, lm_d):
 _ABS = ("absent", "red (absent, fail-closed; content evidence run 1, S2-x B fixtures 1.2 (c))")
 _ABS_K = ("absent", "red (absent, fail-closed; content evidence run 1)")
 STUB_EXPECT = {"guard": ["K1", "K2", "K3", "K5", "X1"],
-               "red": ["K4", "K6", "K7", "K8", "K9", "S2-1", "S2-2", "S2-3", "S2-4", "S2-5a", "S2-5b", "S2-6"]}
+               "red": ["K4", "K6", "K7", "K8", "K9", "S2-1", "S2-2", "S2-3", "S2-4", "S2-5a", "S2-5b", "S2-6", "S2-7"]}
 STUB_CAUSE = {"K6": _ABS_K, "K7": _ABS_K, "K8": _ABS_K,
-              **{k: _ABS for k in ("S2-1", "S2-2", "S2-3", "S2-4", "S2-5a", "S2-5b", "S2-6")}}
+              **{k: _ABS for k in ("S2-1", "S2-2", "S2-3", "S2-4", "S2-5a", "S2-5b", "S2-6", "S2-7")}}
 SOURCES = {
+    "S2-7": "Design Note 46 D5 B (three pads); Designer 2.R R0 1.1 (azimuth rule, DERIVED); premise of 'closes by geometry' (Step 2 R2-10)",
     "S2-1": "[DN23], [CP §15]; phase 60 Designer 1.2 (a) section 4, Design Notes 27 (O1-B) ASSUMED",
     "S2-2": "keep-out DERIVED; 10 mm ASSUMED",
     "S2-3": "overlay gear.*, pinion.r_heel, pinion.addendum ASSUMED/DERIVED; pitch point = heel-edge midpoint radius - pinion.addendum sin(pinion.pitch_angle) (blank back face to the heel pitch circle, Loftsman 1.5 (c) FIX 1; Designer 1.5 (c) FIX 3)",
@@ -414,7 +455,7 @@ def resolve_certifiers(ctx):
 
 RECORD_SET = ()   # 1.5 step 0 R4: no side file of an S2 revision is read downstream
 
-CHECKS = [("S2-1", s2_1), ("S2-2", s2_2), ("S2-3", s2_3), ("S2-4", s2_4), ("S2-5a", s2_5a), ("S2-5b", s2_5b), ("S2-6", s2_6)]
+CHECKS = [("S2-1", s2_1), ("S2-2", s2_2), ("S2-3", s2_3), ("S2-4", s2_4), ("S2-5a", s2_5a), ("S2-5b", s2_5b), ("S2-6", s2_6), ("S2-7", s2_7)]
 
 
 def run(ctx):

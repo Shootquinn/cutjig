@@ -1115,6 +1115,32 @@ def s6_11(ctx):
                      measured=len(issues), threshold=0, n_issues=len(issues))
 
 
+def s6_12(ctx):
+    """2.R R1 (Design Note 46 D9 B; Design Note 37 A12): the designed-hanger gate. Every strut row listed is drawn in the
+    end view, carries no stand-in field (stand_in, stand_in_owner: the gate certifies the designed hanger, not a stand-in),
+    and the struts-only stiffness, evaluated from its overlay expression on the live keys, is at least the minimum."""
+    c = _cfg(ctx, "S6-12")
+    P = ctx.P
+    rows = _rows(ctx)
+    issues = []
+    for sid in c["struts"]:
+        row = rows.get(sid)
+        if row is None:
+            issues.append(f"{sid}: no spec row")
+            continue
+        if row.get("stand_in") or row.get("stand_in_owner"):
+            issues.append(f"{sid}: carries a stand-in field (the A12 gate certifies the designed hanger)")
+        _pieces(ctx, sid, c.get("axes", PLAN_AXES))
+    leaf = P.leaf(c["stiffness"])
+    k = float(check_stack.eval_expr(leaf["expr"], P, {})) if leaf.get("expr") else float(P.get(c["stiffness"]))
+    kmin = float(P.get(c["min"]))
+    if k < kmin:
+        issues.append(f"{c['stiffness']} {k:.2f} N/um below {c['min']} {kmin:g}")
+    return sc.result("S6-12", not issues, sc._summ(issues) if issues else
+                     f"{len(c['struts'])} designed struts drawn; {c['stiffness']} {k:.2f} N/um against {c['min']} {kmin:g}",
+                     measured=round(k, 2), threshold=kmin, n_issues=len(issues))
+
+
 CHECKS = [
     ("S6-1", s6_1),
     ("S6-2", s6_2),
@@ -1127,6 +1153,7 @@ CHECKS = [
     ("S6-9", _chain_check("S6-9", s6_9_extra)),
     ("S6-10", s6_10),
     ("S6-11", s6_11),
+    ("S6-12", s6_12),
 ]
 
 
@@ -1277,10 +1304,10 @@ _ABS = ("absent", "red (absent, fail-closed; content evidence run 1, S6-x B fixt
 _ABS_K = ("absent", "red (absent, fail-closed; content evidence run 1)")
 _CON = ("absent", "red (absent: the needs_drawing reported items read 'not drawn' on the stub; key-only items valued at 1.5 (c))")
 STUB_EXPECT = {"guard": ["K1", "K2", "K3", "K5", "X1", "SYM", "SYM-P"],
-               "red": ["K4", "K6", "K7", "K8", "K9", "S6-1", "S6-2", "S6-3", "S6-4", "S6-5", "S6-6", "S6-7", "S6-8", "S6-9", "S6-10", "S6-11", "RPT"]}
+               "red": ["K4", "K6", "K7", "K8", "K9", "S6-1", "S6-2", "S6-3", "S6-4", "S6-5", "S6-6", "S6-7", "S6-8", "S6-9", "S6-10", "S6-11", "S6-12", "RPT"]}
 _K8C = ("content", "red (content: section convention 4 converse reads the Axes 1 crop as the whole band, so rows drawn in section_full only read as missing; harness item 1.5 (c))")
 STUB_CAUSE = {"K6": _ABS_K, "K7": _ABS_K, "K8": _K8C, "RPT": _CON,
-              **{k: _ABS for k in ("S6-1", "S6-2", "S6-3", "S6-4", "S6-5", "S6-6", "S6-7", "S6-8", "S6-9", "S6-10", "S6-11")}}
+              **{k: _ABS for k in ("S6-1", "S6-2", "S6-3", "S6-4", "S6-5", "S6-6", "S6-7", "S6-8", "S6-9", "S6-10", "S6-11", "S6-12")}}
 SOURCES = {
     "S6-1": "Quinn 12.1 handoff H8; Designer 1.5 (a) 7; Systems Engineer 1.5 (a) 3",
     "S6-2": "Quinn 12.1 handoff H1, H2, H3; Loftsman 1.5 (a) 4",
@@ -1293,6 +1320,7 @@ SOURCES = {
     "S6-9": "Quinn 12.1 H10, R14, R15; Notes from Quinn item 7",
     "S6-10": "Design Notes 11, 31; Systems Engineer 1.5 (a) 3, 5",
     "S6-11": "Quinn 12.1 handoff H3, H4; Designer 1.5 (a) 7",
+    "S6-12": "Design Note 46 D9 B (hexapod 48.3 x 4); Design Note 37 A12 (gate at the designed-hanger revision); stabilizer.stiffness_min 22.5",
 }
 K_CHECKS = ["K1", "K2", "K3", "K4", "K5", "K6", "K7", "K8", "K9"]
 

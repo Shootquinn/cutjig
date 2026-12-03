@@ -77,8 +77,9 @@ s2_checks:
   S2-2: {screws: [screw_a, screw_b, screw_c], expr: "jackscrew.pitch_radius - jackscrew.nut_flange_od / 2 - icd.keepout_radius", g_min: 10, source: "keep-out DERIVED; 10 mm ASSUMED"}
   S2-3: {pinions: [pinion_a, pinion_b, pinion_c, iris_pinion_a, iris_pinion_b, iris_pinion_c], gear: drill_bevel, pitch_r: "gear.pitch_diameter / 2", heel_offset: "pinion.addendum * sind(pinion.pitch_angle)", tol: 0.05, source: "overlay gear.*, pinion.addendum ASSUMED; drawn heel edge = pinion blank back face at R + a_p sin(gamma_p) (Gleason); pitch point = heel-edge midpoint radius - a_p sin(gamma_p) (Loftsman 1.5 (c) FIX 1 expression, Designer 1.5 (c) FIX 3 geometry)"}
   S2-4: {rows: [drill_tube, collet_axis, ring, drill_bevel], tol: 0.05, source: "R13 ASSUMED [CP §14]; nominal only"}
-  S2-5a: {sector: operator_sector, against: fixed, fixed: [frame_upper_a, frame_upper_b, frame_upper_c, liftmotor_a, liftmotor_b, liftmotor_c, anchor_a, anchor_b, anchor_c, guide_a, guide_b, guide_c, bracket_anchor_a, bracket_anchor_b, bracket_anchor_c, bracket_guide_a, bracket_guide_b, bracket_guide_c, descent_stop_post, descent_arm, rail_a, rail_b, rail_c, screw_a, screw_b, screw_c, descent_stop], class: F, z: all, source: "Designer 1.2 (a) section 5; Design Notes 27 O1-B"}
+  S2-5a: {sector: operator_sector, against: fixed, fixed: [frame_upper_a, frame_upper_b, frame_upper_c, liftmotor_a, liftmotor_b, liftmotor_c, anchor_a, anchor_b, anchor_c, guide_a, guide_b, guide_c, bracket_anchor_a, bracket_anchor_b, bracket_anchor_c, bracket_guide_a, bracket_guide_b, bracket_guide_c, descent_stop_post, descent_arm, rail_a, rail_b, rail_c, screw_a, screw_b, screw_c, descent_stop, descent_stop_b, descent_stop_post_b, descent_arm_b, descent_stop_c, descent_stop_post_c, descent_arm_c], class: F, z: all, source: "Designer 1.2 (a) section 5; Design Notes 27 O1-B"}
   S2-5b: {sector: operator_sector, pose: load, parts: moves, band: operator.hand_band, g_min: 10, source: "premise of the S2-5a relief (detail 1 common (h)); Designer 1.2 (a) section 5 raises and signs; Design Notes 27 O1-B; parts: every row with moves: true, not reference, not a line kind (Topologist 1.2 (e) FIX TP1.2-3)"}
+  S2-7: {pads: {descent_stop_b: 0, descent_stop: 1, descent_stop_c: 2}, count: frame_upper.stop_pad_count, theta: descent.pad_theta, angle: jackscrew.angle, offset: descent.pad_offset_deg, side: guide.rail_side, tol_deg: 0.1, rule: "one pad row per member, as many as the count key; theta[k] = angle[k] + offset x side[k]; each drawn pad centroid at theta[k]; the axis inside the triangle of the drawn pad centroids (premise of closes by geometry)", Z: "fixture from the spec", B: ["pad b key at 34 (rule 4)", "pad map without c (count)", "pad c drawn 10 deg off its key", "rule-consistent one-sided set 320, 220, 340 (axis outside)"], source: "Design Note 46 D5 B; Designer 2.R R0 1.1 (rule, DERIVED); 2.R R1 (The Engineer)"}
   S2-6: {seats: {frame_upper_a: base_plate, frame_upper_b: base_plate, frame_upper_c: base_frame}, notch_clear: 5, tol: 0.05, source: "Designer 1.2 (a) section 10 (proposed S2-6); gameplan l.258; params base.*, overlay frame_upper.foot"}
 
 rubric_additions:
@@ -91,7 +92,7 @@ reported_items:   # 1.3 P1Rf (Designer P1Rd section 5, signed); RPT reads checks
   - {id: outline_extents_all, text: "Outline extents, every drawn part, reference rows excluded, against the 644 x 608 footprint (open, not asserted)", source: "checks_s2.reported row Outline extents, every drawn part (drawn pieces)", needs_drawing: true}
   - {id: outline_extents_above_plate, text: "Outline extents, parts above the plate", source: "checks_s2.reported row Outline extents, parts above the plate", needs_drawing: true}
   - {id: members_to_plate_edge, text: "Members against the plate edge: members a, b x extent against 322; member c against the plate y edge 304", source: "drawn pieces of frame_upper_a/b/c against icd.footprint_x / 2 and icd.footprint_y / 2", needs_drawing: true}
-  - {id: tip_force_footprint, text: "Footprint against the S1 unbolted tip force (bolt-down or footprint goes to the Step 2 row, R1)", source: "s1_mass_report_r8.json tip_force_at_com_N, lever icd.footprint_y / 2", needs_drawing: false}
+  - {id: tip_force_footprint, text: "Footprint against the S1 unbolted tip force (bolt-down or footprint goes to the Step 2 row, R1)", source: "the latest accepted S1 mass report (checks_s2.accepted_s1_mass_report: s1_mass_report_r<k>.json of the accepted S1 record) tip_force_at_com_N, lever icd.footprint_y / 2 (2.R R1, Step 2 R2-17g; was the literal s1_mass_report_r8.json)", needs_drawing: false}
   - {id: cutter_overhang, text: "Cutter overhang of the keep-out: drill.head_od / 2 - icd.keepout_radius (S2-a; Step 4 ICD row icd.keepout_radius)", source: "keys drill.head_od (ASSUMED, Q2), icd.keepout_radius", needs_drawing: false}
   - {id: f6_eye_limits, text: "F6 eye limits at r 400: eye height below which the ring rim hides the cut at capture_end, to the axis and to the cutter rim", source: "Designer 1.2 (a) section 6; line from the cut through the ring rim to operator.watch_r (check_stack)", needs_drawing: false}
   - {id: s2_5b_strike_list, text: "S2-5b overhead strike list in the sector at load, z_S bands, with margin over the hand-band top", source: "checks_s2.reported row S2-5b strike list (check_stack)", needs_drawing: true}
@@ -109,7 +110,7 @@ reported:
   - "S2-5b overhead strike list in the sector at load (ring, lobe, support box, pinions, NEMA 23 / 17, bevels, stabilizer ring z bands) and the drill tip above the hand band"
   - "tight spots with their basis (1.5 (b) fix pass: rails on tied steel-tube columns, back cap; values DERIVED, S2 r12 run measures): ring rim to member 14.00, ear to rail 13.00, lift motors to the sector edge 23.36, descent pad to ring ear a 14.43 and to nut housing a 46.62 (theta 176, width 40), descent arm to bracket_anchor_a 10.00 (Designer 1.5 (b) FIX 16; P2 re-check R3)"
   - "highest point and outline extents over parts only: rows with reference: true (operator_sector, sightline_f6, collet_axis, keepout) are excluded (Designer M1 r1 ruling 3; Loftsman LF1.2-5)"
-descent_stop: "one pad (frame_upper.stop_pad_count 1; Sean STOP S2-A, Design Notes 27): rows descent_stop and descent_stop_post at frame_upper.stop_pad_theta 176 on the short arm descent_arm from member a (Design Note 37 C3), as S1"
+descent_stop: "three pads (frame_upper.stop_pad_count 3; Design Note 46 D5 B, 2.R R1; was one pad, Design Notes 27): rows descent_stop, descent_stop_post, descent_arm on member a at frame_upper.stop_pad_theta 176 and rows _b, _c on members b and c at descent.pad_theta 4 and 296 (jackscrew.angle + descent.pad_offset_deg x guide.rail_side, the member face away from the sector; S2-7), as S1 and S6"
 
 not_drawn:   # 1.5 (b) (The Engineer, research/sean/cr_scratch/step1.5_engineer_spec.md)
   - {part: "wing nut", reason: "below the drill path, drawn in S1 (side view); not a plan item (Designer 1.2 (a) section 8)"}
@@ -831,6 +832,46 @@ features:
     chain: [axial]
     moves: false
 
+  - id: descent_stop_b
+    name: descent stop
+    shape: metal descent-stop pad, radial r 200 to 215 x 40 at descent.pad_theta[0] 176 (one pad, Sean STOP S2-A, Design Notes 27; Design Note 37 C3 with the addendum after P2r), metal hatch, under the ring rim; post below it (row descent_stop_post_b) on the two-piece arm descent_arm_b (member b set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [stop.pad_thickness, frame_upper.stop_pad_width, ring.position_above_tip, upper.metal_stop, frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out, frame_upper.stop_pad_count, descent.pad_theta]
+    label_budget: 4096
+    z_rule: {z_min: ring_bottom_low - stop.pad_thickness, z_max: ring_bottom_low}
+    place: {r_in: frame_upper.stop_pad_r_in, r_out: frame_upper.stop_pad_r_out, theta: "descent.pad_theta[0]", half_width: frame_upper.stop_pad_width / 2, footprint: radial}
+    label: {text: descent stop (one pad) r, key: frame_upper.stop_pad_r_in, fmt: .0f, suffix: '(dashed, under ring structure)'}   # 1.5 (c) p5f-B
+    label_with: [descent_stop_post_b]   # P9b (Designer r2 inputs R1): equal footprint, one ink for K4
+    label_side: left
+    label_theta: 150
+    neighbours: []
+    sense:
+    - {pred: azimuth, expr: "descent.pad_theta[0]", tol_deg: 0.1, source: 'pad at descent.pad_theta[0] (Design Note 46 D5 B; 2.R R1, the member a sense cloned)'}
+    chain: [axial]
+    moves: false
+
+  - id: descent_stop_c
+    name: descent stop
+    shape: metal descent-stop pad, radial r 200 to 215 x 40 at descent.pad_theta[2] 176 (one pad, Sean STOP S2-A, Design Notes 27; Design Note 37 C3 with the addendum after P2r), metal hatch, under the ring rim; post below it (row descent_stop_post_c) on the two-piece arm descent_arm_c (member c set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [stop.pad_thickness, frame_upper.stop_pad_width, ring.position_above_tip, upper.metal_stop, frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out, frame_upper.stop_pad_count, descent.pad_theta]
+    label_budget: 4096
+    z_rule: {z_min: ring_bottom_low - stop.pad_thickness, z_max: ring_bottom_low}
+    place: {r_in: frame_upper.stop_pad_r_in, r_out: frame_upper.stop_pad_r_out, theta: "descent.pad_theta[2]", half_width: frame_upper.stop_pad_width / 2, footprint: radial}
+    label: {text: descent stop (one pad) r, key: frame_upper.stop_pad_r_in, fmt: .0f, suffix: '(dashed, under ring structure)'}   # 1.5 (c) p5f-B
+    label_with: [descent_stop_post_c]   # P9b (Designer r2 inputs R1): equal footprint, one ink for K4
+    label_side: left
+    label_theta: 150
+    neighbours: []
+    sense:
+    - {pred: azimuth, expr: "descent.pad_theta[2]", tol_deg: 0.1, source: 'pad at descent.pad_theta[2] (Design Note 46 D5 B; 2.R R1, the member a sense cloned)'}
+    chain: [axial]
+    moves: false
+
   - id: descent_stop_post
     name: descent-stop post
     shape: descent-stop post, r 200 to 215 x 40 under the pad (same plan footprint, hidden by it)
@@ -843,6 +884,38 @@ features:
     neighbours:
     - {id: descent_arm, class: C, g_min: 0, source: post foot on the arm top (Design Note 37 C3)}
     - {id: descent_stop, class: C, g_min: 0, source: pad on the post top}
+    sense: []
+    chain: [axial]
+    moves: false
+
+  - id: descent_stop_post_b
+    name: descent-stop post
+    shape: descent-stop post, r 200 to 215 x 40 under the pad (same plan footprint, hidden by it) (member b set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out, frame_upper.stop_pad_width, stop.pad_thickness, ring.position_above_tip, ring.thickness, guide.carriage_length, guide.rail_end_margin, frame_upper.descent_arm_gap, descent.pad_theta]
+    z_rule: {z_min: ring_bottom_low + ring.thickness / 2 - guide.carriage_length / 2 - guide.rail_end_margin - frame_upper.descent_arm_gap, z_max: ring_bottom_low - stop.pad_thickness}
+    place: {r_in: frame_upper.stop_pad_r_in, r_out: frame_upper.stop_pad_r_out, theta: "descent.pad_theta[0]", half_width: frame_upper.stop_pad_width / 2, footprint: radial}
+    neighbours:
+    - {id: descent_arm_b, class: C, g_min: 0, source: post foot on the arm top (Design Note 37 C3)}
+    - {id: descent_stop_b, class: C, g_min: 0, source: pad on the post top}
+    sense: []
+    chain: [axial]
+    moves: false
+
+  - id: descent_stop_post_c
+    name: descent-stop post
+    shape: descent-stop post, r 200 to 215 x 40 under the pad (same plan footprint, hidden by it) (member c set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out, frame_upper.stop_pad_width, stop.pad_thickness, ring.position_above_tip, ring.thickness, guide.carriage_length, guide.rail_end_margin, frame_upper.descent_arm_gap, descent.pad_theta]
+    z_rule: {z_min: ring_bottom_low + ring.thickness / 2 - guide.carriage_length / 2 - guide.rail_end_margin - frame_upper.descent_arm_gap, z_max: ring_bottom_low - stop.pad_thickness}
+    place: {r_in: frame_upper.stop_pad_r_in, r_out: frame_upper.stop_pad_r_out, theta: "descent.pad_theta[2]", half_width: frame_upper.stop_pad_width / 2, footprint: radial}
+    neighbours:
+    - {id: descent_arm_c, class: C, g_min: 0, source: post foot on the arm top (Design Note 37 C3)}
+    - {id: descent_stop_c, class: C, g_min: 0, source: pad on the post top}
     sense: []
     chain: [axial]
     moves: false
@@ -865,6 +938,16 @@ features:
       g_min: 0
       poses: [capture_end]
       source: 'R6, Designer 1.1 (b) F5: ring underside lands on the pad top at capture_end (contact strip r 200 to 210 x 60)'
+    - id: descent_stop_b
+      class: C
+      g_min: 0
+      poses: [capture_end]
+      source: '2.R R1: member b pad set (Design Note 46 D5 B), as the member a entry; re-measured at the drawing pass: ring underside lands on pad b at capture_end'
+    - id: descent_stop_c
+      class: C
+      g_min: 0
+      poses: [capture_end]
+      source: '2.R R1: member c pad set (Design Note 46 D5 B), as the member a entry; re-measured at the drawing pass: ring underside lands on pad c at capture_end'
     - {id: nut_housing_a, class: N, source: 'R6: nut-housing boss through the ring plate'}
     - {id: nut_housing_b, class: N, source: 'R6: nut-housing boss through the ring plate'}
     - {id: nut_housing_c, class: N, source: 'R6: nut-housing boss through the ring plate'}
@@ -1207,7 +1290,7 @@ features:
     chain: []
     moves: true
   - id: hanger_90_30
-    name: hanger strut (stand-in)
+    name: hanger strut
     shape: 'steel tube strut 42.4 x 4.0 from the ring-lobe node at theta 90 (r 235) down to the stabilizer node at theta 30 (r 140), in the load and collet sector: its projected strip drawn phantom (S6 stand-in, Design Note 37 B3; M1 s15r1 S2 F4)'
     kind: strut
     axis: null
@@ -1226,10 +1309,8 @@ features:
     sense: []
     chain: []
     moves: true
-    plan_style: stand_in
-    stand_in_owner: S6
   - id: hanger_90_150
-    name: hanger strut (stand-in)
+    name: hanger strut
     shape: 'steel tube strut 42.4 x 4.0 from the ring-lobe node at theta 90 (r 235) down to the stabilizer node at theta 150 (r 140), in the load and collet sector: its projected strip drawn phantom (S6 stand-in, Design Note 37 B3; M1 s15r1 S2 F4)'
     kind: strut
     axis: null
@@ -1248,8 +1329,6 @@ features:
     sense: []
     chain: []
     moves: true
-    plan_style: stand_in
-    stand_in_owner: S6
   - id: stabilizer_ring
     name: stabilizer ring
     shape: '6061-T6 stabilizer ring r 100 to 165, tip + 78.5 to 98.5, three roller pockets r 100 to 112 at 30 / 150 / 270, removable roller carriers on its top face, hanger bottom nodes at r 140 on 20 mm node blocks (Designer 1.5 (b) FIX 1; Quinn 12.1 R12)'
@@ -1734,6 +1813,56 @@ features:
     chain: []
     moves: false
 
+  - id: descent_arm_b
+    name: descent-stop arm
+    shape: 'descent-stop arm, steel flat bar 40 x 20 in two pieces in member-b coordinates: a cleat on the member b clockwise face (mirror of a, guide.rail_side -1) (s frame_upper.radius, t 30 to t_c - 10) and an arm parallel to the member radial at t_c 90.96 from s 264 to the post, 965.64 to 985.64 z_A (10 below the rail-a bottom end); carries the post at theta 4; 10.00 clear of bracket_anchor_b (Designer P2 re-check R3) (member b set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [frame_upper.radius, profile.width, descent.pad_theta, frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out, frame_upper.descent_arm_width, frame_upper.descent_arm_thickness, frame_upper.descent_arm_gap, guide.carriage_length, guide.rail_end_margin, ring.thickness, ring.position_above_tip, jackscrew.angle, guide.rail_side]
+    z_rule: {z_min: ring_bottom_low + ring.thickness / 2 - guide.carriage_length / 2 - guide.rail_end_margin - frame_upper.descent_arm_gap - frame_upper.descent_arm_thickness, z_max: ring_bottom_low + ring.thickness / 2 - guide.carriage_length / 2 - guide.rail_end_margin - frame_upper.descent_arm_gap}
+    plan_poly:
+    - strip:
+        from: ['(frame_upper.radius) * cosd(jackscrew.angle[0]) - (guide.rail_side[0] * profile.width / 2) * sind(jackscrew.angle[0])', '(frame_upper.radius) * sind(jackscrew.angle[0]) + (guide.rail_side[0] * profile.width / 2) * cosd(jackscrew.angle[0])']
+        to: ['(frame_upper.radius) * cosd(jackscrew.angle[0]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[0] - jackscrew.angle[0]) - guide.rail_side[0] * (frame_upper.descent_arm_width / 2 - 10)) * sind(jackscrew.angle[0])', '(frame_upper.radius) * sind(jackscrew.angle[0]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[0] - jackscrew.angle[0]) - guide.rail_side[0] * (frame_upper.descent_arm_width / 2 - 10)) * cosd(jackscrew.angle[0])']
+        half_width: frame_upper.descent_arm_width / 2
+    - strip:
+        from: ['(frame_upper.radius + profile.width / 2 - 10) * cosd(jackscrew.angle[0]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[0] - jackscrew.angle[0])) * sind(jackscrew.angle[0])', '(frame_upper.radius + profile.width / 2 - 10) * sind(jackscrew.angle[0]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[0] - jackscrew.angle[0])) * cosd(jackscrew.angle[0])']
+        to: ['(frame_upper.stop_pad_r_in * cosd(descent.pad_theta[0] - jackscrew.angle[0]) - 6) * cosd(jackscrew.angle[0]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[0] - jackscrew.angle[0])) * sind(jackscrew.angle[0])', '(frame_upper.stop_pad_r_in * cosd(descent.pad_theta[0] - jackscrew.angle[0]) - 6) * sind(jackscrew.angle[0]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[0] - jackscrew.angle[0])) * cosd(jackscrew.angle[0])']
+        half_width: frame_upper.descent_arm_width / 2
+    label: null
+    neighbours:
+    - {id: frame_upper_b, class: C, g_min: 0, source: arm bolted to the member inner face}
+    - {id: descent_stop_post_b, class: C, g_min: 0, source: post foot on the arm top}
+    sense: []
+    chain: []
+    moves: false
+
+  - id: descent_arm_c
+    name: descent-stop arm
+    shape: 'descent-stop arm, steel flat bar 40 x 20 in two pieces in member-c coordinates: a cleat on the member c counter-clockwise face (s frame_upper.radius, t 30 to t_c - 10) and an arm parallel to the member radial at t_c 90.96 from s 264 to the post, 965.64 to 985.64 z_A (10 below the rail-a bottom end); carries the post at theta 296; 10.00 clear of bracket_anchor_c (Designer P2 re-check R3) (member c set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [frame_upper.radius, profile.width, descent.pad_theta, frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out, frame_upper.descent_arm_width, frame_upper.descent_arm_thickness, frame_upper.descent_arm_gap, guide.carriage_length, guide.rail_end_margin, ring.thickness, ring.position_above_tip, jackscrew.angle, guide.rail_side]
+    z_rule: {z_min: ring_bottom_low + ring.thickness / 2 - guide.carriage_length / 2 - guide.rail_end_margin - frame_upper.descent_arm_gap - frame_upper.descent_arm_thickness, z_max: ring_bottom_low + ring.thickness / 2 - guide.carriage_length / 2 - guide.rail_end_margin - frame_upper.descent_arm_gap}
+    plan_poly:
+    - strip:
+        from: ['(frame_upper.radius) * cosd(jackscrew.angle[2]) - (guide.rail_side[2] * profile.width / 2) * sind(jackscrew.angle[2])', '(frame_upper.radius) * sind(jackscrew.angle[2]) + (guide.rail_side[2] * profile.width / 2) * cosd(jackscrew.angle[2])']
+        to: ['(frame_upper.radius) * cosd(jackscrew.angle[2]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[2] - jackscrew.angle[2]) - guide.rail_side[2] * (frame_upper.descent_arm_width / 2 - 10)) * sind(jackscrew.angle[2])', '(frame_upper.radius) * sind(jackscrew.angle[2]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[2] - jackscrew.angle[2]) - guide.rail_side[2] * (frame_upper.descent_arm_width / 2 - 10)) * cosd(jackscrew.angle[2])']
+        half_width: frame_upper.descent_arm_width / 2
+    - strip:
+        from: ['(frame_upper.radius + profile.width / 2 - 10) * cosd(jackscrew.angle[2]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[2] - jackscrew.angle[2])) * sind(jackscrew.angle[2])', '(frame_upper.radius + profile.width / 2 - 10) * sind(jackscrew.angle[2]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[2] - jackscrew.angle[2])) * cosd(jackscrew.angle[2])']
+        to: ['(frame_upper.stop_pad_r_in * cosd(descent.pad_theta[2] - jackscrew.angle[2]) - 6) * cosd(jackscrew.angle[2]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[2] - jackscrew.angle[2])) * sind(jackscrew.angle[2])', '(frame_upper.stop_pad_r_in * cosd(descent.pad_theta[2] - jackscrew.angle[2]) - 6) * sind(jackscrew.angle[2]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[2] - jackscrew.angle[2])) * cosd(jackscrew.angle[2])']
+        half_width: frame_upper.descent_arm_width / 2
+    label: null
+    neighbours:
+    - {id: frame_upper_c, class: C, g_min: 0, source: arm bolted to the member inner face}
+    - {id: descent_stop_post_c, class: C, g_min: 0, source: post foot on the arm top}
+    sense: []
+    chain: []
+    moves: false
+
   - id: drill_tube
     name: outer barrel
     shape: 'drill tube seen end-on: annulus OD 152.4 / ID 146.05'
@@ -1784,6 +1913,8 @@ features:
     - {id: bracket_guide_b, class: G, g_min: 0, group: S2-a, source: 'S2-a: fixed part against the keep-out (g_min seed, gameplan detail 1.0; Designer 1.2 (a) sections 7, 10)'}
     - {id: bracket_guide_c, class: G, g_min: 0, group: S2-a, source: 'S2-a: fixed part against the keep-out (g_min seed, gameplan detail 1.0; Designer 1.2 (a) sections 7, 10)'}
     - {id: descent_stop, class: G, g_min: 0, group: S2-a, source: 'S2-a: fixed part against the keep-out (g_min seed, gameplan detail 1.0; Designer 1.2 (a) sections 7, 10)'}
+    - {id: descent_stop_b, class: G, g_min: 0, group: S2-a, source: '2.R R1: member b pad set (Design Note 46 D5 B), as the member a entry; re-measured at the drawing pass'}
+    - {id: descent_stop_c, class: G, g_min: 0, group: S2-a, source: '2.R R1: member c pad set (Design Note 46 D5 B), as the member a entry; re-measured at the drawing pass'}
     - {id: descent_stop_post, class: G, g_min: 0, group: S2-a, source: 'S2-a: fixed part against the keep-out (g_min seed, gameplan detail 1.0; Designer 1.2 (a) sections 7, 10)'}
     - {id: frame_upper_a, class: G, g_min: 0, group: S2-a, source: 'S2-a: fixed part against the keep-out (g_min seed, gameplan detail 1.0; Designer 1.2 (a) sections 7, 10)'}
     - {id: frame_upper_b, class: G, g_min: 0, group: S2-a, source: 'S2-a: fixed part against the keep-out (g_min seed, gameplan detail 1.0; Designer 1.2 (a) sections 7, 10)'}

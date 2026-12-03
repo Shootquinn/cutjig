@@ -90,6 +90,8 @@ fast:
   - S2-6-Z
   - S2-FULL
   - S2-6-B2
+  - S2-7-Z
+  - S2-7-B1
   - K8-Z7
   - S2-5b-B3
   - RPT-Z
@@ -156,6 +158,8 @@ fast:
   - S6-10-B1
   - S6-11-Z
   - S6-11-B1
+  - S6-12-Z
+  - S6-12-B1
   - GROOVE-Z
   - GROOVE-B
   - LINT-Z
@@ -250,3 +254,5 @@ fast:
   - TXCL-B
   - SLICE-Z   # 1.5 (h) P9r3b family (one kerf datum in checks_s4.slice_numbers, no build)
   - SLICE-B
+  - KRS-Z
+  - KRS-B
