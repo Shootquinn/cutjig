@@ -64,7 +64,8 @@ def masses(P, feats):
     def _mz(fid, alt):
         f = feats.get(fid)
         return mid(f) if f and "z_min" in f and "z_max" in f else alt
-    out.append(("hanger end fittings (six struts)", g("hanger.end_fitting_mass"), zh, "W, overlay ASSUMED (Designer 2.R R0)"))
+    out.append(("hanger end fittings (six struts, 12 friction-grip ends)", g("hanger.end_fitting_mass"), zh, "W, overlay DERIVED (Designer 2.R R1j)"))
+    out.append(("hanger top-node clevis cheeks (6 joints)", g("hanger.top_node_mass"), mid(feats["ring"]), "W, overlay DERIVED (Designer 2.R R1j)"))
     out.append(("park pin lug", g("park_pin.lug_mass"), _mz("park_pin_lug", mid(feats["ring"])), "W, overlay ASSUMED (Designer 2.R R0 1.4)"))
     out.append(("gear guard band and lid", g("guard.mass"), _mz("gear_guard_1", mid(feats["ring"])), "W, overlay ASSUMED (Designer 2.R R0)"))
     out.append(("NEMA 23 strike hood", g("hood.mass"), _mz("hood_23c", mid(feats["motor23_a"])), "W, overlay ASSUMED (Designer 2.R R0 1.6)"))
@@ -78,7 +79,8 @@ def masses(P, feats):
     out.append(("base plate", plate, mid(feats["base_plate"]), "DERIVED, aluminium ASSUMED"))
     w, t = g("profile.width"), WORKING["column_wall_mm"]
     col = (w * w - (w - 2 * t) ** 2) * 1e-6 * WORKING["rho_steel_kg_m3"]   # kg/m of the steel tube column
-    out.append((f"steel-tube columns x{n_scr}", (2 * (g("frame_upper.top_tie_z") - g("base.plate_thickness")) + g("frame_upper.top_tie_z")) / 1000 * col,
+    # 2.R R1s fix pass: all three tubes stand on foot plates (Design Note 47 addendum (a), addendum 3 (i)): z base.plate_thickness + foot_plate_thickness up
+    out.append((f"steel-tube columns x{n_scr}", 3 * (g("frame_upper.top_tie_z") - g("base.plate_thickness") - g("frame_upper.foot_plate_thickness")) / 1000 * col,
                 (feats["frame_upper_a"]["z_min"] + feats["tie_post_a"]["z_max"]) / 2, "DERIVED (60 x 60 tube, wall and steel ASSUMED)"))
     out.append(("box tie ring", g("frame_upper.tie_box_mass"), mid(feats["top_tie_plate"]), "overlay (Designer, DERIVED)"))
     scr = math.pi * (g("jackscrew.nominal") / 2000) ** 2 * g("jackscrew.length") / 1000 * WORKING["rho_steel_kg_m3"]
@@ -87,6 +89,7 @@ def masses(P, feats):
     zb = mid(feats["base_plate"])
     out.append((f"descent pad sets x{g('frame_upper.stop_pad_count'):g}", g("frame_upper.stop_pad_count") * g("descent.pad_set_mass"), _mz("descent_stop_post", zb), "fixed, overlay ASSUMED (Designer 2.R R0)"))
     out.append(("foot plates x2 (members a, b)", 2 * g("frame_upper.foot_plate_mass"), _mz("foot_plate_a", zb), "fixed, overlay DERIVED (Design Note 47 addendum (a))"))
+    out.append(("foot plate c (member c, bridging the notch)", g("frame_upper.foot_c_plate_mass"), _mz("foot_plate_c", zb), "fixed, overlay DERIVED (Design Note 47 addendum 3 (i))"))
     out.append(("park pin block, pin, plunger, switch", g("park_pin.fixed_mass"), _mz("park_pin_block", zb), "fixed, overlay ASSUMED (Designer 2.R R0 1.4)"))
     out.append((f"coupling sleeves x{g('liftmotor.count')}", g("liftmotor.count") * g("liftmotor.coupling_sleeve_mass"), _mz("coupling_sleeve_a", mid(feats["liftmotor_a"])), "fixed, overlay ASSUMED (Designer 2.R R0 1.7)"))
     return out

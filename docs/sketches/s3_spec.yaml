@@ -133,23 +133,26 @@ poses:
 # 746.31 N, 248.77 per screw; N5 = 3 F_stall + W = 1228.32 + 746.31 = 1974.63 N (2.R R1b: the restated 746.05 / 1974.37 are 0.26 N low, arithmetic); hexapod 48.3 x 4 19.68 (D9 B), nuts 0.14 (D12 A), park-pin lug 0.35, gear guard 0.80, strike hood 0.31,
 # camera 0.15, strut end fittings 0.25 (Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.13; Design Note 47 addendum (c)); stall_up at
 # liftmotor.stall_torque_up = liftmotor.holding_torque (homing at full current, Design Note 46 addendum (a), D13 (ii)).
+# 2.R R1s fix pass (The Engineer, research/sean/cr_scratch/step2_engineer_rfixes.md): W 82.51 kg (Design Note 47 addendum 4 (n); loads() 82.5082 kg,
+# 809.41 N, 269.80 per screw): the R1d / R1j masses (stabilizer 4.371, end fittings 5.546, top-node clevis cheeks 0.865, lug 0.42) in the
+# W_kg terms (hanger.top_node_mass added); N5 = 3 F_stall + W = 1228.32 + 809.41 = 2037.73 N (2037.72 unrounded); 3 F_stall - W = 418.91 N.
 load_cases:
-  W_kg: "drill.mass + ring.mass + supportbox.count * supportbox.mass + pinion.count * pinion.motor_mass + pinion.count * pinion.iris_motor_mass + 2 * pinion.count * pinion.mass + jackscrew.count * jackscrew.nut_mass + guide.count * guide.carriage_mass + 2 * pinion.count * pinion.stub_shaft_mass + 4 * pinion.count * pinion.bushing_mass + 2 * pinion.count * pinion.coupling_mass + stabilizer.mass + hanger.mass + park_pin.lug_mass + guard.mass + hood.mass + camera.mass + hanger.end_fitting_mass"   # 76.08 kg at 2.R R1 (76.0762 MEASURED by loads()); was 71.32 kg (71.325): 50.10 ring side and drill (Loftsman 1.5 (a) 2.1 term list, rails for rods) + stabilizer 4.17 + hanger 17.06 (B3; drop 722 to the node blocks, bottom nodes r 140; Designer P2 re-check R1)
-  ring_side_kg: "ring.mass + supportbox.count * supportbox.mass + pinion.count * pinion.motor_mass + pinion.count * pinion.iris_motor_mass + 2 * pinion.count * pinion.mass + jackscrew.count * jackscrew.nut_mass + guide.count * guide.carriage_mass + 2 * pinion.count * pinion.stub_shaft_mass + 4 * pinion.count * pinion.bushing_mass + 2 * pinion.count * pinion.coupling_mass + stabilizer.mass + hanger.mass + park_pin.lug_mass + guard.mass + hood.mass + camera.mass + hanger.end_fitting_mass"   # 40.92 kg at 2.R R1 (40.9162); was 36.17 kg (36.165): W less drill.mass; the stall-down force on the iris mesh and race is 3 F_stall + this weight (Loftsman 1.5 (a) 3; Systems Engineer 1.5 (a) 1.3)
+  W_kg: "drill.mass + ring.mass + supportbox.count * supportbox.mass + pinion.count * pinion.motor_mass + pinion.count * pinion.iris_motor_mass + 2 * pinion.count * pinion.mass + jackscrew.count * jackscrew.nut_mass + guide.count * guide.carriage_mass + 2 * pinion.count * pinion.stub_shaft_mass + 4 * pinion.count * pinion.bushing_mass + 2 * pinion.count * pinion.coupling_mass + stabilizer.mass + hanger.mass + park_pin.lug_mass + guard.mass + hood.mass + camera.mass + hanger.end_fitting_mass + hanger.top_node_mass"   # 82.51 kg at 2.R R1s fix pass (82.5082 MEASURED by loads(); Design Note 47 addendum 4 (n)); 76.08 kg at 2.R R1 (76.0762); was 71.32 kg (71.325): 50.10 ring side and drill (Loftsman 1.5 (a) 2.1 term list, rails for rods) + stabilizer 4.17 + hanger 17.06 (B3; drop 722 to the node blocks, bottom nodes r 140; Designer P2 re-check R1)
+  ring_side_kg: "ring.mass + supportbox.count * supportbox.mass + pinion.count * pinion.motor_mass + pinion.count * pinion.iris_motor_mass + 2 * pinion.count * pinion.mass + jackscrew.count * jackscrew.nut_mass + guide.count * guide.carriage_mass + 2 * pinion.count * pinion.stub_shaft_mass + 4 * pinion.count * pinion.bushing_mass + 2 * pinion.count * pinion.coupling_mass + stabilizer.mass + hanger.mass + park_pin.lug_mass + guard.mass + hood.mass + camera.mass + hanger.end_fitting_mass + hanger.top_node_mass"   # 47.35 kg at 2.R R1s fix pass (47.3482 MEASURED); 40.92 kg at 2.R R1 (40.9162); was 36.17 kg (36.165): W less drill.mass; the stall-down force on the iris mesh and race is 3 F_stall + this weight (Loftsman 1.5 (a) 3; Systems Engineer 1.5 (a) 1.3)
   g: 9.81
   lateral:
     load: stabilizer.lateral_tip_load      # 100 N at the tip (Quinn gameplan Detail 2 item 3(a), severing)
     lever: "ring.position_above_tip + ring.thickness / 2"   # tip to the carriage plane (ring mid-plane, rails at Design Note 37 B2): 846.5
     couple_per_screw: "stabilizer.lateral_tip_load * (ring.position_above_tip + ring.thickness / 2) / (1.5 * jackscrew.pitch_radius)"   # 275.28 N on the worst screw, rigid ring; premise: screw force taken without the carriage share (conservative for S3-2; carriage share up to 56 percent at park with rigid ears, S6-10 entry, Loftsman P2 re-check FIX 9)
-    couple_two_screw: "stabilizer.lateral_tip_load * (ring.position_above_tip + ring.thickness / 2) / jackscrew.pitch_radius"   # two-screw rule: W / 2 + M / r = 349.85 + 412.93 = 762.78 (margin 4.16) (Loftsman 1.5 (b) note 3)
+    couple_two_screw: "stabilizer.lateral_tip_load * (ring.position_above_tip + ring.thickness / 2) / jackscrew.pitch_radius"   # two-screw rule: W / 2 + M / r = 404.70 + 412.93 = 817.63 (margin 3.88 at W 82.51) (Loftsman 1.5 (b) note 3)
     premise: "the lateral case coexists with W and the 10 N m cutting torque only (severing); it is not combined with capture lift, retract with bind or the stall faults (Design Note 37 A8)"
   cases:
-    - {id: static, total: "W", direction: down, per_screw: 248.77, two_screw: 373.15, segment_below_nut: compression, kept_parts: 0, s3_2: true}
-    - {id: capture_lift, total: "W + liftload.core_mass_capture (10.4 kg)", direction: down, per_screw: 282.78, two_screw: 424.17, segment_below_nut: compression, kept_parts: 0, s3_2: true}
-    - {id: retract_bind, total: "W + liftload.f_bind", direction: down, per_screw: 348.77, cap: "F_stall per screw at liftmotor.holding_torque (409.44 at mu 0.15)", two_screw: 523.15, core: "never aboard on a retract (Design Note 46 addendum 2 (f))", limit: "firmware retract current limit set and checked at liftload.retract_limit_mu (RPT retract_limit; Design Note 46 addendum 2 (e))", segment_below_nut: compression, kept_parts: 0, s3_2: true}
-    - {id: static_lateral, total: "W + lateral couple (100 N at the tip, W and T only)", direction: "down; the couple adds to the worst screw and lifts the opposite one", per_screw: 524.05, two_screw: 786.08, tension_per_screw: 26.52, segment_below_nut: "compression (worst screw) and tension (opposite screw, W / 3 - couple = -26.52)", kept_parts: 0, s3_2: true, s3_1: true, premise: "Design Note 37 A8 (load_cases.lateral.premise); both flags legal while the couple exceeds W / 3 (Systems Engineer 1.5 (b) FIX 11); the tension leg crosses the 0.05 nut play"}
-    - {id: stall_down, total: "3 F_stall at liftmotor.holding_torque", direction: "down into an obstruction under the tip (lift motors driving down at stall, full current); the screws push the ring down, the obstruction pushes the cutter up", per_screw: "409.44 / 333.33 (mu 0.15 / 0.20)", segment_below_nut: tension, s3_1: true, kept_parts: "3 F_stall + W = 1974.63 / 1746.29 (core, core seat, collet, receiver, base plate; compression); each capture lands on the three pads at full current (Design Note 47 addendum (d))", iris_mesh_race: "3 F_stall + ring-side weight = 1629.71 / 1401.37 (543.24 / 467.12 per iris pinion)"}
-    - {id: stall_up, total: "3 F_stall at liftmotor.stall_torque_up (= liftmotor.holding_torque: homing at full current, D13 (ii))", torque: liftmotor.stall_torque_up, direction: "up into the top stop on the homing approach (homing runs to the top limit every run)", per_screw: "409.44 / 333.33 (mu 0.15 / 0.20)", segment_below_nut: compression, kept_parts: 0, s3_2: true, uplift: "receiver uplift while bound 3 F_stall - W = 482.01 (steel PSRU) / 566.87 (CF-PC drill) at mu 0.15"}
+    - {id: static, total: "W", direction: down, per_screw: 269.80, two_screw: 404.70, segment_below_nut: compression, kept_parts: 0, s3_2: true}
+    - {id: capture_lift, total: "W + liftload.core_mass_capture (10.4 kg)", direction: down, per_screw: 303.81, two_screw: 455.71, segment_below_nut: compression, kept_parts: 0, s3_2: true}
+    - {id: retract_bind, total: "W + liftload.f_bind", direction: down, per_screw: 369.80, cap: "F_stall per screw at liftmotor.holding_torque (409.44 at mu 0.15)", two_screw: 554.70, core: "never aboard on a retract (Design Note 46 addendum 2 (f))", limit: "firmware retract current limit set and checked at liftload.retract_limit_mu (RPT retract_limit; Design Note 46 addendum 2 (e))", segment_below_nut: compression, kept_parts: 0, s3_2: true}
+    - {id: static_lateral, total: "W + lateral couple (100 N at the tip, W and T only)", direction: "down; the couple adds to the worst screw and lifts the opposite one", per_screw: 545.09, two_screw: 817.63, tension_per_screw: 5.48, segment_below_nut: "compression (worst screw) and tension (opposite screw, W / 3 - couple = -5.48)", kept_parts: 0, s3_2: true, s3_1: true, premise: "Design Note 37 A8 (load_cases.lateral.premise); both flags legal while the couple exceeds W / 3 (Systems Engineer 1.5 (b) FIX 11); the tension leg crosses the 0.05 nut play"}
+    - {id: stall_down, total: "3 F_stall at liftmotor.holding_torque", direction: "down into an obstruction under the tip (lift motors driving down at stall, full current); the screws push the ring down, the obstruction pushes the cutter up", per_screw: "409.44 / 333.33 (mu 0.15 / 0.20)", segment_below_nut: tension, s3_1: true, kept_parts: "3 F_stall + W = 2037.72 / 1809.39 (core, core seat, collet, receiver, base plate; compression); each capture lands on the three pads at full current (Design Note 47 addendum (d))", iris_mesh_race: "3 F_stall + ring-side weight = 1692.80 / 1464.47 (564.27 / 488.16 per iris pinion)"}
+    - {id: stall_up, total: "3 F_stall at liftmotor.stall_torque_up (= liftmotor.holding_torque: homing at full current, D13 (ii))", torque: liftmotor.stall_torque_up, direction: "up into the top stop on the homing approach (homing runs to the top limit every run)", per_screw: "409.44 / 333.33 (mu 0.15 / 0.20)", segment_below_nut: compression, kept_parts: 0, s3_2: true, uplift: "receiver uplift while bound 3 F_stall - W = 418.91 (steel PSRU) / 503.77 (CF-PC drill) at mu 0.15"}
   retired: [{id: cut, reason: "1000 N cut case retired (precast cores, no drilling; Quinn 12.1 R2a); loads.axial_design is not read (Design Note 37 A3; params key to the Step 4 list)"}]
   source: "gameplan detail 1.3 load cases; Design Note 37 A3, A4, A8, A9, B3, C2; Loftsman 1.5 (a) sections 2, 3; Systems Engineer 1.5 (a) sections 1.3, 2; Sean STOP S3-A, Design Notes 31 (F_bind 300 N, SF 3, masses ASSUMED)"
 
@@ -178,7 +181,7 @@ s3_checks:
     stall: {lead_angle: 'atand(jackscrew.lead / (pi * jackscrew.mean_diameter))', torque: liftmotor.holding_torque, torque_up: liftmotor.stall_torque_up, torque_note: 'stall_up reads torque_up, equal to torque since homing runs at full current (Design Note 46 addendum (a), D13 (ii); was the 0.45 cap, Sean 1A); stall_up at holding reads 7.76, above SF 3; cap_key asserts the equality; retract cap and stall_down read torque', lead: jackscrew.lead, starts: jackscrew.starts, mean_diameter: jackscrew.mean_diameter, mu: jackscrew.thread_mu, half_angle: jackscrew.thread_half_angle, governing: "mu low end (largest F_stall)"}
     cap_key: {key: liftmotor.stall_torque_up, relation: equal, rule: "present in the overlay and equal to liftmotor.holding_torque (homing at full current, 0.6 = 0.6); a failure reads 'stall_up cap'", Z: "overlay as filed (0.6, expr liftmotor.holding_torque)", B: ["key absent (S3-2-B3)", "key set to 0.45, the withdrawn homing cap (S3-2-B5)"], basis: "Design Note 46 addendum (a), D13 (ii) (2.R R1; was 'below holding', Sean 1A); it sets the stall-up band (999.98 to 1228.32 N), the top-stop load 409.44 N per screw and the receiver uplift; reader in checks_s3.s3_2"}
     rule: "P_cr = pi^2 E I / (K L)^2, I = pi d_r^4 / 64; pass when P_cr / F >= sf for every case at the per-screw force; retract capped at F_stall per screw; and cap_key holds"
-    expected: {P_cr_N: 3175.6, least_margin: "6.06 (static_lateral), pass SF 3 (Tr14x3, d3 10.5, Sean 2E; W 76.08 kg at 2.R R1; stall_up at full current, D13 (ii)); self-locking: lead angle 4.37 deg against friction angle 8.83 deg", margins: {static: 12.77, capture_lift: 11.23, retract_bind: 9.11, static_lateral: 6.06, stall_up: 7.76}}
+    expected: {P_cr_N: 3175.6, least_margin: "5.83 (static_lateral), pass SF 3 (Tr14x3, d3 10.5, Sean 2E; W 82.51 kg at the 2.R R1s fix pass, Design Note 47 addendum 4 (n); stall_up at full current, D13 (ii)); self-locking: lead angle 4.37 deg against friction angle 8.83 deg", margins: {static: 11.77, capture_lift: 10.45, retract_bind: 8.59, static_lateral: 5.83, stall_up: 7.76}}
     source: "[DN23]; Design Notes 31 (SF 3, K 0.7 credit, F_bind 300 N); inputs ASSUMED"
   S3-3:
     form: local_segment                  # Design Note 37 B1 (1.5 (b)): was cross_record (1.3 open O11)
@@ -203,7 +206,9 @@ chains:
     - {pair: [collet, receiver], kind: face, face: {z: receiver_floor, side: collet foot on the receiver floor (stall down)}, certifiers: ["S3 receiver|collet"]}
     - {pair: [receiver, base_plate], kind: face, certifiers: ["S3 base_plate|receiver"], note: "shoulder underside on the plate top (Design Notes 32)"}
     - {pair: [base_plate, base_frame], kind: face_record, certifiers: ["declared: off the section plane (Designer 1.3 (a) Correction 8); S6-5 reads the S1 / S2 record contact"]}
-    - {pair: [base_frame, frame_upper_c], kind: fastened, certifiers: ["S3 base_frame|frame_upper_c"]}
+    - {pair: [base_frame, foot_bolt_c], kind: declared, certifiers: ["declared: slot-8 M8 nuts in the rail top slots, off the plane (x +-60, +-90; Design Note 47 addendum 3 (i))"]}
+    - {pair: [foot_bolt_c, foot_plate_c], kind: declared, certifiers: ["declared: 12 x M8 heads on the foot plate c top, off the plane (S2 plan, S6 inset)"]}
+    - {pair: [foot_plate_c, frame_upper_c], kind: one_body, certifiers: ["S3 foot_plate_c|frame_upper_c"], note: "tube welded on the foot plate c"}
     - {pair: [frame_upper_c, bracket_anchor_c], kind: fastened, certifiers: ["S3 bracket_anchor_c|frame_upper_c"]}
     - {pair: [bracket_anchor_c, anchor_c], kind: fastened, certifiers: ["S3 anchor_c|bracket_anchor_c"]}
     - {pair: [anchor_c, anchor_bearing_c], kind: face, certifiers: ["S3 anchor_c|anchor_bearing_c"], face: "cover underside on the upper outer race, jackscrew.anchor_bearing_z + jackscrew.anchor_bearing_width, stall down", note: "lifting cases bear on the block shoulder"}
@@ -255,9 +260,9 @@ reported_items:
   - {id: f_stall, text: "F_stall total and per screw, both directions, mu range", source: "liftmotor.holding_torque, jackscrew.lead, mean_diameter, thread_mu, thread_half_angle", needs_drawing: false}
   - {id: wob_max, text: "stall-down obstruction force 3 F_stall + W per mu, with Quinn's 933 N (3 x 311 at eta 0.33, mu 0.147 on Tr14x3) below the stall-up band, equal to the stall-down band since homing runs at full current (999.98 to 1228.32; D13 (ii)); was 11.76 N above the stall-up band at the 0.45 cap (749.99 to 921.24) (Design Note 37 A9; Systems Engineer P2 re-check N1); id kept for RPT continuity, loads.axial_design not read (A3)", source: "F_stall, W (load_cases.W_kg)", needs_drawing: false}
   - {id: lift_torque, text: "motor torque per screw for static W and for capture lift, against liftmotor.holding_torque (NEMA 17 about 0.6 N m, Design Note 37 C2); the speed basis is lift_pullout", source: "load_cases, jackscrew.lead, eta over thread_mu", needs_drawing: false}
-  - {id: lift_pullout, text: "loaded lift at liftload.lift_speed_loaded (liftload.lift_rpm_loaded rpm): torque per screw, capture lift, at each end of thread_mu, at W; required pull-out = the larger, as N m and as percent of liftmotor.holding_torque; liftmotor.pullout_torque_loaded and margin (pull-out / required) when the curve is read, else 'curve not read (Step 2 row)'; empty-ring rapid at liftload.rapid_speed: static torque per screw and percent of holding (at W 76.08, 2.R R1: 0.509 N m, 84.8 percent at mu 0.20, 0.414 at mu 0.15; rapid 0.365 / 0.448, 61 / 75 percent, the rapid threshold 0.448 N m ruled at Design Note 47 addendum (c); DERIVED; was 0.481 / 80.2 at W 71.32)", source: "load_cases (W_kg, capture_lift), jackscrew.lead, mean_diameter, thread_mu, thread_half_angle; liftload.lift_speed_loaded, rapid_speed; liftmotor.holding_torque, pullout_torque_loaded (enters with the curve read); Design Note 37 addendum after P2f; Systems Engineer P2 re-check section 4", needs_drawing: false}
+  - {id: lift_pullout, text: "loaded lift at liftload.lift_speed_loaded (liftload.lift_rpm_loaded rpm): torque per screw, capture lift, at each end of thread_mu, at W; required pull-out = the larger, as N m and as percent of liftmotor.holding_torque; liftmotor.pullout_torque_loaded and margin (pull-out / required) when the curve is read, else 'curve not read (Step 2 row)'; empty-ring rapid at liftload.rapid_speed: static torque per screw and percent of holding (at W 82.51, 2.R R1s fix pass: 0.547 N m, 91.1 percent at mu 0.20, 0.445 at mu 0.15; rapid 0.395 / 0.486, 66 / 81 percent, the rapid threshold 0.486 N m ruled at Design Note 47 addendum 4 (n); DERIVED; was 0.509 / 84.8 and threshold 0.448 at W 76.08, 0.481 / 80.2 at W 71.32)", source: "load_cases (W_kg, capture_lift), jackscrew.lead, mean_diameter, thread_mu, thread_half_angle; liftload.lift_speed_loaded, rapid_speed; liftmotor.holding_torque, pullout_torque_loaded (enters with the curve read); Design Note 37 addendum after P2f; Systems Engineer P2 re-check section 4", needs_drawing: false}
   - {id: kept_axial, text: "axial force in collet (core seat), receiver, base plate in the stall-down fault, 3 F_stall + W per mu (N5); the holder is outside the route (Topologist TP1.3-10 (a)); the 1000 N cut is retired (Design Note 37 A3)", source: "F_stall + W (load_cases)", needs_drawing: false}
-  - {id: retract_limit, text: "retract with bind, no core aboard (Design Note 46 addendum 2 (f)): per-screw force (W + liftload.f_bind) / 3, torque to free it at each end of thread_mu, the retract current limit band at liftload.retract_limit_mu (from that torque to liftmotor.holding_torque), the mu up to which full current frees F_bind, and the bind freed at full current per mu (Step 2 R2-16i; ruled at W 76.08: band 0.511 to 0.6 N m, mu limit 0.188, model read against 0.628 N m, Design Note 47 addendum (c))", source: "load_cases (W_kg), liftload.f_bind, liftload.retract_limit_mu, liftmotor.holding_torque, jackscrew.lead, mean_diameter, thread_mu, thread_half_angle", needs_drawing: false}
+  - {id: retract_limit, text: "retract with bind, no core aboard (Design Note 46 addendum 2 (f)): per-screw force (W + liftload.f_bind) / 3, torque to free it at each end of thread_mu, the retract current limit band at liftload.retract_limit_mu (from that torque to liftmotor.holding_torque), the mu up to which full current frees F_bind, and the bind freed at full current per mu (Step 2 R2-16i; ruled at W 82.51: band 0.542 to 0.6 N m, mu limit 0.174, model read against 0.666 N m, Design Note 47 addendum 4 (n); was 0.511, 0.188, 0.628 at W 76.08, addendum (c))", source: "load_cases (W_kg), liftload.f_bind, liftload.retract_limit_mu, liftmotor.holding_torque, jackscrew.lead, mean_diameter, thread_mu, thread_half_angle", needs_drawing: false}
   - {id: backdrive, text: "lead angle against friction angle, back-drive efficiency", source: "jackscrew.lead, mean_diameter, thread_mu, thread_half_angle", needs_drawing: false}
   - {id: screw_share, text: "per-screw (load / 3) and two-screw (load / 2) force per case", source: "load_cases", needs_drawing: false}
   - {id: tension_segment, text: "screw length in tension below the nut per S1 pose in the stall-down fault", source: "drawn anchor bearing line (anchor_bearing_c:line) and check_stack nut_z per pose", needs_drawing: true}
@@ -282,7 +287,7 @@ not_drawn:
   - {part: "+X wing of the wing nut", omit: off_plane, x: [["wingnut.body_od / 2", "wingnut.span / 2"]], reason: "in front of the plane (x > 0), cut away; the -X wing is drawn beyond, hidden (Designer P3a O3, FIX 5 b; as s4_spec.yaml)"}
   - {part: "front nut shoulder screw", omit: off_plane, x: [["ring.nut_screw_pcd / 2 * sind(60) - ring.nut_screw_head_d / 2", "ring.nut_screw_pcd / 2 * sind(60) + ring.nut_screw_head_d / 2"]], x_source: "PCD 32 at +60 deg from the outboard radial, head D10 (Topologist TP1.3-12)", reason: "x +13.86, in front of the plane (cut away); leaf ring.nut_screw"}
   - {part: "rear nut shoulder screw", omit: deferred, owner: "Step 4c (nut housing model, ring.nut_screw); the convention kept at 2.R (Designer 2.R R0 1.12 (c); Step 2 R2-18c)", reason: "x -13.86, beyond the plane inside the 60 band: by the stated convention the inboard screw (row nut_screws_c) stands for the set of three; head D10 behind the screw and nut outline adds no reading (Designer 1.3 (h) r2 item 5)"}
-  - {part: gear-guard segment 1, omit: deferred, owner: 'The Designer (band end at theta 105 reaches x -44.5, inside the 60 band: a beyond row with the lid geometry at the 2.R S3 drawing pass; lid z_F frame not on file, Designer 2.R R0 1.5)', reason: 'between the boxes at 90 / 210; drawn in the plan inset'}
+  - {part: gear-guard segment 1, omit: deferred, owner: 'The Designer (band end at theta 105 reaches x -44.5, inside the 60 band: a beyond row with the lid geometry at the 2.R S3 drawing pass; lid values on file, Designer 2.R R1s FIX 4, R1d 5; band end at theta 104.48 after FIX 1)', reason: 'between the boxes at 90 / 210; drawn in the plan inset'}
   - {part: gear-guard segment 3, omit: off_plane, rows: [gear_guard_3], reason: 'between the boxes at 330 / 90, in front of the plane (x > 0); drawn in the plan inset; segment 2 is cut at theta 270'}
   - {part: coupling sleeves a and b, omit: off_plane, rows: [coupling_sleeve_a, coupling_sleeve_b], reason: 'with the screw a and b sets, off the plane'}
   - {part: 'park pin, lug and block', omit: off_plane, rows_s2: [park_pin_lug, park_pin_block, park_pin], reason: 'at member a, off the plane (Designer 2.R R0 1.4)'}
@@ -290,6 +295,9 @@ not_drawn:
 figure_note: "Not drawn: gear-guard segment 1 (beyond, deferred to the drawing pass); gear-guard segment 3 (in front of the plane); coupling sleeves a and b; park pin, lug and block (member a); foot plates and bolts a, b; screw a set (beyond); screw b set (in front); pinions a and b, iris pinions a and b, support boxes a and b; NEMA 23 a and b, NEMA 17 a and b; profile rails, carriages, ring ears, steel-tube column tops and tie plate (cropped above member c); descent-stop pad and post, descent arm (beyond); descent pads, posts and arms b and c (off the plane); home switch c body and home-switch bracket (hidden; lever drawn); base-frame end members and plate supports; front M3 standoffs; front nut shoulder screw (cut away); rear nut shoulder screw (the inboard screw stands for the set); receiver shoulder bolts 4 x M5 (off the plane, PCD 180); receiver spigot below the plate top (S4-a); +X wing of the wing nut (cut away); race, iris flange, rod, stub shafts, bushings, couplings, stabilizer rollers, hanger (S6). Iris and spider-to-inner-barrel joint: other developer (Quinn note 7). Hatch: aluminium, extrusion, steel, brass, plastic (legend)."
 
 part_list:
+  - {part: "gear-guard segment 2 (cut at theta 270)", row: gear_guard_2}
+  - {part: "coupling sleeve c (cut, two walls)", row: coupling_sleeve_c}
+  - {part: "foot plate c under member c (cut)", row: foot_plate_c}
   - {part: "base frame rails (cut across, slot notches, centre bore lines)", row: base_frame}
   - {part: "base plate with spigot-hole gap", row: base_plate}
   - {part: "receiver, collet, core seat, holder, wing nut (-X wing hidden, sweep lines), PTFE washer, collar, capture core", row: "receiver, collet, core_seat, holder, wingnut (sub-artist wing), wingnut_sweep, washer, collar, core_750"}
@@ -402,7 +410,7 @@ features:
     - [-(frame.support_x - profile.width / 2), icd.footprint_y / 2 - profile.width]
     - [-(frame.support_x + profile.width / 2), icd.footprint_y / 2 - profile.width]
   neighbours:
-  - {id: frame_upper_c, class: C, source: member c foot on the -Y rail top (z_A 0) inside base.column_notch (Design Notes 27); S3 certifies it in section (S3-3)}
+  - {id: frame_upper_c, class: F, source: 'member c stands on foot plate c 22 above the rail top; the foot plate c bolts lie off the plane (x +-60, +-90), certified by S2 / S6 (Design Note 47 addendum 3 (i))'}
   - {id: base_plate, class: F, source: 'contact off the plane (rails beyond the notch, supports): at x = 0 the plate stops 5 inboard of each rail; certified by S1/S2 (Designer 1.3 (a) Correction 8; Loftsman 1.3 (b) FIX 5)'}
   sense: []
   chain: [axial]
@@ -1488,16 +1496,16 @@ features:
   hatch: extrusion
 - id: frame_upper_c
   name: screw frame member on the rail
-  shape: 'steel tube 60 x 60 x 4 column c cut lengthwise at its centre: walls u -304 to -300 and -248 to -244, steel hatch, on the -Y rail top (as S6 frame_upper_c; Designer P6j-des)'
+  shape: 'steel tube 60 x 60 x 4 column c cut lengthwise at its centre: walls u -304 to -300 and -248 to -244, steel hatch, on foot plate c over the column notch (as S6 frame_upper_c; Designer P6j-des; Design Note 47 addendum 3 (i))'
   kind: prism
   axis: Z
   projection: rectangle
-  keys: [frame_upper.radius, frame_upper.member_length_rail, frame_upper.member_wall, frame_upper.orientation, frame_upper.foot, profile.width, jackscrew.angle, base.column_notch, base.column_notch_x]
-  z_rule: {z_min: 0, z_max: frame_upper.member_length_rail}
+  keys: [frame_upper.radius, frame_upper.member_length_rail, frame_upper.member_wall, frame_upper.orientation, frame_upper.foot, frame_upper.foot_plate_thickness, base.plate_thickness, profile.width, jackscrew.angle, base.column_notch, base.column_notch_x]
+  z_rule: {z_min: base.plate_thickness + frame_upper.foot_plate_thickness, z_max: frame_upper.member_length_rail}
   place: {r_in: frame_upper.radius - profile.width / 2, r_out: frame_upper.radius + profile.width / 2, theta: 'jackscrew.angle[2]', half_width: profile.width / 2, footprint: radial}
-  label: {text: 'column c steel tube 60 x 60 x 4 on the rail top in the notch, length', key: frame_upper.member_length_rail, fmt: .0f}
+  label: {text: 'column c steel tube 60 x 60 x 4 on foot plate c over the notch, length', key: frame_upper.member_length_rail, expr: 'frame_upper.member_length_rail - base.plate_thickness - frame_upper.foot_plate_thickness', fmt: .1f}
   neighbours:
-  - {id: base_frame, class: C, source: member c foot on the -Y rail top inside base.column_notch (S2 r5 z-contact; Design Notes 27)}
+  - {id: foot_plate_c, class: C, source: member c tube welded on foot plate c (Design Note 47 addendum 3 (i))}
   sense:
   - {pred: mirror_about_radial, axes: inset_plan, source: 'Topologist 1.3 (c) P5T FIX 6 (P6 declaration)'}
   - {pred: azimuth, expr: 'jackscrew.angle[2]', tol_deg: 0.1}
@@ -1509,9 +1517,31 @@ features:
   section_class: cut
   projection_by_axes: {section: rectangle, inset_plan: rectangle}
   section_u:   # P6j-des: steel tube walls as S6
-  - [-(frame_upper.radius + profile.width / 2), -(frame_upper.radius + profile.width / 2 - frame_upper.member_wall), 0, frame_upper.member_length_rail]
-  - [-(frame_upper.radius - profile.width / 2 + frame_upper.member_wall), -(frame_upper.radius - profile.width / 2), 0, frame_upper.member_length_rail]
+  - [-(frame_upper.radius + profile.width / 2), -(frame_upper.radius + profile.width / 2 - frame_upper.member_wall), base.plate_thickness + frame_upper.foot_plate_thickness, frame_upper.member_length_rail]
+  - [-(frame_upper.radius - profile.width / 2 + frame_upper.member_wall), -(frame_upper.radius - profile.width / 2), base.plate_thickness + frame_upper.foot_plate_thickness, frame_upper.member_length_rail]
   hatch: steel
+- id: foot_plate_c
+  name: member foot plate c
+  shape: 'steel foot plate c 220 x 130 x 10 cut at x = 0: u -304 to -174, z_A 12 to 22, on the base plate top bridging the column notch; 12 x M8 off the plane (x +-60, +-90, +-97) (Design Note 47 addendum 3 (i) ''12 x M8 bridging (Rec.)''; Designer 2.R R1d (research/sean/cr_scratch/step2_designer_rvalues.md) 1)'
+  kind: plate
+  axis: null
+  projection: rectangle
+  keys: [frame_upper.radius, profile.width, frame_upper.foot_c_plate_x, frame_upper.foot_c_plate_y, frame_upper.foot_plate_thickness, base.plate_thickness]
+  z_rule: {z_min: base.plate_thickness, z_max: base.plate_thickness + frame_upper.foot_plate_thickness}
+  label: null
+  neighbours:
+  - {id: base_plate, class: C, source: 'foot plate c on the base plate top beside the notch (u -239 to -174)'}
+  - {id: frame_upper_c, class: C, source: tube welded on the foot plate c}
+  - {id: base_frame, class: F, source: 'fastened off the plane: 12 x M8 into the rail and plate-support slots at x +-60, +-90, +-97; certified by S2 (plan) and S6 (inset) (Design Note 47 addendum 3 (i))'}
+  sense: []
+  chain: [axial]
+  moves: false
+  axes: [section]
+  section_class: cut
+  section_u:
+  - ['-(frame_upper.radius + profile.width / 2)', '-(frame_upper.radius + profile.width / 2) + frame_upper.foot_c_plate_y', base.plate_thickness, base.plate_thickness + frame_upper.foot_plate_thickness]
+  hatch: steel
+  hatch_variant: alt   # 2.R R1s: foot_plate_c|frame_upper_c cut at gap 0 (adjacency lint, K8-Z14; Designer P3a FIX 2)
 - id: liftmotor_c
   name: NEMA 17 lift motor
   shape: 'NEMA 17 cut through its axis: body 42 x 48 (z 181 to 229 at liftmotor.coupling_length 36), pilot (row liftmotor_pilot_c), shaft (row liftmotor_shaft_c) up into the coupling, hung on four M3 standoffs 36 long from the block underside; 42 square dashed under the block in the inset (Designer 1.3 (a) section 7)'
@@ -2047,19 +2077,19 @@ features:
 
 - id: gear_guard_1
   name: gear guard segment
-  shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[0] and pinion.angle[1], ends fastened to the box side plates; chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
+  shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[0] and pinion.angle[1], each end 10 outboard of the pinion envelope (t +-43), closed to its box by a radial return wall and a steel angle on the side-plate outer face (guard.return_wall, guard.end_angle; Designer 2.R R1s FIX 1, R1d 5); chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
   kind: plate
   axis: null
   projection: trapezoid   # 2.R R1b: chord pieces in plan
-  keys: [guard.band_r_in, guard.band_r_out, guard.band_height, supportbox.half_width, pinion.angle, guard.mass, guard.material]
+  keys: [guard.band_r_in, guard.band_r_out, guard.band_height, pinion.outer_diameter, guard.end_gap, guard.return_wall, guard.end_angle, pinion.angle, guard.mass, guard.material]
   z_rule: {z_min: ring_top, z_max: ring_top + guard.band_height}
   plan_poly:
-  - - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[0]) - (supportbox.half_width) * sind(pinion.angle[0])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[0]) + (supportbox.half_width) * cosd(pinion.angle[0])']
-    - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[0]) - (supportbox.half_width) * sind(pinion.angle[0])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[0]) + (supportbox.half_width) * cosd(pinion.angle[0])']
-    - ['guard.band_r_out * cosd(pinion.angle[0] + 15)', 'guard.band_r_out * sind(pinion.angle[0] + 15)']
-    - ['guard.band_r_in * cosd(pinion.angle[0] + 15)', 'guard.band_r_in * sind(pinion.angle[0] + 15)']
-  - - ['guard.band_r_in * cosd(pinion.angle[0] + 15)', 'guard.band_r_in * sind(pinion.angle[0] + 15)']
-    - ['guard.band_r_out * cosd(pinion.angle[0] + 15)', 'guard.band_r_out * sind(pinion.angle[0] + 15)']
+  - - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[0]) - ((pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[0])', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[0]) + ((pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[0])']
+    - ['(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[0]) - ((pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[0])', '(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[0]) + ((pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[0])']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 20)', 'guard.band_r_out * sind(pinion.angle[0] + 20)']
+    - ['guard.band_r_in * cosd(pinion.angle[0] + 20)', 'guard.band_r_in * sind(pinion.angle[0] + 20)']
+  - - ['guard.band_r_in * cosd(pinion.angle[0] + 20)', 'guard.band_r_in * sind(pinion.angle[0] + 20)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 20)', 'guard.band_r_out * sind(pinion.angle[0] + 20)']
     - ['guard.band_r_out * cosd(pinion.angle[0] + 25)', 'guard.band_r_out * sind(pinion.angle[0] + 25)']
     - ['guard.band_r_in * cosd(pinion.angle[0] + 25)', 'guard.band_r_in * sind(pinion.angle[0] + 25)']
   - - ['guard.band_r_in * cosd(pinion.angle[0] + 25)', 'guard.band_r_in * sind(pinion.angle[0] + 25)']
@@ -2092,12 +2122,12 @@ features:
     - ['guard.band_r_in * cosd(pinion.angle[0] + 95)', 'guard.band_r_in * sind(pinion.angle[0] + 95)']
   - - ['guard.band_r_in * cosd(pinion.angle[0] + 95)', 'guard.band_r_in * sind(pinion.angle[0] + 95)']
     - ['guard.band_r_out * cosd(pinion.angle[0] + 95)', 'guard.band_r_out * sind(pinion.angle[0] + 95)']
-    - ['guard.band_r_out * cosd(pinion.angle[0] + 105)', 'guard.band_r_out * sind(pinion.angle[0] + 105)']
-    - ['guard.band_r_in * cosd(pinion.angle[0] + 105)', 'guard.band_r_in * sind(pinion.angle[0] + 105)']
-  - - ['guard.band_r_in * cosd(pinion.angle[0] + 105)', 'guard.band_r_in * sind(pinion.angle[0] + 105)']
-    - ['guard.band_r_out * cosd(pinion.angle[0] + 105)', 'guard.band_r_out * sind(pinion.angle[0] + 105)']
-    - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[1]) - (-supportbox.half_width) * sind(pinion.angle[1])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[1]) + (-supportbox.half_width) * cosd(pinion.angle[1])']
-    - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[1]) - (-supportbox.half_width) * sind(pinion.angle[1])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[1]) + (-supportbox.half_width) * cosd(pinion.angle[1])']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 100)', 'guard.band_r_out * sind(pinion.angle[0] + 100)']
+    - ['guard.band_r_in * cosd(pinion.angle[0] + 100)', 'guard.band_r_in * sind(pinion.angle[0] + 100)']
+  - - ['guard.band_r_in * cosd(pinion.angle[0] + 100)', 'guard.band_r_in * sind(pinion.angle[0] + 100)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 100)', 'guard.band_r_out * sind(pinion.angle[0] + 100)']
+    - ['(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[1]) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[1])', '(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[1]) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[1])']
+    - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[1]) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[1])', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[1]) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[1])']
   label: null
   neighbours: []   # 2.R R1b: the ring is not drawn in the plan inset; band|ring C is judged in S1, S2 and S6
   sense: []
@@ -2107,19 +2137,19 @@ features:
 
 - id: gear_guard_2
   name: gear guard segment
-  shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[1] and pinion.angle[2], ends fastened to the box side plates; chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
+  shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[1] and pinion.angle[2], each end 10 outboard of the pinion envelope (t +-43), closed to its box by a radial return wall and a steel angle on the side-plate outer face (guard.return_wall, guard.end_angle; Designer 2.R R1s FIX 1, R1d 5); chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
   kind: plate
   axis: null
   projection: rectangle
-  keys: [guard.band_r_in, guard.band_r_out, guard.band_height, supportbox.half_width, pinion.angle, guard.mass, guard.material]
+  keys: [guard.band_r_in, guard.band_r_out, guard.band_height, pinion.outer_diameter, guard.end_gap, guard.return_wall, guard.end_angle, pinion.angle, guard.mass, guard.material]
   z_rule: {z_min: ring_top, z_max: ring_top + guard.band_height}
   plan_poly:
-  - - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[1]) - (supportbox.half_width) * sind(pinion.angle[1])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[1]) + (supportbox.half_width) * cosd(pinion.angle[1])']
-    - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[1]) - (supportbox.half_width) * sind(pinion.angle[1])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[1]) + (supportbox.half_width) * cosd(pinion.angle[1])']
-    - ['guard.band_r_out * cosd(pinion.angle[1] + 15)', 'guard.band_r_out * sind(pinion.angle[1] + 15)']
-    - ['guard.band_r_in * cosd(pinion.angle[1] + 15)', 'guard.band_r_in * sind(pinion.angle[1] + 15)']
-  - - ['guard.band_r_in * cosd(pinion.angle[1] + 15)', 'guard.band_r_in * sind(pinion.angle[1] + 15)']
-    - ['guard.band_r_out * cosd(pinion.angle[1] + 15)', 'guard.band_r_out * sind(pinion.angle[1] + 15)']
+  - - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[1]) - ((pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[1])', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[1]) + ((pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[1])']
+    - ['(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[1]) - ((pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[1])', '(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[1]) + ((pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[1])']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 20)', 'guard.band_r_out * sind(pinion.angle[1] + 20)']
+    - ['guard.band_r_in * cosd(pinion.angle[1] + 20)', 'guard.band_r_in * sind(pinion.angle[1] + 20)']
+  - - ['guard.band_r_in * cosd(pinion.angle[1] + 20)', 'guard.band_r_in * sind(pinion.angle[1] + 20)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 20)', 'guard.band_r_out * sind(pinion.angle[1] + 20)']
     - ['guard.band_r_out * cosd(pinion.angle[1] + 25)', 'guard.band_r_out * sind(pinion.angle[1] + 25)']
     - ['guard.band_r_in * cosd(pinion.angle[1] + 25)', 'guard.band_r_in * sind(pinion.angle[1] + 25)']
   - - ['guard.band_r_in * cosd(pinion.angle[1] + 25)', 'guard.band_r_in * sind(pinion.angle[1] + 25)']
@@ -2152,12 +2182,12 @@ features:
     - ['guard.band_r_in * cosd(pinion.angle[1] + 95)', 'guard.band_r_in * sind(pinion.angle[1] + 95)']
   - - ['guard.band_r_in * cosd(pinion.angle[1] + 95)', 'guard.band_r_in * sind(pinion.angle[1] + 95)']
     - ['guard.band_r_out * cosd(pinion.angle[1] + 95)', 'guard.band_r_out * sind(pinion.angle[1] + 95)']
-    - ['guard.band_r_out * cosd(pinion.angle[1] + 105)', 'guard.band_r_out * sind(pinion.angle[1] + 105)']
-    - ['guard.band_r_in * cosd(pinion.angle[1] + 105)', 'guard.band_r_in * sind(pinion.angle[1] + 105)']
-  - - ['guard.band_r_in * cosd(pinion.angle[1] + 105)', 'guard.band_r_in * sind(pinion.angle[1] + 105)']
-    - ['guard.band_r_out * cosd(pinion.angle[1] + 105)', 'guard.band_r_out * sind(pinion.angle[1] + 105)']
-    - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[2]) - (-supportbox.half_width) * sind(pinion.angle[2])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[2]) + (-supportbox.half_width) * cosd(pinion.angle[2])']
-    - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[2]) - (-supportbox.half_width) * sind(pinion.angle[2])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[2]) + (-supportbox.half_width) * cosd(pinion.angle[2])']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 100)', 'guard.band_r_out * sind(pinion.angle[1] + 100)']
+    - ['guard.band_r_in * cosd(pinion.angle[1] + 100)', 'guard.band_r_in * sind(pinion.angle[1] + 100)']
+  - - ['guard.band_r_in * cosd(pinion.angle[1] + 100)', 'guard.band_r_in * sind(pinion.angle[1] + 100)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 100)', 'guard.band_r_out * sind(pinion.angle[1] + 100)']
+    - ['(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[2]) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[2])', '(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[2]) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[2])']
+    - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[2]) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[2])', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[2]) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[2])']
   label: null
   neighbours:
   - {id: ring, class: C, g_min: 0, source: band on the ring top face, kind: fastened}
@@ -2177,19 +2207,19 @@ features:
 
 - id: gear_guard_3
   name: gear guard segment
-  shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[2] and pinion.angle[0], ends fastened to the box side plates; chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
+  shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[2] and pinion.angle[0], each end 10 outboard of the pinion envelope (t +-43), closed to its box by a radial return wall and a steel angle on the side-plate outer face (guard.return_wall, guard.end_angle; Designer 2.R R1s FIX 1, R1d 5); chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
   kind: plate
   axis: null
   projection: trapezoid   # 2.R R1b: chord pieces in plan
-  keys: [guard.band_r_in, guard.band_r_out, guard.band_height, supportbox.half_width, pinion.angle, guard.mass, guard.material]
+  keys: [guard.band_r_in, guard.band_r_out, guard.band_height, pinion.outer_diameter, guard.end_gap, guard.return_wall, guard.end_angle, pinion.angle, guard.mass, guard.material]
   z_rule: {z_min: ring_top, z_max: ring_top + guard.band_height}
   plan_poly:
-  - - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[2]) - (supportbox.half_width) * sind(pinion.angle[2])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[2]) + (supportbox.half_width) * cosd(pinion.angle[2])']
-    - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[2]) - (supportbox.half_width) * sind(pinion.angle[2])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[2]) + (supportbox.half_width) * cosd(pinion.angle[2])']
-    - ['guard.band_r_out * cosd(pinion.angle[2] + 15)', 'guard.band_r_out * sind(pinion.angle[2] + 15)']
-    - ['guard.band_r_in * cosd(pinion.angle[2] + 15)', 'guard.band_r_in * sind(pinion.angle[2] + 15)']
-  - - ['guard.band_r_in * cosd(pinion.angle[2] + 15)', 'guard.band_r_in * sind(pinion.angle[2] + 15)']
-    - ['guard.band_r_out * cosd(pinion.angle[2] + 15)', 'guard.band_r_out * sind(pinion.angle[2] + 15)']
+  - - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[2]) - ((pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[2])', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[2]) + ((pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[2])']
+    - ['(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[2]) - ((pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[2])', '(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[2]) + ((pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[2])']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 20)', 'guard.band_r_out * sind(pinion.angle[2] + 20)']
+    - ['guard.band_r_in * cosd(pinion.angle[2] + 20)', 'guard.band_r_in * sind(pinion.angle[2] + 20)']
+  - - ['guard.band_r_in * cosd(pinion.angle[2] + 20)', 'guard.band_r_in * sind(pinion.angle[2] + 20)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 20)', 'guard.band_r_out * sind(pinion.angle[2] + 20)']
     - ['guard.band_r_out * cosd(pinion.angle[2] + 25)', 'guard.band_r_out * sind(pinion.angle[2] + 25)']
     - ['guard.band_r_in * cosd(pinion.angle[2] + 25)', 'guard.band_r_in * sind(pinion.angle[2] + 25)']
   - - ['guard.band_r_in * cosd(pinion.angle[2] + 25)', 'guard.band_r_in * sind(pinion.angle[2] + 25)']
@@ -2222,12 +2252,12 @@ features:
     - ['guard.band_r_in * cosd(pinion.angle[2] + 95)', 'guard.band_r_in * sind(pinion.angle[2] + 95)']
   - - ['guard.band_r_in * cosd(pinion.angle[2] + 95)', 'guard.band_r_in * sind(pinion.angle[2] + 95)']
     - ['guard.band_r_out * cosd(pinion.angle[2] + 95)', 'guard.band_r_out * sind(pinion.angle[2] + 95)']
-    - ['guard.band_r_out * cosd(pinion.angle[2] + 105)', 'guard.band_r_out * sind(pinion.angle[2] + 105)']
-    - ['guard.band_r_in * cosd(pinion.angle[2] + 105)', 'guard.band_r_in * sind(pinion.angle[2] + 105)']
-  - - ['guard.band_r_in * cosd(pinion.angle[2] + 105)', 'guard.band_r_in * sind(pinion.angle[2] + 105)']
-    - ['guard.band_r_out * cosd(pinion.angle[2] + 105)', 'guard.band_r_out * sind(pinion.angle[2] + 105)']
-    - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[0] + 360) - (-supportbox.half_width) * sind(pinion.angle[0] + 360)', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[0] + 360) + (-supportbox.half_width) * cosd(pinion.angle[0] + 360)']
-    - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[0] + 360) - (-supportbox.half_width) * sind(pinion.angle[0] + 360)', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[0] + 360) + (-supportbox.half_width) * cosd(pinion.angle[0] + 360)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 100)', 'guard.band_r_out * sind(pinion.angle[2] + 100)']
+    - ['guard.band_r_in * cosd(pinion.angle[2] + 100)', 'guard.band_r_in * sind(pinion.angle[2] + 100)']
+  - - ['guard.band_r_in * cosd(pinion.angle[2] + 100)', 'guard.band_r_in * sind(pinion.angle[2] + 100)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 100)', 'guard.band_r_out * sind(pinion.angle[2] + 100)']
+    - ['(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[0] + 360) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[0] + 360)', '(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[0] + 360) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[0] + 360)']
+    - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[0] + 360) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[0] + 360)', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[0] + 360) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[0] + 360)']
   label: null
   neighbours: []   # 2.R R1b: the ring is not drawn in the plan inset; band|ring C is judged in S1, S2 and S6
   sense: []

@@ -16,6 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
+import re  # noqa: E402
 import math  # noqa: E402
 import check_stack  # noqa: E402
 import sketch_common as sc  # noqa: E402
@@ -551,6 +552,10 @@ def _s6_cert(ctx, link, text):
     kind = link.get("kind")
     if "stack park+overtravel" in text:
         return stack_stop_cert(ctx, x, y)
+    if "stack park " in text:
+        pr = _cert_pair(text) or (x, y)
+        why = stack_pin_issue(ctx.spec, ctx.P, ctx.stack, pr[0], pr[1])
+        return (why is None), (f"S6 stack park: {why}" if why else None)
     if link.get("all_of"):   # hexapod (Systems Engineer 1.5 (b) FIX 7): every strut closes at both nodes (node blocks not drawn)
         bad = [w for w in (_node_issue(ctx, s) for s in link["all_of"]) if w]
         return (not bad), ("S6 nodes: " + "; ".join(bad) if bad else None)
@@ -658,6 +663,48 @@ def stack_stop_cert(ctx, x, y):
     if abs(gap) > sc.TOL_Z or not plan:
         return False, f"S6 stack park+overtravel: {x} top + {ot:g} to {y} underside {gap:.2f}" + ("" if plan else " (not on one axis in plan)")
     return True, None
+
+
+def _pin_cfg(spec):
+    return ((spec.get("s6_checks") or {}).get("S6-14") or {}).get("pin") or {}
+
+
+def _s_extent(rec, ang):
+    """Extent of a plan_poly record along the member radial s at azimuth ang (deg): (s_min, s_max)."""
+    c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    vals = [x * c + y * s for pc in rec.get("plan_pieces") or [] for x, y in pc]
+    return (min(vals), max(vals)) if vals else None
+
+
+def stack_pin_issue(spec, P, stack, x, y):
+    """2.R R1s (Systems Engineer FIX 5): park-pin engagement read from the park stack (z_S, plan pieces), not the capture_end
+    figure. lug|pin: the pin z band inside the lug z band, and the engaged depth (lug outer s less the pin tip s) at least
+    the engagement key; pin|block: the pin z band inside the block z band, the pin through the block in s. None when it
+    holds, else the cause."""
+    c = _pin_cfg(spec)
+    pk = stack["poses"].get(c.get("pose", "park"), {}).get("features", {})
+    lug, pin, blk = c.get("lug", "park_pin_lug"), c.get("pin", "park_pin"), c.get("block", "park_pin_block")
+    other = ({x, y} - {pin}).pop() if pin in (x, y) else None
+    if other not in (lug, blk):
+        return f"{x}|{y} is not a pin link (S6-14 pin: lug {lug}, pin {pin}, block {blk})"
+    fp, fo = pk.get(pin), pk.get(other)
+    if not fp or not fo:
+        return f"{pin if not fp else other} absent from the park stack"
+    if fp["z_min"] < fo["z_min"] - sc.TOL_Z or fp["z_max"] > fo["z_max"] + sc.TOL_Z:
+        return (f"pin z band {fp['z_min']:.2f} to {fp['z_max']:.2f} z_S not inside the {other} band {fo['z_min']:.2f} to "
+                f"{fo['z_max']:.2f} at park")
+    ang = float(check_stack.eval_expr(str(c.get("angle", "jackscrew.angle[1]")), P, {}))
+    sp_, so = _s_extent(fp, ang), _s_extent(fo, ang)
+    if not sp_ or not so:
+        return f"{pin if not sp_ else other} has no plan pieces at park"
+    if other == lug:
+        eng = so[1] - sp_[0]
+        want = float(P.get(c.get("engagement", "park_pin.engagement")))
+        if eng < want - sc.TOL_Z:
+            return f"engagement {eng:.2f} (lug outer s {so[1]:.2f} less pin tip s {sp_[0]:.2f}) below {c.get('engagement', 'park_pin.engagement')} {want:g}"
+    elif not (sp_[0] <= so[0] + sc.TOL_Z and sp_[1] >= so[1] - sc.TOL_Z):
+        return f"pin s {sp_[0]:.2f} to {sp_[1]:.2f} not through the block s {so[0]:.2f} to {so[1]:.2f}"
+    return None
 
 
 def evaluate_chain(ctx, name, exclude=()):
@@ -1135,25 +1182,71 @@ def s6_12(ctx):
     leaf = P.leaf(c["stiffness"])
     k = float(check_stack.eval_expr(leaf["expr"], P, {})) if leaf.get("expr") else float(P.get(c["stiffness"]))
     kmin = float(P.get(c["min"]))
-    if k < kmin:
-        issues.append(f"{c['stiffness']} {k:.2f} N/um below {c['min']} {kmin:g}")
-    return sc.result("S6-12", not issues, sc._summ(issues) if issues else
-                     f"{len(c['struts'])} designed struts drawn; {c['stiffness']} {k:.2f} N/um against {c['min']} {kmin:g}",
+    if k < kmin:   # 2.R R1s: the expr inputs named, so a B on struts and a B on joints read apart (sibling_lint)
+        ins = []
+        for key in dict.fromkeys(re.findall(r"[A-Za-z_]\w*\.[A-Za-z_]\w*", leaf.get("expr") or "")):
+            try:
+                ins.append(f"{key} {float(P.get(key)):g}")
+            except Exception:  # noqa: BLE001
+                pass
+        issues.append(f"{c['stiffness']} {k:.2f} N/um below {c['min']} {kmin:g}" + (f" (from {', '.join(ins)})" if ins else ""))
+    res = ""
+    if c.get("residual"):   # 2.R R1s (Systems Engineer NOTE N1; Designer R1j): the series requirement on the rest of the chain, open
+        rl = P.leaf(c["residual"])
+        kr = float(check_stack.eval_expr(rl["expr"], P, {})) if rl.get("expr") else float(P.get(c["residual"]))
+        res = f"; rest of chain needs {kr:.2f} N/um in series ({c['residual']}), open, owner {c.get('residual_owner', 'Quinn')}"
+    return sc.result("S6-12", not issues, sc._summ(issues) + res if issues else
+                     f"{len(c['struts'])} designed struts drawn; {c['stiffness']} {k:.2f} N/um against {c['min']} {kmin:g}{res}",
                      measured=round(k, 2), threshold=kmin, n_issues=len(issues))
 
 
-def _bolt_tmax(M, count, rows):
-    """Bolt-group tension (N) under a moment M (N m), elastic about the group centroid, heel ignored: the bolts split evenly
-    over the rows +-y_i (mm); T_max = M y_max / sum(y_i^2)."""
-    ys = [s * float(y) for y in rows for s in (1, -1)]
-    per = float(count) / len(ys)
-    s2 = sum(per * y * y for y in ys)
-    return 1000.0 * float(M) * max(abs(y) for y in ys) / s2 if s2 > 0 else float("inf")
+def _bolt_points(P, foot):
+    """2.R R1s (Systems Engineer FIX 1, 3; Design Note 47 addendum 3 (i)): the bolt points of one foot from its groups:
+    x0 +- dx_i, y0 +- dy_j (dx, dy keys, scalars or lists), or x0 +- dx_i at each y_j (y key)."""
+    pts = []
+    for g in foot["groups"]:
+        def lst(k):
+            v = P.get(g[k])
+            return [float(q) for q in (v if isinstance(v, list) else [v])]
+        x0 = float(check_stack.eval_expr(str(g.get("x0", 0)), P, {}))
+        xs = [x0 + s * d for d in lst("dx") for s in (1, -1)]
+        if "y" in g:
+            ys = lst("y")
+        else:
+            y0 = float(check_stack.eval_expr(str(g.get("y0", 0)), P, {}))
+            ys = [y0 + s * d for d in lst("dy") for s in (1, -1)]
+        pts += [(x, y) for x in xs for y in ys]
+    return pts
 
 
-def s6_13_spec_issues(spec, P, c=None):
+def _bolt_tmax(F, pad, pts):
+    """Corner-bound bolt tension (N) for a load F (N) at the plan point pad (mm) on the bolt points pts (mm), elastic about
+    the bolt-point centroid, heel ignored: Mx = F |dy|, My = F |dx| (dx, dy pad to centroid); T_max = Mx y_max / sum(y^2) +
+    My x_max / sum(x^2) (Systems Engineer 2.R R1s FIX 1 (b); Designer 2.R R0 1.2, R1d Correction 1). A sum of zero with a
+    non-zero moment about that axis reads inf. Returns (T_max, Mx N m, My N m, centroid)."""
+    n = len(pts)
+    xc, yc = sum(p[0] for p in pts) / n, sum(p[1] for p in pts) / n
+    dx, dy = pad[0] - xc, pad[1] - yc
+    sx = sum((p[0] - xc) ** 2 for p in pts)
+    sy = sum((p[1] - yc) ** 2 for p in pts)
+    Mx, My = F * abs(dy), F * abs(dx)
+    tx = (Mx * max(abs(p[1] - yc) for p in pts) / sy) if sy > 1e-9 else (float("inf") if Mx > 1e-9 else 0.0)
+    ty = (My * max(abs(p[0] - xc) for p in pts) / sx) if sx > 1e-9 else (float("inf") if My > 1e-9 else 0.0)
+    return tx + ty, Mx / 1000.0, My / 1000.0, (xc, yc)
+
+
+def _n5(P):
+    """One-pad bound load: n F_stall + W at the low end of thread_mu (the larger F_stall), from checks_s3.loads on s3_spec."""
+    import importlib
+    from sketch_loader import load_spec
+    ld = importlib.import_module("checks_s3").loads(P, load_spec(HERE / "s3_spec.yaml"))
+    return ld["n"] * ld["F_stall_max"] + ld["W"]
+
+
+def s6_13_spec_issues(spec, P, c=None, n5=None):
     """S6-13 spec half (no drawing read): chain count against the pad count, chain lint (continuity, branch, joins,
-    closure), the foot moment branch on the a / b chains, and the bolt-group gate. Returns (issues, T_max, capacity)."""
+    closure), the foot moment branch on every landing chain, and the bolt-group gate per foot (a, b, c) at the one-pad
+    bound. Returns (issues, present, T_max worst, capacity, per-foot text)."""
     c = c or spec["s6_checks"]["S6-13"]
     chains = spec.get("chains") or {}
     npads = int(round(float(P.get(c["pads"]))))
@@ -1164,18 +1257,28 @@ def s6_13_spec_issues(spec, P, c=None):
     lint = chain_spec_issues(spec)
     for name in present:
         issues += [i for i in lint if i.startswith(f"chain {name}:")]
-    for k in c["feet"]:
+    feet = c["feet"]
+    for k in feet:
         name = f"landing_{k}"
         if name in chains and not any(l.get("branch") and l.get("moment") for l in chains[name]):
             issues.append(f"chain {name}: no foot moment branch")
-    m = c["moment"]
-    cap = float(P.get(m["capacity"]))
-    rows = P.get(m["rows"])
-    rows = rows if isinstance(rows, list) else [rows]
-    tm = _bolt_tmax(P.get(m["M_bound"]), P.get(m["count"]), rows)
-    if tm > cap:
-        issues.append(f"foot bolt T_max {tm:.1f} N at {m['M_bound']} above {m['capacity']} {cap:g} N")
-    return issues, present, tm, cap
+    cap = float(P.get(c["capacity"]))
+    F = float(n5) if n5 is not None else _n5(P)
+    rm = sum(float(P.get(k)) for k in c["pad_r"]) / len(c["pad_r"])
+    th = P.get(c["pad_theta"])
+    worst, txt = 0.0, []
+    for k, foot in feet.items():
+        pts = _bolt_points(P, foot)
+        cnt = int(round(float(P.get(foot["count"]))))
+        if len(pts) != cnt:
+            issues.append(f"foot {k}: {len(pts)} bolt points against {foot['count']} {cnt}")
+        a = math.radians(float(th[foot["pad"]]))
+        tm, mx, my, cen = _bolt_tmax(F, (rm * math.cos(a), rm * math.sin(a)), pts)
+        worst = max(worst, tm)
+        txt.append(f"{k} {tm:.1f} N (Mx {mx:.2f}, My {my:.2f} N m, {len(pts)} bolts)")
+        if tm > cap:
+            issues.append(f"foot {k}: bolt T_max {tm:.1f} N over {len(pts)} bolts at the one-pad N5 {F:.2f} N (Mx {mx:.2f}, My {my:.2f} N m) above {c['capacity']} {cap:g} N")
+    return issues, present, worst, cap, "; ".join(txt)
 
 
 def s6_13(ctx):
@@ -1186,7 +1289,7 @@ def s6_13(ctx):
     _fig_pose(ctx)
     for fid, aid in CHAIN_NEED.get("S6-13", []):
         _pieces(ctx, fid, aid)
-    issues, present, tm, cap = s6_13_spec_issues(ctx.spec, ctx.P, c)
+    issues, present, tm, cap, ftxt = s6_13_spec_issues(ctx.spec, ctx.P, c)
     listed_all, nl = [], 0
     for name in present:
         iss, listed, n = evaluate_chain(ctx, name, ())
@@ -1194,8 +1297,125 @@ def s6_13(ctx):
         listed_all += listed
         nl += n
     return sc.result("S6-13", not issues, sc._summ(issues) if issues else
-                     f"{len(present)} landing chain(s), {nl} link(s) closed; foot bolt T_max {tm:.1f} N against {cap:g} N",
+                     f"{len(present)} landing chain(s), {nl} link(s) closed; foot bolt T_max {ftxt} against {cap:g} N",
                      measured=round(tm, 1), threshold=cap, n_issues=len(issues), listed=listed_all)
+
+def s6_14_spec_issues(spec, P, stack=None):
+    """2.R R1s S6-14 spec half (no drawing read; Systems Engineer FIX 4, 5, 6): both park-pin chains lint clean and closed,
+    screws b and c in parallel in each, no certifier of the other load sense; the pin links at park (stack); the withdrawn
+    tip outside the lug by the switch clearance and inside the block; the enable window with the tip in the lug band 0."""
+    c = spec["s6_checks"]["S6-14"]
+    chains = spec.get("chains") or {}
+    issues = []
+    lint = chain_spec_issues(spec)
+    forbid = c.get("sense_forbid") or {}
+    for name, sense in c["chains"].items():
+        if name not in chains:
+            issues.append(f"no chain {name}")
+            continue
+        issues += [i for i in lint if i.startswith(f"chain {name}:")]
+        par = {l.get("parallel") for l in chains[name] if l.get("parallel")}
+        for q in c.get("parallels") or []:
+            if q not in par:
+                issues.append(f"chain {name}: parallel {q} missing (the screw {q[-1]} share returns through no link)")
+        for l in chains[name]:
+            for cert in l.get("certifiers") or []:
+                bad = [f for f in forbid.get(sense, []) if f in str(cert)]
+                if bad:
+                    issues.append(f"chain {name}: sense, {l['pair'][0]}|{l['pair'][1]} certifier {cert!r} is a {'lifting' if sense == 'down' else 'stall-down'} certifier in the {sense} chain")
+    pc = c["pin"]
+    stack = stack or check_stack.evaluate_spec(P, spec)
+    for x, y in ((pc["lug"], pc["pin"]), (pc["pin"], pc["block"])):
+        why = stack_pin_issue(spec, P, stack, x, y)
+        if why:
+            issues.append(f"pin at park: {why}")
+    s_out, s_bin, s_bout = float(P.get("park_pin.lug_s_out")), float(P.get("park_pin.block_s_in")), float(P.get("park_pin.block_s_out"))
+    tip_in = s_out - float(P.get(pc["engagement"]))
+    tip_w = tip_in + float(P.get(pc["stroke"]))
+    clear = float(P.get(pc["clear"]))
+    if tip_w - s_out < clear - sc.TOL_Z:
+        issues.append(f"withdrawn tip s {tip_w:g} only {tip_w - s_out:g} outside the lug (s {s_out:g}), want {pc['clear']} {clear:g}")
+    if tip_w > s_bout or tip_w < s_bin:
+        issues.append(f"withdrawn tip s {tip_w:g} outside the block s {s_bin:g} to {s_bout:g}")
+    window = float(P.get("park_pin.switch_engagement")) if P.has("park_pin.switch_engagement") else max(0.0, s_out - (s_out + clear))
+    if window > 0:
+        issues.append(f"enable window {window:g} mm: the lift is enabled with the pin tip inside the lug band (park_pin.switch_engagement trip; latched-out enable wants 0, Design Note 47 addendum 2 (g))")
+    return issues, f"withdrawn tip {tip_w - s_out:g} outside the lug, {tip_w - s_bin:g} into the block; window {window:g}"
+
+
+def s6_14(ctx):
+    """2.R R1s (Design Note 46 D6 C; Design Note 47 addendum 2 (g); Systems Engineer FIX 4, 5, 6): park-pin chains by load
+    sense, each closed in its certifiers (the pin links read at park from the stack), plus the spec half."""
+    c = _cfg(ctx, "S6-14")
+    _fig_pose(ctx)
+    for fid, aid in CHAIN_NEED.get("S6-14", []):
+        _pieces(ctx, fid, aid)
+    issues, txt = s6_14_spec_issues(ctx.spec, ctx.P, ctx.stack)
+    listed_all, nl = [], 0
+    for name in c["chains"]:
+        if name in (ctx.spec.get("chains") or {}):
+            iss, listed, n = evaluate_chain(ctx, name, ())
+            issues += iss
+            listed_all += listed
+            nl += n
+    return sc.result("S6-14", not issues, sc._summ(issues) if issues else f"{len(c['chains'])} park-pin chains, {nl} link(s) closed; {txt}",
+                     measured=len(issues), threshold=0, n_issues=len(issues), listed=listed_all)
+
+
+def _seg_dist(p, a, b):
+    vx, vy = b[0] - a[0], b[1] - a[1]
+    L2 = vx * vx + vy * vy
+    t_ = 0.0 if L2 <= 0 else max(0.0, min(1.0, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / L2))
+    return math.hypot(p[0] - a[0] - t_ * vx, p[1] - a[1] - t_ * vy)
+
+
+def _segs_cross(a, b, c_, d):
+    def o(p, q, r):
+        return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    return (o(a, b, c_) * o(a, b, d) < 0) and (o(c_, d, a) * o(c_, d, b) < 0)
+
+
+def s6_15_spec_issues(spec, P, stack=None):
+    """2.R R1s (Loftsman FIX LF2R-2; Design Note 47 addendum 3 (l)): least plan distance from each carrier plan_poly outline
+    to each strut axis (the strut row's strip from-to) less strut_d / 2, against g_min. Returns (issues, least, pair)."""
+    c = spec["s6_checks"]["S6-15"]
+    rows = {r["id"]: r for r in spec.get("features", [])}
+    pose = (spec.get("section_figure") or {}).get("pose", "capture_end")
+    stack = stack or check_stack.evaluate_spec(P, spec)
+    names = stack["poses"][pose]["vars_z_A"]
+    r_od = float(P.get(c["strut_d"])) / 2
+    best, issues = None, []
+    for cid in c["carriers"]:
+        pcs = (stack["poses"][pose]["features"].get(cid) or {}).get("plan_pieces")
+        if not pcs:
+            issues.append(f"{cid}: no plan_poly outline (lift-off needs the carrier plan)")
+            continue
+        for sid in c["struts"]:
+            st = rows[sid]["plan_poly"][0]["strip"]
+            a = tuple(float(check_stack.eval_expr(str(v), P, names)) for v in st["from"])
+            b = tuple(float(check_stack.eval_expr(str(v), P, names)) for v in st["to"])
+            for pc in pcs:
+                n = len(pc)
+                d = min(min(_seg_dist(pc[i], a, b), _seg_dist(pc[(i + 1) % n], a, b), _seg_dist(a, pc[i], pc[(i + 1) % n]),
+                            _seg_dist(b, pc[i], pc[(i + 1) % n])) if not _segs_cross(pc[i], pc[(i + 1) % n], a, b) else 0.0
+                        for i in range(n)) - r_od
+                if best is None or d < best[0]:
+                    best = (d, cid, sid)
+    if best and best[0] < float(c["g_min"]) - 0.005:
+        issues.append(f"lift-off: {best[1]} to {best[2]} {best[0]:.2f} (axis distance less {c['strut_d']} / 2) below g_min {c['g_min']}")
+    return issues, best
+
+
+def s6_15(ctx):
+    """2.R R1s: roller-carrier lift-off past the struts (spec half on the live stack; the carrier outline read drawn at the
+    redraw by K7)."""
+    c = _cfg(ctx, "S6-15")
+    _pieces(ctx, c["carriers"][-1], PLAN_AXES)
+    issues, best = s6_15_spec_issues(ctx.spec, ctx.P, ctx.stack)
+    return sc.result("S6-15", not issues, sc._summ(issues) if issues else
+                     f"least lift-off clearance {best[0]:.2f} ({best[1]} to {best[2]}) against g_min {c['g_min']}",
+                     measured=round(best[0], 2) if best else None, threshold=c["g_min"], n_issues=len(issues))
+
 
 CHECKS = [
     ("S6-1", s6_1),
@@ -1211,7 +1431,8 @@ CHECKS = [
     ("S6-11", s6_11),
     ("S6-12", s6_12),
     ("S6-13", s6_13),
-    ("S6-14", _chain_check("S6-14")),
+    ("S6-14", s6_14),
+    ("S6-15", s6_15),
 ]
 
 
@@ -1304,8 +1525,10 @@ def reported(ctx):
         put("s6_race_fault", None, f"checks_s3.loads failed: {type(e).__name__}: {e}")
         put("s6_W", None, f"checks_s3.loads failed: {type(e).__name__}: {e}")
         pinion_txt = None
-    put("s6_hanger_stiffness", f"struts only {P.get('hanger.stiffness_struts'):g} N/um, Loftsman geometry {P.get('hanger.stiffness_loftsman'):g} N/um against {P.get('stabilizer.stiffness_min'):g} N/um; strut mass {P.get('hanger.mass'):g} kg in W (reported at r1, gated at the designed-hanger revision, Design Note 37 A12)",
-        "hanger.stiffness_struts, hanger.stiffness_loftsman, hanger.mass, stabilizer.stiffness_min")
+    _kl = P.leaf("hanger.stiffness_lateral")
+    _kr = P.leaf("hanger.residual_stiffness_min")
+    put("s6_hanger_stiffness", f"with friction-grip joints {float(check_stack.eval_expr(_kl['expr'], P, {})):.2f} N/um (joints {P.get('hanger.stiffness_joints'):g} N/um per end), struts only {P.get('hanger.stiffness_struts'):g}, Loftsman geometry {P.get('hanger.stiffness_loftsman'):g} N/um against {P.get('stabilizer.stiffness_min'):g} N/um (gated by S6-12, Design Note 37 A12); rest of chain needs {float(check_stack.eval_expr(_kr['expr'], P, {})):.2f} N/um in series, open, owner Quinn; strut mass {P.get('hanger.mass'):g} kg, end fittings {P.get('hanger.end_fitting_mass'):g} kg, top-node cheeks {P.get('hanger.top_node_mass'):g} kg in W",
+        "hanger.stiffness_lateral, hanger.stiffness_joints, hanger.residual_stiffness_min, hanger.stiffness_struts, hanger.stiffness_loftsman, hanger.mass, hanger.end_fitting_mass, hanger.top_node_mass, stabilizer.stiffness_min")
     try:
         g = guide_numbers(ctx)
         put("s6_frame_sway", f"lateral term {g['lateral']:.3f} mm at the park ring height (a {g['a']:.2f}, L {g['L']:.2f}, top restraint {g['kt']:.3g}); torque term {g['torque']:.3f}, sum {g['sum']:.3f}",
@@ -1362,10 +1585,10 @@ _ABS = ("absent", "red (absent, fail-closed; content evidence run 1, S6-x B fixt
 _ABS_K = ("absent", "red (absent, fail-closed; content evidence run 1)")
 _CON = ("absent", "red (absent: the needs_drawing reported items read 'not drawn' on the stub; key-only items valued at 1.5 (c))")
 STUB_EXPECT = {"guard": ["K1", "K2", "K3", "K5", "X1", "SYM", "SYM-P"],
-               "red": ["K4", "K6", "K7", "K8", "K9", "S6-1", "S6-2", "S6-3", "S6-4", "S6-5", "S6-6", "S6-7", "S6-8", "S6-9", "S6-10", "S6-11", "S6-12", "S6-13", "S6-14", "RPT"]}
+               "red": ["K4", "K6", "K7", "K8", "K9", "S6-1", "S6-2", "S6-3", "S6-4", "S6-5", "S6-6", "S6-7", "S6-8", "S6-9", "S6-10", "S6-11", "S6-12", "S6-13", "S6-14", "S6-15", "RPT"]}
 _K8C = ("content", "red (content: section convention 4 converse reads the Axes 1 crop as the whole band, so rows drawn in section_full only read as missing; harness item 1.5 (c))")
 STUB_CAUSE = {"K6": _ABS_K, "K7": _ABS_K, "K8": _K8C, "RPT": _CON,
-              **{k: _ABS for k in ("S6-1", "S6-2", "S6-3", "S6-4", "S6-5", "S6-6", "S6-7", "S6-8", "S6-9", "S6-10", "S6-11", "S6-12", "S6-13", "S6-14")}}
+              **{k: _ABS for k in ("S6-1", "S6-2", "S6-3", "S6-4", "S6-5", "S6-6", "S6-7", "S6-8", "S6-9", "S6-10", "S6-11", "S6-12", "S6-13", "S6-14", "S6-15")}}
 SOURCES = {
     "S6-1": "Quinn 12.1 handoff H8; Designer 1.5 (a) 7; Systems Engineer 1.5 (a) 3",
     "S6-2": "Quinn 12.1 handoff H1, H2, H3; Loftsman 1.5 (a) 4",
@@ -1378,9 +1601,10 @@ SOURCES = {
     "S6-9": "Quinn 12.1 H10, R14, R15; Notes from Quinn item 7",
     "S6-10": "Design Notes 11, 31; Systems Engineer 1.5 (a) 3, 5",
     "S6-11": "Quinn 12.1 handoff H3, H4; Designer 1.5 (a) 7",
-    "S6-12": "Design Note 46 D9 B (hexapod 48.3 x 4); Design Note 37 A12 (gate at the designed-hanger revision); stabilizer.stiffness_min 22.5",
-    "S6-13": "Design Note 47 addendum (a) 8 x M8, (d) full current always; Design Note 46 D5 B; Designer 2.R R0 1.1, 1.2",
-    "S6-14": "Design Note 46 D6 C; Designer 2.R R0 1.4",
+    "S6-12": "Design Note 46 D9 B (hexapod 48.3 x 4); Design Note 37 A12 (gate at the designed-hanger revision); Design Note 47 addendum 4 (m) (friction-grip joints, Designer 2.R R1j); stabilizer.stiffness_min 22.5",
+    "S6-13": "Design Note 47 addendum (a) 8 x M8, (d) full current always, addendum 3 (i) 12 x M8 bridging; Design Note 46 D5 B; Designer 2.R R0 1.1, 1.2, R1d 1; Systems Engineer 2.R R1s FIX 1, 2, 3",
+    "S6-14": "Design Note 46 D6 C; Design Note 47 addendum 2 (g); Designer 2.R R0 1.4, R1d 2; Systems Engineer 2.R R1s FIX 4, 5, 6",
+    "S6-15": "Design Note 47 addendum 2 (h), addendum 3 (l); Loftsman 2.R R1s FIX LF2R-2; Designer 2.R R1d 3",
 }
 K_CHECKS = ["K1", "K2", "K3", "K4", "K5", "K6", "K7", "K8", "K9"]
 

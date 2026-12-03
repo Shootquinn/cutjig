@@ -269,7 +269,35 @@ def load_literal_issues(spec, P):
         if abs(v - comp[c["id"]]) > LOAD_TOL:
             out.append(f"load_cases {c['id']} per_screw literal {v:g} against loads() {comp[c['id']]:.4f} N (W or a load key changed)")
         out += stall_literal_issues(c, spec, P)
+        if c.get("uplift"):
+            out += uplift_literal_issues(c, spec, P)
     return out
+
+
+def uplift_literal_issues(c, spec, P):
+    """2.R R1s (orchestrator A.4 ruling on Software Engineer FIX 3; premise of the retired K4-B107): a case's uplift text
+    '... = <v> ... at mu <m>' holds its first number to n F_stall_up - W from checks_s3.loads() at that mu (F_stall at the
+    case's torque: homing at full current since D13 (ii)), within LOAD_TOL; W enters, so a W change fails here unless the
+    spec follows."""
+    txt = str(c.get("uplift"))
+    m = re.search(r"=\s*([-+]?\d+(?:\.\d+)?)", txt)
+    mm = re.search(r"at mu\s+(\d+(?:\.\d+)?)", txt)
+    if not m or not mm:
+        return [f"load_cases {c['id']} stall_up uplift literal {txt!r}: no '= <value> ... at mu <m>' form (rule (j))"]
+    import importlib
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    ld = importlib.import_module("checks_s3").loads(P, spec)
+    th = ld["thread"]
+    mu = float(mm.group(1))
+    k = next((x for x in th if abs(float(x) - mu) < 1e-9), None)
+    if k is None:
+        return [f"load_cases {c['id']} stall_up uplift literal mu {mu:g} is not a thread_mu value {sorted(th)} (rule (j))"]
+    want = ld["n"] * th[k]["F_stall_up_per_screw"] - ld["W"]
+    v = float(m.group(1))
+    if abs(v - want) > LOAD_TOL:
+        return [f"load_cases {c['id']} uplift literal {v:g} at mu {mu:g} against loads() n F_stall_up - W {want:.4f} N (rule (j))"]
+    return []
 
 
 _MU_LIST = re.compile(r"^(?P<vals>[^(]*)\(\s*mu\s+(?P<mus>[^)]*)\)")

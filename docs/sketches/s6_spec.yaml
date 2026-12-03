@@ -136,17 +136,17 @@ reported_items:
   - {id: s6_drill_torque, text: "Drill torque limit at the core by the NEMA 23 driver cap, 10 N m (handoff H11), against loads.torque_design 10 N m; 3.15 N m left for the cutter", source: "Quinn 12.1 handoff H11; params loads.torque_design", needs_drawing: false}
   - {id: s6_iris_torque, text: "Spider torque at rated current: hold 57.3, running 20.1, braking 63.7 N m (info); rod 10.62 hold / 7.43 running; the rod hold 10.62 N m reacts on the drill body, held by the three NEMA 23 to 10.0 N m (H11): per NEMA 23 10.62 / (6 x 3) = 0.590 against 0.556 N m, the drill held 6 percent below the iris reaction (for Quinn; Systems Engineer 1.5 (b) FIX 9)", source: "Quinn 12.1 feasibility; handoff H10, H11", needs_drawing: false}
   - {id: s6_reaction_torque, text: "Reaction torque per rail carriage at the drawn carriage radius (12.2 N at the 10 N m driver cap, Designer 1.5 (b) item 4); carriages tangential only through the radial ear flexures", source: "S6-3 chain; drawn carriage_a/_b/_c radius", needs_drawing: true}
-  - {id: s6_pinion_forces, text: "Vertical, tangential and separating force per drill pinion, static (114.97 N vertical at 35.16 kg); per iris pinion in stall-down (3 F_stall + ring-side weight over 3: 527.70 / 451.59 N at T 0.6, Tr14x3, W 71.32 kg)", source: "drill.mass, S3 load table (checks_s3.loads), drawn pitch radius", needs_drawing: true}
-  - {id: s6_race_fault, text: "Stall-down force on the race and iris mesh: 3 F_stall + ring-side weight (1629.71 / 1401.37 N at T 0.6, Tr14x3, W 76.08 kg at 2.R R1; race rating 0.949 ruled, Design Note 47 addendum (c); was 1583.09 / 1354.76 at W 71.32), against Quinn's 997.7 N race check (cube root) and the iris inner bushing at k_lever x F (s6_pinion_forces); stall band at the torque each case runs at: stall-up 749.99 to 921.24 N at T 0.45 (homing cap, liftmotor.stall_torque_up), stall-down 999.98 to 1228.32 N at T 0.6; Quinn's 933 N (eta 0.33, mu 0.147 on Tr14x3) lies 11.76 N above the stall-up band and below the stall-down band, inside the Tr12x3 band only (Design Note 37 A9 with the 1A and 2E addendum; Systems Engineer P2 re-check N1)", source: "S3 load table load_cases.ring_side_kg and F_stall (checks_s3.loads); Loftsman 1.5 (a) 3", needs_drawing: false}
+  - {id: s6_pinion_forces, text: "Vertical, tangential and separating force per drill pinion, static (114.97 N vertical at 35.16 kg); per iris pinion in stall-down (3 F_stall + ring-side weight over 3: 564.27 / 488.16 N at T 0.6, Tr14x3, W 82.51 kg, Design Note 47 addendum 4 (n); was 527.70 / 451.59 at W 71.32)", source: "drill.mass, S3 load table (checks_s3.loads), drawn pitch radius", needs_drawing: true}
+  - {id: s6_race_fault, text: "Stall-down force on the race and iris mesh: 3 F_stall + ring-side weight (1692.80 / 1464.47 N at T 0.6, Tr14x3, W 82.51 kg at the 2.R R1s fix pass; race rating 0.986 ruled, 1.4 percent headroom, Design Note 47 addendum 4 (n); was 1629.71 / 1401.37 and 0.949 at W 76.08, 1583.09 / 1354.76 at W 71.32), against Quinn's 997.7 N race check (cube root) and the iris inner bushing at k_lever x F (s6_pinion_forces); stall band at the torque each case runs at: stall-up and stall-down 999.98 to 1228.32 N at T 0.6 (homing at full current, liftmotor.stall_torque_up = holding, D13 (ii)); Quinn's 933 N (eta 0.33, mu 0.147 on Tr14x3) lies below the band (was 11.76 N above the stall-up band 749.99 to 921.24 at the 0.45 cap) (Design Note 37 A9 with the 1A and 2E addendum; Systems Engineer P2 re-check N1)", source: "S3 load table load_cases.ring_side_kg and F_stall (checks_s3.loads); Loftsman 1.5 (a) 3", needs_drawing: false}
   - {id: s6_spin, text: "Pinion spin sense per set from the drawn sides: w_p / w_g = -R / dz, dz = z_pitch_contact - z_pinion_axis (drill +28.00, ratio -6; iris -28.00, ratio +6), each about its outward radial axis; with every motor outboard, holding the iris still on the drill turns each NEMA 17 opposite to its NEMA 23 about the common radial direction; the three motors of one set turn the same sense (one step clock); firmware direction to Step 2 (Topologist 1.5 (c) TP1.5c-5)", source: "drawn pinion_c, iris_pinion_c pitch sub-artists and the gear pitch radius", needs_drawing: true}
   - {id: s6_wear_drop, text: "Drill drops 0.139 per 0.1 mm tooth wear (the mesh is the axial bearing)", source: "handoff configuration (A)", needs_drawing: false}
-  - {id: s6_hanger_stiffness, text: "Hanger lateral stiffness against 22.5 N/um on the designed hexapod 48.3 x 4 (Design Note 46 D9 B; drop 722 to 20 mm node blocks, bottom nodes r 140): struts only 33.13 (DERIVED), gated by S6-12 (Design Note 37 A12); the rest of the chain needs 70.1 N/um in series at 22.5 (Step 2 DV-2); Loftsman 1.5 (a) geometry 13.0 (reported); strut mass 19.68 kg and end fittings 0.25 kg in W; roller, node and ring compliance not counted (2.R R1; was the 42.4 stand-in, 28.72, 17.06 kg)", source: "hanger.stiffness_struts, hanger.stiffness_loftsman, hanger.mass, stabilizer.stiffness_min", needs_drawing: false}
+  - {id: s6_hanger_stiffness, text: "Hanger lateral stiffness against 22.5 N/um on the designed hexapod 48.3 x 4 with M16 10.9 friction-grip strut joints (Design Note 47 addendum 4 (m); Designer 2.R R1j): struts with joints 24.95 (k_strut 111.7, joints 905 N/um per end, DERIVED on ASSUMED dimensions), gated by S6-12 (Design Note 37 A12); struts only 33.13; the rest of the chain (ring and stabilizer-ring flex, rollers, carriers, lobes) needs 229.13 N/um in series at 22.5, open, owner Quinn (batch 6, addendum 4 (o)); the Step 4 strut-and-joint test certifies 905 N/um per end; Loftsman 1.5 (a) geometry 13.0 (reported); strut mass 19.68 kg, end fittings 5.546 kg and top-node cheeks 0.865 kg in W (was struts only 33.13 and end fittings 0.25 at 2.R R1)", source: "hanger.stiffness_lateral, hanger.stiffness_joints, hanger.residual_stiffness_min, hanger.stiffness_struts, hanger.stiffness_loftsman, hanger.mass, hanger.end_fitting_mass, hanger.top_node_mass, stabilizer.stiffness_min", needs_drawing: false}
   - {id: s6_guide_deflection, text: "Ring deflection at the nut under 100 N lateral at every pose capture_end to park, governing at park, steel-tube columns with fixed bases and tops welded into the box tie ring: the lateral term gates at 0.30 = min(0.79, ring.nut_float - guide.e_align) (Sean addendum after P2f2, Lateral term only): 0.263 at park at the drawn box ring (frame_upper.top_restraint_plate 5.12e8 N mm/rad per top, Designer P2f2 sign-off R5), 0.222 with the tops fixed (hand 0.217 / 0.221 at the park ring height, member-top 0.227 / 0.232); the torque term (0.071 at the box ring, FE = Loftsman closed form; 0.059 / 0.061 at fixed tops) is reported beside it (rule sum 0.335 at the box ring, 0.277 / 0.282 fixed); premise: column top rotation restraint at least frame_upper.top_restraint_min 2.47e8 per top (S6-8 premise 2); the retired 10 mm plate gave 7.62e6 and 0.634 (Designer P2f2 sign-off R5); 30-6060 models reported: Designer 1.117 / 1.208, Loftsman tied tops 0.112 / 0.169; rail and carriage compliance not counted", source: "frame_upper.member_I, member_E, member_I_6060, member_E_6060, member_I_designer, column lengths; S6-8", needs_drawing: true}
   - {id: s6_frame_sway, text: "Frame top sway under 100 N, steel tube 60 x 60 x 4, I 4.707e5, E 200000 (frame_upper.member_I, member_E as loaded after the duplicate keys were deleted), fixed column bases, tops welded into the box tie ring, top rotation restraint per frame_upper.top_restraint_min (premise) and per the drawn box ring (frame_upper.top_restraint_plate 5.12e8)", source: "frame_upper.member_I, member_E, top_restraint_min, top_restraint_plate, column lengths", needs_drawing: false}
   - {id: s6_coax_a, text: "Coaxiality basis (a) 0.0498 against 0.047 (reported only, R10); closes at roller band roundness plus set residual <= 0.017", source: "Quinn 12.1 feasibility", needs_drawing: false}
   - {id: s6_highest, text: "Highest moving point at load and park: 2041.25 z_S (iris pinion tip), +41.25 over the soft 2000, accepted by Quinn (R9); 2046.25 at the top stop (overtravel 5); frame top (box tie ring top) 2097.40 z_S (Designer P2f2 sign-off R5; the hoist clears it, operator task)", source: "drawn extents (check_stack, parts only)", needs_drawing: true}
   - {id: s6_members_stock, text: "Columns: steel tube 60 x 60 x 4, a, b 1975.40 and c 1987.40 long, 5938.20 of column tube (41.8 kg, columns only; fixed frame, outside W) from one 6 m length (61.80 left before kerfs), three 60 x 60 x 4 stubs 40 long (120) from a second length or offcut; box tie ring 16.85 kg (frame_upper.tie_box_mass, Designer P2f2 sign-off R5); the 30-6060 on hand (longest 1540) is not needed for the columns (Design Note 37 C4 closes on bought tube)", source: "frame_upper.member_length, member_length_rail, top_tie_z, member_material; params stock.on_hand", needs_drawing: false}
-  - {id: s6_W, text: "Moving mass W itemised (S3 load_cases.W_kg: 76.08 kg at 2.R R1 = drill and ring side with nuts 0.14 each + stabilizer 4.17 + hanger 19.68 + end fittings 0.25 + park-pin lug 0.35 + gear guard 0.80 + strike hood 0.31 + camera 0.15; was 71.32 kg); lift torque per screw at Tr14x3: static 0.365 / 0.448, capture lift 0.414 / 0.509 N m (mu 0.15 / 0.20) against the NEMA 17 holding 0.6 N m; the speed basis is S3 RPT lift_pullout", source: "S3 load table; Loftsman 1.5 (a) 2.1; Systems Engineer 1.5 (b) lift table method", needs_drawing: false}
+  - {id: s6_W, text: "Moving mass W itemised (S3 load_cases.W_kg: 82.51 kg at the 2.R R1s fix pass, Design Note 47 addendum 4 (n) = 76.08 at 2.R R1 + stabilizer 4.17 to 4.371 (chevron carriers, bottom clevis cheeks) + end fittings 0.25 to 5.546 (M16 friction-grip joints) + top-node cheeks 0.865 + park-pin lug 0.35 to 0.42 = 76.08 + 0.201 + 5.296 + 0.865 + 0.07 = 82.51 kg, 809.41 N; was 78.88 at R1d, 71.32 at P2f2); lift torque per screw at Tr14x3: static 0.395 / 0.486, capture lift 0.445 / 0.547 N m (mu 0.15 / 0.20) against the NEMA 17 holding 0.6 N m; the speed basis is S3 RPT lift_pullout", source: "S3 load table; Loftsman 1.5 (a) 2.1; Systems Engineer 1.5 (b) lift table method", needs_drawing: false}
   - {id: s6_f6, text: "F6 eye limits at start and capture_end with the stabilizer ring (axis 1.09 / 0.44 m z_S, rim 1.22 / 0.57 m; S2 f6_eye_limits rule, stabilizer ring z_min and r stabilizer.ring_od / 2); T2-a by a camera on the stabilizer ring (Design Note 37 A13)", source: "Designer 1.5 (a) section 6; drawn stabilizer ring", needs_drawing: true}
   - {id: s6_clearances, text: "Least clearances: cap to ring bore 12.00, drill pinion toe to cap 19.72, ring rim to member 14.00, head top to stabilizer 8.50, bevel heel to inner plate 10.51, ear to rail 13.00, pad to ring ear a 14.43 and to housing a 46.62 (theta 176, width 40), descent arm to bracket_anchor_a 10.00, struts to lift motors 14.30 (swept), strut to carrier z gap 10.00, stop overtravel 5.00, box-ring underside clearance 10.00 at the stop, 15.00 at park", source: "drawn (K7 measure)", needs_drawing: true}
 reported:
@@ -170,12 +170,12 @@ not_drawn:
   - {part: "eccentric studs a, b and carrier shoulder screws a, b", omit: off_plane, x: [["stabilizer.stud_r * cosd(stabilizer.roller_angle[0]) - stabilizer.stud_nut_af / 2", "stabilizer.stud_r * cosd(stabilizer.roller_angle[0]) + stabilizer.stud_nut_af / 2"], ["stabilizer.stud_r * cosd(stabilizer.roller_angle[1]) - stabilizer.stud_nut_af / 2", "stabilizer.stud_r * cosd(stabilizer.roller_angle[1]) + stabilizer.stud_nut_af / 2"], ["stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[1]) - stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[1])", "stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[1]) + stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[1])"], ["stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[0]) - stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[0])", "stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[0]) + stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[0])"]], reason: "studs at r stabilizer.stud_r, screws at r 106, t +-25 (Designer P2 re-check R1); a past the band, b in front (Topologist P6i-top R-PT)"}
   - {part: "carrier c shoulder screw at x +25 and the shanks", omit: off_plane, x: [["stabilizer.carrier_screw_t - stabilizer.carrier_screw_head_d / 2", "stabilizer.carrier_screw_t + stabilizer.carrier_screw_head_d / 2"]], reason: "in front of the plane; the x -25 head is row carrier_screw_c (beyond); the shanks lie inside the carrier and ring (Designer P6j-des 1.7)"}
   - {part: "hanger struts in front of the plane or past the band (plan inset)", omit: off_plane, rows: [hanger_90_30, hanger_330_270, hanger_330_30, hanger_210_150], reason: "judged on the centreline band (Topologist P6i-top R-ST): 90_30, 330_270, 330_30 front, 210_150 past"}
-  - {part: "hanger clevis tabs and pins (designed hanger)", omit: deferred, owner: "The Designer (S6 2.R drawing pass: welded end caps, 8 mm tabs, D12 pins k6 in reamed H7 double-shear clevises, Designer 2.R R0 1.10)", reason: "struts drawn as tube outlines at the designed-hanger revision (Design Note 46 D9 B); node blocks drawn (Designer P6i-des 1.5); end fittings massed (hanger.end_fitting_mass 0.25 kg, in W)"}
+  - {part: "hanger clevis tabs and pins (designed hanger)", omit: deferred, owner: "values on file, Designer 2.R R1j (hanger.end_fitting, joint_bolt, clevis_cheek_t: tab 12 x 40, M16 10.9 friction-grip, cheeks 10; Design Note 47 addendum 4 (m)); rows at the drawing pass", reason: "struts drawn as tube outlines at the designed-hanger revision (Design Note 46 D9 B); node blocks drawn (Designer P6i-des 1.5); end fittings massed (hanger.end_fitting_mass 5.546 kg and hanger.top_node_mass 0.865 kg, in W)"}
   - {part: "base parts (core, collet, receiver, plate, frame)", omit: deferred, owner: "S3 r10 and S4 r3 (S6-5 reads their records)", reason: "below Axes 2; the stall-down chain reads the S3 and S4 records for the base routes"}
-  - {part: 'park-pin knob, flag and pin-in switch', omit: deferred, owner: The Designer (knob diameter and switch body not on file; Designer 2.R R0 1.4), reason: 'the pin, lug and block are drawn in the inset'}
-  - {part: 'gear-guard lid, raised bays and interlock switches', omit: deferred, owner: The Designer (lid z_F frame and switch mounts not on file; Designer 2.R R0 1.5), reason: the band segments are drawn in the inset}
+  - {part: 'park-pin knob, flag and pin-in switch', omit: deferred, owner: 'The Designer: values on file (park_pin.plunger, knob_d, collar, flag, switch_body, switch_cam; Designer 2.R R1s FIX 4, R1d 2, 5); rows at the drawing pass', reason: 'the pin, lug and block are drawn in the inset'}
+  - {part: 'gear-guard lid, raised bays, interlock switches, return walls and end angles', omit: deferred, owner: 'The Designer: values on file (guard.lid_z_F, bay, interlock, return_wall, end_angle; Designer 2.R R1s FIX 1, 4, R1d 5); rows at the drawing pass', reason: the band segments are drawn in the inset}
   - {part: 'pad shim packs a, b, c', omit: deferred, owner: fitting at assembly (Design Note 46 addendum 2 (h); descent.pad_coplanar_tol), reason: below drawing resolution (<= 0.5 mm); the landing chains carry the shim note}
-figure_note: "Not drawn: park-pin knob, flag and pin-in switch (The Designer); gear-guard lid, raised bays and interlock switches (The Designer); pad shim packs a, b, c (fitting); pinion sets a and b (plan inset); 72 race balls and 10 flange bolts (off the plane); support-box side plates and foot bolts (The Designer); PSRU internals (Quinn 12.1 back_cap_section.png); iris, spider and spider-to-inner-barrel joint (other developer, Quinn note 7); screw a, b sets and members a, b (plan inset); nut shoulder screws and guide bearing (S3); rails, carriages and ring ears (plan inset); box tie ring and tie post c above detail T (S1); ear flexures; anchor block c and lift motor c (S3); stabilizer rollers a, b and roller carrier b (plan inset); eccentric studs a, b and carrier shoulder screws a, b; carrier c shoulder screws (The Designer); hanger struts in front of the plane or past the band (plan inset); hanger clevis tabs and pins (designed hanger); base parts (S3, S4)."   # 1.5 (d) P6b (Designer P6i-des 1.11 with the Topologist P6i-top amendments; one head per not_drawn entry, in entry order; the hatch legend is generated by the script)
+figure_note: "Not drawn: park-pin knob, flag and pin-in switch (The Designer); gear-guard lid, raised bays, interlock switches, return walls and end angles (The Designer); pad shim packs a, b, c (fitting); pinion sets a and b (plan inset); 72 race balls and 10 flange bolts (off the plane); support-box side plates and foot bolts (The Designer); PSRU internals (Quinn 12.1 back_cap_section.png); iris, spider and spider-to-inner-barrel joint (other developer, Quinn note 7); screw a, b sets and members a, b (plan inset); nut shoulder screws and guide bearing (S3); rails, carriages and ring ears (plan inset); box tie ring and tie post c above detail T (S1); ear flexures; anchor block c and lift motor c (S3); stabilizer rollers a, b and roller carrier b (plan inset); eccentric studs a, b and carrier shoulder screws a, b; carrier c shoulder screws (The Designer); hanger struts in front of the plane or past the band (plan inset); hanger clevis tabs and pins (designed hanger); base parts (S3, S4)."   # 1.5 (d) P6b (Designer P6i-des 1.11 with the Topologist P6i-top amendments; one head per not_drawn entry, in entry order; the hatch legend is generated by the script)
 figure_note_drawn: "Hanger: six struts 48.3 x 4 (designed hanger, Design Note 46 D9 B); struts behind the plane drawn as node-to-node centrelines until the 2.R S6 drawing pass, hidden runs long-dashed"   # P9r3 (Designer r2c observation; brief item 5): drawn content, moved out of the Not drawn list; the script appends the hidden bottom node of each strut that ends behind the outer barrel (M1 s15r2 S6 F5)
 
 part_list:   # detail 1 common (b): every part a shape string names, with its row or its not_drawn entry (Designer 1.5 (b) sign-off part list)
@@ -189,9 +189,9 @@ part_list:   # detail 1 common (b): every part a shape string names, with its ro
   - {part: "outer barrel, PTFE sleeve, inner barrel (other developer), head with cutter ticks, stall-down reaction arrow", row: "drill_tube, sleeve, inner_barrel, drill_head (sub-artist ticks), load_stall_down"}
   - {part: "stabilizer ring with pockets, roller c (section), rollers a, b (inset), eccentric stud c with its lock nut, roller carriers", row: "stabilizer_ring, roller_a, roller_b, roller_c, roller_stud_c, roller_carrier_a, roller_carrier_b, roller_carrier_c"}
   - {part: "hanger struts (six, 48.3 x 4)", row: "hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30"}
-  - {part: "plan inset: bevels, six pinions, boxes, motors, lobes, screws, housings, members, rails, carriages, ears, column-top stubs, box tie ring, rollers, carriers, struts; lift motors, anchor blocks, descent arm, post and pad (X1 shared, swept against the struts)", row: "inset_plan rows; liftmotor_a/_b/_c, anchor_a/_b/_c, descent_arm, descent_stop_post, descent_stop"}
+  - {part: "plan inset: bevels, six pinions, boxes, motors, lobes, screws, housings, members, rails, carriages, ears, column-top stubs, box tie ring, rollers, carriers, struts; lift motors, anchor blocks, descent arms, posts and pads a, b, c (X1 shared, swept against the struts)", row: "inset_plan rows; liftmotor_a/_b/_c, anchor_a/_b/_c, descent_arm, descent_arm_b, descent_arm_c, descent_stop_post, descent_stop_post_b, descent_stop_post_c, descent_stop, descent_stop_b, descent_stop_c"}
   - {part: "drill axis; callouts (other developer, cutter joint, hanger)", row: "drill_axis, callout_iris, callout_cutter_joint, callout_hanger"}
-  - {part: "foot plates and 8 x M8 bolt groups, members a and b (inset)", row: "foot_plate_a, foot_plate_b, foot_bolt_a, foot_bolt_b"}
+  - {part: "foot plates and 8 x M8 bolt groups, members a and b; foot plate c and 12 x M8 bolt group (inset)", row: "foot_plate_a, foot_plate_b, foot_bolt_a, foot_bolt_b, foot_plate_c, foot_bolt_c"}
   - {part: "park pin, lug and block (inset); knob, flag, switch not drawn", row: "park_pin, park_pin_lug, park_pin_block"}
   - {part: "gear guard band segments (inset); lid, bays, switches not drawn", row: "gear_guard_1, gear_guard_2, gear_guard_3"}
   - {part: "NEMA 23 strike hood on motor 23 c; end-of-cut camera", row: "hood_23c, camera"}
@@ -661,7 +661,7 @@ features:
     neighbours:
     - {id: drill_tube, class: G, g_min: 10, source: 'ring bore r 100 to the barrel r 76.2: 23.80 (Designer 1.5 (b) FIX 1)'}
     - {id: roller_c, class: G, g_min: 3, source: 'least 3.03 at the slot mouth, 3.80 at the back wall (Designer P6i-des 1.4; Topologist R-PK 3.027 on the 5 deg chords)'}
-    - {id: roller_carrier_c, class: C, g_min: 0, source: 'carrier on the ring top face, 2 x M6 fitted shoulder screws (Designer P2 re-check R1)', kind: fastened}
+    - {id: roller_carrier_c, class: C, g_min: 0, source: 'carrier on the ring top face outside the pocket (|t| 18 to 28), 2 x D5 / M4 shoulder screws from below (Designer 2.R R1d 3)', kind: fastened, axes: [inset_plan]}   # at t 0 the apex r 110.3 lies over the pocket (r to 112): in section_full the pair is 1.70 apart (MEASURED, CUTC-Z), judged in the inset
     - {id: hanger_330_270, class: F, g_min: 0, source: 'bottom node on node_block_270 (Topologist P6i-top R-HN) (no contact: F, judged; Topologist P6j-top item 2)'}
     - {id: hanger_210_270, class: F, g_min: 0, source: 'bottom node on node_block_270 (Topologist P6i-top R-HN) (no contact: F, judged; Topologist P6j-top item 2)'}
     - {id: node_block_30, class: C, g_min: 0, source: block on the ring top face, kind: fastened}
@@ -705,13 +705,18 @@ features:
     projection_by_axes: {section_full: rectangle, inset_plan: circle}
   - id: roller_carrier_a
     name: roller carrier
-    shape: 'removable steel roller carrier r 82 to 112, 64 wide, 10 thick, on the stabilizer-ring top at theta 150 (tip + 98.5 to 108.5), held and located by 2 x M6 fitted shoulder screws at r 106, t +-25 (no dowels), bearing on the ring at |t| 18 to 32; lifts straight off past the struts (plan 3.11); carries the M12 eccentric stud vertical at r 92.2 with roller a hanging into the pocket; off for drill install (Designer 1.5 (b) FIX 1, FIX 18; P2 re-check R1)'
+    shape: 'removable steel roller carrier, chevron outline r 82 to 107.3 at |t| 28, apex r 110.3 on the radial, 56 wide, 10 thick, on the stabilizer-ring top at theta 150 (tip + 98.5 to 108.5), held and located by 2 x ISO 7379 D5 / M4 shoulder screws inverted, head under the stabilizer ring at r 104, t +-23 (stabilizer.carrier_fastener); lifts straight off past the struts (plan 5.28 at D48.3, S6-15); carries the M12 eccentric stud vertical at r 92.2 with roller a hanging into the pocket; off for drill install (Designer 2.R R1d (research/sean/cr_scratch/step2_designer_rvalues.md) 3; Design Note 47 addendum 3 (l))'
     kind: plate
     axis: null
-    projection: rectangle
-    keys: [stabilizer.carrier_r_in, stabilizer.carrier_r_out, stabilizer.carrier_width, stabilizer.carrier_thickness, stabilizer.position_above_tip, stabilizer.ring_thickness, stabilizer.roller_angle]
+    projection: polygon
+    keys: [stabilizer.carrier_r_in, stabilizer.carrier_r_out, stabilizer.carrier_apex_r, stabilizer.carrier_width, stabilizer.carrier_thickness, stabilizer.position_above_tip, stabilizer.ring_thickness, stabilizer.roller_angle]
     z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2, z_max: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stabilizer.carrier_thickness}
-    place: {r_in: stabilizer.carrier_r_in, r_out: stabilizer.carrier_r_out, theta: 'stabilizer.roller_angle[1]', half_width: stabilizer.carrier_width / 2, footprint: radial}
+    plan_poly:
+    - - ['(stabilizer.carrier_r_in) * cosd(stabilizer.roller_angle[1]) - (-stabilizer.carrier_width / 2) * sind(stabilizer.roller_angle[1])', '(stabilizer.carrier_r_in) * sind(stabilizer.roller_angle[1]) + (-stabilizer.carrier_width / 2) * cosd(stabilizer.roller_angle[1])']
+      - ['(stabilizer.carrier_r_out) * cosd(stabilizer.roller_angle[1]) - (-stabilizer.carrier_width / 2) * sind(stabilizer.roller_angle[1])', '(stabilizer.carrier_r_out) * sind(stabilizer.roller_angle[1]) + (-stabilizer.carrier_width / 2) * cosd(stabilizer.roller_angle[1])']
+      - ['(stabilizer.carrier_apex_r) * cosd(stabilizer.roller_angle[1]) - (0) * sind(stabilizer.roller_angle[1])', '(stabilizer.carrier_apex_r) * sind(stabilizer.roller_angle[1]) + (0) * cosd(stabilizer.roller_angle[1])']
+      - ['(stabilizer.carrier_r_out) * cosd(stabilizer.roller_angle[1]) - (stabilizer.carrier_width / 2) * sind(stabilizer.roller_angle[1])', '(stabilizer.carrier_r_out) * sind(stabilizer.roller_angle[1]) + (stabilizer.carrier_width / 2) * cosd(stabilizer.roller_angle[1])']
+      - ['(stabilizer.carrier_r_in) * cosd(stabilizer.roller_angle[1]) - (stabilizer.carrier_width / 2) * sind(stabilizer.roller_angle[1])', '(stabilizer.carrier_r_in) * sind(stabilizer.roller_angle[1]) + (stabilizer.carrier_width / 2) * cosd(stabilizer.roller_angle[1])']
     label: null
     neighbours:
     - {id: stabilizer_ring, class: C, g_min: 0, source: carrier on the ring top face, kind: fastened, axes: [inset_plan]}   # judged in the inset; in section_full the ring top face under carrier a lies behind the plane, not drawn (R-HN rule 3)
@@ -723,6 +728,7 @@ features:
     axes: [section_full, inset_plan]   # 1.5 (d) P6b (Topologist P6i-top R-CV): x -112.99 to -55.01 in the band, drawn beyond; hidden parts dashed by the renderer
     section_class: beyond
     hatch: steel
+    projection_by_axes: {section_full: rectangle, inset_plan: polygon}
   - id: roller_b
     name: stabilizer roller
     shape: cam follower OD 32 x 14, axis vertical, rolling on the barrel OD at tip + 88.5, on an M12 eccentric stud (+-0.5) in roller carrier b, hanging into the ring pocket (Designer 1.5 (b) FIX 1); the theta 270 roller in section, 30 and 150 beyond (plan inset)
@@ -747,13 +753,18 @@ features:
     projection_by_axes: {section_full: rectangle, inset_plan: circle}
   - id: roller_carrier_b
     name: roller carrier
-    shape: 'removable steel roller carrier r 82 to 112, 64 wide, 10 thick, on the stabilizer-ring top at theta 30 (tip + 98.5 to 108.5), held and located by 2 x M6 fitted shoulder screws at r 106, t +-25 (no dowels), bearing on the ring at |t| 18 to 32; lifts straight off past the struts (plan 3.11); carries the M12 eccentric stud vertical at r 92.2 with roller b hanging into the pocket; off for drill install (Designer 1.5 (b) FIX 1, FIX 18; P2 re-check R1)'
+    shape: 'removable steel roller carrier, chevron outline r 82 to 107.3 at |t| 28, apex r 110.3 on the radial, 56 wide, 10 thick, on the stabilizer-ring top at theta 30 (tip + 98.5 to 108.5), held and located by 2 x ISO 7379 D5 / M4 shoulder screws inverted, head under the stabilizer ring at r 104, t +-23 (stabilizer.carrier_fastener); lifts straight off past the struts (plan 5.28 at D48.3, S6-15); carries the M12 eccentric stud vertical at r 92.2 with roller b hanging into the pocket; off for drill install (Designer 2.R R1d (research/sean/cr_scratch/step2_designer_rvalues.md) 3; Design Note 47 addendum 3 (l))'
     kind: plate
     axis: null
-    projection: rectangle
-    keys: [stabilizer.carrier_r_in, stabilizer.carrier_r_out, stabilizer.carrier_width, stabilizer.carrier_thickness, stabilizer.position_above_tip, stabilizer.ring_thickness, stabilizer.roller_angle]
+    projection: polygon
+    keys: [stabilizer.carrier_r_in, stabilizer.carrier_r_out, stabilizer.carrier_apex_r, stabilizer.carrier_width, stabilizer.carrier_thickness, stabilizer.position_above_tip, stabilizer.ring_thickness, stabilizer.roller_angle]
     z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2, z_max: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stabilizer.carrier_thickness}
-    place: {r_in: stabilizer.carrier_r_in, r_out: stabilizer.carrier_r_out, theta: 'stabilizer.roller_angle[0]', half_width: stabilizer.carrier_width / 2, footprint: radial}
+    plan_poly:
+    - - ['(stabilizer.carrier_r_in) * cosd(stabilizer.roller_angle[0]) - (-stabilizer.carrier_width / 2) * sind(stabilizer.roller_angle[0])', '(stabilizer.carrier_r_in) * sind(stabilizer.roller_angle[0]) + (-stabilizer.carrier_width / 2) * cosd(stabilizer.roller_angle[0])']
+      - ['(stabilizer.carrier_r_out) * cosd(stabilizer.roller_angle[0]) - (-stabilizer.carrier_width / 2) * sind(stabilizer.roller_angle[0])', '(stabilizer.carrier_r_out) * sind(stabilizer.roller_angle[0]) + (-stabilizer.carrier_width / 2) * cosd(stabilizer.roller_angle[0])']
+      - ['(stabilizer.carrier_apex_r) * cosd(stabilizer.roller_angle[0]) - (0) * sind(stabilizer.roller_angle[0])', '(stabilizer.carrier_apex_r) * sind(stabilizer.roller_angle[0]) + (0) * cosd(stabilizer.roller_angle[0])']
+      - ['(stabilizer.carrier_r_out) * cosd(stabilizer.roller_angle[0]) - (stabilizer.carrier_width / 2) * sind(stabilizer.roller_angle[0])', '(stabilizer.carrier_r_out) * sind(stabilizer.roller_angle[0]) + (stabilizer.carrier_width / 2) * cosd(stabilizer.roller_angle[0])']
+      - ['(stabilizer.carrier_r_in) * cosd(stabilizer.roller_angle[0]) - (stabilizer.carrier_width / 2) * sind(stabilizer.roller_angle[0])', '(stabilizer.carrier_r_in) * sind(stabilizer.roller_angle[0]) + (stabilizer.carrier_width / 2) * cosd(stabilizer.roller_angle[0])']
     label: null
     neighbours:
     - {id: stabilizer_ring, class: C, g_min: 0, source: carrier on the ring top face, kind: fastened}
@@ -765,6 +776,7 @@ features:
     axes: [inset_plan]
     section_class: cut
     hatch: steel
+    projection_by_axes: {section_full: rectangle, inset_plan: polygon}
   - id: roller_c
     name: stabilizer roller
     shape: cam follower OD 32 x 14, axis vertical, rolling on the barrel OD at tip + 88.5, on an M12 eccentric stud (+-0.5) in roller carrier c, hanging into the ring pocket (Designer 1.5 (b) FIX 1); the theta 270 roller in section, 30 and 150 beyond (plan inset)
@@ -813,16 +825,21 @@ features:
     - ['stabilizer.stud_r * sind(stabilizer.roller_angle[2]) - stabilizer.stud_nut_af / 2', 'stabilizer.stud_r * sind(stabilizer.roller_angle[2]) + stabilizer.stud_nut_af / 2', tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stabilizer.carrier_thickness, tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stabilizer.carrier_thickness + stabilizer.stud_nut_height]
   - id: roller_carrier_c
     name: roller carrier
-    shape: 'removable steel roller carrier r 82 to 112, 64 wide, 10 thick, on the stabilizer-ring top at theta 270 (tip + 98.5 to 108.5), held and located by 2 x M6 fitted shoulder screws at r 106, t +-25 (no dowels), bearing on the ring at |t| 18 to 32; lifts straight off past the struts (plan 3.11); carries the M12 eccentric stud vertical at r 92.2 with roller c hanging into the pocket; off for drill install (Designer 1.5 (b) FIX 1, FIX 18; P2 re-check R1)'
+    shape: 'removable steel roller carrier, chevron outline r 82 to 107.3 at |t| 28, apex r 110.3 on the radial, 56 wide, 10 thick, on the stabilizer-ring top at theta 270 (tip + 98.5 to 108.5), held and located by 2 x ISO 7379 D5 / M4 shoulder screws inverted, head under the stabilizer ring at r 104, t +-23 (stabilizer.carrier_fastener); lifts straight off past the struts (plan 5.28 at D48.3, S6-15); carries the M12 eccentric stud vertical at r 92.2 with roller c hanging into the pocket; off for drill install (Designer 2.R R1d (research/sean/cr_scratch/step2_designer_rvalues.md) 3; Design Note 47 addendum 3 (l))'
     kind: plate
     axis: null
-    projection: rectangle
-    keys: [stabilizer.carrier_r_in, stabilizer.carrier_r_out, stabilizer.carrier_width, stabilizer.carrier_thickness, stabilizer.position_above_tip, stabilizer.ring_thickness, stabilizer.roller_angle]
+    projection: polygon
+    keys: [stabilizer.carrier_r_in, stabilizer.carrier_r_out, stabilizer.carrier_apex_r, stabilizer.carrier_width, stabilizer.carrier_thickness, stabilizer.position_above_tip, stabilizer.ring_thickness, stabilizer.roller_angle]
     z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2, z_max: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stabilizer.carrier_thickness}
-    place: {r_in: stabilizer.carrier_r_in, r_out: stabilizer.carrier_r_out, theta: 'stabilizer.roller_angle[2]', half_width: stabilizer.carrier_width / 2, footprint: radial}
+    plan_poly:
+    - - ['(stabilizer.carrier_r_in) * cosd(stabilizer.roller_angle[2]) - (-stabilizer.carrier_width / 2) * sind(stabilizer.roller_angle[2])', '(stabilizer.carrier_r_in) * sind(stabilizer.roller_angle[2]) + (-stabilizer.carrier_width / 2) * cosd(stabilizer.roller_angle[2])']
+      - ['(stabilizer.carrier_r_out) * cosd(stabilizer.roller_angle[2]) - (-stabilizer.carrier_width / 2) * sind(stabilizer.roller_angle[2])', '(stabilizer.carrier_r_out) * sind(stabilizer.roller_angle[2]) + (-stabilizer.carrier_width / 2) * cosd(stabilizer.roller_angle[2])']
+      - ['(stabilizer.carrier_apex_r) * cosd(stabilizer.roller_angle[2]) - (0) * sind(stabilizer.roller_angle[2])', '(stabilizer.carrier_apex_r) * sind(stabilizer.roller_angle[2]) + (0) * cosd(stabilizer.roller_angle[2])']
+      - ['(stabilizer.carrier_r_out) * cosd(stabilizer.roller_angle[2]) - (stabilizer.carrier_width / 2) * sind(stabilizer.roller_angle[2])', '(stabilizer.carrier_r_out) * sind(stabilizer.roller_angle[2]) + (stabilizer.carrier_width / 2) * cosd(stabilizer.roller_angle[2])']
+      - ['(stabilizer.carrier_r_in) * cosd(stabilizer.roller_angle[2]) - (stabilizer.carrier_width / 2) * sind(stabilizer.roller_angle[2])', '(stabilizer.carrier_r_in) * sind(stabilizer.roller_angle[2]) + (stabilizer.carrier_width / 2) * cosd(stabilizer.roller_angle[2])']
     label: null
     neighbours:
-    - {id: stabilizer_ring, class: C, g_min: 0, source: carrier on the ring top face, kind: fastened}
+    - {id: stabilizer_ring, class: C, g_min: 0, source: 'carrier on the ring top face outside the pocket (|t| 18 to 28)', kind: fastened, axes: [inset_plan]}   # section_full cuts the carrier at t 0 over the pocket: 1.70 apart (MEASURED, CUTC-Z), judged in the inset
     - {id: roller_c, class: N, source: eccentric stud in the carrier}
     - {id: roller_stud_c, class: N, source: stud through the carrier bore, nut on the carrier top}
     - {id: drill_tube, class: G, g_min: 5, source: 'carrier r 82 to the barrel r 76.2: 5.80'}
@@ -832,21 +849,21 @@ features:
     axes: [section_full, inset_plan]
     section_class: cut
     hatch: steel
-    projection_by_axes: {section_full: rectangle, inset_plan: rectangle}
+    projection_by_axes: {section_full: rectangle, inset_plan: polygon}
     section_u:
-    - ['-stabilizer.carrier_r_out', '-stabilizer.carrier_r_in', tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2, tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stabilizer.carrier_thickness]
+    - ['-stabilizer.carrier_apex_r', '-stabilizer.carrier_r_in', tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2, tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stabilizer.carrier_thickness]
   - id: carrier_screw_c
     name: carrier c shoulder screw head (x -25)
-    shape: 'ISO 7379 fitted shoulder screw head D13 x 5.5 of carrier c at r 106, t -25 (x -25, behind the plane in the band): drawn beyond on the carrier top (Designer P6j-des 1.7); the x +25 screw lies in front'
+    shape: 'ISO 7379 D5 / M4 fitted shoulder screw head D8 x 4.5 of carrier c at r 104, t -23 (x -23, behind the plane in the band), inverted under the stabilizer ring: drawn beyond (Designer 2.R R1d (research/sean/cr_scratch/step2_designer_rvalues.md) 3); the x +23 screw lies in front'
     kind: cylinder
     axis: Z
     projection: rectangle
-    keys: [stabilizer.carrier_screw_r, stabilizer.carrier_screw_t, stabilizer.carrier_screw_head_d, stabilizer.carrier_screw_head_h, stabilizer.roller_angle, stabilizer.position_above_tip, stabilizer.ring_thickness, stabilizer.carrier_thickness]
-    z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stabilizer.carrier_thickness, z_max: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stabilizer.carrier_thickness + stabilizer.carrier_screw_head_h}
+    keys: [stabilizer.carrier_screw_r, stabilizer.carrier_screw_t, stabilizer.carrier_screw_head_d, stabilizer.carrier_screw_head_h, stabilizer.roller_angle, stabilizer.position_above_tip, stabilizer.ring_thickness, stabilizer.carrier_fastener]
+    z_rule: {z_min: tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2 - stabilizer.carrier_screw_head_h, z_max: tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2}
     place: {r_in: 'sqrt(stabilizer.carrier_screw_r * stabilizer.carrier_screw_r + stabilizer.carrier_screw_t * stabilizer.carrier_screw_t)', theta: 'stabilizer.roller_angle[2] - atand(stabilizer.carrier_screw_t / stabilizer.carrier_screw_r)', half_width: stabilizer.carrier_screw_head_d / 2, footprint: round}
     label: null
     neighbours:
-    - {id: roller_carrier_c, class: C, g_min: 0, source: 'head on the carrier top (Designer P6j-des 1.7)', kind: fastened}
+    - {id: stabilizer_ring, class: F, g_min: 0, source: 'head under the stabilizer ring at t -23, outside the pocket half width 18; section_full shows the ring cut at t 0 across the pocket, 4.0 apart (MEASURED, CUTC-Z); fastened, judged (Designer 2.R R1d 3)'}
     sense: []
     chain: []
     moves: true
@@ -923,7 +940,7 @@ features:
     - ['-(hanger.bottom_node_r + hanger.node_block_radial / 2)', '-(hanger.bottom_node_r - hanger.node_block_radial / 2)', tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2, tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height]
   - id: hanger_90_30
     name: hanger strut
-    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
+    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (hanger.end_fitting, hanger.joint_bolt; Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
     projection: line
@@ -942,9 +959,9 @@ features:
     - {id: ring_lobe_c, class: C, g_min: 0, source: 'top node under lobe at theta 90 (r 235 in the lobe r 230 to 262), own bolts through the lobe (Topologist P6i-top R-HN)', kind: fastened}
     - {id: stabilizer_ring, class: F, g_min: 0, source: 'bottom node on the node block, the block on the ring top (Topologist P6i-top R-HN) (no contact: F, judged; Topologist P6j-top item 2)'}
     - {id: node_block_30, class: C, g_min: 0, source: 'bottom node clevis on the node-block top (Topologist P6i-top R-HN; Designer P6i-des 1.5)', kind: fastened}
-    - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
-    - {id: roller_carrier_b, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
-    - {id: roller_carrier_c, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
+    - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 5.28 at D48.3 (Designer 2.R R1d 3) (Designer P2 re-check R1)'}
+    - {id: roller_carrier_b, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 5.28 at D48.3 (Designer 2.R R1d 3) (Designer P2 re-check R1)'}
+    - {id: roller_carrier_c, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 5.28 at D48.3 (Designer 2.R R1d 3) (Designer P2 re-check R1)'}
     - {id: liftmotor_a, class: G, g_min: 10, source: 'fixed row the strut sweeps past (inset, X1 shared): least 14.30 at r 140 (9.40 at r 145) over every pose (Designer P2 re-check N1; P2f2 dry run)'}
     - {id: liftmotor_b, class: G, g_min: 10, source: 'fixed row the strut sweeps past (inset, X1 shared): least 14.30 at r 140 (9.40 at r 145) over every pose (Designer P2 re-check N1; P2f2 dry run)'}
     - {id: liftmotor_c, class: G, g_min: 10, source: 'fixed row the strut sweeps past (inset, X1 shared): least 14.33 at r 140 (9.42 at r 145) over every pose (Designer P2 re-check N1; P2f2 dry run)'}
@@ -972,7 +989,7 @@ features:
     projection_by_axes: {section_full: line, inset_plan: rectangle}
   - id: hanger_90_150
     name: hanger strut
-    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 150 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
+    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 150 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (hanger.end_fitting, hanger.joint_bolt; Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
     projection: line
@@ -990,9 +1007,9 @@ features:
     - {id: ring_lobe_c, class: C, g_min: 0, source: 'top node under lobe at theta 90 (r 235 in the lobe r 230 to 262), own bolts through the lobe (Topologist P6i-top R-HN)', kind: fastened}
     - {id: stabilizer_ring, class: F, g_min: 0, source: 'bottom node on the node block, the block on the ring top (Topologist P6i-top R-HN) (no contact: F, judged; Topologist P6j-top item 2)'}
     - {id: node_block_150, class: C, g_min: 0, source: 'bottom node clevis on the node-block top (Topologist P6i-top R-HN; Designer P6i-des 1.5)', kind: fastened}
-    - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
-    - {id: roller_carrier_b, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
-    - {id: roller_carrier_c, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
+    - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 5.28 at D48.3 (Designer 2.R R1d 3) (Designer P2 re-check R1)'}
+    - {id: roller_carrier_b, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 5.28 at D48.3 (Designer 2.R R1d 3) (Designer P2 re-check R1)'}
+    - {id: roller_carrier_c, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 5.28 at D48.3 (Designer 2.R R1d 3) (Designer P2 re-check R1)'}
     - {id: liftmotor_a, class: G, g_min: 10, source: 'fixed row the strut sweeps past (inset, X1 shared): least 14.30 at r 140 (9.40 at r 145) over every pose (Designer P2 re-check N1; P2f2 dry run)'}
     - {id: liftmotor_b, class: G, g_min: 10, source: 'fixed row the strut sweeps past (inset, X1 shared): least 14.30 at r 140 (9.40 at r 145) over every pose (Designer P2 re-check N1; P2f2 dry run)'}
     - {id: liftmotor_c, class: G, g_min: 10, source: 'fixed row the strut sweeps past (inset, X1 shared): least 14.33 at r 140 (9.42 at r 145) over every pose (Designer P2 re-check N1; P2f2 dry run)'}
@@ -1020,7 +1037,7 @@ features:
     projection_by_axes: {section_full: line, inset_plan: rectangle}
   - id: hanger_210_150
     name: hanger strut
-    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 210 (r 235) to the bottom node on the stabilizer top at theta 150 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
+    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 210 (r 235) to the bottom node on the stabilizer top at theta 150 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (hanger.end_fitting, hanger.joint_bolt; Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
     projection: line
@@ -1038,9 +1055,9 @@ features:
     - {id: ring_lobe_a, class: C, g_min: 0, source: 'top node under lobe at theta 210 (r 235 in the lobe r 230 to 262), own bolts through the lobe (Topologist P6i-top R-HN)', kind: fastened}
     - {id: stabilizer_ring, class: F, g_min: 0, source: 'bottom node on the node block, the block on the ring top (Topologist P6i-top R-HN) (no contact: F, judged; Topologist P6j-top item 2)'}
     - {id: node_block_150, class: C, g_min: 0, source: 'bottom node clevis on the node-block top (Topologist P6i-top R-HN; Designer P6i-des 1.5)', kind: fastened}
-    - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
-    - {id: roller_carrier_b, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
-    - {id: roller_carrier_c, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
+    - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 5.28 at D48.3 (Designer 2.R R1d 3) (Designer P2 re-check R1)'}
+    - {id: roller_carrier_b, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 5.28 at D48.3 (Designer 2.R R1d 3) (Designer P2 re-check R1)'}
+    - {id: roller_carrier_c, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 5.28 at D48.3 (Designer 2.R R1d 3) (Designer P2 re-check R1)'}
     - {id: liftmotor_a, class: G, g_min: 10, source: 'fixed row the strut sweeps past (inset, X1 shared): least 14.30 at r 140 (9.40 at r 145) over every pose (Designer P2 re-check N1; P2f2 dry run)'}
     - {id: liftmotor_b, class: G, g_min: 10, source: 'fixed row the strut sweeps past (inset, X1 shared): least 14.30 at r 140 (9.40 at r 145) over every pose (Designer P2 re-check N1; P2f2 dry run)'}
     - {id: liftmotor_c, class: G, g_min: 10, source: 'fixed row the strut sweeps past (inset, X1 shared): least 14.33 at r 140 (9.42 at r 145) over every pose (Designer P2 re-check N1; P2f2 dry run)'}
@@ -1068,7 +1085,7 @@ features:
     projection_by_axes: {section_full: line, inset_plan: rectangle}
   - id: hanger_210_270
     name: hanger strut
-    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 210 (r 235) to the bottom node on the stabilizer top at theta 270 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
+    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 210 (r 235) to the bottom node on the stabilizer top at theta 270 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (hanger.end_fitting, hanger.joint_bolt; Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
     projection: line
@@ -1086,9 +1103,9 @@ features:
     - {id: ring_lobe_a, class: C, g_min: 0, source: 'top node under lobe at theta 210 (r 235 in the lobe r 230 to 262), own bolts through the lobe (Topologist P6i-top R-HN)', kind: fastened}
     - {id: stabilizer_ring, class: F, g_min: 0, source: 'bottom node on the node block, the block on the ring top (Topologist P6i-top R-HN) (no contact: F, judged; Topologist P6j-top item 2)'}
     - {id: node_block_270, class: C, g_min: 0, source: 'bottom node clevis on the node-block top (Topologist P6i-top R-HN; Designer P6i-des 1.5)', kind: fastened}
-    - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
-    - {id: roller_carrier_b, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
-    - {id: roller_carrier_c, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
+    - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 5.28 at D48.3 (Designer 2.R R1d 3) (Designer P2 re-check R1)'}
+    - {id: roller_carrier_b, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 5.28 at D48.3 (Designer 2.R R1d 3) (Designer P2 re-check R1)'}
+    - {id: roller_carrier_c, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 5.28 at D48.3 (Designer 2.R R1d 3) (Designer P2 re-check R1)'}
     - {id: liftmotor_a, class: G, g_min: 10, source: 'fixed row the strut sweeps past (inset, X1 shared): least 14.30 at r 140 (9.40 at r 145) over every pose (Designer P2 re-check N1; P2f2 dry run)'}
     - {id: liftmotor_b, class: G, g_min: 10, source: 'fixed row the strut sweeps past (inset, X1 shared): least 14.30 at r 140 (9.40 at r 145) over every pose (Designer P2 re-check N1; P2f2 dry run)'}
     - {id: liftmotor_c, class: G, g_min: 10, source: 'fixed row the strut sweeps past (inset, X1 shared): least 14.33 at r 140 (9.42 at r 145) over every pose (Designer P2 re-check N1; P2f2 dry run)'}
@@ -1116,7 +1133,7 @@ features:
     projection_by_axes: {section_full: line, inset_plan: rectangle}
   - id: hanger_330_270
     name: hanger strut
-    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 330 (r 235) to the bottom node on the stabilizer top at theta 270 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
+    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 330 (r 235) to the bottom node on the stabilizer top at theta 270 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (hanger.end_fitting, hanger.joint_bolt; Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
     projection: line
@@ -1134,9 +1151,9 @@ features:
     - {id: ring_lobe_b, class: C, g_min: 0, source: 'top node under lobe at theta 330 (r 235 in the lobe r 230 to 262), own bolts through the lobe (Topologist P6i-top R-HN)', kind: fastened}
     - {id: stabilizer_ring, class: F, g_min: 0, source: 'bottom node on the node block, the block on the ring top (Topologist P6i-top R-HN) (no contact: F, judged; Topologist P6j-top item 2)'}
     - {id: node_block_270, class: C, g_min: 0, source: 'bottom node clevis on the node-block top (Topologist P6i-top R-HN; Designer P6i-des 1.5)', kind: fastened}
-    - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
-    - {id: roller_carrier_b, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
-    - {id: roller_carrier_c, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
+    - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 5.28 at D48.3 (Designer 2.R R1d 3) (Designer P2 re-check R1)'}
+    - {id: roller_carrier_b, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 5.28 at D48.3 (Designer 2.R R1d 3) (Designer P2 re-check R1)'}
+    - {id: roller_carrier_c, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 5.28 at D48.3 (Designer 2.R R1d 3) (Designer P2 re-check R1)'}
     - {id: liftmotor_a, class: G, g_min: 10, source: 'fixed row the strut sweeps past (inset, X1 shared): least 14.30 at r 140 (9.40 at r 145) over every pose (Designer P2 re-check N1; P2f2 dry run)'}
     - {id: liftmotor_b, class: G, g_min: 10, source: 'fixed row the strut sweeps past (inset, X1 shared): least 14.30 at r 140 (9.40 at r 145) over every pose (Designer P2 re-check N1; P2f2 dry run)'}
     - {id: liftmotor_c, class: G, g_min: 10, source: 'fixed row the strut sweeps past (inset, X1 shared): least 14.33 at r 140 (9.42 at r 145) over every pose (Designer P2 re-check N1; P2f2 dry run)'}
@@ -1164,7 +1181,7 @@ features:
     projection_by_axes: {section_full: line, inset_plan: rectangle}
   - id: hanger_330_30
     name: hanger strut
-    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 330 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
+    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 330 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (hanger.end_fitting, hanger.joint_bolt; Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
     projection: line
@@ -1181,9 +1198,9 @@ features:
     - {id: ring_lobe_b, class: C, g_min: 0, source: 'top node under lobe at theta 330 (r 235 in the lobe r 230 to 262), own bolts through the lobe (Topologist P6i-top R-HN)', kind: fastened}
     - {id: stabilizer_ring, class: F, g_min: 0, source: 'bottom node on the node block, the block on the ring top (Topologist P6i-top R-HN) (no contact: F, judged; Topologist P6j-top item 2)'}
     - {id: node_block_30, class: C, g_min: 0, source: 'bottom node clevis on the node-block top (Topologist P6i-top R-HN; Designer P6i-des 1.5)', kind: fastened}
-    - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
-    - {id: roller_carrier_b, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
-    - {id: roller_carrier_c, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 3.11 (Designer P2 re-check R1)'}
+    - {id: roller_carrier_a, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 5.28 at D48.3 (Designer 2.R R1d 3) (Designer P2 re-check R1)'}
+    - {id: roller_carrier_b, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 5.28 at D48.3 (Designer 2.R R1d 3) (Designer P2 re-check R1)'}
+    - {id: roller_carrier_c, class: G, g_min: 5, source: 'z gap 10.00 to the carrier top (node blocks 20), plan 5.28 at D48.3 (Designer 2.R R1d 3) (Designer P2 re-check R1)'}
     - {id: liftmotor_a, class: G, g_min: 10, source: 'fixed row the strut sweeps past (inset, X1 shared): least 14.30 at r 140 (9.40 at r 145) over every pose (Designer P2 re-check N1; P2f2 dry run)'}
     - {id: liftmotor_b, class: G, g_min: 10, source: 'fixed row the strut sweeps past (inset, X1 shared): least 14.30 at r 140 (9.40 at r 145) over every pose (Designer P2 re-check N1; P2f2 dry run)'}
     - {id: liftmotor_c, class: G, g_min: 10, source: 'fixed row the strut sweeps past (inset, X1 shared): least 14.33 at r 140 (9.42 at r 145) over every pose (Designer P2 re-check N1; P2f2 dry run)'}
@@ -2033,16 +2050,17 @@ features:
     - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.journal_d / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.journal_d / 2', jackscrew.top_guide_z - jackscrew.guide_allowance, jackscrew.top_guide_z]
   - id: frame_upper_c
     name: screw frame member on the rail
-    shape: 'steel tube 60 x 60 x 4 column c cut lengthwise at its centre: walls u -304 to -300 and -248 to -244, steel hatch, the far inner face beyond as an outline; on the -Y rail top from z_A 0, welded into the box tie ring at frame_upper.top_tie_z 1987.40 (above the Axes 2 crop); 60 square in the inset (Design Note 37 addendum Steel tube + tie plate; Designer P6i-des section 2)'
+    shape: 'steel tube 60 x 60 x 4 column c cut lengthwise at its centre: walls u -304 to -300 and -248 to -244, steel hatch, the far inner face beyond as an outline; on foot plate c (22 above z_A 0) bridging the column notch (Design Note 47 addendum 3 (i)), welded into the box tie ring at frame_upper.top_tie_z 1987.40 (above the Axes 2 crop); 60 square in the inset (Design Note 37 addendum Steel tube + tie plate; Designer P6i-des section 2)'
     kind: prism
     axis: Z
     projection: rectangle
-    keys: [frame_upper.radius, frame_upper.member_length_rail, frame_upper.member_wall, frame_upper.top_tie_z, frame_upper.orientation, frame_upper.foot, profile.width, jackscrew.angle, base.column_notch, base.column_notch_x]
-    z_rule: {z_min: 0, z_max: frame_upper.member_length_rail}
+    keys: [frame_upper.radius, frame_upper.member_length_rail, frame_upper.member_wall, frame_upper.top_tie_z, frame_upper.orientation, frame_upper.foot, frame_upper.foot_plate_thickness, base.plate_thickness, profile.width, jackscrew.angle, base.column_notch, base.column_notch_x]
+    z_rule: {z_min: base.plate_thickness + frame_upper.foot_plate_thickness, z_max: frame_upper.member_length_rail}
     place: {r_in: frame_upper.radius - profile.width / 2, r_out: frame_upper.radius + profile.width / 2, theta: 'jackscrew.angle[2]', half_width: profile.width / 2, footprint: radial}
     label: null
     neighbours:
     - {id: bracket_guide_c, class: C, g_min: 0, source: arm bolted to the member inner face}
+    - {id: foot_plate_c, class: C, g_min: 0, kind: fastened, source: 'tube welded on foot plate c (Design Note 47 addendum 3 (i))', axes: [inset_plan]}
     sense: []
     chain: [stall_down, stall_up]
     moves: true
@@ -2050,8 +2068,8 @@ features:
     section_class: cut
     hatch: steel
     section_u:   # tube walls (Designer P6i-des section 2); z to member_length_rail as the X1 z_rule (the column top at top_tie_z lies above the Axes 2 crop)
-    - [-(frame_upper.radius + profile.width / 2), -(frame_upper.radius + profile.width / 2 - frame_upper.member_wall), 0, frame_upper.member_length_rail]
-    - [-(frame_upper.radius - profile.width / 2 + frame_upper.member_wall), -(frame_upper.radius - profile.width / 2), 0, frame_upper.member_length_rail]
+    - [-(frame_upper.radius + profile.width / 2), -(frame_upper.radius + profile.width / 2 - frame_upper.member_wall), base.plate_thickness + frame_upper.foot_plate_thickness, frame_upper.member_length_rail]
+    - [-(frame_upper.radius - profile.width / 2 + frame_upper.member_wall), -(frame_upper.radius - profile.width / 2), base.plate_thickness + frame_upper.foot_plate_thickness, frame_upper.member_length_rail]
   - id: guide_c
     name: top guide (radial only)
     shape: 'top-guide block D42 x 30 hatched, one radial bearing (row guide_bearing_c), journal through with no shoulder: radial support only (Designer 1.3 (a) section 7)'
@@ -2738,13 +2756,13 @@ features:
     stub_at: {drill_tube: ['drill.tube_od / 2', 'tip + drill.head_length + 6']}
   - id: callout_hanger
     name: hanger callout
-    shape: 'callout ''hanger: hexapod 48.3 x 4 (designed, Design Note 46 D9 B); stiffness DERIVED struts only 33.13 N/um against 22.5, gated by S6-12 (Design Note 37 A12)'' with a leader to one strut (2.R R1; was the stand-in callout, 28.72 N/um)'
+    shape: 'callout ''hanger: hexapod 48.3 x 4 (designed, Design Note 46 D9 B); M16 friction-grip joints; stiffness DERIVED with joints 24.95 N/um against 22.5, gated by S6-12 (Design Note 37 A12; Design Note 47 addendum 4 (m))'' with a leader to one strut (2.R R1s fix pass; was struts only 33.13 at 2.R R1, the stand-in 28.72 N/um)'
     kind: callout
     axis: null
     projection: line
-    keys: [hanger.stiffness_struts, hanger.stiffness_loftsman, stabilizer.stiffness_min]
+    keys: [hanger.stiffness_lateral, hanger.stiffness_struts, hanger.stiffness_joints, hanger.stiffness_loftsman, stabilizer.stiffness_min]
     z_rule: null
-    label: {text: 'hanger, six struts 48.3 x 4: struts-only stiffness', key: hanger.stiffness_struts, fmt: .2f, suffix: N/um against 22.5}
+    label: {text: 'hanger, six struts 48.3 x 4, friction-grip joints: stiffness', key: hanger.stiffness_lateral, fmt: .2f, suffix: N/um against 22.5}
     neighbours: []
     sense: []
     chain: []
@@ -2896,18 +2914,106 @@ features:
     moves: false
     axes: [inset_plan]
 
-  - id: park_pin_lug
-    name: park-pin lug
-    shape: steel lug under the ring at member a, s 195 to 274, t -40 to -60 (member-a frame, -t the clockwise face), hanging 40 below the ring underside with a 15 foot under the ring, 2 x M8 countersunk from below; D16.5 pin hole across s at t -50 (Design Note 46 D6 C; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.4)
-    kind: prism
+  - id: foot_plate_c
+    name: member foot plate c
+    shape: steel foot plate 220 (x) x 130 (y) x 10 under member c, x -110 to 110, y -304 to -174, on the base plate top bridging base.column_notch; the member tube welded on it, 22 above z_A 0 as members a, b; 12 x M8 through it (8 into the rail top slots, 4 into the plate-support top slots) into slot-8 nuts (Design Note 47 addendum 3 (i) '12 x M8 bridging (Rec.)'; Designer 2.R R1d (research/sean/cr_scratch/step2_designer_rvalues.md) 1)
+    kind: plate
     axis: null
     projection: rectangle
-    keys: [jackscrew.angle, park_pin.lug_s_in, park_pin.lug_s_out, park_pin.lug_t_in, park_pin.lug_t_out, park_pin.lug_drop, park_pin.lug_foot, park_pin.hole_d, park_pin.lug_mass]
+    keys: [frame_upper.radius, profile.width, frame_upper.foot_c_plate_x, frame_upper.foot_c_plate_y, frame_upper.foot_plate_thickness, frame_upper.foot_c_plate_mass, base.plate_thickness]
+    z_rule: {z_min: base.plate_thickness, z_max: base.plate_thickness + frame_upper.foot_plate_thickness}
+    plan_poly:
+    - - ['-frame_upper.foot_c_plate_x / 2', '-(frame_upper.radius + profile.width / 2)']
+      - ['frame_upper.foot_c_plate_x / 2', '-(frame_upper.radius + profile.width / 2)']
+      - ['frame_upper.foot_c_plate_x / 2', '-(frame_upper.radius + profile.width / 2) + frame_upper.foot_c_plate_y']
+      - ['-frame_upper.foot_c_plate_x / 2', '-(frame_upper.radius + profile.width / 2) + frame_upper.foot_c_plate_y']
+    label: null
+    neighbours:
+    - {id: frame_upper_c, class: C, g_min: 0, source: 'tube welded on the foot plate c', kind: fastened}
+    sense: []
+    chain: [axial]
+    moves: false
+    axes: [inset_plan]
+
+  - id: foot_bolt_c
+    name: foot bolts 12 x M8
+    shape: 12 x M8 8.8 hex heads on the foot plate c top, 8 on the rail slot lines y -289 / -259 at x +-60, +-90 and 4 on the plate-support top slots at x +-97, y -214 / -189; heads as 13 squares in plan (Design Note 47 addendum 3 (i) '12 x M8 bridging (Rec.)'; Designer 2.R R1d (research/sean/cr_scratch/step2_designer_rvalues.md) 1)
+    kind: prism
+    axis: Z
+    projection: rectangle
+    keys: [frame_upper.radius, frame_upper.foot_c_bolt_rows, frame_upper.foot_c_slot_x, frame_upper.foot_c_support_x, frame_upper.foot_c_support_y, frame_upper.foot_c_bolt_count, frame_upper.foot_bolt_head_s, frame_upper.foot_bolt_head_k, frame_upper.foot_plate_thickness, base.plate_thickness, frame_upper.foot_bolt_d]
+    z_rule: {z_min: base.plate_thickness + frame_upper.foot_plate_thickness, z_max: base.plate_thickness + frame_upper.foot_plate_thickness + frame_upper.foot_bolt_head_k}
+    plan_poly:
+    - - ['frame_upper.foot_c_bolt_rows[0] - frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius - frame_upper.foot_c_slot_x - frame_upper.foot_bolt_head_s / 2']
+      - ['frame_upper.foot_c_bolt_rows[0] + frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius - frame_upper.foot_c_slot_x - frame_upper.foot_bolt_head_s / 2']
+      - ['frame_upper.foot_c_bolt_rows[0] + frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius - frame_upper.foot_c_slot_x + frame_upper.foot_bolt_head_s / 2']
+      - ['frame_upper.foot_c_bolt_rows[0] - frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius - frame_upper.foot_c_slot_x + frame_upper.foot_bolt_head_s / 2']
+    - - ['frame_upper.foot_c_bolt_rows[0] - frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius + frame_upper.foot_c_slot_x - frame_upper.foot_bolt_head_s / 2']
+      - ['frame_upper.foot_c_bolt_rows[0] + frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius + frame_upper.foot_c_slot_x - frame_upper.foot_bolt_head_s / 2']
+      - ['frame_upper.foot_c_bolt_rows[0] + frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius + frame_upper.foot_c_slot_x + frame_upper.foot_bolt_head_s / 2']
+      - ['frame_upper.foot_c_bolt_rows[0] - frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius + frame_upper.foot_c_slot_x + frame_upper.foot_bolt_head_s / 2']
+    - - ['-frame_upper.foot_c_bolt_rows[0] - frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius - frame_upper.foot_c_slot_x - frame_upper.foot_bolt_head_s / 2']
+      - ['-frame_upper.foot_c_bolt_rows[0] + frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius - frame_upper.foot_c_slot_x - frame_upper.foot_bolt_head_s / 2']
+      - ['-frame_upper.foot_c_bolt_rows[0] + frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius - frame_upper.foot_c_slot_x + frame_upper.foot_bolt_head_s / 2']
+      - ['-frame_upper.foot_c_bolt_rows[0] - frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius - frame_upper.foot_c_slot_x + frame_upper.foot_bolt_head_s / 2']
+    - - ['-frame_upper.foot_c_bolt_rows[0] - frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius + frame_upper.foot_c_slot_x - frame_upper.foot_bolt_head_s / 2']
+      - ['-frame_upper.foot_c_bolt_rows[0] + frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius + frame_upper.foot_c_slot_x - frame_upper.foot_bolt_head_s / 2']
+      - ['-frame_upper.foot_c_bolt_rows[0] + frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius + frame_upper.foot_c_slot_x + frame_upper.foot_bolt_head_s / 2']
+      - ['-frame_upper.foot_c_bolt_rows[0] - frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius + frame_upper.foot_c_slot_x + frame_upper.foot_bolt_head_s / 2']
+    - - ['frame_upper.foot_c_bolt_rows[1] - frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius - frame_upper.foot_c_slot_x - frame_upper.foot_bolt_head_s / 2']
+      - ['frame_upper.foot_c_bolt_rows[1] + frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius - frame_upper.foot_c_slot_x - frame_upper.foot_bolt_head_s / 2']
+      - ['frame_upper.foot_c_bolt_rows[1] + frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius - frame_upper.foot_c_slot_x + frame_upper.foot_bolt_head_s / 2']
+      - ['frame_upper.foot_c_bolt_rows[1] - frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius - frame_upper.foot_c_slot_x + frame_upper.foot_bolt_head_s / 2']
+    - - ['frame_upper.foot_c_bolt_rows[1] - frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius + frame_upper.foot_c_slot_x - frame_upper.foot_bolt_head_s / 2']
+      - ['frame_upper.foot_c_bolt_rows[1] + frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius + frame_upper.foot_c_slot_x - frame_upper.foot_bolt_head_s / 2']
+      - ['frame_upper.foot_c_bolt_rows[1] + frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius + frame_upper.foot_c_slot_x + frame_upper.foot_bolt_head_s / 2']
+      - ['frame_upper.foot_c_bolt_rows[1] - frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius + frame_upper.foot_c_slot_x + frame_upper.foot_bolt_head_s / 2']
+    - - ['-frame_upper.foot_c_bolt_rows[1] - frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius - frame_upper.foot_c_slot_x - frame_upper.foot_bolt_head_s / 2']
+      - ['-frame_upper.foot_c_bolt_rows[1] + frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius - frame_upper.foot_c_slot_x - frame_upper.foot_bolt_head_s / 2']
+      - ['-frame_upper.foot_c_bolt_rows[1] + frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius - frame_upper.foot_c_slot_x + frame_upper.foot_bolt_head_s / 2']
+      - ['-frame_upper.foot_c_bolt_rows[1] - frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius - frame_upper.foot_c_slot_x + frame_upper.foot_bolt_head_s / 2']
+    - - ['-frame_upper.foot_c_bolt_rows[1] - frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius + frame_upper.foot_c_slot_x - frame_upper.foot_bolt_head_s / 2']
+      - ['-frame_upper.foot_c_bolt_rows[1] + frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius + frame_upper.foot_c_slot_x - frame_upper.foot_bolt_head_s / 2']
+      - ['-frame_upper.foot_c_bolt_rows[1] + frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius + frame_upper.foot_c_slot_x + frame_upper.foot_bolt_head_s / 2']
+      - ['-frame_upper.foot_c_bolt_rows[1] - frame_upper.foot_bolt_head_s / 2', '-frame_upper.radius + frame_upper.foot_c_slot_x + frame_upper.foot_bolt_head_s / 2']
+    - - ['frame_upper.foot_c_support_x - frame_upper.foot_bolt_head_s / 2', 'frame_upper.foot_c_support_y[0] - frame_upper.foot_bolt_head_s / 2']
+      - ['frame_upper.foot_c_support_x + frame_upper.foot_bolt_head_s / 2', 'frame_upper.foot_c_support_y[0] - frame_upper.foot_bolt_head_s / 2']
+      - ['frame_upper.foot_c_support_x + frame_upper.foot_bolt_head_s / 2', 'frame_upper.foot_c_support_y[0] + frame_upper.foot_bolt_head_s / 2']
+      - ['frame_upper.foot_c_support_x - frame_upper.foot_bolt_head_s / 2', 'frame_upper.foot_c_support_y[0] + frame_upper.foot_bolt_head_s / 2']
+    - - ['frame_upper.foot_c_support_x - frame_upper.foot_bolt_head_s / 2', 'frame_upper.foot_c_support_y[1] - frame_upper.foot_bolt_head_s / 2']
+      - ['frame_upper.foot_c_support_x + frame_upper.foot_bolt_head_s / 2', 'frame_upper.foot_c_support_y[1] - frame_upper.foot_bolt_head_s / 2']
+      - ['frame_upper.foot_c_support_x + frame_upper.foot_bolt_head_s / 2', 'frame_upper.foot_c_support_y[1] + frame_upper.foot_bolt_head_s / 2']
+      - ['frame_upper.foot_c_support_x - frame_upper.foot_bolt_head_s / 2', 'frame_upper.foot_c_support_y[1] + frame_upper.foot_bolt_head_s / 2']
+    - - ['-frame_upper.foot_c_support_x - frame_upper.foot_bolt_head_s / 2', 'frame_upper.foot_c_support_y[0] - frame_upper.foot_bolt_head_s / 2']
+      - ['-frame_upper.foot_c_support_x + frame_upper.foot_bolt_head_s / 2', 'frame_upper.foot_c_support_y[0] - frame_upper.foot_bolt_head_s / 2']
+      - ['-frame_upper.foot_c_support_x + frame_upper.foot_bolt_head_s / 2', 'frame_upper.foot_c_support_y[0] + frame_upper.foot_bolt_head_s / 2']
+      - ['-frame_upper.foot_c_support_x - frame_upper.foot_bolt_head_s / 2', 'frame_upper.foot_c_support_y[0] + frame_upper.foot_bolt_head_s / 2']
+    - - ['-frame_upper.foot_c_support_x - frame_upper.foot_bolt_head_s / 2', 'frame_upper.foot_c_support_y[1] - frame_upper.foot_bolt_head_s / 2']
+      - ['-frame_upper.foot_c_support_x + frame_upper.foot_bolt_head_s / 2', 'frame_upper.foot_c_support_y[1] - frame_upper.foot_bolt_head_s / 2']
+      - ['-frame_upper.foot_c_support_x + frame_upper.foot_bolt_head_s / 2', 'frame_upper.foot_c_support_y[1] + frame_upper.foot_bolt_head_s / 2']
+      - ['-frame_upper.foot_c_support_x - frame_upper.foot_bolt_head_s / 2', 'frame_upper.foot_c_support_y[1] + frame_upper.foot_bolt_head_s / 2']
+    label: null
+    neighbours:
+    - {id: foot_plate_c, class: C, g_min: 0, source: heads on the foot plate c top}
+    sense: []
+    chain: [axial]
+    moves: false
+    axes: [inset_plan]
+
+  - id: park_pin_lug
+    name: park-pin lug
+    shape: steel lug under the ring at member a, L-shaped in plan, hanging leg s 195 to 274, t -40 to -60, 40 below the ring underside; foot 15 thick under the ring widened to t -80 over s 195 to 225; 2 x M8 countersunk from below at (s 205, t -52) and (205, -70); the strip is drawn at the full lug depth (member-a frame, -t the clockwise face; Designer 2.R R1d 2, Loftsman 2.R R1s FIX LF2R-3); D16.5 pin hole across s at t -50 (Design Note 46 D6 C; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.4)
+    kind: prism
+    axis: null
+    projection: polygon
+    keys: [jackscrew.angle, park_pin.lug_s_in, park_pin.lug_s_out, park_pin.lug_t_in, park_pin.lug_t_out, park_pin.lug_leg_t_out, park_pin.lug_foot_s_out, park_pin.lug_drop, park_pin.lug_foot, park_pin.hole_d, park_pin.lug_mass]
     z_rule: {z_min: ring_bottom - park_pin.lug_drop, z_max: ring_bottom}
     plan_poly:
     - - ['(park_pin.lug_s_in) * cosd(jackscrew.angle[1]) - (park_pin.lug_t_in) * sind(jackscrew.angle[1])', '(park_pin.lug_s_in) * sind(jackscrew.angle[1]) + (park_pin.lug_t_in) * cosd(jackscrew.angle[1])']
       - ['(park_pin.lug_s_out) * cosd(jackscrew.angle[1]) - (park_pin.lug_t_in) * sind(jackscrew.angle[1])', '(park_pin.lug_s_out) * sind(jackscrew.angle[1]) + (park_pin.lug_t_in) * cosd(jackscrew.angle[1])']
-      - ['(park_pin.lug_s_out) * cosd(jackscrew.angle[1]) - (park_pin.lug_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_s_out) * sind(jackscrew.angle[1]) + (park_pin.lug_t_out) * cosd(jackscrew.angle[1])']
+      - ['(park_pin.lug_s_out) * cosd(jackscrew.angle[1]) - (park_pin.lug_leg_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_s_out) * sind(jackscrew.angle[1]) + (park_pin.lug_leg_t_out) * cosd(jackscrew.angle[1])']
+      - ['(park_pin.lug_foot_s_out) * cosd(jackscrew.angle[1]) - (park_pin.lug_leg_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_foot_s_out) * sind(jackscrew.angle[1]) + (park_pin.lug_leg_t_out) * cosd(jackscrew.angle[1])']
+      - ['(park_pin.lug_foot_s_out) * cosd(jackscrew.angle[1]) - (park_pin.lug_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_foot_s_out) * sind(jackscrew.angle[1]) + (park_pin.lug_t_out) * cosd(jackscrew.angle[1])']
       - ['(park_pin.lug_s_in) * cosd(jackscrew.angle[1]) - (park_pin.lug_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_s_in) * sind(jackscrew.angle[1]) + (park_pin.lug_t_out) * cosd(jackscrew.angle[1])']
     label: null
     neighbours:
@@ -2966,19 +3072,19 @@ features:
 
   - id: gear_guard_1
     name: gear guard segment
-    shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[0] and pinion.angle[1], ends fastened to the box side plates; chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
+    shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[0] and pinion.angle[1], each end 10 outboard of the pinion envelope (t +-43), closed to its box by a radial return wall and a steel angle on the side-plate outer face (guard.return_wall, guard.end_angle; Designer 2.R R1s FIX 1, R1d 5); chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
     kind: plate
     axis: null
     projection: trapezoid   # 2.R R1b: chord pieces in plan
-    keys: [guard.band_r_in, guard.band_r_out, guard.band_height, supportbox.half_width, pinion.angle, guard.mass, guard.material]
+    keys: [guard.band_r_in, guard.band_r_out, guard.band_height, pinion.outer_diameter, guard.end_gap, guard.return_wall, guard.end_angle, pinion.angle, guard.mass, guard.material]
     z_rule: {z_min: ring_top, z_max: ring_top + guard.band_height}
     plan_poly:
-    - - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[0]) - (supportbox.half_width) * sind(pinion.angle[0])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[0]) + (supportbox.half_width) * cosd(pinion.angle[0])']
-      - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[0]) - (supportbox.half_width) * sind(pinion.angle[0])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[0]) + (supportbox.half_width) * cosd(pinion.angle[0])']
-      - ['guard.band_r_out * cosd(pinion.angle[0] + 15)', 'guard.band_r_out * sind(pinion.angle[0] + 15)']
-      - ['guard.band_r_in * cosd(pinion.angle[0] + 15)', 'guard.band_r_in * sind(pinion.angle[0] + 15)']
-    - - ['guard.band_r_in * cosd(pinion.angle[0] + 15)', 'guard.band_r_in * sind(pinion.angle[0] + 15)']
-      - ['guard.band_r_out * cosd(pinion.angle[0] + 15)', 'guard.band_r_out * sind(pinion.angle[0] + 15)']
+    - - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[0]) - ((pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[0])', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[0]) + ((pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[0])']
+      - ['(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[0]) - ((pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[0])', '(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[0]) + ((pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[0])']
+      - ['guard.band_r_out * cosd(pinion.angle[0] + 20)', 'guard.band_r_out * sind(pinion.angle[0] + 20)']
+      - ['guard.band_r_in * cosd(pinion.angle[0] + 20)', 'guard.band_r_in * sind(pinion.angle[0] + 20)']
+    - - ['guard.band_r_in * cosd(pinion.angle[0] + 20)', 'guard.band_r_in * sind(pinion.angle[0] + 20)']
+      - ['guard.band_r_out * cosd(pinion.angle[0] + 20)', 'guard.band_r_out * sind(pinion.angle[0] + 20)']
       - ['guard.band_r_out * cosd(pinion.angle[0] + 25)', 'guard.band_r_out * sind(pinion.angle[0] + 25)']
       - ['guard.band_r_in * cosd(pinion.angle[0] + 25)', 'guard.band_r_in * sind(pinion.angle[0] + 25)']
     - - ['guard.band_r_in * cosd(pinion.angle[0] + 25)', 'guard.band_r_in * sind(pinion.angle[0] + 25)']
@@ -3011,12 +3117,12 @@ features:
       - ['guard.band_r_in * cosd(pinion.angle[0] + 95)', 'guard.band_r_in * sind(pinion.angle[0] + 95)']
     - - ['guard.band_r_in * cosd(pinion.angle[0] + 95)', 'guard.band_r_in * sind(pinion.angle[0] + 95)']
       - ['guard.band_r_out * cosd(pinion.angle[0] + 95)', 'guard.band_r_out * sind(pinion.angle[0] + 95)']
-      - ['guard.band_r_out * cosd(pinion.angle[0] + 105)', 'guard.band_r_out * sind(pinion.angle[0] + 105)']
-      - ['guard.band_r_in * cosd(pinion.angle[0] + 105)', 'guard.band_r_in * sind(pinion.angle[0] + 105)']
-    - - ['guard.band_r_in * cosd(pinion.angle[0] + 105)', 'guard.band_r_in * sind(pinion.angle[0] + 105)']
-      - ['guard.band_r_out * cosd(pinion.angle[0] + 105)', 'guard.band_r_out * sind(pinion.angle[0] + 105)']
-      - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[1]) - (-supportbox.half_width) * sind(pinion.angle[1])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[1]) + (-supportbox.half_width) * cosd(pinion.angle[1])']
-      - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[1]) - (-supportbox.half_width) * sind(pinion.angle[1])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[1]) + (-supportbox.half_width) * cosd(pinion.angle[1])']
+      - ['guard.band_r_out * cosd(pinion.angle[0] + 100)', 'guard.band_r_out * sind(pinion.angle[0] + 100)']
+      - ['guard.band_r_in * cosd(pinion.angle[0] + 100)', 'guard.band_r_in * sind(pinion.angle[0] + 100)']
+    - - ['guard.band_r_in * cosd(pinion.angle[0] + 100)', 'guard.band_r_in * sind(pinion.angle[0] + 100)']
+      - ['guard.band_r_out * cosd(pinion.angle[0] + 100)', 'guard.band_r_out * sind(pinion.angle[0] + 100)']
+      - ['(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[1]) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[1])', '(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[1]) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[1])']
+      - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[1]) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[1])', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[1]) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[1])']
     label: null
     neighbours:
     - {id: ring, class: C, g_min: 0, source: band on the ring top face, kind: fastened}
@@ -3027,19 +3133,19 @@ features:
 
   - id: gear_guard_2
     name: gear guard segment
-    shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[1] and pinion.angle[2], ends fastened to the box side plates; chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
+    shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[1] and pinion.angle[2], each end 10 outboard of the pinion envelope (t +-43), closed to its box by a radial return wall and a steel angle on the side-plate outer face (guard.return_wall, guard.end_angle; Designer 2.R R1s FIX 1, R1d 5); chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
     kind: plate
     axis: null
     projection: trapezoid   # 2.R R1b: chord pieces in plan
-    keys: [guard.band_r_in, guard.band_r_out, guard.band_height, supportbox.half_width, pinion.angle, guard.mass, guard.material]
+    keys: [guard.band_r_in, guard.band_r_out, guard.band_height, pinion.outer_diameter, guard.end_gap, guard.return_wall, guard.end_angle, pinion.angle, guard.mass, guard.material]
     z_rule: {z_min: ring_top, z_max: ring_top + guard.band_height}
     plan_poly:
-    - - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[1]) - (supportbox.half_width) * sind(pinion.angle[1])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[1]) + (supportbox.half_width) * cosd(pinion.angle[1])']
-      - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[1]) - (supportbox.half_width) * sind(pinion.angle[1])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[1]) + (supportbox.half_width) * cosd(pinion.angle[1])']
-      - ['guard.band_r_out * cosd(pinion.angle[1] + 15)', 'guard.band_r_out * sind(pinion.angle[1] + 15)']
-      - ['guard.band_r_in * cosd(pinion.angle[1] + 15)', 'guard.band_r_in * sind(pinion.angle[1] + 15)']
-    - - ['guard.band_r_in * cosd(pinion.angle[1] + 15)', 'guard.band_r_in * sind(pinion.angle[1] + 15)']
-      - ['guard.band_r_out * cosd(pinion.angle[1] + 15)', 'guard.band_r_out * sind(pinion.angle[1] + 15)']
+    - - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[1]) - ((pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[1])', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[1]) + ((pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[1])']
+      - ['(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[1]) - ((pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[1])', '(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[1]) + ((pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[1])']
+      - ['guard.band_r_out * cosd(pinion.angle[1] + 20)', 'guard.band_r_out * sind(pinion.angle[1] + 20)']
+      - ['guard.band_r_in * cosd(pinion.angle[1] + 20)', 'guard.band_r_in * sind(pinion.angle[1] + 20)']
+    - - ['guard.band_r_in * cosd(pinion.angle[1] + 20)', 'guard.band_r_in * sind(pinion.angle[1] + 20)']
+      - ['guard.band_r_out * cosd(pinion.angle[1] + 20)', 'guard.band_r_out * sind(pinion.angle[1] + 20)']
       - ['guard.band_r_out * cosd(pinion.angle[1] + 25)', 'guard.band_r_out * sind(pinion.angle[1] + 25)']
       - ['guard.band_r_in * cosd(pinion.angle[1] + 25)', 'guard.band_r_in * sind(pinion.angle[1] + 25)']
     - - ['guard.band_r_in * cosd(pinion.angle[1] + 25)', 'guard.band_r_in * sind(pinion.angle[1] + 25)']
@@ -3072,12 +3178,12 @@ features:
       - ['guard.band_r_in * cosd(pinion.angle[1] + 95)', 'guard.band_r_in * sind(pinion.angle[1] + 95)']
     - - ['guard.band_r_in * cosd(pinion.angle[1] + 95)', 'guard.band_r_in * sind(pinion.angle[1] + 95)']
       - ['guard.band_r_out * cosd(pinion.angle[1] + 95)', 'guard.band_r_out * sind(pinion.angle[1] + 95)']
-      - ['guard.band_r_out * cosd(pinion.angle[1] + 105)', 'guard.band_r_out * sind(pinion.angle[1] + 105)']
-      - ['guard.band_r_in * cosd(pinion.angle[1] + 105)', 'guard.band_r_in * sind(pinion.angle[1] + 105)']
-    - - ['guard.band_r_in * cosd(pinion.angle[1] + 105)', 'guard.band_r_in * sind(pinion.angle[1] + 105)']
-      - ['guard.band_r_out * cosd(pinion.angle[1] + 105)', 'guard.band_r_out * sind(pinion.angle[1] + 105)']
-      - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[2]) - (-supportbox.half_width) * sind(pinion.angle[2])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[2]) + (-supportbox.half_width) * cosd(pinion.angle[2])']
-      - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[2]) - (-supportbox.half_width) * sind(pinion.angle[2])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[2]) + (-supportbox.half_width) * cosd(pinion.angle[2])']
+      - ['guard.band_r_out * cosd(pinion.angle[1] + 100)', 'guard.band_r_out * sind(pinion.angle[1] + 100)']
+      - ['guard.band_r_in * cosd(pinion.angle[1] + 100)', 'guard.band_r_in * sind(pinion.angle[1] + 100)']
+    - - ['guard.band_r_in * cosd(pinion.angle[1] + 100)', 'guard.band_r_in * sind(pinion.angle[1] + 100)']
+      - ['guard.band_r_out * cosd(pinion.angle[1] + 100)', 'guard.band_r_out * sind(pinion.angle[1] + 100)']
+      - ['(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[2]) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[2])', '(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[2]) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[2])']
+      - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[2]) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[2])', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[2]) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[2])']
     label: null
     neighbours:
     - {id: ring, class: C, g_min: 0, source: band on the ring top face, kind: fastened}
@@ -3093,19 +3199,19 @@ features:
 
   - id: gear_guard_3
     name: gear guard segment
-    shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[2] and pinion.angle[0], ends fastened to the box side plates; chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
+    shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[2] and pinion.angle[0], each end 10 outboard of the pinion envelope (t +-43), closed to its box by a radial return wall and a steel angle on the side-plate outer face (guard.return_wall, guard.end_angle; Designer 2.R R1s FIX 1, R1d 5); chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
     kind: plate
     axis: null
     projection: trapezoid   # 2.R R1b: chord pieces in plan
-    keys: [guard.band_r_in, guard.band_r_out, guard.band_height, supportbox.half_width, pinion.angle, guard.mass, guard.material]
+    keys: [guard.band_r_in, guard.band_r_out, guard.band_height, pinion.outer_diameter, guard.end_gap, guard.return_wall, guard.end_angle, pinion.angle, guard.mass, guard.material]
     z_rule: {z_min: ring_top, z_max: ring_top + guard.band_height}
     plan_poly:
-    - - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[2]) - (supportbox.half_width) * sind(pinion.angle[2])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[2]) + (supportbox.half_width) * cosd(pinion.angle[2])']
-      - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[2]) - (supportbox.half_width) * sind(pinion.angle[2])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[2]) + (supportbox.half_width) * cosd(pinion.angle[2])']
-      - ['guard.band_r_out * cosd(pinion.angle[2] + 15)', 'guard.band_r_out * sind(pinion.angle[2] + 15)']
-      - ['guard.band_r_in * cosd(pinion.angle[2] + 15)', 'guard.band_r_in * sind(pinion.angle[2] + 15)']
-    - - ['guard.band_r_in * cosd(pinion.angle[2] + 15)', 'guard.band_r_in * sind(pinion.angle[2] + 15)']
-      - ['guard.band_r_out * cosd(pinion.angle[2] + 15)', 'guard.band_r_out * sind(pinion.angle[2] + 15)']
+    - - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[2]) - ((pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[2])', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[2]) + ((pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[2])']
+      - ['(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[2]) - ((pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[2])', '(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[2]) + ((pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[2])']
+      - ['guard.band_r_out * cosd(pinion.angle[2] + 20)', 'guard.band_r_out * sind(pinion.angle[2] + 20)']
+      - ['guard.band_r_in * cosd(pinion.angle[2] + 20)', 'guard.band_r_in * sind(pinion.angle[2] + 20)']
+    - - ['guard.band_r_in * cosd(pinion.angle[2] + 20)', 'guard.band_r_in * sind(pinion.angle[2] + 20)']
+      - ['guard.band_r_out * cosd(pinion.angle[2] + 20)', 'guard.band_r_out * sind(pinion.angle[2] + 20)']
       - ['guard.band_r_out * cosd(pinion.angle[2] + 25)', 'guard.band_r_out * sind(pinion.angle[2] + 25)']
       - ['guard.band_r_in * cosd(pinion.angle[2] + 25)', 'guard.band_r_in * sind(pinion.angle[2] + 25)']
     - - ['guard.band_r_in * cosd(pinion.angle[2] + 25)', 'guard.band_r_in * sind(pinion.angle[2] + 25)']
@@ -3138,12 +3244,12 @@ features:
       - ['guard.band_r_in * cosd(pinion.angle[2] + 95)', 'guard.band_r_in * sind(pinion.angle[2] + 95)']
     - - ['guard.band_r_in * cosd(pinion.angle[2] + 95)', 'guard.band_r_in * sind(pinion.angle[2] + 95)']
       - ['guard.band_r_out * cosd(pinion.angle[2] + 95)', 'guard.band_r_out * sind(pinion.angle[2] + 95)']
-      - ['guard.band_r_out * cosd(pinion.angle[2] + 105)', 'guard.band_r_out * sind(pinion.angle[2] + 105)']
-      - ['guard.band_r_in * cosd(pinion.angle[2] + 105)', 'guard.band_r_in * sind(pinion.angle[2] + 105)']
-    - - ['guard.band_r_in * cosd(pinion.angle[2] + 105)', 'guard.band_r_in * sind(pinion.angle[2] + 105)']
-      - ['guard.band_r_out * cosd(pinion.angle[2] + 105)', 'guard.band_r_out * sind(pinion.angle[2] + 105)']
-      - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[0] + 360) - (-supportbox.half_width) * sind(pinion.angle[0] + 360)', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[0] + 360) + (-supportbox.half_width) * cosd(pinion.angle[0] + 360)']
-      - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[0] + 360) - (-supportbox.half_width) * sind(pinion.angle[0] + 360)', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[0] + 360) + (-supportbox.half_width) * cosd(pinion.angle[0] + 360)']
+      - ['guard.band_r_out * cosd(pinion.angle[2] + 100)', 'guard.band_r_out * sind(pinion.angle[2] + 100)']
+      - ['guard.band_r_in * cosd(pinion.angle[2] + 100)', 'guard.band_r_in * sind(pinion.angle[2] + 100)']
+    - - ['guard.band_r_in * cosd(pinion.angle[2] + 100)', 'guard.band_r_in * sind(pinion.angle[2] + 100)']
+      - ['guard.band_r_out * cosd(pinion.angle[2] + 100)', 'guard.band_r_out * sind(pinion.angle[2] + 100)']
+      - ['(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[0] + 360) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[0] + 360)', '(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[0] + 360) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[0] + 360)']
+      - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[0] + 360) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[0] + 360)', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[0] + 360) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[0] + 360)']
     label: null
     neighbours:
     - {id: ring, class: C, g_min: 0, source: band on the ring top face, kind: fastened}
@@ -3281,34 +3387,54 @@ s6_checks:
     B: ["NEMA 17 and NEMA 23 swapped on one plate", "iris pinion below the iris bevel"]
     source: "Quinn 12.1 handoff H3, H4; Designer 1.5 (a) 7 (S6-7)"
   S6-12:
-    name: "designed-hanger gate (Design Note 37 A12)"
+    name: "designed-hanger gate (Design Note 37 A12; Design Note 47 addendum 4 (m))"
     struts: [hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30]
     axes: inset_plan
-    stiffness: hanger.stiffness_struts
+    stiffness: hanger.stiffness_lateral
     min: stabilizer.stiffness_min
-    rule: "every listed strut row drawn in the end view with no stand-in field (stand_in, stand_in_owner); hanger.stiffness_struts evaluated from its overlay expression on the live keys at least stabilizer.stiffness_min"
-    Z: "fixture from the spec (48.3 x 4: 33.13 N/um against 22.5)"
-    B: ["struts 26.9 x 2.6 (below 22.5)", "a strut row still carries stand_in_owner"]
-    source: "Design Note 46 D9 B 'B: hexapod 48.3 x 4 (Rec.)'; Design Note 37 A12 (the gate lands at the designed-hanger revision); 2.R R1 (The Engineer)"
+    residual: hanger.residual_stiffness_min
+    residual_owner: Quinn (batch 6, Design Note 47 addendum 4 (o))
+    rule: "every listed strut row drawn in the end view with no stand-in field (stand_in, stand_in_owner); hanger.stiffness_lateral (struts with two joint ends each in series, hanger.stiffness_joints) evaluated from its overlay expression on the live keys at least stabilizer.stiffness_min; the series requirement on the rest of the chain (hanger.residual_stiffness_min, from its expression) reported open, owner Quinn"
+    Z: "fixture from the spec (48.3 x 4, M16 friction-grip joints 905 N/um per end: 24.95 N/um against 22.5; rest of chain 229.13 N/um open)"
+    B: ["struts 26.9 x 2.6 (below 22.5)", "a strut row still carries stand_in_owner", "pinned D12 joints, hanger.stiffness_joints 363 (18.22 N/um)"]
+    source: "Design Note 46 D9 B 'B: hexapod 48.3 x 4 (Rec.)'; Design Note 37 A12; Design Note 47 addendum 4 (m) 'Switch to A' (Designer 2.R R1j, research/sean/cr_scratch/step2_designer_rstiffness.md); Systems Engineer 2.R R1s NOTE N1; 2.R R1 (The Engineer)"
   S6-13:
-    name: "landing chains and the foot moment branch (Design Note 47 addendum (a), (d))"
+    name: "landing chains and the foot moment branches (Design Note 47 addendum (a), (d); addendum 3 (i))"
     chains: [landing_a, landing_b, landing_c]
     pads: frame_upper.stop_pad_count
-    feet: [a, b]
-    moment: {M: frame_upper.foot_moment, M_bound: frame_upper.foot_moment_one_pad, capacity: frame_upper.foot_nut_lip_elastic, count: frame_upper.foot_bolt_count, rows: frame_upper.foot_bolt_rows}
-    rule: "one landing chain per pad (as many as the pad count), each closed from the ring to the base in its certifiers; each a / b chain carries the foot moment branch; bolt-group tension, elastic about the group centroid with the heel ignored, T_max = M_bound y_max / sum(y_i^2) over the bolts, at most capacity (slot-lip, elastic) at the one-pad bound"
-    premise: "capture lands on the pads at full current every cycle; pads and feet rated to N5 (Design Note 47 addendum (d)); the bolt group carries the pad offset couple (addendum (a))"
-    Z: "fixture from the spec (8 x M8, rows 60 / 90: T_max at 249.2 N m within 1755 N)"
-    B: ["landing_b without its arm link (continuity)", "landing_c removed (two chains for three pads)", "4 x M8 in one row pair at 20 (T_max above the lip capacity)"]
-    source: "Design Note 47 addendum (a) 8 x M8, (d) full current always; Design Note 46 D5 B; Designer 2.R R0 1.1, 1.2; 2.R R1b (The Engineer)"
+    load: "N5 = n F_stall(mu 0.15) + W from checks_s3.loads on s3_spec.yaml, all on one pad (the one-pad bound)"
+    pad_r: [frame_upper.stop_pad_r_in, frame_upper.stop_pad_r_out]
+    pad_theta: descent.pad_theta
+    capacity: frame_upper.foot_nut_lip_elastic
+    feet:
+      a: {pad: 1, count: frame_upper.foot_bolt_count, groups: [{x0: "frame.end_x * cosd(jackscrew.angle[1]) / abs(cosd(jackscrew.angle[1]))", y0: "frame_upper.radius * sind(jackscrew.angle[1])", dx: frame_upper.foot_bolt_slot_x, dy: frame_upper.foot_bolt_rows}]}
+      b: {pad: 0, count: frame_upper.foot_bolt_count, groups: [{x0: "frame.end_x * cosd(jackscrew.angle[0]) / abs(cosd(jackscrew.angle[0]))", y0: "frame_upper.radius * sind(jackscrew.angle[0])", dx: frame_upper.foot_bolt_slot_x, dy: frame_upper.foot_bolt_rows}]}
+      c: {pad: 2, count: frame_upper.foot_c_bolt_count, groups: [{x0: "0", y0: "-frame_upper.radius", dx: frame_upper.foot_c_bolt_rows, dy: frame_upper.foot_c_slot_x}, {x0: "0", dx: frame_upper.foot_c_support_x, y: frame_upper.foot_c_support_y}]}
+    rule: "one landing chain per pad (as many as the pad count), each closed: pad, member, foot, base, the far foot and member, its screw and nut back to the ring, the other screws in parallel to the main path (Systems Engineer 2.R R1s FIX 2); each chain carries its foot moment branch (FIX 3); per foot, the bolt points (group x0 +- dx, y0 +- dy, or x0 +- dx at each y) about their centroid, the one-pad N5 at the pad centre (mid pad radius, descent.pad_theta[pad]) as Mx = N5 |dy| and My = N5 |dx|; corner bound T_max = Mx y_max / sum(y_i^2) + My x_max / sum(x_i^2), at most capacity (slot-lip, elastic); the point count equals the count key"
+    premise: "capture lands on the pads at full current every cycle; pads and feet rated to N5 (Design Note 47 addendum (d)); the bolt group carries the pad offset couple about both axes (addendum (a); Systems Engineer 2.R R1s FIX 1; Designer 2.R R1d Correction 1: about the bolt-group centroid)"
+    Z: "fixture from the spec (a, b 8 x M8: 904.8 N; c 12 x M8: 690.4 N; against 1755 N at N5 2037.72 N)"
+    B: ["landing_b without its arm link (continuity)", "landing_c removed (two chains for three pads)", "4 x M8 in one row pair at 20 (T_max above the lip capacity)", "foot a slot lines on one x line, foot_bolt_slot_x 0 (sum x^2 = 0: no My lever)", "landing_a open again (nut_housing_c|ring link removed)"]
+    source: "Design Note 47 addendum (a) 8 x M8, (d) full current always, addendum 3 (i) 12 x M8 bridging; Design Note 46 D5 B; Designer 2.R R0 1.1, 1.2, R1d 1; Systems Engineer 2.R R1s FIX 1, 2, 3; 2.R R1b (The Engineer)"
   S6-14:
-    name: "park-pin chain (Design Note 46 D6 C)"
-    chain: park_pin
-    rule: "chain park_pin closed: ring, lug, pin, block, member a, bracket_anchor_a, anchor a, screw a, nut a, housing a, ring"
-    Z: "fixture from the spec"
-    B: ["lug link removed (continuity)", "chain not closed (housing a link removed)"]
-    source: "Design Note 46 D6 C; Designer 2.R R0 1.4; 2.R R1b (The Engineer)"
-
+    name: "park-pin chains by load sense, pin engagement at park and the latched-out enable (Design Note 46 D6 C; Design Note 47 addendum 2 (g))"
+    chains: {park_pin_down: down, park_pin_up: up}
+    parallels: [screw_b, screw_c]
+    sense_forbid: {down: [anchor_bearing, nut_screws], up: ["S3-3 segment"]}
+    pin: {lug: park_pin_lug, pin: park_pin, block: park_pin_block, pose: park, angle: "jackscrew.angle[1]", engagement: park_pin.engagement, stroke: park_pin.stroke, clear: park_pin.switch_withdrawn_clear}
+    rule: "park_pin_down (stall-down sense, the S3-3 segment certifiers) and park_pin_up (lifting sense: nut_screws, anchor bearing) each closed: ring, lug, pin, block, member a, bracket_anchor_a, anchor a (anchor bearing a in the up chain), screw a, nut a, housing a, ring, with screws b and c in parallel to member a through the feet and the base (Systems Engineer 2.R R1s FIX 4); no certifier of the other sense in a chain; at park (stack, z_S) the pin z band inside the lug and block z bands, the drawn engagement (lug outer s less the pin tip s) at least park_pin.engagement, the pin through the block (FIX 5); the withdrawn tip (engaged tip + stroke) at least park_pin.switch_withdrawn_clear outside the lug at every pose and inside the block; the lift-enable window with the tip in the lug band is 0 (latched-out enable, addendum 2 (g); a park_pin.switch_engagement trip leaf opens a window of its value, FIX 6)"
+    Z: "fixture from the spec (both chains lint clean and closed; pin band 12 to 28 below the ring underside inside the lug 0 to 40; engagement 20; withdrawn tip 12 outside the lug, 2 inside the block; window 0)"
+    B: ["lug link removed (continuity)", "up chain with the counterbore face certifier on nut_a|nut_housing_a (sense)", "down chain with the nut_screws certifier on nut_a|nut_housing_a (sense)", "screw_c parallel removed from park_pin_up", "lug_drop 10 (pin band below the lug)", "switch_engagement 15 trip leaf (enable window 15)"]
+    source: "Design Note 46 D6 C; Design Note 47 addendum 2 (g); Designer 2.R R0 1.4, R1d 2; Systems Engineer 2.R R1s FIX 4, 5, 6; 2.R R1b (The Engineer)"
+  S6-15:
+    name: "roller-carrier lift-off past the struts (Design Note 47 addendum 3 (l))"
+    carriers: [roller_carrier_a, roller_carrier_b, roller_carrier_c]
+    struts: [hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30]
+    strut_d: hanger.strut_od
+    g_min: 5
+    rule: "plan distance from each carrier plan_poly outline to each strut axis (the strip from-to of the strut row) less strut_d / 2, at least g_min: each carrier lifts straight off past the struts (K7 g_min seed)"
+    Z: "fixture from the spec (chevron r 82 to 107.3 / apex 110.3, 56 wide: 5.28 at D48.3)"
+    B: ["carrier rectangle r 82 to 112, 64 wide (0.16 at D48.3)"]
+    source: "Design Note 47 addendum 2 (h), addendum 3 (l); Loftsman 2.R R1s FIX LF2R-2; Designer 2.R R1d 3"
 # S6 chains (Systems Engineer 1.5 (a) section 1, as ruled at Design Note 37 A5, A10, B1, B2, B3). Certifier codes:
 #   "S6 x|y": this figure's K7 (the named Axes), with the named face and sense where a face is given;
 #   "S1 / S2 / S3 / S4 record": the K7 entries of that sketch's latest accepted, unstale record (S3: the S3-3 local
@@ -3334,7 +3460,9 @@ chains:
     - {pair: [collet, receiver], kind: declared, certifiers: ["declared: collet foot key at theta 37, not drawn (S4 figure note); Step 2 bolt / key row"]}
     - {pair: [receiver, base_plate], kind: fastened, certifiers: ["declared: 4 x M5 on PCD 180, off the plane (Design Notes 32)"]}
     - {pair: [base_plate, base_frame], kind: face_record, certifiers: ["S1 record base_plate|base_frame", "S2 record base_plate|base_frame"], note: "Systems Engineer 1.5 (b) FIX 2: base links split; shear across the plate-to-frame joint (reaction torque, 100 N lateral) needs the plate-to-frame fastener named: declared shear by that fastener once the Designer names it (Systems Engineer P6i-sys N2, recorded at P6b, no revision)"}
-    - {pair: [base_frame, frame_upper_c], kind: fastened, certifiers: ["S2 record frame_upper_c|base_frame", "S3 record frame_upper_c|base_frame"]}
+    - {pair: [base_frame, foot_bolt_c], kind: declared, certifiers: ["declared: slot-8 M8 nuts in the rail and plate-support top slots, 12 x M8 (Design Note 47 addendum 3 (i))"]}
+    - {pair: [foot_bolt_c, foot_plate_c], kind: fastened, note: "12 x M8 heads on the foot plate c top (Design Note 47 addendum 3 (i))", certifiers: ["S6 foot_bolt_c|foot_plate_c (inset)"]}
+    - {pair: [foot_plate_c, frame_upper_c], kind: one_body, note: "tube welded on the foot plate c", certifiers: ["S6 foot_plate_c|frame_upper_c (inset)"]}
     - {pair: [frame_upper_c, rail_c], kind: fastened, certifiers: ["S2 record frame_upper_c|rail_c", "S6 frame_upper_c|rail_c (inset)"]}
     - {pair: [rail_c, carriage_c], kind: journal, certifiers: ["S6 rail_c|carriage_c (inset)"], note: "tangential load on the carriage"}
     - {pair: [carriage_c, ring_ear_c], kind: fastened, certifiers: ["S6 carriage_c|ring_ear_c (inset)"], note: "through the radial ear flexure (tangential, Designer 1.5 (b) FIX 5)"}
@@ -3380,8 +3508,8 @@ chains:
     - {pair: [anchor_bearing_c, anchor_c], kind: face_record, certifiers: ["S3 record anchor_bearing_c|anchor_c"], note: "block shoulder, compression"}
     - {pair: [anchor_c, bracket_anchor_c], kind: fastened, certifiers: ["S3 record anchor_c|bracket_anchor_c"]}
     - {pair: [bracket_anchor_c, frame_upper_c], kind: fastened, certifiers: ["S3 record bracket_anchor_c|frame_upper_c"]}
-    - {pair: [frame_upper_c, base_frame], kind: fastened, certifiers: ["S2 record frame_upper_c|base_frame", "S3 record frame_upper_c|base_frame"]}
-    - {pair: [base_frame, base_plate], kind: face_record, certifiers: ["S1 record base_plate|base_frame", "S2 record base_plate|base_frame"]}
+    - {pair: [frame_upper_c, foot_plate_c], kind: one_body, note: "tube welded on the foot plate c (Design Note 47 addendum 3 (i))", certifiers: ["S6 foot_plate_c|frame_upper_c (inset)"]}
+    - {pair: [foot_plate_c, base_plate], kind: face_record, note: "foot plate c on the base plate top, bridging the column notch (records after the redraw)", certifiers: ["S2 record foot_plate_c|base_plate"]}
     - {pair: [ring, nut_housing_a], kind: one_body, parallel: screw_a, certifiers: ["S3 record ring|nut_housing_c (SYM)"], note: "Systems Engineer P2 re-check FIX 2: the parallel starts at the ring"}
     - {pair: [nut_housing_a, nut_a], kind: thread, parallel: screw_a, certifiers: ["S3 record nut_housing_c|nut_screws_c (SYM)"]}
     - {pair: [nut_a, screw_a], kind: thread, parallel: screw_a, certifiers: ["S3 record screw_c|nut_c (SYM)"]}
@@ -3405,7 +3533,9 @@ chains:
     - {pair: [nut_housing_c, nut_c], kind: face, certifiers: ["S3 record S3-3 segment nut_c|nut_housing_c"], note: "the nut pushes the ring down (counterbore shoulder)"}
     - {pair: [nut_c, screw_c], kind: thread, certifiers: ["S3 record S3-3 segment screw_c|nut_c"], note: "screw below the nut in tension (S3-1)"}
     - {pair: [screw_c, frame_upper_c], kind: face_record, certifiers: ["S3 record S3-3 segment anchor_locknut_c to frame_upper_c"]}
-    - {pair: [frame_upper_c, base_frame], kind: fastened, certifiers: ["S3 record S3-3 segment frame_upper_c|base_frame", "S2 record frame_upper_c|base_frame"], note: "Systems Engineer 1.5 (b) FIX 2"}
+    - {pair: [frame_upper_c, foot_plate_c], kind: one_body, note: "member c pulled up: tube on its foot plate (Design Note 47 addendum 3 (i))", certifiers: ["S3 record S3-3 segment foot_plate_c|frame_upper_c", "S6 foot_plate_c|frame_upper_c (inset)"]}
+    - {pair: [foot_plate_c, foot_bolt_c], kind: fastened, note: "12 x M8 in tension", certifiers: ["S6 foot_bolt_c|foot_plate_c (inset)"]}
+    - {pair: [foot_bolt_c, base_frame], kind: declared, certifiers: ["declared: slot-8 M8 nuts in the rail and plate-support top slots, 12 x M8 (Design Note 47 addendum 3 (i))"]}
     - {pair: [base_frame, base_plate], kind: face_record, certifiers: ["S1 record base_plate|base_frame", "S2 record base_plate|base_frame"]}
     - {pair: [ring, nut_housing_a], kind: one_body, parallel: screw_a, certifiers: ["S3 record ring|nut_housing_c (SYM)"], note: "Systems Engineer P2 re-check FIX 2: the parallel starts at the ring"}
     - {pair: [nut_housing_a, nut_a], kind: face, parallel: screw_a, certifiers: ["S3 record S3-3 segment nut_c|nut_housing_c (SYM)"]}
@@ -3414,7 +3544,8 @@ chains:
     - {pair: [anchor_a, bracket_anchor_a], kind: fastened, parallel: screw_a, certifiers: ["S1 record bracket_anchor_a|anchor_a", "S2 record bracket_anchor_a|anchor_a"]}
     - {pair: [bracket_anchor_a, frame_upper_a], kind: fastened, parallel: screw_a, certifiers: ["S1 record bracket_anchor_a|frame_upper_a", "S2 record bracket_anchor_a|frame_upper_a"]}
     - {pair: [frame_upper_a, foot_plate_a], kind: one_body, parallel: screw_a, certifiers: ["S6 foot_plate_a|frame_upper_a (inset)"], note: "tube welded on the foot plate (Design Note 47 addendum (a), 2.R R1b)"}
-    - {pair: [foot_plate_a, base_plate], kind: face_record, parallel: screw_a, certifiers: ["S1 record foot_plate_a|base_plate", "S2 record foot_plate_a|base_plate"], note: "plate on the base plate top, 8 x M8 (2.R R1b; the records carry the pair after the redraw)"}
+    - {pair: [foot_plate_a, foot_bolt_a], kind: fastened, parallel: screw_a, note: "member pulled up: 8 x M8 in tension (Systems Engineer 2.R R1s FIX 2 sense)", certifiers: ["S6 foot_bolt_a|foot_plate_a (inset)"]}
+    - {pair: [foot_bolt_a, base_frame], kind: declared, parallel: screw_a, certifiers: ["declared: slot-8 M8 nuts in the end-member slots; the slot lip governs (Design Note 47 addendum (a))"]}
     - {pair: [ring, nut_housing_b], kind: one_body, parallel: screw_b, certifiers: ["S3 record ring|nut_housing_c (SYM)"], note: "Systems Engineer P2 re-check FIX 2: the parallel starts at the ring"}
     - {pair: [nut_housing_b, nut_b], kind: face, parallel: screw_b, certifiers: ["S3 record S3-3 segment nut_c|nut_housing_c (SYM)"]}
     - {pair: [nut_b, screw_b], kind: thread, parallel: screw_b, certifiers: ["S3 record screw_c|nut_c (SYM)"]}
@@ -3422,7 +3553,8 @@ chains:
     - {pair: [anchor_b, bracket_anchor_b], kind: fastened, parallel: screw_b, certifiers: ["S1 record bracket_anchor_b|anchor_b", "S2 record bracket_anchor_b|anchor_b"]}
     - {pair: [bracket_anchor_b, frame_upper_b], kind: fastened, parallel: screw_b, certifiers: ["S1 record bracket_anchor_b|frame_upper_b", "S2 record bracket_anchor_b|frame_upper_b"]}
     - {pair: [frame_upper_b, foot_plate_b], kind: one_body, parallel: screw_b, certifiers: ["S6 foot_plate_b|frame_upper_b (inset)"], note: "tube welded on the foot plate (Design Note 47 addendum (a), 2.R R1b)"}
-    - {pair: [foot_plate_b, base_plate], kind: face_record, parallel: screw_b, certifiers: ["S1 record foot_plate_b|base_plate", "S2 record foot_plate_b|base_plate"], note: "plate on the base plate top, 8 x M8 (2.R R1b; the records carry the pair after the redraw)"}
+    - {pair: [foot_plate_b, foot_bolt_b], kind: fastened, parallel: screw_b, note: "member pulled up: 8 x M8 in tension (Systems Engineer 2.R R1s FIX 2 sense)", certifiers: ["S6 foot_bolt_b|foot_plate_b (inset)"]}
+    - {pair: [foot_bolt_b, base_frame], kind: declared, parallel: screw_b, certifiers: ["declared: slot-8 M8 nuts in the end-member slots; the slot lip governs (Design Note 47 addendum (a))"]}
     - {pair: [base_plate, receiver], kind: face, certifiers: ["S3 record S3-3 segment receiver|base_plate", "S4 record receiver|base_plate"]}
     - {pair: [receiver, collet], kind: face, certifiers: ["S3 record S3-3 segment collet|receiver", "S4 record collet|receiver (rests_on)"]}
     - {pair: [collet, core_seat], kind: one_body, certifiers: ["S3 record S3-3 segment core_seat|collet", "S4 record core_seat|collet"]}
@@ -3439,7 +3571,7 @@ chains:
     - {pair: [v_insert, race], kind: rolling, certifiers: ["S6 v_insert|race"], note: "compression only (H5)"}
     - {pair: [race, arc_insert], kind: rolling, certifiers: ["S6 race|arc_insert"]}
     - {pair: [arc_insert, iris_bevel], kind: one_body, certifiers: ["S6 arc_insert|iris_bevel"]}
-    - {pair: [iris_bevel, iris_pinion_c], kind: mesh, certifiers: ["S6 iris_bevel|iris_pinion_c"], note: "iris pinion pushes the bevel down; 527.70 / 451.59 N per pinion at T 0.6, Tr14x3, W 71.32 (S3 load table)"}
+    - {pair: [iris_bevel, iris_pinion_c], kind: mesh, certifiers: ["S6 iris_bevel|iris_pinion_c"], note: "iris pinion pushes the bevel down; 564.27 / 488.16 N per pinion at T 0.6, Tr14x3, W 82.51 (S3 load table)"}
     - {pair: [iris_pinion_c, iris_stub_c], kind: fastened, certifiers: ["S6 iris_pinion_c|iris_stub_c"]}
     - {pair: [iris_stub_c, iris_bush_in_c], kind: face, face: {z: "ring_top + pinion.iris_axis_above_ring_top + pinion.stub_shaft_d / 2", upper: iris_bush_in_c, side: "stub top bears up on the inner bushing bore top (stub below, bore above); the pinion overhangs inboard of both bushings, the outer bushing reacts down (stub on its bore bottom)", support: {load: "iris_pinion_c:pitch", other: iris_bush_out_c, load_sense: up}}, certifiers: ["S6 iris_stub_c|iris_bush_in_c"], note: "Systems Engineer 1.5 (b) FIX 4; Topologist 1.5 (e) TP1.5e-1 (overhung pinion: inner bushing 2.03 F up, outer 1.03 F down)"}
     - {pair: [iris_bush_in_c, support_box_c], kind: one_body, certifiers: ["S6 iris_bush_in_c|support_box_c"]}
@@ -3461,7 +3593,7 @@ chains:
     - {pair: [drill_tube, roller_c], kind: rolling, certifiers: ["S6 drill_tube|roller_c"], note: "three rollers at 30 / 150 / 270, 108.4 N worst roller (12.1b)"}
     - {pair: [roller_c, roller_stud_c], kind: journal, certifiers: ["S6 roller_c|roller_stud_c"], note: "roller c turns on its KRE32 stud (Designer 1.5 (c) re-check)"}
     - {pair: [roller_stud_c, roller_carrier_c], kind: fastened, certifiers: ["S6 roller_stud_c|roller_carrier_c"], note: "stud through the carrier, lock nut on the carrier top (Designer 1.5 (c) re-check)"}
-    - {pair: [roller_carrier_c, stabilizer_ring], kind: fastened, certifiers: ["S6 roller_carrier_c|stabilizer_ring"], note: "2 x M6 fitted shoulder screws (Designer P2 re-check R1)"}
+    - {pair: [roller_carrier_c, stabilizer_ring], kind: fastened, certifiers: ["S6 roller_carrier_c|stabilizer_ring (inset)"], note: "2 x D5 / M4 shoulder screws from below, carrier on the ring top outside the pocket (Designer 2.R R1d 3)"}
     - {pair: [stabilizer_ring, node_block_270], kind: fastened, certifiers: ["S6 stabilizer_ring|node_block_270"], note: "block on the ring top (Designer P6i-des 1.5)"}
     - {pair: [node_block_270, hanger_210_270], kind: fastened, all_of: [hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30], certifiers: ["S6 node_block_270|hanger_210_270"], note: "six struts, each closed at both nodes (Systems Engineer 1.5 (b) FIX 7); bottom nodes on 20 mm node blocks"}
     - {pair: [hanger_210_270, ring], kind: fastened, all_of: [hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30], certifiers: ["S6 hanger_210_270|ring"], note: "top nodes on the ring underside on their own bolts (Designer 1.5 (b) FIX 18, 19)"}
@@ -3469,7 +3601,9 @@ chains:
     - {pair: [ring_ear_c, carriage_c], kind: fastened, branch: force, certifiers: ["S6 ring_ear_c|carriage_c (inset)"], note: "radial flexure: tangential force only"}
     - {pair: [carriage_c, rail_c], kind: journal, branch: force, certifiers: ["S6 carriage_c|rail_c (inset)"]}
     - {pair: [rail_c, frame_upper_c], kind: fastened, branch: force, certifiers: ["S6 rail_c|frame_upper_c (inset)"]}
-    - {pair: [frame_upper_c, base_frame], kind: fastened, branch: force, certifiers: ["S2 record frame_upper_c|base_frame", "S3 record frame_upper_c|base_frame"], note: "fixed column base (S6-8 premise 1); the tie plate is a parallel member, not ground"}
+    - {pair: [frame_upper_c, foot_plate_c], kind: one_body, branch: force, note: "fixed column base on foot plate c (S6-8 premise 1)", certifiers: ["S6 foot_plate_c|frame_upper_c (inset)"]}
+    - {pair: [foot_plate_c, foot_bolt_c], kind: fastened, branch: force, certifiers: ["S6 foot_bolt_c|foot_plate_c (inset)"]}
+    - {pair: [foot_bolt_c, base_frame], kind: declared, branch: force, certifiers: ["declared: slot-8 M8 nuts in the rail and plate-support top slots, 12 x M8 (Design Note 47 addendum 3 (i))"]}
     - {pair: [base_frame, base_plate], kind: face_record, branch: force, certifiers: ["S1 record base_plate|base_frame", "S2 record base_plate|base_frame"], note: "shear across the plate-to-frame joint (reaction torque, 100 N lateral) needs the plate-to-frame fastener named: declared shear by that fastener once the Designer names it (Systems Engineer P6i-sys N2, recorded at P6b, no revision)"}
     - {pair: [base_plate, receiver], kind: fastened, branch: force, certifiers: ["declared: 4 x M5 on PCD 180, off the plane (Design Notes 32)"], note: "radial load on the 4 x M5 clamp friction until the 0.20 spigot gap (S4 receiver_spigot) closes (Systems Engineer P2f2 N6)"}
     - {pair: [receiver, collet], kind: face_record, branch: force, certifiers: ["S4 record collet|receiver (register bore, radial)"], note: "a radial 100 N goes through the collet in the receiver register bore (receiver.register_bore_radius, S4); the foot key reacts the moment about Z only (Systems Engineer P2f2 N6)"}
@@ -3485,7 +3619,9 @@ chains:
     - {pair: [anchor_bearing_c, anchor_c], kind: face_record, branch: moment, certifiers: ["S3 record anchor_bearing_c|anchor_c"], note: "block shoulder, compression"}
     - {pair: [anchor_c, bracket_anchor_c], kind: fastened, branch: moment, certifiers: ["S3 record anchor_c|bracket_anchor_c"]}
     - {pair: [bracket_anchor_c, frame_upper_c], kind: fastened, branch: moment, certifiers: ["S3 record bracket_anchor_c|frame_upper_c"]}
-    - {pair: [frame_upper_c, base_frame], kind: fastened, branch: moment, certifiers: ["S2 record frame_upper_c|base_frame", "S3 record frame_upper_c|base_frame"], note: "moment branch to ground (Systems Engineer P2 re-check FIX 7)"}
+    - {pair: [frame_upper_c, foot_plate_c], kind: one_body, branch: moment, certifiers: ["S6 foot_plate_c|frame_upper_c (inset)"]}
+    - {pair: [foot_plate_c, foot_bolt_c], kind: fastened, branch: moment, certifiers: ["S6 foot_bolt_c|foot_plate_c (inset)"]}
+    - {pair: [foot_bolt_c, base_frame], kind: declared, branch: moment, note: "moment branch to ground (Systems Engineer P2 re-check FIX 7)", certifiers: ["declared: slot-8 M8 nuts in the rail and plate-support top slots, 12 x M8 (Design Note 47 addendum 3 (i))"]}
   iris:
     - {pair: [motor17_c, support_box_c], kind: fastened, certifiers: ["S6 motor17_c|support_box_c"]}
     - {pair: [motor17_c, motor17_shaft_c], kind: declared, certifiers: ["declared: NEMA 17 stator to rotor, the iris drive"], note: "Designer 1.5 (c) FIX 2; Systems Engineer 1.5 (c) FIX 2"}
@@ -3505,43 +3641,175 @@ chains:
     - {pair: [drill_coupling_c, motor_shaft_c], kind: fastened, certifiers: ["S6 motor_shaft_c|drill_coupling_c"], note: "Systems Engineer 1.5 (c) FIX 3"}
     - {pair: [motor_shaft_c, motor23_c], kind: declared, certifiers: ["declared: NEMA 23 rotor to stator at the holding cap 0.556 N m (H11)"]}
     - {pair: [motor23_c, support_box_c], kind: fastened, certifiers: ["S6 motor23_c|support_box_c"]}
-  landing_a:   # 2.R R1b: capture lands on pad a at full current every cycle (Design Note 47 addendum (d)); open, load side first; rated to N5 (load_cases stall_down, 3 F_stall + W at full current)
+  landing_a:   # 2.R R1s (Systems Engineer FIX 2, 3): capture lands on pad a at full current every cycle (Design Note 47 addendum (d)); closed: pad, member a, its foot, the base, the far foot and member, its screw, the ring; screw parallels end on the main path; rated to N5 (load_cases stall_down, 3 F_stall + W)
     - {pair: [ring, descent_stop], kind: face_record, certifiers: ["S6 ring|descent_stop (inset)"], note: "ring underside on the pad top at capture_end; pad faces coplanar to descent.pad_coplanar_tol by shim packs (S1-8; not drawn, below resolution)"}
     - {pair: [descent_stop, descent_stop_post], kind: face_record, certifiers: ["S6 descent_stop|descent_stop_post (inset)"], note: "pad on the post top, compression"}
     - {pair: [descent_stop_post, descent_arm], kind: face_record, certifiers: ["S6 descent_stop_post|descent_arm (inset)"], note: "post foot on the arm top"}
     - {pair: [descent_arm, frame_upper_a], kind: fastened, certifiers: ["S6 descent_arm|frame_upper_a (inset)"], note: "cleat on the member face; arm 50.0 MPa, cleat 88.4 MPa at N5 (Designer 2.R R0 1.1, DERIVED)"}
-    - {pair: [frame_upper_a, foot_plate_a], kind: one_body, certifiers: ["S6 foot_plate_a|frame_upper_a (inset)"], note: "tube welded on the foot plate"}
-    - {pair: [foot_plate_a, base_plate], kind: face_record, certifiers: ["S1 record foot_plate_a|base_plate", "S2 record foot_plate_a|base_plate"], note: "foot plate on the base plate top (records after the redraw)"}
-    - {pair: [foot_plate_a, foot_bolt_a], kind: fastened, branch: foot_moment_a, joins: foot_plate_a, certifiers: ["S6 foot_bolt_a|foot_plate_a (inset)"], moment: {M: frame_upper.foot_moment, M_bound: frame_upper.foot_moment_one_pad, capacity: frame_upper.foot_nut_lip_elastic}, note: "moment branch: pad offset couple into the 8 x M8 group (S6-13 moment gate)"}
-    - {pair: [foot_bolt_a, base_frame], kind: thread, branch: foot_moment_a, certifiers: ["declared: slot-8 M8 nuts in the end-member slots; the slot lip governs (Design Note 47 addendum (a))"]}
-  landing_b:   # 2.R R1b: capture lands on pad b at full current every cycle (Design Note 47 addendum (d)); open, load side first; rated to N5 (load_cases stall_down, 3 F_stall + W at full current)
+    - {pair: [frame_upper_a, foot_plate_a], kind: one_body, note: "tube welded on the foot plate", certifiers: ["S6 foot_plate_a|frame_upper_a (inset)"]}
+    - {pair: [foot_plate_a, base_plate], kind: face_record, note: "foot plate on the base plate top, compression (records after the redraw)", certifiers: ["S1 record foot_plate_a|base_plate", "S2 record foot_plate_a|base_plate"]}
+    - {pair: [base_plate, base_frame], kind: face_record, note: "plate on the frame", certifiers: ["S1 record base_plate|base_frame", "S2 record base_plate|base_frame"]}
+    - {pair: [base_frame, foot_bolt_c], kind: declared, certifiers: ["declared: slot-8 M8 nuts in the rail and plate-support top slots, 12 x M8 (Design Note 47 addendum 3 (i))"]}
+    - {pair: [foot_bolt_c, foot_plate_c], kind: fastened, certifiers: ["S6 foot_bolt_c|foot_plate_c (inset)"]}
+    - {pair: [foot_plate_c, frame_upper_c], kind: one_body, certifiers: ["S6 foot_plate_c|frame_upper_c (inset)"]}
+    - {pair: [frame_upper_c, screw_c], kind: face_record, certifiers: ["S3 record S3-3 segment anchor_locknut_c to frame_upper_c"]}
+    - {pair: [screw_c, nut_c], kind: thread, certifiers: ["S3 record S3-3 segment screw_c|nut_c"]}
+    - {pair: [nut_c, nut_housing_c], kind: face, certifiers: ["S3 record S3-3 segment nut_c|nut_housing_c"]}
+    - {pair: [nut_housing_c, ring], kind: one_body, certifiers: ["S3 record ring|nut_housing_c"]}
+    - {pair: [ring, nut_housing_a], kind: one_body, parallel: screw_a, certifiers: ["S3 record ring|nut_housing_c (SYM)"]}
+    - {pair: [nut_housing_a, nut_a], kind: face, parallel: screw_a, certifiers: ["S3 record S3-3 segment nut_c|nut_housing_c (SYM)"]}
+    - {pair: [nut_a, screw_a], kind: thread, parallel: screw_a, certifiers: ["S3 record S3-3 segment screw_c|nut_c (SYM)"]}
+    - {pair: [screw_a, anchor_a], kind: face_record, parallel: screw_a, certifiers: ["S3 record S3-3 segment anchor_locknut_c to frame_upper_c (SYM)"]}
+    - {pair: [anchor_a, bracket_anchor_a], kind: fastened, parallel: screw_a, certifiers: ["S1 record bracket_anchor_a|anchor_a", "S2 record bracket_anchor_a|anchor_a"]}
+    - {pair: [bracket_anchor_a, frame_upper_a], kind: fastened, parallel: screw_a, certifiers: ["S1 record bracket_anchor_a|frame_upper_a", "S2 record bracket_anchor_a|frame_upper_a"]}
+    - {pair: [ring, nut_housing_b], kind: one_body, parallel: screw_b, certifiers: ["S3 record ring|nut_housing_c (SYM)"]}
+    - {pair: [nut_housing_b, nut_b], kind: face, parallel: screw_b, certifiers: ["S3 record S3-3 segment nut_c|nut_housing_c (SYM)"]}
+    - {pair: [nut_b, screw_b], kind: thread, parallel: screw_b, certifiers: ["S3 record S3-3 segment screw_c|nut_c (SYM)"]}
+    - {pair: [screw_b, anchor_b], kind: face_record, parallel: screw_b, certifiers: ["S3 record S3-3 segment anchor_locknut_c to frame_upper_c (SYM)"]}
+    - {pair: [anchor_b, bracket_anchor_b], kind: fastened, parallel: screw_b, certifiers: ["S1 record bracket_anchor_b|anchor_b", "S2 record bracket_anchor_b|anchor_b"]}
+    - {pair: [bracket_anchor_b, frame_upper_b], kind: fastened, parallel: screw_b, certifiers: ["S1 record bracket_anchor_b|frame_upper_b", "S2 record bracket_anchor_b|frame_upper_b"]}
+    - {pair: [frame_upper_b, foot_plate_b], kind: one_body, parallel: screw_b, certifiers: ["S6 foot_plate_b|frame_upper_b (inset)"]}
+    - {pair: [foot_plate_b, foot_bolt_b], kind: fastened, parallel: screw_b, certifiers: ["S6 foot_bolt_b|foot_plate_b (inset)"]}
+    - {pair: [foot_bolt_b, base_frame], kind: declared, parallel: screw_b, certifiers: ["declared: slot-8 M8 nuts in the end-member slots; the slot lip governs (Design Note 47 addendum (a))"]}
+    - {pair: [foot_plate_a, foot_bolt_a], kind: fastened, branch: foot_moment_a, joins: foot_plate_a, closes_on: base_frame, certifiers: ["S6 foot_bolt_a|foot_plate_a (inset)"], moment: {M: frame_upper.foot_moment, M_bound: frame_upper.foot_moment_one_pad, capacity: frame_upper.foot_nut_lip_elastic}, note: "moment branch: pad offset couple into the 8 x M8 group (S6-13 biaxial gate)"}
+    - {pair: [foot_bolt_a, base_frame], kind: declared, branch: foot_moment_a, certifiers: ["declared: slot-8 M8 nuts in the end-member slots; the slot lip governs (Design Note 47 addendum (a))"]}
+  landing_b:   # 2.R R1s (Systems Engineer FIX 2, 3): capture lands on pad b at full current every cycle (Design Note 47 addendum (d)); closed: pad, member b, its foot, the base, the far foot and member, its screw, the ring; screw parallels end on the main path; rated to N5 (load_cases stall_down, 3 F_stall + W)
     - {pair: [ring, descent_stop_b], kind: face_record, certifiers: ["S6 ring|descent_stop_b (inset)"], note: "ring underside on the pad top at capture_end; pad faces coplanar to descent.pad_coplanar_tol by shim packs (S1-8; not drawn, below resolution)"}
     - {pair: [descent_stop_b, descent_stop_post_b], kind: face_record, certifiers: ["S6 descent_stop_b|descent_stop_post_b (inset)"], note: "pad on the post top, compression"}
     - {pair: [descent_stop_post_b, descent_arm_b], kind: face_record, certifiers: ["S6 descent_stop_post_b|descent_arm_b (inset)"], note: "post foot on the arm top"}
     - {pair: [descent_arm_b, frame_upper_b], kind: fastened, certifiers: ["S6 descent_arm_b|frame_upper_b (inset)"], note: "cleat on the member face; arm 50.0 MPa, cleat 88.4 MPa at N5 (Designer 2.R R0 1.1, DERIVED)"}
-    - {pair: [frame_upper_b, foot_plate_b], kind: one_body, certifiers: ["S6 foot_plate_b|frame_upper_b (inset)"], note: "tube welded on the foot plate"}
-    - {pair: [foot_plate_b, base_plate], kind: face_record, certifiers: ["S1 record foot_plate_b|base_plate", "S2 record foot_plate_b|base_plate"], note: "foot plate on the base plate top (records after the redraw)"}
-    - {pair: [foot_plate_b, foot_bolt_b], kind: fastened, branch: foot_moment_b, joins: foot_plate_b, certifiers: ["S6 foot_bolt_b|foot_plate_b (inset)"], moment: {M: frame_upper.foot_moment, M_bound: frame_upper.foot_moment_one_pad, capacity: frame_upper.foot_nut_lip_elastic}, note: "moment branch: pad offset couple into the 8 x M8 group (S6-13 moment gate)"}
-    - {pair: [foot_bolt_b, base_frame], kind: thread, branch: foot_moment_b, certifiers: ["declared: slot-8 M8 nuts in the end-member slots; the slot lip governs (Design Note 47 addendum (a))"]}
-  landing_c:   # 2.R R1b: capture lands on pad c at full current every cycle (Design Note 47 addendum (d)); open, load side first; rated to N5 (load_cases stall_down, 3 F_stall + W at full current)
+    - {pair: [frame_upper_b, foot_plate_b], kind: one_body, note: "tube welded on the foot plate", certifiers: ["S6 foot_plate_b|frame_upper_b (inset)"]}
+    - {pair: [foot_plate_b, base_plate], kind: face_record, note: "foot plate on the base plate top, compression (records after the redraw)", certifiers: ["S1 record foot_plate_b|base_plate", "S2 record foot_plate_b|base_plate"]}
+    - {pair: [base_plate, base_frame], kind: face_record, note: "plate on the frame", certifiers: ["S1 record base_plate|base_frame", "S2 record base_plate|base_frame"]}
+    - {pair: [base_frame, foot_bolt_c], kind: declared, certifiers: ["declared: slot-8 M8 nuts in the rail and plate-support top slots, 12 x M8 (Design Note 47 addendum 3 (i))"]}
+    - {pair: [foot_bolt_c, foot_plate_c], kind: fastened, certifiers: ["S6 foot_bolt_c|foot_plate_c (inset)"]}
+    - {pair: [foot_plate_c, frame_upper_c], kind: one_body, certifiers: ["S6 foot_plate_c|frame_upper_c (inset)"]}
+    - {pair: [frame_upper_c, screw_c], kind: face_record, certifiers: ["S3 record S3-3 segment anchor_locknut_c to frame_upper_c"]}
+    - {pair: [screw_c, nut_c], kind: thread, certifiers: ["S3 record S3-3 segment screw_c|nut_c"]}
+    - {pair: [nut_c, nut_housing_c], kind: face, certifiers: ["S3 record S3-3 segment nut_c|nut_housing_c"]}
+    - {pair: [nut_housing_c, ring], kind: one_body, certifiers: ["S3 record ring|nut_housing_c"]}
+    - {pair: [ring, nut_housing_b], kind: one_body, parallel: screw_b, certifiers: ["S3 record ring|nut_housing_c (SYM)"]}
+    - {pair: [nut_housing_b, nut_b], kind: face, parallel: screw_b, certifiers: ["S3 record S3-3 segment nut_c|nut_housing_c (SYM)"]}
+    - {pair: [nut_b, screw_b], kind: thread, parallel: screw_b, certifiers: ["S3 record S3-3 segment screw_c|nut_c (SYM)"]}
+    - {pair: [screw_b, anchor_b], kind: face_record, parallel: screw_b, certifiers: ["S3 record S3-3 segment anchor_locknut_c to frame_upper_c (SYM)"]}
+    - {pair: [anchor_b, bracket_anchor_b], kind: fastened, parallel: screw_b, certifiers: ["S1 record bracket_anchor_b|anchor_b", "S2 record bracket_anchor_b|anchor_b"]}
+    - {pair: [bracket_anchor_b, frame_upper_b], kind: fastened, parallel: screw_b, certifiers: ["S1 record bracket_anchor_b|frame_upper_b", "S2 record bracket_anchor_b|frame_upper_b"]}
+    - {pair: [ring, nut_housing_a], kind: one_body, parallel: screw_a, certifiers: ["S3 record ring|nut_housing_c (SYM)"]}
+    - {pair: [nut_housing_a, nut_a], kind: face, parallel: screw_a, certifiers: ["S3 record S3-3 segment nut_c|nut_housing_c (SYM)"]}
+    - {pair: [nut_a, screw_a], kind: thread, parallel: screw_a, certifiers: ["S3 record S3-3 segment screw_c|nut_c (SYM)"]}
+    - {pair: [screw_a, anchor_a], kind: face_record, parallel: screw_a, certifiers: ["S3 record S3-3 segment anchor_locknut_c to frame_upper_c (SYM)"]}
+    - {pair: [anchor_a, bracket_anchor_a], kind: fastened, parallel: screw_a, certifiers: ["S1 record bracket_anchor_a|anchor_a", "S2 record bracket_anchor_a|anchor_a"]}
+    - {pair: [bracket_anchor_a, frame_upper_a], kind: fastened, parallel: screw_a, certifiers: ["S1 record bracket_anchor_a|frame_upper_a", "S2 record bracket_anchor_a|frame_upper_a"]}
+    - {pair: [frame_upper_a, foot_plate_a], kind: one_body, parallel: screw_a, certifiers: ["S6 foot_plate_a|frame_upper_a (inset)"]}
+    - {pair: [foot_plate_a, foot_bolt_a], kind: fastened, parallel: screw_a, certifiers: ["S6 foot_bolt_a|foot_plate_a (inset)"]}
+    - {pair: [foot_bolt_a, base_frame], kind: declared, parallel: screw_a, certifiers: ["declared: slot-8 M8 nuts in the end-member slots; the slot lip governs (Design Note 47 addendum (a))"]}
+    - {pair: [foot_plate_b, foot_bolt_b], kind: fastened, branch: foot_moment_b, joins: foot_plate_b, closes_on: base_frame, certifiers: ["S6 foot_bolt_b|foot_plate_b (inset)"], moment: {M: frame_upper.foot_moment, M_bound: frame_upper.foot_moment_one_pad, capacity: frame_upper.foot_nut_lip_elastic}, note: "moment branch: pad offset couple into the 8 x M8 group (S6-13 biaxial gate)"}
+    - {pair: [foot_bolt_b, base_frame], kind: declared, branch: foot_moment_b, certifiers: ["declared: slot-8 M8 nuts in the end-member slots; the slot lip governs (Design Note 47 addendum (a))"]}
+  landing_c:   # 2.R R1s (Systems Engineer FIX 2, 3): capture lands on pad c at full current every cycle (Design Note 47 addendum (d)); closed: pad, member c, its foot, the base, the far foot and member, its screw, the ring; screw parallels end on the main path; rated to N5 (load_cases stall_down, 3 F_stall + W)
     - {pair: [ring, descent_stop_c], kind: face_record, certifiers: ["S6 ring|descent_stop_c (inset)"], note: "ring underside on the pad top at capture_end; pad faces coplanar to descent.pad_coplanar_tol by shim packs (S1-8; not drawn, below resolution)"}
     - {pair: [descent_stop_c, descent_stop_post_c], kind: face_record, certifiers: ["S6 descent_stop_c|descent_stop_post_c (inset)"], note: "pad on the post top, compression"}
     - {pair: [descent_stop_post_c, descent_arm_c], kind: face_record, certifiers: ["S6 descent_stop_post_c|descent_arm_c (inset)"], note: "post foot on the arm top"}
     - {pair: [descent_arm_c, frame_upper_c], kind: fastened, certifiers: ["S6 descent_arm_c|frame_upper_c (inset)"], note: "cleat on the member face; arm 50.0 MPa, cleat 88.4 MPa at N5 (Designer 2.R R0 1.1, DERIVED)"}
-    - {pair: [frame_upper_c, base_frame], kind: fastened, certifiers: ["S2 record frame_upper_c|base_frame", "S3 record frame_upper_c|base_frame"], note: "member c on the base frame, 4 x M8"}
-  park_pin:   # 2.R R1b: park pin hold and drive against the pin (Design Note 46 D6 C; Designer 2.R R0 1.4); closed through screw a
-    - {pair: [ring, park_pin_lug], kind: fastened, certifiers: ["S6 park_pin_lug|ring (inset)"], note: "2 x M8 countersunk from below"}
-    - {pair: [park_pin_lug, park_pin], kind: face_record, certifiers: ["S6 park_pin_lug|park_pin (inset)"], note: "pin in the D16.5 hole: hold W, drive up 482.01 N at mu 0.15, drive down N5 (load cases, S3 RPT)"}
-    - {pair: [park_pin, park_pin_block], kind: journal, certifiers: ["S6 park_pin|park_pin_block (inset)"], note: "pin in the block bore; NC switch opens the lift enable at engagement >= park_pin.switch_engagement"}
-    - {pair: [park_pin_block, frame_upper_a], kind: fastened, certifiers: ["S6 park_pin_block|frame_upper_a (inset)"], note: "block welded to the member a clockwise face"}
+    - {pair: [frame_upper_c, foot_plate_c], kind: one_body, note: "tube welded on the foot plate c", certifiers: ["S6 foot_plate_c|frame_upper_c (inset)"]}
+    - {pair: [foot_plate_c, base_plate], kind: face_record, note: "foot plate c on the base plate top, compression (records after the redraw)", certifiers: ["S2 record foot_plate_c|base_plate"]}
+    - {pair: [base_plate, base_frame], kind: face_record, note: "plate on the frame", certifiers: ["S1 record base_plate|base_frame", "S2 record base_plate|base_frame"]}
+    - {pair: [base_frame, foot_bolt_a], kind: declared, certifiers: ["declared: slot-8 M8 nuts in the end-member slots; the slot lip governs (Design Note 47 addendum (a))"]}
+    - {pair: [foot_bolt_a, foot_plate_a], kind: fastened, certifiers: ["S6 foot_bolt_a|foot_plate_a (inset)"]}
+    - {pair: [foot_plate_a, frame_upper_a], kind: one_body, certifiers: ["S6 foot_plate_a|frame_upper_a (inset)"]}
     - {pair: [frame_upper_a, bracket_anchor_a], kind: fastened, certifiers: ["S1 record bracket_anchor_a|frame_upper_a", "S2 record bracket_anchor_a|frame_upper_a"]}
     - {pair: [bracket_anchor_a, anchor_a], kind: fastened, certifiers: ["S1 record bracket_anchor_a|anchor_a", "S2 record bracket_anchor_a|anchor_a"]}
-    - {pair: [anchor_a, anchor_bearing_a], kind: face_record, certifiers: ["S3 record anchor_bearing_c|anchor_c (SYM)"]}
-    - {pair: [anchor_bearing_a, screw_a], kind: face_record, certifiers: ["S3 record anchor_bearing_c|screw_c (SYM)"]}
-    - {pair: [screw_a, nut_a], kind: thread, certifiers: ["S3 record screw_c|nut_c (SYM)"]}
-    - {pair: [nut_a, nut_housing_a], kind: face_record, certifiers: ["S3 record S3-3 segment nut_c|nut_housing_c (SYM)"]}
+    - {pair: [anchor_a, screw_a], kind: face_record, certifiers: ["S3 record S3-3 segment anchor_locknut_c to frame_upper_c (SYM)"]}
+    - {pair: [screw_a, nut_a], kind: thread, certifiers: ["S3 record S3-3 segment screw_c|nut_c (SYM)"]}
+    - {pair: [nut_a, nut_housing_a], kind: face, certifiers: ["S3 record S3-3 segment nut_c|nut_housing_c (SYM)"]}
     - {pair: [nut_housing_a, ring], kind: one_body, certifiers: ["S3 record ring|nut_housing_c (SYM)"]}
+    - {pair: [ring, nut_housing_c], kind: one_body, parallel: screw_c, certifiers: ["S3 record ring|nut_housing_c"]}
+    - {pair: [nut_housing_c, nut_c], kind: face, parallel: screw_c, certifiers: ["S3 record S3-3 segment nut_c|nut_housing_c"]}
+    - {pair: [nut_c, screw_c], kind: thread, parallel: screw_c, certifiers: ["S3 record S3-3 segment screw_c|nut_c"]}
+    - {pair: [screw_c, frame_upper_c], kind: face_record, parallel: screw_c, certifiers: ["S3 record S3-3 segment anchor_locknut_c to frame_upper_c"]}
+    - {pair: [ring, nut_housing_b], kind: one_body, parallel: screw_b, certifiers: ["S3 record ring|nut_housing_c (SYM)"]}
+    - {pair: [nut_housing_b, nut_b], kind: face, parallel: screw_b, certifiers: ["S3 record S3-3 segment nut_c|nut_housing_c (SYM)"]}
+    - {pair: [nut_b, screw_b], kind: thread, parallel: screw_b, certifiers: ["S3 record S3-3 segment screw_c|nut_c (SYM)"]}
+    - {pair: [screw_b, anchor_b], kind: face_record, parallel: screw_b, certifiers: ["S3 record S3-3 segment anchor_locknut_c to frame_upper_c (SYM)"]}
+    - {pair: [anchor_b, bracket_anchor_b], kind: fastened, parallel: screw_b, certifiers: ["S1 record bracket_anchor_b|anchor_b", "S2 record bracket_anchor_b|anchor_b"]}
+    - {pair: [bracket_anchor_b, frame_upper_b], kind: fastened, parallel: screw_b, certifiers: ["S1 record bracket_anchor_b|frame_upper_b", "S2 record bracket_anchor_b|frame_upper_b"]}
+    - {pair: [frame_upper_b, foot_plate_b], kind: one_body, parallel: screw_b, certifiers: ["S6 foot_plate_b|frame_upper_b (inset)"]}
+    - {pair: [foot_plate_b, foot_bolt_b], kind: fastened, parallel: screw_b, certifiers: ["S6 foot_bolt_b|foot_plate_b (inset)"]}
+    - {pair: [foot_bolt_b, base_frame], kind: declared, parallel: screw_b, certifiers: ["declared: slot-8 M8 nuts in the end-member slots; the slot lip governs (Design Note 47 addendum (a))"]}
+    - {pair: [foot_plate_c, foot_bolt_c], kind: fastened, branch: foot_moment_c, joins: foot_plate_c, closes_on: base_frame, certifiers: ["S6 foot_bolt_c|foot_plate_c (inset)"], moment: {M: frame_upper.foot_moment, M_bound: frame_upper.foot_moment_one_pad, capacity: frame_upper.foot_nut_lip_elastic, count: frame_upper.foot_c_bolt_count, rows: frame_upper.foot_c_bolt_rows}, note: "moment branch: pad offset couple into the 12 x M8 group (S6-13 biaxial gate)"}
+    - {pair: [foot_bolt_c, base_frame], kind: declared, branch: foot_moment_c, certifiers: ["declared: slot-8 M8 nuts in the rail and plate-support top slots, 12 x M8 (Design Note 47 addendum 3 (i))"]}
+  park_pin_down:   # 2.R R1s (Systems Engineer FIX 4): drive down against the pin, N5 (stall-down sense: nut pushes the ring down, screws in tension at the anchor locknuts); closed through screw a; screws b and c in parallel to member a through the feet and the base
+    - {pair: [ring, park_pin_lug], kind: fastened, note: "2 x M8 countersunk from below", certifiers: ["S6 park_pin_lug|ring (inset)"]}
+    - {pair: [park_pin_lug, park_pin], kind: face_record, pose: park, note: "pin in the D16.5 lug hole at park: z band and engagement read from the park stack (Systems Engineer 2.R R1s FIX 5)", certifiers: ["S6 stack park park_pin_lug|park_pin"]}
+    - {pair: [park_pin, park_pin_block], kind: journal, pose: park, note: "pin through the block bore at park", certifiers: ["S6 stack park park_pin|park_pin_block"]}
+    - {pair: [park_pin_block, frame_upper_a], kind: fastened, note: "block welded to the member a clockwise face", certifiers: ["S6 park_pin_block|frame_upper_a (inset)"]}
+    - {pair: [frame_upper_a, bracket_anchor_a], kind: fastened, certifiers: ["S1 record bracket_anchor_a|frame_upper_a", "S2 record bracket_anchor_a|frame_upper_a"]}
+    - {pair: [bracket_anchor_a, anchor_a], kind: fastened, certifiers: ["S1 record bracket_anchor_a|anchor_a", "S2 record bracket_anchor_a|anchor_a"]}
+    - {pair: [anchor_a, screw_a], kind: face_record, certifiers: ["S3 record S3-3 segment anchor_locknut_c to frame_upper_c (SYM)"]}
+    - {pair: [screw_a, nut_a], kind: thread, certifiers: ["S3 record S3-3 segment screw_c|nut_c (SYM)"]}
+    - {pair: [nut_a, nut_housing_a], kind: face, certifiers: ["S3 record S3-3 segment nut_c|nut_housing_c (SYM)"]}
+    - {pair: [nut_housing_a, ring], kind: one_body, certifiers: ["S3 record ring|nut_housing_c (SYM)"]}
+    - {pair: [ring, nut_housing_b], kind: one_body, parallel: screw_b, certifiers: ["S3 record ring|nut_housing_c (SYM)"]}
+    - {pair: [nut_housing_b, nut_b], kind: face, parallel: screw_b, certifiers: ["S3 record S3-3 segment nut_c|nut_housing_c (SYM)"]}
+    - {pair: [nut_b, screw_b], kind: thread, parallel: screw_b, certifiers: ["S3 record S3-3 segment screw_c|nut_c (SYM)"]}
+    - {pair: [screw_b, anchor_b], kind: face_record, parallel: screw_b, certifiers: ["S3 record S3-3 segment anchor_locknut_c to frame_upper_c (SYM)"]}
+    - {pair: [anchor_b, bracket_anchor_b], kind: fastened, parallel: screw_b, certifiers: ["S1 record bracket_anchor_b|anchor_b", "S2 record bracket_anchor_b|anchor_b"]}
+    - {pair: [bracket_anchor_b, frame_upper_b], kind: fastened, parallel: screw_b, certifiers: ["S1 record bracket_anchor_b|frame_upper_b", "S2 record bracket_anchor_b|frame_upper_b"]}
+    - {pair: [frame_upper_b, foot_plate_b], kind: one_body, parallel: screw_b, certifiers: ["S6 foot_plate_b|frame_upper_b (inset)"]}
+    - {pair: [foot_plate_b, foot_bolt_b], kind: fastened, parallel: screw_b, certifiers: ["S6 foot_bolt_b|foot_plate_b (inset)"]}
+    - {pair: [foot_bolt_b, base_frame], kind: declared, parallel: screw_b, certifiers: ["declared: slot-8 M8 nuts in the end-member slots; the slot lip governs (Design Note 47 addendum (a))"]}
+    - {pair: [base_frame, base_plate], kind: face_record, parallel: screw_b, certifiers: ["S1 record base_plate|base_frame", "S2 record base_plate|base_frame"]}
+    - {pair: [base_plate, foot_plate_a], kind: face_record, parallel: screw_b, note: "member a pushed down at the block: foot a on the plate, compression", certifiers: ["S1 record foot_plate_a|base_plate", "S2 record foot_plate_a|base_plate"]}
+    - {pair: [foot_plate_a, frame_upper_a], kind: one_body, parallel: screw_b, certifiers: ["S6 foot_plate_a|frame_upper_a (inset)"]}
+    - {pair: [ring, nut_housing_c], kind: one_body, parallel: screw_c, certifiers: ["S3 record ring|nut_housing_c"]}
+    - {pair: [nut_housing_c, nut_c], kind: face, parallel: screw_c, certifiers: ["S3 record S3-3 segment nut_c|nut_housing_c"]}
+    - {pair: [nut_c, screw_c], kind: thread, parallel: screw_c, certifiers: ["S3 record S3-3 segment screw_c|nut_c"]}
+    - {pair: [screw_c, frame_upper_c], kind: face_record, parallel: screw_c, certifiers: ["S3 record S3-3 segment anchor_locknut_c to frame_upper_c"]}
+    - {pair: [frame_upper_c, foot_plate_c], kind: one_body, parallel: screw_c, certifiers: ["S6 foot_plate_c|frame_upper_c (inset)"]}
+    - {pair: [foot_plate_c, foot_bolt_c], kind: fastened, parallel: screw_c, certifiers: ["S6 foot_bolt_c|foot_plate_c (inset)"]}
+    - {pair: [foot_bolt_c, base_frame], kind: declared, parallel: screw_c, certifiers: ["declared: slot-8 M8 nuts in the rail and plate-support top slots, 12 x M8 (Design Note 47 addendum 3 (i))"]}
+    - {pair: [base_frame, base_plate], kind: face_record, parallel: screw_c, certifiers: ["S1 record base_plate|base_frame", "S2 record base_plate|base_frame"]}
+    - {pair: [base_plate, foot_plate_a], kind: face_record, parallel: screw_c, note: "member a pushed down at the block: foot a on the plate, compression", certifiers: ["S1 record foot_plate_a|base_plate", "S2 record foot_plate_a|base_plate"]}
+    - {pair: [foot_plate_a, frame_upper_a], kind: one_body, parallel: screw_c, certifiers: ["S6 foot_plate_a|frame_upper_a (inset)"]}
+  park_pin_up:   # 2.R R1s (Systems Engineer FIX 4): drive up against the pin, 3 F_stall_up - W 418.91 N at mu 0.15 (lifting sense: nut lifts the housing on its shoulder screws, screws in compression on the anchor bearings); closed through screw a; screws b and c in parallel to member a through the feet and the base
+    - {pair: [ring, park_pin_lug], kind: fastened, note: "2 x M8 countersunk from below", certifiers: ["S6 park_pin_lug|ring (inset)"]}
+    - {pair: [park_pin_lug, park_pin], kind: face_record, pose: park, note: "pin in the D16.5 lug hole at park: z band and engagement read from the park stack (Systems Engineer 2.R R1s FIX 5)", certifiers: ["S6 stack park park_pin_lug|park_pin"]}
+    - {pair: [park_pin, park_pin_block], kind: journal, pose: park, note: "pin through the block bore at park", certifiers: ["S6 stack park park_pin|park_pin_block"]}
+    - {pair: [park_pin_block, frame_upper_a], kind: fastened, note: "block welded to the member a clockwise face", certifiers: ["S6 park_pin_block|frame_upper_a (inset)"]}
+    - {pair: [frame_upper_a, bracket_anchor_a], kind: fastened, certifiers: ["S1 record bracket_anchor_a|frame_upper_a", "S2 record bracket_anchor_a|frame_upper_a"]}
+    - {pair: [bracket_anchor_a, anchor_a], kind: fastened, certifiers: ["S1 record bracket_anchor_a|anchor_a", "S2 record bracket_anchor_a|anchor_a"]}
+    - {pair: [anchor_a, anchor_bearing_a], kind: face_record, note: "block shoulder, compression", certifiers: ["S3 record anchor_bearing_c|anchor_c (SYM)"]}
+    - {pair: [anchor_bearing_a, screw_a], kind: face_record, note: "screw shoulder on the upper inner race, compression", certifiers: ["S3 record anchor_bearing_c|screw_c (SYM)"]}
+    - {pair: [screw_a, nut_a], kind: thread, certifiers: ["S3 record screw_c|nut_c (SYM)"]}
+    - {pair: [nut_a, nut_housing_a], kind: thread, note: "shoulder-screw heads on the flange top (lifting sense)", certifiers: ["S3 record nut_housing_c|nut_screws_c (SYM)"]}
+    - {pair: [nut_housing_a, ring], kind: one_body, certifiers: ["S3 record ring|nut_housing_c (SYM)"]}
+    - {pair: [ring, nut_housing_b], kind: one_body, parallel: screw_b, certifiers: ["S3 record ring|nut_housing_c (SYM)"]}
+    - {pair: [nut_housing_b, nut_b], kind: thread, parallel: screw_b, certifiers: ["S3 record nut_housing_c|nut_screws_c (SYM)"]}
+    - {pair: [nut_b, screw_b], kind: thread, parallel: screw_b, certifiers: ["S3 record screw_c|nut_c (SYM)"]}
+    - {pair: [screw_b, anchor_bearing_b], kind: face_record, parallel: screw_b, certifiers: ["S3 record anchor_bearing_c|screw_c (SYM)"]}
+    - {pair: [anchor_bearing_b, anchor_b], kind: face_record, parallel: screw_b, certifiers: ["S3 record anchor_bearing_c|anchor_c (SYM)"]}
+    - {pair: [anchor_b, bracket_anchor_b], kind: fastened, parallel: screw_b, certifiers: ["S1 record bracket_anchor_b|anchor_b", "S2 record bracket_anchor_b|anchor_b"]}
+    - {pair: [bracket_anchor_b, frame_upper_b], kind: fastened, parallel: screw_b, certifiers: ["S1 record bracket_anchor_b|frame_upper_b", "S2 record bracket_anchor_b|frame_upper_b"]}
+    - {pair: [frame_upper_b, foot_plate_b], kind: one_body, parallel: screw_b, note: "member b pushed down: compression on its foot", certifiers: ["S6 foot_plate_b|frame_upper_b (inset)"]}
+    - {pair: [foot_plate_b, base_plate], kind: face_record, parallel: screw_b, certifiers: ["S1 record foot_plate_b|base_plate", "S2 record foot_plate_b|base_plate"]}
+    - {pair: [base_plate, base_frame], kind: face_record, parallel: screw_b, certifiers: ["S1 record base_plate|base_frame", "S2 record base_plate|base_frame"]}
+    - {pair: [base_frame, foot_bolt_a], kind: declared, parallel: screw_b, note: "member a pulled up at the block: foot a bolts in tension", certifiers: ["declared: slot-8 M8 nuts in the end-member slots; the slot lip governs (Design Note 47 addendum (a))"]}
+    - {pair: [foot_bolt_a, foot_plate_a], kind: fastened, parallel: screw_b, certifiers: ["S6 foot_bolt_a|foot_plate_a (inset)"]}
+    - {pair: [foot_plate_a, frame_upper_a], kind: one_body, parallel: screw_b, certifiers: ["S6 foot_plate_a|frame_upper_a (inset)"]}
+    - {pair: [ring, nut_housing_c], kind: one_body, parallel: screw_c, certifiers: ["S3 record ring|nut_housing_c"]}
+    - {pair: [nut_housing_c, nut_c], kind: thread, parallel: screw_c, certifiers: ["S3 record nut_housing_c|nut_screws_c"]}
+    - {pair: [nut_c, screw_c], kind: thread, parallel: screw_c, certifiers: ["S3 record screw_c|nut_c"]}
+    - {pair: [screw_c, anchor_bearing_c], kind: face_record, parallel: screw_c, certifiers: ["S3 record anchor_bearing_c|screw_c"]}
+    - {pair: [anchor_bearing_c, anchor_c], kind: face_record, parallel: screw_c, certifiers: ["S3 record anchor_bearing_c|anchor_c"]}
+    - {pair: [anchor_c, bracket_anchor_c], kind: fastened, parallel: screw_c, certifiers: ["S3 record anchor_c|bracket_anchor_c"]}
+    - {pair: [bracket_anchor_c, frame_upper_c], kind: fastened, parallel: screw_c, certifiers: ["S3 record bracket_anchor_c|frame_upper_c"]}
+    - {pair: [frame_upper_c, foot_plate_c], kind: one_body, parallel: screw_c, note: "member c pushed down: compression on its foot", certifiers: ["S6 foot_plate_c|frame_upper_c (inset)"]}
+    - {pair: [foot_plate_c, base_plate], kind: face_record, parallel: screw_c, certifiers: ["S2 record foot_plate_c|base_plate"]}
+    - {pair: [base_plate, base_frame], kind: face_record, parallel: screw_c, certifiers: ["S1 record base_plate|base_frame", "S2 record base_plate|base_frame"]}
+    - {pair: [base_frame, foot_bolt_a], kind: declared, parallel: screw_c, note: "member a pulled up at the block: foot a bolts in tension", certifiers: ["declared: slot-8 M8 nuts in the end-member slots; the slot lip governs (Design Note 47 addendum (a))"]}
+    - {pair: [foot_bolt_a, foot_plate_a], kind: fastened, parallel: screw_c, certifiers: ["S6 foot_bolt_a|foot_plate_a (inset)"]}
+    - {pair: [foot_plate_a, frame_upper_a], kind: one_body, parallel: screw_c, certifiers: ["S6 foot_plate_a|frame_upper_a (inset)"]}
+
 chain_closure:   # chains that return to their first member (checks_s6.chain_continuity_issues); weight ends at ground
-  closed: [torque, stall_down, stall_up, lateral, iris, park_pin]
-  open: [weight, landing_a, landing_b, landing_c]
-  source: "Systems Engineer 1.5 (b) FIX 1, P2 re-check FIX 1, 7; orchestrator ruling A.4 (P2r)"
+  closed: [torque, stall_down, stall_up, lateral, iris, landing_a, landing_b, landing_c, park_pin_down, park_pin_up]
+  open: [weight]
+  source: "Systems Engineer 1.5 (b) FIX 1, P2 re-check FIX 1, 7; orchestrator ruling A.4 (P2r); Systems Engineer 2.R R1s FIX 2, 4 (landing and park-pin chains closed)"

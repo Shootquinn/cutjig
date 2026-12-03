@@ -107,16 +107,13 @@ def _krs(scope_on=True):
     """keys_read of the live S3 context as check_sketch.run_sketch builds it: the check reads, then reported() reads.
     Fires when a key reported() reads (lift_pullout, n_crit: liftload.lift_speed_loaded, rapid_speed) is missing."""
     import checks_s3
-    c = _s3().s3_live()
-    acc = dict(c.P.accessed)
-    checks_s3.reported(c)
-    rpt = {k: v for k, v in c.P.accessed.items() if k not in acc}
-    c.P.accessed.clear()
-    c.P.accessed.update(acc)
+    import check_sketch
+    c = _s3().s3_ctx()   # 2.R R1s (Software Engineer FIX 1): a fresh context per call (the shared live one kept the keys)
+    _rd, rpt = check_sketch.reported_split(c, checks_s3, c.P)   # FIX 2: the run_sketch call site itself
     old = sc.KEYS_READ_RPT
     sc.KEYS_READ_RPT = scope_on
     try:
-        kr = sc.keys_read_of(c.spec, c.P, acc, rpt)
+        kr = check_sketch.record_keys_read(c.spec, c.P, rpt)
     finally:
         sc.KEYS_READ_RPT = old
     miss = [k for k in _KRS_KEYS if k not in kr]
@@ -234,18 +231,26 @@ def s1_8_drawn_moved():
     return _builders()._s1_ctx({(None, "descent_stop_b"): (0.1, 0.1)})
 
 
-def _s6_13(spec_mut=None, values=None):
-    """S6-13 spec half (checks_s6.s6_13_spec_issues) on the live S6 spec and overlay: chain count, chain lint, the foot
-    moment branch and the bolt-group gate. The drawn certifiers are read by S6-13 on the redraw (records after re-accept)."""
-    import checks_s6
+def _P(values=None, add=None):
     P = Params()
     for k, v in (values or {}).items():
         P.leaves[k] = dict(P.leaves[k], value=v)
+    for k, leaf in (add or {}).items():   # a planted leaf the overlay does not carry
+        P.leaves[k] = leaf
+    return P
+
+
+def _s6_13(spec_mut=None, values=None):
+    """S6-13 spec half (checks_s6.s6_13_spec_issues) on the live S6 spec and overlay: chain count, chain lint, the foot
+    moment branches and the biaxial bolt-group gate per foot a, b, c at the one-pad N5 (2.R R1s). The drawn certifiers
+    are read by S6-13 on the redraw (records after re-accept)."""
+    import checks_s6
+    P = _P(values)
     sp = load_spec(SK / "s6_spec.yaml")
     if spec_mut:
         spec_mut(sp)
-    iss, present, tm, cap = checks_s6.s6_13_spec_issues(sp, P)
-    return _res("S6-13", bool(iss), sc._summ(iss) if iss else f"{len(present)} landing chains lint clean; T_max {tm:.1f} N against {cap:g} N", len(iss))
+    iss, present, tm, cap, txt = checks_s6.s6_13_spec_issues(sp, P)
+    return _res("S6-13", bool(iss), sc._summ(iss) if iss else f"{len(present)} landing chains lint clean; T_max {txt} against {cap:g} N", len(iss))
 
 
 def s6_13_z():
@@ -270,31 +275,131 @@ def s6_13_bolts():
     return _s6_13(values={"frame_upper.foot_bolt_rows": [20], "frame_upper.foot_bolt_count": 4})
 
 
-def _s6_14(spec_mut=None):
+def s6_13_slot0():
+    """S6-13 B4 (2.R R1s, Systems Engineer FIX 1): foot a / b slot lines on one x line (foot_bolt_slot_x 0): sum x^2 = 0,
+    the My term has no lever. The uniaxial gate (pre-change) reads a finite T_max and stays silent."""
+    return _s6_13(values={"frame_upper.foot_bolt_slot_x": 0})
+
+
+def s6_13_open():
+    """S6-13 B5 (2.R R1s, Systems Engineer FIX 2): landing_a main path without its last link nut_housing_c|ring (the
+    landing loop does not close through the screw)."""
+    def mut(sp):
+        L = sp["chains"]["landing_a"]
+        L.pop(next(i for i, l in enumerate(L) if l["pair"] == ["nut_housing_c", "ring"] and not l.get("parallel")))
+    return _s6_13(mut)
+
+
+def _s6_14(spec_mut=None, values=None, add=None):
+    """S6-14 spec half (checks_s6.s6_14_spec_issues, 2.R R1s): both park-pin chains lint clean, closed, screws b and c in
+    parallel, no certifier of the other sense; the pin links at park from the stack; the withdrawn tip and the enable
+    window."""
     import checks_s6
+    P = _P(values, add)
     sp = load_spec(SK / "s6_spec.yaml")
     if spec_mut:
         spec_mut(sp)
-    c = sp["s6_checks"]["S6-14"]
-    iss = [i for i in checks_s6.chain_spec_issues(sp) if i.startswith(f"chain {c['chain']}:")]
-    if c["chain"] not in (sp.get("chains") or {}):
-        iss.append(f"no chain {c['chain']}")
-    return _res("S6-14", bool(iss), sc._summ(iss) if iss else f"chain {c['chain']} lint clean, closed", len(iss))
+    iss, txt = checks_s6.s6_14_spec_issues(sp, P)
+    return _res("S6-14", bool(iss), sc._summ(iss) if iss else f"park-pin chains lint clean, closed; {txt}", len(iss))
 
 
 def s6_14_z():
-    """S6-14 Z (spec half): chain park_pin lint clean and closed."""
+    """S6-14 Z (spec half)."""
     return _s6_14()
 
 
 def s6_14_lug():
-    """S6-14 B1: ring|park_pin_lug link removed."""
-    return _s6_14(lambda sp: sp["chains"]["park_pin"].pop(0))
+    """S6-14 B1: ring|park_pin_lug link removed from park_pin_down."""
+    return _s6_14(lambda sp: sp["chains"]["park_pin_down"].pop(0))
+
+
+def _link(sp, ch, pair):
+    return next(l for l in sp["chains"][ch] if l["pair"] == pair and not l.get("parallel"))
 
 
 def s6_14_housing():
-    """S6-14 B2: nut_housing_a|ring link removed (chain not closed)."""
-    return _s6_14(lambda sp: sp["chains"]["park_pin"].pop())
+    """S6-14 B2: nut_housing_a|ring link removed from park_pin_down (chain not closed)."""
+    return _s6_14(lambda sp: sp["chains"]["park_pin_down"].remove(_link(sp, "park_pin_down", ["nut_housing_a", "ring"])))
+
+
+def s6_14_sense_up():
+    """S6-14 B3 (Systems Engineer FIX 4): park_pin_up nut_a|nut_housing_a certified by the counterbore face (stall-down
+    sense)."""
+    def mut(sp):
+        _link(sp, "park_pin_up", ["nut_a", "nut_housing_a"])["certifiers"] = ["S3 record S3-3 segment nut_c|nut_housing_c (SYM)"]
+    return _s6_14(mut)
+
+
+def s6_14_sense_down():
+    """S6-14 B4 (Systems Engineer FIX 4): park_pin_down nut_a|nut_housing_a certified by the nut shoulder screws (lifting
+    sense)."""
+    def mut(sp):
+        _link(sp, "park_pin_down", ["nut_a", "nut_housing_a"])["certifiers"] = ["S3 record nut_housing_c|nut_screws_c (SYM)"]
+    return _s6_14(mut)
+
+
+def s6_14_one_screw():
+    """S6-14 B5 (Systems Engineer FIX 4): park_pin_up without its screw_c parallel (closes through screws a and b only)."""
+    def mut(sp):
+        sp["chains"]["park_pin_up"] = [l for l in sp["chains"]["park_pin_up"] if l.get("parallel") != "screw_c"]
+    return _s6_14(mut)
+
+
+def s6_14_lug_drop():
+    """S6-14 B6 (Systems Engineer FIX 5): park_pin.lug_drop 10: the pin band (12 to 28 below the ring) below the lug."""
+    return _s6_14(values={"park_pin.lug_drop": 10})
+
+
+def s6_14_window():
+    """S6-14 B7 (Systems Engineer FIX 6): the retired trip leaf park_pin.switch_engagement 15 planted (enable window 15)."""
+    return _s6_14(add={"park_pin.switch_engagement": {"value": 15, "unit": "mm", "source": "planted (S6-14 B7)", "status": "ASSUMED"}})
+
+
+def _s6_15(values=None):
+    import checks_s6
+    P = _P(values)
+    sp = load_spec(SK / "s6_spec.yaml")
+    iss, best = checks_s6.s6_15_spec_issues(sp, P)
+    return _res("S6-15", bool(iss), sc._summ(iss) if iss else f"least lift-off {best[0]:.2f} ({best[1]} to {best[2]})", len(iss))
+
+
+def s6_15_z():
+    """S6-15 Z (spec half): chevron carriers, 5.28 at D48.3."""
+    return _s6_15()
+
+
+def s6_15_rect():
+    """S6-15 B1 (Loftsman FIX LF2R-2): the pre-change carrier rectangle r 82 to 112, 64 wide (0.16 at D48.3)."""
+    return _s6_15(values={"stabilizer.carrier_r_out": 112, "stabilizer.carrier_apex_r": 112, "stabilizer.carrier_width": 64})
+
+
+def s6_12_pinned():
+    """S6-12 B3 (Designer 2.R R1j): pinned D12 joints, hanger.stiffness_joints 363 N/um per end (18.22 N/um)."""
+    return _s6().s6_ctx(values={"hanger.stiffness_joints": 363})
+
+
+def s3_2_relation_popped():
+    """S3-2 B6 (Software Engineer FIX 4; re-plant of the retired S3-2-B4): cap_key.relation removed and
+    liftmotor.stall_torque_up 0.45: the withdrawn 'below holding' branch no longer admits the cap."""
+    return _s3().s3_ctx(spec_mut=lambda sp: sp["s3_checks"]["S3-2"]["cap_key"].pop("relation"), values={"liftmotor.stall_torque_up": 0.45})
+
+
+def uplift_at_cap(spec_path=None, overlay_path=None):
+    """K4 B (2.R R1s; orchestrator A.4 ruling, premise of the retired K4-B107): the stall_up uplift literal written at the
+    withdrawn 0.45 N m homing cap, n F_stall_up(0.45) - W, scaled from the loads() F_stall_up at holding. Rule (j) holds it to
+    n F_stall_up - W at full current (D13 (ii))."""
+    import checks_s3
+    import re
+    P = Params(overlay_path=overlay_path) if overlay_path else Params()
+    sp = load_spec(Path(spec_path) if spec_path else SK / "s3_spec.yaml")
+    ld = checks_s3.loads(P, sp)
+    up = next(v["F_stall_up_per_screw"] for k, v in ld["thread"].items() if abs(float(k) - 0.15) < 1e-9)
+    cap = ld["n"] * up * 0.45 / float(P.get("liftmotor.holding_torque")) - ld["W"]
+    for c in sp["load_cases"]["cases"]:
+        if c["id"] == "stall_up":
+            c["uplift"] = re.sub(r"=\s*[-+]?\d+(?:\.\d+)?", f"= {cap:.2f}", c["uplift"], count=1)
+    iss = sc.load_literal_issues(sp, P)
+    return _res("K4", bool(iss), sc._summ(iss) if iss else "load_cases literals hold (rule (j))", len(iss))
 
 
 def _k7r(mut=None):

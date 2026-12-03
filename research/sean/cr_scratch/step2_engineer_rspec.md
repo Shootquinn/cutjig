@@ -333,7 +333,7 @@ Scope: the R1 carried rows (section 6 item 5), Design Note 47 addendum (a), (b),
 |---|---|---|---|---|
 | S1-8 | pad tops (descent_stop, _b, _c) at capture_end: stack and drawn spreads <= descent.pad_coplanar_tol 0.05, drawn on stack within TOL | s1_live: spread 0.000 (MEASURED) | B1 pad c spec z + 0.1 (spreads 0.100); B2 pad b drawn + 0.1 | S1-8 absent from pre-change CHECKS |
 | S6-13 | 3 landing chains for 3 pads, lint, moment branch on a, b, T_max = M_bound y_max / sum(y_i^2) <= 1755 N | spec half: T_max 479.2 N at 249.2 N m (DERIVED; 229.9 N at 119.57 N m) | B1 landing_b post|arm removed; B2 landing_c removed; B3 4 x M8 rows +-20: 3115.0 N | s6_13_spec_issues absent (AttributeError) |
-| S6-14 | chain park_pin lint clean and closed | spec half clean | B1 ring|lug removed; B2 housing|ring removed | S6-14 absent from pre-change CHECKS |
+| S6-14 | chain park_pin lint clean and closed | spec half clean | B1 ring|lug removed; B2 housing|ring removed | pre-change spec (before R1b): KeyError 'park_pin' (Software Engineer 2.R R1s FIX 6, restated; the R1b red was the spec, not the code). The R1s fix pass replaces the body (s6_14) and its spec half; red on pre-change code in step2_engineer_rfixes.md |
 | K7R (in K2) | relief: G only, seed > g_min, ruling names a Design Note, premise non-empty | live S3 clean | B1 premise removed; B2 seed 5 at g_min 6; B3 ruling "Sean, verbal" | pre-change K2 passes all three B |
 | PGAP | K7 side-view plan gap of a several-piece plan_poly row over its pieces (hull before) | drill_flange|gear_guard_1 2.975 mm (MEASURED) | PGAP_PIECES False: 0.000 | the B is the pre-change reading |
 
@@ -359,7 +359,7 @@ TMP held 2 entries before and 2 after (MEASURED). The runner removed the DEPS/SP
 
 Every new control matches its expectation in selected 2 and --fast. Mismatches open after selected 2 and the K8 rerun (141 in selected 2, MEASURED), by cause:
 
-1. Records (clear at re-accept of S1, S2 after the redraw): S6-4 and S6-5, 20 controls: foot_plate_k|base_plate absent from s1_checks_r10.json and s2_checks_r11.json.
+1. Redraw harness scope (Software Engineer 2.R R1s FIX 5; was "clear at re-accept"): S6-4 and S6-5, 20 controls: foot_plate_k|base_plate absent from the frozen s1_checks_r10.json and s2_checks_r11.json that s6_fixtures.RECORDS reads (fixtures/record_tree). After S1 r15 and S2 r15 are accepted: frozen copies into fixtures/record_tree, RECORDS re-pointed, the S6-4 / S6-5 B counts re-shown (+2 foot_plate issues each), and one B red on a new frozen S1 record without foot_plate_a|base_plate. The drawn halves of S6-13 and S6-14 read the same frozen set; S6-14 takes a drawn Z through CHECKS and a B with park_pin_lug removed from the inset (FIX 6).
 2. Redraw only:
    - S6-VERD family, 23: the verdict table re-bases at the S6 drawing pass (R1 item).
    - S1 hexapod rows drawn as rectangles by the S1 script (K5-Z2, K5-Z5, 12 K5 B count mismatches; back_cap|hanger in S1 K7): the S1 pass draws the struts.

@@ -249,8 +249,8 @@ def s3_2(ctx):
         elif ck.get("relation") == "equal":   # 2.R R1 (Design Note 46 addendum (a), D13 (ii)): homing at full current
             if abs(ctx.P.get(k) - hold) > 1e-9:
                 issues.append(f"stall_up cap: {k} {ctx.P.get(k):g} not equal to {c['stall']['torque']} {hold:g} (homing at full current, D13 (ii))")
-        elif not ctx.P.get(k) < hold:
-            issues.append(f"stall_up cap: {k} {ctx.P.get(k):g} not below {c['stall']['torque']} {hold:g}")
+        else:   # 2.R R1s (Software Engineer FIX 4): the 1.5 'below holding' branch withdrawn with the cap (D13 (ii))
+            issues.append(f"stall_up cap: spec error, cap_key relation {ck.get('relation')!r} (D13 (ii): only 'equal')")
     least = min(margins.values())
     return sc.result("S3-2", not issues, sc._summ(issues) if issues else
                      f"P_cr {Pcr:.1f} N (K {K}, L_t {L_spec:.2f}); least margin {least:.2f} ({min(margins, key=margins.get)}) against SF {sf}",

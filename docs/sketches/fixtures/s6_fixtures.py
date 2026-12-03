@@ -487,15 +487,16 @@ def s6_5_b4():
 
 
 def s6_5_b5():
-    """S6-5 B: the base_frame link open in every certifier: frame_upper_c|base_frame read F in the S2 record and the S3
-    record (stall_down frame_upper_c|base_frame, certified by S3 S3-3 segment and S2 record)."""
+    """S6-5 B: the base link open in every certifier. 2.R R1s: member c reaches base_frame through foot_plate_c and
+    foot_bolt_c (declared); the record-certified base link of stall_down is base_frame|base_plate (S1 and S2 records),
+    so the plant reads that pair F in the S1 and S2 records (pre-change plant: frame_upper_c|base_frame in S2, S3)."""
     def mut(name, rec):
-        if name[:2] in ("s2", "s3"):
+        if name[:2] in ("s1", "s2"):
             k7 = next(c for c in rec["checks"] if c["id"] == "K7")
             f = k7.get("test_fields") or ["pose", "pair", "class", "state"]
             i = f.index("state")
             for tt in k7["tests"]:
-                if tt[f.index("pair")] in ("frame_upper_c|base_frame", "base_frame|frame_upper_c"):
+                if tt[f.index("pair")] in ("base_plate|base_frame", "base_frame|base_plate"):
                     tt[i] = "F"
     return s6_ctx(records=mut)
 

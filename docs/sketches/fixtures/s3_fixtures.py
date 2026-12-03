@@ -1317,12 +1317,18 @@ def s3_3_face_below():
 
 
 def s3_3_member_face():
-    """S3-3 B13 (TP1.3-10): base_frame|frame_upper_c as a face link at the rail top (x below: the member foot face opens
-    under the cut-case loop force)."""
+    """S3-3 B13 (TP1.3-10): the member c foot as a face link (x below: the member foot face opens under the cut-case loop
+    force). 2.R R1s: the foot is foot_plate_c|frame_upper_c at the plate top (Design Note 47 addendum 3 (i)); the
+    base_frame|frame_upper_c link of the pre-change spec no longer exists, so the plant names the new link and fails
+    loudly if it is missing."""
     def fn(s3):
+        hit = 0
         for link in s3["chains"]["c"]:
-            if link["pair"] == ["base_frame", "frame_upper_c"]:
-                link["kind"], link["face"] = "face", {"z": "0", "side": "planted"}
+            if link["pair"] == ["foot_plate_c", "frame_upper_c"]:
+                link["kind"], link["face"] = "face", {"z": "base.plate_thickness + frame_upper.foot_plate_thickness",
+                                                      "side": "planted"}
+                hit += 1
+        assert hit == 1, "S3-3-B13: chain c link foot_plate_c|frame_upper_c not found"
     return _s33_spec_mut(fn)
 
 

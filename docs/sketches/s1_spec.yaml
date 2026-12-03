@@ -180,16 +180,16 @@ descent_stop: "drawn: three pads (frame_upper.stop_pad_count 3; Design Note 46 D
 not_drawn:   # 1.5 (b) (The Engineer, research/sean/cr_scratch/step1.5_engineer_spec.md)
   - {part: "receiver shoulder bolts 4 x M5", reason: "PCD and azimuths open (receiver.shoulder_bolts, The Designer); Design Notes 32"}
   - {part: "race balls and inserts, iris flange, rod, stub shafts, bronze bushings, jaw couplings", reason: "inside the support boxes and between the bevels; drawn in S6 (section_yz, Design Note 37 A1)"}
-  - {part: "stabilizer rollers and the hexapod hanger (six struts)", reason: "stand-in hanger owned by The Designer (Design Note 37 B3); drawn in S6 r1; S1 draws the designed hanger at the revision that gates its stiffness (A12): that is this revision (Design Note 46 D9 B, S6-12); the six strut rows enter S1 from S6 under X1 at the 2.R S1 drawing pass"}
+  - {part: "stabilizer rollers", reason: "drawn in S6 (plan inset and section); the six designed strut rows (hanger_90_30 to hanger_330_30) are drawn in S1 (Design Note 46 D9 B; Designer 2.R R1s FIX 3 item 5)"}
   - {part: "top-tie chords bc and ca, tie post c, rail c, carriage c, ring ear c", reason: "member c set is drawn in S2 and S3, not here (S2-f); chord ab drawn"}
-  - {part: 'park-pin knob, flag and pin-in switch', omit: deferred, owner: The Designer (knob diameter and switch body not on file; Designer 2.R R0 1.4), reason: 'park_pin.flag, park_pin.switch text only; the pin, lug and block are drawn'}
-  - {part: 'gear-guard lid, raised bays and interlock switches', omit: deferred, owner: The Designer (lid z_F frame and switch mounts not on file; Designer 2.R R0 1.5), reason: the three band segments are drawn}
+  - {part: 'park-pin knob, flag and pin-in switch', omit: deferred, owner: 'The Designer: values on file (park_pin.plunger, knob_d, collar, flag, switch_body, switch_cam; Designer 2.R R1s FIX 4, R1d 2, 5); rows at the drawing pass', reason: 'park_pin.flag, park_pin.switch text only; the pin, lug and block are drawn'}
+  - {part: 'gear-guard lid, raised bays, interlock switches, return walls and end angles', omit: deferred, owner: 'The Designer: values on file (guard.lid_z_F, bay, interlock, return_wall, end_angle; Designer 2.R R1s FIX 1, 4, R1d 5); rows at the drawing pass', reason: the three band segments are drawn}
   - {part: NEMA 23 strike hood, omit: off_plane, rows_s2: [hood_23c], reason: motor at theta 90 not in the S1 view (Designer 2.R R0 1.6)}
   - {part: coupling sleeve c, omit: off_plane, rows_s2: [liftmotor_c], reason: 'with screw c set, drawn in S3'}
   - {part: shop hoist, omit: deferred, owner: 'shop equipment, not part of the jig (Design Note 47 addendum (e); install.hook_height_min)', reason: the drill enters from above on the shop hoist}
 # r5 (Designer 1.2 (c) FIX R1): detail 1 common (b) second clause; s1_side_poses.py draws it on each pose figure as
 # Text gid note:figure_note, and K4 checks both against not_drawn.
-figure_note: "Not drawn: park-pin knob, flag and pin-in switch (The Designer); gear-guard lid, raised bays and interlock switches (The Designer); NEMA 23 strike hood (theta 90); coupling sleeve c (S3); shop hoist; receiver shoulder bolts 4 x M5 (layout open); race balls and inserts, iris flange, rod, stub shafts, bronze bushings, jaw couplings (S6); stabilizer rollers and the hexapod hanger (S6, stand-in); top-tie chords bc and ca, tie post c, rail c, carriage c, ring ear c (member c set, S2, S3). Iris and spider-to-inner-barrel joint: other developer (Quinn note 7)"
+figure_note: "Not drawn: park-pin knob, flag and pin-in switch (The Designer); gear-guard lid, raised bays, interlock switches, return walls and end angles (The Designer); NEMA 23 strike hood (theta 90); coupling sleeve c (S3); shop hoist; receiver shoulder bolts 4 x M5 (layout open); race balls and inserts, iris flange, rod, stub shafts, bronze bushings, jaw couplings (S6); stabilizer rollers (S6); top-tie chords bc and ca, tie post c, rail c, carriage c, ring ear c (member c set, S2, S3). Iris and spider-to-inner-barrel joint: other developer (Quinn note 7)"
 
 # Neighbour groups (sketch_loader.expand_neighbour_groups): {use: <group>} in a row's neighbours expands to these.
 neighbour_groups:
@@ -1877,16 +1877,18 @@ features:
 
   - id: park_pin_lug
     name: park-pin lug
-    shape: steel lug under the ring at member a, s 195 to 274, t -40 to -60 (member-a frame, -t the clockwise face), hanging 40 below the ring underside with a 15 foot under the ring, 2 x M8 countersunk from below; D16.5 pin hole across s at t -50 (Design Note 46 D6 C; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.4)
+    shape: steel lug under the ring at member a, L-shaped in plan, hanging leg s 195 to 274, t -40 to -60, 40 below the ring underside; foot 15 thick under the ring widened to t -80 over s 195 to 225; 2 x M8 countersunk from below at (s 205, t -52) and (205, -70); the strip is drawn at the full lug depth (member-a frame, -t the clockwise face; Designer 2.R R1d 2, Loftsman 2.R R1s FIX LF2R-3); D16.5 pin hole across s at t -50 (Design Note 46 D6 C; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.4)
     kind: prism
     axis: null
     projection: rectangle
-    keys: [jackscrew.angle, park_pin.lug_s_in, park_pin.lug_s_out, park_pin.lug_t_in, park_pin.lug_t_out, park_pin.lug_drop, park_pin.lug_foot, park_pin.hole_d, park_pin.lug_mass]
+    keys: [jackscrew.angle, park_pin.lug_s_in, park_pin.lug_s_out, park_pin.lug_t_in, park_pin.lug_t_out, park_pin.lug_leg_t_out, park_pin.lug_foot_s_out, park_pin.lug_drop, park_pin.lug_foot, park_pin.hole_d, park_pin.lug_mass]
     z_rule: {z_min: ring_bottom - park_pin.lug_drop, z_max: ring_bottom}
     plan_poly:
     - - ['(park_pin.lug_s_in) * cosd(jackscrew.angle[1]) - (park_pin.lug_t_in) * sind(jackscrew.angle[1])', '(park_pin.lug_s_in) * sind(jackscrew.angle[1]) + (park_pin.lug_t_in) * cosd(jackscrew.angle[1])']
       - ['(park_pin.lug_s_out) * cosd(jackscrew.angle[1]) - (park_pin.lug_t_in) * sind(jackscrew.angle[1])', '(park_pin.lug_s_out) * sind(jackscrew.angle[1]) + (park_pin.lug_t_in) * cosd(jackscrew.angle[1])']
-      - ['(park_pin.lug_s_out) * cosd(jackscrew.angle[1]) - (park_pin.lug_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_s_out) * sind(jackscrew.angle[1]) + (park_pin.lug_t_out) * cosd(jackscrew.angle[1])']
+      - ['(park_pin.lug_s_out) * cosd(jackscrew.angle[1]) - (park_pin.lug_leg_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_s_out) * sind(jackscrew.angle[1]) + (park_pin.lug_leg_t_out) * cosd(jackscrew.angle[1])']
+      - ['(park_pin.lug_foot_s_out) * cosd(jackscrew.angle[1]) - (park_pin.lug_leg_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_foot_s_out) * sind(jackscrew.angle[1]) + (park_pin.lug_leg_t_out) * cosd(jackscrew.angle[1])']
+      - ['(park_pin.lug_foot_s_out) * cosd(jackscrew.angle[1]) - (park_pin.lug_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_foot_s_out) * sind(jackscrew.angle[1]) + (park_pin.lug_t_out) * cosd(jackscrew.angle[1])']
       - ['(park_pin.lug_s_in) * cosd(jackscrew.angle[1]) - (park_pin.lug_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_s_in) * sind(jackscrew.angle[1]) + (park_pin.lug_t_out) * cosd(jackscrew.angle[1])']
     label: null
     neighbours:
@@ -1943,19 +1945,19 @@ features:
 
   - id: gear_guard_1
     name: gear guard segment
-    shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[0] and pinion.angle[1], ends fastened to the box side plates; chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
+    shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[0] and pinion.angle[1], each end 10 outboard of the pinion envelope (t +-43), closed to its box by a radial return wall and a steel angle on the side-plate outer face (guard.return_wall, guard.end_angle; Designer 2.R R1s FIX 1, R1d 5); chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
     kind: plate
     axis: null
     projection: rectangle
-    keys: [guard.band_r_in, guard.band_r_out, guard.band_height, supportbox.half_width, pinion.angle, guard.mass, guard.material]
+    keys: [guard.band_r_in, guard.band_r_out, guard.band_height, pinion.outer_diameter, guard.end_gap, guard.return_wall, guard.end_angle, pinion.angle, guard.mass, guard.material]
     z_rule: {z_min: ring_top, z_max: ring_top + guard.band_height}
     plan_poly:
-    - - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[0]) - (supportbox.half_width) * sind(pinion.angle[0])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[0]) + (supportbox.half_width) * cosd(pinion.angle[0])']
-      - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[0]) - (supportbox.half_width) * sind(pinion.angle[0])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[0]) + (supportbox.half_width) * cosd(pinion.angle[0])']
-      - ['guard.band_r_out * cosd(pinion.angle[0] + 15)', 'guard.band_r_out * sind(pinion.angle[0] + 15)']
-      - ['guard.band_r_in * cosd(pinion.angle[0] + 15)', 'guard.band_r_in * sind(pinion.angle[0] + 15)']
-    - - ['guard.band_r_in * cosd(pinion.angle[0] + 15)', 'guard.band_r_in * sind(pinion.angle[0] + 15)']
-      - ['guard.band_r_out * cosd(pinion.angle[0] + 15)', 'guard.band_r_out * sind(pinion.angle[0] + 15)']
+    - - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[0]) - ((pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[0])', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[0]) + ((pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[0])']
+      - ['(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[0]) - ((pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[0])', '(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[0]) + ((pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[0])']
+      - ['guard.band_r_out * cosd(pinion.angle[0] + 20)', 'guard.band_r_out * sind(pinion.angle[0] + 20)']
+      - ['guard.band_r_in * cosd(pinion.angle[0] + 20)', 'guard.band_r_in * sind(pinion.angle[0] + 20)']
+    - - ['guard.band_r_in * cosd(pinion.angle[0] + 20)', 'guard.band_r_in * sind(pinion.angle[0] + 20)']
+      - ['guard.band_r_out * cosd(pinion.angle[0] + 20)', 'guard.band_r_out * sind(pinion.angle[0] + 20)']
       - ['guard.band_r_out * cosd(pinion.angle[0] + 25)', 'guard.band_r_out * sind(pinion.angle[0] + 25)']
       - ['guard.band_r_in * cosd(pinion.angle[0] + 25)', 'guard.band_r_in * sind(pinion.angle[0] + 25)']
     - - ['guard.band_r_in * cosd(pinion.angle[0] + 25)', 'guard.band_r_in * sind(pinion.angle[0] + 25)']
@@ -1988,12 +1990,12 @@ features:
       - ['guard.band_r_in * cosd(pinion.angle[0] + 95)', 'guard.band_r_in * sind(pinion.angle[0] + 95)']
     - - ['guard.band_r_in * cosd(pinion.angle[0] + 95)', 'guard.band_r_in * sind(pinion.angle[0] + 95)']
       - ['guard.band_r_out * cosd(pinion.angle[0] + 95)', 'guard.band_r_out * sind(pinion.angle[0] + 95)']
-      - ['guard.band_r_out * cosd(pinion.angle[0] + 105)', 'guard.band_r_out * sind(pinion.angle[0] + 105)']
-      - ['guard.band_r_in * cosd(pinion.angle[0] + 105)', 'guard.band_r_in * sind(pinion.angle[0] + 105)']
-    - - ['guard.band_r_in * cosd(pinion.angle[0] + 105)', 'guard.band_r_in * sind(pinion.angle[0] + 105)']
-      - ['guard.band_r_out * cosd(pinion.angle[0] + 105)', 'guard.band_r_out * sind(pinion.angle[0] + 105)']
-      - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[1]) - (-supportbox.half_width) * sind(pinion.angle[1])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[1]) + (-supportbox.half_width) * cosd(pinion.angle[1])']
-      - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[1]) - (-supportbox.half_width) * sind(pinion.angle[1])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[1]) + (-supportbox.half_width) * cosd(pinion.angle[1])']
+      - ['guard.band_r_out * cosd(pinion.angle[0] + 100)', 'guard.band_r_out * sind(pinion.angle[0] + 100)']
+      - ['guard.band_r_in * cosd(pinion.angle[0] + 100)', 'guard.band_r_in * sind(pinion.angle[0] + 100)']
+    - - ['guard.band_r_in * cosd(pinion.angle[0] + 100)', 'guard.band_r_in * sind(pinion.angle[0] + 100)']
+      - ['guard.band_r_out * cosd(pinion.angle[0] + 100)', 'guard.band_r_out * sind(pinion.angle[0] + 100)']
+      - ['(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[1]) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[1])', '(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[1]) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[1])']
+      - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[1]) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[1])', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[1]) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[1])']
     label: null
     neighbours:
     - {id: ring, class: C, g_min: 0, source: band on the ring top face, kind: fastened}
@@ -2008,19 +2010,19 @@ features:
 
   - id: gear_guard_2
     name: gear guard segment
-    shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[1] and pinion.angle[2], ends fastened to the box side plates; chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
+    shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[1] and pinion.angle[2], each end 10 outboard of the pinion envelope (t +-43), closed to its box by a radial return wall and a steel angle on the side-plate outer face (guard.return_wall, guard.end_angle; Designer 2.R R1s FIX 1, R1d 5); chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
     kind: plate
     axis: null
     projection: rectangle
-    keys: [guard.band_r_in, guard.band_r_out, guard.band_height, supportbox.half_width, pinion.angle, guard.mass, guard.material]
+    keys: [guard.band_r_in, guard.band_r_out, guard.band_height, pinion.outer_diameter, guard.end_gap, guard.return_wall, guard.end_angle, pinion.angle, guard.mass, guard.material]
     z_rule: {z_min: ring_top, z_max: ring_top + guard.band_height}
     plan_poly:
-    - - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[1]) - (supportbox.half_width) * sind(pinion.angle[1])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[1]) + (supportbox.half_width) * cosd(pinion.angle[1])']
-      - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[1]) - (supportbox.half_width) * sind(pinion.angle[1])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[1]) + (supportbox.half_width) * cosd(pinion.angle[1])']
-      - ['guard.band_r_out * cosd(pinion.angle[1] + 15)', 'guard.band_r_out * sind(pinion.angle[1] + 15)']
-      - ['guard.band_r_in * cosd(pinion.angle[1] + 15)', 'guard.band_r_in * sind(pinion.angle[1] + 15)']
-    - - ['guard.band_r_in * cosd(pinion.angle[1] + 15)', 'guard.band_r_in * sind(pinion.angle[1] + 15)']
-      - ['guard.band_r_out * cosd(pinion.angle[1] + 15)', 'guard.band_r_out * sind(pinion.angle[1] + 15)']
+    - - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[1]) - ((pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[1])', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[1]) + ((pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[1])']
+      - ['(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[1]) - ((pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[1])', '(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[1]) + ((pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[1])']
+      - ['guard.band_r_out * cosd(pinion.angle[1] + 20)', 'guard.band_r_out * sind(pinion.angle[1] + 20)']
+      - ['guard.band_r_in * cosd(pinion.angle[1] + 20)', 'guard.band_r_in * sind(pinion.angle[1] + 20)']
+    - - ['guard.band_r_in * cosd(pinion.angle[1] + 20)', 'guard.band_r_in * sind(pinion.angle[1] + 20)']
+      - ['guard.band_r_out * cosd(pinion.angle[1] + 20)', 'guard.band_r_out * sind(pinion.angle[1] + 20)']
       - ['guard.band_r_out * cosd(pinion.angle[1] + 25)', 'guard.band_r_out * sind(pinion.angle[1] + 25)']
       - ['guard.band_r_in * cosd(pinion.angle[1] + 25)', 'guard.band_r_in * sind(pinion.angle[1] + 25)']
     - - ['guard.band_r_in * cosd(pinion.angle[1] + 25)', 'guard.band_r_in * sind(pinion.angle[1] + 25)']
@@ -2053,12 +2055,12 @@ features:
       - ['guard.band_r_in * cosd(pinion.angle[1] + 95)', 'guard.band_r_in * sind(pinion.angle[1] + 95)']
     - - ['guard.band_r_in * cosd(pinion.angle[1] + 95)', 'guard.band_r_in * sind(pinion.angle[1] + 95)']
       - ['guard.band_r_out * cosd(pinion.angle[1] + 95)', 'guard.band_r_out * sind(pinion.angle[1] + 95)']
-      - ['guard.band_r_out * cosd(pinion.angle[1] + 105)', 'guard.band_r_out * sind(pinion.angle[1] + 105)']
-      - ['guard.band_r_in * cosd(pinion.angle[1] + 105)', 'guard.band_r_in * sind(pinion.angle[1] + 105)']
-    - - ['guard.band_r_in * cosd(pinion.angle[1] + 105)', 'guard.band_r_in * sind(pinion.angle[1] + 105)']
-      - ['guard.band_r_out * cosd(pinion.angle[1] + 105)', 'guard.band_r_out * sind(pinion.angle[1] + 105)']
-      - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[2]) - (-supportbox.half_width) * sind(pinion.angle[2])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[2]) + (-supportbox.half_width) * cosd(pinion.angle[2])']
-      - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[2]) - (-supportbox.half_width) * sind(pinion.angle[2])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[2]) + (-supportbox.half_width) * cosd(pinion.angle[2])']
+      - ['guard.band_r_out * cosd(pinion.angle[1] + 100)', 'guard.band_r_out * sind(pinion.angle[1] + 100)']
+      - ['guard.band_r_in * cosd(pinion.angle[1] + 100)', 'guard.band_r_in * sind(pinion.angle[1] + 100)']
+    - - ['guard.band_r_in * cosd(pinion.angle[1] + 100)', 'guard.band_r_in * sind(pinion.angle[1] + 100)']
+      - ['guard.band_r_out * cosd(pinion.angle[1] + 100)', 'guard.band_r_out * sind(pinion.angle[1] + 100)']
+      - ['(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[2]) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[2])', '(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[2]) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[2])']
+      - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[2]) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[2])', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[2]) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[2])']
     label: null
     neighbours:
     - {id: ring, class: C, g_min: 0, source: band on the ring top face, kind: fastened}
@@ -2068,19 +2070,19 @@ features:
 
   - id: gear_guard_3
     name: gear guard segment
-    shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[2] and pinion.angle[0], ends fastened to the box side plates; chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
+    shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[2] and pinion.angle[0], each end 10 outboard of the pinion envelope (t +-43), closed to its box by a radial return wall and a steel angle on the side-plate outer face (guard.return_wall, guard.end_angle; Designer 2.R R1s FIX 1, R1d 5); chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
     kind: plate
     axis: null
     projection: rectangle
-    keys: [guard.band_r_in, guard.band_r_out, guard.band_height, supportbox.half_width, pinion.angle, guard.mass, guard.material]
+    keys: [guard.band_r_in, guard.band_r_out, guard.band_height, pinion.outer_diameter, guard.end_gap, guard.return_wall, guard.end_angle, pinion.angle, guard.mass, guard.material]
     z_rule: {z_min: ring_top, z_max: ring_top + guard.band_height}
     plan_poly:
-    - - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[2]) - (supportbox.half_width) * sind(pinion.angle[2])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[2]) + (supportbox.half_width) * cosd(pinion.angle[2])']
-      - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[2]) - (supportbox.half_width) * sind(pinion.angle[2])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[2]) + (supportbox.half_width) * cosd(pinion.angle[2])']
-      - ['guard.band_r_out * cosd(pinion.angle[2] + 15)', 'guard.band_r_out * sind(pinion.angle[2] + 15)']
-      - ['guard.band_r_in * cosd(pinion.angle[2] + 15)', 'guard.band_r_in * sind(pinion.angle[2] + 15)']
-    - - ['guard.band_r_in * cosd(pinion.angle[2] + 15)', 'guard.band_r_in * sind(pinion.angle[2] + 15)']
-      - ['guard.band_r_out * cosd(pinion.angle[2] + 15)', 'guard.band_r_out * sind(pinion.angle[2] + 15)']
+    - - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[2]) - ((pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[2])', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[2]) + ((pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[2])']
+      - ['(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[2]) - ((pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[2])', '(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[2]) + ((pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[2])']
+      - ['guard.band_r_out * cosd(pinion.angle[2] + 20)', 'guard.band_r_out * sind(pinion.angle[2] + 20)']
+      - ['guard.band_r_in * cosd(pinion.angle[2] + 20)', 'guard.band_r_in * sind(pinion.angle[2] + 20)']
+    - - ['guard.band_r_in * cosd(pinion.angle[2] + 20)', 'guard.band_r_in * sind(pinion.angle[2] + 20)']
+      - ['guard.band_r_out * cosd(pinion.angle[2] + 20)', 'guard.band_r_out * sind(pinion.angle[2] + 20)']
       - ['guard.band_r_out * cosd(pinion.angle[2] + 25)', 'guard.band_r_out * sind(pinion.angle[2] + 25)']
       - ['guard.band_r_in * cosd(pinion.angle[2] + 25)', 'guard.band_r_in * sind(pinion.angle[2] + 25)']
     - - ['guard.band_r_in * cosd(pinion.angle[2] + 25)', 'guard.band_r_in * sind(pinion.angle[2] + 25)']
@@ -2113,12 +2115,12 @@ features:
       - ['guard.band_r_in * cosd(pinion.angle[2] + 95)', 'guard.band_r_in * sind(pinion.angle[2] + 95)']
     - - ['guard.band_r_in * cosd(pinion.angle[2] + 95)', 'guard.band_r_in * sind(pinion.angle[2] + 95)']
       - ['guard.band_r_out * cosd(pinion.angle[2] + 95)', 'guard.band_r_out * sind(pinion.angle[2] + 95)']
-      - ['guard.band_r_out * cosd(pinion.angle[2] + 105)', 'guard.band_r_out * sind(pinion.angle[2] + 105)']
-      - ['guard.band_r_in * cosd(pinion.angle[2] + 105)', 'guard.band_r_in * sind(pinion.angle[2] + 105)']
-    - - ['guard.band_r_in * cosd(pinion.angle[2] + 105)', 'guard.band_r_in * sind(pinion.angle[2] + 105)']
-      - ['guard.band_r_out * cosd(pinion.angle[2] + 105)', 'guard.band_r_out * sind(pinion.angle[2] + 105)']
-      - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[0] + 360) - (-supportbox.half_width) * sind(pinion.angle[0] + 360)', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[0] + 360) + (-supportbox.half_width) * cosd(pinion.angle[0] + 360)']
-      - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[0] + 360) - (-supportbox.half_width) * sind(pinion.angle[0] + 360)', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[0] + 360) + (-supportbox.half_width) * cosd(pinion.angle[0] + 360)']
+      - ['guard.band_r_out * cosd(pinion.angle[2] + 100)', 'guard.band_r_out * sind(pinion.angle[2] + 100)']
+      - ['guard.band_r_in * cosd(pinion.angle[2] + 100)', 'guard.band_r_in * sind(pinion.angle[2] + 100)']
+    - - ['guard.band_r_in * cosd(pinion.angle[2] + 100)', 'guard.band_r_in * sind(pinion.angle[2] + 100)']
+      - ['guard.band_r_out * cosd(pinion.angle[2] + 100)', 'guard.band_r_out * sind(pinion.angle[2] + 100)']
+      - ['(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[0] + 360) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[0] + 360)', '(sqrt(guard.band_r_out * guard.band_r_out - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[0] + 360) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[0] + 360)']
+      - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[0] + 360) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[0] + 360)', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[0] + 360) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[0] + 360)']
     label: null
     neighbours:
     - {id: ring, class: C, g_min: 0, source: band on the ring top face, kind: fastened}
@@ -2182,7 +2184,7 @@ features:
 
   - id: hanger_90_30
     name: hanger strut
-    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
+    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
     projection: line
@@ -2224,7 +2226,7 @@ features:
 
   - id: hanger_90_150
     name: hanger strut
-    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 150 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
+    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 150 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
     projection: line
@@ -2265,7 +2267,7 @@ features:
 
   - id: hanger_210_150
     name: hanger strut
-    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 210 (r 235) to the bottom node on the stabilizer top at theta 150 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
+    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 210 (r 235) to the bottom node on the stabilizer top at theta 150 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
     projection: line
@@ -2307,7 +2309,7 @@ features:
 
   - id: hanger_210_270
     name: hanger strut
-    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 210 (r 235) to the bottom node on the stabilizer top at theta 270 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
+    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 210 (r 235) to the bottom node on the stabilizer top at theta 270 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
     projection: line
@@ -2349,7 +2351,7 @@ features:
 
   - id: hanger_330_270
     name: hanger strut
-    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 330 (r 235) to the bottom node on the stabilizer top at theta 270 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
+    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 330 (r 235) to the bottom node on the stabilizer top at theta 270 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
     projection: line
@@ -2391,7 +2393,7 @@ features:
 
   - id: hanger_330_30
     name: hanger strut
-    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 330 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; welded clevis tabs, D12 pins; in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
+    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 330 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
     projection: line
