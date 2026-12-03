@@ -716,7 +716,8 @@ def evaluate_chain(ctx, name, exclude=()):
 CHAIN_NEED = {   # rows a chain check needs drawn before it reads (fail closed, cause absent, on the stub)
     "S6-3": [("pinion_c", SECTION_AXES), ("rail_c", PLAN_AXES)], "S6-4": [("support_box_c", SECTION_AXES), ("pinion_c", SECTION_AXES)],
     "S6-5": [("v_insert", SECTION_AXES), ("iris_pinion_c", SECTION_AXES)], "S6-6": [("nut_housing_c", FULL_AXES), ("guide_c", FULL_AXES)],
-    "S6-7": [("roller_c", FULL_AXES), ("stabilizer_ring", FULL_AXES)], "S6-9": [("rod", SECTION_AXES), ("iris_flange", SECTION_AXES)]}
+    "S6-7": [("roller_c", FULL_AXES), ("stabilizer_ring", FULL_AXES)], "S6-9": [("rod", SECTION_AXES), ("iris_flange", SECTION_AXES)],
+    "S6-13": [("descent_stop_b", PLAN_AXES)], "S6-14": [("park_pin_lug", PLAN_AXES)]}
 
 
 def _chain_check(cid, extra=None):
@@ -1141,6 +1142,61 @@ def s6_12(ctx):
                      measured=round(k, 2), threshold=kmin, n_issues=len(issues))
 
 
+def _bolt_tmax(M, count, rows):
+    """Bolt-group tension (N) under a moment M (N m), elastic about the group centroid, heel ignored: the bolts split evenly
+    over the rows +-y_i (mm); T_max = M y_max / sum(y_i^2)."""
+    ys = [s * float(y) for y in rows for s in (1, -1)]
+    per = float(count) / len(ys)
+    s2 = sum(per * y * y for y in ys)
+    return 1000.0 * float(M) * max(abs(y) for y in ys) / s2 if s2 > 0 else float("inf")
+
+
+def s6_13_spec_issues(spec, P, c=None):
+    """S6-13 spec half (no drawing read): chain count against the pad count, chain lint (continuity, branch, joins,
+    closure), the foot moment branch on the a / b chains, and the bolt-group gate. Returns (issues, T_max, capacity)."""
+    c = c or spec["s6_checks"]["S6-13"]
+    chains = spec.get("chains") or {}
+    npads = int(round(float(P.get(c["pads"]))))
+    present = [n for n in c["chains"] if n in chains]
+    issues = []
+    if len(present) != npads:
+        issues.append(f"{len(present)} landing chain(s) for {c['pads']} {npads} pads (missing: {', '.join(n for n in c['chains'] if n not in chains) or 'none'})")
+    lint = chain_spec_issues(spec)
+    for name in present:
+        issues += [i for i in lint if i.startswith(f"chain {name}:")]
+    for k in c["feet"]:
+        name = f"landing_{k}"
+        if name in chains and not any(l.get("branch") and l.get("moment") for l in chains[name]):
+            issues.append(f"chain {name}: no foot moment branch")
+    m = c["moment"]
+    cap = float(P.get(m["capacity"]))
+    rows = P.get(m["rows"])
+    rows = rows if isinstance(rows, list) else [rows]
+    tm = _bolt_tmax(P.get(m["M_bound"]), P.get(m["count"]), rows)
+    if tm > cap:
+        issues.append(f"foot bolt T_max {tm:.1f} N at {m['M_bound']} above {m['capacity']} {cap:g} N")
+    return issues, present, tm, cap
+
+
+def s6_13(ctx):
+    """2.R R1b (Design Note 47 addendum (a), (d)): one landing chain per pad, each certified from the ring to the base; the
+    a / b chains carry the foot moment branch; the foot bolt group holds the one-pad moment bound within the slot-lip
+    elastic capacity."""
+    c = _cfg(ctx, "S6-13")
+    _fig_pose(ctx)
+    for fid, aid in CHAIN_NEED.get("S6-13", []):
+        _pieces(ctx, fid, aid)
+    issues, present, tm, cap = s6_13_spec_issues(ctx.spec, ctx.P, c)
+    listed_all, nl = [], 0
+    for name in present:
+        iss, listed, n = evaluate_chain(ctx, name, ())
+        issues += iss
+        listed_all += listed
+        nl += n
+    return sc.result("S6-13", not issues, sc._summ(issues) if issues else
+                     f"{len(present)} landing chain(s), {nl} link(s) closed; foot bolt T_max {tm:.1f} N against {cap:g} N",
+                     measured=round(tm, 1), threshold=cap, n_issues=len(issues), listed=listed_all)
+
 CHECKS = [
     ("S6-1", s6_1),
     ("S6-2", s6_2),
@@ -1154,6 +1210,8 @@ CHECKS = [
     ("S6-10", s6_10),
     ("S6-11", s6_11),
     ("S6-12", s6_12),
+    ("S6-13", s6_13),
+    ("S6-14", _chain_check("S6-14")),
 ]
 
 
@@ -1304,10 +1362,10 @@ _ABS = ("absent", "red (absent, fail-closed; content evidence run 1, S6-x B fixt
 _ABS_K = ("absent", "red (absent, fail-closed; content evidence run 1)")
 _CON = ("absent", "red (absent: the needs_drawing reported items read 'not drawn' on the stub; key-only items valued at 1.5 (c))")
 STUB_EXPECT = {"guard": ["K1", "K2", "K3", "K5", "X1", "SYM", "SYM-P"],
-               "red": ["K4", "K6", "K7", "K8", "K9", "S6-1", "S6-2", "S6-3", "S6-4", "S6-5", "S6-6", "S6-7", "S6-8", "S6-9", "S6-10", "S6-11", "S6-12", "RPT"]}
+               "red": ["K4", "K6", "K7", "K8", "K9", "S6-1", "S6-2", "S6-3", "S6-4", "S6-5", "S6-6", "S6-7", "S6-8", "S6-9", "S6-10", "S6-11", "S6-12", "S6-13", "S6-14", "RPT"]}
 _K8C = ("content", "red (content: section convention 4 converse reads the Axes 1 crop as the whole band, so rows drawn in section_full only read as missing; harness item 1.5 (c))")
 STUB_CAUSE = {"K6": _ABS_K, "K7": _ABS_K, "K8": _K8C, "RPT": _CON,
-              **{k: _ABS for k in ("S6-1", "S6-2", "S6-3", "S6-4", "S6-5", "S6-6", "S6-7", "S6-8", "S6-9", "S6-10", "S6-11", "S6-12")}}
+              **{k: _ABS for k in ("S6-1", "S6-2", "S6-3", "S6-4", "S6-5", "S6-6", "S6-7", "S6-8", "S6-9", "S6-10", "S6-11", "S6-12", "S6-13", "S6-14")}}
 SOURCES = {
     "S6-1": "Quinn 12.1 handoff H8; Designer 1.5 (a) 7; Systems Engineer 1.5 (a) 3",
     "S6-2": "Quinn 12.1 handoff H1, H2, H3; Loftsman 1.5 (a) 4",
@@ -1321,6 +1379,8 @@ SOURCES = {
     "S6-10": "Design Notes 11, 31; Systems Engineer 1.5 (a) 3, 5",
     "S6-11": "Quinn 12.1 handoff H3, H4; Designer 1.5 (a) 7",
     "S6-12": "Design Note 46 D9 B (hexapod 48.3 x 4); Design Note 37 A12 (gate at the designed-hanger revision); stabilizer.stiffness_min 22.5",
+    "S6-13": "Design Note 47 addendum (a) 8 x M8, (d) full current always; Design Note 46 D5 B; Designer 2.R R0 1.1, 1.2",
+    "S6-14": "Design Note 46 D6 C; Designer 2.R R0 1.4",
 }
 K_CHECKS = ["K1", "K2", "K3", "K4", "K5", "K6", "K7", "K8", "K9"]
 

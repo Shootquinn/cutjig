@@ -207,11 +207,38 @@ def s1_6(ctx):
                      measured=len(issues), threshold=0, n_issues=len(issues))
 
 
+def s1_8(ctx):
+    """2.R R1b (Design Note 46 addendum 2 (h); Design Note 47 addendum (d)): the pad faces are coplanar. The spec block
+    pad_coplanar names the pads, the tolerance key and the pose; the stack pad tops and the drawn pad tops each spread at
+    most the tolerance, and every drawn top agrees with its stack top within TOL."""
+    c = ctx.spec.get("pad_coplanar")
+    if not c:
+        raise Content("spec carries no pad_coplanar block")
+    tol, pose = float(ctx.P.get(c["tol"])), c["pose"]
+    feats = ctx.stack["poses"][pose]["features"]
+    issues, st, dr = [], {}, {}
+    for fid in c["pads"]:
+        if fid not in feats or "z_max" not in feats[fid]:
+            raise Content(f"{fid} has no stack z_max in {pose}")
+        st[fid] = feats[fid]["z_max"]
+        dr[fid] = _zmax(ctx, pose, fid)
+        if abs(dr[fid] - st[fid]) > TOL:
+            issues.append(f"{fid}: drawn top {dr[fid]:.3f} differs from the stack top {st[fid]:.3f} z_S")
+    for name, v in (("stack", st), ("drawn", dr)):
+        sp = max(v.values()) - min(v.values())
+        if sp > tol + 1e-9:
+            issues.append(f"{name} pad tops spread {sp:.3f} mm above {c['tol']} {tol:g} ({', '.join(f'{k} {x:.3f}' for k, x in v.items())})")
+    spread = max(dr.values()) - min(dr.values())
+    return sc.result("S1-8", not issues, sc._summ(issues) if issues else
+                     f"{len(dr)} pad tops in {pose}, drawn spread {spread:.3f} mm within {c['tol']} {tol:g}",
+                     measured=round(spread, 4), threshold=tol, n_issues=len(issues))
+
+
 RECORD_SET = ("s1_mass_report_r{rev}.json",)   # 1.5 step 0 R4: side files of a revision that a downstream check or deps entry reads
 # (S2 RPT through checks_s2.accepted_s1_mass_report; S2 deps certifier files); --accept s1 refuses without them
 
 CHECKS = [("S1-1", s1_1), ("S1-2", s1_2), ("S1-3", s1_3), ("S1-4", s1_4), ("S1-5a", s1_5a), ("S1-5b", s1_5b), ("S1-6", s1_6),
-          ("S1-7", s1_7)]
+          ("S1-7", s1_7), ("S1-8", s1_8)]
 
 
 def run(ctx):

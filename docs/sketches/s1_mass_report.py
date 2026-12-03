@@ -58,7 +58,17 @@ def masses(P, feats):
         out.append((f"{nm} x{2 * per * n_pin}", per * n_pin * g(k), zd, "W, overlay ASSUMED (drill set)"))
         out.append((f"{nm} (iris set)", per * n_pin * g(k), zi, "W, overlay ASSUMED (iris set)"))
     out.append(("stabilizer ring", g("stabilizer.mass"), mid(feats["stabilizer_ring"]), "W, overlay ASSUMED"))
-    out.append(("hanger (hexapod stand-in)", g("hanger.mass"), (feats["ring"]["z_min"] + feats["stabilizer_ring"]["z_max"]) / 2, "W, overlay ASSUMED"))
+    zh = (feats["ring"]["z_min"] + feats["stabilizer_ring"]["z_max"]) / 2
+    out.append(("hanger (hexapod, six struts 48.3 x 4)", g("hanger.mass"), zh, "W, overlay DERIVED (Design Note 46 D9 B)"))
+    # 2.R R1b (Design Note 46 addendum (d), Design Note 47): the D6 C pin, D10 A guards and camera, the hanger end fittings
+    def _mz(fid, alt):
+        f = feats.get(fid)
+        return mid(f) if f and "z_min" in f and "z_max" in f else alt
+    out.append(("hanger end fittings (six struts)", g("hanger.end_fitting_mass"), zh, "W, overlay ASSUMED (Designer 2.R R0)"))
+    out.append(("park pin lug", g("park_pin.lug_mass"), _mz("park_pin_lug", mid(feats["ring"])), "W, overlay ASSUMED (Designer 2.R R0 1.4)"))
+    out.append(("gear guard band and lid", g("guard.mass"), _mz("gear_guard_1", mid(feats["ring"])), "W, overlay ASSUMED (Designer 2.R R0)"))
+    out.append(("NEMA 23 strike hood", g("hood.mass"), _mz("hood_23c", mid(feats["motor23_a"])), "W, overlay ASSUMED (Designer 2.R R0 1.6)"))
+    out.append(("end-of-cut camera", g("camera.mass"), _mz("camera", mid(feats["stabilizer_ring"])), "W, overlay ASSUMED (Designer 2.R R0 1.9)"))
     if "core_750" in feats and "z_min" in feats["core_750"]:
         out.append(("0.75 m core", g("core.mass_kg_d105")[1], mid(feats["core_750"]), "params DERIVED (d 105)"))
     # fixed
@@ -74,6 +84,11 @@ def masses(P, feats):
     scr = math.pi * (g("jackscrew.nominal") / 2000) ** 2 * g("jackscrew.length") / 1000 * WORKING["rho_steel_kg_m3"]
     out.append((f"Tr{g('jackscrew.nominal'):g}x{g('jackscrew.lead'):g} screws x{n_scr}", n_scr * scr, mid(feats["screw_a"]), "DERIVED (d jackscrew.nominal), steel ASSUMED"))
     out.append((f"NEMA 17 (lift) x{g('liftmotor.count')}", g("liftmotor.count") * g("liftmotor.mass"), mid(feats["liftmotor_a"]), "overlay ASSUMED"))
+    zb = mid(feats["base_plate"])
+    out.append((f"descent pad sets x{g('frame_upper.stop_pad_count'):g}", g("frame_upper.stop_pad_count") * g("descent.pad_set_mass"), _mz("descent_stop_post", zb), "fixed, overlay ASSUMED (Designer 2.R R0)"))
+    out.append(("foot plates x2 (members a, b)", 2 * g("frame_upper.foot_plate_mass"), _mz("foot_plate_a", zb), "fixed, overlay DERIVED (Design Note 47 addendum (a))"))
+    out.append(("park pin block, pin, plunger, switch", g("park_pin.fixed_mass"), _mz("park_pin_block", zb), "fixed, overlay ASSUMED (Designer 2.R R0 1.4)"))
+    out.append((f"coupling sleeves x{g('liftmotor.count')}", g("liftmotor.count") * g("liftmotor.coupling_sleeve_mass"), _mz("coupling_sleeve_a", mid(feats["liftmotor_a"])), "fixed, overlay ASSUMED (Designer 2.R R0 1.7)"))
     return out
 
 

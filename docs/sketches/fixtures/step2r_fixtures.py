@@ -217,3 +217,137 @@ def k5si_b3_r():
         sc.draw("hanger_90_150", Line2D([v + 60 for v in ln.get_xdata()], list(ln.get_ydata())), A)
     iss = _k5si(_s6().s6_ctx(spec_mut=_with_stand_in(), mutate=m))
     return _res("K5SI", bool(iss), sc._summ(iss) if iss else "no strut issue", len(iss))
+
+
+# ---------------------------------------------------------------- 2.R R1b (Design Note 47 addendum (a), (b), (d))
+
+def s1_8_spec_moved():
+    """S1-8 B1: pad c spec z raised 0.1 (z_min and z_max + 0.1), drawn faithfully: stack and drawn spreads 0.1 > 0.05."""
+    def mut(sp):
+        row = next(r for r in sp["features"] if r["id"] == "descent_stop_c")
+        row["z_rule"] = {k: f"{v} + 0.1" for k, v in row["z_rule"].items()}
+    return _builders()._s1_ctx(spec_mut=mut)
+
+
+def s1_8_drawn_moved():
+    """S1-8 B2: pad b drawn 0.1 high in every pose (the spec unchanged): drawn spread 0.1 > 0.05."""
+    return _builders()._s1_ctx({(None, "descent_stop_b"): (0.1, 0.1)})
+
+
+def _s6_13(spec_mut=None, values=None):
+    """S6-13 spec half (checks_s6.s6_13_spec_issues) on the live S6 spec and overlay: chain count, chain lint, the foot
+    moment branch and the bolt-group gate. The drawn certifiers are read by S6-13 on the redraw (records after re-accept)."""
+    import checks_s6
+    P = Params()
+    for k, v in (values or {}).items():
+        P.leaves[k] = dict(P.leaves[k], value=v)
+    sp = load_spec(SK / "s6_spec.yaml")
+    if spec_mut:
+        spec_mut(sp)
+    iss, present, tm, cap = checks_s6.s6_13_spec_issues(sp, P)
+    return _res("S6-13", bool(iss), sc._summ(iss) if iss else f"{len(present)} landing chains lint clean; T_max {tm:.1f} N against {cap:g} N", len(iss))
+
+
+def s6_13_z():
+    return _s6_13()
+
+
+def s6_13_arm():
+    """S6-13 B1: landing_b without its post|arm link (continuity)."""
+    def mut(sp):
+        L = sp["chains"]["landing_b"]
+        L.pop(next(i for i, l in enumerate(L) if l["pair"][0] == "descent_stop_post_b"))
+    return _s6_13(mut)
+
+
+def s6_13_two():
+    """S6-13 B2: landing_c removed (two chains for three pads)."""
+    return _s6_13(lambda sp: sp["chains"].pop("landing_c"))
+
+
+def s6_13_bolts():
+    """S6-13 B3: 4 x M8 in one row pair at +-20 (T_max at the one-pad bound above the slot-lip capacity)."""
+    return _s6_13(values={"frame_upper.foot_bolt_rows": [20], "frame_upper.foot_bolt_count": 4})
+
+
+def _s6_14(spec_mut=None):
+    import checks_s6
+    sp = load_spec(SK / "s6_spec.yaml")
+    if spec_mut:
+        spec_mut(sp)
+    c = sp["s6_checks"]["S6-14"]
+    iss = [i for i in checks_s6.chain_spec_issues(sp) if i.startswith(f"chain {c['chain']}:")]
+    if c["chain"] not in (sp.get("chains") or {}):
+        iss.append(f"no chain {c['chain']}")
+    return _res("S6-14", bool(iss), sc._summ(iss) if iss else f"chain {c['chain']} lint clean, closed", len(iss))
+
+
+def s6_14_z():
+    """S6-14 Z (spec half): chain park_pin lint clean and closed."""
+    return _s6_14()
+
+
+def s6_14_lug():
+    """S6-14 B1: ring|park_pin_lug link removed."""
+    return _s6_14(lambda sp: sp["chains"]["park_pin"].pop(0))
+
+
+def s6_14_housing():
+    """S6-14 B2: nut_housing_a|ring link removed (chain not closed)."""
+    return _s6_14(lambda sp: sp["chains"]["park_pin"].pop())
+
+
+def _k7r(mut=None):
+    """K2 on the live S3 spec and overlay (the K7 relief lint, sketch_common.k7_relief_issues, runs inside K2)."""
+    import types
+    sp = load_spec(SK / "s3_spec.yaml")
+    if mut:
+        nb = next(n for r in sp["features"] if r["id"] == "gear_guard_2" for n in r["neighbours"] if n.get("relief"))
+        mut(nb)
+    return sc.k2(types.SimpleNamespace(P=Params(), spec=sp))
+
+
+def k7r_z():
+    return _k7r()
+
+
+def k7r_premise():
+    """K7R B1: the gear_guard_2|stop_sleeve_c relief without its premise."""
+    return _k7r(lambda nb: nb["relief"].pop("premise"))
+
+
+def k7r_seed():
+    """K7R B2: relief seed 5 at g_min 6 (a relief that raises g_min)."""
+    return _k7r(lambda nb: nb["relief"].update(seed=5))
+
+
+def k7r_ruling():
+    """K7R B3: relief ruling naming no Design Note."""
+    return _k7r(lambda nb: nb["relief"].update(ruling="Sean, verbal"))
+
+
+# ---------------------------------------------------------------- PGAP plan gap over plan pieces (2.R R1b)
+
+def _pgap(on=True):
+    """K7 plan gap of drill_flange|gear_guard_1 at load on the live S1 (sketch_common.plan_gap_fn): the band chords at
+    r 172 to 174 against the flange disk r 168.32. Over the pieces the gap is positive; the hull of the arc band
+    (PGAP_PIECES False, the pre-R1b reading) bridges across the flange and reads 0."""
+    c = _builders().s1_live()
+    rows = {r["id"]: r for r in c.spec["features"]}
+    old = sc.PGAP_PIECES
+    sc.PGAP_PIECES = on
+    try:
+        g = sc.plan_gap_fn(c, rows, "load", "drill_flange", "gear_guard_1")()
+    finally:
+        sc.PGAP_PIECES = old
+    bad = g is None or g <= 0
+    return _res("PGAP", bad, f"drill_flange|gear_guard_1 plan gap {g:.3f} mm" + (" (no plan relief: the hull bridges the band)" if bad else ""), 1 if bad else 0)
+
+
+def pgap_z():
+    return _pgap(True)
+
+
+def pgap_b():
+    """PGAP B by deletion: PGAP_PIECES False (hull of the band)."""
+    return _pgap(False)

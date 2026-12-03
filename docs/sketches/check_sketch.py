@@ -131,15 +131,16 @@ K_SOURCES = {
 SKETCH_TABLES = {
     "s1": {
         "STUB_EXPECT": {"guard": ["K1", "K2", "K3", "K5", "X1"],
-                        "red": ["K4", "K6", "K7", "K8", "K9", "S1-1", "S1-2", "S1-3", "S1-4", "S1-5a", "S1-5b", "S1-6", "S1-7"]},
+                        "red": ["K4", "K6", "K7", "K8", "K9", "S1-1", "S1-2", "S1-3", "S1-4", "S1-5a", "S1-5b", "S1-6", "S1-7", "S1-8"]},
         "STUB_CAUSE": {"K6": _ABS_K, "K7": _ABS_K, "K8": _ABS_K,
-                       **{k: _ABS_S for k in ("S1-1", "S1-2", "S1-3", "S1-4", "S1-5a", "S1-5b", "S1-6", "S1-7")}},
+                       **{k: _ABS_S for k in ("S1-1", "S1-2", "S1-3", "S1-4", "S1-5a", "S1-5b", "S1-6", "S1-7", "S1-8")}},
         "SOURCES": {
             "S1-1": "travel DECLARED [CP §15], [DN23]; advance DERIVED", "S1-2": "[DN23] (U13 re-derive, option R, Design Notes 22); park ASSUMED",
             "S1-7": "G2 (Design Notes 21); advance DERIVED; collet.core_stop_z ASSUMED",
             "S1-3": "core.length_install DECLARED; clearance ASSUMED", "S1-4": "overlay jackscrew.* ASSUMED",
             "S1-5a": "stop.g_stop reuse ASSUMED; bore ceiling ASSUMED (Q2e, Design Notes 19)",
             "S1-5b": "10 mm ASSUMED; wingnut.sweep_clear_radius DERIVED", "S1-6": "overlay jackscrew.angle, spacing DECLARED [DN23]",
+            "S1-8": "Design Note 46 addendum 2 (h); Design Note 47 addendum (d); descent.pad_coplanar_tol 0.05 ASSUMED (Designer 2.R R0)",
         },
     },
 }

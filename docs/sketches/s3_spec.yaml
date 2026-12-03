@@ -130,7 +130,7 @@ poses:
 # with s3_1: true (S3-1); a case with neither is a spec error.
 # Values DERIVED at the P2f2 overlay (research/sean/cr_scratch/step1.5_engineer_spec_fixes2.md; W 71.32 kg: hanger 17.06 at bottom nodes r 140 on 20 mm node blocks, stabilizer 4.17, Designer P2 re-check R1; g 9.81), Tr14x3, T 0.6 N m for travel and stall-down, T 0.45 for the stall-up homing approach: Sean 1A, 2E); checks_s3 computes them from the keys at run time.
 # 2.R R1 (The Engineer, research/sean/cr_scratch/step2_engineer_rspec.md): W at the Step 2 picks, 76.08 kg (harness loads(): 76.0762 kg,
-# 746.31 N, 248.77 per screw; hexapod 48.3 x 4 19.68 (D9 B), nuts 0.14 (D12 A), park-pin lug 0.35, gear guard 0.80, strike hood 0.31,
+# 746.31 N, 248.77 per screw; N5 = 3 F_stall + W = 1228.32 + 746.31 = 1974.63 N (2.R R1b: the restated 746.05 / 1974.37 are 0.26 N low, arithmetic); hexapod 48.3 x 4 19.68 (D9 B), nuts 0.14 (D12 A), park-pin lug 0.35, gear guard 0.80, strike hood 0.31,
 # camera 0.15, strut end fittings 0.25 (Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.13; Design Note 47 addendum (c)); stall_up at
 # liftmotor.stall_torque_up = liftmotor.holding_torque (homing at full current, Design Note 46 addendum (a), D13 (ii)).
 load_cases:
@@ -282,7 +282,12 @@ not_drawn:
   - {part: "+X wing of the wing nut", omit: off_plane, x: [["wingnut.body_od / 2", "wingnut.span / 2"]], reason: "in front of the plane (x > 0), cut away; the -X wing is drawn beyond, hidden (Designer P3a O3, FIX 5 b; as s4_spec.yaml)"}
   - {part: "front nut shoulder screw", omit: off_plane, x: [["ring.nut_screw_pcd / 2 * sind(60) - ring.nut_screw_head_d / 2", "ring.nut_screw_pcd / 2 * sind(60) + ring.nut_screw_head_d / 2"]], x_source: "PCD 32 at +60 deg from the outboard radial, head D10 (Topologist TP1.3-12)", reason: "x +13.86, in front of the plane (cut away); leaf ring.nut_screw"}
   - {part: "rear nut shoulder screw", omit: deferred, owner: "Step 4c (nut housing model, ring.nut_screw); the convention kept at 2.R (Designer 2.R R0 1.12 (c); Step 2 R2-18c)", reason: "x -13.86, beyond the plane inside the 60 band: by the stated convention the inboard screw (row nut_screws_c) stands for the set of three; head D10 behind the screw and nut outline adds no reading (Designer 1.3 (h) r2 item 5)"}
-figure_note: "Not drawn: screw a set (beyond); screw b set (in front); pinions a and b, iris pinions a and b, support boxes a and b; NEMA 23 a and b, NEMA 17 a and b; profile rails, carriages, ring ears, steel-tube column tops and tie plate (cropped above member c); descent-stop pad and post, descent arm (beyond); descent pads, posts and arms b and c (off the plane); home switch c body and home-switch bracket (hidden; lever drawn); base-frame end members and plate supports; front M3 standoffs; front nut shoulder screw (cut away); rear nut shoulder screw (the inboard screw stands for the set); receiver shoulder bolts 4 x M5 (off the plane, PCD 180); receiver spigot below the plate top (S4-a); +X wing of the wing nut (cut away); race, iris flange, rod, stub shafts, bushings, couplings, stabilizer rollers, hanger (S6). Iris and spider-to-inner-barrel joint: other developer (Quinn note 7). Hatch: aluminium, extrusion, steel, brass, plastic (legend)."
+  - {part: gear-guard segment 1, omit: deferred, owner: 'The Designer (band end at theta 105 reaches x -44.5, inside the 60 band: a beyond row with the lid geometry at the 2.R S3 drawing pass; lid z_F frame not on file, Designer 2.R R0 1.5)', reason: 'between the boxes at 90 / 210; drawn in the plan inset'}
+  - {part: gear-guard segment 3, omit: off_plane, rows: [gear_guard_3], reason: 'between the boxes at 330 / 90, in front of the plane (x > 0); drawn in the plan inset; segment 2 is cut at theta 270'}
+  - {part: coupling sleeves a and b, omit: off_plane, rows: [coupling_sleeve_a, coupling_sleeve_b], reason: 'with the screw a and b sets, off the plane'}
+  - {part: 'park pin, lug and block', omit: off_plane, rows_s2: [park_pin_lug, park_pin_block, park_pin], reason: 'at member a, off the plane (Designer 2.R R0 1.4)'}
+  - {part: 'foot plates and bolts a, b', omit: off_plane, rows_s2: [foot_plate_a, foot_plate_b, foot_bolt_a, foot_bolt_b], reason: 'at members a and b, off the plane'}
+figure_note: "Not drawn: gear-guard segment 1 (beyond, deferred to the drawing pass); gear-guard segment 3 (in front of the plane); coupling sleeves a and b; park pin, lug and block (member a); foot plates and bolts a, b; screw a set (beyond); screw b set (in front); pinions a and b, iris pinions a and b, support boxes a and b; NEMA 23 a and b, NEMA 17 a and b; profile rails, carriages, ring ears, steel-tube column tops and tie plate (cropped above member c); descent-stop pad and post, descent arm (beyond); descent pads, posts and arms b and c (off the plane); home switch c body and home-switch bracket (hidden; lever drawn); base-frame end members and plate supports; front M3 standoffs; front nut shoulder screw (cut away); rear nut shoulder screw (the inboard screw stands for the set); receiver shoulder bolts 4 x M5 (off the plane, PCD 180); receiver spigot below the plate top (S4-a); +X wing of the wing nut (cut away); race, iris flange, rod, stub shafts, bushings, couplings, stabilizer rollers, hanger (S6). Iris and spider-to-inner-barrel joint: other developer (Quinn note 7). Hatch: aluminium, extrusion, steel, brass, plastic (legend)."
 
 part_list:
   - {part: "base frame rails (cut across, slot notches, centre bore lines)", row: base_frame}
@@ -1718,8 +1723,8 @@ features:
   kind: prism
   axis: Z
   projection: rectangle
-  keys: [frame_upper.radius, frame_upper.member_length, frame_upper.orientation, frame_upper.foot, profile.width, jackscrew.angle, base.plate_thickness]
-  z_rule: {z_min: base.plate_thickness, z_max: base.plate_thickness + frame_upper.member_length}
+  keys: [frame_upper.foot_plate_thickness, frame_upper.radius, frame_upper.member_length, frame_upper.orientation, frame_upper.foot, profile.width, jackscrew.angle, base.plate_thickness]
+  z_rule: {z_min: "base.plate_thickness + frame_upper.foot_plate_thickness", z_max: "base.plate_thickness + frame_upper.member_length"}   # 2.R R1b: on the foot plate (Design Note 47 addendum (a))
   place: {r_in: frame_upper.radius - profile.width / 2, r_out: frame_upper.radius + profile.width / 2, theta: 'jackscrew.angle[1]', half_width: profile.width / 2, footprint: radial}
   neighbours: []
   sense:
@@ -1821,8 +1826,8 @@ features:
   kind: prism
   axis: Z
   projection: rectangle
-  keys: [frame_upper.radius, frame_upper.member_length, frame_upper.orientation, frame_upper.foot, profile.width, jackscrew.angle, base.plate_thickness]
-  z_rule: {z_min: base.plate_thickness, z_max: base.plate_thickness + frame_upper.member_length}
+  keys: [frame_upper.foot_plate_thickness, frame_upper.radius, frame_upper.member_length, frame_upper.orientation, frame_upper.foot, profile.width, jackscrew.angle, base.plate_thickness]
+  z_rule: {z_min: "base.plate_thickness + frame_upper.foot_plate_thickness", z_max: "base.plate_thickness + frame_upper.member_length"}   # 2.R R1b: on the foot plate (Design Note 47 addendum (a))
   place: {r_in: frame_upper.radius - profile.width / 2, r_out: frame_upper.radius + profile.width / 2, theta: 'jackscrew.angle[0]', half_width: profile.width / 2, footprint: radial}
   label: {text: screw frame steel tube 60 x 60 x 4 r, key: frame_upper.radius, fmt: .0f}
   neighbours: []
@@ -2039,3 +2044,258 @@ features:
   chain: []
   moves: true
   axes: [section]
+
+- id: gear_guard_1
+  name: gear guard segment
+  shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[0] and pinion.angle[1], ends fastened to the box side plates; chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
+  kind: plate
+  axis: null
+  projection: trapezoid   # 2.R R1b: chord pieces in plan
+  keys: [guard.band_r_in, guard.band_r_out, guard.band_height, supportbox.half_width, pinion.angle, guard.mass, guard.material]
+  z_rule: {z_min: ring_top, z_max: ring_top + guard.band_height}
+  plan_poly:
+  - - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[0]) - (supportbox.half_width) * sind(pinion.angle[0])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[0]) + (supportbox.half_width) * cosd(pinion.angle[0])']
+    - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[0]) - (supportbox.half_width) * sind(pinion.angle[0])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[0]) + (supportbox.half_width) * cosd(pinion.angle[0])']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 15)', 'guard.band_r_out * sind(pinion.angle[0] + 15)']
+    - ['guard.band_r_in * cosd(pinion.angle[0] + 15)', 'guard.band_r_in * sind(pinion.angle[0] + 15)']
+  - - ['guard.band_r_in * cosd(pinion.angle[0] + 15)', 'guard.band_r_in * sind(pinion.angle[0] + 15)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 15)', 'guard.band_r_out * sind(pinion.angle[0] + 15)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 25)', 'guard.band_r_out * sind(pinion.angle[0] + 25)']
+    - ['guard.band_r_in * cosd(pinion.angle[0] + 25)', 'guard.band_r_in * sind(pinion.angle[0] + 25)']
+  - - ['guard.band_r_in * cosd(pinion.angle[0] + 25)', 'guard.band_r_in * sind(pinion.angle[0] + 25)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 25)', 'guard.band_r_out * sind(pinion.angle[0] + 25)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 35)', 'guard.band_r_out * sind(pinion.angle[0] + 35)']
+    - ['guard.band_r_in * cosd(pinion.angle[0] + 35)', 'guard.band_r_in * sind(pinion.angle[0] + 35)']
+  - - ['guard.band_r_in * cosd(pinion.angle[0] + 35)', 'guard.band_r_in * sind(pinion.angle[0] + 35)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 35)', 'guard.band_r_out * sind(pinion.angle[0] + 35)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 45)', 'guard.band_r_out * sind(pinion.angle[0] + 45)']
+    - ['guard.band_r_in * cosd(pinion.angle[0] + 45)', 'guard.band_r_in * sind(pinion.angle[0] + 45)']
+  - - ['guard.band_r_in * cosd(pinion.angle[0] + 45)', 'guard.band_r_in * sind(pinion.angle[0] + 45)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 45)', 'guard.band_r_out * sind(pinion.angle[0] + 45)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 55)', 'guard.band_r_out * sind(pinion.angle[0] + 55)']
+    - ['guard.band_r_in * cosd(pinion.angle[0] + 55)', 'guard.band_r_in * sind(pinion.angle[0] + 55)']
+  - - ['guard.band_r_in * cosd(pinion.angle[0] + 55)', 'guard.band_r_in * sind(pinion.angle[0] + 55)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 55)', 'guard.band_r_out * sind(pinion.angle[0] + 55)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 65)', 'guard.band_r_out * sind(pinion.angle[0] + 65)']
+    - ['guard.band_r_in * cosd(pinion.angle[0] + 65)', 'guard.band_r_in * sind(pinion.angle[0] + 65)']
+  - - ['guard.band_r_in * cosd(pinion.angle[0] + 65)', 'guard.band_r_in * sind(pinion.angle[0] + 65)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 65)', 'guard.band_r_out * sind(pinion.angle[0] + 65)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 75)', 'guard.band_r_out * sind(pinion.angle[0] + 75)']
+    - ['guard.band_r_in * cosd(pinion.angle[0] + 75)', 'guard.band_r_in * sind(pinion.angle[0] + 75)']
+  - - ['guard.band_r_in * cosd(pinion.angle[0] + 75)', 'guard.band_r_in * sind(pinion.angle[0] + 75)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 75)', 'guard.band_r_out * sind(pinion.angle[0] + 75)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 85)', 'guard.band_r_out * sind(pinion.angle[0] + 85)']
+    - ['guard.band_r_in * cosd(pinion.angle[0] + 85)', 'guard.band_r_in * sind(pinion.angle[0] + 85)']
+  - - ['guard.band_r_in * cosd(pinion.angle[0] + 85)', 'guard.band_r_in * sind(pinion.angle[0] + 85)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 85)', 'guard.band_r_out * sind(pinion.angle[0] + 85)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 95)', 'guard.band_r_out * sind(pinion.angle[0] + 95)']
+    - ['guard.band_r_in * cosd(pinion.angle[0] + 95)', 'guard.band_r_in * sind(pinion.angle[0] + 95)']
+  - - ['guard.band_r_in * cosd(pinion.angle[0] + 95)', 'guard.band_r_in * sind(pinion.angle[0] + 95)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 95)', 'guard.band_r_out * sind(pinion.angle[0] + 95)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 105)', 'guard.band_r_out * sind(pinion.angle[0] + 105)']
+    - ['guard.band_r_in * cosd(pinion.angle[0] + 105)', 'guard.band_r_in * sind(pinion.angle[0] + 105)']
+  - - ['guard.band_r_in * cosd(pinion.angle[0] + 105)', 'guard.band_r_in * sind(pinion.angle[0] + 105)']
+    - ['guard.band_r_out * cosd(pinion.angle[0] + 105)', 'guard.band_r_out * sind(pinion.angle[0] + 105)']
+    - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[1]) - (-supportbox.half_width) * sind(pinion.angle[1])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[1]) + (-supportbox.half_width) * cosd(pinion.angle[1])']
+    - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[1]) - (-supportbox.half_width) * sind(pinion.angle[1])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[1]) + (-supportbox.half_width) * cosd(pinion.angle[1])']
+  label: null
+  neighbours: []   # 2.R R1b: the ring is not drawn in the plan inset; band|ring C is judged in S1, S2 and S6
+  sense: []
+  chain: []
+  moves: true
+  axes: [inset_plan]
+
+- id: gear_guard_2
+  name: gear guard segment
+  shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[1] and pinion.angle[2], ends fastened to the box side plates; chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
+  kind: plate
+  axis: null
+  projection: rectangle
+  keys: [guard.band_r_in, guard.band_r_out, guard.band_height, supportbox.half_width, pinion.angle, guard.mass, guard.material]
+  z_rule: {z_min: ring_top, z_max: ring_top + guard.band_height}
+  plan_poly:
+  - - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[1]) - (supportbox.half_width) * sind(pinion.angle[1])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[1]) + (supportbox.half_width) * cosd(pinion.angle[1])']
+    - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[1]) - (supportbox.half_width) * sind(pinion.angle[1])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[1]) + (supportbox.half_width) * cosd(pinion.angle[1])']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 15)', 'guard.band_r_out * sind(pinion.angle[1] + 15)']
+    - ['guard.band_r_in * cosd(pinion.angle[1] + 15)', 'guard.band_r_in * sind(pinion.angle[1] + 15)']
+  - - ['guard.band_r_in * cosd(pinion.angle[1] + 15)', 'guard.band_r_in * sind(pinion.angle[1] + 15)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 15)', 'guard.band_r_out * sind(pinion.angle[1] + 15)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 25)', 'guard.band_r_out * sind(pinion.angle[1] + 25)']
+    - ['guard.band_r_in * cosd(pinion.angle[1] + 25)', 'guard.band_r_in * sind(pinion.angle[1] + 25)']
+  - - ['guard.band_r_in * cosd(pinion.angle[1] + 25)', 'guard.band_r_in * sind(pinion.angle[1] + 25)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 25)', 'guard.band_r_out * sind(pinion.angle[1] + 25)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 35)', 'guard.band_r_out * sind(pinion.angle[1] + 35)']
+    - ['guard.band_r_in * cosd(pinion.angle[1] + 35)', 'guard.band_r_in * sind(pinion.angle[1] + 35)']
+  - - ['guard.band_r_in * cosd(pinion.angle[1] + 35)', 'guard.band_r_in * sind(pinion.angle[1] + 35)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 35)', 'guard.band_r_out * sind(pinion.angle[1] + 35)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 45)', 'guard.band_r_out * sind(pinion.angle[1] + 45)']
+    - ['guard.band_r_in * cosd(pinion.angle[1] + 45)', 'guard.band_r_in * sind(pinion.angle[1] + 45)']
+  - - ['guard.band_r_in * cosd(pinion.angle[1] + 45)', 'guard.band_r_in * sind(pinion.angle[1] + 45)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 45)', 'guard.band_r_out * sind(pinion.angle[1] + 45)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 55)', 'guard.band_r_out * sind(pinion.angle[1] + 55)']
+    - ['guard.band_r_in * cosd(pinion.angle[1] + 55)', 'guard.band_r_in * sind(pinion.angle[1] + 55)']
+  - - ['guard.band_r_in * cosd(pinion.angle[1] + 55)', 'guard.band_r_in * sind(pinion.angle[1] + 55)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 55)', 'guard.band_r_out * sind(pinion.angle[1] + 55)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 65)', 'guard.band_r_out * sind(pinion.angle[1] + 65)']
+    - ['guard.band_r_in * cosd(pinion.angle[1] + 65)', 'guard.band_r_in * sind(pinion.angle[1] + 65)']
+  - - ['guard.band_r_in * cosd(pinion.angle[1] + 65)', 'guard.band_r_in * sind(pinion.angle[1] + 65)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 65)', 'guard.band_r_out * sind(pinion.angle[1] + 65)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 75)', 'guard.band_r_out * sind(pinion.angle[1] + 75)']
+    - ['guard.band_r_in * cosd(pinion.angle[1] + 75)', 'guard.band_r_in * sind(pinion.angle[1] + 75)']
+  - - ['guard.band_r_in * cosd(pinion.angle[1] + 75)', 'guard.band_r_in * sind(pinion.angle[1] + 75)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 75)', 'guard.band_r_out * sind(pinion.angle[1] + 75)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 85)', 'guard.band_r_out * sind(pinion.angle[1] + 85)']
+    - ['guard.band_r_in * cosd(pinion.angle[1] + 85)', 'guard.band_r_in * sind(pinion.angle[1] + 85)']
+  - - ['guard.band_r_in * cosd(pinion.angle[1] + 85)', 'guard.band_r_in * sind(pinion.angle[1] + 85)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 85)', 'guard.band_r_out * sind(pinion.angle[1] + 85)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 95)', 'guard.band_r_out * sind(pinion.angle[1] + 95)']
+    - ['guard.band_r_in * cosd(pinion.angle[1] + 95)', 'guard.band_r_in * sind(pinion.angle[1] + 95)']
+  - - ['guard.band_r_in * cosd(pinion.angle[1] + 95)', 'guard.band_r_in * sind(pinion.angle[1] + 95)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 95)', 'guard.band_r_out * sind(pinion.angle[1] + 95)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 105)', 'guard.band_r_out * sind(pinion.angle[1] + 105)']
+    - ['guard.band_r_in * cosd(pinion.angle[1] + 105)', 'guard.band_r_in * sind(pinion.angle[1] + 105)']
+  - - ['guard.band_r_in * cosd(pinion.angle[1] + 105)', 'guard.band_r_in * sind(pinion.angle[1] + 105)']
+    - ['guard.band_r_out * cosd(pinion.angle[1] + 105)', 'guard.band_r_out * sind(pinion.angle[1] + 105)']
+    - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[2]) - (-supportbox.half_width) * sind(pinion.angle[2])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[2]) + (-supportbox.half_width) * cosd(pinion.angle[2])']
+    - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[2]) - (-supportbox.half_width) * sind(pinion.angle[2])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[2]) + (-supportbox.half_width) * cosd(pinion.angle[2])']
+  label: null
+  neighbours:
+  - {id: ring, class: C, g_min: 0, source: band on the ring top face, kind: fastened}
+  - id: stop_sleeve_c
+    class: G
+    g_min: 6
+    source: 'band r 174 to stop sleeve D50 (r 180): 6.0 at park (Designer 2.R R0 1.5)'
+    relief: {seed: 10, ruling: 'Design Note 47 addendum (b), ''A: K7 relief (Rec.)''', premise: the stop sleeve is fixed and the band rides on the ring at creep speed near park only; the pair is within the seed only at park}
+  sense: []
+  chain: []
+  moves: true
+  axes: [section]
+  section_class: cut   # 2.R R1b: segment 2 spans the plane at theta 270; the cut falls on the chord between 265 and 275 (half-step 5 deg)
+  hatch: plastic
+  section_u:
+  - ['-(guard.band_r_out * cosd(5))', '-(guard.band_r_in * cosd(5))', ring_top, ring_top + guard.band_height]
+
+- id: gear_guard_3
+  name: gear guard segment
+  shape: clear polycarbonate band 2 thick, r 172 to 174, ring top to +120, between the support boxes at pinion.angle[2] and pinion.angle[0], ends fastened to the box side plates; chords of at most 10 deg stand for the arc; lid, bays and interlock not drawn (Design Note 46 D10 A; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.5)
+  kind: plate
+  axis: null
+  projection: trapezoid   # 2.R R1b: chord pieces in plan
+  keys: [guard.band_r_in, guard.band_r_out, guard.band_height, supportbox.half_width, pinion.angle, guard.mass, guard.material]
+  z_rule: {z_min: ring_top, z_max: ring_top + guard.band_height}
+  plan_poly:
+  - - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[2]) - (supportbox.half_width) * sind(pinion.angle[2])', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[2]) + (supportbox.half_width) * cosd(pinion.angle[2])']
+    - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[2]) - (supportbox.half_width) * sind(pinion.angle[2])', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[2]) + (supportbox.half_width) * cosd(pinion.angle[2])']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 15)', 'guard.band_r_out * sind(pinion.angle[2] + 15)']
+    - ['guard.band_r_in * cosd(pinion.angle[2] + 15)', 'guard.band_r_in * sind(pinion.angle[2] + 15)']
+  - - ['guard.band_r_in * cosd(pinion.angle[2] + 15)', 'guard.band_r_in * sind(pinion.angle[2] + 15)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 15)', 'guard.band_r_out * sind(pinion.angle[2] + 15)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 25)', 'guard.band_r_out * sind(pinion.angle[2] + 25)']
+    - ['guard.band_r_in * cosd(pinion.angle[2] + 25)', 'guard.band_r_in * sind(pinion.angle[2] + 25)']
+  - - ['guard.band_r_in * cosd(pinion.angle[2] + 25)', 'guard.band_r_in * sind(pinion.angle[2] + 25)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 25)', 'guard.band_r_out * sind(pinion.angle[2] + 25)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 35)', 'guard.band_r_out * sind(pinion.angle[2] + 35)']
+    - ['guard.band_r_in * cosd(pinion.angle[2] + 35)', 'guard.band_r_in * sind(pinion.angle[2] + 35)']
+  - - ['guard.band_r_in * cosd(pinion.angle[2] + 35)', 'guard.band_r_in * sind(pinion.angle[2] + 35)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 35)', 'guard.band_r_out * sind(pinion.angle[2] + 35)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 45)', 'guard.band_r_out * sind(pinion.angle[2] + 45)']
+    - ['guard.band_r_in * cosd(pinion.angle[2] + 45)', 'guard.band_r_in * sind(pinion.angle[2] + 45)']
+  - - ['guard.band_r_in * cosd(pinion.angle[2] + 45)', 'guard.band_r_in * sind(pinion.angle[2] + 45)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 45)', 'guard.band_r_out * sind(pinion.angle[2] + 45)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 55)', 'guard.band_r_out * sind(pinion.angle[2] + 55)']
+    - ['guard.band_r_in * cosd(pinion.angle[2] + 55)', 'guard.band_r_in * sind(pinion.angle[2] + 55)']
+  - - ['guard.band_r_in * cosd(pinion.angle[2] + 55)', 'guard.band_r_in * sind(pinion.angle[2] + 55)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 55)', 'guard.band_r_out * sind(pinion.angle[2] + 55)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 65)', 'guard.band_r_out * sind(pinion.angle[2] + 65)']
+    - ['guard.band_r_in * cosd(pinion.angle[2] + 65)', 'guard.band_r_in * sind(pinion.angle[2] + 65)']
+  - - ['guard.band_r_in * cosd(pinion.angle[2] + 65)', 'guard.band_r_in * sind(pinion.angle[2] + 65)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 65)', 'guard.band_r_out * sind(pinion.angle[2] + 65)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 75)', 'guard.band_r_out * sind(pinion.angle[2] + 75)']
+    - ['guard.band_r_in * cosd(pinion.angle[2] + 75)', 'guard.band_r_in * sind(pinion.angle[2] + 75)']
+  - - ['guard.band_r_in * cosd(pinion.angle[2] + 75)', 'guard.band_r_in * sind(pinion.angle[2] + 75)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 75)', 'guard.band_r_out * sind(pinion.angle[2] + 75)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 85)', 'guard.band_r_out * sind(pinion.angle[2] + 85)']
+    - ['guard.band_r_in * cosd(pinion.angle[2] + 85)', 'guard.band_r_in * sind(pinion.angle[2] + 85)']
+  - - ['guard.band_r_in * cosd(pinion.angle[2] + 85)', 'guard.band_r_in * sind(pinion.angle[2] + 85)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 85)', 'guard.band_r_out * sind(pinion.angle[2] + 85)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 95)', 'guard.band_r_out * sind(pinion.angle[2] + 95)']
+    - ['guard.band_r_in * cosd(pinion.angle[2] + 95)', 'guard.band_r_in * sind(pinion.angle[2] + 95)']
+  - - ['guard.band_r_in * cosd(pinion.angle[2] + 95)', 'guard.band_r_in * sind(pinion.angle[2] + 95)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 95)', 'guard.band_r_out * sind(pinion.angle[2] + 95)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 105)', 'guard.band_r_out * sind(pinion.angle[2] + 105)']
+    - ['guard.band_r_in * cosd(pinion.angle[2] + 105)', 'guard.band_r_in * sind(pinion.angle[2] + 105)']
+  - - ['guard.band_r_in * cosd(pinion.angle[2] + 105)', 'guard.band_r_in * sind(pinion.angle[2] + 105)']
+    - ['guard.band_r_out * cosd(pinion.angle[2] + 105)', 'guard.band_r_out * sind(pinion.angle[2] + 105)']
+    - ['(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[0] + 360) - (-supportbox.half_width) * sind(pinion.angle[0] + 360)', '(sqrt(guard.band_r_out * guard.band_r_out - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[0] + 360) + (-supportbox.half_width) * cosd(pinion.angle[0] + 360)']
+    - ['(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * cosd(pinion.angle[0] + 360) - (-supportbox.half_width) * sind(pinion.angle[0] + 360)', '(sqrt(guard.band_r_in * guard.band_r_in - supportbox.half_width * supportbox.half_width)) * sind(pinion.angle[0] + 360) + (-supportbox.half_width) * cosd(pinion.angle[0] + 360)']
+  label: null
+  neighbours: []   # 2.R R1b: the ring is not drawn in the plan inset; band|ring C is judged in S1, S2 and S6
+  sense: []
+  chain: []
+  moves: true
+  axes: [inset_plan]
+
+- id: coupling_sleeve_a
+  name: coupling sleeve
+  shape: square steel wrap 42 x 42 x 1, 36 tall, clipped over the four M3 standoffs round the lift coupling a, motor face to block underside; drawn as its envelope (fixed part; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.7)
+  kind: prism
+  axis: Z
+  projection: rectangle
+  keys: [jackscrew.pitch_radius, jackscrew.angle, liftmotor.coupling_sleeve_side, liftmotor.coupling_sleeve_wall, liftmotor.coupling_length, jackscrew.anchor_z, liftmotor.coupling_sleeve_mass]
+  z_rule: {z_min: jackscrew.anchor_z - liftmotor.coupling_length, z_max: jackscrew.anchor_z}
+  place: {r_in: jackscrew.pitch_radius, theta: 'jackscrew.angle[1]', half_width: liftmotor.coupling_sleeve_side / 2 * sqrt(2), footprint: round}
+  label: null
+  neighbours:
+  - {id: liftmotor_a, class: N, source: 'sleeve foot on the motor face; 2.R R1b: in the plan inset the sleeve nests in the liftmotor outline (z contact, no plan section); the contact is judged in S1 (side view)'}
+  - {id: anchor_a, class: N, source: 'sleeve top at the anchor block underside; 2.R R1b: in the plan inset the sleeve nests in the anchor outline (z contact, no plan section); the contact is judged in S1 (side view)'}
+  sense: []
+  chain: []
+  moves: false
+  axes: [inset_plan]
+
+- id: coupling_sleeve_b
+  name: coupling sleeve
+  shape: square steel wrap 42 x 42 x 1, 36 tall, clipped over the four M3 standoffs round the lift coupling b, motor face to block underside; drawn as its envelope (fixed part; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.7)
+  kind: prism
+  axis: Z
+  projection: rectangle
+  keys: [jackscrew.pitch_radius, jackscrew.angle, liftmotor.coupling_sleeve_side, liftmotor.coupling_sleeve_wall, liftmotor.coupling_length, jackscrew.anchor_z, liftmotor.coupling_sleeve_mass]
+  z_rule: {z_min: jackscrew.anchor_z - liftmotor.coupling_length, z_max: jackscrew.anchor_z}
+  place: {r_in: jackscrew.pitch_radius, theta: 'jackscrew.angle[0]', half_width: liftmotor.coupling_sleeve_side / 2 * sqrt(2), footprint: round}
+  label: null
+  neighbours:
+  - {id: liftmotor_b, class: N, source: 'sleeve foot on the motor face; 2.R R1b: in the plan inset the sleeve nests in the liftmotor outline (z contact, no plan section); the contact is judged in S1 (side view)'}
+  - {id: anchor_b, class: N, source: 'sleeve top at the anchor block underside; 2.R R1b: in the plan inset the sleeve nests in the anchor outline (z contact, no plan section); the contact is judged in S1 (side view)'}
+  sense: []
+  chain: []
+  moves: false
+  axes: [inset_plan]
+
+- id: coupling_sleeve_c
+  name: coupling sleeve
+  shape: square steel wrap 42 x 42 x 1, 36 tall, clipped over the four M3 standoffs round the lift coupling c, motor face to block underside; drawn as its envelope (fixed part; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.7)
+  kind: prism
+  axis: Z
+  projection: rectangle
+  keys: [jackscrew.pitch_radius, jackscrew.angle, liftmotor.coupling_sleeve_side, liftmotor.coupling_sleeve_wall, liftmotor.coupling_length, jackscrew.anchor_z, liftmotor.coupling_sleeve_mass]
+  z_rule: {z_min: jackscrew.anchor_z - liftmotor.coupling_length, z_max: jackscrew.anchor_z}
+  place: {r_in: jackscrew.pitch_radius, theta: 'jackscrew.angle[2]', half_width: liftmotor.coupling_sleeve_side / 2 * sqrt(2), footprint: round}
+  label: null
+  neighbours:
+  - {id: liftmotor_c, class: C, g_min: 0, source: sleeve foot on the motor face}
+  - {id: anchor_c, class: C, g_min: 0, source: sleeve top at the anchor block underside}
+  - {id: standoffs_c, class: N, source: the sleeve envelope encloses the standoffs}
+  - {id: coupling_c, class: N, source: the sleeve envelope encloses the coupling}
+  - {id: liftmotor_shaft_c, class: N, source: the sleeve envelope encloses the motor shaft}
+  - {id: screw_end_c, class: N, source: the sleeve envelope encloses the screw end}
+  - {id: anchor_locknut_c, class: N, source: the sleeve envelope encloses the locknut}
+  sense: []
+  chain: []
+  moves: false
+  axes: [section]
+  section_class: cut   # 2.R R1b: the plane holds the sleeve axis; the two walls normal to u are cut
+  hatch: steel
+  hatch_variant: alt   # 2.R R1b: liftmotor_c|coupling_sleeve_c cut bodies at gap 0 (adjacency lint)
+  section_u:
+  - ['-(jackscrew.pitch_radius + liftmotor.coupling_sleeve_side / 2)', '-(jackscrew.pitch_radius + liftmotor.coupling_sleeve_side / 2 - liftmotor.coupling_sleeve_wall)', jackscrew.anchor_z - liftmotor.coupling_length, jackscrew.anchor_z]
+  - ['-(jackscrew.pitch_radius - liftmotor.coupling_sleeve_side / 2 + liftmotor.coupling_sleeve_wall)', '-(jackscrew.pitch_radius - liftmotor.coupling_sleeve_side / 2)', jackscrew.anchor_z - liftmotor.coupling_length, jackscrew.anchor_z]

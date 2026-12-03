@@ -288,3 +288,100 @@ New:
 ```
 three descent-stop pads r 200 to 215, 40 wide, at **theta 4, 176, 296** (one per column member, Design Note 46 D5 B; `descent.pad_theta` = jackscrew.angle + 26 x guide.rail_side; pad a at 176 is `frame_upper.stop_pad_theta`; S2-7 at 2.R R1)
 ```
+
+## 8 R1b
+
+Scope: the R1 carried rows (section 6 item 5), Design Note 47 addendum (a), (b), (d). Same rules and environment as R1; no git command was run.
+
+### 8.1 Corrections
+
+1. W and N5 as stated in the specs. W = 76.0762 kg x 9.81 = 746.31 N (MEASURED, loads()). N5 = 3 F_stall + W = 1228.32 + 746.31 = 1974.63 N (DERIVED). The restated 746.05 N and 1974.37 N are 0.26 N low (arithmetic). Edited: proposed_params.yaml frame_upper.descent_arm_thickness source (N5 1974.63 N; arm 50.0 MPa and cleat 88.4 MPa unchanged at one decimal, DERIVED), s3_spec.yaml load_cases comment line 133. No ruled number moves.
+2. install.hook_height_min stays ASSUMED, source "Sean, Design Note 47 addendum (e)" (no edit). S2-7 tol_deg 0.1 stays ASSUMED (section 6 item 3).
+
+### 8.2 Overlay and spec rows
+
+- Overlay 487 to 496 leaves (MEASURED): frame_upper.foot_bolt_head_k 5.3, foot_bolt_head_s 13 (ISO 4017, ASSUMED); frame_upper.foot_moment 119.57 N m, foot_moment_one_pad 249.2 N m, foot_nut_lip_elastic 1755 N, foot_nut_lip_plastic 2632 N (Designer R0 1.2, DERIVED); hood.gap 3, hood.wall 1.5, hood.foam 10 mm (ASSUMED).
+- Rows (MEASURED): S1 77 to 96, S2 99 to 110, S3 73 to 79, S6 110 to 122.
+
+| Part (Designer R0 section 1) | S1 | S2 | S3 | S4 | S6 |
+|---|---|---|---|---|---|
+| foot plates a, b; 8 x M8 groups | rows | rows | not_drawn off_plane (rows_s2) | — | rows (inset), part list |
+| park pin, lug, block | rows | rows | not_drawn off_plane | not_drawn off_plane | rows (inset), part list |
+| knob, flag, pin-in switch | not_drawn deferred, The Designer (knob, switch body not on file) | same | — | — | same |
+| gear guard bands 1 to 3 | rows | rows | 2 cut (section), 1 and 3 inset | — | rows (inset), part list |
+| guard lid, bays, interlock switches | not_drawn deferred, The Designer (lid z_F frame, mounts) | same | — | — | same |
+| NEMA 23 strike hood (envelope) | not_drawn off_plane (rows_s2) | row | — | — | row, part list |
+| camera | row | not_drawn deferred to S1, S6 | — | — | row, part list |
+| coupling sleeves a, b, c | a, b rows; c not_drawn | not_drawn deferred to S1, S3 | a, b inset; c cut | — | — |
+| hexapod struts (six) | rows copied from S6 | — | — | — | part list renamed "48.3 x 4" |
+| pad shim packs | — | — | — | — | not_drawn deferred to fitting |
+
+- Members a and b in S1, S2, S3, S6: z_min = base.plate_thickness + frame_upper.foot_plate_thickness; neighbour foot_plate C fastened.
+- Guard band relief (addendum (b)): every band|stop_sleeve pair is G 6 with relief {seed 10, ruling "Design Note 47 addendum (b), 'A: K7 relief (Rec.)'", premise "the stop sleeve is fixed and the band rides on the ring at creep speed near park only; the pair is within the seed only at park"} (S1 2, S2 3, S3 1, S6 1 pairs, MEASURED).
+- Fix-pass edits after selected run 1: S2 plan_figure.figure_note names the four new not_drawn parts (K4-Z2); S3 gear_guard_2 section_class cut with section_u on the 265 to 275 chord, coupling_sleeve_c section_class cut, two walls, hatch_variant alt (K8 spec errors, hatch adjacency); S3 gear guard 1 not_drawn deferred to The Designer (band end at x -44.5, inside the 60 band); S3 guard 1 and 3 ring neighbour dropped (ring not in the inset); S3 sleeves a, b against motor and anchor N in the inset; S1 camera|stabilizer_ring C moved to S6 (S1 draws the ring as its cut annulus x +-100 to +-165, camera at x +-15); guard plan projection trapezoid in S2, S3 inset, S6 inset.
+
+### 8.3 Chains (S6)
+
+- weight and stall_down parallels a, b: frame_upper_k|foot_plate_k one_body (S6 inset) and foot_plate_k|base_plate face_record (S1, S2 record certifiers).
+- landing_a, landing_b, landing_c (open): ring|pad, pad|post, post|arm face_record (S6 inset); arm|member fastened. a and b: member|foot plate one_body, foot plate|base plate face_record, moment branch foot_moment_k: foot_plate|foot_bolt fastened with moment {M frame_upper.foot_moment, M_bound foot_moment_one_pad, capacity foot_nut_lip_elastic}, foot_bolt|base_frame thread (declared, slot-8 nuts). c: frame_upper_c|base_frame fastened (S2, S3 records).
+- park_pin (closed): ring, lug, pin, block, member a, bracket_anchor_a, anchor a, bearing, screw a, nut a, housing a, ring (S6 inset, S1/S2 record, S3 SYM certifiers).
+- chain_spec_issues on the live S6 spec: 0 (MEASURED).
+
+### 8.4 Checks and controls, red-first
+
+| Check | Rule | Z | B (fires) | Pre-change evidence (r1/r1b_redfirst.log) |
+|---|---|---|---|---|
+| S1-8 | pad tops (descent_stop, _b, _c) at capture_end: stack and drawn spreads <= descent.pad_coplanar_tol 0.05, drawn on stack within TOL | s1_live: spread 0.000 (MEASURED) | B1 pad c spec z + 0.1 (spreads 0.100); B2 pad b drawn + 0.1 | S1-8 absent from pre-change CHECKS |
+| S6-13 | 3 landing chains for 3 pads, lint, moment branch on a, b, T_max = M_bound y_max / sum(y_i^2) <= 1755 N | spec half: T_max 479.2 N at 249.2 N m (DERIVED; 229.9 N at 119.57 N m) | B1 landing_b post|arm removed; B2 landing_c removed; B3 4 x M8 rows +-20: 3115.0 N | s6_13_spec_issues absent (AttributeError) |
+| S6-14 | chain park_pin lint clean and closed | spec half clean | B1 ring|lug removed; B2 housing|ring removed | S6-14 absent from pre-change CHECKS |
+| K7R (in K2) | relief: G only, seed > g_min, ruling names a Design Note, premise non-empty | live S3 clean | B1 premise removed; B2 seed 5 at g_min 6; B3 ruling "Sean, verbal" | pre-change K2 passes all three B |
+| PGAP | K7 side-view plan gap of a several-piece plan_poly row over its pieces (hull before) | drill_flange|gear_guard_1 2.975 mm (MEASURED) | PGAP_PIECES False: 0.000 | the B is the pre-change reading |
+
+- S6-13 and S6-14 on the live drawing need descent_stop_b and park_pin_lug drawn in the S6 inset (CHAIN_NEED); the Z controls read the spec half until the redraw.
+- Bolt-group method note: elastic about the centroid gives 229.9 N per bolt at 119.57 N m (DERIVED); the Designer's table prints 462.4 N (DECLARED). The gate uses the centroid value at the one-pad bound, 479.2 N, SF 3.66 on 1755 N (DERIVED).
+- Manifest: 16 controls added (S1-8 Z/B1/B2, S6-13 Z/B1 to B3, S6-14 Z/B1/B2, K7R Z/B1 to B3, PGAP Z/B). fast.yaml: S1-8-Z, S1-8-B2, S6-13-Z, S6-13-B3, S6-14-Z, S6-14-B1, K7R-Z, K7R-B1, PGAP-Z, PGAP-B.
+- s1_mass_report.masses(): W items add hanger end fittings 0.25, park pin lug 0.35, guard 0.80, hood 0.31 (z at the motor23 mid until S1 draws it), camera 0.15; hanger label "hexapod, six struts 48.3 x 4". Fixed items add pad sets 3 x 1.12, foot plates 2 x 1.484, park pin fixed 0.57, coupling sleeves 3 x 0.05 kg. W 76.0762 kg at every pose (MEASURED), equal to loads(); total 182.574 kg at load (MEASURED).
+
+### 8.5 Runs and selection
+
+TMP held 2 entries before and 2 after (MEASURED). The runner removed the DEPS/SPEC/FPR/CERT temp entries itself. No process was stopped.
+
+- Stubs sN --rev 0, 18 to 19 s each, exit 1 (MEASURED): K2 and X1 pass on all five (496 leaves; X1 119 shared rows); SYM, SYM-P pass on S3, S6; S1-8, S6-13, S6-14 red absent.
+- --stale: 19 s, exit 1; 12 key differences and 14 deps differences, the same as R1 (MEASURED). The new keys are in no accepted record's keys_read.
+- Selection: R1's 71 families (section 4) plus K5 to K9, K5SI, S6-VERD, S1-8, S6-13, S6-14, PGAP (r1/r1b_selection.txt); all 24 full-only families included.
+
+| Run | Controls | Wall | Z clean | B fired | Log |
+|---|---|---|---|---|---|
+| selected 1 | 841 | 1328.6 s | 173/195 | 496/646 | r1b_sel.log |
+| fix pass (8.2), selected 2 | 843 | 1334.6 s | 179/196 | 523/647 | r1b_sel2.log |
+| K8 mismatches after the hatch fix | 55 | 161.9 s | 0/6 | 0/49 | r1b_k8rerun.log |
+| --fast | 230 | 160.5 s | 109/112 | 111/114 | r1b_fast.log; smoke 4/4 |
+
+Every new control matches its expectation in selected 2 and --fast. Mismatches open after selected 2 and the K8 rerun (141 in selected 2, MEASURED), by cause:
+
+1. Records (clear at re-accept of S1, S2 after the redraw): S6-4 and S6-5, 20 controls: foot_plate_k|base_plate absent from s1_checks_r10.json and s2_checks_r11.json.
+2. Redraw only:
+   - S6-VERD family, 23: the verdict table re-bases at the S6 drawing pass (R1 item).
+   - S1 hexapod rows drawn as rectangles by the S1 script (K5-Z2, K5-Z5, 12 K5 B count mismatches; back_cap|hanger in S1 K7): the S1 pass draws the struts.
+   - S3 gear guard 1 as a beyond row (55 K8 controls, one issue each: band end at x -44.5 inside the 60 band); needs the lid geometry from The Designer.
+   - S3 anchor_c label unplaceable past coupling_sleeve_c (K4-Z8, 7 K4 B).
+   - Labels: BUDGET-B1, B3, B4, B5, LWITH-Z, LWITH-B, LPOSES-Z.
+3. Design (The Designer): the band ends at the support-box side plates (t +-30) overlap the drill and iris pinions, half OD 33.00, heel r 168.83 plus hub 8.50: plan overlap 6.087 mm2 at each band end (MEASURED, S2), z overlap 77.0 mm drill and 17.1 mm iris. K7-Z10, K7-Z15, CUTC-Z and 11 K7 B count mismatches carry it.
+
+### 8.6 SHA-256
+
+- Method as R1. Lists: r1/sha_after.txt (R1 after-list, 2562 files) and r1/r1b_sha_after.txt (2563) (MEASURED); r1/scripts/shacmp.py.
+- Changed in the edit set (14): check_sketch.py, checks_s1.py, checks_s6.py, sketch_common.py, s1_mass_report.py, fixtures/fast.yaml, fixtures/manifest.yaml, fixtures/step2r_fixtures.py, proposed_params.yaml, s1, s2, s3, s4, s6_spec.yaml.
+- Added: research/sean/cr_scratch/step2_engineer_rspec.md (written after the R1 after-list).
+- Outside the edit set: research/sean/gameplan.md differs from the R1 after-list. R1b made no edit to it; the change dates from the R1 save point. All other 2547 files unchanged (MEASURED).
+
+### 8.7 Items for Sean and The Designer
+
+1. The Designer: gear guard band ends against the pinions (8.5 item 3): band end, bay or radius.
+2. The Designer: knob diameter, switch body, guard lid z_F frame and switch mounts (deferred rows); S3 gear guard 1 beyond row with the lid.
+3. The Designer: bolt-group tension 462.4 N (table) against 229.9 N elastic about the centroid (DERIVED); S6-13 gates on the centroid method.
+4. Sean: a full --controls (now 1089 controls, DECLARED by count) before acceptance, as section 6 item 6.
+
+### 8.8 Gameplan lines to change
+
+none

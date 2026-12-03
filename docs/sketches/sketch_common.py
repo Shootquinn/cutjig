@@ -2858,14 +2858,31 @@ def cut_pair(ctx, rows, a, b):
     return true_section_row(ctx, ra) and true_section_row(ctx, rb)
 
 
+PGAP_PIECES = True   # 2.R R1b (PGAP-B by deletion: False): plan gap of a several-piece plan_poly row over its pieces
+
+
+def _gap_pieces(row, rec):
+    """2.R R1b: the plan pieces a plan gap reads. A plan_poly row of several convex pieces (an arc band of chords, a
+    bolt group, a strut strip set) gives its pieces (same premise as plan_contact_fn, p5f-B: each piece is the row's
+    true plan section of that piece; a two-point piece carries no area and is left out); any other row its
+    plan_footprint. None when the row has no plan basis."""
+    pcs = [list(q) for q in (rec or {}).get("plan_pieces") or [] if len(q) >= 3]
+    if PGAP_PIECES and not (rec or {}).get("place") and len(pcs) > 1:
+        return pcs
+    fp = plan_footprint(row, rec)
+    return None if fp is None else [fp]
+
+
 def plan_gap_fn(ctx, rows, pose, a, b):
-    """Callable for assess_pair: plan distance between rows a and b at pose, or None."""
+    """Callable for assess_pair: plan distance between rows a and b at pose, or None. 2.R R1b: a several-piece plan_poly
+    row reads the least distance over its pieces (its hull read before, which bridges an arc band across the drill
+    parts inside it)."""
     def f():
-        fa = plan_footprint(rows.get(a, {}), _feat(ctx, pose, a))
-        fb = plan_footprint(rows.get(b, {}), _feat(ctx, pose, b))
+        fa = _gap_pieces(rows.get(a, {}), _feat(ctx, pose, a))
+        fb = _gap_pieces(rows.get(b, {}), _feat(ctx, pose, b))
         if fa is None or fb is None:
             return None
-        return min_distance(fa, fb)
+        return min(min_distance(x, y) for x in fa for y in fb)
     return f
 
 
@@ -3327,6 +3344,37 @@ def spec_keys(spec):
     return keys
 
 
+K7_RELIEF_RULING = re.compile(r"Design Note \d+")
+
+
+def k7_relief_issues(spec):
+    """2.R R1b (Design Note 47 addendum (b)): a K7 neighbour that carries `relief` (a g_min below the seed g_min, granted by
+    a ruling) states seed > g_min, a ruling naming a Design Note and a non-empty premise; only a G pair is relieved."""
+    out = []
+    for row in spec.get("features") or []:
+        for nb in row.get("neighbours") or []:
+            rl = nb.get("relief")
+            if rl is None:
+                continue
+            tag = f"K7 relief {row.get('id')}|{nb.get('id')}"
+            if not isinstance(rl, dict):
+                out.append(f"{tag}: not a mapping")
+                continue
+            if nb.get("class") != "G":
+                out.append(f"{tag}: class {nb.get('class')} (only a G pair is relieved)")
+            try:
+                seed, g = float(rl.get("seed")), float(nb.get("g_min"))
+                if not seed > g:
+                    out.append(f"{tag}: seed {seed:g} not above g_min {g:g}")
+            except (TypeError, ValueError):
+                out.append(f"{tag}: seed or g_min not a number")
+            if not K7_RELIEF_RULING.search(str(rl.get("ruling") or "")):
+                out.append(f"{tag}: ruling names no Design Note")
+            if not str(rl.get("premise") or "").strip():
+                out.append(f"{tag}: no premise")
+    return out
+
+
 def k2(ctx):
     P, issues = ctx.P, []
     for k in spec_keys(ctx.spec):
@@ -3353,6 +3401,7 @@ def k2(ctx):
             issues.append(f"overlay {k}: status {leaf.get('status')!r} not in {LEGAL_STATUS}")
         if leaf.get("status") == "DECLARED" and not CITATION.search(str(leaf.get("source") or "")):
             issues.append(f"overlay {k}: DECLARED without [CP §n, mm:ss] or [DN23]")
+    issues += k7_relief_issues(ctx.spec)
     expr_issues, n_expr = expr_agreement_issues(P)
     issues += expr_issues
     n = len(P.overlay)

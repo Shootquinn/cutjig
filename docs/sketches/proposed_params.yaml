@@ -351,7 +351,7 @@ frame_upper:
   member_wall: {value: 4, unit: "mm", source: "steel tube 60 x 60 x 4 wall (Design Note 37 addendum, Steel tube + tie plate; Designer P6i-des section 2 frame_upper_c: walls u -304 to -300 and -248 to -244)", status: ASSUMED}
   stop_pad_width: {value: 40, unit: "mm", source: "descent pad width; params stop.pad_width 60 stays with the column-face pads (Designer 1.5 (b) sign-off (research/sean/cr_scratch/step1.5_designer_spec_signoff.md) FIX 6 width; Loftsman 1.5 (b) sign-off (research/sean/cr_scratch/step1.5_loftsman_spec_signoff.md) FIX 12 key); pad at frame_upper.stop_pad_theta 176 (Sean addendum after P2r, Accept 176; was 168, C3)", status: ASSUMED}
   descent_arm_width: {value: 40, unit: "mm", source: "steel flat bar 40 x 20 in two pieces, a cleat on member a's counter-clockwise face and an arm parallel to the member radial at t 90.96 to the post (Designer P2 re-check R3); was under rail a (Designer 1.5 (b) sign-off FIX 6)", status: ASSUMED}
-  descent_arm_thickness: {value: 20, unit: "mm", source: "steel flat bar 40 x 20, each of the three arms: arm 50.0 MPa, cleat 88.4 MPa at N5 1974.37 N (Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.1, scaled from Designer P2 re-check R3, DERIVED; N5 ruled at W 76.08 kg, Design Note 47 addendum (c)); was 48.8 / 86.3 MPa at 1928.01 N (Designer P2 re-check R3)", status: ASSUMED}
+  descent_arm_thickness: {value: 20, unit: "mm", source: "steel flat bar 40 x 20, each of the three arms: arm 50.0 MPa, cleat 88.4 MPa at N5 1974.63 N (2.R R1b arithmetic correction of the restated 1974.37: W 76.0762 kg x 9.81 = 746.31 N, N5 = 3 F_stall 1228.32 + 746.31; stresses unchanged at one decimal; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.1, scaled from Designer P2 re-check R3, DERIVED; N5 ruled at W 76.08 kg, Design Note 47 addendum (c)); was 48.8 / 86.3 MPa at 1928.01 N (Designer P2 re-check R3)", status: ASSUMED}
   descent_arm_gap: {value: 10, unit: "mm", source: "arm top 10 below the rail-a bottom end (Designer P2 re-check R3; 1.5 (b) sign-off FIX 6)", status: ASSUMED}
   foot_bolt: {value: "M8 8.8 through-bolts, members a and b, through the base plate into bought slot-8 M8 nuts in the end members (frame_upper.foot_nut)", unit: "", source: "Design Note 47 addendum (a) 'A: 8 x M8 (Rec.)' (Sean 2026-12-03); M8 8.8 proof 21960 N, the slot lip governs (Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.2)", status: ASSUMED}
   foot_bolt_d: {value: 8, unit: "mm", source: "M8 (Design Note 47 addendum (a))", status: ASSUMED}
@@ -363,6 +363,12 @@ frame_upper:
   foot_plate_x: {value: 90, unit: "mm", source: "Design Note 47 addendum (a); Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.2", status: ASSUMED}
   foot_plate_thickness: {value: 10, unit: "mm", source: "Design Note 47 addendum (a); Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.2: the plate sits under the tube (members a, b z_min + 10)", status: ASSUMED}
   foot_plate_mass: {value: 1.484, expr: "frame_upper.foot_plate_y * frame_upper.foot_plate_x * frame_upper.foot_plate_thickness * 0.00000785", unit: "kg", source: "each, steel 7850 kg/m3; fixed, outside W (Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.2: 1.48)", status: DERIVED}
+  foot_bolt_head_k: {value: 5.3, unit: "mm", source: "M8 hex head height, ISO 4017 catalogue (head of the frame_upper.foot_bolt through-bolts on the foot plate top; 2.R R1b)", status: ASSUMED}
+  foot_bolt_head_s: {value: 13, unit: "mm", source: "M8 hex head across flats, ISO 4017 catalogue (drawn as a 13 square in plan; 2.R R1b)", status: ASSUMED}
+  foot_moment: {value: 119.57, unit: "N m", source: "pad-foot moment per member at N5 with asymmetric pads (Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.2; Design Note 47 addendum (a))", status: DERIVED}
+  foot_moment_one_pad: {value: 249.2, unit: "N m", source: "pad-foot moment at the one-pad bound (Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.2 table; Design Note 47 addendum (a))", status: DERIVED}
+  foot_nut_lip_elastic: {value: 1755, unit: "N", source: "slot-lip capacity per slot-8 M8 nut, elastic (6105-T5 sy 241 ASSUMED, nut length 15, lever 3.5; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.2)", status: DERIVED}
+  foot_nut_lip_plastic: {value: 2632, unit: "N", source: "slot-lip capacity per nut, plastic (Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.2)", status: DERIVED}
 
 operator:
   # S2 operator access (Designer 1.2 (a) sections 5, 6, 9; Sean STOP S2-A, Design Notes 27 O1-B). Not a params.yaml namespace.
@@ -549,6 +555,9 @@ hood:
   r_out: {value: 348.33, unit: "mm", source: "333.83 + 3 + 1.5 + 10 (Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.6, DERIVED)", status: DERIVED}
   underside_z_S: {value: 1883.2, unit: "mm", source: "hood underside at park, z_S (Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.6, DERIVED; was the motor underside 1887.7)", status: DERIVED}
   mass: {value: 0.31, unit: "kg", source: "moving, in W (Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.6, 1.13)", status: ASSUMED}
+  gap: {value: 3, unit: "mm", source: "gap from the NEMA 23 body to the hood (hood.material; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.6)", status: ASSUMED}
+  wall: {value: 1.5, unit: "mm", source: "steel hood wall (hood.material; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.6)", status: ASSUMED}
+  foam: {value: 10, unit: "mm", source: "foam pad on the outboard end (hood.material; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.6)", status: ASSUMED}
 
 camera:
   # End-of-cut camera on the stabilizer ring underside (Design Note 37 A13; Design Note 46 D10 A; Step 2 R2-15f; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.9); in W.
