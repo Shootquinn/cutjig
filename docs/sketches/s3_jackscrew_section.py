@@ -356,6 +356,10 @@ def draw_inset_row(ax, pz, row):
             ax.text(r * check_stack.cosd(tm), r * check_stack.sind(tm), "theta", fontsize="x-small", ha="left", va="bottom")
         return
     pl = f.get("place")
+    if not pl and f.get("plan_pieces"):                  # 2.R redraw: plan_poly rows (gear guard chord pieces) as their pieces
+        for pc in f["plan_pieces"]:
+            sc.draw(fid, Polygon(pc, closed=True, **kw), ax)
+        return
     if not pl:
         return
     th, r0, r1, w = pl["theta"], pl["r_in"], pl["r_out"], pl["half_width"]

@@ -290,7 +290,8 @@ def _tags(ax, P, feats):
     for s in ("a", "b", "c"):
         pl = feats[f"frame_upper_{s}"]["place"]
         r = pl["r_out"] + off / 2
-        ax.text(r * check_stack.cosd(pl["theta"]), r * check_stack.sind(pl["theta"]), f"screw {s}\n{pl['theta']:g} deg", **t)
+        pts = _grid_pts(r * check_stack.cosd(pl["theta"]), r * check_stack.sind(pl["theta"]), off / sc.TAG_GRID[1], sc.TAG_GRID[0])
+        _clear_text(ax, f"screw {s}\n{pl['theta']:g} deg", pts, **t)   # 2.R redraw (K4 (i3)): nearest white space round the member point, clear of the foot plates
         pl = feats[f"motor23_{s}"]["place"]
         c, sn = check_stack.cosd(pl["theta"]), check_stack.sind(pl["theta"])
         u = (pl["r_in"] + pl["r_out"]) / 2
@@ -325,7 +326,7 @@ def build(P, spec, stack):
         (None, "dashed, no fill: the part of a piece under a nearer part (base frame, pockets, lift motors, anchor arms and blocks, nut flanges, descent-stop\n"
                "pad, motor mounts, guide lugs and rods, bushings, bearing, pinion teeth and motor shafts under the gear, ring rim under the guide arms);\n"
                "dotted: cutter rim, descent-stop post\n"
-               "phantom, brown: S6 stand-in hanger struts 90-30 and 90-150 (the load-sector pair)\n"
+               "phantom, brown: hanger struts 90-30 and 90-150 (the load-sector pair)\n"
                "dashed radial ticks: gear teeth on the underside face (teeth face down); chain: slot lines, pinion axes"),
         (None, f"plan at pose {pid}; plan positions do not change with pose (z bands per pose in the checks)"),
         (None, f"lobed ring (pale fill between the drill bevel and the box tie ring): base r {P.get('ring.r_base'):g}, "

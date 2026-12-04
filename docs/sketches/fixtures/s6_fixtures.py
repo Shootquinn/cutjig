@@ -35,7 +35,7 @@ S6_SPEC = SK / "s6_spec.yaml"
 CHECK_STACK_PATH = SK / "check_stack.py"
 MAIN, FULL, PLAN = "section", "section_full", "inset_plan"
 DET = "detail_t"   # P9b (Designer r2 inputs F7): detail T, the top stop
-RECORDS = ("s1_checks_r10.json", "s2_checks_r11.json", "s3_checks_r9.json", "s4_checks_r2.json")
+RECORDS = ("s1_checks_r15.json", "s2_checks_r15.json", "s3_checks_r13.json", "s4_checks_r7.json")   # 2.R redraw (rspec 8.5 item 1): frozen copies of the redrawn wip records; were r10, r11, r9, r2
 
 
 def _builders():
@@ -212,7 +212,9 @@ def draw_plan_row(ax, P, spec, stack, pid, row):
     pba = row.get("projection_by_axes") or {}
     if PLAN in pba:
         r2["projection"] = pba[PLAN]
-    if row.get("kind") == "callout":
+    if row.get("kind") == "callout":   # 2.R redraw: callout_hanger moves to the inset (axes [inset_plan]); tagged text, as the section callouts
+        t = ax.text(-300, 300, (row.get("label") or {}).get("text") or fid, fontsize=5)
+        t.set_gid(fid)
         return
     if fid == "plane_cc":   # 1.5 (d) P6b: the cutting-plane line x = 0 (s6_ring_gear.draw_plane_cc)
         L = P.get("frame_upper.radius") + P.get("profile.width")
@@ -316,7 +318,7 @@ def s6_ctx(spec_mut=None, values=None, mutate=None, skip=(), records=True, drop=
 # ---------------------------------------------------------------- records
 
 def _records_mem(P, mut=None):
-    """[(path, record)] of frozen copies of the accepted S1 r10, S2 r11, S3 r9, S4 r2 records (fixtures/record_tree),
+    """[(path, record)] of frozen copies of the S1 r15, S2 r15, S3 r13, S4 r7 records (fixtures/record_tree; 2.R redraw),
     accepted, keys_read refreshed to the live params and overlay; mut(name, rec) edits one. Held in memory
     (checks_s6._records reads ctx.records_mem), so no temporary directory is left."""
     out = []
@@ -537,17 +539,10 @@ def s6_7_b1():
 
 
 def s6_7_b2():
-    """S6-7 B: strut hanger_90_150 drawn 1 short of its bottom pin (section_full)."""
+    """S6-7 B: strut hanger_90_150 inset strip drawn 1 off its spec plan_poly strip (2.R redraw: the six struts leave
+    section_full, so the all_of strut test reads the inset strip; was the section_full line 1 short of its bottom pin)."""
     def m(fig, ax, *a):
-        ln = sc.tagged(ax[FULL])["hanger_90_150"][0]
-        xs, ys = list(ln.get_xdata()), list(ln.get_ydata())
-        i = 0 if ys[0] < ys[1] else 1
-        L = math.hypot(xs[1] - xs[0], ys[1] - ys[0])
-        j = 1 - i
-        xs[i] = xs[i] + (xs[j] - xs[i]) / L
-        ys[i] = ys[i] + (ys[j] - ys[i]) / L
-        ln.set_xdata(xs)
-        ln.set_ydata(ys)
+        _shift_art(sc.tagged(ax[PLAN])["hanger_90_150"], du=1.0)
     return s6_ctx(mutate=m)
 
 

@@ -482,6 +482,7 @@ features:
     projection: rectangle
     keys: [drill.head_od, drill.head_length]
     label_budget: 4096
+    label_angles: [-35, 35]   # 2.R redraw: at load and park the descent arms and lift motors b close every leader route within LEADER_ANGLES (25 deg) and u = 0; offered after every other candidate
     z_rule: {z_min: tip, z_max: head_top}
     place: {r_in: 0, theta: 0, half_width: drill.head_od / 2, footprint: round}
     label: {text: 'HEAD (cutter, tip); cutter OD ASSUMED', key: drill.head_od, fmt: .1f, z_edge: z_min, z_edge_text: tip}
@@ -505,7 +506,7 @@ features:
     axis: Z
     projection: rectangle
     keys: [drill.tube_od, drill.length, drill.head_length]
-    label_at: {x: 96, dz: 328.5, ref: z_min}   # P9r3 (K4 i3 rule (l) text clearance, TXCL): 12 px clear of the keep-out line at 86.2 (was x 93, 10 px), text on two lines
+    # 2.R redraw: label_at removed (was x 96, dz 328.5, P9r3 TXCL): the designed struts leave no white cell for the text outside the tube at every pose (MEASURED, 12 px clear); the margin placer takes it
     z_rule: {z_min: head_top, z_max: drill_top}
     place: {r_in: 0, theta: 0, half_width: drill.tube_od / 2, footprint: round}
     label: {text: "tube\nOD", key: drill.tube_od, fmt: .1f}   # P9r3 (TXCL): two lines, 12 px clear of the keep-out line and screw b (one line 114 px in 127 px)
@@ -541,6 +542,8 @@ features:
     z_rule: {z_min: receiver_floor, z_max: drill_top}
     depth: null
     label: {text: keep-out r, key: icd.keepout_radius, fmt: .1f}
+    label_budget: 4096   # 2.R redraw: judged to the end of the candidate list (the designed struts; at 64 the placer chose unjudged, K4 failed, MEASURED)
+    label_at: {x: 357, z: 640}   # 2.R redraw: margin text below the drill_head leader at load and park (the head leader runs at 35 deg past the lift motor b, label_angles)
     neighbours: []
     sense: []
     chain: []
@@ -557,6 +560,7 @@ features:
     section: [ring.clearance_bore / 2, ring.r_base]
     depth: [-ring.r_base, ring.r_base]
     label: {text: ring above tip, key: ring.position_above_tip, fmt: .0f}   # 1.5 (h) r2 (M1 s15r1 S1 F3): restored; the free-space placer (K4 (q)) finds its route
+    label_budget: 4096   # 2.R redraw: judged to the end of the candidate list (the designed struts; at 64 the placer chose unjudged, K4 failed, MEASURED)
     neighbours:
     - {use: s1_5b_base}
     - {use: fixed_g10}
@@ -721,6 +725,7 @@ features:
     z_rule: {z_min: "jackscrew.anchor_z", z_max: "jackscrew.top_guide_z"}
     place: {r_in: jackscrew.pitch_radius, theta: "jackscrew.angle[1]", half_width: "jackscrew.nominal / 2", footprint: round}
     label: {text: "Tr14x3 screw L", key: jackscrew.length, fmt: ".0f"}
+    label_budget: 4096   # 2.R redraw: judged to the end of the candidate list (the designed struts; at 64 the placer chose unjudged, K4 failed, MEASURED)
     label_side: left   # P6j-des: anchor at u < 0
     neighbours:
       - {id: nut_a, class: N, source: "R6: screw in its nut"}
@@ -807,6 +812,8 @@ features:
     mark: {sub: line, z: "jackscrew.anchor_z + jackscrew.anchor_allowance / 2", source: "Topologist P0T section 4 (K5 mark admission, signed in advance; clause and controls land at P4, drawn at P6 in S1 r8): back-to-back bearing contact plane at block mid-height, 280 z_A (= jackscrew.anchor_bearing_z)"}
     label: {text: '1', key: null, mark: {text: 'anchor block b (in bracket b), z_A', key: jackscrew.anchor_z, fmt: .0f}}   # P9b: R3 key mark in place of the Designer's R1 [bracket_anchor_b], whose premise fails (block x 148.85 to 184 outside the bracket box); Designer re-sign
     label_at: {x: 136, z: 1043}   # white column between the cap OD and the block at every pose (P9b dry run)
+    label_poses: [load, capture_end, park]   # 2.R redraw: at start the designed struts 90_30 and 330_30 cross the white column (K4 i3, i4; no white cell for the mark at every pose with 12 px clear, MEASURED)
+    label_poses_note: "anchor block b: key mark 1 at load, capture_end and park (at start the hanger struts cross its white column)"
     neighbours: []
     sense: [{pred: below, of: nut_b}]
     chain: [axial]
@@ -1279,7 +1286,7 @@ features:
     place: {r_in: 0, theta: 0, half_width: stabilizer.ring_od / 2, footprint: round}
     section: [stabilizer.ring_id / 2, stabilizer.ring_od / 2]   # 1.5 (c) p5f-B: the bore r 100 from the existing keys, as s3_spec.yaml (the shape text r 100 to 165)
     label: {text: "stabilizer\nring at\ntip +", key: stabilizer.position_above_tip, fmt: .1f}   # P9r3 (M1 s15r2 S1 F4; TXCL): three lines, so the white-space placer fits it 12 px clear between the keep-out line and screw a (one wrapped line pair 99 px in 127 px)
-    label_budget: 128   # 1.5 (d) P6d (Designer P6k-des 1; Software Engineer value): judge calls before the judge-off choice (NP_BUDGET 64)
+    label_budget: 4096   # 2.R redraw: the designed struts and guards need more judged candidates (was 128)    # 1.5 (d) P6d (Designer P6k-des 1; Software Engineer value): judge calls before the judge-off choice (NP_BUDGET 64)
     neighbours:
     - {use: s1_5b_base}
     - {id: drill_tube, class: N, source: rides on the outer barrel through the three rollers (S6 rows roller_a to _c); bore r 100 over the barrel r 76.2}
@@ -2063,7 +2070,7 @@ features:
       - ['(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * cosd(pinion.angle[2]) - (-(pinion.outer_diameter / 2 + guard.end_gap)) * sind(pinion.angle[2])', '(sqrt(guard.band_r_in * guard.band_r_in - (pinion.outer_diameter / 2 + guard.end_gap) * (pinion.outer_diameter / 2 + guard.end_gap))) * sind(pinion.angle[2]) + (-(pinion.outer_diameter / 2 + guard.end_gap)) * cosd(pinion.angle[2])']
     label: null
     neighbours:
-    - {id: ring, class: C, g_min: 0, source: band on the ring top face, kind: fastened}
+    - {id: ring, class: F, g_min: 0, source: 'band on the ring top face at r 172 to 174, theta 225 to 315: in the S1 projection the band x +-124.5 lies over the ring bore (the ring is drawn as its cut section, x +-130 to +-230), so the contact is judged in plan (S2) and in S6; F, judged (2.R redraw)'}
     sense: []
     chain: []
     moves: true
@@ -2187,7 +2194,7 @@ features:
     shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
-    projection: line
+    projection: polygon   # 2.R redraw: projected tube outline in side_xz, the band of half-width OD / 2 about the projected axis cut to the row's projected extent (plan_poly x band by the z band)
     keys: [hanger.strut_od, hanger.strut_wall, hanger.top_node_r, hanger.bottom_node_r, hanger.strut_length, pinion.angle, stabilizer.roller_angle, stabilizer.position_above_tip, stabilizer.ring_thickness, hanger.node_block_height]
     z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height, z_max: ring_bottom}
     plan_poly:
@@ -2222,14 +2229,13 @@ features:
     ends:
       top: ['hanger.top_node_r * cosd(pinion.angle[0])', 'hanger.top_node_r * sind(pinion.angle[0])', ring_bottom]
       bottom: ['hanger.bottom_node_r * cosd(stabilizer.roller_angle[0])', 'hanger.bottom_node_r * sind(stabilizer.roller_angle[0])', tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height]
-    projection_by_axes: {section_full: line, inset_plan: rectangle}
 
   - id: hanger_90_150
     name: hanger strut
     shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 150 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
-    projection: line
+    projection: polygon   # 2.R redraw: projected tube outline in side_xz, the band of half-width OD / 2 about the projected axis cut to the row's projected extent (plan_poly x band by the z band)
     keys: [hanger.strut_od, hanger.strut_wall, hanger.top_node_r, hanger.bottom_node_r, hanger.strut_length, pinion.angle, stabilizer.roller_angle, stabilizer.position_above_tip, stabilizer.ring_thickness, hanger.node_block_height]
     z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height, z_max: ring_bottom}
     plan_poly:
@@ -2263,14 +2269,13 @@ features:
     ends:
       top: ['hanger.top_node_r * cosd(pinion.angle[0])', 'hanger.top_node_r * sind(pinion.angle[0])', ring_bottom]
       bottom: ['hanger.bottom_node_r * cosd(stabilizer.roller_angle[1])', 'hanger.bottom_node_r * sind(stabilizer.roller_angle[1])', tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height]
-    projection_by_axes: {section_full: line, inset_plan: rectangle}
 
   - id: hanger_210_150
     name: hanger strut
     shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 210 (r 235) to the bottom node on the stabilizer top at theta 150 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
-    projection: line
+    projection: polygon   # 2.R redraw: projected tube outline in side_xz, the band of half-width OD / 2 about the projected axis cut to the row's projected extent (plan_poly x band by the z band)
     keys: [hanger.strut_od, hanger.strut_wall, hanger.top_node_r, hanger.bottom_node_r, hanger.strut_length, pinion.angle, stabilizer.roller_angle, stabilizer.position_above_tip, stabilizer.ring_thickness, hanger.node_block_height]
     z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height, z_max: ring_bottom}
     plan_poly:
@@ -2305,14 +2310,13 @@ features:
     ends:
       top: ['hanger.top_node_r * cosd(pinion.angle[1])', 'hanger.top_node_r * sind(pinion.angle[1])', ring_bottom]
       bottom: ['hanger.bottom_node_r * cosd(stabilizer.roller_angle[1])', 'hanger.bottom_node_r * sind(stabilizer.roller_angle[1])', tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height]
-    projection_by_axes: {section_full: line, inset_plan: rectangle}
 
   - id: hanger_210_270
     name: hanger strut
     shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 210 (r 235) to the bottom node on the stabilizer top at theta 270 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
-    projection: line
+    projection: polygon   # 2.R redraw: projected tube outline in side_xz, the band of half-width OD / 2 about the projected axis cut to the row's projected extent (plan_poly x band by the z band)
     keys: [hanger.strut_od, hanger.strut_wall, hanger.top_node_r, hanger.bottom_node_r, hanger.strut_length, pinion.angle, stabilizer.roller_angle, stabilizer.position_above_tip, stabilizer.ring_thickness, hanger.node_block_height]
     z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height, z_max: ring_bottom}
     plan_poly:
@@ -2347,14 +2351,13 @@ features:
     ends:
       top: ['hanger.top_node_r * cosd(pinion.angle[1])', 'hanger.top_node_r * sind(pinion.angle[1])', ring_bottom]
       bottom: ['hanger.bottom_node_r * cosd(stabilizer.roller_angle[2])', 'hanger.bottom_node_r * sind(stabilizer.roller_angle[2])', tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height]
-    projection_by_axes: {section_full: line, inset_plan: rectangle}
 
   - id: hanger_330_270
     name: hanger strut
     shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 330 (r 235) to the bottom node on the stabilizer top at theta 270 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
-    projection: line
+    projection: polygon   # 2.R redraw: projected tube outline in side_xz, the band of half-width OD / 2 about the projected axis cut to the row's projected extent (plan_poly x band by the z band)
     keys: [hanger.strut_od, hanger.strut_wall, hanger.top_node_r, hanger.bottom_node_r, hanger.strut_length, pinion.angle, stabilizer.roller_angle, stabilizer.position_above_tip, stabilizer.ring_thickness, hanger.node_block_height]
     z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height, z_max: ring_bottom}
     plan_poly:
@@ -2389,14 +2392,13 @@ features:
     ends:
       top: ['hanger.top_node_r * cosd(pinion.angle[2])', 'hanger.top_node_r * sind(pinion.angle[2])', ring_bottom]
       bottom: ['hanger.bottom_node_r * cosd(stabilizer.roller_angle[2])', 'hanger.bottom_node_r * sind(stabilizer.roller_angle[2])', tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height]
-    projection_by_axes: {section_full: line, inset_plan: rectangle}
 
   - id: hanger_330_30
     name: hanger strut
     shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 330 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
     kind: strut
     axis: null
-    projection: line
+    projection: polygon   # 2.R redraw: projected tube outline in side_xz, the band of half-width OD / 2 about the projected axis cut to the row's projected extent (plan_poly x band by the z band)
     keys: [hanger.strut_od, hanger.strut_wall, hanger.top_node_r, hanger.bottom_node_r, hanger.strut_length, pinion.angle, stabilizer.roller_angle, stabilizer.position_above_tip, stabilizer.ring_thickness, hanger.node_block_height]
     z_rule: {z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height, z_max: ring_bottom}
     plan_poly:
@@ -2430,4 +2432,3 @@ features:
     ends:
       top: ['hanger.top_node_r * cosd(pinion.angle[2])', 'hanger.top_node_r * sind(pinion.angle[2])', ring_bottom]
       bottom: ['hanger.bottom_node_r * cosd(stabilizer.roller_angle[0])', 'hanger.bottom_node_r * sind(stabilizer.roller_angle[0])', tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height]
-    projection_by_axes: {section_full: line, inset_plan: rectangle}

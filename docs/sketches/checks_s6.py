@@ -1303,7 +1303,8 @@ def s6_13(ctx):
 def s6_14_spec_issues(spec, P, stack=None):
     """2.R R1s S6-14 spec half (no drawing read; Systems Engineer FIX 4, 5, 6): both park-pin chains lint clean and closed,
     screws b and c in parallel in each, no certifier of the other load sense; the pin links at park (stack); the withdrawn
-    tip outside the lug by the switch clearance and inside the block; the enable window with the tip in the lug band 0."""
+    tip outside the lug by the switch clearance and inside the block; the enable trip (lug outer s from the park stack +
+    park_pin.switch_withdrawn_clear) outside the lug band, window 0."""
     c = spec["s6_checks"]["S6-14"]
     chains = spec.get("chains") or {}
     issues = []
@@ -1337,10 +1338,28 @@ def s6_14_spec_issues(spec, P, stack=None):
         issues.append(f"withdrawn tip s {tip_w:g} only {tip_w - s_out:g} outside the lug (s {s_out:g}), want {pc['clear']} {clear:g}")
     if tip_w > s_bout or tip_w < s_bin:
         issues.append(f"withdrawn tip s {tip_w:g} outside the block s {s_bin:g} to {s_bout:g}")
-    window = float(P.get("park_pin.switch_engagement")) if P.has("park_pin.switch_engagement") else max(0.0, s_out - (s_out + clear))
-    if window > 0:
-        issues.append(f"enable window {window:g} mm: the lift is enabled with the pin tip inside the lug band (park_pin.switch_engagement trip; latched-out enable wants 0, Design Note 47 addendum 2 (g))")
-    return issues, f"withdrawn tip {tip_w - s_out:g} outside the lug, {tip_w - s_bin:g} into the block; window {window:g}"
+    # enable trip against the lug band (2.R redraw, orchestrator A.4 on Software Engineer R1s re-sign NEW 1): the trip s is
+    # the lug outer s read from the park stack (the lug as drawn) plus park_pin.switch_withdrawn_clear; the window is the
+    # tip travel inside the lug band [lug s_min, lug s_max] at which the enable is closed. A retired switch_engagement
+    # leaf, when present, is read as a trip inside the lug by its value (R1s FIX 6).
+    ang = float(check_stack.eval_expr(str(pc.get("angle", "jackscrew.angle[1]")), P, {}))
+    flug = stack["poses"].get(pc.get("pose", "park"), {}).get("features", {}).get(pc["lug"])
+    band = _s_extent(flug, ang) if flug else None
+    if band is None:
+        issues.append(f"enable trip: {pc['lug']} has no plan pieces at park (no lug band to read the trip against)")
+        return issues, f"withdrawn tip {tip_w - s_out:g} outside the lug, {tip_w - s_bin:g} into the block; no lug band"
+    if P.has("park_pin.switch_engagement"):
+        trip = band[1] - float(P.get("park_pin.switch_engagement"))
+        window = max(0.0, min(band[1], tip_w) - max(band[0], trip))
+        if window > 0:
+            issues.append(f"enable window {window:g} mm: the lift is enabled with the pin tip inside the lug band (park_pin.switch_engagement trip; latched-out enable wants 0, Design Note 47 addendum 2 (g))")
+    else:
+        trip = band[1] + clear
+        window = max(0.0, min(band[1], tip_w) - max(band[0], trip))
+        if window > 0:
+            issues.append(f"enable trip s {trip:.2f} (lug outer s {band[1]:.2f} + {pc['clear']} {clear:g}) inside the lug band s {band[0]:.2f} to {band[1]:.2f}: enable window {window:.2f} with the tip in the lug (latched-out enable wants 0, Design Note 47 addendum 2 (g))")
+    return issues, (f"withdrawn tip {tip_w - s_out:g} outside the lug, {tip_w - s_bin:g} into the block; enable trip s {trip:.2f} "
+                    f"against the lug band s {band[0]:.2f} to {band[1]:.2f}, window {window:g}")
 
 
 def s6_14(ctx):

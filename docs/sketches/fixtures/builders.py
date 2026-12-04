@@ -1018,6 +1018,10 @@ def _s1_draw_pose(P, spec, stack, pid):
         if row.get("section"):
             _draw_section(ax, P, spec, stack, pid, row, z0, z1)
             continue
+        if row["kind"] == "strut" and row.get("ends") and f.get("plan_x"):   # 2.R redraw: the designed tube strut outline, as s1_side_poses draws it
+            import s1_side_poses
+            sc.draw(fid, Polygon(s1_side_poses._strut_outline(P, stack["poses"][pid]["vars_z_A"], row, z0, z1, f["plan_x"]), closed=True, fill=False), ax)
+            continue
         # 1.2 (b): a plan_poly row with no place (S1 r5 guide ties) spans its plan x extent
         x0, x1 = f["place"]["x"] if f.get("place") else (f["plan_x"] if f.get("plan_x") else f["depth"])
         if row["kind"] == "gear":

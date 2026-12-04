@@ -355,6 +355,68 @@ def s6_14_window():
     return _s6_14(add={"park_pin.switch_engagement": {"value": 15, "unit": "mm", "source": "planted (S6-14 B7)", "status": "ASSUMED"}})
 
 
+def s6_14_withdrawn_clear():
+    """S6-14 B8 (2.R redraw, orchestrator A.4 on Software Engineer R1s re-sign NEW 1): park_pin.switch_withdrawn_clear 40:
+    the withdrawn tip (s 286) only 12 outside the lug, the clearance branch."""
+    return _s6_14(values={"park_pin.switch_withdrawn_clear": 40})
+
+
+def s6_14_stroke():
+    """S6-14 B9 (NEW 1): park_pin.stroke 51: the withdrawn tip s 305 past the block outer face s 304."""
+    return _s6_14(values={"park_pin.stroke": 51})
+
+
+def s6_14_engagement_row():
+    """S6-14 B10 (NEW 1): the park_pin row tip drawn 5 out of the lug (plan_poly vertices 0 and 3 at lug_s_out -
+    engagement + 5): the stack engagement 15 against park_pin.engagement 20. The key alone cannot plant it: the row reads
+    the key."""
+    def mut(sp):
+        row = next(r for r in sp["features"] if r["id"] == "park_pin")
+        for i in (0, 3):
+            row["plan_poly"][0][i] = [e.replace("(park_pin.lug_s_out - park_pin.engagement)", "(park_pin.lug_s_out - park_pin.engagement + 5)") for e in row["plan_poly"][0][i]]
+    return _s6_14(mut)
+
+
+def s6_14_block_in():
+    """S6-14 B11 (NEW 1): park_pin.block_s_in 250: the block s 250 to 304 against the pin s 254 to 304 (pin not through)."""
+    return _s6_14(values={"park_pin.block_s_in": 250})
+
+
+def s6_14_trip():
+    """S6-14 B12 (NEW 1, the window expression replaced): park_pin.switch_withdrawn_clear -3: the trip s 271 inside the lug
+    band s 195 to 274 (window 3)."""
+    return _s6_14(values={"park_pin.switch_withdrawn_clear": -3})
+
+
+def s6_14_nolug():
+    """S6-14 B (2.R redraw): park_pin_lug without plan pieces (plan_poly and place removed): no lug band for the enable
+    trip; the pin-at-park branch fails with it."""
+    def mut(sp):
+        for r in sp["features"]:
+            if r["id"] == "park_pin_lug":
+                r.pop("plan_poly", None)
+                r.pop("place", None)
+    return _s6_14(spec_mut=mut)
+
+
+def s6_14_drawn_lug():
+    """S6-14 drawn half (2.R redraw, rspec 8.5 item 1): the live S6 fixture drawing with park_pin_lug removed from the
+    plan inset; the full s6_14 body reads the lug pieces before the chains (CHAIN_NEED) and fails closed."""
+    s6 = _s6()
+    return s6.s6_ctx(mutate=lambda fig, ax, *a: s6._remove(ax[s6.PLAN], "park_pin_lug"))
+
+
+def s6_4_frozen_fp():
+    """S6-4 (2.R redraw, rspec 8.5 item 1, Software Engineer FIX 5): the frozen S1 r15 and S2 r15 records without the K7 tests
+    of foot_plate_a|base_plate (either record certifies the pair: S1 alone reads clean, MEASURED)."""
+    def mut(name, rec):
+        if name.startswith(("s1_", "s2_")):
+            for c in rec.get("checks", []):
+                if c.get("id") == "K7":
+                    c["tests"] = [t for t in c.get("tests", []) if not (len(t) > 1 and t[1] == "foot_plate_a|base_plate")]
+    return _s6().s6_ctx(records=mut)
+
+
 def _s6_15(values=None):
     import checks_s6
     P = _P(values)

@@ -71,6 +71,19 @@ def _hidden_by_nearer(feats, fid):
 
 # ---------------------------------------------------------------- one pose
 
+def _strut_outline(P, names, row, z0, z1, xr):
+    """2.R redraw (Design Note 46 D9 B): projected outline of a tube strut in the xz view. A cylinder of radius
+    hanger.strut_od / 2 projects to the band of that half-width about its projected axis (top node to bottom node, the
+    row's ends); the band is cut to the row's projected extent, the plan_poly x band xr by the z band (node planes)."""
+    e = row["ends"]
+    xt = float(check_stack.eval_expr(str(e["top"][0]), P, names))
+    xb = float(check_stack.eval_expr(str(e["bottom"][0]), P, names))
+    dx, dz = xb - xt, z0 - z1
+    hw = P.get("hanger.strut_od") / 2 * math.hypot(dx, dz) / abs(dz)   # half-width of the band along a horizontal line
+    band = [(xt - hw, z1), (xt + hw, z1), (xb + hw, z0), (xb - hw, z0)]
+    return sc.clip(band, [(xr[0], z0), (xr[1], z0), (xr[1], z1), (xr[0], z1)])
+
+
 def draw_pose(P, spec, stack, pose):
     pid = pose["id"]
     pr = stack["poses"][pid]
@@ -238,6 +251,9 @@ def draw_pose(P, spec, stack, pose):
             continue
         z0, z1 = z(fid)
         f = feats[fid]
+        if row["kind"] == "strut" and row.get("ends"):   # 2.R redraw (Design Note 46 D9 B): the designed strut as its projected tube outline
+            sc.draw(fid, Polygon(_strut_outline(P, pr["vars_z_A"], row, z0, z1, f["plan_x"]), closed=True, fill=False), ax)
+            continue
         x0, x1 = f["place"]["x"] if f.get("place") else f["plan_x"]
         sc.draw_rect(ax, fid, x0, x1, z0, z1)
 

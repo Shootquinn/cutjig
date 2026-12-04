@@ -578,6 +578,8 @@ features:
     z_rule: {z_min: jackscrew.anchor_z, z_max: jackscrew.top_guide_z}
     place: {r_in: jackscrew.pitch_radius, theta: "jackscrew.angle[0]", half_width: "jackscrew.nominal / 2", footprint: round}
     label: {text: "screw pitch r", key: jackscrew.pitch_radius, fmt: ".0f"}
+    label_budget: 4096   # 2.R redraw: judged to the end of the candidate list (at 64 the placer chose unjudged candidates, K4 n2, n3, MEASURED)
+    label_angles: [35, -35, 45, -45]   # 2.R redraw: the guards, foot plates and foot bolts close every leader route within LEADER_ANGLES (unplaceable at load, MEASURED); offered after every other candidate
     label_theta: 28   # 1.4 P6 rule (l) anchor (Designer P0D section 4): off gridline y 80
     neighbours:
       - {id: nut_b, class: "N", source: "R6: screw in its nut"}
@@ -1297,7 +1299,7 @@ features:
     moves: true
   - id: hanger_90_30
     name: hanger strut
-    shape: 'steel tube strut 42.4 x 4.0 from the ring-lobe node at theta 90 (r 235) down to the stabilizer node at theta 30 (r 140), in the load and collet sector: its projected strip drawn phantom (S6 stand-in, Design Note 37 B3; M1 s15r1 S2 F4)'
+    shape: 'steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B) from the ring-lobe node at theta 90 (r 235) down to the stabilizer node at theta 30 (r 140), in the load and collet sector: its projected strip drawn phantom'
     kind: strut
     axis: null
     projection: rectangle
@@ -1310,14 +1312,14 @@ features:
         half_width: hanger.strut_od / 2
     label: null
     neighbours:
-    - {id: hanger_90_150, class: N, source: 'stand-in struts share the top node at theta 90 (node detail deferred to the designed hanger, as S6)'}
+    - {id: hanger_90_150, class: N, source: 'designed struts share the top node at theta 90 (M16 friction-grip joints, S6)'}
     - {id: back_cap, class: N, source: 'plan strip end at the bottom node r 140 touches the cap circle r 118 (0.32 mm2); in the cap z band the strut runs at r 225.9 to 235 (DERIVED from the node line), clear'}
     sense: []
     chain: []
     moves: true
   - id: hanger_90_150
     name: hanger strut
-    shape: 'steel tube strut 42.4 x 4.0 from the ring-lobe node at theta 90 (r 235) down to the stabilizer node at theta 150 (r 140), in the load and collet sector: its projected strip drawn phantom (S6 stand-in, Design Note 37 B3; M1 s15r1 S2 F4)'
+    shape: 'steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B) from the ring-lobe node at theta 90 (r 235) down to the stabilizer node at theta 150 (r 140), in the load and collet sector: its projected strip drawn phantom'
     kind: strut
     axis: null
     projection: rectangle
@@ -1330,7 +1332,7 @@ features:
         half_width: hanger.strut_od / 2
     label: null
     neighbours:
-    - {id: hanger_90_30, class: N, source: 'stand-in struts share the top node at theta 90 (node detail deferred to the designed hanger, as S6)'}
+    - {id: hanger_90_30, class: N, source: 'designed struts share the top node at theta 90 (M16 friction-grip joints, S6)'}
     - {id: back_cap, class: N, source: 'plan strip end at the bottom node r 140 touches the cap circle r 118 (0.32 mm2); in the cap z band the strut runs at r 225.9 to 235 (DERIVED from the node line), clear'}
     sense: []
     chain: []
@@ -1345,6 +1347,9 @@ features:
     z_rule: {z_min: tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2, z_max: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2}
     place: {r_in: 0, theta: 0, half_width: stabilizer.ring_od / 2, footprint: round}
     label: {text: stabilizer ring at tip +, key: stabilizer.position_above_tip, fmt: .1f, suffix: '(under drill flange)'}
+    label_side: left   # 2.R redraw: the stabilizer ring and drill head leaders cross in the right column (each passes alone, MEASURED)
+    label_budget: 4096   # 2.R redraw: judged to the end of the candidate list (at 64 the placer chose unjudged candidates, K4 n2, n3, MEASURED)
+    label_angles: [35, -35, 45, -45]   # 2.R redraw: the guards, foot plates and foot bolts close every leader route within LEADER_ANGLES (unplaceable at load, MEASURED); offered after every other candidate
     label_theta: 240   # 1.5 (c) p5f-B: leaders of the drill-axis rows at least 4 apart (K4 h)
     neighbours:
     - {id: drill_tube, class: N, source: rides on the outer barrel through the three rollers (S6 rows roller_a to _c); bore r 100 over the barrel r 76.2}
@@ -1898,6 +1903,7 @@ features:
     z_rule: {z_min: receiver_floor, z_max: drill_top}
     place: {r_in: 0, theta: 0, half_width: icd.keepout_radius, footprint: round}
     label: {text: keep-out r, key: icd.keepout_radius, fmt: .1f}
+    label_budget: 4096   # 2.R redraw: judged to the end of the candidate list (at 64 the placer chose unjudged candidates, K4 n2, n3, MEASURED)
     label_theta: 355
     neighbours:
     - {id: screw_a, class: G, g_min: 0, group: S2-a, source: 'S2-a: fixed part against the keep-out (g_min seed, gameplan detail 1.0; Designer 1.2 (a) sections 7, 10)'}
@@ -1943,6 +1949,8 @@ features:
     z_rule: {z_min: tip, z_max: head_top}
     place: {r_in: 0, theta: 0, half_width: "drill.head_od / 2", footprint: round}
     label: {text: "cutter OD ASSUMED", key: drill.head_od, fmt: ".1f", suffix: "(dotted, under back cap (PSRU housing))"}   # 1.3 P1Rf, Designer FIX D2
+    label_budget: 4096   # 2.R redraw: judged to the end of the candidate list (at 64 the placer chose unjudged candidates, K4 n2, n3, MEASURED)
+    label_angles: [35, -35, 45, -45]   # 2.R redraw: the guards, foot plates and foot bolts close every leader route within LEADER_ANGLES (unplaceable at load, MEASURED); offered after every other candidate
     label_theta: 0   # Designer M1 r1 F5
     neighbours: []
     sense: []

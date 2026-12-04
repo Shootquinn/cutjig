@@ -1641,7 +1641,7 @@ def cand_source(src):
     return str(src).split("@", 1)[0] if src else src
 
 
-def angled_candidates(ink, cands, D):
+def angled_candidates(ink, cands, D, extra=()):
     """1.4 (h) r2 (Design Notes 35 R1, placer rule; the check judges every leader by rule (l)): the candidate list with
     angled variants. Every candidate keeps its horizontal form first; then each anchor is offered with the text moved so
     the leader runs at each of LEADER_ANGLES (src suffixed '@deg'). An anchor of a default or ink source on a vertical
@@ -1675,7 +1675,10 @@ def angled_candidates(ink, cands, D):
             base += [(col, f"{src}@{g:g}", anc) for g in LEADER_ANGLES]
         else:
             angled += [(col, f"{src}@{g:g}", anc) for g in LEADER_ANGLES]
-    return base + angled
+    # 2.R redraw: a row's label_angles (deg) are offered after every other candidate, so a row without a passing
+    # LEADER_ANGLES candidate takes them and no other placement moves (S1 drill_head at load and park)
+    more = [(col, f"{src}@{g:g}", anc) for col, src, anc in cands if "@" not in src for g in extra]
+    return base + angled + more
 
 
 
@@ -1822,7 +1825,7 @@ def place_plan_labels(ax, ctx, pose, margin=True, stack_pose=None, notes=(), edg
         D_ = collinear_scale(ax)[0]
         if D_ is not None:
             for r in rows:
-                cands[r["id"]] = angled_candidates(ink_pieces(ax, own(r["id"])), cands[r["id"]], D_)
+                cands[r["id"]] = angled_candidates(ink_pieces(ax, own(r["id"])), cands[r["id"]], D_, *((tuple(r["label_angles"]),) if r.get("label_angles") else ()))
     (_, y0), (_, y1) = ax.transData.transform([(0, 0), (0, 1)])
     line = LABEL_FONTSIZE * ax.figure.dpi / 72 * LABEL_LINESPACING / abs(y1 - y0)
     gap = line * LABEL_GAP_LINES

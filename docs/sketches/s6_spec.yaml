@@ -167,16 +167,20 @@ not_drawn:
   - {part: "ear flexures (two spring-steel blades per ear)", omit: off_plane, rows: [ring_ear_a, ring_ear_b, ring_ear_c], reason: "below the inset scale, on the ears (Designer 1.5 (b) FIX 5; Topologist P6i-top R-PT: the bands of the ear rows)"}
   - {part: "anchor block c and lift motor c (S3)", omit: deferred, owner: "S3 r10 section A-A", rows: [anchor_c, liftmotor_c], reason: "in the plane inside the Axes 2 crop; drawn in S3 r10 section A-A at the S3 scale (Designer P6i-des 1.10; Topologist P6i-top R-CV rule 3)"}
   - {part: "stabilizer rollers a, b and roller carrier b (plan inset)", omit: off_plane, reason: "theta 150 past the band and theta 30 in front; carrier a is drawn beyond in Axes 2 (Topologist P6i-top R-CV)", rows: [roller_a, roller_b, roller_carrier_b]}
-  - {part: "eccentric studs a, b and carrier shoulder screws a, b", omit: off_plane, x: [["stabilizer.stud_r * cosd(stabilizer.roller_angle[0]) - stabilizer.stud_nut_af / 2", "stabilizer.stud_r * cosd(stabilizer.roller_angle[0]) + stabilizer.stud_nut_af / 2"], ["stabilizer.stud_r * cosd(stabilizer.roller_angle[1]) - stabilizer.stud_nut_af / 2", "stabilizer.stud_r * cosd(stabilizer.roller_angle[1]) + stabilizer.stud_nut_af / 2"], ["stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[1]) - stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[1])", "stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[1]) + stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[1])"], ["stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[0]) - stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[0])", "stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[0]) + stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[0])"]], reason: "studs at r stabilizer.stud_r, screws at r 106, t +-25 (Designer P2 re-check R1); a past the band, b in front (Topologist P6i-top R-PT)"}
-  - {part: "carrier c shoulder screw at x +25 and the shanks", omit: off_plane, x: [["stabilizer.carrier_screw_t - stabilizer.carrier_screw_head_d / 2", "stabilizer.carrier_screw_t + stabilizer.carrier_screw_head_d / 2"]], reason: "in front of the plane; the x -25 head is row carrier_screw_c (beyond); the shanks lie inside the carrier and ring (Designer P6j-des 1.7)"}
-  - {part: "hanger struts in front of the plane or past the band (plan inset)", omit: off_plane, rows: [hanger_90_30, hanger_330_270, hanger_330_30, hanger_210_150], reason: "judged on the centreline band (Topologist P6i-top R-ST): 90_30, 330_270, 330_30 front, 210_150 past"}
+  - {part: "eccentric studs a, b and carrier shoulder screws a, b", omit: off_plane, x: [["stabilizer.stud_r * cosd(stabilizer.roller_angle[0]) - stabilizer.stud_nut_af / 2", "stabilizer.stud_r * cosd(stabilizer.roller_angle[0]) + stabilizer.stud_nut_af / 2"], ["stabilizer.stud_r * cosd(stabilizer.roller_angle[1]) - stabilizer.stud_nut_af / 2", "stabilizer.stud_r * cosd(stabilizer.roller_angle[1]) + stabilizer.stud_nut_af / 2"], ["stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[1]) - stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[1])", "stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[1]) + stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[1])"], ["stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[0]) - stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[0])", "stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[0]) + stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[0])"]], reason: "studs at r stabilizer.stud_r, screws at r 104, t +-23 (Designer 2.R R1d 3) (Designer P2 re-check R1); a past the band, b in front (Topologist P6i-top R-PT)"}
+  - {part: "carrier c shoulder screw at x +23 and the shanks", omit: off_plane, x: [["stabilizer.carrier_screw_t - stabilizer.carrier_screw_head_d / 2", "stabilizer.carrier_screw_t + stabilizer.carrier_screw_head_d / 2"]], reason: "in front of the plane; the x -23 head is row carrier_screw_c (beyond); the shanks lie inside the carrier and ring (Designer P6j-des 1.7)"}
+  - {part: "hanger struts in front of the plane or past the band (plan inset)", omit: off_plane, rows: [hanger_330_30, hanger_210_150], reason: "330_30 in front (plan x 97 to 228), 210_150 past the band (plan x -228 to -102); drawn in the plan inset"}
+  - {part: "hanger struts cut by the plane at a node (90_30, 90_150 at the top node theta 90; 210_270, 330_270 at the bottom node theta 270)", omit: deferred, owner: "The Engineer with The Designer and The Topologist: the section form of a designed tube strut cut at its node (tube outline beyond, the cut tube end at the node, renderer depth split and HDEP check for strut outlines; 2.R redraw item to Sean)", rows: [hanger_90_30, hanger_90_150, hanger_210_270, hanger_330_270], reason: "the designed tubes (OD 48.3, Design Note 46 D9 B) reach x +19.46 / +2.65 at the node; the stand-in centreline admission retired with the stand-in; drawn in the plan inset"}
+  - {part: "foot plate c (S3)", omit: deferred, owner: "S3 r13 section A-A", rows: [foot_plate_c], reason: "on the base plate below the Axes 2 crop; cut in S3 r13"}
+  - {part: gear-guard segment 1, omit: deferred, owner: 'The Engineer (harness item, 2.R redraw): a beyond row behind sloped cut edges needs exact hidden regions; sketch_common.depth_split gives one hidden state per u column (MEASURED at the redraw: S6 8 hidden samples drawn solid, 7 visible drawn dashed; S3 10 and 3)', rows: [gear_guard_1], reason: 'the band end at theta 104.48 reaches x -42.99, inside the 60 band, behind pinion c; drawn in the plan inset'}
+  - {part: "foot bolts c (12 x M8)", omit: deferred, owner: "The Designer (base detail; Design Note 47 addendum 3 (i)); drawn in the plan inset and S2", rows: [foot_bolt_c], reason: "on the foot plate c below the Axes 2 crop"}
   - {part: "hanger clevis tabs and pins (designed hanger)", omit: deferred, owner: "values on file, Designer 2.R R1j (hanger.end_fitting, joint_bolt, clevis_cheek_t: tab 12 x 40, M16 10.9 friction-grip, cheeks 10; Design Note 47 addendum 4 (m)); rows at the drawing pass", reason: "struts drawn as tube outlines at the designed-hanger revision (Design Note 46 D9 B); node blocks drawn (Designer P6i-des 1.5); end fittings massed (hanger.end_fitting_mass 5.546 kg and hanger.top_node_mass 0.865 kg, in W)"}
   - {part: "base parts (core, collet, receiver, plate, frame)", omit: deferred, owner: "S3 r10 and S4 r3 (S6-5 reads their records)", reason: "below Axes 2; the stall-down chain reads the S3 and S4 records for the base routes"}
   - {part: 'park-pin knob, flag and pin-in switch', omit: deferred, owner: 'The Designer: values on file (park_pin.plunger, knob_d, collar, flag, switch_body, switch_cam; Designer 2.R R1s FIX 4, R1d 2, 5); rows at the drawing pass', reason: 'the pin, lug and block are drawn in the inset'}
   - {part: 'gear-guard lid, raised bays, interlock switches, return walls and end angles', omit: deferred, owner: 'The Designer: values on file (guard.lid_z_F, bay, interlock, return_wall, end_angle; Designer 2.R R1s FIX 1, 4, R1d 5); rows at the drawing pass', reason: the band segments are drawn in the inset}
   - {part: 'pad shim packs a, b, c', omit: deferred, owner: fitting at assembly (Design Note 46 addendum 2 (h); descent.pad_coplanar_tol), reason: below drawing resolution (<= 0.5 mm); the landing chains carry the shim note}
-figure_note: "Not drawn: park-pin knob, flag and pin-in switch (The Designer); gear-guard lid, raised bays, interlock switches, return walls and end angles (The Designer); pad shim packs a, b, c (fitting); pinion sets a and b (plan inset); 72 race balls and 10 flange bolts (off the plane); support-box side plates and foot bolts (The Designer); PSRU internals (Quinn 12.1 back_cap_section.png); iris, spider and spider-to-inner-barrel joint (other developer, Quinn note 7); screw a, b sets and members a, b (plan inset); nut shoulder screws and guide bearing (S3); rails, carriages and ring ears (plan inset); box tie ring and tie post c above detail T (S1); ear flexures; anchor block c and lift motor c (S3); stabilizer rollers a, b and roller carrier b (plan inset); eccentric studs a, b and carrier shoulder screws a, b; carrier c shoulder screws (The Designer); hanger struts in front of the plane or past the band (plan inset); hanger clevis tabs and pins (designed hanger); base parts (S3, S4)."   # 1.5 (d) P6b (Designer P6i-des 1.11 with the Topologist P6i-top amendments; one head per not_drawn entry, in entry order; the hatch legend is generated by the script)
-figure_note_drawn: "Hanger: six struts 48.3 x 4 (designed hanger, Design Note 46 D9 B); struts behind the plane drawn as node-to-node centrelines until the 2.R S6 drawing pass, hidden runs long-dashed"   # P9r3 (Designer r2c observation; brief item 5): drawn content, moved out of the Not drawn list; the script appends the hidden bottom node of each strut that ends behind the outer barrel (M1 s15r2 S6 F5)
+figure_note: "Not drawn: park-pin knob, flag and pin-in switch (The Designer); gear-guard lid, raised bays, interlock switches, return walls and end angles (The Designer); pad shim packs a, b, c (fitting); pinion sets a and b (plan inset); 72 race balls and 10 flange bolts (off the plane); support-box side plates and foot bolts (The Designer); PSRU internals (Quinn 12.1 back_cap_section.png); iris, spider and spider-to-inner-barrel joint (other developer, Quinn note 7); screw a, b sets and members a, b (plan inset); nut shoulder screws and guide bearing (S3); rails, carriages and ring ears (plan inset); box tie ring and tie post c above detail T (S1); ear flexures; anchor block c and lift motor c (S3); stabilizer rollers a, b and roller carrier b (plan inset); eccentric studs a, b and carrier shoulder screws a, b; carrier c shoulder screws (The Designer); hanger struts in front of the plane or past the band (plan inset); hanger struts cut by the plane at a node (deferred: section form of a tube strut); gear-guard segment 1 (deferred: renderer depth split); foot plate c (S3); foot bolts c (The Designer); hanger clevis tabs and pins (designed hanger); base parts (S3, S4)."   # 1.5 (d) P6b (Designer P6i-des 1.11 with the Topologist P6i-top amendments; one head per not_drawn entry, in entry order; the hatch legend is generated by the script)
+figure_note_drawn: "Hanger: six struts 48.3 x 4 (designed hanger, Design Note 46 D9 B), drawn as tube strips in the plan inset; Axes 2 omits them (two cross the plane at the top node, two at the bottom node: section form deferred, 2.R redraw)"   # P9r3 (Designer r2c observation; brief item 5): drawn content, moved out of the Not drawn list; the script appends the hidden bottom node of each strut that ends behind the outer barrel (M1 s15r2 S6 F5)
 
 part_list:   # detail 1 common (b): every part a shape string names, with its row or its not_drawn entry (Designer 1.5 (b) sign-off part list)
   - {part: "back cap with dowels, barrel socket, bore D141, PSRU block", row: "back_cap (sub-artists dowels, psru)"}
@@ -853,7 +857,7 @@ features:
     section_u:
     - ['-stabilizer.carrier_apex_r', '-stabilizer.carrier_r_in', tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2, tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stabilizer.carrier_thickness]
   - id: carrier_screw_c
-    name: carrier c shoulder screw head (x -25)
+    name: carrier c shoulder screw head (x -23)
     shape: 'ISO 7379 D5 / M4 fitted shoulder screw head D8 x 4.5 of carrier c at r 104, t -23 (x -23, behind the plane in the band), inverted under the stabilizer ring: drawn beyond (Designer 2.R R1d (research/sean/cr_scratch/step2_designer_rvalues.md) 3); the x +23 screw lies in front'
     kind: cylinder
     axis: Z
@@ -884,7 +888,7 @@ features:
     - {id: stabilizer_ring, class: C, g_min: 0, source: 'block bottom on the ring top face, fastened', kind: fastened}
     - {id: hanger_90_30, class: C, g_min: 0, source: bottom clevis on the block top, kind: fastened}
     - {id: hanger_330_30, class: C, g_min: 0, source: bottom clevis on the block top, kind: fastened}
-    - {id: roller_carrier_a, class: G, g_min: 5, source: 'block r 120 to the carrier r 112: 8.00 (Designer P6i-des 1.5)'}
+    - {id: roller_carrier_a, class: G, g_min: 5, source: 'block r 120 to the carrier apex r 110.3: 9.70 (Designer 2.R R1d 3; was r 112: 8.00, Designer P6i-des 1.5)'}
     sense: []
     chain: [lateral, weight]
     moves: true
@@ -906,7 +910,7 @@ features:
     - {id: stabilizer_ring, class: C, g_min: 0, source: 'block bottom on the ring top face, fastened', kind: fastened}
     - {id: hanger_90_150, class: C, g_min: 0, source: bottom clevis on the block top, kind: fastened}
     - {id: hanger_210_150, class: C, g_min: 0, source: bottom clevis on the block top, kind: fastened}
-    - {id: roller_carrier_b, class: G, g_min: 5, source: 'block r 120 to the carrier r 112: 8.00 (Designer P6i-des 1.5)'}
+    - {id: roller_carrier_b, class: G, g_min: 5, source: 'block r 120 to the carrier apex r 110.3: 9.70 (Designer 2.R R1d 3; was r 112: 8.00, Designer P6i-des 1.5)'}
     sense: []
     chain: [lateral, weight]
     moves: true
@@ -928,7 +932,7 @@ features:
     - {id: stabilizer_ring, class: C, g_min: 0, source: 'block bottom on the ring top face, fastened', kind: fastened}
     - {id: hanger_210_270, class: C, g_min: 0, source: bottom clevis on the block top, kind: fastened}
     - {id: hanger_330_270, class: C, g_min: 0, source: bottom clevis on the block top, kind: fastened}
-    - {id: roller_carrier_c, class: G, g_min: 5, source: 'block r 120 to the carrier r 112: 8.00 (Designer P6i-des 1.5)'}
+    - {id: roller_carrier_c, class: G, g_min: 5, source: 'block r 120 to the carrier apex r 110.3: 9.70 (Designer 2.R R1d 3; was r 112: 8.00, Designer P6i-des 1.5)'}
     sense: []
     chain: [lateral, weight]
     moves: true
@@ -1028,7 +1032,7 @@ features:
     sense: []
     chain: [lateral]
     moves: true
-    axes: [section_full, inset_plan]   # R-ST: beyond (centreline x <= 0 within the band)
+    axes: [inset_plan]   # 2.R redraw: the designed tube (OD 48.3) crosses the plane at its node; section form deferred (not_drawn)
     section_class: beyond
     hatch: steel
     ends:
@@ -1124,7 +1128,7 @@ features:
     sense: []
     chain: [lateral]
     moves: true
-    axes: [section_full, inset_plan]   # R-ST: beyond (centreline x <= 0 within the band)
+    axes: [inset_plan]   # 2.R redraw: the designed tube (OD 48.3) crosses the plane at its node; section form deferred (not_drawn)
     section_class: beyond
     hatch: steel
     ends:
@@ -1669,7 +1673,7 @@ features:
     keys: [pinion.motor_body, pinion.motor_length, pinion.angle, pinion.motor_class, pinion.motor_r_in, pinion.axis_above_ring_top]
     z_rule: {z_min: ring_top + pinion.axis_above_ring_top - pinion.motor_body / 2, z_max: ring_top + pinion.axis_above_ring_top + pinion.motor_body / 2}
     place: {r_in: pinion.motor_r_in, r_out: pinion.motor_r_in + pinion.motor_length, theta: 'pinion.angle[0]', half_width: pinion.motor_body / 2, footprint: radial}
-    label: {text: 'NEMA 23 (drill), frame', key: pinion.motor_body, fmt: .1f}   # 1.5 (d) P6b (Designer P6i-des 3.1)
+    label: null   # 2.R redraw: the cut hood U encloses the motor in Axes 1 and 2 (no leader route outside the hatch, K4 q1); the label moves to hood_23c (was 'NEMA 23 (drill), frame', 1.5 (d) P6b, Designer P6i-des 3.1)
     neighbours:
     - {id: support_box_c, class: C, g_min: 0, source: face on the motor plate}
     - {id: drill_coupling_c, class: G, g_min: 6, source: "face to hub end 7.00 across the 6 mm motor plate and the 1.00 gap; the shaft row spans it"}
@@ -2767,9 +2771,8 @@ features:
     sense: []
     chain: []
     moves: false
-    axes: [section_full]
-    leaders_to: [hanger_90_150]   # 1.5 (d) P6c (Designer P6j-des 1.3): one leg; a leg to 210_270 crosses u = 0 (n1) and runs along leg 0 (P6c run a)
-    stub_at: {hanger_90_150: {frac: 0.5}}   # leg end at mid-strut (Designer P6j-des 1.3)
+    axes: [inset_plan]   # 2.R redraw: the struts leave Axes 2 (not_drawn, deferred section form); the leader goes to the plan strip
+    leaders_to: [hanger_330_30]   # 2.R redraw: one leg in clear paper in the plan inset (was hanger_90_150 at the crowded top node; 1.5 (d) P6c, Designer P6j-des 1.3)
 
 # S6 checks (gameplan detail 1.5 table as rewritten at 1.5 (b): the P1 (Designer 1.5 (a) section 7) and P1S (Systems
 # Engineer 1.5 (a) section 3) sets merged, Design Note 37 A6; read by checks_s6.py at (c)). One chain evaluator serves
@@ -3129,7 +3132,7 @@ features:
     sense: []
     chain: []
     moves: true
-    axes: [inset_plan]
+    axes: [inset_plan]   # 2.R redraw: the band end at theta 104.48 reaches x -42.99, inside the 60 band; beyond piece deferred (not_drawn, renderer depth split), as S3
 
   - id: gear_guard_2
     name: gear guard segment
@@ -3195,7 +3198,12 @@ features:
     sense: []
     chain: []
     moves: true
-    axes: [inset_plan]
+    axes: [section_full, inset_plan]   # 2.R redraw: segment 2 spans the plane at theta 270, cut on the chord between 265 and 275 (as S3)
+    projection_by_axes: {section_full: rectangle, inset_plan: trapezoid}
+    section_class: cut
+    hatch: plastic
+    section_u:
+    - ['-(guard.band_r_out * cosd(5))', '-(guard.band_r_in * cosd(5))', ring_top, ring_top + guard.band_height]
 
   - id: gear_guard_3
     name: gear guard segment
@@ -3267,7 +3275,7 @@ features:
     keys: [pinion.motor_r_in, hood.r_out, pinion.angle, pinion.motor_body, pinion.axis_above_ring_top, hood.gap, hood.wall, hood.foam, hood.underside_z_S, hood.mass, hood.material]
     z_rule: {z_min: ring_top + pinion.axis_above_ring_top - pinion.motor_body / 2 - hood.gap - hood.wall, z_max: ring_top + pinion.axis_above_ring_top + pinion.motor_body / 2 + hood.gap + hood.wall}
     place: {r_in: pinion.motor_r_in, r_out: hood.r_out, theta: 'pinion.angle[0]', half_width: pinion.motor_body / 2 + hood.gap + hood.wall, footprint: radial}
-    label: null
+    label: {text: 'NEMA 23 (drill) in strike hood, frame', key: pinion.motor_body, fmt: .1f}   # 2.R redraw: the motor23_c label, moved to the enclosing cut hood
     neighbours:
     - {id: motor23_c, class: N, source: the hood envelope encloses the motor (3 gap)}
     - {id: support_box_c, class: C, g_min: 0, source: hood on the support-box motor plate, kind: fastened}
@@ -3275,6 +3283,12 @@ features:
     chain: []
     moves: true
     axes: [section, section_full]
+    section_class: cut   # 2.R redraw: the plane x = 0 holds the theta 90 radial; the U (top, outboard end, underside) is cut, the foam pad on the end is not drawn
+    hatch: steel
+    section_u:
+    - [pinion.motor_r_in, hood.r_out - hood.foam - hood.wall, ring_top + pinion.axis_above_ring_top + pinion.motor_body / 2 + hood.gap, ring_top + pinion.axis_above_ring_top + pinion.motor_body / 2 + hood.gap + hood.wall]
+    - [hood.r_out - hood.foam - hood.wall, hood.r_out - hood.foam, ring_top + pinion.axis_above_ring_top - pinion.motor_body / 2 - hood.gap - hood.wall, ring_top + pinion.axis_above_ring_top + pinion.motor_body / 2 + hood.gap + hood.wall]
+    - [pinion.motor_r_in, hood.r_out - hood.foam - hood.wall, ring_top + pinion.axis_above_ring_top - pinion.motor_body / 2 - hood.gap - hood.wall, ring_top + pinion.axis_above_ring_top - pinion.motor_body / 2 - hood.gap]
 
   - id: camera
     name: end-of-cut camera
@@ -3292,6 +3306,8 @@ features:
     chain: []
     moves: true
     axes: [section, section_full]
+    section_class: cut   # 2.R redraw: at theta 270 the plane holds the camera radial
+    hatch: plastic
 s6_checks:
   S6-1:
     name: "flange-to-cap joint"
@@ -3421,10 +3437,10 @@ s6_checks:
     parallels: [screw_b, screw_c]
     sense_forbid: {down: [anchor_bearing, nut_screws], up: ["S3-3 segment"]}
     pin: {lug: park_pin_lug, pin: park_pin, block: park_pin_block, pose: park, angle: "jackscrew.angle[1]", engagement: park_pin.engagement, stroke: park_pin.stroke, clear: park_pin.switch_withdrawn_clear}
-    rule: "park_pin_down (stall-down sense, the S3-3 segment certifiers) and park_pin_up (lifting sense: nut_screws, anchor bearing) each closed: ring, lug, pin, block, member a, bracket_anchor_a, anchor a (anchor bearing a in the up chain), screw a, nut a, housing a, ring, with screws b and c in parallel to member a through the feet and the base (Systems Engineer 2.R R1s FIX 4); no certifier of the other sense in a chain; at park (stack, z_S) the pin z band inside the lug and block z bands, the drawn engagement (lug outer s less the pin tip s) at least park_pin.engagement, the pin through the block (FIX 5); the withdrawn tip (engaged tip + stroke) at least park_pin.switch_withdrawn_clear outside the lug at every pose and inside the block; the lift-enable window with the tip in the lug band is 0 (latched-out enable, addendum 2 (g); a park_pin.switch_engagement trip leaf opens a window of its value, FIX 6)"
-    Z: "fixture from the spec (both chains lint clean and closed; pin band 12 to 28 below the ring underside inside the lug 0 to 40; engagement 20; withdrawn tip 12 outside the lug, 2 inside the block; window 0)"
-    B: ["lug link removed (continuity)", "up chain with the counterbore face certifier on nut_a|nut_housing_a (sense)", "down chain with the nut_screws certifier on nut_a|nut_housing_a (sense)", "screw_c parallel removed from park_pin_up", "lug_drop 10 (pin band below the lug)", "switch_engagement 15 trip leaf (enable window 15)"]
-    source: "Design Note 46 D6 C; Design Note 47 addendum 2 (g); Designer 2.R R0 1.4, R1d 2; Systems Engineer 2.R R1s FIX 4, 5, 6; 2.R R1b (The Engineer)"
+    rule: "park_pin_down (stall-down sense, the S3-3 segment certifiers) and park_pin_up (lifting sense: nut_screws, anchor bearing) each closed: ring, lug, pin, block, member a, bracket_anchor_a, anchor a (anchor bearing a in the up chain), screw a, nut a, housing a, ring, with screws b and c in parallel to member a through the feet and the base (Systems Engineer 2.R R1s FIX 4); no certifier of the other sense in a chain; at park (stack, z_S) the pin z band inside the lug and block z bands, the drawn engagement (lug outer s less the pin tip s) at least park_pin.engagement, the pin through the block (FIX 5); the withdrawn tip (engaged tip + stroke) at least park_pin.switch_withdrawn_clear outside the lug at every pose and inside the block; the lift-enable trip (lug outer s + park_pin.switch_withdrawn_clear; with a park_pin.switch_engagement trip leaf, lug outer s less that value) read against the park lug band: the window with the tip in the lug band is 0 (latched-out enable, addendum 2 (g); FIX 6; Software Engineer NEW 1, orchestrator A.4, 2.R redraw)"
+    Z: "fixture from the spec (both chains lint clean and closed; pin band 12 to 28 below the ring underside inside the lug 0 to 40; engagement 20; withdrawn tip 12 outside the lug, 2 inside the block; enable trip s 284 against the lug band s 195 to 274, window 0)"
+    B: ["lug link removed (continuity)", "up chain with the counterbore face certifier on nut_a|nut_housing_a (sense)", "down chain with the nut_screws certifier on nut_a|nut_housing_a (sense)", "screw_c parallel removed from park_pin_up", "lug_drop 10 (pin band below the lug)", "switch_engagement 15 trip leaf (enable window 15)", "switch_withdrawn_clear 40 (withdrawn tip inside the clearance)", "stroke 51 (withdrawn tip outside the block)", "park_pin row start +5 (engagement 15)", "block_s_in 250 (pin not through the block)", "switch_withdrawn_clear -3 (enable trip inside the lug band, window 3)"]
+    source: "Design Note 46 D6 C; Design Note 47 addendum 2 (g); Designer 2.R R0 1.4, R1d 2; Systems Engineer 2.R R1s FIX 4, 5, 6; Software Engineer 2.R R1r NEW 1; 2.R R1b and redraw (The Engineer)"
   S6-15:
     name: "roller-carrier lift-off past the struts (Design Note 47 addendum 3 (l))"
     carriers: [roller_carrier_a, roller_carrier_b, roller_carrier_c]
