@@ -577,10 +577,7 @@ features:
     keys: [jackscrew.anchor_z, jackscrew.top_guide_z, jackscrew.nominal, jackscrew.pitch_radius, jackscrew.angle]
     z_rule: {z_min: jackscrew.anchor_z, z_max: jackscrew.top_guide_z}
     place: {r_in: jackscrew.pitch_radius, theta: "jackscrew.angle[0]", half_width: "jackscrew.nominal / 2", footprint: round}
-    label: {text: "screw pitch r", key: jackscrew.pitch_radius, fmt: ".0f"}
-    label_budget: 4096   # 2.R redraw: judged to the end of the candidate list (at 64 the placer chose unjudged candidates, K4 n2, n3, MEASURED)
-    label_angles: [35, -35, 45, -45]   # 2.R redraw: the guards, foot plates and foot bolts close every leader route within LEADER_ANGLES (unplaceable at load, MEASURED); offered after every other candidate
-    label_theta: 28   # 1.4 P6 rule (l) anchor (Designer P0D section 4): off gridline y 80
+    label: null   # Design Note 49 addendum (ORCH-R, Sean 2026-12-04): dropped (K4 unplaceable at load at r15, leader crossing descent_stop_b's); the part stays drawn, the value stays in the summary; the Designer's convention restores it at the next S2 revision. label_budget 4096, label_angles and label_theta 28 (leader anchor) removed with it
     neighbours:
       - {id: nut_b, class: "N", source: "R6: screw in its nut"}
       - {id: anchor_b, class: "N", source: "R6: screw bottom in the anchor thrust bearing"}

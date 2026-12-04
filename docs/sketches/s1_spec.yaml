@@ -560,8 +560,7 @@ features:
     z_rule: {z_min: ring_bottom, z_max: ring_top}
     section: [ring.clearance_bore / 2, ring.r_base]
     depth: [-ring.r_base, ring.r_base]
-    label: {text: ring above tip, key: ring.position_above_tip, fmt: .0f}   # 1.5 (h) r2 (M1 s15r1 S1 F3): restored; the free-space placer (K4 (q)) finds its route
-    label_budget: 4096   # 2.R redraw: judged to the end of the candidate list (the designed struts; at 64 the placer chose unjudged, K4 failed, MEASURED)
+    label: null   # Design Note 49 addendum (ORCH-R, Sean 2026-12-04): dropped (K4 unplaceable at all four poses at r15); the part stays drawn, the value stays in the summary, S6 labels the ring; the Designer's convention restores it at the next S1 revision. label_budget 4096 removed with it
     neighbours:
     - {use: s1_5b_base}
     - {use: fixed_g10}
@@ -1286,8 +1285,7 @@ features:
     z_rule: {z_min: tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2, z_max: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2}
     place: {r_in: 0, theta: 0, half_width: stabilizer.ring_od / 2, footprint: round}
     section: [stabilizer.ring_id / 2, stabilizer.ring_od / 2]   # 1.5 (c) p5f-B: the bore r 100 from the existing keys, as s3_spec.yaml (the shape text r 100 to 165)
-    label: {text: "stabilizer\nring at\ntip +", key: stabilizer.position_above_tip, fmt: .1f}   # P9r3 (M1 s15r2 S1 F4; TXCL): three lines, so the white-space placer fits it 12 px clear between the keep-out line and screw a (one wrapped line pair 99 px in 127 px)
-    label_budget: 4096   # 2.R redraw: the designed struts and guards need more judged candidates (was 128)    # 1.5 (d) P6d (Designer P6k-des 1; Software Engineer value): judge calls before the judge-off choice (NP_BUDGET 64)
+    label: null   # Design Note 49 addendum (ORCH-R, Sean 2026-12-04): dropped (K4 unplaceable at load at r15); the part stays drawn, the value stays in the summary; the Designer's convention restores it at the next S1 revision. label_budget 4096 removed with it
     neighbours:
     - {use: s1_5b_base}
     - {id: drill_tube, class: N, source: rides on the outer barrel through the three rollers (S6 rows roller_a to _c); bore r 100 over the barrel r 76.2}
