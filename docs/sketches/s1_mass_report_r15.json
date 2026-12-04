@@ -1,0 +1,896 @@
+{
+ "load": {
+  "highest_drawn_z_S": 2097.4,
+  "highest_part": "top_tie_plate",
+  "margin": -97.40000000000009,
+  "mass_kg": 190.95531387834896,
+  "W_kg": 82.5082,
+  "com_z_S": 1196.1742163035442,
+  "frame_top_z_S": 2097.4,
+  "tip_force_frame_top_N": 271.51453001838814,
+  "tip_force_at_com_N": 476.0799618473435,
+  "ring_bottom_z_S": 1860.3400000000001,
+  "ring_top_z_S": 1872.3400000000001,
+  "items": [
+   [
+    "drill (steel PSRU)",
+    35.16,
+    1484.09,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "ring",
+    2.97,
+    1866.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "support boxes x3",
+    3.252,
+    1952.37,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "NEMA 23 x3",
+    3.0,
+    1916.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "NEMA 17 (iris) x3",
+    1.05,
+    2008.25,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "drill pinions x3",
+    1.5,
+    1916.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "iris pinions x3",
+    1.5,
+    2008.25,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "nuts x3",
+    0.42,
+    1866.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "rail carriages x3",
+    0.6,
+    1866.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "stub shafts x6",
+    0.248,
+    1916.34,
+    "W, overlay ASSUMED (drill set)"
+   ],
+   [
+    "stub shafts (iris set)",
+    0.248,
+    2008.25,
+    "W, overlay ASSUMED (iris set)"
+   ],
+   [
+    "bronze bushings x12",
+    0.06,
+    1916.34,
+    "W, overlay ASSUMED (drill set)"
+   ],
+   [
+    "bronze bushings (iris set)",
+    0.06,
+    2008.25,
+    "W, overlay ASSUMED (iris set)"
+   ],
+   [
+    "jaw couplings x6",
+    0.15,
+    1916.34,
+    "W, overlay ASSUMED (drill set)"
+   ],
+   [
+    "jaw couplings (iris set)",
+    0.15,
+    2008.25,
+    "W, overlay ASSUMED (iris set)"
+   ],
+   [
+    "stabilizer ring",
+    4.371,
+    1108.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "hanger (hexapod, six struts 48.3 x 4)",
+    19.678,
+    1499.34,
+    "W, overlay DERIVED (Design Note 46 D9 B)"
+   ],
+   [
+    "hanger end fittings (six struts, 12 friction-grip ends)",
+    5.546,
+    1499.34,
+    "W, overlay DERIVED (Designer 2.R R1j)"
+   ],
+   [
+    "hanger top-node blocks and clevis cheeks",
+    0.865,
+    1850.34,
+    "W, overlay DERIVED (Designer 2.R R1j)"
+   ],
+   [
+    "park pin lug",
+    0.42,
+    1840.34,
+    "W, overlay ASSUMED (Designer 2.R R0 1.4)"
+   ],
+   [
+    "gear guard band and lid",
+    0.8,
+    1932.34,
+    "W, overlay ASSUMED (Designer 2.R R0)"
+   ],
+   [
+    "NEMA 23 strike hood",
+    0.31,
+    1916.34,
+    "W, overlay ASSUMED (Designer 2.R R0 1.6)"
+   ],
+   [
+    "end-of-cut camera",
+    0.15,
+    1083.34,
+    "W, overlay ASSUMED (Designer 2.R R0 1.9)"
+   ],
+   [
+    "0.75 m core",
+    15.6,
+    536.17,
+    "params DERIVED (d 105)"
+   ],
+   [
+    "base frame 30-6060",
+    8.234,
+    30.0,
+    "DERIVED (frame.members, catalog kg/m)"
+   ],
+   [
+    "base plate",
+    12.686,
+    66.0,
+    "DERIVED, aluminium ASSUMED"
+   ],
+   [
+    "steel-tube columns x3",
+    41.472,
+    1064.7,
+    "DERIVED (60 x 60 tube, wall and steel ASSUMED)"
+   ],
+   [
+    "box tie ring",
+    16.85,
+    2072.4,
+    "overlay (Designer, DERIVED)"
+   ],
+   [
+    "Tr14x3 screws x3",
+    3.263,
+    1485.5,
+    "DERIVED (d jackscrew.nominal), steel ASSUMED"
+   ],
+   [
+    "NEMA 17 (lift) x3",
+    1.05,
+    975.5,
+    "overlay ASSUMED"
+   ],
+   [
+    "descent pad sets x3",
+    3.36,
+    1059.49,
+    "fixed, overlay ASSUMED (Designer 2.R R0)"
+   ],
+   [
+    "foot plates x2 (members a, b)",
+    2.968,
+    77.0,
+    "fixed, overlay DERIVED (Design Note 47 addendum (a))"
+   ],
+   [
+    "foot plate c (member c, bridging the notch)",
+    2.245,
+    77.0,
+    "fixed, overlay DERIVED (Design Note 47 addendum 3 (i))"
+   ],
+   [
+    "park pin block, pin, plunger, switch",
+    0.57,
+    1840.34,
+    "fixed, overlay ASSUMED (Designer 2.R R0 1.4)"
+   ],
+   [
+    "coupling sleeves x3",
+    0.15,
+    1017.5,
+    "fixed, overlay ASSUMED (Designer 2.R R0 1.7)"
+   ]
+  ]
+ },
+ "start": {
+  "highest_drawn_z_S": 2097.4,
+  "highest_part": "top_tie_plate",
+  "margin": -97.40000000000009,
+  "mass_kg": 190.95531387834896,
+  "W_kg": 82.5082,
+  "com_z_S": 1137.3710504112692,
+  "frame_top_z_S": 2097.4,
+  "tip_force_frame_top_N": 271.51453001838814,
+  "tip_force_at_com_N": 500.69374902293094,
+  "ring_bottom_z_S": 1735.3400000000001,
+  "ring_top_z_S": 1747.3400000000001,
+  "items": [
+   [
+    "drill (steel PSRU)",
+    35.16,
+    1359.09,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "ring",
+    2.97,
+    1741.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "support boxes x3",
+    3.252,
+    1827.37,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "NEMA 23 x3",
+    3.0,
+    1791.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "NEMA 17 (iris) x3",
+    1.05,
+    1883.25,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "drill pinions x3",
+    1.5,
+    1791.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "iris pinions x3",
+    1.5,
+    1883.25,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "nuts x3",
+    0.42,
+    1741.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "rail carriages x3",
+    0.6,
+    1741.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "stub shafts x6",
+    0.248,
+    1791.34,
+    "W, overlay ASSUMED (drill set)"
+   ],
+   [
+    "stub shafts (iris set)",
+    0.248,
+    1883.25,
+    "W, overlay ASSUMED (iris set)"
+   ],
+   [
+    "bronze bushings x12",
+    0.06,
+    1791.34,
+    "W, overlay ASSUMED (drill set)"
+   ],
+   [
+    "bronze bushings (iris set)",
+    0.06,
+    1883.25,
+    "W, overlay ASSUMED (iris set)"
+   ],
+   [
+    "jaw couplings x6",
+    0.15,
+    1791.34,
+    "W, overlay ASSUMED (drill set)"
+   ],
+   [
+    "jaw couplings (iris set)",
+    0.15,
+    1883.25,
+    "W, overlay ASSUMED (iris set)"
+   ],
+   [
+    "stabilizer ring",
+    4.371,
+    983.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "hanger (hexapod, six struts 48.3 x 4)",
+    19.678,
+    1374.34,
+    "W, overlay DERIVED (Design Note 46 D9 B)"
+   ],
+   [
+    "hanger end fittings (six struts, 12 friction-grip ends)",
+    5.546,
+    1374.34,
+    "W, overlay DERIVED (Designer 2.R R1j)"
+   ],
+   [
+    "hanger top-node blocks and clevis cheeks",
+    0.865,
+    1725.34,
+    "W, overlay DERIVED (Designer 2.R R1j)"
+   ],
+   [
+    "park pin lug",
+    0.42,
+    1715.34,
+    "W, overlay ASSUMED (Designer 2.R R0 1.4)"
+   ],
+   [
+    "gear guard band and lid",
+    0.8,
+    1807.34,
+    "W, overlay ASSUMED (Designer 2.R R0)"
+   ],
+   [
+    "NEMA 23 strike hood",
+    0.31,
+    1791.34,
+    "W, overlay ASSUMED (Designer 2.R R0 1.6)"
+   ],
+   [
+    "end-of-cut camera",
+    0.15,
+    958.34,
+    "W, overlay ASSUMED (Designer 2.R R0 1.9)"
+   ],
+   [
+    "0.75 m core",
+    15.6,
+    477.5,
+    "params DERIVED (d 105)"
+   ],
+   [
+    "base frame 30-6060",
+    8.234,
+    30.0,
+    "DERIVED (frame.members, catalog kg/m)"
+   ],
+   [
+    "base plate",
+    12.686,
+    66.0,
+    "DERIVED, aluminium ASSUMED"
+   ],
+   [
+    "steel-tube columns x3",
+    41.472,
+    1064.7,
+    "DERIVED (60 x 60 tube, wall and steel ASSUMED)"
+   ],
+   [
+    "box tie ring",
+    16.85,
+    2072.4,
+    "overlay (Designer, DERIVED)"
+   ],
+   [
+    "Tr14x3 screws x3",
+    3.263,
+    1485.5,
+    "DERIVED (d jackscrew.nominal), steel ASSUMED"
+   ],
+   [
+    "NEMA 17 (lift) x3",
+    1.05,
+    975.5,
+    "overlay ASSUMED"
+   ],
+   [
+    "descent pad sets x3",
+    3.36,
+    1059.49,
+    "fixed, overlay ASSUMED (Designer 2.R R0)"
+   ],
+   [
+    "foot plates x2 (members a, b)",
+    2.968,
+    77.0,
+    "fixed, overlay DERIVED (Design Note 47 addendum (a))"
+   ],
+   [
+    "foot plate c (member c, bridging the notch)",
+    2.245,
+    77.0,
+    "fixed, overlay DERIVED (Design Note 47 addendum 3 (i))"
+   ],
+   [
+    "park pin block, pin, plunger, switch",
+    0.57,
+    1840.34,
+    "fixed, overlay ASSUMED (Designer 2.R R0 1.4)"
+   ],
+   [
+    "coupling sleeves x3",
+    0.15,
+    1017.5,
+    "fixed, overlay ASSUMED (Designer 2.R R0 1.7)"
+   ]
+  ]
+ },
+ "capture_end": {
+  "highest_drawn_z_S": 2097.4,
+  "highest_part": "top_tie_plate",
+  "margin": -97.40000000000009,
+  "mass_kg": 190.95531387834896,
+  "W_kg": 82.5082,
+  "com_z_S": 856.5182743834388,
+  "frame_top_z_S": 2097.4,
+  "tip_force_frame_top_N": 271.51453001838814,
+  "tip_force_at_com_N": 664.8714829470525,
+  "ring_bottom_z_S": 1085.34,
+  "ring_top_z_S": 1097.34,
+  "items": [
+   [
+    "drill (steel PSRU)",
+    35.16,
+    709.09,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "ring",
+    2.97,
+    1091.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "support boxes x3",
+    3.252,
+    1177.37,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "NEMA 23 x3",
+    3.0,
+    1141.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "NEMA 17 (iris) x3",
+    1.05,
+    1233.25,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "drill pinions x3",
+    1.5,
+    1141.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "iris pinions x3",
+    1.5,
+    1233.25,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "nuts x3",
+    0.42,
+    1091.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "rail carriages x3",
+    0.6,
+    1091.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "stub shafts x6",
+    0.248,
+    1141.34,
+    "W, overlay ASSUMED (drill set)"
+   ],
+   [
+    "stub shafts (iris set)",
+    0.248,
+    1233.25,
+    "W, overlay ASSUMED (iris set)"
+   ],
+   [
+    "bronze bushings x12",
+    0.06,
+    1141.34,
+    "W, overlay ASSUMED (drill set)"
+   ],
+   [
+    "bronze bushings (iris set)",
+    0.06,
+    1233.25,
+    "W, overlay ASSUMED (iris set)"
+   ],
+   [
+    "jaw couplings x6",
+    0.15,
+    1141.34,
+    "W, overlay ASSUMED (drill set)"
+   ],
+   [
+    "jaw couplings (iris set)",
+    0.15,
+    1233.25,
+    "W, overlay ASSUMED (iris set)"
+   ],
+   [
+    "stabilizer ring",
+    4.371,
+    333.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "hanger (hexapod, six struts 48.3 x 4)",
+    19.678,
+    724.34,
+    "W, overlay DERIVED (Design Note 46 D9 B)"
+   ],
+   [
+    "hanger end fittings (six struts, 12 friction-grip ends)",
+    5.546,
+    724.34,
+    "W, overlay DERIVED (Designer 2.R R1j)"
+   ],
+   [
+    "hanger top-node blocks and clevis cheeks",
+    0.865,
+    1075.34,
+    "W, overlay DERIVED (Designer 2.R R1j)"
+   ],
+   [
+    "park pin lug",
+    0.42,
+    1065.34,
+    "W, overlay ASSUMED (Designer 2.R R0 1.4)"
+   ],
+   [
+    "gear guard band and lid",
+    0.8,
+    1157.34,
+    "W, overlay ASSUMED (Designer 2.R R0)"
+   ],
+   [
+    "NEMA 23 strike hood",
+    0.31,
+    1141.34,
+    "W, overlay ASSUMED (Designer 2.R R0 1.6)"
+   ],
+   [
+    "end-of-cut camera",
+    0.15,
+    308.34,
+    "W, overlay ASSUMED (Designer 2.R R0 1.9)"
+   ],
+   [
+    "0.75 m core",
+    15.6,
+    477.5,
+    "params DERIVED (d 105)"
+   ],
+   [
+    "base frame 30-6060",
+    8.234,
+    30.0,
+    "DERIVED (frame.members, catalog kg/m)"
+   ],
+   [
+    "base plate",
+    12.686,
+    66.0,
+    "DERIVED, aluminium ASSUMED"
+   ],
+   [
+    "steel-tube columns x3",
+    41.472,
+    1064.7,
+    "DERIVED (60 x 60 tube, wall and steel ASSUMED)"
+   ],
+   [
+    "box tie ring",
+    16.85,
+    2072.4,
+    "overlay (Designer, DERIVED)"
+   ],
+   [
+    "Tr14x3 screws x3",
+    3.263,
+    1485.5,
+    "DERIVED (d jackscrew.nominal), steel ASSUMED"
+   ],
+   [
+    "NEMA 17 (lift) x3",
+    1.05,
+    975.5,
+    "overlay ASSUMED"
+   ],
+   [
+    "descent pad sets x3",
+    3.36,
+    1059.49,
+    "fixed, overlay ASSUMED (Designer 2.R R0)"
+   ],
+   [
+    "foot plates x2 (members a, b)",
+    2.968,
+    77.0,
+    "fixed, overlay DERIVED (Design Note 47 addendum (a))"
+   ],
+   [
+    "foot plate c (member c, bridging the notch)",
+    2.245,
+    77.0,
+    "fixed, overlay DERIVED (Design Note 47 addendum 3 (i))"
+   ],
+   [
+    "park pin block, pin, plunger, switch",
+    0.57,
+    1840.34,
+    "fixed, overlay ASSUMED (Designer 2.R R0 1.4)"
+   ],
+   [
+    "coupling sleeves x3",
+    0.15,
+    1017.5,
+    "fixed, overlay ASSUMED (Designer 2.R R0 1.7)"
+   ]
+  ]
+ },
+ "park": {
+  "highest_drawn_z_S": 2097.4,
+  "highest_part": "top_tie_plate",
+  "margin": -97.40000000000009,
+  "mass_kg": 175.35531387834897,
+  "W_kg": 82.5082,
+  "com_z_S": 1254.8896640799262,
+  "frame_top_z_S": 2097.4,
+  "tip_force_frame_top_N": 249.33328466700078,
+  "tip_force_at_com_N": 416.73116468290533,
+  "ring_bottom_z_S": 1860.3400000000001,
+  "ring_top_z_S": 1872.3400000000001,
+  "items": [
+   [
+    "drill (steel PSRU)",
+    35.16,
+    1484.09,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "ring",
+    2.97,
+    1866.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "support boxes x3",
+    3.252,
+    1952.37,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "NEMA 23 x3",
+    3.0,
+    1916.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "NEMA 17 (iris) x3",
+    1.05,
+    2008.25,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "drill pinions x3",
+    1.5,
+    1916.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "iris pinions x3",
+    1.5,
+    2008.25,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "nuts x3",
+    0.42,
+    1866.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "rail carriages x3",
+    0.6,
+    1866.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "stub shafts x6",
+    0.248,
+    1916.34,
+    "W, overlay ASSUMED (drill set)"
+   ],
+   [
+    "stub shafts (iris set)",
+    0.248,
+    2008.25,
+    "W, overlay ASSUMED (iris set)"
+   ],
+   [
+    "bronze bushings x12",
+    0.06,
+    1916.34,
+    "W, overlay ASSUMED (drill set)"
+   ],
+   [
+    "bronze bushings (iris set)",
+    0.06,
+    2008.25,
+    "W, overlay ASSUMED (iris set)"
+   ],
+   [
+    "jaw couplings x6",
+    0.15,
+    1916.34,
+    "W, overlay ASSUMED (drill set)"
+   ],
+   [
+    "jaw couplings (iris set)",
+    0.15,
+    2008.25,
+    "W, overlay ASSUMED (iris set)"
+   ],
+   [
+    "stabilizer ring",
+    4.371,
+    1108.34,
+    "W, overlay ASSUMED"
+   ],
+   [
+    "hanger (hexapod, six struts 48.3 x 4)",
+    19.678,
+    1499.34,
+    "W, overlay DERIVED (Design Note 46 D9 B)"
+   ],
+   [
+    "hanger end fittings (six struts, 12 friction-grip ends)",
+    5.546,
+    1499.34,
+    "W, overlay DERIVED (Designer 2.R R1j)"
+   ],
+   [
+    "hanger top-node blocks and clevis cheeks",
+    0.865,
+    1850.34,
+    "W, overlay DERIVED (Designer 2.R R1j)"
+   ],
+   [
+    "park pin lug",
+    0.42,
+    1840.34,
+    "W, overlay ASSUMED (Designer 2.R R0 1.4)"
+   ],
+   [
+    "gear guard band and lid",
+    0.8,
+    1932.34,
+    "W, overlay ASSUMED (Designer 2.R R0)"
+   ],
+   [
+    "NEMA 23 strike hood",
+    0.31,
+    1916.34,
+    "W, overlay ASSUMED (Designer 2.R R0 1.6)"
+   ],
+   [
+    "end-of-cut camera",
+    0.15,
+    1083.34,
+    "W, overlay ASSUMED (Designer 2.R R0 1.9)"
+   ],
+   [
+    "base frame 30-6060",
+    8.234,
+    30.0,
+    "DERIVED (frame.members, catalog kg/m)"
+   ],
+   [
+    "base plate",
+    12.686,
+    66.0,
+    "DERIVED, aluminium ASSUMED"
+   ],
+   [
+    "steel-tube columns x3",
+    41.472,
+    1064.7,
+    "DERIVED (60 x 60 tube, wall and steel ASSUMED)"
+   ],
+   [
+    "box tie ring",
+    16.85,
+    2072.4,
+    "overlay (Designer, DERIVED)"
+   ],
+   [
+    "Tr14x3 screws x3",
+    3.263,
+    1485.5,
+    "DERIVED (d jackscrew.nominal), steel ASSUMED"
+   ],
+   [
+    "NEMA 17 (lift) x3",
+    1.05,
+    975.5,
+    "overlay ASSUMED"
+   ],
+   [
+    "descent pad sets x3",
+    3.36,
+    1059.49,
+    "fixed, overlay ASSUMED (Designer 2.R R0)"
+   ],
+   [
+    "foot plates x2 (members a, b)",
+    2.968,
+    77.0,
+    "fixed, overlay DERIVED (Design Note 47 addendum (a))"
+   ],
+   [
+    "foot plate c (member c, bridging the notch)",
+    2.245,
+    77.0,
+    "fixed, overlay DERIVED (Design Note 47 addendum 3 (i))"
+   ],
+   [
+    "park pin block, pin, plunger, switch",
+    0.57,
+    1840.34,
+    "fixed, overlay ASSUMED (Designer 2.R R0 1.4)"
+   ],
+   [
+    "coupling sleeves x3",
+    0.15,
+    1017.5,
+    "fixed, overlay ASSUMED (Designer 2.R R0 1.7)"
+   ]
+  ]
+ }
+}

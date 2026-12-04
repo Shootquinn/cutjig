@@ -23423,5 +23423,6 @@
   "certifiers": []
  },
  "accepted_note": "Design Notes 43 (STOP M2, Sean 2026-12-02)",
- "accepted_at": "2026-12-02T21:02:52"
+ "accepted_at": "2026-12-02T21:02:52",
+ "superseded_by": 13
 }
