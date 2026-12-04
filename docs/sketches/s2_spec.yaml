@@ -822,7 +822,7 @@ features:
 
   - id: descent_stop
     name: descent stop
-    shape: metal descent-stop pad, radial r 200 to 215 x 40 at frame_upper.stop_pad_theta 176 (one pad, Sean STOP S2-A, Design Notes 27; Design Note 37 C3 with the addendum after P2r), metal hatch, under the ring rim; post below it (row descent_stop_post) on the two-piece arm descent_arm
+    shape: metal descent-stop pad, radial r 200 to 215 x 40 at frame_upper.stop_pad_theta 176 (pad a of three, Design Note 46 D5 B; Design Note 37 C3 with the addendum after P2r), metal hatch, under the ring rim; post below it (row descent_stop_post) on the two-piece arm descent_arm
     kind: prism
     axis: null
     projection: rectangle
@@ -830,7 +830,7 @@ features:
     label_budget: 4096
     z_rule: {z_min: ring_bottom_low - stop.pad_thickness, z_max: ring_bottom_low}
     place: {r_in: frame_upper.stop_pad_r_in, r_out: frame_upper.stop_pad_r_out, theta: frame_upper.stop_pad_theta, half_width: frame_upper.stop_pad_width / 2, footprint: radial}
-    label: {text: descent stop (one pad) r, key: frame_upper.stop_pad_r_in, fmt: .0f, suffix: '(dashed, under ring structure)'}   # 1.5 (c) p5f-B
+    label: {text: descent stop pad r, key: frame_upper.stop_pad_r_in, fmt: .0f, suffix: '(dashed, under ring structure)'}   # 1.5 (c) p5f-B
     label_with: [descent_stop_post]   # P9b (Designer r2 inputs R1): equal footprint, one ink for K4
     label_side: left
     label_theta: 150
@@ -842,7 +842,7 @@ features:
 
   - id: descent_stop_b
     name: descent stop
-    shape: metal descent-stop pad, radial r 200 to 215 x 40 at descent.pad_theta[0] 176 (one pad, Sean STOP S2-A, Design Notes 27; Design Note 37 C3 with the addendum after P2r), metal hatch, under the ring rim; post below it (row descent_stop_post_b) on the two-piece arm descent_arm_b (member b set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)
+    shape: metal descent-stop pad, radial r 200 to 215 x 40 at descent.pad_theta[0] 4 (pad b, member b; Design Note 46 D5 B; Design Note 37 C3 with the addendum after P2r), metal hatch, under the ring rim; post below it (row descent_stop_post_b) on the two-piece arm descent_arm_b (member b set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)
     kind: prism
     axis: null
     projection: rectangle
@@ -850,7 +850,7 @@ features:
     label_budget: 4096
     z_rule: {z_min: ring_bottom_low - stop.pad_thickness, z_max: ring_bottom_low}
     place: {r_in: frame_upper.stop_pad_r_in, r_out: frame_upper.stop_pad_r_out, theta: "descent.pad_theta[0]", half_width: frame_upper.stop_pad_width / 2, footprint: radial}
-    label: {text: descent stop (one pad) r, key: frame_upper.stop_pad_r_in, fmt: .0f, suffix: '(dashed, under ring structure)'}   # 1.5 (c) p5f-B
+    label: {text: descent stop pad r, key: frame_upper.stop_pad_r_in, fmt: .0f, suffix: '(dashed, under ring structure)'}   # 1.5 (c) p5f-B
     label_with: [descent_stop_post_b]   # P9b (Designer r2 inputs R1): equal footprint, one ink for K4
     label_side: left
     label_theta: 150
@@ -862,7 +862,7 @@ features:
 
   - id: descent_stop_c
     name: descent stop
-    shape: metal descent-stop pad, radial r 200 to 215 x 40 at descent.pad_theta[2] 176 (one pad, Sean STOP S2-A, Design Notes 27; Design Note 37 C3 with the addendum after P2r), metal hatch, under the ring rim; post below it (row descent_stop_post_c) on the two-piece arm descent_arm_c (member c set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)
+    shape: metal descent-stop pad, radial r 200 to 215 x 40 at descent.pad_theta[2] 296 (pad c, member c; Design Note 46 D5 B; Design Note 37 C3 with the addendum after P2r), metal hatch, under the ring rim; post below it (row descent_stop_post_c) on the two-piece arm descent_arm_c (member c set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)
     kind: prism
     axis: null
     projection: rectangle
@@ -870,7 +870,7 @@ features:
     label_budget: 4096
     z_rule: {z_min: ring_bottom_low - stop.pad_thickness, z_max: ring_bottom_low}
     place: {r_in: frame_upper.stop_pad_r_in, r_out: frame_upper.stop_pad_r_out, theta: "descent.pad_theta[2]", half_width: frame_upper.stop_pad_width / 2, footprint: radial}
-    label: {text: descent stop (one pad) r, key: frame_upper.stop_pad_r_in, fmt: .0f, suffix: '(dashed, under ring structure)'}   # 1.5 (c) p5f-B
+    label: {text: descent stop pad r, key: frame_upper.stop_pad_r_in, fmt: .0f, suffix: '(dashed, under ring structure)'}   # 1.5 (c) p5f-B
     label_with: [descent_stop_post_c]   # P9b (Designer r2 inputs R1): equal footprint, one ink for K4
     label_side: left
     label_theta: 150
@@ -1300,6 +1300,8 @@ features:
   - id: hanger_90_30
     name: hanger strut
     shape: 'steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B) from the ring-lobe node at theta 90 (r 235) down to the stabilizer node at theta 30 (r 140), in the load and collet sector: its projected strip drawn phantom'
+    plan_style: phantom   # 2.R R4 (S2 M1 r15 F1): the legend's phantom brown, drawn out of the renderer
+    phantom_reason: designed strut overhead in the load sector (ring underside to the stabilizer node), drawn in the legend phantom brown so the reader finds it (S2 M1 r15 F1)
     kind: strut
     axis: null
     projection: rectangle
@@ -1320,6 +1322,8 @@ features:
   - id: hanger_90_150
     name: hanger strut
     shape: 'steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B) from the ring-lobe node at theta 90 (r 235) down to the stabilizer node at theta 150 (r 140), in the load and collet sector: its projected strip drawn phantom'
+    plan_style: phantom   # 2.R R4 (S2 M1 r15 F1): the legend's phantom brown, drawn out of the renderer
+    phantom_reason: designed strut overhead in the load sector (ring underside to the stabilizer node), drawn in the legend phantom brown so the reader finds it (S2 M1 r15 F1)
     kind: strut
     axis: null
     projection: rectangle
@@ -2237,13 +2241,16 @@ features:
     shape: steel lug under the ring at member a, L-shaped in plan, hanging leg s 195 to 274, t -40 to -60, 40 below the ring underside; foot 15 thick under the ring widened to t -80 over s 195 to 225; 2 x M8 countersunk from below at (s 205, t -52) and (205, -70); the strip is drawn at the full lug depth (member-a frame, -t the clockwise face; Designer 2.R R1d 2, Loftsman 2.R R1s FIX LF2R-3); D16.5 pin hole across s at t -50 (Design Note 46 D6 C; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.4)
     kind: prism
     axis: null
-    projection: polygon
+    projection: rectangle   # 2.R R4 (Topologist R3 FIX 1): the L in plan drawn as two convex rectangles, leg and foot (PLANCVX)
     keys: [jackscrew.angle, park_pin.lug_s_in, park_pin.lug_s_out, park_pin.lug_t_in, park_pin.lug_t_out, park_pin.lug_leg_t_out, park_pin.lug_foot_s_out, park_pin.lug_drop, park_pin.lug_foot, park_pin.hole_d, park_pin.lug_mass]
     z_rule: {z_min: ring_bottom - park_pin.lug_drop, z_max: ring_bottom}
     plan_poly:
+    # 2.R R4 (Topologist FIX 1): two convex pieces, leg and foot (plan pieces are convex, K2 PLANCVX)
     - - ['(park_pin.lug_s_in) * cosd(jackscrew.angle[1]) - (park_pin.lug_t_in) * sind(jackscrew.angle[1])', '(park_pin.lug_s_in) * sind(jackscrew.angle[1]) + (park_pin.lug_t_in) * cosd(jackscrew.angle[1])']
       - ['(park_pin.lug_s_out) * cosd(jackscrew.angle[1]) - (park_pin.lug_t_in) * sind(jackscrew.angle[1])', '(park_pin.lug_s_out) * sind(jackscrew.angle[1]) + (park_pin.lug_t_in) * cosd(jackscrew.angle[1])']
       - ['(park_pin.lug_s_out) * cosd(jackscrew.angle[1]) - (park_pin.lug_leg_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_s_out) * sind(jackscrew.angle[1]) + (park_pin.lug_leg_t_out) * cosd(jackscrew.angle[1])']
+      - ['(park_pin.lug_s_in) * cosd(jackscrew.angle[1]) - (park_pin.lug_leg_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_s_in) * sind(jackscrew.angle[1]) + (park_pin.lug_leg_t_out) * cosd(jackscrew.angle[1])']
+    - - ['(park_pin.lug_s_in) * cosd(jackscrew.angle[1]) - (park_pin.lug_leg_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_s_in) * sind(jackscrew.angle[1]) + (park_pin.lug_leg_t_out) * cosd(jackscrew.angle[1])']
       - ['(park_pin.lug_foot_s_out) * cosd(jackscrew.angle[1]) - (park_pin.lug_leg_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_foot_s_out) * sind(jackscrew.angle[1]) + (park_pin.lug_leg_t_out) * cosd(jackscrew.angle[1])']
       - ['(park_pin.lug_foot_s_out) * cosd(jackscrew.angle[1]) - (park_pin.lug_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_foot_s_out) * sind(jackscrew.angle[1]) + (park_pin.lug_t_out) * cosd(jackscrew.angle[1])']
       - ['(park_pin.lug_s_in) * cosd(jackscrew.angle[1]) - (park_pin.lug_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_s_in) * sind(jackscrew.angle[1]) + (park_pin.lug_t_out) * cosd(jackscrew.angle[1])']

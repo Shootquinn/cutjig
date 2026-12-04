@@ -92,7 +92,7 @@ def _style_visible(row):
         return {"fill": True, "facecolor": BRASS, "edgecolor": "k", "linewidth": 0.5, "zorder": Z_ON_RING}
     if fid in ("guide_member", "guide_member_b"):
         return {"fill": True, "facecolor": DARK, "edgecolor": "k", "zorder": Z_FIXED + Z_RING + 1}
-    if row.get("plan_style") == "stand_in":   # p9ides: S6 stand-in struts in plan, phantom brown
+    if row.get("plan_style") in sc.PHANTOM_STYLES:   # p9ides: S6 stand-in struts in plan, phantom brown; 2.R R4 (M1 r15 F1): plan_style phantom
         return {"edgecolor": sc.STAND_IN_COLOR, "linestyle": sc.PHANTOM, "linewidth": 1, "zorder": Z_FIXED + Z_RING + 1}
     if fid in ("guide_tie_a", "guide_tie_b"):   # Step 2 stand-in: phantom line, brown (1.3 P1Rf, Designer FIX D3)
         return {"edgecolor": sc.STAND_IN_COLOR, "linestyle": sc.PHANTOM, "linewidth": 1, "zorder": Z_FIXED + Z_RING + 1}

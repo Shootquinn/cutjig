@@ -481,9 +481,8 @@ def _face_of(ctx, link, x, y):
 
 
 def _strut_issue(ctx, sid):
-    """A hanger strut closed at both nodes: the drawn line in Axes section_full (or the plan strip in the inset when the
-    strut is drawn in the inset only) runs from the top node (ends.top: ring underside) to the bottom node (ends.bottom:
-    node-block top); each drawn end equals the spec end (u = plan y, z_S) within TOL_Z."""
+    """A hanger strut closed at both nodes: drawn in the plan inset only, its inset strip equal to the spec plan_poly
+    strip (R-ST); a strut in section_full is refused (2.R R4, Software Engineer R3 FIX 3: no tube section form)."""
     row = _rows(ctx).get(sid)
     if not row or not row.get("ends"):
         return f"{sid}: spec error, strut row without ends"
@@ -501,21 +500,9 @@ def _strut_issue(ctx, sid):
         if want_p and got_p and all(any(sc.poly_match(g, list(w)) for g in got_p) for w in want_p):
             return None
         return f"{sid}: inset strip ({len(got_p)} piece(s)) differs from the spec plan_poly strip ({len(want_p)}) (omitted from section_full, R-ST)"
-    try:
-        ax, _ = _ax(ctx, FULL_AXES)
-    except (Absent, Content):
-        return f"{sid}: Axes section_full absent"
-    lines = [sc.artist_polys(a)[0] for a in sc.tagged(ax).get(sid, []) if isinstance(a, Line2D)]
-    if not lines:
-        return f"{sid}: strut not drawn (section_full)"
-    for ln in lines:
-        e0, e1 = ln[0], ln[-1]
-        ok = all(min(math.dist(e, w) for e in (e0, e1)) <= sc.TOL_Z for w in want)
-        if ok:
-            return None
-    got = ", ".join(f"({ln[0][0]:.2f}, {ln[0][1]:.2f}) to ({ln[-1][0]:.2f}, {ln[-1][1]:.2f})" for ln in lines)
-    return (f"{sid}: drawn {got} does not run from the top node ({want[0][0]:.2f}, {want[0][1]:.2f}) to the bottom node "
-            f"({want[1][0]:.2f}, {want[1][1]:.2f}) (u, z_S)")
+    # 2.R R4 (Software Engineer R3 FIX 3): the section_full Line2D branch (the stand-in centreline run node to node) is
+    # retired; a strut row in section_full has no tube section form yet (R2 item 4.2) and is refused
+    return f"{sid}: strut in section_full has no tube section form (R2 item 4.2)"
 
 
 def _node_issue(ctx, sid):
@@ -1303,8 +1290,8 @@ def s6_13(ctx):
 def s6_14_spec_issues(spec, P, stack=None):
     """2.R R1s S6-14 spec half (no drawing read; Systems Engineer FIX 4, 5, 6): both park-pin chains lint clean and closed,
     screws b and c in parallel in each, no certifier of the other load sense; the pin links at park (stack); the withdrawn
-    tip outside the lug by the switch clearance and inside the block; the enable trip (lug outer s from the park stack +
-    park_pin.switch_withdrawn_clear) outside the lug band, window 0."""
+    tip outside the drawn lug (and the key lug_s_out) by the switch clearance and inside the block; the enable trip from
+    park_pin.lug_s_out + park_pin.switch_withdrawn_clear against the drawn lug band from the park stack, window 0 (2.R R4)."""
     c = spec["s6_checks"]["S6-14"]
     chains = spec.get("chains") or {}
     issues = []
@@ -1334,32 +1321,34 @@ def s6_14_spec_issues(spec, P, stack=None):
     tip_in = s_out - float(P.get(pc["engagement"]))
     tip_w = tip_in + float(P.get(pc["stroke"]))
     clear = float(P.get(pc["clear"]))
-    if tip_w - s_out < clear - sc.TOL_Z:
-        issues.append(f"withdrawn tip s {tip_w:g} only {tip_w - s_out:g} outside the lug (s {s_out:g}), want {pc['clear']} {clear:g}")
-    if tip_w > s_bout or tip_w < s_bin:
-        issues.append(f"withdrawn tip s {tip_w:g} outside the block s {s_bin:g} to {s_bout:g}")
-    # enable trip against the lug band (2.R redraw, orchestrator A.4 on Software Engineer R1s re-sign NEW 1): the trip s is
-    # the lug outer s read from the park stack (the lug as drawn) plus park_pin.switch_withdrawn_clear; the window is the
-    # tip travel inside the lug band [lug s_min, lug s_max] at which the enable is closed. A retired switch_engagement
-    # leaf, when present, is read as a trip inside the lug by its value (R1s FIX 6).
+    # the drawn lug band at park (2.R R4, Software Engineer R3 FIX 1, orchestrator A.4 (A)): read from the park stack
     ang = float(check_stack.eval_expr(str(pc.get("angle", "jackscrew.angle[1]")), P, {}))
     flug = stack["poses"].get(pc.get("pose", "park"), {}).get("features", {}).get(pc["lug"])
     band = _s_extent(flug, ang) if flug else None
+    lug_out = max(band[1], s_out) if band is not None else s_out   # the withdrawn tip clears the drawn lug and the key
+    if tip_w - lug_out < clear - sc.TOL_Z:
+        issues.append(f"withdrawn tip s {tip_w:g} only {tip_w - lug_out:g} outside the lug (drawn outer s {lug_out:g}), want {pc['clear']} {clear:g}")
+    if tip_w > s_bout or tip_w < s_bin:
+        issues.append(f"withdrawn tip s {tip_w:g} outside the block s {s_bin:g} to {s_bout:g}")
     if band is None:
         issues.append(f"enable trip: {pc['lug']} has no plan pieces at park (no lug band to read the trip against)")
         return issues, f"withdrawn tip {tip_w - s_out:g} outside the lug, {tip_w - s_bin:g} into the block; no lug band"
+    # enable trip (2.R R4, Software Engineer R3 FIX 1): set from the key, park_pin.lug_s_out + park_pin.switch_withdrawn_clear
+    # (the switch is set to the key), held against the drawn lug band [s_min, s_max] from the park stack; the window is the
+    # tip travel inside the drawn band at which the enable is closed. A retired switch_engagement leaf, when present, is read
+    # as a trip inside the key lug outer s by its value (R1s FIX 6).
     if P.has("park_pin.switch_engagement"):
-        trip = band[1] - float(P.get("park_pin.switch_engagement"))
+        trip = s_out - float(P.get("park_pin.switch_engagement"))
         window = max(0.0, min(band[1], tip_w) - max(band[0], trip))
         if window > 0:
             issues.append(f"enable window {window:g} mm: the lift is enabled with the pin tip inside the lug band (park_pin.switch_engagement trip; latched-out enable wants 0, Design Note 47 addendum 2 (g))")
     else:
-        trip = band[1] + clear
+        trip = s_out + clear
         window = max(0.0, min(band[1], tip_w) - max(band[0], trip))
         if window > 0:
-            issues.append(f"enable trip s {trip:.2f} (lug outer s {band[1]:.2f} + {pc['clear']} {clear:g}) inside the lug band s {band[0]:.2f} to {band[1]:.2f}: enable window {window:.2f} with the tip in the lug (latched-out enable wants 0, Design Note 47 addendum 2 (g))")
-    return issues, (f"withdrawn tip {tip_w - s_out:g} outside the lug, {tip_w - s_bin:g} into the block; enable trip s {trip:.2f} "
-                    f"against the lug band s {band[0]:.2f} to {band[1]:.2f}, window {window:g}")
+            issues.append(f"enable trip s {trip:.2f} (park_pin.lug_s_out {s_out:.2f} + {pc['clear']} {clear:g}) inside the drawn lug band s {band[0]:.2f} to {band[1]:.2f}: enable window {window:.2f} with the tip in the lug (latched-out enable wants 0, Design Note 47 addendum 2 (g))")
+    return issues, (f"withdrawn tip {tip_w - lug_out:g} outside the drawn lug, {tip_w - s_bin:g} into the block; enable trip s {trip:.2f} "
+                    f"(park_pin.lug_s_out + {pc['clear']}) against the drawn lug band s {band[0]:.2f} to {band[1]:.2f}, window {window:g}")
 
 
 def s6_14(ctx):
@@ -1556,8 +1545,9 @@ def reported(ctx):
         put("s6_frame_sway", None, f"guide model failed: {type(e).__name__}: {e}")
     oh = P.get("stock.on_hand") if P.has("stock.on_hand") else None
     lens = [v for d in (oh if isinstance(oh, list) else []) for k, v in (d.items() if isinstance(d, dict) else []) if "length" in str(k) and isinstance(v, (int, float))]
-    put("s6_members_stock", f"columns a, b {P.get('frame_upper.top_tie_z') - P.get('base.plate_thickness'):.2f} and c {P.get('frame_upper.top_tie_z'):.2f} long ({P.get('frame_upper.member_material')}); box tie ring {P.get('frame_upper.tie_box_mass'):g} kg; on-hand stock longest {max(lens) if lens else 'n/a'}; columns {2 * (P.get('frame_upper.top_tie_z') - P.get('base.plate_thickness')) + P.get('frame_upper.top_tie_z'):.2f} from one 6 m length, three 60 x 60 x 4 stubs 40 long from a second length or offcut",   # P9b (Loftsman FIX 6, Designer-signed)
-        "frame_upper.top_tie_z, base.plate_thickness, member_material, tie_box_mass; params stock.on_hand")
+    _col = P.get('frame_upper.top_tie_z') - P.get('base.plate_thickness') - P.get('frame_upper.foot_plate_thickness')   # 2.R R4 (Loftsman LF2RX-2): each tube on its foot plate
+    put("s6_members_stock", f"columns a, b, c {_col:.2f} long each, on the foot plates ({P.get('frame_upper.member_material')}); box tie ring {P.get('frame_upper.tie_box_mass'):g} kg; on-hand stock longest {max(lens) if lens else 'n/a'}; columns {3 * _col:.2f} from one 6 m length, three 60 x 60 x 4 stubs 40 long from a second length or offcut",   # P9b (Loftsman FIX 6, Designer-signed)
+        "frame_upper.top_tie_z, base.plate_thickness, frame_upper.foot_plate_thickness, member_material, tie_box_mass; params stock.on_hand")
     # needs_drawing items
     drawn = bool(ctx.figs) and bool(_maybe(ctx, "pinion_c", SECTION_AXES))
     if drawn:

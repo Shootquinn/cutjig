@@ -22,6 +22,7 @@ import matplotlib
 matplotlib.use("Agg")
 import numpy as np  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.colors as mcolors  # noqa: E402
 from matplotlib.backends.backend_agg import FigureCanvasAgg  # noqa: E402
 from matplotlib.collections import Collection, LineCollection  # noqa: E402
 from matplotlib.figure import Figure  # noqa: E402
@@ -1387,7 +1388,7 @@ def row_visibility(ctx, ax, pose):
     plan_style stand_in row (drawn in its own convention line, out of the renderer) counts as visible ink."""
     cc = cover_context(ctx, ax, pose)
     states = plan_cover_states(ctx, ax, pose)
-    stand_in = {r["id"] for r in ctx.spec.get("features", []) if r.get("plan_style") == "stand_in"}
+    stand_in = {r["id"] for r in ctx.spec.get("features", []) if r.get("plan_style") in PHANTOM_STYLES}
     out = {}
     for a, (fid, st, by, op) in states.items():
         hid, sol = out.get(fid, (True, []))
@@ -3233,6 +3234,17 @@ PRED_TARGET = {"below": "of", "above": "of", "clears_above": "of", "top_within":
 
 
 FRAME_VALUES = ("radial",)   # sense `frame` values a predicate may carry (outboard radial form, plan_xy only: TP1.2-1)
+PHANTOM_STYLES = ("stand_in", "phantom")   # 2.R R4 (S2 M1 r15 F1): plan_style phantom, a designed overhead strut drawn in the
+# legend's phantom brown out of the renderer as the stand-in style is; it states phantom_reason in place of stand_in_owner
+PHANTOM_COLOUR_LINT = True   # 2.R R4: a phantom-style row is drawn in sc.STAND_IN_COLOR, phantom line (PHC); False is pre-R4
+def _dash_of(a_or_ls):
+    """The unscaled dash pattern of an artist or a line style (offset, dashes); solid reads (0, None)."""
+    if hasattr(a_or_ls, "_unscaled_dash_pattern"):
+        return tuple(map(str, a_or_ls._unscaled_dash_pattern))
+    from matplotlib.lines import _get_dash_pattern
+    return tuple(map(str, _get_dash_pattern(a_or_ls)))
+
+
 STAND_IN_OWNER = re.compile(r"\bStep\s+\d+(?:\.\d+)?\b|\b[Ss][1-6]\b")   # TP1.2-18: a Step id or a sketch id
 
 
@@ -3406,6 +3418,29 @@ def k7_relief_issues(spec):
     return out
 
 
+PLAN_CONVEX_LINT = True   # 2.R R4 (Topologist FIX 1, PLANCVX): every plan_poly piece is convex (the plan K7 path, min_distance,
+# _inside and the K8 plan extents read the pieces as convex); groove rows are measured as simple polygons and are exempt.
+# False is the pre-R4 code (PLANCVX-B by deletion)
+
+
+def plan_convex_issues(spec, stack):
+    """K2 premise lint (2.R R4, Topologist FIX 1): a plan_poly piece of three or more vertices that is not convex, at any
+    pose, outside the groove rows."""
+    if not PLAN_CONVEX_LINT or not stack:
+        return []
+    groove = groove_rows(spec.get("features"))
+    out, seen = [], set()
+    for pose, pv in (stack.get("poses") or {}).items():
+        for rid, rec in (pv.get("features") or {}).items():
+            if rid in groove:
+                continue
+            for i, pc in enumerate(rec.get("plan_pieces") or []):
+                if len(pc) >= 4 and not is_convex(pc) and (rid, i) not in seen:
+                    seen.add((rid, i))
+                    out.append(f"{rid} plan piece {i} not convex at {pose} ({len(pc)} vertices; split it in the spec, PLANCVX)")
+    return out
+
+
 def k2(ctx):
     P, issues = ctx.P, []
     for k in spec_keys(ctx.spec):
@@ -3433,6 +3468,7 @@ def k2(ctx):
         if leaf.get("status") == "DECLARED" and not CITATION.search(str(leaf.get("source") or "")):
             issues.append(f"overlay {k}: DECLARED without [CP §n, mm:ss] or [DN23]")
     issues += k7_relief_issues(ctx.spec)
+    issues += plan_convex_issues(ctx.spec, getattr(ctx, "stack", None))   # a K2 fixture context may carry no stack (K7R)
     expr_issues, n_expr = expr_agreement_issues(P)
     issues += expr_issues
     n = len(P.overlay)
@@ -6524,8 +6560,8 @@ def zero_area_issue(row, a, rows=None):
     kind = row.get("kind")
     if kind in NO_AREA_KINDS:
         return None
-    if kind == "strut" and row.get("stand_in") and isinstance(a, Line2D):   # Designer 1.5 (c) R1 (co-signed Topologist P5f3)
-        return stand_in_issue(row, a, rows)
+    # 2.R R4 (Software Engineer R3 FIX 2): the stand-in centreline admission (stand_in_issue) retired with the stand-in
+    # (S6-12 refuses stand_in fields on the designed struts, S6-7 refuses a strut in section_full); K5SI controls retired
     if not isinstance(a, Patch):   # Topologist P0T FIX 1 (c): a line under a part row's own id draws no area
         return f"{type(a).__name__} on a {kind} row draws no area (TP1.1-9)"
     t = least_thickness(a)
@@ -8283,7 +8319,7 @@ def _cover_shapes(covers):
 
 
 def _rendered_rows(ctx, pose):
-    return [r for r in ctx.spec.get("features", []) if applies(r, pose) and _measurable(r) and r.get("plan_style") != "stand_in"]
+    return [r for r in ctx.spec.get("features", []) if applies(r, pose) and _measurable(r) and r.get("plan_style") not in PHANTOM_STYLES]
 
 
 def render_plan(ctx, ax, pose):
@@ -8395,6 +8431,18 @@ def cover_issues(ctx, ax, pose, rows_list):
                 out.append(f"{pose}/{fid} cover: spec error, stand_in_owner {owner!r} names no Step id (Step 2) or sketch id (S3, s1 to s6) (TP1.2-18)")
             else:
                 exempt.add(fid)
+        elif r.get("plan_style") == "phantom":   # 2.R R4: designed overhead strut drawn phantom (S2 hanger_90_30, 90_150)
+            if not str(r.get("phantom_reason") or "").strip():
+                out.append(f"{pose}/{fid} cover: spec error, plan_style phantom without phantom_reason")
+            else:
+                exempt.add(fid)
+        if r.get("plan_style") in PHANTOM_STYLES and PHANTOM_COLOUR_LINT:   # PHC: the legend colour, read from the artists
+            for a in tagged(ax).get(fid, []):
+                ec = a.get_color() if isinstance(a, Line2D) else a.get_edgecolor()
+                ls = a.get_linestyle()
+                if mcolors.to_hex(ec) != STAND_IN_COLOR or _dash_of(a) != _dash_of(PHANTOM):
+                    out.append(f"{pose}/{fid} cover: phantom-style row drawn {mcolors.to_hex(ec)} {ls!r}, not the legend phantom brown {STAND_IN_COLOR} (PHC)")
+                    break
     solid_arts = {}
     for r in cc["rows"]:
         for a in cc["drawn"].get(r["id"], []):
@@ -8525,8 +8573,9 @@ def k8(ctx):
             issues.append(f"{pose}: axis inverted (x {ax.xaxis_inverted()}, y {ax.yaxis_inverted()})")
         if ctx.stack is not None:
             issues += depth_issues(ctx, ax, pose)   # P9b (Topologist P9i-top 4): section convention (3) by depth
-            issues += strut_px_issues(ctx, ax, pose)   # P9r4 (Design Note 41 R1): strut hidden run in pixels (HDPX)
-            issues += node_issues(ctx, ax, pose)   # P9b (Topologist P9i-top 5): strut node on a drawn partner line
+            # 2.R R4 (Software Engineer R3 FIX 2): strut_px_issues (HDPX) and node_issues (NODE) on section_full stand-in
+            # centrelines retired; no strut reaches section_full (S6-7 FIX 3) and no stand-in field survives S6-12
+            issues += side_hidden_issues(ctx, ax, pose)   # 2.R R4 (S1 M1 r15 F1): side hidden lines by depth (SIDEHID)
         for fid, row in rows.items():
             if not applies(row, pose) or row.get("body_out"):   # 1.5 (c) P5f2 (Designer N1): body not drawn in this Axes
                 continue
@@ -9653,6 +9702,312 @@ def side_visible_extent(ax, fid):
                 continue
             xs.append(p[0])
     return (min(xs), max(xs)) if xs else None
+
+
+
+# ======================================================================== side hidden lines by depth (2.R R4)
+# 2.R R4 (S1 M1 r15 F1, orchestrator A.4 (E); section convention (3) by depth in a side view). The spec lists the rows whose
+# crossings are drawn by depth (spec field side_hidden_rows: the six hanger struts and descent arm b in S1). For a listed
+# row L and every other drawn row O whose closed outlines overlap L's in the view, the front depth (viewer at -Y, a
+# smaller y is nearer) of each at a point (x, z) of the overlap is: a strut (kind strut with ends) the near surface of its
+# tube, the horizontal section of the cylinder at z (an ellipse about the axis point, semi-axes R / |u_z| along the axis
+# plan direction and R across it); any other row side_front (a round footprint its circle front, else its depth band low
+# end). Renderer (side_hidden_render): the overlap, grown by SIDEHID_MARGIN, is cut in SIDEHID_COL columns sampled every
+# SIDEHID_COL in z; where O is nearer by more than SIDEHID_TOL the cell is hidden for L, where L is nearer it is hidden
+# for O. Each solid patch of a row with hidden cells keeps its style outside them (clip) and a dashed unfilled copy draws
+# its edges inside them (the side_restack form). Check (SIDEHID, K8 side): every edge sample of a solid or dashed patch of
+# L or O inside both closed outlines, whose depth order is the same over the SIDEHID_PROBE neighbourhood, is drawn solid
+# where its row is nearer and dashed where it is farther; a farther sample drawn solid or a nearer one drawn dashed is an
+# issue (one per pose, pair and kind).
+
+SIDE_HIDDEN = True       # renderer; False is the pre-R4 drawing (SIDEHID-B)
+SIDEHID_CHECK = True     # check; False deletes it (SIDEHID-PRE)
+SIDEHID_COL = 1.0        # mm: column width and z sample step of the renderer cells
+SIDEHID_MARGIN = 1.5     # mm: the overlap is grown by this before it is cut in cells (a row's own edge lies inside)
+SIDEHID_TOL = 0.5        # mm: depth difference below which neither row hides the other
+SIDEHID_PROBE = 2.5      # mm: neighbourhood over which the check needs one depth order
+SIDEHID_STEP = 1.0       # mm: check edge sample step
+
+
+def _sh_strut(P, names, row, feat):
+    """(T, B, R) of a strut row in a side view: top and bottom node points (x, y, z_S) and the tube radius, or None."""
+    import check_stack as _cs
+    e = row.get("ends") or {}
+    if row.get("kind") != "strut" or not e.get("top") or not e.get("bottom") or "z_min" not in (feat or {}):
+        return None
+    ev = lambda s: float(_cs.eval_expr(str(s), P, names))  # noqa: E731
+    T = (ev(e["top"][0]), ev(e["top"][1]), float(feat["z_max"]))
+    B = (ev(e["bottom"][0]), ev(e["bottom"][1]), float(feat["z_min"]))
+    return T, B, P.get("hanger.strut_od") / 2
+
+
+def _sh_strut_front(sg, x, z):
+    (xt, yt, zt), (xb, yb, zb), R = sg
+    t = min(1.0, max(0.0, (zt - z) / (zt - zb))) if abs(zt - zb) > 1e-9 else 0.0
+    cx, cy = xt + (xb - xt) * t, yt + (yb - yt) * t
+    d = (xb - xt, yb - yt, zb - zt)
+    L = math.sqrt(d[0] ** 2 + d[1] ** 2 + d[2] ** 2)
+    hl = math.hypot(d[0], d[1])
+    if hl < 1e-9:
+        return cy - R
+    hx, hy = d[0] / hl, d[1] / hl
+    A, Bm = R / max(abs(d[2]) / L, 1e-9), R
+    a1, b1 = A * hx, -Bm * hy
+    K = math.hypot(a1, b1)
+    dl = math.atan2(b1, a1)
+    s = min(1.0, max(-1.0, (x - cx) / K)) if K > 1e-12 else 0.0
+    ys = []
+    for sg_ in (1, -1):
+        ph = dl + sg_ * math.acos(s)
+        ys.append(cy + A * math.cos(ph) * hy + Bm * math.sin(ph) * hx)
+    return min(ys)
+
+
+def _sh_front_fn(P, names, row, feat):
+    sg = _sh_strut(P, names, row, feat)
+    if sg is not None:
+        return lambda x, z: _sh_strut_front(sg, x, z)
+    return lambda x, z: side_front(row, feat, x)
+
+
+def _sh_patches(ax, fid):
+    """Solid or dashed closed patches drawn under row fid (renderer hidden copies excluded)."""
+    out = []
+    for g, arts in tagged(ax).items():
+        if g != fid and not g.startswith(fid + ":"):
+            continue
+        for a in arts:
+            if isinstance(a, Patch) and not isinstance(a, FancyArrowPatch) and not getattr(a, "_sc_hidden_copy", False) and a.get_visible():
+                out.append(a)
+    return out
+
+
+def _sh_grow(q, m):
+    """Convex piece offset outward by m (each edge line moved out by m, adjacent lines intersected; a corner sharper than
+    SIDEHID_MITER is mitred at m x SIDEHID_MITER)."""
+    q = ccw([tuple(v) for v in q])
+    n = len(q)
+    lines = []
+    for i in range(n):
+        (x0, y0), (x1, y1) = q[i], q[(i + 1) % n]
+        dx, dy = x1 - x0, y1 - y0
+        L = math.hypot(dx, dy)
+        if L < 1e-12:
+            continue
+        nx, ny = dy / L, -dx / L   # outward normal of a counter-clockwise ring
+        lines.append(((x0 + nx * m, y0 + ny * m), (dx / L, dy / L)))
+    out = []
+    k = len(lines)
+    for i in range(k):
+        (p0, d0), (p1, d1) = lines[i - 1], lines[i]
+        den = d0[0] * d1[1] - d0[1] * d1[0]
+        if abs(den) < 1e-12:
+            out.append(p1)
+            continue
+        t = ((p1[0] - p0[0]) * d1[1] - (p1[1] - p0[1]) * d1[0]) / den
+        v = (p0[0] + d0[0] * t, p0[1] + d0[1] * t)
+        if math.dist(v, p1) > m * SIDEHID_MITER:
+            v = (p1[0] - d1[0] * m, p1[1] - d1[1] * m)
+        out.append(v)
+    return out
+
+
+SIDEHID_MITER = 4.0
+
+
+def _sh_pairs(spec, ax, feats):
+    """[(L id, O id)] with overlapping closed outlines in ax, L in side_hidden_rows, O any other drawn area row."""
+    rows = {r["id"]: r for r in spec.get("features", [])}
+    listed = [i for i in spec.get("side_hidden_rows") or [] if i in feats and i in rows]
+    others = [g for g in tagged(ax) if g in rows and g in feats and not rows[g].get("reference") and rows[g].get("kind") not in NO_AREA_KINDS]
+    polys = {g: [q for a in _sh_patches(ax, g) for q in artist_polys(a) if len(q) >= 3] for g in set(listed) | set(others)}
+    out = []
+    for L in listed:
+        for O in others:
+            if O == L or (O in listed and listed.index(O) < listed.index(L)):
+                continue
+            if any(overlap_area(p, q) > TOL_AREA for p in polys[L] for q in polys[O]):
+                out.append((L, O))
+    return out, rows, polys
+
+
+def side_hidden_cells(spec, ax, feats, P, names):
+    """{row id: [cell rectangles hidden for it]} over the listed pairs (see the block comment)."""
+    pairs, rows, polys = _sh_pairs(spec, ax, feats)
+    hid = {}
+    for L, O in pairs:
+        fL, fO = _sh_front_fn(P, names, rows[L], feats[L]), _sh_front_fn(P, names, rows[O], feats[O])
+        for p in polys[L]:
+            for q in polys[O]:
+                if overlap_area(p, q) <= TOL_AREA:
+                    continue
+                ov = clip(_sh_grow(p, SIDEHID_MARGIN), _sh_grow(q, SIDEHID_MARGIN))
+                if len(ov) < 3:
+                    continue
+                x0, x1 = min(v[0] for v in ov), max(v[0] for v in ov)
+                w = SIDEHID_COL
+                n = max(1, int(math.ceil((x1 - x0) / w)))
+                for k in range(n):
+                    xa, xb = x0 + k * w, min(x1, x0 + (k + 1) * w)
+                    xm = (xa + xb) / 2
+                    zs = _vertical_cut(ov, xm)
+                    if zs is None:
+                        continue
+                    za, zb = zs
+                    m = max(1, int(math.ceil((zb - za) / w)))
+                    run, start = None, za
+                    for j in range(m + 1):
+                        z = za + (zb - za) * min(j, m) / m if j < m else zb
+                        zc = za + (zb - za) * (j + 0.5) / m if j < m else None
+                        st = None
+                        if zc is not None:
+                            dL, dO = fL(xm, zc), fO(xm, zc)
+                            st = None if dL is None or dO is None or abs(dL - dO) <= SIDEHID_TOL else (O if dL < dO else L)
+                        if st != run or j == m:
+                            if run is not None:
+                                hid.setdefault(run, []).append([(xa, start), (xb, start), (xb, z), (xa, z)])
+                            run, start = st, z
+    return hid
+
+
+def _vertical_cut(poly, x):
+    zs = []
+    n = len(poly)
+    for i in range(n):
+        (x0, y0), (x1, y1) = poly[i], poly[(i + 1) % n]
+        if (x0 - x) * (x1 - x) <= 0 and abs(x1 - x0) > 1e-12:
+            zs.append(y0 + (y1 - y0) * (x - x0) / (x1 - x0))
+        elif abs(x1 - x0) <= 1e-12 and abs(x0 - x) < 1e-12:
+            zs += [y0, y1]
+    return (min(zs), max(zs)) if len(zs) >= 2 else None
+
+
+def side_hidden_render(spec, ax, feats, P, names):
+    """Renderer (see the block comment). Returns {row id: number of patches split}."""
+    if not SIDE_HIDDEN or not spec.get("side_hidden_rows"):
+        return {}
+    hid = side_hidden_cells(spec, ax, feats, P, names)
+    out = {}
+    for fid, cells in hid.items():
+        for o in _sh_patches(ax, fid):
+            if not _solid(o):
+                continue
+            oq = [q for q in artist_polys(o) if len(q) >= 3]
+            mine = [c for c in cells if any(overlap_area(c, q) > 0 for q in oq)]
+            if not mine:
+                continue
+            x0, x1, y0, y1 = bbox(oq + mine)
+            box = (x0 - RENDER_MARGIN, x1 + RENDER_MARGIN, y0 - RENDER_MARGIN, y1 + RENDER_MARGIN)
+            h, v = region_split([[c] for c in mine], box)
+            old = drawn_region(o)
+            if old is not None:   # a side_restack clip already on the patch: both regions cut by it
+                op = [list(map(tuple, q)) for q in old.polys] + [list(t) for t in old.traps]
+                h = [r for t in h for c in op for r in [clip(t, c)] if len(r) >= 3]
+                v = [r for t in v for c in op for r in [clip(t, c)] if len(r) >= 3]
+            cp = _patch_copy(o)
+            cp.set_edgecolor(o.get_edgecolor())
+            cp.set_linewidth(o.get_linewidth())
+            cp.set_linestyle("--")
+            cp.set_fill(False)
+            cp.set_hatch(None)
+            cp.set_zorder(o.get_zorder())
+            cp._sc_hidden_copy = True
+            o.set_clip_path(region_path(v), ax.transData)
+            draw(o.get_gid(), cp, ax)
+            cp.set_clip_path(region_path(h), ax.transData)
+            kids = ax._children
+            kids.remove(cp)
+            kids.insert(kids.index(o) + 1, cp)
+            out[fid] = out.get(fid, 0) + 1
+    return out
+
+
+def side_hidden_issues(ctx, ax, pose):
+    """SIDEHID check (see the block comment) on one side figure, on a drawing of record (a figure built by a sketch
+    script, ctx.script_paths set, as the text rules (i)): a fixture figure drawn without the renderer is a plant for
+    another rule (R4 selection: K8-Z5, K8-B15 to B28 fired on the builders' S1 drawing)."""
+    sp_ = getattr(ctx, "script_paths", None) or getattr(getattr(ctx, "parent", None), "script_paths", None)
+    if not SIDEHID_CHECK or not sp_ or ctx.view not in SIDE_VIEWS or ctx.stack is None or not ctx.spec.get("side_hidden_rows"):
+        return []
+    pv = ctx.stack["poses"].get(pose) or {}
+    feats, names = pv.get("features") or {}, pv.get("vars_z_A") or {}
+    pairs, rows, polys = _sh_pairs(ctx.spec, ax, feats)
+    out = []
+    t_ = tagged(ax)
+
+    def drawn_state(fid, p):
+        sol = dsh = False
+        for g, arts in t_.items():
+            if g != fid and not g.startswith(fid + ":"):
+                continue
+            for a in arts:
+                if not isinstance(a, Patch) or isinstance(a, FancyArrowPatch) or not a.get_visible():
+                    continue
+                reg = drawn_region(a)
+                if reg is not None and not reg.contains(p):
+                    continue
+                if not any(_pt_in_or_on(p, q) for q in artist_polys(a) if len(q) >= 3):
+                    continue
+                if _solid(a):
+                    sol = True
+                else:
+                    dsh = True
+        return sol, dsh
+    partners = {}
+    for L, O in pairs:
+        partners.setdefault(L, set()).add(O)
+        partners.setdefault(O, set()).add(L)
+    front = {g: _sh_front_fn(ctx.P, names, rows[g], feats[g]) for g in partners}
+    for me in sorted(partners):
+        bad = {"hidden drawn solid": [], "visible drawn dashed": []}
+        for a in _sh_patches(ax, me):
+            if getattr(a, "_sc_hidden_copy", False):
+                continue
+            for p in _edge_samples(a, SIDEHID_STEP):
+                hidden_by, clear, unsure = [], 0, False
+                for o in partners[me]:
+                    if not any(_pt_in_or_on(p, q) for q in polys[o]):
+                        if any(min(_pt_seg(p, u, v) for u, v in _edges(q)) < SIDEHID_PROBE for q in polys[o]):
+                            unsure = True   # within the renderer margin of a partner from outside
+                            break
+                        continue
+                    if _near_edge(p, polys[o], SIDEHID_PROBE):
+                        unsure = True
+                        break
+                    ords = set()
+                    for dx, dz in ((0, 0), (SIDEHID_PROBE, 0), (-SIDEHID_PROBE, 0), (0, SIDEHID_PROBE), (0, -SIDEHID_PROBE)):
+                        q_ = (p[0] + dx, p[1] + dz)
+                        dm, do = front[me](*q_), front[o](*q_)
+                        ords.add(None if dm is None or do is None or abs(dm - do) <= SIDEHID_TOL else (me if dm < do else o))
+                    if len(ords) != 1 or None in ords:
+                        unsure = True
+                        break
+                    if ords.pop() == o:
+                        hidden_by.append(o)
+                    else:
+                        clear += 1
+                if unsure or (not hidden_by and not clear):
+                    continue
+                sol, dsh = drawn_state(me, p)
+                if hidden_by and sol:
+                    bad["hidden drawn solid"].append((p, hidden_by[0]))
+                elif not hidden_by and dsh and not sol:
+                    bad["visible drawn dashed"].append((p, None))
+        for k, v in bad.items():
+            if v:
+                p, by = v[0]
+                out.append(f"{pose}/{me}: {len(v)} edge sample(s) {k} (side depth, SIDEHID; e.g. at ({p[0]:.2f}, {p[1]:.2f})"
+                           + (f" behind {by})" if by else ")"))
+    return out
+
+
+def _pt_in_or_on(p, q, eps=0.05):
+    return _inside(p, q) or min(_pt_seg(p, a, b) for a, b in _edges(q)) <= eps
+
+
+def _near_edge(p, qs, d):
+    """True when p lies within d of the boundary of the union's pieces it is inside (the outline's own edge band)."""
+    return all(min(_pt_seg(p, a, b) for a, b in _edges(q)) < d for q in qs if _pt_in_or_on(p, q))
 
 
 def side_extent_issues(ctx):

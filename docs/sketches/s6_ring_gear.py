@@ -122,7 +122,8 @@ def draw_section_row(ax, pz, row):
     if kind == "arrow":
         _arrow(ax, fid, (0, z0), (0, z1))
         return
-    if kind == "strut":   # stand-in: node-to-node centreline (Designer 1.5 (c) re-check R1, sc.stand_in_issue)
+    if kind == "strut":   # 2.R R4: a strut row with section_full in its axes is refused by S6-7 (no tube section form,
+        # R2 item 4.2); the retired stand-in centreline is drawn for it so S6-7 and K5 read the refusal on the figure
         e = row["ends"]
         pts = [(pz.ev(e[k][1]), pz.zs(e[k][2])) for k in ("top", "bottom")]
         sc.draw(fid, Line2D([p[0] for p in pts], [p[1] for p in pts], color="k", linewidth=1), ax)

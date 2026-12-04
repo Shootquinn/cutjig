@@ -202,6 +202,9 @@ def draw_subs(ax, aid, P, spec, stack, pid, skip=()):
             sc.draw(f"{fid}:pin", Circle((0.0, _zs(P, stack, pid, pn["z"])), _ev(P, stack, pid, pn["d"]) / 2, fill=False), ax)
 
 
+RING_DISK = False   # 2.R R4 (Topologist R3 FIX 2): True is the pre-R4 fixture inset ring, a disk at the outer depth r 262 (RINGI-B)
+
+
 def draw_plan_row(ax, P, spec, stack, pid, row):
     """Inset row through the S2 plan drawer, projection per projection_by_axes; round rows without a place (ring) as a
     circle at the outer depth; a section list as its outer annulus."""
@@ -222,6 +225,10 @@ def draw_plan_row(ax, P, spec, stack, pid, row):
         return
     if fid in ("drill_bevel", "iris_bevel"):
         sc.draw(fid, Circle((0, 0), P.get("gear.heel_tip_r"), fill=False), ax)
+        return
+    if fid == "ring" and not RING_DISK:   # 2.R R4 (Topologist R3 FIX 2): the ring plate annulus to r_base, as s6_ring_gear.py
+        from matplotlib.patches import Annulus   # draws it (l.346; lobes, ears and housings are their own rows)
+        sc.draw(fid, Annulus((0, 0), P.get("ring.r_base"), P.get("ring.r_base") - P.get("ring.clearance_bore") / 2, fill=False), ax)
         return
     sec = row.get("section")
     if sec and isinstance(sec[0], list):
@@ -942,7 +949,7 @@ S6_VERDICTS = {
     "K4": "fail",   # fixture shortcut: the fixture draws no labels or figure note (S6 r1 draws them); spec content: figure_note lacks 7 not_drawn heads
     "K5": "pass",   # 1.5 (c) P5f2: stand-in centrelines admitted by Designer R1 (stand_in, callout_hanger; pending the Topologist's co-sign)
     "K6": "pass",   # 1.5 (d) P6: iris_flange z_rule from the hub bottom (spec); was fail (hub drawn 8.00 below the disc-only z_rule)
-    "K7": "fail",   # spec content: drill_flange section overlaps the v_insert pocket, stub / coupling / bolt C overlaps; fixture shortcut: race body rectangle
+    "K7": "pass",   # 2.R R4 (Topologist R3 FIX 2): the inset ring drawn as the script draws it (annulus to r_base); the 51 recorded inset ring pairs (ring disk at r 262) are gone; s6_ring_gear r6 K7 pass
     "K8": "fail",   # fixture shortcut: renderer conventions (hatch, zorder); harness item: section convention 4 converse on the multi-Axes figure
     "K9": "pass",
     "S6-1": "pass", "S6-2": "pass", "S6-3": "pass", "S6-4": "pass", "S6-5": "pass", "S6-6": "pass",

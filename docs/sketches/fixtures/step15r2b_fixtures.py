@@ -423,16 +423,28 @@ def lat_pre_z():
 
 # ---------------------------------------------------------------- LWITH (R1), LPOSES (R2), KEYMARK (R3)
 
+# 2.R R4 (Software Engineer R3 FIX 9): the Zs and LWITH-B keep only the K4 issues naming their premise rows (word-bounded),
+# as LPOSES-B does; the full K4 of the live drawing is the sketch run's, not this control's (a fixture tied to a mutable
+# live record, the 1.4 class)
+import re as _re  # noqa: E402
+_LWITH_ROWS = _re.compile(r"(?<![\w])(frame_upper_b|tie_post_b|descent_stop|descent_stop_post)(?![\w])")
+_LPOSES_ROWS = _re.compile(r"(?<![\w])guide_b(?![\w])")
+
+
+def _lwith_premise(issues):
+    return [i for i in issues if _LWITH_ROWS.search(i)]
+
+
 def lwith_z():
     """LWITH Z: live S2 (frame_upper_b with tie_post_b, descent_stop with descent_stop_post): K4 clean, premise holds."""
-    return _res("LWITH", _k4(_live("s2")), "S2 K4 clean with label_with")
+    return _res("LWITH", _lwith_premise(_k4(_live("s2"))), "S2 K4 clean with label_with (premise rows)")
 
 
 def lwith_b():
     """LWITH B (by deletion, LABELWITH_ON False): the S2 drawing judged without label_with: the two leaders end in their
     equal-footprint partners."""
     with _flags(sc, LABELWITH_ON=False):
-        return _res("LWITH", _k4(_live("s2")), "")
+        return _res("LWITH", _lwith_premise(_k4(_live("s2"))), "")
 
 
 def lwith_b2():
@@ -453,7 +465,7 @@ def lwith_b3():
 
 def lposes_z():
     """LPOSES Z: live S1 (guide_b labelled at start and capture_end, the note at load and park): premise and K4 clean."""
-    return _res("LPOSES", _k4(_live("s1")), "S1 K4 clean with label_poses")
+    return _res("LPOSES", [i for i in _k4(_live("s1")) if _LPOSES_ROWS.search(i)], "S1 K4 clean with label_poses (premise rows)")
 
 
 def lposes_b():
@@ -720,10 +732,19 @@ def budget_b5():
     flagged free and not at its free_space text."""
     import step15e_fixtures as e
     P, spec, stack, figs = e._script_live("s1")
-    ax = figs["load"].axes[0]
-    rec = ax._sc_placer
-    t = rec["free_space"]["stabilizer_ring"]["text"]
-    rec["free_space"]["stabilizer_ring"]["text"] = [t[0] + 10.0, t[1]]
+    # 2.R R4 (Software Engineer R3 FIX 8): the first label a placer record flags free with a free_space text, poses in
+    # figure order (was stabilizer_ring at load by name, unplaced at 2.R: TypeError; at R4 the load record holds only
+    # ring and stabilizer_ring, both without a text)
+    fid = None
+    for _pose, _fig in figs.items():
+        rec = _fig.axes[0]._sc_placer
+        fid = next((k for k, v in (rec.get("free_space") or {}).items() if v and v.get("text") is not None), None)
+        if fid is not None:
+            break
+    if fid is None:
+        return _res("BUDGET", [], "no placer record flags a free label with a text (the B has no subject)")
+    t = rec["free_space"][fid]["text"]
+    rec["free_space"][fid]["text"] = [t[0] + 10.0, t[1]]
     return _res("BUDGET", [i for i in e.budget_issues(figs, "side_xz", spec) if "flagged free" in i], "")
 
 

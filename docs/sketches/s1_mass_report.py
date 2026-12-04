@@ -58,14 +58,14 @@ def masses(P, feats):
         out.append((f"{nm} x{2 * per * n_pin}", per * n_pin * g(k), zd, "W, overlay ASSUMED (drill set)"))
         out.append((f"{nm} (iris set)", per * n_pin * g(k), zi, "W, overlay ASSUMED (iris set)"))
     out.append(("stabilizer ring", g("stabilizer.mass"), mid(feats["stabilizer_ring"]), "W, overlay ASSUMED"))
-    zh = (feats["ring"]["z_min"] + feats["stabilizer_ring"]["z_max"]) / 2
+    zh = mid(feats["hanger_90_30"])   # 2.R R4 (Loftsman LF2RX-1): the strut row z band, node-block top to ring underside
     out.append(("hanger (hexapod, six struts 48.3 x 4)", g("hanger.mass"), zh, "W, overlay DERIVED (Design Note 46 D9 B)"))
     # 2.R R1b (Design Note 46 addendum (d), Design Note 47): the D6 C pin, D10 A guards and camera, the hanger end fittings
     def _mz(fid, alt):
         f = feats.get(fid)
         return mid(f) if f and "z_min" in f and "z_max" in f else alt
     out.append(("hanger end fittings (six struts, 12 friction-grip ends)", g("hanger.end_fitting_mass"), zh, "W, overlay DERIVED (Designer 2.R R1j)"))
-    out.append(("hanger top-node clevis cheeks (6 joints)", g("hanger.top_node_mass"), mid(feats["ring"]), "W, overlay DERIVED (Designer 2.R R1j)"))
+    out.append(("hanger top-node blocks and clevis cheeks", g("hanger.top_node_mass"), feats["ring"]["z_min"] - g("hanger.node_block_height") / 2, "W, overlay DERIVED (Designer 2.R R1j)"))   # 2.R R4 (LF2RX-1)
     out.append(("park pin lug", g("park_pin.lug_mass"), _mz("park_pin_lug", mid(feats["ring"])), "W, overlay ASSUMED (Designer 2.R R0 1.4)"))
     out.append(("gear guard band and lid", g("guard.mass"), _mz("gear_guard_1", mid(feats["ring"])), "W, overlay ASSUMED (Designer 2.R R0)"))
     out.append(("NEMA 23 strike hood", g("hood.mass"), _mz("hood_23c", mid(feats["motor23_a"])), "W, overlay ASSUMED (Designer 2.R R0 1.6)"))
@@ -89,7 +89,7 @@ def masses(P, feats):
     zb = mid(feats["base_plate"])
     out.append((f"descent pad sets x{g('frame_upper.stop_pad_count'):g}", g("frame_upper.stop_pad_count") * g("descent.pad_set_mass"), _mz("descent_stop_post", zb), "fixed, overlay ASSUMED (Designer 2.R R0)"))
     out.append(("foot plates x2 (members a, b)", 2 * g("frame_upper.foot_plate_mass"), _mz("foot_plate_a", zb), "fixed, overlay DERIVED (Design Note 47 addendum (a))"))
-    out.append(("foot plate c (member c, bridging the notch)", g("frame_upper.foot_c_plate_mass"), _mz("foot_plate_c", zb), "fixed, overlay DERIVED (Design Note 47 addendum 3 (i))"))
+    out.append(("foot plate c (member c, bridging the notch)", g("frame_upper.foot_c_plate_mass"), _mz("foot_plate_c", mid(feats["foot_plate_a"])), "fixed, overlay DERIVED (Design Note 47 addendum 3 (i))"))   # 2.R R4 (LF2RX-1): plate c on the plate top, as plate a
     out.append(("park pin block, pin, plunger, switch", g("park_pin.fixed_mass"), _mz("park_pin_block", zb), "fixed, overlay ASSUMED (Designer 2.R R0 1.4)"))
     out.append((f"coupling sleeves x{g('liftmotor.count')}", g("liftmotor.count") * g("liftmotor.coupling_sleeve_mass"), _mz("coupling_sleeve_a", mid(feats["liftmotor_a"])), "fixed, overlay ASSUMED (Designer 2.R R0 1.7)"))
     return out

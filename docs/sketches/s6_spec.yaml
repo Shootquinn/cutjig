@@ -125,7 +125,7 @@ rubric_additions:
   - "V1 / handedness: viewer at +X, u = +Y right; screw c, member c on the left (u < 0); the theta 90 pinion pair, support box c, NEMA 23 c and NEMA 17 c on the right (u > 0) (K8 side predicates)"
   - "drill pinion below the drill bevel (teeth down), iris pinion above the iris bevel (teeth up), the race ball between the two bevels, NEMA 23 below NEMA 17 on the motor plate, stabilizer ring below the cap and above the head (K8 above / below; S6-11)"
   - "the flange reads as one body with its bevel, bolted to the cap on a pilot; the iris bevel rides on the balls, free of the flange; the rod passes the flange and cap bores with visible clearance (visual V7)"
-  - "the back cap, flange and bevels turn with the drill; the support boxes, pinions, motors and hanger ride with the ring; the hanger struts read as a stand-in (callout_hanger) (visual)"
+  - "the back cap, flange and bevels turn with the drill; the support boxes, pinions, motors and hanger ride with the ring; the hanger struts read as the designed hexapod in the plan inset (callout_hanger; the section_full strut form deferred, R2 item 4.2) (visual)"
   - "plan inset: both bevels as circles, six pinions on three radial axes at 90 / 210 / 330, rails and carriages beside the members at 30 / 150 / 270, rollers at 30 / 150 / 270 dashed below the ring, struts dashed (K8 azimuth predicates)"
   - "V10: the operator rows of gameplan detail 1 common for S6 (install or remove the drill; set the stabilizer rollers; stand and watch: the stabilizer ring hides the cutter, T2-a camera), judged on the drawn parts (visual-only)"
 
@@ -169,8 +169,8 @@ not_drawn:
   - {part: "stabilizer rollers a, b and roller carrier b (plan inset)", omit: off_plane, reason: "theta 150 past the band and theta 30 in front; carrier a is drawn beyond in Axes 2 (Topologist P6i-top R-CV)", rows: [roller_a, roller_b, roller_carrier_b]}
   - {part: "eccentric studs a, b and carrier shoulder screws a, b", omit: off_plane, x: [["stabilizer.stud_r * cosd(stabilizer.roller_angle[0]) - stabilizer.stud_nut_af / 2", "stabilizer.stud_r * cosd(stabilizer.roller_angle[0]) + stabilizer.stud_nut_af / 2"], ["stabilizer.stud_r * cosd(stabilizer.roller_angle[1]) - stabilizer.stud_nut_af / 2", "stabilizer.stud_r * cosd(stabilizer.roller_angle[1]) + stabilizer.stud_nut_af / 2"], ["stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[1]) - stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[1])", "stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[1]) + stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[1])"], ["stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[0]) - stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[0])", "stabilizer.carrier_screw_r * cosd(stabilizer.roller_angle[0]) + stabilizer.carrier_screw_t * sind(stabilizer.roller_angle[0])"]], reason: "studs at r stabilizer.stud_r, screws at r 104, t +-23 (Designer 2.R R1d 3) (Designer P2 re-check R1); a past the band, b in front (Topologist P6i-top R-PT)"}
   - {part: "carrier c shoulder screw at x +23 and the shanks", omit: off_plane, x: [["stabilizer.carrier_screw_t - stabilizer.carrier_screw_head_d / 2", "stabilizer.carrier_screw_t + stabilizer.carrier_screw_head_d / 2"]], reason: "in front of the plane; the x -23 head is row carrier_screw_c (beyond); the shanks lie inside the carrier and ring (Designer P6j-des 1.7)"}
-  - {part: "hanger struts in front of the plane or past the band (plan inset)", omit: off_plane, rows: [hanger_330_30, hanger_210_150], reason: "330_30 in front (plan x 97 to 228), 210_150 past the band (plan x -228 to -102); drawn in the plan inset"}
-  - {part: "hanger struts cut by the plane at a node (90_30, 90_150 at the top node theta 90; 210_270, 330_270 at the bottom node theta 270)", omit: deferred, owner: "The Engineer with The Designer and The Topologist: the section form of a designed tube strut cut at its node (tube outline beyond, the cut tube end at the node, renderer depth split and HDEP check for strut outlines; 2.R redraw item to Sean)", rows: [hanger_90_30, hanger_90_150, hanger_210_270, hanger_330_270], reason: "the designed tubes (OD 48.3, Design Note 46 D9 B) reach x +19.46 / +2.65 at the node; the stand-in centreline admission retired with the stand-in; drawn in the plan inset"}
+  - {part: "hanger struts in front of the plane or past the band (plan inset)", omit: off_plane, rows: [hanger_330_30, hanger_210_150], reason: "330_30 in front (plan x 99.13 to 225.63), 210_150 past the band (plan x -225.63 to -99.13); drawn in the plan inset"}
+  - {part: "hanger struts cut by the plane at a node (90_30, 90_150 at the top node theta 90; 210_270, 330_270 at the bottom node theta 270)", omit: deferred, owner: "The Engineer with The Designer and The Topologist: the section form of a designed tube strut cut at its node (tube outline beyond, the cut tube end at the node, renderer depth split and HDEP check for strut outlines; 2.R redraw item to Sean)", rows: [hanger_90_30, hanger_90_150, hanger_210_270, hanger_330_270], reason: "the designed tubes (OD 48.3, Design Note 46 D9 B) reach x +19.46 / +2.65 at the node; the stand-in centreline admission retired with the stand-in; drawn in the plan inset. 2.R R4 dry run (beyond tube bands of 90_150 and 210_270 in section_full, MEASURED): K8 HDEP refuses them (beyond row reaches in front of the plane, x up to 19.46 and 2.65; 47 and 84 samples partly behind a cut part), K5 5, K7 11, S6-7 4; cause: no cut-end section form and no strut-outline depth split in the section renderer (to Sean at STOP M2-R)"}
   - {part: "foot plate c (S3)", omit: deferred, owner: "S3 r13 section A-A", rows: [foot_plate_c], reason: "on the base plate below the Axes 2 crop; cut in S3 r13"}
   - {part: gear-guard segment 1, omit: deferred, owner: 'The Engineer (harness item, 2.R redraw): a beyond row behind sloped cut edges needs exact hidden regions; sketch_common.depth_split gives one hidden state per u column (MEASURED at the redraw: S6 8 hidden samples drawn solid, 7 visible drawn dashed; S3 10 and 3)', rows: [gear_guard_1], reason: 'the band end at theta 104.48 reaches x -42.99, inside the 60 band, behind pinion c; drawn in the plan inset'}
   - {part: "foot bolts c (12 x M8)", omit: deferred, owner: "The Designer (base detail; Design Note 47 addendum 3 (i)); drawn in the plan inset and S2", rows: [foot_bolt_c], reason: "on the foot plate c below the Axes 2 crop"}
@@ -876,7 +876,7 @@ features:
     hatch: steel
   - id: node_block_30
     name: hanger node block
-    shape: 'steel node block r 120 to 160, tangential +-15, 20 high (tip + 98.5 to 118.5) on the stabilizer-ring top at theta 30, under the bottom clevises of hanger_90_30 and hanger_330_30; block to carrier 8.00, to the ring OD 5.00 (Designer P6i-des 1.5; Topologist P6i-top R-HN)'
+    shape: 'steel node block r 120 to 160, tangential +-15, 20 high (tip + 98.5 to 118.5) on the stabilizer-ring top at theta 30, under the bottom clevises of hanger_90_30 and hanger_330_30; block to the carrier apex 9.70 (Designer 2.R R1d 3), to the ring OD 5.00 (Designer P6i-des 1.5; Topologist P6i-top R-HN)'
     kind: plate
     axis: null
     projection: rectangle
@@ -898,7 +898,7 @@ features:
     projection_by_axes: {section_full: rectangle, inset_plan: rectangle}
   - id: node_block_150
     name: hanger node block
-    shape: 'steel node block r 120 to 160, tangential +-15, 20 high (tip + 98.5 to 118.5) on the stabilizer-ring top at theta 150, under the bottom clevises of hanger_90_150 and hanger_210_150; block to carrier 8.00, to the ring OD 5.00 (Designer P6i-des 1.5; Topologist P6i-top R-HN)'
+    shape: 'steel node block r 120 to 160, tangential +-15, 20 high (tip + 98.5 to 118.5) on the stabilizer-ring top at theta 150, under the bottom clevises of hanger_90_150 and hanger_210_150; block to the carrier apex 9.70 (Designer 2.R R1d 3), to the ring OD 5.00 (Designer P6i-des 1.5; Topologist P6i-top R-HN)'
     kind: plate
     axis: null
     projection: rectangle
@@ -920,7 +920,7 @@ features:
     projection_by_axes: {section_full: rectangle, inset_plan: rectangle}
   - id: node_block_270
     name: hanger node block
-    shape: 'steel node block r 120 to 160, tangential +-15, 20 high (tip + 98.5 to 118.5) on the stabilizer-ring top at theta 270, under the bottom clevises of hanger_210_270 and hanger_330_270; block to carrier 8.00, to the ring OD 5.00 (Designer P6i-des 1.5; Topologist P6i-top R-HN)'
+    shape: 'steel node block r 120 to 160, tangential +-15, 20 high (tip + 98.5 to 118.5) on the stabilizer-ring top at theta 270, under the bottom clevises of hanger_210_270 and hanger_330_270; block to the carrier apex 9.70 (Designer 2.R R1d 3), to the ring OD 5.00 (Designer P6i-des 1.5; Topologist P6i-top R-HN)'
     kind: plate
     axis: null
     projection: rectangle
@@ -944,7 +944,7 @@ features:
     - ['-(hanger.bottom_node_r + hanger.node_block_radial / 2)', '-(hanger.bottom_node_r - hanger.node_block_radial / 2)', tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2, tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + hanger.node_block_height]
   - id: hanger_90_30
     name: hanger strut
-    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (hanger.end_fitting, hanger.joint_bolt; Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
+    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (hanger.end_fitting, hanger.joint_bolt; Design Note 47 addendum 4 (m)); drawn in the plan inset as its projected strip; its section_full form (tube outline beyond, cut end at the node) is deferred (not_drawn, R2 item 4.2; 2.R R4 dry run in the not_drawn reason); node joints not drawn (carried to STOP M2-R)
     kind: strut
     axis: null
     projection: line
@@ -957,8 +957,8 @@ features:
         half_width: hanger.strut_od / 2
     label: null
     neighbours:
-    - {id: hanger_330_30, class: N, source: 'stand-in struts meet at a shared node (plan strips cross there; node detail deferred to the designed hanger, 1.5 (d) P6)'}
-    - {id: hanger_90_150, class: N, source: 'stand-in struts meet at a shared node (plan strips cross there; node detail deferred to the designed hanger, 1.5 (d) P6)'}
+    - {id: hanger_330_30, class: N, source: 'designed struts meet at a shared node (plan strips cross there; the M16 joint heads, nuts and cheeks are not drawn in 2.R, carried to STOP M2-R, rdraw item 4.6)'}
+    - {id: hanger_90_150, class: N, source: 'designed struts meet at a shared node (plan strips cross there; the M16 joint heads, nuts and cheeks are not drawn in 2.R, carried to STOP M2-R, rdraw item 4.6)'}
     - {id: ring, class: F, g_min: 0, source: 'top node r 235 lies in the lobe r 230 to 262, past the plate r_base 230 (Topologist P6i-top R-HN; Designer P6i-des 1.5) (no contact: F, judged; Topologist P6j-top item 2)'}
     - {id: ring_lobe_c, class: C, g_min: 0, source: 'top node under lobe at theta 90 (r 235 in the lobe r 230 to 262), own bolts through the lobe (Topologist P6i-top R-HN)', kind: fastened}
     - {id: stabilizer_ring, class: F, g_min: 0, source: 'bottom node on the node block, the block on the ring top (Topologist P6i-top R-HN) (no contact: F, judged; Topologist P6j-top item 2)'}
@@ -993,7 +993,7 @@ features:
     projection_by_axes: {section_full: line, inset_plan: rectangle}
   - id: hanger_90_150
     name: hanger strut
-    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 150 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (hanger.end_fitting, hanger.joint_bolt; Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
+    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 90 (r 235) to the bottom node on the stabilizer top at theta 150 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (hanger.end_fitting, hanger.joint_bolt; Design Note 47 addendum 4 (m)); drawn in the plan inset as its projected strip; its section_full form (tube outline beyond, cut end at the node) is deferred (not_drawn, R2 item 4.2; 2.R R4 dry run in the not_drawn reason); node joints not drawn (carried to STOP M2-R)
     kind: strut
     axis: null
     projection: line
@@ -1006,7 +1006,7 @@ features:
         half_width: hanger.strut_od / 2
     label: null
     neighbours:
-    - {id: hanger_210_150, class: N, source: 'stand-in struts meet at a shared node (plan strips cross there; node detail deferred to the designed hanger, 1.5 (d) P6)'}
+    - {id: hanger_210_150, class: N, source: 'designed struts meet at a shared node (plan strips cross there; the M16 joint heads, nuts and cheeks are not drawn in 2.R, carried to STOP M2-R, rdraw item 4.6)'}
     - {id: ring, class: F, g_min: 0, source: 'top node r 235 lies in the lobe r 230 to 262, past the plate r_base 230 (Topologist P6i-top R-HN; Designer P6i-des 1.5) (no contact: F, judged; Topologist P6j-top item 2)'}
     - {id: ring_lobe_c, class: C, g_min: 0, source: 'top node under lobe at theta 90 (r 235 in the lobe r 230 to 262), own bolts through the lobe (Topologist P6i-top R-HN)', kind: fastened}
     - {id: stabilizer_ring, class: F, g_min: 0, source: 'bottom node on the node block, the block on the ring top (Topologist P6i-top R-HN) (no contact: F, judged; Topologist P6j-top item 2)'}
@@ -1041,7 +1041,7 @@ features:
     projection_by_axes: {section_full: line, inset_plan: rectangle}
   - id: hanger_210_150
     name: hanger strut
-    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 210 (r 235) to the bottom node on the stabilizer top at theta 150 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (hanger.end_fitting, hanger.joint_bolt; Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
+    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 210 (r 235) to the bottom node on the stabilizer top at theta 150 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (hanger.end_fitting, hanger.joint_bolt; Design Note 47 addendum 4 (m)); drawn in the plan inset as its projected strip; its section_full form (tube outline beyond, cut end at the node) is deferred (not_drawn, R2 item 4.2; 2.R R4 dry run in the not_drawn reason); node joints not drawn (carried to STOP M2-R)
     kind: strut
     axis: null
     projection: line
@@ -1054,7 +1054,7 @@ features:
         half_width: hanger.strut_od / 2
     label: null
     neighbours:
-    - {id: hanger_210_270, class: N, source: 'stand-in struts meet at a shared node (plan strips cross there; node detail deferred to the designed hanger, 1.5 (d) P6)'}
+    - {id: hanger_210_270, class: N, source: 'designed struts meet at a shared node (plan strips cross there; the M16 joint heads, nuts and cheeks are not drawn in 2.R, carried to STOP M2-R, rdraw item 4.6)'}
     - {id: ring, class: F, g_min: 0, source: 'top node r 235 lies in the lobe r 230 to 262, past the plate r_base 230 (Topologist P6i-top R-HN; Designer P6i-des 1.5) (no contact: F, judged; Topologist P6j-top item 2)'}
     - {id: ring_lobe_a, class: C, g_min: 0, source: 'top node under lobe at theta 210 (r 235 in the lobe r 230 to 262), own bolts through the lobe (Topologist P6i-top R-HN)', kind: fastened}
     - {id: stabilizer_ring, class: F, g_min: 0, source: 'bottom node on the node block, the block on the ring top (Topologist P6i-top R-HN) (no contact: F, judged; Topologist P6j-top item 2)'}
@@ -1089,7 +1089,7 @@ features:
     projection_by_axes: {section_full: line, inset_plan: rectangle}
   - id: hanger_210_270
     name: hanger strut
-    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 210 (r 235) to the bottom node on the stabilizer top at theta 270 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (hanger.end_fitting, hanger.joint_bolt; Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
+    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 210 (r 235) to the bottom node on the stabilizer top at theta 270 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (hanger.end_fitting, hanger.joint_bolt; Design Note 47 addendum 4 (m)); drawn in the plan inset as its projected strip; its section_full form (tube outline beyond, cut end at the node) is deferred (not_drawn, R2 item 4.2; 2.R R4 dry run in the not_drawn reason); node joints not drawn (carried to STOP M2-R)
     kind: strut
     axis: null
     projection: line
@@ -1102,7 +1102,7 @@ features:
         half_width: hanger.strut_od / 2
     label: null
     neighbours:
-    - {id: hanger_330_270, class: N, source: 'stand-in struts meet at a shared node (plan strips cross there; node detail deferred to the designed hanger, 1.5 (d) P6)'}
+    - {id: hanger_330_270, class: N, source: 'designed struts meet at a shared node (plan strips cross there; the M16 joint heads, nuts and cheeks are not drawn in 2.R, carried to STOP M2-R, rdraw item 4.6)'}
     - {id: ring, class: F, g_min: 0, source: 'top node r 235 lies in the lobe r 230 to 262, past the plate r_base 230 (Topologist P6i-top R-HN; Designer P6i-des 1.5) (no contact: F, judged; Topologist P6j-top item 2)'}
     - {id: ring_lobe_a, class: C, g_min: 0, source: 'top node under lobe at theta 210 (r 235 in the lobe r 230 to 262), own bolts through the lobe (Topologist P6i-top R-HN)', kind: fastened}
     - {id: stabilizer_ring, class: F, g_min: 0, source: 'bottom node on the node block, the block on the ring top (Topologist P6i-top R-HN) (no contact: F, judged; Topologist P6j-top item 2)'}
@@ -1137,7 +1137,7 @@ features:
     projection_by_axes: {section_full: line, inset_plan: rectangle}
   - id: hanger_330_270
     name: hanger strut
-    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 330 (r 235) to the bottom node on the stabilizer top at theta 270 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (hanger.end_fitting, hanger.joint_bolt; Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
+    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 330 (r 235) to the bottom node on the stabilizer top at theta 270 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (hanger.end_fitting, hanger.joint_bolt; Design Note 47 addendum 4 (m)); drawn in the plan inset as its projected strip; its section_full form (tube outline beyond, cut end at the node) is deferred (not_drawn, R2 item 4.2; 2.R R4 dry run in the not_drawn reason); node joints not drawn (carried to STOP M2-R)
     kind: strut
     axis: null
     projection: line
@@ -1150,7 +1150,7 @@ features:
         half_width: hanger.strut_od / 2
     label: null
     neighbours:
-    - {id: hanger_330_30, class: N, source: 'stand-in struts meet at a shared node (plan strips cross there; node detail deferred to the designed hanger, 1.5 (d) P6)'}
+    - {id: hanger_330_30, class: N, source: 'designed struts meet at a shared node (plan strips cross there; the M16 joint heads, nuts and cheeks are not drawn in 2.R, carried to STOP M2-R, rdraw item 4.6)'}
     - {id: ring, class: F, g_min: 0, source: 'top node r 235 lies in the lobe r 230 to 262, past the plate r_base 230 (Topologist P6i-top R-HN; Designer P6i-des 1.5) (no contact: F, judged; Topologist P6j-top item 2)'}
     - {id: ring_lobe_b, class: C, g_min: 0, source: 'top node under lobe at theta 330 (r 235 in the lobe r 230 to 262), own bolts through the lobe (Topologist P6i-top R-HN)', kind: fastened}
     - {id: stabilizer_ring, class: F, g_min: 0, source: 'bottom node on the node block, the block on the ring top (Topologist P6i-top R-HN) (no contact: F, judged; Topologist P6j-top item 2)'}
@@ -1185,7 +1185,7 @@ features:
     projection_by_axes: {section_full: line, inset_plan: rectangle}
   - id: hanger_330_30
     name: hanger strut
-    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 330 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (hanger.end_fitting, hanger.joint_bolt; Design Note 47 addendum 4 (m)); in-plane nodes sectioned; stand-in drawn as its node-to-node centreline in section_full and as its projected strip in the inset, struts in front cut away (stand-in, owner The Designer, Design Note 37 B3; Designer 1.5 (c) re-check R1)
+    shape: steel tube strut 48.3 x 4.0 (designed hanger, Design Note 46 D9 B, 2.R R1), top node on the ring underside under the lobe at theta 330 (r 235) to the bottom node on the stabilizer top at theta 30 (r 140) on a 20 mm node block, length 750.5; tab 12 x 40 welded in the slotted tube end, M16 10.9 friction-grip bolt through clevis cheeks 10 thick at each node (hanger.end_fitting, hanger.joint_bolt; Design Note 47 addendum 4 (m)); drawn in the plan inset as its projected strip; its section_full form (tube outline beyond, cut end at the node) is deferred (not_drawn, R2 item 4.2; 2.R R4 dry run in the not_drawn reason); node joints not drawn (carried to STOP M2-R)
     kind: strut
     axis: null
     projection: line
@@ -2679,7 +2679,7 @@ features:
     axes: [inset_plan]
   - id: descent_stop
     name: descent stop
-    shape: metal descent-stop pad, radial r 200 to 215 x 40 at frame_upper.stop_pad_theta 176 (one pad, Sean STOP S2-A, Design Notes 27; Design Note 37 C3 with the addendum after P2r), metal hatch, under the ring rim; post below it (row descent_stop_post) on the two-piece arm descent_arm (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer P2 re-check N1)
+    shape: metal descent-stop pad, radial r 200 to 215 x 40 at frame_upper.stop_pad_theta 176 (pad a of three, Design Note 46 D5 B; Design Note 37 C3 with the addendum after P2r), metal hatch, under the ring rim; post below it (row descent_stop_post) on the two-piece arm descent_arm (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer P2 re-check N1)
     kind: prism
     axis: null
     projection: rectangle
@@ -2695,7 +2695,7 @@ features:
 
   - id: descent_stop_b
     name: descent stop
-    shape: metal descent-stop pad, radial r 200 to 215 x 40 at descent.pad_theta[0] 176 (one pad, Sean STOP S2-A, Design Notes 27; Design Note 37 C3 with the addendum after P2r), metal hatch, under the ring rim; post below it (row descent_stop_post_b) on the two-piece arm descent_arm_b (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer P2 re-check N1) (member b set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)
+    shape: metal descent-stop pad, radial r 200 to 215 x 40 at descent.pad_theta[0] 4 (pad b, member b; Design Note 46 D5 B; Design Note 37 C3 with the addendum after P2r), metal hatch, under the ring rim; post below it (row descent_stop_post_b) on the two-piece arm descent_arm_b (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer P2 re-check N1) (member b set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)
     kind: prism
     axis: null
     projection: rectangle
@@ -2711,7 +2711,7 @@ features:
 
   - id: descent_stop_c
     name: descent stop
-    shape: metal descent-stop pad, radial r 200 to 215 x 40 at descent.pad_theta[2] 176 (one pad, Sean STOP S2-A, Design Notes 27; Design Note 37 C3 with the addendum after P2r), metal hatch, under the ring rim; post below it (row descent_stop_post_c) on the two-piece arm descent_arm_c (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer P2 re-check N1) (member c set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)
+    shape: metal descent-stop pad, radial r 200 to 215 x 40 at descent.pad_theta[2] 296 (pad c, member c; Design Note 46 D5 B; Design Note 37 C3 with the addendum after P2r), metal hatch, under the ring rim; post below it (row descent_stop_post_c) on the two-piece arm descent_arm_c (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer P2 re-check N1) (member c set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)
     kind: prism
     axis: null
     projection: rectangle
@@ -3008,13 +3008,16 @@ features:
     shape: steel lug under the ring at member a, L-shaped in plan, hanging leg s 195 to 274, t -40 to -60, 40 below the ring underside; foot 15 thick under the ring widened to t -80 over s 195 to 225; 2 x M8 countersunk from below at (s 205, t -52) and (205, -70); the strip is drawn at the full lug depth (member-a frame, -t the clockwise face; Designer 2.R R1d 2, Loftsman 2.R R1s FIX LF2R-3); D16.5 pin hole across s at t -50 (Design Note 46 D6 C; Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.4)
     kind: prism
     axis: null
-    projection: polygon
+    projection: rectangle   # 2.R R4 (Topologist R3 FIX 1): the L in plan drawn as two convex rectangles, leg and foot (PLANCVX)
     keys: [jackscrew.angle, park_pin.lug_s_in, park_pin.lug_s_out, park_pin.lug_t_in, park_pin.lug_t_out, park_pin.lug_leg_t_out, park_pin.lug_foot_s_out, park_pin.lug_drop, park_pin.lug_foot, park_pin.hole_d, park_pin.lug_mass]
     z_rule: {z_min: ring_bottom - park_pin.lug_drop, z_max: ring_bottom}
     plan_poly:
+    # 2.R R4 (Topologist FIX 1): two convex pieces, leg and foot (plan pieces are convex, K2 PLANCVX)
     - - ['(park_pin.lug_s_in) * cosd(jackscrew.angle[1]) - (park_pin.lug_t_in) * sind(jackscrew.angle[1])', '(park_pin.lug_s_in) * sind(jackscrew.angle[1]) + (park_pin.lug_t_in) * cosd(jackscrew.angle[1])']
       - ['(park_pin.lug_s_out) * cosd(jackscrew.angle[1]) - (park_pin.lug_t_in) * sind(jackscrew.angle[1])', '(park_pin.lug_s_out) * sind(jackscrew.angle[1]) + (park_pin.lug_t_in) * cosd(jackscrew.angle[1])']
       - ['(park_pin.lug_s_out) * cosd(jackscrew.angle[1]) - (park_pin.lug_leg_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_s_out) * sind(jackscrew.angle[1]) + (park_pin.lug_leg_t_out) * cosd(jackscrew.angle[1])']
+      - ['(park_pin.lug_s_in) * cosd(jackscrew.angle[1]) - (park_pin.lug_leg_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_s_in) * sind(jackscrew.angle[1]) + (park_pin.lug_leg_t_out) * cosd(jackscrew.angle[1])']
+    - - ['(park_pin.lug_s_in) * cosd(jackscrew.angle[1]) - (park_pin.lug_leg_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_s_in) * sind(jackscrew.angle[1]) + (park_pin.lug_leg_t_out) * cosd(jackscrew.angle[1])']
       - ['(park_pin.lug_foot_s_out) * cosd(jackscrew.angle[1]) - (park_pin.lug_leg_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_foot_s_out) * sind(jackscrew.angle[1]) + (park_pin.lug_leg_t_out) * cosd(jackscrew.angle[1])']
       - ['(park_pin.lug_foot_s_out) * cosd(jackscrew.angle[1]) - (park_pin.lug_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_foot_s_out) * sind(jackscrew.angle[1]) + (park_pin.lug_t_out) * cosd(jackscrew.angle[1])']
       - ['(park_pin.lug_s_in) * cosd(jackscrew.angle[1]) - (park_pin.lug_t_out) * sind(jackscrew.angle[1])', '(park_pin.lug_s_in) * sind(jackscrew.angle[1]) + (park_pin.lug_t_out) * cosd(jackscrew.angle[1])']

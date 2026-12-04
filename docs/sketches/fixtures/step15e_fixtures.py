@@ -205,9 +205,10 @@ def call_z2():
 
 
 def _two_targets(sp):
-    r = _row(sp, "callout_hanger")
-    r["leaders_to"] = ["hanger_90_150", "hanger_210_270"]
-    r["stub_at"] = {"hanger_90_150": {"frac": 0.5}, "hanger_210_270": {"frac": 0.5}}
+    # 2.R R4 (Software Engineer R3 FIX 5): retargeted to callout_cutter_joint (a margin callout; callout_hanger left the
+    # margin for the inset, where the legs branch does not run)
+    r = _row(sp, "callout_cutter_joint")
+    r["leaders_to"] = ["drill_tube", "back_cap"]
 
 
 def call_b1():
