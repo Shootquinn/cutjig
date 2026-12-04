@@ -2,7 +2,10 @@
 PLANCVX (Topologist R3 FIX 1: plan pieces convex), S6-14-B15 (Software Engineer R3 FIX 1: the enable trip from the key
 against the drawn lug band), S6-7-B7 (FIX 3: a strut in section_full refused), RINGI (Topologist R3 FIX 2: the S6 fixture
 inset ring as the script draws it), PHC (S2 M1 r15 F1: the phantom-style rows in the legend phantom brown), SIDEHID (S1 M1
-r15 F1: side hidden lines by depth)."""
+r15 F1: side hidden lines by depth).
+2.R fix pass after STOP M2-R (Design Note 49 (a); The Engineer, research/sean/cr_scratch/step2_engineer_rfinal.md): PLANCVX-B
+and SIDEHID-B judged through K2 and K8 (Software Engineer R4 re-check NEW 2), PLANCVX-PRE-Z and SIDEHID-PRE-Z (the flag off on
+the B plant: silent), S6-14-B16 (NEW 3: the withdrawn-tip branch reads the drawn lug)."""
 import sys
 from pathlib import Path
 
@@ -46,12 +49,47 @@ def plancvx_z():
     return _res("PLANCVX", iss, "S1, S2, S6 plan pieces convex at every pose")
 
 
+def _lug_l(sp):
+    r = next(x for x in sp["features"] if x["id"] == "park_pin_lug")
+    r["plan_poly"] = [[_v(s, t) for s, t in _LUG_L]]
+
+
+def _full_issues(check, ctx):
+    """sc.CHECKS[check] on ctx with the whole issue list in the reason (joined by " ;; "; an issue text may hold ";")."""
+    old_s = sc._summ
+    sc._summ = lambda issues, n=6: " ;; ".join(map(str, issues))
+    try:
+        r = sc.CHECKS[check](ctx)
+    finally:
+        sc._summ = old_s
+    return [] if r["result"] == "pass" else str(r["reason"]).split(" ;; ")
+
+
+def _plancvx_k2(lint=True):
+    """K2 (the entry point, sketch_common.k2 calls plan_convex_issues) on the S6 spec with park_pin_lug as the filed L; the
+    PLANCVX issues of its reason. lint False: PLAN_CONVEX_LINT off (the pre-R4 code)."""
+    P = Params()
+    sp = load_spec(SK / "s6_spec.yaml")
+    _lug_l(sp)
+    st = check_stack.evaluate_spec(P, sp)
+    old = sc.PLAN_CONVEX_LINT
+    sc.PLAN_CONVEX_LINT = lint
+    try:
+        iss = _full_issues("K2", sc.Ctx(P=P, spec=sp, stack=st, view=sp["view"]))
+    finally:
+        sc.PLAN_CONVEX_LINT = old
+    return [i for i in iss if "PLANCVX" in i]
+
+
 def plancvx_b():
-    """PLANCVX B: S6 park_pin_lug as the filed 6-vertex L (pre-R4 row): one non-convex piece."""
-    def mut(sp):
-        r = next(x for x in sp["features"] if x["id"] == "park_pin_lug")
-        r["plan_poly"] = [[_v(s, t) for s, t in _LUG_L]]
-    return _res("PLANCVX", _plancvx("s6", mut), "")
+    """PLANCVX B: S6 park_pin_lug as the filed 6-vertex L (pre-R4 row), judged through K2: one non-convex piece (deleting the
+    K2 call turns it red; Software Engineer R4 re-check NEW 2)."""
+    return _res("PLANCVX", _plancvx_k2(True), "")
+
+
+def plancvx_pre_z():
+    """PLANCVX PRE-Z: the B plant through K2 with PLAN_CONVEX_LINT False (the pre-R4 code): silent."""
+    return _res("PLANCVX", _plancvx_k2(False), "PLAN_CONVEX_LINT False: silent")
 
 
 # ---------------------------------------------------------------- S6-14 B15 (enable trip from the key)
@@ -66,6 +104,19 @@ def s6_14_lug_past():
         row = next(r for r in sp["features"] if r["id"] == "park_pin_lug")
         row["plan_poly"] = [[[e.replace("(park_pin.lug_s_out)", "(park_pin.lug_s_out + 5)") for e in v] for v in pc] for pc in row["plan_poly"]]
     return f._s6_14(spec_mut=mut, values={"park_pin.switch_withdrawn_clear": 3})
+
+
+def s6_14_lug_past_tip():
+    """S6-14 B16 (Software Engineer R4 re-check NEW 3): park_pin_lug drawn 5 past park_pin.lug_s_out (the leg piece vertices
+    at lug_s_out + 5), live keys: the withdrawn tip (key s 286) only 7 outside the drawn lug outer s 279, want
+    park_pin.switch_withdrawn_clear 10; the enable window is 0, so the withdrawn-tip branch is the only detector. The
+    withdrawn-tip read of the key alone (lug_out = park_pin.lug_s_out) passes 0."""
+    import step2r_fixtures as f
+
+    def mut(sp):
+        row = next(r for r in sp["features"] if r["id"] == "park_pin_lug")
+        row["plan_poly"] = [[[e.replace("(park_pin.lug_s_out)", "(park_pin.lug_s_out + 5)") for e in v] for v in pc] for pc in row["plan_poly"]]
+    return f._s6_14(spec_mut=mut)
 
 
 # ---------------------------------------------------------------- S6-7 B7 (strut in section_full refused)
@@ -169,6 +220,34 @@ def sidehid_z():
     return _res("SIDEHID", _sidehid(True, "load") + _sidehid(True, "capture_end"), "listed crossings drawn by depth at load and capture_end")
 
 
+def _sidehid_k8(check=True):
+    """K8 (the entry point, sketch_common.k8 calls side_hidden_issues) on S1 at load drawn by s1_side_poses with the renderer
+    off (SIDE_HIDDEN False), labels off, as a drawing of record (script_paths [s1_side_poses.py]); the SIDEHID issues of its
+    reason. check False: SIDEHID_CHECK off (the pre-R4 code)."""
+    import s1_side_poses as s1
+    P = Params()
+    sp = load_spec(SK / "s1_spec.yaml")
+    st = check_stack.evaluate_spec(P, sp)
+    pose = next(p for p in sp["poses"] if p["id"] == "load")
+    old_r, old_l, old_c = sc.SIDE_HIDDEN, sc.place_plan_labels, sc.SIDEHID_CHECK
+    sc.SIDE_HIDDEN = False
+    sc.place_plan_labels = lambda *a, **k: None
+    try:
+        fig = s1.draw_pose(P, sp, st, pose)
+        sc.SIDEHID_CHECK = check
+        c = sc.Ctx(P=P, spec=sp, figs={"load": fig}, stack=st, view=sp["view"], script_paths=[SK / "s1_side_poses.py"])
+        iss = _full_issues("K8", c)
+    finally:
+        sc.SIDE_HIDDEN, sc.place_plan_labels, sc.SIDEHID_CHECK = old_r, old_l, old_c
+    return [i for i in iss if "hidden drawn solid" in i and "SIDEHID" in i]
+
+
 def sidehid_b():
-    """SIDEHID B: the renderer off (SIDE_HIDDEN False, the r15 drawing) at load: the far struts drawn solid behind the barrel."""
-    return _res("SIDEHID", [i for i in _sidehid(False, "load") if "hidden drawn solid" in i], "")
+    """SIDEHID B: the renderer off (SIDE_HIDDEN False, the r15 drawing) at load, judged through K8: the far struts drawn solid
+    behind the barrel (deleting the K8 call turns it red; Software Engineer R4 re-check NEW 2)."""
+    return _res("SIDEHID", _sidehid_k8(True), "")
+
+
+def sidehid_pre_z():
+    """SIDEHID PRE-Z: the B plant through K8 with SIDEHID_CHECK False (the pre-R4 code): silent."""
+    return _res("SIDEHID", _sidehid_k8(False), "SIDEHID_CHECK False: silent")
