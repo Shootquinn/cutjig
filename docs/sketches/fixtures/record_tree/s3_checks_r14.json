@@ -1,7 +1,7 @@
 {
  "sketch": "s3",
  "rev": 14,
- "timestamp": "2026-12-04T13:35:51",
+ "timestamp": "2026-12-04T16:04:22",
  "spec": "s3_spec.yaml",
  "spec_status": "1.5 (c) red-first by The Engineer, 2026-11-30 (research/sean/cr_scratch/step1.5_engineer_redfirst.md: hold callout and F_stall header text, Systems Engineer P2f2 N7); 1.5 P2f2 residual pass by The Engineer, 2026-11-30 (research/sean/cr_scratch/step1.5_engineer_spec_fixes2.md: W 71.32 kg on the Designer R1 hanger and stabilizer, Tr14x3 nut D24, KM 0 locknut, home switches at screw angle - 11 deg, S3-2 cap-key check, lift_pullout, Tr12x3 and cut-case text replaced); 1.5 (b) edits for S3 r10, sign-off due (Designer part list, Loftsman, Systems Engineer load table and chains): load table without the cut case, S3-1 on stall_down, S3-3 local segment (Design Note 37 A3, A4, A8, A9, B1, C2); history: accepted at S3 r7 (Sean M2 2026-11-26, 'Apply fixes as r7, accept'; Design Notes 13; --accept s3 --rev 7 at 1.3 ORCH-B); signed by The Designer (part list) and The Loftsman at 1.3 (b) P2f2. History: 1.3 (b), The Engineer, 2026-11-26; P2f fix pass (Designer FIX 1 to 6, Loftsman FIX 1 to 6, orchestrator rulings); P2f2 (Designer re-sign FIX A to D, Loftsman FIX 8; nut shoulder screws per the revised orchestrator ruling), research/sean/cr_scratch/step1.3_engineer_spec_fixes.md; 1.3 P6 edits (a), (e), (f), step1.3_engineer_draw_r1.md; 1.3 (h) r2 edits for Designer re-sign (chain link kinds and the base-route reroute TP1.3-10, not_drawn omit fields TP1.3-12, plan_axes arc TP1.3-13, screw_c root lines TP1.3-15, lever u expressions TP1.3-19), step1.3_engineer_revision_r2.md; 1.3 (h) r6 edits (labels print computed loads; nut station labels with z_S from the stack; load_comp_c leader on the arrow shaft); 1.3 (h) r5 edits (load_comp_c cases label M1 S3 r4 F1, hold label lead angle from stall.lead_angle N5, label anchors DR4-1); 1.3 (h) r4 edits (span_lt label text M1 S3 r3 F1, hatch_alt '||'); 1.3 (h) r3 edits (Designer r2 values picks 2, 3 (offset per orchestrator ruling u -110), 4 ('--' per orchestrator ruling), 5, 7, 8, 9; Loftsman LF1.3-10; Topologist R2-5), step1.3_engineer_revision_r3.md",
  "script": "s3_jackscrew_section.py",
@@ -9,7 +9,7 @@
  "frame": "z_S = z_A + jig.datum_a_above_floor",
  "files_sha256": {
   "params.yaml": "9469288a75c2dc57536e2a37f4e18db32e5da2a10d3bf8139cedfe006811c7b7",
-  "proposed_params.yaml": "c1b2b33d40b33d5270392ef79c12e63364177eaddf1d059cd15ca0c08a78f877"
+  "proposed_params.yaml": "de851ee86be05eacef6ac6a269e188035c8043c02c5587ded05079a80a2bd533"
  },
  "keys_read": {
   "base.column_notch": {
@@ -1363,6 +1363,229 @@
    "origin": "overlay",
    "status": "ASSUMED"
   },
+  "loadcell.cable_d": {
+   "value": 5,
+   "origin": "overlay",
+   "status": "ASSUMED"
+  },
+  "loadcell.cable_route_a": {
+   "value": [
+    [
+     -286.77,
+     111.3,
+     928.5
+    ],
+    [
+     -304.09,
+     121.3,
+     928.5
+    ],
+    [
+     -304.09,
+     121.3,
+     868.5
+    ],
+    [
+     -277.94,
+     131.6,
+     828.5
+    ],
+    [
+     -277.94,
+     131.6,
+     24.5
+    ],
+    [
+     -285.3,
+     131.6,
+     24.5
+    ],
+    [
+     -287.8,
+     131.6,
+     14.5
+    ],
+    [
+     -295,
+     131.6,
+     14.5
+    ],
+    [
+     -295,
+     -301.5,
+     14.5
+    ],
+    [
+     -295,
+     -306.5,
+     9.5
+    ],
+    [
+     -295,
+     -306.5,
+     -12
+    ],
+    [
+     -295,
+     -299.24,
+     -12
+    ],
+    [
+     231,
+     -299.24,
+     -12
+    ],
+    [
+     231,
+     -306.5,
+     -12
+    ],
+    [
+     231,
+     -306.5,
+     9.5
+    ],
+    [
+     231,
+     -301.5,
+     14.5
+    ],
+    [
+     231,
+     -285,
+     14.5
+    ],
+    [
+     212.5,
+     -285,
+     14.5
+    ]
+   ],
+   "origin": "overlay",
+   "status": "DERIVED"
+  },
+  "loadcell.cable_route_b": {
+   "value": [
+    [
+     286.77,
+     111.3,
+     928.5
+    ],
+    [
+     304.09,
+     121.3,
+     928.5
+    ],
+    [
+     304.09,
+     121.3,
+     868.5
+    ],
+    [
+     277.94,
+     131.6,
+     828.5
+    ],
+    [
+     277.94,
+     131.6,
+     24.5
+    ],
+    [
+     285.3,
+     131.6,
+     24.5
+    ],
+    [
+     287.8,
+     131.6,
+     14.5
+    ],
+    [
+     295,
+     131.6,
+     14.5
+    ],
+    [
+     295,
+     -277,
+     14.5
+    ],
+    [
+     212.5,
+     -277,
+     14.5
+    ]
+   ],
+   "origin": "overlay",
+   "status": "DERIVED"
+  },
+  "loadcell.cable_route_c": {
+   "value": [
+    [
+     -47,
+     -304,
+     928.5
+    ],
+    [
+     -47,
+     -324,
+     928.5
+    ],
+    [
+     -47,
+     -324,
+     868.5
+    ],
+    [
+     -25,
+     -306.5,
+     828.5
+    ],
+    [
+     -25,
+     -306.5,
+     -18
+    ],
+    [
+     -25,
+     -299.24,
+     -18
+    ],
+    [
+     225,
+     -299.24,
+     -18
+    ],
+    [
+     225,
+     -306.5,
+     -18
+    ],
+    [
+     225,
+     -306.5,
+     9.5
+    ],
+    [
+     225,
+     -301.5,
+     14.5
+    ],
+    [
+     225,
+     -293,
+     14.5
+    ],
+    [
+     212.5,
+     -293,
+     14.5
+    ]
+   ],
+   "origin": "overlay",
+   "status": "DERIVED"
+  },
   "loadcell.cell_z": {
    "value": [
     917.5,
@@ -1430,6 +1653,11 @@
    ],
    "origin": "overlay",
    "status": "ASSUMED"
+  },
+  "loadcell.mount_stiffness_est": {
+   "value": 24800000,
+   "origin": "overlay",
+   "status": "DERIVED"
   },
   "loadcell.mount_stiffness_min": {
    "value": 5490000,
@@ -1542,12 +1770,12 @@
     226
    ],
    "origin": "overlay",
-   "status": "ASSUMED"
+   "status": "DERIVED"
   },
   "loadcell.web_t": {
    "value": [
     23,
-    35
+    33
    ],
    "origin": "overlay",
    "status": "ASSUMED"
@@ -2522,7 +2750,7 @@
   {
    "id": "K2",
    "result": "pass",
-   "reason": "707 spec keys resolve; 584 overlay leaves sourced, legal status, no shadow; 83 expr leaves agree within 0.05",
+   "reason": "707 spec keys resolve; 596 overlay leaves sourced, legal status, no shadow; 84 expr leaves agree within 0.05",
    "measured": 0,
    "threshold": 0,
    "n_issues": 0,
@@ -2582,7 +2810,7 @@
   {
    "id": "K5",
    "result": "pass",
-   "reason": "[section] 212 tagged artist(s) projected per kind, axis and spec projection (view normal X) | [inset_plan] 92 tagged artist(s) projected per kind, axis and spec projection (view normal Z)",
+   "reason": "[section] 198 tagged artist(s) projected per kind, axis and spec projection (view normal X) | [inset_plan] 92 tagged artist(s) projected per kind, axis and spec projection (view normal Z)",
    "n_issues": 0,
    "cause": null,
    "measured": 0,
@@ -19950,7 +20178,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -20050,7 +20278,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -20150,7 +20378,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -20559,7 +20787,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     259.689,
+     261.421,
      0.0,
      "box bound"
     ],
@@ -20659,7 +20887,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     259.689,
+     261.421,
      0.0,
      "box bound"
     ],
@@ -20859,7 +21087,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -20959,7 +21187,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -21149,7 +21377,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -21249,7 +21477,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -21429,7 +21657,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     235.689,
+     237.421,
      0.0,
      "box bound"
     ],
@@ -21529,7 +21757,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     235.689,
+     237.421,
      0.0,
      "box bound"
     ],
@@ -22219,7 +22447,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     305.689,
+     307.421,
      0.0,
      "box bound"
     ],
@@ -22319,7 +22547,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     305.689,
+     307.421,
      0.0,
      "box bound"
     ],
@@ -23739,7 +23967,7 @@
      "F (undeclared)",
      "undeclared:F",
      -933.5,
-     13.33,
+     11.598,
      0.0,
      "box bound"
     ],
@@ -25089,7 +25317,7 @@
      "F (undeclared)",
      "undeclared:F",
      -933.5,
-     13.33,
+     11.598,
      0.0,
      "box bound"
     ],
@@ -25710,7 +25938,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -25810,7 +26038,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -25910,7 +26138,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -26319,7 +26547,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     259.689,
+     261.421,
      0.0,
      "box bound"
     ],
@@ -26419,7 +26647,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     259.689,
+     261.421,
      0.0,
      "box bound"
     ],
@@ -26619,7 +26847,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -26719,7 +26947,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -26909,7 +27137,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -27009,7 +27237,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -27189,7 +27417,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     235.689,
+     237.421,
      0.0,
      "box bound"
     ],
@@ -27289,7 +27517,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     235.689,
+     237.421,
      0.0,
      "box bound"
     ],
@@ -27979,7 +28207,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     305.689,
+     307.421,
      0.0,
      "box bound"
     ],
@@ -28079,7 +28307,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     305.689,
+     307.421,
      0.0,
      "box bound"
     ],
@@ -29499,7 +29727,7 @@
      "F (undeclared)",
      "undeclared:F",
      -933.5,
-     13.33,
+     11.598,
      0.0,
      "box bound"
     ],
@@ -30849,7 +31077,7 @@
      "F (undeclared)",
      "undeclared:F",
      -933.5,
-     13.33,
+     11.598,
      0.0,
      "box bound"
     ],
@@ -31470,7 +31698,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -31570,7 +31798,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -31670,7 +31898,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -32079,7 +32307,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     259.689,
+     261.421,
      0.0,
      "box bound"
     ],
@@ -32179,7 +32407,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     259.689,
+     261.421,
      0.0,
      "box bound"
     ],
@@ -32379,7 +32607,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -32479,7 +32707,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -32669,7 +32897,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -32769,7 +32997,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -32949,7 +33177,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     235.689,
+     237.421,
      0.0,
      "box bound"
     ],
@@ -33049,7 +33277,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     235.689,
+     237.421,
      0.0,
      "box bound"
     ],
@@ -33739,7 +33967,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     305.689,
+     307.421,
      0.0,
      "box bound"
     ],
@@ -33839,7 +34067,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     305.689,
+     307.421,
      0.0,
      "box bound"
     ],
@@ -35259,7 +35487,7 @@
      "F (undeclared)",
      "undeclared:F",
      -933.5,
-     13.33,
+     11.598,
      0.0,
      "box bound"
     ],
@@ -36609,7 +36837,7 @@
      "F (undeclared)",
      "undeclared:F",
      -933.5,
-     13.33,
+     11.598,
      0.0,
      "box bound"
     ],
@@ -37230,7 +37458,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -37330,7 +37558,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -37430,7 +37658,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -37839,7 +38067,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     259.689,
+     261.421,
      0.0,
      "box bound"
     ],
@@ -37939,7 +38167,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     259.689,
+     261.421,
      0.0,
      "box bound"
     ],
@@ -38139,7 +38367,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -38239,7 +38467,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -38429,7 +38657,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -38529,7 +38757,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -38709,7 +38937,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     235.689,
+     237.421,
      0.0,
      "box bound"
     ],
@@ -38809,7 +39037,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     235.689,
+     237.421,
      0.0,
      "box bound"
     ],
@@ -39499,7 +39727,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     305.689,
+     307.421,
      0.0,
      "box bound"
     ],
@@ -39599,7 +39827,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     305.689,
+     307.421,
      0.0,
      "box bound"
     ],
@@ -41019,7 +41247,7 @@
      "F (undeclared)",
      "undeclared:F",
      -933.5,
-     13.33,
+     11.598,
      0.0,
      "box bound"
     ],
@@ -42369,7 +42597,7 @@
      "F (undeclared)",
      "undeclared:F",
      -933.5,
-     13.33,
+     11.598,
      0.0,
      "box bound"
     ],
@@ -48067,7 +48295,7 @@
   {
    "id": "K8",
    "result": "pass",
-   "reason": "[section] 342 predicate(s) hold, axes not inverted | [inset_plan] 144 predicate(s) hold, axes not inverted",
+   "reason": "[section] 333 predicate(s) hold, axes not inverted | [inset_plan] 144 predicate(s) hold, axes not inverted",
    "n_issues": 0,
    "cause": null,
    "measured": 0,
@@ -48308,8 +48536,8 @@
    ],
    [
     "loadcell_mount",
-    "required 5.49e+06 N mm/rad about both horizontal axes (10 x 4 E I / L_t, E I 1.193e+08 N mm2, L_t 870.00; loadcell.mount_stiffness_min 5.49e+06); anchor not fixed (K 1.0): static_lateral 2.85 against SF 3; NOTE: K 0.7 credit with cells: carrier web 6.05e7, cell torsion about 9.6e7 (two flexure plates 30 x 2.5 x 20 at 18 apart, ASSUMED section), seat clamp 7.74e8 about s and friction-locked about t; in series 3.53e7 N mm/rad, 6.4 x the requirement (DERIVED, textbook estimate); the user's cell data replaces the ASSUMED section",
-    "10 x 4 E I / L_t (Design Note 48 addendum D4); Euler at K 1.0 over L_t against load_cases static_lateral; estimate Designer 2.L L0b 3"
+    "required 5.49e+06 N mm/rad about both horizontal axes (10 x 4 E I / L_t, E I 1.193e+08 N mm2, L_t 870.00; loadcell.mount_stiffness_min 5.49e+06); anchor not fixed (K 1.0): static_lateral 2.85 against SF 3; NOTE: K 0.7 credit with cells: carrier web 3.50e7 (10 thick, E I / L over the 20 free length), cell torsion about 9.6e7 (two flexure plates 30 x 2.5 x 20 at 18 apart, ASSUMED section), seat clamp 7.74e8 about s and friction-locked about t; in series 2.48e+07 N mm/rad (loadcell.mount_stiffness_est), 4.5 x the requirement (DERIVED, textbook estimate); the user's cell data replaces the ASSUMED section",
+    "10 x 4 E I / L_t (Design Note 48 addendum D4); Euler at K 1.0 over L_t against load_cases static_lateral; estimate loadcell.mount_stiffness_est (Designer 2.L L2d 1, series of web, cell torsion, clamp)"
    ]
   ],
   "items": {
@@ -48374,8 +48602,8 @@
     "tag": "MEASURED"
    },
    "loadcell_mount": {
-    "value": "required 5.49e+06 N mm/rad about both horizontal axes (10 x 4 E I / L_t, E I 1.193e+08 N mm2, L_t 870.00; loadcell.mount_stiffness_min 5.49e+06); anchor not fixed (K 1.0): static_lateral 2.85 against SF 3; NOTE: K 0.7 credit with cells: carrier web 6.05e7, cell torsion about 9.6e7 (two flexure plates 30 x 2.5 x 20 at 18 apart, ASSUMED section), seat clamp 7.74e8 about s and friction-locked about t; in series 3.53e7 N mm/rad, 6.4 x the requirement (DERIVED, textbook estimate); the user's cell data replaces the ASSUMED section",
-    "basis": "10 x 4 E I / L_t (Design Note 48 addendum D4); Euler at K 1.0 over L_t against load_cases static_lateral; estimate Designer 2.L L0b 3",
+    "value": "required 5.49e+06 N mm/rad about both horizontal axes (10 x 4 E I / L_t, E I 1.193e+08 N mm2, L_t 870.00; loadcell.mount_stiffness_min 5.49e+06); anchor not fixed (K 1.0): static_lateral 2.85 against SF 3; NOTE: K 0.7 credit with cells: carrier web 3.50e7 (10 thick, E I / L over the 20 free length), cell torsion about 9.6e7 (two flexure plates 30 x 2.5 x 20 at 18 apart, ASSUMED section), seat clamp 7.74e8 about s and friction-locked about t; in series 2.48e+07 N mm/rad (loadcell.mount_stiffness_est), 4.5 x the requirement (DERIVED, textbook estimate); the user's cell data replaces the ASSUMED section",
+    "basis": "10 x 4 E I / L_t (Design Note 48 addendum D4); Euler at K 1.0 over L_t against load_cases static_lateral; estimate loadcell.mount_stiffness_est (Designer 2.L L2d 1, series of web, cell torsion, clamp)",
     "tag": "DERIVED"
    }
   }
@@ -48449,8 +48677,8 @@
   },
   {
    "id": "loadcell_mount",
-   "text": "load-cell provision (Design Note 48): minimum anchor-mount rotational stiffness 10 x 4 E I / L_t against loadcell.mount_stiffness_min; static_lateral margin at K 1.0 (anchor not fixed) against SF 3; NOTE: the K 0.7 credit with cells rests on 3.53e7 N mm/rad, cell torsion on an ASSUMED section",
-   "source": "S3-2 d_r, E, column length (L_t); loadcell.mount_stiffness_min; load_cases static_lateral; Designer 2.L L0 3.3, L0b 3",
+   "text": "load-cell provision (Design Note 48): minimum anchor-mount rotational stiffness 10 x 4 E I / L_t against loadcell.mount_stiffness_min; static_lateral margin at K 1.0 (anchor not fixed) against SF 3; NOTE: the K 0.7 credit with cells rests on loadcell.mount_stiffness_est (in series 2.48e7 N mm/rad, 4.5 x the requirement; carrier web 3.50e7 at 10 thick, cell torsion on an ASSUMED section, seat clamp)",
+   "source": "S3-2 d_r, E, column length (L_t); loadcell.mount_stiffness_min, mount_stiffness_est; load_cases static_lateral; Designer 2.L L0 3.3, L0b 3, L2d 1",
    "needs_drawing": false
   },
   {
@@ -48463,20 +48691,20 @@
  "deps": {
   "spec": {
    "path": "s3_spec.yaml",
-   "sha256": "ae636656e4162b93beb455ad8201b97609012a6ff8988d1faafaab56f544ff83"
+   "sha256": "9837c4870b4da5a5130c69cda9d54f49d3890203d2d08fdba59f0ae9a44c5105"
   },
   "script": {
    "path": "s3_jackscrew_section.py",
-   "sha256": "7fdd6ac749c7b7b50e170835d7c0cc709f1b772f75926bbfefdcf929da33966d"
+   "sha256": "b128d22e29f45cb7181b376e7ef7c20dc44e6c14d37b61db33ce3395c764a359"
   },
   "spec_read": [
    {
     "path": "s1_spec.yaml",
-    "sha256": "1b954d00ef34156b12847a3fcb456dc6fbc89dbe4956f8ed3afb2eb2ce9a691a"
+    "sha256": "109933c83f6289f44019fcc90589f0c15d3b582ee7699ea4ce201dcfd20c4dad"
    },
    {
     "path": "s2_spec.yaml",
-    "sha256": "f04e1e35f2756ac68736eda8b39d2e0f2aa432dd08e72673e48842236e71c74b"
+    "sha256": "1600ef1296c17a097e47a00bc39750ba0d0e1f64431502186c9f052459f7dacb"
    },
    {
     "path": "s4_spec.yaml",
@@ -48484,7 +48712,7 @@
    },
    {
     "path": "s6_spec.yaml",
-    "sha256": "71abca5f7d6a638a666fcd1428c3cc35b8bb574a2650658013a8d79b5c8da2fb"
+    "sha256": "c44ad7b6b0c39b0cbcfcb8bd8ce28a43114f0e60c202c3e0f62c9ed31a9429e9"
    }
   ],
   "certifiers": []

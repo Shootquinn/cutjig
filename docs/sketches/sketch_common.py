@@ -9022,8 +9022,18 @@ HDEP_SPLIT = True    # renderer (HDEP-B: False, the r2 drawing)
 HDEP_CHECK = True    # K8 depth convention check (HDEP-PRE-Z: False)
 HDEP_STEP = 0.25     # mm: sample step for the hidden-state split
 HDEP_NZ = 5          # z samples per beyond piece (at least)
-HDEP_DZ = 2.0        # mm: 2.L L1, the largest z step of those samples (a 6.4 mm see-through gap in a cut block bore was missed by 5 samples over 53 mm)
+# 2.L L3 (Software Engineer 2.L FIX 4): the 2.L L1 z-step refinement HDEP_DZ 2.0 is reverted. Clause (iv) closes the bore
+# see-through at its cause; dry runs at HDEP_DZ 1e9 drew the same pieces with the same hidden states and 0 HDEP issues
+# in S3 r14 and S6 r7 (l3/logs/probe_s3.log, probe_s6dz.log), so its B had no live plant.
 HDEP_BAND = 2.0      # mm: half-width of the clip band round a hidden strut interval
+# 2.L L3 (Topologist 2.L FIX 1, research/sean/cr_scratch/step2_topologist_lcross.md): clause (iv), the closed-outline
+# occluder. A sample (x < 0, u, z) is hidden by a cut prism row R (section_class cut, not axisymmetric, with a plan
+# footprint) when R's closed plan outline meets the line u = const in the depth chord [x_far, x_near] with x_near >= 0
+# (R is cut by the plane), z lies in R's z band and x <= x_far + TOL_Z: the ray from the viewer enters R's outline and
+# leaves through its far face, whatever R's interior holds (tube, wrap, bore). Before L3 the interior of a cut hollow
+# body read as see-through (rule (i) judges the drawn cut pieces only).
+HDEP_OUTLINE_SPLIT = True   # renderer (HDEP-B4: False, the L1 drawing)
+HDEP_OUTLINE_CHECK = True   # HDEP check (with the renderer False: the L1 drawing refused)
 
 
 def _axisym(r):
@@ -9047,6 +9057,73 @@ def depth_occluders(sctx, ax):
               if len(q) >= 3 and min(v[0] for v in q) >= -TOL_Z]
         if ps and r["id"] in t_:
             out.append((r["id"], ps))
+    return out
+
+
+class _Occ(list):
+    """(ii) occluders as a list, with the (iv) closed outlines in .outlines: [(row id, footprint, z_min, z_max)]."""
+    outlines = ()
+
+
+def _fp_chord(fp, u):
+    """(least, greatest) depth of footprint polygon fp (view frame, as _fp_front_x) on the line u = const; None off it."""
+    xs = []
+    n = len(fp)
+    for i in range(n):
+        (u0, y0), (u1, y1) = fp[i], fp[(i + 1) % n]
+        if abs(u1 - u0) <= 1e-12:
+            if abs(u - u0) <= 1e-9:
+                xs += [y0, y1]
+            continue
+        if min(u0, u1) - 1e-9 <= u <= max(u0, u1) + 1e-9:
+            xs.append(y0 + (y1 - y0) * (u - u0) / (u1 - u0))
+    return (min(xs), max(xs)) if xs else None
+
+
+OUTLINE_KINDS = ("prism", "plate")   # (iv): extruded in z, so the plan outline holds over the whole z band
+
+
+def exact_outlines(row, rec):
+    """(iv) the exact plan outline of an extruded row, as convex pieces (view frame of rec): the plan_poly pieces of a
+    row without place; a radial footprint's rectangle; a single-centre place drawn as a square (projection rectangle,
+    half-diagonal half_width, faces radial, as the plan scripts draw it) or a circle. [] when the spec gives only a
+    containment bound (plan_footprint's circumscribing hull), which would hide what is in view."""
+    if row.get("kind") not in OUTLINE_KINDS:
+        return []
+    pl = (rec or {}).get("place")
+    if not pl:
+        return [list(q) for q in (rec or {}).get("plan_pieces") or [] if len(q) >= 3]
+    if "r_in" not in pl:
+        return []
+    if pl.get("footprint") == "radial":
+        import check_stack as cs  # stdlib + sketch_loader only; no cycle
+        return [cs.radial_corners(pl["r_in"], pl["r_out"], pl["theta"], pl["half_width"], pl.get("rot", 0))]
+    if abs(pl["r_out"] - pl["r_in"]) > 1e-9:
+        return []
+    t = math.radians(pl["theta"] + pl.get("rot", 0))
+    c, s = math.cos(t), math.sin(t)
+    cx, cy, w = pl["r_in"] * math.cos(math.radians(pl["theta"])), pl["r_in"] * math.sin(math.radians(pl["theta"])), pl["half_width"]
+    if row.get("projection") == "rectangle":
+        h = w / math.sqrt(2)
+        return [[(cx + u * c - v * s, cy + u * s + v * c) for u, v in ((-h, -h), (h, -h), (h, h), (-h, h))]]
+    if row.get("projection") == "circle":
+        return [_ngon(cx, cy, w)]
+    return []
+
+
+def depth_outlines(sctx, ax, pose):
+    """(iv) occluders: [(row id, outline piece, z_min, z_max)] of each cut extruded row drawn in this Axes (section_class
+    cut, not axisymmetric, an exact plan outline (exact_outlines) and a z band at the pose)."""
+    out = []
+    t_ = tagged(ax)
+    for r in sctx.spec.get("features", []):
+        if r.get("section_class") != "cut" or _axisym(r) or r["id"] not in t_:
+            continue
+        rec = _feat(sctx, pose, r["id"])
+        if rec.get("z_min") is None or rec.get("z_max") is None:
+            continue
+        for fp in exact_outlines(r, rec):
+            out.append((r["id"], fp, min(rec["z_min"], rec["z_max"]), max(rec["z_min"], rec["z_max"])))
     return out
 
 
@@ -9074,6 +9151,11 @@ def _depth_hidden(occ, cut, x, u, z):
         for q in ps:
             c = poly_chord(q, z)
             if c is not None and c[1] > abs(u) + TOL_Z and c[0] < rs - TOL_Z:
+                return True
+    for _rid, fp, z0, z1 in getattr(occ, "outlines", ()):   # (iv) 2.L L3: closed outline of a cut prism row
+        if z0 - TOL_Z <= z <= z1 + TOL_Z:
+            c = _fp_chord(fp, u)
+            if c is not None and c[1] >= -TOL_Z and x <= c[0] + TOL_Z:
                 return True
     return False
 
@@ -9158,7 +9240,9 @@ def depth_split(sctx, ax, pose, cut):
     rows = depth_rows(sctx.spec)
     if not rows:
         return
-    occ = depth_occluders(sctx, ax)
+    occ = _Occ(depth_occluders(sctx, ax))
+    if HDEP_OUTLINE_SPLIT:   # 2.L L3 clause (iv)
+        occ.outlines = depth_outlines(sctx, ax, pose)
     t_ = tagged(ax)
     for r in rows:
         fid = r["id"]
@@ -9229,7 +9313,7 @@ def depth_split(sctx, ax, pose, cut):
             if len(ps) != 1:
                 continue
             u0, u1, z0, z1 = bbox(ps)
-            nz = max(HDEP_NZ, int(math.ceil((z1 - z0) / HDEP_DZ)))
+            nz = HDEP_NZ
             zs_ = [z0 + (z1 - z0) * (k + 0.5) / nz for k in range(nz)]
 
             def col(u):
@@ -9327,7 +9411,9 @@ def node_edges(sctx, ax, pose, cut):
             if best is None:
                 continue
             if occ is None:
-                occ = depth_occluders(sctx, ax)
+                occ = _Occ(depth_occluders(sctx, ax))
+                if HDEP_OUTLINE_SPLIT:   # 2.L L3 clause (iv)
+                    occ.outlines = depth_outlines(sctx, ax, pose)
             r0 = abs(best)
             hid = lambda v: _depth_hidden(occ, cut, -math.sqrt(max(r0 * r0 - v * v, 0.0)), v, z)  # noqa: E731
             br = [best] + (_breaks(hid, min(best, u), max(best, u), HDEP_STEP) if best < u else _breaks(hid, min(best, u), max(best, u), HDEP_STEP)[::-1]) + [u]
@@ -9398,7 +9484,9 @@ def depth_issues(ctx, ax, pose):
         return []
     out = depth_premise_issues(sctx, ax)
     cut = _cut_polys(sctx, ax)
-    occ = depth_occluders(sctx, ax)
+    occ = _Occ(depth_occluders(sctx, ax))
+    if HDEP_OUTLINE_CHECK:   # 2.L L3 clause (iv)
+        occ.outlines = depth_outlines(sctx, ax, pose)
     t_ = tagged(ax)
     for r in rows:
         fid = r["id"]
@@ -9504,7 +9592,9 @@ def strut_px_issues(ctx, ax, pose):
     rows = [r for r in depth_rows(ctx.spec) if r.get("kind") == "strut" and any(isinstance(a, Line2D) for a in t_.get(r["id"], []))]
     if not rows:
         return []
-    cut, occ = _cut_polys(ctx, ax), depth_occluders(ctx, ax)
+    cut, occ = _cut_polys(ctx, ax), _Occ(depth_occluders(ctx, ax))
+    if HDEP_OUTLINE_CHECK:   # 2.L L3 clause (iv)
+        occ.outlines = depth_outlines(ctx, ax, pose)
     fig = ax.figure
     out = []
     for r in rows:

@@ -274,7 +274,7 @@ def draw_pose(P, spec, stack, pose):
     notes += [(None, t) for t in sc.label_poses_notes(spec, pid) + sc.key_mark_notes(spec, P)]   # P9b (Designer r2 inputs R2, R3)
     # Designer 1.2 (c) FIX R1: the spec figure note (not_drawn parts) on every pose figure, tagged for K4
     if spec.get("figure_note"):
-        notes.append((None, spec["figure_note"], sc.NOTE_GID))
+        notes.append((None, spec["figure_note"].replace("; ", ";\n").replace(". ", ".\n"), sc.NOTE_GID))   # 2.L L3 (M1 s2l1 S1 NOTE): one clause per line, as S3 and S6
 
     sc.side_restack(spec, ax, feats)   # P9r4 (Design Note 41 R2, M1 s15r3 S1 F1): the nearer part on top, the hidden part dashed
     sc.side_hidden_render(spec, ax, feats, P, pr["vars_z_A"])   # 2.R R4 (S1 M1 r15 F1): struts and arm b by depth, hidden runs dashed (SIDEHID)

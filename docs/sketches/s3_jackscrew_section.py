@@ -397,9 +397,26 @@ def _inset_right_of_labels(fig, ax, axi):
     axi.set_position([right + gap + max(lead, 0.0), p.y0, p.width, p.height])
 
 
-AXIAL_LOOP_NOTE = ("stall-down loop, screw segment (S3-3 local segment): head - core 750 - core seat - collet - receiver - base plate - base frame (off the plane, S1/S2) -\n"
-                   "member c - anchor arm - anchor block - bearing pair - locknut - screw c (tension) - nut c - housing - ring; ring to head through the iris path in S6 (S6-5)")
-# 1.5 (d): the loop note follows s3_spec chains c (Design Note 37 A4, B1: the cut case retired, the stall-down fault loads the loop in the same sense).
+LOOP_HEAD = "stall-down loop, screw segment (S3-3 local segment): "
+LOOP_TAIL = "; ring to head through the iris path in S6 (S6-5)"
+# 2.L L3 (M1 s2l1 S3 F2): the loop text is read from s3_spec chains c, one name per row from section_figure.loop_names
+# (Design Note 37 A4, B1: the cut case retired, the stall-down fault loads the loop in the same sense); a line break after
+# each row in section_figure.loop_break.
+
+
+def axial_loop_note(spec):
+    """Stall-down loop note: the chain c rows in order, by their section_figure.loop_names names; KeyError on a row
+    without a name (the note and the chain cannot drift apart)."""
+    sf = spec.get("section_figure") or {}
+    names, brk = sf["loop_names"], set(sf.get("loop_break") or [])
+    ch = spec["chains"]["c"]
+    ids = [ch[0]["pair"][0]] + [e["pair"][1] for e in ch]
+    parts = []
+    for k, rid in enumerate(ids):
+        if rid not in names:
+            raise KeyError(f"s3_spec section_figure.loop_names has no name for chain c row {rid}")
+        parts.append(names[rid] + (" -\n" if rid in brk and k < len(ids) - 1 else (" - " if k < len(ids) - 1 else "")))
+    return LOOP_HEAD + "".join(parts) + LOOP_TAIL
 
 
 def build(P, spec, stack):
@@ -434,7 +451,7 @@ def build(P, spec, stack):
         (None, "hatch by material: aluminium // (receiver ||, anchor cover above the joint ||), extrusion xx (frame member c **), steel \\\\ (bearing, pinion c, anchor locknut ++), brass .., plastic oo; unsectioned (screw, shafts, coupling, core, head):\n"
                "outline over the hatch; beyond the plane within one profile width (rear standoffs): solid, dashed behind cut parts;\n"
                "dash-dot: nut stations at start and park; red: loads and the S3-2 span; dashed: hidden edges (inside an unsectioned outline), thread root inside screw c"),
-        (None, AXIAL_LOOP_NOTE),
+        (None, axial_loop_note(spec)),
         (None, spec["figure_note"].replace("; ", ";\n"), sc.NOTE_GID),
     ] + [(None, t) for t in sc.sub_note_lines(spec, P, pid)]   # P9r3 (M1 s15r2 S3 F5): the -X wing in the note
     sc.place_plan_labels(ax, sctx, pid, margin=True, stack_pose=pz.feats, notes=notes, edge_leaders=True, collinear=True)   # 1.4 (h) r2 (Design Notes 35 R1)

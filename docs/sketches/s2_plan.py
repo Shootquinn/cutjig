@@ -43,6 +43,7 @@ DOTTED = ":"
 CHAIN = "-."
 HATCH_PAD = "////"
 GEAR_FILL = "#eeeeee"
+CABLE = "green"
 
 # z order bands: plate, sector, base detail, fixed parts, ring, ring-mounted parts, drive, drill, signifiers
 Z_PLATE, Z_SECTOR, Z_BASE, Z_FIXED, Z_RING, Z_ON_RING, Z_DRIVE, Z_DRILL, Z_SIGN = (
@@ -78,6 +79,8 @@ def _style_visible(row):
         return {"fill": True, "facecolor": "0.85", "edgecolor": "k", "hatch": "xx", "linewidth": 1, "zorder": Z_FIXED}
     if pre == "liftmotor":   # Designer M1 r1 N1: line weight of the bracket outlines
         return {"edgecolor": DARK, "linewidth": 1, "zorder": Z_FIXED}
+    if pre == "loadcell_cable":   # 2.L L3 (Designer 2.L L2d 2): cable route plans, green
+        return {"edgecolor": CABLE, "linewidth": 1, "zorder": Z_BASE}
     if pre in ("bracket_anchor", "anchor") or fid.startswith("loadcell"):   # 2.L L1: load-cell rows at bracket weight
         return {"edgecolor": DARK, "linewidth": 0.5, "zorder": Z_FIXED}
     if pre in ("bracket_guide", "guide"):
@@ -301,6 +304,40 @@ def _tags(ax, P, feats):
         _clear_text(ax, f"pinion {s}\n{pl['theta']:g} deg", pts, **t)   # 1.5 (h) r2 (K4 (i3), M1 s15r1 S2 F1)
 
 
+def _cable_note(P):
+    """2.L L3 (Designer 2.L L2d 2, 5): per cable, the route length and the part of it whose edge lies off the base plate
+    (centre-line length with the cable edge outside icd.footprint_x / 2 or icd.footprint_y / 2), with the largest edge
+    excursion; read from loadcell.cable_route_* and loadcell.cable_d."""
+    hx, hy, r = P.get("icd.footprint_x") / 2, P.get("icd.footprint_y") / 2, P.get("loadcell.cable_d") / 2
+    n = int(P.get("profile.width"))   # samples per segment
+    out = []
+    for l in ("a", "b", "c"):
+        pts = [tuple(float(v) for v in p) for p in P.get(f"loadcell.cable_route_{l}")]
+        tot = off = exc = 0.0
+        for p, q in zip(pts, pts[1:]):
+            L = math.dist(p, q)
+            tot += L
+            for k in range(n):
+                f = (k + 0.5) / n
+                x, y = p[0] + f * (q[0] - p[0]), p[1] + f * (q[1] - p[1])
+                e = max(abs(x) + r - hx, abs(y) + r - hy)
+                if e > sc.TOL_Z:
+                    off += L / n
+                    exc = max(exc, e)
+        out.append(f"{l} {tot:.0f} long, {off:.0f} of it off the plate edge (edge out by up to {exc:.1f})" if off else f"{l} {tot:.0f} long, on the plate")
+    return ("green: load-cell cables D " + f"{2 * r:g}" + " (route plans; vertical legs are points); " + "; ".join(out)
+            + f"; allowance loadcell.cable_off_footprint {P.get('loadcell.cable_off_footprint'):g}")
+
+
+def _loadcell_key(P):
+    """2.L L3 (M1 s2l1 S2 F1): figure-note part key of the transmitter box and the load-cell sets (positions from the keys)."""
+    x0, x1, y0, y1 = P.get("loadcell.box_xy")
+    s0, s1 = P.get("loadcell.s_in"), P.get("loadcell.s_out")
+    return (f"part key: transmitter box (placeholder): the rectangle x {x0:g} to {x1:g}, y {y0:g} to {y1:g} on the plate back edge, "
+            f"cables in at its east face;\nload-cell sets b, a, c: carrier, cell or filler (s {s0:g} to {s1:g} from the axis), seat and leg "
+            f"beside each anchor block, b and c clockwise, a counter-clockwise (Design Note 48 addendum D1 A), dashed under the box tie ring")
+
+
 def build(P, spec, stack):
     """check_sketch.py entry point: {pose id: Figure} (one plan figure at plan_figure.pose)."""
     pf = spec.get("plan_figure") or {}
@@ -323,7 +360,7 @@ def build(P, spec, stack):
                f"(datum B cross, +X / +Y arrows and theta arc inside the drill tube bore)"),
         (None, f"screws {ang('s', s21['screws'])}; pinions {ang('p', s21['pinions'])} deg;\n"
                f"pinion phase {s21['phase_deg']:g} deg from the screws (Design Notes 27, O1-B)"),
-        (None, "dashed, no fill: the part of a piece under a nearer part (base frame, pockets, lift motors, anchor arms and blocks, nut flanges, descent-stop\n"
+        (None, "dashed, no fill: the part of a piece under a nearer part (base frame, pockets, lift motors, anchor blocks and webs, load cells, nut flanges, descent-stop\n"
                "pad, motor mounts, guide lugs and rods, bushings, bearing, pinion teeth and motor shafts under the gear, ring rim under the guide arms);\n"
                "dotted: cutter rim, descent-stop post\n"
                "phantom, brown: hanger struts 90-30 and 90-150 (the load-sector pair)\n"
@@ -332,6 +369,9 @@ def build(P, spec, stack):
         (None, f"lobed ring (pale fill between the drill bevel and the box tie ring): base r {P.get('ring.r_base'):g}, "
                f"lobes to r {P.get('ring.lobe_r_out'):g} under the support boxes"),   # P9d: outline clause removed (the lobes meet the base circle at one point each; no one-ring union outline)
     ]
+    notes.append((None, _loadcell_key(P)))   # 2.L L3 (M1 s2l1 S2 F1)
+    notes.append((None, _cable_note(P).replace("; ", ";\n")))   # 2.L L3 (Designer 2.L L2d 2)
+    notes += [(None, t) for t in sc.key_mark_notes(spec, P)]   # 2.L L3 (M1 s2l1 S2 F1): R3 key-mark lines
     if pf.get("figure_note"):
         notes.append((None, pf["figure_note"].replace("; ", ";\n"), sc.NOTE_GID))
     sc.finish_axes(ax)

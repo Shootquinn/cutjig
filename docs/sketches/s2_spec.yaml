@@ -18,7 +18,7 @@ script: s2_plan.py
 view: plan_xy
 z_rule_frame: z_A
 plot_frame: z_S
-plan_figure: {name: s2_plan, pose: load, note: "one plan figure (PNG s2_plan_r<k>.png); z bands per pose for the plan K7 and the swept case; the moving parts' plan positions do not change with pose", figure_note: "Not drawn: park-pin knob, flag and pin-in switch (The Designer); gear-guard lid, raised bays, interlock switches, return walls and end angles (The Designer); coupling sleeves a, b, c (S1, S3); end-of-cut camera (S1, S6); wing nut, collet, holder (below the drill path, S1); power-off hold device (Step 2); receiver shoulder bolts 4 x M5 (layout open); race, race inserts, iris flange, rod, stub shafts, bronze bushings, jaw couplings (S6); stabilizer rollers and hanger struts 210-150, 210-270, 330-270, 330-30 (S6); load-cell cables (route by text: cell fixed end out to s 306, down the column flank, plate top outside the tray to the box)"}
+plan_figure: {name: s2_plan, pose: load, note: "one plan figure (PNG s2_plan_r<k>.png); z bands per pose for the plan K7 and the swept case; the moving parts' plan positions do not change with pose", figure_note: "Not drawn: park-pin knob, flag and pin-in switch (The Designer); gear-guard lid, raised bays, interlock switches, return walls and end angles (The Designer); coupling sleeves a, b, c (S1, S3); end-of-cut camera (S1, S6); wing nut, collet, holder (below the drill path, S1); power-off hold device (Step 2); receiver shoulder bolts 4 x M5 (layout open); race, race inserts, iris flange, rod, stub shafts, bronze bushings, jaw couplings (S6); stabilizer rollers and hanger struts 210-150, 210-270, 330-270, 330-30 (S6)"}
 # figure_note (detail 1 common (b), second clause; Designer 1.2 (b) FIX 3): s2_plan.py prints it on the figure; it names
 # every not_drawn part. At 1.2 (c) K4 (or a label check) verifies the drawn text against not_drawn, with Z and B.
 question: >-
@@ -81,7 +81,8 @@ s2_checks:
   S2-5b: {sector: operator_sector, pose: load, parts: moves, band: operator.hand_band, g_min: 10, source: "premise of the S2-5a relief (detail 1 common (h)); Designer 1.2 (a) section 5 raises and signs; Design Notes 27 O1-B; parts: every row with moves: true, not reference, not a line kind (Topologist 1.2 (e) FIX TP1.2-3)"}
   S2-7: {pads: {descent_stop_b: 0, descent_stop: 1, descent_stop_c: 2}, count: frame_upper.stop_pad_count, theta: descent.pad_theta, angle: jackscrew.angle, offset: descent.pad_offset_deg, side: guide.rail_side, tol_deg: 0.1, rule: "one pad row per member, as many as the count key; theta[k] = angle[k] + offset x side[k]; each drawn pad centroid at theta[k]; the axis inside the triangle of the drawn pad centroids (premise of closes by geometry)", Z: "fixture from the spec", B: ["pad b key at 34 (rule 4)", "pad map without c (count)", "pad c drawn 10 deg off its key", "rule-consistent one-sided set 320, 220, 340 (axis outside)"], source: "Design Note 46 D5 B; Designer 2.R R0 1.1 (rule, DERIVED); 2.R R1 (The Engineer)"}
   S2-8: {pose: load, screws: [a, b, c], source: "Design Note 48 item (3): M6 tool access at both cell ends (Designer 2.L L0 2 (3); L0b 1.5); hole layout loadcell.hole_from_end, head loadcell.end_bolt_head, length loadcell.end_bolt_len ASSUMED (working layout)"}
-  S2-9: {screws: [a, b, c], clear: ["liftmotor_{l}", "anchor_{l}"], source: "Design Note 48 item (4): cable clear of the lift motor and coupling (Designer 2.L L0 2 (4)); drop at loadcell.cable_s"}
+  S2-9: {screws: [a, b, c], touch: ["loadcell_cable_a", "loadcell_cable_b", "loadcell_cable_c", "frame_upper_{l}", "foot_plate_{l}", "base_plate", "base_frame", "loadcell_box"], allow_edge: "-y", source: "Design Note 48 item (4): a cable path from each cell to the transmitter box, clear of the lift motor and coupling; route Designer 2.L L2d 2 (loadcell.cable_route_*): touch rows the cable is tied to or lies on (own column outer face, own foot plate, base plate, base frame T-slot, box east face; the cables side by side in the slot); off the plate on the back long edge (y -304, theta 270 side, away from the operator sector) only, by loadcell.cable_off_footprint"}
+  S2-11: {screws: [a, b, c], source: "Design Note 48 item (1): the end spacers the beam needs to flex; premise Designer 2.L L2d 3 (F1 to F10, loadcell.flex_gap_min); Topologist 2.L FIX 3"}
   S2-10: {box: loadcell_box, holes: [base_slots, base_spigot_hole, base_key_pockets, base_pin_pocket, foot_plate_c, foot_bolt_c], source: "Design Note 48 addendum D3 A: transmitter box on the base plate (Designer 2.L L0 2 (4) clearances 20, 30, 35 and 10 to the tray edge)"}
   S2-6: {seats: {frame_upper_a: base_plate, frame_upper_b: base_plate, frame_upper_c: foot_plate_c}, notch_clear: 5, tol: 0.05, source: "Designer 1.2 (a) section 10 (proposed S2-6); gameplan l.258; params base.*, overlay frame_upper.foot"}
 
@@ -127,7 +128,6 @@ not_drawn:   # 1.5 (b) (The Engineer, research/sean/cr_scratch/step1.5_engineer_
   - {part: 'gear-guard lid, raised bays, interlock switches, return walls and end angles', omit: deferred, owner: 'The Designer: values on file (guard.lid_z_F, bay, interlock, return_wall, end_angle; Designer 2.R R1s FIX 1, 4, R1d 5); rows at the drawing pass', reason: the three band segments are drawn}
   - {part: 'coupling sleeves a, b, c', omit: deferred, owner: 'S1 (a, b) and S3 (c)', reason: under the lift motor in plan (Designer 2.R R0 1.7)}
   - {part: end-of-cut camera, omit: deferred, owner: S1 and S6, reason: under the ring in plan (Designer 2.R R0 1.9)}
-  - {part: load-cell cables, omit: not_drawn, owner: The Engineer, reason: 'route by text (Design Note 48 addendum D3 A; Designer 2.L L0 2 (4)): from each cell fixed end outboard to the drop at s 306 (loadcell.cable_s), down the column flank, along the plate top outside the tray footprint (y about -300, x about +-300) to the box; S2-9 holds the drop clear of the lift motor, coupling and anchor'}
 
 # Neighbour groups (sketch_loader.expand_neighbour_groups).
 neighbour_groups:
@@ -192,7 +192,7 @@ part_list:
   - {part: "load-cell seats (shelf and leg top; leg)", row: "loadcell_seat_a, _b, _c; loadcell_seat_leg_a, _b, _c"}
   - {part: "seat clamp bolts, sleeves, washers (two per seat)", row: "loadcell_clamp_a, _b, _c; loadcell_clamp_low_a, _b, _c"}
   - {part: "load-cell transmitter box", row: loadcell_box}
-  - {part: "load-cell cables", row: not_drawn}
+  - {part: "load-cell cables (plan of the route polylines, green)", row: "loadcell_cable_a, loadcell_cable_b, loadcell_cable_c"}
   - {part: "top-guide bracket arms", row: "bracket_guide_a, _b, _c"}
   - {part: "anchor blocks (42 square, faces radial)", row: "anchor_a, anchor_b, anchor_c"}
   - {part: "receiver shoulder (seat footprint on the plate)", row: receiver_shoulder}
@@ -540,7 +540,7 @@ features:
     moves: false
   - id: bracket_anchor_a
     name: load-cell carrier web
-    shape: 'steel load-cell carrier replacing the 30-6060 stub arm (Design Note 48), web: 12 thick at |t| 23 to 35, s 184 to 226, z_A 945.5 to 998.5, with a 2 mm pad (|t| 21 to 23) on the anchor block flank over the block body height (975.5 to 998.5), fixed by 4 x M6 8.8 tapped into the block (s 205 +- 14, z 980.5, 993.5); foot in row loadcell_foot; on the counter-clockwise (rail) flank (loadcell.side); the pad is drawn over the web height (envelope: the web stands 2.0 off the coupling sleeve below the block) (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    shape: 'steel load-cell carrier replacing the 30-6060 stub arm (Design Note 48), web: 10 thick at |t| 23 to 33 (Designer 2.L L2d 1), s 184 to 226, z_A 945.5 to 998.5, with a 2 mm pad (|t| 21 to 23) on the anchor block flank over the block body height (975.5 to 998.5), fixed by 4 x M6 x 20 DIN 7984 8.8 low-head socket screws in counterbores D11 x 4.5, heads 0.5 below the web face, tapped into the block (s 205 +- 14, z 980.5, 993.5; Designer 2.L L2d 1); foot in row loadcell_foot; on the counter-clockwise (rail) flank (loadcell.side); the pad is drawn over the web height (envelope: the web stands 2.0 off the coupling sleeve below the block) (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
     kind: prism
     axis: null
     projection: rectangle
@@ -553,15 +553,15 @@ features:
       - ['(loadcell.web_s[0]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.web_t[1])) * sind(jackscrew.angle[1])', '(loadcell.web_s[0]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.web_t[1])) * cosd(jackscrew.angle[1])']
     label: null
     neighbours:
-    - {id: anchor_a, class: C, g_min: 0, source: 'pad on the anchor block flank at |t| 21, 4 x M6 8.8 tapped into the block (Designer 2.L L0 2 (1)); plan faces touch', kind: fastened}
+    - {id: anchor_a, class: C, g_min: 0, source: 'pad on the anchor block flank at |t| 21, 4 x M6 DIN 7984 low-head in counterbores, tapped into the block (Designer 2.L L0 2 (1), L2d 1); plan faces touch', kind: fastened}
     - {id: loadcell_foot_a, class: C, g_min: 0, source: 'one body: web and foot of the steel carrier (Designer 2.L L0 2 (1))', kind: one_body}
-    sense: []
+    sense: [{pred: azimuth, expr: 'jackscrew.angle[1] + atand((loadcell.web_t[0] - loadcell.web_pad + loadcell.web_t[1]) / (loadcell.web_s[0] + loadcell.web_s[1]))', tol_deg: 0.1, source: 'carrier web flank, Design Note 48 addendum D1 A (sign of the ruling, not loadcell.side)'}]   # 2.L L3 (Topologist 2.L FIX 2)
     chain: [axial]
     moves: false
 
   - id: loadcell_foot_a
     name: load-cell carrier foot
-    shape: 'carrier foot, steel 10 thick, one body with the carrier web: s 174 to 226, |t| 23 to 62, z_A 945.5 to 955.5 on the free-end spacer, 2 x M6 x 30 8.8 from above; foot top 10.14 under the descent arm (a, b); on the counter-clockwise (rail) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    shape: 'carrier foot, steel 10 thick, one body with the carrier web: s 174 to 226, |t| 23 to 62, z_A 945.5 to 955.5 on the free-end spacer, 2 x M6 x 30 ISO 4762 8.8 from above; foot top 10.14 under the descent arm (a, b); on the counter-clockwise (rail) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
     kind: prism
     axis: null
     projection: rectangle
@@ -578,7 +578,7 @@ features:
       - ['(loadcell.foot_s[0]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.web_t[1])) * sind(jackscrew.angle[1])', '(loadcell.foot_s[0]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.web_t[1])) * cosd(jackscrew.angle[1])']
     label: null
     neighbours:
-    - {id: loadcell_a, class: C, g_min: 0, source: 'carrier foot on the free-end spacer, 2 x M6 x 30 8.8 from above (Designer 2.L L0 2 (1), 2 (3))', kind: fastened}
+    - {id: loadcell_a, class: C, g_min: 0, source: 'carrier foot on the free-end spacer, 2 x M6 x 30 ISO 4762 8.8 from above (Designer 2.L L0 2 (1), 2 (3))', kind: fastened}
     - {id: descent_arm, class: G, g_min: 10, source: 'foot top 955.5 to the descent-arm bottom 965.64: 10.14 (plan 8.96; Designer 2.L L0 2 (5) clearance table)'}
     sense: []
     chain: [axial]
@@ -600,7 +600,7 @@ features:
     label: null
     neighbours:
     - {id: loadcell_seat_a, class: C, g_min: 0, source: 'fixed-end spacer on the seat shelf, 2 x M6 x 40 ISO 4762 from below (Designer 2.L L0b 1.5); the envelope also meets the leg top (cell flex zone 6.0 above the leg, L0b 1.6)', kind: fastened}
-    sense: []
+    sense: [{pred: azimuth, expr: 'jackscrew.angle[1] + atand((loadcell.t_in + loadcell.t_out) / (loadcell.s_in + loadcell.s_out))', tol_deg: 0.1, source: 'cell flank, Design Note 48 addendum D1 A (sign of the ruling, not loadcell.side)'}]   # 2.L L3 (Topologist 2.L FIX 2)
     chain: [axial]
     moves: false
 
@@ -827,7 +827,7 @@ features:
     moves: false
   - id: bracket_anchor_b
     name: load-cell carrier web
-    shape: 'steel load-cell carrier replacing the 30-6060 stub arm (Design Note 48), web: 12 thick at |t| 23 to 35, s 184 to 226, z_A 945.5 to 998.5, with a 2 mm pad (|t| 21 to 23) on the anchor block flank over the block body height (975.5 to 998.5), fixed by 4 x M6 8.8 tapped into the block (s 205 +- 14, z 980.5, 993.5); foot in row loadcell_foot; on the clockwise (rail) flank (loadcell.side); the pad is drawn over the web height (envelope: the web stands 2.0 off the coupling sleeve below the block) (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    shape: 'steel load-cell carrier replacing the 30-6060 stub arm (Design Note 48), web: 10 thick at |t| 23 to 33 (Designer 2.L L2d 1), s 184 to 226, z_A 945.5 to 998.5, with a 2 mm pad (|t| 21 to 23) on the anchor block flank over the block body height (975.5 to 998.5), fixed by 4 x M6 x 20 DIN 7984 8.8 low-head socket screws in counterbores D11 x 4.5, heads 0.5 below the web face, tapped into the block (s 205 +- 14, z 980.5, 993.5; Designer 2.L L2d 1); foot in row loadcell_foot; on the clockwise (rail) flank (loadcell.side); the pad is drawn over the web height (envelope: the web stands 2.0 off the coupling sleeve below the block) (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
     kind: prism
     axis: null
     projection: rectangle
@@ -840,15 +840,15 @@ features:
       - ['(loadcell.web_s[0]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.web_t[1])) * sind(jackscrew.angle[0])', '(loadcell.web_s[0]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.web_t[1])) * cosd(jackscrew.angle[0])']
     label: null
     neighbours:
-    - {id: anchor_b, class: C, g_min: 0, source: 'pad on the anchor block flank at |t| 21, 4 x M6 8.8 tapped into the block (Designer 2.L L0 2 (1)); plan faces touch', kind: fastened}
+    - {id: anchor_b, class: C, g_min: 0, source: 'pad on the anchor block flank at |t| 21, 4 x M6 DIN 7984 low-head in counterbores, tapped into the block (Designer 2.L L0 2 (1), L2d 1); plan faces touch', kind: fastened}
     - {id: loadcell_foot_b, class: C, g_min: 0, source: 'one body: web and foot of the steel carrier (Designer 2.L L0 2 (1))', kind: one_body}
-    sense: []
+    sense: [{pred: azimuth, expr: 'jackscrew.angle[0] - atand((loadcell.web_t[0] - loadcell.web_pad + loadcell.web_t[1]) / (loadcell.web_s[0] + loadcell.web_s[1]))', tol_deg: 0.1, source: 'carrier web flank, Design Note 48 addendum D1 A (sign of the ruling, not loadcell.side)'}]   # 2.L L3 (Topologist 2.L FIX 2)
     chain: [axial]
     moves: false
 
   - id: loadcell_foot_b
     name: load-cell carrier foot
-    shape: 'carrier foot, steel 10 thick, one body with the carrier web: s 174 to 226, |t| 23 to 62, z_A 945.5 to 955.5 on the free-end spacer, 2 x M6 x 30 8.8 from above; foot top 10.14 under the descent arm (a, b); on the clockwise (rail) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    shape: 'carrier foot, steel 10 thick, one body with the carrier web: s 174 to 226, |t| 23 to 62, z_A 945.5 to 955.5 on the free-end spacer, 2 x M6 x 30 ISO 4762 8.8 from above; foot top 10.14 under the descent arm (a, b); on the clockwise (rail) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
     kind: prism
     axis: null
     projection: rectangle
@@ -865,7 +865,7 @@ features:
       - ['(loadcell.foot_s[0]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.web_t[1])) * sind(jackscrew.angle[0])', '(loadcell.foot_s[0]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.web_t[1])) * cosd(jackscrew.angle[0])']
     label: null
     neighbours:
-    - {id: loadcell_b, class: C, g_min: 0, source: 'carrier foot on the free-end spacer, 2 x M6 x 30 8.8 from above (Designer 2.L L0 2 (1), 2 (3))', kind: fastened}
+    - {id: loadcell_b, class: C, g_min: 0, source: 'carrier foot on the free-end spacer, 2 x M6 x 30 ISO 4762 8.8 from above (Designer 2.L L0 2 (1), 2 (3))', kind: fastened}
     - {id: descent_arm_b, class: G, g_min: 10, source: 'foot top 955.5 to the descent-arm bottom 965.64: 10.14 (plan 8.96; Designer 2.L L0 2 (5) clearance table)'}
     sense: []
     chain: [axial]
@@ -884,10 +884,10 @@ features:
       - ['(loadcell.s_out) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.t_in)) * sind(jackscrew.angle[0])', '(loadcell.s_out) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.t_in)) * cosd(jackscrew.angle[0])']
       - ['(loadcell.s_out) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.t_out)) * sind(jackscrew.angle[0])', '(loadcell.s_out) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.t_out)) * cosd(jackscrew.angle[0])']
       - ['(loadcell.s_in) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.t_out)) * sind(jackscrew.angle[0])', '(loadcell.s_in) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.t_out)) * cosd(jackscrew.angle[0])']
-    label: null
+    label: null   # 2.L L3 (M1 s2l1 S2 F1): named in the figure-note part key (s2_plan._loadcell_key); a leader label or key mark on set b is unplaceable at load (wholly under the box tie ring; seat, leg, foot and web leaders fail K4 n2 / p, MEASURED, l3/logs/k4s2_*.log)
     neighbours:
     - {id: loadcell_seat_b, class: C, g_min: 0, source: 'fixed-end spacer on the seat shelf, 2 x M6 x 40 ISO 4762 from below (Designer 2.L L0b 1.5); the envelope also meets the leg top (cell flex zone 6.0 above the leg, L0b 1.6)', kind: fastened}
-    sense: []
+    sense: [{pred: azimuth, expr: 'jackscrew.angle[0] - atand((loadcell.t_in + loadcell.t_out) / (loadcell.s_in + loadcell.s_out))', tol_deg: 0.1, source: 'cell flank, Design Note 48 addendum D1 A (sign of the ruling, not loadcell.side)'}]   # 2.L L3 (Topologist 2.L FIX 2)
     chain: [axial]
     moves: false
 
@@ -1113,7 +1113,7 @@ features:
     moves: false
   - id: bracket_anchor_c
     name: load-cell carrier web
-    shape: 'steel load-cell carrier replacing the 30-6060 stub arm (Design Note 48), web: 12 thick at |t| 23 to 35, s 184 to 226, z_A 945.5 to 998.5, with a 2 mm pad (|t| 21 to 23) on the anchor block flank over the block body height (975.5 to 998.5), fixed by 4 x M6 8.8 tapped into the block (s 205 +- 14, z 980.5, 993.5); foot in row loadcell_foot; on the clockwise (rail-free) flank (loadcell.side); the pad is drawn over the web height (envelope: the web stands 2.0 off the coupling sleeve below the block) (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    shape: 'steel load-cell carrier replacing the 30-6060 stub arm (Design Note 48), web: 10 thick at |t| 23 to 33 (Designer 2.L L2d 1), s 184 to 226, z_A 945.5 to 998.5, with a 2 mm pad (|t| 21 to 23) on the anchor block flank over the block body height (975.5 to 998.5), fixed by 4 x M6 x 20 DIN 7984 8.8 low-head socket screws in counterbores D11 x 4.5, heads 0.5 below the web face, tapped into the block (s 205 +- 14, z 980.5, 993.5; Designer 2.L L2d 1); foot in row loadcell_foot; on the clockwise (rail-free) flank (loadcell.side); the pad is drawn over the web height (envelope: the web stands 2.0 off the coupling sleeve below the block) (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
     kind: prism
     axis: null
     projection: rectangle
@@ -1126,15 +1126,15 @@ features:
       - ['(loadcell.web_s[0]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.web_t[1])) * sind(jackscrew.angle[2])', '(loadcell.web_s[0]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.web_t[1])) * cosd(jackscrew.angle[2])']
     label: null
     neighbours:
-    - {id: anchor_c, class: C, g_min: 0, source: 'pad on the anchor block flank at |t| 21, 4 x M6 8.8 tapped into the block (Designer 2.L L0 2 (1)); plan faces touch', kind: fastened}
+    - {id: anchor_c, class: C, g_min: 0, source: 'pad on the anchor block flank at |t| 21, 4 x M6 DIN 7984 low-head in counterbores, tapped into the block (Designer 2.L L0 2 (1), L2d 1); plan faces touch', kind: fastened}
     - {id: loadcell_foot_c, class: C, g_min: 0, source: 'one body: web and foot of the steel carrier (Designer 2.L L0 2 (1))', kind: one_body}
-    sense: []
+    sense: [{pred: azimuth, expr: 'jackscrew.angle[2] - atand((loadcell.web_t[0] - loadcell.web_pad + loadcell.web_t[1]) / (loadcell.web_s[0] + loadcell.web_s[1]))', tol_deg: 0.1, source: 'carrier web flank, Design Note 48 addendum D1 A (sign of the ruling, not loadcell.side)'}]   # 2.L L3 (Topologist 2.L FIX 2)
     chain: [axial]
     moves: false
 
   - id: loadcell_foot_c
     name: load-cell carrier foot
-    shape: 'carrier foot, steel 10 thick, one body with the carrier web: s 174 to 226, |t| 23 to 62, z_A 945.5 to 955.5 on the free-end spacer, 2 x M6 x 30 8.8 from above; foot top 10.14 under the descent arm (a, b); on the clockwise (rail-free) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    shape: 'carrier foot, steel 10 thick, one body with the carrier web: s 174 to 226, |t| 23 to 62, z_A 945.5 to 955.5 on the free-end spacer, 2 x M6 x 30 ISO 4762 8.8 from above; foot top 10.14 under the descent arm (a, b); on the clockwise (rail-free) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
     kind: prism
     axis: null
     projection: rectangle
@@ -1151,7 +1151,7 @@ features:
       - ['(loadcell.foot_s[0]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.web_t[1])) * sind(jackscrew.angle[2])', '(loadcell.foot_s[0]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.web_t[1])) * cosd(jackscrew.angle[2])']
     label: null
     neighbours:
-    - {id: loadcell_c, class: C, g_min: 0, source: 'carrier foot on the free-end spacer, 2 x M6 x 30 8.8 from above (Designer 2.L L0 2 (1), 2 (3))', kind: fastened}
+    - {id: loadcell_c, class: C, g_min: 0, source: 'carrier foot on the free-end spacer, 2 x M6 x 30 ISO 4762 8.8 from above (Designer 2.L L0 2 (1), 2 (3))', kind: fastened}
     sense: []
     chain: [axial]
     moves: false
@@ -1172,7 +1172,7 @@ features:
     label: null
     neighbours:
     - {id: loadcell_seat_c, class: C, g_min: 0, source: 'fixed-end spacer on the seat shelf, 2 x M6 x 40 ISO 4762 from below (Designer 2.L L0b 1.5); the envelope also meets the leg top (cell flex zone 6.0 above the leg, L0b 1.6)', kind: fastened}
-    sense: []
+    sense: [{pred: azimuth, expr: 'jackscrew.angle[2] - atand((loadcell.t_in + loadcell.t_out) / (loadcell.s_in + loadcell.s_out))', tol_deg: 0.1, source: 'cell flank, Design Note 48 addendum D1 A (sign of the ruling, not loadcell.side)'}]   # 2.L L3 (Topologist 2.L FIX 2)
     chain: [axial]
     moves: false
 
@@ -1290,7 +1290,7 @@ features:
 
   - id: loadcell_box
     name: load-cell transmitter box
-    shape: 'transmitter box placeholder 80 x 50 x 30, standing 50 tall on the base-plate top at the back long edge, x 130 to 210, y -300 to -270, z_A 12 to 62, 2 x M4 into the plate (Design Note 48 addendum D3 A; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md)); the cables run down each column flank and along the plate edge (not drawn)'
+    shape: 'transmitter box placeholder 80 x 50 x 30, standing 50 tall on the base-plate top at the back long edge, x 130 to 210, y -300 to -270, z_A 12 to 62, 2 x M4 into the plate (Design Note 48 addendum D3 A; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md)); cables enter the east face (rows loadcell_cable_a, _b, _c; Designer 2.L L2d 2); mass loadcell.box_mass'
     kind: prism
     axis: null
     projection: rectangle
@@ -1301,12 +1301,175 @@ features:
       - ['loadcell.box_xy[1]', 'loadcell.box_xy[2]']
       - ['loadcell.box_xy[1]', 'loadcell.box_xy[3]']
       - ['loadcell.box_xy[0]', 'loadcell.box_xy[3]']
-    label: null
+    label: null   # 2.L L3 (M1 s2l1 S2 F1): named in the figure-note part key (s2_plan._loadcell_key); a leader label fails K4 n2 / n3 / p against the cable a and b rises at the east face and the plate edge band (MEASURED, l3/logs/k4s2_*.log)
     neighbours:
     - {id: base_plate, class: C, g_min: 0, source: 'box on the base-plate top, 2 x M4 tapped (Designer 2.L L0 2 (4))', kind: fastened}
     sense: []
     chain: []
     moves: false
+
+  - id: loadcell_cable_a
+    name: load-cell cable a
+    shape: 'load-cell lead D 5 (ASSUMED) from cell a fixed end to the transmitter box east face, drawn as the plan of its route polyline (loadcell.cable_route_a, square corners; the cable bends inside each at loadcell.cable_bend_r or more); vertical legs project to points; green (Designer 2.L L2d (research/sean/cr_scratch/step2_designer_loadcell_fixes.md) 2)'
+    kind: line
+    axis: null
+    projection: rectangle
+    keys: [loadcell.cable_route_a, loadcell.cable_d, loadcell.cable_bend_r]
+    z_rule: {z_min: 'loadcell.cable_route_a[10][2] - loadcell.cable_d / 2', z_max: 'loadcell.cable_route_a[0][2] + loadcell.cable_d / 2'}
+    plan_poly:
+    - strip:
+        from: ['loadcell.cable_route_a[0][0]', 'loadcell.cable_route_a[0][1]']
+        to: ['loadcell.cable_route_a[1][0]', 'loadcell.cable_route_a[1][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_a[2][0]', 'loadcell.cable_route_a[2][1]']
+        to: ['loadcell.cable_route_a[3][0]', 'loadcell.cable_route_a[3][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_a[4][0]', 'loadcell.cable_route_a[4][1]']
+        to: ['loadcell.cable_route_a[5][0]', 'loadcell.cable_route_a[5][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_a[5][0]', 'loadcell.cable_route_a[5][1]']
+        to: ['loadcell.cable_route_a[6][0]', 'loadcell.cable_route_a[6][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_a[6][0]', 'loadcell.cable_route_a[6][1]']
+        to: ['loadcell.cable_route_a[7][0]', 'loadcell.cable_route_a[7][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_a[7][0]', 'loadcell.cable_route_a[7][1]']
+        to: ['loadcell.cable_route_a[8][0]', 'loadcell.cable_route_a[8][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_a[8][0]', 'loadcell.cable_route_a[8][1]']
+        to: ['loadcell.cable_route_a[9][0]', 'loadcell.cable_route_a[9][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_a[10][0]', 'loadcell.cable_route_a[10][1]']
+        to: ['loadcell.cable_route_a[11][0]', 'loadcell.cable_route_a[11][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_a[11][0]', 'loadcell.cable_route_a[11][1]']
+        to: ['loadcell.cable_route_a[12][0]', 'loadcell.cable_route_a[12][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_a[12][0]', 'loadcell.cable_route_a[12][1]']
+        to: ['loadcell.cable_route_a[13][0]', 'loadcell.cable_route_a[13][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_a[14][0]', 'loadcell.cable_route_a[14][1]']
+        to: ['loadcell.cable_route_a[15][0]', 'loadcell.cable_route_a[15][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_a[15][0]', 'loadcell.cable_route_a[15][1]']
+        to: ['loadcell.cable_route_a[16][0]', 'loadcell.cable_route_a[16][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_a[16][0]', 'loadcell.cable_route_a[16][1]']
+        to: ['loadcell.cable_route_a[17][0]', 'loadcell.cable_route_a[17][1]']
+        half_width: loadcell.cable_d / 2
+    label: null
+    neighbours: []
+    sense: []
+    chain: []
+    moves: false
+    notes:
+      - "cable (kind line: no K7 area); its clearances are S2-9 (route branch, every pose, z per segment)"
+
+  - id: loadcell_cable_b
+    name: load-cell cable b
+    shape: 'load-cell lead D 5 (ASSUMED) from cell b fixed end to the transmitter box east face, drawn as the plan of its route polyline (loadcell.cable_route_b, square corners; the cable bends inside each at loadcell.cable_bend_r or more); vertical legs project to points; green (Designer 2.L L2d (research/sean/cr_scratch/step2_designer_loadcell_fixes.md) 2)'
+    kind: line
+    axis: null
+    projection: rectangle
+    keys: [loadcell.cable_route_b, loadcell.cable_d, loadcell.cable_bend_r]
+    z_rule: {z_min: 'loadcell.cable_route_b[6][2] - loadcell.cable_d / 2', z_max: 'loadcell.cable_route_b[0][2] + loadcell.cable_d / 2'}
+    plan_poly:
+    - strip:
+        from: ['loadcell.cable_route_b[0][0]', 'loadcell.cable_route_b[0][1]']
+        to: ['loadcell.cable_route_b[1][0]', 'loadcell.cable_route_b[1][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_b[2][0]', 'loadcell.cable_route_b[2][1]']
+        to: ['loadcell.cable_route_b[3][0]', 'loadcell.cable_route_b[3][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_b[4][0]', 'loadcell.cable_route_b[4][1]']
+        to: ['loadcell.cable_route_b[5][0]', 'loadcell.cable_route_b[5][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_b[5][0]', 'loadcell.cable_route_b[5][1]']
+        to: ['loadcell.cable_route_b[6][0]', 'loadcell.cable_route_b[6][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_b[6][0]', 'loadcell.cable_route_b[6][1]']
+        to: ['loadcell.cable_route_b[7][0]', 'loadcell.cable_route_b[7][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_b[7][0]', 'loadcell.cable_route_b[7][1]']
+        to: ['loadcell.cable_route_b[8][0]', 'loadcell.cable_route_b[8][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_b[8][0]', 'loadcell.cable_route_b[8][1]']
+        to: ['loadcell.cable_route_b[9][0]', 'loadcell.cable_route_b[9][1]']
+        half_width: loadcell.cable_d / 2
+    label: null
+    neighbours: []
+    sense: []
+    chain: []
+    moves: false
+    notes:
+      - "cable (kind line: no K7 area); its clearances are S2-9 (route branch, every pose, z per segment)"
+
+  - id: loadcell_cable_c
+    name: load-cell cable c
+    shape: 'load-cell lead D 5 (ASSUMED) from cell c fixed end to the transmitter box east face, drawn as the plan of its route polyline (loadcell.cable_route_c, square corners; the cable bends inside each at loadcell.cable_bend_r or more); vertical legs project to points; green (Designer 2.L L2d (research/sean/cr_scratch/step2_designer_loadcell_fixes.md) 2)'
+    kind: line
+    axis: null
+    projection: rectangle
+    keys: [loadcell.cable_route_c, loadcell.cable_d, loadcell.cable_bend_r]
+    z_rule: {z_min: 'loadcell.cable_route_c[4][2] - loadcell.cable_d / 2', z_max: 'loadcell.cable_route_c[0][2] + loadcell.cable_d / 2'}
+    plan_poly:
+    - strip:
+        from: ['loadcell.cable_route_c[0][0]', 'loadcell.cable_route_c[0][1]']
+        to: ['loadcell.cable_route_c[1][0]', 'loadcell.cable_route_c[1][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_c[2][0]', 'loadcell.cable_route_c[2][1]']
+        to: ['loadcell.cable_route_c[3][0]', 'loadcell.cable_route_c[3][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_c[4][0]', 'loadcell.cable_route_c[4][1]']
+        to: ['loadcell.cable_route_c[5][0]', 'loadcell.cable_route_c[5][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_c[5][0]', 'loadcell.cable_route_c[5][1]']
+        to: ['loadcell.cable_route_c[6][0]', 'loadcell.cable_route_c[6][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_c[6][0]', 'loadcell.cable_route_c[6][1]']
+        to: ['loadcell.cable_route_c[7][0]', 'loadcell.cable_route_c[7][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_c[8][0]', 'loadcell.cable_route_c[8][1]']
+        to: ['loadcell.cable_route_c[9][0]', 'loadcell.cable_route_c[9][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_c[9][0]', 'loadcell.cable_route_c[9][1]']
+        to: ['loadcell.cable_route_c[10][0]', 'loadcell.cable_route_c[10][1]']
+        half_width: loadcell.cable_d / 2
+    - strip:
+        from: ['loadcell.cable_route_c[10][0]', 'loadcell.cable_route_c[10][1]']
+        to: ['loadcell.cable_route_c[11][0]', 'loadcell.cable_route_c[11][1]']
+        half_width: loadcell.cable_d / 2
+    label: null
+    neighbours: []
+    sense: []
+    chain: []
+    moves: false
+    notes:
+      - "cable (kind line: no K7 area); its clearances are S2-9 (route branch, every pose, z per segment)"
 
   - id: bracket_guide_c
     name: "top-guide bracket arm"

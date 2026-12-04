@@ -1,7 +1,7 @@
 {
  "sketch": "s1",
  "rev": 16,
- "timestamp": "2026-12-04T12:41:06",
+ "timestamp": "2026-12-04T16:10:00",
  "spec": "s1_spec.yaml",
  "spec_status": "1.5 (c) red-first by The Engineer, 2026-11-30 (research/sean/cr_scratch/step1.5_engineer_redfirst.md: box tie ring rows top_tie_plate and tie_post_x (Designer P2f2 R5), screw shape text (Systems Engineer P2f2 N7)); 1.5 (b) edits for S1 r11, sign-off due (Designer part list, Loftsman placement): upper assembly under Quinn 12.1 configuration (A) (Design Note 37); history: signed (Designer, Loftsman; pose table confirmed by Sean 2026-11-25); r8 edits at 1.3 P6 under the orchestrator-named exceptions (a) to (f)",
  "script": "s1_side_poses.py",
@@ -9,7 +9,7 @@
  "frame": "z_S = z_A + jig.datum_a_above_floor",
  "files_sha256": {
   "params.yaml": "9469288a75c2dc57536e2a37f4e18db32e5da2a10d3bf8139cedfe006811c7b7",
-  "proposed_params.yaml": "c1b2b33d40b33d5270392ef79c12e63364177eaddf1d059cd15ca0c08a78f877"
+  "proposed_params.yaml": "de851ee86be05eacef6ac6a269e188035c8043c02c5587ded05079a80a2bd533"
  },
  "keys_read": {
   "base.plate_thickness": {
@@ -967,8 +967,22 @@
    "origin": "overlay",
    "status": "ASSUMED"
   },
+  "loadcell.box": {
+   "value": [
+    80,
+    50,
+    30
+   ],
+   "origin": "overlay",
+   "status": "ASSUMED"
+  },
+  "loadcell.box_mass": {
+   "value": 0.25,
+   "origin": "overlay",
+   "status": "ASSUMED"
+  },
   "loadcell.carrier_mass": {
-   "value": 0.344,
+   "value": 0.316,
    "origin": "overlay",
    "status": "DERIVED"
   },
@@ -1166,12 +1180,12 @@
     226
    ],
    "origin": "overlay",
-   "status": "ASSUMED"
+   "status": "DERIVED"
   },
   "loadcell.web_t": {
    "value": [
     23,
-    35
+    33
    ],
    "origin": "overlay",
    "status": "ASSUMED"
@@ -2028,7 +2042,7 @@
   {
    "id": "K2",
    "result": "pass",
-   "reason": "851 spec keys resolve; 584 overlay leaves sourced, legal status, no shadow; 83 expr leaves agree within 0.05",
+   "reason": "851 spec keys resolve; 596 overlay leaves sourced, legal status, no shadow; 84 expr leaves agree within 0.05",
    "measured": 0,
    "threshold": 0,
    "n_issues": 0,
@@ -23424,7 +23438,7 @@
      "ring|bracket_anchor_a",
      "G",
      "F",
-     -168.311,
+     -166.579,
      801.84,
      0.0,
      "XZ projection (exact)"
@@ -23464,7 +23478,7 @@
      "ring|bracket_anchor_b",
      "G",
      "F",
-     -168.311,
+     -166.579,
      801.84,
      0.0,
      "XZ projection (exact)"
@@ -23794,7 +23808,7 @@
      "nut_housing_a|loadcell_foot_a",
      "G",
      "F",
-     -5.189,
+     -6.921,
      835.84,
      0.0,
      "XZ projection (exact)"
@@ -23834,7 +23848,7 @@
      "nut_housing_a|loadcell_foot_b",
      "G",
      "F",
-     -5.189,
+     -6.921,
      893.129,
      0.0,
      "XZ projection (exact)"
@@ -24064,7 +24078,7 @@
      "nut_housing_b|loadcell_foot_a",
      "G",
      "F",
-     -5.189,
+     -6.921,
      893.129,
      0.0,
      "XZ projection (exact)"
@@ -24104,7 +24118,7 @@
      "nut_housing_b|loadcell_foot_b",
      "G",
      "F",
-     -5.189,
+     -6.921,
      835.84,
      0.0,
      "XZ projection (exact)"
@@ -24324,7 +24338,7 @@
      "pinion_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -24364,7 +24378,7 @@
      "pinion_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -24584,7 +24598,7 @@
      "pinion_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -24624,7 +24638,7 @@
      "pinion_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -24844,7 +24858,7 @@
      "motor23_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band"
@@ -24884,7 +24898,7 @@
      "motor23_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band"
@@ -25104,7 +25118,7 @@
      "motor23_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band"
@@ -25144,7 +25158,7 @@
      "motor23_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band"
@@ -25454,7 +25468,7 @@
      "loadcell_foot_a|loadcell_a",
      "C",
      "C",
-     -49.383,
+     -51.115,
      0.0,
      0.0,
      "XZ projection (exact)"
@@ -25614,7 +25628,7 @@
      "loadcell_foot_b|loadcell_b",
      "C",
      "C",
-     -49.383,
+     -51.115,
      0.0,
      0.0,
      "XZ projection (exact)"
@@ -25884,7 +25898,7 @@
      "motor_shaft_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band"
@@ -25924,7 +25938,7 @@
      "motor_shaft_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band"
@@ -26154,7 +26168,7 @@
      "motor_shaft_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band"
@@ -26194,7 +26208,7 @@
      "motor_shaft_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band"
@@ -26504,7 +26518,7 @@
      "drill_bevel|bracket_anchor_a",
      "G",
      "F",
-     -106.631,
+     -104.899,
      879.893,
      0.0,
      "XZ projection (exact)"
@@ -26544,7 +26558,7 @@
      "drill_bevel|bracket_anchor_b",
      "G",
      "F",
-     -106.631,
+     -104.899,
      879.893,
      0.0,
      "XZ projection (exact)"
@@ -26774,7 +26788,7 @@
      "iris_bevel|bracket_anchor_a",
      "G",
      "F",
-     -106.631,
+     -104.899,
      905.751,
      0.0,
      "XZ projection (exact)"
@@ -26814,7 +26828,7 @@
      "iris_bevel|bracket_anchor_b",
      "G",
      "F",
-     -106.631,
+     -104.899,
      905.751,
      0.0,
      "XZ projection (exact)"
@@ -27054,7 +27068,7 @@
      "ring_lobe_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band"
@@ -27094,7 +27108,7 @@
      "ring_lobe_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band"
@@ -27364,7 +27378,7 @@
      "support_box_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band"
@@ -27404,7 +27418,7 @@
      "support_box_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band"
@@ -27624,7 +27638,7 @@
      "iris_pinion_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -27664,7 +27678,7 @@
      "iris_pinion_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -27884,7 +27898,7 @@
      "motor17_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band"
@@ -27924,7 +27938,7 @@
      "motor17_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band"
@@ -28175,7 +28189,7 @@
      "G",
      "F",
      -16.543,
-     777.592,
+     777.626,
      0.0,
      "XZ projection (exact)"
     ],
@@ -28184,7 +28198,7 @@
      "carriage_a|loadcell_foot_a",
      "G",
      "F",
-     -4.419,
+     -6.151,
      820.243,
      0.0,
      "XZ projection (exact)"
@@ -28224,7 +28238,7 @@
      "carriage_a|loadcell_foot_b",
      "G",
      "F",
-     -4.419,
+     -6.151,
      913.323,
      0.0,
      "XZ projection (exact)"
@@ -28424,8 +28438,8 @@
      "ring_ear_a|bracket_anchor_a",
      "G",
      "F",
-     -33.581,
-     801.842,
+     -31.849,
+     801.846,
      0.0,
      "XZ projection (exact)"
     ],
@@ -28434,7 +28448,7 @@
      "ring_ear_a|loadcell_foot_a",
      "G",
      "F",
-     -35.811,
+     -37.543,
      844.84,
      0.0,
      "XZ projection (exact)"
@@ -28464,7 +28478,7 @@
      "ring_ear_a|bracket_anchor_b",
      "G",
      "F",
-     -33.581,
+     -31.849,
      889.498,
      0.0,
      "XZ projection (exact)"
@@ -28474,7 +28488,7 @@
      "ring_ear_a|loadcell_foot_b",
      "G",
      "F",
-     -35.811,
+     -37.543,
      925.296,
      0.0,
      "XZ projection (exact)"
@@ -28714,7 +28728,7 @@
      "ring_lobe_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band"
@@ -28754,7 +28768,7 @@
      "ring_lobe_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band"
@@ -29024,7 +29038,7 @@
      "support_box_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band"
@@ -29064,7 +29078,7 @@
      "support_box_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band"
@@ -29284,7 +29298,7 @@
      "iris_pinion_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -29324,7 +29338,7 @@
      "iris_pinion_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -29544,7 +29558,7 @@
      "motor17_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band"
@@ -29584,7 +29598,7 @@
      "motor17_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band"
@@ -29844,7 +29858,7 @@
      "carriage_b|loadcell_foot_a",
      "G",
      "F",
-     -4.419,
+     -6.151,
      913.323,
      0.0,
      "XZ projection (exact)"
@@ -29875,7 +29889,7 @@
      "G",
      "F",
      -16.543,
-     777.592,
+     777.626,
      0.0,
      "XZ projection (exact)"
     ],
@@ -29884,7 +29898,7 @@
      "carriage_b|loadcell_foot_b",
      "G",
      "F",
-     -4.419,
+     -6.151,
      820.243,
      0.0,
      "XZ projection (exact)"
@@ -30084,7 +30098,7 @@
      "ring_ear_b|bracket_anchor_a",
      "G",
      "F",
-     -33.581,
+     -31.849,
      889.498,
      0.0,
      "XZ projection (exact)"
@@ -30094,7 +30108,7 @@
      "ring_ear_b|loadcell_foot_a",
      "G",
      "F",
-     -35.811,
+     -37.543,
      925.296,
      0.0,
      "XZ projection (exact)"
@@ -30124,8 +30138,8 @@
      "ring_ear_b|bracket_anchor_b",
      "G",
      "F",
-     -33.581,
-     801.842,
+     -31.849,
+     801.846,
      0.0,
      "XZ projection (exact)"
     ],
@@ -30134,7 +30148,7 @@
      "ring_ear_b|loadcell_foot_b",
      "G",
      "F",
-     -35.811,
+     -37.543,
      844.84,
      0.0,
      "XZ projection (exact)"
@@ -30434,7 +30448,7 @@
      "park_pin_lug|loadcell_foot_a",
      "G",
      "depth-separated",
-     49.452,
+     47.72,
      null,
      null,
      "depth band"
@@ -31934,7 +31948,7 @@
      "base_frame|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -242.311,
+     -240.579,
      945.5,
      0.0,
      "XZ projection (exact)"
@@ -32014,7 +32028,7 @@
      "base_frame|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -242.311,
+     -240.579,
      945.5,
      0.0,
      "XZ projection (exact)"
@@ -32914,7 +32928,7 @@
      "base_plate|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -242.311,
+     -240.579,
      933.5,
      0.0,
      "XZ projection (exact)"
@@ -32994,7 +33008,7 @@
      "base_plate|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -242.311,
+     -240.579,
      933.5,
      0.0,
      "XZ projection (exact)"
@@ -33824,7 +33838,7 @@
      "receiver|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -38.311,
+     -36.579,
      822.657,
      0.0,
      "XZ projection (exact)"
@@ -33904,7 +33918,7 @@
      "receiver|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -38.311,
+     -36.579,
      822.657,
      0.0,
      "XZ projection (exact)"
@@ -34764,7 +34778,7 @@
      "collet|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -5.601,
+     -3.869,
      880.632,
      0.0,
      "XZ projection (exact)"
@@ -34844,7 +34858,7 @@
      "collet|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -5.601,
+     -3.869,
      880.632,
      0.0,
      "XZ projection (exact)"
@@ -35724,7 +35738,7 @@
      "core_seat|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.189,
+     12.921,
      null,
      null,
      "depth band"
@@ -35804,7 +35818,7 @@
      "core_seat|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.189,
+     12.921,
      null,
      null,
      "depth band"
@@ -36634,7 +36648,7 @@
      "holder|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -10.351,
+     -8.619,
      798.308,
      0.0,
      "XZ projection (exact)"
@@ -36714,7 +36728,7 @@
      "holder|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -10.351,
+     -8.619,
      798.308,
      0.0,
      "XZ projection (exact)"
@@ -37544,7 +37558,7 @@
      "wingnut|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -53.311,
+     -51.579,
      797.14,
      0.0,
      "XZ projection (exact)"
@@ -37624,7 +37638,7 @@
      "wingnut|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -53.311,
+     -51.579,
      797.14,
      0.0,
      "XZ projection (exact)"
@@ -38474,7 +38488,7 @@
      "washer|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -9.911,
+     -8.179,
      805.127,
      0.0,
      "XZ projection (exact)"
@@ -38554,7 +38568,7 @@
      "washer|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -9.911,
+     -8.179,
      805.127,
      0.0,
      "XZ projection (exact)"
@@ -39384,7 +39398,7 @@
      "collar|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -14.511,
+     -12.779,
      791.222,
      0.0,
      "XZ projection (exact)"
@@ -39464,7 +39478,7 @@
      "collar|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -14.511,
+     -12.779,
      791.222,
      0.0,
      "XZ projection (exact)"
@@ -40294,7 +40308,7 @@
      "core_750|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.689,
+     13.421,
      null,
      null,
      "depth band"
@@ -40374,7 +40388,7 @@
      "core_750|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.689,
+     13.421,
      null,
      null,
      "depth band"
@@ -41194,7 +41208,7 @@
      "drill_head|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -27.211,
+     -25.479,
      80.949,
      0.0,
      "XZ projection (exact)"
@@ -41274,7 +41288,7 @@
      "drill_head|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -27.211,
+     -25.479,
      80.949,
      0.0,
      "XZ projection (exact)"
@@ -42084,7 +42098,7 @@
      "drill_tube|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -14.511,
+     -12.779,
      98.754,
      0.0,
      "XZ projection (exact)"
@@ -42164,7 +42178,7 @@
      "drill_tube|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -14.511,
+     -12.779,
      98.754,
      0.0,
      "XZ projection (exact)"
@@ -46674,7 +46688,7 @@
      "screw_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     12.811,
+     11.079,
      null,
      null,
      "depth band"
@@ -46754,7 +46768,7 @@
      "screw_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     12.811,
+     11.079,
      null,
      null,
      "depth band"
@@ -47434,7 +47448,7 @@
      "screw_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     12.811,
+     11.079,
      null,
      null,
      "depth band"
@@ -47514,7 +47528,7 @@
      "screw_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     12.811,
+     11.079,
      null,
      null,
      "depth band"
@@ -48224,7 +48238,7 @@
      "nut_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      835.84,
      0.0,
      "XZ projection (exact)"
@@ -48304,7 +48318,7 @@
      "nut_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      894.546,
      0.0,
      "XZ projection (exact)"
@@ -49004,7 +49018,7 @@
      "nut_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      894.546,
      0.0,
      "XZ projection (exact)"
@@ -49084,7 +49098,7 @@
      "nut_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      835.84,
      0.0,
      "XZ projection (exact)"
@@ -49764,7 +49778,7 @@
      "anchor_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      20.0,
      0.0,
      "XZ projection (exact)"
@@ -49844,7 +49858,7 @@
      "anchor_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      311.679,
      0.0,
      "XZ projection (exact)"
@@ -50294,7 +50308,7 @@
      "anchor_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      311.679,
      0.0,
      "XZ projection (exact)"
@@ -50364,7 +50378,7 @@
      "anchor_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      20.0,
      0.0,
      "XZ projection (exact)"
@@ -50794,7 +50808,7 @@
      "guide_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      890.0,
      0.0,
      "XZ projection (exact)"
@@ -50864,7 +50878,7 @@
      "guide_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      945.349,
      0.0,
      "XZ projection (exact)"
@@ -51364,7 +51378,7 @@
      "stop_sleeve_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -5.189,
+     -6.921,
      870.84,
      0.0,
      "XZ projection (exact)"
@@ -51444,7 +51458,7 @@
      "stop_sleeve_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -5.189,
+     -6.921,
      925.966,
      0.0,
      "XZ projection (exact)"
@@ -52074,7 +52088,7 @@
      "guide_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      945.349,
      0.0,
      "XZ projection (exact)"
@@ -52154,7 +52168,7 @@
      "guide_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      890.0,
      0.0,
      "XZ projection (exact)"
@@ -52624,7 +52638,7 @@
      "stop_sleeve_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -5.189,
+     -6.921,
      925.966,
      0.0,
      "XZ projection (exact)"
@@ -52704,7 +52718,7 @@
      "stop_sleeve_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -5.189,
+     -6.921,
      870.84,
      0.0,
      "XZ projection (exact)"
@@ -53324,7 +53338,7 @@
      "liftmotor_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -9.888,
+     -11.62,
      6.0,
      0.0,
      "XZ projection (exact)"
@@ -53404,7 +53418,7 @@
      "liftmotor_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -9.888,
+     -11.62,
      310.083,
      0.0,
      "XZ projection (exact)"
@@ -53794,7 +53808,7 @@
      "liftmotor_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -9.888,
+     -11.62,
      310.083,
      0.0,
      "XZ projection (exact)"
@@ -53874,7 +53888,7 @@
      "liftmotor_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -9.888,
+     -11.62,
      6.0,
      0.0,
      "XZ projection (exact)"
@@ -54254,7 +54268,7 @@
      "frame_upper_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -54284,7 +54298,7 @@
      "frame_upper_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -54664,7 +54678,7 @@
      "frame_upper_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -54744,7 +54758,7 @@
      "frame_upper_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -55074,7 +55088,7 @@
      "descent_stop|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -55154,7 +55168,7 @@
      "descent_stop|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -55664,7 +55678,7 @@
      "descent_stop_b|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -55744,7 +55758,7 @@
      "descent_stop_b|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -56244,7 +56258,7 @@
      "descent_stop_c|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     232.68,
+     234.413,
      null,
      null,
      "depth band"
@@ -56324,7 +56338,7 @@
      "descent_stop_c|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     232.68,
+     234.413,
      null,
      null,
      "depth band"
@@ -56824,7 +56838,7 @@
      "bracket_anchor_a|loadcell_a",
      "F (undeclared)",
      "undeclared:C",
-     -61.507,
+     -60.866,
      0.0,
      0.0,
      "XZ projection (exact)"
@@ -56835,7 +56849,7 @@
      "F (undeclared)",
      "undeclared:F",
      -14.239,
-     37.815,
+     38.263,
      0.0,
      "XZ projection (exact)"
     ],
@@ -56845,7 +56859,7 @@
      "F (undeclared)",
      "undeclared:F",
      -14.115,
-     56.48,
+     56.781,
      0.0,
      "XZ projection (exact)"
     ],
@@ -56884,7 +56898,7 @@
      "bracket_anchor_a|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -33.124,
+     -31.392,
      339.697,
      0.0,
      "XZ projection (exact)"
@@ -56904,7 +56918,7 @@
      "bracket_anchor_a|loadcell_b",
      "F (undeclared)",
      "undeclared:F",
-     -61.507,
+     -60.866,
      336.537,
      0.0,
      "XZ projection (exact)"
@@ -56964,7 +56978,7 @@
      "bracket_anchor_a|descent_stop_post",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -56974,7 +56988,7 @@
      "bracket_anchor_a|descent_stop_post_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -56984,7 +56998,7 @@
      "bracket_anchor_a|descent_stop_post_c",
      "F (undeclared)",
      "undeclared:depth-separated",
-     232.68,
+     234.413,
      null,
      null,
      "depth band"
@@ -56994,7 +57008,7 @@
      "bracket_anchor_a|back_cap",
      "F (undeclared)",
      "undeclared:F",
-     -56.311,
+     -54.579,
      763.103,
      0.0,
      "XZ projection (exact)"
@@ -57004,7 +57018,7 @@
      "bracket_anchor_a|drill_flange",
      "F (undeclared)",
      "undeclared:F",
-     -106.631,
+     -104.899,
      887.026,
      0.0,
      "XZ projection (exact)"
@@ -57014,7 +57028,7 @@
      "bracket_anchor_a|stabilizer_ring",
      "F (undeclared)",
      "undeclared:F",
-     -103.311,
+     -101.579,
      40.134,
      0.0,
      "XZ projection (exact)"
@@ -57025,7 +57039,7 @@
      "F (undeclared)",
      "undeclared:F",
      -0.535,
-     32.574,
+     33.574,
      0.0,
      "XZ projection (exact)"
     ],
@@ -57064,7 +57078,7 @@
      "bracket_anchor_a|top_tie_plate",
      "F (undeclared)",
      "undeclared:F",
-     -248.311,
+     -246.579,
      988.9,
      0.0,
      "XZ projection (exact)"
@@ -57074,7 +57088,7 @@
      "bracket_anchor_a|descent_arm",
      "F (undeclared)",
      "undeclared:plan-separated",
-     -59.33,
+     -57.598,
      28.0,
      0.0,
      "plan footprint (hull of plan_poly pieces)"
@@ -57084,7 +57098,7 @@
      "bracket_anchor_a|descent_arm_b",
      "F (undeclared)",
      "undeclared:F",
-     -59.33,
+     -57.598,
      355.809,
      0.0,
      "XZ projection (exact)"
@@ -57094,7 +57108,7 @@
      "bracket_anchor_a|descent_arm_c",
      "F (undeclared)",
      "undeclared:depth-separated",
-     235.448,
+     237.18,
      null,
      null,
      "depth band"
@@ -57164,7 +57178,7 @@
      "bracket_anchor_a|gear_guard_1",
      "F (undeclared)",
      "undeclared:F",
-     -106.915,
+     -105.183,
      813.84,
      0.0,
      "XZ projection (exact)"
@@ -57174,7 +57188,7 @@
      "bracket_anchor_a|gear_guard_2",
      "F (undeclared)",
      "undeclared:depth-separated",
-     182.194,
+     183.926,
      null,
      null,
      "depth band"
@@ -57184,7 +57198,7 @@
      "bracket_anchor_a|gear_guard_3",
      "F (undeclared)",
      "undeclared:F",
-     -106.915,
+     -105.183,
      841.212,
      0.0,
      "XZ projection (exact)"
@@ -57194,7 +57208,7 @@
      "bracket_anchor_a|camera",
      "F (undeclared)",
      "undeclared:depth-separated",
-     201.689,
+     203.421,
      null,
      null,
      "depth band"
@@ -57234,7 +57248,7 @@
      "bracket_anchor_a|hanger_210_150",
      "F (undeclared)",
      "undeclared:F",
-     -18.015,
+     -16.282,
      83.456,
      0.0,
      "XZ projection (exact)"
@@ -57244,7 +57258,7 @@
      "bracket_anchor_a|hanger_210_270",
      "F (undeclared)",
      "undeclared:depth-separated",
-     155.185,
+     156.917,
      null,
      null,
      "depth band"
@@ -57254,7 +57268,7 @@
      "bracket_anchor_a|hanger_330_270",
      "F (undeclared)",
      "undeclared:depth-separated",
-     155.185,
+     156.917,
      null,
      null,
      "depth band"
@@ -57264,7 +57278,7 @@
      "bracket_anchor_a|hanger_330_30",
      "F (undeclared)",
      "undeclared:F",
-     -18.015,
+     -16.282,
      280.577,
      0.0,
      "XZ projection (exact)"
@@ -57274,7 +57288,7 @@
      "loadcell_foot_a|loadcell_seat_a",
      "F (undeclared)",
      "undeclared:F",
-     -2.115,
+     -3.847,
      34.137,
      0.0,
      "XZ projection (exact)"
@@ -57284,7 +57298,7 @@
      "loadcell_foot_a|loadcell_seat_leg_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.99,
+     -3.722,
      54.086,
      0.0,
      "XZ projection (exact)"
@@ -57294,7 +57308,7 @@
      "loadcell_foot_a|loadcell_clamp_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -57304,7 +57318,7 @@
      "loadcell_foot_a|loadcell_clamp_low_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -57314,7 +57328,7 @@
      "loadcell_foot_a|bracket_guide_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.33,
+     2.598,
      null,
      null,
      "depth band"
@@ -57334,7 +57348,7 @@
      "loadcell_foot_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -49.383,
+     -51.115,
      324.377,
      0.0,
      "XZ projection (exact)"
@@ -57344,7 +57358,7 @@
      "loadcell_foot_a|loadcell_b",
      "F (undeclared)",
      "undeclared:F",
-     -49.383,
+     -51.115,
      328.877,
      0.0,
      "XZ projection (exact)"
@@ -57354,7 +57368,7 @@
      "loadcell_foot_a|loadcell_seat_b",
      "F (undeclared)",
      "undeclared:F",
-     -2.115,
+     -3.847,
      393.435,
      0.0,
      "XZ projection (exact)"
@@ -57364,7 +57378,7 @@
      "loadcell_foot_a|loadcell_seat_leg_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.99,
+     -3.722,
      395.665,
      0.0,
      "XZ projection (exact)"
@@ -57374,7 +57388,7 @@
      "loadcell_foot_a|loadcell_clamp_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -57384,7 +57398,7 @@
      "loadcell_foot_a|loadcell_clamp_low_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -57394,7 +57408,7 @@
      "loadcell_foot_a|bracket_guide_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.33,
+     2.598,
      null,
      null,
      "depth band"
@@ -57464,7 +57478,7 @@
      "loadcell_foot_a|rail_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.59,
+     9.858,
      null,
      null,
      "depth band"
@@ -57474,7 +57488,7 @@
      "loadcell_foot_a|tie_post_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -57484,7 +57498,7 @@
      "loadcell_foot_a|rail_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.59,
+     9.858,
      null,
      null,
      "depth band"
@@ -57494,7 +57508,7 @@
      "loadcell_foot_a|tie_post_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -57534,7 +57548,7 @@
      "loadcell_foot_a|foot_plate_a",
      "F (undeclared)",
      "undeclared:F",
-     -50.689,
+     -52.421,
      923.5,
      0.0,
      "XZ projection (exact)"
@@ -57544,7 +57558,7 @@
      "loadcell_foot_a|foot_bolt_a",
      "F (undeclared)",
      "undeclared:F",
-     -42.189,
+     -43.921,
      918.2,
      0.0,
      "XZ projection (exact)"
@@ -57554,7 +57568,7 @@
      "loadcell_foot_a|foot_plate_b",
      "F (undeclared)",
      "undeclared:F",
-     -50.689,
+     -52.421,
      989.196,
      0.0,
      "XZ projection (exact)"
@@ -57564,7 +57578,7 @@
      "loadcell_foot_a|foot_bolt_b",
      "F (undeclared)",
      "undeclared:F",
-     -42.189,
+     -43.921,
      990.953,
      0.0,
      "XZ projection (exact)"
@@ -57574,7 +57588,7 @@
      "loadcell_foot_a|park_pin_block",
      "F (undeclared)",
      "undeclared:depth-separated",
-     85.292,
+     83.56,
      null,
      null,
      "depth band"
@@ -57584,7 +57598,7 @@
      "loadcell_foot_a|park_pin",
      "F (undeclared)",
      "undeclared:depth-separated",
-     80.684,
+     78.952,
      null,
      null,
      "depth band"
@@ -57594,7 +57608,7 @@
      "loadcell_foot_a|gear_guard_1",
      "F (undeclared)",
      "undeclared:F",
-     -129.757,
+     -131.489,
      856.84,
      0.0,
      "XZ projection (exact)"
@@ -57614,7 +57628,7 @@
      "loadcell_foot_a|gear_guard_3",
      "F (undeclared)",
      "undeclared:F",
-     -129.757,
+     -131.489,
      881.065,
      0.0,
      "XZ projection (exact)"
@@ -57634,7 +57648,7 @@
      "loadcell_foot_a|coupling_sleeve_a",
      "F (undeclared)",
      "undeclared:plan-separated",
-     -8.876,
+     -10.608,
      2.0,
      0.0,
      "plan footprint (hull of plan_poly pieces)"
@@ -57644,7 +57658,7 @@
      "loadcell_foot_a|coupling_sleeve_b",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      311.037,
      0.0,
      "XZ projection (exact)"
@@ -57654,7 +57668,7 @@
      "loadcell_foot_a|hanger_90_30",
      "F (undeclared)",
      "undeclared:F",
-     -26.989,
+     -28.721,
      286.604,
      0.0,
      "XZ projection (exact)"
@@ -57664,7 +57678,7 @@
      "loadcell_foot_a|hanger_90_150",
      "F (undeclared)",
      "undeclared:F",
-     -26.989,
+     -28.721,
      124.705,
      0.0,
      "XZ projection (exact)"
@@ -57754,7 +57768,7 @@
      "loadcell_a|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -61.507,
+     -60.866,
      336.537,
      0.0,
      "XZ projection (exact)"
@@ -57764,7 +57778,7 @@
      "loadcell_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -49.383,
+     -51.115,
      328.877,
      0.0,
      "XZ projection (exact)"
@@ -58184,7 +58198,7 @@
      "loadcell_seat_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -2.115,
+     -3.847,
      393.435,
      0.0,
      "XZ projection (exact)"
@@ -58594,7 +58608,7 @@
      "loadcell_seat_leg_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.99,
+     -3.722,
      395.665,
      0.0,
      "XZ projection (exact)"
@@ -59184,7 +59198,7 @@
      "loadcell_clamp_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -59764,7 +59778,7 @@
      "loadcell_clamp_low_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -60334,7 +60348,7 @@
      "bracket_guide_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.33,
+     2.598,
      null,
      null,
      "depth band"
@@ -60734,7 +60748,7 @@
      "bracket_anchor_b|loadcell_b",
      "F (undeclared)",
      "undeclared:C",
-     -61.507,
+     -60.866,
      0.0,
      0.0,
      "XZ projection (exact)"
@@ -60745,7 +60759,7 @@
      "F (undeclared)",
      "undeclared:F",
      -14.239,
-     37.815,
+     38.263,
      0.0,
      "XZ projection (exact)"
     ],
@@ -60755,7 +60769,7 @@
      "F (undeclared)",
      "undeclared:F",
      -14.115,
-     56.48,
+     56.781,
      0.0,
      "XZ projection (exact)"
     ],
@@ -60794,7 +60808,7 @@
      "bracket_anchor_b|descent_stop_post",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -60804,7 +60818,7 @@
      "bracket_anchor_b|descent_stop_post_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -60814,7 +60828,7 @@
      "bracket_anchor_b|descent_stop_post_c",
      "F (undeclared)",
      "undeclared:depth-separated",
-     232.68,
+     234.413,
      null,
      null,
      "depth band"
@@ -60824,7 +60838,7 @@
      "bracket_anchor_b|back_cap",
      "F (undeclared)",
      "undeclared:F",
-     -56.311,
+     -54.579,
      763.103,
      0.0,
      "XZ projection (exact)"
@@ -60834,7 +60848,7 @@
      "bracket_anchor_b|drill_flange",
      "F (undeclared)",
      "undeclared:F",
-     -106.631,
+     -104.899,
      887.026,
      0.0,
      "XZ projection (exact)"
@@ -60844,7 +60858,7 @@
      "bracket_anchor_b|stabilizer_ring",
      "F (undeclared)",
      "undeclared:F",
-     -103.311,
+     -101.579,
      40.134,
      0.0,
      "XZ projection (exact)"
@@ -60875,7 +60889,7 @@
      "F (undeclared)",
      "undeclared:F",
      -0.535,
-     32.574,
+     33.574,
      0.0,
      "XZ projection (exact)"
     ],
@@ -60894,7 +60908,7 @@
      "bracket_anchor_b|top_tie_plate",
      "F (undeclared)",
      "undeclared:F",
-     -248.311,
+     -246.579,
      988.9,
      0.0,
      "XZ projection (exact)"
@@ -60904,7 +60918,7 @@
      "bracket_anchor_b|descent_arm",
      "F (undeclared)",
      "undeclared:F",
-     -59.33,
+     -57.598,
      355.809,
      0.0,
      "XZ projection (exact)"
@@ -60914,7 +60928,7 @@
      "bracket_anchor_b|descent_arm_b",
      "F (undeclared)",
      "undeclared:plan-separated",
-     -59.33,
+     -57.598,
      28.0,
      0.0,
      "plan footprint (hull of plan_poly pieces)"
@@ -60924,7 +60938,7 @@
      "bracket_anchor_b|descent_arm_c",
      "F (undeclared)",
      "undeclared:depth-separated",
-     235.448,
+     237.18,
      null,
      null,
      "depth band"
@@ -61004,7 +61018,7 @@
      "bracket_anchor_b|gear_guard_1",
      "F (undeclared)",
      "undeclared:F",
-     -106.915,
+     -105.183,
      841.212,
      0.0,
      "XZ projection (exact)"
@@ -61014,7 +61028,7 @@
      "bracket_anchor_b|gear_guard_2",
      "F (undeclared)",
      "undeclared:depth-separated",
-     182.194,
+     183.926,
      null,
      null,
      "depth band"
@@ -61024,7 +61038,7 @@
      "bracket_anchor_b|gear_guard_3",
      "F (undeclared)",
      "undeclared:F",
-     -106.915,
+     -105.183,
      813.84,
      0.0,
      "XZ projection (exact)"
@@ -61034,7 +61048,7 @@
      "bracket_anchor_b|camera",
      "F (undeclared)",
      "undeclared:depth-separated",
-     201.689,
+     203.421,
      null,
      null,
      "depth band"
@@ -61074,7 +61088,7 @@
      "bracket_anchor_b|hanger_210_150",
      "F (undeclared)",
      "undeclared:F",
-     -18.015,
+     -16.282,
      280.577,
      0.0,
      "XZ projection (exact)"
@@ -61084,7 +61098,7 @@
      "bracket_anchor_b|hanger_210_270",
      "F (undeclared)",
      "undeclared:depth-separated",
-     155.185,
+     156.917,
      null,
      null,
      "depth band"
@@ -61094,7 +61108,7 @@
      "bracket_anchor_b|hanger_330_270",
      "F (undeclared)",
      "undeclared:depth-separated",
-     155.185,
+     156.917,
      null,
      null,
      "depth band"
@@ -61104,7 +61118,7 @@
      "bracket_anchor_b|hanger_330_30",
      "F (undeclared)",
      "undeclared:F",
-     -18.015,
+     -16.282,
      83.456,
      0.0,
      "XZ projection (exact)"
@@ -61114,7 +61128,7 @@
      "loadcell_foot_b|loadcell_seat_b",
      "F (undeclared)",
      "undeclared:F",
-     -2.115,
+     -3.847,
      34.137,
      0.0,
      "XZ projection (exact)"
@@ -61124,7 +61138,7 @@
      "loadcell_foot_b|loadcell_seat_leg_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.99,
+     -3.722,
      54.086,
      0.0,
      "XZ projection (exact)"
@@ -61134,7 +61148,7 @@
      "loadcell_foot_b|loadcell_clamp_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -61144,7 +61158,7 @@
      "loadcell_foot_b|loadcell_clamp_low_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -61154,7 +61168,7 @@
      "loadcell_foot_b|bracket_guide_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.33,
+     2.598,
      null,
      null,
      "depth band"
@@ -61224,7 +61238,7 @@
      "loadcell_foot_b|rail_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.59,
+     9.858,
      null,
      null,
      "depth band"
@@ -61234,7 +61248,7 @@
      "loadcell_foot_b|tie_post_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -61244,7 +61258,7 @@
      "loadcell_foot_b|rail_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.59,
+     9.858,
      null,
      null,
      "depth band"
@@ -61254,7 +61268,7 @@
      "loadcell_foot_b|tie_post_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -61294,7 +61308,7 @@
      "loadcell_foot_b|foot_plate_a",
      "F (undeclared)",
      "undeclared:F",
-     -50.689,
+     -52.421,
      989.196,
      0.0,
      "XZ projection (exact)"
@@ -61304,7 +61318,7 @@
      "loadcell_foot_b|foot_bolt_a",
      "F (undeclared)",
      "undeclared:F",
-     -42.189,
+     -43.921,
      990.953,
      0.0,
      "XZ projection (exact)"
@@ -61314,7 +61328,7 @@
      "loadcell_foot_b|foot_plate_b",
      "F (undeclared)",
      "undeclared:F",
-     -50.689,
+     -52.421,
      923.5,
      0.0,
      "XZ projection (exact)"
@@ -61324,7 +61338,7 @@
      "loadcell_foot_b|foot_bolt_b",
      "F (undeclared)",
      "undeclared:F",
-     -42.189,
+     -43.921,
      918.2,
      0.0,
      "XZ projection (exact)"
@@ -61334,7 +61348,7 @@
      "loadcell_foot_b|park_pin_lug",
      "F (undeclared)",
      "undeclared:depth-separated",
-     49.452,
+     47.72,
      null,
      null,
      "depth band"
@@ -61344,7 +61358,7 @@
      "loadcell_foot_b|park_pin_block",
      "F (undeclared)",
      "undeclared:depth-separated",
-     85.292,
+     83.56,
      null,
      null,
      "depth band"
@@ -61354,7 +61368,7 @@
      "loadcell_foot_b|park_pin",
      "F (undeclared)",
      "undeclared:depth-separated",
-     80.684,
+     78.952,
      null,
      null,
      "depth band"
@@ -61364,7 +61378,7 @@
      "loadcell_foot_b|gear_guard_1",
      "F (undeclared)",
      "undeclared:F",
-     -129.757,
+     -131.489,
      881.065,
      0.0,
      "XZ projection (exact)"
@@ -61384,7 +61398,7 @@
      "loadcell_foot_b|gear_guard_3",
      "F (undeclared)",
      "undeclared:F",
-     -129.757,
+     -131.489,
      856.84,
      0.0,
      "XZ projection (exact)"
@@ -61404,7 +61418,7 @@
      "loadcell_foot_b|coupling_sleeve_a",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      311.037,
      0.0,
      "XZ projection (exact)"
@@ -61414,7 +61428,7 @@
      "loadcell_foot_b|coupling_sleeve_b",
      "F (undeclared)",
      "undeclared:plan-separated",
-     -8.876,
+     -10.608,
      2.0,
      0.0,
      "plan footprint (hull of plan_poly pieces)"
@@ -61424,7 +61438,7 @@
      "loadcell_foot_b|hanger_90_30",
      "F (undeclared)",
      "undeclared:F",
-     -26.989,
+     -28.721,
      124.705,
      0.0,
      "XZ projection (exact)"
@@ -61434,7 +61448,7 @@
      "loadcell_foot_b|hanger_90_150",
      "F (undeclared)",
      "undeclared:F",
-     -26.989,
+     -28.721,
      286.604,
      0.0,
      "XZ projection (exact)"
@@ -74224,7 +74238,7 @@
      "ring|bracket_anchor_a",
      "G",
      "F",
-     -168.311,
+     -166.579,
      676.84,
      0.0,
      "XZ projection (exact)"
@@ -74264,7 +74278,7 @@
      "ring|bracket_anchor_b",
      "G",
      "F",
-     -168.311,
+     -166.579,
      676.84,
      0.0,
      "XZ projection (exact)"
@@ -74594,7 +74608,7 @@
      "nut_housing_a|loadcell_foot_a",
      "G",
      "F",
-     -5.189,
+     -6.921,
      710.84,
      0.0,
      "XZ projection (exact)"
@@ -74634,7 +74648,7 @@
      "nut_housing_a|loadcell_foot_b",
      "G",
      "F",
-     -5.189,
+     -6.921,
      777.396,
      0.0,
      "XZ projection (exact)"
@@ -74864,7 +74878,7 @@
      "nut_housing_b|loadcell_foot_a",
      "G",
      "F",
-     -5.189,
+     -6.921,
      777.396,
      0.0,
      "XZ projection (exact)"
@@ -74904,7 +74918,7 @@
      "nut_housing_b|loadcell_foot_b",
      "G",
      "F",
-     -5.189,
+     -6.921,
      710.84,
      0.0,
      "XZ projection (exact)"
@@ -75124,7 +75138,7 @@
      "pinion_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -75164,7 +75178,7 @@
      "pinion_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -75384,7 +75398,7 @@
      "pinion_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -75424,7 +75438,7 @@
      "pinion_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -75644,7 +75658,7 @@
      "motor23_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band"
@@ -75684,7 +75698,7 @@
      "motor23_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band"
@@ -75904,7 +75918,7 @@
      "motor23_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band"
@@ -75944,7 +75958,7 @@
      "motor23_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band"
@@ -76254,7 +76268,7 @@
      "loadcell_foot_a|loadcell_a",
      "C",
      "C",
-     -49.383,
+     -51.115,
      0.0,
      0.0,
      "XZ projection (exact)"
@@ -76414,7 +76428,7 @@
      "loadcell_foot_b|loadcell_b",
      "C",
      "C",
-     -49.383,
+     -51.115,
      0.0,
      0.0,
      "XZ projection (exact)"
@@ -76684,7 +76698,7 @@
      "motor_shaft_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band"
@@ -76724,7 +76738,7 @@
      "motor_shaft_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band"
@@ -76954,7 +76968,7 @@
      "motor_shaft_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band"
@@ -76994,7 +77008,7 @@
      "motor_shaft_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band"
@@ -77304,7 +77318,7 @@
      "drill_bevel|bracket_anchor_a",
      "G",
      "F",
-     -106.631,
+     -104.899,
      754.984,
      0.0,
      "XZ projection (exact)"
@@ -77344,7 +77358,7 @@
      "drill_bevel|bracket_anchor_b",
      "G",
      "F",
-     -106.631,
+     -104.899,
      754.984,
      0.0,
      "XZ projection (exact)"
@@ -77574,7 +77588,7 @@
      "iris_bevel|bracket_anchor_a",
      "G",
      "F",
-     -106.631,
+     -104.899,
      780.751,
      0.0,
      "XZ projection (exact)"
@@ -77614,7 +77628,7 @@
      "iris_bevel|bracket_anchor_b",
      "G",
      "F",
-     -106.631,
+     -104.899,
      780.751,
      0.0,
      "XZ projection (exact)"
@@ -77854,7 +77868,7 @@
      "ring_lobe_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band"
@@ -77894,7 +77908,7 @@
      "ring_lobe_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band"
@@ -78164,7 +78178,7 @@
      "support_box_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band"
@@ -78204,7 +78218,7 @@
      "support_box_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band"
@@ -78424,7 +78438,7 @@
      "iris_pinion_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -78464,7 +78478,7 @@
      "iris_pinion_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -78684,7 +78698,7 @@
      "motor17_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band"
@@ -78724,7 +78738,7 @@
      "motor17_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band"
@@ -78975,7 +78989,7 @@
      "G",
      "F",
      -16.543,
-     652.678,
+     652.719,
      0.0,
      "XZ projection (exact)"
     ],
@@ -78984,7 +78998,7 @@
      "carriage_a|loadcell_foot_a",
      "G",
      "F",
-     -4.419,
+     -6.151,
      695.261,
      0.0,
      "XZ projection (exact)"
@@ -79024,7 +79038,7 @@
      "carriage_a|loadcell_foot_b",
      "G",
      "F",
-     -4.419,
+     -6.151,
      802.963,
      0.0,
      "XZ projection (exact)"
@@ -79224,8 +79238,8 @@
      "ring_ear_a|bracket_anchor_a",
      "G",
      "F",
-     -33.581,
-     676.843,
+     -31.849,
+     676.847,
      0.0,
      "XZ projection (exact)"
     ],
@@ -79234,7 +79248,7 @@
      "ring_ear_a|loadcell_foot_a",
      "G",
      "F",
-     -35.811,
+     -37.543,
      719.84,
      0.0,
      "XZ projection (exact)"
@@ -79264,7 +79278,7 @@
      "ring_ear_a|bracket_anchor_b",
      "G",
      "F",
-     -33.581,
+     -31.849,
      778.699,
      0.0,
      "XZ projection (exact)"
@@ -79274,7 +79288,7 @@
      "ring_ear_a|loadcell_foot_b",
      "G",
      "F",
-     -35.811,
+     -37.543,
      812.766,
      0.0,
      "XZ projection (exact)"
@@ -79514,7 +79528,7 @@
      "ring_lobe_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band"
@@ -79554,7 +79568,7 @@
      "ring_lobe_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band"
@@ -79824,7 +79838,7 @@
      "support_box_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band"
@@ -79864,7 +79878,7 @@
      "support_box_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band"
@@ -80084,7 +80098,7 @@
      "iris_pinion_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -80124,7 +80138,7 @@
      "iris_pinion_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -80344,7 +80358,7 @@
      "motor17_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band"
@@ -80384,7 +80398,7 @@
      "motor17_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band"
@@ -80644,7 +80658,7 @@
      "carriage_b|loadcell_foot_a",
      "G",
      "F",
-     -4.419,
+     -6.151,
      802.963,
      0.0,
      "XZ projection (exact)"
@@ -80675,7 +80689,7 @@
      "G",
      "F",
      -16.543,
-     652.678,
+     652.719,
      0.0,
      "XZ projection (exact)"
     ],
@@ -80684,7 +80698,7 @@
      "carriage_b|loadcell_foot_b",
      "G",
      "F",
-     -4.419,
+     -6.151,
      695.261,
      0.0,
      "XZ projection (exact)"
@@ -80884,7 +80898,7 @@
      "ring_ear_b|bracket_anchor_a",
      "G",
      "F",
-     -33.581,
+     -31.849,
      778.699,
      0.0,
      "XZ projection (exact)"
@@ -80894,7 +80908,7 @@
      "ring_ear_b|loadcell_foot_a",
      "G",
      "F",
-     -35.811,
+     -37.543,
      812.766,
      0.0,
      "XZ projection (exact)"
@@ -80924,8 +80938,8 @@
      "ring_ear_b|bracket_anchor_b",
      "G",
      "F",
-     -33.581,
-     676.843,
+     -31.849,
+     676.847,
      0.0,
      "XZ projection (exact)"
     ],
@@ -80934,7 +80948,7 @@
      "ring_ear_b|loadcell_foot_b",
      "G",
      "F",
-     -35.811,
+     -37.543,
      719.84,
      0.0,
      "XZ projection (exact)"
@@ -81234,7 +81248,7 @@
      "park_pin_lug|loadcell_foot_a",
      "G",
      "depth-separated",
-     49.452,
+     47.72,
      null,
      null,
      "depth band"
@@ -82734,7 +82748,7 @@
      "base_frame|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -242.311,
+     -240.579,
      945.5,
      0.0,
      "XZ projection (exact)"
@@ -82814,7 +82828,7 @@
      "base_frame|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -242.311,
+     -240.579,
      945.5,
      0.0,
      "XZ projection (exact)"
@@ -83714,7 +83728,7 @@
      "base_plate|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -242.311,
+     -240.579,
      933.5,
      0.0,
      "XZ projection (exact)"
@@ -83794,7 +83808,7 @@
      "base_plate|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -242.311,
+     -240.579,
      933.5,
      0.0,
      "XZ projection (exact)"
@@ -84624,7 +84638,7 @@
      "receiver|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -38.311,
+     -36.579,
      822.657,
      0.0,
      "XZ projection (exact)"
@@ -84704,7 +84718,7 @@
      "receiver|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -38.311,
+     -36.579,
      822.657,
      0.0,
      "XZ projection (exact)"
@@ -85564,7 +85578,7 @@
      "collet|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -5.601,
+     -3.869,
      880.632,
      0.0,
      "XZ projection (exact)"
@@ -85644,7 +85658,7 @@
      "collet|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -5.601,
+     -3.869,
      880.632,
      0.0,
      "XZ projection (exact)"
@@ -86524,7 +86538,7 @@
      "core_seat|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.189,
+     12.921,
      null,
      null,
      "depth band"
@@ -86604,7 +86618,7 @@
      "core_seat|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.189,
+     12.921,
      null,
      null,
      "depth band"
@@ -87434,7 +87448,7 @@
      "holder|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -10.351,
+     -8.619,
      798.308,
      0.0,
      "XZ projection (exact)"
@@ -87514,7 +87528,7 @@
      "holder|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -10.351,
+     -8.619,
      798.308,
      0.0,
      "XZ projection (exact)"
@@ -88344,7 +88358,7 @@
      "wingnut|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -53.311,
+     -51.579,
      797.14,
      0.0,
      "XZ projection (exact)"
@@ -88424,7 +88438,7 @@
      "wingnut|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -53.311,
+     -51.579,
      797.14,
      0.0,
      "XZ projection (exact)"
@@ -89274,7 +89288,7 @@
      "washer|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -9.911,
+     -8.179,
      805.127,
      0.0,
      "XZ projection (exact)"
@@ -89354,7 +89368,7 @@
      "washer|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -9.911,
+     -8.179,
      805.127,
      0.0,
      "XZ projection (exact)"
@@ -90184,7 +90198,7 @@
      "collar|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -14.511,
+     -12.779,
      791.222,
      0.0,
      "XZ projection (exact)"
@@ -90264,7 +90278,7 @@
      "collar|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -14.511,
+     -12.779,
      791.222,
      0.0,
      "XZ projection (exact)"
@@ -91094,7 +91108,7 @@
      "core_750|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.689,
+     13.421,
      null,
      null,
      "depth band"
@@ -91174,7 +91188,7 @@
      "core_750|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.689,
+     13.421,
      null,
      null,
      "depth band"
@@ -91994,7 +92008,7 @@
      "drill_head|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -27.211,
+     -25.479,
      90.587,
      0.0,
      "XZ projection (exact)"
@@ -92074,7 +92088,7 @@
      "drill_head|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -27.211,
+     -25.479,
      90.587,
      0.0,
      "XZ projection (exact)"
@@ -92884,7 +92898,7 @@
      "drill_tube|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -14.511,
+     -12.779,
      93.649,
      0.0,
      "XZ projection (exact)"
@@ -92964,7 +92978,7 @@
      "drill_tube|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -14.511,
+     -12.779,
      93.649,
      0.0,
      "XZ projection (exact)"
@@ -97474,7 +97488,7 @@
      "screw_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     12.811,
+     11.079,
      null,
      null,
      "depth band"
@@ -97554,7 +97568,7 @@
      "screw_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     12.811,
+     11.079,
      null,
      null,
      "depth band"
@@ -98234,7 +98248,7 @@
      "screw_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     12.811,
+     11.079,
      null,
      null,
      "depth band"
@@ -98314,7 +98328,7 @@
      "screw_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     12.811,
+     11.079,
      null,
      null,
      "depth band"
@@ -99024,7 +99038,7 @@
      "nut_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      710.84,
      0.0,
      "XZ projection (exact)"
@@ -99104,7 +99118,7 @@
      "nut_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      779.024,
      0.0,
      "XZ projection (exact)"
@@ -99804,7 +99818,7 @@
      "nut_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      779.024,
      0.0,
      "XZ projection (exact)"
@@ -99884,7 +99898,7 @@
      "nut_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      710.84,
      0.0,
      "XZ projection (exact)"
@@ -100564,7 +100578,7 @@
      "anchor_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      20.0,
      0.0,
      "XZ projection (exact)"
@@ -100644,7 +100658,7 @@
      "anchor_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      311.679,
      0.0,
      "XZ projection (exact)"
@@ -101094,7 +101108,7 @@
      "anchor_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      311.679,
      0.0,
      "XZ projection (exact)"
@@ -101164,7 +101178,7 @@
      "anchor_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      20.0,
      0.0,
      "XZ projection (exact)"
@@ -101594,7 +101608,7 @@
      "guide_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      890.0,
      0.0,
      "XZ projection (exact)"
@@ -101664,7 +101678,7 @@
      "guide_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      945.349,
      0.0,
      "XZ projection (exact)"
@@ -102164,7 +102178,7 @@
      "stop_sleeve_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -5.189,
+     -6.921,
      870.84,
      0.0,
      "XZ projection (exact)"
@@ -102244,7 +102258,7 @@
      "stop_sleeve_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -5.189,
+     -6.921,
      925.966,
      0.0,
      "XZ projection (exact)"
@@ -102874,7 +102888,7 @@
      "guide_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      945.349,
      0.0,
      "XZ projection (exact)"
@@ -102954,7 +102968,7 @@
      "guide_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      890.0,
      0.0,
      "XZ projection (exact)"
@@ -103424,7 +103438,7 @@
      "stop_sleeve_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -5.189,
+     -6.921,
      925.966,
      0.0,
      "XZ projection (exact)"
@@ -103504,7 +103518,7 @@
      "stop_sleeve_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -5.189,
+     -6.921,
      870.84,
      0.0,
      "XZ projection (exact)"
@@ -104124,7 +104138,7 @@
      "liftmotor_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -9.888,
+     -11.62,
      6.0,
      0.0,
      "XZ projection (exact)"
@@ -104204,7 +104218,7 @@
      "liftmotor_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -9.888,
+     -11.62,
      310.083,
      0.0,
      "XZ projection (exact)"
@@ -104594,7 +104608,7 @@
      "liftmotor_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -9.888,
+     -11.62,
      310.083,
      0.0,
      "XZ projection (exact)"
@@ -104674,7 +104688,7 @@
      "liftmotor_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -9.888,
+     -11.62,
      6.0,
      0.0,
      "XZ projection (exact)"
@@ -105054,7 +105068,7 @@
      "frame_upper_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -105084,7 +105098,7 @@
      "frame_upper_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -105464,7 +105478,7 @@
      "frame_upper_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -105544,7 +105558,7 @@
      "frame_upper_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -105874,7 +105888,7 @@
      "descent_stop|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -105954,7 +105968,7 @@
      "descent_stop|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -106464,7 +106478,7 @@
      "descent_stop_b|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -106544,7 +106558,7 @@
      "descent_stop_b|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -107044,7 +107058,7 @@
      "descent_stop_c|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     232.68,
+     234.413,
      null,
      null,
      "depth band"
@@ -107124,7 +107138,7 @@
      "descent_stop_c|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     232.68,
+     234.413,
      null,
      null,
      "depth band"
@@ -107624,7 +107638,7 @@
      "bracket_anchor_a|loadcell_a",
      "F (undeclared)",
      "undeclared:C",
-     -61.507,
+     -60.866,
      0.0,
      0.0,
      "XZ projection (exact)"
@@ -107635,7 +107649,7 @@
      "F (undeclared)",
      "undeclared:F",
      -14.239,
-     37.815,
+     38.263,
      0.0,
      "XZ projection (exact)"
     ],
@@ -107645,7 +107659,7 @@
      "F (undeclared)",
      "undeclared:F",
      -14.115,
-     56.48,
+     56.781,
      0.0,
      "XZ projection (exact)"
     ],
@@ -107684,7 +107698,7 @@
      "bracket_anchor_a|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -33.124,
+     -31.392,
      339.697,
      0.0,
      "XZ projection (exact)"
@@ -107704,7 +107718,7 @@
      "bracket_anchor_a|loadcell_b",
      "F (undeclared)",
      "undeclared:F",
-     -61.507,
+     -60.866,
      336.537,
      0.0,
      "XZ projection (exact)"
@@ -107764,7 +107778,7 @@
      "bracket_anchor_a|descent_stop_post",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -107774,7 +107788,7 @@
      "bracket_anchor_a|descent_stop_post_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -107784,7 +107798,7 @@
      "bracket_anchor_a|descent_stop_post_c",
      "F (undeclared)",
      "undeclared:depth-separated",
-     232.68,
+     234.413,
      null,
      null,
      "depth band"
@@ -107794,7 +107808,7 @@
      "bracket_anchor_a|back_cap",
      "F (undeclared)",
      "undeclared:F",
-     -56.311,
+     -54.579,
      638.449,
      0.0,
      "XZ projection (exact)"
@@ -107804,7 +107818,7 @@
      "bracket_anchor_a|drill_flange",
      "F (undeclared)",
      "undeclared:F",
-     -106.631,
+     -104.899,
      762.22,
      0.0,
      "XZ projection (exact)"
@@ -107814,7 +107828,7 @@
      "bracket_anchor_a|stabilizer_ring",
      "F (undeclared)",
      "undeclared:F",
-     -103.311,
+     -101.579,
      13.091,
      0.0,
      "XZ projection (exact)"
@@ -107825,7 +107839,7 @@
      "F (undeclared)",
      "undeclared:F",
      -0.535,
-     32.574,
+     33.574,
      0.0,
      "XZ projection (exact)"
     ],
@@ -107864,7 +107878,7 @@
      "bracket_anchor_a|top_tie_plate",
      "F (undeclared)",
      "undeclared:F",
-     -248.311,
+     -246.579,
      988.9,
      0.0,
      "XZ projection (exact)"
@@ -107874,7 +107888,7 @@
      "bracket_anchor_a|descent_arm",
      "F (undeclared)",
      "undeclared:plan-separated",
-     -59.33,
+     -57.598,
      28.0,
      0.0,
      "plan footprint (hull of plan_poly pieces)"
@@ -107884,7 +107898,7 @@
      "bracket_anchor_a|descent_arm_b",
      "F (undeclared)",
      "undeclared:F",
-     -59.33,
+     -57.598,
      355.809,
      0.0,
      "XZ projection (exact)"
@@ -107894,7 +107908,7 @@
      "bracket_anchor_a|descent_arm_c",
      "F (undeclared)",
      "undeclared:depth-separated",
-     235.448,
+     237.18,
      null,
      null,
      "depth band"
@@ -107964,7 +107978,7 @@
      "bracket_anchor_a|gear_guard_1",
      "F (undeclared)",
      "undeclared:F",
-     -106.915,
+     -105.183,
      688.84,
      0.0,
      "XZ projection (exact)"
@@ -107974,7 +107988,7 @@
      "bracket_anchor_a|gear_guard_2",
      "F (undeclared)",
      "undeclared:depth-separated",
-     182.194,
+     183.926,
      null,
      null,
      "depth band"
@@ -107984,7 +107998,7 @@
      "bracket_anchor_a|gear_guard_3",
      "F (undeclared)",
      "undeclared:F",
-     -106.915,
+     -105.183,
      720.974,
      0.0,
      "XZ projection (exact)"
@@ -107994,7 +108008,7 @@
      "bracket_anchor_a|camera",
      "F (undeclared)",
      "undeclared:depth-separated",
-     201.689,
+     203.421,
      null,
      null,
      "depth band"
@@ -108034,7 +108048,7 @@
      "bracket_anchor_a|hanger_210_150",
      "F (undeclared)",
      "undeclared:F",
-     -18.015,
+     -16.282,
      19.03,
      0.0,
      "XZ projection (exact)"
@@ -108044,7 +108058,7 @@
      "bracket_anchor_a|hanger_210_270",
      "F (undeclared)",
      "undeclared:depth-separated",
-     155.185,
+     156.917,
      null,
      null,
      "depth band"
@@ -108054,7 +108068,7 @@
      "bracket_anchor_a|hanger_330_270",
      "F (undeclared)",
      "undeclared:depth-separated",
-     155.185,
+     156.917,
      null,
      null,
      "depth band"
@@ -108064,7 +108078,7 @@
      "bracket_anchor_a|hanger_330_30",
      "F (undeclared)",
      "undeclared:F",
-     -18.015,
+     -16.282,
      268.977,
      0.0,
      "XZ projection (exact)"
@@ -108074,7 +108088,7 @@
      "loadcell_foot_a|loadcell_seat_a",
      "F (undeclared)",
      "undeclared:F",
-     -2.115,
+     -3.847,
      34.137,
      0.0,
      "XZ projection (exact)"
@@ -108084,7 +108098,7 @@
      "loadcell_foot_a|loadcell_seat_leg_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.99,
+     -3.722,
      54.086,
      0.0,
      "XZ projection (exact)"
@@ -108094,7 +108108,7 @@
      "loadcell_foot_a|loadcell_clamp_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -108104,7 +108118,7 @@
      "loadcell_foot_a|loadcell_clamp_low_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -108114,7 +108128,7 @@
      "loadcell_foot_a|bracket_guide_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.33,
+     2.598,
      null,
      null,
      "depth band"
@@ -108134,7 +108148,7 @@
      "loadcell_foot_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -49.383,
+     -51.115,
      324.377,
      0.0,
      "XZ projection (exact)"
@@ -108144,7 +108158,7 @@
      "loadcell_foot_a|loadcell_b",
      "F (undeclared)",
      "undeclared:F",
-     -49.383,
+     -51.115,
      328.877,
      0.0,
      "XZ projection (exact)"
@@ -108154,7 +108168,7 @@
      "loadcell_foot_a|loadcell_seat_b",
      "F (undeclared)",
      "undeclared:F",
-     -2.115,
+     -3.847,
      393.435,
      0.0,
      "XZ projection (exact)"
@@ -108164,7 +108178,7 @@
      "loadcell_foot_a|loadcell_seat_leg_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.99,
+     -3.722,
      395.665,
      0.0,
      "XZ projection (exact)"
@@ -108174,7 +108188,7 @@
      "loadcell_foot_a|loadcell_clamp_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -108184,7 +108198,7 @@
      "loadcell_foot_a|loadcell_clamp_low_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -108194,7 +108208,7 @@
      "loadcell_foot_a|bracket_guide_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.33,
+     2.598,
      null,
      null,
      "depth band"
@@ -108264,7 +108278,7 @@
      "loadcell_foot_a|rail_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.59,
+     9.858,
      null,
      null,
      "depth band"
@@ -108274,7 +108288,7 @@
      "loadcell_foot_a|tie_post_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -108284,7 +108298,7 @@
      "loadcell_foot_a|rail_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.59,
+     9.858,
      null,
      null,
      "depth band"
@@ -108294,7 +108308,7 @@
      "loadcell_foot_a|tie_post_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -108334,7 +108348,7 @@
      "loadcell_foot_a|foot_plate_a",
      "F (undeclared)",
      "undeclared:F",
-     -50.689,
+     -52.421,
      923.5,
      0.0,
      "XZ projection (exact)"
@@ -108344,7 +108358,7 @@
      "loadcell_foot_a|foot_bolt_a",
      "F (undeclared)",
      "undeclared:F",
-     -42.189,
+     -43.921,
      918.2,
      0.0,
      "XZ projection (exact)"
@@ -108354,7 +108368,7 @@
      "loadcell_foot_a|foot_plate_b",
      "F (undeclared)",
      "undeclared:F",
-     -50.689,
+     -52.421,
      989.196,
      0.0,
      "XZ projection (exact)"
@@ -108364,7 +108378,7 @@
      "loadcell_foot_a|foot_bolt_b",
      "F (undeclared)",
      "undeclared:F",
-     -42.189,
+     -43.921,
      990.953,
      0.0,
      "XZ projection (exact)"
@@ -108374,7 +108388,7 @@
      "loadcell_foot_a|park_pin_block",
      "F (undeclared)",
      "undeclared:depth-separated",
-     85.292,
+     83.56,
      null,
      null,
      "depth band"
@@ -108384,7 +108398,7 @@
      "loadcell_foot_a|park_pin",
      "F (undeclared)",
      "undeclared:depth-separated",
-     80.684,
+     78.952,
      null,
      null,
      "depth band"
@@ -108394,7 +108408,7 @@
      "loadcell_foot_a|gear_guard_1",
      "F (undeclared)",
      "undeclared:F",
-     -129.757,
+     -131.489,
      731.84,
      0.0,
      "XZ projection (exact)"
@@ -108414,7 +108428,7 @@
      "loadcell_foot_a|gear_guard_3",
      "F (undeclared)",
      "undeclared:F",
-     -129.757,
+     -131.489,
      760.059,
      0.0,
      "XZ projection (exact)"
@@ -108434,7 +108448,7 @@
      "loadcell_foot_a|coupling_sleeve_a",
      "F (undeclared)",
      "undeclared:plan-separated",
-     -8.876,
+     -10.608,
      2.0,
      0.0,
      "plan footprint (hull of plan_poly pieces)"
@@ -108444,7 +108458,7 @@
      "loadcell_foot_a|coupling_sleeve_b",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      311.037,
      0.0,
      "XZ projection (exact)"
@@ -108454,7 +108468,7 @@
      "loadcell_foot_a|hanger_90_30",
      "F (undeclared)",
      "undeclared:F",
-     -26.989,
+     -28.721,
      255.011,
      0.0,
      "XZ projection (exact)"
@@ -108464,7 +108478,7 @@
      "loadcell_foot_a|hanger_90_150",
      "F (undeclared)",
      "undeclared:F",
-     -26.989,
+     -28.721,
      21.484,
      0.0,
      "XZ projection (exact)"
@@ -108554,7 +108568,7 @@
      "loadcell_a|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -61.507,
+     -60.866,
      336.537,
      0.0,
      "XZ projection (exact)"
@@ -108564,7 +108578,7 @@
      "loadcell_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -49.383,
+     -51.115,
      328.877,
      0.0,
      "XZ projection (exact)"
@@ -108984,7 +108998,7 @@
      "loadcell_seat_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -2.115,
+     -3.847,
      393.435,
      0.0,
      "XZ projection (exact)"
@@ -109394,7 +109408,7 @@
      "loadcell_seat_leg_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.99,
+     -3.722,
      395.665,
      0.0,
      "XZ projection (exact)"
@@ -109984,7 +109998,7 @@
      "loadcell_clamp_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -110564,7 +110578,7 @@
      "loadcell_clamp_low_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -111134,7 +111148,7 @@
      "bracket_guide_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.33,
+     2.598,
      null,
      null,
      "depth band"
@@ -111534,7 +111548,7 @@
      "bracket_anchor_b|loadcell_b",
      "F (undeclared)",
      "undeclared:C",
-     -61.507,
+     -60.866,
      0.0,
      0.0,
      "XZ projection (exact)"
@@ -111545,7 +111559,7 @@
      "F (undeclared)",
      "undeclared:F",
      -14.239,
-     37.815,
+     38.263,
      0.0,
      "XZ projection (exact)"
     ],
@@ -111555,7 +111569,7 @@
      "F (undeclared)",
      "undeclared:F",
      -14.115,
-     56.48,
+     56.781,
      0.0,
      "XZ projection (exact)"
     ],
@@ -111594,7 +111608,7 @@
      "bracket_anchor_b|descent_stop_post",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -111604,7 +111618,7 @@
      "bracket_anchor_b|descent_stop_post_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -111614,7 +111628,7 @@
      "bracket_anchor_b|descent_stop_post_c",
      "F (undeclared)",
      "undeclared:depth-separated",
-     232.68,
+     234.413,
      null,
      null,
      "depth band"
@@ -111624,7 +111638,7 @@
      "bracket_anchor_b|back_cap",
      "F (undeclared)",
      "undeclared:F",
-     -56.311,
+     -54.579,
      638.449,
      0.0,
      "XZ projection (exact)"
@@ -111634,7 +111648,7 @@
      "bracket_anchor_b|drill_flange",
      "F (undeclared)",
      "undeclared:F",
-     -106.631,
+     -104.899,
      762.22,
      0.0,
      "XZ projection (exact)"
@@ -111644,7 +111658,7 @@
      "bracket_anchor_b|stabilizer_ring",
      "F (undeclared)",
      "undeclared:F",
-     -103.311,
+     -101.579,
      13.091,
      0.0,
      "XZ projection (exact)"
@@ -111675,7 +111689,7 @@
      "F (undeclared)",
      "undeclared:F",
      -0.535,
-     32.574,
+     33.574,
      0.0,
      "XZ projection (exact)"
     ],
@@ -111694,7 +111708,7 @@
      "bracket_anchor_b|top_tie_plate",
      "F (undeclared)",
      "undeclared:F",
-     -248.311,
+     -246.579,
      988.9,
      0.0,
      "XZ projection (exact)"
@@ -111704,7 +111718,7 @@
      "bracket_anchor_b|descent_arm",
      "F (undeclared)",
      "undeclared:F",
-     -59.33,
+     -57.598,
      355.809,
      0.0,
      "XZ projection (exact)"
@@ -111714,7 +111728,7 @@
      "bracket_anchor_b|descent_arm_b",
      "F (undeclared)",
      "undeclared:plan-separated",
-     -59.33,
+     -57.598,
      28.0,
      0.0,
      "plan footprint (hull of plan_poly pieces)"
@@ -111724,7 +111738,7 @@
      "bracket_anchor_b|descent_arm_c",
      "F (undeclared)",
      "undeclared:depth-separated",
-     235.448,
+     237.18,
      null,
      null,
      "depth band"
@@ -111804,7 +111818,7 @@
      "bracket_anchor_b|gear_guard_1",
      "F (undeclared)",
      "undeclared:F",
-     -106.915,
+     -105.183,
      720.974,
      0.0,
      "XZ projection (exact)"
@@ -111814,7 +111828,7 @@
      "bracket_anchor_b|gear_guard_2",
      "F (undeclared)",
      "undeclared:depth-separated",
-     182.194,
+     183.926,
      null,
      null,
      "depth band"
@@ -111824,7 +111838,7 @@
      "bracket_anchor_b|gear_guard_3",
      "F (undeclared)",
      "undeclared:F",
-     -106.915,
+     -105.183,
      688.84,
      0.0,
      "XZ projection (exact)"
@@ -111834,7 +111848,7 @@
      "bracket_anchor_b|camera",
      "F (undeclared)",
      "undeclared:depth-separated",
-     201.689,
+     203.421,
      null,
      null,
      "depth band"
@@ -111874,7 +111888,7 @@
      "bracket_anchor_b|hanger_210_150",
      "F (undeclared)",
      "undeclared:F",
-     -18.015,
+     -16.282,
      268.977,
      0.0,
      "XZ projection (exact)"
@@ -111884,7 +111898,7 @@
      "bracket_anchor_b|hanger_210_270",
      "F (undeclared)",
      "undeclared:depth-separated",
-     155.185,
+     156.917,
      null,
      null,
      "depth band"
@@ -111894,7 +111908,7 @@
      "bracket_anchor_b|hanger_330_270",
      "F (undeclared)",
      "undeclared:depth-separated",
-     155.185,
+     156.917,
      null,
      null,
      "depth band"
@@ -111904,7 +111918,7 @@
      "bracket_anchor_b|hanger_330_30",
      "F (undeclared)",
      "undeclared:F",
-     -18.015,
+     -16.282,
      19.03,
      0.0,
      "XZ projection (exact)"
@@ -111914,7 +111928,7 @@
      "loadcell_foot_b|loadcell_seat_b",
      "F (undeclared)",
      "undeclared:F",
-     -2.115,
+     -3.847,
      34.137,
      0.0,
      "XZ projection (exact)"
@@ -111924,7 +111938,7 @@
      "loadcell_foot_b|loadcell_seat_leg_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.99,
+     -3.722,
      54.086,
      0.0,
      "XZ projection (exact)"
@@ -111934,7 +111948,7 @@
      "loadcell_foot_b|loadcell_clamp_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -111944,7 +111958,7 @@
      "loadcell_foot_b|loadcell_clamp_low_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -111954,7 +111968,7 @@
      "loadcell_foot_b|bracket_guide_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.33,
+     2.598,
      null,
      null,
      "depth band"
@@ -112024,7 +112038,7 @@
      "loadcell_foot_b|rail_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.59,
+     9.858,
      null,
      null,
      "depth band"
@@ -112034,7 +112048,7 @@
      "loadcell_foot_b|tie_post_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -112044,7 +112058,7 @@
      "loadcell_foot_b|rail_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.59,
+     9.858,
      null,
      null,
      "depth band"
@@ -112054,7 +112068,7 @@
      "loadcell_foot_b|tie_post_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -112094,7 +112108,7 @@
      "loadcell_foot_b|foot_plate_a",
      "F (undeclared)",
      "undeclared:F",
-     -50.689,
+     -52.421,
      989.196,
      0.0,
      "XZ projection (exact)"
@@ -112104,7 +112118,7 @@
      "loadcell_foot_b|foot_bolt_a",
      "F (undeclared)",
      "undeclared:F",
-     -42.189,
+     -43.921,
      990.953,
      0.0,
      "XZ projection (exact)"
@@ -112114,7 +112128,7 @@
      "loadcell_foot_b|foot_plate_b",
      "F (undeclared)",
      "undeclared:F",
-     -50.689,
+     -52.421,
      923.5,
      0.0,
      "XZ projection (exact)"
@@ -112124,7 +112138,7 @@
      "loadcell_foot_b|foot_bolt_b",
      "F (undeclared)",
      "undeclared:F",
-     -42.189,
+     -43.921,
      918.2,
      0.0,
      "XZ projection (exact)"
@@ -112134,7 +112148,7 @@
      "loadcell_foot_b|park_pin_lug",
      "F (undeclared)",
      "undeclared:depth-separated",
-     49.452,
+     47.72,
      null,
      null,
      "depth band"
@@ -112144,7 +112158,7 @@
      "loadcell_foot_b|park_pin_block",
      "F (undeclared)",
      "undeclared:depth-separated",
-     85.292,
+     83.56,
      null,
      null,
      "depth band"
@@ -112154,7 +112168,7 @@
      "loadcell_foot_b|park_pin",
      "F (undeclared)",
      "undeclared:depth-separated",
-     80.684,
+     78.952,
      null,
      null,
      "depth band"
@@ -112164,7 +112178,7 @@
      "loadcell_foot_b|gear_guard_1",
      "F (undeclared)",
      "undeclared:F",
-     -129.757,
+     -131.489,
      760.059,
      0.0,
      "XZ projection (exact)"
@@ -112184,7 +112198,7 @@
      "loadcell_foot_b|gear_guard_3",
      "F (undeclared)",
      "undeclared:F",
-     -129.757,
+     -131.489,
      731.84,
      0.0,
      "XZ projection (exact)"
@@ -112204,7 +112218,7 @@
      "loadcell_foot_b|coupling_sleeve_a",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      311.037,
      0.0,
      "XZ projection (exact)"
@@ -112214,7 +112228,7 @@
      "loadcell_foot_b|coupling_sleeve_b",
      "F (undeclared)",
      "undeclared:plan-separated",
-     -8.876,
+     -10.608,
      2.0,
      0.0,
      "plan footprint (hull of plan_poly pieces)"
@@ -112224,7 +112238,7 @@
      "loadcell_foot_b|hanger_90_30",
      "F (undeclared)",
      "undeclared:F",
-     -26.989,
+     -28.721,
      21.484,
      0.0,
      "XZ projection (exact)"
@@ -112234,7 +112248,7 @@
      "loadcell_foot_b|hanger_90_150",
      "F (undeclared)",
      "undeclared:F",
-     -26.989,
+     -28.721,
      255.011,
      0.0,
      "XZ projection (exact)"
@@ -125134,7 +125148,7 @@
      "ring|bracket_anchor_a",
      "G",
      "F",
-     -168.311,
+     -166.579,
      26.84,
      0.0,
      "XZ projection (exact)"
@@ -125174,7 +125188,7 @@
      "ring|bracket_anchor_b",
      "G",
      "F",
-     -168.311,
+     -166.579,
      26.84,
      0.0,
      "XZ projection (exact)"
@@ -125594,7 +125608,7 @@
      "nut_housing_a|loadcell_foot_a",
      "G",
      "F",
-     -5.189,
+     -6.921,
      60.84,
      0.0,
      "XZ projection (exact)"
@@ -125634,7 +125648,7 @@
      "nut_housing_a|loadcell_foot_b",
      "G",
      "F",
-     -5.189,
+     -6.921,
      320.55,
      0.0,
      "XZ projection (exact)"
@@ -125944,7 +125958,7 @@
      "nut_housing_b|loadcell_foot_a",
      "G",
      "F",
-     -5.189,
+     -6.921,
      320.55,
      0.0,
      "XZ projection (exact)"
@@ -125984,7 +125998,7 @@
      "nut_housing_b|loadcell_foot_b",
      "G",
      "F",
-     -5.189,
+     -6.921,
      60.84,
      0.0,
      "XZ projection (exact)"
@@ -126274,7 +126288,7 @@
      "pinion_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -126314,7 +126328,7 @@
      "pinion_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -126604,7 +126618,7 @@
      "pinion_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -126644,7 +126658,7 @@
      "pinion_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -126934,7 +126948,7 @@
      "motor23_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band"
@@ -126974,7 +126988,7 @@
      "motor23_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band"
@@ -127264,7 +127278,7 @@
      "motor23_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band"
@@ -127304,7 +127318,7 @@
      "motor23_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band"
@@ -127614,7 +127628,7 @@
      "loadcell_foot_a|loadcell_a",
      "C",
      "C",
-     -49.383,
+     -51.115,
      0.0,
      0.0,
      "XZ projection (exact)"
@@ -127774,7 +127788,7 @@
      "loadcell_foot_b|loadcell_b",
      "C",
      "C",
-     -49.383,
+     -51.115,
      0.0,
      0.0,
      "XZ projection (exact)"
@@ -128044,7 +128058,7 @@
      "motor_shaft_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band"
@@ -128084,7 +128098,7 @@
      "motor_shaft_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band"
@@ -128314,7 +128328,7 @@
      "motor_shaft_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band"
@@ -128354,7 +128368,7 @@
      "motor_shaft_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band"
@@ -128734,7 +128748,7 @@
      "drill_bevel|bracket_anchor_a",
      "G",
      "F",
-     -106.631,
+     -104.899,
      107.882,
      0.0,
      "XZ projection (exact)"
@@ -128774,7 +128788,7 @@
      "drill_bevel|bracket_anchor_b",
      "G",
      "F",
-     -106.631,
+     -104.899,
      107.882,
      0.0,
      "XZ projection (exact)"
@@ -129004,7 +129018,7 @@
      "iris_bevel|bracket_anchor_a",
      "G",
      "F",
-     -106.631,
+     -104.899,
      130.759,
      0.0,
      "XZ projection (exact)"
@@ -129044,7 +129058,7 @@
      "iris_bevel|bracket_anchor_b",
      "G",
      "F",
-     -106.631,
+     -104.899,
      130.759,
      0.0,
      "XZ projection (exact)"
@@ -129424,7 +129438,7 @@
      "ring_lobe_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band"
@@ -129464,7 +129478,7 @@
      "ring_lobe_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band"
@@ -129804,7 +129818,7 @@
      "support_box_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band"
@@ -129844,7 +129858,7 @@
      "support_box_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band"
@@ -130134,7 +130148,7 @@
      "iris_pinion_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -130174,7 +130188,7 @@
      "iris_pinion_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -130464,7 +130478,7 @@
      "motor17_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band"
@@ -130504,7 +130518,7 @@
      "motor17_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band"
@@ -130825,7 +130839,7 @@
      "G",
      "F",
      -16.543,
-     26.583,
+     27.58,
      0.0,
      "XZ projection (exact)"
     ],
@@ -130834,7 +130848,7 @@
      "carriage_a|loadcell_foot_a",
      "G",
      "F",
-     -4.419,
+     -6.151,
      46.974,
      0.0,
      "XZ projection (exact)"
@@ -130874,7 +130888,7 @@
      "carriage_a|loadcell_foot_b",
      "G",
      "F",
-     -4.419,
+     -6.151,
      404.434,
      0.0,
      "XZ projection (exact)"
@@ -131144,8 +131158,8 @@
      "ring_ear_a|bracket_anchor_a",
      "G",
      "F",
-     -33.581,
-     26.912,
+     -31.849,
+     27.004,
      0.0,
      "XZ projection (exact)"
     ],
@@ -131154,7 +131168,7 @@
      "ring_ear_a|loadcell_foot_a",
      "G",
      "F",
-     -35.811,
+     -37.543,
      69.84,
      0.0,
      "XZ projection (exact)"
@@ -131184,7 +131198,7 @@
      "ring_ear_a|bracket_anchor_b",
      "G",
      "F",
-     -33.581,
+     -31.849,
      385.978,
      0.0,
      "XZ projection (exact)"
@@ -131194,7 +131208,7 @@
      "ring_ear_a|loadcell_foot_b",
      "G",
      "F",
-     -35.811,
+     -37.543,
      383.792,
      0.0,
      "XZ projection (exact)"
@@ -131504,7 +131518,7 @@
      "ring_lobe_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band"
@@ -131544,7 +131558,7 @@
      "ring_lobe_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band"
@@ -131884,7 +131898,7 @@
      "support_box_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band"
@@ -131924,7 +131938,7 @@
      "support_box_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band"
@@ -132214,7 +132228,7 @@
      "iris_pinion_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -132254,7 +132268,7 @@
      "iris_pinion_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -132544,7 +132558,7 @@
      "motor17_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band"
@@ -132584,7 +132598,7 @@
      "motor17_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band"
@@ -132914,7 +132928,7 @@
      "carriage_b|loadcell_foot_a",
      "G",
      "F",
-     -4.419,
+     -6.151,
      404.434,
      0.0,
      "XZ projection (exact)"
@@ -132945,7 +132959,7 @@
      "G",
      "F",
      -16.543,
-     26.583,
+     27.58,
      0.0,
      "XZ projection (exact)"
     ],
@@ -132954,7 +132968,7 @@
      "carriage_b|loadcell_foot_b",
      "G",
      "F",
-     -4.419,
+     -6.151,
      46.974,
      0.0,
      "XZ projection (exact)"
@@ -133224,7 +133238,7 @@
      "ring_ear_b|bracket_anchor_a",
      "G",
      "F",
-     -33.581,
+     -31.849,
      385.978,
      0.0,
      "XZ projection (exact)"
@@ -133234,7 +133248,7 @@
      "ring_ear_b|loadcell_foot_a",
      "G",
      "F",
-     -35.811,
+     -37.543,
      383.792,
      0.0,
      "XZ projection (exact)"
@@ -133264,8 +133278,8 @@
      "ring_ear_b|bracket_anchor_b",
      "G",
      "F",
-     -33.581,
-     26.912,
+     -31.849,
+     27.004,
      0.0,
      "XZ projection (exact)"
     ],
@@ -133274,7 +133288,7 @@
      "ring_ear_b|loadcell_foot_b",
      "G",
      "F",
-     -35.811,
+     -37.543,
      69.84,
      0.0,
      "XZ projection (exact)"
@@ -133574,7 +133588,7 @@
      "park_pin_lug|loadcell_foot_a",
      "G",
      "depth-separated",
-     49.452,
+     47.72,
      null,
      null,
      "depth band"
@@ -135004,7 +135018,7 @@
      "base_frame|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -242.311,
+     -240.579,
      945.5,
      0.0,
      "XZ projection (exact)"
@@ -135084,7 +135098,7 @@
      "base_frame|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -242.311,
+     -240.579,
      945.5,
      0.0,
      "XZ projection (exact)"
@@ -135774,7 +135788,7 @@
      "base_plate|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -242.311,
+     -240.579,
      933.5,
      0.0,
      "XZ projection (exact)"
@@ -135854,7 +135868,7 @@
      "base_plate|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -242.311,
+     -240.579,
      933.5,
      0.0,
      "XZ projection (exact)"
@@ -136474,7 +136488,7 @@
      "receiver|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -38.311,
+     -36.579,
      822.657,
      0.0,
      "XZ projection (exact)"
@@ -136554,7 +136568,7 @@
      "receiver|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -38.311,
+     -36.579,
      822.657,
      0.0,
      "XZ projection (exact)"
@@ -137204,7 +137218,7 @@
      "collet|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -5.601,
+     -3.869,
      880.632,
      0.0,
      "XZ projection (exact)"
@@ -137284,7 +137298,7 @@
      "collet|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -5.601,
+     -3.869,
      880.632,
      0.0,
      "XZ projection (exact)"
@@ -138024,7 +138038,7 @@
      "core_seat|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.189,
+     12.921,
      null,
      null,
      "depth band"
@@ -138104,7 +138118,7 @@
      "core_seat|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.189,
+     12.921,
      null,
      null,
      "depth band"
@@ -138864,7 +138878,7 @@
      "holder|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -10.351,
+     -8.619,
      798.308,
      0.0,
      "XZ projection (exact)"
@@ -138944,7 +138958,7 @@
      "holder|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -10.351,
+     -8.619,
      798.308,
      0.0,
      "XZ projection (exact)"
@@ -139564,7 +139578,7 @@
      "wingnut|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -53.311,
+     -51.579,
      797.14,
      0.0,
      "XZ projection (exact)"
@@ -139644,7 +139658,7 @@
      "wingnut|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -53.311,
+     -51.579,
      797.14,
      0.0,
      "XZ projection (exact)"
@@ -140354,7 +140368,7 @@
      "washer|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -9.911,
+     -8.179,
      805.127,
      0.0,
      "XZ projection (exact)"
@@ -140434,7 +140448,7 @@
      "washer|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -9.911,
+     -8.179,
      805.127,
      0.0,
      "XZ projection (exact)"
@@ -141184,7 +141198,7 @@
      "collar|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -14.511,
+     -12.779,
      791.222,
      0.0,
      "XZ projection (exact)"
@@ -141264,7 +141278,7 @@
      "collar|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -14.511,
+     -12.779,
      791.222,
      0.0,
      "XZ projection (exact)"
@@ -141934,7 +141948,7 @@
      "core_750|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.689,
+     13.421,
      null,
      null,
      "depth band"
@@ -142014,7 +142028,7 @@
      "core_750|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.689,
+     13.421,
      null,
      null,
      "depth band"
@@ -142834,7 +142848,7 @@
      "drill_head|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -27.211,
+     -25.479,
      695.388,
      0.0,
      "XZ projection (exact)"
@@ -142914,7 +142928,7 @@
      "drill_head|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -27.211,
+     -25.479,
      695.388,
      0.0,
      "XZ projection (exact)"
@@ -143724,7 +143738,7 @@
      "drill_tube|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -14.511,
+     -12.779,
      93.649,
      0.0,
      "XZ projection (exact)"
@@ -143804,7 +143818,7 @@
      "drill_tube|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -14.511,
+     -12.779,
      93.649,
      0.0,
      "XZ projection (exact)"
@@ -148284,7 +148298,7 @@
      "screw_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     12.811,
+     11.079,
      null,
      null,
      "depth band"
@@ -148364,7 +148378,7 @@
      "screw_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     12.811,
+     11.079,
      null,
      null,
      "depth band"
@@ -149044,7 +149058,7 @@
      "screw_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     12.811,
+     11.079,
      null,
      null,
      "depth band"
@@ -149124,7 +149138,7 @@
      "screw_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     12.811,
+     11.079,
      null,
      null,
      "depth band"
@@ -149834,7 +149848,7 @@
      "nut_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      60.84,
      0.0,
      "XZ projection (exact)"
@@ -149914,7 +149928,7 @@
      "nut_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      324.478,
      0.0,
      "XZ projection (exact)"
@@ -150614,7 +150628,7 @@
      "nut_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      324.478,
      0.0,
      "XZ projection (exact)"
@@ -150694,7 +150708,7 @@
      "nut_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      60.84,
      0.0,
      "XZ projection (exact)"
@@ -151374,7 +151388,7 @@
      "anchor_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      20.0,
      0.0,
      "XZ projection (exact)"
@@ -151454,7 +151468,7 @@
      "anchor_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      311.679,
      0.0,
      "XZ projection (exact)"
@@ -151904,7 +151918,7 @@
      "anchor_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      311.679,
      0.0,
      "XZ projection (exact)"
@@ -151974,7 +151988,7 @@
      "anchor_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      20.0,
      0.0,
      "XZ projection (exact)"
@@ -152404,7 +152418,7 @@
      "guide_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      890.0,
      0.0,
      "XZ projection (exact)"
@@ -152474,7 +152488,7 @@
      "guide_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      945.349,
      0.0,
      "XZ projection (exact)"
@@ -152974,7 +152988,7 @@
      "stop_sleeve_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -5.189,
+     -6.921,
      870.84,
      0.0,
      "XZ projection (exact)"
@@ -153054,7 +153068,7 @@
      "stop_sleeve_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -5.189,
+     -6.921,
      925.966,
      0.0,
      "XZ projection (exact)"
@@ -153684,7 +153698,7 @@
      "guide_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      945.349,
      0.0,
      "XZ projection (exact)"
@@ -153764,7 +153778,7 @@
      "guide_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      890.0,
      0.0,
      "XZ projection (exact)"
@@ -154234,7 +154248,7 @@
      "stop_sleeve_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -5.189,
+     -6.921,
      925.966,
      0.0,
      "XZ projection (exact)"
@@ -154314,7 +154328,7 @@
      "stop_sleeve_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -5.189,
+     -6.921,
      870.84,
      0.0,
      "XZ projection (exact)"
@@ -154934,7 +154948,7 @@
      "liftmotor_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -9.888,
+     -11.62,
      6.0,
      0.0,
      "XZ projection (exact)"
@@ -155014,7 +155028,7 @@
      "liftmotor_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -9.888,
+     -11.62,
      310.083,
      0.0,
      "XZ projection (exact)"
@@ -155404,7 +155418,7 @@
      "liftmotor_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -9.888,
+     -11.62,
      310.083,
      0.0,
      "XZ projection (exact)"
@@ -155484,7 +155498,7 @@
      "liftmotor_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -9.888,
+     -11.62,
      6.0,
      0.0,
      "XZ projection (exact)"
@@ -155864,7 +155878,7 @@
      "frame_upper_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -155894,7 +155908,7 @@
      "frame_upper_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -156274,7 +156288,7 @@
      "frame_upper_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -156354,7 +156368,7 @@
      "frame_upper_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -156684,7 +156698,7 @@
      "descent_stop|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -156764,7 +156778,7 @@
      "descent_stop|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -157274,7 +157288,7 @@
      "descent_stop_b|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -157354,7 +157368,7 @@
      "descent_stop_b|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -157854,7 +157868,7 @@
      "descent_stop_c|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     232.68,
+     234.413,
      null,
      null,
      "depth band"
@@ -157934,7 +157948,7 @@
      "descent_stop_c|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     232.68,
+     234.413,
      null,
      null,
      "depth band"
@@ -158434,7 +158448,7 @@
      "bracket_anchor_a|loadcell_a",
      "F (undeclared)",
      "undeclared:C",
-     -61.507,
+     -60.866,
      0.0,
      0.0,
      "XZ projection (exact)"
@@ -158445,7 +158459,7 @@
      "F (undeclared)",
      "undeclared:F",
      -14.239,
-     37.815,
+     38.263,
      0.0,
      "XZ projection (exact)"
     ],
@@ -158455,7 +158469,7 @@
      "F (undeclared)",
      "undeclared:F",
      -14.115,
-     56.48,
+     56.781,
      0.0,
      "XZ projection (exact)"
     ],
@@ -158494,7 +158508,7 @@
      "bracket_anchor_a|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -33.124,
+     -31.392,
      339.697,
      0.0,
      "XZ projection (exact)"
@@ -158514,7 +158528,7 @@
      "bracket_anchor_a|loadcell_b",
      "F (undeclared)",
      "undeclared:F",
-     -61.507,
+     -60.866,
      336.537,
      0.0,
      "XZ projection (exact)"
@@ -158574,7 +158588,7 @@
      "bracket_anchor_a|descent_stop_post",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -158584,7 +158598,7 @@
      "bracket_anchor_a|descent_stop_post_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -158594,7 +158608,7 @@
      "bracket_anchor_a|descent_stop_post_c",
      "F (undeclared)",
      "undeclared:depth-separated",
-     232.68,
+     234.413,
      null,
      null,
      "depth band"
@@ -158604,7 +158618,7 @@
      "bracket_anchor_a|back_cap",
      "F (undeclared)",
      "undeclared:F",
-     -56.311,
+     -54.579,
      51.849,
      0.0,
      "XZ projection (exact)"
@@ -158614,7 +158628,7 @@
      "bracket_anchor_a|drill_flange",
      "F (undeclared)",
      "undeclared:F",
-     -106.631,
+     -104.899,
      114.85,
      0.0,
      "XZ projection (exact)"
@@ -158624,7 +158638,7 @@
      "bracket_anchor_a|stabilizer_ring",
      "F (undeclared)",
      "undeclared:F",
-     -103.311,
+     -101.579,
      662.178,
      0.0,
      "XZ projection (exact)"
@@ -158635,7 +158649,7 @@
      "F (undeclared)",
      "undeclared:F",
      -0.535,
-     32.574,
+     33.574,
      0.0,
      "XZ projection (exact)"
     ],
@@ -158674,7 +158688,7 @@
      "bracket_anchor_a|top_tie_plate",
      "F (undeclared)",
      "undeclared:F",
-     -248.311,
+     -246.579,
      988.9,
      0.0,
      "XZ projection (exact)"
@@ -158684,7 +158698,7 @@
      "bracket_anchor_a|descent_arm",
      "F (undeclared)",
      "undeclared:plan-separated",
-     -59.33,
+     -57.598,
      28.0,
      0.0,
      "plan footprint (hull of plan_poly pieces)"
@@ -158694,7 +158708,7 @@
      "bracket_anchor_a|descent_arm_b",
      "F (undeclared)",
      "undeclared:F",
-     -59.33,
+     -57.598,
      355.809,
      0.0,
      "XZ projection (exact)"
@@ -158704,7 +158718,7 @@
      "bracket_anchor_a|descent_arm_c",
      "F (undeclared)",
      "undeclared:depth-separated",
-     235.448,
+     237.18,
      null,
      null,
      "depth band"
@@ -158774,7 +158788,7 @@
      "bracket_anchor_a|gear_guard_1",
      "F (undeclared)",
      "undeclared:F",
-     -106.915,
+     -105.183,
      38.84,
      0.0,
      "XZ projection (exact)"
@@ -158784,7 +158798,7 @@
      "bracket_anchor_a|gear_guard_2",
      "F (undeclared)",
      "undeclared:depth-separated",
-     182.194,
+     183.926,
      null,
      null,
      "depth band"
@@ -158794,7 +158808,7 @@
      "bracket_anchor_a|gear_guard_3",
      "F (undeclared)",
      "undeclared:F",
-     -106.915,
+     -105.183,
      216.358,
      0.0,
      "XZ projection (exact)"
@@ -158804,7 +158818,7 @@
      "bracket_anchor_a|camera",
      "F (undeclared)",
      "undeclared:depth-separated",
-     201.689,
+     203.421,
      null,
      null,
      "depth band"
@@ -158844,7 +158858,7 @@
      "bracket_anchor_a|hanger_210_150",
      "F (undeclared)",
      "undeclared:plan-separated",
-     -18.015,
+     -16.282,
      21.891,
      0.0,
      "plan footprint (spec placement, exact)"
@@ -158854,7 +158868,7 @@
      "bracket_anchor_a|hanger_210_270",
      "F (undeclared)",
      "undeclared:depth-separated",
-     155.185,
+     156.917,
      null,
      null,
      "depth band"
@@ -158864,7 +158878,7 @@
      "bracket_anchor_a|hanger_330_270",
      "F (undeclared)",
      "undeclared:depth-separated",
-     155.185,
+     156.917,
      null,
      null,
      "depth band"
@@ -158874,7 +158888,7 @@
      "bracket_anchor_a|hanger_330_30",
      "F (undeclared)",
      "undeclared:F",
-     -18.015,
+     -16.282,
      337.775,
      0.0,
      "XZ projection (exact)"
@@ -158884,7 +158898,7 @@
      "loadcell_foot_a|loadcell_seat_a",
      "F (undeclared)",
      "undeclared:F",
-     -2.115,
+     -3.847,
      34.137,
      0.0,
      "XZ projection (exact)"
@@ -158894,7 +158908,7 @@
      "loadcell_foot_a|loadcell_seat_leg_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.99,
+     -3.722,
      54.086,
      0.0,
      "XZ projection (exact)"
@@ -158904,7 +158918,7 @@
      "loadcell_foot_a|loadcell_clamp_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -158914,7 +158928,7 @@
      "loadcell_foot_a|loadcell_clamp_low_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -158924,7 +158938,7 @@
      "loadcell_foot_a|bracket_guide_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.33,
+     2.598,
      null,
      null,
      "depth band"
@@ -158944,7 +158958,7 @@
      "loadcell_foot_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -49.383,
+     -51.115,
      324.377,
      0.0,
      "XZ projection (exact)"
@@ -158954,7 +158968,7 @@
      "loadcell_foot_a|loadcell_b",
      "F (undeclared)",
      "undeclared:F",
-     -49.383,
+     -51.115,
      328.877,
      0.0,
      "XZ projection (exact)"
@@ -158964,7 +158978,7 @@
      "loadcell_foot_a|loadcell_seat_b",
      "F (undeclared)",
      "undeclared:F",
-     -2.115,
+     -3.847,
      393.435,
      0.0,
      "XZ projection (exact)"
@@ -158974,7 +158988,7 @@
      "loadcell_foot_a|loadcell_seat_leg_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.99,
+     -3.722,
      395.665,
      0.0,
      "XZ projection (exact)"
@@ -158984,7 +158998,7 @@
      "loadcell_foot_a|loadcell_clamp_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -158994,7 +159008,7 @@
      "loadcell_foot_a|loadcell_clamp_low_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -159004,7 +159018,7 @@
      "loadcell_foot_a|bracket_guide_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.33,
+     2.598,
      null,
      null,
      "depth band"
@@ -159074,7 +159088,7 @@
      "loadcell_foot_a|rail_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.59,
+     9.858,
      null,
      null,
      "depth band"
@@ -159084,7 +159098,7 @@
      "loadcell_foot_a|tie_post_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -159094,7 +159108,7 @@
      "loadcell_foot_a|rail_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.59,
+     9.858,
      null,
      null,
      "depth band"
@@ -159104,7 +159118,7 @@
      "loadcell_foot_a|tie_post_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -159144,7 +159158,7 @@
      "loadcell_foot_a|foot_plate_a",
      "F (undeclared)",
      "undeclared:F",
-     -50.689,
+     -52.421,
      923.5,
      0.0,
      "XZ projection (exact)"
@@ -159154,7 +159168,7 @@
      "loadcell_foot_a|foot_bolt_a",
      "F (undeclared)",
      "undeclared:F",
-     -42.189,
+     -43.921,
      918.2,
      0.0,
      "XZ projection (exact)"
@@ -159164,7 +159178,7 @@
      "loadcell_foot_a|foot_plate_b",
      "F (undeclared)",
      "undeclared:F",
-     -50.689,
+     -52.421,
      989.196,
      0.0,
      "XZ projection (exact)"
@@ -159174,7 +159188,7 @@
      "loadcell_foot_a|foot_bolt_b",
      "F (undeclared)",
      "undeclared:F",
-     -42.189,
+     -43.921,
      990.953,
      0.0,
      "XZ projection (exact)"
@@ -159184,7 +159198,7 @@
      "loadcell_foot_a|park_pin_block",
      "F (undeclared)",
      "undeclared:depth-separated",
-     85.292,
+     83.56,
      null,
      null,
      "depth band"
@@ -159194,7 +159208,7 @@
      "loadcell_foot_a|park_pin",
      "F (undeclared)",
      "undeclared:depth-separated",
-     80.684,
+     78.952,
      null,
      null,
      "depth band"
@@ -159204,7 +159218,7 @@
      "loadcell_foot_a|gear_guard_1",
      "F (undeclared)",
      "undeclared:F",
-     -129.757,
+     -131.489,
      81.84,
      0.0,
      "XZ projection (exact)"
@@ -159224,7 +159238,7 @@
      "loadcell_foot_a|gear_guard_3",
      "F (undeclared)",
      "undeclared:F",
-     -129.757,
+     -131.489,
      220.903,
      0.0,
      "XZ projection (exact)"
@@ -159244,7 +159258,7 @@
      "loadcell_foot_a|coupling_sleeve_a",
      "F (undeclared)",
      "undeclared:plan-separated",
-     -8.876,
+     -10.608,
      2.0,
      0.0,
      "plan footprint (hull of plan_poly pieces)"
@@ -159254,7 +159268,7 @@
      "loadcell_foot_a|coupling_sleeve_b",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      311.037,
      0.0,
      "XZ projection (exact)"
@@ -159264,7 +159278,7 @@
      "loadcell_foot_a|hanger_90_30",
      "F (undeclared)",
      "undeclared:F",
-     -26.989,
+     -28.721,
      147.365,
      0.0,
      "XZ projection (exact)"
@@ -159274,7 +159288,7 @@
      "loadcell_foot_a|hanger_90_150",
      "F (undeclared)",
      "undeclared:F",
-     -26.989,
+     -28.721,
      122.577,
      0.0,
      "XZ projection (exact)"
@@ -159364,7 +159378,7 @@
      "loadcell_a|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -61.507,
+     -60.866,
      336.537,
      0.0,
      "XZ projection (exact)"
@@ -159374,7 +159388,7 @@
      "loadcell_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -49.383,
+     -51.115,
      328.877,
      0.0,
      "XZ projection (exact)"
@@ -159794,7 +159808,7 @@
      "loadcell_seat_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -2.115,
+     -3.847,
      393.435,
      0.0,
      "XZ projection (exact)"
@@ -160204,7 +160218,7 @@
      "loadcell_seat_leg_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.99,
+     -3.722,
      395.665,
      0.0,
      "XZ projection (exact)"
@@ -160794,7 +160808,7 @@
      "loadcell_clamp_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -161374,7 +161388,7 @@
      "loadcell_clamp_low_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -161944,7 +161958,7 @@
      "bracket_guide_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.33,
+     2.598,
      null,
      null,
      "depth band"
@@ -162344,7 +162358,7 @@
      "bracket_anchor_b|loadcell_b",
      "F (undeclared)",
      "undeclared:C",
-     -61.507,
+     -60.866,
      0.0,
      0.0,
      "XZ projection (exact)"
@@ -162355,7 +162369,7 @@
      "F (undeclared)",
      "undeclared:F",
      -14.239,
-     37.815,
+     38.263,
      0.0,
      "XZ projection (exact)"
     ],
@@ -162365,7 +162379,7 @@
      "F (undeclared)",
      "undeclared:F",
      -14.115,
-     56.48,
+     56.781,
      0.0,
      "XZ projection (exact)"
     ],
@@ -162404,7 +162418,7 @@
      "bracket_anchor_b|descent_stop_post",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -162414,7 +162428,7 @@
      "bracket_anchor_b|descent_stop_post_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -162424,7 +162438,7 @@
      "bracket_anchor_b|descent_stop_post_c",
      "F (undeclared)",
      "undeclared:depth-separated",
-     232.68,
+     234.413,
      null,
      null,
      "depth band"
@@ -162434,7 +162448,7 @@
      "bracket_anchor_b|back_cap",
      "F (undeclared)",
      "undeclared:F",
-     -56.311,
+     -54.579,
      51.849,
      0.0,
      "XZ projection (exact)"
@@ -162444,7 +162458,7 @@
      "bracket_anchor_b|drill_flange",
      "F (undeclared)",
      "undeclared:F",
-     -106.631,
+     -104.899,
      114.85,
      0.0,
      "XZ projection (exact)"
@@ -162454,7 +162468,7 @@
      "bracket_anchor_b|stabilizer_ring",
      "F (undeclared)",
      "undeclared:F",
-     -103.311,
+     -101.579,
      662.178,
      0.0,
      "XZ projection (exact)"
@@ -162485,7 +162499,7 @@
      "F (undeclared)",
      "undeclared:F",
      -0.535,
-     32.574,
+     33.574,
      0.0,
      "XZ projection (exact)"
     ],
@@ -162504,7 +162518,7 @@
      "bracket_anchor_b|top_tie_plate",
      "F (undeclared)",
      "undeclared:F",
-     -248.311,
+     -246.579,
      988.9,
      0.0,
      "XZ projection (exact)"
@@ -162514,7 +162528,7 @@
      "bracket_anchor_b|descent_arm",
      "F (undeclared)",
      "undeclared:F",
-     -59.33,
+     -57.598,
      355.809,
      0.0,
      "XZ projection (exact)"
@@ -162524,7 +162538,7 @@
      "bracket_anchor_b|descent_arm_b",
      "F (undeclared)",
      "undeclared:plan-separated",
-     -59.33,
+     -57.598,
      28.0,
      0.0,
      "plan footprint (hull of plan_poly pieces)"
@@ -162534,7 +162548,7 @@
      "bracket_anchor_b|descent_arm_c",
      "F (undeclared)",
      "undeclared:depth-separated",
-     235.448,
+     237.18,
      null,
      null,
      "depth band"
@@ -162614,7 +162628,7 @@
      "bracket_anchor_b|gear_guard_1",
      "F (undeclared)",
      "undeclared:F",
-     -106.915,
+     -105.183,
      216.358,
      0.0,
      "XZ projection (exact)"
@@ -162624,7 +162638,7 @@
      "bracket_anchor_b|gear_guard_2",
      "F (undeclared)",
      "undeclared:depth-separated",
-     182.194,
+     183.926,
      null,
      null,
      "depth band"
@@ -162634,7 +162648,7 @@
      "bracket_anchor_b|gear_guard_3",
      "F (undeclared)",
      "undeclared:F",
-     -106.915,
+     -105.183,
      38.84,
      0.0,
      "XZ projection (exact)"
@@ -162644,7 +162658,7 @@
      "bracket_anchor_b|camera",
      "F (undeclared)",
      "undeclared:depth-separated",
-     201.689,
+     203.421,
      null,
      null,
      "depth band"
@@ -162684,7 +162698,7 @@
      "bracket_anchor_b|hanger_210_150",
      "F (undeclared)",
      "undeclared:F",
-     -18.015,
+     -16.282,
      337.775,
      0.0,
      "XZ projection (exact)"
@@ -162694,7 +162708,7 @@
      "bracket_anchor_b|hanger_210_270",
      "F (undeclared)",
      "undeclared:depth-separated",
-     155.185,
+     156.917,
      null,
      null,
      "depth band"
@@ -162704,7 +162718,7 @@
      "bracket_anchor_b|hanger_330_270",
      "F (undeclared)",
      "undeclared:depth-separated",
-     155.185,
+     156.917,
      null,
      null,
      "depth band"
@@ -162714,7 +162728,7 @@
      "bracket_anchor_b|hanger_330_30",
      "F (undeclared)",
      "undeclared:plan-separated",
-     -18.015,
+     -16.282,
      21.891,
      0.0,
      "plan footprint (spec placement, exact)"
@@ -162724,7 +162738,7 @@
      "loadcell_foot_b|loadcell_seat_b",
      "F (undeclared)",
      "undeclared:F",
-     -2.115,
+     -3.847,
      34.137,
      0.0,
      "XZ projection (exact)"
@@ -162734,7 +162748,7 @@
      "loadcell_foot_b|loadcell_seat_leg_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.99,
+     -3.722,
      54.086,
      0.0,
      "XZ projection (exact)"
@@ -162744,7 +162758,7 @@
      "loadcell_foot_b|loadcell_clamp_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -162754,7 +162768,7 @@
      "loadcell_foot_b|loadcell_clamp_low_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -162764,7 +162778,7 @@
      "loadcell_foot_b|bracket_guide_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.33,
+     2.598,
      null,
      null,
      "depth band"
@@ -162834,7 +162848,7 @@
      "loadcell_foot_b|rail_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.59,
+     9.858,
      null,
      null,
      "depth band"
@@ -162844,7 +162858,7 @@
      "loadcell_foot_b|tie_post_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -162854,7 +162868,7 @@
      "loadcell_foot_b|rail_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.59,
+     9.858,
      null,
      null,
      "depth band"
@@ -162864,7 +162878,7 @@
      "loadcell_foot_b|tie_post_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -162904,7 +162918,7 @@
      "loadcell_foot_b|foot_plate_a",
      "F (undeclared)",
      "undeclared:F",
-     -50.689,
+     -52.421,
      989.196,
      0.0,
      "XZ projection (exact)"
@@ -162914,7 +162928,7 @@
      "loadcell_foot_b|foot_bolt_a",
      "F (undeclared)",
      "undeclared:F",
-     -42.189,
+     -43.921,
      990.953,
      0.0,
      "XZ projection (exact)"
@@ -162924,7 +162938,7 @@
      "loadcell_foot_b|foot_plate_b",
      "F (undeclared)",
      "undeclared:F",
-     -50.689,
+     -52.421,
      923.5,
      0.0,
      "XZ projection (exact)"
@@ -162934,7 +162948,7 @@
      "loadcell_foot_b|foot_bolt_b",
      "F (undeclared)",
      "undeclared:F",
-     -42.189,
+     -43.921,
      918.2,
      0.0,
      "XZ projection (exact)"
@@ -162944,7 +162958,7 @@
      "loadcell_foot_b|park_pin_lug",
      "F (undeclared)",
      "undeclared:depth-separated",
-     49.452,
+     47.72,
      null,
      null,
      "depth band"
@@ -162954,7 +162968,7 @@
      "loadcell_foot_b|park_pin_block",
      "F (undeclared)",
      "undeclared:depth-separated",
-     85.292,
+     83.56,
      null,
      null,
      "depth band"
@@ -162964,7 +162978,7 @@
      "loadcell_foot_b|park_pin",
      "F (undeclared)",
      "undeclared:depth-separated",
-     80.684,
+     78.952,
      null,
      null,
      "depth band"
@@ -162974,7 +162988,7 @@
      "loadcell_foot_b|gear_guard_1",
      "F (undeclared)",
      "undeclared:F",
-     -129.757,
+     -131.489,
      220.903,
      0.0,
      "XZ projection (exact)"
@@ -162994,7 +163008,7 @@
      "loadcell_foot_b|gear_guard_3",
      "F (undeclared)",
      "undeclared:F",
-     -129.757,
+     -131.489,
      81.84,
      0.0,
      "XZ projection (exact)"
@@ -163014,7 +163028,7 @@
      "loadcell_foot_b|coupling_sleeve_a",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      311.037,
      0.0,
      "XZ projection (exact)"
@@ -163024,7 +163038,7 @@
      "loadcell_foot_b|coupling_sleeve_b",
      "F (undeclared)",
      "undeclared:plan-separated",
-     -8.876,
+     -10.608,
      2.0,
      0.0,
      "plan footprint (hull of plan_poly pieces)"
@@ -163034,7 +163048,7 @@
      "loadcell_foot_b|hanger_90_30",
      "F (undeclared)",
      "undeclared:F",
-     -26.989,
+     -28.721,
      122.577,
      0.0,
      "XZ projection (exact)"
@@ -163044,7 +163058,7 @@
      "loadcell_foot_b|hanger_90_150",
      "F (undeclared)",
      "undeclared:F",
-     -26.989,
+     -28.721,
      147.365,
      0.0,
      "XZ projection (exact)"
@@ -175784,7 +175798,7 @@
      "ring|bracket_anchor_a",
      "G",
      "F",
-     -168.311,
+     -166.579,
      801.84,
      0.0,
      "XZ projection (exact)"
@@ -175824,7 +175838,7 @@
      "ring|bracket_anchor_b",
      "G",
      "F",
-     -168.311,
+     -166.579,
      801.84,
      0.0,
      "XZ projection (exact)"
@@ -176154,7 +176168,7 @@
      "nut_housing_a|loadcell_foot_a",
      "G",
      "F",
-     -5.189,
+     -6.921,
      835.84,
      0.0,
      "XZ projection (exact)"
@@ -176194,7 +176208,7 @@
      "nut_housing_a|loadcell_foot_b",
      "G",
      "F",
-     -5.189,
+     -6.921,
      893.129,
      0.0,
      "XZ projection (exact)"
@@ -176424,7 +176438,7 @@
      "nut_housing_b|loadcell_foot_a",
      "G",
      "F",
-     -5.189,
+     -6.921,
      893.129,
      0.0,
      "XZ projection (exact)"
@@ -176464,7 +176478,7 @@
      "nut_housing_b|loadcell_foot_b",
      "G",
      "F",
-     -5.189,
+     -6.921,
      835.84,
      0.0,
      "XZ projection (exact)"
@@ -176684,7 +176698,7 @@
      "pinion_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -176724,7 +176738,7 @@
      "pinion_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -176944,7 +176958,7 @@
      "pinion_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -176984,7 +176998,7 @@
      "pinion_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -177204,7 +177218,7 @@
      "motor23_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band"
@@ -177244,7 +177258,7 @@
      "motor23_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band"
@@ -177464,7 +177478,7 @@
      "motor23_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band"
@@ -177504,7 +177518,7 @@
      "motor23_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band"
@@ -177814,7 +177828,7 @@
      "loadcell_foot_a|loadcell_a",
      "C",
      "C",
-     -49.383,
+     -51.115,
      0.0,
      0.0,
      "XZ projection (exact)"
@@ -177974,7 +177988,7 @@
      "loadcell_foot_b|loadcell_b",
      "C",
      "C",
-     -49.383,
+     -51.115,
      0.0,
      0.0,
      "XZ projection (exact)"
@@ -178244,7 +178258,7 @@
      "motor_shaft_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band"
@@ -178284,7 +178298,7 @@
      "motor_shaft_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band"
@@ -178514,7 +178528,7 @@
      "motor_shaft_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band"
@@ -178554,7 +178568,7 @@
      "motor_shaft_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band"
@@ -178864,7 +178878,7 @@
      "drill_bevel|bracket_anchor_a",
      "G",
      "F",
-     -106.631,
+     -104.899,
      879.893,
      0.0,
      "XZ projection (exact)"
@@ -178904,7 +178918,7 @@
      "drill_bevel|bracket_anchor_b",
      "G",
      "F",
-     -106.631,
+     -104.899,
      879.893,
      0.0,
      "XZ projection (exact)"
@@ -179134,7 +179148,7 @@
      "iris_bevel|bracket_anchor_a",
      "G",
      "F",
-     -106.631,
+     -104.899,
      905.751,
      0.0,
      "XZ projection (exact)"
@@ -179174,7 +179188,7 @@
      "iris_bevel|bracket_anchor_b",
      "G",
      "F",
-     -106.631,
+     -104.899,
      905.751,
      0.0,
      "XZ projection (exact)"
@@ -179414,7 +179428,7 @@
      "ring_lobe_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band"
@@ -179454,7 +179468,7 @@
      "ring_lobe_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band"
@@ -179724,7 +179738,7 @@
      "support_box_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band"
@@ -179764,7 +179778,7 @@
      "support_box_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band"
@@ -179984,7 +179998,7 @@
      "iris_pinion_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -180024,7 +180038,7 @@
      "iris_pinion_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -180244,7 +180258,7 @@
      "motor17_a|bracket_anchor_a",
      "G",
      "depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band"
@@ -180284,7 +180298,7 @@
      "motor17_a|bracket_anchor_b",
      "G",
      "depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band"
@@ -180535,7 +180549,7 @@
      "G",
      "F",
      -16.543,
-     777.592,
+     777.626,
      0.0,
      "XZ projection (exact)"
     ],
@@ -180544,7 +180558,7 @@
      "carriage_a|loadcell_foot_a",
      "G",
      "F",
-     -4.419,
+     -6.151,
      820.243,
      0.0,
      "XZ projection (exact)"
@@ -180584,7 +180598,7 @@
      "carriage_a|loadcell_foot_b",
      "G",
      "F",
-     -4.419,
+     -6.151,
      913.323,
      0.0,
      "XZ projection (exact)"
@@ -180784,8 +180798,8 @@
      "ring_ear_a|bracket_anchor_a",
      "G",
      "F",
-     -33.581,
-     801.842,
+     -31.849,
+     801.846,
      0.0,
      "XZ projection (exact)"
     ],
@@ -180794,7 +180808,7 @@
      "ring_ear_a|loadcell_foot_a",
      "G",
      "F",
-     -35.811,
+     -37.543,
      844.84,
      0.0,
      "XZ projection (exact)"
@@ -180824,7 +180838,7 @@
      "ring_ear_a|bracket_anchor_b",
      "G",
      "F",
-     -33.581,
+     -31.849,
      889.498,
      0.0,
      "XZ projection (exact)"
@@ -180834,7 +180848,7 @@
      "ring_ear_a|loadcell_foot_b",
      "G",
      "F",
-     -35.811,
+     -37.543,
      925.296,
      0.0,
      "XZ projection (exact)"
@@ -181074,7 +181088,7 @@
      "ring_lobe_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band"
@@ -181114,7 +181128,7 @@
      "ring_lobe_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band"
@@ -181384,7 +181398,7 @@
      "support_box_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band"
@@ -181424,7 +181438,7 @@
      "support_box_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band"
@@ -181644,7 +181658,7 @@
      "iris_pinion_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -181684,7 +181698,7 @@
      "iris_pinion_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band"
@@ -181904,7 +181918,7 @@
      "motor17_b|bracket_anchor_a",
      "G",
      "depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band"
@@ -181944,7 +181958,7 @@
      "motor17_b|bracket_anchor_b",
      "G",
      "depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band"
@@ -182204,7 +182218,7 @@
      "carriage_b|loadcell_foot_a",
      "G",
      "F",
-     -4.419,
+     -6.151,
      913.323,
      0.0,
      "XZ projection (exact)"
@@ -182235,7 +182249,7 @@
      "G",
      "F",
      -16.543,
-     777.592,
+     777.626,
      0.0,
      "XZ projection (exact)"
     ],
@@ -182244,7 +182258,7 @@
      "carriage_b|loadcell_foot_b",
      "G",
      "F",
-     -4.419,
+     -6.151,
      820.243,
      0.0,
      "XZ projection (exact)"
@@ -182444,7 +182458,7 @@
      "ring_ear_b|bracket_anchor_a",
      "G",
      "F",
-     -33.581,
+     -31.849,
      889.498,
      0.0,
      "XZ projection (exact)"
@@ -182454,7 +182468,7 @@
      "ring_ear_b|loadcell_foot_a",
      "G",
      "F",
-     -35.811,
+     -37.543,
      925.296,
      0.0,
      "XZ projection (exact)"
@@ -182484,8 +182498,8 @@
      "ring_ear_b|bracket_anchor_b",
      "G",
      "F",
-     -33.581,
-     801.842,
+     -31.849,
+     801.846,
      0.0,
      "XZ projection (exact)"
     ],
@@ -182494,7 +182508,7 @@
      "ring_ear_b|loadcell_foot_b",
      "G",
      "F",
-     -35.811,
+     -37.543,
      844.84,
      0.0,
      "XZ projection (exact)"
@@ -182794,7 +182808,7 @@
      "park_pin_lug|loadcell_foot_a",
      "G",
      "depth-separated",
-     49.452,
+     47.72,
      null,
      null,
      "depth band"
@@ -184284,7 +184298,7 @@
      "base_frame|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -242.311,
+     -240.579,
      945.5,
      0.0,
      "XZ projection (exact)"
@@ -184364,7 +184378,7 @@
      "base_frame|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -242.311,
+     -240.579,
      945.5,
      0.0,
      "XZ projection (exact)"
@@ -185254,7 +185268,7 @@
      "base_plate|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -242.311,
+     -240.579,
      933.5,
      0.0,
      "XZ projection (exact)"
@@ -185334,7 +185348,7 @@
      "base_plate|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -242.311,
+     -240.579,
      933.5,
      0.0,
      "XZ projection (exact)"
@@ -186164,7 +186178,7 @@
      "receiver|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -38.311,
+     -36.579,
      822.657,
      0.0,
      "XZ projection (exact)"
@@ -186244,7 +186258,7 @@
      "receiver|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -38.311,
+     -36.579,
      822.657,
      0.0,
      "XZ projection (exact)"
@@ -187104,7 +187118,7 @@
      "collet|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -5.601,
+     -3.869,
      880.632,
      0.0,
      "XZ projection (exact)"
@@ -187184,7 +187198,7 @@
      "collet|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -5.601,
+     -3.869,
      880.632,
      0.0,
      "XZ projection (exact)"
@@ -188054,7 +188068,7 @@
      "core_seat|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.189,
+     12.921,
      null,
      null,
      "depth band"
@@ -188134,7 +188148,7 @@
      "core_seat|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.189,
+     12.921,
      null,
      null,
      "depth band"
@@ -188964,7 +188978,7 @@
      "holder|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -10.351,
+     -8.619,
      798.308,
      0.0,
      "XZ projection (exact)"
@@ -189044,7 +189058,7 @@
      "holder|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -10.351,
+     -8.619,
      798.308,
      0.0,
      "XZ projection (exact)"
@@ -189874,7 +189888,7 @@
      "wingnut|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -53.311,
+     -51.579,
      797.14,
      0.0,
      "XZ projection (exact)"
@@ -189954,7 +189968,7 @@
      "wingnut|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -53.311,
+     -51.579,
      797.14,
      0.0,
      "XZ projection (exact)"
@@ -190794,7 +190808,7 @@
      "washer|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -9.911,
+     -8.179,
      805.127,
      0.0,
      "XZ projection (exact)"
@@ -190874,7 +190888,7 @@
      "washer|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -9.911,
+     -8.179,
      805.127,
      0.0,
      "XZ projection (exact)"
@@ -191704,7 +191718,7 @@
      "collar|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -14.511,
+     -12.779,
      791.222,
      0.0,
      "XZ projection (exact)"
@@ -191784,7 +191798,7 @@
      "collar|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -14.511,
+     -12.779,
      791.222,
      0.0,
      "XZ projection (exact)"
@@ -192604,7 +192618,7 @@
      "drill_head|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -27.211,
+     -25.479,
      80.949,
      0.0,
      "XZ projection (exact)"
@@ -192684,7 +192698,7 @@
      "drill_head|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -27.211,
+     -25.479,
      80.949,
      0.0,
      "XZ projection (exact)"
@@ -193494,7 +193508,7 @@
      "drill_tube|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:F",
-     -14.511,
+     -12.779,
      98.754,
      0.0,
      "XZ projection (exact)"
@@ -193574,7 +193588,7 @@
      "drill_tube|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -14.511,
+     -12.779,
      98.754,
      0.0,
      "XZ projection (exact)"
@@ -198084,7 +198098,7 @@
      "screw_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     12.811,
+     11.079,
      null,
      null,
      "depth band"
@@ -198164,7 +198178,7 @@
      "screw_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     12.811,
+     11.079,
      null,
      null,
      "depth band"
@@ -198844,7 +198858,7 @@
      "screw_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     12.811,
+     11.079,
      null,
      null,
      "depth band"
@@ -198924,7 +198938,7 @@
      "screw_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     12.811,
+     11.079,
      null,
      null,
      "depth band"
@@ -199634,7 +199648,7 @@
      "nut_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      835.84,
      0.0,
      "XZ projection (exact)"
@@ -199714,7 +199728,7 @@
      "nut_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      894.546,
      0.0,
      "XZ projection (exact)"
@@ -200414,7 +200428,7 @@
      "nut_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      894.546,
      0.0,
      "XZ projection (exact)"
@@ -200494,7 +200508,7 @@
      "nut_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      835.84,
      0.0,
      "XZ projection (exact)"
@@ -201174,7 +201188,7 @@
      "anchor_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      20.0,
      0.0,
      "XZ projection (exact)"
@@ -201254,7 +201268,7 @@
      "anchor_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      311.679,
      0.0,
      "XZ projection (exact)"
@@ -201704,7 +201718,7 @@
      "anchor_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      311.679,
      0.0,
      "XZ projection (exact)"
@@ -201774,7 +201788,7 @@
      "anchor_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      20.0,
      0.0,
      "XZ projection (exact)"
@@ -202204,7 +202218,7 @@
      "guide_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      890.0,
      0.0,
      "XZ projection (exact)"
@@ -202274,7 +202288,7 @@
      "guide_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      945.349,
      0.0,
      "XZ projection (exact)"
@@ -202774,7 +202788,7 @@
      "stop_sleeve_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -5.189,
+     -6.921,
      870.84,
      0.0,
      "XZ projection (exact)"
@@ -202854,7 +202868,7 @@
      "stop_sleeve_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -5.189,
+     -6.921,
      925.966,
      0.0,
      "XZ projection (exact)"
@@ -203484,7 +203498,7 @@
      "guide_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      945.349,
      0.0,
      "XZ projection (exact)"
@@ -203564,7 +203578,7 @@
      "guide_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.189,
+     -2.921,
      890.0,
      0.0,
      "XZ projection (exact)"
@@ -204034,7 +204048,7 @@
      "stop_sleeve_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -5.189,
+     -6.921,
      925.966,
      0.0,
      "XZ projection (exact)"
@@ -204114,7 +204128,7 @@
      "stop_sleeve_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -5.189,
+     -6.921,
      870.84,
      0.0,
      "XZ projection (exact)"
@@ -204734,7 +204748,7 @@
      "liftmotor_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -9.888,
+     -11.62,
      6.0,
      0.0,
      "XZ projection (exact)"
@@ -204814,7 +204828,7 @@
      "liftmotor_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -9.888,
+     -11.62,
      310.083,
      0.0,
      "XZ projection (exact)"
@@ -205204,7 +205218,7 @@
      "liftmotor_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:F",
-     -9.888,
+     -11.62,
      310.083,
      0.0,
      "XZ projection (exact)"
@@ -205284,7 +205298,7 @@
      "liftmotor_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -9.888,
+     -11.62,
      6.0,
      0.0,
      "XZ projection (exact)"
@@ -205664,7 +205678,7 @@
      "frame_upper_a|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -205694,7 +205708,7 @@
      "frame_upper_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -206074,7 +206088,7 @@
      "frame_upper_b|loadcell_foot_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -206154,7 +206168,7 @@
      "frame_upper_b|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -206484,7 +206498,7 @@
      "descent_stop|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -206564,7 +206578,7 @@
      "descent_stop|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -207074,7 +207088,7 @@
      "descent_stop_b|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -207154,7 +207168,7 @@
      "descent_stop_b|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -207654,7 +207668,7 @@
      "descent_stop_c|bracket_anchor_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     232.68,
+     234.413,
      null,
      null,
      "depth band"
@@ -207734,7 +207748,7 @@
      "descent_stop_c|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     232.68,
+     234.413,
      null,
      null,
      "depth band"
@@ -208234,7 +208248,7 @@
      "bracket_anchor_a|loadcell_a",
      "F (undeclared)",
      "undeclared:C",
-     -61.507,
+     -60.866,
      0.0,
      0.0,
      "XZ projection (exact)"
@@ -208245,7 +208259,7 @@
      "F (undeclared)",
      "undeclared:F",
      -14.239,
-     37.815,
+     38.263,
      0.0,
      "XZ projection (exact)"
     ],
@@ -208255,7 +208269,7 @@
      "F (undeclared)",
      "undeclared:F",
      -14.115,
-     56.48,
+     56.781,
      0.0,
      "XZ projection (exact)"
     ],
@@ -208294,7 +208308,7 @@
      "bracket_anchor_a|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -33.124,
+     -31.392,
      339.697,
      0.0,
      "XZ projection (exact)"
@@ -208314,7 +208328,7 @@
      "bracket_anchor_a|loadcell_b",
      "F (undeclared)",
      "undeclared:F",
-     -61.507,
+     -60.866,
      336.537,
      0.0,
      "XZ projection (exact)"
@@ -208374,7 +208388,7 @@
      "bracket_anchor_a|descent_stop_post",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -208384,7 +208398,7 @@
      "bracket_anchor_a|descent_stop_post_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -208394,7 +208408,7 @@
      "bracket_anchor_a|descent_stop_post_c",
      "F (undeclared)",
      "undeclared:depth-separated",
-     232.68,
+     234.413,
      null,
      null,
      "depth band"
@@ -208404,7 +208418,7 @@
      "bracket_anchor_a|back_cap",
      "F (undeclared)",
      "undeclared:F",
-     -56.311,
+     -54.579,
      763.103,
      0.0,
      "XZ projection (exact)"
@@ -208414,7 +208428,7 @@
      "bracket_anchor_a|drill_flange",
      "F (undeclared)",
      "undeclared:F",
-     -106.631,
+     -104.899,
      887.026,
      0.0,
      "XZ projection (exact)"
@@ -208424,7 +208438,7 @@
      "bracket_anchor_a|stabilizer_ring",
      "F (undeclared)",
      "undeclared:F",
-     -103.311,
+     -101.579,
      40.134,
      0.0,
      "XZ projection (exact)"
@@ -208435,7 +208449,7 @@
      "F (undeclared)",
      "undeclared:F",
      -0.535,
-     32.574,
+     33.574,
      0.0,
      "XZ projection (exact)"
     ],
@@ -208474,7 +208488,7 @@
      "bracket_anchor_a|top_tie_plate",
      "F (undeclared)",
      "undeclared:F",
-     -248.311,
+     -246.579,
      988.9,
      0.0,
      "XZ projection (exact)"
@@ -208484,7 +208498,7 @@
      "bracket_anchor_a|descent_arm",
      "F (undeclared)",
      "undeclared:plan-separated",
-     -59.33,
+     -57.598,
      28.0,
      0.0,
      "plan footprint (hull of plan_poly pieces)"
@@ -208494,7 +208508,7 @@
      "bracket_anchor_a|descent_arm_b",
      "F (undeclared)",
      "undeclared:F",
-     -59.33,
+     -57.598,
      355.809,
      0.0,
      "XZ projection (exact)"
@@ -208504,7 +208518,7 @@
      "bracket_anchor_a|descent_arm_c",
      "F (undeclared)",
      "undeclared:depth-separated",
-     235.448,
+     237.18,
      null,
      null,
      "depth band"
@@ -208574,7 +208588,7 @@
      "bracket_anchor_a|gear_guard_1",
      "F (undeclared)",
      "undeclared:F",
-     -106.915,
+     -105.183,
      813.84,
      0.0,
      "XZ projection (exact)"
@@ -208584,7 +208598,7 @@
      "bracket_anchor_a|gear_guard_2",
      "F (undeclared)",
      "undeclared:depth-separated",
-     182.194,
+     183.926,
      null,
      null,
      "depth band"
@@ -208594,7 +208608,7 @@
      "bracket_anchor_a|gear_guard_3",
      "F (undeclared)",
      "undeclared:F",
-     -106.915,
+     -105.183,
      841.212,
      0.0,
      "XZ projection (exact)"
@@ -208604,7 +208618,7 @@
      "bracket_anchor_a|camera",
      "F (undeclared)",
      "undeclared:depth-separated",
-     201.689,
+     203.421,
      null,
      null,
      "depth band"
@@ -208644,7 +208658,7 @@
      "bracket_anchor_a|hanger_210_150",
      "F (undeclared)",
      "undeclared:F",
-     -18.015,
+     -16.282,
      83.456,
      0.0,
      "XZ projection (exact)"
@@ -208654,7 +208668,7 @@
      "bracket_anchor_a|hanger_210_270",
      "F (undeclared)",
      "undeclared:depth-separated",
-     155.185,
+     156.917,
      null,
      null,
      "depth band"
@@ -208664,7 +208678,7 @@
      "bracket_anchor_a|hanger_330_270",
      "F (undeclared)",
      "undeclared:depth-separated",
-     155.185,
+     156.917,
      null,
      null,
      "depth band"
@@ -208674,7 +208688,7 @@
      "bracket_anchor_a|hanger_330_30",
      "F (undeclared)",
      "undeclared:F",
-     -18.015,
+     -16.282,
      280.577,
      0.0,
      "XZ projection (exact)"
@@ -208684,7 +208698,7 @@
      "loadcell_foot_a|loadcell_seat_a",
      "F (undeclared)",
      "undeclared:F",
-     -2.115,
+     -3.847,
      34.137,
      0.0,
      "XZ projection (exact)"
@@ -208694,7 +208708,7 @@
      "loadcell_foot_a|loadcell_seat_leg_a",
      "F (undeclared)",
      "undeclared:F",
-     -1.99,
+     -3.722,
      54.086,
      0.0,
      "XZ projection (exact)"
@@ -208704,7 +208718,7 @@
      "loadcell_foot_a|loadcell_clamp_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -208714,7 +208728,7 @@
      "loadcell_foot_a|loadcell_clamp_low_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -208724,7 +208738,7 @@
      "loadcell_foot_a|bracket_guide_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.33,
+     2.598,
      null,
      null,
      "depth band"
@@ -208744,7 +208758,7 @@
      "loadcell_foot_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -49.383,
+     -51.115,
      324.377,
      0.0,
      "XZ projection (exact)"
@@ -208754,7 +208768,7 @@
      "loadcell_foot_a|loadcell_b",
      "F (undeclared)",
      "undeclared:F",
-     -49.383,
+     -51.115,
      328.877,
      0.0,
      "XZ projection (exact)"
@@ -208764,7 +208778,7 @@
      "loadcell_foot_a|loadcell_seat_b",
      "F (undeclared)",
      "undeclared:F",
-     -2.115,
+     -3.847,
      393.435,
      0.0,
      "XZ projection (exact)"
@@ -208774,7 +208788,7 @@
      "loadcell_foot_a|loadcell_seat_leg_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.99,
+     -3.722,
      395.665,
      0.0,
      "XZ projection (exact)"
@@ -208784,7 +208798,7 @@
      "loadcell_foot_a|loadcell_clamp_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -208794,7 +208808,7 @@
      "loadcell_foot_a|loadcell_clamp_low_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -208804,7 +208818,7 @@
      "loadcell_foot_a|bracket_guide_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.33,
+     2.598,
      null,
      null,
      "depth band"
@@ -208874,7 +208888,7 @@
      "loadcell_foot_a|rail_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.59,
+     9.858,
      null,
      null,
      "depth band"
@@ -208884,7 +208898,7 @@
      "loadcell_foot_a|tie_post_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -208894,7 +208908,7 @@
      "loadcell_foot_a|rail_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.59,
+     9.858,
      null,
      null,
      "depth band"
@@ -208904,7 +208918,7 @@
      "loadcell_foot_a|tie_post_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -208944,7 +208958,7 @@
      "loadcell_foot_a|foot_plate_a",
      "F (undeclared)",
      "undeclared:F",
-     -50.689,
+     -52.421,
      923.5,
      0.0,
      "XZ projection (exact)"
@@ -208954,7 +208968,7 @@
      "loadcell_foot_a|foot_bolt_a",
      "F (undeclared)",
      "undeclared:F",
-     -42.189,
+     -43.921,
      918.2,
      0.0,
      "XZ projection (exact)"
@@ -208964,7 +208978,7 @@
      "loadcell_foot_a|foot_plate_b",
      "F (undeclared)",
      "undeclared:F",
-     -50.689,
+     -52.421,
      989.196,
      0.0,
      "XZ projection (exact)"
@@ -208974,7 +208988,7 @@
      "loadcell_foot_a|foot_bolt_b",
      "F (undeclared)",
      "undeclared:F",
-     -42.189,
+     -43.921,
      990.953,
      0.0,
      "XZ projection (exact)"
@@ -208984,7 +208998,7 @@
      "loadcell_foot_a|park_pin_block",
      "F (undeclared)",
      "undeclared:depth-separated",
-     85.292,
+     83.56,
      null,
      null,
      "depth band"
@@ -208994,7 +209008,7 @@
      "loadcell_foot_a|park_pin",
      "F (undeclared)",
      "undeclared:depth-separated",
-     80.684,
+     78.952,
      null,
      null,
      "depth band"
@@ -209004,7 +209018,7 @@
      "loadcell_foot_a|gear_guard_1",
      "F (undeclared)",
      "undeclared:F",
-     -129.757,
+     -131.489,
      856.84,
      0.0,
      "XZ projection (exact)"
@@ -209024,7 +209038,7 @@
      "loadcell_foot_a|gear_guard_3",
      "F (undeclared)",
      "undeclared:F",
-     -129.757,
+     -131.489,
      881.065,
      0.0,
      "XZ projection (exact)"
@@ -209044,7 +209058,7 @@
      "loadcell_foot_a|coupling_sleeve_a",
      "F (undeclared)",
      "undeclared:plan-separated",
-     -8.876,
+     -10.608,
      2.0,
      0.0,
      "plan footprint (hull of plan_poly pieces)"
@@ -209054,7 +209068,7 @@
      "loadcell_foot_a|coupling_sleeve_b",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      311.037,
      0.0,
      "XZ projection (exact)"
@@ -209064,7 +209078,7 @@
      "loadcell_foot_a|hanger_90_30",
      "F (undeclared)",
      "undeclared:F",
-     -26.989,
+     -28.721,
      286.604,
      0.0,
      "XZ projection (exact)"
@@ -209074,7 +209088,7 @@
      "loadcell_foot_a|hanger_90_150",
      "F (undeclared)",
      "undeclared:F",
-     -26.989,
+     -28.721,
      124.705,
      0.0,
      "XZ projection (exact)"
@@ -209164,7 +209178,7 @@
      "loadcell_a|bracket_anchor_b",
      "F (undeclared)",
      "undeclared:F",
-     -61.507,
+     -60.866,
      336.537,
      0.0,
      "XZ projection (exact)"
@@ -209174,7 +209188,7 @@
      "loadcell_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -49.383,
+     -51.115,
      328.877,
      0.0,
      "XZ projection (exact)"
@@ -209594,7 +209608,7 @@
      "loadcell_seat_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -2.115,
+     -3.847,
      393.435,
      0.0,
      "XZ projection (exact)"
@@ -210004,7 +210018,7 @@
      "loadcell_seat_leg_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.99,
+     -3.722,
      395.665,
      0.0,
      "XZ projection (exact)"
@@ -210594,7 +210608,7 @@
      "loadcell_clamp_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -211174,7 +211188,7 @@
      "loadcell_clamp_low_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -211744,7 +211758,7 @@
      "bracket_guide_a|loadcell_foot_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.33,
+     2.598,
      null,
      null,
      "depth band"
@@ -212144,7 +212158,7 @@
      "bracket_anchor_b|loadcell_b",
      "F (undeclared)",
      "undeclared:C",
-     -61.507,
+     -60.866,
      0.0,
      0.0,
      "XZ projection (exact)"
@@ -212155,7 +212169,7 @@
      "F (undeclared)",
      "undeclared:F",
      -14.239,
-     37.815,
+     38.263,
      0.0,
      "XZ projection (exact)"
     ],
@@ -212165,7 +212179,7 @@
      "F (undeclared)",
      "undeclared:F",
      -14.115,
-     56.48,
+     56.781,
      0.0,
      "XZ projection (exact)"
     ],
@@ -212204,7 +212218,7 @@
      "bracket_anchor_b|descent_stop_post",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -212214,7 +212228,7 @@
      "bracket_anchor_b|descent_stop_post_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     26.74,
+     28.472,
      null,
      null,
      "depth band"
@@ -212224,7 +212238,7 @@
      "bracket_anchor_b|descent_stop_post_c",
      "F (undeclared)",
      "undeclared:depth-separated",
-     232.68,
+     234.413,
      null,
      null,
      "depth band"
@@ -212234,7 +212248,7 @@
      "bracket_anchor_b|back_cap",
      "F (undeclared)",
      "undeclared:F",
-     -56.311,
+     -54.579,
      763.103,
      0.0,
      "XZ projection (exact)"
@@ -212244,7 +212258,7 @@
      "bracket_anchor_b|drill_flange",
      "F (undeclared)",
      "undeclared:F",
-     -106.631,
+     -104.899,
      887.026,
      0.0,
      "XZ projection (exact)"
@@ -212254,7 +212268,7 @@
      "bracket_anchor_b|stabilizer_ring",
      "F (undeclared)",
      "undeclared:F",
-     -103.311,
+     -101.579,
      40.134,
      0.0,
      "XZ projection (exact)"
@@ -212285,7 +212299,7 @@
      "F (undeclared)",
      "undeclared:F",
      -0.535,
-     32.574,
+     33.574,
      0.0,
      "XZ projection (exact)"
     ],
@@ -212304,7 +212318,7 @@
      "bracket_anchor_b|top_tie_plate",
      "F (undeclared)",
      "undeclared:F",
-     -248.311,
+     -246.579,
      988.9,
      0.0,
      "XZ projection (exact)"
@@ -212314,7 +212328,7 @@
      "bracket_anchor_b|descent_arm",
      "F (undeclared)",
      "undeclared:F",
-     -59.33,
+     -57.598,
      355.809,
      0.0,
      "XZ projection (exact)"
@@ -212324,7 +212338,7 @@
      "bracket_anchor_b|descent_arm_b",
      "F (undeclared)",
      "undeclared:plan-separated",
-     -59.33,
+     -57.598,
      28.0,
      0.0,
      "plan footprint (hull of plan_poly pieces)"
@@ -212334,7 +212348,7 @@
      "bracket_anchor_b|descent_arm_c",
      "F (undeclared)",
      "undeclared:depth-separated",
-     235.448,
+     237.18,
      null,
      null,
      "depth band"
@@ -212414,7 +212428,7 @@
      "bracket_anchor_b|gear_guard_1",
      "F (undeclared)",
      "undeclared:F",
-     -106.915,
+     -105.183,
      841.212,
      0.0,
      "XZ projection (exact)"
@@ -212424,7 +212438,7 @@
      "bracket_anchor_b|gear_guard_2",
      "F (undeclared)",
      "undeclared:depth-separated",
-     182.194,
+     183.926,
      null,
      null,
      "depth band"
@@ -212434,7 +212448,7 @@
      "bracket_anchor_b|gear_guard_3",
      "F (undeclared)",
      "undeclared:F",
-     -106.915,
+     -105.183,
      813.84,
      0.0,
      "XZ projection (exact)"
@@ -212444,7 +212458,7 @@
      "bracket_anchor_b|camera",
      "F (undeclared)",
      "undeclared:depth-separated",
-     201.689,
+     203.421,
      null,
      null,
      "depth band"
@@ -212484,7 +212498,7 @@
      "bracket_anchor_b|hanger_210_150",
      "F (undeclared)",
      "undeclared:F",
-     -18.015,
+     -16.282,
      280.577,
      0.0,
      "XZ projection (exact)"
@@ -212494,7 +212508,7 @@
      "bracket_anchor_b|hanger_210_270",
      "F (undeclared)",
      "undeclared:depth-separated",
-     155.185,
+     156.917,
      null,
      null,
      "depth band"
@@ -212504,7 +212518,7 @@
      "bracket_anchor_b|hanger_330_270",
      "F (undeclared)",
      "undeclared:depth-separated",
-     155.185,
+     156.917,
      null,
      null,
      "depth band"
@@ -212514,7 +212528,7 @@
      "bracket_anchor_b|hanger_330_30",
      "F (undeclared)",
      "undeclared:F",
-     -18.015,
+     -16.282,
      83.456,
      0.0,
      "XZ projection (exact)"
@@ -212524,7 +212538,7 @@
      "loadcell_foot_b|loadcell_seat_b",
      "F (undeclared)",
      "undeclared:F",
-     -2.115,
+     -3.847,
      34.137,
      0.0,
      "XZ projection (exact)"
@@ -212534,7 +212548,7 @@
      "loadcell_foot_b|loadcell_seat_leg_b",
      "F (undeclared)",
      "undeclared:F",
-     -1.99,
+     -3.722,
      54.086,
      0.0,
      "XZ projection (exact)"
@@ -212544,7 +212558,7 @@
      "loadcell_foot_b|loadcell_clamp_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -212554,7 +212568,7 @@
      "loadcell_foot_b|loadcell_clamp_low_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.395,
+     2.663,
      null,
      null,
      "depth band"
@@ -212564,7 +212578,7 @@
      "loadcell_foot_b|bracket_guide_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     4.33,
+     2.598,
      null,
      null,
      "depth band"
@@ -212634,7 +212648,7 @@
      "loadcell_foot_b|rail_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.59,
+     9.858,
      null,
      null,
      "depth band"
@@ -212644,7 +212658,7 @@
      "loadcell_foot_b|tie_post_a",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -212654,7 +212668,7 @@
      "loadcell_foot_b|rail_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     11.59,
+     9.858,
      null,
      null,
      "depth band"
@@ -212664,7 +212678,7 @@
      "loadcell_foot_b|tie_post_b",
      "F (undeclared)",
      "undeclared:depth-separated",
-     13.33,
+     11.598,
      null,
      null,
      "depth band"
@@ -212704,7 +212718,7 @@
      "loadcell_foot_b|foot_plate_a",
      "F (undeclared)",
      "undeclared:F",
-     -50.689,
+     -52.421,
      989.196,
      0.0,
      "XZ projection (exact)"
@@ -212714,7 +212728,7 @@
      "loadcell_foot_b|foot_bolt_a",
      "F (undeclared)",
      "undeclared:F",
-     -42.189,
+     -43.921,
      990.953,
      0.0,
      "XZ projection (exact)"
@@ -212724,7 +212738,7 @@
      "loadcell_foot_b|foot_plate_b",
      "F (undeclared)",
      "undeclared:F",
-     -50.689,
+     -52.421,
      923.5,
      0.0,
      "XZ projection (exact)"
@@ -212734,7 +212748,7 @@
      "loadcell_foot_b|foot_bolt_b",
      "F (undeclared)",
      "undeclared:F",
-     -42.189,
+     -43.921,
      918.2,
      0.0,
      "XZ projection (exact)"
@@ -212744,7 +212758,7 @@
      "loadcell_foot_b|park_pin_lug",
      "F (undeclared)",
      "undeclared:depth-separated",
-     49.452,
+     47.72,
      null,
      null,
      "depth band"
@@ -212754,7 +212768,7 @@
      "loadcell_foot_b|park_pin_block",
      "F (undeclared)",
      "undeclared:depth-separated",
-     85.292,
+     83.56,
      null,
      null,
      "depth band"
@@ -212764,7 +212778,7 @@
      "loadcell_foot_b|park_pin",
      "F (undeclared)",
      "undeclared:depth-separated",
-     80.684,
+     78.952,
      null,
      null,
      "depth band"
@@ -212774,7 +212788,7 @@
      "loadcell_foot_b|gear_guard_1",
      "F (undeclared)",
      "undeclared:F",
-     -129.757,
+     -131.489,
      881.065,
      0.0,
      "XZ projection (exact)"
@@ -212794,7 +212808,7 @@
      "loadcell_foot_b|gear_guard_3",
      "F (undeclared)",
      "undeclared:F",
-     -129.757,
+     -131.489,
      856.84,
      0.0,
      "XZ projection (exact)"
@@ -212814,7 +212828,7 @@
      "loadcell_foot_b|coupling_sleeve_a",
      "F (undeclared)",
      "undeclared:F",
-     -8.876,
+     -10.608,
      311.037,
      0.0,
      "XZ projection (exact)"
@@ -212824,7 +212838,7 @@
      "loadcell_foot_b|coupling_sleeve_b",
      "F (undeclared)",
      "undeclared:plan-separated",
-     -8.876,
+     -10.608,
      2.0,
      0.0,
      "plan footprint (hull of plan_poly pieces)"
@@ -212834,7 +212848,7 @@
      "loadcell_foot_b|hanger_90_30",
      "F (undeclared)",
      "undeclared:F",
-     -26.989,
+     -28.721,
      124.705,
      0.0,
      "XZ projection (exact)"
@@ -212844,7 +212858,7 @@
      "loadcell_foot_b|hanger_90_150",
      "F (undeclared)",
      "undeclared:F",
-     -26.989,
+     -28.721,
      286.604,
      0.0,
      "XZ projection (exact)"
@@ -225524,7 +225538,7 @@
      "ring|bracket_anchor_a",
      "G",
      "swept:F",
-     -168.311,
+     -166.579,
      26.84,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -225564,7 +225578,7 @@
      "ring|bracket_anchor_b",
      "G",
      "swept:F",
-     -168.311,
+     -166.579,
      26.84,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -225874,7 +225888,7 @@
      "nut_housing_a|loadcell_foot_a",
      "G",
      "swept:F",
-     -5.189,
+     -6.921,
      60.84,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -225914,7 +225928,7 @@
      "nut_housing_a|loadcell_foot_b",
      "G",
      "swept:F",
-     -5.189,
+     -6.921,
      320.55,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -226214,7 +226228,7 @@
      "nut_housing_b|loadcell_foot_a",
      "G",
      "swept:F",
-     -5.189,
+     -6.921,
      320.55,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -226254,7 +226268,7 @@
      "nut_housing_b|loadcell_foot_b",
      "G",
      "swept:F",
-     -5.189,
+     -6.921,
      60.84,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -226534,7 +226548,7 @@
      "pinion_a|bracket_anchor_a",
      "G",
      "swept:depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band (swept hull)"
@@ -226574,7 +226588,7 @@
      "pinion_a|bracket_anchor_b",
      "G",
      "swept:depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band (swept hull)"
@@ -226854,7 +226868,7 @@
      "pinion_b|bracket_anchor_a",
      "G",
      "swept:depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band (swept hull)"
@@ -226894,7 +226908,7 @@
      "pinion_b|bracket_anchor_b",
      "G",
      "swept:depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band (swept hull)"
@@ -227174,7 +227188,7 @@
      "motor23_a|bracket_anchor_a",
      "G",
      "swept:depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band (swept hull)"
@@ -227214,7 +227228,7 @@
      "motor23_a|bracket_anchor_b",
      "G",
      "swept:depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band (swept hull)"
@@ -227494,7 +227508,7 @@
      "motor23_b|bracket_anchor_a",
      "G",
      "swept:depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band (swept hull)"
@@ -227534,7 +227548,7 @@
      "motor23_b|bracket_anchor_b",
      "G",
      "swept:depth-separated",
-     165.836,
+     167.568,
      null,
      null,
      "depth band (swept hull)"
@@ -227744,7 +227758,7 @@
      "motor_shaft_a|bracket_anchor_a",
      "G",
      "swept:depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band (swept hull)"
@@ -227784,7 +227798,7 @@
      "motor_shaft_a|bracket_anchor_b",
      "G",
      "swept:depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band (swept hull)"
@@ -227994,7 +228008,7 @@
      "motor_shaft_b|bracket_anchor_a",
      "G",
      "swept:depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band (swept hull)"
@@ -228034,7 +228048,7 @@
      "motor_shaft_b|bracket_anchor_b",
      "G",
      "swept:depth-separated",
-     176.64,
+     178.372,
      null,
      null,
      "depth band (swept hull)"
@@ -228314,7 +228328,7 @@
      "drill_bevel|bracket_anchor_a",
      "G",
      "swept:F",
-     -106.631,
+     -104.899,
      107.882,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -228354,7 +228368,7 @@
      "drill_bevel|bracket_anchor_b",
      "G",
      "swept:F",
-     -106.631,
+     -104.899,
      107.882,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -228564,7 +228578,7 @@
      "iris_bevel|bracket_anchor_a",
      "G",
      "swept:F",
-     -106.631,
+     -104.899,
      130.759,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -228604,7 +228618,7 @@
      "iris_bevel|bracket_anchor_b",
      "G",
      "swept:F",
-     -106.631,
+     -104.899,
      130.759,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -228954,7 +228968,7 @@
      "ring_lobe_a|bracket_anchor_a",
      "G",
      "swept:depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band (swept hull)"
@@ -228994,7 +229008,7 @@
      "ring_lobe_a|bracket_anchor_b",
      "G",
      "swept:depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band (swept hull)"
@@ -229274,7 +229288,7 @@
      "support_box_a|bracket_anchor_a",
      "G",
      "swept:depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band (swept hull)"
@@ -229314,7 +229328,7 @@
      "support_box_a|bracket_anchor_b",
      "G",
      "swept:depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band (swept hull)"
@@ -229594,7 +229608,7 @@
      "iris_pinion_a|bracket_anchor_a",
      "G",
      "swept:depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band (swept hull)"
@@ -229634,7 +229648,7 @@
      "iris_pinion_a|bracket_anchor_b",
      "G",
      "swept:depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band (swept hull)"
@@ -229914,7 +229928,7 @@
      "motor17_a|bracket_anchor_a",
      "G",
      "swept:depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band (swept hull)"
@@ -229954,7 +229968,7 @@
      "motor17_a|bracket_anchor_b",
      "G",
      "swept:depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band (swept hull)"
@@ -230235,7 +230249,7 @@
      "G",
      "swept:F",
      -16.543,
-     26.583,
+     27.58,
      0.0,
      "XZ projection (exact) (swept hull)"
     ],
@@ -230244,7 +230258,7 @@
      "carriage_a|loadcell_foot_a",
      "G",
      "swept:F",
-     -4.419,
+     -6.151,
      46.974,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -230284,7 +230298,7 @@
      "carriage_a|loadcell_foot_b",
      "G",
      "swept:F",
-     -4.419,
+     -6.151,
      404.434,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -230534,8 +230548,8 @@
      "ring_ear_a|bracket_anchor_a",
      "G",
      "swept:F",
-     -33.581,
-     26.912,
+     -31.849,
+     27.004,
      0.0,
      "XZ projection (exact) (swept hull)"
     ],
@@ -230544,7 +230558,7 @@
      "ring_ear_a|loadcell_foot_a",
      "G",
      "swept:F",
-     -35.811,
+     -37.543,
      69.84,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -230574,7 +230588,7 @@
      "ring_ear_a|bracket_anchor_b",
      "G",
      "swept:F",
-     -33.581,
+     -31.849,
      385.978,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -230584,7 +230598,7 @@
      "ring_ear_a|loadcell_foot_b",
      "G",
      "swept:F",
-     -35.811,
+     -37.543,
      383.792,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -230854,7 +230868,7 @@
      "ring_lobe_b|bracket_anchor_a",
      "G",
      "swept:depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band (swept hull)"
@@ -230894,7 +230908,7 @@
      "ring_lobe_b|bracket_anchor_b",
      "G",
      "swept:depth-separated",
-     142.048,
+     143.78,
      null,
      null,
      "depth band (swept hull)"
@@ -231174,7 +231188,7 @@
      "support_box_b|bracket_anchor_a",
      "G",
      "swept:depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band (swept hull)"
@@ -231214,7 +231228,7 @@
      "support_box_b|bracket_anchor_b",
      "G",
      "swept:depth-separated",
-     125.123,
+     126.855,
      null,
      null,
      "depth band (swept hull)"
@@ -231494,7 +231508,7 @@
      "iris_pinion_b|bracket_anchor_a",
      "G",
      "swept:depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band (swept hull)"
@@ -231534,7 +231548,7 @@
      "iris_pinion_b|bracket_anchor_b",
      "G",
      "swept:depth-separated",
-     101.975,
+     103.707,
      null,
      null,
      "depth band (swept hull)"
@@ -231814,7 +231828,7 @@
      "motor17_b|bracket_anchor_a",
      "G",
      "swept:depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band (swept hull)"
@@ -231854,7 +231868,7 @@
      "motor17_b|bracket_anchor_b",
      "G",
      "swept:depth-separated",
-     172.288,
+     174.02,
      null,
      null,
      "depth band (swept hull)"
@@ -232144,7 +232158,7 @@
      "carriage_b|loadcell_foot_a",
      "G",
      "swept:F",
-     -4.419,
+     -6.151,
      404.434,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -232175,7 +232189,7 @@
      "G",
      "swept:F",
      -16.543,
-     26.583,
+     27.58,
      0.0,
      "XZ projection (exact) (swept hull)"
     ],
@@ -232184,7 +232198,7 @@
      "carriage_b|loadcell_foot_b",
      "G",
      "swept:F",
-     -4.419,
+     -6.151,
      46.974,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -232434,7 +232448,7 @@
      "ring_ear_b|bracket_anchor_a",
      "G",
      "swept:F",
-     -33.581,
+     -31.849,
      385.978,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -232444,7 +232458,7 @@
      "ring_ear_b|loadcell_foot_a",
      "G",
      "swept:F",
-     -35.811,
+     -37.543,
      383.792,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -232474,8 +232488,8 @@
      "ring_ear_b|bracket_anchor_b",
      "G",
      "swept:F",
-     -33.581,
-     26.912,
+     -31.849,
+     27.004,
      0.0,
      "XZ projection (exact) (swept hull)"
     ],
@@ -232484,7 +232498,7 @@
      "ring_ear_b|loadcell_foot_b",
      "G",
      "swept:F",
-     -35.811,
+     -37.543,
      69.84,
      0.0,
      "XZ projection (exact) (swept hull)"
@@ -232634,7 +232648,7 @@
      "park_pin_lug|loadcell_foot_a",
      "G",
      "swept:depth-separated",
-     49.452,
+     47.72,
      null,
      null,
      "depth band (swept hull)"
@@ -233467,7 +233481,7 @@
   {
    "id": "K8",
    "result": "pass",
-   "reason": "634 predicate(s) hold, axes not inverted",
+   "reason": "666 predicate(s) hold, axes not inverted",
    "measured": 0,
    "threshold": 0,
    "n_issues": 0,
@@ -233673,12 +233687,12 @@
    ],
    [
     "com_height",
-    "load 1191.5 z_S (mass 194.94 kg, W 82.51 kg); start 1133.9 z_S (mass 194.94 kg, W 82.51 kg); capture_end 858.8 z_S (mass 194.94 kg, W 82.51 kg); park 1248.5 z_S (mass 179.34 kg, W 82.51 kg)",
+    "load 1190.2 z_S (mass 195.11 kg, W 82.51 kg); start 1132.6 z_S (mass 195.11 kg, W 82.51 kg); capture_end 857.8 z_S (mass 195.11 kg, W 82.51 kg); park 1247.0 z_S (mass 179.51 kg, W 82.51 kg)",
     "s1_mass_report.pose_data: overlay masses ASSUMED, structure DERIVED"
    ],
    [
     "tip_force",
-    "load 277 N at the frame top 2097.40 z_S, 488 N at the CoM; start 277 N at the frame top 2097.40 z_S, 513 N at the CoM; capture_end 277 N at the frame top 2097.40 z_S, 677 N at the CoM; park 255 N at the frame top 2097.40 z_S, 428 N at the CoM",
+    "load 277 N at the frame top 2097.40 z_S, 489 N at the CoM; start 277 N at the frame top 2097.40 z_S, 514 N at the CoM; capture_end 277 N at the frame top 2097.40 z_S, 678 N at the CoM; park 255 N at the frame top 2097.40 z_S, 429 N at the CoM",
     "s1_mass_report.pose_data: lever 304 (min footprint / 2), g 9.81; icd.tipover_statement is the old reference"
    ]
   ],
@@ -233714,12 +233728,12 @@
     "tag": "DERIVED"
    },
    "com_height": {
-    "value": "load 1191.5 z_S (mass 194.94 kg, W 82.51 kg); start 1133.9 z_S (mass 194.94 kg, W 82.51 kg); capture_end 858.8 z_S (mass 194.94 kg, W 82.51 kg); park 1248.5 z_S (mass 179.34 kg, W 82.51 kg)",
+    "value": "load 1190.2 z_S (mass 195.11 kg, W 82.51 kg); start 1132.6 z_S (mass 195.11 kg, W 82.51 kg); capture_end 857.8 z_S (mass 195.11 kg, W 82.51 kg); park 1247.0 z_S (mass 179.51 kg, W 82.51 kg)",
     "basis": "s1_mass_report.pose_data: overlay masses ASSUMED, structure DERIVED",
     "tag": "DERIVED"
    },
    "tip_force": {
-    "value": "load 277 N at the frame top 2097.40 z_S, 488 N at the CoM; start 277 N at the frame top 2097.40 z_S, 513 N at the CoM; capture_end 277 N at the frame top 2097.40 z_S, 677 N at the CoM; park 255 N at the frame top 2097.40 z_S, 428 N at the CoM",
+    "value": "load 277 N at the frame top 2097.40 z_S, 489 N at the CoM; start 277 N at the frame top 2097.40 z_S, 514 N at the CoM; capture_end 277 N at the frame top 2097.40 z_S, 678 N at the CoM; park 255 N at the frame top 2097.40 z_S, 429 N at the CoM",
     "basis": "s1_mass_report.pose_data: lever 304 (min footprint / 2), g 9.81; icd.tipover_statement is the old reference",
     "tag": "DERIVED"
    }
@@ -233778,11 +233792,11 @@
  "deps": {
   "spec": {
    "path": "s1_spec.yaml",
-   "sha256": "1b954d00ef34156b12847a3fcb456dc6fbc89dbe4956f8ed3afb2eb2ce9a691a"
+   "sha256": "109933c83f6289f44019fcc90589f0c15d3b582ee7699ea4ce201dcfd20c4dad"
   },
   "script": {
    "path": "s1_side_poses.py",
-   "sha256": "10b00f4df508aba9802dc0ca66ab19ed01dfb759558610339a0b55a9693d3913"
+   "sha256": "b2123348d7961272f99418e63118802dd76727f3ec7e22a0b7e9be176253b168"
   },
   "spec_read": [],
   "certifiers": []

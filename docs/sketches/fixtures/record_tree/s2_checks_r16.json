@@ -1,7 +1,7 @@
 {
  "sketch": "s2",
  "rev": 16,
- "timestamp": "2026-12-04T12:51:04",
+ "timestamp": "2026-12-04T16:47:45",
  "spec": "s2_spec.yaml",
  "spec_status": "1.5 (c) red-first by The Engineer, 2026-11-30 (research/sean/cr_scratch/step1.5_engineer_redfirst.md: box tie ring rows top_tie_plate and tie_post_x (Designer P2f2 R5)); 1.5 (b) edits for S2 r12, sign-off due (Designer part list, Loftsman placement): lobed ring, support boxes, both pinion sets, NEMA 17s, bevels, stabilizer ring, rails on tied members, descent pad at theta 176 (Design Note 37 addendum after P2r); history: signed (Designer, Loftsman 1.2 (b), with re-check sections; step1.2_designer_spec_signoff.md, step1.2_loftsman_spec_signoff.md); 1.2 (c) gear section field added for the plan annulus (signed at (c) by the Loftsman, Designer, Topologist and Software Engineer after P5f); 1.2 (h) r2 edits (gear ticks and shape text, label_theta, reference rows, F6 label text, pinion|gear_hub G 3, S2-5b over moves: true) re-checked by the Loftsman and the Topologist; r3 edits (tick toe pinion.r_toe 96.54 per Design Notes 29, plan_style: stand_in on the ties) signed by the Designer (sign-off r3); r4 edits (outline_matches on base_plate, stand_in_owner on the ties, label_side left on descent_stop) signed by the Designer (sign-off r4); r5 edit (label_theta 150 on descent_stop, Designer sign-off r4 FIX D4-1; step1.2_engineer_revision_r5.md); 1.3 P1Rf: reported_items (Designer P1Rd section 5) and label suffixes on drill_head and descent_stop (Designer P1Rd FIX D2)",
  "script": "s2_plan.py",
@@ -9,7 +9,7 @@
  "frame": "z_S = z_A + jig.datum_a_above_floor",
  "files_sha256": {
   "params.yaml": "9469288a75c2dc57536e2a37f4e18db32e5da2a10d3bf8139cedfe006811c7b7",
-  "proposed_params.yaml": "c1b2b33d40b33d5270392ef79c12e63364177eaddf1d059cd15ca0c08a78f877"
+  "proposed_params.yaml": "de851ee86be05eacef6ac6a269e188035c8043c02c5587ded05079a80a2bd533"
  },
  "keys_read": {
   "base.column_notch": {
@@ -902,10 +902,243 @@
    "origin": "overlay",
    "status": "ASSUMED"
   },
-  "loadcell.cable_s": {
-   "value": 306,
+  "loadcell.cable_bend_r": {
+   "value": 15,
    "origin": "overlay",
    "status": "ASSUMED"
+  },
+  "loadcell.cable_d": {
+   "value": 5,
+   "origin": "overlay",
+   "status": "ASSUMED"
+  },
+  "loadcell.cable_off_footprint": {
+   "value": 22.5,
+   "origin": "overlay",
+   "status": "DERIVED"
+  },
+  "loadcell.cable_route_a": {
+   "value": [
+    [
+     -286.77,
+     111.3,
+     928.5
+    ],
+    [
+     -304.09,
+     121.3,
+     928.5
+    ],
+    [
+     -304.09,
+     121.3,
+     868.5
+    ],
+    [
+     -277.94,
+     131.6,
+     828.5
+    ],
+    [
+     -277.94,
+     131.6,
+     24.5
+    ],
+    [
+     -285.3,
+     131.6,
+     24.5
+    ],
+    [
+     -287.8,
+     131.6,
+     14.5
+    ],
+    [
+     -295,
+     131.6,
+     14.5
+    ],
+    [
+     -295,
+     -301.5,
+     14.5
+    ],
+    [
+     -295,
+     -306.5,
+     9.5
+    ],
+    [
+     -295,
+     -306.5,
+     -12
+    ],
+    [
+     -295,
+     -299.24,
+     -12
+    ],
+    [
+     231,
+     -299.24,
+     -12
+    ],
+    [
+     231,
+     -306.5,
+     -12
+    ],
+    [
+     231,
+     -306.5,
+     9.5
+    ],
+    [
+     231,
+     -301.5,
+     14.5
+    ],
+    [
+     231,
+     -285,
+     14.5
+    ],
+    [
+     212.5,
+     -285,
+     14.5
+    ]
+   ],
+   "origin": "overlay",
+   "status": "DERIVED"
+  },
+  "loadcell.cable_route_b": {
+   "value": [
+    [
+     286.77,
+     111.3,
+     928.5
+    ],
+    [
+     304.09,
+     121.3,
+     928.5
+    ],
+    [
+     304.09,
+     121.3,
+     868.5
+    ],
+    [
+     277.94,
+     131.6,
+     828.5
+    ],
+    [
+     277.94,
+     131.6,
+     24.5
+    ],
+    [
+     285.3,
+     131.6,
+     24.5
+    ],
+    [
+     287.8,
+     131.6,
+     14.5
+    ],
+    [
+     295,
+     131.6,
+     14.5
+    ],
+    [
+     295,
+     -277,
+     14.5
+    ],
+    [
+     212.5,
+     -277,
+     14.5
+    ]
+   ],
+   "origin": "overlay",
+   "status": "DERIVED"
+  },
+  "loadcell.cable_route_c": {
+   "value": [
+    [
+     -47,
+     -304,
+     928.5
+    ],
+    [
+     -47,
+     -324,
+     928.5
+    ],
+    [
+     -47,
+     -324,
+     868.5
+    ],
+    [
+     -25,
+     -306.5,
+     828.5
+    ],
+    [
+     -25,
+     -306.5,
+     -18
+    ],
+    [
+     -25,
+     -299.24,
+     -18
+    ],
+    [
+     225,
+     -299.24,
+     -18
+    ],
+    [
+     225,
+     -306.5,
+     -18
+    ],
+    [
+     225,
+     -306.5,
+     9.5
+    ],
+    [
+     225,
+     -301.5,
+     14.5
+    ],
+    [
+     225,
+     -293,
+     14.5
+    ],
+    [
+     212.5,
+     -293,
+     14.5
+    ]
+   ],
+   "origin": "overlay",
+   "status": "DERIVED"
+  },
+  "loadcell.cable_s": {
+   "value": 324,
+   "origin": "overlay",
+   "status": "DERIVED"
   },
   "loadcell.cell_z": {
    "value": [
@@ -967,6 +1200,11 @@
    "origin": "overlay",
    "status": "ASSUMED"
   },
+  "loadcell.flex_gap_min": {
+   "value": 2.0,
+   "origin": "overlay",
+   "status": "ASSUMED"
+  },
   "loadcell.foot_s": {
    "value": [
     174,
@@ -988,6 +1226,11 @@
     945.5,
     955.5
    ],
+   "origin": "overlay",
+   "status": "ASSUMED"
+  },
+  "loadcell.hole_across": {
+   "value": 15,
    "origin": "overlay",
    "status": "ASSUMED"
   },
@@ -1084,6 +1327,11 @@
    "origin": "overlay",
    "status": "ASSUMED"
   },
+  "loadcell.spacer_hole_d": {
+   "value": 6.6,
+   "origin": "overlay",
+   "status": "ASSUMED"
+  },
   "loadcell.t_in": {
    "value": 32,
    "origin": "overlay",
@@ -1105,12 +1353,12 @@
     226
    ],
    "origin": "overlay",
-   "status": "ASSUMED"
+   "status": "DERIVED"
   },
   "loadcell.web_t": {
    "value": [
     23,
-    35
+    33
    ],
    "origin": "overlay",
    "status": "ASSUMED"
@@ -1800,7 +2048,7 @@
   {
    "id": "K2",
    "result": "pass",
-   "reason": "996 spec keys resolve; 584 overlay leaves sourced, legal status, no shadow; 83 expr leaves agree within 0.05",
+   "reason": "1005 spec keys resolve; 596 overlay leaves sourced, legal status, no shadow; 84 expr leaves agree within 0.05",
    "measured": 0,
    "threshold": 0,
    "n_issues": 0,
@@ -1836,7 +2084,7 @@
   {
    "id": "K5",
    "result": "pass",
-   "reason": "288 tagged artist(s) projected per kind, axis and spec projection (view normal Z)",
+   "reason": "316 tagged artist(s) projected per kind, axis and spec projection (view normal Z)",
    "measured": 0,
    "threshold": 0,
    "n_issues": 0,
@@ -1848,7 +2096,7 @@
   {
    "id": "K6",
    "result": "pass",
-   "reason": "130 plan centre(s) on the spec within 0.05 mm (z not drawn in plan); check_stack imports and anchors clean",
+   "reason": "133 plan centre(s) on the spec within 0.05 mm (z not drawn in plan); check_stack imports and anchors clean",
    "measured": 0.0,
    "threshold": 0.05,
    "n_issues": 0,
@@ -33309,7 +33557,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -33519,7 +33767,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -33729,7 +33977,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -51038,7 +51286,7 @@
      "F (undeclared)",
      "undeclared:F",
      -933.5,
-     13.33,
+     11.598,
      0.0,
      "box bound"
     ],
@@ -51868,7 +52116,7 @@
      "F (undeclared)",
      "undeclared:F",
      -933.5,
-     13.33,
+     11.598,
      0.0,
      "box bound"
     ],
@@ -52418,7 +52666,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     305.689,
+     307.421,
      0.0,
      "box bound"
     ],
@@ -52558,7 +52806,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     305.689,
+     307.421,
      0.0,
      "box bound"
     ],
@@ -57938,7 +58186,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     259.689,
+     261.421,
      0.0,
      "box bound"
     ],
@@ -57958,7 +58206,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -57988,7 +58236,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -57998,7 +58246,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     235.689,
+     237.421,
      0.0,
      "box bound"
     ],
@@ -58118,7 +58366,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     26.74,
+     28.472,
      0.0,
      "box bound"
     ],
@@ -58198,7 +58446,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     32.574,
+     33.574,
      0.0,
      "box bound"
     ],
@@ -58238,7 +58486,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     328.189,
+     329.921,
      0.0,
      "box bound"
     ],
@@ -58288,7 +58536,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     235.448,
+     237.18,
      0.0,
      "box bound"
     ],
@@ -68838,7 +69086,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     259.689,
+     261.421,
      0.0,
      "box bound"
     ],
@@ -68858,7 +69106,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -68888,7 +69136,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -68898,7 +69146,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     235.689,
+     237.421,
      0.0,
      "box bound"
     ],
@@ -69028,7 +69276,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     26.74,
+     28.472,
      0.0,
      "box bound"
     ],
@@ -69038,7 +69286,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     232.68,
+     234.413,
      0.0,
      "box bound"
     ],
@@ -69118,7 +69366,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     32.574,
+     33.574,
      0.0,
      "box bound"
     ],
@@ -69138,7 +69386,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     328.189,
+     329.921,
      0.0,
      "box bound"
     ],
@@ -69188,7 +69436,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     235.448,
+     237.18,
      0.0,
      "box bound"
     ],
@@ -103089,7 +103337,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -103299,7 +103547,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -103509,7 +103757,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -120818,7 +121066,7 @@
      "F (undeclared)",
      "undeclared:F",
      -933.5,
-     13.33,
+     11.598,
      0.0,
      "box bound"
     ],
@@ -121648,7 +121896,7 @@
      "F (undeclared)",
      "undeclared:F",
      -933.5,
-     13.33,
+     11.598,
      0.0,
      "box bound"
     ],
@@ -122198,7 +122446,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     305.689,
+     307.421,
      0.0,
      "box bound"
     ],
@@ -122338,7 +122586,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     305.689,
+     307.421,
      0.0,
      "box bound"
     ],
@@ -127718,7 +127966,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     259.689,
+     261.421,
      0.0,
      "box bound"
     ],
@@ -127738,7 +127986,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -127768,7 +128016,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -127778,7 +128026,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     235.689,
+     237.421,
      0.0,
      "box bound"
     ],
@@ -127898,7 +128146,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     26.74,
+     28.472,
      0.0,
      "box bound"
     ],
@@ -127978,7 +128226,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     32.574,
+     33.574,
      0.0,
      "box bound"
     ],
@@ -128018,7 +128266,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     328.189,
+     329.921,
      0.0,
      "box bound"
     ],
@@ -128068,7 +128316,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     235.448,
+     237.18,
      0.0,
      "box bound"
     ],
@@ -138618,7 +138866,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     259.689,
+     261.421,
      0.0,
      "box bound"
     ],
@@ -138638,7 +138886,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -138668,7 +138916,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -138678,7 +138926,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     235.689,
+     237.421,
      0.0,
      "box bound"
     ],
@@ -138808,7 +139056,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     26.74,
+     28.472,
      0.0,
      "box bound"
     ],
@@ -138818,7 +139066,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     232.68,
+     234.413,
      0.0,
      "box bound"
     ],
@@ -138898,7 +139146,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     32.574,
+     33.574,
      0.0,
      "box bound"
     ],
@@ -138918,7 +139166,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     328.189,
+     329.921,
      0.0,
      "box bound"
     ],
@@ -138968,7 +139216,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     235.448,
+     237.18,
      0.0,
      "box bound"
     ],
@@ -172869,7 +173117,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -173079,7 +173327,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -173289,7 +173537,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -181108,7 +181356,7 @@
      "G",
      "G",
      2.14,
-     26.497,
+     27.497,
      0.0,
      "box bound"
     ],
@@ -183478,7 +183726,7 @@
      "G",
      "G",
      2.14,
-     26.497,
+     27.497,
      0.0,
      "box bound"
     ],
@@ -185768,7 +186016,7 @@
      "G",
      "G",
      2.14,
-     318.689,
+     320.421,
      0.0,
      "box bound"
     ],
@@ -185808,7 +186056,7 @@
      "G",
      "G",
      2.14,
-     318.689,
+     320.421,
      0.0,
      "box bound"
     ],
@@ -190638,7 +190886,7 @@
      "F (undeclared)",
      "undeclared:F",
      -933.5,
-     13.33,
+     11.598,
      0.0,
      "box bound"
     ],
@@ -191468,7 +191716,7 @@
      "F (undeclared)",
      "undeclared:F",
      -933.5,
-     13.33,
+     11.598,
      0.0,
      "box bound"
     ],
@@ -192018,7 +192266,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     305.689,
+     307.421,
      0.0,
      "box bound"
     ],
@@ -192158,7 +192406,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     305.689,
+     307.421,
      0.0,
      "box bound"
     ],
@@ -197538,7 +197786,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     259.689,
+     261.421,
      0.0,
      "box bound"
     ],
@@ -197558,7 +197806,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -197588,7 +197836,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -197598,7 +197846,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     235.689,
+     237.421,
      0.0,
      "box bound"
     ],
@@ -197718,7 +197966,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     26.74,
+     28.472,
      0.0,
      "box bound"
     ],
@@ -197798,7 +198046,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     32.574,
+     33.574,
      0.0,
      "box bound"
     ],
@@ -197838,7 +198086,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     328.189,
+     329.921,
      0.0,
      "box bound"
     ],
@@ -197888,7 +198136,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     235.448,
+     237.18,
      0.0,
      "box bound"
     ],
@@ -208438,7 +208686,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     259.689,
+     261.421,
      0.0,
      "box bound"
     ],
@@ -208458,7 +208706,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -208488,7 +208736,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -208498,7 +208746,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     235.689,
+     237.421,
      0.0,
      "box bound"
     ],
@@ -208628,7 +208876,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     26.74,
+     28.472,
      0.0,
      "box bound"
     ],
@@ -208638,7 +208886,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     232.68,
+     234.413,
      0.0,
      "box bound"
     ],
@@ -208718,7 +208966,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     32.574,
+     33.574,
      0.0,
      "box bound"
     ],
@@ -208738,7 +208986,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     328.189,
+     329.921,
      0.0,
      "box bound"
     ],
@@ -208788,7 +209036,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     235.448,
+     237.18,
      0.0,
      "box bound"
     ],
@@ -242649,7 +242897,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -242859,7 +243107,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -243069,7 +243317,7 @@
      "z-contact",
      0.0,
      0.0,
-     1434.0,
+     1518.0,
      "exact"
     ],
     [
@@ -260378,7 +260626,7 @@
      "F (undeclared)",
      "undeclared:F",
      -933.5,
-     13.33,
+     11.598,
      0.0,
      "box bound"
     ],
@@ -261208,7 +261456,7 @@
      "F (undeclared)",
      "undeclared:F",
      -933.5,
-     13.33,
+     11.598,
      0.0,
      "box bound"
     ],
@@ -261758,7 +262006,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     305.689,
+     307.421,
      0.0,
      "box bound"
     ],
@@ -261898,7 +262146,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     305.689,
+     307.421,
      0.0,
      "box bound"
     ],
@@ -267278,7 +267526,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     259.689,
+     261.421,
      0.0,
      "box bound"
     ],
@@ -267298,7 +267546,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -267328,7 +267576,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -267338,7 +267586,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     235.689,
+     237.421,
      0.0,
      "box bound"
     ],
@@ -267458,7 +267706,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     26.74,
+     28.472,
      0.0,
      "box bound"
     ],
@@ -267538,7 +267786,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     32.574,
+     33.574,
      0.0,
      "box bound"
     ],
@@ -267578,7 +267826,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     328.189,
+     329.921,
      0.0,
      "box bound"
     ],
@@ -267628,7 +267876,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     235.448,
+     237.18,
      0.0,
      "box bound"
     ],
@@ -278178,7 +278426,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     259.689,
+     261.421,
      0.0,
      "box bound"
     ],
@@ -278198,7 +278446,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -278228,7 +278476,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     245.689,
+     247.421,
      0.0,
      "box bound"
     ],
@@ -278238,7 +278486,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     235.689,
+     237.421,
      0.0,
      "box bound"
     ],
@@ -278368,7 +278616,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     26.74,
+     28.472,
      0.0,
      "box bound"
     ],
@@ -278378,7 +278626,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     232.68,
+     234.413,
      0.0,
      "box bound"
     ],
@@ -278458,7 +278706,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     32.574,
+     33.574,
      0.0,
      "box bound"
     ],
@@ -278478,7 +278726,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     328.189,
+     329.921,
      0.0,
      "box bound"
     ],
@@ -278528,7 +278776,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     235.448,
+     237.18,
      0.0,
      "box bound"
     ],
@@ -331208,7 +331456,7 @@
      "G",
      "swept:G",
      2.14,
-     26.497,
+     27.497,
      0.0,
      "box bound"
     ],
@@ -335528,7 +335776,7 @@
      "G",
      "swept:G",
      2.14,
-     26.497,
+     27.497,
      0.0,
      "box bound"
     ],
@@ -339588,7 +339836,7 @@
      "G",
      "swept:G",
      2.14,
-     318.689,
+     320.421,
      0.0,
      "box bound"
     ],
@@ -339718,7 +339966,7 @@
      "G",
      "swept:G",
      2.14,
-     318.689,
+     320.421,
      0.0,
      "box bound"
     ],
@@ -346110,7 +346358,7 @@
   {
    "id": "K8",
    "result": "pass",
-   "reason": "433 predicate(s) hold, axes not inverted",
+   "reason": "442 predicate(s) hold, axes not inverted",
    "measured": 0,
    "threshold": 0,
    "n_issues": 0,
@@ -346124,7 +346372,7 @@
   {
    "id": "K9",
    "result": "pass",
-   "reason": "every spec row drawn, every tagged artist in the spec (131 rows)",
+   "reason": "every spec row drawn, every tagged artist in the spec (134 rows)",
    "measured": 0,
    "threshold": 0,
    "n_issues": 0,
@@ -346232,26 +346480,26 @@
   {
    "id": "S2-8",
    "result": "pass",
-   "reason": "12 M6 access columns clear at load (fixed end below the shelf, free end above the foot), least plan distance 2.00 mm",
+   "reason": "36 M6 access columns clear at load (fixed end below the shelf, free end above the foot; hole |t| 39.5, 47, 54.5: centre line and the pair loadcell.hole_across apart), least plan distance fixed 2.00, free 1.50 mm",
    "measured": 0,
    "threshold": 0,
    "n_issues": 0,
    "cause": null,
    "z_result": "not run at 1.0 (Z fixture from the signed spec, 1.1)",
    "b_result": "not run at 1.0 (B fixture from the signed spec, 1.1)",
-   "source": "Design Note 48 item (3) (M6 tool access); Designer 2.L L0 2 (3), L0b 1.5; hole layout and bolt sizes ASSUMED (working layout, user cell data replaces)"
+   "source": "Design Note 48 item (3) (M6 tool access); Designer 2.L L0 2 (3), L0b 1.5; every reading of the DECLARED hole layout (2.L L3, Loftsman FIX 1); bolt sizes ASSUMED (user cell data replaces)"
   },
   {
    "id": "S2-9",
    "result": "pass",
-   "reason": "cable drop at s 306 outboard of the cell end; 3 cable paths clear of lift motor, coupling sleeve and anchor, least 82.22 mm",
-   "measured": 82.219,
+   "reason": "drop at s >= loadcell.cable_s 324 outboard of the cell end; 3 cable routes on the base plate but the -y edge (allowance 22.5); least clearance over every pose 14.14 mm (rows), 70.74 mm (coupling sleeve square)",
+   "measured": 14.143,
    "threshold": "F",
    "n_issues": 0,
    "cause": null,
    "z_result": "not run at 1.0 (Z fixture from the signed spec, 1.1)",
    "b_result": "not run at 1.0 (B fixture from the signed spec, 1.1)",
-   "source": "Design Note 48 item (4) (cable clear of motor and coupling); Designer 2.L L0 2 (4); loadcell.cable_s ASSUMED"
+   "source": "Design Note 48 item (4) (cable path from each cell to the box, clear of motor and coupling); route Designer 2.L L2d 2 (loadcell.cable_route_*, cable_d, cable_off_footprint)"
   },
   {
    "id": "S2-10",
@@ -346264,6 +346512,18 @@
    "z_result": "not run at 1.0 (Z fixture from the signed spec, 1.1)",
    "b_result": "not run at 1.0 (B fixture from the signed spec, 1.1)",
    "source": "Design Note 48 addendum D3 A (box on the base); Designer 2.L L0 2 (4); loadcell.box, box_xy DECLARED / ASSUMED"
+  },
+  {
+   "id": "S2-11",
+   "result": "pass",
+   "reason": "F1 to F10 hold: free end inner under the foot, fixed end outer on the shelf, flex gaps 6.00 / 6.00 (min 2), free length 66; flex box clear at every pose, least 2.00 mm",
+   "measured": 2.0,
+   "threshold": "F",
+   "n_issues": 0,
+   "cause": null,
+   "z_result": "not run at 1.0 (Z fixture from the signed spec, 1.1)",
+   "b_result": "not run at 1.0 (B fixture from the signed spec, 1.1)",
+   "source": "Design Note 48 item (1) (the end spacers the beam needs to flex); premise Designer 2.L L2d 3 F1 to F10; Topologist 2.L FIX 3"
   },
   {
    "id": "X1",
@@ -346365,8 +346625,8 @@
     "tag": "MEASURED"
    },
    "tip_force_footprint": {
-    "value": "488 / 513 / 677 / 428 N (load, start, capture_end, park) over lever 304",
-    "basis": "s1_mass_report_r16.json tip_force_at_com_N (latest accepted S1 report); lever icd.footprint_y / 2",
+    "value": "476 / 501 / 665 / 417 N (load, start, capture_end, park) over lever 304",
+    "basis": "s1_mass_report_r15.json tip_force_at_com_N (latest accepted S1 report); lever icd.footprint_y / 2",
     "tag": "DERIVED"
    },
    "cutter_overhang": {
@@ -346488,23 +346748,23 @@
  "deps": {
   "spec": {
    "path": "s2_spec.yaml",
-   "sha256": "f04e1e35f2756ac68736eda8b39d2e0f2aa432dd08e72673e48842236e71c74b"
+   "sha256": "338257cba45c3becce73b0f195c98c9dabd686ac58ebb7a3716f11e4c1fced37"
   },
   "script": {
    "path": "s2_plan.py",
-   "sha256": "7c534ea5eb702c54d7720941bd3d5ec66789fadda7dbd4f9792f1bc60da9ad47"
+   "sha256": "867ab1fa44a5c1c18f9c5b31e8122427cc984fd4380924dd87c05a70aa2a45c5"
   },
   "spec_read": [],
   "certifiers": [
    {
     "sketch": "s1",
-    "path": "s1_checks_r16.json",
-    "rev": 16,
-    "sha256": "e8445b164cd33132c181877a5428d73ec1cb690d319eb4ab6b1bbf5bc82adfc0",
+    "path": "s1_checks_r15.json",
+    "rev": 15,
+    "sha256": "5dc4db3be96424266c4ca3ebf9df0c70c3b032a2f72d790c941bd2e79801eae3",
     "files": [
      {
-      "path": "s1_mass_report_r16.json",
-      "sha256": "4c023e0ba910f4c49726ff6ca893f4f8cbdde39f5e6cbb5b9e3f1a7ed76d92a3"
+      "path": "s1_mass_report_r15.json",
+      "sha256": "aa6dc6e8fdc13af584bfa1845524050ef18198672589b15afc843afb7ee0a502"
      }
     ]
    }
