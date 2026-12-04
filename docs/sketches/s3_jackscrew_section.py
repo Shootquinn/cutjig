@@ -336,7 +336,9 @@ def draw_inset_row(ax, pz, row):
         L = g("profile.width")
         for y in (y0, y1):
             _arrow(ax, fid, (x0, y), (x0 - L, y), color="k")
-            ax.text(x0 - L, y, "A", fontsize="small", ha="right", va="center", fontweight="bold")
+            # 2.L L1: the letter off the arrow line, away from the axis (was va centre on it, over the load-cell set c in the inset)
+            ax.annotate("A", (x0 - L, y), xytext=(0, math.copysign(2, y)), textcoords="offset points", fontsize="small", ha="right",
+                        va="bottom" if y > 0 else "top", fontweight="bold")
         return
     if fid == "plan_axes":                               # +X, +Y marks; theta arc as the admitted sub-artist plan_axes:arc
         for pc in f["plan_pieces"]:

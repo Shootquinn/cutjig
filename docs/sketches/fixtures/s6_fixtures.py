@@ -35,7 +35,7 @@ S6_SPEC = SK / "s6_spec.yaml"
 CHECK_STACK_PATH = SK / "check_stack.py"
 MAIN, FULL, PLAN = "section", "section_full", "inset_plan"
 DET = "detail_t"   # P9b (Designer r2 inputs F7): detail T, the top stop
-RECORDS = ("s1_checks_r15.json", "s2_checks_r15.json", "s3_checks_r13.json", "s4_checks_r7.json")   # 2.R redraw (rspec 8.5 item 1): frozen copies of the redrawn wip records; were r10, r11, r9, r2
+RECORDS = ("s1_checks_r16.json", "s2_checks_r16.json", "s3_checks_r14.json", "s4_checks_r7.json")   # 2.L L1 redraw (load-cell provision, Design Note 48): frozen copies of the redrawn wip records; were r15, r15, r13, r7 (2.R), r10, r11, r9, r2
 
 
 def _builders():
@@ -325,7 +325,7 @@ def s6_ctx(spec_mut=None, values=None, mutate=None, skip=(), records=True, drop=
 # ---------------------------------------------------------------- records
 
 def _records_mem(P, mut=None):
-    """[(path, record)] of frozen copies of the S1 r15, S2 r15, S3 r13, S4 r7 records (fixtures/record_tree; 2.R redraw),
+    """[(path, record)] of frozen copies of the S1 r16, S2 r16, S3 r14, S4 r7 records (fixtures/record_tree; 2.L L1 redraw),
     accepted, keys_read refreshed to the live params and overlay; mut(name, rec) edits one. Held in memory
     (checks_s6._records reads ctx.records_mem), so no temporary directory is left."""
     out = []

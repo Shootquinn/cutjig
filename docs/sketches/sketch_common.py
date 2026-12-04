@@ -9021,7 +9021,8 @@ def render_section(ctx, ax, pose, aid=None):
 HDEP_SPLIT = True    # renderer (HDEP-B: False, the r2 drawing)
 HDEP_CHECK = True    # K8 depth convention check (HDEP-PRE-Z: False)
 HDEP_STEP = 0.25     # mm: sample step for the hidden-state split
-HDEP_NZ = 5          # z samples per beyond piece
+HDEP_NZ = 5          # z samples per beyond piece (at least)
+HDEP_DZ = 2.0        # mm: 2.L L1, the largest z step of those samples (a 6.4 mm see-through gap in a cut block bore was missed by 5 samples over 53 mm)
 HDEP_BAND = 2.0      # mm: half-width of the clip band round a hidden strut interval
 
 
@@ -9228,7 +9229,8 @@ def depth_split(sctx, ax, pose, cut):
             if len(ps) != 1:
                 continue
             u0, u1, z0, z1 = bbox(ps)
-            zs_ = [z0 + (z1 - z0) * (k + 0.5) / HDEP_NZ for k in range(HDEP_NZ)]
+            nz = max(HDEP_NZ, int(math.ceil((z1 - z0) / HDEP_DZ)))
+            zs_ = [z0 + (z1 - z0) * (k + 0.5) / nz for k in range(nz)]
 
             def col(u):
                 x = _fp_front_x(fp, u)

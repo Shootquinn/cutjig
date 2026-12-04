@@ -18,7 +18,7 @@ script: s2_plan.py
 view: plan_xy
 z_rule_frame: z_A
 plot_frame: z_S
-plan_figure: {name: s2_plan, pose: load, note: "one plan figure (PNG s2_plan_r<k>.png); z bands per pose for the plan K7 and the swept case; the moving parts' plan positions do not change with pose", figure_note: "Not drawn: park-pin knob, flag and pin-in switch (The Designer); gear-guard lid, raised bays, interlock switches, return walls and end angles (The Designer); coupling sleeves a, b, c (S1, S3); end-of-cut camera (S1, S6); wing nut, collet, holder (below the drill path, S1); power-off hold device (Step 2); receiver shoulder bolts 4 x M5 (layout open); race, race inserts, iris flange, rod, stub shafts, bronze bushings, jaw couplings (S6); stabilizer rollers and hanger struts 210-150, 210-270, 330-270, 330-30 (S6)"}
+plan_figure: {name: s2_plan, pose: load, note: "one plan figure (PNG s2_plan_r<k>.png); z bands per pose for the plan K7 and the swept case; the moving parts' plan positions do not change with pose", figure_note: "Not drawn: park-pin knob, flag and pin-in switch (The Designer); gear-guard lid, raised bays, interlock switches, return walls and end angles (The Designer); coupling sleeves a, b, c (S1, S3); end-of-cut camera (S1, S6); wing nut, collet, holder (below the drill path, S1); power-off hold device (Step 2); receiver shoulder bolts 4 x M5 (layout open); race, race inserts, iris flange, rod, stub shafts, bronze bushings, jaw couplings (S6); stabilizer rollers and hanger struts 210-150, 210-270, 330-270, 330-30 (S6); load-cell cables (route by text: cell fixed end out to s 306, down the column flank, plate top outside the tray to the box)"}
 # figure_note (detail 1 common (b), second clause; Designer 1.2 (b) FIX 3): s2_plan.py prints it on the figure; it names
 # every not_drawn part. At 1.2 (c) K4 (or a label check) verifies the drawn text against not_drawn, with Z and B.
 question: >-
@@ -77,9 +77,12 @@ s2_checks:
   S2-2: {screws: [screw_a, screw_b, screw_c], expr: "jackscrew.pitch_radius - jackscrew.nut_flange_od / 2 - icd.keepout_radius", g_min: 10, source: "keep-out DERIVED; 10 mm ASSUMED"}
   S2-3: {pinions: [pinion_a, pinion_b, pinion_c, iris_pinion_a, iris_pinion_b, iris_pinion_c], gear: drill_bevel, pitch_r: "gear.pitch_diameter / 2", heel_offset: "pinion.addendum * sind(pinion.pitch_angle)", tol: 0.05, source: "overlay gear.*, pinion.addendum ASSUMED; drawn heel edge = pinion blank back face at R + a_p sin(gamma_p) (Gleason); pitch point = heel-edge midpoint radius - a_p sin(gamma_p) (Loftsman 1.5 (c) FIX 1 expression, Designer 1.5 (c) FIX 3 geometry)"}
   S2-4: {rows: [drill_tube, collet_axis, ring, drill_bevel], tol: 0.05, source: "R13 ASSUMED [CP §14]; nominal only"}
-  S2-5a: {sector: operator_sector, against: fixed, fixed: [frame_upper_a, frame_upper_b, frame_upper_c, liftmotor_a, liftmotor_b, liftmotor_c, anchor_a, anchor_b, anchor_c, guide_a, guide_b, guide_c, bracket_anchor_a, bracket_anchor_b, bracket_anchor_c, bracket_guide_a, bracket_guide_b, bracket_guide_c, descent_stop_post, descent_arm, rail_a, rail_b, rail_c, screw_a, screw_b, screw_c, descent_stop, descent_stop_b, descent_stop_post_b, descent_arm_b, descent_stop_c, descent_stop_post_c, descent_arm_c], class: F, z: all, source: "Designer 1.2 (a) section 5; Design Notes 27 O1-B"}
+  S2-5a: {sector: operator_sector, against: fixed, fixed: [frame_upper_a, frame_upper_b, frame_upper_c, liftmotor_a, liftmotor_b, liftmotor_c, anchor_a, anchor_b, anchor_c, guide_a, guide_b, guide_c, bracket_anchor_a, bracket_anchor_b, bracket_anchor_c, loadcell_foot_a, loadcell_a, loadcell_seat_a, loadcell_seat_leg_a, loadcell_clamp_a, loadcell_clamp_low_a, loadcell_foot_b, loadcell_b, loadcell_seat_b, loadcell_seat_leg_b, loadcell_clamp_b, loadcell_clamp_low_b, loadcell_foot_c, loadcell_c, loadcell_seat_c, loadcell_seat_leg_c, loadcell_clamp_c, loadcell_clamp_low_c, loadcell_box, bracket_guide_a, bracket_guide_b, bracket_guide_c, descent_stop_post, descent_arm, rail_a, rail_b, rail_c, screw_a, screw_b, screw_c, descent_stop, descent_stop_b, descent_stop_post_b, descent_arm_b, descent_stop_c, descent_stop_post_c, descent_arm_c], class: F, z: all, source: "Designer 1.2 (a) section 5; Design Notes 27 O1-B"}
   S2-5b: {sector: operator_sector, pose: load, parts: moves, band: operator.hand_band, g_min: 10, source: "premise of the S2-5a relief (detail 1 common (h)); Designer 1.2 (a) section 5 raises and signs; Design Notes 27 O1-B; parts: every row with moves: true, not reference, not a line kind (Topologist 1.2 (e) FIX TP1.2-3)"}
   S2-7: {pads: {descent_stop_b: 0, descent_stop: 1, descent_stop_c: 2}, count: frame_upper.stop_pad_count, theta: descent.pad_theta, angle: jackscrew.angle, offset: descent.pad_offset_deg, side: guide.rail_side, tol_deg: 0.1, rule: "one pad row per member, as many as the count key; theta[k] = angle[k] + offset x side[k]; each drawn pad centroid at theta[k]; the axis inside the triangle of the drawn pad centroids (premise of closes by geometry)", Z: "fixture from the spec", B: ["pad b key at 34 (rule 4)", "pad map without c (count)", "pad c drawn 10 deg off its key", "rule-consistent one-sided set 320, 220, 340 (axis outside)"], source: "Design Note 46 D5 B; Designer 2.R R0 1.1 (rule, DERIVED); 2.R R1 (The Engineer)"}
+  S2-8: {pose: load, screws: [a, b, c], source: "Design Note 48 item (3): M6 tool access at both cell ends (Designer 2.L L0 2 (3); L0b 1.5); hole layout loadcell.hole_from_end, head loadcell.end_bolt_head, length loadcell.end_bolt_len ASSUMED (working layout)"}
+  S2-9: {screws: [a, b, c], clear: ["liftmotor_{l}", "anchor_{l}"], source: "Design Note 48 item (4): cable clear of the lift motor and coupling (Designer 2.L L0 2 (4)); drop at loadcell.cable_s"}
+  S2-10: {box: loadcell_box, holes: [base_slots, base_spigot_hole, base_key_pockets, base_pin_pocket, foot_plate_c, foot_bolt_c], source: "Design Note 48 addendum D3 A: transmitter box on the base plate (Designer 2.L L0 2 (4) clearances 20, 30, 35 and 10 to the tray edge)"}
   S2-6: {seats: {frame_upper_a: base_plate, frame_upper_b: base_plate, frame_upper_c: foot_plate_c}, notch_clear: 5, tol: 0.05, source: "Designer 1.2 (a) section 10 (proposed S2-6); gameplan l.258; params base.*, overlay frame_upper.foot"}
 
 rubric_additions:
@@ -108,7 +111,7 @@ reported:
   - "cutter overhang of the keep-out: drill.head_od / 2 - icd.keepout_radius = 2.70 (S2-a; Step 4 ICD row icd.keepout_radius)"
   - "F6 eye limits at r 400: 0.49 m z_S to the axis, 0.58 m z_S to the cutter rim (Designer 1.2 (a) section 6)"
   - "S2-5b overhead strike list in the sector at load (ring, lobe, support box, pinions, NEMA 23 / 17, bevels, stabilizer ring z bands) and the drill tip above the hand band"
-  - "tight spots with their basis (1.5 (b) fix pass: rails on tied steel-tube columns, back cap; values DERIVED, S2 r12 run measures): ring rim to member 14.00, ear to rail 13.00, lift motors to the sector edge 23.36, descent pad to ring ear a 14.43 and to nut housing a 46.62 (theta 176, width 40), descent arm to bracket_anchor_a 10.00 (Designer 1.5 (b) FIX 16; P2 re-check R3)"
+  - "tight spots with their basis (1.5 (b) fix pass: rails on tied steel-tube columns, back cap; values DERIVED, S2 r12 run measures): ring rim to member 14.00, ear to rail 13.00, lift motors to the sector edge 23.36, descent pad to ring ear a 14.43 and to nut housing a 46.62 (theta 176, width 40), descent arm a to the load-cell carrier foot loadcell_foot_a 10.14 in z, plan 8.96 (Designer 2.L L0 2 (5); the stub arm bracket_anchor_a retired, Design Note 48)"
   - "highest point and outline extents over parts only: rows with reference: true (operator_sector, sightline_f6, collet_axis, keepout) are excluded (Designer M1 r1 ruling 3; Loftsman LF1.2-5)"
 descent_stop: "three pads (frame_upper.stop_pad_count 3; Design Note 46 D5 B, 2.R R1; was one pad, Design Notes 27): rows descent_stop, descent_stop_post, descent_arm on member a at frame_upper.stop_pad_theta 176 and rows _b, _c on members b and c at descent.pad_theta 4 and 296 (jackscrew.angle + descent.pad_offset_deg x guide.rail_side, the member face away from the sector; S2-7), as S1 and S6"
 
@@ -124,6 +127,7 @@ not_drawn:   # 1.5 (b) (The Engineer, research/sean/cr_scratch/step1.5_engineer_
   - {part: 'gear-guard lid, raised bays, interlock switches, return walls and end angles', omit: deferred, owner: 'The Designer: values on file (guard.lid_z_F, bay, interlock, return_wall, end_angle; Designer 2.R R1s FIX 1, 4, R1d 5); rows at the drawing pass', reason: the three band segments are drawn}
   - {part: 'coupling sleeves a, b, c', omit: deferred, owner: 'S1 (a, b) and S3 (c)', reason: under the lift motor in plan (Designer 2.R R0 1.7)}
   - {part: end-of-cut camera, omit: deferred, owner: S1 and S6, reason: under the ring in plan (Designer 2.R R0 1.9)}
+  - {part: load-cell cables, omit: not_drawn, owner: The Engineer, reason: 'route by text (Design Note 48 addendum D3 A; Designer 2.L L0 2 (4)): from each cell fixed end outboard to the drop at s 306 (loadcell.cable_s), down the column flank, along the plate top outside the tray footprint (y about -300, x about +-300) to the box; S2-9 holds the drop clear of the lift motor, coupling and anchor'}
 
 # Neighbour groups (sketch_loader.expand_neighbour_groups).
 neighbour_groups:
@@ -140,9 +144,18 @@ neighbour_groups:
     - {id: guide_a, class: G, g_min: 10, source: "g_min seed ASSUMED; nut housing to guide block 24.16 at park (S1)"}
     - {id: guide_b, class: G, g_min: 10, source: "g_min seed ASSUMED; nut housing to guide block 24.16 at park (S1)"}
     - {id: guide_c, class: G, g_min: 10, source: "g_min seed ASSUMED; nut housing to guide block 24.16 at park (S1)"}
-    - {id: bracket_anchor_a, class: G, g_min: 10, source: "g_min seed ASSUMED; Designer M1 r2 F2: arm z = block z"}
-    - {id: bracket_anchor_b, class: G, g_min: 10, source: "g_min seed ASSUMED; Designer M1 r2 F2: arm z = block z"}
-    - {id: bracket_anchor_c, class: G, g_min: 10, source: "g_min seed ASSUMED; Designer M1 r2 F2: arm z = block z"}
+    - {id: bracket_anchor_a, class: G, g_min: 10, source: 'g_min seed ASSUMED; load-cell carrier web (Design Note 48): top 998.5 z_A, nut housing 17.84 above at capture_end (Designer 2.L L0 2 (5))'}
+    - {id: loadcell_foot_a, class: G, g_min: 10, source: 'as bracket_anchor_a: load-cell carrier foot, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
+    - {id: loadcell_a, class: G, g_min: 10, source: 'as bracket_anchor_a: load-cell cell or filler envelope, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
+    - {id: loadcell_seat_a, class: G, g_min: 10, source: 'as bracket_anchor_a: load-cell seat, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
+    - {id: bracket_anchor_b, class: G, g_min: 10, source: 'g_min seed ASSUMED; load-cell carrier web (Design Note 48): top 998.5 z_A, nut housing 17.84 above at capture_end (Designer 2.L L0 2 (5))'}
+    - {id: loadcell_foot_b, class: G, g_min: 10, source: 'as bracket_anchor_b: load-cell carrier foot, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
+    - {id: loadcell_b, class: G, g_min: 10, source: 'as bracket_anchor_b: load-cell cell or filler envelope, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
+    - {id: loadcell_seat_b, class: G, g_min: 10, source: 'as bracket_anchor_b: load-cell seat, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
+    - {id: bracket_anchor_c, class: G, g_min: 10, source: 'g_min seed ASSUMED; load-cell carrier web (Design Note 48): top 998.5 z_A, nut housing 17.84 above at capture_end (Designer 2.L L0 2 (5))'}
+    - {id: loadcell_foot_c, class: G, g_min: 10, source: 'as bracket_anchor_c: load-cell carrier foot, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
+    - {id: loadcell_c, class: G, g_min: 10, source: 'as bracket_anchor_c: load-cell cell or filler envelope, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
+    - {id: loadcell_seat_c, class: G, g_min: 10, source: 'as bracket_anchor_c: load-cell seat, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
     - {id: bracket_guide_a, class: G, g_min: 10, source: "g_min seed ASSUMED; Designer M1 r2 F2: arm z = block z"}
     - {id: bracket_guide_b, class: G, g_min: 10, source: "g_min seed ASSUMED; Designer M1 r2 F2: arm z = block z"}
     - {id: bracket_guide_c, class: G, g_min: 10, source: "g_min seed ASSUMED; Designer M1 r2 F2: arm z = block z"}
@@ -174,7 +187,12 @@ part_list:
   - {part: "Tr14x3 screws", row: "screw_a, screw_b, screw_c"}
   - {part: "nut flanges", row: "nut_a, nut_b, nut_c"}
   - {part: "nut-housing bosses", row: "nut_housing_a, nut_housing_b, nut_housing_c"}
-  - {part: "anchor bracket arms", row: "bracket_anchor_a, _b, _c"}
+  - {part: "load-cell carriers (web; foot)", row: "bracket_anchor_a, _b, _c; loadcell_foot_a, _b, _c"}
+  - {part: "load cells or fillers (envelope with end spacers)", row: "loadcell_a, loadcell_b, loadcell_c"}
+  - {part: "load-cell seats (shelf and leg top; leg)", row: "loadcell_seat_a, _b, _c; loadcell_seat_leg_a, _b, _c"}
+  - {part: "seat clamp bolts, sleeves, washers (two per seat)", row: "loadcell_clamp_a, _b, _c; loadcell_clamp_low_a, _b, _c"}
+  - {part: "load-cell transmitter box", row: loadcell_box}
+  - {part: "load-cell cables", row: not_drawn}
   - {part: "top-guide bracket arms", row: "bracket_guide_a, _b, _c"}
   - {part: "anchor blocks (42 square, faces radial)", row: "anchor_a, anchor_b, anchor_c"}
   - {part: "receiver shoulder (seat footprint on the plate)", row: receiver_shoulder}
@@ -521,24 +539,186 @@ features:
     chain: []
     moves: false
   - id: bracket_anchor_a
-    name: "anchor bracket arm"
-    shape: "anchor bracket arm (shares its plan footprint with bracket_guide_a, z apart): radial 60-wide strip from the block face r 226 to the member face (r 244 at frame_upper.radius 274), with the block square 42 at the screw (row anchor_a); dashed where a nearer part covers it"
+    name: load-cell carrier web
+    shape: 'steel load-cell carrier replacing the 30-6060 stub arm (Design Note 48), web: 12 thick at |t| 23 to 35, s 184 to 226, z_A 945.5 to 998.5, with a 2 mm pad (|t| 21 to 23) on the anchor block flank over the block body height (975.5 to 998.5), fixed by 4 x M6 8.8 tapped into the block (s 205 +- 14, z 980.5, 993.5); foot in row loadcell_foot; on the counter-clockwise (rail) flank (loadcell.side); the pad is drawn over the web height (envelope: the web stands 2.0 off the coupling sleeve below the block) (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
     kind: prism
     axis: null
     projection: rectangle
-    keys: [jackscrew.pitch_radius, jackscrew.nut_flange_od, frame_upper.radius, profile.width, jackscrew.angle, jackscrew.anchor_z, jackscrew.anchor_allowance]
-    z_rule: {z_min: jackscrew.anchor_z, z_max: "jackscrew.anchor_z + jackscrew.anchor_allowance"}
-    place: {r_in: "jackscrew.pitch_radius + jackscrew.nut_flange_od / 2", r_out: "frame_upper.radius - profile.width / 2", theta: "jackscrew.angle[1]", half_width: "profile.width / 2", footprint: radial}
+    keys: [jackscrew.angle, loadcell.foot_z, loadcell.side, loadcell.web_pad, loadcell.web_s, loadcell.web_t, loadcell.web_z_top]
+    z_rule: {z_min: 'loadcell.foot_z[0]', z_max: 'loadcell.web_z_top'}
+    plan_poly:
+    - - ['(loadcell.web_s[0]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.web_t[0] - loadcell.web_pad)) * sind(jackscrew.angle[1])', '(loadcell.web_s[0]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.web_t[0] - loadcell.web_pad)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.web_s[1]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.web_t[0] - loadcell.web_pad)) * sind(jackscrew.angle[1])', '(loadcell.web_s[1]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.web_t[0] - loadcell.web_pad)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.web_s[1]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.web_t[1])) * sind(jackscrew.angle[1])', '(loadcell.web_s[1]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.web_t[1])) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.web_s[0]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.web_t[1])) * sind(jackscrew.angle[1])', '(loadcell.web_s[0]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.web_t[1])) * cosd(jackscrew.angle[1])']
+    label: null
     neighbours:
-      - {id: anchor_a, class: C, g_min: 0, source: "Designer M1 r2 F2: block on the arm end, plan faces touch at r 226"}
-      - {id: frame_upper_a, class: C, g_min: 0, source: "Designer M1 r2 F2: arm on the member face at r 244 (frame_upper.radius 274); axial loop to the plate or rail"}
-    sense: [{pred: azimuth, expr: "jackscrew.angle[1]", tol_deg: 0.1}]
+    - {id: anchor_a, class: C, g_min: 0, source: 'pad on the anchor block flank at |t| 21, 4 x M6 8.8 tapped into the block (Designer 2.L L0 2 (1)); plan faces touch', kind: fastened}
+    - {id: loadcell_foot_a, class: C, g_min: 0, source: 'one body: web and foot of the steel carrier (Designer 2.L L0 2 (1))', kind: one_body}
+    sense: []
     chain: [axial]
+    moves: false
+
+  - id: loadcell_foot_a
+    name: load-cell carrier foot
+    shape: 'carrier foot, steel 10 thick, one body with the carrier web: s 174 to 226, |t| 23 to 62, z_A 945.5 to 955.5 on the free-end spacer, 2 x M6 x 30 8.8 from above; foot top 10.14 under the descent arm (a, b); on the counter-clockwise (rail) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [jackscrew.angle, loadcell.foot_s, loadcell.foot_t, loadcell.foot_z, loadcell.side, loadcell.web_s, loadcell.web_t]
+    z_rule: {z_min: 'loadcell.foot_z[0]', z_max: 'loadcell.foot_z[1]'}
+    plan_poly:
+    - - ['(loadcell.foot_s[0]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.web_t[1])) * sind(jackscrew.angle[1])', '(loadcell.foot_s[0]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.web_t[1])) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.foot_s[1]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.web_t[1])) * sind(jackscrew.angle[1])', '(loadcell.foot_s[1]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.web_t[1])) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.foot_s[1]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.foot_t[1])) * sind(jackscrew.angle[1])', '(loadcell.foot_s[1]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.foot_t[1])) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.foot_s[0]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.foot_t[1])) * sind(jackscrew.angle[1])', '(loadcell.foot_s[0]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.foot_t[1])) * cosd(jackscrew.angle[1])']
+    - - ['(loadcell.foot_s[0]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.foot_t[0])) * sind(jackscrew.angle[1])', '(loadcell.foot_s[0]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.foot_t[0])) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.web_s[0]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.foot_t[0])) * sind(jackscrew.angle[1])', '(loadcell.web_s[0]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.foot_t[0])) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.web_s[0]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.web_t[1])) * sind(jackscrew.angle[1])', '(loadcell.web_s[0]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.web_t[1])) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.foot_s[0]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.web_t[1])) * sind(jackscrew.angle[1])', '(loadcell.foot_s[0]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.web_t[1])) * cosd(jackscrew.angle[1])']
+    label: null
+    neighbours:
+    - {id: loadcell_a, class: C, g_min: 0, source: 'carrier foot on the free-end spacer, 2 x M6 x 30 8.8 from above (Designer 2.L L0 2 (1), 2 (3))', kind: fastened}
+    - {id: descent_arm, class: G, g_min: 10, source: 'foot top 955.5 to the descent-arm bottom 965.64: 10.14 (plan 8.96; Designer 2.L L0 2 (5) clearance table)'}
+    sense: []
+    chain: [axial]
+    moves: false
+
+  - id: loadcell_a
+    name: load cell or filler
+    shape: 'single-point beam cell or filler bar, same envelope (cell or filler, default build fillers; three cells or three fillers, never a mix): body 130 x 30 x 22 at s 174 to 304, |t| 32 to 62, z_A 917.5 to 939.5, beam radial, fixed (cable) end outer, with the two 30 x 32 x 6 end spacers (fixed end under the cell at s 272 to 304, free end on the cell at s 174 to 206); drawn as the envelope 130 x 30 x 34, z_A 911.5 to 945.5; on the counter-clockwise (rail) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [jackscrew.angle, loadcell.cell_z, loadcell.s_in, loadcell.s_out, loadcell.side, loadcell.spacer, loadcell.t_in, loadcell.t_out]
+    z_rule: {z_min: 'loadcell.cell_z[0] - loadcell.spacer[2]', z_max: 'loadcell.cell_z[1] + loadcell.spacer[2]'}
+    plan_poly:
+    - - ['(loadcell.s_in) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.t_in)) * sind(jackscrew.angle[1])', '(loadcell.s_in) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.t_in)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.s_out) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.t_in)) * sind(jackscrew.angle[1])', '(loadcell.s_out) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.t_in)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.s_out) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.t_out)) * sind(jackscrew.angle[1])', '(loadcell.s_out) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.t_out)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.s_in) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.t_out)) * sind(jackscrew.angle[1])', '(loadcell.s_in) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.t_out)) * cosd(jackscrew.angle[1])']
+    label: null
+    neighbours:
+    - {id: loadcell_seat_a, class: C, g_min: 0, source: 'fixed-end spacer on the seat shelf, 2 x M6 x 40 ISO 4762 from below (Designer 2.L L0b 1.5); the envelope also meets the leg top (cell flex zone 6.0 above the leg, L0b 1.6)', kind: fastened}
+    sense: []
+    chain: [axial]
+    moves: false
+
+  - id: loadcell_seat_a
+    name: load-cell seat (shelf and leg top)
+    shape: 'machined steel L seat, top band z_A 891.5 to 911.5: shelf s 272 to 304, |t| 30 to 64 under the fixed-end spacer (open below for the fixed-end 2 x M6 x 40 ISO 4762) and the leg top s 248 to 272, |t| 30 to 50; clamped through the column tube (Design Note 48 addendum D2 B) by rows loadcell_clamp / loadcell_clamp_low; on the counter-clockwise (rail) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [jackscrew.angle, loadcell.seat_leg_s, loadcell.seat_leg_t, loadcell.seat_shelf_s, loadcell.seat_shelf_t, loadcell.seat_shelf_z, loadcell.side]
+    z_rule: {z_min: 'loadcell.seat_shelf_z[0]', z_max: 'loadcell.seat_shelf_z[1]'}
+    plan_poly:
+    - - ['(loadcell.seat_leg_s[0]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.seat_leg_t[0])) * sind(jackscrew.angle[1])', '(loadcell.seat_leg_s[0]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.seat_leg_t[0])) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.seat_leg_s[1]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.seat_leg_t[0])) * sind(jackscrew.angle[1])', '(loadcell.seat_leg_s[1]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.seat_leg_t[0])) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.seat_leg_s[1]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.seat_leg_t[1])) * sind(jackscrew.angle[1])', '(loadcell.seat_leg_s[1]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.seat_leg_t[1])) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.seat_leg_s[0]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.seat_leg_t[1])) * sind(jackscrew.angle[1])', '(loadcell.seat_leg_s[0]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.seat_leg_t[1])) * cosd(jackscrew.angle[1])']
+    - - ['(loadcell.seat_shelf_s[0]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.seat_shelf_t[0])) * sind(jackscrew.angle[1])', '(loadcell.seat_shelf_s[0]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.seat_shelf_t[0])) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.seat_shelf_s[1]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.seat_shelf_t[0])) * sind(jackscrew.angle[1])', '(loadcell.seat_shelf_s[1]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.seat_shelf_t[0])) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.seat_shelf_s[1]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.seat_shelf_t[1])) * sind(jackscrew.angle[1])', '(loadcell.seat_shelf_s[1]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.seat_shelf_t[1])) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.seat_shelf_s[0]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.seat_shelf_t[1])) * sind(jackscrew.angle[1])', '(loadcell.seat_shelf_s[0]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.seat_shelf_t[1])) * cosd(jackscrew.angle[1])']
+    label: null
+    neighbours:
+    - {id: frame_upper_a, class: C, g_min: 0, source: 'clamped through the column tube: 2 x M8 8.8 with crush sleeves, clamp 20.0 kN min, slip SF 3.20 per screw (Designer 2.L L0b 1.3; Design Note 48 addendum D2 B); leg face on the near flank', kind: fastened}
+    - {id: loadcell_seat_leg_a, class: C, g_min: 0, source: 'one body (machined L, leg and shelf one piece; L0b 1.1)', kind: one_body}
+    sense: []
+    chain: [axial]
+    moves: false
+
+  - id: loadcell_seat_leg_a
+    name: load-cell seat leg
+    shape: 'seat leg below the shelf, s 248 to 272, |t| 30 to 50, z_A 821.5 to 891.5, bearing on the near flank through the sleeve ends; one body with the seat; on the counter-clockwise (rail) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [jackscrew.angle, loadcell.seat_leg_s, loadcell.seat_leg_t, loadcell.seat_leg_z, loadcell.seat_shelf_z, loadcell.side]
+    z_rule: {z_min: 'loadcell.seat_leg_z[0]', z_max: 'loadcell.seat_shelf_z[0]'}
+    plan_poly:
+    - - ['(loadcell.seat_leg_s[0]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.seat_leg_t[0])) * sind(jackscrew.angle[1])', '(loadcell.seat_leg_s[0]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.seat_leg_t[0])) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.seat_leg_s[1]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.seat_leg_t[0])) * sind(jackscrew.angle[1])', '(loadcell.seat_leg_s[1]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.seat_leg_t[0])) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.seat_leg_s[1]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.seat_leg_t[1])) * sind(jackscrew.angle[1])', '(loadcell.seat_leg_s[1]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.seat_leg_t[1])) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.seat_leg_s[0]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.seat_leg_t[1])) * sind(jackscrew.angle[1])', '(loadcell.seat_leg_s[0]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.seat_leg_t[1])) * cosd(jackscrew.angle[1])']
+    label: null
+    neighbours:
+    - {id: frame_upper_a, class: C, g_min: 0, source: 'leg on the near flank through the sleeve ends (sleeves 0.1 to 0.3 proud, L0b 1.1)', kind: fastened}
+    sense: []
+    chain: [axial]
+    moves: false
+
+  - id: loadcell_clamp_a
+    name: seat clamp bolt, sleeve and head (upper)
+    shape: 'clamp bolt M8 x 80 8.8 at s 262, z_A 896.5: head and ISO 7089 washer on the far flank (|t| 30 to 36.9 on the side opposite the cell), shank through the far wall, crush sleeve 14 x 8.5 x 56 from the far wall inner face to the near face, bolt end 18.4 engaged in the seat leg; drawn as its pieces over the washer z band +-8 (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [frame_upper.member_wall, jackscrew.angle, loadcell.clamp_bolt_d, loadcell.clamp_bolt_len, loadcell.clamp_bolt_s, loadcell.clamp_bolt_z, loadcell.clamp_head_h, loadcell.clamp_washer, loadcell.side, loadcell.sleeve, profile.width]
+    z_rule: {z_min: 'loadcell.clamp_bolt_z[1] - loadcell.clamp_washer[0] / 2', z_max: 'loadcell.clamp_bolt_z[1] + loadcell.clamp_washer[0] / 2'}
+    plan_poly:
+    - - ['(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[1]) - ((-loadcell.side[1]) * (profile.width / 2)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[1]) + ((-loadcell.side[1]) * (profile.width / 2)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[1]) - ((-loadcell.side[1]) * (profile.width / 2)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[1]) + ((-loadcell.side[1]) * (profile.width / 2)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[1]) - ((-loadcell.side[1]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[1]) + ((-loadcell.side[1]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[1]) - ((-loadcell.side[1]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[1]) + ((-loadcell.side[1]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * cosd(jackscrew.angle[1])']
+    - - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[1]) - ((-loadcell.side[1]) * (profile.width / 2 - frame_upper.member_wall)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[1]) + ((-loadcell.side[1]) * (profile.width / 2 - frame_upper.member_wall)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[1]) - ((-loadcell.side[1]) * (profile.width / 2 - frame_upper.member_wall)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[1]) + ((-loadcell.side[1]) * (profile.width / 2 - frame_upper.member_wall)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[1]) - ((-loadcell.side[1]) * (profile.width / 2)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[1]) + ((-loadcell.side[1]) * (profile.width / 2)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[1]) - ((-loadcell.side[1]) * (profile.width / 2)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[1]) + ((-loadcell.side[1]) * (profile.width / 2)) * cosd(jackscrew.angle[1])']
+    - - ['(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (-(profile.width / 2 - frame_upper.member_wall))) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (-(profile.width / 2 - frame_upper.member_wall))) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (-(profile.width / 2 - frame_upper.member_wall))) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (-(profile.width / 2 - frame_upper.member_wall))) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (profile.width / 2)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (profile.width / 2)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (profile.width / 2)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (profile.width / 2)) * cosd(jackscrew.angle[1])']
+    - - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (profile.width / 2)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (profile.width / 2)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (profile.width / 2)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (profile.width / 2)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * cosd(jackscrew.angle[1])']
+    label: null
+    neighbours:
+    - {id: frame_upper_a, class: N, source: 'sleeve through the near wall, far wall clamped between washer and sleeve (Designer 2.L L0b 1.1): nests in the tube', kind: fastened}
+    - {id: loadcell_seat_leg_a, class: N, source: 'bolt end tapped into the seat leg, 18.4 engaged (Designer 2.L L0b 1.1)', kind: fastened}
+    - {id: loadcell_seat_a, class: N, source: 'the upper bolt z band (888.5 to 904.5) reaches the seat top band (891.5); bolt end in the leg (Designer 2.L L0b 1.1)', kind: fastened}
+    sense: []
+    chain: []
+    moves: false
+
+  - id: loadcell_clamp_low_a
+    name: seat clamp bolt, sleeve and head (lower)
+    shape: 'clamp bolt M8 x 80 8.8 at s 262, z_A 836.5 (lower of the pair, pitch 60), as loadcell_clamp: head and washer on the far flank, shank, crush sleeve, bolt end in the seat leg; drawn as its pieces over the washer z band +-8 (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [frame_upper.member_wall, jackscrew.angle, loadcell.clamp_bolt_d, loadcell.clamp_bolt_len, loadcell.clamp_bolt_s, loadcell.clamp_bolt_z, loadcell.clamp_head_h, loadcell.clamp_washer, loadcell.side, loadcell.sleeve, profile.width]
+    z_rule: {z_min: 'loadcell.clamp_bolt_z[0] - loadcell.clamp_washer[0] / 2', z_max: 'loadcell.clamp_bolt_z[0] + loadcell.clamp_washer[0] / 2'}
+    plan_poly:
+    - - ['(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[1]) - ((-loadcell.side[1]) * (profile.width / 2)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[1]) + ((-loadcell.side[1]) * (profile.width / 2)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[1]) - ((-loadcell.side[1]) * (profile.width / 2)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[1]) + ((-loadcell.side[1]) * (profile.width / 2)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[1]) - ((-loadcell.side[1]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[1]) + ((-loadcell.side[1]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[1]) - ((-loadcell.side[1]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[1]) + ((-loadcell.side[1]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * cosd(jackscrew.angle[1])']
+    - - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[1]) - ((-loadcell.side[1]) * (profile.width / 2 - frame_upper.member_wall)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[1]) + ((-loadcell.side[1]) * (profile.width / 2 - frame_upper.member_wall)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[1]) - ((-loadcell.side[1]) * (profile.width / 2 - frame_upper.member_wall)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[1]) + ((-loadcell.side[1]) * (profile.width / 2 - frame_upper.member_wall)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[1]) - ((-loadcell.side[1]) * (profile.width / 2)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[1]) + ((-loadcell.side[1]) * (profile.width / 2)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[1]) - ((-loadcell.side[1]) * (profile.width / 2)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[1]) + ((-loadcell.side[1]) * (profile.width / 2)) * cosd(jackscrew.angle[1])']
+    - - ['(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (-(profile.width / 2 - frame_upper.member_wall))) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (-(profile.width / 2 - frame_upper.member_wall))) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (-(profile.width / 2 - frame_upper.member_wall))) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (-(profile.width / 2 - frame_upper.member_wall))) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (profile.width / 2)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (profile.width / 2)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (profile.width / 2)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (profile.width / 2)) * cosd(jackscrew.angle[1])']
+    - - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (profile.width / 2)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (profile.width / 2)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (profile.width / 2)) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (profile.width / 2)) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * cosd(jackscrew.angle[1])']
+      - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * sind(jackscrew.angle[1])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * cosd(jackscrew.angle[1])']
+    label: null
+    neighbours:
+    - {id: frame_upper_a, class: N, source: 'sleeve through the near wall, far wall clamped between washer and sleeve (Designer 2.L L0b 1.1): nests in the tube', kind: fastened}
+    - {id: loadcell_seat_leg_a, class: N, source: 'bolt end tapped into the seat leg, 18.4 engaged (Designer 2.L L0b 1.1)', kind: fastened}
+    sense: []
+    chain: []
     moves: false
 
   - id: bracket_guide_a
     name: "top-guide bracket arm"
-    shape: "top-guide bracket arm (shares its plan footprint with bracket_anchor_a, z apart): radial 60-wide strip from the block face r 226 to the member face (r 244 at frame_upper.radius 274), with the block circle r 21 at the screw (row guide_a); dashed where a nearer part covers it"
+    shape: "top-guide bracket arm: radial 60-wide strip from the block face r 226 to the member face (r 244 at frame_upper.radius 274), with the block circle r 21 at the screw (row guide_a); dashed where a nearer part covers it"
     kind: prism
     axis: null
     projection: rectangle
@@ -646,24 +826,186 @@ features:
     chain: []
     moves: false
   - id: bracket_anchor_b
-    name: "anchor bracket arm"
-    shape: "anchor bracket arm (shares its plan footprint with bracket_guide_b, z apart): radial 60-wide strip from the block face r 226 to the member face (r 244 at frame_upper.radius 274), with the block square 42 at the screw (row anchor_b); dashed where a nearer part covers it"
+    name: load-cell carrier web
+    shape: 'steel load-cell carrier replacing the 30-6060 stub arm (Design Note 48), web: 12 thick at |t| 23 to 35, s 184 to 226, z_A 945.5 to 998.5, with a 2 mm pad (|t| 21 to 23) on the anchor block flank over the block body height (975.5 to 998.5), fixed by 4 x M6 8.8 tapped into the block (s 205 +- 14, z 980.5, 993.5); foot in row loadcell_foot; on the clockwise (rail) flank (loadcell.side); the pad is drawn over the web height (envelope: the web stands 2.0 off the coupling sleeve below the block) (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
     kind: prism
     axis: null
     projection: rectangle
-    keys: [jackscrew.pitch_radius, jackscrew.nut_flange_od, frame_upper.radius, profile.width, jackscrew.angle, jackscrew.anchor_z, jackscrew.anchor_allowance]
-    z_rule: {z_min: jackscrew.anchor_z, z_max: "jackscrew.anchor_z + jackscrew.anchor_allowance"}
-    place: {r_in: "jackscrew.pitch_radius + jackscrew.nut_flange_od / 2", r_out: "frame_upper.radius - profile.width / 2", theta: "jackscrew.angle[0]", half_width: "profile.width / 2", footprint: radial}
+    keys: [jackscrew.angle, loadcell.foot_z, loadcell.side, loadcell.web_pad, loadcell.web_s, loadcell.web_t, loadcell.web_z_top]
+    z_rule: {z_min: 'loadcell.foot_z[0]', z_max: 'loadcell.web_z_top'}
+    plan_poly:
+    - - ['(loadcell.web_s[0]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.web_t[0] - loadcell.web_pad)) * sind(jackscrew.angle[0])', '(loadcell.web_s[0]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.web_t[0] - loadcell.web_pad)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.web_s[1]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.web_t[0] - loadcell.web_pad)) * sind(jackscrew.angle[0])', '(loadcell.web_s[1]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.web_t[0] - loadcell.web_pad)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.web_s[1]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.web_t[1])) * sind(jackscrew.angle[0])', '(loadcell.web_s[1]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.web_t[1])) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.web_s[0]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.web_t[1])) * sind(jackscrew.angle[0])', '(loadcell.web_s[0]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.web_t[1])) * cosd(jackscrew.angle[0])']
+    label: null
     neighbours:
-      - {id: anchor_b, class: C, g_min: 0, source: "Designer M1 r2 F2: block on the arm end, plan faces touch at r 226"}
-      - {id: frame_upper_b, class: C, g_min: 0, source: "Designer M1 r2 F2: arm on the member face at r 244 (frame_upper.radius 274); axial loop to the plate or rail"}
-    sense: [{pred: azimuth, expr: "jackscrew.angle[0]", tol_deg: 0.1}]
+    - {id: anchor_b, class: C, g_min: 0, source: 'pad on the anchor block flank at |t| 21, 4 x M6 8.8 tapped into the block (Designer 2.L L0 2 (1)); plan faces touch', kind: fastened}
+    - {id: loadcell_foot_b, class: C, g_min: 0, source: 'one body: web and foot of the steel carrier (Designer 2.L L0 2 (1))', kind: one_body}
+    sense: []
     chain: [axial]
+    moves: false
+
+  - id: loadcell_foot_b
+    name: load-cell carrier foot
+    shape: 'carrier foot, steel 10 thick, one body with the carrier web: s 174 to 226, |t| 23 to 62, z_A 945.5 to 955.5 on the free-end spacer, 2 x M6 x 30 8.8 from above; foot top 10.14 under the descent arm (a, b); on the clockwise (rail) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [jackscrew.angle, loadcell.foot_s, loadcell.foot_t, loadcell.foot_z, loadcell.side, loadcell.web_s, loadcell.web_t]
+    z_rule: {z_min: 'loadcell.foot_z[0]', z_max: 'loadcell.foot_z[1]'}
+    plan_poly:
+    - - ['(loadcell.foot_s[0]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.web_t[1])) * sind(jackscrew.angle[0])', '(loadcell.foot_s[0]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.web_t[1])) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.foot_s[1]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.web_t[1])) * sind(jackscrew.angle[0])', '(loadcell.foot_s[1]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.web_t[1])) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.foot_s[1]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.foot_t[1])) * sind(jackscrew.angle[0])', '(loadcell.foot_s[1]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.foot_t[1])) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.foot_s[0]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.foot_t[1])) * sind(jackscrew.angle[0])', '(loadcell.foot_s[0]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.foot_t[1])) * cosd(jackscrew.angle[0])']
+    - - ['(loadcell.foot_s[0]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.foot_t[0])) * sind(jackscrew.angle[0])', '(loadcell.foot_s[0]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.foot_t[0])) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.web_s[0]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.foot_t[0])) * sind(jackscrew.angle[0])', '(loadcell.web_s[0]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.foot_t[0])) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.web_s[0]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.web_t[1])) * sind(jackscrew.angle[0])', '(loadcell.web_s[0]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.web_t[1])) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.foot_s[0]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.web_t[1])) * sind(jackscrew.angle[0])', '(loadcell.foot_s[0]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.web_t[1])) * cosd(jackscrew.angle[0])']
+    label: null
+    neighbours:
+    - {id: loadcell_b, class: C, g_min: 0, source: 'carrier foot on the free-end spacer, 2 x M6 x 30 8.8 from above (Designer 2.L L0 2 (1), 2 (3))', kind: fastened}
+    - {id: descent_arm_b, class: G, g_min: 10, source: 'foot top 955.5 to the descent-arm bottom 965.64: 10.14 (plan 8.96; Designer 2.L L0 2 (5) clearance table)'}
+    sense: []
+    chain: [axial]
+    moves: false
+
+  - id: loadcell_b
+    name: load cell or filler
+    shape: 'single-point beam cell or filler bar, same envelope (cell or filler, default build fillers; three cells or three fillers, never a mix): body 130 x 30 x 22 at s 174 to 304, |t| 32 to 62, z_A 917.5 to 939.5, beam radial, fixed (cable) end outer, with the two 30 x 32 x 6 end spacers (fixed end under the cell at s 272 to 304, free end on the cell at s 174 to 206); drawn as the envelope 130 x 30 x 34, z_A 911.5 to 945.5; on the clockwise (rail) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [jackscrew.angle, loadcell.cell_z, loadcell.s_in, loadcell.s_out, loadcell.side, loadcell.spacer, loadcell.t_in, loadcell.t_out]
+    z_rule: {z_min: 'loadcell.cell_z[0] - loadcell.spacer[2]', z_max: 'loadcell.cell_z[1] + loadcell.spacer[2]'}
+    plan_poly:
+    - - ['(loadcell.s_in) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.t_in)) * sind(jackscrew.angle[0])', '(loadcell.s_in) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.t_in)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.s_out) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.t_in)) * sind(jackscrew.angle[0])', '(loadcell.s_out) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.t_in)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.s_out) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.t_out)) * sind(jackscrew.angle[0])', '(loadcell.s_out) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.t_out)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.s_in) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.t_out)) * sind(jackscrew.angle[0])', '(loadcell.s_in) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.t_out)) * cosd(jackscrew.angle[0])']
+    label: null
+    neighbours:
+    - {id: loadcell_seat_b, class: C, g_min: 0, source: 'fixed-end spacer on the seat shelf, 2 x M6 x 40 ISO 4762 from below (Designer 2.L L0b 1.5); the envelope also meets the leg top (cell flex zone 6.0 above the leg, L0b 1.6)', kind: fastened}
+    sense: []
+    chain: [axial]
+    moves: false
+
+  - id: loadcell_seat_b
+    name: load-cell seat (shelf and leg top)
+    shape: 'machined steel L seat, top band z_A 891.5 to 911.5: shelf s 272 to 304, |t| 30 to 64 under the fixed-end spacer (open below for the fixed-end 2 x M6 x 40 ISO 4762) and the leg top s 248 to 272, |t| 30 to 50; clamped through the column tube (Design Note 48 addendum D2 B) by rows loadcell_clamp / loadcell_clamp_low; on the clockwise (rail) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [jackscrew.angle, loadcell.seat_leg_s, loadcell.seat_leg_t, loadcell.seat_shelf_s, loadcell.seat_shelf_t, loadcell.seat_shelf_z, loadcell.side]
+    z_rule: {z_min: 'loadcell.seat_shelf_z[0]', z_max: 'loadcell.seat_shelf_z[1]'}
+    plan_poly:
+    - - ['(loadcell.seat_leg_s[0]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.seat_leg_t[0])) * sind(jackscrew.angle[0])', '(loadcell.seat_leg_s[0]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.seat_leg_t[0])) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.seat_leg_s[1]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.seat_leg_t[0])) * sind(jackscrew.angle[0])', '(loadcell.seat_leg_s[1]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.seat_leg_t[0])) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.seat_leg_s[1]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.seat_leg_t[1])) * sind(jackscrew.angle[0])', '(loadcell.seat_leg_s[1]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.seat_leg_t[1])) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.seat_leg_s[0]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.seat_leg_t[1])) * sind(jackscrew.angle[0])', '(loadcell.seat_leg_s[0]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.seat_leg_t[1])) * cosd(jackscrew.angle[0])']
+    - - ['(loadcell.seat_shelf_s[0]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.seat_shelf_t[0])) * sind(jackscrew.angle[0])', '(loadcell.seat_shelf_s[0]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.seat_shelf_t[0])) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.seat_shelf_s[1]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.seat_shelf_t[0])) * sind(jackscrew.angle[0])', '(loadcell.seat_shelf_s[1]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.seat_shelf_t[0])) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.seat_shelf_s[1]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.seat_shelf_t[1])) * sind(jackscrew.angle[0])', '(loadcell.seat_shelf_s[1]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.seat_shelf_t[1])) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.seat_shelf_s[0]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.seat_shelf_t[1])) * sind(jackscrew.angle[0])', '(loadcell.seat_shelf_s[0]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.seat_shelf_t[1])) * cosd(jackscrew.angle[0])']
+    label: null
+    neighbours:
+    - {id: frame_upper_b, class: C, g_min: 0, source: 'clamped through the column tube: 2 x M8 8.8 with crush sleeves, clamp 20.0 kN min, slip SF 3.20 per screw (Designer 2.L L0b 1.3; Design Note 48 addendum D2 B); leg face on the near flank', kind: fastened}
+    - {id: loadcell_seat_leg_b, class: C, g_min: 0, source: 'one body (machined L, leg and shelf one piece; L0b 1.1)', kind: one_body}
+    sense: []
+    chain: [axial]
+    moves: false
+
+  - id: loadcell_seat_leg_b
+    name: load-cell seat leg
+    shape: 'seat leg below the shelf, s 248 to 272, |t| 30 to 50, z_A 821.5 to 891.5, bearing on the near flank through the sleeve ends; one body with the seat; on the clockwise (rail) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [jackscrew.angle, loadcell.seat_leg_s, loadcell.seat_leg_t, loadcell.seat_leg_z, loadcell.seat_shelf_z, loadcell.side]
+    z_rule: {z_min: 'loadcell.seat_leg_z[0]', z_max: 'loadcell.seat_shelf_z[0]'}
+    plan_poly:
+    - - ['(loadcell.seat_leg_s[0]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.seat_leg_t[0])) * sind(jackscrew.angle[0])', '(loadcell.seat_leg_s[0]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.seat_leg_t[0])) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.seat_leg_s[1]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.seat_leg_t[0])) * sind(jackscrew.angle[0])', '(loadcell.seat_leg_s[1]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.seat_leg_t[0])) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.seat_leg_s[1]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.seat_leg_t[1])) * sind(jackscrew.angle[0])', '(loadcell.seat_leg_s[1]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.seat_leg_t[1])) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.seat_leg_s[0]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.seat_leg_t[1])) * sind(jackscrew.angle[0])', '(loadcell.seat_leg_s[0]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.seat_leg_t[1])) * cosd(jackscrew.angle[0])']
+    label: null
+    neighbours:
+    - {id: frame_upper_b, class: C, g_min: 0, source: 'leg on the near flank through the sleeve ends (sleeves 0.1 to 0.3 proud, L0b 1.1)', kind: fastened}
+    sense: []
+    chain: [axial]
+    moves: false
+
+  - id: loadcell_clamp_b
+    name: seat clamp bolt, sleeve and head (upper)
+    shape: 'clamp bolt M8 x 80 8.8 at s 262, z_A 896.5: head and ISO 7089 washer on the far flank (|t| 30 to 36.9 on the side opposite the cell), shank through the far wall, crush sleeve 14 x 8.5 x 56 from the far wall inner face to the near face, bolt end 18.4 engaged in the seat leg; drawn as its pieces over the washer z band +-8 (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [frame_upper.member_wall, jackscrew.angle, loadcell.clamp_bolt_d, loadcell.clamp_bolt_len, loadcell.clamp_bolt_s, loadcell.clamp_bolt_z, loadcell.clamp_head_h, loadcell.clamp_washer, loadcell.side, loadcell.sleeve, profile.width]
+    z_rule: {z_min: 'loadcell.clamp_bolt_z[1] - loadcell.clamp_washer[0] / 2', z_max: 'loadcell.clamp_bolt_z[1] + loadcell.clamp_washer[0] / 2'}
+    plan_poly:
+    - - ['(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[0]) - ((-loadcell.side[0]) * (profile.width / 2)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[0]) + ((-loadcell.side[0]) * (profile.width / 2)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[0]) - ((-loadcell.side[0]) * (profile.width / 2)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[0]) + ((-loadcell.side[0]) * (profile.width / 2)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[0]) - ((-loadcell.side[0]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[0]) + ((-loadcell.side[0]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[0]) - ((-loadcell.side[0]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[0]) + ((-loadcell.side[0]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * cosd(jackscrew.angle[0])']
+    - - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[0]) - ((-loadcell.side[0]) * (profile.width / 2 - frame_upper.member_wall)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[0]) + ((-loadcell.side[0]) * (profile.width / 2 - frame_upper.member_wall)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[0]) - ((-loadcell.side[0]) * (profile.width / 2 - frame_upper.member_wall)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[0]) + ((-loadcell.side[0]) * (profile.width / 2 - frame_upper.member_wall)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[0]) - ((-loadcell.side[0]) * (profile.width / 2)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[0]) + ((-loadcell.side[0]) * (profile.width / 2)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[0]) - ((-loadcell.side[0]) * (profile.width / 2)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[0]) + ((-loadcell.side[0]) * (profile.width / 2)) * cosd(jackscrew.angle[0])']
+    - - ['(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (-(profile.width / 2 - frame_upper.member_wall))) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (-(profile.width / 2 - frame_upper.member_wall))) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (-(profile.width / 2 - frame_upper.member_wall))) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (-(profile.width / 2 - frame_upper.member_wall))) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (profile.width / 2)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (profile.width / 2)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (profile.width / 2)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (profile.width / 2)) * cosd(jackscrew.angle[0])']
+    - - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (profile.width / 2)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (profile.width / 2)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (profile.width / 2)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (profile.width / 2)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * cosd(jackscrew.angle[0])']
+    label: null
+    neighbours:
+    - {id: frame_upper_b, class: N, source: 'sleeve through the near wall, far wall clamped between washer and sleeve (Designer 2.L L0b 1.1): nests in the tube', kind: fastened}
+    - {id: loadcell_seat_leg_b, class: N, source: 'bolt end tapped into the seat leg, 18.4 engaged (Designer 2.L L0b 1.1)', kind: fastened}
+    - {id: loadcell_seat_b, class: N, source: 'the upper bolt z band (888.5 to 904.5) reaches the seat top band (891.5); bolt end in the leg (Designer 2.L L0b 1.1)', kind: fastened}
+    sense: []
+    chain: []
+    moves: false
+
+  - id: loadcell_clamp_low_b
+    name: seat clamp bolt, sleeve and head (lower)
+    shape: 'clamp bolt M8 x 80 8.8 at s 262, z_A 836.5 (lower of the pair, pitch 60), as loadcell_clamp: head and washer on the far flank, shank, crush sleeve, bolt end in the seat leg; drawn as its pieces over the washer z band +-8 (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [frame_upper.member_wall, jackscrew.angle, loadcell.clamp_bolt_d, loadcell.clamp_bolt_len, loadcell.clamp_bolt_s, loadcell.clamp_bolt_z, loadcell.clamp_head_h, loadcell.clamp_washer, loadcell.side, loadcell.sleeve, profile.width]
+    z_rule: {z_min: 'loadcell.clamp_bolt_z[0] - loadcell.clamp_washer[0] / 2', z_max: 'loadcell.clamp_bolt_z[0] + loadcell.clamp_washer[0] / 2'}
+    plan_poly:
+    - - ['(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[0]) - ((-loadcell.side[0]) * (profile.width / 2)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[0]) + ((-loadcell.side[0]) * (profile.width / 2)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[0]) - ((-loadcell.side[0]) * (profile.width / 2)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[0]) + ((-loadcell.side[0]) * (profile.width / 2)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[0]) - ((-loadcell.side[0]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[0]) + ((-loadcell.side[0]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[0]) - ((-loadcell.side[0]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[0]) + ((-loadcell.side[0]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * cosd(jackscrew.angle[0])']
+    - - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[0]) - ((-loadcell.side[0]) * (profile.width / 2 - frame_upper.member_wall)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[0]) + ((-loadcell.side[0]) * (profile.width / 2 - frame_upper.member_wall)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[0]) - ((-loadcell.side[0]) * (profile.width / 2 - frame_upper.member_wall)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[0]) + ((-loadcell.side[0]) * (profile.width / 2 - frame_upper.member_wall)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[0]) - ((-loadcell.side[0]) * (profile.width / 2)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[0]) + ((-loadcell.side[0]) * (profile.width / 2)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[0]) - ((-loadcell.side[0]) * (profile.width / 2)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[0]) + ((-loadcell.side[0]) * (profile.width / 2)) * cosd(jackscrew.angle[0])']
+    - - ['(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (-(profile.width / 2 - frame_upper.member_wall))) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (-(profile.width / 2 - frame_upper.member_wall))) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (-(profile.width / 2 - frame_upper.member_wall))) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (-(profile.width / 2 - frame_upper.member_wall))) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (profile.width / 2)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (profile.width / 2)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (profile.width / 2)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (profile.width / 2)) * cosd(jackscrew.angle[0])']
+    - - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (profile.width / 2)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (profile.width / 2)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (profile.width / 2)) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (profile.width / 2)) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * cosd(jackscrew.angle[0])']
+      - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * sind(jackscrew.angle[0])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * cosd(jackscrew.angle[0])']
+    label: null
+    neighbours:
+    - {id: frame_upper_b, class: N, source: 'sleeve through the near wall, far wall clamped between washer and sleeve (Designer 2.L L0b 1.1): nests in the tube', kind: fastened}
+    - {id: loadcell_seat_leg_b, class: N, source: 'bolt end tapped into the seat leg, 18.4 engaged (Designer 2.L L0b 1.1)', kind: fastened}
+    sense: []
+    chain: []
     moves: false
 
   - id: bracket_guide_b
     name: "top-guide bracket arm"
-    shape: "top-guide bracket arm (shares its plan footprint with bracket_anchor_b, z apart): radial 60-wide strip from the block face r 226 to the member face (r 244 at frame_upper.radius 274), with the block circle r 21 at the screw (row guide_b); dashed where a nearer part covers it"
+    shape: "top-guide bracket arm: radial 60-wide strip from the block face r 226 to the member face (r 244 at frame_upper.radius 274), with the block circle r 21 at the screw (row guide_b); dashed where a nearer part covers it"
     kind: prism
     axis: null
     projection: rectangle
@@ -770,24 +1112,205 @@ features:
     chain: []
     moves: false
   - id: bracket_anchor_c
-    name: "anchor bracket arm"
-    shape: "anchor bracket arm (shares its plan footprint with bracket_guide_c, z apart): radial 60-wide strip from the block face r 226 to the member face (r 244 at frame_upper.radius 274), with the block square 42 at the screw (row anchor_c); dashed where a nearer part covers it"
+    name: load-cell carrier web
+    shape: 'steel load-cell carrier replacing the 30-6060 stub arm (Design Note 48), web: 12 thick at |t| 23 to 35, s 184 to 226, z_A 945.5 to 998.5, with a 2 mm pad (|t| 21 to 23) on the anchor block flank over the block body height (975.5 to 998.5), fixed by 4 x M6 8.8 tapped into the block (s 205 +- 14, z 980.5, 993.5); foot in row loadcell_foot; on the clockwise (rail-free) flank (loadcell.side); the pad is drawn over the web height (envelope: the web stands 2.0 off the coupling sleeve below the block) (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
     kind: prism
     axis: null
     projection: rectangle
-    keys: [jackscrew.pitch_radius, jackscrew.nut_flange_od, frame_upper.radius, profile.width, jackscrew.angle, jackscrew.anchor_z, jackscrew.anchor_allowance]
-    z_rule: {z_min: jackscrew.anchor_z, z_max: "jackscrew.anchor_z + jackscrew.anchor_allowance"}
-    place: {r_in: "jackscrew.pitch_radius + jackscrew.nut_flange_od / 2", r_out: "frame_upper.radius - profile.width / 2", theta: "jackscrew.angle[2]", half_width: "profile.width / 2", footprint: radial}
+    keys: [jackscrew.angle, loadcell.foot_z, loadcell.side, loadcell.web_pad, loadcell.web_s, loadcell.web_t, loadcell.web_z_top]
+    z_rule: {z_min: 'loadcell.foot_z[0]', z_max: 'loadcell.web_z_top'}
+    plan_poly:
+    - - ['(loadcell.web_s[0]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.web_t[0] - loadcell.web_pad)) * sind(jackscrew.angle[2])', '(loadcell.web_s[0]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.web_t[0] - loadcell.web_pad)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.web_s[1]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.web_t[0] - loadcell.web_pad)) * sind(jackscrew.angle[2])', '(loadcell.web_s[1]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.web_t[0] - loadcell.web_pad)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.web_s[1]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.web_t[1])) * sind(jackscrew.angle[2])', '(loadcell.web_s[1]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.web_t[1])) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.web_s[0]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.web_t[1])) * sind(jackscrew.angle[2])', '(loadcell.web_s[0]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.web_t[1])) * cosd(jackscrew.angle[2])']
+    label: null
     neighbours:
-      - {id: anchor_c, class: C, g_min: 0, source: "Designer M1 r2 F2: block on the arm end, plan faces touch at r 226"}
-      - {id: frame_upper_c, class: C, g_min: 0, source: "Designer M1 r2 F2: arm on the member face at r 244 (frame_upper.radius 274); axial loop to the plate or rail"}
-    sense: [{pred: azimuth, expr: "jackscrew.angle[2]", tol_deg: 0.1}]
+    - {id: anchor_c, class: C, g_min: 0, source: 'pad on the anchor block flank at |t| 21, 4 x M6 8.8 tapped into the block (Designer 2.L L0 2 (1)); plan faces touch', kind: fastened}
+    - {id: loadcell_foot_c, class: C, g_min: 0, source: 'one body: web and foot of the steel carrier (Designer 2.L L0 2 (1))', kind: one_body}
+    sense: []
     chain: [axial]
+    moves: false
+
+  - id: loadcell_foot_c
+    name: load-cell carrier foot
+    shape: 'carrier foot, steel 10 thick, one body with the carrier web: s 174 to 226, |t| 23 to 62, z_A 945.5 to 955.5 on the free-end spacer, 2 x M6 x 30 8.8 from above; foot top 10.14 under the descent arm (a, b); on the clockwise (rail-free) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [jackscrew.angle, loadcell.foot_s, loadcell.foot_t, loadcell.foot_z, loadcell.side, loadcell.web_s, loadcell.web_t]
+    z_rule: {z_min: 'loadcell.foot_z[0]', z_max: 'loadcell.foot_z[1]'}
+    plan_poly:
+    - - ['(loadcell.foot_s[0]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.web_t[1])) * sind(jackscrew.angle[2])', '(loadcell.foot_s[0]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.web_t[1])) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.foot_s[1]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.web_t[1])) * sind(jackscrew.angle[2])', '(loadcell.foot_s[1]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.web_t[1])) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.foot_s[1]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.foot_t[1])) * sind(jackscrew.angle[2])', '(loadcell.foot_s[1]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.foot_t[1])) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.foot_s[0]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.foot_t[1])) * sind(jackscrew.angle[2])', '(loadcell.foot_s[0]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.foot_t[1])) * cosd(jackscrew.angle[2])']
+    - - ['(loadcell.foot_s[0]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.foot_t[0])) * sind(jackscrew.angle[2])', '(loadcell.foot_s[0]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.foot_t[0])) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.web_s[0]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.foot_t[0])) * sind(jackscrew.angle[2])', '(loadcell.web_s[0]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.foot_t[0])) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.web_s[0]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.web_t[1])) * sind(jackscrew.angle[2])', '(loadcell.web_s[0]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.web_t[1])) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.foot_s[0]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.web_t[1])) * sind(jackscrew.angle[2])', '(loadcell.foot_s[0]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.web_t[1])) * cosd(jackscrew.angle[2])']
+    label: null
+    neighbours:
+    - {id: loadcell_c, class: C, g_min: 0, source: 'carrier foot on the free-end spacer, 2 x M6 x 30 8.8 from above (Designer 2.L L0 2 (1), 2 (3))', kind: fastened}
+    sense: []
+    chain: [axial]
+    moves: false
+
+  - id: loadcell_c
+    name: load cell or filler
+    shape: 'single-point beam cell or filler bar, same envelope (cell or filler, default build fillers; three cells or three fillers, never a mix): body 130 x 30 x 22 at s 174 to 304, |t| 32 to 62, z_A 917.5 to 939.5, beam radial, fixed (cable) end outer, with the two 30 x 32 x 6 end spacers (fixed end under the cell at s 272 to 304, free end on the cell at s 174 to 206); drawn as the envelope 130 x 30 x 34, z_A 911.5 to 945.5; on the clockwise (rail-free) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [jackscrew.angle, loadcell.cell_z, loadcell.s_in, loadcell.s_out, loadcell.side, loadcell.spacer, loadcell.t_in, loadcell.t_out]
+    z_rule: {z_min: 'loadcell.cell_z[0] - loadcell.spacer[2]', z_max: 'loadcell.cell_z[1] + loadcell.spacer[2]'}
+    plan_poly:
+    - - ['(loadcell.s_in) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.t_in)) * sind(jackscrew.angle[2])', '(loadcell.s_in) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.t_in)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.s_out) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.t_in)) * sind(jackscrew.angle[2])', '(loadcell.s_out) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.t_in)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.s_out) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.t_out)) * sind(jackscrew.angle[2])', '(loadcell.s_out) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.t_out)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.s_in) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.t_out)) * sind(jackscrew.angle[2])', '(loadcell.s_in) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.t_out)) * cosd(jackscrew.angle[2])']
+    label: null
+    neighbours:
+    - {id: loadcell_seat_c, class: C, g_min: 0, source: 'fixed-end spacer on the seat shelf, 2 x M6 x 40 ISO 4762 from below (Designer 2.L L0b 1.5); the envelope also meets the leg top (cell flex zone 6.0 above the leg, L0b 1.6)', kind: fastened}
+    sense: []
+    chain: [axial]
+    moves: false
+
+  - id: loadcell_seat_c
+    name: load-cell seat (shelf and leg top)
+    shape: 'machined steel L seat, top band z_A 891.5 to 911.5: shelf s 272 to 304, |t| 30 to 64 under the fixed-end spacer (open below for the fixed-end 2 x M6 x 40 ISO 4762) and the leg top s 248 to 272, |t| 30 to 50; clamped through the column tube (Design Note 48 addendum D2 B) by rows loadcell_clamp / loadcell_clamp_low; on the clockwise (rail-free) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [jackscrew.angle, loadcell.seat_leg_s, loadcell.seat_leg_t, loadcell.seat_shelf_s, loadcell.seat_shelf_t, loadcell.seat_shelf_z, loadcell.side]
+    z_rule: {z_min: 'loadcell.seat_shelf_z[0]', z_max: 'loadcell.seat_shelf_z[1]'}
+    plan_poly:
+    - - ['(loadcell.seat_leg_s[0]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.seat_leg_t[0])) * sind(jackscrew.angle[2])', '(loadcell.seat_leg_s[0]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.seat_leg_t[0])) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.seat_leg_s[1]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.seat_leg_t[0])) * sind(jackscrew.angle[2])', '(loadcell.seat_leg_s[1]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.seat_leg_t[0])) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.seat_leg_s[1]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.seat_leg_t[1])) * sind(jackscrew.angle[2])', '(loadcell.seat_leg_s[1]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.seat_leg_t[1])) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.seat_leg_s[0]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.seat_leg_t[1])) * sind(jackscrew.angle[2])', '(loadcell.seat_leg_s[0]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.seat_leg_t[1])) * cosd(jackscrew.angle[2])']
+    - - ['(loadcell.seat_shelf_s[0]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.seat_shelf_t[0])) * sind(jackscrew.angle[2])', '(loadcell.seat_shelf_s[0]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.seat_shelf_t[0])) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.seat_shelf_s[1]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.seat_shelf_t[0])) * sind(jackscrew.angle[2])', '(loadcell.seat_shelf_s[1]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.seat_shelf_t[0])) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.seat_shelf_s[1]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.seat_shelf_t[1])) * sind(jackscrew.angle[2])', '(loadcell.seat_shelf_s[1]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.seat_shelf_t[1])) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.seat_shelf_s[0]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.seat_shelf_t[1])) * sind(jackscrew.angle[2])', '(loadcell.seat_shelf_s[0]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.seat_shelf_t[1])) * cosd(jackscrew.angle[2])']
+    label: null
+    neighbours:
+    - {id: frame_upper_c, class: C, g_min: 0, source: 'clamped through the column tube: 2 x M8 8.8 with crush sleeves, clamp 20.0 kN min, slip SF 3.20 per screw (Designer 2.L L0b 1.3; Design Note 48 addendum D2 B); leg face on the near flank', kind: fastened}
+    - {id: loadcell_seat_leg_c, class: C, g_min: 0, source: 'one body (machined L, leg and shelf one piece; L0b 1.1)', kind: one_body}
+    sense: []
+    chain: [axial]
+    moves: false
+
+  - id: loadcell_seat_leg_c
+    name: load-cell seat leg
+    shape: 'seat leg below the shelf, s 248 to 272, |t| 30 to 50, z_A 821.5 to 891.5, bearing on the near flank through the sleeve ends; one body with the seat; on the clockwise (rail-free) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [jackscrew.angle, loadcell.seat_leg_s, loadcell.seat_leg_t, loadcell.seat_leg_z, loadcell.seat_shelf_z, loadcell.side]
+    z_rule: {z_min: 'loadcell.seat_leg_z[0]', z_max: 'loadcell.seat_shelf_z[0]'}
+    plan_poly:
+    - - ['(loadcell.seat_leg_s[0]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.seat_leg_t[0])) * sind(jackscrew.angle[2])', '(loadcell.seat_leg_s[0]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.seat_leg_t[0])) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.seat_leg_s[1]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.seat_leg_t[0])) * sind(jackscrew.angle[2])', '(loadcell.seat_leg_s[1]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.seat_leg_t[0])) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.seat_leg_s[1]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.seat_leg_t[1])) * sind(jackscrew.angle[2])', '(loadcell.seat_leg_s[1]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.seat_leg_t[1])) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.seat_leg_s[0]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.seat_leg_t[1])) * sind(jackscrew.angle[2])', '(loadcell.seat_leg_s[0]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.seat_leg_t[1])) * cosd(jackscrew.angle[2])']
+    label: null
+    neighbours:
+    - {id: frame_upper_c, class: C, g_min: 0, source: 'leg on the near flank through the sleeve ends (sleeves 0.1 to 0.3 proud, L0b 1.1)', kind: fastened}
+    sense: []
+    chain: [axial]
+    moves: false
+
+  - id: loadcell_clamp_c
+    name: seat clamp bolt, sleeve and head (upper)
+    shape: 'clamp bolt M8 x 80 8.8 at s 262, z_A 896.5: head and ISO 7089 washer on the far flank (|t| 30 to 36.9 on the side opposite the cell), shank through the far wall, crush sleeve 14 x 8.5 x 56 from the far wall inner face to the near face, bolt end 18.4 engaged in the seat leg; drawn as its pieces over the washer z band +-8 (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [frame_upper.member_wall, jackscrew.angle, loadcell.clamp_bolt_d, loadcell.clamp_bolt_len, loadcell.clamp_bolt_s, loadcell.clamp_bolt_z, loadcell.clamp_head_h, loadcell.clamp_washer, loadcell.side, loadcell.sleeve, profile.width]
+    z_rule: {z_min: 'loadcell.clamp_bolt_z[1] - loadcell.clamp_washer[0] / 2', z_max: 'loadcell.clamp_bolt_z[1] + loadcell.clamp_washer[0] / 2'}
+    plan_poly:
+    - - ['(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[2]) - ((-loadcell.side[2]) * (profile.width / 2)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[2]) + ((-loadcell.side[2]) * (profile.width / 2)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[2]) - ((-loadcell.side[2]) * (profile.width / 2)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[2]) + ((-loadcell.side[2]) * (profile.width / 2)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[2]) - ((-loadcell.side[2]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[2]) + ((-loadcell.side[2]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[2]) - ((-loadcell.side[2]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[2]) + ((-loadcell.side[2]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * cosd(jackscrew.angle[2])']
+    - - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[2]) - ((-loadcell.side[2]) * (profile.width / 2 - frame_upper.member_wall)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[2]) + ((-loadcell.side[2]) * (profile.width / 2 - frame_upper.member_wall)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[2]) - ((-loadcell.side[2]) * (profile.width / 2 - frame_upper.member_wall)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[2]) + ((-loadcell.side[2]) * (profile.width / 2 - frame_upper.member_wall)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[2]) - ((-loadcell.side[2]) * (profile.width / 2)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[2]) + ((-loadcell.side[2]) * (profile.width / 2)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[2]) - ((-loadcell.side[2]) * (profile.width / 2)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[2]) + ((-loadcell.side[2]) * (profile.width / 2)) * cosd(jackscrew.angle[2])']
+    - - ['(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (-(profile.width / 2 - frame_upper.member_wall))) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (-(profile.width / 2 - frame_upper.member_wall))) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (-(profile.width / 2 - frame_upper.member_wall))) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (-(profile.width / 2 - frame_upper.member_wall))) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (profile.width / 2)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (profile.width / 2)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (profile.width / 2)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (profile.width / 2)) * cosd(jackscrew.angle[2])']
+    - - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (profile.width / 2)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (profile.width / 2)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (profile.width / 2)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (profile.width / 2)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * cosd(jackscrew.angle[2])']
+    label: null
+    neighbours:
+    - {id: frame_upper_c, class: N, source: 'sleeve through the near wall, far wall clamped between washer and sleeve (Designer 2.L L0b 1.1): nests in the tube', kind: fastened}
+    - {id: loadcell_seat_leg_c, class: N, source: 'bolt end tapped into the seat leg, 18.4 engaged (Designer 2.L L0b 1.1)', kind: fastened}
+    - {id: loadcell_seat_c, class: N, source: 'the upper bolt z band (888.5 to 904.5) reaches the seat top band (891.5); bolt end in the leg (Designer 2.L L0b 1.1)', kind: fastened}
+    sense: []
+    chain: []
+    moves: false
+
+  - id: loadcell_clamp_low_c
+    name: seat clamp bolt, sleeve and head (lower)
+    shape: 'clamp bolt M8 x 80 8.8 at s 262, z_A 836.5 (lower of the pair, pitch 60), as loadcell_clamp: head and washer on the far flank, shank, crush sleeve, bolt end in the seat leg; drawn as its pieces over the washer z band +-8 (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [frame_upper.member_wall, jackscrew.angle, loadcell.clamp_bolt_d, loadcell.clamp_bolt_len, loadcell.clamp_bolt_s, loadcell.clamp_bolt_z, loadcell.clamp_head_h, loadcell.clamp_washer, loadcell.side, loadcell.sleeve, profile.width]
+    z_rule: {z_min: 'loadcell.clamp_bolt_z[0] - loadcell.clamp_washer[0] / 2', z_max: 'loadcell.clamp_bolt_z[0] + loadcell.clamp_washer[0] / 2'}
+    plan_poly:
+    - - ['(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[2]) - ((-loadcell.side[2]) * (profile.width / 2)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[2]) + ((-loadcell.side[2]) * (profile.width / 2)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[2]) - ((-loadcell.side[2]) * (profile.width / 2)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[2]) + ((-loadcell.side[2]) * (profile.width / 2)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[2]) - ((-loadcell.side[2]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s + loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[2]) + ((-loadcell.side[2]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * cosd(jackscrew.angle[2]) - ((-loadcell.side[2]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s - loadcell.clamp_washer[0] / 2) * sind(jackscrew.angle[2]) + ((-loadcell.side[2]) * (profile.width / 2 + loadcell.clamp_washer[1] + loadcell.clamp_head_h)) * cosd(jackscrew.angle[2])']
+    - - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[2]) - ((-loadcell.side[2]) * (profile.width / 2 - frame_upper.member_wall)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[2]) + ((-loadcell.side[2]) * (profile.width / 2 - frame_upper.member_wall)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[2]) - ((-loadcell.side[2]) * (profile.width / 2 - frame_upper.member_wall)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[2]) + ((-loadcell.side[2]) * (profile.width / 2 - frame_upper.member_wall)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[2]) - ((-loadcell.side[2]) * (profile.width / 2)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[2]) + ((-loadcell.side[2]) * (profile.width / 2)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[2]) - ((-loadcell.side[2]) * (profile.width / 2)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[2]) + ((-loadcell.side[2]) * (profile.width / 2)) * cosd(jackscrew.angle[2])']
+    - - ['(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (-(profile.width / 2 - frame_upper.member_wall))) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (-(profile.width / 2 - frame_upper.member_wall))) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (-(profile.width / 2 - frame_upper.member_wall))) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (-(profile.width / 2 - frame_upper.member_wall))) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (profile.width / 2)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s + loadcell.sleeve[0] / 2) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (profile.width / 2)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (profile.width / 2)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s - loadcell.sleeve[0] / 2) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (profile.width / 2)) * cosd(jackscrew.angle[2])']
+    - - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (profile.width / 2)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (profile.width / 2)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (profile.width / 2)) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (profile.width / 2)) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s + loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * cosd(jackscrew.angle[2])']
+      - ['(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * sind(jackscrew.angle[2])', '(loadcell.clamp_bolt_s - loadcell.clamp_bolt_d / 2) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.clamp_bolt_len - profile.width / 2 - loadcell.clamp_washer[1])) * cosd(jackscrew.angle[2])']
+    label: null
+    neighbours:
+    - {id: frame_upper_c, class: N, source: 'sleeve through the near wall, far wall clamped between washer and sleeve (Designer 2.L L0b 1.1): nests in the tube', kind: fastened}
+    - {id: loadcell_seat_leg_c, class: N, source: 'bolt end tapped into the seat leg, 18.4 engaged (Designer 2.L L0b 1.1)', kind: fastened}
+    sense: []
+    chain: []
+    moves: false
+
+  - id: loadcell_box
+    name: load-cell transmitter box
+    shape: 'transmitter box placeholder 80 x 50 x 30, standing 50 tall on the base-plate top at the back long edge, x 130 to 210, y -300 to -270, z_A 12 to 62, 2 x M4 into the plate (Design Note 48 addendum D3 A; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md)); the cables run down each column flank and along the plate edge (not drawn)'
+    kind: prism
+    axis: null
+    projection: rectangle
+    keys: [base.plate_thickness, loadcell.box, loadcell.box_xy]
+    z_rule: {z_min: 'base.plate_thickness', z_max: 'base.plate_thickness + loadcell.box[1]'}
+    plan_poly:
+    - - ['loadcell.box_xy[0]', 'loadcell.box_xy[2]']
+      - ['loadcell.box_xy[1]', 'loadcell.box_xy[2]']
+      - ['loadcell.box_xy[1]', 'loadcell.box_xy[3]']
+      - ['loadcell.box_xy[0]', 'loadcell.box_xy[3]']
+    label: null
+    neighbours:
+    - {id: base_plate, class: C, g_min: 0, source: 'box on the base-plate top, 2 x M4 tapped (Designer 2.L L0 2 (4))', kind: fastened}
+    sense: []
+    chain: []
     moves: false
 
   - id: bracket_guide_c
     name: "top-guide bracket arm"
-    shape: "top-guide bracket arm (shares its plan footprint with bracket_anchor_c, z apart): radial 60-wide strip from the block face r 226 to the member face (r 244 at frame_upper.radius 274), with the block circle r 21 at the screw (row guide_c); dashed where a nearer part covers it"
+    shape: "top-guide bracket arm: radial 60-wide strip from the block face r 226 to the member face (r 244 at frame_upper.radius 274), with the block circle r 21 at the screw (row guide_c); dashed where a nearer part covers it"
     kind: prism
     axis: null
     projection: rectangle
@@ -1802,7 +2325,7 @@ features:
     - [frame_upper.tie_plate_r_out - frame_upper.tie_web_thickness, frame_upper.tie_plate_r_out, frame_upper.top_tie_z + frame_upper.tie_flange_thickness, frame_upper.top_tie_z + frame_upper.tie_box_height - frame_upper.tie_flange_thickness]
   - id: descent_arm
     name: descent-stop arm
-    shape: 'descent-stop arm, steel flat bar 40 x 20 in two pieces in member-a coordinates: a cleat on the member a counter-clockwise face (s frame_upper.radius, t 30 to t_c - 10) and an arm parallel to the member radial at t_c 90.96 from s 264 to the post, 965.64 to 985.64 z_A (10 below the rail-a bottom end); carries the post at theta 176; 10.00 clear of bracket_anchor_a (Designer P2 re-check R3)'
+    shape: 'descent-stop arm, steel flat bar 40 x 20 in two pieces in member-a coordinates: a cleat on the member a counter-clockwise face (s frame_upper.radius, t 30 to t_c - 10) and an arm parallel to the member radial at t_c 90.96 from s 264 to the post, 965.64 to 985.64 z_A (10 below the rail-a bottom end); carries the post at theta 176; carrier foot loadcell_foot_a 10.14 below the arm (plan 8.96; Designer 2.L L0 2 (5)); the stub arm bracket_anchor_a is replaced by the carrier (Design Note 48)'
     kind: prism
     axis: null
     projection: rectangle
@@ -1827,7 +2350,7 @@ features:
 
   - id: descent_arm_b
     name: descent-stop arm
-    shape: 'descent-stop arm, steel flat bar 40 x 20 in two pieces in member-b coordinates: a cleat on the member b clockwise face (mirror of a, guide.rail_side -1) (s frame_upper.radius, t 30 to t_c - 10) and an arm parallel to the member radial at t_c 90.96 from s 264 to the post, 965.64 to 985.64 z_A (10 below the rail-a bottom end); carries the post at theta 4; 10.00 clear of bracket_anchor_b (Designer P2 re-check R3) (member b set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)'
+    shape: 'descent-stop arm, steel flat bar 40 x 20 in two pieces in member-b coordinates: a cleat on the member b clockwise face (mirror of a, guide.rail_side -1) (s frame_upper.radius, t 30 to t_c - 10) and an arm parallel to the member radial at t_c 90.96 from s 264 to the post, 965.64 to 985.64 z_A (10 below the rail-a bottom end); carries the post at theta 4; carrier foot loadcell_foot_b 10.14 below the arm (plan 8.96; Designer 2.L L0 2 (5)); the stub arm bracket_anchor_b is replaced by the carrier (Design Note 48) (member b set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)'
     kind: prism
     axis: null
     projection: rectangle
@@ -1852,7 +2375,7 @@ features:
 
   - id: descent_arm_c
     name: descent-stop arm
-    shape: 'descent-stop arm, steel flat bar 40 x 20 in two pieces in member-c coordinates: a cleat on the member c counter-clockwise face (s frame_upper.radius, t 30 to t_c - 10) and an arm parallel to the member radial at t_c 90.96 from s 264 to the post, 965.64 to 985.64 z_A (10 below the rail-a bottom end); carries the post at theta 296; 10.00 clear of bracket_anchor_c (Designer P2 re-check R3) (member c set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)'
+    shape: 'descent-stop arm, steel flat bar 40 x 20 in two pieces in member-c coordinates: a cleat on the member c counter-clockwise face (s frame_upper.radius, t 30 to t_c - 10) and an arm parallel to the member radial at t_c 90.96 from s 264 to the post, 965.64 to 985.64 z_A (10 below the rail-a bottom end); carries the post at theta 296; the member c load-cell set is on the clockwise flank (Design Note 48 addendum D1 A); the stub arm bracket_anchor_c is replaced by the carrier (Design Note 48) (member c set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1)'
     kind: prism
     axis: null
     projection: rectangle
@@ -1920,8 +2443,17 @@ features:
     - {id: liftmotor_b, class: G, g_min: 0, group: S2-a, source: 'S2-a: fixed part against the keep-out (g_min seed, gameplan detail 1.0; Designer 1.2 (a) sections 7, 10)'}
     - {id: liftmotor_c, class: G, g_min: 0, group: S2-a, source: 'S2-a: fixed part against the keep-out (g_min seed, gameplan detail 1.0; Designer 1.2 (a) sections 7, 10)'}
     - {id: bracket_anchor_a, class: G, g_min: 0, group: S2-a, source: 'S2-a: fixed part against the keep-out (g_min seed, gameplan detail 1.0; Designer 1.2 (a) sections 7, 10)'}
+    - {id: loadcell_foot_a, class: G, g_min: 0, group: S2-a, source: 'as bracket_anchor_a: load-cell carrier foot, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
+    - {id: loadcell_a, class: G, g_min: 0, group: S2-a, source: 'as bracket_anchor_a: load-cell cell or filler envelope, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
+    - {id: loadcell_seat_a, class: G, g_min: 0, group: S2-a, source: 'as bracket_anchor_a: load-cell seat, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
     - {id: bracket_anchor_b, class: G, g_min: 0, group: S2-a, source: 'S2-a: fixed part against the keep-out (g_min seed, gameplan detail 1.0; Designer 1.2 (a) sections 7, 10)'}
+    - {id: loadcell_foot_b, class: G, g_min: 0, group: S2-a, source: 'as bracket_anchor_b: load-cell carrier foot, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
+    - {id: loadcell_b, class: G, g_min: 0, group: S2-a, source: 'as bracket_anchor_b: load-cell cell or filler envelope, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
+    - {id: loadcell_seat_b, class: G, g_min: 0, group: S2-a, source: 'as bracket_anchor_b: load-cell seat, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
     - {id: bracket_anchor_c, class: G, g_min: 0, group: S2-a, source: 'S2-a: fixed part against the keep-out (g_min seed, gameplan detail 1.0; Designer 1.2 (a) sections 7, 10)'}
+    - {id: loadcell_foot_c, class: G, g_min: 0, group: S2-a, source: 'as bracket_anchor_c: load-cell carrier foot, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
+    - {id: loadcell_c, class: G, g_min: 0, group: S2-a, source: 'as bracket_anchor_c: load-cell cell or filler envelope, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
+    - {id: loadcell_seat_c, class: G, g_min: 0, group: S2-a, source: 'as bracket_anchor_c: load-cell seat, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
     - {id: bracket_guide_a, class: G, g_min: 0, group: S2-a, source: 'S2-a: fixed part against the keep-out (g_min seed, gameplan detail 1.0; Designer 1.2 (a) sections 7, 10)'}
     - {id: bracket_guide_b, class: G, g_min: 0, group: S2-a, source: 'S2-a: fixed part against the keep-out (g_min seed, gameplan detail 1.0; Designer 1.2 (a) sections 7, 10)'}
     - {id: bracket_guide_c, class: G, g_min: 0, group: S2-a, source: 'S2-a: fixed part against the keep-out (g_min seed, gameplan detail 1.0; Designer 1.2 (a) sections 7, 10)'}
@@ -2257,7 +2789,10 @@ features:
     - {id: park_pin, class: N, source: pin in the lug hole at park (engagement park_pin.engagement)}
     - {id: frame_upper_a, class: G, g_min: 10, source: 'lug to the column face t -30: 10.0 (Designer 2.R R0 1.4)'}
     - {id: park_pin_block, class: G, g_min: 10, source: 'lug to the block: 10.0 (Designer 2.R R0 1.4)'}
-    - {id: bracket_anchor_a, class: G, g_min: 10, source: 10.0 (Designer 2.R R0 1.4)}
+    - {id: bracket_anchor_a, class: G, g_min: 10, source: 'g_min seed ASSUMED; load-cell carrier web (Design Note 48): top 998.5 z_A, nut housing 17.84 above at capture_end (Designer 2.L L0 2 (5))'}
+    - {id: loadcell_foot_a, class: G, g_min: 10, source: 'as bracket_anchor_a: load-cell carrier foot, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
+    - {id: loadcell_a, class: G, g_min: 10, source: 'as bracket_anchor_a: load-cell cell or filler envelope, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
+    - {id: loadcell_seat_a, class: G, g_min: 10, source: 'as bracket_anchor_a: load-cell seat, fixed (Design Note 48; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md) clearance tables)'}
     sense: []
     chain: []
     moves: true

@@ -92,6 +92,13 @@ def masses(P, feats):
     out.append(("foot plate c (member c, bridging the notch)", g("frame_upper.foot_c_plate_mass"), _mz("foot_plate_c", mid(feats["foot_plate_a"])), "fixed, overlay DERIVED (Design Note 47 addendum 3 (i))"))   # 2.R R4 (LF2RX-1): plate c on the plate top, as plate a
     out.append(("park pin block, pin, plunger, switch", g("park_pin.fixed_mass"), _mz("park_pin_block", zb), "fixed, overlay ASSUMED (Designer 2.R R0 1.4)"))
     out.append((f"coupling sleeves x{g('liftmotor.count')}", g("liftmotor.count") * g("liftmotor.coupling_sleeve_mass"), _mz("coupling_sleeve_a", mid(feats["liftmotor_a"])), "fixed, overlay ASSUMED (Designer 2.R R0 1.7)"))
+    # 2.L L1 (Design Note 48; Designer 2.L L0 3.1, L0b 1.8): load-cell provision, three sets, fixed, outside W; the
+    # transmitter box mass is not on file (to The Designer)
+    out.append((f"load-cell carriers x{n_scr}", n_scr * g("loadcell.carrier_mass"), _mz("bracket_anchor_a", zb), "fixed, overlay DERIVED (Designer 2.L L0 3.1)"))
+    out.append((f"cells or fillers with end spacers x{n_scr}", n_scr * (g("loadcell.filler_mass") + g("loadcell.spacer_mass")), _mz("loadcell_a", zb), "fixed, overlay DERIVED (Designer 2.L L0 3.1; cell taken at the filler mass, L0b 1.8)"))
+    zs = (feats["loadcell_seat_leg_a"]["z_min"] + feats["loadcell_seat_a"]["z_max"]) / 2 if "loadcell_seat_a" in feats else zb
+    out.append((f"load-cell seats (machined L) x{n_scr}", n_scr * g("loadcell.seat_mass"), zs, "fixed, overlay DERIVED (Designer 2.L L0b 1.8)"))
+    out.append((f"seat clamp sets (2 x M8, sleeves, washers) x{n_scr}", n_scr * g("loadcell.clamp_mass"), zs, "fixed, overlay DERIVED (Designer 2.L L0b 1.8)"))
     return out
 
 

@@ -600,6 +600,19 @@ def reported(ctx):
                                     "basis": "nut centre per pose (check_stack) - drawn anchor bearing line anchor_bearing_c:line", "tag": "MEASURED"}
     except (Absent, Content):
         items["tension_segment"] = {"value": None, "basis": "anchor_bearing_c:line not drawn", "tag": None}
+    try:   # 2.L L1 (Design Note 48 addendum D4; Designer 2.L L0 3.3, L0b 3): load-cell mount stiffness requirement
+        _, I_r = euler(P, spec, Lt, 1.0)
+        EI = P.get(c2["E"]) * I_r
+        req = 10 * 4 * EI / Lt
+        P1, _ = euler(P, spec, Lt, 1.0)
+        m1 = P1 / ld["per_screw"]["static_lateral"]
+        items["loadcell_mount"] = {"value": f"required {req:.3g} N mm/rad about both horizontal axes (10 x 4 E I / L_t, E I {EI:.4g} N mm2, L_t {Lt:.2f}; "
+                                          f"loadcell.mount_stiffness_min {P.get('loadcell.mount_stiffness_min'):.3g}); anchor not fixed (K 1.0): static_lateral {m1:.2f} against SF {P.get(c2['sf']):g}; "
+                                          "NOTE: K 0.7 credit with cells: carrier web 6.05e7, cell torsion about 9.6e7 (two flexure plates 30 x 2.5 x 20 at 18 apart, ASSUMED section), "
+                                          "seat clamp 7.74e8 about s and friction-locked about t; in series 3.53e7 N mm/rad, 6.4 x the requirement (DERIVED, textbook estimate); the user's cell data replaces the ASSUMED section",
+                                 "basis": "10 x 4 E I / L_t (Design Note 48 addendum D4); Euler at K 1.0 over L_t against load_cases static_lateral; estimate Designer 2.L L0b 3", "tag": "DERIVED"}
+    except KeyError as e:
+        items["loadcell_mount"] = {"value": None, "basis": f"key missing: {e}", "tag": None}
     for k, v in items.items():
         rows.append((k, v["value"], v["basis"]))
     return {"id": "reported", "result": "pass", "rows": rows, "items": items}

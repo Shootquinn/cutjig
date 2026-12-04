@@ -228,11 +228,11 @@ def draw_pose(P, spec, stack, pose):
         x0, x1 = px(f"guide_{s}")
         sc.draw_rect(ax, f"guide_{s}", x0, x1, z0, z1, hatch="..")
         # F2: bracket arms, block face to the frame member face at the block height; dashed where a nearer part covers
-        for arm in (f"bracket_anchor_{s}", f"bracket_guide_{s}"):
+        for arm in (f"bracket_guide_{s}",):   # 2.L L1: bracket_anchor_<s> is the load-cell carrier web (plan_poly), drawn by the generic loop below
             z0, z1 = z(arm)
             x0, x1 = px(arm)
             sc.draw_rect(ax, arm, x0, x1, z0, z1, linestyle="--" if _hidden_by_nearer(feats, arm) else "-")
-        done |= {f"screw_{s}", f"nut_{s}", f"anchor_{s}", f"guide_{s}", f"bracket_anchor_{s}", f"bracket_guide_{s}"}
+        done |= {f"screw_{s}", f"nut_{s}", f"anchor_{s}", f"guide_{s}", f"bracket_guide_{s}"}
 
     # descent stop pad (metal hatch) and its post
     z0, z1 = z("descent_stop")
@@ -258,7 +258,8 @@ def draw_pose(P, spec, stack, pose):
         sc.draw_rect(ax, fid, x0, x1, z0, z1)
 
     # V9 (F2, F5): the axial loop, named along the drawn members (margin note under the axes)
-    notes.append((None, f"axial loop: ring nut - Tr{g('jackscrew.nominal'):g}x{g('jackscrew.lead'):g} screw - anchor and guide blocks - bracket arms -\n"
+    notes.append((None, f"axial loop: ring nut - Tr{g('jackscrew.nominal'):g}x{g('jackscrew.lead'):g} screw - anchor blocks on load-cell carriers, cells (fillers) and\n"
+                        "clamped seats; guide blocks on bracket arms -\n"
                         "steel-tube columns - base plate - base frame - floor"))
     # F4: on the park figure, the lift stroke and the park rule (spec park_rule.park)
     if pid == "park":

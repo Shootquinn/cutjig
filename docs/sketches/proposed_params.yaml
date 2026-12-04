@@ -600,3 +600,68 @@ nut:
 install:
   rigging: {value: 250, unit: "mm", source: "hook to drill rod top rigging allowance (Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.8)", status: ASSUMED}
   hook_height_min: {value: 3307.8, unit: "mm", source: "shop hoist hook height, z_S: frame top 2097.40 + drill.rod_top_above_tip 960.41 + install.rigging 250 (Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.8, DERIVED); available, 'Yes, 3.31 m or more' (Sean, Design Note 47 addendum (e)); no hoist eye on the jig (R2-15e)", status: ASSUMED}
+
+loadcell:
+  # Load-cell mounting provision under the anchor blocks (Design Note 48 and addendum D1 A, D2 B, D3 A, D4; Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) and L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md), L0b section 2 wins where they differ).
+  # Local frame per screw: s radial along jackscrew.angle, |t| on the cell side (loadcell.side), z_A; arrays by jackscrew.angle index (b, a, c). All fixed parts, outside W. Added at 2.L L1 (The Engineer, research/sean/cr_scratch/step2_engineer_loadcell.md).
+  body: {value: [130, 30, 22], unit: "mm", source: "L6D single-point parallel-beam cell body, length x width x height (DECLARED by Sean, Design Note 48 cell basis, listing drawing ASIN B0HRV4D1HG; overlay status ASSUMED under the K2 citation rule ([CP] or [DN23] only)); L0b 2", status: ASSUMED}
+  thread: {value: "M6-6H", unit: "", source: "4 x M6-6H through holes, two at each end (DECLARED by Sean, Design Note 48 cell basis; overlay status ASSUMED under the K2 citation rule); L0b 2", status: ASSUMED}
+  hole_from_end: {value: [12, 25], unit: "mm", source: "hole pairs 12 and 25 from each end (DECLARED by Sean, Design Note 48, as read; L0 Correction 2: working layout on the centre line ASSUMED; overlay status ASSUMED under the K2 citation rule); L0b 2", status: ASSUMED}
+  hole_across: {value: 15, unit: "mm", source: "about 15 apart across the width (DECLARED by Sean, Design Note 48, as read; L0 Correction 2; overlay status ASSUMED under the K2 citation rule); L0b 2", status: ASSUMED}
+  capacity_option: {value: 50, unit: "kg", source: "capacity option up to 50 kg, reported only (DECLARED by Sean, Design Note 48; overlay status ASSUMED under the K2 citation rule); L0b 2", status: ASSUMED}
+  side: {value: [-1, 1, -1], unit: "", source: "cell flank per screw, sign of t (+ counter-clockwise): b clockwise, a counter-clockwise, c clockwise (DECLARED by Sean, Design Note 48 addendum D1 A; overlay status ASSUMED under the K2 citation rule); a, b on the rail flank, c on the rail-free flank, drawn beyond in S3; L0b 2 Changed", status: ASSUMED}
+  side_gap: {value: 2, unit: "mm", source: "cell to column flank (Designer 2.L L0 2 (1); L0b 2)", status: ASSUMED}
+  s_out: {value: 304, expr: "frame_upper.radius + profile.width / 2", unit: "mm", source: "cell outer (fixed, cable) end flush with the column outer face (Designer 2.L L0 3.1; L0b 2)", status: DERIVED}
+  s_in: {value: 174, expr: "loadcell.s_out - loadcell.body[0]", unit: "mm", source: "cell inner (free) end (Designer 2.L L0 3.1; L0b 2)", status: DERIVED}
+  t_in: {value: 32, expr: "profile.width / 2 + loadcell.side_gap", unit: "mm", source: "cell near side |t| (Designer 2.L L0 3.1; L0b 2)", status: DERIVED}
+  t_out: {value: 62, expr: "loadcell.t_in + loadcell.body[1]", unit: "mm", source: "cell far side |t| (Designer 2.L L0 3.1; L0b 2)", status: DERIVED}
+  spacer: {value: [30, 32, 6], unit: "mm", source: "end spacers, steel, t width x s length x thickness; fixed end under the cell at s s_out - 32 to s_out, free end on the cell at s s_in to s_in + 32 (Designer 2.L L0 2 (1); L0b 2)", status: ASSUMED}
+  cell_z: {value: [917.5, 939.5], unit: "mm", source: "cell (or filler) z_A, beside the lift motor (Designer 2.L L0 3.1, DERIVED; L0b 2)", status: DERIVED}
+  foot_z: {value: [945.5, 955.5], unit: "mm", source: "carrier foot z_A, 10 thick, on the free-end spacer (Designer 2.L L0 2 (1); L0b 2)", status: ASSUMED}
+  foot_s: {value: [174, 226], unit: "mm", source: "carrier foot s (Designer 2.L L0 2 (1); L0b 2)", status: ASSUMED}
+  foot_t: {value: [23, 62], unit: "mm", source: "carrier foot |t| (Designer 2.L L0 2 (1); L0b 2)", status: ASSUMED}
+  web_s: {value: [184, 226], unit: "mm", source: "carrier web s, read from the L0 2 (1) parts table (Carrier web s 184 to 226); not in the L0b key list, added at L1 as a drawing value from the Designer's table", status: ASSUMED}
+  web_t: {value: [23, 35], unit: "mm", source: "carrier web |t|, 12 thick (Designer 2.L L0 2 (1); L0b 2)", status: ASSUMED}
+  web_pad: {value: 2, unit: "mm", source: "2 mm pad (|t| 21 to 23) over the block body height, bearing on the block flank (Designer 2.L L0 2 (1); L0b 2)", status: ASSUMED}
+  web_z_top: {value: 998.5, unit: "mm", source: "carrier web top = jackscrew.anchor_z + anchor body 23 (Designer 2.L L0 3.1; L0b 2)", status: ASSUMED}
+  carrier_bolts: {value: "4 x M6 8.8, s pitch_radius +- 14, z 980.5, 993.5", unit: "", source: "carrier to the block flank, tapped into the block (Designer 2.L L0 2 (1); L0b 2)", status: ASSUMED}
+  end_bolts: {value: "fixed 2 x M6 x 40 ISO 4762 from below through shelf and spacer; free 2 x M6 x 30 8.8 from above through foot and spacer", unit: "", source: "Designer 2.L L0b 1.5 and 2 Changed (socket head at the fixed end)", status: ASSUMED}
+  end_bolt_len: {value: [40, 30], unit: "mm", source: "fixed, free end M6 lengths, read from loadcell.end_bolts (Designer 2.L L0b 1.5); the S2-8 withdrawal column reads them", status: ASSUMED}
+  end_bolt_head: {value: [10, 6], unit: "mm", source: "M6 socket head D10 (Designer 2.L L0b 1.5 'heads (D10)') and head height 6 (ISO 4762 M6 k = d, DECLARED standard; the free-end 8.8 hex head is lower); the S2-8 access column width and withdrawal length read them", status: ASSUMED}
+  filler: {value: "6061-T6 bar 130 x 30 x 22, 4 x M6 tapped as the cell", unit: "", source: "default build: three fillers (three cells or three fillers, never a mix) (Designer 2.L L0 2 (2); L0b 2)", status: ASSUMED}
+  carrier_mass: {value: 0.344, unit: "kg", source: "each, steel; fixed, outside W (Designer 2.L L0 3.1, DERIVED; L0b 2)", status: DERIVED}
+  spacer_mass: {value: 0.090, unit: "kg", source: "per pair; fixed, outside W (Designer 2.L L0 3.1, DERIVED; L0b 2)", status: DERIVED}
+  filler_mass: {value: 0.232, unit: "kg", source: "each, 6061-T6; the cell is taken at the same mass (L0b 1.8 'filler or cell about 0.232'); fixed, outside W (Designer 2.L L0 3.1, DERIVED; L0b 2)", status: DERIVED}
+  seat_mass: {value: 0.510, unit: "kg", source: "each, machined L seat (leg and shelf), steel; fixed, outside W (Designer 2.L L0b 1.8, 2 Changed; was 0.192 for the L0 welded block)", status: DERIVED}
+  seat_attach: {value: "clamped through the column tube: 2 x M8 8.8 with crush sleeves, heads on the far flank, tapped into the seat leg; no welding", unit: "", source: "DECLARED by Sean, Design Note 48 addendum D2 B (overlay status ASSUMED under the K2 citation rule); Designer 2.L L0b 1, 2 New", status: ASSUMED}
+  seat_material: {value: "steel S355J2 or C45, machined L (leg and shelf one piece)", unit: "", source: "Designer 2.L L0b 1.1, 2 New", status: ASSUMED}
+  seat_leg_s: {value: [248, 272], unit: "mm", source: "seat leg s, inboard of the fixed-end M6 lines (Designer 2.L L0b 1.1, 2 New)", status: ASSUMED}
+  seat_leg_t: {value: [30, 50], unit: "mm", source: "seat leg |t|, on the near (cell-side) flank (Designer 2.L L0b 1.1, 2 New)", status: ASSUMED}
+  seat_leg_z: {value: [821.5, 911.5], unit: "mm", source: "seat leg z_A (Designer 2.L L0b 1.1, 2 New)", status: ASSUMED}
+  seat_shelf_s: {value: [272, 304], unit: "mm", source: "seat shelf s, under the fixed-end spacer, open below for the fixed-end M6 (Designer 2.L L0b 1.1, 2 New)", status: ASSUMED}
+  seat_shelf_t: {value: [30, 64], unit: "mm", source: "seat shelf |t| (Designer 2.L L0b 1.1, 2 New)", status: ASSUMED}
+  seat_shelf_z: {value: [891.5, 911.5], unit: "mm", source: "seat shelf z_A (Designer 2.L L0b 1.1, 2 New)", status: ASSUMED}
+  clamp_bolt: {value: "M8 x 80 8.8 ISO 4017, ISO 7089 200 HV washer under the head, far flank", unit: "", source: "Designer 2.L L0b 1.1, 2 New", status: ASSUMED}
+  clamp_bolt_count: {value: 2, unit: "", source: "Designer 2.L L0b 1.1, 2 New", status: ASSUMED}
+  clamp_bolt_s: {value: 262, unit: "mm", source: "bolt line s from the tube corner radii (Designer 2.L L0b 1.1, DERIVED; 2 New)", status: DERIVED}
+  clamp_bolt_z: {value: [836.5, 896.5], unit: "mm", source: "pitch 60 (Designer 2.L L0b 1.1, 2 New)", status: ASSUMED}
+  clamp_bolt_d: {value: 8, unit: "mm", source: "M8, read from loadcell.clamp_bolt (Designer 2.L L0b 1.1)", status: ASSUMED}
+  clamp_bolt_len: {value: 80, unit: "mm", source: "M8 x 80, read from loadcell.clamp_bolt; bolt end 1.6 inside the leg face (Designer 2.L L0b 1.1)", status: ASSUMED}
+  clamp_washer: {value: [16, 1.6], unit: "mm", source: "ISO 7089 M8 washer OD, thickness (DECLARED standard; Designer 2.L L0b 1.1 far-side heads row s 254 to 270)", status: ASSUMED}
+  clamp_head_h: {value: 5.3, unit: "mm", source: "ISO 4017 M8 head height (DECLARED standard; Designer 2.L L0b 1.1 far-side heads row, 1.6 washer + 5.3 head)", status: ASSUMED}
+  clamp_torque: {value: 20, unit: "N m", source: "per bolt (Designer 2.L L0b 1.2, 2 New)", status: ASSUMED}
+  clamp_preload: {value: [10.0, 12.5, 15.6], unit: "kN", source: "min / nominal / max per bolt, T / (K d) at K 0.25 / 0.20 / 0.16 (Designer 2.L L0b 1.2, DERIVED; 2 New)", status: DERIVED}
+  clamp_mu: {value: 0.20, unit: "", source: "leg-to-sleeve faces, bare degreased steel, EN 1090-2 class D (Designer 2.L L0b 1.2, 2 New)", status: ASSUMED}
+  sleeve: {value: [14, 8.5, 56], unit: "mm", source: "crush sleeve OD, ID, length: near-wall 14.2 hole to the far wall inner face (Designer 2.L L0b 1.1, 2 New)", status: ASSUMED}
+  sleeve_proud: {value: [0.1, 0.3], unit: "mm", source: "sleeve end proud of the near wall outer face, faced at fitting per hole (Designer 2.L L0b 1.1, 2 New)", status: ASSUMED}
+  hole_near: {value: 14.2, unit: "mm", source: "cell-side wall hole (Designer 2.L L0b 1.1, 2 New)", status: ASSUMED}
+  hole_far: {value: 9.0, unit: "mm", source: "far wall hole (Designer 2.L L0b 1.1, 2 New)", status: ASSUMED}
+  clamp_mass: {value: 0.152, unit: "kg", source: "per screw: sleeves 0.085, bolts and washers 0.067; fixed, outside W (Designer 2.L L0b 1.8, DERIVED; 2 New)", status: DERIVED}
+  fixed_mass_total: {value: 4.0, unit: "kg", source: "three seats, clamps, carriers, spacers, fillers (3 x 1.328 = 3.99) and the transmitter box, about 4.0 (Designer 2.L L0b 1.8, DERIVED; 2 New); fixed, outside W", status: DERIVED}
+  slip_sf: {value: "4.46 tension at 409.44; 3.20 static_lateral per screw; 2.13 at the S3 two-screw bound (sleeves bear on slip)", unit: "", source: "Designer 2.L L0b 1.3, DERIVED; reported only", status: DERIVED}
+  user_load_basis: {value: "per cell: tension 409.44 N each capture landing, 0.835 of the 50 kg option; compression 269.8 N static, 545.09 N static_lateral (1.11), 817.63 N at the S3 two-screw bound (1.67); torsion about the cell axis up to 39.4 N m; tare about 20 N", unit: "", source: "Designer 2.L L0b Corrections 2, 3 and 2 New (replaces the L0 single tension line), DERIVED; reported only, for the user's selection", status: DERIVED}
+  mount_stiffness_min: {value: 5490000, unit: "N mm/rad", source: "minimum anchor-mount rotational stiffness for a user-fitted cell, 10 x 4 E I / L_t (root d 10.5, E I 1.193e8 N mm2, L_t 870) (Design Note 48 addendum D4; Designer 2.L L0 3.3, L0b 3, DERIVED); stated on the S3 figure", status: DERIVED}
+  box: {value: [80, 50, 30], unit: "mm", source: "transmitter box placeholder 80 x 50 x 30, standing 50 tall (DECLARED by Sean, Design Note 48 addendum D3 A; overlay status ASSUMED under the K2 citation rule); L0 2 (4)", status: ASSUMED}
+  box_xy: {value: [130, 210, -300, -270], unit: "mm", source: "box on the base-plate top, back long edge: x 130 to 210, y -300 to -270, z_A 12 to 62 (Design Note 48 addendum D3 A; Designer 2.L L0 2 (4))", status: ASSUMED}
+  cable: {value: "outer end, down the column flank, plate-top edge route", unit: "", source: "Designer 2.L L0 2 (4); L0b 2; cable lengths 1.1 (c), 1.4 (b), 1.8 (a) m DERIVED; not drawn (S2 not_drawn)", status: ASSUMED}
+  cable_s: {value: 306, unit: "mm", source: "cable drop line s, just outboard of the seat ('s 306 or more', Designer 2.L L0 2 (4)); the S2-9 cable gate reads it", status: ASSUMED}

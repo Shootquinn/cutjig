@@ -432,10 +432,13 @@ def _reported_items(ctx, rows, toe, lm, lm_d):
 _ABS = ("absent", "red (absent, fail-closed; content evidence run 1, S2-x B fixtures 1.2 (c))")
 _ABS_K = ("absent", "red (absent, fail-closed; content evidence run 1)")
 STUB_EXPECT = {"guard": ["K1", "K2", "K3", "K5", "X1"],
-               "red": ["K4", "K6", "K7", "K8", "K9", "S2-1", "S2-2", "S2-3", "S2-4", "S2-5a", "S2-5b", "S2-6", "S2-7"]}
+               "red": ["K4", "K6", "K7", "K8", "K9", "S2-1", "S2-2", "S2-3", "S2-4", "S2-5a", "S2-5b", "S2-6", "S2-7", "S2-8", "S2-9", "S2-10"]}
 STUB_CAUSE = {"K6": _ABS_K, "K7": _ABS_K, "K8": _ABS_K,
-              **{k: _ABS for k in ("S2-1", "S2-2", "S2-3", "S2-4", "S2-5a", "S2-5b", "S2-6", "S2-7")}}
+              **{k: _ABS for k in ("S2-1", "S2-2", "S2-3", "S2-4", "S2-5a", "S2-5b", "S2-6", "S2-7", "S2-8", "S2-9", "S2-10")}}
 SOURCES = {
+    "S2-8": "Design Note 48 item (3) (M6 tool access); Designer 2.L L0 2 (3), L0b 1.5; hole layout and bolt sizes ASSUMED (working layout, user cell data replaces)",
+    "S2-9": "Design Note 48 item (4) (cable clear of motor and coupling); Designer 2.L L0 2 (4); loadcell.cable_s ASSUMED",
+    "S2-10": "Design Note 48 addendum D3 A (box on the base); Designer 2.L L0 2 (4); loadcell.box, box_xy DECLARED / ASSUMED",
     "S2-7": "Design Note 46 D5 B (three pads); Designer 2.R R0 1.1 (azimuth rule, DERIVED); premise of 'closes by geometry' (Step 2 R2-10)",
     "S2-1": "[DN23], [CP §15]; phase 60 Designer 1.2 (a) section 4, Design Notes 27 (O1-B) ASSUMED",
     "S2-2": "keep-out DERIVED; 10 mm ASSUMED",
@@ -455,7 +458,130 @@ def resolve_certifiers(ctx):
 
 RECORD_SET = ()   # 1.5 step 0 R4: no side file of an S2 revision is read downstream
 
-CHECKS = [("S2-1", s2_1), ("S2-2", s2_2), ("S2-3", s2_3), ("S2-4", s2_4), ("S2-5a", s2_5a), ("S2-5b", s2_5b), ("S2-6", s2_6), ("S2-7", s2_7)]
+# ---------------------------------------------------------------- 2.L L1: load-cell provision gates (Design Note 48)
+
+_LC_IDX = {"b": 0, "a": 1, "c": 2}
+
+
+def _lc_xy(P, letter, s, t, far=False):
+    """Plan point of local (s, |t|) at screw letter: s radial at jackscrew.angle, t on the cell side (loadcell.side)."""
+    i = _LC_IDX[letter]
+    th = P.get("jackscrew.angle")[i]
+    sg = -P.get("loadcell.side")[i] if far else P.get("loadcell.side")[i]
+    c, sn = math.cos(math.radians(th)), math.sin(math.radians(th))
+    return (s * c - sg * t * sn, s * sn + sg * t * c)
+
+
+def _lc_rows_at(ctx, pose, z0, z1, skip=()):
+    """[(row id, plan pieces)] of every non-reference row with a plan basis whose z band at pose meets (z0, z1) (z_S)."""
+    out = []
+    for r in ctx.spec.get("features", []):
+        fid = r["id"]
+        if fid in skip or r.get("reference") or not sc.applies(r, pose):
+            continue
+        f = sc._feat(ctx, pose, fid)
+        if "z_min" not in f or f["z_max"] <= z0 + sc.TOL_C or f["z_min"] >= z1 - sc.TOL_C:
+            continue
+        pcs = sc._gap_pieces(r, f)
+        if pcs:
+            out.append((fid, pcs))
+    return out
+
+
+def s2_8(ctx):
+    """2.L L1 (Design Note 48 item (3)): M6 tool access at both cell ends, every screw, at the swap pose. Per M6 hole (working
+    layout on the cell centre line, loadcell.hole_from_end from each end), a vertical access column of the head diameter
+    (loadcell.end_bolt_head[0]) runs from the bolted face away from the cell over the bolt length plus the head height
+    (loadcell.end_bolt_len, end_bolt_head[1]): fixed end below the seat shelf underside, free end above the carrier foot top.
+    No row of the spec (moving rows at the swap pose) may overlap a column in plan where their z bands meet (overlap
+    <= TOL_AREA)."""
+    c = _cfg(ctx, "S2-8")
+    P = ctx.P
+    pose = c["pose"]
+    g = P.get
+    tm = (g("loadcell.t_in") + g("loadcell.t_out")) / 2
+    D, k = g("loadcell.end_bolt_head")
+    Lf, Lfree = g("loadcell.end_bolt_len")
+    zs = lambda z: check_stack.to_shop_floor(z, P)  # noqa: E731
+    ends = {"fixed": ([g("loadcell.s_out") - h for h in g("loadcell.hole_from_end")], zs(g("loadcell.seat_shelf_z")[0] - Lf - k), zs(g("loadcell.seat_shelf_z")[0])),
+            "free": ([g("loadcell.s_in") + h for h in g("loadcell.hole_from_end")], zs(g("loadcell.foot_z")[1]), zs(g("loadcell.foot_z")[1] + Lfree + k))}
+    issues, n, least = [], 0, None
+    for letter in c["screws"]:
+        for end, (ss, z0, z1) in ends.items():
+            rows = _lc_rows_at(ctx, pose, z0, z1)
+            for s in ss:
+                cx, cy = _lc_xy(P, letter, s, tm)
+                col = sc._ngon(cx, cy, D / 2)
+                n += 1
+                for fid, pcs in rows:
+                    a = sum(sc.overlap_area(col, q) for q in pcs if len(q) >= 3)
+                    d = min(sc.min_distance(col, q) for q in pcs)
+                    least = d if least is None else min(least, d)
+                    if a > sc.TOL_AREA:
+                        issues.append(f"{letter} {end} M6 at s {s:g}: access column D{D:g} z_S {z0:.1f} to {z1:.1f} overlaps {fid} by {a:.2f} mm2")
+    return sc.result("S2-8", not issues, sc._summ(issues) if issues else
+                     f"{n} M6 access columns clear at {pose} (fixed end below the shelf, free end above the foot), least plan distance {least:.2f} mm",
+                     measured=len(issues), threshold=0, n_issues=len(issues))
+
+
+def s2_9(ctx):
+    """2.L L1 (Design Note 48 item (4)): cable clear of the lift motor and coupling under the anchor. Per screw the cable
+    path in plan, from the cell outer end (loadcell.s_out) at the cell mid-width to the drop line at loadcell.cable_s, is a
+    segment; the drop line lies outboard of the cell end (cable_s >= s_out) and the segment clears the drawn footprints of
+    the rows named in `clear` (lift motor, anchor block; the coupling sleeve shares the anchor square, liftmotor.coupling_sleeve_side)
+    by more than TOL_C."""
+    c = _cfg(ctx, "S2-9")
+    P = ctx.P
+    g = P.get
+    tm = (g("loadcell.t_in") + g("loadcell.t_out")) / 2
+    issues, least = [], None
+    if g("loadcell.cable_s") < g("loadcell.s_out") - sc.TOL_C:
+        issues.append(f"cable drop s {g('loadcell.cable_s'):g} inboard of the cell outer end s {g('loadcell.s_out'):g}")
+    for letter in c["screws"]:
+        seg = [_lc_xy(P, letter, g("loadcell.s_out"), tm), _lc_xy(P, letter, g("loadcell.cable_s"), tm)]
+        sq = [_lc_xy(P, letter, g("jackscrew.pitch_radius") + a * g("liftmotor.coupling_sleeve_side") / 2, b * g("liftmotor.coupling_sleeve_side") / 2) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        tests = [(f"coupling sleeve {letter} (square)", [sq])] + [(f.format(l=letter), _pieces(ctx, f.format(l=letter))) for f in c["clear"]]
+        for name, pcs in tests:
+            d = min(sc.min_distance(seg, q) for q in pcs)
+            least = d if least is None else min(least, d)
+            if d <= sc.TOL_C:
+                issues.append(f"cable {letter} (s {g('loadcell.s_out'):g} to {g('loadcell.cable_s'):g}) to {name}: {d:.2f}")
+    return sc.result("S2-9", not issues, sc._summ(issues) if issues else
+                     f"cable drop at s {g('loadcell.cable_s'):g} outboard of the cell end; {len(c['screws'])} cable paths clear of lift motor, coupling sleeve and anchor, least {least:.2f} mm",
+                     measured=None if least is None else round(least, 3), threshold="F", n_issues=len(issues))
+
+
+def s2_10(ctx):
+    """2.L L1 (Design Note 48 item (4), addendum D3 A): the transmitter box on the base plate. The drawn box lies inside the
+    drawn base-plate pieces (area outside <= TOL_AREA), clear (> TOL_C) of the plate's through features (rows in `holes`)
+    and of the debris-tray footprint (tray.length x tray.width on the axis). Fixed parts above the plate: K7."""
+    c = _cfg(ctx, "S2-10")
+    P = ctx.P
+    B = _pieces(ctx, c["box"])
+    plate = [q for q in _pieces(ctx, "base_plate") if len(q) >= 3]
+    issues = []
+    area = sum(sc.poly_area(p) for p in B)
+    on = sum(sc.overlap_area(p, q) for p in B for q in plate)
+    if area - on > sc.TOL_AREA:
+        issues.append(f"{c['box']}: {area - on:.2f} mm2 of {area:.2f} off the base plate")
+    least = None
+    for h in c["holes"]:
+        pcs = _pieces(ctx, h)
+        d = min(sc.min_distance(p, q) for p in B for q in pcs)
+        least = d if least is None else min(least, d)
+        if d <= sc.TOL_C:
+            issues.append(f"{c['box']} to {h}: {d:.2f}")
+    hx, hy = P.get("tray.length") / 2, P.get("tray.width") / 2
+    tray = [(-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy)]
+    dt = min(sc.min_distance(p, tray) for p in B)
+    if dt <= sc.TOL_C or any(sc.overlap_area(p, tray) > sc.TOL_AREA for p in B):
+        issues.append(f"{c['box']} to the tray footprint: {dt:.2f}")
+    return sc.result("S2-10", not issues, sc._summ(issues) if issues else
+                     f"{c['box']} on the plate, {least:.2f} mm from the nearest through feature, {dt:.2f} mm from the tray footprint",
+                     measured=round(min(least, dt), 3), threshold="F", n_issues=len(issues))
+
+
+CHECKS = [("S2-1", s2_1), ("S2-2", s2_2), ("S2-3", s2_3), ("S2-4", s2_4), ("S2-5a", s2_5a), ("S2-5b", s2_5b), ("S2-6", s2_6), ("S2-7", s2_7), ("S2-8", s2_8), ("S2-9", s2_9), ("S2-10", s2_10)]
 
 
 def run(ctx):

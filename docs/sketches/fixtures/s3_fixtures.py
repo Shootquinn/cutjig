@@ -1056,10 +1056,14 @@ def s3_3_veto_pair():
 
 
 def s3_3_true_cut():
-    """S3-3 B (LF FIX 3): bracket_anchor_c, a row of an S3-certified pair, placed at jackscrew.angle[1] (150): off the
-    plane, not its true cut (drawn faithfully)."""
+    """S3-3 B (LF FIX 3): anchor_c, a row of an S3-certified pair, with its section_u pieces removed and placed at
+    jackscrew.angle[1] (150): off the plane, not its true cut (drawn faithfully). 2.L L1: was bracket_anchor_c, whose
+    links are declared off-plane since the load-cell carrier is a beyond row (Design Note 48)."""
     sp = _live_specs()
-    _row(sp["s3"], "bracket_anchor_c")["place"]["theta"] = "jackscrew.angle[1]"
+    r = _row(sp["s3"], "anchor_c")
+    r.pop("section_u", None)
+    r.pop("section", None)
+    r["place"]["theta"] = "jackscrew.angle[1]"
     return s3_ctx(spec=sp["s3"], specs=sp)
 
 
@@ -1333,10 +1337,11 @@ def s3_3_member_face():
 
 
 def s3_3_side_face():
-    """S3-3 B14 (TP1.3-10): frame_upper_c|bracket_anchor_c as a face link (a vertical side face: no horizontal edge)."""
+    """S3-3 B14 (TP1.3-10): foot_plate_c|frame_upper_c as a face link at jackscrew.anchor_z (no horizontal edge of the
+    plate there). 2.L L1: was frame_upper_c|bracket_anchor_c, now a declared off-plane link (Design Note 48)."""
     def fn(s3):
         for link in s3["chains"]["c"]:
-            if link["pair"] == ["frame_upper_c", "bracket_anchor_c"]:
+            if link["pair"] == ["foot_plate_c", "frame_upper_c"]:
                 link["kind"], link["face"] = "face", {"z": "jackscrew.anchor_z", "side": "planted"}
     return _s33_spec_mut(fn)
 
@@ -1400,10 +1405,11 @@ def ext_non_reference():
 
 
 def s3_3_face_no_z():
-    """S3-3 B16 (Topologist R2-1): frame_upper_c|bracket_anchor_c as kind face with no face z."""
+    """S3-3 B16 (Topologist R2-1): foot_plate_c|frame_upper_c as kind face with no face z. 2.L L1: was
+    frame_upper_c|bracket_anchor_c, now a declared off-plane link (Design Note 48)."""
     def fn(s3):
         for link in s3["chains"]["c"]:
-            if link["pair"] == ["frame_upper_c", "bracket_anchor_c"]:
+            if link["pair"] == ["foot_plate_c", "frame_upper_c"]:
                 link["kind"] = "face"
                 link.pop("face", None)
     return _s33_spec_mut(fn)

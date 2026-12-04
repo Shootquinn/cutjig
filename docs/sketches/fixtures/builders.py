@@ -1328,10 +1328,13 @@ def k7_b18():
 
 
 def k7_b19():
-    """r3 B on the live spec (Designer M1 r2 F2, block floating off its arm): bracket_anchor_a r_in 1 mm outboard of
-    the anchor block face (pitch_radius + nut_flange_od / 2 + 1), drawn faithfully; plan footprints 0.994 apart."""
-    return _s1_ctx(spec_mut=_mut_row("bracket_anchor_a", lambda r: r.__setitem__(
-        "place", dict(r["place"], r_in="jackscrew.pitch_radius + jackscrew.nut_flange_od / 2 + 1"))))
+    """r3 B on the live spec (Designer M1 r2 F2, block floating off its arm). 2.L L1: bracket_anchor_a is the load-cell
+    carrier web (plan_poly, Design Note 48); its pad face moved 1 mm off the anchor block flank (|t| web_t[0] - web_pad
+    + 1), drawn faithfully; plan footprints 1.000 apart. Was: the stub arm r_in 1 mm outboard of the block face."""
+    def fn(r):
+        r["plan_poly"] = [[[str(c).replace("loadcell.web_t[0] - loadcell.web_pad", "loadcell.web_t[0] - loadcell.web_pad + 1") for c in p] for p in pc]
+                          for pc in r["plan_poly"]]
+    return _s1_ctx(spec_mut=_mut_row("bracket_anchor_a", fn))
 
 
 # ---------------------------------------------------------------- r4: LF1.1-8 = TP1.1-12, TP1.1-11
@@ -1353,8 +1356,9 @@ def _widen(fid, d):
 
 
 def k8_b15():
-    """r4 B (TP1.1-11): bracket_anchor_a drawn 20 wider at each end; centre and spec footprint unchanged."""
-    return _widen("bracket_anchor_a", 20)
+    """r4 B (TP1.1-11): bracket_guide_a drawn 20 wider at each end; centre and spec footprint unchanged. 2.L L1: was
+    bracket_anchor_a, now the load-cell carrier web (plan_poly, Design Note 48); the top-guide arm keeps the radial place."""
+    return _widen("bracket_guide_a", 20)
 
 
 def k8_b16():

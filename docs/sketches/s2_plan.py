@@ -78,7 +78,7 @@ def _style_visible(row):
         return {"fill": True, "facecolor": "0.85", "edgecolor": "k", "hatch": "xx", "linewidth": 1, "zorder": Z_FIXED}
     if pre == "liftmotor":   # Designer M1 r1 N1: line weight of the bracket outlines
         return {"edgecolor": DARK, "linewidth": 1, "zorder": Z_FIXED}
-    if pre in ("bracket_anchor", "anchor"):
+    if pre in ("bracket_anchor", "anchor") or fid.startswith("loadcell"):   # 2.L L1: load-cell rows at bracket weight
         return {"edgecolor": DARK, "linewidth": 0.5, "zorder": Z_FIXED}
     if pre in ("bracket_guide", "guide"):
         return {"edgecolor": "k", "linewidth": 1, "zorder": Z_FIXED + Z_RING}

@@ -91,6 +91,12 @@ fast:
   - S2-6-B2
   - S2-7-Z
   - S2-7-B1
+  - S2-8-Z   # 2.L L1 (Design Note 48): least-time Z and B of the new S2 gates, each under 60 control-seconds
+  - S2-8-B1
+  - S2-9-Z
+  - S2-9-B1
+  - S2-10-Z
+  - S2-10-B1
   - K8-Z7
   - S2-5b-B3
   - RPT-Z
