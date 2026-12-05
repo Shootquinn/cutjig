@@ -6,10 +6,13 @@ here; the drawn branches read the bar, segment and leftover rows and the bought_
 
 Allocation hook (1.6 (c), STOP S5-0 item 4): allocation(ctx) returns the evaluated allocation list, one dict per spec
 allocation entry: {member, class, stock, source, cut_mm (float or None), qty, rows, table, flag, hold_line,
-source_length_mm, size_mm, specs}. The record writer (check_sketch.run_sketch) stores it as rec["allocation"] when the
-checks module defines allocation(); step2_check.py x2_3 reads member and stock. The hook, its Z (live S5 record carries
-rail_c, carriage_c, ring_ear_c and one entry per spec entry) and its B (hook call deleted: X2-3 s5_format fails) are
-(c) work by The Software Engineer.
+source_length_mm, rip_mm, agree_mm, size_mm, specs}. check_sketch.record_allocation (called by run_sketch) stores it as
+rec["allocation"] when the checks module defines allocation(); check_sketch.alloc_check (ALLOC) judges the record against
+the spec allocation block; step2_check.py x2_3 reads member and stock. Controls ALLOC-Z, ALLOC-B1 (hook call deleted),
+ALLOC-B2 (one member dropped) in fixtures/s5_fixtures.py (1.6 (c), The Engineer).
+
+Record deps (1.6 (c)): S5-2 names the accepted S1, S2, S3, S6 records it resolves as certifiers (ctx.certifiers), and
+their specs in ctx.specs_read, so --stale reports an S5 record whose source record was superseded or edited.
 
 Expressions: the spec's string-subscript form stock.on_hand[i]['length'] is resolved here (_ev) by binding each
 subscripted key to a stack name before check_stack.eval_expr; check_stack itself reads integer subscripts only until
@@ -207,7 +210,8 @@ def s5_1(ctx):
 
 
 def accepted_specs(ctx, sketches):
-    """{sketch: (spec path, spec)} of the latest accepted, unsuperseded record per sketch in ctx.records_dir."""
+    """{sketch: (spec path, spec)} of the latest accepted, unsuperseded record per sketch in ctx.records_dir. Each record
+    resolved is named in ctx.certifiers {sketch: record path} (record deps, 1.6 (c))."""
     import json
     d = Path(getattr(ctx, "records_dir", None) or HERE)
     out = {}
@@ -224,6 +228,10 @@ def accepted_specs(ctx, sketches):
             raise Content(f"no accepted {s.upper()} record in {d}")
         sp_path = d / (best[1].get("spec") or f"{s}_spec.yaml")
         out[s] = (sp_path, load_spec(sp_path))
+        cert = getattr(ctx, "certifiers", None)
+        if cert is None:
+            ctx.certifiers = cert = {}
+        cert[s] = d / f"{s}_checks_r{best[0]}.json"
     return out
 
 
@@ -532,7 +540,7 @@ def reported(ctx):
 
 _ABS = ("absent", "red (absent, fail-closed; content evidence run 1, S5-x B fixtures 1.6 (c))")
 _ABS_K = ("absent", "red (absent, fail-closed; content evidence run 1)")
-STUB_EXPECT = {"guard": ["K1", "K2", "K3", "X1"],
+STUB_EXPECT = {"guard": ["K1", "K2", "K3", "X1", "ALLOC"],
                "red": ["K4", "K9", "S5-1", "S5-2", "S5-3", "S5-4", "RPT"]}
 STUB_CAUSE = {"RPT": _ABS_K, **{k: _ABS for k in ("S5-1", "S5-2", "S5-3", "S5-4")}}   # K4, K9 red by content on the stub (as S4)
 SOURCES = {

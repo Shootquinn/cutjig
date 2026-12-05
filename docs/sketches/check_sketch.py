@@ -127,6 +127,7 @@ K_SOURCES = {
     "X1": "Loftsman 1.2 (b) section 2 and re-check ruling 5 (shared-row premise of the S1/S2 footprint identity)",
     "RPT": "1.3 open O10; Step 1.2 gate D3; gameplan detail 1.3 Reported (spec reported_items)",
     "SYM": "Loftsman 1.3 (b) R1 and (b) sign-off (screw-set symmetry premise of S3-3); 1.3 P4",
+    "ALLOC": "STOP S5-0 item 4 (Design Note 53 (4)); gameplan detail 1.6 Record interface; allocation hook 1.6 (c)",
 }
 SKETCH_TABLES = {
     "s1": {
@@ -1550,6 +1551,47 @@ def reported_split(ctx, smod, P):
     return rd, rpt_acc
 
 
+ALLOC_B = False   # ALLOC-B1 (1.6 (c)): True deletes the hook call (the record is written without "allocation")
+
+
+def record_allocation(rec, smod, ctx):
+    """1.6 (c) allocation hook (STOP S5-0 item 4, Design Note 53 (4)): when the checks module defines allocation(ctx), the
+    record carries its list as the top-level field "allocation" (S5: checks_s5.allocation, one dict per spec allocation
+    entry {member, class, stock, ...}, keyed by spec row id; step2_check.py x2_3 reads member and stock). A checks module
+    without allocation() leaves the record unchanged. Returns rec."""
+    if hasattr(smod, "allocation") and not ALLOC_B:
+        rec["allocation"] = smod.allocation(ctx)
+    return rec
+
+
+def alloc_check(spec, rec):
+    """ALLOC (1.6 (c)): the record of a sketch whose spec declares an allocation block carries "allocation", a list with
+    one {member, stock} entry per spec allocation member, every spec member present once and no member outside the spec."""
+    name = record_name(rec.get("sketch"), rec.get("rev"))
+    want = [str(a.get("member")) for a in spec.get("allocation") or []]
+    alloc = rec.get("allocation")
+    issues = []
+    if not isinstance(alloc, list):
+        issues.append(f"{name} carries no allocation list (spec allocation block, {len(want)} entries)")
+    else:
+        have = []
+        for i, a in enumerate(alloc):
+            if not isinstance(a, dict) or not a.get("member") or not a.get("stock"):
+                issues.append(f"{name} allocation entry {i} lacks member or stock")
+                continue
+            have.append(str(a["member"]))
+        for m in want:
+            if m not in have:
+                issues.append(f"spec allocation member {m} absent from the {name} allocation")
+        for m in sorted(set(have)):
+            if m not in want:
+                issues.append(f"{name} allocation member {m} is not a spec allocation member")
+            elif have.count(m) > 1:
+                issues.append(f"{name} allocation member {m} listed {have.count(m)} times")
+    return sc.result("ALLOC", not issues, sc._summ(issues) if issues else f"{name} carries allocation, {len(want)} entries, one per spec allocation member",
+                     measured=len(issues), threshold=0, n_issues=len(issues))
+
+
 def record_keys_read(spec, P, rpt_acc):
     """2.R R1s (Software Engineer FIX 2): the record's keys_read, checks' reads plus the reported() reads (R2-17i, Design
     Note 46 D12 A)."""
@@ -1586,6 +1628,13 @@ def run_sketch(args):
     rd, rpt_acc = reported_split(ctx, smod, P)
     items = rd.get("items") if isinstance(rd, dict) else None
     results.append(safe(rpt_check, "RPT", spec, items, record_name(s, rev), rev))
+    hook = {"sketch": s, "rev": rev}   # 1.6 (c): allocation hook; ALLOC on a spec with an allocation block (S5 only)
+    if hasattr(smod, "allocation") or spec.get("allocation") is not None:
+        try:
+            record_allocation(hook, smod, ctx)
+            results.append(safe(alloc_check, "ALLOC", spec, hook))
+        except Exception as e:  # noqa: BLE001
+            results.append({"id": "ALLOC", "result": "error", "reason": f"{type(e).__name__}: {e}", "measured": None, "threshold": None})
     tally = control_tally()
     for r in results:
         r["z_result"] = tally.get(r["id"], {}).get("Z", "not run at 1.0 (Z fixture from the signed spec, 1.1)")
@@ -1595,6 +1644,8 @@ def run_sketch(args):
     rec = {"sketch": s, "rev": rev, "timestamp": TIMESTAMP(), "spec": spec_path.name, "spec_status": spec.get("status"),
            "script": str(script.relative_to(HERE)), "accepted": False, "frame": "z_S = z_A + jig.datum_a_above_floor",
            "files_sha256": P.hashes(), "keys_read": keys_read, "reported": check_stack.reported(P, spec, stack), "checks": results}
+    if "allocation" in hook:   # 1.6 (c) allocation hook: top-level field, S5 records only
+        rec["allocation"] = hook["allocation"]
     if rd is not None:   # per-sketch drawn reported values (no threshold, never asserted)
         rec["reported_drawn"] = rd
     if spec.get("reported_items"):   # RPT (1.3 step 0): the declared list travels with the record; --accept reads it

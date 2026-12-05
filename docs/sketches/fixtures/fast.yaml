@@ -278,3 +278,15 @@ fast:
   - K7R-B1
   - PGAP-Z
   - PGAP-B
+  # 1.6 (c) (The Engineer): least-time Z and B of the S5-1 to S5-4 and ALLOC families (s5_fixtures.py; times from the
+  # 1.6 (c) live-code run, research/sean/cr_scratch/step1.6_engineer_redfirst.md section 3).
+  - S5-1-Z
+  - S5-1-B1
+  - S5-2-Z
+  - S5-2-B1
+  - S5-3-Z
+  - S5-3-B1
+  - S5-4-Z
+  - S5-4-B1
+  - ALLOC-Z
+  - ALLOC-B1
