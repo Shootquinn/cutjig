@@ -33,8 +33,13 @@ def _checks_s6():
 # ---------------------------------------------------------------- continuity lint
 
 def _drop(spec, ch, pred):
+    """Copy of spec with the links of chain ch matching pred removed; a predicate that matches no link raises (2.L L9,
+    Software Engineer 2.L FIX 7 (b): a dead plant errors and cannot pass silently)."""
     s = copy.deepcopy(spec)
-    s["chains"][ch] = [l for l in s["chains"][ch] if not pred(l)]
+    keep = [l for l in s["chains"][ch] if not pred(l)]
+    if len(keep) == len(s["chains"][ch]):
+        raise ValueError(f"_drop: no link of chain {ch} matches the plant predicate")
+    s["chains"][ch] = keep
     return s
 
 
@@ -58,9 +63,13 @@ def lint_b2():
 
 
 def lint_b3():
-    """LINT-B3: lateral moment branch ends at frame_upper_c (its to-ground link frame_upper_c|base_frame and closes_on
-    removed; the anchor segment is four S3 record links since the 1.5 (c) fix pass, Systems Engineer FIX 4)."""
-    s = _drop(load_spec(S6_SPEC), "lateral", lambda l: l.get("branch") == "moment" and l["pair"] == ["frame_upper_c", "base_frame"])
+    """LINT-B3: lateral moment branch stops one link short of ground (its to-ground link and closes_on removed; the anchor
+    segment is four S3 record links since the 1.5 (c) fix pass, Systems Engineer FIX 4). 2.L L9 (Software Engineer 2.L
+    FIX 7 (a)): the to-ground link is read from the spec, the moment-branch link whose pair[1] is the branch's closes_on
+    (foot_bolt_c|base_frame since the 2.R R1 foot chain)."""
+    sp = load_spec(S6_SPEC)
+    ground = next(l.get("closes_on") for l in sp["chains"]["lateral"] if l.get("branch") == "moment" and l.get("closes_on"))
+    s = _drop(sp, "lateral", lambda l: l.get("branch") == "moment" and l["pair"][1] == ground)
     for l in s["chains"]["lateral"]:
         if l.get("branch") == "moment":
             l.pop("closes_on", None)

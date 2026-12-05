@@ -1,7 +1,7 @@
 {
  "sketch": "s3",
  "rev": 14,
- "timestamp": "2026-12-04T20:42:55",
+ "timestamp": "2026-12-04T22:52:01",
  "spec": "s3_spec.yaml",
  "spec_status": "1.5 (c) red-first by The Engineer, 2026-11-30 (research/sean/cr_scratch/step1.5_engineer_redfirst.md: hold callout and F_stall header text, Systems Engineer P2f2 N7); 1.5 P2f2 residual pass by The Engineer, 2026-11-30 (research/sean/cr_scratch/step1.5_engineer_spec_fixes2.md: W 71.32 kg on the Designer R1 hanger and stabilizer, Tr14x3 nut D24, KM 0 locknut, home switches at screw angle - 11 deg, S3-2 cap-key check, lift_pullout, Tr12x3 and cut-case text replaced); 1.5 (b) edits for S3 r10, sign-off due (Designer part list, Loftsman, Systems Engineer load table and chains): load table without the cut case, S3-1 on stall_down, S3-3 local segment (Design Note 37 A3, A4, A8, A9, B1, C2); history: accepted at S3 r7 (Sean M2 2026-11-26, 'Apply fixes as r7, accept'; Design Notes 13; --accept s3 --rev 7 at 1.3 ORCH-B); signed by The Designer (part list) and The Loftsman at 1.3 (b) P2f2. History: 1.3 (b), The Engineer, 2026-11-26; P2f fix pass (Designer FIX 1 to 6, Loftsman FIX 1 to 6, orchestrator rulings); P2f2 (Designer re-sign FIX A to D, Loftsman FIX 8; nut shoulder screws per the revised orchestrator ruling), research/sean/cr_scratch/step1.3_engineer_spec_fixes.md; 1.3 P6 edits (a), (e), (f), step1.3_engineer_draw_r1.md; 1.3 (h) r2 edits for Designer re-sign (chain link kinds and the base-route reroute TP1.3-10, not_drawn omit fields TP1.3-12, plan_axes arc TP1.3-13, screw_c root lines TP1.3-15, lever u expressions TP1.3-19), step1.3_engineer_revision_r2.md; 1.3 (h) r6 edits (labels print computed loads; nut station labels with z_S from the stack; load_comp_c leader on the arrow shaft); 1.3 (h) r5 edits (load_comp_c cases label M1 S3 r4 F1, hold label lead angle from stall.lead_angle N5, label anchors DR4-1); 1.3 (h) r4 edits (span_lt label text M1 S3 r3 F1, hatch_alt '||'); 1.3 (h) r3 edits (Designer r2 values picks 2, 3 (offset per orchestrator ruling u -110), 4 ('--' per orchestrator ruling), 5, 7, 8, 9; Loftsman LF1.3-10; Topologist R2-5), step1.3_engineer_revision_r3.md",
  "script": "s3_jackscrew_section.py",
@@ -9,7 +9,7 @@
  "frame": "z_S = z_A + jig.datum_a_above_floor",
  "files_sha256": {
   "params.yaml": "9469288a75c2dc57536e2a37f4e18db32e5da2a10d3bf8139cedfe006811c7b7",
-  "proposed_params.yaml": "dfca485fc2dcb4cfe08ba9ed83a453ff16d66f0c81b2c076c997b0223d254130"
+  "proposed_params.yaml": "557fdc7c3c24e6e6e2f19936af5abc130ab6c96acf929a5b43439a40d9e9c6ea"
  },
  "keys_read": {
   "base.column_notch": {
@@ -2532,7 +2532,7 @@
   {
    "id": "K2",
    "result": "pass",
-   "reason": "710 spec keys resolve; 608 overlay leaves sourced, legal status, no shadow; 91 expr leaves agree within 0.05",
+   "reason": "710 spec keys resolve; 609 overlay leaves sourced, legal status, no shadow; 91 expr leaves agree within 0.05",
    "measured": 0,
    "threshold": 0,
    "n_issues": 0,
@@ -49109,7 +49109,7 @@
  "deps": {
   "spec": {
    "path": "s3_spec.yaml",
-   "sha256": "6c9506267a6f22ee73ff6325c384c5dcbd9c6b2795d20266e341b71e21071d37"
+   "sha256": "e766bb3b949396c1b71d80c97f7ec68c83b528245979390a6557390f9765f54c"
   },
   "script": {
    "path": "s3_jackscrew_section.py",
@@ -49122,7 +49122,7 @@
    },
    {
     "path": "s2_spec.yaml",
-    "sha256": "cd0ff510f394e2299d061f40c842e29431c9e164994eb399b064c7e4563f9e11"
+    "sha256": "a05637cade7f9f239bf58a9905dd2c4bd6b5ce93f3df122700a4d80da03f2d29"
    },
    {
     "path": "s4_spec.yaml",

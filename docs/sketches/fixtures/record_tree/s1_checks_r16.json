@@ -1,7 +1,7 @@
 {
  "sketch": "s1",
  "rev": 16,
- "timestamp": "2026-12-04T20:39:57",
+ "timestamp": "2026-12-04T22:55:18",
  "spec": "s1_spec.yaml",
  "spec_status": "1.5 (c) red-first by The Engineer, 2026-11-30 (research/sean/cr_scratch/step1.5_engineer_redfirst.md: box tie ring rows top_tie_plate and tie_post_x (Designer P2f2 R5), screw shape text (Systems Engineer P2f2 N7)); 1.5 (b) edits for S1 r11, sign-off due (Designer part list, Loftsman placement): upper assembly under Quinn 12.1 configuration (A) (Design Note 37); history: signed (Designer, Loftsman; pose table confirmed by Sean 2026-11-25); r8 edits at 1.3 P6 under the orchestrator-named exceptions (a) to (f)",
  "script": "s1_side_poses.py",
@@ -9,7 +9,7 @@
  "frame": "z_S = z_A + jig.datum_a_above_floor",
  "files_sha256": {
   "params.yaml": "9469288a75c2dc57536e2a37f4e18db32e5da2a10d3bf8139cedfe006811c7b7",
-  "proposed_params.yaml": "dfca485fc2dcb4cfe08ba9ed83a453ff16d66f0c81b2c076c997b0223d254130"
+  "proposed_params.yaml": "557fdc7c3c24e6e6e2f19936af5abc130ab6c96acf929a5b43439a40d9e9c6ea"
  },
  "keys_read": {
   "base.plate_thickness": {
@@ -2047,7 +2047,7 @@
   {
    "id": "K2",
    "result": "pass",
-   "reason": "853 spec keys resolve; 608 overlay leaves sourced, legal status, no shadow; 91 expr leaves agree within 0.05",
+   "reason": "853 spec keys resolve; 609 overlay leaves sourced, legal status, no shadow; 91 expr leaves agree within 0.05",
    "measured": 0,
    "threshold": 0,
    "n_issues": 0,

@@ -432,11 +432,11 @@ def _reported_items(ctx, rows, toe, lm, lm_d):
 _ABS = ("absent", "red (absent, fail-closed; content evidence run 1, S2-x B fixtures 1.2 (c))")
 _ABS_K = ("absent", "red (absent, fail-closed; content evidence run 1)")
 STUB_EXPECT = {"guard": ["K1", "K2", "K3", "K5", "X1"],
-               "red": ["K4", "K6", "K7", "K8", "K9", "S2-1", "S2-2", "S2-3", "S2-4", "S2-5a", "S2-5b", "S2-6", "S2-7", "S2-8", "S2-9", "S2-10", "S2-11"]}
+               "red": ["K4", "K6", "K7", "K8", "K9", "S2-1", "S2-2", "S2-3", "S2-4", "S2-5a", "S2-5b", "S2-6", "S2-7", "S2-8", "S2-10", "S2-11"]}
 STUB_CAUSE = {"K6": _ABS_K, "K7": _ABS_K, "K8": _ABS_K,
               **{k: _ABS for k in ("S2-1", "S2-2", "S2-3", "S2-4", "S2-5a", "S2-5b", "S2-6", "S2-7", "S2-8", "S2-10", "S2-11")}}
 SOURCES = {
-    "S2-8": "Design Note 48 item (3) (M6 tool access); Designer 2.L L0 2 (3), L0b 1.5; every reading of the DECLARED hole layout (2.L L3, Loftsman FIX 1); bolt sizes ASSUMED (user cell data replaces)",
+    "S2-8": "Design Note 48 item (3) (M6 tool access); Designer 2.L L0 2 (3), L0b 1.5; every reading of the DECLARED hole layout (2.L L3, Loftsman FIX 1); bolt sizes ASSUMED (user cell data replaces); free end with the carrier unbolted (Design Note 50 addendum 2 (c), Loftsman 2.L FIX LF2L-C1)",
     "S2-11": "Design Note 48 item (1) (the end spacers the beam needs to flex); premise Designer 2.L L2d 3 F1 to F10; Topologist 2.L FIX 3; F11 to F13 carrier holes (Topologist 2.L re-check FIX 1, M4 pattern Designer 2.L L6d 1)",
     "S2-10": "Design Note 48 addendum D3 A (box on the base); Designer 2.L L0 2 (4); loadcell.box, box_xy DECLARED / ASSUMED; tray outline tray.*_jig (Designer 2.L L5d 2)",
     "S2-7": "Design Note 46 D5 B (three pads); Designer 2.R R0 1.1 (azimuth rule, DERIVED); premise of 'closes by geometry' (Step 2 R2-10)",
@@ -497,7 +497,13 @@ def s2_8(ctx):
     s at loadcell.hole_from_end from each end, the hole |t| at every reading of the DECLARED layout: the cell centre line
     and the pair loadcell.hole_across apart across the width (centre line -+ hole_across / 2); the rows an end's columns
     meet depend on the end only (read once per end). No row of the spec (moving rows at the swap pose) may overlap a column
-    in plan where their z bands meet (overlap <= TOL_AREA)."""
+    in plan where their z bands meet (overlap <= TOL_AREA).
+    2.L L9 (Design Note 50 addendum 2 (c), Loftsman 2.L FIX LF2L-C1): the 4 x M4 carrier-bolt heads (no drawn row) are read
+    from loadcell.carrier_bolt_s, _z, _head and web_t: a head is a cylinder of axis t on the web face (|t| web_t[1] to
+    + head height), and its intrusion into each free-end column is the column radius less the plan distance to the head's
+    s x t box at the head's half-width inside the column z band. The free end is tested with the carrier unbolted from the
+    anchor block (config free_end_carrier: unbolted, the assembly order): the heads are out and are reported as the
+    premise. Any other value (or none) makes each intrusion an issue."""
     c = _cfg(ctx, "S2-8")
     P = ctx.P
     pose = c["pose"]
@@ -510,8 +516,27 @@ def s2_8(ctx):
     zs = lambda z: check_stack.to_shop_floor(z, P)  # noqa: E731
     ends = {"fixed": ([g("loadcell.s_out") - h for h in g("loadcell.hole_from_end")], zs(g("loadcell.seat_shelf_z")[0] - Lf - k), zs(g("loadcell.seat_shelf_z")[0])),
             "free": ([g("loadcell.s_in") + h for h in g("loadcell.hole_from_end")], zs(g("loadcell.foot_z")[1]), zs(g("loadcell.foot_z")[1] + Lfree + k))}
-    issues, n, least = [], 0, {}
+    hk, hh = g("loadcell.carrier_bolt_head")
+    ht0 = g("loadcell.web_t")[1]
+    heads = [(g("jackscrew.pitch_radius") + sg * g("loadcell.carrier_bolt_s"), zh) for sg in (-1, 1) for zh in g("loadcell.carrier_bolt_z")]
+    unbolted = c.get("free_end_carrier") == "unbolted"
+    issues, n, least, hd = [], 0, {}, []
     for end, (ss, z0, z1) in ends.items():
+        if end == "free":
+            for letter in c["screws"]:
+                for s in ss:
+                    for t in ts:
+                        for sh, zh in heads:
+                            dz = max(zs(zh) - z1, 0.0, z0 - zs(zh))
+                            if dz >= hk / 2:
+                                continue
+                            hs = math.sqrt((hk / 2) ** 2 - dz ** 2)
+                            dd = math.hypot(max(sh - hs - s, 0.0, s - sh - hs), max(ht0 - t, 0.0, t - ht0 - hh))
+                            if D / 2 - dd > sc.TOL_C:
+                                hd.append(D / 2 - dd)
+                                if not unbolted:
+                                    issues.append(f"{letter} free end, M4 carrier-bolt head at s {sh:g}, z_A {zh:g} stands {D / 2 - dd:.2f} "
+                                                  f"inside the M6 access column D{D:g} at s {s:g}, |t| {t:g} (carrier bolted)")
         rows = [(fid, pcs, sc.bbox(pcs)) for fid, pcs in _lc_rows_at(ctx, pose, z0, z1)]
         for letter in c["screws"]:
             for s in ss:
@@ -523,7 +548,8 @@ def s2_8(ctx):
                         # 2.L L7 (Software Engineer 2.L re-check FIX 6): exact prune. The box gap is a lower bound of the plan
                         # distance; a row whose box gap exceeds the end's current least (and D / 2 + TOL_C, so it cannot overlap)
                         # changes neither the issues nor the least
-                        gap = math.hypot(max(bb[0] - cx, 0.0, cx - bb[1]), max(bb[2] - cy, 0.0, cy - bb[3])) - D / 2
+                        # 2.L L9 (Software Engineer 2.L NOTE N11): the gap uses the drawn (circumscribed) column radius
+                        gap = math.hypot(max(bb[0] - cx, 0.0, cx - bb[1]), max(bb[2] - cy, 0.0, cy - bb[3])) - D / 2 / math.cos(math.pi / sc.PLAN_NGON)
                         if end in least and gap > least[end] and gap > sc.TOL_C:
                             continue
                         a = sum(sc.overlap_area(col, q) for q in pcs if len(q) >= 3)
@@ -534,7 +560,9 @@ def s2_8(ctx):
     return sc.result("S2-8", not issues, sc._summ(issues) if issues else
                      f"{n} M6 access columns clear at {pose} (fixed end below the shelf, free end above the foot; hole |t| "
                      f"{', '.join(f'{t:g}' for t in ts)}: centre line and the pair loadcell.hole_across apart), least plan distance "
-                     f"fixed {least.get('fixed', 0):.2f}, free {least.get('free', 0):.2f} mm",
+                     f"fixed {least.get('fixed', 0):.2f}, free {least.get('free', 0):.2f} mm; free end with the carrier unbolted from "
+                     f"the anchor block (assembly order, Design Note 50 addendum 2 (c)): {len(hd)} M4 carrier-bolt head intrusion(s), "
+                     f"up to {max(hd, default=0):.2f} mm, out with the 4 x M4",
                      measured=len(issues), threshold=0, n_issues=len(issues))
 
 

@@ -7,7 +7,9 @@ load-cell senses (Topologist 2.L FIX 2) and HDEP-B4 (depth clause (iv), Topologi
 2.L L7 (The Engineer, research/sean/cr_scratch/step2_engineer_loadcell_m2l.md): the S2-9 builders and route helpers
 retired with the cable routes (Design Note 50 (b)); S2-11-B5 to B8 (orchestrator A.4: the branches F2, F4, F7, F8 with
 no B), S2-11-B9 to B11 (carrier-hole clauses F11 to F13, Topologist 2.L re-check FIX 1 on the Designer 2.L L6d M4
-pattern), S2-10-B4, B5 (tray-band branch on the Designer 2.L L5d outline)."""
+pattern), S2-10-B4, B5 (tray-band branch on the Designer 2.L L5d outline).
+2.L L9 (The Engineer, research/sean/cr_scratch/step2_engineer_loadcell_final.md): S2-8-B3 (carrier-bolt heads with the
+assembly-order premise withdrawn, Design Note 50 addendum 2 (c))."""
 import sys
 from pathlib import Path
 
@@ -33,6 +35,15 @@ def s2_8_free():
     """S2-8 B2 (Software Engineer 2.L FIX 1 (b)): carrier web to |t| 23 to 45 (loadcell.web_t [23, 45]): the web over the
     free-end M6 columns (|t| 39.5 to 54.5 readings), every screw."""
     return _builders()._s2_ctx(values={"loadcell.web_t": [23, 45]})
+
+
+def s2_8_bolted():
+    """S2-8 B3 (2.L L9, Design Note 50 addendum 2 (c), Loftsman 2.L FIX LF2L-C1): the assembly-order premise withdrawn
+    (s2_checks S2-8 free_end_carrier: bolted): the inner M4 carrier-bolt heads stand in the free-end M6 column at s 186,
+    |t| 39.5, two heads per screw."""
+    def mut(s):
+        s["s2_checks"]["S2-8"]["free_end_carrier"] = "bolted"
+    return _builders()._s2_ctx(spec_mut=mut)
 
 
 def s2_10_slot():

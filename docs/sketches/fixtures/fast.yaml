@@ -32,6 +32,7 @@ full_only:   # P6j-swe 1: families whose least-time Z and B exceed 60 control-se
   SUBNOTE: "P9r3b: least-time Z a live S3 and S4 script build (SUBNOTE-Z 99.4 s at 12 jobs), B a live S4 build (SUBNOTE-B2 22.1 s after the cache, 98.7 s for SUBNOTE-B)"
   SIDEXT: "P9r4: least-time Z a live S1 script build"
   SIDEHID: "2.R R4: least-time Z two live S1 pose builds by s1_side_poses"
+  S6-VERD: "2.L L9 (Software Engineer 2.L N13, Design Note 50 addendum 2 (e)): least-time Z 71.4 s at 12 jobs (faithful S6 build); the 2.R selection rule picks it for any S6 input and runs of record carry it"
 full_only_smoke:   # orchestrator ruling (P9b brief, 1.5 (h)): smoke controls run at the runs of record only
   S4-FULL: "long pole of --fast after P9i-swe 2 (159.1 s at 12 jobs, 204.2 s wall against 180 s); S4 drawing changes select it by family"
 fast:
@@ -178,8 +179,6 @@ fast:
   - FACE-B
   - K5ADM-Z
   - K5ADM-B2
-  - S6-VERD
-  - S6-VERD-B
   - PLANCVX-Z
   - PLANCVX-B
   - PHC-Z

@@ -1,7 +1,7 @@
 {
  "sketch": "s2",
  "rev": 16,
- "timestamp": "2026-12-04T20:14:02",
+ "timestamp": "2026-12-04T22:57:02",
  "spec": "s2_spec.yaml",
  "spec_status": "1.5 (c) red-first by The Engineer, 2026-11-30 (research/sean/cr_scratch/step1.5_engineer_redfirst.md: box tie ring rows top_tie_plate and tie_post_x (Designer P2f2 R5)); 1.5 (b) edits for S2 r12, sign-off due (Designer part list, Loftsman placement): lobed ring, support boxes, both pinion sets, NEMA 17s, bevels, stabilizer ring, rails on tied members, descent pad at theta 176 (Design Note 37 addendum after P2r); history: signed (Designer, Loftsman 1.2 (b), with re-check sections; step1.2_designer_spec_signoff.md, step1.2_loftsman_spec_signoff.md); 1.2 (c) gear section field added for the plan annulus (signed at (c) by the Loftsman, Designer, Topologist and Software Engineer after P5f); 1.2 (h) r2 edits (gear ticks and shape text, label_theta, reference rows, F6 label text, pinion|gear_hub G 3, S2-5b over moves: true) re-checked by the Loftsman and the Topologist; r3 edits (tick toe pinion.r_toe 96.54 per Design Notes 29, plan_style: stand_in on the ties) signed by the Designer (sign-off r3); r4 edits (outline_matches on base_plate, stand_in_owner on the ties, label_side left on descent_stop) signed by the Designer (sign-off r4); r5 edit (label_theta 150 on descent_stop, Designer sign-off r4 FIX D4-1; step1.2_engineer_revision_r5.md); 1.3 P1Rf: reported_items (Designer P1Rd section 5) and label suffixes on drill_head and descent_stop (Designer P1Rd FIX D2)",
  "script": "s2_plan.py",
@@ -9,7 +9,7 @@
  "frame": "z_S = z_A + jig.datum_a_above_floor",
  "files_sha256": {
   "params.yaml": "9469288a75c2dc57536e2a37f4e18db32e5da2a10d3bf8139cedfe006811c7b7",
-  "proposed_params.yaml": "dfca485fc2dcb4cfe08ba9ed83a453ff16d66f0c81b2c076c997b0223d254130"
+  "proposed_params.yaml": "557fdc7c3c24e6e6e2f19936af5abc130ab6c96acf929a5b43439a40d9e9c6ea"
  },
  "keys_read": {
   "base.column_notch": {
@@ -941,6 +941,14 @@
    "value": [
     3.3,
     13
+   ],
+   "origin": "overlay",
+   "status": "ASSUMED"
+  },
+  "loadcell.carrier_bolt_head": {
+   "value": [
+    7,
+    2.8
    ],
    "origin": "overlay",
    "status": "ASSUMED"
@@ -1910,7 +1918,7 @@
   {
    "id": "K2",
    "result": "pass",
-   "reason": "999 spec keys resolve; 608 overlay leaves sourced, legal status, no shadow; 91 expr leaves agree within 0.05",
+   "reason": "999 spec keys resolve; 609 overlay leaves sourced, legal status, no shadow; 91 expr leaves agree within 0.05",
    "measured": 0,
    "threshold": 0,
    "n_issues": 0,
@@ -346342,14 +346350,14 @@
   {
    "id": "S2-8",
    "result": "pass",
-   "reason": "36 M6 access columns clear at load (fixed end below the shelf, free end above the foot; hole |t| 39.5, 47, 54.5: centre line and the pair loadcell.hole_across apart), least plan distance fixed 2.00, free 1.50 mm",
+   "reason": "36 M6 access columns clear at load (fixed end below the shelf, free end above the foot; hole |t| 39.5, 47, 54.5: centre line and the pair loadcell.hole_across apart), least plan distance fixed 2.00, free 1.50 mm; free end with the carrier unbolted from the anchor block (assembly order, Design Note 50 addendum 2 (c)): 6 M4 carrier-bolt head intrusion(s), up to 1.17 mm, out with the 4 x M4",
    "measured": 0,
    "threshold": 0,
    "n_issues": 0,
    "cause": null,
    "z_result": "not run at 1.0 (Z fixture from the signed spec, 1.1)",
    "b_result": "not run at 1.0 (B fixture from the signed spec, 1.1)",
-   "source": "Design Note 48 item (3) (M6 tool access); Designer 2.L L0 2 (3), L0b 1.5; every reading of the DECLARED hole layout (2.L L3, Loftsman FIX 1); bolt sizes ASSUMED (user cell data replaces)"
+   "source": "Design Note 48 item (3) (M6 tool access); Designer 2.L L0 2 (3), L0b 1.5; every reading of the DECLARED hole layout (2.L L3, Loftsman FIX 1); bolt sizes ASSUMED (user cell data replaces); free end with the carrier unbolted (Design Note 50 addendum 2 (c), Loftsman 2.L FIX LF2L-C1)"
   },
   {
    "id": "S2-10",
@@ -346598,7 +346606,7 @@
  "deps": {
   "spec": {
    "path": "s2_spec.yaml",
-   "sha256": "cd0ff510f394e2299d061f40c842e29431c9e164994eb399b064c7e4563f9e11"
+   "sha256": "a05637cade7f9f239bf58a9905dd2c4bd6b5ce93f3df122700a4d80da03f2d29"
   },
   "script": {
    "path": "s2_plan.py",
