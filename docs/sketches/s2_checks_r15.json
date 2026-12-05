@@ -245403,5 +245403,6 @@
   ]
  },
  "accepted_note": "Design Note 49 (d), STOP M2-R 2026-12-04",
- "accepted_at": "2026-12-04T02:44:55"
+ "accepted_at": "2026-12-04T02:44:55",
+ "superseded_by": 16
 }

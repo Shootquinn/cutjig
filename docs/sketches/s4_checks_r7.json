@@ -4736,5 +4736,6 @@
   "certifiers": []
  },
  "accepted_note": "Design Note 49 (d), STOP M2-R 2026-12-04",
- "accepted_at": "2026-12-04T02:48:21"
+ "accepted_at": "2026-12-04T02:48:21",
+ "superseded_by": 8
 }
