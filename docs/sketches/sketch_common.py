@@ -55,7 +55,7 @@ VIEW_LABELS = {"side_xz": ("x (mm)", "z (mm)"), "section_xz": ("x (mm)", "z (mm)
                "plan_xy": ("x (mm)", "y (mm)"), "stock": ("length (mm)", "bar (mm)")}
 FIGSIZE = {"plan_xy": (10, 10), "section_yz": (20, 30)}   # 1.3 (h) r3: section_yz per Designer r2 pick 1 (M1 S3 r1 F1, option A, about 2.45 px/mm)
 FIGSIZE_DEFAULT = (14, 10)
-FIGSIZE_SKETCH = {"s1": {"side_xz": (14, 30)}, "s2": {"plan_xy": (13, 13)}, "s3": {"section_yz": (20, 44)}, "s4": {"section_yz": (44, 38)}}   # 1.5 (d) P6c (Designer P6j-des 1.9, 1.10; s3 P6d, P6k-des 1): per sketch,
+FIGSIZE_SKETCH = {"s1": {"side_xz": (14, 30)}, "s2": {"plan_xy": (13, 13)}, "s3": {"section_yz": (20, 44)}, "s4": {"section_yz": (44, 38)}, "s5": {"stock": (14, 20)}}   # 1.6 (d) s5: Designer 1.6 (c) re-sign FIX 1 (ASSUMED; research/sean/cr_scratch/step1.6_designer_resign.md); 1.5 (d) P6c (Designer P6j-des 1.9, 1.10; s3 P6d, P6k-des 1): per sketch,
 # read through setup_figure(layout=<sketch>); record scripts and fixture drawers call setup_figure without it and keep FIGSIZE
 
 
@@ -133,7 +133,7 @@ INSET_RECT = (0.60, 0.50, 0.36, 0.42)   # figure fraction (left, bottom, width, 
 FIGURE_LAYOUTS = {"s4": {"section": (0.03, 0.04, 0.42, 0.92), "detail_d": (0.64, 0.04, 0.33, 0.92)},   # P6l-des: detail D right of the main label column
                   "s6": {"section": (0.04, 0.73, 0.78, 0.25), "section_full": (0.04, 0.04, 0.56, 0.62),
                          "inset_plan": (0.70, 0.36, 0.26, 0.26), "detail_t": (0.70, 0.13, 0.22, 0.16)},
-                  "s5": {"main": (0.05, 0.42, 0.92, 0.52), "bought_table": (0.05, 0.03, 0.92, 0.33)}}   # H-S5-2 (1.6 (c), Software Engineer ruling): bars across the top, the bought-stock table full width below (ASSUMED; rectangles to the Designer)   # P9b (Designer r2 inputs F7): detail T under the plan inset   # 1.5 (d) P6c (Designer P6j-des 1.4): no white band, close-up 0.78 wide;   # 1.5 (d) P6b (Designer P6i-des 3.7): close-up across the width, notes under it, Axes 2 and the inset in the lower band
+                  "s5": {"main": (0.08, 0.42, 0.88, 0.55), "bought_table": (0.04, 0.02, 0.92, 0.32)}}   # H-S5-2 (1.6 (c), Software Engineer ruling): bars across the top, the bought-stock table full width below; rectangles Designer 1.6 (c) re-sign FIX 1 (ASSUMED)   # P9b (Designer r2 inputs F7): detail T under the plan inset   # 1.5 (d) P6c (Designer P6j-des 1.4): no white band, close-up 0.78 wide;   # 1.5 (d) P6b (Designer P6i-des 3.7): close-up across the width, notes under it, Axes 2 and the inset in the lower band
 
 
 def main_axes_id(view):
