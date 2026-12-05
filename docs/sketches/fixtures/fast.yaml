@@ -290,3 +290,6 @@ fast:
   - S5-4-B1
   - ALLOC-Z
   - ALLOC-B1
+  # 1.6 (h) r2 (The Engineer): S5-5 least-time Z and B (live s5_stock_map.py builds, about 10 s each alone).
+  - S5-5-Z
+  - S5-5-B1

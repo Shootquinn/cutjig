@@ -408,3 +408,98 @@ def k3_t_z():
 def k3_t_b():
     """The table Axes at INSET_RECT (no s5 layout), over the bars."""
     return s5_ctx(layout=None)
+
+
+# ---------------------------------------------------------------- S5-5: label layout on the script drawing (1.6 (h) r2)
+# M1 s5r1 F1 to F3 (docs/sketches/wip/s5_visual_gate_r1.md) as a predicate (rule (h)). Z is the live s5_stock_map.py
+# build; each B plants the r1 error on that build (B1 F1, B2 and B3 F2, B4 F3).
+
+def _script():
+    cs = _cs(required=False)
+    if cs is not None:
+        return cs.load_module(SK / "s5_stock_map.py", "s5_script")
+    import s5_stock_map
+    return s5_stock_map
+
+
+def s5_script_ctx():
+    P = Params()
+    spec = load_spec(S5_SPEC)
+    stack = check_stack.evaluate_spec(P, spec)
+    script = SK / "s5_stock_map.py"
+    figs = _script().build(P, spec, stack)
+    ctx = sc.Ctx(P=P, spec=spec, figs=figs, stack=stack, view=spec["view"], script_paths=[script],
+                 overlay_path=P.overlay_path, check_stack_path=SK / "check_stack.py")
+    ctx.records_dir = SK
+    return ctx
+
+
+def _text(ax, gid):
+    return next(t for t in ax.texts if t.get_gid() == gid)
+
+
+def _bar_y(ctx, rid):
+    ax = _main_ax(ctx)
+    a = next(p for p in ax.patches if p.get_gid() == rid)
+    return a.get_y(), a.get_width(), a.get_height()
+
+
+def s5_5_z():
+    """The live s5_stock_map.py build (r2)."""
+    return s5_script_ctx()
+
+
+def s5_5_b1():
+    """F1 (r1): the rail_1 leader ends on the fill top edge, a quarter of profile.height inside oh_644_1, from the right."""
+    ctx = s5_script_ctx()
+    ax = _main_ax(ctx)
+    P = ctx.P
+    yb, L, h = _bar_y(ctx, "oh_644_1")
+    t = _text(ax, "label:seg_base_frame_rail_1")
+    t.xy = (L - L / 2 / 2 / 2, yb + h - P.get("profile.height") / 2 / 2)
+    return ctx
+
+
+def s5_5_b2():
+    """F2 (r1): the kerf label right under the arm label, its box touching the arm block (paragraph spacing)."""
+    ctx = s5_script_ctx()
+    ax = _main_ax(ctx)
+    fig = ax.figure
+    r = fig.canvas.get_renderer()
+    arm = _text(ax, "label:seg_bracket_guide_a")
+    kerf = _text(ax, "label:callout_kerf")
+    inv = ax.transData.inverted()
+    for t in (arm, kerf):
+        t.update_positions(r)
+    from matplotlib.text import Text
+    ea = inv.transform(Text.get_window_extent(arm, r))
+    ek = inv.transform(Text.get_window_extent(kerf, r))
+    x, y = kerf.get_position()
+    kerf.set_position((x, y + (ea[0][1] - ek[1][1])))
+    return ctx
+
+
+def s5_5_b3():
+    """F2 (r1): the callout leader ends at the bar's bottom-left corner, x 0, where there is no cut."""
+    ctx = s5_script_ctx()
+    ax = _main_ax(ctx)
+    ln = next(l_ for l_ in ax.lines if l_.get_gid() == "callout_kerf")
+    xs, ys = list(ln.get_xdata()), list(ln.get_ydata())
+    xs[0] = 0.0
+    xs[1] = 0.0
+    ln.set_data(xs, ys)
+    return ctx
+
+
+def s5_5_b4():
+    """F3 (r1): the key note wrapped by the r1 rule (room to the right spine, no clearance)."""
+    ctx = s5_script_ctx()
+    ax = _main_ax(ctx)
+    mod = _script()
+    r = ax.figure.canvas.get_renderer()
+    t = _text(ax, "note:key")
+    room = ax.get_window_extent(r).x1 - ax.transData.transform([(0, 0)])[0][0]
+    t.set_text(t.raw)
+    w = t.get_window_extent(r).width
+    t.set_text(mod.wrap(t.raw, int(len(t.raw) * room / w) - 1))
+    return ctx

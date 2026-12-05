@@ -6,9 +6,10 @@ to scale), in stock.on_hand order, longest at the top, at pitch stock_figure.bar
 when a piece is cut from it, grey when unused); a piece cut from it is a filled segment (orange when its allocation entry
 carries a simpler-stock flag), the leftover is hatched "//", the rip offcut is cross-hatched, the saw cuts are ticks at
 the kerf centres (sub-artist <bar>:ticks) and the kerf callout is drawn in the own-artist form, one end on the bar it
-names (Designer 1.6 (a) section 6; re-sign NOTE: allocated solid, leftover hatched, unused outline). Labels are plain
-texts (gid label:<id>) right of their bar, printed from the keys by sketch_common.label_text; offsets are px at the saved
-scale (rule (l) text clearance sketch_common.TEXT_LABEL_CLEAR_PX), converted to mm once the Axes limits are set.
+names (Designer 1.6 (a) section 6; re-sign NOTE: allocated solid, leftover hatched, unused outline). Labels are leader
+annotations (gid label:<id>) printed from the keys by sketch_common.label_text, laid out per place_labels (1.6 (h) r2,
+S5-5); offsets are px at the saved scale (rule (l) text clearance sketch_common.TEXT_LABEL_CLEAR_PX), converted to mm
+once the Axes limits are set.
 
 Axes bought_table (spec inset, table: true): one text row per spec bought_table entry (gid note:bought_table:<id>):
 part, stock, qty (the count of allocation entries naming the row, never a literal), finished size (size_text, every
@@ -34,6 +35,7 @@ import sketch_common as sc  # noqa: E402
 from sketch_loader import Params, load_spec, output_path  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
+from matplotlib.text import Text  # noqa: E402
 
 MAIN = "main"
 TABLE = "bought_table"
@@ -132,92 +134,106 @@ def annotate(ax, P, spec, row, xy, xyt, ha, text=None, first_line=False):
 
 
 def place_labels(ax, P, spec, y, bars, pitch, h, inset, segs):
-    """Leaders end on an edge of their row that no other row's line runs along (K4 (p), (q)). Whole bars: the bar label
-    left of x 0, its leader ending on the bar's left edge in the open quarter above the piece; the piece label right of
-    the bar, its leader ending on the piece's top edge from above. The bar a callout names (the cut bar): its bar label
-    right of the bar at the top of its band, ending on the bar's top edge over the leftover; the leftover label below
-    it, ending on the leftover's top edge; the rows at its left end (arm, rip offcut) labelled left of x 0 at their
-    level; the kerf label at the end of the callout leader in the gap above the bar (own-artist form, one end on the
-    bar's top edge at the first kerf). Offsets are px at the saved scale (rule (l) clearance TEXT_LABEL_CLEAR_PX; pad,
-    two of them). Returns the artists placed (texts and the callout leader)."""
+    """Leaders end on an edge of their row from outside the bar (S5-5 (a), M1 s5r1 F1); a piece label's leader ends on an
+    edge the piece shares with its bar, which the spec's label_with makes the piece's own ink for K4 (p). Whole bars: the
+    bar label left of x 0, its leader ending on the bar's left edge in the open quarter above the piece; the piece label
+    right of the bar, a level leader ending on the piece's right end. The cut bar (the bar a callout names): its bar label
+    right of the bar, its leader ending on the bar's right edge in the open quarter; the leftover label right of the bar,
+    a level leader ending on the leftover's right end; the rows at its left end (arm, rip offcut) labelled left of x 0,
+    ending on their left edges; the kerf label left of x 0 below the arm label, at the end of the callout leader, which
+    leaves the first tick's bottom end straight down into the gap under the bar (own-artist form, S5-5 (b), F2). Label
+    texts stacked in one column sit one text line apart at least (S5-5 (b)). Offsets are px at the saved scale (rule (l)
+    clearance TEXT_LABEL_CLEAR_PX; pad, two of them). Returns the artists placed (texts and the callout leader)."""
     rows = {r["id"]: r for r in spec.get("features") or []}
     oh = P.get("stock.on_hand")
     k = px_per_mm(ax)
     pad = sc.TEXT_LABEL_CLEAR_PX * 2 / k
     clear = (sc.TEXT_LABEL_CLEAR_PX + sc.TEXT_TOL_PX * 2) / k
+    tol = sc.TEXT_TOL_PX * 2 / k
     probe = ax.text(0, 0, "30-6060 (mm)", fontsize=sc.LABEL_FONTSIZE)
     th = probe.get_window_extent(ax.figure.canvas.get_renderer()).height / 2 / k   # half a text line, mm
     probe.remove()
     gap = pitch - h
-    end = sc.NP_OTHER_MM * (1 + sc.TOL_ANCHOR) * sc.collinear_scale(ax)[1] / sc.COLLINEAR_PAPER_RUN_MM   # K4 (p), (q) end radius in data mm
     placed = []
     rnd = ax.figure.canvas.get_renderer()
     inv = ax.transData.inverted()
     claimed = []   # y intervals (mm) of texts left of x 0
 
+    def box(t):   # the text box, leader excluded (positions updated first)
+        t.update_positions(rnd)
+        e = inv.transform(Text.get_window_extent(t, rnd))
+        return e[0][1], e[1][1]
+
     def left(t):
-        e = inv.transform(t.get_window_extent(rnd))
-        claimed.append((e[0][1], e[1][1]))
+        claimed.append(box(t))
         return t
 
     def mine_of(b):
         return [r for r in rows.values() if r.get("label") and r.get("kind") in ("segment", "leftover", "offcut", "callout")
                 and r[r["kind"]]["bar_row"] == b["id"]]
 
+    def mid(lo, hi):
+        return level(ax, lo, hi, near=(lo + hi) / 2)
+
     order = sorted(bars, key=lambda b: not any(r["kind"] == "callout" for r in mine_of(b)))   # the cut bar first
     for b in order:
         L = float(oh[b["bar"]["entry"]]["length"])
         yb = y[b["id"]]
         mine = mine_of(b)
-        if any(r["kind"] == "callout" for r in mine):   # the cut bar: its bar label from the left column to its top edge
-            placed.append(left(annotate(ax, P, spec, b, (L / 2 / 2, yb + h), (-pad, yb + pitch - th / 2), "right")))
+        cut = any(r["kind"] == "callout" for r in mine)
+        y_piece = mid(yb, yb + h - inset)   # level of a full-height piece's leader (its right end)
+        if cut:   # the cut bar: right of the bar, two text lines above the leftover label (one line clear)
+            placed.append(annotate(ax, P, spec, b, (L, yb + h - inset / 2), (L + pad, y_piece + th * 2 * 2 + tol), "left"))
         else:
             lo_, hi_ = yb + h - th - clear, yb + h + th + clear
             if b.get("unused") and any(a < hi_ and c > lo_ for a, c in claimed):   # left column taken: right edge
                 placed.append(annotate(ax, P, spec, b, (L, yb + h / 2), (L + pad, yb + h), "left"))
             else:
                 placed.append(left(annotate(ax, P, spec, b, (0, yb + h - inset / 2), (-pad, yb + h), "right")))
+        arm = None
         for r in mine:
             kd = r["kind"]
             if kd == "leftover" or kd == "segment" and not r["segment"].get("height"):
                 lo = r[kd]
                 x1 = ev(P, lo.get("from", 0)) + ev(P, lo["length"] if kd == "leftover" else lo["cut"])
-                yt = yb + h if kd == "leftover" else yb + h - inset / 2
-                placed.append(annotate(ax, P, spec, r, (x1 - pad, yb + h - inset), (L + pad, yt), "left"))
-            elif kd == "segment":   # a part-height piece at the bar's left end
+                placed.append(annotate(ax, P, spec, r, (x1, y_piece), (L + pad, y_piece), "left"))
+            elif kd == "segment":   # a part-height piece at the bar's left end: a level leader to its left edge
                 x0, w = segs[r["id"]]
-                hh = ev(P, r["segment"]["height"])
+                ya = mid(yb, yb + ev(P, r["segment"]["height"]))
                 txt = sc.label_text(r, P, spec=spec)
-                top = min((yb + ev(P, o["offcut"]["z_from"]) for o in rows.values() if o.get("kind") == "offcut"
-                           and o["offcut"]["bar_row"] == b["id"]), default=yb + h)
-                ya = level(ax, yb + end, top - end, low=True)   # a level leader: (p) and (q) both hold only there
-                placed.append(left(annotate(ax, P, spec, r, (x0 + end, ya), (-pad, ya), "right",
-                                            text=wrap(txt, len(txt) / 2 - len(txt) / 2 / 2 / 2), first_line=True)))
-            elif kd == "offcut":
+                arm = left(annotate(ax, P, spec, r, (x0, ya), (-pad, ya), "right",
+                                    text=wrap(txt, len(txt) / 2 - len(txt) / 2 / 2 / 2)))
+                placed.append(arm)
+            elif kd == "offcut":   # to the rip's left edge, the text one line clear above the arm label
                 oc = r["offcut"]
                 xs = [segs[s] for s in oc["of"]]
-                x0, x1 = min(a for a, _ in xs), max(a + c for a, c in xs)
+                x0 = min(a for a, _ in xs)
                 z0, zh = ev(P, oc["z_from"]), ev(P, oc["height"])
-                yr = level(ax, yb + z0 + end, yb + z0 + zh - end, low=False)   # level leader to the rip's left edge
-                placed.append(left(annotate(ax, P, spec, r, (x0 + end, yr), (-pad, yr), "right")))
-            else:   # callout, own-artist form
+                yr = mid(yb + z0, yb + z0 + zh)
+                yt = max(yr, box(arm)[1] + th * 2 + th + tol) if arm is not None else yr
+                placed.append(left(annotate(ax, P, spec, r, (x0, yr), (-pad, yt), "right")))
+            else:   # callout, own-artist form: down from the first tick's bottom end, then left past x 0
                 xt = P.get("stockmap.arm_length") + P.get("stockmap.kerf") / 2
-                ym = yb - gap / 2   # in the gap under the bar, from the first kerf on its bottom edge
+                ym = yb - gap / 2
                 xe = -sc.TEXT_LABEL_CLEAR_PX / 2 / k
-                placed.append(sc.draw(r["id"], Line2D([xt, xt - gap / 2, xe], [yb, ym, ym], color=INK, linewidth=0.5), ax))
-                placed.append(left(annotate(ax, P, spec, r, (xe, ym), (-pad, ym - th * 2), "right")))
+                placed.append(sc.draw(r["id"], Line2D([xt, xt, xe], [yb, ym, ym], color=INK, linewidth=0.5), ax))
+                yt = min(ym, box(arm)[0] - th * 2 - th - tol) if arm is not None else ym
+                placed.append(left(annotate(ax, P, spec, r, (xe, ym), (-pad, yt), "right")))
     return placed
 
 
-def level(ax, lo, hi, low=True):
-    """The lowest (low) or highest level in [lo, hi] at least the rule (l) distance D (collinear_scale) plus one text
-    tolerance from every y gridline of ax (major and minor tick locations); else the level farthest from them."""
+def level(ax, lo, hi, low=True, near=None):
+    """The lowest (low) or highest level in [lo, hi], or the one nearest `near` when given, at least the rule (l) distance
+    D (collinear_scale) plus one text tolerance from every y gridline of ax (major and minor tick locations); else the
+    level farthest from them."""
     locs = sorted(list(ax.yaxis.get_majorticklocs()) + list(ax.yaxis.get_minorticklocs()))
     D = sc.collinear_scale(ax)[0] + sc.TEXT_TOL_PX / px_per_mm(ax)
-    edges = [lo, hi] + [g + s * D for g in locs for s in (-1, 1)]
+    edges = [lo, hi, (lo + hi) / 2] + [g + s * D for g in locs for s in (-1, 1)]
     ok = [c for c in edges if lo <= c <= hi and min(abs(c - g) for g in locs) >= D - sc.TOL_Z]
     if not ok:
         return off_grid(ax, lo, hi)
+    if near is not None:
+        return min(ok, key=lambda c: abs(c - near))
     return min(ok) if low else max(ok)
 
 
@@ -256,13 +272,20 @@ def figure_notes(ax, P, spec, y_bottom, pitch, h):
 
 
 def rewrap(ax, notes):
-    """Each note wrapped to the room from x 0 to the Axes' right edge, at the current limits."""
+    """Each note wrapped to the room from x 0 to the Axes' right edge less the rule (l) clearance TEXT_LABEL_CLEAR_PX, at
+    the current limits: the line limit drops one character at a time until the text box ends inside (S5-5 (c), M1 s5r1
+    F3)."""
     r = ax.figure.canvas.get_renderer()
-    room = ax.get_window_extent(r).x1 - ax.transData.transform([(0, 0)])[0][0]
+    edge = ax.get_window_extent(r).x1 - sc.TEXT_LABEL_CLEAR_PX
+    room = edge - ax.transData.transform([(0, 0)])[0][0]
     for t in notes:
         t.set_text(t.raw)
-        w = t.get_window_extent(r).width
-        t.set_text(wrap(t.raw, int(len(t.raw) * room / w) - 1))
+        n = int(len(t.raw) * room / t.get_window_extent(r).width)
+        while n > 1:
+            t.set_text(wrap(t.raw, n))
+            if t.get_window_extent(r).x1 <= edge:
+                break
+            n -= 1
 
 
 # ---------------------------------------------------------------- the bought-stock table Axes

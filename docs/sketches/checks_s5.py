@@ -1,4 +1,4 @@
-"""S5 checks S5-1 to S5-4 (contributor gameplan (sean) detail 1.6 table; STOP S5-0 rulings, Design Note 53).
+"""S5 checks S5-1 to S5-5 (S5-5 added at 1.6 (h) r2 from M1 s5r1 F1 to F3; contributor gameplan (sean) detail 1.6 table; STOP S5-0 rulings, Design Note 53).
 Skeleton written at 1.6 (b) by The Engineer from the spec blocks s5_checks, allocation and bought_table
 (research/sean/cr_scratch/step1.6_engineer_spec.md). The key branches (arithmetic over the spec and the keys) are written
 here; the drawn branches read the bar, segment and leftover rows and the bought_table inset and fail closed (cause
@@ -28,6 +28,7 @@ if str(HERE) not in sys.path:
 import check_stack  # noqa: E402
 import sketch_common as sc  # noqa: E402
 from sketch_loader import find_root, load_spec  # noqa: E402
+from matplotlib.text import Text  # noqa: E402
 
 MAIN_AXES = "main"
 TABLE_AXES = "bought_table"
@@ -464,6 +465,119 @@ def s5_4(ctx):
 
 # ---------------------------------------------------------------- reported items (RPT)
 
+# ---------------------------------------------------------------- S5-5 label layout (1.6 (h) r2, M1 s5r1 F1 to F3)
+
+def _densify(pts, step):
+    """Display points of a polyline with samples every step px along each segment (ends kept)."""
+    out = []
+    for (x0, y0), (x1, y1) in zip(pts[:-1], pts[1:]):
+        n = max(1, int(math.hypot(x1 - x0, y1 - y0) / step))
+        out += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(n)]
+    return out + [tuple(pts[-1])]
+
+
+def _pt_seg(p, a, b):
+    ax_, ay_, bx, by = a[0], a[1], b[0], b[1]
+    dx, dy = bx - ax_, by - ay_
+    L2 = dx * dx + dy * dy
+    t = 0.0 if L2 == 0 else max(0.0, min(1.0, ((p[0] - ax_) * dx + (p[1] - ay_) * dy) / L2))
+    return math.hypot(p[0] - ax_ - t * dx, p[1] - ay_ - t * dy)
+
+
+def _text_box(t, r):
+    """Display box of a text without its leader (an annotation's positions updated first)."""
+    if hasattr(t, "update_positions"):
+        t.update_positions(r)
+    return Text.get_window_extent(t, r)
+
+
+def s5_5(ctx):
+    """Label layout on the stock figure (M1 s5r1 F1 to F3, docs/sketches/wip/s5_visual_gate_r1.md). Premise: the labels are
+    script-drawn annotations (gid label:<row>); a figure without one fails closed (cause absent).
+    (a) F1: no sample (every NP_STEP_MM paper mm) of a drawn label leader (sketch_common.drawn_leader) or of a callout row's
+        own leader line lies inside a bar row's outline deeper than NP_END_MM paper mm (a leader ends on its part's edge
+        from outside the bar).
+    (b) F2: each callout row's own leader has an end within NP_END_MM paper mm of a tick of its bar (<bar>:ticks), and every
+        two label texts of the main Axes lie at least one text line apart (the smaller line height of the two; boxes shrunk
+        by TEXT_TOL_PX), so no label reads as a line of another.
+    (c) F3: every label and note text of the main Axes lies inside the Axes box by at least TEXT_LABEL_CLEAR_PX."""
+    _cfg(ctx, "S5-5")
+    ax = _main_ax(ctx)
+    fig = ax.figure
+    labels = [t for t in ax.texts if str(t.get_gid() or "").startswith("label:")]
+    if not any(getattr(t, "arrow_patch", None) is not None for t in labels):
+        raise Absent("no label annotation on the stock figure (script-drawn labels)")
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    pmm = fig.dpi / 25.4   # px per paper mm
+    end_px = sc.NP_END_MM * pmm
+    T = ax.transData
+    issues = []
+    bars = {}
+    for rid in bar_rows(ctx.spec):
+        for a in ax.patches:
+            if a.get_gid() == rid:
+                (x0, y0), (x1, y1) = T.transform([(a.get_x(), a.get_y()), (a.get_x() + a.get_width(), a.get_y() + a.get_height())])
+                bars[rid] = (min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1))
+    rows = {f["id"]: f for f in ctx.spec.get("features") or []}
+    callouts = [f for f in rows.values() if f.get("kind") == "callout"]
+    paths = []
+    for t in labels:
+        pts = sc.drawn_leader(t, r) if getattr(t, "arrow_patch", None) is not None else None
+        if pts is not None:
+            paths.append((t.get_gid().split(":", 1)[1], [tuple(p) for p in pts]))
+    lines = {}
+    for c in callouts:
+        own = [ln for ln in ax.lines if ln.get_gid() == c["id"]]
+        lines[c["id"]] = [[tuple(p) for p in T.transform(ln.get_xydata())] for ln in own]
+        paths += [(c["id"] + " (callout line)", p) for p in lines[c["id"]]]
+    for name, pts in paths:   # (a)
+        deep = {}
+        for p in _densify(pts, sc.NP_STEP_MM * pmm):
+            for rid, (x0, y0, x1, y1) in bars.items():
+                d = min(p[0] - x0, x1 - p[0], p[1] - y0, y1 - p[1])
+                if d > end_px:
+                    deep[rid] = max(deep.get(rid, 0.0), d)
+        for rid, d in deep.items():
+            issues.append(f"{name}: leader inside bar {rid} by {d / pmm:.2f} paper mm ({d:.1f} px; limit {sc.NP_END_MM} mm)")
+    for c in callouts:   # (b) callout end on a tick
+        bar = c["callout"]["bar_row"]
+        ticks = [[tuple(p) for p in T.transform(ln.get_xydata())] for ln in ax.lines if ln.get_gid() == f"{bar}:ticks"]
+        if not lines[c["id"]]:
+            issues.append(f"callout {c['id']}: no own leader line drawn")
+            continue
+        ends = [p for pl in lines[c["id"]] for p in (pl[0], pl[-1])]
+        d = min((_pt_seg(e, tk[i], tk[i + 1]) for e in ends for tk in ticks for i in range(len(tk) - 1)), default=float("inf"))
+        if d > end_px:
+            issues.append(f"callout {c['id']}: leader ends {d / pmm:.2f} paper mm from the nearest tick of {bar} (limit {sc.NP_END_MM} mm)")
+    tol = sc.TEXT_TOL_PX
+    boxes = []
+    for t in labels:   # (b) label texts one line apart (the text box, leader excluded)
+        e = _text_box(t, r)
+        n = max(1, len(t.get_text().splitlines()))
+        boxes.append((t.get_gid().split(":", 1)[1], e.x0 + tol, e.y0 + tol, e.x1 - tol, e.y1 - tol, (e.height - tol * 2) / n))
+    boxes.sort()
+    for i, a in enumerate(boxes):
+        for b in boxes[i + 1:]:
+            sep = max(b[1] - a[3], a[1] - b[3], b[2] - a[4], a[2] - b[4])
+            line = min(a[5], b[5])
+            if sep < line:
+                issues.append(f"labels {a[0]} and {b[0]}: {max(sep, 0.0):.1f} px apart, under one text line {line:.1f} px")
+    A = ax.get_window_extent(r)
+    clear = sc.TEXT_LABEL_CLEAR_PX
+    for t in ax.texts:   # (c)
+        g = str(t.get_gid() or "")
+        if not (g.startswith("label:") or g.startswith("note:")) or not t.get_text():
+            continue
+        e = _text_box(t, r)
+        for side, d in (("left", e.x0 - A.x0), ("right", A.x1 - e.x1), ("bottom", e.y0 - A.y0), ("top", A.y1 - e.y1)):
+            if d < clear:
+                issues.append(f"{g}: text {d:.1f} px inside the Axes {side} edge, under {clear:g} px (TEXT_LABEL_CLEAR_PX)")
+    n_lab = len(labels)
+    ok = f"{n_lab} labels: no leader inside a bar, callout leaders end on a tick, label texts one line apart; every label and note text inside the Axes by {clear:g} px"
+    return sc.result("S5-5", not issues, sc._summ(issues) if issues else ok, measured=len(issues), threshold=0, n_issues=len(issues))
+
+
 def reported(ctx):
     P, spec = ctx.P, ctx.spec
     alloc = evaluate_allocation(P, spec)
@@ -529,18 +643,20 @@ def reported(ctx):
 _ABS = ("absent", "red (absent, fail-closed; content evidence run 1, S5-x B fixtures 1.6 (c))")
 _ABS_K = ("absent", "red (absent, fail-closed; content evidence run 1)")
 STUB_EXPECT = {"guard": ["K1", "K2", "K3", "X1", "ALLOC"],
-               "red": ["K4", "K9", "S5-1", "S5-2", "S5-3", "S5-4", "RPT"]}
-STUB_CAUSE = {"RPT": _ABS_K, **{k: _ABS for k in ("S5-1", "S5-2", "S5-3", "S5-4")}}   # K4, K9 red by content on the stub (as S4)
+               "red": ["K4", "K9", "S5-1", "S5-2", "S5-3", "S5-4", "S5-5", "RPT"]}
+STUB_CAUSE = {"RPT": _ABS_K, **{k: _ABS for k in ("S5-1", "S5-2", "S5-3", "S5-4")},
+              "S5-5": ("absent", "red (absent, fail-closed; no label annotation on the stub; content evidence S5-5 B fixtures 1.6 (h))")}   # K4, K9 red by content on the stub (as S4)
 SOURCES = {
     "S5-1": "stock.on_hand DECLARED (step0_human_stock_80-20.md); Design Note 53 (8); gameplan detail 1.6 S5-1",
     "S5-2": "accepted S1, S2, S3, S6 specs; research/sean/cr_scratch/step2_lift_decision.md R2-4; Design Note 53 (2), (4); Designer 1.6 (a) section 1",
     "S5-3": "stock.on_hand DECLARED; stockmap.kerf ASSUMED (Designer 1.6 (a) section 3); gameplan detail 1.6 S5-3",
     "S5-4": "docs/blockout/blockout_2026-12-04.md rows 1 to 9; overlay keys; Design Note 53 (3)",
+    "S5-5": "docs/sketches/wip/s5_visual_gate_r1.md F1 to F3 (M1 s5r1); sketch_common NP_END_MM, NP_STEP_MM, TEXT_TOL_PX, TEXT_LABEL_CLEAR_PX (signed values)",
 }
 # K_CHECKS: none (check_sketch.K_BY_SKETCH["s5"] = K1, K2, K3, K4, K9).
 RECORD_SET = ()   # the allocation travels inside s5_checks_r<k>.json; S5 writes no side file
 
-CHECKS = [("S5-1", s5_1), ("S5-2", s5_2), ("S5-3", s5_3), ("S5-4", s5_4)]
+CHECKS = [("S5-1", s5_1), ("S5-2", s5_2), ("S5-3", s5_3), ("S5-4", s5_4), ("S5-5", s5_5)]
 
 
 def run(ctx):
