@@ -1102,6 +1102,8 @@ Status at the 1.2 close (Manager, 2026-11-25; `research/sean/cr_scratch/step1.2_
 
 **50 addendum (Sean, 2026-12-04, 2.L L5d; source research/sean/cr_scratch/step2_designer_loadcell_m2l.md section 1).** Carrier joint: the Designer found no carrier bolt pattern that fits the present anchor block and proposed carrier and block as one machined part. Sean: "Bolted, move the block": the carrier stays a separate bolted part (Design Note 48 addendum); the Designer reworks the anchor block (size, bearing seat position or NEMA 17 standoff positions) so a carrier bolt pattern fits, and states what moves in S1, S2, S3 and S6. The L5d tray outline and cable text stand.
 
+**50 addendum 2 (Sean, 2026-12-04, 2.L confirmations; sources research/sean/cr_scratch/step2_loftsman_lconfirm.md LF2L-C1, step2_software_engineer_lconfirm.md FIX 7, N13 and the tray flag).** (c) Inner M4 carrier-bolt heads 0.96 to 1.17 inside the free-end M6 withdrawal column: "Assembly-order note (Rec.)": the cell is fitted or removed with the carrier unbolted from the anchor block (4 x M4); the S2-8 premise and the S2/S3 figure notes state it; no hardware change. (d) Debris tray notched at the three foot plates and its hole opened from r 81.2 to r 103 (L5d tray.*_jig keys): "Add to Quinn batch 6 (Rec.)": the notched tray stays ASSUMED in the sketches; batch 6 gains a row asking Quinn to accept the notches and the r 103 hole. (e) Harness: "Fix before accept (Rec.)": the Engineer applies Software Engineer FIX 7 (LINT-B3) and moves S6-VERD to full_only (N13, --fast 1483.5 to about 1341.8 control-seconds) in a short pass; the Software Engineer and the Loftsman confirm; then S1 r16, S2 r16, S3 r14, S6 r7 are accepted in that order.
+
 ---
 
 ## Echo Site Registry
