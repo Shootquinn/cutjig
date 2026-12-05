@@ -132,7 +132,8 @@ INSET_RECT = (0.60, 0.50, 0.36, 0.42)   # figure fraction (left, bottom, width, 
 # lower left at full drill height; Axes 3 (inset_plan) lower right (s6_spec insets[].position). Label columns right of each.
 FIGURE_LAYOUTS = {"s4": {"section": (0.03, 0.04, 0.42, 0.92), "detail_d": (0.64, 0.04, 0.33, 0.92)},   # P6l-des: detail D right of the main label column
                   "s6": {"section": (0.04, 0.73, 0.78, 0.25), "section_full": (0.04, 0.04, 0.56, 0.62),
-                         "inset_plan": (0.70, 0.36, 0.26, 0.26), "detail_t": (0.70, 0.13, 0.22, 0.16)}}   # P9b (Designer r2 inputs F7): detail T under the plan inset   # 1.5 (d) P6c (Designer P6j-des 1.4): no white band, close-up 0.78 wide;   # 1.5 (d) P6b (Designer P6i-des 3.7): close-up across the width, notes under it, Axes 2 and the inset in the lower band
+                         "inset_plan": (0.70, 0.36, 0.26, 0.26), "detail_t": (0.70, 0.13, 0.22, 0.16)},
+                  "s5": {"main": (0.05, 0.42, 0.92, 0.52), "bought_table": (0.05, 0.03, 0.92, 0.33)}}   # H-S5-2 (1.6 (c), Software Engineer ruling): bars across the top, the bought-stock table full width below (ASSUMED; rectangles to the Designer)   # P9b (Designer r2 inputs F7): detail T under the plan inset   # 1.5 (d) P6c (Designer P6j-des 1.4): no white band, close-up 0.78 wide;   # 1.5 (d) P6b (Designer P6i-des 3.7): close-up across the width, notes under it, Axes 2 and the inset in the lower band
 
 
 def main_axes_id(view):
@@ -414,7 +415,7 @@ def label_text(row, P, rec=None, spec=None):
     fmt = lab.get("fmt", ".1f")
     if lab.get("key") is None and not lab.get("value_from") and not lab.get("expr"):   # 1.5 (d) P6b: a text-only callout (no value)
         return lab["text"] + (f" {lab['suffix']}" if lab.get("suffix") else "")
-    v = P.get(lab["key"])
+    v = P.get(lab["key"]) if lab.get("key") is not None else None   # H-S5-1 (b), 1.6 (c): an expr label with no key
     if lab.get("z_S") and isinstance(v, (int, float)) and fmt != "s":
         txt = f"{lab['text']} z_S {format(v + P.get('jig.datum_a_above_floor'), fmt)} ({lab['key']} {format(v, fmt)} z_A)"
     elif lab.get("stack_z") and rec and lab["stack_z"] in rec:   # 1.3 (h) r6 (M1 S3 r5 F2): the row's stack height, z_S
@@ -3531,11 +3532,46 @@ def _grid_on(axis, which):
     return bool(ticks) and any(t.gridline.get_visible() for t in ticks)
 
 
+K3_TABLE_OFF = False   # K3-T-Z red form by deletion (1.6 (c)): True judges a table Axes as a drawing Axes
+
+
+def table_axes(ctx):
+    """H-S5-2 (1.6 (c), Software Engineer ruling): True for the sub-context of an inset whose spec entry carries
+    `table: true` (S5 bought_table)."""
+    if getattr(ctx, "axes_role", "main") != "inset" or K3_TABLE_OFF:
+        return False
+    par = getattr(ctx, "parent", None)
+    return any(d.get("id") == getattr(ctx, "axes_id", None) and d.get("table") for d in ((par.spec if par else None) or {}).get("insets") or [])
+
+
+def table_axes_issues(ctx, name, fig):
+    """K3 on a table Axes: title carries the view, the Axes carries its declared id, and its rectangle (figure fraction,
+    as placed) does not overlap the main Axes rectangle. Axis, grids, (mm) labels and aspect are the table's own."""
+    ax, out = fig.axes[0], []
+    if ctx.view not in ax.get_title():
+        out.append(f"{name}: table Axes {ctx.axes_id} title {ax.get_title()!r} lacks view {ctx.view}")
+    if getattr(ax, "sketch_axes", None) != ctx.axes_id:
+        out.append(f"{name}: table Axes id {getattr(ax, 'sketch_axes', None)!r} is not {ctx.axes_id}")
+    main_id = main_axes_id((ctx.parent.spec or {}).get("view"))
+    mains = [a for a in real_figure(fig).axes if getattr(a, "sketch_axes", None) == main_id]
+    a = ax.get_position(original=True)
+    for m in mains:
+        b = m.get_position(original=True)
+        w, h = min(a.x1, b.x1) - max(a.x0, b.x0), min(a.y1, b.y1) - max(a.y0, b.y0)
+        if w > 1e-9 and h > 1e-9:
+            out.append(f"{name}: table Axes {ctx.axes_id} overlaps the main Axes ({w:.3f} x {h:.3f} figure fraction)")
+    return out
+
+
 def k3(ctx):
     issues = []
+    table = table_axes(ctx)
     for name, fig in ctx.figs.items():
         ax = fig.axes[0]
         view = ctx.view
+        if table:
+            issues += table_axes_issues(ctx, name, fig)
+            continue
         if len(fig.axes) > 1 and not (ctx.spec or {}).get("insets"):
             issues.append(f"{name}: {len(fig.axes)} Axes in the figure, spec declares no inset (checks read the first Axes only)")
         if view not in ax.get_title():
@@ -3561,6 +3597,9 @@ def k3(ctx):
     sp_ = (ctx.spec or {}).get("scale_premise") or {}
     if sp_ and (sp_.get("axes") or main_axes_id((ctx.spec or {}).get("view"))) == getattr(ctx, "axes_id", main_axes_id((ctx.spec or {}).get("view"))):
         issues += scale_premise_issues(ctx)   # P6l-des: judged in the Axes the premise names (default the main Axes)
+    if table and not issues:   # H-S5-2: a table Axes is judged for title, id and placement only
+        return result("K3", True, f"{len(ctx.figs)} figure(s): table Axes {ctx.axes_id}, title with view {ctx.view}, Axes id, clear of the main Axes",
+                      measured=0, threshold=0, n_issues=0)
     return result("K3", not issues, _summ(issues) if issues else f"{len(ctx.figs)} figure(s): one Axes, title, (mm) labels, equal aspect, grids, figsize, dpi {DPI}; every text inside the saved image",
                   measured=len(issues), threshold=0, n_issues=len(issues))
 

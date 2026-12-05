@@ -11,11 +11,18 @@ or edits a copy of the spec, the block-out sheet or the Step 2 record and draws 
 
 S5-2 resolves the accepted S1, S2, S3, S6 specs through the live accepted records (checks_s5.accepted_specs, as run_sketch
 does): its controls carry reads_live.
+
+1.6 (c) fix pass (research/sean/cr_scratch/step1.6_engineer_fixes2.md): Software Engineer FIX 1 (9 Bs, one plant per
+uncovered branch), FIX 3 (ALLOC through attach_allocation, the run_sketch copy site), H-S5-1 (K4-S5-Z, K4-S5-B: labels
+from sketch_common.label_text), H-S5-2 (K3-T-Z, K3-T-B: the table Axes at FIGURE_LAYOUTS["s5"]). A fixture's file copies
+live in a folder removed when its context is released (_own_dir), inside or outside the runner.
 """
 import copy
+import shutil
 import sys
 import tempfile
 import types
+import weakref
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -60,14 +67,33 @@ def _ev(P, e):
     return _c5()._ev(P, e)
 
 
+def _own_dir(owner, prefix):
+    """A temporary folder removed when owner (the returned context) is released, and at exit at the latest."""
+    d = Path(tempfile.mkdtemp(prefix=prefix))
+    weakref.finalize(owner, shutil.rmtree, str(d), True)
+    return d
+
+
+def _main_ax(ctx):
+    return next(iter(ctx.figs.values())).axes[0]
+
+
 # ---------------------------------------------------------------- the faithful drawing
 
-def draw_s5(P, spec, bar_dx=None, seg_dx=None, skip_table=()):
+def draw_s5(P, spec, bar_dx=None, seg_dx=None, left_dx=None, skip_table=(), layout="s5", labels=False, label_plant=None):
     """The S5 figure drawn faithfully from the keys. Plants: bar_dx {bar row: mm added to its drawn length}; seg_dx
-    {segment row: mm added to its drawn cut}; skip_table: bought_table ids not written."""
-    bar_dx, seg_dx = bar_dx or {}, seg_dx or {}
-    fig, ax = sc.setup_figure(spec["view"], title="S5 fixture, on-hand 30-6060 stock map", insets=spec.get("insets"))
+    {segment row: mm added to its drawn cut}; left_dx {leftover row: mm added}; skip_table: bought_table ids not written;
+    layout: FIGURE_LAYOUTS key (None: INSET_RECT, the table over the bars); labels: one text per labelled row from
+    sketch_common.label_text (gid label:<id>, at the row's lower left) and the figure note; label_plant (row, old, new):
+    that label's text edited. The table Axes is drawn as a table: axis off, no grids, no (mm) labels, auto aspect."""
+    bar_dx, seg_dx, left_dx = bar_dx or {}, seg_dx or {}, left_dx or {}
+    fig, ax = sc.setup_figure(spec["view"], title="S5 fixture, on-hand 30-6060 stock map", insets=spec.get("insets"), layout=layout)
     tab = next(a for a in fig.axes if getattr(a, "sketch_axes", None) == TABLE)
+    tab.set_xlabel("")
+    tab.set_ylabel("")
+    tab.grid(False, which="both")
+    tab.set_aspect("auto")
+    tab.axis("off")
     oh = P.get("stock.on_hand")
     h = P.get("profile.height")
     pitch = _ev(P, spec["stock_figure"]["bar_pitch"])
@@ -93,7 +119,7 @@ def draw_s5(P, spec, bar_dx=None, seg_dx=None, skip_table=()):
             sc.draw(r["id"], Rectangle((x0, y[sg["bar_row"]]), L, hh, fill=True), ax)
         elif k == "leftover":
             lo = r["leftover"]
-            sc.draw(r["id"], Rectangle((_ev(P, lo["from"]), y[lo["bar_row"]]), _ev(P, lo["length"]), h, fill=False, hatch="//"), ax)
+            sc.draw(r["id"], Rectangle((_ev(P, lo["from"]), y[lo["bar_row"]]), _ev(P, lo["length"]) + left_dx.get(r["id"], 0.0), h, fill=False, hatch="//"), ax)
     for r in feats:
         k = r.get("kind")
         if k == "offcut":
@@ -111,6 +137,18 @@ def draw_s5(P, spec, bar_dx=None, seg_dx=None, skip_table=()):
             continue
         tab.text(0.02, 1 - (i + 1) / (len(rows) + 1), f"{t['part']}: {t['stock']}", transform=tab.transAxes, fontsize=4,
                  gid=f"note:bought_table:{t['id']}")
+    if labels:
+        for r in feats:
+            if not r.get("label"):
+                continue
+            txt = sc.label_text(r, P, spec=spec)
+            if label_plant and r["id"] == label_plant[0]:
+                txt = txt.replace(label_plant[1], label_plant[2])
+            pc = sc.pieces(ax, r["id"])
+            x0 = min((q[0] for poly in pc for q in poly), default=0.0)
+            y0 = min((q[1] for poly in pc for q in poly), default=0.0)
+            ax.text(x0, y0, txt, fontsize=3, gid=f"label:{r['id']}")
+        ax.text(0, y[bars[-1]["id"]] - 2 * pitch, spec["figure_note"], fontsize=3, gid="note:figure_note")
     sc.finish_axes(ax)
     return {spec["stock_figure"]["name"]: fig}
 
@@ -174,11 +212,11 @@ def s5_2_b2():
     i = next(k for k, ln in enumerate(lines) if ln.startswith("| R2-4 |"))
     assert "HGR15 rail rail_c and" in lines[i]
     lines[i] = lines[i].replace("HGR15 rail rail_c and", "HGR15 rail rail_c, rail_d and", 1)
-    d = Path(tempfile.mkdtemp(prefix="s5_2_b2_"))
-    dst = d / "step2_lift_decision.md"
+    ctx = s5_ctx(sp)
+    dst = _own_dir(ctx, "s5_2_b2_") / "step2_lift_decision.md"
     dst.write_text("".join(lines), encoding="utf-8")
     sp["s5_checks"]["S5-2"]["step2_record"]["path"] = str(dst)
-    return s5_ctx(sp)
+    return ctx
 
 
 def s5_2_b3():
@@ -212,10 +250,9 @@ def s5_4_b1():
     src = find_root() / sp["s5_checks"]["S5-4"]["sheet"]
     t = src.read_text(encoding="utf-8")
     assert t.count("| 1965.40 long") == 1
-    d = Path(tempfile.mkdtemp(prefix="s5_4_b1_"))
-    dst = d / src.name
-    dst.write_text(t.replace("| 1965.40 long", "| 1975.40 long", 1), encoding="utf-8")
     ctx = s5_ctx(sp)
+    dst = _own_dir(ctx, "s5_4_b1_") / src.name
+    dst.write_text(t.replace("| 1965.40 long", "| 1975.40 long", 1), encoding="utf-8")
     ctx.blockout_path = dst
     return ctx
 
@@ -227,7 +264,7 @@ def s5_4_b2():
 
 # ---------------------------------------------------------------- ALLOC (allocation hook)
 
-def _alloc(drop=None, disable=False):
+def _alloc(drop=None, disable=False, blank_stock=None):
     """The hook on the live spec: an S5 record dict through check_sketch.record_allocation, judged by alloc_check.
     drop: a member the checks module's allocation() leaves out; disable: ALLOC_B (the hook call deleted)."""
     cs = _cs()
@@ -235,16 +272,23 @@ def _alloc(drop=None, disable=False):
     smod = _c5()
     ctx = sc.Ctx(P=P, spec=spec, figs={}, view=spec["view"])
     ctx.records_dir = SK
-    mod = smod if drop is None else types.SimpleNamespace(allocation=lambda c: [a for a in smod.allocation(c) if a["member"] != drop])
-    rec = {"sketch": "s5", "rev": 0}
+    def lst(c):
+        out = [a for a in smod.allocation(c) if a["member"] != drop]
+        for a in out:
+            if a["member"] == blank_stock:
+                a["stock"] = ""
+        return out
+    mod = smod if drop is None and blank_stock is None else types.SimpleNamespace(allocation=lst)
+    hook_d = {"sketch": "s5", "rev": 0}
     hook = cs.record_allocation
     g = hook.__globals__   # the flag in the namespace the hook reads (one module object per worker is not assumed)
     old = g["ALLOC_B"]
     g["ALLOC_B"] = disable
     try:
-        hook(rec, mod, ctx)
+        hook(hook_d, mod, ctx)
     finally:
         g["ALLOC_B"] = old
+    rec = g["attach_allocation"]({"sketch": "s5", "rev": 0}, hook_d)   # the run_sketch copy site (FIX 3)
     return g["alloc_check"](spec, rec)
 
 
@@ -261,3 +305,106 @@ def alloc_b1():
 def alloc_b2():
     """One member dropped from the hook's list: bracket_guide_c."""
     return _alloc(drop="bracket_guide_c")
+
+
+def alloc_b3():
+    """FIX 1 (U19): carriage_a's stock blank in the hook list (lacks member or stock; absent from the members)."""
+    return _alloc(blank_stock="carriage_a")
+
+
+# ---------------------------------------------------------------- FIX 1: one plant per uncovered branch
+
+def s5_1_b3():
+    """U1: an on_hand entry whose source oh_999_1 is no bar row."""
+    sp = _spec()
+    sp["allocation"].append({"member": "plant_x", "class": "on_hand", "stock": "30-6060 on hand", "source": "oh_999_1", "cut": 100, "rows": []})
+    return s5_ctx(sp)
+
+
+def s5_2_b4():
+    """U2, U6: bracket_guide_a's entry twice; a held member plant_x outside scope."""
+    sp = _spec()
+    sp["allocation"].append(copy.deepcopy(next(a for a in sp["allocation"] if a["member"] == "bracket_guide_a")))
+    sp["allocation"].append({"member": "plant_x", "class": "held", "stock": "held, no stock on file", "source": "none", "cut": None, "rows": []})
+    return s5_ctx(sp)
+
+
+def s5_2_b5():
+    """U3, U5: the piece base_frame/end_2 and the no-row member home_switch_b/bracket dropped."""
+    sp = _spec()
+    sp["allocation"] = [a for a in sp["allocation"] if a["member"] not in ("base_frame/end_2", "home_switch_b/bracket")]
+    return s5_ctx(sp)
+
+
+def s5_2_b6():
+    """U8: frame_upper_b's one-tube premise with lower and upper swapped (rows not contiguous)."""
+    sp = _spec()
+    pr = next(p for p in sp["s5_checks"]["S5-2"]["one_tube_premise"] if p["member"] == "frame_upper_b")
+    pr["lower"], pr["upper"] = pr["upper"], pr["lower"]
+    return s5_ctx(sp)
+
+
+def s5_2_b7():
+    """U9: the segment row seg_base_frame_end_1 removed from the spec (and so from the drawing)."""
+    sp = _spec()
+    sp["features"] = [r for r in sp["features"] if r["id"] != "seg_base_frame_end_1"]
+    return s5_ctx(sp)
+
+
+def s5_3_b3():
+    """U10, U11, U12: base_frame/rail_1 agree icd.footprint_x + 1; bracket_guide_a rip profile.height; a fourth column
+    frame_upper_d on tube length 1."""
+    sp = _spec()
+    next(a for a in sp["allocation"] if a["member"] == "base_frame/rail_1")["agree"] = "icd.footprint_x + 1"
+    next(a for a in sp["allocation"] if a["member"] == "bracket_guide_a")["rip"] = "profile.height"
+    sp["allocation"].append({"member": "frame_upper_d", "class": "bought_raw", "table": None, "stock": "steel tube 60 x 60 x 4, bought",
+                             "source": "tube length 1 (stockmap.tube_length)", "source_length": "stockmap.tube_length",
+                             "cut": "stockmap.column_length", "rows": []})
+    return s5_ctx(sp)
+
+
+def s5_3_b4():
+    """U13: the leftover left_oh_728_1 drawn 5 long."""
+    return s5_ctx(left_dx={"left_oh_728_1": 5.0})
+
+
+def s5_4_b3():
+    """U15 to U18: a sheet copy with row 2 part, row 4 stock thickness, row 6 qty and row 7 size number count changed."""
+    sp = _spec()
+    src = find_root() / sp["s5_checks"]["S5-4"]["sheet"]
+    t = src.read_text(encoding="utf-8")
+    for a, b in (("| 2 | Column-top stub (inside the tie ring box) |", "| 2 | Column top stub (inside the tie ring box) |"),
+                 ("| 4 | Tie ring inner web | 1 | Steel strip 3 thick |", "| 4 | Tie ring inner web | 1 | Steel strip 4 thick |"),
+                 ("| 6 | Foot plate, columns a and b | 2 |", "| 6 | Foot plate, columns a and b | 3 |"),
+                 ("| 220 (x) x 130 (y) |", "| 220 (x) x 130 (y) x 10 |")):
+        assert t.count(a) == 1, a
+        t = t.replace(a, b)
+    ctx = s5_ctx(sp)
+    dst = _own_dir(ctx, "s5_4_b3_") / src.name
+    dst.write_text(t, encoding="utf-8")
+    ctx.blockout_path = dst
+    return ctx
+
+
+# ---------------------------------------------------------------- H-S5-1: K4 on the labelled S5 drawing
+
+def k4_s5_z():
+    """Every labelled row printed by sketch_common.label_text (string-subscript expr labels included) and the figure note."""
+    return s5_ctx(labels=True)
+
+
+def k4_s5_b():
+    """oh_1540_1's label printing 1504 for 1540."""
+    return s5_ctx(labels=True, label_plant=("oh_1540_1", "1540", "1504"))
+
+
+# ---------------------------------------------------------------- H-S5-2: K3 on the table Axes
+
+def k3_t_z():
+    """The table Axes drawn as a table (axis off, no grids, no (mm) labels) at its FIGURE_LAYOUTS["s5"] rectangle."""
+    return s5_ctx()
+
+
+def k3_t_b():
+    """The table Axes at INSET_RECT (no s5 layout), over the bars."""
+    return s5_ctx(layout=None)

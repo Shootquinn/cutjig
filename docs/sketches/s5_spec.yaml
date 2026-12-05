@@ -5,15 +5,14 @@
 #
 # Every length is an expression in keys (params.yaml, the overlay, new namespace stockmap). Two expression forms are new:
 #   (1) "stock.on_hand[i]['length']" and "frame.members[i]['cut_mm']": a string subscript on a list-of-mappings key.
-#       check_stack.eval_expr evaluates integer subscripts only today; the string subscript is harness item H-S5-1 at
-#       1.6 (c) (The Software Engineer), with its Z and B. checks_s5.py resolves the structured fields (bar.entry,
-#       cut_ref) without it.
+#       check_stack.eval_expr evaluates it since harness item H-S5-1 (a) at 1.6 (c) (controls K4-S5-Z, K4-S5-B); the
+#       structured fields (bar.entry, cut_ref) carry the same reference for the checks.
 #   (2) from_row: {spec, row, measure: z_extent}: a length read from a row of an accepted source spec through
 #       check_stack.global_vars and eval_expr on that row's z_rule (HGR15 rails; pose-evaluated, no single key).
 # Spec fields new at 1.6 (b), read by checks_s5.py and s5_stock_map.py only: stock_figure, allocation, bought_table,
 # simpler_stock_flags, s5_checks; feature fields bar, segment, leftover, offcut, ticks.
 # No pose, no stack, no projection: K5 to K8 do not run (check_sketch.K_BY_SKETCH s5 = K1, K2, K3, K4, K9).
-status: "1.6 (b) fix pass by The Engineer, 2026-12-05 (research/sean/cr_scratch/step1.6_engineer_fixes.md: Designer sign-off FIX 1 to 3, rip label note); 1.6 (b) draft by The Engineer, 2026-12-05; sign-off due at 1.6 (b): The Designer (params review match, part list, allocation, bought table, figure note); cross-review none (Design Note 53 (1))"
+status: "1.6 (c) fix pass by The Engineer, 2026-12-05 (research/sean/cr_scratch/step1.6_engineer_fixes2.md: Software Engineer FIX 2 no_row_members derived (k_from, h_from), FIX 5 callout_kerf leaders_to, header form (1); Designer re-sign due); 1.6 (b) fix pass by The Engineer, 2026-12-05 (research/sean/cr_scratch/step1.6_engineer_fixes.md: Designer sign-off FIX 1 to 3, rip label note); 1.6 (b) draft by The Engineer, 2026-12-05; sign-off due at 1.6 (b): The Designer (params review match, part list, allocation, bought table, figure note); cross-review none (Design Note 53 (1))"
 sketch: s5
 script: s5_stock_map.py           # K1 scans this file at the drawing pass; the stub stubs/s5_stub.py runs at rev 0
 view: stock
@@ -205,9 +204,9 @@ s5_checks:
     pieces:                           # rows of several pieces: each piece maps as <row>/<piece>
       base_frame: {from_key: frame.members, id_field: id, qty_field: qty, form: "base_frame/{id}_{n}"}
       top_tie_plate: {list: [stub_a, stub_b, stub_c, flange_top, flange_bottom, web_inner, web_outer], form: "top_tie_plate/{piece}"}
-    no_row_members:                   # parts with no spec row, named in shape text or not_drawn; their prefix row must exist
-      - {member: "home_switch_{k}/bracket", k: [a, b, c], prefix_row: "home_switch_{k}", spec: s3, named_in: "s3_spec.yaml not_drawn home-switch bracket"}
-      - {member: "{h}/end_fittings", h: [hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30], prefix_row: "{h}", spec: s6, named_in: "s6_spec.yaml not_drawn hanger clevis tabs and pins"}
+    no_row_members:                   # parts with no spec row, named in shape text or not_drawn; one member per accepted spec row matching <var>_from
+      - {member: "{k}/bracket", k_from: "^home_switch_[a-z]$", spec: s3, named_in: "s3_spec.yaml not_drawn home-switch bracket"}   # 1.6 (c) FIX 2: the values are the accepted spec's row ids matching <var>_from
+      - {member: "{h}/end_fittings", h_from: "^hanger_\\d+_\\d+$", spec: s6, named_in: "s6_spec.yaml not_drawn hanger clevis tabs and pins"}
     step2_record: {path: research/sean/cr_scratch/step2_lift_decision.md, rows: [R2-4], column: Choice, member_re: "\\b(?:rail|carriage|ring_ear)_[a-z]\\b"}   # the X2-3 reader's members
     rule: "a scope row maps when it is an allocation member, the prefix of a <row>/<piece> member, or in an entry's rows; every piece of a pieces row maps once; every allocation member resolves to a scope row, a piece or a no_row member; no member twice"
     one_tube_premise:                 # Designer 1.6 (a) section 3: one tube over two rows (own Z and B at 1.6 (c))
@@ -306,4 +305,4 @@ features:
   - {id: seg_bracket_guide_c, name: "top-guide bracket arm", kind: segment, keys: [stockmap.arm_length, stockmap.kerf, jackscrew.guide_allowance], segment: {bar_row: oh_728_1, member: bracket_guide_c, from: "2 * (stockmap.arm_length + stockmap.kerf)", cut: "stockmap.arm_length", height: "jackscrew.guide_allowance"}, label_shared: seg_bracket_guide_a}
   - {id: left_oh_728_1, name: "leftover", kind: leftover, keys: [stock.on_hand, stockmap.arm_length, stockmap.kerf, jackscrew.count], leftover: {bar_row: oh_728_1, from: "jackscrew.count * (stockmap.arm_length + stockmap.kerf)", length: "stock.on_hand[3]['length'] - jackscrew.count * (stockmap.arm_length + stockmap.kerf)"}, label: {text: "left", expr: "stock.on_hand[3]['length'] - jackscrew.count * (stockmap.arm_length + stockmap.kerf)", fmt: .0f, suffix: "(mm)"}}
   - {id: rip_oh_728_1, name: "rip offcut", kind: offcut, keys: [profile.height, jackscrew.guide_allowance, stockmap.kerf, stockmap.arm_length], offcut: {bar_row: oh_728_1, of: [seg_bracket_guide_a, seg_bracket_guide_b, seg_bracket_guide_c], z_from: "jackscrew.guide_allowance + stockmap.kerf", height: "profile.height - jackscrew.guide_allowance - stockmap.kerf", hatch: cross}, label: {text: "rip offcut, scrap, height", expr: "profile.height - jackscrew.guide_allowance - stockmap.kerf", fmt: .0f, suffix: "(mm)"}}
-  - {id: callout_kerf, name: "kerf callout", kind: callout, keys: [stockmap.kerf], callout: {bar_row: oh_728_1}, label: {text: "kerf", key: stockmap.kerf, fmt: .0f, suffix: "(mm) (stockmap.kerf, ASSUMED)"}}
+  - {id: callout_kerf, name: "kerf callout", kind: callout, keys: [stockmap.kerf], callout: {bar_row: oh_728_1}, leaders_to: [oh_728_1], label: {text: "kerf", key: stockmap.kerf, fmt: .0f, suffix: "(mm) (stockmap.kerf, ASSUMED)"}}

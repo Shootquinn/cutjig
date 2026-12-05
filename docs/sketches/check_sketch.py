@@ -1564,9 +1564,18 @@ def record_allocation(rec, smod, ctx):
     return rec
 
 
+def attach_allocation(rec, hook):
+    """1.6 (c) FIX 3: copy the hook's allocation list into the record as written (top-level field "allocation"); the one
+    copy site for run_sketch and the ALLOC controls. Returns rec."""
+    if "allocation" in hook:
+        rec["allocation"] = hook["allocation"]
+    return rec
+
+
 def alloc_check(spec, rec):
-    """ALLOC (1.6 (c)): the record of a sketch whose spec declares an allocation block carries "allocation", a list with
-    one {member, stock} entry per spec allocation member, every spec member present once and no member outside the spec."""
+    """ALLOC (1.6 (c)): the record of a sketch whose spec declares an allocation block carries "allocation", a list whose
+    entries each carry member and stock, every spec allocation member present (the X2-3 interface). Judged on the record
+    as written (run_sketch). Members twice or outside the spec are S5-2's (the hook maps the spec list 1:1)."""
     name = record_name(rec.get("sketch"), rec.get("rev"))
     want = [str(a.get("member")) for a in spec.get("allocation") or []]
     alloc = rec.get("allocation")
@@ -1583,11 +1592,6 @@ def alloc_check(spec, rec):
         for m in want:
             if m not in have:
                 issues.append(f"spec allocation member {m} absent from the {name} allocation")
-        for m in sorted(set(have)):
-            if m not in want:
-                issues.append(f"{name} allocation member {m} is not a spec allocation member")
-            elif have.count(m) > 1:
-                issues.append(f"{name} allocation member {m} listed {have.count(m)} times")
     return sc.result("ALLOC", not issues, sc._summ(issues) if issues else f"{name} carries allocation, {len(want)} entries, one per spec allocation member",
                      measured=len(issues), threshold=0, n_issues=len(issues))
 
@@ -1632,7 +1636,6 @@ def run_sketch(args):
     if hasattr(smod, "allocation") or spec.get("allocation") is not None:
         try:
             record_allocation(hook, smod, ctx)
-            results.append(safe(alloc_check, "ALLOC", spec, hook))
         except Exception as e:  # noqa: BLE001
             results.append({"id": "ALLOC", "result": "error", "reason": f"{type(e).__name__}: {e}", "measured": None, "threshold": None})
     tally = control_tally()
@@ -1644,8 +1647,12 @@ def run_sketch(args):
     rec = {"sketch": s, "rev": rev, "timestamp": TIMESTAMP(), "spec": spec_path.name, "spec_status": spec.get("status"),
            "script": str(script.relative_to(HERE)), "accepted": False, "frame": "z_S = z_A + jig.datum_a_above_floor",
            "files_sha256": P.hashes(), "keys_read": keys_read, "reported": check_stack.reported(P, spec, stack), "checks": results}
-    if "allocation" in hook:   # 1.6 (c) allocation hook: top-level field, S5 records only
-        rec["allocation"] = hook["allocation"]
+    attach_allocation(rec, hook)   # 1.6 (c) allocation hook: top-level field, S5 records only
+    if (hasattr(smod, "allocation") or spec.get("allocation") is not None) and not any(r["id"] == "ALLOC" for r in results):
+        ar = safe(alloc_check, "ALLOC", spec, rec)   # 1.6 (c) FIX 3: judged on the record as written
+        ar.update(z_result=tally.get("ALLOC", {}).get("Z", ""), b_result=tally.get("ALLOC", {}).get("B", ""), source=source_of(s, "ALLOC"))
+        results.append(ar)
+        rec["checks"] = results
     if rd is not None:   # per-sketch drawn reported values (no threshold, never asserted)
         rec["reported_drawn"] = rd
     if spec.get("reported_items"):   # RPT (1.3 step 0): the declared list travels with the record; --accept reads it

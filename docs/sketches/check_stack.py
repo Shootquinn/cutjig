@@ -418,6 +418,8 @@ def eval_expr(expr, P, names):
         if isinstance(n, ast.Attribute):
             return P.get(_dotted(n))
         if isinstance(n, ast.Subscript):
+            if isinstance(n.slice, ast.Constant) and isinstance(n.slice.value, str):   # H-S5-1 (a), 1.6 (c): key[i]['field']
+                return ev(n.value)[n.slice.value]
             return ev(n.value)[int(ev(n.slice))]
         if isinstance(n, ast.UnaryOp) and isinstance(n.op, (ast.USub, ast.UAdd)):
             v = ev(n.operand)

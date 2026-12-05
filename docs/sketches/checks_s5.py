@@ -14,9 +14,8 @@ ALLOC-B2 (one member dropped) in fixtures/s5_fixtures.py (1.6 (c), The Engineer)
 Record deps (1.6 (c)): S5-2 names the accepted S1, S2, S3, S6 records it resolves as certifiers (ctx.certifiers), and
 their specs in ctx.specs_read, so --stale reports an S5 record whose source record was superseded or edited.
 
-Expressions: the spec's string-subscript form stock.on_hand[i]['length'] is resolved here (_ev) by binding each
-subscripted key to a stack name before check_stack.eval_expr; check_stack itself reads integer subscripts only until
-harness item H-S5-1.
+Expressions: the spec's string-subscript form stock.on_hand[i]['length'] is evaluated by check_stack.eval_expr (H-S5-1 (a),
+1.6 (c)); _ev adds the None and number guards only.
 """
 import math
 import re
@@ -61,22 +60,13 @@ def _run(cid, fn, ctx):
 
 # ---------------------------------------------------------------- expressions and allocation (no drawing)
 
-_SUBS = re.compile(r"([A-Za-z_][\w]*(?:\.[A-Za-z_]\w*)+)\[(\d+)\]\[['\"](\w+)['\"]\]")
-
-
 def _ev(P, expr):
-    """check_stack.eval_expr with the string-subscript form key[i]['field'] bound to a stack name first."""
+    """check_stack.eval_expr (string subscripts key[i]['field'] included, H-S5-1 (a)) behind the None and number guards."""
     if expr is None:
         return None
     if isinstance(expr, (int, float)):
         return float(expr)
-    names = {}
-
-    def sub(m):
-        nm = f"_s5ref{len(names)}"
-        names[nm] = float(P.get(m.group(1))[int(m.group(2))][m.group(3)])
-        return nm
-    return check_stack.eval_expr(_SUBS.sub(sub, str(expr)), P, names)
+    return float(check_stack.eval_expr(str(expr), P, {}))
 
 
 def bar_rows(spec):
@@ -293,13 +283,11 @@ def s5_2(ctx):
             issues.append(f"piece {w} maps to no allocation entry")
     no_row = set()
     for nr in c.get("no_row_members") or []:
-        var = next(k for k in nr if isinstance(nr[k], list))
-        for v in nr[var]:
-            m = nr["member"].format(**{var: v})
+        var = next(k for k in nr if k.endswith("_from"))   # 1.6 (c) FIX 2: prefix rows read from the accepted spec rows
+        rx = re.compile(nr[var])
+        for v in [str(r.get("id")) for r in specs[nr["spec"]][1].get("features") or [] if rx.match(str(r.get("id")))]:
+            m = nr["member"].format(**{var[:-5]: v})
             no_row.add(m)
-            pr = nr["prefix_row"].format(**{var: v})
-            if pr not in {str(r.get("id")) for r in specs[nr["spec"]][1].get("features") or []}:
-                issues.append(f"no-row member {m}: prefix row {pr} not in the accepted {nr['spec'].upper()} spec")
             if m not in members:
                 issues.append(f"no-row member {m} maps to no allocation entry")
     for m in members:

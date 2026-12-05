@@ -10,7 +10,7 @@ from matplotlib.patches import Rectangle  # noqa: E402
 
 
 def build(P, spec, stack):
-    fig, ax = sc.setup_figure(spec["view"], title="S5 stub, on-hand 30-6060 stock map", insets=spec.get("insets"))
+    fig, ax = sc.setup_figure(spec["view"], title="S5 stub, on-hand 30-6060 stock map", insets=spec.get("insets"), layout=spec["sketch"])   # H-S5-2: FIGURE_LAYOUTS s5
     row = next(r for r in spec["features"] if r.get("kind") == "bar")
     length = P.get("stock.on_hand")[row["bar"]["entry"]]["length"]
     sc.draw(row["id"], Rectangle((0, 0), length, P.get("profile.height"), fill=False), ax)
