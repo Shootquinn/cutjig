@@ -94,7 +94,7 @@ def masses(P, feats):
     out.append((f"coupling sleeves x{g('liftmotor.count')}", g("liftmotor.count") * g("liftmotor.coupling_sleeve_mass"), _mz("coupling_sleeve_a", mid(feats["liftmotor_a"])), "fixed, overlay ASSUMED (Designer 2.R R0 1.7)"))
     # 2.L L1 (Design Note 48; Designer 2.L L0 3.1, L0b 1.8): load-cell provision, three sets, fixed, outside W; the
     # transmitter box (2.L L3, Designer L2d 4.2: loadcell.box_mass) at its centre on the base-plate top
-    out.append((f"load-cell carriers x{n_scr}", n_scr * g("loadcell.carrier_mass"), _mz("bracket_anchor_a", zb), "fixed, overlay DERIVED (Designer 2.L L0 3.1; 10 web, L2d 4.2)"))
+    out.append((f"load-cell carriers x{n_scr}", n_scr * g("loadcell.carrier_mass"), _mz("bracket_anchor_a", zb), "fixed, overlay DERIVED (Designer 2.L L0 3.1; 10 web, L2d 4.2; 56 long, L6d 3.1)"))
     out.append((f"cells or fillers with end spacers x{n_scr}", n_scr * (g("loadcell.filler_mass") + g("loadcell.spacer_mass")), _mz("loadcell_a", zb), "fixed, overlay DERIVED (Designer 2.L L0 3.1; cell taken at the filler mass, L0b 1.8)"))
     zs = (feats["loadcell_seat_leg_a"]["z_min"] + feats["loadcell_seat_a"]["z_max"]) / 2 if "loadcell_seat_a" in feats else zb
     out.append((f"load-cell seats (machined L) x{n_scr}", n_scr * g("loadcell.seat_mass"), zs, "fixed, overlay DERIVED (Designer 2.L L0b 1.8)"))

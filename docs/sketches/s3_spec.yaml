@@ -213,7 +213,7 @@ chains:
     - {pair: [loadcell_seat_c, loadcell_c], kind: fastened, certifiers: ["declared: off the plane (the load-cell set c lies behind it, x -21 to -64: foot, cell, seat and leg beyond rows, the carrier web hidden and the clamp bolts in not_drawn); S6-5 reads the S2 record contact"], note: "fixed-end spacer on the seat shelf, 2 x M6 from below"}
     - {pair: [loadcell_c, loadcell_foot_c], kind: fastened, certifiers: ["declared: off the plane (the load-cell set c lies behind it, x -21 to -64: foot, cell, seat and leg beyond rows, the carrier web hidden and the clamp bolts in not_drawn); S6-5 reads the S2 record contact"], note: "carrier foot on the free-end spacer, 2 x M6 from above"}
     - {pair: [loadcell_foot_c, bracket_anchor_c], kind: one_body, certifiers: ["declared: one body (web and foot of the steel carrier, Designer 2.L L0 2 (1))"]}
-    - {pair: [bracket_anchor_c, anchor_c], kind: fastened, certifiers: ["declared: off the plane (the load-cell set c lies behind it, x -21 to -64: foot, cell, seat and leg beyond rows, the carrier web hidden and the clamp bolts in not_drawn); S6-5 reads the S2 record contact"], note: "carrier pad on the block flank, 4 x M6 tapped into the block"}
+    - {pair: [bracket_anchor_c, anchor_c], kind: fastened, certifiers: ["declared: off the plane (the load-cell set c lies behind it, x -21 to -64: foot, cell, seat and leg beyond rows, the carrier web beyond, dashed where hidden, and the clamp bolts in not_drawn); S6-5 reads the S2 record contact"], note: "carrier pad on the block flank, 4 x M4 tapped into the block flank at s +-23.5 (Designer 2.L L6d 1)"}
     - {pair: [anchor_c, anchor_bearing_c], kind: face, certifiers: ["S3 anchor_c|anchor_bearing_c"], face: "cover underside on the upper outer race, jackscrew.anchor_bearing_z + jackscrew.anchor_bearing_width, stall down", note: "lifting cases bear on the block shoulder"}
     - {pair: [anchor_bearing_c, anchor_locknut_c], kind: face, certifiers: ["S3 anchor_locknut_c|anchor_bearing_c"], face: "locknut top under the lower inner race, jackscrew.anchor_bearing_z - jackscrew.anchor_bearing_width, stall down", note: "Loftsman 1.3 (b) re-sign FIX 8; the screw shoulder unloads in the stall-down fault"}
     - {pair: [anchor_locknut_c, screw_c], kind: thread, certifiers: ["S3 anchor_locknut_c|screw_c"], face: "M10x1 thread"}
@@ -274,7 +274,7 @@ reported_items:
   - {id: retract_limit, text: "retract with bind, no core aboard (Design Note 46 addendum 2 (f)): per-screw force (W + liftload.f_bind) / 3, torque to free it at each end of thread_mu, the retract current limit band at liftload.retract_limit_mu (from that torque to liftmotor.holding_torque), the mu up to which full current frees F_bind, and the bind freed at full current per mu (Step 2 R2-16i; ruled at W 82.51: band 0.542 to 0.6 N m, mu limit 0.174, model read against 0.666 N m, Design Note 47 addendum 4 (n); was 0.511, 0.188, 0.628 at W 76.08, addendum (c))", source: "load_cases (W_kg), liftload.f_bind, liftload.retract_limit_mu, liftmotor.holding_torque, jackscrew.lead, mean_diameter, thread_mu, thread_half_angle", needs_drawing: false}
   - {id: backdrive, text: "lead angle against friction angle, back-drive efficiency", source: "jackscrew.lead, mean_diameter, thread_mu, thread_half_angle", needs_drawing: false}
   - {id: screw_share, text: "per-screw (load / 3) and two-screw (load / 2) force per case", source: "load_cases", needs_drawing: false}
-  - {id: loadcell_mount, text: "load-cell provision (Design Note 48): minimum anchor-mount rotational stiffness 10 x 4 E I / L_t against loadcell.mount_stiffness_min; static_lateral margin at K 1.0 (anchor not fixed) against SF 3; NOTE: the K 0.7 credit with cells rests on loadcell.mount_stiffness_est (in series 2.48e7 N mm/rad, 4.5 x the requirement; carrier web 3.50e7 at 10 thick, cell torsion on an ASSUMED section, seat clamp)", source: "S3-2 d_r, E, column length (L_t); loadcell.mount_stiffness_min, mount_stiffness_est; load_cases static_lateral; Designer 2.L L0 3.3, L0b 3, L2d 1", needs_drawing: false}
+  - {id: loadcell_mount, text: "load-cell provision (Design Note 48): minimum anchor-mount rotational stiffness 10 x 4 E I / L_t against loadcell.mount_stiffness_min; static_lateral margin at K 1.0 (anchor not fixed) against SF 3; NOTE: the K 0.7 credit with cells rests on loadcell.mount_stiffness_est (in series 3.02e7 N mm/rad, 5.5 x the requirement; carrier web 4.67e7 at 56 long and 10 thick, cell torsion on an ASSUMED section, seat clamp)", source: "S3-2 d_r, E, column length (L_t); loadcell.mount_stiffness_min, mount_stiffness_est; load_cases static_lateral; Designer 2.L L0 3.3, L0b 3, L2d 1, L6d 1", needs_drawing: false}
   - {id: tension_segment, text: "screw length in tension below the nut per S1 pose in the stall-down fault", source: "drawn anchor bearing line (anchor_bearing_c:line) and check_stack nut_z per pose", needs_drawing: true}
 reported:
   - "the reported_items above (RPT); no threshold, never asserted"
@@ -302,12 +302,10 @@ not_drawn:
   - {part: coupling sleeves a and b, omit: off_plane, rows: [coupling_sleeve_a, coupling_sleeve_b], reason: 'with the screw a and b sets, off the plane'}
   - {part: 'park pin, lug and block', omit: off_plane, rows_s2: [park_pin_lug, park_pin_block, park_pin], reason: 'at member a, off the plane (Designer 2.R R0 1.4)'}
   - {part: 'foot plates and bolts a, b', omit: off_plane, rows_s2: [foot_plate_a, foot_plate_b, foot_bolt_a, foot_bolt_b], reason: 'at members a and b, off the plane'}
-  - {part: 'load-cell carrier web c (section)', omit: deferred, rows: [bracket_anchor_c], owner: 'The Engineer (2.L L1; 2.L L3 Topologist FIX 1): the web (s 184 to 226, z_A 945.5 to 998.5, x -21 to -33) lies wholly behind the cut anchor block c (s 184 to 226, z_A 975.5 to 1005.5) and coupling sleeve c (z_A 939.5 to 975.5); the depth convention clause (iv) (sketch_common.exact_outlines, closed outline of a cut prism or plate) now reads the block and sleeve as occluders across their bores, so a beyond web row would be hidden over its whole extent and draws no line (hidden lines omitted in a section); listed as the record of the omitted part', reason: 'hidden behind the anchor block and coupling sleeve c (ASME Y14.3: hidden lines omitted in a section); drawn in the plan inset and in S2 (Design Note 48)'}
   - {part: 'seat clamp bolts c (2 x M8 x 80, crush sleeves, washers)', omit: deferred, rows: [], owner: 'The Engineer (harness item, 2.L L1): the plane x = 0 cuts each bolt and sleeve square to its axis (axis along x at s 262, z_A 836.5 and 896.5), so the cut faces are a disc and two annuli; V6 admits circles in the section only as ball sub-artists, and a cut circle form for a bolt end-on is a harness item (rows loadcell_clamp_c, loadcell_clamp_low_c are drawn in S2)', reason: 'cut by the plane across the column c tube (u -262), the far-flank heads in front of it; listed, not drawn (Design Note 48 addendum D2 B; Designer 2.L L0b 1.1)'}
   - {part: 'load-cell sets a and b (clamp bolts; the carrier, cell and seat are in the inset)', omit: off_plane, rows_s2: [bracket_anchor_a, loadcell_foot_a, loadcell_a, loadcell_seat_a, loadcell_seat_leg_a, loadcell_clamp_a, loadcell_clamp_low_a, bracket_anchor_b, loadcell_foot_b, loadcell_b, loadcell_seat_b, loadcell_seat_leg_b, loadcell_clamp_b, loadcell_clamp_low_b], reason: 'with the screw a and b sets, off the plane (Design Note 48)'}
-  - {part: 'load-cell transmitter box', omit: off_plane, rows_s2: [loadcell_box], reason: 'box at x 130 to 210, in front of the plane; drawn in S2 (Design Note 48 addendum D3 A)'}
-  - {part: 'load-cell cables a and c (D 5, in the y -304 rail outer T-slot)', omit: deferred, owner: 'The Engineer (harness item, 2.L L3): the plane x = 0 cuts cables a and c square to their axis in the base-frame rail outer T-slot (y -299.24; z_A -12 for a, -18 for c; loadcell.cable_route_a, _c); a cut circle form for a cable end-on is a harness item, as the seat clamp bolts c; cable b and the rest of a and c lie off the plane', reason: 'two D 5 discs in the rail T-slot at u -299.24; drawn in S2 (rows loadcell_cable_a, _b, _c; Designer 2.L L2d 2)'}
-figure_note: "Not drawn: gear-guard segment 1 (beyond, deferred: renderer depth split); gear-guard segment 3 (in front of the plane); coupling sleeves a and b; park pin, lug and block (member a); foot plates and bolts a, b; load-cell carrier web c (hidden behind the anchor block and coupling sleeve, inset); seat clamp bolts c (cut square to their axis, deferred: harness circle form); load-cell sets a and b (S2, inset); load-cell transmitter box (S2); load-cell cables a and c (cut in the rail T-slot, deferred: harness circle form; S2); screw a set (beyond); screw b set (in front); pinions a and b, iris pinions a and b, support boxes a and b; NEMA 23 a and b, NEMA 17 a and b; profile rails, carriages, ring ears, steel-tube column tops and tie plate (cropped above member c); descent-stop pad and post, descent arm (beyond); descent pads, posts and arms b and c (off the plane); home switch c body and home-switch bracket (hidden; lever drawn); base-frame end members and plate supports; front M3 standoffs; front nut shoulder screw (cut away); rear nut shoulder screw (the inboard screw stands for the set); receiver shoulder bolts 4 x M5 (off the plane, PCD 180); receiver spigot below the plate top (S4-a); +X wing of the wing nut (cut away); race, iris flange, rod, stub shafts, bushings, couplings, stabilizer rollers, hanger (S6). Iris and spider-to-inner-barrel joint: other developer (Quinn note 7). Hatch: aluminium, extrusion, steel, brass, plastic (legend); Load-cell provision (Design Note 48): a user-fitted cell in the anchor path must give each anchor mount at least 5.49e6 N mm/rad about both horizontal axes (10 x 4 E I / L_t: root d 10.5, E I 1.193e8 N mm2, L_t 870); below that the anchor is not fixed: K rises toward 1.0 and static_lateral falls to 2.85 against SF 3; the K 0.7 credit with a cell fitted rests on an estimate of 2.5e7 N mm/rad (carrier web, cell torsion on an ASSUMED section, clamp: NOTE); the filler bar meets it; fit three cells or three fillers, never a mix."
+  - {part: 'load-cell transmitter box', omit: off_plane, rows_s2: [loadcell_box], reason: 'box at x 130 to 210, in front of the plane; drawn in S2 (Design Note 48 addendum D3 A); the cables are not drawn in any sketch (Design Note 50 (b): text route in the S2 note)'}
+figure_note: "Not drawn: gear-guard segment 1 (beyond, deferred: renderer depth split); gear-guard segment 3 (in front of the plane); coupling sleeves a and b; park pin, lug and block (member a); foot plates and bolts a, b; seat clamp bolts c (cut square to their axis, deferred: harness circle form); load-cell sets a and b (S2, inset); load-cell transmitter box (S2); screw a set (beyond); screw b set (in front); pinions a and b, iris pinions a and b, support boxes a and b; NEMA 23 a and b, NEMA 17 a and b; profile rails, carriages, ring ears, steel-tube column tops and tie plate (cropped above member c); descent-stop pad and post, descent arm (beyond); descent pads, posts and arms b and c (off the plane); home switch c body and home-switch bracket (hidden; lever drawn); base-frame end members and plate supports; front M3 standoffs; front nut shoulder screw (cut away); rear nut shoulder screw (the inboard screw stands for the set); receiver shoulder bolts 4 x M5 (off the plane, PCD 180); receiver spigot below the plate top (S4-a); +X wing of the wing nut (cut away); race, iris flange, rod, stub shafts, bushings, couplings, stabilizer rollers, hanger (S6). Iris and spider-to-inner-barrel joint: other developer (Quinn note 7). Hatch: aluminium, extrusion, steel, brass, plastic (legend); Load-cell provision (Design Note 48): a user-fitted cell in the anchor path must give each anchor mount at least 5.49e6 N mm/rad about both horizontal axes (10 x 4 E I / L_t: root d 10.5, E I 1.193e8 N mm2, L_t 870); below that the anchor is not fixed: K rises toward 1.0 and static_lateral falls to 2.85 against SF 3; the K 0.7 credit with a cell fitted rests on an estimate of 3.0e7 N mm/rad (carrier web, cell torsion on an ASSUMED section, clamp: NOTE); the filler bar meets it; fit three cells or three fillers, never a mix."
 
 part_list:
   - {part: "gear-guard segment 2 (cut at theta 270)", row: gear_guard_2}
@@ -333,9 +331,9 @@ part_list:
   - {part: "anchor locknut", row: anchor_locknut_c}
   - {part: "nut shoulder screw (inboard)", row: nut_screws_c}
   - {part: "top-guide bracket arm c", row: bracket_guide_c}
-  - {part: "load-cell set c behind the plane (carrier foot, cell or filler, seat and leg; dashed where hidden); carrier web c in the inset (hidden in the section)", row: "loadcell_foot_c, loadcell_c, loadcell_seat_c, loadcell_seat_leg_c; bracket_anchor_c (inset)"}
+  - {part: "load-cell set c behind the plane (carrier web and foot, cell or filler, seat and leg; dashed where hidden)", row: "bracket_anchor_c, loadcell_foot_c, loadcell_c, loadcell_seat_c, loadcell_seat_leg_c"}
   - {part: "inset: load-cell carriers, cells or fillers, seats a, b, c", row: "bracket_anchor_a/_b/_c, loadcell_foot_a/_b/_c, loadcell_a/_b/_c, loadcell_seat_a/_b/_c"}
-  - {part: "seat clamp bolts c, sleeves, washers; load-cell sets a, b; transmitter box and cables", row: not_drawn}
+  - {part: "seat clamp bolts c, sleeves, washers; load-cell sets a, b; transmitter box", row: not_drawn}
   - {part: "member c", row: frame_upper_c}
   - {part: "NEMA 17 c, pilot, shaft", row: "liftmotor_c, liftmotor_pilot_c, liftmotor_shaft_c"}
   - {part: "beam coupling", row: coupling_c}
@@ -1308,14 +1306,14 @@ features:
   place: {r_in: jackscrew.pitch_radius, theta: 'jackscrew.angle[2]', half_width: liftmotor.screw_end_d / 2, footprint: round}
 - id: anchor_c
   name: fixed anchor
-  shape: 'anchor block 42 square x 30, block 975.5 to 998.5 and a separate bolted cover 998.5 to 1005.5 (bearings enter from the top), the cover hatched at the opposite angle with its joint line drawn at 998.5: bore 26 for the back-to-back pair, shoulder bore 20 under the outer races (face at 982.5), cover bore 16 over them (face at 998.5); locknut (row anchor_locknut_c) under the inner races, screw shoulder on the upper inner race; the block carries both axial directions; outer face on the arm end at r 226; 42 square in the inset, faces radial (Designer 1.3 (b) FIX 3; Loftsman 1.3 (b) FIX 1, 2)'
+  shape: 'anchor block 56 (radial, s 177 to 233) x 42 x 30 (Designer 2.L L6d 1), block 975.5 to 998.5 and a separate bolted cover 998.5 to 1005.5 (bearings enter from the top), the cover hatched at the opposite angle with its joint line drawn at 998.5: bore 26 for the back-to-back pair, shoulder bore 20 under the outer races (face at 982.5), cover bore 16 over them (face at 998.5); locknut (row anchor_locknut_c) under the inner races, screw shoulder on the upper inner race; the block carries both axial directions; outer face at r 233; 56 x 42 in the inset, cover 56 x 42 x 7, faces radial (Designer 1.3 (b) FIX 3; Loftsman 1.3 (b) FIX 1, 2)'
   kind: prism
   axis: null
   projection: rectangle
-  keys: [jackscrew.anchor_z, jackscrew.anchor_allowance, jackscrew.anchor_block_width, jackscrew.anchor_bearing_od, jackscrew.pitch_radius, jackscrew.angle, jackscrew.anchor_shoulder_bore, jackscrew.anchor_cover_bore, jackscrew.anchor_bearing_z, jackscrew.anchor_bearing_width]
-  label_at: {x: -178, z: 1025}   # 2.L L1: 10 up, clear of the load-cell carrier foot c top (z_S 1015.5) behind the plane; 2.R redraw: 3 further from the coupling sleeve c inner wall (u -184, to z 1035.5); was x -181 (P9r3 TXCL)
+  keys: [jackscrew.anchor_z, jackscrew.anchor_allowance, jackscrew.anchor_block_width, jackscrew.anchor_block_length, jackscrew.anchor_bearing_od, jackscrew.pitch_radius, jackscrew.angle, jackscrew.anchor_shoulder_bore, jackscrew.anchor_cover_bore, jackscrew.anchor_bearing_z, jackscrew.anchor_bearing_width]
+  label_at: {x: -150, z: 1030}   # 2.L L7: two lines, 28 right and 5 up, clear of the bracket_anchor_c web edge (u -177, drawn beyond) and of the keepout (u -86); the leader rises to the cover face clear of the web top corner; 2.L L1: 10 up, clear of the load-cell carrier foot c top (z_S 1015.5) behind the plane; 2.R redraw: 3 further from the coupling sleeve c inner wall (u -184, to z 1035.5); was x -181 (P9r3 TXCL)
   z_rule: {z_min: jackscrew.anchor_z, z_max: jackscrew.anchor_z + jackscrew.anchor_allowance}
-  place: {r_in: jackscrew.pitch_radius - jackscrew.anchor_block_width / 2, r_out: jackscrew.pitch_radius + jackscrew.anchor_block_width / 2, theta: 'jackscrew.angle[2]', half_width: jackscrew.anchor_block_width / 2, footprint: radial}
+  place: {r_in: jackscrew.pitch_radius - jackscrew.anchor_block_length / 2, r_out: jackscrew.pitch_radius + jackscrew.anchor_block_length / 2, theta: 'jackscrew.angle[2]', half_width: jackscrew.anchor_block_width / 2, footprint: radial}
   neighbours:
   - {id: bracket_anchor_c, class: C, source: 'carrier pad on the block flank at |t| 21 (Design Note 48; Designer 2.L L0 2 (1)): plan faces touch'}
   - {id: standoffs_c, class: C, source: standoff tops on the block underside}
@@ -1336,14 +1334,15 @@ features:
   section_class: cut
   projection_by_axes: {section: rectangle, inset_plan: rectangle}
   section_u:
-  - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.anchor_block_width / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.anchor_shoulder_bore / 2', jackscrew.anchor_z, jackscrew.anchor_bearing_z - jackscrew.anchor_bearing_width]
-  - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.anchor_shoulder_bore / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.anchor_block_width / 2', jackscrew.anchor_z, jackscrew.anchor_bearing_z - jackscrew.anchor_bearing_width]
-  - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.anchor_block_width / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.anchor_bearing_od / 2', jackscrew.anchor_bearing_z - jackscrew.anchor_bearing_width, jackscrew.anchor_bearing_z + jackscrew.anchor_bearing_width]
-  - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.anchor_bearing_od / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.anchor_block_width / 2', jackscrew.anchor_bearing_z - jackscrew.anchor_bearing_width, jackscrew.anchor_bearing_z + jackscrew.anchor_bearing_width]
-  - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.anchor_block_width / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.anchor_cover_bore / 2', jackscrew.anchor_bearing_z + jackscrew.anchor_bearing_width, jackscrew.anchor_z + jackscrew.anchor_allowance]
-  - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.anchor_cover_bore / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.anchor_block_width / 2', jackscrew.anchor_bearing_z + jackscrew.anchor_bearing_width, jackscrew.anchor_z + jackscrew.anchor_allowance]
+  - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.anchor_block_length / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.anchor_shoulder_bore / 2', jackscrew.anchor_z, jackscrew.anchor_bearing_z - jackscrew.anchor_bearing_width]
+  - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.anchor_shoulder_bore / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.anchor_block_length / 2', jackscrew.anchor_z, jackscrew.anchor_bearing_z - jackscrew.anchor_bearing_width]
+  - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.anchor_block_length / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.anchor_bearing_od / 2', jackscrew.anchor_bearing_z - jackscrew.anchor_bearing_width, jackscrew.anchor_bearing_z + jackscrew.anchor_bearing_width]
+  - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.anchor_bearing_od / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.anchor_block_length / 2', jackscrew.anchor_bearing_z - jackscrew.anchor_bearing_width, jackscrew.anchor_bearing_z + jackscrew.anchor_bearing_width]
+  - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.anchor_block_length / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) - jackscrew.anchor_cover_bore / 2', jackscrew.anchor_bearing_z + jackscrew.anchor_bearing_width, jackscrew.anchor_z + jackscrew.anchor_allowance]
+  - ['jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.anchor_cover_bore / 2', 'jackscrew.pitch_radius * sind(jackscrew.angle[2]) + jackscrew.anchor_block_length / 2', jackscrew.anchor_bearing_z + jackscrew.anchor_bearing_width, jackscrew.anchor_z + jackscrew.anchor_allowance]
   hatch: aluminium
-  label: {text: 'fixed anchor, block', key: jackscrew.anchor_block_width, fmt: .0f}
+  label_anchor_frac: 0.95   # 2.L L7: lands on the cover's outer face (z_A 1004.0), above the web top (998.5) whose hidden edge lies on the block face below
+  label: {text: "fixed anchor,\nblock", key: jackscrew.anchor_block_length, fmt: .0f}   # 2.L L7 (Designer L6d 3.2): radial length 56 (the section plane is radial); tangential 42 in S1 and S2
   hatch_split: {at: jackscrew.anchor_bearing_z + jackscrew.anchor_bearing_width, above: 'section.hatch_alt (aluminium ||, cover)', joint_line: true, source: 'Designer 1.3 (b) re-sign FIX C; the cover pieces stay in anchor_c.section_u so the row extent matches the shared z_rule (X1, K6)'}
 - id: anchor_bearing_c
   name: anchor bearings
@@ -1479,7 +1478,7 @@ features:
   sub_artists: [balls]
 - id: bracket_anchor_c
   name: load-cell carrier web
-  shape: 'steel load-cell carrier replacing the 30-6060 stub arm (Design Note 48), web: 10 thick at |t| 23 to 33 (Designer 2.L L2d 1), s 184 to 226, z_A 945.5 to 998.5, with a 2 mm pad (|t| 21 to 23) on the anchor block flank over the block body height (975.5 to 998.5), fixed by 4 x M6 x 20 DIN 7984 8.8 low-head socket screws in counterbores D11 x 4.5, heads 0.5 below the web face, tapped into the block (s 205 +- 14, z 980.5, 993.5; Designer 2.L L2d 1); foot in row loadcell_foot; on the clockwise (rail-free) flank (loadcell.side); the pad is drawn over the web height (envelope: the web stands 2.0 off the coupling sleeve below the block) (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+  shape: 'steel load-cell carrier replacing the 30-6060 stub arm (Design Note 48), web: 10 thick at |t| 23 to 33 (Designer 2.L L2d 1), s 177 to 233 (Designer 2.L L6d 1), z_A 945.5 to 998.5, with a 2 mm pad (|t| 21 to 23) on the anchor block flank over the block body height (975.5 to 998.5), fixed by 4 x M4 x 20 DIN 7984 8.8 low-head socket screws, heads on the web face (no counterbores), through 4.5 holes, tapped 8 engaged into the block flank (s 205 +- 23.5, z 980.5, 993.5; Designer 2.L L6d 1); foot in row loadcell_foot; on the clockwise (rail-free) flank (loadcell.side); the pad is drawn over the web height (envelope: the web stands 2.0 off the coupling sleeve below the block) (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
   kind: prism
   axis: null
   projection: rectangle
@@ -1492,13 +1491,14 @@ features:
     - ['(loadcell.web_s[0]) * cosd(jackscrew.angle[2]) - (loadcell.side[2] * (loadcell.web_t[1])) * sind(jackscrew.angle[2])', '(loadcell.web_s[0]) * sind(jackscrew.angle[2]) + (loadcell.side[2] * (loadcell.web_t[1])) * cosd(jackscrew.angle[2])']
   label: null
   neighbours:
-  - {id: anchor_c, class: C, g_min: 0, source: 'pad on the anchor block flank at |t| 21, 4 x M6 DIN 7984 low-head in counterbores, tapped into the block (Designer 2.L L0 2 (1), L2d 1); plan faces touch', kind: fastened}
+  - {id: anchor_c, class: C, g_min: 0, source: 'pad on the anchor block flank at |t| 21, 4 x M4 DIN 7984 low-head, heads on the web face, tapped 8 into the block flank at s +-23.5 (Designer 2.L L0 2 (1), L6d 1); plan faces touch', kind: fastened}
   - {id: loadcell_foot_c, class: C, g_min: 0, source: 'one body: web and foot of the steel carrier (Designer 2.L L0 2 (1))', kind: one_body}
   - {id: coupling_sleeve_c, class: G, g_min: 0, source: 'web 2.0 off the coupling sleeve below the block (Designer 2.L L0 2 (1)); the row draws the 2 mm pad over the whole web height (envelope), so the drawn distance reads 0'}
   sense: []
   chain: [axial]
   moves: false
-  axes: [inset_plan]
+  axes: [section, inset_plan]   # 2.L L7 (Designer L6d): the web at s 177 to 233 stands past the coupling sleeve c (s 184 to 226) below the block; drawn beyond, dashed where hidden
+  section_class: beyond
 - id: loadcell_foot_c
   name: load-cell carrier foot
   shape: 'carrier foot, steel 10 thick, one body with the carrier web: s 174 to 226, |t| 23 to 62, z_A 945.5 to 955.5 on the free-end spacer, 2 x M6 x 30 ISO 4762 8.8 from above; foot top 10.14 under the descent arm (a, b); on the clockwise (rail-free) flank (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
@@ -1834,13 +1834,13 @@ features:
   axes: [inset_plan]
 - id: anchor_a
   name: bottom anchor
-  shape: anchor block 42 square, faces radial and tangential (inset; Design Notes 31)
+  shape: anchor block 56 (radial) x 42, faces radial and tangential (inset; Design Notes 31; Designer 2.L L6d 1)
   kind: prism
   axis: null
   projection: rectangle
-  keys: [jackscrew.anchor_z, jackscrew.anchor_allowance, jackscrew.anchor_block_width, jackscrew.pitch_radius, jackscrew.angle]
+  keys: [jackscrew.anchor_z, jackscrew.anchor_allowance, jackscrew.anchor_block_width, jackscrew.anchor_block_length, jackscrew.pitch_radius, jackscrew.angle]
   z_rule: {z_min: jackscrew.anchor_z, z_max: jackscrew.anchor_z + jackscrew.anchor_allowance}
-  place: {r_in: jackscrew.pitch_radius - jackscrew.anchor_block_width / 2, r_out: jackscrew.pitch_radius + jackscrew.anchor_block_width / 2, theta: 'jackscrew.angle[1]', half_width: jackscrew.anchor_block_width / 2, footprint: radial}
+  place: {r_in: jackscrew.pitch_radius - jackscrew.anchor_block_length / 2, r_out: jackscrew.pitch_radius + jackscrew.anchor_block_length / 2, theta: 'jackscrew.angle[1]', half_width: jackscrew.anchor_block_width / 2, footprint: radial}
   neighbours:
   - {id: screw_a, class: N, source: screw bottom in the anchor bearings}
   sense:
@@ -1851,7 +1851,7 @@ features:
   axes: [inset_plan]
 - id: bracket_anchor_a
   name: load-cell carrier web
-  shape: 'steel load-cell carrier replacing the 30-6060 stub arm (Design Note 48), web: 10 thick at |t| 23 to 33 (Designer 2.L L2d 1), s 184 to 226, z_A 945.5 to 998.5, with a 2 mm pad (|t| 21 to 23) on the anchor block flank over the block body height (975.5 to 998.5), fixed by 4 x M6 x 20 DIN 7984 8.8 low-head socket screws in counterbores D11 x 4.5, heads 0.5 below the web face, tapped into the block (s 205 +- 14, z 980.5, 993.5; Designer 2.L L2d 1); foot in row loadcell_foot; on the counter-clockwise (rail) flank (loadcell.side); the pad is drawn over the web height (envelope: the web stands 2.0 off the coupling sleeve below the block) (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+  shape: 'steel load-cell carrier replacing the 30-6060 stub arm (Design Note 48), web: 10 thick at |t| 23 to 33 (Designer 2.L L2d 1), s 177 to 233 (Designer 2.L L6d 1), z_A 945.5 to 998.5, with a 2 mm pad (|t| 21 to 23) on the anchor block flank over the block body height (975.5 to 998.5), fixed by 4 x M4 x 20 DIN 7984 8.8 low-head socket screws, heads on the web face (no counterbores), through 4.5 holes, tapped 8 engaged into the block flank (s 205 +- 23.5, z 980.5, 993.5; Designer 2.L L6d 1); foot in row loadcell_foot; on the counter-clockwise (rail) flank (loadcell.side); the pad is drawn over the web height (envelope: the web stands 2.0 off the coupling sleeve below the block) (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
   kind: prism
   axis: null
   projection: rectangle
@@ -1864,7 +1864,7 @@ features:
     - ['(loadcell.web_s[0]) * cosd(jackscrew.angle[1]) - (loadcell.side[1] * (loadcell.web_t[1])) * sind(jackscrew.angle[1])', '(loadcell.web_s[0]) * sind(jackscrew.angle[1]) + (loadcell.side[1] * (loadcell.web_t[1])) * cosd(jackscrew.angle[1])']
   label: null
   neighbours:
-  - {id: anchor_a, class: C, g_min: 0, source: 'pad on the anchor block flank at |t| 21, 4 x M6 DIN 7984 low-head in counterbores, tapped into the block (Designer 2.L L0 2 (1), L2d 1); plan faces touch', kind: fastened}
+  - {id: anchor_a, class: C, g_min: 0, source: 'pad on the anchor block flank at |t| 21, 4 x M4 DIN 7984 low-head, heads on the web face, tapped 8 into the block flank at s +-23.5 (Designer 2.L L0 2 (1), L6d 1); plan faces touch', kind: fastened}
   - {id: loadcell_foot_a, class: C, g_min: 0, source: 'one body: web and foot of the steel carrier (Designer 2.L L0 2 (1))', kind: one_body}
   - {id: coupling_sleeve_a, class: G, g_min: 0, source: 'web 2.0 off the coupling sleeve below the block (Designer 2.L L0 2 (1)); the row draws the 2 mm pad over the whole web height (envelope), so the drawn distance reads 0'}
   sense: []
@@ -2028,13 +2028,13 @@ features:
   axes: [inset_plan]
 - id: anchor_b
   name: bottom anchor
-  shape: anchor block 42 square, faces radial and tangential (inset; Design Notes 31)
+  shape: anchor block 56 (radial) x 42, faces radial and tangential (inset; Design Notes 31; Designer 2.L L6d 1)
   kind: prism
   axis: null
   projection: rectangle
-  keys: [jackscrew.anchor_z, jackscrew.anchor_allowance, jackscrew.anchor_block_width, jackscrew.pitch_radius, jackscrew.angle]
+  keys: [jackscrew.anchor_z, jackscrew.anchor_allowance, jackscrew.anchor_block_width, jackscrew.anchor_block_length, jackscrew.pitch_radius, jackscrew.angle]
   z_rule: {z_min: jackscrew.anchor_z, z_max: jackscrew.anchor_z + jackscrew.anchor_allowance}
-  place: {r_in: jackscrew.pitch_radius - jackscrew.anchor_block_width / 2, r_out: jackscrew.pitch_radius + jackscrew.anchor_block_width / 2, theta: 'jackscrew.angle[0]', half_width: jackscrew.anchor_block_width / 2, footprint: radial}
+  place: {r_in: jackscrew.pitch_radius - jackscrew.anchor_block_length / 2, r_out: jackscrew.pitch_radius + jackscrew.anchor_block_length / 2, theta: 'jackscrew.angle[0]', half_width: jackscrew.anchor_block_width / 2, footprint: radial}
   neighbours:
   - {id: screw_b, class: N, source: screw bottom in the anchor bearings}
   sense:
@@ -2045,7 +2045,7 @@ features:
   axes: [inset_plan]
 - id: bracket_anchor_b
   name: load-cell carrier web
-  shape: 'steel load-cell carrier replacing the 30-6060 stub arm (Design Note 48), web: 10 thick at |t| 23 to 33 (Designer 2.L L2d 1), s 184 to 226, z_A 945.5 to 998.5, with a 2 mm pad (|t| 21 to 23) on the anchor block flank over the block body height (975.5 to 998.5), fixed by 4 x M6 x 20 DIN 7984 8.8 low-head socket screws in counterbores D11 x 4.5, heads 0.5 below the web face, tapped into the block (s 205 +- 14, z 980.5, 993.5; Designer 2.L L2d 1); foot in row loadcell_foot; on the clockwise (rail) flank (loadcell.side); the pad is drawn over the web height (envelope: the web stands 2.0 off the coupling sleeve below the block) (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
+  shape: 'steel load-cell carrier replacing the 30-6060 stub arm (Design Note 48), web: 10 thick at |t| 23 to 33 (Designer 2.L L2d 1), s 177 to 233 (Designer 2.L L6d 1), z_A 945.5 to 998.5, with a 2 mm pad (|t| 21 to 23) on the anchor block flank over the block body height (975.5 to 998.5), fixed by 4 x M4 x 20 DIN 7984 8.8 low-head socket screws, heads on the web face (no counterbores), through 4.5 holes, tapped 8 engaged into the block flank (s 205 +- 23.5, z 980.5, 993.5; Designer 2.L L6d 1); foot in row loadcell_foot; on the clockwise (rail) flank (loadcell.side); the pad is drawn over the web height (envelope: the web stands 2.0 off the coupling sleeve below the block) (Designer 2.L L0 (research/sean/cr_scratch/step2_designer_loadcell.md) / L0b (research/sean/cr_scratch/step2_designer_loadcell_values.md))'
   kind: prism
   axis: null
   projection: rectangle
@@ -2058,7 +2058,7 @@ features:
     - ['(loadcell.web_s[0]) * cosd(jackscrew.angle[0]) - (loadcell.side[0] * (loadcell.web_t[1])) * sind(jackscrew.angle[0])', '(loadcell.web_s[0]) * sind(jackscrew.angle[0]) + (loadcell.side[0] * (loadcell.web_t[1])) * cosd(jackscrew.angle[0])']
   label: null
   neighbours:
-  - {id: anchor_b, class: C, g_min: 0, source: 'pad on the anchor block flank at |t| 21, 4 x M6 DIN 7984 low-head in counterbores, tapped into the block (Designer 2.L L0 2 (1), L2d 1); plan faces touch', kind: fastened}
+  - {id: anchor_b, class: C, g_min: 0, source: 'pad on the anchor block flank at |t| 21, 4 x M4 DIN 7984 low-head, heads on the web face, tapped 8 into the block flank at s +-23.5 (Designer 2.L L0 2 (1), L6d 1); plan faces touch', kind: fastened}
   - {id: loadcell_foot_b, class: C, g_min: 0, source: 'one body: web and foot of the steel carrier (Designer 2.L L0 2 (1))', kind: one_body}
   - {id: coupling_sleeve_b, class: G, g_min: 0, source: 'web 2.0 off the coupling sleeve below the block (Designer 2.L L0 2 (1)); the row draws the 2 mm pad over the whole web height (envelope), so the drawn distance reads 0'}
   sense: []

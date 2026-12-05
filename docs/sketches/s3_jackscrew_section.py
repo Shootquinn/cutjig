@@ -78,6 +78,18 @@ def _mirror(ax, fid, r0, r1, lo, hi, **kw):
         sc.draw_rect(ax, fid, s * r0, s * r1, lo, hi, **kw)
 
 
+def _u_union(spans):
+    """2.L L7 (M1 s2l2 S3 F1 residual): u spans of one row's plan pieces merged where they meet or overlap, so a row whose
+    pieces abut (seat c: leg top and shelf) is one elevation outline; two dashed edges on one line read solid."""
+    out = []
+    for a, b in sorted(spans):
+        if out and a <= out[-1][1] + sc.TOL_Z:
+            out[-1] = (out[-1][0], max(out[-1][1], b))
+        else:
+            out.append((a, b))
+    return out
+
+
 def _section_pieces(pz, row, z0, z1):
     """Spec section entries [r_in, r_out(, z_lo, z_hi)] as (r0, r1, lo, hi), z in z_S (omitted z: the row's extent)."""
     sec = row["section"]
@@ -229,9 +241,8 @@ def draw_section_row(ax, pz, spec, row):
         sc.draw_rect(ax, fid, us - half, us + half, z0, z1, **kw)
         return
     if f.get("plan_pieces"):                             # standoffs: one elevation per plan piece (u = plan y)
-        for pc in f["plan_pieces"]:
-            ys = [p[1] for p in pc]
-            sc.draw_rect(ax, fid, min(ys), max(ys), z0, z1)
+        for u0, u1 in _u_union([(min(p[1] for p in pc), max(p[1] for p in pc)) for pc in f["plan_pieces"]]):
+            sc.draw_rect(ax, fid, u0, u1, z0, z1)
         return
     if f.get("place"):
         u0, u1 = pz.u(fid)

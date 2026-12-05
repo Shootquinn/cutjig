@@ -1,7 +1,7 @@
 {
  "sketch": "s2",
  "rev": 16,
- "timestamp": "2026-12-04T16:47:45",
+ "timestamp": "2026-12-04T20:14:02",
  "spec": "s2_spec.yaml",
  "spec_status": "1.5 (c) red-first by The Engineer, 2026-11-30 (research/sean/cr_scratch/step1.5_engineer_redfirst.md: box tie ring rows top_tie_plate and tie_post_x (Designer P2f2 R5)); 1.5 (b) edits for S2 r12, sign-off due (Designer part list, Loftsman placement): lobed ring, support boxes, both pinion sets, NEMA 17s, bevels, stabilizer ring, rails on tied members, descent pad at theta 176 (Design Note 37 addendum after P2r); history: signed (Designer, Loftsman 1.2 (b), with re-check sections; step1.2_designer_spec_signoff.md, step1.2_loftsman_spec_signoff.md); 1.2 (c) gear section field added for the plan annulus (signed at (c) by the Loftsman, Designer, Topologist and Software Engineer after P5f); 1.2 (h) r2 edits (gear ticks and shape text, label_theta, reference rows, F6 label text, pinion|gear_hub G 3, S2-5b over moves: true) re-checked by the Loftsman and the Topologist; r3 edits (tick toe pinion.r_toe 96.54 per Design Notes 29, plan_style: stand_in on the ties) signed by the Designer (sign-off r3); r4 edits (outline_matches on base_plate, stand_in_owner on the ties, label_side left on descent_stop) signed by the Designer (sign-off r4); r5 edit (label_theta 150 on descent_stop, Designer sign-off r4 FIX D4-1; step1.2_engineer_revision_r5.md); 1.3 P1Rf: reported_items (Designer P1Rd section 5) and label suffixes on drill_head and descent_stop (Designer P1Rd FIX D2)",
  "script": "s2_plan.py",
@@ -9,7 +9,7 @@
  "frame": "z_S = z_A + jig.datum_a_above_floor",
  "files_sha256": {
   "params.yaml": "9469288a75c2dc57536e2a37f4e18db32e5da2a10d3bf8139cedfe006811c7b7",
-  "proposed_params.yaml": "de851ee86be05eacef6ac6a269e188035c8043c02c5587ded05079a80a2bd533"
+  "proposed_params.yaml": "dfca485fc2dcb4cfe08ba9ed83a453ff16d66f0c81b2c076c997b0223d254130"
  },
  "keys_read": {
   "base.column_notch": {
@@ -779,6 +779,26 @@
    "origin": "overlay",
    "status": "ASSUMED"
   },
+  "jackscrew.anchor_bearing_od": {
+   "value": 26,
+   "origin": "overlay",
+   "status": "ASSUMED"
+  },
+  "jackscrew.anchor_bearing_width": {
+   "value": 8,
+   "origin": "overlay",
+   "status": "ASSUMED"
+  },
+  "jackscrew.anchor_bearing_z": {
+   "value": 990.5,
+   "origin": "overlay",
+   "status": "DERIVED"
+  },
+  "jackscrew.anchor_block_length": {
+   "value": 56,
+   "origin": "overlay",
+   "status": "ASSUMED"
+  },
   "jackscrew.anchor_block_width": {
    "value": 42,
    "origin": "overlay",
@@ -858,13 +878,13 @@
    "origin": "overlay",
    "status": "ASSUMED"
   },
-  "liftmotor.coupling_length": {
-   "value": 36,
+  "liftmotor.bolt_pattern": {
+   "value": 31,
    "origin": "overlay",
    "status": "ASSUMED"
   },
-  "liftmotor.coupling_sleeve_side": {
-   "value": 42,
+  "liftmotor.coupling_length": {
+   "value": 36,
    "origin": "overlay",
    "status": "ASSUMED"
   },
@@ -880,6 +900,11 @@
   },
   "liftmotor.position": {
    "value": "coaxial under the anchor block at (jackscrew.pitch_radius, jackscrew.angle[k]), coupling up to the screw bottom",
+   "origin": "overlay",
+   "status": "ASSUMED"
+  },
+  "liftmotor.standoff_thread_d": {
+   "value": 3,
    "origin": "overlay",
    "status": "ASSUMED"
   },
@@ -902,243 +927,45 @@
    "origin": "overlay",
    "status": "ASSUMED"
   },
-  "loadcell.cable_bend_r": {
-   "value": 15,
-   "origin": "overlay",
-   "status": "ASSUMED"
-  },
-  "loadcell.cable_d": {
-   "value": 5,
-   "origin": "overlay",
-   "status": "ASSUMED"
-  },
-  "loadcell.cable_off_footprint": {
-   "value": 22.5,
-   "origin": "overlay",
-   "status": "DERIVED"
-  },
-  "loadcell.cable_route_a": {
-   "value": [
-    [
-     -286.77,
-     111.3,
-     928.5
-    ],
-    [
-     -304.09,
-     121.3,
-     928.5
-    ],
-    [
-     -304.09,
-     121.3,
-     868.5
-    ],
-    [
-     -277.94,
-     131.6,
-     828.5
-    ],
-    [
-     -277.94,
-     131.6,
-     24.5
-    ],
-    [
-     -285.3,
-     131.6,
-     24.5
-    ],
-    [
-     -287.8,
-     131.6,
-     14.5
-    ],
-    [
-     -295,
-     131.6,
-     14.5
-    ],
-    [
-     -295,
-     -301.5,
-     14.5
-    ],
-    [
-     -295,
-     -306.5,
-     9.5
-    ],
-    [
-     -295,
-     -306.5,
-     -12
-    ],
-    [
-     -295,
-     -299.24,
-     -12
-    ],
-    [
-     231,
-     -299.24,
-     -12
-    ],
-    [
-     231,
-     -306.5,
-     -12
-    ],
-    [
-     231,
-     -306.5,
-     9.5
-    ],
-    [
-     231,
-     -301.5,
-     14.5
-    ],
-    [
-     231,
-     -285,
-     14.5
-    ],
-    [
-     212.5,
-     -285,
-     14.5
-    ]
-   ],
-   "origin": "overlay",
-   "status": "DERIVED"
-  },
-  "loadcell.cable_route_b": {
-   "value": [
-    [
-     286.77,
-     111.3,
-     928.5
-    ],
-    [
-     304.09,
-     121.3,
-     928.5
-    ],
-    [
-     304.09,
-     121.3,
-     868.5
-    ],
-    [
-     277.94,
-     131.6,
-     828.5
-    ],
-    [
-     277.94,
-     131.6,
-     24.5
-    ],
-    [
-     285.3,
-     131.6,
-     24.5
-    ],
-    [
-     287.8,
-     131.6,
-     14.5
-    ],
-    [
-     295,
-     131.6,
-     14.5
-    ],
-    [
-     295,
-     -277,
-     14.5
-    ],
-    [
-     212.5,
-     -277,
-     14.5
-    ]
-   ],
-   "origin": "overlay",
-   "status": "DERIVED"
-  },
-  "loadcell.cable_route_c": {
-   "value": [
-    [
-     -47,
-     -304,
-     928.5
-    ],
-    [
-     -47,
-     -324,
-     928.5
-    ],
-    [
-     -47,
-     -324,
-     868.5
-    ],
-    [
-     -25,
-     -306.5,
-     828.5
-    ],
-    [
-     -25,
-     -306.5,
-     -18
-    ],
-    [
-     -25,
-     -299.24,
-     -18
-    ],
-    [
-     225,
-     -299.24,
-     -18
-    ],
-    [
-     225,
-     -306.5,
-     -18
-    ],
-    [
-     225,
-     -306.5,
-     9.5
-    ],
-    [
-     225,
-     -301.5,
-     14.5
-    ],
-    [
-     225,
-     -293,
-     14.5
-    ],
-    [
-     212.5,
-     -293,
-     14.5
-    ]
-   ],
-   "origin": "overlay",
-   "status": "DERIVED"
-  },
   "loadcell.cable_s": {
    "value": 324,
    "origin": "overlay",
    "status": "DERIVED"
+  },
+  "loadcell.carrier_bolt_d": {
+   "value": 4,
+   "origin": "overlay",
+   "status": "ASSUMED"
+  },
+  "loadcell.carrier_bolt_drill": {
+   "value": [
+    3.3,
+    13
+   ],
+   "origin": "overlay",
+   "status": "ASSUMED"
+  },
+  "loadcell.carrier_bolt_s": {
+   "value": 23.5,
+   "origin": "overlay",
+   "status": "ASSUMED"
+  },
+  "loadcell.carrier_bolt_z": {
+   "value": [
+    980.5,
+    993.5
+   ],
+   "origin": "overlay",
+   "status": "ASSUMED"
+  },
+  "loadcell.carrier_wall_min": {
+   "value": [
+    8.0,
+    4.5,
+    2.5
+   ],
+   "origin": "overlay",
+   "status": "ASSUMED"
   },
   "loadcell.cell_z": {
    "value": [
@@ -1349,8 +1176,8 @@
   },
   "loadcell.web_s": {
    "value": [
-    184,
-    226
+    177,
+    233
    ],
    "origin": "overlay",
    "status": "DERIVED"
@@ -1840,15 +1667,50 @@
    "origin": "overlay",
    "status": "DERIVED"
   },
+  "tray.hole_r_jig": {
+   "value": 103,
+   "origin": "overlay",
+   "status": "DERIVED"
+  },
   "tray.length": {
    "value": 560,
    "origin": "params.yaml",
    "status": "ASSUMED"
   },
+  "tray.notch_ab_x_jig": {
+   "value": 189.29,
+   "origin": "overlay",
+   "status": "DERIVED"
+  },
+  "tray.notch_ab_y_jig": {
+   "value": 29.0,
+   "origin": "overlay",
+   "status": "DERIVED"
+  },
+  "tray.notch_c_x_jig": {
+   "value": 113,
+   "origin": "overlay",
+   "status": "DERIVED"
+  },
+  "tray.notch_c_y_jig": {
+   "value": -171,
+   "origin": "overlay",
+   "status": "DERIVED"
+  },
   "tray.width": {
    "value": 520,
    "origin": "params.yaml",
    "status": "ASSUMED"
+  },
+  "tray.z_max_jig": {
+   "value": 37,
+   "origin": "overlay",
+   "status": "DERIVED"
+  },
+  "tray.z_min_jig": {
+   "value": 12,
+   "origin": "overlay",
+   "status": "DERIVED"
   },
   "upper.load_clearance": {
    "value": 50,
@@ -2048,7 +1910,7 @@
   {
    "id": "K2",
    "result": "pass",
-   "reason": "1005 spec keys resolve; 596 overlay leaves sourced, legal status, no shadow; 84 expr leaves agree within 0.05",
+   "reason": "999 spec keys resolve; 608 overlay leaves sourced, legal status, no shadow; 91 expr leaves agree within 0.05",
    "measured": 0,
    "threshold": 0,
    "n_issues": 0,
@@ -2084,7 +1946,7 @@
   {
    "id": "K5",
    "result": "pass",
-   "reason": "316 tagged artist(s) projected per kind, axis and spec projection (view normal Z)",
+   "reason": "288 tagged artist(s) projected per kind, axis and spec projection (view normal Z)",
    "measured": 0,
    "threshold": 0,
    "n_issues": 0,
@@ -2096,7 +1958,7 @@
   {
    "id": "K6",
    "result": "pass",
-   "reason": "133 plan centre(s) on the spec within 0.05 mm (z not drawn in plan); check_stack imports and anchors clean",
+   "reason": "130 plan centre(s) on the spec within 0.05 mm (z not drawn in plan); check_stack imports and anchors clean",
    "measured": 0.0,
    "threshold": 0.05,
    "n_issues": 0,
@@ -33557,7 +33419,7 @@
      "z-contact",
      0.0,
      0.0,
-     1518.0,
+     1511.0,
      "exact"
     ],
     [
@@ -33767,7 +33629,7 @@
      "z-contact",
      0.0,
      0.0,
-     1518.0,
+     1511.0,
      "exact"
     ],
     [
@@ -33977,7 +33839,7 @@
      "z-contact",
      0.0,
      0.0,
-     1518.0,
+     1511.0,
      "exact"
     ],
     [
@@ -47186,7 +47048,7 @@
      "G",
      "G",
      -784.34,
-     97.8,
+     90.8,
      0.0,
      "exact"
     ],
@@ -47196,7 +47058,7 @@
      "G",
      "G",
      -784.34,
-     97.8,
+     90.8,
      0.0,
      "exact"
     ],
@@ -47206,7 +47068,7 @@
      "G",
      "G",
      -784.34,
-     97.8,
+     90.8,
      0.0,
      "exact"
     ],
@@ -47276,7 +47138,7 @@
      "G",
      "G",
      -814.34,
-     98.994,
+     92.041,
      0.0,
      "exact"
     ],
@@ -47316,7 +47178,7 @@
      "G",
      "G",
      -814.34,
-     98.994,
+     92.041,
      0.0,
      "exact"
     ],
@@ -47356,7 +47218,7 @@
      "G",
      "G",
      -814.34,
-     98.994,
+     92.041,
      0.0,
      "exact"
     ],
@@ -51246,7 +51108,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     18.0,
+     11.0,
      0.0,
      "exact"
     ],
@@ -51276,9 +51138,9 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     1.206,
+     11.0,
      0.0,
-     "box bound"
+     "exact"
     ],
     [
      "load",
@@ -51336,7 +51198,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     345.159,
+     339.097,
      0.0,
      "box bound"
     ],
@@ -51366,7 +51228,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     366.159,
+     360.097,
      0.0,
      "box bound"
     ],
@@ -51476,7 +51338,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     280.019,
+     273.019,
      0.0,
      "box bound"
     ],
@@ -51506,7 +51368,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     280.019,
+     273.019,
      0.0,
      "box bound"
     ],
@@ -51936,7 +51798,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     345.159,
+     339.097,
      0.0,
      "box bound"
     ],
@@ -51966,7 +51828,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     366.159,
+     360.097,
      0.0,
      "box bound"
     ],
@@ -52076,7 +51938,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     18.0,
+     11.0,
      0.0,
      "exact"
     ],
@@ -52106,9 +51968,9 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     1.206,
+     11.0,
      0.0,
-     "box bound"
+     "exact"
     ],
     [
      "load",
@@ -52166,7 +52028,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     280.019,
+     273.019,
      0.0,
      "box bound"
     ],
@@ -52196,7 +52058,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     280.019,
+     273.019,
      0.0,
      "box bound"
     ],
@@ -52636,7 +52498,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     317.813,
+     314.313,
      0.0,
      "box bound"
     ],
@@ -52666,7 +52528,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     307.421,
+     303.921,
      0.0,
      "box bound"
     ],
@@ -52776,7 +52638,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     317.813,
+     314.313,
      0.0,
      "box bound"
     ],
@@ -52806,7 +52668,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     307.421,
+     303.921,
      0.0,
      "box bound"
     ],
@@ -52916,7 +52778,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     18.0,
+     11.0,
      0.0,
      "box bound"
     ],
@@ -52946,7 +52808,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     18.0,
+     11.0,
      0.0,
      "box bound"
     ],
@@ -53426,7 +53288,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     319.384,
+     313.322,
      0.0,
      "box bound"
     ],
@@ -53456,7 +53318,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     340.384,
+     334.322,
      0.0,
      "box bound"
     ],
@@ -53566,7 +53428,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     279.5,
+     272.5,
      0.0,
      "box bound"
     ],
@@ -53596,7 +53458,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     279.5,
+     272.5,
      0.0,
      "box bound"
     ],
@@ -55546,7 +55408,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     319.384,
+     313.322,
      0.0,
      "box bound"
     ],
@@ -55566,7 +55428,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     297.697,
+     285.573,
      0.0,
      "box bound"
     ],
@@ -55596,7 +55458,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     318.697,
+     306.573,
      0.0,
      "box bound"
     ],
@@ -55686,7 +55548,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     271.813,
+     268.313,
      0.0,
      "box bound"
     ],
@@ -55706,7 +55568,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     257.813,
+     247.313,
      0.0,
      "box bound"
     ],
@@ -55736,7 +55598,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     257.813,
+     247.313,
      0.0,
      "box bound"
     ],
@@ -55866,7 +55728,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     38.865,
+     35.365,
      0.0,
      "box bound"
     ],
@@ -55876,7 +55738,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     346.966,
+     340.904,
      0.0,
      "box bound"
     ],
@@ -55886,7 +55748,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     244.805,
+     241.305,
      0.0,
      "box bound"
     ],
@@ -55946,7 +55808,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     39.574,
+     33.512,
      0.0,
      "box bound"
     ],
@@ -55966,7 +55828,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     394.644,
+     388.582,
      0.0,
      "box bound"
     ],
@@ -55986,7 +55848,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     340.313,
+     336.813,
      0.0,
      "box bound"
     ],
@@ -56016,7 +55878,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     29.411,
+     22.847,
      0.0,
      "exact"
     ],
@@ -56026,7 +55888,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     334.809,
+     328.747,
      0.0,
      "box bound"
     ],
@@ -56036,7 +55898,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     247.572,
+     244.072,
      0.0,
      "box bound"
     ],
@@ -56056,7 +55918,7 @@
      "F (undeclared)",
      "undeclared:F",
      -45.66,
-     95.1,
+     88.1,
      0.0,
      "exact"
     ],
@@ -58046,7 +57908,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     340.384,
+     334.322,
      0.0,
      "box bound"
     ],
@@ -58066,7 +57928,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     318.697,
+     306.573,
      0.0,
      "box bound"
     ],
@@ -58096,7 +57958,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     339.697,
+     327.573,
      0.0,
      "box bound"
     ],
@@ -58106,7 +57968,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     332.037,
+     325.975,
      0.0,
      "box bound"
     ],
@@ -58186,7 +58048,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     261.421,
+     257.921,
      0.0,
      "box bound"
     ],
@@ -58206,7 +58068,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     247.421,
+     236.921,
      0.0,
      "box bound"
     ],
@@ -58236,7 +58098,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     247.421,
+     236.921,
      0.0,
      "box bound"
     ],
@@ -58246,7 +58108,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     237.421,
+     233.921,
      0.0,
      "box bound"
     ],
@@ -58366,7 +58228,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     28.472,
+     24.972,
      0.0,
      "box bound"
     ],
@@ -58376,7 +58238,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     367.966,
+     361.904,
      0.0,
      "box bound"
     ],
@@ -58386,7 +58248,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     239.547,
+     233.485,
      0.0,
      "box bound"
     ],
@@ -58446,7 +58308,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     33.574,
+     27.512,
      0.0,
      "box bound"
     ],
@@ -58466,7 +58328,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     415.644,
+     409.582,
      0.0,
      "box bound"
     ],
@@ -58486,7 +58348,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     329.921,
+     326.421,
      0.0,
      "box bound"
     ],
@@ -58516,7 +58378,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     28.0,
+     21.0,
      0.0,
      "exact"
     ],
@@ -58526,7 +58388,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     355.809,
+     349.747,
      0.0,
      "box bound"
     ],
@@ -58536,7 +58398,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     237.18,
+     233.68,
      0.0,
      "box bound"
     ],
@@ -58556,7 +58418,7 @@
      "F (undeclared)",
      "undeclared:F",
      -38.66,
-     96.294,
+     89.341,
      0.0,
      "exact"
     ],
@@ -58796,7 +58658,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     332.037,
+     325.975,
      0.0,
      "box bound"
     ],
@@ -58936,7 +58798,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     217.306,
+     210.306,
      0.0,
      "box bound"
     ],
@@ -65166,7 +65028,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     279.5,
+     272.5,
      0.0,
      "box bound"
     ],
@@ -65196,7 +65058,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     279.5,
+     272.5,
      0.0,
      "box bound"
     ],
@@ -67006,7 +66868,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     271.813,
+     268.313,
      0.0,
      "box bound"
     ],
@@ -67026,7 +66888,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     257.813,
+     247.313,
      0.0,
      "box bound"
     ],
@@ -67056,7 +66918,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     257.813,
+     247.313,
      0.0,
      "box bound"
     ],
@@ -67186,7 +67048,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     346.966,
+     340.904,
      0.0,
      "box bound"
     ],
@@ -67196,7 +67058,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     38.865,
+     35.365,
      0.0,
      "box bound"
     ],
@@ -67206,7 +67068,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     244.805,
+     241.305,
      0.0,
      "box bound"
     ],
@@ -67266,7 +67128,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     394.644,
+     388.582,
      0.0,
      "box bound"
     ],
@@ -67286,7 +67148,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     39.574,
+     33.512,
      0.0,
      "box bound"
     ],
@@ -67306,7 +67168,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     340.313,
+     336.813,
      0.0,
      "box bound"
     ],
@@ -67336,7 +67198,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     334.809,
+     328.747,
      0.0,
      "box bound"
     ],
@@ -67346,7 +67208,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     29.411,
+     22.847,
      0.0,
      "exact"
     ],
@@ -67356,7 +67218,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     247.572,
+     244.072,
      0.0,
      "box bound"
     ],
@@ -67376,7 +67238,7 @@
      "F (undeclared)",
      "undeclared:F",
      -45.66,
-     95.1,
+     88.1,
      0.0,
      "exact"
     ],
@@ -69086,7 +68948,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     261.421,
+     257.921,
      0.0,
      "box bound"
     ],
@@ -69106,7 +68968,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     247.421,
+     236.921,
      0.0,
      "box bound"
     ],
@@ -69136,7 +68998,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     247.421,
+     236.921,
      0.0,
      "box bound"
     ],
@@ -69146,7 +69008,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     237.421,
+     233.921,
      0.0,
      "box bound"
     ],
@@ -69266,7 +69128,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     367.966,
+     361.904,
      0.0,
      "box bound"
     ],
@@ -69276,7 +69138,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     28.472,
+     24.972,
      0.0,
      "box bound"
     ],
@@ -69286,7 +69148,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     234.413,
+     230.913,
      0.0,
      "box bound"
     ],
@@ -69346,7 +69208,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     415.644,
+     409.582,
      0.0,
      "box bound"
     ],
@@ -69366,7 +69228,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     33.574,
+     27.512,
      0.0,
      "box bound"
     ],
@@ -69386,7 +69248,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     329.921,
+     326.421,
      0.0,
      "box bound"
     ],
@@ -69416,7 +69278,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     355.809,
+     349.747,
      0.0,
      "box bound"
     ],
@@ -69426,7 +69288,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     28.0,
+     21.0,
      0.0,
      "exact"
     ],
@@ -69436,7 +69298,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     237.18,
+     233.68,
      0.0,
      "box bound"
     ],
@@ -69456,7 +69318,7 @@
      "F (undeclared)",
      "undeclared:F",
      -38.66,
-     96.294,
+     89.341,
      0.0,
      "exact"
     ],
@@ -69706,7 +69568,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     217.306,
+     210.306,
      0.0,
      "box bound"
     ],
@@ -76586,7 +76448,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     178.0,
+     177.118,
      0.0,
      "box bound"
     ],
@@ -76596,7 +76458,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     178.0,
+     177.118,
      0.0,
      "box bound"
     ],
@@ -76666,7 +76528,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     278.279,
+     271.279,
      0.0,
      "box bound"
     ],
@@ -76686,7 +76548,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     278.279,
+     271.279,
      0.0,
      "box bound"
     ],
@@ -76706,7 +76568,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     40.5,
+     33.5,
      0.0,
      "box bound"
     ],
@@ -76736,7 +76598,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     174.783,
+     167.783,
      0.0,
      "box bound"
     ],
@@ -76746,7 +76608,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     174.783,
+     167.783,
      0.0,
      "box bound"
     ],
@@ -76776,7 +76638,7 @@
      "F (undeclared)",
      "undeclared:F",
      -45.66,
-     95.1,
+     88.1,
      0.0,
      "exact"
     ],
@@ -78246,7 +78108,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     178.0,
+     171.0,
      0.0,
      "box bound"
     ],
@@ -78326,7 +78188,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     278.279,
+     271.279,
      0.0,
      "box bound"
     ],
@@ -78346,7 +78208,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     278.279,
+     271.279,
      0.0,
      "box bound"
     ],
@@ -78396,7 +78258,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     174.783,
+     167.783,
      0.0,
      "box bound"
     ],
@@ -78436,7 +78298,7 @@
      "F (undeclared)",
      "undeclared:F",
      -38.66,
-     96.294,
+     89.341,
      0.0,
      "exact"
     ],
@@ -103337,7 +103199,7 @@
      "z-contact",
      0.0,
      0.0,
-     1518.0,
+     1511.0,
      "exact"
     ],
     [
@@ -103547,7 +103409,7 @@
      "z-contact",
      0.0,
      0.0,
-     1518.0,
+     1511.0,
      "exact"
     ],
     [
@@ -103757,7 +103619,7 @@
      "z-contact",
      0.0,
      0.0,
-     1518.0,
+     1511.0,
      "exact"
     ],
     [
@@ -116966,7 +116828,7 @@
      "G",
      "G",
      -659.34,
-     97.8,
+     90.8,
      0.0,
      "exact"
     ],
@@ -116976,7 +116838,7 @@
      "G",
      "G",
      -659.34,
-     97.8,
+     90.8,
      0.0,
      "exact"
     ],
@@ -116986,7 +116848,7 @@
      "G",
      "G",
      -659.34,
-     97.8,
+     90.8,
      0.0,
      "exact"
     ],
@@ -117056,7 +116918,7 @@
      "G",
      "G",
      -689.34,
-     98.994,
+     92.041,
      0.0,
      "exact"
     ],
@@ -117096,7 +116958,7 @@
      "G",
      "G",
      -689.34,
-     98.994,
+     92.041,
      0.0,
      "exact"
     ],
@@ -117136,7 +116998,7 @@
      "G",
      "G",
      -689.34,
-     98.994,
+     92.041,
      0.0,
      "exact"
     ],
@@ -121026,7 +120888,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     18.0,
+     11.0,
      0.0,
      "exact"
     ],
@@ -121056,9 +120918,9 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     1.206,
+     11.0,
      0.0,
-     "box bound"
+     "exact"
     ],
     [
      "start",
@@ -121116,7 +120978,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     345.159,
+     339.097,
      0.0,
      "box bound"
     ],
@@ -121146,7 +121008,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     366.159,
+     360.097,
      0.0,
      "box bound"
     ],
@@ -121256,7 +121118,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     280.019,
+     273.019,
      0.0,
      "box bound"
     ],
@@ -121286,7 +121148,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     280.019,
+     273.019,
      0.0,
      "box bound"
     ],
@@ -121716,7 +121578,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     345.159,
+     339.097,
      0.0,
      "box bound"
     ],
@@ -121746,7 +121608,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     366.159,
+     360.097,
      0.0,
      "box bound"
     ],
@@ -121856,7 +121718,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     18.0,
+     11.0,
      0.0,
      "exact"
     ],
@@ -121886,9 +121748,9 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     1.206,
+     11.0,
      0.0,
-     "box bound"
+     "exact"
     ],
     [
      "start",
@@ -121946,7 +121808,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     280.019,
+     273.019,
      0.0,
      "box bound"
     ],
@@ -121976,7 +121838,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     280.019,
+     273.019,
      0.0,
      "box bound"
     ],
@@ -122416,7 +122278,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     317.813,
+     314.313,
      0.0,
      "box bound"
     ],
@@ -122446,7 +122308,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     307.421,
+     303.921,
      0.0,
      "box bound"
     ],
@@ -122556,7 +122418,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     317.813,
+     314.313,
      0.0,
      "box bound"
     ],
@@ -122586,7 +122448,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     307.421,
+     303.921,
      0.0,
      "box bound"
     ],
@@ -122696,7 +122558,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     18.0,
+     11.0,
      0.0,
      "box bound"
     ],
@@ -122726,7 +122588,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     18.0,
+     11.0,
      0.0,
      "box bound"
     ],
@@ -123206,7 +123068,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     319.384,
+     313.322,
      0.0,
      "box bound"
     ],
@@ -123236,7 +123098,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     340.384,
+     334.322,
      0.0,
      "box bound"
     ],
@@ -123346,7 +123208,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     279.5,
+     272.5,
      0.0,
      "box bound"
     ],
@@ -123376,7 +123238,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     279.5,
+     272.5,
      0.0,
      "box bound"
     ],
@@ -125326,7 +125188,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     319.384,
+     313.322,
      0.0,
      "box bound"
     ],
@@ -125346,7 +125208,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     297.697,
+     285.573,
      0.0,
      "box bound"
     ],
@@ -125376,7 +125238,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     318.697,
+     306.573,
      0.0,
      "box bound"
     ],
@@ -125466,7 +125328,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     271.813,
+     268.313,
      0.0,
      "box bound"
     ],
@@ -125486,7 +125348,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     257.813,
+     247.313,
      0.0,
      "box bound"
     ],
@@ -125516,7 +125378,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     257.813,
+     247.313,
      0.0,
      "box bound"
     ],
@@ -125646,7 +125508,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     38.865,
+     35.365,
      0.0,
      "box bound"
     ],
@@ -125656,7 +125518,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     346.966,
+     340.904,
      0.0,
      "box bound"
     ],
@@ -125666,7 +125528,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     244.805,
+     241.305,
      0.0,
      "box bound"
     ],
@@ -125696,7 +125558,7 @@
      "F (undeclared)",
      "undeclared:F",
      -52.16,
-     129.388,
+     123.326,
      0.0,
      "box bound"
     ],
@@ -125706,7 +125568,7 @@
      "F (undeclared)",
      "undeclared:F",
      -52.16,
-     8.144,
+     2.082,
      0.0,
      "box bound"
     ],
@@ -125726,7 +125588,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     39.574,
+     33.512,
      0.0,
      "box bound"
     ],
@@ -125746,7 +125608,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     394.644,
+     388.582,
      0.0,
      "box bound"
     ],
@@ -125766,7 +125628,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     340.313,
+     336.813,
      0.0,
      "box bound"
     ],
@@ -125796,7 +125658,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     29.411,
+     22.847,
      0.0,
      "exact"
     ],
@@ -125806,7 +125668,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     334.809,
+     328.747,
      0.0,
      "box bound"
     ],
@@ -125816,7 +125678,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     247.572,
+     244.072,
      0.0,
      "box bound"
     ],
@@ -125826,7 +125688,7 @@
      "F (undeclared)",
      "undeclared:F",
      -100.66,
-     107.8,
+     100.8,
      0.0,
      "exact"
     ],
@@ -127826,7 +127688,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     340.384,
+     334.322,
      0.0,
      "box bound"
     ],
@@ -127846,7 +127708,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     318.697,
+     306.573,
      0.0,
      "box bound"
     ],
@@ -127876,7 +127738,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     339.697,
+     327.573,
      0.0,
      "box bound"
     ],
@@ -127886,7 +127748,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     332.037,
+     325.975,
      0.0,
      "box bound"
     ],
@@ -127966,7 +127828,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     261.421,
+     257.921,
      0.0,
      "box bound"
     ],
@@ -127986,7 +127848,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     247.421,
+     236.921,
      0.0,
      "box bound"
     ],
@@ -128016,7 +127878,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     247.421,
+     236.921,
      0.0,
      "box bound"
     ],
@@ -128026,7 +127888,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     237.421,
+     233.921,
      0.0,
      "box bound"
     ],
@@ -128146,7 +128008,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     28.472,
+     24.972,
      0.0,
      "box bound"
     ],
@@ -128156,7 +128018,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     367.966,
+     361.904,
      0.0,
      "box bound"
     ],
@@ -128166,7 +128028,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     239.547,
+     233.485,
      0.0,
      "box bound"
     ],
@@ -128196,7 +128058,7 @@
      "F (undeclared)",
      "undeclared:F",
      -45.16,
-     150.388,
+     144.326,
      0.0,
      "box bound"
     ],
@@ -128206,7 +128068,7 @@
      "F (undeclared)",
      "undeclared:F",
      -45.16,
-     29.144,
+     23.082,
      0.0,
      "box bound"
     ],
@@ -128226,7 +128088,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     33.574,
+     27.512,
      0.0,
      "box bound"
     ],
@@ -128246,7 +128108,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     415.644,
+     409.582,
      0.0,
      "box bound"
     ],
@@ -128266,7 +128128,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     329.921,
+     326.421,
      0.0,
      "box bound"
     ],
@@ -128296,7 +128158,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     28.0,
+     21.0,
      0.0,
      "exact"
     ],
@@ -128306,7 +128168,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     355.809,
+     349.747,
      0.0,
      "box bound"
     ],
@@ -128316,7 +128178,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     237.18,
+     233.68,
      0.0,
      "box bound"
     ],
@@ -128326,7 +128188,7 @@
      "F (undeclared)",
      "undeclared:F",
      -93.66,
-     108.994,
+     102.041,
      0.0,
      "exact"
     ],
@@ -128576,7 +128438,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     332.037,
+     325.975,
      0.0,
      "box bound"
     ],
@@ -128716,7 +128578,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     217.306,
+     210.306,
      0.0,
      "box bound"
     ],
@@ -134946,7 +134808,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     279.5,
+     272.5,
      0.0,
      "box bound"
     ],
@@ -134976,7 +134838,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     279.5,
+     272.5,
      0.0,
      "box bound"
     ],
@@ -136786,7 +136648,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     271.813,
+     268.313,
      0.0,
      "box bound"
     ],
@@ -136806,7 +136668,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     257.813,
+     247.313,
      0.0,
      "box bound"
     ],
@@ -136836,7 +136698,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     257.813,
+     247.313,
      0.0,
      "box bound"
     ],
@@ -136966,7 +136828,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     346.966,
+     340.904,
      0.0,
      "box bound"
     ],
@@ -136976,7 +136838,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     38.865,
+     35.365,
      0.0,
      "box bound"
     ],
@@ -136986,7 +136848,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     244.805,
+     241.305,
      0.0,
      "box bound"
     ],
@@ -137016,7 +136878,7 @@
      "F (undeclared)",
      "undeclared:F",
      -52.16,
-     8.144,
+     2.082,
      0.0,
      "box bound"
     ],
@@ -137026,7 +136888,7 @@
      "F (undeclared)",
      "undeclared:F",
      -52.16,
-     129.388,
+     123.326,
      0.0,
      "box bound"
     ],
@@ -137046,7 +136908,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     394.644,
+     388.582,
      0.0,
      "box bound"
     ],
@@ -137066,7 +136928,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     39.574,
+     33.512,
      0.0,
      "box bound"
     ],
@@ -137086,7 +136948,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     340.313,
+     336.813,
      0.0,
      "box bound"
     ],
@@ -137116,7 +136978,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     334.809,
+     328.747,
      0.0,
      "box bound"
     ],
@@ -137126,7 +136988,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     29.411,
+     22.847,
      0.0,
      "exact"
     ],
@@ -137136,7 +136998,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     247.572,
+     244.072,
      0.0,
      "box bound"
     ],
@@ -137146,7 +137008,7 @@
      "F (undeclared)",
      "undeclared:F",
      -100.66,
-     107.8,
+     100.8,
      0.0,
      "exact"
     ],
@@ -138866,7 +138728,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     261.421,
+     257.921,
      0.0,
      "box bound"
     ],
@@ -138886,7 +138748,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     247.421,
+     236.921,
      0.0,
      "box bound"
     ],
@@ -138916,7 +138778,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     247.421,
+     236.921,
      0.0,
      "box bound"
     ],
@@ -138926,7 +138788,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     237.421,
+     233.921,
      0.0,
      "box bound"
     ],
@@ -139046,7 +138908,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     367.966,
+     361.904,
      0.0,
      "box bound"
     ],
@@ -139056,7 +138918,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     28.472,
+     24.972,
      0.0,
      "box bound"
     ],
@@ -139066,7 +138928,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     234.413,
+     230.913,
      0.0,
      "box bound"
     ],
@@ -139096,7 +138958,7 @@
      "F (undeclared)",
      "undeclared:F",
      -45.16,
-     29.144,
+     23.082,
      0.0,
      "box bound"
     ],
@@ -139106,7 +138968,7 @@
      "F (undeclared)",
      "undeclared:F",
      -45.16,
-     150.388,
+     144.326,
      0.0,
      "box bound"
     ],
@@ -139126,7 +138988,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     415.644,
+     409.582,
      0.0,
      "box bound"
     ],
@@ -139146,7 +139008,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     33.574,
+     27.512,
      0.0,
      "box bound"
     ],
@@ -139166,7 +139028,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     329.921,
+     326.421,
      0.0,
      "box bound"
     ],
@@ -139196,7 +139058,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     355.809,
+     349.747,
      0.0,
      "box bound"
     ],
@@ -139206,7 +139068,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     28.0,
+     21.0,
      0.0,
      "exact"
     ],
@@ -139216,7 +139078,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     237.18,
+     233.68,
      0.0,
      "box bound"
     ],
@@ -139226,7 +139088,7 @@
      "F (undeclared)",
      "undeclared:F",
      -93.66,
-     108.994,
+     102.041,
      0.0,
      "exact"
     ],
@@ -139486,7 +139348,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     217.306,
+     210.306,
      0.0,
      "box bound"
     ],
@@ -146366,7 +146228,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     178.0,
+     177.118,
      0.0,
      "box bound"
     ],
@@ -146376,7 +146238,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     178.0,
+     177.118,
      0.0,
      "box bound"
     ],
@@ -146416,7 +146278,7 @@
      "F (undeclared)",
      "undeclared:F",
      -52.16,
-     239.7,
+     232.7,
      0.0,
      "box bound"
     ],
@@ -146426,7 +146288,7 @@
      "F (undeclared)",
      "undeclared:F",
      -52.16,
-     239.7,
+     232.7,
      0.0,
      "box bound"
     ],
@@ -146446,7 +146308,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     278.279,
+     271.279,
      0.0,
      "box bound"
     ],
@@ -146466,7 +146328,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     278.279,
+     271.279,
      0.0,
      "box bound"
     ],
@@ -146486,7 +146348,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     40.5,
+     33.5,
      0.0,
      "box bound"
     ],
@@ -146516,7 +146378,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     174.783,
+     167.783,
      0.0,
      "box bound"
     ],
@@ -146526,7 +146388,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     174.783,
+     167.783,
      0.0,
      "box bound"
     ],
@@ -146546,7 +146408,7 @@
      "F (undeclared)",
      "undeclared:F",
      -100.66,
-     107.8,
+     100.8,
      0.0,
      "exact"
     ],
@@ -148026,7 +147888,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     178.0,
+     171.0,
      0.0,
      "box bound"
     ],
@@ -148076,7 +147938,7 @@
      "F (undeclared)",
      "undeclared:F",
      -45.16,
-     239.7,
+     232.7,
      0.0,
      "box bound"
     ],
@@ -148086,7 +147948,7 @@
      "F (undeclared)",
      "undeclared:F",
      -45.16,
-     239.7,
+     232.7,
      0.0,
      "box bound"
     ],
@@ -148106,7 +147968,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     278.279,
+     271.279,
      0.0,
      "box bound"
     ],
@@ -148126,7 +147988,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     278.279,
+     271.279,
      0.0,
      "box bound"
     ],
@@ -148176,7 +148038,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     174.783,
+     167.783,
      0.0,
      "box bound"
     ],
@@ -148206,7 +148068,7 @@
      "F (undeclared)",
      "undeclared:F",
      -93.66,
-     108.994,
+     102.041,
      0.0,
      "exact"
     ],
@@ -173117,7 +172979,7 @@
      "z-contact",
      0.0,
      0.0,
-     1518.0,
+     1511.0,
      "exact"
     ],
     [
@@ -173327,7 +173189,7 @@
      "z-contact",
      0.0,
      0.0,
-     1518.0,
+     1511.0,
      "exact"
     ],
     [
@@ -173537,7 +173399,7 @@
      "z-contact",
      0.0,
      0.0,
-     1518.0,
+     1511.0,
      "exact"
     ],
     [
@@ -181296,7 +181158,7 @@
      "G",
      "G",
      -4.86,
-     33.497,
+     27.435,
      0.0,
      "box bound"
     ],
@@ -181306,7 +181168,7 @@
      "G",
      "G",
      -4.86,
-     388.567,
+     382.505,
      0.0,
      "box bound"
     ],
@@ -181316,7 +181178,7 @@
      "G",
      "G",
      -4.86,
-     262.271,
+     255.271,
      0.0,
      "box bound"
     ],
@@ -181356,7 +181218,7 @@
      "G",
      "G",
      2.14,
-     27.497,
+     21.435,
      0.0,
      "box bound"
     ],
@@ -181396,7 +181258,7 @@
      "G",
      "G",
      2.14,
-     409.567,
+     403.505,
      0.0,
      "box bound"
     ],
@@ -181436,7 +181298,7 @@
      "G",
      "G",
      2.14,
-     262.271,
+     255.271,
      0.0,
      "box bound"
     ],
@@ -183626,7 +183488,7 @@
      "G",
      "G",
      -4.86,
-     388.567,
+     382.505,
      0.0,
      "box bound"
     ],
@@ -183636,7 +183498,7 @@
      "G",
      "G",
      -4.86,
-     33.497,
+     27.435,
      0.0,
      "box bound"
     ],
@@ -183646,7 +183508,7 @@
      "G",
      "G",
      -4.86,
-     262.271,
+     255.271,
      0.0,
      "box bound"
     ],
@@ -183686,7 +183548,7 @@
      "G",
      "G",
      2.14,
-     409.567,
+     403.505,
      0.0,
      "box bound"
     ],
@@ -183726,7 +183588,7 @@
      "G",
      "G",
      2.14,
-     27.497,
+     21.435,
      0.0,
      "box bound"
     ],
@@ -183766,7 +183628,7 @@
      "G",
      "G",
      2.14,
-     262.271,
+     260.719,
      0.0,
      "box bound"
     ],
@@ -185956,7 +185818,7 @@
      "G",
      "G",
      -4.86,
-     330.813,
+     327.313,
      0.0,
      "box bound"
     ],
@@ -185966,7 +185828,7 @@
      "G",
      "G",
      -4.86,
-     330.813,
+     327.313,
      0.0,
      "box bound"
     ],
@@ -185976,7 +185838,7 @@
      "G",
      "G",
      -4.86,
-     31.0,
+     24.0,
      0.0,
      "box bound"
     ],
@@ -186016,7 +185878,7 @@
      "G",
      "G",
      2.14,
-     320.421,
+     316.921,
      0.0,
      "box bound"
     ],
@@ -186056,7 +185918,7 @@
      "G",
      "G",
      2.14,
-     320.421,
+     316.921,
      0.0,
      "box bound"
     ],
@@ -186786,7 +186648,7 @@
      "G",
      "G",
      -9.34,
-     97.8,
+     90.8,
      0.0,
      "exact"
     ],
@@ -186796,7 +186658,7 @@
      "G",
      "G",
      -9.34,
-     97.8,
+     90.8,
      0.0,
      "exact"
     ],
@@ -186806,7 +186668,7 @@
      "G",
      "G",
      -9.34,
-     97.8,
+     90.8,
      0.0,
      "exact"
     ],
@@ -186876,7 +186738,7 @@
      "G",
      "G",
      -39.34,
-     98.994,
+     92.041,
      0.0,
      "exact"
     ],
@@ -186916,7 +186778,7 @@
      "G",
      "G",
      -39.34,
-     98.994,
+     92.041,
      0.0,
      "exact"
     ],
@@ -186956,7 +186818,7 @@
      "G",
      "G",
      -39.34,
-     98.994,
+     92.041,
      0.0,
      "exact"
     ],
@@ -187226,7 +187088,7 @@
      "G",
      "G",
      -13.16,
-     37.328,
+     33.828,
      0.0,
      "box bound"
     ],
@@ -190846,7 +190708,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     18.0,
+     11.0,
      0.0,
      "exact"
     ],
@@ -190876,9 +190738,9 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     1.206,
+     11.0,
      0.0,
-     "box bound"
+     "exact"
     ],
     [
      "capture_end",
@@ -190936,7 +190798,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     345.159,
+     339.097,
      0.0,
      "box bound"
     ],
@@ -190966,7 +190828,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     366.159,
+     360.097,
      0.0,
      "box bound"
     ],
@@ -191076,7 +190938,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     280.019,
+     273.019,
      0.0,
      "box bound"
     ],
@@ -191106,7 +190968,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     280.019,
+     273.019,
      0.0,
      "box bound"
     ],
@@ -191536,7 +191398,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     345.159,
+     339.097,
      0.0,
      "box bound"
     ],
@@ -191566,7 +191428,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     366.159,
+     360.097,
      0.0,
      "box bound"
     ],
@@ -191676,7 +191538,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     18.0,
+     11.0,
      0.0,
      "exact"
     ],
@@ -191706,9 +191568,9 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     1.206,
+     11.0,
      0.0,
-     "box bound"
+     "exact"
     ],
     [
      "capture_end",
@@ -191766,7 +191628,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     280.019,
+     273.019,
      0.0,
      "box bound"
     ],
@@ -191796,7 +191658,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     280.019,
+     273.019,
      0.0,
      "box bound"
     ],
@@ -192236,7 +192098,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     317.813,
+     314.313,
      0.0,
      "box bound"
     ],
@@ -192266,7 +192128,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     307.421,
+     303.921,
      0.0,
      "box bound"
     ],
@@ -192376,7 +192238,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     317.813,
+     314.313,
      0.0,
      "box bound"
     ],
@@ -192406,7 +192268,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     307.421,
+     303.921,
      0.0,
      "box bound"
     ],
@@ -192516,7 +192378,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     18.0,
+     11.0,
      0.0,
      "box bound"
     ],
@@ -192546,7 +192408,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     18.0,
+     11.0,
      0.0,
      "box bound"
     ],
@@ -193026,7 +192888,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     319.384,
+     313.322,
      0.0,
      "box bound"
     ],
@@ -193056,7 +192918,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     340.384,
+     334.322,
      0.0,
      "box bound"
     ],
@@ -193166,7 +193028,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     279.5,
+     272.5,
      0.0,
      "box bound"
     ],
@@ -193196,7 +193058,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     279.5,
+     272.5,
      0.0,
      "box bound"
     ],
@@ -195146,7 +195008,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     319.384,
+     313.322,
      0.0,
      "box bound"
     ],
@@ -195166,7 +195028,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     297.697,
+     285.573,
      0.0,
      "box bound"
     ],
@@ -195196,7 +195058,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     318.697,
+     306.573,
      0.0,
      "box bound"
     ],
@@ -195286,7 +195148,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     271.813,
+     268.313,
      0.0,
      "box bound"
     ],
@@ -195306,7 +195168,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     257.813,
+     247.313,
      0.0,
      "box bound"
     ],
@@ -195336,7 +195198,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     257.813,
+     247.313,
      0.0,
      "box bound"
     ],
@@ -195466,7 +195328,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     38.865,
+     35.365,
      0.0,
      "box bound"
     ],
@@ -195476,7 +195338,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     346.966,
+     340.904,
      0.0,
      "box bound"
     ],
@@ -195486,7 +195348,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     244.805,
+     241.305,
      0.0,
      "box bound"
     ],
@@ -195496,7 +195358,7 @@
      "F (undeclared)",
      "undeclared:F",
      -20.66,
-     66.0,
+     59.0,
      0.0,
      "exact"
     ],
@@ -195516,7 +195378,7 @@
      "F (undeclared)",
      "undeclared:F",
      -49.84,
-     129.388,
+     123.326,
      0.0,
      "box bound"
     ],
@@ -195526,7 +195388,7 @@
      "F (undeclared)",
      "undeclared:F",
      -49.84,
-     8.144,
+     2.082,
      0.0,
      "box bound"
     ],
@@ -195546,7 +195408,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     39.574,
+     33.512,
      0.0,
      "box bound"
     ],
@@ -195566,7 +195428,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     394.644,
+     388.582,
      0.0,
      "box bound"
     ],
@@ -195586,7 +195448,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     340.313,
+     336.813,
      0.0,
      "box bound"
     ],
@@ -195616,7 +195478,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     29.411,
+     22.847,
      0.0,
      "exact"
     ],
@@ -195626,7 +195488,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     334.809,
+     328.747,
      0.0,
      "box bound"
     ],
@@ -195636,7 +195498,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     247.572,
+     244.072,
      0.0,
      "box bound"
     ],
@@ -195646,7 +195508,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.34,
-     107.8,
+     100.8,
      0.0,
      "exact"
     ],
@@ -197646,7 +197508,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     340.384,
+     334.322,
      0.0,
      "box bound"
     ],
@@ -197666,7 +197528,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     318.697,
+     306.573,
      0.0,
      "box bound"
     ],
@@ -197696,7 +197558,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     339.697,
+     327.573,
      0.0,
      "box bound"
     ],
@@ -197706,7 +197568,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     332.037,
+     325.975,
      0.0,
      "box bound"
     ],
@@ -197786,7 +197648,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     261.421,
+     257.921,
      0.0,
      "box bound"
     ],
@@ -197806,7 +197668,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     247.421,
+     236.921,
      0.0,
      "box bound"
     ],
@@ -197836,7 +197698,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     247.421,
+     236.921,
      0.0,
      "box bound"
     ],
@@ -197846,7 +197708,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     237.421,
+     233.921,
      0.0,
      "box bound"
     ],
@@ -197966,7 +197828,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     28.472,
+     24.972,
      0.0,
      "box bound"
     ],
@@ -197976,7 +197838,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     367.966,
+     361.904,
      0.0,
      "box bound"
     ],
@@ -197986,7 +197848,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     239.547,
+     233.485,
      0.0,
      "box bound"
     ],
@@ -197996,7 +197858,7 @@
      "F (undeclared)",
      "undeclared:F",
      -13.66,
-     67.194,
+     60.241,
      0.0,
      "exact"
     ],
@@ -198016,7 +197878,7 @@
      "F (undeclared)",
      "undeclared:F",
      -79.84,
-     150.388,
+     144.326,
      0.0,
      "box bound"
     ],
@@ -198026,7 +197888,7 @@
      "F (undeclared)",
      "undeclared:F",
      -79.84,
-     29.144,
+     23.082,
      0.0,
      "box bound"
     ],
@@ -198046,7 +197908,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     33.574,
+     27.512,
      0.0,
      "box bound"
     ],
@@ -198066,7 +197928,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     415.644,
+     409.582,
      0.0,
      "box bound"
     ],
@@ -198086,7 +197948,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     329.921,
+     326.421,
      0.0,
      "box bound"
     ],
@@ -198116,7 +197978,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     28.0,
+     21.0,
      0.0,
      "exact"
     ],
@@ -198126,7 +197988,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     355.809,
+     349.747,
      0.0,
      "box bound"
     ],
@@ -198136,7 +197998,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     237.18,
+     233.68,
      0.0,
      "box bound"
     ],
@@ -198146,7 +198008,7 @@
      "F (undeclared)",
      "undeclared:F",
      -39.34,
-     108.994,
+     102.041,
      0.0,
      "exact"
     ],
@@ -198396,7 +198258,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     332.037,
+     325.975,
      0.0,
      "box bound"
     ],
@@ -198536,7 +198398,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     217.306,
+     210.306,
      0.0,
      "box bound"
     ],
@@ -204766,7 +204628,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     279.5,
+     272.5,
      0.0,
      "box bound"
     ],
@@ -204796,7 +204658,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     279.5,
+     272.5,
      0.0,
      "box bound"
     ],
@@ -206606,7 +206468,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     271.813,
+     268.313,
      0.0,
      "box bound"
     ],
@@ -206626,7 +206488,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     257.813,
+     247.313,
      0.0,
      "box bound"
     ],
@@ -206656,7 +206518,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     257.813,
+     247.313,
      0.0,
      "box bound"
     ],
@@ -206786,7 +206648,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     346.966,
+     340.904,
      0.0,
      "box bound"
     ],
@@ -206796,7 +206658,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     38.865,
+     35.365,
      0.0,
      "box bound"
     ],
@@ -206806,7 +206668,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     244.805,
+     241.305,
      0.0,
      "box bound"
     ],
@@ -206816,7 +206678,7 @@
      "F (undeclared)",
      "undeclared:F",
      -20.66,
-     66.0,
+     59.0,
      0.0,
      "exact"
     ],
@@ -206836,7 +206698,7 @@
      "F (undeclared)",
      "undeclared:F",
      -49.84,
-     8.144,
+     2.082,
      0.0,
      "box bound"
     ],
@@ -206846,7 +206708,7 @@
      "F (undeclared)",
      "undeclared:F",
      -49.84,
-     129.388,
+     123.326,
      0.0,
      "box bound"
     ],
@@ -206866,7 +206728,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     394.644,
+     388.582,
      0.0,
      "box bound"
     ],
@@ -206886,7 +206748,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     39.574,
+     33.512,
      0.0,
      "box bound"
     ],
@@ -206906,7 +206768,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     340.313,
+     336.813,
      0.0,
      "box bound"
     ],
@@ -206936,7 +206798,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     334.809,
+     328.747,
      0.0,
      "box bound"
     ],
@@ -206946,7 +206808,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     29.411,
+     22.847,
      0.0,
      "exact"
     ],
@@ -206956,7 +206818,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     247.572,
+     244.072,
      0.0,
      "box bound"
     ],
@@ -206966,7 +206828,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.34,
-     107.8,
+     100.8,
      0.0,
      "exact"
     ],
@@ -207046,7 +206908,7 @@
      "F (undeclared)",
      "undeclared:F",
      -20.16,
-     277.724,
+     271.661,
      0.0,
      "box bound"
     ],
@@ -208686,7 +208548,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     261.421,
+     257.921,
      0.0,
      "box bound"
     ],
@@ -208706,7 +208568,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     247.421,
+     236.921,
      0.0,
      "box bound"
     ],
@@ -208736,7 +208598,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     247.421,
+     236.921,
      0.0,
      "box bound"
     ],
@@ -208746,7 +208608,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     237.421,
+     233.921,
      0.0,
      "box bound"
     ],
@@ -208866,7 +208728,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     367.966,
+     361.904,
      0.0,
      "box bound"
     ],
@@ -208876,7 +208738,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     28.472,
+     24.972,
      0.0,
      "box bound"
     ],
@@ -208886,7 +208748,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     234.413,
+     230.913,
      0.0,
      "box bound"
     ],
@@ -208896,7 +208758,7 @@
      "F (undeclared)",
      "undeclared:F",
      -13.66,
-     67.194,
+     60.241,
      0.0,
      "exact"
     ],
@@ -208916,7 +208778,7 @@
      "F (undeclared)",
      "undeclared:F",
      -79.84,
-     29.144,
+     23.082,
      0.0,
      "box bound"
     ],
@@ -208926,7 +208788,7 @@
      "F (undeclared)",
      "undeclared:F",
      -79.84,
-     150.388,
+     144.326,
      0.0,
      "box bound"
     ],
@@ -208946,7 +208808,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     415.644,
+     409.582,
      0.0,
      "box bound"
     ],
@@ -208966,7 +208828,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     33.574,
+     27.512,
      0.0,
      "box bound"
     ],
@@ -208986,7 +208848,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     329.921,
+     326.421,
      0.0,
      "box bound"
     ],
@@ -209016,7 +208878,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     355.809,
+     349.747,
      0.0,
      "box bound"
     ],
@@ -209026,7 +208888,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     28.0,
+     21.0,
      0.0,
      "exact"
     ],
@@ -209036,7 +208898,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     237.18,
+     233.68,
      0.0,
      "box bound"
     ],
@@ -209046,7 +208908,7 @@
      "F (undeclared)",
      "undeclared:F",
      -39.34,
-     108.994,
+     102.041,
      0.0,
      "exact"
     ],
@@ -209126,7 +208988,7 @@
      "F (undeclared)",
      "undeclared:F",
      -13.16,
-     298.724,
+     292.661,
      0.0,
      "box bound"
     ],
@@ -209306,7 +209168,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     217.306,
+     210.306,
      0.0,
      "box bound"
     ],
@@ -216186,7 +216048,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     178.0,
+     177.118,
      0.0,
      "box bound"
     ],
@@ -216196,7 +216058,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     178.0,
+     177.118,
      0.0,
      "box bound"
     ],
@@ -216216,7 +216078,7 @@
      "F (undeclared)",
      "undeclared:F",
      -20.66,
-     66.0,
+     59.0,
      0.0,
      "exact"
     ],
@@ -216236,7 +216098,7 @@
      "F (undeclared)",
      "undeclared:F",
      -49.84,
-     239.7,
+     232.7,
      0.0,
      "box bound"
     ],
@@ -216246,7 +216108,7 @@
      "F (undeclared)",
      "undeclared:F",
      -49.84,
-     239.7,
+     232.7,
      0.0,
      "box bound"
     ],
@@ -216266,7 +216128,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     278.279,
+     271.279,
      0.0,
      "box bound"
     ],
@@ -216286,7 +216148,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     278.279,
+     271.279,
      0.0,
      "box bound"
     ],
@@ -216306,7 +216168,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     40.5,
+     33.5,
      0.0,
      "box bound"
     ],
@@ -216336,7 +216198,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     174.783,
+     167.783,
      0.0,
      "box bound"
     ],
@@ -216346,7 +216208,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     174.783,
+     167.783,
      0.0,
      "box bound"
     ],
@@ -216366,7 +216228,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.34,
-     107.8,
+     100.8,
      0.0,
      "exact"
     ],
@@ -216446,7 +216308,7 @@
      "F (undeclared)",
      "undeclared:F",
      -20.16,
-     316.141,
+     309.141,
      0.0,
      "box bound"
     ],
@@ -217846,7 +217708,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     178.0,
+     171.0,
      0.0,
      "box bound"
     ],
@@ -217876,7 +217738,7 @@
      "F (undeclared)",
      "undeclared:F",
      -13.66,
-     67.194,
+     60.241,
      0.0,
      "exact"
     ],
@@ -217896,7 +217758,7 @@
      "F (undeclared)",
      "undeclared:F",
      -79.84,
-     239.7,
+     232.7,
      0.0,
      "box bound"
     ],
@@ -217906,7 +217768,7 @@
      "F (undeclared)",
      "undeclared:F",
      -79.84,
-     239.7,
+     232.7,
      0.0,
      "box bound"
     ],
@@ -217926,7 +217788,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     278.279,
+     271.279,
      0.0,
      "box bound"
     ],
@@ -217946,7 +217808,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     278.279,
+     271.279,
      0.0,
      "box bound"
     ],
@@ -217996,7 +217858,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     174.783,
+     167.783,
      0.0,
      "box bound"
     ],
@@ -218026,7 +217888,7 @@
      "F (undeclared)",
      "undeclared:F",
      -39.34,
-     108.994,
+     102.041,
      0.0,
      "exact"
     ],
@@ -218106,7 +217968,7 @@
      "F (undeclared)",
      "undeclared:F",
      -13.16,
-     316.141,
+     309.141,
      0.0,
      "box bound"
     ],
@@ -242897,7 +242759,7 @@
      "z-contact",
      0.0,
      0.0,
-     1518.0,
+     1511.0,
      "exact"
     ],
     [
@@ -243107,7 +242969,7 @@
      "z-contact",
      0.0,
      0.0,
-     1518.0,
+     1511.0,
      "exact"
     ],
     [
@@ -243317,7 +243179,7 @@
      "z-contact",
      0.0,
      0.0,
-     1518.0,
+     1511.0,
      "exact"
     ],
     [
@@ -256526,7 +256388,7 @@
      "G",
      "G",
      -784.34,
-     97.8,
+     90.8,
      0.0,
      "exact"
     ],
@@ -256536,7 +256398,7 @@
      "G",
      "G",
      -784.34,
-     97.8,
+     90.8,
      0.0,
      "exact"
     ],
@@ -256546,7 +256408,7 @@
      "G",
      "G",
      -784.34,
-     97.8,
+     90.8,
      0.0,
      "exact"
     ],
@@ -256616,7 +256478,7 @@
      "G",
      "G",
      -814.34,
-     98.994,
+     92.041,
      0.0,
      "exact"
     ],
@@ -256656,7 +256518,7 @@
      "G",
      "G",
      -814.34,
-     98.994,
+     92.041,
      0.0,
      "exact"
     ],
@@ -256696,7 +256558,7 @@
      "G",
      "G",
      -814.34,
-     98.994,
+     92.041,
      0.0,
      "exact"
     ],
@@ -260586,7 +260448,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     18.0,
+     11.0,
      0.0,
      "exact"
     ],
@@ -260616,9 +260478,9 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     1.206,
+     11.0,
      0.0,
-     "box bound"
+     "exact"
     ],
     [
      "park",
@@ -260676,7 +260538,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     345.159,
+     339.097,
      0.0,
      "box bound"
     ],
@@ -260706,7 +260568,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     366.159,
+     360.097,
      0.0,
      "box bound"
     ],
@@ -260816,7 +260678,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     280.019,
+     273.019,
      0.0,
      "box bound"
     ],
@@ -260846,7 +260708,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     280.019,
+     273.019,
      0.0,
      "box bound"
     ],
@@ -261276,7 +261138,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     345.159,
+     339.097,
      0.0,
      "box bound"
     ],
@@ -261306,7 +261168,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     366.159,
+     360.097,
      0.0,
      "box bound"
     ],
@@ -261416,7 +261278,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     18.0,
+     11.0,
      0.0,
      "exact"
     ],
@@ -261446,9 +261308,9 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     1.206,
+     11.0,
      0.0,
-     "box bound"
+     "exact"
     ],
     [
      "park",
@@ -261506,7 +261368,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     280.019,
+     273.019,
      0.0,
      "box bound"
     ],
@@ -261536,7 +261398,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     280.019,
+     273.019,
      0.0,
      "box bound"
     ],
@@ -261976,7 +261838,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     317.813,
+     314.313,
      0.0,
      "box bound"
     ],
@@ -262006,7 +261868,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     307.421,
+     303.921,
      0.0,
      "box bound"
     ],
@@ -262116,7 +261978,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     317.813,
+     314.313,
      0.0,
      "box bound"
     ],
@@ -262146,7 +262008,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     307.421,
+     303.921,
      0.0,
      "box bound"
     ],
@@ -262256,7 +262118,7 @@
      "F (undeclared)",
      "undeclared:F",
      -960.0,
-     18.0,
+     11.0,
      0.0,
      "box bound"
     ],
@@ -262286,7 +262148,7 @@
      "F (undeclared)",
      "undeclared:F",
      -976.5,
-     18.0,
+     11.0,
      0.0,
      "box bound"
     ],
@@ -262766,7 +262628,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     319.384,
+     313.322,
      0.0,
      "box bound"
     ],
@@ -262796,7 +262658,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     340.384,
+     334.322,
      0.0,
      "box bound"
     ],
@@ -262906,7 +262768,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     279.5,
+     272.5,
      0.0,
      "box bound"
     ],
@@ -262936,7 +262798,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     279.5,
+     272.5,
      0.0,
      "box bound"
     ],
@@ -264886,7 +264748,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     319.384,
+     313.322,
      0.0,
      "box bound"
     ],
@@ -264906,7 +264768,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     297.697,
+     285.573,
      0.0,
      "box bound"
     ],
@@ -264936,7 +264798,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     318.697,
+     306.573,
      0.0,
      "box bound"
     ],
@@ -265026,7 +264888,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     271.813,
+     268.313,
      0.0,
      "box bound"
     ],
@@ -265046,7 +264908,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     257.813,
+     247.313,
      0.0,
      "box bound"
     ],
@@ -265076,7 +264938,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     257.813,
+     247.313,
      0.0,
      "box bound"
     ],
@@ -265206,7 +265068,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     38.865,
+     35.365,
      0.0,
      "box bound"
     ],
@@ -265216,7 +265078,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     346.966,
+     340.904,
      0.0,
      "box bound"
     ],
@@ -265226,7 +265088,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     244.805,
+     241.305,
      0.0,
      "box bound"
     ],
@@ -265286,7 +265148,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     39.574,
+     33.512,
      0.0,
      "box bound"
     ],
@@ -265306,7 +265168,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     394.644,
+     388.582,
      0.0,
      "box bound"
     ],
@@ -265326,7 +265188,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     340.313,
+     336.813,
      0.0,
      "box bound"
     ],
@@ -265356,7 +265218,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     29.411,
+     22.847,
      0.0,
      "exact"
     ],
@@ -265366,7 +265228,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     334.809,
+     328.747,
      0.0,
      "box bound"
     ],
@@ -265376,7 +265238,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     247.572,
+     244.072,
      0.0,
      "box bound"
     ],
@@ -265396,7 +265258,7 @@
      "F (undeclared)",
      "undeclared:F",
      -45.66,
-     95.1,
+     88.1,
      0.0,
      "exact"
     ],
@@ -267386,7 +267248,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     340.384,
+     334.322,
      0.0,
      "box bound"
     ],
@@ -267406,7 +267268,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     318.697,
+     306.573,
      0.0,
      "box bound"
     ],
@@ -267436,7 +267298,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     339.697,
+     327.573,
      0.0,
      "box bound"
     ],
@@ -267446,7 +267308,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     332.037,
+     325.975,
      0.0,
      "box bound"
     ],
@@ -267526,7 +267388,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     261.421,
+     257.921,
      0.0,
      "box bound"
     ],
@@ -267546,7 +267408,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     247.421,
+     236.921,
      0.0,
      "box bound"
     ],
@@ -267576,7 +267438,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     247.421,
+     236.921,
      0.0,
      "box bound"
     ],
@@ -267586,7 +267448,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     237.421,
+     233.921,
      0.0,
      "box bound"
     ],
@@ -267706,7 +267568,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     28.472,
+     24.972,
      0.0,
      "box bound"
     ],
@@ -267716,7 +267578,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     367.966,
+     361.904,
      0.0,
      "box bound"
     ],
@@ -267726,7 +267588,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     239.547,
+     233.485,
      0.0,
      "box bound"
     ],
@@ -267786,7 +267648,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     33.574,
+     27.512,
      0.0,
      "box bound"
     ],
@@ -267806,7 +267668,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     415.644,
+     409.582,
      0.0,
      "box bound"
     ],
@@ -267826,7 +267688,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     329.921,
+     326.421,
      0.0,
      "box bound"
     ],
@@ -267856,7 +267718,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     28.0,
+     21.0,
      0.0,
      "exact"
     ],
@@ -267866,7 +267728,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     355.809,
+     349.747,
      0.0,
      "box bound"
     ],
@@ -267876,7 +267738,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     237.18,
+     233.68,
      0.0,
      "box bound"
     ],
@@ -267896,7 +267758,7 @@
      "F (undeclared)",
      "undeclared:F",
      -38.66,
-     96.294,
+     89.341,
      0.0,
      "exact"
     ],
@@ -268136,7 +267998,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     332.037,
+     325.975,
      0.0,
      "box bound"
     ],
@@ -268276,7 +268138,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     217.306,
+     210.306,
      0.0,
      "box bound"
     ],
@@ -274506,7 +274368,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     279.5,
+     272.5,
      0.0,
      "box bound"
     ],
@@ -274536,7 +274398,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     279.5,
+     272.5,
      0.0,
      "box bound"
     ],
@@ -276346,7 +276208,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     271.813,
+     268.313,
      0.0,
      "box bound"
     ],
@@ -276366,7 +276228,7 @@
      "F (undeclared)",
      "undeclared:F",
      -30.0,
-     257.813,
+     247.313,
      0.0,
      "box bound"
     ],
@@ -276396,7 +276258,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     257.813,
+     247.313,
      0.0,
      "box bound"
     ],
@@ -276526,7 +276388,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     346.966,
+     340.904,
      0.0,
      "box bound"
     ],
@@ -276536,7 +276398,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     38.865,
+     35.365,
      0.0,
      "box bound"
     ],
@@ -276546,7 +276408,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     244.805,
+     241.305,
      0.0,
      "box bound"
     ],
@@ -276606,7 +276468,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     394.644,
+     388.582,
      0.0,
      "box bound"
     ],
@@ -276626,7 +276488,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     39.574,
+     33.512,
      0.0,
      "box bound"
     ],
@@ -276646,7 +276508,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     340.313,
+     336.813,
      0.0,
      "box bound"
     ],
@@ -276676,7 +276538,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     334.809,
+     328.747,
      0.0,
      "box bound"
     ],
@@ -276686,7 +276548,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     29.411,
+     22.847,
      0.0,
      "exact"
     ],
@@ -276696,7 +276558,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     247.572,
+     244.072,
      0.0,
      "box bound"
     ],
@@ -276716,7 +276578,7 @@
      "F (undeclared)",
      "undeclared:F",
      -45.66,
-     95.1,
+     88.1,
      0.0,
      "exact"
     ],
@@ -278426,7 +278288,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     261.421,
+     257.921,
      0.0,
      "box bound"
     ],
@@ -278446,7 +278308,7 @@
      "F (undeclared)",
      "undeclared:F",
      -23.0,
-     247.421,
+     236.921,
      0.0,
      "box bound"
     ],
@@ -278476,7 +278338,7 @@
      "F (undeclared)",
      "undeclared:F",
      -53.0,
-     247.421,
+     236.921,
      0.0,
      "box bound"
     ],
@@ -278486,7 +278348,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     237.421,
+     233.921,
      0.0,
      "box bound"
     ],
@@ -278606,7 +278468,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     367.966,
+     361.904,
      0.0,
      "box bound"
     ],
@@ -278616,7 +278478,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     28.472,
+     24.972,
      0.0,
      "box bound"
     ],
@@ -278626,7 +278488,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     234.413,
+     230.913,
      0.0,
      "box bound"
     ],
@@ -278686,7 +278548,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     415.644,
+     409.582,
      0.0,
      "box bound"
     ],
@@ -278706,7 +278568,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     33.574,
+     27.512,
      0.0,
      "box bound"
     ],
@@ -278726,7 +278588,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     329.921,
+     326.421,
      0.0,
      "box bound"
     ],
@@ -278756,7 +278618,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     355.809,
+     349.747,
      0.0,
      "box bound"
     ],
@@ -278766,7 +278628,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     28.0,
+     21.0,
      0.0,
      "exact"
     ],
@@ -278776,7 +278638,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     237.18,
+     233.68,
      0.0,
      "box bound"
     ],
@@ -278796,7 +278658,7 @@
      "F (undeclared)",
      "undeclared:F",
      -38.66,
-     96.294,
+     89.341,
      0.0,
      "exact"
     ],
@@ -279046,7 +278908,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.0,
-     217.306,
+     210.306,
      0.0,
      "box bound"
     ],
@@ -285926,7 +285788,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     178.0,
+     177.118,
      0.0,
      "box bound"
     ],
@@ -285936,7 +285798,7 @@
      "F (undeclared)",
      "undeclared:F",
      -19.86,
-     178.0,
+     177.118,
      0.0,
      "box bound"
     ],
@@ -286006,7 +285868,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     278.279,
+     271.279,
      0.0,
      "box bound"
     ],
@@ -286026,7 +285888,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     278.279,
+     271.279,
      0.0,
      "box bound"
     ],
@@ -286046,7 +285908,7 @@
      "F (undeclared)",
      "undeclared:F",
      -9.86,
-     40.5,
+     33.5,
      0.0,
      "box bound"
     ],
@@ -286076,7 +285938,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     174.783,
+     167.783,
      0.0,
      "box bound"
     ],
@@ -286086,7 +285948,7 @@
      "F (undeclared)",
      "undeclared:F",
      -10.14,
-     174.783,
+     167.783,
      0.0,
      "box bound"
     ],
@@ -286116,7 +285978,7 @@
      "F (undeclared)",
      "undeclared:F",
      -45.66,
-     95.1,
+     88.1,
      0.0,
      "exact"
     ],
@@ -287586,7 +287448,7 @@
      "F (undeclared)",
      "undeclared:F",
      -12.86,
-     178.0,
+     171.0,
      0.0,
      "box bound"
     ],
@@ -287666,7 +287528,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     278.279,
+     271.279,
      0.0,
      "box bound"
     ],
@@ -287686,7 +287548,7 @@
      "F (undeclared)",
      "undeclared:F",
      -2.86,
-     278.279,
+     271.279,
      0.0,
      "box bound"
     ],
@@ -287736,7 +287598,7 @@
      "F (undeclared)",
      "undeclared:F",
      -32.86,
-     174.783,
+     167.783,
      0.0,
      "box bound"
     ],
@@ -287776,7 +287638,7 @@
      "F (undeclared)",
      "undeclared:F",
      -38.66,
-     96.294,
+     89.341,
      0.0,
      "exact"
     ],
@@ -323726,7 +323588,7 @@
      "F",
      "swept:F",
      -20.66,
-     66.0,
+     59.0,
      0.0,
      "exact"
     ],
@@ -323756,7 +323618,7 @@
      "F",
      "swept:F",
      -13.66,
-     67.194,
+     60.241,
      0.0,
      "exact"
     ],
@@ -323856,7 +323718,7 @@
      "F",
      "swept:F",
      -20.66,
-     66.0,
+     59.0,
      0.0,
      "exact"
     ],
@@ -323886,7 +323748,7 @@
      "F",
      "swept:F",
      -13.66,
-     67.194,
+     60.241,
      0.0,
      "exact"
     ],
@@ -323986,7 +323848,7 @@
      "F",
      "swept:F",
      -20.66,
-     66.0,
+     59.0,
      0.0,
      "exact"
     ],
@@ -324016,7 +323878,7 @@
      "F",
      "swept:F",
      -13.66,
-     67.194,
+     60.241,
      0.0,
      "exact"
     ],
@@ -326526,7 +326388,7 @@
      "F",
      "swept:F",
      -702.16,
-     129.388,
+     123.326,
      0.0,
      "box bound"
     ],
@@ -326556,7 +326418,7 @@
      "F",
      "swept:F",
      -695.16,
-     150.388,
+     144.326,
      0.0,
      "box bound"
     ],
@@ -326656,7 +326518,7 @@
      "F",
      "swept:F",
      -702.16,
-     8.144,
+     2.082,
      0.0,
      "box bound"
     ],
@@ -326686,7 +326548,7 @@
      "F",
      "swept:F",
      -695.16,
-     29.144,
+     23.082,
      0.0,
      "box bound"
     ],
@@ -326786,7 +326648,7 @@
      "F",
      "swept:F",
      -702.16,
-     239.7,
+     232.7,
      0.0,
      "box bound"
     ],
@@ -326816,7 +326678,7 @@
      "F",
      "swept:F",
      -695.16,
-     239.7,
+     232.7,
      0.0,
      "box bound"
     ],
@@ -327226,7 +327088,7 @@
      "F",
      "swept:F",
      -702.16,
-     8.144,
+     2.082,
      0.0,
      "box bound"
     ],
@@ -327256,7 +327118,7 @@
      "F",
      "swept:F",
      -695.16,
-     29.144,
+     23.082,
      0.0,
      "box bound"
     ],
@@ -327356,7 +327218,7 @@
      "F",
      "swept:F",
      -702.16,
-     129.388,
+     123.326,
      0.0,
      "box bound"
     ],
@@ -327386,7 +327248,7 @@
      "F",
      "swept:F",
      -695.16,
-     150.388,
+     144.326,
      0.0,
      "box bound"
     ],
@@ -327486,7 +327348,7 @@
      "F",
      "swept:F",
      -702.16,
-     239.7,
+     232.7,
      0.0,
      "box bound"
     ],
@@ -327516,7 +327378,7 @@
      "F",
      "swept:F",
      -695.16,
-     239.7,
+     232.7,
      0.0,
      "box bound"
     ],
@@ -327926,7 +327788,7 @@
      "F",
      "swept:F",
      -82.84,
-     19.0,
+     12.0,
      0.0,
      "exact"
     ],
@@ -327956,7 +327818,7 @@
      "F",
      "swept:F",
      -112.84,
-     20.194,
+     13.241,
      0.0,
      "exact"
     ],
@@ -328056,7 +327918,7 @@
      "F",
      "swept:F",
      -82.84,
-     19.0,
+     12.0,
      0.0,
      "exact"
     ],
@@ -328086,7 +327948,7 @@
      "F",
      "swept:F",
      -112.84,
-     20.194,
+     13.241,
      0.0,
      "exact"
     ],
@@ -328186,7 +328048,7 @@
      "F",
      "swept:F",
      -82.84,
-     19.0,
+     12.0,
      0.0,
      "exact"
     ],
@@ -328216,7 +328078,7 @@
      "F",
      "swept:F",
      -112.84,
-     20.194,
+     13.241,
      0.0,
      "exact"
     ],
@@ -331426,7 +331288,7 @@
      "G",
      "swept:G",
      -4.86,
-     33.497,
+     27.435,
      0.0,
      "box bound"
     ],
@@ -331456,7 +331318,7 @@
      "G",
      "swept:G",
      2.14,
-     27.497,
+     21.435,
      0.0,
      "box bound"
     ],
@@ -331556,7 +331418,7 @@
      "G",
      "swept:G",
      -4.86,
-     388.567,
+     382.505,
      0.0,
      "box bound"
     ],
@@ -331586,7 +331448,7 @@
      "G",
      "swept:G",
      2.14,
-     409.567,
+     403.505,
      0.0,
      "box bound"
     ],
@@ -331686,7 +331548,7 @@
      "G",
      "swept:G",
      -4.86,
-     262.271,
+     255.271,
      0.0,
      "box bound"
     ],
@@ -331716,7 +331578,7 @@
      "G",
      "swept:G",
      2.14,
-     262.271,
+     255.271,
      0.0,
      "box bound"
     ],
@@ -335616,7 +335478,7 @@
      "G",
      "swept:G",
      -4.86,
-     388.567,
+     382.505,
      0.0,
      "box bound"
     ],
@@ -335646,7 +335508,7 @@
      "G",
      "swept:G",
      2.14,
-     409.567,
+     403.505,
      0.0,
      "box bound"
     ],
@@ -335746,7 +335608,7 @@
      "G",
      "swept:G",
      -4.86,
-     33.497,
+     27.435,
      0.0,
      "box bound"
     ],
@@ -335776,7 +335638,7 @@
      "G",
      "swept:G",
      2.14,
-     27.497,
+     21.435,
      0.0,
      "box bound"
     ],
@@ -335876,7 +335738,7 @@
      "G",
      "swept:G",
      -4.86,
-     262.271,
+     255.271,
      0.0,
      "box bound"
     ],
@@ -335906,7 +335768,7 @@
      "G",
      "swept:G",
      2.14,
-     262.271,
+     260.719,
      0.0,
      "box bound"
     ],
@@ -339806,7 +339668,7 @@
      "G",
      "swept:G",
      -4.86,
-     330.813,
+     327.313,
      0.0,
      "box bound"
     ],
@@ -339836,7 +339698,7 @@
      "G",
      "swept:G",
      2.14,
-     320.421,
+     316.921,
      0.0,
      "box bound"
     ],
@@ -339936,7 +339798,7 @@
      "G",
      "swept:G",
      -4.86,
-     330.813,
+     327.313,
      0.0,
      "box bound"
     ],
@@ -339966,7 +339828,7 @@
      "G",
      "swept:G",
      2.14,
-     320.421,
+     316.921,
      0.0,
      "box bound"
     ],
@@ -340066,7 +339928,7 @@
      "G",
      "swept:G",
      -4.86,
-     31.0,
+     24.0,
      0.0,
      "box bound"
     ],
@@ -341196,7 +341058,7 @@
      "F",
      "swept:F",
      -750.66,
-     107.8,
+     100.8,
      0.0,
      "exact"
     ],
@@ -341226,7 +341088,7 @@
      "F",
      "swept:F",
      -743.66,
-     108.994,
+     102.041,
      0.0,
      "exact"
     ],
@@ -341326,7 +341188,7 @@
      "F",
      "swept:F",
      -750.66,
-     107.8,
+     100.8,
      0.0,
      "exact"
     ],
@@ -341356,7 +341218,7 @@
      "F",
      "swept:F",
      -743.66,
-     108.994,
+     102.041,
      0.0,
      "exact"
     ],
@@ -341456,7 +341318,7 @@
      "F",
      "swept:F",
      -750.66,
-     107.8,
+     100.8,
      0.0,
      "exact"
     ],
@@ -341486,7 +341348,7 @@
      "F",
      "swept:F",
      -743.66,
-     108.994,
+     102.041,
      0.0,
      "exact"
     ],
@@ -341866,7 +341728,7 @@
      "G",
      "swept:G",
      -784.34,
-     97.8,
+     90.8,
      0.0,
      "exact"
     ],
@@ -341886,7 +341748,7 @@
      "G",
      "swept:G",
      -814.34,
-     98.994,
+     92.041,
      0.0,
      "exact"
     ],
@@ -341956,7 +341818,7 @@
      "G",
      "swept:G",
      -784.34,
-     97.8,
+     90.8,
      0.0,
      "exact"
     ],
@@ -341976,7 +341838,7 @@
      "G",
      "swept:G",
      -814.34,
-     98.994,
+     92.041,
      0.0,
      "exact"
     ],
@@ -342046,7 +341908,7 @@
      "G",
      "swept:G",
      -784.34,
-     97.8,
+     90.8,
      0.0,
      "exact"
     ],
@@ -342066,7 +341928,7 @@
      "G",
      "swept:G",
      -814.34,
-     98.994,
+     92.041,
      0.0,
      "exact"
     ],
@@ -342236,7 +342098,7 @@
      "F",
      "swept:F",
      -54.34,
-     95.1,
+     88.1,
      0.0,
      "exact"
     ],
@@ -342266,7 +342128,7 @@
      "F",
      "swept:F",
      -84.34,
-     96.294,
+     89.341,
      0.0,
      "exact"
     ],
@@ -342366,7 +342228,7 @@
      "F",
      "swept:F",
      -54.34,
-     95.1,
+     88.1,
      0.0,
      "exact"
     ],
@@ -342396,7 +342258,7 @@
      "F",
      "swept:F",
      -84.34,
-     96.294,
+     89.341,
      0.0,
      "exact"
     ],
@@ -342496,7 +342358,7 @@
      "F",
      "swept:F",
      -54.34,
-     95.1,
+     88.1,
      0.0,
      "exact"
     ],
@@ -342526,7 +342388,7 @@
      "F",
      "swept:F",
      -84.34,
-     96.294,
+     89.341,
      0.0,
      "exact"
     ],
@@ -342966,7 +342828,7 @@
      "G",
      "swept:G",
      -13.16,
-     37.328,
+     33.828,
      0.0,
      "box bound"
     ],
@@ -343066,7 +342928,7 @@
      "F",
      "swept:F",
      -20.16,
-     277.724,
+     271.661,
      0.0,
      "box bound"
     ],
@@ -343096,7 +342958,7 @@
      "F",
      "swept:F",
      -13.16,
-     298.724,
+     292.661,
      0.0,
      "box bound"
     ],
@@ -343196,7 +343058,7 @@
      "F",
      "swept:F",
      -20.16,
-     316.141,
+     309.141,
      0.0,
      "box bound"
     ],
@@ -343226,7 +343088,7 @@
      "F",
      "swept:F",
      -13.16,
-     316.141,
+     309.141,
      0.0,
      "box bound"
     ],
@@ -346358,7 +346220,7 @@
   {
    "id": "K8",
    "result": "pass",
-   "reason": "442 predicate(s) hold, axes not inverted",
+   "reason": "439 predicate(s) hold, axes not inverted",
    "measured": 0,
    "threshold": 0,
    "n_issues": 0,
@@ -346372,7 +346234,7 @@
   {
    "id": "K9",
    "result": "pass",
-   "reason": "every spec row drawn, every tagged artist in the spec (134 rows)",
+   "reason": "every spec row drawn, every tagged artist in the spec (131 rows)",
    "measured": 0,
    "threshold": 0,
    "n_issues": 0,
@@ -346490,40 +346352,28 @@
    "source": "Design Note 48 item (3) (M6 tool access); Designer 2.L L0 2 (3), L0b 1.5; every reading of the DECLARED hole layout (2.L L3, Loftsman FIX 1); bolt sizes ASSUMED (user cell data replaces)"
   },
   {
-   "id": "S2-9",
-   "result": "pass",
-   "reason": "drop at s >= loadcell.cable_s 324 outboard of the cell end; 3 cable routes on the base plate but the -y edge (allowance 22.5); least clearance over every pose 14.14 mm (rows), 70.74 mm (coupling sleeve square)",
-   "measured": 14.143,
-   "threshold": "F",
-   "n_issues": 0,
-   "cause": null,
-   "z_result": "not run at 1.0 (Z fixture from the signed spec, 1.1)",
-   "b_result": "not run at 1.0 (B fixture from the signed spec, 1.1)",
-   "source": "Design Note 48 item (4) (cable path from each cell to the box, clear of motor and coupling); route Designer 2.L L2d 2 (loadcell.cable_route_*, cable_d, cable_off_footprint)"
-  },
-  {
    "id": "S2-10",
    "result": "pass",
-   "reason": "loadcell_box on the plate, 20.00 mm from the nearest through feature, 10.00 mm from the tray footprint",
+   "reason": "loadcell_box on the plate, 20.00 mm from the nearest through feature, 10.00 mm from the tray outline; rows in the tray band clear of the outline less the hole",
    "measured": 10.0,
    "threshold": "F",
    "n_issues": 0,
    "cause": null,
    "z_result": "not run at 1.0 (Z fixture from the signed spec, 1.1)",
    "b_result": "not run at 1.0 (B fixture from the signed spec, 1.1)",
-   "source": "Design Note 48 addendum D3 A (box on the base); Designer 2.L L0 2 (4); loadcell.box, box_xy DECLARED / ASSUMED"
+   "source": "Design Note 48 addendum D3 A (box on the base); Designer 2.L L0 2 (4); loadcell.box, box_xy DECLARED / ASSUMED; tray outline tray.*_jig (Designer 2.L L5d 2)"
   },
   {
    "id": "S2-11",
    "result": "pass",
-   "reason": "F1 to F10 hold: free end inner under the foot, fixed end outer on the shelf, flex gaps 6.00 / 6.00 (min 2), free length 66; flex box clear at every pose, least 2.00 mm",
+   "reason": "F1 to F13 hold: free end inner under the foot, fixed end outer on the shelf, flex gaps 6.00 / 6.00 (min 2), free length 66; flex box clear at every pose, least 2.00 mm; carrier holes: seat wall 10.17, M3 wall 4.50, end wall 2.50 mm",
    "measured": 2.0,
    "threshold": "F",
    "n_issues": 0,
    "cause": null,
    "z_result": "not run at 1.0 (Z fixture from the signed spec, 1.1)",
    "b_result": "not run at 1.0 (B fixture from the signed spec, 1.1)",
-   "source": "Design Note 48 item (1) (the end spacers the beam needs to flex); premise Designer 2.L L2d 3 F1 to F10; Topologist 2.L FIX 3"
+   "source": "Design Note 48 item (1) (the end spacers the beam needs to flex); premise Designer 2.L L2d 3 F1 to F10; Topologist 2.L FIX 3; F11 to F13 carrier holes (Topologist 2.L re-check FIX 1, M4 pattern Designer 2.L L6d 1)"
   },
   {
    "id": "X1",
@@ -346748,11 +346598,11 @@
  "deps": {
   "spec": {
    "path": "s2_spec.yaml",
-   "sha256": "338257cba45c3becce73b0f195c98c9dabd686ac58ebb7a3716f11e4c1fced37"
+   "sha256": "cd0ff510f394e2299d061f40c842e29431c9e164994eb399b064c7e4563f9e11"
   },
   "script": {
    "path": "s2_plan.py",
-   "sha256": "867ab1fa44a5c1c18f9c5b31e8122427cc984fd4380924dd87c05a70aa2a45c5"
+   "sha256": "33e759996a2e25c0a15136961e2e2804fea56071ec875a44ed1ba8495ca552b8"
   },
   "spec_read": [],
   "certifiers": [
