@@ -81,3 +81,36 @@ Environment: TMP and TEMP set to `D:/Unleashed Robotics/_scratch/cutjig/tmp`, PY
 ## 4 Gameplan lines to change
 
 none
+
+## 5 Fix pass (Systems Engineer FIX 1, 3 to 7)
+
+Source: research/sean/cr_scratch/step2_systems_engineer_close_record.md sections 3 to 5, with the coordinator rulings on FIX 6, FIX 7, R2-18b and R2-18c. File: research/sean/cr_scratch/step2_lift_decision.md, SHA-256 d48ba0c7... before, 12fe6367... after (pre-fix copy `D:\Unleashed Robotics\_scratch\cutjig\open2\e1\pre\step2_lift_decision_prefix.md`; script `open2\e1\fix.py`, old and new rows in `open2\e1\fixlog.json`). FIX 2 and FIX 8 are gameplan lines; the orchestrator applies them.
+
+### 5.1 Rows changed
+
+| FIX | Row | Old | New | Source |
+|---|---|---|---|---|
+| 1 | R2-17b | Options "drawing note"; Choice "not folded ... carried to Step 4c (shop drawings)"; Owner The Engineer; Due Step 4c | Options "cover bore and locknut OD against the catalogue d1, D1 of the anchor pair (R2-2)"; Choice: an open fit check (cover on the outer race only, locknut on the inner race only, if the inner ring edge is at r 8 or less and the outer ring edge at r 9 or more, Loftsman 1.3 l.167 to 172, DECLARED), re-measured on the 56 x 42 block, closing before the anchor-block release on the motor model; Owner The Designer (catalogue d1, D1), The Loftsman (re-measure); Due "Step 3 (before the anchor-block release on the motor model)" | SE section 3 row 1; Design Note 51 (D2) |
+| 3 | R2-17f | Due Step 4c; Choice did not say which diameter | Choice adds: the sheet states which diameter passes the carrier at `stabilizer.stud_r` 92.2, the M12 thread or the eccentric collar, against the 4.2 mm wall to r 82 (DV-21); Due "before the hold-list release of the stabilizer ring and roller carriers (Quinn's replies), Step 4c at the latest"; Owner The Designer (unchanged) | SE section 3 row 3 |
+| 4 | R2-18a | Owner "The Engineer (S6 torque link certifier text)"; Due "next S6 revision (Step 4c at the latest)" | Owner "The Engineer (Step 4 list: S6 torque link certifier to the key rating)"; Due "Step 4a (list, before Quinn's review of R2-16j); next S6 revision (Step 4c at the latest)"; Choice unchanged (146 N, 8.0 MPa, SF about 6) | SE section 3 row 4 |
+| 5 | R2-16g | Choice: all-three-bearing foot moment (DV-10), "offset ASSUMED at the one-pad geometry until the azimuths are set"; revision blank | Choice: foot moment at the one-pad bound (2037.72 N, full-current landing) at theta 4, 176, 296: a and b Mx 249.67, My 50.95 N m; c Mx 129.06, My 185.36 N m (S6-13); DV-10 reported beside it; "until the azimuths are set" deleted; revision S6 r7; check "S6-13; Step 4 list" | SE section 4 item 1; Design Note 47 addenda (a), (d), 3 (i) |
+| 6 | R2-16a | Choice: "at the azimuths set at 2.R ... at the 2.R W, value set at 2.R"; Owner The Engineer (Step 4 list); Quinn B5-2 | Choice: theta 4, 176, 296; band F_stall + W / 3 = 679.24 N to 3 F_stall + W = 2037.72 N at W 82.51 kg (DV-22); the pad, post, arm and cleat rating is open (no check rates them; S6-13 covers the feet only); Owner "The Engineer (Step 4 list; pad, post, arm and cleat rating open)"; Due "Step 4a; executed at 4c after Quinn's review" (unchanged); revision S1 r16, S6 r7; Quinn "yes (B6-5 superseding B5-2; N8)" | SE section 4 item 2; coordinator ruling FIX 6 |
+| 6 | R2-16d | Choice "REWRITE to the R2-16a per-pad rating set at 2.R"; Quinn B5-2 | Choice: the R2-16a band, 679.24 to 2037.72 N at W 82.51 kg, rating of pad, post, arm and cleat open; Owner "The Engineer (Step 4 list; pad, post, arm and cleat rating open)"; Due "Step 4a; 4c" (unchanged); Quinn "yes (B6-5 superseding B5-2)" | as above |
+| 7 | R2-14 | Choice "... the Step 4 strut-and-joint test certifies the joint stiffness"; Owner Quinn (B6-1, B6-2, B6-9); Due Step 3 | Choice: the strut-and-joint test has no plan step and stays open; Sean names the step at the Step 2 gate (the hold list releases strut length, tabs, cheeks and node blocks on it); Owner "Quinn (...); Sean (strut-and-joint test step)"; Due "Step 3 (Quinn); Step 2 gate (Sean names the step)" | SE section 1 row R2-14; coordinator ruling FIX 7 |
+| ruling | R2-18b | Owner "The Designer (drawn with the nut model)"; Due Step 4c | Owner unchanged; Due "Step 4c sketch pass (nut model step: Sean names it at the Step 2 gate)" | SE section 1; coordinator ruling |
+| ruling | R2-18c | Owner "The Designer (nut housing model)"; Due Step 4c | Owner unchanged; Due "Step 4c sketch pass (nut model step: Sean names it at the Step 2 gate)" | as above |
+
+Table 3.2 gains DV-21 (carrier wall 92.2 - 6 - 82 = 4.2 mm, DERIVED) and DV-22 (679.24 = 409.44 + 269.80 N, DERIVED; 2037.72 N MEASURED). The preamble and the section 3 line now read "DV-18 to DV-22". The section 4 R2-14 line is unchanged; it has no strut-test text.
+
+### 5.2 step2_check.py
+
+Run on the live record (TMP and TEMP set to `D:/Unleashed Robotics/_scratch/cutjig/tmp`, PYTHONDONTWRITEBYTECODE=1): X2-1, X2-2, X2-4, X2-5, X2-6 pass; X2-3 deferred "S5 branch deferred to 1.6 close"; rc 0; 26.0 s (MEASURED, `open2\e1\logs\x2_fix.log`). rowcheck: 51 rows, 0 failures, 0 half owner/due pairs, 0 due "2.R". step2_check.py SHA-256 fe3cfc79... unchanged. No docs/sketches edit and no --controls run. TMP: 2 entries before, 2 after (`mpl`, `system-commandline-sentinel-files`).
+
+### 5.3 Open after the pass
+
+- R2-14 (strut-test step), R2-18b and R2-18c (nut model step): Sean names them at the Step 2 gate.
+- R2-16a and R2-16d: no check rates the pad, post, arm and cleat. The rating is owned on the Step 4a list.
+
+### 5.4 Gameplan lines to change
+
+none
