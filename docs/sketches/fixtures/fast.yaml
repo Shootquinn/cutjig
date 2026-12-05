@@ -5,7 +5,7 @@
 # control_tally or --accept. Runs of record (end of (c), each revision's final run, accept, close) use the full set.
 # FAST-Z fails while a family's Z or B or a smoke control is missing.
 # Budget (1.5 (d) P6c, P6j-swe 1.5; P6k-swe 1.4, orchestrator ruling P6d): --controls --fast at 12 jobs, wall <= 180 s (until the S6
-# script build is <= 60 s alone) and control-seconds <= 1400 (a reported value;
+# script build is <= 60 s alone) and control-seconds <= 1660 (Design Note 51 (D4); was 1400; a reported value;
 # over budget the run lists every control over 60 s). full_only bar: a family whose least-time Z or B exceeds 60 control-seconds.
 # 77 of 479 controls (37 families) at P0f; 1.4 P4 adds S4-1, S4-2, S4-3 (Z and B each) and S4-FULL; 130 control-seconds at the last full run (DERIVED).
 full_only:   # P6j-swe 1: families whose least-time Z and B exceed 60 control-seconds each; run at the three runs of record

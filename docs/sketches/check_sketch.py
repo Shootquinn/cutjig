@@ -1080,7 +1080,7 @@ def _observed_n(row):
 
 
 FAST_WALL_MAX = 180.0   # s, --controls --fast at 12 jobs (1.5 (d) P6c, P6j-swe 1.5; 180 until the S6 build is <= 60 s alone, P6k-swe 1.4; a reported value, no control)
-FAST_CS_MAX = 1400.0    # control-seconds
+FAST_CS_MAX = 1660.0    # control-seconds (Design Note 51 (D4), "Re-base to 1660 (Rec.)": Step 2 close median 1508.1 plus 10 percent; wall 180 s kept; was 1400)
 FAST_CONTROL_BAR = 60.0   # s: over budget, every control over this is listed (the full_only bar, P6j-swe 1.3)
 
 
