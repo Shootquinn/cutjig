@@ -113,3 +113,39 @@ New:
 ```
 Rows whose due point is Step 3 itself (Q8, DN23-a and Step 2 rows R2-6a, R2-7a, R2-8, R2-9, R2-16i, Design Note 51 (D2)) close ANSWERED at Step 3; an OWNED status with a later due is a Sean ruling at the Step 3 gate (Systems Engineer step2_systems_engineer_close_record.md FIX 8).
 ```
+
+## 6 Re-check (commit 5545227)
+
+Read: the live record `step2_lift_decision.md` rows R2-14, R2-16a, R2-16d, R2-16g, R2-17b, R2-17f, R2-18a, R2-18b, R2-18c and DV-21, DV-22; `step2_engineer_close_record.md` section 5; gameplan l.495 (detail 3) and l.512 (detail 4c). The Engineer's step2_check.py run after the pass reads X2-1, X2-2, X2-4, X2-5 and X2-6 pass, X2-3 deferred, rowcheck 51 rows with 0 failures (DECLARED, their section 5.2). No values were re-measured: the fix pass changed text only, and the new numbers equal section 2 of this file (679.24 = 409.44 + 269.80 DERIVED; 2037.72, Mx and My MEASURED S6-13; 4.2 DERIVED).
+
+| FIX | Status | Reason |
+|---|---|---|
+| 1 R2-17b | CLOSED | The Options cell is now the fit check. The Choice states the r 8 / r 9 condition on the 56 x 42 block. Owner The Designer and The Loftsman; due "Step 3 (before the anchor-block release on the motor model)". "(shop drawings)" is gone. |
+| 2 4c sketch pass | CLOSED, one consequence (6.1) | Inserted at l.512 as filed. |
+| 3 R2-17f | CLOSED | The Choice names thread or eccentric collar against the 4.2 mm wall (DV-21). Due at the stabilizer-ring and carrier release, 4c at the latest. |
+| 4 R2-18a | CLOSED | Owner "(Step 4 list: S6 torque link certifier to the key rating)"; due Step 4a (list), then the next S6 revision, 4c at the latest. |
+| 5 R2-16g | CLOSED | Rewritten at the one-pad bound: a and b Mx 249.67, My 50.95 N m; c Mx 129.06, My 185.36 N m (S6-13, S6 r7). DV-10 is reported beside it. "Until the azimuths are set" is deleted. It agrees with R2-10 and R2-16o. |
+| 6 R2-16a, R2-16d | CLOSED | Theta 4, 176, 296; band 679.24 to 2037.72 N (DV-22). The pad, post, arm and cleat rating is recorded as open, owned on the Step 4 list, due 4a. The quoted status text still says "each rated to the stall-down fault"; that is the proposed final wording, and the open rating sits next to it in the same cell. |
+| 7 R2-14 | CLOSED for the record. Open with Sean. | The strut test is recorded as having no plan step. Owner Sean, due "Step 2 gate (Sean names the step)". The gate is a plan point; the step itself is Sean's ruling. |
+| 8 Step 3 due rows | CLOSED | Inserted at l.495 as filed. |
+| R2-18b, R2-18c (ruling) | Acceptable | Due "Step 4c sketch pass (nut model step: Sean names it at the Step 2 gate)". It matches the 4c insert text. |
+
+### 6.1 Defect introduced by the pass (mechanical)
+
+The 4c sketch pass (l.512) names The Designer and The Loftsman, M1 and M2. The Steps table row 4c (l.137) lists The Engineer, The Software Engineer and Sean only. The Context Map has no 4c row for The Designer or The Loftsman. Two parts of the plan now disagree on who runs 4c. The orchestrator can apply gameplan item 3 below as a mechanical edit; it needs no raiser re-check.
+
+No other new defect. The section 4 R2-16 line already names B6-5 for R2-16a and d to g, which matches the new Quinn cells. The R2-16o text "foot moment per R2-16g" now points to the one-pad moments.
+
+### 6.2 Gameplan lines to change (re-check)
+
+3. Steps table, row 4c (l.137).
+Old:
+```
+| The Engineer (params change, test run), The Software Engineer (audit, signs), Sean (step close) | Audit checks A4-1 to A4-4; pytest before and after | Not started |
+```
+New:
+```
+| The Engineer (params change, test run), The Software Engineer (audit, signs), The Designer and The Loftsman (4c sketch pass, M1), Sean (step close; M2 on the sketch pass) | Audit checks A4-1 to A4-4; pytest before and after; `check_sketch.py --stale` clean after the sketch pass | Not started |
+```
+
+**Final verdict: PASS.** FIX 1 to 8 are closed. Item 3 is a mechanical plan edit. Open with Sean at the gate: the R2-14 strut-test step and the R2-18b and R2-18c nut-model step.
