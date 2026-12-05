@@ -1,0 +1,308 @@
+# S5 spec, stock map (contributor gameplan (sean) detail 1.6). Written at 1.6 (b) by The Engineer, 2026-12-05, from
+# research/sean/cr_scratch/step1.6_designer_params_review.md (member table, placement, bought table, allocation,
+# representative-shape note) and the STOP S5-0 rulings (gameplan Design Note 53). STOP S5-A: none. No drawing before the
+# signed spec. Report: research/sean/cr_scratch/step1.6_engineer_spec.md.
+#
+# Every length is an expression in keys (params.yaml, the overlay, new namespace stockmap). Two expression forms are new:
+#   (1) "stock.on_hand[i]['length']" and "frame.members[i]['cut_mm']": a string subscript on a list-of-mappings key.
+#       check_stack.eval_expr evaluates integer subscripts only today; the string subscript is harness item H-S5-1 at
+#       1.6 (c) (The Software Engineer), with its Z and B. checks_s5.py resolves the structured fields (bar.entry,
+#       cut_ref) without it.
+#   (2) from_row: {spec, row, measure: z_extent}: a length read from a row of an accepted source spec through
+#       check_stack.global_vars and eval_expr on that row's z_rule (HGR15 rails; pose-evaluated, no single key).
+# Spec fields new at 1.6 (b), read by checks_s5.py and s5_stock_map.py only: stock_figure, allocation, bought_table,
+# simpler_stock_flags, s5_checks; feature fields bar, segment, leftover, offcut, ticks.
+# No pose, no stack, no projection: K5 to K8 do not run (check_sketch.K_BY_SKETCH s5 = K1, K2, K3, K4, K9).
+status: "1.6 (b) draft by The Engineer, 2026-12-05; sign-off due at 1.6 (b): The Designer (params review match, part list, allocation, bought table, figure note); cross-review none (Design Note 53 (1))"
+sketch: s5
+script: s5_stock_map.py           # K1 scans this file at the drawing pass; the stub stubs/s5_stub.py runs at rev 0
+view: stock
+question: >-
+  Can the frame, screw supports, guide and anti-rotation members be built from whole on-hand lengths?
+closes:
+  R: [R16]
+  notes:
+    - "R16 reported: members cut and whole lengths (R16 departed for the columns, Step 2 R2-4)"
+    - "the 1540 reservation in bom_stock_allocation.md: S5 reports the 1540 lengths unused; the text change goes on the Step 4a list (gameplan detail 1.6 Closes)"
+    - "STOP S5-0 (Design Note 53) items 2, 3, 4, 6, 8"
+
+stock_figure:
+  name: s5_stock_map
+  png: "s5_stock_map_r<k>.png"
+  bar_height: profile.height            # y is the profile height, so the rip reads to scale (Designer 1.6 (a) section 6)
+  bar_pitch: "profile.height + profile.height / 2"   # bar height plus the gap between bars
+  order: "stock.on_hand entry order (longest at the top), pieces #1 to #qty within a length"
+  note: >-
+    One figure: Axes main (view stock) holds the on-hand 30-6060 bars to scale; Axes bought_table (inset) holds the bought
+    stock table with no scale. No table row sits on the bar Axes.
+
+insets:
+  - {id: bought_table, view: stock, title: "Bought stock (not on-hand 30-6060): block-out rows 1 to 9, bought components, held rows", table: true}
+    # H-S5-2 (1.6 (c), The Software Engineer): FIGURE_LAYOUTS has no s5 entry (INSET_RECT would put the table over the
+    # bars) and K3 judges every Axes for (mm) labels, equal aspect and both grids; a table Axes needs its rectangle and
+    # a K3 ruling (table: true) before the drawing pass.
+
+# ------------------------------------------------------------------ allocation (STOP S5-0 item 4)
+# One entry per piece, keyed by the spec row id of the source spec; a row of several pieces as <row>/<piece>
+# (base-frame pieces base_frame/<piece>_<n>: the base rails share the name "rail" with the HGR15 rails). checks_s5.py
+# evaluates each entry (allocation(ctx)) and the record writer stores the list as `allocation` in s5_checks_r<k>.json
+# (hook at 1.6 (c)); step2_check.py X2-3 reads member and stock.
+# class: on_hand | bought_raw | bought_component | held | outside. source: a bar row id (on_hand), else a text.
+# cut: expression (mm) or null; cut_ref: the structured form of a string-subscript expression; agree: an expression the
+# cut must equal within 0.05 (S5-3 premise); table: the bought_table row id; rows: every source-spec row the piece covers.
+allocation:
+  # on-hand 30-6060: base frame, whole lengths (frame.members; Design Notes 7)
+  - {member: base_frame/rail_1, class: on_hand, stock: "30-6060 on hand", source: oh_644_1, cut: "frame.members[0]['cut_mm']", cut_ref: {key: frame.members, entry: 0, field: cut_mm}, agree: "icd.footprint_x", whole: true, rows: [base_frame], specs: [s1, s2, s3], chosen_by: "Design Notes 7; params frame.members (roles ASSUMED)"}
+  - {member: base_frame/rail_2, class: on_hand, stock: "30-6060 on hand", source: oh_644_2, cut: "frame.members[0]['cut_mm']", cut_ref: {key: frame.members, entry: 0, field: cut_mm}, agree: "icd.footprint_x", whole: true, rows: [base_frame], specs: [s1, s2, s3], chosen_by: "Design Notes 7"}
+  - {member: base_frame/end_1, class: on_hand, stock: "30-6060 on hand", source: oh_488_1, cut: "frame.members[1]['cut_mm']", cut_ref: {key: frame.members, entry: 1, field: cut_mm}, agree: "icd.footprint_y - 2 * profile.width", whole: true, rows: [base_frame], specs: [s1, s2, s3], chosen_by: "Design Notes 7"}
+  - {member: base_frame/end_2, class: on_hand, stock: "30-6060 on hand", source: oh_488_2, cut: "frame.members[1]['cut_mm']", cut_ref: {key: frame.members, entry: 1, field: cut_mm}, agree: "icd.footprint_y - 2 * profile.width", whole: true, rows: [base_frame], specs: [s1, s2, s3], chosen_by: "Design Notes 7"}
+  - {member: base_frame/plate_support_1, class: on_hand, stock: "30-6060 on hand", source: oh_468_1, cut: "frame.members[2]['cut_mm']", cut_ref: {key: frame.members, entry: 2, field: cut_mm}, agree: null, whole: true, rows: [base_frame], specs: [s1, s2, s3], chosen_by: "Design Notes 7 (no geometric key: joint form on Quinn's Step 6 definition)"}
+  - {member: base_frame/plate_support_2, class: on_hand, stock: "30-6060 on hand", source: oh_468_2, cut: "frame.members[2]['cut_mm']", cut_ref: {key: frame.members, entry: 2, field: cut_mm}, agree: null, whole: true, rows: [base_frame], specs: [s1, s2, s3], chosen_by: "Design Notes 7"}
+  # on-hand 30-6060: top-guide bracket arms, cut and ripped from 728 #1, flagged (Design Note 53 (6))
+  - {member: bracket_guide_a, class: on_hand, stock: "30-6060 on hand (flagged, Design Note 53 (6))", source: oh_728_1, cut: "stockmap.arm_length", rip: "jackscrew.guide_allowance", agree: null, whole: false, rows: [bracket_guide_a], specs: [s1, s2], flag: simpler_arm, chosen_by: "Designer M1 r2 F2 (S1 r2, T2-b); Design Note 53 (6)"}
+  - {member: bracket_guide_b, class: on_hand, stock: "30-6060 on hand (flagged, Design Note 53 (6))", source: oh_728_1, cut: "stockmap.arm_length", rip: "jackscrew.guide_allowance", agree: null, whole: false, rows: [bracket_guide_b], specs: [s1, s2], flag: simpler_arm, chosen_by: "Designer M1 r2 F2; Design Note 53 (6)"}
+  - {member: bracket_guide_c, class: on_hand, stock: "30-6060 on hand (flagged, Design Note 53 (6))", source: oh_728_1, cut: "stockmap.arm_length", rip: "jackscrew.guide_allowance", agree: null, whole: false, rows: [bracket_guide_c], specs: [s2, s3, s6], flag: simpler_arm, chosen_by: "Designer M1 r2 F2; Design Note 53 (6)"}
+  # bought raw stock (block-out rows 1 to 9)
+  - {member: frame_upper_a, class: bought_raw, table: bo_1, stock: "steel tube 60 x 60 x 4, bought", source: "tube length 1 (stockmap.tube_length)", source_length: stockmap.tube_length, cut: "stockmap.column_length", rows: [frame_upper_a, tie_post_a], specs: [s1, s2, s3, s6], chosen_by: "Design Note 37 addendum Steel tube + tie plate, C4; 47 addendum (a); R2-4"}
+  - {member: frame_upper_b, class: bought_raw, table: bo_1, stock: "steel tube 60 x 60 x 4, bought", source: "tube length 1 (stockmap.tube_length)", source_length: stockmap.tube_length, cut: "stockmap.column_length", rows: [frame_upper_b, tie_post_b], specs: [s1, s2, s3, s6], chosen_by: "as frame_upper_a"}
+  - {member: frame_upper_c, class: bought_raw, table: bo_1, stock: "steel tube 60 x 60 x 4, bought", source: "tube length 1 (stockmap.tube_length)", source_length: stockmap.tube_length, cut: "stockmap.column_length", rows: [frame_upper_c, tie_post_c], specs: [s2, s3, s6], chosen_by: "as frame_upper_a; 47 addendum 3 (i)"}
+  - {member: top_tie_plate/stub_a, class: bought_raw, table: bo_2, stock: "steel tube 60 x 60 x 4, bought", source: "tube length 2 (stockmap.tube_length)", source_length: stockmap.tube_length, cut: "stockmap.stub_length", rows: [top_tie_plate, tie_post_a], specs: [s1, s2, s6], chosen_by: "Design Note 37 addendum Adopt box ring; Designer P2f2 sign-off R5"}
+  - {member: top_tie_plate/stub_b, class: bought_raw, table: bo_2, stock: "steel tube 60 x 60 x 4, bought", source: "tube length 2 (stockmap.tube_length)", source_length: stockmap.tube_length, cut: "stockmap.stub_length", rows: [top_tie_plate, tie_post_b], specs: [s1, s2, s6], chosen_by: "as stub_a"}
+  - {member: top_tie_plate/stub_c, class: bought_raw, table: bo_2, stock: "steel tube 60 x 60 x 4, bought", source: "tube length 2 (stockmap.tube_length)", source_length: stockmap.tube_length, cut: "stockmap.stub_length", rows: [top_tie_plate, tie_post_c], specs: [s1, s2, s6], chosen_by: "as stub_a"}
+  - {member: top_tie_plate/flange_top, class: bought_raw, table: bo_3, stock: "S355 plate 5, bought", source: blank, cut: null, size: ["2 * frame_upper.tie_plate_r_out", "2 * frame_upper.tie_plate_r_in", "frame_upper.tie_flange_thickness"], rows: [top_tie_plate], specs: [s1, s2, s6], chosen_by: "Design Note 37 addendum Adopt box ring"}
+  - {member: top_tie_plate/flange_bottom, class: bought_raw, table: bo_3, stock: "S355 plate 5, bought", source: blank, cut: null, size: ["2 * frame_upper.tie_plate_r_out", "2 * frame_upper.tie_plate_r_in", "frame_upper.tie_flange_thickness"], rows: [top_tie_plate], specs: [s1, s2, s6], chosen_by: "as flange_top"}
+  - {member: top_tie_plate/web_inner, class: bought_raw, table: bo_4, stock: "steel strip 3, bought", source: strip, cut: "2 * pi * (frame_upper.tie_plate_r_in + frame_upper.tie_web_thickness / 2)", size: ["frame_upper.tie_box_height - 2 * frame_upper.tie_flange_thickness", "frame_upper.tie_web_thickness"], rows: [top_tie_plate], specs: [s1, s2, s6], chosen_by: "as flange_top (developed length, rolled)"}
+  - {member: top_tie_plate/web_outer, class: bought_raw, table: bo_5, stock: "steel strip 3, bought", source: strip, cut: "2 * pi * (frame_upper.tie_plate_r_out - frame_upper.tie_web_thickness / 2)", size: ["frame_upper.tie_box_height - 2 * frame_upper.tie_flange_thickness", "frame_upper.tie_web_thickness"], rows: [top_tie_plate], specs: [s1, s2, s6], chosen_by: "as flange_top (developed length, rolled)"}
+  - {member: foot_plate_a, class: bought_raw, table: bo_6, stock: "steel plate 10, bought", source: blank, cut: null, size: ["frame_upper.foot_plate_y", "frame_upper.foot_plate_x", "frame_upper.foot_plate_thickness"], rows: [foot_plate_a], specs: [s1, s2, s6], chosen_by: "Design Note 47 addendum (a); R2-10"}
+  - {member: foot_plate_b, class: bought_raw, table: bo_6, stock: "steel plate 10, bought", source: blank, cut: null, size: ["frame_upper.foot_plate_y", "frame_upper.foot_plate_x", "frame_upper.foot_plate_thickness"], rows: [foot_plate_b], specs: [s1, s2, s6], chosen_by: "as foot_plate_a"}
+  - {member: foot_plate_c, class: bought_raw, table: bo_7, stock: "steel plate 10, bought", source: blank, cut: null, size: ["frame_upper.foot_c_plate_x", "frame_upper.foot_c_plate_y", "frame_upper.foot_plate_thickness"], rows: [foot_plate_c], specs: [s2, s3, s6], chosen_by: "Design Note 47 addendum 3 (i); R2-10"}
+  - {member: base_plate, class: bought_raw, table: bo_8, stock: "plate 12, bought (material: confirm)", source: blank, cut: null, size: ["icd.footprint_x", "icd.footprint_y", "base.plate_thickness", "base.column_notch[0]", "base.column_notch[1]"], rows: [base_plate], specs: [s1, s2, s3, s4], chosen_by: "ICD; Quinn Step 6 base"}
+  - {member: hanger_90_30, class: bought_raw, table: bo_9, stock: "steel tube 48.3 x 4.0, bought", source: "tube, stock length not on file", cut: "hanger.strut_length", rows: [hanger_90_30], specs: [s1, s2, s6], chosen_by: "R2-14 B; Design Note 46 D9 B; 47 addendum 4 (m)"}
+  - {member: hanger_90_150, class: bought_raw, table: bo_9, stock: "steel tube 48.3 x 4.0, bought", source: "tube, stock length not on file", cut: "hanger.strut_length", rows: [hanger_90_150], specs: [s1, s2, s6], chosen_by: "as hanger_90_30"}
+  - {member: hanger_210_150, class: bought_raw, table: bo_9, stock: "steel tube 48.3 x 4.0, bought", source: "tube, stock length not on file", cut: "hanger.strut_length", rows: [hanger_210_150], specs: [s1, s6], chosen_by: "as hanger_90_30"}
+  - {member: hanger_210_270, class: bought_raw, table: bo_9, stock: "steel tube 48.3 x 4.0, bought", source: "tube, stock length not on file", cut: "hanger.strut_length", rows: [hanger_210_270], specs: [s1, s6], chosen_by: "as hanger_90_30"}
+  - {member: hanger_330_270, class: bought_raw, table: bo_9, stock: "steel tube 48.3 x 4.0, bought", source: "tube, stock length not on file", cut: "hanger.strut_length", rows: [hanger_330_270], specs: [s1, s6], chosen_by: "as hanger_90_30"}
+  - {member: hanger_330_30, class: bought_raw, table: bo_9, stock: "steel tube 48.3 x 4.0, bought", source: "tube, stock length not on file", cut: "hanger.strut_length", rows: [hanger_330_30], specs: [s1, s6], chosen_by: "as hanger_90_30"}
+  # bought components (STOP S5-0 item 4)
+  - {member: rail_a, class: bought_component, table: bc_rail, stock: "bought HGR15, vendor cut", source: catalogue rail, from_row: {spec: s6_spec.yaml, row: rail_a, measure: z_extent}, rows: [rail_a], specs: [s1, s2, s6], chosen_by: "R2-4; Design Note 37 B2"}
+  - {member: rail_b, class: bought_component, table: bc_rail, stock: "bought HGR15, vendor cut", source: catalogue rail, from_row: {spec: s6_spec.yaml, row: rail_b, measure: z_extent}, rows: [rail_b], specs: [s1, s2, s6], chosen_by: "R2-4"}
+  - {member: rail_c, class: bought_component, table: bc_rail, stock: "bought HGR15, vendor cut", source: catalogue rail, from_row: {spec: s6_spec.yaml, row: rail_c, measure: z_extent}, rows: [rail_c], specs: [s2, s6], chosen_by: "R2-4"}
+  - {member: carriage_a, class: bought_component, table: bc_carriage, stock: "bought HGH15CA", source: catalogue, cut: null, rows: [carriage_a], specs: [s1, s2, s6], chosen_by: "R2-4; Design Note 53 (4)"}
+  - {member: carriage_b, class: bought_component, table: bc_carriage, stock: "bought HGH15CA", source: catalogue, cut: null, rows: [carriage_b], specs: [s1, s2, s6], chosen_by: "R2-4; Design Note 53 (4)"}
+  - {member: carriage_c, class: bought_component, table: bc_carriage, stock: "bought HGH15CA", source: catalogue, cut: null, rows: [carriage_c], specs: [s2, s6], chosen_by: "R2-4; Design Note 53 (4)"}
+  # outside the stock map (STOP S5-0 item 4)
+  - {member: ring_ear_a, class: outside, table: out_ear, stock: "ring body (upper assembly), outside the stock map", source: none, cut: null, rows: [ring_ear_a], specs: [s1, s2, s6], chosen_by: "R2-4; Design Note 53 (4)"}
+  - {member: ring_ear_b, class: outside, table: out_ear, stock: "ring body (upper assembly), outside the stock map", source: none, cut: null, rows: [ring_ear_b], specs: [s1, s2, s6], chosen_by: "R2-4; Design Note 53 (4)"}
+  - {member: ring_ear_c, class: outside, table: out_ear, stock: "ring body (upper assembly), outside the stock map", source: none, cut: null, rows: [ring_ear_c], specs: [s2, s6], chosen_by: "R2-4; Design Note 53 (4)"}
+  # held, no stock on file (STOP S5-0 item 2; hold-list lines of docs/blockout/blockout_2026-12-04.md)
+  - {member: anchor_a, class: held, table: hld_l38, stock: "held, no stock on file", hold_line: 38, source: none, cut: null, rows: [anchor_a], specs: [s1, s2, s3, s6], chosen_by: "R2-2; Design Note 50 addendum"}
+  - {member: anchor_b, class: held, table: hld_l38, stock: "held, no stock on file", hold_line: 38, source: none, cut: null, rows: [anchor_b], specs: [s1, s2, s3, s6], chosen_by: "R2-2"}
+  - {member: anchor_c, class: held, table: hld_l38, stock: "held, no stock on file", hold_line: 38, source: none, cut: null, rows: [anchor_c], specs: [s2, s3, s6], chosen_by: "R2-2"}
+  - {member: guide_a, class: held, table: hld_l38, stock: "held, no stock on file", hold_line: 38, source: none, cut: null, rows: [guide_a], specs: [s1, s2], chosen_by: "R2-2"}
+  - {member: guide_b, class: held, table: hld_l38, stock: "held, no stock on file", hold_line: 38, source: none, cut: null, rows: [guide_b], specs: [s1, s2], chosen_by: "R2-2"}
+  - {member: guide_c, class: held, table: hld_l38, stock: "held, no stock on file", hold_line: 38, source: none, cut: null, rows: [guide_c], specs: [s2, s3, s6], chosen_by: "R2-2"}
+  - {member: stop_sleeve_a, class: held, table: hld_l41, stock: "held, no stock on file", hold_line: 41, source: none, cut: null, rows: [stop_sleeve_a], specs: [s1, s2], chosen_by: "Design Note 37 A10; S6-6"}
+  - {member: stop_sleeve_b, class: held, table: hld_l41, stock: "held, no stock on file", hold_line: 41, source: none, cut: null, rows: [stop_sleeve_b], specs: [s1, s2], chosen_by: "Design Note 37 A10"}
+  - {member: stop_sleeve_c, class: held, table: hld_l41, stock: "held, no stock on file", hold_line: 41, source: none, cut: null, rows: [stop_sleeve_c], specs: [s2, s3, s6], chosen_by: "Design Note 37 A10"}
+  - {member: home_switch_a/bracket, class: held, table: hld_l41, stock: "held, no stock on file", hold_line: 41, source: none, cut: null, rows: [], specs: [s3], chosen_by: "Designer 1.5 (c) re-check; Design Note 31 (S3 not_drawn: home-switch bracket)"}
+  - {member: home_switch_b/bracket, class: held, table: hld_l41, stock: "held, no stock on file", hold_line: 41, source: none, cut: null, rows: [], specs: [s3], chosen_by: "as home_switch_a/bracket"}
+  - {member: home_switch_c/bracket, class: held, table: hld_l41, stock: "held, no stock on file", hold_line: 41, source: none, cut: null, rows: [], specs: [s3], chosen_by: "as home_switch_a/bracket"}
+  - {member: bracket_anchor_a, class: held, table: hld_l32, stock: "held, no stock on file", hold_line: 32, source: none, cut: null, rows: [bracket_anchor_a, loadcell_foot_a], specs: [s1, s2, s3, s6], chosen_by: "Design Note 48 addendum; 50 (a)"}
+  - {member: bracket_anchor_b, class: held, table: hld_l32, stock: "held, no stock on file", hold_line: 32, source: none, cut: null, rows: [bracket_anchor_b, loadcell_foot_b], specs: [s1, s2, s3, s6], chosen_by: "as bracket_anchor_a"}
+  - {member: bracket_anchor_c, class: held, table: hld_l32, stock: "held, no stock on file", hold_line: 32, source: none, cut: null, rows: [bracket_anchor_c, loadcell_foot_c], specs: [s2, s3, s6], chosen_by: "as bracket_anchor_a"}
+  - {member: loadcell_seat_a, class: held, table: hld_l32, stock: "held, no stock on file", hold_line: 32, source: none, cut: null, rows: [loadcell_seat_a, loadcell_seat_leg_a], specs: [s1, s2, s3, s6], chosen_by: "Design Note 48 addendum D2 B (seat, leg and two crush sleeves; column holes hold l.31)"}
+  - {member: loadcell_seat_b, class: held, table: hld_l32, stock: "held, no stock on file", hold_line: 32, source: none, cut: null, rows: [loadcell_seat_b, loadcell_seat_leg_b], specs: [s1, s2, s3, s6], chosen_by: "as loadcell_seat_a"}
+  - {member: loadcell_seat_c, class: held, table: hld_l32, stock: "held, no stock on file", hold_line: 32, source: none, cut: null, rows: [loadcell_seat_c, loadcell_seat_leg_c], specs: [s2, s3, s6], chosen_by: "as loadcell_seat_a"}
+  - {member: loadcell_a, class: held, table: hld_l32, stock: "held, no stock on file", hold_line: 32, source: none, cut: null, rows: [loadcell_a], specs: [s1, s2, s3, s6], chosen_by: "Design Note 48 (2) (filler bar and two end spacers)"}
+  - {member: loadcell_b, class: held, table: hld_l32, stock: "held, no stock on file", hold_line: 32, source: none, cut: null, rows: [loadcell_b], specs: [s1, s2, s3, s6], chosen_by: "as loadcell_a"}
+  - {member: loadcell_c, class: held, table: hld_l32, stock: "held, no stock on file", hold_line: 32, source: none, cut: null, rows: [loadcell_c], specs: [s2, s3, s6], chosen_by: "as loadcell_a"}
+  - {member: loadcell_box, class: held, table: hld_l32, stock: "held, no stock on file", hold_line: 32, source: none, cut: null, rows: [loadcell_box], specs: [s2], chosen_by: "Design Note 48 addendum D3 A (bought enclosure, no line)"}
+  - {member: descent_stop, class: held, table: hld_l36, stock: "held, no stock on file", hold_line: 36, source: none, cut: null, rows: [descent_stop], specs: [s1, s2, s6], chosen_by: "R2-10 B; Design Note 46 D5 B"}
+  - {member: descent_stop_b, class: held, table: hld_l36, stock: "held, no stock on file", hold_line: 36, source: none, cut: null, rows: [descent_stop_b], specs: [s1, s2, s6], chosen_by: "R2-10 B"}
+  - {member: descent_stop_c, class: held, table: hld_l36, stock: "held, no stock on file", hold_line: 36, source: none, cut: null, rows: [descent_stop_c], specs: [s1, s2, s6], chosen_by: "R2-10 B"}
+  - {member: descent_stop_post, class: held, table: hld_l41, stock: "held, no stock on file", hold_line: 41, source: none, cut: null, rows: [descent_stop_post], specs: [s1, s2, s6], chosen_by: "R2-10 B"}
+  - {member: descent_stop_post_b, class: held, table: hld_l41, stock: "held, no stock on file", hold_line: 41, source: none, cut: null, rows: [descent_stop_post_b], specs: [s1, s2, s6], chosen_by: "R2-10 B"}
+  - {member: descent_stop_post_c, class: held, table: hld_l41, stock: "held, no stock on file", hold_line: 41, source: none, cut: null, rows: [descent_stop_post_c], specs: [s1, s2, s6], chosen_by: "R2-10 B"}
+  - {member: descent_arm, class: held, table: hld_l36, stock: "held, no stock on file (flat bar 40 x 20 named, not on file)", hold_line: 36, source: none, cut: null, rows: [descent_arm], specs: [s1, s2, s6], flag: simpler_cleat, chosen_by: "R2-10 B; Design Note 37 addendum Designer sets azimuth + arm, Accept 176"}
+  - {member: descent_arm_b, class: held, table: hld_l36, stock: "held, no stock on file (flat bar 40 x 20 named, not on file)", hold_line: 36, source: none, cut: null, rows: [descent_arm_b], specs: [s1, s2, s6], flag: simpler_cleat, chosen_by: "as descent_arm"}
+  - {member: descent_arm_c, class: held, table: hld_l36, stock: "held, no stock on file (flat bar 40 x 20 named, not on file)", hold_line: 36, source: none, cut: null, rows: [descent_arm_c], specs: [s1, s2, s6], flag: simpler_cleat, chosen_by: "as descent_arm"}
+  - {member: park_pin_block, class: held, table: hld_l40, stock: "held, no stock on file", hold_line: 40, source: none, cut: null, rows: [park_pin_block], specs: [s1, s2, s6], chosen_by: "R2-11 C; Design Note 52 (d)"}
+  - {member: hanger_90_30/end_fittings, class: held, table: hld_l34, stock: "held, no stock on file", hold_line: 34, source: none, cut: null, rows: [], specs: [s6], chosen_by: "R2-14 B; Design Note 52 (b) (tabs, clevis cheeks, node blocks in the hanger shape text)"}
+  - {member: hanger_90_150/end_fittings, class: held, table: hld_l34, stock: "held, no stock on file", hold_line: 34, source: none, cut: null, rows: [], specs: [s6], chosen_by: "as hanger_90_30/end_fittings"}
+  - {member: hanger_210_150/end_fittings, class: held, table: hld_l34, stock: "held, no stock on file", hold_line: 34, source: none, cut: null, rows: [], specs: [s6], chosen_by: "as hanger_90_30/end_fittings"}
+  - {member: hanger_210_270/end_fittings, class: held, table: hld_l34, stock: "held, no stock on file", hold_line: 34, source: none, cut: null, rows: [], specs: [s6], chosen_by: "as hanger_90_30/end_fittings"}
+  - {member: hanger_330_270/end_fittings, class: held, table: hld_l34, stock: "held, no stock on file", hold_line: 34, source: none, cut: null, rows: [], specs: [s6], chosen_by: "as hanger_90_30/end_fittings"}
+  - {member: hanger_330_30/end_fittings, class: held, table: hld_l34, stock: "held, no stock on file", hold_line: 34, source: none, cut: null, rows: [], specs: [s6], chosen_by: "as hanger_90_30/end_fittings"}
+
+# ------------------------------------------------------------------ bought-stock table (inset bought_table)
+# qty is the count of allocation entries naming the row (never a literal). bo_1 to bo_9: part and stock are the issued
+# block-out sheet's cell text (S5-4 compares them); size: expressions matched in order to the numbers of the sheet's
+# finished-size cell (stock_numbers to the numbers of its stock cell), within print rounding; ignore: sheet fragments
+# that carry no size. rough: shop text, no key behind it, read by no check (Designer 1.6 (a) correction 2).
+bought_table:
+  - {id: bo_1, bo_row: 1, part: "Column a, b, c", stock: "Steel tube 60 x 60 x 4", stock_numbers: [profile.width, profile.height, frame_upper.member_wall], size: ["stockmap.column_length"], size_text: "{stockmap.column_length:.2f} long (one tube over rows frame_upper_k and tie_post_k)", rough: "3 x about 1975 from one 6 m length", rough_expr: {left_at_finished: "stockmap.tube_length - jackscrew.count * (stockmap.column_length + stockmap.kerf)"}}
+  - {id: bo_2, bo_row: 2, part: "Column-top stub (inside the tie ring box)", stock: "Steel tube 60 x 60 x 4", stock_numbers: [profile.width, profile.height, frame_upper.member_wall], size: ["stockmap.stub_length"], size_text: "{stockmap.stub_length:.0f} long", rough: "second length, not from the column length", rough_expr: {need: "jackscrew.count * (stockmap.stub_length + stockmap.kerf)"}}
+  - {id: bo_3, bo_row: 3, part: "Tie ring flange (top and bottom)", stock: "S355 plate 5 thick", stock_numbers: [frame_upper.tie_flange_thickness], stock_ignore: ["S355"], size: ["2 * frame_upper.tie_plate_r_out", "2 * frame_upper.tie_plate_r_in", "frame_upper.tie_plate_r_in", "frame_upper.tie_plate_r_out"], size_text: "annulus OD {2 * frame_upper.tie_plate_r_out:.0f}, ID {2 * frame_upper.tie_plate_r_in:.0f}", rough: "laser or plasma blank"}
+  - {id: bo_4, bo_row: 4, part: "Tie ring inner web", stock: "Steel strip 3 thick", stock_numbers: [frame_upper.tie_web_thickness], size: ["frame_upper.tie_box_height - 2 * frame_upper.tie_flange_thickness", "frame_upper.tie_plate_r_in", "frame_upper.tie_plate_r_in + frame_upper.tie_web_thickness", "2 * pi * (frame_upper.tie_plate_r_in + frame_upper.tie_web_thickness / 2)"], size_text: "{frame_upper.tie_box_height - 2 * frame_upper.tie_flange_thickness:.0f} high, {2 * pi * (frame_upper.tie_plate_r_in + frame_upper.tie_web_thickness / 2):.2f} developed", rough: "strip about 1300 long"}
+  - {id: bo_5, bo_row: 5, part: "Tie ring outer web", stock: "Steel strip 3 thick", stock_numbers: [frame_upper.tie_web_thickness], size: ["frame_upper.tie_box_height - 2 * frame_upper.tie_flange_thickness", "frame_upper.tie_plate_r_out - frame_upper.tie_web_thickness", "frame_upper.tie_plate_r_out", "2 * pi * (frame_upper.tie_plate_r_out - frame_upper.tie_web_thickness / 2)"], size_text: "{frame_upper.tie_box_height - 2 * frame_upper.tie_flange_thickness:.0f} high, {2 * pi * (frame_upper.tie_plate_r_out - frame_upper.tie_web_thickness / 2):.2f} developed", rough: "strip about 1970 long"}
+  - {id: bo_6, bo_row: 6, part: "Foot plate, columns a and b", stock: "Steel plate 10 thick", stock_numbers: [frame_upper.foot_plate_thickness], size: ["frame_upper.foot_plate_y", "frame_upper.foot_plate_x"], size_text: "{frame_upper.foot_plate_y:.0f} (y) x {frame_upper.foot_plate_x:.0f} (x)", rough: "blank, no holes"}
+  - {id: bo_7, bo_row: 7, part: "Foot plate, column c", stock: "Steel plate 10 thick", stock_numbers: [frame_upper.foot_plate_thickness], size: ["frame_upper.foot_c_plate_x", "frame_upper.foot_c_plate_y"], size_text: "{frame_upper.foot_c_plate_x:.0f} (x) x {frame_upper.foot_c_plate_y:.0f} (y)", rough: "blank, no holes"}
+  - {id: bo_8, bo_row: 8, part: "Base plate", stock: "Plate 12 thick (material: confirm, see 3.1)", stock_numbers: [base.plate_thickness], stock_ignore: ["see 3.1"], size: ["icd.footprint_x", "icd.footprint_y", "base.column_notch[0]", "base.column_notch[1]"], ignore: ["centred on x 0"], size_text: "{icd.footprint_x:.0f} (x) x {icd.footprint_y:.0f} (y), notch {base.column_notch[0]:.0f} x {base.column_notch[1]:.0f} on each long edge", rough: "blank, outline only"}
+  - {id: bo_9, bo_row: 9, part: "Hexapod strut", stock: "Steel tube 48.3 x 4.0 (EN 10219)", stock_numbers: [hanger.strut_od, hanger.strut_wall], stock_ignore: ["(EN 10219)"], size: ["hanger.strut_length"], ignore: ["(held, section 2)"], size_text: "{hanger.strut_length:.2f} node to node", rough: "6 x 800 (4.8 m); tube length set by the held end fittings"}
+  - {id: bc_rail, part: "HGR15 rail", stock: "bought, vendor cut", size_text: "from s6_spec.yaml rail_k z extent", rough: vendor}
+  - {id: bc_carriage, part: "HGH15CA carriage", stock: "bought HGH15CA", size_text: catalogue, rough: none}
+  - {id: out_ear, part: "Ring ear", stock: "ring body (upper assembly), outside the stock map", size_text: none, rough: none}
+  - {id: hld_l38, part: "Anchor block and cover; top-guide block", stock: "held, no stock on file", hold_line: 38, size_text: "jackscrew.anchor_block_*, nut_flange_od x guide_allowance", rough: "hold l.38 (Sean: motor model)"}
+  - {id: hld_l41, part: "Top stop sleeve; descent-stop post; home-switch bracket", stock: "held, no stock on file", hold_line: 41, size_text: "lengths follow the park stack", rough: "hold l.41 (shop drawings)"}
+  - {id: hld_l32, part: "Load-cell carrier; L seat, leg and crush sleeves; filler and spacers; transmitter box", stock: "held, no stock on file", hold_line: 32, size_text: "loadcell.*", rough: "hold l.32 (2.L accepted; no piece drawings issued); column holes l.31"}
+  - {id: hld_l36, part: "Descent pad; descent arm and cleat (flat bar 40 x 20)", stock: "held, no stock on file", hold_line: 36, size_text: "piece lengths not on the sheet", rough: "hold l.36 (shop drawings)"}
+  - {id: hld_l40, part: "Park-pin block", stock: "held, no stock on file", hold_line: 40, size_text: "park_pin.block_*", rough: "hold l.40 (Step 4a ruling, Design Note 52 (d))"}
+  - {id: hld_l34, part: "Hexapod end fittings (tabs, clevis cheeks, node blocks)", stock: "held, no stock on file", hold_line: 34, size_text: "hanger.end_fitting, clevis_cheek_t", rough: "hold l.34 (Step 4 strut test)"}
+
+# ------------------------------------------------------------------ manufacturability flags (Design Note 51 (D3))
+# A flag is a Step 4a list line, never a new part or a drawn change (gameplan detail 1.6 Reported).
+simpler_stock_flags:
+  - {id: simpler_arm, members: [bracket_guide_a, bracket_guide_b, bracket_guide_c], text: "top-guide bracket arm, 30-6060 cut and ripped: a steel block 60 x 30 cut to stockmap.arm_length, or a tab welded on at column fabrication, fills the same envelope; removes the extrusion piece, the three rips and the only 30-6060 saw cuts in the jig; 728 #1 stays whole", reopens: "Designer M1 r2 F2 (S1 r2, T2-b)", ruling: "Design Note 53 (6) (already on the Step 4a list)"}
+  - {id: simpler_cleat, members: [descent_arm, descent_arm_b, descent_arm_c], text: "descent arm and cleat, two flat-bar pieces per set: one L profile-cut from 20 mm plate removes the three cleats and the three arm-to-cleat joints; no new stock line (flat bar 40 x 20 is not on file either)", reopens: "R2-10 (two-piece arm text); Design Note 37 addendum Designer sets azimuth + arm", ruling: "Step 4a list candidate (Design Note 51 (D3))"}
+
+# ------------------------------------------------------------------ check parameters (checks_s5.py)
+s5_checks:
+  S5-1:
+    text: "Per stock length, assigned pieces at most the on-hand quantity"
+    stock_key: stock.on_hand
+    rule: "for each stock.on_hand entry i: the distinct bars named by on_hand allocation sources are bar rows of entry i with piece 1 to qty; count of distinct bars used <= qty; every bar row's entry and piece resolve"
+    drawn: "every bar row drawn once, x extent 0 to stock.on_hand[i]['length'] within 0.05 (fails closed, cause absent, on the stub)"
+    z: "base allocation only (this spec)"
+    b: "one 1540 assigned five times (fixture: five allocation entries with sources oh_1540_1 .. oh_1540_5)"
+  S5-2:
+    text: "Every frame member in the accepted S1, S2, S3 and S6 specs and the Step 2 record maps to a stock length or to the bought or held table"
+    specs: [s1, s2, s3, s6]          # the spec of each sketch's latest accepted, unsuperseded record (check_sketch.stale_records rule)
+    scope_patterns:                   # STOP S5-0 item 2: frame, screw supports, guide and anti-rotation, Step 2 frame-side members, struts
+      - "^base_frame$"
+      - "^base_plate$"
+      - "^frame_upper_[abc]$"
+      - "^tie_post_[abc]$"
+      - "^top_tie_plate$"
+      - "^foot_plate_[abc]$"
+      - "^bracket_guide_[abc]$"
+      - "^anchor_[abc]$"
+      - "^guide_[abc]$"
+      - "^stop_sleeve_[abc]$"
+      - "^rail_[abc]$"
+      - "^carriage_[abc]$"
+      - "^ring_ear_[abc]$"
+      - "^bracket_anchor_[abc]$"
+      - "^loadcell_foot_[abc]$"
+      - "^loadcell_seat_[abc]$"
+      - "^loadcell_seat_leg_[abc]$"
+      - "^loadcell_[abc]$"
+      - "^loadcell_box$"
+      - "^descent_stop(_[bc])?$"
+      - "^descent_stop_post(_[bc])?$"
+      - "^descent_arm(_[bc])?$"
+      - "^park_pin_block$"
+      - "^hanger_\\d+_\\d+$"
+    pieces:                           # rows of several pieces: each piece maps as <row>/<piece>
+      base_frame: {from_key: frame.members, id_field: id, qty_field: qty, form: "base_frame/{id}_{n}"}
+      top_tie_plate: {list: [stub_a, stub_b, stub_c, flange_top, flange_bottom, web_inner, web_outer], form: "top_tie_plate/{piece}"}
+    no_row_members:                   # parts with no spec row, named in shape text or not_drawn; their prefix row must exist
+      - {member: "home_switch_{k}/bracket", k: [a, b, c], prefix_row: "home_switch_{k}", spec: s3, named_in: "s3_spec.yaml not_drawn home-switch bracket"}
+      - {member: "{h}/end_fittings", h: [hanger_90_30, hanger_90_150, hanger_210_150, hanger_210_270, hanger_330_270, hanger_330_30], prefix_row: "{h}", spec: s6, named_in: "s6_spec.yaml not_drawn hanger clevis tabs and pins"}
+    step2_record: {path: research/sean/cr_scratch/step2_lift_decision.md, rows: [R2-4], column: Choice, member_re: "\\b(?:rail|carriage|ring_ear)_[a-z]\\b"}   # the X2-3 reader's members
+    rule: "a scope row maps when it is an allocation member, the prefix of a <row>/<piece> member, or in an entry's rows; every piece of a pieces row maps once; every allocation member resolves to a scope row, a piece or a no_row member; no member twice"
+    one_tube_premise:                 # Designer 1.6 (a) section 3: one tube over two rows (own Z and B at 1.6 (c))
+      - {member: frame_upper_a, lower: frame_upper_a, upper: tie_post_a, spec: s2, length: stockmap.column_length}
+      - {member: frame_upper_b, lower: frame_upper_b, upper: tie_post_b, spec: s2, length: stockmap.column_length}
+      - {member: frame_upper_c, lower: frame_upper_c, upper: tie_post_c, spec: s2, length: stockmap.column_length}
+    premise_rule: "lower z_rule z_max equals upper z_rule z_min within 0.05, and (lower z_max - lower z_min) + (upper z_max - upper z_min) equals length within 0.05 (z_rules evaluated with check_stack.eval_expr on the keys)"
+    z: "fixture from the specs (live accepted specs, this allocation)"
+    b: "one member unmapped (fixture: allocation without bracket_guide_c)"
+  S5-3:
+    text: "Each member's cut length at most its source length"
+    kerf: stockmap.kerf
+    rule: "on_hand: per bar, sum of cuts + kerf per cut that leaves stock <= bar length (a whole-length piece has no cut and no kerf); every cut <= its bar length; agree within 0.05 where set; rip <= profile.height - stockmap.kerf. bought_raw with source_length: count x (cut + kerf) <= source_length per source text (tube length 1, tube length 2)"
+    drawn: "every segment row drawn from x 0 at its cut length within 0.05, the leftover row at its leftover (fails closed, cause absent, on the stub)"
+    tol: 0.05
+    z: "fixture from the specs (this allocation)"
+    b: "a 1000 mm member from a 980 (fixture: one on_hand entry cut 1000 on oh_980_1)"
+  S5-4:
+    text: "Each raw-stock row of the bought table equals the block-out cut list rows 1 to 9 (part, quantity, stock, finished size within print rounding), sizes evaluated from the keys"
+    sheet: docs/blockout/blockout_2026-12-04.md
+    section: "## 1 Cut list"            # the heading line, or the heading followed by " (" and a note
+    rows: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    columns: {row: "#", part: Part, qty: Qty, stock: Stock, size: "Size (finished, mm)"}
+    rule: "per bo_n row: part and stock equal the sheet cells (whitespace-normalised); qty (count of allocation entries naming the row) equals the sheet Qty; the numbers of the size cell (after removing the ignore fragments) equal the size expressions in order, and the numbers of the stock cell equal stock_numbers, each within half a unit of the printed last digit"
+    drawn: "the bought_table inset carries one text row per bought_table entry (fails closed, cause absent, on the stub)"
+    z: "the issued sheet docs/blockout/blockout_2026-12-04.md"
+    b: "column a at 1975.40 (fixture: sheet copy with row 1 size 1975.40)"
+
+# ------------------------------------------------------------------ reported items (RPT; checks_s5.reported(ctx)["items"])
+reported_items:
+  - {id: s5_leftovers, text: "Leftover per on-hand length after kerfs (stockmap.kerf ASSUMED): per bar, length - cuts - kerfs; totals used, kerf and left with the shared stock", source: "stock.on_hand, allocation, stockmap.kerf", needs_drawing: false}
+  - {id: s5_cut_whole, text: "Members cut and whole lengths (R16 prefers whole lengths): on-hand pieces whole and cut, rips; shop saw cuts and blanks over the mapped pieces", source: "allocation", needs_drawing: false}
+  - {id: s5_1540, text: "1540 use: on-hand 1540 pieces assigned (none planned; test_P3_1540_unused stays green; the reservation text in bom_stock_allocation.md goes on the Step 4a list)", source: "stock.on_hand, allocation", needs_drawing: false}
+  - {id: s5_tube_plan, text: "Bought steel tube 60 x 60 x 4: columns from tube length 1 and the remnant; stubs need and their source", source: "stockmap.tube_length, column_length, stub_length, kerf", needs_drawing: false}
+  - {id: s5_stock_lines, text: "Distinct stock lines on the map (on-hand, bought raw, bought components)", source: "allocation stock, bought_table", needs_drawing: false}
+  - {id: s5_simpler_stock, text: "Members a simpler stock choice would remove (flag only, to the Step 4a list; Design Note 51 (D3))", source: "simpler_stock_flags", needs_drawing: false}
+  - {id: s5_drawn_bars, text: "Drawn bar, segment and leftover lengths against the keys (MEASURED at the drawing pass)", source: "drawn rows", needs_drawing: true}
+reported:
+  - "the reported_items above (RPT); no threshold, never asserted"
+
+# ------------------------------------------------------------------ not drawn, figure note, part list
+not_drawn:
+  - {part: "ring-mounted upper parts (ring, ring ears, park-pin lug, stabilizer ring, support boxes, gear guard and end angles, NEMA 23 strike hood, camera, hexapod node blocks on the ring and stabilizer)", omit: outside_map, reason: "upper assembly (Design Note 53 (2)); the ring ears are listed in the table as outside the stock map (Design Note 53 (4))"}
+  - {part: "lead screws and nuts", omit: outside_map, reason: "bought; hold l.37 (Sean: vendor and bar)"}
+  - {part: "lift motors, couplings and coupling sleeves", omit: outside_map, reason: "bought; hold l.38 (Sean: motor model)"}
+  - {part: "park pin, plunger, knob, flag and switch", omit: outside_map, reason: "bought or upper assembly; hold l.39"}
+  - {part: "load cells", omit: outside_map, reason: "user-fitted (Design Note 48)"}
+  - {part: "fasteners (foot bolts, clamp, cell and carrier bolts, slot-8 T-nuts)", omit: outside_map, reason: "bom_purchased.md"}
+  - {part: "home switch bodies", omit: outside_map, reason: "bought switch (S3 rows home_switch_a/_b/_c); the brackets are held rows in the table"}
+figure_note: "Not drawn in the stock map: ring-mounted upper parts (upper assembly); lead screws and nuts (hold l.37); lift motors, couplings and coupling sleeves (hold l.38); park pin, plunger, knob, flag and switch (hold l.39); load cells (user-fitted); fasteners (bom_purchased.md); home switch bodies (bought). Columns, stubs, tie ring, plates and struts are bought stock in the table; no 1540 is used."
+
+part_list:   # detail 1 common (b): every part a shape string names, with its row or its not_drawn entry
+  - {part: "on-hand 30-6060 bars, 17 pieces (1540 x 4, 980 x 4, 952, 728 x 2, 644 x 2, 488 x 2, 468 x 2 per stock.on_hand)", row: "oh_1540_1 .. oh_468_2"}
+  - {part: "base frame pieces, whole lengths", row: "seg_base_frame_rail_1, seg_base_frame_rail_2, seg_base_frame_end_1, seg_base_frame_end_2, seg_base_frame_plate_support_1, seg_base_frame_plate_support_2"}
+  - {part: "top-guide bracket arms, cut and ripped from 728 #1", row: "seg_bracket_guide_a, seg_bracket_guide_b, seg_bracket_guide_c"}
+  - {part: "cut ticks on 728 #1", row: "oh_728_1 (sub-artist ticks)"}
+  - {part: "leftover of 728 #1", row: "left_oh_728_1"}
+  - {part: "rip offcuts of the arms", row: "rip_oh_728_1"}
+  - {part: "kerf callout", row: "callout_kerf"}
+  - {part: "bought stock table (block-out rows 1 to 9, bought components, outside, held)", row: "inset bought_table (text rows, gid note:bought_table)"}
+  - {part: "figure note", row: "note:figure_note"}
+
+neighbour_groups: {}
+
+# ------------------------------------------------------------------ features
+# bar: {entry: index into stock.on_hand, piece: 1..qty}. segment: {bar_row: bar row (not `on`: YAML 1.1 reads it as true, SW-1), member: allocation member, from: x start
+# expression (0 = bar end), cut: expression}. Label numbers are read from the keys (K4); the string-subscript form waits
+# on H-S5-1. unused: true draws outline only, grey (Designer 1.6 (a) section 6).
+features:
+  - {id: oh_1540_1, name: "on-hand 30-6060", kind: bar, keys: [stock.on_hand, profile.height], bar: {entry: 0, piece: 1}, unused: true, label: {text: "30-6060 #1, unused", expr: "stock.on_hand[0]['length']", fmt: .0f, suffix: "(mm)"}}
+  - {id: oh_1540_2, name: "on-hand 30-6060", kind: bar, keys: [stock.on_hand, profile.height], bar: {entry: 0, piece: 2}, unused: true, label: {text: "30-6060 #2, unused", expr: "stock.on_hand[0]['length']", fmt: .0f, suffix: "(mm)"}}
+  - {id: oh_1540_3, name: "on-hand 30-6060", kind: bar, keys: [stock.on_hand, profile.height], bar: {entry: 0, piece: 3}, unused: true, label: {text: "30-6060 #3, unused", expr: "stock.on_hand[0]['length']", fmt: .0f, suffix: "(mm)"}}
+  - {id: oh_1540_4, name: "on-hand 30-6060", kind: bar, keys: [stock.on_hand, profile.height], bar: {entry: 0, piece: 4}, unused: true, label: {text: "30-6060 #4, unused", expr: "stock.on_hand[0]['length']", fmt: .0f, suffix: "(mm)"}}
+  - {id: oh_980_1, name: "on-hand 30-6060", kind: bar, keys: [stock.on_hand, profile.height], bar: {entry: 1, piece: 1}, unused: true, label: {text: "30-6060 #1, unused", expr: "stock.on_hand[1]['length']", fmt: .0f, suffix: "(mm)"}}
+  - {id: oh_980_2, name: "on-hand 30-6060", kind: bar, keys: [stock.on_hand, profile.height], bar: {entry: 1, piece: 2}, unused: true, label: {text: "30-6060 #2, unused", expr: "stock.on_hand[1]['length']", fmt: .0f, suffix: "(mm)"}}
+  - {id: oh_980_3, name: "on-hand 30-6060", kind: bar, keys: [stock.on_hand, profile.height], bar: {entry: 1, piece: 3}, unused: true, label: {text: "30-6060 #3, unused", expr: "stock.on_hand[1]['length']", fmt: .0f, suffix: "(mm)"}}
+  - {id: oh_980_4, name: "on-hand 30-6060", kind: bar, keys: [stock.on_hand, profile.height], bar: {entry: 1, piece: 4}, unused: true, label: {text: "30-6060 #4, unused", expr: "stock.on_hand[1]['length']", fmt: .0f, suffix: "(mm)"}}
+  - {id: oh_952_1, name: "on-hand 30-6060", kind: bar, keys: [stock.on_hand, profile.height], bar: {entry: 2, piece: 1}, unused: true, label: {text: "30-6060 #1, unused", expr: "stock.on_hand[2]['length']", fmt: .0f, suffix: "(mm)"}}
+  - {id: oh_728_1, name: "on-hand 30-6060", kind: bar, keys: [stock.on_hand, profile.height, stockmap.kerf, jackscrew.count], bar: {entry: 3, piece: 1}, ticks: {count: jackscrew.count, pitch: "stockmap.arm_length + stockmap.kerf", note: "one tick per cut at the cut position; the kerf is carried by the tick (callout_kerf)"}, label: {text: "30-6060 #1", expr: "stock.on_hand[3]['length']", fmt: .0f, suffix: "(mm)"}}
+  - {id: oh_728_2, name: "on-hand 30-6060", kind: bar, keys: [stock.on_hand, profile.height], bar: {entry: 3, piece: 2}, unused: true, label: {text: "30-6060 #2, unused", expr: "stock.on_hand[3]['length']", fmt: .0f, suffix: "(mm)"}}
+  - {id: oh_644_1, name: "on-hand 30-6060", kind: bar, keys: [stock.on_hand, profile.height], bar: {entry: 4, piece: 1}, label: {text: "30-6060 #1", expr: "stock.on_hand[4]['length']", fmt: .0f, suffix: "(mm)"}}
+  - {id: oh_644_2, name: "on-hand 30-6060", kind: bar, keys: [stock.on_hand, profile.height], bar: {entry: 4, piece: 2}, label: {text: "30-6060 #2", expr: "stock.on_hand[4]['length']", fmt: .0f, suffix: "(mm)"}}
+  - {id: oh_488_1, name: "on-hand 30-6060", kind: bar, keys: [stock.on_hand, profile.height], bar: {entry: 5, piece: 1}, label: {text: "30-6060 #1", expr: "stock.on_hand[5]['length']", fmt: .0f, suffix: "(mm)"}}
+  - {id: oh_488_2, name: "on-hand 30-6060", kind: bar, keys: [stock.on_hand, profile.height], bar: {entry: 5, piece: 2}, label: {text: "30-6060 #2", expr: "stock.on_hand[5]['length']", fmt: .0f, suffix: "(mm)"}}
+  - {id: oh_468_1, name: "on-hand 30-6060", kind: bar, keys: [stock.on_hand, profile.height], bar: {entry: 6, piece: 1}, label: {text: "30-6060 #1", expr: "stock.on_hand[6]['length']", fmt: .0f, suffix: "(mm)"}}
+  - {id: oh_468_2, name: "on-hand 30-6060", kind: bar, keys: [stock.on_hand, profile.height], bar: {entry: 6, piece: 2}, label: {text: "30-6060 #2", expr: "stock.on_hand[6]['length']", fmt: .0f, suffix: "(mm)"}}
+  - {id: seg_base_frame_rail_1, name: "base frame side rail", kind: segment, keys: [frame.members, profile.height], segment: {bar_row: oh_644_1, member: base_frame/rail_1, from: 0, cut: "frame.members[0]['cut_mm']"}, label: {text: "base_frame/rail_1, whole, no cut", expr: "frame.members[0]['cut_mm']", fmt: .0f, suffix: "(mm)"}}
+  - {id: seg_base_frame_rail_2, name: "base frame side rail", kind: segment, keys: [frame.members, profile.height], segment: {bar_row: oh_644_2, member: base_frame/rail_2, from: 0, cut: "frame.members[0]['cut_mm']"}, label: {text: "base_frame/rail_2, whole, no cut", expr: "frame.members[0]['cut_mm']", fmt: .0f, suffix: "(mm)"}}
+  - {id: seg_base_frame_end_1, name: "base frame end member", kind: segment, keys: [frame.members, profile.height], segment: {bar_row: oh_488_1, member: base_frame/end_1, from: 0, cut: "frame.members[1]['cut_mm']"}, label: {text: "base_frame/end_1, whole, no cut", expr: "frame.members[1]['cut_mm']", fmt: .0f, suffix: "(mm)"}}
+  - {id: seg_base_frame_end_2, name: "base frame end member", kind: segment, keys: [frame.members, profile.height], segment: {bar_row: oh_488_2, member: base_frame/end_2, from: 0, cut: "frame.members[1]['cut_mm']"}, label: {text: "base_frame/end_2, whole, no cut", expr: "frame.members[1]['cut_mm']", fmt: .0f, suffix: "(mm)"}}
+  - {id: seg_base_frame_plate_support_1, name: "base plate support", kind: segment, keys: [frame.members, profile.height], segment: {bar_row: oh_468_1, member: base_frame/plate_support_1, from: 0, cut: "frame.members[2]['cut_mm']"}, label: {text: "base_frame/plate_support_1, whole, no cut", expr: "frame.members[2]['cut_mm']", fmt: .0f, suffix: "(mm)"}}
+  - {id: seg_base_frame_plate_support_2, name: "base plate support", kind: segment, keys: [frame.members, profile.height], segment: {bar_row: oh_468_2, member: base_frame/plate_support_2, from: 0, cut: "frame.members[2]['cut_mm']"}, label: {text: "base_frame/plate_support_2, whole, no cut", expr: "frame.members[2]['cut_mm']", fmt: .0f, suffix: "(mm)"}}
+  - {id: seg_bracket_guide_a, name: "top-guide bracket arm", kind: segment, keys: [stockmap.arm_length, stockmap.kerf, jackscrew.guide_allowance], segment: {bar_row: oh_728_1, member: bracket_guide_a, from: 0, cut: "stockmap.arm_length", height: "jackscrew.guide_allowance"}, label: {text: "bracket_guide_a, _b, _c, cut + rip to jackscrew.guide_allowance, flagged (Design Note 53 (6))", key: stockmap.arm_length, fmt: .0f, suffix: "(mm) each"}}
+  - {id: seg_bracket_guide_b, name: "top-guide bracket arm", kind: segment, keys: [stockmap.arm_length, stockmap.kerf, jackscrew.guide_allowance], segment: {bar_row: oh_728_1, member: bracket_guide_b, from: "stockmap.arm_length + stockmap.kerf", cut: "stockmap.arm_length", height: "jackscrew.guide_allowance"}, label_shared: seg_bracket_guide_a}
+  - {id: seg_bracket_guide_c, name: "top-guide bracket arm", kind: segment, keys: [stockmap.arm_length, stockmap.kerf, jackscrew.guide_allowance], segment: {bar_row: oh_728_1, member: bracket_guide_c, from: "2 * (stockmap.arm_length + stockmap.kerf)", cut: "stockmap.arm_length", height: "jackscrew.guide_allowance"}, label_shared: seg_bracket_guide_a}
+  - {id: left_oh_728_1, name: "leftover", kind: leftover, keys: [stock.on_hand, stockmap.arm_length, stockmap.kerf, jackscrew.count], leftover: {bar_row: oh_728_1, from: "jackscrew.count * (stockmap.arm_length + stockmap.kerf)", length: "stock.on_hand[3]['length'] - jackscrew.count * (stockmap.arm_length + stockmap.kerf)"}, label: {text: "left", expr: "stock.on_hand[3]['length'] - jackscrew.count * (stockmap.arm_length + stockmap.kerf)", fmt: .0f, suffix: "(mm)"}}
+  - {id: rip_oh_728_1, name: "rip offcut", kind: offcut, keys: [profile.height, jackscrew.guide_allowance, stockmap.kerf, stockmap.arm_length], offcut: {bar_row: oh_728_1, of: [seg_bracket_guide_a, seg_bracket_guide_b, seg_bracket_guide_c], z_from: "jackscrew.guide_allowance + stockmap.kerf", height: "profile.height - jackscrew.guide_allowance - stockmap.kerf", hatch: cross}, label: {text: "rip offcut, scrap, tall", expr: "profile.height - jackscrew.guide_allowance - stockmap.kerf", fmt: .0f, suffix: "(mm)"}}
+  - {id: callout_kerf, name: "kerf callout", kind: callout, keys: [stockmap.kerf], callout: {bar_row: oh_728_1}, label: {text: "kerf", key: stockmap.kerf, fmt: .0f, suffix: "(mm) (stockmap.kerf, ASSUMED)"}}
