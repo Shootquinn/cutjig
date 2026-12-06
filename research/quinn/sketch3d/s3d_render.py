@@ -1,7 +1,8 @@
-"""Step 12.2 renders (system Python, matplotlib): five isometric PNGs from the FreeCAD tessellation of each pose and the
-section through screw c (plane x = 0 holds the drill axis and the screw c axis at theta 270) at load and capture_end.
-Designer visual-gate fixes I1 to I5 and S1 to S5 (step12.2_visual_gate.md). Usage: python s3d_render.py <mesh dir>.
-Placement check first: each mesh's vertex box against solids_<pose>.json.
+"""Step 12.2 / 12.3 renders (system Python, matplotlib): five isometric PNGs from the FreeCAD tessellation of each pose, the
+section through screw c (plane x = 0 holds the drill axis and the screw c axis at theta 270) at load and capture_end, and
+(12.3) a close-up of the column-a stabilizer carriage, bracket and ear at load. Designer visual-gate fixes I1 to I5 and S1
+to S5 (step12.2_visual_gate.md). Usage: python s3d_render.py <mesh dir>. Placement check first: each mesh's vertex box
+against solids_<pose>.json.
 """
 import json
 import sys
@@ -19,15 +20,19 @@ import s3d_report as R  # noqa: E402
 
 OUT = HERE / "out"
 POSES = ("load", "start", "capture_end", "park", "top_stop")
-COL = {"fixed": "#8c96a0", "moves": "#d9822b", "base_part": "#2f6fd0", "assumed_envelope": "#d62728", "rotated_copy": "#5aa02c"}
-ALPHA = {"fixed": 1.0, "moves": 0.4, "base_part": 1.0, "assumed_envelope": 0.6, "rotated_copy": 1.0}   # I4
+COL = {"fixed": "#8c96a0", "moves": "#d9822b", "base_part": "#2f6fd0", "assumed_envelope": "#d62728", "rotated_copy": "#5aa02c",
+       "design": "#7b3fa0"}
+ALPHA = {"fixed": 1.0, "moves": 0.4, "base_part": 1.0, "assumed_envelope": 0.6, "rotated_copy": 1.0, "design": 0.9}   # I4
 LEGEND = [("fixed", "fixed parts"), ("moves", "moving parts (alpha 0.4)"), ("base_part", "Step 7 base parts"),
-          ("rotated_copy", "rotated copies (screw a, b)"), ("assumed_envelope", "ASSUMED envelopes")]
+          ("rotated_copy", "rotated copies (screw a, b)"), ("assumed_envelope", "ASSUMED envelopes"),
+          ("design", "Step 12.3 design rows (rails, carriages, brackets, links, seat, descent re-ties)")]
 
 
 def key(s):
     if s["form"] in ("base_part", "assumed_envelope", "rotated_copy"):
         return s["form"]
+    if s.get("revision") == "12.3":
+        return "design"
     return "moves" if s["moves"] else "fixed"
 
 
@@ -63,7 +68,7 @@ def iso(pose, mdir, markers):
         if s:
             c = centre(s["bbox"])
             ax.text(c[0], c[1], s["bbox"][5] + 150, f"screw {L}", fontsize=9, weight="bold", color="k", zorder=12)
-    zt = sols["base_plate"]["bbox"][5] if "base_plate" in sols else 72
+    zt = sols["base_frame"]["bbox"][5] if "base_frame" in sols else 60   # 12.3: base plate deleted, frame top
     ax.quiver(0, 0, zt + 2, 330, 0, 0, color="k", linewidth=1.5, arrow_length_ratio=0.12)   # I2: slot line C, +X
     ax.text(345, 0, zt + 10, "slot line C (+X)", fontsize=8)
     for n, (pose_, loc) in markers:   # I3: geometry findings keyed to clash_report.md
@@ -81,7 +86,7 @@ def iso(pose, mdir, markers):
     ax.set_ylabel("y (mm)")
     ax.set_zlabel("z_S (mm)")
     extra = "; top_stop = park + 5 (jackscrew.top_stop_overtravel)" if pose == "top_stop" else ""   # I5
-    ax.set_title(f"Step 12.2 3D sketch assembly, pose {pose} (tip {sj['tip_z_S']:.2f} z_S){extra}\n"
+    ax.set_title(f"Step 12.3 3D sketch assembly, pose {pose} (tip {sj['tip_z_S']:.2f} z_S){extra}\n"
                  "G-numbered markers: geometry findings in clash_report.md", fontsize=10)
     ax.legend(handles=[Patch(facecolor=COL[k], alpha=max(ALPHA[k], 0.6), label=t) for k, t in LEGEND]
               + [Patch(facecolor="yellow", edgecolor="k", label="geometry finding marker")], loc="upper left", fontsize=8)
@@ -143,10 +148,62 @@ def section(mdir):
     for col, chunk in enumerate((items[:half], items[half:])):
         side.text(0.02 + 0.5 * col, 0.99, "\n".join(f"{n:>3}  {i}" for i, n in chunk), fontsize=6.5, va="top",
                   family="monospace", transform=side.transAxes)
-    fig.suptitle("Step 12.2 section x = 0 through the drill axis and screw c (theta 270), seen from +X; true cut, hatched; "
+    fig.suptitle("Step 12.3 section x = 0 through the drill axis and screw c (theta 270), seen from +X; true cut, hatched; "
                  "colours as the isometric views; numbers keyed to the list", fontsize=10)
     fig.legend(handles=[Patch(facecolor=COL[k], label=t) for k, t in LEGEND], loc="lower right", fontsize=8)
     p = HERE / "section_screw_c.png"
+    fig.savefig(p, bbox_inches="tight")
+    plt.close(fig)
+    return p
+
+
+CLOSE_IDS = ("rail_a", "carriage_a", "stab_carriage_a", "stab_plate_a", "stab_top_a", "stab_post_a", "stab_ear_a", "stabilizer_ring",
+             "roller_carrier_a", "roller_a", "frame_upper_a", "descent_arm", "descent_stop_post", "descent_stop", "link_210", "link_90",
+             "ring", "ring_ear_a")
+
+
+def closeup(pose, mdir):
+    """Column-a stabilizer carriage, bracket and ear with their neighbours, clipped to a box around the bracket."""
+    mesh = json.loads((Path(mdir) / f"mesh_{pose}.json").read_text())
+    sols = {s["id"]: s for s in json.loads((OUT / f"solids_{pose}.json").read_text(encoding="utf-8"))["solids"]}
+    ids = [i for i in ("stab_carriage_a", "stab_plate_a", "stab_top_a", "stab_post_a", "stab_ear_a")]
+    lo = [min(sols[i]["bbox"][k] for i in ids) - 60 for k in range(3)]
+    hi = [max(sols[i]["bbox"][k + 3] for i in ids) + 60 for k in range(3)]
+    lo[2] = sols["stab_ear_a"]["bbox"][2] - 40
+    hi[2] = sols["carriage_a"]["bbox"][5] + 30
+    fig = plt.figure(figsize=(11, 14), dpi=110)
+    ax = fig.add_subplot(projection="3d", computed_zorder=False)
+    for i in CLOSE_IDS:
+        m = mesh.get(i)
+        if not m:
+            continue
+        tris = [[m["v"][k] for k in f] for f in m["f"]]
+        tris = [t for t in tris if all(lo[k] - 1 <= sum(v[k] for v in t) / 3 <= hi[k] + 1 for k in range(3))]
+        if not tris:
+            continue
+        k = key(sols[i])
+        a = 0.25 if i in ("ring", "stabilizer_ring", "frame_upper_a") else max(ALPHA[k], 0.85)
+        ax.add_collection3d(Poly3DCollection(tris, facecolor=COL[k], edgecolor="k", alpha=a, linewidth=0.08))
+    for i in ("rail_a", "carriage_a", "stab_carriage_a", "stab_plate_a", "stab_top_a", "stab_post_a", "stab_ear_a", "descent_arm",
+              "descent_stop", "roller_carrier_a", "link_210"):
+        if i in sols:
+            b = sols[i]["bbox"]
+            c = [min(max((b[k] + b[k + 3]) / 2, lo[k]), hi[k]) for k in range(3)]
+            ax.text(c[0], c[1], c[2], i, fontsize=8, weight="bold", zorder=12,
+                    bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.75))
+    ax.set_xlim(lo[0], hi[0])
+    ax.set_ylim(lo[1], hi[1])
+    ax.set_zlim(lo[2], hi[2])
+    ax.set_box_aspect((hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]))
+    ax.view_init(elev=18, azim=60)
+    ax.set_xlabel("x (mm)")
+    ax.set_ylabel("y (mm)")
+    ax.set_zlabel("z_S (mm)")
+    ax.set_title(f"Step 12.3 close-up, column a, pose {pose}: two-block stabilizer carriage on rail_a below the lift carriage, "
+                 "plate, SHS top member and post, ear on the stabilizer top\n(flexure blades under the ear root not drawn; "
+                 "triangles clipped to the box)", fontsize=9)
+    ax.legend(handles=[Patch(facecolor=COL[k], label=t) for k, t in LEGEND], loc="upper left", fontsize=7)
+    p = HERE / f"closeup_stab_bracket_a_{pose}.png"
     fig.savefig(p, bbox_inches="tight")
     plt.close(fig)
     return p
@@ -159,3 +216,4 @@ if __name__ == "__main__":
         p, off = iso(pose, md, marks)
         print(p.name, f"mesh-vs-solids bbox max diff {off:.3f}")
     print(section(md).name)
+    print(closeup("load", md).name)

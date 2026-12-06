@@ -1,4 +1,5 @@
-"""Step 12.2 reports from out/: clash_report.md and not_modelled.md (system Python). Prose word counts printed."""
+"""Step 12.2 / 12.3 reports from out/: clash_report.md (with the Step 12.3 change table against out_run7/), not_modelled.md
+and placeholders.md (system Python). Prose word counts printed. Every finding row's Note names its owner (12.2 lesson)."""
 import json
 import re
 import sys
@@ -6,6 +7,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
+OUT7 = HERE / "out_run7"
+sys.path.insert(0, str(HERE))
+import s3d_plan as SP  # noqa: E402
 POSES = ("load", "start", "capture_end", "park", "top_stop")
 
 
@@ -23,13 +27,36 @@ NOTES = {
     ("holder", "receiver"): "Step 7 Kd1 holder to Step 7 receiver 0.125 at r 70, z_S 109; S1 declares G 0.2. Sean: confirm g_min or the register fit.",
     ("receiver", "wingnut"): "common raised: Null shape at every pose; this C pair is unchecked.",
 }
+OWNER = {   # geometry findings: who acts (Manager close 12.2; Step 12.3)
+    ("receiver", "receiver_spigot"): "Quinn (model source, no design action)",
+    ("drill_flange", "v_insert"): "Sean (S3 drill_flange section)",
+    ("collar", "holder"): "Quinn (model source, no design action)",
+    ("collet", "core_seat"): "Quinn (model source, no design action)",
+    ("washer", "wingnut"): "Sean (which stack governs)",
+    ("holder", "receiver"): "Sean (g_min or register fit)",
+    ("receiver", "wingnut"): "Quinn (boolean failed; check by hand)",
+}
+DELETED_EXTRA = ("node_block_30", "node_block_150", "node_block_270")   # R1 gate item 4, deleted through design rows
+
+
+def owner_note(pair, r):
+    """'Owner: ...' clause for a finding row."""
+    if tuple(pair) in OWNER:
+        return "Owner: " + OWNER[tuple(pair)]
+    if r.get("boolean_error"):
+        return "Owner: Quinn (boolean failed; check by hand)"
+    if any(p in ENV for p in pair):
+        return "Owner: other developer (iris and spider joint), via Quinn; ASSUMED envelope placeholder"
+    if r.get("tag") == "build_artefact":
+        return "Owner: Quinn (3D model stand-in form; no design action)"
+    return "Owner: Quinn (12.3 rebuild; to triage)"
 CROSS_NOTE = ("All 16 rows (80 pose rows) are Step 7 models against S1 r16 rows. receiver radial -20.0: S1 row includes the D200 "
               "shoulder (receiver_shoulder), Step 7 receiver has none; receiver z_min -12.0: Step 7 receiver includes the spigot (G1). "
               "holder radial +4.16, z_max +6.0: Step 7 holder envelope with its collar (G3). collet radial -0.30: Step 7 clamped Kd1 "
               "file against the S1 row diameter. wingnut y -19.86: S1 row span 230.00, Step 7 nut 190.28; Sean: which governs. "
               "Model-source; no design interference.")
-GEOM_NOTE = ("Cross-review note for Sean: the S2 back_cap / hanger_90_30, _90_150 N source figure 0.32 mm2 is stale; the 3D strut "
-             "clears the cap by 81.14 (N table).")
+GEOM_NOTE = ("The six hanger struts and their node blocks are deleted (Detail 12.3 R1); the S2 back_cap / hanger N entries no longer "
+             "apply. The stabilizer rides the rails (rail_*, stab_carriage_*, stab_* brackets) and hangs on link_90 / _210 / _330.")
 
 
 def j(name):
@@ -92,7 +119,13 @@ def main():
     nb = sum(len(c["rows"]) for c in clash.values())
     sep = sum(c["separated_count"] for c in clash.values())
     errs = sum(1 for _, r in fnd if r["boolean_error"])
-    L = ["# Step 12.2 clash report: 3D sketch assembly (S1 r16, S2 r16, S3 r14, S4 r8, S6 r7)", "",
+    L = ["# Step 12.3 clash report: 3D sketch assembly (S1 r16, S2 r16, S3 r14, S4 r8, S6 r7, 12.3 overlay and design rows)", "",
+         f"Step 12.3 layer: `{man['overlay_12_3']['path']}` (sha256 `{man['overlay_12_3']['sha256'][:12]}`, {len(man['overlay_12_3']['keys_changed'])} keys changed "
+         f"against params + proposed) and `{man['design_12_3']['path']}` (sha256 `{man['design_12_3']['sha256'][:12]}`). Deleted: base_plate, gear_guard_1 to _3 "
+         "(Design Notes 26), the six hanger struts (superseded, Detail 12.3 R1) and node_block_30 / _150 / _270 (R1 gate item 4). "
+         "Receiver seat option B: base stack down 12 (tie underside 2035.40 z_S, frame top 2085.40 z_S). Stroke 600: capture_end tip "
+         "+175 against run 7, other poses -12. New: rails cut to 850, two-block stabilizer carriages, stabilizer brackets "
+         "(plate, top member, post, ear), three M8 link rods, receiver_seat; descent arms, posts and pads re-tied (Sean-owned).", "",
          f"Build: HEAD `{man['head_sha'][:12]}`, FreeCAD {man['freecad_version']}, poses {', '.join(POSES)}. "
          f"Solids per pose: {', '.join(f'{p} {len(sols[p])}' for p in POSES)}. "
          f"Pairs: {nb} boolean pairs over the five poses (bounding boxes within max(10, g_min) mm), {sep} separated by the prefilter. "
@@ -112,7 +145,7 @@ def main():
          "(drill.barrel_socket_d - drill.tube_od) / 2 = 0.100, verdict ok, tag view_disagreement. "
          "Base parts (B2): Step 7 models translated in z only; receiver and collet (collet_100p0_clamped_Kd1, as the Kd1 holder) "
          "on the receiver floor datum (model z 0 = floor, z_S 100), holder and wing nut with model z_min on their S1 r16 row bottoms. "
-         "Hangers (B1): cylinders D hanger.strut_od between the spec `ends` points.", "",
+         "Step 12.3 classes: a design neighbour entry (design_12.3.yaml) governs its pair; spec entries naming a deleted id are dropped.", "",
          "## Finding counts (distinct rows)", "", "| Tag | " + " | ".join("CMNGF") + " |", "|---|---|---|---|---|---|"]
     for tag, d in sorted(by_tag.items(), key=lambda x: str(x[0])):
         L.append(f"| {tag} | " + " | ".join(str(d.get(c, 0)) for c in "CMNGF") + " |")
@@ -127,6 +160,7 @@ def main():
             note = "ASSUMED envelope; " + note
         if tuple(pair) in NOTES:
             note = NOTES[tuple(pair)]
+        note = note.replace("|", "/").rstrip(". ") + ". " + owner_note(pair, r)
         ps = "all" if len(e["poses"]) == 5 else ", ".join(e["poses"])
         return (f"| {n} | {pair[0]} / {pair[1]} | {ps} | {cl} | {fmt(r.get('g_min'), 1)} | {fmt(r['volume'], 1)} | "
                 f"{fmt(r['penetration_t'], 3)} | {fmt(r['dist'], 3)} | {loc(r)} | {note} |")
@@ -154,6 +188,7 @@ def main():
         ps = "all" if len(e["poses"]) == 5 else ", ".join(e["poses"])
         L.append(f"| {pair[0]} / {pair[1]} | {ps} | {fmt(r['volume'], 1)} | {fmt(r['penetration_t'], 3)} | {fmt(r['dist'], 3)} | {loc(r)} | "
                  + ", ".join(f"{v}:{c}" for v, c in r["views"]) + " |")
+    L += changes_section(sols)
     L += ["", "## Cross-sketch table", "",
           f"Rows of one id in two specs differing by more than 0.01 mm: {sum(1 for r in cross if not r['field'].startswith('step7'))}. "
           "Step 7 models against their S1 r16 rows, differences above 0.05 mm (delta = Step 7 - S1):", "",
@@ -186,11 +221,16 @@ def main():
     ex = sols["load"]
     copies = sorted(s["id"] for s in ex.values() if s["form"] == "rotated_copy")
     envs = [s for s in ex.values() if s["form"] == "assumed_envelope"]
-    N = ["# Step 12.2 not modelled and input manifest", "",
+    N = ["# Step 12.3 not modelled and input manifest", "",
          f"{man['unique_id_count']} unique feature ids across the five specs; {len(nm)} are not modelled (below), the rest are solids at "
          "every pose their source row applies (rule 6). Rows of kind line, arrow and callout are annotations (rule 3).", "",
          "## Not modelled", "", "| Id | Reason |", "|---|---|"]
     N += [f"| {r['id']} | {r['reason']} |" for r in nm]
+    dl = [r for r in nm if r["id"] in SP.DELETE or r["id"] in DELETED_EXTRA]
+    N += ["", "## Deleted (Design Notes 26)", "",
+          "Deleted ids: no solid at any pose; their spec rows stay, and every neighbour entry naming them is dropped from the clash views.", "",
+          "| Id | Reason |", "|---|---|"]
+    N += [f"| {r['id']} | {r['reason']} |" for r in dl]
     N += ["", "## Solids added beyond the spec ids", "",
           "Rotated copies (rule 4, screw-train rows drawn for screw c only; rotated about the drill axis by the S2 screw angle "
           "difference, screw a -120 deg, screw b -240 deg): " + ", ".join(copies) + ".", "",
@@ -203,12 +243,149 @@ def main():
           "at load and start from S1 r16 and at capture_end from S3 r14.", "",
           "## Input manifest", "", f"HEAD `{man['head_sha']}`; FreeCAD {man['freecad_version']}.", "", "| File | SHA-256 |", "|---|---|"]
     N += [f"| {k} | `{v}` |" for k, v in sorted(man["inputs"].items())]
+    for k in ("overlay_12_3", "design_12_3"):
+        if man.get(k):
+            N.append(f"| {man[k]['path']} | `{man[k]['sha256']}` |")
     N += ["", "| Base part | Step 7 file | Transform (translation, mm) |", "|---|---|---|"]
     N += [f"| {k} | {v['file']} | z {v['transform'][2][3]:+.3f} |" for k, v in sorted(man["base_parts"].items())]
     N.append("")
     md = "\n".join(N)
     (HERE / "not_modelled.md").write_text(md, encoding="utf-8")
     print("not_modelled.md prose words", prose_words(md))
+    write_placeholders(sols)
+
+
+PLACE = {   # T12.3-5: id -> (what it is, owner, proposed step); rotated copies resolve through copy_of
+    "iris_envelope": ("ASSUMED envelope for the iris (annulus iris.throat_open_radius to drill.inner_barrel_id / 2 over the head band)",
+                      "other developer (iris), via Quinn", "iris design handoff; replace the envelope with the iris model"),
+    "spider_joint_envelope": ("ASSUMED envelope for the spider-to-inner-barrel joint (disc to the barrel socket floor)",
+                              "other developer (spider joint), via Quinn", "spider joint design handoff"),
+    "receiver": ("Step 7 receiver model (no D200 shoulder; spigot included) against its S1 row; cross-sketch rows", "Quinn (Step 7 models)", "Step 8 part models: add the shoulder, re-place"),
+    "holder": ("Step 7 Kd1 holder model (carries the collar) against its S1 row", "Quinn (Step 7 models)", "Step 8 part models"),
+    "wingnut": ("Step 7 wing nut model (span 190.28 vs S1 230.00)", "Quinn (Step 7 models); Sean says which governs", "Step 8 part models"),
+    "collet": ("Step 7 clamped Kd1 collet model (radius -0.30 vs S1)", "Quinn (Step 7 models)", "Step 8 part models"),
+    "core_750": ("0.75 m core as a depth-only containment cylinder (rule 2 (d))", "Quinn (3D model form)", "none needed: process item, not a part"),
+    "ring": ("ring as a depth-only containment cylinder (rule 2 (d)): no bore, lobes or ears in the form", "Sean (S1/S6 ring section)", "detail CAD after the handoff"),
+    "stabilizer_ring": ("stabilizer ring section without the roller pockets r 100 to 112, the three link holes D9 and the ear-root bolt patterns", "Sean (S6)", "detail CAD after the handoff; holes per Detail 12.3 R1 section 8"),
+    "drill_bevel": ("drill bevel as a gear blank at its tip diameter (rule 4)", "Sean (S1/S3 gear rows)", "detail CAD after the handoff"),
+    "iris_bevel": ("iris bevel as its revolved half-section with the tooth rim (rule 4)", "Sean (S3)", "detail CAD after the handoff"),
+    "pinion_c": ("drill pinions as the revolved S6 trapezoid (rule 4), a and b the same", "Sean (S6)", "detail CAD after the handoff"),
+    "iris_pinion_c": ("iris pinions as the revolved S3 trapezoid (rule 4), a and b the same", "Sean (S3)", "detail CAD after the handoff"),
+    "screw_c": ("jackscrews as cylinders at the major diameter (rule 4), a and b the same", "Sean (S3)", "detail CAD after the handoff"),
+    "liftmotor_c": ("lift motors as the liftmotor.body frame box (rule 4), a and b the same", "Sean (S2/S3)", "detail CAD after the handoff"),
+    "liftmotor_pilot_c": ("lift-motor pilot inside the body box (rule 4); copies a, b", "Sean (S3)", "detail CAD after the handoff"),
+    "liftmotor_shaft_c": ("lift-motor shaft inside the body box (rule 4); copies a, b", "Sean (S3)", "detail CAD after the handoff"),
+}
+PLACE_EXTRA = [
+    ("`gear_guard_1` `gear_guard_2` `gear_guard_3`", "mesh pinch points unguarded after the guard deletion; no drive-enable interlock",
+     "Quinn (operating rule or guard at the build)", "handoff note to Sean (Systems Engineer 12.3 section 2)"),
+    ("`stab_ear_a` `stab_ear_b` `stab_ear_c`", "two-blade radial flexure under each ear root (0.5 x 20 spring steel) not drawn; ear drawn as solid plate",
+     "Quinn (12.3 design)", "detail CAD of the stabilizer bracket after the handoff"),
+    ("`receiver_seat`", "the two 30 x 30 x 3 hanger angles and 4 x M6 into the support slots not drawn; 4 x M5 shoulder holes not drawn",
+     "Quinn (12.3 design); Sean draws the seat in S2/S4", "sketch revision by Sean"),
+    ("`stab_carriage_a` `stab_carriage_b` `stab_carriage_c`", "HGH15CA blocks drawn as 61.4 boxes over the rail (catalogue length; kit listing 41.4); ninth block to buy",
+     "Quinn (measure on arrival)", "assembly: measure the kit blocks"),
+    ("`descent_arm` `descent_arm_b` `descent_arm_c` `descent_stop_post` `descent_stop_post_b` `descent_stop_post_c`",
+     "re-tied in the 12.3 design layer only (arm under the cut rail, posts up to the raised pads)", "Sean (S1/S2/S6 rows)", "sketch revision by Sean"),
+]
+
+
+def write_placeholders(sols):
+    want = {}
+    for p in POSES:
+        for i, s in sols[p].items():
+            base = s.get("copy_of") or i
+            if base not in PLACE and base[-2:] in ("_a", "_b") and base[:-1] + "c" in PLACE:   # a, b rows of a c entry
+                base = base[:-1] + "c"
+            src = sols[p].get(base, s)
+            if s["form"] in ("assumed_envelope", "base_part") or s.get("simplification") or src.get("simplification"):
+                want.setdefault(base, set()).add(i)
+    L = ["# Step 12.3 placeholders", "",
+         "Every solid that is an ASSUMED envelope, a Step 7 base part or a declared simplification (rotated copies listed with their c row), "
+         "plus the 12.3 items not drawn. List only; no design here (Detail 12.3 item 5).", "",
+         "## Placeholders", "", "| Id | What it is | Owner | Proposed step |", "|---|---|---|---|"]
+    miss = sorted(set(want) - set(PLACE))
+    if miss:
+        raise SystemExit(f"placeholders: no PLACE entry for {miss}")
+    for b in sorted(want):
+        what, own, step = PLACE[b]
+        L.append(f"| {' '.join(f'`{x}`' for x in sorted(want[b] | {b}))} | {what} | {own} | {step} |")
+    L += [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in PLACE_EXTRA]
+    L.append("")
+    md = "\n".join(L)
+    (HERE / "placeholders.md").write_text(md, encoding="utf-8")
+    print("placeholders.md rows", len(want) + len(PLACE_EXTRA), "prose words", prose_words(md))
+
+
+def _summ(r):
+    if r is None:
+        return ""
+    t = f"{r['class']} {r['verdict']}" + (f" {r['tag']}" if r.get("tag") else "")
+    return t + (f", d {r['dist']:.2f}" if r.get("dist") is not None and r["dist"] >= 0 else "")
+
+
+def change_note(pair, change, poses, o, n, new_ids, design_ids):
+    dead = [x for x in pair if x in SP.DELETE or x in DELETED_EXTRA]
+    if dead:
+        why = "; ".join(f"{x} {SP.DELETE.get(x, 'deleted, Detail 12.3 R1 gate item 4')}" for x in dead)
+        return f"{why}: pair gone. Owner: Quinn (12.3 deletion; no action)"
+    new = [x for x in pair if x in new_ids]
+    if new:
+        return (f"new 12.3 part {', '.join(new)}; " + ("clash row inside the 10 mm prefilter" if change == "added" else "row changed")
+                + (", verdict ok" if n and n["verdict"] == "ok" else f", {n and n['verdict']}") + ". Owner: Quinn (12.3 design)")
+    sean = [x for x in pair if x.startswith(("descent_", "rail_"))]
+    if change == "changed":
+        what = []
+        for f in ("class", "verdict", "tag"):
+            if o.get(f) != n.get(f):
+                what.append(f"{f} {o.get(f)} -> {n.get(f)}")
+        why = ("design neighbour entry governs the pair" if set(pair) & design_ids else
+               "capture_end raised 175 (stroke 600)" if poses == ["capture_end"] else "option B drop / stroke 600 geometry")
+        return f"{'; '.join(what)}: {why}. Owner: " + ("Sean (descent / rail rows)" if sean else "Quinn (12.3 rebuild)")
+    if set(pair) & design_ids:
+        why = "re-tied by a 12.3 design row (rail cut to 850, descent arm under it, posts up to the raised pads, spigot in the seat)"
+    elif "capture_end" in poses and len(poses) == 1:
+        why = "capture_end parts raised 175 (stroke 600)"
+    else:
+        why = "option B: the stack dropped 12 against the fixed base_frame"
+    side = "moved inside" if change == "added" else "moved outside"
+    return (f"{why}; the pair {side} the 10 mm prefilter" + (f", verdict {n['verdict']}" if n else f" (run 7 {o['verdict']})")
+            + ". Owner: " + ("Sean (descent / rail rows)" if sean else "Quinn (12.3 rebuild; no action)"))
+
+
+def changes_section(sols):
+    """Pairs added, removed, or changed in class, verdict or tag against out_run7/ (T12.3-4), collapsed over poses."""
+    if not OUT7.is_dir():
+        return ["", "## Changes from run 7", "", "out_run7/ missing."]
+    old = {p: {tuple(sorted(r["pair"])): r for r in json.loads((OUT7 / f"clash_{p}.json").read_text(encoding="utf-8"))["rows"]} for p in POSES}
+    new = {p: {tuple(sorted(r["pair"])): r for r in j(f"clash_{p}.json")["rows"]} for p in POSES}
+    design_ids = {d["id"] for d in SP.design_rows()}
+    spec_ids = {r["id"] for sp in SP.load_inputs()[1].values() for r in sp["features"]}
+    new_ids = design_ids - spec_ids
+    g = {}
+    for p in POSES:
+        for k in old[p].keys() - new[p].keys():
+            g.setdefault((k, "removed"), []).append(p)
+        for k in new[p].keys() - old[p].keys():
+            g.setdefault((k, "added"), []).append(p)
+        for k in old[p].keys() & new[p].keys():
+            if any(old[p][k].get(f) != new[p][k].get(f) for f in ("class", "verdict", "tag")):
+                g.setdefault((k, "changed"), []).append(p)
+    rows = []
+    for (k, ch), ps in g.items():
+        p0 = ps[0]
+        o, n = old[p0].get(k), new[p0].get(k)
+        rows.append((ch, k, ps, o, n))
+    rows.sort(key=lambda x: ({"removed": 0, "changed": 1, "added": 2}[x[0]], x[1]))
+    cnt = {c: sum(1 for x in rows if x[0] == c) for c in ("removed", "changed", "added")}
+    out = ["", "## Changes from run 7", "",
+           f"Pairs against `out_run7/` (run 7, aa7614d), per pose, collapsed over poses: {cnt['removed']} removed, {cnt['changed']} changed in "
+           f"class, verdict or tag, {cnt['added']} added. Run 7 and Rebuild give class, verdict, tag and distance at the first listed pose.", "",
+           "| Poses | Pair | Change | Run 7 | Rebuild | Note |", "|---|---|---|---|---|---|"]
+    for ch, k, ps, o, n in rows:
+        pz = "all" if len(ps) == 5 else ", ".join(ps)
+        out.append(f"| {pz} | {k[0]} / {k[1]} | {ch} | {_summ(o)} | {_summ(n)} | {change_note(k, ch, ps, o, n, new_ids, design_ids)} |")
+    return out
 
 
 if __name__ == "__main__":

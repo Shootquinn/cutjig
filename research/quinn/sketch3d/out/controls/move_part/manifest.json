@@ -1,5 +1,5 @@
 {
- "head_sha": "987ffe409526c623baa6d65fac4f0336cab99e0e",
+ "head_sha": "07ccf8a61ded58834ef8740af11cf431e2a65376",
  "inputs": {
   "params.yaml": "9469288a75c2dc57536e2a37f4e18db32e5da2a10d3bf8139cedfe006811c7b7",
   "docs/sketches/proposed_params.yaml": "91ed528bf7135340313d9ea601db267c7c490a423ee9afbad256888853be9d75",
@@ -14,7 +14,7 @@
   "docs/sketches/s1_spec.yaml": "c00ef857d344fb6402fcd827413d1fa0ab32181ac3175fb10f8d083e9b1c75db",
   "docs/sketches/s1_checks_r16.json": "be5e2916c73031c117bcfcbe2fd22c9fbe04da15f27ff1df50fe8cdecb77d853"
  },
- "unique_id_count": 218,
+ "unique_id_count": 237,
  "poses": [
   "load",
   "start",
@@ -47,7 +47,7 @@
      0,
      0,
      1,
-     100.0
+     88.0
     ],
     [
      0,
@@ -77,7 +77,7 @@
      0,
      0,
      1,
-     109.09000000000003
+     97.09000000000003
     ],
     [
      0,
@@ -107,7 +107,7 @@
      0,
      0,
      1,
-     100.0
+     88.0
     ],
     [
      0,
@@ -137,7 +137,7 @@
      0,
      0,
      1,
-     157.09000010000003
+     145.09000010000003
     ],
     [
      0,
@@ -150,6 +150,97 @@
   }
  },
  "control": "move_part",
- "run_seconds": 22.1,
- "sentinel": "SKETCH3D BUILD COMPLETE"
+ "run_seconds": 27.1,
+ "sentinel": "SKETCH3D BUILD COMPLETE",
+ "overlay_12_3": {
+  "path": "research/quinn/sketch3d/proposed_overlay_12.3.yaml",
+  "sha256": "ac76d3ce75f719269c5bcdcf5f8fc572a7bc00d9fdfced1b12da0028b8d7e3ba",
+  "keys_changed": [
+   "base.plate_thickness",
+   "collet.core_stop_z",
+   "frame_upper.member_length_rail",
+   "frame_upper.top_tie_z",
+   "guide.block_length_listing",
+   "guide.carriage_separation",
+   "guide.k_carriage_radial",
+   "guide.k_flexure",
+   "guide.k_frame_ring",
+   "guide.k_frame_stab",
+   "guide.k_rail_mount",
+   "guide.k_ring_ear",
+   "guide.k_stab_ear",
+   "guide.k_stab_pitch",
+   "guide.k_stab_post",
+   "guide.kit_rail_length",
+   "guide.path_factor",
+   "guide.rail_length",
+   "guide.ring_bracket_offset",
+   "guide.stab_block_count",
+   "guide.stab_block_pitch",
+   "guide.stab_bracket_offset",
+   "guide.stab_carriage_span",
+   "guide.stab_joint_krot",
+   "guide.stab_lower_block_offset",
+   "guide.stab_plate_krot",
+   "guide.stab_post_length",
+   "guide.stab_section_inertia",
+   "guide.stab_top_length",
+   "guide.stiffness_ring_frame",
+   "guide.stiffness_stabilizer_frame",
+   "guide.stroke",
+   "hanger.residual_stiffness_min",
+   "icd.datum_a",
+   "icd.floor_above_datum_a",
+   "icd.stop_height",
+   "jackscrew.anchor_bearing_z",
+   "jackscrew.anchor_z",
+   "jackscrew.guide_bearing_z",
+   "jackscrew.thread_start_z",
+   "jackscrew.top_guide_z",
+   "link.angle",
+   "link.count",
+   "link.form",
+   "link.length",
+   "link.mass",
+   "link.radius",
+   "link.rod_d",
+   "loadcell.carrier_bolt_z",
+   "loadcell.cell_z",
+   "loadcell.clamp_bolt_z",
+   "loadcell.foot_z",
+   "loadcell.seat_leg_z",
+   "loadcell.seat_shelf_z",
+   "loadcell.web_z_top",
+   "receiver.shoulder_z",
+   "receiver_seat.form",
+   "receiver_seat.material",
+   "receiver_seat.size_y",
+   "receiver_seat.spigot_hole_dia",
+   "receiver_seat.thickness",
+   "stab_bracket.ear_root_s",
+   "stab_bracket.ear_root_t",
+   "stab_bracket.ear_thickness",
+   "stab_bracket.form",
+   "stab_bracket.mass",
+   "stab_bracket.plate_thickness",
+   "stab_bracket.post_t_outer",
+   "stab_bracket.tube",
+   "stab_bracket.wall",
+   "stabilizer.stiffness_min",
+   "stop.collar_top_z",
+   "stop.collar_top_z_min",
+   "stop.height_range",
+   "stop.height_z",
+   "stop.start_z",
+   "tray.z_max_jig",
+   "tray.z_min_jig",
+   "upper.park_stroke",
+   "upper.park_z",
+   "upper.travel_max"
+  ]
+ },
+ "design_12_3": {
+  "path": "research/quinn/sketch3d/design_12.3.yaml",
+  "sha256": "e0dddc2222a66f81b4033a7f1e0811cecb3ec96dad72a71881e5f3a1a729f199"
+ }
 }

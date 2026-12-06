@@ -1,0 +1,1841 @@
+# Step 12.3 design rows (The Engineer, 2026-12-06): spec-row schema plus sketch, role, rail, deleted.
+# Dimensions are expressions over params + proposed + proposed_overlay_12.3.yaml. Script: research/quinn/cr_scratch/step12.3_build/make_layer.py
+receiver_seat:
+  option: B
+  seat_id: receiver_seat
+  ruled_by: human (gate, Detail 12.3 item 3 R1)
+  date: '2026-12-06'
+  source: gate ruling (human, 2026-12-06) item 4; Design Notes 26 R1; research/quinn/cr_scratch/step12.3_systems_engineer.md section 3 option B
+rows:
+- id: rail_a
+  sketch: s6
+  role: rail
+  name: guide rail
+  shape: HGR15 cut to guide.rail_length 850 from the 1200 kit rail (hole ends 35 / 35 on the 60 pitch), column a rail-side face as run 7; top at park + top stop + half block + margin; bottom 10 above descent_arm_a;
+    carries carriage_a and stab_carriage_a
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - guide.rail_width
+  - guide.rail_height
+  - guide.carriage_length
+  - guide.rail_end_margin
+  - guide.rail_side
+  - jackscrew.top_stop_overtravel
+  - profile.width
+  - frame_upper.radius
+  - jackscrew.angle
+  - ring.position_above_tip
+  - ring.thickness
+  - guide.rail_length
+  z_rule:
+    z_min: park_tip + ring.position_above_tip + ring.thickness / 2 + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin - guide.rail_length
+    z_max: park_tip + ring.position_above_tip + ring.thickness / 2 + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: stab_carriage_a
+    class: N
+    g_min: null
+    source: 'design 12.3 R1: block wraps the rail (as carriage / rail N)'
+  place:
+    r_in: sqrt(frame_upper.radius * frame_upper.radius + (profile.width / 2 + guide.rail_height / 2) * (profile.width / 2 + guide.rail_height / 2)) - guide.rail_width / 2
+    r_out: sqrt(frame_upper.radius * frame_upper.radius + (profile.width / 2 + guide.rail_height / 2) * (profile.width / 2 + guide.rail_height / 2)) + guide.rail_width / 2
+    theta: jackscrew.angle[1] + atand((profile.width / 2 + guide.rail_height / 2) / frame_upper.radius)
+    half_width: guide.rail_height / 2
+    footprint: radial
+    rot: -atand((profile.width / 2 + guide.rail_height / 2) / frame_upper.radius)
+- id: stab_carriage_a
+  sketch: s6
+  role: stab_carriage
+  name: stabilizer carriage (two blocks)
+  shape: two HGH15CA blocks in tandem on rail_a, end to end (pitch guide.stab_block_pitch); pair centre guide.stab_bracket_offset above the stabilizer mid-plane; carries stab_plate_a; moves with the stabilizer
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - guide.carriage_width
+  - guide.carriage_length
+  - guide.carriage_height
+  - guide.carriage_h1
+  - guide.rail_side
+  - profile.width
+  - frame_upper.radius
+  - jackscrew.angle
+  - ring.thickness
+  - guide.stab_bracket_offset
+  - guide.stab_carriage_span
+  - stabilizer.position_above_tip
+  - jackscrew.angle
+  - guide.rail_side
+  - frame_upper.radius
+  - stab_bracket.tube
+  - guide.stab_block_count
+  - guide.stab_block_pitch
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + guide.stab_bracket_offset - guide.stab_carriage_span / 2
+    z_max: tip + stabilizer.position_above_tip + guide.stab_bracket_offset + guide.stab_carriage_span / 2
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: rail_a
+    class: N
+    g_min: null
+    source: 'design 12.3 R1: block wraps the rail'
+  - id: stab_plate_a
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: plate on the block top faces'
+  - id: frame_upper_a
+    class: G
+    g_min: 4.3
+    source: 'design 12.3 R1: block body 4.3 over the column face, as carriage_*'
+  - id: carriage_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: lift carriage above on the same rail'
+  place:
+    r_in: sqrt(frame_upper.radius * frame_upper.radius + (profile.width / 2 + (guide.carriage_h1 + guide.carriage_height) / 2) * (profile.width / 2 + (guide.carriage_h1 + guide.carriage_height) / 2)) -
+      guide.carriage_width / 2
+    r_out: sqrt(frame_upper.radius * frame_upper.radius + (profile.width / 2 + (guide.carriage_h1 + guide.carriage_height) / 2) * (profile.width / 2 + (guide.carriage_h1 + guide.carriage_height) / 2)) +
+      guide.carriage_width / 2
+    theta: jackscrew.angle[1] + atand((profile.width / 2 + (guide.carriage_h1 + guide.carriage_height) / 2) / frame_upper.radius)
+    half_width: (guide.carriage_height - guide.carriage_h1) / 2
+    footprint: radial
+    rot: -atand((profile.width / 2 + (guide.carriage_h1 + guide.carriage_height) / 2) / frame_upper.radius)
+  rail: rail_a
+- id: stab_plate_a
+  sketch: s6
+  role: bracket
+  name: stabilizer carriage plate
+  shape: steel plate 10 thick on both block top faces, 8 x M4 12.9; two M6 to the top member
+  kind: plate
+  axis: null
+  projection: rectangle
+  keys:
+  - guide.stab_bracket_offset
+  - guide.stab_carriage_span
+  - stabilizer.position_above_tip
+  - jackscrew.angle
+  - guide.rail_side
+  - frame_upper.radius
+  - stab_bracket.tube
+  - stabilizer.ring_thickness
+  - stab_bracket.plate_thickness
+  - stab_bracket.ear_thickness
+  - stab_bracket.post_t_outer
+  - profile.width
+  - guide.carriage_height
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + guide.stab_bracket_offset - guide.stab_carriage_span / 2
+    z_max: tip + stabilizer.position_above_tip + guide.stab_bracket_offset + guide.stab_carriage_span / 2
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: stab_carriage_a
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: plate on the blocks'
+  - id: stab_top_a
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: bolted end plate'
+  - id: rail_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: plate over the rail'
+  - id: frame_upper_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: plate beside the column'
+  plan_poly:
+  - - - (frame_upper.radius - stab_bracket.tube / 2) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (profile.width / 2 + guide.carriage_height) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - stab_bracket.tube / 2) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (profile.width / 2 + guide.carriage_height) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (profile.width / 2 + guide.carriage_height) * sind(jackscrew.angle[1])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (profile.width / 2 + guide.carriage_height) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * sind(jackscrew.angle[1])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius - stab_bracket.tube / 2) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - stab_bracket.tube / 2) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * cosd(jackscrew.angle[1])
+- id: stab_top_a
+  sketch: s6
+  role: bracket
+  name: stabilizer bracket top member
+  shape: SHS 50 x 50 x 3 along t from the plate to over the post, at the block-pair height; bolted end plates
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - guide.stab_bracket_offset
+  - guide.stab_carriage_span
+  - stabilizer.position_above_tip
+  - jackscrew.angle
+  - guide.rail_side
+  - frame_upper.radius
+  - stab_bracket.tube
+  - stabilizer.ring_thickness
+  - stab_bracket.plate_thickness
+  - stab_bracket.ear_thickness
+  - stab_bracket.post_t_outer
+  - profile.width
+  - guide.carriage_height
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + guide.stab_bracket_offset - stab_bracket.tube / 2
+    z_max: tip + stabilizer.position_above_tip + guide.stab_bracket_offset + stab_bracket.tube / 2
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: stab_plate_a
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: bolted end plate'
+  - id: stab_post_a
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: post under the top member'
+  - id: descent_arm
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: descent arm below'
+  - id: descent_stop_post
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: descent post inboard'
+  - id: descent_stop
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: descent pad inboard'
+  plan_poly:
+  - - - (frame_upper.radius - stab_bracket.tube / 2) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - stab_bracket.tube / 2) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * sind(jackscrew.angle[1])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (stab_bracket.post_t_outer) * sind(jackscrew.angle[1])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (stab_bracket.post_t_outer) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius - stab_bracket.tube / 2) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (stab_bracket.post_t_outer) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - stab_bracket.tube / 2) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (stab_bracket.post_t_outer) * cosd(jackscrew.angle[1])
+- id: stab_post_a
+  sketch: s6
+  role: bracket
+  name: stabilizer bracket post
+  shape: SHS 50 x 50 x 3 vertical, outboard of the descent stop, ear top to the top member; bolted end plates
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - guide.stab_bracket_offset
+  - guide.stab_carriage_span
+  - stabilizer.position_above_tip
+  - jackscrew.angle
+  - guide.rail_side
+  - frame_upper.radius
+  - stab_bracket.tube
+  - stabilizer.ring_thickness
+  - stab_bracket.plate_thickness
+  - stab_bracket.ear_thickness
+  - stab_bracket.post_t_outer
+  - profile.width
+  - guide.carriage_height
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stab_bracket.ear_thickness
+    z_max: tip + stabilizer.position_above_tip + guide.stab_bracket_offset - stab_bracket.tube / 2
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: stab_top_a
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: post under the top member'
+  - id: stab_ear_a
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: post on the ear arm'
+  - id: descent_arm
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: post beside the descent arm'
+  - id: descent_stop_post
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: post outboard of the descent post'
+  - id: descent_stop
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: post outboard of the pad'
+  plan_poly:
+  - - - (frame_upper.radius - stab_bracket.tube / 2) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (stab_bracket.post_t_outer - stab_bracket.tube) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - stab_bracket.tube / 2) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (stab_bracket.post_t_outer - stab_bracket.tube) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (stab_bracket.post_t_outer - stab_bracket.tube) * sind(jackscrew.angle[1])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (stab_bracket.post_t_outer - stab_bracket.tube) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (stab_bracket.post_t_outer) * sind(jackscrew.angle[1])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (stab_bracket.post_t_outer) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius - stab_bracket.tube / 2) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (stab_bracket.post_t_outer) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - stab_bracket.tube / 2) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (stab_bracket.post_t_outer) * cosd(jackscrew.angle[1])
+- id: stab_ear_a
+  sketch: s6
+  role: bracket
+  name: stabilizer ear
+  shape: 'steel plate 15 thick, two pieces: root on the stabilizer top (two-blade radial flexure under the root, not drawn), arm out under the post; clear of the rollers and the lift train'
+  kind: plate
+  axis: null
+  projection: rectangle
+  keys:
+  - guide.stab_bracket_offset
+  - guide.stab_carriage_span
+  - stabilizer.position_above_tip
+  - jackscrew.angle
+  - guide.rail_side
+  - frame_upper.radius
+  - stab_bracket.tube
+  - stabilizer.ring_thickness
+  - stab_bracket.plate_thickness
+  - stab_bracket.ear_thickness
+  - stab_bracket.post_t_outer
+  - profile.width
+  - guide.carriage_height
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2
+    z_max: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stab_bracket.ear_thickness
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: stab_post_a
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: post on the ear arm'
+  - id: stabilizer_ring
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: ear root on the stabilizer top (flexure)'
+  - id: roller_carrier_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: roller carrier beside the ear root'
+  plan_poly:
+  - - - (stab_bracket.ear_root_s[0]) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (stab_bracket.ear_root_t[0]) * sind(jackscrew.angle[1])
+      - (stab_bracket.ear_root_s[0]) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (stab_bracket.ear_root_t[0]) * cosd(jackscrew.angle[1])
+    - - (stab_bracket.ear_root_s[1]) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (stab_bracket.ear_root_t[0]) * sind(jackscrew.angle[1])
+      - (stab_bracket.ear_root_s[1]) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (stab_bracket.ear_root_t[0]) * cosd(jackscrew.angle[1])
+    - - (stab_bracket.ear_root_s[1]) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (stab_bracket.ear_root_t[1]) * sind(jackscrew.angle[1])
+      - (stab_bracket.ear_root_s[1]) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (stab_bracket.ear_root_t[1]) * cosd(jackscrew.angle[1])
+    - - (stab_bracket.ear_root_s[0]) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (stab_bracket.ear_root_t[1]) * sind(jackscrew.angle[1])
+      - (stab_bracket.ear_root_s[0]) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (stab_bracket.ear_root_t[1]) * cosd(jackscrew.angle[1])
+  - - - (stab_bracket.ear_root_s[1]) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (stab_bracket.post_t_outer - stab_bracket.tube) * sind(jackscrew.angle[1])
+      - (stab_bracket.ear_root_s[1]) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (stab_bracket.post_t_outer - stab_bracket.tube) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (stab_bracket.post_t_outer - stab_bracket.tube) * sind(jackscrew.angle[1])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (stab_bracket.post_t_outer - stab_bracket.tube) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (stab_bracket.post_t_outer) * sind(jackscrew.angle[1])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (stab_bracket.post_t_outer) * cosd(jackscrew.angle[1])
+    - - (stab_bracket.ear_root_s[1]) * cosd(jackscrew.angle[1]) - guide.rail_side[1] * (stab_bracket.post_t_outer) * sind(jackscrew.angle[1])
+      - (stab_bracket.ear_root_s[1]) * sind(jackscrew.angle[1]) + guide.rail_side[1] * (stab_bracket.post_t_outer) * cosd(jackscrew.angle[1])
+- id: descent_arm
+  sketch: s6
+  role: other
+  name: descent-stop arm
+  shape: 'descent-stop arm, steel flat bar 40 x 20 in two pieces in member-a coordinates: a cleat on the member a counter-clockwise face (s frame_upper.radius, t 30 to t_c - 10) and an arm parallel to the
+    member radial at t_c 90.96 from s 264 to the post, 965.64 to 985.64 z_A (10 below the rail-a bottom end); carries the post at theta 176; carrier foot loadcell_foot_a 10.14 below the arm (plan 8.96;
+    Designer 2.L L0 2 (5)); the stub arm bracket_anchor_a is replaced by the carrier (Design Note 48) (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer P2 re-check N1) | 12.3 R1: z held
+    10 under the cut rail bottom (run-7 height + 1.40), not tied to the raised capture_end (Sean-owned change)'
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - frame_upper.stop_pad_theta
+  - frame_upper.stop_pad_r_in
+  - frame_upper.stop_pad_r_out
+  - frame_upper.descent_arm_width
+  - frame_upper.descent_arm_thickness
+  - frame_upper.descent_arm_gap
+  - guide.carriage_length
+  - guide.rail_end_margin
+  - ring.thickness
+  - ring.position_above_tip
+  - jackscrew.angle
+  - guide.rail_length
+  z_rule:
+    z_min: park_tip + ring.position_above_tip + ring.thickness / 2 + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin - guide.rail_length - frame_upper.descent_arm_gap -
+      frame_upper.descent_arm_thickness
+    z_max: park_tip + ring.position_above_tip + ring.thickness / 2 + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin - guide.rail_length - frame_upper.descent_arm_gap
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours: []
+  plan_poly:
+  - strip:
+      from:
+      - (frame_upper.radius) * cosd(jackscrew.angle[1]) - (profile.width / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius) * sind(jackscrew.angle[1]) + (profile.width / 2) * cosd(jackscrew.angle[1])
+      to:
+      - (frame_upper.radius) * cosd(jackscrew.angle[1]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(frame_upper.stop_pad_theta - jackscrew.angle[1]) - frame_upper.descent_arm_width
+        / 2 + 10) * sind(jackscrew.angle[1])
+      - (frame_upper.radius) * sind(jackscrew.angle[1]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(frame_upper.stop_pad_theta - jackscrew.angle[1]) - frame_upper.descent_arm_width
+        / 2 + 10) * cosd(jackscrew.angle[1])
+      half_width: frame_upper.descent_arm_width / 2
+  - strip:
+      from:
+      - (frame_upper.radius + profile.width / 2 - 10) * cosd(jackscrew.angle[1]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(frame_upper.stop_pad_theta - jackscrew.angle[1]))
+        * sind(jackscrew.angle[1])
+      - (frame_upper.radius + profile.width / 2 - 10) * sind(jackscrew.angle[1]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(frame_upper.stop_pad_theta - jackscrew.angle[1]))
+        * cosd(jackscrew.angle[1])
+      to:
+      - (frame_upper.stop_pad_r_in * cosd(frame_upper.stop_pad_theta - jackscrew.angle[1]) - 6) * cosd(jackscrew.angle[1]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(frame_upper.stop_pad_theta
+        - jackscrew.angle[1])) * sind(jackscrew.angle[1])
+      - (frame_upper.stop_pad_r_in * cosd(frame_upper.stop_pad_theta - jackscrew.angle[1]) - 6) * sind(jackscrew.angle[1]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(frame_upper.stop_pad_theta
+        - jackscrew.angle[1])) * cosd(jackscrew.angle[1])
+      half_width: frame_upper.descent_arm_width / 2
+- id: descent_stop_post
+  sketch: s6
+  role: other
+  name: descent-stop post
+  shape: 'descent-stop post, r 200 to 215 x 40 under the pad (same plan footprint, hidden by it) (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer P2 re-check N1) | 12.3 R1: post from
+    the arm top up to the pad raised with capture_end (+175.00) (Sean-owned change)'
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.stop_pad_r_in
+  - frame_upper.stop_pad_r_out
+  - frame_upper.stop_pad_width
+  - stop.pad_thickness
+  - ring.position_above_tip
+  - ring.thickness
+  - guide.carriage_length
+  - guide.rail_end_margin
+  - frame_upper.descent_arm_gap
+  - frame_upper.stop_pad_theta
+  - guide.rail_length
+  z_rule:
+    z_min: park_tip + ring.position_above_tip + ring.thickness / 2 + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin - guide.rail_length - frame_upper.descent_arm_gap
+    z_max: ring_bottom_low - stop.pad_thickness
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours: []
+  place:
+    r_in: frame_upper.stop_pad_r_in
+    r_out: frame_upper.stop_pad_r_out
+    theta: frame_upper.stop_pad_theta
+    half_width: frame_upper.stop_pad_width / 2
+    footprint: radial
+- id: rail_b
+  sketch: s6
+  role: rail
+  name: guide rail
+  shape: HGR15 cut to guide.rail_length 850 from the 1200 kit rail (hole ends 35 / 35 on the 60 pitch), column b rail-side face as run 7; top at park + top stop + half block + margin; bottom 10 above descent_arm_b;
+    carries carriage_b and stab_carriage_b
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - guide.rail_width
+  - guide.rail_height
+  - guide.carriage_length
+  - guide.rail_end_margin
+  - guide.rail_side
+  - jackscrew.top_stop_overtravel
+  - profile.width
+  - frame_upper.radius
+  - jackscrew.angle
+  - ring.position_above_tip
+  - ring.thickness
+  - guide.rail_length
+  z_rule:
+    z_min: park_tip + ring.position_above_tip + ring.thickness / 2 + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin - guide.rail_length
+    z_max: park_tip + ring.position_above_tip + ring.thickness / 2 + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: stab_carriage_b
+    class: N
+    g_min: null
+    source: 'design 12.3 R1: block wraps the rail (as carriage / rail N)'
+  place:
+    r_in: sqrt(frame_upper.radius * frame_upper.radius + (profile.width / 2 + guide.rail_height / 2) * (profile.width / 2 + guide.rail_height / 2)) - guide.rail_width / 2
+    r_out: sqrt(frame_upper.radius * frame_upper.radius + (profile.width / 2 + guide.rail_height / 2) * (profile.width / 2 + guide.rail_height / 2)) + guide.rail_width / 2
+    theta: jackscrew.angle[0] - atand((profile.width / 2 + guide.rail_height / 2) / frame_upper.radius)
+    half_width: guide.rail_height / 2
+    footprint: radial
+    rot: atand((profile.width / 2 + guide.rail_height / 2) / frame_upper.radius)
+- id: stab_carriage_b
+  sketch: s6
+  role: stab_carriage
+  name: stabilizer carriage (two blocks)
+  shape: two HGH15CA blocks in tandem on rail_b, end to end (pitch guide.stab_block_pitch); pair centre guide.stab_bracket_offset above the stabilizer mid-plane; carries stab_plate_b; moves with the stabilizer
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - guide.carriage_width
+  - guide.carriage_length
+  - guide.carriage_height
+  - guide.carriage_h1
+  - guide.rail_side
+  - profile.width
+  - frame_upper.radius
+  - jackscrew.angle
+  - ring.thickness
+  - guide.stab_bracket_offset
+  - guide.stab_carriage_span
+  - stabilizer.position_above_tip
+  - jackscrew.angle
+  - guide.rail_side
+  - frame_upper.radius
+  - stab_bracket.tube
+  - guide.stab_block_count
+  - guide.stab_block_pitch
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + guide.stab_bracket_offset - guide.stab_carriage_span / 2
+    z_max: tip + stabilizer.position_above_tip + guide.stab_bracket_offset + guide.stab_carriage_span / 2
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: rail_b
+    class: N
+    g_min: null
+    source: 'design 12.3 R1: block wraps the rail'
+  - id: stab_plate_b
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: plate on the block top faces'
+  - id: frame_upper_b
+    class: G
+    g_min: 4.3
+    source: 'design 12.3 R1: block body 4.3 over the column face, as carriage_*'
+  - id: carriage_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: lift carriage above on the same rail'
+  place:
+    r_in: sqrt(frame_upper.radius * frame_upper.radius + (profile.width / 2 + (guide.carriage_h1 + guide.carriage_height) / 2) * (profile.width / 2 + (guide.carriage_h1 + guide.carriage_height) / 2)) -
+      guide.carriage_width / 2
+    r_out: sqrt(frame_upper.radius * frame_upper.radius + (profile.width / 2 + (guide.carriage_h1 + guide.carriage_height) / 2) * (profile.width / 2 + (guide.carriage_h1 + guide.carriage_height) / 2)) +
+      guide.carriage_width / 2
+    theta: jackscrew.angle[0] - atand((profile.width / 2 + (guide.carriage_h1 + guide.carriage_height) / 2) / frame_upper.radius)
+    half_width: (guide.carriage_height - guide.carriage_h1) / 2
+    footprint: radial
+    rot: atand((profile.width / 2 + (guide.carriage_h1 + guide.carriage_height) / 2) / frame_upper.radius)
+  rail: rail_b
+- id: stab_plate_b
+  sketch: s6
+  role: bracket
+  name: stabilizer carriage plate
+  shape: steel plate 10 thick on both block top faces, 8 x M4 12.9; two M6 to the top member
+  kind: plate
+  axis: null
+  projection: rectangle
+  keys:
+  - guide.stab_bracket_offset
+  - guide.stab_carriage_span
+  - stabilizer.position_above_tip
+  - jackscrew.angle
+  - guide.rail_side
+  - frame_upper.radius
+  - stab_bracket.tube
+  - stabilizer.ring_thickness
+  - stab_bracket.plate_thickness
+  - stab_bracket.ear_thickness
+  - stab_bracket.post_t_outer
+  - profile.width
+  - guide.carriage_height
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + guide.stab_bracket_offset - guide.stab_carriage_span / 2
+    z_max: tip + stabilizer.position_above_tip + guide.stab_bracket_offset + guide.stab_carriage_span / 2
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: stab_carriage_b
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: plate on the blocks'
+  - id: stab_top_b
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: bolted end plate'
+  - id: rail_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: plate over the rail'
+  - id: frame_upper_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: plate beside the column'
+  plan_poly:
+  - - - (frame_upper.radius - stab_bracket.tube / 2) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (profile.width / 2 + guide.carriage_height) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - stab_bracket.tube / 2) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (profile.width / 2 + guide.carriage_height) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (profile.width / 2 + guide.carriage_height) * sind(jackscrew.angle[0])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (profile.width / 2 + guide.carriage_height) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * sind(jackscrew.angle[0])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius - stab_bracket.tube / 2) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - stab_bracket.tube / 2) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * cosd(jackscrew.angle[0])
+- id: stab_top_b
+  sketch: s6
+  role: bracket
+  name: stabilizer bracket top member
+  shape: SHS 50 x 50 x 3 along t from the plate to over the post, at the block-pair height; bolted end plates
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - guide.stab_bracket_offset
+  - guide.stab_carriage_span
+  - stabilizer.position_above_tip
+  - jackscrew.angle
+  - guide.rail_side
+  - frame_upper.radius
+  - stab_bracket.tube
+  - stabilizer.ring_thickness
+  - stab_bracket.plate_thickness
+  - stab_bracket.ear_thickness
+  - stab_bracket.post_t_outer
+  - profile.width
+  - guide.carriage_height
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + guide.stab_bracket_offset - stab_bracket.tube / 2
+    z_max: tip + stabilizer.position_above_tip + guide.stab_bracket_offset + stab_bracket.tube / 2
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: stab_plate_b
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: bolted end plate'
+  - id: stab_post_b
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: post under the top member'
+  - id: descent_arm_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: descent arm below'
+  - id: descent_stop_post_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: descent post inboard'
+  - id: descent_stop_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: descent pad inboard'
+  plan_poly:
+  - - - (frame_upper.radius - stab_bracket.tube / 2) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - stab_bracket.tube / 2) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * sind(jackscrew.angle[0])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (stab_bracket.post_t_outer) * sind(jackscrew.angle[0])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (stab_bracket.post_t_outer) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius - stab_bracket.tube / 2) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (stab_bracket.post_t_outer) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - stab_bracket.tube / 2) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (stab_bracket.post_t_outer) * cosd(jackscrew.angle[0])
+- id: stab_post_b
+  sketch: s6
+  role: bracket
+  name: stabilizer bracket post
+  shape: SHS 50 x 50 x 3 vertical, outboard of the descent stop, ear top to the top member; bolted end plates
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - guide.stab_bracket_offset
+  - guide.stab_carriage_span
+  - stabilizer.position_above_tip
+  - jackscrew.angle
+  - guide.rail_side
+  - frame_upper.radius
+  - stab_bracket.tube
+  - stabilizer.ring_thickness
+  - stab_bracket.plate_thickness
+  - stab_bracket.ear_thickness
+  - stab_bracket.post_t_outer
+  - profile.width
+  - guide.carriage_height
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stab_bracket.ear_thickness
+    z_max: tip + stabilizer.position_above_tip + guide.stab_bracket_offset - stab_bracket.tube / 2
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: stab_top_b
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: post under the top member'
+  - id: stab_ear_b
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: post on the ear arm'
+  - id: descent_arm_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: post beside the descent arm'
+  - id: descent_stop_post_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: post outboard of the descent post'
+  - id: descent_stop_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: post outboard of the pad'
+  plan_poly:
+  - - - (frame_upper.radius - stab_bracket.tube / 2) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (stab_bracket.post_t_outer - stab_bracket.tube) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - stab_bracket.tube / 2) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (stab_bracket.post_t_outer - stab_bracket.tube) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (stab_bracket.post_t_outer - stab_bracket.tube) * sind(jackscrew.angle[0])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (stab_bracket.post_t_outer - stab_bracket.tube) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (stab_bracket.post_t_outer) * sind(jackscrew.angle[0])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (stab_bracket.post_t_outer) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius - stab_bracket.tube / 2) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (stab_bracket.post_t_outer) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - stab_bracket.tube / 2) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (stab_bracket.post_t_outer) * cosd(jackscrew.angle[0])
+- id: stab_ear_b
+  sketch: s6
+  role: bracket
+  name: stabilizer ear
+  shape: 'steel plate 15 thick, two pieces: root on the stabilizer top (two-blade radial flexure under the root, not drawn), arm out under the post; clear of the rollers and the lift train'
+  kind: plate
+  axis: null
+  projection: rectangle
+  keys:
+  - guide.stab_bracket_offset
+  - guide.stab_carriage_span
+  - stabilizer.position_above_tip
+  - jackscrew.angle
+  - guide.rail_side
+  - frame_upper.radius
+  - stab_bracket.tube
+  - stabilizer.ring_thickness
+  - stab_bracket.plate_thickness
+  - stab_bracket.ear_thickness
+  - stab_bracket.post_t_outer
+  - profile.width
+  - guide.carriage_height
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2
+    z_max: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stab_bracket.ear_thickness
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: stab_post_b
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: post on the ear arm'
+  - id: stabilizer_ring
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: ear root on the stabilizer top (flexure)'
+  - id: roller_carrier_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: roller carrier beside the ear root'
+  plan_poly:
+  - - - (stab_bracket.ear_root_s[0]) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (stab_bracket.ear_root_t[0]) * sind(jackscrew.angle[0])
+      - (stab_bracket.ear_root_s[0]) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (stab_bracket.ear_root_t[0]) * cosd(jackscrew.angle[0])
+    - - (stab_bracket.ear_root_s[1]) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (stab_bracket.ear_root_t[0]) * sind(jackscrew.angle[0])
+      - (stab_bracket.ear_root_s[1]) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (stab_bracket.ear_root_t[0]) * cosd(jackscrew.angle[0])
+    - - (stab_bracket.ear_root_s[1]) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (stab_bracket.ear_root_t[1]) * sind(jackscrew.angle[0])
+      - (stab_bracket.ear_root_s[1]) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (stab_bracket.ear_root_t[1]) * cosd(jackscrew.angle[0])
+    - - (stab_bracket.ear_root_s[0]) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (stab_bracket.ear_root_t[1]) * sind(jackscrew.angle[0])
+      - (stab_bracket.ear_root_s[0]) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (stab_bracket.ear_root_t[1]) * cosd(jackscrew.angle[0])
+  - - - (stab_bracket.ear_root_s[1]) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (stab_bracket.post_t_outer - stab_bracket.tube) * sind(jackscrew.angle[0])
+      - (stab_bracket.ear_root_s[1]) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (stab_bracket.post_t_outer - stab_bracket.tube) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (stab_bracket.post_t_outer - stab_bracket.tube) * sind(jackscrew.angle[0])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (stab_bracket.post_t_outer - stab_bracket.tube) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (stab_bracket.post_t_outer) * sind(jackscrew.angle[0])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (stab_bracket.post_t_outer) * cosd(jackscrew.angle[0])
+    - - (stab_bracket.ear_root_s[1]) * cosd(jackscrew.angle[0]) - guide.rail_side[0] * (stab_bracket.post_t_outer) * sind(jackscrew.angle[0])
+      - (stab_bracket.ear_root_s[1]) * sind(jackscrew.angle[0]) + guide.rail_side[0] * (stab_bracket.post_t_outer) * cosd(jackscrew.angle[0])
+- id: descent_arm_b
+  sketch: s6
+  role: other
+  name: descent-stop arm
+  shape: 'descent-stop arm, steel flat bar 40 x 20 in two pieces in member-b coordinates: a cleat on the member b clockwise face (mirror of a, guide.rail_side -1) (s frame_upper.radius, t 30 to t_c - 10)
+    and an arm parallel to the member radial at t_c 90.96 from s 264 to the post, 965.64 to 985.64 z_A (10 below the rail-a bottom end); carries the post at theta 4; carrier foot loadcell_foot_b 10.14 below
+    the arm (plan 8.96; Designer 2.L L0 2 (5)); the stub arm bracket_anchor_b is replaced by the carrier (Design Note 48) (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer P2 re-check
+    N1) (member b set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1) | 12.3 R1: z held 10 under the cut rail bottom
+    (run-7 height + 1.40), not tied to the raised capture_end (Sean-owned change)'
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - descent.pad_theta
+  - frame_upper.stop_pad_r_in
+  - frame_upper.stop_pad_r_out
+  - frame_upper.descent_arm_width
+  - frame_upper.descent_arm_thickness
+  - frame_upper.descent_arm_gap
+  - guide.carriage_length
+  - guide.rail_end_margin
+  - ring.thickness
+  - ring.position_above_tip
+  - jackscrew.angle
+  - guide.rail_side
+  - guide.rail_length
+  z_rule:
+    z_min: park_tip + ring.position_above_tip + ring.thickness / 2 + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin - guide.rail_length - frame_upper.descent_arm_gap -
+      frame_upper.descent_arm_thickness
+    z_max: park_tip + ring.position_above_tip + ring.thickness / 2 + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin - guide.rail_length - frame_upper.descent_arm_gap
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours: []
+  plan_poly:
+  - strip:
+      from:
+      - (frame_upper.radius) * cosd(jackscrew.angle[0]) - (guide.rail_side[0] * profile.width / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius) * sind(jackscrew.angle[0]) + (guide.rail_side[0] * profile.width / 2) * cosd(jackscrew.angle[0])
+      to:
+      - (frame_upper.radius) * cosd(jackscrew.angle[0]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[0] - jackscrew.angle[0]) - guide.rail_side[0] * (frame_upper.descent_arm_width
+        / 2 - 10)) * sind(jackscrew.angle[0])
+      - (frame_upper.radius) * sind(jackscrew.angle[0]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[0] - jackscrew.angle[0]) - guide.rail_side[0] * (frame_upper.descent_arm_width
+        / 2 - 10)) * cosd(jackscrew.angle[0])
+      half_width: frame_upper.descent_arm_width / 2
+  - strip:
+      from:
+      - (frame_upper.radius + profile.width / 2 - 10) * cosd(jackscrew.angle[0]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[0] - jackscrew.angle[0])) * sind(jackscrew.angle[0])
+      - (frame_upper.radius + profile.width / 2 - 10) * sind(jackscrew.angle[0]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[0] - jackscrew.angle[0])) * cosd(jackscrew.angle[0])
+      to:
+      - (frame_upper.stop_pad_r_in * cosd(descent.pad_theta[0] - jackscrew.angle[0]) - 6) * cosd(jackscrew.angle[0]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[0]
+        - jackscrew.angle[0])) * sind(jackscrew.angle[0])
+      - (frame_upper.stop_pad_r_in * cosd(descent.pad_theta[0] - jackscrew.angle[0]) - 6) * sind(jackscrew.angle[0]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[0]
+        - jackscrew.angle[0])) * cosd(jackscrew.angle[0])
+      half_width: frame_upper.descent_arm_width / 2
+- id: descent_stop_post_b
+  sketch: s6
+  role: other
+  name: descent-stop post
+  shape: 'descent-stop post, r 200 to 215 x 40 under the pad (same plan footprint, hidden by it) (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer P2 re-check N1) (member b set, clone
+    of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1) | 12.3 R1: post from the arm top up to the pad raised with capture_end (+175.00)
+    (Sean-owned change)'
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.stop_pad_r_in
+  - frame_upper.stop_pad_r_out
+  - frame_upper.stop_pad_width
+  - stop.pad_thickness
+  - ring.position_above_tip
+  - ring.thickness
+  - guide.carriage_length
+  - guide.rail_end_margin
+  - frame_upper.descent_arm_gap
+  - descent.pad_theta
+  - guide.rail_length
+  z_rule:
+    z_min: park_tip + ring.position_above_tip + ring.thickness / 2 + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin - guide.rail_length - frame_upper.descent_arm_gap
+    z_max: ring_bottom_low - stop.pad_thickness
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours: []
+  place:
+    r_in: frame_upper.stop_pad_r_in
+    r_out: frame_upper.stop_pad_r_out
+    theta: descent.pad_theta[0]
+    half_width: frame_upper.stop_pad_width / 2
+    footprint: radial
+- id: rail_c
+  sketch: s6
+  role: rail
+  name: guide rail
+  shape: HGR15 cut to guide.rail_length 850 from the 1200 kit rail (hole ends 35 / 35 on the 60 pitch), column c rail-side face as run 7; top at park + top stop + half block + margin; bottom 10 above descent_arm_c;
+    carries carriage_c and stab_carriage_c
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - guide.rail_width
+  - guide.rail_height
+  - guide.carriage_length
+  - guide.rail_end_margin
+  - guide.rail_side
+  - jackscrew.top_stop_overtravel
+  - profile.width
+  - frame_upper.radius
+  - jackscrew.angle
+  - ring.position_above_tip
+  - ring.thickness
+  - guide.rail_length
+  z_rule:
+    z_min: park_tip + ring.position_above_tip + ring.thickness / 2 + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin - guide.rail_length
+    z_max: park_tip + ring.position_above_tip + ring.thickness / 2 + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: stab_carriage_c
+    class: N
+    g_min: null
+    source: 'design 12.3 R1: block wraps the rail (as carriage / rail N)'
+  place:
+    r_in: sqrt(frame_upper.radius * frame_upper.radius + (profile.width / 2 + guide.rail_height / 2) * (profile.width / 2 + guide.rail_height / 2)) - guide.rail_width / 2
+    r_out: sqrt(frame_upper.radius * frame_upper.radius + (profile.width / 2 + guide.rail_height / 2) * (profile.width / 2 + guide.rail_height / 2)) + guide.rail_width / 2
+    theta: jackscrew.angle[2] + atand((profile.width / 2 + guide.rail_height / 2) / frame_upper.radius)
+    half_width: guide.rail_height / 2
+    footprint: radial
+    rot: -atand((profile.width / 2 + guide.rail_height / 2) / frame_upper.radius)
+- id: stab_carriage_c
+  sketch: s6
+  role: stab_carriage
+  name: stabilizer carriage (two blocks)
+  shape: two HGH15CA blocks in tandem on rail_c, end to end (pitch guide.stab_block_pitch); pair centre guide.stab_bracket_offset above the stabilizer mid-plane; carries stab_plate_c; moves with the stabilizer
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - guide.carriage_width
+  - guide.carriage_length
+  - guide.carriage_height
+  - guide.carriage_h1
+  - guide.rail_side
+  - profile.width
+  - frame_upper.radius
+  - jackscrew.angle
+  - ring.thickness
+  - guide.stab_bracket_offset
+  - guide.stab_carriage_span
+  - stabilizer.position_above_tip
+  - jackscrew.angle
+  - guide.rail_side
+  - frame_upper.radius
+  - stab_bracket.tube
+  - guide.stab_block_count
+  - guide.stab_block_pitch
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + guide.stab_bracket_offset - guide.stab_carriage_span / 2
+    z_max: tip + stabilizer.position_above_tip + guide.stab_bracket_offset + guide.stab_carriage_span / 2
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: rail_c
+    class: N
+    g_min: null
+    source: 'design 12.3 R1: block wraps the rail'
+  - id: stab_plate_c
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: plate on the block top faces'
+  - id: frame_upper_c
+    class: G
+    g_min: 4.3
+    source: 'design 12.3 R1: block body 4.3 over the column face, as carriage_*'
+  - id: carriage_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: lift carriage above on the same rail'
+  place:
+    r_in: sqrt(frame_upper.radius * frame_upper.radius + (profile.width / 2 + (guide.carriage_h1 + guide.carriage_height) / 2) * (profile.width / 2 + (guide.carriage_h1 + guide.carriage_height) / 2)) -
+      guide.carriage_width / 2
+    r_out: sqrt(frame_upper.radius * frame_upper.radius + (profile.width / 2 + (guide.carriage_h1 + guide.carriage_height) / 2) * (profile.width / 2 + (guide.carriage_h1 + guide.carriage_height) / 2)) +
+      guide.carriage_width / 2
+    theta: jackscrew.angle[2] + atand((profile.width / 2 + (guide.carriage_h1 + guide.carriage_height) / 2) / frame_upper.radius)
+    half_width: (guide.carriage_height - guide.carriage_h1) / 2
+    footprint: radial
+    rot: -atand((profile.width / 2 + (guide.carriage_h1 + guide.carriage_height) / 2) / frame_upper.radius)
+  rail: rail_c
+- id: stab_plate_c
+  sketch: s6
+  role: bracket
+  name: stabilizer carriage plate
+  shape: steel plate 10 thick on both block top faces, 8 x M4 12.9; two M6 to the top member
+  kind: plate
+  axis: null
+  projection: rectangle
+  keys:
+  - guide.stab_bracket_offset
+  - guide.stab_carriage_span
+  - stabilizer.position_above_tip
+  - jackscrew.angle
+  - guide.rail_side
+  - frame_upper.radius
+  - stab_bracket.tube
+  - stabilizer.ring_thickness
+  - stab_bracket.plate_thickness
+  - stab_bracket.ear_thickness
+  - stab_bracket.post_t_outer
+  - profile.width
+  - guide.carriage_height
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + guide.stab_bracket_offset - guide.stab_carriage_span / 2
+    z_max: tip + stabilizer.position_above_tip + guide.stab_bracket_offset + guide.stab_carriage_span / 2
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: stab_carriage_c
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: plate on the blocks'
+  - id: stab_top_c
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: bolted end plate'
+  - id: rail_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: plate over the rail'
+  - id: frame_upper_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: plate beside the column'
+  plan_poly:
+  - - - (frame_upper.radius - stab_bracket.tube / 2) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (profile.width / 2 + guide.carriage_height) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - stab_bracket.tube / 2) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (profile.width / 2 + guide.carriage_height) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (profile.width / 2 + guide.carriage_height) * sind(jackscrew.angle[2])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (profile.width / 2 + guide.carriage_height) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * sind(jackscrew.angle[2])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius - stab_bracket.tube / 2) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - stab_bracket.tube / 2) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * cosd(jackscrew.angle[2])
+- id: stab_top_c
+  sketch: s6
+  role: bracket
+  name: stabilizer bracket top member
+  shape: SHS 50 x 50 x 3 along t from the plate to over the post, at the block-pair height; bolted end plates
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - guide.stab_bracket_offset
+  - guide.stab_carriage_span
+  - stabilizer.position_above_tip
+  - jackscrew.angle
+  - guide.rail_side
+  - frame_upper.radius
+  - stab_bracket.tube
+  - stabilizer.ring_thickness
+  - stab_bracket.plate_thickness
+  - stab_bracket.ear_thickness
+  - stab_bracket.post_t_outer
+  - profile.width
+  - guide.carriage_height
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + guide.stab_bracket_offset - stab_bracket.tube / 2
+    z_max: tip + stabilizer.position_above_tip + guide.stab_bracket_offset + stab_bracket.tube / 2
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: stab_plate_c
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: bolted end plate'
+  - id: stab_post_c
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: post under the top member'
+  - id: descent_arm_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: descent arm below'
+  - id: descent_stop_post_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: descent post inboard'
+  - id: descent_stop_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: descent pad inboard'
+  plan_poly:
+  - - - (frame_upper.radius - stab_bracket.tube / 2) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - stab_bracket.tube / 2) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * sind(jackscrew.angle[2])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (profile.width / 2 + guide.carriage_height + stab_bracket.plate_thickness) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (stab_bracket.post_t_outer) * sind(jackscrew.angle[2])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (stab_bracket.post_t_outer) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius - stab_bracket.tube / 2) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (stab_bracket.post_t_outer) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - stab_bracket.tube / 2) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (stab_bracket.post_t_outer) * cosd(jackscrew.angle[2])
+- id: stab_post_c
+  sketch: s6
+  role: bracket
+  name: stabilizer bracket post
+  shape: SHS 50 x 50 x 3 vertical, outboard of the descent stop, ear top to the top member; bolted end plates
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - guide.stab_bracket_offset
+  - guide.stab_carriage_span
+  - stabilizer.position_above_tip
+  - jackscrew.angle
+  - guide.rail_side
+  - frame_upper.radius
+  - stab_bracket.tube
+  - stabilizer.ring_thickness
+  - stab_bracket.plate_thickness
+  - stab_bracket.ear_thickness
+  - stab_bracket.post_t_outer
+  - profile.width
+  - guide.carriage_height
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stab_bracket.ear_thickness
+    z_max: tip + stabilizer.position_above_tip + guide.stab_bracket_offset - stab_bracket.tube / 2
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: stab_top_c
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: post under the top member'
+  - id: stab_ear_c
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: post on the ear arm'
+  - id: descent_arm_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: post beside the descent arm'
+  - id: descent_stop_post_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: post outboard of the descent post'
+  - id: descent_stop_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: post outboard of the pad'
+  plan_poly:
+  - - - (frame_upper.radius - stab_bracket.tube / 2) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (stab_bracket.post_t_outer - stab_bracket.tube) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - stab_bracket.tube / 2) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (stab_bracket.post_t_outer - stab_bracket.tube) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (stab_bracket.post_t_outer - stab_bracket.tube) * sind(jackscrew.angle[2])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (stab_bracket.post_t_outer - stab_bracket.tube) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (stab_bracket.post_t_outer) * sind(jackscrew.angle[2])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (stab_bracket.post_t_outer) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius - stab_bracket.tube / 2) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (stab_bracket.post_t_outer) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - stab_bracket.tube / 2) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (stab_bracket.post_t_outer) * cosd(jackscrew.angle[2])
+- id: stab_ear_c
+  sketch: s6
+  role: bracket
+  name: stabilizer ear
+  shape: 'steel plate 15 thick, two pieces: root on the stabilizer top (two-blade radial flexure under the root, not drawn), arm out under the post; clear of the rollers and the lift train'
+  kind: plate
+  axis: null
+  projection: rectangle
+  keys:
+  - guide.stab_bracket_offset
+  - guide.stab_carriage_span
+  - stabilizer.position_above_tip
+  - jackscrew.angle
+  - guide.rail_side
+  - frame_upper.radius
+  - stab_bracket.tube
+  - stabilizer.ring_thickness
+  - stab_bracket.plate_thickness
+  - stab_bracket.ear_thickness
+  - stab_bracket.post_t_outer
+  - profile.width
+  - guide.carriage_height
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2
+    z_max: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2 + stab_bracket.ear_thickness
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: stab_post_c
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: post on the ear arm'
+  - id: stabilizer_ring
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: ear root on the stabilizer top (flexure)'
+  - id: roller_carrier_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: roller carrier beside the ear root'
+  plan_poly:
+  - - - (stab_bracket.ear_root_s[0]) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (stab_bracket.ear_root_t[0]) * sind(jackscrew.angle[2])
+      - (stab_bracket.ear_root_s[0]) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (stab_bracket.ear_root_t[0]) * cosd(jackscrew.angle[2])
+    - - (stab_bracket.ear_root_s[1]) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (stab_bracket.ear_root_t[0]) * sind(jackscrew.angle[2])
+      - (stab_bracket.ear_root_s[1]) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (stab_bracket.ear_root_t[0]) * cosd(jackscrew.angle[2])
+    - - (stab_bracket.ear_root_s[1]) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (stab_bracket.ear_root_t[1]) * sind(jackscrew.angle[2])
+      - (stab_bracket.ear_root_s[1]) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (stab_bracket.ear_root_t[1]) * cosd(jackscrew.angle[2])
+    - - (stab_bracket.ear_root_s[0]) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (stab_bracket.ear_root_t[1]) * sind(jackscrew.angle[2])
+      - (stab_bracket.ear_root_s[0]) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (stab_bracket.ear_root_t[1]) * cosd(jackscrew.angle[2])
+  - - - (stab_bracket.ear_root_s[1]) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (stab_bracket.post_t_outer - stab_bracket.tube) * sind(jackscrew.angle[2])
+      - (stab_bracket.ear_root_s[1]) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (stab_bracket.post_t_outer - stab_bracket.tube) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (stab_bracket.post_t_outer - stab_bracket.tube) * sind(jackscrew.angle[2])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (stab_bracket.post_t_outer - stab_bracket.tube) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius + stab_bracket.tube / 2) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (stab_bracket.post_t_outer) * sind(jackscrew.angle[2])
+      - (frame_upper.radius + stab_bracket.tube / 2) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (stab_bracket.post_t_outer) * cosd(jackscrew.angle[2])
+    - - (stab_bracket.ear_root_s[1]) * cosd(jackscrew.angle[2]) - guide.rail_side[2] * (stab_bracket.post_t_outer) * sind(jackscrew.angle[2])
+      - (stab_bracket.ear_root_s[1]) * sind(jackscrew.angle[2]) + guide.rail_side[2] * (stab_bracket.post_t_outer) * cosd(jackscrew.angle[2])
+- id: descent_arm_c
+  sketch: s6
+  role: other
+  name: descent-stop arm
+  shape: 'descent-stop arm, steel flat bar 40 x 20 in two pieces in member-c coordinates: a cleat on the member c counter-clockwise face (s frame_upper.radius, t 30 to t_c - 10) and an arm parallel to the
+    member radial at t_c 90.96 from s 264 to the post, 965.64 to 985.64 z_A (10 below the rail-a bottom end); carries the post at theta 296; the member c load-cell set is on the clockwise flank (Design
+    Note 48 addendum D1 A); the stub arm bracket_anchor_c is replaced by the carrier (Design Note 48) (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer P2 re-check N1) (member c set,
+    clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1) | 12.3 R1: z held 10 under the cut rail bottom (run-7 height + 1.40),
+    not tied to the raised capture_end (Sean-owned change)'
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - descent.pad_theta
+  - frame_upper.stop_pad_r_in
+  - frame_upper.stop_pad_r_out
+  - frame_upper.descent_arm_width
+  - frame_upper.descent_arm_thickness
+  - frame_upper.descent_arm_gap
+  - guide.carriage_length
+  - guide.rail_end_margin
+  - ring.thickness
+  - ring.position_above_tip
+  - jackscrew.angle
+  - guide.rail_side
+  - guide.rail_length
+  z_rule:
+    z_min: park_tip + ring.position_above_tip + ring.thickness / 2 + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin - guide.rail_length - frame_upper.descent_arm_gap -
+      frame_upper.descent_arm_thickness
+    z_max: park_tip + ring.position_above_tip + ring.thickness / 2 + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin - guide.rail_length - frame_upper.descent_arm_gap
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours: []
+  plan_poly:
+  - strip:
+      from:
+      - (frame_upper.radius) * cosd(jackscrew.angle[2]) - (guide.rail_side[2] * profile.width / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius) * sind(jackscrew.angle[2]) + (guide.rail_side[2] * profile.width / 2) * cosd(jackscrew.angle[2])
+      to:
+      - (frame_upper.radius) * cosd(jackscrew.angle[2]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[2] - jackscrew.angle[2]) - guide.rail_side[2] * (frame_upper.descent_arm_width
+        / 2 - 10)) * sind(jackscrew.angle[2])
+      - (frame_upper.radius) * sind(jackscrew.angle[2]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[2] - jackscrew.angle[2]) - guide.rail_side[2] * (frame_upper.descent_arm_width
+        / 2 - 10)) * cosd(jackscrew.angle[2])
+      half_width: frame_upper.descent_arm_width / 2
+  - strip:
+      from:
+      - (frame_upper.radius + profile.width / 2 - 10) * cosd(jackscrew.angle[2]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[2] - jackscrew.angle[2])) * sind(jackscrew.angle[2])
+      - (frame_upper.radius + profile.width / 2 - 10) * sind(jackscrew.angle[2]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[2] - jackscrew.angle[2])) * cosd(jackscrew.angle[2])
+      to:
+      - (frame_upper.stop_pad_r_in * cosd(descent.pad_theta[2] - jackscrew.angle[2]) - 6) * cosd(jackscrew.angle[2]) - ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[2]
+        - jackscrew.angle[2])) * sind(jackscrew.angle[2])
+      - (frame_upper.stop_pad_r_in * cosd(descent.pad_theta[2] - jackscrew.angle[2]) - 6) * sind(jackscrew.angle[2]) + ((frame_upper.stop_pad_r_in + frame_upper.stop_pad_r_out) / 2 * sind(descent.pad_theta[2]
+        - jackscrew.angle[2])) * cosd(jackscrew.angle[2])
+      half_width: frame_upper.descent_arm_width / 2
+- id: descent_stop_post_c
+  sketch: s6
+  role: other
+  name: descent-stop post
+  shape: 'descent-stop post, r 200 to 215 x 40 under the pad (same plan footprint, hidden by it) (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer P2 re-check N1) (member c set, clone
+    of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1) | 12.3 R1: post from the arm top up to the pad raised with capture_end (+175.00)
+    (Sean-owned change)'
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.stop_pad_r_in
+  - frame_upper.stop_pad_r_out
+  - frame_upper.stop_pad_width
+  - stop.pad_thickness
+  - ring.position_above_tip
+  - ring.thickness
+  - guide.carriage_length
+  - guide.rail_end_margin
+  - frame_upper.descent_arm_gap
+  - descent.pad_theta
+  - guide.rail_length
+  z_rule:
+    z_min: park_tip + ring.position_above_tip + ring.thickness / 2 + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin - guide.rail_length - frame_upper.descent_arm_gap
+    z_max: ring_bottom_low - stop.pad_thickness
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours: []
+  place:
+    r_in: frame_upper.stop_pad_r_in
+    r_out: frame_upper.stop_pad_r_out
+    theta: descent.pad_theta[2]
+    half_width: frame_upper.stop_pad_width / 2
+    footprint: radial
+- id: link_90
+  sketch: s6
+  role: link
+  name: stabilizer link rod
+  shape: M8 steel threaded rod at r link.radius, theta link.angle[j], ring underside to stabilizer top; spherical washers and double nuts each end; vertical load only
+  kind: cylinder
+  axis: Z
+  projection: rectangle
+  keys:
+  - link.radius
+  - link.angle
+  - link.rod_d
+  - ring.position_above_tip
+  - stabilizer.position_above_tip
+  - stabilizer.ring_thickness
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2
+    z_max: ring_bottom
+  moves: true
+  chain:
+  - weight
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: stabilizer_ring
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: rod nut on the stabilizer top'
+  - id: ring
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: rod nut under the ring'
+  - id: stab_ear_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: rod beside the ear root'
+  - id: stab_ear_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: rod beside the ear root'
+  - id: stab_ear_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: rod beside the ear root'
+  place:
+    r_in: link.radius
+    r_out: link.radius
+    theta: link.angle[0]
+    half_width: link.rod_d / 2
+    footprint: round
+- id: link_210
+  sketch: s6
+  role: link
+  name: stabilizer link rod
+  shape: M8 steel threaded rod at r link.radius, theta link.angle[j], ring underside to stabilizer top; spherical washers and double nuts each end; vertical load only
+  kind: cylinder
+  axis: Z
+  projection: rectangle
+  keys:
+  - link.radius
+  - link.angle
+  - link.rod_d
+  - ring.position_above_tip
+  - stabilizer.position_above_tip
+  - stabilizer.ring_thickness
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2
+    z_max: ring_bottom
+  moves: true
+  chain:
+  - weight
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: stabilizer_ring
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: rod nut on the stabilizer top'
+  - id: ring
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: rod nut under the ring'
+  - id: stab_ear_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: rod beside the ear root'
+  - id: stab_ear_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: rod beside the ear root'
+  - id: stab_ear_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: rod beside the ear root'
+  place:
+    r_in: link.radius
+    r_out: link.radius
+    theta: link.angle[1]
+    half_width: link.rod_d / 2
+    footprint: round
+- id: link_330
+  sketch: s6
+  role: link
+  name: stabilizer link rod
+  shape: M8 steel threaded rod at r link.radius, theta link.angle[j], ring underside to stabilizer top; spherical washers and double nuts each end; vertical load only
+  kind: cylinder
+  axis: Z
+  projection: rectangle
+  keys:
+  - link.radius
+  - link.angle
+  - link.rod_d
+  - ring.position_above_tip
+  - stabilizer.position_above_tip
+  - stabilizer.ring_thickness
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2
+    z_max: ring_bottom
+  moves: true
+  chain:
+  - weight
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: stabilizer_ring
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: rod nut on the stabilizer top'
+  - id: ring
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: rod nut under the ring'
+  - id: stab_ear_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: rod beside the ear root'
+  - id: stab_ear_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: rod beside the ear root'
+  - id: stab_ear_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: rod beside the ear root'
+  place:
+    r_in: link.radius
+    r_out: link.radius
+    theta: link.angle[2]
+    half_width: link.rod_d / 2
+    footprint: round
+- id: node_block_30
+  sketch: s6
+  role: other
+  name: hanger node block
+  kind: plate
+  shape: deleted with the triangle hanger
+  deleted: 'deleted, Detail 12.3 R1 gate item 4 (gate ruling (human, 2026-12-06)): no hanger strut lands on the stabilizer'
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  moves: true
+  neighbours: []
+- id: node_block_150
+  sketch: s6
+  role: other
+  name: hanger node block
+  kind: plate
+  shape: deleted with the triangle hanger
+  deleted: 'deleted, Detail 12.3 R1 gate item 4 (gate ruling (human, 2026-12-06)): no hanger strut lands on the stabilizer'
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  moves: true
+  neighbours: []
+- id: node_block_270
+  sketch: s6
+  role: other
+  name: hanger node block
+  kind: plate
+  shape: deleted with the triangle hanger
+  deleted: 'deleted, Detail 12.3 R1 gate item 4 (gate ruling (human, 2026-12-06)): no hanger strut lands on the stabilizer'
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  moves: true
+  neighbours: []
+- id: receiver_seat
+  sketch: s2
+  role: receiver_seat
+  name: receiver seat
+  shape: 6061-T6 plate between the base-frame plate supports (x +-82, on their inner faces), y +-110, z_A -12 to 0, top flush with the frame top; D160.4 spigot hole; 4 x M5 tapped on PCD 180 for the shoulder
+    bolts; hung on two 30 x 30 x 3 angles in the support slots (angles not modelled)
+  kind: plate
+  axis: null
+  projection: rectangle
+  keys:
+  - frame.support_x
+  - profile.width
+  - receiver_seat.size_y
+  - receiver_seat.thickness
+  - receiver_seat.spigot_hole_dia
+  z_rule:
+    z_min: -receiver_seat.thickness
+    z_max: 0
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  neighbours:
+  - id: receiver_shoulder
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: shoulder on the seat (Design Notes 32 seat face)'
+  - id: base_frame
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: seat on the support inner faces'
+  - id: receiver_spigot
+    class: G
+    g_min: 0.1
+    source: 'design 12.3 R1: spigot in the seat hole (was base_plate G 0.10)'
+  - id: receiver
+    class: G
+    g_min: 0.1
+    source: 'design 12.3 R1: Step 7 receiver spigot in the seat hole'
+  - id: stabilizer_ring
+    class: G
+    g_min: 10.0
+    source: 'design 12.3 R1: S1-5b floor clearance (was base_plate)'
+  plan_poly:
+  - - - -(frame.support_x - profile.width / 2)
+      - '0'
+    - - -(receiver_seat.spigot_hole_dia / 2 / cosd(2.5))
+      - '0'
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(175)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(175)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(170)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(170)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(165)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(165)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(160)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(160)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(155)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(155)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(150)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(150)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(145)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(145)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(140)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(140)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(135)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(135)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(130)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(130)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(125)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(125)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(120)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(120)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(115)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(115)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(110)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(110)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(105)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(105)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(100)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(100)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(95)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(95)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(90)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(90)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(85)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(85)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(80)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(80)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(75)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(75)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(70)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(70)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(65)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(65)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(60)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(60)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(55)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(55)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(50)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(50)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(45)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(45)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(40)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(40)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(35)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(35)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(30)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(30)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(25)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(25)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(20)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(20)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(15)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(15)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(10)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(10)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(5)
+      - 1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(5)
+    - - receiver_seat.spigot_hole_dia / 2 / cosd(2.5)
+      - '0'
+    - - frame.support_x - profile.width / 2
+      - '0'
+    - - frame.support_x - profile.width / 2
+      - 1 * (receiver_seat.size_y / 2)
+    - - -(frame.support_x - profile.width / 2)
+      - 1 * (receiver_seat.size_y / 2)
+  - - - -(frame.support_x - profile.width / 2)
+      - '0'
+    - - -(receiver_seat.spigot_hole_dia / 2 / cosd(2.5))
+      - '0'
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(175)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(175)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(170)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(170)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(165)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(165)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(160)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(160)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(155)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(155)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(150)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(150)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(145)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(145)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(140)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(140)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(135)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(135)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(130)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(130)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(125)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(125)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(120)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(120)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(115)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(115)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(110)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(110)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(105)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(105)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(100)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(100)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(95)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(95)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(90)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(90)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(85)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(85)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(80)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(80)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(75)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(75)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(70)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(70)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(65)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(65)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(60)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(60)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(55)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(55)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(50)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(50)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(45)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(45)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(40)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(40)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(35)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(35)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(30)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(30)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(25)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(25)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(20)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(20)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(15)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(15)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(10)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(10)
+    - - (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * cosd(5)
+      - -1 * (receiver_seat.spigot_hole_dia / 2 / cosd(2.5)) * sind(5)
+    - - receiver_seat.spigot_hole_dia / 2 / cosd(2.5)
+      - '0'
+    - - frame.support_x - profile.width / 2
+      - '0'
+    - - frame.support_x - profile.width / 2
+      - -1 * (receiver_seat.size_y / 2)
+    - - -(frame.support_x - profile.width / 2)
+      - -1 * (receiver_seat.size_y / 2)
+- id: receiver_spigot
+  name: receiver spigot
+  shape: 'the receiver below the plate top as its own row (S4-a): r 40.00 to 80.00, z_A 0 to 12.00 in the plate hole r 80.20; one body with the receiver; cut, aluminium hatch (Designer 1.4 (a) sections
+    2, 3) | 12.3 option B: spigot z_A -12 to 0 in the receiver_seat hole'
+  kind: cylinder
+  axis: Z
+  projection: rectangle
+  keys:
+  - receiver.floor_hole_dia
+  - receiver.spigot_od
+  - base.plate_thickness
+  - base.spigot_hole_dia
+  z_rule:
+    z_min: -receiver_seat.thickness
+    z_max: 0
+  section:
+  - receiver.floor_hole_dia / 2
+  - receiver.spigot_od / 2
+  section_true:
+    spigot:
+    - receiver.floor_hole_dia / 2
+    - receiver.spigot_od / 2
+    - -receiver_seat.thickness
+    - 0
+  depth:
+  - -receiver.spigot_od / 2
+  - receiver.spigot_od / 2
+  label:
+    text: spigot OD
+    key: receiver.spigot_od
+    fmt: .0f
+  neighbours: []
+  sense: []
+  chain:
+  - axial
+  moves: false
+  axes:
+  - section
+  section_class: cut
+  hatch: aluminium
+  hatch_variant: alt
+  revision: '12.3'
+  source: research/quinn/cr_scratch/step12.3_engineer_build.md; research/quinn/cr_scratch/step12.3_hanger_design.md R1
+  status: DECLARED
+  sketch: s4
+  role: other

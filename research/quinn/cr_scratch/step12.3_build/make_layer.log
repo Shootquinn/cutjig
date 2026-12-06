@@ -1,0 +1,25 @@
+collar_top_z_A under the layer 147.84 | stop.collar_top_z 147.84
+  stab  carriage pitch, two blocks                 1350.0 N/mm  share  10.5 %
+  stab  post-top and top-plate joints (2)           377.1 N/mm  share  37.6 %
+  stab  post bending (cantilever)                   638.8 N/mm  share  22.2 %
+  stab  top member bending                          979.7 N/mm  share  14.5 %
+  stab  plate on block (one block credited)        1030.7 N/mm  share  13.7 %
+  stab  ear in-plane                              13886.3 N/mm  share   1.0 %
+  stab  rail mounting                             40000.0 N/mm  share   0.4 %
+  stab  flexure blades                           100000.0 N/mm  share   0.1 %
+  stab  carriage radial                          200000.0 N/mm  share   0.1 %
+  ring  ring ear plate                             5048.2 N/mm  share  83.2 %
+  ring  flexure blades                           100000.0 N/mm  share   4.2 %
+  ring  carriage radial                          200000.0 N/mm  share   2.1 %
+  ring  rail mounting                             40000.0 N/mm  share  10.5 %
+per-bracket k (N/mm) nominal, lo, hi: stab [141.6, 71.0, 253.9] ring [4200.1, 2776.8, 6518.7]
+tips z_S under the layer {'load': 1007.84, 'start': 882.84, 'capture_end': 407.84, 'park': 1007.84, 'top_stop': 1012.84} | stroke park - capture_end 600.0
+frame FE: column foot z_S 70.0 tie underside z_S 2035.4
+stab {"by_pose_N_per_mm": {"load": 152.3, "start": 158.7, "capture_end": 183.9, "park": 152.3, "top_stop": 152.0}, "worst_pose": "top_stop", "k_N_per_um": 0.152, "lo": 0.085, "hi": 0.2225, "bracket_N_per_mm": 141.6241, "three_brackets_N_per_mm": 212.4362, "frame_rigid_brackets_N_per_mm": 534.8667, "frame_equiv_N_per_mm": 534.8675, "drift_um_100N": 657.6917, "drift_lo_hi_um": [449.53366501992224, 1176.515028736158]}
+ring {"by_pose_N_per_mm": {"load": 369.7, "start": 404.6, "capture_end": 680.2, "park": 369.7, "top_stop": 368.5}, "worst_pose": "top_stop", "k_N_per_um": 0.3685, "lo": 0.2887, "hi": 0.3764, "bracket_N_per_mm": 4200.1045, "three_brackets_N_per_mm": 6300.1568, "frame_rigid_brackets_N_per_mm": 391.4444, "frame_equiv_N_per_mm": 391.4451, "drift_um_100N": 271.3363, "drift_lo_hi_um": [265.69147779941363, 346.4066478448695]}
+expr stiffness: stabilizer-to-frame 0.1520 (FE 0.1520), ring-to-frame 0.3686 (FE 0.3685); requirement 0.143
+GATE (both paths >= stabilizer.stiffness_min): PASS
+mass {'post': 2.571, 'top': 0.474, 'ear': 1.442, 'plate': 0.482, 'fasteners': 0.17, 'bracket_each': 5.139, 'brackets_3': 15.417, 'stab_blocks_6': 1.2, 'links_3': 0.759, 'stabilizer_hung_kg': 20.688, 'R1_set_in_W': 17.376, 'link_force_N': 67.651}
+travel {'stroke': 600.0, 'capture': 475.0, 'rail_z_S': [1045.04, 1895.04], 'stab_carriage_bottom_ce': 1065.64, 'spare_below': 15.6, 'block_gap': 35.2, 'max_stroke': 615.6}
+rows 32, overlay keys 81
+SENTINEL make_layer.py done

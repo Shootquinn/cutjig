@@ -1,8 +1,12 @@
-"""Step 12.2 planner (system Python): T3D-0 input gate, jig poses, source rows, solid recipes, pair classes, cross-sketch rows.
+"""Step 12.2 / 12.3 planner (system Python): T3D-0 input gate, jig poses, source rows, solid recipes, pair classes, cross-sketch rows.
 
 Writes <out>/plan.json for the FreeCAD stage (s3d_fc.py) plus input_gate.json, not_modelled.json, cross_sketch.json.
 Every number comes from params.yaml + overlay through sketch_loader.Params and check_stack.evaluate_spec; recipes carry
 evaluated coordinates only (mm, z_S). Detail 12.2 build rules 1 to 8; test plan step12.2_test_plan.md rules.
+Step 12.3 (step12.3_test_plan.md interface (a) to (c), Amendment R1): DELETE ids are not modelled; design_12.3.yaml rows
+merge into their host spec (replace geometry, keep spec neighbours, add design neighbours; other sketches' rows of the
+id superseded; a design neighbour entry governs its pair); proposed_overlay_12.3.yaml is a layer applied after T3D-0
+(params + proposed + overlay, overlay winning) for every expectation except the input gate.
 """
 import copy
 import hashlib
@@ -48,6 +52,13 @@ STANDIN_FORMS = ("place_round", "place_radial", "plan_poly", "depth", "assumed_e
 # Simplifications that name a feature the 2D row omits (A3-4; cross-review section 2)
 ROW_OMITS = {"stabilizer_ring": "revolved section omits the roller pockets r 100 to 112 (cross-review 2: not in the 2D section row)"}
 PINION_FAMILY = {"pinion": "pinion_c", "iris_pinion": "iris_pinion_c"}
+# Step 12.3 (a): deleted ids, reason as the test plan (T3D-1 compares exactly)
+DELETE = {i: "deleted, Design Notes 26" for i in ("base_plate", "gear_guard_1", "gear_guard_2", "gear_guard_3")}
+DELETE.update({i: "superseded, Detail 12.3 R1" for i in ("hanger_210_150", "hanger_210_270", "hanger_330_270", "hanger_330_30",
+                                                         "hanger_90_150", "hanger_90_30")})
+OVL13 = HERE / "proposed_overlay_12.3.yaml"
+DESIGN = HERE / "design_12.3.yaml"
+DESIGN_REV = "12.3"
 
 
 def sha(path):
@@ -60,6 +71,57 @@ def load_inputs():
     P = L.Params()
     raw = {s: L.load_spec(SK / f"{s}_spec.yaml") for s in ORDER}
     return P, raw
+
+
+def overlay13():
+    return L.flatten(L.load_yaml(OVL13)) if OVL13.is_file() else {}
+
+
+def design():
+    return L.load_yaml(DESIGN) if DESIGN.is_file() else {}
+
+
+def design_rows():
+    return list(design().get("rows") or [])
+
+
+def params13():
+    """12.3 (c): params.yaml + proposed_params (12.2 Params) with the overlay leaves applied last; they win."""
+    P = L.Params()
+    P.leaves = {**P.leaves, **overlay13()}
+    return P
+
+
+def keys_changed(ovl):
+    P = L.Params()
+    return sorted(k for k, v in ovl.items() if not P.has(k) or P.get(k) != v.get("value"))
+
+
+def apply_design(s, feats):
+    """12.3 (b) merge rule: a design row replaces its id's geometry in its host sketch (spec neighbours kept, design
+    neighbours added and flagged _design); the id's rows in other sketches are _superseded; a new id is appended."""
+    dr = {d["id"]: d for d in design_rows()}
+    out, have = [], set()
+    for row in feats:
+        d = dr.get(row["id"])
+        if d is None:
+            out.append(row)
+            continue
+        if d.get("sketch") == s:
+            new = copy.deepcopy({k: v for k, v in d.items() if k != "neighbours"})
+            new["neighbours"] = list(row.get("neighbours") or []) + [{**nb, "_design": True} for nb in d.get("neighbours") or []]
+            new["_design"] = True
+            out.append(new)
+            have.add(row["id"])
+        else:
+            out.append({**row, "_superseded": True})
+    for d in design_rows():
+        if d.get("sketch") == s and d["id"] not in have:
+            new = copy.deepcopy(d)
+            new["neighbours"] = [{**nb, "_design": True} for nb in d.get("neighbours") or []]
+            new["_design"] = True
+            out.append(new)
+    return out
 
 
 def records():
@@ -94,6 +156,7 @@ def jig_specs(P, raw):
     s1 = C.evaluate_spec(P, raw["s1"])
     for s, spec in raw.items():
         sp = copy.deepcopy(spec)
+        sp["features"] = apply_design(s, sp["features"])
         if s == "s4":
             base = []
             for p in raw["s1"]["poses"]:
@@ -117,12 +180,14 @@ def jig_specs(P, raw):
 
 
 def usable_form(row):
-    if row.get("kind") in ANNOT or not row.get("z_rule"):
+    if row.get("kind") in ANNOT or not row.get("z_rule") or row.get("_superseded"):
         return None
     if any(row.get(k) is not None for k in SEC):
         return "section"
     if row.get("plan_poly"):
         return "plan_poly"
+    if row.get("_design") and row.get("ends"):   # 12.3 (b): design strut between its ends, no plan form
+        return "ends"
     if row.get("place"):
         return "place_" + row["place"].get("footprint", "round")
     if row.get("depth") is not None and row.get("axis") in ("Z", None):
@@ -137,6 +202,10 @@ def nm_reason(rows):
         return f"annotation (kind {k}, {s})"
     why = []
     for s, row in rows:
+        if row.get("deleted"):   # 12.3 design row with no geometry (R1 gate item 4)
+            return row["deleted"]
+        if row.get("_superseded"):
+            continue
         f = usable_form(row)
         if not row.get("z_rule"):
             why.append(f"{s}: no z_rule")
@@ -272,14 +341,17 @@ def exp_box(rec, form):
 
 def views(P, specs, pose, ids):
     idx, gov = {}, {}
+    dpairs = {tuple(sorted((d["id"], nb["id"]))) for d in design_rows() for nb in d.get("neighbours") or []}
     for s in ORDER:
         for row in specs[s]["features"]:
-            if not C.applies(row, pose):
+            if not C.applies(row, pose) or row["id"] in DELETE:
                 continue
             for nb in row.get("neighbours") or []:
-                if not C.applies(nb, pose) or nb.get("id") == row["id"]:
+                if not C.applies(nb, pose) or nb.get("id") == row["id"] or nb.get("id") in DELETE:
                     continue
                 pair = tuple(sorted((row["id"], nb["id"])))
+                if pair in dpairs and not nb.get("_design"):   # 12.3 (b): a design entry governs its pair
+                    continue
                 g = nb.get("g_min")
                 g = float(g) if isinstance(g, (int, float)) else (C.eval_expr(g, P, {}) if g is not None else None)
                 e = idx.setdefault(pair, [])
@@ -326,19 +398,24 @@ def head_sha():
 
 
 def build_plan(control=None, target=None):
-    P, raw = load_inputs()
+    _, raw = load_inputs()
+    P = params13()   # 12.3 (c): every expectation after T3D-0 reads the overlay layer
     specs = jig_specs(P, raw)
     stacks = {s: C.evaluate_spec(P, sp) for s, sp in specs.items()}
     rows_by_id = {}
     for s in ORDER:
         for row in specs[s]["features"]:
             rows_by_id.setdefault(row["id"], []).append((s, row))
-    raw_ids = sorted({r["id"] for sp in raw.values() for r in sp["features"]})
+    spec_ids = {r["id"] for sp in raw.values() for r in sp["features"]}
+    raw_ids = sorted(spec_ids | {d["id"] for d in design_rows()})
     source, nm = {}, []
     for i in raw_ids:
         source[i] = None
         if i in EXCLUDE:
             nm.append({"id": i, "reason": EXCLUDE[i]})
+            continue
+        if i in DELETE:
+            nm.append({"id": i, "reason": DELETE[i]})
             continue
         for s, row in rows_by_id[i]:
             f = usable_form(row)
@@ -378,8 +455,10 @@ def build_plan(control=None, target=None):
             if control == "drop_row" and i == target["id"]:
                 continue
             rec = stacks[s]["poses"][pose]["features"][i]
-            sol = {"id": i, "source_sketch": s, "revision": REV[s], "form": f, "moves": bool(row.get("moves")),
-                   "kind": row.get("kind")}
+            sol = {"id": i, "source_sketch": s, "revision": DESIGN_REV if row.get("_design") else REV[s], "form": f,
+                   "moves": bool(row.get("moves")), "kind": row.get("kind")}
+            if row.get("_design"):
+                sol["design_role"] = row.get("role")
             if i in BASE_PARTS:
                 s1rec = stacks["s1"]["poses"][pose]["features"][i]
                 s1row = next(r for ss, r in rows_by_id[i] if ss == "s1")
@@ -463,7 +542,7 @@ def build_plan(control=None, target=None):
             if src is None:
                 continue
             for s, row in rows_by_id[i]:
-                if s == src[0] or row.get("kind") in ANNOT:
+                if s == src[0] or row.get("kind") in ANNOT or row.get("_superseded"):
                     continue
                 a, b = stacks[src[0]]["poses"][p]["features"].get(i), stacks[s]["poses"][p]["features"].get(i)
                 if a is None or b is None:
@@ -474,11 +553,13 @@ def build_plan(control=None, target=None):
                         cross.append({"id": i, "specs": [src[0], s], "pose": p, "field": name, "delta": delta(va, vb)})
     s23 = raw["s2"]["s2_checks"]["S2-3"]
     inputs = {"params.yaml": sha(ROOT / "params.yaml"), "docs/sketches/proposed_params.yaml": sha(SK / "proposed_params.yaml")}
+    layer = {"overlay_12_3": {"path": OVL13.relative_to(ROOT).as_posix(), "sha256": L.sha256(OVL13), "keys_changed": keys_changed(overlay13())},
+             "design_12_3": {"path": DESIGN.relative_to(ROOT).as_posix(), "sha256": L.sha256(DESIGN)}} if OVL13.is_file() and DESIGN.is_file() else {}
     for s in ORDER:
         inputs[f"docs/sketches/{s}_spec.yaml"] = sha(SK / f"{s}_spec.yaml")
         inputs[records()[s].relative_to(ROOT).as_posix()] = sha(records()[s])
     return {
-        "root": str(ROOT), "head_sha": head_sha(), "inputs": inputs, "unique_id_count": len(raw_ids), "poses_order": list(POSES),
+        "root": str(ROOT), "head_sha": head_sha(), "inputs": inputs, "unique_id_count": len(raw_ids), "poses_order": list(POSES), **layer,
         "poses": poses, "not_modelled": nm, "cross": cross, "copies": copies, "screw_rot": rot,
         "s23": {"pinions": s23["pinions"], "pitch_r": C.eval_expr(s23["pitch_r"], P, {}),
                 "heel_offset": C.eval_expr(s23["heel_offset"], P, {})},

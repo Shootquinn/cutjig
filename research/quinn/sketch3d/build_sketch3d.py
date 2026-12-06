@@ -1,4 +1,4 @@
-"""Step 12.2 3D sketch assembly build (Detail 12.2 build rules 1 to 8; interface: step12.2_test_plan.md).
+"""Step 12.2 / 12.3 3D sketch assembly build (Detail 12.2 build rules 1 to 8; interfaces: step12.2_test_plan.md, step12.3_test_plan.md).
 
 Usage (system Python): python build_sketch3d.py [--control NAME] [--poses p1,p2] [--stages solids,clash,export] [--mesh DIR]
 Stages: s3d_plan.py (T3D-0 gate first; stops on any difference), s3d_fc.py under freecadcmd (solids, clash, export,
@@ -149,6 +149,9 @@ def main():
                 "poses": list(SP.POSES), "built_poses": poses.split(","), "stages": stages, "freecad_version": fcv,
                 "base_parts": {k: {"file": v["file"], "transform": v["transform"], "object": v["object"]} for k, v in base_parts.items()},
                 "control": a.control, "run_seconds": round(time.time() - t0, 1), "sentinel": SP.SENTINEL}
+    for k in ("overlay_12_3", "design_12_3"):   # 12.3 (c): the layer and design file the build read
+        if plan.get(k):
+            manifest[k] = plan[k]
     dump(d, "manifest.json", manifest)
     log(fh, SP.SENTINEL + f" ({time.time() - t0:.1f}s)")
     return 0

@@ -1,0 +1,497 @@
+# Step 12.3 overlay (The Engineer, 2026-12-06): option-B drop, stroke 600, R1 rail-guided stabilizer with two-block carriages.
+# Layer after T3D-0: params.yaml + docs/sketches/proposed_params.yaml + this file, this file winning. Script: research/quinn/cr_scratch/step12.3_build/make_layer.py
+base:
+  plate_thickness:
+    value: 0.0
+    unit: mm
+    source: base plate deleted (Design Notes 26); research/quinn/cr_scratch/step12.3_systems_engineer.md section 3 option B and Deletion effects key rows; gate ruling (human, 2026-12-06) item 4 (receiver
+      seat option B, base stack down 12)
+    status: DECLARED
+icd:
+  floor_above_datum_a:
+    value: 28
+    unit: mm
+    source: 'receiver floor 40 - 12: receiver shoulder on the seat flush with the frame top; research/quinn/cr_scratch/step12.3_systems_engineer.md section 3 option B and Deletion effects key rows; gate
+      ruling (human, 2026-12-06) item 4 (receiver seat option B, base stack down 12)'
+    status: DERIVED
+  datum_a:
+    value: frame top plane (base-frame top, receiver-seat top, foot-plate underside, z = 0); receiver floor 28 above it
+    unit: ''
+    source: research/quinn/cr_scratch/step12.3_systems_engineer.md section 3 option B and Deletion effects key rows; gate ruling (human, 2026-12-06) item 4 (receiver seat option B, base stack down 12);
+      was base-plate underside
+    status: DECLARED
+  stop_height:
+    value: 347.84
+    unit: mm
+    source: equals stop.height_z (stroke 600, option B)
+    status: DERIVED
+    expr: stop.height_z
+receiver:
+  shoulder_z:
+    value: 0.0
+    unit: mm
+    source: shoulder underside on receiver_seat top flush with the frame top; research/quinn/cr_scratch/step12.3_systems_engineer.md section 3 option B and Deletion effects key rows; gate ruling (human,
+      2026-12-06) item 4 (receiver seat option B, base stack down 12)
+    status: DERIVED
+    expr: base.plate_thickness
+collet:
+  core_stop_z:
+    value: 30.5
+    unit: mm
+    source: core-seat ledge top = receiver floor + collet.core_seat_height (params rule, G4); option B floor 28
+    status: DERIVED
+    expr: icd.floor_above_datum_a + collet.core_seat_height
+stop:
+  collar_top_z:
+    value: 147.84
+    unit: mm
+    source: check_stack.collar_top_z_A under the layer (receiver frame + floor 28); was 159.84
+    status: DERIVED
+  collar_top_z_min:
+    value: 140.75
+    unit: mm
+    source: 152.75 - 12 (option B, floor 28)
+    status: DERIVED
+  height_z:
+    value: 347.84
+    unit: mm
+    source: capture_end tip = park - guide.stroke (gate ruling (human, 2026-12-06) item 2; R1 pending_stroke_keys 359.84 before the option-B drop, 347.84 after)
+    status: DERIVED
+    expr: upper.park_z - guide.stroke
+  height_range:
+    value:
+    - 347.84
+    - 478.0
+    unit: mm
+    source: both ends raised with stop.height_z (+175) and dropped 12 (option B); stop.start_z = height_range + travel_max
+    status: DERIVED
+  start_z:
+    value:
+    - 822.84
+    - 953
+    unit: mm
+    source: unchanged by the stroke ruling; -12 (option B)
+    status: DERIVED
+upper:
+  park_z:
+    value: 947.84
+    unit: mm
+    source: 'U13 rule: stop.collar_top_z + core.length_install + upper.load_clearance (option B, -12)'
+    status: DERIVED
+    expr: stop.collar_top_z + core.length_install + upper.load_clearance
+  travel_max:
+    value: 475.0
+    unit: mm
+    source: 'start - capture_end with start unchanged: 650 -> 475, core capture 175 lost (gate ruling (human, 2026-12-06) item 2)'
+    status: DERIVED
+    expr: stop.start_z[0] - stop.height_z
+  park_stroke:
+    value: 600.0
+    unit: mm
+    source: park - capture_end = guide.stroke
+    status: DERIVED
+    expr: upper.park_z - stop.height_z
+jackscrew:
+  anchor_z:
+    value: 963.5
+    unit: mm
+    source: 975.5 - 12; anchor rides with the stack (research/quinn/cr_scratch/step12.3_systems_engineer.md section 3 option B and Deletion effects key rows; gate ruling (human, 2026-12-06) item 4 (receiver
+      seat option B, base stack down 12))
+    status: DERIVED
+  anchor_bearing_z:
+    value: 978.5
+    unit: mm
+    source: params expr re-set under the layer
+    status: DERIVED
+    expr: jackscrew.anchor_z + jackscrew.anchor_allowance / 2
+  top_guide_z:
+    value: 1863.5
+    unit: mm
+    source: params expr re-set under the layer
+    status: DERIVED
+    expr: jackscrew.anchor_z + jackscrew.length
+  guide_bearing_z:
+    value: 1848.5
+    unit: mm
+    source: params expr re-set under the layer
+    status: DERIVED
+    expr: jackscrew.top_guide_z - jackscrew.guide_allowance / 2
+  thread_start_z:
+    value: 998.5
+    unit: mm
+    source: 1010.5 - 12 (option B)
+    status: DERIVED
+frame_upper:
+  top_tie_z:
+    value: 1975.4
+    unit: mm
+    source: 'params expr re-set under the layer: tie underside 1975.40 z_A, 2035.40 z_S; column 1965.40 unchanged (research/quinn/cr_scratch/step12.3_systems_engineer.md section 3 option B and Deletion
+      effects key rows; gate ruling (human, 2026-12-06) item 4 (receiver seat option B, base stack down 12))'
+    status: DERIVED
+    expr: upper.park_z + supportbox.top_above_tip + jackscrew.top_stop_overtravel + frame_upper.top_tie_clear
+  member_length_rail:
+    value: 1923.5
+    unit: mm
+    source: params expr re-set under the layer (member c top z_A 1923.5)
+    status: DERIVED
+    expr: jackscrew.top_guide_z + profile.height
+tray:
+  z_min_jig:
+    value: 0.0
+    unit: mm
+    source: tray band bottom on the frame top (option B)
+    status: DERIVED
+    expr: base.plate_thickness
+  z_max_jig:
+    value: 25.0
+    unit: mm
+    source: tray band top (option B)
+    status: DERIVED
+    expr: base.plate_thickness + tray.depth
+loadcell:
+  carrier_bolt_z:
+    value:
+    - 968.5
+    - 981.5
+    unit: mm
+    source: 'z_A band - 12 (option B: the lift train and its load cell ride with the anchor)'
+    status: DERIVED
+  cell_z:
+    value:
+    - 905.5
+    - 927.5
+    unit: mm
+    source: 'z_A band - 12 (option B: the lift train and its load cell ride with the anchor)'
+    status: DERIVED
+  clamp_bolt_z:
+    value:
+    - 824.5
+    - 884.5
+    unit: mm
+    source: 'z_A band - 12 (option B: the lift train and its load cell ride with the anchor)'
+    status: DERIVED
+  foot_z:
+    value:
+    - 933.5
+    - 943.5
+    unit: mm
+    source: 'z_A band - 12 (option B: the lift train and its load cell ride with the anchor)'
+    status: DERIVED
+  seat_leg_z:
+    value:
+    - 809.5
+    - 899.5
+    unit: mm
+    source: 'z_A band - 12 (option B: the lift train and its load cell ride with the anchor)'
+    status: DERIVED
+  seat_shelf_z:
+    value:
+    - 879.5
+    - 899.5
+    unit: mm
+    source: 'z_A band - 12 (option B: the lift train and its load cell ride with the anchor)'
+    status: DERIVED
+  web_z_top:
+    value: 986.5
+    unit: mm
+    source: 'z_A band - 12 (option B: the lift train and its load cell ride with the anchor)'
+    status: DERIVED
+guide:
+  stroke:
+    value: 600.0
+    unit: mm
+    source: design stroke capture_end to park, human ruling 2026-12-06 ('just pick a number and lets go with it'); geometric max 615.6 with park fixed, limited by the rail bottom over descent_arm_*
+    status: DECLARED
+  rail_length:
+    value: 850.0
+    unit: mm
+    source: HGR15 cut from the 1200 kit rail (DECLARED kit), hole ends 35 + 13 x 60 + 35; top at park + top stop + half block + margin, bottom 10 above the run-7 descent-arm top (research/quinn/cr_scratch/step12.3_hanger_design.md
+      R1 1)
+    status: DECLARED
+  kit_rail_length:
+    value: 1200.0
+    unit: mm
+    source: iMetrx kit, 2 x HGR15 1200 + 4 x HGH15CA per kit, two kits bought (Detail 12.3 item 3 R1); measure on arrival
+    status: DECLARED
+  block_length_listing:
+    value: 41.4
+    unit: mm
+    source: kit listing block length; the model keeps guide.carriage_length 61.4 (HGH15CA catalogue overall length with end seals); confirm on arrival
+    status: DECLARED
+  ring_bracket_offset:
+    value: 0.0
+    unit: mm
+    source: 'lift ring carriage centre below the ring mid-plane: 0, on the run-7 ear (gate ruling (human, 2026-12-06) item 1; research/quinn/cr_scratch/step12.3_hanger_design.md R1 1)'
+    status: DECLARED
+  stab_block_count:
+    value: 2
+    unit: ''
+    source: two HGH15CA blocks in tandem per stabilizer carriage (gate ruling (human, 2026-12-06) item 3); 9 blocks needed, 8 bought
+    status: DECLARED
+  stab_block_pitch:
+    value: 61.4
+    unit: mm
+    source: block centre to centre, blocks end to end (end seals touching), one 10 mm plate on both
+    status: DECLARED
+    expr: guide.carriage_length
+  stab_lower_block_offset:
+    value: 600.0
+    unit: mm
+    source: 'lower block centre above the stabilizer mid-plane: the R1 b = 600 position, which holds the 615.6 rail limit (gate ruling (human, 2026-12-06) item 1)'
+    status: DECLARED
+  stab_bracket_offset:
+    value: 630.7
+    unit: mm
+    source: 'b: block-pair centre above the stabilizer mid-plane; second block stacked above (gate ruling (human, 2026-12-06) items 1, 3: b about 600 to 630)'
+    status: DERIVED
+    expr: guide.stab_lower_block_offset + (guide.stab_block_count - 1) * guide.stab_block_pitch / 2
+  stab_carriage_span:
+    value: 122.8
+    unit: mm
+    source: 'two blocks end to end: overall length of the stabilizer carriage'
+    status: DERIVED
+    expr: (guide.stab_block_count - 1) * guide.stab_block_pitch + guide.carriage_length
+  carriage_separation:
+    value: 758.0
+    unit: mm
+    source: 'S: ring mid-plane to stabilizer mid-plane (run-7 solids 758.000, MEASURED)'
+    status: DERIVED
+    expr: ring.position_above_tip + ring.thickness / 2 - stabilizer.position_above_tip
+  path_factor:
+    value: 1.5
+    unit: ''
+    source: 'three tangential constraints at 120 deg: sum of cos^2 = 3/2 in any lateral direction'
+    status: DERIVED
+  stab_section_inertia:
+    value: 208492.0
+    unit: mm4
+    source: SHS stab_bracket.tube x stab_bracket.wall, square corners
+    status: DERIVED
+    expr: (stab_bracket.tube * stab_bracket.tube * stab_bracket.tube * stab_bracket.tube - (stab_bracket.tube - 2 * stab_bracket.wall) * (stab_bracket.tube - 2 * stab_bracket.wall) * (stab_bracket.tube
+      - 2 * stab_bracket.wall) * (stab_bracket.tube - 2 * stab_bracket.wall)) / 12
+  stab_post_length:
+    value: 580.7
+    unit: mm
+    source: 'post free length: ear top to the top-member underside'
+    status: DERIVED
+    expr: guide.stab_bracket_offset - stab_bracket.tube / 2 - stabilizer.ring_thickness / 2 - stab_bracket.ear_thickness
+  k_stab_post:
+    value: 638.829801
+    unit: N/mm
+    source: 'post as a cantilever from the top member, load at the ear (flexure at the ear root: no moment); band x0.9 to x4'
+    status: DERIVED
+    expr: 3 * frame_upper.member_E * guide.stab_section_inertia / (guide.stab_post_length * guide.stab_post_length * guide.stab_post_length)
+  stab_joint_krot:
+    value: 300000000.0
+    unit: N mm/rad
+    source: bolted SHS joint, 4 x M6 8.8 on a 50 pattern through 8 mm end plates, preloaded; band 1e8 to 6e8
+    status: ASSUMED
+  stab_plate_krot:
+    value: 410000000.0
+    unit: N mm/rad
+    source: 10 mm plate on one HGH15CA top face, 4 x M4 12.9 at 26 x 26, joint closed at 40 N m; per block, not credited for the second block (conservative); band x0.5 to x1.5
+    status: ASSUMED
+  stab_top_length:
+    value: 107.0
+    unit: mm
+    source: top member along t from the plate face to the post outer face
+    status: DERIVED
+    expr: stab_bracket.post_t_outer - profile.width / 2 - guide.carriage_height - stab_bracket.plate_thickness
+  k_stab_ear:
+    value: 13886.278269
+    unit: N/mm
+    source: ear arm stab_bracket.ear_thickness x stab_bracket.tube, in-plane cantilever from the ear-root centre to the post centre plane edge
+    status: DERIVED
+    expr: 3 * frame_upper.member_E * stab_bracket.ear_thickness * stab_bracket.tube * stab_bracket.tube * stab_bracket.tube / 12 / ((frame_upper.radius + stab_bracket.tube / 2 - (stab_bracket.ear_root_s[0]
+      + stab_bracket.ear_root_s[1]) / 2) * (frame_upper.radius + stab_bracket.tube / 2 - (stab_bracket.ear_root_s[0] + stab_bracket.ear_root_s[1]) / 2) * (frame_upper.radius + stab_bracket.tube / 2 - (stab_bracket.ear_root_s[0]
+      + stab_bracket.ear_root_s[1]) / 2))
+  k_flexure:
+    value: 100000.0
+    unit: N/mm
+    source: two spring-steel blades 0.5 x 20, 20 free, loaded in their plane (radial freedom only), as the run-7 ring ear flexure; band x0.5 to x2
+    status: ASSUMED
+  k_carriage_radial:
+    value: 200000.0
+    unit: N/mm
+    source: HGH15CA class radial rigidity about 200 N/um per block (guide.carriage_ktheta source); one block credited in the tangential series term; band x0.7 to x1.3
+    status: ASSUMED
+  k_rail_mount:
+    value: 40000.0
+    unit: N/mm
+    source: HGR15 on the 60 x 60 x 4 column face, M4 at 60 pitch tapped in the 4 mm wall (blind rivet nut alternative); two bolts under the block, wall bending and thread; band x0.5 to x2
+    status: ASSUMED
+  k_ring_ear:
+    value: 5048.22791
+    unit: N/mm
+    source: S6 ring ear 12 (t) x 12 (z), tangential load, cantilever 59 from s ring.ear_s_in to the carriage centre
+    status: DERIVED
+    expr: 3 * frame_upper.member_E * ring.thickness * ring.ear_thickness * ring.ear_thickness * ring.ear_thickness / 12 / ((frame_upper.radius - ring.ear_s_in) * (frame_upper.radius - ring.ear_s_in) * (frame_upper.radius
+      - ring.ear_s_in))
+  k_stab_pitch:
+    value: 1349.973952
+    unit: N/mm
+    source: 'two-block pitch term: (n k_theta + (n - 1) k_radial p^2 / 2) / b^2; blocks in tandem resist the bracket moment F b as a couple at pitch p'
+    status: DERIVED
+    expr: (guide.stab_block_count * guide.carriage_ktheta * 1000 + (guide.stab_block_count - 1) * guide.k_carriage_radial * guide.stab_block_pitch * guide.stab_block_pitch / 2) / (guide.stab_bracket_offset
+      * guide.stab_bracket_offset)
+  k_frame_stab:
+    value: 534.87
+    unit: N/mm
+    source: 'frame FE (research/quinn/cr_scratch/step12.3_engineer_build.md Stiffness; r1_layout.py frame_k): three 60 x 60 x 4 columns, fixed feet, tie-ring tops (frame_upper.top_restraint_plate), lateral
+      load on the stabilizer at its worst pose (top_stop), two-block carriage at b; series-equivalent of the frame given the bracket springs'
+    status: DERIVED
+  k_frame_ring:
+    value: 391.45
+    unit: N/mm
+    source: as k_frame_stab, ring carriages at the ring mid-plane, worst pose top_stop
+    status: DERIVED
+  stiffness_stabilizer_frame:
+    value: 0.152047
+    unit: N/um
+    source: stabilizer-to-frame lateral stiffness at the roller plane, two-block carriage, worst pose top_stop, band 0.0850 to 0.2225 (research/quinn/cr_scratch/step12.3_hanger_design.md Frame-path stiffness
+      (R1))
+    status: DERIVED
+    expr: 1 / (1 / (guide.path_factor * 1 / (1 / guide.k_stab_pitch + 2 * guide.stab_bracket_offset * guide.stab_bracket_offset / guide.stab_joint_krot + 1 / guide.k_stab_post + guide.stab_top_length *
+      guide.stab_bracket_offset * guide.stab_bracket_offset / (frame_upper.member_E * guide.stab_section_inertia) + guide.stab_bracket_offset * guide.stab_bracket_offset / guide.stab_plate_krot + 1 / guide.k_stab_ear
+      + 1 / guide.k_rail_mount + 1 / guide.k_flexure + 1 / guide.k_carriage_radial)) + 1 / guide.k_frame_stab) / 1000
+  stiffness_ring_frame:
+    value: 0.368551
+    unit: N/um
+    source: ring-to-frame lateral stiffness at the ring mid-plane, worst pose top_stop, band 0.2887 to 0.3764 (research/quinn/cr_scratch/step12.3_hanger_design.md Frame-path stiffness (R1))
+    status: DERIVED
+    expr: 1 / (1 / (guide.path_factor * 1 / (1 / guide.k_ring_ear + 1 / guide.k_flexure + 1 / guide.k_carriage_radial + 1 / guide.k_rail_mount)) + 1 / guide.k_frame_ring) / 1000
+link:
+  form:
+    value: three M8 steel threaded rods (class 4.6, zinc), vertical at r 150 under the ring at 90 / 210 / 330 (pinion.angle), ring underside to stabilizer top; spherical washer pairs (DIN 6319 C/D) and
+      two nuts each end; tension only, no lateral role; length set by the nuts to level the stabilizer
+    unit: ''
+    source: research/quinn/cr_scratch/step12.3_hanger_design.md R1 5; gate ruling (human, 2026-12-06) item 5
+    status: DECLARED
+  count:
+    value: 3
+    unit: ''
+    source: one per pinion azimuth
+    status: DECLARED
+  rod_d:
+    value: 8.0
+    unit: mm
+    source: M8
+    status: DECLARED
+  radius:
+    value: 150.0
+    unit: mm
+    source: inside the stabilizer ring (r 100 to 165) and the ring (bore r 130); D9 hole in each
+    status: DECLARED
+  angle:
+    value:
+    - 90.0
+    - 210.0
+    - 330.0
+    unit: deg
+    source: pinion.angle
+    status: DECLARED
+  length:
+    value: 742.0
+    unit: mm
+    source: ring underside to stabilizer top
+    status: DERIVED
+    expr: ring.position_above_tip - stabilizer.position_above_tip - stabilizer.ring_thickness / 2
+  mass:
+    value: 0.759
+    unit: kg
+    source: three rods + 12 nuts + 6 spherical washer pairs; in W
+    status: DERIVED
+stab_bracket:
+  tube:
+    value: 50.0
+    unit: mm
+    source: steel SHS 50 x 50 x 3 (EN 10219) post and top member
+    status: DECLARED
+  wall:
+    value: 3.0
+    unit: mm
+    source: SHS wall
+    status: DECLARED
+  plate_thickness:
+    value: 10.0
+    unit: mm
+    source: steel carriage plate on both block top faces (8 x M4 12.9)
+    status: DECLARED
+  ear_thickness:
+    value: 15.0
+    unit: mm
+    source: steel ear plate on the stabilizer top, two pieces
+    status: DECLARED
+  post_t_outer:
+    value: 175.0
+    unit: mm
+    source: post outer face, column-local t (outboard of the descent stop t 69.7 to 112.2)
+    status: DECLARED
+  ear_root_s:
+    value:
+    - 90.0
+    - 130.0
+    unit: mm
+    source: ear root s band, column-local (beside the roller carrier at |t| 28)
+    status: DECLARED
+  ear_root_t:
+    value:
+    - 40.0
+    - 135.0
+    unit: mm
+    source: ear root t band, column-local
+    status: DECLARED
+  form:
+    value: 'per rail: 10 mm plate on the two stabilizer carriage blocks (8 x M4), SHS 50 x 50 x 3 top member along t, SHS 50 x 50 x 3 post down to a 15 mm ear plate on the stabilizer top; ear bolted to
+      the stabilizer through a two-blade radial flexure; all joints bolted, no welding'
+    unit: ''
+    source: research/quinn/cr_scratch/step12.3_hanger_design.md R1 2, 4
+    status: DECLARED
+  mass:
+    value: 15.417
+    unit: kg
+    source: 'three brackets: post 2.571, top 0.474, ear 1.442, plate 0.482, fasteners and flexure 0.17 each; steel 7850 kg/m3; in W (hung on the link)'
+    status: DERIVED
+receiver_seat:
+  thickness:
+    value: 12
+    unit: mm
+    source: seat member 12 thick, top flush with the frame top (z_A 0); carries the shoulder and the spigot (research/quinn/cr_scratch/step12.3_systems_engineer.md section 3 option B and Deletion effects
+      key rows; gate ruling (human, 2026-12-06) item 4 (receiver seat option B, base stack down 12))
+    status: DECLARED
+  size_y:
+    value: 220.0
+    unit: mm
+    source: 'seat y extent: receiver.shoulder_od + 20 (SE section 4 receiver_seat.size y)'
+    status: DERIVED
+    expr: receiver.shoulder_od + 20
+  spigot_hole_dia:
+    value: 160.4
+    unit: mm
+    source: spigot hole moves from the plate to the seat (SE Deletion effects s2:base_spigot_hole)
+    status: DERIVED
+    expr: base.spigot_hole_dia
+  material:
+    value: 6061-T6
+    unit: ''
+    source: SE section 4
+    status: ASSUMED
+  form:
+    value: 6061-T6 plate between the base-frame plate supports (x +-82, touching their inner faces), y +-110, z_A -12 to 0, D160.4 spigot hole, 4 x M5 tapped on PCD 180 for the shoulder bolts; hung on two
+      30 x 30 x 3 angles bolted into the support inner-face slots (angles not modelled)
+    unit: ''
+    source: research/quinn/cr_scratch/step12.3_systems_engineer.md section 3 option B and Deletion effects key rows; gate ruling (human, 2026-12-06) item 4 (receiver seat option B, base stack down 12);
+      the Engineer picks the member form (sub-step 4)
+    status: DECLARED
+stabilizer:
+  stiffness_min:
+    value: 0.143
+    unit: N/um
+    source: 'research/quinn/cr_scratch/step12.3_systems_engineer.md section R1: stabilizer-to-frame >= 0.143 (100 N on the rollers, k_r = 0 bound, e_b 1.290); single gating key for both frame paths'
+    status: DERIVED
+hanger:
+  residual_stiffness_min:
+    value: 'NO ROLE: retired with the triangle hanger (Detail 12.3 item 3 R1)'
+    unit: ''
+    source: orchestrator, 2026-12-06; the R1 paths gate on stabilizer.stiffness_min directly
+    status: DECLARED

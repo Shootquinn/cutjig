@@ -103,10 +103,12 @@ Ring bracket, per rail (a = 0): ring ear 12 x 12 under tangential load, 5048 (83
 
 | Path | k (N/um) | Band | Worst pose | Brackets (3), N/mm | Frame alone, N/mm | Drift at 100 N, um | Tag |
 |---|---|---|---|---|---|---|---|
-| ring-to-frame | 0.3685 | 0.289 to 0.376 | top_stop | 6300 | 391.4 | 271 (266 to 346) | DERIVED |
-| stabilizer-to-frame | 0.1169 | 0.070 to 0.164 | top_stop | 147.9 | 558.9 | 855 (612 to 1438) | DERIVED |
+| ring-to-frame | 0.3686 | 0.289 to 0.376 | top_stop | 6300 | 391.4 | 271 (266 to 346) | DERIVED |
+| stabilizer-to-frame | 0.1520 | 0.085 to 0.223 | top_stop | 212.4 | 534.9 | 658 (450 to 1177) | DERIVED |
 
-By pose (N/mm), stabilizer path: load 117.1, start 120.8, capture_end 134.7, park 117.1, top_stop 116.9. Ring path: 369.7, 404.6, 680.1, 369.7, 368.5. The frame sets the ring path (94 % of its compliance). Carriage pitch and the joints set the stabilizer path. The triangle hanger's 0.352 was ring-to-stabilizer only, with no frame term, so it does not compare with these numbers. Raising the stabilizer path to about 0.17 at b = 600 takes a second block per stabilizer carriage: one more block (8 bought, 9 needed) and b 630 (DERIVED, not modelled).
+Sub-step 4 update (The Engineer, 2026-12-06; `step12.3_build/make_layer.py`, `make_layer.json`): stabilizer carriage = two HGH15CA blocks end to end (gate item 3), lower block at the R1 600 position, pair centre b = 630.7, option-B geometry (stack -12), stroke 600. Two-block pitch term (2 k_theta + k_radial p^2 / 2) / b^2 = 1350.0 N/mm (single block at b 600: 222.2); joints 377.1, post (L 580.7) 638.8, top member 979.7, plate (one block credited) 1030.7; bracket 141.6 N/mm (71.0 to 253.9) (DERIVED). The k values are the overlay expressions `guide.stiffness_*` (0.15205, 0.36855); the frame FE gives 0.1520 and 0.3685. The single-block row (0.1169) is superseded.
+
+By pose (N/mm), stabilizer path: load 152.3, start 158.7, capture_end 183.9, park 152.3, top_stop 152.0. Ring path: 369.7, 404.6, 680.2, 369.7, 368.5. The frame sets the ring path (94 % of its compliance). Carriage pitch and the joints set the stabilizer path. The triangle hanger's 0.352 was ring-to-stabilizer only, with no frame term, so it does not compare with these numbers. Raising the stabilizer path to about 0.17 at b = 600 takes a second block per stabilizer carriage: one more block (8 bought, 9 needed) and b 630 (DERIVED, not modelled).
 
 Overlay keys: `guide.stiffness_stabilizer_frame` and `guide.stiffness_ring_frame` are expressions over the term keys (`guide.path_factor`, `guide.k_stab_post`, `guide.carriage_ktheta`, `guide.stab_bracket_offset`, `guide.stab_joint_krot`, `guide.stab_plate_krot`, `guide.stab_top_length`, `guide.stab_section_inertia`, `guide.k_stab_ear`, `guide.k_flexure`, `guide.k_carriage_radial`, `guide.k_rail_mount`, `guide.k_ring_ear`, `guide.k_frame_stab`, `guide.k_frame_ring`). Each recomputes to the table within 0.03 %. `stabilizer.stiffness_min` 0.10 is a placeholder (ASSUMED). `hanger.residual_stiffness_min` is set to NO ROLE (retired).
 
@@ -172,6 +174,10 @@ Gate ruling (human, 2026-12-06, "yes accept it"):
 5. Vertical link: 3 x M8 rods as section 5.
 
 The sub-step 4 build models the two-block carriage, updates the `## Frame-path stiffness (R1)` table and writes the formatted acceptance line below from that table. Acceptance holds if both paths are >= 0.143; if the stabilizer path is below 0.143, the build stops and reports.
+
+Two-block result (sub-step 4, DERIVED): stabilizer-to-frame 0.1520 >= 0.143 at nominal (6.3 % margin); its low band 0.085 is below 0.143. Ring-to-frame 0.3686.
+
+ACCEPTED (human, 2026-12-06): ring-to-frame 0.3686 N/um, stabilizer-to-frame 0.1520 N/um, drift 658 um at the roller plane; requirement 0.143 N/um (stabilizer.stiffness_min, Systems Engineer R1; both paths at the worst pose top_stop, 100 N; two-block stabilizer carriage per the gate ruling)
 
 # Rejected option (triangle hanger)
 

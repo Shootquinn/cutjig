@@ -1,6 +1,6 @@
-# Step 12.2 not modelled and input manifest
+# Step 12.3 not modelled and input manifest
 
-218 unique feature ids across the five specs; 49 are not modelled (below), the rest are solids at every pose their source row applies (rule 6). Rows of kind line, arrow and callout are annotations (rule 3).
+237 unique feature ids across the five specs; 62 are not modelled (below), the rest are solids at every pose their source row applies (rule 6). Rows of kind line, arrow and callout are annotations (rule 3).
 
 ## Not modelled
 
@@ -8,6 +8,7 @@
 |---|---|
 | base_key_pockets | annotation (kind line, s2) |
 | base_pin_pocket | annotation (kind line, s2) |
+| base_plate | deleted, Design Notes 26 |
 | base_slots | annotation (kind line, s2) |
 | base_spigot_hole | annotation (kind line, s2) |
 | bore_ceiling | annotation (kind line, s1) |
@@ -26,6 +27,15 @@
 | foot_bolt_a | fastener (Detail 12.2 rule 4) |
 | foot_bolt_b | fastener (Detail 12.2 rule 4) |
 | foot_bolt_c | fastener (Detail 12.2 rule 4) |
+| gear_guard_1 | deleted, Design Notes 26 |
+| gear_guard_2 | deleted, Design Notes 26 |
+| gear_guard_3 | deleted, Design Notes 26 |
+| hanger_210_150 | superseded, Detail 12.3 R1 |
+| hanger_210_270 | superseded, Detail 12.3 R1 |
+| hanger_330_270 | superseded, Detail 12.3 R1 |
+| hanger_330_30 | superseded, Detail 12.3 R1 |
+| hanger_90_150 | superseded, Detail 12.3 R1 |
+| hanger_90_30 | superseded, Detail 12.3 R1 |
 | height_target | annotation (kind line, s1) |
 | hold_callout | annotation (kind callout, s3) |
 | keepout | annotation (kind line, s3) |
@@ -36,6 +46,9 @@
 | load_comp_c | annotation (kind arrow, s3) |
 | load_stall_down | annotation (kind arrow, s3) |
 | load_tension_c | annotation (kind arrow, s3) |
+| node_block_150 | deleted, Detail 12.3 R1 gate item 4 (gate ruling (human, 2026-12-06)): no hanger strut lands on the stabilizer |
+| node_block_270 | deleted, Detail 12.3 R1 gate item 4 (gate ruling (human, 2026-12-06)): no hanger strut lands on the stabilizer |
+| node_block_30 | deleted, Detail 12.3 R1 gate item 4 (gate ruling (human, 2026-12-06)): no hanger strut lands on the stabilizer |
 | nut_screws_c | fastener (Detail 12.2 rule 4) |
 | nut_station_park | annotation (kind line, s3) |
 | nut_station_start | annotation (kind line, s3) |
@@ -56,6 +69,26 @@
 | sync_callout | annotation (kind callout, s3) |
 | wingnut_sweep | annotation (kind line, s3) |
 
+## Deleted (Design Notes 26)
+
+Deleted ids: no solid at any pose; their spec rows stay, and every neighbour entry naming them is dropped from the clash views.
+
+| Id | Reason |
+|---|---|
+| base_plate | deleted, Design Notes 26 |
+| gear_guard_1 | deleted, Design Notes 26 |
+| gear_guard_2 | deleted, Design Notes 26 |
+| gear_guard_3 | deleted, Design Notes 26 |
+| hanger_210_150 | superseded, Detail 12.3 R1 |
+| hanger_210_270 | superseded, Detail 12.3 R1 |
+| hanger_330_270 | superseded, Detail 12.3 R1 |
+| hanger_330_30 | superseded, Detail 12.3 R1 |
+| hanger_90_150 | superseded, Detail 12.3 R1 |
+| hanger_90_30 | superseded, Detail 12.3 R1 |
+| node_block_150 | deleted, Detail 12.3 R1 gate item 4 (gate ruling (human, 2026-12-06)): no hanger strut lands on the stabilizer |
+| node_block_270 | deleted, Detail 12.3 R1 gate item 4 (gate ruling (human, 2026-12-06)): no hanger strut lands on the stabilizer |
+| node_block_30 | deleted, Detail 12.3 R1 gate item 4 (gate ruling (human, 2026-12-06)): no hanger strut lands on the stabilizer |
+
 ## Solids added beyond the spec ids
 
 Rotated copies (rule 4, screw-train rows drawn for screw c only; rotated about the drill axis by the S2 screw angle difference, screw a -120 deg, screw b -240 deg): anchor_bearing_a, anchor_bearing_b, anchor_locknut_a, anchor_locknut_b, coupling_a, coupling_b, guide_bearing_a, guide_bearing_b, liftmotor_pilot_a, liftmotor_pilot_b, liftmotor_shaft_a, liftmotor_shaft_b, screw_end_a, screw_end_b.
@@ -69,7 +102,7 @@ Amendment A2: drill_tube_stub (S4 figure crop) and the fastener groups foot_bolt
 
 ## Input manifest
 
-HEAD `987ffe409526c623baa6d65fac4f0336cab99e0e`; FreeCAD 1.1.4.
+HEAD `07ccf8a61ded58834ef8740af11cf431e2a65376`; FreeCAD 1.1.4.
 
 | File | SHA-256 |
 |---|---|
@@ -85,10 +118,12 @@ HEAD `987ffe409526c623baa6d65fac4f0336cab99e0e`; FreeCAD 1.1.4.
 | docs/sketches/s6_checks_r7.json | `db61dbb107e8ed2f72f2bd9bc040948817d5e93cfedb3c490f13e137ee9df306` |
 | docs/sketches/s6_spec.yaml | `129aa06c6623e632068917ac837ccc99216e19cbdab3c8df6a17293660875b77` |
 | params.yaml | `9469288a75c2dc57536e2a37f4e18db32e5da2a10d3bf8139cedfe006811c7b7` |
+| research/quinn/sketch3d/proposed_overlay_12.3.yaml | `ac76d3ce75f719269c5bcdcf5f8fc572a7bc00d9fdfced1b12da0028b8d7e3ba` |
+| research/quinn/sketch3d/design_12.3.yaml | `e0dddc2222a66f81b4033a7f1e0811cecb3ec96dad72a71881e5f3a1a729f199` |
 
 | Base part | Step 7 file | Transform (translation, mm) |
 |---|---|---|
-| collet | parts_cache/collet_100p0_clamped_Kd1.FCStd | z +100.000 |
-| holder | parts_cache/holder.FCStd | z +109.090 |
-| receiver | parts_cache/receiver.FCStd | z +100.000 |
-| wingnut | parts_cache/nut.FCStd | z +157.090 |
+| collet | parts_cache/collet_100p0_clamped_Kd1.FCStd | z +88.000 |
+| holder | parts_cache/holder.FCStd | z +97.090 |
+| receiver | parts_cache/receiver.FCStd | z +88.000 |
+| wingnut | parts_cache/nut.FCStd | z +145.090 |

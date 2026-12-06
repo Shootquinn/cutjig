@@ -9,6 +9,10 @@
    "reason": "annotation (kind line, s2)"
   },
   {
+   "id": "base_plate",
+   "reason": "deleted, Design Notes 26"
+  },
+  {
    "id": "base_slots",
    "reason": "annotation (kind line, s2)"
   },
@@ -81,6 +85,42 @@
    "reason": "fastener (Detail 12.2 rule 4)"
   },
   {
+   "id": "gear_guard_1",
+   "reason": "deleted, Design Notes 26"
+  },
+  {
+   "id": "gear_guard_2",
+   "reason": "deleted, Design Notes 26"
+  },
+  {
+   "id": "gear_guard_3",
+   "reason": "deleted, Design Notes 26"
+  },
+  {
+   "id": "hanger_210_150",
+   "reason": "superseded, Detail 12.3 R1"
+  },
+  {
+   "id": "hanger_210_270",
+   "reason": "superseded, Detail 12.3 R1"
+  },
+  {
+   "id": "hanger_330_270",
+   "reason": "superseded, Detail 12.3 R1"
+  },
+  {
+   "id": "hanger_330_30",
+   "reason": "superseded, Detail 12.3 R1"
+  },
+  {
+   "id": "hanger_90_150",
+   "reason": "superseded, Detail 12.3 R1"
+  },
+  {
+   "id": "hanger_90_30",
+   "reason": "superseded, Detail 12.3 R1"
+  },
+  {
    "id": "height_target",
    "reason": "annotation (kind line, s1)"
   },
@@ -119,6 +159,18 @@
   {
    "id": "load_tension_c",
    "reason": "annotation (kind arrow, s3)"
+  },
+  {
+   "id": "node_block_150",
+   "reason": "deleted, Detail 12.3 R1 gate item 4 (gate ruling (human, 2026-12-06)): no hanger strut lands on the stabilizer"
+  },
+  {
+   "id": "node_block_270",
+   "reason": "deleted, Detail 12.3 R1 gate item 4 (gate ruling (human, 2026-12-06)): no hanger strut lands on the stabilizer"
+  },
+  {
+   "id": "node_block_30",
+   "reason": "deleted, Detail 12.3 R1 gate item 4 (gate ruling (human, 2026-12-06)): no hanger strut lands on the stabilizer"
   },
   {
    "id": "nut_screws_c",

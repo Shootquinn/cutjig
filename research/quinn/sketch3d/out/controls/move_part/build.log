@@ -1,5 +1,5 @@
-2026-12-05 19:26:08 BUILD START control=move_part poses=None stages=None
-2026-12-05 19:26:11 T3D-0 gate ok (1850 keys)
-2026-12-05 19:26:12 plan: 218 ids, 49 not modelled, 185 solids at load, 0 cross rows (3.7s)
-2026-12-05 19:26:31 freecadcmd exit 0 in 18.4s
-2026-12-05 19:26:31 SKETCH3D BUILD COMPLETE (22.1s)
+2026-12-06 02:59:28 BUILD START control=move_part poses=None stages=None
+2026-12-06 02:59:31 T3D-0 gate ok (1850 keys)
+2026-12-06 02:59:32 plan: 237 ids, 62 not modelled, 191 solids at load, 0 cross rows (4.9s)
+2026-12-06 02:59:55 freecadcmd exit 0 in 22.2s
+2026-12-06 02:59:55 SKETCH3D BUILD COMPLETE (27.1s)
