@@ -65,3 +65,13 @@ SIGNED, The Software Engineer, 2026-12-06. Collected 48, red 26, green 22.
 **Problems.** (1) `hanger.residual_stiffness_min` (params) reads `stabilizer.stiffness_min` and goes stale; re-set or retire. (2) Both paths gate on one `stabilizer.stiffness_min`; the 0.274 ring-to-frame split is gated only if the overlay sets it.
 
 SIGNED, The Software Engineer, 2026-12-06. Collected 48, red 31, green 17.
+
+## Amendment R2 (cross-review, Topologist T1 and T4), 2026-12-06
+
+**T12.3-4 node blocks** (`test_t1234_node_blocks`). `node_block_30`, `_150`, `_270`: design row `deleted` starts `deleted`; no solid at any pose; not_modelled reason starts `deleted` and equals the design row; id under `## Deleted (Design Notes 26)` in not_modelled.md. Control `restore_node_block` (in-test, in-memory copies): (1) `node_block_150` solid restored at capture_end, expected failure `node_block_150: deleted (R1 gate item 4), solid at [capture_end]`; (2) its `deleted` key dropped and reason set to `s6: no z_rule` (the fallback path T3D-1 accepts), expected failures `node_block_150: design row deleted ''` and `node_block_150: not_modelled reason 's6: no z_rule'`; no other id moves.
+
+**T12.3-4 carriage volume** (`test_t1234_carriage_volume`). Per pose and rail: `carriage_<x>` / `rail_<x>` class N, volume 9,854.7 (one block, DERIVED (45 - 34.3) x 15 x 61.4); stabilizer carriage / rail class N, volume `guide.stab_block_count` x 9,854.7; tolerance 1 mm3. Control `carriage_volume` (in-test): `stab_carriage_a` / `rail_a` volume at capture_end set to 9,854.7 (one block off the rail), expected failure `stab_carriage_a / rail_a capture_end: N volume ('N', 9854.7), want 19709.4`, the only new failure.
+
+**Run.** Collected 52: 52 passed against out/ (RUN_ALL COMPLETE 03:00:23). Both controls fire. No control writes to `out/`.
+
+SIGNED, The Software Engineer, 2026-12-06. Collected 52, green 52.

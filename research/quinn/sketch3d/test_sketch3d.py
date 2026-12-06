@@ -1314,6 +1314,83 @@ def test_control_carriage_off_rail():
     assert not [b for b in got if not b.startswith(c)], f"control moved other parts: {got}"
 
 
+NODE_BLOCKS = ("node_block_30", "node_block_150", "node_block_270")   # R1 gate item 4: deleted through design rows
+BLOCK_N_VOL = 9854.7   # one HGH15CA block on its rail, clash N volume: (45 - 34.3) x 15 x 61.4 (cross-review T4, DERIVED)
+
+
+def node_block_failures(rows, st):
+    """Node blocks: design row carries `deleted` starting 'deleted'; no solid at any pose; not_modelled reason equals it;
+    listed under DELETED_HEAD. Catches a lost `deleted` key (row falls to the 'no z_rule' not-modelled path)."""
+    by, bad = {d.get("id"): d for d in rows}, []
+    sec = md_section(st["nm_md"], DELETED_HEAD) or ""
+    for i in NODE_BLOCKS:
+        why = str((by.get(i) or {}).get("deleted") or "")
+        if not why.startswith("deleted"):
+            bad.append(f"{i}: design row deleted {why!r}, want 'deleted, ...'")
+        at = [p for p in POSES if i in st["present"][p]]
+        if at:
+            bad.append(f"{i}: deleted (R1 gate item 4), solid at {at}")
+        r = str((st["nm"].get(i) or {}).get("reason") or "")
+        if not r.startswith("deleted") or (why and r != why):
+            bad.append(f"{i}: not_modelled reason {r!r}, want the design row's 'deleted, ...'")
+        if not re.search(rf"\b{i}\b", sec):
+            bad.append(f"{i}: not under '{DELETED_HEAD}' in not_modelled.md")
+    return bad
+
+
+def test_t1234_node_blocks():
+    need(DESIGN)
+    bad = node_block_failures(design_rows(), build_state(OUT))
+    assert not bad, f"T12.3-4 node blocks: {len(bad)}: {bad[:10]}"
+
+
+def test_control_restore_node_block():
+    """In-test: (1) node_block_150 solid restored at capture_end; (2) its `deleted` key dropped, reason on the no z_rule path."""
+    need(DESIGN)
+    rows, st = design_rows(), build_state(OUT)
+    base = node_block_failures(rows, st)
+    got = [b for b in node_block_failures(rows, _restore(st, "node_block_150")) if b not in base]
+    assert any(b.startswith("node_block_150: deleted") for b in got), f"node-block check did not fire on a restored solid: {got}"
+    lost = [{k: v for k, v in d.items() if k != "deleted"} if d.get("id") == "node_block_150" else d for d in rows]
+    st2 = copy.deepcopy(st)
+    st2["nm"]["node_block_150"] = {"id": "node_block_150", "reason": "s6: no z_rule"}
+    got = [b for b in node_block_failures(lost, st2) if b not in base]
+    assert any(b.startswith("node_block_150: design row deleted") for b in got) \
+        and any(b.startswith("node_block_150: not_modelled reason") for b in got), f"node-block check did not fire on a lost key: {got}"
+    assert not [b for b in got if not b.startswith("node_block_150")], f"control moved other ids: {got}"
+
+
+def carriage_volume_failures(clash):
+    """Per pose and rail: carriage_<x> / rail_<x> class N volume BLOCK_N_VOL; stab carriage / rail N volume
+    guide.stab_block_count x BLOCK_N_VOL; both within 1 mm3. Fires on a block on the wrong side, off the rail or off the face."""
+    n, sc, bad = params13().get("guide.stab_block_count"), stab_carriages(), []
+    for p in POSES:
+        for r, lift in RAILS.items():
+            for c, want in [(lift, BLOCK_N_VOL)] + [(s, n * BLOCK_N_VOL) for s in sc.get(r, [])]:
+                row = clash[p].get(tuple(sorted((c, r))))
+                if row is None or row.get("class") != "N" or abs((row.get("volume") or 0) - want) > 1.0:
+                    bad.append(f"{c} / {r} {p}: N volume {row and (row.get('class'), row.get('volume'))}, want {want:.1f}")
+    return bad
+
+
+def test_t1234_carriage_volume():
+    need(DESIGN), need(OVL13)
+    bad = carriage_volume_failures(build_state(OUT)["clash"])
+    assert not bad, f"T12.3-4 carriage volume: {len(bad)}: {bad[:10]}"
+
+
+def test_control_carriage_volume():
+    """In-test: rail_a stabilizer carriage / rail_a N volume at capture_end set to one block; must fire on it alone."""
+    need(DESIGN), need(OVL13)
+    clash = build_state(OUT)["clash"]
+    c, base = stab_carriages()["rail_a"][0], carriage_volume_failures(clash)
+    bad_c = copy.deepcopy(clash)
+    bad_c[CONTROL_POSE][tuple(sorted((c, "rail_a")))]["volume"] = BLOCK_N_VOL
+    got = [b for b in carriage_volume_failures(bad_c) if b not in base]
+    assert any(b.startswith(f"{c} / rail_a {CONTROL_POSE}") for b in got), f"carriage-volume check did not fire on {c}: {got}"
+    assert len(got) == 1, f"control moved other rows: {got}"
+
+
 def expected_changes():
     old = {p: {tuple(sorted(r["pair"])): r for r in jload(OUT7 / f"clash_{p}.json")["rows"]} for p in POSES}
     new = {p: {tuple(sorted(r["pair"])): r for r in jload(OUT / f"clash_{p}.json")["rows"]} for p in POSES}
