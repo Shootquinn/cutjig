@@ -102,3 +102,25 @@ Seat bending, A: 1029.5 N mid-span on the 164 clear span, M 42.2 N m, Z 5280 mm3
 4. Mesh guarding has no owner after the deletion (section 2 placeholder).
 
 Word count (script, non-table lines, headings included): 734.
+
+## R1: budget on the rail-guided paths
+
+Model: 12.1b `lateral_solve` at z_F -840, fixed terms 0.0603, e_b <= 1.29; mesh spring k_m (128.6 N/mm) in series with ring-to-frame k_r; k_s runs roller to frame. k_r infinite reproduces 0.134 N/um, 89.3 N, 0.666 mm.
+
+Paths (Detail 12.3 R1):
+- Stabilizer-to-frame: tip → rollers → stabilizer → 300 bracket → stabilizer carriage → rail → column. Carries the roller share.
+- Ring-to-frame: drill top → bevel mesh → ring → 300 bracket → lift carriage → rail → column. Carries the mesh share only.
+
+Split of the 0.730 tip allowance. The stabilizer no longer hangs from the ring, so ring translation no longer reaches the tip 1:1 (Problems 1 superseded). Ring drift sits in series with the mesh spring and reaches the tip through the roller-plane pivot at 88.5/896.5 = 0.099; a softer ring path only moves load from the mesh to the rollers. Allocation: the whole 0.730 goes to the stabilizer-to-frame path, sized with no credit from the ring path (k_r = 0, all 100 N on the rollers). The ring-to-frame path then draws 0 of the tip allowance. The 0.300 / 0.274 half split is retired.
+
+| Path | Requirement | Tag, basis |
+|---|---|---|
+| Stabilizer-to-frame | >= 0.143 N/um (100 N on rollers, 0.697 mm at the roller plane, e_b 1.290) | DERIVED, k_r = 0 bound; 100 N load ASSUMED (Detail 2) |
+| Ring-to-frame | >= 0.134 N/um | DECLARED: tip-budget need is 0 (DERIVED); 0.134 holds ring drift under the mesh share (8.2 N) to 0.061 mm, 0.006 at the tip |
+| Alternative, 41.3 N cutter case | stabilizer-to-frame >= 0.058 N/um | DERIVED, k_r = 0 bound |
+
+At 0.143 stabilizer and 0.134 ring together: e_b 1.257, margin 0.033 (DERIVED).
+
+**Single gating key.** `stabilizer.stiffness_min` = **0.143 N/um** (DERIVED), the larger of the two; T12.3-3 compares both `guide.stiffness_stabilizer_frame` and `guide.stiffness_ring_frame` against it. The ring path is then held 7 % above its own requirement.
+
+**`hanger.residual_stiffness_min`: NO ROLE (retired).** Under R1 the ring-to-stabilizer link carries vertical load only; no lateral load passes through it, so no residual lateral stiffness is owed by it. Its expr reads a hanger stiffness that no longer exists (test plan Amendment R1 Problems 1). Source text: "NO ROLE under Detail 12.3 R1: link carries vertical load only; lateral path is stabilizer, bracket, carriage, rail, column".
