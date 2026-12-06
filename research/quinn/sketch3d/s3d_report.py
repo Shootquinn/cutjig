@@ -13,6 +13,25 @@ ENV = {"iris_envelope": "iris.throat_open_radius, drill.inner_barrel_id, drill.h
        "spider_joint_envelope": "drill.inner_barrel_id, drill.length (drill_top), drill.barrel_socket_floor_above_tip"}
 
 
+# Manager close (step12.2_manager_close.md) edits 1 to 7: notes keyed by pair
+NOTES = {
+    ("receiver", "receiver_spigot"): "One body twice: the Step 7 receiver includes the spigot that S4 draws as receiver_spigot. Model-source; no design action.",
+    ("drill_flange", "v_insert"): "S3 drill_flange section is solid where the S6 v_insert sits (no insert pocket drawn in S3). Sketch-source; Sean: S3 section only.",
+    ("collar", "holder"): "One body twice: the Step 7 holder carries the collar that S4 draws as collar (holder z_max +6.00 below). Model-source; no design action.",
+    ("collet", "core_seat"): "One body twice: S4 core_seat is the ledge of the Step 7 Kd1 collet. Model-source; no design action.",
+    ("washer", "wingnut"): "S4 washer face 0.172 into the Step 7 wing-nut seat; unchanged after the receiver re-placement. Sean: which stack governs.",
+    ("holder", "receiver"): "Step 7 Kd1 holder to Step 7 receiver 0.125 at r 70, z_S 109; S1 declares G 0.2. Sean: confirm g_min or the register fit.",
+    ("receiver", "wingnut"): "common raised: Null shape at every pose; this C pair is unchecked.",
+}
+CROSS_NOTE = ("All 16 rows (80 pose rows) are Step 7 models against S1 r16 rows. receiver radial -20.0: S1 row includes the D200 "
+              "shoulder (receiver_shoulder), Step 7 receiver has none; receiver z_min -12.0: Step 7 receiver includes the spigot (G1). "
+              "holder radial +4.16, z_max +6.0: Step 7 holder envelope with its collar (G3). collet radial -0.30: Step 7 clamped Kd1 "
+              "file against the S1 row diameter. wingnut y -19.86: S1 row span 230.00, Step 7 nut 190.28; Sean: which governs. "
+              "Model-source; no design interference.")
+GEOM_NOTE = ("Cross-review note for Sean: the S2 back_cap / hanger_90_30, _90_150 N source figure 0.32 mm2 is stale; the 3D strut "
+             "clears the cap by 81.14 (N table).")
+
+
 def j(name):
     return json.loads((OUT / name).read_text(encoding="utf-8"))
 
@@ -106,6 +125,8 @@ def main():
             note = f"pitch_r_3d {r['pitch_r_3d']:.3f}"
         if any(p in ENV for p in pair):
             note = "ASSUMED envelope; " + note
+        if tuple(pair) in NOTES:
+            note = NOTES[tuple(pair)]
         ps = "all" if len(e["poses"]) == 5 else ", ".join(e["poses"])
         return (f"| {n} | {pair[0]} / {pair[1]} | {ps} | {cl} | {fmt(r.get('g_min'), 1)} | {fmt(r['volume'], 1)} | "
                 f"{fmt(r['penetration_t'], 3)} | {fmt(r['dist'], 3)} | {loc(r)} | {note} |")
@@ -114,6 +135,7 @@ def main():
           "G numbers are the markers in the isometric PNGs.", ""] + hdr
     for n, ((pair, cl, tag), e) in enumerate(geometry_rows(), 1):
         L.append(line(f"G{n}", pair, cl, e))
+    L += ["", GEOM_NOTE]
     L += ["", "## Build-artefact findings", ""] + hdr
     for k, ((pair, cl, tag), e) in enumerate(sorted(((k, e) for k, e in gf.items() if k[2] == "build_artefact"),
                                                    key=lambda kv: -kv[1]["worst"]["volume"]), 1):
@@ -144,6 +166,7 @@ def main():
         r = e["r"]
         ps = "all" if len(e["poses"]) == 5 else ", ".join(e["poses"])
         L.append(f"| {i} | {f} | {ps} | {fmt(r.get('s1'))} | {fmt(r.get('step7'))} | {dl:+.3f} |")
+    L += ["", CROSS_NOTE]
     dis = {}
     for p in POSES:
         for r in clash[p]["rows"]:

@@ -17,12 +17,14 @@ Volume (mm3), penetration t (mm), dist (mm) and location (x, y, z in z_S) at the
 
 | # | Pair | Poses | Class | g_min | Volume | t | dist | Location | Note |
 |---|---|---|---|---|---|---|---|---|---|
-| G1 | receiver / receiver_spigot | all | C |  | 180955.7 | 9.231 | 0.000 | (0, -0, 66) |  |
-| G2 | drill_flange / v_insert | all | C |  | 126896.8 | 4.102 | 0.000 | (0, 0, 1831) |  |
-| G3 | collar / holder | all | C |  | 51607.8 | 4.558 | 0.000 | (0, 0, 217) |  |
-| G4 | collet / core_seat | all | C |  | 2250.3 | 1.326 | 0.000 | (0, 0, 101) |  |
-| G5 | washer / wingnut | all | C |  | 6.3 | 0.172 | 0.000 | (16, 0, 206) |  |
-| G6 | holder / receiver | all | G | 0.2 | 0.0 | 0.000 | 0.125 | (52, 47, 109) |  |
+| G1 | receiver / receiver_spigot | all | C |  | 180955.7 | 9.231 | 0.000 | (0, -0, 66) | One body twice: the Step 7 receiver includes the spigot that S4 draws as receiver_spigot. Model-source; no design action. |
+| G2 | drill_flange / v_insert | all | C |  | 126896.8 | 4.102 | 0.000 | (0, 0, 1831) | S3 drill_flange section is solid where the S6 v_insert sits (no insert pocket drawn in S3). Sketch-source; Sean: S3 section only. |
+| G3 | collar / holder | all | C |  | 51607.8 | 4.558 | 0.000 | (0, 0, 217) | One body twice: the Step 7 holder carries the collar that S4 draws as collar (holder z_max +6.00 below). Model-source; no design action. |
+| G4 | collet / core_seat | all | C |  | 2250.3 | 1.326 | 0.000 | (0, 0, 101) | One body twice: S4 core_seat is the ledge of the Step 7 Kd1 collet. Model-source; no design action. |
+| G5 | washer / wingnut | all | C |  | 6.3 | 0.172 | 0.000 | (16, 0, 206) | S4 washer face 0.172 into the Step 7 wing-nut seat; unchanged after the receiver re-placement. Sean: which stack governs. |
+| G6 | holder / receiver | all | G | 0.2 | 0.0 | 0.000 | 0.125 | (52, 47, 109) | Step 7 Kd1 holder to Step 7 receiver 0.125 at r 70, z_S 109; S1 declares G 0.2. Sean: confirm g_min or the register fit. |
+
+Cross-review note for Sean: the S2 back_cap / hanger_90_30, _90_150 N source figure 0.32 mm2 is stale; the 3D strut clears the cap by 81.14 (N table).
 
 ## Build-artefact findings
 
@@ -90,7 +92,7 @@ Volume (mm3), penetration t (mm), dist (mm) and location (x, y, z in z_S) at the
 | B60 | rail_a / ring | all | G | 10.0 | 0.0 | 0.000 | 6.183 | (-243, 106, 1872) | stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (contain |
 | B61 | rail_b / ring | all | G | 10.0 | 0.0 | 0.000 | 6.183 | (243, 106, 1872) | stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (contain |
 | B62 | rail_c / ring | all | G | 10.0 | 0.0 | 0.000 | 6.183 | (30, -263, 1872) | stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (contain |
-| B63 | receiver / wingnut | all | C |  | 0.0 | 0.000 | 0.000 | (-73, 3, 158) | common raised: Null shape |
+| B63 | receiver / wingnut | all | C |  | 0.0 | 0.000 | 0.000 | (-73, 3, 158) | common raised: Null shape at every pose; this C pair is unchecked. |
 
 ## ASSUMED envelopes (rule 5, other developer)
 
@@ -235,6 +237,8 @@ Rows of one id in two specs differing by more than 0.01 mm: 0. Step 7 models aga
 | receiver | step7_z_min | all | 72.00 | 60.00 | -12.000 |
 | wingnut | step7_y_max | all | 115.00 | 95.14 | -19.860 |
 | wingnut | step7_y_min | all | -115.00 | -95.14 | +19.860 |
+
+All 16 rows (80 pose rows) are Step 7 models against S1 r16 rows. receiver radial -20.0: S1 row includes the D200 shoulder (receiver_shoulder), Step 7 receiver has none; receiver z_min -12.0: Step 7 receiver includes the spigot (G1). holder radial +4.16, z_max +6.0: Step 7 holder envelope with its collar (G3). collet radial -0.30: Step 7 clamped Kd1 file against the S1 row diameter. wingnut y -19.86: S1 row span 230.00, Step 7 nut 190.28; Sean: which governs. Model-source; no design interference.
 
 ## Pairs whose views disagree on the class
 

@@ -62,14 +62,16 @@ def iso(pose, mdir, markers):
         s = sols.get(f"screw_{L}")
         if s:
             c = centre(s["bbox"])
-            ax.text(c[0], c[1], s["bbox"][5] + 60, f"screw {L}", fontsize=9, weight="bold", color="k", zorder=12)
+            ax.text(c[0], c[1], s["bbox"][5] + 150, f"screw {L}", fontsize=9, weight="bold", color="k", zorder=12)
     zt = sols["base_plate"]["bbox"][5] if "base_plate" in sols else 72
     ax.quiver(0, 0, zt + 2, 330, 0, 0, color="k", linewidth=1.5, arrow_length_ratio=0.12)   # I2: slot line C, +X
     ax.text(345, 0, zt + 10, "slot line C (+X)", fontsize=8)
     for n, (pose_, loc) in markers:   # I3: geometry findings keyed to clash_report.md
         if pose_ == pose and loc:
             ax.scatter([loc[0]], [loc[1]], [loc[2]], s=90, c="yellow", edgecolors="k", depthshade=False, zorder=10)
-            ax.text(loc[0] + 25, loc[1], loc[2] + 25, f"G{n}", fontsize=9, weight="bold", color="k", zorder=11)
+            dx, dz = (60, 30 + 55 * (n - 1)) if n % 2 else (-140, 30 + 55 * (n - 1))   # staggered: G1/G4, G3/G5 apart
+            ax.plot([loc[0], loc[0] + dx], [loc[1], loc[1]], [loc[2], loc[2] + dz], color="k", linewidth=0.6, zorder=10)
+            ax.text(loc[0] + dx, loc[1], loc[2] + dz, f"G{n}", fontsize=9, weight="bold", color="k", zorder=11)
     ax.set_xlim(-700, 700)
     ax.set_ylim(-700, 700)
     ax.set_zlim(0, 2150)
@@ -104,7 +106,9 @@ def section_panel(ax, pose, mdir, numbers):
         zs = [p[1] for w in wires for p in w]
         if ys:
             n = numbers.setdefault(i, len(numbers) + 1)   # S1: numbers keyed to the side list
-            ax.text((max(ys) + min(ys)) / 2, (max(zs) + min(zs)) / 2, str(n), fontsize=7, ha="center", va="center",
+            yl = min(max((max(ys) + min(ys)) / 2, -400), 400)
+            zl = (max(zs) + min(zs)) / 2 + (9 if n % 2 else -9)   # alternate rows so neighbours do not touch
+            ax.text(yl, zl, str(n), fontsize=7, ha="center", va="center",
                     bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.8))
     sc = sols.get("screw_c")
     yc = centre(sc["bbox"])[1] if sc else None
