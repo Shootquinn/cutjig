@@ -1,0 +1,146 @@
+_note: candidate key block, Step 12.3 2b; the build sub-step assembles the overlay
+leaves:
+  hanger.form:
+    value: 'hexapod: six 1 in Sch 80 PVC pipe struts, three top nodes on the ring underside under the lobes (pinion.angle, r hanger.top_node_r), three bottom nodes on the node blocks on the stabilizer top
+      (stabilizer.roller_angle, r hanger.bottom_node_r); one printed PLA Y per node takes the two pipe ends in bonded sockets and bolts to the node with 2 x M8; no mid-span ring'
+    unit: ''
+    source: Design Notes 26 (human, 2026-12-06); research/quinn/cr_scratch/step12.3_hanger_design.md 2
+    status: DECLARED
+  hanger.strut_od:
+    value: 33.4
+    unit: mm
+    source: ASTM D1785 1 in Sch 80 OD 1.315 in (Detail 12.3 item 3; engineeringtoolbox D1785 table)
+    status: DECLARED
+  hanger.strut_wall:
+    value: 4.55
+    unit: mm
+    source: ASTM D1785 1 in Sch 80 min wall 0.179 in (as strut_od)
+    status: DECLARED
+  hanger.youngs_modulus:
+    value: 2758
+    unit: N/mm2
+    source: PVC 1120, ASTM D1784 cell class 12454 min tensile modulus 400,000 psi; NOT CONFIRMED against a datasheet
+    status: DECLARED
+  hanger.pipe_density:
+    value: 1.4e-06
+    unit: kg/mm3
+    source: PVC 1120 1.40 g/cm3 (D1784 class)
+    status: DECLARED
+  hanger.y_socket_bottom_top:
+    value: 114
+    unit: mm
+    source: 'node point to socket bottom along the strut, top Y: bores 33.8 + web 3 apart at the 18.59 deg included angle (research/quinn/cr_scratch/step12.3_hanger_design.md 2)'
+    status: DERIVED
+  hanger.y_socket_bottom_bottom:
+    value: 68
+    unit: mm
+    source: as top, bottom Y, included angle 31.47 deg (research/quinn/cr_scratch/step12.3_hanger_design.md 2)
+    status: DERIVED
+  hanger.y_socket_depth:
+    value: 45
+    unit: mm
+    source: bonded socket depth, 1.35 OD (research/quinn/cr_scratch/step12.3_hanger_design.md 2)
+    status: DECLARED
+  hanger.y_socket_bore:
+    value: 33.8
+    unit: mm
+    source: pipe OD + 0.40 bond gap (research/quinn/cr_scratch/step12.3_hanger_design.md 2)
+    status: DECLARED
+  hanger.y_socket_od:
+    value: 45.8
+    unit: mm
+    source: bore + 2 x 6 wall; the Y arm radius 22.9 about each strut axis (research/quinn/cr_scratch/step12.3_hanger_design.md 2)
+    status: DECLARED
+  hanger.length_adjust:
+    value: 3
+    unit: mm
+    source: pipe seat gap per socket at nominal; +-3 per end, +-6 per strut (research/quinn/cr_scratch/step12.3_hanger_design.md 4 (vi))
+    status: DECLARED
+  hanger.pipe_length:
+    value: 568.473
+    unit: mm
+    source: socket bottom to socket bottom along the strut (nominal pipe seat)
+    status: DERIVED
+    expr: hanger.strut_length - hanger.y_socket_bottom_top - hanger.y_socket_bottom_bottom
+  hanger.mass:
+    value: 1.948445
+    unit: kg
+    source: six PVC pipes cut to hanger.pipe_length - 2 hanger.length_adjust, PVC 1.40 g/cm3; in W
+    status: DERIVED
+    expr: hanger.strut_count * pi * (hanger.strut_od - hanger.strut_wall) * hanger.strut_wall * (hanger.pipe_length - 2 * hanger.length_adjust) * hanger.pipe_density
+  hanger.end_fitting:
+    value: printed PLA Y per node, 100 % infill, printed with the strut plane on the bed; two sockets bore 33.8 x 45 deep, wall 6; pipe bonded with 2-part structural epoxy (abraded) plus one M5 8.8 cross
+      bolt per socket, match-drilled after squaring; 5 x 24 x 46 steel nut plate captured 8 above the node face, 2 x M8 8.8 to the node, snug (no preload credit)
+    unit: ''
+    source: research/quinn/cr_scratch/step12.3_hanger_design.md 2
+    status: DECLARED
+  hanger.end_fitting_mass:
+    value: 2.169
+    unit: kg
+    source: six PLA Ys (Monte Carlo volume, top 334 cm3, bottom 223 cm3, 1.24 g/cm3) + 12 M5 cross bolts; in W (research/quinn/cr_scratch/step12.3_hanger_design.md 5)
+    status: DERIVED
+  hanger.top_node_mass:
+    value: 0.3
+    unit: kg
+    source: 3 nut plates + 6 M8 sets at the top nodes; steel top-node blocks and clevis cheeks deleted; in W (research/quinn/cr_scratch/step12.3_hanger_design.md 5)
+    status: DERIVED
+  hanger.node_bolt:
+    value: '2 x M8 8.8 per node; top: M8 x 30 down through the ring at (r 235, t +-12) into the captured nut plate, head on the ring top; bottom: M8 x 60 up through the stabilizer ring and node block at
+      (r 128, r 152, t 0) into the captured nut plate'
+    unit: ''
+    source: research/quinn/cr_scratch/step12.3_hanger_design.md 2; ruling R-b (modelled)
+    status: DECLARED
+  hanger.stiffness_joints:
+    value: 17.086
+    unit: N/um
+    source: 'per joint end, mean of top and bottom Y: socket, bond, PLA arm and hub, clamp layer, bolts in series (textbook estimates on DECLARED dimensions; research/quinn/cr_scratch/step12.3_hanger_design.md
+      4 (i))'
+    status: DERIVED
+  hanger.roller_plane_factor:
+    value: 0.9714
+    unit: ''
+    source: six-DOF hexapod (stabilizer tilt) over 3 k (h/L)^2, load at the roller plane 30 below the bottom-node plane; frame check equal within 0.01 %
+    status: DERIVED
+  hanger.ring_stiffness_gain:
+    value: 1.00001
+    unit: ''
+    source: '3D frame, pinned nodes, 3/4 in Sch 80 PVC hexagon at mid height, rigid ring joints: 1.0000 (fixed nodes 1.042)'
+    status: DERIVED
+  hanger.ring_fitted:
+    value: false
+    unit: ''
+    source: ring adds no lateral stiffness (gain 1.0000) and buckling margin without it is 16.8 (research/quinn/cr_scratch/step12.3_hanger_design.md 3)
+    status: DERIVED
+  hanger.stiffness_struts:
+    value: 0.338447
+    unit: N/um
+    source: 3 E A / L sin^2, struts only over the full node-to-node length, pinned ideal joints (PVC)
+    status: DERIVED
+    expr: 3 * hanger.youngs_modulus * pi * (hanger.strut_od - hanger.strut_wall) * hanger.strut_wall / hanger.strut_length * hanger.strut_horizontal * hanger.strut_horizontal / (hanger.strut_length * hanger.strut_length)
+      / 1000
+  hanger.stiffness_lateral:
+    value: 0.351665
+    unit: N/um
+    source: 'hexapod lateral stiffness at the roller plane, no ring: 3 k_strut (h / L)^2 x roller_plane_factor, 1 / k_strut = pipe_length / (E A) + 2 / stiffness_joints (research/quinn/cr_scratch/step12.3_hanger_design.md
+      4 (i))'
+    status: DERIVED
+    expr: 3 / (hanger.pipe_length / (hanger.youngs_modulus * pi * (hanger.strut_od - hanger.strut_wall) * hanger.strut_wall) + 2 / (hanger.stiffness_joints * 1000)) * hanger.strut_horizontal * hanger.strut_horizontal
+      / (hanger.strut_length * hanger.strut_length) / 1000 * hanger.roller_plane_factor
+  hanger.stiffness_lateral_ring:
+    value: 0.351669
+    unit: N/um
+    source: as stiffness_lateral x ring_stiffness_gain (research/quinn/cr_scratch/step12.3_hanger_design.md 4 (i))
+    status: DERIVED
+    expr: 3 / (hanger.pipe_length / (hanger.youngs_modulus * pi * (hanger.strut_od - hanger.strut_wall) * hanger.strut_wall) + 2 / (hanger.stiffness_joints * 1000)) * hanger.strut_horizontal * hanger.strut_horizontal
+      / (hanger.strut_length * hanger.strut_length) / 1000 * hanger.roller_plane_factor * hanger.ring_stiffness_gain
+  stabilizer.stiffness_min:
+    value: 0.1
+    unit: N/um
+    source: 'PLACEHOLDER: the orchestrator replaces it with the Systems Engineer''s k_min (step12.3_systems_engineer.md); keep it unequal to hanger.stiffness_lateral and re-set hanger.residual_stiffness_min'
+    status: ASSUMED
+  hanger.residual_stiffness_min:
+    value: 0.139735
+    unit: N/um
+    source: series requirement on the rest of the chain; recompute when stabilizer.stiffness_min is replaced
+    status: DERIVED
+    expr: 1 / (1 / stabilizer.stiffness_min - 1 / hanger.stiffness_lateral)

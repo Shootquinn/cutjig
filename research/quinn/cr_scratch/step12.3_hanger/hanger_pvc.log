@@ -1,0 +1,156 @@
+{
+ "geometry": {
+  "alpha_deg": 15.83310138752892,
+  "included_top_deg": 18.594480936904034,
+  "included_bottom_deg": 31.469440918911154,
+  "d_sb_top": 114,
+  "d_sb_bottom": 68,
+  "mouth_top": 159.0,
+  "mouth_bottom": 113.0,
+  "pipe_nominal": 568.473,
+  "pipe_cut": 562.473,
+  "A_pipe": 412.3890136550981,
+  "I_pipe": 43972.267296642516,
+  "strut_length": 750.473,
+  "h": 204.756,
+  "drop": 722.0,
+  "y": {
+   "bore": 33.8,
+   "socket_depth": 45.0,
+   "socket_wall": 6.0,
+   "web": 3.0,
+   "nut_plate_t": 5.0,
+   "clamp_layer": 8.0,
+   "hub_h": 20.0,
+   "adjust": 3.0,
+   "bolt": "2 x M8 8.8 per node",
+   "cross_pin": "M5 8.8 cross bolt per socket, match-drilled",
+   "socket_od": 45.8
+  }
+ },
+ "k": {
+  "k_formula": 0.3620191634874245,
+  "k_sixdof": 0.35165276623267594,
+  "roller_plane_factor": 0.9713650593662325,
+  "k_low": 0.25298199830059676,
+  "k_high": 0.4658302426021307,
+  "stiffness_joints_N_per_um": 17.086023497602927,
+  "ring_gain": 1.000010889707998,
+  "frame": {
+   "pinned": {
+    "k_no_ring": 351.6557972462221,
+    "k_ring": 351.65962667516993,
+    "gain": 1.000010889707998
+   },
+   "fixed": {
+    "k_no_ring": 366.11989975177516,
+    "k_ring": 381.43984358279096,
+    "gain": 1.041844062126649
+   }
+  }
+ },
+ "loads": {
+  "100N": {
+   "F_roller": 100.0,
+   "drift_um": 284.37143000841235,
+   "drift_ring_um": 284.3683333202986,
+   "drift_um_low": 395.2850426976966,
+   "drift_um_high": 214.6704761833396,
+   "max_compression": 113.33767627419199,
+   "max_tension": 134.49219191045913
+  },
+  "WT": {
+   "F_roller": 0.0,
+   "drift_um": 0.0,
+   "drift_ring_um": 0.0,
+   "drift_um_low": 0.0,
+   "drift_um_high": 0.0,
+   "max_compression": -0.0,
+   "max_tension": 10.577257818133583
+  },
+  "WTIL": {
+   "F_roller": 100.28674351307473,
+   "drift_um": 285.1868466369993,
+   "drift_ring_um": 285.1837410693333,
+   "drift_um_low": 396.4184969157869,
+   "drift_um_high": 215.28602984828194,
+   "max_compression": 113.69299430943256,
+   "max_tension": 134.8475099456997
+  }
+ },
+ "W": 61.05577456904344,
+ "checks": {
+  "buckling": {
+   "Pcr": 2125.2142646597567,
+   "Pcr_hot": 1910.9975983887587,
+   "Pcr_ring": 8500.857058639027,
+   "Cmax": 113.69299430943256,
+   "margin": 16.808402399779283,
+   "margin_ring": 67.23360959911713,
+   "sigma_c": 0.27569355764777914
+  },
+  "joints": {
+   "bond_cap": 9443.627516690918,
+   "bond_margin": 70.03190137136141,
+   "pin_cap": 1200.0,
+   "pin_margin": 8.898940740420162,
+   "bolt_cap": 42456.0,
+   "bolt_margin": 157.42226169803266,
+   "plate_bearing_MPa": 1.1237292495474975,
+   "nut_plate_p_MPa": 0.27611030546584475,
+   "bond_tau_sustained": 0.002240083654176122
+  },
+  "creep": {
+   "pvc_sustained_MPa": 0.025648738128072154,
+   "pla_arm_sustained_MPa": 0.006420254633257778,
+   "pla_hub_sustained_MPa": 0.012840509266515556
+  }
+ },
+ "mass": {
+  "pvc": 1.9484445596920412,
+  "y_pla": 2.073215593486144,
+  "y_top_cm3": 334.03431237449985,
+  "y_bottom_cm3": 223.28170737984,
+  "bolts": 0.696,
+  "total": 4.717660153178185,
+  "y_outside_run7_envelope_frac": {
+   "top": 0.0,
+   "bottom": 0.0
+  }
+ },
+ "print": {
+  "cm3": 1671.9480592630193,
+  "hours": 83.59740296315097,
+  "hours_top": 16.701715618724993,
+  "hours_bottom": 11.164085368992
+ },
+ "parts_top": {
+  "socket": 3.049375312235651e-05,
+  "adhesive": 4.235660494794288e-08,
+  "arm": 2.904864837806021e-05,
+  "clamp": 1.8793924855199797e-06,
+  "bolts": 2.0491803278688526e-06
+ },
+ "parts_bot": {
+  "socket": 3.049375312235651e-05,
+  "adhesive": 4.235660494794288e-08,
+  "arm": 1.9076724307979837e-05,
+  "clamp": 1.8793924855199797e-06,
+  "bolts": 2.0491803278688526e-06
+ }
+}
+roller_carrier_a {'pose': 'capture_end', 'strut': 'hanger_210_150', 'cls': 'G', 'g_min': 5.0, 'run7': 11.431552113813286, 'd_along': -3.9978541231365408, 'where': 'bottom Y', 'new': 12.681552113813286}
+roller_carrier_c {'pose': 'capture_end', 'strut': 'hanger_210_270', 'cls': 'G', 'g_min': 5.0, 'run7': 11.43155211381329, 'd_along': -3.997854123136543, 'where': 'bottom Y', 'new': 12.68155211381329}
+roller_carrier_b {'pose': 'capture_end', 'strut': 'hanger_330_30', 'cls': 'G', 'g_min': 5.0, 'run7': 11.431552113813291, 'd_along': -3.997854123136539, 'where': 'bottom Y', 'new': 12.681552113813291}
+anchor_a {'pose': 'start', 'strut': 'hanger_90_150', 'cls': 'G', 'g_min': 10.0, 'run7': 13.522293250595316, 'd_along': 21.8141900642933, 'where': 'bottom Y', 'new': 14.772293250595316}
+anchor_b {'pose': 'start', 'strut': 'hanger_90_30', 'cls': 'G', 'g_min': 10.0, 'run7': 13.522293250595323, 'd_along': 21.8141900642933, 'where': 'bottom Y', 'new': 14.772293250595323}
+roller_stud_c {'pose': 'load', 'strut': 'hanger_210_270', 'cls': 'F', 'g_min': None, 'run7': 14.279483272826418, 'd_along': -0.006554564387254436, 'where': 'bottom Y', 'new': 15.529483272826418}
+bracket_anchor_a {'pose': 'start', 'strut': 'hanger_210_150', 'cls': 'F', 'g_min': None, 'run7': 15.122537135403228, 'd_along': 48.03221238865002, 'where': 'bottom Y', 'new': 16.372537135403228}
+bracket_anchor_b {'pose': 'start', 'strut': 'hanger_330_30', 'cls': 'F', 'g_min': None, 'run7': 15.122537135403228, 'd_along': 48.03221238865002, 'where': 'bottom Y', 'new': 16.372537135403228}
+loadcell_foot_a {'pose': 'start', 'strut': 'hanger_210_150', 'cls': 'F', 'g_min': None, 'run7': 16.302875721855944, 'd_along': 7.295919807130303, 'where': 'bottom Y', 'new': 17.552875721855944}
+loadcell_foot_b {'pose': 'start', 'strut': 'hanger_330_30', 'cls': 'F', 'g_min': None, 'run7': 16.302875721855944, 'd_along': 7.295919807130298, 'where': 'bottom Y', 'new': 17.552875721855944}
+loadcell_foot_c {'pose': 'start', 'strut': 'hanger_210_270', 'cls': 'F', 'g_min': None, 'run7': 16.302875721855965, 'd_along': 7.295919807130305, 'where': 'bottom Y', 'new': 17.552875721855965}
+coupling_sleeve_a {'pose': 'start', 'strut': 'hanger_210_150', 'cls': 'F', 'g_min': None, 'run7': 19.838276092680626, 'd_along': -1.0792832801563614, 'where': 'bottom Y', 'new': 21.088276092680626}
+liftmotor_shaft_a {'pose': 'start', 'strut': 'hanger_90_150', 'cls': 'F', 'g_min': None, 'run7': 19.838276092680633, 'd_along': -1.079283280156364, 'where': 'bottom Y', 'new': 21.088276092680633}
+coupling_sleeve_b {'pose': 'start', 'strut': 'hanger_90_30', 'cls': 'F', 'g_min': None, 'run7': 19.83827609268064, 'd_along': -1.0792832801563654, 'where': 'bottom Y', 'new': 21.08827609268064}
+SENTINEL hanger_pvc.py done
