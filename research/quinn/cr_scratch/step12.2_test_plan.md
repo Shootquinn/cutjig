@@ -54,3 +54,21 @@ Per-id parametrization removed: T3D-1 coverage (218) folds into `test_t3d1_total
 1. `drill_tube_stub` is an S4 figure crop (fixed cut line at z_A 330), not a part extent: not modelled. Its band inverts at four poses under the S1 tip mapping.
 2. `foot_bolt_a/b/c` and `standoffs_a/b/c` are fasteners: not modelled per Detail 12.2 rule 4, which governs over the plan's source rule. T3D-5 stays one solid per id.
 Coded as `EXCLUDE` in `test_sketch3d.py`; `source()` returns None for these ids, so T3D-1 expects a `not_modelled` row with a reason.
+
+## Amendment A3 (The Software Engineer, 2026-12-05, on `step12.2_orch_rulings_A3.md`)
+Coded in `test_sketch3d.py`; test count unchanged (34). Rule lines above that these replace: "A solid exists exactly where its source row applies (`core_750`: S3, capture_end only)" and "`park` in a row or neighbour `poses` includes `top_stop`" (rows only now).
+- A3-1 `source_at(id, pose)`: an id is present at a pose if any usable row applies there; geometry, form, source sketch and revision at that pose come from the first usable applying row in S4, S3, S6, S2, S1. T3D-1 poses, T3D-2 boxes and labels, cross-sketch source and T3D-4 use it. `core_750`: S1 at load and start, S3 at capture_end, absent at park and top_stop.
+- A3-2 `EXCLUDE` adds `core_100`, `carrier` (S4 figure parts), `flange_bolts`, `nut_screws_a/b/c` (fasteners), `race` (balls). T3D-1 also fails a `rotated_copy` whose `copy_of` is not modelled.
+- A3-3 A neighbour entry with `stop_overtravel: true` (only S6 `nut_housing_c` / `stop_sleeve_c`) applies at top_stop only. Neighbour entries listing park are not carried to top_stop. At top_stop the flagged entries are the only views of their pair and of its `_a`, `_b` counterparts: `nut_housing_{a,b,c}` / `stop_sleeve_{a,b,c}` class C, views `[[s6, C]]`. At park the G entries give G 5.
+- A3-4 A `build_artefact` tag needs one of three things: a boolean error; a pair member with a `simplification` or form `assumed_envelope` (a rotated copy takes its c row's form and simplification); or bbox nesting on xy, xz or yz (tol 0.05) where the outer solid's form is place_round, place_radial, plan_poly or depth. A base_part or section outer with no declared `simplification` gives tag `geometry`.
+- A3-5 `VIEW_DISAGREE` holds back_cap / drill_tube with expected dist `(drill.barrel_socket_d - drill.tube_od) / 2` = 0.100. The C pair with no overlap and dist within 0.05 of that value gets verdict `ok`, tag `view_disagreement`. The `view_disagreement` tag on any other pair fails. `test_t3d3_report` requires the pair in the `## Pairs whose views disagree` table of `clash_report.md`.
+
+Run against the pre-A3 build (`out/`, commit 415af2b): 13 failed, 21 passed.
+- T3D-1 totals: 6 ids. `carrier`, `core_100`, `flange_bolts`, `nut_screws_c` and `race` have solids although excluded. `core_750` is at [capture_end] where the rule gives [load, start, capture_end].
+- T3D-2 (×5): the same excluded ids appear as "solid at pose, rule 6 says absent". At load and start, `core_750` reports no solid.
+- T3D-3 (×5): back_cap / drill_tube has verdict finding and tag geometry where the rule gives ok and view_disagreement. 15 build_artefact rows have no stand-in outer solid. Four base_part pairs: holder, collet, core_seat and wingnut with receiver. collet / holder, collar / holder, collet / core_seat and washer / wingnut. Section outers with no simplification: stabilizer_ring with roller_a, b, c and roller_stud_c, and drill_flange / v_insert. Two race rows go once race is excluded. At park the nut_housing_c / stop_sleeve_c class is C where the rule gives G. At top_stop nut_housing_a, b / stop_sleeve_a, b are G where the rule gives C, and the c views are 4 where the rule gives `[[s6, C]]`.
+- T3D-3 report: no view_disagreement row.
+- Control move_part: the pair fires (verdict finding, baseline ok). Its consistency assert fails on the A3-4 tags of the pre-A3 control build. keys_read, drop_row, shift_band and push_c pass.
+No crash, collection error or MISSING.
+
+RE-SIGNED, The Software Engineer, 2026-12-05. Collected 34, red 13 (all A3 reasons above), green 21.

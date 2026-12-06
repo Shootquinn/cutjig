@@ -39,7 +39,18 @@ EXCLUDE = {
     "drill_tube_stub": "S4 figure crop (cut line at z_A 330), not a part extent",
     **{f"foot_bolt_{k}": "fastener (Detail 12.2 rule 4)" for k in "abc"},
     **{f"standoffs_{k}": "fastener, M3 hex standoffs (Detail 12.2 rule 4)" for k in "abc"},
+    # Amendment A3-2 (orchestrator ruling A3, 2026-12-05)
+    "core_100": "S4 figure configuration (Q10 core on the carrier), not a jig-pose part",
+    "carrier": "S4 figure configuration (Q10 core on the carrier), not a jig-pose part",
+    "flange_bolts": "fastener (Detail 12.2 rule 4)",
+    **{f"nut_screws_{k}": "fastener (Detail 12.2 rule 4)" for k in "abc"},
+    "race": "balls (Detail 12.2 rule 4)",
 }
+# A3-4: a build_artefact tag by nesting (bbox on xy, xz or yz) holds only when the outer solid is a full-fill stand-in
+# form (no bore the real part has); a base_part or section outer is geometry unless it declares a simplification.
+STANDIN_FORMS = ("place_round", "place_radial", "plan_poly", "depth", "assumed_envelope")
+# A3-5: C pairs whose open gap is a designed clearance declared G 0 in other views: verdict ok, tag view_disagreement.
+VIEW_DISAGREE = {("back_cap", "drill_tube"): "(drill.barrel_socket_d - drill.tube_od) / 2"}
 XY_EXEMPT_KINDS = ("gear", "screw")
 AXIS_IDS = [f"{p}_{k}" for p in ("screw", "pinion", "iris_pinion", "pinion_axis") for k in "abc"]
 SENTINEL = "SKETCH3D BUILD COMPLETE"
@@ -92,6 +103,10 @@ def raw_specs():
 
 
 def _remap(obj, table):
+    """A3-3: a neighbour entry flagged stop_overtravel applies at top_stop only; other neighbour entries listing park
+    are not carried to top_stop (the caller passes their table)."""
+    if obj.get("stop_overtravel"):
+        table = {**table, "park": ["top_stop"]}
     if obj.get("poses"):
         new = sorted({q for p in obj["poses"] for q in table.get(p, [p])})
         obj["poses"] = new or ["__absent__"]
@@ -101,7 +116,8 @@ def _remap(obj, table):
 def jig_specs():
     """The five specs with the five jig poses. top_stop = park tip + jackscrew.top_stop_overtravel (rule 6), and a row or
     neighbour listing park also lists top_stop. S4 (poses carrier, liner) takes the S1 tips and vars as numbers; its
-    carrier rows apply at every jig pose, its liner rows at none."""
+    carrier rows apply at every jig pose, its liner rows at none. Rows listing park also list top_stop; neighbour
+    entries do not (A3-3)."""
     out = {}
     s1_stack = C.evaluate_spec(params(), raw_specs()["s1"])
     for s, spec in raw_specs().items():
@@ -120,10 +136,11 @@ def jig_specs():
         ts["id"] = "top_stop"
         ts["tip_z"] = f"({park['tip_z']}) + jackscrew.top_stop_overtravel"
         sp["poses"] = base + [ts]
+        nb_table = {**table, "park": ["park"]} if "park" in table else table
         for row in sp["features"]:
             _remap(row, table)
             for nb in row.get("neighbours") or []:
-                _remap(nb, table)
+                _remap(nb, nb_table)
         out[s] = sp
     return out
 
@@ -173,16 +190,25 @@ def source():
 
 
 @functools.lru_cache(maxsize=None)
+def source_at(i, pose):
+    """A3-1: (sketch, form, row) of the first usable row in ORDER that applies at the pose; None -> no solid there.
+    The id is present at every pose where any usable row applies (core_750: S1 load, start; S3 capture_end)."""
+    if source().get(i) is None:
+        return None
+    return next(((s, usable_form(r), r) for s, r in rows_by_id()[i] if usable_form(r) and C.applies(r, pose)), None)
+
+
+@functools.lru_cache(maxsize=None)
 def all_ids():
     return sorted({r["id"] for sp in raw_specs().values() for r in sp["features"]})
 
 
-def expected_form(i):
-    return "base_part" if i in BASE_PARTS else source()[i][1]
+def expected_form(i, pose):
+    return "base_part" if i in BASE_PARTS else source_at(i, pose)[1]
 
 
 def exp_rec(i, pose, sketch=None):
-    s = sketch or source()[i][0]
+    s = sketch or source_at(i, pose)[0]
     return stacks()[s]["poses"][pose]["features"].get(i)
 
 
@@ -267,7 +293,7 @@ def t3d1_id(d, i, nm=None, present=None):
         if raw_kind(i) in ANNOT and not nm[i]["reason"].startswith("annotation"):
             return [f"{i}: annotation row reason {nm[i]['reason']!r}"]
         return []
-    want = [p for p in POSES if C.applies(source()[i][2], p)]
+    want = [p for p in POSES if source_at(i, p)]
     bad = [f"{i}: also a not_modelled row"] if i in nm else []
     if at != want:
         bad.append(f"{i}: solid at {at}, rule 6 poses {want}")
@@ -305,20 +331,21 @@ def test_t3d1_totals():
             assert s["form"] in EXTRA_FORMS, f"{p} {s['id']}: id not in the specs and form {s['form']}"
             assert s["form"] != "assumed_envelope" or s.get("status") == "ASSUMED", s["id"]
             assert s["form"] != "rotated_copy" or (s.get("copy_of") in ids and s.get("screw") in ("a", "b")), s["id"]
+            assert s["form"] != "rotated_copy" or source()[s["copy_of"]] is not None,                 f"{p} {s['id']}: rotated copy of {s['copy_of']}, which is not modelled (A3-2)"
 
 
 # ---------------------------------------------------------------- T3D-2 fidelity
 
 def t3d2_id(d, pose, i):
     sol = solids(d, pose).get(i)
-    src = source()[i]
-    if src is None or not C.applies(src[2], pose):
+    src = source_at(i, pose)
+    if src is None:
         return [f"{i}: solid at {pose}, rule 6 says absent"] if sol else []
     if sol is None:
         return [f"{i}: no solid at {pose}"]
     s, f, row = src
     bad = []
-    form = expected_form(i)
+    form = expected_form(i, pose)
     lab = ("step7", None) if form == "base_part" else (s, REV[s])
     if sol["form"] != form or (sol["source_sketch"], sol["revision"]) != lab:
         bad.append(f"{i} {pose}: form/source {sol['form']} {sol['source_sketch']} {sol['revision']}, want {form} {lab}")
@@ -380,22 +407,23 @@ def _delta(a, b):
 
 @functools.lru_cache(maxsize=None)
 def expected_cross():
-    """(id, comparison sketch, pose, field) -> delta (comparison - source) for every difference above TOL."""
+    """(id, comparison sketch, pose, field) -> (delta (comparison - source), source sketch at the pose, A3-1)."""
     out = {}
-    for i, src in source().items():
-        if src is None:
-            continue
-        for s, row in rows_by_id()[i]:
-            if s == src[0] or row.get("kind") in ANNOT:
+    for i in all_ids():
+        for p in POSES:
+            src = source_at(i, p)
+            if src is None:
                 continue
-            for p in POSES:
+            for s, row in rows_by_id()[i]:
+                if s == src[0] or row.get("kind") in ANNOT:
+                    continue
                 a, b = exp_rec(i, p), exp_rec(i, p, s)
                 if a is None or b is None:
                     continue
                 for name, get in FIELDS:
                     va, vb = get(a), get(b)
                     if va is not None and vb is not None and abs(_delta(va, vb)) > TOL:
-                        out[(i, s, p, name)] = _delta(va, vb)
+                        out[(i, s, p, name)] = (_delta(va, vb), src[0])
     return out
 
 
@@ -405,7 +433,7 @@ def test_t3d2_cross_sketch():
     want = expected_cross()
     assert not sorted(set(want) - set(got))[:10], f"{len(set(want) - set(got))} cross-sketch differences not reported"
     assert not sorted(set(got) - set(want))[:10], f"{len(set(got) - set(want))} cross-sketch rows with no difference"
-    off = [k for k in want if abs(got[k]["delta"] - want[k]) > TOL or got[k]["specs"][0] != source()[k[0]][0]]
+    off = [k for k in want if abs(got[k]["delta"] - want[k][0]) > TOL or got[k]["specs"][0] != want[k][1]]
     assert not off, f"cross-sketch delta or source wrong: {off[:10]}"
 
 
@@ -413,8 +441,9 @@ def test_t3d2_cross_sketch():
 
 @functools.lru_cache(maxsize=None)
 def views(pose):
-    """sorted pair -> list of (view, class, g_min, source) from every spec neighbour entry at the pose."""
-    idx = {}
+    """sorted pair -> list of (view, class, g_min, source) from every spec neighbour entry at the pose.
+    A3-3: at top_stop, entries flagged stop_overtravel govern their pair and its _a/_b counterparts (S6-6 by symmetry)."""
+    idx, gov = {}, {}
     for s in ORDER:
         for row in jig_specs()[s]["features"]:
             if not C.applies(row, pose):
@@ -427,8 +456,17 @@ def views(pose):
                 g = float(g) if isinstance(g, (int, float)) else (C.eval_expr(g, params(), {}) if g is not None else None)
                 e = idx.setdefault(pair, [])
                 e.append((s, nb["class"], g, str(nb.get("source", "")).lower()))
+                if nb.get("stop_overtravel"):
+                    gov.setdefault(pair, []).append(e[-1])
                 for ax, cl in (nb.get("class_by_axes") or {}).items():
                     e.append((f"{s}:{ax}", cl, g, ""))
+    ids = set(all_ids())
+    for pair, ents in gov.items():
+        idx[pair] = list(ents)
+        for L_ in "ab":
+            alt = tuple(sorted(x[:-1] + L_ if x.endswith("_c") else x for x in pair))
+            if alt != pair and set(alt) <= ids:
+                idx[alt] = list(ents)
     return idx
 
 
@@ -484,12 +522,40 @@ def verdict(cls, g, r):
     return "finding" if over else "ok"
 
 
+def _nests(o, i, tol=0.05):
+    return any(all(o[k] - tol <= i[k] and i[k + 3] <= o[k + 3] + tol for k in ax) for ax in ((0, 1), (0, 2), (1, 2)))
+
+
+def _resolve(s, by_id):
+    """A rotated copy carries the form and simplification of its c row."""
+    if s["form"] == "rotated_copy" and s.get("copy_of") in by_id:
+        c = by_id[s["copy_of"]]
+        return {**s, "form": c["form"], "simplification": s.get("simplification") or c.get("simplification")}
+    return s
+
+
+def artefact_ok(a, b, r, by_id):
+    """A3-4: build_artefact needs a boolean error, a declared stand-in in the pair (simplification or ASSUMED
+    envelope), or nesting whose outer solid is a full-fill form. A base_part or section outer without a declared
+    simplification is geometry."""
+    a, b = _resolve(a, by_id), _resolve(b, by_id)
+    if r.get("boolean_error") or any(s.get("simplification") or s["form"] == "assumed_envelope" for s in (a, b)):
+        return True
+    return any(_nests(o["bbox"], x["bbox"]) and o["form"] in STANDIN_FORMS for o, x in ((a, b), (b, a)))
+
+
+@functools.lru_cache(maxsize=None)
+def vd_want():
+    return {k: C.eval_expr(v, params(), {}) for k, v in VIEW_DISAGREE.items()}
+
+
 def _gap(b1, b2):
     return max(max(b1[k] - b2[k + 3], b2[k] - b1[k + 3]) for k in range(3))
 
 
 def t3d3_failures(d, pose):
-    sols = list(solids(d, pose).values())
+    by_id = solids(d, pose)
+    sols = list(by_id.values())
     cl = jload(d / f"clash_{pose}.json")
     rows = {tuple(sorted(r["pair"])): r for r in cl["rows"]}
     bad, n = [], 0
@@ -509,11 +575,21 @@ def t3d3_failures(d, pose):
                 continue
             if not r.get("boolean_error") and r["area"] > 0 and abs(r["penetration_t"] - 2 * r["volume"] / r["area"]) > 1e-6:
                 bad.append(f"{pose} {pair}: t != 2V/A")
-            v = verdict(cls, g, r)
+            v, tag = verdict(cls, g, r), None
+            vd = vd_want().get(pair)
+            if vd is not None and cls == "C" and not r.get("boolean_error") and \
+                    not (r["volume"] > V_MIN and r["penetration_t"] > T_MIN) and abs(r["dist"] - vd) <= FUZZ:
+                v, tag = "ok", "view_disagreement"          # A3-5
             if r["verdict"] != v:
-                bad.append(f"{pose} {pair}: verdict {r['verdict']}, want {v}")
+                bad.append(f"{pose} {pair}: verdict {r['verdict']}, want {v}" + (f" ({tag})" if tag else ""))
+            if tag and r.get("tag") != tag:
+                bad.append(f"{pose} {pair}: tag {r.get('tag')}, want {tag} (A3-5)")
+            if not tag and r.get("tag") == "view_disagreement":
+                bad.append(f"{pose} {pair}: view_disagreement tag on a pair outside the A3-5 ruling")
             if v == "finding" and r.get("tag") not in ("geometry", "build_artefact"):
                 bad.append(f"{pose} {pair}: finding tag {r.get('tag')}")
+            if r.get("tag") == "build_artefact" and not artefact_ok(a, b, r, by_id):
+                bad.append(f"{pose} {pair}: build_artefact but no stand-in outer solid (A3-4), want geometry")
     if cl["separated_count"] != n - len(rows):
         bad.append(f"{pose}: separated_count {cl['separated_count']}, want {n - len(rows)}")
     return bad
@@ -530,6 +606,13 @@ def test_t3d3_report():
     missing = [f"{p} {r['pair']}" for p in POSES for r in jload(OUT / f"clash_{p}.json")["rows"]
                if r["verdict"] in ("finding", "n_table") and not all(i in txt for i in r["pair"])]
     assert not missing, f"clash_report.md lacks {len(missing)} finding/N rows: {missing[:10]}"
+    head = "## Pairs whose views disagree"
+    assert head in txt, f"clash_report.md has no '{head}' section"
+    table = txt.split(head, 1)[1].split("\n## ", 1)[0]
+    vd = sorted({f"{r['pair'][0]} / {r['pair'][1]}" for p in POSES for r in jload(OUT / f"clash_{p}.json")["rows"]
+                 if r.get("tag") == "view_disagreement"})
+    assert {" / ".join(k) for k in VIEW_DISAGREE} <= set(vd), f"no view_disagreement row for {sorted(VIEW_DISAGREE)} (A3-5)"
+    assert all(x in table for x in vd), f"view_disagreement pairs not in the per-view table: {vd}"
 
 
 # ---------------------------------------------------------------- T3D-4 echo values
@@ -552,7 +635,7 @@ def test_t3d4_echo(pose):
         if abs(mt - ECHO["moving_top_z_S"][pose]) > TOL:
             bad.append(f"highest moving point {mt} vs {ECHO['moving_top_z_S'][pose]}")
     for i, s in sols.items():
-        src = source().get(i)
+        src = source_at(i, pose) if i in source() else None
         if src is None or i in BASE_PARTS:
             continue
         rec = exp_rec(i, pose)
