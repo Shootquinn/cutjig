@@ -13,7 +13,7 @@ You are running Claude Code on Windows. Depending on the machine, your shell is 
 | Node | 26.13.1 | docx-js installed globally; `NODE_PATH` (user env) = `C:\Users\UR\AppData\Roaming\npm\node_modules` |
 | Pandoc | 3.14 | on PATH |
 | LibreOffice | 26.8.3 | `C:\Program Files\LibreOffice\program\soffice.com` (added to user PATH) |
-| FreeCAD | — | `D:\Program Files (x86)\bin\freecadcmd.exe`; FreeCAD's own Python 3.11 is `D:\Program Files (x86)\bin\python.exe`. Use it only for FreeCAD scripts; do not pip-install into it. |
+| FreeCAD | — | `C:\Users\Quinn Morley\AppData\Local\Programs\FreeCAD 1.1\bin\freecadcmd.exe` (FreeCAD 1.1.4, per-user install under `%LOCALAPPDATA%\Programs\FreeCAD 1.1\bin`); FreeCAD's own Python 3.11.14 is `python.exe` in the same folder. Use it only for FreeCAD scripts; do not pip-install into it. |
 
 - The `python` alias in `WindowsApps` is the Microsoft Store stub; the Python312 install above precedes it on PATH.
 - A shell started before an install does not see the new PATH. In PowerShell, refresh with `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')`.

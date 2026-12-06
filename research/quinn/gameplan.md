@@ -348,7 +348,7 @@ Test plan (TDD, written and signed by The Software Engineer before the build; re
 - T3D-5 Export: STEP per pose re-imports valid, with solid count and total volume equal to the build.
 - Controls: move one part into its neighbour (T3D-3 fires); drop one row (T3D-1 fires); move one z band by 1 mm (T3D-2 fires).
 
-Run: the build runs under `freecadcmd` in the background (A.3.4), with PID and log in the progress log. Save point before launch, outputs pushed as their own save point.
+Run: the build runs under `C:\Users\Quinn Morley\AppData\Local\Programs\FreeCAD 1.1\bin\freecadcmd.exe` (FreeCAD 1.1.4, per-user install, Python 3.11.14; headless box test passed 2026-12-05) in the background (A.3.4), with PID and log in the progress log. Save point before launch, outputs pushed as their own save point.
 
 Outputs: `docs/sketch3d/` with the build script, `jig3d_<pose>.step` and `.FCStd` per pose, four isometric PNGs and a section through screw c, `clash_report.md` (findings table: pair, pose, volume, location, 2D class) and `not_modelled.md`.
 
