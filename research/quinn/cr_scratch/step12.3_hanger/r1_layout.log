@@ -1,0 +1,93 @@
+run7 tips z_S {'load': 1019.84, 'start': 894.84, 'capture_end': 244.84, 'park': 1019.84, 'top_stop': 1024.84} | capture_end raised 175.0 -> tips {'load': 1019.84, 'start': 894.84, 'capture_end': 419.84, 'park': 1019.84, 'top_stop': 1024.84}
+run7 ring stroke ce->park 775.0 ce->top_stop 780.0 | lift carriage swept span 841.4
+S ring mid to stabilizer mid: keys 758.0 | run-7 solids 758.0
+rail z_S 1057.04 1907.04 | run-7 rail [1055.64, 1907.04] | run-7 descent arm top 1045.64 -> arm top kept at rail bottom - gap: 1047.04
+usable face length (descent arm top + gap to column top) 939.86
+carriage centres 158.00 apart, clear gap 96.60; stab carriage bottom at capture_end 1077.64; spare below 15.60, above 0.00; max stroke with park fixed 615.60
+travel formula on usable 939.86: two blocks 649.06; centre-to-centre S (one block, top stop) 705.46
+split trade (park fixed, rail above the descent arm): [{'a': 300, 'b': 300, 'stroke_max': 317.0, 'block_gap': 96.6}, {'a': 0, 'b': 300, 'stroke_max': 317.0, 'block_gap': 396.6}, {'a': 0, 'b': 450, 'stroke_max': 467.0, 'block_gap': 246.6}, {'a': 0, 'b': 600, 'stroke_max': 617.0, 'block_gap': 96.6}, {'a': 0, 'b': 690, 'stroke_max': 707.0, 'block_gap': 6.6}]
+a = b = 300 at stroke 600: rail bottom needed 772.64 z_S, 283.00 below the run-7 rail bottom
+descent post length 201.3 (run 7 27.7 )
+least clearance, new parts: (11.0, 'stab_ear_a (new-new)', 'link_210', 'load')
+  descent_arm                                     10.00 to rail_a at load
+  descent_arm_b                                   10.00 to rail_b at load
+  descent_arm_c                                   10.00 to rail_c at load
+  descent_stop                                    14.43 to ring_ear_a at capture_end
+  descent_stop_b                                  14.43 to ring_ear_b at capture_end
+  descent_stop_c                                  14.43 to ring_ear_c at capture_end
+  descent_stop_post                               12.00 to ring at capture_end
+  descent_stop_post_b                             12.00 to ring at capture_end
+  descent_stop_post_c                             12.00 to ring at capture_end
+  link_210                                        18.01 to pinion_a at top_stop
+  link_210 (new-new)                             251.81 to link_330 at top_stop
+  link_330                                        18.01 to pinion_b at top_stop
+  link_90                                         18.01 to pinion_c at top_stop
+  link_90 (new-new)                              251.81 to link_330 at top_stop
+  rail_a (new-new)                                13.00 to stab_plate_a at load
+  rail_b (new-new)                                13.00 to stab_plate_b at load
+  rail_c (new-new)                                13.00 to stab_plate_c at top_stop
+  stab_carriage_a                                 30.00 to anchor_a at capture_end
+  stab_carriage_a (new-new)                       67.00 to stab_post_a at top_stop
+  stab_carriage_b                                 30.00 to anchor_b at capture_end
+  stab_carriage_b (new-new)                       67.00 to stab_post_b at top_stop
+  stab_carriage_c                                 30.00 to anchor_c at capture_end
+  stab_carriage_c (new-new)                       67.00 to stab_post_c at load
+  stab_ear_a                                      12.00 to roller_carrier_a at top_stop
+  stab_ear_a (new-new)                            11.00 to link_210 at load
+  stab_ear_b                                      12.00 to roller_carrier_b at top_stop
+  stab_ear_b (new-new)                            11.00 to link_330 at load
+  stab_ear_c                                      12.00 to roller_carrier_c at load
+  stab_ear_c (new-new)                            11.00 to link_330 at top_stop
+  stab_plate_a                                    28.00 to frame_upper_a at load
+  stab_plate_a (new-new)                          57.00 to stab_post_a at top_stop
+  stab_plate_b                                    28.00 to frame_upper_b at load
+  stab_plate_b (new-new)                          57.00 to stab_post_b at top_stop
+  stab_plate_c                                    28.00 to frame_upper_c at load
+  stab_plate_c (new-new)                          57.00 to stab_post_c at top_stop
+  stab_post_a                                     14.04 to descent_arm at capture_end
+  stab_post_a (new-new)                          170.00 to link_210 at load
+  stab_post_b                                     14.04 to descent_arm_b at capture_end
+  stab_post_b (new-new)                          164.37 to stab_ear_c at load
+  stab_post_c                                     14.04 to descent_arm_c at capture_end
+  stab_post_c (new-new)                          170.00 to link_330 at top_stop
+  stab_top_a                                      36.30 to descent_arm at capture_end
+  stab_top_a (new-new)                           170.00 to link_210 at load
+  stab_top_b                                      36.30 to descent_arm_b at capture_end
+  stab_top_b (new-new)                           170.00 to link_330 at load
+  stab_top_c                                      36.30 to descent_arm_c at capture_end
+  stab_top_c (new-new)                           170.00 to link_330 at top_stop
+bracket I, J (SHS 50x3): 208492 311469 | post L 550.0 | top L 107.0 | ear L 189.0
+  stab  post bending (cantilever)                   751.9 N/mm  share  13.1 %
+  stab  carriage pitch (k_theta / b^2)              222.2 N/mm  share  44.4 %
+  stab  post-top and top-plate joints (2)           416.7 N/mm  share  23.7 %
+  stab  plate on block (4 x M4)                    1138.9 N/mm  share   8.7 %
+  stab  top member bending (moment b F)            1082.5 N/mm  share   9.1 %
+  stab  ear in-plane bending                      13886.3 N/mm  share   0.7 %
+  stab  flexure blades                           100000.0 N/mm  share   0.1 %
+  stab  carriage radial                          200000.0 N/mm  share   0.0 %
+  stab  rail mounting (M4 in 4 mm wall)           40000.0 N/mm  share   0.2 %
+  ring  ring ear plate (12 x 12, t load)           5048.2 N/mm  share  83.2 %
+  ring  flexure blades                           100000.0 N/mm  share   4.2 %
+  ring  carriage radial                          200000.0 N/mm  share   2.1 %
+  ring  rail mounting (M4 in 4 mm wall)           40000.0 N/mm  share  10.5 %
+per-bracket k (N/mm) nominal, lo, hi: stab [98.6, 55.1, 153.9] ring [4200.1, 2776.8, 6518.7]
+stab {"by_pose_N_per_mm": {"load": 117.1, "start": 120.8, "capture_end": 134.7, "park": 117.1, "top_stop": 116.9}, "worst_pose": "top_stop", "k_N_per_um": 0.1169, "lo": 0.0695, "hi": 0.1634, "bracket_N_per_mm": 98.6, "three_brackets_N_per_mm": 147.9, "frame_rigid_brackets_N_per_mm": 558.9, "frame_equiv_N_per_mm": 558.9, "drift_um_100N": 855.2, "drift_lo_hi_um": [612.0, 1437.9]}
+ring {"by_pose_N_per_mm": {"load": 369.7, "start": 404.6, "capture_end": 680.1, "park": 369.7, "top_stop": 368.5}, "worst_pose": "top_stop", "k_N_per_um": 0.3685, "lo": 0.2887, "hi": 0.3764, "bracket_N_per_mm": 4200.1, "three_brackets_N_per_mm": 6300.2, "frame_rigid_brackets_N_per_mm": 391.4, "frame_equiv_N_per_mm": 391.4, "drift_um_100N": 271.3, "drift_lo_hi_um": [265.7, 346.4]}
+stab path at b = 300: {'k_N_per_um': 0.3576, 'bracket_N_per_mm': 414.5}
+mass {'post': 2.435, 'top': 0.474, 'ear': 1.442, 'plate': 0.241, 'fasteners': 0.15, 'bracket_each': 4.742, 'brackets_3': 14.227, 'stab_carriages_3': 0.6, 'links_3': 0.759, 'stabilizer_hung_kg': 18.898, 'R1_set_in_W': 15.586, 'steel_hanger_set_run7': 26.39, 'dW_vs_run7_kg': -10.804}
+link: W hung 18.90 kg, 61.8 N per rod, M8 stress 1.69 MPa; length 742.0
+expr guide.carriage_separation: value 758.0 eval 758 OK
+expr guide.k_stab_post: value 751.89 eval 751.887 OK
+expr guide.k_stab_ear: value 13886.3 eval 13886.3 OK
+expr guide.k_ring_ear: value 5048.2 eval 5048.23 OK
+expr guide.stiffness_stabilizer_frame: value 0.1169 eval 0.116935 OK
+expr guide.stiffness_ring_frame: value 0.3685 eval 0.368506 OK
+expr link.length: value 742.0 eval 742 OK
+CHECK t1234_rail_failures []
+CHECK t1234_new_failures []
+CHECK control_carriage_off_rail_fires true
+CHECK t1233_failures ["no human acceptance line under '## Requirement and acceptance' in step12.3_hanger_design.md (gate)"]
+CHECK control_overlay_stale_fires true
+CHECK control_overlay_stale_key "guide.path_factor"
+CHECK stale_under_pending_stroke_keys []
+SENTINEL r1_layout.py done

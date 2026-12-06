@@ -1,0 +1,206 @@
+# Step 12.3 R1 candidate overlay keys (The Engineer, 2026-12-06). The build assembles proposed_overlay_12.3.yaml from leaves:.
+_note: R1 rail-guided stabilizer; stabilizer.stiffness_min is a placeholder
+leaves:
+  guide.rail_length:
+    value: 850.0
+    unit: mm
+    source: HGR15 cut from the 1200 kit rail (DECLARED kit), hole ends 35 + 13 x 60 + 35; top at park + top stop + half block + margin, bottom 10 above the run-7 descent-arm top (research/quinn/cr_scratch/step12.3_hanger_design.md
+      R1 1)
+    status: DECLARED
+  guide.kit_rail_length:
+    value: 1200.0
+    unit: mm
+    source: iMetrx kit, 2 x HGR15 1200 + 4 x HGH15CA per kit, two kits bought (Detail 12.3 item 3 R1); measure on arrival
+    status: DECLARED
+  guide.block_length_listing:
+    value: 41.4
+    unit: mm
+    source: kit listing block length; the model keeps guide.carriage_length 61.4 (HGH15CA catalogue overall length with end seals); confirm on arrival
+    status: DECLARED
+  guide.ring_bracket_offset:
+    value: 0.0
+    unit: mm
+    source: 'lift ring carriage centre below the ring mid-plane: 0, the carriage stays on the run-7 ear (S6 carriage_*, ring_ear_*) (research/quinn/cr_scratch/step12.3_hanger_design.md R1 1; ruling item:
+      the human set a = b = 300)'
+    status: DECLARED
+  guide.stab_bracket_offset:
+    value: 600.0
+    unit: mm
+    source: stabilizer carriage centre above the stabilizer mid-plane; a + b = 600 kept, split 0 / 600 so the rail stays above the descent arms (research/quinn/cr_scratch/step12.3_hanger_design.md R1 1;
+      ruling item)
+    status: DECLARED
+  guide.carriage_separation:
+    value: 758.0
+    unit: mm
+    source: 'S: ring mid-plane to stabilizer mid-plane (run-7 solids 758.000, MEASURED)'
+    status: DERIVED
+    expr: ring.position_above_tip + ring.thickness / 2 - stabilizer.position_above_tip
+  guide.stroke:
+    value: 600.0
+    unit: mm
+    source: design stroke capture_end to park, human ruling 2026-12-06 ('just pick a number and lets go with it'); geometric max 615.6 with park fixed, limited by the rail bottom over descent_arm_*
+    status: DECLARED
+  guide.path_factor:
+    value: 1.5
+    unit: ''
+    source: 'three tangential constraints at 120 deg: sum of cos^2 = 3/2 in any lateral direction'
+    status: DERIVED
+  guide.stab_section_inertia:
+    value: 208492.0
+    unit: mm4
+    source: steel SHS 50 x 50 x 3 (EN 10219), square corners
+    status: DERIVED
+  guide.k_stab_post:
+    value: 751.89
+    unit: N/mm
+    source: 'post as a cantilever from the top member, free length 550.0, load at the ear (flexure at the ear root: no moment)'
+    status: DERIVED
+    expr: 3 * frame_upper.member_E * guide.stab_section_inertia / (550 * 550 * 550)
+  guide.stab_joint_krot:
+    value: 300000000.0
+    unit: N mm/rad
+    source: bolted SHS joint, 4 x M6 8.8 on a 50 pattern through 8 mm end plates, preloaded; band 1e8 to 6e8
+    status: ASSUMED
+  guide.stab_plate_krot:
+    value: 410000000.0
+    unit: N mm/rad
+    source: 10 mm plate on the HGH15CA top face, 4 x M4 12.9 at 26 x 26, joint closed at 40 N m (preload 4 x 4.0 kN); band x0.5 to x1.5
+    status: ASSUMED
+  guide.stab_top_length:
+    value: 107.0
+    unit: mm
+    source: top member SHS 50 x 50 x 3 along t from the plate (t 68) to the post outer face (t 175)
+    status: DECLARED
+  guide.k_stab_ear:
+    value: 13886.3
+    unit: N/mm
+    source: ear plate 15 thick, 50 wide, in-plane cantilever 189 from the root
+    status: DERIVED
+    expr: 3 * frame_upper.member_E * 15 * 50 * 50 * 50 / 12 / (189 * 189 * 189)
+  guide.k_flexure:
+    value: 100000.0
+    unit: N/mm
+    source: two spring-steel blades 0.5 x 20, 20 free, loaded in their plane (radial freedom only), as the run-7 ring ear flexure; band x0.5 to x2
+    status: ASSUMED
+  guide.k_carriage_radial:
+    value: 200000.0
+    unit: N/mm
+    source: HGH15CA class radial rigidity about 200 N/um (guide.carriage_ktheta source); band x0.7 to x1.3
+    status: ASSUMED
+  guide.k_rail_mount:
+    value: 40000.0
+    unit: N/mm
+    source: HGR15 on the 60 x 60 x 4 column face, M4 at 60 pitch tapped in the 4 mm wall (blind rivet nut alternative); two bolts under the block, wall bending and thread; band x0.5 to x2
+    status: ASSUMED
+  guide.k_ring_ear:
+    value: 5048.2
+    unit: N/mm
+    source: S6 ring ear 12 (t) x 12 (z), tangential load, cantilever 59 from s ring.ear_s_in to the carriage centre
+    status: DERIVED
+    expr: 3 * frame_upper.member_E * ring.thickness * ring.ear_thickness * ring.ear_thickness * ring.ear_thickness / 12 / ((frame_upper.radius - ring.ear_s_in) * (frame_upper.radius - ring.ear_s_in) * (frame_upper.radius
+      - ring.ear_s_in))
+  guide.k_frame_stab:
+    value: 558.9
+    unit: N/mm
+    source: 'frame FE (research/quinn/cr_scratch/step12.3_hanger_design.md R1 4): three 60 x 60 x 4 columns, fixed feet, tie-ring tops (frame_upper.top_restraint_plate), lateral load on the stabilizer at
+      its worst pose (top_stop); series-equivalent of the frame given the bracket springs'
+    status: DERIVED
+  guide.k_frame_ring:
+    value: 391.4
+    unit: N/mm
+    source: as k_frame_stab, ring carriages at the ring mid-plane, worst pose top_stop
+    status: DERIVED
+  guide.stiffness_stabilizer_frame:
+    value: 0.1169
+    unit: N/um
+    source: stabilizer-to-frame lateral stiffness at the roller plane, worst pose top_stop, band 0.0695 to 0.1634 (research/quinn/cr_scratch/step12.3_hanger_design.md R1 4)
+    status: DERIVED
+    expr: 1 / (1 / (guide.path_factor * 1 / (1 / guide.k_stab_post + 1 / (guide.carriage_ktheta * 1000 / (guide.stab_bracket_offset * guide.stab_bracket_offset)) + 2 * guide.stab_bracket_offset * guide.stab_bracket_offset
+      / guide.stab_joint_krot + guide.stab_bracket_offset * guide.stab_bracket_offset / guide.stab_plate_krot + guide.stab_top_length * guide.stab_bracket_offset * guide.stab_bracket_offset / (frame_upper.member_E
+      * guide.stab_section_inertia) + 1 / guide.k_stab_ear + 1 / guide.k_flexure + 1 / guide.k_carriage_radial + 1 / guide.k_rail_mount)) + 1 / guide.k_frame_stab) / 1000
+  guide.stiffness_ring_frame:
+    value: 0.3685
+    unit: N/um
+    source: ring-to-frame lateral stiffness at the ring mid-plane, worst pose top_stop, band 0.2887 to 0.3764 (research/quinn/cr_scratch/step12.3_hanger_design.md R1 4)
+    status: DERIVED
+    expr: 1 / (1 / (guide.path_factor * 1 / (1 / guide.k_ring_ear + 1 / guide.k_flexure + 1 / guide.k_carriage_radial + 1 / guide.k_rail_mount)) + 1 / guide.k_frame_ring) / 1000
+  link.form:
+    value: three M8 steel threaded rods (class 4.6, zinc), vertical at r 150 under the ring at 90 / 210 / 330 (pinion.angle), ring underside to stabilizer top; spherical washer pairs (DIN 6319 C/D) and
+      two nuts each end; tension only, no lateral role; length set by the nuts to level the stabilizer
+    unit: ''
+    source: research/quinn/cr_scratch/step12.3_hanger_design.md R1 5; Detail 12.3 item 3 R1 (the Engineer picks the form)
+    status: DECLARED
+  link.count:
+    value: 3
+    unit: ''
+    source: one per pinion azimuth
+    status: DECLARED
+  link.rod_d:
+    value: 8.0
+    unit: mm
+    source: M8
+    status: DECLARED
+  link.radius:
+    value: 150.0
+    unit: mm
+    source: inside the stabilizer ring (r 100 to 165) and the ring (bore r 130); D9 hole in each
+    status: DECLARED
+  link.angle:
+    value:
+    - 90.0
+    - 210.0
+    - 330.0
+    unit: deg
+    source: pinion.angle
+    status: DECLARED
+  link.length:
+    value: 742.0
+    unit: mm
+    source: ring underside to stabilizer top
+    status: DERIVED
+    expr: ring.position_above_tip - stabilizer.position_above_tip - stabilizer.ring_thickness / 2
+  link.mass:
+    value: 0.759
+    unit: kg
+    source: three rods + 12 nuts + 6 spherical washer pairs; in W
+    status: DERIVED
+  stab_bracket.mass:
+    value: 14.227
+    unit: kg
+    source: 'three brackets: post 2.435, top 0.474, ear 1.442, plate 0.241, fasteners and flexure 0.15 each; in W (hung on the link)'
+    status: DERIVED
+  stab_bracket.form:
+    value: 'per rail: 10 mm plate on the stabilizer carriage top face (4 x M4), SHS 50 x 50 x 3 top member along t, SHS 50 x 50 x 3 post down to a 15 mm ear plate on the stabilizer top; ear bolted to the
+      stabilizer through a two-blade radial flexure; all joints bolted (M6 8.8 through 8 mm end plates welded-free: end plates bolted through tube-wall crush sleeves), no welding'
+    unit: ''
+    source: research/quinn/cr_scratch/step12.3_hanger_design.md R1 2, 4
+    status: DECLARED
+  stabilizer.stiffness_min:
+    value: 0.1
+    unit: N/um
+    source: 'PLACEHOLDER: the orchestrator replaces it with the Systems Engineer''s k_min (step12.3_systems_engineer.md); applies to both frame paths'
+    status: ASSUMED
+  hanger.residual_stiffness_min:
+    value: 'NO ROLE: retired with the triangle hanger (Detail 12.3 item 3 R1)'
+    unit: ''
+    source: orchestrator, 2026-12-06; the R1 paths gate on stabilizer.stiffness_min directly
+    status: DECLARED
+pending_stroke_keys:
+  _note: 'stroke-ruling keys (human, 2026-12-06: stroke 600). Not leaves: the orchestrator confirms before the build applies them. capture_end rises 175.00; load, start, park, top_stop stay.'
+  stop.height_z:
+    value: 359.84
+    unit: mm
+    source: capture_end tip raised 175.00 so park - capture_end = guide.stroke 600 (was 184.84 = collar top + g_stop)
+    status: DERIVED
+  upper.travel_max:
+    value: 475.0
+    unit: mm
+    source: start - capture_end with start unchanged (was 650, human 2026-11-24)
+    status: DERIVED
+  stop.height_range:
+    value:
+    - 359.84
+    - 490.0
+    unit: mm
+    source: both ends raised with stop.height_z; stop.start_z = height_range + travel_max unchanged
+    status: DERIVED

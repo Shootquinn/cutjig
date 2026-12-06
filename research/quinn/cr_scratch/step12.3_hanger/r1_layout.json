@@ -1,0 +1,402 @@
+{
+ "travel": {
+  "stroke": 600.0,
+  "ce_up": 175.0,
+  "tips_z_S": {
+   "load": 1019.84,
+   "start": 894.84,
+   "capture_end": 419.84000000000003,
+   "park": 1019.84,
+   "top_stop": 1024.8400000000001
+  },
+  "tips_run7_z_S": {
+   "load": 1019.84,
+   "start": 894.84,
+   "capture_end": 244.84,
+   "park": 1019.84,
+   "top_stop": 1024.8400000000001
+  },
+  "rail_z_S": [
+   1057.0400000000002,
+   1907.0400000000002
+  ],
+  "usable_face": 939.8600000000001,
+  "S": 758.0,
+  "S_measured": 758.0,
+  "spare_bottom": 15.599999999999909,
+  "spare_top": 0.0,
+  "max_stroke": 615.5999999999999,
+  "formula_two_blocks": 649.0600000000002,
+  "formula_one_block": 705.4600000000002,
+  "trade": [
+   {
+    "a": 300,
+    "b": 300,
+    "stroke_max": 317.0,
+    "block_gap": 96.6
+   },
+   {
+    "a": 0,
+    "b": 300,
+    "stroke_max": 317.0,
+    "block_gap": 396.6
+   },
+   {
+    "a": 0,
+    "b": 450,
+    "stroke_max": 467.0,
+    "block_gap": 246.6
+   },
+   {
+    "a": 0,
+    "b": 600,
+    "stroke_max": 617.0,
+    "block_gap": 96.6
+   },
+   {
+    "a": 0,
+    "b": 690,
+    "stroke_max": 707.0,
+    "block_gap": 6.6
+   }
+  ],
+  "rail_bottom_needed_a300_b300": 772.64,
+  "centre_gap": 158.0
+ },
+ "clearance": {
+  "stab_carriage_a": {
+   "d": 30.0,
+   "to": "anchor_a",
+   "pose": "capture_end"
+  },
+  "stab_plate_a": {
+   "d": 28.0,
+   "to": "frame_upper_a",
+   "pose": "load"
+  },
+  "stab_top_a": {
+   "d": 36.3,
+   "to": "descent_arm",
+   "pose": "capture_end"
+  },
+  "stab_post_a": {
+   "d": 14.04,
+   "to": "descent_arm",
+   "pose": "capture_end"
+  },
+  "stab_ear_a": {
+   "d": 12.0,
+   "to": "roller_carrier_a",
+   "pose": "top_stop"
+  },
+  "stab_carriage_b": {
+   "d": 30.0,
+   "to": "anchor_b",
+   "pose": "capture_end"
+  },
+  "stab_plate_b": {
+   "d": 28.0,
+   "to": "frame_upper_b",
+   "pose": "load"
+  },
+  "stab_top_b": {
+   "d": 36.3,
+   "to": "descent_arm_b",
+   "pose": "capture_end"
+  },
+  "stab_post_b": {
+   "d": 14.04,
+   "to": "descent_arm_b",
+   "pose": "capture_end"
+  },
+  "stab_ear_b": {
+   "d": 12.0,
+   "to": "roller_carrier_b",
+   "pose": "top_stop"
+  },
+  "stab_carriage_c": {
+   "d": 30.0,
+   "to": "anchor_c",
+   "pose": "capture_end"
+  },
+  "stab_plate_c": {
+   "d": 28.0,
+   "to": "frame_upper_c",
+   "pose": "load"
+  },
+  "stab_top_c": {
+   "d": 36.3,
+   "to": "descent_arm_c",
+   "pose": "capture_end"
+  },
+  "stab_post_c": {
+   "d": 14.04,
+   "to": "descent_arm_c",
+   "pose": "capture_end"
+  },
+  "stab_ear_c": {
+   "d": 12.0,
+   "to": "roller_carrier_c",
+   "pose": "load"
+  },
+  "link_90": {
+   "d": 18.01,
+   "to": "pinion_c",
+   "pose": "top_stop"
+  },
+  "link_210": {
+   "d": 18.01,
+   "to": "pinion_a",
+   "pose": "top_stop"
+  },
+  "link_330": {
+   "d": 18.01,
+   "to": "pinion_b",
+   "pose": "top_stop"
+  },
+  "rail_a (new-new)": {
+   "d": 13.0,
+   "to": "stab_plate_a",
+   "pose": "load"
+  },
+  "stab_carriage_a (new-new)": {
+   "d": 67.0,
+   "to": "stab_post_a",
+   "pose": "top_stop"
+  },
+  "stab_plate_a (new-new)": {
+   "d": 57.0,
+   "to": "stab_post_a",
+   "pose": "top_stop"
+  },
+  "stab_top_a (new-new)": {
+   "d": 170.0,
+   "to": "link_210",
+   "pose": "load"
+  },
+  "stab_post_a (new-new)": {
+   "d": 170.0,
+   "to": "link_210",
+   "pose": "load"
+  },
+  "stab_ear_a (new-new)": {
+   "d": 11.0,
+   "to": "link_210",
+   "pose": "load"
+  },
+  "rail_b (new-new)": {
+   "d": 13.0,
+   "to": "stab_plate_b",
+   "pose": "load"
+  },
+  "stab_carriage_b (new-new)": {
+   "d": 67.0,
+   "to": "stab_post_b",
+   "pose": "top_stop"
+  },
+  "stab_plate_b (new-new)": {
+   "d": 57.0,
+   "to": "stab_post_b",
+   "pose": "top_stop"
+  },
+  "stab_top_b (new-new)": {
+   "d": 170.0,
+   "to": "link_330",
+   "pose": "load"
+  },
+  "stab_post_b (new-new)": {
+   "d": 164.37,
+   "to": "stab_ear_c",
+   "pose": "load"
+  },
+  "stab_ear_b (new-new)": {
+   "d": 11.0,
+   "to": "link_330",
+   "pose": "load"
+  },
+  "rail_c (new-new)": {
+   "d": 13.0,
+   "to": "stab_plate_c",
+   "pose": "top_stop"
+  },
+  "stab_carriage_c (new-new)": {
+   "d": 67.0,
+   "to": "stab_post_c",
+   "pose": "load"
+  },
+  "stab_plate_c (new-new)": {
+   "d": 57.0,
+   "to": "stab_post_c",
+   "pose": "top_stop"
+  },
+  "stab_top_c (new-new)": {
+   "d": 170.0,
+   "to": "link_330",
+   "pose": "top_stop"
+  },
+  "stab_post_c (new-new)": {
+   "d": 170.0,
+   "to": "link_330",
+   "pose": "top_stop"
+  },
+  "stab_ear_c (new-new)": {
+   "d": 11.0,
+   "to": "link_330",
+   "pose": "top_stop"
+  },
+  "link_90 (new-new)": {
+   "d": 251.81,
+   "to": "link_330",
+   "pose": "top_stop"
+  },
+  "link_210 (new-new)": {
+   "d": 251.81,
+   "to": "link_330",
+   "pose": "top_stop"
+  },
+  "descent_arm": {
+   "d": 10.0,
+   "to": "rail_a",
+   "pose": "load"
+  },
+  "descent_stop_post": {
+   "d": 12.0,
+   "to": "ring",
+   "pose": "capture_end"
+  },
+  "descent_stop": {
+   "d": 14.43,
+   "to": "ring_ear_a",
+   "pose": "capture_end"
+  },
+  "descent_arm_b": {
+   "d": 10.0,
+   "to": "rail_b",
+   "pose": "load"
+  },
+  "descent_stop_post_b": {
+   "d": 12.0,
+   "to": "ring",
+   "pose": "capture_end"
+  },
+  "descent_stop_b": {
+   "d": 14.43,
+   "to": "ring_ear_b",
+   "pose": "capture_end"
+  },
+  "descent_arm_c": {
+   "d": 10.0,
+   "to": "rail_c",
+   "pose": "load"
+  },
+  "descent_stop_post_c": {
+   "d": 12.0,
+   "to": "ring",
+   "pose": "capture_end"
+  },
+  "descent_stop_c": {
+   "d": 14.43,
+   "to": "ring_ear_c",
+   "pose": "capture_end"
+  }
+ },
+ "least_new": [
+  11.0,
+  "stab_ear_a (new-new)",
+  "link_210",
+  "load"
+ ],
+ "stiffness": {
+  "stab": {
+   "by_pose_N_per_mm": {
+    "load": 117.1,
+    "start": 120.8,
+    "capture_end": 134.7,
+    "park": 117.1,
+    "top_stop": 116.9
+   },
+   "worst_pose": "top_stop",
+   "k_N_per_um": 0.1169,
+   "lo": 0.0695,
+   "hi": 0.1634,
+   "bracket_N_per_mm": 98.6,
+   "three_brackets_N_per_mm": 147.9,
+   "frame_rigid_brackets_N_per_mm": 558.9,
+   "frame_equiv_N_per_mm": 558.9,
+   "drift_um_100N": 855.2,
+   "drift_lo_hi_um": [
+    612.0,
+    1437.9
+   ]
+  },
+  "ring": {
+   "by_pose_N_per_mm": {
+    "load": 369.7,
+    "start": 404.6,
+    "capture_end": 680.1,
+    "park": 369.7,
+    "top_stop": 368.5
+   },
+   "worst_pose": "top_stop",
+   "k_N_per_um": 0.3685,
+   "lo": 0.2887,
+   "hi": 0.3764,
+   "bracket_N_per_mm": 4200.1,
+   "three_brackets_N_per_mm": 6300.2,
+   "frame_rigid_brackets_N_per_mm": 391.4,
+   "frame_equiv_N_per_mm": 391.4,
+   "drift_um_100N": 271.3,
+   "drift_lo_hi_um": [
+    265.7,
+    346.4
+   ]
+  },
+  "stab_b300": {
+   "k_N_per_um": 0.3576,
+   "bracket_N_per_mm": 414.5
+  }
+ },
+ "terms_stab": {
+  "post bending (cantilever)": 751.8870022539444,
+  "carriage pitch (k_theta / b^2)": 222.22222222222223,
+  "post-top and top-plate joints (2)": 416.6666666666667,
+  "plate on block (4 x M4)": 1138.888888888889,
+  "top member bending (moment b F)": 1082.5129802699896,
+  "ear in-plane bending": 13886.278268574397,
+  "flexure blades": 100000.0,
+  "carriage radial": 200000.0,
+  "rail mounting (M4 in 4 mm wall)": 40000.0
+ },
+ "terms_ring": {
+  "ring ear plate (12 x 12, t load)": 5048.227910351107,
+  "flexure blades": 100000.0,
+  "carriage radial": 200000.0,
+  "rail mounting (M4 in 4 mm wall)": 40000.0
+ },
+ "mass": {
+  "post": 2.435,
+  "top": 0.474,
+  "ear": 1.442,
+  "plate": 0.241,
+  "fasteners": 0.15,
+  "bracket_each": 4.742,
+  "brackets_3": 14.227,
+  "stab_carriages_3": 0.6,
+  "links_3": 0.759,
+  "stabilizer_hung_kg": 18.898,
+  "R1_set_in_W": 15.586,
+  "steel_hanger_set_run7": 26.39,
+  "dW_vs_run7_kg": -10.804
+ },
+ "checks": {
+  "t1234_rail_failures": [],
+  "t1234_new_failures": [],
+  "control_carriage_off_rail_fires": true,
+  "t1233_failures": [
+   "no human acceptance line under '## Requirement and acceptance' in step12.3_hanger_design.md (gate)"
+  ],
+  "control_overlay_stale_fires": true,
+  "control_overlay_stale_key": "guide.path_factor",
+  "stale_under_pending_stroke_keys": []
+ }
+}

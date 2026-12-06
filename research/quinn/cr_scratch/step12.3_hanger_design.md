@@ -1,4 +1,176 @@
-# Step 12.3 sub-step 2b: PVC hanger with printed PLA Y ends (The Engineer, 2026-12-06)
+# R1: rail-guided stabilizer (The Engineer, 2026-12-06)
+
+## Corrections to the brief
+
+1. **Run-7 stroke is 775.0, not 841.** Ring capture_end to park: 775.0, to top_stop: 780.0 (MEASURED, run-7 solids). The 841.4 figure is the lift carriage's swept span, 780.0 + 61.4 block (MEASURED).
+2. **S = 758.0** ring mid-plane to stabilizer mid-plane (MEASURED run 7; DERIVED from keys 840.5 + 6 - 88.5).
+3. **The travel formula counts one block too many.** S - 600 is centre to centre, so one block length comes off the rail, not two. On the 939.86 face (descent-arm top + gap 1055.64 to column top 1995.50, MEASURED; the brief's 935): 705.5 by centre count, 649.1 with two blocks (DERIVED).
+4. **a = b = 300 does not give 600 on the current face.** The formula sizes the rail length. The rail's position is fixed by the descent arm under it and by park, which sits at the load clearance. With a = b = 300, the stabilizer carriage hangs 458 below the ring. At a 600 stroke its rail bottom must be at z_S 772.64, 283.00 below the run-7 rail bottom (DERIVED). That rail runs through descent_arm_*, loadcell_clamp_* and the lift-motor band. Kept above the arm, a = b = 300 gives 317.0 at most with park fixed (DERIVED).
+5. **A 600 stroke raises the descent pads.** The pads are the mechanical lower limit. Leaving them at run-7 height gives 775 of mechanical travel on rails laid out for 615.6, so the stabilizer carriage could run off the rail. Pads go up 175.00 with capture_end.
+6. **There is no stabilizer-side flexure to keep.** The run-7 two-blade radial flexure sits between each lift carriage and its ring ear. It stays as is. The same flexure is added at each stabilizer ear root.
+7. **Block length.** The listing gives 41.4. The model keeps guide.carriage_length 61.4, the HGH15CA catalogue overall length with seals (DECLARED). The 20.0 difference is margin on every rail in this layout.
+
+## R1 findings
+
+1. **Bracket split a = 0, b = 600 (ruling item).** a + b = 600 as ruled. The lift carriage stays on the run-7 ring ear, and the stabilizer carriage rides 600 above the stabilizer mid-plane. The carriages sit 158.0 centre to centre with 96.6 clear (DERIVED). This split holds the rail above the descent arms at a 600 stroke. 300/300 gives 317 (Corrections 4).
+2. **Rail: run-7 face, run-7 position, cut to 850.** It is on the rail-side face of each column, z_S 1057.04 to 1907.04 (run 7: 1055.64 to 1907.04). It is cut from the 1200 kit, with hole ends 35 + 13 x 60 + 35 (DECLARED). The rail's own length does not limit anything: 1200 is available, and the face takes 939.86. Usable length is 850, and the descent arm under the rail bottom sets the bottom: `descent_arm_*`, 10 below.
+3. **Travel 600 (ruled); geometric limit 615.6 with park fixed, set by the rail bottom over descent_arm_* (DERIVED).** Margin over 600: 15.6. The top limit is 0.0 spare: the rail top sits at park + top stop + half block + margin, unchanged from run 7. Jackscrew length (900) and nut travel are not binding. The screw and nut cover the run-7 775.
+4. **Bracket: steel SHS 50 x 50 x 3 post and top member, 15 mm ear plate, 10 mm carriage plate, all bolted.** Per rail: plate on the block's 26 x 26 M4 face, a top member out along t, and a post down outboard of the descent stop to an ear on the stabilizer top. The ear root carries the radial flexure. The ear root lies between the roller carrier and the link rod, and the post stays outboard of the descent stop and arm. No part enters the lift-train band.
+5. **Stiffness at the worst pose (top_stop), frame included (DERIVED, sections 4 to 5):** stabilizer-to-frame **0.117 N/um** (band 0.070 to 0.164), drift 855 um under 100 N. Ring-to-frame **0.369 N/um** (band 0.289 to 0.376), drift 271 um. The frame alone is 0.559 at stabilizer carriage height and 0.391 at ring height. Against the 0.10 placeholder, both pass at nominal; the stabilizer path's lower band fails. Against the Systems Engineer's 0.134, the stabilizer path fails at nominal. Against 0.300, it fails, and the ring path passes at nominal with its lower band below. At b = 300 the stabilizer path is 0.358.
+6. **Link: three M8 steel threaded rods at r 150 under the ring at 90 / 210 / 330, in tension.** Each has spherical washers and double nuts at both ends. The rods carry vertical load only and set the stabilizer level. Hung weight is 18.90 kg, 61.8 N per rod, 1.69 MPa (DERIVED). The rods do not buckle because they hang in tension.
+7. **Least clearance: 11.00, stab_ear_* to the link rod (new to new).** Least to a run-7 part: 12.00, stab_ear_* to roller_carrier_*. All five poses, exact run-7 prims, g_min 10 (DERIVED).
+8. **W changes by -10.80 kg against the run-7 steel hanger set (26.39) (DERIVED).** The R1 set totals 15.59 kg: brackets 14.23, three stabilizer carriages 0.60, links 0.76. Cost delta is about 235 USD. The kits are sunk.
+9. **Sean-owned parts changed:** descent_stop_post_* (27.7 to 201.3 tall) and descent_stop_* pads (+175.00, by his own rule) go up with capture_end. descent_arm_* z re-tied to the rail bottom (+1.40). rail_* cut 851.40 to 850. Three Ø9 holes go in the ring and in the stabilizer ring (link rods), plus three ear-root bolt patterns in the stabilizer ring. The lift train, anchors, lift motors, load cells, lift carriages and ring ears are unchanged.
+
+Script: `step12.3_hanger/r1_layout.py` → `r1_layout.json`, `r1_layout.log` (last line `SENTINEL r1_layout.py done`). Candidates for sub-step 4: `step12.3_hanger/design_rows_R1.yaml` (27 rows: 3 rail, 3 stab_carriage, 12 bracket, 3 link, 6 changed descent rows), `step12.3_hanger/overlay_keys_R1.yaml` (leaves plus `pending_stroke_keys`).
+
+## 1. Rail placement
+
+| Item | Value | Tag | Basis |
+|---|---|---|---|
+| Face | rail-side face of each column (guide.rail_side: a CCW, b CW, c CCW), as run 7 | DECLARED | S6 rail_* rows |
+| z_S range | 1057.04 to 1907.04 | DERIVED | top: park_tip + 840.5 + 6 + 30.7 + 5 + 5 (Sean's rule, unchanged); bottom: top - guide.rail_length |
+| Length | 850 (kit 1200; offcut 350) | DECLARED | 35 + 13 x 60 + 35 hole ends |
+| Usable face | 939.86 (1055.64 to 1995.50) | MEASURED | run-7 descent_arm top + 10 to frame_upper top |
+| Band handling | rail stops 10 above descent_arm_*; the arm keeps its run-7 height (+1.40) | DERIVED | the band at z_S 952 to 1085 stays below the rail |
+| Mounting | M4 into the 4 mm column wall, 14 holes per rail at 60 pitch (tapped, or M4 blind rivet nuts) | DECLARED | the run-7 mounting |
+
+## 2. Carriages and brackets
+
+Column-local frame: s along the column radial, t from the column centre toward the rail side. The column face is at t 30. The rail runs t 30 to 45, and the block body t 34.3 to 58, s 257 to 291. Heights are above the cutter tip.
+
+| Part (id per rail) | Section, material | s | t | z above tip | Joint |
+|---|---|---|---|---|---|
+| carriage_* (lift) | HGH15CA, run 7 | 257 to 291 | 34.3 to 58 | ring mid ± 30.7 | run-7 ear and two-blade radial flexure, unchanged |
+| stab_carriage_* | HGH15CA | 257 to 291 | 34.3 to 58 | 688.5 ± 30.7 | on rail_* |
+| stab_plate_* | steel plate 10 x 50 x 61.4 | 248 to 298 | 58 to 68 | 688.5 ± 30.7 | 4 x M4 12.9 into the 26 x 26 block face; 2 x M6 to the top member |
+| stab_top_* | SHS 50 x 50 x 3, along t | 249 to 299 | 68 to 175 | 688.5 ± 25 | L40 x 40 x 4 cleat pairs, M6 8.8 through-bolts with crush sleeves |
+| stab_post_* | SHS 50 x 50 x 3, vertical, 550 long | 249 to 299 | 125 to 175 | 113.5 to 663.5 | cleats as above, top and bottom |
+| stab_ear_* | steel plate 15 thick, two pieces | root 90 to 130 / arm 130 to 299 | root 40 to 135 / arm 125 to 175 | 98.5 to 113.5 | root on the stabilizer top through two 0.5 x 20 spring-steel blades (radial freedom only), 4 x M6 |
+| link_90 / _210 / _330 | M8 threaded rod, steel 4.6 zinc | r 150 at the pinion azimuths | | 98.5 to 840.5 | DIN 6319 C/D spherical washer pair and two nuts each end |
+
+The roller azimuth conflict: each ear root sits beside the roller carrier at the same azimuth, at t 40 or more (carrier |t| 28, 12.00 clear). Node blocks are at |t| 15 and 25 clear. The ear arm runs at t 125 and above past the descent stop and post (t 69.7 to 112.2, 12.77 clear). The post stands outboard at t 125 to 175 and clears the descent arm by 14.04. No ear, post or top member enters s 171 to 233 at t 21 or less (the anchor, lift motor and coupling stack). The top member sits at the carriage height. At capture_end that is 1083.3 to 1133.3 z_S, 36.30 above the descent arm.
+
+## 3. Travel (poses)
+
+| Pose | Tip z_A run 7 | Tip z_A, 600 stroke | Change |
+|---|---|---|---|
+| load | 959.84 | 959.84 | 0 |
+| start | 834.84 | 834.84 | 0 |
+| capture_end | 184.84 | 359.84 | +175.00 |
+| park | 959.84 | 959.84 | 0 |
+| top_stop | 964.84 | 964.84 | 0 |
+
+The poses are DERIVED from the run-7 solids (z_S - 60) and the ruling. The capture length is start to capture_end: 650.00 becomes 475.00, so **175.00 of core capture is lost** (DERIVED). Keys to apply, held under `pending_stroke_keys` in the overlay candidate: `stop.height_z` 184.84 → 359.84, `upper.travel_max` 650 → 475, `stop.height_range` [184.84, 315] → [359.84, 490]. stop.start_z is unchanged. No params expression goes stale under them (checked).
+
+Split trade with park fixed and the rail above the descent arm (DERIVED):
+
+| a / b | Max stroke | Stabilizer path (N/um) |
+|---|---|---|
+| 300 / 300 | 317.0 | 0.358 |
+| 0 / 450 | 467.0 | not run |
+| 0 / 600 (candidate) | 615.6 (rail 850; 617.0 on the uncut face) | 0.117 |
+| 0 / 690 | 707.0 (blocks 6.6 apart) | not run |
+
+## Travel (R1)
+
+TRAVEL 600 mm, limited by `descent_arm_c`
+
+600 is the ruled stroke. The geometric limit is 615.6, set by the rail bottom 10 above descent_arm_a / _b / _c (the same on all three). Rail length (850 of 1200), jackscrew length and nut travel are not binding.
+
+## 4. Stiffness basis
+
+Each path is three tangential bracket springs in parallel: the sum of cos² over three constraints at 120 deg is 1.5. That stage is in series with a frame finite-element model. The frame is three 60 x 60 x 4 steel columns, I 470,699, E 200,000. The feet are fixed. The tops sit on a tie ring that is rigid in plane, with column-top restraint 5.12e8 N mm/rad per plane (frame_upper.top_restraint_plate). Each bracket is modelled as a spring on a rigid arm of length b below its column node, so the arm moment bends the column. The worst of the five poses is reported. Bands: per-term factors below. The low band adds a foot rotational spring of 5e8 N mm/rad.
+
+Stabilizer bracket, per rail (b = 600):
+
+| Term | k (N/mm) | Share | Basis | Band |
+|---|---|---|---|---|
+| carriage pitch | 222.2 | 44.4 % | guide.carriage_ktheta 80,000 N m/rad / b² | ASSUMED ×0.7 to ×1.3 |
+| post-top and top-plate joints (2) | 416.7 | 23.7 % | 3e8 N mm/rad each / b² | ASSUMED ×0.33 to ×2 |
+| post bending | 751.9 | 13.1 % | 3EI/L³, SHS 50 x 3, I 208,492, L 550 cantilever (no moment at the flexure) | DERIVED ×0.9 to ×4 (fixed-guided) |
+| top member bending | 1082.5 | 9.1 % | EI / (L_top b²), L_top 107 | DERIVED |
+| plate on block | 1138.9 | 8.7 % | 4 x M4, joint closed at 40 N m, 4.1e8 N mm/rad / b² | ASSUMED ×0.5 to ×1.5 |
+| ear in-plane | 13,886 | 0.7 % | 15 x 50 plate, cantilever 189 | DERIVED |
+| rail mounting | 40,000 | 0.2 % | 2 x M4 in the 4 mm wall | ASSUMED ×0.5 to ×2 |
+| flexure blades | 100,000 | 0.1 % | 2 x 0.5 x 20 spring steel in plane | ASSUMED ×0.5 to ×2 |
+| carriage radial | 200,000 | 0.0 % | HGH15CA class | ASSUMED ×0.7 to ×1.3 |
+| **bracket** | **98.6** (55.1 to 153.9) | | series | |
+
+Ring bracket, per rail (a = 0): ring ear 12 x 12 under tangential load, 5048 (83 %); rail mounting 40,000; flexure 100,000; carriage 200,000. Series: **4200** (2777 to 6519) N/mm.
+
+## Frame-path stiffness (R1)
+
+| Path | k (N/um) | Band | Worst pose | Brackets (3), N/mm | Frame alone, N/mm | Drift at 100 N, um | Tag |
+|---|---|---|---|---|---|---|---|
+| ring-to-frame | 0.3685 | 0.289 to 0.376 | top_stop | 6300 | 391.4 | 271 (266 to 346) | DERIVED |
+| stabilizer-to-frame | 0.1169 | 0.070 to 0.164 | top_stop | 147.9 | 558.9 | 855 (612 to 1438) | DERIVED |
+
+By pose (N/mm), stabilizer path: load 117.1, start 120.8, capture_end 134.7, park 117.1, top_stop 116.9. Ring path: 369.7, 404.6, 680.1, 369.7, 368.5. The frame sets the ring path (94 % of its compliance). Carriage pitch and the joints set the stabilizer path. The triangle hanger's 0.352 was ring-to-stabilizer only, with no frame term, so it does not compare with these numbers. Raising the stabilizer path to about 0.17 at b = 600 takes a second block per stabilizer carriage: one more block (8 bought, 9 needed) and b 630 (DERIVED, not modelled).
+
+Overlay keys: `guide.stiffness_stabilizer_frame` and `guide.stiffness_ring_frame` are expressions over the term keys (`guide.path_factor`, `guide.k_stab_post`, `guide.carriage_ktheta`, `guide.stab_bracket_offset`, `guide.stab_joint_krot`, `guide.stab_plate_krot`, `guide.stab_top_length`, `guide.stab_section_inertia`, `guide.k_stab_ear`, `guide.k_flexure`, `guide.k_carriage_radial`, `guide.k_rail_mount`, `guide.k_ring_ear`, `guide.k_frame_stab`, `guide.k_frame_ring`). Each recomputes to the table within 0.03 %. `stabilizer.stiffness_min` 0.10 is a placeholder (ASSUMED). `hanger.residual_stiffness_min` is set to NO ROLE (retired).
+
+## 5. Vertical link
+
+| Item | Value | Tag |
+|---|---|---|
+| Form | 3 x M8 threaded rod, steel 4.6 zinc, r 150 at 90 / 210 / 330, ring underside to stabilizer top, 742.0 long | DECLARED / DERIVED |
+| Hung weight | stabilizer 4.371 - clevis cheeks 0.30 + brackets 14.23 + stabilizer carriages 0.60 = 18.90 kg | DERIVED |
+| Rod load, stress | 61.8 N, 1.69 MPa on A_s 36.6 (4.6 yield 240) | DERIVED |
+| Buckling | not applicable: the rods hang in tension | DERIVED |
+| Lateral role | none: spherical washers both ends; pendulum stiffness W / L = 0.25 N/mm in total | DERIVED |
+| Levelling | nuts at the ring end; 1.25 pitch gives 1.25 per turn | DECLARED |
+| Why not PVC | a 742 PVC tube with printed ends needs bonded sockets and more parts to carry 62 N; the rod also gives levelling | DECLARED |
+
+## 6. Clearance
+
+Exact run-7 prims (plan.json) and new prisms, at all five poses. Moving parts are shifted with the tip (capture_end +175). Deleted ids are out. The descent rows carry their new z. g_min is 10.
+
+| Part | Least clearance | To | Pose |
+|---|---|---|---|
+| stab_ear_* | 11.00 (new to new); 12.00 | link rod; roller_carrier_* | load; top_stop |
+| link_90 / _210 / _330 | 11.00; 18.01 | stab_ear_*; pinion_* (above the ring) | load; top_stop |
+| stab_post_* | 14.04 | descent_arm_* | capture_end |
+| stab_top_* | 36.30 | descent_arm_* | capture_end |
+| stab_plate_* | 13.00; 28.00 | rail_*; frame_upper_* | load |
+| stab_carriage_* | 30.00 (and 96.6 to the lift carriage) | anchor_* | capture_end |
+| descent_stop_post_* (changed) | 12.00 | ring rim over the post at capture_end (run-7 value) | capture_end |
+| descent_stop_* (changed) | 14.43 | ring_ear_* | capture_end |
+| descent_arm_* (changed) | 10.00 | rail_* (designed gap) | all |
+
+Designed contacts are not counted: rail to column, blocks on rails, the block body 4.3 over the column face (as run 7), plate to block, plate to top, top to post, post to ear, ear to stabilizer, rods to ring and stabilizer, pad to ring. The run-7 plan gap of 9.00 between descent_arm_c and coupling_sleeve_c stands; the arm moves +1.40 in z only.
+
+## 7. Parts and cost delta
+
+Kits are bought (2 x iMetrx: 4 rails, 8 blocks). Used: 3 rails cut to 850, 6 blocks. Spare: 1 rail, 2 blocks.
+
+| Item | Qty | USD (ASSUMED, retail) |
+|---|---|---|
+| Steel SHS 50 x 50 x 3, 2 m | 1 | 35 |
+| Steel flat 15 x 100 and 15 x 50, ears (cut) | 3 sets | 30 |
+| Steel flat 10 x 50, plates | 0.2 m | 8 |
+| L40 x 40 x 4 cleats, 24 pieces from 1.2 m | 1 | 15 |
+| Spring steel 0.5 shim, blades and clamp bars | 6 blades | 15 |
+| M4 12.9 x 12 (block faces), M6 8.8 sets with crush sleeves (about 40) | 1 lot | 30 |
+| M8 threaded rod 1 m, zinc | 3 | 12 |
+| M8 nuts and DIN 6319 C/D washer pairs | 12 / 6 | 25 |
+| M4 tapping or blind rivet nuts on the columns | 42 | 15 |
+| Descent posts lengthened (3 x 201.3 tall, Sean's section) | 3 | 20 |
+| Rail cutting and end deburr | 3 cuts | 0 (shop) |
+| Contingency | | 30 |
+| **Total** | | **about 235** |
+
+Deleted with the triangle hanger: PVC pipe, printed Ys and their M8 node sets (2b list).
+
+## Requirement and acceptance
+
+The gate fills this section.
+
+# Rejected option (triangle hanger)
+
+Step 12.3 sub-step 2b, superseded by Revision R1 (human, 2026-12-06). Kept as the record.
+
+Original title: Step 12.3 sub-step 2b: PVC hanger with printed PLA Y ends (The Engineer, 2026-12-06)
 
 ## Findings
 
@@ -157,4 +329,4 @@ Retired with the steel hanger: `hanger.joint_bolt`, `hanger.clevis_cheek_t`. `st
 
 Word count (script, tables excluded): 1187.
 
-## Requirement and acceptance
+## Requirement and acceptance (triangle hanger, superseded)
