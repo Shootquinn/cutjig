@@ -34,6 +34,12 @@ ANNOT = ("line", "arrow", "callout")
 SEC = ("section", "section_true", "section_poly", "section_arc")
 BASE_PARTS = {"receiver": "receiver.FCStd", "holder": "holder.FCStd", "wingnut": "nut.FCStd", "collet": "collet_"}
 EXTRA_FORMS = ("assumed_envelope", "rotated_copy")
+# Amendment A2 (orchestrator ruling, 2026-12-05): not modelled regardless of form.
+EXCLUDE = {
+    "drill_tube_stub": "S4 figure crop (cut line at z_A 330), not a part extent",
+    **{f"foot_bolt_{k}": "fastener (Detail 12.2 rule 4)" for k in "abc"},
+    **{f"standoffs_{k}": "fastener, M3 hex standoffs (Detail 12.2 rule 4)" for k in "abc"},
+}
 XY_EXEMPT_KINDS = ("gear", "screw")
 AXIS_IDS = [f"{p}_{k}" for p in ("screw", "pinion", "iris_pinion", "pinion_axis") for k in "abc"]
 SENTINEL = "SKETCH3D BUILD COMPLETE"
@@ -156,6 +162,8 @@ def source():
     out = {}
     for i, rows in rows_by_id().items():
         out[i] = None
+        if i in EXCLUDE:
+            continue
         for s, row in rows:
             f = usable_form(row)
             if f and any(C.applies(row, p) for p in POSES):

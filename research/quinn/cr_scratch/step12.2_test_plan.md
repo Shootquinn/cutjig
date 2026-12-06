@@ -49,3 +49,8 @@ SIGNED, The Software Engineer, 2026-12-05. Collected 1337, red 1337 (all MISSING
 
 ## Amendment A1 (orchestrator, 2026-12-05, human ruling: at most 500 tests)
 Per-id parametrization removed: T3D-1 coverage (218) folds into `test_t3d1_totals` (`t3d1_failures` already checks every id); T3D-2 fidelity is one test per pose over all ids (`t3d2_failures`; the message lists each failing id). Assertions, tolerances, controls and output interface unchanged. Collected 34 (was 1337).
+
+## Amendment A2 (orchestrator ruling, 2026-12-05, on the Engineer's two stops)
+1. `drill_tube_stub` is an S4 figure crop (fixed cut line at z_A 330), not a part extent: not modelled. Its band inverts at four poses under the S1 tip mapping.
+2. `foot_bolt_a/b/c` and `standoffs_a/b/c` are fasteners: not modelled per Detail 12.2 rule 4, which governs over the plan's source rule. T3D-5 stays one solid per id.
+Coded as `EXCLUDE` in `test_sketch3d.py`; `source()` returns None for these ids, so T3D-1 expects a `not_modelled` row with a reason.
