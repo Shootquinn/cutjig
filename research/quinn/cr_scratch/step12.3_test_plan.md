@@ -47,3 +47,21 @@ Scratch probe with a synthetic design file and overlay: merge, `ends` form, gove
 Word count (script, interface table excluded): 697.
 
 SIGNED, The Software Engineer, 2026-12-06. Collected 48, red 26, green 22.
+
+## Amendment R1 (Detail 12.3 item 3 Revision R1; R-a ruled B), 2026-12-06
+
+**T3D-4 (option B).** Expected = run-7 value minus `base.plate_thickness` from params + proposed (12), in `echo()`; `jig.datum_a_above_floor` 60 unchanged. Tie underside z_A 1987.40 → 1975.40, z_S 2047.40 → 2035.40; highest point 2097.40 → 2085.40; highest moving point load/park 2041.25 → 2029.25, top_stop 2046.25 → 2034.25 (DERIVED).
+
+**T12.3-1.** `receiver_seat.option` must be B; A branch dropped.
+
+**DELETE.** The six `hanger_*` ids join DELETE, reason `superseded, Detail 12.3 R1`; T3D-1 compares reasons exactly.
+
+**T12.3-3** (`test_t1233_frame_stiffness`). Overlay requires `guide.rail_length`, `guide.stiffness_ring_frame`, `guide.stiffness_stabilizer_frame`, `link.form`, `stabilizer.stiffness_min`; leaf, expr and stale checks kept; pipe, steel-density and PVC-term checks retired. Each stiffness key: expr over keys, recomputed within 1 % of `step12.3_hanger_design.md` table `## Frame-path stiffness (R1)` (`| Path | k (N/um) | ... |`, Path `ring-to-frame` or `stabilizer-to-frame`, number first), and >= `stabilizer.stiffness_min`. Under `## Travel (R1)`: `TRAVEL <mm> mm, limited by `<id>``; format and part id only. Acceptance: `ACCEPTED (human, YYYY-MM-DD): ring-to-frame <k> N/um, stabilizer-to-frame <k> N/um, drift <u> um at the roller plane; requirement <k_min> N/um`, matching table and overlay. Control `overlay_stale`: first key of the stabilizer-to-frame expr doubled.
+
+**T12.3-4.** `test_t1234_rails_carriages`: rails `rail_a`, `_b`, `_c` at every pose; length = `guide.rail_length` <= 1200 (kit, DECLARED); 15 x 15 (keys, V/L area 1 %, xy extents 15 to 21.2); per rail, lift carriage `carriage_<x>` and stabilizer carriage (design role `stab_carriage`, field `rail`) overlap it in xy, lie inside its z span by `guide.rail_end_margin`, and do not overlap in z. `test_t1234_new_solids`: roles rail, stab_carriage, bracket, link, receiver_seat, other; strut, y_end, node_bolt, mid_ring retired; one stab_carriage per rail; at least one link; stab_carriage, bracket, link valid at every pose; no hanger solid. Clearances stay on T3D-2/T3D-3. Control `carriage_off_rail` (in-test, rail_a stabilizer carriage at capture_end below the rail) replaces `strut_od_wrong` and `test_t1234_struts`.
+
+**Run 7.** `31 failed, 17 passed`, collected 48. New red: T3D-4 ×5, rails_carriages, carriage_off_rail (MISSING design_12.3.yaml). Synthetic probe: rail and solid checks clean, both controls fire.
+
+**Problems.** (1) `hanger.residual_stiffness_min` (params) reads `stabilizer.stiffness_min` and goes stale; re-set or retire. (2) Both paths gate on one `stabilizer.stiffness_min`; the 0.274 ring-to-frame split is gated only if the overlay sets it.
+
+SIGNED, The Software Engineer, 2026-12-06. Collected 48, red 31, green 17.

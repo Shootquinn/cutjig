@@ -57,14 +57,27 @@ XY_EXEMPT_KINDS = ("gear", "screw")
 AXIS_IDS = [f"{p}_{k}" for p in ("screw", "pinion", "iris_pinion", "pinion_axis") for k in "abc"]
 SENTINEL = "SKETCH3D BUILD COMPLETE"
 TOL, TOL_BASE, FUZZ, V_MIN, T_MIN, GROW, PITCH_TOL = 0.01, 0.05, 0.05, 1.0, 0.05, 10.0, 0.05
-ECHO = {"tie_underside_z_A": 1987.40, "tie_underside_z_S": 2047.40, "frame_top_z_S": 2097.40,
-        "moving_top_z_S": {"load": 2041.25, "park": 2041.25, "top_stop": 2046.25}}
-CONTROLS = ("move_part", "push_c", "drop_row", "shift_band", "keys_read", "strut_od_wrong")
+ECHO_R7 = {"tie_underside_z_A": 1987.40, "tie_underside_z_S": 2047.40, "frame_top_z_S": 2097.40,
+           "moving_top_z_S": {"load": 2041.25, "park": 2041.25, "top_stop": 2046.25}}   # run 7 (12.2 A1 to A4)
+SEAT_DROP_KEY = "base.plate_thickness"   # 12.3 R1, R-a option B: the whole stack drops by the run-7 plate thickness
+
+
+@functools.lru_cache(maxsize=None)
+def echo():
+    """12.3 R1 (option B): each run-7 fixed height minus the run-7 base.plate_thickness (12 -> 1975.40, 2035.40,
+    2085.40, 2029.25, 2034.25)."""
+    d = params().get(SEAT_DROP_KEY)
+    return {k: ({p: z - d for p, z in v.items()} if isinstance(v, dict) else v - d) for k, v in ECHO_R7.items()}
+
+
+CONTROLS = ("move_part", "push_c", "drop_row", "shift_band", "keys_read")
 CONTROL_POSE = "capture_end"
 
 # ---- Step 12.3 (step12.3_test_plan.md)
 # (a) deleted ids: no solid at any pose; a not_modelled row with this reason, under its own heading in not_modelled.md
 DELETE = {i: "deleted, Design Notes 26" for i in ("base_plate", "gear_guard_1", "gear_guard_2", "gear_guard_3")}
+HANGER_R1 = ("hanger_210_150", "hanger_210_270", "hanger_330_270", "hanger_330_30", "hanger_90_150", "hanger_90_30")
+DELETE.update({i: "superseded, Detail 12.3 R1" for i in HANGER_R1})   # R1: triangle hanger retired, vertical link added
 DELETED_HEAD = "## Deleted (Design Notes 26)"
 OUT7 = HERE / "out_run7"                       # run 7 copied by the Engineer before the rebuild
 RUN7_COMMIT = "aa7614d"                        # run 7 tracked in git; out_run7 must equal it
@@ -74,20 +87,22 @@ PLACEHOLDERS = HERE / "placeholders.md"
 SE_MD = ROOT / "research" / "quinn" / "cr_scratch" / "step12.3_systems_engineer.md"
 HD_MD = ROOT / "research" / "quinn" / "cr_scratch" / "step12.3_hanger_design.md"
 DESIGN_REV = "12.3"                            # revision label of a solid built from a design row
-ROLES = ("strut", "y_end", "node_bolt", "mid_ring", "receiver_seat", "other")
+ROLES = ("rail", "stab_carriage", "bracket", "link", "receiver_seat", "other")   # R1
+RETIRED_ROLES = ("strut", "y_end", "node_bolt", "mid_ring")                     # R1: triangle hanger and PLA Y ends
 STATUSES = ("MEASURED", "DERIVED", "DECLARED", "ASSUMED")
-PIPE = {"hanger.strut_od": 33.40, "hanger.strut_wall": 4.55}   # Detail 12.3 item 3: 1 in Sch 80 PVC, ASTM D1785 nominal
-OVL_REQUIRED = ("hanger.strut_od", "hanger.strut_wall", "hanger.youngs_modulus", "hanger.stiffness_joints", "hanger.mass",
-                "hanger.form", "hanger.end_fitting", "hanger.stiffness_lateral", "hanger.stiffness_lateral_ring",
-                "hanger.ring_fitted", "stabilizer.stiffness_min")
-K_TERMS = ("hanger.strut_od", "hanger.strut_wall", "hanger.youngs_modulus", "hanger.stiffness_joints")
-STEEL_RHO = "0.00000785"
+RAILS = {"rail_a": "carriage_a", "rail_b": "carriage_b", "rail_c": "carriage_c"}   # rail -> its lift ring carriage
+RAIL_KIT = 1200.0                    # Detail 12.3 R1: iMetrx HGR15 kit rail length, DECLARED; a cut rail is shorter
+RAIL_SECTION = (15.0, 15.0)          # Detail 12.3 R1 listing: rail 15 x 15 (guide.rail_width, guide.rail_height)
+K_PATHS = {"ring-to-frame": "guide.stiffness_ring_frame", "stabilizer-to-frame": "guide.stiffness_stabilizer_frame"}
+OVL_REQUIRED = ("guide.rail_length", *K_PATHS.values(), "link.form", "stabilizer.stiffness_min")
 REL = 0.01
 SEAT_OPTIONS = ("A", "B", "C")
+SEAT_RULED = "B"                     # R-a ruled at the 12.3 gate (human, 2026-12-06)
 B_KEY_PREFIX = ("base.", "icd.", "jig.", "frame_upper.")
 FOOT_PLATES = ("foot_plate_a", "foot_plate_b", "foot_plate_c")
-ACCEPT_RE = re.compile(r"^ACCEPTED \(human, (\d{4}-\d{2}-\d{2})\): stiffness ([0-9.]+) N/um, drift ([0-9.]+) um at the "
-                       r"roller plane, ring (fitted|not fitted); requirement ([0-9.]+) N/um", re.M)
+ACCEPT_RE = re.compile(r"^ACCEPTED \(human, (\d{4}-\d{2}-\d{2})\): ring-to-frame ([0-9.]+) N/um, stabilizer-to-frame "
+                       r"([0-9.]+) N/um, drift ([0-9.]+) um at the roller plane; requirement ([0-9.]+) N/um", re.M)
+TRAVEL_RE = re.compile(r"^TRAVEL ([0-9.]+) mm, limited by `([\w.-]+)`", re.M)
 
 
 # ---------------------------------------------------------------- artifact access
@@ -384,12 +399,12 @@ def t3d1_id(d, i, nm=None, present=None):
     at = [p for p in POSES if i in present[p]]
     if source()[i] is None:
         if i in DELETE and at:
-            return [f"{i}: deleted (Design Notes 26) but a solid at {at}"]
+            return [f"{i}: {DELETE[i]} but a solid at {at}"]
         if at:
             return [f"{i}: not modelled by rule 3 but a solid at {at}"]
         if not str(nm.get(i, {}).get("reason", "")).strip():
             return [f"{i}: no not_modelled row with a reason"]
-        if i in DELETE and not nm[i]["reason"].startswith("deleted"):
+        if i in DELETE and nm[i]["reason"] != DELETE[i]:
             return [f"{i}: not_modelled reason {nm[i]['reason']!r}, want {DELETE[i]!r}"]
         if raw_kind(i) in ANNOT and not nm[i]["reason"].startswith("annotation"):
             return [f"{i}: annotation row reason {nm[i]['reason']!r}"]
@@ -441,7 +456,7 @@ def t3d2_id(d, pose, i):
     sol = solids(d, pose).get(i)
     src = source_at(i, pose)
     if src is None:
-        why = "deleted (Design Notes 26)" if i in DELETE else "rule 6 says absent"
+        why = DELETE[i] if i in DELETE else "rule 6 says absent"
         return [f"{i}: solid at {pose}, {why}"] if sol else []
     if sol is None:
         return [f"{i}: no solid at {pose}"]
@@ -668,7 +683,7 @@ def t3d3_failures(d, pose):
     sols = list(by_id.values())
     cl = jload(d / f"clash_{pose}.json")
     rows = {tuple(sorted(r["pair"])): r for r in cl["rows"]}
-    bad, n = [f"{pose} {i}: deleted (Design Notes 26), solid present" for i in by_id if i in DELETE], 0
+    bad, n = [f"{pose} {i}: {DELETE[i]}, solid present" for i in by_id if i in DELETE], 0
     for x in range(len(sols)):
         for y in range(x + 1, len(sols)):
             a, b = sols[x], sols[y]
@@ -733,9 +748,10 @@ def test_t3d3_report():
 def test_t3d4_echo(pose):
     sols = solids(OUT, pose)
     real = [s for s in sols.values() if s["form"] != "assumed_envelope"]
-    P, bad = params13(), []
+    P, bad, ECHO = params13(), [], echo()
     if abs(P.get("frame_upper.top_tie_z") - ECHO["tie_underside_z_A"]) > TOL or             abs(C.to_shop_floor(ECHO["tie_underside_z_A"], P) - ECHO["tie_underside_z_S"]) > TOL:
-        bad.append("params frame_upper.top_tie_z / datum offset no longer echo 1987.40 z_A = 2047.40 z_S")
+        bad.append(f"params frame_upper.top_tie_z {P.get('frame_upper.top_tie_z')} / datum offset no longer echo "
+                   f"{ECHO['tie_underside_z_A']:.2f} z_A = {ECHO['tie_underside_z_S']:.2f} z_S (R1 option B)")
     tie = sols.get("top_tie_plate")
     if tie is None or abs(tie["bbox"][2] - ECHO["tie_underside_z_S"]) > TOL:
         bad.append(f"tie underside {tie and tie['bbox'][2]} vs {ECHO['tie_underside_z_S']}")
@@ -840,11 +856,12 @@ def test_control_push_c():
 
 # ================================================================ Step 12.3: T12.3-1 to T12.3-5 (step12.3_test_plan.md)
 # Each check is a failure function over loaded data plus one test; each has a control that perturbs the real data
-# (in-test) or a control build (strut_od_wrong). Expected sets come from the specs, params and the 12.3 inputs here.
+# (in-test). Expected sets come from the specs, params and the 12.3 inputs here.
 
 EFFECTS_HEAD = "## Deletion effects"              # step12.3_systems_engineer.md
-STIFF_HEAD = "## Stiffness and drift"             # step12.3_hanger_design.md
+STIFF_HEAD = "## Frame-path stiffness (R1)"       # step12.3_hanger_design.md
 ACCEPT_HEAD = "## Requirement and acceptance"     # step12.3_hanger_design.md (orchestrator fills it at the gate)
+TRAVEL_HEAD = "## Travel (R1)"                    # step12.3_hanger_design.md, one TRAVEL line, reported only
 CHANGES_HEAD = "## Changes from run 7"            # clash_report.md
 FINDING_HEADS = ("## Geometry findings", "## Build-artefact findings")
 PLACE_HEAD = "## Placeholders"                    # placeholders.md
@@ -956,11 +973,11 @@ def deletion_failures(ids, st, refs, want_refs):
 
 
 def seat_failures(seat, st, refs, changed):
-    """R-a, either ruling: receiver_seat.option A, B or C recorded; seat_id a solid at every pose with receiver_shoulder
-    C / ok on it; A: seat_id a design row of role receiver_seat; B: every moved base/icd/jig/frame_upper key as key:<k>."""
+    """R-a ruled B (R1): receiver_seat.option B recorded; seat_id a solid at every pose with receiver_shoulder C / ok on
+    it; every moved base/icd/jig/frame_upper key as key:<k> in the effects table."""
     opt = (seat or {}).get("option")
-    if opt not in SEAT_OPTIONS:
-        return [f"R-a unruled: design_12.3.yaml receiver_seat.option {opt!r}, want one of {SEAT_OPTIONS} (sub-step 3 gate)"]
+    if opt != SEAT_RULED:
+        return [f"design_12.3.yaml receiver_seat.option {opt!r}, want {SEAT_RULED!r} (R-a ruled at the 12.3 gate)"]
     bad = [f"receiver_seat.{k} empty" for k in ("seat_id", "ruled_by", "date", "source") if not seat.get(k)]
     sid = seat.get("seat_id")
     for p in POSES:
@@ -970,8 +987,6 @@ def seat_failures(seat, st, refs, changed):
         r = st["clash"][p].get(tuple(sorted(("receiver_shoulder", sid))))
         if r is None or r["class"] != "C" or r["verdict"] != "ok":
             bad.append(f"{p}: receiver_shoulder / {sid} not seated (row {r and (r['class'], r['verdict'])}), want C ok")
-    if opt == "A" and not any(d["id"] == sid and d.get("role") == "receiver_seat" for d in design_rows()):
-        bad.append(f"option A: {sid} is not a design row of role receiver_seat")
     if opt == "B":
         bad += [f"option B: moved key {k} has no key:{k} row in the effects table" for k in changed
                 if k.startswith(B_KEY_PREFIX) and f"key:{k}" not in (refs or set())]
@@ -1035,23 +1050,33 @@ def test_control_restore_gear_guard():
     assert any(b.startswith("gear_guard_2: deleted") for b in got), f"T12.3-2 did not fire on a restored gear_guard_2: {got}"
 
 
-# ---------------------------------------------------------------- T12.3-3 hanger design (overlay, design file, gate)
+# ---------------------------------------------------------------- T12.3-3 frame-path stiffness, travel, gate (R1)
 
 def stiffness_table(txt):
+    """| Path | k (N/um) | ... | under STIFF_HEAD; Path ring-to-frame or stabilizer-to-frame; k cell number first."""
     sec = md_section(txt, STIFF_HEAD)
     if sec is None:
         return None
     out = {}
     for r in md_rows(sec):
         case = r[0].strip("` *").lower()
-        if case in ("no ring", "ring"):
-            m = re.search(r"[-+]?\d+(?:\.\d+)?", r[1]) if len(r) > 1 else None
-            out[case] = float(m.group()) if m else None
+        if case in K_PATHS:
+            m = re.match(r"\s*([-+]?\d+(?:\.\d+)?)", r[1]) if len(r) > 1 else None
+            out[case] = float(m.group(1)) if m else None
     return out
 
 
 def _refs_key(expr, key):
     return re.search(rf"(?<![\w.]){re.escape(key)}(?!\w)", str(expr)) is not None
+
+
+def expr_keys(expr, P):
+    """Numeric keys an expr reads, in order of appearance."""
+    out = []
+    for k in re.findall(r"(?<![\w.])[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*(?![\w(])", str(expr)):
+        if k not in out and P.has(k) and num(P.get(k)):
+            out.append(k)
+    return out
 
 
 def t1233_failures(ovl, hd):
@@ -1065,10 +1090,6 @@ def t1233_failures(ovl, hd):
     bad += [f"overlay lacks {k}" for k in OVL_REQUIRED if k not in ovl]
     if any(b.startswith("overlay lacks") for b in bad):
         return bad
-    bad += [f"{k}: {ovl[k]['value']} vs {v} (Detail 12.3 item 3)" for k, v in PIPE.items()
-            if not num(ovl[k]["value"]) or abs(ovl[k]["value"] - v) > TOL]
-    if STEEL_RHO in str(ovl["hanger.mass"].get("expr", "")):
-        bad.append("hanger.mass expr still carries the steel density literal")
     P = layered(ovl)
 
     def ev(expr, k):
@@ -1088,39 +1109,36 @@ def t1233_failures(ovl, hd):
         v = ev(leaf["expr"], k)
         if v is not None and num(P.get(k)) and not close(v, P.get(k)):
             bad.append(f"{k}: stale under the 12.3 overlay (stored {P.get(k)}, expr {v:.6g}); set it in the overlay")
-    for k in ("hanger.stiffness_lateral", "hanger.stiffness_lateral_ring"):
-        miss = [t for t in K_TERMS if not _refs_key(ovl[k].get("expr", ""), t)]
-        if miss:
-            bad.append(f"{k}: expr does not read {miss}")
-    fitted = ovl["hanger.ring_fitted"]["value"]
-    if not isinstance(fitted, bool):
-        bad.append(f"hanger.ring_fitted {fitted!r}, want true or false")
-    tab = stiffness_table(hd)
-    stated = None
+    tab, smin = stiffness_table(hd), ovl["stabilizer.stiffness_min"]["value"]
     if tab is None:
         bad.append(f"MISSING '{STIFF_HEAD}' table in {HD_MD.name}")
-    else:
-        for case, k in (("no ring", "hanger.stiffness_lateral"), ("ring", "hanger.stiffness_lateral_ring")):
-            v = ev(ovl[k].get("expr", ovl[k]["value"]), k)
-            if tab.get(case) is None:
-                bad.append(f"stiffness table has no '{case}' row with a number")
-            elif v is not None and not close(v, tab[case]):
-                bad.append(f"{k}: recomputed {v:.4g} N/um vs design file '{case}' {tab[case]} (1 %)")
-        stated = tab.get("ring" if fitted is True else "no ring")
-        smin = ovl["stabilizer.stiffness_min"]["value"]
-        if stated is not None and num(smin) and smin > stated * (1 + 1e-9):
-            bad.append(f"stabilizer.stiffness_min {smin} > stated stiffness {stated} N/um")
+    for case, k in K_PATHS.items():
+        if not expr_keys(ovl[k].get("expr", ""), P):
+            bad.append(f"{k}: no expr over overlay or params keys")
+            continue
+        v = ev(ovl[k]["expr"], k)
+        if tab is None:
+            continue
+        if tab.get(case) is None:
+            bad.append(f"stiffness table has no '{case}' row with a number")
+        elif v is not None and not close(v, tab[case]):
+            bad.append(f"{k}: recomputed {v:.4g} N/um vs design file '{case}' {tab[case]} (1 %)")
+        elif num(smin) and tab[case] < smin * (1 - 1e-9):
+            bad.append(f"{case} {tab[case]} N/um < stabilizer.stiffness_min {smin}")
+    t = TRAVEL_RE.search(md_section(hd, TRAVEL_HEAD) or "")
+    if t is None:
+        bad.append(f"no 'TRAVEL <mm> mm, limited by `<id>`' line under '{TRAVEL_HEAD}' in {HD_MD.name}")
+    elif t.group(2) not in set(all_ids()):
+        bad.append(f"travel limited by {t.group(2)!r}, not a part id")
     m = ACCEPT_RE.search(md_section(hd, ACCEPT_HEAD) or "")
     if m is None:
-        bad.append(f"no human acceptance line under '{ACCEPT_HEAD}' in {HD_MD.name} (sub-step 3 gate)")
+        bad.append(f"no human acceptance line under '{ACCEPT_HEAD}' in {HD_MD.name} (gate)")
     else:
-        k_acc, ring_acc, req = float(m.group(2)), m.group(4), float(m.group(5))
-        if stated is not None and not close(k_acc, stated):
-            bad.append(f"accepted stiffness {k_acc} vs stated {stated}")
-        if (ring_acc == "fitted") is not (fitted is True):
-            bad.append(f"accepted ring {ring_acc} vs hanger.ring_fitted {fitted}")
-        if num(ovl["stabilizer.stiffness_min"]["value"]) and not close(req, ovl["stabilizer.stiffness_min"]["value"]):
-            bad.append(f"accepted requirement {req} vs stabilizer.stiffness_min {ovl['stabilizer.stiffness_min']['value']}")
+        for case, g in (("ring-to-frame", 2), ("stabilizer-to-frame", 3)):
+            if tab and tab.get(case) is not None and not close(float(m.group(g)), tab[case]):
+                bad.append(f"accepted {case} {m.group(g)} vs stated {tab[case]}")
+        if num(smin) and not close(float(m.group(5)), smin):
+            bad.append(f"accepted requirement {m.group(5)} vs stabilizer.stiffness_min {smin}")
     return bad
 
 
@@ -1129,19 +1147,22 @@ def t1233_inputs():
     return overlay13(), text(HD_MD)
 
 
-def test_t1233_hanger_design():
+def test_t1233_frame_stiffness():
     bad = t1233_failures(*t1233_inputs())
     assert not bad, f"T12.3-3: {len(bad)}: {bad[:10]}"
 
 
 def test_control_overlay_stale():
-    """hanger.stiffness_joints doubled with nothing else re-set: the stiffness recompute must fire."""
+    """The first key the stabilizer-to-frame expr reads, doubled with nothing else re-set: the recompute must fire."""
     ovl, hd = t1233_inputs()
-    bad_ovl = copy.deepcopy(ovl)
-    bad_ovl["hanger.stiffness_joints"]["value"] = bad_ovl["hanger.stiffness_joints"]["value"] * 2
+    k = K_PATHS["stabilizer-to-frame"]
+    keys = expr_keys((ovl.get(k) or {}).get("expr", ""), layered(ovl))
+    assert keys, f"{k}: no expr keys to perturb"
+    leaf = copy.deepcopy(ovl.get(keys[0]) or params().leaves[keys[0]])
+    leaf["value"] = layered(ovl).get(keys[0]) * 2
     base = t1233_failures(ovl, hd)
-    got = [b for b in t1233_failures(bad_ovl, hd) if b not in base]
-    assert any(b.startswith("hanger.stiffness_lateral") for b in got), f"T12.3-3 did not fire on a stale overlay: {got}"
+    got = [b for b in t1233_failures({**ovl, keys[0]: leaf}, hd) if b not in base]
+    assert any(b.startswith(k) for b in got), f"T12.3-3 did not fire on a stale {keys[0]}: {got}"
 
 
 # ---------------------------------------------------------------- T12.3-4 rebuild (with T3D-0 to T3D-5 above)
@@ -1149,11 +1170,6 @@ def test_control_overlay_stale():
 @functools.lru_cache(maxsize=None)
 def hanger_ids():
     return tuple(sorted({r["id"] for sp in raw_specs().values() for r in sp["features"] if re.fullmatch(r"hanger_\d+_\d+", r["id"])}))
-
-
-def node_names():
-    P = params13()
-    return sorted([f"top_{int(a)}" for a in P.get("pinion.angle")] + [f"bottom_{int(a)}" for a in P.get("stabilizer.roller_angle")])
 
 
 def _git_show(rel):
@@ -1184,90 +1200,118 @@ def test_t1234_layer_and_baseline():
     assert not bad, f"T12.3-4 layer: {bad[:10]}"
 
 
-def t1234_new_failures(present, ovl):
-    bad, by = [], {}
+def stab_carriages():
+    """rail id -> stabilizer carriage ids (design rows of role stab_carriage, field rail)."""
+    out = {r: [] for r in RAILS}
     for d in design_rows():
-        if d.get("role") not in ROLES:
+        if d.get("role") == "stab_carriage":
+            out.setdefault(d.get("rail"), []).append(d["id"])
+    return out
+
+
+def t1234_new_failures(present):
+    """(e) R1 parts: roles from ROLES only; one stab_carriage per rail; at least one vertical link; every stab_carriage,
+    bracket and link a valid solid at every pose; the six triangle struts absent at every pose."""
+    bad, by = [], {}
+    if set(hanger_ids()) != set(HANGER_R1):
+        bad.append(f"spec hanger ids {hanger_ids()} != HANGER_R1 {HANGER_R1}")
+    for d in design_rows():
+        if d.get("role") in RETIRED_ROLES:
+            bad.append(f"{d['id']}: role {d['role']} retired by R1")
+        elif d.get("role") not in ROLES:
             bad.append(f"{d['id']}: role {d.get('role')!r}")
         by.setdefault(d.get("role"), []).append(d)
-    struts = sorted(d["id"] for d in by.get("strut", []))
-    if struts != list(hanger_ids()):
-        bad.append(f"strut rows {struts}, want the six spec ids {list(hanger_ids())}")
-    ns = node_names()
-    if sorted(d.get("node") for d in by.get("y_end", [])) != ns:
-        bad.append(f"y_end nodes {sorted(str(d.get('node')) for d in by.get('y_end', []))}, want one at each of {ns}")
-    bn = {d.get("node") for d in by.get("node_bolt", [])}
-    if not set(ns) <= bn or not bn <= set(ns):
-        bad.append(f"node_bolt nodes {sorted(map(str, bn))}, want each of {ns} (R-b: hanger node bolts only)")
-    fitted = (ovl.get("hanger.ring_fitted") or {}).get("value")
-    if bool(by.get("mid_ring")) is not (fitted is True):
-        bad.append(f"mid_ring rows {len(by.get('mid_ring', []))} with hanger.ring_fitted {fitted}")
-    hp = [p for p in POSES if source_at(hanger_ids()[0], p)]
-    for d in by.get("strut", []) + by.get("y_end", []) + by.get("node_bolt", []) + by.get("mid_ring", []):
+    bad += [f"{r}: stabilizer carriages {ids}, want one" for r, ids in stab_carriages().items() if len(ids) != 1]
+    if not by.get("link"):
+        bad.append("no design row of role link (R1 vertical link)")
+    for d in by.get("stab_carriage", []) + by.get("bracket", []) + by.get("link", []):
         at = [p for p in POSES if d["id"] in present[p]]
-        if at != hp:
-            bad.append(f"{d['id']}: solid at {at}, hanger poses {hp}")
+        if at != list(POSES):
+            bad.append(f"{d['id']}: solid at {at}, want every pose")
         bad += [f"{d['id']} {p}: is_valid {present[p][d['id']]['is_valid']} volume {present[p][d['id']]['volume']}"
                 for p in at if not (present[p][d["id"]]["is_valid"] and present[p][d["id"]]["volume"] > 0)]
+    bad += [f"{i}: triangle strut, solid at {at} (superseded, R1)" for i in HANGER_R1
+            if (at := [p for p in POSES if i in present[p]])]
     return bad
 
 
 def test_t1234_new_solids():
     need(DESIGN), need(OVL13)
-    bad = t1234_new_failures({p: solids(OUT, p) for p in POSES}, overlay13())
+    bad = t1234_new_failures({p: solids(OUT, p) for p in POSES})
     assert not bad, f"T12.3-4 new solids: {len(bad)}: {bad[:10]}"
 
 
-def strut_fit(sol, u):
-    """Square-cut tube on unit axis u: bbox extent e_k = L |u_k| + D sqrt(1 - u_k^2). Least squares for L, D over x, y, z;
-    bore from the volume pi / 4 (D^2 - d^2) L. Returns L, D, wall, worst residual."""
-    e = [sol["bbox"][k + 3] - sol["bbox"][k] for k in range(3)]
-    a = [abs(c) for c in u]
-    b = [math.sqrt(max(0.0, 1 - c * c)) for c in u]
-    saa, sbb, sab = sum(x * x for x in a), sum(x * x for x in b), sum(x * y for x, y in zip(a, b))
-    sae, sbe = sum(x * y for x, y in zip(a, e)), sum(x * y for x, y in zip(b, e))
-    det = saa * sbb - sab * sab
-    Ln, D = (sae * sbb - sbe * sab) / det, (saa * sbe - sab * sae) / det
-    res = max(abs(Ln * x + D * y - z) for x, y, z in zip(a, b, e))
-    inner = D * D - 4 * sol["volume"] / (math.pi * Ln) if Ln > 0 else -1
-    return Ln, D, ((D - math.sqrt(inner)) / 2 if inner > 0 else None), res
+def _span(s, k):
+    return s["bbox"][k], s["bbox"][k + 3]
 
 
-def strut_axis(i, pose):
-    s, _, row = source_at(i, pose)
-    nms = stacks()[s]["poses"][pose]["vars_z_A"]
-    top = [C.eval_expr(e, params13(), nms) for e in row["ends"]["top"]]
-    bot = [C.eval_expr(e, params13(), nms) for e in row["ends"]["bottom"]]
-    v = [top[k] - bot[k] for k in range(3)]
-    n = math.sqrt(sum(c * c for c in v))
-    return [c / n for c in v]
-
-
-def t1234_strut_failures(d, pose):
-    od, wall = params13().get("hanger.strut_od"), params13().get("hanger.strut_wall")
-    sols, bad = solids(d, pose), []
-    for i in hanger_ids():
-        src = source_at(i, pose)
-        if src is None:
-            continue
-        if not src[2].get("_design") or not src[2].get("ends"):
-            bad.append(f"{i} {pose}: source row is not a design row with ends")
-            continue
-        if i not in sols:
-            bad.append(f"{i} {pose}: no solid")
-            continue
-        _, D, w, res = strut_fit(sols[i], strut_axis(i, pose))
-        if res > FUZZ or abs(D - od) > FUZZ:
-            bad.append(f"{i} {pose}: OD {D:.3f} (fit residual {res:.3f}), want hanger.strut_od {od}")
-        elif w is None or abs(w - wall) > FUZZ:
-            bad.append(f"{i} {pose}: wall {w}, want hanger.strut_wall {wall}")
+def t1234_rail_failures(present):
+    """(a) three rails, z length guide.rail_length <= RAIL_KIT, section RAIL_SECTION (box area, xy extents);
+    (b) at every pose the lift ring carriage and the stabilizer carriage of each rail lie on it in xy, inside its z span by
+    guide.rail_end_margin, and do not overlap each other in z."""
+    P, bad = params13(), []
+    rl, mg = P.get("guide.rail_length") if P.has("guide.rail_length") else None, P.get("guide.rail_end_margin")
+    if not num(rl) or rl > RAIL_KIT + TOL:
+        bad.append(f"guide.rail_length {rl}, want a number <= {RAIL_KIT} (kit)")
+    if (P.get("guide.rail_width"), P.get("guide.rail_height")) != RAIL_SECTION:
+        bad.append(f"guide.rail_width, rail_height {P.get('guide.rail_width')}, {P.get('guide.rail_height')}, want {RAIL_SECTION}")
+    w, h = RAIL_SECTION
+    sc = stab_carriages()
+    for p in POSES:
+        sols = present[p]
+        rails = sorted(i for i in sols if re.fullmatch(r"rail_[a-z]", i))
+        if rails != sorted(RAILS):
+            bad.append(f"{p}: rails {rails}, want {sorted(RAILS)}")
+        for r, lift in RAILS.items():
+            rs = sols.get(r)
+            if rs is None:
+                continue
+            z0, z1 = _span(rs, 2)
+            ln = z1 - z0
+            if num(rl) and abs(ln - rl) > FUZZ:
+                bad.append(f"{r} {p}: length {ln:.2f}, want guide.rail_length {rl}")
+            ex, ey = rs["bbox"][3] - rs["bbox"][0], rs["bbox"][4] - rs["bbox"][1]
+            if not close(rs["volume"] / ln, w * h) or min(ex, ey) < min(w, h) - FUZZ or max(ex, ey) > math.hypot(w, h) + FUZZ:
+                bad.append(f"{r} {p}: section area {rs['volume'] / ln:.1f}, xy {ex:.1f} x {ey:.1f}, want {w:g} x {h:g}")
+            car = [c for c in [lift] + sc.get(r, [])]
+            spans = []
+            for c in car:
+                cs = sols.get(c)
+                if cs is None:
+                    bad.append(f"{c} {p}: no solid, carriage of {r}")
+                    continue
+                xy_on = all(_span(cs, k)[0] < _span(rs, k)[1] and _span(rs, k)[0] < _span(cs, k)[1] for k in (0, 1))
+                c0, c1 = _span(cs, 2)
+                if not xy_on or c0 < z0 + mg - TOL or c1 > z1 - mg + TOL:
+                    bad.append(f"{c} {p}: off {r} (z {c0:.2f} to {c1:.2f}, rail {z0:.2f} to {z1:.2f}, margin {mg}, xy on {xy_on})")
+                spans.append((c0, c1, c))
+            spans.sort()
+            bad += [f"{a[2]} / {b[2]} {p}: overlap on {r} ({a[1]:.2f} > {b[0]:.2f})"
+                    for a, b in zip(spans, spans[1:]) if a[1] > b[0] + TOL]
     return bad
 
 
-def test_t1234_struts():
+def test_t1234_rails_carriages():
     need(DESIGN), need(OVL13)
-    bad = [b for p in POSES for b in t1234_strut_failures(OUT, p)]
-    assert not bad, f"T12.3-4 struts: {len(bad)}: {bad[:10]}"
+    bad = t1234_rail_failures({p: solids(OUT, p) for p in POSES})
+    assert not bad, f"T12.3-4 rails: {len(bad)}: {bad[:10]}"
+
+
+def test_control_carriage_off_rail():
+    """In-test: rail_a's stabilizer carriage at capture_end moved below the rail bottom; (b) must fire on it alone."""
+    need(DESIGN), need(OVL13)
+    present = {p: solids(OUT, p) for p in POSES}
+    ids = stab_carriages()["rail_a"]
+    assert len(ids) == 1, f"rail_a stabilizer carriages {ids}"
+    c, base = ids[0], t1234_rail_failures(present)
+    assert not [b for b in base if b.startswith(f"{c} {CONTROL_POSE}")], "baseline carriage already fails"
+    bad_p = copy.deepcopy(present)
+    s, z0 = bad_p[CONTROL_POSE][c], present[CONTROL_POSE]["rail_a"]["bbox"][2]
+    dz = s["bbox"][5] - (z0 - 1.0)
+    s["bbox"] = s["bbox"][:2] + [s["bbox"][2] - dz] + s["bbox"][3:5] + [s["bbox"][5] - dz]
+    got = [b for b in t1234_rail_failures(bad_p) if b not in base]
+    assert any(b.startswith(f"{c} {CONTROL_POSE}: off rail_a") for b in got), f"T12.3-4 did not fire on {c}: {got}"
+    assert not [b for b in got if not b.startswith(c)], f"control moved other parts: {got}"
 
 
 def expected_changes():
@@ -1320,15 +1364,6 @@ def finding_note_failures(txt):
 def test_t1234_report_notes():
     bad = finding_note_failures(text(OUT.parent / "clash_report.md"))
     assert not bad, f"T12.3-4 notes: {len(bad)}: {bad[:10]}"
-
-
-def test_control_strut_od_wrong():
-    d, t = control("strut_od_wrong")
-    assert t["pose"] == CONTROL_POSE and t["id"] in hanger_ids() and abs(t["d_od"]) == 2.0, t
-    assert not [b for b in t1234_strut_failures(OUT, t["pose"]) if b.startswith(t["id"] + " ")], "baseline strut already fails"
-    got = t1234_strut_failures(d, t["pose"])
-    assert any(b.startswith(f"{t['id']} {t['pose']}: OD") for b in got), f"T12.3-4 did not fire on {t['id']}: {got}"
-    assert not [b for b in got if not b.startswith(t["id"] + " ")], f"control moved other struts: {got}"
 
 
 # ---------------------------------------------------------------- T12.3-5 placeholders
