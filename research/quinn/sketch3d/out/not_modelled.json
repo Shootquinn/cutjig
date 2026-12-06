@@ -33,12 +33,20 @@
    "reason": "annotation (kind callout, s6)"
   },
   {
+   "id": "carrier",
+   "reason": "S4 figure configuration (Q10 core on the carrier), not a jig-pose part"
+  },
+  {
    "id": "collet_105",
    "reason": "s4: section row applies at no jig pose (poses ['__absent__'])"
   },
   {
    "id": "collet_axis",
    "reason": "annotation (kind arrow, s2)"
+  },
+  {
+   "id": "core_100",
+   "reason": "S4 figure configuration (Q10 core on the carrier), not a jig-pose part"
   },
   {
    "id": "core_seat_105",
@@ -51,6 +59,10 @@
   {
    "id": "drill_tube_stub",
    "reason": "S4 figure crop (cut line at z_A 330), not a part extent"
+  },
+  {
+   "id": "flange_bolts",
+   "reason": "fastener (Detail 12.2 rule 4)"
   },
   {
    "id": "floor",
@@ -109,6 +121,10 @@
    "reason": "annotation (kind arrow, s3)"
   },
   {
+   "id": "nut_screws_c",
+   "reason": "fastener (Detail 12.2 rule 4)"
+  },
+  {
    "id": "nut_station_park",
    "reason": "annotation (kind line, s3)"
   },
@@ -139,6 +155,10 @@
   {
    "id": "plane_cc",
    "reason": "annotation (kind line, s6)"
+  },
+  {
+   "id": "race",
+   "reason": "balls (Detail 12.2 rule 4)"
   },
   {
    "id": "ring_ref",

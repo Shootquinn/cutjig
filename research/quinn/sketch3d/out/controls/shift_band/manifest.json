@@ -1,5 +1,5 @@
 {
- "head_sha": "e2ce880352bf056e20b3b428b9a0ef67e6a2d565",
+ "head_sha": "987ffe409526c623baa6d65fac4f0336cab99e0e",
  "inputs": {
   "params.yaml": "9469288a75c2dc57536e2a37f4e18db32e5da2a10d3bf8139cedfe006811c7b7",
   "docs/sketches/proposed_params.yaml": "91ed528bf7135340313d9ea601db267c7c490a423ee9afbad256888853be9d75",
@@ -33,7 +33,7 @@
  "freecad_version": "1.1.4",
  "base_parts": {
   "collet": {
-   "file": "parts_cache/collet_100p0.FCStd",
+   "file": "parts_cache/collet_100p0_clamped_Kd1.FCStd",
    "transform": [
     [
      1,
@@ -51,7 +51,7 @@
      0,
      0,
      1,
-     100.00000000000003
+     100.0
     ],
     [
      0,
@@ -111,7 +111,7 @@
      0,
      0,
      1,
-     112.00000000000003
+     100.0
     ],
     [
      0,
@@ -154,6 +154,6 @@
   }
  },
  "control": "shift_band",
- "run_seconds": 12.6,
+ "run_seconds": 12.0,
  "sentinel": "SKETCH3D BUILD COMPLETE"
 }

@@ -72,3 +72,6 @@ Run against the pre-A3 build (`out/`, commit 415af2b): 13 failed, 21 passed.
 No crash, collection error or MISSING.
 
 RE-SIGNED, The Software Engineer, 2026-12-05. Collected 34, red 13 (all A3 reasons above), green 21.
+
+## Amendment A4 (orchestrator, 2026-12-05)
+Rows with `ends` (hangers, built per B1 as Ø48.3 cylinders between the end points, ends cut on the row z band) are exempt from the T3D-2 x/y extent check; the z band check stays. A horizontal cut through the 15.8 deg strut is an ellipse, so the plan strip box is the wrong expectation (Engineer evidence in `step12.2_engineer_build.md`).

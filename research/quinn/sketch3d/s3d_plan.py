@@ -34,7 +34,19 @@ EXCLUDE = {
     "drill_tube_stub": "S4 figure crop (cut line at z_A 330), not a part extent",
     **{f"foot_bolt_{k}": "fastener (Detail 12.2 rule 4)" for k in "abc"},
     "standoffs_c": "fastener, M3 hex standoffs (Detail 12.2 rule 4); screw a and b copies not built",
+    # Amendment A3-2
+    "core_100": "S4 figure configuration (Q10 core on the carrier), not a jig-pose part",
+    "carrier": "S4 figure configuration (Q10 core on the carrier), not a jig-pose part",
+    "flange_bolts": "fastener (Detail 12.2 rule 4)",
+    **{f"nut_screws_{k}": "fastener (Detail 12.2 rule 4)" for k in "abc"},
+    "race": "balls (Detail 12.2 rule 4)",
 }
+# A3-5: C pairs whose open gap is the designed clearance (other views G 0): verdict ok, tag view_disagreement
+VIEW_DISAGREE = {"back_cap|drill_tube": "(drill.barrel_socket_d - drill.tube_od) / 2"}
+# A3-4: nesting tags build_artefact only when the outer solid has one of these full-fill forms
+STANDIN_FORMS = ("place_round", "place_radial", "plan_poly", "depth", "assumed_envelope")
+# Simplifications that name a feature the 2D row omits (A3-4; cross-review section 2)
+ROW_OMITS = {"stabilizer_ring": "revolved section omits the roller pockets r 100 to 112 (cross-review 2: not in the 2D section row)"}
 PINION_FAMILY = {"pinion": "pinion_c", "iris_pinion": "iris_pinion_c"}
 
 
@@ -68,6 +80,8 @@ def input_gate(P, perturb=None):
 
 
 def _remap(obj, table):
+    if obj.get("stop_overtravel"):   # A3-3: flagged neighbour entries apply at top_stop only
+        table = {**table, "park": ["top_stop"]}
     if obj.get("poses"):
         new = sorted({q for p in obj["poses"] for q in table.get(p, [p])})
         obj["poses"] = new or ["__absent__"]
@@ -93,10 +107,11 @@ def jig_specs(P, raw):
         ts["id"] = "top_stop"
         ts["tip_z"] = f"({park['tip_z']}) + jackscrew.top_stop_overtravel"
         sp["poses"] = base + [ts]
+        nb_table = {**table, "park": ["park"]} if "park" in table else table   # A3-3: park entries not carried to top_stop
         for row in sp["features"]:
             _remap(row, table)
             for nb in row.get("neighbours") or []:
-                _remap(nb, table)
+                _remap(nb, nb_table)
         out[s] = sp
     return out
 
@@ -189,10 +204,19 @@ def recipe(P, specs, stacks, sketch, form, row, pose):
     if "place" in rec and rec["place"]["footprint"] == "radial" or ("place" in rec and abs(rec["place"]["r_c"]) > 1e-9):
         ext["axis_theta"] = rec["place"]["theta"]
     kind, fid = row.get("kind"), row["id"]
+    if row.get("ends"):   # B1 (cross-review Q1): strut cylinder D hanger.strut_od between the spec ends
+        b = [float(C.eval_expr(e, P, names)) for e in row["ends"]["bottom"]]
+        tp = [float(C.eval_expr(e, P, names)) for e in row["ends"]["top"]]
+        b[2], tp[2] = C.to_shop_floor(b[2], P), C.to_shop_floor(tp[2], P)
+        ext["built_as"] = ("B1: cylinder D hanger.strut_od from ends.bottom to ends.top (inclined strut), ends cut on the "
+                           "row's z band (node-block top, ring underside)")
+        return [{"type": "strut", "a": b, "b": tp, "r": P.get("hanger.strut_od") / 2, "z": zband}], ext
     if form == "section":
         polys, how = section_profile(P, names, row, rec)
         prims = [{"type": "revolve_z", "polys": polys}]
         ext["builder"] = how
+        if fid in ROW_OMITS:
+            ext["simplification"] = ROW_OMITS[fid]
         if kind == "gear":
             ext["simplification"] = "rule 4: bevel gear as its revolved half-section with the tooth rim (top_end_half_pieces, bevel_tooth_rim)"
         return prims, ext
@@ -246,8 +270,8 @@ def exp_box(rec, form):
 
 # ---------------------------------------------------------------- classes (T3D-3)
 
-def views(P, specs, pose):
-    idx = {}
+def views(P, specs, pose, ids):
+    idx, gov = {}, {}
     for s in ORDER:
         for row in specs[s]["features"]:
             if not C.applies(row, pose):
@@ -260,8 +284,16 @@ def views(P, specs, pose):
                 g = float(g) if isinstance(g, (int, float)) else (C.eval_expr(g, P, {}) if g is not None else None)
                 e = idx.setdefault(pair, [])
                 e.append((s, nb["class"], g, str(nb.get("source", "")).lower()))
+                if nb.get("stop_overtravel"):
+                    gov.setdefault(pair, []).append(e[-1])
                 for ax, cl in (nb.get("class_by_axes") or {}).items():
                     e.append((f"{s}:{ax}", cl, g, ""))
+    for pair, ents in gov.items():   # A3-3: flagged entries are the only views of their pair and its _a/_b counterparts
+        idx[pair] = list(ents)
+        for k in "ab":
+            alt = tuple(sorted(x[:-1] + k if x.endswith("_c") else x for x in pair))
+            if alt != pair and set(alt) <= ids:
+                idx[alt] = list(ents)
     return idx
 
 
@@ -329,15 +361,18 @@ def build_plan(control=None, target=None):
     for i, f in BASE_PARTS.items():
         if f is None:
             d = P.get("core.diameter_nominal")
-            f = f"collet_{int(d):03d}p{int(round((d - int(d)) * 10))}.FCStd"
+            f = f"collet_{int(d):03d}p{int(round((d - int(d)) * 10))}_clamped_Kd1.FCStd"   # B2: Kd1, as the holder
         base_files[i] = f"parts_cache/{f}"
 
     poses = {}
     for pose in POSES:
         sols = []
         for i in raw_ids:
-            src = source[i]
-            if src is None or not C.applies(src[2], pose):
+            if source[i] is None:
+                continue
+            # A3-1: geometry at a pose from the first usable row in ORDER that applies there
+            src = next(((s_, usable_form(r_), r_) for s_, r_ in rows_by_id[i] if usable_form(r_) and C.applies(r_, pose)), None)
+            if src is None:
                 continue
             s, f, row = src
             if control == "drop_row" and i == target["id"]:
@@ -349,8 +384,12 @@ def build_plan(control=None, target=None):
                 s1rec = stacks["s1"]["poses"][pose]["features"][i]
                 s1row = next(r for ss, r in rows_by_id[i] if ss == "s1")
                 ex = exp_box(s1rec, usable_form(s1row))
+                # B2 (cross-review 3.4): receiver and collet on the receiver-floor datum (model z 0 = floor); holder and
+                # wing nut on their S1 row bottoms (Step 7 placements agree)
+                datum = C.to_shop_floor(_names(stacks["s1"], pose)["receiver_floor"], P) if i in ("receiver", "collet")                     else min(s1rec["z_min"], s1rec["z_max"])
                 sol.update(form="base_part", source_sketch="step7", revision=None, axis_theta=None,
-                           base={"file": base_files[i], "s1_box": ex, "s1_z_min": min(s1rec["z_min"], s1rec["z_max"])})
+                           base={"file": base_files[i], "s1_box": ex, "datum_z": datum,
+                                 "datum": "receiver_floor (model z 0)" if i in ("receiver", "collet") else "model z_min on the S1 row z_min"})
                 sols.append(sol)
                 continue
             prims, ext = recipe(P, specs, stacks, s, f, row, pose)
@@ -392,7 +431,7 @@ def build_plan(control=None, target=None):
                 if sdict["id"] == target["pair"][0]:
                     sdict["translate"] = target["translate"]
         # classes of every solid pair at the pose
-        vw = views(P, specs, pose)
+        vw = views(P, specs, pose, set(raw_ids))
         cls = {}
         for x in range(len(sols)):
             for y in range(x + 1, len(sols)):
@@ -416,13 +455,16 @@ def build_plan(control=None, target=None):
             return max((b[k] - a[k] for k in (0, 1)), key=abs)
         return b - a
     cross = []
-    for i, src in source.items():
-        if src is None:
+    for i, src0 in source.items():
+        if src0 is None:
             continue
-        for s, row in rows_by_id[i]:
-            if s == src[0] or row.get("kind") in ANNOT:
+        for p in POSES:   # A3-1: the source sketch at each pose
+            src = next(((s_, r_) for s_, r_ in rows_by_id[i] if usable_form(r_) and C.applies(r_, p)), None)
+            if src is None:
                 continue
-            for p in POSES:
+            for s, row in rows_by_id[i]:
+                if s == src[0] or row.get("kind") in ANNOT:
+                    continue
                 a, b = stacks[src[0]]["poses"][p]["features"].get(i), stacks[s]["poses"][p]["features"].get(i)
                 if a is None or b is None:
                     continue
@@ -440,5 +482,6 @@ def build_plan(control=None, target=None):
         "poses": poses, "not_modelled": nm, "cross": cross, "copies": copies, "screw_rot": rot,
         "s23": {"pinions": s23["pinions"], "pitch_r": C.eval_expr(s23["pitch_r"], P, {}),
                 "heel_offset": C.eval_expr(s23["heel_offset"], P, {})},
+        "view_disagree": {k: C.eval_expr(v, P, {}) for k, v in VIEW_DISAGREE.items()}, "standin_forms": list(STANDIN_FORMS),
         "grow": GROW, "control": control, "target": target, "sentinel": SENTINEL,
     }

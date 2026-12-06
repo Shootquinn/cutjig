@@ -8,6 +8,8 @@
 | 3 | 2026-12-05 18:48 | baseline rerun (nested rule only on overlap) + move_part, push_c | see log | `out/build.log` | 18:51 | sentinel 18:50:55, 165 s; superseded |
 | 4 | 2026-12-05 18:52 | final: baseline (two-of-three-axes nesting tag) + all five controls | see log | `out/build.log`, `out/controls/*/build.log` | 18:57 | baseline sentinel 18:54:45 (166 s); controls 18:54:49 to 18:56:15; superseded by run 5 (Amendment A2) |
 | 5 | 2026-12-05 18:58 | Amendment A2 rebuild: baseline + five controls (run 4 JSON copied to scratchpad run4_out) | background task | `out/build.log`, `out/controls/*/build.log` | 19:03 | baseline sentinel 19:01:35 (153 s); controls 19:01:40 to 19:02:56; final |
+| 6 | 2026-12-05 19:20 | A3 / B1 to B5 rebuild: baseline + five controls (run 5 outputs copied to scratchpad run5_out) | background task | `out/build.log`, `out/controls/*/build.log` | 19:25 | sentinel 19:21:24 (123 s); superseded (hanger ends) |
+| 7 | 2026-12-05 19:31 | final: hanger cylinders cut on their z band; baseline + five controls (run 6 copied to scratchpad run6_out) | background task | `out/build.log`, `out/controls/*/build.log` | 19:36 | baseline sentinel 19:25:39 (125 s); controls 19:25:43 to 19:26:54; final |
 
 Run 1 JSON copied to the scratchpad before the rerun (no overwrite without a copy). FreeCAD 1.1.4 headless; PIDs in row 1. Runs 2 to 4 ran in the session's background task runner, each checked against its sentinel line and fresh mtimes.
 
@@ -62,3 +64,37 @@ Rulings applied in `s3d_plan.py` EXCLUDE: drill_tube_stub "S4 figure crop (cut l
 - Geometry findings unchanged from run 4: back_cap / hanger_330_30, _210_270, _330_270, _210_150 (F, 3,803.7 mm3, t 2.075, z_S 1840, all poses); back_cap / drill_tube (C open 0.100); nut_housing_c / stop_sleeve_c (park, C open 5.000) and nut_housing_a, _b / stop_sleeve_a, _b (top_stop, G 5, dist 0.000), marked in clash_report.md "for cross-review (possible rule 6 neighbour carry-over)".
 - ASSUMED envelopes listed in clash_report.md and not_modelled.md with their keys (iris: iris.throat_open_radius, drill.inner_barrel_id, drill.head_length; spider joint: drill.inner_barrel_id, drill.length, drill.barrel_socket_floor_above_tip).
 - The run-4 sections above (T3D-2 and T3D-5 red) are superseded by this section.
+
+## Amendment A3 and B1 to B5 rebuild (runs 6, 7; run 7 final)
+Run 5 and run 6 outputs (JSON, reports, images; no plan.json) copied to the scratchpad (run5_out, run6_out) before each rebuild.
+
+Applied:
+- A3-1 per-pose source (planner, cross rows): core_750 S1 r16 at load and start, S3 r14 at capture_end, absent at park and top_stop.
+- A3-2 EXCLUDE adds core_100, carrier, flange_bolts, nut_screws_a/b/c, race; no copies of nut_screws_c. 49 not modelled; 185 solids at load, start, capture_end and 184 at park, top_stop.
+- A3-3 stop_overtravel entries at top_stop only and sole views of nut_housing / stop_sleeve a, b, c there; park neighbour entries not carried. Result: no nut_housing / stop_sleeve finding at any pose.
+- A3-4 tag rule as coded in the test (stand-in simplification, ASSUMED envelope, rotated copy via its c row, nesting with a full-fill outer form). One added simplification: stabilizer_ring "revolved section omits the roller pockets r 100 to 112" (cross-review section 2).
+- A3-5 back_cap / drill_tube: C, dist 0.100 = (152.60 - 152.40) / 2, verdict ok, tag view_disagreement, in the views-disagree table.
+- B1 hangers: cylinder D 48.3 along ends.bottom to ends.top, extended and cut on the row's z band (node-block top, ring underside). Run 6 used the uncut cylinder (cross-review formula; built box matched it to 3e-14): its tilted end caps stood 6.59 mm outside the z band and made 10 C findings against node blocks and ring lobes (1,270.9 and 574.3 mm3). Cutting on the z band removed them.
+- B2 receiver on its floor datum (dz +100.000, model z 0 = receiver floor z_S 100, span 60 to 188.5); collet from collet_100p0_clamped_Kd1.FCStd at dz +100.000; holder +109.090 and wing nut +157.090 unchanged.
+- B4 renders: azimuth -40, screw a, b, c labels, slot line C arrow (+X), G-numbered yellow markers at the geometry rows, moving parts alpha 0.4, green rotated copies, legend box, top_stop title note; section: two panels (load, capture_end), hatched cut faces, numbered labels at 7 pt keyed to a side list, chain lines at y 0 and y -205, floor and tip lines, "seen from +X".
+- B5 washer / wingnut after B2: unchanged, C, 6.3 mm3, t 0.172 at (16, 0, 206); the wing nut placement did not move. Stays a geometry row (G5).
+
+Run 7: baseline 125 s (clash 16 to 19 s per pose; 680 to 734 booleans of 16,836 to 17,020 pairs); controls 4, 12, 12, 22, 23 s. Findings (distinct rows): build_artefact C 39, G 11, F 13; geometry C 5, G 1. Pose rows: 345 findings, 514 N-table, 5 boolean errors (receiver / wingnut, "common raised: Null shape", one per pose, build_artefact).
+
+Geometry findings (clash_report.md G1 to G6, all poses):
+- G1 receiver / receiver_spigot, C: 180,955.7 mm3, t 9.231 at z 66. The Step 7 receiver includes the spigot that S4 draws as its own row (one body twice).
+- G2 drill_flange / v_insert, C: 126,896.8 mm3, t 4.102 at z 1831 (load). The flange section is solid where the insert sits.
+- G3 collar / holder, C: 51,607.8 mm3, t 4.558 at z 217. The Step 7 holder model against the S4 collar section.
+- G4 collet / core_seat, C: 2,250.3 mm3, t 1.326 at z 101 (Kd1 collet against the S4 core-seat ledge).
+- G5 washer / wingnut, C: 6.3 mm3, t 0.172 (B5).
+- G6 holder / receiver, G g_min 0.2: dist 0.125 (Kd1 holder in the receiver register after B2).
+
+pytest (34 collected): `5 failed, 29 passed in 4.36s`. All five failures are T3D-2 on the six hanger rows (test defect, below); every other id at every pose passes T3D-2. T3D-0, T3D-1, T3D-3 (A3 rules), T3D-4, T3D-5 and the five controls pass.
+
+TEST DEFECT (to the orchestrator): T3D-2 checks the hanger solids against the `plan_poly` strip box (`exp_box(rec, "plan_poly")`) with no exemption for kind strut, while B1 builds a cylinder along `ends`. Evidence, run 7 at load (z band now exact, dz 0.000):
+| Hanger | dx (mm) | dy (mm) |
+|---|---|---|
+| hanger_90_30, hanger_90_150 | 5.03 | 10.47 |
+| hanger_210_150, hanger_330_30 | 2.19 | 15.25 |
+| hanger_210_270, hanger_330_270 | 22.44 | 0.16 |
+The horizontal cut of a 15.8 deg strut is an ellipse of semi-axes 24.15 and 24.15 / cos 15.8 = 25.10 centred on each end point; the strip is a rectangle ending at the end points. Any cylinder fails the strip box (the uncut cylinder of run 6 also failed z by 6.59). Proposed test change: for rows with `ends`, expected box = the hull of the two horizontal ellipses at ends.bottom and ends.top, z = the z band; at each end the x half-extent is sqrt((r n_x)^2 + (r u_x / cos a)^2) and likewise for y (u = plan unit vector of the strut, n its normal, a the tilt from vertical, r = hanger.strut_od / 2). Checked: this formula matches the run 7 hanger boxes to 9e-14 mm. Or exempt x/y for rows with `ends` and check z against the band.

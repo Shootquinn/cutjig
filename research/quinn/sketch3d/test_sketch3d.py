@@ -368,6 +368,8 @@ def t3d2_id(d, pose, i):
     exempt = sol.get("xy_exempt") and sol.get("simplification") and (row.get("kind") in XY_EXEMPT_KINDS or i.startswith("liftmotor_"))
     if sol.get("xy_exempt") and not exempt:
         bad.append(f"{i} {pose}: xy_exempt without a rule 4 simplification")
+    if row.get("ends"):   # Amendment A4: inclined strut (B1) is a cylinder between `ends`; its x/y box is not the plan strip box. z is still checked.
+        exempt = True
     if not exempt and max(worst(gx, ex), worst(gy, ey)) > TOL:
         bad.append(f"{i} {pose}: x {gx} y {gy} vs x {ex} y {ey}")
     if row.get("moves") and pose != "load" and i in solids(d, "load") and C.applies(row, "load"):

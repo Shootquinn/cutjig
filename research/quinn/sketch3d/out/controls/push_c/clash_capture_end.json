@@ -1,7 +1,7 @@
 {
  "pose": "capture_end",
- "separated_count": 17546,
- "pair_count": 18336,
+ "separated_count": 16286,
+ "pair_count": 17020,
  "rows": [
   {
    "pair": [
@@ -28,7 +28,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "anchor_bearing_a nested in anchor_a (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -55,7 +55,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "anchor_locknut_a nested in anchor_a (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -152,7 +152,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "coupling_sleeve_a nested in anchor_a (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -217,12 +217,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 12.996250083317983,
+   "dist": 147.4439558584141,
    "boolean_error": null,
    "location": [
-    -148.9858396098183,
-    82.95270610416902,
-    1035.0
+    -176.15924405158873,
+    0.32589513160596795,
+    1015.4146739073949
    ],
    "g_min": 10.0,
    "verdict": "ok",
@@ -248,12 +248,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 12.996250083317983,
+   "dist": 147.44395585841414,
    "boolean_error": null,
    "location": [
-    -146.33207060378402,
-    87.54916885417197,
-    1035.0
+    -88.36185548873482,
+    152.39543289433558,
+    1015.4146739073949
    ],
    "g_min": 10.0,
    "verdict": "ok",
@@ -341,7 +341,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "screw_end_a nested in anchor_a (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -368,7 +368,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "anchor_bearing_b nested in anchor_b (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -395,7 +395,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "anchor_locknut_b nested in anchor_b (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -557,12 +557,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 12.996250083317983,
+   "dist": 147.57679101223505,
    "boolean_error": null,
    "location": [
-    148.9858396098183,
-    82.95270610416901,
-    1035.5
+    176.18347069598332,
+    0.26538762374384106,
+    1015.896199749187
    ],
    "g_min": 10.0,
    "verdict": "ok",
@@ -588,12 +588,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 12.996250083317983,
+   "dist": 147.57679101223496,
    "boolean_error": null,
    "location": [
-    146.33207060378402,
-    87.54916885417195,
-    1035.5
+    88.32156777200389,
+    152.44666753776082,
+    1015.896199749187
    ],
    "g_min": 10.0,
    "verdict": "ok",
@@ -686,7 +686,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "anchor_bearing_c nested in anchor_c (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -806,7 +806,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in screw_c: rule 4: screw as a cylinder at its drawn footprint (major diameter)"
   },
   {
    "pair": [
@@ -977,12 +977,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 28.08205217404964,
+   "dist": 166.0328733066081,
    "boolean_error": null,
    "location": [
-    -155.039284294842,
-    87.49498355290496,
-    1058.5
+    -184.874431292539,
+    9.600004538484669,
+    1021.020217329574
    ],
    "g_min": null,
    "verdict": "ok",
@@ -1014,7 +1014,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in screw_a: rule 4: screw as a cylinder at its drawn footprint (major diameter)"
   },
   {
    "pair": [
@@ -1185,12 +1185,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 28.08205217404967,
+   "dist": 166.0328733066082,
    "boolean_error": null,
    "location": [
-    155.039284294842,
-    87.49498355290497,
-    1058.5
+    184.874431292539,
+    9.600004538484683,
+    1021.020217329574
    ],
    "g_min": null,
    "verdict": "ok",
@@ -1222,7 +1222,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in screw_b: rule 4: screw as a cylinder at its drawn footprint (major diameter)"
   },
   {
    "pair": [
@@ -1271,7 +1271,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "anchor_locknut_c nested in anchor_c (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -1524,7 +1524,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in screw_c: rule 4: screw as a cylinder at its drawn footprint (major diameter)"
   },
   {
    "pair": [
@@ -1676,6 +1676,28 @@
   {
    "pair": [
     "anchor_locknut_a",
+    "hanger_210_150"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 168.34514055457495,
+   "boolean_error": null,
+   "location": [
+    -184.36615229732897,
+    12.446549535009723,
+    1014.7432844037676
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "anchor_locknut_a",
     "screw_a"
    ],
    "class": "C",
@@ -1698,7 +1720,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in screw_a: rule 4: screw as a cylinder at its drawn footprint (major diameter)"
   },
   {
    "pair": [
@@ -1850,6 +1872,28 @@
   {
    "pair": [
     "anchor_locknut_b",
+    "hanger_330_30"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 168.34514055457507,
+   "boolean_error": null,
+   "location": [
+    184.36615229732894,
+    12.446549535009737,
+    1014.7432844037676
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "anchor_locknut_b",
     "screw_b"
    ],
    "class": "C",
@@ -1872,7 +1916,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in screw_b: rule 4: screw as a cylinder at its drawn footprint (major diameter)"
   },
   {
    "pair": [
@@ -1917,28 +1961,6 @@
     143.0,
     0.0,
     1187.295
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "arc_insert",
-    "flange_bolts"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 66.995,
-   "boolean_error": null,
-   "location": [
-    109.5025,
-    -9.307927996919458e-15,
-    1189.25
    ],
    "g_min": null,
    "verdict": "ok",
@@ -2036,7 +2058,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in iris_bevel: rule 4: bevel gear as its revolved half-section with the tooth rim (top_end_half_pieces, b"
   },
   {
    "pair": [
@@ -2125,33 +2147,6 @@
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
-  },
-  {
-   "pair": [
-    "arc_insert",
-    "race"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 21424.15084446443,
-   "area": 35743.95632267797,
-   "penetration_t": 1.1987565478794941,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    0.0,
-    0.0,
-    1191.21
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
   },
   {
    "pair": [
@@ -2378,36 +2373,9 @@
     1044.8400000000001
    ],
    "g_min": null,
-   "verdict": "finding",
-   "tag": "geometry",
-   "tag_reason": "C pair open"
-  },
-  {
-   "pair": [
-    "back_cap",
-    "flange_bolts"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 180351.29520561956,
-   "area": 41222.78515227652,
-   "penetration_t": 8.750078120117495,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    0.0,
-    0.0,
-    1168.34
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "verdict": "ok",
+   "tag": "view_disagreement",
+   "tag_reason": "open 0.100 = designed clearance 0.100"
   },
   {
    "pair": [
@@ -2482,19 +2450,19 @@
    ],
    "class": "F",
    "views": [],
-   "volume": 3803.7147803182525,
-   "area": 3666.275508086751,
-   "penetration_t": 2.0749748740531637,
-   "dist": 0.0,
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 81.138130705702,
    "boolean_error": null,
    "location": [
-    -107.5292612198731,
-    41.55155403370223,
-    1065.0900000000001
+    -140.12956095860005,
+    -72.16455498992092,
+    1036.1155163127378
    ],
    "g_min": null,
-   "verdict": "finding",
-   "tag": "geometry",
+   "verdict": "ok",
+   "tag": null,
    "tag_reason": null
   },
   {
@@ -2504,19 +2472,19 @@
    ],
    "class": "F",
    "views": [],
-   "volume": 3803.714780318265,
-   "area": 3666.2755080867587,
-   "penetration_t": 2.0749748740531664,
-   "dist": 0.0,
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 81.138130705702,
    "boolean_error": null,
    "location": [
-    -18.126282632344186,
-    -114.7007566232605,
-    1065.0900000000001
+    -132.5611183533706,
+    -85.27348211634727,
+    1036.1155163127378
    ],
    "g_min": null,
-   "verdict": "finding",
-   "tag": "geometry",
+   "verdict": "ok",
+   "tag": null,
    "tag_reason": null
   },
   {
@@ -2526,19 +2494,19 @@
    ],
    "class": "F",
    "views": [],
-   "volume": 3803.714780318265,
-   "area": 3666.2755080867532,
-   "penetration_t": 2.0749748740531695,
-   "dist": 0.0,
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 81.13813070570203,
    "boolean_error": null,
    "location": [
-    18.126282632344207,
-    -114.70075662326049,
-    1065.0900000000001
+    132.56111835337055,
+    -85.27348211634735,
+    1036.1155163127378
    ],
    "g_min": null,
-   "verdict": "finding",
-   "tag": "geometry",
+   "verdict": "ok",
+   "tag": null,
    "tag_reason": null
   },
   {
@@ -2548,19 +2516,19 @@
    ],
    "class": "F",
    "views": [],
-   "volume": 3803.714780318286,
-   "area": 3666.275508086767,
-   "penetration_t": 2.074974874053173,
-   "dist": 0.0,
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 81.13813070570197,
    "boolean_error": null,
    "location": [
-    107.5292612198731,
-    41.55155403370222,
-    1065.0900000000001
+    140.12956095860002,
+    -72.16455498992097,
+    1036.1155163127378
    ],
    "g_min": null,
-   "verdict": "finding",
-   "tag": "geometry",
+   "verdict": "ok",
+   "tag": null,
    "tag_reason": null
   },
   {
@@ -2575,15 +2543,15 @@
      "N"
     ]
    ],
-   "volume": 3803.7147803182734,
-   "area": 3666.2755080867614,
-   "penetration_t": 2.074974874053169,
-   "dist": 0.0,
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 81.13813070570194,
    "boolean_error": null,
    "location": [
-    -90.20506010447016,
-    72.54726206824647,
-    1065.0900000000001
+    -7.568442605229429,
+    157.43803710626815,
+    1036.1155163127378
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -2602,15 +2570,15 @@
      "N"
     ]
    ],
-   "volume": 3803.714780318293,
-   "area": 3666.2755080867682,
-   "penetration_t": 2.074974874053176,
-   "dist": 0.0,
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 81.13813070570194,
    "boolean_error": null,
    "location": [
-    90.2050601044701,
-    72.5472620682465,
-    1065.0900000000001
+    7.568442605229471,
+    157.43803710626815,
+    1036.1155163127378
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -2691,28 +2659,6 @@
   {
    "pair": [
     "back_cap",
-    "race"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 7.130000000000109,
-   "boolean_error": null,
-   "location": [
-    118.0,
-    0.0,
-    1176.905
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "back_cap",
     "ring"
    ],
    "class": "G",
@@ -2747,7 +2693,7 @@
    "g_min": 10.0,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
   },
   {
    "pair": [
@@ -2883,12 +2829,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 38.80217343004065,
+   "dist": 121.96549780742421,
    "boolean_error": null,
    "location": [
-    -77.0389291799223,
-    56.60893190922924,
-    1044.8400000000001
+    -7.472109729357609,
+    135.56587079283494,
+    1031.797163557695
    ],
    "g_min": null,
    "verdict": "ok",
@@ -2905,12 +2851,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 38.802173430040654,
+   "dist": 121.96549780742424,
    "boolean_error": null,
    "location": [
-    77.03892917992233,
-    56.6089319092292,
-    1044.8400000000001
+    7.472109729357621,
+    135.56587079283494,
+    1031.797163557695
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3011,6 +2957,28 @@
    "location": [
     322.0,
     304.0,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_frame",
+    "receiver"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 1.9999999999999858,
+   "boolean_error": null,
+   "location": [
+    81.0,
+    -4.5e-15,
     60.0
    ],
    "g_min": null,
@@ -3246,20 +3214,20 @@
      "C"
     ]
    ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 2.842170943040401e-14,
+   "volume": 180955.73684677208,
+   "area": 39207.07631680062,
+   "penetration_t": 9.23076923076923,
+   "dist": 0.0,
    "boolean_error": null,
    "location": [
-    40.00000000000001,
-    -9e-15,
-    72.00000000000001
+    0.0,
+    -1.4210854715202004e-14,
+    66.0
    ],
    "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
+   "verdict": "finding",
+   "tag": "build_artefact",
+   "tag_reason": "receiver nested in base_plate (plan_poly: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -3313,7 +3281,7 @@
    "g_min": 0.1,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "receiver_spigot nested in base_plate (plan_poly: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -3422,12 +3390,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 14.933556772006385,
+   "dist": 128.8413595034246,
    "boolean_error": null,
    "location": [
-    -156.94898609865794,
-    67.31326129594879,
-    1005.5
+    -178.22651243916653,
+    -1.6532532224417693,
+    988.5476685929632
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3712,12 +3680,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 14.933556772006412,
+   "dist": 128.84135950342466,
    "boolean_error": null,
    "location": [
-    156.94898609865794,
-    67.31326129594879,
-    1005.5
+    178.2265124391665,
+    -1.6532532224417977,
+    988.5476685929632
    ],
    "g_min": null,
    "verdict": "ok",
@@ -4532,7 +4500,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
   },
   {
    "pair": [
@@ -4659,7 +4627,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
   },
   {
    "pair": [
@@ -4778,7 +4746,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
   },
   {
    "pair": [
@@ -4805,283 +4773,6 @@
     57.99999999999988,
     -291.0,
     1085.34
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "carrier",
-    "collar"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s4",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 4.5,
-   "boolean_error": null,
-   "location": [
-    52.75,
-    -6.184466335694134e-15,
-    213.84
-   ],
-   "g_min": 1.0,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "carrier",
-    "collet"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s4",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 1.4210854715202004e-14,
-   "boolean_error": null,
-   "location": [
-    50.5,
-    -1.2368932671388261e-14,
-    102.50000000000001
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "carrier",
-    "core_100"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s4",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    50.5,
-    -1.2368932671388267e-14,
-    262.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "carrier",
-    "core_750"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 1256637.0614359174,
-   "area": 65973.44572538565,
-   "penetration_t": 38.0952380952381,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    0.0,
-    0.0,
-    182.5
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
-  },
-  {
-   "pair": [
-    "carrier",
-    "core_seat"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s4",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    50.5,
-    -6.184466335694134e-15,
-    102.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "carrier",
-    "drill_head"
-   ],
-   "class": "N",
-   "views": [
-    [
-     "s4",
-     "N"
-    ]
-   ],
-   "volume": 141489.21210067472,
-   "area": 21627.22648213671,
-   "penetration_t": 13.084360328638494,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    0.0,
-    0.0,
-    253.67000000000002
-   ],
-   "g_min": null,
-   "verdict": "n_table",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "carrier",
-    "holder"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s4",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 4.5,
-   "boolean_error": null,
-   "location": [
-    52.75,
-    -6.184466335694134e-15,
-    213.84000000000003
-   ],
-   "g_min": 1.0,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "carrier",
-    "receiver"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 28360.334981200238,
-   "area": 11372.565405995068,
-   "penetration_t": 4.987500000000006,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    0.0,
-    0.0,
-    107.25000000000001
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
-  },
-  {
-   "pair": [
-    "carrier",
-    "washer"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 17.900000000000006,
-   "boolean_error": null,
-   "location": [
-    59.45,
-    -6.184466335694134e-15,
-    205.09
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "carrier",
-    "wingnut"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s4",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 17.53999999999997,
-   "boolean_error": null,
-   "location": [
-    59.27000000000001,
-    -1.8446633569413398e-16,
-    213.09000010000005
-   ],
-   "g_min": 1.0,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "carrier",
-    "iris_envelope"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 3.7924999999999907,
-   "boolean_error": null,
-   "location": [
-    52.396249999999995,
-    -6.184466335694134e-15,
-    262.5
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5257,8 +4948,8 @@
    ],
    "g_min": null,
    "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag": "geometry",
+   "tag_reason": null
   },
   {
    "pair": [
@@ -5336,12 +5027,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 1.4210854715202004e-14,
+   "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -38.28164474725847,
-    28.95713513876501,
-    102.50000000000001
+    -44.27404750443605,
+    -17.220155126332088,
+    102.5
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -5368,20 +5059,20 @@
      "C"
     ]
    ],
-   "volume": 1877.7908016282584,
-   "area": 3079.473983918874,
-   "penetration_t": 1.219552957053153,
-   "dist": 1.4210854715202004e-14,
+   "volume": 2250.3267598766424,
+   "area": 3393.6382514255306,
+   "penetration_t": 1.3262030853944853,
+   "dist": 0.0,
    "boolean_error": null,
    "location": [
     0.0,
     0.0,
-    101.25000000000003
+    101.25
    ],
    "g_min": null,
    "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag": "geometry",
+   "tag_reason": null
   },
   {
    "pair": [
@@ -5403,20 +5094,20 @@
      "C"
     ]
    ],
-   "volume": 3868.1433367270097,
-   "area": 16401.971541109782,
-   "penetration_t": 0.4716680951472112,
-   "dist": 0.0,
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.005155879294998712,
    "boolean_error": null,
    "location": [
-    0.0,
-    3.552713678800501e-15,
-    120.54500000003341
+    61.524191839287624,
+    1.5e-15,
+    112.00044765531187
    ],
    "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
   },
   {
    "pair": [
@@ -5438,262 +5129,15 @@
      "C"
     ]
    ],
-   "volume": 51753.48351338792,
-   "area": 24236.251307764906,
-   "penetration_t": 4.2707498660741265,
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    0.0,
-    0.0,
-    106.0000000000551
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
-  },
-  {
-   "pair": [
-    "core_100",
-    "core_750"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 785398.1633974484,
-   "area": 47123.88980384689,
-   "penetration_t": 33.33333333333334,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    0.0,
-    0.0,
-    312.5
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
-  },
-  {
-   "pair": [
-    "core_100",
-    "drill_head"
-   ],
-   "class": "N",
-   "views": [
-    [
-     "s4",
-     "N"
-    ]
-   ],
-   "volume": 419340.0544365414,
-   "area": 32631.220238012622,
-   "penetration_t": 25.701769739401016,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    0.0,
-    0.0,
-    288.67
-   ],
-   "g_min": null,
-   "verdict": "n_table",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "core_100",
-    "drill_tube"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 22.524999999999995,
-   "boolean_error": null,
-   "location": [
-    61.7625,
-    -6.184466335694134e-15,
-    362.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "core_100",
-    "hanger_90_150"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 64.50764278129408,
-   "boolean_error": null,
-   "location": [
-    -66.68391885547935,
-    48.999972638692974,
-    362.92
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "core_100",
-    "hanger_90_30"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 64.50764278129408,
-   "boolean_error": null,
-   "location": [
-    66.68391885547938,
-    48.99997263869293,
-    362.92
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "core_100",
-    "inner_barrel"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 16.17499999999999,
-   "boolean_error": null,
-   "location": [
-    58.5875,
-    -6.184466335694134e-15,
-    362.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "core_100",
-    "roller_carrier_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 31.500000000000004,
-   "boolean_error": null,
-   "location": [
-    -57.37418300071907,
-    33.12499999999999,
-    343.34000000000003
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "core_100",
-    "roller_carrier_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 31.500000000000004,
-   "boolean_error": null,
-   "location": [
-    57.374183000719064,
-    33.125,
-    343.34000000000003
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "core_100",
-    "sleeve"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 19.349999999999987,
-   "boolean_error": null,
-   "location": [
-    60.175,
-    -6.184466335694134e-15,
-    362.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "core_100",
-    "stabilizer_ring"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 49.5,
-   "boolean_error": null,
-   "location": [
-    75.25,
-    -6.184466335694134e-15,
-    323.34000000000003
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "core_100",
-    "iris_envelope"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 3.792499999999994,
-   "boolean_error": null,
-   "location": [
-    52.396249999999995,
-    -6.184466335694134e-15,
-    262.5
+    49.75878974846558,
+    44.852234534836796,
+    100.0
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5799,12 +5243,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 65.00217343004064,
+   "dist": 65.00217343004066,
    "boolean_error": null,
    "location": [
-    -66.48245951064584,
-    48.85193841163973,
-    852.5
+    -66.48245902612415,
+    48.851939071023864,
+    417.5868747864713
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5821,12 +5265,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 65.00217343004066,
+   "dist": 65.00217343004067,
    "boolean_error": null,
    "location": [
-    66.48245951064587,
-    48.85193841163969,
-    852.5
+    66.48245939437736,
+    48.85193856986917,
+    417.5868691020086
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5902,15 +5346,15 @@
      "N"
     ]
    ],
-   "volume": 26860.617188192817,
-   "area": 11026.990214100191,
-   "penetration_t": 4.871794871794879,
-   "dist": 0.0,
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 2.5,
    "boolean_error": null,
    "location": [
-    0.0,
-    0.0,
-    107.25000000000001
+    50.0,
+    -1.2246467991473532e-14,
+    101.25
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -6122,20 +5566,20 @@
      "C"
     ]
    ],
-   "volume": 2309.070600388497,
-   "area": 3386.636880569801,
-   "penetration_t": 1.3636363636363613,
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
+    47.5,
     0.0,
-    0.0,
-    101.25
+    100.0
    ],
    "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
   },
   {
    "pair": [
@@ -6305,6 +5749,28 @@
     -198.53632381758257,
     114.62499999999999,
     1033.5
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "coupling_a",
+    "hanger_210_150"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 161.92733425087258,
+   "boolean_error": null,
+   "location": [
+    -183.251045006256,
+    14.954541133868304,
+    992.6459248006286
    ],
    "g_min": null,
    "verdict": "ok",
@@ -6505,6 +5971,28 @@
   {
    "pair": [
     "coupling_b",
+    "hanger_330_30"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 161.9273342508727,
+   "boolean_error": null,
+   "location": [
+    183.251045006256,
+    14.954541133868318,
+    992.6459248006286
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "coupling_b",
     "liftmotor_shaft_b"
    ],
    "class": "N",
@@ -6676,12 +6164,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 19.996250083317992,
+   "dist": 140.55406464837102,
    "boolean_error": null,
    "location": [
-    -152.01692852306383,
-    84.70270610416902,
-    999.5
+    -177.9426122551531,
+    6.47527799486631,
+    981.0902795595355
    ],
    "g_min": null,
    "verdict": "ok",
@@ -6698,12 +6186,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 19.996250083317992,
+   "dist": 140.55406464837105,
    "boolean_error": null,
    "location": [
-    -149.36315951702954,
-    89.29916885417197,
-    999.5
+    -94.57906136769716,
+    150.8651836312936,
+    981.0902795595355
    ],
    "g_min": null,
    "verdict": "ok",
@@ -6761,7 +6249,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in liftmotor_pilot_a: rule 4: lift motor as the liftmotor.body frame box at plan rot liftmotor.plan_rot"
   },
   {
    "pair": [
@@ -6959,12 +6447,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 19.996250083317992,
+   "dist": 140.55406464837108,
    "boolean_error": null,
    "location": [
-    152.01692852306383,
-    84.70270610416901,
-    999.5
+    177.9426122551531,
+    6.475277994866282,
+    981.0902795595355
    ],
    "g_min": null,
    "verdict": "ok",
@@ -6981,12 +6469,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 19.996250083317992,
+   "dist": 140.55406464837102,
    "boolean_error": null,
    "location": [
-    149.36315951702954,
-    89.29916885417195,
-    999.5
+    94.57906136769718,
+    150.8651836312936,
+    981.0902795595355
    ],
    "g_min": null,
    "verdict": "ok",
@@ -7044,7 +6532,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in liftmotor_pilot_b: rule 4: lift motor as the liftmotor.body frame box at plan rot liftmotor.plan_rot"
   },
   {
    "pair": [
@@ -7235,7 +6723,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in liftmotor_pilot_c: rule 4: lift motor as the liftmotor.body frame box at plan rot liftmotor.plan_rot"
   },
   {
    "pair": [
@@ -7424,12 +6912,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 17.202165861436875,
+   "dist": 66.41614930167516,
    "boolean_error": null,
    "location": [
-    -178.08432882934767,
-    21.968521760269482,
-    1025.6399999999999
+    -201.67873702384554,
+    -41.20554627713513,
+    1017.8205154218964
    ],
    "g_min": 10.0,
    "verdict": "ok",
@@ -7613,12 +7101,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 17.202165861436907,
+   "dist": 66.41614930167525,
    "boolean_error": null,
    "location": [
-    178.08432882934767,
-    21.968521760269475,
-    1025.6399999999999
+    201.67873702384554,
+    -41.20554627713517,
+    1017.8205154218964
    ],
    "g_min": 10.0,
    "verdict": "ok",
@@ -7786,6 +7274,37 @@
   {
    "pair": [
     "descent_arm_c",
+    "hanger_210_270"
+   ],
+   "class": "G",
+   "views": [
+    [
+     "s1",
+     "G"
+    ],
+    [
+     "s6",
+     "G"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 223.11045388414252,
+   "boolean_error": null,
+   "location": [
+    -60.07858868892508,
+    -194.10481421710068,
+    998.3822811310177
+   ],
+   "g_min": 10.0,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "descent_arm_c",
     "hanger_330_270"
    ],
    "class": "G",
@@ -7802,12 +7321,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 17.20216586143688,
+   "dist": 66.41614930167512,
    "boolean_error": null,
    "location": [
-    70.0168664866892,
-    -165.20981366225135,
-    1025.6399999999999
+    136.52441836473704,
+    -154.05613652724395,
+    1017.8205154218964
    ],
    "g_min": 10.0,
    "verdict": "ok",
@@ -7912,12 +7431,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 18.26327018836724,
+   "dist": 80.76858903640978,
    "boolean_error": null,
    "location": [
-    -192.5458794207882,
-    -9.669142872813328,
-    1085.34
+    -200.2370881130572,
+    -45.10085323277531,
+    1063.2621329733274
    ],
    "g_min": 10.0,
    "verdict": "ok",
@@ -8009,12 +7528,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 18.26327018836729,
+   "dist": 80.76858903640984,
    "boolean_error": null,
    "location": [
-    192.54587942078814,
-    -9.669142872813373,
-    1085.34
+    200.2370881130572,
+    -45.10085323277537,
+    1063.2621329733274
    ],
    "g_min": 10.0,
    "verdict": "ok",
@@ -8106,12 +7625,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 18.263270188367223,
+   "dist": 80.76858903640967,
    "boolean_error": null,
    "location": [
-    104.64666307107173,
-    -161.91505153601128,
-    1085.34
+    139.17702868846555,
+    -150.859978469343,
+    1063.2621329733274
    ],
    "g_min": 10.0,
    "verdict": "ok",
@@ -8164,12 +7683,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 18.26327018836724,
+   "dist": 73.90368439144086,
    "boolean_error": null,
    "location": [
-    -192.5458794207882,
-    -9.669142872813328,
-    1045.6399999999999
+    -199.1501657752662,
+    -41.77321233406596,
+    1036.5501612176104
    ],
    "g_min": 10.0,
    "verdict": "ok",
@@ -8195,12 +7714,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 18.263270188367294,
+   "dist": 73.90368439144088,
    "boolean_error": null,
    "location": [
-    192.54587942078814,
-    -9.669142872813378,
-    1045.6399999999999
+    199.15016577526615,
+    -41.77321233406601,
+    1036.5501612176104
    ],
    "g_min": 10.0,
    "verdict": "ok",
@@ -8226,12 +7745,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 18.263270188367223,
+   "dist": 73.90368439144072,
    "boolean_error": null,
    "location": [
-    104.64666307107173,
-    -161.91505153601128,
-    1045.6399999999999
+    135.75174596661566,
+    -151.58249656222986,
+    1036.5501612176104
    ],
    "g_min": 10.0,
    "verdict": "ok",
@@ -8275,29 +7794,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
-  },
-  {
-   "pair": [
-    "drill_bevel",
-    "flange_bolts"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 181482.26856091188,
-   "area": 41071.98870490421,
-   "penetration_t": 8.837276902505671,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    0.0,
-    0.0,
-    1168.34
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in drill_bevel: rule 4: gear blank at its drawn footprint (tip diameter)"
   },
   {
    "pair": [
@@ -8476,28 +7973,6 @@
   {
    "pair": [
     "drill_bevel",
-    "race"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 7.130000000000109,
-   "boolean_error": null,
-   "location": [
-    157.35,
-    -3.85396347691672e-14,
-    1176.905
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "drill_bevel",
     "rod"
    ],
    "class": "F",
@@ -8515,7 +7990,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in drill_bevel: rule 4: gear blank at its drawn footprint (tip diameter)"
   },
   {
    "pair": [
@@ -8656,7 +8131,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "drill_stub_c nested in drill_bush_in_c (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -8710,7 +8185,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "drill_bush_in_c nested in support_box_c (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -8763,7 +8238,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "drill_stub_c nested in drill_bush_out_c (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -8790,7 +8265,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "drill_bush_out_c nested in support_box_c (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -8821,7 +8296,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "drill_stub_c nested in drill_coupling_c (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -8901,7 +8376,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "motor_shaft_c nested in drill_coupling_c (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -8929,33 +8404,6 @@
    "verdict": "n_table",
    "tag": null,
    "tag_reason": null
-  },
-  {
-   "pair": [
-    "drill_flange",
-    "flange_bolts"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 216421.55424674344,
-   "area": 42253.29037450705,
-   "penetration_t": 10.244009511615145,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    0.0,
-    0.0,
-    1179.34
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
   },
   {
    "pair": [
@@ -9166,33 +8614,6 @@
   {
    "pair": [
     "drill_flange",
-    "race"
-   ],
-   "class": "N",
-   "views": [
-    [
-     "s6",
-     "N"
-    ]
-   ],
-   "volume": 378251.2727407977,
-   "area": 160337.69673911846,
-   "penetration_t": 4.718182691076586,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    0.0,
-    0.0,
-    1182.905
-   ],
-   "g_min": null,
-   "verdict": "n_table",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "drill_flange",
     "rod"
    ],
    "class": "N",
@@ -9329,8 +8750,8 @@
    ],
    "g_min": null,
    "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag": "geometry",
+   "tag_reason": null
   },
   {
    "pair": [
@@ -9454,7 +8875,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in iris_envelope: rule 5: iris (other developer): annulus iris.throat_open_radius to drill.inner_barrel_id /"
   },
   {
    "pair": [
@@ -9507,7 +8928,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in pinion_c: rule 4: pinion trapezoid (pinion_c vertices, s6) revolved about the radial axis"
   },
   {
    "pair": [
@@ -9546,12 +8967,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 38.80217343004065,
+   "dist": 38.802173430040654,
    "boolean_error": null,
    "location": [
-    -77.0389291799223,
-    56.60893190922924,
-    1044.8400000000001
+    -77.03892919451926,
+    56.608931889364285,
+    417.58686931144837
    ],
    "g_min": null,
    "verdict": "ok",
@@ -9571,9 +8992,9 @@
    "dist": 38.802173430040654,
    "boolean_error": null,
    "location": [
-    77.03892917992233,
-    56.6089319092292,
-    1044.8400000000001
+    77.03892931421521,
+    56.60893172647042,
+    417.5868681314825
    ],
    "g_min": null,
    "verdict": "ok",
@@ -9898,160 +9319,6 @@
   },
   {
    "pair": [
-    "flange_bolts",
-    "gear_guard_1"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 95.3404880717802,
-   "boolean_error": null,
-   "location": [
-    -94.74073344507714,
-    79.49691449122925,
-    1191.34
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "flange_bolts",
-    "gear_guard_3"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 95.34048807178023,
-   "boolean_error": null,
-   "location": [
-    123.67524403589012,
-    -1.8615855993838916e-14,
-    1191.34
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "flange_bolts",
-    "iris_bevel"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 37.995000000000005,
-   "boolean_error": null,
-   "location": [
-    95.0025,
-    -9.307927996919458e-15,
-    1191.34
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "flange_bolts",
-    "iris_flange"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 1372.2790870145047,
-   "area": 1562.6910177486247,
-   "penetration_t": 1.7563025210083472,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    0.0,
-    0.0,
-    1190.295
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
-  },
-  {
-   "pair": [
-    "flange_bolts",
-    "race"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 197271.2259257092,
-   "area": 41487.46024927096,
-   "penetration_t": 9.509920575539486,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    0.0,
-    0.0,
-    1185.905
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
-  },
-  {
-   "pair": [
-    "flange_bolts",
-    "rod"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 1407.433508808227,
-   "area": 804.2477193189869,
-   "penetration_t": 3.5,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    0.0,
-    0.0,
-    1177.34
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
-  },
-  {
-   "pair": [
-    "flange_bolts",
-    "v_insert"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 64.995,
-   "boolean_error": null,
-   "location": [
-    108.5025,
-    -9.307927996919458e-15,
-    1175.84
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
     "foot_plate_a",
     "frame_upper_a"
    ],
@@ -10185,6 +9452,28 @@
     -200.05186827420533,
     115.49999999999999,
     1924.5
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "frame_upper_a",
+    "hanger_210_150"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 79.83827609268069,
+   "boolean_error": null,
+   "location": [
+    -176.6331920561713,
+    102.22406096295924,
+    363.34000000000003
    ],
    "g_min": null,
    "verdict": "ok",
@@ -10467,33 +9756,6 @@
   {
    "pair": [
     "frame_upper_a",
-    "nut_screws_a"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s3",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 18.000000000000032,
-   "boolean_error": null,
-   "location": [
-    -203.51596988934307,
-    117.5,
-    1110.8899999999999
-   ],
-   "g_min": 10.0,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "frame_upper_a",
     "park_pin"
    ],
    "class": "F",
@@ -10651,7 +9913,7 @@
    "g_min": 10.0,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
   },
   {
    "pair": [
@@ -10775,6 +10037,28 @@
     200.05186827420533,
     115.50000000000004,
     1924.5
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "frame_upper_b",
+    "hanger_330_30"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 79.83827609268066,
+   "boolean_error": null,
+   "location": [
+    176.6331920561713,
+    102.22406096295924,
+    363.34000000000003
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11057,33 +10341,6 @@
   {
    "pair": [
     "frame_upper_b",
-    "nut_screws_b"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s3",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 17.999999999999993,
-   "boolean_error": null,
-   "location": [
-    203.51596988934307,
-    117.50000000000003,
-    1110.8899999999999
-   ],
-   "g_min": 10.0,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "frame_upper_b",
     "rail_b"
    ],
    "class": "C",
@@ -11149,7 +10406,7 @@
    "g_min": 10.0,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
   },
   {
    "pair": [
@@ -11437,7 +10694,7 @@
    "g_min": 10.0,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
   },
   {
    "pair": [
@@ -11579,28 +10836,6 @@
   {
    "pair": [
     "gear_guard_1",
-    "nut_screws_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 10.662122532036248,
-   "boolean_error": null,
-   "location": [
-    -154.73183981083378,
-    89.33446936699093,
-    1097.34
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "gear_guard_1",
     "pinion_a"
    ],
    "class": "F",
@@ -11614,28 +10849,6 @@
     -165.0131583426928,
     -51.39754443326444,
     1141.34
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "gear_guard_1",
-    "race"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 13.995488071780208,
-   "boolean_error": null,
-   "location": [
-    -161.85093251661044,
-    28.53868625550357,
-    1193.1699999999998
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11878,28 +11091,6 @@
   {
    "pair": [
     "gear_guard_2",
-    "race"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 13.995488071780215,
-   "boolean_error": null,
-   "location": [
-    -28.538686255503574,
-    -161.85093251661044,
-    1193.1699999999998
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "gear_guard_2",
     "ring"
    ],
    "class": "C",
@@ -12071,28 +11262,6 @@
   {
    "pair": [
     "gear_guard_3",
-    "nut_screws_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 10.662122532036266,
-   "boolean_error": null,
-   "location": [
-    154.73183981083375,
-    89.33446936699096,
-    1097.34
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "gear_guard_3",
     "pinion_b"
    ],
    "class": "F",
@@ -12106,28 +11275,6 @@
     165.01315834269278,
     -51.397544433264514,
     1141.34
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "gear_guard_3",
-    "race"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 13.995488071780228,
-   "boolean_error": null,
-   "location": [
-    164.34774403589012,
-    -3.85396347691672e-14,
-    1193.1699999999998
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12238,7 +11385,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "guide_bearing_a nested in guide_a (place_round: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -12349,7 +11496,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "guide_bearing_b nested in guide_b (place_round: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -12438,7 +11585,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "guide_bearing_c nested in guide_c (place_round: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -12465,7 +11612,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in screw_c: rule 4: screw as a cylinder at its drawn footprint (major diameter)"
   },
   {
    "pair": [
@@ -12492,7 +11639,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in screw_a: rule 4: screw as a cylinder at its drawn footprint (major diameter)"
   },
   {
    "pair": [
@@ -12519,7 +11666,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in screw_b: rule 4: screw as a cylinder at its drawn footprint (major diameter)"
   },
   {
    "pair": [
@@ -12607,15 +11754,15 @@
      "N"
     ]
    ],
-   "volume": 573055.5784868507,
-   "area": 83918.03049706222,
-   "penetration_t": 13.657507810718034,
+   "volume": 117790.20609930925,
+   "area": 16492.0830309476,
+   "penetration_t": 14.284454653578258,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -185.85576900394824,
-    -110.3499468333288,
-    724.3399999999999
+    -185.38466189492294,
+    -105.33597090164027,
+    1014.0151926286283
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -12638,15 +11785,15 @@
      "N"
     ]
    ],
-   "volume": 46553.83809757678,
-   "area": 38856.948318910225,
-   "penetration_t": 2.396165427891864,
+   "volume": 71786.41621758913,
+   "area": 10810.204778651263,
+   "penetration_t": 13.281231519195249,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -110.18618567134524,
-    62.849946833328744,
-    724.3399999999999
+    -118.45991569565064,
+    68.88517520217013,
+    404.1620034076075
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -12672,12 +11819,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 19.996250083317992,
+   "dist": 128.02406095242915,
    "boolean_error": null,
    "location": [
-    -152.01692852306383,
-    84.70270610416902,
-    951.5
+    -175.6985706056293,
+    12.28118755058312,
+    934.8537570718381
    ],
    "g_min": 10.0,
    "verdict": "ok",
@@ -12694,12 +11841,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 19.99625008331796,
+   "dist": 140.55406464837102,
    "boolean_error": null,
    "location": [
-    -152.01692852306383,
-    84.70270610416901,
-    999.5
+    -177.9426122551531,
+    6.47527799486631,
+    981.0902795595355
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12716,12 +11863,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 19.99625008331796,
+   "dist": 140.55406464837102,
    "boolean_error": null,
    "location": [
-    -152.01692852306383,
-    84.70270610416901,
-    999.5
+    -177.9426122551531,
+    6.47527799486631,
+    981.0902795595355
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12738,12 +11885,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 13.160480553220921,
+   "dist": 93.32713231057367,
    "boolean_error": null,
    "location": [
-    -160.662734372251,
-    56.643199238858045,
-    971.5
+    -183.84457100691762,
+    -11.750372419676623,
+    959.5532669870704
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12760,12 +11907,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 90.99625008331799,
+   "dist": 151.54537398037237,
    "boolean_error": null,
    "location": [
-    -182.7608303574114,
-    102.45270610416902,
-    948.5
+    -220.1951811375542,
+    18.02419388259908,
+    933.6921334256342
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12782,12 +11929,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 90.99625008331799,
+   "dist": 140.2173247512065,
    "boolean_error": null,
    "location": [
-    -182.7608303574114,
-    102.45270610416902,
-    888.5
+    -217.79737886276905,
+    24.934103195309945,
+    875.7598356085134
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12804,12 +11951,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 12.171498314947288,
+   "dist": 102.07249341255195,
    "boolean_error": null,
    "location": [
-    -156.61555190355693,
-    64.63611795884886,
-    1005.5
+    -185.33314376523543,
+    -15.862563228733066,
+    992.3157264746242
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12826,12 +11973,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 86.49256982122927,
+   "dist": 143.56419480706063,
    "boolean_error": null,
    "location": [
-    -190.1726263904672,
-    80.64256976737121,
-    951.5
+    -216.07707117438295,
+    14.508257471584898,
+    937.0109621235674
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12848,12 +11995,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 86.49256982122927,
+   "dist": 129.971470512265,
    "boolean_error": null,
    "location": [
-    -190.1726263904672,
-    80.64256976737121,
-    881.5
+    -213.31567237206724,
+    22.584754126494204,
+    869.423053628429
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12878,9 +12025,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -146.0640646055102,
-    67.0096189432334,
-    363.3399999999999
+    -97.076048373902,
+    73.36739073622621,
+    363.34000000000003
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12897,12 +12044,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 20.082052174049654,
+   "dist": 167.08390059321948,
    "boolean_error": null,
    "location": [
-    -151.71161123856513,
-    85.27539079058815,
-    1085.34
+    -187.07137902336746,
+    1.2789488347067817,
+    1054.6207253011485
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12919,34 +12066,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 16.082052174049657,
+   "dist": 163.2214637262918,
    "boolean_error": null,
    "location": [
-    -150.04777471042672,
-    84.16559440942976,
-    1085.34
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "hanger_210_150",
-    "nut_screws_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 20.69513999762389,
-   "boolean_error": null,
-   "location": [
-    -151.71161123856513,
-    85.27539079058815,
-    1087.84
+    -187.31618559572718,
+    -0.8418577325434597,
+    1055.1199807643443
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12975,8 +12100,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -181.4012281723907,
-    -127.20364358333957,
+    -202.82425650679866,
+    -92.54892819390864,
     1085.34
    ],
    "g_min": null,
@@ -12994,12 +12119,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 56.76924828576146,
+   "dist": 136.47865991611778,
    "boolean_error": null,
    "location": [
-    -189.20297189015207,
-    45.865380579278224,
-    1085.34
+    -211.86233005565398,
+    -18.800716650019428,
+    1069.347005992694
    ],
    "g_min": null,
    "verdict": "ok",
@@ -13028,8 +12153,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -225.63071160629545,
-    -107.79635641666049,
+    -187.2931070391745,
+    -135.59882270071367,
     1085.34
    ],
    "g_min": null,
@@ -13052,14 +12177,58 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 11.30606404345469,
+   "dist": 11.431552113813286,
    "boolean_error": null,
    "location": [
-    -109.33981197873342,
-    30.461082937947385,
+    -97.9302930413295,
+    56.518619728930474,
     358.34000000000003
    ],
    "g_min": 5.0,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "hanger_210_150",
+    "screw_a"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 170.01874225412803,
+   "boolean_error": null,
+   "location": [
+    -184.2151121343383,
+    13.62884489482775,
+    1013.531939471065
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "hanger_210_150",
+    "screw_end_a"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 170.07691839517076,
+   "boolean_error": null,
+   "location": [
+    -183.53182460734595,
+    16.54854716854571,
+    1002.563479032539
+   ],
+   "g_min": null,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
@@ -13080,15 +12249,15 @@
      "N"
     ]
    ],
-   "volume": 46553.83809757761,
-   "area": 38856.948318910276,
-   "penetration_t": 2.3961654278919036,
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -2.708944180085382e-14,
-    -127.85142942197817,
-    724.3399999999999
+    25.090189895164897,
+    -139.99999999999972,
+    363.34000000000003
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -13105,12 +12274,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 13.160480553220943,
+   "dist": 93.32713231057362,
    "boolean_error": null,
    "location": [
-    -31.27691769365107,
-    -167.45960902726972,
-    971.5
+    -102.09840652282678,
+    -153.33888263000443,
+    959.5532669870704
    ],
    "g_min": null,
    "verdict": "ok",
@@ -13127,12 +12296,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 12.1714983149473,
+   "dist": 102.0724934125519,
    "boolean_error": null,
    "location": [
-    -22.331255797407785,
-    -167.95110555562502,
-    1005.5
+    -106.40395460783745,
+    -152.57192904956094,
+    992.3157264746242
    ],
    "g_min": null,
    "verdict": "ok",
@@ -13157,8 +12326,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -15.000000000000021,
-    -120.0,
+    -15.00000000000003,
+    -159.2459806410807,
     363.34000000000003
    ],
    "g_min": null,
@@ -13188,8 +12357,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -206.16973889537735,
-    -141.50374991668204,
+    -178.42488404321352,
+    -117.70418386992054,
     1085.34
    ],
    "g_min": null,
@@ -13219,8 +12388,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -206.16973889537735,
-    -141.50374991668204,
+    -187.11074734382382,
+    -135.91467895831386,
     1085.34
    ],
    "g_min": null,
@@ -13243,11 +12412,11 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 11.306064043454684,
+   "dist": 11.43155211381329,
    "boolean_error": null,
    "location": [
-    -28.2898343383196,
-    -109.9215962875709,
+    -0.018586048578606823,
+    -113.06943143831103,
     358.34000000000003
    ],
    "g_min": 5.0,
@@ -13265,11 +12434,11 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 14.004079066109073,
+   "dist": 14.279483272826425,
    "boolean_error": null,
    "location": [
-    -1.8054710177810094,
-    -108.53076379070212,
+    -0.07069853645816715,
+    -108.7692134015561,
     362.34000000000003
    ],
    "g_min": null,
@@ -13293,18 +12462,62 @@
      "N"
     ]
    ],
-   "volume": 573055.5784868507,
-   "area": 83918.03049706228,
-   "penetration_t": 13.657507810718023,
+   "volume": 117790.2060860907,
+   "area": 16492.08302946645,
+   "penetration_t": 14.284454653258127,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    185.85576900394818,
-    -110.34994683332886,
-    724.3399999999999
+    185.418333443763,
+    -105.36699262139994,
+    1014.134646926557
    ],
    "g_min": null,
    "verdict": "n_table",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "hanger_330_270",
+    "loadcell_c"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 178.24937143769074,
+   "boolean_error": null,
+   "location": [
+    50.800039162993855,
+    -151.43217829464857,
+    947.4571935380849
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "hanger_330_270",
+    "loadcell_foot_c"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 179.06198527516247,
+   "boolean_error": null,
+   "location": [
+    60.079420307940396,
+    -150.95564371417154,
+    981.3635916644791
+   ],
+   "g_min": null,
+   "verdict": "ok",
    "tag": null,
    "tag_reason": null
   },
@@ -13323,11 +12536,11 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 4.440892098500626e-16,
+   "dist": 0.0,
    "boolean_error": null,
    "location": [
-    14.99999999999997,
-    -160.0,
+    -15.000000000000027,
+    -120.7540193589193,
     363.34000000000003
    ],
    "g_min": null,
@@ -13357,8 +12570,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    200.86220088330873,
-    -93.49625008331809,
+    228.60705573547258,
+    -117.2958161300796,
     1085.34
    ],
    "g_min": null,
@@ -13388,8 +12601,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    206.1697388953773,
-    -141.50374991668212,
+    228.60705573547258,
+    -117.2958161300796,
     1085.34
    ],
    "g_min": null,
@@ -13412,11 +12625,11 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 11.306064043454692,
+   "dist": 11.43155211381329,
    "boolean_error": null,
    "location": [
-    28.28983433831957,
-    -109.9215962875709,
+    0.01858604857857213,
+    -113.06943143831103,
     358.34000000000003
    ],
    "g_min": 5.0,
@@ -13434,11 +12647,11 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 14.004079066109067,
+   "dist": 14.279483272826427,
    "boolean_error": null,
    "location": [
-    1.8054710177809432,
-    -108.53076379070212,
+    0.07069853645961441,
+    -108.76921340155609,
     362.34000000000003
    ],
    "g_min": null,
@@ -13462,15 +12675,15 @@
      "N"
     ]
    ],
-   "volume": 46553.83809757778,
-   "area": 38856.94831891032,
-   "penetration_t": 2.39616542789191,
+   "volume": 71447.40402874503,
+   "area": 10777.205783048808,
+   "penetration_t": 13.258984836519097,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    110.18618567134524,
-    62.84994683332876,
-    724.3399999999999
+    118.45991569564968,
+    68.88517520216976,
+    404.1620034076069
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -13496,12 +12709,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 19.996250083317992,
+   "dist": 128.0240609524292,
    "boolean_error": null,
    "location": [
-    152.01692852306383,
-    84.70270610416901,
-    951.5
+    175.6985706056293,
+    12.281187550583091,
+    934.8537570718381
    ],
    "g_min": 10.0,
    "verdict": "ok",
@@ -13518,12 +12731,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 19.996250083318,
+   "dist": 140.55406464837122,
    "boolean_error": null,
    "location": [
-    152.01692852306383,
-    84.70270610416901,
-    999.5
+    177.94261225515308,
+    6.4752779948663175,
+    981.0902795595354
    ],
    "g_min": null,
    "verdict": "ok",
@@ -13540,12 +12753,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 19.996250083318,
+   "dist": 140.55406464837122,
    "boolean_error": null,
    "location": [
-    152.01692852306383,
-    84.70270610416901,
-    999.5
+    177.94261225515308,
+    6.4752779948663175,
+    981.0902795595354
    ],
    "g_min": null,
    "verdict": "ok",
@@ -13562,12 +12775,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 13.160480553220948,
+   "dist": 93.32713231057373,
    "boolean_error": null,
    "location": [
-    160.662734372251,
-    56.643199238858045,
-    971.5
+    183.84457100691762,
+    -11.750372419676651,
+    959.5532669870704
    ],
    "g_min": null,
    "verdict": "ok",
@@ -13584,12 +12797,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 90.99625008331797,
+   "dist": 151.54537398037246,
    "boolean_error": null,
    "location": [
-    182.7608303574114,
-    102.45270610416901,
-    948.5
+    220.1951811375542,
+    18.024193882599036,
+    933.6921334256342
    ],
    "g_min": null,
    "verdict": "ok",
@@ -13606,12 +12819,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 90.99625008331797,
+   "dist": 140.21732475120658,
    "boolean_error": null,
    "location": [
-    182.7608303574114,
-    102.45270610416901,
-    888.5
+    217.79737886276905,
+    24.934103195309902,
+    875.7598356085134
    ],
    "g_min": null,
    "verdict": "ok",
@@ -13628,12 +12841,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 12.171498314947288,
+   "dist": 102.072493412552,
    "boolean_error": null,
    "location": [
-    156.61555190355693,
-    64.63611795884886,
-    1005.5
+    185.33314376523543,
+    -15.862563228733094,
+    992.3157264746242
    ],
    "g_min": null,
    "verdict": "ok",
@@ -13650,12 +12863,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 86.4925698212293,
+   "dist": 143.5641948070607,
    "boolean_error": null,
    "location": [
-    190.1726263904672,
-    80.64256976737121,
-    951.5
+    216.07707117438292,
+    14.50825747158487,
+    937.0109621235674
    ],
    "g_min": null,
    "verdict": "ok",
@@ -13672,12 +12885,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 86.4925698212293,
+   "dist": 129.97147051226509,
    "boolean_error": null,
    "location": [
-    190.1726263904672,
-    80.64256976737121,
-    881.5
+    213.3156723720672,
+    22.584754126494175,
+    869.423053628429
    ],
    "g_min": null,
    "verdict": "ok",
@@ -13702,8 +12915,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    111.42304845413264,
-    47.00961894323341,
+    145.41106468574083,
+    66.63260926377376,
     363.34000000000003
    ],
    "g_min": null,
@@ -13721,12 +12934,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 20.082052174049654,
+   "dist": 167.08390059321957,
    "boolean_error": null,
    "location": [
-    151.71161123856513,
-    85.27539079058815,
-    1085.34
+    187.07137902336743,
+    1.278948834706739,
+    1054.6207253011485
    ],
    "g_min": null,
    "verdict": "ok",
@@ -13743,34 +12956,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 16.082052174049664,
+   "dist": 163.22146372629183,
    "boolean_error": null,
    "location": [
-    150.04777471042672,
-    84.16559440942974,
-    1085.34
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "hanger_330_30",
-    "nut_screws_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 20.695139997623922,
-   "boolean_error": null,
-   "location": [
-    151.71161123856513,
-    85.27539079058816,
-    1087.84
+    187.31618559572715,
+    -0.8418577325434882,
+    1055.1199807643443
    ],
    "g_min": null,
    "verdict": "ok",
@@ -13799,8 +12990,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    225.6307116062954,
-    -107.79635641666057,
+    202.82425650679863,
+    -92.54892819390872,
     1085.34
    ],
    "g_min": null,
@@ -13818,12 +13009,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 56.76924828576147,
+   "dist": 136.47865991611783,
    "boolean_error": null,
    "location": [
-    189.20297189015207,
-    45.865380579278195,
-    1085.34
+    211.86233005565396,
+    -18.800716650019503,
+    1069.347005992694
    ],
    "g_min": null,
    "verdict": "ok",
@@ -13852,8 +13043,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    225.6307116062954,
-    -107.79635641666057,
+    211.26093839701792,
+    -94.08532104168631,
     1085.34
    ],
    "g_min": null,
@@ -13876,14 +13067,58 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 11.30606404345468,
+   "dist": 11.431552113813291,
    "boolean_error": null,
    "location": [
-    109.33981197873344,
-    30.461082937947346,
+    97.9302930413295,
+    56.51861972893048,
     358.34000000000003
    ],
    "g_min": 5.0,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "hanger_330_30",
+    "screw_b"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 170.01874225412809,
+   "boolean_error": null,
+   "location": [
+    184.21511213433826,
+    13.628844894827708,
+    1013.531939471065
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "hanger_330_30",
+    "screw_end_b"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 170.07691839517094,
+   "boolean_error": null,
+   "location": [
+    183.53182460734595,
+    16.548547168545696,
+    1002.563479032539
+   ],
+   "g_min": null,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
@@ -13908,15 +13143,15 @@
      "N"
     ]
    ],
-   "volume": 573055.5784868508,
-   "area": 83918.03049706231,
-   "penetration_t": 13.657507810718021,
+   "volume": 117790.20610353247,
+   "area": 16492.083031206475,
+   "penetration_t": 14.28445465386619,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    1.4210854715202004e-14,
-    214.60775652974885,
-    724.3399999999999
+    1.5699441746619414e-10,
+    219.01829313500684,
+    1014.0151926226131
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -13936,9 +13171,9 @@
    "dist": 45.152173430040655,
    "boolean_error": null,
    "location": [
-    -74.4803955005366,
-    54.72889722565313,
-    363.34000000000003
+    -74.48039561993616,
+    54.72889706316265,
+    417.5868684084668
    ],
    "g_min": null,
    "verdict": "ok",
@@ -13964,12 +13199,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 19.996250083317992,
+   "dist": 128.02406095242918,
    "boolean_error": null,
    "location": [
-    -149.36315951702954,
-    89.29916885417197,
-    951.5
+    -98.48510571026084,
+    146.01883177779723,
+    934.8537570718381
    ],
    "g_min": 10.0,
    "verdict": "ok",
@@ -13986,12 +13221,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 19.99625008331796,
+   "dist": 140.55406464837105,
    "boolean_error": null,
    "location": [
-    -149.36315951702954,
-    89.29916885417197,
-    999.5
+    -94.57906136769716,
+    150.8651836312936,
+    981.0902795595355
    ],
    "g_min": null,
    "verdict": "ok",
@@ -14008,12 +13243,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 19.99625008331796,
+   "dist": 140.55406464837105,
    "boolean_error": null,
    "location": [
-    -149.36315951702954,
-    89.29916885417197,
-    999.5
+    -94.57906136769716,
+    150.8651836312936,
+    981.0902795595355
    ],
    "g_min": null,
    "verdict": "ok",
@@ -14038,9 +13273,31 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -96.42304845413264,
-    72.99038105676658,
+    -130.41106468574083,
+    92.61337137730692,
     363.34000000000003
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "hanger_90_150",
+    "nut_housing_a"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 163.2214637262918,
+   "boolean_error": null,
+   "location": [
+    -92.9290226151086,
+    162.64150413217217,
+    1055.1199807643443
    ],
    "g_min": null,
    "verdict": "ok",
@@ -14057,12 +13314,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 34.91240189063692,
+   "dist": 107.53801831453691,
    "boolean_error": null,
    "location": [
-    -134.808094515061,
-    121.80455529447288,
-    1085.34
+    -81.15578894370444,
+    187.9657373413948,
+    1032.4854950337058
    ],
    "g_min": null,
    "verdict": "ok",
@@ -14091,8 +13348,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -19.460972710918067,
-    249.30010633334248,
+    0.9035052285380232,
+    259.77261290661124,
     1085.34
    ],
    "g_min": null,
@@ -14118,8 +13375,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -19.460972710918067,
-    249.30010633334248,
+    0.9035052285380232,
+    259.77261290661124,
     1085.34
    ],
    "g_min": null,
@@ -14142,11 +13399,11 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 11.306064043454683,
+   "dist": 11.431552113813295,
    "boolean_error": null,
    "location": [
-    -81.04997764041386,
-    79.46051334962354,
+    -97.91170699275092,
+    56.55081170938054,
     358.34000000000003
    ],
    "g_min": 5.0,
@@ -14164,12 +13421,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 41.97717343004066,
+   "dist": 41.977173430040665,
    "boolean_error": null,
    "location": [
-    -75.75966234022945,
-    55.66891456744118,
-    363.34000000000003
+    -75.75966229677465,
+    55.668914626578704,
+    417.58686980350865
    ],
    "g_min": null,
    "verdict": "ok",
@@ -14186,12 +13443,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 48.32717343004065,
+   "dist": 131.2703755803194,
    "boolean_error": null,
    "location": [
-    -73.20112866084374,
-    53.78887988386512,
-    1044.8400000000001
+    -7.408100993373063,
+    130.58534195671066,
+    1030.8198531478902
    ],
    "g_min": null,
    "verdict": "ok",
@@ -14211,9 +13468,9 @@
    "dist": 45.15217343004066,
    "boolean_error": null,
    "location": [
-    74.48039550053663,
-    54.72889722565311,
-    363.34000000000003
+    74.48039559131001,
+    54.72889710211988,
+    417.58686853077177
    ],
    "g_min": null,
    "verdict": "ok",
@@ -14239,12 +13496,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 19.996250083317992,
+   "dist": 128.02406095242912,
    "boolean_error": null,
    "location": [
-    149.36315951702954,
-    89.29916885417195,
-    951.5
+    98.48510571026085,
+    146.01883177779723,
+    934.8537570718381
    ],
    "g_min": 10.0,
    "verdict": "ok",
@@ -14261,12 +13518,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 19.996250083317992,
+   "dist": 140.55406464837094,
    "boolean_error": null,
    "location": [
-    149.36315951702954,
-    89.29916885417195,
-    999.5
+    94.57906136769715,
+    150.86518363129363,
+    981.0902795595355
    ],
    "g_min": null,
    "verdict": "ok",
@@ -14283,12 +13540,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 19.996250083317992,
+   "dist": 140.55406464837094,
    "boolean_error": null,
    "location": [
-    149.36315951702954,
-    89.29916885417195,
-    999.5
+    94.57906136769715,
+    150.86518363129363,
+    981.0902795595355
    ],
    "g_min": null,
    "verdict": "ok",
@@ -14313,9 +13570,31 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    131.0640646055102,
-    92.99038105676657,
+    112.07604837390201,
+    47.38662862269305,
     363.34000000000003
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "hanger_90_30",
+    "nut_housing_b"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 163.22146372629174,
+   "boolean_error": null,
+   "location": [
+    92.92902261510862,
+    162.64150413217217,
+    1055.1199807643443
    ],
    "g_min": null,
    "verdict": "ok",
@@ -14344,8 +13623,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -19.46097271091807,
-    220.69989366665752,
+    -0.9035052285379095,
+    259.77261290661124,
     1085.34
    ],
    "g_min": null,
@@ -14371,8 +13650,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    19.4609727109181,
-    249.30010633334248,
+    -0.9035052285379095,
+    259.77261290661124,
     1085.34
    ],
    "g_min": null,
@@ -14395,11 +13674,11 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 11.306064043454677,
+   "dist": 11.431552113813298,
    "boolean_error": null,
    "location": [
-    81.04997764041386,
-    79.46051334962351,
+    97.91170699275092,
+    56.55081170938055,
     358.34000000000003
    ],
    "g_min": 5.0,
@@ -14417,12 +13696,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 41.97717343004066,
+   "dist": 41.97717343004067,
    "boolean_error": null,
    "location": [
-    75.75966234022948,
-    55.66891456744115,
-    363.34000000000003
+    75.75966230906127,
+    55.668914609857886,
+    417.5868701589867
    ],
    "g_min": null,
    "verdict": "ok",
@@ -14439,12 +13718,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 48.32717343004066,
+   "dist": 131.27037558031944,
    "boolean_error": null,
    "location": [
-    73.20112866084376,
-    53.78887988386508,
-    1044.8400000000001
+    7.408100993373086,
+    130.5853419567107,
+    1030.8198531478902
    ],
    "g_min": null,
    "verdict": "ok",
@@ -14471,20 +13750,20 @@
      "G"
     ]
    ],
-   "volume": 12973.86486309074,
-   "area": 13561.067740723904,
-   "penetration_t": 1.913398725106314,
-   "dist": 0.0,
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.12499999999997267,
    "boolean_error": null,
    "location": [
-    0.0,
-    2.1316282072803006e-14,
-    154.79500000000002
+    52.36315442374712,
+    46.89302256247526,
+    109.09000000000003
    ],
    "g_min": 0.25,
    "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag": "geometry",
+   "tag_reason": null
   },
   {
    "pair": [
@@ -15047,33 +14326,6 @@
   {
    "pair": [
     "iris_bevel",
-    "race"
-   ],
-   "class": "N",
-   "views": [
-    [
-     "s6",
-     "N"
-    ]
-   ],
-   "volume": 144862.13027443906,
-   "area": 80592.62408578707,
-   "penetration_t": 3.5949227840066382,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    0.0,
-    0.0,
-    1191.21
-   ],
-   "g_min": null,
-   "verdict": "n_table",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "iris_bevel",
     "rod"
    ],
    "class": "F",
@@ -15259,7 +14511,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "iris_stub_c nested in iris_bush_in_c (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -15286,7 +14538,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "iris_bush_in_c nested in support_box_c (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -15339,7 +14591,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "iris_stub_c nested in iris_bush_out_c (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -15366,7 +14618,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "iris_bush_out_c nested in support_box_c (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -15397,7 +14649,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "iris_stub_c nested in iris_coupling_c (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -15455,7 +14707,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "motor17_shaft_c nested in iris_coupling_c (place_radial: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -15531,28 +14783,6 @@
   {
    "pair": [
     "iris_flange",
-    "race"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 2573.8440292329446,
-   "area": 1781.1573708792507,
-   "penetration_t": 2.89008042895434,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    0.0,
-    0.0,
-    1191.21
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
-  },
-  {
-   "pair": [
-    "iris_flange",
     "rod"
    ],
    "class": "C",
@@ -15602,28 +14832,6 @@
   {
    "pair": [
     "iris_pinion_a",
-    "race"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 8.853060905802788,
-   "boolean_error": null,
-   "location": [
-    -137.0116944419603,
-    -79.10373866819253,
-    1197.5126840166017
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "iris_pinion_a",
     "support_box_a"
    ],
    "class": "N",
@@ -15653,28 +14861,6 @@
    ],
    "g_min": null,
    "verdict": "n_table",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "iris_pinion_b",
-    "race"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 8.853060905802781,
-   "boolean_error": null,
-   "location": [
-    137.01169444196023,
-    -79.10373866819258,
-    1197.5126840166017
-   ],
-   "g_min": null,
-   "verdict": "ok",
    "tag": null,
    "tag_reason": null
   },
@@ -15742,29 +14928,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
-  },
-  {
-   "pair": [
-    "iris_pinion_c",
-    "race"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 8.853060905802783,
-   "boolean_error": null,
-   "location": [
-    1.160978081348639e-14,
-    158.207477336385,
-    1197.5126840166017
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
+   "tag_reason": "stand-in iris_pinion_c: rule 4: pinion trapezoid (iris_pinion_c vertices, s3) revolved about the radial axis"
   },
   {
    "pair": [
@@ -17888,33 +17052,6 @@
   {
    "pair": [
     "nut_a",
-    "nut_screws_a"
-   ],
-   "class": "F",
-   "views": [
-    [
-     "s3",
-     "F"
-    ]
-   ],
-   "volume": 22167.07776372958,
-   "area": 4882.034983678538,
-   "penetration_t": 9.081081081081082,
-   "dist": 2.842170943040401e-14,
-   "boolean_error": null,
-   "location": [
-    -177.5352077758099,
-    102.49999999999999,
-    1098.34
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
-  },
-  {
-   "pair": [
-    "nut_a",
     "park_pin_lug"
    ],
    "class": "F",
@@ -18030,33 +17167,6 @@
   {
    "pair": [
     "nut_b",
-    "nut_screws_b"
-   ],
-   "class": "F",
-   "views": [
-    [
-     "s3",
-     "F"
-    ]
-   ],
-   "volume": 22167.077763729583,
-   "area": 4882.034983678539,
-   "penetration_t": 9.08108108108108,
-   "dist": 2.842170943040401e-14,
-   "boolean_error": null,
-   "location": [
-    177.5352077758099,
-    102.50000000000003,
-    1098.34
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
-  },
-  {
-   "pair": [
-    "nut_b",
     "ring"
    ],
    "class": "N",
@@ -18149,34 +17259,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
-  },
-  {
-   "pair": [
-    "nut_c",
-    "nut_screws_c"
-   ],
-   "class": "F",
-   "views": [
-    [
-     "s3",
-     "F"
-    ]
-   ],
-   "volume": 22167.077763729583,
-   "area": 4882.034983678538,
-   "penetration_t": 9.081081081081082,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    -3.907985046680551e-14,
-    -205.0,
-    1098.34
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "nut_c nested in nut_housing_c (place_round: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -18242,34 +17325,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
-  },
-  {
-   "pair": [
-    "nut_housing_a",
-    "nut_screws_a"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s3",
-     "C"
-    ]
-   ],
-   "volume": 22167.07776372958,
-   "area": 4882.034983678539,
-   "penetration_t": 9.08108108108108,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    -177.5352077758099,
-    102.49999999999999,
-    1098.34
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in screw_c: rule 4: screw as a cylinder at its drawn footprint (major diameter)"
   },
   {
    "pair": [
@@ -18370,33 +17426,6 @@
   {
    "pair": [
     "nut_housing_b",
-    "nut_screws_b"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s3",
-     "C"
-    ]
-   ],
-   "volume": 22167.077763729587,
-   "area": 4882.034983678539,
-   "penetration_t": 9.081081081081082,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    177.5352077758099,
-    102.50000000000006,
-    1098.34
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
-  },
-  {
-   "pair": [
-    "nut_housing_b",
     "ring"
    ],
    "class": "N",
@@ -18471,33 +17500,6 @@
   {
    "pair": [
     "nut_housing_c",
-    "nut_screws_c"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s3",
-     "C"
-    ]
-   ],
-   "volume": 22167.077763729583,
-   "area": 4882.034983678538,
-   "penetration_t": 9.081081081081082,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    -3.907985046680551e-14,
-    -205.0,
-    1098.34
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
-  },
-  {
-   "pair": [
-    "nut_housing_c",
     "ring"
    ],
    "class": "C",
@@ -18528,7 +17530,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
   },
   {
    "pair": [
@@ -18568,190 +17570,6 @@
    "verdict": "n_table",
    "tag": null,
    "tag_reason": null
-  },
-  {
-   "pair": [
-    "nut_screws_c",
-    "ring"
-   ],
-   "class": "F",
-   "views": [
-    [
-     "s3",
-     "F"
-    ]
-   ],
-   "volume": 9698.096521631693,
-   "area": 3694.5129606215964,
-   "penetration_t": 5.250000000000001,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    -3.907985046680551e-14,
-    -205.0,
-    1093.84
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
-  },
-  {
-   "pair": [
-    "nut_screws_c",
-    "screw_c"
-   ],
-   "class": "F",
-   "views": [
-    [
-     "s3",
-     "F"
-    ]
-   ],
-   "volume": 3163.4267225322346,
-   "area": 1211.7122864895812,
-   "penetration_t": 5.221415607985477,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    -3.730349362740526e-14,
-    -205.0,
-    1100.6149999999998
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
-  },
-  {
-   "pair": [
-    "nut_screws_a",
-    "park_pin_lug"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 19.6468827043885,
-   "boolean_error": null,
-   "location": [
-    -162.2852077758099,
-    128.91377481542537,
-    1087.84
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "nut_screws_a",
-    "ring"
-   ],
-   "class": "F",
-   "views": [
-    [
-     "s3",
-     "F"
-    ]
-   ],
-   "volume": 9698.09652163169,
-   "area": 3694.512960621597,
-   "penetration_t": 5.249999999999999,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    -177.5352077758099,
-    102.49999999999999,
-    1093.84
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
-  },
-  {
-   "pair": [
-    "nut_screws_a",
-    "screw_a"
-   ],
-   "class": "F",
-   "views": [
-    [
-     "s3",
-     "F"
-    ]
-   ],
-   "volume": 3163.426722532235,
-   "area": 1211.7122864895812,
-   "penetration_t": 5.221415607985478,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    -177.53520777580994,
-    102.49999999999999,
-    1100.6149999999998
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
-  },
-  {
-   "pair": [
-    "nut_screws_b",
-    "ring"
-   ],
-   "class": "F",
-   "views": [
-    [
-     "s3",
-     "F"
-    ]
-   ],
-   "volume": 9698.096521631694,
-   "area": 3694.5129606215974,
-   "penetration_t": 5.250000000000001,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    177.5352077758099,
-    102.50000000000006,
-    1093.84
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
-  },
-  {
-   "pair": [
-    "nut_screws_b",
-    "screw_b"
-   ],
-   "class": "F",
-   "views": [
-    [
-     "s3",
-     "F"
-    ]
-   ],
-   "volume": 3163.4267225322355,
-   "area": 1211.7122864895812,
-   "penetration_t": 5.221415607985478,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    177.53520777580994,
-    102.49999999999999,
-    1100.6149999999998
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
   },
   {
    "pair": [
@@ -18826,28 +17644,6 @@
   {
    "pair": [
     "pinion_a",
-    "race"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 7.921055611889448,
-   "boolean_error": null,
-   "location": [
-    -136.9335175844364,
-    -79.05860323845673,
-    1176.5844917033362
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "pinion_a",
     "support_box_a"
    ],
    "class": "N",
@@ -18896,28 +17692,6 @@
     -139.65419318201918,
     -80.62938602709875,
     1174.5294519353192
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "pinion_b",
-    "race"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 7.921055611889446,
-   "boolean_error": null,
-   "location": [
-    136.93351758443634,
-    -79.05860323845675,
-    1176.5844917033362
    ],
    "g_min": null,
    "verdict": "ok",
@@ -18984,28 +17758,6 @@
   {
    "pair": [
     "pinion_c",
-    "race"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 7.921055611889447,
-   "boolean_error": null,
-   "location": [
-    9.681886540103657e-15,
-    158.1172064769134,
-    1176.5844917033362
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "pinion_c",
     "support_box_c"
    ],
    "class": "N",
@@ -19062,99 +17814,6 @@
   },
   {
    "pair": [
-    "race",
-    "rod"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 638.3716272094367,
-   "area": 419.7167785195918,
-   "penetration_t": 3.0419161676646596,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    0.0,
-    0.0,
-    1186.82
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
-  },
-  {
-   "pair": [
-    "race",
-    "support_box_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 21.480000000000008,
-   "boolean_error": null,
-   "location": [
-    -145.5702101221263,
-    -84.04500000000002,
-    1193.1699999999998
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "race",
-    "support_box_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 21.47999999999999,
-   "boolean_error": null,
-   "location": [
-    145.57021012212618,
-    -84.04500000000021,
-    1193.1699999999998
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "race",
-    "v_insert"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 28481.60268291805,
-   "area": 32015.895814300442,
-   "penetration_t": 1.7792163522843711,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    0.0,
-    0.0,
-    1182.905
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
-  },
-  {
-   "pair": [
     "rail_a",
     "ring"
    ],
@@ -19182,7 +17841,7 @@
    "g_min": 10.0,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
   },
   {
    "pair": [
@@ -19244,7 +17903,7 @@
    "g_min": 10.0,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
   },
   {
    "pair": [
@@ -19302,7 +17961,7 @@
    "g_min": 10.0,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
   },
   {
    "pair": [
@@ -19311,20 +17970,20 @@
    ],
    "class": "F",
    "views": [],
-   "volume": 120637.15789784763,
-   "area": 36191.147369354396,
-   "penetration_t": 6.666666666666647,
+   "volume": 120637.15789784805,
+   "area": 36191.147369354425,
+   "penetration_t": 6.666666666666665,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     0.0,
     -1.4210854715202004e-14,
-    76.00000000000001
+    76.0
    ],
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "receiver nested in receiver_shoulder (place_round: no bore or pocket in the form)"
   },
   {
    "pair": [
@@ -19338,41 +17997,19 @@
      "C"
     ]
    ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 3.06476861260432e-14,
+   "volume": 180955.73684677208,
+   "area": 39207.07631680062,
+   "penetration_t": 9.23076923076923,
+   "dist": 0.0,
    "boolean_error": null,
    "location": [
-    40.0,
-    -4.5e-15,
-    72.00000000000001
+    0.0,
+    -7.105427357601002e-15,
+    66.0
    ],
    "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "receiver",
-    "washer"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 4.589999999999975,
-   "boolean_error": null,
-   "location": [
-    59.98657079315069,
-    37.69030942401933,
-    202.79500000000002
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
+   "verdict": "finding",
+   "tag": "geometry",
    "tag_reason": null
   },
   {
@@ -19395,20 +18032,20 @@
      "C"
     ]
    ],
-   "volume": 456.88580413156757,
-   "area": 3414.3544323313977,
-   "penetration_t": 0.26762646537523976,
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
    "dist": 0.0,
-   "boolean_error": null,
+   "boolean_error": "common raised: Null shape",
    "location": [
-    0.0,
-    0.0,
-    160.89500005000002
+    -72.58399524561527,
+    2.851882568497646,
+    157.99000010000003
    ],
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "boolean"
   },
   {
    "pair": [
@@ -19566,7 +18203,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
   },
   {
    "pair": [
@@ -19601,7 +18238,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
   },
   {
    "pair": [
@@ -19636,7 +18273,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "stand-in (rule 2 (d), 4 or 5)"
+   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
   },
   {
    "pair": [
@@ -20010,7 +18647,7 @@
    "g_min": 3.0,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "stand-in stabilizer_ring: revolved section omits the roller pockets r 100 to 112 (cross-review 2: not in the 2D sect"
   },
   {
    "pair": [
@@ -20086,7 +18723,7 @@
    "g_min": 3.0,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "stand-in stabilizer_ring: revolved section omits the roller pockets r 100 to 112 (cross-review 2: not in the 2D sect"
   },
   {
    "pair": [
@@ -20189,7 +18826,7 @@
    "g_min": 3.0,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "stand-in stabilizer_ring: revolved section omits the roller pockets r 100 to 112 (cross-review 2: not in the 2D sect"
   },
   {
    "pair": [
@@ -20407,7 +19044,7 @@
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag_reason": "stand-in stabilizer_ring: revolved section omits the roller pockets r 100 to 112 (cross-review 2: not in the 2D sect"
   },
   {
    "pair": [
@@ -20896,8 +19533,8 @@
    ],
    "g_min": null,
    "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "nested in plan: bore or pocket not in the outer form"
+   "tag": "geometry",
+   "tag_reason": null
   }
  ]
 }

@@ -467,26 +467,6 @@
    "n_solids": 1
   },
   {
-   "id": "carrier",
-   "source_sketch": "s4",
-   "revision": "r8",
-   "form": "depth",
-   "moves": false,
-   "bbox": [
-    -50.5,
-    -50.5,
-    102.5,
-    50.5,
-    50.5,
-    262.5
-   ],
-   "volume": 1281895.466370779,
-   "is_valid": true,
-   "axis_theta": null,
-   "n_solids": 1,
-   "simplification": "rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment bound)"
-  },
-  {
    "id": "carrier_screw_c",
    "source_sketch": "s6",
    "revision": "r7",
@@ -514,35 +494,15 @@
    "bbox": [
     -66.99000000000001,
     -66.99000000000001,
-    100.0,
+    99.99999999999997,
     66.99000000000001,
     66.99000000000001,
-    132.00000010000028
+    132.00000010000034
    ],
-   "volume": 104734.18845951579,
+   "volume": 104701.52315985889,
    "is_valid": true,
    "axis_theta": null,
    "n_solids": 1
-  },
-  {
-   "id": "core_100",
-   "source_sketch": "s4",
-   "revision": "r8",
-   "form": "depth",
-   "moves": false,
-   "bbox": [
-    -50.5,
-    -50.5,
-    262.5,
-    50.5,
-    50.5,
-    362.5
-   ],
-   "volume": 801184.6664817368,
-   "is_valid": true,
-   "axis_theta": null,
-   "n_solids": 1,
-   "simplification": "rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment bound)"
   },
   {
    "id": "core_seat",
@@ -1006,26 +966,6 @@
    "n_solids": 1
   },
   {
-   "id": "flange_bolts",
-   "source_sketch": "s6",
-   "revision": "r7",
-   "form": "place_round",
-   "moves": true,
-   "bbox": [
-    -76.005,
-    -76.005,
-    1943.3400000000001,
-    76.005,
-    76.005,
-    1971.3400000000001
-   ],
-   "volume": 508150.3519705532,
-   "is_valid": true,
-   "axis_theta": null,
-   "n_solids": 1,
-   "simplification": "rule 4: screw as a cylinder at its drawn footprint (major diameter)"
-  },
-  {
    "id": "foot_plate_a",
    "source_sketch": "s6",
    "revision": "r7",
@@ -1321,17 +1261,18 @@
    "form": "plan_poly",
    "moves": true,
    "bbox": [
-    -225.63071160629545,
-    -127.20364358333957,
+    -227.822255225417,
+    -142.45107180609142,
     1143.3400000000001,
-    -99.12881481286905,
-    79.70364358333953,
+    -96.9372711937475,
+    94.95107180609138,
     1865.3400000000001
    ],
-   "volume": 7140372.421982836,
+   "volume": 1375051.410656563,
    "is_valid": true,
    "axis_theta": null,
-   "n_solids": 1
+   "n_solids": 1,
+   "built_as": "B1: cylinder D hanger.strut_od from ends.bottom to ends.top (inclined strut), ends cut on the row's z band (node-block top, ring underside)"
   },
   {
    "id": "hanger_210_270",
@@ -1340,17 +1281,18 @@
    "form": "plan_poly",
    "moves": true,
    "bbox": [
-    -206.16973889537735,
-    -164.003749916682,
+    -228.60705573547264,
+    -164.16172390731936,
     1143.3400000000001,
-    2.6537690060342554,
-    -93.49625008331802,
-    1865.3400000000001
+    25.09108584612955,
+    -93.33827609268069,
+    1865.3400000000004
    ],
-   "volume": 7140372.421982832,
+   "volume": 1375051.410656881,
    "is_valid": true,
    "axis_theta": null,
-   "n_solids": 1
+   "n_solids": 1,
+   "built_as": "B1: cylinder D hanger.strut_od from ends.bottom to ends.top (inclined strut), ends cut on the row's z band (node-block top, ring underside)"
   },
   {
    "id": "hanger_330_270",
@@ -1359,17 +1301,18 @@
    "form": "plan_poly",
    "moves": true,
    "bbox": [
-    -2.6537690060343095,
-    -164.003749916682,
+    -25.09108584612958,
+    -164.16172390731936,
     1143.3400000000001,
-    206.1697388953773,
-    -93.49625008331809,
-    1865.3400000000001
+    228.60705573547267,
+    -93.33827609268076,
+    1865.3400000000004
    ],
-   "volume": 7140372.421982833,
+   "volume": 1375051.410656639,
    "is_valid": true,
    "axis_theta": null,
-   "n_solids": 1
+   "n_solids": 1,
+   "built_as": "B1: cylinder D hanger.strut_od from ends.bottom to ends.top (inclined strut), ends cut on the row's z band (node-block top, ring underside)"
   },
   {
    "id": "hanger_330_30",
@@ -1378,17 +1321,18 @@
    "form": "plan_poly",
    "moves": true,
    "bbox": [
-    99.12881481286905,
-    -127.20364358333963,
+    96.9372711937475,
+    -142.4510718060915,
     1143.3400000000001,
-    225.6307116062954,
-    79.70364358333951,
+    227.82225522541694,
+    94.95107180609138,
     1865.3400000000001
    ],
-   "volume": 7140372.421982836,
+   "volume": 1375051.4106563646,
    "is_valid": true,
    "axis_theta": null,
-   "n_solids": 1
+   "n_solids": 1,
+   "built_as": "B1: cylinder D hanger.strut_od from ends.bottom to ends.top (inclined strut), ends cut on the row's z band (node-block top, ring underside)"
   },
   {
    "id": "hanger_90_150",
@@ -1397,17 +1341,18 @@
    "form": "plan_poly",
    "moves": true,
    "bbox": [
-    -140.7045292407395,
-    55.69989366665751,
+    -145.73169939306382,
+    45.22738709338878,
     1143.3400000000001,
-    19.4609727109181,
-    249.30010633334248,
+    24.48814286324244,
+    259.77261290661124,
     1865.3400000000001
    ],
-   "volume": 7140372.421982837,
+   "volume": 1375051.4106568117,
    "is_valid": true,
    "axis_theta": null,
-   "n_solids": 1
+   "n_solids": 1,
+   "built_as": "B1: cylinder D hanger.strut_od from ends.bottom to ends.top (inclined strut), ends cut on the row's z band (node-block top, ring underside)"
   },
   {
    "id": "hanger_90_30",
@@ -1416,17 +1361,18 @@
    "form": "plan_poly",
    "moves": true,
    "bbox": [
-    -19.46097271091807,
-    55.69989366665751,
+    -24.48814286324238,
+    45.22738709338878,
     1143.3400000000001,
-    140.7045292407395,
-    249.30010633334248,
+    145.73169939306382,
+    259.77261290661124,
     1865.3400000000001
    ],
-   "volume": 7140372.421982834,
+   "volume": 1375051.4106567418,
    "is_valid": true,
    "axis_theta": null,
-   "n_solids": 1
+   "n_solids": 1,
+   "built_as": "B1: cylinder D hanger.strut_od from ends.bottom to ends.top (inclined strut), ends cut on the row's z band (node-block top, ring underside)"
   },
   {
    "id": "holder",
@@ -2640,70 +2586,6 @@
    "n_solids": 1
   },
   {
-   "id": "nut_screws_c",
-   "source_sketch": "s3",
-   "revision": "r14",
-   "form": "place_round",
-   "moves": true,
-   "bbox": [
-    -21.00000000000004,
-    -226.0,
-    1870.3400000000001,
-    20.99999999999996,
-    -184.0,
-    1890.89
-   ],
-   "volume": 28470.840502790124,
-   "is_valid": true,
-   "axis_theta": 270.0,
-   "n_solids": 1,
-   "simplification": "rule 4: screw as a cylinder at its drawn footprint (major diameter)"
-  },
-  {
-   "id": "nut_screws_a",
-   "source_sketch": "s3",
-   "revision": "r14",
-   "form": "rotated_copy",
-   "moves": true,
-   "bbox": [
-    -198.5352077758099,
-    81.49999999999999,
-    1870.3400000000001,
-    -156.5352077758099,
-    123.49999999999999,
-    1890.89
-   ],
-   "volume": 28470.840502790114,
-   "is_valid": true,
-   "axis_theta": 150.0,
-   "n_solids": 1,
-   "simplification": "rule 4: screw as a cylinder at its drawn footprint (major diameter)",
-   "copy_of": "nut_screws_c",
-   "screw": "a"
-  },
-  {
-   "id": "nut_screws_b",
-   "source_sketch": "s3",
-   "revision": "r14",
-   "form": "rotated_copy",
-   "moves": true,
-   "bbox": [
-    156.5352077758099,
-    81.50000000000006,
-    1870.3400000000001,
-    198.5352077758099,
-    123.50000000000006,
-    1890.89
-   ],
-   "volume": 28470.84050279013,
-   "is_valid": true,
-   "axis_theta": 30.0,
-   "n_solids": 1,
-   "simplification": "rule 4: screw as a cylinder at its drawn footprint (major diameter)",
-   "copy_of": "nut_screws_c",
-   "screw": "b"
-  },
-  {
    "id": "park_pin",
    "source_sketch": "s6",
    "revision": "r7",
@@ -2824,25 +2706,6 @@
    "xy_exempt": true
   },
   {
-   "id": "race",
-   "source_sketch": "s6",
-   "revision": "r7",
-   "form": "place_round",
-   "moves": true,
-   "bbox": [
-    -157.35,
-    -157.35,
-    1960.4700000000003,
-    157.35,
-    157.35,
-    1973.17
-   ],
-   "volume": 987841.0925900035,
-   "is_valid": true,
-   "axis_theta": null,
-   "n_solids": 1
-  },
-  {
    "id": "rail_a",
    "source_sketch": "s6",
    "revision": "r7",
@@ -2908,12 +2771,12 @@
    "bbox": [
     -80.0,
     -80.00000000000001,
-    72.0,
+    59.999999999999964,
     80.0,
     80.00000000000001,
-    200.5000001000001
+    188.50000010000005
    ],
-   "volume": 955593.2289197668,
+   "volume": 955593.2289197664,
    "is_valid": true,
    "axis_theta": null,
    "n_solids": 1
@@ -3399,7 +3262,8 @@
    "volume": 1082278.6691616839,
    "is_valid": true,
    "axis_theta": null,
-   "n_solids": 1
+   "n_solids": 1,
+   "simplification": "revolved section omits the roller pockets r 100 to 112 (cross-review 2: not in the 2D section row)"
   },
   {
    "id": "stop_sleeve_a",
@@ -3694,7 +3558,7 @@
  "build_errors": [],
  "base_parts": {
   "collet": {
-   "file": "parts_cache/collet_100p0.FCStd",
+   "file": "parts_cache/collet_100p0_clamped_Kd1.FCStd",
    "object": "Body",
    "transform": [
     [
@@ -3713,7 +3577,7 @@
      0,
      0,
      1,
-     100.00000000000003
+     100.0
     ],
     [
      0,
@@ -3773,7 +3637,7 @@
      0,
      0,
      1,
-     112.00000000000003
+     100.0
     ],
     [
      0,

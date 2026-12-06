@@ -62,6 +62,14 @@ def prim_shape(p):
                 continue
             out.append(f.revolve(V(0, 0, p["zc"]), d, 360))
         return out
+    if t == "strut":
+        a, b = V(*p["a"]), V(*p["b"])
+        u = (b - a).normalize()
+        ext = p["r"] * 2   # extend past both ends, then cut on the horizontal z band
+        cyl = Part.makeCylinder(p["r"], (b - a).Length + 2 * ext, a - u * ext, u)
+        z0, z1 = p["z"]
+        slab = Part.makeBox(4000, 4000, z1 - z0, V(-2000, -2000, z0))
+        return [cyl.common(slab)]
     z0, z1 = p["z"]
     if t == "prism":
         out = []
@@ -129,7 +137,7 @@ def build_pose(pose):
             if sd["form"] == "base_part":
                 name, s = load_base(sd["base"]["file"])
                 b = s.optimalBoundingBox()
-                dz = sd["base"]["s1_z_min"] - b.ZMin
+                dz = sd["base"]["datum_z"] - (0.0 if sd["base"]["datum"].startswith("receiver_floor") else b.ZMin)
                 s = s.copy()
                 s.translate(V(0, 0, dz))
                 base_parts[i] = {"file": sd["base"]["file"], "object": name,
@@ -151,7 +159,7 @@ def build_pose(pose):
         row = {k: sd[k] for k in ("id", "source_sketch", "revision", "form", "moves") if k in sd}
         row.update(bbox=bbox_list(s), volume=s.Volume, is_valid=bool(s.isValid()), axis_theta=sd.get("axis_theta"),
                    n_solids=len(s.Solids))
-        for k in ("simplification", "xy_exempt", "status", "copy_of", "screw", "note"):
+        for k in ("simplification", "xy_exempt", "status", "copy_of", "screw", "note", "built_as"):
             if sd.get(k) is not None:
                 row[k] = sd[k]
         rows.append(row)
@@ -182,22 +190,31 @@ def pitch_r_3d(shape, theta):
     return None if best is None else best[1] - PLAN["s23"]["heel_offset"]
 
 
-def nested(ba, bb, tol=0.05):
-    """Plan box of one solid inside the other's: a part in a bore, pocket or seat the outer solid's form does not cut
-    (round or radial footprints are full discs and boxes; plan_poly rows carry no holes; section rows only their drawn pieces)."""
-    inside = lambda p, q, ks: all(p[k] >= q[k] - tol and p[k + 3] <= q[k + 3] + tol for k in ks)  # noqa: E731
-    # plan nesting (vertical parts), or nesting across a radial axis along x or y (bushing, coupling, shaft in a bore)
-    return any(inside(ba, bb, ks) or inside(bb, ba, ks) for ks in ((0, 1), (0, 2), (1, 2)))
+def nests(o, i, tol=0.05):
+    """Box i inside box o on xy, xz or yz (tol 0.05)."""
+    return any(all(o[k] - tol <= i[k] and i[k + 3] <= o[k + 3] + tol for k in ax) for ax in ((0, 1), (0, 2), (1, 2)))
 
 
-def tag_of(sa, sb, err, ra, rb, over):
-    """(tag, reason). build_artefact: boolean failure, a rule 2 (d) / 4 / 5 stand-in, or a nested pair."""
+def resolve(s, sd):
+    """A rotated copy carries the form and simplification of its c row."""
+    if s["form"] == "rotated_copy" and s.get("copy_of") in sd:
+        c = sd[s["copy_of"]]
+        return {**s, "form": c["form"], "simplification": s.get("simplification") or c.get("simplification")}
+    return s
+
+
+def tag_of(sa, sb, err, ra, rb, sd):
+    """A3-4 (tag, reason): build_artefact on a boolean error, a declared stand-in (simplification or ASSUMED envelope),
+    or nesting on xy, xz or yz whose outer solid has a full-fill form; geometry otherwise."""
+    sa, sb = resolve(sa, sd), resolve(sb, sd)
     if err:
         return "build_artefact", "boolean"
-    if sa.get("simplification") or sb.get("simplification"):
-        return "build_artefact", "stand-in (rule 2 (d), 4 or 5)"
-    if over and nested(ra["bbox"], rb["bbox"]):
-        return "build_artefact", "nested in plan: bore or pocket not in the outer form"
+    for s in (sa, sb):
+        if s.get("simplification") or s["form"] == "assumed_envelope":
+            return "build_artefact", f"stand-in {s['id']}: " + (s.get("simplification") or "ASSUMED envelope")[:90]
+    for o, ro, x, rx in ((sa, ra, sb, rb), (sb, rb, sa, ra)):
+        if o["form"] in PLAN["standin_forms"] and nests(ro["bbox"], rx["bbox"]):
+            return "build_artefact", f"{x['id']} nested in {o['id']} ({o['form']}: no bore or pocket in the form)"
     return "geometry", None
 
 
@@ -267,9 +284,16 @@ def clash_pose(pose, shapes, rows):
             else:
                 v = "finding" if over else "ok"
             row["verdict"] = v
-            row["tag"], row["tag_reason"] = tag_of(sd[a], sd[b], err, by[a], by[b], over) if v == "finding" else (None, None)
-            if v == "finding" and row["tag"] == "geometry" and (c["class"] == "C" and not over):
-                row["tag_reason"] = "C pair open"
+            vd = PLAN["view_disagree"].get("|".join(pair))
+            if vd is not None and cl == "C" and not err and not over and abs(dist - vd) <= FUZZ:
+                v = row["verdict"] = "ok"   # A3-5: designed socket clearance; C in one view, G 0 in the others
+                row["tag"], row["tag_reason"] = "view_disagreement", f"open {dist:.3f} = designed clearance {vd:.3f}"
+            elif v == "finding":
+                row["tag"], row["tag_reason"] = tag_of(sd[a], sd[b], err, by[a], by[b], sd)
+                if row["tag"] == "geometry" and cl == "C" and not over:
+                    row["tag_reason"] = "C pair open"
+            else:
+                row["tag"], row["tag_reason"] = None, None
             out.append(row)
     dump(f"clash_{pose}.json", {"pose": pose, "separated_count": n - len(out), "pair_count": n, "rows": out})
     log(f"CLASH {pose} pairs {n} booleans {len(out)} findings {sum(r['verdict'] == 'finding' for r in out)} {time.time() - t0:.1f}s")

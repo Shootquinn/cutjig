@@ -1,6 +1,6 @@
 # Step 12.2 not modelled and input manifest
 
-218 unique feature ids across the five specs; 44 are not modelled (below), the rest are solids at every pose their source row applies (rule 6). Rows of kind line, arrow and callout are annotations (rule 3).
+218 unique feature ids across the five specs; 49 are not modelled (below), the rest are solids at every pose their source row applies (rule 6). Rows of kind line, arrow and callout are annotations (rule 3).
 
 ## Not modelled
 
@@ -14,11 +14,14 @@
 | callout_cutter_joint | annotation (kind callout, s6) |
 | callout_hanger | annotation (kind callout, s6) |
 | callout_iris | annotation (kind callout, s6) |
+| carrier | S4 figure configuration (Q10 core on the carrier), not a jig-pose part |
 | collet_105 | s4: section row applies at no jig pose (poses ['__absent__']) |
 | collet_axis | annotation (kind arrow, s2) |
+| core_100 | S4 figure configuration (Q10 core on the carrier), not a jig-pose part |
 | core_seat_105 | s4: section row applies at no jig pose (poses ['__absent__']) |
 | drill_axis | annotation (kind line, s6) |
 | drill_tube_stub | S4 figure crop (cut line at z_A 330), not a part extent |
+| flange_bolts | fastener (Detail 12.2 rule 4) |
 | floor | annotation (kind line, s4) |
 | foot_bolt_a | fastener (Detail 12.2 rule 4) |
 | foot_bolt_b | fastener (Detail 12.2 rule 4) |
@@ -33,6 +36,7 @@
 | load_comp_c | annotation (kind arrow, s3) |
 | load_stall_down | annotation (kind arrow, s3) |
 | load_tension_c | annotation (kind arrow, s3) |
+| nut_screws_c | fastener (Detail 12.2 rule 4) |
 | nut_station_park | annotation (kind line, s3) |
 | nut_station_start | annotation (kind line, s3) |
 | operator_sector | s2: no z_rule |
@@ -41,6 +45,7 @@
 | pinion_axis_c | annotation (kind line, s3) |
 | plan_axes | annotation (kind line, s3) |
 | plane_cc | annotation (kind line, s6) |
+| race | balls (Detail 12.2 rule 4) |
 | ring_ref | annotation (kind line, s3) |
 | section_line | annotation (kind line, s3) |
 | sightline_f6 | annotation (kind line, s2) |
@@ -53,18 +58,18 @@
 
 ## Solids added beyond the spec ids
 
-Rotated copies (rule 4, screw-train rows drawn for screw c only; rotated about the drill axis by the S2 screw angle difference, screw a -120 deg, screw b -240 deg): anchor_bearing_a, anchor_bearing_b, anchor_locknut_a, anchor_locknut_b, coupling_a, coupling_b, guide_bearing_a, guide_bearing_b, liftmotor_pilot_a, liftmotor_pilot_b, liftmotor_shaft_a, liftmotor_shaft_b, nut_screws_a, nut_screws_b, screw_end_a, screw_end_b.
+Rotated copies (rule 4, screw-train rows drawn for screw c only; rotated about the drill axis by the S2 screw angle difference, screw a -120 deg, screw b -240 deg): anchor_bearing_a, anchor_bearing_b, anchor_locknut_a, anchor_locknut_b, coupling_a, coupling_b, guide_bearing_a, guide_bearing_b, liftmotor_pilot_a, liftmotor_pilot_b, liftmotor_shaft_a, liftmotor_shaft_b, screw_end_a, screw_end_b.
 
 | Envelope | Status | Keys | Extent |
 |---|---|---|---|
 | iris_envelope | ASSUMED | iris.throat_open_radius, drill.inner_barrel_id, drill.head_length (tip, head_top) | rule 5: iris (other developer): annulus iris.throat_open_radius to drill.inner_barrel_id / 2 over the head band tip to head_top |
 | spider_joint_envelope | ASSUMED | drill.inner_barrel_id, drill.length (drill_top), drill.barrel_socket_floor_above_tip | rule 5: spider-to-inner-barrel joint (other developer): disc r drill.inner_barrel_id / 2 from drill_top to the barrel socket floor |
 
-Amendment A2: drill_tube_stub (S4 figure crop) and the fastener groups foot_bolt_a/b/c and standoffs_c are not modelled; standoffs_a and standoffs_b (rotated copies of standoffs_c, not spec ids) are not built. Other fastener-kind rows with a single body (flange_bolts, nut_screws_c, carrier_screw_c) stay solids by the test plan source rule.
+Amendment A2: drill_tube_stub (S4 figure crop) and the fastener groups foot_bolt_a/b/c and standoffs_c are not modelled; standoffs_a and standoffs_b (rotated copies of standoffs_c, not spec ids) are not built. Amendment A3-2: core_100 and carrier (S4 figure parts), flange_bolts and nut_screws_a/b/c (fasteners) and race (balls) are not modelled; nut_screws_c's rotated copies are not built. carrier_screw_c stays a solid by the test plan source rule. core_750 (A3-1) is a solid at load and start from S1 r16 and at capture_end from S3 r14.
 
 ## Input manifest
 
-HEAD `e2ce880352bf056e20b3b428b9a0ef67e6a2d565`; FreeCAD 1.1.4.
+HEAD `987ffe409526c623baa6d65fac4f0336cab99e0e`; FreeCAD 1.1.4.
 
 | File | SHA-256 |
 |---|---|
@@ -83,7 +88,7 @@ HEAD `e2ce880352bf056e20b3b428b9a0ef67e6a2d565`; FreeCAD 1.1.4.
 
 | Base part | Step 7 file | Transform (translation, mm) |
 |---|---|---|
-| collet | parts_cache/collet_100p0.FCStd | z +100.000 |
+| collet | parts_cache/collet_100p0_clamped_Kd1.FCStd | z +100.000 |
 | holder | parts_cache/holder.FCStd | z +109.090 |
-| receiver | parts_cache/receiver.FCStd | z +112.000 |
+| receiver | parts_cache/receiver.FCStd | z +100.000 |
 | wingnut | parts_cache/nut.FCStd | z +157.090 |
