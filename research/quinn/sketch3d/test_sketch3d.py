@@ -1,6 +1,8 @@
-"""Step 12.2 3D sketch assembly: T3D-0 to T3D-5 and the five controls.
+"""Step 12.2 3D sketch assembly: T3D-0 to T3D-5 and the five controls; Step 12.3 checks T12.3-1 to T12.3-5.
 
-Contract: research/quinn/cr_scratch/step12.2_test_plan.md (interface table). Plain pytest, no FreeCAD import.
+Contract: research/quinn/cr_scratch/step12.2_test_plan.md (interface table) and
+research/quinn/cr_scratch/step12.3_test_plan.md (12.3 interface: DELETE, design_12.3.yaml, the 12.3 overlay layer).
+Plain pytest, no FreeCAD import.
 The tests read the build JSON under out/ and the exported STEP text. Every expected value is computed here from the
 specs, the accepted records and check_stack.evaluate_spec; nothing expected is read from the build's own JSON.
 A missing artifact fails with a message starting MISSING.
@@ -57,8 +59,35 @@ SENTINEL = "SKETCH3D BUILD COMPLETE"
 TOL, TOL_BASE, FUZZ, V_MIN, T_MIN, GROW, PITCH_TOL = 0.01, 0.05, 0.05, 1.0, 0.05, 10.0, 0.05
 ECHO = {"tie_underside_z_A": 1987.40, "tie_underside_z_S": 2047.40, "frame_top_z_S": 2097.40,
         "moving_top_z_S": {"load": 2041.25, "park": 2041.25, "top_stop": 2046.25}}
-CONTROLS = ("move_part", "push_c", "drop_row", "shift_band", "keys_read")
+CONTROLS = ("move_part", "push_c", "drop_row", "shift_band", "keys_read", "strut_od_wrong")
 CONTROL_POSE = "capture_end"
+
+# ---- Step 12.3 (step12.3_test_plan.md)
+# (a) deleted ids: no solid at any pose; a not_modelled row with this reason, under its own heading in not_modelled.md
+DELETE = {i: "deleted, Design Notes 26" for i in ("base_plate", "gear_guard_1", "gear_guard_2", "gear_guard_3")}
+DELETED_HEAD = "## Deleted (Design Notes 26)"
+OUT7 = HERE / "out_run7"                       # run 7 copied by the Engineer before the rebuild
+RUN7_COMMIT = "aa7614d"                        # run 7 tracked in git; out_run7 must equal it
+OVL13 = HERE / "proposed_overlay_12.3.yaml"    # (c) layer after T3D-0, wins over params.yaml and proposed_params
+DESIGN = HERE / "design_12.3.yaml"             # (b) new and replaced rows, spec-row schema, plus receiver_seat ruling
+PLACEHOLDERS = HERE / "placeholders.md"
+SE_MD = ROOT / "research" / "quinn" / "cr_scratch" / "step12.3_systems_engineer.md"
+HD_MD = ROOT / "research" / "quinn" / "cr_scratch" / "step12.3_hanger_design.md"
+DESIGN_REV = "12.3"                            # revision label of a solid built from a design row
+ROLES = ("strut", "y_end", "node_bolt", "mid_ring", "receiver_seat", "other")
+STATUSES = ("MEASURED", "DERIVED", "DECLARED", "ASSUMED")
+PIPE = {"hanger.strut_od": 33.40, "hanger.strut_wall": 4.55}   # Detail 12.3 item 3: 1 in Sch 80 PVC, ASTM D1785 nominal
+OVL_REQUIRED = ("hanger.strut_od", "hanger.strut_wall", "hanger.youngs_modulus", "hanger.stiffness_joints", "hanger.mass",
+                "hanger.form", "hanger.end_fitting", "hanger.stiffness_lateral", "hanger.stiffness_lateral_ring",
+                "hanger.ring_fitted", "stabilizer.stiffness_min")
+K_TERMS = ("hanger.strut_od", "hanger.strut_wall", "hanger.youngs_modulus", "hanger.stiffness_joints")
+STEEL_RHO = "0.00000785"
+REL = 0.01
+SEAT_OPTIONS = ("A", "B", "C")
+B_KEY_PREFIX = ("base.", "icd.", "jig.", "frame_upper.")
+FOOT_PLATES = ("foot_plate_a", "foot_plate_b", "foot_plate_c")
+ACCEPT_RE = re.compile(r"^ACCEPTED \(human, (\d{4}-\d{2}-\d{2})\): stiffness ([0-9.]+) N/um, drift ([0-9.]+) um at the "
+                       r"roller plane, ring (fitted|not fitted); requirement ([0-9.]+) N/um", re.M)
 
 
 # ---------------------------------------------------------------- artifact access
@@ -98,8 +127,64 @@ def params():
 
 
 @functools.lru_cache(maxsize=None)
+def overlay13():
+    """12.3 overlay leaves {dotted key: leaf}; {} until the file exists."""
+    return L.flatten(L.load_yaml(OVL13)) if OVL13.is_file() else {}
+
+
+def layered(ovl):
+    """12.3 (c): params.yaml + proposed_params (12.2 Params) with the 12.3 overlay leaves applied last; they win."""
+    P = L.Params()
+    P.leaves = {**P.leaves, **ovl}
+    return P
+
+
+@functools.lru_cache(maxsize=None)
+def params13():
+    """Params for every expected value except T3D-0 (T3D-0 keeps params(): records gate against params + proposed)."""
+    return layered(overlay13()) if overlay13() else params()
+
+
+@functools.lru_cache(maxsize=None)
+def design():
+    return L.load_yaml(DESIGN) if DESIGN.is_file() else {}
+
+
+def design_rows():
+    return list(design().get("rows") or [])
+
+
+@functools.lru_cache(maxsize=None)
 def raw_specs():
     return {s: L.load_spec(SK / f"{s}_spec.yaml") for s in ORDER}
+
+
+def _apply_design(s, feats):
+    """12.3 (b): a design row replaces the geometry of its id in its host sketch (spec neighbours kept, design neighbours
+    added and flagged _design); the id's rows in other sketches are _superseded (neighbours kept, geometry not used).
+    A design row whose id is in no host-sketch row is appended to the host sketch."""
+    dr = {d["id"]: d for d in design_rows()}
+    out, have = [], set()
+    for row in feats:
+        d = dr.get(row["id"])
+        if d is None:
+            out.append(row)
+            continue
+        if d.get("sketch") == s:
+            new = copy.deepcopy({k: v for k, v in d.items() if k != "neighbours"})
+            new["neighbours"] = list(row.get("neighbours") or []) + [{**nb, "_design": True} for nb in d.get("neighbours") or []]
+            new["_design"] = True
+            out.append(new)
+            have.add(row["id"])
+        else:
+            out.append({**row, "_superseded": True})
+    for d in design_rows():
+        if d.get("sketch") == s and d["id"] not in have:
+            new = copy.deepcopy(d)
+            new["neighbours"] = [{**nb, "_design": True} for nb in d.get("neighbours") or []]
+            new["_design"] = True
+            out.append(new)
+    return out
 
 
 def _remap(obj, table):
@@ -119,9 +204,10 @@ def jig_specs():
     carrier rows apply at every jig pose, its liner rows at none. Rows listing park also list top_stop; neighbour
     entries do not (A3-3)."""
     out = {}
-    s1_stack = C.evaluate_spec(params(), raw_specs()["s1"])
+    s1_stack = C.evaluate_spec(params13(), raw_specs()["s1"])
     for s, spec in raw_specs().items():
         sp = copy.deepcopy(spec)
+        sp["features"] = _apply_design(s, sp["features"])
         if s == "s4":
             base = []
             for p in raw_specs()["s1"]["poses"]:
@@ -147,16 +233,18 @@ def jig_specs():
 
 @functools.lru_cache(maxsize=None)
 def stacks():
-    return {s: C.evaluate_spec(params(), sp) for s, sp in jig_specs().items()}
+    return {s: C.evaluate_spec(params13(), sp) for s, sp in jig_specs().items()}
 
 
 def usable_form(row):
-    if row.get("kind") in ANNOT or not row.get("z_rule"):
+    if row.get("kind") in ANNOT or not row.get("z_rule") or row.get("_superseded"):
         return None
     if any(row.get(k) is not None for k in SEC):
         return "section"
     if row.get("plan_poly"):
         return "plan_poly"
+    if row.get("_design") and row.get("ends"):   # 12.3 (b): design strut between its ends, no plan form
+        return "ends"
     if row.get("place"):
         return "place_" + row["place"].get("footprint", "round")
     if row.get("depth") is not None and row.get("axis") in ("Z", None):
@@ -179,7 +267,7 @@ def source():
     out = {}
     for i, rows in rows_by_id().items():
         out[i] = None
-        if i in EXCLUDE:
+        if i in EXCLUDE or i in DELETE:
             continue
         for s, row in rows:
             f = usable_form(row)
@@ -200,7 +288,14 @@ def source_at(i, pose):
 
 @functools.lru_cache(maxsize=None)
 def all_ids():
-    return sorted({r["id"] for sp in raw_specs().values() for r in sp["features"]})
+    """Spec ids plus the ids that only design_12.3.yaml defines."""
+    return sorted({r["id"] for sp in raw_specs().values() for r in sp["features"]} | set(design_new_ids()))
+
+
+@functools.lru_cache(maxsize=None)
+def design_new_ids():
+    spec = {r["id"] for sp in raw_specs().values() for r in sp["features"]}
+    return tuple(sorted(d["id"] for d in design_rows() if d["id"] not in spec))
 
 
 def expected_form(i, pose):
@@ -215,6 +310,8 @@ def exp_rec(i, pose, sketch=None):
 def exp_box(rec, form):
     """Expected (x, y, z) intervals of a solid from its row's evaluate_spec record."""
     z = [rec["z_min"], rec["z_max"]]
+    if form == "ends":   # A4 / 12.3 (b): x and y exempt
+        return None, None, z
     if form == "plan_poly":
         return rec["plan_x"], rec["plan_y"], z
     if "place" in rec:
@@ -267,7 +364,7 @@ def test_t3d0_manifest():
     assert m["sentinel"] == SENTINEL, m.get("sentinel")
     assert re.fullmatch(r"[0-9a-f]{40}", m["head_sha"]), m["head_sha"]
     assert str(m["freecad_version"]).startswith("1.1"), m["freecad_version"]
-    assert m["unique_id_count"] == len(all_ids()) == 218
+    assert m["unique_id_count"] == len(all_ids()) == 218 + len(design_new_ids()), (m["unique_id_count"], len(all_ids()))
     assert list(m["poses"]) == list(POSES)
     want = {"params.yaml", "docs/sketches/proposed_params.yaml"} | {f"docs/sketches/{s}_spec.yaml" for s in ORDER} | \
            {RECORDS[s].relative_to(ROOT).as_posix() for s in ORDER}
@@ -286,10 +383,14 @@ def t3d1_id(d, i, nm=None, present=None):
     present = present if present is not None else {p: solids(d, p) for p in POSES}
     at = [p for p in POSES if i in present[p]]
     if source()[i] is None:
+        if i in DELETE and at:
+            return [f"{i}: deleted (Design Notes 26) but a solid at {at}"]
         if at:
             return [f"{i}: not modelled by rule 3 but a solid at {at}"]
         if not str(nm.get(i, {}).get("reason", "")).strip():
             return [f"{i}: no not_modelled row with a reason"]
+        if i in DELETE and not nm[i]["reason"].startswith("deleted"):
+            return [f"{i}: not_modelled reason {nm[i]['reason']!r}, want {DELETE[i]!r}"]
         if raw_kind(i) in ANNOT and not nm[i]["reason"].startswith("annotation"):
             return [f"{i}: annotation row reason {nm[i]['reason']!r}"]
         return []
@@ -340,13 +441,14 @@ def t3d2_id(d, pose, i):
     sol = solids(d, pose).get(i)
     src = source_at(i, pose)
     if src is None:
-        return [f"{i}: solid at {pose}, rule 6 says absent"] if sol else []
+        why = "deleted (Design Notes 26)" if i in DELETE else "rule 6 says absent"
+        return [f"{i}: solid at {pose}, {why}"] if sol else []
     if sol is None:
         return [f"{i}: no solid at {pose}"]
     s, f, row = src
     bad = []
     form = expected_form(i, pose)
-    lab = ("step7", None) if form == "base_part" else (s, REV[s])
+    lab = ("step7", None) if form == "base_part" else (s, DESIGN_REV if row.get("_design") else REV[s])
     if sol["form"] != form or (sol["source_sketch"], sol["revision"]) != lab:
         bad.append(f"{i} {pose}: form/source {sol['form']} {sol['source_sketch']} {sol['revision']}, want {form} {lab}")
     if not sol["is_valid"] or not sol["volume"] > 0:
@@ -363,6 +465,9 @@ def t3d2_id(d, pose, i):
             bad.append(f"{i} {pose}: Step 7 model off its S1 row by {off:.3f} and no step7 cross_sketch row")
         return bad
     ex, ey, ez = exp_box(exp_rec(i, pose), f)
+    if row.get("_design") and row.get("xy_box"):   # 12.3 (b): x/y box of a design row, params and stack names
+        nms = stacks()[s]["poses"][pose]["vars_z_A"]
+        ex, ey = ([C.eval_expr(e, params13(), nms) for e in ax] for ax in row["xy_box"])
     if worst(gz, ez) > TOL:
         bad.append(f"{i} {pose}: z {gz} vs {ez}")
     exempt = sol.get("xy_exempt") and sol.get("simplification") and (row.get("kind") in XY_EXEMPT_KINDS or i.startswith("liftmotor_"))
@@ -417,7 +522,7 @@ def expected_cross():
             if src is None:
                 continue
             for s, row in rows_by_id()[i]:
-                if s == src[0] or row.get("kind") in ANNOT:
+                if s == src[0] or row.get("kind") in ANNOT or row.get("_superseded"):
                     continue
                 a, b = exp_rec(i, p), exp_rec(i, p, s)
                 if a is None or b is None:
@@ -446,16 +551,19 @@ def views(pose):
     """sorted pair -> list of (view, class, g_min, source) from every spec neighbour entry at the pose.
     A3-3: at top_stop, entries flagged stop_overtravel govern their pair and its _a/_b counterparts (S6-6 by symmetry)."""
     idx, gov = {}, {}
+    dpairs = {tuple(sorted((d["id"], nb["id"]))) for d in design_rows() for nb in d.get("neighbours") or []}
     for s in ORDER:
         for row in jig_specs()[s]["features"]:
-            if not C.applies(row, pose):
+            if not C.applies(row, pose) or row["id"] in DELETE:
                 continue
             for nb in row.get("neighbours") or []:
-                if not C.applies(nb, pose) or nb.get("id") == row["id"]:
+                if not C.applies(nb, pose) or nb.get("id") == row["id"] or nb.get("id") in DELETE:
                     continue
                 pair = tuple(sorted((row["id"], nb["id"])))
+                if pair in dpairs and not nb.get("_design"):   # 12.3 (b): a design entry governs its pair
+                    continue
                 g = nb.get("g_min")
-                g = float(g) if isinstance(g, (int, float)) else (C.eval_expr(g, params(), {}) if g is not None else None)
+                g = float(g) if isinstance(g, (int, float)) else (C.eval_expr(g, params13(), {}) if g is not None else None)
                 e = idx.setdefault(pair, [])
                 e.append((s, nb["class"], g, str(nb.get("source", "")).lower()))
                 if nb.get("stop_overtravel"):
@@ -503,7 +611,7 @@ def expected_class(pose, a, b):
 @functools.lru_cache(maxsize=None)
 def pitch_want():
     c = raw_specs()["s2"]["s2_checks"]["S2-3"]
-    return set(c["pinions"]), C.eval_expr(c["pitch_r"], params(), {})
+    return set(c["pinions"]), C.eval_expr(c["pitch_r"], params13(), {})
 
 
 def verdict(cls, g, r):
@@ -548,7 +656,7 @@ def artefact_ok(a, b, r, by_id):
 
 @functools.lru_cache(maxsize=None)
 def vd_want():
-    return {k: C.eval_expr(v, params(), {}) for k, v in VIEW_DISAGREE.items()}
+    return {k: C.eval_expr(v, params13(), {}) for k, v in VIEW_DISAGREE.items()}
 
 
 def _gap(b1, b2):
@@ -560,11 +668,13 @@ def t3d3_failures(d, pose):
     sols = list(by_id.values())
     cl = jload(d / f"clash_{pose}.json")
     rows = {tuple(sorted(r["pair"])): r for r in cl["rows"]}
-    bad, n = [], 0
+    bad, n = [f"{pose} {i}: deleted (Design Notes 26), solid present" for i in by_id if i in DELETE], 0
     for x in range(len(sols)):
         for y in range(x + 1, len(sols)):
             a, b = sols[x], sols[y]
             n += 1
+            if a["id"] in DELETE or b["id"] in DELETE:
+                continue
             cls, g, vw = expected_class(pose, a, b)
             pair = tuple(sorted((a["id"], b["id"])))
             r = rows.get(pair)
@@ -623,7 +733,7 @@ def test_t3d3_report():
 def test_t3d4_echo(pose):
     sols = solids(OUT, pose)
     real = [s for s in sols.values() if s["form"] != "assumed_envelope"]
-    P, bad = params(), []
+    P, bad = params13(), []
     if abs(P.get("frame_upper.top_tie_z") - ECHO["tie_underside_z_A"]) > TOL or             abs(C.to_shop_floor(ECHO["tie_underside_z_A"], P) - ECHO["tie_underside_z_S"]) > TOL:
         bad.append("params frame_upper.top_tie_z / datum offset no longer echo 1987.40 z_A = 2047.40 z_S")
     tie = sols.get("top_tie_plate")
@@ -714,7 +824,8 @@ def test_control_move_part():
     base, ctl = _pair_row(OUT, pose, pair), _pair_row(d, pose, pair)
     assert base is None or base["verdict"] != "finding", f"baseline already a finding: {base}"
     assert ctl is not None and ctl["verdict"] == "finding", f"T3D-3 did not fire on {pair}: {ctl}"
-    assert not t3d3_failures(d, pose), "control clash matrix inconsistent"
+    bad = t3d3_failures(d, pose)
+    assert not bad, f"control clash matrix inconsistent: {bad[:5]}"
 
 
 def test_control_push_c():
@@ -725,3 +836,547 @@ def test_control_push_c():
     base, ctl = _pair_row(OUT, pose, pair), _pair_row(d, pose, pair)
     assert base is not None and base["verdict"] == "ok", f"baseline C pair not ok: {base}"
     assert ctl is not None and ctl["verdict"] == "finding" and ctl["volume"] > V_MIN, f"T3D-3 did not fire on {pair}: {ctl}"
+
+
+# ================================================================ Step 12.3: T12.3-1 to T12.3-5 (step12.3_test_plan.md)
+# Each check is a failure function over loaded data plus one test; each has a control that perturbs the real data
+# (in-test) or a control build (strut_od_wrong). Expected sets come from the specs, params and the 12.3 inputs here.
+
+EFFECTS_HEAD = "## Deletion effects"              # step12.3_systems_engineer.md
+STIFF_HEAD = "## Stiffness and drift"             # step12.3_hanger_design.md
+ACCEPT_HEAD = "## Requirement and acceptance"     # step12.3_hanger_design.md (orchestrator fills it at the gate)
+CHANGES_HEAD = "## Changes from run 7"            # clash_report.md
+FINDING_HEADS = ("## Geometry findings", "## Build-artefact findings")
+PLACE_HEAD = "## Placeholders"                    # placeholders.md
+DEL_PATTERN = {"base_plate": r"\bbase_plate\b|(?<![\w.])base\.[a-z_]+", "gear_guard": r"\bgear_guard_[123]\b"}
+GUARDS = ("gear_guard_1", "gear_guard_2", "gear_guard_3")
+
+
+def md_section(txt, head):
+    if head not in txt:
+        return None
+    return txt.split(head, 1)[1].split("\n## ", 1)[0]
+
+
+def md_rows(section):
+    """Data rows (cell lists) of the first table in a section; header and separator dropped."""
+    rows, sep = [], False
+    for line in (section or "").splitlines():
+        s = line.strip()
+        if not s.startswith("|"):
+            if rows:
+                break
+            continue
+        cells = [c.strip() for c in s.strip("|").split("|")]
+        if all(re.fullmatch(r":?-{3,}:?", c) for c in cells if c):
+            sep = True
+            continue
+        if sep:
+            rows.append(cells)
+    return rows
+
+
+def ticks(cell):
+    return re.findall(r"`([^`]+)`", cell)
+
+
+def text(path):
+    return need(path).read_text(encoding="utf-8")
+
+
+def close(a, b, rel=REL):
+    return abs(a - b) <= rel * max(abs(b), 1e-12)
+
+
+def num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+@functools.lru_cache(maxsize=None)
+def effects_set(kind):
+    """Refs a deletion touches, from the five specs: `s:row` (row body names the id or reads base.*),
+    `s:row>deleted` (neighbour entry naming a deleted id), `s:@section` (non-feature section; status excluded)."""
+    pat, dead = re.compile(DEL_PATTERN[kind]), {"base_plate"} if kind == "base_plate" else set(GUARDS)
+    out = set()
+    for s in ORDER:
+        for k, v in raw_specs()[s].items():
+            if k == "status":
+                continue
+            if k != "features":
+                if pat.search(json.dumps(v, default=str)):
+                    out.add(f"{s}:@{k}")
+                continue
+            for r in v:
+                if pat.search(json.dumps({a: b for a, b in r.items() if a != "neighbours"}, default=str)):
+                    out.add(f"{s}:{r['id']}")
+                out |= {f"{s}:{r['id']}>{nb['id']}" for nb in r.get("neighbours") or [] if nb.get("id") in dead}
+    return frozenset(out)
+
+
+def effects_refs(txt):
+    sec = md_section(txt, EFFECTS_HEAD)
+    return None if sec is None else {t for r in md_rows(sec) for t in ticks(r[0])}
+
+
+def keys_changed(ovl):
+    P = params()
+    return sorted(k for k, v in ovl.items() if not P.has(k) or P.get(k) != v.get("value"))
+
+
+def build_state(d):
+    return {"present": {p: dict(solids(d, p)) for p in POSES},
+            "nm": {r["id"]: r for r in jload(d / "not_modelled.json")["rows"]},
+            "nm_md": text(d.parent / "not_modelled.md") if d == OUT else "",
+            "clash": {p: {tuple(sorted(r["pair"])): r for r in jload(d / f"clash_{p}.json")["rows"]} for p in POSES}}
+
+
+# ---------------------------------------------------------------- T12.3-1 base plate, T12.3-2 gear guards
+
+def deletion_failures(ids, st, refs, want_refs):
+    bad = []
+    for i in ids:
+        at = [p for p in POSES if i in st["present"][p]]
+        if at:
+            bad.append(f"{i}: deleted (Design Notes 26), solid at {at}")
+        r = st["nm"].get(i)
+        if r is None or r.get("reason") != DELETE[i]:
+            bad.append(f"{i}: not_modelled reason {r and r.get('reason')!r}, want {DELETE[i]!r}")
+    sec = md_section(st["nm_md"], DELETED_HEAD)
+    if sec is None:
+        bad.append(f"not_modelled.md has no '{DELETED_HEAD}' section")
+    else:
+        bad += [f"{i}: not under '{DELETED_HEAD}' in not_modelled.md" for i in ids if not re.search(rf"\b{i}\b", sec)]
+    if refs is None:
+        bad.append(f"MISSING '{EFFECTS_HEAD}' table in {SE_MD.name}")
+    else:
+        miss = sorted(want_refs - refs)
+        if miss:
+            bad.append(f"effects table lacks {len(miss)} of {len(want_refs)} refs: {miss[:12]}")
+    return bad
+
+
+def seat_failures(seat, st, refs, changed):
+    """R-a, either ruling: receiver_seat.option A, B or C recorded; seat_id a solid at every pose with receiver_shoulder
+    C / ok on it; A: seat_id a design row of role receiver_seat; B: every moved base/icd/jig/frame_upper key as key:<k>."""
+    opt = (seat or {}).get("option")
+    if opt not in SEAT_OPTIONS:
+        return [f"R-a unruled: design_12.3.yaml receiver_seat.option {opt!r}, want one of {SEAT_OPTIONS} (sub-step 3 gate)"]
+    bad = [f"receiver_seat.{k} empty" for k in ("seat_id", "ruled_by", "date", "source") if not seat.get(k)]
+    sid = seat.get("seat_id")
+    for p in POSES:
+        if sid not in st["present"][p]:
+            bad.append(f"{p}: seat {sid} not a solid")
+            continue
+        r = st["clash"][p].get(tuple(sorted(("receiver_shoulder", sid))))
+        if r is None or r["class"] != "C" or r["verdict"] != "ok":
+            bad.append(f"{p}: receiver_shoulder / {sid} not seated (row {r and (r['class'], r['verdict'])}), want C ok")
+    if opt == "A" and not any(d["id"] == sid and d.get("role") == "receiver_seat" for d in design_rows()):
+        bad.append(f"option A: {sid} is not a design row of role receiver_seat")
+    if opt == "B":
+        bad += [f"option B: moved key {k} has no key:{k} row in the effects table" for k in changed
+                if k.startswith(B_KEY_PREFIX) and f"key:{k}" not in (refs or set())]
+    return bad
+
+
+def foot_failures(st):
+    bad = []
+    for p in POSES:
+        bf = st["present"][p].get("base_frame")
+        for f in FOOT_PLATES:
+            fp = st["present"][p].get(f)
+            if bf is None or fp is None or abs(fp["bbox"][2] - bf["bbox"][5]) > TOL:
+                bad.append(f"{p} {f}: z_min {fp and fp['bbox'][2]} not on the base_frame top {bf and bf['bbox'][5]}")
+    return bad
+
+
+def t1231_failures(st, refs, seat, changed):
+    return (deletion_failures(("base_plate",), st, refs, effects_set("base_plate"))
+            + seat_failures(seat, st, refs, changed) + foot_failures(st))
+
+
+def t1232_failures(st, refs):
+    return deletion_failures(GUARDS, st, refs, effects_set("gear_guard"))
+
+
+def t1231_inputs():
+    refs = effects_refs(text(SE_MD))
+    need(DESIGN)
+    return build_state(OUT), refs, design().get("receiver_seat"), keys_changed(overlay13())
+
+
+def test_t1231_base_plate():
+    bad = t1231_failures(*t1231_inputs())
+    assert not bad, f"T12.3-1: {len(bad)}: {bad[:10]}"
+
+
+def test_t1232_gear_guards():
+    bad = t1232_failures(build_state(OUT), effects_refs(text(SE_MD)))
+    assert not bad, f"T12.3-2: {len(bad)}: {bad[:10]}"
+
+
+def _restore(st, i):
+    st = copy.deepcopy(st)
+    any_sol = next(iter(st["present"][CONTROL_POSE].values()))
+    st["present"][CONTROL_POSE][i] = {**any_sol, "id": i}
+    return st
+
+
+def test_control_restore_base_plate():
+    st, refs, seat, changed = t1231_inputs()
+    base = t1231_failures(st, refs, seat, changed)
+    got = [b for b in t1231_failures(_restore(st, "base_plate"), refs, seat, changed) if b not in base]
+    assert any(b.startswith("base_plate: deleted") for b in got), f"T12.3-1 did not fire on a restored base_plate: {got}"
+
+
+def test_control_restore_gear_guard():
+    st, refs = build_state(OUT), effects_refs(text(SE_MD))
+    base = t1232_failures(st, refs)
+    got = [b for b in t1232_failures(_restore(st, "gear_guard_2"), refs) if b not in base]
+    assert any(b.startswith("gear_guard_2: deleted") for b in got), f"T12.3-2 did not fire on a restored gear_guard_2: {got}"
+
+
+# ---------------------------------------------------------------- T12.3-3 hanger design (overlay, design file, gate)
+
+def stiffness_table(txt):
+    sec = md_section(txt, STIFF_HEAD)
+    if sec is None:
+        return None
+    out = {}
+    for r in md_rows(sec):
+        case = r[0].strip("` *").lower()
+        if case in ("no ring", "ring"):
+            m = re.search(r"[-+]?\d+(?:\.\d+)?", r[1]) if len(r) > 1 else None
+            out[case] = float(m.group()) if m else None
+    return out
+
+
+def _refs_key(expr, key):
+    return re.search(rf"(?<![\w.]){re.escape(key)}(?!\w)", str(expr)) is not None
+
+
+def t1233_failures(ovl, hd):
+    bad = []
+    for k, leaf in ovl.items():
+        miss = [f for f in ("value", "unit", "source", "status") if f not in leaf]
+        if miss:
+            bad.append(f"{k}: leaf lacks {miss}")
+        elif leaf["status"] not in STATUSES or not str(leaf["source"]).strip():
+            bad.append(f"{k}: status {leaf['status']!r} or empty source")
+    bad += [f"overlay lacks {k}" for k in OVL_REQUIRED if k not in ovl]
+    if any(b.startswith("overlay lacks") for b in bad):
+        return bad
+    bad += [f"{k}: {ovl[k]['value']} vs {v} (Detail 12.3 item 3)" for k, v in PIPE.items()
+            if not num(ovl[k]["value"]) or abs(ovl[k]["value"] - v) > TOL]
+    if STEEL_RHO in str(ovl["hanger.mass"].get("expr", "")):
+        bad.append("hanger.mass expr still carries the steel density literal")
+    P = layered(ovl)
+
+    def ev(expr, k):
+        try:
+            return C.eval_expr(expr, P, {})
+        except Exception as e:  # noqa: BLE001
+            bad.append(f"{k}: expr does not evaluate ({e})")
+            return None
+    for k, leaf in ovl.items():
+        if leaf.get("expr") and num(leaf.get("value")):
+            v = ev(leaf["expr"], k)
+            if v is not None and not close(v, leaf["value"]):
+                bad.append(f"{k}: value {leaf['value']} vs expr {v:.6g} under the 12.3 layer")
+    for k, leaf in params().leaves.items():   # derived keys downstream of an overlay key: stale unless re-set
+        if k in ovl or not isinstance(leaf, dict) or not leaf.get("expr") or not any(_refs_key(leaf["expr"], o) for o in ovl):
+            continue
+        v = ev(leaf["expr"], k)
+        if v is not None and num(P.get(k)) and not close(v, P.get(k)):
+            bad.append(f"{k}: stale under the 12.3 overlay (stored {P.get(k)}, expr {v:.6g}); set it in the overlay")
+    for k in ("hanger.stiffness_lateral", "hanger.stiffness_lateral_ring"):
+        miss = [t for t in K_TERMS if not _refs_key(ovl[k].get("expr", ""), t)]
+        if miss:
+            bad.append(f"{k}: expr does not read {miss}")
+    fitted = ovl["hanger.ring_fitted"]["value"]
+    if not isinstance(fitted, bool):
+        bad.append(f"hanger.ring_fitted {fitted!r}, want true or false")
+    tab = stiffness_table(hd)
+    stated = None
+    if tab is None:
+        bad.append(f"MISSING '{STIFF_HEAD}' table in {HD_MD.name}")
+    else:
+        for case, k in (("no ring", "hanger.stiffness_lateral"), ("ring", "hanger.stiffness_lateral_ring")):
+            v = ev(ovl[k].get("expr", ovl[k]["value"]), k)
+            if tab.get(case) is None:
+                bad.append(f"stiffness table has no '{case}' row with a number")
+            elif v is not None and not close(v, tab[case]):
+                bad.append(f"{k}: recomputed {v:.4g} N/um vs design file '{case}' {tab[case]} (1 %)")
+        stated = tab.get("ring" if fitted is True else "no ring")
+        smin = ovl["stabilizer.stiffness_min"]["value"]
+        if stated is not None and num(smin) and smin > stated * (1 + 1e-9):
+            bad.append(f"stabilizer.stiffness_min {smin} > stated stiffness {stated} N/um")
+    m = ACCEPT_RE.search(md_section(hd, ACCEPT_HEAD) or "")
+    if m is None:
+        bad.append(f"no human acceptance line under '{ACCEPT_HEAD}' in {HD_MD.name} (sub-step 3 gate)")
+    else:
+        k_acc, ring_acc, req = float(m.group(2)), m.group(4), float(m.group(5))
+        if stated is not None and not close(k_acc, stated):
+            bad.append(f"accepted stiffness {k_acc} vs stated {stated}")
+        if (ring_acc == "fitted") is not (fitted is True):
+            bad.append(f"accepted ring {ring_acc} vs hanger.ring_fitted {fitted}")
+        if num(ovl["stabilizer.stiffness_min"]["value"]) and not close(req, ovl["stabilizer.stiffness_min"]["value"]):
+            bad.append(f"accepted requirement {req} vs stabilizer.stiffness_min {ovl['stabilizer.stiffness_min']['value']}")
+    return bad
+
+
+def t1233_inputs():
+    need(OVL13)
+    return overlay13(), text(HD_MD)
+
+
+def test_t1233_hanger_design():
+    bad = t1233_failures(*t1233_inputs())
+    assert not bad, f"T12.3-3: {len(bad)}: {bad[:10]}"
+
+
+def test_control_overlay_stale():
+    """hanger.stiffness_joints doubled with nothing else re-set: the stiffness recompute must fire."""
+    ovl, hd = t1233_inputs()
+    bad_ovl = copy.deepcopy(ovl)
+    bad_ovl["hanger.stiffness_joints"]["value"] = bad_ovl["hanger.stiffness_joints"]["value"] * 2
+    base = t1233_failures(ovl, hd)
+    got = [b for b in t1233_failures(bad_ovl, hd) if b not in base]
+    assert any(b.startswith("hanger.stiffness_lateral") for b in got), f"T12.3-3 did not fire on a stale overlay: {got}"
+
+
+# ---------------------------------------------------------------- T12.3-4 rebuild (with T3D-0 to T3D-5 above)
+
+@functools.lru_cache(maxsize=None)
+def hanger_ids():
+    return tuple(sorted({r["id"] for sp in raw_specs().values() for r in sp["features"] if re.fullmatch(r"hanger_\d+_\d+", r["id"])}))
+
+
+def node_names():
+    P = params13()
+    return sorted([f"top_{int(a)}" for a in P.get("pinion.angle")] + [f"bottom_{int(a)}" for a in P.get("stabilizer.roller_angle")])
+
+
+def _git_show(rel):
+    import subprocess
+    r = subprocess.run(["git", "show", f"{RUN7_COMMIT}:{rel}"], cwd=ROOT, capture_output=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def test_t1234_layer_and_baseline():
+    """Manifest names the 12.3 overlay (sha, keys changed, computed here) and design file; out_run7 is run 7."""
+    need(OVL13), need(DESIGN)
+    m = jload(OUT / "manifest.json")
+    bad = []
+    for fld, path in (("overlay_12_3", OVL13), ("design_12_3", DESIGN)):
+        got = m.get(fld) or {}
+        if got.get("path") != path.relative_to(ROOT).as_posix() or got.get("sha256") != L.sha256(path):
+            bad.append(f"manifest {fld} {got.get('path')} {got.get('sha256')}, want {path.relative_to(ROOT).as_posix()} {L.sha256(path)}")
+    if sorted((m.get("overlay_12_3") or {}).get("keys_changed") or []) != keys_changed(overlay13()):
+        bad.append(f"manifest overlay_12_3.keys_changed != {keys_changed(overlay13())}")
+    for p in POSES:
+        for f in (f"clash_{p}.json", f"solids_{p}.json"):
+            want = _git_show(f"research/quinn/sketch3d/out/{f}")
+            got = (OUT7 / f).read_bytes() if (OUT7 / f).is_file() else None
+            if got is None:
+                bad.append(f"MISSING out_run7/{f}")
+            elif want is None or got.replace(b"\r\n", b"\n") != want.replace(b"\r\n", b"\n"):
+                bad.append(f"out_run7/{f} differs from {RUN7_COMMIT}")
+    assert not bad, f"T12.3-4 layer: {bad[:10]}"
+
+
+def t1234_new_failures(present, ovl):
+    bad, by = [], {}
+    for d in design_rows():
+        if d.get("role") not in ROLES:
+            bad.append(f"{d['id']}: role {d.get('role')!r}")
+        by.setdefault(d.get("role"), []).append(d)
+    struts = sorted(d["id"] for d in by.get("strut", []))
+    if struts != list(hanger_ids()):
+        bad.append(f"strut rows {struts}, want the six spec ids {list(hanger_ids())}")
+    ns = node_names()
+    if sorted(d.get("node") for d in by.get("y_end", [])) != ns:
+        bad.append(f"y_end nodes {sorted(str(d.get('node')) for d in by.get('y_end', []))}, want one at each of {ns}")
+    bn = {d.get("node") for d in by.get("node_bolt", [])}
+    if not set(ns) <= bn or not bn <= set(ns):
+        bad.append(f"node_bolt nodes {sorted(map(str, bn))}, want each of {ns} (R-b: hanger node bolts only)")
+    fitted = (ovl.get("hanger.ring_fitted") or {}).get("value")
+    if bool(by.get("mid_ring")) is not (fitted is True):
+        bad.append(f"mid_ring rows {len(by.get('mid_ring', []))} with hanger.ring_fitted {fitted}")
+    hp = [p for p in POSES if source_at(hanger_ids()[0], p)]
+    for d in by.get("strut", []) + by.get("y_end", []) + by.get("node_bolt", []) + by.get("mid_ring", []):
+        at = [p for p in POSES if d["id"] in present[p]]
+        if at != hp:
+            bad.append(f"{d['id']}: solid at {at}, hanger poses {hp}")
+        bad += [f"{d['id']} {p}: is_valid {present[p][d['id']]['is_valid']} volume {present[p][d['id']]['volume']}"
+                for p in at if not (present[p][d["id"]]["is_valid"] and present[p][d["id"]]["volume"] > 0)]
+    return bad
+
+
+def test_t1234_new_solids():
+    need(DESIGN), need(OVL13)
+    bad = t1234_new_failures({p: solids(OUT, p) for p in POSES}, overlay13())
+    assert not bad, f"T12.3-4 new solids: {len(bad)}: {bad[:10]}"
+
+
+def strut_fit(sol, u):
+    """Square-cut tube on unit axis u: bbox extent e_k = L |u_k| + D sqrt(1 - u_k^2). Least squares for L, D over x, y, z;
+    bore from the volume pi / 4 (D^2 - d^2) L. Returns L, D, wall, worst residual."""
+    e = [sol["bbox"][k + 3] - sol["bbox"][k] for k in range(3)]
+    a = [abs(c) for c in u]
+    b = [math.sqrt(max(0.0, 1 - c * c)) for c in u]
+    saa, sbb, sab = sum(x * x for x in a), sum(x * x for x in b), sum(x * y for x, y in zip(a, b))
+    sae, sbe = sum(x * y for x, y in zip(a, e)), sum(x * y for x, y in zip(b, e))
+    det = saa * sbb - sab * sab
+    Ln, D = (sae * sbb - sbe * sab) / det, (saa * sbe - sab * sae) / det
+    res = max(abs(Ln * x + D * y - z) for x, y, z in zip(a, b, e))
+    inner = D * D - 4 * sol["volume"] / (math.pi * Ln) if Ln > 0 else -1
+    return Ln, D, ((D - math.sqrt(inner)) / 2 if inner > 0 else None), res
+
+
+def strut_axis(i, pose):
+    s, _, row = source_at(i, pose)
+    nms = stacks()[s]["poses"][pose]["vars_z_A"]
+    top = [C.eval_expr(e, params13(), nms) for e in row["ends"]["top"]]
+    bot = [C.eval_expr(e, params13(), nms) for e in row["ends"]["bottom"]]
+    v = [top[k] - bot[k] for k in range(3)]
+    n = math.sqrt(sum(c * c for c in v))
+    return [c / n for c in v]
+
+
+def t1234_strut_failures(d, pose):
+    od, wall = params13().get("hanger.strut_od"), params13().get("hanger.strut_wall")
+    sols, bad = solids(d, pose), []
+    for i in hanger_ids():
+        src = source_at(i, pose)
+        if src is None:
+            continue
+        if not src[2].get("_design") or not src[2].get("ends"):
+            bad.append(f"{i} {pose}: source row is not a design row with ends")
+            continue
+        if i not in sols:
+            bad.append(f"{i} {pose}: no solid")
+            continue
+        _, D, w, res = strut_fit(sols[i], strut_axis(i, pose))
+        if res > FUZZ or abs(D - od) > FUZZ:
+            bad.append(f"{i} {pose}: OD {D:.3f} (fit residual {res:.3f}), want hanger.strut_od {od}")
+        elif w is None or abs(w - wall) > FUZZ:
+            bad.append(f"{i} {pose}: wall {w}, want hanger.strut_wall {wall}")
+    return bad
+
+
+def test_t1234_struts():
+    need(DESIGN), need(OVL13)
+    bad = [b for p in POSES for b in t1234_strut_failures(OUT, p)]
+    assert not bad, f"T12.3-4 struts: {len(bad)}: {bad[:10]}"
+
+
+def expected_changes():
+    old = {p: {tuple(sorted(r["pair"])): r for r in jload(OUT7 / f"clash_{p}.json")["rows"]} for p in POSES}
+    new = {p: {tuple(sorted(r["pair"])): r for r in jload(OUT / f"clash_{p}.json")["rows"]} for p in POSES}
+    out = set()
+    for p in POSES:
+        out |= {(p, " / ".join(k), "removed") for k in old[p].keys() - new[p].keys()}
+        out |= {(p, " / ".join(k), "added") for k in new[p].keys() - old[p].keys()}
+        out |= {(p, " / ".join(k), "changed") for k in old[p].keys() & new[p].keys()
+                if any(old[p][k].get(f) != new[p][k].get(f) for f in ("class", "verdict", "tag"))}
+    return out
+
+
+def changes_table(txt):
+    """| Poses (all or a comma list) | Pair a / b | Change (added, removed, changed) | Run 7 | Rebuild | Note |"""
+    got, bad = set(), []
+    for r in md_rows(md_section(txt, CHANGES_HEAD)):
+        if len(r) < 6 or not "|".join(r[5:]).strip():
+            bad.append(f"change row without a note: {r[:3]}")
+            continue
+        poses = POSES if r[0].strip("` ") == "all" else [x.strip("` ") for x in r[0].split(",")]
+        pair = " / ".join(sorted(x.strip("` ") for x in r[1].split("/")))
+        got |= {(p, pair, r[2].strip("` ")) for p in poses}
+    return got, bad
+
+
+def test_t1234_changes_from_run7():
+    txt = text(OUT.parent / "clash_report.md")
+    assert CHANGES_HEAD in txt, f"clash_report.md has no '{CHANGES_HEAD}' table"
+    got, bad = changes_table(txt)
+    want = expected_changes()
+    miss, extra = sorted(want - got), sorted(got - want)
+    assert not (bad or miss or extra), f"T12.3-4 changes: {len(miss)} missing {miss[:8]}; {len(extra)} extra {extra[:8]}; {bad[:4]}"
+
+
+def finding_note_failures(txt):
+    """Notes rule (12.2 lesson): each finding row's Note says what it is and names its owner ('Owner: ...')."""
+    bad = []
+    for h in FINDING_HEADS:
+        sec = md_section(txt, h)
+        if sec is None:
+            bad.append(f"clash_report.md has no '{h}' section")
+            continue
+        bad += [f"{r[0]} {r[1]}: note without 'Owner: '" for r in md_rows(sec)
+                if len(r) < 10 or not re.search(r"Owner: \S", "|".join(r[9:]))]
+    return bad
+
+
+def test_t1234_report_notes():
+    bad = finding_note_failures(text(OUT.parent / "clash_report.md"))
+    assert not bad, f"T12.3-4 notes: {len(bad)}: {bad[:10]}"
+
+
+def test_control_strut_od_wrong():
+    d, t = control("strut_od_wrong")
+    assert t["pose"] == CONTROL_POSE and t["id"] in hanger_ids() and abs(t["d_od"]) == 2.0, t
+    assert not [b for b in t1234_strut_failures(OUT, t["pose"]) if b.startswith(t["id"] + " ")], "baseline strut already fails"
+    got = t1234_strut_failures(d, t["pose"])
+    assert any(b.startswith(f"{t['id']} {t['pose']}: OD") for b in got), f"T12.3-4 did not fire on {t['id']}: {got}"
+    assert not [b for b in got if not b.startswith(t["id"] + " ")], f"control moved other struts: {got}"
+
+
+# ---------------------------------------------------------------- T12.3-5 placeholders
+
+def placeholder_want(present):
+    """ids whose solid (any pose) has form assumed_envelope or base_part, or a simplification (copies through copy_of)."""
+    want = {}
+    for p in POSES:
+        for i, s in present[p].items():
+            r = _resolve(s, present[p])
+            if r["form"] in ("assumed_envelope", "base_part") or r.get("simplification"):
+                want[i] = {i, s.get("copy_of")} - {None}
+    return want
+
+
+def placeholder_rows(txt):
+    """| Id | What it is | Owner | Proposed step |; Id cell holds one or more `id` tokens."""
+    rows = {}
+    for r in md_rows(md_section(txt, PLACE_HEAD)):
+        for i in ticks(r[0]) or [r[0]]:
+            rows[i] = r
+    return rows
+
+
+def t1235_failures(want, rows):
+    bad = []
+    for i, alias in sorted(want.items()):
+        hit = [rows[a] for a in alias if a in rows]
+        if not hit:
+            bad.append(f"{i}: no placeholders.md row")
+        elif not all(len(r) >= 4 and all(c.strip() for c in r[1:4]) for r in hit):
+            bad.append(f"{i}: row lacks what / owner / step")
+    return bad
+
+
+def t1235_inputs():
+    txt = text(PLACEHOLDERS)
+    assert PLACE_HEAD in txt, f"placeholders.md has no '{PLACE_HEAD}' table"
+    return placeholder_want({p: solids(OUT, p) for p in POSES}), placeholder_rows(txt)
+
+
+def test_t1235_placeholders():
+    bad = t1235_failures(*t1235_inputs())
+    assert not bad, f"T12.3-5: {len(bad)}: {bad[:10]}"
+
+
+def test_control_drop_placeholder():
+    want, rows = t1235_inputs()
+    i = sorted(want)[0]
+    cut = {k: v for k, v in rows.items() if k not in want[i]}
+    assert any(b.startswith(f"{i}:") for b in t1235_failures(want, cut)), f"T12.3-5 did not fire on a dropped {i}"
