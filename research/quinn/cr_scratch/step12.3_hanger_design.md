@@ -164,7 +164,14 @@ Deleted with the triangle hanger: PVC pipe, printed Ys and their M8 node sets (2
 
 ## Requirement and acceptance
 
-The gate fills this section.
+Gate ruling (human, 2026-12-06, "yes accept it"):
+1. Bracket split a = 0 (lift carriage on the run-7 ring ear), b = 600 nominal (stabilizer carriage above the stabilizer); 300/300 rejected (317 stroke).
+2. Design stroke 600; capture_end tip z_A 184.84 -> 359.84; core capture lost 175.0 (650 -> 475). `pending_stroke_keys` (`stop.height_z`, `upper.travel_max`, `stop.height_range`) applied.
+3. Stabilizer carriage takes two HGH15CA blocks in tandem (9 blocks; one more to buy), b about 630. Requirement stabilizer.stiffness_min 0.143 N/um gates both paths; the single-block 0.117 above is superseded.
+4. The three stabilizer node blocks are deleted.
+5. Vertical link: 3 x M8 rods as section 5.
+
+The sub-step 4 build models the two-block carriage, updates the `## Frame-path stiffness (R1)` table and writes the formatted acceptance line below from that table. Acceptance holds if both paths are >= 0.143; if the stabilizer path is below 0.143, the build stops and reports.
 
 # Rejected option (triangle hanger)
 
