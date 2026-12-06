@@ -1,0 +1,6 @@
+{
+ "control": "drop_row",
+ "target": {
+  "id": "collar"
+ }
+}

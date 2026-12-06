@@ -1,0 +1,16 @@
+{
+ "control": "move_part",
+ "target": {
+  "pair": [
+   "frame_upper_c",
+   "loadcell_c"
+  ],
+  "pose": "capture_end",
+  "translate": [
+   -3.9999999999999716,
+   0.0,
+   0.0
+  ],
+  "baseline_dist": 1.9999999999999964
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "control": "shift_band",
+ "target": {
+  "id": "collar",
+  "pose": "capture_end",
+  "dz": 1.0
+ }
+}

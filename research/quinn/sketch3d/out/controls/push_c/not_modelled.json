@@ -1,0 +1,180 @@
+{
+ "rows": [
+  {
+   "id": "base_key_pockets",
+   "reason": "annotation (kind line, s2)"
+  },
+  {
+   "id": "base_pin_pocket",
+   "reason": "annotation (kind line, s2)"
+  },
+  {
+   "id": "base_slots",
+   "reason": "annotation (kind line, s2)"
+  },
+  {
+   "id": "base_spigot_hole",
+   "reason": "annotation (kind line, s2)"
+  },
+  {
+   "id": "bore_ceiling",
+   "reason": "annotation (kind line, s1)"
+  },
+  {
+   "id": "callout_cutter_joint",
+   "reason": "annotation (kind callout, s6)"
+  },
+  {
+   "id": "callout_hanger",
+   "reason": "annotation (kind callout, s6)"
+  },
+  {
+   "id": "callout_iris",
+   "reason": "annotation (kind callout, s6)"
+  },
+  {
+   "id": "collet_105",
+   "reason": "s4: section row applies at no jig pose (poses ['__absent__'])"
+  },
+  {
+   "id": "collet_axis",
+   "reason": "annotation (kind arrow, s2)"
+  },
+  {
+   "id": "core_seat_105",
+   "reason": "s4: section row applies at no jig pose (poses ['__absent__'])"
+  },
+  {
+   "id": "drill_axis",
+   "reason": "annotation (kind line, s6)"
+  },
+  {
+   "id": "drill_tube_stub",
+   "reason": "S4 figure crop (cut line at z_A 330), not a part extent"
+  },
+  {
+   "id": "floor",
+   "reason": "annotation (kind line, s4)"
+  },
+  {
+   "id": "foot_bolt_a",
+   "reason": "fastener (Detail 12.2 rule 4)"
+  },
+  {
+   "id": "foot_bolt_b",
+   "reason": "fastener (Detail 12.2 rule 4)"
+  },
+  {
+   "id": "foot_bolt_c",
+   "reason": "fastener (Detail 12.2 rule 4)"
+  },
+  {
+   "id": "height_target",
+   "reason": "annotation (kind line, s1)"
+  },
+  {
+   "id": "hold_callout",
+   "reason": "annotation (kind callout, s3)"
+  },
+  {
+   "id": "keepout",
+   "reason": "annotation (kind line, s3)"
+  },
+  {
+   "id": "line_kerf",
+   "reason": "annotation (kind line, s4)"
+  },
+  {
+   "id": "line_min_core",
+   "reason": "annotation (kind line, s4)"
+  },
+  {
+   "id": "line_stop",
+   "reason": "annotation (kind line, s4)"
+  },
+  {
+   "id": "liner",
+   "reason": "s4: section row applies at no jig pose (poses ['__absent__'])"
+  },
+  {
+   "id": "load_comp_c",
+   "reason": "annotation (kind arrow, s3)"
+  },
+  {
+   "id": "load_stall_down",
+   "reason": "annotation (kind arrow, s3)"
+  },
+  {
+   "id": "load_tension_c",
+   "reason": "annotation (kind arrow, s3)"
+  },
+  {
+   "id": "nut_station_park",
+   "reason": "annotation (kind line, s3)"
+  },
+  {
+   "id": "nut_station_start",
+   "reason": "annotation (kind line, s3)"
+  },
+  {
+   "id": "operator_sector",
+   "reason": "s2: no z_rule"
+  },
+  {
+   "id": "pinion_axis_a",
+   "reason": "annotation (kind line, s2)"
+  },
+  {
+   "id": "pinion_axis_b",
+   "reason": "annotation (kind line, s2)"
+  },
+  {
+   "id": "pinion_axis_c",
+   "reason": "annotation (kind line, s3)"
+  },
+  {
+   "id": "plan_axes",
+   "reason": "annotation (kind line, s3)"
+  },
+  {
+   "id": "plane_cc",
+   "reason": "annotation (kind line, s6)"
+  },
+  {
+   "id": "ring_ref",
+   "reason": "annotation (kind line, s3)"
+  },
+  {
+   "id": "section_line",
+   "reason": "annotation (kind line, s3)"
+  },
+  {
+   "id": "sightline_f6",
+   "reason": "annotation (kind line, s2)"
+  },
+  {
+   "id": "slot_line_c",
+   "reason": "annotation (kind line, s2)"
+  },
+  {
+   "id": "slot_lines",
+   "reason": "annotation (kind line, s2)"
+  },
+  {
+   "id": "span_lt",
+   "reason": "annotation (kind line, s3)"
+  },
+  {
+   "id": "standoffs_c",
+   "reason": "fastener, M3 hex standoffs (Detail 12.2 rule 4); screw a and b copies not built"
+  },
+  {
+   "id": "sync_callout",
+   "reason": "annotation (kind callout, s3)"
+  },
+  {
+   "id": "wingnut_sweep",
+   "reason": "annotation (kind line, s3)"
+  }
+ ]
+}

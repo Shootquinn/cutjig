@@ -1,0 +1,2 @@
+2026-12-05 19:01:36 BUILD START control=keys_read poses=None stages=None
+2026-12-05 19:01:40 T3D-0 INPUT GATE FAILED, build stopped: s4 base.plate_thickness: recorded 12 evaluated 13.0; s3 base.plate_thickness: recorded 12 evaluated 13.0; s6 base.plate_thickness: recorded 12 evaluated 13.0; s2 base.plate_thickness: recorded 12 evaluated 13.0; s1 base.plate_thickness: recorded 12 evaluated 13.0

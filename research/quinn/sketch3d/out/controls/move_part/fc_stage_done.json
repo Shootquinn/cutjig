@@ -1,0 +1,10 @@
+{
+ "poses": [
+  "capture_end"
+ ],
+ "stages": [
+  "clash",
+  "solids"
+ ],
+ "freecad_version": "1.1.4"
+}

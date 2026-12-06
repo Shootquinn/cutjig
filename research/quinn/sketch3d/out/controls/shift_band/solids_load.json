@@ -1,0 +1,3836 @@
+{
+ "pose": "load",
+ "tip_z_S": 1019.84,
+ "solids": [
+  {
+   "id": "anchor_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    -212.28391908177423,
+    70.31346652052677,
+    1035.5,
+    -142.78649646984564,
+    134.6865334794732,
+    1065.5
+   ],
+   "volume": 70560.00000000004,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1
+  },
+  {
+   "id": "anchor_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    142.78649646984564,
+    70.31346652052677,
+    1035.5,
+    212.28391908177423,
+    134.6865334794732,
+    1065.5
+   ],
+   "volume": 70560.00000000003,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1
+  },
+  {
+   "id": "anchor_bearing_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    -13.000000000000037,
+    -218.0,
+    1042.5,
+    12.999999999999963,
+    -192.0,
+    1058.5
+   ],
+   "volume": 8494.8665353068,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1
+  },
+  {
+   "id": "anchor_bearing_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "rotated_copy",
+   "moves": false,
+   "bbox": [
+    -190.5352077758099,
+    89.49999999999999,
+    1042.5,
+    -164.5352077758099,
+    115.49999999999999,
+    1058.5
+   ],
+   "volume": 8494.866535306799,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1,
+   "copy_of": "anchor_bearing_c",
+   "screw": "a"
+  },
+  {
+   "id": "anchor_bearing_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "rotated_copy",
+   "moves": false,
+   "bbox": [
+    164.5352077758099,
+    89.50000000000006,
+    1042.5,
+    190.5352077758099,
+    115.50000000000006,
+    1058.5
+   ],
+   "volume": 8494.866535306803,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1,
+   "copy_of": "anchor_bearing_c",
+   "screw": "b"
+  },
+  {
+   "id": "anchor_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    -21.000000000000043,
+    -233.0,
+    1035.5,
+    20.999999999999968,
+    -177.0,
+    1065.5
+   ],
+   "volume": 70560.0,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1
+  },
+  {
+   "id": "anchor_locknut_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    -9.000000000000037,
+    -214.0,
+    1036.5,
+    8.999999999999963,
+    -196.0,
+    1042.5
+   ],
+   "volume": 1526.8140296446388,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1
+  },
+  {
+   "id": "anchor_locknut_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "rotated_copy",
+   "moves": false,
+   "bbox": [
+    -186.5352077758099,
+    93.49999999999999,
+    1036.5,
+    -168.5352077758099,
+    111.49999999999999,
+    1042.5
+   ],
+   "volume": 1526.814029644639,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1,
+   "copy_of": "anchor_locknut_c",
+   "screw": "a"
+  },
+  {
+   "id": "anchor_locknut_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "rotated_copy",
+   "moves": false,
+   "bbox": [
+    168.5352077758099,
+    93.50000000000006,
+    1036.5,
+    186.5352077758099,
+    111.50000000000006,
+    1042.5
+   ],
+   "volume": 1526.814029644639,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1,
+   "copy_of": "anchor_locknut_c",
+   "screw": "b"
+  },
+  {
+   "id": "arc_insert",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "section",
+   "moves": true,
+   "bbox": [
+    -159.0,
+    -159.0,
+    1964.25,
+    159.0,
+    159.0,
+    1971.17
+   ],
+   "volume": 73390.3055234176,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "back_cap",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "section",
+   "moves": true,
+   "bbox": [
+    -118.0000001,
+    -118.0000001,
+    1819.8399999,
+    118.0000001,
+    118.0000001,
+    1948.3400001000002
+   ],
+   "volume": 1565269.6369987028,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "barrel_socket_end",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "section",
+   "moves": true,
+   "bbox": [
+    -76.2,
+    -76.2,
+    1819.8400000000001,
+    76.2,
+    76.2,
+    1829.8400000000001
+   ],
+   "volume": 14884.532198488974,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "base_frame",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -322.0,
+    -304.0,
+    0.0,
+    322.0,
+    304.0,
+    60.0
+   ],
+   "volume": 11664000.0,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "base_plate",
+   "source_sketch": "s4",
+   "revision": "r8",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -322.0,
+    -304.0,
+    60.0,
+    322.0,
+    304.0,
+    72.0
+   ],
+   "volume": 4589424.0,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "bracket_anchor_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -218.28391908177423,
+    59.92116167511351,
+    1005.5,
+    -163.78649646984564,
+    98.31346652052677,
+    1058.5
+   ],
+   "volume": 35616.000000000015,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "bracket_anchor_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    163.78649646984564,
+    59.92116167511351,
+    1005.5,
+    218.28391908177423,
+    98.31346652052677,
+    1058.5
+   ],
+   "volume": 35616.000000000015,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "bracket_anchor_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -33.00000000000004,
+    -233.0,
+    1005.5,
+    -21.000000000000032,
+    -177.0,
+    1058.5
+   ],
+   "volume": 35616.00000000001,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "bracket_guide_a",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    -226.31019852340305,
+    87.01923788646683,
+    1905.5,
+    -180.72174125528315,
+    147.98076211353316,
+    1935.5
+   ],
+   "volume": 32400.000000000007,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1
+  },
+  {
+   "id": "bracket_guide_b",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    180.72174125528315,
+    87.01923788646683,
+    1905.5,
+    226.31019852340305,
+    147.98076211353316,
+    1935.5
+   ],
+   "volume": 32400.000000000007,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1
+  },
+  {
+   "id": "bracket_guide_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    -30.000000000000046,
+    -244.0,
+    1905.5,
+    29.999999999999957,
+    -226.0,
+    1935.5
+   ],
+   "volume": 32400.0,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1
+  },
+  {
+   "id": "camera",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -15.00000000000003,
+    -165.0,
+    1068.3400000000001,
+    14.999999999999975,
+    -140.0,
+    1098.3400000000001
+   ],
+   "volume": 22500.0,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1
+  },
+  {
+   "id": "carriage_a",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -281.0133925012716,
+    78.27052658050258,
+    1835.64,
+    -239.71852877260073,
+    115.79532865019377,
+    1897.0400000000002
+   ],
+   "volume": 49476.12000000001,
+   "is_valid": true,
+   "axis_theta": 159.56063158738792,
+   "n_solids": 1
+  },
+  {
+   "id": "carriage_b",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    239.71852877260073,
+    78.27052658050255,
+    1835.64,
+    281.0133925012716,
+    115.79532865019374,
+    1897.0400000000002
+   ],
+   "volume": 49476.12000000002,
+   "is_valid": true,
+   "axis_theta": 20.439368412612083,
+   "n_solids": 1
+  },
+  {
+   "id": "carriage_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    34.299999999999784,
+    -291.00000000000006,
+    1835.64,
+    57.9999999999998,
+    -257.0,
+    1897.0400000000002
+   ],
+   "volume": 49476.12000000009,
+   "is_valid": true,
+   "axis_theta": 279.5606315873879,
+   "n_solids": 1
+  },
+  {
+   "id": "carrier",
+   "source_sketch": "s4",
+   "revision": "r8",
+   "form": "depth",
+   "moves": false,
+   "bbox": [
+    -50.5,
+    -50.5,
+    102.5,
+    50.5,
+    50.5,
+    262.5
+   ],
+   "volume": 1281895.466370779,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1,
+   "simplification": "rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment bound)"
+  },
+  {
+   "id": "carrier_screw_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_round",
+   "moves": true,
+   "bbox": [
+    -26.999999999999996,
+    -108.0,
+    1093.8400000000001,
+    -18.999999999999996,
+    -100.0,
+    1098.3400000000001
+   ],
+   "volume": 226.19467105846508,
+   "is_valid": true,
+   "axis_theta": 257.52953827833113,
+   "n_solids": 1
+  },
+  {
+   "id": "collar",
+   "source_sketch": "s4",
+   "revision": "r8",
+   "form": "section",
+   "moves": false,
+   "bbox": [
+    -76.2,
+    -76.2,
+    213.84,
+    76.2,
+    76.2,
+    219.84
+   ],
+   "volume": 52428.90882240476,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "collet",
+   "source_sketch": "step7",
+   "revision": null,
+   "form": "base_part",
+   "moves": false,
+   "bbox": [
+    -66.99000000000001,
+    -66.99000000000001,
+    100.0,
+    66.99000000000001,
+    66.99000000000001,
+    132.00000010000028
+   ],
+   "volume": 104734.18845951579,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "core_100",
+   "source_sketch": "s4",
+   "revision": "r8",
+   "form": "depth",
+   "moves": false,
+   "bbox": [
+    -50.5,
+    -50.5,
+    262.5,
+    50.5,
+    50.5,
+    362.5
+   ],
+   "volume": 801184.6664817368,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1,
+   "simplification": "rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment bound)"
+  },
+  {
+   "id": "core_seat",
+   "source_sketch": "s4",
+   "revision": "r8",
+   "form": "section",
+   "moves": false,
+   "bbox": [
+    -50.5,
+    -50.5,
+    100.0,
+    50.5,
+    50.5,
+    102.5
+   ],
+   "volume": 2309.070600388497,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "coupling_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    -9.500000000000037,
+    -214.5,
+    1013.5,
+    9.499999999999963,
+    -195.5,
+    1033.5
+   ],
+   "volume": 5670.574739729577,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1
+  },
+  {
+   "id": "coupling_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "rotated_copy",
+   "moves": false,
+   "bbox": [
+    -187.0352077758099,
+    92.99999999999999,
+    1013.5,
+    -168.0352077758099,
+    111.99999999999999,
+    1033.5
+   ],
+   "volume": 5670.574739729575,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1,
+   "copy_of": "coupling_c",
+   "screw": "a"
+  },
+  {
+   "id": "coupling_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "rotated_copy",
+   "moves": false,
+   "bbox": [
+    168.0352077758099,
+    93.00000000000006,
+    1013.5,
+    187.0352077758099,
+    112.00000000000006,
+    1033.5
+   ],
+   "volume": 5670.574739729579,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1,
+   "copy_of": "coupling_c",
+   "screw": "b"
+  },
+  {
+   "id": "coupling_sleeve_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    -206.22174125528315,
+    73.81346652052677,
+    999.5,
+    -148.84867429633672,
+    131.1865334794732,
+    1035.5
+   ],
+   "volume": 63504.00000000003,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1
+  },
+  {
+   "id": "coupling_sleeve_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    148.84867429633672,
+    73.81346652052677,
+    999.5,
+    206.22174125528315,
+    131.1865334794732,
+    1035.5
+   ],
+   "volume": 63504.000000000015,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1
+  },
+  {
+   "id": "coupling_sleeve_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    -21.000000000000043,
+    -226.0,
+    999.5,
+    20.999999999999964,
+    -184.0,
+    1035.5
+   ],
+   "volume": 63503.99999999999,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1
+  },
+  {
+   "id": "descent_arm",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -310.09247519199175,
+    -9.21651744740467,
+    1025.6399999999999,
+    -185.96054942971728,
+    121.01923788646681,
+    1045.6399999999999
+   ],
+   "volume": 128962.56295912064,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "descent_arm_b",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    185.96054942971728,
+    -9.216517447404666,
+    1025.6399999999999,
+    310.09247519199175,
+    121.01923788646681,
+    1045.6399999999999
+   ],
+   "volume": 128962.56295911917,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "descent_arm_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    29.99999999999995,
+    -294.0,
+    1025.6399999999999,
+    110.96201295873354,
+    -173.75880925983344,
+    1045.6399999999999
+   ],
+   "volume": 128962.56295912008,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "descent_stop",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    -215.87140028074472,
+    -5.999986256371379,
+    1073.34,
+    -198.11768057708233,
+    34.94892286018347,
+    1085.34
+   ],
+   "volume": 7200.000000000009,
+   "is_valid": true,
+   "axis_theta": 176.0,
+   "n_solids": 1
+  },
+  {
+   "id": "descent_stop_b",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    198.11768057708233,
+    -5.999986256371429,
+    1073.34,
+    215.87140028074472,
+    34.94892286018342,
+    1085.34
+   ],
+   "volume": 7200.000000000007,
+   "is_valid": true,
+   "axis_theta": 4.0,
+   "n_solids": 1
+  },
+  {
+   "id": "descent_stop_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    69.69834843183213,
+    -202.00814289010248,
+    1073.34,
+    112.22567748563498,
+    -170.99138632405186,
+    1085.34
+   ],
+   "volume": 7200.000000000004,
+   "is_valid": true,
+   "axis_theta": 296.0,
+   "n_solids": 1
+  },
+  {
+   "id": "descent_stop_post",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    -215.87140028074472,
+    -5.999986256371379,
+    1045.6399999999999,
+    -198.11768057708233,
+    34.94892286018347,
+    1073.34
+   ],
+   "volume": 16620.000000000044,
+   "is_valid": true,
+   "axis_theta": 176.0,
+   "n_solids": 1
+  },
+  {
+   "id": "descent_stop_post_b",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    198.11768057708233,
+    -5.999986256371429,
+    1045.6399999999999,
+    215.87140028074472,
+    34.94892286018342,
+    1073.34
+   ],
+   "volume": 16620.000000000044,
+   "is_valid": true,
+   "axis_theta": 4.0,
+   "n_solids": 1
+  },
+  {
+   "id": "descent_stop_post_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    69.69834843183213,
+    -202.00814289010248,
+    1045.6399999999999,
+    112.22567748563498,
+    -170.99138632405186,
+    1073.34
+   ],
+   "volume": 16620.000000000036,
+   "is_valid": true,
+   "axis_theta": 296.0,
+   "n_solids": 1
+  },
+  {
+   "id": "drill_bevel",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": true,
+   "bbox": [
+    -168.32,
+    -168.32,
+    1937.8400000000001,
+    168.32,
+    168.32,
+    1948.3400000000001
+   ],
+   "volume": 934567.3763592601,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1,
+   "simplification": "rule 4: gear blank at its drawn footprint (tip diameter)"
+  },
+  {
+   "id": "drill_bush_in_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -10.99999999999999,
+    177.33,
+    1905.3400000000001,
+    11.000000000000012,
+    188.83,
+    1927.3400000000001
+   ],
+   "volume": 5566.0,
+   "is_valid": true,
+   "axis_theta": 90.0,
+   "n_solids": 1
+  },
+  {
+   "id": "drill_bush_out_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -10.999999999999988,
+    207.33,
+    1905.3400000000001,
+    11.000000000000014,
+    218.83,
+    1927.3400000000001
+   ],
+   "volume": 5566.0,
+   "is_valid": true,
+   "axis_theta": 90.0,
+   "n_solids": 1
+  },
+  {
+   "id": "drill_coupling_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -12.499999999999986,
+    220.83,
+    1903.8400000000001,
+    12.500000000000016,
+    250.83,
+    1928.8400000000001
+   ],
+   "volume": 18750.0,
+   "is_valid": true,
+   "axis_theta": 90.0,
+   "n_solids": 1
+  },
+  {
+   "id": "drill_flange",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "section",
+   "moves": true,
+   "bbox": [
+    -168.32,
+    -168.32,
+    1944.3400000000001,
+    168.32,
+    168.32,
+    1960.3400000000001
+   ],
+   "volume": 1084966.203659139,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "drill_head",
+   "source_sketch": "s4",
+   "revision": "r8",
+   "form": "place_round",
+   "moves": true,
+   "bbox": [
+    -88.9,
+    -88.9,
+    1019.84,
+    88.9,
+    88.9,
+    1089.8400000000001
+   ],
+   "volume": 1738006.6533044202,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "drill_stub_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -5.999999999999992,
+    137.72,
+    1910.3400000000001,
+    6.000000000000014,
+    230.83,
+    1922.3400000000001
+   ],
+   "volume": 13407.840000000002,
+   "is_valid": true,
+   "axis_theta": 90.0,
+   "n_solids": 1
+  },
+  {
+   "id": "drill_tube",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "section",
+   "moves": true,
+   "bbox": [
+    -76.2,
+    -76.2,
+    1089.8400000000001,
+    76.2,
+    76.2,
+    1819.8400000000001
+   ],
+   "volume": 1086570.8504896956,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "flange_bolts",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_round",
+   "moves": true,
+   "bbox": [
+    -76.005,
+    -76.005,
+    1938.3400000000001,
+    76.005,
+    76.005,
+    1966.3400000000001
+   ],
+   "volume": 508150.3519705532,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1,
+   "simplification": "rule 4: screw as a cylinder at its drawn footprint (major diameter)"
+  },
+  {
+   "id": "foot_plate_a",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -282.29096063693623,
+    31.99999999999997,
+    72.0,
+    -192.2909606369362,
+    241.99999999999997,
+    82.0
+   ],
+   "volume": 189000.00000000003,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "foot_plate_b",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    192.2909606369362,
+    31.99999999999997,
+    72.0,
+    282.29096063693623,
+    241.99999999999997,
+    82.0
+   ],
+   "volume": 189000.00000000003,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "foot_plate_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -110.0,
+    -304.0,
+    72.0,
+    110.0,
+    -174.0,
+    82.0
+   ],
+   "volume": 286000.0,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "frame_upper_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    -278.2717227504694,
+    96.01923788646683,
+    82.0,
+    -196.31019852340305,
+    177.98076211353313,
+    1995.5
+   ],
+   "volume": 6888600.000000002,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1
+  },
+  {
+   "id": "frame_upper_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    196.31019852340305,
+    96.01923788646683,
+    82.0,
+    278.2717227504694,
+    177.98076211353313,
+    1995.5
+   ],
+   "volume": 6888600.000000002,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1
+  },
+  {
+   "id": "frame_upper_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    -30.000000000000057,
+    -304.0,
+    82.0,
+    29.999999999999954,
+    -244.0,
+    1995.5
+   ],
+   "volume": 6888600.0,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1
+  },
+  {
+   "id": "gear_guard_1",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "plan_poly",
+   "moves": true,
+   "bbox": [
+    -173.33787746796372,
+    -47.06741741434221,
+    1872.3400000000001,
+    -42.99499999999999,
+    168.60435930010826,
+    1992.3400000000001
+   ],
+   "volume": 65772.7552424304,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "gear_guard_2",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "plan_poly",
+   "moves": true,
+   "bbox": [
+    -124.51815834269283,
+    -173.33787746796372,
+    1872.3400000000001,
+    124.51815834269276,
+    -120.50454963636525,
+    1992.3400000000001
+   ],
+   "volume": 65772.75524243007,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "gear_guard_3",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "plan_poly",
+   "moves": true,
+   "bbox": [
+    42.99500000000005,
+    -47.06741741434227,
+    1872.3400000000001,
+    173.33787746796372,
+    168.60435930010826,
+    1992.3400000000001
+   ],
+   "volume": 65772.75524243034,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "guide_a",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    -198.53520777580994,
+    81.49999999999999,
+    1905.5,
+    -156.53520777580994,
+    123.49999999999999,
+    1935.5
+   ],
+   "volume": 41563.27080699295,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1
+  },
+  {
+   "id": "guide_b",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    156.53520777580994,
+    81.49999999999999,
+    1905.5,
+    198.53520777580994,
+    123.49999999999999,
+    1935.5
+   ],
+   "volume": 41563.27080699295,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1
+  },
+  {
+   "id": "guide_bearing_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    -13.000000000000037,
+    -218.0,
+    1916.5,
+    12.999999999999963,
+    -192.0,
+    1924.5
+   ],
+   "volume": 4247.4332676534,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1
+  },
+  {
+   "id": "guide_bearing_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "rotated_copy",
+   "moves": false,
+   "bbox": [
+    -190.5352077758099,
+    89.49999999999999,
+    1916.5,
+    -164.5352077758099,
+    115.49999999999999,
+    1924.5
+   ],
+   "volume": 4247.4332676533995,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1,
+   "copy_of": "guide_bearing_c",
+   "screw": "a"
+  },
+  {
+   "id": "guide_bearing_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "rotated_copy",
+   "moves": false,
+   "bbox": [
+    164.5352077758099,
+    89.50000000000006,
+    1916.5,
+    190.5352077758099,
+    115.50000000000006,
+    1924.5
+   ],
+   "volume": 4247.433267653401,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1,
+   "copy_of": "guide_bearing_c",
+   "screw": "b"
+  },
+  {
+   "id": "guide_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    -21.00000000000004,
+    -226.0,
+    1905.5,
+    20.99999999999996,
+    -184.0,
+    1935.5
+   ],
+   "volume": 41563.270806992965,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1
+  },
+  {
+   "id": "hanger_210_150",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "plan_poly",
+   "moves": true,
+   "bbox": [
+    -225.63071160629545,
+    -127.20364358333957,
+    1138.3400000000001,
+    -99.12881481286905,
+    79.70364358333953,
+    1860.3400000000001
+   ],
+   "volume": 7140372.421982836,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "hanger_210_270",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "plan_poly",
+   "moves": true,
+   "bbox": [
+    -206.16973889537735,
+    -164.003749916682,
+    1138.3400000000001,
+    2.6537690060342554,
+    -93.49625008331802,
+    1860.3400000000001
+   ],
+   "volume": 7140372.421982832,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "hanger_330_270",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "plan_poly",
+   "moves": true,
+   "bbox": [
+    -2.6537690060343095,
+    -164.003749916682,
+    1138.3400000000001,
+    206.1697388953773,
+    -93.49625008331809,
+    1860.3400000000001
+   ],
+   "volume": 7140372.421982833,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "hanger_330_30",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "plan_poly",
+   "moves": true,
+   "bbox": [
+    99.12881481286905,
+    -127.20364358333963,
+    1138.3400000000001,
+    225.6307116062954,
+    79.70364358333951,
+    1860.3400000000001
+   ],
+   "volume": 7140372.421982835,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "hanger_90_150",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "plan_poly",
+   "moves": true,
+   "bbox": [
+    -140.7045292407395,
+    55.69989366665751,
+    1138.3400000000001,
+    19.4609727109181,
+    249.30010633334248,
+    1860.3400000000001
+   ],
+   "volume": 7140372.421982835,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "hanger_90_30",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "plan_poly",
+   "moves": true,
+   "bbox": [
+    -19.46097271091807,
+    55.69989366665751,
+    1138.3400000000001,
+    140.7045292407395,
+    249.30010633334248,
+    1860.3400000000001
+   ],
+   "volume": 7140372.421982834,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "holder",
+   "source_sketch": "step7",
+   "revision": null,
+   "form": "base_part",
+   "moves": false,
+   "bbox": [
+    -76.2,
+    -76.2,
+    109.09,
+    76.2,
+    76.2,
+    219.84000000000003
+   ],
+   "volume": 459449.00277713407,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "home_switch_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    -160.45718893375363,
+    122.38708676752807,
+    1892.5,
+    -141.42664315535518,
+    140.03652482867486,
+    1905.5
+   ],
+   "volume": 1559.9999999999961,
+   "is_valid": true,
+   "axis_theta": 139.0,
+   "n_solids": 1
+  },
+  {
+   "id": "home_switch_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    178.67182490049873,
+    59.02139362006183,
+    1892.5,
+    199.53560533922803,
+    71.20586816280085,
+    1905.5
+   ],
+   "volume": 1560.000000000001,
+   "is_valid": true,
+   "axis_theta": 19.0,
+   "n_solids": 1
+  },
+  {
+   "id": "home_switch_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    -43.01477057941736,
+    -206.71413551013907,
+    1892.5,
+    -33.30882757120048,
+    -185.9367378689265,
+    1905.5
+   ],
+   "volume": 1560.0,
+   "is_valid": true,
+   "axis_theta": 259.0,
+   "n_solids": 1
+  },
+  {
+   "id": "hood_23c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -33.09999999999999,
+    257.83,
+    1883.2400000000002,
+    33.10000000000002,
+    348.33,
+    1949.44
+   ],
+   "volume": 396610.8199999989,
+   "is_valid": true,
+   "axis_theta": 90.0,
+   "n_solids": 1
+  },
+  {
+   "id": "inner_barrel",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "section",
+   "moves": true,
+   "bbox": [
+    -69.85,
+    -69.85,
+    1089.8400000000001,
+    69.85,
+    69.85,
+    1829.8400000000001
+   ],
+   "volume": 1007714.4990551481,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "iris_bevel",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "section",
+   "moves": true,
+   "bbox": [
+    -168.3200001,
+    -168.3200001,
+    1964.2499999,
+    168.3200001,
+    168.3200001,
+    1986.75
+   ],
+   "volume": 738107.5494442642,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1,
+   "simplification": "rule 4: bevel gear as its revolved half-section with the tooth rim (top_end_half_pieces, bevel_tooth_rim)"
+  },
+  {
+   "id": "iris_bush_in_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -10.99999999999999,
+    177.33,
+    1997.2500000000002,
+    11.000000000000012,
+    188.83,
+    2019.2500000000002
+   ],
+   "volume": 5566.0,
+   "is_valid": true,
+   "axis_theta": 90.0,
+   "n_solids": 1
+  },
+  {
+   "id": "iris_bush_out_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -10.999999999999988,
+    207.33,
+    1997.2500000000002,
+    11.000000000000014,
+    218.83,
+    2019.2500000000002
+   ],
+   "volume": 5566.0,
+   "is_valid": true,
+   "axis_theta": 90.0,
+   "n_solids": 1
+  },
+  {
+   "id": "iris_coupling_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -12.499999999999986,
+    220.83,
+    1995.7500000000002,
+    12.500000000000016,
+    250.83,
+    2020.7500000000002
+   ],
+   "volume": 18750.0,
+   "is_valid": true,
+   "axis_theta": 90.0,
+   "n_solids": 1
+  },
+  {
+   "id": "iris_flange",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "section",
+   "moves": true,
+   "bbox": [
+    -126.0,
+    -126.0,
+    1964.2499999,
+    126.0,
+    126.0,
+    1980.2500001
+   ],
+   "volume": 403858.018804275,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "iris_pinion_a",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -162.71030097173428,
+    -112.99050819786747,
+    1975.2550000000003,
+    -105.67901860919285,
+    -45.32142952513892,
+    2041.2450000000001
+   ],
+   "volume": 91226.45749431747,
+   "is_valid": true,
+   "axis_theta": 210.0,
+   "n_solids": 1,
+   "simplification": "rule 4: pinion trapezoid (iris_pinion_c vertices, s3) revolved about the radial axis",
+   "xy_exempt": true
+  },
+  {
+   "id": "iris_pinion_b",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    105.67901860919281,
+    -112.99050819786751,
+    1975.2550000000003,
+    162.71030097173423,
+    -45.32142952513897,
+    2041.2450000000001
+   ],
+   "volume": 91226.45749431741,
+   "is_valid": true,
+   "axis_theta": 330.0,
+   "n_solids": 1,
+   "simplification": "rule 4: pinion trapezoid (iris_pinion_c vertices, s3) revolved about the radial axis",
+   "xy_exempt": true
+  },
+  {
+   "id": "iris_pinion_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -32.994999999999884,
+    137.7199999,
+    1975.2550000000003,
+    32.9949999999999,
+    177.3300001,
+    2041.2450000000001
+   ],
+   "volume": 91226.45749431744,
+   "is_valid": true,
+   "axis_theta": 90.0,
+   "n_solids": 1,
+   "simplification": "rule 4: pinion trapezoid (iris_pinion_c vertices, s3) revolved about the radial axis",
+   "xy_exempt": true
+  },
+  {
+   "id": "iris_stub_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -5.999999999999992,
+    137.72,
+    2002.2500000000002,
+    6.000000000000014,
+    230.83,
+    2014.2500000000002
+   ],
+   "volume": 13407.84,
+   "is_valid": true,
+   "axis_theta": 90.0,
+   "n_solids": 1
+  },
+  {
+   "id": "liftmotor_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    -206.22174125528315,
+    73.81346652052677,
+    951.5,
+    -148.84867429633672,
+    131.1865334794732,
+    999.5
+   ],
+   "volume": 84672.00000000001,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1,
+   "simplification": "rule 4: lift motor as the liftmotor.body frame box at plan rot liftmotor.plan_rot",
+   "xy_exempt": true
+  },
+  {
+   "id": "liftmotor_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    148.84867429633672,
+    73.81346652052677,
+    951.5,
+    206.22174125528315,
+    131.1865334794732,
+    999.5
+   ],
+   "volume": 84672.00000000001,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1,
+   "simplification": "rule 4: lift motor as the liftmotor.body frame box at plan rot liftmotor.plan_rot",
+   "xy_exempt": true
+  },
+  {
+   "id": "liftmotor_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    -21.000000000000043,
+    -226.0,
+    951.5,
+    20.999999999999964,
+    -184.0,
+    999.5
+   ],
+   "volume": 84672.0,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1,
+   "simplification": "rule 4: lift motor as the liftmotor.body frame box at plan rot liftmotor.plan_rot",
+   "xy_exempt": true
+  },
+  {
+   "id": "liftmotor_pilot_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    -21.000000000000043,
+    -226.0,
+    999.5,
+    20.999999999999964,
+    -184.0,
+    1001.5
+   ],
+   "volume": 3527.9999999999995,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1,
+   "simplification": "rule 4: lift motor as the liftmotor.body frame box at plan rot liftmotor.plan_rot",
+   "xy_exempt": true
+  },
+  {
+   "id": "liftmotor_pilot_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "rotated_copy",
+   "moves": false,
+   "bbox": [
+    -206.22174125528312,
+    73.81346652052676,
+    999.5,
+    -148.8486742963367,
+    131.1865334794732,
+    1001.5
+   ],
+   "volume": 3527.9999999999995,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1,
+   "simplification": "rule 4: lift motor as the liftmotor.body frame box at plan rot liftmotor.plan_rot",
+   "xy_exempt": true,
+   "copy_of": "liftmotor_pilot_c",
+   "screw": "a"
+  },
+  {
+   "id": "liftmotor_pilot_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "rotated_copy",
+   "moves": false,
+   "bbox": [
+    148.84867429633667,
+    73.81346652052684,
+    999.5,
+    206.22174125528312,
+    131.18653347947327,
+    1001.5
+   ],
+   "volume": 3528.0000000000005,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1,
+   "simplification": "rule 4: lift motor as the liftmotor.body frame box at plan rot liftmotor.plan_rot",
+   "xy_exempt": true,
+   "copy_of": "liftmotor_pilot_c",
+   "screw": "b"
+  },
+  {
+   "id": "liftmotor_shaft_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    -21.000000000000043,
+    -226.0,
+    999.5,
+    20.999999999999964,
+    -184.0,
+    1023.5
+   ],
+   "volume": 42336.0,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1,
+   "simplification": "rule 4: lift motor as the liftmotor.body frame box at plan rot liftmotor.plan_rot",
+   "xy_exempt": true
+  },
+  {
+   "id": "liftmotor_shaft_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "rotated_copy",
+   "moves": false,
+   "bbox": [
+    -206.22174125528312,
+    73.81346652052676,
+    999.5,
+    -148.8486742963367,
+    131.1865334794732,
+    1023.5
+   ],
+   "volume": 42335.99999999999,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1,
+   "simplification": "rule 4: lift motor as the liftmotor.body frame box at plan rot liftmotor.plan_rot",
+   "xy_exempt": true,
+   "copy_of": "liftmotor_shaft_c",
+   "screw": "a"
+  },
+  {
+   "id": "liftmotor_shaft_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "rotated_copy",
+   "moves": false,
+   "bbox": [
+    148.84867429633667,
+    73.81346652052684,
+    999.5,
+    206.22174125528312,
+    131.18653347947327,
+    1023.5
+   ],
+   "volume": 42336.0,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1,
+   "simplification": "rule 4: lift motor as the liftmotor.body frame box at plan rot liftmotor.plan_rot",
+   "xy_exempt": true,
+   "copy_of": "liftmotor_shaft_c",
+   "screw": "b"
+  },
+  {
+   "id": "loadcell_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -294.2717227504694,
+    33.30642496536478,
+    971.5,
+    -166.68842025849233,
+    124.28718707889793,
+    1005.5
+   ],
+   "volume": 132600.00000000003,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "loadcell_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    166.68842025849233,
+    33.30642496536478,
+    971.5,
+    294.2717227504694,
+    124.28718707889793,
+    1005.5
+   ],
+   "volume": 132600.00000000003,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "loadcell_box",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    130.0,
+    -300.0,
+    72.0,
+    210.0,
+    -270.0,
+    122.0
+   ],
+   "volume": 120000.0,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "loadcell_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -62.00000000000006,
+    -304.0,
+    971.5,
+    -32.00000000000003,
+    -174.0,
+    1005.5
+   ],
+   "volume": 132600.0,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "loadcell_clamp_a",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -254.5627574066607,
+    87.08437045683314,
+    948.5,
+    -201.52045256124745,
+    166.95633739964575,
+    964.5
+   ],
+   "volume": 17177.599999999973,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "loadcell_clamp_b",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    201.52045256124745,
+    87.08437045683314,
+    948.5,
+    254.5627574066607,
+    166.95633739964575,
+    964.5
+   ],
+   "volume": 17177.600000000133,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "loadcell_clamp_c",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -48.40000000000005,
+    -270.0,
+    948.5,
+    36.89999999999995,
+    -254.0,
+    964.5
+   ],
+   "volume": 17177.59999999988,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "loadcell_clamp_low_a",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -254.5627574066607,
+    87.08437045683314,
+    888.5,
+    -201.52045256124745,
+    166.95633739964575,
+    904.5
+   ],
+   "volume": 17177.599999999933,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "loadcell_clamp_low_b",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    201.52045256124745,
+    87.08437045683314,
+    888.5,
+    254.5627574066607,
+    166.95633739964575,
+    904.5
+   ],
+   "volume": 17177.600000000173,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "loadcell_clamp_low_c",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -48.40000000000005,
+    -270.0,
+    888.5,
+    36.89999999999995,
+    -254.0,
+    904.5
+   ],
+   "volume": 17177.599999999962,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "loadcell_foot_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -226.72174125528315,
+    33.30642496536478,
+    1005.5,
+    -162.18842025849233,
+    84.42116167511351,
+    1015.5
+   ],
+   "volume": 15380.000000000007,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "loadcell_foot_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    162.18842025849233,
+    33.30642496536478,
+    1005.5,
+    226.72174125528315,
+    84.42116167511351,
+    1015.5
+   ],
+   "volume": 15380.00000000001,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "loadcell_foot_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -62.00000000000004,
+    -226.0,
+    1005.5,
+    -23.00000000000003,
+    -174.0,
+    1015.5
+   ],
+   "volume": 15380.0,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "loadcell_seat_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -295.2717227504694,
+    80.57437415779589,
+    951.5,
+    -229.7743001385408,
+    126.01923788646681,
+    971.5
+   ],
+   "volume": 31360.000000000022,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "loadcell_seat_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    229.7743001385408,
+    80.57437415779589,
+    951.5,
+    295.2717227504694,
+    126.01923788646681,
+    971.5
+   ],
+   "volume": 31360.000000000022,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "loadcell_seat_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -64.00000000000006,
+    -304.0,
+    951.5,
+    -30.000000000000043,
+    -248.0,
+    971.5
+   ],
+   "volume": 31359.999999999993,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "loadcell_seat_leg_a",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -260.55890982936734,
+    80.69872981077805,
+    881.5,
+    -229.7743001385408,
+    110.01923788646681,
+    951.5
+   ],
+   "volume": 33599.99999999999,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "loadcell_seat_leg_b",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    229.7743001385408,
+    80.69872981077805,
+    881.5,
+    260.55890982936734,
+    110.01923788646681,
+    951.5
+   ],
+   "volume": 33599.99999999999,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "loadcell_seat_leg_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -50.00000000000005,
+    -272.0,
+    881.5,
+    -30.000000000000046,
+    -248.0,
+    951.5
+   ],
+   "volume": 33600.0,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "motor17_a",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -275.4315492393948,
+    -171.2314372900409,
+    1987.1000000000001,
+    -212.7123298577418,
+    -110.59856270995914,
+    2029.4000000000003
+   ],
+   "volume": 85885.92000000036,
+   "is_valid": true,
+   "axis_theta": 210.0,
+   "n_solids": 1
+  },
+  {
+   "id": "motor17_b",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    212.7123298577417,
+    -171.23143729004101,
+    1987.1000000000001,
+    275.43154923939477,
+    -110.59856270995924,
+    2029.4000000000003
+   ],
+   "volume": 85885.92000000039,
+   "is_valid": true,
+   "axis_theta": 330.0,
+   "n_solids": 1
+  },
+  {
+   "id": "motor17_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -21.149999999999984,
+    257.83,
+    1987.1000000000001,
+    21.150000000000016,
+    305.83,
+    2029.4000000000003
+   ],
+   "volume": 85885.92000000036,
+   "is_valid": true,
+   "axis_theta": 90.0,
+   "n_solids": 1
+  },
+  {
+   "id": "motor17_shaft_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -2.4999999999999853,
+    236.82999999999998,
+    2005.7500000000002,
+    2.500000000000016,
+    257.83,
+    2010.7500000000002
+   ],
+   "volume": 525.0,
+   "is_valid": true,
+   "axis_theta": 90.0,
+   "n_solids": 1
+  },
+  {
+   "id": "motor23_a",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -303.4052605453591,
+    -191.68332654823496,
+    1887.7400000000002,
+    -208.98732985774177,
+    -104.14667345176508,
+    1944.94
+   ],
+   "volume": 248659.83999999915,
+   "is_valid": true,
+   "axis_theta": 210.0,
+   "n_solids": 1
+  },
+  {
+   "id": "motor23_b",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    208.9873298577417,
+    -191.68332654823507,
+    1887.7400000000002,
+    303.40526054535906,
+    -104.14667345176517,
+    1944.94
+   ],
+   "volume": 248659.8399999992,
+   "is_valid": true,
+   "axis_theta": 330.0,
+   "n_solids": 1
+  },
+  {
+   "id": "motor23_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -28.599999999999987,
+    257.83,
+    1887.7400000000002,
+    28.600000000000023,
+    333.83,
+    1944.94
+   ],
+   "volume": 248659.8399999992,
+   "is_valid": true,
+   "axis_theta": 90.0,
+   "n_solids": 1
+  },
+  {
+   "id": "motor_shaft_a",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -225.28732985774178,
+    -132.37910161513778,
+    1912.3400000000001,
+    -203.10079637826857,
+    -114.95089838486227,
+    1920.3400000000001
+   ],
+   "volume": 1344.0,
+   "is_valid": true,
+   "axis_theta": 210.0,
+   "n_solids": 1
+  },
+  {
+   "id": "motor_shaft_b",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    203.1007963782685,
+    -132.37910161513787,
+    1912.3400000000001,
+    225.28732985774172,
+    -114.95089838486234,
+    1920.3400000000001
+   ],
+   "volume": 1344.0000000000007,
+   "is_valid": true,
+   "axis_theta": 330.0,
+   "n_solids": 1
+  },
+  {
+   "id": "motor_shaft_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -3.9999999999999853,
+    236.82999999999998,
+    1912.3400000000001,
+    4.000000000000016,
+    257.83,
+    1920.3400000000001
+   ],
+   "volume": 1344.0,
+   "is_valid": true,
+   "axis_theta": 90.0,
+   "n_solids": 1
+  },
+  {
+   "id": "node_block_150",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -146.0640646055102,
+    47.00961894323341,
+    1118.3400000000001,
+    -96.42304845413264,
+    92.99038105676657,
+    1138.3400000000001
+   ],
+   "volume": 24000.000000000004,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1
+  },
+  {
+   "id": "node_block_270",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -15.00000000000003,
+    -160.0,
+    1118.3400000000001,
+    14.999999999999979,
+    -120.0,
+    1138.3400000000001
+   ],
+   "volume": 24000.0,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1
+  },
+  {
+   "id": "node_block_30",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    96.42304845413264,
+    47.00961894323341,
+    1118.3400000000001,
+    146.0640646055102,
+    92.99038105676657,
+    1138.3400000000001
+   ],
+   "volume": 24000.000000000004,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1
+  },
+  {
+   "id": "nut_a",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "place_round",
+   "moves": true,
+   "bbox": [
+    -198.53520777580994,
+    81.49999999999999,
+    1851.3400000000001,
+    -156.53520777580994,
+    123.49999999999999,
+    1881.3400000000001
+   ],
+   "volume": 41563.27080699295,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1
+  },
+  {
+   "id": "nut_b",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "place_round",
+   "moves": true,
+   "bbox": [
+    156.53520777580994,
+    81.49999999999999,
+    1851.3400000000001,
+    198.53520777580994,
+    123.49999999999999,
+    1881.3400000000001
+   ],
+   "volume": 41563.27080699295,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1
+  },
+  {
+   "id": "nut_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": true,
+   "bbox": [
+    -21.00000000000004,
+    -226.0,
+    1851.3400000000001,
+    20.99999999999996,
+    -184.0,
+    1881.3400000000001
+   ],
+   "volume": 41563.270806992965,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1
+  },
+  {
+   "id": "nut_housing_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": true,
+   "bbox": [
+    -202.53520777580994,
+    77.49999999999999,
+    1851.3400000000001,
+    -152.53520777580994,
+    127.49999999999999,
+    1881.3400000000001
+   ],
+   "volume": 58904.862254808635,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1
+  },
+  {
+   "id": "nut_housing_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": true,
+   "bbox": [
+    152.53520777580994,
+    77.49999999999999,
+    1851.3400000000001,
+    202.53520777580994,
+    127.49999999999999,
+    1881.3400000000001
+   ],
+   "volume": 58904.862254808635,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1
+  },
+  {
+   "id": "nut_housing_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": true,
+   "bbox": [
+    -25.00000000000004,
+    -230.0,
+    1851.3400000000001,
+    24.99999999999996,
+    -180.0,
+    1881.3400000000001
+   ],
+   "volume": 58904.862254808635,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1
+  },
+  {
+   "id": "nut_screws_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": true,
+   "bbox": [
+    -21.00000000000004,
+    -226.0,
+    1865.3400000000001,
+    20.99999999999996,
+    -184.0,
+    1885.89
+   ],
+   "volume": 28470.840502790124,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1,
+   "simplification": "rule 4: screw as a cylinder at its drawn footprint (major diameter)"
+  },
+  {
+   "id": "nut_screws_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "rotated_copy",
+   "moves": true,
+   "bbox": [
+    -198.5352077758099,
+    81.49999999999999,
+    1865.3400000000001,
+    -156.5352077758099,
+    123.49999999999999,
+    1885.89
+   ],
+   "volume": 28470.840502790114,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1,
+   "simplification": "rule 4: screw as a cylinder at its drawn footprint (major diameter)",
+   "copy_of": "nut_screws_c",
+   "screw": "a"
+  },
+  {
+   "id": "nut_screws_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "rotated_copy",
+   "moves": true,
+   "bbox": [
+    156.5352077758099,
+    81.50000000000006,
+    1865.3400000000001,
+    198.5352077758099,
+    123.50000000000006,
+    1885.89
+   ],
+   "volume": 28470.84050279013,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1,
+   "simplification": "rule 4: screw as a cylinder at its drawn footprint (major diameter)",
+   "copy_of": "nut_screws_c",
+   "screw": "b"
+  },
+  {
+   "id": "park_pin",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -242.2717227504694,
+    163.37306695894642,
+    1832.3400000000001,
+    -190.97045256124744,
+    202.22947341949742,
+    1848.3400000000001
+   ],
+   "volume": 12799.999999999996,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "park_pin_block",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "plan_poly",
+   "moves": false,
+   "bbox": [
+    -248.2717227504694,
+    167.98076211353313,
+    1820.3400000000001,
+    -213.4512146747806,
+    208.29165124598848,
+    1860.3400000000001
+   ],
+   "volume": 28000.000000000022,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "park_pin_lug",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "plan_poly",
+   "moves": true,
+   "bbox": [
+    -217.2909606369362,
+    132.14101615137753,
+    1820.3400000000001,
+    -128.87495373796554,
+    188.9615242270663,
+    1860.3400000000001
+   ],
+   "volume": 87200.0,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "pinion_a",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -162.71030097173428,
+    -112.99050819786747,
+    1883.3450000000003,
+    -105.67901860919285,
+    -45.32142952513892,
+    1949.335
+   ],
+   "volume": 91226.45749431747,
+   "is_valid": true,
+   "axis_theta": 210.0,
+   "n_solids": 1,
+   "simplification": "rule 4: pinion trapezoid (pinion_c vertices, s6) revolved about the radial axis",
+   "xy_exempt": true
+  },
+  {
+   "id": "pinion_b",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    105.67901860919281,
+    -112.99050819786751,
+    1883.3450000000003,
+    162.71030097173423,
+    -45.32142952513897,
+    1949.335
+   ],
+   "volume": 91226.45749431741,
+   "is_valid": true,
+   "axis_theta": 330.0,
+   "n_solids": 1,
+   "simplification": "rule 4: pinion trapezoid (pinion_c vertices, s6) revolved about the radial axis",
+   "xy_exempt": true
+  },
+  {
+   "id": "pinion_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -32.994999999999884,
+    137.7199999,
+    1883.3450000000003,
+    32.9949999999999,
+    177.3300001,
+    1949.335
+   ],
+   "volume": 91226.45749431744,
+   "is_valid": true,
+   "axis_theta": 90.0,
+   "n_solids": 1,
+   "simplification": "rule 4: pinion trapezoid (pinion_c vertices, s6) revolved about the radial axis",
+   "xy_exempt": true
+  },
+  {
+   "id": "race",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_round",
+   "moves": true,
+   "bbox": [
+    -157.35,
+    -157.35,
+    1955.4700000000003,
+    157.35,
+    157.35,
+    1968.17
+   ],
+   "volume": 987841.0925900035,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "rail_a",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    -266.2861511653195,
+    94.27885682970025,
+    1055.6399999999999,
+    -245.79577010855292,
+    114.76923788646685,
+    1907.0400000000002
+   ],
+   "volume": 191565.00000000058,
+   "is_valid": true,
+   "axis_theta": 157.79315841723053,
+   "n_solids": 1
+  },
+  {
+   "id": "rail_b",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    245.79577010855292,
+    94.27885682970023,
+    1055.6399999999999,
+    266.2861511653195,
+    114.76923788646684,
+    1907.0400000000002
+   ],
+   "volume": 191565.00000000058,
+   "is_valid": true,
+   "axis_theta": 22.20684158276947,
+   "n_solids": 1
+  },
+  {
+   "id": "rail_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    30.000000000000053,
+    -281.50000000000006,
+    1055.6399999999999,
+    45.00000000000006,
+    -266.49999999999994,
+    1907.0400000000002
+   ],
+   "volume": 191565.0000000007,
+   "is_valid": true,
+   "axis_theta": 277.79315841723053,
+   "n_solids": 1
+  },
+  {
+   "id": "receiver",
+   "source_sketch": "step7",
+   "revision": null,
+   "form": "base_part",
+   "moves": false,
+   "bbox": [
+    -80.0,
+    -80.00000000000001,
+    72.0,
+    80.0,
+    80.00000000000001,
+    200.5000001000001
+   ],
+   "volume": 955593.2289197668,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "receiver_shoulder",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    -100.0,
+    -100.0,
+    72.0,
+    100.0,
+    100.0,
+    80.0
+   ],
+   "volume": 251327.41228718346,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "receiver_spigot",
+   "source_sketch": "s4",
+   "revision": "r8",
+   "form": "section",
+   "moves": false,
+   "bbox": [
+    -80.0,
+    -80.0,
+    60.0,
+    80.0,
+    80.0,
+    72.0
+   ],
+   "volume": 180955.73684677208,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "ring",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "depth",
+   "moves": true,
+   "bbox": [
+    -262.0,
+    -262.0,
+    1860.3400000000001,
+    262.0,
+    262.0,
+    1872.3400000000001
+   ],
+   "volume": 2587817.833356213,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1,
+   "simplification": "rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment bound)"
+  },
+  {
+   "id": "ring_ear_a",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -287.0133925012716,
+    46.87822173508936,
+    1860.3400000000001,
+    -215.19546181365428,
+    95.27052658050266,
+    1872.3400000000001
+   ],
+   "volume": 10943.999999999998,
+   "is_valid": true,
+   "axis_theta": 164.19598965115247,
+   "n_solids": 1
+  },
+  {
+   "id": "ring_ear_b",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    215.19546181365428,
+    46.8782217350893,
+    1860.3400000000001,
+    287.0133925012716,
+    95.27052658050258,
+    1872.3400000000001
+   ],
+   "volume": 10944.0,
+   "is_valid": true,
+   "axis_theta": 15.804010348847514,
+   "n_solids": 1
+  },
+  {
+   "id": "ring_ear_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    57.99999999999998,
+    -291.0,
+    1860.3400000000001,
+    69.99999999999997,
+    -214.99999999999997,
+    1872.3400000000001
+   ],
+   "volume": 10943.999999999985,
+   "is_valid": true,
+   "axis_theta": 284.1959896511525,
+   "n_solids": 1
+  },
+  {
+   "id": "ring_lobe_a",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -246.8986557915229,
+    -165.64101615137758,
+    1860.3400000000001,
+    -179.18584287042088,
+    -80.35898384862249,
+    1872.3400000000001
+   ],
+   "volume": 30719.99999999999,
+   "is_valid": true,
+   "axis_theta": 210.0,
+   "n_solids": 1
+  },
+  {
+   "id": "ring_lobe_b",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    179.1858428704208,
+    -165.64101615137764,
+    1860.3400000000001,
+    246.89865579152288,
+    -80.35898384862256,
+    1872.3400000000001
+   ],
+   "volume": 30720.000000000015,
+   "is_valid": true,
+   "axis_theta": 330.0,
+   "n_solids": 1
+  },
+  {
+   "id": "ring_lobe_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -39.999999999999986,
+    230.0,
+    1860.3400000000001,
+    40.000000000000014,
+    262.0,
+    1872.3400000000001
+   ],
+   "volume": 30720.0,
+   "is_valid": true,
+   "axis_theta": 90.0,
+   "n_solids": 1
+  },
+  {
+   "id": "rod",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_round",
+   "moves": true,
+   "bbox": [
+    -4.0,
+    -4.0,
+    1899.01,
+    4.0,
+    4.0,
+    1980.25
+   ],
+   "volume": 4083.567794842157,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "roller_a",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_round",
+   "moves": true,
+   "bbox": [
+    -95.84754222892525,
+    30.099999999999994,
+    1101.3400000000001,
+    -63.84754222892525,
+    62.099999999999994,
+    1115.3400000000001
+   ],
+   "volume": 11259.468070465817,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1
+  },
+  {
+   "id": "roller_b",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_round",
+   "moves": true,
+   "bbox": [
+    63.84754222892525,
+    30.099999999999994,
+    1101.3400000000001,
+    95.84754222892525,
+    62.099999999999994,
+    1115.3400000000001
+   ],
+   "volume": 11259.468070465817,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1
+  },
+  {
+   "id": "roller_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_round",
+   "moves": true,
+   "bbox": [
+    -16.000000000000018,
+    -108.2,
+    1101.3400000000001,
+    15.999999999999982,
+    -76.2,
+    1115.3400000000001
+   ],
+   "volume": 11259.468070465817,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1
+  },
+  {
+   "id": "roller_carrier_a",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "plan_poly",
+   "moves": true,
+   "bbox": [
+    -106.92452582607027,
+    16.751288694035708,
+    1118.3400000000001,
+    -57.01408311032398,
+    77.89871130596427,
+    1128.3400000000001
+   ],
+   "volume": 15007.999999999993,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "roller_carrier_b",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "plan_poly",
+   "moves": true,
+   "bbox": [
+    57.01408311032398,
+    16.751288694035708,
+    1118.3400000000001,
+    106.92452582607027,
+    77.89871130596427,
+    1128.3400000000001
+   ],
+   "volume": 15007.999999999996,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "roller_carrier_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "plan_poly",
+   "moves": true,
+   "bbox": [
+    -28.00000000000002,
+    -110.3,
+    1118.3400000000001,
+    27.999999999999986,
+    -82.0,
+    1128.3400000000001
+   ],
+   "volume": 15007.999999999998,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "roller_stud_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_round",
+   "moves": true,
+   "bbox": [
+    -9.500000000000018,
+    -101.7,
+    1101.3400000000001,
+    9.499999999999982,
+    -82.7,
+    1136.3400000000001
+   ],
+   "volume": 9923.505794526758,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1
+  },
+  {
+   "id": "screw_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    -184.53520777580994,
+    95.49999999999999,
+    1035.5,
+    -170.53520777580994,
+    109.49999999999999,
+    1935.5
+   ],
+   "volume": 138544.2360233099,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1,
+   "simplification": "rule 4: screw as a cylinder at its drawn footprint (major diameter)"
+  },
+  {
+   "id": "screw_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    170.53520777580994,
+    95.49999999999999,
+    1035.5,
+    184.53520777580994,
+    109.49999999999999,
+    1935.5
+   ],
+   "volume": 138544.2360233099,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1,
+   "simplification": "rule 4: screw as a cylinder at its drawn footprint (major diameter)"
+  },
+  {
+   "id": "screw_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    -7.000000000000037,
+    -212.0,
+    1035.5,
+    6.999999999999963,
+    -198.0,
+    1935.5
+   ],
+   "volume": 138544.23602330987,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1,
+   "simplification": "rule 4: screw as a cylinder at its drawn footprint (major diameter)"
+  },
+  {
+   "id": "screw_end_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    -4.000000000000037,
+    -209.0,
+    1024.5,
+    3.9999999999999623,
+    -201.0,
+    1035.5
+   ],
+   "volume": 552.9203070318032,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1
+  },
+  {
+   "id": "screw_end_a",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "rotated_copy",
+   "moves": false,
+   "bbox": [
+    -181.5352077758099,
+    98.49999999999999,
+    1024.5,
+    -173.5352077758099,
+    106.49999999999999,
+    1035.5
+   ],
+   "volume": 552.9203070318028,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1,
+   "copy_of": "screw_end_c",
+   "screw": "a"
+  },
+  {
+   "id": "screw_end_b",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "rotated_copy",
+   "moves": false,
+   "bbox": [
+    173.5352077758099,
+    98.50000000000006,
+    1024.5,
+    181.5352077758099,
+    106.50000000000006,
+    1035.5
+   ],
+   "volume": 552.9203070318032,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1,
+   "copy_of": "screw_end_c",
+   "screw": "b"
+  },
+  {
+   "id": "sleeve",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "section",
+   "moves": true,
+   "bbox": [
+    -73.02499999999999,
+    -73.02499999999999,
+    1089.8400000000001,
+    73.02499999999999,
+    73.02499999999999,
+    1829.8400000000001
+   ],
+   "volume": 1054584.9408716634,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "stabilizer_ring",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "section",
+   "moves": true,
+   "bbox": [
+    -165.0,
+    -165.0,
+    1098.3400000000001,
+    165.0,
+    165.0,
+    1118.3400000000001
+   ],
+   "volume": 1082278.6691616839,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "stop_sleeve_a",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    -202.53520777580994,
+    77.49999999999999,
+    1886.3400000000001,
+    -152.53520777580994,
+    127.49999999999999,
+    1905.5
+   ],
+   "volume": 37620.57202673749,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1
+  },
+  {
+   "id": "stop_sleeve_b",
+   "source_sketch": "s2",
+   "revision": "r16",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    152.53520777580994,
+    77.49999999999999,
+    1886.3400000000001,
+    202.53520777580994,
+    127.49999999999999,
+    1905.5
+   ],
+   "volume": 37620.57202673749,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1
+  },
+  {
+   "id": "stop_sleeve_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_round",
+   "moves": false,
+   "bbox": [
+    -25.00000000000004,
+    -230.0,
+    1886.3400000000001,
+    24.99999999999996,
+    -180.0,
+    1905.5
+   ],
+   "volume": 37620.57202673749,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1
+  },
+  {
+   "id": "support_box_a",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -238.28732985774184,
+    -154.8957621135332,
+    1872.3400000000001,
+    -139.87132295877117,
+    -63.43423788646686,
+    2032.4
+   ],
+   "volume": 758684.3999999999,
+   "is_valid": true,
+   "axis_theta": 210.0,
+   "n_solids": 1
+  },
+  {
+   "id": "support_box_b",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    139.8713229587711,
+    -154.8957621135333,
+    1872.3400000000001,
+    238.28732985774178,
+    -63.43423788646694,
+    2032.4
+   ],
+   "volume": 758684.4000000004,
+   "is_valid": true,
+   "axis_theta": 330.0,
+   "n_solids": 1
+  },
+  {
+   "id": "support_box_c",
+   "source_sketch": "s3",
+   "revision": "r14",
+   "form": "place_radial",
+   "moves": true,
+   "bbox": [
+    -29.99999999999999,
+    178.83,
+    1872.3400000000001,
+    30.000000000000014,
+    257.83000000000004,
+    2032.4
+   ],
+   "volume": 758684.4000000001,
+   "is_valid": true,
+   "axis_theta": 90.0,
+   "n_solids": 1
+  },
+  {
+   "id": "tie_post_a",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    -278.2717227504694,
+    96.01923788646683,
+    1995.5,
+    -196.31019852340305,
+    177.98076211353313,
+    2047.4
+   ],
+   "volume": 186840.00000000038,
+   "is_valid": true,
+   "axis_theta": 150.0,
+   "n_solids": 1
+  },
+  {
+   "id": "tie_post_b",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    196.31019852340305,
+    96.01923788646683,
+    1995.5,
+    278.2717227504694,
+    177.98076211353313,
+    2047.4
+   ],
+   "volume": 186840.00000000038,
+   "is_valid": true,
+   "axis_theta": 30.0,
+   "n_solids": 1
+  },
+  {
+   "id": "tie_post_c",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "place_radial",
+   "moves": false,
+   "bbox": [
+    -30.000000000000057,
+    -304.0,
+    1995.5,
+    29.999999999999954,
+    -244.0,
+    2047.4
+   ],
+   "volume": 186840.00000000035,
+   "is_valid": true,
+   "axis_theta": 270.0,
+   "n_solids": 1
+  },
+  {
+   "id": "top_tie_plate",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "section",
+   "moves": false,
+   "bbox": [
+    -310.0000001,
+    -310.0000001,
+    2047.3999999,
+    310.0000001,
+    310.0000001,
+    2097.4000001
+   ],
+   "volume": 2146964.4194632685,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "v_insert",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "section",
+   "moves": true,
+   "bbox": [
+    -161.0,
+    -161.0,
+    1950.8400000000001,
+    161.0,
+    161.0,
+    1960.3400000000001
+   ],
+   "volume": 126896.78126012557,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "washer",
+   "source_sketch": "s4",
+   "revision": "r8",
+   "form": "section",
+   "moves": false,
+   "bbox": [
+    -71.6,
+    -71.6,
+    205.09,
+    71.6,
+    71.6,
+    206.39000000000001
+   ],
+   "volume": 1829.6635614507068,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "wingnut",
+   "source_sketch": "step7",
+   "revision": null,
+   "form": "base_part",
+   "moves": false,
+   "bbox": [
+    -115.0,
+    -95.14,
+    157.09,
+    115.0,
+    95.14,
+    213.09000020000005
+   ],
+   "volume": 352473.7663985852,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1
+  },
+  {
+   "id": "iris_envelope",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "assumed_envelope",
+   "moves": true,
+   "bbox": [
+    -66.675,
+    -66.675,
+    1019.84,
+    66.675,
+    66.675,
+    1089.8400000000001
+   ],
+   "volume": 329401.0313960508,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1,
+   "simplification": "rule 5: iris (other developer): annulus iris.throat_open_radius to drill.inner_barrel_id / 2 over the head band tip to head_top",
+   "status": "ASSUMED"
+  },
+  {
+   "id": "spider_joint_envelope",
+   "source_sketch": "s6",
+   "revision": "r7",
+   "form": "assumed_envelope",
+   "moves": true,
+   "bbox": [
+    -66.675,
+    -66.675,
+    1819.8400000000001,
+    66.675,
+    66.675,
+    1829.8400000000001
+   ],
+   "volume": 139661.24892624782,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1,
+   "simplification": "rule 5: spider-to-inner-barrel joint (other developer): disc r drill.inner_barrel_id / 2 from drill_top to the barrel socket floor",
+   "status": "ASSUMED"
+  }
+ ],
+ "build_errors": [],
+ "base_parts": {
+  "collet": {
+   "file": "parts_cache/collet_100p0.FCStd",
+   "object": "Body",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     100.00000000000003
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  "holder": {
+   "file": "parts_cache/holder.FCStd",
+   "object": "Body",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     109.09000000000003
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  "receiver": {
+   "file": "parts_cache/receiver.FCStd",
+   "object": "Body",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     112.00000000000003
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  "wingnut": {
+   "file": "parts_cache/nut.FCStd",
+   "object": "Body",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     157.09000010000003
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ]
+  }
+ }
+}

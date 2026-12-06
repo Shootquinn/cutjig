@@ -1,0 +1,155 @@
+{
+ "head_sha": "e2ce880352bf056e20b3b428b9a0ef67e6a2d565",
+ "inputs": {
+  "params.yaml": "9469288a75c2dc57536e2a37f4e18db32e5da2a10d3bf8139cedfe006811c7b7",
+  "docs/sketches/proposed_params.yaml": "91ed528bf7135340313d9ea601db267c7c490a423ee9afbad256888853be9d75",
+  "docs/sketches/s4_spec.yaml": "a66f0bcadde9c36c0ed0358f20130a239ab64c0197892cc0526a0e3a7cfafd34",
+  "docs/sketches/s4_checks_r8.json": "ff351c31777c7da8b33bccfc362f0f3f004e9910ad36999b8720551d64bfba07",
+  "docs/sketches/s3_spec.yaml": "f613fa84bd2ddc9bc418aea61c7c15172b748ec9dbc0a8b3c448971f5511f42a",
+  "docs/sketches/s3_checks_r14.json": "0ae2e7610cc5078593a741acd6cd881946163ca9a7cc46e42d558c3115614239",
+  "docs/sketches/s6_spec.yaml": "129aa06c6623e632068917ac837ccc99216e19cbdab3c8df6a17293660875b77",
+  "docs/sketches/s6_checks_r7.json": "db61dbb107e8ed2f72f2bd9bc040948817d5e93cfedb3c490f13e137ee9df306",
+  "docs/sketches/s2_spec.yaml": "50e229a0ac9deb032f290a0768856ba78090a3ebade167aa0c26795efaaa5afe",
+  "docs/sketches/s2_checks_r16.json": "65b35b5cbd91de30e4a01664e97b1e149dc4d8d68d1a5cfdd5b91d8d11131450",
+  "docs/sketches/s1_spec.yaml": "c00ef857d344fb6402fcd827413d1fa0ab32181ac3175fb10f8d083e9b1c75db",
+  "docs/sketches/s1_checks_r16.json": "be5e2916c73031c117bcfcbe2fd22c9fbe04da15f27ff1df50fe8cdecb77d853"
+ },
+ "unique_id_count": 218,
+ "poses": [
+  "load",
+  "start",
+  "capture_end",
+  "park",
+  "top_stop"
+ ],
+ "built_poses": [
+  "capture_end"
+ ],
+ "stages": "solids,clash",
+ "freecad_version": "1.1.4",
+ "base_parts": {
+  "collet": {
+   "file": "parts_cache/collet_100p0.FCStd",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     100.00000000000003
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "object": "Body"
+  },
+  "holder": {
+   "file": "parts_cache/holder.FCStd",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     109.09000000000003
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "object": "Body"
+  },
+  "receiver": {
+   "file": "parts_cache/receiver.FCStd",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     112.00000000000003
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "object": "Body"
+  },
+  "wingnut": {
+   "file": "parts_cache/nut.FCStd",
+   "transform": [
+    [
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     157.09000010000003
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "object": "Body"
+  }
+ },
+ "control": "move_part",
+ "run_seconds": 24.9,
+ "sentinel": "SKETCH3D BUILD COMPLETE"
+}

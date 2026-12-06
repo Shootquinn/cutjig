@@ -1,0 +1,6 @@
+{
+ "control": "keys_read",
+ "target": {
+  "key": "base.plate_thickness"
+ }
+}

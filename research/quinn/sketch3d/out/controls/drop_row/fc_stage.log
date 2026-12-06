@@ -1,0 +1,7 @@
+19:01:44 START poses ['load', 'start', 'capture_end', 'park', 'top_stop'] stages ['solids'] control drop_row
+19:01:46 POSE load solids 190 errors 0 1.8s
+19:01:48 POSE start solids 190 errors 0 1.6s
+19:01:49 POSE capture_end solids 191 errors 0 1.6s
+19:01:51 POSE park solids 190 errors 0 1.6s
+19:01:52 POSE top_stop solids 190 errors 0 1.6s
+19:01:52 FC STAGE COMPLETE

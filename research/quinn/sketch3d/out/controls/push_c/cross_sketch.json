@@ -1,0 +1,196 @@
+{
+ "rows": [
+  {
+   "id": "collet",
+   "specs": [
+    "s1",
+    "step7"
+   ],
+   "pose": "capture_end",
+   "field": "step7_x_min",
+   "delta": 0.29999999999999716,
+   "s1": -67.29,
+   "step7": -66.99000000000001
+  },
+  {
+   "id": "collet",
+   "specs": [
+    "s1",
+    "step7"
+   ],
+   "pose": "capture_end",
+   "field": "step7_x_max",
+   "delta": -0.29999999999999716,
+   "s1": 67.29,
+   "step7": 66.99000000000001
+  },
+  {
+   "id": "collet",
+   "specs": [
+    "s1",
+    "step7"
+   ],
+   "pose": "capture_end",
+   "field": "step7_y_min",
+   "delta": 0.29999999999999716,
+   "s1": -67.29,
+   "step7": -66.99000000000001
+  },
+  {
+   "id": "collet",
+   "specs": [
+    "s1",
+    "step7"
+   ],
+   "pose": "capture_end",
+   "field": "step7_y_max",
+   "delta": -0.29999999999999716,
+   "s1": 67.29,
+   "step7": 66.99000000000001
+  },
+  {
+   "id": "holder",
+   "specs": [
+    "s1",
+    "step7"
+   ],
+   "pose": "capture_end",
+   "field": "step7_x_min",
+   "delta": -4.159999999999997,
+   "s1": -72.04,
+   "step7": -76.2
+  },
+  {
+   "id": "holder",
+   "specs": [
+    "s1",
+    "step7"
+   ],
+   "pose": "capture_end",
+   "field": "step7_x_max",
+   "delta": 4.159999999999997,
+   "s1": 72.04,
+   "step7": 76.2
+  },
+  {
+   "id": "holder",
+   "specs": [
+    "s1",
+    "step7"
+   ],
+   "pose": "capture_end",
+   "field": "step7_y_min",
+   "delta": -4.159999999999997,
+   "s1": -72.04,
+   "step7": -76.2
+  },
+  {
+   "id": "holder",
+   "specs": [
+    "s1",
+    "step7"
+   ],
+   "pose": "capture_end",
+   "field": "step7_y_max",
+   "delta": 4.159999999999997,
+   "s1": 72.04,
+   "step7": 76.2
+  },
+  {
+   "id": "holder",
+   "specs": [
+    "s1",
+    "step7"
+   ],
+   "pose": "capture_end",
+   "field": "step7_z_max",
+   "delta": 6.000000000000028,
+   "s1": 213.84,
+   "step7": 219.84000000000003
+  },
+  {
+   "id": "receiver",
+   "specs": [
+    "s1",
+    "step7"
+   ],
+   "pose": "capture_end",
+   "field": "step7_x_min",
+   "delta": 20.0,
+   "s1": -100.0,
+   "step7": -80.0
+  },
+  {
+   "id": "receiver",
+   "specs": [
+    "s1",
+    "step7"
+   ],
+   "pose": "capture_end",
+   "field": "step7_x_max",
+   "delta": -20.0,
+   "s1": 100.0,
+   "step7": 80.0
+  },
+  {
+   "id": "receiver",
+   "specs": [
+    "s1",
+    "step7"
+   ],
+   "pose": "capture_end",
+   "field": "step7_y_min",
+   "delta": 19.999999999999986,
+   "s1": -100.0,
+   "step7": -80.00000000000001
+  },
+  {
+   "id": "receiver",
+   "specs": [
+    "s1",
+    "step7"
+   ],
+   "pose": "capture_end",
+   "field": "step7_y_max",
+   "delta": -19.999999999999986,
+   "s1": 100.0,
+   "step7": 80.00000000000001
+  },
+  {
+   "id": "receiver",
+   "specs": [
+    "s1",
+    "step7"
+   ],
+   "pose": "capture_end",
+   "field": "step7_z_max",
+   "delta": 12.000000100000108,
+   "s1": 188.5,
+   "step7": 200.5000001000001
+  },
+  {
+   "id": "wingnut",
+   "specs": [
+    "s1",
+    "step7"
+   ],
+   "pose": "capture_end",
+   "field": "step7_y_min",
+   "delta": 19.86,
+   "s1": -115.0,
+   "step7": -95.14
+  },
+  {
+   "id": "wingnut",
+   "specs": [
+    "s1",
+    "step7"
+   ],
+   "pose": "capture_end",
+   "field": "step7_y_max",
+   "delta": -19.86,
+   "s1": 115.0,
+   "step7": 95.14
+  }
+ ]
+}

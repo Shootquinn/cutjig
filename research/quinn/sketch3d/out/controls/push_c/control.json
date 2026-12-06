@@ -1,0 +1,15 @@
+{
+ "control": "push_c",
+ "target": {
+  "pair": [
+   "anchor_a",
+   "coupling_sleeve_a"
+  ],
+  "pose": "capture_end",
+  "translate": [
+   0.0,
+   0.0,
+   -0.5
+  ]
+ }
+}
