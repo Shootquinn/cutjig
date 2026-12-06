@@ -280,10 +280,7 @@ def t3d1_failures(d):
     return bad
 
 
-@pytest.mark.parametrize("fid", all_ids())
-def test_t3d1_coverage(fid):
-    bad = t3d1_id(OUT, fid)
-    assert not bad, bad
+# T3D-1 per-id coverage runs inside test_t3d1_totals (t3d1_failures covers every id).
 
 
 def test_t3d1_totals():
@@ -355,11 +352,11 @@ def t3d2_failures(d, pose):
     return [b for i in all_ids() for b in t3d2_id(d, pose, i)]
 
 
-@pytest.mark.parametrize("fid", all_ids())
 @pytest.mark.parametrize("pose", POSES)
-def test_t3d2_fidelity(pose, fid):
-    bad = t3d2_id(OUT, pose, fid)
-    assert not bad, bad
+def test_t3d2_fidelity(pose):
+    """All ids at one pose; the message lists every failing id (test count capped at 500, human 2026-12-05)."""
+    bad = t3d2_failures(OUT, pose)
+    assert not bad, f"{len(bad)} failures: " + "; ".join(bad[:40])
 
 
 FIELDS = (("z_min", lambda r: r.get("z_min")), ("z_max", lambda r: r.get("z_max")),

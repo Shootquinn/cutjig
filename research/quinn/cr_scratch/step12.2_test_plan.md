@@ -46,3 +46,6 @@ Scratch build from expected boxes: T3D-0/1/2 read zero, a 1 mm shift fires, suit
 Problems: (1) `sketch_loader.Params` lets params.yaml win over the overlay; Detail 12.2 says overlay wins. Shadowed keys fail K2, so values agree today. (2) The S4 mapping and `core_750` at capture_end only follow mechanically from rules 1 and 6; a different ruling changes the suite before the build.
 
 SIGNED, The Software Engineer, 2026-12-05. Collected 1337, red 1337 (all MISSING).
+
+## Amendment A1 (orchestrator, 2026-12-05, human ruling: at most 500 tests)
+Per-id parametrization removed: T3D-1 coverage (218) folds into `test_t3d1_totals` (`t3d1_failures` already checks every id); T3D-2 fidelity is one test per pose over all ids (`t3d2_failures`; the message lists each failing id). Assertions, tolerances, controls and output interface unchanged. Collected 34 (was 1337).
