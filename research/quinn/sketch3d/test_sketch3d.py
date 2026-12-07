@@ -63,6 +63,7 @@ TOL, TOL_BASE, FUZZ, V_MIN, T_MIN, GROW, PITCH_TOL = 0.01, 0.05, 0.05, 1.0, 0.05
 ECHO_R7 = {"tie_underside_z_A": 1987.40, "tie_underside_z_S": 2047.40, "frame_top_z_S": 2097.40,
            "moving_top_z_S": {"load": 2041.25, "park": 2041.25, "top_stop": 2046.25}}   # run 7 (12.2 A1 to A4)
 SEAT_DROP_KEY = "base.plate_thickness"   # 12.3 R1, R-a option B: the whole stack drops by the run-7 plate thickness
+PLYWOOD_KEY, FLOOR_PAD_KEY = "base.plywood", "base.floor_pad"   # 12.4 6b: [x, y, thickness]; z_S rise = sum of [2]
 
 
 @functools.lru_cache(maxsize=None)
@@ -814,6 +815,10 @@ def test_t3d4_echo(pose):
     sols = solids(OUT, pose)
     real = [s for s in sols.values() if s["form"] != "assumed_envelope"]
     P, bad, ECHO = player(), [], echo()
+    # 12.4 6b: plywood sheet + T5 floor pads lift every z_S height; z_A unchanged
+    rise = P.get(PLYWOOD_KEY)[2] + P.get(FLOOR_PAD_KEY)[2]
+    ECHO = {k: (v if k.endswith("_z_A") else {p: z + rise for p, z in v.items()} if isinstance(v, dict) else v + rise)
+            for k, v in ECHO.items()}
     if abs(P.get("frame_upper.top_tie_z") - ECHO["tie_underside_z_A"]) > TOL or             abs(C.to_shop_floor(ECHO["tie_underside_z_A"], P) - ECHO["tie_underside_z_S"]) > TOL:
         bad.append(f"params frame_upper.top_tie_z {P.get('frame_upper.top_tie_z')} / datum offset no longer echo "
                    f"{ECHO['tie_underside_z_A']:.2f} z_A = {ECHO['tie_underside_z_S']:.2f} z_S (R1 option B)")
