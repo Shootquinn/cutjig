@@ -332,3 +332,6 @@ Gate 3g rulings, 2026-12-07:
 | 7 | tests amended for two rails per column | orchestrator |
 
 Acceptance on the 3a2 rerun (DERIVED): capture 500.00, stroke 625.00; no pair below g_min 10; ring 0.2632, stabilizer 0.3863 N/um (low 0.193, 0.251); printed parts at most 300; 24 of 24 foot bolts in slots.
+
+ACCEPTED (human, 2026-12-07): ring-to-frame 0.1738 N/um, stabilizer-to-frame 0.2504 N/um, drift 575 um at the roller plane; requirement 0.143 N/um; material `Prusament PC Blend Carbon Fiber`
+
