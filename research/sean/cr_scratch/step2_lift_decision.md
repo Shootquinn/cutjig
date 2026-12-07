@@ -248,3 +248,86 @@ No Quinn dependency: R2-2, R2-3, R2-15a to f, R2-17, R2-18. R2-1 waits on Quinn 
 ## 5 Gameplan lines to change
 
 none
+
+## 6 12.4 dispositions
+
+Added at Step 8.2 (The Engineer, 2026-12-07). Quinn's Step 12.4 layout is the geometry of record and the 2D set S1 r16, S2 r16, S3 r14, S4 r8, S6 r7 is frozen as history (Design Note 55 (2); records carry `superseded_by` "Quinn 12.4 layout (Design Note 55 (2))"). S5 r2 retires unaccepted (wip/ only). Sections 1 to 5 stand as the record at the Step 2 close; **where this section differs, this section governs.** Sources: research/sean/cr_scratch/step_replan_manager_open.md section 1 (impact table) and section 2; Design Note 55 (1) to (10); restated numbers from research/sean/cr_scratch/step8.2_engineer_w_restatement.md section 2 (DERIVED; premises as section 3 of this record; script `D:/Unleashed Robotics/_scratch/cutjig/open4/w82/calc.py`). Dispositions: KEPT (decision stands; numbers restated where cited), REPLACED (the 12.3 or 12.4 layout decides it; Quinn key named), MOVED (decision stands, detailing re-done on the 12.4 parts at the named Step 8.x), RETIRED (Design Note named). Checked by research/sean/cr_scratch/step82_check.py (D82-1, D82-2).
+
+### 6.1 Row dispositions
+
+| ID | 12.4 effect | Disposition | Quinn key or Design Note | Owner | Step | At W 63.67 kg |
+|---|---|---|---|---|---|---|
+| R2-1 | Method unchanged; home-switch brackets ride the screw stack (`jackscrew.anchor_z` 1042.94). Controller inputs: the park-pin latched-out enable switch and the three gear-guard interlocks drop; an enable lamp output is added; drivers-locked-out rule at 8.7 | KEPT | Design Note 55 (7), (8) | | | Empty-ring static lift at mu 0.20: 0.486 to 0.375 N m (81 to 62 percent of 0.6). Retract band 0.542 to 0.6 becomes 0.452 to 0.6 N m at mu 0.15 |
+| R2-2 | Fixed anchor pair survives; anchor block and load-cell carrier rise +79.44 (`jackscrew.anchor_bearing_z` 1057.94); screw 820.56 | MOVED | 12.4 `jackscrew.anchor_bearing_z`, `jackscrew.anchor_z` | Sean | Step 8.6 | S3-2 least margin (static lateral) 5.83 to 6.57 at P_cr 3175.6 N (L 870 premise; the shorter screw raises P_cr; not re-run) |
+| R2-3 | None | KEPT | | | | |
+| R2-4 | Rails on the inboard column face, two runs per column (3 x 701.4, 3 x 762.8 from six HGR15 1200, Design Note 55 (3)), one HGH15CA per carriage, printed CF-PC brackets on both rings, ring ears deleted. S6-8 and the coaxiality basis (a) were 2D values; Quinn closed stiffness | REPLACED | 12.4 `guide.type`, `guide.rail_face`, `guide.lift_block_count`, `guide.rail_length`, `guide.rail_length_low`, `ring.ear_s_out` (NO ROLE) | Sean (bracket detailing) | Step 8.6 | |
+| R2-5 | Top end unchanged; W falls | KEPT | | Quinn (race basis, bushing grade, stub, mesh: batch 6 B6-3, B6-7; cutter joint B4-2) | Step 8.8 (push to Quinn) | W 82.51 to 63.67 kg. Ring-side mass 47.35 to 28.51 kg. Race 1692.80 / 1464.47 to 1507.98 / 1279.64 N (mu 0.15 / 0.20). Ratio 0.986 to 0.878 (load reading, governs), 0.693 to 0.667 (contact). Headroom 24.41 N, 2.49 kg to 209.23 N, 21.33 kg. Iris pinion vertical 564.27 to 502.66 N; inner bushing 1140.3 N, 9.50 MPa to 1015.8 N, 8.47 MPa. No race flip; B7-4 dropped |
+| R2-6 | Tr14x3 survives; length 820.56 | KEPT | 12.4 `jackscrew.length` | | | W 82.51 to 63.67 kg. S3-2 margins (static, capture, retract, lateral, stall up) 11.77, 10.45, 8.59, 5.83, 7.76 to 15.25, 13.11, 10.30, 6.57, 7.76 against SF 3 (P_cr 3175.6 N, conservative) |
+| R2-6a | Vendor not named; the 911.00 drawn bar was the 2D screw; the 12.4 screw is 820.56 | KEPT | 12.4 `jackscrew.length` | Sean (vendor, bar cut length) | Step 8.6 | |
+| R2-7 | Counts unchanged | KEPT | | | | Capture lift at mu 0.20 0.547 to 0.436 N m, 91.1 to 72.7 percent of 0.6 N m |
+| R2-7a | Class 0.6 N m ASSUMED; model owed | KEPT | | Sean (model, holding torque, pull-out curve) | Step 8.6 (before the anchor-block and motor-mount release) | W 82.51 to 63.67 kg. Capture lift at mu 0.20 0.547 to 0.436 N m: 91.1 to 72.7 percent of 0.6; on a 0.45 N m class 121.6 to 96.9 percent (flips back above W 66.05 kg, 2.38 kg away: marginal) |
+| R2-8 | Speeds unchanged | KEPT | | Sean (pull-out at 150 and 500 rpm with the R2-7a model) | Step 8.6 | W 82.51 to 63.67 kg. Rapid threshold 0.486 to 0.375 N m. Empty-ring static 0.395 / 0.486 to 0.305 / 0.375 N m. Required pull-out 0.547 to 0.436 N m, 91.1 to 72.7 percent of 0.6 |
+| R2-9 | F_bind 300 N stands; the limit is still set at mu 0.15 | KEPT | | Sean (R2-7a model read against 0.555 N m) | Step 8.6 | W 82.51 to 63.67 kg. Per screw 369.80 to 308.19 N; 90.3 / 110.9 to 75.3 / 92.5 percent of F_stall. Torque to free 300 N 0.542 / 0.666 to 0.452 / 0.555 N m. Full current frees 300 N up to mu 0.174 to 0.222. Bind freed at mu 0.20 190.58 to 375.40 N. Retract buckling margin 8.59 to 10.30 |
+| R2-10 | Three pads kept; arms ride the stack (`descent.arm_z` 1034.48); feet are three identical 210 x 210 x 10 plates, so the 2.R foot-bolt T_max and foot moments are not scaled | MOVED | 12.4 `descent.arm_z`, `frame_upper.foot`, `frame_upper.foot_plate_x` | Sean | Step 8.6 | W 82.51 to 63.67 kg. One-pad bound 2037.72 / 1809.39 to 1852.90 / 1624.56 N (mu 0.15 / 0.20); feet, pads, posts and arms rated at 8.6 on 1852.90 N |
+| R2-11 | Park pin, lug, block, flag and latched-out switch dropped; the self-locking Tr14x3 holds (mu 0.0738 threshold, DV-12, independent of W) with an enable lamp; Quinn's re-placed lug (`park_pin.lug_mass` 0.80) not built | RETIRED | Design Note 55 (7) | Sean (enable lamp and its controller output) | Step 8.6 | Pin load cases retire with the pin: hold 809.41 to 624.58 N, up 418.91 to 603.74 N, down 2037.72 to 1852.90 N (W 82.51 to 63.67 kg); the lead carries the hold |
+| R2-12 | Free-standing kept (no floor anchors); footprint is the star 789.16 x 683.43 on a loose 914.4 square plywood sheet; the r16 tip forces retire | REPLACED | 12.4 `base.footprint_tip_edge`, `base.plywood`, `icd.footprint_x`, `bolt_down.method` | | | Tipping: Quinn's uplift margin 31.6 N at foot b stays a lower bound (printed brackets add restoring mass) |
+| R2-13 | Base plate and receiver gone; the stall-down path is collet, stand, stand node pad, member C, star | MOVED | 12.4 `base.stand_node` | Sean (stand rated to N5) | Step 8.5 | N5 2037.72 N (ruled 2037.73) to 1852.90 N at mu 0.15; 1809.39 to 1624.56 N at mu 0.20; W 82.51 to 63.67 kg. Carrier annulus 12.91 MPa retires with the receiver path |
+| R2-14 | Hexapod deleted; stabilizer on the rails, hung on a three-rod M8 link; the strut-and-joint test (Design Note 52 (b)), S6-12, 22.5 and 229.13 N/um retire | REPLACED | 12.3 `link.form`, `link.mass`, `stabilizer.mass` (Quinn Design Note 26 R1) | | | Out of W: struts 19.678, end fittings 5.546, node cheeks 0.865 kg; stabilizer 4.371 to 3.501 kg; link 0.737 kg in |
+| R2-15a | Guard deleted at 12.3; its interlocks drop; drivers-locked-out rule goes in the 8.7 assembly order | REPLACED | 12.3 deletion: `research/quinn/sketch3d/placeholders.md` "gear_guard_1"; Design Note 55 (8) | Sean (drivers-locked-out rule) | Step 8.7 | Guard 0.80 kg out of W |
+| R2-15b | Sleeves ride the stack | KEPT | | | | |
+| R2-15c | `hood_23c` still in the 12.4 model | KEPT | | | | |
+| R2-15d | None | KEPT | | | | |
+| R2-15e | Hook height moves +21.05 in z_S (datum: `jig.datum_a_above_floor` 81.05) | KEPT | 12.4 `jig.datum_a_above_floor` | The Engineer (`install.hook_height_min` restated) | Step 8.3 | |
+| R2-15f | Camera stays on the stabilizer underside between the bottom-bracket feet | KEPT | | | | |
+| R2-16a | `upper.metal_stop` text: three pads kept; band restated | MOVED | 12.4 `descent.arm_z` | The Engineer (8.3 change list; Sean approves) | Step 8.3 | Per-pad band 679.24 to 2037.72 N becomes 617.63 to 1852.90 N at W 63.67 kg (was 82.51); pad, post, arm and cleat rating at 8.6 |
+| R2-16b | `upper.park_lock` REWRITE to the lead-only hold with an enable lamp; pin text retires | MOVED | Design Note 55 (7) | The Engineer (8.3 change list; Sean approves) | Step 8.3 | |
+| R2-16c | `strap.*` KEEP | MOVED | | The Engineer (8.3 change list; Sean approves) | Step 8.3 | |
+| R2-16d | `stop.rated_load` to the per-pad band | MOVED | | The Engineer (8.3 change list; Sean approves) | Step 8.3 | 679.24 to 2037.72 N becomes 617.63 to 1852.90 N at W 63.67 kg (was 82.51) |
+| R2-16e | `icd.stop_rating` follows R2-16d | MOVED | | The Engineer (8.3 change list; Sean approves) | Step 8.3 | |
+| R2-16f | ASSEMBLY.md ICD "stop rating" follows R2-16d (waits on N8) | MOVED | | The Engineer (8.3 change list; Sean approves) | Step 8.3 | |
+| R2-16g | `icd.column_foot_moment`: three identical feet; the 2.R moments retire | MOVED | 12.4 `frame_upper.foot` | The Engineer (8.3 change list; value from 8.6) | Step 8.3 | One-pad bound 2037.72 to 1852.90 N; moments re-derived at 8.6 |
+| R2-16h | `icd.coaxiality_chain`: entries [0] plate key and stop pin and [1] receiver spigot name deleted parts; rewritten on the stand path; `base.spigot_hole_dia` retires with the plate | MOVED | 12.3 `base.plate_thickness` 0.0 | The Engineer (8.3 change list; Sean approves) | Step 8.3 | |
+| R2-16i | Retract current limit kept; values restated | MOVED | | The Engineer (8.3 change list; Sean approves) | Step 8.3 | Band 0.542 to 0.6 becomes 0.452 to 0.6 N m at mu 0.15; full current frees 300 N up to mu 0.174 to 0.222; at mu 0.20 frees 190.58 to 375.40 N; model read 0.666 to 0.555 N m; W 82.51 to 63.67 kg |
+| R2-16j | `icd.torque_reaction` REWRITE: carriages, rails, columns, feet, star; the core end through collet, stand, stand node, member C (no base plate, no receiver) | MOVED | 12.4 `base.stand_node` | The Engineer (8.3 change list; Sean approves) | Step 8.3 | |
+| R2-16k | `icd.tipover_statement` REWRITE on the star footprint and plywood; r16 tip forces retire | MOVED | 12.4 `base.footprint_tip_edge` | The Engineer (8.3 change list; Sean approves) | Step 8.3 | |
+| R2-16l | ASSEMBLY.md hard-stop sentence (three pads) unchanged by 12.4 (waits on N8) | MOVED | | The Engineer (8.3 change list; Sean approves) | Step 8.3 | |
+| R2-16m | ASSEMBLY.md Descent loop: base plate and receiver drop; loop through collet, stand, stand node, member C, star (waits on N8) | MOVED | 12.4 `base.stand_node` | The Engineer (8.3 change list; Sean approves) | Step 8.3 | Stall-down 3 F_stall + W 1852.90 N |
+| R2-16n | Manual raise RETIRE, executed at 8.3 | MOVED | | The Engineer (8.3 change list; Sean approves) | Step 8.3 | |
+| R2-16o | ASSEMBLY.md Column feet: three identical 210 x 210 x 10 plates, `frame_upper.foot_bolts_a/b/c`, no base plate (waits on N8) | MOVED | 12.4 `frame_upper.foot_bolts_a` | The Engineer (8.3 change list; Sean approves) | Step 8.3 | |
+| R2-17a | Pad, arm and carrier clearances re-measured on the 12.4 parts; pad to ring ear retires with the ears | MOVED | 12.4 `descent.arm_z` | Sean | Step 8.6 | |
+| R2-17b | Anchor-face fit on the 56 x 42 block at +79.44 against the catalogue d1, D1 | MOVED | 12.4 `jackscrew.anchor_bearing_z` | Sean | Step 8.6 | |
+| R2-17c | Step (i) process kept; `--stale` checks 0 records after the freeze, so each 8.x check carries the rule for its own outputs | KEPT | | | | |
+| R2-17d | Nut 0.14 kg kept (nuts 0.42 kg in W) | KEPT | | Sean (vendor nut mass with R2-6a) | Step 8.6 | |
+| R2-17e | 2D drawing NOTEs: no further 2D revision | RETIRED | Design Note 55 (2) | | | |
+| R2-17f | KRE32 stud sheet against the 12.3 roller carriers | MOVED | 12.3 `stabilizer.mass` | Sean | Step 8.6 | |
+| R2-17g | Stale 2D spec literals: frozen with the set | RETIRED | Design Note 55 (2) | | | |
+| R2-17h | Other batch 2 B2-6 masses | KEPT | | Sean (masses into the BOM) | Step 8.7 | |
+| R2-17i | `--stale` blind spots: the 12.4 keys sit outside params.yaml (replan F-5); the 8.3 audit A4-1 to A4-4 replaces it | RETIRED | Design Note 55 (2) | | | |
+| R2-17j | Overlay source texts: the docs/sketches overlay is reduced at 8.3 | RETIRED | Design Note 55 (2) | | | |
+| R2-18a | Torque key collet to stand (receiver re-seated) | MOVED | 12.4 `base.stand_node` | Sean | Step 8.5 | |
+| R2-18b | Nut press pads on the collet nut on the stand | MOVED | 12.4 `base.stand_node` | Sean | Step 8.5 | |
+| R2-18c | Nut-housing model on the ring side | MOVED | | Sean | Step 8.6 | |
+| R2-18d | Stays retired | KEPT | Design Note 34 | | | |
+
+Counts: 51 rows; KEPT 18, REPLACED 4 (R2-4, R2-12, R2-14, R2-15a), MOVED 24 (R2-2, R2-10, R2-13, R2-16a to o, R2-17a, b, f, R2-18a to c), RETIRED 5 (R2-11, R2-17e, g, i, j) (step82_check.py D82-1, run of record in step8.2_engineer_freeze.md section 5).
+
+### 6.2 Restated numbers (W 63.67 kg)
+
+W = 63.67 kg (63.668), 624.58 N, 208.19 N per screw (DERIVED; 12.4 layout with Design Note 55 (4), (7), (8): one block per stabilizer carriage, no lug, no guard; Quinn's model as drawn 65.07 kg). The accepted W was 82.51 kg. The tie box at r 326 (19.46 kg DERIVED, step8.1_engineer_blockout.md Correction 3, against `frame_upper.tie_box_mass` 16.85 ASSUMED) is fixed mass, outside W (s1_mass_report_r16.json `load.items` "box tie ring" carries no W tag, MEASURED): W unchanged, jig mass +2.61 kg, foot preload up.
+
+| Quantity | Accepted (W 82.51 kg) | Restated (W 63.67 kg) | Rows |
+|---|---|---|---|
+| W, weight, per screw static | 809.41 N, 269.80 N | 624.58 N, 208.19 N | R2-11 |
+| N5, 3 F_stall + W (mu 0.15 / 0.20) | 2037.72 / 1809.39 N | 1852.90 / 1624.56 N | R2-10, R2-11, R2-13, R2-16a, d, g, m |
+| Per-pad band | 679.24 to 2037.72 N | 617.63 to 1852.90 N | R2-16a, R2-16d |
+| Race ratio (load reading, governs) / contact reading | 0.986 / 0.693 | 0.878 / 0.667 | R2-5 |
+| Race headroom | 24.41 N, 2.49 kg | 209.23 N, 21.33 kg | R2-5 |
+| Rapid threshold (empty-ring static, mu 0.20) | 0.486 N m | 0.375 N m | R2-1, R2-8 |
+| Capture lift (mu 0.15 / 0.20) | 0.445 / 0.547 N m | 0.355 / 0.436 N m | R2-7a, R2-8 |
+| Capture lift at mu 0.20 on a 0.45 N m class | 121.6 percent | 96.9 percent | R2-7a |
+| Retract per screw; percent of F_stall (mu 0.15 / 0.20) | 369.80 N; 90.3 / 110.9 | 308.19 N; 75.3 / 92.5 | R2-9 |
+| Retract current-limit band (mu 0.15); mu limit at full current | 0.542 to 0.6 N m; 0.174 | 0.452 to 0.6 N m; 0.222 | R2-1, R2-9, R2-16i |
+| Bind freed at full current (mu 0.15 / 0.20) | 418.91 / 190.58 N | 603.74 / 375.40 N | R2-9, R2-11 |
+| S3-2 margins (static, capture, retract, lateral, stall up) | 11.77, 10.45, 8.59, 5.83, 7.76 | 15.25, 13.11, 10.30, 6.57, 7.76 | R2-6 |
+
+Verdicts that flip: R2-7a (a 0.45 N m class passes the capture lift at 96.9 percent, marginal); R2-9 / R2-16i (full current frees 300 N at mu 0.20). No race flip.

@@ -233807,5 +233807,6 @@
   "certifiers": []
  },
  "accepted_note": "Design Note 50 (a) and addenda, STOP M2-L 2026-12-04",
- "accepted_at": "2026-12-05T00:20:46"
+ "accepted_at": "2026-12-05T00:20:46",
+ "superseded_by": "Quinn 12.4 layout (Design Note 55 (2))"
 }

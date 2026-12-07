@@ -4954,5 +4954,6 @@
   "certifiers": []
  },
  "accepted_note": "Design Note 50 addendum 3 (re-run, pixel-identical to r7), 2026-12-05",
- "accepted_at": "2026-12-05T00:33:10"
+ "accepted_at": "2026-12-05T00:33:10",
+ "superseded_by": "Quinn 12.4 layout (Design Note 55 (2))"
 }

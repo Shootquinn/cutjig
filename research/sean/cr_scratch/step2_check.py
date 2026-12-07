@@ -15,6 +15,11 @@ Branch markers "# BRANCH <id>" name each firing branch; each B control names the
 X2-6 Field: a JSON path or RPT item id; an RPT text item takes "<item>:<anchor>" and its printed numbers match, in
 order, the numbers that follow the first occurrence of the anchor in the item text.
 The X2-5 controls run on the Z record re-based to the latest accepted revisions in DIR; X2-6-Z stays pinned.
+
+Frozen set (Step 8.2, Design Note 55 (2)): when a sketch has no accepted, unsuperseded record, its latest accepted record
+whose superseded_by starts with FROZEN_MARK stands in as history (X2-1, X2-2, X2-4, X2-6 read it). X2-3 retires on a
+frozen S6 (R2-4 replaced by the 12.4 layout; S5 r2 closed unaccepted). X2-5 runs its frozen branch: every cited revision
+carries the freeze mark and --stale checks 0 records with exit 0. Result "retired" counts as pass for the exit code.
 """
 import argparse
 import atexit
@@ -43,6 +48,11 @@ DECISION_HEADER = ["ID", "Item", "Options", "Choice", "Reason", "Sketch revision
 CITED_HEADER = ["Quantity", "Value", "Record", "Field"]
 CHECK_IDS = ["X2-1", "X2-2", "X2-3", "X2-4", "X2-5", "X2-6"]
 S5_DEFERRED = "S5 branch deferred to 1.6 close"
+FROZEN_MARK = "Quinn 12.4 layout"   # superseded_by of the Step 8.2 freeze (Design Note 55 (2))
+
+
+def is_frozen(rec):
+    return bool(rec) and rec.get("accepted") is True and str(rec.get("superseded_by") or "").startswith(FROZEN_MARK)
 NUM_RE = re.compile(r"-?\d+(?:\.\d+)?")
 
 
@@ -127,10 +137,19 @@ class Sketches:
         return self._recs
 
     def latest_accepted(self, sketch):
-        """(name, record): the latest accepted, unsuperseded record of a sketch (check_sketch.stale_records rule)."""
+        """(name, record): the latest accepted, unsuperseded record of a sketch (check_sketch.stale_records rule); with
+        none, the latest record frozen at Step 8.2 (is_frozen), as history."""
+        live = self._latest(sketch, lambda rec: rec.get("accepted") and rec.get("superseded_by") is None)
+        return live if live[0] else self._latest(sketch, is_frozen)
+
+    def frozen(self, sketch):
+        name, rec = self.latest_accepted(sketch)
+        return is_frozen(rec)
+
+    def _latest(self, sketch, keep):
         best = None
         for name, rec in self.records().items():
-            if not rec or not rec.get("accepted") or rec.get("superseded_by") is not None:
+            if not rec or not keep(rec):
                 continue
             if rec.get("sketch", name.split("_")[0]) != sketch:
                 continue
@@ -294,6 +313,11 @@ def x2_3(record, sk, ctx):
     name6, rec6 = sk.latest_accepted("s6")
     if rec6 is None:
         return _result("X2-3", [], "no accepted S6 record")
+    if is_frozen(rec6):   # BRANCH X2-3f
+        out = _result("X2-3", [], extra={"members": members, "s6_record": name6})
+        out.update({"result": "retired", "reason": f"{name6} frozen ({rec6.get('superseded_by')}): R2-4 replaced by the "
+                    "12.4 rails (step2_lift_decision.md section 6); S5 r2 closed unaccepted, no S5 branch"})
+        return out
     spec = sk.spec(rec6.get("spec") or "s6_spec.yaml") or {}
     ids = {str(r.get("id")) for r in spec.get("features", [])}
     s63 = _check(rec6, "S6-3")
@@ -402,6 +426,8 @@ def x2_5(record, sk, ctx):
         return _result("X2-5", [], f"row absent: {record.table_issue}")
     cites = _citations(record)
     issues = []
+    if any(sk.frozen(s) for s in ("s1", "s2", "s3", "s4", "s6")):
+        return x2_5_frozen(record, sk, ctx, cites)
     chain_ids = [("s3", "S3-3")] + [("s6", f"S6-{i}") for i in range(3, 8)]
     for s, cid in chain_ids:
         name, rec = sk.latest_accepted(s)
@@ -442,6 +468,28 @@ def x2_5(record, sk, ctx):
                                            "stale_returncode": st["returncode"], "stale_seconds": st["seconds"]})
 
 
+def x2_5_frozen(record, sk, ctx, cites):
+    """Frozen branch: every cited revision is the frozen record of its sketch; --stale checks 0 records, exit 0."""
+    issues = []
+    for (s, k), where in sorted(cites.items()):
+        name = next((n for n in (f"{s}_checks_r{k}.json",) if n in sk.records()), None)
+        rec = sk.records().get(name) if name else None
+        tag = f"{s.upper()} r{k} ({where})"
+        if rec is None:
+            issues.append(_issue("record_absent", f"{tag}: {s}_checks_r{k}.json absent in {sk.d.name}/"))
+        elif not is_frozen(rec):   # BRANCH X2-5g
+            issues.append(_issue("not_frozen", f"{tag}: {name} superseded_by {rec.get('superseded_by')!r}, not the Step 8.2 freeze"))
+    for s in ("s1", "s2", "s3", "s4", "s6"):
+        if not sk.frozen(s):   # BRANCH X2-5h
+            issues.append(_issue("live_record", f"{s.upper()}: latest accepted record {sk.latest_accepted(s)[0]} is live in a frozen set"))
+    st = run_stale(sk.d, ctx)
+    m = re.search(r"--stale: (\d+) record\(s\) checked, (\d+) difference", st["stdout"])
+    if st["returncode"] != 0 or m is None or m.group(1) != "0":   # BRANCH X2-5i
+        issues.append(_issue("stale_run", f"--stale exit {st['returncode']}, {m.group(0) if m else 'no summary line'}"))
+    return _result("X2-5", issues, extra={"frozen": True, "cited": [f"{s.upper()} r{k}" for s, k in sorted(cites)],
+                                           "stale_returncode": st["returncode"], "stale_seconds": st["seconds"]})
+
+
 # ---------------------------------------------------------------- X2-6 cited values
 
 def _resolve(obj, path):
@@ -454,7 +502,8 @@ def _resolve(obj, path):
             return o
         t = toks[i]
         if t == "*":
-            vals = o.values() if isinstance(o, dict) else o if isinstance(o, list) else None
+            vals = ([v for k, v in o.items() if k != "superseded_by"] if isinstance(o, dict)
+                    else o if isinstance(o, list) else None)   # the Step 8.2 freeze field is not a pose
             if vals is None:
                 raise KeyError(path)
             return [walk(v, i + 1) for v in vals]
@@ -924,7 +973,7 @@ def main(argv=None):
             for r in res:
                 print(f"{r['id']} {r['result']}: {r['reason']}")
             out = {"record": a.record, "results": res, "stale_runs": ctx.get("stale_runs", [])}
-            rc = 0 if all(r["result"] in ("pass", "deferred") for r in res) else 1
+            rc = 0 if all(r["result"] in ("pass", "deferred", "retired") for r in res) else 1
         out.update({"mode": "controls" if a.controls else "live", "sketches": a.sketches,
                     "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S"), "seconds": round(time.time() - t0, 1),
                     "temp_root": str(_TEMP["root"]) if _TEMP["root"] else None})
