@@ -741,7 +741,9 @@ Ruling: the params-duplicate literals are a defect under the open file's §5.5 t
 
 | 12.4 added | 2026-12-06 | Human: Revision R2 (Design Notes 27), new Step 12.4. 12.3 visual gate r2 PASS WITH FIXES (X1 to X4, Engineer landing in background); 12.3 Manager close and Sean handoff wait for 12.4. |
 | 12.4 open | 2026-12-06 | Human: proceed with 12.4. Manager open spawned in background; output `step12.4_manager_open.md`. |
+| 12.4 s1-s3a | 2026-12-06/07 | Manager open 08a1b2c (pre-sizing: R2-6 likely, R 285 or 298). Test plan signed e2718b2 (70, 33 red). Systems Engineer 3b 6ce3310 (printed basis, bottom bracket needs two blocks, proposed split). Engineer 3a e6b9136: R 290, two rail runs per column, screws inboard, travel 704.44. |
 | 12.4 3g | 2026-12-07 | Gate rulings: R 290, two rail runs, capture max 500 (travel 625), single 0.143 basis. Design Notes 28: seat steel deleted, Sean note on receiver/collets, base re-layout (R2-7), gusseted brackets (R2-8); sub-step 3a2 added. |
+| 12.4 3a2 | 2026-12-07 | Layout rerun 89005ef (capture 500, travel 625); Amendment G1 19a21d1 (69 tests); G2 b485513 (74 tests, 35 red); Engineer 3a2 6d79085: STAR base, identical feet, four M8 floor anchors per foot, CF-PC node wedges and gusseted brackets; ring 0.2632, stabilizer 0.3863 N/um. Sub-step 4 build launched in background. Open with the human: floor anchors allowed; spare-extrusion BOM. |
 ---
 
 ## Design Notes
