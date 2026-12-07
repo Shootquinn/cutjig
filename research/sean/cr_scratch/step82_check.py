@@ -12,7 +12,7 @@
              for each section 1 and section 4 row, every accepted value of the restatement table
              (step8.2_engineer_w_restatement.md section 2, read at run time) it cites must have the restated value in the
              section 6 row of the same ID; inside section 6, a cell that cites an accepted value carries its restated value.
-      D82-3  Q3-1 (gameplan Detail 3) with the Step 8 due: every Open Questions row is ANSWERED (date and
+      D82-3  Q3-1 (gameplan Detail 3) with the Step 8 due; no row ID repeated: every Open Questions row is ANSWERED (date and
              `source: <path> "<text>"`, the path a file under the project root and the text found in it) or OWNED (Owner
              cell names someone and a Step 8.1 to 8.8 due).
       --apply-lines applies the numbered Old/New items of FREEZE_MD's "Gameplan lines to change" section to a copy of the
@@ -337,6 +337,12 @@ def d82_3(gp_text):
     if rows is None:
         return {"id": "D82-3", "result": "fail", "issues": ["Open Questions table absent"]}
     issues, counts = [], {"ANSWERED": 0, "OWNED": 0, "other": 0}
+    seen = {}
+    for r in rows:
+        seen[r[0]] = seen.get(r[0], 0) + 1
+    for rid, n in seen.items():
+        if n > 1:
+            issues.append(f"{rid}: row ID repeated {n} times")
     for r in rows:
         r = (r + ["", "", "", ""])[:4]
         rid, status, owner = r[0], r[2], r[3]
@@ -447,6 +453,16 @@ def _mut_oq(gp_text, rid, fn):
     return "\n".join(out) + "\n"
 
 
+def _dup_oq(gp_text, rid):
+    out = []
+    for line in gp_text.splitlines():
+        out.append(line)
+        c = cells(line) if line.strip().startswith("|") else None
+        if c and c[0] == rid and len(c) == 4:
+            out.append(line)
+    return "\n".join(out) + "\n"
+
+
 def controls(record, gameplan, apply):
     rec = Path(record).read_text(encoding="utf-8")
     gp = Path(gameplan).read_text(encoding="utf-8")
@@ -489,6 +505,7 @@ def controls(record, gameplan, apply):
          lambda: d82_3(_mut_oq(gp, ans, lambda c: c[:2] + [re.sub(r'"[^"]+"', '"no such section 9.9.9"', c[2], 1)] + c[3:])),
          "not in"),
         ("D82-3-B3 Step 3 due", "B", lambda: d82_3(_mut_oq(gp, own, lambda c: c[:3] + ["Sean, Step 3"])), "no Step 8"),
+        ("D82-3-B4 repeated row ID", "B", lambda: d82_3(_dup_oq(gp, own)), "repeated"),
     ]
     rows, good = [], 0
     for cid, kind, fn, sub in C:

@@ -225,3 +225,64 @@ New:
 ```
 Engineer draft 2026-12-07 (research/sean/cr_scratch/step8.2_engineer_freeze.md): five records frozen, --stale 0 records; step82_check.py red 147 then green; Step 2 record section 6 (51 rows); Open Questions 19 ANSWERED, 13 OWNED. Systems Engineer review 2026-12-07 (research/sean/cr_scratch/step8.2_systems_engineer_review.md): FIX 12 (R2-18d reversed by Quinn note item 4; core axial reaction and node wedges in the stall-down loop; top stop and I/O list under R2-1; one-block stabilizer under R2-4; N6 and the motor model due earlier; N17 to N19 added); D82-1 covers R2 rows only, Design Note 54 items and hold-list lines checked by hand (all owned); section 6 fixes and Sean confirmation pending |
 ```
+
+## Re-check
+
+Inputs: step8.2_engineer_freeze.md sections 7 and 8; step2_lift_decision.md 6.1 and 6.3; step82_check.py with D82-4; the live gameplan with the orchestrator's ten items applied.
+
+Runs (TMP, TEMP on D:, PYTHONDONTWRITEBYTECODE=1; logs in D:/Unleashed Robotics/_scratch/cutjig/open4/y82/logs/re_*.log, MEASURED):
+- step82_check.py: exit 0. D82-1 51 rows (KEPT 17, REPLACED 5, MOVED 24, RETIRED 5); D82-2 37 pairs, 62 citations; D82-3 36 rows (20 ANSWERED, 16 OWNED); D82-4 7 rows.
+- step2_check.py: exit 0. X2-1, 2, 4, 5, 6 pass; X2-3 retired; 30.1 s.
+
+**Defect the fix pass introduced: Open Questions row N16 appears twice** (gameplan l.1325 and l.1326, identical, MEASURED). This is the application of my item 5. The Old line was kept and the New block, which repeats it, was inserted after it. It is the same failure as freeze item 35 (the Progress Log duplicate). D82-3 passes because it does not reject a repeated row ID: D82-1 checks section 6 for duplicates (`dup`), and `d82_3` does not. The reported 20 ANSWERED is 19 rows plus the duplicate (DERIVED: 36 rows less 16 OWNED, with N16 counted twice).
+
+| Item | Status | Basis |
+|---|---|---|
+| FIX 1 R2-18d | CLOSED | REPLACED, key source resolves, Sean 8.5 (6.1 l.310) |
+| FIX 2 core axial reaction | OPEN | The R2-13 cell is fixed. Open Questions N5 does not carry the clause (gameplan l.1314, MEASURED). The fault is mine: FIX 2 asked for the clause but I gave no gameplan line for it. Line below |
+| FIX 3 stall-down loop | CLOSED | R2-13 effect and owner, R2-16m, Steps row 8.5, 6.3 G-1 |
+| FIX 4 R2-1 | CLOSED | Owner and Step 8.6 on the top stop and the I/O list; R2-11 points at R2-1. D82-1 owner-needs-step rule is red-first with control B5 |
+| FIX 5 R2-4 | CLOSED | `guide.stab_block_count` 2 to 1, B7-2 and N18 cited; rail-mount allocations in the owner cell; R2-16j names the printed top brackets |
+| FIX 6 R2-6a, R2-15e | CLOSED | 831.56; hook height re-derived at 8.3 |
+| FIX 7 due dates | CLOSED | R2-7a Step 8.4; Q8, DN23-a Step 8.4; N6 needed by 8.5 (gameplan l.1301, 1305, 1315) |
+| FIX 8 write-back | CLOSED | Steps rows 8.3, 8.5, 8.6 applied |
+| FIX 9 N17 to N19 | OPEN | The rows are present and D82-3 reads them, but the insert duplicated N16 |
+| FIX 10 8.3 entry | CLOSED | Steps row 8.3 applied |
+| FIX 11 load and unload sequence | CLOSED | Steps row 8.7; 6.3 G-6 |
+| FIX 12 record keeping | CLOSED | (a) `grep -c` gives 1. (b) The Steps row 8.2 status records that Design Note 54 items and hold-list lines are hand-checked |
+| G-1 to G-7 | CLOSED | 6.3 holds one row each with owner and Step 8.5 to 8.7; D82-4 red-first with Z, B1, B2 |
+
+Note (no FIX): section 6.3 sits before 6.2 in step2_lift_decision.md (l.314, l.326). The order is cosmetic; D82-4 finds the table by its header.
+
+### Fixes still due
+
+1. Delete the duplicate N16 row (gameplan line 1 below).
+2. Add the core axial clause to N5 (gameplan line 2 below).
+3. step82_check.py D82-3: fail on a repeated Open Questions row ID, red-first on the current gameplan (N16) and green after line 1. The Engineer owns this, with a planted-duplicate B control.
+
+### Gameplan lines to change
+
+1. Open Questions, duplicate row N16.
+Old:
+```
+| N16 | Quinn's lift-stall 933 N (eta 0.33) lies 11.76 N above the Tr14x3 stall-up band 749.99 to 921.24 N; the S3 load table governs (Design Note 37 A9, 1A) | ANSWERED 2026-12-01: the S3 load table governs (source: `research/sean/gameplan.md` "Quinn's 933 N (eta 0.33) lies 11.76 N above it"); at T 0.6 the stall band is 999.98 to 1228.32 N and 933 N lies below it; no check reads 933 N | Quinn heard it with batch 4 |
+| N16 | Quinn's lift-stall 933 N (eta 0.33) lies 11.76 N above the Tr14x3 stall-up band 749.99 to 921.24 N; the S3 load table governs (Design Note 37 A9, 1A) | ANSWERED 2026-12-01: the S3 load table governs (source: `research/sean/gameplan.md` "Quinn's 933 N (eta 0.33) lies 11.76 N above it"); at T 0.6 the stall band is 999.98 to 1228.32 N and 933 N lies below it; no check reads 933 N | Quinn heard it with batch 4 |
+```
+New:
+```
+| N16 | Quinn's lift-stall 933 N (eta 0.33) lies 11.76 N above the Tr14x3 stall-up band 749.99 to 921.24 N; the S3 load table governs (Design Note 37 A9, 1A) | ANSWERED 2026-12-01: the S3 load table governs (source: `research/sean/gameplan.md` "Quinn's 933 N (eta 0.33) lies 11.76 N above it"); at T 0.6 the stall band is 999.98 to 1228.32 N and 933 N lies below it; no check reads 933 N | Quinn heard it with batch 4 |
+```
+
+2. Open Questions, row N5 (fragment).
+Old:
+```
+step8.2_engineer_w_restatement.md section 2); R2-13 MOVED to 8.5 | Sean (stand rating), Step 8.5 |
+```
+New:
+```
+step8.2_engineer_w_restatement.md section 2); R2-13 MOVED to 8.5; the core's axial reaction at N5 (collet grip or seat; was the carrier annulus 12.91 MPa on the receiver path) is checked at 8.5 against the core's prescribed compressive strength | Sean (stand, pad joint, node wedges and core axial reaction), Step 8.5 |
+```
+
+After both lines, D82-3 should read 35 rows, 19 ANSWERED, 16 OWNED.
+
+**Final verdict: FIX (3: duplicate N16, N5 clause, D82-3 duplicate-ID rule).**
