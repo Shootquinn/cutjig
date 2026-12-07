@@ -887,6 +887,7 @@ Human gate: Sean, then pushed for Quinn.
 | 1.6 | 2026-12-05 | M1 raiser sign-off of S5-5 (`step1.6_m1_s5_5_signoff.md`): NOT SIGNED, FIX 1 (callout leg and far end one text line clear, B5 at r1 geometry), FIX 2 (bought_table texts, B6), FIX 3 (key and figure note in the spacing test, B7); B1, B2, B4 reproduce, Z clean. |
 | 1.6 | 2026-12-05 | M1 round s5r2 (fresh Designer, `docs/sketches/wip/s5_visual_gate_r2.md`): FAIL 1 (F1 rip-offcut cross-hatch coarser than the 18 mm cells, cell c reads as unused bar); s5r1 F1 to F3 closed; V9 PASS; controls 4/4 matched against the key (plan 2, side 2; 2 PASS, 2 FAIL). Two fresh M1 rounds used: loop cap STOP to Sean. |
 | 1.6 | 2026-12-07 | Quinn's 12.4 handoff pulled (7339d89; Notes from Quinn 2026-12-07). Design Note 54: block-out rows 7 to 9 on hold; S5 stopped at r2 and parked; Manager re-plan of the detailed design from the 12.4 handoff. |
+| 8.0 | 2026-12-07 | Manager re-plan from Quinn's 12.4 handoff (`step_replan_manager_open.md`): F-1 to F-11 (F-1 block-out rows 3, 5, 6 too small for 12.4: flange OD 652, outer web r 326, three 210 x 210 x 10 feet; F-3 six rail runs need six rails, kits hold four; F-4 one-block stabilizer about 0.162 / 0.109 N/um against 0.143 by hand; F-7 W restatement; F-8 'finger' to 'segments'); impact 487 sketch rows (52 retired, 278 moved, 39 to Sean, 118 unchanged; 49 stale keys); --stale 0 (blind to Quinn's overlay, F-5); proposed Steps 8.0 to 8.8; STOP RP-0 decisions 1 to 10. |
 
 ---
 
