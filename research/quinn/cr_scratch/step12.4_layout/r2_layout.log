@@ -10,12 +10,12 @@ R bound: nut housing vs top-bracket flange at any z (a = 0 possible): 308.00
 R_MIN with a > 0 = 290.00
 screw inner limit (drill bevel r 168.32 + g + stop-sleeve r 25.0): r_j >= 203.32 (r_j 205)
 options {"a285": {"R": 285.0, "a": 55.7, "flange_screw_gap": 5.0, "note": "top-bracket flange face 5.0 from the screw"}, "a290_2blk": {"R": 290.0, "a": 55.7, "n_stab": 2, "b_min": 233.24, "T_up": 704.44, "T_low": 721.7, "T": 704.44, "bracket_h": 273.94, "rule": "motor"}, "a290_1blk_pures": {"R": 290.0, "a": 55.7, "n_stab": 1, "b_min": 267.54, "T_up": 704.44, "T_low": 718.1, "T": 704.44, "bracket_h": 277.54, "rule": "seatleg"}, "a290_2blk_pures": {"R": 290.0, "a": 55.7, "n_stab": 2, "b_min": 298.24, "T_up": 704.44, "T_low": 656.7, "T": 656.7, "bracket_h": 338.94, "rule": "seatleg"}, "c298": {"R": 298.0, "flange_housing_gap": 0.0, "note": "a = 0 puts the flange 0.0 from the nut housing; a >= 55.7 again"}, "c308": {"R": 308.0, "a": 1.54, "T_up": 758.6, "T_low": 721.7, "T": 721.7}, "b274_1blk": {"R": 274, "a": 0.0, "b_above": 300.0, "n_stab": 1, "T": 665.6, "tangential_offset": 52.0}, "b274_2blk": {"R": 274, "a": 0.0, "b_above": 300.0, "n_stab": 2, "T": 634.9, "tangential_offset": 52.0}, "single_above_1blk": {"R": 290.0, "b_above": 300.0, "T": 302.14}, "single_above_2blk": {"R": 290.0, "b_above": 300.0, "T": 271.44}}
-layout {"R": 290.0, "a": 55.7, "b": 235.0, "n_lift": 1, "n_stab": 2, "stroke": 704.44, "capture": 579.44, "T_low_limit": 719.94, "lower_margin": 15.5, "b_min": 233.24, "rail_up_z_S": [1058.5, 1839.3400000000001], "rail_up_len": 780.84, "rail_low_z_S": [90.50000000000009, 932.7400000000001], "rail_low_len": 842.24, "tips_z_S": {"load": 1007.84, "start": 882.84, "capture_end": 303.4, "park": 1007.84, "top_stop": 1012.84}, "tie_r_out": 326.0, "column_outer": 320.0, "base_frame_overhang_c": 16.0}
+gate 3g: capture with the R1 stack 579.4400; stack shift up D_STACK 79.4400; anchor top 1053.5 -> 1132.9400, lift-motor bottom 939.5 -> 1018.9400, seat-leg bottom 869.5 -> 948.9400 (z_S)
+layout {"R": 290.0, "a": 55.7, "b": 235.0, "n_lift": 1, "n_stab": 2, "stroke": 625.0, "capture": 500.0, "T_low_limit": 719.94, "lower_margin": 94.94, "b_min": 153.8, "rail_up_z_S": [1137.94, 1839.3400000000001], "rail_up_len": 701.4, "rail_low_z_S": [169.94000000000014, 932.7400000000001], "rail_low_len": 762.8, "tips_z_S": {"load": 1007.84, "start": 882.84, "capture_end": 382.84000000000003, "park": 1007.84, "top_stop": 1012.84}, "tie_r_out": 326.0, "column_outer": 320.0, "base_frame_overhang_c": 16.0, "d_stack": 79.44, "anchor_top_z_S": 1132.94, "motor_bottom_z_S": 1018.94, "rail_up_bottom_over_anchor": 5.0, "rail_low_top_under_motor": 86.2, "screw_bar_drawn": 831.56}
 least clearances of new parts (analytic, column c):
   carriage_c             frame_upper_c                4.30 at load
   frame_upper_c          stab_carriage_c              4.30 at load
   bottom_bracket_c       camera                      10.00 at load
-  loadcell_clamp_low_c   rail_low_c                  10.00 at load
   anchor_c               carriage_c                  10.00 at capture_end
   screw_c                top_bracket_c               10.00 at load
   anchor_c               top_bracket_c               10.00 at capture_end
@@ -23,27 +23,56 @@ least clearances of new parts (analytic, column c):
   descent_stop_c         top_bracket_c               10.00 at capture_end
   descent_stop_post_c    top_bracket_c               10.00 at capture_end
   carriage_c             nut_housing_c               10.20 at load
-  loadcell_clamp_c       rail_low_c                  10.68 at load
-  bottom_bracket_c       descent_arm_c               10.76 at load
   bottom_bracket_c       loadcell_foot_c             11.00 at load
-  bottom_bracket_c       descent_stop_post_c         12.80 at load
+  bottom_bracket_c       descent_arm_c               11.21 at top_stop
   anchor_c               rail_c                      13.00 at load
   rail_c                 top_bracket_c               13.00 at load
   bottom_bracket_c       rail_low_c                  13.00 at load
-  liftmotor_c            stab_carriage_c             13.20 at top_stop
-  anchor_c               bottom_bracket_c            14.00 at load
   bottom_bracket_c       bracket_anchor_c            14.00 at load
-  loadcell_clamp_low_c   stab_carriage_c             14.30 at load
   nut_housing_c          rail_c                      15.00 at load
   rail_c                 ring                        15.00 at start
-  loadcell_seat_leg_c    stab_carriage_c             15.42 at load
-  loadcell_clamp_c       stab_carriage_c             16.77 at top_stop
   bracket_anchor_c       top_bracket_c               17.00 at capture_end
   bracket_anchor_c       carriage_c                  17.46 at capture_end
+  anchor_c               bottom_bracket_c            18.62 at top_stop
   carriage_c             ring                        19.10 at load
-  loadcell_seat_c        stab_carriage_c             19.40 at top_stop
+  carriage_c             screw_c                     20.00 at load
+  bottom_bracket_c       liftmotor_c                 21.00 at load
+  bottom_bracket_c       coupling_sleeve_c           21.38 at load
+  bracket_anchor_c       rail_c                      21.69 at load
+  stop_sleeve_c          top_bracket_c               23.26 at top_stop
+  loadcell_clamp_low_c   rail_low_c                  25.26 at load
+  loadcell_seat_leg_c    stab_carriage_c             26.22 at top_stop
+  bottom_bracket_c       descent_stop_post_c         26.44 at top_stop
 pairs below g_min 10 (excluding the designed 4.3 block over the column face): []
-T12.4-5 rows (rail shares z with a stack part): {'rail_c/screw_c': {'pure_s_ok': True, 's_max': 212.0, 'phys': 33.0, 'pose': 'load'}, 'rail_low_c/loadcell_clamp_low_c': {'pure_s_ok': False, 's_max': 286.0, 'phys': 10.0, 'pose': 'load'}, 'rail_low_c/loadcell_seat_leg_c': {'pure_s_ok': False, 's_max': 288.0, 'phys': 22.852789764052922, 'pose': 'load'}, 'rail_c/nut_housing_c': {'pure_s_ok': True, 's_max': 230.0, 'phys': 15.0, 'pose': 'start'}}
+T12.4-5 rows (rail shares z with a stack part): {'rail_c/screw_c': {'pure_s_ok': True, 's_max': 212.0, 'phys': 33.0, 'pose': 'load'}, 'rail_c/nut_housing_c': {'pure_s_ok': True, 's_max': 230.0, 'phys': 15.0, 'pose': 'start'}}
+least clearances, fixed stack / descent / rails against moving parts (column c, after the 3g shift):
+  screw_c                top_bracket_c               10.00 at load
+  anchor_c               carriage_c                  10.00 at capture_end
+  anchor_c               top_bracket_c               10.00 at capture_end
+  descent_stop_post_c    top_bracket_c               10.00 at capture_end
+  descent_stop_c         top_bracket_c               10.00 at capture_end
+  loadcell_foot_c        bottom_bracket_c            11.00 at load
+  loadcell_foot_c        stabilizer_ring             11.05 at load
+  descent_arm_c          bottom_bracket_c            11.21 at top_stop
+  descent_arm_c          stabilizer_ring             11.33 at load
+  anchor_c               stabilizer_ring             12.00 at load
+  descent_stop_post_c    ring                        12.00 at capture_end
+  loadcell_foot_c        camera                      12.04 at load
+  rail_c                 top_bracket_c               13.00 at load
+  rail_low_c             bottom_bracket_c            13.00 at load
+  bracket_anchor_c       stabilizer_ring             13.24 at load
+  bracket_anchor_c       camera                      13.42 at load
+  bracket_anchor_c       bottom_bracket_c            14.00 at load
+  rail_c                 nut_housing_c               15.00 at load
+  rail_c                 ring                        15.00 at start
+  guide_c                drill_bevel                 15.85 at load
+  anchor_c               camera                      16.69 at top_stop
+  bracket_anchor_c       top_bracket_c               17.00 at capture_end
+  bracket_anchor_c       carriage_c                  17.46 at capture_end
+  descent_arm_c          camera                      17.65 at top_stop
+  guide_c                drill_flange                18.00 at load
+fixed-vs-moving pairs below g_min 10: []
+limiting pair (stack clearance that closes with stroke, least at capture_end): (10.0, ('anchor_c', 'carriage_c'), 'capture_end') | ties: [('anchor_c', 'carriage_c', 10.0), ('anchor_c', 'top_bracket_c', 10.0)]
 bracket bounding boxes (sorted edges, mm): {'top_bracket': [42.0, 80.4, 119.4], 'bottom_bracket': [107.0, 119.4, 275.7]}
   stab  carriage yaw couple, two blocks: (2 k_theta + k_radial p^2 / 2) / b^2          9723.8 N/mm share   3.0 %
   stab  printed flange on two blocks, twist: printed.k_rot_flange_twist_2blk / b^2       2503.4 N/mm share  11.6 %
@@ -60,16 +89,16 @@ bracket bounding boxes (sorted edges, mm): {'top_bracket': [42.0, 80.4, 119.4], 
   ring  carriage lateral                                                             200000.0 N/mm share   0.9 %
 per-bracket k (nominal, lo, hi): {'stab': [291.0, 170.3, 445.2], 'ring': [1897.4, 971.7, 2843.4]}
 radial (s) stiffness: bottom bracket body 3 E I_s / b^3 = 114.8 N/mm; top blades 1150.3 N/mm
-stab {"by_pose_N_per_mm": {"load": 297.5, "start": 321.6, "capture_end": 428.3, "park": 297.5, "top_stop": 296.6}, "worst_pose": "top_stop", "k_N_per_um": 0.2966, "lo": 0.1843, "hi": 0.3878, "bracket_N_per_mm": 290.9791, "three_brackets_N_per_mm": 436.4686, "frame_rigid_brackets_N_per_mm": 925.2676, "frame_rigid_R274_N_per_mm": 925.2674, "frame_equiv_N_per_mm": 925.2654, "drift_um_100N": 337.1887, "drift_lo_hi_um": [257.83831488141476, 542.6218961548187]}
-ring {"by_pose_N_per_mm": {"load": 344.1, "start": 374.2, "capture_end": 688.2, "park": 344.1, "top_stop": 343.1}, "worst_pose": "top_stop", "k_N_per_um": 0.3431, "lo": 0.2551, "hi": 0.3574, "bracket_N_per_mm": 1897.3624, "three_brackets_N_per_mm": 2846.0437, "frame_rigid_brackets_N_per_mm": 390.0965, "frame_rigid_R274_N_per_mm": 390.0962, "frame_equiv_N_per_mm": 390.0981, "drift_um_100N": 291.4823, "drift_lo_hi_um": [279.7911287522709, 391.9724165977657]}
-requirement checks: {"stabilizer-to-frame vs single (stabilizer.stiffness_min)": {"k": 0.29656987632216675, "min": 0.143, "pass": true, "lo_pass": true}, "stabilizer-to-frame vs split ring (stabilizer.stiffness_min_ring at R)": {"k": 0.29656987632216675, "min": 0.08915618403424501, "pass": true, "lo_pass": true}, "ring-to-frame vs single (stabilizer.stiffness_min)": {"k": 0.34307401278126165, "min": 0.143, "pass": true, "lo_pass": true}, "ring-to-frame vs split ring (stabilizer.stiffness_min_ring at R)": {"k": 0.34307401278126165, "min": 0.08915618403424501, "pass": true, "lo_pass": true}}
-per-bracket need (N/mm): {'stab_0.143': 112.8, 'ring_0.143': 150.5, 'ring_split': 77.0}
+stab {"by_pose_N_per_mm": {"load": 297.5, "start": 321.6, "capture_end": 418.1, "park": 297.5, "top_stop": 296.6}, "worst_pose": "top_stop", "k_N_per_um": 0.2966, "lo": 0.1843, "hi": 0.3878, "bracket_N_per_mm": 290.9791, "three_brackets_N_per_mm": 436.4686, "frame_rigid_brackets_N_per_mm": 925.2676, "frame_rigid_R274_N_per_mm": 925.2674, "frame_equiv_N_per_mm": 925.2654, "drift_um_100N": 337.1887, "drift_lo_hi_um": [257.83831488141476, 542.6218961548187]}
+ring {"by_pose_N_per_mm": {"load": 344.1, "start": 374.2, "capture_end": 618.5, "park": 344.1, "top_stop": 343.1}, "worst_pose": "top_stop", "k_N_per_um": 0.3431, "lo": 0.2551, "hi": 0.3574, "bracket_N_per_mm": 1897.3624, "three_brackets_N_per_mm": 2846.0437, "frame_rigid_brackets_N_per_mm": 390.0965, "frame_rigid_R274_N_per_mm": 390.0962, "frame_equiv_N_per_mm": 390.0981, "drift_um_100N": 291.4823, "drift_lo_hi_um": [279.7911287522709, 391.9724165977657]}
+requirement checks: {"stabilizer-to-frame vs stabilizer.stiffness_min": {"k": 0.29656987632216675, "min": 0.143, "pass": true, "lo_pass": true}, "ring-to-frame vs stabilizer.stiffness_min": {"k": 0.34307401278126165, "min": 0.143, "pass": true, "lo_pass": true}}
+per-bracket need (N/mm): {'stab_0.143': 112.8, 'ring_0.143': 150.5}
 per-bracket k with 1000 h moduli on printed terms (N/mm): {'stab': 224.1, 'ring': 1493.9}
 expr stiffness: stabilizer-to-frame 0.2966 (FE 0.2966), ring-to-frame 0.3431 (FE 0.3431)
-tips z_S under the 12.4 layer {'load': 1007.84, 'start': 882.84, 'capture_end': 303.4, 'park': 1007.84} | stroke 704.44 | capture 579.44
-Sean-owned changed keys: 24 ['descent.arm_z', 'frame_upper.radius', 'frame_upper.tie_plate_r_out', 'guide.k_frame_ring', 'guide.k_frame_stab', 'guide.k_lift_yaw', 'guide.k_ring_ear', 'guide.k_stab_couple', 'guide.k_stab_ear', 'guide.lift_block_count', 'guide.rail_face', 'guide.rail_length', 'guide.rail_length_low', 'guide.ring_bracket_offset', 'guide.stab_hang_offset', 'guide.stack_clear', 'guide.stiffness_ring_frame', 'guide.stiffness_stabilizer_frame', 'guide.stroke', 'guide.type', 'jackscrew.placement', 'jackscrew.placement_reason', 'ring.ear_s_out', 'ring.ear_theta_offset']
+tips z_S under the 12.4 layer {'load': 1007.84, 'start': 882.84, 'capture_end': 382.84, 'park': 1007.84} | stroke 625.0 | capture 500.0
+Sean-owned changed keys: 28 ['descent.arm_z', 'frame_upper.radius', 'frame_upper.tie_plate_r_out', 'guide.k_frame_ring', 'guide.k_frame_stab', 'guide.k_lift_yaw', 'guide.k_ring_ear', 'guide.k_stab_couple', 'guide.k_stab_ear', 'guide.lift_block_count', 'guide.rail_face', 'guide.rail_length', 'guide.rail_length_low', 'guide.ring_bracket_offset', 'guide.stab_hang_offset', 'guide.stack_clear', 'guide.stiffness_ring_frame', 'guide.stiffness_stabilizer_frame', 'guide.stroke', 'guide.type', 'jackscrew.anchor_bearing_z', 'jackscrew.anchor_z', 'jackscrew.length', 'jackscrew.placement', 'jackscrew.placement_reason', 'jackscrew.thread_start_z', 'ring.ear_s_out', 'ring.ear_theta_offset']
 overlay exprs that do not evaluate: []
 seat legs: {"inboard": {"horizontal_leg_x": [52.0, 82.0], "bearing_y_half": 60.794736614282655, "bearing_area_each_mm2": 2363.2}, "outboard": {"vertical_leg_x": [79.0, 82.0], "rim_overlap_x": 1.0, "contact_y_half": 12.609520212918492, "contact_area_each_mm2": 16.8, "z_S": 48}}
 layout file: `## Stiffness with 3b keys` written
-rows 27, delete 15, overlay keys 77
+rows 27, delete 15, overlay keys 87
 SENTINEL r2_layout.py done

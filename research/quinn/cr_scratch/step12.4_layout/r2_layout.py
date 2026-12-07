@@ -216,15 +216,31 @@ for n in (1, 2):
     OPT[f"single_above_{n}blk"] = {"R": 290.0, "b_above": 300.0, "T": STAB_MID_PARK + 300.0 - span(n) / 2 - (ANCHOR_TOP + G)}
 say("options", json.dumps({k: {kk: (round(vv, 2) if isinstance(vv, float) else vv) for kk, vv in v.items()} for k, v in OPT.items()}))
 
+# ---------------------------------------------------------------- 2b. gate 3g (human, 2026-12-07): capture max 500; lift stack moves UP by D_STACK
+CAPTURE_MAX = 500.0
+ANCHOR_TOP0, MOTOR_BOT0, SEATLEG_BOT0 = ANCHOR_TOP, MOTOR_BOT, SEATLEG_BOT
+CAPTURE_R1STACK = START_TIP - (PARK_TIP - t_up(A_MIN))
+D_STACK = round(CAPTURE_R1STACK - CAPTURE_MAX, 4)
+ANCHOR_TOP, MOTOR_BOT, SEATLEG_BOT = ANCHOR_TOP0 + D_STACK, MOTOR_BOT0 + D_STACK, SEATLEG_BOT0 + D_STACK
+STACK_UP = ["screw_end_c", "anchor_c", "bracket_anchor_c", "liftmotor_c", "coupling_c", "coupling_sleeve_c", "loadcell_c", "loadcell_clamp_c",
+            "loadcell_clamp_low_c", "loadcell_foot_c", "loadcell_seat_c", "loadcell_seat_leg_c", "descent_arm_c"]
+MEAS = copy.deepcopy(MEAS)
+for i in STACK_UP:
+    MEAS[i]["z"] = [MEAS[i]["z"][0] + D_STACK, MEAS[i]["z"][1] + D_STACK]
+MEAS["screw_c"]["z"] = [MEAS["screw_c"]["z"][0] + D_STACK, MEAS["screw_c"]["z"][1]]   # screw top (guide) fixed; bar shortens by D_STACK
+say(f"gate 3g: capture with the R1 stack {CAPTURE_R1STACK:.4f}; stack shift up D_STACK {D_STACK:.4f}; anchor top {ANCHOR_TOP0} -> {ANCHOR_TOP:.4f}, "
+    f"lift-motor bottom {MOTOR_BOT0} -> {MOTOR_BOT:.4f}, seat-leg bottom {SEATLEG_BOT0} -> {SEATLEG_BOT:.4f} (z_S)")
+
 # ---------------------------------------------------------------- 3. recommended layout (a'): R 290, two rail runs
 R = 290.0
 A = A_MIN
 NB = 2
-B = 235.0                                   # DECLARED, >= b_min_motor(2) 233.24; margins below
+B = 235.0                                   # DECLARED (R1 stack basis b_min 233.24); after the 3g stack shift b_min is lower, b kept
 STROKE = round(t_up(A), 4)
 T_LOW = t_low(B, NB)
 assert B >= b_min_motor(NB) and T_LOW >= STROKE and hb_height(B, NB) <= 300.0
 CAPTURE = START_TIP - (PARK_TIP - STROKE)
+assert abs(CAPTURE - CAPTURE_MAX) < 1e-3, CAPTURE
 TIP = {"load": PARK_TIP, "start": START_TIP, "capture_end": PARK_TIP - STROKE, "park": PARK_TIP, "top_stop": PARK_TIP + OT}
 RAIL_UP = [RING_MID_PARK - A - CL / 2 - STROKE - MARGIN, RING_MID_PARK + OT - A + CL / 2 + MARGIN]
 RAIL_LO = [STAB_MID_PARK - STROKE - B - span(NB) / 2 - MARGIN, STAB_MID_PARK + OT - B + span(NB) / 2 + MARGIN]
@@ -232,7 +248,9 @@ LAY = {"R": R, "a": A, "b": B, "n_lift": 1, "n_stab": NB, "stroke": STROKE, "cap
        "lower_margin": T_LOW - STROKE, "b_min": b_min_motor(NB), "rail_up_z_S": RAIL_UP, "rail_up_len": RAIL_UP[1] - RAIL_UP[0],
        "rail_low_z_S": RAIL_LO, "rail_low_len": RAIL_LO[1] - RAIL_LO[0], "tips_z_S": TIP,
        "tie_r_out": R + HALF + (g13("frame_upper.tie_plate_r_out") - (R0 + HALF)), "column_outer": R + HALF,
-       "base_frame_overhang_c": R + HALF - g13("icd.footprint_y") / 2}
+       "base_frame_overhang_c": R + HALF - g13("icd.footprint_y") / 2, "d_stack": D_STACK, "anchor_top_z_S": ANCHOR_TOP, "motor_bottom_z_S": MOTOR_BOT,
+       "rail_up_bottom_over_anchor": RAIL_UP[0] - ANCHOR_TOP, "rail_low_top_under_motor": MOTOR_BOT - RAIL_LO[1],
+       "screw_bar_drawn": MEAS["guide_c"]["z"][1] - MEAS["screw_end_c"]["z"][0]}
 say("layout", json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in LAY.items()}))
 
 # ---------------------------------------------------------------- part boxes in column frame (s, t, z) at a pose
@@ -368,6 +386,50 @@ for p in POSES:
             phys = dist(pt[i], r)
             T125.setdefault((rid, i), {"pure_s_ok": pure, "s_max": smax, "phys": phys, "pose": p})
 say("T12.4-5 rows (rail shares z with a stack part):", {f"{k[0]}/{k[1]}": v for k, v in T125.items()})
+
+# gate 3g: moved stack and descent parts against every moving part (R2 movers + R1 moving solids shifted to the R2 tips; axis-symmetric bboxes as cylinders)
+R1_GONE = ("ring_ear", "stab_ear", "stab_plate", "stab_post", "stab_top", "carriage_", "stab_carriage_", "nut_housing_c", "ring", "stabilizer_ring", "camera", "drill_bevel")
+FIXED_CHK = [i for i in STACK_IDS if i != "nut_housing_c"] + ["descent_arm_c", "descent_stop_post_c", "descent_stop_c", "rail_c", "rail_low_c", "frame_upper_c"]
+MOV_R2 = ["ring", "nut_housing_c", "carriage_c", "top_bracket_c", "stab_carriage_c", "bottom_bracket_c", "stabilizer_ring", "camera", "drill_bevel"]
+DESIGNED_MV = {("descent_stop_c", "ring"), ("screw_c", "ring"), ("stop_sleeve_c", "nut_housing_c"), ("stop_sleeve_c", "ring"), ("rail_c", "carriage_c"), ("rail_low_c", "stab_carriage_c"), ("screw_c", "nut_housing_c"),
+               ("frame_upper_c", "carriage_c"), ("frame_upper_c", "stab_carriage_c")}
+MV, MV_P = {}, {}
+for p in POSES:
+    pt = parts(p)
+    grp = {}
+    for k, v in pt.items():
+        grp.setdefault(k.split(":")[0], []).append(v)
+    dz = TIP[p] - R1S[p]["tip"]
+    for sid, sp in R1S[p]["parts"].items():
+        if not sp["moves"] or sid.startswith(R1_GONE) or sid in grp or sid.startswith(("nut_a", "nut_b", "nut_c", "rod")):
+            continue
+        s0, s1, t0, t1 = sp["s"][0], sp["s"][1], sp["t"][0], sp["t"][1]
+        z = [sp["z"][0] + dz, sp["z"][1] + dz]
+        if abs(s0 + s1) < 1.0 and abs(t0 + t1) < 1.0:
+            grp[sid] = [("cyl", (0.0, 0.0, max(s1, t1)), z)]
+        else:
+            grp[sid] = [("box", (s0, s1, t0, t1), z)]
+    movers = [m for m in grp if m in MOV_R2 or m not in pt and m not in FIXED_CHK and m.split(":")[0] not in pt]
+    for f in FIXED_CHK:
+        if f not in grp:
+            continue
+        for m in movers:
+            if (f, m) in DESIGNED_MV or m == f:
+                continue
+            d = min(dist(x, y) for x in grp[f] for y in grp[m])
+            MV_P[(f, m, p)] = d
+            if (f, m) not in MV or d < MV[(f, m)][0]:
+                MV[(f, m)] = (d, p)
+mv_low = sorted(((v[0], k, v[1]) for k, v in MV.items()), key=lambda x: x[0])
+say("least clearances, fixed stack / descent / rails against moving parts (column c, after the 3g shift):")
+for d, k, p in mv_low[:25]:
+    say(f"  {k[0]:22s} {k[1]:24s} {d:8.2f} at {p}")
+MV_BAD = [(k, round(d, 3), p) for d, k, p in mv_low if d < G - 1e-6]
+say("fixed-vs-moving pairs below g_min 10:", MV_BAD)
+LIMIT = min(((d, (f, m), p) for (f, m, p), d in MV_P.items() if p == "capture_end" and f in STACK_IDS and d < MV_P.get((f, m, "park"), 0.0) - 1e-6),
+            key=lambda x: (round(x[0], 6), x[1][1] != "carriage_c"))
+say("limiting pair (stack clearance that closes with stroke, least at capture_end):", LIMIT,
+    "| ties:", [(f, m, round(d, 3)) for (f, m, p), d in MV_P.items() if p == "capture_end" and f in STACK_IDS and abs(d - LIMIT[0]) < 1e-6 and d < MV_P.get((f, m, "park"), 0.0) - 1e-6])
 
 # ---------------------------------------------------------------- 4. brackets: geometry, bounding boxes, terms
 TOPB = {"s": [FOOT_S[0], FL_S[1]], "t": [-TOPB_T, TOPB_T], "z_rel_ring_mid": [-A - CL / 2, -RING_T / 2]}
@@ -514,10 +576,8 @@ for kind in ("stab", "ring"):
                    "drift_um_100N": 100.0 / res[worst] * 1000, "drift_lo_hi_um": [100.0 / hi * 1000, 100.0 / lo * 1000]}
     say(kind, json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in STIFF[kind].items()}))
 
-# requirement bases (3b): stabilizer.stiffness_min; ring split expr at R
-RB_ = R - HALF - RH / 2
-RING_SPLIT = (10.67 + 10000 * RJ / (2 * RB_ * RB_)) / (g13("ring.nut_float") - g13("guide.e_align")) / 1000
-BASES = {"single (stabilizer.stiffness_min)": g13("stabilizer.stiffness_min"), "split ring (stabilizer.stiffness_min_ring at R)": RING_SPLIT}
+# requirement basis: stabilizer.stiffness_min on both paths (orchestrator ruling, 3g 2026-12-07: no requirement split)
+BASES = {"stabilizer.stiffness_min": g13("stabilizer.stiffness_min")}
 CHECK = {f"{path} vs {bn}": {"k": STIFF[kk]["k_N_per_um"], "min": bv, "pass": STIFF[kk]["k_N_per_um"] >= bv, "lo_pass": STIFF[kk]["lo"] >= bv}
          for path, kk in (("stabilizer-to-frame", "stab"), ("ring-to-frame", "ring")) for bn, bv in BASES.items()}
 say("requirement checks:", json.dumps(CHECK))
@@ -535,8 +595,7 @@ def need_kb(kind, target):
     return hi_
 
 
-NEED = {"stab_0.143": need_kb("stab", g13("stabilizer.stiffness_min")), "ring_0.143": need_kb("ring", g13("stabilizer.stiffness_min")),
-        "ring_split": need_kb("ring", RING_SPLIT)}
+NEED = {"stab_0.143": need_kb("stab", g13("stabilizer.stiffness_min")), "ring_0.143": need_kb("ring", g13("stabilizer.stiffness_min"))}
 say("per-bracket need (N/mm):", {k: round(v, 1) for k, v in NEED.items()})
 LONG = {kind: series({k: (v[0] * (CREEP / F1H if "printed" in k or "body" in k or "crank" in k or "foot" in k or "blades" in k else 1.0), v[1])
                       for k, v in (terms_stab if kind == "stab" else terms_ring).items()}) for kind in ("stab", "ring")}
@@ -556,7 +615,7 @@ OV["guide.rail_face"] = leaf("inboard", "", "R2-1 (human, 2026-12-06): rails on 
 OV["guide.stack_clear"] = leaf(G, "mm", "g_min between the lift carriage / top bracket and the anchor at capture_end, and the flange and the nut housing (S6 neighbour g_min)", "DECLARED")
 OV["guide.ring_bracket_offset"] = leaf(A, "mm", "a: lift carriage centre below the ring mid-plane; block and printed flange held g below the nut housing (they overlap it in s at R 290)", "DERIVED",
                                        "ring.nut_housing_height / 2 + guide.stack_clear + guide.carriage_length / 2")
-OV["guide.stroke"] = leaf(STROKE, "mm", "geometric limit: lift carriage bottom at capture_end = anchor top + guide.stack_clear (limit pair carriage_* / anchor_*, G 10); reported against the 650 capture target", "DERIVED",
+OV["guide.stroke"] = leaf(STROKE, "mm", f"geometric limit: lift carriage bottom at capture_end = anchor top + guide.stack_clear (limit pair carriage_* / anchor_*, G 10); anchor set so capture = {CAPTURE_MAX:g} (gate 3g ruling 3, human, 2026-12-07)", "DERIVED",
                           "upper.park_z + ring.position_above_tip + ring.thickness / 2 - guide.ring_bracket_offset - guide.carriage_length / 2 - jackscrew.anchor_z - jackscrew.anchor_allowance - guide.stack_clear")
 OV["guide.lift_block_count"] = leaf(1, "", "one HGH15CA per lift carriage (3b: one block holds at a <= 150)", "DECLARED")
 OV["guide.stab_hang_offset"] = leaf(B, "mm", f"b: stabilizer carriage pair centre below the stabilizer mid-plane (bottom bracket hangs down); >= {b_min_motor(NB):.2f} (flange top g below the lift motor at top_stop); "
@@ -601,7 +660,7 @@ OV["link.form"] = copy.deepcopy(OVL13["link.form"])
 OV["link.form"]["source"] = f"kept in R2 ({SRC} section 7): the link carries the hung stabilizer so the printed brackets carry no sustained load (3b section 3); " + OV["link.form"]["source"]
 # descent: arm held at its R1 build height, posts and pads re-tied to capture_end
 ARM_ZA = MEAS["descent_arm_c"]["z"][0] - ZOFF
-OV["descent.arm_z"] = leaf(round(ARM_ZA, 4), "mm", "descent arm underside z_A held at the R1 build height (no rail on the side face in R2); post from the arm top to the pad", "DECLARED")
+OV["descent.arm_z"] = leaf(round(ARM_ZA, 4), "mm", f"descent arm underside z_A: R1 build height + {D_STACK:g} with the lift stack (gate 3g); post from the arm top to the pad", "DECLARED")
 # stiffness exprs
 K_STAB_EXPR = ("1 / (1 / (guide.path_factor * 1 / (1 / guide.k_stab_couple + guide.stab_hang_offset * guide.stab_hang_offset / printed.k_rot_flange_twist_2blk "
                "+ 1 / bottom_bracket.k_body + 1 / bottom_bracket.k_crank + 1 / bottom_bracket.k_foot + 1 / guide.k_rail_mount + 1 / guide.k_carriage_radial)) + 1 / guide.k_frame_stab) / 1000")
@@ -614,8 +673,17 @@ OV["guide.stiffness_stabilizer_frame"] = leaf(None, "N/um", f"stabilizer-to-fram
 OV["guide.stiffness_ring_frame"] = leaf(None, "N/um", f"ring-to-frame at the ring mid-plane, printed top bracket, worst pose {rg['worst_pose']}, band {rg['lo']:.4f} to {rg['hi']:.4f} ({DES} Frame-path stiffness (R2))", "DERIVED", K_RING_EXPR)
 for k, v in PRINTED.items():
     OV[k] = copy.deepcopy(v)
-if "stabilizer.stiffness_min_ring" in OV:
-    OV["stabilizer.stiffness_min_ring"]["source"] = "PROPOSED by 3b, human rules at 3g (drop this leaf if the single key stands); " + OV["stabilizer.stiffness_min_ring"]["source"]
+OV.pop("stabilizer.stiffness_min_ring", None)   # orchestrator ruling 3g (2026-12-07): no requirement split; both paths gate on stabilizer.stiffness_min
+# gate 3g (human, 2026-12-07): lift stack up D_STACK so capture is 500; screw top (guide) fixed, bar shorter by D_STACK
+G3G = f"gate 3g ruling 3 (human, 2026-12-07): capture max 500; anchor / lift motor / coupling / load-cell stack moved up {D_STACK:g} ({SRC} Travel (R2))"
+OV["jackscrew.anchor_z"] = leaf(round(g13("jackscrew.anchor_z") + D_STACK, 4), "mm", f"{g13('jackscrew.anchor_z')} + {D_STACK:g}; {G3G}", "DERIVED")
+OV["jackscrew.length"] = leaf(round(g13("jackscrew.length") - D_STACK, 4), "mm", f"{g13('jackscrew.length')} - {D_STACK:g}: jackscrew.top_guide_z held at {g13('jackscrew.top_guide_z')}; "
+                              f"drawn bar (screw_end bottom to guide top) {MEAS['guide_c']['z'][1] - MEAS['screw_end_c']['z'][0]:.2f}, was 911.00; {G3G}", "DECLARED")
+OV["jackscrew.thread_start_z"] = leaf(round(g13("jackscrew.thread_start_z") + D_STACK, 4), "mm", f"{g13('jackscrew.thread_start_z')} + {D_STACK:g} with the anchor; {G3G}", "DERIVED")
+for k in ("loadcell.carrier_bolt_z", "loadcell.cell_z", "loadcell.clamp_bolt_z", "loadcell.foot_z", "loadcell.seat_leg_z", "loadcell.seat_shelf_z", "loadcell.web_z_top"):
+    v0 = g13(k)
+    v1 = [round(x + D_STACK, 4) for x in v0] if isinstance(v0, list) else round(v0 + D_STACK, 4)
+    OV[k] = leaf(v1, "mm", f"12.3 value {v0} + {D_STACK:g}: load-cell group rides with the anchor (Sean-owned lift train); {G3G}", "DERIVED")
 # load-cell column-side parts follow the column (literal s values in params)
 for k in ("loadcell.seat_leg_s", "loadcell.seat_shelf_s"):
     OV[k] = leaf([v + DR for v in g13(k)], "mm", f"R1 value + {DR:g}: the seat bolts to the column side face, which moves out with frame_upper.radius (Sean-owned lift train)", "DERIVED")
@@ -826,7 +894,7 @@ for k, lf in OV.items():
     a_, b_ = k.split(".", 1)
     ovl_tree.setdefault(a_, {})[b_] = lf
 with open(HERE / "overlay_keys_R2.yaml", "w", encoding="utf-8") as fh:
-    fh.write(f"# Step 12.4 candidate overlay keys (The Engineer, 3a, 2026-12-06). Layer: params + proposed + proposed_overlay_12.3.yaml + this. Script: {SCRIPT}\n")
+    fh.write(f"# Step 12.4 candidate overlay keys (The Engineer, 3a, 2026-12-06; gate 3g rulings 3 and 5, 2026-12-07). Layer: params + proposed + proposed_overlay_12.3.yaml + this. Script: {SCRIPT}\n")
     yaml.safe_dump(ovl_tree, fh, sort_keys=False, width=200, allow_unicode=True)
 with open(HERE / "design_rows_R2.yaml", "w", encoding="utf-8") as fh:
     fh.write(f"# Step 12.4 candidate design rows (The Engineer, 3a). `bodies`: one solid fused from several prisms (new field for the build). "
@@ -836,7 +904,9 @@ OUTJ = {"bounds": BOUNDS, "R_min": R_MIN, "options": OPT, "layout": LAY, "cleara
         "t1245": {f"{k[0]}/{k[1]}": v for k, v in T125.items()}, "bracket_bbox": BBOX, "terms_stab": {k: v[0] for k, v in terms_stab.items()},
         "terms_ring": {k: v[0] for k, v in terms_ring.items()}, "bracket_k": KB, "stiffness": STIFF, "bases": BASES, "checks": CHECK, "need": NEED,
         "long_term_bracket_k": LONG, "expr_k": {"stab": k_s, "ring": k_r}, "sean": SEAN, "seat": SEAT, "tips_layer": TIPS_L, "printed_source": PK_SRC,
-        "radial_k": {"bottom_body": 3 * E_XY * F1H * I_S / B ** 3, "top_blades": k_bl_rad}}
+        "radial_k": {"bottom_body": 3 * E_XY * F1H * I_S / B ** 3, "top_blades": k_bl_rad},
+        "gate_3g": {"d_stack": D_STACK, "capture": CAPTURE, "stroke": STROKE, "limit": [LIMIT[0], list(LIMIT[1]), LIMIT[2]],
+                    "fixed_vs_moving": [[k[0], k[1], d, p] for d, k, p in mv_low], "below_gmin_moving": MV_BAD}}
 (HERE / "r2_layout.json").write_text(json.dumps(OUTJ, indent=1, default=str), encoding="utf-8")
 
 # ---------------------------------------------------------------- 3s: replace `## Stiffness with 3b keys` in the layout file
@@ -844,12 +914,12 @@ if LAYOUT_MD.is_file():
     txt = LAYOUT_MD.read_text(encoding="utf-8")
     sec = ["## Stiffness with 3b keys", "",
            f"Written by `{SCRIPT}` from `{PK_SRC}` (E_xy {E_XY:g}, E_z {E_Z:g} MPa, 1 h factor {F1H}, material `{pk('material')}`). DERIVED.", "",
-           "| Path | k (N/um) | Band | Worst pose | Per bracket, N/mm | Drift at 100 N, um | vs 0.143 | vs ring split |",
-           "|---|---|---|---|---|---|---|---|"]
+           "| Path | k (N/um) | Band | Worst pose | Per bracket, N/mm | Drift at 100 N, um | vs 0.143 |",
+           "|---|---|---|---|---|---|---|"]
     for nm, kk in (("ring-to-frame", "ring"), ("stabilizer-to-frame", "stab")):
         s_ = STIFF[kk]
         sec.append(f"| {nm} | {s_['k_N_per_um']:.4f} | {s_['lo']:.3f} to {s_['hi']:.3f} | {s_['worst_pose']} | {s_['bracket_N_per_mm']:.0f} | {s_['drift_um_100N']:.0f} | "
-                   f"{'pass' if s_['k_N_per_um'] >= g13('stabilizer.stiffness_min') else 'FAIL'} | {'pass' if s_['k_N_per_um'] >= RING_SPLIT else 'FAIL'} ({RING_SPLIT:.4f}) |")
+                   f"{'pass' if s_['k_N_per_um'] >= g13('stabilizer.stiffness_min') else 'FAIL'} |")
     sec.append("")
     block = "\n".join(sec) + "\n"
     if "## Stiffness with 3b keys" in txt:

@@ -1,4 +1,4 @@
-# Step 12.4 candidate overlay keys (The Engineer, 3a, 2026-12-06). Layer: params + proposed + proposed_overlay_12.3.yaml + this. Script: research/quinn/cr_scratch/step12.4_layout/r2_layout.py
+# Step 12.4 candidate overlay keys (The Engineer, 3a, 2026-12-06; gate 3g rulings 3 and 5, 2026-12-07). Layer: params + proposed + proposed_overlay_12.3.yaml + this. Script: research/quinn/cr_scratch/step12.4_layout/r2_layout.py
 frame_upper:
   radius:
     value: 290.0
@@ -37,9 +37,9 @@ guide:
     status: DERIVED
     expr: ring.nut_housing_height / 2 + guide.stack_clear + guide.carriage_length / 2
   stroke:
-    value: 704.44
+    value: 625.0
     unit: mm
-    source: 'geometric limit: lift carriage bottom at capture_end = anchor top + guide.stack_clear (limit pair carriage_* / anchor_*, G 10); reported against the 650 capture target'
+    source: 'geometric limit: lift carriage bottom at capture_end = anchor top + guide.stack_clear (limit pair carriage_* / anchor_*, G 10); anchor set so capture = 500 (gate 3g ruling 3, human, 2026-12-07)'
     status: DERIVED
     expr: upper.park_z + ring.position_above_tip + ring.thickness / 2 - guide.ring_bracket_offset - guide.carriage_length / 2 - jackscrew.anchor_z - jackscrew.anchor_allowance - guide.stack_clear
   lift_block_count:
@@ -50,17 +50,17 @@ guide:
   stab_hang_offset:
     value: 235.0
     unit: mm
-    source: 'b: stabilizer carriage pair centre below the stabilizer mid-plane (bottom bracket hangs down); >= 233.24 (flange top g below the lift motor at top_stop); capture_end carriage bottom 25.50 above
-      the foot plate'
+    source: 'b: stabilizer carriage pair centre below the stabilizer mid-plane (bottom bracket hangs down); >= 153.80 (flange top g below the lift motor at top_stop); capture_end carriage bottom 104.94
+      above the foot plate'
     status: DECLARED
   rail_length:
-    value: 780.84
+    value: 701.4
     unit: mm
     source: 'upper run (lift carriage): stroke + top-stop overtravel + one block + two end margins; cut from a 1200 kit rail'
     status: DERIVED
     expr: guide.stroke + jackscrew.top_stop_overtravel + guide.lift_block_count * guide.carriage_length + 2 * guide.rail_end_margin
   rail_length_low:
-    value: 842.24
+    value: 762.8
     unit: mm
     source: 'lower run (stabilizer carriage): stroke + overtravel + two-block span + two end margins; cut from a 1200 kit rail'
     status: DERIVED
@@ -233,6 +233,30 @@ jackscrew:
     unit: ''
     source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) section 3
     status: DERIVED
+  anchor_z:
+    value: 1042.94
+    unit: mm
+    source: '963.5 + 79.44; gate 3g ruling 3 (human, 2026-12-07): capture max 500; anchor / lift motor / coupling / load-cell stack moved up 79.44 (research/quinn/cr_scratch/step12.4_engineer_layout.md
+      (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) Travel (R2))'
+    status: DERIVED
+  length:
+    value: 820.56
+    unit: mm
+    source: '900 - 79.44: jackscrew.top_guide_z held at 1863.5; drawn bar (screw_end bottom to guide top) 831.56, was 911.00; gate 3g ruling 3 (human, 2026-12-07): capture max 500; anchor / lift motor /
+      coupling / load-cell stack moved up 79.44 (research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) Travel (R2))'
+    status: DECLARED
+  thread_start_z:
+    value: 1077.94
+    unit: mm
+    source: '998.5 + 79.44 with the anchor; gate 3g ruling 3 (human, 2026-12-07): capture max 500; anchor / lift motor / coupling / load-cell stack moved up 79.44 (research/quinn/cr_scratch/step12.4_engineer_layout.md
+      (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) Travel (R2))'
+    status: DERIVED
+  anchor_bearing_z:
+    value: 1057.94
+    unit: mm
+    source: re-evaluated under the 12.4 layer (was 978.5); params expr re-set under the layer
+    status: DERIVED
+    expr: jackscrew.anchor_z + jackscrew.anchor_allowance / 2
 receiver_seat:
   angle_leg_side:
     value: inboard
@@ -251,9 +275,9 @@ link:
     status: DECLARED
 descent:
   arm_z:
-    value: 955.04
+    value: 1034.48
     unit: mm
-    source: descent arm underside z_A held at the R1 build height (no rail on the side face in R2); post from the arm top to the pad
+    source: 'descent arm underside z_A: R1 build height + 79.44 with the lift stack (gate 3g); post from the arm top to the pad'
     status: DECLARED
 printed:
   material:
@@ -362,16 +386,61 @@ stabilizer:
     unit: N/um
     source: 'step12.3_systems_engineer.md R1 (k_r = 0 bound, 100 N on the rollers, e_b 1.290); r1_budget.py re-run 2026-12-06: 0.1434; stabilizer-to-frame path only under the split'
     status: DERIVED
-  stiffness_min_ring:
-    value: 0.089156
-    unit: N/um
-    source: 'PROPOSED by 3b, human rules at 3g (drop this leaf if the single key stands); research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md section 4: ring-to-frame path; nut float residual
-      ring.nut_float - guide.e_align = 0.3 mm holds the mesh share H 10.67 N plus the R4 cap torque 10 N m as an equivalent lateral T r_n / (2 r_b^2), r_b = frame_upper.radius - 30 - guide.rail_height /
-      2; tip-budget need 0 (k_r = 0 bound). PROPOSED split, human decides; named under stabilizer. so T12.4-6 (ring./guide. prefixes = Sean-owned) does not read it; iris hold torque reacting at the ring
-      raises it to 0.1615 at R 274'
-    status: DERIVED
-    expr: (10.67 + 10000 * jackscrew.pitch_radius / (2 * (frame_upper.radius - 30 - guide.rail_height / 2) * (frame_upper.radius - 30 - guide.rail_height / 2))) / (ring.nut_float - guide.e_align) / 1000
 loadcell:
+  carrier_bolt_z:
+    value:
+    - 1047.94
+    - 1060.94
+    unit: mm
+    source: '12.3 value [968.5, 981.5] + 79.44: load-cell group rides with the anchor (Sean-owned lift train); gate 3g ruling 3 (human, 2026-12-07): capture max 500; anchor / lift motor / coupling / load-cell
+      stack moved up 79.44 (research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) Travel (R2))'
+    status: DERIVED
+  cell_z:
+    value:
+    - 984.94
+    - 1006.94
+    unit: mm
+    source: '12.3 value [905.5, 927.5] + 79.44: load-cell group rides with the anchor (Sean-owned lift train); gate 3g ruling 3 (human, 2026-12-07): capture max 500; anchor / lift motor / coupling / load-cell
+      stack moved up 79.44 (research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) Travel (R2))'
+    status: DERIVED
+  clamp_bolt_z:
+    value:
+    - 903.94
+    - 963.94
+    unit: mm
+    source: '12.3 value [824.5, 884.5] + 79.44: load-cell group rides with the anchor (Sean-owned lift train); gate 3g ruling 3 (human, 2026-12-07): capture max 500; anchor / lift motor / coupling / load-cell
+      stack moved up 79.44 (research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) Travel (R2))'
+    status: DERIVED
+  foot_z:
+    value:
+    - 1012.94
+    - 1022.94
+    unit: mm
+    source: '12.3 value [933.5, 943.5] + 79.44: load-cell group rides with the anchor (Sean-owned lift train); gate 3g ruling 3 (human, 2026-12-07): capture max 500; anchor / lift motor / coupling / load-cell
+      stack moved up 79.44 (research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) Travel (R2))'
+    status: DERIVED
+  seat_leg_z:
+    value:
+    - 888.94
+    - 978.94
+    unit: mm
+    source: '12.3 value [809.5, 899.5] + 79.44: load-cell group rides with the anchor (Sean-owned lift train); gate 3g ruling 3 (human, 2026-12-07): capture max 500; anchor / lift motor / coupling / load-cell
+      stack moved up 79.44 (research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) Travel (R2))'
+    status: DERIVED
+  seat_shelf_z:
+    value:
+    - 958.94
+    - 978.94
+    unit: mm
+    source: '12.3 value [879.5, 899.5] + 79.44: load-cell group rides with the anchor (Sean-owned lift train); gate 3g ruling 3 (human, 2026-12-07): capture max 500; anchor / lift motor / coupling / load-cell
+      stack moved up 79.44 (research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) Travel (R2))'
+    status: DERIVED
+  web_z_top:
+    value: 1065.94
+    unit: mm
+    source: '12.3 value 986.5 + 79.44: load-cell group rides with the anchor (Sean-owned lift train); gate 3g ruling 3 (human, 2026-12-07): capture max 500; anchor / lift motor / coupling / load-cell stack
+      moved up 79.44 (research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) Travel (R2))'
+    status: DERIVED
   seat_leg_s:
     value:
     - 264.0
@@ -412,34 +481,34 @@ loadcell:
     status: DERIVED
 stop:
   height_z:
-    value: 243.4
+    value: 322.84
     unit: mm
     source: capture_end tip = park - guide.stroke
     status: DERIVED
     expr: upper.park_z - guide.stroke
   height_range:
     value:
-    - 243.4
-    - 373.56
+    - 322.84
+    - 453.0
     unit: mm
     source: both ends moved with stop.height_z (span 130.16 kept, R1 rule)
     status: DERIVED
 icd:
   stop_height:
-    value: 243.4
+    value: 322.84
     unit: mm
     source: equals stop.height_z
     status: DERIVED
     expr: stop.height_z
 upper:
   travel_max:
-    value: 579.44
+    value: 500.0
     unit: mm
     source: capture = start - capture_end
     status: DERIVED
     expr: stop.start_z[0] - stop.height_z
   park_stroke:
-    value: 704.44
+    value: 625.0
     unit: mm
     source: park - capture_end = guide.stroke
     status: DERIVED
