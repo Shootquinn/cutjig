@@ -1,6 +1,10 @@
 {
  "rows": [
   {
+   "id": "base_frame",
+   "reason": "superseded, Detail 12.4 R2"
+  },
+  {
    "id": "base_key_pockets",
    "reason": "annotation (kind line, s2)"
   },
@@ -213,6 +217,26 @@
    "reason": "balls (Detail 12.2 rule 4)"
   },
   {
+   "id": "receiver_seat",
+   "reason": "deleted, Design Notes 28"
+  },
+  {
+   "id": "receiver_spigot",
+   "reason": "deleted, Design Notes 28"
+  },
+  {
+   "id": "ring_ear_a",
+   "reason": "superseded, Detail 12.4 R2"
+  },
+  {
+   "id": "ring_ear_b",
+   "reason": "superseded, Detail 12.4 R2"
+  },
+  {
+   "id": "ring_ear_c",
+   "reason": "superseded, Detail 12.4 R2"
+  },
+  {
    "id": "ring_ref",
    "reason": "annotation (kind line, s3)"
   },
@@ -237,6 +261,54 @@
    "reason": "annotation (kind line, s3)"
   },
   {
+   "id": "stab_ear_a",
+   "reason": "superseded, Detail 12.4 R2"
+  },
+  {
+   "id": "stab_ear_b",
+   "reason": "superseded, Detail 12.4 R2"
+  },
+  {
+   "id": "stab_ear_c",
+   "reason": "superseded, Detail 12.4 R2"
+  },
+  {
+   "id": "stab_plate_a",
+   "reason": "superseded, Detail 12.4 R2"
+  },
+  {
+   "id": "stab_plate_b",
+   "reason": "superseded, Detail 12.4 R2"
+  },
+  {
+   "id": "stab_plate_c",
+   "reason": "superseded, Detail 12.4 R2"
+  },
+  {
+   "id": "stab_post_a",
+   "reason": "superseded, Detail 12.4 R2"
+  },
+  {
+   "id": "stab_post_b",
+   "reason": "superseded, Detail 12.4 R2"
+  },
+  {
+   "id": "stab_post_c",
+   "reason": "superseded, Detail 12.4 R2"
+  },
+  {
+   "id": "stab_top_a",
+   "reason": "superseded, Detail 12.4 R2"
+  },
+  {
+   "id": "stab_top_b",
+   "reason": "superseded, Detail 12.4 R2"
+  },
+  {
+   "id": "stab_top_c",
+   "reason": "superseded, Detail 12.4 R2"
+  },
+  {
    "id": "standoffs_c",
    "reason": "fastener, M3 hex standoffs (Detail 12.2 rule 4); screw a and b copies not built"
   },
@@ -247,6 +319,14 @@
   {
    "id": "wingnut_sweep",
    "reason": "annotation (kind line, s3)"
+  },
+  {
+   "id": "receiver_seat_angle_px",
+   "reason": "deleted, Design Notes 28"
+  },
+  {
+   "id": "receiver_seat_angle_nx",
+   "reason": "deleted, Design Notes 28"
   }
  ]
 }

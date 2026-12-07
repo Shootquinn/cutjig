@@ -71,6 +71,24 @@ SIGNED G1, The Software Engineer, 2026-12-07.
 
 SIGNED G2, The Software Engineer, 2026-12-07.
 
+## Amendment G3 (2026-12-07, user ruling: free-standing, no floor anchors)
+Written by the Engineer on the coordinator's instruction (sub-step 4).
+- T12.4-12 base rows that tested anchored feet become a no-floor-term check (`floor_failures`): no `frame_upper.foot_anchor*` or `bolt_down.anchor*` key in the merged layer; `bolt_down.count` 0 if present; no live `foot_anchor` row; under `## Frame-path stiffness (R2)` the first number of each path's Band cell (the low band) is at least `stabilizer.stiffness_min`.
+- Bolt lines: a `base_member` row may carry `bolt_line: <key>`; its bolts then lie at +-that value from `ends` (steel arm, bolts through the flange bars outside the section). Without the field the lines stay at +-`profile.slot_pitch`/2.
+- Control `floor_term` (in-test): a `frame_upper.foot_anchor_k` key added, then the ring Band cell set to 0.114 low; both fire.
+- `foot_shift_out` stands: column c's bolts at y -380 move to -396, past the arm end -395.
+
+SIGNED G3, The Engineer, 2026-12-07 (Software Engineer review pending).
+
+### Amendment G3, Rerun: floor contact (2026-12-07, orchestrator ruling on sub-step 4)
+- Base back to the R2-7 30-6060 star (welded SHS star withdrawn). `bolt_line` stays optional; the 8020 base rows carry none, so foot bolts sit on the top slot lines +-`profile.slot_pitch`/2.
+- T12.3-1 foot check (`foot_failures`): each `foot_plate_<x>` z_min equals the top (bbox z_max) of the base under it: `base_frame` while it is live (12.3), `base_member_<x>` once `base_frame` is in DELETE (12.4). It read the deleted `base_frame` before.
+- T3D-1 count: not_modelled rows for ids outside `all_ids()` are excluded from the count when the id is in SEAT_DELETE and in DELETE (`receiver_seat_angle_px`, `_nx`). Any other such row fires. Reason: s3d_plan generates the two angles from the `receiver_seat` row; they have no spec or design row, so T3D-1's per-id rule-6 checks (`source()`) cannot run on them, and T12.4-11 already checks their not_modelled reason and that no solid exists. Adding them to `all_ids()` would need a row source the build does not have.
+- Controls (in-test): `foot_lifted` (foot_plate_a +1 mm at capture_end, T12.3-1 fires) and `stray_not_modelled` (a not_modelled row for an unknown id, T3D-1 fires).
+- T12.4-7 human ACCEPTED line: unchanged; stays red until the human signs (gate).
+
+SIGNED G3 (floor contact), The Engineer, 2026-12-07 (Software Engineer review pending).
+
 ## Interface (12.4 build)
 | Item | Contract |
 |---|---|

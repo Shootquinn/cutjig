@@ -52,6 +52,13 @@ def control_target(name):
     if name == "move_part":
         cand = [r for r in cl["rows"] if r["class"] == "F" and r["verdict"] == "ok" and not r["boolean_error"]
                 and 1.0 < r["dist"] < 8.0 and all(real(i) for i in r["pair"])]
+
+        def axis_gap(r):   # largest axis-aligned bbox separation of the pair
+            ba, bb = so[r["pair"][0]]["bbox"], so[r["pair"][1]]["bbox"]
+            return max(max(bb[k] - ba[k + 3], ba[k] - bb[k + 3]) for k in range(3))
+        # 12.4: keep pairs whose gap is axis-aligned (bbox separation = distance), so the axis move closes it; a gap
+        # across a rotated column (frame_upper_a / loadcell_a, 2.0 apart, bboxes overlapping) is not closed by +2 on an axis
+        cand = [r for r in cand if abs(axis_gap(r) - r["dist"]) < 0.01]
         r = sorted(cand, key=lambda r: (r["dist"], r["pair"]))[0]
         a, b = r["pair"]
         ba, bb = so[a]["bbox"], so[b]["bbox"]
@@ -149,7 +156,7 @@ def main():
                 "poses": list(SP.POSES), "built_poses": poses.split(","), "stages": stages, "freecad_version": fcv,
                 "base_parts": {k: {"file": v["file"], "transform": v["transform"], "object": v["object"]} for k, v in base_parts.items()},
                 "control": a.control, "run_seconds": round(time.time() - t0, 1), "sentinel": SP.SENTINEL}
-    for k in ("overlay_12_3", "design_12_3"):   # 12.3 (c): the layer and design file the build read
+    for k in ("overlay_12_3", "design_12_3", "overlay_12_4", "design_12_4"):   # 12.3 (c), 12.4: the layers and design files the build read
         if plan.get(k):
             manifest[k] = plan[k]
     dump(d, "manifest.json", manifest)

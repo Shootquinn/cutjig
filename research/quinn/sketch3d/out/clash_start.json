@@ -1,7 +1,7 @@
 {
  "pose": "start",
- "separated_count": 17900,
- "pair_count": 18528,
+ "separated_count": 18462,
+ "pair_count": 19110,
  "rows": [
   {
    "pair": [
@@ -21,9 +21,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -177.5352077758099,
+    -177.53520777580994,
     102.49999999999999,
-    1038.5
+    1117.94
    ],
    "g_min": null,
    "verdict": "finding",
@@ -48,9 +48,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -177.5352077758099,
+    -177.53520777580988,
     102.49999999999999,
-    1027.5
+    1106.94
    ],
    "g_min": null,
    "verdict": "finding",
@@ -89,7 +89,7 @@
    "location": [
     -212.28391908177423,
     98.31346652052677,
-    1023.5
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -116,7 +116,7 @@
    "location": [
     -182.2852077758099,
     94.27275866404783,
-    1022.5
+    1101.94
    ],
    "g_min": 1.0,
    "verdict": "ok",
@@ -147,7 +147,7 @@
    "location": [
     -148.84867429633672,
     110.1865334794732,
-    1023.5
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -164,12 +164,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 22.847319317591726,
+   "dist": 38.07886552931955,
    "boolean_error": null,
    "location": [
-    -223.62718582151084,
-    99.6663522034968,
-    1023.5
+    -230.55538905178634,
+    103.66635220349679,
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -186,14 +186,41 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 10.999999999999993,
+   "dist": 27.0,
    "boolean_error": null,
    "location": [
-    -217.04705880258865,
-    101.06346652052677,
-    1023.5
+    -223.97526203286415,
+    105.06346652052677,
+    1102.94
    ],
    "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "anchor_a",
+    "rail_a"
+   ],
+   "class": "G",
+   "views": [
+    [
+     "s6",
+     "G"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 12.999999999999993,
+   "boolean_error": null,
+   "location": [
+    -203.23007150448086,
+    125.99519052838326,
+    1135.44
+   ],
+   "g_min": 10.0,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
@@ -222,15 +249,15 @@
      "N"
     ]
    ],
-   "volume": 4618.141200776997,
+   "volume": 4618.141200776996,
    "area": 1627.344994559513,
-   "penetration_t": 5.675675675675676,
+   "penetration_t": 5.675675675675675,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     -177.53520777580994,
     102.49999999999999,
-    1038.5
+    1117.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -252,7 +279,7 @@
    "location": [
     -179.5352077758099,
     99.03589838486224,
-    1023.5
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -271,15 +298,15 @@
      "C"
     ]
    ],
-   "volume": 8494.866535306803,
+   "volume": 8494.8665353068,
    "area": 2368.760860806704,
-   "penetration_t": 7.17241379310345,
+   "penetration_t": 7.172413793103448,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     177.5352077758099,
-    102.50000000000006,
-    1038.5
+    102.50000000000009,
+    1117.94
    ],
    "g_min": null,
    "verdict": "finding",
@@ -304,9 +331,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    177.5352077758099,
-    102.50000000000006,
-    1027.5
+    177.53520777580997,
+    102.50000000000009,
+    1106.94
    ],
    "g_min": null,
    "verdict": "finding",
@@ -345,7 +372,7 @@
    "location": [
     163.78649646984564,
     70.31346652052677,
-    1023.5
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -367,12 +394,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 2.0,
+   "dist": 1.9999999999997726,
    "boolean_error": null,
    "location": [
     172.7852077758099,
     110.72724133595221,
-    1022.5
+    1101.94
    ],
    "g_min": 1.0,
    "verdict": "ok",
@@ -403,7 +430,7 @@
    "location": [
     169.84867429633672,
     73.81346652052677,
-    1023.5
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -420,12 +447,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 22.847319317591726,
+   "dist": 38.07886552931955,
    "boolean_error": null,
    "location": [
-    223.62718582151084,
-    99.6663522034968,
-    1023.5
+    230.55538905178634,
+    103.66635220349679,
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -442,14 +469,41 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 10.999999999999993,
+   "dist": 27.0,
    "boolean_error": null,
    "location": [
-    217.04705880258865,
-    101.06346652052677,
-    1023.5
+    223.97526203286415,
+    105.06346652052677,
+    1102.94
    ],
    "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "anchor_b",
+    "rail_b"
+   ],
+   "class": "G",
+   "views": [
+    [
+     "s6",
+     "G"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 13.0,
+   "boolean_error": null,
+   "location": [
+    203.23007150448086,
+    125.99519052838326,
+    1135.44
+   ],
+   "g_min": 10.0,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
@@ -478,15 +532,15 @@
      "N"
     ]
    ],
-   "volume": 4618.141200776997,
-   "area": 1627.344994559513,
-   "penetration_t": 5.675675675675676,
+   "volume": 4618.141200776972,
+   "area": 1627.344994559503,
+   "penetration_t": 5.675675675675681,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     177.53520777580994,
     102.49999999999999,
-    1038.5
+    1117.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -503,12 +557,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 0.0,
+   "dist": 2.2737367544323206e-13,
    "boolean_error": null,
    "location": [
     175.5352077758099,
     105.9641016151378,
-    1023.5
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -527,15 +581,15 @@
      "C"
     ]
    ],
-   "volume": 8494.8665353068,
+   "volume": 8494.866535306799,
    "area": 2368.760860806704,
-   "penetration_t": 7.172413793103448,
+   "penetration_t": 7.1724137931034475,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     -3.730349362740526e-14,
     -205.0,
-    1038.5
+    1117.94
    ],
    "g_min": null,
    "verdict": "finding",
@@ -562,7 +616,7 @@
    "location": [
     8.999999999999963,
     -205.0,
-    1030.5
+    1109.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -584,7 +638,7 @@
    "location": [
     -17.000000000000036,
     -205.0,
-    1046.5
+    1125.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -606,7 +660,7 @@
    "location": [
     9.499999999999963,
     -205.0,
-    1026.0
+    1105.44
    ],
    "g_min": null,
    "verdict": "ok",
@@ -623,12 +677,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 7.0,
+   "dist": 7.000000000000227,
    "boolean_error": null,
    "location": [
     12.999999999999963,
     -205.0,
-    1027.0
+    1106.44
    ],
    "g_min": null,
    "verdict": "ok",
@@ -655,7 +709,7 @@
    "location": [
     -3.730349362740526e-14,
     -205.0,
-    1038.5
+    1117.94
    ],
    "g_min": null,
    "verdict": "finding",
@@ -677,7 +731,7 @@
    "location": [
     3.9999999999999623,
     -205.0,
-    1027.0
+    1106.44
    ],
    "g_min": null,
    "verdict": "ok",
@@ -704,7 +758,7 @@
    "location": [
     -182.0352077758099,
     94.70577136594004,
-    1030.5
+    1109.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -726,7 +780,7 @@
    "location": [
     -186.0352077758099,
     87.77756813566452,
-    1046.5
+    1125.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -748,7 +802,7 @@
    "location": [
     -182.2852077758099,
     94.27275866404783,
-    1026.0
+    1105.44
    ],
    "g_min": null,
    "verdict": "ok",
@@ -765,12 +819,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 7.0,
+   "dist": 7.000000000000227,
    "boolean_error": null,
    "location": [
     -184.0352077758099,
     91.24166975080229,
-    1027.0
+    1106.44
    ],
    "g_min": null,
    "verdict": "ok",
@@ -787,34 +841,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 44.454329688892926,
+   "dist": 57.96201295873359,
    "boolean_error": null,
    "location": [
-    -212.75067102972866,
-    101.59209538512937,
-    1035.0400000000002
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "anchor_bearing_a",
-    "frame_upper_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 26.000000000000018,
-   "boolean_error": null,
-   "location": [
-    -200.05186827420533,
-    115.49999999999999,
-    1046.5
+    -198.5257110154933,
+    66.14338191242922,
+    1109.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -841,7 +873,7 @@
    "location": [
     -177.53520777580994,
     102.49999999999999,
-    1038.5
+    1117.94
    ],
    "g_min": null,
    "verdict": "finding",
@@ -863,7 +895,7 @@
    "location": [
     -179.5352077758099,
     99.03589838486224,
-    1027.0
+    1106.44
    ],
    "g_min": null,
    "verdict": "ok",
@@ -890,7 +922,7 @@
    "location": [
     173.0352077758099,
     110.29422863406,
-    1030.5
+    1109.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -912,7 +944,7 @@
    "location": [
     186.0352077758099,
     87.77756813566457,
-    1046.5
+    1125.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -934,7 +966,7 @@
    "location": [
     172.7852077758099,
     110.72724133595221,
-    1026.0
+    1105.44
    ],
    "g_min": null,
    "verdict": "ok",
@@ -956,7 +988,7 @@
    "location": [
     171.03520777580988,
     113.75833024919775,
-    1027.0
+    1106.44
    ],
    "g_min": null,
    "verdict": "ok",
@@ -973,34 +1005,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 44.45432968889293,
+   "dist": 57.96201295873363,
    "boolean_error": null,
    "location": [
-    212.75067102972866,
-    101.5920953851294,
-    1035.0400000000002
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "anchor_bearing_b",
-    "frame_upper_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 25.99999999999998,
-   "boolean_error": null,
-   "location": [
-    200.05186827420533,
-    115.50000000000004,
-    1046.5
+    198.5257110154933,
+    66.14338191242926,
+    1109.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -1019,15 +1029,15 @@
      "C"
     ]
    ],
-   "volume": 2463.0086404143976,
+   "volume": 2463.0086404143985,
    "area": 1011.5928344559135,
-   "penetration_t": 4.869565217391304,
+   "penetration_t": 4.8695652173913055,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     177.53520777580994,
     102.49999999999999,
-    1038.5
+    1117.94
    ],
    "g_min": null,
    "verdict": "finding",
@@ -1049,7 +1059,7 @@
    "location": [
     175.5352077758099,
     105.9641016151378,
-    1027.0
+    1106.44
    ],
    "g_min": null,
    "verdict": "ok",
@@ -1076,7 +1086,7 @@
    "location": [
     -3.730349362740526e-14,
     -205.0,
-    1027.5
+    1106.94
    ],
    "g_min": null,
    "verdict": "finding",
@@ -1111,7 +1121,7 @@
    "location": [
     -21.000000000000032,
     -177.0,
-    1023.5
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -1138,7 +1148,7 @@
    "location": [
     9.499999999999963,
     -205.0,
-    1022.5
+    1101.94
    ],
    "g_min": 1.0,
    "verdict": "ok",
@@ -1165,7 +1175,7 @@
    "location": [
     -21.000000000000036,
     -184.0,
-    1023.5
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -1182,12 +1192,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 22.847319317591722,
+   "dist": 38.078865529319536,
    "boolean_error": null,
    "location": [
-    25.499999999999954,
-    -243.5,
-    1023.5
+    25.49999999999995,
+    -251.5,
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -1218,15 +1228,15 @@
      "N"
     ]
    ],
-   "volume": 4618.141200776996,
+   "volume": 4618.141200776995,
    "area": 1627.344994559513,
-   "penetration_t": 5.675675675675675,
+   "penetration_t": 5.675675675675674,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     -3.730349362740526e-14,
     -205.0,
-    1038.5
+    1117.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -1248,7 +1258,7 @@
    "location": [
     3.9999999999999623,
     -205.0,
-    1023.5
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -1275,7 +1285,7 @@
    "location": [
     8.999999999999963,
     -205.0,
-    1023.0
+    1102.44
    ],
    "g_min": null,
    "verdict": "ok",
@@ -1297,12 +1307,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 1.0,
+   "dist": 1.0000000000002274,
    "boolean_error": null,
    "location": [
     8.999999999999963,
     -205.0,
-    1024.0
+    1103.44
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -1321,15 +1331,15 @@
      "C"
     ]
    ],
-   "volume": 923.6282401553992,
+   "volume": 923.6282401553991,
    "area": 571.7698629533423,
-   "penetration_t": 3.230769230769231,
+   "penetration_t": 3.2307692307692304,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     -3.730349362740526e-14,
     -205.0,
-    1027.5
+    1106.94
    ],
    "g_min": null,
    "verdict": "finding",
@@ -1356,7 +1366,7 @@
    "location": [
     3.9999999999999623,
     -205.0,
-    1024.0
+    1103.44
    ],
    "g_min": null,
    "verdict": "ok",
@@ -1378,7 +1388,7 @@
    "location": [
     -185.0352077758099,
     89.50961894323339,
-    1030.5
+    1109.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -1405,7 +1415,7 @@
    "location": [
     -182.0352077758099,
     94.70577136594004,
-    1023.0
+    1102.44
    ],
    "g_min": null,
    "verdict": "ok",
@@ -1427,12 +1437,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 1.0,
+   "dist": 1.0000000000002274,
    "boolean_error": null,
    "location": [
     -182.0352077758099,
     94.70577136594004,
-    1024.0
+    1103.44
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -1449,34 +1459,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 48.45432968889293,
+   "dist": 61.96201295873359,
    "boolean_error": null,
    "location": [
-    -210.75133538012867,
-    101.64364109531522,
-    1030.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "anchor_locknut_a",
-    "frame_upper_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 30.000000000000025,
-   "boolean_error": null,
-   "location": [
-    -198.31981746663644,
-    114.49999999999999,
-    1030.5
+    -197.5257110154933,
+    67.87543271999809,
+    1109.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -1503,7 +1491,7 @@
    "location": [
     -177.53520777580994,
     102.49999999999999,
-    1027.5
+    1106.94
    ],
    "g_min": null,
    "verdict": "finding",
@@ -1530,7 +1518,7 @@
    "location": [
     -179.5352077758099,
     99.03589838486224,
-    1024.0
+    1103.44
    ],
    "g_min": null,
    "verdict": "ok",
@@ -1552,7 +1540,7 @@
    "location": [
     185.03520777580994,
     89.50961894323345,
-    1030.5
+    1109.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -1579,7 +1567,7 @@
    "location": [
     173.0352077758099,
     110.29422863406,
-    1023.0
+    1102.44
    ],
    "g_min": null,
    "verdict": "ok",
@@ -1606,7 +1594,7 @@
    "location": [
     173.0352077758099,
     110.29422863406,
-    1024.0
+    1103.44
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -1623,34 +1611,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 48.45432968889294,
+   "dist": 61.962012958733624,
    "boolean_error": null,
    "location": [
-    210.75133538012867,
-    101.64364109531525,
-    1030.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "anchor_locknut_b",
-    "frame_upper_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 29.999999999999986,
-   "boolean_error": null,
-   "location": [
-    198.31981746663644,
-    114.50000000000004,
-    1030.5
+    197.5257110154933,
+    67.87543271999814,
+    1109.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -1669,15 +1635,15 @@
      "C"
     ]
    ],
-   "volume": 923.6282401553993,
+   "volume": 923.6282401553992,
    "area": 571.7698629533425,
-   "penetration_t": 3.230769230769231,
+   "penetration_t": 3.2307692307692304,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     177.53520777580994,
     102.49999999999999,
-    1027.5
+    1106.94
    ],
    "g_min": null,
    "verdict": "finding",
@@ -1704,7 +1670,7 @@
    "location": [
     175.5352077758099,
     105.9641016151378,
-    1024.0
+    1103.44
    ],
    "g_min": null,
    "verdict": "ok",
@@ -2423,194 +2389,79 @@
   },
   {
    "pair": [
-    "base_frame",
+    "base_member_a",
+    "base_member_c"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 1.0658141036401503e-14,
+   "boolean_error": null,
+   "location": [
+    -30.0,
+    -17.32050807568877,
+    0.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_a",
+    "foot_gusset_l_a"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 10.0,
+   "boolean_error": null,
+   "location": [
+    -322.7499074759311,
+    220.98076211353313,
+    65.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_a",
+    "foot_gusset_r_a"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 10.0,
+   "boolean_error": null,
+   "location": [
+    -240.1666049839541,
+    104.01923788646683,
+    65.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_a",
     "foot_plate_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    -262.0,
-    31.99999999999997,
-    60.0
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "base_frame",
-    "foot_plate_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    262.0,
-    31.999999999999986,
-    60.0
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "base_frame",
-    "foot_plate_c"
-   ],
-   "class": "F",
-   "views": [
-    [
-     "s3",
-     "F"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    -110.0,
-    -304.0,
-    60.0
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "base_frame",
-    "frame_upper_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 10.0,
-   "boolean_error": null,
-   "location": [
-    -248.2717227504694,
-    177.98076211353313,
-    65.0
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "base_frame",
-    "frame_upper_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 10.0,
-   "boolean_error": null,
-   "location": [
-    226.31019852340305,
-    96.01923788646683,
-    65.0
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "base_frame",
-    "frame_upper_c"
-   ],
-   "class": "F",
-   "views": [
-    [
-     "s3",
-     "F"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 10.0,
-   "boolean_error": null,
-   "location": [
-    -30.000000000000057,
-    -304.0,
-    65.0
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "base_frame",
-    "loadcell_box"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    130.0,
-    -300.0,
-    60.0
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "base_frame",
-    "receiver"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 1.9999999999999858,
-   "boolean_error": null,
-   "location": [
-    81.0,
-    -9e-15,
-    47.99999999999999
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "base_frame",
-    "receiver_seat"
    ],
    "class": "C",
    "views": [
@@ -2625,8 +2476,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -82.0,
-    -110.0,
+    -357.0800344948533,
+    171.51923788646678,
     60.0
    ],
    "g_min": null,
@@ -2636,7 +2487,105 @@
   },
   {
    "pair": [
-    "base_frame",
+    "base_member_a",
+    "frame_upper_a"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 10.0,
+   "boolean_error": null,
+   "location": [
+    -292.12812921102045,
+    134.01923788646684,
+    65.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_a",
+    "node_bracket_acute_a"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.00018222066896000789,
+   "boolean_error": null,
+   "location": [
+    -116.60304555516723,
+    101.9619210961358,
+    0.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_a",
+    "node_bracket_obtuse_a"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.00042601951550399065,
+   "boolean_error": null,
+   "location": [
+    -30.000106504454948,
+    -17.320692547794998,
+    0.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_a",
+    "receiver"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 27460.741621578276,
+   "area": 6962.394224116495,
+   "penetration_t": 7.8883041487249175,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -54.61308144666283,
+    25.154874495400627,
+    54.0
+   ],
+   "g_min": null,
+   "verdict": "finding",
+   "tag": "geometry",
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_a",
     "receiver_shoulder"
    ],
    "class": "F",
@@ -2647,8 +2596,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    100.0,
-    -2.4492935982947064e-14,
+    -30.0,
+    -17.320508075688775,
     60.0
    ],
    "g_min": null,
@@ -2658,19 +2607,24 @@
   },
   {
    "pair": [
-    "base_frame",
-    "receiver_spigot"
+    "base_member_a",
+    "stand_node"
    ],
-   "class": "F",
-   "views": [],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 2.0,
+   "dist": 0.0,
    "boolean_error": null,
    "location": [
-    81.0,
-    0.0,
+    -30.0,
+    -17.320508075688775,
     60.0
    ],
    "g_min": null,
@@ -2680,20 +2634,25 @@
   },
   {
    "pair": [
-    "base_frame",
-    "receiver_seat_angle_px"
+    "base_member_b",
+    "base_member_c"
    ],
-   "class": "F",
-   "views": [],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 0.0,
+   "dist": 1.2809491335957507e-14,
    "boolean_error": null,
    "location": [
-    82.0,
-    -110.0,
-    18.0
+    30.000000000000007,
+    51.96152422706632,
+    0.0
    ],
    "g_min": null,
    "verdict": "ok",
@@ -2702,8 +2661,177 @@
   },
   {
    "pair": [
-    "base_frame",
-    "receiver_seat_angle_nx"
+    "base_member_b",
+    "foot_gusset_l_b"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 10.0,
+   "boolean_error": null,
+   "location": [
+    352.7499074759311,
+    169.0192378864668,
+    65.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_b",
+    "foot_gusset_r_b"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 10.0,
+   "boolean_error": null,
+   "location": [
+    210.16660498395407,
+    155.98076211353313,
+    65.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_b",
+    "foot_plate_b"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 1.4210854715202004e-14,
+   "boolean_error": null,
+   "location": [
+    327.0800344948533,
+    223.48076211353316,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_b",
+    "frame_upper_b"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 10.0,
+   "boolean_error": null,
+   "location": [
+    262.1281292110204,
+    185.98076211353313,
+    65.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_b",
+    "node_bracket_acute_b"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.00018222066895480634,
+   "boolean_error": null,
+   "location": [
+    116.60304555516724,
+    101.9619210961358,
+    0.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_b",
+    "node_bracket_obtuse_b"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.00042601951550399065,
+   "boolean_error": null,
+   "location": [
+    30.000106504454948,
+    -17.320692547794998,
+    0.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_b",
+    "receiver"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 27460.741621578254,
+   "area": 6962.394224116483,
+   "penetration_t": 7.888304148724925,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    54.613081446662896,
+    25.15487449540063,
+    54.0
+   ],
+   "g_min": null,
+   "verdict": "finding",
+   "tag": "geometry",
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_b",
+    "receiver_shoulder"
    ],
    "class": "F",
    "views": [],
@@ -2713,9 +2841,854 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -82.0,
-    -110.0,
-    18.0
+    30.0,
+    51.96152422706631,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_b",
+    "stand_node"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    30.0,
+    51.96152422706631,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_c",
+    "foot_gusset_l_c"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 10.0,
+   "boolean_error": null,
+   "location": [
+    -30.00000000000007,
+    -390.0,
+    65.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_c",
+    "foot_gusset_r_c"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 10.0,
+   "boolean_error": null,
+   "location": [
+    29.999999999999954,
+    -260.0,
+    65.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_c",
+    "foot_plate_c"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -30.00000000000007,
+    -395.0,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_c",
+    "frame_upper_c"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 10.0,
+   "boolean_error": null,
+   "location": [
+    -30.000000000000046,
+    -260.0,
+    65.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_c",
+    "node_bracket_acute_a"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 1.0658141036401503e-14,
+   "boolean_error": null,
+   "location": [
+    -29.999999999999993,
+    51.962,
+    0.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_c",
+    "node_bracket_acute_b"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 1.7763568394002505e-14,
+   "boolean_error": null,
+   "location": [
+    30.000000000000007,
+    51.961999999999996,
+    0.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_c",
+    "node_bracket_obtuse_a"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 3.552713678800501e-15,
+   "boolean_error": null,
+   "location": [
+    -30.0,
+    -17.320999999999998,
+    0.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_c",
+    "node_bracket_obtuse_b"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 2.4868995751603507e-14,
+   "boolean_error": null,
+   "location": [
+    30.0,
+    -17.321000000000012,
+    0.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_c",
+    "receiver"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 60824.980397065054,
+   "area": 15531.6741830468,
+   "penetration_t": 7.832379134434458,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    2.327027459614328e-13,
+    -1.4210854715202004e-14,
+    54.0
+   ],
+   "g_min": null,
+   "verdict": "finding",
+   "tag": "geometry",
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_c",
+    "receiver_shoulder"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 1.7763568394002505e-14,
+   "boolean_error": null,
+   "location": [
+    -30.00000000000002,
+    -95.39392014169454,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_member_c",
+    "stand_node"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -30.00000000000001,
+    -60.0,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_a",
+    "drill_head"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 36.09999999999996,
+   "boolean_error": null,
+   "location": [
+    -92.62141693474572,
+    53.474999999999994,
+    921.34
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_a",
+    "drill_tube"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 51.275487839819625,
+   "boolean_error": null,
+   "location": [
+    -76.49539161282684,
+    67.22634266935387,
+    961.34
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_a",
+    "frame_upper_a"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 27.999999999999993,
+   "boolean_error": null,
+   "location": [
+    -198.0422493309719,
+    148.98076211353313,
+    665.64
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_a",
+    "inner_barrel"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 57.625487839819634,
+   "boolean_error": null,
+   "location": [
+    -74.11049128980189,
+    65.13042390918318,
+    961.34
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_a",
+    "loadcell_clamp_low_a"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 85.86617494683223,
+   "boolean_error": null,
+   "location": [
+    -198.92237634989414,
+    157.45633739964575,
+    917.44
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_a",
+    "rail_low_a"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 13.000000000000009,
+   "boolean_error": null,
+   "location": [
+    -202.79705880258865,
+    125.74519052838326,
+    665.64
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_a",
+    "roller_a"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 25.418895966956843,
+   "boolean_error": null,
+   "location": [
+    -90.88574283416361,
+    72.50640186306669,
+    962.84
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_a",
+    "sleeve"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 54.45048783981963,
+   "boolean_error": null,
+   "location": [
+    -75.30294145131435,
+    66.17838328926852,
+    961.34
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_a",
+    "stab_carriage_a"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s6",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -192.41789367798978,
+    130.72243186433545,
+    674.94
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_a",
+    "stabilizer_ring"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s6",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -78.40400125713877,
+    114.20028630594152,
+    961.34
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_b",
+    "drill_head"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 36.09999999999994,
+   "boolean_error": null,
+   "location": [
+    92.62141693474572,
+    53.474999999999994,
+    921.34
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_b",
+    "drill_tube"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 51.27548783981962,
+   "boolean_error": null,
+   "location": [
+    76.49539161282684,
+    67.22634266935387,
+    961.34
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_b",
+    "frame_upper_b"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 28.000000000000007,
+   "boolean_error": null,
+   "location": [
+    198.0422493309719,
+    148.98076211353313,
+    665.64
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_b",
+    "inner_barrel"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 57.62548783981963,
+   "boolean_error": null,
+   "location": [
+    74.11049128980189,
+    65.13042390918318,
+    961.34
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_b",
+    "loadcell_clamp_low_b"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 85.86617494683223,
+   "boolean_error": null,
+   "location": [
+    198.92237634989414,
+    157.45633739964575,
+    917.44
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_b",
+    "rail_low_b"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 13.000000000000009,
+   "boolean_error": null,
+   "location": [
+    210.29705880258865,
+    112.7548094716167,
+    665.64
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_b",
+    "roller_b"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 25.41889596695685,
+   "boolean_error": null,
+   "location": [
+    90.88574283416361,
+    72.50640186306669,
+    962.84
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_b",
+    "sleeve"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 54.45048783981963,
+   "boolean_error": null,
+   "location": [
+    75.30294145131435,
+    66.17838328926852,
+    961.34
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_b",
+    "stab_carriage_b"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s6",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    209.41789367798978,
+    101.27756813566452,
+    674.94
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_b",
+    "stabilizer_ring"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s6",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    138.1023496889709,
+    10.799713694058461,
+    961.34
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_c",
+    "camera"
+   ],
+   "class": "G",
+   "views": [
+    [
+     "s6",
+     "G"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 9.999999999999998,
+   "boolean_error": null,
+   "location": [
+    19.99999999999997,
+    -163.0,
+    961.34
+   ],
+   "g_min": 10.0,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_c",
+    "stab_carriage_c"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s6",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -17.000000000000043,
+    -232.0,
+    674.94
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "bottom_bracket_c",
+    "stabilizer_ring"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s6",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -59.69834843183215,
+    -124.99999999999999,
+    961.34
    ],
    "g_min": null,
    "verdict": "ok",
@@ -2737,7 +3710,7 @@
    "location": [
     -185.1602077758099,
     89.29311259228729,
-    1021.5
+    1100.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -2768,7 +3741,7 @@
    "location": [
     -206.22174125528315,
     94.81346652052677,
-    1023.5
+    1102.94
    ],
    "g_min": 0.0,
    "verdict": "ok",
@@ -2785,12 +3758,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 20.999999999999993,
+   "dist": 37.0,
    "boolean_error": null,
    "location": [
-    -225.87718582151084,
-    95.76923788646683,
-    1015.0400000000002
+    -232.80538905178634,
+    99.76923788646681,
+    1094.48
    ],
    "g_min": null,
    "verdict": "ok",
@@ -2807,12 +3780,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 10.999999999999993,
+   "dist": 27.0,
    "boolean_error": null,
    "location": [
-    -217.04705880258865,
-    101.06346652052677,
-    993.5
+    -223.97526203286415,
+    105.06346652052677,
+    1072.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -2834,7 +3807,7 @@
    "location": [
     -206.22174125528315,
     94.81346652052677,
-    990.5
+    1069.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -2856,7 +3829,7 @@
    "location": [
     -206.22174125528312,
     94.81346652052676,
-    991.5
+    1070.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -2878,7 +3851,7 @@
    "location": [
     -206.22174125528312,
     94.81346652052676,
-    1011.5
+    1090.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -2900,7 +3873,7 @@
    "location": [
     -218.28391908177423,
     87.92116167511351,
-    993.5
+    1072.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -2939,7 +3912,7 @@
    "location": [
     -169.78649646984564,
     59.92116167511351,
-    993.5
+    1072.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -2956,12 +3929,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 14.0,
+   "dist": 13.999999999999993,
    "boolean_error": null,
    "location": [
     -184.53520777580994,
     90.37564434701784,
-    1046.5
+    1125.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -2983,7 +3956,7 @@
    "location": [
     -183.7852077758099,
     91.6746824526945,
-    1023.5
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3005,7 +3978,7 @@
    "location": [
     185.16020777580994,
     89.29311259228734,
-    1021.5
+    1100.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3036,7 +4009,7 @@
    "location": [
     169.84867429633672,
     73.81346652052677,
-    1023.5
+    1102.94
    ],
    "g_min": 0.0,
    "verdict": "ok",
@@ -3053,12 +4026,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 20.999999999999993,
+   "dist": 37.0,
    "boolean_error": null,
    "location": [
-    225.87718582151084,
-    95.76923788646683,
-    1015.0400000000002
+    232.80538905178634,
+    99.76923788646681,
+    1094.48
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3075,12 +4048,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 10.999999999999993,
+   "dist": 27.0,
    "boolean_error": null,
    "location": [
-    217.04705880258865,
-    101.06346652052677,
-    993.5
+    223.97526203286415,
+    105.06346652052677,
+    1072.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3102,7 +4075,7 @@
    "location": [
     169.84867429633672,
     73.81346652052677,
-    990.5
+    1069.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3124,7 +4097,7 @@
    "location": [
     169.8486742963367,
     73.81346652052682,
-    991.5
+    1070.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3146,7 +4119,7 @@
    "location": [
     169.8486742963367,
     73.81346652052682,
-    1011.5
+    1090.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3168,7 +4141,7 @@
    "location": [
     218.28391908177423,
     87.92116167511351,
-    993.5
+    1072.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3207,7 +4180,7 @@
    "location": [
     169.78649646984564,
     59.92116167511351,
-    993.5
+    1072.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3224,12 +4197,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 13.999999999999996,
+   "dist": 13.999999999999995,
    "boolean_error": null,
    "location": [
     184.53520777580994,
     90.37564434701784,
-    1046.5
+    1125.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3246,12 +4219,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 17.000000000000046,
+   "dist": 17.000000000000057,
    "boolean_error": null,
    "location": [
     183.78520777580994,
     91.67468245269455,
-    1023.5
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3278,7 +4251,7 @@
    "location": [
     -21.000000000000036,
     -184.0,
-    1023.5
+    1102.94
    ],
    "g_min": 0.0,
    "verdict": "ok",
@@ -3300,7 +4273,7 @@
    "location": [
     -21.000000000000036,
     -184.0,
-    990.5
+    1069.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3322,7 +4295,7 @@
    "location": [
     -21.000000000000036,
     -184.0,
-    991.5
+    1070.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3344,7 +4317,7 @@
    "location": [
     -21.000000000000036,
     -184.0,
-    1011.5
+    1090.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3366,7 +4339,7 @@
    "location": [
     -33.00000000000004,
     -233.0,
-    993.5
+    1072.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3401,7 +4374,7 @@
    "location": [
     -33.000000000000036,
     -177.0,
-    993.5
+    1072.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3430,8 +4403,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -196.31019852340305,
-    147.98076211353316,
+    -210.16660498395407,
+    155.98076211353313,
     1893.5
    ],
    "g_min": null,
@@ -3558,8 +4531,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    226.31019852340305,
-    96.01923788646683,
+    240.16660498395407,
+    104.01923788646681,
     1893.5
    ],
    "g_min": null,
@@ -3630,7 +4603,7 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 13.999999999999984,
+   "dist": 13.999999999999991,
    "boolean_error": null,
    "location": [
     189.65956342879207,
@@ -3691,7 +4664,7 @@
    "boolean_error": null,
    "location": [
     -30.000000000000046,
-    -244.0,
+    -260.0,
     1893.5
    ],
    "g_min": null,
@@ -3813,13 +4786,54 @@
    "class": "G",
    "views": [
     [
-     "s1",
+     "s6",
      "G"
-    ],
-    [
-     "s2",
-     "G"
-    ],
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 4.300000000000016,
+   "boolean_error": null,
+   "location": [
+    -214.8046503658175,
+    143.64743186433543,
+    1642.94
+   ],
+   "g_min": 4.3,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "carriage_a",
+    "nut_a"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 11.661903789690601,
+   "boolean_error": null,
+   "location": [
+    -198.31981746663647,
+    114.49999999999999,
+    1709.3400000000001
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "carriage_a",
+    "nut_housing_a"
+   ],
+   "class": "G",
+   "views": [
     [
      "s6",
      "G"
@@ -3828,14 +4842,14 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 4.29999999999994,
+   "dist": 10.198039027185569,
    "boolean_error": null,
    "location": [
-    -238.64352877260075,
-    100.6572832683303,
-    1698.64
+    -200.05186827420533,
+    115.49999999999999,
+    1709.3400000000001
    ],
-   "g_min": 4.3,
+   "g_min": 10.0,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
@@ -3848,27 +4862,19 @@
    "class": "N",
    "views": [
     [
-     "s1",
-     "N"
-    ],
-    [
-     "s2",
-     "N"
-    ],
-    [
      "s6",
      "N"
     ]
    ],
-   "volume": 9854.700000000072,
-   "area": 3476.9600000000164,
-   "penetration_t": 5.668572546132268,
+   "volume": 9854.699999999995,
+   "area": 3476.960000000001,
+   "penetration_t": 5.668572546132249,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -257.1159606369362,
-    102.66209273994701,
-    1729.3400000000001
+    -216.80945983743425,
+    125.17499999999998,
+    1673.6400000000003
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -3878,40 +4884,37 @@
   {
    "pair": [
     "carriage_a",
-    "ring"
+    "screw_a"
    ],
-   "class": "F",
-   "views": [],
-   "volume": 292.4060357699607,
-   "area": 483.796466917845,
-   "penetration_t": 1.208797731131902,
-   "dist": 0.0,
+   "class": "G",
+   "views": [
+    [
+     "s6",
+     "G"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 19.999999999999993,
    "boolean_error": null,
    "location": [
-    -243.87881439955078,
-    92.27577421413793,
-    1729.3400000000001
+    -192.25763964014538,
+    110.99999999999999,
+    1642.94
    ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
+   "g_min": 10.0,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
   },
   {
    "pair": [
     "carriage_a",
-    "ring_ear_a"
+    "top_bracket_a"
    ],
    "class": "C",
    "views": [
-    [
-     "s1",
-     "C"
-    ],
-    [
-     "s2",
-     "C"
-    ],
     [
      "s6",
      "C"
@@ -3920,12 +4923,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 5.123796534383003e-14,
+   "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -281.0133925012716,
-    95.27052658050262,
-    1723.3400000000001
+    -192.41789367798978,
+    130.72243186433545,
+    1642.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -3940,13 +4943,54 @@
    "class": "G",
    "views": [
     [
-     "s1",
+     "s6",
      "G"
-    ],
-    [
-     "s2",
-     "G"
-    ],
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 4.300000000000016,
+   "boolean_error": null,
+   "location": [
+    231.8046503658175,
+    114.20256813566452,
+    1642.94
+   ],
+   "g_min": 4.3,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "carriage_b",
+    "nut_b"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 11.661903789690598,
+   "boolean_error": null,
+   "location": [
+    198.31981746663647,
+    114.49999999999997,
+    1709.3400000000001
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "carriage_b",
+    "nut_housing_b"
+   ],
+   "class": "G",
+   "views": [
     [
      "s6",
      "G"
@@ -3955,14 +4999,14 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 4.299999999999964,
+   "dist": 10.198039027185567,
    "boolean_error": null,
    "location": [
-    268.08839250127164,
-    117.65728326833027,
-    1698.64
+    200.05186827420533,
+    115.49999999999997,
+    1709.3400000000001
    ],
-   "g_min": 4.3,
+   "g_min": 10.0,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
@@ -3975,27 +5019,19 @@
    "class": "N",
    "views": [
     [
-     "s1",
-     "N"
-    ],
-    [
-     "s2",
-     "N"
-    ],
-    [
      "s6",
      "N"
     ]
    ],
-   "volume": 9854.700000000055,
-   "area": 3476.9600000000137,
-   "penetration_t": 5.668572546132263,
+   "volume": 9854.699999999983,
+   "area": 3476.9599999999955,
+   "penetration_t": 5.668572546132251,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    257.11596063693617,
-    102.66209273994701,
-    1729.3400000000001
+    216.80945983743425,
+    125.17499999999998,
+    1673.6400000000003
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -4005,40 +5041,37 @@
   {
    "pair": [
     "carriage_b",
-    "ring"
+    "screw_b"
    ],
-   "class": "F",
-   "views": [],
-   "volume": 292.4060357699609,
-   "area": 483.79646691784495,
-   "penetration_t": 1.2087977311319031,
-   "dist": 0.0,
+   "class": "G",
+   "views": [
+    [
+     "s6",
+     "G"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 19.999999999999986,
    "boolean_error": null,
    "location": [
-    243.87881439955078,
-    92.27577421413787,
-    1729.3400000000001
+    192.25763964014538,
+    110.99999999999997,
+    1642.94
    ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
+   "g_min": 10.0,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
   },
   {
    "pair": [
     "carriage_b",
-    "ring_ear_b"
+    "top_bracket_b"
    ],
    "class": "C",
    "views": [
-    [
-     "s1",
-     "C"
-    ],
-    [
-     "s2",
-     "C"
-    ],
     [
      "s6",
      "C"
@@ -4050,9 +5083,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    281.0133925012716,
-    95.27052658050256,
-    1723.3400000000001
+    209.41789367798978,
+    101.27756813566452,
+    1642.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -4067,9 +5100,54 @@
    "class": "G",
    "views": [
     [
-     "s2",
+     "s6",
      "G"
-    ],
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 4.300000000000011,
+   "boolean_error": null,
+   "location": [
+    -17.000000000000046,
+    -257.85,
+    1642.94
+   ],
+   "g_min": 4.3,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "carriage_c",
+    "nut_c"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 11.661903789690601,
+   "boolean_error": null,
+   "location": [
+    -4.207404531835064e-14,
+    -229.0,
+    1709.3400000000001
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "carriage_c",
+    "nut_housing_c"
+   ],
+   "class": "G",
+   "views": [
     [
      "s6",
      "G"
@@ -4078,14 +5156,14 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 4.299999999999837,
+   "dist": 10.198039027185569,
    "boolean_error": null,
    "location": [
-    32.149999999999864,
-    -291.00000000000006,
-    1698.64
+    -4.2441439358094844e-14,
+    -231.0,
+    1709.3400000000001
    ],
-   "g_min": 4.3,
+   "g_min": 10.0,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
@@ -4098,23 +5176,19 @@
    "class": "N",
    "views": [
     [
-     "s2",
-     "N"
-    ],
-    [
      "s6",
      "N"
     ]
    ],
-   "volume": 9854.700000000284,
-   "area": 3476.960000000051,
-   "penetration_t": 5.668572546132334,
-   "dist": 0.0,
+   "volume": 9854.700000000004,
+   "area": 3476.960000000003,
+   "penetration_t": 5.668572546132251,
+   "dist": 8.881784197001252e-16,
    "boolean_error": null,
    "location": [
-    39.64999999999992,
-    -274.0,
-    1729.3400000000001
+    -4.6629367034256575e-14,
+    -250.35,
+    1673.6400000000003
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -4124,36 +5198,10 @@
   {
    "pair": [
     "carriage_c",
-    "ring"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 292.4060357699583,
-   "area": 483.79646691784546,
-   "penetration_t": 1.2087977311318912,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    42.62057125389998,
-    -258.37254328764027,
-    1729.3400000000001
-   ],
-   "g_min": null,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
-  },
-  {
-   "pair": [
-    "carriage_c",
-    "ring_ear_c"
+    "top_bracket_c"
    ],
    "class": "C",
    "views": [
-    [
-     "s2",
-     "C"
-    ],
     [
      "s6",
      "C"
@@ -4162,12 +5210,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 1.8474111129762605e-13,
+   "dist": 0.0,
    "boolean_error": null,
    "location": [
-    57.99999999999988,
-    -291.0,
-    1723.3400000000001
+    -17.000000000000043,
+    -232.0,
+    1642.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -4690,15 +5738,15 @@
      "N"
     ]
    ],
-   "volume": 5670.574739729577,
+   "volume": 5670.574739729578,
    "area": 1760.8626823370791,
-   "penetration_t": 6.4406779661016955,
+   "penetration_t": 6.440677966101696,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     -3.730349362740526e-14,
     -205.0,
-    1011.5
+    1090.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -4717,15 +5765,15 @@
      "N"
     ]
    ],
-   "volume": 2835.2873698647886,
-   "area": 1163.9600781550184,
-   "penetration_t": 4.871794871794872,
+   "volume": 2835.2873698647245,
+   "area": 1163.9600781550048,
+   "penetration_t": 4.871794871794819,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     -3.730349362740526e-14,
     -205.0,
-    1006.5
+    1085.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -4747,7 +5795,7 @@
    "location": [
     6.999999999999963,
     -205.0,
-    1022.5
+    1101.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -4774,7 +5822,7 @@
    "location": [
     -3.752553823233029e-14,
     -205.0,
-    1017.0
+    1096.44
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -4793,15 +5841,15 @@
      "N"
     ]
    ],
-   "volume": 5670.574739729575,
+   "volume": 5670.574739729576,
    "area": 1760.8626823370787,
-   "penetration_t": 6.440677966101695,
+   "penetration_t": 6.4406779661016955,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -177.5352077758099,
+    -177.53520777580988,
     102.49999999999999,
-    1011.5
+    1090.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -4818,34 +5866,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 47.95432968889294,
+   "dist": 61.462012958733595,
    "boolean_error": null,
    "location": [
-    -211.00125233632866,
-    101.637197881542,
-    1015.0400000000002
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "coupling_a",
-    "frame_upper_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 29.500000000000032,
-   "boolean_error": null,
-   "location": [
-    -198.53632381758257,
-    114.62499999999999,
-    1021.5
+    -197.6507110154933,
+    67.65892636905198,
+    1100.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -4864,15 +5890,15 @@
      "N"
     ]
    ],
-   "volume": 2835.2873698647877,
-   "area": 1163.960078155018,
-   "penetration_t": 4.871794871794872,
+   "volume": 2835.287369864723,
+   "area": 1163.9600781550043,
+   "penetration_t": 4.871794871794818,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     -177.5352077758099,
     102.49999999999999,
-    1006.5
+    1085.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -4894,7 +5920,7 @@
    "location": [
     -187.9102077758099,
     84.52997287147288,
-    997.5
+    1076.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -4916,7 +5942,7 @@
    "location": [
     -188.1602077758099,
     84.09696016958065,
-    1001.5
+    1080.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -4938,7 +5964,7 @@
    "location": [
     -170.53520777580994,
     102.49999999999999,
-    1022.5
+    1101.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -4965,7 +5991,7 @@
    "location": [
     -177.5352077758099,
     102.49999999999999,
-    1017.0
+    1096.44
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -4984,15 +6010,15 @@
      "N"
     ]
    ],
-   "volume": 5670.574739729579,
+   "volume": 5670.57473972958,
    "area": 1760.8626823370791,
-   "penetration_t": 6.440677966101697,
+   "penetration_t": 6.440677966101698,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    177.5352077758099,
-    102.50000000000006,
-    1011.5
+    177.53520777580997,
+    102.50000000000009,
+    1090.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -5009,34 +6035,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 47.95432968889295,
+   "dist": 61.462012958733624,
    "boolean_error": null,
    "location": [
-    211.00125233632866,
-    101.63719788154202,
-    1015.0400000000002
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "coupling_b",
-    "frame_upper_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 29.499999999999996,
-   "boolean_error": null,
-   "location": [
-    198.53632381758254,
-    114.62500000000004,
-    1021.5
+    197.6507110154933,
+    67.65892636905203,
+    1100.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5055,15 +6059,15 @@
      "N"
     ]
    ],
-   "volume": 2835.2873698647895,
-   "area": 1163.9600781550184,
-   "penetration_t": 4.871794871794873,
+   "volume": 2835.2873698647245,
+   "area": 1163.9600781550048,
+   "penetration_t": 4.871794871794819,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    177.5352077758099,
+    177.53520777580994,
     102.50000000000006,
-    1006.5
+    1085.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -5085,7 +6089,7 @@
    "location": [
     187.9102077758099,
     84.52997287147292,
-    997.5
+    1076.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5102,12 +6106,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 23.50000000000006,
+   "dist": 23.500000000000057,
    "boolean_error": null,
    "location": [
     188.1602077758099,
     84.0969601695807,
-    1001.5
+    1080.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5129,7 +6133,7 @@
    "location": [
     184.53520777580994,
     102.49999999999999,
-    1022.5
+    1101.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5156,7 +6160,7 @@
    "location": [
     177.5352077758099,
     102.50000000000006,
-    1017.0
+    1096.44
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -5173,12 +6177,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 29.410882339705495,
+   "dist": 44.91102314577125,
    "boolean_error": null,
    "location": [
-    -220.59609690826528,
-    97.9163522034968,
-    1023.5
+    -227.5243001385408,
+    101.91635220349679,
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5195,12 +6199,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 18.0,
+   "dist": 34.00000000000001,
    "boolean_error": null,
    "location": [
-    -214.0159698893431,
-    99.31346652052677,
-    987.5
+    -220.9441731196186,
+    103.31346652052677,
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5231,7 +6235,7 @@
    "location": [
     -148.84867429633672,
     110.1865334794732,
-    987.5
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5245,15 +6249,15 @@
    ],
    "class": "F",
    "views": [],
-   "volume": 3528.0000000000005,
+   "volume": 3528.000000000001,
    "area": 3864.0,
-   "penetration_t": 1.8260869565217395,
+   "penetration_t": 1.8260869565217397,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     -177.5352077758099,
     102.49999999999999,
-    988.5
+    1067.94
    ],
    "g_min": null,
    "verdict": "finding",
@@ -5280,7 +6284,7 @@
    "location": [
     -177.5352077758099,
     102.49999999999999,
-    999.5
+    1078.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -5302,7 +6306,7 @@
    "location": [
     -208.97174125528315,
     90.05032679971237,
-    987.5
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5324,7 +6328,7 @@
    "location": [
     -167.31758538309117,
     71.19744111674234,
-    993.5
+    1072.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5341,12 +6345,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 0.0,
+   "dist": 2.2737367544323206e-13,
    "boolean_error": null,
    "location": [
     -170.53520777580994,
     102.49999999999999,
-    1023.5
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5365,40 +6369,18 @@
      "N"
     ]
    ],
-   "volume": 552.9203070318027,
+   "volume": 552.920307031799,
    "area": 376.99111843077503,
-   "penetration_t": 2.93333333333333,
+   "penetration_t": 2.93333333333331,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     -177.5352077758099,
     102.49999999999999,
-    1018.0
+    1097.44
    ],
    "g_min": null,
    "verdict": "n_table",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "coupling_sleeve_a",
-    "stabilizer_ring"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 19.97362260582692,
-   "boolean_error": null,
-   "location": [
-    -151.12143296038454,
-    87.25,
-    984.4200000000001
-   ],
-   "g_min": null,
-   "verdict": "ok",
    "tag": null,
    "tag_reason": null
   },
@@ -5412,12 +6394,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 29.410882339705495,
+   "dist": 44.91102314577125,
    "boolean_error": null,
    "location": [
-    220.59609690826528,
-    97.9163522034968,
-    1023.5
+    227.5243001385408,
+    101.91635220349679,
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5434,12 +6416,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 18.0,
+   "dist": 34.00000000000001,
    "boolean_error": null,
    "location": [
-    214.0159698893431,
-    99.31346652052677,
-    987.5
+    220.9441731196186,
+    103.31346652052677,
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5470,7 +6452,7 @@
    "location": [
     169.84867429633672,
     73.81346652052677,
-    987.5
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5484,15 +6466,15 @@
    ],
    "class": "F",
    "views": [],
-   "volume": 3528.000000000001,
+   "volume": 3527.999999999867,
    "area": 3864.0000000000005,
-   "penetration_t": 1.8260869565217395,
+   "penetration_t": 1.8260869565216702,
    "dist": 7.652779469160725e-14,
    "boolean_error": null,
    "location": [
     177.5352077758099,
     102.50000000000003,
-    988.5
+    1067.94
    ],
    "g_min": null,
    "verdict": "finding",
@@ -5511,15 +6493,15 @@
      "N"
     ]
    ],
-   "volume": 42336.000000000015,
+   "volume": 42335.99999999988,
    "area": 7560.0,
-   "penetration_t": 11.200000000000005,
+   "penetration_t": 11.199999999999969,
    "dist": 7.652779469160725e-14,
    "boolean_error": null,
    "location": [
     177.5352077758099,
     102.50000000000003,
-    999.5
+    1078.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -5539,9 +6521,9 @@
    "dist": 11.000000000000005,
    "boolean_error": null,
    "location": [
-    172.59867429633672,
-    69.05032679971237,
-    987.5
+    208.97174125528315,
+    90.05032679971237,
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5563,7 +6545,7 @@
    "location": [
     167.31758538309117,
     71.19744111674234,
-    993.5
+    1072.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5585,7 +6567,7 @@
    "location": [
     184.53520777580994,
     102.49999999999999,
-    1023.5
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5612,32 +6594,10 @@
    "location": [
     177.5352077758099,
     102.50000000000006,
-    1018.0
+    1097.44
    ],
    "g_min": null,
    "verdict": "n_table",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "coupling_sleeve_b",
-    "stabilizer_ring"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 19.973622605826915,
-   "boolean_error": null,
-   "location": [
-    151.12143296038454,
-    87.24999999999999,
-    984.4200000000001
-   ],
-   "g_min": null,
-   "verdict": "ok",
    "tag": null,
    "tag_reason": null
   },
@@ -5651,12 +6611,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 29.410882339705484,
+   "dist": 44.91102314577124,
    "boolean_error": null,
    "location": [
-    25.499999999999954,
-    -240.0,
-    1023.5
+    25.49999999999995,
+    -248.0,
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5683,7 +6643,7 @@
    "location": [
     -21.000000000000036,
     -184.0,
-    987.5
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5705,7 +6665,7 @@
    "location": [
     -3.907985046680551e-14,
     -205.0,
-    988.5
+    1067.94
    ],
    "g_min": null,
    "verdict": "finding",
@@ -5732,7 +6692,7 @@
    "location": [
     -3.907985046680551e-14,
     -205.0,
-    999.5
+    1078.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -5754,7 +6714,7 @@
    "location": [
     -22.000000000000036,
     -180.5,
-    993.5
+    1072.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5771,12 +6731,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 0.0,
+   "dist": 2.2737367544323206e-13,
    "boolean_error": null,
    "location": [
     6.999999999999963,
     -205.0,
-    1023.5
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5795,15 +6755,15 @@
      "N"
     ]
    ],
-   "volume": 552.9203070318032,
+   "volume": 552.9203070317994,
    "area": 376.99111843077515,
-   "penetration_t": 2.9333333333333313,
+   "penetration_t": 2.9333333333333114,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     -3.752553823233029e-14,
     -205.0,
-    1018.0
+    1097.44
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -5838,7 +6798,7 @@
    "location": [
     -213.0811413309797,
     34.94892286018347,
-    1035.0400000000004
+    1114.48
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5871,9 +6831,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -234.97045256124744,
-    101.01923788646683,
-    1015.0400000000002
+    -248.82685902179847,
+    109.01923788646681,
+    1094.48
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5890,34 +6850,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 29.62315985846216,
+   "dist": 45.05032297331512,
    "boolean_error": null,
    "location": [
-    -220.59609690826528,
-    97.91635220349679,
-    1013.2700000000001
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "descent_arm",
-    "rail_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 9.999999999999773,
-   "boolean_error": null,
-   "location": [
-    -245.79577010855292,
-    107.26923788646684,
-    1040.0400000000002
+    -227.5243001385408,
+    101.91635220349679,
+    1092.71
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5934,12 +6872,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 50.45432968889291,
+   "dist": 63.962012958733574,
    "boolean_error": null,
    "location": [
-    -209.75166755532868,
-    101.66941395040816,
-    1035.0400000000002
+    -197.02571101549333,
+    68.74145812378254,
+    1114.48
    ],
    "g_min": null,
    "verdict": "ok",
@@ -5956,41 +6894,14 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 53.45432968889293,
+   "dist": 66.9620129587336,
    "boolean_error": null,
    "location": [
-    -208.25216581812867,
-    101.70807323304754,
-    1015.0400000000002
+    -196.2757110154933,
+    70.0404962294592,
+    1102.94
    ],
    "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "descent_arm",
-    "stab_post_a"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s6",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 14.037987041266428,
-   "boolean_error": null,
-   "location": [
-    -313.60197195230836,
-    44.825451224811864,
-    1015.0400000000002
-   ],
-   "g_min": 10.0,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
@@ -6018,12 +6929,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 4.440892098500626e-16,
+   "dist": 0.0,
    "boolean_error": null,
    "location": [
     213.0811413309797,
     34.94892286018342,
-    1035.04
+    1114.48
    ],
    "g_min": null,
    "verdict": "ok",
@@ -6056,9 +6967,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    234.97045256124744,
-    101.01923788646683,
-    1015.0400000000002
+    248.82685902179847,
+    109.01923788646681,
+    1094.48
    ],
    "g_min": null,
    "verdict": "ok",
@@ -6075,34 +6986,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 29.623159858462138,
+   "dist": 45.05032297331509,
    "boolean_error": null,
    "location": [
-    220.59609690826528,
-    97.91635220349684,
-    1013.2700000000001
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "descent_arm_b",
-    "rail_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 10.0,
-   "boolean_error": null,
-   "location": [
-    258.78615116531955,
-    114.76923788646684,
-    1040.0400000000002
+    227.5243001385408,
+    101.91635220349684,
+    1092.71
    ],
    "g_min": null,
    "verdict": "ok",
@@ -6119,12 +7008,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 50.45432968889291,
+   "dist": 63.96201295873355,
    "boolean_error": null,
    "location": [
-    209.75166755532868,
-    101.66941395040816,
-    1035.0400000000002
+    197.0257110154933,
+    68.74145812378254,
+    1114.48
    ],
    "g_min": null,
    "verdict": "ok",
@@ -6141,41 +7030,14 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 53.45432968889293,
+   "dist": 66.96201295873362,
    "boolean_error": null,
    "location": [
-    208.25216581812867,
-    101.70807323304757,
-    1015.0400000000002
+    196.2757110154933,
+    70.04049622945924,
+    1094.48
    ],
    "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "descent_arm_b",
-    "stab_post_b"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s6",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 14.037987041266428,
-   "boolean_error": null,
-   "location": [
-    313.60197195230836,
-    44.825451224811864,
-    1015.0400000000002
-   ],
-   "g_min": 10.0,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
@@ -6208,7 +7070,7 @@
    "location": [
     76.27391563366831,
     -202.00814289010248,
-    1035.0400000000004
+    1114.48
    ],
    "g_min": null,
    "verdict": "ok",
@@ -6238,12 +7100,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 0.0,
+   "dist": 3.552713678800501e-15,
    "boolean_error": null,
    "location": [
     29.99999999999995,
-    -254.0,
-    1015.0400000000002
+    -270.0,
+    1094.48
    ],
    "g_min": null,
    "verdict": "ok",
@@ -6260,34 +7122,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 29.623159858462117,
+   "dist": 45.05032297331507,
    "boolean_error": null,
    "location": [
-    25.499999999999954,
-    -240.0,
-    1013.2700000000001
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "descent_arm_c",
-    "rail_c"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 9.999999999999773,
-   "boolean_error": null,
-   "location": [
-    30.0,
-    -266.5,
-    1040.0400000000002
+    25.49999999999995,
+    -248.0,
+    1092.71
    ],
    "g_min": null,
    "verdict": "ok",
@@ -6322,7 +7162,7 @@
    "location": [
     -198.11768057708233,
     33.90257575402159,
-    1236.34
+    1211.34
    ],
    "g_min": null,
    "verdict": "ok",
@@ -6357,7 +7197,7 @@
    "location": [
     200.90793952684734,
     -5.999986256371425,
-    1236.34
+    1211.34
    ],
    "g_min": null,
    "verdict": "ok",
@@ -6392,7 +7232,7 @@
    "location": [
     69.69834843183213,
     -188.52623219561497,
-    1236.34
+    1211.34
    ],
    "g_min": null,
    "verdict": "ok",
@@ -6578,7 +7418,7 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 29.68,
+   "dist": 29.68000000000002,
    "boolean_error": null,
    "location": [
     -158.62121295715778,
@@ -6600,7 +7440,7 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 29.680000000000014,
+   "dist": 29.68000000000002,
    "boolean_error": null,
    "location": [
     158.62121295715778,
@@ -7785,15 +8625,33 @@
   },
   {
    "pair": [
-    "foot_plate_a",
-    "frame_upper_a"
+    "foot_gusset_l_a",
+    "foot_gusset_r_a"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 60.0,
+   "boolean_error": null,
+   "location": [
+    -337.7499074759311,
+    194.99999999999997,
+    70.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_gusset_l_a",
+    "foot_plate_a"
    ],
    "class": "C",
    "views": [
-    [
-     "s1",
-     "C"
-    ],
     [
      "s2",
      "C"
@@ -7805,9 +8663,421 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -196.31019852340305,
-    147.98076211353316,
+    -185.16660498395407,
+    199.28203230275506,
     70.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_gusset_l_a",
+    "frame_upper_a"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -210.16660498395407,
+    155.98076211353313,
+    70.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_gusset_l_b",
+    "foot_gusset_r_b"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 60.0,
+   "boolean_error": null,
+   "location": [
+    337.7499074759311,
+    194.99999999999997,
+    70.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_gusset_l_b",
+    "foot_plate_b"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    265.1666049839541,
+    60.71796769724487,
+    70.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_gusset_l_b",
+    "frame_upper_b"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    240.16660498395407,
+    104.01923788646681,
+    70.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_gusset_l_c",
+    "foot_plate_c"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -80.00000000000004,
+    -260.0,
+    70.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_gusset_l_c",
+    "frame_upper_c"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -30.000000000000046,
+    -260.0,
+    70.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_gusset_r_a",
+    "foot_plate_a"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -240.16660498395407,
+    104.01923788646681,
+    70.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_gusset_r_a",
+    "frame_upper_a"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -240.16660498395407,
+    104.01923788646681,
+    70.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_gusset_r_b",
+    "foot_plate_b"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    210.16660498395407,
+    155.98076211353313,
+    70.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_gusset_r_b",
+    "frame_upper_b"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    210.16660498395407,
+    155.98076211353313,
+    70.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_gusset_r_c",
+    "foot_plate_c"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    29.999999999999954,
+    -260.0,
+    70.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_gusset_r_c",
+    "frame_upper_c"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    29.999999999999954,
+    -260.0,
+    70.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_plate_a",
+    "frame_upper_a"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s2",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -210.16660498395407,
+    155.98076211353313,
+    70.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_plate_a",
+    "node_bracket_acute_a"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 33.037839842523105,
+   "boolean_error": null,
+   "location": [
+    -130.90880429489334,
+    110.22145996063078,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_plate_a",
+    "node_bracket_obtuse_a"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 67.67933984252312,
+   "boolean_error": null,
+   "location": [
+    -145.90901380749267,
+    49.59883496063078,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_plate_a",
+    "receiver_shoulder"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 85.00000000000001,
+   "boolean_error": null,
+   "location": [
+    -123.40862003928252,
+    71.25,
+    60.0
    ],
    "g_min": null,
    "verdict": "ok",
@@ -7822,10 +9092,6 @@
    "class": "C",
    "views": [
     [
-     "s1",
-     "C"
-    ],
-    [
      "s2",
      "C"
     ]
@@ -7836,9 +9102,75 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    226.31019852340305,
-    96.01923788646683,
+    240.16660498395407,
+    104.01923788646681,
     70.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_plate_b",
+    "node_bracket_acute_b"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 33.03783984252312,
+   "boolean_error": null,
+   "location": [
+    130.90880429489334,
+    110.22145996063077,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_plate_b",
+    "node_bracket_obtuse_b"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 67.6793398425231,
+   "boolean_error": null,
+   "location": [
+    145.90901380749267,
+    49.59883496063077,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "foot_plate_b",
+    "receiver_shoulder"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 85.00000000000001,
+   "boolean_error": null,
+   "location": [
+    123.40862003928252,
+    71.25,
+    60.0
    ],
    "g_min": null,
    "verdict": "ok",
@@ -7855,14 +9187,6 @@
     [
      "s2",
      "C"
-    ],
-    [
-     "s3",
-     "C"
-    ],
-    [
-     "s6",
-     "C"
     ]
    ],
    "volume": 0.0,
@@ -7871,53 +9195,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -30.000000000000057,
-    -304.0,
+    -30.000000000000046,
+    -260.0,
     70.0
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "frame_upper_a",
-    "guide_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 18.0,
-   "boolean_error": null,
-   "location": [
-    -203.5159698893431,
-    117.49999999999999,
-    1923.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "frame_upper_a",
-    "guide_bearing_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 26.000000000000018,
-   "boolean_error": null,
-   "location": [
-    -200.05186827420533,
-    115.49999999999999,
-    1912.5
    ],
    "g_min": null,
    "verdict": "ok",
@@ -7934,12 +9214,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 18.0,
+   "dist": 34.00000000000001,
    "boolean_error": null,
    "location": [
-    -214.0159698893431,
-    99.31346652052677,
-    939.5
+    -220.9441731196186,
+    103.31346652052677,
+    1018.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -7956,12 +9236,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 18.000000000000032,
+   "dist": 34.00000000000004,
    "boolean_error": null,
    "location": [
-    -214.01596988934307,
-    99.31346652052676,
-    987.5
+    -220.9441731196186,
+    103.31346652052676,
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -7978,12 +9258,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 18.000000000000032,
+   "dist": 34.00000000000004,
    "boolean_error": null,
    "location": [
-    -214.01596988934307,
-    99.31346652052676,
-    987.5
+    -220.9441731196186,
+    103.31346652052676,
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -8000,12 +9280,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 2.000000000000004,
+   "dist": 1.9999999999999918,
    "boolean_error": null,
    "location": [
-    -278.7717227504694,
-    125.15321248268236,
-    959.5
+    -292.6281292110204,
+    133.15321248268236,
+    1038.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -8028,15 +9308,15 @@
      "N"
     ]
    ],
-   "volume": 13056.000000000015,
-   "area": 4000.0000000000027,
-   "penetration_t": 6.528000000000003,
+   "volume": 13055.99999999993,
+   "area": 3999.999999999999,
+   "penetration_t": 6.527999999999967,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -227.89865579152294,
-    130.25,
-    944.5
+    -241.75506225207397,
+    138.24999999999997,
+    1023.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -8059,15 +9339,15 @@
      "N"
     ]
    ],
-   "volume": 13055.999999999953,
-   "area": 4000.0000000000027,
-   "penetration_t": 6.527999999999972,
+   "volume": 13055.999999999993,
+   "area": 3999.999999999999,
+   "penetration_t": 6.527999999999998,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -227.89865579152294,
-    130.25,
-    884.5
+    -241.75506225207397,
+    138.24999999999997,
+    963.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -8104,9 +9384,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -278.2717227504694,
-    126.01923788646681,
-    939.5
+    -292.1281292110204,
+    134.0192378864668,
+    1018.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -8135,31 +9415,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -229.7743001385408,
-    98.01923788646683,
-    869.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "frame_upper_a",
-    "nut_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 18.0,
-   "boolean_error": null,
-   "location": [
-    -203.5159698893431,
-    117.49999999999999,
-    1744.3400000000001
+    -243.6307065990918,
+    106.01923788646681,
+    948.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -8185,11 +9443,11 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 13.999999999999991,
+   "dist": 30.0,
    "boolean_error": null,
    "location": [
-    -205.24802069691196,
-    118.49999999999999,
+    -212.1762239271875,
+    122.5,
     1744.3400000000001
    ],
    "g_min": 10.0,
@@ -8245,8 +9503,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -248.2717227504694,
-    177.98076211353313,
+    -230.9512146747806,
+    167.98076211353313,
     1808.3400000000001
    ],
    "g_min": null,
@@ -8262,14 +9520,6 @@
    "class": "G",
    "views": [
     [
-     "s1",
-     "G"
-    ],
-    [
-     "s2",
-     "G"
-    ],
-    [
      "s6",
      "G"
     ]
@@ -8277,7 +9527,7 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 9.999999999999984,
+   "dist": 10.000000000000009,
    "boolean_error": null,
    "location": [
     -219.7909606369362,
@@ -8297,13 +9547,32 @@
    "class": "C",
    "views": [
     [
-     "s1",
+     "s6",
      "C"
-    ],
-    [
-     "s2",
-     "C"
-    ],
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -221.41660498395407,
+    136.49519052838326,
+    1137.94
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "frame_upper_a",
+    "rail_low_a"
+   ],
+   "class": "C",
+   "views": [
     [
      "s6",
      "C"
@@ -8312,12 +9581,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 1.4210854715202004e-14,
+   "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -245.79577010855292,
-    107.26923788646684,
-    1045.0400000000002
+    -221.41660498395407,
+    136.49519052838326,
+    169.94000000000017
    ],
    "g_min": null,
    "verdict": "ok",
@@ -8344,51 +9613,20 @@
      "G"
     ]
    ],
-   "volume": 12546.97175125936,
-   "area": 3923.387267451513,
-   "penetration_t": 6.395989432574883,
+   "volume": 1026.9717512593656,
+   "area": 1619.3872674515121,
+   "penetration_t": 1.2683460860792712,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -218.35824917331666,
-    126.06919393998974,
+    -225.28645240359222,
+    130.06919393998976,
     1729.3400000000001
    ],
    "g_min": 10.0,
    "verdict": "finding",
    "tag": "build_artefact",
    "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
-  },
-  {
-   "pair": [
-    "frame_upper_a",
-    "ring_ear_a"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s1",
-     "G"
-    ],
-    [
-     "s2",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 27.999999999999883,
-   "boolean_error": null,
-   "location": [
-    -274.0133925012717,
-    107.39488223348475,
-    1723.3400000000001
-   ],
-   "g_min": 10.0,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
   },
   {
    "pair": [
@@ -8405,63 +9643,14 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 4.29999999999994,
+   "dist": 4.300000000000016,
    "boolean_error": null,
    "location": [
-    -238.64352877260075,
-    100.6572832683303,
-    1540.6399999999999
+    -214.8046503658175,
+    143.64743186433543,
+    674.94
    ],
    "g_min": 4.3,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "frame_upper_a",
-    "stab_plate_a"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s6",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 27.999999999999982,
-   "boolean_error": null,
-   "location": [
-    -280.9415957315472,
-    111.39488223348467,
-    1540.6399999999999
-   ],
-   "g_min": 10.0,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "frame_upper_a",
-    "stab_top_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 38.00000000000001,
-   "boolean_error": null,
-   "location": [
-    -283.4415957315472,
-    107.06475521456247,
-    1577.04
-   ],
-   "g_min": null,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
@@ -8476,11 +9665,11 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 13.999999999999991,
+   "dist": 29.999999999999996,
    "boolean_error": null,
    "location": [
-    -205.24802069691196,
-    118.49999999999999,
+    -212.1762239271875,
+    122.5,
     1893.5
    ],
    "g_min": null,
@@ -8510,8 +9699,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -196.31019852340305,
-    147.98076211353316,
+    -210.16660498395407,
+    155.98076211353313,
     1983.5
    ],
    "g_min": null,
@@ -8521,42 +9710,20 @@
   },
   {
    "pair": [
-    "frame_upper_b",
-    "guide_b"
+    "frame_upper_a",
+    "top_bracket_a"
    ],
    "class": "F",
    "views": [],
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 17.999999999999993,
+   "dist": 27.999999999999993,
    "boolean_error": null,
    "location": [
-    203.5159698893431,
-    117.49999999999997,
-    1923.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "frame_upper_b",
-    "guide_bearing_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 25.99999999999998,
-   "boolean_error": null,
-   "location": [
-    200.05186827420533,
-    115.50000000000004,
-    1912.5
+    -198.0422493309719,
+    148.98076211353313,
+    1642.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -8573,12 +9740,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 18.0,
+   "dist": 34.00000000000001,
    "boolean_error": null,
    "location": [
-    214.0159698893431,
-    99.31346652052677,
-    939.5
+    220.9441731196186,
+    103.31346652052677,
+    1018.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -8595,12 +9762,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 17.999999999999993,
+   "dist": 33.99999999999998,
    "boolean_error": null,
    "location": [
-    214.01596988934307,
-    99.31346652052684,
-    987.5
+    220.94417311961857,
+    103.31346652052684,
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -8617,12 +9784,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 17.999999999999993,
+   "dist": 33.99999999999998,
    "boolean_error": null,
    "location": [
-    214.01596988934307,
-    99.31346652052684,
-    987.5
+    220.94417311961857,
+    103.31346652052684,
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -8639,12 +9806,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 2.000000000000004,
+   "dist": 1.9999999999999918,
    "boolean_error": null,
    "location": [
-    278.7717227504694,
-    125.15321248268236,
-    959.5
+    292.6281292110204,
+    133.15321248268236,
+    1038.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -8667,15 +9834,15 @@
      "N"
     ]
    ],
-   "volume": 13056.000000000266,
-   "area": 4000.0000000000023,
-   "penetration_t": 6.528000000000129,
+   "volume": 13056.000000000056,
+   "area": 3999.999999999999,
+   "penetration_t": 6.52800000000003,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    227.89865579152294,
-    130.25,
-    944.5000000000001
+    241.75506225207397,
+    138.24999999999997,
+    1023.9400000000003
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -8698,15 +9865,15 @@
      "N"
     ]
    ],
-   "volume": 13056.000000000175,
-   "area": 4000.0000000000023,
-   "penetration_t": 6.528000000000084,
+   "volume": 13056.000000000024,
+   "area": 3999.999999999999,
+   "penetration_t": 6.528000000000013,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    227.89865579152294,
-    130.25,
-    884.5000000000002
+    241.75506225207397,
+    138.24999999999997,
+    963.9400000000003
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -8743,9 +9910,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    278.2717227504694,
-    126.01923788646681,
-    939.5
+    292.1281292110204,
+    134.0192378864668,
+    1018.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -8771,34 +9938,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 0.0,
+   "dist": 1.4210854715202004e-14,
    "boolean_error": null,
    "location": [
-    229.7743001385408,
-    98.01923788646683,
-    869.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "frame_upper_b",
-    "nut_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 17.999999999999993,
-   "boolean_error": null,
-   "location": [
-    203.5159698893431,
-    117.49999999999997,
-    1744.3400000000001
+    243.6307065990918,
+    106.01923788646681,
+    948.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -8824,11 +9969,11 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 13.999999999999984,
+   "dist": 29.999999999999993,
    "boolean_error": null,
    "location": [
-    205.24802069691196,
-    118.49999999999997,
+    212.1762239271875,
+    122.49999999999997,
     1744.3400000000001
    ],
    "g_min": 10.0,
@@ -8844,13 +9989,32 @@
    "class": "C",
    "views": [
     [
-     "s1",
+     "s6",
      "C"
-    ],
-    [
-     "s2",
-     "C"
-    ],
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    228.91660498395407,
+    123.50480947161668,
+    1137.94
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "frame_upper_b",
+    "rail_low_b"
+   ],
+   "class": "C",
+   "views": [
     [
      "s6",
      "C"
@@ -8862,9 +10026,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    258.78615116531955,
-    114.76923788646684,
-    1045.0400000000002
+    228.91660498395407,
+    123.50480947161668,
+    169.94000000000017
    ],
    "g_min": null,
    "verdict": "ok",
@@ -8891,51 +10055,20 @@
      "G"
     ]
    ],
-   "volume": 12546.971751259363,
-   "area": 3923.3872674515105,
-   "penetration_t": 6.395989432574888,
+   "volume": 1026.9717512593627,
+   "area": 1619.3872674515105,
+   "penetration_t": 1.2683460860792688,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    218.35824917331666,
-    126.06919393998976,
+    225.28645240359222,
+    130.06919393998976,
     1729.3400000000001
    ],
    "g_min": 10.0,
    "verdict": "finding",
    "tag": "build_artefact",
    "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
-  },
-  {
-   "pair": [
-    "frame_upper_b",
-    "ring_ear_b"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s1",
-     "G"
-    ],
-    [
-     "s2",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 27.999999999999932,
-   "boolean_error": null,
-   "location": [
-    274.0133925012717,
-    107.3948822334847,
-    1723.3400000000001
-   ],
-   "g_min": 10.0,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
   },
   {
    "pair": [
@@ -8952,63 +10085,14 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 4.299999999999964,
+   "dist": 4.300000000000016,
    "boolean_error": null,
    "location": [
-    268.08839250127164,
-    117.65728326833027,
-    1540.6399999999999
+    231.8046503658175,
+    114.20256813566452,
+    674.94
    ],
    "g_min": 4.3,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "frame_upper_b",
-    "stab_plate_b"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s6",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 27.999999999999982,
-   "boolean_error": null,
-   "location": [
-    280.9415957315472,
-    111.39488223348467,
-    1540.6399999999999
-   ],
-   "g_min": 10.0,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "frame_upper_b",
-    "stab_top_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 38.00000000000001,
-   "boolean_error": null,
-   "location": [
-    283.4415957315472,
-    107.06475521456247,
-    1577.04
-   ],
-   "g_min": null,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
@@ -9023,11 +10107,11 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 13.999999999999984,
+   "dist": 29.999999999999986,
    "boolean_error": null,
    "location": [
-    205.24802069691196,
-    118.49999999999997,
+    212.1762239271875,
+    122.49999999999997,
     1893.5
    ],
    "g_min": null,
@@ -9057,9 +10141,31 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    226.31019852340305,
-    96.01923788646683,
+    240.16660498395407,
+    104.01923788646681,
     1983.5
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "frame_upper_b",
+    "top_bracket_b"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 28.000000000000007,
+   "boolean_error": null,
+   "location": [
+    198.0422493309719,
+    148.98076211353313,
+    1642.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -9080,8 +10186,8 @@
    "boolean_error": null,
    "location": [
     -31.000000000000057,
-    -304.0,
-    959.5
+    -320.0,
+    1038.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -9100,15 +10206,15 @@
      "N"
     ]
    ],
-   "volume": 13056.0,
+   "volume": 13056.000000000062,
    "area": 4000.0,
-   "penetration_t": 6.528,
+   "penetration_t": 6.528000000000031,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -4.973799150320701e-14,
-    -262.0,
-    944.5
+    -5.1514348342607263e-14,
+    -278.0,
+    1023.9400000000002
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -9127,15 +10233,15 @@
      "N"
     ]
    ],
-   "volume": 13055.99999999997,
+   "volume": 13056.000000000033,
    "area": 4000.0,
-   "penetration_t": 6.527999999999985,
+   "penetration_t": 6.5280000000000165,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -4.973799150320701e-14,
-    -262.0,
-    884.5
+    -5.1514348342607263e-14,
+    -278.0,
+    963.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -9168,9 +10274,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -30.000000000000057,
-    -304.0,
-    939.5
+    -30.00000000000006,
+    -320.0,
+    1018.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -9199,9 +10305,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -30.000000000000046,
-    -248.0,
-    869.5
+    -30.00000000000005,
+    -264.0,
+    948.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -9216,9 +10322,32 @@
    "class": "C",
    "views": [
     [
-     "s2",
+     "s6",
      "C"
-    ],
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -7.500000000000048,
+    -260.0,
+    1137.94
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "frame_upper_c",
+    "rail_low_c"
+   ],
+   "class": "C",
+   "views": [
     [
      "s6",
      "C"
@@ -9227,12 +10356,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 1.0302869668521453e-13,
+   "dist": 0.0,
    "boolean_error": null,
    "location": [
-    30.0,
-    -266.5,
-    1045.0400000000002
+    -7.500000000000048,
+    -260.0,
+    169.94000000000017
    ],
    "g_min": null,
    "verdict": "ok",
@@ -9255,14 +10384,14 @@
      "G"
     ]
    ],
-   "volume": 12546.97175125936,
-   "area": 3923.3872674515096,
-   "penetration_t": 6.395989432574887,
+   "volume": 1026.9717512593613,
+   "area": 1619.3872674515103,
+   "penetration_t": 1.2683460860792672,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     -9.592326932761353e-14,
-    -253.0,
+    -261.0,
     1729.3400000000001
    ],
    "g_min": 10.0,
@@ -9285,12 +10414,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 4.299999999999837,
+   "dist": 4.300000000000011,
    "boolean_error": null,
    "location": [
-    32.149999999999864,
-    -291.00000000000006,
-    1540.6399999999999
+    -17.000000000000046,
+    -257.85,
+    674.94
    ],
    "g_min": 4.3,
    "verdict": "ok",
@@ -9316,7 +10445,7 @@
    "boolean_error": null,
    "location": [
     -30.000000000000046,
-    -244.0,
+    -260.0,
     1983.5
    ],
    "g_min": null,
@@ -9342,7 +10471,7 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -177.5352077758099,
+    -177.53520777580994,
     102.49999999999999,
     1908.5
    ],
@@ -9454,7 +10583,7 @@
    "boolean_error": null,
    "location": [
     177.5352077758099,
-    102.50000000000006,
+    102.50000000000009,
     1908.5
    ],
    "g_min": null,
@@ -10327,7 +11456,7 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 29.68,
+   "dist": 29.679999999999996,
    "boolean_error": null,
    "location": [
     -158.62121295715778,
@@ -11006,7 +12135,7 @@
    "location": [
     -148.84867429633672,
     110.1865334794732,
-    987.5
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11033,7 +12162,7 @@
    "location": [
     -148.84867429633672,
     110.1865334794732,
-    987.5
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11055,7 +12184,7 @@
    "location": [
     -208.97174125528315,
     90.05032679971237,
-    987.5
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11072,12 +12201,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 28.99999999999998,
+   "dist": 44.91102314577122,
    "boolean_error": null,
    "location": [
-    -218.7791096101575,
-    102.06346652052677,
-    939.5
+    -202.0243001385408,
+    146.08364779650316,
+    1018.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11099,29 +12228,7 @@
    "location": [
     -167.31758538309117,
     71.19744111674234,
-    990.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "liftmotor_a",
-    "stabilizer_ring"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 18.99999999999998,
-   "boolean_error": null,
-   "location": [
-    -151.12143296038454,
-    87.25000000000006,
-    961.34
+    1069.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11148,7 +12255,7 @@
    "location": [
     169.8486742963367,
     73.81346652052682,
-    987.5
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11175,7 +12282,7 @@
    "location": [
     169.8486742963367,
     73.81346652052682,
-    987.5
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11195,9 +12302,9 @@
    "dist": 11.000000000000005,
    "boolean_error": null,
    "location": [
-    172.59867429633672,
-    69.05032679971237,
-    987.5
+    208.97174125528315,
+    90.05032679971237,
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11214,12 +12321,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 28.99999999999998,
+   "dist": 44.91102314577122,
    "boolean_error": null,
    "location": [
-    218.7791096101575,
-    102.06346652052677,
-    939.5
+    202.0243001385408,
+    146.08364779650316,
+    1018.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11241,29 +12348,7 @@
    "location": [
     167.31758538309117,
     71.19744111674234,
-    990.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "liftmotor_b",
-    "stabilizer_ring"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 18.999999999999993,
-   "boolean_error": null,
-   "location": [
-    151.12143296038454,
-    87.25,
-    961.34
+    1069.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11290,7 +12375,7 @@
    "location": [
     -21.000000000000036,
     -184.0,
-    987.5
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11317,7 +12402,7 @@
    "location": [
     -21.000000000000036,
     -184.0,
-    987.5
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11339,7 +12424,7 @@
    "location": [
     -22.000000000000036,
     -180.5,
-    990.5
+    1069.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11366,7 +12451,7 @@
    "location": [
     -3.907985046680551e-14,
     -205.0,
-    988.5
+    1067.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -11388,7 +12473,7 @@
    "location": [
     -22.000000000000036,
     -180.5,
-    991.5
+    1070.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11415,7 +12500,7 @@
    "location": [
     -177.5352077758099,
     102.49999999999999,
-    988.5
+    1067.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -11432,12 +12517,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 11.000000000000016,
+   "dist": 11.000000000000005,
    "boolean_error": null,
    "location": [
     -208.97174125528312,
     90.05032679971234,
-    987.5
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11459,29 +12544,7 @@
    "location": [
     -167.31758538309117,
     71.19744111674234,
-    991.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "liftmotor_pilot_a",
-    "stabilizer_ring"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 19.973622605826883,
-   "boolean_error": null,
-   "location": [
-    -151.12143296038454,
-    87.24999999999997,
-    984.4200000000001
+    1070.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11508,7 +12571,7 @@
    "location": [
     177.5352077758099,
     102.50000000000006,
-    988.5
+    1067.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -11528,9 +12591,9 @@
    "dist": 11.00000000000008,
    "boolean_error": null,
    "location": [
-    172.5986742963367,
-    69.0503267997124,
-    987.5
+    208.97174125528315,
+    90.05032679971241,
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11552,29 +12615,7 @@
    "location": [
     167.31758538309117,
     71.19744111674237,
-    991.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "liftmotor_pilot_b",
-    "stabilizer_ring"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 19.97362260582692,
-   "boolean_error": null,
-   "location": [
-    151.12143296038448,
-    87.25000000000009,
-    984.4200000000001
+    1070.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11596,7 +12637,7 @@
    "location": [
     -22.000000000000036,
     -180.5,
-    993.5
+    1072.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11618,12 +12659,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 1.0,
+   "dist": 1.0000000000002274,
    "boolean_error": null,
    "location": [
     3.9999999999999623,
     -205.0,
-    1012.0
+    1091.44
    ],
    "g_min": 1.0,
    "verdict": "ok",
@@ -11640,12 +12681,12 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 11.000000000000016,
+   "dist": 11.000000000000005,
    "boolean_error": null,
    "location": [
     -208.97174125528312,
     90.05032679971234,
-    987.5
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11667,7 +12708,7 @@
    "location": [
     -167.31758538309117,
     71.19744111674234,
-    993.5
+    1072.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11689,36 +12730,14 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 1.0,
+   "dist": 1.0000000000002274,
    "boolean_error": null,
    "location": [
     -179.5352077758099,
     99.03589838486224,
-    1012.0
+    1091.44
    ],
    "g_min": 1.0,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "liftmotor_shaft_a",
-    "stabilizer_ring"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 19.973622605826883,
-   "boolean_error": null,
-   "location": [
-    -151.12143296038454,
-    87.24999999999997,
-    984.4200000000001
-   ],
-   "g_min": null,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
@@ -11736,9 +12755,9 @@
    "dist": 11.00000000000008,
    "boolean_error": null,
    "location": [
-    172.5986742963367,
-    69.0503267997124,
-    987.5
+    208.97174125528315,
+    90.05032679971241,
+    1066.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11760,7 +12779,7 @@
    "location": [
     167.31758538309117,
     71.19744111674237,
-    993.5
+    1072.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -11782,36 +12801,14 @@
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 1.0,
+   "dist": 1.0000000000002274,
    "boolean_error": null,
    "location": [
     175.5352077758099,
     105.9641016151378,
-    1012.0
+    1091.44
    ],
    "g_min": 1.0,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "liftmotor_shaft_b",
-    "stabilizer_ring"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 19.97362260582692,
-   "boolean_error": null,
-   "location": [
-    151.12143296038448,
-    87.25000000000009,
-    984.4200000000001
-   ],
-   "g_min": null,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
@@ -11839,33 +12836,6 @@
     1723.3400000000001
    ],
    "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "link_210",
-    "stab_ear_a"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s6",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 10.999999999999991,
-   "boolean_error": null,
-   "location": [
-    -138.13105190361796,
-    -70.25000000000001,
-    981.34
-   ],
-   "g_min": 10.0,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
@@ -11920,33 +12890,6 @@
     1723.3400000000001
    ],
    "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "link_330",
-    "stab_ear_b"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s6",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 11.000000000000062,
-   "boolean_error": null,
-   "location": [
-    138.13105190361796,
-    -70.25000000000006,
-    981.34
-   ],
-   "g_min": 10.0,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
@@ -12045,9 +12988,9 @@
    "dist": 7.0,
    "boolean_error": null,
    "location": [
-    -254.5627574066607,
-    91.08437045683314,
-    956.0
+    -268.4191638672117,
+    99.08437045683314,
+    1035.44
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12084,9 +13027,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -181.68842025849233,
-    33.30642496536478,
-    993.5
+    -195.54482671904336,
+    41.30642496536478,
+    1072.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12123,75 +13066,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -279.2717227504694,
-    124.28718707889793,
-    959.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "loadcell_a",
-    "stab_ear_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 43.999999999999986,
-   "boolean_error": null,
-   "location": [
-    -162.6358613752347,
-    22.30642496536479,
-    993.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "loadcell_a",
-    "stab_post_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 63.06398021057661,
-   "boolean_error": null,
-   "location": [
-    -262.39032554232523,
-    43.526624746154965,
-    994.9200000000001
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "loadcell_a",
-    "stabilizer_ring"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 11.918060129541313,
-   "boolean_error": null,
-   "location": [
-    -161.0739493161692,
-    57.290250587506684,
-    961.34
+    -293.1281292110204,
+    132.28718707889794,
+    1038.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12211,9 +13088,9 @@
    "dist": 7.0,
    "boolean_error": null,
    "location": [
-    254.5627574066607,
-    91.08437045683314,
-    956.0
+    268.4191638672117,
+    99.08437045683314,
+    1035.44
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12250,9 +13127,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    181.68842025849233,
-    33.30642496536478,
-    993.5
+    195.54482671904336,
+    41.30642496536478,
+    1072.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12289,75 +13166,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    279.2717227504694,
-    124.28718707889793,
-    959.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "loadcell_b",
-    "stab_ear_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 43.999999999999986,
-   "boolean_error": null,
-   "location": [
-    162.6358613752347,
-    22.30642496536479,
-    993.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "loadcell_b",
-    "stab_post_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 63.06398021057661,
-   "boolean_error": null,
-   "location": [
-    262.39032554232523,
-    43.526624746154965,
-    994.9200000000001
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "loadcell_b",
-    "stabilizer_ring"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 11.918060129541315,
-   "boolean_error": null,
-   "location": [
-    161.0739493161692,
-    57.29025058750668,
-    961.34
+    293.1281292110204,
+    132.28718707889794,
+    1038.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12378,8 +13189,8 @@
    "boolean_error": null,
    "location": [
     -48.40000000000005,
-    -266.0,
-    956.0
+    -282.0,
+    1035.44
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12412,9 +13223,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -62.00000000000003,
-    -174.0,
-    993.5
+    -62.000000000000036,
+    -190.0,
+    1072.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12448,30 +13259,8 @@
    "boolean_error": null,
    "location": [
     -32.00000000000006,
-    -304.0,
-    959.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "loadcell_c",
-    "stabilizer_ring"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 11.91806012954134,
-   "boolean_error": null,
-   "location": [
-    -30.922162260127507,
-    -168.13925728944298,
-    961.34
+    -320.0,
+    1038.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12494,15 +13283,15 @@
      "N"
     ]
    ],
-   "volume": 1913.6000000000076,
-   "area": 980.8000000000004,
-   "penetration_t": 3.902120717781417,
+   "volume": 1913.5999999999563,
+   "area": 980.7999999999888,
+   "penetration_t": 3.9021207177813584,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -246.49865579152294,
-    97.05180417164998,
-    946.0
+    -260.35506225207394,
+    105.05180417164998,
+    1025.44
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -12525,15 +13314,15 @@
      "N"
     ]
    ],
-   "volume": 441.5999999999953,
-   "area": 452.8000000000009,
-   "penetration_t": 1.9505300353356643,
+   "volume": 441.5999999999877,
+   "area": 452.79999999999956,
+   "penetration_t": 1.9505300353356365,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -246.49865579152294,
-    97.05180417164996,
-    938.0
+    -260.35506225207394,
+    105.05180417164998,
+    1017.44
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -12556,15 +13345,15 @@
      "N"
     ]
    ],
-   "volume": 1913.6000000000304,
-   "area": 980.8000000000004,
-   "penetration_t": 3.902120717781463,
+   "volume": 1913.5999999999904,
+   "area": 980.7999999999917,
+   "penetration_t": 3.9021207177814166,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    246.49865579152294,
-    97.05180417164998,
-    946.0000000000002
+    260.35506225207394,
+    105.05180417164996,
+    1025.4400000000003
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -12587,15 +13376,15 @@
      "N"
     ]
    ],
-   "volume": 441.6000000000177,
-   "area": 452.80000000000103,
-   "penetration_t": 1.9505300353357629,
+   "volume": 441.59999999998774,
+   "area": 452.7999999999995,
+   "penetration_t": 1.950530035335637,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    246.49865579152294,
-    97.05180417164996,
-    937.9999999999998
+    260.35506225207394,
+    105.05180417164996,
+    1017.44
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -12614,15 +13403,15 @@
      "N"
     ]
    ],
-   "volume": 1913.600000000008,
-   "area": 980.8000000000009,
-   "penetration_t": 3.902120717781416,
+   "volume": 1913.5999999999942,
+   "area": 980.7999999999955,
+   "penetration_t": 3.902120717781409,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     -39.200000000000045,
-    -262.0,
-    946.0
+    -278.0,
+    1025.44
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -12641,15 +13430,15 @@
      "N"
     ]
    ],
-   "volume": 441.59999999999445,
-   "area": 452.7999999999999,
-   "penetration_t": 1.950530035335665,
+   "volume": 441.59999999999997,
+   "area": 452.79999999999984,
+   "penetration_t": 1.9505300353356896,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     -39.200000000000045,
-    -262.0,
-    938.0
+    -278.0,
+    1017.44
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -12672,15 +13461,15 @@
      "N"
     ]
    ],
-   "volume": 2355.1999999999925,
-   "area": 1139.2000000000007,
-   "penetration_t": 4.134831460674142,
+   "volume": 2355.199999999993,
+   "area": 1139.1999999999987,
+   "penetration_t": 4.13483146067415,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -246.49865579152294,
-    97.05180417164998,
-    884.5
+    -260.35506225207394,
+    105.05180417164999,
+    963.94
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -12703,15 +13492,15 @@
      "N"
     ]
    ],
-   "volume": 2355.200000000032,
-   "area": 1139.2000000000007,
-   "penetration_t": 4.134831460674211,
+   "volume": 2355.199999999999,
+   "area": 1139.1999999999987,
+   "penetration_t": 4.13483146067416,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    246.49865579152294,
-    97.05180417164998,
-    884.5000000000002
+    260.35506225207394,
+    105.05180417164999,
+    963.9400000000003
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -12730,62 +13519,18 @@
      "N"
     ]
    ],
-   "volume": 2355.1999999999944,
+   "volume": 2355.2000000000053,
    "area": 1139.1999999999998,
-   "penetration_t": 4.134831460674148,
+   "penetration_t": 4.134831460674167,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
     -39.200000000000045,
-    -262.0,
-    884.5
+    -278.0,
+    963.94
    ],
    "g_min": null,
    "verdict": "n_table",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "loadcell_foot_a",
-    "stab_ear_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 43.999999999999986,
-   "boolean_error": null,
-   "location": [
-    -162.6358613752347,
-    22.30642496536479,
-    993.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "loadcell_foot_b",
-    "stab_ear_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 43.999999999999986,
-   "boolean_error": null,
-   "location": [
-    162.6358613752347,
-    22.30642496536479,
-    993.5
-   ],
-   "g_min": null,
-   "verdict": "ok",
    "tag": null,
    "tag_reason": null
   },
@@ -12811,9 +13556,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -239.7743001385408,
-    80.69872981077805,
-    939.5
+    -253.6307065990918,
+    88.69872981077803,
+    1018.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12842,9 +13587,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    239.7743001385408,
-    80.69872981077805,
-    939.5
+    253.6307065990918,
+    88.69872981077803,
+    1018.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -12873,9 +13618,9 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -50.00000000000004,
-    -248.0,
-    939.5
+    -50.00000000000005,
+    -264.0,
+    1018.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -13342,6 +14087,270 @@
   },
   {
    "pair": [
+    "node_bracket_acute_a",
+    "receiver"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 2698.4448820390726,
+   "area": 1249.8047216803632,
+   "penetration_t": 4.318186409811306,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -39.61292795691171,
+    63.06199243547831,
+    53.999999999999986
+   ],
+   "g_min": null,
+   "verdict": "finding",
+   "tag": "geometry",
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "node_bracket_acute_a",
+    "receiver_shoulder"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -30.0,
+    51.962,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "node_bracket_acute_a",
+    "stand_node"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -30.0,
+    51.962,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "node_bracket_acute_b",
+    "receiver"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 2698.444882039071,
+   "area": 1249.8047216803625,
+   "penetration_t": 4.318186409811306,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    39.612927956911705,
+    63.06199243547831,
+    53.999999999999986
+   ],
+   "g_min": null,
+   "verdict": "finding",
+   "tag": "geometry",
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "node_bracket_acute_b",
+    "receiver_shoulder"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    30.0,
+    51.962,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "node_bracket_acute_b",
+    "stand_node"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    30.0,
+    51.962,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "node_bracket_obtuse_a",
+    "receiver"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 29905.801474192634,
+   "area": 7592.943177372479,
+   "penetration_t": 7.877262024905992,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -55.0,
+    -31.531174603670358,
+    54.000000000000014
+   ],
+   "g_min": null,
+   "verdict": "finding",
+   "tag": "geometry",
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "node_bracket_obtuse_a",
+    "receiver_shoulder"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -30.0,
+    -17.321,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "node_bracket_obtuse_a",
+    "stand_node"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -30.0,
+    -17.321,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "node_bracket_obtuse_b",
+    "receiver"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 29905.801474192685,
+   "area": 7592.943177372483,
+   "penetration_t": 7.877262024906002,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    54.999999999999986,
+    -31.531174603670372,
+    54.000000000000014
+   ],
+   "g_min": null,
+   "verdict": "finding",
+   "tag": "geometry",
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "node_bracket_obtuse_b",
+    "receiver_shoulder"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    30.0,
+    -17.321,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "node_bracket_obtuse_b",
+    "stand_node"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    30.0,
+    -17.321,
+    60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
     "nut_a",
     "nut_housing_a"
    ],
@@ -13374,19 +14383,19 @@
   {
    "pair": [
     "nut_a",
-    "park_pin_lug"
+    "rail_a"
    ],
    "class": "F",
    "views": [],
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 18.999999999999996,
+   "dist": 18.999999999999986,
    "boolean_error": null,
    "location": [
-    -162.28520777580994,
-    128.91377481542537,
-    1714.3400000000001
+    -203.9489825912353,
+    117.75,
+    1744.3400000000001
    ],
    "g_min": null,
    "verdict": "ok",
@@ -13457,6 +14466,28 @@
   },
   {
    "pair": [
+    "nut_a",
+    "top_bracket_a"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 10.0,
+   "boolean_error": null,
+   "location": [
+    -186.0932256371764,
+    121.6770782520313,
+    1709.3400000000001
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
     "nut_b",
     "nut_housing_b"
    ],
@@ -13483,6 +14514,28 @@
    ],
    "g_min": null,
    "verdict": "n_table",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "nut_b",
+    "rail_b"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 18.999999999999982,
+   "boolean_error": null,
+   "location": [
+    203.9489825912353,
+    117.75,
+    1744.3400000000001
+   ],
+   "g_min": null,
+   "verdict": "ok",
    "tag": null,
    "tag_reason": null
   },
@@ -13545,6 +14598,28 @@
    ],
    "g_min": null,
    "verdict": "n_table",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "nut_b",
+    "top_bracket_b"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 10.0,
+   "boolean_error": null,
+   "location": [
+    198.53520777580994,
+    102.49999999999999,
+    1709.3400000000001
+   ],
+   "g_min": null,
+   "verdict": "ok",
    "tag": null,
    "tag_reason": null
   },
@@ -13651,22 +14726,49 @@
   },
   {
    "pair": [
-    "nut_housing_a",
-    "park_pin_lug"
+    "nut_c",
+    "top_bracket_c"
    ],
    "class": "F",
    "views": [],
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 15.0,
+   "dist": 10.0,
    "boolean_error": null,
    "location": [
-    -161.28520777580994,
-    130.64582562299424,
-    1714.3400000000001
+    -12.328828005937993,
+    -222.0,
+    1709.3400000000001
    ],
    "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "nut_housing_a",
+    "rail_a"
+   ],
+   "class": "G",
+   "views": [
+    [
+     "s6",
+     "G"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 14.999999999999982,
+   "boolean_error": null,
+   "location": [
+    -205.68103339880417,
+    118.75,
+    1744.3400000000001
+   ],
+   "g_min": 10.0,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
@@ -13747,6 +14849,60 @@
   },
   {
    "pair": [
+    "nut_housing_a",
+    "top_bracket_a"
+   ],
+   "class": "G",
+   "views": [
+    [
+     "s6",
+     "G"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 10.0,
+   "boolean_error": null,
+   "location": [
+    -183.0924882502337,
+    126.87450786638755,
+    1709.3400000000001
+   ],
+   "g_min": 10.0,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "nut_housing_b",
+    "rail_b"
+   ],
+   "class": "G",
+   "views": [
+    [
+     "s6",
+     "G"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 14.999999999999995,
+   "boolean_error": null,
+   "location": [
+    205.68103339880417,
+    118.75000000000001,
+    1744.3400000000001
+   ],
+   "g_min": 10.0,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
     "nut_housing_b",
     "ring"
    ],
@@ -13816,6 +14972,33 @@
    ],
    "g_min": null,
    "verdict": "n_table",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "nut_housing_b",
+    "top_bracket_b"
+   ],
+   "class": "G",
+   "views": [
+    [
+     "s6",
+     "G"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 10.0,
+   "boolean_error": null,
+   "location": [
+    202.53520777580994,
+    102.49999999999999,
+    1709.3400000000001
+   ],
+   "g_min": 10.0,
+   "verdict": "ok",
    "tag": null,
    "tag_reason": null
   },
@@ -13895,6 +15078,33 @@
   },
   {
    "pair": [
+    "nut_housing_c",
+    "top_bracket_c"
+   ],
+   "class": "G",
+   "views": [
+    [
+     "s6",
+     "G"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 9.999999999999996,
+   "boolean_error": null,
+   "location": [
+    29.999999999999957,
+    -205.0,
+    1714.3400000000001
+   ],
+   "g_min": 10.0,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
     "park_pin",
     "park_pin_block"
    ],
@@ -13936,14 +15146,6 @@
    "class": "C",
    "views": [
     [
-     "s1",
-     "C"
-    ],
-    [
-     "s2",
-     "C"
-    ],
-    [
      "s6",
      "C"
     ]
@@ -13954,11 +15156,38 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -148.87495373796554,
-    132.14101615137753,
+    -123.87495373796554,
+    175.44228634059948,
     1723.3400000000001
    ],
    "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "park_pin_lug",
+    "top_bracket_a"
+   ],
+   "class": "G",
+   "views": [
+    [
+     "s6",
+     "G"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 10.000000000000009,
+   "boolean_error": null,
+   "location": [
+    -185.24802069691196,
+    153.14101615137753,
+    1683.3400000000001
+   ],
+   "g_min": 10.0,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
@@ -14142,23 +15371,19 @@
    "class": "G",
    "views": [
     [
-     "s1",
-     "G"
-    ],
-    [
-     "s2",
+     "s6",
      "G"
     ]
    ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 6.183239595616803,
+   "volume": 2699.999999999997,
+   "area": 1169.9999999999989,
+   "penetration_t": 4.615384615384614,
+   "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -242.96223334379835,
-    106.03263674746324,
-    1735.3400000000001
+    -218.67141445557078,
+    126.24999999999997,
+    1729.3400000000001
    ],
    "g_min": 10.0,
    "verdict": "finding",
@@ -14168,37 +15393,104 @@
   {
    "pair": [
     "rail_a",
-    "ring_ear_a"
+    "top_bracket_a"
    ],
-   "class": "G",
-   "views": [
-    [
-     "s1",
-     "G"
-    ],
-    [
-     "s2",
-     "G"
-    ]
-   ],
+   "class": "F",
+   "views": [],
    "volume": 0.0,
    "area": 0.0,
    "penetration_t": 0.0,
-   "dist": 12.999999999999918,
+   "dist": 13.000000000000009,
    "boolean_error": null,
    "location": [
-    -256.5457701085528,
-    88.64969170510142,
-    1723.3400000000001
+    -202.79705880258865,
+    125.74519052838326,
+    1642.94
    ],
-   "g_min": 10.0,
+   "g_min": null,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
   },
   {
    "pair": [
-    "rail_a",
+    "rail_b",
+    "ring"
+   ],
+   "class": "G",
+   "views": [
+    [
+     "s6",
+     "G"
+    ]
+   ],
+   "volume": 2699.9999999999977,
+   "area": 1169.9999999999993,
+   "penetration_t": 4.615384615384614,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    218.67141445557078,
+    126.24999999999997,
+    1729.3400000000001
+   ],
+   "g_min": 10.0,
+   "verdict": "finding",
+   "tag": "build_artefact",
+   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
+  },
+  {
+   "pair": [
+    "rail_b",
+    "top_bracket_b"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 13.000000000000009,
+   "boolean_error": null,
+   "location": [
+    210.29705880258865,
+    112.7548094716167,
+    1642.94
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "rail_c",
+    "ring"
+   ],
+   "class": "G",
+   "views": [
+    [
+     "s6",
+     "G"
+    ]
+   ],
+   "volume": 2700.0,
+   "area": 1170.0,
+   "penetration_t": 4.615384615384615,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -4.6629367034256575e-14,
+    -252.5,
+    1729.3400000000001
+   ],
+   "g_min": 10.0,
+   "verdict": "finding",
+   "tag": "build_artefact",
+   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
+  },
+  {
+   "pair": [
+    "rail_low_a",
     "stab_carriage_a"
    ],
    "class": "N",
@@ -14208,15 +15500,15 @@
      "N"
     ]
    ],
-   "volume": 19709.400000000147,
-   "area": 6632.920000000029,
-   "penetration_t": 5.942902974858753,
+   "volume": 19709.399999999954,
+   "area": 6632.919999999991,
+   "penetration_t": 5.942902974858729,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -257.1159606369362,
-    102.66209273994701,
-    1602.0400000000002
+    -216.80945983743425,
+    125.17499999999998,
+    736.34
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -14225,118 +15517,7 @@
   },
   {
    "pair": [
-    "rail_a",
-    "stab_plate_a"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s6",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 13.000000000000032,
-   "boolean_error": null,
-   "location": [
-    -256.54577010855286,
-    88.64969170510138,
-    1540.6399999999999
-   ],
-   "g_min": 10.0,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "rail_a",
-    "stab_top_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 23.00000000000003,
-   "boolean_error": null,
-   "location": [
-    -259.04577010855286,
-    84.31956468617918,
-    1577.04
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "rail_b",
-    "ring"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s1",
-     "G"
-    ],
-    [
-     "s2",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 6.183239595616795,
-   "boolean_error": null,
-   "location": [
-    242.96223334379835,
-    106.03263674746321,
-    1735.3400000000001
-   ],
-   "g_min": 10.0,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
-  },
-  {
-   "pair": [
-    "rail_b",
-    "ring_ear_b"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s1",
-     "G"
-    ],
-    [
-     "s2",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 12.999999999999984,
-   "boolean_error": null,
-   "location": [
-    256.54577010855286,
-    88.64969170510139,
-    1723.3400000000001
-   ],
-   "g_min": 10.0,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "rail_b",
+    "rail_low_b",
     "stab_carriage_b"
    ],
    "class": "N",
@@ -14346,15 +15527,15 @@
      "N"
     ]
    ],
-   "volume": 19709.40000000011,
-   "area": 6632.9200000000255,
-   "penetration_t": 5.942902974858745,
+   "volume": 19709.399999999925,
+   "area": 6632.91999999998,
+   "penetration_t": 5.94290297485873,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    257.11596063693617,
-    102.66209273994701,
-    1602.04
+    216.80945983743425,
+    125.17499999999998,
+    736.34
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -14363,83 +15544,7 @@
   },
   {
    "pair": [
-    "rail_b",
-    "stab_plate_b"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s6",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 13.000000000000021,
-   "boolean_error": null,
-   "location": [
-    256.54577010855286,
-    88.64969170510136,
-    1540.6399999999999
-   ],
-   "g_min": 10.0,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "rail_b",
-    "stab_top_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 23.000000000000018,
-   "boolean_error": null,
-   "location": [
-    259.04577010855286,
-    84.31956468617918,
-    1577.04
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "rail_c",
-    "ring"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s2",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 6.1832395956167865,
-   "boolean_error": null,
-   "location": [
-    29.6541596183486,
-    -263.4277846096636,
-    1735.3400000000001
-   ],
-   "g_min": 10.0,
-   "verdict": "finding",
-   "tag": "build_artefact",
-   "tag_reason": "stand-in ring: rule 2 (d): depth-only row, cylinder of radius max |depth| on the drill axis (containment "
-  },
-  {
-   "pair": [
-    "rail_c",
+    "rail_low_c",
     "stab_carriage_c"
    ],
    "class": "N",
@@ -14449,45 +15554,18 @@
      "N"
     ]
    ],
-   "volume": 19709.40000000057,
-   "area": 6632.920000000094,
-   "penetration_t": 5.942902974858822,
+   "volume": 19709.399999999972,
+   "area": 6632.919999999995,
+   "penetration_t": 5.942902974858732,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    39.64999999999992,
-    -274.0,
-    1602.04
+    -4.6629367034256575e-14,
+    -250.35,
+    736.34
    ],
    "g_min": null,
    "verdict": "n_table",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "receiver",
-    "receiver_seat"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s2",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.19999999999997176,
-   "boolean_error": null,
-   "location": [
-    -80.0237625487068,
-    3.493912927963331,
-    48.0
-   ],
-   "g_min": 0.1,
-   "verdict": "ok",
    "tag": null,
    "tag_reason": null
   },
@@ -14516,28 +15594,28 @@
   {
    "pair": [
     "receiver",
-    "receiver_spigot"
+    "stand_node"
    ],
-   "class": "C",
+   "class": "N",
    "views": [
     [
-     "s4",
-     "C"
+     "s2",
+     "N"
     ]
    ],
-   "volume": 180955.73684677208,
-   "area": 39207.07631680062,
-   "penetration_t": 9.23076923076923,
+   "volume": 74218.03429054082,
+   "area": 24272.528796885596,
+   "penetration_t": 6.115393654415087,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    0.0,
-    -7.105427357601002e-15,
-    54.0
+    3.552713678800501e-15,
+    -1.4210854715202004e-14,
+    64.0
    ],
    "g_min": null,
-   "verdict": "finding",
-   "tag": "geometry",
+   "verdict": "n_table",
+   "tag": null,
    "tag_reason": null
   },
   {
@@ -14566,9 +15644,9 @@
    "dist": 0.0,
    "boolean_error": "common raised: Null shape",
    "location": [
-    -72.58399524561527,
-    2.851882568497646,
-    145.99000010000003
+    72.64000000000006,
+    -1.2e-14,
+    156.14000009999995
    ],
    "g_min": null,
    "verdict": "finding",
@@ -14577,307 +15655,25 @@
   },
   {
    "pair": [
-    "receiver",
-    "receiver_seat_angle_px"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 7.105427357601002e-15,
-   "boolean_error": null,
-   "location": [
-    80.00000000000001,
-    -9e-15,
-    48.0
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "receiver",
-    "receiver_seat_angle_nx"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 2.842170943040401e-14,
-   "boolean_error": null,
-   "location": [
-    -52.0,
-    60.79473661428264,
-    47.999999999999986
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "receiver_seat",
-    "receiver_shoulder"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s2",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    -80.27640535009826,
-    0.0,
-    60.0
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "receiver_seat",
-    "receiver_spigot"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s2",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.1999999999999765,
-   "boolean_error": null,
-   "location": [
-    -80.0237625487068,
-    3.4939129279633487,
-    48.0
-   ],
-   "g_min": 0.1,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "receiver_seat",
-    "receiver_seat_angle_px"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    82.0,
-    -110.0,
-    48.0
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "receiver_seat",
-    "receiver_seat_angle_nx"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    -82.0,
-    -110.0,
-    48.0
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
     "receiver_shoulder",
-    "receiver_spigot"
+    "stand_node"
    ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
+   "class": "N",
+   "views": [
+    [
+     "s2",
+     "N"
+    ]
+   ],
+   "volume": 115200.0,
+   "area": 32640.0,
+   "penetration_t": 7.0588235294117645,
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    80.0,
     0.0,
-    60.0
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "receiver_seat_angle_px",
-    "receiver_spigot"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    80.0,
     0.0,
-    48.0
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "receiver_seat_angle_nx",
-    "receiver_spigot"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 1.4210854715202004e-14,
-   "boolean_error": null,
-   "location": [
-    -52.0,
-    60.79473661428266,
-    48.0
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "ring",
-    "ring_ear_a"
-   ],
-   "class": "N",
-   "views": [
-    [
-     "s1",
-     "N"
-    ],
-    [
-     "s2",
-     "N"
-    ],
-    [
-     "s6",
-     "N"
-    ]
-   ],
-   "volume": 5621.452812399519,
-   "area": 2165.1268751961497,
-   "penetration_t": 5.192723693746809,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    -234.42293385655893,
-    62.19925184848363,
-    1729.3400000000001
-   ],
-   "g_min": null,
-   "verdict": "n_table",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "ring",
-    "ring_ear_b"
-   ],
-   "class": "N",
-   "views": [
-    [
-     "s1",
-     "N"
-    ],
-    [
-     "s2",
-     "N"
-    ],
-    [
-     "s6",
-     "N"
-    ]
-   ],
-   "volume": 5621.45281239997,
-   "area": 2165.126875196374,
-   "penetration_t": 5.1927236937466885,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    234.42293385655893,
-    62.19925184848355,
-    1729.3400000000001
-   ],
-   "g_min": null,
-   "verdict": "n_table",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "ring",
-    "ring_ear_c"
-   ],
-   "class": "N",
-   "views": [
-    [
-     "s2",
-     "N"
-    ],
-    [
-     "s6",
-     "N"
-    ]
-   ],
-   "volume": 5621.452812399597,
-   "area": 2165.126875196187,
-   "penetration_t": 5.192723693746792,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    63.99999999999992,
-    -235.2497553813705,
-    1729.3400000000001
+    64.0
    ],
    "g_min": null,
    "verdict": "n_table",
@@ -15162,6 +15958,87 @@
   },
   {
    "pair": [
+    "ring",
+    "top_bracket_a"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s6",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -174.75763964014538,
+    141.31088913245534,
+    1723.3400000000001
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "ring",
+    "top_bracket_b"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s6",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    209.75763964014538,
+    80.68911086754463,
+    1723.3400000000001
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "ring",
+    "top_bracket_c"
+   ],
+   "class": "C",
+   "views": [
+    [
+     "s6",
+     "C"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -35.00000000000004,
+    -222.0,
+    1723.3400000000001
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
     "ring_lobe_a",
     "support_box_a"
    ],
@@ -15339,28 +16216,6 @@
   {
    "pair": [
     "roller_a",
-    "stab_ear_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 24.186773244895647,
-   "boolean_error": null,
-   "location": [
-    -93.84754222892525,
-    21.851288694035706,
-    979.84
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "roller_a",
     "stabilizer_ring"
    ],
    "class": "G",
@@ -15428,28 +16283,6 @@
     64.61632043986643,
     37.30625,
     978.34
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "roller_b",
-    "stab_ear_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 24.186773244895647,
-   "boolean_error": null,
-   "location": [
-    93.84754222892524,
-    21.851288694035702,
-    979.84
    ],
    "g_min": null,
    "verdict": "ok",
@@ -15611,33 +16444,6 @@
   {
    "pair": [
     "roller_carrier_a",
-    "stab_ear_a"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s6",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 11.999999999999995,
-   "boolean_error": null,
-   "location": [
-    -109.92452582607027,
-    24.20513627132907,
-    981.34
-   ],
-   "g_min": 10.0,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "roller_carrier_a",
     "stabilizer_ring"
    ],
    "class": "C",
@@ -15680,33 +16486,6 @@
     981.34
    ],
    "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "roller_carrier_b",
-    "stab_ear_b"
-   ],
-   "class": "G",
-   "views": [
-    [
-     "s6",
-     "G"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 11.999999999999998,
-   "boolean_error": null,
-   "location": [
-    109.92452582607027,
-    24.20513627132907,
-    981.34
-   ],
-   "g_min": 10.0,
    "verdict": "ok",
    "tag": null,
    "tag_reason": null
@@ -15878,7 +16657,7 @@
    "location": [
     -179.5352077758099,
     99.03589838486224,
-    1023.5
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -15913,6 +16692,33 @@
    ],
    "g_min": null,
    "verdict": "n_table",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "screw_a",
+    "top_bracket_a"
+   ],
+   "class": "G",
+   "views": [
+    [
+     "s6",
+     "G"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 9.99999999999997,
+   "boolean_error": null,
+   "location": [
+    -187.9275126212232,
+    108.49999999999999,
+    1642.94
+   ],
+   "g_min": 10.0,
+   "verdict": "ok",
    "tag": null,
    "tag_reason": null
   },
@@ -15958,7 +16764,7 @@
    "location": [
     175.5352077758099,
     105.9641016151378,
-    1023.5
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -15993,6 +16799,33 @@
    ],
    "g_min": null,
    "verdict": "n_table",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "screw_b",
+    "top_bracket_b"
+   ],
+   "class": "G",
+   "views": [
+    [
+     "s6",
+     "G"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 9.999999999999975,
+   "boolean_error": null,
+   "location": [
+    187.9275126212232,
+    108.49999999999997,
+    1642.94
+   ],
+   "g_min": 10.0,
+   "verdict": "ok",
    "tag": null,
    "tag_reason": null
   },
@@ -16038,7 +16871,7 @@
    "location": [
     3.9999999999999623,
     -205.0,
-    1023.5
+    1102.94
    ],
    "g_min": null,
    "verdict": "ok",
@@ -16077,6 +16910,33 @@
    ],
    "g_min": null,
    "verdict": "n_table",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "screw_c",
+    "top_bracket_c"
+   ],
+   "class": "G",
+   "views": [
+    [
+     "s6",
+     "G"
+    ]
+   ],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 10.0,
+   "boolean_error": null,
+   "location": [
+    -3.723545250044542e-14,
+    -217.0,
+    1642.94
+   ],
+   "g_min": 10.0,
+   "verdict": "ok",
    "tag": null,
    "tag_reason": null
   },
@@ -16140,477 +17000,6 @@
     68.26249999999999,
     0.0,
     1692.8400000000001
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "stab_carriage_a",
-    "stab_plate_a"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 5.123796534383003e-14,
-   "boolean_error": null,
-   "location": [
-    -281.0133925012716,
-    95.27052658050253,
-    1540.6399999999999
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "stab_carriage_a",
-    "stab_top_a"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 10.000000000000046,
-   "boolean_error": null,
-   "location": [
-    -254.0685287726007,
-    73.94039956158036,
-    1577.04
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "stab_carriage_b",
-    "stab_plate_b"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 2.842170943040401e-14,
-   "boolean_error": null,
-   "location": [
-    251.5685287726007,
-    78.27052658050253,
-    1540.6399999999999
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "stab_carriage_b",
-    "stab_top_b"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 10.000000000000021,
-   "boolean_error": null,
-   "location": [
-    254.0685287726007,
-    73.94039956158034,
-    1577.04
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "stab_carriage_c",
-    "stab_plate_c"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 1.5631940186722204e-13,
-   "boolean_error": null,
-   "location": [
-    57.99999999999986,
-    -291.00000000000006,
-    1540.6399999999999
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "stab_ear_a",
-    "stab_post_a"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    -321.4415957315472,
-    41.24682452694513,
-    996.34
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "stab_ear_a",
-    "stabilizer_ring"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    -132.58330249197704,
-    30.358983848622437,
-    981.34
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "stab_ear_b",
-    "stab_ear_c"
-   ],
-   "class": "F",
-   "views": [],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 20.884572681198993,
-   "boolean_error": null,
-   "location": [
-    140.22114317029974,
-    -80.95671475544962,
-    981.34
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "stab_ear_b",
-    "stab_post_b"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    321.4415957315472,
-    41.24682452694513,
-    996.34
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "stab_ear_b",
-    "stabilizer_ring"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    132.58330249197704,
-    30.358983848622437,
-    981.34
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "stab_ear_c",
-    "stab_post_c"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    124.99999999999994,
-    -299.0,
-    996.34
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "stab_ear_c",
-    "stabilizer_ring"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    39.99999999999998,
-    -130.0,
-    981.34
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "stab_plate_a",
-    "stab_top_a"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    -292.9415957315472,
-    90.61027254265814,
-    1577.04
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "stab_plate_b",
-    "stab_top_b"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    292.9415957315472,
-    90.61027254265814,
-    1577.04
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "stab_plate_c",
-    "stab_top_c"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    67.99999999999994,
-    -299.0,
-    1577.04
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "stab_post_a",
-    "stab_top_a"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    -346.4415957315472,
-    -2.0544456622768053,
-    1577.04
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "stab_post_b",
-    "stab_top_b"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    346.4415957315472,
-    -2.0544456622768053,
-    1577.04
-   ],
-   "g_min": null,
-   "verdict": "ok",
-   "tag": null,
-   "tag_reason": null
-  },
-  {
-   "pair": [
-    "stab_post_c",
-    "stab_top_c"
-   ],
-   "class": "C",
-   "views": [
-    [
-     "s6",
-     "C"
-    ]
-   ],
-   "volume": 0.0,
-   "area": 0.0,
-   "penetration_t": 0.0,
-   "dist": 0.0,
-   "boolean_error": null,
-   "location": [
-    174.99999999999994,
-    -299.00000000000006,
-    1577.04
    ],
    "g_min": null,
    "verdict": "ok",
@@ -16709,8 +17098,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    -196.31019852340305,
-    147.98076211353316,
+    -210.16660498395407,
+    155.98076211353313,
     2035.4
    ],
    "g_min": null,
@@ -16744,8 +17133,8 @@
    "dist": 0.0,
    "boolean_error": null,
    "location": [
-    226.31019852340305,
-    96.01923788646683,
+    240.16660498395407,
+    104.01923788646681,
     2035.4
    ],
    "g_min": null,
@@ -16776,7 +17165,7 @@
    "boolean_error": null,
    "location": [
     -30.000000000000046,
-    -244.0,
+    -260.0,
     2035.4
    ],
    "g_min": null,

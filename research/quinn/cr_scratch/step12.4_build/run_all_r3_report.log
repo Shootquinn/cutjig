@@ -1,0 +1,27 @@
+2026-12-07 04:12:25 RUN_ALL START pid 6329 mode report_render
+clash_report.md prose words 965
+not_modelled.md prose words 264
+placeholders.md rows 24 prose words 46
+2026-12-07 04:12:26 report exit 0 (expect 0)
+iso_load.png mesh-vs-solids bbox max diff 0.100
+iso_start.png mesh-vs-solids bbox max diff 0.100
+iso_capture_end.png mesh-vs-solids bbox max diff 0.100
+iso_park.png mesh-vs-solids bbox max diff 0.100
+iso_top_stop.png mesh-vs-solids bbox max diff 0.100
+section_screw_c.png
+section_screw_c_x0.png
+section_screw_c_s_c_rail.png
+closeup_top_bracket_a_load.png
+closeup_top_bracket_b_load.png
+closeup_top_bracket_c_load.png
+closeup_bottom_bracket_a_load.png
+closeup_bottom_bracket_b_load.png
+closeup_bottom_bracket_c_load.png
+closeup_foot_gusset_c.png
+plan_base.png
+2026-12-07 04:12:39 render exit 0 (expect 0)
+docx_data.json: 12 geometry findings, 14 least-clearance groups, 56 Sean rows, 23 placeholder rows
+2026-12-07 04:12:40 docx_data exit 0 (expect 0)
+wrote C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig\research\quinn\sketch3d\Step12.4_3D_Handoff.docx 3798874 bytes
+2026-12-07 04:12:40 docx exit 0 (expect 0)
+2026-12-07 04:12:40 RUN_ALL COMPLETE FAIL=0

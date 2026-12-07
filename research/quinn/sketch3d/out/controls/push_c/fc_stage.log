@@ -1,4 +1,4 @@
-03:28:12 START poses ['capture_end'] stages ['clash', 'solids'] control push_c
-03:28:14 POSE capture_end solids 193 errors 0 1.8s
-03:28:33 CLASH capture_end pairs 18528 booleans 624 findings 69 19.2s
-03:28:33 FC STAGE COMPLETE
+04:41:32 START poses ['capture_end'] stages ['clash', 'solids'] control push_c
+04:41:34 POSE capture_end solids 196 errors 0 2.7s
+04:41:53 CLASH capture_end pairs 19110 booleans 679 findings 72 18.7s
+04:41:53 FC STAGE COMPLETE

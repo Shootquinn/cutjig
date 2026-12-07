@@ -1,4 +1,5 @@
-# Step 12.4 candidate design rows (The Engineer, 3a). `bodies`: one solid fused from several prisms (new field for the build). `replace_z_only`: keep the 12.3 row, replace its z_rule. `replace`: the row replaces the s2 spec row of the same id (foot plates, R2-7). Scripts: research/quinn/cr_scratch/step12.4_layout/r2_layout.py, research/quinn/cr_scratch/step12.4_layout/base_layout.py
+# Step 12.4 candidate design rows (The Engineer, 3a). `bodies`: one solid fused from several prisms (new field for the build). `replace_z_only`: keep the 12.3 row, replace its z_rule. `replace`: the row replaces the s2 spec row of the same id (foot plates, R2-7). Scripts: research/quinn/cr_scratch/step12.4_layout/r2_layout.py, research/quinn/cr_scratch/step12.4_layout/base_layout.py Amendment: free-standing 2026-12-07 (free_base.py): base arms steel SHS welded star, column_foot rows with bolts keys, foot flange bars, printed foot gussets, stand node pad; floor anchors and printed node brackets removed.
+# Rerun: floor contact (2026-12-07): floor_patch.py
 rows:
 - id: rail_a
   sketch: s6
@@ -1610,20 +1611,21 @@ rows:
   kind: prism
   axis: null
   projection: rectangle
-  keys: &id001
-  - frame_upper.radius
-  - frame_upper.foot_plate_y
-  - profile.width
-  - jackscrew.angle
+  keys:
   - base.member_end_r
   - base.node_member_back
+  - frame_upper.foot_plate_y
+  - frame_upper.radius
+  - jackscrew.angle
+  - profile.slot_offset
+  - profile.width
   moves: false
   chain:
   - lateral
   label: null
   sense: []
   revision: '12.4'
-  source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py); R2-7 member'
   status: DECLARED
   neighbours:
   - id: foot_plate_c
@@ -1642,7 +1644,11 @@ rows:
     class: C
     g_min: 0
     source: 'design 12.4 R2: stand flange footprint on C''s top face (Sean)'
-  z_rule: &id002
+  - id: stand_node
+    class: C
+    g_min: 0
+    source: 'design 12.4 floor contact: pad bolted on the node tops'
+  z_rule:
     z_min: shop_floor
     z_max: '0'
   plan_poly:
@@ -1654,6 +1660,11 @@ rows:
       - (base.member_end_r) * sind(jackscrew.angle[2]) + (profile.width / 2) * cosd(jackscrew.angle[2])
     - - (0 - base.node_member_back) * cosd(jackscrew.angle[2]) - (profile.width / 2) * sind(jackscrew.angle[2])
       - (0 - base.node_member_back) * sind(jackscrew.angle[2]) + (profile.width / 2) * cosd(jackscrew.angle[2])
+  ends:
+  - - (0 - base.node_member_back) * cosd(jackscrew.angle[2]) - (0) * sind(jackscrew.angle[2])
+    - (0 - base.node_member_back) * sind(jackscrew.angle[2]) + (0) * cosd(jackscrew.angle[2])
+  - - (base.member_end_r) * cosd(jackscrew.angle[2]) - (0) * sind(jackscrew.angle[2])
+    - (base.member_end_r) * sind(jackscrew.angle[2]) + (0) * cosd(jackscrew.angle[2])
 - id: base_member_a
   sketch: s2
   role: base_member
@@ -1662,14 +1673,21 @@ rows:
   kind: prism
   axis: null
   projection: rectangle
-  keys: *id001
+  keys:
+  - base.member_end_r
+  - base.node_member_back
+  - frame_upper.foot_plate_y
+  - frame_upper.radius
+  - jackscrew.angle
+  - profile.slot_offset
+  - profile.width
   moves: false
   chain:
   - lateral
   label: null
   sense: []
   revision: '12.4'
-  source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py); R2-7 member'
   status: DECLARED
   neighbours:
   - id: foot_plate_a
@@ -1680,7 +1698,13 @@ rows:
     class: C
     g_min: 0
     source: 'design 12.4 R2: mitre on C''s side face'
-  z_rule: *id002
+  - id: stand_node
+    class: C
+    g_min: 0
+    source: 'design 12.4 floor contact: pad bolted on the node tops'
+  z_rule:
+    z_min: shop_floor
+    z_max: '0'
   plan_poly:
   - - - ((profile.width / 2 * (-1) + (profile.width / 2) * sind(jackscrew.angle[1])) / cosd(jackscrew.angle[1])) * cosd(jackscrew.angle[1]) - (profile.width / 2) * sind(jackscrew.angle[1])
       - ((profile.width / 2 * (-1) + (profile.width / 2) * sind(jackscrew.angle[1])) / cosd(jackscrew.angle[1])) * sind(jackscrew.angle[1]) + (profile.width / 2) * cosd(jackscrew.angle[1])
@@ -1690,6 +1714,11 @@ rows:
       - (base.member_end_r) * sind(jackscrew.angle[1]) + (0 - profile.width / 2) * cosd(jackscrew.angle[1])
     - - ((profile.width / 2 * (-1) + (0 - profile.width / 2) * sind(jackscrew.angle[1])) / cosd(jackscrew.angle[1])) * cosd(jackscrew.angle[1]) - (0 - profile.width / 2) * sind(jackscrew.angle[1])
       - ((profile.width / 2 * (-1) + (0 - profile.width / 2) * sind(jackscrew.angle[1])) / cosd(jackscrew.angle[1])) * sind(jackscrew.angle[1]) + (0 - profile.width / 2) * cosd(jackscrew.angle[1])
+  ends:
+  - - (34.641) * cosd(jackscrew.angle[1]) - (0) * sind(jackscrew.angle[1])
+    - (34.641) * sind(jackscrew.angle[1]) + (0) * cosd(jackscrew.angle[1])
+  - - (base.member_end_r) * cosd(jackscrew.angle[1]) - (0) * sind(jackscrew.angle[1])
+    - (base.member_end_r) * sind(jackscrew.angle[1]) + (0) * cosd(jackscrew.angle[1])
 - id: base_member_b
   sketch: s2
   role: base_member
@@ -1698,14 +1727,21 @@ rows:
   kind: prism
   axis: null
   projection: rectangle
-  keys: *id001
+  keys:
+  - base.member_end_r
+  - base.node_member_back
+  - frame_upper.foot_plate_y
+  - frame_upper.radius
+  - jackscrew.angle
+  - profile.slot_offset
+  - profile.width
   moves: false
   chain:
   - lateral
   label: null
   sense: []
   revision: '12.4'
-  source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py); R2-7 member'
   status: DECLARED
   neighbours:
   - id: foot_plate_b
@@ -1716,7 +1752,13 @@ rows:
     class: C
     g_min: 0
     source: 'design 12.4 R2: mitre on C''s side face'
-  z_rule: *id002
+  - id: stand_node
+    class: C
+    g_min: 0
+    source: 'design 12.4 floor contact: pad bolted on the node tops'
+  z_rule:
+    z_min: shop_floor
+    z_max: '0'
   plan_poly:
   - - - ((profile.width / 2 * (1) + (profile.width / 2) * sind(jackscrew.angle[0])) / cosd(jackscrew.angle[0])) * cosd(jackscrew.angle[0]) - (profile.width / 2) * sind(jackscrew.angle[0])
       - ((profile.width / 2 * (1) + (profile.width / 2) * sind(jackscrew.angle[0])) / cosd(jackscrew.angle[0])) * sind(jackscrew.angle[0]) + (profile.width / 2) * cosd(jackscrew.angle[0])
@@ -1726,6 +1768,511 @@ rows:
       - (base.member_end_r) * sind(jackscrew.angle[0]) + (0 - profile.width / 2) * cosd(jackscrew.angle[0])
     - - ((profile.width / 2 * (1) + (0 - profile.width / 2) * sind(jackscrew.angle[0])) / cosd(jackscrew.angle[0])) * cosd(jackscrew.angle[0]) - (0 - profile.width / 2) * sind(jackscrew.angle[0])
       - ((profile.width / 2 * (1) + (0 - profile.width / 2) * sind(jackscrew.angle[0])) / cosd(jackscrew.angle[0])) * sind(jackscrew.angle[0]) + (0 - profile.width / 2) * cosd(jackscrew.angle[0])
+  ends:
+  - - (34.641) * cosd(jackscrew.angle[0]) - (0) * sind(jackscrew.angle[0])
+    - (34.641) * sind(jackscrew.angle[0]) + (0) * cosd(jackscrew.angle[0])
+  - - (base.member_end_r) * cosd(jackscrew.angle[0]) - (0) * sind(jackscrew.angle[0])
+    - (base.member_end_r) * sind(jackscrew.angle[0]) + (0) * cosd(jackscrew.angle[0])
+- id: foot_plate_a
+  sketch: s2
+  role: column_foot
+  name: column a foot plate (identical)
+  shape: steel 210 x 210 x 10 on base member A's top, 8 x M8 roll-in T-nuts in the member top slots at +-60, +-90 along (frame_upper.foot_bolts_a); column tube welded on; two printed gussets on it; no floor
+    anchors
+  kind: plate
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.foot_bolts_a
+  - frame_upper.foot_plate_thickness
+  - frame_upper.foot_plate_x
+  - frame_upper.foot_plate_y
+  - frame_upper.radius
+  - jackscrew.angle
+  - profile.slot_offset
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  neighbours:
+  - id: base_member_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: on the member top'
+  - id: frame_upper_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: tube welded on'
+  - id: foot_gusset_l_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: gusset leg on the plate'
+  - id: foot_gusset_r_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: gusset leg on the plate'
+  z_rule:
+    z_min: '0'
+    z_max: frame_upper.foot_plate_thickness
+  plan_poly:
+  - - - (frame_upper.radius - frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[1]) - (0 - frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[1]) + (0 - frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius + frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[1]) - (0 - frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius + frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[1]) + (0 - frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius + frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[1]) - (frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius + frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[1]) + (frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius - frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[1]) - (frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[1]) + (frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[1])
+  replace: true
+  col: a
+  bolts: frame_upper.foot_bolts_a
+- id: foot_gusset_l_a
+  sketch: s2
+  role: base_bracket
+  name: printed column-foot gusset (CF-PC)
+  shape: printed CF-PC gusset on the column a tube -t side face, leg up the tube, leg on the foot plate, web between (base.foot_gusset); envelope 130 x 50 x 100
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.foot_gusset_s
+  - base.foot_gusset_t
+  - base.foot_gusset_height
+  - frame_upper.foot_plate_thickness
+  - jackscrew.angle
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  neighbours:
+  - id: frame_upper_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the tube side face'
+  - id: foot_plate_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the foot plate'
+  z_rule:
+    z_min: frame_upper.foot_plate_thickness
+    z_max: frame_upper.foot_plate_thickness + base.foot_gusset_height
+  plan_poly:
+  - - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[1]) - (0 - base.foot_gusset_t[1]) * sind(jackscrew.angle[1])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[1]) + (0 - base.foot_gusset_t[1]) * cosd(jackscrew.angle[1])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[1]) - (0 - base.foot_gusset_t[1]) * sind(jackscrew.angle[1])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[1]) + (0 - base.foot_gusset_t[1]) * cosd(jackscrew.angle[1])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[1]) - (0 - base.foot_gusset_t[0]) * sind(jackscrew.angle[1])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[1]) + (0 - base.foot_gusset_t[0]) * cosd(jackscrew.angle[1])
+    - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[1]) - (0 - base.foot_gusset_t[0]) * sind(jackscrew.angle[1])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[1]) + (0 - base.foot_gusset_t[0]) * cosd(jackscrew.angle[1])
+  printed: true
+  material: base.foot_gusset_material
+  print_orientation: base.foot_gusset_print_orientation
+- id: foot_gusset_r_a
+  sketch: s2
+  role: base_bracket
+  name: printed column-foot gusset (CF-PC)
+  shape: printed CF-PC gusset on the column a tube +t side face, leg up the tube, leg on the foot plate, web between (base.foot_gusset); envelope 130 x 50 x 100
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.foot_gusset_s
+  - base.foot_gusset_t
+  - base.foot_gusset_height
+  - frame_upper.foot_plate_thickness
+  - jackscrew.angle
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  neighbours:
+  - id: frame_upper_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the tube side face'
+  - id: foot_plate_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the foot plate'
+  z_rule:
+    z_min: frame_upper.foot_plate_thickness
+    z_max: frame_upper.foot_plate_thickness + base.foot_gusset_height
+  plan_poly:
+  - - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[1]) - (base.foot_gusset_t[0]) * sind(jackscrew.angle[1])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[1]) + (base.foot_gusset_t[0]) * cosd(jackscrew.angle[1])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[1]) - (base.foot_gusset_t[0]) * sind(jackscrew.angle[1])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[1]) + (base.foot_gusset_t[0]) * cosd(jackscrew.angle[1])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[1]) - (base.foot_gusset_t[1]) * sind(jackscrew.angle[1])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[1]) + (base.foot_gusset_t[1]) * cosd(jackscrew.angle[1])
+    - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[1]) - (base.foot_gusset_t[1]) * sind(jackscrew.angle[1])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[1]) + (base.foot_gusset_t[1]) * cosd(jackscrew.angle[1])
+  printed: true
+  material: base.foot_gusset_material
+  print_orientation: base.foot_gusset_print_orientation
+- id: foot_plate_b
+  sketch: s2
+  role: column_foot
+  name: column b foot plate (identical)
+  shape: steel 210 x 210 x 10 on base member B's top, 8 x M8 roll-in T-nuts in the member top slots at +-60, +-90 along (frame_upper.foot_bolts_b); column tube welded on; two printed gussets on it; no floor
+    anchors
+  kind: plate
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.foot_bolts_b
+  - frame_upper.foot_plate_thickness
+  - frame_upper.foot_plate_x
+  - frame_upper.foot_plate_y
+  - frame_upper.radius
+  - jackscrew.angle
+  - profile.slot_offset
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  neighbours:
+  - id: base_member_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: on the member top'
+  - id: frame_upper_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: tube welded on'
+  - id: foot_gusset_l_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: gusset leg on the plate'
+  - id: foot_gusset_r_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: gusset leg on the plate'
+  z_rule:
+    z_min: '0'
+    z_max: frame_upper.foot_plate_thickness
+  plan_poly:
+  - - - (frame_upper.radius - frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[0]) - (0 - frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[0]) + (0 - frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius + frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[0]) - (0 - frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius + frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[0]) + (0 - frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius + frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[0]) - (frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius + frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[0]) + (frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius - frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[0]) - (frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[0]) + (frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[0])
+  replace: true
+  col: b
+  bolts: frame_upper.foot_bolts_b
+- id: foot_gusset_l_b
+  sketch: s2
+  role: base_bracket
+  name: printed column-foot gusset (CF-PC)
+  shape: printed CF-PC gusset on the column b tube -t side face, leg up the tube, leg on the foot plate, web between (base.foot_gusset); envelope 130 x 50 x 100
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.foot_gusset_s
+  - base.foot_gusset_t
+  - base.foot_gusset_height
+  - frame_upper.foot_plate_thickness
+  - jackscrew.angle
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  neighbours:
+  - id: frame_upper_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the tube side face'
+  - id: foot_plate_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the foot plate'
+  z_rule:
+    z_min: frame_upper.foot_plate_thickness
+    z_max: frame_upper.foot_plate_thickness + base.foot_gusset_height
+  plan_poly:
+  - - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[0]) - (0 - base.foot_gusset_t[1]) * sind(jackscrew.angle[0])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[0]) + (0 - base.foot_gusset_t[1]) * cosd(jackscrew.angle[0])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[0]) - (0 - base.foot_gusset_t[1]) * sind(jackscrew.angle[0])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[0]) + (0 - base.foot_gusset_t[1]) * cosd(jackscrew.angle[0])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[0]) - (0 - base.foot_gusset_t[0]) * sind(jackscrew.angle[0])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[0]) + (0 - base.foot_gusset_t[0]) * cosd(jackscrew.angle[0])
+    - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[0]) - (0 - base.foot_gusset_t[0]) * sind(jackscrew.angle[0])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[0]) + (0 - base.foot_gusset_t[0]) * cosd(jackscrew.angle[0])
+  printed: true
+  material: base.foot_gusset_material
+  print_orientation: base.foot_gusset_print_orientation
+- id: foot_gusset_r_b
+  sketch: s2
+  role: base_bracket
+  name: printed column-foot gusset (CF-PC)
+  shape: printed CF-PC gusset on the column b tube +t side face, leg up the tube, leg on the foot plate, web between (base.foot_gusset); envelope 130 x 50 x 100
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.foot_gusset_s
+  - base.foot_gusset_t
+  - base.foot_gusset_height
+  - frame_upper.foot_plate_thickness
+  - jackscrew.angle
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  neighbours:
+  - id: frame_upper_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the tube side face'
+  - id: foot_plate_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the foot plate'
+  z_rule:
+    z_min: frame_upper.foot_plate_thickness
+    z_max: frame_upper.foot_plate_thickness + base.foot_gusset_height
+  plan_poly:
+  - - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[0]) - (base.foot_gusset_t[0]) * sind(jackscrew.angle[0])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[0]) + (base.foot_gusset_t[0]) * cosd(jackscrew.angle[0])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[0]) - (base.foot_gusset_t[0]) * sind(jackscrew.angle[0])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[0]) + (base.foot_gusset_t[0]) * cosd(jackscrew.angle[0])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[0]) - (base.foot_gusset_t[1]) * sind(jackscrew.angle[0])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[0]) + (base.foot_gusset_t[1]) * cosd(jackscrew.angle[0])
+    - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[0]) - (base.foot_gusset_t[1]) * sind(jackscrew.angle[0])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[0]) + (base.foot_gusset_t[1]) * cosd(jackscrew.angle[0])
+  printed: true
+  material: base.foot_gusset_material
+  print_orientation: base.foot_gusset_print_orientation
+- id: foot_plate_c
+  sketch: s2
+  role: column_foot
+  name: column c foot plate (identical)
+  shape: steel 210 x 210 x 10 on base member C's top, 8 x M8 roll-in T-nuts in the member top slots at +-60, +-90 along (frame_upper.foot_bolts_c); column tube welded on; two printed gussets on it; no floor
+    anchors
+  kind: plate
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.foot_bolts_c
+  - frame_upper.foot_plate_thickness
+  - frame_upper.foot_plate_x
+  - frame_upper.foot_plate_y
+  - frame_upper.radius
+  - jackscrew.angle
+  - profile.slot_offset
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  neighbours:
+  - id: base_member_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: on the member top'
+  - id: frame_upper_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: tube welded on'
+  - id: foot_gusset_l_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: gusset leg on the plate'
+  - id: foot_gusset_r_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: gusset leg on the plate'
+  z_rule:
+    z_min: '0'
+    z_max: frame_upper.foot_plate_thickness
+  plan_poly:
+  - - - (frame_upper.radius - frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[2]) - (0 - frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[2]) + (0 - frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius + frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[2]) - (0 - frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius + frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[2]) + (0 - frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius + frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[2]) - (frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius + frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[2]) + (frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius - frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[2]) - (frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[2]) + (frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[2])
+  replace: true
+  col: c
+  bolts: frame_upper.foot_bolts_c
+- id: foot_gusset_l_c
+  sketch: s2
+  role: base_bracket
+  name: printed column-foot gusset (CF-PC)
+  shape: printed CF-PC gusset on the column c tube -t side face, leg up the tube, leg on the foot plate, web between (base.foot_gusset); envelope 130 x 50 x 100
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.foot_gusset_s
+  - base.foot_gusset_t
+  - base.foot_gusset_height
+  - frame_upper.foot_plate_thickness
+  - jackscrew.angle
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  neighbours:
+  - id: frame_upper_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the tube side face'
+  - id: foot_plate_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the foot plate'
+  z_rule:
+    z_min: frame_upper.foot_plate_thickness
+    z_max: frame_upper.foot_plate_thickness + base.foot_gusset_height
+  plan_poly:
+  - - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[2]) - (0 - base.foot_gusset_t[1]) * sind(jackscrew.angle[2])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[2]) + (0 - base.foot_gusset_t[1]) * cosd(jackscrew.angle[2])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[2]) - (0 - base.foot_gusset_t[1]) * sind(jackscrew.angle[2])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[2]) + (0 - base.foot_gusset_t[1]) * cosd(jackscrew.angle[2])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[2]) - (0 - base.foot_gusset_t[0]) * sind(jackscrew.angle[2])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[2]) + (0 - base.foot_gusset_t[0]) * cosd(jackscrew.angle[2])
+    - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[2]) - (0 - base.foot_gusset_t[0]) * sind(jackscrew.angle[2])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[2]) + (0 - base.foot_gusset_t[0]) * cosd(jackscrew.angle[2])
+  printed: true
+  material: base.foot_gusset_material
+  print_orientation: base.foot_gusset_print_orientation
+- id: foot_gusset_r_c
+  sketch: s2
+  role: base_bracket
+  name: printed column-foot gusset (CF-PC)
+  shape: printed CF-PC gusset on the column c tube +t side face, leg up the tube, leg on the foot plate, web between (base.foot_gusset); envelope 130 x 50 x 100
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.foot_gusset_s
+  - base.foot_gusset_t
+  - base.foot_gusset_height
+  - frame_upper.foot_plate_thickness
+  - jackscrew.angle
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  neighbours:
+  - id: frame_upper_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the tube side face'
+  - id: foot_plate_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the foot plate'
+  z_rule:
+    z_min: frame_upper.foot_plate_thickness
+    z_max: frame_upper.foot_plate_thickness + base.foot_gusset_height
+  plan_poly:
+  - - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[2]) - (base.foot_gusset_t[0]) * sind(jackscrew.angle[2])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[2]) + (base.foot_gusset_t[0]) * cosd(jackscrew.angle[2])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[2]) - (base.foot_gusset_t[0]) * sind(jackscrew.angle[2])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[2]) + (base.foot_gusset_t[0]) * cosd(jackscrew.angle[2])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[2]) - (base.foot_gusset_t[1]) * sind(jackscrew.angle[2])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[2]) + (base.foot_gusset_t[1]) * cosd(jackscrew.angle[2])
+    - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[2]) - (base.foot_gusset_t[1]) * sind(jackscrew.angle[2])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[2]) + (base.foot_gusset_t[1]) * cosd(jackscrew.angle[2])
+  printed: true
+  material: base.foot_gusset_material
+  print_orientation: base.foot_gusset_print_orientation
+- id: stand_node
+  sketch: s2
+  role: stand_node
+  name: stand node pad (bolted)
+  shape: steel pad 120 x 120 x 8 bolted with M6 roll-in T-nuts across the node tops under the drill axis (base.stand_node); the collet stand bolts to it
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.stand_node_size
+  - base.stand_node_tol
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  tol: base.stand_node_tol
+  neighbours:
+  - id: base_member_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 floor contact: bolted on C''s top'
+  - id: base_member_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 floor contact: bolted on A''s top'
+  - id: base_member_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 floor contact: bolted on B''s top'
+  - id: receiver
+    class: N
+    g_min: 0
+    source: 'design 12.4 floor contact: placeholder (Sean): collet stand on the pad'
+  - id: receiver_shoulder
+    class: N
+    g_min: 0
+    source: 'design 12.4 floor contact: placeholder (Sean)'
+  z_rule:
+    z_min: '0'
+    z_max: base.stand_node_size[2]
+  plan_poly:
+  - - - 0 - base.stand_node_size[0] / 2
+      - 0 - base.stand_node_size[1] / 2
+    - - base.stand_node_size[0] / 2
+      - 0 - base.stand_node_size[1] / 2
+    - - base.stand_node_size[0] / 2
+      - base.stand_node_size[1] / 2
+    - - 0 - base.stand_node_size[0] / 2
+      - base.stand_node_size[1] / 2
 - id: node_bracket_obtuse_a
   sketch: s2
   role: base_bracket
@@ -1744,7 +2291,7 @@ rows:
   label: null
   sense: []
   revision: '12.4'
-  source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py); R2-7 node wedge'
   status: DECLARED
   neighbours:
   - id: base_member_c
@@ -1755,7 +2302,9 @@ rows:
     class: C
     g_min: 0
     source: 'design 12.4 R2: leg on A''s side face'
-  z_rule: *id002
+  z_rule:
+    z_min: shop_floor
+    z_max: '0'
   plan_poly:
   - - - '-30.0'
       - '-17.321'
@@ -1765,7 +2314,7 @@ rows:
       - '32.679'
   printed: true
   material: base.node_bracket_material
-  print_orientation: side face on the bed, 60 height along printer Z
+  print_orientation: base.node_bracket_print_orientation
 - id: node_bracket_acute_a
   sketch: s2
   role: base_bracket
@@ -1784,7 +2333,7 @@ rows:
   label: null
   sense: []
   revision: '12.4'
-  source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py); R2-7 node wedge'
   status: DECLARED
   neighbours:
   - id: base_member_c
@@ -1795,7 +2344,9 @@ rows:
     class: C
     g_min: 0
     source: 'design 12.4 R2: leg on A''s side face'
-  z_rule: *id002
+  z_rule:
+    z_min: shop_floor
+    z_max: '0'
   plan_poly:
   - - - '-30.0'
       - '51.962'
@@ -1805,7 +2356,7 @@ rows:
       - '101.962'
   printed: true
   material: base.node_bracket_material
-  print_orientation: side face on the bed, 60 height along printer Z
+  print_orientation: base.node_bracket_print_orientation
 - id: node_bracket_acute_b
   sketch: s2
   role: base_bracket
@@ -1824,7 +2375,7 @@ rows:
   label: null
   sense: []
   revision: '12.4'
-  source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py); R2-7 node wedge'
   status: DECLARED
   neighbours:
   - id: base_member_c
@@ -1835,7 +2386,9 @@ rows:
     class: C
     g_min: 0
     source: 'design 12.4 R2: leg on B''s side face'
-  z_rule: *id002
+  z_rule:
+    z_min: shop_floor
+    z_max: '0'
   plan_poly:
   - - - '30.0'
       - '51.962'
@@ -1845,7 +2398,7 @@ rows:
       - '101.962'
   printed: true
   material: base.node_bracket_material
-  print_orientation: side face on the bed, 60 height along printer Z
+  print_orientation: base.node_bracket_print_orientation
 - id: node_bracket_obtuse_b
   sketch: s2
   role: base_bracket
@@ -1864,7 +2417,7 @@ rows:
   label: null
   sense: []
   revision: '12.4'
-  source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py); R2-7 node wedge'
   status: DECLARED
   neighbours:
   - id: base_member_c
@@ -1875,7 +2428,9 @@ rows:
     class: C
     g_min: 0
     source: 'design 12.4 R2: leg on B''s side face'
-  z_rule: *id002
+  z_rule:
+    z_min: shop_floor
+    z_max: '0'
   plan_poly:
   - - - '30.0'
       - '-17.321'
@@ -1885,376 +2440,7 @@ rows:
       - '32.679'
   printed: true
   material: base.node_bracket_material
-  print_orientation: side face on the bed, 60 height along printer Z
-- id: foot_plate_a
-  sketch: s2
-  role: foot_plate
-  name: column a foot plate (R2-7, identical)
-  shape: steel 210 x 210 x 10 on the base member top, 8 x M8 in the member top slots at +-60, +-90 along; column tube welded on; anchors at the corners
-  kind: plate
-  axis: null
-  projection: rectangle
-  keys:
-  - frame_upper.radius
-  - frame_upper.foot_plate_x
-  - frame_upper.foot_plate_y
-  - frame_upper.foot_plate_thickness
-  - jackscrew.angle
-  moves: false
-  chain:
-  - lateral
-  label: null
-  sense: []
-  revision: '12.4'
-  source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
-  status: DECLARED
-  neighbours:
-  - id: base_member_a
-    class: C
-    g_min: 0
-    source: 'design 12.4 R2: on the member top'
-  - id: frame_upper_a
-    class: C
-    g_min: 0
-    source: 'design 12.4 R2: tube welded on'
-  - id: foot_anchor_a
-    class: C
-    g_min: 0
-    source: 'design 12.4 R2: anchors under the corners'
-  z_rule:
-    z_min: '0'
-    z_max: frame_upper.foot_plate_thickness
-  plan_poly:
-  - - - (frame_upper.radius - frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[1]) - (0 - frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[1])
-      - (frame_upper.radius - frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[1]) + (0 - frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[1])
-    - - (frame_upper.radius + frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[1]) - (0 - frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[1])
-      - (frame_upper.radius + frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[1]) + (0 - frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[1])
-    - - (frame_upper.radius + frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[1]) - (frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[1])
-      - (frame_upper.radius + frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[1]) + (frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[1])
-    - - (frame_upper.radius - frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[1]) - (frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[1])
-      - (frame_upper.radius - frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[1]) + (frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[1])
-  replace: true
-- id: foot_anchor_a
-  sketch: s2
-  role: foot_anchor
-  name: column a floor anchors (4 spacer tubes)
-  shape: four steel spacer tubes D20 (drawn 20 square) under the foot-plate corners, floor to plate underside, M8 floor anchor through each
-  kind: prism
-  axis: null
-  projection: rectangle
-  keys:
-  - frame_upper.radius
-  - frame_upper.foot_anchor_xy
-  - jackscrew.angle
-  moves: false
-  chain:
-  - lateral
-  label: null
-  sense: []
-  revision: '12.4'
-  source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
-  status: DECLARED
-  neighbours:
-  - id: foot_plate_a
-    class: C
-    g_min: 0
-    source: 'design 12.4 R2: under the plate corner'
-  - id: base_member_a
-    class: G
-    g_min: 5.0
-    source: 'design 12.4 R2: spacer beside the member'
-  z_rule: *id002
-  bodies:
-  - part: spacer 0
-    plan_poly:
-    - - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[1]) - ((-1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[1])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[1]) + ((-1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[1])
-      - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[1]) - ((-1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[1])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[1]) + ((-1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[1])
-      - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[1]) - ((-1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[1])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[1]) + ((-1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[1])
-      - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[1]) - ((-1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[1])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[1]) + ((-1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[1])
-    z_rule: *id002
-  - part: spacer 1
-    plan_poly:
-    - - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[1]) - ((1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[1])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[1]) + ((1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[1])
-      - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[1]) - ((1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[1])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[1]) + ((1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[1])
-      - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[1]) - ((1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[1])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[1]) + ((1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[1])
-      - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[1]) - ((1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[1])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[1]) + ((1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[1])
-    z_rule: *id002
-  - part: spacer 2
-    plan_poly:
-    - - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[1]) - ((-1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[1])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[1]) + ((-1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[1])
-      - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[1]) - ((-1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[1])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[1]) + ((-1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[1])
-      - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[1]) - ((-1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[1])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[1]) + ((-1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[1])
-      - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[1]) - ((-1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[1])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[1]) + ((-1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[1])
-    z_rule: *id002
-  - part: spacer 3
-    plan_poly:
-    - - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[1]) - ((1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[1])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[1]) + ((1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[1])
-      - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[1]) - ((1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[1])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[1]) + ((1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[1])
-      - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[1]) - ((1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[1])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[1]) + ((1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[1])
-      - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[1]) - ((1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[1])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[1]) + ((1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[1])
-    z_rule: *id002
-- id: foot_plate_b
-  sketch: s2
-  role: foot_plate
-  name: column b foot plate (R2-7, identical)
-  shape: steel 210 x 210 x 10 on the base member top, 8 x M8 in the member top slots at +-60, +-90 along; column tube welded on; anchors at the corners
-  kind: plate
-  axis: null
-  projection: rectangle
-  keys:
-  - frame_upper.radius
-  - frame_upper.foot_plate_x
-  - frame_upper.foot_plate_y
-  - frame_upper.foot_plate_thickness
-  - jackscrew.angle
-  moves: false
-  chain:
-  - lateral
-  label: null
-  sense: []
-  revision: '12.4'
-  source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
-  status: DECLARED
-  neighbours:
-  - id: base_member_b
-    class: C
-    g_min: 0
-    source: 'design 12.4 R2: on the member top'
-  - id: frame_upper_b
-    class: C
-    g_min: 0
-    source: 'design 12.4 R2: tube welded on'
-  - id: foot_anchor_b
-    class: C
-    g_min: 0
-    source: 'design 12.4 R2: anchors under the corners'
-  z_rule:
-    z_min: '0'
-    z_max: frame_upper.foot_plate_thickness
-  plan_poly:
-  - - - (frame_upper.radius - frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[0]) - (0 - frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[0])
-      - (frame_upper.radius - frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[0]) + (0 - frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[0])
-    - - (frame_upper.radius + frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[0]) - (0 - frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[0])
-      - (frame_upper.radius + frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[0]) + (0 - frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[0])
-    - - (frame_upper.radius + frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[0]) - (frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[0])
-      - (frame_upper.radius + frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[0]) + (frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[0])
-    - - (frame_upper.radius - frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[0]) - (frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[0])
-      - (frame_upper.radius - frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[0]) + (frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[0])
-  replace: true
-- id: foot_anchor_b
-  sketch: s2
-  role: foot_anchor
-  name: column b floor anchors (4 spacer tubes)
-  shape: four steel spacer tubes D20 (drawn 20 square) under the foot-plate corners, floor to plate underside, M8 floor anchor through each
-  kind: prism
-  axis: null
-  projection: rectangle
-  keys:
-  - frame_upper.radius
-  - frame_upper.foot_anchor_xy
-  - jackscrew.angle
-  moves: false
-  chain:
-  - lateral
-  label: null
-  sense: []
-  revision: '12.4'
-  source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
-  status: DECLARED
-  neighbours:
-  - id: foot_plate_b
-    class: C
-    g_min: 0
-    source: 'design 12.4 R2: under the plate corner'
-  - id: base_member_b
-    class: G
-    g_min: 5.0
-    source: 'design 12.4 R2: spacer beside the member'
-  z_rule: *id002
-  bodies:
-  - part: spacer 0
-    plan_poly:
-    - - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[0]) - ((-1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[0])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[0]) + ((-1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[0])
-      - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[0]) - ((-1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[0])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[0]) + ((-1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[0])
-      - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[0]) - ((-1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[0])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[0]) + ((-1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[0])
-      - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[0]) - ((-1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[0])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[0]) + ((-1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[0])
-    z_rule: *id002
-  - part: spacer 1
-    plan_poly:
-    - - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[0]) - ((1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[0])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[0]) + ((1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[0])
-      - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[0]) - ((1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[0])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[0]) + ((1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[0])
-      - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[0]) - ((1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[0])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[0]) + ((1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[0])
-      - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[0]) - ((1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[0])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[0]) + ((1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[0])
-    z_rule: *id002
-  - part: spacer 2
-    plan_poly:
-    - - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[0]) - ((-1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[0])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[0]) + ((-1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[0])
-      - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[0]) - ((-1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[0])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[0]) + ((-1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[0])
-      - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[0]) - ((-1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[0])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[0]) + ((-1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[0])
-      - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[0]) - ((-1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[0])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[0]) + ((-1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[0])
-    z_rule: *id002
-  - part: spacer 3
-    plan_poly:
-    - - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[0]) - ((1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[0])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[0]) + ((1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[0])
-      - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[0]) - ((1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[0])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[0]) + ((1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[0])
-      - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[0]) - ((1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[0])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[0]) + ((1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[0])
-      - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[0]) - ((1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[0])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[0]) + ((1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[0])
-    z_rule: *id002
-- id: foot_plate_c
-  sketch: s2
-  role: foot_plate
-  name: column c foot plate (R2-7, identical)
-  shape: steel 210 x 210 x 10 on the base member top, 8 x M8 in the member top slots at +-60, +-90 along; column tube welded on; anchors at the corners
-  kind: plate
-  axis: null
-  projection: rectangle
-  keys:
-  - frame_upper.radius
-  - frame_upper.foot_plate_x
-  - frame_upper.foot_plate_y
-  - frame_upper.foot_plate_thickness
-  - jackscrew.angle
-  moves: false
-  chain:
-  - lateral
-  label: null
-  sense: []
-  revision: '12.4'
-  source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
-  status: DECLARED
-  neighbours:
-  - id: base_member_c
-    class: C
-    g_min: 0
-    source: 'design 12.4 R2: on the member top'
-  - id: frame_upper_c
-    class: C
-    g_min: 0
-    source: 'design 12.4 R2: tube welded on'
-  - id: foot_anchor_c
-    class: C
-    g_min: 0
-    source: 'design 12.4 R2: anchors under the corners'
-  z_rule:
-    z_min: '0'
-    z_max: frame_upper.foot_plate_thickness
-  plan_poly:
-  - - - (frame_upper.radius - frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[2]) - (0 - frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[2])
-      - (frame_upper.radius - frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[2]) + (0 - frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[2])
-    - - (frame_upper.radius + frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[2]) - (0 - frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[2])
-      - (frame_upper.radius + frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[2]) + (0 - frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[2])
-    - - (frame_upper.radius + frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[2]) - (frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[2])
-      - (frame_upper.radius + frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[2]) + (frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[2])
-    - - (frame_upper.radius - frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[2]) - (frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[2])
-      - (frame_upper.radius - frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[2]) + (frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[2])
-  replace: true
-- id: foot_anchor_c
-  sketch: s2
-  role: foot_anchor
-  name: column c floor anchors (4 spacer tubes)
-  shape: four steel spacer tubes D20 (drawn 20 square) under the foot-plate corners, floor to plate underside, M8 floor anchor through each
-  kind: prism
-  axis: null
-  projection: rectangle
-  keys:
-  - frame_upper.radius
-  - frame_upper.foot_anchor_xy
-  - jackscrew.angle
-  moves: false
-  chain:
-  - lateral
-  label: null
-  sense: []
-  revision: '12.4'
-  source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
-  status: DECLARED
-  neighbours:
-  - id: foot_plate_c
-    class: C
-    g_min: 0
-    source: 'design 12.4 R2: under the plate corner'
-  - id: base_member_c
-    class: G
-    g_min: 5.0
-    source: 'design 12.4 R2: spacer beside the member'
-  z_rule: *id002
-  bodies:
-  - part: spacer 0
-    plan_poly:
-    - - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[2]) - ((-1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[2])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[2]) + ((-1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[2])
-      - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[2]) - ((-1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[2])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[2]) + ((-1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[2])
-      - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[2]) - ((-1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[2])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[2]) + ((-1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[2])
-      - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[2]) - ((-1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[2])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[2]) + ((-1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[2])
-    z_rule: *id002
-  - part: spacer 1
-    plan_poly:
-    - - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[2]) - ((1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[2])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[2]) + ((1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[2])
-      - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[2]) - ((1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[2])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[2]) + ((1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[2])
-      - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[2]) - ((1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[2])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[2]) + ((1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[2])
-      - - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[2]) - ((1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[2])
-        - (frame_upper.radius + (-1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[2]) + ((1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[2])
-    z_rule: *id002
-  - part: spacer 2
-    plan_poly:
-    - - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[2]) - ((-1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[2])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[2]) + ((-1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[2])
-      - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[2]) - ((-1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[2])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[2]) + ((-1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[2])
-      - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[2]) - ((-1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[2])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[2]) + ((-1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[2])
-      - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[2]) - ((-1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[2])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[2]) + ((-1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[2])
-    z_rule: *id002
-  - part: spacer 3
-    plan_poly:
-    - - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[2]) - ((1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[2])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[2]) + ((1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[2])
-      - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[2]) - ((1) * frame_upper.foot_anchor_xy[1] - 10) * sind(jackscrew.angle[2])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[2]) + ((1) * frame_upper.foot_anchor_xy[1] - 10) * cosd(jackscrew.angle[2])
-      - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * cosd(jackscrew.angle[2]) - ((1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[2])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] + 10) * sind(jackscrew.angle[2]) + ((1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[2])
-      - - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * cosd(jackscrew.angle[2]) - ((1) * frame_upper.foot_anchor_xy[1] + 10) * sind(jackscrew.angle[2])
-        - (frame_upper.radius + (1) * frame_upper.foot_anchor_xy[0] - 10) * sind(jackscrew.angle[2]) + ((1) * frame_upper.foot_anchor_xy[1] + 10) * cosd(jackscrew.angle[2])
-    z_rule: *id002
+  print_orientation: base.node_bracket_print_orientation
 delete:
 - id: ring_ear_a
   reason: superseded, Detail 12.4 R2
@@ -2287,12 +2473,12 @@ delete:
 - id: stab_top_c
   reason: superseded, Detail 12.4 R2
 - id: base_frame
-  reason: superseded, Detail 12.4 R2-7
+  reason: superseded, Detail 12.4 R2
 - id: receiver_seat
-  reason: superseded, Design Notes 28
+  reason: deleted, Design Notes 28
 - id: receiver_seat_angle_px
-  reason: superseded, Design Notes 28
+  reason: deleted, Design Notes 28
 - id: receiver_seat_angle_nx
-  reason: superseded, Design Notes 28
+  reason: deleted, Design Notes 28
 - id: receiver_spigot
-  reason: superseded, Design Notes 28
+  reason: deleted, Design Notes 28

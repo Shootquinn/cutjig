@@ -8,6 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 OUT7 = HERE / "out_run7"
+OUT_R1 = HERE / "out_r1"   # 12.4: R1 build (08a1b2c) for the change table
 sys.path.insert(0, str(HERE))
 import s3d_plan as SP  # noqa: E402
 POSES = ("load", "start", "capture_end", "park", "top_stop")
@@ -42,8 +43,17 @@ OWNER = {   # geometry findings: who acts (Manager close 12.2; Step 12.3)
 DELETED_EXTRA = ("node_block_30", "node_block_150", "node_block_270")   # R1 gate item 4, deleted through design rows
 
 
+SEAN_PLACE = ("receiver", "collet", "holder", "loadcell_box")   # 12.4 rulings (a), (b): placeholders stay; findings are Sean's
+BASE_NEW = ("base_member_", "stand_node", "node_bracket_", "foot_gusset_", "foot_plate_")
+
+
 def owner_note(pair, r):
     """'Owner: ...' clause for a finding row."""
+    if any(p in SEAN_PLACE for p in pair) and any(p.startswith(BASE_NEW) for p in pair):
+        return ("Owner: Sean (placeholder finding, 12.4 rulings (a) and (b): the receiver / collet / holder / load-cell placeholders "
+                "stay where they are; the receiver and collet re-seat on the stand node pad is Sean's redesign)")
+    if "park_pin_lug" in pair:
+        return "Owner: Quinn (12.4 design; park-pin lug web and leg re-laid around top_bracket_a)"
     if tuple(pair) in OWNER:
         return "Owner: " + OWNER[tuple(pair)]
     if r.get("boolean_error"):
@@ -54,7 +64,7 @@ def owner_note(pair, r):
         return "Owner: Quinn (12.3 design; ASSUMED seat-angle envelope)"
     if r.get("tag") == "build_artefact":
         return "Owner: Quinn (3D model stand-in form; no design action)"
-    return "Owner: Quinn (12.3 rebuild; to triage)"
+    return "Owner: Quinn (12.4 rebuild; to triage)"
 CROSS_NOTE = ("All 16 rows (80 pose rows) are Step 7 models against S1 r16 rows. receiver radial -20.0: S1 row includes the D200 "
               "shoulder (receiver_shoulder), Step 7 receiver has none; receiver z_min -12.0: Step 7 receiver includes the spigot (G1). "
               "holder radial +4.16, z_max +6.0: Step 7 holder envelope with its collar (G3). collet radial -0.30: Step 7 clamped Kd1 "
@@ -124,7 +134,13 @@ def main():
     nb = sum(len(c["rows"]) for c in clash.values())
     sep = sum(c["separated_count"] for c in clash.values())
     errs = sum(1 for _, r in fnd if r["boolean_error"])
-    L = ["# Step 12.3 clash report: 3D sketch assembly (S1 r16, S2 r16, S3 r14, S4 r8, S6 r7, 12.3 overlay and design rows)", "",
+    o14, d14 = man.get("overlay_12_4") or {}, man.get("design_12_4") or {}
+    L = ["# Step 12.4 clash report: 3D sketch assembly, Revision R2 (S1 r16, S2 r16, S3 r14, S4 r8, S6 r7, 12.3 and 12.4 layers)", "",
+         f"Step 12.4 layer: `{o14.get('path')}` (sha256 `{str(o14.get('sha256'))[:12]}`, {len(o14.get('keys_changed') or [])} keys changed against "
+         f"params + proposed + 12.3) and `{d14.get('path')}` (sha256 `{str(d14.get('sha256'))[:12]}`). R2: rails on the inboard face in two runs per "
+         "column at R 290, printed CF-PC top and bottom brackets, the 600 drop brackets deleted (superseded, Detail 12.4 R2), the receiver seat "
+         "deleted (Design Notes 28), base: the R2-7 30-6060 star with printed CF-PC node wedges, printed foot gussets and a bolted stand node pad, "
+         "standing on the floor under its own weight (Rerun: floor contact, 2026-12-07); no floor anchors.", "",
          f"Step 12.3 layer: `{man['overlay_12_3']['path']}` (sha256 `{man['overlay_12_3']['sha256'][:12]}`, {len(man['overlay_12_3']['keys_changed'])} keys changed "
          f"against params + proposed) and `{man['design_12_3']['path']}` (sha256 `{man['design_12_3']['sha256'][:12]}`). Deleted: base_plate, gear_guard_1 to _3 "
          "(Design Notes 26), the six hanger struts (superseded, Detail 12.3 R1) and node_block_30 / _150 / _270 (R1 gate item 4). "
@@ -195,7 +211,7 @@ def main():
         ps = "all" if len(e["poses"]) == 5 else ", ".join(e["poses"])
         L.append(f"| {pair[0]} / {pair[1]} | {ps} | {fmt(r['volume'], 1)} | {fmt(r['penetration_t'], 3)} | {fmt(r['dist'], 3)} | {loc(r)} | "
                  + ", ".join(f"{v}:{c}" for v, c in r["views"]) + " |")
-    L += changes_section(sols)
+    L += changes_section_r1(sols)
     L += ["", "## Cross-sketch table", "",
           f"Rows of one id in two specs differing by more than 0.01 mm: {sum(1 for r in cross if not r['field'].startswith('step7'))}. "
           "Step 7 models against their S1 r16 rows, differences above 0.05 mm (delta = Step 7 - S1):", "",
@@ -267,10 +283,12 @@ PLACE = {   # T12.3-5: id -> (what it is, owner, proposed step); rotated copies 
                       "other developer (iris), via Quinn", "iris design handoff; replace the envelope with the iris model"),
     "spider_joint_envelope": ("ASSUMED envelope for the spider-to-inner-barrel joint (disc to the barrel socket floor)",
                               "other developer (spider joint), via Quinn", "spider joint design handoff"),
-    "receiver": ("Step 7 receiver model (no D200 shoulder; spigot included) against its S1 row; cross-sketch rows", "Quinn (Step 7 models)", "Step 8 part models: add the shoulder, re-place"),
-    "holder": ("Step 7 Kd1 holder model (carries the collar) against its S1 row", "Quinn (Step 7 models)", "Step 8 part models"),
+    "receiver": ("Step 7 receiver model (no D200 shoulder; spigot included), left where it was (12.4 ruling (a)); it enters base member C, A, B and the "
+                 "stand node pad (z_S 48 to 68): placeholder finding", "Sean (receiver / collet redesign on the stand node, Design Notes 28)",
+                 "Sean re-seats the receiver and collet on the stand node pad"),
+    "holder": ("Step 7 Kd1 holder model (carries the collar) against its S1 row, left where it was (12.4 ruling (a))", "Sean (holder with the receiver redesign)", "Sean's receiver / collet redesign"),
     "wingnut": ("Step 7 wing nut model (span 190.28 vs S1 230.00)", "Quinn (Step 7 models); Sean says which governs", "Step 8 part models"),
-    "collet": ("Step 7 clamped Kd1 collet model (radius -0.30 vs S1)", "Quinn (Step 7 models)", "Step 8 part models"),
+    "collet": ("Step 7 clamped Kd1 collet model (radius -0.30 vs S1), left where it was (12.4 ruling (a))", "Sean (receiver / collet redesign, Design Notes 28)", "Sean's receiver / collet redesign"),
     "core_750": ("0.75 m core as a depth-only containment cylinder (rule 2 (d))", "Quinn (3D model form)", "none needed: process item, not a part"),
     "ring": ("ring as a depth-only containment cylinder (rule 2 (d)): no bore, lobes or ears in the form; three link holes at r 150, link.angle, "
              "M8 tapped blind from the underside with an M8 helical-coil insert, not through (L5; was D9 clearance)",
@@ -290,19 +308,17 @@ PLACE = {   # T12.3-5: id -> (what it is, owner, proposed step); rotated copies 
                                "Quinn (12.3 design); Sean draws the seat in S2/S4", "sketch revision by Sean"),
 }
 PLACE_EXTRA = [
-    ("`stab_ear_a` `stab_ear_b` `stab_ear_c`", "two-blade radial flexure under each ear root (0.5 x 20 spring steel) not drawn; ear drawn as solid plate. "
-     "Root M6 pattern inside r 104 to 160; root corner at (s 90, t 40) trimmed to r >= 100; 529 mm2 overhangs the stabilizer OD (L7). "
-     "Blades in t-z planes, free along the column radial s (jackscrew.angle[j]); blade free length and clamp height not in the ear z_rule (post 580.7 assumes zero) (L8)",
-     "Quinn (12.3 design)", "detail CAD of the stabilizer bracket after the handoff"),
-    ("`stab_post_a` `stab_post_b` `stab_post_c` `stab_top_a` `stab_top_b` `stab_top_c`",
-     "SHS 50 x 50 x 3 drawn as solid 50 x 50 prisms; L40 cleats and M6 sets not drawn (T8). L40 x 40 x 4 cleats on the +-s faces of the post; "
-     "none on the inboard t 125 face (10.04 to descent_arm) (L9)", "Quinn (12.3 design)", "detail CAD of the stabilizer bracket after the handoff"),
-    ("`receiver_seat`", "the two 30 x 30 x 3 hanger angles drawn as ASSUMED envelopes (receiver_seat_angle_px / _nx); 4 x M6 into the support slots and 4 x M5 shoulder holes not drawn",
-     "Quinn (12.3 design); Sean draws the seat in S2/S4", "sketch revision by Sean"),
-    ("`stab_carriage_a` `stab_carriage_b` `stab_carriage_c`", "HGH15CA blocks drawn as 61.4 boxes over the rail (catalogue length; kit listing 41.4); ninth block to buy",
+    ("`stab_carriage_a` `stab_carriage_b` `stab_carriage_c`", "two HGH15CA blocks per carriage drawn as one 122.8 box over the lower rail run (catalogue length)",
      "Quinn (measure on arrival)", "assembly: measure the kit blocks"),
+    ("`loadcell_box`", "load-cell box left where it was (12.4 ruling (b)); it lost its seat on the R1 rail and no base member lies under it", "Sean (load-cell seat)",
+     "Sean re-seats the load-cell box"),
     ("`descent_arm` `descent_arm_b` `descent_arm_c` `descent_stop_post` `descent_stop_post_b` `descent_stop_post_c`",
-     "re-tied in the 12.3 design layer only (arm under the cut rail, posts up to the raised pads)", "Sean (S1/S2/S6 rows)", "sketch revision by Sean"),
+     "12.3 rows with z re-tied to descent.arm_z in the 12.4 layer (arm rides with the lift stack)", "Sean (S1/S2/S6 rows)", "sketch revision by Sean"),
+    ("`foot_gusset_l_a` `foot_gusset_r_a` `foot_gusset_l_b` `foot_gusset_r_b` `foot_gusset_l_c` `foot_gusset_r_c`",
+     "printed CF-PC foot gussets drawn as their 130 x 50 x 100 envelopes (web and legs not drawn; M8 bolts not drawn)", "Quinn (12.4 design)", "detail CAD after the handoff"),
+    ("`base_member_a` `base_member_b` `base_member_c`", "30-6060 drawn as solid 60 x 60 bars (no slots); T-nuts not drawn", "Quinn (12.4 design)", "detail CAD after the handoff"),
+    ("`node_bracket_acute_a` `node_bracket_obtuse_a` `node_bracket_acute_b` `node_bracket_obtuse_b`",
+     "printed CF-PC node wedges drawn as solid wedge envelopes (hollow 5 mm walls and web not drawn; M6 T-nuts not drawn)", "Quinn (12.4 design)", "detail CAD after the handoff"),
 ]
 NOT_DRAWN = [   # T1: hazards, no solid; kept out of the Placeholders table (whose header reads "every solid")
     ("`gear_guard_1` `gear_guard_2` `gear_guard_3`", "mesh pinch points unguarded after the guard deletion; no drive-enable interlock",
@@ -320,7 +336,7 @@ def write_placeholders(sols):
             src = sols[p].get(base, s)
             if s["form"] in ("assumed_envelope", "base_part") or s.get("simplification") or src.get("simplification"):
                 want.setdefault(base, set()).add(i)
-    L = ["# Step 12.3 placeholders", "",
+    L = ["# Step 12.4 placeholders", "",
          "Every solid that is an ASSUMED envelope, a Step 7 base part or a declared simplification (rotated copies listed with their c row), "
          "plus the 12.3 items not drawn. List only; no design here (Detail 12.3 item 5).", "",
          "## Placeholders", "", "| Id | What it is | Owner | Proposed step |", "|---|---|---|---|"]
@@ -373,6 +389,52 @@ def change_note(pair, change, poses, o, n, new_ids, design_ids):
     side = "moved inside" if change == "added" else "moved outside"
     return (f"{why}; the pair {side} the 10 mm prefilter" + (f", verdict {n['verdict']}" if n else f" (run 7 {o['verdict']})")
             + ". Owner: " + ("Sean (descent / rail rows)" if sean else "Quinn (12.3 rebuild; no action)"))
+
+
+def change_note_r1(pair, change, o, n, new_ids):
+    dead = [x for x in pair if x in SP.DELETE or x in DELETED_EXTRA]
+    if dead:
+        return "; ".join(f"{x} {SP.DELETE.get(x, 'deleted')}" for x in dead) + ": pair gone. Owner: Quinn (12.4 deletion; no action)"
+    new = [x for x in pair if x in new_ids]
+    verdict = f", verdict {n['verdict']}" if n else (f" (R1 {o['verdict']})" if o else "")
+    if new:
+        own = owner_note(pair, n) if n and n.get("verdict") == "finding" else "Owner: Quinn (12.4 design)"
+        return f"new or re-laid 12.4 part {', '.join(new)}{verdict}. {own}"
+    if change == "changed":
+        what = "; ".join(f"{f} {o.get(f)} -> {n.get(f)}" for f in ("class", "verdict", "tag") if o.get(f) != n.get(f))
+        return f"{what}: R 290 / rail / travel geometry (Detail 12.4 R2). " + (owner_note(pair, n) if n["verdict"] == "finding" else "Owner: Quinn (12.4 rebuild; no action)")
+    side = "moved inside" if change == "added" else "moved outside"
+    return (f"R2 geometry (R 290, travel 625, stack +79.44): the pair {side} the 10 mm prefilter{verdict}. "
+            + (owner_note(pair, n) if n and n["verdict"] == "finding" else "Owner: Quinn (12.4 rebuild; no action)"))
+
+
+def changes_section_r1(sols):
+    """Pairs added, removed, or changed in class, verdict or tag against out_r1/ (T12.4-9), collapsed over poses."""
+    if not OUT_R1.is_dir():
+        return ["", "## Changes from R1", "", "out_r1/ missing."]
+    old = {p: {tuple(sorted(r["pair"])): r for r in json.loads((OUT_R1 / f"clash_{p}.json").read_text(encoding="utf-8"))["rows"]} for p in POSES}
+    new = {p: {tuple(sorted(r["pair"])): r for r in j(f"clash_{p}.json")["rows"]} for p in POSES}
+    new_ids = {i for p in POSES for i, s in sols[p].items() if s.get("revision") == "12.4"}
+    g = {}
+    for p in POSES:
+        for k in old[p].keys() - new[p].keys():
+            g.setdefault((k, "removed"), []).append(p)
+        for k in new[p].keys() - old[p].keys():
+            g.setdefault((k, "added"), []).append(p)
+        for k in old[p].keys() & new[p].keys():
+            if any(old[p][k].get(f) != new[p][k].get(f) for f in ("class", "verdict", "tag")):
+                g.setdefault((k, "changed"), []).append(p)
+    rows = sorted(((ch, k, ps) for (k, ch), ps in g.items()), key=lambda x: ({"removed": 0, "changed": 1, "added": 2}[x[0]], x[1]))
+    cnt = {c: sum(1 for x in rows if x[0] == c) for c in ("removed", "changed", "added")}
+    out = ["", "## Changes from R1", "",
+           f"Pairs against `out_r1/` (R1 build, 08a1b2c), per pose, collapsed over poses: {cnt['removed']} removed, {cnt['changed']} changed in "
+           f"class, verdict or tag, {cnt['added']} added. R1 and Rebuild give class, verdict, tag and distance at the first listed pose.", "",
+           "| Poses | Pair | Change | R1 | Rebuild | Note |", "|---|---|---|---|---|---|"]
+    for ch, k, ps in rows:
+        o, n = old[ps[0]].get(k), new[ps[0]].get(k)
+        pz = "all" if len(ps) == 5 else ", ".join(ps)
+        out.append(f"| {pz} | {k[0]} / {k[1]} | {ch} | {_summ(o)} | {_summ(n)} | {change_note_r1(k, ch, o, n, new_ids)} |")
+    return out
 
 
 def changes_section(sols):

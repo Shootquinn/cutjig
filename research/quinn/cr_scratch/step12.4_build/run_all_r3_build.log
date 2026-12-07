@@ -1,0 +1,87 @@
+2026-12-07 04:07:44 RUN_ALL START pid 5858 mode full
+rows 45 delete 20
+printed world bbox (x, y, z): {'top_bracket_a': (96.1, 124.4, 80.4), 'bottom_bracket_a': (152.4, 156.9, 295.7), 'top_bracket_b': (96.1, 124.4, 80.4), 'bottom_bracket_b': (152.4, 156.9, 295.7), 'top_bracket_c': (119.4, 42.0, 80.4), 'bottom_bracket_c': (119.4, 107.0, 295.7), 'foot_gusset_l_a': (137.6, 108.3, 100.0), 'foot_gusset_r_a': (137.6, 108.3, 100.0), 'foot_gusset_l_b': (137.6, 108.3, 100.0), 'foot_gusset_r_b': (137.6, 108.3, 100.0), 'foot_gusset_l_c': (50.0, 130.0, 100.0), 'foot_gusset_r_c': (50.0, 130.0, 100.0), 'node_bracket_obtuse_a': (86.6, 150.0, 60.0), 'node_bracket_acute_a': (86.6, 100.0, 60.0), 'node_bracket_acute_b': (86.6, 100.0, 60.0), 'node_bracket_obtuse_b': (86.6, 150.0, 60.0)}
+2026-12-07 04:07:46 make_layer exit 0 (expect 0)
+2026-12-07 04:07:47 BUILD START control=None poses=capture_end stages=solids,clash
+2026-12-07 04:07:50 T3D-0 gate ok (1850 keys)
+2026-12-07 04:07:51 plan: 260 ids, 82 not modelled, 196 solids at load, 0 cross rows (4.3s)
+2026-12-07 04:08:12 freecadcmd exit 0 in 20.8s
+2026-12-07 04:08:12 SKETCH3D BUILD COMPLETE (25.1s)
+2026-12-07 04:08:12 smoke capture_end exit 0 (expect 0)
+2026-12-07 04:08:12 BUILD START control=None poses=None stages=None
+2026-12-07 04:08:16 T3D-0 gate ok (1850 keys)
+2026-12-07 04:08:17 plan: 260 ids, 82 not modelled, 196 solids at load, 0 cross rows (4.7s)
+2026-12-07 04:10:25 freecadcmd exit 0 in 128.0s
+2026-12-07 04:10:25 SKETCH3D BUILD COMPLETE (132.7s)
+2026-12-07 04:10:25 main build exit 0 (expect 0)
+2026-12-07 04:10:26 BUILD START control=keys_read poses=None stages=None
+2026-12-07 04:10:29 T3D-0 INPUT GATE FAILED, build stopped: s4 base.plate_thickness: recorded 12 evaluated 13.0; s3 base.plate_thickness: recorded 12 evaluated 13.0; s6 base.plate_thickness: recorded 12 evaluated 13.0; s2 base.plate_thickness: recorded 12 evaluated 13.0; s1 base.plate_thickness: recorded 12 evaluated 13.0
+2026-12-07 04:10:29 control keys_read exit 2 (expect 2)
+2026-12-07 04:10:29 BUILD START control=drop_row poses=None stages=None
+2026-12-07 04:10:32 T3D-0 gate ok (1850 keys)
+2026-12-07 04:10:33 plan: 260 ids, 82 not modelled, 195 solids at load, 0 cross rows (4.3s)
+2026-12-07 04:10:46 freecadcmd exit 0 in 12.5s
+2026-12-07 04:10:46 SKETCH3D BUILD COMPLETE (16.8s)
+2026-12-07 04:10:46 control drop_row exit 0 (expect 0)
+2026-12-07 04:10:46 BUILD START control=shift_band poses=None stages=None
+2026-12-07 04:10:49 T3D-0 gate ok (1850 keys)
+2026-12-07 04:10:51 plan: 260 ids, 82 not modelled, 196 solids at load, 0 cross rows (4.2s)
+2026-12-07 04:11:03 freecadcmd exit 0 in 12.5s
+2026-12-07 04:11:03 SKETCH3D BUILD COMPLETE (16.7s)
+2026-12-07 04:11:03 control shift_band exit 0 (expect 0)
+2026-12-07 04:11:04 BUILD START control=move_part poses=None stages=None
+2026-12-07 04:11:07 T3D-0 gate ok (1850 keys)
+2026-12-07 04:11:08 plan: 260 ids, 82 not modelled, 196 solids at load, 0 cross rows (4.2s)
+2026-12-07 04:11:27 freecadcmd exit 0 in 19.5s
+2026-12-07 04:11:27 SKETCH3D BUILD COMPLETE (23.7s)
+2026-12-07 04:11:27 control move_part exit 0 (expect 0)
+2026-12-07 04:11:28 BUILD START control=push_c poses=None stages=None
+2026-12-07 04:11:31 T3D-0 gate ok (1850 keys)
+2026-12-07 04:11:32 plan: 260 ids, 82 not modelled, 196 solids at load, 0 cross rows (4.2s)
+2026-12-07 04:11:51 freecadcmd exit 0 in 19.5s
+2026-12-07 04:11:51 SKETCH3D BUILD COMPLETE (23.7s)
+2026-12-07 04:11:51 control push_c exit 0 (expect 0)
+clash_report.md prose words 965
+not_modelled.md prose words 264
+placeholders.md rows 24 prose words 46
+2026-12-07 04:11:52 report exit 0 (expect 0)
+iso_load.png mesh-vs-solids bbox max diff 0.100
+iso_start.png mesh-vs-solids bbox max diff 0.100
+iso_capture_end.png mesh-vs-solids bbox max diff 0.100
+iso_park.png mesh-vs-solids bbox max diff 0.100
+iso_top_stop.png mesh-vs-solids bbox max diff 0.100
+section_screw_c.png
+section_screw_c_x0.png
+section_screw_c_s_c_rail.png
+closeup_top_bracket_a_load.png
+closeup_top_bracket_b_load.png
+closeup_top_bracket_c_load.png
+closeup_bottom_bracket_a_load.png
+closeup_bottom_bracket_b_load.png
+closeup_bottom_bracket_c_load.png
+closeup_foot_gusset_c.png
+plan_base.png
+2026-12-07 04:12:05 render exit 0 (expect 0)
+Traceback (most recent call last):
+  File "C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig\research\quinn\cr_scratch\step12.4_build\docx_data.py", line 72, in <module>
+    "geometry": geom, "least": least, "stiff": fb["paths"], "evidence": fb0["evidence_R2_7"], "uplift": fb["uplift"], "uplift_worst": fb["worst"], "ballast": fb["ballast_kg"],
+                                                                                                        ~~^^^^^^^^^^
+KeyError: 'uplift'
+2026-12-07 04:12:06 docx_data exit 1 (expect 0)
+C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig\research\quinn\cr_scratch\step12.4_build\make_docx.js:172
+  ["node_bracket_acute / obtuse_a / b", D.obb.node_bracket_acute_a.join(" x ") + " / " + D.obb.node_bracket_obtuse_a.join(" x "), "side face on the bed, 60 height along printer Z"],
+                                                                   ^
+
+TypeError: Cannot read properties of undefined (reading 'join')
+    at Object.<anonymous> (C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig\research\quinn\cr_scratch\step12.4_build\make_docx.js:172:68)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object..js (node:internal/modules/cjs/loader:2108:10)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v26.13.0
+2026-12-07 04:12:06 docx exit 1 (expect 0)
+2026-12-07 04:12:06 RUN_ALL COMPLETE FAIL=2

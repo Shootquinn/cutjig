@@ -1,0 +1,9 @@
+R2-7 STAR, 30-6060, no anchors: ring nom (np.float64(0.0084), 'top_stop') ; same with rigid node joints (np.float64(0.0318), 'top_stop')
+SHS 60x60x5: A 1100 I 5.592e+05 J 8.319e+05; foot flange 1.991e+05 N/mm per side, k_foot 1.814e+09 N mm/rad
+ring nom (np.float64(0.1952), 'top_stop', {'load': np.float64(0.196), 'start': np.float64(0.2171), 'capture_end': np.float64(0.373), 'park': np.float64(0.196), 'top_stop': np.float64(0.1952)})
+ring lo (np.float64(0.1726), 'top_stop', {'load': np.float64(0.1732), 'start': np.float64(0.1909), 'capture_end': np.float64(0.3152), 'park': np.float64(0.1732), 'top_stop': np.float64(0.1726)})
+stab nom (np.float64(0.3518), 'top_stop', {'load': np.float64(0.3539), 'start': np.float64(0.4136), 'capture_end': np.float64(0.843), 'park': np.float64(0.3539), 'top_stop': np.float64(0.3518)})
+stab lo (np.float64(0.2717), 'top_stop', {'load': np.float64(0.273), 'start': np.float64(0.3103), 'capture_end': np.float64(0.5312), 'park': np.float64(0.273), 'top_stop': np.float64(0.2717)})
+low band >= 0.143 on both paths: True
+with 30x30 closing ties a-b-c (k_tie 8922 N/mm): ring nom 0.1954 vs 0.1952
+patched overlay_keys_R2.yaml design_rows_R2.yaml 43 rows

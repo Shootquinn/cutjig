@@ -1,0 +1,1039 @@
+{
+ "head": "572efdd",
+ "freecad": "1.1.4",
+ "solids": {
+  "load": 196,
+  "start": 196,
+  "capture_end": 196,
+  "park": 195,
+  "top_stop": 195
+ },
+ "keys_changed": 131,
+ "findings_rows": 347,
+ "findings_distinct": 70,
+ "by_tag": {
+  "build_artefact": 58,
+  "geometry": 12
+ },
+ "changes": {
+  "removed": 115,
+  "changed": 0,
+  "added": 207
+ },
+ "geometry": [
+  {
+   "n": "G1",
+   "pair": "drill_flange / v_insert",
+   "class": "C",
+   "poses": "all",
+   "vol": 126896.8,
+   "t": 4.102,
+   "dist": 0.0,
+   "loc": [
+    0,
+    0,
+    1819
+   ],
+   "owner": "Sean (S3 drill_flange section)"
+  },
+  {
+   "n": "G2",
+   "pair": "base_member_c / receiver",
+   "class": "F",
+   "poses": "all",
+   "vol": 60825.0,
+   "t": 7.832,
+   "dist": 0.0,
+   "loc": [
+    0,
+    0,
+    54
+   ],
+   "owner": "Sean (placeholder finding, 12.4 rulings (a) and (b): the receiver / collet / holder / load-cell placeholders stay where they are; the receiver and collet re-seat on the stand node pad is Sean's redesign)"
+  },
+  {
+   "n": "G3",
+   "pair": "collar / holder",
+   "class": "C",
+   "poses": "all",
+   "vol": 51607.8,
+   "t": 4.558,
+   "dist": 0.0,
+   "loc": [
+    0,
+    0,
+    205
+   ],
+   "owner": "Quinn (model source, no design action)"
+  },
+  {
+   "n": "G4",
+   "pair": "node_bracket_obtuse_b / receiver",
+   "class": "F",
+   "poses": "all",
+   "vol": 29905.8,
+   "t": 7.877,
+   "dist": 0.0,
+   "loc": [
+    55,
+    -32,
+    54
+   ],
+   "owner": "Sean (placeholder finding, 12.4 rulings (a) and (b): the receiver / collet / holder / load-cell placeholders stay where they are; the receiver and collet re-seat on the stand node pad is Sean's redesign)"
+  },
+  {
+   "n": "G5",
+   "pair": "node_bracket_obtuse_a / receiver",
+   "class": "F",
+   "poses": "all",
+   "vol": 29905.8,
+   "t": 7.877,
+   "dist": 0.0,
+   "loc": [
+    -55,
+    -32,
+    54
+   ],
+   "owner": "Sean (placeholder finding, 12.4 rulings (a) and (b): the receiver / collet / holder / load-cell placeholders stay where they are; the receiver and collet re-seat on the stand node pad is Sean's redesign)"
+  },
+  {
+   "n": "G6",
+   "pair": "base_member_a / receiver",
+   "class": "F",
+   "poses": "all",
+   "vol": 27460.7,
+   "t": 7.888,
+   "dist": 0.0,
+   "loc": [
+    -55,
+    25,
+    54
+   ],
+   "owner": "Sean (placeholder finding, 12.4 rulings (a) and (b): the receiver / collet / holder / load-cell placeholders stay where they are; the receiver and collet re-seat on the stand node pad is Sean's redesign)"
+  },
+  {
+   "n": "G7",
+   "pair": "base_member_b / receiver",
+   "class": "F",
+   "poses": "all",
+   "vol": 27460.7,
+   "t": 7.888,
+   "dist": 0.0,
+   "loc": [
+    55,
+    25,
+    54
+   ],
+   "owner": "Sean (placeholder finding, 12.4 rulings (a) and (b): the receiver / collet / holder / load-cell placeholders stay where they are; the receiver and collet re-seat on the stand node pad is Sean's redesign)"
+  },
+  {
+   "n": "G8",
+   "pair": "node_bracket_acute_a / receiver",
+   "class": "F",
+   "poses": "all",
+   "vol": 2698.4,
+   "t": 4.318,
+   "dist": 0.0,
+   "loc": [
+    -40,
+    63,
+    54
+   ],
+   "owner": "Sean (placeholder finding, 12.4 rulings (a) and (b): the receiver / collet / holder / load-cell placeholders stay where they are; the receiver and collet re-seat on the stand node pad is Sean's redesign)"
+  },
+  {
+   "n": "G9",
+   "pair": "node_bracket_acute_b / receiver",
+   "class": "F",
+   "poses": "all",
+   "vol": 2698.4,
+   "t": 4.318,
+   "dist": 0.0,
+   "loc": [
+    40,
+    63,
+    54
+   ],
+   "owner": "Sean (placeholder finding, 12.4 rulings (a) and (b): the receiver / collet / holder / load-cell placeholders stay where they are; the receiver and collet re-seat on the stand node pad is Sean's redesign)"
+  },
+  {
+   "n": "G10",
+   "pair": "collet / core_seat",
+   "class": "C",
+   "poses": "all",
+   "vol": 2250.3,
+   "t": 1.326,
+   "dist": 0.0,
+   "loc": [
+    0,
+    0,
+    89
+   ],
+   "owner": "Quinn (model source, no design action)"
+  },
+  {
+   "n": "G11",
+   "pair": "washer / wingnut",
+   "class": "C",
+   "poses": "all",
+   "vol": 6.3,
+   "t": 0.172,
+   "dist": 0.0,
+   "loc": [
+    16,
+    0,
+    194
+   ],
+   "owner": "Sean (which stack governs)"
+  },
+  {
+   "n": "G12",
+   "pair": "holder / receiver",
+   "class": "G",
+   "poses": "all",
+   "vol": 0.0,
+   "t": 0.0,
+   "dist": 0.125,
+   "loc": [
+    52,
+    47,
+    97
+   ],
+   "owner": "Sean (g_min or register fit)"
+  }
+ ],
+ "least": {
+  "descent_arm": {
+   "dist": 15.89,
+   "part": "descent_arm_c",
+   "to": "bottom_bracket_c",
+   "pose": "top_stop",
+   "class": "F",
+   "g_min": null,
+   "verdict": "ok"
+  },
+  "rail": {
+   "dist": 0.0,
+   "part": "rail_a",
+   "to": "ring",
+   "pose": "start",
+   "class": "G",
+   "g_min": 10.0,
+   "verdict": "finding"
+  },
+  "base_member": {
+   "dist": 0.0,
+   "part": "base_member_a",
+   "to": "receiver",
+   "pose": "load",
+   "class": "F",
+   "g_min": null,
+   "verdict": "finding"
+  },
+  "foot_gusset": {
+   "dist": 10.0,
+   "part": "foot_gusset_l_a",
+   "to": "base_member_a",
+   "pose": "load",
+   "class": "F",
+   "g_min": null,
+   "verdict": "ok"
+  },
+  "bottom_bracket": {
+   "dist": 10.0,
+   "part": "bottom_bracket_c",
+   "to": "liftmotor_c",
+   "pose": "top_stop",
+   "class": "G",
+   "g_min": 10.0,
+   "verdict": "ok"
+  },
+  "rail_low": {
+   "dist": 13.0,
+   "part": "rail_low_a",
+   "to": "bottom_bracket_a",
+   "pose": "load",
+   "class": "F",
+   "g_min": null,
+   "verdict": "ok"
+  },
+  "carriage": {
+   "dist": 4.3,
+   "part": "carriage_a",
+   "to": "frame_upper_a",
+   "pose": "load",
+   "class": "G",
+   "g_min": 4.3,
+   "verdict": "ok"
+  },
+  "descent_stop_post": {
+   "dist": 10.11,
+   "part": "descent_stop_post_b",
+   "to": "top_bracket_b",
+   "pose": "capture_end",
+   "class": "F",
+   "g_min": null,
+   "verdict": "ok"
+  },
+  "foot_plate": {
+   "dist": 33.04,
+   "part": "foot_plate_b",
+   "to": "node_bracket_acute_b",
+   "pose": "top_stop",
+   "class": "F",
+   "g_min": null,
+   "verdict": "ok"
+  },
+  "node_bracket": {
+   "dist": 0.0,
+   "part": "node_bracket_acute_a",
+   "to": "receiver",
+   "pose": "load",
+   "class": "F",
+   "g_min": null,
+   "verdict": "finding"
+  },
+  "park_pin_lug": {
+   "dist": 10.0,
+   "part": "park_pin_lug",
+   "to": "frame_upper_a",
+   "pose": "load",
+   "class": "G",
+   "g_min": 10.0,
+   "verdict": "ok"
+  },
+  "stab_carriage": {
+   "dist": 4.3,
+   "part": "stab_carriage_a",
+   "to": "frame_upper_a",
+   "pose": "load",
+   "class": "G",
+   "g_min": 4.3,
+   "verdict": "ok"
+  },
+  "top_bracket": {
+   "dist": 10.0,
+   "part": "top_bracket_b",
+   "to": "screw_b",
+   "pose": "top_stop",
+   "class": "G",
+   "g_min": 10.0,
+   "verdict": "ok"
+  },
+  "stand_node": {
+   "dist": 0.0,
+   "part": "stand_node",
+   "to": "node_bracket_acute_a",
+   "pose": "load",
+   "class": "F",
+   "g_min": null,
+   "verdict": "ok"
+  }
+ },
+ "stiff": {
+  "ring_nom": [
+   0.1738,
+   "top_stop",
+   {
+    "load": 0.1742,
+    "start": 0.1855,
+    "capture_end": 0.2652,
+    "park": 0.1742,
+    "top_stop": 0.1738
+   }
+  ],
+  "ring_lo": [
+   0.1535,
+   "top_stop",
+   {
+    "load": 0.1538,
+    "start": 0.1647,
+    "capture_end": 0.2378,
+    "park": 0.1538,
+    "top_stop": 0.1535
+   }
+  ],
+  "stab_nom": [
+   0.2504,
+   "top_stop",
+   {
+    "load": 0.2515,
+    "start": 0.2853,
+    "capture_end": 0.5888,
+    "park": 0.2515,
+    "top_stop": 0.2504
+   }
+  ],
+  "stab_lo": [
+   0.2092,
+   "top_stop",
+   {
+    "load": 0.21,
+    "start": 0.2346,
+    "capture_end": 0.4208,
+    "park": 0.21,
+    "top_stop": 0.2092
+   }
+  ]
+ },
+ "evidence": {
+  "star_6060_printed_nodes": [
+   0.0084,
+   "top_stop"
+  ],
+  "star_6060_rigid_nodes": [
+   0.0318,
+   "top_stop"
+  ]
+ },
+ "least_foot": {
+  "case": [
+   "ring",
+   "nom",
+   "top_stop"
+  ],
+  "least_foot_N": 31.556325230644493,
+  "least_foot": "b",
+  "least_foot_theta": 210,
+  "foot_lifts": false
+ },
+ "ballast": 0.0,
+ "slipping": [
+  "a",
+  "b",
+  "c"
+ ],
+ "mass": 132.78638068,
+ "linear": {
+  "ring": 0.21164661133832954,
+  "stab": 0.26842177392128974
+ },
+ "obb": {
+  "bottom_bracket_a": [
+   107.0,
+   119.4,
+   295.7
+  ],
+  "bottom_bracket_b": [
+   107.0,
+   119.4,
+   295.7
+  ],
+  "bottom_bracket_c": [
+   119.4,
+   107.0,
+   295.7
+  ],
+  "foot_gusset_l_a": [
+   130.0,
+   50.0,
+   100.0
+  ],
+  "foot_gusset_l_b": [
+   130.0,
+   50.0,
+   100.0
+  ],
+  "foot_gusset_l_c": [
+   50.0,
+   130.0,
+   100.0
+  ],
+  "foot_gusset_r_a": [
+   130.0,
+   50.0,
+   100.0
+  ],
+  "foot_gusset_r_b": [
+   130.0,
+   50.0,
+   100.0
+  ],
+  "foot_gusset_r_c": [
+   50.0,
+   130.0,
+   100.0
+  ],
+  "node_bracket_acute_a": [
+   100.0,
+   86.6,
+   60.0
+  ],
+  "node_bracket_acute_b": [
+   100.0,
+   86.6,
+   60.0
+  ],
+  "node_bracket_obtuse_a": [
+   173.2,
+   50.0,
+   60.0
+  ],
+  "node_bracket_obtuse_b": [
+   173.2,
+   50.0,
+   60.0
+  ],
+  "top_bracket_a": [
+   119.4,
+   42.0,
+   80.4
+  ],
+  "top_bracket_b": [
+   119.4,
+   42.0,
+   80.4
+  ],
+  "top_bracket_c": [
+   119.4,
+   42.0,
+   80.4
+  ]
+ },
+ "sean": [
+  [
+   "`base.floor_contact`",
+   "absent",
+   "the jig stands on the floor: the bottom face of each base...",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.foot_gusset`",
+   "absent",
+   "two printed CF-PC gussets per column, one on each side fa...",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.foot_gusset_height`",
+   "absent",
+   "100.0",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.foot_gusset_material`",
+   "absent",
+   "printed.material",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.foot_gusset_print_orientation`",
+   "absent",
+   "web face on the bed: the 100 tall leg and the 130 long le...",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.foot_gusset_s`",
+   "absent",
+   "[260.0, 390.0]",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.foot_gusset_t`",
+   "absent",
+   "[30.0, 80.0]",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.footprint_tip_edge`",
+   "absent",
+   "190.0",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.layout`",
+   "absent",
+   "star: member C (30-6060) along column c's radial from bas...",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.member_end_r`",
+   "absent",
+   "395.0",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.node_bracket_leg`",
+   "absent",
+   "100.0",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.node_bracket_material`",
+   "absent",
+   "printed.material",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.node_bracket_print_orientation`",
+   "absent",
+   "side face on the bed: the 60 member height along printer ...",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.node_brackets`",
+   "absent",
+   "four printed CF-PC wedge brackets, one in each acute (60 ...",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.node_member_back`",
+   "absent",
+   "164.961524",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.spare_extrusion`",
+   "absent",
+   "not used: the 30-6060 star on the floor meets 0.143 at th...",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.stand_node`",
+   "absent",
+   "member C top face under the drill axis: steel pad base.st...",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.stand_node_size`",
+   "absent",
+   "[120.0, 120.0, 8.0]",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.stand_node_tol`",
+   "absent",
+   "1.0",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`base.uplift_check`",
+   "absent",
+   "least foot load 31.6 N (foot b, ring path, top_stop, side...",
+   "base layout (R2-7, Amendment: free-standing)",
+   "Sean"
+  ],
+  [
+   "`descent.arm_z`",
+   "absent",
+   "1034.48",
+   "descent arm rides with the stack (3g)",
+   "Sean"
+  ],
+  [
+   "`frame_upper.foot`",
+   "members a, b (theta 150, 30) on foot plates frame_upper.f...",
+   "all three columns on identical feet on their base member'...",
+   "column / foot geometry (R2-6, R2-7, free-standing)",
+   "Sean"
+  ],
+  [
+   "`frame_upper.foot_bolts_a`",
+   "absent",
+   "[[-165.705, 112.99], [-180.705, 87.01], [-191.686, 127.99...",
+   "column / foot geometry (R2-6, R2-7, free-standing)",
+   "Sean"
+  ],
+  [
+   "`frame_upper.foot_bolts_b`",
+   "absent",
+   "[[180.705, 87.01], [165.705, 112.99], [206.686, 102.01], ...",
+   "column / foot geometry (R2-6, R2-7, free-standing)",
+   "Sean"
+  ],
+  [
+   "`frame_upper.foot_bolts_c`",
+   "absent",
+   "[[-15.0, -200.0], [15.0, -200.0], [-15.0, -230.0], [15.0,...",
+   "column / foot geometry (R2-6, R2-7, free-standing)",
+   "Sean"
+  ],
+  [
+   "`frame_upper.foot_c_plate_mass`",
+   "2.245",
+   "2.2451",
+   "column / foot geometry (R2-6, R2-7, free-standing)",
+   "Sean"
+  ],
+  [
+   "`frame_upper.foot_krot`",
+   "absent",
+   "{'a': [586605000.0, 222300000.0], 'b': [586672000.0, 2223...",
+   "column / foot geometry (R2-6, R2-7, free-standing)",
+   "Sean"
+  ],
+  [
+   "`frame_upper.foot_plate_mass`",
+   "1.484",
+   "3.46185",
+   "column / foot geometry (R2-6, R2-7, free-standing)",
+   "Sean"
+  ],
+  [
+   "`frame_upper.foot_plate_x`",
+   "90",
+   "210.0",
+   "column / foot geometry (R2-6, R2-7, free-standing)",
+   "Sean"
+  ],
+  [
+   "`frame_upper.radius`",
+   "274",
+   "290.0",
+   "column / foot geometry (R2-6, R2-7, free-standing)",
+   "Sean"
+  ],
+  [
+   "`frame_upper.tie_plate_r_out`",
+   "310",
+   "326.0",
+   "column / foot geometry (R2-6, R2-7, free-standing)",
+   "Sean"
+  ],
+  [
+   "`guide.k_frame_ring`",
+   "391.45",
+   "182.9",
+   "rail, carriage and path stiffness (R2-1, R2-8, free-standing)",
+   "Sean"
+  ],
+  [
+   "`guide.k_frame_stab`",
+   "534.87",
+   "312.31",
+   "rail, carriage and path stiffness (R2-1, R2-8, free-standing)",
+   "Sean"
+  ],
+  [
+   "`guide.k_lift_yaw`",
+   "absent",
+   "25785.739841",
+   "rail, carriage and path stiffness (R2-1, R2-8, free-standing)",
+   "Sean"
+  ],
+  [
+   "`guide.k_ring_ear`",
+   "5048.22791",
+   "2457.6",
+   "rail, carriage and path stiffness (R2-1, R2-8, free-standing)",
+   "Sean"
+  ],
+  [
+   "`guide.k_stab_couple`",
+   "absent",
+   "9723.784518",
+   "rail, carriage and path stiffness (R2-1, R2-8, free-standing)",
+   "Sean"
+  ],
+  [
+   "`guide.k_stab_ear`",
+   "13886.278269",
+   "10882.024347",
+   "rail, carriage and path stiffness (R2-1, R2-8, free-standing)",
+   "Sean"
+  ],
+  [
+   "`guide.lift_block_count`",
+   "absent",
+   "1",
+   "rail, carriage and path stiffness (R2-1, R2-8, free-standing)",
+   "Sean"
+  ],
+  [
+   "`guide.rail_face`",
+   "absent",
+   "inboard",
+   "rail, carriage and path stiffness (R2-1, R2-8, free-standing)",
+   "Sean"
+  ],
+  [
+   "`guide.rail_length`",
+   "850.0",
+   "701.4",
+   "rail, carriage and path stiffness (R2-1, R2-8, free-standing)",
+   "Sean"
+  ],
+  [
+   "`guide.rail_length_low`",
+   "absent",
+   "762.8",
+   "rail, carriage and path stiffness (R2-1, R2-8, free-standing)",
+   "Sean"
+  ],
+  [
+   "`guide.ring_bracket_offset`",
+   "0.0",
+   "55.7",
+   "rail, carriage and path stiffness (R2-1, R2-8, free-standing)",
+   "Sean"
+  ],
+  [
+   "`guide.stab_hang_offset`",
+   "absent",
+   "235.0",
+   "rail, carriage and path stiffness (R2-1, R2-8, free-standing)",
+   "Sean"
+  ],
+  [
+   "`guide.stack_clear`",
+   "absent",
+   "10.0",
+   "rail, carriage and path stiffness (R2-1, R2-8, free-standing)",
+   "Sean"
+  ],
+  [
+   "`guide.stiffness_ring_frame`",
+   "0.368551",
+   "0.1738",
+   "rail, carriage and path stiffness (R2-1, R2-8, free-standing)",
+   "Sean"
+  ],
+  [
+   "`guide.stiffness_stabilizer_frame`",
+   "0.152047",
+   "0.2504",
+   "rail, carriage and path stiffness (R2-1, R2-8, free-standing)",
+   "Sean"
+  ],
+  [
+   "`guide.stroke`",
+   "600.0",
+   "625.0",
+   "rail, carriage and path stiffness (R2-1, R2-8, free-standing)",
+   "Sean"
+  ],
+  [
+   "`guide.type`",
+   "profile rail on the side face of each frame member (jacks...",
+   "HGR15 profile rail on the inboard face of each column (R2...",
+   "rail, carriage and path stiffness (R2-1, R2-8, free-standing)",
+   "Sean"
+  ],
+  [
+   "`jackscrew.anchor_bearing_z`",
+   "978.5",
+   "1057.94",
+   "jack screw stack (R2-5, 3g +79.44)",
+   "Sean"
+  ],
+  [
+   "`jackscrew.anchor_z`",
+   "963.5",
+   "1042.94",
+   "jack screw stack (R2-5, 3g +79.44)",
+   "Sean"
+  ],
+  [
+   "`jackscrew.length`",
+   "900",
+   "820.56",
+   "jack screw stack (R2-5, 3g +79.44)",
+   "Sean"
+  ],
+  [
+   "`jackscrew.placement`",
+   "absent",
+   "inboard",
+   "jack screw stack (R2-5, 3g +79.44)",
+   "Sean"
+  ],
+  [
+   "`jackscrew.placement_reason`",
+   "absent",
+   "inboard holds at R 290: screw s_max 212 + g 10 + printed ...",
+   "jack screw stack (R2-5, 3g +79.44)",
+   "Sean"
+  ],
+  [
+   "`jackscrew.thread_start_z`",
+   "998.5",
+   "1077.94",
+   "jack screw stack (R2-5, 3g +79.44)",
+   "Sean"
+  ],
+  [
+   "`ring.ear_s_out`",
+   "291.0",
+   "307.0",
+   "ring geometry at R 290 (R2-6)",
+   "Sean"
+  ],
+  [
+   "`ring.ear_theta_offset`",
+   "11.95",
+   "11.309932",
+   "ring geometry at R 290 (R2-6)",
+   "Sean"
+  ]
+ ],
+ "place": [
+  [
+   "`collet`",
+   "Step 7 clamped Kd1 collet model (radius -0.30 vs S1), left where it was (12.4 ruling (a))",
+   "Sean (receiver / collet redesign, Design Notes 28)",
+   "Sean's receiver / collet redesign"
+  ],
+  [
+   "`core_750`",
+   "0.75 m core as a depth-only containment cylinder (rule 2 (d))",
+   "Quinn (3D model form)",
+   "none needed: process item, not a part"
+  ],
+  [
+   "`drill_bevel`",
+   "drill bevel as a gear blank at its tip diameter (rule 4)",
+   "Sean (S1/S3 gear rows)",
+   "detail CAD after the handoff"
+  ],
+  [
+   "`holder`",
+   "Step 7 Kd1 holder model (carries the collar) against its S1 row, left where it was (12.4 ruling (a))",
+   "Sean (holder with the receiver redesign)",
+   "Sean's receiver / collet redesign"
+  ],
+  [
+   "`iris_bevel`",
+   "iris bevel as its revolved half-section with the tooth rim (rule 4)",
+   "Sean (S3)",
+   "detail CAD after the handoff"
+  ],
+  [
+   "`iris_envelope`",
+   "ASSUMED envelope for the iris (annulus iris.throat_open_radius to drill.inner_barrel_id / 2 over the head band)",
+   "other developer (iris), via Quinn",
+   "iris design handoff; replace the envelope with the iris model"
+  ],
+  [
+   "`iris_pinion_a` `iris_pinion_b` `iris_pinion_c`",
+   "iris pinions as the revolved S3 trapezoid (rule 4), a and b the same",
+   "Sean (S3)",
+   "detail CAD after the handoff"
+  ],
+  [
+   "`liftmotor_a` `liftmotor_b` `liftmotor_c`",
+   "lift motors as the liftmotor.body frame box (rule 4), a and b the same",
+   "Sean (S2/S3)",
+   "detail CAD after the handoff"
+  ],
+  [
+   "`liftmotor_pilot_a` `liftmotor_pilot_b` `liftmotor_pilot_c`",
+   "lift-motor pilot inside the body box (rule 4); copies a, b",
+   "Sean (S3)",
+   "detail CAD after the handoff"
+  ],
+  [
+   "`liftmotor_shaft_a` `liftmotor_shaft_b` `liftmotor_shaft_c`",
+   "lift-motor shaft inside the body box (rule 4); copies a, b",
+   "Sean (S3)",
+   "detail CAD after the handoff"
+  ],
+  [
+   "`pinion_a` `pinion_b` `pinion_c`",
+   "drill pinions as the revolved S6 trapezoid (rule 4), a and b the same",
+   "Sean (S6)",
+   "detail CAD after the handoff"
+  ],
+  [
+   "`receiver`",
+   "Step 7 receiver model (no D200 shoulder; spigot included), left where it was (12.4 ruling (a)); it enters base member C, A, B and the stand node pad (z_S 48 to 68): placeholder finding",
+   "Sean (receiver / collet redesign on the stand node, Design Notes 28)",
+   "Sean re-seats the receiver and collet on the stand node pad"
+  ],
+  [
+   "`ring`",
+   "ring as a depth-only containment cylinder (rule 2 (d)): no bore, lobes or ears in the form; three link holes at r 150, link.angle, M8 tapped blind from the underside with an M8 helical-coil insert, not through (L5; was D9 clearance)",
+   "Sean (S1/S6 ring section; the link-hole change D9 clearance to M8 tapped blind is a Sean-owned change)",
+   "detail CAD after the handoff"
+  ],
+  [
+   "`screw_a` `screw_b` `screw_c`",
+   "jackscrews as cylinders at the major diameter (rule 4), a and b the same",
+   "Sean (S3)",
+   "detail CAD after the handoff"
+  ],
+  [
+   "`spider_joint_envelope`",
+   "ASSUMED envelope for the spider-to-inner-barrel joint (disc to the barrel socket floor)",
+   "other developer (spider joint), via Quinn",
+   "spider joint design handoff"
+  ],
+  [
+   "`stabilizer_ring`",
+   "stabilizer ring section without the roller pockets r 100 to 112, the three link holes D9 and the ear-root bolt patterns",
+   "Sean (S6)",
+   "detail CAD after the handoff; holes per Detail 12.3 R1 section 8"
+  ],
+  [
+   "`wingnut`",
+   "Step 7 wing nut model (span 190.28 vs S1 230.00)",
+   "Quinn (Step 7 models); Sean says which governs",
+   "Step 8 part models"
+  ],
+  [
+   "`stab_carriage_a` `stab_carriage_b` `stab_carriage_c`",
+   "two HGH15CA blocks per carriage drawn as one 122.8 box over the lower rail run (catalogue length)",
+   "Quinn (measure on arrival)",
+   "assembly: measure the kit blocks"
+  ],
+  [
+   "`loadcell_box`",
+   "load-cell box left where it was (12.4 ruling (b)); it lost its seat on the R1 rail and no base member lies under it",
+   "Sean (load-cell seat)",
+   "Sean re-seats the load-cell box"
+  ],
+  [
+   "`descent_arm` `descent_arm_b` `descent_arm_c` `descent_stop_post` `descent_stop_post_b` `descent_stop_post_c`",
+   "12.3 rows with z re-tied to descent.arm_z in the 12.4 layer (arm rides with the lift stack)",
+   "Sean (S1/S2/S6 rows)",
+   "sketch revision by Sean"
+  ],
+  [
+   "`foot_gusset_l_a` `foot_gusset_r_a` `foot_gusset_l_b` `foot_gusset_r_b` `foot_gusset_l_c` `foot_gusset_r_c`",
+   "printed CF-PC foot gussets drawn as their 130 x 50 x 100 envelopes (web and legs not drawn; M8 bolts not drawn)",
+   "Quinn (12.4 design)",
+   "detail CAD after the handoff"
+  ],
+  [
+   "`base_member_a` `base_member_b` `base_member_c`",
+   "30-6060 drawn as solid 60 x 60 bars (no slots); T-nuts not drawn",
+   "Quinn (12.4 design)",
+   "detail CAD after the handoff"
+  ],
+  [
+   "`node_bracket_acute_a` `node_bracket_obtuse_a` `node_bracket_acute_b` `node_bracket_obtuse_b`",
+   "printed CF-PC node wedges drawn as solid wedge envelopes (hollow 5 mm walls and web not drawn; M6 T-nuts not drawn)",
+   "Quinn (12.4 design)",
+   "detail CAD after the handoff"
+  ]
+ ],
+ "orient": {
+  "top_bracket.print_orientation": "flange face on the bed: printer Z along the column radial s; tangential load and the a lever in the layer plane; feet bolts in XY",
+  "bottom_bracket.print_orientation": "flange face on the bed: printer Z along the column radial s; tangential load and the b lever in the layer plane (t-z); torsion-box shear crosses the layers (G_zx); foot bolts in XY",
+  "base.foot_gusset_print_orientation": "web face on the bed: the 100 tall leg and the 130 long leg lie in the layer plane, the 50 width along printer Z"
+ },
+ "tip": {
+  "load": 1007.84,
+  "start": 882.84,
+  "capture_end": 382.84,
+  "park": 1007.84,
+  "top_stop": 1012.84
+ }
+}

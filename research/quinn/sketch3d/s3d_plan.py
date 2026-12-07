@@ -57,7 +57,9 @@ ROW_OMITS = {"stabilizer_ring": "revolved section omits the roller pockets r 100
 ROW_OMIT_ZONES = {"stabilizer_ring": {"r": ["stabilizer.ring_id / 2", "stabilizer.pocket_r_out"], "angles": "stabilizer.roller_angle",
                                       "half_width": "stabilizer.pocket_half_width"}}
 # 12.3 visual gate F7: second section plane, column c radial s = frame_upper.radius (rail_c centreline, bracket c)
-SECTION_PLANES = {"s_c": {"theta": "jackscrew.angle[2]", "s": "frame_upper.radius"}}
+SECTION_PLANES = {"s_c": {"theta": "jackscrew.angle[2]", "s": "frame_upper.radius"},
+                  # 12.4 (R2-1): rail c on the column inboard face; plane through the rail centre
+                  "s_c_rail": {"theta": "jackscrew.angle[2]", "s": "frame_upper.radius - profile.width / 2 - guide.rail_height / 2"}}
 PINION_FAMILY = {"pinion": "pinion_c", "iris_pinion": "iris_pinion_c"}
 # Step 12.3 (a): deleted ids, reason as the test plan (T3D-1 compares exactly)
 DELETE = {i: "deleted, Design Notes 26" for i in ("base_plate", "gear_guard_1", "gear_guard_2", "gear_guard_3")}
@@ -66,6 +68,14 @@ DELETE.update({i: "superseded, Detail 12.3 R1" for i in ("hanger_210_150", "hang
 OVL13 = HERE / "proposed_overlay_12.3.yaml"
 DESIGN = HERE / "design_12.3.yaml"
 DESIGN_REV = "12.3"
+# Step 12.4 (step12.4_test_plan.md interface): second overlay and design layer, last wins
+OVL14 = HERE / "proposed_overlay_12.4.yaml"
+DESIGN14 = HERE / "design_12.4.yaml"
+DESIGN_REV14 = "12.4"
+R2_REASON = "superseded, Detail 12.4 R2"
+SEAT_REASON = "deleted, Design Notes 28"
+DELETE.update({f"stab_{k}_{x}": R2_REASON for k in ("plate", "top", "post", "ear") for x in "abc"})
+DELETE.update({i: SEAT_REASON for i in ("receiver_seat", "receiver_seat_angle_px", "receiver_seat_angle_nx")})
 
 
 def sha(path):
@@ -84,8 +94,30 @@ def overlay13():
     return L.flatten(L.load_yaml(OVL13)) if OVL13.is_file() else {}
 
 
+def overlay14():
+    return L.flatten(L.load_yaml(OVL14)) if OVL14.is_file() else {}
+
+
 def design():
-    return L.load_yaml(DESIGN) if DESIGN.is_file() else {}
+    """design_12.3 then design_12.4: a 12.4 row with an existing id replaces it; rows carry `_rev`; other 12.4 top-level
+    keys win except `delete` (12.4 only)."""
+    d13 = L.load_yaml(DESIGN) if DESIGN.is_file() else {}
+    d14 = L.load_yaml(DESIGN14) if DESIGN14.is_file() else {}
+    out = {**(d13 or {}), **{k: v for k, v in (d14 or {}).items() if k not in ("rows", "delete")}}
+    rows = {r["id"]: {**r, "_rev": DESIGN_REV} for r in (d13 or {}).get("rows") or []}
+    rows.update({r["id"]: {**r, "_rev": DESIGN_REV14} for r in (d14 or {}).get("rows") or []})
+    out["rows"] = list(rows.values())
+    out["delete"] = list((d14 or {}).get("delete") or [])
+    return out
+
+
+def _delete14():
+    for d in design_rows():
+        if d.get("role") == "receiver_support":
+            DELETE[d["id"]] = SEAT_REASON
+    for e in design().get("delete") or []:
+        if isinstance(e, dict) and e.get("id"):
+            DELETE[e["id"]] = e["reason"] if e.get("reason") in (R2_REASON, SEAT_REASON) else R2_REASON
 
 
 def design_rows():
@@ -93,10 +125,16 @@ def design_rows():
 
 
 def params13():
-    """12.3 (c): params.yaml + proposed_params (12.2 Params) with the overlay leaves applied last; they win."""
+    """12.3 (c) + 12.4: params.yaml + proposed_params with the 12.3 then the 12.4 overlay leaves applied last; they win."""
+    P = L.Params()
+    P.leaves = {**P.leaves, **overlay13(), **overlay14()}
+    return P
+
+
+def keys_changed14(ovl14):
     P = L.Params()
     P.leaves = {**P.leaves, **overlay13()}
-    return P
+    return sorted(k for k, v in ovl14.items() if not P.has(k) or P.get(k) != v.get("value"))
 
 
 def keys_changed(ovl):
@@ -280,7 +318,7 @@ def recipe(P, specs, stacks, sketch, form, row, pose):
     if "place" in rec and rec["place"]["footprint"] == "radial" or ("place" in rec and abs(rec["place"]["r_c"]) > 1e-9):
         ext["axis_theta"] = rec["place"]["theta"]
     kind, fid = row.get("kind"), row["id"]
-    if row.get("ends"):   # B1 (cross-review Q1): strut cylinder D hanger.strut_od between the spec ends
+    if isinstance(row.get("ends"), dict):   # B1 (cross-review Q1): strut cylinder D hanger.strut_od between the spec ends
         b = [float(C.eval_expr(e, P, names)) for e in row["ends"]["bottom"]]
         tp = [float(C.eval_expr(e, P, names)) for e in row["ends"]["top"]]
         b[2], tp[2] = C.to_shop_floor(b[2], P), C.to_shop_floor(tp[2], P)
@@ -295,6 +333,14 @@ def recipe(P, specs, stacks, sketch, form, row, pose):
             ext["simplification"] = ROW_OMITS[fid]
         if kind == "gear":
             ext["simplification"] = "rule 4: bevel gear as its revolved half-section with the tooth rim (top_end_half_pieces, bevel_tooth_rim)"
+        return prims, ext
+    if form == "plan_poly" and row.get("bodies"):   # 12.4: one solid fused from several prisms
+        prims = []
+        for b in row["bodies"]:
+            z = sorted(C.to_shop_floor(float(C.eval_expr(b["z_rule"][k], P, names)), P) for k in ("z_min", "z_max"))
+            polys = [[(float(C.eval_expr(v[0], P, names)), float(C.eval_expr(v[1], P, names))) for v in poly] for poly in b["plan_poly"]]
+            prims.append({"type": "prism", "polys": polys, "z": z})
+        ext["built_as"] = "bodies: " + "; ".join(b["part"] for b in row["bodies"]) + " (fused)"
         return prims, ext
     if form == "plan_poly":
         pcs = rec["plan_pieces"]
@@ -338,7 +384,7 @@ def seat_angles(P):
     """12.3 visual gate F3: the two receiver-seat hanger angles (receiver_seat.form) as ASSUMED envelopes: L section
     receiver_seat.angle_leg x angle_thickness, vertical leg on the plate-support inner face, horizontal leg under the
     seat, length receiver_seat.size_y. Fixed. Only when the design file carries the receiver seat."""
-    if (design().get("receiver_seat") or {}).get("seat_id") != "receiver_seat":
+    if (design().get("receiver_seat") or {}).get("seat_id") != "receiver_seat" or "receiver_seat" in DELETE:
         return []
     hx = P.get("frame.support_x") - P.get("profile.width") / 2
     leg, t, hy = P.get("receiver_seat.angle_leg"), P.get("receiver_seat.angle_thickness"), P.get("receiver_seat.size_y") / 2
@@ -429,6 +475,7 @@ def head_sha():
 
 def build_plan(control=None, target=None):
     _, raw = load_inputs()
+    _delete14()
     P = params13()   # 12.3 (c): every expectation after T3D-0 reads the overlay layer
     specs = jig_specs(P, raw)
     stacks = {s: C.evaluate_spec(P, sp) for s, sp in specs.items()}
@@ -454,6 +501,9 @@ def build_plan(control=None, target=None):
                 break
         if source[i] is None:
             nm.append({"id": i, "reason": nm_reason(rows_by_id[i])})
+    for i in ("receiver_seat_angle_px", "receiver_seat_angle_nx"):   # 12.4 G2: generated seat angles, deleted with the seat
+        if i in DELETE and i not in source:
+            nm.append({"id": i, "reason": DELETE[i]})
 
     # rule 4: screw-train rows drawn for screw c only, rotated to a and b through the S2 screw angles
     s2 = stacks["s2"]["poses"]["load"]["features"]
@@ -485,7 +535,7 @@ def build_plan(control=None, target=None):
             if control == "drop_row" and i == target["id"]:
                 continue
             rec = stacks[s]["poses"][pose]["features"][i]
-            sol = {"id": i, "source_sketch": s, "revision": DESIGN_REV if row.get("_design") else REV[s], "form": f,
+            sol = {"id": i, "source_sketch": s, "revision": row.get("_rev", DESIGN_REV) if row.get("_design") else REV[s], "form": f,
                    "moves": bool(row.get("moves")), "kind": row.get("kind")}
             if row.get("_design"):
                 sol["design_role"] = row.get("role")
@@ -586,6 +636,9 @@ def build_plan(control=None, target=None):
     inputs = {"params.yaml": sha(ROOT / "params.yaml"), "docs/sketches/proposed_params.yaml": sha(SK / "proposed_params.yaml")}
     layer = {"overlay_12_3": {"path": OVL13.relative_to(ROOT).as_posix(), "sha256": L.sha256(OVL13), "keys_changed": keys_changed(overlay13())},
              "design_12_3": {"path": DESIGN.relative_to(ROOT).as_posix(), "sha256": L.sha256(DESIGN)}} if OVL13.is_file() and DESIGN.is_file() else {}
+    if OVL14.is_file() and DESIGN14.is_file():
+        layer.update({"overlay_12_4": {"path": OVL14.relative_to(ROOT).as_posix(), "sha256": L.sha256(OVL14), "keys_changed": keys_changed14(overlay14())},
+                      "design_12_4": {"path": DESIGN14.relative_to(ROOT).as_posix(), "sha256": L.sha256(DESIGN14)}})
     for s in ORDER:
         inputs[f"docs/sketches/{s}_spec.yaml"] = sha(SK / f"{s}_spec.yaml")
         inputs[records()[s].relative_to(ROOT).as_posix()] = sha(records()[s])
@@ -599,5 +652,6 @@ def build_plan(control=None, target=None):
         "row_omit_zones": {i: {"r": [C.eval_expr(e, P, {}) for e in z["r"]], "angles": list(P.get(z["angles"])),
                                "half_width": C.eval_expr(z["half_width"], P, {})} for i, z in ROW_OMIT_ZONES.items()},
         "section_planes": {k: {"theta": C.eval_expr(v["theta"], P, {}), "s": C.eval_expr(v["s"], P, {})} for k, v in SECTION_PLANES.items()},
+        "col_theta": {x: P.get("jackscrew.angle")[i] for x, i in (("a", 1), ("b", 0), ("c", 2))},
         "grow": GROW, "control": control, "target": target, "sentinel": SENTINEL,
     }

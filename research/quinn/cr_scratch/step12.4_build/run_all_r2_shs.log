@@ -1,0 +1,69 @@
+2026-12-07 03:25:39 RUN_ALL START pid 2298 mode full
+rows 47 delete 20
+printed world bbox (x, y, z): {'top_bracket_a': (96.1, 124.4, 80.4), 'bottom_bracket_a': (152.4, 156.9, 295.7), 'top_bracket_b': (96.1, 124.4, 80.4), 'bottom_bracket_b': (152.4, 156.9, 295.7), 'top_bracket_c': (119.4, 42.0, 80.4), 'bottom_bracket_c': (119.4, 107.0, 295.7), 'foot_gusset_l_a': (137.6, 108.3, 100.0), 'foot_gusset_r_a': (137.6, 108.3, 100.0), 'foot_gusset_l_b': (137.6, 108.3, 100.0), 'foot_gusset_r_b': (137.6, 108.3, 100.0), 'foot_gusset_l_c': (50.0, 130.0, 100.0), 'foot_gusset_r_c': (50.0, 130.0, 100.0)}
+2026-12-07 03:25:41 make_layer exit 0 (expect 0)
+2026-12-07 03:25:41 BUILD START control=None poses=capture_end stages=solids,clash
+2026-12-07 03:25:45 T3D-0 gate ok (1850 keys)
+2026-12-07 03:25:48 plan: 262 ids, 82 not modelled, 198 solids at load, 0 cross rows (6.9s)
+2026-12-07 03:26:31 freecadcmd exit 0 in 43.2s
+2026-12-07 03:26:31 SKETCH3D BUILD COMPLETE (50.2s)
+2026-12-07 03:26:32 smoke capture_end exit 0 (expect 0)
+2026-12-07 03:26:32 BUILD START control=None poses=None stages=None
+2026-12-07 03:26:36 T3D-0 gate ok (1850 keys)
+2026-12-07 03:26:39 plan: 262 ids, 82 not modelled, 198 solids at load, 0 cross rows (7.0s)
+2026-12-07 03:31:23 freecadcmd exit 0 in 284.2s
+2026-12-07 03:31:23 SKETCH3D BUILD COMPLETE (291.2s)
+2026-12-07 03:31:23 main build exit 0 (expect 0)
+2026-12-07 03:31:24 BUILD START control=keys_read poses=None stages=None
+2026-12-07 03:31:27 T3D-0 INPUT GATE FAILED, build stopped: s4 base.plate_thickness: recorded 12 evaluated 13.0; s3 base.plate_thickness: recorded 12 evaluated 13.0; s6 base.plate_thickness: recorded 12 evaluated 13.0; s2 base.plate_thickness: recorded 12 evaluated 13.0; s1 base.plate_thickness: recorded 12 evaluated 13.0
+2026-12-07 03:31:28 control keys_read exit 2 (expect 2)
+2026-12-07 03:31:28 BUILD START control=drop_row poses=None stages=None
+2026-12-07 03:31:31 T3D-0 gate ok (1850 keys)
+2026-12-07 03:31:34 plan: 262 ids, 82 not modelled, 197 solids at load, 0 cross rows (6.4s)
+2026-12-07 03:32:06 freecadcmd exit 0 in 31.9s
+2026-12-07 03:32:06 SKETCH3D BUILD COMPLETE (38.3s)
+2026-12-07 03:32:07 control drop_row exit 0 (expect 0)
+2026-12-07 03:32:07 BUILD START control=shift_band poses=None stages=None
+2026-12-07 03:32:10 T3D-0 gate ok (1850 keys)
+2026-12-07 03:32:13 plan: 262 ids, 82 not modelled, 198 solids at load, 0 cross rows (6.3s)
+2026-12-07 03:32:45 freecadcmd exit 0 in 32.3s
+2026-12-07 03:32:45 SKETCH3D BUILD COMPLETE (38.6s)
+2026-12-07 03:32:46 control shift_band exit 0 (expect 0)
+2026-12-07 03:32:46 BUILD START control=move_part poses=None stages=None
+2026-12-07 03:32:50 T3D-0 gate ok (1850 keys)
+2026-12-07 03:32:53 plan: 262 ids, 82 not modelled, 198 solids at load, 0 cross rows (7.0s)
+2026-12-07 03:33:37 freecadcmd exit 0 in 43.6s
+2026-12-07 03:33:37 SKETCH3D BUILD COMPLETE (50.6s)
+2026-12-07 03:33:37 control move_part exit 0 (expect 0)
+2026-12-07 03:33:37 BUILD START control=push_c poses=None stages=None
+2026-12-07 03:33:41 T3D-0 gate ok (1850 keys)
+2026-12-07 03:33:44 plan: 262 ids, 82 not modelled, 198 solids at load, 0 cross rows (7.0s)
+2026-12-07 03:34:28 freecadcmd exit 0 in 43.5s
+2026-12-07 03:34:28 SKETCH3D BUILD COMPLETE (50.5s)
+2026-12-07 03:34:28 control push_c exit 0 (expect 0)
+clash_report.md prose words 966
+not_modelled.md prose words 264
+placeholders.md rows 23 prose words 46
+2026-12-07 03:34:29 report exit 0 (expect 0)
+iso_load.png mesh-vs-solids bbox max diff 0.100
+iso_start.png mesh-vs-solids bbox max diff 0.100
+iso_capture_end.png mesh-vs-solids bbox max diff 0.100
+iso_park.png mesh-vs-solids bbox max diff 0.100
+iso_top_stop.png mesh-vs-solids bbox max diff 0.100
+section_screw_c.png
+section_screw_c_x0.png
+section_screw_c_s_c_rail.png
+closeup_top_bracket_a_load.png
+closeup_top_bracket_b_load.png
+closeup_top_bracket_c_load.png
+closeup_bottom_bracket_a_load.png
+closeup_bottom_bracket_b_load.png
+closeup_bottom_bracket_c_load.png
+closeup_foot_gusset_c.png
+plan_base.png
+2026-12-07 03:34:59 render exit 0 (expect 0)
+docx_data.json: 8 geometry findings, 13 least-clearance groups, 62 Sean rows, 22 placeholder rows
+2026-12-07 03:35:00 docx_data exit 0 (expect 0)
+wrote C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig\research\quinn\sketch3d\Step12.4_3D_Handoff.docx 3707847 bytes
+2026-12-07 03:35:01 docx exit 0 (expect 0)
+2026-12-07 03:35:01 RUN_ALL COMPLETE FAIL=0

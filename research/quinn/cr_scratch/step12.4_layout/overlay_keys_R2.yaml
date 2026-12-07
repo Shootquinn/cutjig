@@ -1,4 +1,5 @@
-# Step 12.4 candidate overlay keys (The Engineer, 3a, 2026-12-06; gate 3g rulings 3 and 5, 2026-12-07; 3a2: R2-7 base, R2-8 brackets, CF-PC, 2026-12-07). Layer: params + proposed + proposed_overlay_12.3.yaml + this. Scripts: research/quinn/cr_scratch/step12.4_layout/r2_layout.py, research/quinn/cr_scratch/step12.4_layout/base_layout.py
+# Step 12.4 candidate overlay keys (The Engineer, 3a, 2026-12-06; gate 3g rulings 3 and 5, 2026-12-07; 3a2: R2-7 base, R2-8 brackets, CF-PC, 2026-12-07). Layer: params + proposed + proposed_overlay_12.3.yaml + this. Scripts: research/quinn/cr_scratch/step12.4_layout/r2_layout.py, research/quinn/cr_scratch/step12.4_layout/base_layout.py; Amendment: free-standing 2026-12-07 (free_base.py)
+# Rerun: floor contact (2026-12-07): floor_patch.py
 frame_upper:
   radius:
     value: 290.0
@@ -13,28 +14,18 @@ frame_upper:
     status: DERIVED
     expr: frame_upper.radius + profile.width / 2 + 6
   foot:
-    value: 'all three columns on identical anchored feet on their base member''s centreline: steel plate frame_upper.foot_plate_y (along) x frame_upper.foot_plate_x (across) x 10, 8 x M8 at +-60, +-90 along
-      in the member''s top slot lines (+-15), four floor anchors through 60 spacer tubes at the plate corners (frame_upper.foot_anchor_xy)'
+    value: 'all three columns on identical feet on their base member''s centreline: steel plate frame_upper.foot_plate_y (along) x frame_upper.foot_plate_x (across) x 10, 8 x M8 at +-60, +-90 along in the
+      member''s top slot lines (+-profile.slot_offset); two printed CF-PC gussets (base.foot_gusset) on the column side faces, legs on the plate; the arm bottom under the plate bears on the floor; no floor
+      anchors'
     unit: ''
-    source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+    source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
     status: DECLARED
   foot_plate_x:
     value: 210.0
     unit: mm
-    source: 'R2-7: across the member, wide enough for corner anchors at +-85 outside the 60 member (was 90)'
+    source: 'across the member: carries the two printed foot gussets at |t| base.foot_gusset_t (was 90; 210 at R2-7); research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07)
+      (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
     status: DECLARED
-  foot_anchor_xy:
-    value:
-    - 90.0
-    - 85.0
-    unit: mm
-    source: floor anchors per foot at (+-90 along, +-85 across) about the column centre; M8 through a steel spacer tube 60 long (floor to plate underside)
-    status: DECLARED
-  foot_anchor_k:
-    value: 12241.3
-    unit: N/mm
-    source: 'per corner: M8 floor anchor 20000 (ASSUMED) in series with the plate overhang 3 E I / L^3 31555; band x0.3 to x3'
-    status: ASSUMED
   foot_bolt_slot_x:
     value: 15.0
     unit: mm
@@ -105,14 +96,80 @@ frame_upper:
       - 647962000.0
       - 222966000.0
     unit: N mm/rad
-    source: 'column-foot rotational stiffness (radial, tangential) from the base grillage (research/quinn/cr_scratch/step12.4_layout/base_layout.py); low band {''a'': [219898000.0, 79153000.0], ''b'': [220553000.0,
-      79153000.0], ''c'': [278208000.0, 79803000.0]}; feeds the frame FE'
+    source: 'NO ROLE since Rerun: floor contact (the foot on the arm and the floor are in the 3D FE, floor_base.py); values are the R2-7 anchored-grillage numbers, not read by the build; research/quinn/cr_scratch/step12.4_engineer_build.md
+      Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
     status: DERIVED
   foot_plate_mass:
     value: 3.46185
     expr: frame_upper.foot_plate_y * frame_upper.foot_plate_x * frame_upper.foot_plate_thickness * 0.00000785
     unit: kg
     source: 're-evaluated under the 12.4 layer (was 1.484); each, steel 7850 kg/m3; fixed, outside W (Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.2: 1.48)'
+    status: DERIVED
+  foot_bolts_a:
+    value:
+    - - -165.705
+      - 112.99
+    - - -180.705
+      - 87.01
+    - - -191.686
+      - 127.99
+    - - -206.686
+      - 102.01
+    - - -295.609
+      - 187.99
+    - - -310.609
+      - 162.01
+    - - -321.59
+      - 202.99
+    - - -336.59
+      - 177.01
+    unit: mm
+    source: 'column a foot bolts, world (x, y): +-60, +-90 along the radial about the column centre (R 290), in the member top slot lines +-profile.slot_offset (M8 roll-in T-nuts); research/quinn/cr_scratch/step12.4_engineer_build.md
+      Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+    status: DERIVED
+  foot_bolts_b:
+    value:
+    - - 180.705
+      - 87.01
+    - - 165.705
+      - 112.99
+    - - 206.686
+      - 102.01
+    - - 191.686
+      - 127.99
+    - - 310.609
+      - 162.01
+    - - 295.609
+      - 187.99
+    - - 336.59
+      - 177.01
+    - - 321.59
+      - 202.99
+    unit: mm
+    source: 'column b foot bolts, world (x, y): +-60, +-90 along the radial about the column centre (R 290), in the member top slot lines +-profile.slot_offset (M8 roll-in T-nuts); research/quinn/cr_scratch/step12.4_engineer_build.md
+      Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+    status: DERIVED
+  foot_bolts_c:
+    value:
+    - - -15.0
+      - -200.0
+    - - 15.0
+      - -200.0
+    - - -15.0
+      - -230.0
+    - - 15.0
+      - -230.0
+    - - -15.0
+      - -350.0
+    - - 15.0
+      - -350.0
+    - - -15.0
+      - -380.0
+    - - 15.0
+      - -380.0
+    unit: mm
+    source: 'column c foot bolts, world (x, y): +-60, +-90 along the radial about the column centre (R 290), in the member top slot lines +-profile.slot_offset (M8 roll-in T-nuts); research/quinn/cr_scratch/step12.4_engineer_build.md
+      Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
     status: DERIVED
 guide:
   type:
@@ -181,26 +238,29 @@ guide:
     expr: (guide.stab_block_count * guide.carriage_ktheta * 1000 + (guide.stab_block_count - 1) * guide.k_carriage_radial * guide.stab_block_pitch * guide.stab_block_pitch / 2) / (guide.stab_hang_offset
       * guide.stab_hang_offset)
   k_frame_stab:
-    value: 556.5
+    value: 312.31
     unit: N/mm
-    source: 'frame FE (r1_layout.py frame_k, R and lever generalised; research/quinn/cr_scratch/step12.4_layout/r2_layout.py): series-equivalent of the frame at the stabilizer carriage, worst pose top_stop'
+    source: 'as k_frame_ring at the stabilizer carriage: 3D FE 0.2504 N/um at top_stop, chain 1263.2 N/mm; research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
     status: DERIVED
   k_frame_ring:
-    value: 284.7
+    value: 182.9
     unit: N/mm
-    source: as k_frame_stab, lift carriage a below the ring, worst pose top_stop
+    source: 'series-equivalent of the frame on the floor at the lift carriage: the 3D jig FE (feet on the floor, compression-only, friction; load pair body / stand node) gives ring-to-frame 0.1738 N/um
+      at top_stop with the bracket chain 3492.5 N/mm in it; k = 1 / (1 / 173.8 - 1 / 3492.5); research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
     status: DERIVED
   stiffness_stabilizer_frame:
-    value: 0.386308
+    value: 0.2504
     unit: N/um
-    source: stabilizer-to-frame at the roller plane, printed bottom bracket, worst pose top_stop, band 0.2514 to 0.5148 (research/quinn/cr_scratch/step12.4_engineer_layout.md Frame-path stiffness (R2))
+    source: 'stabilizer-to-frame, jig on the floor (no anchors), 30-6060 star with printed node wedges, worst pose top_stop; low band 0.2092 (bracket chain low, node joints x0.3, member J x0.5, floor contact
+      x0.3); requirement stabilizer.stiffness_min 0.143; research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
     status: DERIVED
     expr: 1 / (1 / (guide.path_factor * 1 / (1 / guide.k_stab_couple + guide.stab_hang_offset * guide.stab_hang_offset / printed.k_rot_flange_twist_2blk + 1 / bottom_bracket.k_body + 1 / bottom_bracket.k_blades
       + 1 / bottom_bracket.k_crank + 1 / bottom_bracket.k_foot + 1 / guide.k_rail_mount + 1 / guide.k_carriage_radial)) + 1 / guide.k_frame_stab) / 1000
   stiffness_ring_frame:
-    value: 0.263241
+    value: 0.1738
     unit: N/um
-    source: ring-to-frame at the ring mid-plane, printed top bracket, worst pose top_stop, band 0.1928 to 0.3137 (research/quinn/cr_scratch/step12.4_engineer_layout.md Frame-path stiffness (R2))
+    source: 'ring-to-frame, jig on the floor (no anchors), 30-6060 star with printed node wedges, worst pose top_stop; low band 0.1535 (bracket chain low, node joints x0.3, member J x0.5, floor contact
+      x0.3); requirement stabilizer.stiffness_min 0.143; research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
     status: DERIVED
     expr: 1 / (1 / (guide.path_factor * 1 / (1 / guide.k_lift_yaw + guide.ring_bracket_offset * guide.ring_bracket_offset / printed.k_rot_flange_twist + 1 / top_bracket.k_blades + guide.ring_bracket_offset
       * guide.ring_bracket_offset / printed.k_rot_through + 1 / guide.k_rail_mount + 1 / guide.k_carriage_radial)) + 1 / guide.k_frame_ring) / 1000
@@ -412,10 +472,10 @@ jackscrew:
 base:
   layout:
     value: 'star: member C (30-6060) along column c''s radial from base.node_member_back beyond the drill axis out to base.member_end_r, continuous through the node under the axis; members A, B on the radials
-      of columns a, b, 30 deg mitre against C''s side faces at the node, two printed CF-PC wedge brackets per joint; each column on its member''s centreline on an identical anchored foot; no other base
-      members (bottom open, Design Notes 28)'
+      of columns a, b, 30 deg mitre against C''s side faces at the node, two printed CF-PC wedge brackets per joint; each column on its member''s centreline on an identical foot with two printed CF-PC gussets;
+      the jig stands on the floor under its own weight, no floor anchors (bottom open, Design Notes 28)'
     unit: ''
-    source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+    source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py); R2-7 plan and members unchanged'
     status: DECLARED
   member_end_r:
     value: 395.0
@@ -447,16 +507,90 @@ base:
     source: 'CF-PC (human: odd-angle brackets in CF-PC, on hand)'
     status: DECLARED
   stand_node:
-    value: 'member C top face under the drill axis: the collet stand (Sean, placeholder; footprint the receiver_shoulder D200) bolts with M6 roll-in T-nuts in C''s two top slots (x +-15), and may also bolt
-      to the A, B top faces inside r 100'
+    value: 'member C top face under the drill axis: steel pad base.stand_node_size bolted with M6 roll-in T-nuts into C''s two top slots (x +-15) and the A, B top slots inside r 100; the collet stand (Sean,
+      placeholder) bolts to the pad'
     unit: ''
     source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
     status: DECLARED
-  footprint_tip_edge:
-    value: 263.61
+  stand_node_size:
+    value:
+    - 120.0
+    - 120.0
+    - 8.0
     unit: mm
-    source: least distance from the drill axis to the anchor-point hull edge (bolted base)
+    source: 'pad 120 x 120 x 8 steel, bolted (was welded in the free_base.py SHS star); research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+    status: DECLARED
+  stand_node_tol:
+    value: 1.0
+    unit: mm
+    source: 'pad centre on the drill axis; research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+    status: DECLARED
+  foot_gusset:
+    value: 'two printed CF-PC gussets per column, one on each side face of the column tube: vertical leg 2 x M8 through the tube, horizontal leg 2 x M8 through the foot plate overhang (outside the 60 member),
+      nuts under the plate; web between; not counted in the stiffness'
+    unit: ''
+    source: 'user direction 2026-12-07 (gusseted CF-PC brackets at every column foot); not counted in the stiffness; research/quinn/cr_scratch/step12.4_engineer_layout.md ; research/quinn/cr_scratch/step12.4_engineer_build.md
+      Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+    status: DECLARED
+  foot_gusset_material:
+    value: printed.material
+    unit: ''
+    source: 'CF-PC (human: brackets in CF-PC); research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+    status: DECLARED
+  foot_gusset_print_orientation:
+    value: 'web face on the bed: the 100 tall leg and the 130 long leg lie in the layer plane, the 50 width along printer Z'
+    unit: ''
+    source: 'research/quinn/cr_scratch/step12.4_engineer_layout.md ; research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+    status: DECLARED
+  foot_gusset_s:
+    value:
+    - 260.0
+    - 390.0
+    unit: mm
+    source: 'radial s of the gusset envelope: column inboard face frame_upper.radius - profile.width / 2 to frame_upper.radius + 100; research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact
+      (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+    status: DECLARED
+  foot_gusset_t:
+    value:
+    - 30.0
+    - 80.0
+    unit: mm
+    source: '|t| of the gusset envelope from the column side face, 50 across; research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+    status: DECLARED
+  foot_gusset_height:
+    value: 100.0
+    unit: mm
+    source: 'above the foot plate top; research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+    status: DECLARED
+  node_bracket_print_orientation:
+    value: 'side face on the bed: the 60 member height along printer Z; both legs and the wedge web lie in the layer plane, so the node moment loads the layers in plane'
+    unit: ''
+    source: 'R2-7 node-bracket text (base.node_brackets); research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+    status: DECLARED
+  floor_contact:
+    value: 'the jig stands on the floor: the bottom face of each base member under its column''s foot plate (210 along) bears on the floor, compression-only, preloaded by the jig weight; friction mu 0.3
+      (ASSUMED) laterally; no anchors, no levelling feet'
+    unit: ''
+    source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+    status: DECLARED
+  footprint_tip_edge:
+    value: 190.0
+    unit: mm
+    source: 'least distance from the drill axis to the hull of the outer foot contact points (R + 90 on each radial): (frame_upper.radius + 90) x cos 60'
     status: DERIVED
+    expr: (frame_upper.radius + 90) * 0.5
+  uplift_check:
+    value: least foot load 31.6 N (foot b, ring path, top_stop, side load at 210 deg) under the jig weight and the 100 N design side load; no foot lifts; the outer contact points of a foot may unload (active
+      set; the secant stiffness at 100 N carries it)
+    unit: ''
+    source: 'preload per foot (N) {''a'': 432.2, ''b'': 432.2, ''c'': 438.2}; mass 132.8 kg DERIVED lower bound (no core, printed parts or fasteners); friction mu 0.3: feet that slip under the side load
+      (friction mu N carried, in the model) [''a'', ''b'', ''c'']; research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+    status: DERIVED
+  spare_extrusion:
+    value: 'not used: the 30-6060 star on the floor meets 0.143 at the low band without triangulation; spares 1 x 600, 5 x 455 (DECLARED) stay in stock'
+    unit: ''
+    source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+    status: DECLARED
 frame:
   members:
     value:
@@ -497,15 +631,15 @@ frame:
     status: ASSUMED
 bolt_down:
   method:
-    value: four M8 floor anchors per column foot through 60 mm spacer tubes under the foot-plate corners (frame_upper.foot_anchor_xy); no separate bolt-down feet
+    value: 'free-standing: the jig rests on the floor under its own weight (base.floor_contact); no floor anchors'
     unit: ''
-    source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+    source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
     status: DECLARED
   count:
-    value: 12
+    value: 0
     unit: ''
-    source: 3 feet x 4 anchors
-    status: DERIVED
+    source: no floor fixings
+    status: DECLARED
 icd:
   footprint_x:
     value: 789.16

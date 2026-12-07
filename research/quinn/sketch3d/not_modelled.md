@@ -1,11 +1,12 @@
 # Step 12.3 not modelled and input manifest
 
-237 unique feature ids across the five specs; 62 are not modelled (below), the rest are solids at every pose their source row applies (rule 6). Rows of kind line, arrow and callout are annotations (rule 3).
+260 unique feature ids across the five specs; 82 are not modelled (below), the rest are solids at every pose their source row applies (rule 6). Rows of kind line, arrow and callout are annotations (rule 3).
 
 ## Not modelled
 
 | Id | Reason |
 |---|---|
+| base_frame | superseded, Detail 12.4 R2 |
 | base_key_pockets | annotation (kind line, s2) |
 | base_pin_pocket | annotation (kind line, s2) |
 | base_plate | deleted, Design Notes 26 |
@@ -59,15 +60,34 @@
 | plan_axes | annotation (kind line, s3) |
 | plane_cc | annotation (kind line, s6) |
 | race | balls (Detail 12.2 rule 4) |
+| receiver_seat | deleted, Design Notes 28 |
+| receiver_spigot | deleted, Design Notes 28 |
+| ring_ear_a | superseded, Detail 12.4 R2 |
+| ring_ear_b | superseded, Detail 12.4 R2 |
+| ring_ear_c | superseded, Detail 12.4 R2 |
 | ring_ref | annotation (kind line, s3) |
 | section_line | annotation (kind line, s3) |
 | sightline_f6 | annotation (kind line, s2) |
 | slot_line_c | annotation (kind line, s2) |
 | slot_lines | annotation (kind line, s2) |
 | span_lt | annotation (kind line, s3) |
+| stab_ear_a | superseded, Detail 12.4 R2 |
+| stab_ear_b | superseded, Detail 12.4 R2 |
+| stab_ear_c | superseded, Detail 12.4 R2 |
+| stab_plate_a | superseded, Detail 12.4 R2 |
+| stab_plate_b | superseded, Detail 12.4 R2 |
+| stab_plate_c | superseded, Detail 12.4 R2 |
+| stab_post_a | superseded, Detail 12.4 R2 |
+| stab_post_b | superseded, Detail 12.4 R2 |
+| stab_post_c | superseded, Detail 12.4 R2 |
+| stab_top_a | superseded, Detail 12.4 R2 |
+| stab_top_b | superseded, Detail 12.4 R2 |
+| stab_top_c | superseded, Detail 12.4 R2 |
 | standoffs_c | fastener, M3 hex standoffs (Detail 12.2 rule 4); screw a and b copies not built |
 | sync_callout | annotation (kind callout, s3) |
 | wingnut_sweep | annotation (kind line, s3) |
+| receiver_seat_angle_px | deleted, Design Notes 28 |
+| receiver_seat_angle_nx | deleted, Design Notes 28 |
 
 ## Deleted (Design Notes 26)
 
@@ -88,6 +108,21 @@ Deleted ids: no solid at any pose; their spec rows stay, and every neighbour ent
 | node_block_150 | deleted, Detail 12.3 R1 gate item 4 (gate ruling (human, 2026-12-06)): no hanger strut lands on the stabilizer |
 | node_block_270 | deleted, Detail 12.3 R1 gate item 4 (gate ruling (human, 2026-12-06)): no hanger strut lands on the stabilizer |
 | node_block_30 | deleted, Detail 12.3 R1 gate item 4 (gate ruling (human, 2026-12-06)): no hanger strut lands on the stabilizer |
+| receiver_seat | deleted, Design Notes 28 |
+| stab_ear_a | superseded, Detail 12.4 R2 |
+| stab_ear_b | superseded, Detail 12.4 R2 |
+| stab_ear_c | superseded, Detail 12.4 R2 |
+| stab_plate_a | superseded, Detail 12.4 R2 |
+| stab_plate_b | superseded, Detail 12.4 R2 |
+| stab_plate_c | superseded, Detail 12.4 R2 |
+| stab_post_a | superseded, Detail 12.4 R2 |
+| stab_post_b | superseded, Detail 12.4 R2 |
+| stab_post_c | superseded, Detail 12.4 R2 |
+| stab_top_a | superseded, Detail 12.4 R2 |
+| stab_top_b | superseded, Detail 12.4 R2 |
+| stab_top_c | superseded, Detail 12.4 R2 |
+| receiver_seat_angle_px | deleted, Design Notes 28 |
+| receiver_seat_angle_nx | deleted, Design Notes 28 |
 
 ## Solids added beyond the spec ids
 
@@ -97,14 +132,12 @@ Rotated copies (rule 4, screw-train rows drawn for screw c only; rotated about t
 |---|---|---|---|
 | iris_envelope | ASSUMED | iris.throat_open_radius, drill.inner_barrel_id, drill.head_length (tip, head_top) | rule 5: iris (other developer): annulus iris.throat_open_radius to drill.inner_barrel_id / 2 over the head band tip to head_top |
 | spider_joint_envelope | ASSUMED | drill.inner_barrel_id, drill.length (drill_top), drill.barrel_socket_floor_above_tip | rule 5: spider-to-inner-barrel joint (other developer): disc r drill.inner_barrel_id / 2 from drill_top to the barrel socket floor |
-| receiver_seat_angle_px | ASSUMED | receiver_seat.angle_leg, receiver_seat.angle_thickness, receiver_seat.size_y, receiver_seat.thickness, frame.support_x, profile.width | 12.3 F3: receiver-seat hanger angle 30 x 30 x 3 (receiver_seat.form), L section on the support inner face x +82, bolts not drawn |
-| receiver_seat_angle_nx | ASSUMED | receiver_seat.angle_leg, receiver_seat.angle_thickness, receiver_seat.size_y, receiver_seat.thickness, frame.support_x, profile.width | 12.3 F3: receiver-seat hanger angle 30 x 30 x 3 (receiver_seat.form), L section on the support inner face x -82, bolts not drawn |
 
 Amendment A2: drill_tube_stub (S4 figure crop) and the fastener groups foot_bolt_a/b/c and standoffs_c are not modelled; standoffs_a and standoffs_b (rotated copies of standoffs_c, not spec ids) are not built. Amendment A3-2: core_100 and carrier (S4 figure parts), flange_bolts and nut_screws_a/b/c (fasteners) and race (balls) are not modelled; nut_screws_c's rotated copies are not built. carrier_screw_c stays a solid by the test plan source rule. core_750 (A3-1) is a solid at load and start from S1 r16 and at capture_end from S3 r14.
 
 ## Input manifest
 
-HEAD `3fea0dcb630ebc8df2f523be813eee4b2fdcf5d4`; FreeCAD 1.1.4.
+HEAD `572efdd3e12dc6c60f6fe5c2fa7f11fc6dce4e95`; FreeCAD 1.1.4.
 
 | File | SHA-256 |
 |---|---|

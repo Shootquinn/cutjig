@@ -125,6 +125,62 @@ def bbox_list(s):
     return [b.XMin, b.YMin, b.ZMin, b.XMax, b.YMax, b.ZMax]
 
 
+def col_box(s, i):
+    """12.4: (s, t) box in a column's frame: the solid rotated by -theta about Z, its bounding box. Column from the id
+    suffix (_a, _b, _c); other solids in column c's frame."""
+    x = i[-1] if len(i) > 2 and i[-2] == "_" and i[-1] in "abc" else "c"
+    th = PLAN["col_theta"][x]
+    r = s.copy()
+    r.rotate(V(0, 0, 0), V(0, 0, 1), -th)
+    b = r.BoundBox
+    return {"col": x, "theta": th, "s": [b.XMin, b.XMax], "t": [b.YMin, b.YMax]}
+
+
+def _hull(pts):
+    pts = sorted(set(pts))
+    if len(pts) < 3:
+        return pts
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, hi = [], []
+    for p in pts:
+        while len(lo) >= 2 and cross(lo[-2], lo[-1], p) <= 0:
+            lo.pop()
+        lo.append(p)
+    for p in reversed(pts):
+        while len(hi) >= 2 and cross(hi[-2], hi[-1], p) <= 0:
+            hi.pop()
+        hi.append(p)
+    return lo[:-1] + hi[:-1]
+
+
+def obb(s):
+    """12.4: edges of a Z-upright oriented box: least-area rectangle on the plan hull (rotating edge directions) x the
+    z extent. An upper bound on the optimal 3D box."""
+    vs = s.tessellate(0.2)[0]
+    if not vs:
+        b = s.BoundBox
+        return [b.XLength, b.YLength, b.ZLength]
+    h = _hull([(round(v.x, 4), round(v.y, 4)) for v in vs])
+    zs = [v.z for v in vs]
+    best = None
+    for k in range(len(h)):
+        a, b2 = h[k], h[(k + 1) % len(h)]
+        L_ = math.hypot(b2[0] - a[0], b2[1] - a[1])
+        if L_ < 1e-9:
+            continue
+        ux, uy = (b2[0] - a[0]) / L_, (b2[1] - a[1]) / L_
+        us = [p[0] * ux + p[1] * uy for p in h]
+        ws = [-p[0] * uy + p[1] * ux for p in h]
+        e = (max(us) - min(us), max(ws) - min(ws))
+        if best is None or e[0] * e[1] < best[0] * best[1]:
+            best = e
+    if best is None:
+        b = s.BoundBox
+        best = (b.XLength, b.YLength)
+    return [best[0], best[1], max(zs) - min(zs)]
+
+
 # ---------------------------------------------------------------- per pose
 
 def build_pose(pose):
@@ -159,6 +215,11 @@ def build_pose(pose):
         row = {k: sd[k] for k in ("id", "source_sketch", "revision", "form", "moves") if k in sd}
         row.update(bbox=bbox_list(s), volume=s.Volume, is_valid=bool(s.isValid()), axis_theta=sd.get("axis_theta"),
                    n_solids=len(s.Solids))
+        try:
+            row["col_box"] = col_box(s, i)
+            row["obb"] = obb(s)
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{i}: col_box/obb {e}")
         for k in ("simplification", "xy_exempt", "status", "copy_of", "screw", "note", "built_as"):
             if sd.get(k) is not None:
                 row[k] = sd[k]

@@ -1,7 +1,7 @@
-03:27:30 START poses ['load', 'start', 'capture_end', 'park', 'top_stop'] stages ['solids'] control shift_band
-03:27:32 POSE load solids 193 errors 0 1.9s
-03:27:34 POSE start solids 193 errors 0 1.7s
-03:27:36 POSE capture_end solids 193 errors 0 1.6s
-03:27:37 POSE park solids 192 errors 0 1.7s
-03:27:39 POSE top_stop solids 192 errors 0 1.6s
-03:27:39 FC STAGE COMPLETE
+04:40:48 START poses ['load', 'start', 'capture_end', 'park', 'top_stop'] stages ['solids'] control shift_band
+04:40:51 POSE load solids 196 errors 0 2.7s
+04:40:54 POSE start solids 196 errors 0 2.5s
+04:40:56 POSE capture_end solids 196 errors 0 2.4s
+04:40:58 POSE park solids 195 errors 0 2.4s
+04:41:01 POSE top_stop solids 195 errors 0 2.5s
+04:41:01 FC STAGE COMPLETE

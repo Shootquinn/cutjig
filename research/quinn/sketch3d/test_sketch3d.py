@@ -14,6 +14,7 @@ import functools
 import json
 import math
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -484,8 +485,13 @@ def t3d1_failures(d):
     present = {p: solids(d, p) for p in POSES}
     bad = [b for i in all_ids() for b in t3d1_id(d, i, nm, present)]
     modelled = {i for p in POSES for i in present[p] if i in set(all_ids())}
-    if len(modelled) + len(nm) != len(all_ids()):
-        bad.append(f"count: {len(modelled)} solids + {len(nm)} rows != {len(all_ids())}")
+    # G3 (12.4): not_modelled rows outside all_ids() must be generated ids deleted in 12.4 (the seat angles: s3d_plan
+    # generates them from the receiver_seat row, no spec or design row of their own); T12.4-11 checks them, T3D-1 excludes them
+    extra = [i for i in nm if i not in set(all_ids())]
+    bad += [f"{i}: not_modelled row for an id outside the specs and design files" for i in extra if i not in SEAT_DELETE or i not in DELETE]
+    n_nm = len(nm) - len(extra)
+    if len(modelled) + n_nm != len(all_ids()):
+        bad.append(f"count: {len(modelled)} solids + {n_nm} rows != {len(all_ids())}")
     return bad
 
 
@@ -1054,13 +1060,16 @@ def seat_failures(seat, st, refs, changed):
 
 
 def foot_failures(st):
+    """Each foot plate sits on the top of the base under it: base_frame (12.3), or, when base_frame is deleted (12.4 R2,
+    G3), its column's base member base_member_<x> (top face = bbox z_max; the member is a straight prism)."""
     bad = []
     for p in POSES:
-        bf = st["present"][p].get("base_frame")
         for f in FOOT_PLATES:
+            under = "base_frame" if "base_frame" not in DELETE else f"base_member_{f[-1]}"
+            bf = st["present"][p].get(under)
             fp = st["present"][p].get(f)
             if bf is None or fp is None or abs(fp["bbox"][2] - bf["bbox"][5]) > TOL:
-                bad.append(f"{p} {f}: z_min {fp and fp['bbox'][2]} not on the base_frame top {bf and bf['bbox'][5]}")
+                bad.append(f"{p} {f}: z_min {fp and fp['bbox'][2]} not on the {under} top {bf and bf['bbox'][5]}")
     return bad
 
 
@@ -2179,15 +2188,43 @@ def _ev(v, P):
 
 
 def slot_hit(xy, row, P):
-    """True if bolt xy lies on a top-face slot line of base_member row: lines parallel to `ends` at
-    +-profile.slot_pitch / 2, within TOL_BASE, between the ends."""
+    """True if bolt xy lies on a bolt line of base_member row: lines parallel to `ends` at +-h, within TOL_BASE,
+    between the ends. h = the row's `bolt_line` key (G3: steel arm, bolts outside the section) or
+    profile.slot_pitch / 2 (top-face slot lines)."""
     (x1, y1), (x2, y2) = [[_ev(c, P) for c in e] for e in row["ends"]]
     L_ = math.hypot(x2 - x1, y2 - y1)
     ux, uy = (x2 - x1) / L_, (y2 - y1) / L_
     a = (xy[0] - x1) * ux + (xy[1] - y1) * uy
     n = -(xy[0] - x1) * uy + (xy[1] - y1) * ux
-    h = P.get("profile.slot_pitch") / 2
+    h = _ev(row["bolt_line"], P) if row.get("bolt_line") else P.get("profile.slot_pitch") / 2
     return -TOL_BASE <= a <= L_ + TOL_BASE and min(abs(n - h), abs(n + h)) <= TOL_BASE
+
+
+FLOOR_KEYS = ("frame_upper.foot_anchor", "bolt_down.anchor")   # G3: no floor term in the 12.4 layer
+
+
+def floor_failures(ovl, rows, md, P):
+    """G3 (user ruling 2026-12-07, free-standing): no floor-anchor key in the merged layer, bolt_down.count 0, no live
+    foot_anchor row; under STIFF_HEAD each path's Band cell (first number = low band) >= stabilizer.stiffness_min."""
+    bad = [f"{k}: floor term in the layer (free-standing)" for k in sorted(ovl) if k.startswith(FLOOR_KEYS)]
+    if P.has("bolt_down.count") and _ev(P.get("bolt_down.count"), P) != 0:
+        bad.append(f"bolt_down.count {P.get('bolt_down.count')}, want 0 (free-standing)")
+    bad += [f"{d['id']}: floor anchor row" for d in rows if d["id"] not in DELETE and (d.get("role") == "foot_anchor" or d["id"].startswith("foot_anchor"))]
+    sec, smin = md_section(md, STIFF_HEAD), P.get("stabilizer.stiffness_min")
+    if sec is None:
+        return bad + [f"MISSING '{STIFF_HEAD}' in {LAYOUT_MD.name}"]
+    lows = {}
+    for r in md_rows(sec):
+        if r and r[0].strip() in K_PATHS and len(r) > 2:
+            m = re.search(r"[0-9]*\.?[0-9]+", r[2])
+            lows[r[0].strip()] = float(m.group()) if m else None
+    for case in K_PATHS:
+        lo = lows.get(case)
+        if lo is None:
+            bad.append(f"{case}: no low band in the Band cell under '{STIFF_HEAD}'")
+        elif lo < smin * (1 - 1e-9):
+            bad.append(f"{case}: low band {lo} N/um < stabilizer.stiffness_min {smin}")
+    return bad
 
 
 def t12412_failures(rows, st, P, t3):
@@ -2262,8 +2299,25 @@ def t12412_inputs():
 
 
 def test_t12412_base_anchors():
-    bad = t12412_failures(*t12412_inputs())
+    rows, st, P, t3 = t12412_inputs()
+    bad = t12412_failures(rows, st, P, t3) + floor_failures(overlay_all(), rows, text(LAYOUT_MD), P)   # G3
     assert not bad, f"T12.4-12: {len(bad)}: {bad[:10]}"
+
+
+def test_control_floor_term():
+    """G3 in-test: a frame_upper.foot_anchor_k key added to the layer, and the ring Band cell set to 0.114 low;
+    T12.4-12 must fire on both."""
+    need(DESIGN14), need(OVL14)
+    rows, P, md = design_rows(), player(), text(LAYOUT_MD)
+    ovl = overlay_all()
+    base = floor_failures(ovl, rows, md, P)
+    got = [b for b in floor_failures({**ovl, "frame_upper.foot_anchor_k": {"value": 12241.3}}, rows, md, P) if b not in base]
+    assert any(b.startswith("frame_upper.foot_anchor_k: floor term") for b in got), f"G3 did not fire on a floor key: {got}"
+    sec = md_section(md, STIFF_HEAD)
+    assert sec, f"MISSING '{STIFF_HEAD}'"
+    bad_sec = "\n".join(re.sub(r"^(\|\s*ring-to-frame\s*\|[^|]*\|)[^|]*\|", r"\1 0.114 to 0.2 |", ln) for ln in sec.splitlines())
+    got = [b for b in floor_failures(ovl, rows, md.replace(sec, bad_sec), P) if b not in base]
+    assert any(b.startswith("ring-to-frame: low band 0.114") for b in got), f"G3 did not fire on a short low band: {got}"
 
 
 def shift_foot(rows, P, x, dr):
@@ -2339,3 +2393,25 @@ def test_control_bracket_assumed():
                         for ln in sec.splitlines())
     got = [b for b in t12413_failures(md.replace(sec, bad_sec)) if b not in base]
     assert any(b.startswith("bottom_bracket: governing") for b in got), f"T12.4-13 did not fire: {got}"
+
+
+# ---------------------------------------------------------------- G3 (Rerun: floor contact): T12.3-1 foot base, T3D-1 generated deletes
+
+def test_control_foot_lifted():
+    """In-test (G3): foot_plate_a raised 1 mm at capture_end; T12.3-1 foot check (on base_member_a in 12.4) must fire."""
+    st = copy.deepcopy(build_state(OUT))
+    fp = st["present"][CONTROL_POSE]["foot_plate_a"]
+    fp["bbox"] = [v + (1.0 if k in (2, 5) else 0.0) for k, v in enumerate(fp["bbox"])]
+    got = [b for b in foot_failures(st) if b not in foot_failures(build_state(OUT))]
+    assert any(b.startswith(f"{CONTROL_POSE} foot_plate_a") for b in got), f"T12.3-1 foot check did not fire: {got}"
+
+
+def test_control_stray_not_modelled(tmp_path):
+    """In-test (G3): a not_modelled row for an id outside all_ids() and outside the 12.4 seat deletes; T3D-1 must fire."""
+    for p in POSES:
+        shutil.copy(OUT / f"solids_{p}.json", tmp_path / f"solids_{p}.json")
+    nm = copy.deepcopy(jload(OUT / "not_modelled.json"))
+    nm["rows"].append({"id": "stray_part_zz", "reason": "control"})
+    (tmp_path / "not_modelled.json").write_text(json.dumps(nm), encoding="utf-8")
+    got = t3d1_failures(tmp_path)
+    assert any(b.startswith("stray_part_zz: not_modelled row") for b in got), f"T3D-1 did not fire on a stray not_modelled row: {got}"

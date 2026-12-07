@@ -7,6 +7,7 @@ check first: each mesh's vertex box against solids_<pose>.json.
 """
 import json
 import math
+import textwrap
 import sys
 from pathlib import Path
 
@@ -32,16 +33,16 @@ COL = {"fixed": "#8c96a0", "moves": "#d9822b", "base_part": "#2f6fd0", "assumed_
 ALPHA = {"fixed": 1.0, "moves": 0.4, "base_part": 1.0, "assumed_envelope": 0.6, "rotated_copy": 1.0,
          "design_rail": 1.0, "design_fixed": 0.7, "design_moves": 0.4}   # I4; F1: moving design rows at 0.4 like other moving parts
 LEGEND = [("fixed", "fixed parts"), ("moves", "moving parts (alpha 0.4)"), ("base_part", "Step 7 base parts"),
-          ("rotated_copy", "rotated copies (screw a, b)"), ("assumed_envelope", "ASSUMED envelopes (incl. receiver-seat angles)"),
-          ("design_rail", "Step 12.3 rails (fixed)"),
-          ("design_fixed", "Step 12.3 fixed rows (receiver seat, descent re-ties)"),
-          ("design_moves", "Step 12.3 moving rows (stabilizer carriages, brackets, links; alpha 0.4)")]
+          ("rotated_copy", "rotated copies (screw a, b)"), ("assumed_envelope", "ASSUMED envelopes"),
+          ("design_rail", "Step 12.3 / 12.4 rails (fixed)"),
+          ("design_fixed", "Step 12.3 / 12.4 fixed rows (base, feet, gussets, stand node, descent re-ties)"),
+          ("design_moves", "Step 12.3 / 12.4 moving rows (carriages, printed brackets, links, lug; alpha 0.4)")]
 
 
 def key(s):
     if s["form"] in ("base_part", "assumed_envelope", "rotated_copy"):
         return s["form"]
-    if s.get("revision") == "12.3":
+    if s.get("revision") in ("12.3", "12.4"):
         if s["id"].startswith("rail_"):
             return "design_rail"
         return "design_moves" if s["moves"] else "design_fixed"
@@ -88,9 +89,9 @@ def iso(pose, mdir, markers):
         if s:
             c = centre(s["bbox"])
             ax.text(c[0], c[1], s["bbox"][5] + 150, f"screw {L}", fontsize=12, weight="bold", color="k", zorder=12)
-    zt = sols["base_frame"]["bbox"][5] if "base_frame" in sols else 60   # 12.3: base plate deleted, frame top
-    ax.quiver(0, 0, zt + 2, 330, 0, 0, color="k", linewidth=1.5, arrow_length_ratio=0.12)   # I2: slot line C, +X
-    ax.text(345, 0, zt + 10, "slot line C (+X)", fontsize=11)
+    zt = sols["base_member_c"]["bbox"][5] if "base_member_c" in sols else 60   # 12.3: base plate deleted, frame top
+    ax.quiver(0, 0, zt + 2, 330, 0, 0, color="k", linewidth=1.5, arrow_length_ratio=0.12)   # +X axis
+    ax.text(345, 0, zt + 10, "+X", fontsize=11)
     # I3, F2: markers in the receiver area (r < 250, z_S < 400) take leaders to a column off the seat footprint, to the
     # screen-left of the receiver (azim -40: screen-left is (-0.64, -0.77)); the others keep the staggered short leaders
     near = sorted({n for n, (p_, loc) in markers if p_ == pose and loc and math.hypot(loc[0], loc[1]) < 250 and loc[2] < 400})
@@ -116,7 +117,7 @@ def iso(pose, mdir, markers):
     ax.set_ylabel("y (mm)", fontsize=11)
     ax.set_zlabel("z_S (mm)", fontsize=11)
     extra = "; top_stop = park + 5 (jackscrew.top_stop_overtravel)" if pose == "top_stop" else ""   # I5
-    ax.set_title(f"Step 12.3 3D sketch assembly, pose {pose} (tip {sj['tip_z_S']:.2f} z_S){extra}\n"
+    ax.set_title(f"Step 12.4 (R2) 3D sketch assembly, pose {pose} (tip {sj['tip_z_S']:.2f} z_S){extra}\n"
                  "G-numbered markers: geometry findings in clash_report.md (receiver-area markers led out to the left)", fontsize=12)
     ax.tick_params(labelsize=10)
     ax.legend(handles=legend_handles() + [Patch(facecolor="yellow", edgecolor="k", label="geometry finding marker")],
@@ -218,9 +219,16 @@ def section_panel(ax, pose, mdir, numbers, plane, xlim, title, tfs=7):
     return labels
 
 
+RAIL_PLANE = "s_c_rail"   # 12.4: plane through rail c on the column inboard face
+
+
+def _s_plane(P):
+    return P.get("frame_upper.radius") - P.get("profile.width") / 2 - P.get("guide.rail_height") / 2
+
+
 def section(mdir):
     P = SP.params13()
-    th, s_c = P.get("jackscrew.angle")[2], P.get("frame_upper.radius")
+    th, s_c = P.get("jackscrew.angle")[2], _s_plane(P)
     fig = plt.figure(figsize=(22, 17), dpi=110)
     gs = fig.add_gridspec(1, 5, width_ratios=[840, 840, 420, 420, 520], wspace=0.12)
     numbers, panels = {}, []
@@ -231,8 +239,8 @@ def section(mdir):
         ax.set_ylabel("z_S (mm)")
     for k, pose in enumerate(("load", "capture_end")):   # F7: cut at the rail-c centreline through bracket c
         ax = fig.add_subplot(gs[0, 2 + k])
-        panels.append((ax, section_panel(ax, pose, mdir, numbers, "s_c", (-140, 280),
-                                         f"s = {s_c:g} at theta {th:g}\n(rail_c centreline, bracket c), {pose}")))
+        panels.append((ax, section_panel(ax, pose, mdir, numbers, RAIL_PLANE, (-140, 280),
+                                         f"s = {s_c:g} at theta {th:g}\n(rail c on the inboard face, brackets c), {pose}")))
         ax.set_xlabel("t (mm) = x; seen from the drill axis")
     for ax, labels in panels:
         place_labels(ax, labels)
@@ -243,8 +251,8 @@ def section(mdir):
     for col, chunk in enumerate((items[:half], items[half:])):
         side.text(0.0 + 0.5 * col, 0.99, "\n".join(f"{n:>3}  {i}" for i, n in chunk), fontsize=6.3, va="top",
                   family="monospace", transform=side.transAxes)
-    fig.suptitle("Step 12.3 sections: x = 0 through the drill axis and screw c (theta 270), seen from +X; and s = frame_upper.radius "
-                 "through the column-c rail centreline and stabilizer bracket c. True cut, hatched; colours as the isometric views; "
+    fig.suptitle("Step 12.4 sections: x = 0 through the drill axis and screw c (theta 270), seen from +X; and s = R - 30 - 7.5 "
+                 "through rail c on the column-c inboard face and the printed brackets c. True cut, hatched; colours as the isometric views; "
                  "numbers keyed to the list", fontsize=10)
     fig.legend(handles=[Patch(facecolor=COL[k], label=t) for k, t in LEGEND], loc="lower right", fontsize=8)
     p = HERE / "section_screw_c.png"
@@ -613,7 +621,7 @@ def section_pair(mdir, numbers, plane):
     """r2 X1: one section pair per figure (load, capture_end), sized for a full-width page, numbers as section_screw_c.png.
     Writes the pair's key to out/section_keys.json for the DOCX table."""
     P = SP.params13()
-    th, s_c = P.get("jackscrew.angle")[2], P.get("frame_upper.radius")
+    th, s_c = P.get("jackscrew.angle")[2], _s_plane(P)
     if plane == "x0":
         fig, axs = plt.subplots(1, 2, figsize=(9.4, 12.6), dpi=150)
         xlim, xl = (-420, 420), "y (mm); seen from +X"
@@ -642,6 +650,175 @@ def section_pair(mdir, numbers, plane):
     return p
 
 
+# ---------------------------------------------------------------- 12.4: bracket and gusset close-ups, base plan
+
+PRINT_ARROW = "#00a0e0"
+
+
+def _mesh_ax(ax, mesh, sols, ids, R3, alpha_override=None, hi=()):
+    """Draw meshes of ids in a frame given by R3 (world xyz -> frame (s, t, z))."""
+    for i in ids:
+        m = mesh.get(i)
+        if not m:
+            continue
+        tris = [[R3(m["v"][k]) for k in f] for f in m["f"]]
+        k = key(sols[i])
+        col = "#1f9e4a" if i in hi else COL[k]
+        a = 0.95 if i in hi else (alpha_override if alpha_override is not None else max(ALPHA[k], 0.25))
+        ax.add_collection3d(Poly3DCollection(tris, facecolor=col, edgecolor="k" if i in hi else "none", linewidth=0.1, alpha=a))
+
+
+def _col_frame(P, x):
+    th = math.radians(P.get("jackscrew.angle")[{"b": 0, "a": 1, "c": 2}[x]])
+    c, s_ = math.cos(th), math.sin(th)
+    return lambda v: (v[0] * c + v[1] * s_, -v[0] * s_ + v[1] * c, v[2])
+
+
+def bracket_closeup(mdir, role, pose="load", x="a"):
+    """Printed bracket of column x in its column frame (s radial, t tangential), neighbours translucent, printer-Z arrow."""
+    P = SP.params13()
+    mesh, sj, sols = load_pose(pose, mdir)
+    R3 = _col_frame(P, x)
+    i = f"{role}_{x}"
+    b = sols[i]["col_box"]
+    zb = sols[i]["bbox"][2], sols[i]["bbox"][5]
+    lo = [b["s"][0] - 60, b["t"][0] - 60, zb[0] - 60]
+    hi_ = [b["s"][1] + 80, b["t"][1] + 60, zb[1] + 60]
+    near = []
+    for j, sd in sols.items():
+        if j == i or j not in mesh:
+            continue
+        cb = sd.get("col_box") if sd.get("col_box", {}).get("col") == x else None
+        if cb is None:
+            vs = [R3(v) for v in mesh[j]["v"]]
+            cb = {"s": [min(v[0] for v in vs), max(v[0] for v in vs)], "t": [min(v[1] for v in vs), max(v[1] for v in vs)]}
+        if cb["s"][1] < lo[0] or cb["s"][0] > hi_[0] or cb["t"][1] < lo[1] or cb["t"][0] > hi_[1] or sd["bbox"][5] < lo[2] or sd["bbox"][2] > hi_[2]:
+            continue
+        near.append(j)
+    fig = plt.figure(figsize=(10, 9), dpi=120)
+    ax = fig.add_subplot(projection="3d", computed_zorder=False)
+    _mesh_ax(ax, mesh, sols, near, R3, alpha_override=0.18)
+    _mesh_ax(ax, mesh, sols, [i], R3, hi=(i,))
+    # printer Z: along the column radial s (bracket flange face on the bed), per top_bracket / bottom_bracket.print_orientation
+    zc = (zb[0] + zb[1]) / 2
+    tc = (b["t"][0] + b["t"][1]) / 2
+    ax.quiver(b["s"][0] - 40, tc, zc, 70, 0, 0, color=PRINT_ARROW, linewidth=3, arrow_length_ratio=0.25)
+    ax.text(b["s"][0] - 40, tc, zc + 18, "printer Z (s)", color=PRINT_ARROW, fontsize=11, weight="bold")
+    ax.set_xlim(lo[0], hi_[0]); ax.set_ylim(lo[1], hi_[1]); ax.set_zlim(lo[2], hi_[2])
+    ax.set_box_aspect((hi_[0] - lo[0], hi_[1] - lo[1], hi_[2] - lo[2]))
+    ax.view_init(elev=20, azim=-60)
+    ax.set_xlabel(f"s, column {x} radial (mm)"); ax.set_ylabel("t (mm)"); ax.set_zlabel("z_S (mm)")
+    ob = sols[i].get("obb") or [0, 0, 0]
+    orient = P.get(f"{role}.print_orientation") if P.has(f"{role}.print_orientation") else ""
+    ax.set_title(f"{i} (printed CF-PC, green) at {pose}, column-{x} frame; neighbours translucent\n"
+                 f"box {ob[0]:.1f} x {ob[1]:.1f} x {ob[2]:.1f} mm\n" + "\n".join(textwrap.wrap(f"orientation: {orient}", 110)), fontsize=9)
+    out = HERE / f"closeup_{role}_{x}_{pose}.png"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    return out
+
+
+def gusset_closeup(mdir, pose="load", x="c"):
+    """Column-foot printed gussets of column x with the foot plate, arm and column; printer-Z arrow along t."""
+    P = SP.params13()
+    mesh, sj, sols = load_pose(pose, mdir)
+    R3 = _col_frame(P, x)
+    ids = [f"foot_gusset_l_{x}", f"foot_gusset_r_{x}"]
+    ctx = [f"foot_plate_{x}", f"base_member_{x}", f"frame_upper_{x}", f"rail_low_{x}"]
+    fig = plt.figure(figsize=(10, 8), dpi=120)
+    ax = fig.add_subplot(projection="3d", computed_zorder=False)
+    def clip(i):
+        m = mesh.get(i)
+        if not m:
+            return
+        # context parts are prisms: draw their column-frame box clipped to the view window
+        vs = [R3(v) for v in m["v"]]
+        lo = [max(min(v[0] for v in vs), 150), max(min(v[1] for v in vs), -140), max(min(v[2] for v in vs), 0)]
+        hi = [min(max(v[0] for v in vs), 420), min(max(v[1] for v in vs), 140), min(max(v[2] for v in vs), 260)]
+        if any(lo[k] >= hi[k] for k in range(3)):
+            return
+        c = [[(lo[0] if q & 1 == 0 else hi[0]), (lo[1] if q & 2 == 0 else hi[1]), (lo[2] if q & 4 == 0 else hi[2])] for q in range(8)]
+        faces = [[c[0], c[1], c[3], c[2]], [c[4], c[5], c[7], c[6]], [c[0], c[1], c[5], c[4]], [c[2], c[3], c[7], c[6]],
+                 [c[0], c[2], c[6], c[4]], [c[1], c[3], c[7], c[5]]]
+        col = {"foot_plate": "#9aa5ae", "base_member": "#5b6670", "frame_upper": "#d9822b", "rail_low": "#2aa198"}
+        ax.add_collection3d(Poly3DCollection(faces, facecolor=next(v for k_, v in col.items() if i.startswith(k_)), edgecolor="k",
+                                             linewidth=0.2, alpha=0.25))
+    for i in ctx:
+        clip(i)
+    _mesh_ax(ax, mesh, sols, ids, R3, hi=tuple(ids))
+    g = sols[ids[1]]["col_box"]
+    ax.quiver((g["s"][0] + g["s"][1]) / 2, g["t"][0], sols[ids[1]]["bbox"][5] + 20, 0, 60, 0, color=PRINT_ARROW, linewidth=3, arrow_length_ratio=0.25)
+    ax.text((g["s"][0] + g["s"][1]) / 2, g["t"][0], sols[ids[1]]["bbox"][5] + 35, "printer Z (t): web face on the bed", color=PRINT_ARROW, fontsize=10, weight="bold")
+    ax.set_xlim(150, 420); ax.set_ylim(-140, 140); ax.set_zlim(0, 260)
+    ax.set_box_aspect((270, 280, 260))
+    ax.view_init(elev=22, azim=-55)
+    ax.set_xlabel(f"s, column {x} radial (mm)"); ax.set_ylabel("t (mm)"); ax.set_zlabel("z_S (mm)")
+    ob = sols[ids[0]].get("obb") or [0, 0, 0]
+    ax.set_title(f"Column {x} foot: printed CF-PC gussets (green), envelope {ob[0]:.0f} x {ob[1]:.0f} x {ob[2]:.0f} mm, on the steel foot plate "
+                 "and the 30-6060 arm", fontsize=9)
+    out = HERE / f"closeup_foot_gusset_{x}.png"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    return out
+
+
+BASE_IDS = ("base_member_a", "base_member_b", "base_member_c", "foot_plate_a", "foot_plate_b", "foot_plate_c", "node_bracket_acute_a", "node_bracket_obtuse_a",
+            "node_bracket_acute_b", "node_bracket_obtuse_b", "foot_gusset_l_a", "foot_gusset_r_a", "foot_gusset_l_b", "foot_gusset_r_b", "foot_gusset_l_c", "foot_gusset_r_c",
+            "stand_node", "frame_upper_a", "frame_upper_b", "frame_upper_c", "receiver")
+BASE_COL = {"base_member": "#5b6670", "node_bracket": "#7cc47f", "foot_plate": "#9aa5ae", "foot_gusset": "#1f9e4a", "stand_node": "#c2187a",
+            "frame_upper": "#d9822b", "receiver": "#2f6fd0"}
+
+
+def base_plan(mdir, pose="load"):
+    """Plan view (z_S below 200) of the base on the floor: arms, node brackets, feet, gussets, stand node, column tubes, receiver."""
+    P = SP.params13()
+    mesh, sj, sols = load_pose(pose, mdir)
+    fig, ax = plt.subplots(figsize=(10, 10), dpi=130)
+    order = ["base_member", "node_bracket", "foot_plate", "frame_upper", "foot_gusset", "stand_node", "receiver"]
+    for grp in order:
+        for i in BASE_IDS:
+            if not i.startswith(grp) or i not in mesh:
+                continue
+            m = mesh[i]
+            tris = [[(m["v"][k][0], m["v"][k][1]) for k in f] for f in m["f"] if min(m["v"][k][2] for k in f) < 200]
+            if not tris:
+                continue
+            u = unary_union([SPoly(t).buffer(0.01) for t in tris if SPoly(t).area > 1e-6])
+            geoms = getattr(u, "geoms", [u])
+            for gg in geoms:
+                ax.add_patch(Polygon(list(gg.exterior.coords), closed=True, facecolor=BASE_COL[grp], edgecolor="k", linewidth=0.4,
+                                     alpha=0.35 if grp == "receiver" else 0.85))
+    for x, i in (("a", 1), ("b", 0), ("c", 2)):
+        for (bx, by) in P.get(f"frame_upper.foot_bolts_{x}"):
+            ax.add_patch(plt.Circle((bx, by), 4.5, facecolor="white", edgecolor="k", linewidth=0.6, zorder=5))
+        th = math.radians(P.get("jackscrew.angle")[i])
+        ax.text(330 * math.cos(th) + 70 * math.cos(th), 330 * math.sin(th) + 70 * math.sin(th), f"column {x}", ha="center", fontsize=11, weight="bold")
+    ax.plot([0], [0], marker="+", color="k", markersize=14)
+    ax.text(8, 8, "drill axis", fontsize=9)
+    r_h = P.get("frame_upper.radius") + 90.0
+    hull = [(r_h * math.cos(math.radians(a)), r_h * math.sin(math.radians(a))) for a in (30, 150, 270, 30)]
+    ax.plot(*zip(*hull), color="#d62728", linestyle="--", linewidth=0.8)
+    for x, i in (("a", 1), ("b", 0), ("c", 2)):   # floor contact under each foot: the arm bottom, R - 105 to R + 105 along the radial
+        th = math.radians(P.get("jackscrew.angle")[i]); c_, s_ = math.cos(th), math.sin(th)
+        r0, r1 = P.get("frame_upper.radius") - 105, P.get("frame_upper.radius") + 105
+        ax.plot([r0 * c_, r1 * c_], [r0 * s_, r1 * s_], color="#d62728", linewidth=3, alpha=0.6, zorder=6)
+    ax.text(0, 200, f"tipping hull (outer foot contact, R + 90), edge {P.get('base.footprint_tip_edge'):.1f} from the axis", ha="center", color="#d62728", fontsize=9)
+    ax.set_xlim(-460, 460); ax.set_ylim(-460, 360)
+    ax.set_aspect("equal")
+    ax.set_xlabel("x (mm)"); ax.set_ylabel("y (mm)")
+    ax.legend(handles=[Patch(facecolor=BASE_COL[g], label=t) for g, t in (
+        ("base_member", "30-6060 arms (R2-7 star)"), ("node_bracket", "printed CF-PC node wedges (4)"),
+        ("foot_plate", "column foot plates 210 x 210 x 10"), ("foot_gusset", "printed CF-PC foot gussets"),
+        ("stand_node", "stand node pad 120 x 120 x 8"), ("frame_upper", "column tubes"), ("receiver", "receiver placeholder (Sean)"))]
+        + [Patch(facecolor="white", edgecolor="k", label="M8 foot bolts in the top slots (8 per foot)"),
+           Patch(facecolor="#d62728", alpha=0.6, label="floor contact under each foot (arm bottom)")], loc="lower left", fontsize=8)
+    ax.set_title("Step 12.4 base, plan (on the floor under its own weight, no anchors): z_S below 200", fontsize=11)
+    out = HERE / "plan_base.png"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    return out
+
+
 if __name__ == "__main__":
     md = sys.argv[1]
     marks = R.geometry_markers()
@@ -650,9 +827,10 @@ if __name__ == "__main__":
         print(p.name, f"mesh-vs-solids bbox max diff {off:.3f}")
     sp_, nums = section(md)
     print(sp_.name)
-    for pl in ("x0", "s_c"):
+    for pl in ("x0", RAIL_PLANE):
         print(section_pair(md, nums, pl).name)
-    print(closeup("load", md).name)
-    print(elevation(md).name)
-    p, off, off_fc = seat_plan(md)
-    print(p.name, f"mesh-vs-solids bbox max diff {off:.3f}; seat_plan.json-vs-solids {off_fc:.3f}")
+    for role in ("top_bracket", "bottom_bracket"):
+        for x in "abc":
+            print(bracket_closeup(md, role, "load", x).name)
+    print(gusset_closeup(md, "load", "c").name)
+    print(base_plan(md).name)

@@ -1,0 +1,71 @@
+{
+ "evidence_R2_7": {
+  "star_6060_printed_nodes": [
+   0.0084,
+   "top_stop"
+  ],
+  "star_6060_rigid_nodes": [
+   0.0318,
+   "top_stop"
+  ]
+ },
+ "section": {
+  "E": 200000.0,
+  "G": 77000.0,
+  "A": 1100.0,
+  "I": 559166.6666666666,
+  "J": 831875.0
+ },
+ "k_flange": 199111.11111111112,
+ "k_foot": 1814400000.0,
+ "paths": {
+  "ring_nom": [
+   0.1952,
+   "top_stop",
+   {
+    "load": 0.196,
+    "start": 0.2171,
+    "capture_end": 0.373,
+    "park": 0.196,
+    "top_stop": 0.1952
+   }
+  ],
+  "ring_lo": [
+   0.1726,
+   "top_stop",
+   {
+    "load": 0.1732,
+    "start": 0.1909,
+    "capture_end": 0.3152,
+    "park": 0.1732,
+    "top_stop": 0.1726
+   }
+  ],
+  "stab_nom": [
+   0.3518,
+   "top_stop",
+   {
+    "load": 0.3539,
+    "start": 0.4136,
+    "capture_end": 0.843,
+    "park": 0.3539,
+    "top_stop": 0.3518
+   }
+  ],
+  "stab_lo": [
+   0.2717,
+   "top_stop",
+   {
+    "load": 0.273,
+    "start": 0.3103,
+    "capture_end": 0.5312,
+    "park": 0.273,
+    "top_stop": 0.2717
+   }
+  ]
+ },
+ "ties_30x30_ring_nom": 0.1954,
+ "requirement": 0.143,
+ "floor_term": null,
+ "reference": "stand node on member C under the drill axis, 6 dof held; nothing else held"
+}
