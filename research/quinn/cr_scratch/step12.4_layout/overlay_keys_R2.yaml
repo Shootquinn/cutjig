@@ -1,4 +1,4 @@
-# Step 12.4 candidate overlay keys (The Engineer, 3a, 2026-12-06; gate 3g rulings 3 and 5, 2026-12-07). Layer: params + proposed + proposed_overlay_12.3.yaml + this. Script: research/quinn/cr_scratch/step12.4_layout/r2_layout.py
+# Step 12.4 candidate overlay keys (The Engineer, 3a, 2026-12-06; gate 3g rulings 3 and 5, 2026-12-07; 3a2: R2-7 base, R2-8 brackets, CF-PC, 2026-12-07). Layer: params + proposed + proposed_overlay_12.3.yaml + this. Scripts: research/quinn/cr_scratch/step12.4_layout/r2_layout.py, research/quinn/cr_scratch/step12.4_layout/base_layout.py
 frame_upper:
   radius:
     value: 290.0
@@ -12,6 +12,108 @@ frame_upper:
     source: 'box tie ring outer radius: column outer face + 6 (R1 clearance 310 - 304 kept); Sean re-draws the box'
     status: DERIVED
     expr: frame_upper.radius + profile.width / 2 + 6
+  foot:
+    value: 'all three columns on identical anchored feet on their base member''s centreline: steel plate frame_upper.foot_plate_y (along) x frame_upper.foot_plate_x (across) x 10, 8 x M8 at +-60, +-90 along
+      in the member''s top slot lines (+-15), four floor anchors through 60 spacer tubes at the plate corners (frame_upper.foot_anchor_xy)'
+    unit: ''
+    source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+    status: DECLARED
+  foot_plate_x:
+    value: 210.0
+    unit: mm
+    source: 'R2-7: across the member, wide enough for corner anchors at +-85 outside the 60 member (was 90)'
+    status: DECLARED
+  foot_anchor_xy:
+    value:
+    - 90.0
+    - 85.0
+    unit: mm
+    source: floor anchors per foot at (+-90 along, +-85 across) about the column centre; M8 through a steel spacer tube 60 long (floor to plate underside)
+    status: DECLARED
+  foot_anchor_k:
+    value: 12241.3
+    unit: N/mm
+    source: 'per corner: M8 floor anchor 20000 (ASSUMED) in series with the plate overhang 3 E I / L^3 31555; band x0.3 to x3'
+    status: ASSUMED
+  foot_bolt_slot_x:
+    value: 15.0
+    unit: mm
+    source: member top slot lines +-15 about the member centreline, every foot (R2-7)
+    status: DERIVED
+    expr: profile.slot_offset
+  foot_c_plate_x:
+    value: 220
+    unit: mm
+    source: NO ROLE in R2-7 (column c on the same foot as a and b); member c foot plate 220 (x) x 130 (y) x 10 steel, x -110 to 110, y -304 to -174, on the base plate top bridging base.column_notch 70 x
+      65; outer edge flush with the plate edge y -304 (Design Note 47 addendum 3 (i) '12 x M8 bridging (Rec.)'; Designer 2.R R1d (research/sean/cr_scratch/step2_designer_rvalues.md) 1)
+    status: ASSUMED
+  foot_c_plate_y:
+    value: 130
+    unit: mm
+    source: NO ROLE in R2-7 (column c on the same foot as a and b); Design Note 47 addendum 3 (i); Designer 2.R R1d (research/sean/cr_scratch/step2_designer_rvalues.md) 1
+    status: ASSUMED
+  foot_c_plate_mass:
+    value: 2.2451
+    expr: frame_upper.foot_c_plate_x * frame_upper.foot_c_plate_y * frame_upper.foot_plate_thickness * 0.00000785
+    unit: kg
+    source: 'NO ROLE in R2-7 (column c on the same foot as a and b); steel 7850 kg/m3; fixed, outside W (Designer 2.R R1d (research/sean/cr_scratch/step2_designer_rvalues.md) 1: 2.245)'
+    status: DERIVED
+  foot_c_bolt_count:
+    value: 12
+    unit: ''
+    source: 'NO ROLE in R2-7 (column c on the same foot as a and b); member c foot: 8 rail + 4 plate-support slot-8 M8 (Design Note 47 addendum 3 (i): SF 2.62 at the one-pad bound, N5 1974.62 N, Designer
+      2.R R1d (research/sean/cr_scratch/step2_designer_rvalues.md) 1; 2.54 at N5 2037.73 N, S6-13, DERIVED)'
+    status: ASSUMED
+  foot_c_bolt_rows:
+    value:
+    - 60
+    - 90
+    unit: mm
+    source: NO ROLE in R2-7 (column c on the same foot as a and b); rail bolts at x +-60, +-90 on the rail slot lines y -289 and -259 (rail centre -frame_upper.radius +- frame_upper.foot_c_slot_x) (Design
+      Note 47 addendum 3 (i); Designer 2.R R1d (research/sean/cr_scratch/step2_designer_rvalues.md) 1)
+    status: ASSUMED
+  foot_c_slot_x:
+    value: 15.0
+    expr: profile.slot_offset
+    unit: mm
+    source: NO ROLE in R2-7 (column c on the same foot as a and b); rail top slot lines +-15 about the rail centre y -274 (profile.slot_offset; Designer 2.R R1d (research/sean/cr_scratch/step2_designer_rvalues.md)
+      1)
+    status: DERIVED
+  foot_c_support_x:
+    value: 97
+    unit: mm
+    source: NO ROLE in R2-7 (column c on the same foot as a and b); plate-support bolts at x +-97 (frame.support_x 112 - 15, inner top slot) (Designer 2.R R1d (research/sean/cr_scratch/step2_designer_rvalues.md)
+      1)
+    status: ASSUMED
+  foot_c_support_y:
+    value:
+    - -214
+    - -189
+    unit: mm
+    source: NO ROLE in R2-7 (column c on the same foot as a and b); plate-support bolt y; the T-nut 12.5 or more inside the support end y -234 (Designer 2.R R1d (research/sean/cr_scratch/step2_designer_rvalues.md)
+      1)
+    status: ASSUMED
+  foot_krot:
+    value:
+      a:
+      - 586605000.0
+      - 222300000.0
+      b:
+      - 586672000.0
+      - 222300000.0
+      c:
+      - 647962000.0
+      - 222966000.0
+    unit: N mm/rad
+    source: 'column-foot rotational stiffness (radial, tangential) from the base grillage (research/quinn/cr_scratch/step12.4_layout/base_layout.py); low band {''a'': [219898000.0, 79153000.0], ''b'': [220553000.0,
+      79153000.0], ''c'': [278208000.0, 79803000.0]}; feeds the frame FE'
+    status: DERIVED
+  foot_plate_mass:
+    value: 3.46185
+    expr: frame_upper.foot_plate_y * frame_upper.foot_plate_x * frame_upper.foot_plate_thickness * 0.00000785
+    unit: kg
+    source: 're-evaluated under the 12.4 layer (was 1.484); each, steel 7850 kg/m3; fixed, outside W (Designer 2.R R0 (research/sean/cr_scratch/step2_designer_params_review.md) 1.2: 1.48)'
+    status: DERIVED
 guide:
   type:
     value: 'HGR15 profile rail on the inboard face of each column (R2-1), two runs per column: upper run carries the lift ring carriage (one HGH15CA under a printed top bracket below the ring), lower run
@@ -79,26 +181,26 @@ guide:
     expr: (guide.stab_block_count * guide.carriage_ktheta * 1000 + (guide.stab_block_count - 1) * guide.k_carriage_radial * guide.stab_block_pitch * guide.stab_block_pitch / 2) / (guide.stab_hang_offset
       * guide.stab_hang_offset)
   k_frame_stab:
-    value: 925.27
+    value: 556.5
     unit: N/mm
     source: 'frame FE (r1_layout.py frame_k, R and lever generalised; research/quinn/cr_scratch/step12.4_layout/r2_layout.py): series-equivalent of the frame at the stabilizer carriage, worst pose top_stop'
     status: DERIVED
   k_frame_ring:
-    value: 390.1
+    value: 284.7
     unit: N/mm
     source: as k_frame_stab, lift carriage a below the ring, worst pose top_stop
     status: DERIVED
   stiffness_stabilizer_frame:
-    value: 0.29657
+    value: 0.386308
     unit: N/um
-    source: stabilizer-to-frame at the roller plane, printed bottom bracket, worst pose top_stop, band 0.1843 to 0.3878 (research/quinn/cr_scratch/step12.4_engineer_layout.md Frame-path stiffness (R2))
+    source: stabilizer-to-frame at the roller plane, printed bottom bracket, worst pose top_stop, band 0.2514 to 0.5148 (research/quinn/cr_scratch/step12.4_engineer_layout.md Frame-path stiffness (R2))
     status: DERIVED
-    expr: 1 / (1 / (guide.path_factor * 1 / (1 / guide.k_stab_couple + guide.stab_hang_offset * guide.stab_hang_offset / printed.k_rot_flange_twist_2blk + 1 / bottom_bracket.k_body + 1 / bottom_bracket.k_crank
-      + 1 / bottom_bracket.k_foot + 1 / guide.k_rail_mount + 1 / guide.k_carriage_radial)) + 1 / guide.k_frame_stab) / 1000
+    expr: 1 / (1 / (guide.path_factor * 1 / (1 / guide.k_stab_couple + guide.stab_hang_offset * guide.stab_hang_offset / printed.k_rot_flange_twist_2blk + 1 / bottom_bracket.k_body + 1 / bottom_bracket.k_blades
+      + 1 / bottom_bracket.k_crank + 1 / bottom_bracket.k_foot + 1 / guide.k_rail_mount + 1 / guide.k_carriage_radial)) + 1 / guide.k_frame_stab) / 1000
   stiffness_ring_frame:
-    value: 0.343076
+    value: 0.263241
     unit: N/um
-    source: ring-to-frame at the ring mid-plane, printed top bracket, worst pose top_stop, band 0.2551 to 0.3574 (research/quinn/cr_scratch/step12.4_engineer_layout.md Frame-path stiffness (R2))
+    source: ring-to-frame at the ring mid-plane, printed top bracket, worst pose top_stop, band 0.1928 to 0.3137 (research/quinn/cr_scratch/step12.4_engineer_layout.md Frame-path stiffness (R2))
     status: DERIVED
     expr: 1 / (1 / (guide.path_factor * 1 / (1 / guide.k_lift_yaw + guide.ring_bracket_offset * guide.ring_bracket_offset / printed.k_rot_flange_twist + 1 / top_bracket.k_blades + guide.ring_bracket_offset
       * guide.ring_bracket_offset / printed.k_rot_through + 1 / guide.k_rail_mount + 1 / guide.k_carriage_radial)) + 1 / guide.k_frame_ring) / 1000
@@ -135,9 +237,9 @@ top_bracket:
     source: 'ring-foot s band under the ring: 190 to the ring rim at t 59.7'
     status: DERIVED
   blade_thickness:
-    value: 5.0
+    value: 4.0
     unit: mm
-    source: radial-flexure blade in each foot (thin in s), replaces the R1 spring-steel blades
+    source: 'radial-flexure blade in each foot (thin in s); R2-8: 4 mm CF-PC keeps the 3a 5 mm PETG radial stiffness (1150 N/mm) within 5 % and raises t stiffness'
     status: DECLARED
   blade_height:
     value: 19.0
@@ -146,18 +248,23 @@ top_bracket:
     status: DERIVED
     expr: ring.nut_housing_height / 2 + guide.stack_clear - ring.thickness / 2
   k_blades:
-    value: 4955.833715
+    value: 7423.857132
     unit: N/mm
     source: 'two printed blades in t: shear G A / h and bending 12 E I / h^3 in series, E_xy x load_duration_factor, G = E / 2.76; band x0.5 to x1.5'
     status: DERIVED
     expr: 1 / (1 / (2 * printed.E_xy * printed.load_duration_factor / 2.76 * top_bracket.blade_thickness * (top_bracket.foot_t[1] - top_bracket.foot_t[0]) / top_bracket.blade_height) + 1 / (2 * printed.E_xy
       * printed.load_duration_factor * top_bracket.blade_thickness * (top_bracket.foot_t[1] - top_bracket.foot_t[0]) * (top_bracket.foot_t[1] - top_bracket.foot_t[0]) * (top_bracket.foot_t[1] - top_bracket.foot_t[0])
       / (top_bracket.blade_height * top_bracket.blade_height * top_bracket.blade_height)))
-  form:
-    value: 'printed PETG, one piece per column: flange 10 thick on the HGH15CA 26 x 26 face (4 x M4, heads counterbored), bar across t +-59.7 under the nut housing, two feet with 5 mm radial blades up to
-      the ring underside, 2 x M5 through-bolts per foot through the ring with washer plates on top; print lying on the flange face (s = printer Z)'
+  material:
+    value: printed.material
     unit: ''
-    source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) section 4; research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md
+    source: 'R2-8 (the Engineer, 2026-12-07): CF-PC; gussets do not pay here: the governing terms are the J1 flange-on-block twist and the radial blades, which must stay thin in s'
+    status: DECLARED
+  form:
+    value: 'printed CF-PC, one piece per column: flange 10 thick on the HGH15CA 26 x 26 face (4 x M4, heads counterbored), bar across t +-59.7 under the nut housing, two feet with 4 mm radial blades up
+      to the ring underside, 2 x M5 through-bolts per foot through the ring with washer plates on top; print lying on the flange face (s = printer Z)'
+    unit: ''
+    source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) Brackets (R2-8); research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md
       sections 1, 2
     status: DECLARED
   print_orientation:
@@ -179,9 +286,32 @@ bottom_bracket:
     source: 'body and foot half width in t: descent post / pad t_min 69.7 - g (MEASURED)'
     status: DERIVED
   wall:
-    value: 6.0
+    value: 10.0
     unit: mm
-    source: closed box wall (perimeters), body and crank
+    source: body closed-box wall
+    status: DECLARED
+  box_wall:
+    value: 12.0
+    unit: mm
+    source: torsion-box wall (R2-8), the two side walls at t +-(59.7 - 6) are the s-z gussets
+    status: DECLARED
+  diaphragms:
+    value:
+    - 163.0
+    - 192.5
+    - 222.0
+    unit: mm
+    source: 'three t-z diaphragms 6 thick inside the torsion box at these s (R2-8 gussets): hold the box section so the closed-section torsion formula holds'
+    status: DECLARED
+  box_up:
+    value: 81.2
+    unit: mm
+    source: 'torsion-box top above the carriage top: B - b_min (box top g under the lift motor at top_stop)'
+    status: DERIVED
+  box_down:
+    value: 20.0
+    unit: mm
+    source: torsion-box bottom below the flange bottom; printed bounding box <= 300
     status: DECLARED
   flange_half:
     value: 50.7
@@ -189,34 +319,56 @@ bottom_bracket:
     source: 'flange half length over both blocks'' M4 rows: p / 2 + 13 + 7 edge'
     status: DERIVED
     expr: guide.stab_block_pitch / 2 + 20
-  k_body:
-    value: 799.326021
-    unit: N/mm
-    source: 'closed box body bending in t over b: 3 E_xy f1h I_t / b^3; band x0.8 to x1.2'
+  blade_thickness:
+    value: 5.0
+    unit: mm
+    source: radial-flexure blade in each foot (thin in s), under an 8 mm bolting pad (R2-8)
+    status: DECLARED
+  blade_height:
+    value: 32.0
+    unit: mm
+    source: 'foot blade free height: camera drop + g - 8 pad'
     status: DERIVED
-    expr: 3 * printed.E_xy * printed.load_duration_factor * (bottom_bracket.half_width * 2 * bottom_bracket.half_width * 2 * bottom_bracket.half_width * 2 * (bottom_bracket.body_s[1] - bottom_bracket.body_s[0])
-      - (bottom_bracket.half_width * 2 - 2 * bottom_bracket.wall) * (bottom_bracket.half_width * 2 - 2 * bottom_bracket.wall) * (bottom_bracket.half_width * 2 - 2 * bottom_bracket.wall) * (bottom_bracket.body_s[1]
-      - bottom_bracket.body_s[0] - 2 * bottom_bracket.wall)) / 12 / (guide.stab_hang_offset * guide.stab_hang_offset * guide.stab_hang_offset)
-  k_crank:
-    value: 640.778
+  k_body:
+    value: 4790.575
     unit: N/mm
-    source: 'closed-box crank (flange zone, s 125.0 to 232.0) in torsion under F b: G J / L / b^2, J = 4 A^2 t / perimeter, L 88.0; band x0.5 to x2'
+    source: 'body bending in t from the feet to the carriage: 1 / sum((z1^3 - z0^3) / 3 E_xy f1h I), box I 3.917e+06 over z 50 to 92.40, torsion-box zone I 9.172e+06 to b; band x0.8 to x1.2'
+    status: DERIVED
+  k_crank:
+    value: 3664.949
+    unit: N/mm
+    source: 'gusseted torsion box (s 125.0 to 232.0, h 213.3, walls 12, diaphragms) under F b: G_zx J / L / b^2, J = 4 A^2 t / perimeter 3.634e+07, L 88.0, G across layers (E_z); band x0.5 to x2'
     status: ASSUMED
+  k_blades:
+    value: 7186.085
+    unit: N/mm
+    source: 'two foot blades in t: shear G A / h and bending 12 E I / h^3 in series; band x0.5 to x1.5'
+    status: DERIVED
+  k_radial:
+    value: 624.987
+    unit: N/mm
+    source: 'radial (s) stiffness: foot blades in series with the body in s (the radial flexure; 3a body 114.8)'
+    status: DERIVED
   k_foot:
-    value: 10785.337
+    value: 12233.869
     unit: N/mm
     source: 'stabilizer foot 39 x 160 less the camera notch, through-bolts: E_z f1h I_foot / t_f / b^2 (3b J4 basis); band x0.5 to x1.5'
     status: ASSUMED
-  form:
-    value: 'printed PETG, one piece per column: closed box body 119.4 (t) x 38 (s), walls 6, from the stabilizer underside down beside the lift stack (s 125 to 163), closed-box crank out to a 10 mm flange
-      on both HGH15CA blocks (8 x M4, heads counterbored); feet straddle the camera (t +-25 notch, 40 deep); 4 x M5 through-bolts per foot with a washer plate on the stabilizer top; the body is the radial
-      flexure (s bending); print lying on the flange face (s = printer Z)'
+  material:
+    value: printed.material
     unit: ''
-    source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) section 4; research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md
+    source: 'R2-8 (the Engineer, 2026-12-07): CF-PC'
+    status: DECLARED
+  form:
+    value: 'printed CF-PC, one piece per column: two feet beside the camera, each a 5 mm radial blade under an 8 mm bolting pad (4 x M5 through-bolts with a washer plate on the stabilizer top); closed box
+      body 119.4 (t) x 38 (s), walls 10, s 125 to 163; below it a gusseted torsion box s 125 to 232, t +-59.7, 213.3 high (walls 12, three t-z diaphragms) carrying the 10 mm flange on both HGH15CA blocks
+      (8 x M4, heads counterbored); print lying on the flange face (s = printer Z)'
+    unit: ''
+    source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) Brackets (R2-8); research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md
       sections 1, 2
     status: DECLARED
   print_orientation:
-    value: 'flange face on the bed: printer Z along the column radial s; tangential load and the b lever in the layer plane; foot bolts in XY'
+    value: 'flange face on the bed: printer Z along the column radial s; tangential load and the b lever in the layer plane (t-z); torsion-box shear crosses the layers (G_zx); foot bolts in XY'
     unit: ''
     source: research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md section 1 (load plane in XY)
     status: DECLARED
@@ -257,12 +409,120 @@ jackscrew:
     source: re-evaluated under the 12.4 layer (was 978.5); params expr re-set under the layer
     status: DERIVED
     expr: jackscrew.anchor_z + jackscrew.anchor_allowance / 2
-receiver_seat:
-  angle_leg_side:
-    value: inboard
+base:
+  layout:
+    value: 'star: member C (30-6060) along column c''s radial from base.node_member_back beyond the drill axis out to base.member_end_r, continuous through the node under the axis; members A, B on the radials
+      of columns a, b, 30 deg mitre against C''s side faces at the node, two printed CF-PC wedge brackets per joint; each column on its member''s centreline on an identical anchored foot; no other base
+      members (bottom open, Design Notes 28)'
     unit: ''
-    source: 'item 8 open (human ruling pending): inboard = R1 build; outboard = leg turned to the support side'
+    source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
     status: DECLARED
+  member_end_r:
+    value: 395.0
+    unit: mm
+    source: outer end of each base member at the foot-plate outer edge
+    status: DERIVED
+    expr: frame_upper.radius + frame_upper.foot_plate_y / 2
+  node_bracket_leg:
+    value: 100.0
+    unit: mm
+    source: printed node-bracket leg along each member side face
+    status: DECLARED
+  node_member_back:
+    value: 164.961524
+    unit: mm
+    source: C runs past the axis to the acute-bracket leg end + 13 (T-nut end distance)
+    status: DERIVED
+    expr: profile.width / 2 * (1 + sind(jackscrew.angle[1])) / (0 - cosd(jackscrew.angle[1])) + base.node_bracket_leg + 13
+  node_brackets:
+    value: four printed CF-PC wedge brackets, one in each acute (60 deg) and obtuse (120 deg) corner where A and B meet C; legs base.node_bracket_leg on both side faces, 60 tall flush with the member top
+      and bottom; 4 x M6 roll-in T-nuts per leg in the two side slot lines (z 15, 45) at 30 and 80 from the corner; hollow wedge, 5 mm walls, a mid-height web; print lying on a side (the 60 height along
+      printer Z)
+    unit: ''
+    source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+    status: DECLARED
+  node_bracket_material:
+    value: printed.material
+    unit: ''
+    source: 'CF-PC (human: odd-angle brackets in CF-PC, on hand)'
+    status: DECLARED
+  stand_node:
+    value: 'member C top face under the drill axis: the collet stand (Sean, placeholder; footprint the receiver_shoulder D200) bolts with M6 roll-in T-nuts in C''s two top slots (x +-15), and may also bolt
+      to the A, B top faces inside r 100'
+    unit: ''
+    source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+    status: DECLARED
+  footprint_tip_edge:
+    value: 263.61
+    unit: mm
+    source: least distance from the drill axis to the anchor-point hull edge (bolted base)
+    status: DERIVED
+frame:
+  members:
+    value:
+    - id: C
+      cut_mm: 559.96
+      qty: 1
+      end: square
+    - id: A/B
+      cut_mm: 377.68
+      qty: 2
+      end: one end 30 deg mitre (long point 377.68, short 343.04)
+    unit: mm
+    source: R2-7 star; stock fit [('C', 559.96, 644.0), ('A/B', 377.68, 468.0), ('A/B', 377.68, 468.0)] (research/quinn/cr_scratch/step12.4_layout/base_layout.py); replaces the R1 rails 644 x 2, end members
+      488 x 2, plate supports 468 x 2
+    status: DERIVED
+  joints:
+    value: 2
+    unit: ''
+    source: two node joints (A to C, B to C), each two printed CF-PC wedge brackets; no 90 deg joints
+    status: DERIVED
+  end_x:
+    value: 232
+    unit: mm
+    source: NO ROLE in R2-7 (star base, Detail 12.4 item 9); end member centre x (+-) (research/quinn/cr_scratch/step6_loftsman_definition.md section 4)
+    status: ASSUMED
+  support_x:
+    value: 112
+    unit: mm
+    source: NO ROLE in R2-7 (star base, Detail 12.4 item 9); plate support centre x (+-) (research/quinn/cr_scratch/step6_loftsman_definition.md section 4)
+    status: ASSUMED
+  notch:
+    value:
+    - 20
+    - 30
+    - 2
+    unit: mm
+    source: 'NO ROLE in R2-7 (star base, Detail 12.4 item 9); datum C slot-line notch on one rail: across, along, depth (research/quinn/cr_scratch/step6_loftsman_definition.md section 4)'
+    status: ASSUMED
+bolt_down:
+  method:
+    value: four M8 floor anchors per column foot through 60 mm spacer tubes under the foot-plate corners (frame_upper.foot_anchor_xy); no separate bolt-down feet
+    unit: ''
+    source: research/quinn/cr_scratch/step12.4_engineer_layout.md Base re-layout (R2-7) (research/quinn/cr_scratch/step12.4_layout/base_layout.py, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+    status: DECLARED
+  count:
+    value: 12
+    unit: ''
+    source: 3 feet x 4 anchors
+    status: DERIVED
+icd:
+  footprint_x:
+    value: 789.16
+    unit: mm
+    source: plan extent x of members and foot plates, [-394.58, 394.58]
+    status: DERIVED
+  footprint_y:
+    value: 683.43
+    unit: mm
+    source: plan extent y of members and foot plates, [-395.0, 288.43]
+    status: DERIVED
+  stop_height:
+    value: 322.84
+    unit: mm
+    source: equals stop.height_z
+    status: DERIVED
+    expr: stop.height_z
 link:
   form:
     value: three M8 steel threaded rods (class 4.6, zinc), vertical at r 150 under the ring at 90 / 210 / 330 (pinion.angle), ring underside to stabilizer underside; top end M8 tapped blind into the ring
@@ -281,94 +541,114 @@ descent:
     status: DECLARED
 printed:
   material:
-    value: Prusament PETG
+    value: Prusament PC Blend Carbon Fiber
     unit: ''
-    source: research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md section 1; human picks at the 3g gate
+    source: 'R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf;
+      research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md section 1; human picks at the 3g gate'
     status: DECLARED
   orientation:
     value: 'load plane in XY: bracket printed lying on its side face so the tangential load and the b lever lie in the layer plane; block flange and ring foot faces print parallel to the bed (clamp loads
       through Z in compression only); no tension across layers'
     unit: ''
-    source: research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md section 2
+    source: 'R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf;
+      research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md section 2'
     status: DECLARED
   E_xy:
-    value: 1500.0
+    value: 2600.0
     unit: MPa
-    source: 'Prusament PETG TDS, Prusa Polymers, PDF ''5_PETG_DataSheet'' 2020-01-24 (https://cdn.shopify.com/s/files/1/1745/6181/files/PETG_TechSheet_ENG.pdf): printed specimens ISO 527-1, E horizontal
-      1.5 +- 0.1 GPa, vertical Z 1.4 +- 0.1 GPa; yield 47 +- 2 (horizontal), 30 +- 5 MPa (Z); HDT 68 C (ISO 75, 0.45 MPa). Moisture 0.07 % 24 h, 0.10 % 7 d: TDS v1.1 16-02-2022 (https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-prusament-prod/2023/10/c34f5f47-tds_prusament-petg_n_de.pdf)'
-    status: DECLARED
+    source: 'R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf;
+      Prusament PC Blend Carbon Fiber TDS v2.0, 19-04-2023 (Czech copy https://materialpro3d.cz/user/related_files/technicky-list-4.pdf; text is an image, values from the search index: E 2.6 +- 0.1 and
+      3.2 +- 0.1 GPa, column labels not read, lower taken); HDT 114 C as printed, 130 C annealed (Prusa blog, https://blog.prusa3d.com/pccf_51028); Z knock-down for short-fibre filaments: Bambu PAHT-CF
+      TDS v2 E 3860 (XY) / 2180 MPa (Z), ratio 0.565 (https://uwaterloo.ca/rapid-prototyping-centre/sites/default/files/uploads/documents/bambu_paht-cf_technical_data_sheet_v2.pdf)'
+    status: ASSUMED
   E_z:
-    value: 1400.0
+    value: 1470.0
     unit: MPa
-    source: 'Prusament PETG TDS, Prusa Polymers, PDF ''5_PETG_DataSheet'' 2020-01-24 (https://cdn.shopify.com/s/files/1/1745/6181/files/PETG_TechSheet_ENG.pdf): printed specimens ISO 527-1, E horizontal
-      1.5 +- 0.1 GPa, vertical Z 1.4 +- 0.1 GPa; yield 47 +- 2 (horizontal), 30 +- 5 MPa (Z); HDT 68 C (ISO 75, 0.45 MPa). Moisture 0.07 % 24 h, 0.10 % 7 d: TDS v1.1 16-02-2022 (https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-prusament-prod/2023/10/c34f5f47-tds_prusament-petg_n_de.pdf)'
-    status: DECLARED
+    source: 'R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf;
+      Prusament PC Blend Carbon Fiber TDS v2.0, 19-04-2023 (Czech copy https://materialpro3d.cz/user/related_files/technicky-list-4.pdf; text is an image, values from the search index: E 2.6 +- 0.1 and
+      3.2 +- 0.1 GPa, column labels not read, lower taken); HDT 114 C as printed, 130 C annealed (Prusa blog, https://blog.prusa3d.com/pccf_51028); Z knock-down for short-fibre filaments: Bambu PAHT-CF
+      TDS v2 E 3860 (XY) / 2180 MPa (Z), ratio 0.565 (https://uwaterloo.ca/rapid-prototyping-centre/sites/default/files/uploads/documents/bambu_paht-cf_technical_data_sheet_v2.pdf); E_z ASSUMED 0.565 E_xy
+      (CFZ)'
+    status: ASSUMED
   yield_xy:
-    value: 47.0
+    value: 45.0
     unit: MPa
-    source: 'Prusament PETG TDS, Prusa Polymers, PDF ''5_PETG_DataSheet'' 2020-01-24 (https://cdn.shopify.com/s/files/1/1745/6181/files/PETG_TechSheet_ENG.pdf): printed specimens ISO 527-1, E horizontal
-      1.5 +- 0.1 GPa, vertical Z 1.4 +- 0.1 GPa; yield 47 +- 2 (horizontal), 30 +- 5 MPa (Z); HDT 68 C (ISO 75, 0.45 MPa). Moisture 0.07 % 24 h, 0.10 % 7 d: TDS v1.1 16-02-2022 (https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-prusament-prod/2023/10/c34f5f47-tds_prusament-petg_n_de.pdf)'
-    status: DECLARED
+    source: 'R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf;
+      Prusament PC Blend Carbon Fiber TDS v2.0, 19-04-2023 (Czech copy https://materialpro3d.cz/user/related_files/technicky-list-4.pdf; text is an image, values from the search index: E 2.6 +- 0.1 and
+      3.2 +- 0.1 GPa, column labels not read, lower taken); HDT 114 C as printed, 130 C annealed (Prusa blog, https://blog.prusa3d.com/pccf_51028); Z knock-down for short-fibre filaments: Bambu PAHT-CF
+      TDS v2 E 3860 (XY) / 2180 MPa (Z), ratio 0.565 (https://uwaterloo.ca/rapid-prototyping-centre/sites/default/files/uploads/documents/bambu_paht-cf_technical_data_sheet_v2.pdf)'
+    status: ASSUMED
   yield_z:
-    value: 30.0
+    value: 20.0
     unit: MPa
-    source: 'Prusament PETG TDS, Prusa Polymers, PDF ''5_PETG_DataSheet'' 2020-01-24 (https://cdn.shopify.com/s/files/1/1745/6181/files/PETG_TechSheet_ENG.pdf): printed specimens ISO 527-1, E horizontal
-      1.5 +- 0.1 GPa, vertical Z 1.4 +- 0.1 GPa; yield 47 +- 2 (horizontal), 30 +- 5 MPa (Z); HDT 68 C (ISO 75, 0.45 MPa). Moisture 0.07 % 24 h, 0.10 % 7 d: TDS v1.1 16-02-2022 (https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-prusament-prod/2023/10/c34f5f47-tds_prusament-petg_n_de.pdf);
-      TDS'
-    status: DECLARED
+    source: 'R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf;
+      Prusament PC Blend Carbon Fiber TDS v2.0, 19-04-2023 (Czech copy https://materialpro3d.cz/user/related_files/technicky-list-4.pdf; text is an image, values from the search index: E 2.6 +- 0.1 and
+      3.2 +- 0.1 GPa, column labels not read, lower taken); HDT 114 C as printed, 130 C annealed (Prusa blog, https://blog.prusa3d.com/pccf_51028); Z knock-down for short-fibre filaments: Bambu PAHT-CF
+      TDS v2 E 3860 (XY) / 2180 MPa (Z), ratio 0.565 (https://uwaterloo.ca/rapid-prototyping-centre/sites/default/files/uploads/documents/bambu_paht-cf_technical_data_sheet_v2.pdf); ASSUMED'
+    status: ASSUMED
   hdt:
-    value: 68.0
+    value: 114.0
     unit: C
-    source: 'Prusament PETG TDS, Prusa Polymers, PDF ''5_PETG_DataSheet'' 2020-01-24 (https://cdn.shopify.com/s/files/1/1745/6181/files/PETG_TechSheet_ENG.pdf): printed specimens ISO 527-1, E horizontal
-      1.5 +- 0.1 GPa, vertical Z 1.4 +- 0.1 GPa; yield 47 +- 2 (horizontal), 30 +- 5 MPa (Z); HDT 68 C (ISO 75, 0.45 MPa). Moisture 0.07 % 24 h, 0.10 % 7 d: TDS v1.1 16-02-2022 (https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-prusament-prod/2023/10/c34f5f47-tds_prusament-petg_n_de.pdf);
-      TDS 0.45 MPa'
-    status: DECLARED
+    source: 'R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf;
+      Prusament PC Blend Carbon Fiber TDS v2.0, 19-04-2023 (Czech copy https://materialpro3d.cz/user/related_files/technicky-list-4.pdf; text is an image, values from the search index: E 2.6 +- 0.1 and
+      3.2 +- 0.1 GPa, column labels not read, lower taken); HDT 114 C as printed, 130 C annealed (Prusa blog, https://blog.prusa3d.com/pccf_51028); Z knock-down for short-fibre filaments: Bambu PAHT-CF
+      TDS v2 E 3860 (XY) / 2180 MPa (Z), ratio 0.565 (https://uwaterloo.ca/rapid-prototyping-centre/sites/default/files/uploads/documents/bambu_paht-cf_technical_data_sheet_v2.pdf); Prusa blog, as printed'
+    status: ASSUMED
   creep_factor:
-    value: 0.65
+    value: 0.8
     unit: ''
-    source: 'ASSUMED: E(1000 h)/E(short-term) at 30 C, stress <= 10 % of yield, power law E(t) = E0 (t / 1 min)^-n fitted to the 1000 h factor; class values from memory (amorphous PETG / ASA, PLA near its
-      aging range, CF-filled PC stiffer in creep); no coupon test; 1000 h'
+    source: 'R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf;
+      ASSUMED: E(1000 h)/E(short-term) at 30 C, stress <= 10 % of yield, power law E(t) = E0 (t / 1 min)^-n fitted to the 1000 h factor; class values from memory (amorphous PETG / ASA, PLA near its aging
+      range, CF-filled PC stiffer in creep); no coupon test; 1000 h'
     status: ASSUMED
   load_duration_factor:
-    value: 0.8519
+    value: 0.9203
     unit: ''
-    source: E(1 h)/E(short-term) from the same power law; multiply E_xy and E_z by it for the cut-duration stiffness
+    source: 'R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf;
+      E(1 h)/E(short-term) from the same power law; multiply E_xy and E_z by it for the cut-duration stiffness'
     status: DERIVED
   k_rot_flange_oop:
-    value: 15390000.0
+    value: 17460000.0
     unit: N mm/rad
-    source: 'J1 printed flange on one HGH15CA face, moment about an in-face axis: E_z f1h I_min / t_f, contact 34.0 x 39.4, t_f 10.0; band x0.5 to x1.5'
+    source: 'R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf;
+      J1 printed flange on one HGH15CA face, moment about an in-face axis: E_z f1h I_min / t_f, contact 34.0 x 39.4, t_f 10.0; band x0.5 to x1.5'
     status: ASSUMED
   k_rot_flange_twist:
-    value: 13350000.0
+    value: 15150000.0
     unit: N mm/rad
-    source: 'J1 in-plane twist (tangential load on the inboard-face rail): G_zx f1h J_c / t_f, one block, stuck; slip at mu n F_p r = 21.7 N m (mu 0.3, F_p 986 N at 10 MPa under a DIN 9021 washer); band
-      x0.5 to x1.5'
+    source: 'R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf;
+      J1 in-plane twist (tangential load on the inboard-face rail): G_zx f1h J_c / t_f, one block, stuck; slip at mu n F_p r = 21.7 N m (mu 0.3, F_p 986 N at 10 MPa under a DIN 9021 washer); band x0.5 to
+      x1.5'
     status: ASSUMED
   k_rot_flange_twist_2blk:
-    value: 138250000.0
+    value: 156820000.0
     unit: N mm/rad
-    source: 'J1 twist, two blocks end to end: 2 k_twist + (G A_c / t_f) p^2 / 2, p 61.4; band x0.5 to x1.5'
+    source: 'R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf;
+      J1 twist, two blocks end to end: 2 k_twist + (G A_c / t_f) p^2 / 2, p 61.4; band x0.5 to x1.5'
     status: ASSUMED
   k_rot_insert:
-    value: 128800000.0
+    value: 146110000.0
     unit: N mm/rad
-    source: 'J3 ring side, M5 heat-set inserts in a 60 x 60 printed foot: E_z f1h I_foot / L_ins, L_ins 10.0; preload <= pull-out 1500 N / 3 (pull-out ASSUMED); band x0.5 to x1.5'
+    source: 'R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf;
+      J3 ring side, M5 heat-set inserts in a 60 x 60 printed foot: E_z f1h I_foot / L_ins, L_ins 10.0; preload <= pull-out 1500 N / 3 (pull-out ASSUMED); band x0.5 to x1.5'
     status: ASSUMED
   k_rot_through:
-    value: 128800000.0
+    value: 146110000.0
     unit: N mm/rad
-    source: 'J4 ring side, through-bolts with washer plates, same foot: E_z f1h I_foot / t_f; band x0.5 to x1.5'
+    source: 'R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf;
+      J4 ring side, through-bolts with washer plates, same foot: E_z f1h I_foot / t_f; band x0.5 to x1.5'
     status: ASSUMED
   preload_loss_day:
-    value: 0.248
+    value: 0.137
     unit: ''
-    source: bolt preload relaxation in a printed clamp, 24 h, same power law
+    source: 'R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf;
+      bolt preload relaxation in a printed clamp, 24 h, same power law'
     status: ASSUMED
   preload_loss_month:
-    value: 0.342
+    value: 0.195
     unit: ''
-    source: bolt preload relaxation in a printed clamp, 720 h, same power law
+    source: 'R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf;
+      bolt preload relaxation in a printed clamp, 720 h, same power law'
     status: ASSUMED
   design_temperature:
     value: 30.0
@@ -493,13 +773,6 @@ stop:
     unit: mm
     source: both ends moved with stop.height_z (span 130.16 kept, R1 rule)
     status: DERIVED
-icd:
-  stop_height:
-    value: 322.84
-    unit: mm
-    source: equals stop.height_z
-    status: DERIVED
-    expr: stop.height_z
 upper:
   travel_max:
     value: 500.0
@@ -531,7 +804,7 @@ ring:
     status: DERIVED
 tray:
   notch_ab_x_jig:
-    value: 203.147367
+    value: 143.147367
     expr: frame_upper.radius * cosd(jackscrew.angle[0]) - frame_upper.foot_plate_x / 2 - tray.clear_jig
     unit: mm
     source: re-evaluated under the 12.4 layer (was 189.29); |x| of the a and b notch edges, 3 off foot plates a, b (Designer 2.L L5d (research/sean/cr_scratch/step2_designer_loadcell_m2l.md) 2, 4)

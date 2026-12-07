@@ -1,0 +1,759 @@
+{
+ "R1": {
+  "feet": {
+   "a": {
+    "member": "end_n",
+    "offset_from_centreline": 19.147,
+    "bolts_in_slots": 0,
+    "bolts": 8,
+    "column_to_member_deg": 30.0
+   },
+   "b": {
+    "member": "end_p",
+    "offset_from_centreline": -19.147,
+    "bolts_in_slots": 0,
+    "bolts": 8,
+    "column_to_member_deg": 30.0
+   },
+   "c": {
+    "member": "rail_n",
+    "offset_from_centreline": -16.0,
+    "bolts_in_slots": 0,
+    "bolts": 8,
+    "column_to_member_deg": 0.0
+   }
+  },
+  "krot": {
+   "nom": {
+    "a": [
+     24741124.520115253,
+     65064564.88384625
+    ],
+    "b": [
+     24741124.52011123,
+     65064564.88381542
+    ],
+    "c": [
+     46832833.46746768,
+     931302860.2881278
+    ]
+   },
+   "lo": {
+    "a": [
+     9370214.0015538,
+     26563675.61536411
+    ],
+    "b": [
+     9370214.001553979,
+     26563675.61534993
+    ],
+    "c": [
+     18775101.39924849,
+     704722784.0014973
+    ]
+   },
+   "hi": {
+    "a": [
+     55812524.87785326,
+     129711929.03900689
+    ],
+    "b": [
+     55812524.878467634,
+     129711929.03968957
+    ],
+    "c": [
+     101226371.11021669,
+     1034656217.237677
+    ]
+   }
+  },
+  "stock": [
+   [
+    "rail",
+    644.0,
+    644.0
+   ],
+   [
+    "rail",
+    644.0,
+    644.0
+   ],
+   [
+    "end",
+    488.0,
+    488.0
+   ],
+   [
+    "end",
+    488.0,
+    488.0
+   ],
+   [
+    "plate_support",
+    468.0,
+    468.0
+   ],
+   [
+    "plate_support",
+    468.0,
+    468.0
+   ]
+  ],
+  "footprint": [
+   644.0,
+   608.0,
+   [
+    -322.0,
+    322.0
+   ],
+   [
+    -304.0,
+    304.0
+   ]
+  ],
+  "tip_edge": 292.0,
+  "members": 6,
+  "cut_total": 3200.0,
+  "foot_variants": 2,
+  "all_bolts_in_slots": false,
+  "name": "R1 rectangle (control)",
+  "cuts": [
+   [
+    "rail",
+    644.0,
+    2,
+    "square"
+   ],
+   [
+    "end",
+    488.0,
+    2,
+    "square"
+   ],
+   [
+    "plate_support",
+    468.0,
+    2,
+    "square"
+   ]
+  ],
+  "odd_joints": 0,
+  "printed_brackets": 0,
+  "stand": "none at the axis (seat plate deleted)"
+ },
+ "STAR_PADS": {
+  "feet": {
+   "a": {
+    "member": "A",
+    "offset_from_centreline": 0.0,
+    "bolts_in_slots": 8,
+    "bolts": 8,
+    "column_to_member_deg": 0.0
+   },
+   "b": {
+    "member": "B",
+    "offset_from_centreline": -0.0,
+    "bolts_in_slots": 8,
+    "bolts": 8,
+    "column_to_member_deg": 0.0
+   },
+   "c": {
+    "member": "C",
+    "offset_from_centreline": -0.0,
+    "bolts_in_slots": 8,
+    "bolts": 8,
+    "column_to_member_deg": 0.0
+   }
+  },
+  "krot": {
+   "nom": {
+    "a": [
+     59087554.267748475,
+     23380897.42160258
+    ],
+    "b": [
+     59087554.26303517,
+     23380897.421887133
+    ],
+    "c": [
+     70552804.45417774,
+     24791204.564979088
+    ]
+   },
+   "lo": {
+    "a": [
+     21257236.188841663,
+     8334506.529290237
+    ],
+    "b": [
+     21257236.187304866,
+     8334506.529317399
+    ],
+    "c": [
+     26708605.60218849,
+     9339808.55271862
+    ]
+   },
+   "hi": {
+    "a": [
+     122824788.85541762,
+     58364823.16945165
+    ],
+    "b": [
+     122824788.85055256,
+     58364823.169654354
+    ],
+    "c": [
+     136359241.76349604,
+     59909752.11891107
+    ]
+   }
+  },
+  "stock": [
+   [
+    "C",
+    619.96,
+    644.0
+   ],
+   [
+    "A/B",
+    437.68,
+    468.0
+   ],
+   [
+    "A/B",
+    437.68,
+    468.0
+   ]
+  ],
+  "footprint": [
+   818.08,
+   743.43,
+   [
+    -409.04,
+    409.04
+   ],
+   [
+    -455.0,
+    288.43
+   ]
+  ],
+  "tip_edge": 234.15,
+  "members": 3,
+  "cut_total": 1495.32,
+  "foot_variants": 1,
+  "all_bolts_in_slots": true,
+  "name": "star on the radials, C through the node, end pads (no foot anchors)",
+  "cuts": [
+   [
+    "C",
+    619.9615242270663,
+    1,
+    "square"
+   ],
+   [
+    "A/B",
+    437.6794919243112,
+    2,
+    "one end 30 deg mitre (long point 437.68, short 403.04)"
+   ]
+  ],
+  "odd_joints": 2,
+  "printed_brackets": 4,
+  "stand": "member C top face at the axis, top slots x +-15"
+ },
+ "ORTHO": {
+  "feet": {
+   "a": {
+    "member": "side_n",
+    "offset_from_centreline": 0.0,
+    "bolts_in_slots": 8,
+    "bolts": 8,
+    "column_to_member_deg": 30.0
+   },
+   "b": {
+    "member": "side_p",
+    "offset_from_centreline": 0.0,
+    "bolts_in_slots": 8,
+    "bolts": 8,
+    "column_to_member_deg": 30.0
+   },
+   "c": {
+    "member": "front",
+    "offset_from_centreline": 0.0,
+    "bolts_in_slots": 8,
+    "bolts": 8,
+    "column_to_member_deg": 0.0
+   }
+  },
+  "krot": {
+   "nom": {
+    "a": [
+     267304071.2536794,
+     407724303.29725695
+    ],
+    "b": [
+     267304071.24526665,
+     407724303.2120013
+    ],
+    "c": [
+     226453599.5951172,
+     502221418.37273
+    ]
+   },
+   "lo": {
+    "a": [
+     98212636.08329445,
+     161199500.3259534
+    ],
+    "b": [
+     98212636.08296245,
+     161199500.30244777
+    ],
+    "c": [
+     81578911.46820126,
+     180248581.23063073
+    ]
+   },
+   "hi": {
+    "a": [
+     657782721.9344358,
+     965675504.2069938
+    ],
+    "b": [
+     657782721.9395317,
+     965675504.1928333
+    ],
+    "c": [
+     564139767.7505431,
+     1246341085.398075
+    ]
+   }
+  },
+  "stock": [
+   [
+    "front",
+    562.29,
+    644.0
+   ],
+   [
+    "side",
+    510.0,
+    644.0
+   ],
+   [
+    "side",
+    510.0,
+    728.0
+   ],
+   [
+    "cross",
+    442.29,
+    468.0
+   ]
+  ],
+  "footprint": [
+   712.29,
+   645.0,
+   [
+    -356.15,
+    356.15
+   ],
+   [
+    -395.0,
+    250.0
+   ]
+  ],
+  "tip_edge": 235.0,
+  "members": 4,
+  "cut_total": 2024.59,
+  "foot_variants": 2,
+  "all_bolts_in_slots": true,
+  "name": "orthogonal (front, two sides, cross)",
+  "cuts": [
+   [
+    "front",
+    562.2947341949745,
+    1,
+    "square"
+   ],
+   [
+    "side",
+    510.0,
+    2,
+    "square"
+   ],
+   [
+    "cross",
+    442.29473419497447,
+    1,
+    "square"
+   ]
+  ],
+  "odd_joints": 0,
+  "printed_brackets": 0,
+  "stand": "cross member at y 0, top slots y +-15"
+ },
+ "STAR": {
+  "feet": {
+   "a": {
+    "member": "A",
+    "offset_from_centreline": 0.0,
+    "bolts_in_slots": 8,
+    "bolts": 8,
+    "column_to_member_deg": 0.0
+   },
+   "b": {
+    "member": "B",
+    "offset_from_centreline": -0.0,
+    "bolts_in_slots": 8,
+    "bolts": 8,
+    "column_to_member_deg": 0.0
+   },
+   "c": {
+    "member": "C",
+    "offset_from_centreline": -0.0,
+    "bolts_in_slots": 8,
+    "bolts": 8,
+    "column_to_member_deg": 0.0
+   }
+  },
+  "krot": {
+   "nom": {
+    "a": [
+     586604699.2769529,
+     222300033.37555072
+    ],
+    "b": [
+     586671914.8826562,
+     222300032.5079285
+    ],
+    "c": [
+     647961904.1011635,
+     222965902.60336295
+    ]
+   },
+   "lo": {
+    "a": [
+     219898223.12377542,
+     79152730.79066534
+    ],
+    "b": [
+     220552712.69590726,
+     79152717.69510882
+    ],
+    "c": [
+     278207762.80475736,
+     79803432.1214078
+    ]
+   },
+   "hi": {
+    "a": [
+     1356315450.0967622,
+     557972618.1848187
+    ],
+    "b": [
+     1355708644.5098543,
+     557972622.0028692
+    ],
+    "c": [
+     1386696390.998797,
+     558550406.239244
+    ]
+   }
+  },
+  "stock": [
+   [
+    "C",
+    559.96,
+    644.0
+   ],
+   [
+    "A/B",
+    377.68,
+    468.0
+   ],
+   [
+    "A/B",
+    377.68,
+    468.0
+   ]
+  ],
+  "footprint": [
+   789.16,
+   683.43,
+   [
+    -394.58,
+    394.58
+   ],
+   [
+    -395.0,
+    288.43
+   ]
+  ],
+  "tip_edge": 263.61,
+  "members": 3,
+  "cut_total": 1315.32,
+  "foot_variants": 1,
+  "all_bolts_in_slots": true,
+  "name": "star on the radials, C through the node",
+  "cuts": [
+   [
+    "C",
+    559.9615242270663,
+    1,
+    "square"
+   ],
+   [
+    "A/B",
+    377.6794919243112,
+    2,
+    "one end 30 deg mitre (long point 377.68, short 343.04)"
+   ]
+  ],
+  "odd_joints": 2,
+  "printed_brackets": 4,
+  "stand": "member C top face at the axis, top slots x +-15"
+ },
+ "TRI": {
+  "feet": {
+   "a": {
+    "member": "ab",
+    "offset_from_centreline": 0.0,
+    "bolts_in_slots": 4,
+    "bolts": 8,
+    "column_to_member_deg": 30.0
+   },
+   "b": {
+    "member": "bc",
+    "offset_from_centreline": 0.0,
+    "bolts_in_slots": 4,
+    "bolts": 8,
+    "column_to_member_deg": 30.0
+   },
+   "c": {
+    "member": "ca",
+    "offset_from_centreline": 0.0,
+    "bolts_in_slots": 4,
+    "bolts": 8,
+    "column_to_member_deg": 30.0
+   }
+  },
+  "krot": {
+   "nom": {
+    "a": [
+     278566728.9258739,
+     290197949.17566895
+    ],
+    "b": [
+     283353761.3195758,
+     290372943.2861897
+    ],
+    "c": [
+     281573503.07690376,
+     290026008.86366075
+    ]
+   },
+   "lo": {
+    "a": [
+     151505800.08320147,
+     109806511.40082902
+    ],
+    "b": [
+     153718925.2056597,
+     110575697.4424023
+    ],
+    "c": [
+     152849292.14325318,
+     110052187.67836487
+    ]
+   },
+   "hi": {
+    "a": [
+     528318013.61335427,
+     693476151.69347
+    ],
+    "b": [
+     536772476.3577517,
+     692547031.3604798
+    ],
+    "c": [
+     533338701.6125958,
+     692967220.0239091
+    ]
+   }
+  },
+  "stock": [
+   [
+    "edge",
+    606.22,
+    644.0
+   ],
+   [
+    "edge",
+    606.22,
+    644.0
+   ],
+   [
+    "edge",
+    606.22,
+    728.0
+   ],
+   [
+    "cross",
+    369.5,
+    468.0
+   ]
+  ],
+  "footprint": [
+   750.73,
+   721.87,
+   [
+    -356.15,
+    394.58
+   ],
+   [
+    -433.43,
+    288.43
+   ]
+  ],
+  "tip_edge": 208.15,
+  "members": 4,
+  "cut_total": 2188.16,
+  "foot_variants": 1,
+  "all_bolts_in_slots": false,
+  "name": "triangle, columns at the corners, cross at y 0",
+  "cuts": [
+   [
+    "edge",
+    606.2177826491071,
+    3,
+    "both ends 30 deg mitre (long point)"
+   ],
+   [
+    "cross",
+    369.5041722813605,
+    1,
+    "both ends 30 deg mitre (long point)"
+   ]
+  ],
+  "odd_joints": 5,
+  "printed_brackets": 10,
+  "stand": "cross member at y 0"
+ },
+ "node_brackets": {
+  "node_bracket_obtuse_a": {
+   "corner": [
+    -30.0,
+    -17.321
+   ],
+   "legs_to": [
+    [
+     -30.0,
+     -117.321
+    ],
+    [
+     -116.603,
+     32.679
+    ]
+   ],
+   "angle_deg": 120.0,
+   "bbox": [
+    60,
+    86.6,
+    150.0
+   ],
+   "chord": 173.21,
+   "bolts": 8,
+   "s_on_member": [
+    17.321,
+    117.321
+   ]
+  },
+  "node_bracket_acute_a": {
+   "corner": [
+    -30.0,
+    51.962
+   ],
+   "legs_to": [
+    [
+     -30.0,
+     151.962
+    ],
+    [
+     -116.603,
+     101.962
+    ]
+   ],
+   "angle_deg": 60.0,
+   "bbox": [
+    60,
+    86.6,
+    100.0
+   ],
+   "chord": 100.0,
+   "bolts": 8,
+   "s_on_member": [
+    51.962,
+    151.962
+   ]
+  },
+  "node_bracket_acute_b": {
+   "corner": [
+    30.0,
+    51.962
+   ],
+   "legs_to": [
+    [
+     30.0,
+     151.962
+    ],
+    [
+     116.603,
+     101.962
+    ]
+   ],
+   "angle_deg": 60.0,
+   "bbox": [
+    60,
+    86.6,
+    100.0
+   ],
+   "chord": 100.0,
+   "bolts": 8,
+   "s_on_member": [
+    51.962,
+    151.962
+   ]
+  },
+  "node_bracket_obtuse_b": {
+   "corner": [
+    30.0,
+    -17.321
+   ],
+   "legs_to": [
+    [
+     30.0,
+     -117.321
+    ],
+    [
+     116.603,
+     32.679
+    ]
+   ],
+   "angle_deg": 120.0,
+   "bbox": [
+    60,
+    86.6,
+    150.0
+   ],
+   "chord": 173.21,
+   "bolts": 8,
+   "s_on_member": [
+    17.321,
+    117.321
+   ]
+  }
+ },
+ "K_JPR": 17000000.0
+}
