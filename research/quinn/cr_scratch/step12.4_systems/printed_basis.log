@@ -1,0 +1,39 @@
+== ring-path requirement (nut float residual 0.3 mm)
+R 274 T cap         r_b 236.5 F_tw  18.33 N  k_r >= 0.0967 N/um
+R 274 T run         r_b 236.5 F_tw   5.77 N  k_r >= 0.0548 N/um
+R 274 T cap + iris  r_b 236.5 F_tw  37.79 N  k_r >= 0.1615 N/um
+R 285 T cap         r_b 247.5 F_tw  16.73 N  k_r >= 0.0913 N/um
+R 285 T run         r_b 247.5 F_tw   5.27 N  k_r >= 0.0531 N/um
+R 285 T cap + iris  r_b 247.5 F_tw  34.50 N  k_r >= 0.1506 N/um
+R 298 T cap         r_b 260.5 F_tw  15.10 N  k_r >= 0.0859 N/um
+R 298 T run         r_b 260.5 F_tw   4.76 N  k_r >= 0.0514 N/um
+R 298 T cap + iris  r_b 260.5 F_tw  31.15 N  k_r >= 0.1394 N/um
+== per-bracket need (R1 frame terms, R 274, top_stop)
+  stab 0.143 / frame 534.9     k_bracket >=   130.1 N/mm
+  ring 0.143 / frame 391.5     k_bracket >=   150.2 N/mm
+  ring 0.0967 / frame 391.5    k_bracket >=    85.6 N/mm
+  ring 0.169 / frame 391.5     k_bracket >=   183.3 N/mm
+== joints: block face I_min 129048 J_c 302343 A_c 1340; preload/bolt 986 N at 10.0 MPa on A_w 98.6
+PETG  f1h 0.852 day 0.752 month 0.658 f1000 0.65 | J1 oop 1.539e+07 ip1 1.335e+07 ip2 1.382e+08 | J3 1.288e+08 J4 1.288e+08 N mm/rad
+      b 150: J1 twist one block k/b^2    593.6 N/mm, two blocks   6144.4; demand M 10.0 N m vs slip one block 21.7 (month 14.3); two-block shear 163 N vs slip 1183 (month 779)
+      b 300: J1 twist one block k/b^2    148.4 N/mm, two blocks   1536.1; demand M 20.0 N m vs slip one block 21.7 (month 14.3); two-block shear 326 N vs slip 1183 (month 779)
+      body EI need for k_body 260 N/mm at b 300: I >= 1.831e+06 mm4 (E_xy x f1h 1278)
+ASA   f1h 0.876 day 0.790 month 0.707 f1000 0.70 | J1 oop 1.537e+07 ip1 1.334e+07 ip2 1.381e+08 | J3 1.286e+08 J4 1.286e+08 N mm/rad
+      b 150: J1 twist one block k/b^2    592.7 N/mm, two blocks   6135.7; demand M 10.0 N m vs slip one block 21.7 (month 15.4); two-block shear 163 N vs slip 1183 (month 837)
+      b 300: J1 twist one block k/b^2    148.2 N/mm, two blocks   1533.9; demand M 20.0 N m vs slip one block 21.7 (month 15.4); two-block shear 326 N vs slip 1183 (month 837)
+      body EI need for k_body 260 N/mm at b 300: I >= 1.670e+06 mm4 (E_xy x f1h 1401)
+PLA   f1h 0.773 day 0.632 month 0.510 f1000 0.50 | J1 oop 1.949e+07 ip1 1.691e+07 ip2 1.751e+08 | J3 1.631e+08 J4 1.631e+08 N mm/rad
+      b 150: J1 twist one block k/b^2    751.8 N/mm, two blocks   7782.0; demand M 10.0 N m vs slip one block 21.7 (month 11.1); two-block shear 163 N vs slip 1183 (month 604)
+      b 300: J1 twist one block k/b^2    187.9 N/mm, two blocks   1945.5; demand M 20.0 N m vs slip one block 21.7 (month 11.1); two-block shear 326 N vs slip 1183 (month 604)
+      body EI need for k_body 260 N/mm at b 300: I >= 1.317e+06 mm4 (E_xy x f1h 1777)
+PCCF  f1h 0.920 day 0.863 month 0.805 f1000 0.80 | J1 oop 1.746e+07 ip1 1.515e+07 ip2 1.568e+08 | J3 1.461e+08 J4 1.461e+08 N mm/rad
+      b 150: J1 twist one block k/b^2    673.3 N/mm, two blocks   6969.9; demand M 10.0 N m vs slip one block 21.7 (month 17.5); two-block shear 163 N vs slip 1183 (month 953)
+      b 300: J1 twist one block k/b^2    168.3 N/mm, two blocks   1742.5; demand M 20.0 N m vs slip one block 21.7 (month 17.5); two-block shear 326 N vs slip 1183 (month 953)
+      body EI need for k_body 260 N/mm at b 300: I >= 9.779e+05 mm4 (E_xy x f1h 2393)
+== sustained: link dropped W 57.9 N, per bracket 19.3 N, moment 1.16 N m; sigma at Z 5000 mm3 0.23 MPa
+  PETG  drift link dropped: initial 39 um, +day 13 um, +month 20 um; preload loss day 25 %, month 34 %
+  ASA   drift link dropped: initial 39 um, +day 10 um, +month 16 um; preload loss day 21 %, month 29 %
+  PLA   drift link dropped: initial 39 um, +day 22 um, +month 37 um; preload loss day 37 %, month 49 %
+  PCCF  drift link dropped: initial 39 um, +day 6 um, +month 9 um; preload loss day 14 %, month 19 %
+  link kept: sustained lateral 0; transient 100 N case per bracket 66.7 N, root moment at b 300 20.0 N m
+SENTINEL printed_basis.py done
