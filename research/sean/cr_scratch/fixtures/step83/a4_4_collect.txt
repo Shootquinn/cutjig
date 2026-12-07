@@ -1,0 +1,5 @@
+test_fix.py::test_spacing
+test_fix.py::test_hoist_line
+test_fix.py::test_unrelated
+
+3 tests collected

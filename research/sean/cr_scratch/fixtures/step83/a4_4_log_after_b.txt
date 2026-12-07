@@ -1,0 +1,5 @@
+FFF
+FAILED test_fix.py::test_spacing - value moved
+FAILED test_fix.py::test_hoist_line - planted
+FAILED test_fix.py::test_unrelated - known
+3 failed

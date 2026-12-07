@@ -1,0 +1,4 @@
+F.F
+FAILED test_fix.py::test_spacing - value moved
+FAILED test_fix.py::test_unrelated - known
+2 failed, 1 passed
