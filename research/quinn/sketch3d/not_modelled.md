@@ -1,6 +1,6 @@
 # Step 12.3 not modelled and input manifest
 
-260 unique feature ids across the five specs; 82 are not modelled (below), the rest are solids at every pose their source row applies (rule 6). Rows of kind line, arrow and callout are annotations (rule 3).
+264 unique feature ids across the five specs; 82 are not modelled (below), the rest are solids at every pose their source row applies (rule 6). Rows of kind line, arrow and callout are annotations (rule 3).
 
 ## Not modelled
 
@@ -95,6 +95,7 @@ Deleted ids: no solid at any pose; their spec rows stay, and every neighbour ent
 
 | Id | Reason |
 |---|---|
+| base_frame | superseded, Detail 12.4 R2 |
 | base_plate | deleted, Design Notes 26 |
 | gear_guard_1 | deleted, Design Notes 26 |
 | gear_guard_2 | deleted, Design Notes 26 |
@@ -109,6 +110,10 @@ Deleted ids: no solid at any pose; their spec rows stay, and every neighbour ent
 | node_block_270 | deleted, Detail 12.3 R1 gate item 4 (gate ruling (human, 2026-12-06)): no hanger strut lands on the stabilizer |
 | node_block_30 | deleted, Detail 12.3 R1 gate item 4 (gate ruling (human, 2026-12-06)): no hanger strut lands on the stabilizer |
 | receiver_seat | deleted, Design Notes 28 |
+| receiver_spigot | deleted, Design Notes 28 |
+| ring_ear_a | superseded, Detail 12.4 R2 |
+| ring_ear_b | superseded, Detail 12.4 R2 |
+| ring_ear_c | superseded, Detail 12.4 R2 |
 | stab_ear_a | superseded, Detail 12.4 R2 |
 | stab_ear_b | superseded, Detail 12.4 R2 |
 | stab_ear_c | superseded, Detail 12.4 R2 |
@@ -137,7 +142,7 @@ Amendment A2: drill_tube_stub (S4 figure crop) and the fastener groups foot_bolt
 
 ## Input manifest
 
-HEAD `572efdd3e12dc6c60f6fe5c2fa7f11fc6dce4e95`; FreeCAD 1.1.4.
+HEAD `b8fe7258f8be8a481ba75dc421cfb618bee7a7f0`; FreeCAD 1.1.4.
 
 | File | SHA-256 |
 |---|---|
@@ -158,7 +163,7 @@ HEAD `572efdd3e12dc6c60f6fe5c2fa7f11fc6dce4e95`; FreeCAD 1.1.4.
 
 | Base part | Step 7 file | Transform (translation, mm) |
 |---|---|---|
-| collet | parts_cache/collet_100p0_clamped_Kd1.FCStd | z +88.000 |
-| holder | parts_cache/holder.FCStd | z +97.090 |
-| receiver | parts_cache/receiver.FCStd | z +88.000 |
-| wingnut | parts_cache/nut.FCStd | z +145.090 |
+| collet | parts_cache/collet_100p0_clamped_Kd1.FCStd | z +109.050 |
+| holder | parts_cache/holder.FCStd | z +118.140 |
+| receiver | parts_cache/receiver.FCStd | z +109.050 |
+| wingnut | parts_cache/nut.FCStd | z +166.140 |

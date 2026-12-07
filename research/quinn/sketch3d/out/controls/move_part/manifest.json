@@ -1,5 +1,5 @@
 {
- "head_sha": "572efdd3e12dc6c60f6fe5c2fa7f11fc6dce4e95",
+ "head_sha": "b8fe7258f8be8a481ba75dc421cfb618bee7a7f0",
  "inputs": {
   "params.yaml": "9469288a75c2dc57536e2a37f4e18db32e5da2a10d3bf8139cedfe006811c7b7",
   "docs/sketches/proposed_params.yaml": "91ed528bf7135340313d9ea601db267c7c490a423ee9afbad256888853be9d75",
@@ -14,7 +14,7 @@
   "docs/sketches/s1_spec.yaml": "c00ef857d344fb6402fcd827413d1fa0ab32181ac3175fb10f8d083e9b1c75db",
   "docs/sketches/s1_checks_r16.json": "be5e2916c73031c117bcfcbe2fd22c9fbe04da15f27ff1df50fe8cdecb77d853"
  },
- "unique_id_count": 260,
+ "unique_id_count": 264,
  "poses": [
   "load",
   "start",
@@ -47,7 +47,7 @@
      0,
      0,
      1,
-     88.0
+     109.05
     ],
     [
      0,
@@ -77,7 +77,7 @@
      0,
      0,
      1,
-     97.09000000000003
+     118.14000000000001
     ],
     [
      0,
@@ -107,7 +107,7 @@
      0,
      0,
      1,
-     88.0
+     109.05
     ],
     [
      0,
@@ -137,7 +137,7 @@
      0,
      0,
      1,
-     145.09000010000003
+     166.1400001
     ],
     [
      0,
@@ -150,7 +150,7 @@
   }
  },
  "control": "move_part",
- "run_seconds": 24.5,
+ "run_seconds": 27.5,
  "sentinel": "SKETCH3D BUILD COMPLETE",
  "overlay_12_3": {
   "path": "research/quinn/sketch3d/proposed_overlay_12.3.yaml",
@@ -248,9 +248,10 @@
  },
  "overlay_12_4": {
   "path": "research/quinn/sketch3d/proposed_overlay_12.4.yaml",
-  "sha256": "9f3c0fff9ed59cd36617237b9e720dc2cf5f02261f98599e07181cdd2f3b0590",
+  "sha256": "d0fc8e1c910991094f350e9410687845863ecbfdfbc6f02b37186086dc6d868f",
   "keys_changed": [
    "base.floor_contact",
+   "base.floor_pad",
    "base.foot_gusset",
    "base.foot_gusset_height",
    "base.foot_gusset_material",
@@ -265,6 +266,11 @@
    "base.node_bracket_print_orientation",
    "base.node_brackets",
    "base.node_member_back",
+   "base.plywood",
+   "base.plywood_bolt",
+   "base.plywood_bolts",
+   "base.plywood_centre",
+   "base.plywood_rot",
    "base.spare_extrusion",
    "base.stand_node",
    "base.stand_node_size",
@@ -303,6 +309,7 @@
    "frame_upper.foot_plate_x",
    "frame_upper.radius",
    "frame_upper.tie_plate_r_out",
+   "guide.block_bolt_cbore",
    "guide.k_frame_ring",
    "guide.k_frame_stab",
    "guide.k_lift_yaw",
@@ -329,6 +336,7 @@
    "jackscrew.placement",
    "jackscrew.placement_reason",
    "jackscrew.thread_start_z",
+   "jig.datum_a_above_floor",
    "loadcell.cable_s",
    "loadcell.carrier_bolt_z",
    "loadcell.cell_z",
@@ -385,6 +393,6 @@
  },
  "design_12_4": {
   "path": "research/quinn/sketch3d/design_12.4.yaml",
-  "sha256": "30580d5cec1c0316edab7dd7846b870edd0ffa56f49f0bda8e3fda1cbc09c44d"
+  "sha256": "df50cb855e8d044411e687c30cbda70d1f9255957aff0bd2b88a125092c5a717"
  }
 }

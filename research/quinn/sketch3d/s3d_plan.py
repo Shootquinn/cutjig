@@ -59,7 +59,9 @@ ROW_OMIT_ZONES = {"stabilizer_ring": {"r": ["stabilizer.ring_id / 2", "stabilize
 # 12.3 visual gate F7: second section plane, column c radial s = frame_upper.radius (rail_c centreline, bracket c)
 SECTION_PLANES = {"s_c": {"theta": "jackscrew.angle[2]", "s": "frame_upper.radius"},
                   # 12.4 (R2-1): rail c on the column inboard face; plane through the rail centre
-                  "s_c_rail": {"theta": "jackscrew.angle[2]", "s": "frame_upper.radius - profile.width / 2 - guide.rail_height / 2"}}
+                  "s_c_rail": {"theta": "jackscrew.angle[2]", "s": "frame_upper.radius - profile.width / 2 - guide.rail_height / 2"},
+                  # 12.4 6b Y1: t-z cut through cell 2 of the bottom-bracket torsion box (column c)
+                  "bb_cell": {"theta": "jackscrew.angle[2]", "s": "(bottom_bracket.diaphragms[0] + bottom_bracket.diaphragms[1]) / 2"}}
 PINION_FAMILY = {"pinion": "pinion_c", "iris_pinion": "iris_pinion_c"}
 # Step 12.3 (a): deleted ids, reason as the test plan (T3D-1 compares exactly)
 DELETE = {i: "deleted, Design Notes 26" for i in ("base_plate", "gear_guard_1", "gear_guard_2", "gear_guard_3")}
@@ -339,8 +341,9 @@ def recipe(P, specs, stacks, sketch, form, row, pose):
         for b in row["bodies"]:
             z = sorted(C.to_shop_floor(float(C.eval_expr(b["z_rule"][k], P, names)), P) for k in ("z_min", "z_max"))
             polys = [[(float(C.eval_expr(v[0], P, names)), float(C.eval_expr(v[1], P, names))) for v in poly] for poly in b["plan_poly"]]
-            prims.append({"type": "prism", "polys": polys, "z": z})
-        ext["built_as"] = "bodies: " + "; ".join(b["part"] for b in row["bodies"]) + " (fused)"
+            prims.append({"type": "prism", "polys": polys, "z": z, **({"cut": True} if b.get("void") else {})})
+        ext["built_as"] = ("bodies: " + "; ".join(b["part"] for b in row["bodies"] if not b.get("void")) + " (fused)"
+                           + ("; less " + "; ".join(b["part"] for b in row["bodies"] if b.get("void")) if any(b.get("void") for b in row["bodies"]) else ""))
         return prims, ext
     if form == "plan_poly":
         pcs = rec["plan_pieces"]

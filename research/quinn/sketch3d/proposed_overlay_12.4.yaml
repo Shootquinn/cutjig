@@ -280,6 +280,13 @@ guide:
     status: DERIVED
     expr: 3 * frame_upper.member_E * ring.thickness * ring.ear_thickness * ring.ear_thickness * ring.ear_thickness / 12 / ((frame_upper.radius - ring.ear_s_in) * (frame_upper.radius - ring.ear_s_in) * (frame_upper.radius
       - ring.ear_s_in))
+  block_bolt_cbore:
+    value: 4.5
+    unit: mm
+    source: 'M4 SHCS head D 7, k 4 (ISO 4762) + 0.5: counterbore D 8 x 4.5 deep in the 10 printed flange on the HGH15CA face (4 per block, B 26 x C 26); uncounterbored the head reaches s 218, 9.10 from
+      the screw surface (g_min 10); counterbored, the flange face s 222 governs at 10.00; Loftsman L5 (research/quinn/cr_scratch/step12.4_cross_review.md); research/quinn/cr_scratch/step12.4_engineer_build.md
+      Revision pass (6b)'
+    status: DERIVED
 top_bracket:
   foot_t:
     value:
@@ -320,11 +327,11 @@ top_bracket:
     source: 'R2-8 (the Engineer, 2026-12-07): CF-PC; gussets do not pay here: the governing terms are the J1 flange-on-block twist and the radial blades, which must stay thin in s'
     status: DECLARED
   form:
-    value: 'printed CF-PC, one piece per column: flange 10 thick on the HGH15CA 26 x 26 face (4 x M4, heads counterbored), bar across t +-59.7 under the nut housing, two feet with 4 mm radial blades up
-      to the ring underside, 2 x M5 through-bolts per foot through the ring with washer plates on top; print lying on the flange face (s = printer Z)'
+    value: 'printed CF-PC, one piece per column: flange 10 thick on the HGH15CA 26 x 26 face (4 x M4, heads counterbored guide.block_bolt_cbore 4.5 deep in the flange), bar across t +-59.7 under the nut
+      housing, two feet with 4 mm radial blades up to the ring underside, 2 x M5 through-bolts per foot through the ring with washer plates on top; print lying on the flange face (s = printer Z)'
     unit: ''
     source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) Brackets (R2-8); research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md
-      sections 1, 2
+      sections 1, 2; L5 counterbore depth, research/quinn/cr_scratch/step12.4_engineer_build.md Revision pass (6b)
     status: DECLARED
   print_orientation:
     value: 'flange face on the bed: printer Z along the column radial s; tangential load and the a lever in the layer plane; feet bolts in XY'
@@ -423,10 +430,10 @@ bottom_bracket:
   form:
     value: 'printed CF-PC, one piece per column: two feet beside the camera, each a 5 mm radial blade under an 8 mm bolting pad (4 x M5 through-bolts with a washer plate on the stabilizer top); closed box
       body 119.4 (t) x 38 (s), walls 10, s 125 to 163; below it a gusseted torsion box s 125 to 232, t +-59.7, 213.3 high (walls 12, three t-z diaphragms) carrying the 10 mm flange on both HGH15CA blocks
-      (8 x M4, heads counterbored); print lying on the flange face (s = printer Z)'
+      (8 x M4, heads counterbored guide.block_bolt_cbore 4.5 deep in the flange); print lying on the flange face (s = printer Z)'
     unit: ''
     source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) Brackets (R2-8); research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md
-      sections 1, 2
+      sections 1, 2; L5 counterbore depth, research/quinn/cr_scratch/step12.4_engineer_build.md Revision pass (6b)
     status: DECLARED
   print_orientation:
     value: 'flange face on the bed: printer Z along the column radial s; tangential load and the b lever in the layer plane (t-z); torsion-box shear crosses the layers (G_zx); foot bolts in XY'
@@ -569,10 +576,11 @@ base:
     source: 'R2-7 node-bracket text (base.node_brackets); research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
     status: DECLARED
   floor_contact:
-    value: 'the jig stands on the floor: the bottom face of each base member under its column''s foot plate (210 along) bears on the floor, compression-only, preloaded by the jig weight; friction mu 0.3
-      (ASSUMED) laterally; no anchors, no levelling feet'
+    value: the jig stands on a loose 3/4 in plywood sheet (base.plywood) on the floor, bolted to it (base.plywood_bolts); the base members bear on the plywood through three steel floor pads base.floor_pad
+      (210 x 60 x 2), one under each member at its column's foot plate; the plywood bears on the floor; friction mu 0.3 (ASSUMED); no floor anchors, no levelling feet
     unit: ''
-    source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+    source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py); T5 floor pads and the plywood sheet, research/quinn/cr_scratch/step12.4_engineer_build.md
+      Revision pass (6b)'
     status: DECLARED
   footprint_tip_edge:
     value: 190.0
@@ -591,6 +599,89 @@ base:
     value: 'not used: the 30-6060 star on the floor meets 0.143 at the low band without triangulation; spares 1 x 600, 5 x 455 (DECLARED) stay in stock'
     unit: ''
     source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+    status: DECLARED
+  floor_pad:
+    value:
+    - 210.0
+    - 60.0
+    - 2.0
+    unit: mm
+    source: steel shim plate 210 (along the member) x 60 x 2 under each base member, centred on its column (R - 105 to R + 105), clamped between the member and the plywood by the plywood bolts through it
+      (base.plywood_bolts); a 2 mm steel shim washer at every other plywood bolt keeps the member straight over the 2 mm gap; Topologist T5 (research/quinn/cr_scratch/step12.4_cross_review.md); research/quinn/cr_scratch/step12.4_engineer_build.md
+      Revision pass (6b)
+    status: DECLARED
+  plywood:
+    value:
+    - 914.4
+    - 914.4
+    - 19.05
+    unit: mm
+    source: '3/4 in plywood, 3 ft x 3 ft (914.4 x 914.4 x 19.05), loose on the floor; user addition to 6b (2026-12-07): base bolted to a 3/4 in plywood sheet 3 ft x 3 ft, loose on the floor, no floor anchors'
+    status: DECLARED
+  plywood_rot:
+    value: 15.0
+    unit: deg
+    source: 'sheet edge 1 at this angle from world +x; best of 0 to 90 deg in 0.25 steps for the least edge margin of the base footprint (members, wedges, foot plates, gussets, column tubes, stand node,
+      receiver placeholder; footprint_6b.yaml): 76.06 (DERIVED, patch_6b.py); research/quinn/cr_scratch/step12.4_engineer_build.md Revision pass (6b)'
+    status: DERIVED
+  plywood_centre:
+    value:
+    - 33.78
+    - -19.5
+    unit: mm
+    source: 'sheet centre (world x, y): the footprint extents centred in the sheet frame (patch_6b.py); research/quinn/cr_scratch/step12.4_engineer_build.md Revision pass (6b)'
+    status: DERIVED
+  plywood_bolts:
+    value:
+    - - -63.79
+      - 19.51
+    - - -178.7
+      - 120.49
+    - - -243.65
+      - 157.99
+    - - -258.65
+      - 132.01
+    - - -323.6
+      - 169.51
+    - - 48.79
+      - 45.49
+    - - 193.7
+      - 94.51
+    - - 258.65
+      - 132.01
+    - - 243.65
+      - 157.99
+    - - 308.6
+      - 195.49
+    - - 15.0
+      - -65.0
+    - - -15.0
+      - -215.0
+    - - -15.0
+      - -290.0
+    - - 15.0
+      - -290.0
+    - - 15.0
+      - -365.0
+    - - 15.0
+      - 85.0
+    - - -15.0
+      - 145.0
+    - - -15.0
+      - 0.0
+    - - 15.0
+      - -0.0
+    unit: mm
+    source: '19 x M6 (world x, y): per arm A, B, C at 65, 215, 290 (two, both slot lines) and 365 from the axis, slot lines alternating t +15 / -15; C behind the hub at 85 and 145; two at the hub under
+      the stand node pad; research/quinn/cr_scratch/step12.4_engineer_build.md Revision pass (6b)'
+    status: DECLARED
+  plywood_bolt:
+    value: M6 x 25 SHCS ISO 4762 8.8 from below, M6 fender washer 18 OD x 1.6 under the head, through hole 6.6, counterbore D 20 x 8 deep in the plywood underside (head and washer below flush, the sheet
+      sits flat), drop-in T-nut M6 for 30-series slots in the member bottom slot; 2 mm steel shim washer between member and plywood where no floor pad is under the bolt
+    unit: ''
+    source: 'length: 11.05 plywood above the counterbore + 1.6 washer + 2 pad or shim + 2.2 slot lip (ASSUMED, 30-series) + 4 T-nut (ASSUMED) = 20.85 to the T-nut top; M6 x 25 leaves 4.15 past the nut in
+      the slot; user addition to 6b (2026-12-07): base bolted to a 3/4 in plywood sheet 3 ft x 3 ft, loose on the floor, no floor anchors; research/quinn/cr_scratch/step12.4_engineer_build.md Revision pass
+      (6b)'
     status: DECLARED
 frame:
   members:
@@ -964,6 +1055,13 @@ stockmap:
     unit: mm
     source: re-evaluated under the 12.4 layer (was 18); top-guide bracket arm cut length along r, guide-block face r 226 to member face r 244 (rows bracket_guide_a/_b/_c place r_in, r_out); 30-6060 stub
       ripped to jackscrew.guide_allowance 30 tall, flagged to the Step 4a list (Design Note 53 (6)) (Designer 1.6 (a) (research/sean/cr_scratch/step1.6_designer_params_review.md) section 2)
+    status: DERIVED
+jig:
+  datum_a_above_floor:
+    value: 81.05
+    unit: mm
+    source: '60 (30-6060 height) + base.floor_pad[2] 2 + base.plywood[2] 19.05: the base stands on the floor pads on the plywood; every part above the plywood rises 21.05 in z_S (z_A unchanged); user addition
+      to 6b (2026-12-07): base bolted to a 3/4 in plywood sheet 3 ft x 3 ft, loose on the floor, no floor anchors; research/quinn/cr_scratch/step12.4_engineer_build.md Revision pass (6b)'
     status: DERIVED
 park_pin:
   lug_leg_s_in:

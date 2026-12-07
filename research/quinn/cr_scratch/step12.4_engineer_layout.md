@@ -71,8 +71,8 @@ Section properties (DERIVED): body I_t 3.917e6 mm4; torsion-box zone I_t 9.172e6
 |---|---|---|---|
 | top_bracket_<x> | 42 x 80.4 x 119.4 | flange face on the bed, s = printer Z | CF-PC |
 | bottom_bracket_<x> | 107 x 119.4 x 295.7 | flange face on the bed, s = printer Z; t-z load plane in the layers | CF-PC |
-| node_bracket_acute_a/b | 60 x 86.6 x 100 | side on the bed, 60 height along Z | CF-PC (deleted, free-standing: welded node) |
-| node_bracket_obtuse_a/b | 60 x 86.6 x 150 | side on the bed | CF-PC (deleted, free-standing: welded node) |
+| node_bracket_acute_a/b | 100 x 86.6 x 60 | side on the bed, 60 height along Z | CF-PC, printed (Rerun: floor contact; 6b L4) |
+| node_bracket_obtuse_a/b | 173.2 x 50 x 60 | side on the bed, 60 height along Z | CF-PC, printed (Rerun: floor contact; 6b L4) |
 | foot_gusset_l/r_<x> | 130 x 50 x 100 | web face on the bed, 50 width along Z | CF-PC |
 
 All at most 300 (asserted).
@@ -232,7 +232,13 @@ Generated from the 12.4 overlay against params + proposed + 12.3 (one key per ro
 
 | Key | Was | Now | Effect | Owner |
 |---|---|---|---|---|
-| `base.floor_contact` | absent | the jig stands on the floor: the bottom face of each base... | base layout (R2-7, Amendment: free-standing) | Sean |
+| `base.floor_contact` | absent | the jig stands on a loose 3/4 in plywood sheet (base.plyw... | base layout (R2-7, Amendment: free-standing; 6b T5, plywood) | Sean |
+| `base.floor_pad` | absent | [210.0, 60.0, 2.0] | floor pad under each member at its foot, on the plywood (6b T5) | Sean |
+| `base.plywood` | absent | [914.4, 914.4, 19.05] | plywood base sheet under the star, loose on the floor (6b user addition) | Sean |
+| `base.plywood_bolt` | absent | M6 x 25 SHCS ISO 4762 8.8 from below, M6 fender washer 18... | M6 plywood bolts, counterbored flush (6b user addition) | Sean |
+| `base.plywood_bolts` | absent | [[-63.79, 19.51], [-178.7, 120.49], [-243.65, 157.99], [-... | plywood bolt positions, 19 (6b user addition) | Sean |
+| `base.plywood_centre` | absent | [33.78, -19.5] | plywood sheet placement (6b user addition) | Sean |
+| `base.plywood_rot` | absent | 15.0 | plywood sheet placement (6b user addition) | Sean |
 | `base.foot_gusset` | absent | two printed CF-PC gussets per column, one on each side fa... | base layout (R2-7, Amendment: free-standing) | Sean |
 | `base.foot_gusset_height` | absent | 100.0 | base layout (R2-7, Amendment: free-standing) | Sean |
 | `base.foot_gusset_material` | absent | printed.material | base layout (R2-7, Amendment: free-standing) | Sean |
@@ -263,6 +269,7 @@ Generated from the 12.4 overlay against params + proposed + 12.3 (one key per ro
 | `frame_upper.foot_plate_x` | 90 | 210.0 | column / foot geometry (R2-6, R2-7, free-standing) | Sean |
 | `frame_upper.radius` | 274 | 290.0 | column / foot geometry (R2-6, R2-7, free-standing) | Sean |
 | `frame_upper.tie_plate_r_out` | 310 | 326.0 | column / foot geometry (R2-6, R2-7, free-standing) | Sean |
+| `guide.block_bolt_cbore` | absent | 4.5 | M4 block-bolt heads counterbored in the printed flanges (6b L5) | Sean |
 | `guide.k_frame_ring` | 391.45 | 182.9 | rail, carriage and path stiffness (R2-1, R2-8, free-standing) | Sean |
 | `guide.k_frame_stab` | 534.87 | 312.31 | rail, carriage and path stiffness (R2-1, R2-8, free-standing) | Sean |
 | `guide.k_lift_yaw` | absent | 25785.739841 | rail, carriage and path stiffness (R2-1, R2-8, free-standing) | Sean |
@@ -286,8 +293,8 @@ Generated from the 12.4 overlay against params + proposed + 12.3 (one key per ro
 | `jackscrew.placement` | absent | inboard | jack screw stack (R2-5, 3g +79.44) | Sean |
 | `jackscrew.placement_reason` | absent | inboard holds at R 290: screw s_max 212 + g 10 + printed ... | jack screw stack (R2-5, 3g +79.44) | Sean |
 | `jackscrew.thread_start_z` | 998.5 | 1077.94 | jack screw stack (R2-5, 3g +79.44) | Sean |
-| `ring.ear_s_out` | 291.0 | 307.0 | ring geometry at R 290 (R2-6) | Sean |
-| `ring.ear_theta_offset` | 11.95 | 11.309932 | ring geometry at R 290 (R2-6) | Sean |
+| `ring.ear_s_out` | 291.0 | 307.0 | NO ROLE: not used by this layout (ring ears superseded, Detail 12.4 R2; 6b L3) | Sean |
+| `ring.ear_theta_offset` | 11.95 | 11.309932 | NO ROLE: not used by this layout (ring ears superseded, Detail 12.4 R2; 6b L3) | Sean |
 
 Also Sean-owned: the `loadcell.*` z and s keys (+79.44, +16, 3g); the s2 rows `base_plate`, `base_frame`, `base_slots`, `foot_bolt_*`, and the S2 plan; the receiver, collet, holder and stand placeholders.
 

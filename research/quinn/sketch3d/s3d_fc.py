@@ -199,10 +199,14 @@ def build_pose(pose):
                 base_parts[i] = {"file": sd["base"]["file"], "object": name,
                                  "transform": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, dz], [0, 0, 0, 1]]}
             else:
-                parts = []
+                parts, voids = [], []
                 for p in sd["prims"]:
-                    parts += prim_shape(p)
+                    (voids if p.get("cut") else parts).extend(prim_shape(p))
                 s = fuse_all(parts)
+                for v in voids:   # 12.4 6b Y1: hollow bodies (closed cells cut from the fused solid)
+                    s = s.cut(v)
+                    if s.ShapeType == "Compound" and len(s.Solids) == 1:
+                        s = s.Solids[0]
                 if sd.get("rotate_z"):
                     s.rotate(V(0, 0, 0), V(0, 0, 1), sd["rotate_z"])
             if sd.get("translate"):

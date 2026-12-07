@@ -9,7 +9,8 @@ Fixes applied on the way (build record, Corrections):
   - bottom bracket: the 3a crank body becomes the R2-8 torsion box (s body_s[0] to the block face, t +-half_width,
     z carriage centre - flange_half - box_down to carriage centre + stab_carriage_span / 2 + box_up);
   - top bracket: the feet run bottom_bracket-style 10 down into the flange band so feet and flange share a face;
-  - delete reasons normalised to the two allowed strings.
+  - delete reasons normalised to the two allowed strings;
+  - 6b Y1: bottom-bracket torsion box built hollow (three `void` bodies cut from the fused solid).
 """
 import copy, pathlib, sys
 import yaml
@@ -85,18 +86,32 @@ for r in D["rows"]:
              "z_rule": {"z_min": f"{cc} - bottom_bracket.flange_half - bottom_bracket.box_down", "z_max": box_top}},
             {"part": "body", "plan_poly": bodies["body"]["plan_poly"], "z_rule": {"z_min": box_top, "z_max": feet_bot}},
             bodies["feet (camera notch)"]]
+        # 6b Y1: the torsion box hollow: 12 walls (bottom_bracket.box_wall) and the three 6 t-z diaphragms (bottom_bracket.diaphragms,
+        # the gussets); the diaphragm at 222 merges with the 10 flange (s 222 to the block face). Three closed cells, cut from the box.
+        zb0 = f"{cc} - bottom_bracket.flange_half - bottom_bracket.box_down + bottom_bracket.box_wall"
+        zb1 = f"{box_top} - bottom_bracket.box_wall"
+        tw = "bottom_bracket.half_width - bottom_bracket.box_wall"
+        cells = [("bottom_bracket.body_s[0] + bottom_bracket.box_wall", "bottom_bracket.diaphragms[0] - 3"),
+                 ("bottom_bracket.diaphragms[0] + 3", "bottom_bracket.diaphragms[1] - 3"),
+                 ("bottom_bracket.diaphragms[1] + 3", "bottom_bracket.diaphragms[2] - 3")]
+        for k, (s0, s1) in enumerate(cells, 1):
+            r["bodies"].append({"part": f"torsion box cell {k} (void)", "void": True, "plan_poly": rect(s0, s1, f"0 - ({tw})", tw, i),
+                                "z_rule": {"z_min": zb0, "z_max": zb1}})
+        r["keys"] = sorted(set(r["keys"]) | {"bottom_bracket.box_wall", "bottom_bracket.diaphragms"})
         r["keys"] = sorted(set(r["keys"]) | {"bottom_bracket.box_up", "bottom_bracket.box_down", "guide.stab_carriage_span"})
-        r["shape"] = ("printed CF-PC (bottom_bracket.form): torsion box s bottom_bracket.body_s[0] to the block face, t +-half_width, from box_down "
-                      "below the flange to box_up above the carriage pair; body box up to two feet beside the camera with radial blades")
+        r["shape"] = ("printed CF-PC (bottom_bracket.form): hollow torsion box s bottom_bracket.body_s[0] to the block face, t +-half_width, from box_down "
+                      "below the flange to box_up above the carriage pair, walls bottom_bracket.box_wall 12, three 6 t-z diaphragms at "
+                      "bottom_bracket.diaphragms (the gussets, three closed cells); body box up to two feet beside the camera with radial blades")
     if r.get("role") == "top_bracket":
         for b in r["bodies"]:
             if b["part"].startswith("feet"):
                 b["z_rule"]["z_min"] = f"{b['z_rule']['z_min']} - {TOP_FOOT_DROP:g}"
                 b["part"] += f" (run {TOP_FOOT_DROP:g} down into the flange band: face contact with the flange and bar)"
     if r.get("bodies"):
-        r["plan_poly"] = [poly for b in r["bodies"] for poly in b["plan_poly"]]
-        zmin = min((b["z_rule"]["z_min"] for b in r["bodies"]), key=ev)
-        zmax = max((b["z_rule"]["z_max"] for b in r["bodies"]), key=ev)
+        solid_b = [b for b in r["bodies"] if not b.get("void")]
+        r["plan_poly"] = [poly for b in solid_b for poly in b["plan_poly"]]
+        zmin = min((b["z_rule"]["z_min"] for b in solid_b), key=ev)
+        zmax = max((b["z_rule"]["z_max"] for b in solid_b), key=ev)
         r["z_rule"] = {"z_min": zmin, "z_max": zmax}
     if r.get("role") == "bottom_bracket":
         for b in r["bodies"]:

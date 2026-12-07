@@ -1,0 +1,2484 @@
+# Step 12.4 candidate design rows (The Engineer, 3a). `bodies`: one solid fused from several prisms (new field for the build). `replace_z_only`: keep the 12.3 row, replace its z_rule. `replace`: the row replaces the s2 spec row of the same id (foot plates, R2-7). Scripts: research/quinn/cr_scratch/step12.4_layout/r2_layout.py, research/quinn/cr_scratch/step12.4_layout/base_layout.py Amendment: free-standing 2026-12-07 (free_base.py): base arms steel SHS welded star, column_foot rows with bolts keys, foot flange bars, printed foot gussets, stand node pad; floor anchors and printed node brackets removed.
+# Rerun: floor contact (2026-12-07): floor_patch.py
+rows:
+- id: rail_a
+  sketch: s6
+  role: rail
+  name: guide rail, upper run
+  shape: HGR15 on the inboard face of column a, cut to guide.rail_length from a 1200 kit rail; carries carriage_a; bottom end 5 above the anchor top
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - guide.rail_height
+  - guide.rail_width
+  - jackscrew.angle
+  - guide.rail_length
+  - guide.ring_bracket_offset
+  - ring.position_above_tip
+  - ring.thickness
+  - jackscrew.top_stop_overtravel
+  - guide.rail_end_margin
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  neighbours:
+  - id: carriage_a
+    class: N
+    g_min: null
+    source: 'design 12.4 R2: block wraps the rail'
+  - id: frame_upper_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: rail on the inboard face'
+  - id: anchor_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: rail end over the anchor'
+  - id: stop_sleeve_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: stop sleeve inboard'
+  - id: nut_housing_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: nut housing inboard'
+  - id: ring
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: ring rim inboard'
+  z_rule:
+    z_min: park_tip + ring.position_above_tip + ring.thickness / 2 - guide.ring_bracket_offset + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin - guide.rail_length
+    z_max: park_tip + ring.position_above_tip + ring.thickness / 2 - guide.ring_bracket_offset + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin
+  plan_poly:
+  - - - (frame_upper.radius - profile.width / 2 - guide.rail_height) * cosd(jackscrew.angle[1]) - (-guide.rail_width / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - profile.width / 2 - guide.rail_height) * sind(jackscrew.angle[1]) + (-guide.rail_width / 2) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius - profile.width / 2) * cosd(jackscrew.angle[1]) - (-guide.rail_width / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - profile.width / 2) * sind(jackscrew.angle[1]) + (-guide.rail_width / 2) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius - profile.width / 2) * cosd(jackscrew.angle[1]) - (guide.rail_width / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - profile.width / 2) * sind(jackscrew.angle[1]) + (guide.rail_width / 2) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius - profile.width / 2 - guide.rail_height) * cosd(jackscrew.angle[1]) - (guide.rail_width / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - profile.width / 2 - guide.rail_height) * sind(jackscrew.angle[1]) + (guide.rail_width / 2) * cosd(jackscrew.angle[1])
+- id: rail_low_a
+  sketch: s6
+  role: rail
+  name: guide rail, lower run
+  shape: HGR15 on the inboard face of column a, cut to guide.rail_length_low from a 1200 kit rail; carries stab_carriage_a; below the lift stack, beside the side-face load-cell seat
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - guide.rail_height
+  - guide.rail_width
+  - jackscrew.angle
+  - guide.rail_length_low
+  - guide.stab_hang_offset
+  - guide.stab_carriage_span
+  - stabilizer.position_above_tip
+  - jackscrew.top_stop_overtravel
+  - guide.rail_end_margin
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  neighbours:
+  - id: stab_carriage_a
+    class: N
+    g_min: null
+    source: 'design 12.4 R2: blocks wrap the rail'
+  - id: frame_upper_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: rail on the inboard face'
+  z_rule:
+    z_min: park_tip + stabilizer.position_above_tip - guide.stab_hang_offset + guide.stab_carriage_span / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin - guide.rail_length_low
+    z_max: park_tip + stabilizer.position_above_tip - guide.stab_hang_offset + guide.stab_carriage_span / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin
+  plan_poly:
+  - - - (frame_upper.radius - profile.width / 2 - guide.rail_height) * cosd(jackscrew.angle[1]) - (-guide.rail_width / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - profile.width / 2 - guide.rail_height) * sind(jackscrew.angle[1]) + (-guide.rail_width / 2) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius - profile.width / 2) * cosd(jackscrew.angle[1]) - (-guide.rail_width / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - profile.width / 2) * sind(jackscrew.angle[1]) + (-guide.rail_width / 2) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius - profile.width / 2) * cosd(jackscrew.angle[1]) - (guide.rail_width / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - profile.width / 2) * sind(jackscrew.angle[1]) + (guide.rail_width / 2) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius - profile.width / 2 - guide.rail_height) * cosd(jackscrew.angle[1]) - (guide.rail_width / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - profile.width / 2 - guide.rail_height) * sind(jackscrew.angle[1]) + (guide.rail_width / 2) * cosd(jackscrew.angle[1])
+- id: carriage_a
+  sketch: s6
+  role: carriage
+  name: lift ring carriage
+  shape: one HGH15CA on rail_a, centre guide.ring_bracket_offset below the ring mid-plane, top face toward the axis; carries top_bracket_a
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - guide.rail_height
+  - guide.rail_width
+  - jackscrew.angle
+  - guide.carriage_height
+  - guide.carriage_h1
+  - guide.carriage_width
+  - guide.carriage_length
+  - guide.ring_bracket_offset
+  - ring.position_above_tip
+  - ring.thickness
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  neighbours:
+  - id: rail_a
+    class: N
+    g_min: null
+    source: 'design 12.4 R2: block wraps the rail'
+  - id: top_bracket_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: flange on the block face'
+  - id: frame_upper_a
+    class: G
+    g_min: 4.3
+    source: 'design 12.4 R2: block body 4.3 off the column face (as R1)'
+  - id: anchor_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: LIMITING PAIR (stroke): carriage bottom at capture_end g above the anchor'
+  - id: nut_housing_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: block below the nut housing'
+  - id: screw_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: screw inboard'
+  z_rule:
+    z_min: tip + ring.position_above_tip + ring.thickness / 2 - guide.ring_bracket_offset - guide.carriage_length / 2
+    z_max: tip + ring.position_above_tip + ring.thickness / 2 - guide.ring_bracket_offset + guide.carriage_length / 2
+  plan_poly:
+  - - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[1]) - (-guide.carriage_width / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[1]) + (-guide.carriage_width / 2) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * cosd(jackscrew.angle[1]) - (-guide.carriage_width / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * sind(jackscrew.angle[1]) + (-guide.carriage_width / 2) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * cosd(jackscrew.angle[1]) - (guide.carriage_width / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * sind(jackscrew.angle[1]) + (guide.carriage_width / 2) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[1]) - (guide.carriage_width / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[1]) + (guide.carriage_width / 2) * cosd(jackscrew.angle[1])
+  rail: rail_a
+- id: stab_carriage_a
+  sketch: s6
+  role: stab_carriage
+  name: stabilizer carriage (two blocks)
+  shape: two HGH15CA end to end on rail_low_a, pair centre guide.stab_hang_offset below the stabilizer mid-plane; carries bottom_bracket_a
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - guide.rail_height
+  - guide.rail_width
+  - jackscrew.angle
+  - guide.carriage_height
+  - guide.carriage_h1
+  - guide.carriage_width
+  - guide.carriage_length
+  - guide.stab_hang_offset
+  - guide.stab_carriage_span
+  - guide.stab_block_count
+  - guide.stab_block_pitch
+  - stabilizer.position_above_tip
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  neighbours:
+  - id: rail_low_a
+    class: N
+    g_min: null
+    source: 'design 12.4 R2: blocks wrap the rail'
+  - id: bottom_bracket_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: flange on both block faces'
+  - id: frame_upper_a
+    class: G
+    g_min: 4.3
+    source: 'design 12.4 R2: block body 4.3 off the column face'
+  - id: foot_plate_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: capture_end: carriage over the foot plate'
+  - id: liftmotor_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: top_stop: carriage under the lift motor'
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip - guide.stab_hang_offset - guide.stab_carriage_span / 2
+    z_max: tip + stabilizer.position_above_tip - guide.stab_hang_offset + guide.stab_carriage_span / 2
+  plan_poly:
+  - - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[1]) - (-guide.carriage_width / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[1]) + (-guide.carriage_width / 2) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * cosd(jackscrew.angle[1]) - (-guide.carriage_width / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * sind(jackscrew.angle[1]) + (-guide.carriage_width / 2) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * cosd(jackscrew.angle[1]) - (guide.carriage_width / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * sind(jackscrew.angle[1]) + (guide.carriage_width / 2) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[1]) - (guide.carriage_width / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[1]) + (guide.carriage_width / 2) * cosd(jackscrew.angle[1])
+  rail: rail_low_a
+- id: top_bracket_a
+  sketch: s6
+  role: top_bracket
+  name: printed top bracket
+  shape: 'printed PETG (top_bracket.form): flange on the lift block, bar under the nut housing, two feet with radial blades bolted through the ring'
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - guide.rail_height
+  - guide.rail_width
+  - jackscrew.angle
+  - guide.carriage_height
+  - guide.carriage_h1
+  - guide.carriage_width
+  - guide.carriage_length
+  - printed.flange_thickness
+  - top_bracket.foot_t
+  - top_bracket.foot_s
+  - ring.nut_housing_height
+  - guide.stack_clear
+  - guide.ring_bracket_offset
+  - ring.position_above_tip
+  - ring.thickness
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  neighbours:
+  - id: ring
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: feet under the ring, through-bolted'
+  - id: carriage_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: flange on the block face'
+  - id: screw_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: flange face g outboard of the screw'
+  - id: nut_housing_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: bar g under the housing, feet g beside it'
+  - id: descent_stop
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: feet g inside the pad t'
+  - id: anchor_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: capture_end'
+  bodies:
+  - part: flange and bar
+    plan_poly:
+    - - - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * cosd(jackscrew.angle[1]) - (-top_bracket.foot_t[1]) * sind(jackscrew.angle[1])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * sind(jackscrew.angle[1]) + (-top_bracket.foot_t[1]) * cosd(jackscrew.angle[1])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[1]) - (-top_bracket.foot_t[1]) * sind(jackscrew.angle[1])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[1]) + (-top_bracket.foot_t[1]) * cosd(jackscrew.angle[1])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[1]) - (top_bracket.foot_t[1]) * sind(jackscrew.angle[1])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[1]) + (top_bracket.foot_t[1]) * cosd(jackscrew.angle[1])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * cosd(jackscrew.angle[1]) - (top_bracket.foot_t[1]) * sind(jackscrew.angle[1])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * sind(jackscrew.angle[1]) + (top_bracket.foot_t[1]) * cosd(jackscrew.angle[1])
+    z_rule:
+      z_min: tip + ring.position_above_tip + ring.thickness / 2 - guide.ring_bracket_offset - guide.carriage_length / 2
+      z_max: tip + ring.position_above_tip + ring.thickness / 2 - ring.nut_housing_height / 2 - guide.stack_clear
+  - part: feet with radial blades
+    plan_poly:
+    - - - (top_bracket.foot_s[0]) * cosd(jackscrew.angle[1]) - (top_bracket.foot_t[0]) * sind(jackscrew.angle[1])
+        - (top_bracket.foot_s[0]) * sind(jackscrew.angle[1]) + (top_bracket.foot_t[0]) * cosd(jackscrew.angle[1])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * cosd(jackscrew.angle[1]) - (top_bracket.foot_t[0]) * sind(jackscrew.angle[1])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * sind(jackscrew.angle[1]) + (top_bracket.foot_t[0]) * cosd(jackscrew.angle[1])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * cosd(jackscrew.angle[1]) - (top_bracket.foot_t[1]) * sind(jackscrew.angle[1])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * sind(jackscrew.angle[1]) + (top_bracket.foot_t[1]) * cosd(jackscrew.angle[1])
+      - - (top_bracket.foot_s[0]) * cosd(jackscrew.angle[1]) - (top_bracket.foot_t[1]) * sind(jackscrew.angle[1])
+        - (top_bracket.foot_s[0]) * sind(jackscrew.angle[1]) + (top_bracket.foot_t[1]) * cosd(jackscrew.angle[1])
+    - - - (top_bracket.foot_s[0]) * cosd(jackscrew.angle[1]) - (-top_bracket.foot_t[1]) * sind(jackscrew.angle[1])
+        - (top_bracket.foot_s[0]) * sind(jackscrew.angle[1]) + (-top_bracket.foot_t[1]) * cosd(jackscrew.angle[1])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * cosd(jackscrew.angle[1]) - (-top_bracket.foot_t[1]) * sind(jackscrew.angle[1])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * sind(jackscrew.angle[1]) + (-top_bracket.foot_t[1]) * cosd(jackscrew.angle[1])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * cosd(jackscrew.angle[1]) - (-top_bracket.foot_t[0]) * sind(jackscrew.angle[1])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * sind(jackscrew.angle[1]) + (-top_bracket.foot_t[0]) * cosd(jackscrew.angle[1])
+      - - (top_bracket.foot_s[0]) * cosd(jackscrew.angle[1]) - (-top_bracket.foot_t[0]) * sind(jackscrew.angle[1])
+        - (top_bracket.foot_s[0]) * sind(jackscrew.angle[1]) + (-top_bracket.foot_t[0]) * cosd(jackscrew.angle[1])
+    z_rule:
+      z_min: tip + ring.position_above_tip + ring.thickness / 2 - ring.nut_housing_height / 2 - guide.stack_clear
+      z_max: tip + ring.position_above_tip + ring.thickness / 2 - ring.thickness / 2
+  printed: true
+  material: printed.material
+  print_orientation: top_bracket.print_orientation
+- id: bottom_bracket_a
+  sketch: s6
+  role: bottom_bracket
+  name: printed bottom bracket
+  shape: 'printed PETG (bottom_bracket.form): box body hung from the stabilizer underside beside the lift stack, closed-box crank to a flange on both stabilizer blocks'
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - guide.rail_height
+  - guide.rail_width
+  - jackscrew.angle
+  - guide.carriage_height
+  - guide.carriage_h1
+  - guide.carriage_width
+  - guide.carriage_length
+  - printed.flange_thickness
+  - bottom_bracket.body_s
+  - bottom_bracket.half_width
+  - bottom_bracket.flange_half
+  - guide.stab_hang_offset
+  - stabilizer.position_above_tip
+  - stabilizer.ring_thickness
+  - camera.body
+  - guide.stack_clear
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  neighbours:
+  - id: stabilizer_ring
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: feet under the stabilizer, through-bolted'
+  - id: stab_carriage_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: flange on both block faces'
+  - id: liftmotor_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: top_stop: flange top g under the motor'
+  - id: anchor_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: park: body beside the anchor'
+  - id: loadcell_foot_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: park: body beside the load-cell foot'
+  - id: wingnut
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: capture_end: body s 125 over the wingnut r 115'
+  - id: camera
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: feet straddle the camera'
+  bodies:
+  - part: flange and crank
+    plan_poly:
+    - - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[1]) - (-bottom_bracket.half_width) * sind(jackscrew.angle[1])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[1]) + (-bottom_bracket.half_width) * cosd(jackscrew.angle[1])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[1]) - (-bottom_bracket.half_width) * sind(jackscrew.angle[1])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[1]) + (-bottom_bracket.half_width) * cosd(jackscrew.angle[1])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[1]) - (bottom_bracket.half_width) * sind(jackscrew.angle[1])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[1]) + (bottom_bracket.half_width) * cosd(jackscrew.angle[1])
+      - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[1]) - (bottom_bracket.half_width) * sind(jackscrew.angle[1])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[1]) + (bottom_bracket.half_width) * cosd(jackscrew.angle[1])
+    z_rule:
+      z_min: tip + stabilizer.position_above_tip - guide.stab_hang_offset - bottom_bracket.flange_half
+      z_max: tip + stabilizer.position_above_tip - guide.stab_hang_offset + bottom_bracket.flange_half
+  - part: body
+    plan_poly:
+    - - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[1]) - (-bottom_bracket.half_width) * sind(jackscrew.angle[1])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[1]) + (-bottom_bracket.half_width) * cosd(jackscrew.angle[1])
+      - - (bottom_bracket.body_s[1]) * cosd(jackscrew.angle[1]) - (-bottom_bracket.half_width) * sind(jackscrew.angle[1])
+        - (bottom_bracket.body_s[1]) * sind(jackscrew.angle[1]) + (-bottom_bracket.half_width) * cosd(jackscrew.angle[1])
+      - - (bottom_bracket.body_s[1]) * cosd(jackscrew.angle[1]) - (bottom_bracket.half_width) * sind(jackscrew.angle[1])
+        - (bottom_bracket.body_s[1]) * sind(jackscrew.angle[1]) + (bottom_bracket.half_width) * cosd(jackscrew.angle[1])
+      - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[1]) - (bottom_bracket.half_width) * sind(jackscrew.angle[1])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[1]) + (bottom_bracket.half_width) * cosd(jackscrew.angle[1])
+    z_rule:
+      z_min: tip + stabilizer.position_above_tip - guide.stab_hang_offset + bottom_bracket.flange_half
+      z_max: tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2 - camera.body[2] - guide.stack_clear
+  - part: feet (camera notch)
+    plan_poly:
+    - - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[1]) - (camera.body[1] / 2 + guide.stack_clear) * sind(jackscrew.angle[1])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[1]) + (camera.body[1] / 2 + guide.stack_clear) * cosd(jackscrew.angle[1])
+      - - (bottom_bracket.body_s[1]) * cosd(jackscrew.angle[1]) - (camera.body[1] / 2 + guide.stack_clear) * sind(jackscrew.angle[1])
+        - (bottom_bracket.body_s[1]) * sind(jackscrew.angle[1]) + (camera.body[1] / 2 + guide.stack_clear) * cosd(jackscrew.angle[1])
+      - - (bottom_bracket.body_s[1]) * cosd(jackscrew.angle[1]) - (bottom_bracket.half_width) * sind(jackscrew.angle[1])
+        - (bottom_bracket.body_s[1]) * sind(jackscrew.angle[1]) + (bottom_bracket.half_width) * cosd(jackscrew.angle[1])
+      - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[1]) - (bottom_bracket.half_width) * sind(jackscrew.angle[1])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[1]) + (bottom_bracket.half_width) * cosd(jackscrew.angle[1])
+    - - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[1]) - (-bottom_bracket.half_width) * sind(jackscrew.angle[1])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[1]) + (-bottom_bracket.half_width) * cosd(jackscrew.angle[1])
+      - - (bottom_bracket.body_s[1]) * cosd(jackscrew.angle[1]) - (-bottom_bracket.half_width) * sind(jackscrew.angle[1])
+        - (bottom_bracket.body_s[1]) * sind(jackscrew.angle[1]) + (-bottom_bracket.half_width) * cosd(jackscrew.angle[1])
+      - - (bottom_bracket.body_s[1]) * cosd(jackscrew.angle[1]) - (-camera.body[1] / 2 - guide.stack_clear) * sind(jackscrew.angle[1])
+        - (bottom_bracket.body_s[1]) * sind(jackscrew.angle[1]) + (-camera.body[1] / 2 - guide.stack_clear) * cosd(jackscrew.angle[1])
+      - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[1]) - (-camera.body[1] / 2 - guide.stack_clear) * sind(jackscrew.angle[1])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[1]) + (-camera.body[1] / 2 - guide.stack_clear) * cosd(jackscrew.angle[1])
+    z_rule:
+      z_min: tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2 - camera.body[2] - guide.stack_clear
+      z_max: tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2
+  printed: true
+  material: printed.material
+  print_orientation: bottom_bracket.print_orientation
+- id: descent_arm
+  replace_z_only: true
+  role: other
+  sketch: s6
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  z_rule:
+    z_min: descent.arm_z
+    z_max: descent.arm_z + frame_upper.descent_arm_thickness
+  note: 12.3 row geometry kept; z re-tied to descent.arm_z (no rail on the side face; Sean-owned)
+- id: descent_stop_post
+  replace_z_only: true
+  role: other
+  sketch: s6
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  z_rule:
+    z_min: descent.arm_z + frame_upper.descent_arm_thickness
+    z_max: ring_bottom_low - stop.pad_thickness
+  note: post from the arm top to the pad at the R2 capture_end (Sean-owned)
+- id: rail_b
+  sketch: s6
+  role: rail
+  name: guide rail, upper run
+  shape: HGR15 on the inboard face of column b, cut to guide.rail_length from a 1200 kit rail; carries carriage_b; bottom end 5 above the anchor top
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - guide.rail_height
+  - guide.rail_width
+  - jackscrew.angle
+  - guide.rail_length
+  - guide.ring_bracket_offset
+  - ring.position_above_tip
+  - ring.thickness
+  - jackscrew.top_stop_overtravel
+  - guide.rail_end_margin
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  neighbours:
+  - id: carriage_b
+    class: N
+    g_min: null
+    source: 'design 12.4 R2: block wraps the rail'
+  - id: frame_upper_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: rail on the inboard face'
+  - id: anchor_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: rail end over the anchor'
+  - id: stop_sleeve_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: stop sleeve inboard'
+  - id: nut_housing_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: nut housing inboard'
+  - id: ring
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: ring rim inboard'
+  z_rule:
+    z_min: park_tip + ring.position_above_tip + ring.thickness / 2 - guide.ring_bracket_offset + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin - guide.rail_length
+    z_max: park_tip + ring.position_above_tip + ring.thickness / 2 - guide.ring_bracket_offset + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin
+  plan_poly:
+  - - - (frame_upper.radius - profile.width / 2 - guide.rail_height) * cosd(jackscrew.angle[0]) - (-guide.rail_width / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - profile.width / 2 - guide.rail_height) * sind(jackscrew.angle[0]) + (-guide.rail_width / 2) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius - profile.width / 2) * cosd(jackscrew.angle[0]) - (-guide.rail_width / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - profile.width / 2) * sind(jackscrew.angle[0]) + (-guide.rail_width / 2) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius - profile.width / 2) * cosd(jackscrew.angle[0]) - (guide.rail_width / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - profile.width / 2) * sind(jackscrew.angle[0]) + (guide.rail_width / 2) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius - profile.width / 2 - guide.rail_height) * cosd(jackscrew.angle[0]) - (guide.rail_width / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - profile.width / 2 - guide.rail_height) * sind(jackscrew.angle[0]) + (guide.rail_width / 2) * cosd(jackscrew.angle[0])
+- id: rail_low_b
+  sketch: s6
+  role: rail
+  name: guide rail, lower run
+  shape: HGR15 on the inboard face of column b, cut to guide.rail_length_low from a 1200 kit rail; carries stab_carriage_b; below the lift stack, beside the side-face load-cell seat
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - guide.rail_height
+  - guide.rail_width
+  - jackscrew.angle
+  - guide.rail_length_low
+  - guide.stab_hang_offset
+  - guide.stab_carriage_span
+  - stabilizer.position_above_tip
+  - jackscrew.top_stop_overtravel
+  - guide.rail_end_margin
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  neighbours:
+  - id: stab_carriage_b
+    class: N
+    g_min: null
+    source: 'design 12.4 R2: blocks wrap the rail'
+  - id: frame_upper_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: rail on the inboard face'
+  z_rule:
+    z_min: park_tip + stabilizer.position_above_tip - guide.stab_hang_offset + guide.stab_carriage_span / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin - guide.rail_length_low
+    z_max: park_tip + stabilizer.position_above_tip - guide.stab_hang_offset + guide.stab_carriage_span / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin
+  plan_poly:
+  - - - (frame_upper.radius - profile.width / 2 - guide.rail_height) * cosd(jackscrew.angle[0]) - (-guide.rail_width / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - profile.width / 2 - guide.rail_height) * sind(jackscrew.angle[0]) + (-guide.rail_width / 2) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius - profile.width / 2) * cosd(jackscrew.angle[0]) - (-guide.rail_width / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - profile.width / 2) * sind(jackscrew.angle[0]) + (-guide.rail_width / 2) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius - profile.width / 2) * cosd(jackscrew.angle[0]) - (guide.rail_width / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - profile.width / 2) * sind(jackscrew.angle[0]) + (guide.rail_width / 2) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius - profile.width / 2 - guide.rail_height) * cosd(jackscrew.angle[0]) - (guide.rail_width / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - profile.width / 2 - guide.rail_height) * sind(jackscrew.angle[0]) + (guide.rail_width / 2) * cosd(jackscrew.angle[0])
+- id: carriage_b
+  sketch: s6
+  role: carriage
+  name: lift ring carriage
+  shape: one HGH15CA on rail_b, centre guide.ring_bracket_offset below the ring mid-plane, top face toward the axis; carries top_bracket_b
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - guide.rail_height
+  - guide.rail_width
+  - jackscrew.angle
+  - guide.carriage_height
+  - guide.carriage_h1
+  - guide.carriage_width
+  - guide.carriage_length
+  - guide.ring_bracket_offset
+  - ring.position_above_tip
+  - ring.thickness
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  neighbours:
+  - id: rail_b
+    class: N
+    g_min: null
+    source: 'design 12.4 R2: block wraps the rail'
+  - id: top_bracket_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: flange on the block face'
+  - id: frame_upper_b
+    class: G
+    g_min: 4.3
+    source: 'design 12.4 R2: block body 4.3 off the column face (as R1)'
+  - id: anchor_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: LIMITING PAIR (stroke): carriage bottom at capture_end g above the anchor'
+  - id: nut_housing_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: block below the nut housing'
+  - id: screw_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: screw inboard'
+  z_rule:
+    z_min: tip + ring.position_above_tip + ring.thickness / 2 - guide.ring_bracket_offset - guide.carriage_length / 2
+    z_max: tip + ring.position_above_tip + ring.thickness / 2 - guide.ring_bracket_offset + guide.carriage_length / 2
+  plan_poly:
+  - - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[0]) - (-guide.carriage_width / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[0]) + (-guide.carriage_width / 2) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * cosd(jackscrew.angle[0]) - (-guide.carriage_width / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * sind(jackscrew.angle[0]) + (-guide.carriage_width / 2) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * cosd(jackscrew.angle[0]) - (guide.carriage_width / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * sind(jackscrew.angle[0]) + (guide.carriage_width / 2) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[0]) - (guide.carriage_width / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[0]) + (guide.carriage_width / 2) * cosd(jackscrew.angle[0])
+  rail: rail_b
+- id: stab_carriage_b
+  sketch: s6
+  role: stab_carriage
+  name: stabilizer carriage (two blocks)
+  shape: two HGH15CA end to end on rail_low_b, pair centre guide.stab_hang_offset below the stabilizer mid-plane; carries bottom_bracket_b
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - guide.rail_height
+  - guide.rail_width
+  - jackscrew.angle
+  - guide.carriage_height
+  - guide.carriage_h1
+  - guide.carriage_width
+  - guide.carriage_length
+  - guide.stab_hang_offset
+  - guide.stab_carriage_span
+  - guide.stab_block_count
+  - guide.stab_block_pitch
+  - stabilizer.position_above_tip
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  neighbours:
+  - id: rail_low_b
+    class: N
+    g_min: null
+    source: 'design 12.4 R2: blocks wrap the rail'
+  - id: bottom_bracket_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: flange on both block faces'
+  - id: frame_upper_b
+    class: G
+    g_min: 4.3
+    source: 'design 12.4 R2: block body 4.3 off the column face'
+  - id: foot_plate_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: capture_end: carriage over the foot plate'
+  - id: liftmotor_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: top_stop: carriage under the lift motor'
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip - guide.stab_hang_offset - guide.stab_carriage_span / 2
+    z_max: tip + stabilizer.position_above_tip - guide.stab_hang_offset + guide.stab_carriage_span / 2
+  plan_poly:
+  - - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[0]) - (-guide.carriage_width / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[0]) + (-guide.carriage_width / 2) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * cosd(jackscrew.angle[0]) - (-guide.carriage_width / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * sind(jackscrew.angle[0]) + (-guide.carriage_width / 2) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * cosd(jackscrew.angle[0]) - (guide.carriage_width / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * sind(jackscrew.angle[0]) + (guide.carriage_width / 2) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[0]) - (guide.carriage_width / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[0]) + (guide.carriage_width / 2) * cosd(jackscrew.angle[0])
+  rail: rail_low_b
+- id: top_bracket_b
+  sketch: s6
+  role: top_bracket
+  name: printed top bracket
+  shape: 'printed PETG (top_bracket.form): flange on the lift block, bar under the nut housing, two feet with radial blades bolted through the ring'
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - guide.rail_height
+  - guide.rail_width
+  - jackscrew.angle
+  - guide.carriage_height
+  - guide.carriage_h1
+  - guide.carriage_width
+  - guide.carriage_length
+  - printed.flange_thickness
+  - top_bracket.foot_t
+  - top_bracket.foot_s
+  - ring.nut_housing_height
+  - guide.stack_clear
+  - guide.ring_bracket_offset
+  - ring.position_above_tip
+  - ring.thickness
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  neighbours:
+  - id: ring
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: feet under the ring, through-bolted'
+  - id: carriage_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: flange on the block face'
+  - id: screw_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: flange face g outboard of the screw'
+  - id: nut_housing_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: bar g under the housing, feet g beside it'
+  - id: descent_stop_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: feet g inside the pad t'
+  - id: anchor_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: capture_end'
+  bodies:
+  - part: flange and bar
+    plan_poly:
+    - - - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * cosd(jackscrew.angle[0]) - (-top_bracket.foot_t[1]) * sind(jackscrew.angle[0])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * sind(jackscrew.angle[0]) + (-top_bracket.foot_t[1]) * cosd(jackscrew.angle[0])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[0]) - (-top_bracket.foot_t[1]) * sind(jackscrew.angle[0])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[0]) + (-top_bracket.foot_t[1]) * cosd(jackscrew.angle[0])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[0]) - (top_bracket.foot_t[1]) * sind(jackscrew.angle[0])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[0]) + (top_bracket.foot_t[1]) * cosd(jackscrew.angle[0])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * cosd(jackscrew.angle[0]) - (top_bracket.foot_t[1]) * sind(jackscrew.angle[0])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * sind(jackscrew.angle[0]) + (top_bracket.foot_t[1]) * cosd(jackscrew.angle[0])
+    z_rule:
+      z_min: tip + ring.position_above_tip + ring.thickness / 2 - guide.ring_bracket_offset - guide.carriage_length / 2
+      z_max: tip + ring.position_above_tip + ring.thickness / 2 - ring.nut_housing_height / 2 - guide.stack_clear
+  - part: feet with radial blades
+    plan_poly:
+    - - - (top_bracket.foot_s[0]) * cosd(jackscrew.angle[0]) - (top_bracket.foot_t[0]) * sind(jackscrew.angle[0])
+        - (top_bracket.foot_s[0]) * sind(jackscrew.angle[0]) + (top_bracket.foot_t[0]) * cosd(jackscrew.angle[0])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * cosd(jackscrew.angle[0]) - (top_bracket.foot_t[0]) * sind(jackscrew.angle[0])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * sind(jackscrew.angle[0]) + (top_bracket.foot_t[0]) * cosd(jackscrew.angle[0])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * cosd(jackscrew.angle[0]) - (top_bracket.foot_t[1]) * sind(jackscrew.angle[0])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * sind(jackscrew.angle[0]) + (top_bracket.foot_t[1]) * cosd(jackscrew.angle[0])
+      - - (top_bracket.foot_s[0]) * cosd(jackscrew.angle[0]) - (top_bracket.foot_t[1]) * sind(jackscrew.angle[0])
+        - (top_bracket.foot_s[0]) * sind(jackscrew.angle[0]) + (top_bracket.foot_t[1]) * cosd(jackscrew.angle[0])
+    - - - (top_bracket.foot_s[0]) * cosd(jackscrew.angle[0]) - (-top_bracket.foot_t[1]) * sind(jackscrew.angle[0])
+        - (top_bracket.foot_s[0]) * sind(jackscrew.angle[0]) + (-top_bracket.foot_t[1]) * cosd(jackscrew.angle[0])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * cosd(jackscrew.angle[0]) - (-top_bracket.foot_t[1]) * sind(jackscrew.angle[0])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * sind(jackscrew.angle[0]) + (-top_bracket.foot_t[1]) * cosd(jackscrew.angle[0])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * cosd(jackscrew.angle[0]) - (-top_bracket.foot_t[0]) * sind(jackscrew.angle[0])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * sind(jackscrew.angle[0]) + (-top_bracket.foot_t[0]) * cosd(jackscrew.angle[0])
+      - - (top_bracket.foot_s[0]) * cosd(jackscrew.angle[0]) - (-top_bracket.foot_t[0]) * sind(jackscrew.angle[0])
+        - (top_bracket.foot_s[0]) * sind(jackscrew.angle[0]) + (-top_bracket.foot_t[0]) * cosd(jackscrew.angle[0])
+    z_rule:
+      z_min: tip + ring.position_above_tip + ring.thickness / 2 - ring.nut_housing_height / 2 - guide.stack_clear
+      z_max: tip + ring.position_above_tip + ring.thickness / 2 - ring.thickness / 2
+  printed: true
+  material: printed.material
+  print_orientation: top_bracket.print_orientation
+- id: bottom_bracket_b
+  sketch: s6
+  role: bottom_bracket
+  name: printed bottom bracket
+  shape: 'printed PETG (bottom_bracket.form): box body hung from the stabilizer underside beside the lift stack, closed-box crank to a flange on both stabilizer blocks'
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - guide.rail_height
+  - guide.rail_width
+  - jackscrew.angle
+  - guide.carriage_height
+  - guide.carriage_h1
+  - guide.carriage_width
+  - guide.carriage_length
+  - printed.flange_thickness
+  - bottom_bracket.body_s
+  - bottom_bracket.half_width
+  - bottom_bracket.flange_half
+  - guide.stab_hang_offset
+  - stabilizer.position_above_tip
+  - stabilizer.ring_thickness
+  - camera.body
+  - guide.stack_clear
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  neighbours:
+  - id: stabilizer_ring
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: feet under the stabilizer, through-bolted'
+  - id: stab_carriage_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: flange on both block faces'
+  - id: liftmotor_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: top_stop: flange top g under the motor'
+  - id: anchor_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: park: body beside the anchor'
+  - id: loadcell_foot_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: park: body beside the load-cell foot'
+  - id: wingnut
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: capture_end: body s 125 over the wingnut r 115'
+  - id: camera
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: feet straddle the camera'
+  bodies:
+  - part: flange and crank
+    plan_poly:
+    - - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[0]) - (-bottom_bracket.half_width) * sind(jackscrew.angle[0])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[0]) + (-bottom_bracket.half_width) * cosd(jackscrew.angle[0])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[0]) - (-bottom_bracket.half_width) * sind(jackscrew.angle[0])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[0]) + (-bottom_bracket.half_width) * cosd(jackscrew.angle[0])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[0]) - (bottom_bracket.half_width) * sind(jackscrew.angle[0])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[0]) + (bottom_bracket.half_width) * cosd(jackscrew.angle[0])
+      - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[0]) - (bottom_bracket.half_width) * sind(jackscrew.angle[0])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[0]) + (bottom_bracket.half_width) * cosd(jackscrew.angle[0])
+    z_rule:
+      z_min: tip + stabilizer.position_above_tip - guide.stab_hang_offset - bottom_bracket.flange_half
+      z_max: tip + stabilizer.position_above_tip - guide.stab_hang_offset + bottom_bracket.flange_half
+  - part: body
+    plan_poly:
+    - - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[0]) - (-bottom_bracket.half_width) * sind(jackscrew.angle[0])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[0]) + (-bottom_bracket.half_width) * cosd(jackscrew.angle[0])
+      - - (bottom_bracket.body_s[1]) * cosd(jackscrew.angle[0]) - (-bottom_bracket.half_width) * sind(jackscrew.angle[0])
+        - (bottom_bracket.body_s[1]) * sind(jackscrew.angle[0]) + (-bottom_bracket.half_width) * cosd(jackscrew.angle[0])
+      - - (bottom_bracket.body_s[1]) * cosd(jackscrew.angle[0]) - (bottom_bracket.half_width) * sind(jackscrew.angle[0])
+        - (bottom_bracket.body_s[1]) * sind(jackscrew.angle[0]) + (bottom_bracket.half_width) * cosd(jackscrew.angle[0])
+      - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[0]) - (bottom_bracket.half_width) * sind(jackscrew.angle[0])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[0]) + (bottom_bracket.half_width) * cosd(jackscrew.angle[0])
+    z_rule:
+      z_min: tip + stabilizer.position_above_tip - guide.stab_hang_offset + bottom_bracket.flange_half
+      z_max: tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2 - camera.body[2] - guide.stack_clear
+  - part: feet (camera notch)
+    plan_poly:
+    - - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[0]) - (camera.body[1] / 2 + guide.stack_clear) * sind(jackscrew.angle[0])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[0]) + (camera.body[1] / 2 + guide.stack_clear) * cosd(jackscrew.angle[0])
+      - - (bottom_bracket.body_s[1]) * cosd(jackscrew.angle[0]) - (camera.body[1] / 2 + guide.stack_clear) * sind(jackscrew.angle[0])
+        - (bottom_bracket.body_s[1]) * sind(jackscrew.angle[0]) + (camera.body[1] / 2 + guide.stack_clear) * cosd(jackscrew.angle[0])
+      - - (bottom_bracket.body_s[1]) * cosd(jackscrew.angle[0]) - (bottom_bracket.half_width) * sind(jackscrew.angle[0])
+        - (bottom_bracket.body_s[1]) * sind(jackscrew.angle[0]) + (bottom_bracket.half_width) * cosd(jackscrew.angle[0])
+      - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[0]) - (bottom_bracket.half_width) * sind(jackscrew.angle[0])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[0]) + (bottom_bracket.half_width) * cosd(jackscrew.angle[0])
+    - - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[0]) - (-bottom_bracket.half_width) * sind(jackscrew.angle[0])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[0]) + (-bottom_bracket.half_width) * cosd(jackscrew.angle[0])
+      - - (bottom_bracket.body_s[1]) * cosd(jackscrew.angle[0]) - (-bottom_bracket.half_width) * sind(jackscrew.angle[0])
+        - (bottom_bracket.body_s[1]) * sind(jackscrew.angle[0]) + (-bottom_bracket.half_width) * cosd(jackscrew.angle[0])
+      - - (bottom_bracket.body_s[1]) * cosd(jackscrew.angle[0]) - (-camera.body[1] / 2 - guide.stack_clear) * sind(jackscrew.angle[0])
+        - (bottom_bracket.body_s[1]) * sind(jackscrew.angle[0]) + (-camera.body[1] / 2 - guide.stack_clear) * cosd(jackscrew.angle[0])
+      - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[0]) - (-camera.body[1] / 2 - guide.stack_clear) * sind(jackscrew.angle[0])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[0]) + (-camera.body[1] / 2 - guide.stack_clear) * cosd(jackscrew.angle[0])
+    z_rule:
+      z_min: tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2 - camera.body[2] - guide.stack_clear
+      z_max: tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2
+  printed: true
+  material: printed.material
+  print_orientation: bottom_bracket.print_orientation
+- id: descent_arm_b
+  replace_z_only: true
+  role: other
+  sketch: s6
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  z_rule:
+    z_min: descent.arm_z
+    z_max: descent.arm_z + frame_upper.descent_arm_thickness
+  note: 12.3 row geometry kept; z re-tied to descent.arm_z (no rail on the side face; Sean-owned)
+- id: descent_stop_post_b
+  replace_z_only: true
+  role: other
+  sketch: s6
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  z_rule:
+    z_min: descent.arm_z + frame_upper.descent_arm_thickness
+    z_max: ring_bottom_low - stop.pad_thickness
+  note: post from the arm top to the pad at the R2 capture_end (Sean-owned)
+- id: rail_c
+  sketch: s6
+  role: rail
+  name: guide rail, upper run
+  shape: HGR15 on the inboard face of column c, cut to guide.rail_length from a 1200 kit rail; carries carriage_c; bottom end 5 above the anchor top
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - guide.rail_height
+  - guide.rail_width
+  - jackscrew.angle
+  - guide.rail_length
+  - guide.ring_bracket_offset
+  - ring.position_above_tip
+  - ring.thickness
+  - jackscrew.top_stop_overtravel
+  - guide.rail_end_margin
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  neighbours:
+  - id: carriage_c
+    class: N
+    g_min: null
+    source: 'design 12.4 R2: block wraps the rail'
+  - id: frame_upper_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: rail on the inboard face'
+  - id: anchor_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: rail end over the anchor'
+  - id: stop_sleeve_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: stop sleeve inboard'
+  - id: nut_housing_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: nut housing inboard'
+  - id: ring
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: ring rim inboard'
+  z_rule:
+    z_min: park_tip + ring.position_above_tip + ring.thickness / 2 - guide.ring_bracket_offset + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin - guide.rail_length
+    z_max: park_tip + ring.position_above_tip + ring.thickness / 2 - guide.ring_bracket_offset + guide.carriage_length / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin
+  plan_poly:
+  - - - (frame_upper.radius - profile.width / 2 - guide.rail_height) * cosd(jackscrew.angle[2]) - (-guide.rail_width / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - profile.width / 2 - guide.rail_height) * sind(jackscrew.angle[2]) + (-guide.rail_width / 2) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius - profile.width / 2) * cosd(jackscrew.angle[2]) - (-guide.rail_width / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - profile.width / 2) * sind(jackscrew.angle[2]) + (-guide.rail_width / 2) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius - profile.width / 2) * cosd(jackscrew.angle[2]) - (guide.rail_width / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - profile.width / 2) * sind(jackscrew.angle[2]) + (guide.rail_width / 2) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius - profile.width / 2 - guide.rail_height) * cosd(jackscrew.angle[2]) - (guide.rail_width / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - profile.width / 2 - guide.rail_height) * sind(jackscrew.angle[2]) + (guide.rail_width / 2) * cosd(jackscrew.angle[2])
+- id: rail_low_c
+  sketch: s6
+  role: rail
+  name: guide rail, lower run
+  shape: HGR15 on the inboard face of column c, cut to guide.rail_length_low from a 1200 kit rail; carries stab_carriage_c; below the lift stack, beside the side-face load-cell seat
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - guide.rail_height
+  - guide.rail_width
+  - jackscrew.angle
+  - guide.rail_length_low
+  - guide.stab_hang_offset
+  - guide.stab_carriage_span
+  - stabilizer.position_above_tip
+  - jackscrew.top_stop_overtravel
+  - guide.rail_end_margin
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  neighbours:
+  - id: stab_carriage_c
+    class: N
+    g_min: null
+    source: 'design 12.4 R2: blocks wrap the rail'
+  - id: frame_upper_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: rail on the inboard face'
+  z_rule:
+    z_min: park_tip + stabilizer.position_above_tip - guide.stab_hang_offset + guide.stab_carriage_span / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin - guide.rail_length_low
+    z_max: park_tip + stabilizer.position_above_tip - guide.stab_hang_offset + guide.stab_carriage_span / 2 + jackscrew.top_stop_overtravel + guide.rail_end_margin
+  plan_poly:
+  - - - (frame_upper.radius - profile.width / 2 - guide.rail_height) * cosd(jackscrew.angle[2]) - (-guide.rail_width / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - profile.width / 2 - guide.rail_height) * sind(jackscrew.angle[2]) + (-guide.rail_width / 2) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius - profile.width / 2) * cosd(jackscrew.angle[2]) - (-guide.rail_width / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - profile.width / 2) * sind(jackscrew.angle[2]) + (-guide.rail_width / 2) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius - profile.width / 2) * cosd(jackscrew.angle[2]) - (guide.rail_width / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - profile.width / 2) * sind(jackscrew.angle[2]) + (guide.rail_width / 2) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius - profile.width / 2 - guide.rail_height) * cosd(jackscrew.angle[2]) - (guide.rail_width / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - profile.width / 2 - guide.rail_height) * sind(jackscrew.angle[2]) + (guide.rail_width / 2) * cosd(jackscrew.angle[2])
+- id: carriage_c
+  sketch: s6
+  role: carriage
+  name: lift ring carriage
+  shape: one HGH15CA on rail_c, centre guide.ring_bracket_offset below the ring mid-plane, top face toward the axis; carries top_bracket_c
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - guide.rail_height
+  - guide.rail_width
+  - jackscrew.angle
+  - guide.carriage_height
+  - guide.carriage_h1
+  - guide.carriage_width
+  - guide.carriage_length
+  - guide.ring_bracket_offset
+  - ring.position_above_tip
+  - ring.thickness
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  neighbours:
+  - id: rail_c
+    class: N
+    g_min: null
+    source: 'design 12.4 R2: block wraps the rail'
+  - id: top_bracket_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: flange on the block face'
+  - id: frame_upper_c
+    class: G
+    g_min: 4.3
+    source: 'design 12.4 R2: block body 4.3 off the column face (as R1)'
+  - id: anchor_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: LIMITING PAIR (stroke): carriage bottom at capture_end g above the anchor'
+  - id: nut_housing_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: block below the nut housing'
+  - id: screw_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: screw inboard'
+  z_rule:
+    z_min: tip + ring.position_above_tip + ring.thickness / 2 - guide.ring_bracket_offset - guide.carriage_length / 2
+    z_max: tip + ring.position_above_tip + ring.thickness / 2 - guide.ring_bracket_offset + guide.carriage_length / 2
+  plan_poly:
+  - - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[2]) - (-guide.carriage_width / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[2]) + (-guide.carriage_width / 2) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * cosd(jackscrew.angle[2]) - (-guide.carriage_width / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * sind(jackscrew.angle[2]) + (-guide.carriage_width / 2) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * cosd(jackscrew.angle[2]) - (guide.carriage_width / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * sind(jackscrew.angle[2]) + (guide.carriage_width / 2) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[2]) - (guide.carriage_width / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[2]) + (guide.carriage_width / 2) * cosd(jackscrew.angle[2])
+  rail: rail_c
+- id: stab_carriage_c
+  sketch: s6
+  role: stab_carriage
+  name: stabilizer carriage (two blocks)
+  shape: two HGH15CA end to end on rail_low_c, pair centre guide.stab_hang_offset below the stabilizer mid-plane; carries bottom_bracket_c
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - guide.rail_height
+  - guide.rail_width
+  - jackscrew.angle
+  - guide.carriage_height
+  - guide.carriage_h1
+  - guide.carriage_width
+  - guide.carriage_length
+  - guide.stab_hang_offset
+  - guide.stab_carriage_span
+  - guide.stab_block_count
+  - guide.stab_block_pitch
+  - stabilizer.position_above_tip
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  neighbours:
+  - id: rail_low_c
+    class: N
+    g_min: null
+    source: 'design 12.4 R2: blocks wrap the rail'
+  - id: bottom_bracket_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: flange on both block faces'
+  - id: frame_upper_c
+    class: G
+    g_min: 4.3
+    source: 'design 12.4 R2: block body 4.3 off the column face'
+  - id: foot_plate_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: capture_end: carriage over the foot plate'
+  - id: liftmotor_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: top_stop: carriage under the lift motor'
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip - guide.stab_hang_offset - guide.stab_carriage_span / 2
+    z_max: tip + stabilizer.position_above_tip - guide.stab_hang_offset + guide.stab_carriage_span / 2
+  plan_poly:
+  - - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[2]) - (-guide.carriage_width / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[2]) + (-guide.carriage_width / 2) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * cosd(jackscrew.angle[2]) - (-guide.carriage_width / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * sind(jackscrew.angle[2]) + (-guide.carriage_width / 2) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * cosd(jackscrew.angle[2]) - (guide.carriage_width / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_h1) * sind(jackscrew.angle[2]) + (guide.carriage_width / 2) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[2]) - (guide.carriage_width / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[2]) + (guide.carriage_width / 2) * cosd(jackscrew.angle[2])
+  rail: rail_low_c
+- id: top_bracket_c
+  sketch: s6
+  role: top_bracket
+  name: printed top bracket
+  shape: 'printed PETG (top_bracket.form): flange on the lift block, bar under the nut housing, two feet with radial blades bolted through the ring'
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - guide.rail_height
+  - guide.rail_width
+  - jackscrew.angle
+  - guide.carriage_height
+  - guide.carriage_h1
+  - guide.carriage_width
+  - guide.carriage_length
+  - printed.flange_thickness
+  - top_bracket.foot_t
+  - top_bracket.foot_s
+  - ring.nut_housing_height
+  - guide.stack_clear
+  - guide.ring_bracket_offset
+  - ring.position_above_tip
+  - ring.thickness
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  neighbours:
+  - id: ring
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: feet under the ring, through-bolted'
+  - id: carriage_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: flange on the block face'
+  - id: screw_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: flange face g outboard of the screw'
+  - id: nut_housing_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: bar g under the housing, feet g beside it'
+  - id: descent_stop_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: feet g inside the pad t'
+  - id: anchor_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: capture_end'
+  bodies:
+  - part: flange and bar
+    plan_poly:
+    - - - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * cosd(jackscrew.angle[2]) - (-top_bracket.foot_t[1]) * sind(jackscrew.angle[2])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * sind(jackscrew.angle[2]) + (-top_bracket.foot_t[1]) * cosd(jackscrew.angle[2])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[2]) - (-top_bracket.foot_t[1]) * sind(jackscrew.angle[2])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[2]) + (-top_bracket.foot_t[1]) * cosd(jackscrew.angle[2])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[2]) - (top_bracket.foot_t[1]) * sind(jackscrew.angle[2])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[2]) + (top_bracket.foot_t[1]) * cosd(jackscrew.angle[2])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * cosd(jackscrew.angle[2]) - (top_bracket.foot_t[1]) * sind(jackscrew.angle[2])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * sind(jackscrew.angle[2]) + (top_bracket.foot_t[1]) * cosd(jackscrew.angle[2])
+    z_rule:
+      z_min: tip + ring.position_above_tip + ring.thickness / 2 - guide.ring_bracket_offset - guide.carriage_length / 2
+      z_max: tip + ring.position_above_tip + ring.thickness / 2 - ring.nut_housing_height / 2 - guide.stack_clear
+  - part: feet with radial blades
+    plan_poly:
+    - - - (top_bracket.foot_s[0]) * cosd(jackscrew.angle[2]) - (top_bracket.foot_t[0]) * sind(jackscrew.angle[2])
+        - (top_bracket.foot_s[0]) * sind(jackscrew.angle[2]) + (top_bracket.foot_t[0]) * cosd(jackscrew.angle[2])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * cosd(jackscrew.angle[2]) - (top_bracket.foot_t[0]) * sind(jackscrew.angle[2])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * sind(jackscrew.angle[2]) + (top_bracket.foot_t[0]) * cosd(jackscrew.angle[2])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * cosd(jackscrew.angle[2]) - (top_bracket.foot_t[1]) * sind(jackscrew.angle[2])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * sind(jackscrew.angle[2]) + (top_bracket.foot_t[1]) * cosd(jackscrew.angle[2])
+      - - (top_bracket.foot_s[0]) * cosd(jackscrew.angle[2]) - (top_bracket.foot_t[1]) * sind(jackscrew.angle[2])
+        - (top_bracket.foot_s[0]) * sind(jackscrew.angle[2]) + (top_bracket.foot_t[1]) * cosd(jackscrew.angle[2])
+    - - - (top_bracket.foot_s[0]) * cosd(jackscrew.angle[2]) - (-top_bracket.foot_t[1]) * sind(jackscrew.angle[2])
+        - (top_bracket.foot_s[0]) * sind(jackscrew.angle[2]) + (-top_bracket.foot_t[1]) * cosd(jackscrew.angle[2])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * cosd(jackscrew.angle[2]) - (-top_bracket.foot_t[1]) * sind(jackscrew.angle[2])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * sind(jackscrew.angle[2]) + (-top_bracket.foot_t[1]) * cosd(jackscrew.angle[2])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * cosd(jackscrew.angle[2]) - (-top_bracket.foot_t[0]) * sind(jackscrew.angle[2])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height - printed.flange_thickness) * sind(jackscrew.angle[2]) + (-top_bracket.foot_t[0]) * cosd(jackscrew.angle[2])
+      - - (top_bracket.foot_s[0]) * cosd(jackscrew.angle[2]) - (-top_bracket.foot_t[0]) * sind(jackscrew.angle[2])
+        - (top_bracket.foot_s[0]) * sind(jackscrew.angle[2]) + (-top_bracket.foot_t[0]) * cosd(jackscrew.angle[2])
+    z_rule:
+      z_min: tip + ring.position_above_tip + ring.thickness / 2 - ring.nut_housing_height / 2 - guide.stack_clear
+      z_max: tip + ring.position_above_tip + ring.thickness / 2 - ring.thickness / 2
+  printed: true
+  material: printed.material
+  print_orientation: top_bracket.print_orientation
+- id: bottom_bracket_c
+  sketch: s6
+  role: bottom_bracket
+  name: printed bottom bracket
+  shape: 'printed PETG (bottom_bracket.form): box body hung from the stabilizer underside beside the lift stack, closed-box crank to a flange on both stabilizer blocks'
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.radius
+  - profile.width
+  - guide.rail_height
+  - guide.rail_width
+  - jackscrew.angle
+  - guide.carriage_height
+  - guide.carriage_h1
+  - guide.carriage_width
+  - guide.carriage_length
+  - printed.flange_thickness
+  - bottom_bracket.body_s
+  - bottom_bracket.half_width
+  - bottom_bracket.flange_half
+  - guide.stab_hang_offset
+  - stabilizer.position_above_tip
+  - stabilizer.ring_thickness
+  - camera.body
+  - guide.stack_clear
+  moves: true
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  neighbours:
+  - id: stabilizer_ring
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: feet under the stabilizer, through-bolted'
+  - id: stab_carriage_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: flange on both block faces'
+  - id: liftmotor_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: top_stop: flange top g under the motor'
+  - id: anchor_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: park: body beside the anchor'
+  - id: loadcell_foot_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: park: body beside the load-cell foot'
+  - id: wingnut
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: capture_end: body s 125 over the wingnut r 115'
+  - id: camera
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: feet straddle the camera'
+  bodies:
+  - part: flange and crank
+    plan_poly:
+    - - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[2]) - (-bottom_bracket.half_width) * sind(jackscrew.angle[2])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[2]) + (-bottom_bracket.half_width) * cosd(jackscrew.angle[2])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[2]) - (-bottom_bracket.half_width) * sind(jackscrew.angle[2])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[2]) + (-bottom_bracket.half_width) * cosd(jackscrew.angle[2])
+      - - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * cosd(jackscrew.angle[2]) - (bottom_bracket.half_width) * sind(jackscrew.angle[2])
+        - (frame_upper.radius - profile.width / 2 - guide.carriage_height) * sind(jackscrew.angle[2]) + (bottom_bracket.half_width) * cosd(jackscrew.angle[2])
+      - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[2]) - (bottom_bracket.half_width) * sind(jackscrew.angle[2])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[2]) + (bottom_bracket.half_width) * cosd(jackscrew.angle[2])
+    z_rule:
+      z_min: tip + stabilizer.position_above_tip - guide.stab_hang_offset - bottom_bracket.flange_half
+      z_max: tip + stabilizer.position_above_tip - guide.stab_hang_offset + bottom_bracket.flange_half
+  - part: body
+    plan_poly:
+    - - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[2]) - (-bottom_bracket.half_width) * sind(jackscrew.angle[2])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[2]) + (-bottom_bracket.half_width) * cosd(jackscrew.angle[2])
+      - - (bottom_bracket.body_s[1]) * cosd(jackscrew.angle[2]) - (-bottom_bracket.half_width) * sind(jackscrew.angle[2])
+        - (bottom_bracket.body_s[1]) * sind(jackscrew.angle[2]) + (-bottom_bracket.half_width) * cosd(jackscrew.angle[2])
+      - - (bottom_bracket.body_s[1]) * cosd(jackscrew.angle[2]) - (bottom_bracket.half_width) * sind(jackscrew.angle[2])
+        - (bottom_bracket.body_s[1]) * sind(jackscrew.angle[2]) + (bottom_bracket.half_width) * cosd(jackscrew.angle[2])
+      - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[2]) - (bottom_bracket.half_width) * sind(jackscrew.angle[2])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[2]) + (bottom_bracket.half_width) * cosd(jackscrew.angle[2])
+    z_rule:
+      z_min: tip + stabilizer.position_above_tip - guide.stab_hang_offset + bottom_bracket.flange_half
+      z_max: tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2 - camera.body[2] - guide.stack_clear
+  - part: feet (camera notch)
+    plan_poly:
+    - - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[2]) - (camera.body[1] / 2 + guide.stack_clear) * sind(jackscrew.angle[2])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[2]) + (camera.body[1] / 2 + guide.stack_clear) * cosd(jackscrew.angle[2])
+      - - (bottom_bracket.body_s[1]) * cosd(jackscrew.angle[2]) - (camera.body[1] / 2 + guide.stack_clear) * sind(jackscrew.angle[2])
+        - (bottom_bracket.body_s[1]) * sind(jackscrew.angle[2]) + (camera.body[1] / 2 + guide.stack_clear) * cosd(jackscrew.angle[2])
+      - - (bottom_bracket.body_s[1]) * cosd(jackscrew.angle[2]) - (bottom_bracket.half_width) * sind(jackscrew.angle[2])
+        - (bottom_bracket.body_s[1]) * sind(jackscrew.angle[2]) + (bottom_bracket.half_width) * cosd(jackscrew.angle[2])
+      - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[2]) - (bottom_bracket.half_width) * sind(jackscrew.angle[2])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[2]) + (bottom_bracket.half_width) * cosd(jackscrew.angle[2])
+    - - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[2]) - (-bottom_bracket.half_width) * sind(jackscrew.angle[2])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[2]) + (-bottom_bracket.half_width) * cosd(jackscrew.angle[2])
+      - - (bottom_bracket.body_s[1]) * cosd(jackscrew.angle[2]) - (-bottom_bracket.half_width) * sind(jackscrew.angle[2])
+        - (bottom_bracket.body_s[1]) * sind(jackscrew.angle[2]) + (-bottom_bracket.half_width) * cosd(jackscrew.angle[2])
+      - - (bottom_bracket.body_s[1]) * cosd(jackscrew.angle[2]) - (-camera.body[1] / 2 - guide.stack_clear) * sind(jackscrew.angle[2])
+        - (bottom_bracket.body_s[1]) * sind(jackscrew.angle[2]) + (-camera.body[1] / 2 - guide.stack_clear) * cosd(jackscrew.angle[2])
+      - - (bottom_bracket.body_s[0]) * cosd(jackscrew.angle[2]) - (-camera.body[1] / 2 - guide.stack_clear) * sind(jackscrew.angle[2])
+        - (bottom_bracket.body_s[0]) * sind(jackscrew.angle[2]) + (-camera.body[1] / 2 - guide.stack_clear) * cosd(jackscrew.angle[2])
+    z_rule:
+      z_min: tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2 - camera.body[2] - guide.stack_clear
+      z_max: tip + stabilizer.position_above_tip - stabilizer.ring_thickness / 2
+  printed: true
+  material: printed.material
+  print_orientation: bottom_bracket.print_orientation
+- id: descent_arm_c
+  replace_z_only: true
+  role: other
+  sketch: s6
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  z_rule:
+    z_min: descent.arm_z
+    z_max: descent.arm_z + frame_upper.descent_arm_thickness
+  note: 12.3 row geometry kept; z re-tied to descent.arm_z (no rail on the side face; Sean-owned)
+- id: descent_stop_post_c
+  replace_z_only: true
+  role: other
+  sketch: s6
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py)
+  status: DECLARED
+  z_rule:
+    z_min: descent.arm_z + frame_upper.descent_arm_thickness
+    z_max: ring_bottom_low - stop.pad_thickness
+  note: post from the arm top to the pad at the R2 capture_end (Sean-owned)
+- id: link_90
+  sketch: s6
+  role: link
+  name: stabilizer link rod
+  shape: M8 steel threaded rod at r link.radius, theta link.angle[j], ring underside to stabilizer top (drawn face to face); top end tapped blind into the ring underside (helical-coil insert) with a lock
+    nut under the ring, nothing above the ring top; bottom end through the stabilizer D9 hole, spherical washer pair, nut and jam nut under the stabilizer; tension only
+  kind: cylinder
+  axis: Z
+  projection: rectangle
+  keys:
+  - link.radius
+  - link.angle
+  - link.rod_d
+  - ring.position_above_tip
+  - stabilizer.position_above_tip
+  - stabilizer.ring_thickness
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2
+    z_max: ring_bottom
+  moves: true
+  chain:
+  - weight
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py); link kept (section 7)
+  status: DECLARED
+  neighbours:
+  - id: stabilizer_ring
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: rod nut under the stabilizer'
+  - id: ring
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: rod at the ring underside (tapped, L5)'
+  - id: bottom_bracket_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: rod 60 deg from the bracket'
+  - id: bottom_bracket_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: rod 60 deg from the bracket'
+  - id: bottom_bracket_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: rod 60 deg from the bracket'
+  place:
+    r_in: link.radius
+    r_out: link.radius
+    theta: link.angle[0]
+    half_width: link.rod_d / 2
+    footprint: round
+- id: link_210
+  sketch: s6
+  role: link
+  name: stabilizer link rod
+  shape: M8 steel threaded rod at r link.radius, theta link.angle[j], ring underside to stabilizer top (drawn face to face); top end tapped blind into the ring underside (helical-coil insert) with a lock
+    nut under the ring, nothing above the ring top; bottom end through the stabilizer D9 hole, spherical washer pair, nut and jam nut under the stabilizer; tension only
+  kind: cylinder
+  axis: Z
+  projection: rectangle
+  keys:
+  - link.radius
+  - link.angle
+  - link.rod_d
+  - ring.position_above_tip
+  - stabilizer.position_above_tip
+  - stabilizer.ring_thickness
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2
+    z_max: ring_bottom
+  moves: true
+  chain:
+  - weight
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py); link kept (section 7)
+  status: DECLARED
+  neighbours:
+  - id: stabilizer_ring
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: rod nut under the stabilizer'
+  - id: ring
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: rod at the ring underside (tapped, L5)'
+  - id: bottom_bracket_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: rod 60 deg from the bracket'
+  - id: bottom_bracket_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: rod 60 deg from the bracket'
+  - id: bottom_bracket_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: rod 60 deg from the bracket'
+  place:
+    r_in: link.radius
+    r_out: link.radius
+    theta: link.angle[1]
+    half_width: link.rod_d / 2
+    footprint: round
+- id: link_330
+  sketch: s6
+  role: link
+  name: stabilizer link rod
+  shape: M8 steel threaded rod at r link.radius, theta link.angle[j], ring underside to stabilizer top (drawn face to face); top end tapped blind into the ring underside (helical-coil insert) with a lock
+    nut under the ring, nothing above the ring top; bottom end through the stabilizer D9 hole, spherical washer pair, nut and jam nut under the stabilizer; tension only
+  kind: cylinder
+  axis: Z
+  projection: rectangle
+  keys:
+  - link.radius
+  - link.angle
+  - link.rod_d
+  - ring.position_above_tip
+  - stabilizer.position_above_tip
+  - stabilizer.ring_thickness
+  z_rule:
+    z_min: tip + stabilizer.position_above_tip + stabilizer.ring_thickness / 2
+    z_max: ring_bottom
+  moves: true
+  chain:
+  - weight
+  label: null
+  sense: []
+  revision: '12.4'
+  source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py); link kept (section 7)
+  status: DECLARED
+  neighbours:
+  - id: stabilizer_ring
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: rod nut under the stabilizer'
+  - id: ring
+    class: C
+    g_min: 0
+    source: 'design 12.3 R1: rod at the ring underside (tapped, L5)'
+  - id: bottom_bracket_a
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: rod 60 deg from the bracket'
+  - id: bottom_bracket_b
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: rod 60 deg from the bracket'
+  - id: bottom_bracket_c
+    class: G
+    g_min: 10.0
+    source: 'design 12.4 R2: rod 60 deg from the bracket'
+  place:
+    r_in: link.radius
+    r_out: link.radius
+    theta: link.angle[2]
+    half_width: link.rod_d / 2
+    footprint: round
+- id: base_member_c
+  sketch: s2
+  role: base_member
+  name: base member C (30-6060)
+  shape: 30-6060 along column c's radial, continuous through the node under the drill axis; column c foot on it; stand node on its top face
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.member_end_r
+  - base.node_member_back
+  - frame_upper.foot_plate_y
+  - frame_upper.radius
+  - jackscrew.angle
+  - profile.slot_offset
+  - profile.width
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py); R2-7 member'
+  status: DECLARED
+  neighbours:
+  - id: foot_plate_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: foot plate on the member top'
+  - id: base_member_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: A mitred to C''s side face'
+  - id: base_member_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: B mitred to C''s side face'
+  - id: receiver_shoulder
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: stand flange footprint on C''s top face (Sean)'
+  - id: stand_node
+    class: C
+    g_min: 0
+    source: 'design 12.4 floor contact: pad bolted on the node tops'
+  z_rule:
+    z_min: shop_floor
+    z_max: '0'
+  plan_poly:
+  - - - (0 - base.node_member_back) * cosd(jackscrew.angle[2]) - (0 - profile.width / 2) * sind(jackscrew.angle[2])
+      - (0 - base.node_member_back) * sind(jackscrew.angle[2]) + (0 - profile.width / 2) * cosd(jackscrew.angle[2])
+    - - (base.member_end_r) * cosd(jackscrew.angle[2]) - (0 - profile.width / 2) * sind(jackscrew.angle[2])
+      - (base.member_end_r) * sind(jackscrew.angle[2]) + (0 - profile.width / 2) * cosd(jackscrew.angle[2])
+    - - (base.member_end_r) * cosd(jackscrew.angle[2]) - (profile.width / 2) * sind(jackscrew.angle[2])
+      - (base.member_end_r) * sind(jackscrew.angle[2]) + (profile.width / 2) * cosd(jackscrew.angle[2])
+    - - (0 - base.node_member_back) * cosd(jackscrew.angle[2]) - (profile.width / 2) * sind(jackscrew.angle[2])
+      - (0 - base.node_member_back) * sind(jackscrew.angle[2]) + (profile.width / 2) * cosd(jackscrew.angle[2])
+  ends:
+  - - (0 - base.node_member_back) * cosd(jackscrew.angle[2]) - (0) * sind(jackscrew.angle[2])
+    - (0 - base.node_member_back) * sind(jackscrew.angle[2]) + (0) * cosd(jackscrew.angle[2])
+  - - (base.member_end_r) * cosd(jackscrew.angle[2]) - (0) * sind(jackscrew.angle[2])
+    - (base.member_end_r) * sind(jackscrew.angle[2]) + (0) * cosd(jackscrew.angle[2])
+- id: base_member_a
+  sketch: s2
+  role: base_member
+  name: base member A (30-6060)
+  shape: 30-6060 on column a's radial, 30 deg mitre against C's side face at the node, out to base.member_end_r; column a foot on it
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.member_end_r
+  - base.node_member_back
+  - frame_upper.foot_plate_y
+  - frame_upper.radius
+  - jackscrew.angle
+  - profile.slot_offset
+  - profile.width
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py); R2-7 member'
+  status: DECLARED
+  neighbours:
+  - id: foot_plate_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: foot plate on the member top'
+  - id: base_member_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: mitre on C''s side face'
+  - id: stand_node
+    class: C
+    g_min: 0
+    source: 'design 12.4 floor contact: pad bolted on the node tops'
+  z_rule:
+    z_min: shop_floor
+    z_max: '0'
+  plan_poly:
+  - - - ((profile.width / 2 * (-1) + (profile.width / 2) * sind(jackscrew.angle[1])) / cosd(jackscrew.angle[1])) * cosd(jackscrew.angle[1]) - (profile.width / 2) * sind(jackscrew.angle[1])
+      - ((profile.width / 2 * (-1) + (profile.width / 2) * sind(jackscrew.angle[1])) / cosd(jackscrew.angle[1])) * sind(jackscrew.angle[1]) + (profile.width / 2) * cosd(jackscrew.angle[1])
+    - - (base.member_end_r) * cosd(jackscrew.angle[1]) - (profile.width / 2) * sind(jackscrew.angle[1])
+      - (base.member_end_r) * sind(jackscrew.angle[1]) + (profile.width / 2) * cosd(jackscrew.angle[1])
+    - - (base.member_end_r) * cosd(jackscrew.angle[1]) - (0 - profile.width / 2) * sind(jackscrew.angle[1])
+      - (base.member_end_r) * sind(jackscrew.angle[1]) + (0 - profile.width / 2) * cosd(jackscrew.angle[1])
+    - - ((profile.width / 2 * (-1) + (0 - profile.width / 2) * sind(jackscrew.angle[1])) / cosd(jackscrew.angle[1])) * cosd(jackscrew.angle[1]) - (0 - profile.width / 2) * sind(jackscrew.angle[1])
+      - ((profile.width / 2 * (-1) + (0 - profile.width / 2) * sind(jackscrew.angle[1])) / cosd(jackscrew.angle[1])) * sind(jackscrew.angle[1]) + (0 - profile.width / 2) * cosd(jackscrew.angle[1])
+  ends:
+  - - (34.641) * cosd(jackscrew.angle[1]) - (0) * sind(jackscrew.angle[1])
+    - (34.641) * sind(jackscrew.angle[1]) + (0) * cosd(jackscrew.angle[1])
+  - - (base.member_end_r) * cosd(jackscrew.angle[1]) - (0) * sind(jackscrew.angle[1])
+    - (base.member_end_r) * sind(jackscrew.angle[1]) + (0) * cosd(jackscrew.angle[1])
+- id: base_member_b
+  sketch: s2
+  role: base_member
+  name: base member B (30-6060)
+  shape: 30-6060 on column b's radial, 30 deg mitre against C's side face at the node, out to base.member_end_r; column b foot on it
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.member_end_r
+  - base.node_member_back
+  - frame_upper.foot_plate_y
+  - frame_upper.radius
+  - jackscrew.angle
+  - profile.slot_offset
+  - profile.width
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py); R2-7 member'
+  status: DECLARED
+  neighbours:
+  - id: foot_plate_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: foot plate on the member top'
+  - id: base_member_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: mitre on C''s side face'
+  - id: stand_node
+    class: C
+    g_min: 0
+    source: 'design 12.4 floor contact: pad bolted on the node tops'
+  z_rule:
+    z_min: shop_floor
+    z_max: '0'
+  plan_poly:
+  - - - ((profile.width / 2 * (1) + (profile.width / 2) * sind(jackscrew.angle[0])) / cosd(jackscrew.angle[0])) * cosd(jackscrew.angle[0]) - (profile.width / 2) * sind(jackscrew.angle[0])
+      - ((profile.width / 2 * (1) + (profile.width / 2) * sind(jackscrew.angle[0])) / cosd(jackscrew.angle[0])) * sind(jackscrew.angle[0]) + (profile.width / 2) * cosd(jackscrew.angle[0])
+    - - (base.member_end_r) * cosd(jackscrew.angle[0]) - (profile.width / 2) * sind(jackscrew.angle[0])
+      - (base.member_end_r) * sind(jackscrew.angle[0]) + (profile.width / 2) * cosd(jackscrew.angle[0])
+    - - (base.member_end_r) * cosd(jackscrew.angle[0]) - (0 - profile.width / 2) * sind(jackscrew.angle[0])
+      - (base.member_end_r) * sind(jackscrew.angle[0]) + (0 - profile.width / 2) * cosd(jackscrew.angle[0])
+    - - ((profile.width / 2 * (1) + (0 - profile.width / 2) * sind(jackscrew.angle[0])) / cosd(jackscrew.angle[0])) * cosd(jackscrew.angle[0]) - (0 - profile.width / 2) * sind(jackscrew.angle[0])
+      - ((profile.width / 2 * (1) + (0 - profile.width / 2) * sind(jackscrew.angle[0])) / cosd(jackscrew.angle[0])) * sind(jackscrew.angle[0]) + (0 - profile.width / 2) * cosd(jackscrew.angle[0])
+  ends:
+  - - (34.641) * cosd(jackscrew.angle[0]) - (0) * sind(jackscrew.angle[0])
+    - (34.641) * sind(jackscrew.angle[0]) + (0) * cosd(jackscrew.angle[0])
+  - - (base.member_end_r) * cosd(jackscrew.angle[0]) - (0) * sind(jackscrew.angle[0])
+    - (base.member_end_r) * sind(jackscrew.angle[0]) + (0) * cosd(jackscrew.angle[0])
+- id: foot_plate_a
+  sketch: s2
+  role: column_foot
+  name: column a foot plate (identical)
+  shape: steel 210 x 210 x 10 on base member A's top, 8 x M8 roll-in T-nuts in the member top slots at +-60, +-90 along (frame_upper.foot_bolts_a); column tube welded on; two printed gussets on it; no floor
+    anchors
+  kind: plate
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.foot_bolts_a
+  - frame_upper.foot_plate_thickness
+  - frame_upper.foot_plate_x
+  - frame_upper.foot_plate_y
+  - frame_upper.radius
+  - jackscrew.angle
+  - profile.slot_offset
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  neighbours:
+  - id: base_member_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: on the member top'
+  - id: frame_upper_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: tube welded on'
+  - id: foot_gusset_l_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: gusset leg on the plate'
+  - id: foot_gusset_r_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: gusset leg on the plate'
+  z_rule:
+    z_min: '0'
+    z_max: frame_upper.foot_plate_thickness
+  plan_poly:
+  - - - (frame_upper.radius - frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[1]) - (0 - frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[1]) + (0 - frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius + frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[1]) - (0 - frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius + frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[1]) + (0 - frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius + frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[1]) - (frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius + frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[1]) + (frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[1])
+    - - (frame_upper.radius - frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[1]) - (frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[1])
+      - (frame_upper.radius - frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[1]) + (frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[1])
+  replace: true
+  col: a
+  bolts: frame_upper.foot_bolts_a
+- id: foot_gusset_l_a
+  sketch: s2
+  role: base_bracket
+  name: printed column-foot gusset (CF-PC)
+  shape: printed CF-PC gusset on the column a tube -t side face, leg up the tube, leg on the foot plate, web between (base.foot_gusset); envelope 130 x 50 x 100
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.foot_gusset_s
+  - base.foot_gusset_t
+  - base.foot_gusset_height
+  - frame_upper.foot_plate_thickness
+  - jackscrew.angle
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  neighbours:
+  - id: frame_upper_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the tube side face'
+  - id: foot_plate_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the foot plate'
+  z_rule:
+    z_min: frame_upper.foot_plate_thickness
+    z_max: frame_upper.foot_plate_thickness + base.foot_gusset_height
+  plan_poly:
+  - - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[1]) - (0 - base.foot_gusset_t[1]) * sind(jackscrew.angle[1])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[1]) + (0 - base.foot_gusset_t[1]) * cosd(jackscrew.angle[1])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[1]) - (0 - base.foot_gusset_t[1]) * sind(jackscrew.angle[1])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[1]) + (0 - base.foot_gusset_t[1]) * cosd(jackscrew.angle[1])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[1]) - (0 - base.foot_gusset_t[0]) * sind(jackscrew.angle[1])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[1]) + (0 - base.foot_gusset_t[0]) * cosd(jackscrew.angle[1])
+    - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[1]) - (0 - base.foot_gusset_t[0]) * sind(jackscrew.angle[1])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[1]) + (0 - base.foot_gusset_t[0]) * cosd(jackscrew.angle[1])
+  printed: true
+  material: base.foot_gusset_material
+  print_orientation: base.foot_gusset_print_orientation
+- id: foot_gusset_r_a
+  sketch: s2
+  role: base_bracket
+  name: printed column-foot gusset (CF-PC)
+  shape: printed CF-PC gusset on the column a tube +t side face, leg up the tube, leg on the foot plate, web between (base.foot_gusset); envelope 130 x 50 x 100
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.foot_gusset_s
+  - base.foot_gusset_t
+  - base.foot_gusset_height
+  - frame_upper.foot_plate_thickness
+  - jackscrew.angle
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  neighbours:
+  - id: frame_upper_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the tube side face'
+  - id: foot_plate_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the foot plate'
+  z_rule:
+    z_min: frame_upper.foot_plate_thickness
+    z_max: frame_upper.foot_plate_thickness + base.foot_gusset_height
+  plan_poly:
+  - - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[1]) - (base.foot_gusset_t[0]) * sind(jackscrew.angle[1])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[1]) + (base.foot_gusset_t[0]) * cosd(jackscrew.angle[1])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[1]) - (base.foot_gusset_t[0]) * sind(jackscrew.angle[1])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[1]) + (base.foot_gusset_t[0]) * cosd(jackscrew.angle[1])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[1]) - (base.foot_gusset_t[1]) * sind(jackscrew.angle[1])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[1]) + (base.foot_gusset_t[1]) * cosd(jackscrew.angle[1])
+    - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[1]) - (base.foot_gusset_t[1]) * sind(jackscrew.angle[1])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[1]) + (base.foot_gusset_t[1]) * cosd(jackscrew.angle[1])
+  printed: true
+  material: base.foot_gusset_material
+  print_orientation: base.foot_gusset_print_orientation
+- id: foot_plate_b
+  sketch: s2
+  role: column_foot
+  name: column b foot plate (identical)
+  shape: steel 210 x 210 x 10 on base member B's top, 8 x M8 roll-in T-nuts in the member top slots at +-60, +-90 along (frame_upper.foot_bolts_b); column tube welded on; two printed gussets on it; no floor
+    anchors
+  kind: plate
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.foot_bolts_b
+  - frame_upper.foot_plate_thickness
+  - frame_upper.foot_plate_x
+  - frame_upper.foot_plate_y
+  - frame_upper.radius
+  - jackscrew.angle
+  - profile.slot_offset
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  neighbours:
+  - id: base_member_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: on the member top'
+  - id: frame_upper_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: tube welded on'
+  - id: foot_gusset_l_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: gusset leg on the plate'
+  - id: foot_gusset_r_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: gusset leg on the plate'
+  z_rule:
+    z_min: '0'
+    z_max: frame_upper.foot_plate_thickness
+  plan_poly:
+  - - - (frame_upper.radius - frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[0]) - (0 - frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[0]) + (0 - frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius + frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[0]) - (0 - frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius + frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[0]) + (0 - frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius + frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[0]) - (frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius + frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[0]) + (frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[0])
+    - - (frame_upper.radius - frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[0]) - (frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[0])
+      - (frame_upper.radius - frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[0]) + (frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[0])
+  replace: true
+  col: b
+  bolts: frame_upper.foot_bolts_b
+- id: foot_gusset_l_b
+  sketch: s2
+  role: base_bracket
+  name: printed column-foot gusset (CF-PC)
+  shape: printed CF-PC gusset on the column b tube -t side face, leg up the tube, leg on the foot plate, web between (base.foot_gusset); envelope 130 x 50 x 100
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.foot_gusset_s
+  - base.foot_gusset_t
+  - base.foot_gusset_height
+  - frame_upper.foot_plate_thickness
+  - jackscrew.angle
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  neighbours:
+  - id: frame_upper_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the tube side face'
+  - id: foot_plate_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the foot plate'
+  z_rule:
+    z_min: frame_upper.foot_plate_thickness
+    z_max: frame_upper.foot_plate_thickness + base.foot_gusset_height
+  plan_poly:
+  - - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[0]) - (0 - base.foot_gusset_t[1]) * sind(jackscrew.angle[0])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[0]) + (0 - base.foot_gusset_t[1]) * cosd(jackscrew.angle[0])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[0]) - (0 - base.foot_gusset_t[1]) * sind(jackscrew.angle[0])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[0]) + (0 - base.foot_gusset_t[1]) * cosd(jackscrew.angle[0])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[0]) - (0 - base.foot_gusset_t[0]) * sind(jackscrew.angle[0])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[0]) + (0 - base.foot_gusset_t[0]) * cosd(jackscrew.angle[0])
+    - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[0]) - (0 - base.foot_gusset_t[0]) * sind(jackscrew.angle[0])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[0]) + (0 - base.foot_gusset_t[0]) * cosd(jackscrew.angle[0])
+  printed: true
+  material: base.foot_gusset_material
+  print_orientation: base.foot_gusset_print_orientation
+- id: foot_gusset_r_b
+  sketch: s2
+  role: base_bracket
+  name: printed column-foot gusset (CF-PC)
+  shape: printed CF-PC gusset on the column b tube +t side face, leg up the tube, leg on the foot plate, web between (base.foot_gusset); envelope 130 x 50 x 100
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.foot_gusset_s
+  - base.foot_gusset_t
+  - base.foot_gusset_height
+  - frame_upper.foot_plate_thickness
+  - jackscrew.angle
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  neighbours:
+  - id: frame_upper_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the tube side face'
+  - id: foot_plate_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the foot plate'
+  z_rule:
+    z_min: frame_upper.foot_plate_thickness
+    z_max: frame_upper.foot_plate_thickness + base.foot_gusset_height
+  plan_poly:
+  - - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[0]) - (base.foot_gusset_t[0]) * sind(jackscrew.angle[0])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[0]) + (base.foot_gusset_t[0]) * cosd(jackscrew.angle[0])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[0]) - (base.foot_gusset_t[0]) * sind(jackscrew.angle[0])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[0]) + (base.foot_gusset_t[0]) * cosd(jackscrew.angle[0])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[0]) - (base.foot_gusset_t[1]) * sind(jackscrew.angle[0])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[0]) + (base.foot_gusset_t[1]) * cosd(jackscrew.angle[0])
+    - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[0]) - (base.foot_gusset_t[1]) * sind(jackscrew.angle[0])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[0]) + (base.foot_gusset_t[1]) * cosd(jackscrew.angle[0])
+  printed: true
+  material: base.foot_gusset_material
+  print_orientation: base.foot_gusset_print_orientation
+- id: foot_plate_c
+  sketch: s2
+  role: column_foot
+  name: column c foot plate (identical)
+  shape: steel 210 x 210 x 10 on base member C's top, 8 x M8 roll-in T-nuts in the member top slots at +-60, +-90 along (frame_upper.foot_bolts_c); column tube welded on; two printed gussets on it; no floor
+    anchors
+  kind: plate
+  axis: null
+  projection: rectangle
+  keys:
+  - frame_upper.foot_bolts_c
+  - frame_upper.foot_plate_thickness
+  - frame_upper.foot_plate_x
+  - frame_upper.foot_plate_y
+  - frame_upper.radius
+  - jackscrew.angle
+  - profile.slot_offset
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  neighbours:
+  - id: base_member_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: on the member top'
+  - id: frame_upper_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: tube welded on'
+  - id: foot_gusset_l_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: gusset leg on the plate'
+  - id: foot_gusset_r_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: gusset leg on the plate'
+  z_rule:
+    z_min: '0'
+    z_max: frame_upper.foot_plate_thickness
+  plan_poly:
+  - - - (frame_upper.radius - frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[2]) - (0 - frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[2]) + (0 - frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius + frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[2]) - (0 - frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius + frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[2]) + (0 - frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius + frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[2]) - (frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius + frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[2]) + (frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[2])
+    - - (frame_upper.radius - frame_upper.foot_plate_y / 2) * cosd(jackscrew.angle[2]) - (frame_upper.foot_plate_x / 2) * sind(jackscrew.angle[2])
+      - (frame_upper.radius - frame_upper.foot_plate_y / 2) * sind(jackscrew.angle[2]) + (frame_upper.foot_plate_x / 2) * cosd(jackscrew.angle[2])
+  replace: true
+  col: c
+  bolts: frame_upper.foot_bolts_c
+- id: foot_gusset_l_c
+  sketch: s2
+  role: base_bracket
+  name: printed column-foot gusset (CF-PC)
+  shape: printed CF-PC gusset on the column c tube -t side face, leg up the tube, leg on the foot plate, web between (base.foot_gusset); envelope 130 x 50 x 100
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.foot_gusset_s
+  - base.foot_gusset_t
+  - base.foot_gusset_height
+  - frame_upper.foot_plate_thickness
+  - jackscrew.angle
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  neighbours:
+  - id: frame_upper_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the tube side face'
+  - id: foot_plate_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the foot plate'
+  z_rule:
+    z_min: frame_upper.foot_plate_thickness
+    z_max: frame_upper.foot_plate_thickness + base.foot_gusset_height
+  plan_poly:
+  - - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[2]) - (0 - base.foot_gusset_t[1]) * sind(jackscrew.angle[2])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[2]) + (0 - base.foot_gusset_t[1]) * cosd(jackscrew.angle[2])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[2]) - (0 - base.foot_gusset_t[1]) * sind(jackscrew.angle[2])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[2]) + (0 - base.foot_gusset_t[1]) * cosd(jackscrew.angle[2])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[2]) - (0 - base.foot_gusset_t[0]) * sind(jackscrew.angle[2])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[2]) + (0 - base.foot_gusset_t[0]) * cosd(jackscrew.angle[2])
+    - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[2]) - (0 - base.foot_gusset_t[0]) * sind(jackscrew.angle[2])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[2]) + (0 - base.foot_gusset_t[0]) * cosd(jackscrew.angle[2])
+  printed: true
+  material: base.foot_gusset_material
+  print_orientation: base.foot_gusset_print_orientation
+- id: foot_gusset_r_c
+  sketch: s2
+  role: base_bracket
+  name: printed column-foot gusset (CF-PC)
+  shape: printed CF-PC gusset on the column c tube +t side face, leg up the tube, leg on the foot plate, web between (base.foot_gusset); envelope 130 x 50 x 100
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.foot_gusset_s
+  - base.foot_gusset_t
+  - base.foot_gusset_height
+  - frame_upper.foot_plate_thickness
+  - jackscrew.angle
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  neighbours:
+  - id: frame_upper_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the tube side face'
+  - id: foot_plate_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 free-standing: leg on the foot plate'
+  z_rule:
+    z_min: frame_upper.foot_plate_thickness
+    z_max: frame_upper.foot_plate_thickness + base.foot_gusset_height
+  plan_poly:
+  - - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[2]) - (base.foot_gusset_t[0]) * sind(jackscrew.angle[2])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[2]) + (base.foot_gusset_t[0]) * cosd(jackscrew.angle[2])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[2]) - (base.foot_gusset_t[0]) * sind(jackscrew.angle[2])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[2]) + (base.foot_gusset_t[0]) * cosd(jackscrew.angle[2])
+    - - (base.foot_gusset_s[1]) * cosd(jackscrew.angle[2]) - (base.foot_gusset_t[1]) * sind(jackscrew.angle[2])
+      - (base.foot_gusset_s[1]) * sind(jackscrew.angle[2]) + (base.foot_gusset_t[1]) * cosd(jackscrew.angle[2])
+    - - (base.foot_gusset_s[0]) * cosd(jackscrew.angle[2]) - (base.foot_gusset_t[1]) * sind(jackscrew.angle[2])
+      - (base.foot_gusset_s[0]) * sind(jackscrew.angle[2]) + (base.foot_gusset_t[1]) * cosd(jackscrew.angle[2])
+  printed: true
+  material: base.foot_gusset_material
+  print_orientation: base.foot_gusset_print_orientation
+- id: stand_node
+  sketch: s2
+  role: stand_node
+  name: stand node pad (bolted)
+  shape: steel pad 120 x 120 x 8 bolted with M6 roll-in T-nuts across the node tops under the drill axis (base.stand_node); the collet stand bolts to it
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.stand_node_size
+  - base.stand_node_tol
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py)'
+  status: DECLARED
+  tol: base.stand_node_tol
+  neighbours:
+  - id: base_member_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 floor contact: bolted on C''s top'
+  - id: base_member_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 floor contact: bolted on A''s top'
+  - id: base_member_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 floor contact: bolted on B''s top'
+  - id: receiver
+    class: N
+    g_min: 0
+    source: 'design 12.4 floor contact: placeholder (Sean): collet stand on the pad'
+  - id: receiver_shoulder
+    class: N
+    g_min: 0
+    source: 'design 12.4 floor contact: placeholder (Sean)'
+  z_rule:
+    z_min: '0'
+    z_max: base.stand_node_size[2]
+  plan_poly:
+  - - - 0 - base.stand_node_size[0] / 2
+      - 0 - base.stand_node_size[1] / 2
+    - - base.stand_node_size[0] / 2
+      - 0 - base.stand_node_size[1] / 2
+    - - base.stand_node_size[0] / 2
+      - base.stand_node_size[1] / 2
+    - - 0 - base.stand_node_size[0] / 2
+      - base.stand_node_size[1] / 2
+- id: node_bracket_obtuse_a
+  sketch: s2
+  role: base_bracket
+  name: printed node bracket (CF-PC)
+  shape: printed CF-PC wedge, 120 deg corner between C and A, legs 100, 60 tall, 8 x M6 into the side slots (base.node_brackets); bbox [60, np.float64(86.6), np.float64(150.0)]
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.node_bracket_leg
+  - profile.width
+  - profile.height
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py); R2-7 node wedge'
+  status: DECLARED
+  neighbours:
+  - id: base_member_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: leg on C''s side face'
+  - id: base_member_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: leg on A''s side face'
+  z_rule:
+    z_min: shop_floor
+    z_max: '0'
+  plan_poly:
+  - - - '-30.0'
+      - '-17.321'
+    - - '-30.0'
+      - '-117.321'
+    - - '-116.603'
+      - '32.679'
+  printed: true
+  material: base.node_bracket_material
+  print_orientation: base.node_bracket_print_orientation
+- id: node_bracket_acute_a
+  sketch: s2
+  role: base_bracket
+  name: printed node bracket (CF-PC)
+  shape: printed CF-PC wedge, 60 deg corner between C and A, legs 100, 60 tall, 8 x M6 into the side slots (base.node_brackets); bbox [60, np.float64(86.6), np.float64(100.0)]
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.node_bracket_leg
+  - profile.width
+  - profile.height
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py); R2-7 node wedge'
+  status: DECLARED
+  neighbours:
+  - id: base_member_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: leg on C''s side face'
+  - id: base_member_a
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: leg on A''s side face'
+  z_rule:
+    z_min: shop_floor
+    z_max: '0'
+  plan_poly:
+  - - - '-30.0'
+      - '51.962'
+    - - '-30.0'
+      - '151.962'
+    - - '-116.603'
+      - '101.962'
+  printed: true
+  material: base.node_bracket_material
+  print_orientation: base.node_bracket_print_orientation
+- id: node_bracket_acute_b
+  sketch: s2
+  role: base_bracket
+  name: printed node bracket (CF-PC)
+  shape: printed CF-PC wedge, 60 deg corner between C and B, legs 100, 60 tall, 8 x M6 into the side slots (base.node_brackets); bbox [60, np.float64(86.6), np.float64(100.0)]
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.node_bracket_leg
+  - profile.width
+  - profile.height
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py); R2-7 node wedge'
+  status: DECLARED
+  neighbours:
+  - id: base_member_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: leg on C''s side face'
+  - id: base_member_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: leg on B''s side face'
+  z_rule:
+    z_min: shop_floor
+    z_max: '0'
+  plan_poly:
+  - - - '30.0'
+      - '51.962'
+    - - '30.0'
+      - '151.962'
+    - - '116.603'
+      - '101.962'
+  printed: true
+  material: base.node_bracket_material
+  print_orientation: base.node_bracket_print_orientation
+- id: node_bracket_obtuse_b
+  sketch: s2
+  role: base_bracket
+  name: printed node bracket (CF-PC)
+  shape: printed CF-PC wedge, 120 deg corner between C and B, legs 100, 60 tall, 8 x M6 into the side slots (base.node_brackets); bbox [60, np.float64(86.6), np.float64(150.0)]
+  kind: prism
+  axis: null
+  projection: rectangle
+  keys:
+  - base.node_bracket_leg
+  - profile.width
+  - profile.height
+  moves: false
+  chain:
+  - lateral
+  label: null
+  sense: []
+  revision: '12.4'
+  source: 'research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py); R2-7 node wedge'
+  status: DECLARED
+  neighbours:
+  - id: base_member_c
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: leg on C''s side face'
+  - id: base_member_b
+    class: C
+    g_min: 0
+    source: 'design 12.4 R2: leg on B''s side face'
+  z_rule:
+    z_min: shop_floor
+    z_max: '0'
+  plan_poly:
+  - - - '30.0'
+      - '-17.321'
+    - - '30.0'
+      - '-117.321'
+    - - '116.603'
+      - '32.679'
+  printed: true
+  material: base.node_bracket_material
+  print_orientation: base.node_bracket_print_orientation
+delete:
+- id: ring_ear_a
+  reason: superseded, Detail 12.4 R2
+- id: stab_ear_a
+  reason: superseded, Detail 12.4 R2
+- id: stab_plate_a
+  reason: superseded, Detail 12.4 R2
+- id: stab_post_a
+  reason: superseded, Detail 12.4 R2
+- id: stab_top_a
+  reason: superseded, Detail 12.4 R2
+- id: ring_ear_b
+  reason: superseded, Detail 12.4 R2
+- id: stab_ear_b
+  reason: superseded, Detail 12.4 R2
+- id: stab_plate_b
+  reason: superseded, Detail 12.4 R2
+- id: stab_post_b
+  reason: superseded, Detail 12.4 R2
+- id: stab_top_b
+  reason: superseded, Detail 12.4 R2
+- id: ring_ear_c
+  reason: superseded, Detail 12.4 R2
+- id: stab_ear_c
+  reason: superseded, Detail 12.4 R2
+- id: stab_plate_c
+  reason: superseded, Detail 12.4 R2
+- id: stab_post_c
+  reason: superseded, Detail 12.4 R2
+- id: stab_top_c
+  reason: superseded, Detail 12.4 R2
+- id: base_frame
+  reason: superseded, Detail 12.4 R2
+- id: receiver_seat
+  reason: deleted, Design Notes 28
+- id: receiver_seat_angle_px
+  reason: deleted, Design Notes 28
+- id: receiver_seat_angle_nx
+  reason: deleted, Design Notes 28
+- id: receiver_spigot
+  reason: deleted, Design Notes 28

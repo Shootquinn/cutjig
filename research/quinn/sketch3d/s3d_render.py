@@ -14,7 +14,8 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.patches import Patch, Polygon, Rectangle  # noqa: E402
+from matplotlib.patches import Patch, PathPatch, Polygon, Rectangle  # noqa: E402
+from matplotlib.path import Path as MPath  # noqa: E402
 from mpl_toolkits.mplot3d import proj3d  # noqa: E402
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection  # noqa: E402
 from shapely.geometry import MultiPoint  # noqa: E402
@@ -166,6 +167,22 @@ def place_labels(ax, items, fs=7):
                 bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="0.5", lw=0.3, alpha=0.9))
 
 
+def rings(wires):
+    """Closed section wires -> [(outer shapely polygon, [hole rings])]; a wire inside a larger one is its hole."""
+    ps = sorted((SPoly(w) for w in wires if len(w) >= 3), key=lambda q: -abs(q.area))
+    ps = [q if q.is_valid else q.buffer(0) for q in ps]
+    ps = [q for q in ps if q.geom_type == "Polygon" and q.area > 1e-6]
+    out = []
+    for q in ps:
+        pt = q.representative_point()
+        host = next((o for o in out if o[0].contains(pt) and not any(h_.contains(pt) for h_ in o[2])), None)
+        if host:
+            host[1].append(q.exterior); host[2].append(q)
+        else:
+            out.append((q, [], []))
+    return [(o, h) for o, h, _ in out]
+
+
 def section_panel(ax, pose, mdir, numbers, plane, xlim, title, tfs=7):
     sec = json.loads((Path(mdir) / f"section_{plane}_{pose}.json").read_text())
     sj = json.loads((OUT / f"solids_{pose}.json").read_text(encoding="utf-8"))
@@ -174,12 +191,10 @@ def section_panel(ax, pose, mdir, numbers, plane, xlim, title, tfs=7):
     for i, wires in sorted(sec.items()):
         k = key(sols[i])
         polys = []
-        for w in wires:
-            if len(w) < 3:
-                continue
-            ax.add_patch(Polygon(w, closed=True, facecolor=COL[k], edgecolor="k", linewidth=0.3, alpha=0.75,
-                                 hatch="////" if k != "assumed_envelope" else "xx"))   # S2: cut faces hatched
-            sp = SPoly(w)
+        for sp, holes in rings(wires):   # 6b Y1: inner wires inside an outer wire are holes (hollow torsion box)
+            path = MPath.make_compound_path(*[MPath(list(r.coords)) for r in [sp.exterior] + holes])
+            ax.add_patch(PathPatch(path, facecolor=COL[k], edgecolor="k", linewidth=0.3, alpha=0.75,
+                                   hatch="////" if k != "assumed_envelope" else "xx"))   # S2: cut faces hatched
             polys.append((abs(sp.area), sp))
         if not polys:
             continue
@@ -211,7 +226,8 @@ def section_panel(ax, pose, mdir, numbers, plane, xlim, title, tfs=7):
     ax.axhline(0, color="k", linewidth=1.2)
     ax.text(xlim[0] + 5, 8, "floor z_S 0", fontsize=tfs)
     ax.axhline(tip, color="#444", linewidth=0.6, linestyle="--")
-    ax.text(xlim[0] + 5, tip + 8, f"tip {tip:.2f}", fontsize=tfs)
+    ax.text(xlim[1] - 5, tip - 8, f"tip {tip:.2f}", fontsize=tfs, ha="right", va="top",   # 6b Y8: right edge, below the line, off the labels
+            bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.9))
     ax.set_xlim(*xlim)
     ax.set_ylim(-30, 2150)
     ax.set_aspect("equal")
@@ -240,7 +256,7 @@ def section(mdir):
     for k, pose in enumerate(("load", "capture_end")):   # F7: cut at the rail-c centreline through bracket c
         ax = fig.add_subplot(gs[0, 2 + k])
         panels.append((ax, section_panel(ax, pose, mdir, numbers, RAIL_PLANE, (-140, 280),
-                                         f"s = {s_c:g} at theta {th:g}\n(rail c on the inboard face, brackets c), {pose}")))
+                                         f"s = {s_c:g} at theta {th:g}\n(rail c and carriages c), {pose}")))
         ax.set_xlabel("t (mm) = x; seen from the drill axis")
     for ax, labels in panels:
         place_labels(ax, labels)
@@ -252,7 +268,7 @@ def section(mdir):
         side.text(0.0 + 0.5 * col, 0.99, "\n".join(f"{n:>3}  {i}" for i, n in chunk), fontsize=6.3, va="top",
                   family="monospace", transform=side.transAxes)
     fig.suptitle("Step 12.4 sections: x = 0 through the drill axis and screw c (theta 270), seen from +X; and s = R - 30 - 7.5 "
-                 "through rail c on the column-c inboard face and the printed brackets c. True cut, hatched; colours as the isometric views; "
+                 "through rail c and carriages c on the column-c inboard face (brackets c end at s 232, inboard of this cut). True cut, hatched; colours as the isometric views; "
                  "numbers keyed to the list", fontsize=10)
     fig.legend(handles=[Patch(facecolor=COL[k], label=t) for k, t in LEGEND], loc="lower right", fontsize=8)
     p = HERE / "section_screw_c.png"
@@ -674,8 +690,39 @@ def _col_frame(P, x):
     return lambda v: (v[0] * c + v[1] * s_, -v[0] * s_ + v[1] * c, v[2])
 
 
+def _label(ax, text, xy=(0.02, 0.97)):
+    """6b Y6: figure labels in black on a white box, off the part (axes coordinates)."""
+    ax.text2D(xy[0], xy[1], text, transform=ax.transAxes, fontsize=10, color="k", va="top",
+              bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="0.4", lw=0.6))
+
+
+HOLE = {"M4": ("#d62728", "o"), "M5": ("#1f3fbf", "s"), "M6": ("#7b3fa0", "^"), "M8": ("#ff7f0e", "D")}
+
+
+def bracket_holes(P, role, sols, x, b, zb):
+    """6b Y2: hole positions in the column frame (s, t, z): M4 block bolts (B 26 x C 26 per HGH15CA block, heads counterbored
+    guide.block_bolt_cbore in the flange; drawn on the flange inboard face) and M5 foot through-bolts (two per foot)."""
+    face = P.get("frame_upper.radius") - P.get("profile.width") / 2 - P.get("guide.carriage_height")
+    fl = face - P.get("printed.flange_thickness")
+    L = P.get("guide.carriage_length")
+    car = sols[("carriage_" if role == "top_bracket" else "stab_carriage_") + x]["bbox"]
+    if role == "top_bracket":
+        zc = [(car[2] + car[5]) / 2]
+        fs, ft = P.get("top_bracket.foot_s"), P.get("top_bracket.foot_t")
+    else:
+        zc = [car[2] + L / 2, car[5] - L / 2]
+        fs = P.get("bottom_bracket.body_s")
+        ft = [P.get("camera.body")[0] / 2 + P.get("guide.stack_clear"), P.get("bottom_bracket.half_width")]
+    m4 = [(fl, tt, z + dz) for z in zc for tt in (-13.0, 13.0) for dz in (-13.0, 13.0)]
+    sm, tm = (fs[0] + fs[1]) / 2, (ft[0] + ft[1]) / 2
+    m5 = [(sm + ds, sg * tm, zb[1]) for sg in (-1, 1) for ds in (-8.0, 8.0)]
+    return {"M4": m4, "M5": m5}
+
+
 def bracket_closeup(mdir, role, pose="load", x="a"):
-    """Printed bracket of column x in its column frame (s radial, t tangential), neighbours translucent, printer-Z arrow."""
+    """Printed bracket of column x in its column frame (s radial, t tangential), neighbours translucent. 6b: printer-Z label
+    in black on white off the part (Y6), bed face shaded (Y6), blade zones in a distinct shade (Y6), hole positions (Y2),
+    box in fixed part-frame order s x t x z (Y8)."""
     P = SP.params13()
     mesh, sj, sols = load_pose(pose, mdir)
     R3 = _col_frame(P, x)
@@ -697,22 +744,82 @@ def bracket_closeup(mdir, role, pose="load", x="a"):
         near.append(j)
     fig = plt.figure(figsize=(10, 9), dpi=120)
     ax = fig.add_subplot(projection="3d", computed_zorder=False)
-    _mesh_ax(ax, mesh, sols, near, R3, alpha_override=0.18)
+    _mesh_ax(ax, mesh, sols, near, R3, alpha_override=0.12)
     _mesh_ax(ax, mesh, sols, [i], R3, hi=(i,))
-    # printer Z: along the column radial s (bracket flange face on the bed), per top_bracket / bottom_bracket.print_orientation
-    zc = (zb[0] + zb[1]) / 2
-    tc = (b["t"][0] + b["t"][1]) / 2
-    ax.quiver(b["s"][0] - 40, tc, zc, 70, 0, 0, color=PRINT_ARROW, linewidth=3, arrow_length_ratio=0.25)
-    ax.text(b["s"][0] - 40, tc, zc + 18, "printer Z (s)", color=PRINT_ARROW, fontsize=11, weight="bold")
+    # bed face: the flange face on the HGH15CA block (s max of the part), the faces of the mesh lying on it
+    vs = [R3(v) for v in mesh[i]["v"]]
+    s1 = max(v[0] for v in vs)
+    bed = [v for v in vs if v[0] > s1 - 0.05]
+    tb = (min(v[1] for v in bed), max(v[1] for v in bed)); zbed = (min(v[2] for v in bed), max(v[2] for v in bed))
+    ax.add_collection3d(Poly3DCollection([[(s1 + 0.5, tb[0], zbed[0]), (s1 + 0.5, tb[1], zbed[0]), (s1 + 0.5, tb[1], zbed[1]), (s1 + 0.5, tb[0], zbed[1])]],
+                                         facecolor="#00a0e0", edgecolor="#005f87", linewidth=1.2, alpha=0.45))
+    # printer Z: out of the bed face, toward -s
+    zc = (zbed[0] + zbed[1]) / 2; tc = (tb[0] + tb[1]) / 2
+    ax.quiver(s1 + 2, tc, zc, -70, 0, 0, color=PRINT_ARROW, linewidth=3, arrow_length_ratio=0.25)
+    # flexure blade zones (radial blades: thin in s, across the foot in t, under the bolting pad)
+    if role == "top_bracket":
+        fs, ft, bh, bt, pad = P.get("top_bracket.foot_s"), P.get("top_bracket.foot_t"), P.get("top_bracket.blade_height"), P.get("top_bracket.blade_thickness"), 0.0
+    else:
+        fs = P.get("bottom_bracket.body_s"); ft = [P.get("camera.body")[0] / 2 + P.get("guide.stack_clear"), P.get("bottom_bracket.half_width")]
+        bh, bt, pad = P.get("bottom_bracket.blade_height"), P.get("bottom_bracket.blade_thickness"), 8.0
+    sm = (fs[0] + fs[1]) / 2
+    for sg in (-1, 1):
+        t0, t1 = sorted((sg * ft[0], sg * ft[1]))
+        ax.add_collection3d(Poly3DCollection(box_faces(lambda s, t: (s, t), sm - bt / 2, sm + bt / 2, t0, t1, zb[1] - pad - bh, zb[1] - pad),
+                                             facecolor="#f2c200", edgecolor="#8a6d00", linewidth=0.6, alpha=0.95))
+    holes = bracket_holes(P, role, sols, x, b, zb)
+    for k, pts in holes.items():
+        c, mk = HOLE[k]
+        ax.scatter([q[0] for q in pts], [q[1] for q in pts], [q[2] for q in pts], color=c, marker=mk, s=40, depthshade=False, edgecolors="k", linewidths=0.5)
     ax.set_xlim(lo[0], hi_[0]); ax.set_ylim(lo[1], hi_[1]); ax.set_zlim(lo[2], hi_[2])
     ax.set_box_aspect((hi_[0] - lo[0], hi_[1] - lo[1], hi_[2] - lo[2]))
     ax.view_init(elev=20, azim=-60)
     ax.set_xlabel(f"s, column {x} radial (mm)"); ax.set_ylabel("t (mm)"); ax.set_zlabel("z_S (mm)")
-    ob = sols[i].get("obb") or [0, 0, 0]
+    ext = (b["s"][1] - b["s"][0], b["t"][1] - b["t"][0], zb[1] - zb[0])
     orient = P.get(f"{role}.print_orientation") if P.has(f"{role}.print_orientation") else ""
-    ax.set_title(f"{i} (printed CF-PC, green) at {pose}, column-{x} frame; neighbours translucent\n"
-                 f"box {ob[0]:.1f} x {ob[1]:.1f} x {ob[2]:.1f} mm\n" + "\n".join(textwrap.wrap(f"orientation: {orient}", 110)), fontsize=9)
+    _label(ax, "printer Z along -s, out of the bed face (blue arrow)\nblue face: bed face (flange on the HGH15CA block)\n"
+               "yellow: radial flexure blades (zone)\n"
+               f"red circles: M4 into the block, heads counterbored {P.get('guide.block_bolt_cbore'):g} deep\n"
+               "blue squares: M5 through-bolts, washer plate on the ring" + (" / stabilizer" if role == "bottom_bracket" else ""))
+    ax.set_title(f"{i} (printed CF-PC, green) at {pose}, column-{x} frame; b and c identical in their column frames; neighbours translucent\n"
+                 f"box s x t x z = {ext[0]:.1f} x {ext[1]:.1f} x {ext[2]:.1f} mm (part frame)" + (", torsion box hollow (see cutaway)" if role == "bottom_bracket" else "")
+                 + "\n" + "\n".join(textwrap.wrap(f"orientation: {orient}", 110)), fontsize=9)
     out = HERE / f"closeup_{role}_{x}_{pose}.png"
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+    return out
+
+
+def bottom_bracket_cutaway(mdir, pose="load", x="c"):
+    """6b Y1: the bottom-bracket torsion box, true cuts from the FreeCAD solid: s-z at t 0 (plane x = 0 for column c) and t-z
+    through cell 2 (plane bb_cell). Walls, the three diaphragms (gussets, R2-8) and the closed cells read off the cut."""
+    P = SP.params13()
+    i = f"bottom_bracket_{x}"
+    sx = json.loads((Path(mdir) / f"section_x0_{pose}.json").read_text())[i]
+    st = json.loads((Path(mdir) / f"section_bb_cell_{pose}.json").read_text())[i]
+    fig, axs = plt.subplots(1, 2, figsize=(12, 8), dpi=130, gridspec_kw={"width_ratios": [1.1, 1]})
+    for ax, wires, flip, xl in ((axs[0], sx, True, "s, column c radial (mm)"), (axs[1], st, False, "t (mm)")):
+        ws = [[(-u if flip else u, z) for u, z in w] for w in wires]
+        for sp, holes in rings(ws):
+            path = MPath.make_compound_path(*[MPath(list(r.coords)) for r in [sp.exterior] + holes])
+            ax.add_patch(PathPatch(path, facecolor="#1f9e4a", edgecolor="k", linewidth=0.8, alpha=0.85, hatch="///"))
+            for h in holes:
+                hb = SPoly(h).bounds
+                ax.text((hb[0] + hb[2]) / 2, (hb[1] + hb[3]) / 2, f"cell {hb[2] - hb[0]:.1f} x {hb[3] - hb[1]:.1f}", ha="center", va="center", fontsize=8,
+                        rotation=90 if hb[2] - hb[0] < 40 else 0)
+        ax.set_aspect("equal"); ax.autoscale_view(); ax.set_xlabel(xl); ax.set_ylabel("z_S (mm)")
+        ax.grid(True, linewidth=0.3)
+    d = P.get("bottom_bracket.diaphragms")
+    z0 = min(z for w in sx for _, z in w)
+    for k, s in enumerate(d):
+        axs[0].annotate(f"diaphragm s {s:g}", xy=(s, z0), xytext=(s, z0 - 18 - 16 * k), ha="center", fontsize=8, arrowprops=dict(arrowstyle="->", lw=0.6))
+    axs[0].set_ylim(z0 - 70, None)
+    axs[0].set_title(f"s-z cut at t 0 (plane x = 0), pose {pose}\nwalls {P.get('bottom_bracket.box_wall'):g}; 6 mm diaphragms (gussets, R2-8)\n"
+                     f"at s {', '.join(f'{v:g}' for v in d)}; 222 merges with the flange", fontsize=9)
+    sc = (d[0] + d[1]) / 2
+    axs[1].set_title(f"t-z cut at s {sc:g} (cell 2)\nclosed box, walls {P.get('bottom_bracket.box_wall'):g}", fontsize=9)
+    fig.suptitle(f"{i}: printed CF-PC torsion box, true cuts of the built solid (MEASURED off the FreeCAD section)", fontsize=11)
+    out = HERE / f"cutaway_bottom_bracket_{x}.png"
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
     return out
@@ -724,7 +831,7 @@ def gusset_closeup(mdir, pose="load", x="c"):
     mesh, sj, sols = load_pose(pose, mdir)
     R3 = _col_frame(P, x)
     ids = [f"foot_gusset_l_{x}", f"foot_gusset_r_{x}"]
-    ctx = [f"foot_plate_{x}", f"base_member_{x}", f"frame_upper_{x}", f"rail_low_{x}"]
+    ctx = [f"foot_plate_{x}", f"base_member_{x}", f"frame_upper_{x}", f"rail_low_{x}", f"floor_pad_{x}", "plywood_base"]
     fig = plt.figure(figsize=(10, 8), dpi=120)
     ax = fig.add_subplot(projection="3d", computed_zorder=False)
     def clip(i):
@@ -734,28 +841,45 @@ def gusset_closeup(mdir, pose="load", x="c"):
         # context parts are prisms: draw their column-frame box clipped to the view window
         vs = [R3(v) for v in m["v"]]
         lo = [max(min(v[0] for v in vs), 150), max(min(v[1] for v in vs), -140), max(min(v[2] for v in vs), 0)]
-        hi = [min(max(v[0] for v in vs), 420), min(max(v[1] for v in vs), 140), min(max(v[2] for v in vs), 260)]
+        hi = [min(max(v[0] for v in vs), 420), min(max(v[1] for v in vs), 140), min(max(v[2] for v in vs), 290)]
         if any(lo[k] >= hi[k] for k in range(3)):
             return
         c = [[(lo[0] if q & 1 == 0 else hi[0]), (lo[1] if q & 2 == 0 else hi[1]), (lo[2] if q & 4 == 0 else hi[2])] for q in range(8)]
         faces = [[c[0], c[1], c[3], c[2]], [c[4], c[5], c[7], c[6]], [c[0], c[1], c[5], c[4]], [c[2], c[3], c[7], c[6]],
                  [c[0], c[2], c[6], c[4]], [c[1], c[3], c[7], c[5]]]
-        col = {"foot_plate": "#9aa5ae", "base_member": "#5b6670", "frame_upper": "#d9822b", "rail_low": "#2aa198"}
+        col = {"foot_plate": "#9aa5ae", "base_member": "#5b6670", "frame_upper": "#d9822b", "rail_low": "#2aa198", "floor_pad": "#d62728", "plywood": "#e3c58f"}
         ax.add_collection3d(Poly3DCollection(faces, facecolor=next(v for k_, v in col.items() if i.startswith(k_)), edgecolor="k",
                                              linewidth=0.2, alpha=0.25))
     for i in ctx:
         clip(i)
-    _mesh_ax(ax, mesh, sols, ids, R3, hi=tuple(ids))
+    _mesh_ax(ax, mesh, sols, ids, R3, alpha_override=0.15)
     g = sols[ids[1]]["col_box"]
-    ax.quiver((g["s"][0] + g["s"][1]) / 2, g["t"][0], sols[ids[1]]["bbox"][5] + 20, 0, 60, 0, color=PRINT_ARROW, linewidth=3, arrow_length_ratio=0.25)
-    ax.text((g["s"][0] + g["s"][1]) / 2, g["t"][0], sols[ids[1]]["bbox"][5] + 35, "printer Z (t): web face on the bed", color=PRINT_ARROW, fontsize=10, weight="bold")
-    ax.set_xlim(150, 420); ax.set_ylim(-140, 140); ax.set_zlim(0, 260)
-    ax.set_box_aspect((270, 280, 260))
+    gz0, gz1 = sols[ids[1]]["bbox"][2], sols[ids[1]]["bbox"][5]
+    tube_s1 = P.get("frame_upper.radius") + P.get("profile.width") / 2
+    leg = 12.0   # leg and web thickness drawn (DECLARED drawing value)
+    for sg in (-1, 1):   # 6b Y7: the gusset as drawn parts inside the envelope: vertical leg on the tube, foot leg on the plate, triangular web
+        ta, tb_ = sorted((sg * g["t"][0] if sg > 0 else -g["t"][1], sg * g["t"][1] if sg > 0 else -g["t"][0]))
+        tm = (ta + tb_) / 2
+        web = [[(g["s"][0], tm - 3, gz0), (g["s"][1], tm - 3, gz0), (g["s"][0], tm - 3, gz1)], [(g["s"][0], tm + 3, gz0), (g["s"][1], tm + 3, gz0), (g["s"][0], tm + 3, gz1)]]
+        web += [[(g["s"][1], tm - 3, gz0), (g["s"][0], tm - 3, gz1), (g["s"][0], tm + 3, gz1), (g["s"][1], tm + 3, gz0)]]
+        ax.add_collection3d(Poly3DCollection(web, facecolor="#1f9e4a", edgecolor="k", linewidth=0.4, alpha=0.95))
+        tin = ta if sg > 0 else tb_ - leg
+        ax.add_collection3d(Poly3DCollection(box_faces(lambda s, t: (s, t), g["s"][0], tube_s1, tin, tin + leg, gz0, gz1), facecolor="#1f9e4a", edgecolor="k", linewidth=0.3, alpha=0.95))
+        ax.add_collection3d(Poly3DCollection(box_faces(lambda s, t: (s, t), g["s"][0], g["s"][1], ta, tb_, gz0, gz0 + leg), facecolor="#1f9e4a", edgecolor="k", linewidth=0.3, alpha=0.95))
+        m8 = [((g["s"][0] + tube_s1) / 2, sg * g["t"][0], gz0 + dz) for dz in (35.0, 80.0)] + [(s, tm, gz0 + leg) for s in (g["s"][1] - 50.0, g["s"][1] - 15.0)]
+        c, mk = HOLE["M8"]
+        ax.scatter([q[0] for q in m8], [q[1] for q in m8], [q[2] for q in m8], color=c, marker=mk, s=45, depthshade=False, edgecolors="k", linewidths=0.5)
+    ax.quiver((g["s"][0] + g["s"][1]) / 2, g["t"][1] + 5, gz1 + 20, 0, 60, 0, color=PRINT_ARROW, linewidth=3, arrow_length_ratio=0.25)
+    _label(ax, "printer Z along t (blue arrow): web face on the bed\ngreen: vertical leg on the tube side face, foot leg on the plate, triangular web\n"
+               "orange diamonds: M8, 2 through the tube (vertical leg), 2 through the plate overhang (foot leg), nuts under the plate\n"
+               "translucent: the 130 x 50 x 100 envelope used in the clash check")
+    ax.set_xlim(150, 420); ax.set_ylim(-140, 140); ax.set_zlim(0, 290)
+    ax.set_box_aspect((270, 280, 290))
     ax.view_init(elev=22, azim=-55)
     ax.set_xlabel(f"s, column {x} radial (mm)"); ax.set_ylabel("t (mm)"); ax.set_zlabel("z_S (mm)")
     ob = sols[ids[0]].get("obb") or [0, 0, 0]
-    ax.set_title(f"Column {x} foot: printed CF-PC gussets (green), envelope {ob[0]:.0f} x {ob[1]:.0f} x {ob[2]:.0f} mm, on the steel foot plate "
-                 "and the 30-6060 arm", fontsize=9)
+    ax.set_title(f"Column {x} foot: printed CF-PC gussets, envelope {ob[0]:.0f} x {ob[1]:.0f} x {ob[2]:.0f} mm (translucent), legs and web drawn "
+                 "schematically (12 thick, DECLARED), on the steel foot plate and the 30-6060 arm", fontsize=9)
     out = HERE / f"closeup_foot_gusset_{x}.png"
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
@@ -764,17 +888,42 @@ def gusset_closeup(mdir, pose="load", x="c"):
 
 BASE_IDS = ("base_member_a", "base_member_b", "base_member_c", "foot_plate_a", "foot_plate_b", "foot_plate_c", "node_bracket_acute_a", "node_bracket_obtuse_a",
             "node_bracket_acute_b", "node_bracket_obtuse_b", "foot_gusset_l_a", "foot_gusset_r_a", "foot_gusset_l_b", "foot_gusset_r_b", "foot_gusset_l_c", "foot_gusset_r_c",
-            "stand_node", "frame_upper_a", "frame_upper_b", "frame_upper_c", "receiver")
+            "stand_node", "frame_upper_a", "frame_upper_b", "frame_upper_c", "receiver", "floor_pad_a", "floor_pad_b", "floor_pad_c", "plywood_base")
 BASE_COL = {"base_member": "#5b6670", "node_bracket": "#7cc47f", "foot_plate": "#9aa5ae", "foot_gusset": "#1f9e4a", "stand_node": "#c2187a",
-            "frame_upper": "#d9822b", "receiver": "#2f6fd0"}
+            "frame_upper": "#d9822b", "receiver": "#2f6fd0", "floor_pad": "#d62728", "plywood": "#e3c58f"}
+
+
+MARGIN = {}
+
+
+def plywood_margin(mesh, sols):
+    """Least plan distance from any vertex of a part below z_S 200 to the plywood edge, in the sheet frame (MEASURED off the
+    FreeCAD tessellation of the built solids)."""
+    P = SP.params13()
+    c, s = math.cos(math.radians(P.get("base.plywood_rot"))), math.sin(math.radians(P.get("base.plywood_rot")))
+    cx, cy = P.get("base.plywood_centre"); h = P.get("base.plywood")[0] / 2
+    best = None
+    for i, m in mesh.items():
+        if i == "plywood_base" or i not in sols or sols[i]["bbox"][2] > 200:
+            continue
+        for x, y, z in m["v"]:
+            u, w = (x - cx) * c + (y - cy) * s, -(x - cx) * s + (y - cy) * c
+            d = h - max(abs(u), abs(w))
+            if best is None or d < best[0]:
+                best = (d, i)
+    return best
 
 
 def base_plan(mdir, pose="load"):
     """Plan view (z_S below 200) of the base on the floor: arms, node brackets, feet, gussets, stand node, column tubes, receiver."""
     P = SP.params13()
     mesh, sj, sols = load_pose(pose, mdir)
+    if "plywood_base" in sols:
+        MARGIN.update(zip(("least", "part"), plywood_margin(mesh, sols)))
+        (OUT / "plywood_margin.json").write_text(json.dumps({"least_mm": round(MARGIN["least"], 2), "part": MARGIN["part"], "pose": pose,
+                                                             "basis": "plan distance, vertices of every solid below z_S 200, sheet frame"}), encoding="utf-8")
     fig, ax = plt.subplots(figsize=(10, 10), dpi=130)
-    order = ["base_member", "node_bracket", "foot_plate", "frame_upper", "foot_gusset", "stand_node", "receiver"]
+    order = ["plywood", "base_member", "node_bracket", "foot_plate", "frame_upper", "foot_gusset", "stand_node", "receiver", "floor_pad"]
     for grp in order:
         for i in BASE_IDS:
             if not i.startswith(grp) or i not in mesh:
@@ -786,15 +935,45 @@ def base_plan(mdir, pose="load"):
             u = unary_union([SPoly(t).buffer(0.01) for t in tris if SPoly(t).area > 1e-6])
             geoms = getattr(u, "geoms", [u])
             for gg in geoms:
-                ax.add_patch(Polygon(list(gg.exterior.coords), closed=True, facecolor=BASE_COL[grp], edgecolor="k", linewidth=0.4,
-                                     alpha=0.35 if grp == "receiver" else 0.85))
+                if grp == "receiver":   # 6b Y3: receiver as an outline only, so the stand node pad reads magenta
+                    ax.add_patch(Polygon(list(gg.exterior.coords), closed=True, fill=False, edgecolor=BASE_COL[grp], linewidth=1.0, linestyle="--", zorder=7))
+                elif grp == "node_bracket":   # 6b Y3: each wedge outlined dark and labelled, T-nut positions dotted
+                    ax.add_patch(Polygon(list(gg.exterior.coords), closed=True, facecolor=BASE_COL[grp], edgecolor="#123d14", linewidth=1.6, alpha=0.9, zorder=3))
+                    tri = list(gg.simplify(0.5).exterior.coords)[:-1]
+                    if len(tri) == 3:
+                        L_ = [math.dist(tri[(k + 1) % 3], tri[(k + 2) % 3]) for k in range(3)]
+                        kc = L_.index(max(L_)); cpt = tri[kc]
+                        for q in (tri[(kc + 1) % 3], tri[(kc + 2) % 3]):
+                            for dd in (30.0, 80.0):
+                                f_ = dd / math.dist(cpt, q)
+                                ax.plot(cpt[0] + f_ * (q[0] - cpt[0]), cpt[1] + f_ * (q[1] - cpt[1]), "o", ms=3.5, mfc="white", mec="#123d14", zorder=8)
+                    nm = i.replace("node_bracket_", "").replace("_", " ")
+                    cx_, cy_ = gg.centroid.x, gg.centroid.y
+                    ax.annotate(nm, xy=(cx_, cy_), xytext=(cx_ * 1.9 + (40 if cx_ > 0 else -40), cy_ * 1.25 + (25 if cy_ > 0 else -15)), fontsize=8.5, ha="center",
+                                arrowprops=dict(arrowstyle="-", lw=0.6), bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="0.4", lw=0.4), zorder=9)
+                elif grp == "plywood":
+                    ax.add_patch(Polygon(list(gg.exterior.coords), closed=True, facecolor=BASE_COL[grp], edgecolor="#8a6a2f", linewidth=1.2, alpha=0.6, zorder=0))
+                elif grp == "floor_pad":
+                    ax.add_patch(Polygon(list(gg.exterior.coords), closed=True, fill=False, edgecolor=BASE_COL[grp], linewidth=1.4, zorder=6))
+                else:
+                    ax.add_patch(Polygon(list(gg.exterior.coords), closed=True, facecolor=BASE_COL[grp], edgecolor="k", linewidth=0.4, alpha=0.85))
     for x, i in (("a", 1), ("b", 0), ("c", 2)):
         for (bx, by) in P.get(f"frame_upper.foot_bolts_{x}"):
             ax.add_patch(plt.Circle((bx, by), 4.5, facecolor="white", edgecolor="k", linewidth=0.6, zorder=5))
         th = math.radians(P.get("jackscrew.angle")[i])
-        ax.text(330 * math.cos(th) + 70 * math.cos(th), 330 * math.sin(th) + 70 * math.sin(th), f"column {x}", ha="center", fontsize=11, weight="bold")
+        ax.text(480 * math.cos(th), 480 * math.sin(th), f"column {x}", ha="center", fontsize=11, weight="bold")
     ax.plot([0], [0], marker="+", color="k", markersize=14)
-    ax.text(8, 8, "drill axis", fontsize=9)
+    ax.annotate("drill axis", xy=(0, 0), xytext=(-300, -60), fontsize=9, arrowprops=dict(arrowstyle="-", lw=0.6), zorder=9,
+                bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="0.4", lw=0.4))
+    ax.annotate("stand node pad on C\n120 x 120 x 8 (magenta)", xy=(45, -45), xytext=(-330, -150), fontsize=8.5, arrowprops=dict(arrowstyle="-", lw=0.6),
+                zorder=9, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="0.4", lw=0.4))
+    Rr = P.get("frame_upper.radius"); thc = math.radians(P.get("jackscrew.angle")[2])   # 6b Y5: R dimension, axis to the column c centre
+    off = 75.0
+    ax.annotate("", xy=(off, Rr * math.sin(thc)), xytext=(off, 0), arrowprops=dict(arrowstyle="<->", lw=0.9), zorder=9)
+    ax.plot([0, off + 8], [Rr * math.sin(thc)] * 2, color="k", lw=0.5, zorder=9)
+    ax.plot([0, off + 8], [0, 0], color="k", lw=0.5, zorder=9)
+    ax.text(off + 6, Rr * math.sin(thc) / 2, f"R {Rr:g}\n(axis to column c centre)", fontsize=9, va="center", zorder=9,
+            bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="0.4", lw=0.4))
     r_h = P.get("frame_upper.radius") + 90.0
     hull = [(r_h * math.cos(math.radians(a)), r_h * math.sin(math.radians(a))) for a in (30, 150, 270, 30)]
     ax.plot(*zip(*hull), color="#d62728", linestyle="--", linewidth=0.8)
@@ -802,17 +981,28 @@ def base_plan(mdir, pose="load"):
         th = math.radians(P.get("jackscrew.angle")[i]); c_, s_ = math.cos(th), math.sin(th)
         r0, r1 = P.get("frame_upper.radius") - 105, P.get("frame_upper.radius") + 105
         ax.plot([r0 * c_, r1 * c_], [r0 * s_, r1 * s_], color="#d62728", linewidth=3, alpha=0.6, zorder=6)
-    ax.text(0, 200, f"tipping hull (outer foot contact, R + 90), edge {P.get('base.footprint_tip_edge'):.1f} from the axis", ha="center", color="#d62728", fontsize=9)
-    ax.set_xlim(-460, 460); ax.set_ylim(-460, 360)
+    for (bx, by) in P.get("base.plywood_bolts"):   # plywood bolts from below (M6, counterbored in the sheet underside)
+        ax.add_patch(plt.Circle((bx, by), 6.0, facecolor="#8a6a2f", edgecolor="k", linewidth=0.6, zorder=10))
+    pw = sols.get("plywood_base")
+    if pw:
+        ax.text(P.get("base.plywood_centre")[0], P.get("base.plywood_centre")[1] - 520, f"plywood 914.4 x 914.4 x 19.05, turned {P.get('base.plywood_rot'):g} deg, "
+                f"centre ({P.get('base.plywood_centre')[0]:g}, {P.get('base.plywood_centre')[1]:g}); least edge margin {MARGIN.get('least', float('nan')):.2f} to {MARGIN.get('part', '?')}",
+                ha="center", fontsize=8.5, bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="0.4", lw=0.4), zorder=11)
+    ax.set_xlim(-640, 700); ax.set_ylim(-700, 640)
     ax.set_aspect("equal")
     ax.set_xlabel("x (mm)"); ax.set_ylabel("y (mm)")
     ax.legend(handles=[Patch(facecolor=BASE_COL[g], label=t) for g, t in (
         ("base_member", "30-6060 arms (R2-7 star)"), ("node_bracket", "printed CF-PC node wedges (4)"),
         ("foot_plate", "column foot plates 210 x 210 x 10"), ("foot_gusset", "printed CF-PC foot gussets"),
-        ("stand_node", "stand node pad 120 x 120 x 8"), ("frame_upper", "column tubes"), ("receiver", "receiver placeholder (Sean)"))]
+        ("stand_node", "stand node pad 120 x 120 x 8"), ("frame_upper", "column tubes"))]
         + [Patch(facecolor="white", edgecolor="k", label="M8 foot bolts in the top slots (8 per foot)"),
-           Patch(facecolor="#d62728", alpha=0.6, label="floor contact under each foot (arm bottom)")], loc="lower left", fontsize=8)
-    ax.set_title("Step 12.4 base, plan (on the floor under its own weight, no anchors): z_S below 200", fontsize=11)
+           Patch(facecolor="#d62728", alpha=0.6, label="floor pads 210 x 60 x 2 under each foot (member contact on the plywood)"),
+           plt.Line2D([], [], color="#d62728", linestyle="--", lw=0.8, label=f"tipping hull (outer pad contact, R + 90), edge {P.get('base.footprint_tip_edge'):.1f} from the axis"),
+           plt.Line2D([], [], marker="o", ms=4, mfc="white", mec="#123d14", lw=0, label="wedge M6 roll-in T-nuts (30, 80 from the corner; z 15 and 45)"),
+           plt.Line2D([], [], color="#2f6fd0", linestyle="--", lw=1.0, label="receiver placeholder outline (Sean)"),
+           Patch(facecolor="#e3c58f", edgecolor="#8a6a2f", label="3/4 in plywood sheet, loose on the floor"),
+           plt.Line2D([], [], marker="o", ms=5, mfc="#8a6a2f", mec="k", lw=0, label="M6 plywood bolts into the member bottom slots (19)")], loc="upper left", fontsize=7.5)
+    ax.set_title("Step 12.4 base, plan (bolted to a 3/4 in plywood sheet loose on the floor, no floor anchors): z_S below 200", fontsize=11)
     out = HERE / "plan_base.png"
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
@@ -829,8 +1019,8 @@ if __name__ == "__main__":
     print(sp_.name)
     for pl in ("x0", RAIL_PLANE):
         print(section_pair(md, nums, pl).name)
-    for role in ("top_bracket", "bottom_bracket"):
-        for x in "abc":
-            print(bracket_closeup(md, role, "load", x).name)
+    for role in ("top_bracket", "bottom_bracket"):   # 6b Y9: one close-up per bracket type (b, c identical in their column frames)
+        print(bracket_closeup(md, role, "load", "a").name)
+    print(bottom_bracket_cutaway(md, "load", "c").name)
     print(gusset_closeup(md, "load", "c").name)
     print(base_plan(md).name)

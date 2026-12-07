@@ -102,210 +102,218 @@
   ],
   [
    26,
-   "foot_plate_c"
+   "floor_pad_c"
   ],
   [
    27,
-   "frame_upper_c"
+   "foot_plate_c"
   ],
   [
    28,
-   "guide_bearing_c"
+   "frame_upper_c"
   ],
   [
    29,
-   "guide_c"
+   "guide_bearing_c"
   ],
   [
    30,
-   "holder"
+   "guide_c"
   ],
   [
    31,
-   "hood_23c"
+   "holder"
   ],
   [
    32,
-   "inner_barrel"
+   "hood_23c"
   ],
   [
    33,
-   "iris_bevel"
+   "inner_barrel"
   ],
   [
    34,
-   "iris_bush_in_c"
+   "iris_bevel"
   ],
   [
    35,
-   "iris_bush_out_c"
+   "iris_bush_in_c"
   ],
   [
    36,
-   "iris_coupling_c"
+   "iris_bush_out_c"
   ],
   [
    37,
-   "iris_envelope"
+   "iris_coupling_c"
   ],
   [
    38,
-   "iris_flange"
+   "iris_envelope"
   ],
   [
    39,
-   "iris_pinion_c"
+   "iris_flange"
   ],
   [
    40,
-   "iris_stub_c"
+   "iris_pinion_c"
   ],
   [
    41,
-   "liftmotor_c"
+   "iris_stub_c"
   ],
   [
    42,
-   "liftmotor_pilot_c"
+   "liftmotor_c"
   ],
   [
    43,
-   "liftmotor_shaft_c"
+   "liftmotor_pilot_c"
   ],
   [
    44,
-   "link_90"
+   "liftmotor_shaft_c"
   ],
   [
    45,
-   "loadcell_clamp_c"
+   "link_90"
   ],
   [
    46,
-   "loadcell_clamp_low_c"
+   "loadcell_clamp_c"
   ],
   [
    47,
-   "motor17_c"
+   "loadcell_clamp_low_c"
   ],
   [
    48,
-   "motor17_shaft_c"
+   "motor17_c"
   ],
   [
    49,
-   "motor23_c"
+   "motor17_shaft_c"
   ],
   [
    50,
-   "motor_shaft_c"
+   "motor23_c"
   ],
   [
    51,
-   "nut_c"
+   "motor_shaft_c"
   ],
   [
    52,
-   "nut_housing_c"
+   "nut_c"
   ],
   [
    53,
-   "pinion_c"
+   "nut_housing_c"
   ],
   [
    54,
-   "rail_c"
+   "pinion_c"
   ],
   [
    55,
-   "rail_low_c"
+   "plywood_base"
   ],
   [
    56,
-   "receiver_shoulder"
+   "rail_c"
   ],
   [
    57,
-   "ring"
+   "rail_low_c"
   ],
   [
    58,
-   "ring_lobe_c"
+   "receiver_shoulder"
   ],
   [
    59,
-   "rod"
+   "ring"
   ],
   [
    60,
-   "roller_c"
+   "ring_lobe_c"
   ],
   [
    61,
-   "roller_carrier_c"
+   "rod"
   ],
   [
    62,
-   "roller_stud_c"
+   "roller_c"
   ],
   [
    63,
-   "screw_c"
+   "roller_carrier_c"
   ],
   [
    64,
-   "screw_end_c"
+   "roller_stud_c"
   ],
   [
    65,
-   "sleeve"
+   "screw_c"
   ],
   [
    66,
-   "spider_joint_envelope"
+   "screw_end_c"
   ],
   [
    67,
-   "stab_carriage_c"
+   "sleeve"
   ],
   [
    68,
-   "stabilizer_ring"
+   "spider_joint_envelope"
   ],
   [
    69,
-   "stand_node"
+   "stab_carriage_c"
   ],
   [
    70,
-   "stop_sleeve_c"
+   "stabilizer_ring"
   ],
   [
    71,
-   "support_box_c"
+   "stand_node"
   ],
   [
    72,
-   "tie_post_c"
+   "stop_sleeve_c"
   ],
   [
    73,
-   "top_bracket_c"
+   "support_box_c"
   ],
   [
    74,
-   "top_tie_plate"
+   "tie_post_c"
   ],
   [
    75,
-   "v_insert"
+   "top_bracket_c"
   ],
   [
    76,
-   "washer"
+   "top_tie_plate"
   ],
   [
    77,
+   "v_insert"
+  ],
+  [
+   78,
+   "washer"
+  ],
+  [
+   79,
    "wingnut"
   ]
  ],
@@ -394,34 +402,42 @@
   ],
   [
    26,
+   "floor_pad_c"
+  ],
+  [
+   27,
    "foot_plate_c"
   ],
   [
-   54,
+   55,
+   "plywood_base"
+  ],
+  [
+   56,
    "rail_c"
   ],
   [
-   55,
+   57,
    "rail_low_c"
   ],
   [
-   57,
+   59,
    "ring"
   ],
   [
-   67,
+   69,
    "stab_carriage_c"
   ],
   [
-   74,
+   76,
    "top_tie_plate"
   ],
   [
-   78,
+   80,
    "descent_arm_c"
   ],
   [
-   79,
+   81,
    "loadcell_c"
   ]
  ]

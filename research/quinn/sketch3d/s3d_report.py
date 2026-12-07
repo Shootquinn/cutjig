@@ -410,6 +410,7 @@ def change_note_r1(pair, change, o, n, new_ids):
 
 def changes_section_r1(sols):
     """Pairs added, removed, or changed in class, verdict or tag against out_r1/ (T12.4-9), collapsed over poses."""
+    SP._delete14()   # 6b T3: the cause rule tests every DELETE id (design_12.4 delete list: base_frame, ring_ear_*, receiver_spigot)
     if not OUT_R1.is_dir():
         return ["", "## Changes from R1", "", "out_r1/ missing."]
     old = {p: {tuple(sorted(r["pair"])): r for r in json.loads((OUT_R1 / f"clash_{p}.json").read_text(encoding="utf-8"))["rows"]} for p in POSES}

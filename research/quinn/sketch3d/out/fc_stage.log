@@ -1,17 +1,17 @@
-04:38:15 START poses ['load', 'start', 'capture_end', 'park', 'top_stop'] stages ['clash', 'export', 'solids'] control None
-04:38:18 POSE load solids 196 errors 0 2.6s
-04:38:34 CLASH load pairs 19110 booleans 716 findings 70 15.9s
-04:38:36 EXPORT load step solids 196 2.1s
-04:38:42 POSE start solids 196 errors 0 2.5s
-04:38:59 CLASH start pairs 19110 booleans 648 findings 70 16.6s
-04:39:01 EXPORT start step solids 196 2.1s
-04:39:07 POSE capture_end solids 196 errors 0 2.5s
-04:39:26 CLASH capture_end pairs 19110 booleans 681 findings 70 19.1s
-04:39:28 EXPORT capture_end step solids 196 2.1s
-04:39:35 POSE park solids 195 errors 0 2.6s
-04:39:52 CLASH park pairs 18915 booleans 711 findings 70 16.9s
-04:39:54 EXPORT park step solids 195 2.1s
-04:40:00 POSE top_stop solids 195 errors 0 2.4s
-04:40:17 CLASH top_stop pairs 18915 booleans 714 findings 67 16.3s
-04:40:19 EXPORT top_stop step solids 195 2.0s
-04:40:22 FC STAGE COMPLETE
+05:16:42 START poses ['load', 'start', 'capture_end', 'park', 'top_stop'] stages ['clash', 'export', 'solids'] control None
+05:16:44 POSE load solids 200 errors 0 2.6s
+05:17:00 CLASH load pairs 19900 booleans 729 findings 70 16.0s
+05:17:03 EXPORT load step solids 200 2.2s
+05:17:10 POSE start solids 200 errors 0 2.4s
+05:17:27 CLASH start pairs 19900 booleans 661 findings 70 17.0s
+05:17:29 EXPORT start step solids 200 2.1s
+05:17:36 POSE capture_end solids 200 errors 0 2.6s
+05:17:55 CLASH capture_end pairs 19900 booleans 694 findings 70 19.3s
+05:17:58 EXPORT capture_end step solids 200 2.2s
+05:18:05 POSE park solids 199 errors 0 2.5s
+05:18:23 CLASH park pairs 19701 booleans 724 findings 70 18.0s
+05:18:25 EXPORT park step solids 199 2.1s
+05:18:32 POSE top_stop solids 199 errors 0 2.4s
+05:18:50 CLASH top_stop pairs 19701 booleans 727 findings 67 17.7s
+05:18:53 EXPORT top_stop step solids 199 2.9s
+05:18:58 FC STAGE COMPLETE

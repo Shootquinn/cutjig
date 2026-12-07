@@ -34,6 +34,7 @@ if [ "${1:-full}" != "report_render" ]; then
 fi
 stage report python s3d_report.py
 # R1-only figures of deleted parts (stabilizer drop bracket, receiver seat) retire with R2
+rm -f closeup_top_bracket_b_load.png closeup_top_bracket_c_load.png closeup_bottom_bracket_b_load.png closeup_bottom_bracket_c_load.png   # 6b Y9: one close-up per bracket type
 rm -f closeup_stab_bracket_a_load.png closeup_stab_bracket_a_tz.png plan_receiver_seat.png section_screw_c_s_c.png out/seat_plan.json out/tz_distances.json
 stage render python s3d_render.py "$HERE/mesh"
 stage docx_data python "$HERE/docx_data.py"
