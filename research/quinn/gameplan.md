@@ -748,6 +748,7 @@ Ruling: the params-duplicate literals are a defect under the open file's §5.5 t
 | 12.4 s4 | 2026-12-07 | Build 5ada76e: free-standing 8020 star on floor contact, ring 0.1738/0.1535, stabilizer 0.2504/0.2092 N/um, no uplift; welded SHS base rejected (hub-only boundary condition). 76 pass, 1 red (gate). Sub-steps 5 and 6 launched. |
 | 12.4 s6 | 2026-12-07 | Visual gate PASS WITH FIXES Y1 to Y9 (30b527d). Human: one FreeCAD model only; start-pose FCStd sent. Cross-review running. |
 | 12.4 s5 | 2026-12-07 | Cross-review (b3f22bd): Topologist signs, edits T1/T3/T5. Loftsman withholds, L6: floor_base.py omits core moment F*L_c; ring path at core tip 0.0388 N/um low band at L_c 500 (req 0.143). Ruling: fix model, stiffen hub/base with printed CF-PC braces plus spare 30x30 stock; no anchors, welding or ballast as fix. 6b launched in background (log: build file `## Revision pass (6b)`). |
+| 12.4 s5 ruling | 2026-12-07 | Human: stiffness closed. L6 cancelled; 6b does edits L1-L5, T1/T3/T5, Y1-Y9, rebuild, single FCStd only. |
 ---
 
 ## Design Notes
