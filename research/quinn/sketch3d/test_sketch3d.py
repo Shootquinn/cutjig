@@ -1,5 +1,6 @@
 """Step 12.2 3D sketch assembly: T3D-0 to T3D-5 and the five controls; Step 12.3 checks T12.3-1 to T12.3-5;
-Step 12.4 (Revision R2) checks T12.4-1 to T12.4-10 (research/quinn/cr_scratch/step12.4_test_plan.md).
+Step 12.4 (Revision R2) checks T12.4-1 to T12.4-9, T12.4-11 to T12.4-13 (research/quinn/cr_scratch/step12.4_test_plan.md;
+T12.4-10 retired by Amendment G2).
 
 Contract: research/quinn/cr_scratch/step12.2_test_plan.md (interface table) and
 research/quinn/cr_scratch/step12.3_test_plan.md (12.3 interface: DELETE, design_12.3.yaml, the 12.3 overlay layer).
@@ -98,7 +99,8 @@ PLACEHOLDERS = HERE / "placeholders.md"
 SE_MD = ROOT / "research" / "quinn" / "cr_scratch" / "step12.3_systems_engineer.md"
 HD_MD = ROOT / "research" / "quinn" / "cr_scratch" / "step12.3_hanger_design.md"
 DESIGN_REV = "12.3"                            # revision label of a solid built from a design row
-ROLES = ("rail", "carriage", "stab_carriage", "top_bracket", "bottom_bracket", "link", "receiver_seat", "other")   # R2
+ROLES = ("rail", "carriage", "stab_carriage", "top_bracket", "bottom_bracket", "link", "receiver_seat", "other",
+         "receiver_support", "base_member", "base_bracket", "stand_node", "column_foot")   # R2; G2 adds the last five
 RETIRED_ROLES = ("strut", "y_end", "node_bolt", "mid_ring")                     # R1: triangle hanger and PLA Y ends
 R1_ONLY_ROLES = ("bracket",)                    # R2: allowed only on a row in DELETE (the R1 drop brackets)
 STATUSES = ("MEASURED", "DERIVED", "DECLARED", "ASSUMED")
@@ -112,7 +114,7 @@ PRINTED_KEYS = ("printed.material", "printed.orientation", "printed.E_xy", "prin
                 "printed.k_rot_flange_oop", "printed.k_rot_flange_twist", "printed.k_rot_insert", "printed.k_rot_through",
                 "printed.design_temperature")
 PRINTED_MODULI = ("printed.E_xy", "printed.E_z")
-OVL14_REQUIRED = (*PRINTED_KEYS, *K_PATHS.values(), "jackscrew.placement", "receiver_seat.angle_leg_side", "link.form")
+OVL14_REQUIRED = (*PRINTED_KEYS, *K_PATHS.values(), "jackscrew.placement", "link.form")   # G2: angle_leg_side retired
 REL = 0.01
 SEAT_OPTIONS = ("A", "B", "C")
 SEAT_RULED = "B"                     # R-a ruled at the 12.3 gate (human, 2026-12-06)
@@ -215,8 +217,15 @@ def design_rows():
 
 # 12.4 (R2-2): the R1 drop-bracket rows and every id in design_12.4.yaml `delete:` are deleted with R2_REASON (T3D-1 compares
 # the not_modelled reason exactly; T12.4-2 checks the design file states the same reason).
+# G2 (item 8, Design Notes 28): the seat plate, its two angles and every receiver_support row are deleted with SEAT_REASON.
+SEAT_REASON = "deleted, Design Notes 28"
+SEAT_DELETE = ("receiver_seat", "receiver_seat_angle_px", "receiver_seat_angle_nx")
+DEL14_REASONS = (R2_REASON, SEAT_REASON)
 DELETE.update({i: R2_REASON for i in R2_DELETE})
-DELETE.update({e["id"]: R2_REASON for e in design()["delete"] if isinstance(e, dict) and e.get("id")})
+DELETE.update({i: SEAT_REASON for i in SEAT_DELETE})
+DELETE.update({d["id"]: SEAT_REASON for d in design_rows() if d.get("role") == "receiver_support"})
+DELETE.update({e["id"]: (e.get("reason") if e.get("reason") in DEL14_REASONS else R2_REASON)
+               for e in design()["delete"] if isinstance(e, dict) and e.get("id")})
 
 
 @functools.lru_cache(maxsize=None)
@@ -1031,7 +1040,7 @@ def seat_failures(seat, st, refs, changed):
         return [f"design_12.3.yaml receiver_seat.option {opt!r}, want {SEAT_RULED!r} (R-a ruled at the 12.3 gate)"]
     bad = [f"receiver_seat.{k} empty" for k in ("seat_id", "ruled_by", "date", "source") if not seat.get(k)]
     sid = seat.get("seat_id")
-    for p in POSES:
+    for p in (() if DELETE.get(sid) == SEAT_REASON else POSES):   # G2: seat deleted (Design Notes 28), T12.4-11 owns it
         if sid not in st["present"][p]:
             bad.append(f"{p}: seat {sid} not a solid")
             continue
@@ -1646,9 +1655,8 @@ STACK = ("screw", "screw_end", "nut_housing", "stop_sleeve", "guide", "bracket_g
          "liftmotor", "coupling", "coupling_sleeve", "loadcell", "loadcell_clamp", "loadcell_clamp_low", "loadcell_foot",
          "loadcell_seat", "loadcell_seat_leg")
 DESCENT_PADS = ("descent_stop", "descent_stop_b", "descent_stop_c")
-SEAT_ANGLES = ("receiver_seat_angle_px", "receiver_seat_angle_nx")
-LEG_SIDES = ("inboard", "outboard")
-SEAT_VARIANT = "seat_leg_variant"     # out/controls/seat_leg_variant/: capture_end solids and clash at the other side
+SEAT_KEEP = ("receiver", "collet", "holder")   # G2 item 8: placeholders owned by Sean (Design Notes 28)
+BRACKETS_HEAD = "## Brackets (R2-8)"           # step12.4_engineer_layout.md, G2 item 10
 
 
 def present_all(d=OUT):
@@ -1763,8 +1771,8 @@ def t1242_failures(rows, st):
                     if o and (r is None or r["class"] != "C" or r["verdict"] != "ok"):
                         bad.append(f"{i} / {o} {p}: contact {r and (r['class'], r['verdict'])}, want C ok")
     for e in design().get("delete") or []:
-        if not isinstance(e, dict) or e.get("reason") != R2_REASON:
-            bad.append(f"design_12.4 delete entry {e}: reason, want {R2_REASON!r}")
+        if not isinstance(e, dict) or e.get("reason") not in DEL14_REASONS:
+            bad.append(f"design_12.4 delete entry {e}: reason, want one of {DEL14_REASONS}")
     for i in sorted(k for k, v in DELETE.items() if v == R2_REASON):
         at = [p for p in POSES if i in st["present"][p]]
         if at:
@@ -2111,56 +2119,223 @@ def test_t1249_layer_and_baseline():
     assert not bad, f"T12.4-9 layer: {bad[:10]}"
 
 
-# ---------------------------------------------------------------- T12.4-10 seat-angle legs (item 8)
+# ---------------------------------------------------------------- T12.4-10 retired (G2); T12.4-11 seat steel deleted (item 8)
 
-def seat_leg_failures(side, sols, tag):
-    """inboard: each angle's x overlap with receiver_spigot > angle_thickness and its top on the spigot bottom (the
-    spigot bears on the leg); outboard: x overlap <= angle_thickness (vertical leg only, clear of the hole)."""
-    P, bad = player(), []
-    if side not in LEG_SIDES:
-        return [f"{tag}: receiver_seat.angle_leg_side {side!r}, want one of {LEG_SIDES}"]
-    sp, t = sols.get("receiver_spigot"), P.get("receiver_seat.angle_thickness")
-    for i in SEAT_ANGLES:
-        a = sols.get(i)
-        if a is None or sp is None:
-            bad.append(f"{i} {tag}: no solid (angle or receiver_spigot)")
-            continue
-        w = min(a["bbox"][3], sp["bbox"][3]) - max(a["bbox"][0], sp["bbox"][0])
-        bears = w > t + FUZZ and abs(a["bbox"][5] - sp["bbox"][2]) <= FUZZ
-        if bears != (side == "inboard"):
-            bad.append(f"{i} {tag}: spigot contact {bears} (x overlap {w:.2f}), angle_leg_side {side}")
+def t12411_failures(rows, st, place):
+    """Seat plate, both angles and every receiver_support row: in design_12.4 `delete:` and DELETE with SEAT_REASON,
+    not_modelled with that reason, no solid at any pose. receiver, collet, holder: a solid at every pose and a
+    placeholders.md row whose owner cell names Sean."""
+    bad = []
+    ids = sorted(set(SEAT_DELETE) | {d["id"] for d in rows if d.get("role") == "receiver_support"})
+    listed = {e.get("id"): e.get("reason") for e in design().get("delete") or [] if isinstance(e, dict)}
+    for i in ids:
+        if listed.get(i) != SEAT_REASON:
+            bad.append(f"{i}: design_12.4 delete reason {listed.get(i)!r}, want {SEAT_REASON!r}")
+        if DELETE.get(i) != SEAT_REASON:
+            bad.append(f"{i}: DELETE reason {DELETE.get(i)!r}, want {SEAT_REASON!r}")
+        if (st["nm"].get(i) or {}).get("reason") != SEAT_REASON:
+            bad.append(f"{i}: not_modelled reason {(st['nm'].get(i) or {}).get('reason')!r}, want {SEAT_REASON!r}")
+        at = [p for p in POSES if i in st["present"][p]]
+        if at:
+            bad.append(f"{i}: deleted (Design Notes 28), solid at {at}")
+    for i in SEAT_KEEP:
+        miss = [p for p in POSES if i not in st["present"][p]]
+        if miss:
+            bad.append(f"{i}: placeholder, no solid at {miss}")
+        r = place.get(i)
+        if r is None or len(r) < 3 or not re.search(r"\bSean\b", r[2]):
+            bad.append(f"{i}: placeholders.md owner {r and r[2]!r}, want Sean")
     return bad
 
 
-def t12410_failures(side, present, variant):
-    bad = [b for p in POSES for b in seat_leg_failures(side, present[p], p)]
-    if variant is None:
-        return bad + [f"MISSING out/controls/{SEAT_VARIANT}/"]
-    vt, vs = variant
-    other = next((s for s in LEG_SIDES if s != side), None)
-    if vt.get("key") != "receiver_seat.angle_leg_side" or vt.get("value") != other:
-        bad.append(f"{SEAT_VARIANT} target {vt}, want receiver_seat.angle_leg_side {other}")
-    return bad + seat_leg_failures(other, vs, SEAT_VARIANT)
+def t12411_inputs():
+    txt = text(PLACEHOLDERS)
+    return design_rows(), build_state(OUT), placeholder_rows(txt)
 
 
-def t12410_inputs():
-    P = player()
-    if not P.has("receiver_seat.angle_leg_side"):
-        pytest.fail("MISSING receiver_seat.angle_leg_side in the 12.4 layer", pytrace=False)
-    d = OUT / "controls" / SEAT_VARIANT
-    variant = (jload(d / "control.json")["target"], solids(d, "capture_end")) if d.is_dir() else None
-    return P.get("receiver_seat.angle_leg_side"), present_all(), variant
+def test_t12411_seat_deleted():
+    need(DESIGN14)
+    bad = t12411_failures(*t12411_inputs())
+    assert not bad, f"T12.4-11: {len(bad)}: {bad[:10]}"
 
 
-def test_t12410_seat_legs():
-    bad = t12410_failures(*t12410_inputs())
-    assert not bad, f"T12.4-10: {len(bad)}: {bad[:10]}"
+def test_control_restore_seat_angle():
+    """In-test: seat solids cleared at every pose, then receiver_seat_angle_px restored at capture_end; T12.4-11 must
+    fire on it."""
+    rows, st, place = t12411_inputs()
+    st = copy.deepcopy(st)
+    for p in POSES:
+        for i in SEAT_DELETE:
+            st["present"][p].pop(i, None)
+    base = t12411_failures(rows, st, place)
+    got = [b for b in t12411_failures(rows, _restore(st, SEAT_DELETE[1]), place) if b not in base]
+    assert any(b.startswith(f"{SEAT_DELETE[1]}: deleted") for b in got), f"T12.4-11 did not fire: {got}"
 
 
-def test_control_flip_leg_side():
-    """In-test: receiver_seat.angle_leg_side flipped in memory against the same solids; T12.4-10 must fire."""
-    side, present, variant = t12410_inputs()
-    base = t12410_failures(side, present, variant)
-    flip = next((s for s in LEG_SIDES if s != side), "inboard")
-    got = [b for b in t12410_failures(flip, present, variant) if b not in base]
-    assert any(b.startswith(f"{SEAT_ANGLES[0]} {CONTROL_POSE}") for b in got), f"T12.4-10 did not fire on a flipped key: {got}"
+# ---------------------------------------------------------------- T12.4-12 base anchors (item 9, R2-7)
+
+def _ev(v, P):
+    return float(v) if num(v) else C.eval_expr(v, P, {})
+
+
+def slot_hit(xy, row, P):
+    """True if bolt xy lies on a top-face slot line of base_member row: lines parallel to `ends` at
+    +-profile.slot_pitch / 2, within TOL_BASE, between the ends."""
+    (x1, y1), (x2, y2) = [[_ev(c, P) for c in e] for e in row["ends"]]
+    L_ = math.hypot(x2 - x1, y2 - y1)
+    ux, uy = (x2 - x1) / L_, (y2 - y1) / L_
+    a = (xy[0] - x1) * ux + (xy[1] - y1) * uy
+    n = -(xy[0] - x1) * uy + (xy[1] - y1) * ux
+    h = P.get("profile.slot_pitch") / 2
+    return -TOL_BASE <= a <= L_ + TOL_BASE and min(abs(n - h), abs(n + h)) <= TOL_BASE
+
+
+def t12412_failures(rows, st, P, t3):
+    """Every column (count = len(jackscrew.angle)): one live column_foot row (field `col`); each bolt of its `bolts`
+    overlay key ([[x, y], ...] world) on a slot line of a base_member row (`ends`). One stand_node row: solid centre
+    within its `tol` of (0, 0) at every pose, declared C to a base_member and clash C ok. base_bracket rows: printed,
+    clean in T12.4-3 (t3: T12.4-3 failures)."""
+    bad, live = [], [d for d in rows if d["id"] not in DELETE]
+    members = [d for d in live if d.get("role") == "base_member"]
+    ncol = len(P.get("jackscrew.angle"))
+    feet = {}
+    for d in live:
+        if d.get("role") == "column_foot":
+            feet.setdefault(d.get("col"), []).append(d)
+    if sorted(feet) != sorted(COLS) or len(COLS) != ncol:
+        bad.append(f"column_foot cols {sorted(map(str, feet))}, want one per column ({ncol}: {sorted(COLS)})")
+    if not members:
+        bad.append("no base_member row")
+    for d in members:
+        at = [p for p in POSES if d["id"] in st["present"][p]]
+        if at != list(POSES):
+            bad.append(f"{d['id']}: base_member solid at {at}, want every pose")
+    for x in COLS:
+        for f in feet.get(x) or []:
+            k = f.get("bolts")
+            pts = P.get(k) if k and P.has(k) else None
+            if not pts:
+                bad.append(f"{f['id']}: bolts key {k!r} not in the layer")
+                continue
+            for j, xy in enumerate(pts):
+                xy = [_ev(c, P) for c in xy]
+                if not any(slot_hit(xy, m, P) for m in members):
+                    bad.append(f"{f['id']} bolt {j} ({xy[0]:.2f}, {xy[1]:.2f}): on no base_member slot line")
+        if len(feet.get(x) or []) > 1:
+            bad.append(f"column {x}: {len(feet[x])} column_foot rows, want one")
+    nodes = [d for d in live if d.get("role") == "stand_node"]
+    if not nodes:
+        bad.append("no stand_node row under the drill axis")
+    mids = {d["id"] for d in members}
+    for d in nodes:
+        i, tol = d["id"], _ev(d.get("tol"), P) if d.get("tol") is not None else None
+        if tol is None:
+            bad.append(f"{i}: no tol")
+            continue
+        cs = [nb["id"] for nb in d.get("neighbours") or [] if nb.get("id") in mids and nb.get("class") == "C"]
+        if not cs:
+            bad.append(f"{i}: no declared C contact to a base_member")
+        for p in POSES:
+            sol = st["present"][p].get(i)
+            if sol is None:
+                bad.append(f"{i} {p}: no solid")
+                continue
+            b = sol["bbox"]
+            cx, cy = (b[0] + b[3]) / 2, (b[1] + b[4]) / 2
+            if math.hypot(cx, cy) > tol + TOL:
+                bad.append(f"{i} {p}: centre ({cx:.2f}, {cy:.2f}), want within {tol:g} of the drill axis")
+            if cs and not any((r := st["clash"][p].get(tuple(sorted((i, m))))) and r["class"] == "C"
+                              and r["verdict"] == "ok" for m in cs):
+                bad.append(f"{i} {p}: no C ok contact to {cs}")
+    for d in live:
+        if d.get("role") == "base_bracket":
+            if d.get("printed") is not True:
+                bad.append(f"{d['id']}: base_bracket not printed: true")
+            bad += [b for b in t3 if b.startswith(d["id"] + ":") or b.startswith(d["id"] + " ")]
+    return bad
+
+
+def t12412_inputs():
+    need(DESIGN14), need(OVL14)
+    rows, present = design_rows(), present_all()
+    return rows, build_state(OUT), player(), t1243_failures(rows, present, overlay14())
+
+
+def test_t12412_base_anchors():
+    bad = t12412_failures(*t12412_inputs())
+    assert not bad, f"T12.4-12: {len(bad)}: {bad[:10]}"
+
+
+def shift_foot(rows, P, x, dr):
+    """Copy of (rows, P) with column x's foot bolts moved dr along the column radial (jackscrew.angle)."""
+    f = next((d for d in rows if d.get("role") == "column_foot" and d.get("col") == x), None)
+    assert f and P.has(f.get("bolts") or ""), f"column {x}: no column_foot row with a bolts key"
+    th = math.radians(col_theta(x, P))
+    P2 = layered({})
+    P2.leaves = dict(P.leaves)
+    P2.leaves[f["bolts"]] = {**P.leaves[f["bolts"]], "value": [[_ev(a, P) + dr * math.cos(th), _ev(b, P) + dr * math.sin(th)]
+                                                               for a, b in P.get(f["bolts"])]}
+    return f["id"], P2
+
+
+def test_control_foot_shift_out():
+    """In-test: column c foot bolts moved 16 mm outward; T12.4-12 must fire on foot c."""
+    rows, st, P, t3 = t12412_inputs()
+    base = t12412_failures(rows, st, P, t3)
+    fid, P2 = shift_foot(rows, P, "c", 16.0)
+    got = [b for b in t12412_failures(rows, st, P2, t3) if b not in base]
+    assert any(b.startswith(f"{fid} bolt") for b in got), f"T12.4-12 did not fire on a shifted {fid}: {got}"
+
+
+def test_control_drop_stand_node():
+    """In-test: stand_node rows removed; T12.4-12 must fire."""
+    rows, st, P, t3 = t12412_inputs()
+    base = t12412_failures(rows, st, P, t3)
+    got = [b for b in t12412_failures([d for d in rows if d.get("role") != "stand_node"], st, P, t3) if b not in base]
+    assert "no stand_node row under the drill axis" in got, f"T12.4-12 did not fire on a dropped stand node: {got}"
+
+
+# ---------------------------------------------------------------- T12.4-13 bracket compliance (item 10, R2-8)
+
+def t12413_failures(md):
+    """`## Brackets (R2-8)`: | Bracket | Governing term | Share (%) | Section property | Tag |, one row per role
+    top_bracket, bottom_bracket. Term named, share a number in (0, 100], tag from STATUSES; bottom: a tag other than
+    ASSUMED and a number in the section-property cell."""
+    sec = md_section(md, BRACKETS_HEAD)
+    if sec is None:
+        return [f"MISSING '{BRACKETS_HEAD}' in {LAYOUT_MD.name}"]
+    rows, bad = {(ticks(r[0]) or [r[0]])[0]: r for r in md_rows(sec)}, []
+    for role in ("top_bracket", "bottom_bracket"):
+        r = rows.get(role)
+        if r is None or len(r) < 5:
+            bad.append(f"{role}: no 5-cell row under '{BRACKETS_HEAD}'")
+            continue
+        sh = re.search(r"[0-9.]+", r[2])
+        tags = set(re.findall(r"[A-Z]{6,}", r[4])) & set(STATUSES)
+        if not r[1].strip():
+            bad.append(f"{role}: no governing term")
+        if not sh or not 0 < float(sh.group()) <= 100:
+            bad.append(f"{role}: share {r[2]!r}")
+        if not tags:
+            bad.append(f"{role}: tag {r[4]!r}")
+        if role == "bottom_bracket" and (tags <= {"ASSUMED"} or not re.search(r"\d", r[3])):
+            bad.append(f"{role}: governing term ASSUMED-only or no computed section property ({r[3]!r}, {r[4]!r})")
+    return bad
+
+
+def test_t12413_bracket_compliance():
+    bad = t12413_failures(text(LAYOUT_MD))
+    assert not bad, f"T12.4-13: {len(bad)}: {bad[:10]}"
+
+
+def test_control_bracket_assumed():
+    """In-test: bottom_bracket row tag set to ASSUMED, property cell emptied; T12.4-13 must fire on it."""
+    md = text(LAYOUT_MD)
+    base = t12413_failures(md)
+    sec = md_section(md, BRACKETS_HEAD)
+    if sec is None:
+        pytest.fail(f"MISSING '{BRACKETS_HEAD}' in {LAYOUT_MD.name}", pytrace=False)
+    bad_sec = "\n".join(re.sub(r"^(\|\s*`?bottom_bracket`?\s*\|[^|]*\|[^|]*\|)[^|]*\|[^|]*\|", r"\1 | ASSUMED |", ln)
+                        for ln in sec.splitlines())
+    got = [b for b in t12413_failures(md.replace(sec, bad_sec)) if b not in base]
+    assert any(b.startswith("bottom_bracket: governing") for b in got), f"T12.4-13 did not fire: {got}"
