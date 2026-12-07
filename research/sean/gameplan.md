@@ -912,6 +912,7 @@ Human gate: Sean, then pushed for Quinn.
 | 8.1 | 2026-12-07 | Block-out r2 RELEASED by Sean (Design Note 56): web strips 1370 / 2140; 12-04 sheet superseded. Step 8.1 complete. Next: 8.2 freeze and restatement. |
 | 8.2 | 2026-12-07 | Systems Engineer re-check FIX 3 applied (b47dfd5): step82_check.py D82-1 to D82-4 pass, controls 17/17; step2_check.py pass. Sean (Design Note 57): batch 7 sent as drafted; R2-8 and R2-9 due moved to 8.4. Step 8.2 complete. Next: 8.3 params and tests on the 12.4 keys (N8, N9 rows wait on Quinn batch 7). |
 | 8.3 | 2026-12-07 | Gate 1 list: Engineer change list and step83_audit.py (A4-1 red 276 on an empty list, green on the list); Software Engineer RETURN FIX 11, fix pass, re-check SIGN; pytest in a D: venv (P-1, Sean); baseline 749 / 692 / 57 (Quinn 749 / 694 / 55; three Quinn tests red on out_run7/ and out_r1/ absent from the checkout). Waiting on Sean gate 1. |
+| 8.3 | 2026-12-07 | Gate 1 approved by Sean (Design Note 58): list, 63 keys signed, K-1 to K-3, D-3, D-4 as recommended; batch 8 skipped. Gate 2 execution opened. |
 
 ---
 
@@ -1227,6 +1228,8 @@ Status at the 1.2 close (Manager, 2026-11-25; `research/sean/cr_scratch/step1.2_
 **56. Block-out r2 released (Sean, 2026-12-07; sources research/sean/cr_scratch/step8.1_engineer_blockout.md, step8.1_loftsman_handcheck.md).** (a) Web strips: "Cut longer strips (Rec.)": inner 1370, outer 2140, trimmed after rolling (Loftsman FIX 1). (b) "Release r2 (Rec.)": docs/blockout/blockout_2026-12-07.md released for rough cut; docs/blockout/blockout_2026-12-04.md superseded; holes held to 8.5 and 8.6; shop release with tolerances at 8.7 (r3).
 
 **57. Step 8.2 closed (Sean, 2026-12-07; sources research/sean/cr_scratch/step8.2_engineer_freeze.md, step8.2_systems_engineer_review.md).** (a) "Send as drafted (Rec.)": research/sean/cr_scratch/step1_quinn_batch7.md goes to Quinn (B7-1 rails, B7-2 one-block stabilizer estimate, B7-3 N8 and N9 ICD authority, B7-5 "segments"); 8.3 runs on the keys N8 and N9 do not touch until Quinn answers. (b) "Due at 8.4 (Rec.)": the lift motor model (Q8, DN23-a, R2-7a, R2-8, R2-9) is due in the 8.4 work order; pull-out curve may follow at 8.6.
+
+**58. Step 8.3 gate 1 (Sean, 2026-12-07; sources research/sean/cr_scratch/step83_change_list.md, step8.3_engineer_list.md, step8.3_software_engineer_review.md).** (a) "Approve list (Rec.)": gate 2 runs in the order of change list section 2. (b) "Sign all 63 (Rec.)": the 63 keys of Quinn's Sean-owned table signed as listed: 57 live promoted at Quinn's values, 6 NO ROLE VOID (Quinn's plan count 61 and 2 corrected). (c) "Take all five (Rec.)": K-1 stabilizer stiffness values promoted ASSUMED, two-block exprs dropped; K-2 `material` leaves renamed `material_grade`; K-3 whole-mm saw cuts C 560, A/B 378 in the allocation table; D-3 test_P10_working_stroke_per_core_class carried expected red; D-4 `icd.mass_target` 40 kg kept, the question to Quinn rides the next batch. (d) Batch 8 skipped: t1234_layer_and_baseline, t1249_changes_from_r1 and t1249_layer_and_baseline carried expected red on Quinn's uncommitted out_run7/ and out_r1/. (e) pytest runs from the D: venv (P-1).
 
 ---
 
