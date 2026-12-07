@@ -750,6 +750,7 @@ Ruling: the params-duplicate literals are a defect under the open file's §5.5 t
 | 12.4 s5 | 2026-12-07 | Cross-review (b3f22bd): Topologist signs, edits T1/T3/T5. Loftsman withholds, L6: floor_base.py omits core moment F*L_c; ring path at core tip 0.0388 N/um low band at L_c 500 (req 0.143). Ruling: fix model, stiffen hub/base with printed CF-PC braces plus spare 30x30 stock; no anchors, welding or ballast as fix. 6b launched in background (log: build file `## Revision pass (6b)`). |
 | 12.4 s5 ruling | 2026-12-07 | Human: stiffness closed. L6 cancelled; 6b does edits L1-L5, T1/T3/T5, Y1-Y9, rebuild, single FCStd only. |
 | 12.4 plywood | 2026-12-07 | Human: base bolts to 3/4 in plywood, 3 ft x 3 ft (914.4 x 914.4 x 19.05), loose on floor. Added to 6b: M6 through-bolts into drop-in T-nuts, counterbored heads underneath, drilling template in DOCX. No stiffness rerun. |
+| 12.4 s7 | 2026-12-07 | Manager close: 12.3 CLOSE, 12.4 CLOSE pending human ACCEPTED line for frame stiffness (test_t1247). Sketch3d pytest 76/1; full suite 694 pass, 55 fail (54 pre-12.4, none read 12.4 files). Sean READY after acceptance: send Step12.4_3D_Handoff.docx and jig3d_start.FCStd. Inter-step gate open. |
 ---
 
 ## Design Notes
