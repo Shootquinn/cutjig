@@ -1,0 +1,1450 @@
+{
+ "bounds": {
+  "ring rim (r_base) vs inboard rail, g 10": 285.0,
+  "ring rim at the rail edge (t 7.5) vs rail, g 10": 284.87768486740947,
+  "nut housing (s_max r_j + 25) vs rail, g 10": 285.0,
+  "screw (r_j + 7) vs top-bracket flange face, g 10, flange t_f": 290.0,
+  "anchor s_max vs rail, T12.4-5 pure-s (only if the rail shares z with the anchor)": 288.0,
+  "nut housing vs top-bracket flange at any z (a = 0 possible)": 308.0
+ },
+ "R_min": 290.0,
+ "options": {
+  "a285": {
+   "R": 285.0,
+   "a": 55.7,
+   "flange_screw_gap": 5.0,
+   "note": "top-bracket flange face 5.0 from the screw"
+  },
+  "a290_2blk": {
+   "R": 290.0,
+   "a": 55.7,
+   "n_stab": 2,
+   "b_min": 233.24000000000012,
+   "T_up": 704.44,
+   "T_low": 721.7,
+   "T": 704.44,
+   "bracket_h": 273.9400000000001,
+   "rule": "motor"
+  },
+  "a290_1blk_pures": {
+   "R": 290.0,
+   "a": 55.7,
+   "n_stab": 1,
+   "b_min": 267.5400000000002,
+   "T_up": 704.44,
+   "T_low": 718.0999999999999,
+   "T": 704.44,
+   "bracket_h": 277.5400000000002,
+   "rule": "seatleg"
+  },
+  "a290_2blk_pures": {
+   "R": 290.0,
+   "a": 55.7,
+   "n_stab": 2,
+   "b_min": 298.24000000000024,
+   "T_up": 704.44,
+   "T_low": 656.6999999999999,
+   "T": 656.6999999999999,
+   "bracket_h": 338.9400000000002,
+   "rule": "seatleg"
+  },
+  "c298": {
+   "R": 298.0,
+   "flange_housing_gap": 0.0,
+   "note": "a = 0 puts the flange 0.0 from the nut housing; a >= 55.7 again"
+  },
+  "c308": {
+   "R": 308.0,
+   "a": 1.540000000000191,
+   "T_up": 758.5999999999999,
+   "T_low": 721.7,
+   "T": 721.7
+  },
+  "b274_1blk": {
+   "R": 274,
+   "a": 0.0,
+   "b_above": 300.0,
+   "n_stab": 1,
+   "T": 665.5999999999999,
+   "tangential_offset": 52.0
+  },
+  "b274_2blk": {
+   "R": 274,
+   "a": 0.0,
+   "b_above": 300.0,
+   "n_stab": 2,
+   "T": 634.9,
+   "tangential_offset": 52.0
+  },
+  "single_above_1blk": {
+   "R": 290.0,
+   "b_above": 300.0,
+   "T": 302.1400000000001
+  },
+  "single_above_2blk": {
+   "R": 290.0,
+   "b_above": 300.0,
+   "T": 271.44000000000005
+  }
+ },
+ "layout": {
+  "R": 290.0,
+  "a": 55.7,
+  "b": 235.0,
+  "n_lift": 1,
+  "n_stab": 2,
+  "stroke": 704.44,
+  "capture": 579.44,
+  "T_low_limit": 719.9400000000002,
+  "lower_margin": 15.500000000000114,
+  "b_min": 233.24000000000012,
+  "rail_up_z_S": [
+   1058.5,
+   1839.3400000000001
+  ],
+  "rail_up_len": 780.8400000000001,
+  "rail_low_z_S": [
+   90.50000000000009,
+   932.7400000000001
+  ],
+  "rail_low_len": 842.24,
+  "tips_z_S": {
+   "load": 1007.84,
+   "start": 882.84,
+   "capture_end": 303.4,
+   "park": 1007.84,
+   "top_stop": 1012.84
+  },
+  "tie_r_out": 326.0,
+  "column_outer": 320.0,
+  "base_frame_overhang_c": 16.0
+ },
+ "clearances": [
+  [
+   "carriage_c",
+   "frame_upper_c",
+   4.300000000000011,
+   "load"
+  ],
+  [
+   "frame_upper_c",
+   "stab_carriage_c",
+   4.300000000000011,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "camera",
+   9.999999999999945,
+   "load"
+  ],
+  [
+   "loadcell_clamp_low_c",
+   "rail_low_c",
+   10.0,
+   "load"
+  ],
+  [
+   "anchor_c",
+   "carriage_c",
+   10.0,
+   "capture_end"
+  ],
+  [
+   "screw_c",
+   "top_bracket_c",
+   10.0,
+   "load"
+  ],
+  [
+   "anchor_c",
+   "top_bracket_c",
+   10.0,
+   "capture_end"
+  ],
+  [
+   "nut_housing_c",
+   "top_bracket_c",
+   10.0,
+   "load"
+  ],
+  [
+   "descent_stop_c",
+   "top_bracket_c",
+   10.0,
+   "capture_end"
+  ],
+  [
+   "descent_stop_post_c",
+   "top_bracket_c",
+   10.0,
+   "capture_end"
+  ],
+  [
+   "carriage_c",
+   "nut_housing_c",
+   10.198039027185569,
+   "load"
+  ],
+  [
+   "loadcell_clamp_c",
+   "rail_low_c",
+   10.683520019169668,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "descent_arm_c",
+   10.758809259833441,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "loadcell_foot_c",
+   11.0,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "descent_stop_post_c",
+   12.800869321270454,
+   "load"
+  ],
+  [
+   "anchor_c",
+   "rail_c",
+   13.0,
+   "load"
+  ],
+  [
+   "rail_c",
+   "top_bracket_c",
+   13.0,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "rail_low_c",
+   13.0,
+   "load"
+  ],
+  [
+   "liftmotor_c",
+   "stab_carriage_c",
+   13.202181637895954,
+   "top_stop"
+  ],
+  [
+   "anchor_c",
+   "bottom_bracket_c",
+   14.0,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "bracket_anchor_c",
+   14.0,
+   "load"
+  ],
+  [
+   "loadcell_clamp_low_c",
+   "stab_carriage_c",
+   14.300000000000011,
+   "load"
+  ],
+  [
+   "nut_housing_c",
+   "rail_c",
+   15.0,
+   "load"
+  ],
+  [
+   "rail_c",
+   "ring",
+   15.0,
+   "start"
+  ],
+  [
+   "loadcell_seat_leg_c",
+   "stab_carriage_c",
+   15.423683088030607,
+   "load"
+  ],
+  [
+   "loadcell_clamp_c",
+   "stab_carriage_c",
+   16.769841978981145,
+   "top_stop"
+  ],
+  [
+   "bracket_anchor_c",
+   "top_bracket_c",
+   17.0,
+   "capture_end"
+  ],
+  [
+   "bracket_anchor_c",
+   "carriage_c",
+   17.46424919657299,
+   "capture_end"
+  ],
+  [
+   "carriage_c",
+   "ring",
+   19.1049731745428,
+   "load"
+  ],
+  [
+   "loadcell_seat_c",
+   "stab_carriage_c",
+   19.395556192076537,
+   "top_stop"
+  ],
+  [
+   "carriage_c",
+   "screw_c",
+   20.0,
+   "load"
+  ],
+  [
+   "liftmotor_c",
+   "rail_low_c",
+   20.166744903429468,
+   "load"
+  ],
+  [
+   "foot_plate_c",
+   "rail_low_c",
+   20.500000000000085,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "liftmotor_c",
+   21.0,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "coupling_sleeve_c",
+   21.0,
+   "load"
+  ],
+  [
+   "bracket_anchor_c",
+   "rail_c",
+   21.68524844220146,
+   "load"
+  ],
+  [
+   "loadcell_seat_leg_c",
+   "rail_low_c",
+   22.852789764052922,
+   "load"
+  ],
+  [
+   "stop_sleeve_c",
+   "top_bracket_c",
+   23.259406699226016,
+   "top_stop"
+  ],
+  [
+   "loadcell_seat_c",
+   "rail_low_c",
+   23.831651222691228,
+   "load"
+  ],
+  [
+   "foot_plate_c",
+   "stab_carriage_c",
+   25.49999999999997,
+   "capture_end"
+  ],
+  [
+   "bottom_bracket_c",
+   "loadcell_c",
+   27.0,
+   "load"
+  ],
+  [
+   "frame_upper_c",
+   "top_bracket_c",
+   28.0,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "frame_upper_c",
+   28.0,
+   "load"
+  ],
+  [
+   "descent_arm_c",
+   "top_bracket_c",
+   28.45999999999981,
+   "capture_end"
+  ],
+  [
+   "bottom_bracket_c",
+   "wingnut",
+   29.86,
+   "capture_end"
+  ],
+  [
+   "carriage_c",
+   "descent_arm_c",
+   31.288521857064257,
+   "capture_end"
+  ],
+  [
+   "bottom_bracket_c",
+   "loadcell_seat_leg_c",
+   32.0,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "coupling_c",
+   32.5,
+   "load"
+  ],
+  [
+   "descent_arm_c",
+   "rail_c",
+   32.50571642034657,
+   "load"
+  ],
+  [
+   "rail_c",
+   "screw_c",
+   33.0,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "screw_c",
+   35.0,
+   "load"
+  ],
+  [
+   "loadcell_c",
+   "stab_carriage_c",
+   35.12403165924995,
+   "top_stop"
+  ],
+  [
+   "bottom_bracket_c",
+   "foot_plate_c",
+   36.199999999999974,
+   "capture_end"
+  ],
+  [
+   "loadcell_c",
+   "rail_low_c",
+   36.28150493019818,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "screw_end_c",
+   38.0,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "loadcell_clamp_low_c",
+   38.0,
+   "load"
+  ],
+  [
+   "rail_c",
+   "stop_sleeve_c",
+   38.07886552931954,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "loadcell_seat_c",
+   39.09541661115777,
+   "top_stop"
+  ],
+  [
+   "coupling_sleeve_c",
+   "rail_c",
+   39.824615503479755,
+   "load"
+  ],
+  [
+   "coupling_sleeve_c",
+   "top_bracket_c",
+   40.0,
+   "capture_end"
+  ],
+  [
+   "carriage_c",
+   "stop_sleeve_c",
+   40.049968789001575,
+   "top_stop"
+  ],
+  [
+   "carriage_c",
+   "coupling_sleeve_c",
+   40.44749683231337,
+   "capture_end"
+  ],
+  [
+   "bracket_guide_c",
+   "top_bracket_c",
+   40.66725464055802,
+   "top_stop"
+  ],
+  [
+   "screw_end_c",
+   "top_bracket_c",
+   42.05948168962618,
+   "capture_end"
+  ],
+  [
+   "guide_c",
+   "top_bracket_c",
+   42.53029038226742,
+   "top_stop"
+  ],
+  [
+   "bottom_bracket_c",
+   "descent_stop_c",
+   42.53205679696479,
+   "top_stop"
+  ],
+  [
+   "coupling_c",
+   "top_bracket_c",
+   42.66438795998368,
+   "capture_end"
+  ],
+  [
+   "bottom_bracket_c",
+   "loadcell_clamp_c",
+   42.692992399221595,
+   "top_stop"
+  ],
+  [
+   "carriage_c",
+   "coupling_c",
+   45.5,
+   "capture_end"
+  ],
+  [
+   "carriage_c",
+   "screw_end_c",
+   46.14108798023731,
+   "capture_end"
+  ],
+  [
+   "coupling_c",
+   "rail_c",
+   47.95049530505394,
+   "load"
+  ],
+  [
+   "rail_c",
+   "screw_end_c",
+   50.20956084253277,
+   "load"
+  ],
+  [
+   "bracket_guide_c",
+   "rail_c",
+   54.159999999999854,
+   "load"
+  ],
+  [
+   "guide_c",
+   "rail_c",
+   57.39604167536281,
+   "load"
+  ],
+  [
+   "coupling_sleeve_c",
+   "rail_low_c",
+   57.96255342891639,
+   "load"
+  ],
+  [
+   "bracket_guide_c",
+   "carriage_c",
+   59.159999999999854,
+   "top_stop"
+  ],
+  [
+   "carriage_c",
+   "guide_c",
+   59.46348123007921,
+   "top_stop"
+  ],
+  [
+   "loadcell_foot_c",
+   "top_bracket_c",
+   60.0,
+   "capture_end"
+  ],
+  [
+   "coupling_sleeve_c",
+   "stab_carriage_c",
+   60.060449548767,
+   "top_stop"
+  ],
+  [
+   "loadcell_foot_c",
+   "rail_c",
+   60.21835268421082,
+   "load"
+  ],
+  [
+   "carriage_c",
+   "loadcell_foot_c",
+   60.59702963017247,
+   "capture_end"
+  ],
+  [
+   "carriage_c",
+   "descent_stop_post_c",
+   60.635199515984894,
+   "capture_end"
+  ],
+  [
+   "carriage_c",
+   "descent_stop_c",
+   61.03791788997471,
+   "capture_end"
+  ],
+  [
+   "bracket_anchor_c",
+   "rail_low_c",
+   63.387913674453635,
+   "load"
+  ],
+  [
+   "loadcell_foot_c",
+   "rail_low_c",
+   65.52119962271742,
+   "load"
+  ],
+  [
+   "bracket_anchor_c",
+   "stab_carriage_c",
+   65.88154217988513,
+   "top_stop"
+  ],
+  [
+   "loadcell_foot_c",
+   "stab_carriage_c",
+   66.30518531759024,
+   "top_stop"
+  ],
+  [
+   "loadcell_c",
+   "rail_c",
+   69.46401946331642,
+   "load"
+  ],
+  [
+   "loadcell_c",
+   "top_bracket_c",
+   70.0,
+   "capture_end"
+  ],
+  [
+   "carriage_c",
+   "loadcell_c",
+   71.58910531638178,
+   "capture_end"
+  ],
+  [
+   "liftmotor_c",
+   "rail_c",
+   73.49829930005184,
+   "load"
+  ],
+  [
+   "coupling_c",
+   "rail_low_c",
+   75.2209252801372,
+   "load"
+  ],
+  [
+   "descent_stop_c",
+   "rail_c",
+   75.61041148813727,
+   "load"
+  ],
+  [
+   "descent_stop_post_c",
+   "rail_c",
+   75.61041148813727,
+   "load"
+  ],
+  [
+   "coupling_c",
+   "stab_carriage_c",
+   75.8075695428892,
+   "top_stop"
+  ],
+  [
+   "liftmotor_c",
+   "top_bracket_c",
+   76.0,
+   "capture_end"
+  ],
+  [
+   "carriage_c",
+   "liftmotor_c",
+   76.23647421018367,
+   "capture_end"
+  ],
+  [
+   "drill_bevel",
+   "rail_c",
+   76.68,
+   "start"
+  ],
+  [
+   "camera",
+   "rail_c",
+   80.0,
+   "load"
+  ],
+  [
+   "rail_c",
+   "stabilizer_ring",
+   80.0,
+   "load"
+  ],
+  [
+   "camera",
+   "rail_low_c",
+   80.0,
+   "start"
+  ],
+  [
+   "rail_low_c",
+   "stabilizer_ring",
+   80.0,
+   "capture_end"
+  ],
+  [
+   "drill_bevel",
+   "top_bracket_c",
+   81.39474629036027,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "rail_c",
+   82.31200155505877,
+   "top_stop"
+  ],
+  [
+   "descent_arm_c",
+   "rail_low_c",
+   85.32022034664473,
+   "load"
+  ],
+  [
+   "rail_low_c",
+   "screw_end_c",
+   87.50804305890962,
+   "load"
+  ],
+  [
+   "screw_end_c",
+   "stab_carriage_c",
+   87.82515357231081,
+   "top_stop"
+  ],
+  [
+   "descent_arm_c",
+   "stab_carriage_c",
+   88.26261949432507,
+   "top_stop"
+  ],
+  [
+   "anchor_c",
+   "rail_low_c",
+   91.54986400863727,
+   "load"
+  ],
+  [
+   "anchor_c",
+   "stab_carriage_c",
+   95.75999999999988,
+   "top_stop"
+  ],
+  [
+   "rail_low_c",
+   "screw_c",
+   96.57317225813792,
+   "load"
+  ],
+  [
+   "screw_c",
+   "stab_carriage_c",
+   97.826262322548,
+   "top_stop"
+  ],
+  [
+   "loadcell_seat_c",
+   "rail_c",
+   101.60339561254831,
+   "load"
+  ],
+  [
+   "carriage_c",
+   "loadcell_seat_c",
+   105.13748142313473,
+   "capture_end"
+  ],
+  [
+   "loadcell_clamp_c",
+   "rail_c",
+   106.47065323364932,
+   "load"
+  ],
+  [
+   "loadcell_seat_c",
+   "top_bracket_c",
+   108.81176406988355,
+   "capture_end"
+  ],
+  [
+   "carriage_c",
+   "loadcell_clamp_c",
+   111.91733556513933,
+   "capture_end"
+  ],
+  [
+   "carriage_c",
+   "drill_bevel",
+   115.61743986094832,
+   "load"
+  ],
+  [
+   "loadcell_clamp_c",
+   "top_bracket_c",
+   117.32433677630571,
+   "capture_end"
+  ],
+  [
+   "loadcell_seat_leg_c",
+   "rail_c",
+   121.1744610056096,
+   "load"
+  ],
+  [
+   "descent_stop_post_c",
+   "stab_carriage_c",
+   123.2473830162057,
+   "top_stop"
+  ],
+  [
+   "carriage_c",
+   "loadcell_seat_leg_c",
+   124.95555209753587,
+   "capture_end"
+  ],
+  [
+   "rail_c",
+   "rail_low_c",
+   125.75999999999988,
+   "load"
+  ],
+  [
+   "descent_stop_post_c",
+   "rail_low_c",
+   127.20937200303072,
+   "load"
+  ],
+  [
+   "loadcell_seat_leg_c",
+   "top_bracket_c",
+   128.06248474865697,
+   "capture_end"
+  ],
+  [
+   "rail_c",
+   "stab_carriage_c",
+   130.75999999999988,
+   "top_stop"
+  ],
+  [
+   "carriage_c",
+   "rail_low_c",
+   130.75999999999988,
+   "capture_end"
+  ],
+  [
+   "rail_low_c",
+   "top_bracket_c",
+   131.40463309944582,
+   "capture_end"
+  ],
+  [
+   "stab_carriage_c",
+   "wingnut",
+   136.86,
+   "capture_end"
+  ],
+  [
+   "camera",
+   "stab_carriage_c",
+   149.4588906689729,
+   "capture_end"
+  ],
+  [
+   "rail_low_c",
+   "wingnut",
+   149.86,
+   "load"
+  ],
+  [
+   "loadcell_clamp_low_c",
+   "rail_c",
+   166.30093204789924,
+   "load"
+  ],
+  [
+   "carriage_c",
+   "loadcell_clamp_low_c",
+   171.59688225605964,
+   "capture_end"
+  ],
+  [
+   "loadcell_clamp_low_c",
+   "top_bracket_c",
+   175.17134468856486,
+   "capture_end"
+  ],
+  [
+   "stab_carriage_c",
+   "stabilizer_ring",
+   176.78789551323925,
+   "capture_end"
+  ],
+  [
+   "nut_housing_c",
+   "rail_low_c",
+   202.71572607965072,
+   "capture_end"
+  ],
+  [
+   "rail_low_c",
+   "ring",
+   211.6921009390761,
+   "capture_end"
+  ],
+  [
+   "descent_stop_c",
+   "stab_carriage_c",
+   212.97401959005066,
+   "top_stop"
+  ],
+  [
+   "descent_stop_c",
+   "rail_low_c",
+   213.02966912006747,
+   "load"
+  ],
+  [
+   "drill_bevel",
+   "rail_low_c",
+   298.6710866488418,
+   "capture_end"
+  ],
+  [
+   "stabilizer_ring",
+   "top_bracket_c",
+   664.0508715452453,
+   "load"
+  ],
+  [
+   "carriage_c",
+   "stabilizer_ring",
+   664.9838795038568,
+   "load"
+  ],
+  [
+   "camera",
+   "top_bracket_c",
+   683.9792102103688,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "top_bracket_c",
+   684.1487849875931,
+   "load"
+  ],
+  [
+   "camera",
+   "carriage_c",
+   684.8850706505434,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "carriage_c",
+   685.1303233692112,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "nut_housing_c",
+   753.3784773392654,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "ring",
+   762.0,
+   "load"
+  ],
+  [
+   "bottom_bracket_c",
+   "stop_sleeve_c",
+   783.3639831636568,
+   "top_stop"
+  ],
+  [
+   "bottom_bracket_c",
+   "guide_c",
+   802.6442642286463,
+   "top_stop"
+  ],
+  [
+   "bottom_bracket_c",
+   "bracket_guide_c",
+   804.6301421149967,
+   "top_stop"
+  ],
+  [
+   "bottom_bracket_c",
+   "drill_bevel",
+   839.5,
+   "load"
+  ],
+  [
+   "carriage_c",
+   "stab_carriage_c",
+   845.1999999999999,
+   "load"
+  ],
+  [
+   "stab_carriage_c",
+   "top_bracket_c",
+   845.1999999999999,
+   "load"
+  ],
+  [
+   "rail_c",
+   "wingnut",
+   870.4079086020737,
+   "load"
+  ],
+  [
+   "top_bracket_c",
+   "wingnut",
+   871.69058005409,
+   "capture_end"
+  ],
+  [
+   "carriage_c",
+   "wingnut",
+   873.2019625235824,
+   "capture_end"
+  ],
+  [
+   "nut_housing_c",
+   "stab_carriage_c",
+   916.602181974274,
+   "load"
+  ],
+  [
+   "ring",
+   "stab_carriage_c",
+   925.6021607580657,
+   "load"
+  ],
+  [
+   "rail_low_c",
+   "stop_sleeve_c",
+   941.7194699059801,
+   "load"
+  ],
+  [
+   "stab_carriage_c",
+   "stop_sleeve_c",
+   946.602112822489,
+   "top_stop"
+  ],
+  [
+   "bracket_guide_c",
+   "rail_low_c",
+   960.7599999999999,
+   "load"
+  ],
+  [
+   "guide_c",
+   "rail_low_c",
+   960.947853736091,
+   "load"
+  ],
+  [
+   "bracket_guide_c",
+   "stab_carriage_c",
+   965.7599999999999,
+   "top_stop"
+  ],
+  [
+   "guide_c",
+   "stab_carriage_c",
+   965.7786379911288,
+   "top_stop"
+  ],
+  [
+   "foot_plate_c",
+   "rail_c",
+   988.5,
+   "load"
+  ],
+  [
+   "carriage_c",
+   "foot_plate_c",
+   993.5,
+   "capture_end"
+  ],
+  [
+   "foot_plate_c",
+   "top_bracket_c",
+   993.5,
+   "capture_end"
+  ],
+  [
+   "drill_bevel",
+   "stab_carriage_c",
+   1005.1192727233918,
+   "load"
+  ]
+ ],
+ "below_gmin": [],
+ "t1245": {
+  "rail_c/screw_c": {
+   "pure_s_ok": true,
+   "s_max": 212.0,
+   "phys": 33.0,
+   "pose": "load"
+  },
+  "rail_low_c/loadcell_clamp_low_c": {
+   "pure_s_ok": false,
+   "s_max": 286.0,
+   "phys": 10.0,
+   "pose": "load"
+  },
+  "rail_low_c/loadcell_seat_leg_c": {
+   "pure_s_ok": false,
+   "s_max": 288.0,
+   "phys": 22.852789764052922,
+   "pose": "load"
+  },
+  "rail_c/nut_housing_c": {
+   "pure_s_ok": true,
+   "s_max": 230.0,
+   "phys": 15.0,
+   "pose": "start"
+  }
+ },
+ "bracket_bbox": {
+  "top_bracket": [
+   42.0,
+   80.4,
+   119.39669686366426
+  ],
+  "bottom_bracket": [
+   107.0,
+   119.39669686366426,
+   275.7
+  ]
+ },
+ "terms_stab": {
+  "carriage yaw couple, two blocks: (2 k_theta + k_radial p^2 / 2) / b^2": 9723.784517881395,
+  "printed flange on two blocks, twist: printed.k_rot_flange_twist_2blk / b^2": 2503.3952014486194,
+  "body box bending in t: 3 E_xy f1h I_t / b^3": 799.326021330064,
+  "crank torsion (closed box): G J / L / b^2": 640.7779790972758,
+  "stabilizer foot, through-bolts: E_z f1h I_foot / t_f / b^2": 10785.337293178267,
+  "rail mounting": 40000.0,
+  "carriage lateral": 200000.0
+ },
+ "terms_ring": {
+  "carriage yaw, one block: k_theta / a^2": 25785.739841224306,
+  "printed flange on one block, twist: printed.k_rot_flange_twist / a^2": 4302.9953360043055,
+  "radial-flexure blades (2), shear and bending in t": 4955.833714673128,
+  "ring feet, through-bolts: printed.k_rot_through / a^2": 41515.041144371135,
+  "rail mounting": 40000.0,
+  "carriage lateral": 200000.0
+ },
+ "bracket_k": {
+  "stab": [
+   290.97905143249596,
+   170.25816796779586,
+   445.1531097151512
+  ],
+  "ring": [
+   1897.3624415677361,
+   971.7445112330712,
+   2843.4240756656222
+  ]
+ },
+ "stiffness": {
+  "stab": {
+   "by_pose_N_per_mm": {
+    "load": 297.5,
+    "start": 321.6,
+    "capture_end": 428.3,
+    "park": 297.5,
+    "top_stop": 296.6
+   },
+   "worst_pose": "top_stop",
+   "k_N_per_um": 0.29656987632216675,
+   "lo": 0.1842903884060521,
+   "hi": 0.38783995329007664,
+   "bracket_N_per_mm": 290.97905143249596,
+   "three_brackets_N_per_mm": 436.468577148744,
+   "frame_rigid_brackets_N_per_mm": 925.2675785661852,
+   "frame_rigid_R274_N_per_mm": 925.2673505898296,
+   "frame_equiv_N_per_mm": 925.2654326216881,
+   "drift_um_100N": 337.18866271963856,
+   "drift_lo_hi_um": [
+    257.83831488141476,
+    542.6218961548187
+   ]
+  },
+  "ring": {
+   "by_pose_N_per_mm": {
+    "load": 344.1,
+    "start": 374.2,
+    "capture_end": 688.2,
+    "park": 344.1,
+    "top_stop": 343.1
+   },
+   "worst_pose": "top_stop",
+   "k_N_per_um": 0.34307401278126165,
+   "lo": 0.2551199925443173,
+   "hi": 0.3574094734380972,
+   "bracket_N_per_mm": 1897.3624415677361,
+   "three_brackets_N_per_mm": 2846.0436623516043,
+   "frame_rigid_brackets_N_per_mm": 390.09647061794976,
+   "frame_rigid_R274_N_per_mm": 390.09622984854354,
+   "frame_equiv_N_per_mm": 390.0980660957082,
+   "drift_um_100N": 291.4822932501109,
+   "drift_lo_hi_um": [
+    279.7911287522709,
+    391.9724165977657
+   ]
+  }
+ },
+ "bases": {
+  "single (stabilizer.stiffness_min)": 0.143,
+  "split ring (stabilizer.stiffness_min_ring at R)": 0.08915618403424501
+ },
+ "checks": {
+  "stabilizer-to-frame vs single (stabilizer.stiffness_min)": {
+   "k": 0.29656987632216675,
+   "min": 0.143,
+   "pass": true,
+   "lo_pass": true
+  },
+  "stabilizer-to-frame vs split ring (stabilizer.stiffness_min_ring at R)": {
+   "k": 0.29656987632216675,
+   "min": 0.08915618403424501,
+   "pass": true,
+   "lo_pass": true
+  },
+  "ring-to-frame vs single (stabilizer.stiffness_min)": {
+   "k": 0.34307401278126165,
+   "min": 0.143,
+   "pass": true,
+   "lo_pass": true
+  },
+  "ring-to-frame vs split ring (stabilizer.stiffness_min_ring at R)": {
+   "k": 0.34307401278126165,
+   "min": 0.08915618403424501,
+   "pass": true,
+   "lo_pass": true
+  }
+ },
+ "need": {
+  "stab_0.143": 112.76048289531279,
+  "ring_0.143": 150.50473167601314,
+  "ring_split": 77.0461867176305
+ },
+ "long_term_bracket_k": {
+  "stab": 224.06981007471833,
+  "ring": 1493.8929754964042
+ },
+ "expr_k": {
+  "stab": 0.29657,
+  "ring": 0.343076
+ },
+ "sean": [
+  [
+   "descent.arm_z",
+   "(absent)",
+   955.04
+  ],
+  [
+   "frame_upper.radius",
+   274,
+   290.0
+  ],
+  [
+   "frame_upper.tie_plate_r_out",
+   310,
+   326.0
+  ],
+  [
+   "guide.k_frame_ring",
+   391.45,
+   390.1
+  ],
+  [
+   "guide.k_frame_stab",
+   534.87,
+   925.27
+  ],
+  [
+   "guide.k_lift_yaw",
+   "(absent)",
+   25785.739841
+  ],
+  [
+   "guide.k_ring_ear",
+   5048.22791,
+   2457.6
+  ],
+  [
+   "guide.k_stab_couple",
+   "(absent)",
+   9723.784518
+  ],
+  [
+   "guide.k_stab_ear",
+   13886.278269,
+   10882.024347
+  ],
+  [
+   "guide.lift_block_count",
+   "(absent)",
+   1
+  ],
+  [
+   "guide.rail_face",
+   "(absent)",
+   "inboard"
+  ],
+  [
+   "guide.rail_length",
+   850.0,
+   780.84
+  ],
+  [
+   "guide.rail_length_low",
+   "(absent)",
+   842.24
+  ],
+  [
+   "guide.ring_bracket_offset",
+   0.0,
+   55.7
+  ],
+  [
+   "guide.stab_hang_offset",
+   "(absent)",
+   235.0
+  ],
+  [
+   "guide.stack_clear",
+   "(absent)",
+   10.0
+  ],
+  [
+   "guide.stiffness_ring_frame",
+   0.368551,
+   0.343076
+  ],
+  [
+   "guide.stiffness_stabilizer_frame",
+   0.152047,
+   0.29657
+  ],
+  [
+   "guide.stroke",
+   600.0,
+   704.44
+  ],
+  [
+   "guide.type",
+   "profile rail on the side face of each frame member (jackscrew.angle), rail on the member face away from the operator sector (guide.rail_side); carriage on a ring ear through a radial flexure (tangential constraint only); column tops welded into the S355 box tie ring (frame_upper.top_tie_z)",
+   "HGR15 profile rail on the inboard face of each column (R2-1), two runs per column: upper run carries the lift ring carriage (one HGH15CA under a printed top bracket below the ring), lower run carries the stabilizer carriage (two HGH15CA under a printed bottom bracket hung below the stabilizer); the lift stack (anchor, motor, load cell) sits between the runs; column tops in the box tie ring"
+  ],
+  [
+   "jackscrew.placement",
+   "(absent)",
+   "inboard"
+  ],
+  [
+   "jackscrew.placement_reason",
+   "(absent)",
+   "inboard holds at R 290: screw s_max 212 + g 10 + printed flange 10 <= block face 232; anchor s_max 233 + g <= rail s_min 245; nut housing s_max 230 + g <= 245; the lift stack sits in z between the two rail runs"
+  ],
+  [
+   "ring.ear_s_out",
+   291.0,
+   307.0
+  ],
+  [
+   "ring.ear_theta_offset",
+   11.95,
+   11.309932
+  ]
+ ],
+ "seat": {
+  "inboard": {
+   "horizontal_leg_x": [
+    52.0,
+    82.0
+   ],
+   "bearing_y_half": 60.794736614282655,
+   "bearing_area_each_mm2": 2363.2
+  },
+  "outboard": {
+   "vertical_leg_x": [
+    79.0,
+    82.0
+   ],
+   "rim_overlap_x": 1.0,
+   "contact_y_half": 12.609520212918492,
+   "contact_area_each_mm2": 16.8,
+   "z_S": 48
+  }
+ },
+ "tips_layer": {
+  "load": 1007.84,
+  "start": 882.84,
+  "capture_end": 303.4,
+  "park": 1007.84
+ },
+ "printed_source": "3b printed_keys.yaml",
+ "radial_k": {
+  "bottom_body": 114.80701755636915,
+  "top_blades": 1150.3420521802263
+ }
+}

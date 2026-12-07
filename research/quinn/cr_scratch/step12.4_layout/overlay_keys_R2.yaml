@@ -1,0 +1,490 @@
+# Step 12.4 candidate overlay keys (The Engineer, 3a, 2026-12-06). Layer: params + proposed + proposed_overlay_12.3.yaml + this. Script: research/quinn/cr_scratch/step12.4_layout/r2_layout.py
+frame_upper:
+  radius:
+    value: 290.0
+    unit: mm
+    source: 'R2-6: inboard rail with the top-bracket flange in front of the jack screw: r_j 205 + screw 7 + g 10 + printed flange 10 + profile.width / 2 30 + guide.carriage_height 28 = 290; ring rim / nut
+      housing alone give 285 (research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) section 1)'
+    status: DECLARED
+  tie_plate_r_out:
+    value: 326.0
+    unit: mm
+    source: 'box tie ring outer radius: column outer face + 6 (R1 clearance 310 - 304 kept); Sean re-draws the box'
+    status: DERIVED
+    expr: frame_upper.radius + profile.width / 2 + 6
+guide:
+  type:
+    value: 'HGR15 profile rail on the inboard face of each column (R2-1), two runs per column: upper run carries the lift ring carriage (one HGH15CA under a printed top bracket below the ring), lower run
+      carries the stabilizer carriage (two HGH15CA under a printed bottom bracket hung below the stabilizer); the lift stack (anchor, motor, load cell) sits between the runs; column tops in the box tie
+      ring'
+    unit: ''
+    source: Detail 12.4 R2-1, R2-2; research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) section 2
+    status: DECLARED
+  rail_face:
+    value: inboard
+    unit: ''
+    source: 'R2-1 (human, 2026-12-06): rails on the face toward the drill axis'
+    status: DECLARED
+  stack_clear:
+    value: 10.0
+    unit: mm
+    source: g_min between the lift carriage / top bracket and the anchor at capture_end, and the flange and the nut housing (S6 neighbour g_min)
+    status: DECLARED
+  ring_bracket_offset:
+    value: 55.7
+    unit: mm
+    source: 'a: lift carriage centre below the ring mid-plane; block and printed flange held g below the nut housing (they overlap it in s at R 290)'
+    status: DERIVED
+    expr: ring.nut_housing_height / 2 + guide.stack_clear + guide.carriage_length / 2
+  stroke:
+    value: 704.44
+    unit: mm
+    source: 'geometric limit: lift carriage bottom at capture_end = anchor top + guide.stack_clear (limit pair carriage_* / anchor_*, G 10); reported against the 650 capture target'
+    status: DERIVED
+    expr: upper.park_z + ring.position_above_tip + ring.thickness / 2 - guide.ring_bracket_offset - guide.carriage_length / 2 - jackscrew.anchor_z - jackscrew.anchor_allowance - guide.stack_clear
+  lift_block_count:
+    value: 1
+    unit: ''
+    source: 'one HGH15CA per lift carriage (3b: one block holds at a <= 150)'
+    status: DECLARED
+  stab_hang_offset:
+    value: 235.0
+    unit: mm
+    source: 'b: stabilizer carriage pair centre below the stabilizer mid-plane (bottom bracket hangs down); >= 233.24 (flange top g below the lift motor at top_stop); capture_end carriage bottom 25.50 above
+      the foot plate'
+    status: DECLARED
+  rail_length:
+    value: 780.84
+    unit: mm
+    source: 'upper run (lift carriage): stroke + top-stop overtravel + one block + two end margins; cut from a 1200 kit rail'
+    status: DERIVED
+    expr: guide.stroke + jackscrew.top_stop_overtravel + guide.lift_block_count * guide.carriage_length + 2 * guide.rail_end_margin
+  rail_length_low:
+    value: 842.24
+    unit: mm
+    source: 'lower run (stabilizer carriage): stroke + overtravel + two-block span + two end margins; cut from a 1200 kit rail'
+    status: DERIVED
+    expr: guide.stroke + jackscrew.top_stop_overtravel + guide.stab_carriage_span + 2 * guide.rail_end_margin
+  k_lift_yaw:
+    value: 25785.739841
+    unit: N/mm
+    source: one HGH15CA in yaw (MY) under the moment F a, guide.carriage_ktheta taken for yaw (ASSUMED, MP and MY ratings equal); band x0.7 to x1.3
+    status: DERIVED
+    expr: guide.carriage_ktheta * 1000 / (guide.ring_bracket_offset * guide.ring_bracket_offset)
+  k_stab_couple:
+    value: 9723.784518
+    unit: N/mm
+    source: two HGH15CA end to end resist F b as a couple at pitch p plus two yaw springs; band x0.7 to x1.3
+    status: DERIVED
+    expr: (guide.stab_block_count * guide.carriage_ktheta * 1000 + (guide.stab_block_count - 1) * guide.k_carriage_radial * guide.stab_block_pitch * guide.stab_block_pitch / 2) / (guide.stab_hang_offset
+      * guide.stab_hang_offset)
+  k_frame_stab:
+    value: 925.27
+    unit: N/mm
+    source: 'frame FE (r1_layout.py frame_k, R and lever generalised; research/quinn/cr_scratch/step12.4_layout/r2_layout.py): series-equivalent of the frame at the stabilizer carriage, worst pose top_stop'
+    status: DERIVED
+  k_frame_ring:
+    value: 390.1
+    unit: N/mm
+    source: as k_frame_stab, lift carriage a below the ring, worst pose top_stop
+    status: DERIVED
+  stiffness_stabilizer_frame:
+    value: 0.29657
+    unit: N/um
+    source: stabilizer-to-frame at the roller plane, printed bottom bracket, worst pose top_stop, band 0.1843 to 0.3878 (research/quinn/cr_scratch/step12.4_engineer_layout.md Frame-path stiffness (R2))
+    status: DERIVED
+    expr: 1 / (1 / (guide.path_factor * 1 / (1 / guide.k_stab_couple + guide.stab_hang_offset * guide.stab_hang_offset / printed.k_rot_flange_twist_2blk + 1 / bottom_bracket.k_body + 1 / bottom_bracket.k_crank
+      + 1 / bottom_bracket.k_foot + 1 / guide.k_rail_mount + 1 / guide.k_carriage_radial)) + 1 / guide.k_frame_stab) / 1000
+  stiffness_ring_frame:
+    value: 0.343076
+    unit: N/um
+    source: ring-to-frame at the ring mid-plane, printed top bracket, worst pose top_stop, band 0.2551 to 0.3574 (research/quinn/cr_scratch/step12.4_engineer_layout.md Frame-path stiffness (R2))
+    status: DERIVED
+    expr: 1 / (1 / (guide.path_factor * 1 / (1 / guide.k_lift_yaw + guide.ring_bracket_offset * guide.ring_bracket_offset / printed.k_rot_flange_twist + 1 / top_bracket.k_blades + guide.ring_bracket_offset
+      * guide.ring_bracket_offset / printed.k_rot_through + 1 / guide.k_rail_mount + 1 / guide.k_carriage_radial)) + 1 / guide.k_frame_ring) / 1000
+  k_stab_ear:
+    value: 10882.024347
+    unit: N/mm
+    source: NO ROLE in R2 (ring ears and R1 drop brackets deleted); re-evaluated under the 12.4 layer (was 13886.278269); ear arm stab_bracket.ear_thickness x stab_bracket.tube, in-plane cantilever from
+      the ear-root centre to the post centre plane edge
+    status: DERIVED
+    expr: 3 * frame_upper.member_E * stab_bracket.ear_thickness * stab_bracket.tube * stab_bracket.tube * stab_bracket.tube / 12 / ((frame_upper.radius + stab_bracket.tube / 2 - (stab_bracket.ear_root_s[0]
+      + stab_bracket.ear_root_s[1]) / 2) * (frame_upper.radius + stab_bracket.tube / 2 - (stab_bracket.ear_root_s[0] + stab_bracket.ear_root_s[1]) / 2) * (frame_upper.radius + stab_bracket.tube / 2 - (stab_bracket.ear_root_s[0]
+      + stab_bracket.ear_root_s[1]) / 2))
+  k_ring_ear:
+    value: 2457.6
+    unit: N/mm
+    source: NO ROLE in R2 (ring ears and R1 drop brackets deleted); re-evaluated under the 12.4 layer (was 5048.22791); S6 ring ear 12 (t) x 12 (z), tangential load, cantilever 59 from s ring.ear_s_in to
+      the carriage centre
+    status: DERIVED
+    expr: 3 * frame_upper.member_E * ring.thickness * ring.ear_thickness * ring.ear_thickness * ring.ear_thickness / 12 / ((frame_upper.radius - ring.ear_s_in) * (frame_upper.radius - ring.ear_s_in) * (frame_upper.radius
+      - ring.ear_s_in))
+top_bracket:
+  foot_t:
+    value:
+    - 35.0
+    - 59.69834843183213
+    unit: mm
+    source: 'ring-foot t band: nut housing r 25 + g to the descent pad t 69.7 - g (MEASURED pad)'
+    status: DERIVED
+  foot_s:
+    value:
+    - 190.0
+    - 222.117
+    unit: mm
+    source: 'ring-foot s band under the ring: 190 to the ring rim at t 59.7'
+    status: DERIVED
+  blade_thickness:
+    value: 5.0
+    unit: mm
+    source: radial-flexure blade in each foot (thin in s), replaces the R1 spring-steel blades
+    status: DECLARED
+  blade_height:
+    value: 19.0
+    unit: mm
+    source: blade free height, flange-bar top to ring underside
+    status: DERIVED
+    expr: ring.nut_housing_height / 2 + guide.stack_clear - ring.thickness / 2
+  k_blades:
+    value: 4955.833715
+    unit: N/mm
+    source: 'two printed blades in t: shear G A / h and bending 12 E I / h^3 in series, E_xy x load_duration_factor, G = E / 2.76; band x0.5 to x1.5'
+    status: DERIVED
+    expr: 1 / (1 / (2 * printed.E_xy * printed.load_duration_factor / 2.76 * top_bracket.blade_thickness * (top_bracket.foot_t[1] - top_bracket.foot_t[0]) / top_bracket.blade_height) + 1 / (2 * printed.E_xy
+      * printed.load_duration_factor * top_bracket.blade_thickness * (top_bracket.foot_t[1] - top_bracket.foot_t[0]) * (top_bracket.foot_t[1] - top_bracket.foot_t[0]) * (top_bracket.foot_t[1] - top_bracket.foot_t[0])
+      / (top_bracket.blade_height * top_bracket.blade_height * top_bracket.blade_height)))
+  form:
+    value: 'printed PETG, one piece per column: flange 10 thick on the HGH15CA 26 x 26 face (4 x M4, heads counterbored), bar across t +-59.7 under the nut housing, two feet with 5 mm radial blades up to
+      the ring underside, 2 x M5 through-bolts per foot through the ring with washer plates on top; print lying on the flange face (s = printer Z)'
+    unit: ''
+    source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) section 4; research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md
+      sections 1, 2
+    status: DECLARED
+  print_orientation:
+    value: 'flange face on the bed: printer Z along the column radial s; tangential load and the a lever in the layer plane; feet bolts in XY'
+    unit: ''
+    source: research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md section 1 (load plane in XY)
+    status: DECLARED
+bottom_bracket:
+  body_s:
+    value:
+    - 125.0
+    - 163.0
+    unit: mm
+    source: 'body s band beside the lift stack at park: wingnut r 115 + g to the descent arm s_min 173.8 - g (MEASURED)'
+    status: DERIVED
+  half_width:
+    value: 59.69834843183213
+    unit: mm
+    source: 'body and foot half width in t: descent post / pad t_min 69.7 - g (MEASURED)'
+    status: DERIVED
+  wall:
+    value: 6.0
+    unit: mm
+    source: closed box wall (perimeters), body and crank
+    status: DECLARED
+  flange_half:
+    value: 50.7
+    unit: mm
+    source: 'flange half length over both blocks'' M4 rows: p / 2 + 13 + 7 edge'
+    status: DERIVED
+    expr: guide.stab_block_pitch / 2 + 20
+  k_body:
+    value: 799.326021
+    unit: N/mm
+    source: 'closed box body bending in t over b: 3 E_xy f1h I_t / b^3; band x0.8 to x1.2'
+    status: DERIVED
+    expr: 3 * printed.E_xy * printed.load_duration_factor * (bottom_bracket.half_width * 2 * bottom_bracket.half_width * 2 * bottom_bracket.half_width * 2 * (bottom_bracket.body_s[1] - bottom_bracket.body_s[0])
+      - (bottom_bracket.half_width * 2 - 2 * bottom_bracket.wall) * (bottom_bracket.half_width * 2 - 2 * bottom_bracket.wall) * (bottom_bracket.half_width * 2 - 2 * bottom_bracket.wall) * (bottom_bracket.body_s[1]
+      - bottom_bracket.body_s[0] - 2 * bottom_bracket.wall)) / 12 / (guide.stab_hang_offset * guide.stab_hang_offset * guide.stab_hang_offset)
+  k_crank:
+    value: 640.778
+    unit: N/mm
+    source: 'closed-box crank (flange zone, s 125.0 to 232.0) in torsion under F b: G J / L / b^2, J = 4 A^2 t / perimeter, L 88.0; band x0.5 to x2'
+    status: ASSUMED
+  k_foot:
+    value: 10785.337
+    unit: N/mm
+    source: 'stabilizer foot 39 x 160 less the camera notch, through-bolts: E_z f1h I_foot / t_f / b^2 (3b J4 basis); band x0.5 to x1.5'
+    status: ASSUMED
+  form:
+    value: 'printed PETG, one piece per column: closed box body 119.4 (t) x 38 (s), walls 6, from the stabilizer underside down beside the lift stack (s 125 to 163), closed-box crank out to a 10 mm flange
+      on both HGH15CA blocks (8 x M4, heads counterbored); feet straddle the camera (t +-25 notch, 40 deep); 4 x M5 through-bolts per foot with a washer plate on the stabilizer top; the body is the radial
+      flexure (s bending); print lying on the flange face (s = printer Z)'
+    unit: ''
+    source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) section 4; research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md
+      sections 1, 2
+    status: DECLARED
+  print_orientation:
+    value: 'flange face on the bed: printer Z along the column radial s; tangential load and the b lever in the layer plane; foot bolts in XY'
+    unit: ''
+    source: research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md section 1 (load plane in XY)
+    status: DECLARED
+jackscrew:
+  placement:
+    value: inboard
+    unit: ''
+    source: 'R2-5: screw, nut housing, stop sleeve, guide and its bracket, anchor and its bracket, lift motor, coupling and load cell inboard of the rails; the rails run above and below the lift stack (research/quinn/cr_scratch/step12.4_engineer_layout.md
+      (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) section 3)'
+    status: DECLARED
+  placement_reason:
+    value: 'inboard holds at R 290: screw s_max 212 + g 10 + printed flange 10 <= block face 232; anchor s_max 233 + g <= rail s_min 245; nut housing s_max 230 + g <= 245; the lift stack sits in z between
+      the two rail runs'
+    unit: ''
+    source: research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) section 3
+    status: DERIVED
+receiver_seat:
+  angle_leg_side:
+    value: inboard
+    unit: ''
+    source: 'item 8 open (human ruling pending): inboard = R1 build; outboard = leg turned to the support side'
+    status: DECLARED
+link:
+  form:
+    value: three M8 steel threaded rods (class 4.6, zinc), vertical at r 150 under the ring at 90 / 210 / 330 (pinion.angle), ring underside to stabilizer underside; top end M8 tapped blind into the ring
+      underside (M8 x 1.25 helical-coil insert, 1.0 d, in the 12 aluminium-class ring) with a lock nut under the ring, nothing above the ring top; bottom end through the stabilizer D9 hole, spherical washer
+      pair (DIN 6319 C/D), nut and jam nut under the stabilizer (spherical washer pair at the stabilizer end only); tension only, no lateral role; length set by the bottom nut to level the stabilizer
+    unit: ''
+    source: 'kept in R2 (research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) section 7): the link carries the hung stabilizer
+      so the printed brackets carry no sustained load (3b section 3); research/quinn/cr_scratch/step12.3_hanger_design.md R1 5; gate ruling (human, 2026-12-06) item 5; Loftsman L5 (step12.3_cross_review.md,
+      orchestrator ruling 6b): top end tapped, nothing above the ring top'
+    status: DECLARED
+descent:
+  arm_z:
+    value: 955.04
+    unit: mm
+    source: descent arm underside z_A held at the R1 build height (no rail on the side face in R2); post from the arm top to the pad
+    status: DECLARED
+printed:
+  material:
+    value: Prusament PETG
+    unit: ''
+    source: research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md section 1; human picks at the 3g gate
+    status: DECLARED
+  orientation:
+    value: 'load plane in XY: bracket printed lying on its side face so the tangential load and the b lever lie in the layer plane; block flange and ring foot faces print parallel to the bed (clamp loads
+      through Z in compression only); no tension across layers'
+    unit: ''
+    source: research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md section 2
+    status: DECLARED
+  E_xy:
+    value: 1500.0
+    unit: MPa
+    source: 'Prusament PETG TDS, Prusa Polymers, PDF ''5_PETG_DataSheet'' 2020-01-24 (https://cdn.shopify.com/s/files/1/1745/6181/files/PETG_TechSheet_ENG.pdf): printed specimens ISO 527-1, E horizontal
+      1.5 +- 0.1 GPa, vertical Z 1.4 +- 0.1 GPa; yield 47 +- 2 (horizontal), 30 +- 5 MPa (Z); HDT 68 C (ISO 75, 0.45 MPa). Moisture 0.07 % 24 h, 0.10 % 7 d: TDS v1.1 16-02-2022 (https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-prusament-prod/2023/10/c34f5f47-tds_prusament-petg_n_de.pdf)'
+    status: DECLARED
+  E_z:
+    value: 1400.0
+    unit: MPa
+    source: 'Prusament PETG TDS, Prusa Polymers, PDF ''5_PETG_DataSheet'' 2020-01-24 (https://cdn.shopify.com/s/files/1/1745/6181/files/PETG_TechSheet_ENG.pdf): printed specimens ISO 527-1, E horizontal
+      1.5 +- 0.1 GPa, vertical Z 1.4 +- 0.1 GPa; yield 47 +- 2 (horizontal), 30 +- 5 MPa (Z); HDT 68 C (ISO 75, 0.45 MPa). Moisture 0.07 % 24 h, 0.10 % 7 d: TDS v1.1 16-02-2022 (https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-prusament-prod/2023/10/c34f5f47-tds_prusament-petg_n_de.pdf)'
+    status: DECLARED
+  yield_xy:
+    value: 47.0
+    unit: MPa
+    source: 'Prusament PETG TDS, Prusa Polymers, PDF ''5_PETG_DataSheet'' 2020-01-24 (https://cdn.shopify.com/s/files/1/1745/6181/files/PETG_TechSheet_ENG.pdf): printed specimens ISO 527-1, E horizontal
+      1.5 +- 0.1 GPa, vertical Z 1.4 +- 0.1 GPa; yield 47 +- 2 (horizontal), 30 +- 5 MPa (Z); HDT 68 C (ISO 75, 0.45 MPa). Moisture 0.07 % 24 h, 0.10 % 7 d: TDS v1.1 16-02-2022 (https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-prusament-prod/2023/10/c34f5f47-tds_prusament-petg_n_de.pdf)'
+    status: DECLARED
+  yield_z:
+    value: 30.0
+    unit: MPa
+    source: 'Prusament PETG TDS, Prusa Polymers, PDF ''5_PETG_DataSheet'' 2020-01-24 (https://cdn.shopify.com/s/files/1/1745/6181/files/PETG_TechSheet_ENG.pdf): printed specimens ISO 527-1, E horizontal
+      1.5 +- 0.1 GPa, vertical Z 1.4 +- 0.1 GPa; yield 47 +- 2 (horizontal), 30 +- 5 MPa (Z); HDT 68 C (ISO 75, 0.45 MPa). Moisture 0.07 % 24 h, 0.10 % 7 d: TDS v1.1 16-02-2022 (https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-prusament-prod/2023/10/c34f5f47-tds_prusament-petg_n_de.pdf);
+      TDS'
+    status: DECLARED
+  hdt:
+    value: 68.0
+    unit: C
+    source: 'Prusament PETG TDS, Prusa Polymers, PDF ''5_PETG_DataSheet'' 2020-01-24 (https://cdn.shopify.com/s/files/1/1745/6181/files/PETG_TechSheet_ENG.pdf): printed specimens ISO 527-1, E horizontal
+      1.5 +- 0.1 GPa, vertical Z 1.4 +- 0.1 GPa; yield 47 +- 2 (horizontal), 30 +- 5 MPa (Z); HDT 68 C (ISO 75, 0.45 MPa). Moisture 0.07 % 24 h, 0.10 % 7 d: TDS v1.1 16-02-2022 (https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-prusament-prod/2023/10/c34f5f47-tds_prusament-petg_n_de.pdf);
+      TDS 0.45 MPa'
+    status: DECLARED
+  creep_factor:
+    value: 0.65
+    unit: ''
+    source: 'ASSUMED: E(1000 h)/E(short-term) at 30 C, stress <= 10 % of yield, power law E(t) = E0 (t / 1 min)^-n fitted to the 1000 h factor; class values from memory (amorphous PETG / ASA, PLA near its
+      aging range, CF-filled PC stiffer in creep); no coupon test; 1000 h'
+    status: ASSUMED
+  load_duration_factor:
+    value: 0.8519
+    unit: ''
+    source: E(1 h)/E(short-term) from the same power law; multiply E_xy and E_z by it for the cut-duration stiffness
+    status: DERIVED
+  k_rot_flange_oop:
+    value: 15390000.0
+    unit: N mm/rad
+    source: 'J1 printed flange on one HGH15CA face, moment about an in-face axis: E_z f1h I_min / t_f, contact 34.0 x 39.4, t_f 10.0; band x0.5 to x1.5'
+    status: ASSUMED
+  k_rot_flange_twist:
+    value: 13350000.0
+    unit: N mm/rad
+    source: 'J1 in-plane twist (tangential load on the inboard-face rail): G_zx f1h J_c / t_f, one block, stuck; slip at mu n F_p r = 21.7 N m (mu 0.3, F_p 986 N at 10 MPa under a DIN 9021 washer); band
+      x0.5 to x1.5'
+    status: ASSUMED
+  k_rot_flange_twist_2blk:
+    value: 138250000.0
+    unit: N mm/rad
+    source: 'J1 twist, two blocks end to end: 2 k_twist + (G A_c / t_f) p^2 / 2, p 61.4; band x0.5 to x1.5'
+    status: ASSUMED
+  k_rot_insert:
+    value: 128800000.0
+    unit: N mm/rad
+    source: 'J3 ring side, M5 heat-set inserts in a 60 x 60 printed foot: E_z f1h I_foot / L_ins, L_ins 10.0; preload <= pull-out 1500 N / 3 (pull-out ASSUMED); band x0.5 to x1.5'
+    status: ASSUMED
+  k_rot_through:
+    value: 128800000.0
+    unit: N mm/rad
+    source: 'J4 ring side, through-bolts with washer plates, same foot: E_z f1h I_foot / t_f; band x0.5 to x1.5'
+    status: ASSUMED
+  preload_loss_day:
+    value: 0.248
+    unit: ''
+    source: bolt preload relaxation in a printed clamp, 24 h, same power law
+    status: ASSUMED
+  preload_loss_month:
+    value: 0.342
+    unit: ''
+    source: bolt preload relaxation in a printed clamp, 720 h, same power law
+    status: ASSUMED
+  design_temperature:
+    value: 30.0
+    unit: C
+    source: shop maximum, unheated shop in summer; moduli and creep factors are taken at it
+    status: ASSUMED
+  flange_thickness:
+    value: 10.0
+    unit: mm
+    source: reference printed flange on the block face for the k_rot values; the Engineer's section replaces it
+    status: ASSUMED
+stabilizer:
+  stiffness_min:
+    value: 0.143
+    unit: N/um
+    source: 'step12.3_systems_engineer.md R1 (k_r = 0 bound, 100 N on the rollers, e_b 1.290); r1_budget.py re-run 2026-12-06: 0.1434; stabilizer-to-frame path only under the split'
+    status: DERIVED
+  stiffness_min_ring:
+    value: 0.089156
+    unit: N/um
+    source: 'PROPOSED by 3b, human rules at 3g (drop this leaf if the single key stands); research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md section 4: ring-to-frame path; nut float residual
+      ring.nut_float - guide.e_align = 0.3 mm holds the mesh share H 10.67 N plus the R4 cap torque 10 N m as an equivalent lateral T r_n / (2 r_b^2), r_b = frame_upper.radius - 30 - guide.rail_height /
+      2; tip-budget need 0 (k_r = 0 bound). PROPOSED split, human decides; named under stabilizer. so T12.4-6 (ring./guide. prefixes = Sean-owned) does not read it; iris hold torque reacting at the ring
+      raises it to 0.1615 at R 274'
+    status: DERIVED
+    expr: (10.67 + 10000 * jackscrew.pitch_radius / (2 * (frame_upper.radius - 30 - guide.rail_height / 2) * (frame_upper.radius - 30 - guide.rail_height / 2))) / (ring.nut_float - guide.e_align) / 1000
+loadcell:
+  seat_leg_s:
+    value:
+    - 264.0
+    - 288.0
+    unit: mm
+    source: 'R1 value + 16: the seat bolts to the column side face, which moves out with frame_upper.radius (Sean-owned lift train)'
+    status: DERIVED
+  seat_shelf_s:
+    value:
+    - 288.0
+    - 320.0
+    unit: mm
+    source: 'R1 value + 16: the seat bolts to the column side face, which moves out with frame_upper.radius (Sean-owned lift train)'
+    status: DERIVED
+  clamp_bolt_s:
+    value: 278.0
+    unit: mm
+    source: R1 value + 16 with the column (Sean-owned lift train)
+    status: DERIVED
+  s_out:
+    value: 320.0
+    expr: frame_upper.radius + profile.width / 2
+    unit: mm
+    source: re-evaluated under the 12.4 layer (was 304); cell outer (fixed, cable) end flush with the column outer face (Designer 2.L L0 3.1; L0b 2)
+    status: DERIVED
+  s_in:
+    value: 190.0
+    expr: loadcell.s_out - loadcell.body[0]
+    unit: mm
+    source: re-evaluated under the 12.4 layer (was 174); cell inner (free) end (Designer 2.L L0 3.1; L0b 2)
+    status: DERIVED
+  cable_s:
+    value: 340.0
+    expr: loadcell.s_out + loadcell.cable_relief + loadcell.cable_bend_r
+    unit: mm
+    source: 're-evaluated under the 12.4 layer (was 324); cable drop line s: the exit leg turns down at s_out + strain relief + bend radius (Designer 2.L L2d (research/sean/cr_scratch/step2_designer_loadcell_fixes.md)
+      2, 5; was 306); the S2-11 F9 flexure clause reads it (S2-9 retired, Design Note 50 (b))'
+    status: DERIVED
+stop:
+  height_z:
+    value: 243.4
+    unit: mm
+    source: capture_end tip = park - guide.stroke
+    status: DERIVED
+    expr: upper.park_z - guide.stroke
+  height_range:
+    value:
+    - 243.4
+    - 373.56
+    unit: mm
+    source: both ends moved with stop.height_z (span 130.16 kept, R1 rule)
+    status: DERIVED
+icd:
+  stop_height:
+    value: 243.4
+    unit: mm
+    source: equals stop.height_z
+    status: DERIVED
+    expr: stop.height_z
+upper:
+  travel_max:
+    value: 579.44
+    unit: mm
+    source: capture = start - capture_end
+    status: DERIVED
+    expr: stop.start_z[0] - stop.height_z
+  park_stroke:
+    value: 704.44
+    unit: mm
+    source: park - capture_end = guide.stroke
+    status: DERIVED
+    expr: upper.park_z - stop.height_z
+ring:
+  ear_theta_offset:
+    value: 11.309932
+    expr: atand((profile.width / 2 + guide.carriage_height) / frame_upper.radius)
+    unit: deg
+    source: 'NO ROLE in R2 (ring ears and R1 drop brackets deleted); re-evaluated under the 12.4 layer (was 11.95); NO ROLE at the 1.5 (b) fix pass (ears in member-local form: ring.ear_thickness, ear_face_offset,
+      ear_s_in, ear_s_out); read by no spec; retire at Step 4. Was: ear azimuth past the member azimuth so the ear reaches the carriage face (member half-width + carriage height at frame_upper.radius);
+      the Designer''s G4 text says about +15 (Designer 1.5 (a) (research/sean/cr_scratch/step1.5_designer_params_review.md) 5)'
+    status: DERIVED
+  ear_s_out:
+    value: 307.0
+    expr: frame_upper.radius + guide.carriage_width / 2
+    unit: mm
+    source: NO ROLE in R2 (ring ears and R1 drop brackets deleted); re-evaluated under the 12.4 layer (was 291.0); ear outer end at the carriage outer end (Designer 1.5 (b) sign-off (research/sean/cr_scratch/step1.5_designer_spec_signoff.md)
+      FIX 5; Loftsman 1.5 (b) sign-off (research/sean/cr_scratch/step1.5_loftsman_spec_signoff.md) FIX 4 (b))
+    status: DERIVED
+tray:
+  notch_ab_x_jig:
+    value: 203.147367
+    expr: frame_upper.radius * cosd(jackscrew.angle[0]) - frame_upper.foot_plate_x / 2 - tray.clear_jig
+    unit: mm
+    source: re-evaluated under the 12.4 layer (was 189.29); |x| of the a and b notch edges, 3 off foot plates a, b (Designer 2.L L5d (research/sean/cr_scratch/step2_designer_loadcell_m2l.md) 2, 4)
+    status: DERIVED
+  notch_ab_y_jig:
+    value: 37.0
+    expr: frame_upper.radius * sind(jackscrew.angle[0]) - frame_upper.foot_plate_y / 2 - tray.clear_jig
+    unit: mm
+    source: re-evaluated under the 12.4 layer (was 29.0); y of the a and b notch edges; the notches run to the tray corners (Designer 2.L L5d (research/sean/cr_scratch/step2_designer_loadcell_m2l.md) 2,
+      4)
+    status: DERIVED
+  notch_c_y_jig:
+    value: -187.0
+    expr: -(frame_upper.radius + profile.width / 2) + frame_upper.foot_c_plate_y + tray.clear_jig
+    unit: mm
+    source: re-evaluated under the 12.4 layer (was -171); y of the c notch inner edge (Designer 2.L L5d (research/sean/cr_scratch/step2_designer_loadcell_m2l.md) 2, 4)
+    status: DERIVED
+stockmap:
+  arm_length:
+    value: 34.0
+    expr: frame_upper.radius - profile.width / 2 - jackscrew.pitch_radius - jackscrew.nut_flange_od / 2
+    unit: mm
+    source: re-evaluated under the 12.4 layer (was 18); top-guide bracket arm cut length along r, guide-block face r 226 to member face r 244 (rows bracket_guide_a/_b/_c place r_in, r_out); 30-6060 stub
+      ripped to jackscrew.guide_allowance 30 tall, flagged to the Step 4a list (Design Note 53 (6)) (Designer 1.6 (a) (research/sean/cr_scratch/step1.6_designer_params_review.md) section 2)
+    status: DERIVED
