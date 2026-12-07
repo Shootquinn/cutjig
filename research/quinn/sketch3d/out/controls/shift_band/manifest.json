@@ -1,5 +1,5 @@
 {
- "head_sha": "07ccf8a61ded58834ef8740af11cf431e2a65376",
+ "head_sha": "3fea0dcb630ebc8df2f523be813eee4b2fdcf5d4",
  "inputs": {
   "params.yaml": "9469288a75c2dc57536e2a37f4e18db32e5da2a10d3bf8139cedfe006811c7b7",
   "docs/sketches/proposed_params.yaml": "91ed528bf7135340313d9ea601db267c7c490a423ee9afbad256888853be9d75",
@@ -154,11 +154,11 @@
   }
  },
  "control": "shift_band",
- "run_seconds": 14.9,
+ "run_seconds": 13.5,
  "sentinel": "SKETCH3D BUILD COMPLETE",
  "overlay_12_3": {
   "path": "research/quinn/sketch3d/proposed_overlay_12.3.yaml",
-  "sha256": "ac76d3ce75f719269c5bcdcf5f8fc572a7bc00d9fdfced1b12da0028b8d7e3ba",
+  "sha256": "f8d041106ed88ee77aa368dccf855c758f0d5654ad6d4ac6e88dc836533bb3d3",
   "keys_changed": [
    "base.plate_thickness",
    "collet.core_stop_z",
@@ -216,6 +216,8 @@
    "loadcell.seat_shelf_z",
    "loadcell.web_z_top",
    "receiver.shoulder_z",
+   "receiver_seat.angle_leg",
+   "receiver_seat.angle_thickness",
    "receiver_seat.form",
    "receiver_seat.material",
    "receiver_seat.size_y",
@@ -230,6 +232,7 @@
    "stab_bracket.post_t_outer",
    "stab_bracket.tube",
    "stab_bracket.wall",
+   "stabilizer.mass",
    "stabilizer.stiffness_min",
    "stop.collar_top_z",
    "stop.collar_top_z_min",
@@ -245,6 +248,6 @@
  },
  "design_12_3": {
   "path": "research/quinn/sketch3d/design_12.3.yaml",
-  "sha256": "e0dddc2222a66f81b4033a7f1e0811cecb3ec96dad72a71881e5f3a1a729f199"
+  "sha256": "78ef06753cf9ecbc2ad6cb3233ce6341a70eb239aa2d77d7817ea4f68175eefb"
  }
 }

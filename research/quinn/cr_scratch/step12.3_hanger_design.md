@@ -37,6 +37,8 @@ Script: `step12.3_hanger/r1_layout.py` → `r1_layout.json`, `r1_layout.log` (la
 
 ## 2. Carriages and brackets
 
+Superseded by sub-step 4 (L10): pair centre 719.2 above tip, span 122.8 (two blocks, 719.2 +- 61.4), post 580.7, plate s 249 to 299; capture_end 347.84 z_A (option B). The table below is the R1 candidate.
+
 Column-local frame: s along the column radial, t from the column centre toward the rail side. The column face is at t 30. The rail runs t 30 to 45, and the block body t 34.3 to 58, s 257 to 291. Heights are above the cutter tip.
 
 | Part (id per rail) | Section, material | s | t | z above tip | Joint |
@@ -52,6 +54,8 @@ Column-local frame: s along the column radial, t from the column centre toward t
 The roller azimuth conflict: each ear root sits beside the roller carrier at the same azimuth, at t 40 or more (carrier |t| 28, 12.00 clear). Node blocks are at |t| 15 and 25 clear. The ear arm runs at t 125 and above past the descent stop and post (t 69.7 to 112.2, 12.77 clear). The post stands outboard at t 125 to 175 and clears the descent arm by 14.04. No ear, post or top member enters s 171 to 233 at t 21 or less (the anchor, lift motor and coupling stack). The top member sits at the carriage height. At capture_end that is 1083.3 to 1133.3 z_S, 36.30 above the descent arm.
 
 ## 3. Travel (poses)
+
+Superseded by sub-step 4 (L10): capture_end tip 347.84 z_A (option B, stack down 12), not 359.84. The table below is the R1 candidate on the run-7 datum.
 
 | Pose | Tip z_A run 7 | Tip z_A, 600 stroke | Change |
 |---|---|---|---|

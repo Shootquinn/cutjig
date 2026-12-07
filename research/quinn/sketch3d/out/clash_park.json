@@ -1,7 +1,7 @@
 {
  "pose": "park",
- "separated_count": 17342,
- "pair_count": 17955,
+ "separated_count": 17715,
+ "pair_count": 18336,
  "rows": [
   {
    "pair": [
@@ -2672,6 +2672,50 @@
     81.0,
     0.0,
     60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_frame",
+    "receiver_seat_angle_px"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    82.0,
+    -110.0,
+    18.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "base_frame",
+    "receiver_seat_angle_nx"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -82.0,
+    -110.0,
+    18.0
    ],
    "g_min": null,
    "verdict": "ok",
@@ -14431,14 +14475,58 @@
    "dist": 0.0,
    "boolean_error": "common raised: Null shape",
    "location": [
-    6.5e-14,
-    72.64000000000003,
-    168.04000010000004
+    -72.58399524561527,
+    2.851882568497646,
+    145.99000010000003
    ],
    "g_min": null,
    "verdict": "finding",
    "tag": "build_artefact",
    "tag_reason": "boolean"
+  },
+  {
+   "pair": [
+    "receiver",
+    "receiver_seat_angle_px"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 7.105427357601002e-15,
+   "boolean_error": null,
+   "location": [
+    80.00000000000001,
+    -9e-15,
+    48.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "receiver",
+    "receiver_seat_angle_nx"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 2.842170943040401e-14,
+   "boolean_error": null,
+   "location": [
+    -52.0,
+    60.79473661428264,
+    47.999999999999986
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
   },
   {
    "pair": [
@@ -14496,6 +14584,50 @@
   },
   {
    "pair": [
+    "receiver_seat",
+    "receiver_seat_angle_px"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    82.0,
+    -110.0,
+    48.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "receiver_seat",
+    "receiver_seat_angle_nx"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    -82.0,
+    -110.0,
+    48.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
     "receiver_shoulder",
     "receiver_spigot"
    ],
@@ -14510,6 +14642,50 @@
     80.0,
     0.0,
     60.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "receiver_seat_angle_px",
+    "receiver_spigot"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 0.0,
+   "boolean_error": null,
+   "location": [
+    80.0,
+    0.0,
+    48.0
+   ],
+   "g_min": null,
+   "verdict": "ok",
+   "tag": null,
+   "tag_reason": null
+  },
+  {
+   "pair": [
+    "receiver_seat_angle_nx",
+    "receiver_spigot"
+   ],
+   "class": "F",
+   "views": [],
+   "volume": 0.0,
+   "area": 0.0,
+   "penetration_t": 0.0,
+   "dist": 1.4210854715202004e-14,
+   "boolean_error": null,
+   "location": [
+    -52.0,
+    60.79473661428266,
+    48.0
    ],
    "g_min": null,
    "verdict": "ok",

@@ -19,7 +19,8 @@ stab {"by_pose_N_per_mm": {"load": 152.3, "start": 158.7, "capture_end": 183.9, 
 ring {"by_pose_N_per_mm": {"load": 369.7, "start": 404.6, "capture_end": 680.2, "park": 369.7, "top_stop": 368.5}, "worst_pose": "top_stop", "k_N_per_um": 0.3685, "lo": 0.2887, "hi": 0.3764, "bracket_N_per_mm": 4200.1045, "three_brackets_N_per_mm": 6300.1568, "frame_rigid_brackets_N_per_mm": 391.4444, "frame_equiv_N_per_mm": 391.4451, "drift_um_100N": 271.3363, "drift_lo_hi_um": [265.69147779941363, 346.4066478448695]}
 expr stiffness: stabilizer-to-frame 0.1520 (FE 0.1520), ring-to-frame 0.3686 (FE 0.3685); requirement 0.143
 GATE (both paths >= stabilizer.stiffness_min): PASS
-mass {'post': 2.571, 'top': 0.474, 'ear': 1.442, 'plate': 0.482, 'fasteners': 0.17, 'bracket_each': 5.139, 'brackets_3': 15.417, 'stab_blocks_6': 1.2, 'links_3': 0.759, 'stabilizer_hung_kg': 20.688, 'R1_set_in_W': 17.376, 'link_force_N': 67.651}
+mass {'post': 2.571, 'top': 0.474, 'ear': 1.442, 'plate': 0.482, 'fasteners': 0.17, 'bracket_each': 5.139, 'brackets_3': 15.417, 'stab_blocks_6': 1.2, 'links_3': 0.737, 'stabilizer_hung_kg': 20.118, 'R1_set_in_W': 17.354, 'link_force_N': 65.787}
+thread {'ring_thickness': 12, 'ring_plate_area_mm2': 120777.335529233, 'ring_density_kg_mm3': 2.049e-06, 'ring_material_class': 'aluminium', 'direct_full_thread_mm': 9.125, 'direct_engagement_d': 1.140625, 'need_d_aluminium': 1.5, 'need_d_steel': 1.0, 'direct_ok': False, 'insert': 'M8 x 1.25 helical-coil insert, stainless wire, nominal length 1.0 d (8.0); STI tap depth 8 + 1.5 P runout + floor 1.0 = 10.9 <= 12', 'insert_depth_mm': 10.875, 'rod_force_N': 65.787336209}
 travel {'stroke': 600.0, 'capture': 475.0, 'rail_z_S': [1045.04, 1895.04], 'stab_carriage_bottom_ce': 1065.64, 'spare_below': 15.6, 'block_gap': 35.2, 'max_stroke': 615.6}
-rows 32, overlay keys 81
+rows 32, overlay keys 84
 SENTINEL make_layer.py done

@@ -97,12 +97,14 @@ Rotated copies (rule 4, screw-train rows drawn for screw c only; rotated about t
 |---|---|---|---|
 | iris_envelope | ASSUMED | iris.throat_open_radius, drill.inner_barrel_id, drill.head_length (tip, head_top) | rule 5: iris (other developer): annulus iris.throat_open_radius to drill.inner_barrel_id / 2 over the head band tip to head_top |
 | spider_joint_envelope | ASSUMED | drill.inner_barrel_id, drill.length (drill_top), drill.barrel_socket_floor_above_tip | rule 5: spider-to-inner-barrel joint (other developer): disc r drill.inner_barrel_id / 2 from drill_top to the barrel socket floor |
+| receiver_seat_angle_px | ASSUMED | receiver_seat.angle_leg, receiver_seat.angle_thickness, receiver_seat.size_y, receiver_seat.thickness, frame.support_x, profile.width | 12.3 F3: receiver-seat hanger angle 30 x 30 x 3 (receiver_seat.form), L section on the support inner face x +82, bolts not drawn |
+| receiver_seat_angle_nx | ASSUMED | receiver_seat.angle_leg, receiver_seat.angle_thickness, receiver_seat.size_y, receiver_seat.thickness, frame.support_x, profile.width | 12.3 F3: receiver-seat hanger angle 30 x 30 x 3 (receiver_seat.form), L section on the support inner face x -82, bolts not drawn |
 
 Amendment A2: drill_tube_stub (S4 figure crop) and the fastener groups foot_bolt_a/b/c and standoffs_c are not modelled; standoffs_a and standoffs_b (rotated copies of standoffs_c, not spec ids) are not built. Amendment A3-2: core_100 and carrier (S4 figure parts), flange_bolts and nut_screws_a/b/c (fasteners) and race (balls) are not modelled; nut_screws_c's rotated copies are not built. carrier_screw_c stays a solid by the test plan source rule. core_750 (A3-1) is a solid at load and start from S1 r16 and at capture_end from S3 r14.
 
 ## Input manifest
 
-HEAD `07ccf8a61ded58834ef8740af11cf431e2a65376`; FreeCAD 1.1.4.
+HEAD `3fea0dcb630ebc8df2f523be813eee4b2fdcf5d4`; FreeCAD 1.1.4.
 
 | File | SHA-256 |
 |---|---|
@@ -118,8 +120,8 @@ HEAD `07ccf8a61ded58834ef8740af11cf431e2a65376`; FreeCAD 1.1.4.
 | docs/sketches/s6_checks_r7.json | `db61dbb107e8ed2f72f2bd9bc040948817d5e93cfedb3c490f13e137ee9df306` |
 | docs/sketches/s6_spec.yaml | `129aa06c6623e632068917ac837ccc99216e19cbdab3c8df6a17293660875b77` |
 | params.yaml | `9469288a75c2dc57536e2a37f4e18db32e5da2a10d3bf8139cedfe006811c7b7` |
-| research/quinn/sketch3d/proposed_overlay_12.3.yaml | `ac76d3ce75f719269c5bcdcf5f8fc572a7bc00d9fdfced1b12da0028b8d7e3ba` |
-| research/quinn/sketch3d/design_12.3.yaml | `e0dddc2222a66f81b4033a7f1e0811cecb3ec96dad72a71881e5f3a1a729f199` |
+| research/quinn/sketch3d/proposed_overlay_12.3.yaml | `f8d041106ed88ee77aa368dccf855c758f0d5654ad6d4ac6e88dc836533bb3d3` |
+| research/quinn/sketch3d/design_12.3.yaml | `78ef06753cf9ecbc2ad6cb3233ce6341a70eb239aa2d77d7817ea4f68175eefb` |
 
 | Base part | Step 7 file | Transform (translation, mm) |
 |---|---|---|

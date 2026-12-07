@@ -203,16 +203,33 @@ def resolve(s, sd):
     return s
 
 
-def tag_of(sa, sb, err, ra, rb, sd):
-    """A3-4 (tag, reason): build_artefact on a boolean error, a declared stand-in (simplification or ASSUMED envelope),
-    or nesting on xy, xz or yz whose outer solid has a full-fill form; geometry otherwise."""
+def in_omit_zone(i, loc):
+    """12.3 T6: a ROW_OMITS stand-in covers a finding only inside its omitted feature (r band, within half_width of an angle)."""
+    z = PLAN.get("row_omit_zones", {}).get(i)
+    if z is None:
+        return True
+    if loc is None:
+        return False
+    r = math.hypot(loc[0], loc[1])
+    if not z["r"][0] - FUZZ <= r <= z["r"][1] + FUZZ:
+        return False
+    th = math.atan2(loc[1], loc[0])
+    return any(abs(r * math.sin(th - math.radians(a))) <= z["half_width"] and math.cos(th - math.radians(a)) > 0 for a in z["angles"])
+
+
+def tag_of(sa, sb, err, ra, rb, sd, loc=None):
+    """A3-4 (tag, reason): build_artefact on a boolean error, a declared stand-in (simplification or ASSUMED envelope;
+    a ROW_OMITS stand-in only inside its zone, 12.3 T6), or nesting on xy, xz or yz whose outer solid has a full-fill
+    form and is not a 12.3 design row (12.3 T6); geometry otherwise."""
     sa, sb = resolve(sa, sd), resolve(sb, sd)
     if err:
         return "build_artefact", "boolean"
     for s in (sa, sb):
-        if s.get("simplification") or s["form"] == "assumed_envelope":
+        if s["form"] == "assumed_envelope" or (s.get("simplification") and in_omit_zone(s["id"], loc)):
             return "build_artefact", f"stand-in {s['id']}: " + (s.get("simplification") or "ASSUMED envelope")[:90]
     for o, ro, x, rx in ((sa, ra, sb, rb), (sb, rb, sa, ra)):
+        if o.get("revision") == PLAN.get("standin_exempt_revision"):
+            continue
         if o["form"] in PLAN["standin_forms"] and nests(ro["bbox"], rx["bbox"]):
             return "build_artefact", f"{x['id']} nested in {o['id']} ({o['form']}: no bore or pocket in the form)"
     return "geometry", None
@@ -289,7 +306,7 @@ def clash_pose(pose, shapes, rows):
                 v = row["verdict"] = "ok"   # A3-5: designed socket clearance; C in one view, G 0 in the others
                 row["tag"], row["tag_reason"] = "view_disagreement", f"open {dist:.3f} = designed clearance {vd:.3f}"
             elif v == "finding":
-                row["tag"], row["tag_reason"] = tag_of(sd[a], sd[b], err, by[a], by[b], sd)
+                row["tag"], row["tag_reason"] = tag_of(sd[a], sd[b], err, by[a], by[b], sd, loc)
                 if row["tag"] == "geometry" and cl == "C" and not over:
                     row["tag_reason"] = "C pair open"
             else:
@@ -337,6 +354,19 @@ def export_pose(pose, shapes, rows):
                 sec[r["id"]] = [[[round(e.y, 3), round(e.z, 3)] for e in w.discretize(Deflection=0.2)] for w in ws]
         with open(os.path.join(MESH, f"section_x0_{pose}.json"), "w") as fh:
             json.dump(sec, fh)
+        for name, pl in PLAN.get("section_planes", {}).items():   # 12.3 F7: plane s = pl["s"] at azimuth theta; coords (t, z)
+            th = math.radians(pl["theta"])
+            n, u = V(math.cos(th), math.sin(th), 0), (-math.sin(th), math.cos(th))
+            sec = {}
+            for r in rows:
+                try:
+                    ws = shapes[r["id"]].slice(n, pl["s"])
+                except Exception:
+                    continue
+                if ws:
+                    sec[r["id"]] = [[[round(e.x * u[0] + e.y * u[1], 3), round(e.z, 3)] for e in w.discretize(Deflection=0.2)] for w in ws]
+            with open(os.path.join(MESH, f"section_{name}_{pose}.json"), "w") as fh:
+                json.dump(sec, fh)
 
 
 def main():

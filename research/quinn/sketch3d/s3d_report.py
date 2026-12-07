@@ -14,7 +14,10 @@ POSES = ("load", "start", "capture_end", "park", "top_stop")
 
 
 ENV = {"iris_envelope": "iris.throat_open_radius, drill.inner_barrel_id, drill.head_length (tip, head_top)",
-       "spider_joint_envelope": "drill.inner_barrel_id, drill.length (drill_top), drill.barrel_socket_floor_above_tip"}
+       "spider_joint_envelope": "drill.inner_barrel_id, drill.length (drill_top), drill.barrel_socket_floor_above_tip",
+       "receiver_seat_angle_px": "receiver_seat.angle_leg, receiver_seat.angle_thickness, receiver_seat.size_y, receiver_seat.thickness, frame.support_x, profile.width",
+       "receiver_seat_angle_nx": "receiver_seat.angle_leg, receiver_seat.angle_thickness, receiver_seat.size_y, receiver_seat.thickness, frame.support_x, profile.width"}
+ENV_OWNED = ("iris_envelope", "spider_joint_envelope")   # other-developer envelopes; the seat angles are Quinn's
 
 
 # Manager close (step12.2_manager_close.md) edits 1 to 7: notes keyed by pair
@@ -45,8 +48,10 @@ def owner_note(pair, r):
         return "Owner: " + OWNER[tuple(pair)]
     if r.get("boolean_error"):
         return "Owner: Quinn (boolean failed; check by hand)"
-    if any(p in ENV for p in pair):
+    if any(p in ENV_OWNED for p in pair):
         return "Owner: other developer (iris and spider joint), via Quinn; ASSUMED envelope placeholder"
+    if any(p in ENV for p in pair):
+        return "Owner: Quinn (12.3 design; ASSUMED seat-angle envelope)"
     if r.get("tag") == "build_artefact":
         return "Owner: Quinn (3D model stand-in form; no design action)"
     return "Owner: Quinn (12.3 rebuild; to triage)"
@@ -124,8 +129,8 @@ def main():
          f"against params + proposed) and `{man['design_12_3']['path']}` (sha256 `{man['design_12_3']['sha256'][:12]}`). Deleted: base_plate, gear_guard_1 to _3 "
          "(Design Notes 26), the six hanger struts (superseded, Detail 12.3 R1) and node_block_30 / _150 / _270 (R1 gate item 4). "
          "Receiver seat option B: base stack down 12 (tie underside 2035.40 z_S, frame top 2085.40 z_S). Stroke 600: capture_end tip "
-         "+175 against run 7, other poses -12. New: rails cut to 850, two-block stabilizer carriages, stabilizer brackets "
-         "(plate, top member, post, ear), three M8 link rods, receiver_seat; descent arms, posts and pads re-tied (Sean-owned).", "",
+         "+175.00 against the base stack and +163.00 z_S against run 7 (stack down 12); other poses -12.00 z_S. New: rails cut to 850, two-block stabilizer carriages, stabilizer brackets "
+         "(plate, top member, post, ear), three M8 link rods, receiver_seat with its two hanger angles as ASSUMED envelopes; descent arms, posts and pads re-tied (Sean-owned).", "",
          f"Build: HEAD `{man['head_sha'][:12]}`, FreeCAD {man['freecad_version']}, poses {', '.join(POSES)}. "
          f"Solids per pose: {', '.join(f'{p} {len(sols[p])}' for p in POSES)}. "
          f"Pairs: {nb} boolean pairs over the five poses (bounding boxes within max(10, g_min) mm), {sep} separated by the prefilter. "
@@ -175,12 +180,14 @@ def main():
                                                    key=lambda kv: -kv[1]["worst"]["volume"]), 1):
         L.append(line(f"B{k}", pair, cl, e))
     gn = collapse(ntab)
-    L += ["", "## ASSUMED envelopes (rule 5, other developer)", "",
-          "Engineer stand-ins with no source; their pairs carry the build_artefact tag.", "",
+    L += ["", "## ASSUMED envelopes (rule 5)", "",
+          "Engineer stand-ins with no drawn source. iris_envelope and spider_joint_envelope: other developer; their pairs carry the "
+          "build_artefact tag. receiver_seat_angle_px / _nx: Quinn (12.3 design, visual gate F3).", "",
           "| Envelope | Status | Keys | Extent |", "|---|---|---|---|"]
     for i, keys in ENV.items():
-        s = sols["load"][i]
-        L.append(f"| {i} | ASSUMED | {keys} | {s['simplification']} |")
+        s = sols["load"].get(i)
+        if s:
+            L.append(f"| {i} | ASSUMED | {keys} | {s['simplification']} |")
     L += ["", "## N table (declared non-contact overlaps, for review; not findings)", "",
           "| Pair | Poses | Volume | t | dist | Location | Views |", "|---|---|---|---|---|---|---|"]
     for (pair, cl, tag), e in sorted(gn.items(), key=lambda kv: -kv[1]["worst"]["volume"]):
@@ -265,7 +272,9 @@ PLACE = {   # T12.3-5: id -> (what it is, owner, proposed step); rotated copies 
     "wingnut": ("Step 7 wing nut model (span 190.28 vs S1 230.00)", "Quinn (Step 7 models); Sean says which governs", "Step 8 part models"),
     "collet": ("Step 7 clamped Kd1 collet model (radius -0.30 vs S1)", "Quinn (Step 7 models)", "Step 8 part models"),
     "core_750": ("0.75 m core as a depth-only containment cylinder (rule 2 (d))", "Quinn (3D model form)", "none needed: process item, not a part"),
-    "ring": ("ring as a depth-only containment cylinder (rule 2 (d)): no bore, lobes or ears in the form", "Sean (S1/S6 ring section)", "detail CAD after the handoff"),
+    "ring": ("ring as a depth-only containment cylinder (rule 2 (d)): no bore, lobes or ears in the form; three link holes at r 150, link.angle, "
+             "M8 tapped blind from the underside with an M8 helical-coil insert, not through (L5; was D9 clearance)",
+             "Sean (S1/S6 ring section; the link-hole change D9 clearance to M8 tapped blind is a Sean-owned change)", "detail CAD after the handoff"),
     "stabilizer_ring": ("stabilizer ring section without the roller pockets r 100 to 112, the three link holes D9 and the ear-root bolt patterns", "Sean (S6)", "detail CAD after the handoff; holes per Detail 12.3 R1 section 8"),
     "drill_bevel": ("drill bevel as a gear blank at its tip diameter (rule 4)", "Sean (S1/S3 gear rows)", "detail CAD after the handoff"),
     "iris_bevel": ("iris bevel as its revolved half-section with the tooth rim (rule 4)", "Sean (S3)", "detail CAD after the handoff"),
@@ -275,18 +284,29 @@ PLACE = {   # T12.3-5: id -> (what it is, owner, proposed step); rotated copies 
     "liftmotor_c": ("lift motors as the liftmotor.body frame box (rule 4), a and b the same", "Sean (S2/S3)", "detail CAD after the handoff"),
     "liftmotor_pilot_c": ("lift-motor pilot inside the body box (rule 4); copies a, b", "Sean (S3)", "detail CAD after the handoff"),
     "liftmotor_shaft_c": ("lift-motor shaft inside the body box (rule 4); copies a, b", "Sean (S3)", "detail CAD after the handoff"),
+    "receiver_seat_angle_px": ("ASSUMED envelope: receiver-seat hanger angle 30 x 30 x 3 on the +x plate-support inner face, under the seat (visual gate F3); M6 bolts not drawn",
+                               "Quinn (12.3 design); Sean draws the seat in S2/S4", "sketch revision by Sean"),
+    "receiver_seat_angle_nx": ("ASSUMED envelope: receiver-seat hanger angle 30 x 30 x 3 on the -x plate-support inner face, under the seat (visual gate F3); M6 bolts not drawn",
+                               "Quinn (12.3 design); Sean draws the seat in S2/S4", "sketch revision by Sean"),
 }
 PLACE_EXTRA = [
-    ("`gear_guard_1` `gear_guard_2` `gear_guard_3`", "mesh pinch points unguarded after the guard deletion; no drive-enable interlock",
-     "Quinn (operating rule or guard at the build)", "handoff note to Sean (Systems Engineer 12.3 section 2)"),
-    ("`stab_ear_a` `stab_ear_b` `stab_ear_c`", "two-blade radial flexure under each ear root (0.5 x 20 spring steel) not drawn; ear drawn as solid plate",
+    ("`stab_ear_a` `stab_ear_b` `stab_ear_c`", "two-blade radial flexure under each ear root (0.5 x 20 spring steel) not drawn; ear drawn as solid plate. "
+     "Root M6 pattern inside r 104 to 160; root corner at (s 90, t 40) trimmed to r >= 100; 529 mm2 overhangs the stabilizer OD (L7). "
+     "Blades in t-z planes, free along the column radial s (jackscrew.angle[j]); blade free length and clamp height not in the ear z_rule (post 580.7 assumes zero) (L8)",
      "Quinn (12.3 design)", "detail CAD of the stabilizer bracket after the handoff"),
-    ("`receiver_seat`", "the two 30 x 30 x 3 hanger angles and 4 x M6 into the support slots not drawn; 4 x M5 shoulder holes not drawn",
+    ("`stab_post_a` `stab_post_b` `stab_post_c` `stab_top_a` `stab_top_b` `stab_top_c`",
+     "SHS 50 x 50 x 3 drawn as solid 50 x 50 prisms; L40 cleats and M6 sets not drawn (T8). L40 x 40 x 4 cleats on the +-s faces of the post; "
+     "none on the inboard t 125 face (10.04 to descent_arm) (L9)", "Quinn (12.3 design)", "detail CAD of the stabilizer bracket after the handoff"),
+    ("`receiver_seat`", "the two 30 x 30 x 3 hanger angles drawn as ASSUMED envelopes (receiver_seat_angle_px / _nx); 4 x M6 into the support slots and 4 x M5 shoulder holes not drawn",
      "Quinn (12.3 design); Sean draws the seat in S2/S4", "sketch revision by Sean"),
     ("`stab_carriage_a` `stab_carriage_b` `stab_carriage_c`", "HGH15CA blocks drawn as 61.4 boxes over the rail (catalogue length; kit listing 41.4); ninth block to buy",
      "Quinn (measure on arrival)", "assembly: measure the kit blocks"),
     ("`descent_arm` `descent_arm_b` `descent_arm_c` `descent_stop_post` `descent_stop_post_b` `descent_stop_post_c`",
      "re-tied in the 12.3 design layer only (arm under the cut rail, posts up to the raised pads)", "Sean (S1/S2/S6 rows)", "sketch revision by Sean"),
+]
+NOT_DRAWN = [   # T1: hazards, no solid; kept out of the Placeholders table (whose header reads "every solid")
+    ("`gear_guard_1` `gear_guard_2` `gear_guard_3`", "mesh pinch points unguarded after the guard deletion; no drive-enable interlock",
+     "Quinn (operating rule or guard at the build)", "handoff note to Sean (Systems Engineer 12.3 section 2)"),
 ]
 
 
@@ -311,10 +331,12 @@ def write_placeholders(sols):
         what, own, step = PLACE[b]
         L.append(f"| {' '.join(f'`{x}`' for x in sorted(want[b] | {b}))} | {what} | {own} | {step} |")
     L += [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in PLACE_EXTRA]
+    L += ["", "## Not drawn (hazards)", "", "| Id | What it is | Owner | Proposed step |", "|---|---|---|---|"]
+    L += [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in NOT_DRAWN]
     L.append("")
     md = "\n".join(L)
     (HERE / "placeholders.md").write_text(md, encoding="utf-8")
-    print("placeholders.md rows", len(want) + len(PLACE_EXTRA), "prose words", prose_words(md))
+    print("placeholders.md rows", len(want) + len(PLACE_EXTRA) + len(NOT_DRAWN), "prose words", prose_words(md))
 
 
 def _summ(r):
@@ -340,12 +362,12 @@ def change_note(pair, change, poses, o, n, new_ids, design_ids):
             if o.get(f) != n.get(f):
                 what.append(f"{f} {o.get(f)} -> {n.get(f)}")
         why = ("design neighbour entry governs the pair" if set(pair) & design_ids else
-               "capture_end raised 175 (stroke 600)" if poses == ["capture_end"] else "option B drop / stroke 600 geometry")
+               "capture_end raised 175 against the stack, +163 z_S against run 7 (stroke 600)" if poses == ["capture_end"] else "option B drop / stroke 600 geometry")
         return f"{'; '.join(what)}: {why}. Owner: " + ("Sean (descent / rail rows)" if sean else "Quinn (12.3 rebuild)")
     if set(pair) & design_ids:
         why = "re-tied by a 12.3 design row (rail cut to 850, descent arm under it, posts up to the raised pads, spigot in the seat)"
     elif "capture_end" in poses and len(poses) == 1:
-        why = "capture_end parts raised 175 (stroke 600)"
+        why = "capture_end parts raised 175 against the stack, +163 z_S against run 7 (stroke 600)"
     else:
         why = "option B: the stack dropped 12 against the fixed base_frame"
     side = "moved inside" if change == "added" else "moved outside"
@@ -361,7 +383,7 @@ def changes_section(sols):
     new = {p: {tuple(sorted(r["pair"])): r for r in j(f"clash_{p}.json")["rows"]} for p in POSES}
     design_ids = {d["id"] for d in SP.design_rows()}
     spec_ids = {r["id"] for sp in SP.load_inputs()[1].values() for r in sp["features"]}
-    new_ids = design_ids - spec_ids
+    new_ids = (design_ids - spec_ids) | {i for p in POSES for i, s in sols[p].items() if s["form"] == "assumed_envelope" and s.get("revision") == SP.DESIGN_REV}
     g = {}
     for p in POSES:
         for k in old[p].keys() - new[p].keys():

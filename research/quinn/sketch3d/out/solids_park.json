@@ -3680,6 +3680,48 @@
    "n_solids": 1,
    "simplification": "rule 5: spider-to-inner-barrel joint (other developer): disc r drill.inner_barrel_id / 2 from drill_top to the barrel socket floor",
    "status": "ASSUMED"
+  },
+  {
+   "id": "receiver_seat_angle_px",
+   "source_sketch": "s2",
+   "revision": "12.3",
+   "form": "assumed_envelope",
+   "moves": false,
+   "bbox": [
+    52.0,
+    -110.0,
+    18.0,
+    82.0,
+    110.0,
+    48.0
+   ],
+   "volume": 37620.0,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1,
+   "simplification": "12.3 F3: receiver-seat hanger angle 30 x 30 x 3 (receiver_seat.form), L section on the support inner face x +82, bolts not drawn",
+   "status": "ASSUMED"
+  },
+  {
+   "id": "receiver_seat_angle_nx",
+   "source_sketch": "s2",
+   "revision": "12.3",
+   "form": "assumed_envelope",
+   "moves": false,
+   "bbox": [
+    -82.0,
+    -110.0,
+    18.0,
+    -52.0,
+    110.0,
+    48.0
+   ],
+   "volume": 37620.0,
+   "is_valid": true,
+   "axis_theta": null,
+   "n_solids": 1,
+   "simplification": "12.3 F3: receiver-seat hanger angle 30 x 30 x 3 (receiver_seat.form), L section on the support inner face x -82, bolts not drawn",
+   "status": "ASSUMED"
   }
  ],
  "build_errors": [],

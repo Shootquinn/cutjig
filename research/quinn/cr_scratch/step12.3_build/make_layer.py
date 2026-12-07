@@ -138,10 +138,14 @@ OVL = {
     "guide.k_stab_pitch": leaf(None, "N/mm", "two-block pitch term: (n k_theta + (n - 1) k_radial p^2 / 2) / b^2; blocks in tandem resist the bracket moment F b as a couple at pitch p", "DERIVED",
                                "(guide.stab_block_count * guide.carriage_ktheta * 1000 + (guide.stab_block_count - 1) * guide.k_carriage_radial * guide.stab_block_pitch * guide.stab_block_pitch / 2) / (guide.stab_bracket_offset * guide.stab_bracket_offset)"),
     # k_frame_stab, k_frame_ring, stiffness_* filled below from the FE
-    "link.form": r1("link.form", source=f"{DES} R1 5; {RULING} item 5"),
+    "link.form": r1("link.form", source=f"{DES} R1 5; {RULING} item 5; Loftsman L5 (step12.3_cross_review.md, orchestrator ruling 6b): top end tapped, nothing above the ring top",
+                    value="three M8 steel threaded rods (class 4.6, zinc), vertical at r 150 under the ring at 90 / 210 / 330 (pinion.angle), ring underside to stabilizer underside; "
+                          "top end M8 tapped blind into the ring underside (M8 x 1.25 helical-coil insert, 1.0 d, in the 12 aluminium-class ring) with a lock nut under the ring, nothing above the ring top; "
+                          "bottom end through the stabilizer D9 hole, spherical washer pair (DIN 6319 C/D), nut and jam nut under the stabilizer (spherical washer pair at the stabilizer end only); "
+                          "tension only, no lateral role; length set by the bottom nut to level the stabilizer"),
     "link.count": r1("link.count"),
     "link.rod_d": r1("link.rod_d"),
-    "link.radius": r1("link.radius"),
+    "link.radius": r1("link.radius", source="inside the stabilizer ring (r 100 to 165) and the ring (bore r 130); D9 clearance hole in the stabilizer, M8 tapped blind (insert) in the ring underside (L5; was D9 clearance, Sean-owned change)"),
     "link.angle": r1("link.angle"),
     "link.length": r1("link.length"),
     "stab_bracket.tube": leaf(50.0, "mm", "steel SHS 50 x 50 x 3 (EN 10219) post and top member", "DECLARED"),
@@ -156,8 +160,12 @@ OVL = {
     "receiver_seat.size_y": leaf(220.0, "mm", "seat y extent: receiver.shoulder_od + 20 (SE section 4 receiver_seat.size y)", "DERIVED", "receiver.shoulder_od + 20"),
     "receiver_seat.spigot_hole_dia": leaf(P0.get("base.spigot_hole_dia"), "mm", "spigot hole moves from the plate to the seat (SE Deletion effects s2:base_spigot_hole)", "DERIVED", "base.spigot_hole_dia"),
     "receiver_seat.material": leaf("6061-T6", "", "SE section 4", "ASSUMED"),
-    "receiver_seat.form": leaf("6061-T6 plate between the base-frame plate supports (x +-82, touching their inner faces), y +-110, z_A -12 to 0, D160.4 spigot hole, 4 x M5 tapped on PCD 180 for the shoulder bolts; hung on two 30 x 30 x 3 angles bolted into the support inner-face slots (angles not modelled)",
+    "receiver_seat.form": leaf("6061-T6 plate between the base-frame plate supports (x +-82, touching their inner faces), y +-110, z_A -12 to 0, D160.4 spigot hole, 4 x M5 tapped on PCD 180 for the shoulder bolts; hung on two 30 x 30 x 3 angles bolted into the support inner-face slots (angles drawn as ASSUMED envelopes receiver_seat_angle_px / _nx; bolts not drawn)",
                                "", f"{OB}; the Engineer picks the member form (sub-step 4)", "DECLARED"),
+    "stabilizer.mass": leaf(round(P0.get("stabilizer.mass") - 0.57 - 0.30, 3), "kg",
+                            "4.371 - node blocks 0.57 (deleted, R1 gate item 4) - bottom clevis cheeks 0.30 (deleted with the hanger); ring 2.85, carriers 0.354, rollers 0.30 remain (Topologist T2, step12.3_cross_review.md)", "DERIVED"),
+    "receiver_seat.angle_leg": leaf(30.0, "mm", "seat hanger angle leg, 30 x 30 x 3 (receiver_seat.form); drawn as an ASSUMED envelope (visual gate F3)", "DECLARED"),
+    "receiver_seat.angle_thickness": leaf(3.0, "mm", "seat hanger angle wall (receiver_seat.form)", "DECLARED"),
     "stabilizer.stiffness_min": leaf(0.143, "N/um", f"{SE} section R1: stabilizer-to-frame >= 0.143 (100 N on the rollers, k_r = 0 bound, e_b 1.290); single gating key for both frame paths", "DERIVED"),
     "hanger.residual_stiffness_min": r1("hanger.residual_stiffness_min"),
 }
@@ -349,16 +357,29 @@ m_plate = tube * g("guide.stab_carriage_span") * g("stab_bracket.plate_thickness
 m_fast = 0.17     # 8 M4, 8 M6, flexure blades, clamp bars per bracket (ASSUMED)
 m_bracket = m_post + m_top + m_ear + m_plate + m_fast
 m_blocks = 3 * g("guide.stab_block_count") * g("guide.carriage_mass")
-m_link = R1["link.mass"]["value"]
+# L5 link: rod from 8 into the ring underside to 21.5 under the stabilizer (washer pair 7, nut 6.8, jam nut 5, 2 pitches); per rod 3 nuts, 1 washer pair, 1 insert 0.02 kg (ASSUMED)
+LINK_ROD = g("link.length") + g("stabilizer.ring_thickness") + 8.0 + 21.5
+m_link = 3 * (math.pi / 4 * 6.8 ** 2 * LINK_ROD * RHO + 0.02)
 MASS = {"post": m_post, "top": m_top, "ear": m_ear, "plate": m_plate, "fasteners": m_fast, "bracket_each": m_bracket,
         "brackets_3": 3 * m_bracket, "stab_blocks_6": m_blocks, "links_3": m_link,
-        "stabilizer_hung_kg": g("stabilizer.mass") - 0.30 + 3 * m_bracket + m_blocks}
+        "stabilizer_hung_kg": g("stabilizer.mass") + 3 * m_bracket + m_blocks}   # stabilizer.mass 3.501: node blocks and cheeks out (T2)
 MASS["R1_set_in_W"] = 3 * m_bracket + m_blocks + m_link
 MASS["link_force_N"] = MASS["stabilizer_hung_kg"] * 9.81 / 3
 say("mass", {k: round(v, 3) for k, v in MASS.items()})
 OVL["stab_bracket.mass"] = leaf(round(3 * m_bracket, 3), "kg",
                                 f"three brackets: post {m_post:.3f}, top {m_top:.3f}, ear {m_ear:.3f}, plate {m_plate:.3f}, fasteners and flexure {m_fast} each; steel 7850 kg/m3; in W (hung on the link)", "DERIVED")
-OVL["link.mass"] = r1("link.mass")
+OVL["link.mass"] = leaf(round(m_link, 3), "kg", f"three rods {LINK_ROD:.1f} long (d 6.8 stress-area class) + 9 nuts + 3 spherical washer pairs + 3 inserts (L5 form); in W", "DERIVED")
+# L5 thread engagement, top end in the ring (ring.thickness ASSUMED; ring material not keyed: ring.mass over the plate volume)
+_ra = math.pi * (g("ring.r_base") ** 2 - (g("ring.clearance_bore") / 2) ** 2) + 3 * (g("ring.lobe_r_out") - g("ring.r_base")) * 2 * g("ring.lobe_half_width")
+RING_RHO = g("ring.mass") / (_ra * g("ring.thickness"))
+_full = g("ring.thickness") - 1.0 - 1.5 * 1.25     # floor 1.0 (ASSUMED) and bottoming-tap runout 1.5 P (ASSUMED)
+THREAD = {"ring_thickness": g("ring.thickness"), "ring_plate_area_mm2": _ra, "ring_density_kg_mm3": RING_RHO,
+          "ring_material_class": "aluminium" if RING_RHO < 3.5e-6 else "steel",
+          "direct_full_thread_mm": _full, "direct_engagement_d": _full / 8.0, "need_d_aluminium": 1.5, "need_d_steel": 1.0,
+          "direct_ok": _full / 8.0 >= (1.5 if RING_RHO < 3.5e-6 else 1.0),
+          "insert": "M8 x 1.25 helical-coil insert, stainless wire, nominal length 1.0 d (8.0); STI tap depth 8 + 1.5 P runout + floor 1.0 = 10.9 <= 12",
+          "insert_depth_mm": 8.0 + 1.5 * 1.25 + 1.0, "rod_force_N": MASS["link_force_N"]}
+say("thread", {k: (round(v, 9) if isinstance(v, float) else v) for k, v in THREAD.items()})
 
 # ---------------------------------------------------------------- travel
 TRAVEL = {"stroke": TIP["park"] - TIP["capture_end"], "capture": TIP["start"] - TIP["capture_end"]}
@@ -368,6 +389,8 @@ stab_bot_ce = TIP["capture_end"] + SP_ + B - g("guide.stab_carriage_span") / 2
 TRAVEL.update(rail_z_S=[rail_bot, rail_top], stab_carriage_bottom_ce=stab_bot_ce, spare_below=stab_bot_ce - g("guide.rail_end_margin") - rail_bot,
               block_gap=(TIP["load"] + RING_MID - g("guide.carriage_length") / 2) - (TIP["load"] + SP_ + B + g("guide.stab_carriage_span") / 2))
 TRAVEL["max_stroke"] = TRAVEL["stroke"] + TRAVEL["spare_below"]
+_zoff = C.to_shop_floor(0.0, P)
+ARM_ZA = [rail_bot - _zoff - g("frame_upper.descent_arm_gap") - g("frame_upper.descent_arm_thickness"), rail_bot - _zoff - g("frame_upper.descent_arm_gap")]   # L10 text
 say("travel", {k: (round(v, 2) if isinstance(v, float) else [round(x, 2) for x in v]) for k, v in TRAVEL.items()})
 
 # ---------------------------------------------------------------- design rows
@@ -467,20 +490,23 @@ for k, i in COL.items():
                         zr, plan=plan, neighbours=nbs))
     # Sean-owned changed rows (z only; plan and place from the spec row)
     arm = spec_row(dk("descent_arm"), "s6")
+    assert "965.64 to 985.64 z_A" in arm["shape"], f"{dk('descent_arm')}: run-7 arm z_A text not found"
+    arm["shape"] = arm["shape"].replace("965.64 to 985.64 z_A", f"{ARM_ZA[0]:.2f} to {ARM_ZA[1]:.2f} z_A (run-7 height + 1.40, then option B -12)")   # L10
     ROWS.append(row(dk("descent_arm"), "other", "s6", arm["kind"], arm["name"], arm["shape"] + " | 12.3 R1: z held 10 under the cut rail bottom (run-7 height + 1.40), not tied to the raised capture_end (Sean-owned change)",
                     arm["keys"] + ["guide.rail_length"], {"z_min": f"{RAIL_ZMIN} - frame_upper.descent_arm_gap - frame_upper.descent_arm_thickness",
                                                           "z_max": f"{RAIL_ZMIN} - frame_upper.descent_arm_gap"}, plan=arm.get("plan_poly"), place=arm.get("place"), moves=False))
     post = spec_row(dk("descent_stop_post"), "s6")
-    ROWS.append(row(dk("descent_stop_post"), "other", "s6", post["kind"], post["name"], post["shape"] + " | 12.3 R1: post from the arm top up to the pad raised with capture_end (+175.00) (Sean-owned change)",
+    ROWS.append(row(dk("descent_stop_post"), "other", "s6", post["kind"], post["name"], post["shape"] + " | 12.3 R1: post from the arm top up to the pad raised with capture_end (+175.00 against the base stack; +163.00 z_S against run 7, stack down 12) (Sean-owned change)",
                     post["keys"] + ["guide.rail_length"], {"z_min": f"{RAIL_ZMIN} - frame_upper.descent_arm_gap", "z_max": "ring_bottom_low - stop.pad_thickness"},
                     plan=post.get("plan_poly"), place=post.get("place"), moves=False))
 for j in range(3):
     ROWS.append(row(f"link_{int(P0.get('pinion.angle')[j])}", "link", "s6", "cylinder", "stabilizer link rod",
-                    "M8 steel threaded rod at r link.radius, theta link.angle[j], ring underside to stabilizer top; spherical washers and double nuts each end; vertical load only",
+                    "M8 steel threaded rod at r link.radius, theta link.angle[j], ring underside to stabilizer top (drawn face to face); top end tapped blind into the ring underside (helical-coil insert) "
+                    "with a lock nut under the ring, nothing above the ring top; bottom end through the stabilizer D9 hole, spherical washer pair, nut and jam nut under the stabilizer; tension only",
                     ["link.radius", "link.angle", "link.rod_d", "ring.position_above_tip", "stabilizer.position_above_tip", "stabilizer.ring_thickness"],
                     {"z_min": STAB_TOP, "z_max": "ring_bottom"},
                     place={"r_in": "link.radius", "r_out": "link.radius", "theta": f"link.angle[{j}]", "half_width": "link.rod_d / 2", "footprint": "round"},
-                    neighbours=[nb("stabilizer_ring", "C", 0, "rod nut on the stabilizer top"), nb("ring", "C", 0, "rod nut under the ring")]
+                    neighbours=[nb("stabilizer_ring", "C", 0, "rod nut under the stabilizer"), nb("ring", "C", 0, "rod at the ring underside (tapped, L5)")]
                     + [nb(f"stab_ear_{k}", "G", G10, "rod beside the ear root") for k in COL]))
 assert [int(x) for x in P0.get("pinion.angle")] == [int(x) for x in OVL["link.angle"]["value"]], "link.angle != pinion.angle"
 # node blocks deleted (ruling item 4): replaced by geometry-free rows (no z_rule), reason carried for not_modelled
@@ -506,7 +532,7 @@ def seat_half(sign):
 
 
 ROWS.append(row("receiver_seat", "receiver_seat", "s2", "plate", "receiver seat",
-                "6061-T6 plate between the base-frame plate supports (x +-82, on their inner faces), y +-110, z_A -12 to 0, top flush with the frame top; D160.4 spigot hole; 4 x M5 tapped on PCD 180 for the shoulder bolts; hung on two 30 x 30 x 3 angles in the support slots (angles not modelled)",
+                "6061-T6 plate between the base-frame plate supports (x +-82, on their inner faces), y +-110, z_A -12 to 0, top flush with the frame top; D160.4 spigot hole; 4 x M5 tapped on PCD 180 for the shoulder bolts; hung on two 30 x 30 x 3 angles in the support slots (angles drawn as ASSUMED envelopes receiver_seat_angle_px / _nx)",
                 ["frame.support_x", "profile.width", "receiver_seat.size_y", "receiver_seat.thickness", "receiver_seat.spigot_hole_dia"],
                 {"z_min": "-receiver_seat.thickness", "z_max": 0}, plan=[seat_half(1), seat_half(-1)], moves=False,
                 neighbours=[nb("receiver_shoulder", "C", 0, "shoulder on the seat (Design Notes 32 seat face)"), nb("base_frame", "C", 0, "seat on the support inner faces"),
@@ -517,6 +543,7 @@ sp4.update(z_rule={"z_min": "-receiver_seat.thickness", "z_max": 0}, revision="1
            shape=sp4["shape"] + " | 12.3 option B: spigot z_A -12 to 0 in the receiver_seat hole")
 sp4["section_true"] = {"spigot": ["receiver.floor_hole_dia / 2", "receiver.spigot_od / 2", "-receiver_seat.thickness", 0]}
 sp4["neighbours"] = []
+sp4["keys"] = [k for k in sp4["keys"] if k not in ("base.plate_thickness", "base.spigot_hole_dia")] + ["receiver_seat.thickness", "receiver_seat.spigot_hole_dia"]   # T7
 ROWS.append(sp4)
 
 # verify: every row expression evaluates under the layer at every pose (S6 stack names; s2/s4 hosts use their own)
@@ -545,7 +572,7 @@ with open(S3D / "design_12.3.yaml", "w", encoding="utf-8") as fh:
     yaml.safe_dump(design, fh, sort_keys=False, width=200, allow_unicode=True)
 
 json.dump({"stiffness": STIFF, "terms_stab": {k: v[0] for k, v in terms_stab.items()}, "terms_ring": {k: v[0] for k, v in terms_ring.items()},
-           "bracket_k": kb, "mass": MASS, "travel": TRAVEL, "tips_z_S": TIP, "gate": GATE, "k_expr": {"stab": k_s, "ring": k_r}},
+           "bracket_k": kb, "mass": MASS, "thread": THREAD, "travel": TRAVEL, "tips_z_S": TIP, "gate": GATE, "k_expr": {"stab": k_s, "ring": k_r}},
           open(HERE / "make_layer.json", "w"), indent=1)
 say(f"rows {len(ROWS)}, overlay keys {len(OVL)}")
 say("SENTINEL make_layer.py done")

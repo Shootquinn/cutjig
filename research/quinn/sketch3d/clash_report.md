@@ -1,8 +1,8 @@
 # Step 12.3 clash report: 3D sketch assembly (S1 r16, S2 r16, S3 r14, S4 r8, S6 r7, 12.3 overlay and design rows)
 
-Step 12.3 layer: `research/quinn/sketch3d/proposed_overlay_12.3.yaml` (sha256 `ac76d3ce75f7`, 81 keys changed against params + proposed) and `research/quinn/sketch3d/design_12.3.yaml` (sha256 `e0dddc2222a6`). Deleted: base_plate, gear_guard_1 to _3 (Design Notes 26), the six hanger struts (superseded, Detail 12.3 R1) and node_block_30 / _150 / _270 (R1 gate item 4). Receiver seat option B: base stack down 12 (tie underside 2035.40 z_S, frame top 2085.40 z_S). Stroke 600: capture_end tip +175 against run 7, other poses -12. New: rails cut to 850, two-block stabilizer carriages, stabilizer brackets (plate, top member, post, ear), three M8 link rods, receiver_seat; descent arms, posts and pads re-tied (Sean-owned).
+Step 12.3 layer: `research/quinn/sketch3d/proposed_overlay_12.3.yaml` (sha256 `f8d041106ed8`, 84 keys changed against params + proposed) and `research/quinn/sketch3d/design_12.3.yaml` (sha256 `78ef06753cf9`). Deleted: base_plate, gear_guard_1 to _3 (Design Notes 26), the six hanger struts (superseded, Detail 12.3 R1) and node_block_30 / _150 / _270 (R1 gate item 4). Receiver seat option B: base stack down 12 (tie underside 2035.40 z_S, frame top 2085.40 z_S). Stroke 600: capture_end tip +175.00 against the base stack and +163.00 z_S against run 7 (stack down 12); other poses -12.00 z_S. New: rails cut to 850, two-block stabilizer carriages, stabilizer brackets (plate, top member, post, ear), three M8 link rods, receiver_seat with its two hanger angles as ASSUMED envelopes; descent arms, posts and pads re-tied (Sean-owned).
 
-Build: HEAD `07ccf8a61ded`, FreeCAD 1.1.4, poses load, start, capture_end, park, top_stop. Solids per pose: load 191, start 191, capture_end 191, park 190, top_stop 190. Pairs: 3086 boolean pairs over the five poses (bounding boxes within max(10, g_min) mm), 87259 separated by the prefilter. Findings: 335 pose rows, 67 distinct pair/class/tag rows; 5 pose rows are boolean errors. N table: 489 pose rows. Inputs and their SHA-256 are in `not_modelled.md`.
+Build: HEAD `3fea0dcb630e`, FreeCAD 1.1.4, poses load, start, capture_end, park, top_stop. Solids per pose: load 193, start 193, capture_end 193, park 192, top_stop 192. Pairs: 3126 boolean pairs over the five poses (bounding boxes within max(10, g_min) mm), 89130 separated by the prefilter. Findings: 335 pose rows, 67 distinct pair/class/tag rows; 5 pose rows are boolean errors. N table: 489 pose rows. Inputs and their SHA-256 are in `not_modelled.md`.
 
 Rules: class from the spec neighbours over every view at the pose (C if any view says C; M where an N view's source names a mesh; N; G with the largest g_min; else F; undeclared pairs F). Overlap is V > 1 mm3 and t = 2V/A > 0.05 mm (common with fuzzy 0.05). F and G overlap is a finding; G also when distToShape < g_min - 0.05; C when overlapping or open by more than 0.05; M re-runs S2-3 on the 3D pinion back face (pitch radius to gear.pitch_diameter / 2 within 0.05). Top stop (A3-3): neighbour entries flagged stop_overtravel are the only views of nut_housing / stop_sleeve a, b, c there; park entries are not carried to top_stop. Tag (A3-4) build_artefact: the boolean failed; a solid declares a stand-in (rule 2 (d) depth cylinder, rule 4 gear blank, screw cylinder, lift-motor box or revolved pinion, the stabilizer_ring section that omits its roller pockets, rule 5 ASSUMED envelope; a rotated copy takes its c row's); or one solid's box lies inside the other's on xy, xz or yz and the outer solid is a full-fill form (place_round, place_radial, plan_poly, depth). A base_part or section outer is geometry. back_cap / drill_tube (A3-5): C in S2, G 0 in S1, S3 and S6; open by the designed socket clearance (drill.barrel_socket_d - drill.tube_od) / 2 = 0.100, verdict ok, tag view_disagreement. Base parts (B2): Step 7 models translated in z only; receiver and collet (collet_100p0_clamped_Kd1, as the Kd1 holder) on the receiver floor datum (model z 0 = floor, z_S 100), holder and wing nut with model z_min on their S1 r16 row bottoms. Step 12.3 classes: a design neighbour entry (design_12.3.yaml) governs its pair; spec entries naming a deleted id are dropped.
 
@@ -94,14 +94,16 @@ The six hanger struts and their node blocks are deleted (Detail 12.3 R1); the S2
 | B60 | rail_c / ring | all | G | 10.0 | 0.0 | 0.000 | 6.183 | (30, -263, 1860) | stand-in ring: rule 2 (d): depth-only row, cylinder of radius max /depth/ on the drill axis (contain. Owner: Quinn (3D model stand-in form; no design action) |
 | B61 | receiver / wingnut | all | C |  | 0.0 | 0.000 | 0.000 | (-73, 3, 146) | common raised: Null shape at every pose; this C pair is unchecked. Owner: Quinn (boolean failed; check by hand) |
 
-## ASSUMED envelopes (rule 5, other developer)
+## ASSUMED envelopes (rule 5)
 
-Engineer stand-ins with no source; their pairs carry the build_artefact tag.
+Engineer stand-ins with no drawn source. iris_envelope and spider_joint_envelope: other developer; their pairs carry the build_artefact tag. receiver_seat_angle_px / _nx: Quinn (12.3 design, visual gate F3).
 
 | Envelope | Status | Keys | Extent |
 |---|---|---|---|
 | iris_envelope | ASSUMED | iris.throat_open_radius, drill.inner_barrel_id, drill.head_length (tip, head_top) | rule 5: iris (other developer): annulus iris.throat_open_radius to drill.inner_barrel_id / 2 over the head band tip to head_top |
 | spider_joint_envelope | ASSUMED | drill.inner_barrel_id, drill.length (drill_top), drill.barrel_socket_floor_above_tip | rule 5: spider-to-inner-barrel joint (other developer): disc r drill.inner_barrel_id / 2 from drill_top to the barrel socket floor |
+| receiver_seat_angle_px | ASSUMED | receiver_seat.angle_leg, receiver_seat.angle_thickness, receiver_seat.size_y, receiver_seat.thickness, frame.support_x, profile.width | 12.3 F3: receiver-seat hanger angle 30 x 30 x 3 (receiver_seat.form), L section on the support inner face x +82, bolts not drawn |
+| receiver_seat_angle_nx | ASSUMED | receiver_seat.angle_leg, receiver_seat.angle_thickness, receiver_seat.size_y, receiver_seat.thickness, frame.support_x, profile.width | 12.3 F3: receiver-seat hanger angle 30 x 30 x 3 (receiver_seat.form), L section on the support inner face x -82, bolts not drawn |
 
 ## N table (declared non-contact overlaps, for review; not findings)
 
@@ -212,13 +214,13 @@ Engineer stand-ins with no source; their pairs carry the build_artefact tag.
 
 ## Changes from run 7
 
-Pairs against `out_run7/` (run 7, aa7614d), per pose, collapsed over poses: 199 removed, 0 changed in class, verdict or tag, 71 added. Run 7 and Rebuild give class, verdict, tag and distance at the first listed pose.
+Pairs against `out_run7/` (run 7, aa7614d), per pose, collapsed over poses: 199 removed, 0 changed in class, verdict or tag, 79 added. Run 7 and Rebuild give class, verdict, tag and distance at the first listed pose.
 
 | Poses | Pair | Change | Run 7 | Rebuild | Note |
 |---|---|---|---|---|---|
 | start, capture_end | anchor_a / hanger_210_150 | removed | G ok, d 13.52 |  | hanger_210_150 superseded, Detail 12.3 R1: pair gone. Owner: Quinn (12.3 deletion; no action) |
 | start, capture_end | anchor_a / hanger_90_150 | removed | G ok, d 13.52 |  | hanger_90_150 superseded, Detail 12.3 R1: pair gone. Owner: Quinn (12.3 deletion; no action) |
-| capture_end | anchor_a / park_pin_lug | removed | F ok, d 19.00 |  | capture_end parts raised 175 (stroke 600); the pair moved outside the 10 mm prefilter (run 7 ok). Owner: Quinn (12.3 rebuild; no action) |
+| capture_end | anchor_a / park_pin_lug | removed | F ok, d 19.00 |  | capture_end parts raised 175 against the stack, +163 z_S against run 7 (stroke 600); the pair moved outside the 10 mm prefilter (run 7 ok). Owner: Quinn (12.3 rebuild; no action) |
 | start, capture_end | anchor_b / hanger_330_30 | removed | G ok, d 13.52 |  | hanger_330_30 superseded, Detail 12.3 R1: pair gone. Owner: Quinn (12.3 deletion; no action) |
 | start, capture_end | anchor_b / hanger_90_30 | removed | G ok, d 13.52 |  | hanger_90_30 superseded, Detail 12.3 R1: pair gone. Owner: Quinn (12.3 deletion; no action) |
 | start, capture_end | anchor_bearing_a / hanger_210_150 | removed | F ok, d 29.16 |  | hanger_210_150 superseded, Detail 12.3 R1: pair gone. Owner: Quinn (12.3 deletion; no action) |
@@ -254,7 +256,7 @@ Pairs against `out_run7/` (run 7, aa7614d), per pose, collapsed over poses: 199 
 | start, capture_end | bracket_anchor_b / hanger_330_30 | removed | F ok, d 15.12 |  | hanger_330_30 superseded, Detail 12.3 R1: pair gone. Owner: Quinn (12.3 deletion; no action) |
 | load, park, top_stop | bracket_guide_a / gear_guard_1 | removed | F ok, d 52.66 |  | gear_guard_1 deleted, Design Notes 26: pair gone. Owner: Quinn (12.3 deletion; no action) |
 | load, park, top_stop | bracket_guide_b / gear_guard_3 | removed | F ok, d 52.66 |  | gear_guard_3 deleted, Design Notes 26: pair gone. Owner: Quinn (12.3 deletion; no action) |
-| capture_end | collar / drill_head | removed | G ok, d 25.00 |  | capture_end parts raised 175 (stroke 600); the pair moved outside the 10 mm prefilter (run 7 ok). Owner: Quinn (12.3 rebuild; no action) |
+| capture_end | collar / drill_head | removed | G ok, d 25.00 |  | capture_end parts raised 175 against the stack, +163 z_S against run 7 (stroke 600); the pair moved outside the 10 mm prefilter (run 7 ok). Owner: Quinn (12.3 rebuild; no action) |
 | capture_end | core_750 / hanger_90_150 | removed | F ok, d 65.00 |  | hanger_90_150 superseded, Detail 12.3 R1: pair gone. Owner: Quinn (12.3 deletion; no action) |
 | capture_end | core_750 / hanger_90_30 | removed | F ok, d 65.00 |  | hanger_90_30 superseded, Detail 12.3 R1: pair gone. Owner: Quinn (12.3 deletion; no action) |
 | start, capture_end | coupling_a / hanger_210_150 | removed | F ok, d 31.34 |  | hanger_210_150 superseded, Detail 12.3 R1: pair gone. Owner: Quinn (12.3 deletion; no action) |
@@ -262,7 +264,7 @@ Pairs against `out_run7/` (run 7, aa7614d), per pose, collapsed over poses: 199 
 | start, capture_end | coupling_sleeve_a / hanger_210_150 | removed | F ok, d 19.84 |  | hanger_210_150 superseded, Detail 12.3 R1: pair gone. Owner: Quinn (12.3 deletion; no action) |
 | start, capture_end | coupling_sleeve_a / hanger_90_150 | removed | F ok, d 19.84 |  | hanger_90_150 superseded, Detail 12.3 R1: pair gone. Owner: Quinn (12.3 deletion; no action) |
 | start | coupling_sleeve_a / node_block_150 | removed | F ok, d 24.00 |  | node_block_150 deleted, Detail 12.3 R1 gate item 4: pair gone. Owner: Quinn (12.3 deletion; no action) |
-| capture_end | coupling_sleeve_a / park_pin_lug | removed | F ok, d 21.40 |  | capture_end parts raised 175 (stroke 600); the pair moved outside the 10 mm prefilter (run 7 ok). Owner: Quinn (12.3 rebuild; no action) |
+| capture_end | coupling_sleeve_a / park_pin_lug | removed | F ok, d 21.40 |  | capture_end parts raised 175 against the stack, +163 z_S against run 7 (stroke 600); the pair moved outside the 10 mm prefilter (run 7 ok). Owner: Quinn (12.3 rebuild; no action) |
 | start, capture_end | coupling_sleeve_b / hanger_330_30 | removed | F ok, d 19.84 |  | hanger_330_30 superseded, Detail 12.3 R1: pair gone. Owner: Quinn (12.3 deletion; no action) |
 | start, capture_end | coupling_sleeve_b / hanger_90_30 | removed | F ok, d 19.84 |  | hanger_90_30 superseded, Detail 12.3 R1: pair gone. Owner: Quinn (12.3 deletion; no action) |
 | start | coupling_sleeve_b / node_block_30 | removed | F ok, d 24.00 |  | node_block_30 deleted, Detail 12.3 R1 gate item 4: pair gone. Owner: Quinn (12.3 deletion; no action) |
@@ -425,6 +427,8 @@ Pairs against `out_run7/` (run 7, aa7614d), per pose, collapsed over poses: 199 
 | all | base_frame / frame_upper_c | added |  | F ok, d 10.00 | option B: the stack dropped 12 against the fixed base_frame; the pair moved inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 rebuild; no action) |
 | all | base_frame / loadcell_box | added |  | F ok, d 0.00 | option B: the stack dropped 12 against the fixed base_frame; the pair moved inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 rebuild; no action) |
 | all | base_frame / receiver_seat | added |  | C ok, d 0.00 | new 12.3 part receiver_seat; clash row inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 design) |
+| all | base_frame / receiver_seat_angle_nx | added |  | F ok, d 0.00 | new 12.3 part receiver_seat_angle_nx; clash row inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 design) |
+| all | base_frame / receiver_seat_angle_px | added |  | F ok, d 0.00 | new 12.3 part receiver_seat_angle_px; clash row inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 design) |
 | all | base_frame / receiver_shoulder | added |  | F ok, d 0.00 | option B: the stack dropped 12 against the fixed base_frame; the pair moved inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 rebuild; no action) |
 | start, capture_end | descent_arm / stab_post_a | added |  | G ok, d 14.04 | new 12.3 part stab_post_a; clash row inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 design) |
 | start, capture_end | descent_arm_b / stab_post_b | added |  | G ok, d 14.04 | new 12.3 part stab_post_b; clash row inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 design) |
@@ -462,8 +466,14 @@ Pairs against `out_run7/` (run 7, aa7614d), per pose, collapsed over poses: 199 
 | all | rail_c / stab_carriage_c | added |  | N n_table, d 0.00 | new 12.3 part stab_carriage_c; clash row inside the 10 mm prefilter, n_table. Owner: Quinn (12.3 design) |
 | load, park, top_stop | rail_c / stab_ear_c | added |  | F ok, d 80.00 | new 12.3 part stab_ear_c; clash row inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 design) |
 | all | receiver / receiver_seat | added |  | G ok, d 0.20 | new 12.3 part receiver_seat; clash row inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 design) |
+| all | receiver / receiver_seat_angle_nx | added |  | F ok, d 0.00 | new 12.3 part receiver_seat_angle_nx; clash row inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 design) |
+| all | receiver / receiver_seat_angle_px | added |  | F ok, d 0.00 | new 12.3 part receiver_seat_angle_px; clash row inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 design) |
+| all | receiver_seat / receiver_seat_angle_nx | added |  | F ok, d 0.00 | new 12.3 part receiver_seat, receiver_seat_angle_nx; clash row inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 design) |
+| all | receiver_seat / receiver_seat_angle_px | added |  | F ok, d 0.00 | new 12.3 part receiver_seat, receiver_seat_angle_px; clash row inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 design) |
 | all | receiver_seat / receiver_shoulder | added |  | C ok, d 0.00 | new 12.3 part receiver_seat; clash row inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 design) |
 | all | receiver_seat / receiver_spigot | added |  | G ok, d 0.20 | new 12.3 part receiver_seat; clash row inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 design) |
+| all | receiver_seat_angle_nx / receiver_spigot | added |  | F ok, d 0.00 | new 12.3 part receiver_seat_angle_nx; clash row inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 design) |
+| all | receiver_seat_angle_px / receiver_spigot | added |  | F ok, d 0.00 | new 12.3 part receiver_seat_angle_px; clash row inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 design) |
 | all | roller_a / stab_ear_a | added |  | F ok, d 24.19 | new 12.3 part stab_ear_a; clash row inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 design) |
 | all | roller_b / stab_ear_b | added |  | F ok, d 24.19 | new 12.3 part stab_ear_b; clash row inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 design) |
 | all | roller_carrier_a / stab_ear_a | added |  | G ok, d 12.00 | new 12.3 part stab_ear_a; clash row inside the 10 mm prefilter, verdict ok. Owner: Quinn (12.3 design) |

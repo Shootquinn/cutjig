@@ -33,3 +33,75 @@
 2026-12-06 03:00:22 SKETCH3D BUILD COMPLETE (27.1s)
 2026-12-06 03:00:22 control push_c exit 0
 2026-12-06 03:00:23 RUN_ALL COMPLETE
+
+==== sub-step 6b ====
+2026-12-06 03:24:36 RUN_ALL START pid 1516499
+2026-12-06 03:24:37 BUILD START control=None poses=None stages=None
+2026-12-06 03:24:40 T3D-0 gate ok (1850 keys)
+2026-12-06 03:24:41 plan: 237 ids, 62 not modelled, 193 solids at load, 0 cross rows (4.0s)
+2026-12-06 03:27:08 freecadcmd exit 0 in 147.6s
+2026-12-06 03:27:08 SKETCH3D BUILD COMPLETE (151.6s)
+2026-12-06 03:27:08 main build exit 0
+2026-12-06 03:27:09 BUILD START control=keys_read poses=None stages=None
+2026-12-06 03:27:12 T3D-0 INPUT GATE FAILED, build stopped: s4 base.plate_thickness: recorded 12 evaluated 13.0; s3 base.plate_thickness: recorded 12 evaluated 13.0; s6 base.plate_thickness: recorded 12 evaluated 13.0; s2 base.plate_thickness: recorded 12 evaluated 13.0; s1 base.plate_thickness: recorded 12 evaluated 13.0
+2026-12-06 03:27:12 control keys_read exit 0
+2026-12-06 03:27:12 BUILD START control=drop_row poses=None stages=None
+2026-12-06 03:27:15 T3D-0 gate ok (1850 keys)
+2026-12-06 03:27:16 plan: 237 ids, 62 not modelled, 192 solids at load, 0 cross rows (4.0s)
+2026-12-06 03:27:25 freecadcmd exit 0 in 8.5s
+2026-12-06 03:27:25 SKETCH3D BUILD COMPLETE (12.5s)
+2026-12-06 03:27:25 control drop_row exit 0
+2026-12-06 03:27:25 BUILD START control=shift_band poses=None stages=None
+2026-12-06 03:27:29 T3D-0 gate ok (1850 keys)
+2026-12-06 03:27:30 plan: 237 ids, 62 not modelled, 193 solids at load, 0 cross rows (4.7s)
+2026-12-06 03:27:39 freecadcmd exit 0 in 8.8s
+2026-12-06 03:27:39 SKETCH3D BUILD COMPLETE (13.5s)
+2026-12-06 03:27:39 control shift_band exit 0
+2026-12-06 03:27:39 BUILD START control=move_part poses=None stages=None
+2026-12-06 03:27:42 T3D-0 gate ok (1850 keys)
+2026-12-06 03:27:43 plan: 237 ids, 62 not modelled, 193 solids at load, 0 cross rows (4.0s)
+2026-12-06 03:28:06 freecadcmd exit 0 in 22.8s
+2026-12-06 03:28:06 SKETCH3D BUILD COMPLETE (26.8s)
+2026-12-06 03:28:06 control move_part exit 0
+2026-12-06 03:28:07 BUILD START control=push_c poses=None stages=None
+2026-12-06 03:28:10 T3D-0 gate ok (1850 keys)
+2026-12-06 03:28:12 plan: 237 ids, 62 not modelled, 193 solids at load, 0 cross rows (4.9s)
+2026-12-06 03:28:33 freecadcmd exit 0 in 21.2s
+2026-12-06 03:28:33 SKETCH3D BUILD COMPLETE (26.2s)
+2026-12-06 03:28:33 control push_c exit 0
+clash_report.md prose words 844
+Traceback (most recent call last):
+  File "C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig\research\quinn\sketch3d\s3d_report.py", line 407, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig\research\quinn\sketch3d\s3d_report.py", line 238, in main
+    N += [f"| {s['id']} | ASSUMED | {ENV[s['id']]} | {s['simplification']} |" for s in envs]
+                                     ~~~^^^^^^^^^
+KeyError: 'receiver_seat_angle_px'
+2026-12-06 03:28:37 report exit 0
+iso_load.png mesh-vs-solids bbox max diff 0.100
+iso_start.png mesh-vs-solids bbox max diff 0.100
+iso_capture_end.png mesh-vs-solids bbox max diff 0.100
+iso_park.png mesh-vs-solids bbox max diff 0.100
+iso_top_stop.png mesh-vs-solids bbox max diff 0.100
+section_screw_c.png
+closeup_stab_bracket_a_load.png
+closeup_stab_bracket_a_tz.png
+2026-12-06 03:28:47 render exit 0
+2026-12-06 03:28:47 RUN_ALL COMPLETE
+==== sub-step 6b resume (report fix, F6/F7 render fixes) ====
+2026-12-06 15:57:42 RUN_ALL START pid 364 mode report_render
+clash_report.md prose words 863
+not_modelled.md prose words 264
+placeholders.md rows 25 prose words 46
+2026-12-06 15:57:46 report exit 0
+iso_load.png mesh-vs-solids bbox max diff 0.100
+iso_start.png mesh-vs-solids bbox max diff 0.100
+iso_capture_end.png mesh-vs-solids bbox max diff 0.100
+iso_park.png mesh-vs-solids bbox max diff 0.100
+iso_top_stop.png mesh-vs-solids bbox max diff 0.100
+section_screw_c.png
+closeup_stab_bracket_a_load.png
+closeup_stab_bracket_a_tz.png
+2026-12-06 15:58:00 render exit 0
+2026-12-06 15:58:00 RUN_ALL COMPLETE FAIL=0

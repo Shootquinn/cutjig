@@ -1,0 +1,282 @@
+{
+ "load": {
+  "link_210:top_lock_nut": {
+   "least": 24.442,
+   "to": "pinion_a",
+   "overlaps_mm3": [],
+   "env_z": [
+    1840.34,
+    1848.34
+   ]
+  },
+  "link_210:bottom_stack": {
+   "least": 21.03,
+   "to": "stab_ear_a",
+   "overlaps_mm3": [],
+   "env_z": [
+    1064.84,
+    1086.34
+   ]
+  },
+  "link_330:top_lock_nut": {
+   "least": 24.442,
+   "to": "pinion_b",
+   "overlaps_mm3": [],
+   "env_z": [
+    1840.34,
+    1848.34
+   ]
+  },
+  "link_330:bottom_stack": {
+   "least": 21.03,
+   "to": "stab_ear_c",
+   "overlaps_mm3": [],
+   "env_z": [
+    1064.84,
+    1086.34
+   ]
+  },
+  "link_90:top_lock_nut": {
+   "least": 24.442,
+   "to": "pinion_c",
+   "overlaps_mm3": [],
+   "env_z": [
+    1840.34,
+    1848.34
+   ]
+  },
+  "link_90:bottom_stack": {
+   "least": 52.6,
+   "to": "drill_head",
+   "overlaps_mm3": [],
+   "env_z": [
+    1064.84,
+    1086.34
+   ]
+  }
+ },
+ "start": {
+  "link_210:top_lock_nut": {
+   "least": 24.442,
+   "to": "pinion_a",
+   "overlaps_mm3": [],
+   "env_z": [
+    1715.34,
+    1723.34
+   ]
+  },
+  "link_210:bottom_stack": {
+   "least": 21.03,
+   "to": "stab_ear_a",
+   "overlaps_mm3": [],
+   "env_z": [
+    939.84,
+    961.34
+   ]
+  },
+  "link_330:top_lock_nut": {
+   "least": 24.442,
+   "to": "pinion_b",
+   "overlaps_mm3": [],
+   "env_z": [
+    1715.34,
+    1723.34
+   ]
+  },
+  "link_330:bottom_stack": {
+   "least": 21.03,
+   "to": "stab_ear_c",
+   "overlaps_mm3": [],
+   "env_z": [
+    939.84,
+    961.34
+   ]
+  },
+  "link_90:top_lock_nut": {
+   "least": 24.442,
+   "to": "pinion_c",
+   "overlaps_mm3": [],
+   "env_z": [
+    1715.34,
+    1723.34
+   ]
+  },
+  "link_90:bottom_stack": {
+   "least": 52.6,
+   "to": "drill_head",
+   "overlaps_mm3": [],
+   "env_z": [
+    939.84,
+    961.34
+   ]
+  }
+ },
+ "capture_end": {
+  "link_210:top_lock_nut": {
+   "least": 24.442,
+   "to": "pinion_a",
+   "overlaps_mm3": [],
+   "env_z": [
+    1240.34,
+    1248.34
+   ]
+  },
+  "link_210:bottom_stack": {
+   "least": 21.03,
+   "to": "stab_ear_a",
+   "overlaps_mm3": [],
+   "env_z": [
+    464.84,
+    486.34
+   ]
+  },
+  "link_330:top_lock_nut": {
+   "least": 24.442,
+   "to": "pinion_b",
+   "overlaps_mm3": [],
+   "env_z": [
+    1240.34,
+    1248.34
+   ]
+  },
+  "link_330:bottom_stack": {
+   "least": 21.03,
+   "to": "stab_ear_c",
+   "overlaps_mm3": [],
+   "env_z": [
+    464.84,
+    486.34
+   ]
+  },
+  "link_90:top_lock_nut": {
+   "least": 24.442,
+   "to": "pinion_c",
+   "overlaps_mm3": [],
+   "env_z": [
+    1240.34,
+    1248.34
+   ]
+  },
+  "link_90:bottom_stack": {
+   "least": 52.6,
+   "to": "drill_head",
+   "overlaps_mm3": [],
+   "env_z": [
+    464.84,
+    486.34
+   ]
+  }
+ },
+ "park": {
+  "link_210:top_lock_nut": {
+   "least": 24.442,
+   "to": "pinion_a",
+   "overlaps_mm3": [],
+   "env_z": [
+    1840.34,
+    1848.34
+   ]
+  },
+  "link_210:bottom_stack": {
+   "least": 21.03,
+   "to": "stab_ear_a",
+   "overlaps_mm3": [],
+   "env_z": [
+    1064.84,
+    1086.34
+   ]
+  },
+  "link_330:top_lock_nut": {
+   "least": 24.442,
+   "to": "pinion_b",
+   "overlaps_mm3": [],
+   "env_z": [
+    1840.34,
+    1848.34
+   ]
+  },
+  "link_330:bottom_stack": {
+   "least": 21.03,
+   "to": "stab_ear_c",
+   "overlaps_mm3": [],
+   "env_z": [
+    1064.84,
+    1086.34
+   ]
+  },
+  "link_90:top_lock_nut": {
+   "least": 24.442,
+   "to": "pinion_c",
+   "overlaps_mm3": [],
+   "env_z": [
+    1840.34,
+    1848.34
+   ]
+  },
+  "link_90:bottom_stack": {
+   "least": 52.6,
+   "to": "drill_head",
+   "overlaps_mm3": [],
+   "env_z": [
+    1064.84,
+    1086.34
+   ]
+  }
+ },
+ "top_stop": {
+  "link_210:top_lock_nut": {
+   "least": 24.442,
+   "to": "pinion_a",
+   "overlaps_mm3": [],
+   "env_z": [
+    1845.34,
+    1853.34
+   ]
+  },
+  "link_210:bottom_stack": {
+   "least": 21.03,
+   "to": "stab_ear_a",
+   "overlaps_mm3": [],
+   "env_z": [
+    1069.84,
+    1091.34
+   ]
+  },
+  "link_330:top_lock_nut": {
+   "least": 24.442,
+   "to": "pinion_b",
+   "overlaps_mm3": [],
+   "env_z": [
+    1845.34,
+    1853.34
+   ]
+  },
+  "link_330:bottom_stack": {
+   "least": 21.03,
+   "to": "stab_ear_c",
+   "overlaps_mm3": [],
+   "env_z": [
+    1069.84,
+    1091.34
+   ]
+  },
+  "link_90:top_lock_nut": {
+   "least": 24.442,
+   "to": "pinion_c",
+   "overlaps_mm3": [],
+   "env_z": [
+    1845.34,
+    1853.34
+   ]
+  },
+  "link_90:bottom_stack": {
+   "least": 52.6,
+   "to": "drill_head",
+   "overlaps_mm3": [],
+   "env_z": [
+    1069.84,
+    1091.34
+   ]
+  }
+ }
+}

@@ -47,10 +47,17 @@ EXCLUDE = {
 }
 # A3-5: C pairs whose open gap is the designed clearance (other views G 0): verdict ok, tag view_disagreement
 VIEW_DISAGREE = {"back_cap|drill_tube": "(drill.barrel_socket_d - drill.tube_od) / 2"}
-# A3-4: nesting tags build_artefact only when the outer solid has one of these full-fill forms
+# A3-4: nesting tags build_artefact only when the outer solid has one of these full-fill forms, and (12.3 cross-review T6)
+# the outer row is not a 12.3 design row (revision '12.3' rows are exact geometry)
 STANDIN_FORMS = ("place_round", "place_radial", "plan_poly", "depth", "assumed_envelope")
-# Simplifications that name a feature the 2D row omits (A3-4; cross-review section 2)
+STANDIN_EXEMPT_REVISION = "12.3"
+# Simplifications that name a feature the 2D row omits (A3-4; cross-review section 2). 12.3 cross-review T6: a ROW_OMITS
+# stand-in tags a finding only when its location lies in the omitted feature (zone below, evaluated keys)
 ROW_OMITS = {"stabilizer_ring": "revolved section omits the roller pockets r 100 to 112 (cross-review 2: not in the 2D section row)"}
+ROW_OMIT_ZONES = {"stabilizer_ring": {"r": ["stabilizer.ring_id / 2", "stabilizer.pocket_r_out"], "angles": "stabilizer.roller_angle",
+                                      "half_width": "stabilizer.pocket_half_width"}}
+# 12.3 visual gate F7: second section plane, column c radial s = frame_upper.radius (rail_c centreline, bracket c)
+SECTION_PLANES = {"s_c": {"theta": "jackscrew.angle[2]", "s": "frame_upper.radius"}}
 PINION_FAMILY = {"pinion": "pinion_c", "iris_pinion": "iris_pinion_c"}
 # Step 12.3 (a): deleted ids, reason as the test plan (T3D-1 compares exactly)
 DELETE = {i: "deleted, Design Notes 26" for i in ("base_plate", "gear_guard_1", "gear_guard_2", "gear_guard_3")}
@@ -327,6 +334,29 @@ def recipe(P, specs, stacks, sketch, form, row, pose):
     raise ValueError(form)
 
 
+def seat_angles(P):
+    """12.3 visual gate F3: the two receiver-seat hanger angles (receiver_seat.form) as ASSUMED envelopes: L section
+    receiver_seat.angle_leg x angle_thickness, vertical leg on the plate-support inner face, horizontal leg under the
+    seat, length receiver_seat.size_y. Fixed. Only when the design file carries the receiver seat."""
+    if (design().get("receiver_seat") or {}).get("seat_id") != "receiver_seat":
+        return []
+    hx = P.get("frame.support_x") - P.get("profile.width") / 2
+    leg, t, hy = P.get("receiver_seat.angle_leg"), P.get("receiver_seat.angle_thickness"), P.get("receiver_seat.size_y") / 2
+    zb = -P.get("receiver_seat.thickness")
+    zs = lambda v: C.to_shop_floor(v, P)  # noqa: E731
+    out = []
+    for sg, nm in ((1, "px"), (-1, "nx")):
+        def box(x0, x1):
+            a, b = sorted((sg * x0, sg * x1))
+            return [[a, -hy], [b, -hy], [b, hy], [a, hy]]
+        out.append({"id": f"receiver_seat_angle_{nm}", "source_sketch": "s2", "revision": DESIGN_REV, "form": "assumed_envelope", "status": "ASSUMED",
+                    "moves": False, "kind": "envelope", "axis_theta": None,
+                    "simplification": f"12.3 F3: receiver-seat hanger angle {leg:g} x {leg:g} x {t:g} (receiver_seat.form), L section on the support inner face x {sg * hx:+g}, bolts not drawn",
+                    "prims": [{"type": "prism", "polys": [box(hx - t, hx)], "z": [zs(zb - leg), zs(zb)]},
+                              {"type": "prism", "polys": [box(hx - leg, hx)], "z": [zs(zb - t), zs(zb)]}]})
+    return out
+
+
 def exp_box(rec, form):
     z = [rec["z_min"], rec["z_max"]]
     if form == "plan_poly":
@@ -501,6 +531,7 @@ def build_plan(control=None, target=None):
             sols.append({"id": eid, "source_sketch": "s6", "revision": REV["s6"], "form": "assumed_envelope", "status": "ASSUMED",
                          "moves": True, "kind": "envelope", "axis_theta": None, "simplification": "rule 5: " + why,
                          "prims": [{"type": "revolve_z", "polys": prof}]})
+        sols += seat_angles(P)
         if control == "move_part" and pose == target["pose"]:
             for sdict in sols:
                 if sdict["id"] == target["pair"][0]:
@@ -564,5 +595,9 @@ def build_plan(control=None, target=None):
         "s23": {"pinions": s23["pinions"], "pitch_r": C.eval_expr(s23["pitch_r"], P, {}),
                 "heel_offset": C.eval_expr(s23["heel_offset"], P, {})},
         "view_disagree": {k: C.eval_expr(v, P, {}) for k, v in VIEW_DISAGREE.items()}, "standin_forms": list(STANDIN_FORMS),
+        "standin_exempt_revision": STANDIN_EXEMPT_REVISION,
+        "row_omit_zones": {i: {"r": [C.eval_expr(e, P, {}) for e in z["r"]], "angles": list(P.get(z["angles"])),
+                               "half_width": C.eval_expr(z["half_width"], P, {})} for i, z in ROW_OMIT_ZONES.items()},
+        "section_planes": {k: {"theta": C.eval_expr(v["theta"], P, {}), "s": C.eval_expr(v["s"], P, {})} for k, v in SECTION_PLANES.items()},
         "grow": GROW, "control": control, "target": target, "sentinel": SENTINEL,
     }

@@ -370,9 +370,9 @@ rows:
   role: other
   name: descent-stop arm
   shape: 'descent-stop arm, steel flat bar 40 x 20 in two pieces in member-a coordinates: a cleat on the member a counter-clockwise face (s frame_upper.radius, t 30 to t_c - 10) and an arm parallel to the
-    member radial at t_c 90.96 from s 264 to the post, 965.64 to 985.64 z_A (10 below the rail-a bottom end); carries the post at theta 176; carrier foot loadcell_foot_a 10.14 below the arm (plan 8.96;
-    Designer 2.L L0 2 (5)); the stub arm bracket_anchor_a is replaced by the carrier (Design Note 48) (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer P2 re-check N1) | 12.3 R1: z held
-    10 under the cut rail bottom (run-7 height + 1.40), not tied to the raised capture_end (Sean-owned change)'
+    member radial at t_c 90.96 from s 264 to the post, 955.04 to 975.04 z_A (run-7 height + 1.40, then option B -12) (10 below the rail-a bottom end); carries the post at theta 176; carrier foot loadcell_foot_a
+    10.14 below the arm (plan 8.96; Designer 2.L L0 2 (5)); the stub arm bracket_anchor_a is replaced by the carrier (Design Note 48) (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer
+    P2 re-check N1) | 12.3 R1: z held 10 under the cut rail bottom (run-7 height + 1.40), not tied to the raised capture_end (Sean-owned change)'
   kind: prism
   axis: null
   projection: rectangle
@@ -432,7 +432,7 @@ rows:
   role: other
   name: descent-stop post
   shape: 'descent-stop post, r 200 to 215 x 40 under the pad (same plan footprint, hidden by it) (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer P2 re-check N1) | 12.3 R1: post from
-    the arm top up to the pad raised with capture_end (+175.00) (Sean-owned change)'
+    the arm top up to the pad raised with capture_end (+175.00 against the base stack; +163.00 z_S against run 7, stack down 12) (Sean-owned change)'
   kind: prism
   axis: null
   projection: rectangle
@@ -829,10 +829,10 @@ rows:
   role: other
   name: descent-stop arm
   shape: 'descent-stop arm, steel flat bar 40 x 20 in two pieces in member-b coordinates: a cleat on the member b clockwise face (mirror of a, guide.rail_side -1) (s frame_upper.radius, t 30 to t_c - 10)
-    and an arm parallel to the member radial at t_c 90.96 from s 264 to the post, 965.64 to 985.64 z_A (10 below the rail-a bottom end); carries the post at theta 4; carrier foot loadcell_foot_b 10.14 below
-    the arm (plan 8.96; Designer 2.L L0 2 (5)); the stub arm bracket_anchor_b is replaced by the carrier (Design Note 48) (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer P2 re-check
-    N1) (member b set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1) | 12.3 R1: z held 10 under the cut rail bottom
-    (run-7 height + 1.40), not tied to the raised capture_end (Sean-owned change)'
+    and an arm parallel to the member radial at t_c 90.96 from s 264 to the post, 955.04 to 975.04 z_A (run-7 height + 1.40, then option B -12) (10 below the rail-a bottom end); carries the post at theta
+    4; carrier foot loadcell_foot_b 10.14 below the arm (plan 8.96; Designer 2.L L0 2 (5)); the stub arm bracket_anchor_b is replaced by the carrier (Design Note 48) (S6 inset, X1 shared with S1 / S2; struts
+    swept against it, Designer P2 re-check N1) (member b set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1) | 12.3 R1:
+    z held 10 under the cut rail bottom (run-7 height + 1.40), not tied to the raised capture_end (Sean-owned change)'
   kind: prism
   axis: null
   projection: rectangle
@@ -891,8 +891,8 @@ rows:
   role: other
   name: descent-stop post
   shape: 'descent-stop post, r 200 to 215 x 40 under the pad (same plan footprint, hidden by it) (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer P2 re-check N1) (member b set, clone
-    of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1) | 12.3 R1: post from the arm top up to the pad raised with capture_end (+175.00)
-    (Sean-owned change)'
+    of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1) | 12.3 R1: post from the arm top up to the pad raised with capture_end (+175.00
+    against the base stack; +163.00 z_S against run 7, stack down 12) (Sean-owned change)'
   kind: prism
   axis: null
   projection: rectangle
@@ -1289,10 +1289,10 @@ rows:
   role: other
   name: descent-stop arm
   shape: 'descent-stop arm, steel flat bar 40 x 20 in two pieces in member-c coordinates: a cleat on the member c counter-clockwise face (s frame_upper.radius, t 30 to t_c - 10) and an arm parallel to the
-    member radial at t_c 90.96 from s 264 to the post, 965.64 to 985.64 z_A (10 below the rail-a bottom end); carries the post at theta 296; the member c load-cell set is on the clockwise flank (Design
-    Note 48 addendum D1 A); the stub arm bracket_anchor_c is replaced by the carrier (Design Note 48) (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer P2 re-check N1) (member c set,
-    clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1) | 12.3 R1: z held 10 under the cut rail bottom (run-7 height + 1.40),
-    not tied to the raised capture_end (Sean-owned change)'
+    member radial at t_c 90.96 from s 264 to the post, 955.04 to 975.04 z_A (run-7 height + 1.40, then option B -12) (10 below the rail-a bottom end); carries the post at theta 296; the member c load-cell
+    set is on the clockwise flank (Design Note 48 addendum D1 A); the stub arm bracket_anchor_c is replaced by the carrier (Design Note 48) (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer
+    P2 re-check N1) (member c set, clone of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1) | 12.3 R1: z held 10 under the cut
+    rail bottom (run-7 height + 1.40), not tied to the raised capture_end (Sean-owned change)'
   kind: prism
   axis: null
   projection: rectangle
@@ -1351,8 +1351,8 @@ rows:
   role: other
   name: descent-stop post
   shape: 'descent-stop post, r 200 to 215 x 40 under the pad (same plan footprint, hidden by it) (S6 inset, X1 shared with S1 / S2; struts swept against it, Designer P2 re-check N1) (member c set, clone
-    of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1) | 12.3 R1: post from the arm top up to the pad raised with capture_end (+175.00)
-    (Sean-owned change)'
+    of the member a row at 2.R R1 under the S6 symmetry premise; clearances re-measured at the drawing pass; Designer 2.R R0 1.1) | 12.3 R1: post from the arm top up to the pad raised with capture_end (+175.00
+    against the base stack; +163.00 z_S against run 7, stack down 12) (Sean-owned change)'
   kind: prism
   axis: null
   projection: rectangle
@@ -1390,7 +1390,8 @@ rows:
   sketch: s6
   role: link
   name: stabilizer link rod
-  shape: M8 steel threaded rod at r link.radius, theta link.angle[j], ring underside to stabilizer top; spherical washers and double nuts each end; vertical load only
+  shape: M8 steel threaded rod at r link.radius, theta link.angle[j], ring underside to stabilizer top (drawn face to face); top end tapped blind into the ring underside (helical-coil insert) with a lock
+    nut under the ring, nothing above the ring top; bottom end through the stabilizer D9 hole, spherical washer pair, nut and jam nut under the stabilizer; tension only
   kind: cylinder
   axis: Z
   projection: rectangle
@@ -1416,11 +1417,11 @@ rows:
   - id: stabilizer_ring
     class: C
     g_min: 0
-    source: 'design 12.3 R1: rod nut on the stabilizer top'
+    source: 'design 12.3 R1: rod nut under the stabilizer'
   - id: ring
     class: C
     g_min: 0
-    source: 'design 12.3 R1: rod nut under the ring'
+    source: 'design 12.3 R1: rod at the ring underside (tapped, L5)'
   - id: stab_ear_a
     class: G
     g_min: 10.0
@@ -1443,7 +1444,8 @@ rows:
   sketch: s6
   role: link
   name: stabilizer link rod
-  shape: M8 steel threaded rod at r link.radius, theta link.angle[j], ring underside to stabilizer top; spherical washers and double nuts each end; vertical load only
+  shape: M8 steel threaded rod at r link.radius, theta link.angle[j], ring underside to stabilizer top (drawn face to face); top end tapped blind into the ring underside (helical-coil insert) with a lock
+    nut under the ring, nothing above the ring top; bottom end through the stabilizer D9 hole, spherical washer pair, nut and jam nut under the stabilizer; tension only
   kind: cylinder
   axis: Z
   projection: rectangle
@@ -1469,11 +1471,11 @@ rows:
   - id: stabilizer_ring
     class: C
     g_min: 0
-    source: 'design 12.3 R1: rod nut on the stabilizer top'
+    source: 'design 12.3 R1: rod nut under the stabilizer'
   - id: ring
     class: C
     g_min: 0
-    source: 'design 12.3 R1: rod nut under the ring'
+    source: 'design 12.3 R1: rod at the ring underside (tapped, L5)'
   - id: stab_ear_a
     class: G
     g_min: 10.0
@@ -1496,7 +1498,8 @@ rows:
   sketch: s6
   role: link
   name: stabilizer link rod
-  shape: M8 steel threaded rod at r link.radius, theta link.angle[j], ring underside to stabilizer top; spherical washers and double nuts each end; vertical load only
+  shape: M8 steel threaded rod at r link.radius, theta link.angle[j], ring underside to stabilizer top (drawn face to face); top end tapped blind into the ring underside (helical-coil insert) with a lock
+    nut under the ring, nothing above the ring top; bottom end through the stabilizer D9 hole, spherical washer pair, nut and jam nut under the stabilizer; tension only
   kind: cylinder
   axis: Z
   projection: rectangle
@@ -1522,11 +1525,11 @@ rows:
   - id: stabilizer_ring
     class: C
     g_min: 0
-    source: 'design 12.3 R1: rod nut on the stabilizer top'
+    source: 'design 12.3 R1: rod nut under the stabilizer'
   - id: ring
     class: C
     g_min: 0
-    source: 'design 12.3 R1: rod nut under the ring'
+    source: 'design 12.3 R1: rod at the ring underside (tapped, L5)'
   - id: stab_ear_a
     class: G
     g_min: 10.0
@@ -1586,7 +1589,7 @@ rows:
   role: receiver_seat
   name: receiver seat
   shape: 6061-T6 plate between the base-frame plate supports (x +-82, on their inner faces), y +-110, z_A -12 to 0, top flush with the frame top; D160.4 spigot hole; 4 x M5 tapped on PCD 180 for the shoulder
-    bolts; hung on two 30 x 30 x 3 angles in the support slots (angles not modelled)
+    bolts; hung on two 30 x 30 x 3 angles in the support slots (angles drawn as ASSUMED envelopes receiver_seat_angle_px / _nx)
   kind: plate
   axis: null
   projection: rectangle
@@ -1803,8 +1806,8 @@ rows:
   keys:
   - receiver.floor_hole_dia
   - receiver.spigot_od
-  - base.plate_thickness
-  - base.spigot_hole_dia
+  - receiver_seat.thickness
+  - receiver_seat.spigot_hole_dia
   z_rule:
     z_min: -receiver_seat.thickness
     z_max: 0
