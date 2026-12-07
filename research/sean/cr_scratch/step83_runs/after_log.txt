@@ -1,0 +1,1787 @@
+.............................FFFFFFFFFFFFFFF........F................... [  9%]
+........................................................................ [ 19%]
+.F...................................................................... [ 29%]
+.................................FFFFFFFFFFFFF.FFFFFFFFFFFF.FF.F.FF..... [ 38%]
+........................F.........................................F..... [ 48%]
+........................................................................ [ 58%]
+.............................................................F.F........ [ 68%]
+....................................F......................F............ [ 77%]
+..................................................F..F..............F... [ 87%]
+...............FFFFF..............FFFFF................F.......F........ [ 97%]
+.....F...F..........                                                     [100%]
+================================== FAILURES ===================================
+_____________ test_A1b_fastener_head_clear_radius_and_key_sector ______________
+
+    @H.label("discriminator", 12)
+    def test_A1b_fastener_head_clear_radius_and_key_sector():  # tool access: 25 mm clear radius, 60 degree sector, 150 mm key
+        pd = _pd("R", NOMINAL)
+>       assert _run([("head_clear_radius_min", "ge", G("access.head_clear_radius"), 0.0), ("key_sector_deg_min", "ge", G("access.key_sector_deg"), 0.0),
+                     ("key_arm_reach_mm", "ge", G("access.key_arm_length"), 0.0)], pd) == []
+
+tests\test_assembly.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_assembly.py:78: in _run
+    v = H.measure(pd, key)
+        ^^^^^^^^^^^^^^^^^^
+tests\cad_helpers.py:454: in measure
+    need(key in ms and ms[key] is not None, f"pose measure {key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cond = False, feature = 'pose measure head_clear_radius_min'
+
+    def need(cond, feature):
+>       assert cond, f"ABSENT FEATURE: {feature}"
+               ^^^^
+E       AssertionError: ABSENT FEATURE: pose measure head_clear_radius_min
+
+tests\cad_helpers.py:74: AssertionError
+___________ test_A1e_strap_handle_clears_the_parked_upper_assembly ____________
+
+    @H.label("discriminator", 12)
+    def test_A1e_strap_handle_clears_the_parked_upper_assembly():
+>       assert _run([("strap_handle_parked_overlap_mm3", "zero", 0, H.OVERLAP_TOL)], _pd("R", NOMINAL)) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_assembly.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_assembly.py:78: in _run
+    v = H.measure(pd, key)
+        ^^^^^^^^^^^^^^^^^^
+tests\cad_helpers.py:454: in measure
+    need(key in ms and ms[key] is not None, f"pose measure {key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cond = False, feature = 'pose measure strap_handle_parked_overlap_mm3'
+
+    def need(cond, feature):
+>       assert cond, f"ABSENT FEATURE: {feature}"
+               ^^^^
+E       AssertionError: ABSENT FEATURE: pose measure strap_handle_parked_overlap_mm3
+
+tests\cad_helpers.py:74: AssertionError
+_______ test_A2a_frame_rest_and_cable_solids_clear_the_keepout_cylinder _______
+
+    @H.label("discriminator", 12)
+    def test_A2a_frame_rest_and_cable_solids_clear_the_keepout_cylinder():
+>       assert _run([("keepout_radius_used", "eq", G("icd.keepout_radius"), 1e-6), ("keepout_common_mm3", "zero", 0, H.OVERLAP_TOL)], _pd("R", NOMINAL)) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_assembly.py:206: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_assembly.py:78: in _run
+    v = H.measure(pd, key)
+        ^^^^^^^^^^^^^^^^^^
+tests\cad_helpers.py:454: in measure
+    need(key in ms and ms[key] is not None, f"pose measure {key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cond = False, feature = 'pose measure keepout_radius_used'
+
+    def need(cond, feature):
+>       assert cond, f"ABSENT FEATURE: {feature}"
+               ^^^^
+E       AssertionError: ABSENT FEATURE: pose measure keepout_radius_used
+
+tests\cad_helpers.py:74: AssertionError
+________________ test_A2b_stop_gap_above_the_collar_top[090p0] ________________
+
+d = 90.0
+
+    @H.label("discriminator", 12)
+    @pytest.mark.parametrize("d", FAM, ids=IDS)
+    def test_A2b_stop_gap_above_the_collar_top(d):  # g_stop is a mechanical clearance: cutter lowest point at the stop to the collar top, wings included
+>       assert _run([("cutter_gap_to_collar_top", "ge", G("stop.g_stop"), 0.01)], _pd("Kd1", d)) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_assembly.py:213: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_assembly.py:78: in _run
+    v = H.measure(pd, key)
+        ^^^^^^^^^^^^^^^^^^
+tests\cad_helpers.py:454: in measure
+    need(key in ms and ms[key] is not None, f"pose measure {key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cond = False, feature = 'pose measure cutter_gap_to_collar_top'
+
+    def need(cond, feature):
+>       assert cond, f"ABSENT FEATURE: {feature}"
+               ^^^^
+E       AssertionError: ABSENT FEATURE: pose measure cutter_gap_to_collar_top
+
+tests\cad_helpers.py:74: AssertionError
+________________ test_A2b_stop_gap_above_the_collar_top[092p5] ________________
+
+d = 92.5
+
+    @H.label("discriminator", 12)
+    @pytest.mark.parametrize("d", FAM, ids=IDS)
+    def test_A2b_stop_gap_above_the_collar_top(d):  # g_stop is a mechanical clearance: cutter lowest point at the stop to the collar top, wings included
+>       assert _run([("cutter_gap_to_collar_top", "ge", G("stop.g_stop"), 0.01)], _pd("Kd1", d)) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_assembly.py:213: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_assembly.py:78: in _run
+    v = H.measure(pd, key)
+        ^^^^^^^^^^^^^^^^^^
+tests\cad_helpers.py:454: in measure
+    need(key in ms and ms[key] is not None, f"pose measure {key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cond = False, feature = 'pose measure cutter_gap_to_collar_top'
+
+    def need(cond, feature):
+>       assert cond, f"ABSENT FEATURE: {feature}"
+               ^^^^
+E       AssertionError: ABSENT FEATURE: pose measure cutter_gap_to_collar_top
+
+tests\cad_helpers.py:74: AssertionError
+________________ test_A2b_stop_gap_above_the_collar_top[095p0] ________________
+
+d = 95.0
+
+    @H.label("discriminator", 12)
+    @pytest.mark.parametrize("d", FAM, ids=IDS)
+    def test_A2b_stop_gap_above_the_collar_top(d):  # g_stop is a mechanical clearance: cutter lowest point at the stop to the collar top, wings included
+>       assert _run([("cutter_gap_to_collar_top", "ge", G("stop.g_stop"), 0.01)], _pd("Kd1", d)) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_assembly.py:213: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_assembly.py:78: in _run
+    v = H.measure(pd, key)
+        ^^^^^^^^^^^^^^^^^^
+tests\cad_helpers.py:454: in measure
+    need(key in ms and ms[key] is not None, f"pose measure {key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cond = False, feature = 'pose measure cutter_gap_to_collar_top'
+
+    def need(cond, feature):
+>       assert cond, f"ABSENT FEATURE: {feature}"
+               ^^^^
+E       AssertionError: ABSENT FEATURE: pose measure cutter_gap_to_collar_top
+
+tests\cad_helpers.py:74: AssertionError
+________________ test_A2b_stop_gap_above_the_collar_top[097p5] ________________
+
+d = 97.5
+
+    @H.label("discriminator", 12)
+    @pytest.mark.parametrize("d", FAM, ids=IDS)
+    def test_A2b_stop_gap_above_the_collar_top(d):  # g_stop is a mechanical clearance: cutter lowest point at the stop to the collar top, wings included
+>       assert _run([("cutter_gap_to_collar_top", "ge", G("stop.g_stop"), 0.01)], _pd("Kd1", d)) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_assembly.py:213: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_assembly.py:78: in _run
+    v = H.measure(pd, key)
+        ^^^^^^^^^^^^^^^^^^
+tests\cad_helpers.py:454: in measure
+    need(key in ms and ms[key] is not None, f"pose measure {key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cond = False, feature = 'pose measure cutter_gap_to_collar_top'
+
+    def need(cond, feature):
+>       assert cond, f"ABSENT FEATURE: {feature}"
+               ^^^^
+E       AssertionError: ABSENT FEATURE: pose measure cutter_gap_to_collar_top
+
+tests\cad_helpers.py:74: AssertionError
+________________ test_A2b_stop_gap_above_the_collar_top[100p0] ________________
+
+d = 100.0
+
+    @H.label("discriminator", 12)
+    @pytest.mark.parametrize("d", FAM, ids=IDS)
+    def test_A2b_stop_gap_above_the_collar_top(d):  # g_stop is a mechanical clearance: cutter lowest point at the stop to the collar top, wings included
+>       assert _run([("cutter_gap_to_collar_top", "ge", G("stop.g_stop"), 0.01)], _pd("Kd1", d)) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_assembly.py:213: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_assembly.py:78: in _run
+    v = H.measure(pd, key)
+        ^^^^^^^^^^^^^^^^^^
+tests\cad_helpers.py:454: in measure
+    need(key in ms and ms[key] is not None, f"pose measure {key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cond = False, feature = 'pose measure cutter_gap_to_collar_top'
+
+    def need(cond, feature):
+>       assert cond, f"ABSENT FEATURE: {feature}"
+               ^^^^
+E       AssertionError: ABSENT FEATURE: pose measure cutter_gap_to_collar_top
+
+tests\cad_helpers.py:74: AssertionError
+________________ test_A2b_stop_gap_above_the_collar_top[102p5] ________________
+
+d = 102.5
+
+    @H.label("discriminator", 12)
+    @pytest.mark.parametrize("d", FAM, ids=IDS)
+    def test_A2b_stop_gap_above_the_collar_top(d):  # g_stop is a mechanical clearance: cutter lowest point at the stop to the collar top, wings included
+>       assert _run([("cutter_gap_to_collar_top", "ge", G("stop.g_stop"), 0.01)], _pd("Kd1", d)) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_assembly.py:213: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_assembly.py:78: in _run
+    v = H.measure(pd, key)
+        ^^^^^^^^^^^^^^^^^^
+tests\cad_helpers.py:454: in measure
+    need(key in ms and ms[key] is not None, f"pose measure {key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cond = False, feature = 'pose measure cutter_gap_to_collar_top'
+
+    def need(cond, feature):
+>       assert cond, f"ABSENT FEATURE: {feature}"
+               ^^^^
+E       AssertionError: ABSENT FEATURE: pose measure cutter_gap_to_collar_top
+
+tests\cad_helpers.py:74: AssertionError
+________________ test_A2b_stop_gap_above_the_collar_top[105p0] ________________
+
+d = 105.0
+
+    @H.label("discriminator", 12)
+    @pytest.mark.parametrize("d", FAM, ids=IDS)
+    def test_A2b_stop_gap_above_the_collar_top(d):  # g_stop is a mechanical clearance: cutter lowest point at the stop to the collar top, wings included
+>       assert _run([("cutter_gap_to_collar_top", "ge", G("stop.g_stop"), 0.01)], _pd("Kd1", d)) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_assembly.py:213: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_assembly.py:78: in _run
+    v = H.measure(pd, key)
+        ^^^^^^^^^^^^^^^^^^
+tests\cad_helpers.py:454: in measure
+    need(key in ms and ms[key] is not None, f"pose measure {key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cond = False, feature = 'pose measure cutter_gap_to_collar_top'
+
+    def need(cond, feature):
+>       assert cond, f"ABSENT FEATURE: {feature}"
+               ^^^^
+E       AssertionError: ABSENT FEATURE: pose measure cutter_gap_to_collar_top
+
+tests\cad_helpers.py:74: AssertionError
+____________ test_A2c_stop_and_torque_path_holds_no_printed_member ____________
+
+    @H.label("discriminator", 12)
+    def test_A2c_stop_and_torque_path_holds_no_printed_member():
+>       assert H.measure(_pd("R", NOMINAL), "stop_path_forbidden_members") == []  # no nut, holder, collet, receiver or base-plate member
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_assembly.py:218: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\cad_helpers.py:454: in measure
+    need(key in ms and ms[key] is not None, f"pose measure {key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cond = False, feature = 'pose measure stop_path_forbidden_members'
+
+    def need(cond, feature):
+>       assert cond, f"ABSENT FEATURE: {feature}"
+               ^^^^
+E       AssertionError: ABSENT FEATURE: pose measure stop_path_forbidden_members
+
+tests\cad_helpers.py:74: AssertionError
+______ test_A2d_no_cutter_or_lead_in_face_bears_on_the_core_at_the_stop _______
+
+    @H.label("discriminator", 12)
+    def test_A2d_no_cutter_or_lead_in_face_bears_on_the_core_at_the_stop():
+>       assert _run([("core_cutter_contact_area_mm2", "zero", 0, 0.0)], _pd("Kd1", NOMINAL)) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_assembly.py:223: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_assembly.py:78: in _run
+    v = H.measure(pd, key)
+        ^^^^^^^^^^^^^^^^^^
+tests\cad_helpers.py:454: in measure
+    need(key in ms and ms[key] is not None, f"pose measure {key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cond = False, feature = 'pose measure core_cutter_contact_area_mm2'
+
+    def need(cond, feature):
+>       assert cond, f"ABSENT FEATURE: {feature}"
+               ^^^^
+E       AssertionError: ABSENT FEATURE: pose measure core_cutter_contact_area_mm2
+
+tests\cad_helpers.py:74: AssertionError
+__________ test_A2e_released_rest_arm_stays_outside_the_swing_radius __________
+
+    @H.label("discriminator", 12)
+    def test_A2e_released_rest_arm_stays_outside_the_swing_radius():
+>       assert _run([("rest_arm_min_radius", "ge", G("rest.swing_clear_radius"), 0.0)], _pd("R", NOMINAL)) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_assembly.py:228: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_assembly.py:78: in _run
+    v = H.measure(pd, key)
+        ^^^^^^^^^^^^^^^^^^
+tests\cad_helpers.py:454: in measure
+    need(key in ms and ms[key] is not None, f"pose measure {key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cond = False, feature = 'pose measure rest_arm_min_radius'
+
+    def need(cond, feature):
+>       assert cond, f"ABSENT FEATURE: {feature}"
+               ^^^^
+E       AssertionError: ABSENT FEATURE: pose measure rest_arm_min_radius
+
+tests\cad_helpers.py:74: AssertionError
+________ test_A2f_cam_lug_not_below_the_cutter_and_swept_volume_clear _________
+
+    @H.label("discriminator", 12)
+    def test_A2f_cam_lug_not_below_the_cutter_and_swept_volume_clear():
+>       assert _run([("cam_lug_minus_cutter_lowest_z", "ge", 0.0, 0.0), ("cam_lug_swept_printed_overlap_mm3", "zero", 0, H.OVERLAP_TOL)], _pd("R", NOMINAL)) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_assembly.py:233: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_assembly.py:78: in _run
+    v = H.measure(pd, key)
+        ^^^^^^^^^^^^^^^^^^
+tests\cad_helpers.py:454: in measure
+    need(key in ms and ms[key] is not None, f"pose measure {key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cond = False, feature = 'pose measure cam_lug_minus_cutter_lowest_z'
+
+    def need(cond, feature):
+>       assert cond, f"ABSENT FEATURE: {feature}"
+               ^^^^
+E       AssertionError: ABSENT FEATURE: pose measure cam_lug_minus_cutter_lowest_z
+
+tests\cad_helpers.py:74: AssertionError
+_______ test_A2g_released_arm_clear_of_the_cutter_and_lug_swept_volume ________
+
+    @H.label("discriminator", 12)
+    def test_A2g_released_arm_clear_of_the_cutter_and_lug_swept_volume():
+>       assert _run([("rest_arm_swept_overlap_mm3", "zero", 0, H.OVERLAP_TOL)], _pd("R", NOMINAL)) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_assembly.py:238: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_assembly.py:78: in _run
+    v = H.measure(pd, key)
+        ^^^^^^^^^^^^^^^^^^
+tests\cad_helpers.py:454: in measure
+    need(key in ms and ms[key] is not None, f"pose measure {key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cond = False, feature = 'pose measure rest_arm_swept_overlap_mm3'
+
+    def need(cond, feature):
+>       assert cond, f"ABSENT FEATURE: {feature}"
+               ^^^^
+E       AssertionError: ABSENT FEATURE: pose measure rest_arm_swept_overlap_mm3
+
+tests\cad_helpers.py:74: AssertionError
+_ test_A3b_built_fits_within_the_coaxiality_chain_column_foot_and_carriage_guide _
+
+    @H.label("discriminator", 12)
+    def test_A3b_built_fits_within_the_coaxiality_chain_column_foot_and_carriage_guide():
+        pd = _pd("R", NOMINAL)
+        chain = G("icd.coaxiality_chain")
+>       got = [H.measure(pd, k) for k in MEASURES["A3b"][2:]]
+               ^^^^^^^^^^^^^^^^
+
+tests\test_assembly.py:275: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\cad_helpers.py:454: in measure
+    need(key in ms and ms[key] is not None, f"pose measure {key}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cond = False, feature = 'pose measure fit_column_foot'
+
+    def need(cond, feature):
+>       assert cond, f"ABSENT FEATURE: {feature}"
+               ^^^^
+E       AssertionError: ABSENT FEATURE: pose measure fit_column_foot
+
+tests\cad_helpers.py:74: AssertionError
+______________________ test_P6b_frame_solids_644_by_608 _______________________
+
+    @H.label("discriminator", 7)
+    def test_P6b_frame_solids_644_by_608():
+        pd = _pd("R", NOMINAL)
+>       assert abs(H.measure(pd, "frame_footprint_x") - G("icd.footprint_x")) <= 0.05
+E       AssertionError: assert 145.15999999999997 <= 0.05
+E        +  where 145.15999999999997 = abs((644.0 - 789.16))
+E        +    where 644.0 = <function measure at 0x0000020C6E26D8A0>({'pose': 'R', 'tag': '100p0', 'tree': ['base', 'bracket', 'collet', 'core', 'cutter', 'frame', ...], 'visible_count': 10, ...}, 'frame_footprint_x')
+E        +      where <function measure at 0x0000020C6E26D8A0> = H.measure
+E        +    and   789.16 = G('icd.footprint_x')
+
+tests\test_assembly.py:388: AssertionError
+________________________ test_E1_step_export[receiver] ________________________
+
+name = 'receiver'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", STEP_NAMES)
+    def test_E1_step_export(name):
+>       f = H.require(OUT / "step" / f"{name}.step")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_exports.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/step/receiver.step')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\step\receiver.step
+
+tests\cad_helpers.py:65: AssertionError
+_________________________ test_E1_step_export[holder] _________________________
+
+name = 'holder'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", STEP_NAMES)
+    def test_E1_step_export(name):
+>       f = H.require(OUT / "step" / f"{name}.step")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_exports.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/step/holder.step')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\step\holder.step
+
+tests\cad_helpers.py:65: AssertionError
+__________________________ test_E1_step_export[nut] ___________________________
+
+name = 'nut'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", STEP_NAMES)
+    def test_E1_step_export(name):
+>       f = H.require(OUT / "step" / f"{name}.step")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_exports.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/step/nut.step')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\step\nut.step
+
+tests\cad_helpers.py:65: AssertionError
+_________________________ test_E1_step_export[washer] _________________________
+
+name = 'washer'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", STEP_NAMES)
+    def test_E1_step_export(name):
+>       f = H.require(OUT / "step" / f"{name}.step")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_exports.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/step/washer.step')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\step\washer.step
+
+tests\cad_helpers.py:65: AssertionError
+________________________ test_E1_step_export[footring] ________________________
+
+name = 'footring'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", STEP_NAMES)
+    def test_E1_step_export(name):
+>       f = H.require(OUT / "step" / f"{name}.step")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_exports.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/step/footring.step')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\step\footring.step
+
+tests\cad_helpers.py:65: AssertionError
+______________________ test_E1_step_export[collet_090p0] ______________________
+
+name = 'collet_090p0'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", STEP_NAMES)
+    def test_E1_step_export(name):
+>       f = H.require(OUT / "step" / f"{name}.step")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_exports.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/step/collet_090p0.step')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\step\collet_090p0.step
+
+tests\cad_helpers.py:65: AssertionError
+______________________ test_E1_step_export[collet_092p5] ______________________
+
+name = 'collet_092p5'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", STEP_NAMES)
+    def test_E1_step_export(name):
+>       f = H.require(OUT / "step" / f"{name}.step")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_exports.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/step/collet_092p5.step')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\step\collet_092p5.step
+
+tests\cad_helpers.py:65: AssertionError
+______________________ test_E1_step_export[collet_095p0] ______________________
+
+name = 'collet_095p0'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", STEP_NAMES)
+    def test_E1_step_export(name):
+>       f = H.require(OUT / "step" / f"{name}.step")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_exports.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/step/collet_095p0.step')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\step\collet_095p0.step
+
+tests\cad_helpers.py:65: AssertionError
+______________________ test_E1_step_export[collet_097p5] ______________________
+
+name = 'collet_097p5'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", STEP_NAMES)
+    def test_E1_step_export(name):
+>       f = H.require(OUT / "step" / f"{name}.step")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_exports.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/step/collet_097p5.step')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\step\collet_097p5.step
+
+tests\cad_helpers.py:65: AssertionError
+______________________ test_E1_step_export[collet_100p0] ______________________
+
+name = 'collet_100p0'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", STEP_NAMES)
+    def test_E1_step_export(name):
+>       f = H.require(OUT / "step" / f"{name}.step")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_exports.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/step/collet_100p0.step')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\step\collet_100p0.step
+
+tests\cad_helpers.py:65: AssertionError
+______________________ test_E1_step_export[collet_102p5] ______________________
+
+name = 'collet_102p5'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", STEP_NAMES)
+    def test_E1_step_export(name):
+>       f = H.require(OUT / "step" / f"{name}.step")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_exports.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/step/collet_102p5.step')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\step\collet_102p5.step
+
+tests\cad_helpers.py:65: AssertionError
+______________________ test_E1_step_export[collet_105p0] ______________________
+
+name = 'collet_105p0'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", STEP_NAMES)
+    def test_E1_step_export(name):
+>       f = H.require(OUT / "step" / f"{name}.step")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_exports.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/step/collet_105p0.step')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\step\collet_105p0.step
+
+tests\cad_helpers.py:65: AssertionError
+________________________ test_E1_step_export[assembly] ________________________
+
+name = 'assembly'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", STEP_NAMES)
+    def test_E1_step_export(name):
+>       f = H.require(OUT / "step" / f"{name}.step")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_exports.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/step/assembly.step')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\step\assembly.step
+
+tests\cad_helpers.py:65: AssertionError
+________________________ test_E2_stl_export[receiver] _________________________
+
+name = 'receiver'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", PRINTABLE)
+    def test_E2_stl_export(name):
+>       tris = _stl(name)
+               ^^^^^^^^^^
+
+tests\test_exports.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_exports.py:60: in _stl
+    return H.read_stl(H.require(OUT / "stl" / f"{name}.stl"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/stl/receiver.stl')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\stl\receiver.stl
+
+tests\cad_helpers.py:65: AssertionError
+_________________________ test_E2_stl_export[holder] __________________________
+
+name = 'holder'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", PRINTABLE)
+    def test_E2_stl_export(name):
+>       tris = _stl(name)
+               ^^^^^^^^^^
+
+tests\test_exports.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_exports.py:60: in _stl
+    return H.read_stl(H.require(OUT / "stl" / f"{name}.stl"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/stl/holder.stl')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\stl\holder.stl
+
+tests\cad_helpers.py:65: AssertionError
+___________________________ test_E2_stl_export[nut] ___________________________
+
+name = 'nut'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", PRINTABLE)
+    def test_E2_stl_export(name):
+>       tris = _stl(name)
+               ^^^^^^^^^^
+
+tests\test_exports.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_exports.py:60: in _stl
+    return H.read_stl(H.require(OUT / "stl" / f"{name}.stl"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/stl/nut.stl')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\stl\nut.stl
+
+tests\cad_helpers.py:65: AssertionError
+_________________________ test_E2_stl_export[washer] __________________________
+
+name = 'washer'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", PRINTABLE)
+    def test_E2_stl_export(name):
+>       tris = _stl(name)
+               ^^^^^^^^^^
+
+tests\test_exports.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_exports.py:60: in _stl
+    return H.read_stl(H.require(OUT / "stl" / f"{name}.stl"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/stl/washer.stl')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\stl\washer.stl
+
+tests\cad_helpers.py:65: AssertionError
+________________________ test_E2_stl_export[footring] _________________________
+
+name = 'footring'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", PRINTABLE)
+    def test_E2_stl_export(name):
+>       tris = _stl(name)
+               ^^^^^^^^^^
+
+tests\test_exports.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_exports.py:60: in _stl
+    return H.read_stl(H.require(OUT / "stl" / f"{name}.stl"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/stl/footring.stl')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\stl\footring.stl
+
+tests\cad_helpers.py:65: AssertionError
+______________________ test_E2_stl_export[collet_090p0] _______________________
+
+name = 'collet_090p0'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", PRINTABLE)
+    def test_E2_stl_export(name):
+>       tris = _stl(name)
+               ^^^^^^^^^^
+
+tests\test_exports.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_exports.py:60: in _stl
+    return H.read_stl(H.require(OUT / "stl" / f"{name}.stl"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/stl/collet_090p0.stl')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\stl\collet_090p0.stl
+
+tests\cad_helpers.py:65: AssertionError
+______________________ test_E2_stl_export[collet_092p5] _______________________
+
+name = 'collet_092p5'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", PRINTABLE)
+    def test_E2_stl_export(name):
+>       tris = _stl(name)
+               ^^^^^^^^^^
+
+tests\test_exports.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_exports.py:60: in _stl
+    return H.read_stl(H.require(OUT / "stl" / f"{name}.stl"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/stl/collet_092p5.stl')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\stl\collet_092p5.stl
+
+tests\cad_helpers.py:65: AssertionError
+______________________ test_E2_stl_export[collet_095p0] _______________________
+
+name = 'collet_095p0'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", PRINTABLE)
+    def test_E2_stl_export(name):
+>       tris = _stl(name)
+               ^^^^^^^^^^
+
+tests\test_exports.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_exports.py:60: in _stl
+    return H.read_stl(H.require(OUT / "stl" / f"{name}.stl"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/stl/collet_095p0.stl')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\stl\collet_095p0.stl
+
+tests\cad_helpers.py:65: AssertionError
+______________________ test_E2_stl_export[collet_097p5] _______________________
+
+name = 'collet_097p5'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", PRINTABLE)
+    def test_E2_stl_export(name):
+>       tris = _stl(name)
+               ^^^^^^^^^^
+
+tests\test_exports.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_exports.py:60: in _stl
+    return H.read_stl(H.require(OUT / "stl" / f"{name}.stl"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/stl/collet_097p5.stl')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\stl\collet_097p5.stl
+
+tests\cad_helpers.py:65: AssertionError
+______________________ test_E2_stl_export[collet_100p0] _______________________
+
+name = 'collet_100p0'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", PRINTABLE)
+    def test_E2_stl_export(name):
+>       tris = _stl(name)
+               ^^^^^^^^^^
+
+tests\test_exports.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_exports.py:60: in _stl
+    return H.read_stl(H.require(OUT / "stl" / f"{name}.stl"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/stl/collet_100p0.stl')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\stl\collet_100p0.stl
+
+tests\cad_helpers.py:65: AssertionError
+______________________ test_E2_stl_export[collet_102p5] _______________________
+
+name = 'collet_102p5'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", PRINTABLE)
+    def test_E2_stl_export(name):
+>       tris = _stl(name)
+               ^^^^^^^^^^
+
+tests\test_exports.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_exports.py:60: in _stl
+    return H.read_stl(H.require(OUT / "stl" / f"{name}.stl"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/stl/collet_102p5.stl')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\stl\collet_102p5.stl
+
+tests\cad_helpers.py:65: AssertionError
+______________________ test_E2_stl_export[collet_105p0] _______________________
+
+name = 'collet_105p0'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", PRINTABLE)
+    def test_E2_stl_export(name):
+>       tris = _stl(name)
+               ^^^^^^^^^^
+
+tests\test_exports.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_exports.py:60: in _stl
+    return H.read_stl(H.require(OUT / "stl" / f"{name}.stl"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/stl/collet_105p0.stl')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\stl\collet_105p0.stl
+
+tests\cad_helpers.py:65: AssertionError
+_________________ test_T1d_export_chirality_stl_and_step[nut] _________________
+
+name = 'nut'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", ["nut", "receiver"])
+    def test_T1d_export_chirality_stl_and_step(name):
+        pitch, rho = G("thread.pitch"), (G("thread.major") - G("chain.h")) / 2.0
+>       tris = _stl(name)
+               ^^^^^^^^^^
+
+tests\test_exports.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_exports.py:60: in _stl
+    return H.read_stl(H.require(OUT / "stl" / f"{name}.stl"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/stl/nut.stl')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\stl\nut.stl
+
+tests\cad_helpers.py:65: AssertionError
+______________ test_T1d_export_chirality_stl_and_step[receiver] _______________
+
+name = 'receiver'
+
+    @H.label("discriminator", 10)
+    @pytest.mark.parametrize("name", ["nut", "receiver"])
+    def test_T1d_export_chirality_stl_and_step(name):
+        pitch, rho = G("thread.pitch"), (G("thread.major") - G("chain.h")) / 2.0
+>       tris = _stl(name)
+               ^^^^^^^^^^
+
+tests\test_exports.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_exports.py:60: in _stl
+    return H.read_stl(H.require(OUT / "stl" / f"{name}.stl"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/output/stl/receiver.stl')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\output\stl\receiver.stl
+
+tests\cad_helpers.py:65: AssertionError
+__________________ test_B1_rebuild_twice_gives_equal_volumes __________________
+
+    @H.label("discriminator", 10)
+    def test_B1_rebuild_twice_gives_equal_volumes():
+>       rec = _record()
+              ^^^^^^^^^
+
+tests\test_exports.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_exports.py:26: in _record
+    return json.loads(H.require(H.ROOT / "results" / "rebuild_record.json").read_text(encoding="utf-8"))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/results/rebuild_record.json')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\results\rebuild_record.json
+
+tests\cad_helpers.py:65: AssertionError
+__________ test_X1_independent_remeasure_agrees_with_the_build_side ___________
+
+    @H.label("discriminator", 10)
+    def test_X1_independent_remeasure_agrees_with_the_build_side():
+>       src = H.require(X1).read_text(encoding="utf-8")
+              ^^^^^^^^^^^^^
+
+tests\test_exports.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/independent/x1_remeasure.py')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\independent\x1_remeasure.py
+
+tests\cad_helpers.py:65: AssertionError
+_______________________ test_X1_negative_controls_fire ________________________
+
+    @H.label("discriminator", 10)
+    def test_X1_negative_controls_fire():
+>       c = _x1()["controls"]
+            ^^^^^
+
+tests\test_exports.py:162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_exports.py:140: in _x1
+    H.require(X1)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('D:/Unleashed Robotics/cutjig/independent/x1_remeasure.py')
+
+    def require(path):
+        """Raise the MISSING: assertion when the path is absent or empty. Returns the pathlib.Path."""
+        p = pathlib.Path(path)
+>       assert p.exists() and p.stat().st_size > 0, f"MISSING: {p}"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: MISSING: D:\Unleashed Robotics\cutjig\independent\x1_remeasure.py
+
+tests\cad_helpers.py:65: AssertionError
+____________________ test_P5_frame_profile_bbox_and_length ____________________
+
+params = {'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}
+root = WindowsPath('D:/Unleashed Robotics/cutjig')
+
+    def test_P5_frame_profile_bbox_and_length(params, root):
+        jp = root / "results" / "frame_profiles.json"
+        assert jp.exists(), "run freecadcmd build_parts/frame_profiles.py first"
+        res = json.loads(jp.read_text())
+        assert res["sentinel"] == "FRAME_PROFILES_OK"
+        assert os.path.getmtime(jp) >= res["run_started_epoch"]
+        w = common.get(params, "profile.width")
+        h = common.get(params, "profile.height")
+        _, alloc, _ = _alloc(root)
+        want = sorted(int(r["Cut_mm"]) for r in alloc for _ in range(int(r["Qty"])) if int(r["Source_mm"]) != 1540)
+        got = sorted(round(m["cut_mm"]) for m in res["members"])
+>       assert got == want
+E       assert [468, 468, 488, 488, 644, 644] == [378, 378, 560]
+E         
+E         At index 0 diff: 468 != 378
+E         Left contains 3 more items, first extra item: 488
+E         Use -v to get more diff
+
+tests\test_params_bom.py:179: AssertionError
+___________________ test_P10_working_stroke_per_core_class ____________________
+
+params = {'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}
+
+    def test_P10_working_stroke_per_core_class(params):
+        starts, heights = common.get(params, "stop.start_z"), common.get(params, "stop.height_range")
+        assert len(starts) == len(heights) == 2
+        for s, h in zip(starts, heights):
+>           assert s - h <= common.get(params, "upper.travel_max")
+E           AssertionError: assert (822.84 - 322.84) <= 500.0
+E            +  where 500.0 = <function get at 0x0000020C6E269B20>({'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}, 'upper.travel_max')
+E            +    where <function get at 0x0000020C6E269B20> = common.get
+
+tests\test_params_bom.py:421: AssertionError
+_________________ test_P22_live_files_have_no_banned_language _________________
+
+root = WindowsPath('D:/Unleashed Robotics/cutjig')
+
+    def test_P22_live_files_have_no_banned_language(root):
+        hits, allowed = _language_hits(_read_live(root))
+>       assert hits == [], hits
+E       AssertionError: ['docs/sketches/check_sketch.py:969:finger', 'docs/sketches/check_sketch.py:1983:finger', 'docs/sketches/fixtures/buil...:2096:finger', 'docs/sketches/fixtures/builders.py:2339:finger', 'docs/sketches/fixtures/builders.py:2350:finger', ...]
+E       assert ['docs/sketch...:finger', ...] == []
+E         
+E         Left contains 57 more items, first extra item: 'docs/sketches/check_sketch.py:969:finger'
+E         Use -v to get more diff
+
+tests\test_params_bom.py:860: AssertionError
+__________________ test_P22_control_planted_iso_string_fires __________________
+
+root = WindowsPath('D:/Unleashed Robotics/cutjig')
+
+    def test_P22_control_planted_iso_string_fires(root):
+        live = _read_live(root)
+>       assert _language_hits(live)[0] == []  # zero control: live files are clean
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ['docs/sketch...:finger', ...] == []
+E         
+E         Left contains 57 more items, first extra item: 'docs/sketches/check_sketch.py:969:finger'
+E         Use -v to get more diff
+
+tests\test_params_bom.py:873: AssertionError
+____________ test_ST1_stop_pad_face_height_owner_and_no_nut_volume ____________
+
+    @H.label("discriminator", 6)
+    def test_ST1_stop_pad_face_height_owner_and_no_nut_volume():
+        H.require(CACHE / "stop.FCStd")
+        rj, st = H.result_json("stop"), probe6("step6_parts", "stop", "nut")["stop"]
+        assert rj.get("owner") == K("stop.owner") == "upper assembly"
+        w, ln = K("stop.pad_width"), K("stop.pad_length")
+        hit = [f for f in st["pad_faces"] if abs(f["z"] - K("stop.height_z")) <= 0.05 and sorted((round(f["dx"], 2), round(f["dy"], 2))) == sorted((w, ln))]
+>       H.need(len(hit) >= 1, "stop pad face at stop.height_z of stop.pad_width x stop.pad_length")
+
+tests\test_step6_parts.py:284: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cond = False
+feature = 'stop pad face at stop.height_z of stop.pad_width x stop.pad_length'
+
+    def need(cond, feature):
+>       assert cond, f"ABSENT FEATURE: {feature}"
+               ^^^^
+E       AssertionError: ABSENT FEATURE: stop pad face at stop.height_z of stop.pad_width x stop.pad_length
+
+tests\cad_helpers.py:74: AssertionError
+_ test_G1_measure_passes_its_good_value_and_fires_on_its_known_bad_control[frame_footprint_y] _
+
+key = 'frame_footprint_y', pose = 'R', op = 'eq'
+thr = <function <lambda> at 0x0000020C6E43BCE0>
+
+    @H.label("discriminator", 7)
+    @pytest.mark.parametrize("key,pose,op,thr", MEAS, ids=[m[0] for m in MEAS])
+    def test_G1_measure_passes_its_good_value_and_fires_on_its_known_bad_control(key, pose, op, thr):
+        pd = _pd(pose)
+        H.measure(pd, key)
+        ctl = pd.get("controls", {}).get(key)
+        H.need(ctl is not None, f"probe control for {key}")
+        tol = 0.05 if op == "eq" else 0.0
+>       assert H.check_measure(ctl["good"], op, thr(), tol) == [], (key, ctl)
+E       AssertionError: ('frame_footprint_y', {'good': 608.0, 'bad': 548.0})
+E       assert ['608.0 eq 683.43 (tol 0.05)'] == []
+E         
+E         Left contains one more item: '608.0 eq 683.43 (tol 0.05)'
+E         Use -v to get more diff
+
+tests\test_step7_assembly.py:74: AssertionError
+_______ test_P6b_frame_footprint_x_passes_good_and_fires_on_bad_control _______
+
+    @H.label("discriminator", 7)
+    def test_P6b_frame_footprint_x_passes_good_and_fires_on_bad_control():
+        ctl = _pd().get("controls", {}).get("frame_footprint_x")
+        H.need(ctl is not None, "probe control for frame_footprint_x")
+>       assert abs(ctl["good"] - G("icd.footprint_x")) <= 0.05 and abs(ctl["bad"] - G("icd.footprint_x")) > 0.05, ctl
+E       AssertionError: {'good': 644.0, 'bad': 524.0}
+E       assert (145.15999999999997 <= 0.05)
+E        +  where 145.15999999999997 = abs((644.0 - 789.16))
+E        +    where 789.16 = G('icd.footprint_x')
+
+tests\test_step7_fix_controls.py:31: AssertionError
+_ test_common_guard_shifted_partner_reads_its_known_overlap_and_an_invalid_result_raises _
+
+    @H.label("discriminator", 7)
+    def test_common_guard_shifted_partner_reads_its_known_overlap_and_an_invalid_result_raises():
+>       d = H.probe("common_guard", [H.ROOT / "tests" / "probes" / "probe_common_guard.py"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_step7_fix_controls.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+name = 'common_guard'
+inputs = [WindowsPath('D:/Unleashed Robotics/cutjig/tests/probes/probe_common_guard.py')]
+
+    def probe(name, inputs=()):
+        """Load results/probes/<name>.json. MISSING: when absent, or older than any input FCStd."""
+        p = require(PROBES / f"{name}.json")
+        for i in inputs:
+            ip = require(i)
+>           assert p.stat().st_mtime >= ip.stat().st_mtime, f"MISSING: {p} is older than its input {ip}"
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: MISSING: D:\Unleashed Robotics\cutjig\results\probes\common_guard.json is older than its input D:\Unleashed Robotics\cutjig\tests\probes\probe_common_guard.py
+
+tests\cad_helpers.py:144: AssertionError
+________ test_T7_holding_torque_prediction_record_with_labelled_inputs ________
+
+params = {'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}
+
+    @H.label("discriminator", 8)
+    def test_T7_holding_torque_prediction_record_with_labelled_inputs(params):
+        fn = getattr(common, "holding_torque", None)
+>       H.need(callable(fn), "common.holding_torque(params, d) prediction record (inputs with labels), T7")
+
+tests\test_thread_clamp.py:227: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cond = False
+feature = 'common.holding_torque(params, d) prediction record (inputs with labels), T7'
+
+    def need(cond, feature):
+>       assert cond, f"ABSENT FEATURE: {feature}"
+               ^^^^
+E       AssertionError: ABSENT FEATURE: common.holding_torque(params, d) prediction record (inputs with labels), T7
+
+tests\cad_helpers.py:74: AssertionError
+__________________________ test_t3d0_input_gate[s4] ___________________________
+
+sketch = 's4'
+
+    @pytest.mark.parametrize("sketch", ORDER)
+    def test_t3d0_input_gate(sketch):
+        bad = t3d0_failures(OUT, sketch)
+>       assert not bad, f"T3D-0 {sketch}: {len(bad)} differences: {bad[:10]}"
+E       AssertionError: T3D-0 s4: 62 differences: ['s4 base.plate_thickness: params evaluate 0.0, record 12', "s4 base.plate_thickness: gate row {'sketch': 's4', 'key': 'base.plate_thickness', 'recorded': 12, 'evaluated': 12, 'ok': True} vs record 12, evaluated here 0.0", 's4 collet.core_stop_z: params evaluate 30.5, record 42.5', "s4 collet.core_stop_z: gate row {'sketch': 's4', 'key': 'collet.core_stop_z', 'recorded': 42.5, 'evaluated': 42.5, 'ok': True} vs record 42.5, evaluated here 30.5", 's4 frame_upper.foot_plate_x: params evaluate 210.0, record 90', "s4 frame_upper.foot_plate_x: gate row {'sketch': 's4', 'key': 'frame_upper.foot_plate_x', 'recorded': 90, 'evaluated': 90, 'ok': True} vs record 90, evaluated here 210.0", 's4 frame_upper.member_length_rail: params evaluate 1923.5, record 1935.5', "s4 frame_upper.member_length_rail: gate row {'sketch': 's4', 'key': 'frame_upper.member_length_rail', 'recorded': 1935.5, 'evaluated': 1935.5, 'ok': True} vs record 1935.5, evaluated here 1923.5", 's4 frame_upper.radius: params evaluate 290.0, record 274', "s4 frame_upper.radius: gate row {'sketch': 's4', 'key': 'frame_upper.radius', 'recorded': 274, 'evaluated': 274, 'ok': True} vs record 274, evaluated here 290.0"]
+E       assert not ['s4 base.plate_thickness: params evaluate 0.0, record 12', "s4 base.plate_thickness: gate row {'sketch': 's4', 'key':...ey': 'frame_upper.foot_plate_x', 'recorded': 90, 'evaluated': 90, 'ok': True} vs record 90, evaluated here 210.0", ...]
+
+research\quinn\sketch3d\test_sketch3d.py:435: AssertionError
+__________________________ test_t3d0_input_gate[s3] ___________________________
+
+sketch = 's3'
+
+    @pytest.mark.parametrize("sketch", ORDER)
+    def test_t3d0_input_gate(sketch):
+        bad = t3d0_failures(OUT, sketch)
+>       assert not bad, f"T3D-0 {sketch}: {len(bad)} differences: {bad[:10]}"
+E       AssertionError: T3D-0 s3: 72 differences: ['s3 base.plate_thickness: params evaluate 0.0, record 12', "s3 base.plate_thickness: gate row {'sketch': 's3', 'key': 'base.plate_thickness', 'recorded': 12, 'evaluated': 12, 'ok': True} vs record 12, evaluated here 0.0", 's3 collet.core_stop_z: params evaluate 30.5, record 42.5', "s3 collet.core_stop_z: gate row {'sketch': 's3', 'key': 'collet.core_stop_z', 'recorded': 42.5, 'evaluated': 42.5, 'ok': True} vs record 42.5, evaluated here 30.5", 's3 frame_upper.foot: params evaluate "all three columns on identical feet on their base member\'s centreline: steel plate frame_upper.foot_plate_y (along) x frame_upper.foot_plate_x (across) x 10, 8 x M8 at +-60, +-90 along in the member\'s top slot lines (+-profile.slot_offset); two printed CF-PC gussets (base.foot_gusset) on the column side faces, legs on the plate; the arm bottom under the plate bears on the floor; no floor anchors", record \'members a, b (theta 150, 30) on foot plates frame_upper.foot_plate_* over the end members; member c (theta 270) on foot plate frame_upper.foot_c_plate_* bridging base.column_notch on the base plate top\'', 's3 frame_upper.foot: gate row {\'sketch\': \'s3\', \'key\': \'frame_upper.foot\', \'recorded\': \'members a, b (theta 150, 30) on foot plates frame_upper.foot_plate_* over the end members; member c (theta 270) on foot plate frame_upper.foot_c_plate_* bridging base.column_notch on the base plate top\', \'evaluated\': \'members a, b (theta 150, 30) on foot plates frame_upper.foot_plate_* over the end members; member c (theta 270) on foot plate frame_upper.foot_c_plate_* bridging base.column_notch on the base plate top\', \'ok\': True} vs record \'members a, b (theta 150, 30) on foot plates frame_upper.foot_plate_* over the end members; member c (theta 270) on foot plate frame_upper.foot_c_plate_* bridging base.column_notch on the base plate top\', evaluated here "all three columns on identical feet on their base member\'s centreline: steel plate frame_upper.foot_plate_y (along) x frame_upper.foot_plate_x (across) x 10, 8 x M8 at +-60, +-90 along in the member\'s top slot lines (+-profile.slot_offset); two printed CF-PC gussets (base.foot_gusset) on the column side faces, legs on the plate; the arm bottom under the plate bears on the floor; no floor anchors"', 's3 frame_upper.foot_plate_x: params evaluate 210.0, record 90', "s3 frame_upper.foot_plate_x: gate row {'sketch': 's3', 'key': 'frame_upper.foot_plate_x', 'recorded': 90, 'evaluated': 90, 'ok': True} vs record 90, evaluated here 210.0", 's3 frame_upper.member_length_rail: params evaluate 1923.5, record 1935.5', "s3 frame_upper.member_length_rail: gate row {'sketch': 's3', 'key': 'frame_upper.member_length_rail', 'recorded': 1935.5, 'evaluated': 1935.5, 'ok': True} vs record 1935.5, evaluated here 1923.5"]
+E       assert not ['s3 base.plate_thickness: params evaluate 0.0, record 12', "s3 base.plate_thickness: gate row {'sketch': 's3', 'key':...n the column side faces, legs on the plate; the arm bottom under the plate bears on the floor; no floor anchors"', ...]
+
+research\quinn\sketch3d\test_sketch3d.py:435: AssertionError
+__________________________ test_t3d0_input_gate[s6] ___________________________
+
+sketch = 's6'
+
+    @pytest.mark.parametrize("sketch", ORDER)
+    def test_t3d0_input_gate(sketch):
+        bad = t3d0_failures(OUT, sketch)
+>       assert not bad, f"T3D-0 {sketch}: {len(bad)} differences: {bad[:10]}"
+E       AssertionError: T3D-0 s6: 74 differences: ['s6 base.plate_thickness: params evaluate 0.0, record 12', "s6 base.plate_thickness: gate row {'sketch': 's6', 'key': 'base.plate_thickness', 'recorded': 12, 'evaluated': 12, 'ok': True} vs record 12, evaluated here 0.0", 's6 collet.core_stop_z: params evaluate 30.5, record 42.5', "s6 collet.core_stop_z: gate row {'sketch': 's6', 'key': 'collet.core_stop_z', 'recorded': 42.5, 'evaluated': 42.5, 'ok': True} vs record 42.5, evaluated here 30.5", 's6 frame_upper.foot: params evaluate "all three columns on identical feet on their base member\'s centreline: steel plate frame_upper.foot_plate_y (along) x frame_upper.foot_plate_x (across) x 10, 8 x M8 at +-60, +-90 along in the member\'s top slot lines (+-profile.slot_offset); two printed CF-PC gussets (base.foot_gusset) on the column side faces, legs on the plate; the arm bottom under the plate bears on the floor; no floor anchors", record \'members a, b (theta 150, 30) on foot plates frame_upper.foot_plate_* over the end members; member c (theta 270) on foot plate frame_upper.foot_c_plate_* bridging base.column_notch on the base plate top\'', 's6 frame_upper.foot: gate row {\'sketch\': \'s6\', \'key\': \'frame_upper.foot\', \'recorded\': \'members a, b (theta 150, 30) on foot plates frame_upper.foot_plate_* over the end members; member c (theta 270) on foot plate frame_upper.foot_c_plate_* bridging base.column_notch on the base plate top\', \'evaluated\': \'members a, b (theta 150, 30) on foot plates frame_upper.foot_plate_* over the end members; member c (theta 270) on foot plate frame_upper.foot_c_plate_* bridging base.column_notch on the base plate top\', \'ok\': True} vs record \'members a, b (theta 150, 30) on foot plates frame_upper.foot_plate_* over the end members; member c (theta 270) on foot plate frame_upper.foot_c_plate_* bridging base.column_notch on the base plate top\', evaluated here "all three columns on identical feet on their base member\'s centreline: steel plate frame_upper.foot_plate_y (along) x frame_upper.foot_plate_x (across) x 10, 8 x M8 at +-60, +-90 along in the member\'s top slot lines (+-profile.slot_offset); two printed CF-PC gussets (base.foot_gusset) on the column side faces, legs on the plate; the arm bottom under the plate bears on the floor; no floor anchors"', 's6 frame_upper.foot_plate_x: params evaluate 210.0, record 90', "s6 frame_upper.foot_plate_x: gate row {'sketch': 's6', 'key': 'frame_upper.foot_plate_x', 'recorded': 90, 'evaluated': 90, 'ok': True} vs record 90, evaluated here 210.0", 's6 frame_upper.member_length_rail: params evaluate 1923.5, record 1935.5', "s6 frame_upper.member_length_rail: gate row {'sketch': 's6', 'key': 'frame_upper.member_length_rail', 'recorded': 1935.5, 'evaluated': 1935.5, 'ok': True} vs record 1935.5, evaluated here 1923.5"]
+E       assert not ['s6 base.plate_thickness: params evaluate 0.0, record 12', "s6 base.plate_thickness: gate row {'sketch': 's6', 'key':...n the column side faces, legs on the plate; the arm bottom under the plate bears on the floor; no floor anchors"', ...]
+
+research\quinn\sketch3d\test_sketch3d.py:435: AssertionError
+__________________________ test_t3d0_input_gate[s2] ___________________________
+
+sketch = 's2'
+
+    @pytest.mark.parametrize("sketch", ORDER)
+    def test_t3d0_input_gate(sketch):
+        bad = t3d0_failures(OUT, sketch)
+>       assert not bad, f"T3D-0 {sketch}: {len(bad)} differences: {bad[:10]}"
+E       AssertionError: T3D-0 s2: 80 differences: ['s2 base.plate_thickness: params evaluate 0.0, record 12', "s2 base.plate_thickness: gate row {'sketch': 's2', 'key': 'base.plate_thickness', 'recorded': 12, 'evaluated': 12, 'ok': True} vs record 12, evaluated here 0.0", 's2 collet.core_stop_z: params evaluate 30.5, record 42.5', "s2 collet.core_stop_z: gate row {'sketch': 's2', 'key': 'collet.core_stop_z', 'recorded': 42.5, 'evaluated': 42.5, 'ok': True} vs record 42.5, evaluated here 30.5", 's2 frame_upper.foot: params evaluate "all three columns on identical feet on their base member\'s centreline: steel plate frame_upper.foot_plate_y (along) x frame_upper.foot_plate_x (across) x 10, 8 x M8 at +-60, +-90 along in the member\'s top slot lines (+-profile.slot_offset); two printed CF-PC gussets (base.foot_gusset) on the column side faces, legs on the plate; the arm bottom under the plate bears on the floor; no floor anchors", record \'members a, b (theta 150, 30) on foot plates frame_upper.foot_plate_* over the end members; member c (theta 270) on foot plate frame_upper.foot_c_plate_* bridging base.column_notch on the base plate top\'', 's2 frame_upper.foot: gate row {\'sketch\': \'s2\', \'key\': \'frame_upper.foot\', \'recorded\': \'members a, b (theta 150, 30) on foot plates frame_upper.foot_plate_* over the end members; member c (theta 270) on foot plate frame_upper.foot_c_plate_* bridging base.column_notch on the base plate top\', \'evaluated\': \'members a, b (theta 150, 30) on foot plates frame_upper.foot_plate_* over the end members; member c (theta 270) on foot plate frame_upper.foot_c_plate_* bridging base.column_notch on the base plate top\', \'ok\': True} vs record \'members a, b (theta 150, 30) on foot plates frame_upper.foot_plate_* over the end members; member c (theta 270) on foot plate frame_upper.foot_c_plate_* bridging base.column_notch on the base plate top\', evaluated here "all three columns on identical feet on their base member\'s centreline: steel plate frame_upper.foot_plate_y (along) x frame_upper.foot_plate_x (across) x 10, 8 x M8 at +-60, +-90 along in the member\'s top slot lines (+-profile.slot_offset); two printed CF-PC gussets (base.foot_gusset) on the column side faces, legs on the plate; the arm bottom under the plate bears on the floor; no floor anchors"', 's2 frame_upper.foot_plate_x: params evaluate 210.0, record 90', "s2 frame_upper.foot_plate_x: gate row {'sketch': 's2', 'key': 'frame_upper.foot_plate_x', 'recorded': 90, 'evaluated': 90, 'ok': True} vs record 90, evaluated here 210.0", 's2 frame_upper.member_length_rail: params evaluate 1923.5, record 1935.5', "s2 frame_upper.member_length_rail: gate row {'sketch': 's2', 'key': 'frame_upper.member_length_rail', 'recorded': 1935.5, 'evaluated': 1935.5, 'ok': True} vs record 1935.5, evaluated here 1923.5"]
+E       assert not ['s2 base.plate_thickness: params evaluate 0.0, record 12', "s2 base.plate_thickness: gate row {'sketch': 's2', 'key':...n the column side faces, legs on the plate; the arm bottom under the plate bears on the floor; no floor anchors"', ...]
+
+research\quinn\sketch3d\test_sketch3d.py:435: AssertionError
+__________________________ test_t3d0_input_gate[s1] ___________________________
+
+sketch = 's1'
+
+    @pytest.mark.parametrize("sketch", ORDER)
+    def test_t3d0_input_gate(sketch):
+        bad = t3d0_failures(OUT, sketch)
+>       assert not bad, f"T3D-0 {sketch}: {len(bad)} differences: {bad[:10]}"
+E       AssertionError: T3D-0 s1: 72 differences: ['s1 base.plate_thickness: params evaluate 0.0, record 12', "s1 base.plate_thickness: gate row {'sketch': 's1', 'key': 'base.plate_thickness', 'recorded': 12, 'evaluated': 12, 'ok': True} vs record 12, evaluated here 0.0", 's1 collet.core_stop_z: params evaluate 30.5, record 42.5', "s1 collet.core_stop_z: gate row {'sketch': 's1', 'key': 'collet.core_stop_z', 'recorded': 42.5, 'evaluated': 42.5, 'ok': True} vs record 42.5, evaluated here 30.5", 's1 frame.members: params evaluate [{\'id\': \'C\', \'source_mm\': 644, \'cut_mm\': 559.96, \'qty\': 1, \'end\': \'square\', \'role\': "base member C along column c\'s radial, through the drill axis (12.4 star)"}, {\'id\': \'A/B\', \'source_mm\': 468, \'cut_mm\': 377.68, \'qty\': 2, \'end\': \'one end 30 deg mitre (long point 377.68, short 343.04)\', \'role\': \'base members A and B, mitred onto C at the node (12.4 star)\'}], record [{\'id\': \'rail\', \'source_mm\': 644, \'cut_mm\': 644, \'qty\': 2, \'role\': \'base frame side rail along X\'}, {\'id\': \'end\', \'source_mm\': 488, \'cut_mm\': 488, \'qty\': 2, \'role\': \'base frame end member between rails\'}, {\'id\': \'plate_support\', \'source_mm\': 468, \'cut_mm\': 468, \'qty\': 2, \'role\': \'base plate support cross member, inboard of the end members\'}]', 's1 frame.members: gate row {\'sketch\': \'s1\', \'key\': \'frame.members\', \'recorded\': [{\'id\': \'rail\', \'source_mm\': 644, \'cut_mm\': 644, \'qty\': 2, \'role\': \'base frame side rail along X\'}, {\'id\': \'end\', \'source_mm\': 488, \'cut_mm\': 488, \'qty\': 2, \'role\': \'base frame end member between rails\'}, {\'id\': \'plate_support\', \'source_mm\': 468, \'cut_mm\': 468, \'qty\': 2, \'role\': \'base plate support cross member, inboard of the end members\'}], \'evaluated\': [{\'id\': \'rail\', \'source_mm\': 644, \'cut_mm\': 644, \'qty\': 2, \'role\': \'base frame side rail along X\'}, {\'id\': \'end\', \'source_mm\': 488, \'cut_mm\': 488, \'qty\': 2, \'role\': \'base frame end member between rails\'}, {\'id\': \'plate_support\', \'source_mm\': 468, \'cut_mm\': 468, \'qty\': 2, \'role\': \'base plate support cross member, inboard of the end members\'}], \'ok\': True} vs record [{\'id\': \'rail\', \'source_mm\': 644, \'cut_mm\': 644, \'qty\': 2, \'role\': \'base frame side rail along X\'}, {\'id\': \'end\', \'source_mm\': 488, \'cut_mm\': 488, \'qty\': 2, \'role\': \'base frame end member between rails\'}, {\'id\': \'plate_support\', \'source_mm\': 468, \'cut_mm\': 468, \'qty\': 2, \'role\': \'base plate support cross member, inboard of the end members\'}], evaluated here [{\'id\': \'C\', \'source_mm\': 644, \'cut_mm\': 559.96, \'qty\': 1, \'end\': \'square\', \'role\': "base member C along column c\'s radial, through the drill axis (12.4 star)"}, {\'id\': \'A/B\', \'source_mm\': 468, \'cut_mm\': 377.68, \'qty\': 2, \'end\': \'one end 30 deg mitre (long point 377.68, short 343.04)\', \'role\': \'base members A and B, mitred onto C at the node (12.4 star)\'}]', 's1 frame_upper.foot_plate_mass: params evaluate 3.46185, record 1.484', "s1 frame_upper.foot_plate_mass: gate row {'sketch': 's1', 'key': 'frame_upper.foot_plate_mass', 'recorded': 1.484, 'evaluated': 1.484, 'ok': True} vs record 1.484, evaluated here 3.46185", 's1 frame_upper.foot_plate_x: params evaluate 210.0, record 90', "s1 frame_upper.foot_plate_x: gate row {'sketch': 's1', 'key': 'frame_upper.foot_plate_x', 'recorded': 90, 'evaluated': 90, 'ok': True} vs record 90, evaluated here 210.0"]
+E       assert not ['s1 base.plate_thickness: params evaluate 0.0, record 12', "s1 base.plate_thickness: gate row {'sketch': 's1', 'key':...itre (long point 377.68, short 343.04)', 'role': 'base members A and B, mitred onto C at the node (12.4 star)'}]", ...]
+
+research\quinn\sketch3d\test_sketch3d.py:435: AssertionError
+____________________________ test_t3d4_echo[load] _____________________________
+
+pose = 'load'
+
+    @pytest.mark.parametrize("pose", POSES)
+    def test_t3d4_echo(pose):
+        sols = solids(OUT, pose)
+        real = [s for s in sols.values() if s["form"] != "assumed_envelope"]
+        P, bad, ECHO = player(), [], echo()
+        # 12.4 6b: plywood sheet + T5 floor pads lift every z_S height; z_A unchanged
+        rise = P.get(PLYWOOD_KEY)[2] + P.get(FLOOR_PAD_KEY)[2]
+        ECHO = {k: (v if k.endswith("_z_A") else {p: z + rise for p, z in v.items()} if isinstance(v, dict) else v + rise)
+                for k, v in ECHO.items()}
+        if abs(P.get("frame_upper.top_tie_z") - ECHO["tie_underside_z_A"]) > TOL or             abs(C.to_shop_floor(ECHO["tie_underside_z_A"], P) - ECHO["tie_underside_z_S"]) > TOL:
+            bad.append(f"params frame_upper.top_tie_z {P.get('frame_upper.top_tie_z')} / datum offset no longer echo "
+                       f"{ECHO['tie_underside_z_A']:.2f} z_A = {ECHO['tie_underside_z_S']:.2f} z_S (R1 option B)")
+        tie = sols.get("top_tie_plate")
+        if tie is None or abs(tie["bbox"][2] - ECHO["tie_underside_z_S"]) > TOL:
+            bad.append(f"tie underside {tie and tie['bbox'][2]} vs {ECHO['tie_underside_z_S']}")
+        top = max(s["bbox"][5] for s in real)
+        if abs(top - ECHO["frame_top_z_S"]) > TOL:
+            bad.append(f"highest point {top} vs {ECHO['frame_top_z_S']}")
+        if pose in ECHO["moving_top_z_S"]:
+            mt = max(s["bbox"][5] for s in real if s["moves"])
+            if abs(mt - ECHO["moving_top_z_S"][pose]) > TOL:
+                bad.append(f"highest moving point {mt} vs {ECHO['moving_top_z_S'][pose]}")
+        for i, s in sols.items():
+            src = source_at(i, pose) if i in source() else None
+            if src is None or i in BASE_PARTS:
+                continue
+            rec = exp_rec(i, pose)
+            on_axis = (src[1] in ("section", "depth") and "place" not in rec) or \
+                      (src[1] == "place_round" and abs(rec["place"]["r_c"]) < 1e-9)
+            if on_axis:
+                cx, cy = (s["bbox"][0] + s["bbox"][3]) / 2, (s["bbox"][1] + s["bbox"][4]) / 2
+                if max(abs(cx), abs(cy)) > TOL:
+                    bad.append(f"{i}: centre ({cx:.3f}, {cy:.3f}) off the drill axis")
+        s2 = stacks()["s2"]["poses"][pose]["features"]
+        for i in AXIS_IDS:
+            if i in sols and "place" in s2.get(i, {}):
+                th = sols[i].get("axis_theta")
+                dth = None if th is None else (th - s2[i]["place"]["theta"] + 180) % 360 - 180
+                if dth is None or abs(dth) > TOL:
+                    bad.append(f"{i}: axis_theta {th} vs S2 {s2[i]['place']['theta']}")
+>       assert not bad, f"T3D-4 {pose}: {bad}"
+E       AssertionError: T3D-4 load: ['params frame_upper.top_tie_z 1975.4 / datum offset no longer echo 1987.40 z_A = 2068.45 z_S (R1 option B)', 'tie underside 2056.4499999000004 vs 2068.4500000000003', 'highest point 2106.4500001 vs 2118.4500000000003', 'highest moving point 2050.295 vs 2062.3']
+E       assert not ['params frame_upper.top_tie_z 1975.4 / datum offset no longer echo 1987.40 z_A = 2068.45 z_S (R1 option B)', 'tie und... vs 2068.4500000000003', 'highest point 2106.4500001 vs 2118.4500000000003', 'highest moving point 2050.295 vs 2062.3']
+
+research\quinn\sketch3d\test_sketch3d.py:853: AssertionError
+____________________________ test_t3d4_echo[start] ____________________________
+
+pose = 'start'
+
+    @pytest.mark.parametrize("pose", POSES)
+    def test_t3d4_echo(pose):
+        sols = solids(OUT, pose)
+        real = [s for s in sols.values() if s["form"] != "assumed_envelope"]
+        P, bad, ECHO = player(), [], echo()
+        # 12.4 6b: plywood sheet + T5 floor pads lift every z_S height; z_A unchanged
+        rise = P.get(PLYWOOD_KEY)[2] + P.get(FLOOR_PAD_KEY)[2]
+        ECHO = {k: (v if k.endswith("_z_A") else {p: z + rise for p, z in v.items()} if isinstance(v, dict) else v + rise)
+                for k, v in ECHO.items()}
+        if abs(P.get("frame_upper.top_tie_z") - ECHO["tie_underside_z_A"]) > TOL or             abs(C.to_shop_floor(ECHO["tie_underside_z_A"], P) - ECHO["tie_underside_z_S"]) > TOL:
+            bad.append(f"params frame_upper.top_tie_z {P.get('frame_upper.top_tie_z')} / datum offset no longer echo "
+                       f"{ECHO['tie_underside_z_A']:.2f} z_A = {ECHO['tie_underside_z_S']:.2f} z_S (R1 option B)")
+        tie = sols.get("top_tie_plate")
+        if tie is None or abs(tie["bbox"][2] - ECHO["tie_underside_z_S"]) > TOL:
+            bad.append(f"tie underside {tie and tie['bbox'][2]} vs {ECHO['tie_underside_z_S']}")
+        top = max(s["bbox"][5] for s in real)
+        if abs(top - ECHO["frame_top_z_S"]) > TOL:
+            bad.append(f"highest point {top} vs {ECHO['frame_top_z_S']}")
+        if pose in ECHO["moving_top_z_S"]:
+            mt = max(s["bbox"][5] for s in real if s["moves"])
+            if abs(mt - ECHO["moving_top_z_S"][pose]) > TOL:
+                bad.append(f"highest moving point {mt} vs {ECHO['moving_top_z_S'][pose]}")
+        for i, s in sols.items():
+            src = source_at(i, pose) if i in source() else None
+            if src is None or i in BASE_PARTS:
+                continue
+            rec = exp_rec(i, pose)
+            on_axis = (src[1] in ("section", "depth") and "place" not in rec) or \
+                      (src[1] == "place_round" and abs(rec["place"]["r_c"]) < 1e-9)
+            if on_axis:
+                cx, cy = (s["bbox"][0] + s["bbox"][3]) / 2, (s["bbox"][1] + s["bbox"][4]) / 2
+                if max(abs(cx), abs(cy)) > TOL:
+                    bad.append(f"{i}: centre ({cx:.3f}, {cy:.3f}) off the drill axis")
+        s2 = stacks()["s2"]["poses"][pose]["features"]
+        for i in AXIS_IDS:
+            if i in sols and "place" in s2.get(i, {}):
+                th = sols[i].get("axis_theta")
+                dth = None if th is None else (th - s2[i]["place"]["theta"] + 180) % 360 - 180
+                if dth is None or abs(dth) > TOL:
+                    bad.append(f"{i}: axis_theta {th} vs S2 {s2[i]['place']['theta']}")
+>       assert not bad, f"T3D-4 {pose}: {bad}"
+E       AssertionError: T3D-4 start: ['params frame_upper.top_tie_z 1975.4 / datum offset no longer echo 1987.40 z_A = 2068.45 z_S (R1 option B)', 'tie underside 2056.4499999000004 vs 2068.4500000000003', 'highest point 2106.4500001 vs 2118.4500000000003']
+E       assert not ['params frame_upper.top_tie_z 1975.4 / datum offset no longer echo 1987.40 z_A = 2068.45 z_S (R1 option B)', 'tie underside 2056.4499999000004 vs 2068.4500000000003', 'highest point 2106.4500001 vs 2118.4500000000003']
+
+research\quinn\sketch3d\test_sketch3d.py:853: AssertionError
+_________________________ test_t3d4_echo[capture_end] _________________________
+
+pose = 'capture_end'
+
+    @pytest.mark.parametrize("pose", POSES)
+    def test_t3d4_echo(pose):
+        sols = solids(OUT, pose)
+        real = [s for s in sols.values() if s["form"] != "assumed_envelope"]
+        P, bad, ECHO = player(), [], echo()
+        # 12.4 6b: plywood sheet + T5 floor pads lift every z_S height; z_A unchanged
+        rise = P.get(PLYWOOD_KEY)[2] + P.get(FLOOR_PAD_KEY)[2]
+        ECHO = {k: (v if k.endswith("_z_A") else {p: z + rise for p, z in v.items()} if isinstance(v, dict) else v + rise)
+                for k, v in ECHO.items()}
+        if abs(P.get("frame_upper.top_tie_z") - ECHO["tie_underside_z_A"]) > TOL or             abs(C.to_shop_floor(ECHO["tie_underside_z_A"], P) - ECHO["tie_underside_z_S"]) > TOL:
+            bad.append(f"params frame_upper.top_tie_z {P.get('frame_upper.top_tie_z')} / datum offset no longer echo "
+                       f"{ECHO['tie_underside_z_A']:.2f} z_A = {ECHO['tie_underside_z_S']:.2f} z_S (R1 option B)")
+        tie = sols.get("top_tie_plate")
+        if tie is None or abs(tie["bbox"][2] - ECHO["tie_underside_z_S"]) > TOL:
+            bad.append(f"tie underside {tie and tie['bbox'][2]} vs {ECHO['tie_underside_z_S']}")
+        top = max(s["bbox"][5] for s in real)
+        if abs(top - ECHO["frame_top_z_S"]) > TOL:
+            bad.append(f"highest point {top} vs {ECHO['frame_top_z_S']}")
+        if pose in ECHO["moving_top_z_S"]:
+            mt = max(s["bbox"][5] for s in real if s["moves"])
+            if abs(mt - ECHO["moving_top_z_S"][pose]) > TOL:
+                bad.append(f"highest moving point {mt} vs {ECHO['moving_top_z_S'][pose]}")
+        for i, s in sols.items():
+            src = source_at(i, pose) if i in source() else None
+            if src is None or i in BASE_PARTS:
+                continue
+            rec = exp_rec(i, pose)
+            on_axis = (src[1] in ("section", "depth") and "place" not in rec) or \
+                      (src[1] == "place_round" and abs(rec["place"]["r_c"]) < 1e-9)
+            if on_axis:
+                cx, cy = (s["bbox"][0] + s["bbox"][3]) / 2, (s["bbox"][1] + s["bbox"][4]) / 2
+                if max(abs(cx), abs(cy)) > TOL:
+                    bad.append(f"{i}: centre ({cx:.3f}, {cy:.3f}) off the drill axis")
+        s2 = stacks()["s2"]["poses"][pose]["features"]
+        for i in AXIS_IDS:
+            if i in sols and "place" in s2.get(i, {}):
+                th = sols[i].get("axis_theta")
+                dth = None if th is None else (th - s2[i]["place"]["theta"] + 180) % 360 - 180
+                if dth is None or abs(dth) > TOL:
+                    bad.append(f"{i}: axis_theta {th} vs S2 {s2[i]['place']['theta']}")
+>       assert not bad, f"T3D-4 {pose}: {bad}"
+E       AssertionError: T3D-4 capture_end: ['params frame_upper.top_tie_z 1975.4 / datum offset no longer echo 1987.40 z_A = 2068.45 z_S (R1 option B)', 'tie underside 2056.4499999000004 vs 2068.4500000000003', 'highest point 2106.4500001 vs 2118.4500000000003']
+E       assert not ['params frame_upper.top_tie_z 1975.4 / datum offset no longer echo 1987.40 z_A = 2068.45 z_S (R1 option B)', 'tie underside 2056.4499999000004 vs 2068.4500000000003', 'highest point 2106.4500001 vs 2118.4500000000003']
+
+research\quinn\sketch3d\test_sketch3d.py:853: AssertionError
+____________________________ test_t3d4_echo[park] _____________________________
+
+pose = 'park'
+
+    @pytest.mark.parametrize("pose", POSES)
+    def test_t3d4_echo(pose):
+        sols = solids(OUT, pose)
+        real = [s for s in sols.values() if s["form"] != "assumed_envelope"]
+        P, bad, ECHO = player(), [], echo()
+        # 12.4 6b: plywood sheet + T5 floor pads lift every z_S height; z_A unchanged
+        rise = P.get(PLYWOOD_KEY)[2] + P.get(FLOOR_PAD_KEY)[2]
+        ECHO = {k: (v if k.endswith("_z_A") else {p: z + rise for p, z in v.items()} if isinstance(v, dict) else v + rise)
+                for k, v in ECHO.items()}
+        if abs(P.get("frame_upper.top_tie_z") - ECHO["tie_underside_z_A"]) > TOL or             abs(C.to_shop_floor(ECHO["tie_underside_z_A"], P) - ECHO["tie_underside_z_S"]) > TOL:
+            bad.append(f"params frame_upper.top_tie_z {P.get('frame_upper.top_tie_z')} / datum offset no longer echo "
+                       f"{ECHO['tie_underside_z_A']:.2f} z_A = {ECHO['tie_underside_z_S']:.2f} z_S (R1 option B)")
+        tie = sols.get("top_tie_plate")
+        if tie is None or abs(tie["bbox"][2] - ECHO["tie_underside_z_S"]) > TOL:
+            bad.append(f"tie underside {tie and tie['bbox'][2]} vs {ECHO['tie_underside_z_S']}")
+        top = max(s["bbox"][5] for s in real)
+        if abs(top - ECHO["frame_top_z_S"]) > TOL:
+            bad.append(f"highest point {top} vs {ECHO['frame_top_z_S']}")
+        if pose in ECHO["moving_top_z_S"]:
+            mt = max(s["bbox"][5] for s in real if s["moves"])
+            if abs(mt - ECHO["moving_top_z_S"][pose]) > TOL:
+                bad.append(f"highest moving point {mt} vs {ECHO['moving_top_z_S'][pose]}")
+        for i, s in sols.items():
+            src = source_at(i, pose) if i in source() else None
+            if src is None or i in BASE_PARTS:
+                continue
+            rec = exp_rec(i, pose)
+            on_axis = (src[1] in ("section", "depth") and "place" not in rec) or \
+                      (src[1] == "place_round" and abs(rec["place"]["r_c"]) < 1e-9)
+            if on_axis:
+                cx, cy = (s["bbox"][0] + s["bbox"][3]) / 2, (s["bbox"][1] + s["bbox"][4]) / 2
+                if max(abs(cx), abs(cy)) > TOL:
+                    bad.append(f"{i}: centre ({cx:.3f}, {cy:.3f}) off the drill axis")
+        s2 = stacks()["s2"]["poses"][pose]["features"]
+        for i in AXIS_IDS:
+            if i in sols and "place" in s2.get(i, {}):
+                th = sols[i].get("axis_theta")
+                dth = None if th is None else (th - s2[i]["place"]["theta"] + 180) % 360 - 180
+                if dth is None or abs(dth) > TOL:
+                    bad.append(f"{i}: axis_theta {th} vs S2 {s2[i]['place']['theta']}")
+>       assert not bad, f"T3D-4 {pose}: {bad}"
+E       AssertionError: T3D-4 park: ['params frame_upper.top_tie_z 1975.4 / datum offset no longer echo 1987.40 z_A = 2068.45 z_S (R1 option B)', 'tie underside 2056.4499999000004 vs 2068.4500000000003', 'highest point 2106.4500001 vs 2118.4500000000003', 'highest moving point 2050.295 vs 2062.3']
+E       assert not ['params frame_upper.top_tie_z 1975.4 / datum offset no longer echo 1987.40 z_A = 2068.45 z_S (R1 option B)', 'tie und... vs 2068.4500000000003', 'highest point 2106.4500001 vs 2118.4500000000003', 'highest moving point 2050.295 vs 2062.3']
+
+research\quinn\sketch3d\test_sketch3d.py:853: AssertionError
+__________________________ test_t3d4_echo[top_stop] ___________________________
+
+pose = 'top_stop'
+
+    @pytest.mark.parametrize("pose", POSES)
+    def test_t3d4_echo(pose):
+        sols = solids(OUT, pose)
+        real = [s for s in sols.values() if s["form"] != "assumed_envelope"]
+        P, bad, ECHO = player(), [], echo()
+        # 12.4 6b: plywood sheet + T5 floor pads lift every z_S height; z_A unchanged
+        rise = P.get(PLYWOOD_KEY)[2] + P.get(FLOOR_PAD_KEY)[2]
+        ECHO = {k: (v if k.endswith("_z_A") else {p: z + rise for p, z in v.items()} if isinstance(v, dict) else v + rise)
+                for k, v in ECHO.items()}
+        if abs(P.get("frame_upper.top_tie_z") - ECHO["tie_underside_z_A"]) > TOL or             abs(C.to_shop_floor(ECHO["tie_underside_z_A"], P) - ECHO["tie_underside_z_S"]) > TOL:
+            bad.append(f"params frame_upper.top_tie_z {P.get('frame_upper.top_tie_z')} / datum offset no longer echo "
+                       f"{ECHO['tie_underside_z_A']:.2f} z_A = {ECHO['tie_underside_z_S']:.2f} z_S (R1 option B)")
+        tie = sols.get("top_tie_plate")
+        if tie is None or abs(tie["bbox"][2] - ECHO["tie_underside_z_S"]) > TOL:
+            bad.append(f"tie underside {tie and tie['bbox'][2]} vs {ECHO['tie_underside_z_S']}")
+        top = max(s["bbox"][5] for s in real)
+        if abs(top - ECHO["frame_top_z_S"]) > TOL:
+            bad.append(f"highest point {top} vs {ECHO['frame_top_z_S']}")
+        if pose in ECHO["moving_top_z_S"]:
+            mt = max(s["bbox"][5] for s in real if s["moves"])
+            if abs(mt - ECHO["moving_top_z_S"][pose]) > TOL:
+                bad.append(f"highest moving point {mt} vs {ECHO['moving_top_z_S'][pose]}")
+        for i, s in sols.items():
+            src = source_at(i, pose) if i in source() else None
+            if src is None or i in BASE_PARTS:
+                continue
+            rec = exp_rec(i, pose)
+            on_axis = (src[1] in ("section", "depth") and "place" not in rec) or \
+                      (src[1] == "place_round" and abs(rec["place"]["r_c"]) < 1e-9)
+            if on_axis:
+                cx, cy = (s["bbox"][0] + s["bbox"][3]) / 2, (s["bbox"][1] + s["bbox"][4]) / 2
+                if max(abs(cx), abs(cy)) > TOL:
+                    bad.append(f"{i}: centre ({cx:.3f}, {cy:.3f}) off the drill axis")
+        s2 = stacks()["s2"]["poses"][pose]["features"]
+        for i in AXIS_IDS:
+            if i in sols and "place" in s2.get(i, {}):
+                th = sols[i].get("axis_theta")
+                dth = None if th is None else (th - s2[i]["place"]["theta"] + 180) % 360 - 180
+                if dth is None or abs(dth) > TOL:
+                    bad.append(f"{i}: axis_theta {th} vs S2 {s2[i]['place']['theta']}")
+>       assert not bad, f"T3D-4 {pose}: {bad}"
+E       AssertionError: T3D-4 top_stop: ['params frame_upper.top_tie_z 1975.4 / datum offset no longer echo 1987.40 z_A = 2068.45 z_S (R1 option B)', 'tie underside 2056.4499999000004 vs 2068.4500000000003', 'highest point 2106.4500001 vs 2118.4500000000003', 'highest moving point 2055.295 vs 2067.3']
+E       assert not ['params frame_upper.top_tie_z 1975.4 / datum offset no longer echo 1987.40 z_A = 2068.45 z_S (R1 option B)', 'tie und... vs 2068.4500000000003', 'highest point 2106.4500001 vs 2118.4500000000003', 'highest moving point 2055.295 vs 2067.3']
+
+research\quinn\sketch3d\test_sketch3d.py:853: AssertionError
+________________________ test_t1234_layer_and_baseline ________________________
+
+    def test_t1234_layer_and_baseline():
+        """Manifest names the 12.3 overlay (sha, keys changed, computed here) and design file; out_run7 is run 7."""
+        need(OVL13), need(DESIGN)
+        m = jload(OUT / "manifest.json")
+        bad = []
+        for fld, path in (("overlay_12_3", OVL13), ("design_12_3", DESIGN)):
+            got = m.get(fld) or {}
+            if got.get("path") != path.relative_to(ROOT).as_posix() or got.get("sha256") != L.sha256(path):
+                bad.append(f"manifest {fld} {got.get('path')} {got.get('sha256')}, want {path.relative_to(ROOT).as_posix()} {L.sha256(path)}")
+        if sorted((m.get("overlay_12_3") or {}).get("keys_changed") or []) != keys_changed(overlay13()):
+            bad.append(f"manifest overlay_12_3.keys_changed != {keys_changed(overlay13())}")
+        for p in POSES:
+            for f in (f"clash_{p}.json", f"solids_{p}.json"):
+                want = _git_show(f"research/quinn/sketch3d/out/{f}")
+                got = (OUT7 / f).read_bytes() if (OUT7 / f).is_file() else None
+                if got is None:
+                    bad.append(f"MISSING out_run7/{f}")
+                elif want is None or got.replace(b"\r\n", b"\n") != want.replace(b"\r\n", b"\n"):
+                    bad.append(f"out_run7/{f} differs from {RUN7_COMMIT}")
+>       assert not bad, f"T12.3-4 layer: {bad[:10]}"
+E       AssertionError: T12.3-4 layer: ["manifest overlay_12_3.keys_changed != ['guide.k_flexure', 'guide.k_frame_ring', 'guide.k_frame_stab', 'guide.k_ring_ear', 'guide.k_stab_ear', 'guide.k_stab_pitch', 'guide.k_stab_post', 'guide.rail_length', 'guide.ring_bracket_offset', 'guide.stab_block_count', 'guide.stab_bracket_offset', 'guide.stab_carriage_span', 'guide.stab_joint_krot', 'guide.stab_plate_krot', 'guide.stab_post_length', 'guide.stab_section_inertia', 'guide.stab_top_length', 'guide.stiffness_ring_frame', 'guide.stiffness_stabilizer_frame', 'guide.stroke', 'hanger.residual_stiffness_min', 'icd.stop_height', 'jackscrew.anchor_bearing_z', 'jackscrew.anchor_z', 'jackscrew.thread_start_z', 'loadcell.carrier_bolt_z', 'loadcell.cell_z', 'loadcell.clamp_bolt_z', 'loadcell.foot_z', 'loadcell.seat_leg_z', 'loadcell.seat_shelf_z', 'loadcell.web_z_top', 'receiver_seat.angle_leg', 'receiver_seat.angle_thickness', 'receiver_seat.form', 'receiver_seat.material', 'receiver_seat.size_y', 'receiver_seat.spigot_hole_dia', 'receiver_seat.thickness', 'stab_bracket.ear_root_s', 'stab_bracket.ear_root_t', 'stab_bracket.ear_thickness', 'stab_bracket.form', 'stab_bracket.mass', 'stab_bracket.plate_thickness', 'stab_bracket.post_t_outer', 'stab_bracket.tube', 'stab_bracket.wall', 'stop.height_range', 'stop.height_z', 'upper.park_stroke', 'upper.travel_max']", 'MISSING out_run7/clash_load.json', 'MISSING out_run7/solids_load.json', 'MISSING out_run7/clash_start.json', 'MISSING out_run7/solids_start.json', 'MISSING out_run7/clash_capture_end.json', 'MISSING out_run7/solids_capture_end.json', 'MISSING out_run7/clash_park.json', 'MISSING out_run7/solids_park.json', 'MISSING out_run7/clash_top_stop.json']
+E       assert not ["manifest overlay_12_3.keys_changed != ['guide.k_flexure', 'guide.k_frame_ring', 'guide.k_frame_stab', 'guide.k_ring_...SSING out_run7/clash_start.json', 'MISSING out_run7/solids_start.json', 'MISSING out_run7/clash_capture_end.json', ...]
+
+research\quinn\sketch3d\test_sketch3d.py:1293: AssertionError
+_________________________ test_t1249_changes_from_r1 __________________________
+MISSING research/quinn/sketch3d/out_r1/clash_load.json
+____________________________ test_t1246_sean_owned ____________________________
+
+    def test_t1246_sean_owned():
+        need(OVL14)
+        bad = t1246_failures(overlay14(), text(LAYOUT_MD))
+>       assert not bad, f"T12.4-6: {len(bad)}: {bad[:10]}"
+E       AssertionError: T12.4-6: 45: ["base.floor_contact: in '## Sean-owned changes', not changed in the 12.4 overlay", "base.floor_pad: in '## Sean-owned changes', not changed in the 12.4 overlay", "base.foot_gusset: in '## Sean-owned changes', not changed in the 12.4 overlay", "base.foot_gusset_height: in '## Sean-owned changes', not changed in the 12.4 overlay", "base.foot_gusset_print_orientation: in '## Sean-owned changes', not changed in the 12.4 overlay", "base.foot_gusset_s: in '## Sean-owned changes', not changed in the 12.4 overlay", "base.foot_gusset_t: in '## Sean-owned changes', not changed in the 12.4 overlay", "base.footprint_tip_edge: in '## Sean-owned changes', not changed in the 12.4 overlay", "base.layout: in '## Sean-owned changes', not changed in the 12.4 overlay", "base.member_end_r: in '## Sean-owned changes', not changed in the 12.4 overlay"]
+E       assert not ["base.floor_contact: in '## Sean-owned changes', not changed in the 12.4 overlay", "base.floor_pad: in '## Sean-owned...t changed in the 12.4 overlay", "base.foot_gusset_s: in '## Sean-owned changes', not changed in the 12.4 overlay", ...]
+
+research\quinn\sketch3d\test_sketch3d.py:2034: AssertionError
+________________________ test_t1249_layer_and_baseline ________________________
+
+    def test_t1249_layer_and_baseline():
+        """Manifest names the 12.4 overlay (sha, keys_changed computed here) and design file; out_r1 is the R1 build;
+        the handoff DOCX is newer than the manifest."""
+        need(OVL14), need(DESIGN14)
+        mp = need(OUT / "manifest.json")
+        m, bad = jload(mp), []
+        for fld, path in (("overlay_12_4", OVL14), ("design_12_4", DESIGN14)):
+            got = m.get(fld) or {}
+            if got.get("path") != path.relative_to(ROOT).as_posix() or got.get("sha256") != L.sha256(path):
+                bad.append(f"manifest {fld} {got.get('path')} {got.get('sha256')}, want {path.relative_to(ROOT).as_posix()} {L.sha256(path)}")
+        if sorted((m.get("overlay_12_4") or {}).get("keys_changed") or []) != keys_changed14(overlay14()):
+            bad.append(f"manifest overlay_12_4.keys_changed != {keys_changed14(overlay14())}")
+        for p in POSES:
+            for f in (f"clash_{p}.json", f"solids_{p}.json"):
+                want = _git_show_at(R1_COMMIT, f"research/quinn/sketch3d/out/{f}")
+                got = (OUT_R1 / f).read_bytes() if (OUT_R1 / f).is_file() else None
+                if got is None:
+                    bad.append(f"MISSING out_r1/{f}")
+                elif want is None or got.replace(b"\r\n", b"\n") != want.replace(b"\r\n", b"\n"):
+                    bad.append(f"out_r1/{f} differs from {R1_COMMIT}")
+        if not DOCX14.is_file():
+            bad.append(f"MISSING {DOCX14.relative_to(ROOT).as_posix()}")
+        elif DOCX14.stat().st_mtime_ns <= mp.stat().st_mtime_ns:
+            bad.append(f"{DOCX14.name} older than out/manifest.json")
+>       assert not bad, f"T12.4-9 layer: {bad[:10]}"
+E       AssertionError: T12.4-9 layer: ["manifest overlay_12_4.keys_changed != ['base.foot_gusset_material', 'base.node_bracket_material', 'bottom_bracket.material', 'frame.members', 'frame_upper.foot_c_plate_mass', 'frame_upper.foot_krot', 'guide.k_frame_ring', 'guide.k_frame_stab', 'guide.k_ring_ear', 'guide.k_stab_ear', 'guide.rail_length', 'guide.ring_bracket_offset', 'guide.stiffness_ring_frame', 'guide.stiffness_stabilizer_frame', 'guide.stroke', 'icd.stop_height', 'jackscrew.anchor_bearing_z', 'jackscrew.anchor_z', 'jackscrew.thread_start_z', 'loadcell.carrier_bolt_z', 'loadcell.cell_z', 'loadcell.clamp_bolt_z', 'loadcell.foot_z', 'loadcell.seat_leg_z', 'loadcell.seat_shelf_z', 'loadcell.web_z_top', 'park_pin.lug_leg_s_in', 'park_pin.lug_mass', 'park_pin.lug_web_t', 'printed.material', 'ring.ear_s_out', 'ring.ear_theta_offset', 'stop.height_range', 'stop.height_z', 'top_bracket.material', 'upper.park_stroke', 'upper.travel_max']", 'MISSING out_r1/clash_load.json', 'MISSING out_r1/solids_load.json', 'MISSING out_r1/clash_start.json', 'MISSING out_r1/solids_start.json', 'MISSING out_r1/clash_capture_end.json', 'MISSING out_r1/solids_capture_end.json', 'MISSING out_r1/clash_park.json', 'MISSING out_r1/solids_park.json', 'MISSING out_r1/clash_top_stop.json']
+E       assert not ["manifest overlay_12_4.keys_changed != ['base.foot_gusset_material', 'base.node_bracket_material', 'bottom_bracket.ma...', 'MISSING out_r1/clash_start.json', 'MISSING out_r1/solids_start.json', 'MISSING out_r1/clash_capture_end.json', ...]
+
+research\quinn\sketch3d\test_sketch3d.py:2133: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_assembly.py::test_A1b_fastener_head_clear_radius_and_key_sector
+FAILED tests/test_assembly.py::test_A1e_strap_handle_clears_the_parked_upper_assembly
+FAILED tests/test_assembly.py::test_A2a_frame_rest_and_cable_solids_clear_the_keepout_cylinder
+FAILED tests/test_assembly.py::test_A2b_stop_gap_above_the_collar_top[090p0]
+FAILED tests/test_assembly.py::test_A2b_stop_gap_above_the_collar_top[092p5]
+FAILED tests/test_assembly.py::test_A2b_stop_gap_above_the_collar_top[095p0]
+FAILED tests/test_assembly.py::test_A2b_stop_gap_above_the_collar_top[097p5]
+FAILED tests/test_assembly.py::test_A2b_stop_gap_above_the_collar_top[100p0]
+FAILED tests/test_assembly.py::test_A2b_stop_gap_above_the_collar_top[102p5]
+FAILED tests/test_assembly.py::test_A2b_stop_gap_above_the_collar_top[105p0]
+FAILED tests/test_assembly.py::test_A2c_stop_and_torque_path_holds_no_printed_member
+FAILED tests/test_assembly.py::test_A2d_no_cutter_or_lead_in_face_bears_on_the_core_at_the_stop
+FAILED tests/test_assembly.py::test_A2e_released_rest_arm_stays_outside_the_swing_radius
+FAILED tests/test_assembly.py::test_A2f_cam_lug_not_below_the_cutter_and_swept_volume_clear
+FAILED tests/test_assembly.py::test_A2g_released_arm_clear_of_the_cutter_and_lug_swept_volume
+FAILED tests/test_assembly.py::test_A3b_built_fits_within_the_coaxiality_chain_column_foot_and_carriage_guide
+FAILED tests/test_assembly.py::test_P6b_frame_solids_644_by_608 - AssertionEr...
+FAILED tests/test_exports.py::test_E1_step_export[receiver] - AssertionError:...
+FAILED tests/test_exports.py::test_E1_step_export[holder] - AssertionError: M...
+FAILED tests/test_exports.py::test_E1_step_export[nut] - AssertionError: MISS...
+FAILED tests/test_exports.py::test_E1_step_export[washer] - AssertionError: M...
+FAILED tests/test_exports.py::test_E1_step_export[footring] - AssertionError:...
+FAILED tests/test_exports.py::test_E1_step_export[collet_090p0] - AssertionEr...
+FAILED tests/test_exports.py::test_E1_step_export[collet_092p5] - AssertionEr...
+FAILED tests/test_exports.py::test_E1_step_export[collet_095p0] - AssertionEr...
+FAILED tests/test_exports.py::test_E1_step_export[collet_097p5] - AssertionEr...
+FAILED tests/test_exports.py::test_E1_step_export[collet_100p0] - AssertionEr...
+FAILED tests/test_exports.py::test_E1_step_export[collet_102p5] - AssertionEr...
+FAILED tests/test_exports.py::test_E1_step_export[collet_105p0] - AssertionEr...
+FAILED tests/test_exports.py::test_E1_step_export[assembly] - AssertionError:...
+FAILED tests/test_exports.py::test_E2_stl_export[receiver] - AssertionError: ...
+FAILED tests/test_exports.py::test_E2_stl_export[holder] - AssertionError: MI...
+FAILED tests/test_exports.py::test_E2_stl_export[nut] - AssertionError: MISSI...
+FAILED tests/test_exports.py::test_E2_stl_export[washer] - AssertionError: MI...
+FAILED tests/test_exports.py::test_E2_stl_export[footring] - AssertionError: ...
+FAILED tests/test_exports.py::test_E2_stl_export[collet_090p0] - AssertionErr...
+FAILED tests/test_exports.py::test_E2_stl_export[collet_092p5] - AssertionErr...
+FAILED tests/test_exports.py::test_E2_stl_export[collet_095p0] - AssertionErr...
+FAILED tests/test_exports.py::test_E2_stl_export[collet_097p5] - AssertionErr...
+FAILED tests/test_exports.py::test_E2_stl_export[collet_100p0] - AssertionErr...
+FAILED tests/test_exports.py::test_E2_stl_export[collet_102p5] - AssertionErr...
+FAILED tests/test_exports.py::test_E2_stl_export[collet_105p0] - AssertionErr...
+FAILED tests/test_exports.py::test_T1d_export_chirality_stl_and_step[nut] - A...
+FAILED tests/test_exports.py::test_T1d_export_chirality_stl_and_step[receiver]
+FAILED tests/test_exports.py::test_B1_rebuild_twice_gives_equal_volumes - Ass...
+FAILED tests/test_exports.py::test_X1_independent_remeasure_agrees_with_the_build_side
+FAILED tests/test_exports.py::test_X1_negative_controls_fire - AssertionError...
+FAILED tests/test_params_bom.py::test_P5_frame_profile_bbox_and_length - asse...
+FAILED tests/test_params_bom.py::test_P10_working_stroke_per_core_class - Ass...
+FAILED tests/test_params_bom.py::test_P22_live_files_have_no_banned_language
+FAILED tests/test_params_bom.py::test_P22_control_planted_iso_string_fires - ...
+FAILED tests/test_step6_parts.py::test_ST1_stop_pad_face_height_owner_and_no_nut_volume
+FAILED tests/test_step7_assembly.py::test_G1_measure_passes_its_good_value_and_fires_on_its_known_bad_control[frame_footprint_y]
+FAILED tests/test_step7_fix_controls.py::test_P6b_frame_footprint_x_passes_good_and_fires_on_bad_control
+FAILED tests/test_step7_fix_controls.py::test_common_guard_shifted_partner_reads_its_known_overlap_and_an_invalid_result_raises
+FAILED tests/test_thread_clamp.py::test_T7_holding_torque_prediction_record_with_labelled_inputs
+FAILED research/quinn/sketch3d/test_sketch3d.py::test_t3d0_input_gate[s4] - A...
+FAILED research/quinn/sketch3d/test_sketch3d.py::test_t3d0_input_gate[s3] - A...
+FAILED research/quinn/sketch3d/test_sketch3d.py::test_t3d0_input_gate[s6] - A...
+FAILED research/quinn/sketch3d/test_sketch3d.py::test_t3d0_input_gate[s2] - A...
+FAILED research/quinn/sketch3d/test_sketch3d.py::test_t3d0_input_gate[s1] - A...
+FAILED research/quinn/sketch3d/test_sketch3d.py::test_t3d4_echo[load] - Asser...
+FAILED research/quinn/sketch3d/test_sketch3d.py::test_t3d4_echo[start] - Asse...
+FAILED research/quinn/sketch3d/test_sketch3d.py::test_t3d4_echo[capture_end]
+FAILED research/quinn/sketch3d/test_sketch3d.py::test_t3d4_echo[park] - Asser...
+FAILED research/quinn/sketch3d/test_sketch3d.py::test_t3d4_echo[top_stop] - A...
+FAILED research/quinn/sketch3d/test_sketch3d.py::test_t1234_layer_and_baseline
+FAILED research/quinn/sketch3d/test_sketch3d.py::test_t1249_changes_from_r1
+FAILED research/quinn/sketch3d/test_sketch3d.py::test_t1246_sean_owned - Asse...
+FAILED research/quinn/sketch3d/test_sketch3d.py::test_t1249_layer_and_baseline
+70 failed, 670 passed in 1384.92s (0:23:04)
+exit 1

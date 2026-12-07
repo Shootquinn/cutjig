@@ -182,3 +182,83 @@ New:
 ```
 | A4-1 to A4-4 red on an empty list; pytest before and after | Gate 1 list ready for Sean 2026-12-07 after the Software Engineer fix pass (research/sean/cr_scratch/step8.3_engineer_list.md sections 1 to 8, step83_change_list.md, step83_audit.py): A4-1 red 276 on an empty list, green on the list (A4-1 0, A4-2 0); fixtures Z/B all pass; keys 274 rows (ADD 149, CHANGE 26, VOID 72, KEEP 27), tests 60 (KEEP 34, REWRITE 9, RETIRE 10, EXPECTED-RED 7); baseline 749 collected, 692 pass, 57 fail (Quinn 749 / 694 / 55: t1247 now green; t1234, t1249 x2 red on Quinn's absent out_run7/ and out_r1/); decisions K-1 to K-3, D-3, D-4 open; P-1 ruled (venv) |
 ```
+
+## 9 Gate 2 execution
+
+Gate 2 per Design Note 58, 2026-12-07. Status: complete. The first A4-4 pass stopped on six newly red Quinn tests with no row; the orchestrator ruled them EXPECTED-RED (rows T-063, T-064), and A4-1 to A4-4 now pass (9.3).
+
+### 9.1 Counts (D: venv, pinned commands; logs in research/sean/cr_scratch/step83_runs/)
+
+| Run | Collected | Pass | Fail | Log |
+|---|---|---|---|---|
+| Before | 749 | 692 | 57 | before_collect.txt, before_log.txt |
+| After | 740 | 670 | 70 | after_collect.txt, after_log.txt |
+
+Collected 749 - 10 RETIRE + 1 new (test_P18_stop_height_is_park_minus_stroke) = 740 (MEASURED). Pass 692 - 7 (retired, green before) + 1 (new) - 16 (newly red) = 670 (DERIVED, matches MEASURED).
+
+Red-first (REWRITE tests on the old params): 14 failed, 28 passed (redfirst_log.txt); the same set after the params edit: 42 passed (redfirst_green_log.txt).
+
+### 9.2 Newly red (16)
+
+| Test | Row | Disposition |
+|---|---|---|
+| research/quinn/sketch3d/test_sketch3d.py::test_t3d0_input_gate[s1, s2, s3, s4, s6] (5) | T-058 | EXPECTED-RED, Hold cleared by Quinn |
+| tests/test_assembly.py::test_P6b_frame_solids_644_by_608 | T-039 | EXPECTED-RED, pending 8.4 |
+| tests/test_params_bom.py::test_P5_frame_profile_bbox_and_length | T-018 | EXPECTED-RED, pending 8.4 |
+| tests/test_step6_parts.py::test_ST1_stop_pad_face_height_owner_and_no_nut_volume | T-045 | REWRITE, pending 8.6 build (code deferred) |
+| tests/test_step7_assembly.py::test_G1_measure_passes_its_good_value_and_fires_on_its_known_bad_control[frame_footprint_y] | T-047 | EXPECTED-RED, pending 8.4 |
+| tests/test_step7_fix_controls.py::test_P6b_frame_footprint_x_passes_good_and_fires_on_bad_control | T-050 | EXPECTED-RED, pending 8.4 |
+| research/quinn/sketch3d/test_sketch3d.py::test_t1246_sean_owned | T-064 | EXPECTED-RED, Hold Quinn re-bases test_sketch3d.py on the promoted params.yaml |
+| research/quinn/sketch3d/test_sketch3d.py::test_t3d4_echo[load, start, capture_end, park, top_stop] (5) | T-063 | EXPECTED-RED, Hold Quinn re-bases test_sketch3d.py on the promoted params.yaml |
+
+T-063, T3D-4 echo (MEASURED, step83_runs/unrowed_reds.txt; orchestrator ruling): params `frame_upper.top_tie_z` 1975.4 is correct and equals proposed_overlay_12.3.yaml l.125. Quinn's echo() (test_sketch3d.py l.70 to 74) takes the run-7 heights from ECHO_R7 and subtracts `base.plate_thickness` read from bare params.yaml; it expects the run-7 value 12, and promotion set it to 0.0, so the echo reads 1987.40 where it should read 1975.40. The test's echo targets are 12.00 high; the built solids (tie underside 2056.45 z_S) are correct.
+
+T-064, T12.4-6 (MEASURED, step83_runs/t1246_reason.txt; orchestrator ruling): the test compares Quinn's Sean-owned list with the params-versus-overlay differences; promotion puts those values in params and empties that set, so all 45 listed keys (first: base.floor_contact, base.floor_pad, base.foot_gusset) read "not changed in the 12.4 overlay".
+
+Both are the class of T-061 and T-062: a Quinn test that assumes the overlay is not promoted.
+
+T-065 KEEP was added for tests/test_params_bom.py::test_P18_stop_height_is_park_minus_stroke, the T-010 replacement named in section 8; the A4-1 re-run on the updated list flagged it as live code without a row (A4-1c).
+
+Before reds that cleared: test_A1c, test_A1d, test_A2h (deleted, T-030, T-031, T-035). The other 54 before reds stay red, unchanged. T-057, T-061, T-062 (t1247 green; t1234, t1249 x2 red) are unchanged before and after, as ruled.
+
+### 9.3 Audits (list with T-063 to T-065; 274 key rows, 65 test rows)
+
+- First A4-4 pass (62 rows): FAIL 6 (test_t1246_sean_owned, test_t3d4_echo x5).
+- Final: A4-1 PASS 0, A4-2 PASS 0, A4-3 PASS 0 (real before/after inventories), A4-4 PASS 0 (real before/after results).
+- Test rows by disposition: KEEP 35, REWRITE 9, RETIRE 10, EXPECTED-RED 11.
+
+### 9.4 check_sketch.py --stale (after the params edit; step83_runs/stale_log.txt)
+
+```
+--stale: 0 record(s) checked, 0 difference(s)
+--stale deps: 0 record(s), 0 exempt, 0 difference(s)
+X1 pass: 137 shared row(s) compared on place, z_rule, plan_poly; skipped 5
+```
+
+--controls was not run.
+
+### 9.5 Deferred REWRITE code (Hold pending; tests not edited)
+
+T-033 test_A2c, T-036 and T-037 test_A3b x2, T-045 test_ST1.
+
+### 9.6 Files changed
+
+- params.yaml (205 writes; validate_params and check_icd empty; 612 leaves)
+- docs/sketches/proposed_params.yaml (40 keys removed, 614 to 574 leaves)
+- tests/test_params_bom.py, tests/test_assembly.py (A1c, A1d, A2h, A6a removed), tests/test_step6_parts.py (F5, FR1 x2, FR2_FR3, control removed)
+- build_parts/bom_tools.py (whole-mm Cut_mm, K-3); bom_stock_allocation.md, report_assumptions.md regenerated
+- research/sean/cr_scratch/step2_lift_decision.md section 6 R2-16 cells
+- research/sean/cr_scratch/step83_change_list.md (63 signatures, T-057 Hold, T-061 to T-065), step83_test_retirement.md, step83_runs/
+
+### Gameplan lines to change
+
+Steps row 8.3, status cell.
+
+Old:
+```
+| A4-1 to A4-4 red on an empty list; pytest before and after | Not started |
+```
+New:
+```
+| A4-1 to A4-4 red on an empty list; pytest before and after | Done 2026-12-07 (DN 58, gate 2): pytest 749/692/57 before, 740/670/70 after, every newly red test rowed; A4-1 to A4-4 pass (274 key rows; 65 test rows: KEEP 35, REWRITE 9, RETIRE 10, EXPECTED-RED 11); Quinn holds: out_run7/ and out_r1/ push (T-057, T-061, T-062), re-base test_sketch3d.py on the promoted params.yaml (T-063, T-064), T-058 input gate; --stale 0 differences (research/sean/cr_scratch/step8.3_engineer_list.md section 9) |
+```

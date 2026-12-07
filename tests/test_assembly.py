@@ -197,16 +197,6 @@ def test_A1b_fastener_head_clear_radius_and_key_sector():  # tool access: 25 mm 
 
 
 @H.label("discriminator", 12)
-def test_A1c_no_printed_solid_in_the_column_foot_path():
-    assert _run([("column_foot_path_printed_overlap_mm3", "zero", 0, H.OVERLAP_TOL)], _pd("R", NOMINAL)) == []
-
-
-@H.label("discriminator", 12)
-def test_A1d_column_to_base_plate_is_class_G_or_F():
-    assert _run([("column_baseplate_contact_area_mm2", "zero", 0, 0.0), ("column_baseplate_overlap_mm3", "zero", 0, H.OVERLAP_TOL)], _pd("R", NOMINAL)) == []
-
-
-@H.label("discriminator", 12)
 def test_A1e_strap_handle_clears_the_parked_upper_assembly():
     assert _run([("strap_handle_parked_overlap_mm3", "zero", 0, H.OVERLAP_TOL)], _pd("R", NOMINAL)) == []
 
@@ -246,11 +236,6 @@ def test_A2f_cam_lug_not_below_the_cutter_and_swept_volume_clear():
 @H.label("discriminator", 12)
 def test_A2g_released_arm_clear_of_the_cutter_and_lug_swept_volume():
     assert _run([("rest_arm_swept_overlap_mm3", "zero", 0, H.OVERLAP_TOL)], _pd("R", NOMINAL)) == []
-
-
-@H.label("discriminator", 12)
-def test_A2h_manual_raise_path_holds_no_printed_member():
-    assert H.measure(_pd("R", NOMINAL), "manual_raise_printed_members") == []
 
 
 # ---------------------------------------------------------------- A3a to A3i
@@ -365,11 +350,6 @@ def _ws(n):
 def test_A6_planted_wrong_state_fires_a_gate(n):
     fired = _ws(n)
     assert fired and fired <= FIRES, (n, WS[n], fired)
-
-
-@H.label("discriminator", 7)
-def test_A6a_receiver_underside_carries_no_force_on_the_base_plate():
-    assert _run([("receiver_underside_contact_mm2", "zero", 0, 0.0)], _pd("Kmax", NOMINAL)) == []
 
 
 @H.label("discriminator", 7)

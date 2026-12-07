@@ -187,3 +187,88 @@ New:
 ```
 | 8.4 to 8.6 | The Engineer, The Software Engineer, The Designer, The Loftsman, The Topologist | Step12.4_3D_Handoff.docx, jig3d_start.FCStd, design_12.4.yaml, placeholders.md, clash_report.md, params.yaml after 8.3, research/sean/cr_scratch/step83_change_list.md section 5 (RETIRE replacements, pending and EXPECTED-RED rows: each becomes a test in the step's red-first plan), supplements/llm_plm_cad.md (7.2, 7.6, 8.4), Notes from Quinn 2026-12-07 |
 ```
+
+## Gate 2 review
+
+Inputs: step8.3_engineer_list.md section 9, step83_test_retirement.md, step83_runs/ (before and after collects and logs, red-first logs, unrowed_reds.txt, t1246_reason.txt), `git diff`. My runs used the venv python, TMP and TEMP on D:, and PYTHONDONTWRITEBYTECODE=1. Scratch: `D:/Unleashed Robotics/_scratch/cutjig/open4/s83/` (six.log, spot.py, a.txt, b.txt).
+
+| Run (this review) | Result | Tag |
+|---|---|---|
+| `step83_audit.py --checks A4-1,A4-2,A4-3,A4-4` on the list with the step83_runs before and after files | all four PASS 0; 274 key rows, 65 test rows | MEASURED |
+| Red set difference, before_log against after_log | 57 to 70; 3 cleared (A1c, A1d, A2h, all RETIRE); 16 new, each with a row | MEASURED |
+| `pytest research/quinn/sketch3d/test_sketch3d.py -k "test_t3d4_echo or test_t1246_sean_owned"` | 6 failed, 71 deselected | MEASURED |
+
+### (1) REWRITE: red before, green after
+
+Five REWRITE rows were executed in tests/test_params_bom.py: T-001 (ICD_FROZEN, CHANGED), T-006, T-027, T-059, plus the T-010 replacement (T-065). On the old params, redfirst_log.txt has 14 failed: test_P10_icd_frozen, test_P18_changed_value x7, test_P15_key_present x3, test_P17_key_present[stop.collar_top_z_min], test_P10_stop_ownership and test_P18_stop_height_is_park_minus_stroke. The 28 passes are the unchanged parametrized cases and T-009. On the new params, redfirst_green_log.txt has 42 passed (MEASURED). T-009 is green on both sides, as ruled: 7.5 + 1.3 - 0.8 = 8.0 (DERIVED). The diff matches each criterion: values re-pinned, `three pads` plus `stop.rated_load:.2f` asserted, `collet.core_stop_z` exempted, `plate` read from three keys.
+
+The other four REWRITE rows (T-033, T-036, T-037, T-045) were not edited (section 9.5). Their Hold cells say "pending 8.5 / 8.6", which reads as if the measure were pending and the code done. T-045 is one of the 16 newly red. FIX 1.
+
+### (2) RETIRE table
+
+step83_test_retirement.md has 10 rows (T-010, T-030, T-031, T-035, T-038, T-041 to T-044, T-046). Each has an old criterion, a reason and a replacement. T-035's replacement is "none" with a reason. A4-3 passes on the real inventories: 749 - 10 + 1 = 740 (MEASURED).
+
+### (3) Newly red tests, rows and Holds; the six ruled Quinn tests
+
+Each of the 16 newly red maps to a row with a reason and a Hold: T-018, T-039, T-047, T-050 pending 8.4; T-045 pending 8.6 (see FIX 1); T-058 x5 Quinn; T-063 x5 and T-064 Quinn re-base. A4-4 PASS 0 (MEASURED).
+
+The diagnosis holds. All four T3D-4 echo findings are offset by exactly 12.00. Tie underside 2056.45 against echo 2068.45, highest point 2106.45 against 2118.45, and moving top 2050.295 against 2062.30 (12.005, inside the 0.01 tolerance on top of 12.00) (MEASURED, six.log). `echo()` subtracts `params().get("base.plate_thickness")` from ECHO_R7 (test_sketch3d.py l.70 to 74). params.yaml l.499 now holds 0.0 DECLARED, where run 7 had 12. The built tie underside 2056.45 = 1975.40 + 81.05 (DERIVED) agrees with `frame_upper.top_tie_z` 1975.4. T12.4-6 reports 45 Sean-owned keys "not changed in the 12.4 overlay" (MEASURED); promotion makes params equal the overlay. Both tests are Quinn's assumption that nothing is promoted. They are not params errors.
+
+### (4) params against the list
+
+- **Spot check** (MEASURED, spot.py, seed 83): 10 ADD (K-164, K-154, K-024, K-036, K-130, K-009, K-013, K-072, K-057, K-048), 5 CHANGE (K-117, K-029, K-028, K-193, K-052) and 5 VOID (K-256, K-254, K-262, K-247, K-260). Value and status match the list in each case. Each VOID leaf keeps its value and has the source prefix `VOID 2026-12-07 (...)`.
+- **Full sweep:** all 149 ADD keys present (the three `material` rows under their `material_grade` names). All 25 VOID rows with a params leaf carry the prefix. The 30 prefixed leaves all trace to a VOID row or group row.
+- **K-1:** K-085 and K-109 are ASSUMED, have no `expr`, and the source opens "two-block value accepted by Quinn 2026-12-07".
+- **K-2:** no leaf named `material`. `printed.material_grade` is "Prusament PC Blend Carbon Fiber". Four values point to `printed.material_grade`: top and bottom bracket, K-005, K-013.
+- **K-3:** `frame.members` holds C 644 / 559.96 x1 and A/B 468 / 377.68 x2, each with `source_mm` and `role`. bom_stock_allocation.md lists 560 and 378, and both old sentences are gone.
+- **Overlay:** docs/sketches/proposed_params.yaml loses 40 leaves (614 to 574). Every section-4 key is gone from the overlay and present in params. Keys in both files: none (MEASURED).
+
+### (5) Files outside the list
+
+`git diff --name-only` lists 12 files. Eleven are in the list's set: params.yaml, the overlay, three test files, bom_tools.py (K-3 / FIX 6), bom_stock_allocation.md, report_assumptions.md, step2_lift_decision.md (one hunk, section 6 R2-16 rows only), the change list and the engineer list. The twelfth, `results/p2_counts.json`, is written by test_P2 on every pytest run, so it is a run artefact, not an edit. ASSEMBLY.md is unchanged (N8). No production file is outside the list.
+
+### Verdict: FIX (1 item)
+
+**FIX 1. Record the four deferred REWRITEs as deferred.** Basis: check (1). These rows were not rewritten at 8.3, and section 5 is the input to 8.4 to 8.6, so the Hold must say so. Edit the Hold cells in step83_change_list.md section 5:
+
+T-033:
+Old:
+```
+|  | pending 8.6 |
+```
+New:
+```
+|  | test not edited at 8.3; rewrite at 8.6 with the stop-path measure (G-3) |
+```
+T-036:
+Old:
+```
+|  | pending 8.5 measures |
+```
+New:
+```
+|  | test not edited at 8.3; rewrite at 8.5 with the stand fit measures |
+```
+T-037:
+Old:
+```
+|  | pending 8.6 measures |
+```
+New:
+```
+|  | test not edited at 8.3; rewrite at 8.6 with the rail and carriage fit measures (G-4) |
+```
+T-045:
+Old:
+```
+|  | pending 8.6 build |
+```
+New:
+```
+|  | test not edited at 8.3; red until rewritten at 8.6 on the descent-arm pad (R2-10) |
+```
+The Old strings are unique within each row; match on the row ID. A4-4 stays at 0 because every Hold remains non-empty. Once applied, the gate 2 record is signed with no further review.
+
+### Gameplan lines to change
+
+none beyond the Engineer's section 9 Status line. FIX 11's 8.4 to 8.6 inputs line (Re-check section) still stands if it has not been applied.

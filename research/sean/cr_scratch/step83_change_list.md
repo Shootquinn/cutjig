@@ -38,33 +38,33 @@ No ASSEMBLY.md edit at 8.3 (N8): section 7 goes to The Systems Engineer.
 
 | # | Key | Disposition | Old | New | Status | Owner | Sean signs | Reason / ruling |
 |---|---|---|---|---|---|---|---|---|
-| K-001 | `base.floor_contact` | ADD | absent | the jig stands on a loose 3/4 in plywood ... | DECLARED | Sean | | Quinn 12.4 |
-| K-002 | `base.floor_pad` | ADD | absent | [210.0, 60.0, 2.0] | DECLARED | Sean | | Quinn 12.4 |
-| K-003 | `base.foot_gusset` | ADD | absent | two printed CF-PC gussets per column, one... | DECLARED | Sean | | Quinn 12.4 |
-| K-004 | `base.foot_gusset_height` | ADD | absent | 100.0 | DECLARED | Sean | | Quinn 12.4 |
-| K-005 | `base.foot_gusset_material` | ADD | absent | printed.material_grade | DECLARED | Sean |  | Quinn 12.4; value repointed to printed.material_grade (Decision K-2, Software Engineer FIX 10) |
-| K-006 | `base.foot_gusset_print_orientation` | ADD | absent | web face on the bed: the 100 tall leg and... | DECLARED | Sean | | Quinn 12.4 |
-| K-007 | `base.foot_gusset_s` | ADD | absent | [260.0, 390.0] | DECLARED | Sean | | Quinn 12.4 |
-| K-008 | `base.foot_gusset_t` | ADD | absent | [30.0, 80.0] | DECLARED | Sean | | Quinn 12.4 |
-| K-009 | `base.footprint_tip_edge` | ADD | absent | 190.0 | DERIVED | Sean | | Quinn 12.4 |
-| K-010 | `base.layout` | ADD | absent | star: member C (30-6060) along column c's... | DECLARED | Sean | | Quinn 12.4 |
-| K-011 | `base.member_end_r` | ADD | absent | 395.0 | DERIVED | Sean | | Quinn 12.4 |
-| K-012 | `base.node_bracket_leg` | ADD | absent | 100.0 | DECLARED | Sean | | Quinn 12.4 |
-| K-013 | `base.node_bracket_material` | ADD | absent | printed.material_grade | DECLARED | Sean |  | Quinn 12.4; value repointed to printed.material_grade (Decision K-2, Software Engineer FIX 10) |
-| K-014 | `base.node_bracket_print_orientation` | ADD | absent | side face on the bed: the 60 member heigh... | DECLARED | Sean | | Quinn 12.4 |
-| K-015 | `base.node_brackets` | ADD | absent | four printed CF-PC wedge brackets, one in... | DECLARED | Sean | | Quinn 12.4 |
-| K-016 | `base.node_member_back` | ADD | absent | 164.961524 | DERIVED | Sean | | Quinn 12.4 |
+| K-001 | `base.floor_contact` | ADD | absent | the jig stands on a loose 3/4 in plywood ... | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-002 | `base.floor_pad` | ADD | absent | [210.0, 60.0, 2.0] | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-003 | `base.foot_gusset` | ADD | absent | two printed CF-PC gussets per column, one... | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-004 | `base.foot_gusset_height` | ADD | absent | 100.0 | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-005 | `base.foot_gusset_material` | ADD | absent | printed.material_grade | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4; value repointed to printed.material_grade (Decision K-2, Software Engineer FIX 10) |
+| K-006 | `base.foot_gusset_print_orientation` | ADD | absent | web face on the bed: the 100 tall leg and... | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-007 | `base.foot_gusset_s` | ADD | absent | [260.0, 390.0] | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-008 | `base.foot_gusset_t` | ADD | absent | [30.0, 80.0] | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-009 | `base.footprint_tip_edge` | ADD | absent | 190.0 | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-010 | `base.layout` | ADD | absent | star: member C (30-6060) along column c's... | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-011 | `base.member_end_r` | ADD | absent | 395.0 | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-012 | `base.node_bracket_leg` | ADD | absent | 100.0 | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-013 | `base.node_bracket_material` | ADD | absent | printed.material_grade | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4; value repointed to printed.material_grade (Decision K-2, Software Engineer FIX 10) |
+| K-014 | `base.node_bracket_print_orientation` | ADD | absent | side face on the bed: the 60 member heigh... | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-015 | `base.node_brackets` | ADD | absent | four printed CF-PC wedge brackets, one in... | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-016 | `base.node_member_back` | ADD | absent | 164.961524 | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
 | K-017 | `base.plate_thickness` | CHANGE | params 12 | 0.0 | DECLARED | Quinn (fixed) | | Quinn 12.3 |
-| K-018 | `base.plywood` | ADD | absent | [914.4, 914.4, 19.05] | DECLARED | Sean | | Quinn 12.4 |
-| K-019 | `base.plywood_bolt` | ADD | absent | M6 x 25 SHCS ISO 4762 8.8 from below, M6 ... | DECLARED | Sean | | Quinn 12.4 |
-| K-020 | `base.plywood_bolts` | ADD | absent | [[-63.79, 19.51], [-178.7, 120.49], [-243... | DECLARED | Sean | | Quinn 12.4 |
-| K-021 | `base.plywood_centre` | ADD | absent | [33.78, -19.5] | DERIVED | Sean | | Quinn 12.4 |
-| K-022 | `base.plywood_rot` | ADD | absent | 15.0 | DERIVED | Sean | | Quinn 12.4 |
-| K-023 | `base.spare_extrusion` | ADD | absent | not used: the 30-6060 star on the floor m... | DECLARED | Sean | | Quinn 12.4 |
-| K-024 | `base.stand_node` | ADD | absent | member C top face under the drill axis: s... | DECLARED | Sean | | Quinn 12.4 |
-| K-025 | `base.stand_node_size` | ADD | absent | [120.0, 120.0, 8.0] | DECLARED | Sean | | Quinn 12.4 |
-| K-026 | `base.stand_node_tol` | ADD | absent | 1.0 | DECLARED | Sean | | Quinn 12.4 |
-| K-027 | `base.uplift_check` | ADD | absent | least foot load 31.6 N (foot b, ring path... | DERIVED | Sean | | Quinn 12.4 |
+| K-018 | `base.plywood` | ADD | absent | [914.4, 914.4, 19.05] | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-019 | `base.plywood_bolt` | ADD | absent | M6 x 25 SHCS ISO 4762 8.8 from below, M6 ... | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-020 | `base.plywood_bolts` | ADD | absent | [[-63.79, 19.51], [-178.7, 120.49], [-243... | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-021 | `base.plywood_centre` | ADD | absent | [33.78, -19.5] | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-022 | `base.plywood_rot` | ADD | absent | 15.0 | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-023 | `base.spare_extrusion` | ADD | absent | not used: the 30-6060 star on the floor m... | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-024 | `base.stand_node` | ADD | absent | member C top face under the drill axis: s... | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-025 | `base.stand_node_size` | ADD | absent | [120.0, 120.0, 8.0] | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-026 | `base.stand_node_tol` | ADD | absent | 1.0 | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-027 | `base.uplift_check` | ADD | absent | least foot load 31.6 N (foot b, ring path... | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
 | K-028 | `bolt_down.count` | CHANGE | params 4 | 0 | DECLARED | Quinn (fixed) | | Quinn 12.4 |
 | K-029 | `bolt_down.method` | CHANGE | params foot plate 100 x 60 x 8 on two M6 T-nuts ... | free-standing: the jig rests on the floor... | DECLARED | Quinn (fixed) | | Quinn 12.4 |
 | K-030 | `bottom_bracket.blade_height` | ADD | absent | 32.0 | DERIVED | Quinn (fixed) | | Quinn 12.4 |
@@ -86,82 +86,82 @@ No ASSEMBLY.md edit at 8.3 (N8): section 7 goes to The Systems Engineer.
 | K-046 | `bottom_bracket.print_orientation` | ADD | absent | flange face on the bed: printer Z along t... | DECLARED | Quinn (fixed) | | Quinn 12.4 |
 | K-047 | `bottom_bracket.wall` | ADD | absent | 10.0 | DECLARED | Quinn (fixed) | | Quinn 12.4 |
 | K-048 | `collet.core_stop_z` | ADD | overlay 42.5 | 30.5 | DERIVED | Quinn (fixed) | | Quinn 12.3; promote: delete from docs/sketches/proposed_params.yaml; stack chain on the 12.3 receiver seat (deleted at 12.4); restated with the stand at 8.5 |
-| K-049 | `descent.arm_z` | ADD | absent | 1034.48 | DECLARED | Sean | | Quinn 12.4 |
+| K-049 | `descent.arm_z` | ADD | absent | 1034.48 | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
 | K-050 | `frame.end_x` | VOID | params 232 | leaf marked VOID | - | Quinn (fixed) | | Quinn NO ROLE: NO ROLE in R2-7 (star base, Detail 12.4 item 9); end member centre ... |
 | K-051 | `frame.joints` | CHANGE | params 8 | 2 | DERIVED | Quinn (fixed) | | Quinn 12.4 |
 | K-052 | `frame.members` | CHANGE | params [{"id": "rail", "source_mm": 644, "cut_mm... | C 559.96 x1 from 644 (square); A/B 377.68 x2 from 468 (30 deg mitre one end) | DERIVED | Quinn (fixed) | | Quinn 12.4; schema completed per Decision K-3: each entry gains source_mm (644, 468) and role; cuts are saw cuts |
 | K-053 | `frame.notch` | VOID | params [20, 30, 2] | leaf marked VOID | - | Quinn (fixed) | | Quinn NO ROLE: NO ROLE in R2-7 (star base, Detail 12.4 item 9); datum C slot-line ... |
 | K-054 | `frame.support_x` | VOID | params 112 | leaf marked VOID | - | Quinn (fixed) | | Quinn NO ROLE: NO ROLE in R2-7 (star base, Detail 12.4 item 9); plate support cent... |
-| K-055 | `frame_upper.foot` | ADD | overlay members a, b (theta 150, 30) on foot plat... | all three columns on identical feet on th... | DECLARED | Sean | | Quinn 12.4; promote: delete from docs/sketches/proposed_params.yaml |
+| K-055 | `frame_upper.foot` | ADD | overlay members a, b (theta 150, 30) on foot plat... | all three columns on identical feet on th... | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4; promote: delete from docs/sketches/proposed_params.yaml |
 | K-056 | `frame_upper.foot_bolt_slot_x` | ADD | overlay 15 | 15.0 | DERIVED | Quinn (fixed) | | Quinn 12.4; promote: delete from docs/sketches/proposed_params.yaml |
-| K-057 | `frame_upper.foot_bolts_a` | ADD | absent | [[-165.705, 112.99], [-180.705, 87.01], [... | DERIVED | Sean | | Quinn 12.4 |
-| K-058 | `frame_upper.foot_bolts_b` | ADD | absent | [[180.705, 87.01], [165.705, 112.99], [20... | DERIVED | Sean | | Quinn 12.4 |
-| K-059 | `frame_upper.foot_bolts_c` | ADD | absent | [[-15.0, -200.0], [15.0, -200.0], [-15.0,... | DERIVED | Sean | | Quinn 12.4 |
+| K-057 | `frame_upper.foot_bolts_a` | ADD | absent | [[-165.705, 112.99], [-180.705, 87.01], [... | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-058 | `frame_upper.foot_bolts_b` | ADD | absent | [[180.705, 87.01], [165.705, 112.99], [20... | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-059 | `frame_upper.foot_bolts_c` | ADD | absent | [[-15.0, -200.0], [15.0, -200.0], [-15.0,... | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
 | K-060 | `frame_upper.foot_c_bolt_count` | VOID | overlay 12 | not promoted | - | Quinn (fixed) | | Quinn NO ROLE: NO ROLE in R2-7 (column c on the same foot as a and b); member c fo...; stays in docs/sketches overlay as frozen history |
 | K-061 | `frame_upper.foot_c_bolt_rows` | VOID | overlay [60, 90] | not promoted | - | Quinn (fixed) | | Quinn NO ROLE: NO ROLE in R2-7 (column c on the same foot as a and b); rail bolts ...; stays in docs/sketches overlay as frozen history |
-| K-062 | `frame_upper.foot_c_plate_mass` | VOID | overlay 2.245 | not promoted | - | Sean | | Quinn NO ROLE: NO ROLE in R2-7 (column c on the same foot as a and b); steel 7850 ...; stays in docs/sketches overlay as frozen history |
+| K-062 | `frame_upper.foot_c_plate_mass` | VOID | overlay 2.245 | not promoted | - | Sean | signed 2026-12-07 (DN 58) | Quinn NO ROLE: NO ROLE in R2-7 (column c on the same foot as a and b); steel 7850 ...; stays in docs/sketches overlay as frozen history |
 | K-063 | `frame_upper.foot_c_plate_x` | VOID | overlay 220 | not promoted | - | Quinn (fixed) | | Quinn NO ROLE: NO ROLE in R2-7 (column c on the same foot as a and b); member c fo...; stays in docs/sketches overlay as frozen history |
 | K-064 | `frame_upper.foot_c_plate_y` | VOID | overlay 130 | not promoted | - | Quinn (fixed) | | Quinn NO ROLE: NO ROLE in R2-7 (column c on the same foot as a and b); Design Note...; stays in docs/sketches overlay as frozen history |
 | K-065 | `frame_upper.foot_c_slot_x` | VOID | overlay 15 | not promoted | - | Quinn (fixed) | | Quinn NO ROLE: NO ROLE in R2-7 (column c on the same foot as a and b); rail top sl...; stays in docs/sketches overlay as frozen history |
 | K-066 | `frame_upper.foot_c_support_x` | VOID | overlay 97 | not promoted | - | Quinn (fixed) | | Quinn NO ROLE: NO ROLE in R2-7 (column c on the same foot as a and b); plate-suppo...; stays in docs/sketches overlay as frozen history |
 | K-067 | `frame_upper.foot_c_support_y` | VOID | overlay [-214, -189] | not promoted | - | Quinn (fixed) | | Quinn NO ROLE: NO ROLE in R2-7 (column c on the same foot as a and b); plate-suppo...; stays in docs/sketches overlay as frozen history |
-| K-068 | `frame_upper.foot_krot` | VOID | absent | not promoted | - | Sean | | Quinn NO ROLE: NO ROLE since Rerun: floor contact (the foot on the arm and the flo... |
-| K-069 | `frame_upper.foot_plate_mass` | ADD | overlay 1.484 | 3.46185 | DERIVED | Sean | | Quinn 12.4; promote: delete from docs/sketches/proposed_params.yaml |
-| K-070 | `frame_upper.foot_plate_x` | ADD | overlay 90 | 210.0 | DECLARED | Sean | | Quinn 12.4; promote: delete from docs/sketches/proposed_params.yaml |
+| K-068 | `frame_upper.foot_krot` | VOID | absent | not promoted | - | Sean | signed 2026-12-07 (DN 58) | Quinn NO ROLE: NO ROLE since Rerun: floor contact (the foot on the arm and the flo... |
+| K-069 | `frame_upper.foot_plate_mass` | ADD | overlay 1.484 | 3.46185 | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4; promote: delete from docs/sketches/proposed_params.yaml |
+| K-070 | `frame_upper.foot_plate_x` | ADD | overlay 90 | 210.0 | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4; promote: delete from docs/sketches/proposed_params.yaml |
 | K-071 | `frame_upper.member_length_rail` | ADD | overlay 1935.5 | 1923.5 | DERIVED | Quinn (fixed) | | Quinn 12.3; promote: delete from docs/sketches/proposed_params.yaml |
-| K-072 | `frame_upper.radius` | ADD | overlay 274 | 290.0 | DECLARED | Sean | | Quinn 12.4; promote: delete from docs/sketches/proposed_params.yaml |
-| K-073 | `frame_upper.tie_plate_r_out` | ADD | overlay 310 | 326.0 | DERIVED | Sean | | Quinn 12.4; promote: delete from docs/sketches/proposed_params.yaml |
+| K-072 | `frame_upper.radius` | ADD | overlay 274 | 290.0 | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4; promote: delete from docs/sketches/proposed_params.yaml |
+| K-073 | `frame_upper.tie_plate_r_out` | ADD | overlay 310 | 326.0 | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4; promote: delete from docs/sketches/proposed_params.yaml |
 | K-074 | `frame_upper.top_tie_z` | ADD | overlay 1987.4 | 1975.4 | DERIVED | Quinn (fixed) | | Quinn 12.3; promote: delete from docs/sketches/proposed_params.yaml |
-| K-075 | `guide.block_bolt_cbore` | ADD | absent | 4.5 | DERIVED | Sean | | Quinn 12.4 |
+| K-075 | `guide.block_bolt_cbore` | ADD | absent | 4.5 | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
 | K-076 | `guide.block_length_listing` | ADD | absent | 41.4 | DECLARED | Quinn (fixed) | | Quinn 12.3 |
 | K-077 | `guide.carriage_separation` | ADD | absent | 758.0 | DERIVED | Quinn (fixed) | | Quinn 12.3 |
 | K-078 | `guide.k_carriage_radial` | ADD | absent | 200000.0 | ASSUMED | Quinn (fixed) | | Quinn 12.3 |
 | K-079 | `guide.k_flexure` | VOID | absent | not promoted | - | Quinn (fixed) | | ring-ear flexure term; ring ears deleted (design_12.4.yaml, Detail 12.4 R2); 12.4 uses top_bracket.k_blades |
-| K-080 | `guide.k_frame_ring` | ADD | absent | 182.9 | DERIVED | Sean | | Quinn 12.3+12.4 |
-| K-081 | `guide.k_frame_stab` | ADD | absent | 312.31 | DERIVED | Sean | | Quinn 12.3+12.4 |
-| K-082 | `guide.k_lift_yaw` | ADD | absent | 25785.739841 | DERIVED | Sean | | Quinn 12.4 |
+| K-080 | `guide.k_frame_ring` | ADD | absent | 182.9 | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.3+12.4 |
+| K-081 | `guide.k_frame_stab` | ADD | absent | 312.31 | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.3+12.4 |
+| K-082 | `guide.k_lift_yaw` | ADD | absent | 25785.739841 | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
 | K-083 | `guide.k_rail_mount` | ADD | absent | 40000.0 | ASSUMED | Quinn (fixed) | | Quinn 12.3 |
-| K-084 | `guide.k_ring_ear` | VOID | absent | not promoted | - | Sean | | Quinn NO ROLE: NO ROLE in R2 (ring ears and R1 drop brackets deleted); re-evaluate... |
-| K-085 | `guide.k_stab_couple` | ADD | absent | 9723.784518 | ASSUMED | Sean |  | Quinn 12.4; value of record (Quinn accepted 2026-12-07, stiffness closed, Quinn DN 29); expr dropped at promotion: it evaluates the two-block basis (Decision K-1; one-block estimate B7-2, N18); params source opens: two-block value accepted by Quinn 2026-12-07 (DN 29), expr dropped at 8.3; one-block estimate open as B7-2 (N18): |
-| K-086 | `guide.k_stab_ear` | VOID | absent | not promoted | - | Sean | | Quinn NO ROLE: NO ROLE in R2 (ring ears and R1 drop brackets deleted); re-evaluate... |
+| K-084 | `guide.k_ring_ear` | VOID | absent | not promoted | - | Sean | signed 2026-12-07 (DN 58) | Quinn NO ROLE: NO ROLE in R2 (ring ears and R1 drop brackets deleted); re-evaluate... |
+| K-085 | `guide.k_stab_couple` | ADD | absent | 9723.784518 | ASSUMED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4; value of record (Quinn accepted 2026-12-07, stiffness closed, Quinn DN 29); expr dropped at promotion: it evaluates the two-block basis (Decision K-1; one-block estimate B7-2, N18); params source opens: two-block value accepted by Quinn 2026-12-07 (DN 29), expr dropped at 8.3; one-block estimate open as B7-2 (N18): |
+| K-086 | `guide.k_stab_ear` | VOID | absent | not promoted | - | Sean | signed 2026-12-07 (DN 58) | Quinn NO ROLE: NO ROLE in R2 (ring ears and R1 drop brackets deleted); re-evaluate... |
 | K-087 | `guide.k_stab_pitch` | VOID | absent | not promoted | - | Quinn (fixed) | | 12.3 two-block pitch term, replaced by guide.k_stab_couple (Quinn 12.4); one block per Design Note 55 (4) |
 | K-088 | `guide.k_stab_post` | VOID | absent | not promoted | - | Quinn (fixed) | | R1 post bracket term; stab_post/top/plate deleted, design_12.4.yaml (Detail 12.4 R2) |
 | K-089 | `guide.kit_rail_length` | ADD | absent | 1200.0 | DECLARED | Quinn (fixed) | | Quinn 12.3 |
-| K-090 | `guide.lift_block_count` | ADD | absent | 1 | DECLARED | Sean | | Quinn 12.4 |
+| K-090 | `guide.lift_block_count` | ADD | absent | 1 | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
 | K-091 | `guide.path_factor` | ADD | absent | 1.5 | DERIVED | Quinn (fixed) | | Quinn 12.3 |
-| K-092 | `guide.rail_face` | ADD | absent | inboard | DECLARED | Sean | | Quinn 12.4 |
-| K-093 | `guide.rail_length` | ADD | absent | 701.4 | DERIVED | Sean | | Quinn 12.3+12.4 |
-| K-094 | `guide.rail_length_low` | ADD | absent | 762.8 | DERIVED | Sean | | Quinn 12.4 |
-| K-095 | `guide.ring_bracket_offset` | ADD | absent | 55.7 | DERIVED | Sean | | Quinn 12.3+12.4 |
+| K-092 | `guide.rail_face` | ADD | absent | inboard | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-093 | `guide.rail_length` | ADD | absent | 701.4 | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.3+12.4 |
+| K-094 | `guide.rail_length_low` | ADD | absent | 762.8 | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-095 | `guide.ring_bracket_offset` | ADD | absent | 55.7 | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.3+12.4 |
 | K-096 | `guide.stab_block_count` | ADD | absent | 1 | DECLARED | Sean (DN 55 (4)) | | Quinn 12.3; one HGH15CA per stabilizer carriage, Quinn handoff note item 6, Design Note 55 (4); R2-4; Quinn 12.3 value 2 |
 | K-097 | `guide.stab_block_pitch` | ADD | absent | 61.4 | DECLARED | Quinn (fixed) | | Quinn 12.3 |
 | K-098 | `guide.stab_bracket_offset` | ADD | absent | 600.0 | DERIVED | Quinn key, value per DN 55 (4) | | Quinn 12.3; expr evaluated at stab_block_count 1 = guide.stab_lower_block_offset (Design Note 55 (4)); Quinn 12.3 value 630.7; block position detailed at 8.6 |
 | K-099 | `guide.stab_carriage_span` | ADD | absent | 61.4 | DERIVED | Quinn key, value per DN 55 (4) | | Quinn 12.3; expr evaluated at stab_block_count 1 (one block, Design Note 55 (4)); Quinn 12.3 value 122.8 |
-| K-100 | `guide.stab_hang_offset` | ADD | absent | 235.0 | DECLARED | Sean | | Quinn 12.4 |
+| K-100 | `guide.stab_hang_offset` | ADD | absent | 235.0 | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
 | K-101 | `guide.stab_joint_krot` | VOID | absent | not promoted | - | Quinn (fixed) | | R1 post bracket term; stab_post/top/plate deleted, design_12.4.yaml (Detail 12.4 R2) |
 | K-102 | `guide.stab_lower_block_offset` | ADD | absent | 600.0 | DECLARED | Quinn (fixed) | | Quinn 12.3 |
 | K-103 | `guide.stab_plate_krot` | VOID | absent | not promoted | - | Quinn (fixed) | | R1 post bracket term; stab_post/top/plate deleted, design_12.4.yaml (Detail 12.4 R2) |
 | K-104 | `guide.stab_post_length` | VOID | absent | not promoted | - | Quinn (fixed) | | R1 post bracket term; stab_post/top/plate deleted, design_12.4.yaml (Detail 12.4 R2) |
 | K-105 | `guide.stab_section_inertia` | VOID | absent | not promoted | - | Quinn (fixed) | | R1 post bracket term; stab_post/top/plate deleted, design_12.4.yaml (Detail 12.4 R2) |
 | K-106 | `guide.stab_top_length` | VOID | absent | not promoted | - | Quinn (fixed) | | R1 post bracket term; stab_post/top/plate deleted, design_12.4.yaml (Detail 12.4 R2) |
-| K-107 | `guide.stack_clear` | ADD | absent | 10.0 | DECLARED | Sean | | Quinn 12.4 |
-| K-108 | `guide.stiffness_ring_frame` | ADD | absent | 0.1738 | DERIVED | Sean | | Quinn 12.3+12.4 |
-| K-109 | `guide.stiffness_stabilizer_frame` | ADD | absent | 0.2504 | ASSUMED | Sean |  | Quinn 12.3+12.4; value of record (Quinn accepted 2026-12-07, stiffness closed, Quinn DN 29); expr dropped at promotion: it evaluates the two-block basis (Decision K-1; one-block estimate B7-2, N18); params source opens: two-block value accepted by Quinn 2026-12-07 (DN 29), expr dropped at 8.3; one-block estimate open as B7-2 (N18): |
-| K-110 | `guide.stroke` | ADD | absent | 625.0 | DERIVED | Sean | | Quinn 12.3+12.4 |
-| K-111 | `guide.type` | ADD | overlay profile rail on the side face of each fra... | HGR15 profile rail on the inboard face of... | DECLARED | Sean | | Quinn 12.4; promote: delete from docs/sketches/proposed_params.yaml |
+| K-107 | `guide.stack_clear` | ADD | absent | 10.0 | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-108 | `guide.stiffness_ring_frame` | ADD | absent | 0.1738 | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.3+12.4 |
+| K-109 | `guide.stiffness_stabilizer_frame` | ADD | absent | 0.2504 | ASSUMED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.3+12.4; value of record (Quinn accepted 2026-12-07, stiffness closed, Quinn DN 29); expr dropped at promotion: it evaluates the two-block basis (Decision K-1; one-block estimate B7-2, N18); params source opens: two-block value accepted by Quinn 2026-12-07 (DN 29), expr dropped at 8.3; one-block estimate open as B7-2 (N18): |
+| K-110 | `guide.stroke` | ADD | absent | 625.0 | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.3+12.4 |
+| K-111 | `guide.type` | ADD | overlay profile rail on the side face of each fra... | HGR15 profile rail on the inboard face of... | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4; promote: delete from docs/sketches/proposed_params.yaml |
 | K-112 | `hanger.residual_stiffness_min` | VOID | overlay 229.13 | not promoted | - | Quinn (fixed) | | Quinn NO ROLE: NO ROLE: retired with the triangle hanger (Detail 12.3 item 3 R1); stays in docs/sketches overlay as frozen history |
 | K-113 | `icd.datum_a` | CHANGE | params frame top plane (base plate underside, z ... | frame top plane (base-frame top, receiver... | DECLARED | Quinn (fixed) | | Quinn 12.3; stack chain on the 12.3 receiver seat (deleted at 12.4); restated with the stand at 8.5 |
 | K-114 | `icd.floor_above_datum_a` | CHANGE | params 40 | 28 | DERIVED | Quinn (fixed) | | Quinn 12.3; stack chain on the 12.3 receiver seat (deleted at 12.4); restated with the stand at 8.5 |
 | K-115 | `icd.footprint_x` | CHANGE | params 644 | 789.16 | DERIVED | Quinn (fixed) | | Quinn 12.4 |
 | K-116 | `icd.footprint_y` | CHANGE | params 608 | 683.43 | DERIVED | Quinn (fixed) | | Quinn 12.4 |
 | K-117 | `icd.stop_height` | CHANGE | params 184.84 | 322.84 | DERIVED | Quinn (fixed) | | Quinn 12.3+12.4 |
-| K-118 | `jackscrew.anchor_bearing_z` | ADD | overlay 990.5 | 1057.94 | DERIVED | Sean | | Quinn 12.3+12.4; promote: delete from docs/sketches/proposed_params.yaml |
-| K-119 | `jackscrew.anchor_z` | ADD | overlay 975.5 | 1042.94 | DERIVED | Sean | | Quinn 12.3+12.4; promote: delete from docs/sketches/proposed_params.yaml |
+| K-118 | `jackscrew.anchor_bearing_z` | ADD | overlay 990.5 | 1057.94 | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.3+12.4; promote: delete from docs/sketches/proposed_params.yaml |
+| K-119 | `jackscrew.anchor_z` | ADD | overlay 975.5 | 1042.94 | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.3+12.4; promote: delete from docs/sketches/proposed_params.yaml |
 | K-120 | `jackscrew.guide_bearing_z` | ADD | overlay 1860.5 | 1848.5 | DERIVED | Quinn (fixed) | | Quinn 12.3; promote: delete from docs/sketches/proposed_params.yaml |
-| K-121 | `jackscrew.length` | ADD | overlay 900 | 820.56 | DECLARED | Sean | | Quinn 12.4; promote: delete from docs/sketches/proposed_params.yaml |
-| K-122 | `jackscrew.placement` | ADD | absent | inboard | DECLARED | Sean | | Quinn 12.4 |
-| K-123 | `jackscrew.placement_reason` | ADD | absent | inboard holds at R 290: screw s_max 212 +... | DERIVED | Sean | | Quinn 12.4 |
-| K-124 | `jackscrew.thread_start_z` | ADD | overlay 1010.5 | 1077.94 | DERIVED | Sean | | Quinn 12.3+12.4; promote: delete from docs/sketches/proposed_params.yaml |
+| K-121 | `jackscrew.length` | ADD | overlay 900 | 820.56 | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4; promote: delete from docs/sketches/proposed_params.yaml |
+| K-122 | `jackscrew.placement` | ADD | absent | inboard | DECLARED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-123 | `jackscrew.placement_reason` | ADD | absent | inboard holds at R 290: screw s_max 212 +... | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.4 |
+| K-124 | `jackscrew.thread_start_z` | ADD | overlay 1010.5 | 1077.94 | DERIVED | Sean | signed 2026-12-07 (DN 58) | Quinn 12.3+12.4; promote: delete from docs/sketches/proposed_params.yaml |
 | K-125 | `jackscrew.top_guide_z` | ADD | overlay 1875.5 | 1863.5 | DERIVED | Quinn (fixed) | | Quinn 12.3; promote: delete from docs/sketches/proposed_params.yaml |
 | K-126 | `jig.datum_a_above_floor` | ADD | overlay 60 | 81.05 | DERIVED | Quinn (fixed) | | Quinn 12.4; promote: delete from docs/sketches/proposed_params.yaml |
 | K-127 | `link.angle` | ADD | absent | [90.0, 210.0, 330.0] | DECLARED | Quinn (fixed) | | Quinn 12.3 |
@@ -213,8 +213,8 @@ No ASSEMBLY.md edit at 8.3 (N8): section 7 goes to The Systems Engineer.
 | K-173 | `receiver_seat.size_y` | VOID | absent | not promoted | - | Quinn (fixed) | | receiver seat deleted, design_12.4.yaml delete (Quinn DN 28); Sean re-seats on the stand node (8.5) |
 | K-174 | `receiver_seat.spigot_hole_dia` | VOID | absent | not promoted | - | Quinn (fixed) | | receiver seat deleted, design_12.4.yaml delete (Quinn DN 28); Sean re-seats on the stand node (8.5) |
 | K-175 | `receiver_seat.thickness` | VOID | absent | not promoted | - | Quinn (fixed) | | receiver seat deleted, design_12.4.yaml delete (Quinn DN 28); Sean re-seats on the stand node (8.5) |
-| K-176 | `ring.ear_s_out` | VOID | overlay 291.0 | not promoted | - | Sean | | Quinn NO ROLE: NO ROLE in R2 (ring ears and R1 drop brackets deleted); re-evaluate...; stays in docs/sketches overlay as frozen history |
-| K-177 | `ring.ear_theta_offset` | VOID | overlay 11.95 | not promoted | - | Sean | | Quinn NO ROLE: NO ROLE in R2 (ring ears and R1 drop brackets deleted); re-evaluate...; stays in docs/sketches overlay as frozen history |
+| K-176 | `ring.ear_s_out` | VOID | overlay 291.0 | not promoted | - | Sean | signed 2026-12-07 (DN 58) | Quinn NO ROLE: NO ROLE in R2 (ring ears and R1 drop brackets deleted); re-evaluate...; stays in docs/sketches overlay as frozen history |
+| K-177 | `ring.ear_theta_offset` | VOID | overlay 11.95 | not promoted | - | Sean | signed 2026-12-07 (DN 58) | Quinn NO ROLE: NO ROLE in R2 (ring ears and R1 drop brackets deleted); re-evaluate...; stays in docs/sketches overlay as frozen history |
 | K-178 | `stab_bracket.ear_root_s` | VOID | absent | not promoted | - | Quinn (fixed) | | R1 steel stabilizer bracket deleted, design_12.4.yaml delete stab_ear/plate/post/top (Detail 12.4 R2) |
 | K-179 | `stab_bracket.ear_root_t` | VOID | absent | not promoted | - | Quinn (fixed) | | R1 steel stabilizer bracket deleted, design_12.4.yaml delete stab_ear/plate/post/top (Detail 12.4 R2) |
 | K-180 | `stab_bracket.ear_thickness` | VOID | absent | not promoted | - | Quinn (fixed) | | R1 steel stabilizer bracket deleted, design_12.4.yaml delete stab_ear/plate/post/top (Detail 12.4 R2) |
@@ -355,11 +355,11 @@ VOID overlay keys stay in the overlay as frozen history (12 Quinn keys in rows, 
 | T-030 | `tests/test_assembly.py` | `test_A1c_no_printed_solid_in_the_column_foot_path` | RETIRE | column foot | Quinn-fixed 12.4 feet carry printed CF-PC gussets (frame_upper.foot, base.foot_gusset); the criterion contradicts the layout | 8.4 suite: foot gusset envelope and N5 rating (G-1) |  |
 | T-031 | `tests/test_assembly.py` | `test_A1d_column_to_base_plate_is_class_G_or_F` | RETIRE | base plate | base plate deleted (Quinn DN 26, 12.3) | 8.4 suite: foot plate on the member top slot lines, 24 of 24 bolts in slots |  |
 | T-032 | `tests/test_assembly.py` | `test_A1e_strap_handle_clears_the_parked_upper_assembly` | KEEP | strap, park | R2-16c strap kept; measured on the 12.4 parts by the 8.4 suite |  |  |
-| T-033 | `tests/test_assembly.py` | `test_A2c_stop_and_torque_path_holds_no_printed_member` | REWRITE | stop path | new criterion: the stop path (pads, posts, arms, columns, feet, star) holds no printed member; the torque route through the printed top brackets is Quinn's (R2-16j) and is rated at 8.6 (G-3) |  | pending 8.6 |
+| T-033 | `tests/test_assembly.py` | `test_A2c_stop_and_torque_path_holds_no_printed_member` | REWRITE | stop path | new criterion: the stop path (pads, posts, arms, columns, feet, star) holds no printed member; the torque route through the printed top brackets is Quinn's (R2-16j) and is rated at 8.6 (G-3) |  | test not edited at 8.3; rewrite at 8.6 with the stop-path measure (G-3) |
 | T-034 | `tests/test_assembly.py` | `test_A2d_no_cutter_or_lead_in_face_bears_on_the_core_at_the_stop` | KEEP | stop | Detail 4 seed; 12.4 does not touch it (S3-3 note stands) |  |  |
 | T-035 | `tests/test_assembly.py` | `test_A2h_manual_raise_path_holds_no_printed_member` | RETIRE | manual_raise | manual raise retired (R2-16n, Design Note 55 (7)) | none: the lead-only hold has no raise path to test |  |
-| T-036 | `tests/test_assembly.py` | `test_A3b_built_fits_within_the_coaxiality_chain_key_pin_and_spigot` | REWRITE | icd.coaxiality_chain, spigot | entries [0], [1] on the stand path (R2-16h): fit stand node pad to member C, fit collet to stand |  | pending 8.5 measures |
-| T-037 | `tests/test_assembly.py` | `test_A3b_built_fits_within_the_coaxiality_chain_column_foot_and_carriage_guide` | REWRITE | icd.coaxiality_chain, column foot, carriage guide | entries [2] rail to column, [3] HGH15CA on HGR15 (G-4) |  | pending 8.6 measures |
+| T-036 | `tests/test_assembly.py` | `test_A3b_built_fits_within_the_coaxiality_chain_key_pin_and_spigot` | REWRITE | icd.coaxiality_chain, spigot | entries [0], [1] on the stand path (R2-16h): fit stand node pad to member C, fit collet to stand |  | test not edited at 8.3; rewrite at 8.5 with the stand fit measures |
+| T-037 | `tests/test_assembly.py` | `test_A3b_built_fits_within_the_coaxiality_chain_column_foot_and_carriage_guide` | REWRITE | icd.coaxiality_chain, column foot, carriage guide | entries [2] rail to column, [3] HGH15CA on HGR15 (G-4) |  | test not edited at 8.3; rewrite at 8.6 with the rail and carriage fit measures (G-4) |
 | T-038 | `tests/test_assembly.py` | `test_A6a_receiver_underside_carries_no_force_on_the_base_plate` | RETIRE | base plate | plate deleted; on the 12.4 stand the collet seat carries N5 into the stand (R2-13) | 8.5 suite: stand, pad T-nut joint and wedges rated to N5 1852.90 N (G-1) |  |
 | T-039 | `tests/test_assembly.py` | `test_P6b_frame_solids_644_by_608` | EXPECTED-RED | icd.footprint_x, icd.footprint_y | reads the keys; the Step 7 frame measures 644 x 608 against 789.16 x 683.43 until the 8.4 build; renamed at 8.4 with a RETIRE row (test_P6_split_ids reads the name) |  | pending 8.4 |
 | T-040 | `tests/test_step6_parts.py` | `<module>` | KEEP | column notch, base, foot, frame features | LOFTSMAN_KEYS names Step 6 base-part features; VOID leaves are marked with values unchanged; the Step 6 base parts retire in the 8.4 work order |  |  |
@@ -367,7 +367,7 @@ VOID overlay keys stay in the overlay as frozen history (12 Quinn keys in rows, 
 | T-042 | `tests/test_step6_parts.py` | `test_FR1_member_lengths_counts_and_footprint` | RETIRE | frame.members, icd.footprint_x, icd.footprint_y | measures the Step 6 rails and end members (deleted, Detail 12.4 R2) | 8.4 suite: star member lengths C 559.96, A/B 377.68 mitred, footprint 789.16 x 683.43 |  |
 | T-043 | `tests/test_step6_parts.py` | `test_FR1_stock_allocation_whole_pieces_not_above_quantity_on_hand` | RETIRE | frame.members | whole-piece rule broken by the star saw cuts (Quinn 12.4 frame.members) | tests/test_params_bom.py::test_P3_allocation_respects_stock (REWRITE) and the 8.7 cut-list check |  |
 | T-044 | `tests/test_step6_parts.py` | `test_FR2_FR3_bracket_and_tnut_counts` | RETIRE | frame.joints | 8 purchased-bracket joints replaced by 2 node joints with printed wedges (Quinn 12.4 frame.joints, base.node_brackets) | 8.4 suite: four node wedges, 4 x M6 roll-in T-nuts per leg |  |
-| T-045 | `tests/test_step6_parts.py` | `test_ST1_stop_pad_face_height_owner_and_no_nut_volume` | REWRITE | stop.height_z | pad face on the descent arm at the 12.4 stack (descent.arm_z, R2-10) |  | pending 8.6 build |
+| T-045 | `tests/test_step6_parts.py` | `test_ST1_stop_pad_face_height_owner_and_no_nut_volume` | REWRITE | stop.height_z | pad face on the descent arm at the 12.4 stack (descent.arm_z, R2-10) |  | test not edited at 8.3; red until rewritten at 8.6 on the descent-arm pad (R2-10) |
 | T-046 | `tests/test_step6_parts.py` | `test_control_stock_and_count_checks_fire` | RETIRE | 644 x 608 stock control | control of the retired FR1 stock check | control inside the rewritten test_P3_allocation_respects_stock |  |
 | T-047 | `tests/test_step7_assembly.py` | `test_G1_measure_passes_its_good_value_and_fires_on_its_known_bad_control` | EXPECTED-RED | icd.footprint_y (MEAS, case frame_footprint_y) | good control 608 against 683.43 until the 8.4 build; other cases unchanged |  | pending 8.4 |
 | T-048 | `tests/test_step7_fix_controls.py` | `<module>` | KEEP | spigot | docstring and parametrize names; chain values unchanged |  |  |
@@ -379,10 +379,15 @@ VOID overlay keys stay in the overlay as frozen history (12 Quinn keys in rows, 
 | T-054 | `tests/probes/probe_poses.py` | `key_pin_fit` | KEEP | base plate keys | as module row |  |  |
 | T-055 | `tests/probes/probe_poses.py` | `spigot_fit` | KEEP | spigot | as module row |  |  |
 | T-056 | `tests/probes/probe_ws.py` | `<module>` | KEEP | icd.footprint_x | docstring |  |  |
-| T-057 | `research/quinn/sketch3d/test_sketch3d.py` | `test_t1249_layer_and_baseline` | EXPECTED-RED | keys_changed14 | read-only (Quinn): keys_changed14 compares the 12.4 overlay with params + proposed + 12.3; promotion shrinks it, so the manifest list mismatches; to Quinn |  | cleared by Quinn (batch 8 item; file read-only to this gameplan) |
+| T-057 | `research/quinn/sketch3d/test_sketch3d.py` | `test_t1249_layer_and_baseline` | EXPECTED-RED | keys_changed14 | red before gate 2 (MEASURED 2026-12-07): MISSING out_r1/ files (Quinn build output absent from the checkout); second cause at gate 2: keys_changed14 shrinks with promotion; batch 8 skipped (DN 58) |  | Quinn pushes out_run7/ and out_r1/ |
 | T-058 | `research/quinn/sketch3d/test_sketch3d.py` | `test_t3d0_input_gate` | EXPECTED-RED | params + proposed | read-only (Quinn): gates the 2D records against params + proposed, which gate 2 changes; to Quinn if it goes red |  | cleared by Quinn (batch 8 item; file read-only to this gameplan) |
 | T-059 | `tests/test_params_bom.py` | `test_P15_key_present` | REWRITE | base.plate_thickness, bolt_down.count, bolt_down.method (via NEW_P15) | reads the re-pinned NEW_P15 (T-001); VOID entries keep value and status |  |  |
 | T-060 | `tests/test_step7_assembly.py` | `<module>` | KEEP | icd.footprint_y | MEAS table reads the key; the case it turns red is rowed in T-047 |  |  |
+| T-061 | `research/quinn/sketch3d/test_sketch3d.py` | `test_t1234_layer_and_baseline` | EXPECTED-RED | out_run7/ | read-only (Quinn): red before gate 2 (MEASURED 2026-12-07), MISSING out_run7/ clash and solids files; batch 8 skipped (DN 58) |  | Quinn pushes out_run7/ and out_r1/ |
+| T-062 | `research/quinn/sketch3d/test_sketch3d.py` | `test_t1249_changes_from_r1` | EXPECTED-RED | out_r1/ | read-only (Quinn): red before gate 2 (MEASURED 2026-12-07), MISSING out_r1/clash_load.json; batch 8 skipped (DN 58) |  | Quinn pushes out_run7/ and out_r1/ |
+| T-063 | `research/quinn/sketch3d/test_sketch3d.py` | `test_t3d4_echo` | EXPECTED-RED | base.plate_thickness | read-only (Quinn): Quinn's test reads the pre-promotion params layer; echo() subtracts base.plate_thickness from bare params.yaml (run-7 value 12, promoted 0.0), so the echo reads 1987.40 against 1975.40; built solids correct (orchestrator ruling, gate 2) |  | Quinn re-bases test_sketch3d.py on the promoted params.yaml |
+| T-064 | `research/quinn/sketch3d/test_sketch3d.py` | `test_t1246_sean_owned` | EXPECTED-RED | params + overlay 12.4 | read-only (Quinn): Quinn's test reads the pre-promotion params layer; it expects the Sean-owned keys to differ between params and the 12.4 overlay, and promotion empties that set (45 keys) (orchestrator ruling, gate 2) |  | Quinn re-bases test_sketch3d.py on the promoted params.yaml |
+| T-065 | `tests/test_params_bom.py` | `test_P18_stop_height_is_park_minus_stroke` | KEEP | stop.height_z, upper.park_z, guide.stroke, stop.collar_top_z, stop.g_stop | new at gate 2 as the T-010 replacement named in section 8: stop.height_z == upper.park_z - guide.stroke at 0.01, collar top + g_stop a lower bound, known-bad 1 mm offset fires |  |  |
 
 Watch at gate 2 (A4-4): build_parts readers of changed keys (`gen_purchased_md` reads hardware joint counts beside `frame.joints`), docs/blockout/blockout_check.py (layered read), and Quinn's test_sketch3d.py beyond the two rows above.
 

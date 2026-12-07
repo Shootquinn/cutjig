@@ -16,11 +16,10 @@ Total on hand 15688 mm (DECLARED, step0_human_stock_80-20.md; computed here). St
 
 | Member | Source_mm | Cut_mm | Qty | Role |
 |---|---|---|---|---|
-| rail | 644 | 644 | 2 | base frame side rail along X |
-| end | 488 | 488 | 2 | base frame end member between rails |
-| plate_support | 468 | 468 | 2 | base plate support cross member, inboard of the end members |
+| C | 644 | 560 | 1 | base member C along column c's radial, through the drill axis (12.4 star) |
+| A/B | 468 | 378 | 2 | base members A and B, mitred onto C at the node (12.4 star) |
 
-Allocation is from on-hand stock (ASSUMED roles, Design Notes 7). Each member uses a whole stock piece, so no saw cut is needed. 1540 mm lengths are reserved for columns at Step 12 and are unused here.
+Allocation is from on-hand stock. Each member is one saw cut from one stock piece; Cut_mm is the cut length in whole mm (frame.members keeps 0.01; Step 8.3 Decision K-3).
 
 ## Consumption
 
@@ -30,11 +29,11 @@ Allocation is from on-hand stock (ASSUMED roles, Design Notes 7). Each member us
 | 980 | 4 | 0 | 4 | 0 | 3920 |
 | 952 | 1 | 0 | 1 | 0 | 952 |
 | 728 | 2 | 0 | 2 | 0 | 1456 |
-| 644 | 2 | 2 | 0 | 1288 | 0 |
-| 488 | 2 | 2 | 0 | 976 | 0 |
-| 468 | 2 | 2 | 0 | 936 | 0 |
+| 644 | 2 | 1 | 1 | 560 | 728 |
+| 488 | 2 | 0 | 2 | 0 | 976 |
+| 468 | 2 | 2 | 0 | 756 | 180 |
 
-Jig consumes 3200 mm of 15688 mm; 12488 mm remains for other projects (computed).
+Jig consumes 1316 mm of 15688 mm; 14372 mm remains for other projects (computed).
 
 ## Extra cuts
 

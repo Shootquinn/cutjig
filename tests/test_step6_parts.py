@@ -181,60 +181,6 @@ def test_F5_new_part_shell_rows_and_71_data(part):
         assert H.check_flip(pr["flip_mismatch_fraction"], H.FLIP_FLOOR) == []   # Rule P: BS3 slot pattern is asymmetric
 
 
-@H.label("discriminator", 6)
-def test_F5_frame_one_solid_per_member_and_bracket_and_flip_of_the_notched_rail():
-    H.require(CACHE / "frame.FCStd")
-    rj = H.result_json("frame")
-    fr = probe6("step6_parts", "frame")["frame"]
-    members = K("frame.members")
-    assert len(fr["members"]) == sum(m["qty"] for m in members)                       # frame.members qty
-    assert all(m["valid"] and m["closed"] and m["solids"] == 1 for m in fr["members"] + fr["brackets"])
-    fail_first(row_errors(rj, NEW_IDS["frame"]))
-    fail_first(data71_errors(rj))
-    rails = [m for m in fr["members"] if m["id"] == "rail"]
-    fail_first(one_rail_notched([m["flip_mismatch_fraction"] for m in rails], H.FLIP_FLOOR))   # FR4 datum C notch on one rail only (Rule P)
-
-
-@H.label("discriminator", 6)
-def test_FR1_member_lengths_counts_and_footprint():
-    H.require(CACHE / "frame.FCStd")
-    fr = probe6("step6_parts", "frame")["frame"]
-    for m in K("frame.members"):                                                       # frame.members id, cut_mm, qty
-        got = [x for x in fr["members"] if x["id"] == m["id"]]
-        assert len(got) == m["qty"], m["id"]
-        assert all(abs(x["length"] - m["cut_mm"]) <= 0.05 for x in got), m["id"]
-    xmin, xmax, ymin, ymax = fr["bbox"]
-    assert abs((xmax - xmin) - K("icd.footprint_x")) <= 0.05 and abs((ymax - ymin) - K("icd.footprint_y")) <= 0.05
-
-
-@H.label("discriminator", 6)
-def test_FR1_stock_allocation_whole_pieces_not_above_quantity_on_hand():
-    H.require(CACHE / "frame.FCStd")
-    rj = H.result_json("frame")
-    H.need("allocation" in rj, "allocation [{id, qty, cut_mm, stock_piece_mm}] in frame result JSON")
-    members = K("frame.members")                                                       # frame.members, stock.on_hand
-    assert [(a["id"], a["qty"], a["cut_mm"]) for a in rj["allocation"]] == [(m["id"], m["qty"], m["cut_mm"]) for m in members]
-    fail_first(stock_errors(rj["allocation"], K("stock.on_hand")))
-    assert all(a["stock_piece_mm"] == a["cut_mm"] for a in rj["allocation"])           # whole piece, no remainder
-
-
-@H.label("discriminator", 6)
-def test_FR2_FR3_bracket_and_tnut_counts():
-    H.require(CACHE / "frame.FCStd")
-    rj = H.result_json("frame")
-    fr = probe6("step6_parts", "frame")["frame"]
-    # Step 7 C6 option (a): two purchased brackets per outer-corner joint, one printed bracket per support-end joint (12 brackets, 96 T-nuts)
-    per_joint = K("hardware.brackets_per_joint")
-    n_pur, n_prn = K("hardware.purchased_bracket_joints") * per_joint, K("hardware.printed_bracket_joints") * K("hardware.printed_brackets_per_joint")
-    assert [b["kind"] for b in fr["brackets"]].count("purchased") == n_pur == 8
-    assert [b["kind"] for b in fr["brackets"]].count("printed") == n_prn == 4
-    fail_first(count_errors(len(fr["brackets"]), fr["tnut_instances"], n_pur + n_prn, K("hardware.tnuts_per_bracket")))
-    assert K("hardware.purchased_bracket_joints") + K("hardware.printed_bracket_joints") == K("frame.joints")
-    assert n_pur + n_prn == 12 and fr["tnut_instances"] == 96
-    for k, v in (("bracket_count", n_pur + n_prn), ("tnut_instances", fr["tnut_instances"])):
-        H.need(rj.get(k) == v, f"frame result JSON {k} equals the probe count")
-
-
 # ------------------------------------------------------------------ rebuilt parts
 REBUILT_ROWS = (("receiver", "RC6"), ("holder", "HD7"), ("nut", "NT4"), ("nut", "NT5"), ("nut", "NT7"))
 
@@ -408,15 +354,6 @@ def test_control_member_id_and_rail_flip_detectors_fire():
     assert "member_plate_support_1".split("_")[1] != "plate_support"                       # the old split read "plate"
     assert one_rail_notched([0.0024, 0.0], H.FLIP_FLOOR) == []
     assert one_rail_notched([0.0024, 0.0024], H.FLIP_FLOOR) and one_rail_notched([0.0, 0.0], H.FLIP_FLOOR)
-
-
-@H.label("invariant", 4)
-def test_control_stock_and_count_checks_fire():
-    on_hand = [{"length": 644, "qty": 2}, {"length": 488, "qty": 2}]
-    assert stock_errors([{"id": "rail", "cut_mm": 644, "qty": 2}], on_hand) == []
-    assert stock_errors([{"id": "rail", "cut_mm": 650, "qty": 2}], on_hand)             # not a whole stock piece
-    assert stock_errors([{"id": "rail", "cut_mm": 644, "qty": 3}], on_hand)             # above quantity on hand
-    assert count_errors(16, 128, 16, 8) == [] and count_errors(16, 127, 16, 8) and count_errors(15, 120, 16, 8)
 
 
 @H.label("invariant", 4)

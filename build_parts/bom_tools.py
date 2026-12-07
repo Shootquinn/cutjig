@@ -113,13 +113,13 @@ def gen_stock_md(p):
     L += ["", f"Total on hand {tot} mm (DECLARED, step0_human_stock_80-20.md; computed here). Stock is shared with other projects.", ""]
     L += ["## Allocation", "", "| Member | Source_mm | Cut_mm | Qty | Role |", "|---|---|---|---|---|"]
     for m in members:
-        L.append(f"| {m['id']} | {m['source_mm']} | {m['cut_mm']} | {m['qty']} | {m['role']} |")
-    L += ["", "Allocation is from on-hand stock (ASSUMED roles, Design Notes 7). Each member uses a whole stock piece, so no saw cut is needed. 1540 mm lengths are reserved for columns at Step 12 and are unused here.", ""]
+        L.append(f"| {m['id']} | {m['source_mm']} | {round(m['cut_mm'])} | {m['qty']} | {m['role']} |")  # whole-mm saw cut (Step 8.3, K-3)
+    L += ["", "Allocation is from on-hand stock. Each member is one saw cut from one stock piece; Cut_mm is the cut length in whole mm (frame.members keeps 0.01; Step 8.3 Decision K-3).", ""]
     L += ["## Consumption", "", "| Source_mm | Pieces_on_hand | Pieces_used | Pieces_left | Length_used_mm | Length_left_mm |", "|---|---|---|---|---|---|"]
     used_total = 0
     for r in onhand:
         s = r["length"]
-        cut_sum = sum(m["cut_mm"] * m["qty"] for m in members if m["source_mm"] == s)
+        cut_sum = sum(round(m["cut_mm"]) * m["qty"] for m in members if m["source_mm"] == s)
         pieces = sum(m["qty"] for m in members if m["source_mm"] == s)  # whole-piece members
         used_total += cut_sum
         L.append(f"| {s} | {r['qty']} | {pieces} | {r['qty'] - pieces} | {cut_sum} | {s * r['qty'] - cut_sum} |")

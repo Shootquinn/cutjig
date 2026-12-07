@@ -350,17 +350,17 @@ def test_P9_control_wrong_profile_fires(params, root, mutated):
 
 # ---------------------------------------------------------------- P10 (Step 2): ICD freeze, stop ownership, soft height, P8 on the final throat
 CONCEPT = "research/quinn/cr_scratch/step2_system_concept.md"
-ICD_FROZEN = {  # key -> expected value (None: must exist with source and status, no value check)
+ICD_FROZEN = {  # key -> expected value (None: must exist with source and status, no value check); Step 8.3 re-pin to the 12.4 layout (step83_change_list.md T-001)
     "icd.datum_a": None, "icd.datum_b": None, "icd.datum_c": None, "icd.mounting_pattern": None,
-    "icd.floor_above_datum_a": 40, "icd.coaxiality_budget": 1.0,
-    "icd.coaxiality_chain": [0.32, 0.20, 0.283, 0.15], "icd.keepout_radius": 86.2, "icd.stop_rating": 1000,
-    "icd.stop_height": 184.84, "icd.core_lead_in_capture": 10, "icd.core_lead_in_centring": 0.25,
+    "icd.floor_above_datum_a": 28, "icd.coaxiality_budget": 1.0,
+    "icd.coaxiality_chain": [0.32, 0.20, 0.283, 0.15], "icd.keepout_radius": 86.2, "icd.stop_rating": 1852.90,
+    "icd.stop_height": 322.84, "icd.core_lead_in_capture": 10, "icd.core_lead_in_centring": 0.25,
     "icd.core_lead_in_bore": 56.0, "icd.column_foot_moment": 100, "icd.torque_reaction": None,
-    "icd.cable_exit": None, "icd.footprint_x": 644, "icd.footprint_y": 608, "icd.mass_target": 40,
+    "icd.cable_exit": None, "icd.footprint_x": 789.16, "icd.footprint_y": 683.43, "icd.mass_target": 40,
     "icd.tipover_statement": None,
-    "stop.g_stop": 25, "stop.collar_top_z": 159.84, "stop.height_z": 184.84, "stop.height_range": [184.84, 315],
-    "stop.start_z": [834.84, 965], "upper.travel_max": 650, "core.min_exposed": 143.12,
-    "upper.park_z": 959.84, "upper.park_lock": None, "upper.manual_raise": None, "upper.raise_fuse": 300,
+    "stop.g_stop": 25, "stop.collar_top_z": 147.84, "stop.height_z": 322.84, "stop.height_range": [322.84, 453.0],
+    "stop.start_z": [822.84, 953], "upper.travel_max": 500, "core.min_exposed": 143.12,
+    "upper.park_z": 947.84, "upper.park_lock": None, "upper.manual_raise": None, "upper.raise_fuse": 300,
     "hoist.anchor_member": None, "strap.rating": 80, "strap.handle_radial": 250, "column.spacing": 548,
     "rest.height_positions": [310, 560], "rest.roller_count": 3, "rest.centre_repeatability": 0.25,
     "rest.release_tower": 250, "rest.cam_lug_radius": 95, "jig.height_target": 2000,
@@ -428,10 +428,11 @@ def test_P10_stop_ownership_upper_assembly(params, root):
     assert common.get(params, "holder.stroke_gap_R") == pytest.approx(13.126)
     assert common.get(params, "holder.stroke_gap_min_K") == pytest.approx(1.5)
     ms = common.get(params, "upper.metal_stop")  # the metal stop is in the upper-assembly interface
-    assert "metal" in ms and "1000" in ms
+    assert "metal" in ms and "three pads" in ms and f"{common.get(params, 'stop.rated_load'):.2f}" in ms  # Step 8.3 (R2-16a)
     base_side = ("base.", "receiver.", "holder.", "collet.", "nut.", "washer.", "wingnut.", "collar.")
+    exempt = {"collet.core_stop_z"}  # core-seat ledge height, not the descent stop (Step 8.3, T-006)
     bad = [k for k, _ in common.iter_leaves(params)
-           if k.startswith(base_side) and "stop" in k.split(".")[-1] and "stroke" not in k]
+           if k.startswith(base_side) and "stop" in k.split(".")[-1] and "stroke" not in k and k not in exempt]
     assert bad == []
     asm = (root / "ASSEMBLY.md").read_text(encoding="utf-8")
     assert "Hard stop means the metal descent stop owned by the upper assembly" in asm
@@ -611,7 +612,7 @@ def test_P14_key_present(params, key, want, status):
     assert _problem(params, key, want, status) is None
 
 NEW_P15 = [
-    ('base.plate_thickness', 12, 'ASSUMED'),
+    ('base.plate_thickness', 0.0, 'DECLARED'),   # Step 8.3: base plate deleted (Quinn 12.3)
     ('base.spigot_hole_dia', 160.4, 'DERIVED'),
     ('base.slot_width', 7, 'ASSUMED'),
     ('base.slot_length', 20, 'ASSUMED'),
@@ -627,8 +628,8 @@ NEW_P15 = [
     ('gauge.register_plug_dia', 134.08, 'DERIVED'),
     ('gauge.length', 150, 'ASSUMED'),
     ('bracket.face', 'vertical inside faces', 'ASSUMED'),
-    ('bolt_down.method', 'foot plate 100 x 60 x 8 on two M6 T-nuts at 30 pitch', 'ASSUMED'),
-    ('bolt_down.count', 4, 'ASSUMED'),
+    ('bolt_down.method', 'free-standing: the jig rests on the floor under its own weight (base.floor_contact); no floor anchors', 'DECLARED'),   # Step 8.3 (Quinn 12.4)
+    ('bolt_down.count', 0, 'DECLARED'),
     ('bolt_down.floor_fastener', 'M8', 'ASSUMED'),
     ('bolt_down.head_access', 'same sector as access.key_sector_deg', 'ASSUMED'),
 ]
@@ -654,7 +655,7 @@ def test_P16_key_present(params, key, want, status):
 NEW_P17 = [
     ('stop.pad_width', 60, 'ASSUMED'),
     ('stop.pad_length', 60, 'ASSUMED'),
-    ('stop.collar_top_z_min', 152.75, 'DERIVED'),
+    ('stop.collar_top_z_min', 140.75, 'DERIVED'),   # Step 8.3: 12.3 option B, -12
     ('upper.load_clearance', 50, 'ASSUMED'),
 ]
 
@@ -667,13 +668,13 @@ def test_P17_key_present(params, key, want, status):
 CHANGED = [
     ("stop.g_stop", 25, "DECLARED"),
     ("core.min_exposed", 143.12, "DERIVED"),
-    ("stop.collar_top_z", 159.84, "DERIVED"),
-    ("stop.height_z", 184.84, "DERIVED"),
-    ("icd.stop_height", 184.84, "DERIVED"),
-    ("stop.height_range", [184.84, 315], "ASSUMED"),
-    ("stop.start_z", [834.84, 965], "DERIVED"),
-    ("upper.park_z", 959.84, "ASSUMED"),
-    ("upper.park_stroke", 775.0, "DERIVED"),
+    ("stop.collar_top_z", 147.84, "DERIVED"),   # Step 8.3: 12.3 / 12.4 layout values (step83_change_list.md T-001)
+    ("stop.height_z", 322.84, "DERIVED"),
+    ("icd.stop_height", 322.84, "DERIVED"),
+    ("stop.height_range", [322.84, 453.0], "DERIVED"),
+    ("stop.start_z", [822.84, 953], "DERIVED"),
+    ("upper.park_z", 947.84, "DERIVED"),
+    ("upper.park_stroke", 625.0, "DERIVED"),
     ("hardware.bracket_sku", "8020-14089", "ASSUMED"),
     ("hardware.tnut_sku", "PZRT 3030 Series Roll-in Spring M6 T Nut, roll-ball elastic, 8 mm T-slot European standard, 12-pack (Amazon)", "DECLARED"),
     ("hardware.tnut_thread", "M6", "DECLARED"),
@@ -697,13 +698,19 @@ def test_P18_collar_top_recomputed_from_params(params):
     (Loftsman stack: 16), plus collar.top_above_plate 6.75, plus the floor offset 40 (icd.floor_above_datum_a)."""
     g = lambda k: common.get(params, k)
     drop = g("holder.stroke_gap_R") - g("witness.zone_high")
-    top_floor_frame = g("seat.holder_bottom_R") - drop + g("holder.length") + g("holder.flange_thickness") + 8 + g("collar.top_above_plate")
+    plate = g("nut.plate_thickness") + g("washer.thickness") - g("nut.washer_pocket_depth")  # 8.0 (LF-13; Step 8.3 T-009)
+    top_floor_frame = g("seat.holder_bottom_R") - drop + g("holder.length") + g("holder.flange_thickness") + plate + g("collar.top_above_plate")
     assert top_floor_frame == pytest.approx(119.84, abs=0.01)
     assert top_floor_frame + g("icd.floor_above_datum_a") == pytest.approx(g("stop.collar_top_z"), abs=0.01)
 
 
-def test_P18_stop_height_is_collar_top_plus_g_stop(params):
-    assert common.get(params, "stop.height_z") == pytest.approx(common.get(params, "stop.collar_top_z") + common.get(params, "stop.g_stop"))
+def test_P18_stop_height_is_park_minus_stroke(params):
+    """Step 8.3 (replaces test_P18_stop_height_is_collar_top_plus_g_stop): Quinn 12.3 sets the capture-end tip
+    stop.height_z = upper.park_z - guide.stroke; g_stop stays a lower bound over the collar top."""
+    g = lambda k: common.get(params, k)
+    assert g("stop.height_z") == pytest.approx(g("upper.park_z") - g("guide.stroke"), abs=0.01)
+    assert g("stop.height_z") >= g("stop.collar_top_z") + g("stop.g_stop") - 1e-9
+    assert not (g("stop.height_z") - 1.0 == pytest.approx(g("upper.park_z") - g("guide.stroke"), abs=0.01))  # known-bad: 1 mm off fires
 
 
 def test_P18_min_exposed_arithmetic(params):

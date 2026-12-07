@@ -1,0 +1,253 @@
+F..FFFFFFF.....F...............FF....F.FF.                               [100%]
+================================== FAILURES ===================================
+____________ test_P10_icd_frozen_keys_exist_with_source_and_status ____________
+
+params = {'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}
+
+    def test_P10_icd_frozen_keys_exist_with_source_and_status(params):
+        missing = []
+        for key, want in ICD_FROZEN.items():
+            try:
+                lf = common.leaf(params, key)
+            except KeyError:
+                missing.append(f"{key}: missing")
+                continue
+            if not str(lf.get("source", "")).strip():
+                missing.append(f"{key}: no source")
+            if lf.get("status") not in common.STATUSES:
+                missing.append(f"{key}: status {lf.get('status')!r}")
+            if want is not None and lf["value"] != want:
+                missing.append(f"{key}: value {lf['value']!r}, frozen {want!r}")
+>       assert missing == []
+E       AssertionError: assert ['icd.floor_a... 147.84', ...] == []
+E         
+E         Left contains 11 more items, first extra item: 'icd.floor_above_datum_a: value 40, frozen 28'
+E         Use -v to get more diff
+
+tests\test_params_bom.py:392: AssertionError
+__________________ test_P18_changed_value[stop.collar_top_z] __________________
+
+params = {'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}
+key = 'stop.collar_top_z', want = 147.84, status = 'DERIVED'
+
+    @pytest.mark.parametrize("key,want,status", CHANGED, ids=[k for k, _, _ in CHANGED])
+    def test_P18_changed_value(params, key, want, status):
+        lf = common.leaf(params, key)
+        ok = lf["status"] == status and str(lf["source"]).strip() != ""
+        if want is not None:
+            ok = ok and (lf["value"] == pytest.approx(want))
+>       assert ok, (key, lf["value"], lf["status"])
+E       AssertionError: ('stop.collar_top_z', 159.84, 'DERIVED')
+E       assert False
+
+tests\test_params_bom.py:692: AssertionError
+____________________ test_P18_changed_value[stop.height_z] ____________________
+
+params = {'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}
+key = 'stop.height_z', want = 322.84, status = 'DERIVED'
+
+    @pytest.mark.parametrize("key,want,status", CHANGED, ids=[k for k, _, _ in CHANGED])
+    def test_P18_changed_value(params, key, want, status):
+        lf = common.leaf(params, key)
+        ok = lf["status"] == status and str(lf["source"]).strip() != ""
+        if want is not None:
+            ok = ok and (lf["value"] == pytest.approx(want))
+>       assert ok, (key, lf["value"], lf["status"])
+E       AssertionError: ('stop.height_z', 184.84, 'DERIVED')
+E       assert False
+
+tests\test_params_bom.py:692: AssertionError
+___________________ test_P18_changed_value[icd.stop_height] ___________________
+
+params = {'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}
+key = 'icd.stop_height', want = 322.84, status = 'DERIVED'
+
+    @pytest.mark.parametrize("key,want,status", CHANGED, ids=[k for k, _, _ in CHANGED])
+    def test_P18_changed_value(params, key, want, status):
+        lf = common.leaf(params, key)
+        ok = lf["status"] == status and str(lf["source"]).strip() != ""
+        if want is not None:
+            ok = ok and (lf["value"] == pytest.approx(want))
+>       assert ok, (key, lf["value"], lf["status"])
+E       AssertionError: ('icd.stop_height', 184.84, 'DERIVED')
+E       assert False
+
+tests\test_params_bom.py:692: AssertionError
+__________________ test_P18_changed_value[stop.height_range] __________________
+
+params = {'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}
+key = 'stop.height_range', want = [322.84, 453.0], status = 'DERIVED'
+
+    @pytest.mark.parametrize("key,want,status", CHANGED, ids=[k for k, _, _ in CHANGED])
+    def test_P18_changed_value(params, key, want, status):
+        lf = common.leaf(params, key)
+        ok = lf["status"] == status and str(lf["source"]).strip() != ""
+        if want is not None:
+            ok = ok and (lf["value"] == pytest.approx(want))
+>       assert ok, (key, lf["value"], lf["status"])
+E       AssertionError: ('stop.height_range', [184.84, 315], 'ASSUMED')
+E       assert False
+
+tests\test_params_bom.py:692: AssertionError
+____________________ test_P18_changed_value[stop.start_z] _____________________
+
+params = {'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}
+key = 'stop.start_z', want = [822.84, 953], status = 'DERIVED'
+
+    @pytest.mark.parametrize("key,want,status", CHANGED, ids=[k for k, _, _ in CHANGED])
+    def test_P18_changed_value(params, key, want, status):
+        lf = common.leaf(params, key)
+        ok = lf["status"] == status and str(lf["source"]).strip() != ""
+        if want is not None:
+            ok = ok and (lf["value"] == pytest.approx(want))
+>       assert ok, (key, lf["value"], lf["status"])
+E       AssertionError: ('stop.start_z', [834.84, 965], 'DERIVED')
+E       assert False
+
+tests\test_params_bom.py:692: AssertionError
+____________________ test_P18_changed_value[upper.park_z] _____________________
+
+params = {'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}
+key = 'upper.park_z', want = 947.84, status = 'DERIVED'
+
+    @pytest.mark.parametrize("key,want,status", CHANGED, ids=[k for k, _, _ in CHANGED])
+    def test_P18_changed_value(params, key, want, status):
+        lf = common.leaf(params, key)
+        ok = lf["status"] == status and str(lf["source"]).strip() != ""
+        if want is not None:
+            ok = ok and (lf["value"] == pytest.approx(want))
+>       assert ok, (key, lf["value"], lf["status"])
+E       AssertionError: ('upper.park_z', 959.84, 'ASSUMED')
+E       assert False
+
+tests\test_params_bom.py:692: AssertionError
+__________________ test_P18_changed_value[upper.park_stroke] __________________
+
+params = {'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}
+key = 'upper.park_stroke', want = 625.0, status = 'DERIVED'
+
+    @pytest.mark.parametrize("key,want,status", CHANGED, ids=[k for k, _, _ in CHANGED])
+    def test_P18_changed_value(params, key, want, status):
+        lf = common.leaf(params, key)
+        ok = lf["status"] == status and str(lf["source"]).strip() != ""
+        if want is not None:
+            ok = ok and (lf["value"] == pytest.approx(want))
+>       assert ok, (key, lf["value"], lf["status"])
+E       AssertionError: ('upper.park_stroke', 775.0, 'DERIVED')
+E       assert False
+
+tests\test_params_bom.py:692: AssertionError
+_________________ test_P15_key_present[base.plate_thickness] __________________
+
+params = {'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}
+key = 'base.plate_thickness', want = 0.0, status = 'DECLARED'
+
+    @pytest.mark.parametrize("key,want,status", NEW_P15, ids=[k for k, _, _ in NEW_P15])
+    def test_P15_key_present(params, key, want, status):
+>       assert _problem(params, key, want, status) is None
+E       assert "base.plate_thickness: status 'ASSUMED', want 'DECLARED'" is None
+E        +  where "base.plate_thickness: status 'ASSUMED', want 'DECLARED'" = _problem({'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}, 'base.plate_thickness', 0.0, 'DECLARED')
+
+tests\test_params_bom.py:639: AssertionError
+___________________ test_P15_key_present[bolt_down.method] ____________________
+
+params = {'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}
+key = 'bolt_down.method'
+want = 'free-standing: the jig rests on the floor under its own weight (base.floor_contact); no floor anchors'
+status = 'DECLARED'
+
+    @pytest.mark.parametrize("key,want,status", NEW_P15, ids=[k for k, _, _ in NEW_P15])
+    def test_P15_key_present(params, key, want, status):
+>       assert _problem(params, key, want, status) is None
+E       assert "bolt_down.method: status 'ASSUMED', want 'DECLARED'" is None
+E        +  where "bolt_down.method: status 'ASSUMED', want 'DECLARED'" = _problem({'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}, 'bolt_down.method', 'free-standing: the jig rests on the floor under its own weight (base.floor_contact); no floor anchors', 'DECLARED')
+
+tests\test_params_bom.py:639: AssertionError
+____________________ test_P15_key_present[bolt_down.count] ____________________
+
+params = {'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}
+key = 'bolt_down.count', want = 0, status = 'DECLARED'
+
+    @pytest.mark.parametrize("key,want,status", NEW_P15, ids=[k for k, _, _ in NEW_P15])
+    def test_P15_key_present(params, key, want, status):
+>       assert _problem(params, key, want, status) is None
+E       assert "bolt_down.count: status 'ASSUMED', want 'DECLARED'" is None
+E        +  where "bolt_down.count: status 'ASSUMED', want 'DECLARED'" = _problem({'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}, 'bolt_down.count', 0, 'DECLARED')
+
+tests\test_params_bom.py:639: AssertionError
+_________________ test_P17_key_present[stop.collar_top_z_min] _________________
+
+params = {'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}
+key = 'stop.collar_top_z_min', want = 140.75, status = 'DERIVED'
+
+    @pytest.mark.parametrize("key,want,status", NEW_P17, ids=[k for k, _, _ in NEW_P17])
+    def test_P17_key_present(params, key, want, status):
+>       assert _problem(params, key, want, status) is None
+E       AssertionError: assert 'stop.collar_top_z_min: value 152.75, want 140.75' is None
+E        +  where 'stop.collar_top_z_min: value 152.75, want 140.75' = _problem({'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}, 'stop.collar_top_z_min', 140.75, 'DERIVED')
+
+tests\test_params_bom.py:664: AssertionError
+___________________ test_P10_stop_ownership_upper_assembly ____________________
+
+params = {'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}
+root = WindowsPath('D:/Unleashed Robotics/cutjig')
+
+    def test_P10_stop_ownership_upper_assembly(params, root):
+        assert common.get(params, "stop.owner") == "upper assembly"
+        assert not _has(params, "stop.hard_stop_gap") and not _has(params, "stop.nut_top_z")
+        assert common.get(params, "holder.stroke_gap_R") == pytest.approx(13.126)
+        assert common.get(params, "holder.stroke_gap_min_K") == pytest.approx(1.5)
+        ms = common.get(params, "upper.metal_stop")  # the metal stop is in the upper-assembly interface
+>       assert "metal" in ms and "three pads" in ms and f"{common.get(params, 'stop.rated_load'):.2f}" in ms  # Step 8.3 (R2-16a)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ('metal' in 'metal descent stop, owned by the upper assembly, rated 1000 N axial; the nut is never a stop' and 'three pads' in 'metal descent stop, owned by the upper assembly, rated 1000 N axial; the nut is never a stop')
+
+tests\test_params_bom.py:431: AssertionError
+__________________ test_P18_stop_height_is_park_minus_stroke __________________
+
+params = {'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}
+
+    def test_P18_stop_height_is_park_minus_stroke(params):
+        """Step 8.3 (replaces test_P18_stop_height_is_collar_top_plus_g_stop): Quinn 12.3 sets the capture-end tip
+        stop.height_z = upper.park_z - guide.stroke; g_stop stays a lower bound over the collar top."""
+        g = lambda k: common.get(params, k)
+>       assert g("stop.height_z") == pytest.approx(g("upper.park_z") - g("guide.stroke"), abs=0.01)
+                                                                       ^^^^^^^^^^^^^^^^^
+
+tests\test_params_bom.py:715: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_params_bom.py:714: in <lambda>
+    g = lambda k: common.get(params, k)
+                  ^^^^^^^^^^^^^^^^^^^^^
+build_parts\common.py:70: in get
+    return leaf(params, key)["value"]
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+params = {'meta': {'units': {'value': 'mm', 'unit': '', 'source': 'gameplan Design Notes 4', 'status': 'DECLARED'}, 'seed_date'...xceeds travel_max, ceiling holds (research/quinn/cr_scratch/step2_system_concept.md)', 'status': 'DERIVED'}, ...}, ...}
+key = 'guide.stroke'
+
+    def leaf(params, key):
+        node = params
+        for part in key.split("."):
+            if not isinstance(node, dict) or part not in node:
+>               raise KeyError(key)
+E               KeyError: 'guide.stroke'
+
+build_parts\common.py:62: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_params_bom.py::test_P10_icd_frozen_keys_exist_with_source_and_status
+FAILED tests/test_params_bom.py::test_P18_changed_value[stop.collar_top_z] - ...
+FAILED tests/test_params_bom.py::test_P18_changed_value[stop.height_z] - Asse...
+FAILED tests/test_params_bom.py::test_P18_changed_value[icd.stop_height] - As...
+FAILED tests/test_params_bom.py::test_P18_changed_value[stop.height_range] - ...
+FAILED tests/test_params_bom.py::test_P18_changed_value[stop.start_z] - Asser...
+FAILED tests/test_params_bom.py::test_P18_changed_value[upper.park_z] - Asser...
+FAILED tests/test_params_bom.py::test_P18_changed_value[upper.park_stroke] - ...
+FAILED tests/test_params_bom.py::test_P15_key_present[base.plate_thickness]
+FAILED tests/test_params_bom.py::test_P15_key_present[bolt_down.method] - ass...
+FAILED tests/test_params_bom.py::test_P15_key_present[bolt_down.count] - asse...
+FAILED tests/test_params_bom.py::test_P17_key_present[stop.collar_top_z_min]
+FAILED tests/test_params_bom.py::test_P10_stop_ownership_upper_assembly - Ass...
+FAILED tests/test_params_bom.py::test_P18_stop_height_is_park_minus_stroke - ...
+14 failed, 28 passed in 18.82s
