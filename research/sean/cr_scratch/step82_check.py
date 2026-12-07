@@ -4,8 +4,10 @@
       D82-1  every Step 2 record row (section 1, by ID) has one disposition row in section 6 "12.4 dispositions":
              KEPT; REPLACED (cites 12.3 or 12.4 and a Quinn key that resolves in proposed_overlay_12.3.yaml or
              proposed_overlay_12.4.yaml, or a research/quinn/ file with a quoted string found in it); MOVED (Owner and
-             Step 8.1 to 8.8); RETIRED (a Design Note that exists in the gameplan). A KEPT row that names an owner
+             Step 8.1 to 8.8); RETIRED (a Design Note that exists in the gameplan). Any row that names an owner
              carries a Step 8.x due (no Step 3 or Step 4 due survives).
+      D82-4  (fix pass, Systems Engineer review section 2) section 6 has an "Interfaces" table with one row per gap
+             G-1 to G-7, each with an owner and a Step 8.1 to 8.8.
       D82-2  no row cites W 82.51 kg or a value the W restatement changed without the restated value beside it:
              for each section 1 and section 4 row, every accepted value of the restatement table
              (step8.2_engineer_w_restatement.md section 2, read at run time) it cites must have the restated value in the
@@ -207,12 +209,38 @@ def d82_1(rec_text, gp_text, okeys=None):
             for x in n:
                 if x not in dns:
                     issues.append(f"{rid}: RETIRED cites Design Note {x}, not in the gameplan")
-        if disp == "KEPT" and owner and not STEP8.search(step):
-            issues.append(f"{rid}: KEPT with owner '{owner}' and no Step 8.x due (step '{step}')")
+        if owner and not STEP8.search(step):   # fix pass (SE FIX 4): every disposition, not KEPT only
+            issues.append(f"{rid}: {disp} with owner '{owner[:50]}' and no Step 8.x due (step '{step}')")
         if re.search(r"\bStep\s+(?:3|4a|4b|4c|5|6|7)\b", step):
             issues.append(f"{rid}: due '{step}' names a superseded step")
     return {"id": "D82-1", "result": "fail" if issues else "pass", "issues": issues, "counts": counts,
             "rows": len(s1)}
+
+
+# ---------------------------------------------------------------- D82-4
+
+GAPS = [f"G-{i}" for i in range(1, 8)]
+
+
+def d82_4(rec_text):
+    sec = sections(rec_text).get("6") or []
+    rows = None
+    for hdr, rs in tables(sec):
+        if hdr[:1] == ["Gap"] and "Owner" in hdr and "Step" in hdr:
+            rows = {r[0]: dict(zip(hdr, r + [""] * len(hdr))) for r in rs}
+    if rows is None:
+        return {"id": "D82-4", "result": "fail", "issues": ["section 6 has no Interfaces table (| Gap | ... | Owner | Step |)"]}
+    issues = []
+    for g in GAPS:
+        r = rows.get(g)
+        if r is None:
+            issues.append(f"{g}: no interface row")
+            continue
+        if not r["Owner"]:
+            issues.append(f"{g}: no owner")
+        if not STEP8.search(r["Step"]):
+            issues.append(f"{g}: no Step 8.1 to 8.8 (step '{r['Step']}')")
+    return {"id": "D82-4", "result": "fail" if issues else "pass", "issues": issues, "rows": len(rows)}
 
 
 # ---------------------------------------------------------------- D82-2
@@ -376,7 +404,7 @@ def run(record, gameplan, apply=None):
     if apply:
         gp_text, ai, n = apply_lines(gp_text, Path(apply).read_text(encoding="utf-8"))
         extra = {"apply_items": n, "apply_issues": ai}
-    res = [d82_1(rec_text, gp_text), d82_2(rec_text, rs_text), d82_3(gp_text)]
+    res = [d82_1(rec_text, gp_text), d82_2(rec_text, rs_text), d82_3(gp_text), d82_4(rec_text)]
     if apply:
         res.append({"id": "APPLY", "result": "fail" if extra["apply_issues"] else "pass",
                     "issues": extra["apply_issues"], "items": extra["apply_items"]})
@@ -388,6 +416,19 @@ def _mut_row6(rec_text, rid, fn):
     for line in rec_text.splitlines():
         c = cells(line) if line.strip().startswith("|") else None
         if c and c[0] == rid and len(c) == len(SEC6_HEADER):
+            c = fn(c)
+            if c is None:
+                continue
+            line = "| " + " | ".join(c) + " |"
+        out.append(line)
+    return "\n".join(out) + "\n"
+
+
+def _mut_gap(rec_text, gid, fn):
+    out = []
+    for line in rec_text.splitlines():
+        c = cells(line) if line.strip().startswith("|") else None
+        if c and c[0] == gid:
             c = fn(c)
             if c is None:
                 continue
@@ -431,6 +472,12 @@ def controls(record, gameplan, apply):
         ("D82-1-B4 RETIRED note planted", "B",
          lambda: d82_1(_mut_row6(rec, first["RETIRED"], lambda c: c[:3] + ["Design Note 99"] + c[4:]), gp, ok),
          "Design Note 99"),
+        ("D82-1-B5 RETIRED owner without step", "B",
+         lambda: d82_1(_mut_row6(rec, first["RETIRED"], lambda c: c[:4] + ["Sean (planted)", ""] + c[6:]), gp, ok),
+         "RETIRED with owner"),
+        ("D82-4-Z", "Z", lambda: d82_4(rec), None),
+        ("D82-4-B1 gap row dropped", "B", lambda: d82_4(_mut_gap(rec, "G-5", lambda c: None)), "G-5: no interface row"),
+        ("D82-4-B2 gap step blank", "B", lambda: d82_4(_mut_gap(rec, "G-7", lambda c: c[:-1] + [""])), "G-7: no Step"),
         ("D82-2-Z", "Z", lambda: d82_2(rec, rs), None),
         ("D82-2-B1 restated value removed", "B",
          lambda: d82_2(_mut_row6(rec, cited, lambda c: [x.replace("1852.90", "") for x in c]), rs), "1852.90"),

@@ -499,3 +499,56 @@ New:
 | 8.2 | 2026-12-07 | W restatement input (`step8.2_engineer_w_restatement.md`, report only): W 63.67 kg on 12.4 with Design Note 55 rulings (Quinn's model as drawn 65.07), down 18.84 from 82.51; race ratio 0.878 (was 0.986); N5 1852.90 N; flips: a 0.45 N m class passes the capture lift at 96.9 percent (2.38 kg margin), full current frees a 300 N bind to mu 0.222 (was 0.174), homing at 0.45 not ruled out by mass (R2-1 not reopened). Quinn batch 7 drafted (`step1_quinn_batch7.md`, B7-1 rails, B7-2 one-block estimate, B7-3 N8/N9, B7-5 'segments'; B7-4 dropped), held for Sean to send. |
 | 8.2 | 2026-12-07 | Engineer freeze and restatement (`step8.2_engineer_freeze.md`): S1 r16 (and its mass report), S2 r16, S3 r14, S4 r8, S6 r7 `superseded_by` "Quinn 12.4 layout (Design Note 55 (2))"; --stale 5 records to 0, exit 0; S5 r2 retires unaccepted (wip/ only). step82_check.py D82-1 to D82-3 red 52 / 63 / 32 issues, green after section 6 and these lines. step2_lift_decision.md section 6: 51 rows, KEPT 18, REPLACED 4, MOVED 24, RETIRED 5. step2_check.py frozen-set branch: X2-1, 2, 4, 5 (frozen), 6 pass; X2-3 retired. |
 ```
+
+## 7 Fix pass (Systems Engineer FIX 1 to 12)
+
+Source: research/sean/cr_scratch/step8.2_systems_engineer_review.md. The orchestrator applied the review's ten gameplan items before this pass, and they are not re-applied here. Pre-pass copies are in `D:/Unleashed Robotics/_scratch/cutjig/open4/e82/`: step2_lift_decision_r1.md and step82_check_r1.py. Logs are in `logs/fix_*.log`.
+
+| FIX | Outcome | Where |
+|---|---|---|
+| 1 R2-18d | Closed. Now REPLACED: push rod, pucks and push-pop stay retired; the taller-collet alternate is reversed (Quinn receiver note item 4, Q5). Key cell placeholders.md "Sean (receiver / collet redesign, Design Notes 28)", which resolves (MEASURED). Owner Sean, Step 8.5 | 6.1 |
+| 2 R2-13 core axial | Closed. Last cell: the core's axial reaction at N5 (collet grip or seat; was carrier annulus 12.91 MPa) is checked at 8.5 against the core's compressive strength. The Open Questions N5 clause is the orchestrator's (gameplan item set) | 6.1 |
+| 3 stall-down loop | Closed. R2-13 effect names the pad M6 T-nuts, node wedges, arms A and B, feet, and 160.6 / 117.3 N m at the node face (DERIVED by the Systems Engineer). Owner: stand, pad T-nut joint and node wedges rated to N5. R2-16m adds the node wedges. The Steps row 8.5 edit is the orchestrator's | 6.1, 6.3 G-1 |
+| 4 R2-1 owners | Closed. R2-1 owner: top stop and top-guide block rated to 409.44 N per screw, 1228.32 N for three; controller I/O list. Step 8.6. R2-11 stays RETIRED, and its owner cell points at R2-1 for the lamp output. Check change: D82-1 now requires a Step 8.x on any row with an owner, not only KEPT rows. Red first: the planted B (RETIRED R2-17e with owner and no step) passes under the r1 rule and fails under the new rule (logs/fix_owner_rule_red.log, MEASURED). Standing control D82-1-B5 | 6.1; step82_check.py |
+| 5 R2-4 | Closed. Key cell adds 12.3 `guide.stab_block_count` 2, set to 1 at 8.3 per Quinn handoff note item 6 and Design Note 55 (4), with the 0.109 against 0.143 estimate (B7-2, N18). Effect cites `guide.lift_block_count` 1 and Design Note 55 (4). Owner adds rail mounting to coaxiality allocations [2] 0.283 and [3] 0.15. R2-16j adds the printed top brackets | 6.1 |
+| 6 R2-6a, R2-15e | Closed. R2-6a: drawn bar 831.56 (`jackscrew.length` 820.56 source). R2-15e: hook height re-derived at 8.3 from the 12.4 keys (datum +21.05 z_S, 12.3 stack -12 z_A, travel 625) | 6.1 |
+| 7 due dates | Closed in section 6: R2-7a Step 8.4 (model, holding torque, body length; curve may follow at 8.6). The Q8, DN23-a and N6 rows are the orchestrator's, already applied | 6.1 |
+| 8 write-back | Returned to the orchestrator: Steps rows 8.3, 8.5 and 8.6 are gameplan lines, already applied. Section 6 needs no edit; G-4 names the coaxiality write-back | 6.3 G-4 |
+| 9 N17 to N19 | Returned to the orchestrator: Open Questions rows, already applied. D82-3 reads them: 36 rows, 20 ANSWERED, 16 OWNED (MEASURED) | gameplan |
+| 10 8.3 entry condition | Returned to the orchestrator: Steps row 8.3, already applied | gameplan |
+| 11 load and unload sequence | Returned to the orchestrator: Steps row 8.7, already applied. Section 6.3 G-6 owns it (Sean, 8.7) | 6.3 G-6 |
+| 12 record keeping | (a) duplicate Progress Log line: returned to the orchestrator, already applied (`grep -c` gives 1, MEASURED). (b) The coverage gap (D82-1 reads R2 rows only; Design Note 54 items and hold-list lines are checked by hand) is not closed by a check in this pass. The Systems Engineer found all of them owned. The Steps row 8.2 status records it (below) | gameplan |
+| G-1 to G-7 | Closed. Section 6.3 table, one row per gap with owner and Step 8.x: G-1, G-2 Step 8.5; G-3, G-4, G-7 Step 8.6; G-5, G-6 Step 8.7. New check D82-4: an Interfaces table holds G-1 to G-7, each with an owner and Step 8.1 to 8.8. Red first on the r1 record: "section 6 has no Interfaces table" (logs/fix_red.log, MEASURED). Controls D82-4-Z, B1 (G-5 dropped), B2 (G-7 step blank) | 6.3; step82_check.py |
+
+Runs (MEASURED):
+
+| Run | Result |
+|---|---|
+| step82_check.py before the section 6 edits, new checks in place | exit 1; D82-1, D82-2, D82-3 pass; D82-4 fail (1 issue: no Interfaces table) |
+| step82_check.py after the edits, live gameplan | exit 0; D82-1 51 rows (KEPT 17, REPLACED 5, MOVED 24, RETIRED 5); D82-2 37 pairs, 62 citations; D82-3 36 rows (20 ANSWERED, 16 OWNED); D82-4 7 rows |
+| step82_check.py --controls | 16 / 16 match (new: D82-1-B5, D82-4-Z, D82-4-B1, D82-4-B2) |
+| step2_check.py | exit 0; X2-1, X2-2, X2-4, X2-5, X2-6 pass; X2-3 retired; 29.8 s |
+
+## 8 Gameplan lines to change
+
+Fix pass, against the current gameplan. Each Old occurs once (APPLY pass, MEASURED).
+
+1. Steps row 8.2, Status cell (fragment).
+Old:
+```
+section 6 fixes and Sean confirmation pending |
+```
+New:
+```
+fix pass 2026-12-07 (step8.2_engineer_freeze.md section 7): FIX 1 to 7 and G-1 to G-7 applied to step2_lift_decision.md section 6 (6.1, new 6.3); step82_check.py adds D82-4 (interfaces) and the owner-needs-Step-8 rule on every disposition, each red-first; step82_check.py exit 0 (KEPT 17, REPLACED 5, MOVED 24, RETIRED 5; Open Questions 20 ANSWERED, 16 OWNED; G-1 to G-7 owned), controls 16/16; step2_check.py exit 0 (X2-3 retired). Design Note 54 items and hold-list lines stay hand-checked (no script). Sean confirmation pending |
+```
+
+2. Progress Log, 8.2 freeze line (fragment).
+Old:
+```
+step2_lift_decision.md section 6: 51 rows, KEPT 18, REPLACED 4, MOVED 24, RETIRED 5.
+```
+New:
+```
+step2_lift_decision.md section 6: 51 rows, KEPT 18, REPLACED 4, MOVED 24, RETIRED 5 (after the Systems Engineer fix pass: KEPT 17, REPLACED 5; section 6.3 interfaces G-1 to G-7 owned; step82_check.py D82-4 added).
+```
