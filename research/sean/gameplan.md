@@ -1,5 +1,28 @@
 # Cut Jig Configuration and 2D Sketch Gameplan (sean)
 
+## Notes from Quinn, 2026-12-07: Step 12.4 handoff and detailed design (read first; overrides anything below it touches)
+
+Written into this file by Quinn's session on Quinn's authority (DECLARED). Source: research/quinn/gameplan.md Steps 12.3 and 12.4 (closed 2026-12-07), `research/quinn/cr_scratch/step12.4_manager_close.md` section 4.
+
+1. **You own the detailed design of the jig.** Quinn's 12.3 and 12.4 model is a layout: it fixes the configuration, the main dimensions and the load paths. Everything below that level is yours: part drawings, fastener and insert callouts, printed-part detailing (ribs, wall thickness, hole sizes, print setup), cut lists, the BOM and assembly order. Where the model gives a size, treat it as an envelope to design inside; where you find a better detail, change it and tell Quinn.
+2. **Package.** `research/quinn/sketch3d/Step12.4_3D_Handoff.docx` and one FreeCAD file, `research/quinn/sketch3d/out/jig3d_start.FCStd` (start pose).
+3. **Fixed by Quinn (do not reopen without him).**
+   - Columns at radius 290; tie ring outer radius 326.
+   - HGR15 rails on the inboard face of each column, two rail runs per column; jack screws inboard of the rails.
+   - Travel 625 mm, capture 500 mm.
+   - Printed CF-PC brackets on both rings (drill ring to lift carriage, stabilizer to stabilizer carriage).
+   - Free-standing jig: no floor anchors. Base is the 8020 30-6060 star (member C 559.96 through the axis, A and B 377.68 mitred) with printed CF-PC node wedges and foot gussets, bolted to a loose 3/4 in plywood sheet, 3 ft x 3 ft, turned 15 deg; drilling template in DOCX section 4.1.
+   - Frame stiffness is accepted and closed. Do not rerun it.
+4. **Yours to resolve.**
+   - Receiver and collet: re-seat them on the stand node pad on member C. The model's receiver placeholder overlaps the base arms and node wedges. See the 2026-12-07 receiver and collets note below.
+   - Drill ring at the rails: keep the ring outer edge within radius 235 at the three rail positions (10 mm clear of the rail face at 245).
+   - Ring link holes: M8 tapped blind from the ring underside, lock nut under the ring.
+   - Load-cell box: it has no seat after the base change; place it.
+   - The 63 keys listed as yours in the DOCX (`## Sean-owned changes` in `research/quinn/cr_scratch/step12.4_engineer_layout.md`).
+   - Carried from 12.2: S3 flange pocket, washer seat 0.172, holder/receiver gap 0.125 against 0.2.
+5. **Spare extrusion (the BOM promised in the receiver note).** 30 x 30 mm, single T-slot per face: 1 x 600 mm and 5 x 455 mm. Use it for the stand cross members or anywhere else it fits.
+6. **Rail hardware.** The model uses 6 HGR15 rail runs (cut from the 4 kit rails) and 9 HGH15CA blocks; the kits hold 8 blocks. One more block is needed.
+
 ## Notes from Quinn, 2026-12-07: receiver and collets (read first; overrides anything below it touches)
 
 Written into this file by Quinn's session on Quinn's authority (DECLARED). Source: research/quinn/gameplan.md Design Notes 28.
