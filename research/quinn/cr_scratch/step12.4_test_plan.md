@@ -9,9 +9,9 @@ Suite `research/quinn/sketch3d/test_sketch3d.py`. Expected values: params + prop
 | T12.4-2 | One live `top_bracket_<x>` and `bottom_bracket_<x>` per rail; declared C to ring (`ring`/`ring_ear_<x>`; `stabilizer_ring`) and carriage, C ok at every pose; 12 R1 drop-bracket ids and `delete:` ids absent, reason `superseded, Detail 12.4 R2` | `drop_top_bracket` (c) |
 | T12.4-3 | Six brackets `printed: true`; printed rows: `obb` edges <= 300; `material`, `print_orientation` name 12.4 keys with values | `print_301` |
 | T12.4-4 | Travel line; tip park - capture_end = TRAVEL = `guide.stroke`; start - capture_end = capture; `stop.height_z` = `upper.park_z` - `guide.stroke`; limit pair clearance = declared g_min or rail-end gap = `guide.rail_end_margin`; `descent_stop*` tops = ring bottom at capture_end. 650 reported | `capture_shift` +1 mm |
-| T12.4-5 | `inboard`: STACK parts sharing z with the rail: s_max + 10 <= rail s_min; `side_face`: reason and T12.4-1 clean | `screw_shift` +30 s |
+| T12.4-5 | `inboard`: (s, t) footprint, G1; `side_face`: reason and T12.4-1 clean | `screw_shift` +30 s |
 | T12.4-6 | Changed 12.4 keys (frame_upper., ring., jackscrew., descent., base., guide.) vs params + proposed + 12.3 = `## Sean-owned changes` keys | `unlisted_key` (ring.*) |
-| T12.4-7 | Leaves tagged; required keys; exprs and downstream exprs re-evaluate (1 %); path exprs read `printed.E_xy`/`E_z`, match the R2 table; stabilizer path >= `stabilizer.stiffness_min`; ring path >= `stabilizer.stiffness_min_ring` if present, else `stabilizer.stiffness_min`; acceptance line consistent | `overlay_stale` (modulus x2); `ring_min_fallback` (both rulings) |
+| T12.4-7 | Leaves tagged; required keys; exprs and downstream exprs re-evaluate (1 %); path exprs read `printed.E_xy`/`E_z`, match the R2 table; both paths >= `stabilizer.stiffness_min` (G1); acceptance line consistent | `overlay_stale` (modulus x2) |
 | T12.4-8 | `link.form` in 12.4 overlay; kept: tension only, stabilizer top to ring underside; dropped: all in `delete:` | `drop_link` (210) |
 | T12.4-9 | T3D-0 to -5 green; manifest 12.4 fields; `out_r1/` = out/ at 08a1b2c; `## Changes from R1`; placeholders; DOCX newer than manifest | five build controls, carriage_off_rail, carriage_volume |
 | T12.4-10 | Angles bear on the spigot (x overlap > `angle_thickness`, top on spigot bottom) iff `receiver_seat.angle_leg_side` inboard; variant stage satisfies the other side | `flip_leg_side` |
@@ -37,13 +37,29 @@ Scratch probe (synthetic 12.4 layer at R 285, 3b key names, six brackets): bases
 2. `obb` (`optimalBoundingBox` edges) is a new solids field.
 3. The travel line gains `` against `<id>` at `<pose>` ``. The limit pair needs a declared G g_min; the R1 pair `descent_arm_c / rail_c` has none.
 4. Prefixes guide. and jackscrew. make every re-set stiffness term and `jackscrew.placement` Sean-owned rows.
-5. Requirement split (3b): T12.4-7 passes under either 3g ruling; acceptance carries `, ring <k_min> N/um` iff the split key exists.
+5. Requirement split (3b): closed by G1.
 6. `bracket_guide` and `bracket_anchor` bolt to the inboard face; the rail z span must clear them (3a).
 7. Outboard seat legs: the vertical leg (|x| 79 to 82) still meets the spigot rim at z_S 48; the check reads it as no bearing.
 
 Word count (script, interface table excluded): 775.
 
 SIGNED, The Software Engineer, 2026-12-06. Collected 70, red 33, green 37.
+
+## Amendment G1 (2026-12-07, 3g rulings)
+- Capture max 500 (human). Numbers come from the layout and build files at test time. The 650 gate on a `guide.stroke`-limited TRAVEL line is retired; `TRAVEL_TARGET` removed.
+- T12.4-7: one requirement. Both paths gate on `stabilizer.stiffness_min`. An acceptance line carrying `, ring <k>` fails. `RING_MIN_SPLIT` and `test_control_ring_min_fallback` removed.
+- T12.4-5: (s, t) footprint. A STACK part that shares z with a rail run of its column must clear that run's col_box rectangle by >= 10, and each carriage on the run it shares z with. Gap = max(s-gap, t-gap). Load-cell parts at gaps 10.0 and 22.85 pass. Control `screw_shift` unchanged.
+- Two runs per column. `rail_runs()`: the rail ids per column from live design rows of role `rail`. `carriage_map()`: carriage -> (field `rail`, blocks). Lift `carriage_<x>` with no row rides `rail_<x>`, `guide.lift_block_count` blocks; stab carriage `guide.stab_block_count`.
+  - T12.3-4 rails_carriages: rail set and per-run length key (`guide.rail_length*` in the row's keys); carriages checked on their own run. One stab_carriage per column (new_solids).
+  - carriage_volume: block count x `block_n_vol()` per carriage on its rail.
+  - T12.4-2 `bracket_spec`: bottom bracket to the column's stab carriage.
+  - T12.4-1: every run on the inboard face.
+  - T12.4-4 limit pair: carriage / rail pairs from `carriage_map()`.
+- Controls re-based: `carriage_off_rail` and `carriage_volume` on column a's stab carriage and its run; `rail_side_face` must fire on rail_b alone.
+- R1 build: collected 69, red 31, green 38. Red set as signed, less `ring_min_fallback`; `capture_shift` is green now that the layout file exists.
+- Probe: candidate R2 overlay and design rows staged as the 12.4 layer, with synthetic two-run solids at R 290. All bases clean except T12.4-7 (no acceptance line yet). `carriage_off_rail`, `carriage_volume`, `rail_side_face`, `drop_top_bracket`, `screw_shift` and `overlay_stale` fire. A lower run moved off the face fires. A load-cell part at t-gap 9.9 fires. A ring path below `stabilizer.stiffness_min` fires, with or without the split key.
+
+SIGNED G1, The Software Engineer, 2026-12-07.
 
 ## Interface (12.4 build)
 | Item | Contract |
@@ -54,13 +70,13 @@ SIGNED, The Software Engineer, 2026-12-06. Collected 70, red 33, green 37.
 | Roles | `rail`, `carriage` (lift), `stab_carriage` (field `rail`, one per rail), `top_bracket`, `bottom_bracket`, `link`, `receiver_seat`, `other`; `bracket` only on deleted rows. Ids `top_bracket_<x>`, `bottom_bracket_<x>`. Neighbours: top C to `ring` or `ring_ear_<x>` and `carriage_<x>`; bottom C to `stabilizer_ring` and its stab_carriage. |
 | Printed rows | `printed: true`, `material: printed.material`, `print_orientation: <12.4 overlay key with a value>` (`printed.orientation` from 3b, or a per-bracket key the Engineer adds). Solid field `obb: [e1, e2, e3]` mm. |
 | Printed keys (Systems Engineer, `printed_keys.yaml` top block copied into the 12.4 overlay; alternates stay under `candidates:` in printed_keys.yaml) | Required, names as `research/quinn/cr_scratch/step12.4_systems/printed_keys.yaml`: `printed.material`, `printed.orientation`, `printed.E_xy`, `printed.E_z` (MPa), `printed.creep_factor`, `printed.k_rot_flange_oop`, `printed.k_rot_flange_twist`, `printed.k_rot_insert`, `printed.k_rot_through` (N mm/rad), `printed.design_temperature` (C). Optional, carried as given: `printed.yield_xy`, `yield_z`, `hdt`, `load_duration_factor`, `k_rot_flange_twist_2blk`, `preload_loss_day`, `preload_loss_month`, `flange_thickness`. The expr parser accepts the upper-case `E_xy`, `E_z`. |
-| Other 12.4 keys | `jackscrew.placement` (`inboard` or `side_face`), `jackscrew.placement_reason`, `receiver_seat.angle_leg_side` (`inboard` or `outboard`), `link.form` restated, `guide.stiffness_ring_frame` and `guide.stiffness_stabilizer_frame` re-set as exprs reading a printed modulus, `guide.lift_block_count` (1 if absent), `stabilizer.stiffness_min_ring` only if the 3g gate splits the requirement (3b proposal). Required in the merged layer: `guide.rail_length`, `guide.stroke`, `stabilizer.stiffness_min`. |
+| Other 12.4 keys | `jackscrew.placement` (`inboard` or `side_face`), `jackscrew.placement_reason`, `receiver_seat.angle_leg_side` (`inboard` or `outboard`), `link.form` restated, `guide.stiffness_ring_frame` and `guide.stiffness_stabilizer_frame` re-set as exprs reading a printed modulus, `guide.lift_block_count` (1 if absent); no `stabilizer.stiffness_min_ring` (G1). Required in the merged layer: `guide.rail_length`, `guide.stroke`, `stabilizer.stiffness_min`. |
 | `col_box` | On every solid whose id ends `_a`, `_b`, `_c`: `{col, theta, s: [min, max], t: [min, max]}`, theta = `jackscrew.angle[{b: 0, a: 1, c: 2}]`, from the shape's BoundBox after rotation by -theta about Z. |
 | Manifest | `overlay_12_4: {path, sha256, keys_changed}` (keys whose value differs from or is absent in params + proposed + 12.3 overlay); `design_12_4: {path, sha256}`; 12.3 fields kept; `unique_id_count` = 218 + design-only ids of the merged files. |
 | Baseline | `out_r1/` = `out/` at 08a1b2c (Engineer copies before the rebuild). |
 | `step12.4_engineer_layout.md` | `## Sean-owned changes` `\| Key \| Was \| Now \| Effect \| Owner \|`, Key backticked. `## Travel (R2)`: `` TRAVEL <mm> mm, capture <mm> mm, limited by `<id>` against `<id>` at `<pose>` ``. `## Frame-path stiffness (R2)`: R1 columns, Path `ring-to-frame` / `stabilizer-to-frame`, number first. `## Requirement and acceptance`: `` ACCEPTED (human, YYYY-MM-DD): ring-to-frame <k> N/um, stabilizer-to-frame <k> N/um, drift <u> um at the roller plane; requirement <k_min> N/um[, ring <k_min> N/um]; material `<printed.material>` ``. |
 | `clash_report.md` | `## Changes from R1` `\| Poses \| Pair \| Change \| R1 \| Rebuild \| Note \|` (12.3 rules). |
 | Seat variant | `out/controls/seat_leg_variant/`: `control.json` target `{key: receiver_seat.angle_leg_side, value: <other>}`, `solids_capture_end.json`, `clash_capture_end.json`. |
-| Controls | Build: move_part, push_c, drop_row, shift_band, keys_read. In-test: the ten above plus the 12.3 in-test controls. |
+| Controls | Build: move_part, push_c, drop_row, shift_band, keys_read. In-test: the nine above (G1) plus the 12.3 in-test controls. |
 | DOCX | `research/quinn/sketch3d/Step12.4_3D_Handoff.docx`, mtime after `out/manifest.json`. |
 | ECHO heights | Unchanged: run-7 value - `base.plate_thickness` (1975.40, 2035.40, 2085.40, 2029.25, 2034.25). R2-6 moves radii, not heights. If `frame_upper.top_tie_z` changes, T3D-4 fires with that key named and is amended then. |

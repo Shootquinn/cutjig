@@ -102,7 +102,6 @@ ROLES = ("rail", "carriage", "stab_carriage", "top_bracket", "bottom_bracket", "
 RETIRED_ROLES = ("strut", "y_end", "node_bolt", "mid_ring")                     # R1: triangle hanger and PLA Y ends
 R1_ONLY_ROLES = ("bracket",)                    # R2: allowed only on a row in DELETE (the R1 drop brackets)
 STATUSES = ("MEASURED", "DERIVED", "DECLARED", "ASSUMED")
-RAILS = {"rail_a": "carriage_a", "rail_b": "carriage_b", "rail_c": "carriage_c"}   # rail -> its lift ring carriage
 RAIL_KIT = 1200.0                    # Detail 12.3 R1: iMetrx HGR15 kit rail length, DECLARED; a cut rail is shorter
 RAIL_SECTION = (15.0, 15.0)          # Detail 12.3 R1 listing: rail 15 x 15 (guide.rail_width, guide.rail_height)
 K_PATHS = {"ring-to-frame": "guide.stiffness_ring_frame", "stabilizer-to-frame": "guide.stiffness_stabilizer_frame"}
@@ -114,7 +113,6 @@ PRINTED_KEYS = ("printed.material", "printed.orientation", "printed.E_xy", "prin
                 "printed.design_temperature")
 PRINTED_MODULI = ("printed.E_xy", "printed.E_z")
 OVL14_REQUIRED = (*PRINTED_KEYS, *K_PATHS.values(), "jackscrew.placement", "receiver_seat.angle_leg_side", "link.form")
-RING_MIN_SPLIT = "stabilizer.stiffness_min_ring"   # 3b split (3g ruling): ring path reads it if present, else stabilizer.stiffness_min
 REL = 0.01
 SEAT_OPTIONS = ("A", "B", "C")
 SEAT_RULED = "B"                     # R-a ruled at the 12.3 gate (human, 2026-12-06)
@@ -1143,10 +1141,6 @@ def key_deps(k, P, seen=None):
     return seen
 
 
-def ring_min_key(P):
-    return RING_MIN_SPLIT if P.has(RING_MIN_SPLIT) else "stabilizer.stiffness_min"
-
-
 def t1247_failures(ovl, hd, ovl14):
     """ovl: merged 12.3 + 12.4 leaves; ovl14: the 12.4 leaves; hd: step12.4_engineer_layout.md text."""
     bad = []
@@ -1180,7 +1174,7 @@ def t1247_failures(ovl, hd, ovl14):
         if v is not None and num(P.get(k)) and not close(v, P.get(k)):
             bad.append(f"{k}: stale under the 12.4 layer (stored {P.get(k)}, expr {v:.6g}); set it in the overlay")
     tab = stiffness_table(hd)
-    mins = {"ring-to-frame": ring_min_key(P), "stabilizer-to-frame": "stabilizer.stiffness_min"}
+    mins = {case: "stabilizer.stiffness_min" for case in K_PATHS}   # G1 (3g): no requirement split
     if tab is None:
         bad.append(f"MISSING '{STIFF_HEAD}' table in {LAYOUT_MD.name}")
     for case, k in K_PATHS.items():
@@ -1208,10 +1202,8 @@ def t1247_failures(ovl, hd, ovl14):
                 bad.append(f"accepted {case} {m.group(g)} vs stated {tab[case]}")
         if not close(float(m.group(5)), P.get("stabilizer.stiffness_min")):
             bad.append(f"accepted requirement {m.group(5)} vs stabilizer.stiffness_min {P.get('stabilizer.stiffness_min')}")
-        if (m.group(6) is not None) != P.has(RING_MIN_SPLIT) or \
-                (m.group(6) is not None and not close(float(m.group(6)), P.get(RING_MIN_SPLIT))):
-            bad.append(f"accepted ring requirement {m.group(6)} vs {RING_MIN_SPLIT} "
-                       f"{P.get(RING_MIN_SPLIT) if P.has(RING_MIN_SPLIT) else 'absent'}")
+        if m.group(6) is not None:
+            bad.append(f"accepted ring requirement {m.group(6)}: 3g ruled one requirement, no split")
         if m.group(7) != str(P.get("printed.material")):
             bad.append(f"accepted material {m.group(7)!r} vs printed.material {P.get('printed.material')!r}")
     return bad
@@ -1241,23 +1233,6 @@ def test_control_overlay_stale():
     base = t1247_failures(ovl, hd, ovl14)
     got = [b for b in t1247_failures({**ovl, mods[0]: leaf}, hd, {**ovl14, mods[0]: leaf}) if b not in base]
     assert any(b.split(":")[0] in down for b in got), f"T12.4-7 did not fire on a stale {mods[0]}: {got}"
-
-
-def test_control_ring_min_fallback():
-    """In-test, both 3g rulings: stabilizer.stiffness_min set 1 % above the stated ring-to-frame k. Without
-    stabilizer.stiffness_min_ring the ring path must fail against stabilizer.stiffness_min (fallback); with the split key
-    set 1 % below the ring k it must not."""
-    ovl, hd, ovl14 = t1247_inputs()
-    tab = stiffness_table(hd) or {}
-    assert tab.get("ring-to-frame") is not None, f"no ring-to-frame row in '{STIFF_HEAD}'"
-    k = tab["ring-to-frame"]
-    smin = {**(ovl.get("stabilizer.stiffness_min") or params().leaves["stabilizer.stiffness_min"]), "value": k * 1.01}
-    split = {**smin, "value": k * 0.99}
-    fall = {x: v for x, v in {**ovl, "stabilizer.stiffness_min": smin}.items() if x != RING_MIN_SPLIT}
-    got = t1247_failures(fall, hd, {x: v for x, v in ovl14.items() if x != RING_MIN_SPLIT})
-    assert any(b.startswith("ring-to-frame") and "< stabilizer.stiffness_min " in b for b in got),         f"T12.4-7 fallback did not gate the ring path on stabilizer.stiffness_min: {got}"
-    got = t1247_failures({**fall, RING_MIN_SPLIT: split}, hd, {**ovl14, RING_MIN_SPLIT: split})
-    assert not [b for b in got if b.startswith("ring-to-frame ")], f"split key ignored: {got}"
 
 
 # ---------------------------------------------------------------- T12.3-4 rebuild (with T3D-0 to T3D-5 above)
@@ -1295,18 +1270,60 @@ def test_t1234_layer_and_baseline():
     assert not bad, f"T12.3-4 layer: {bad[:10]}"
 
 
+def _col(i):
+    """Column letter of an id ending _a, _b or _c, else None."""
+    m = re.search(r"_([abc])$", str(i or ""))
+    return m.group(1) if m else None
+
+
+def rail_runs():
+    """G1: column -> rail ids (live design rows of role rail); R1 one run per column, R2 two (rail_<x>, rail_low_<x>)."""
+    out = {x: [] for x in COLS}
+    for d in design_rows():
+        if d.get("role") == "rail" and d["id"] not in DELETE and _col(d["id"]):
+            out[_col(d["id"])].append(d["id"])
+    return {x: sorted(v) for x, v in out.items()}
+
+
+def rail_len_key(rid):
+    """G1: the rail row's guide.rail_length* key (guide.rail_length upper / R1, guide.rail_length_low lower run)."""
+    row = next((d for d in design_rows() if d["id"] == rid), {})
+    ks = [k for k in row.get("keys") or [] if k.startswith("guide.rail_length")]
+    return ks[0] if len(ks) == 1 else "guide.rail_length"
+
+
 def stab_carriages():
-    """rail id -> stabilizer carriage ids (design rows of role stab_carriage, field rail)."""
-    out = {r: [] for r in RAILS}
+    """column -> stabilizer carriage ids (design rows of role stab_carriage; column from field rail)."""
+    out = {x: [] for x in COLS}
     for d in design_rows():
         if d.get("role") == "stab_carriage" and d["id"] not in DELETE:
-            out.setdefault(d.get("rail"), []).append(d["id"])
+            out.setdefault(_col(d.get("rail")), []).append(d["id"])
+    return out
+
+
+def carriage_map():
+    """G1: carriage id -> (rail id, block count). Design rows of role carriage / stab_carriage with field rail; a lift
+    carriage_<x> with no such row rides rail_<x> (R1). Lift blocks lift_blocks(), stabilizer guide.stab_block_count."""
+    P, out = player(), {}
+    for d in design_rows():
+        if d.get("role") in ("carriage", "stab_carriage") and d["id"] not in DELETE and d.get("rail"):
+            out[d["id"]] = (d["rail"], lift_blocks() if d["role"] == "carriage" else P.get("guide.stab_block_count"))
+    for x in COLS:
+        out.setdefault(f"carriage_{x}", (f"rail_{x}", lift_blocks()))
+    return out
+
+
+def carriages_on():
+    """G1: rail id -> [(carriage id, block count)]."""
+    out = {}
+    for c, (r, n) in sorted(carriage_map().items()):
+        out.setdefault(r, []).append((c, n))
     return out
 
 
 def t1234_new_failures(present):
     """(e) R2 roles (amended): live rows take roles from ROLES; `bracket` only on a row in DELETE; one stab_carriage per
-    rail; every live carriage, stab_carriage, top/bottom bracket and link a valid solid at every pose; the six triangle
+    column (G1); every live carriage, stab_carriage, top/bottom bracket and link a valid solid at every pose; the six triangle
     struts absent at every pose. Link kept or dropped: T12.4-8."""
     bad, by = [], {}
     if set(hanger_ids()) != set(HANGER_R1):
@@ -1320,7 +1337,7 @@ def t1234_new_failures(present):
             bad.append(f"{d['id']}: role {d.get('role')!r}")
         if d["id"] not in DELETE:
             by.setdefault(d.get("role"), []).append(d)
-    bad += [f"{r}: stabilizer carriages {ids}, want one" for r, ids in stab_carriages().items() if len(ids) != 1]
+    bad += [f"column {x}: stabilizer carriages {ids}, want one" for x, ids in stab_carriages().items() if len(ids) != 1]
     for d in sum((by.get(r, []) for r in ("carriage", "stab_carriage", "top_bracket", "bottom_bracket", "link")), []):
         at = [p for p in POSES if d["id"] in present[p]]
         if at != list(POSES):
@@ -1349,36 +1366,44 @@ def lift_blocks():
 
 
 def t1234_rail_failures(present):
-    """(a) three rails, z length guide.rail_length <= RAIL_KIT, section RAIL_SECTION (box area, xy extents);
-    (b) at every pose the lift ring carriage and the stabilizer carriage of each rail lie on it in xy, inside its z span by
-    guide.rail_end_margin, and do not overlap each other in z."""
+    """(a) G1: the rail runs of each column from the design rows (rail_runs()); each run's z length its row's
+    guide.rail_length* key <= RAIL_KIT, section RAIL_SECTION (box area, xy extents);
+    (b) at every pose each carriage on a run (carriage_map(), z length from its block count) lies on it in xy, inside its
+    z span by guide.rail_end_margin, and carriages on one run do not overlap in z."""
     P, bad = player(), []
-    rl, mg = P.get("guide.rail_length") if P.has("guide.rail_length") else None, P.get("guide.rail_end_margin")
-    if not num(rl) or rl > RAIL_KIT + TOL:
-        bad.append(f"guide.rail_length {rl}, want a number <= {RAIL_KIT} (kit)")
+    mg = P.get("guide.rail_end_margin")
+    want = sorted(sum(rail_runs().values(), []))
+    for x, ids in rail_runs().items():
+        if not ids:
+            bad.append(f"column {x}: no rail row")
+    lens = {r: (rail_len_key(r), P.get(rail_len_key(r)) if P.has(rail_len_key(r)) else None) for r in want}
+    for r, (k, rl) in lens.items():
+        if not num(rl) or rl > RAIL_KIT + TOL:
+            bad.append(f"{r}: {k} {rl}, want a number <= {RAIL_KIT} (kit)")
     if (P.get("guide.rail_width"), P.get("guide.rail_height")) != RAIL_SECTION:
         bad.append(f"guide.rail_width, rail_height {P.get('guide.rail_width')}, {P.get('guide.rail_height')}, want {RAIL_SECTION}")
     w, h = RAIL_SECTION
-    sc = stab_carriages()
+    on = carriages_on()
+    bad += [f"{c}: rides {r}, not a rail row" for r, cs in on.items() if r not in want for c, _ in cs]
     for p in POSES:
         sols = present[p]
-        rails = sorted(i for i in sols if re.fullmatch(r"rail_[a-z]", i))
-        if rails != sorted(RAILS):
-            bad.append(f"{p}: rails {rails}, want {sorted(RAILS)}")
-        for r, lift in RAILS.items():
+        rails = sorted(i for i in sols if re.fullmatch(r"rail(_\w+)?_[abc]", i))
+        if rails != want:
+            bad.append(f"{p}: rails {rails}, want {want}")
+        for r in want:
             rs = sols.get(r)
             if rs is None:
                 continue
             z0, z1 = _span(rs, 2)
             ln = z1 - z0
+            k, rl = lens[r]
             if num(rl) and abs(ln - rl) > FUZZ:
-                bad.append(f"{r} {p}: length {ln:.2f}, want guide.rail_length {rl}")
+                bad.append(f"{r} {p}: length {ln:.2f}, want {k} {rl}")
             ex, ey = rs["bbox"][3] - rs["bbox"][0], rs["bbox"][4] - rs["bbox"][1]
             if not close(rs["volume"] / ln, w * h) or min(ex, ey) < min(w, h) - FUZZ or max(ex, ey) > math.hypot(w, h) + FUZZ:
                 bad.append(f"{r} {p}: section area {rs['volume'] / ln:.1f}, xy {ex:.1f} x {ey:.1f}, want {w:g} x {h:g}")
-            car = [(c, lift_blocks()) for c in [lift]] + [(c, P.get("guide.stab_block_count")) for c in sc.get(r, [])]
             spans = []
-            for c, nb in car:
+            for c, nb in on.get(r, []):
                 cs = sols.get(c)
                 if cs is None:
                     bad.append(f"{c} {p}: no solid, carriage of {r}")
@@ -1404,19 +1429,20 @@ def test_t1234_rails_carriages():
 
 
 def test_control_carriage_off_rail():
-    """In-test: rail_a's stabilizer carriage at capture_end moved below the rail bottom; (b) must fire on it alone."""
+    """In-test: column a's stabilizer carriage at capture_end moved below its rail's bottom; (b) must fire on it alone."""
     need(DESIGN), need(OVL13)
     present = {p: solids(OUT, p) for p in POSES}
-    ids = stab_carriages()["rail_a"]
-    assert len(ids) == 1, f"rail_a stabilizer carriages {ids}"
+    ids = stab_carriages()["a"]
+    assert len(ids) == 1, f"column a stabilizer carriages {ids}"
     c, base = ids[0], t1234_rail_failures(present)
+    r = carriage_map()[c][0]
     assert not [b for b in base if b.startswith(f"{c} {CONTROL_POSE}")], "baseline carriage already fails"
     bad_p = copy.deepcopy(present)
-    s, z0 = bad_p[CONTROL_POSE][c], present[CONTROL_POSE]["rail_a"]["bbox"][2]
+    s, z0 = bad_p[CONTROL_POSE][c], present[CONTROL_POSE][r]["bbox"][2]
     dz = s["bbox"][5] - (z0 - 1.0)
     s["bbox"] = s["bbox"][:2] + [s["bbox"][2] - dz] + s["bbox"][3:5] + [s["bbox"][5] - dz]
     got = [b for b in t1234_rail_failures(bad_p) if b not in base]
-    assert any(b.startswith(f"{c} {CONTROL_POSE}: off rail_a") for b in got), f"T12.3-4 did not fire on {c}: {got}"
+    assert any(b.startswith(f"{c} {CONTROL_POSE}: off {r}") for b in got), f"T12.3-4 did not fire on {c}: {got}"
     assert not [b for b in got if not b.startswith(c)], f"control moved other parts: {got}"
 
 
@@ -1471,16 +1497,15 @@ def test_control_restore_node_block():
 
 
 def carriage_volume_failures(clash):
-    """Per pose and rail: carriage_<x> / rail_<x> class N volume of its blocks; stab carriage / rail N volume
-    guide.stab_block_count blocks; both within 1 mm3. Fires on a block on the wrong side, off the rail or off the face.
-    R2: lift carriage lift_blocks() x block_n_vol(), stab carriage guide.stab_block_count x block_n_vol()."""
-    n, sc, bad, v1 = player().get("guide.stab_block_count"), stab_carriages(), [], block_n_vol()
+    """G1: per pose, rail run and carriage on it (carriage_map()): carriage / rail class N, volume its block count x
+    block_n_vol() (keys) within 1 mm3. Fires on a block on the wrong side, off the rail or off the face."""
+    bad, v1 = [], block_n_vol()
     for p in POSES:
-        for r, lift in RAILS.items():
-            for c, want in [(lift, lift_blocks() * v1)] + [(s, n * v1) for s in sc.get(r, [])]:
-                row = clash[p].get(tuple(sorted((c, r))))
-                if row is None or row.get("class") != "N" or abs((row.get("volume") or 0) - want) > 1.0:
-                    bad.append(f"{c} / {r} {p}: N volume {row and (row.get('class'), row.get('volume'))}, want {want:.1f}")
+        for c, (r, nb) in sorted(carriage_map().items()):
+            want = nb * v1
+            row = clash[p].get(tuple(sorted((c, r))))
+            if row is None or row.get("class") != "N" or abs((row.get("volume") or 0) - want) > 1.0:
+                bad.append(f"{c} / {r} {p}: N volume {row and (row.get('class'), row.get('volume'))}, want {want:.1f}")
     return bad
 
 
@@ -1491,14 +1516,16 @@ def test_t1234_carriage_volume():
 
 
 def test_control_carriage_volume():
-    """In-test: rail_a stabilizer carriage / rail_a N volume at capture_end set to one block; must fire on it alone."""
+    """In-test: column a stabilizer carriage / its rail N volume at capture_end set one block short (2 if it has one);
+    must fire on it alone."""
     need(DESIGN), need(OVL13)
     clash = build_state(OUT)["clash"]
-    c, base = stab_carriages()["rail_a"][0], carriage_volume_failures(clash)
+    c, base = stab_carriages()["a"][0], carriage_volume_failures(clash)
+    r, nb = carriage_map()[c]
     bad_c = copy.deepcopy(clash)
-    bad_c[CONTROL_POSE][tuple(sorted((c, "rail_a")))]["volume"] = (player().get("guide.stab_block_count") - 1 or 2) * block_n_vol()
+    bad_c[CONTROL_POSE][tuple(sorted((c, r)))]["volume"] = (nb - 1 or 2) * block_n_vol()
     got = [b for b in carriage_volume_failures(bad_c) if b not in base]
-    assert any(b.startswith(f"{c} / rail_a {CONTROL_POSE}") for b in got), f"carriage-volume check did not fire on {c}: {got}"
+    assert any(b.startswith(f"{c} / {r} {CONTROL_POSE}") for b in got), f"carriage-volume check did not fire on {c}: {got}"
     assert len(got) == 1, f"control moved other rows: {got}"
 
 
@@ -1614,7 +1641,6 @@ def test_control_drop_placeholder():
 COLS = {"b": 0, "a": 1, "c": 2}       # column letter -> jackscrew.angle index (guide.rail_side order b, a, c)
 G_MIN_STACK = 10.0                    # S6 neighbour g_min 10 (Manager open section 2), screw stack to rail
 PRINT_MAX = 300.0                     # R2-3 (DECLARED, human): printed part bounding box per axis
-TRAVEL_TARGET = 650.0                 # R2-4 (DECLARED, human): pre-12.3 travel; reported, not gated
 SEAN_PREFIX = ("frame_upper.", "ring.", "jackscrew.", "descent.", "base.", "guide.")
 STACK = ("screw", "screw_end", "nut_housing", "stop_sleeve", "guide", "bracket_guide", "anchor", "bracket_anchor",
          "liftmotor", "coupling", "coupling_sleeve", "loadcell", "loadcell_clamp", "loadcell_clamp_low", "loadcell_foot",
@@ -1662,20 +1688,21 @@ def t1241_failures(present):
     rh, rw = P.get("guide.rail_height"), P.get("guide.rail_width")
     want_s = [R - half - rh, R - half]
     for p in POSES:
-        for x in COLS:
-            r = present[p].get(f"rail_{x}")
-            if r is None:
-                bad.append(f"rail_{x} {p}: no solid")
-                continue
-            st = col_span(r, x, P)
-            if isinstance(st, str):
-                bad.append(f"{st} ({p})")
-                continue
-            s, t = st
-            if worst(s, want_s) > FUZZ:
-                bad.append(f"rail_{x} {p}: s {s[0]:.2f} to {s[1]:.2f}, want inboard face {want_s[0]:.2f} to {want_s[1]:.2f}")
-            if abs((t[0] + t[1]) / 2) > FUZZ or abs(t[1] - t[0] - rw) > FUZZ:
-                bad.append(f"rail_{x} {p}: t {t[0]:.2f} to {t[1]:.2f}, want centred, width {rw:g}")
+        for x, runs in rail_runs().items():   # G1: every run of the column
+            for i in runs or [f"rail_{x}"]:
+                r = present[p].get(i)
+                if r is None:
+                    bad.append(f"{i} {p}: no solid")
+                    continue
+                st = col_span(r, x, P)
+                if isinstance(st, str):
+                    bad.append(f"{st} ({p})")
+                    continue
+                s, t = st
+                if worst(s, want_s) > FUZZ:
+                    bad.append(f"{i} {p}: s {s[0]:.2f} to {s[1]:.2f}, want inboard face {want_s[0]:.2f} to {want_s[1]:.2f}")
+                if abs((t[0] + t[1]) / 2) > FUZZ or abs(t[1] - t[0] - rw) > FUZZ:
+                    bad.append(f"{i} {p}: t {t[0]:.2f} to {t[1]:.2f}, want centred, width {rw:g}")
     return bad
 
 
@@ -1685,7 +1712,8 @@ def test_t1241_rails_inboard():
 
 
 def test_control_rail_side_face():
-    """In-test: rail_b col_box at capture_end set to its R1 side-face position; T12.4-1 must fire on rail_b alone."""
+    """In-test: rail_b col_box at capture_end set to its R1 side-face position; T12.4-1 must fire on rail_b alone (the
+    other run of column b, if any, untouched)."""
     present, P = present_all(), player()
     base = t1241_failures(present)
     bad_p = copy.deepcopy(present)
@@ -1694,14 +1722,15 @@ def test_control_rail_side_face():
     s["col_box"] = {"col": "b", "theta": col_theta("b", P), "s": [R - rw / 2, R + rw / 2], "t": [-half - rh, -half]}
     got = [b for b in t1241_failures(bad_p) if b not in base]
     assert any(b.startswith(f"rail_b {CONTROL_POSE}") for b in got), f"T12.4-1 did not fire on rail_b: {got}"
-    assert not [b for b in got if "rail_b" not in b], f"control moved other rails: {got}"
+    assert not [b for b in got if not b.startswith("rail_b ")], f"control moved other rails: {got}"
 
 
 # ---------------------------------------------------------------- T12.4-2 brackets on both rings (R2-2)
 
 def bracket_spec(x):
-    """(role, id, ring ids accepted, carriage id) for column x."""
-    sc = stab_carriages().get(f"rail_{x}") or [None]
+    """(role, id, ring ids accepted, carriage id) for column x. G1: the stabilizer carriage of the column, on whichever
+    run it rides."""
+    sc = stab_carriages().get(x) or [None]
     return (("top_bracket", f"top_bracket_{x}", ("ring", f"ring_ear_{x}"), f"carriage_{x}"),
             ("bottom_bracket", f"bottom_bracket_{x}", ("stabilizer_ring",), sc[0]))
 
@@ -1826,14 +1855,13 @@ def t1244_failures(sec, tips, st):
     sh = P.get("upper.park_z") - P.get("guide.stroke")
     if abs(P.get("stop.height_z") - sh) > FUZZ:
         bad.append(f"stop.height_z {P.get('stop.height_z')} != upper.park_z - guide.stroke {sh:.2f}")
-    if lim == "guide.stroke":   # the ruled target binds, no part does
-        if T < TRAVEL_TARGET - FUZZ:
-            bad.append(f"limited by guide.stroke at {T:g} < target {TRAVEL_TARGET:g}: name the limiting part")
+    if lim == "guide.stroke":   # G1: capture max ruled (human, 3g); stroke binds, no part does
+        pass
     elif not (lim in set(all_ids()) and other in set(all_ids()) and pose in POSES):
         bad.append(f"limit `{lim}` against `{other}` at `{pose}`: not two part ids and a pose")
     else:
         a, b = st["present"][pose].get(lim), st["present"][pose].get(other)
-        rails = {r: [c] + stab_carriages().get(r, []) for r, c in RAILS.items()}
+        rails = {r: [c for c, _ in cs] for r, cs in carriages_on().items()}
         rail = next((r for r in (lim, other) if r in rails and ({lim, other} - {r}) <= set(rails[r])), None)
         if a is None or b is None:
             bad.append(f"limit pair {lim} / {other}: no solid at {pose}")
@@ -1877,6 +1905,17 @@ def test_control_capture_shift():
 
 
 # ---------------------------------------------------------------- T12.4-5 jack screws inboard of the rails (R2-5)
+# G1: (s, t) footprint. A STACK part sharing z with a rail run of its column clears the run's rectangle, and each carriage
+# on that run it shares z with, by G_MIN_STACK (gap = max of the s-gap and the t-gap).
+
+def _z_share(a, b):
+    return a[0] < b[1] - TOL and b[0] + TOL < a[1]
+
+
+def footprint_gap(a, b):
+    """G1: column-local (s, t) rectangle separation, max of the s-gap and the t-gap (negative = overlap)."""
+    return max(max(a[k][0] - b[k][1], b[k][0] - a[k][1]) for k in (0, 1))
+
 
 def t1245_failures(present):
     P, bad = player(), []
@@ -1889,26 +1928,40 @@ def t1245_failures(present):
         return bad + [f"side_face: {b}" for b in t1241_failures(present)]
     if place != "inboard":
         return [f"jackscrew.placement {place!r}, want inboard or side_face"]
+    on = carriages_on()
     for p in POSES:
-        for x in COLS:
-            rail = present[p].get(f"rail_{x}")
-            rs = col_span(rail, x, P) if rail else f"rail_{x}: no solid"
-            if isinstance(rs, str):
-                bad.append(f"{rs} ({p})")
-                continue
-            z0, z1 = _span(rail, 2)
+        for x, runs in rail_runs().items():
             if f"screw_{x}" not in present[p]:
                 bad.append(f"screw_{x} {p}: no solid")
-            for pre in STACK:
-                i = f"{pre}_{x}"
-                sol = present[p].get(i)
-                if sol is None or not (_span(sol, 2)[0] < z1 - TOL and z0 + TOL < _span(sol, 2)[1]):
+            for ri in runs or [f"rail_{x}"]:
+                rail = present[p].get(ri)
+                rs = col_span(rail, x, P) if rail else f"{ri}: no solid"
+                if isinstance(rs, str):
+                    bad.append(f"{rs} ({p})")
                     continue
-                ss = col_span(sol, x, P)
-                if isinstance(ss, str):
-                    bad.append(f"{ss} ({p})")
-                elif ss[0][1] + G_MIN_STACK > rs[0][0] + TOL:
-                    bad.append(f"{i} {p}: s_max {ss[0][1]:.2f} + {G_MIN_STACK:g} > rail_{x} s_min {rs[0][0]:.2f}")
+                z0, z1 = _span(rail, 2)
+                others = [(ri, rs, (z0, z1))]
+                for c, _ in on.get(ri, []):
+                    cs = present[p].get(c)
+                    cr = col_span(cs, x, P) if cs else f"{c}: no solid"
+                    if isinstance(cr, str):
+                        bad.append(f"{cr} ({p})")
+                    else:
+                        others.append((c, cr, _span(cs, 2)))
+                for pre in STACK:
+                    i = f"{pre}_{x}"
+                    sol = present[p].get(i)
+                    if sol is None or not _z_share(_span(sol, 2), (z0, z1)):
+                        continue
+                    ss = col_span(sol, x, P)
+                    if isinstance(ss, str):
+                        bad.append(f"{ss} ({p})")
+                        continue
+                    for o, (os_, ot), oz in others:
+                        g = footprint_gap(ss, (os_, ot))
+                        if _z_share(_span(sol, 2), oz) and g < G_MIN_STACK - TOL:
+                            bad.append(f"{i} {p}: (s, t) gap {g:.2f} to {o} < {G_MIN_STACK:g} "
+                                       f"(s {ss[0][0]:.2f} to {ss[0][1]:.2f}, t {ss[1][0]:.2f} to {ss[1][1]:.2f})")
     return bad
 
 
