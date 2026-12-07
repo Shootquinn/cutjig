@@ -60,23 +60,23 @@ function TableNote(text) {
 // ---------- tables ----------
 const border = { style: BorderStyle.SINGLE, size: 4, color: "808080" };
 const borders = { top: border, bottom: border, left: border, right: border };
-function cell(text, w, head) {
+function cell(text, w, head, keep = false) {
   const lines = String(text).split("\n");
   return new TableCell({
     width: { size: w, type: WidthType.DXA }, borders,
     margins: { top: 40, bottom: 40, left: 80, right: 80 },
     shading: head ? { fill: "D9D9D9", type: ShadingType.CLEAR, color: "auto" } : undefined,
-    children: lines.map(l => new Paragraph({ spacing: { before: 0, after: 0, line: 240 },
+    children: lines.map(l => new Paragraph({ spacing: { before: 0, after: 0, line: 240 }, keepNext: keep,
       children: runs(l, { size: 18, bold: head }) })),
   });
 }
-function T(widths, header, rows) {
+function T(widths, header, rows, keep = false) {  // keep: hold the whole table on one page (keepNext on every row)
   const sum = widths.reduce((a, b) => a + b, 0);
   if (sum !== CW) throw new Error("table widths " + sum + " != " + CW + " for " + header.join("|"));
   return new Table({
     width: { size: CW, type: WidthType.DXA }, columnWidths: widths,
-    rows: [new TableRow({ tableHeader: true, cantSplit: true, children: header.map((h, i) => cell(h, widths[i], true)) }),
-      ...rows.map(r => new TableRow({ cantSplit: true, children: r.map((c, i) => cell(c, widths[i], false)) }))],
+    rows: [new TableRow({ tableHeader: true, cantSplit: true, children: header.map((h, i) => cell(h, widths[i], true, keep)) }),
+      ...rows.map(r => new TableRow({ cantSplit: true, children: r.map((c, i) => cell(c, widths[i], false, keep)) }))],
   });
 }
 
@@ -97,25 +97,25 @@ function Fig(name, widthIn, caption, maxHIn = 8.0, dir = S3D) {
     Caption(caption),
   ];
 }
-function FigRow(names, widthIn, caption) {
-  // images inline in one paragraph so keepNext holds them to the caption
-  const kids = [];
-  names.forEach((n, i) => {
-    const s = size(path.join(S3D, n));
-    const w = widthIn * 96, h = w * s.h / s.w;
-    if (i) kids.push(new TextRun({ text: "  ", font: FONT, size: 24 }));
-    kids.push(new ImageRun({ type: "png", data: s.data, transformation: { width: Math.round(w), height: Math.round(h) },
-      altText: { title: n, description: n, name: n } }));
-  });
-  return [new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 120, after: 0 }, children: kids }),
-    Caption(caption)];
+// section key tables (visual gate r2 X1): numbers and ids written by s3d_render.py section_pair to out/section_keys.json
+const KEYS = JSON.parse(fs.readFileSync(path.join(S3D, "out", "section_keys.json"), "utf8"));
+function KeyTable(plane, note) {
+  const items = KEYS[plane], nc = 4, nr = Math.ceil(items.length / nc);
+  const rows = [];
+  for (let r = 0; r < nr; r++) {
+    const row = [];
+    for (let c = 0; c < nc; c++) { const it = items[c * nr + r]; row.push(it ? String(it[0]) : "", it ? it[1] : ""); }
+    rows.push(row);
+  }
+  const w = [520, 1820, 520, 1820, 520, 1820, 520, 1820];
+  return [T(w, ["#", "Part", "#", "Part", "#", "Part", "#", "Part"], rows, true), TableNote(note)];
 }
 
 // ---------- content ----------
 const C = [];
 
 C.push(Title("Step 12.3 Final-Design 3D Sketch Pass: Handoff to Sean"));
-C.push(Plain("Core Cutter Test Jig. The Engineer, 2026-12-06. Build at commit 042f715 (sub-step 6b revision pass); issued ahead of the Step 12.3 Manager close.", { align: AlignmentType.CENTER, size: 22 }));
+C.push(Plain("Core Cutter Test Jig. The Engineer, 2026-12-06. Build at commit 042f715 (sub-step 6b revision pass); figures revised for visual gate r2; issued ahead of the Step 12.3 Manager close.", { align: AlignmentType.CENTER, size: 22 }));
 C.push(Plain("Tags: MEASURED (read off the rebuilt solids or clash JSON), DERIVED (computed from keys), DECLARED (design choice or ruling), ASSUMED (no source; estimate or envelope). Heights in z_S (floor 0) unless given as z_A (datum A, base-frame top). Lengths in mm.", { align: AlignmentType.CENTER, size: 20, italics: true }));
 
 // 1 Summary
@@ -171,12 +171,24 @@ C.push(T([5560, 1900, 1900], ["Bracket term (per bracket, DERIVED)", "k (N/mm)",
 ]));
 C.push(TableNote("Single-block R1 bracket: 98.6 N/mm. Frame-equivalent stiffness at the stabilizer 534.9 N/mm. Hung mass: brackets 15.42 kg, six stabilizer blocks 1.20 kg, links 0.74 kg; stabilizer hung 20.12 kg, 65.8 N per rod (DERIVED)."));
 
-// Figures 1-3
-C.push(...FigRow(["iso_load.png", "iso_capture_end.png"], 3.1, "Figure 1. Isometric views, left to right: load (tip 1007.84 z_S) and capture_end (tip 407.84 z_S); files iso_load.png and iso_capture_end.png. Teal: rails (fixed, z_S 1045.04 to 1895.04); purple: 12.3 fixed rows (receiver seat, descent re-ties); magenta: 12.3 moving rows (stabilizer carriages, brackets, links), which drop 600 from load to capture_end; red: ASSUMED envelopes, including the two receiver-seat angles. Yellow markers G1 to G6 key to Section 2."));
-C.push(...FigRow(["iso_start.png", "iso_park.png", "iso_top_stop.png"], 2.05, "Figure 2. Remaining poses, left to right: start (tip 882.84 z_S), park (1007.84, same as load) and top_stop (1012.84, park + 5). Full-size files in research/quinn/sketch3d/."));
-C.push(...Fig("closeup_stab_bracket_a_load.png", 6.4, "Figure 3. Stabilizer bracket, column a, pose load. Load path: ring ear, link, ear, flexure, post, plate, two HGH15CA blocks, rail. L40 cleats and the two 0.5 x 20 flexure blades are ASSUMED envelopes drawn in this view only (red).", 7.6));
-C.push(...Fig("closeup_stab_bracket_a_tz.png", 6.2, "Figure 4. Column-a bracket, t-z elevation at load and capture_end. Numbered values are clash-table least distances (MEASURED) at the closest-point midpoints.", 7.9));
-C.push(...Fig("section_screw_c_crop.png", 6.5, "Figure 5. section_screw_c.png, cropped to the four panels and the part list (legend as Figure 1). True sections at load and capture_end: x = 0 through the drill axis and screw c, and s = 274 (frame_upper.radius) at theta 270 through rail_c and bracket c. Numbers key to the list at right; the receiver-seat angles (ASSUMED, red dashed) lie behind the x = 0 cut.", 7.6, __dirname));
+// Figures 1-5 (visual gate r2 X1: one image per row at full text width; sections split into two figures with key tables)
+C.push(...Fig("iso_load.png", 6.5, "Figure 1a. Isometric view, pose load (tip 1007.84 z_S); file iso_load.png. Teal: rails (fixed, z_S 1045.04 to 1895.04); purple: 12.3 fixed rows (receiver seat, descent re-ties); magenta: 12.3 moving rows (stabilizer carriages, brackets, links), which drop 600 from load to capture_end; red: ASSUMED envelopes, including the two receiver-seat angles. Yellow markers G1 to G6 key to Section 2.", 8.0));
+C.push(...Fig("iso_capture_end.png", 6.5, "Figure 1b. Isometric view, pose capture_end (tip 407.84 z_S); file iso_capture_end.png. Colours as Figure 1a.", 8.0));
+C.push(...Fig("iso_start.png", 6.5, "Figure 2a. Pose start (tip 882.84 z_S); file iso_start.png. Colours as Figure 1a.", 8.0));
+C.push(...Fig("iso_park.png", 6.5, "Figure 2b. Pose park (tip 1007.84 z_S, same as load); file iso_park.png.", 8.0));
+C.push(...Fig("iso_top_stop.png", 6.5, "Figure 2c. Pose top_stop (tip 1012.84 z_S, park + 5); file iso_top_stop.png.", 8.0));
+C.push(...Fig("closeup_stab_bracket_a_load.png", 6.5, "Figure 3. Stabilizer bracket, column a, pose load. Load path: ring ear, link, ear, flexure, post, plate, two HGH15CA blocks, rail. L40 cleats and straps (red) and the two 0.5 x 20 flexure blades (gold) are ASSUMED envelopes drawn in this view only.", 7.9));
+C.push(...Fig("closeup_stab_bracket_a_tz.png", 6.5, "Figure 4. Column-a bracket, t-z elevation at load and capture_end. Numbered values (n) are clash-table least distances (MEASURED) at the closest-point midpoints; the full pair list is Table 4.", 7.9));
+{ // Table 4: the elevation's pair list, from out/tz_distances.json (s3d_render.py elevation)
+  const TZ = JSON.parse(fs.readFileSync(path.join(S3D, "out", "tz_distances.json"), "utf8"));
+  C.push(T([600, 4160, 2300, 2300], ["(n)", "Pair", "load (mm)", "capture_end (mm)"],
+    TZ.pairs.map((p, i) => [String(i + 1), p, TZ.load[i], TZ.capture_end[i]]), true));
+  C.push(TableNote("Table 4. Clash-table least distances for the Figure 4 pairs (MEASURED, clash_load.json and clash_capture_end.json). \"> prefilter\": bounding boxes apart, no boolean run."));
+}
+C.push(...Fig("section_screw_c_x0.png", 6.5, "Figure 5a. True section x = 0 through the drill axis and screw c (theta 270), seen from +X, at load and capture_end; file section_screw_c_x0.png. Cut faces hatched, colours as Figure 1a. The receiver-seat angles (ASSUMED, red dashed) lie behind the cut (plan view: Figure 6). Numbers key to Table 5a.", 7.9));
+C.push(...KeyTable("x0", "Table 5a. Part numbers in Figure 5a (same numbers as section_screw_c.png)."));
+C.push(...Fig("section_screw_c_s_c.png", 6.5, "Figure 5b. True section s = 274 (frame_upper.radius) at theta 270 through rail_c and bracket c, seen from the drill axis, at load and capture_end; file section_screw_c_s_c.png. The bracket drops 600 between the panels; the rail stays. Numbers key to Table 5b.", 7.9));
+C.push(...KeyTable("s_c", "Table 5b. Part numbers in Figure 5b."));
 
 // 2 Geometry findings
 C.push(H1("2. Geometry Findings"));
@@ -230,7 +242,8 @@ C.push(TableNote("Condensed from placeholders.md (25 rows). Not-drawn hazard row
 
 // 4 Open item
 C.push(H1("4. Open Item: Seat-Angle Legs Under the Spigot Hole (OPEN)"));
-C.push(P("The receiver spigot bears on the horizontal legs of the two seat angles. Each horizontal leg (x 52 to 82, z_S 45 to 48) runs under the D160.4 seat hole (r 80.2) for |y| < 61.1, so the spigot bottom face (z_S 48, r 80) sits on it for |y| < 60.8 (DERIVED, sqrt(80^2 - 52^2)). The contact is face to face at d 0.00 with no volume, so the build passes it (MEASURED, clash_load.json, all poses: base_frame, receiver_seat, receiver and receiver_spigot each touch both angles, class F, verdict ok)."));
+C.push(P("The receiver spigot bears on the horizontal legs of the two seat angles. Each horizontal leg (x 52 to 82, z_S 45 to 48) runs under the D160.4 seat hole (r 80.2) for |y| < 61.1, so the spigot bottom face (z_S 48, r 80) sits on it for |y| < 60.8 (DERIVED, sqrt(80^2 - 52^2); 60.79 read off the solids, Figure 6). The contact is face to face at d 0.00 with no volume, so the build passes it (MEASURED, clash_load.json, all poses: base_frame, receiver_seat, receiver and receiver_spigot each touch both angles, class F, verdict ok)."));
+C.push(...Fig("plan_receiver_seat.png", 6.0, "Figure 6. Receiver seat, plan from +Z (file plan_receiver_seat.png). D160.4 seat hole (72-gon, inradius 80.2), spigot bottom face r 80 at z_S 48, both angle legs (horizontal x 52 to 82, vertical x 79 to 82 on the support inner face). Hatched: spigot bottom on the horizontal leg, |y| < 60.79, 2363 mm2 per angle. Dimensions read off the built solids in jig3d_load.FCStd (MEASURED); the angles are ASSUMED envelopes.", 7.0));
 C.push(P("The angles are ASSUMED envelopes; the member form is the Engineer's pick under option B. Nothing below the seat needs the hole. Two options are before the human:"));
 C.push(Num("Let the spigot bear on the angles. The angles then carry spigot load in addition to the seat plate."));
 C.push(Num("Turn the horizontal leg outboard, onto the support side of the vertical leg, leaving the area under the hole clear."));

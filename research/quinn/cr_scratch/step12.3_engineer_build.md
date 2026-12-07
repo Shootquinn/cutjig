@@ -166,3 +166,18 @@ No overlap at any pose; every value > g_min 10. freecadcmd exits 0 on a script e
 
 1. Seat-angle horizontal legs sit under the spigot hole edge (above). Contact is face-to-face at d 0.00 with no volume, so the build passes it. It needs a ruling on whether the spigot bottom may bear on the angles, or whether the leg moves outboard (horizontal leg on the support side of the vertical leg). Owner: Quinn (12.3 design). This is not a clash; nothing below the seat needs the hole.
 2. `freecadcmd <script>` exits 0 when the script raises. The build reads `fc_stage_done.json` and is not affected; ad-hoc freecadcmd scripts need their own sentinel.
+
+## Visual gate r2 fixes
+
+Source: step12.3_visual_gate_r2.md (PASS WITH FIXES), X1 to X4. No rebuild; `run_all.sh report_render` at 17:44, `RUN_ALL COMPLETE FAIL=0`. DOCX rebuilt and rendered to PDF with LibreOffice: 19 pages. Suite: 52 pass.
+
+| Fix | What changed | Where | Tag |
+|---|---|---|---|
+| X1 | Figures 1 and 2 split to one iso per row at full width (Figures 1a, 1b, 2a to 2c). Figure 5 split: 5a x = 0 pair (section_screw_c_x0.png), 5b s = 274 pair (section_screw_c_s_c.png), each with a DOCX key table (Tables 5a, 5b) from out/section_keys.json; numbers as section_screw_c.png (asserted). Type sizes raised for print scale in the isos (legend 11, G labels 12, legends moved below the model), close-up (labels 12, figure 11 x 14, legend below), elevation (labels 10, figure 10 x 13) and section pairs (labels 10). Elevation distance list moved out of the image to out/tz_distances.json and DOCX Table 4. Key and distance tables held on one page (keepNext rows). section_screw_c_crop.png no longer used. | s3d_render.py `section_pair`, `iso`, `closeup`, `elevation`; make_docx.js `KeyTable`, `T(..., keep)` | MEASURED (values unchanged) |
+| X2 | Plan view of the receiver seat, plan_receiver_seat.png, DOCX Figure 6 in Section 4. Dimensions from a new freecadcmd probe, s3d_seat_plan.py, reading out/jig3d_load.FCStd (opened, not saved) to out/seat_plan.json: seat hole 72-gon inradius 80.2 (D160.4), circumradius 80.28; spigot bottom r 80.0 at z_S 48; horizontal leg x 52 to 82, z_S 45 to 48; vertical leg x 79 to 82 (z_S 18 to 48); spigot-bottom / leg overlap |y| < 60.79, 2363.23 mm2 per angle (hatched); leg under the hole |y| < 61.13. Checks: mesh-vs-solids 0.020, seat_plan.json-vs-solids_load.json 0.000. New run_all.sh stage `seat_plan` (JSON presence is the check, problem 2 above). | s3d_seat_plan.py; s3d_render.py `seat_plan`; run_all.sh; make_docx.js Section 4 | MEASURED (angles ASSUMED envelopes) |
+| X3 | Close-up: flexure blades gold (#f2c200), cleats and straps red, both in the legend. Low anchors spread (cleat on the +s post face, ear arm low on the -s side, descent_stop_post up its shaft); label slots ordered by a crossing count, 2 crossings in screen order, 0 after. Ring and stabilizer-ring facet lines off. Long labels shortened. | s3d_render.py `closeup`, `untangle`, `BLADE_COL` | DECLARED |
+| X4 | Elevation: pair (11) descent_arm / rail_a box offset down-left over frame_upper_a, clear of the stab_plate_a and descent_stop_post labels. | s3d_render.py `elevation` | DECLARED |
+
+Also: x = 0 panels carry the screw c axis label low on its line (clear of labels 27, 26) and the receiver-seat-angle callout right-aligned inside the panel.
+
+Not done: the elevation load panel still has the (6) leader crossing the end of the descent_stop_post label; the iso screw c label sits next to the G2 box at load, start, park and top_stop (both legible).

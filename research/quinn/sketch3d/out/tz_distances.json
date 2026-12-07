@@ -1,0 +1,41 @@
+{
+ "pairs": [
+  "descent_arm / stab_post_a",
+  "descent_stop_post / stab_post_a",
+  "descent_stop_post / stab_ear_a",
+  "descent_stop / stab_top_a",
+  "descent_arm / stab_top_a",
+  "roller_carrier_a / stab_ear_a",
+  "link_210 / stab_ear_a",
+  "descent_arm / stab_ear_a",
+  "rail_a / stab_plate_a",
+  "carriage_a / stab_carriage_a",
+  "descent_arm / rail_a"
+ ],
+ "load": [
+  "> prefilter (no row)",
+  "> prefilter (no row)",
+  "12.77  F ok",
+  "> prefilter (no row)",
+  "> prefilter (no row)",
+  "12.00  G g_min 10 ok",
+  "11.00  G g_min 10 ok",
+  "> prefilter (no row)",
+  "13.00  G g_min 10 ok",
+  "> prefilter (no row)",
+  "10.00  F ok"
+ ],
+ "capture_end": [
+  "14.04  G g_min 10 ok",
+  "> prefilter (no row)",
+  "> prefilter (no row)",
+  "> prefilter (no row)",
+  "> prefilter (no row)",
+  "12.00  G g_min 10 ok",
+  "11.00  G g_min 10 ok",
+  "> prefilter (no row)",
+  "13.00  G g_min 10 ok",
+  "> prefilter (no row)",
+  "10.00  F ok"
+ ]
+}

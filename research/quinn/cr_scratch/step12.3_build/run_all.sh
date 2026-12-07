@@ -27,6 +27,10 @@ if [ "${1:-full}" != "report_render" ]; then
   done
 fi
 stage report python s3d_report.py
+# r2 X2: receiver-seat plan dimensions off jig3d_load.FCStd (freecadcmd exits 0 on exceptions: the JSON is the check)
+rm -f out/seat_plan.json
+stage seat_plan "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecadcmd.exe" s3d_seat_plan.py
+if [ ! -s out/seat_plan.json ]; then echo "$(date '+%F %T') seat_plan: out/seat_plan.json missing" >> "$LOGF"; FAIL=$((FAIL + 1)); fi
 stage render python s3d_render.py "$HERE/mesh"
 if [ $FAIL -ne 0 ]; then
   echo "$(date '+%F %T') RUN_ALL COMPLETE FAIL=$FAIL" >> "$LOGF"

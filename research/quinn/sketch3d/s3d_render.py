@@ -87,10 +87,10 @@ def iso(pose, mdir, markers):
         s = sols.get(f"screw_{L}")
         if s:
             c = centre(s["bbox"])
-            ax.text(c[0], c[1], s["bbox"][5] + 150, f"screw {L}", fontsize=9, weight="bold", color="k", zorder=12)
+            ax.text(c[0], c[1], s["bbox"][5] + 150, f"screw {L}", fontsize=12, weight="bold", color="k", zorder=12)
     zt = sols["base_frame"]["bbox"][5] if "base_frame" in sols else 60   # 12.3: base plate deleted, frame top
     ax.quiver(0, 0, zt + 2, 330, 0, 0, color="k", linewidth=1.5, arrow_length_ratio=0.12)   # I2: slot line C, +X
-    ax.text(345, 0, zt + 10, "slot line C (+X)", fontsize=8)
+    ax.text(345, 0, zt + 10, "slot line C (+X)", fontsize=11)
     # I3, F2: markers in the receiver area (r < 250, z_S < 400) take leaders to a column off the seat footprint, to the
     # screen-left of the receiver (azim -40: screen-left is (-0.64, -0.77)); the others keep the staggered short leaders
     near = sorted({n for n, (p_, loc) in markers if p_ == pose and loc and math.hypot(loc[0], loc[1]) < 250 and loc[2] < 400})
@@ -105,21 +105,22 @@ def iso(pose, mdir, markers):
             dx, dz = (60, 30 + 55 * (n - 1)) if n % 2 else (-140, 30 + 55 * (n - 1))
             lx, ly, lz = loc[0] + dx, loc[1], loc[2] + dz
         ax.plot([loc[0], lx], [loc[1], ly], [loc[2], lz], color="k", linewidth=0.6, zorder=10)
-        ax.text(lx, ly, lz, f"G{n}", fontsize=9, weight="bold", color="k", zorder=11,
+        ax.text(lx, ly, lz, f"G{n}", fontsize=12, weight="bold", color="k", zorder=11,
                 bbox=dict(boxstyle="round,pad=0.15", fc="yellow", ec="k", lw=0.5))
     ax.set_xlim(-700, 700)
     ax.set_ylim(-700, 700)
     ax.set_zlim(0, 2150)
     ax.set_box_aspect((1400, 1400, 2150))
     ax.view_init(elev=25, azim=-40)   # I1
-    ax.set_xlabel("x (mm)")
-    ax.set_ylabel("y (mm)")
-    ax.set_zlabel("z_S (mm)")
+    ax.set_xlabel("x (mm)", fontsize=11)
+    ax.set_ylabel("y (mm)", fontsize=11)
+    ax.set_zlabel("z_S (mm)", fontsize=11)
     extra = "; top_stop = park + 5 (jackscrew.top_stop_overtravel)" if pose == "top_stop" else ""   # I5
     ax.set_title(f"Step 12.3 3D sketch assembly, pose {pose} (tip {sj['tip_z_S']:.2f} z_S){extra}\n"
-                 "G-numbered markers: geometry findings in clash_report.md (receiver-area markers led out to the left)", fontsize=10)
+                 "G-numbered markers: geometry findings in clash_report.md (receiver-area markers led out to the left)", fontsize=12)
+    ax.tick_params(labelsize=10)
     ax.legend(handles=legend_handles() + [Patch(facecolor="yellow", edgecolor="k", label="geometry finding marker")],
-              loc="upper left", fontsize=8)
+              loc="upper center", bbox_to_anchor=(0.5, -0.01), ncol=2, fontsize=11)   # r2: below the model
     p = HERE / f"iso_{pose}.png"
     fig.savefig(p, bbox_inches="tight")
     plt.close(fig)
@@ -164,7 +165,7 @@ def place_labels(ax, items, fs=7):
                 bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="0.5", lw=0.3, alpha=0.9))
 
 
-def section_panel(ax, pose, mdir, numbers, plane, xlim, title):
+def section_panel(ax, pose, mdir, numbers, plane, xlim, title, tfs=7):
     sec = json.loads((Path(mdir) / f"section_{plane}_{pose}.json").read_text())
     sj = json.loads((OUT / f"solids_{pose}.json").read_text(encoding="utf-8"))
     sols = {s["id"]: s for s in sj["solids"]}
@@ -192,7 +193,8 @@ def section_panel(ax, pose, mdir, numbers, plane, xlim, title):
             if y is None:
                 continue
             ax.plot([y, y], [0, 2150], color="k", linestyle=(0, (12, 3, 2, 3)), linewidth=0.8)
-            ax.text(y + 4, 2120, f"{lab} (y {y:.1f})", fontsize=7, rotation=90, va="top")
+            # r2: screw c axis label low on its line, clear of the guide labels (27, 26) at the screw top
+            ax.text(y + 4, 2120 if y == 0.0 else 820, f"{lab} (y {y:.1f})", fontsize=tfs, rotation=90, va="top")
         for aid in ("receiver_seat_angle_px", "receiver_seat_angle_nx"):   # F3: seat angles lie behind the cut (x +-52 to 82)
             a = sols.get(aid)
             if a:
@@ -202,17 +204,17 @@ def section_panel(ax, pose, mdir, numbers, plane, xlim, title):
         a = sols.get("receiver_seat_angle_px")
         if a:
             ax.annotate(f"receiver-seat angles\nbehind the cut\n(x +-{a['bbox'][0]:.0f} to {a['bbox'][3]:.0f}), ASSUMED",
-                        xy=(a["bbox"][4], a["bbox"][5]), xytext=(150, 300), textcoords="data", fontsize=6.5, va="bottom",
+                        xy=(a["bbox"][4], a["bbox"][5]), xytext=(xlim[1] - 8, 300), textcoords="data", fontsize=tfs - 0.5, va="bottom", ha="right",
                         color=COL["assumed_envelope"], arrowprops=dict(arrowstyle="-", color=COL["assumed_envelope"], lw=0.6))
     tip = sj["tip_z_S"]   # S4
     ax.axhline(0, color="k", linewidth=1.2)
-    ax.text(xlim[0] + 5, 8, "floor z_S 0", fontsize=7)
+    ax.text(xlim[0] + 5, 8, "floor z_S 0", fontsize=tfs)
     ax.axhline(tip, color="#444", linewidth=0.6, linestyle="--")
-    ax.text(xlim[0] + 5, tip + 8, f"tip {tip:.2f}", fontsize=7)
+    ax.text(xlim[0] + 5, tip + 8, f"tip {tip:.2f}", fontsize=tfs)
     ax.set_xlim(*xlim)
     ax.set_ylim(-30, 2150)
     ax.set_aspect("equal")
-    ax.set_title(title, fontsize=8.5)
+    ax.set_title(title, fontsize=tfs + 1.5)
     return labels
 
 
@@ -248,7 +250,7 @@ def section(mdir):
     p = HERE / "section_screw_c.png"
     fig.savefig(p, bbox_inches="tight")
     plt.close(fig)
-    return p
+    return p, numbers
 
 
 # ---------------------------------------------------------------- column-a close-up and its t-z elevation
@@ -307,6 +309,40 @@ def proj2(ax, p):
     return x, y
 
 
+BLADE_COL = "#f2c200"   # r2 X3: flexure blades, apart from the red L40 cleats
+
+
+def _cross(p1, p2, p3, p4):
+    def o(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    return o(p1, p2, p3) * o(p1, p2, p4) < 0 and o(p3, p4, p1) * o(p3, p4, p2) < 0
+
+
+def untangle(ax, order, pts, slots):
+    """r2 X3: swap label slots while the count of crossing leaders drops (display coordinates, leader to the box's left edge)."""
+    tA, tD = ax.transAxes, ax.transData
+    A = {n: tD.transform(pts[n]) for n in order}
+    S = [tA.transform(s) for s in slots]
+
+    def count(o):
+        seg = [(A[n], S[q]) for q, n in enumerate(o)]
+        return sum(_cross(*seg[i], *seg[j]) for i in range(len(seg)) for j in range(i + 1, len(seg)))
+    o, best = list(order), count(order)
+    improved = True
+    while improved and best:
+        improved = False
+        for i in range(len(o)):
+            for j in range(i + 1, len(o)):
+                o[i], o[j] = o[j], o[i]
+                c = count(o)
+                if c < best:
+                    best, improved = c, True
+                else:
+                    o[i], o[j] = o[j], o[i]
+    print(f"closeup leaders: {count(order)} crossings in screen order, {best} after untangle")
+    return o
+
+
 def closeup(pose, mdir):
     """Column-a stabilizer carriage (two blocks), bracket, ear, cleat and blade envelopes with their neighbours, clipped to a
     box around the bracket; labels on a staggered side column with leaders (F4, F5)."""
@@ -318,8 +354,8 @@ def closeup(pose, mdir):
     hi = [max(sols[i]["bbox"][k + 3] for i in ids) + 60 for k in range(3)]
     lo[2] = sols["stab_ear_a"]["bbox"][2] - 40
     hi[2] = sols["carriage_a"]["bbox"][5] + 30
-    fig = plt.figure(figsize=(14, 15), dpi=110)
-    ax = fig.add_axes([0.02, 0.03, 0.66, 0.9], projection="3d", computed_zorder=False)
+    fig = plt.figure(figsize=(11, 14), dpi=110)   # r2 X1: narrower figure, larger type, so the print scale keeps the labels legible
+    ax = fig.add_axes([0.0, 0.03, 0.62, 0.86], projection="3d", computed_zorder=False)
     anchors = {}
 
     def clip(tris):
@@ -333,33 +369,37 @@ def closeup(pose, mdir):
             continue
         k = key(sols[i])
         a = {"ring": 0.15, "stabilizer_ring": 0.2, "frame_upper_a": 0.2, "stab_post_a": 0.3}.get(i, max(ALPHA[k], 0.75))
-        ec, lw = ("none", 0) if i.startswith("link_") else ("k", 0.08)   # F5: link in its legend colour, no facet lines
+        # F5: link in its legend colour, no facet lines; r2 X3: ring and stabilizer ring without facet lines too
+        ec, lw = ("none", 0) if i.startswith("link_") or i in ("ring", "stabilizer_ring") else ("k", 0.08)
         ax.add_collection3d(Poly3DCollection(tris, facecolor=COL[k], edgecolor=ec, alpha=a, linewidth=lw))
     # F4: the two HGH15CA blocks as separate outlined solids (footprint from the mesh, split at guide.carriage_length)
     cm = mesh["stab_carriage_a"]
     hull = list(MultiPoint([(v[0], v[1]) for v in cm["v"]]).convex_hull.exterior.coords)[:-1]
     sb = sols["stab_carriage_a"]["bbox"]
     zm = sb[2] + P.get("guide.carriage_length")
-    for z0, z1, fc, nm in ((sb[2], zm, "#e88fc0", "stab_carriage_a block 1 (lower, HGH15CA)"),
-                           (zm, sb[5], "#a01462", "stab_carriage_a block 2 (upper, HGH15CA)")):
+    for z0, z1, fc, nm in ((sb[2], zm, "#e88fc0", "stab_carriage_a block 1 (lower)"),
+                           (zm, sb[5], "#a01462", "stab_carriage_a block 2 (upper)")):
         lo3 = [(x, y, z0) for x, y in hull]
         hi3 = [(x, y, z1) for x, y in hull]
         faces = [lo3, hi3] + [[lo3[k], lo3[(k + 1) % len(hull)], hi3[(k + 1) % len(hull)], hi3[k]] for k in range(len(hull))]
         ax.add_collection3d(Poly3DCollection(faces, facecolor=fc, edgecolor="k", alpha=0.95, linewidth=0.8))
         cx, cy = sum(p[0] for p in hull) / len(hull), sum(p[1] for p in hull) / len(hull)
         anchors[nm] = (cx, cy, (z0 + z1) / 2)
-    # F5: ASSUMED envelopes (cleats, blades), red
+    # F5: ASSUMED envelopes; r2 X3: cleats red, flexure blades gold so the two read apart at the post foot
     cl, bl = envelopes(P, sols)
     for kind, (s0, s1, t0, t1, z0, z1) in cl + bl:
-        ax.add_collection3d(Poly3DCollection(box_faces(xy, s0, s1, t0, t1, z0, z1), facecolor=COL["assumed_envelope"], edgecolor="#7a0000",
-                                             alpha=0.55, linewidth=0.4))
+        fc, ec = (COL["assumed_envelope"], "#7a0000") if kind == "cleat" else (BLADE_COL, "#5a4500")
+        ax.add_collection3d(Poly3DCollection(box_faces(xy, s0, s1, t0, t1, z0, z1), facecolor=fc, edgecolor=ec,
+                                             alpha=0.55 if kind == "cleat" else 0.95, linewidth=0.4 if kind == "cleat" else 0.8))
     s_lo = P.get("frame_upper.radius") - P.get("stab_bracket.tube") / 2
     tm = P.get("stab_bracket.post_t_outer") - P.get("stab_bracket.tube") / 2
     pz0, pz1 = sols["stab_post_a"]["bbox"][2], sols["stab_post_a"]["bbox"][5]
-    anchors["L40 cleats at the post foot (ASSUMED envelope, L9)"] = (*xy(s_lo - 20, tm), pz0 + 2)
-    anchors["L40 straps at the post / top joint (ASSUMED envelope)"] = (*xy(s_lo - 2, tm), pz1 + 20)
+    # r2 X3: the five low anchors spread over distinct visible spots: cleat on the +s post face, ear arm low on the -s side,
+    # descent_stop_post up its shaft above the ear (set below)
+    anchors["L40 cleats, post foot (ASSUMED, L9)"] = (*xy(s_lo + P.get("stab_bracket.tube") + 20, tm), pz0 + 2)
+    anchors["L40 straps, post / top joint (ASSUMED)"] = (*xy(s_lo - 2, tm), pz1 + 20)
     rs, rt = P.get("stab_bracket.ear_root_s"), P.get("stab_bracket.ear_root_t")
-    anchors["flexure blades 0.5 x 20, free along s (ASSUMED, L8)"] = (*xy(rs[0] + 5, (rt[0] + rt[1]) / 2), sols["stab_ear_a"]["bbox"][2] + 18)
+    anchors["flexure blades 0.5 x 20 (ASSUMED, L8)"] = (*xy(rs[0] + 5, (rt[0] + rt[1]) / 2), sols["stab_ear_a"]["bbox"][2] + 18)
     for i, (s_, t_) in {"stab_post_a": (s_lo, tm), "stab_top_a": (s_lo, (tm + 70) / 2)}.items():
         b = sols[i]["bbox"]
         anchors[i] = (*xy(s_, t_), (b[2] + b[5]) / 2 if i == "stab_post_a" else b[5])
@@ -371,6 +411,10 @@ def closeup(pose, mdir):
             if i == "rail_a":
                 c[2] = (sb[5] + sols["carriage_a"]["bbox"][2]) / 2   # between the stabilizer and lift carriages, where it is in view
             anchors[i] = tuple(c)
+    ez0, ez1 = sols["stab_ear_a"]["bbox"][2], sols["stab_ear_a"]["bbox"][5]
+    anchors["stab_ear_a"] = (*xy(s_lo - 25, tm), ez0 + 4)
+    dp = anchors["descent_stop_post"]
+    anchors["descent_stop_post"] = (dp[0], dp[1], (ez1 + sols["descent_stop_post"]["bbox"][5]) / 2)
     ax.set_xlim(lo[0], hi[0])
     ax.set_ylim(lo[1], hi[1])
     ax.set_zlim(lo[2], hi[2])
@@ -382,19 +426,23 @@ def closeup(pose, mdir):
     fig.canvas.draw()
     pts = {n: proj2(ax, p) for n, p in anchors.items()}
     order = sorted(pts, key=lambda n: -pts[n][1])
-    for q, n in enumerate(order):   # F4: staggered side column, leaders to the parts, top-to-bottom in screen order
-        yf = 0.97 - q * (0.94 / max(len(order) - 1, 1))
-        xf = 1.03 if q % 2 == 0 else 1.10
-        ax.annotate(n, xy=pts[n], xycoords="data", xytext=(xf, yf), textcoords="axes fraction", fontsize=8, va="center",
+    slots = [(1.03 if q % 2 == 0 else 1.10, 0.97 - q * (0.94 / max(len(order) - 1, 1))) for q in range(len(order))]
+    order = untangle(ax, order, pts, slots)
+    for q, n in enumerate(order):   # F4: staggered side column, leaders to the parts; r2 X3: slot order with the fewest crossings
+        xf, yf = slots[q]
+        ax.annotate(n, xy=pts[n], xycoords="data", xytext=(xf, yf), textcoords="axes fraction", fontsize=12, va="center",
                     bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="0.6", lw=0.4),
                     arrowprops=dict(arrowstyle="-", color="k", lw=0.5, shrinkA=0, shrinkB=0))
         ax.plot([pts[n][0]], [pts[n][1]], marker="o", markersize=2.5, color="k")
-    ax.set_title(f"Step 12.3 close-up, column a, pose {pose}: two HGH15CA blocks on rail_a under the lift carriage, plate, SHS top member "
-                 "and post (post alpha 0.3, rail drawn through it), ear on the stabilizer top\nRed: ASSUMED envelopes drawn in this view only "
-                 "(L40 cleats, flexure blades). Triangles clipped to the box. t-z elevation: closeup_stab_bracket_a_tz.png", fontsize=9, loc="left")
-    ax.legend(handles=legend_handles() + [Patch(facecolor="#e88fc0", edgecolor="k", label="stabilizer carriage block 1 (lower)"),
+    ax.set_title(f"Step 12.3 close-up, column a, pose {pose}: two HGH15CA blocks on rail_a under the lift carriage,\nplate, SHS top member "
+                 "and post (post alpha 0.3, rail drawn through it), ear on the stabilizer top.\nASSUMED envelopes drawn in this view only: "
+                 "L40 cleats red, flexure blades gold. Triangles clipped to the box.", fontsize=12, loc="left")
+    ax.tick_params(labelsize=10)
+    ax.legend(handles=legend_handles() + [Patch(facecolor=COL["assumed_envelope"], edgecolor="#7a0000", alpha=0.55, label="L40 cleats and straps (ASSUMED)"),
+                                          Patch(facecolor=BLADE_COL, edgecolor="#5a4500", label="flexure blades (ASSUMED)"),
+                                          Patch(facecolor="#e88fc0", edgecolor="k", label="stabilizer carriage block 1 (lower)"),
                                           Patch(facecolor="#a01462", edgecolor="k", label="stabilizer carriage block 2 (upper)")],
-              loc="upper left", fontsize=7)
+              loc="upper left", bbox_to_anchor=(0.0, -0.01), ncol=2, fontsize=9.5)   # r2: below the axes, off the parts
     p = HERE / f"closeup_stab_bracket_a_{pose}.png"
     fig.savefig(p, bbox_inches="tight")
     plt.close(fig)
@@ -413,8 +461,9 @@ def elevation(mdir):
     projected on t-z; the clash-table distance of each listed pair at that pose, numbered at its closest-point midpoint."""
     P = SP.params13()
     xy, st = column_frame(P)
-    fig, axs = plt.subplots(1, 2, figsize=(16, 15), dpi=110)
-    fig.subplots_adjust(top=0.86, bottom=0.2, wspace=0.25)
+    fig, axs = plt.subplots(1, 2, figsize=(10, 13), dpi=110)   # r2 X1: smaller figure, larger type, for the print scale
+    fig.subplots_adjust(top=0.85, bottom=0.07, wspace=0.3)
+    tzd = {}
     for ax, pose in zip(axs, ("load", "capture_end")):
         mesh, sj, sols = load_pose(pose, mdir)
         plabels, nmark = [], 0
@@ -454,24 +503,140 @@ def elevation(mdir):
                 t_, z_ = st(r["location"][0], r["location"][1])[1], r["location"][2]
                 if zlo <= z_ <= zhi:
                     ax.plot([t_], [z_], marker="o", markersize=5, color="yellow", markeredgecolor="k", zorder=8)
-                    ax.annotate(f"({n}) {r['dist']:.2f}", xy=(t_, z_), xytext=(-80 if t_ > 120 else 14 + 60 * (nmark % 2), 18 + 20 * nmark),
-                                textcoords="offset points", fontsize=8, weight="bold", zorder=9,
+                    # r2 X4: pair 11 (descent_arm / rail_a, on the rail face) takes its box down-left over frame_upper, clear of
+                    # the stab_plate_a and descent_stop_post labels above it
+                    off = (-95, -45) if pr == ("descent_arm", "rail_a") else (-80 if t_ > 120 else 14 + 60 * (nmark % 2), 18 + 20 * nmark)
+                    ax.annotate(f"({n}) {r['dist']:.2f}", xy=(t_, z_), xytext=off,
+                                textcoords="offset points", fontsize=11, weight="bold", zorder=9,
                                 bbox=dict(boxstyle="round,pad=0.1", fc="yellow", ec="k", lw=0.4),
                                 arrowprops=dict(arrowstyle="-", lw=0.5))   # stacked: coincident points do not overprint
                     nmark += 1
-        ax.text(0.0, -0.07, "Clash-table least distances at this pose (mm, MEASURED):\n" + "\n".join(lines), transform=ax.transAxes, fontsize=6.8,
-                va="top", family="monospace", bbox=dict(fc="white", ec="0.6", alpha=0.9))
+        # r2 X1: the distance list moves out of the image (print scale) to out/tz_distances.json, a table in the DOCX
+        tzd["pairs"] = [f"{a} / {b}" for a, b in ELEV_PAIRS]
+        tzd[pose] = [ln.split(": ", 1)[1] for ln in lines]
         ax.set_xlim(-60, 230)
         ax.set_ylim(zlo, zhi)
         ax.set_aspect("equal")
-        ax.set_xlabel("t (mm), column-a local, rail side +; view along -s (from outside the column)")
-        ax.set_ylabel("z_S (mm)")
-        ax.set_title(f"pose {pose} (tip {sj['tip_z_S']:.2f} z_S)", fontsize=9)
-        place_labels(ax, plabels, fs=6.5)
-    fig.suptitle("Step 12.3 column-a stabilizer bracket, t-z elevation: ear-to-descent-post gap and post-to-descent-arm clearance "
-                 "(outlines are projections; numbers at the closest-point midpoints)", fontsize=10, y=0.985)
-    fig.legend(handles=legend_handles(), loc="upper center", bbox_to_anchor=(0.5, 0.965), ncol=3, fontsize=7)
+        ax.set_xlabel("t (mm), column-a local, rail side +;\nview along -s (from outside the column)", fontsize=11)
+        ax.set_ylabel("z_S (mm)", fontsize=11)
+        ax.set_title(f"pose {pose} (tip {sj['tip_z_S']:.2f} z_S)", fontsize=12)
+        ax.tick_params(labelsize=10)
+        place_labels(ax, plabels, fs=10)
+    fig.suptitle("Step 12.3 column-a stabilizer bracket, t-z elevation: ear-to-descent-post gap\nand post-to-descent-arm clearance "
+                 "(outlines are projections; numbers (n) at the closest-point midpoints;\nfull pair list: out/tz_distances.json)",
+                 fontsize=12, y=0.995)
+    fig.legend(handles=legend_handles(), loc="upper center", bbox_to_anchor=(0.5, 0.94), ncol=2, fontsize=9.5)
+    (OUT / "tz_distances.json").write_text(json.dumps(tzd, indent=1), encoding="utf-8")
     p = HERE / "closeup_stab_bracket_a_tz.png"
+    fig.savefig(p, bbox_inches="tight")
+    plt.close(fig)
+    return p
+
+
+SEAT_IDS = ("receiver_seat", "receiver_spigot", "receiver_seat_angle_px", "receiver_seat_angle_nx")
+
+
+def seat_plan(mdir):
+    """r2 X2: plan view (from +Z) of the receiver seat at pose load. Dimensions from out/seat_plan.json (s3d_seat_plan.py under
+    freecadcmd, read off out/jig3d_load.FCStd): seat-hole polygon, spigot radius, angle legs and the spigot-bottom / horizontal-leg
+    overlap. Checks: mesh vertex boxes and seat_plan.json boxes against solids_load.json."""
+    mesh, sj, sols = load_pose("load", mdir)
+    off = check_placement({i: mesh[i] for i in SEAT_IDS}, sols)
+    sp = json.loads((OUT / "seat_plan.json").read_text(encoding="utf-8"))
+    off_fc = max(abs(a - b) for a, b in zip(sp["seat_bbox"] + sp["spigot_bbox"], sols["receiver_seat"]["bbox"] + sols["receiver_spigot"]["bbox"]))
+    for aid, a in sp["angles"].items():
+        off_fc = max(off_fc, max(abs(p - q) for p, q in zip(a["bbox"], sols[aid]["bbox"])))
+    sb, hole, r_sp = sp["seat_bbox"], sp["seat_hole"], sp["spigot_r"]
+    fig, ax = plt.subplots(figsize=(7.6, 8.4), dpi=150)
+    fs = 9
+    for aid, a in sp["angles"].items():
+        h, v = a["horizontal_leg"], a["vertical_leg"]
+        ax.add_patch(Rectangle((h[0], h[1]), h[2] - h[0], h[3] - h[1], facecolor=COL["assumed_envelope"], alpha=0.25, edgecolor="#7a0000", lw=0.8))
+        ax.add_patch(Rectangle((v[0], v[1]), v[2] - v[0], v[3] - v[1], facecolor="#7a0000", alpha=0.8, edgecolor="#7a0000", lw=0.8))
+        if a.get("overlap_outline"):
+            ax.add_patch(Polygon(a["overlap_outline"], closed=True, facecolor="none", edgecolor="k", hatch="////", lw=1.0, zorder=4))
+    seat = SPoly([(sb[0], sb[1]), (sb[3], sb[1]), (sb[3], sb[4]), (sb[0], sb[4])], [hole["outline"]])
+    ax.add_patch(Polygon(list(seat.exterior.coords), closed=True, facecolor=COL["design_fixed"], alpha=0.12, edgecolor=COL["design_fixed"], lw=1.2))
+    ax.add_patch(Polygon(hole["outline"], closed=True, facecolor="none", edgecolor=COL["design_fixed"], lw=1.2))
+    th = [k * math.pi / 180 for k in range(361)]
+    ax.plot([r_sp * math.cos(t) for t in th], [r_sp * math.sin(t) for t in th], color="k", lw=1.0, ls=(0, (8, 3, 2, 3)))
+    px = sp["angles"]["receiver_seat_angle_px"]
+    ob, uh = px["overlap_bbox"], px["under_hole_bbox"]
+    y_ov, y_uh, x_in = ob[3], uh[3], px["horizontal_leg"][0]
+    # dimensions
+    arr = dict(arrowstyle="<->", lw=0.7, shrinkA=0, shrinkB=0)
+    ax.annotate("", xy=(-hole["inradius"], 0), xytext=(hole["inradius"], 0), arrowprops=arr)
+    ax.text(0, 6, f"seat hole D{2 * hole['inradius']:.1f}\n({hole['sides']}-gon, inradius {hole['inradius']:.1f})", fontsize=fs, ha="center",
+            va="bottom", bbox=dict(fc="white", ec="none", alpha=0.85, pad=1))
+    a_sp = math.radians(250)
+    ax.annotate(f"spigot bottom face\nr {r_sp:.1f} (z_S {sp['spigot_bbox'][2]:.0f})", xy=(r_sp * math.cos(a_sp), r_sp * math.sin(a_sp)), xytext=(0, -30),
+                fontsize=fs, ha="center", va="center", bbox=dict(fc="white", ec="none", alpha=0.85, pad=1),
+                arrowprops=dict(arrowstyle="->", lw=0.7))
+    xd = 104
+    ax.annotate("", xy=(xd, -y_ov), xytext=(xd, y_ov), arrowprops=arr)
+    for y in (y_ov, -y_ov):
+        ax.plot([x_in, xd + 4], [y, y], color="k", lw=0.4)
+    ax.text(xd + 3, 0, f"overlap |y| < {y_ov:.2f}\n(spigot r {r_sp:.0f} on leg\nfrom x {x_in:.0f})", fontsize=fs, va="center", ha="left")
+    xd2 = 116
+    ax.annotate("", xy=(xd2, -y_uh), xytext=(xd2, y_uh), arrowprops=dict(arrowstyle="<->", lw=0.5, color="0.35", shrinkA=0, shrinkB=0))
+    ax.text(xd2, -y_uh - 4, f"leg under hole\n|y| < {y_uh:.2f}", fontsize=fs - 1, ha="center", va="top", color="0.25")
+    yd = -124
+    hl, vl = px["horizontal_leg"], px["vertical_leg"]
+    ax.annotate("", xy=(hl[0], yd), xytext=(hl[2], yd), arrowprops=arr)
+    ax.text((hl[0] + hl[2]) / 2, yd - 3, f"horizontal leg\nx {hl[0]:.0f} to {hl[2]:.0f}", fontsize=fs, ha="center", va="top")
+    for x in (hl[0], hl[2]):
+        ax.plot([x, x], [sb[1], yd - 2], color="k", lw=0.4)
+    ax.annotate(f"vertical leg x {vl[0]:.0f} to {vl[2]:.0f}\non the support inner face\n(x +-{sb[3]:.0f})", xy=(vl[0], 95), xytext=(30, 128),
+                fontsize=fs, ha="center", va="bottom", arrowprops=dict(arrowstyle="-", lw=0.6))
+    ax.annotate(f"seat plate {sb[3] - sb[0]:.0f} x {sb[4] - sb[1]:.0f},\nz_S {sb[2]:.0f} to {sb[5]:.0f}", xy=(-40, 100), xytext=(-95, 128),
+                fontsize=fs, ha="center", va="bottom", arrowprops=dict(arrowstyle="-", lw=0.6))
+    ax.set_xlim(-140, 150)
+    ax.set_ylim(-150, 160)
+    ax.set_aspect("equal")
+    ax.set_xlabel("x (mm), slot line C +X", fontsize=fs)
+    ax.set_ylabel("y (mm)", fontsize=fs)
+    ax.tick_params(labelsize=fs - 1)
+    ax.legend(handles=[Patch(facecolor=COL["design_fixed"], alpha=0.3, edgecolor=COL["design_fixed"], label="receiver_seat (translucent, over the angles)"),
+                       Patch(facecolor=COL["assumed_envelope"], alpha=0.3, edgecolor="#7a0000", label="angle horizontal leg, z_S 45 to 48 (ASSUMED)"),
+                       Patch(facecolor="#7a0000", label="angle vertical leg, z_S 18 to 48 (ASSUMED)"),
+                       Patch(facecolor="none", edgecolor="k", hatch="////", label=f"spigot bottom on the leg, {px['overlap_area']:.0f} mm2 per angle")],
+              loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=2, fontsize=fs - 1, framealpha=0.95)
+    ax.set_title("Receiver seat, plan from +Z, pose load (all poses alike: fixed parts)\nDimensions read off the built solids (jig3d_load.FCStd)",
+                 fontsize=fs + 1)
+    p = HERE / "plan_receiver_seat.png"
+    fig.savefig(p, bbox_inches="tight")
+    plt.close(fig)
+    return p, off, off_fc
+
+
+def section_pair(mdir, numbers, plane):
+    """r2 X1: one section pair per figure (load, capture_end), sized for a full-width page, numbers as section_screw_c.png.
+    Writes the pair's key to out/section_keys.json for the DOCX table."""
+    P = SP.params13()
+    th, s_c = P.get("jackscrew.angle")[2], P.get("frame_upper.radius")
+    if plane == "x0":
+        fig, axs = plt.subplots(1, 2, figsize=(9.4, 12.6), dpi=150)
+        xlim, xl = (-420, 420), "y (mm); seen from +X"
+    else:
+        fig, axs = plt.subplots(1, 2, figsize=(6.4, 12.6), dpi=150)
+        xlim, xl = (-140, 280), "t (mm) = x; from the drill axis"
+    fig.subplots_adjust(wspace=0.18, left=0.09, right=0.99, top=0.94, bottom=0.05)
+    used = {}
+    for ax, pose in zip(axs, ("load", "capture_end")):
+        title = f"x = 0, pose {pose}" if plane == "x0" else f"s = {s_c:g}, theta {th:g}, {pose}"
+        before = set(numbers)
+        labels = section_panel(ax, pose, mdir, numbers, plane, xlim, title, tfs=9.5)
+        assert set(numbers) == before, "section_pair: a part not numbered in section_screw_c.png"
+        used.update({t: True for t, _, _ in labels})
+        ax.set_xlabel(xl, fontsize=10)
+        ax.title.set_fontsize(11)
+        ax.tick_params(labelsize=9)
+        place_labels(ax, labels, fs=10)
+    axs[0].set_ylabel("z_S (mm)", fontsize=10)
+    keys = json.loads((OUT / "section_keys.json").read_text(encoding="utf-8")) if (OUT / "section_keys.json").exists() else {}
+    keys[plane] = sorted([[n, i] for i, n in numbers.items() if str(n) in used])
+    (OUT / "section_keys.json").write_text(json.dumps(keys, indent=1), encoding="utf-8")
+    p = HERE / f"section_screw_c_{plane}.png"
     fig.savefig(p, bbox_inches="tight")
     plt.close(fig)
     return p
@@ -483,6 +648,11 @@ if __name__ == "__main__":
     for pose in POSES:
         p, off = iso(pose, md, marks)
         print(p.name, f"mesh-vs-solids bbox max diff {off:.3f}")
-    print(section(md).name)
+    sp_, nums = section(md)
+    print(sp_.name)
+    for pl in ("x0", "s_c"):
+        print(section_pair(md, nums, pl).name)
     print(closeup("load", md).name)
     print(elevation(md).name)
+    p, off, off_fc = seat_plan(md)
+    print(p.name, f"mesh-vs-solids bbox max diff {off:.3f}; seat_plan.json-vs-solids {off_fc:.3f}")
