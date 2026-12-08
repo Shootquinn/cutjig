@@ -754,6 +754,7 @@ Ruling: the params-duplicate literals are a defect under the open file's §5.5 t
 | 12.4 gate | 2026-12-07 | Human: ACCEPTED frame stiffness (line in step12.4_engineer_layout.md). Sketch3d pytest 77/77. Steps 12.3 and 12.4 Complete. Next: send Sean Step12.4_3D_Handoff.docx and jig3d_start.FCStd on the human's word. |
 | 12.4 handoff | 2026-12-07 | Note to Sean written at the top of research/sean/gameplan.md (83d4575): package, fixed items, his open items, spare extrusion BOM, one HGH15CA block per carriage (6, none bought); Sean owns detailed design (Design Notes 29). Steps 12.1, 12.3, 12.4 marked Complete. No step open. |
 | 12.4 rails | 2026-12-08 | Human: three rails, full length, one uncut 1200 per column carrying both carriages (replaces two runs per column). Sean note item 6 and batch 7 B7-1 answered; Stroke recovered by the printed brackets, about 300 mm each (Design Notes 27). |
+| sean 8020 | 2026-12-08 | Human: no 8020 is cut; all 30-6060 used whole from stock on hand. Columns = three whole 1540 30-6060 (steel tube columns and welds void); base star members whole, printed node brackets; 12.4 base cuts void. Sean ruling 17. Sean gameplan compacted (d5d8f11). |
 ---
 
 ## Design Notes
