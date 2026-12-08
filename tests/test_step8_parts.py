@@ -97,12 +97,21 @@ def D(p=None):
     return K("jig.datum_a_above_floor", p)
 
 
-def member_cut(p, mid):
-    return [m for m in K("frame.members", p) if m["id"] == mid][0]["cut_mm"]
-
-
-# ------------------------------------------------------------------ part table (work order sections 1 and 6)
+# ------------------------------------------------------------------ part table (work order sections 1 and 6; re-pinned at 8.6.2, Design Notes 62, 63)
 X = "abc"
+COL_DEG = {"a": 150.0, "b": 30.0, "c": 270.0}   # column azimuths (DECLARED, Quinn 12.4; params jackscrew.angle lists the same three)
+QUINN_R = 290.0                                 # mm, column radius of Quinn's layout solids (DECLARED); params frame_upper.radius is 311 (DN 63 (a))
+SLOT_HALF = 15.0                                # mm, 30-series T-slot centre lines sit 15 either side of the face centre (slot pitch 30, DECLARED)
+HGR15_THRU, HGR15_CBORE = 4.5, 7.5              # mm, HIWIN HGR15 rail bolt hole and counterbore (DECLARED, catalogue; read on the built rail, MEASURED)
+POSE_DZ = {"load": 125.0, "start": 0.0, "capture_end": -500.0, "park": 125.0, "top_stop": 130.0}   # moving group offsets (MEASURED, solids_<pose>.json ring)
+LINK_AZ = (90, 210, 330)
+TIE_IDS = [f"tie_seg_{k}" for k in range(1, 7)]
+LINK_PIPES = [f"link_pipe_{a}_{k}" for a in LINK_AZ for k in (0, 1)]
+LINK_SOCKETS = [f"link_socket_{a}_{e}" for a in LINK_AZ for e in ("top", "bot")]
+# Quinn 12.4 solids that the 8.6.1 layout replaces (columns at R 311, rails at t -15 / +15, PVC links, printed tie ring and tower): no clearance list names them
+SUPERSEDED_Q = tuple(f"{b}_{x}" for b in ("rail", "rail_low", "carriage", "stab_carriage", "frame_upper", "tie_post", "foot_plate", "floor_pad",
+                                          "foot_gusset_l", "foot_gusset_r", "node_bracket_acute", "node_bracket_obtuse", "base_member") for x in X) + \
+    ("top_tie_plate", "link_90", "link_210", "link_330", "stand_node")
 
 
 def per(tmpl, xs=X):
@@ -118,38 +127,77 @@ def col(lists):
     return [[t.format(x=x) if "{x}" in t else t for t in lists] for x in X]
 
 
+def ride_dr(p=None):
+    """Radial shift of everything that rides the column, from Quinn's R 290 to params frame_upper.radius (DN 63 (a)); never negative."""
+    return max(0.0, K("frame_upper.radius", p) - QUINN_R)
+
+
+def ride_box(env, i, dr):
+    """Layout box grown by `dr` on the outward side of the column azimuth of instance i (suffix a, b, c); the inboard side keeps Quinn's value."""
+    c, s_ = math.cos(math.radians(COL_DEG[i[-1]])), math.sin(math.radians(COL_DEG[i[-1]]))
+    return [env[0] - dr * max(-c, 0.0), env[1] - dr * max(-s_, 0.0), env[2], env[3] + dr * max(c, 0.0), env[4] + dr * max(s_, 0.0), env[5]]
+
+
+def col_env(p, i):
+    """World box of the whole 60 x 60 column on its azimuth at R, z from datum A for the column length (ruling 17: whole 1540)."""
+    th, h = math.radians(COL_DEG[i[-1]]), K("profile.width", p) / 2.0
+    cx, cy, hx, hy = K("frame_upper.radius", p) * math.cos(th), K("frame_upper.radius", p) * math.sin(th), h * (abs(math.cos(th)) + abs(math.sin(th))), \
+        h * (abs(math.sin(th)) + abs(math.cos(th)))
+    return [cx - hx, cy - hy, D(p), cx + hx, cy + hy, D(p) + K("frame_upper.column_length", p)]
+
+
+def t_member_env(key):
+    """World box of a whole T-frame member lying on the strips: crossbar along x at y_c, stem along y at x 0 (params base.t_crossbar, base.t_stem)."""
+    def f(p, i):
+        h, d = K("profile.width", p) / 2.0, D(p)
+        if key == "base.t_crossbar":
+            length, yc = K(key, p)
+            return [-length / 2.0, yc - h, d - 2 * h, length / 2.0, yc + h, d]
+        length, y_end = K(key, p)
+        return [-h, y_end, d - 2 * h, h, y_end + length, d]
+    return f
+
+
+def saddle_points(x, p):
+    """Plan points of the 12 top M6 of the foot saddle on column x: rows |u| from the column centre along the member, on both slot lines (DN 63 (f))."""
+    th, R = math.radians(COL_DEG[x]), K("frame_upper.radius", p)
+    cx, cy = R * math.cos(th), R * math.sin(th)
+    m, n = ((1.0, 0.0), (0.0, 1.0)) if x in "ab" else ((0.0, 1.0), (1.0, 0.0))      # a, b on the crossbar (x), c on the stem (y)
+    return [[cx + sg * u * m[0] + v * n[0], cy + sg * u * m[1] + v * n[1]] for u in K("base.t_foot_bolt_rows", p) for sg in (-1, 1) for v in (-SLOT_HALF, SLOT_HALF)]
+
+
+def tower_insert_count(p):
+    """HGR15 holes per tower: the rail holes above the column top (heat-set inserts in the tower face), for both rails of the column."""
+    z0, e, pitch = K("guide.rail_z", p)[0] + D(p), N("guide.rail_bolt_end", p), N("guide.rail_bolt_pitch", p)
+    top = D(p) + K("frame_upper.column_top_z", p)
+    above = sum(1 for k in range(rail_holes(p, "guide.rail_length")) if z0 + e + k * pitch > top)
+    return above * (K("guide.rail_count", p) // len(X))
+
+
 TAGS = ("090p0", "092p5", "095p0", "097p5", "100p0", "102p5", "105p0")
 
-# Hole spec fields: name, d, count (per group), pitch, radius, points (params key of plan points; only holes at the points count),
-# mate (instance id template or list), zone (Quinn solid id template or callable x -> id; holes outside its start bbox grown
-# ZONE_GROW are dropped first), zone_axes ("xyz" or "xy"), per_x (single-instance part: one group per x in X).
+# Hole spec fields: name, d, count (per group), pitch, radius, points (params key of plan points, or a callable (x, p) -> points; only holes at the points count),
+# mate (instance id template or list, or a callable x -> id), zone (Quinn solid id template or callable x -> id; holes outside its start bbox grown
+# ZONE_GROW are dropped first), zone_axes ("xyz" or "xy"), per_x (single-instance part: one group per x in X), ride (zone s range grows outward by
+# ride_dr: the column carries the item at R 311, Quinn drew it at R 290). A None entry in "holes" is a RETIRED spec: it keeps its index so the other
+# W4 ids do not change (RETIRE rows in step83_change_list.md section 5).
+# Part rows with `envb` take their W3 box from params (callable (p, instance id) -> box); `ride` grows a Quinn layout envelope by ride_dr in x and y.
 PARTS = [
-    # ---- Step 8.5 base and stand package
-    dict(id="star_member_c", step="8.5", module="star", make="cut 8020", inst=["star_member_c"], layout=[["base_member_c"]],
-         clear=[["loadcell_box"]], place=[("length", lambda p: member_cut(p, "C"), 0.5, "eq"), ("top_z", lambda p: D(p), 0.05, "eq")]),
-    dict(id="star_member_ab", step="8.5", module="star", make="cut 8020", inst=["star_member_a", "star_member_b"],
-         layout=[["base_member_a"], ["base_member_b"]], clear=[[], []],
-         place=[("length", lambda p: member_cut(p, "A/B"), 0.5, "eq"), ("top_z", lambda p: D(p), 0.05, "eq")]),
-    dict(id="node_wedge_acute", step="8.5", module="base_print", make="printed CF-PC", inst=["node_wedge_acute_a", "node_wedge_acute_b"],
-         layout=[["node_bracket_acute_a"], ["node_bracket_acute_b"]], clear=[[], []], printed="base.node_bracket_print_orientation",
-         place=[("top_z", lambda p: D(p), 0.05, "eq"), ("leg", lambda p: K("base.node_bracket_leg", p), 0.5, "eq")],
-         holes=[dict(name="M6 T-nut, 4 per leg", d=lambda p: K("foot.m6_hole", p), count=lambda p: 8, pitch=50.0)]),
-    dict(id="node_wedge_obtuse", step="8.5", module="base_print", make="printed CF-PC", inst=["node_wedge_obtuse_a", "node_wedge_obtuse_b"],
-         layout=[["node_bracket_obtuse_a"], ["node_bracket_obtuse_b"]], clear=[[], []], printed="base.node_bracket_print_orientation",
-         place=[("top_z", lambda p: D(p), 0.05, "eq"), ("leg", lambda p: K("base.node_bracket_leg", p), 0.5, "eq")],
-         holes=[dict(name="M6 T-nut, 4 per leg", d=lambda p: K("foot.m6_hole", p), count=lambda p: 8, pitch=50.0)]),
-    dict(id="foot_gusset", step="8.5", module="base_print", make="printed CF-PC",
-         inst=[f"foot_gusset_{s}_{x}" for x in X for s in "lr"], layout=[[f"foot_gusset_{s}_{x}"] for x in X for s in "lr"],
-         clear=[[], [], [], [], ["loadcell_box"], ["loadcell_box"]], printed="base.foot_gusset_print_orientation",
-         place=[("height", lambda p: K("base.foot_gusset_height", p), 0.5, "eq"),
-                ("wall", lambda p: N("base.foot_gusset_wall", p), 0.2, "ge")],
-         holes=[dict(name="2 x M8 through the tube, 2 x M8 through the foot plate, spacer-sleeved", d=lambda p: N("base.foot_gusset_sleeve", p)[1],
-                     count=lambda p: 4, mate="column_{x}")]),
-    dict(id="stand_node_pad", step="8.5", module="stand", make="machined steel plate 8", inst=["stand_node_pad"], layout=[["stand_node"]],
-         clear=[[]], place=[("top_z", lambda p: D(p) + K("base.stand_node_size", p)[2], 0.05, "eq"), ("axis_r", lambda p: 0.0,
-                                                                                                         lambda p: K("base.stand_node_tol", p), "eq")],
-         holes=[dict(name="4 x M6 clearance, coaxial with stand_receiver and the C slot lines", d=lambda p: K("foot.m6_hole", p),
-                     count=lambda p: len(nonempty("base.stand_node_bolts", p)), points="base.stand_node_bolts", mate="stand_receiver")]),
+    # ---- Step 8.5 base and stand package, re-pinned to the T frame (DN 63 (c), (f); ruling 17)
+    dict(id="t_crossbar", step="8.6.2", module="frame_t", make="whole 30-6060 952, no cut (ruling 17)", inst=["t_crossbar"], layout=None,
+         envb=t_member_env("base.t_crossbar"), clear=[[]],
+         place=[("length", lambda p: K("base.t_crossbar", p)[0], 0.5, "eq"), ("top_z", lambda p: D(p), 0.05, "eq")]),
+    dict(id="t_stem", step="8.6.2", module="frame_t", make="whole 30-6060 644, no cut (ruling 17)", inst=["t_stem"], layout=None,
+         envb=t_member_env("base.t_stem"), clear=[["loadcell_box"]],
+         place=[("length", lambda p: K("base.t_stem", p)[0], 0.5, "eq"), ("top_z", lambda p: D(p), 0.05, "eq")]),
+    dict(id="foot_saddle", step="8.6.2", module="frame_t", make="printed CF-PC, one identical part x3 (DN 63 (f))", inst=per("foot_saddle_{x}"),
+         layout=None, clear=[[], [], ["loadcell_box"]], printed="base.t_foot_saddle",
+         place=[("socket_axis_r", lambda p: K("frame_upper.radius", p), 0.2, "eq"), ("height", lambda p: K("base.t_foot_saddle", p)[3], 0.5, "ge")],
+         holes=[dict(name="12 x M6 clearance on the two T-slot lines, rows |u| 55 / 95 / 135", d=lambda p: K("foot.m6_hole", p),
+                     count=lambda p: K("base.t_foot_bolts", p)[0], points=saddle_points)]),
+    dict(id="t_joint", step="8.6.2", module="frame_t", make="printed CF-PC Qmod v2 inside-corner bracket, x2 (DN 63 (c), (e))", inst=["t_joint_0", "t_joint_1"],
+         layout=None, clear=[[], []], printed="base.t_joint",
+         holes=[dict(name="Qmod v2 6 x D6.5 per leg, 30 across", d=lambda p: 6.5, count=lambda p: 12, pitch=30.0)]),
     dict(id="stand_receiver", step="8.5", module="receiver", make="printed CF-PC", inst=["stand_receiver"], layout=None,
          env=lambda p: (N("stand.envelope_r", p), D(p) + K("base.stand_node_size", p)[2],
                         D(p) + K("base.stand_node_size", p)[2] + N("stand.height_max", p)),
@@ -158,8 +206,8 @@ PARTS = [
                 ("axis_r", lambda p: 0.0, lambda p: K("base.stand_node_tol", p), "eq"),
                 ("flange_thickness", lambda p: N("stand.flange_thickness", p), 0.2, "eq"),
                 ("pocket_floor", lambda p: N("stand.floor_thickness", p), 0.2, "eq")],
-         holes=[dict(name="4 x M6 clearance through the flange, heads in the plinth cavity", d=lambda p: N("stand.bolt_clear", p),
-                     count=lambda p: len(nonempty("base.stand_node_bolts", p)), points="base.stand_node_bolts", mate="stand_node_pad")]),
+         holes=[dict(name="8 x M6 clearance through the flange on the stem slot lines, heads in the plinth cavity (DN 63 (c))",
+                     d=lambda p: N("stand.bolt_clear", p), count=lambda p: len(nonempty("base.stand_node_bolts", p)), points="base.stand_node_bolts")]),
     dict(id="collet", step="8.5", module="collet_family", make="printed", inst=[f"collet_{t}" for t in TAGS], layout=None,
          env=None, clear=[[] for _ in TAGS], printed="collet.print_orientation",
          place=[("length", lambda p: N("collet.length", p)[0], 0.0, "ge"), ("length", lambda p: N("collet.length", p)[1], 0.0, "le"),
@@ -170,50 +218,55 @@ PARTS = [
          place=[("collar_top_z", lambda p: K("stop.height_z", p) - K("stop.g_stop", p) + D(p), 0.0, "le"),
                 ("receiver_gap", lambda p: N("fit.holder_receiver_gap", p), 0.0, "ge")]),
     dict(id="wingnut", step="8.5", module="nut", make="printed", inst=["wingnut"], layout=None, env=None,
-         clear=[["base_member_a", "base_member_b", "base_member_c", "stand_node"]], printed="nut.print_orientation",
+         clear=[["t_stem", "t_crossbar"]], printed="nut.print_orientation",
          place=[("axis_r", lambda p: 0.0, lambda p: K("base.stand_node_tol", p), "eq")]),
     dict(id="washer", step="8.5", module="washer", make="cut PTFE sheet", inst=["washer"], layout=None, env=None, clear=[[]],
          place=[("seat_overlap", lambda p: 0.0, 0.0, "le")]),
     dict(id="loadcell_box", step="8.5", module="stand", make="bought enclosure, 4 wood screws", inst=["loadcell_box"], layout=None,
-         env="box_xy", clear=[["foot_plate_c", "foot_gusset_l_c", "foot_gusset_r_c", "base_member_c", "floor_pad_c"]],
+         env="box_xy", clear=[["foot_saddle_c", "t_stem"]],
          place=[("bottom_z", lambda p: K("base.plywood", p)[2], 0.05, "eq")],
          holes=[dict(name="lamp hole in the bought lid", d=lambda p: N("loadcell.lamp_hole_d", p), count=lambda p: 1),
                 dict(name="cable entry, M20 gland in the +x wall (8.5 production, Designer gate FIX 2)", d=lambda p: N("loadcell.cable_entry", p)[1],
                      count=lambda p: N("loadcell.cable_entry", p)[0])]),
-    # ---- Step 8.6 rings, columns and rail hardware package
-    dict(id="column", step="8.6", module="frame_upper", make="steel tube weldment (columns + tie ring, one fixture)", inst=per("column_{x}"),
-         layout=col(["frame_upper_{x}", "foot_plate_{x}", "tie_post_{x}"]), clear=[[], [], []],
-         place=[("axis_r", lambda p: K("frame_upper.radius", p), 0.2, "eq"), ("foot_bottom_z", lambda p: D(p), 0.05, "eq")],
-         holes=[dict(name="HGR15 rail M4 tapped, upper run", d=lambda p: N("guide.rail_bolt_tap_drill", p), zone="rail_{x}",
-                     count=lambda p: rail_holes(p, "guide.rail_length"), pitch=lambda p: N("guide.rail_bolt_pitch", p), mate="rail_upper_{x}"),
-                dict(name="HGR15 rail M4 tapped, lower run", d=lambda p: N("guide.rail_bolt_tap_drill", p), zone="rail_low_{x}",
-                     count=lambda p: rail_holes(p, "guide.rail_length_low"), pitch=lambda p: N("guide.rail_bolt_pitch", p),
-                     mate="rail_lower_{x}"),
+    # ---- Step 8.6 rings, columns and rail hardware package (8.6.2 re-pin: whole columns, towers, printed tie ring, two rails per column, PVC links)
+    dict(id="column", step="8.6", module="frame_upper", make="whole 1540 30-6060, no weld (rulings 11, 17)", inst=per("column_{x}"),
+         layout=None, envb=col_env, clear=[[], [], []],
+         place=[("axis_r", lambda p: K("frame_upper.radius", p), 0.2, "eq"), ("foot_bottom_z", lambda p: D(p), 0.05, "eq"),
+                ("length", lambda p: K("frame_upper.column_length", p), 0.5, "eq")],
+         holes=[None,   # 0 RETIRED: rail M4 tapped, upper run (ruling 17: rails sit on drop-in T-nuts, the column carries no rail holes)
+                None,   # 1 RETIRED: rail M4 tapped, lower run (ruling 4, 17)
                 dict(name="load-cell seat 2 x M8, near wall", d=lambda p: K("loadcell.hole_near", p), count=lambda p: 2,
-                     zone="loadcell_seat_leg_{x}", mate="loadcell_seat_{x}"),
-                dict(name="foot plate 8 x M8 clearance on the member top slot lines", d=lambda p: K("foot.m8_hole", p), count=lambda p: 8,
-                     points="frame_upper.foot_bolts_{x}"),
-                dict(name="foot gusset l, M8 through the tube wall", d=lambda p: N("base.foot_gusset_sleeve", p)[1], count=lambda p: 2,
-                     zone="foot_gusset_l_{x}", mate="foot_gusset_l_{x}"),
-                dict(name="foot gusset r, M8 through the tube wall", d=lambda p: N("base.foot_gusset_sleeve", p)[1], count=lambda p: 2,
-                     zone="foot_gusset_r_{x}", mate="foot_gusset_r_{x}"),
+                     zone="loadcell_seat_leg_{x}", mate="loadcell_seat_{x}", ride=True),
+                None,   # 3 RETIRED: foot plate 8 x M8 (steel foot plates void, DN 63 (c), (f))
+                None,   # 4 RETIRED: foot gusset l (gussets void, DN 63 (c))
+                None,   # 5 RETIRED: foot gusset r
                 dict(name="descent cleat through-bolts, near wall", d=lambda p: N("descent.cleat_bolts", p)[1],
-                     count=lambda p: N("descent.cleat_bolts", p)[0], zone=lambda x: qd("descent_arm", x), mate="descent_arm_{x}"),
-                dict(name="top guide through-bolts", d=lambda p: N("top_guide.column_bolts", p)[1],
-                     count=lambda p: N("top_guide.column_bolts", p)[0], zone="bracket_guide_{x}", mate="top_guide_{x}")]),
-    dict(id="tie_ring", step="8.6", module="frame_upper", make="steel weldment (with the columns)", inst=["tie_ring"], layout=[["top_tie_plate"]],
-         clear=[["drill_ring", "top_bracket_a", "top_bracket_b", "top_bracket_c"]],
+                     count=lambda p: N("descent.cleat_bolts", p)[0], zone=lambda x: qd("descent_arm", x), mate="descent_arm_{x}", ride=True),
+                None]),  # 7 RETIRED: top guide through-bolts (the guide sits on the tower, DN 63 (a))
+    dict(id="tower", step="8.6.2", module="tower", make="printed CF-PC, one per column (DN 63 (a), (e))", inst=per("tower_{x}"), layout=None,
+         clear=col(["drill_ring", "screw_{x}"]), printed="tower.print_orientation",
+         place=[("top_z", lambda p: K("top_guide.stop_face_z", p) + D(p), 0.05, "eq")],
+         holes=[dict(name="rail M4 heat-set insert holes above the column top, both rails, 60 pitch", d=lambda p: N("tower.insert_hole", p),
+                     count=tower_insert_count, pitch=lambda p: N("guide.rail_bolt_pitch", p)),
+                dict(name="guide cap bolts, coaxial with the cap", d=lambda p: N("tower.cap_bolts", p)[2], count=lambda p: N("tower.cap_bolts", p)[0],
+                     mate="top_guide_{x}")]),
+    dict(id="tie_segment", step="8.6.2", module="tie_ring", make="printed CF-PC arc, 6 in all (DN 63 (a), DN 62 (b))", inst=TIE_IDS, layout=None,
+         clear=[["drill_ring"] for _ in TIE_IDS], printed="frame_upper.tie_form",
          place=[("r_out", lambda p: K("frame_upper.tie_plate_r_out", p), 0.2, "eq"), ("r_in", lambda p: K("frame_upper.tie_plate_r_in", p), 0.2, "eq"),
                 ("bottom_z", lambda p: K("frame_upper.top_tie_z", p) + D(p), 0.1, "eq")]),
-    dict(id="rail", step="8.6", module="frame_upper", make="bought HGR15, cut", inst=per("rail_upper_{x}") + per("rail_lower_{x}"),
-         layout=[[f"rail_{x}"] for x in X] + [[f"rail_low_{x}"] for x in X], clear=[[] for _ in range(6)],
-         place=[("length", lambda p: K("guide.rail_length", p), 0.5, "eq")]),
-    dict(id="drill_ring", step="8.6", module="ring", make="flat 6061-T6 plate, profile-cut, drilled and tapped", inst=["drill_ring"],
+    dict(id="rail", step="8.6", module="frame_upper", make="bought HGR15, uncut 1200, two per column (ruling 4)", inst=per("rail_lift_{x}") + per("rail_stab_{x}"),
+         layout=None, clear=[[] for _ in range(6)],
+         place=[("length", lambda p: K("guide.rail_length", p), 0.5, "eq"), ("bottom_z", lambda p: K("guide.rail_z", p)[0] + D(p), 0.1, "eq"),
+                ("top_z", lambda p: K("guide.rail_z", p)[1] + D(p), 0.1, "eq"), ("rail_abs_t", lambda p: abs(K("guide.lift_rail_t", p)), 0.2, "eq")],
+         holes=[dict(name="HGR15 bolt holes (4.5 through), 60 pitch from 20", d=lambda p: HGR15_THRU, count=lambda p: rail_holes(p, "guide.rail_length"),
+                     pitch=lambda p: N("guide.rail_bolt_pitch", p)),
+                dict(name="HGR15 counterbores (7.5), 60 pitch from 20", d=lambda p: HGR15_CBORE, count=lambda p: rail_holes(p, "guide.rail_length"),
+                     pitch=lambda p: N("guide.rail_bolt_pitch", p))]),
+    dict(id="drill_ring", step="8.6", module="ring", make="saw-cut, drilled bar-stock spider (DN 62 (b))", inst=["drill_ring"],
          layout=[["ring", "ring_lobe_a", "ring_lobe_b", "ring_lobe_c", "nut_housing_a", "nut_housing_b", "nut_housing_c"]],
-         clear=[per("rail_{x}") + per("rail_low_{x}") + per("frame_upper_{x}") + per("carriage_{x}") + ["top_tie_plate"]],
+         clear=[per("rail_lift_{x}") + per("rail_stab_{x}") + per("column_{x}") + per("tower_{x}") + TIE_IDS],
          place=[("r_at_rail_max", lambda p: N("ring.r_max_at_rail", p), 0.0, "le"), ("thickness", lambda p: K("ring.thickness", p), 0.1, "eq")],
-         holes=[dict(name="link M8 tapped blind, helical-coil insert", d=lambda p: N("link.ring_hole_drill", p), count=lambda p: K("link.count", p),
-                     radius=lambda p: K("link.radius", p)),
+         holes=[None,   # 0 RETIRED: link M8 tapped blind (M8 link rods void, DN 63 (d))
                 dict(name="jack screw pass hole", d=lambda p: N("ring.screw_pass_hole", p), count=lambda p: 1,
                      zone="nut_housing_{x}", zone_axes="xy", per_x=True),
                 dict(name="nut flange 3 x M5 tapped", d=lambda p: N("ring.nut_screw_tap_drill", p), count=lambda p: 3,
@@ -221,56 +274,62 @@ PARTS = [
                 dict(name="top bracket 2 x M5 clearance per foot", d=lambda p: N("ring.bracket_bolt_hole", p), count=lambda p: 4,
                      zone="top_bracket_{x}", zone_axes="xy", per_x=True, mate="top_bracket_{x}"),
                 dict(name="drive support box holes on the lobe", d=lambda p: N("ring.support_box_hole_d", p),
-                     count=lambda p: len(nonempty("ring.support_box_holes", p)), zone="ring_lobe_{x}", zone_axes="xy", per_x=True)]),
-    dict(id="top_bracket", step="8.6", module="ring_brackets", make="printed CF-PC", inst=per("top_bracket_{x}"), layout=col(["top_bracket_{x}"]),
-         clear=col(["rail_{x}", "frame_upper_{x}", "screw_{x}", "anchor_block_{x}", "top_tie_plate", "tie_post_{x}", "top_guide_{x}"]),
+                     count=lambda p: len(nonempty("ring.support_box_holes", p)), zone="ring_lobe_{x}", zone_axes="xy", per_x=True),
+                dict(name="PVC link sockets, 4 x M5 clearance per position", d=lambda p: N("link.socket_bolts", p)[1],
+                     count=lambda p: len(LINK_AZ) * N("link.socket_bolts", p)[0], mate=[f"link_socket_{a}_top" for a in LINK_AZ])]),
+    dict(id="top_bracket", step="8.6", module="ring_brackets", make="printed CF-PC, gusseted", inst=per("top_bracket_{x}"),
+         layout=col(["top_bracket_{x}"]), ride=True,
+         clear=col(["rail_lift_{x}", "rail_stab_{x}", "column_{x}", "screw_{x}", "anchor_block_{x}", "tower_{x}", "top_guide_{x}"]),
          printed="top_bracket.print_orientation",
-         place=[("flange_gap", lambda p: 0.0, lambda p: K("fit.model_contact_gap", p), "eq")],
-         holes=[dict(name="HGH15CA 4 x M4", d=lambda p: N("guide.block_bolt_hole", p), count=lambda p: 4,
-                     pitch=lambda p: N("guide.block_bolt_pattern", p)[0], mate="carriage_{x}"),
+         place=[("flange_face_s", lambda p: flange_face_s_want(p), lambda p: K("fit.model_contact_gap", p), "eq")],
+         holes=[dict(name="HGH15CA 4 x M4 on 26 x 26", d=lambda p: N("guide.block_bolt_hole", p), count=lambda p: 4,
+                     pitch=lambda p: N("guide.block_bolt_pattern", p)[0]),
                 dict(name="ring 2 x M5 heat-set inserts per foot", d=lambda p: N("ring.bracket_insert_hole", p), count=lambda p: 4, mate="drill_ring")]),
-    dict(id="bottom_bracket", step="8.6", module="ring_brackets", make="printed CF-PC", inst=per("bottom_bracket_{x}"),
-         layout=col(["bottom_bracket_{x}"]),
-         clear=col(["coupling_sleeve_{x}", "frame_upper_{x}", "rail_low_{x}", "rail_{x}", "screw_{x}", "camera",
-                    "loadcell_seat_{x}", "descent_arm_{x}"]),
+    dict(id="bottom_bracket", step="8.6", module="ring_brackets", make="printed CF-PC, gusseted, stands on the stabilizer ring", inst=per("bottom_bracket_{x}"),
+         layout=None,
+         clear=col(["column_{x}", "rail_lift_{x}", "rail_stab_{x}", "screw_{x}", "camera", "loadcell_seat_{x}", "descent_arm_{x}"]),
          printed="bottom_bracket.print_orientation", motor=True,
-         place=[("flange_gap", lambda p: 0.0, lambda p: K("fit.model_contact_gap", p), "eq")],
+         place=[("flange_face_s", lambda p: flange_face_s_want(p), lambda p: K("fit.model_contact_gap", p), "eq"),
+                ("height", lambda p: K("bottom_bracket.stand_height", p), 0.5, "eq")],
          holes=[dict(name="HGH15CA 4 x M4 (one block)", d=lambda p: N("guide.block_bolt_hole", p), count=lambda p: 4,
-                     pitch=lambda p: N("guide.block_bolt_pattern", p)[0], mate="stab_carriage_{x}"),
+                     pitch=lambda p: N("guide.block_bolt_pattern", p)[0]),
                 dict(name="stabilizer 4 x M5 heat-set inserts per foot", d=lambda p: N("ring.bracket_insert_hole", p), count=lambda p: 8, mate="stabilizer_ring")]),
-    dict(id="stabilizer_ring", step="8.6", module="stabilizer", make="machined 6061 plate", inst=["stabilizer_ring"],
+    dict(id="stabilizer_ring", step="8.6", module="stabilizer", make="saw-cut, drilled bar-stock (DN 62 (b))", inst=["stabilizer_ring"],
          layout=[["stabilizer_ring"]],
-         clear=[per("frame_upper_{x}") + per("rail_{x}") + per("rail_low_{x}") + per("screw_{x}") + per("descent_arm_{x}")],
+         clear=[per("column_{x}") + per("rail_lift_{x}") + per("rail_stab_{x}") + per("screw_{x}") + per("descent_arm_{x}")],
          place=[("od", lambda p: K("stabilizer.ring_od", p), 0.2, "eq")],
-         holes=[dict(name="link D9 clearance", d=lambda p: N("link.stab_hole", p), count=lambda p: K("link.count", p),
-                     radius=lambda p: K("link.radius", p)),
+         holes=[None,   # 0 RETIRED: link D9 clearance (M8 link rods void, DN 63 (d))
                 dict(name="bottom bracket 4 x M5 clearance per foot", d=lambda p: N("ring.bracket_bolt_hole", p), count=lambda p: 8,
-                     zone="bottom_bracket_{x}", zone_axes="xy", per_x=True, mate="bottom_bracket_{x}")]),
+                     zone="bottom_bracket_{x}", zone_axes="xy", per_x=True, mate="bottom_bracket_{x}"),
+                dict(name="PVC link sockets, 4 x M5 clearance per position", d=lambda p: N("link.socket_bolts", p)[1],
+                     count=lambda p: len(LINK_AZ) * N("link.socket_bolts", p)[0], mate=[f"link_socket_{a}_bot" for a in LINK_AZ])]),
     dict(id="roller_carrier", step="8.6", module="stabilizer", make="machined steel", inst=per("roller_carrier_{x}"),
          layout=col(["roller_carrier_{x}"]), clear=[[], [], []], place=[("stud_r", lambda p: K("stabilizer.stud_r", p), 0.2, "eq")]),
-    dict(id="anchor_block", step="8.6", module="lift_stack", make="machined 6061", inst=per("anchor_block_{x}") + per("anchor_cover_{x}"),
+    dict(id="anchor_block", step="8.6", module="lift_stack", make="printed CF-PC block and cover (DN 63 (e); close report section 4)",
+         inst=per("anchor_block_{x}") + per("anchor_cover_{x}"), printed="lift_stack.print_orientation",
          layout=col(["anchor_{x}"]) * 2,
-         clear=col(["rail_low_{x}", "rail_{x}", "frame_upper_{x}", "top_bracket_{x}", "descent_arm_{x}"]) * 2,
+         clear=col(["rail_lift_{x}", "rail_stab_{x}", "column_{x}", "top_bracket_{x}", "descent_arm_{x}"]) * 2,
          place=[("axis_r", lambda p: K("jackscrew.pitch_radius", p), 0.1, "eq")], motor=True),
-    dict(id="loadcell_carrier", step="8.6", module="lift_stack", make="machined steel", inst=per("loadcell_carrier_{x}"),
-         layout=col(["bracket_anchor_{x}", "loadcell_foot_{x}"]),
-         clear=col(["rail_{x}", "rail_low_{x}", "top_bracket_{x}", "descent_arm_{x}"]), place=[]),
-    dict(id="loadcell_seat", step="8.6", module="lift_stack", make="machined steel L", inst=per("loadcell_seat_{x}"),
-         layout=col(["loadcell_seat_{x}", "loadcell_seat_leg_{x}"]),
-         clear=col(["rail_low_{x}", "rail_{x}", "stab_carriage_{x}", "bottom_bracket_{x}", "descent_arm_{x}"]),
+    dict(id="loadcell_carrier", step="8.6", module="lift_stack", make="printed CF-PC, 16 to 20 thick (close report section 4)", inst=per("loadcell_carrier_{x}"),
+         layout=col(["bracket_anchor_{x}", "loadcell_foot_{x}"]), printed="lift_stack.print_orientation",
+         clear=col(["rail_lift_{x}", "rail_stab_{x}", "top_bracket_{x}", "descent_arm_{x}"]), place=[]),
+    dict(id="loadcell_seat", step="8.6", module="lift_stack", make="printed CF-PC, leg B 20 thick (close report section 4)", inst=per("loadcell_seat_{x}"),
+         layout=col(["loadcell_seat_{x}", "loadcell_seat_leg_{x}"]), ride=True, printed="lift_stack.print_orientation",
+         clear=col(["rail_lift_{x}", "rail_stab_{x}", "bottom_bracket_{x}", "descent_arm_{x}"]),
          place=[("shelf_bottom_z", lambda p: K("loadcell.seat_shelf_z", p)[0] + D(p), 0.1, "eq")]),
-    dict(id="top_guide", step="8.6", module="lift_stack", make="machined 6061", inst=per("top_guide_{x}"),
-         layout=col(["guide_{x}", "bracket_guide_{x}", "stop_sleeve_{x}", "home_switch_{x}"]),
-         clear=col(["carriage_{x}", "top_bracket_{x}", "rail_{x}"]),
+    dict(id="top_guide", step="8.6", module="lift_stack", make="printed CF-PC guide cap on the tower (close report section 4)", inst=per("top_guide_{x}"),
+         layout=col(["guide_{x}", "bracket_guide_{x}", "stop_sleeve_{x}", "home_switch_{x}"]), ride=True, printed="tower.print_orientation",
+         clear=col(["top_bracket_{x}", "rail_lift_{x}"]),
          place=[("bearing_z", lambda p: K("jackscrew.guide_bearing_z", p) + D(p), 0.1, "eq"),
-                ("axis_r", lambda p: K("jackscrew.pitch_radius", p), 0.1, "eq")],
-         holes=[dict(name="column through-bolts", d=lambda p: N("top_guide.column_bolts", p)[2],
-                     count=lambda p: N("top_guide.column_bolts", p)[0], mate="column_{x}")]),
-    dict(id="descent_arm", step="8.6", module="lift_stack", make="steel flat weldment (arm, cleat, post), bolted to the column",
+                ("axis_r", lambda p: K("jackscrew.pitch_radius", p), 0.1, "eq"),
+                ("stop_face_z", lambda p: K("top_guide.stop_face_z", p) + D(p), 0.05, "eq")],
+         holes=[None,   # 0 RETIRED: column through-bolts (DN 63 (a): the cap bolts to the tower)
+                dict(name="cap bolts to the tower", d=lambda p: N("tower.cap_bolts", p)[1], count=lambda p: N("tower.cap_bolts", p)[0],
+                     mate="tower_{x}")]),
+    dict(id="descent_arm", step="8.6", module="lift_stack", make="steel flat 40 x 20, bolted to the column, no weld (close report section 4)",
          inst=per("descent_arm_{x}"),
-         layout=[[qd("descent_arm", x), qd("descent_stop_post", x)] for x in X],
-         clear=[[f"rail_{x}", f"rail_low_{x}", f"carriage_{x}", f"stab_carriage_{x}", f"bottom_bracket_{x}", "stabilizer_ring",
-                 f"loadcell_seat_{x}", "link_90", "link_210", "link_330"] for x in X],
+         layout=[[qd("descent_arm", x), qd("descent_stop_post", x)] for x in X], ride=True,
+         clear=[[f"rail_lift_{x}", f"rail_stab_{x}", f"bottom_bracket_{x}", "stabilizer_ring", f"loadcell_seat_{x}"] + LINK_PIPES for x in X],
          place=[("bottom_z", lambda p: K("descent.arm_z", p) + D(p), 0.1, "eq")],
          holes=[dict(name="cleat through-bolts to the column", d=lambda p: N("descent.cleat_bolts", p)[2],
                      count=lambda p: N("descent.cleat_bolts", p)[0], mate="column_{x}")]),
@@ -280,31 +339,34 @@ PARTS = [
          holes=[dict(name="pad bolts to the post", d=lambda p: N("descent.pad_bolts", p)[1], count=lambda p: N("descent.pad_bolts", p)[0],
                      mate="descent_arm_{x}")]),
     dict(id="jackscrew", step="8.6", module="lift_stack", make="bought Tr14x3 bar, ends turned", inst=per("jackscrew_{x}"),
-         layout=col(["screw_{x}", "screw_end_{x}"]), clear=col(["rail_{x}", "rail_low_{x}", "frame_upper_{x}"]),
+         layout=col(["screw_{x}", "screw_end_{x}"]), clear=col(["rail_lift_{x}", "rail_stab_{x}", "column_{x}"]),
          place=[("bar_length", lambda p: N("jackscrew.bar_length", p), 0.5, "eq"), ("axis_r", lambda p: K("jackscrew.pitch_radius", p), 0.1, "eq")]),
-    dict(id="coupling_sleeve", step="8.6", module="lift_stack", make="bent steel sheet", inst=per("coupling_sleeve_{x}"),
-         layout=col(["coupling_sleeve_{x}"]), clear=col(["bottom_bracket_{x}"]), motor=True,
-         place=[("side", lambda p: K("liftmotor.coupling_sleeve_side", p), 0.2, "eq")]),
     dict(id="liftmotor", step="8.6", module="lift_stack", make="bought NEMA 17 (frame DECLARED, body length open)", inst=per("liftmotor_{x}"),
          layout=None, env=None, clear=[[], [], []], motor=True,
          place=[("face", lambda p: K("liftmotor.body", p), 0.05, "eq"), ("bolt_square", lambda p: K("liftmotor.bolt_pattern", p), 0.05, "eq"),
                 ("pilot_d", lambda p: K("liftmotor.pilot", p)[0], 0.05, "eq"), ("shaft_d", lambda p: K("liftmotor.shaft_od", p), 0.02, "eq"),
                 ("face_z", lambda p: K("jackscrew.anchor_z", p) + D(p) - K("liftmotor.coupling_length", p), 0.1, "eq")]),
-    dict(id="link_rod", step="8.6", module="ring", make="bought M8 rod, cut", inst=["link_rod_90", "link_rod_210", "link_rod_330"],
-         layout=[["link_90"], ["link_210"], ["link_330"]], clear=[[], [], []],
-         place=[("length", lambda p: K("link.length", p), 0.5, "eq"), ("axis_r", lambda p: K("link.radius", p), 0.2, "eq")]),
+    dict(id="link_pipe", step="8.6.2", module="link", make="bought 3/4 in Sch 40 PVC, hacksaw cut (DN 63 (d))", inst=LINK_PIPES, layout=None,
+         clear=[[] for _ in LINK_PIPES],
+         place=[("length", lambda p: K("link.pipe_cut_length", p), 0.5, "eq"), ("od", lambda p: K("link.pipe", p)[0], 0.05, "eq"),
+                ("axis_r", lambda p: math.hypot(K("link.radius", p), K("link.pipe_pitch", p) / 2.0), 0.2, "eq")]),
+    dict(id="link_socket", step="8.6.2", module="link", make="printed CF-PC double socket, one per position per end (DN 63 (d))", inst=LINK_SOCKETS,
+         layout=None, clear=[[] for _ in LINK_SOCKETS], printed="link.form",
+         place=[("height", lambda p: K("link.socket_height", p), 0.5, "eq")],
+         holes=[dict(name="2 pipe bores", d=lambda p: N("link.socket_bore", p), count=lambda p: K("link.pipe_count", p)),
+                dict(name="4 x M5 heat-set insert holes to the ring face", d=lambda p: N("link.socket_bolts", p)[2], count=lambda p: N("link.socket_bolts", p)[0],
+                     mate=lambda x: "drill_ring" if x == "top" else "stabilizer_ring")]),
 ]
 BY_ID = {r["id"]: r for r in PARTS}
 ALL_INST = {i: r["id"] for r in PARTS for i in r["inst"]}
 # How the probe measures each W1 datum from the solid (SE FIX 5). A probe that copies params for any of these is out of contract.
 DATUMS = {
-    "length": "extent of the solid along its long axis (cut length; collet: axial extent)",
+    "length": "extent of the solid along its long axis (cut length; collet: axial extent; column, T-frame member, rail, pipe: whole-stock length)",
     "top_z": "max z of the solid",
     "bottom_z": "min z of the solid",
-    "leg": "length of the wedge leg face along its member axis",
     "height": "z extent of the solid",
-    "wall": "least web thickness of the gusset, measured on the mid-t section",
     "axis_r": "plan radius of the part axis from the jig axis (bore, screw or tube centroid axis)",
+    "socket_axis_r": "plan radius of the closed socket axis of the foot saddle: centre of the plan box of a z slice through the socket wall at mid-height",
     "flange_thickness": "z thickness of the plinth flange under a bolt pocket",
     "pocket_floor": "z thickness of the plinth floor under the side pocket",
     "cone_length": "axial length of the conical outer face",
@@ -313,23 +375,28 @@ DATUMS = {
     "receiver_gap": "least radial gap between the holder and the receiver bore at the start pose",
     "seat_overlap": "radial overlap of the washer past the receiver seat edge (0 or less = no overhang)",
     "holder_contact": "collet: common solid with the holder at the start pose: volume, z extent, max radial depth on radial lines at the segment centres, holder bottom minus the stand floor top (W12)",
-    "foot_bottom_z": "min z of the foot plate",
-    "r_out": "outer radius of the plate", "r_in": "inner radius of the plate",
+    "foot_bottom_z": "min z of the column",
+    "r_out": "outer radius of the tie segment arc about the jig axis", "r_in": "inner radius of the tie segment arc about the jig axis",
     "r_at_rail_max": "max plan radius of the ring at the rail azimuths",
     "thickness": "z thickness of the plate",
-    "flange_gap": "gap between the bracket flange and the carriage top face",
-    "od": "outer diameter of the plate", "stud_r": "plan radius of the roller stud axis",
+    "flange_face_s": "column-frame s of the bracket flange face against the block: max s of the bracket in the column frame",
+    "rail_abs_t": "column-frame |t| of the rail axis (centre of the rail bbox in the column frame)",
+    "rail_t": "column-frame t of the rail axis, signed (column frame as step8col: s radial, t counter-clockwise)",
+    "block_zc": "bracket: z of the mean of its 4 block bolt holes, start pose (the HGH15CA block centre)",
+    "block_t": "bracket: column-frame t of the mean of its 4 block bolt holes (the block centre on the rail)",
+    "od": "outer diameter: plate OD (x extent), pipe OD (x extent of the vertical pipe)", "stud_r": "plan radius of the roller stud axis",
     "shelf_bottom_z": "min z of the seat shelf",
     "bearing_z": "z of the bearing bore mid-plane",
+    "stop_face_z": "min z of the guide cap (the stop face the nut top lands on)",
     "bar_length": "axial extent of the screw bar",
-    "side": "outer side of the square sleeve section",
     "face_z": "z of the contact face (pad: top face; motor: mounting face)",
     "face": "side of the motor faceplate square", "bolt_square": "side of the square through the four M3 hole axes",
     "pilot_d": "diameter of the pilot boss", "shaft_d": "diameter of the shaft",
 }
 # Mass basis: W items rebuilt at 8.6 and their record value (step8.2_engineer_w_restatement.md section 1, kg)
 W_ITEMS = {"drill_ring": ("ring.mass", None), "stabilizer_ring": (None, 2.85), "roller_carrier": (None, 0.354),
-           "top_bracket": (None, 0.447), "bottom_bracket": (None, 6.595)}
+           "top_bracket": (None, 0.447), "bottom_bracket": (None, 6.595),
+           "link_pipe": (None, 0.737), "link_socket": (None, 0.0)}   # 8.6.2: the three M8 rods (record 0.737) give way to six pipes and six sockets (DN 63 (d))
 NEW_KEYS = {  # key: step that writes it back (work order sections 1.4 and 6)
     "printed.envelope_max": "8.5", "printed.density": "8.5", "layout.g_min": "8.5", "w.moving_mass": "8.5", "rating.sf_min": "8.5",
     "stand.form": "8.5", "stand.envelope_r": "8.5", "stand.height_max": "8.5", "stand.print_orientation": "8.5", "base.stand_node_bolts": "8.5", "collet.length": "8.5", "collet.segment_count": "8.5",
@@ -340,15 +407,17 @@ NEW_KEYS = {  # key: step that writes it back (work order sections 1.4 and 6)
     "liftmotor.rear_keepout": "8.6",
     # fix pass (section 6)
     "collet.cone_length": "8.5", "stand.flange_thickness": "8.5", "stand.floor_thickness": "8.5", "stand.drain_pocket": "8.5",
-    "stand.bolt_clear": "8.5", "base.foot_gusset_wall": "8.5", "base.foot_gusset_sleeve": "8.5", "loadcell.lamp_hole_d": "8.5",
+    "stand.bolt_clear": "8.5", "loadcell.lamp_hole_d": "8.5",
     "loadcell.cable_entry": "8.5",  # 8.5 production pass (Designer gate FIX 2)
     "descent.cleat_bolts": "8.6", "descent.cleat_moment": "8.6", "descent.pad_bolts": "8.6", "descent.shim_set": "8.6",
     "ring.material_grade": "8.6", "ring.screw_pass_hole": "8.6", "ring.support_box_holes": "8.6", "ring.support_box_hole_d": "8.6",
     "top_guide.column_bolts": "8.6", "frame_upper.weld_sequence": "8.6", "guide.rail_seat_straightness": "8.6",
     "top_bracket.washer_plate": "8.6", "bottom_bracket.washer_plate": "8.6", "ring.bracket_insert_hole": "8.6",
+    # 8.6.2 (suite re-pin): keys the new rows read that params.yaml does not carry yet; the Engineer writes them at the rebuild
+    "tower.insert_hole": "8.6.2", "tower.cap_bolts": "8.6.2", "link.socket_bolts": "8.6.2", "link.socket_bore": "8.6.2",
 }
 # Fixed (Quinn) solids near each motor that stay in the build; W11 reads their distance to the keep-out as well
-KEEPOUT_FIXED = ("loadcell_{x}", "stab_carriage_{x}", "rail_low_{x}", "rail_{x}", "frame_upper_{x}", "camera", "link_90", "link_210", "link_330")
+KEEPOUT_FIXED = ("loadcell_{x}", "camera")     # Quinn solids that stay; the rails, columns, carriages and links are built ids (or void) from 8.6.2
 RATINGS_DUE = {  # rating id: (load key, step, closes)
     "stand_path_n5": ("stop.rated_load", "8.5", "R2-13, G-1, T-030, T-038"),
     "node_wedge_n5": ("stop.rated_load", "8.5", "R2-13, G-1"),
@@ -358,7 +427,9 @@ RATINGS_DUE = {  # rating id: (load key, step, closes)
     "column_foot": ("icd.column_foot_moment", "8.6", "R2-16g, T-001"),
     "top_guide_stall_up": ("liftload.f_stall_up", "8.6", "G-7, R2-1"),
     "bottom_bracket_one_block": ("stabilizer.lateral_tip_load", "8.6", "G-3, N18"),
+    "link_pvc_buckling": ("link.fault_load", "8.6.2", "DN 63 (d): two 3/4 in Sch 40 pipes per position, fault jam 402.61 N"),
 }
+RATING_BASIS_MUST = {"column_foot": (r"N5", "the N5 axial credit (DN 63 (f): SF 2.40 with it, 1.93 on moment alone)")}
 RATING_NOT_ASSUMED = ("column_foot",)  # the load leaf must be written back (one-pad foot moment) before the rating counts
 
 
@@ -369,9 +440,8 @@ def rail_holes(p, length_key):
 
 
 def keepout_ids(x):
-    """Ids W11 reads against motor_keepout_<x>: every built instance except the motor itself and its coupling sleeve, plus the fixed solids.
-    The sleeve seats on the face plane above the zone; W3 holds its lower face to Quinn's 1087.99."""
-    return [i for i in ALL_INST if i not in (f"liftmotor_{x}", f"coupling_sleeve_{x}")] + [t.format(x=x) for t in KEEPOUT_FIXED]
+    """Ids W11 reads against motor_keepout_<x>: every built instance except the motor itself, plus the fixed solids (the coupling sleeve is void, DN 63 (f))."""
+    return [i for i in ALL_INST if i != f"liftmotor_{x}"] + [t.format(x=x) for t in KEEPOUT_FIXED]
 
 
 # ------------------------------------------------------------------ artifact access
@@ -447,7 +517,7 @@ def clearance_errors(name, min_dist, pairs, gmin, poses=POSES):
 def place_errors(name, datums, rules, p):
     e = []
     for dname, fn, tol, kind in rules:
-        if dname not in datums:
+        if datums.get(dname) is None:
             e.append(f"{name}: ABSENT FEATURE datum {dname}")
             continue
         want, got = fn(p), datums[dname]
@@ -457,10 +527,11 @@ def place_errors(name, datums, rules, p):
     return e
 
 
-def zone_filter(holes, zone, grow=ZONE_GROW, axes="xyz"):
+def zone_filter(holes, zone, grow=ZONE_GROW, axes="xyz", dr=0.0):
     """Holes whose centre lies in the zone grown by `grow` (SE FIX 1). `zone` is a world bbox list, or a Quinn solid record: a solid with a
     col_box is tested in its own column frame (s, t from col_box, z from bbox; x, y of `axes` mean s, t), so a rotated column's box does not take
-    in the far wall (Topologist 8.6 section 4, T-069)."""
+    in the far wall (Topologist 8.6 section 4, T-069). `dr` moves the outer s edge of a column-frame zone out by the column radius change, R 290 to
+    311 (DN 63 (a), T-073): the build and the Quinn drawing both pass, the far-wall bore of the same through-bolt still falls outside in t."""
     cb = zone.get("col_box") if isinstance(zone, dict) else None
     bb = zone["bbox"] if isinstance(zone, dict) else zone
     if not cb:
@@ -468,6 +539,7 @@ def zone_filter(holes, zone, grow=ZONE_GROW, axes="xyz"):
         return [h for h in holes if all(bb[k] - grow <= h["c"][k] <= bb[k + 3] + grow for k in ks)]
     th = math.radians(cb["theta"])
     s0, s1 = sorted(cb["s"])
+    s1 += dr
     t0, t1 = sorted(cb["t"])
     out = []
     for h in holes:
@@ -536,6 +608,12 @@ def rating_errors(rid, r, load, sf, unit):
     return e
 
 
+def basis_errors(rid, r, must=None):
+    """A rating whose acceptance rests on a stated credit names it in its basis (RATING_BASIS_MUST)."""
+    pat, what = (must or RATING_BASIS_MUST).get(rid, (None, None))
+    return [f"rating {rid}: basis does not state {what}"] if pat and not re.search(pat, str(r.get("basis", ""))) else []
+
+
 def w_rollup(w_record, budget, built):
     """Moving mass with the rebuilt items swapped in: W - sum(record values) + sum(built masses)."""
     return w_record - sum(budget.values()) + sum(built.values())
@@ -597,10 +675,7 @@ def test_W1_placement_against_layout(pid):
     ents = part_entries(row)
     errs = []
     for i, e in ents.items():
-        r = row["place"]
-        if pid == "rail":
-            r = [("length", (lambda p: K("guide.rail_length", p)) if "upper" in i else (lambda p: K("guide.rail_length_low", p)), 0.5, "eq")]
-        errs += place_errors(f"part {pid}/{i}{motor_note(row)}", e.get("datums", {}), r, p)
+        errs += place_errors(f"part {pid}/{i}{motor_note(row)}", e.get("datums", {}), row["place"], p)
     fail_first(errs)
 
 
@@ -619,15 +694,19 @@ def test_W2_clearance_g_min(pid):
 
 # ------------------------------------------------------------------ W3 envelope within the 12.4 layout
 @H.label("discriminator", 8)
-@pytest.mark.parametrize("pid", [r["id"] for r in PARTS if r.get("layout") or r.get("env")])
+@pytest.mark.parametrize("pid", [r["id"] for r in PARTS if r.get("layout") or r.get("env") or r.get("envb")])
 def test_W3_envelope_within_layout(pid):
     row, p = BY_ID[pid], _load_layered()
     ents = part_entries(row)
     q = quinn("start")
     errs = []
     for k, (i, e) in enumerate(ents.items()):
-        if row.get("layout"):
+        if row.get("envb"):
+            env = row["envb"](p, i)
+        elif row.get("layout"):
             env = union_bbox([q[s]["bbox"] for s in row["layout"][k]])
+            if row.get("ride"):                                   # the column carries it at R 311, Quinn drew it at R 290 (DN 63 (a)): grow outward only
+                env = ride_box(env, i, ride_dr(p))
         elif row["env"] == "box_xy":
             x0, x1, y0, y1 = K("loadcell.box_xy", p)
             z0 = K("base.plywood", p)[2]
@@ -640,7 +719,7 @@ def test_W3_envelope_within_layout(pid):
 
 
 # ------------------------------------------------------------------ W4 hole callouts against the mating part, grouped by zone
-HOLE_CASES = [(r["id"], k) for r in PARTS for k, _ in enumerate(r.get("holes", []))]
+HOLE_CASES = [(r["id"], k) for r in PARTS for k, sp in enumerate(r.get("holes", [])) if sp]
 
 
 @H.label("discriminator", 8)
@@ -657,14 +736,14 @@ def test_W4_hole_callouts(pid, k):
             name = f"part {pid}/{i} {spec['name']}{label}"
             holes = e.get("holes", [])
             if zone:
-                holes = zone_filter(holes, q[zone], axes=spec.get("zone_axes", "xyz"))
+                holes = zone_filter(holes, q[zone], axes=spec.get("zone_axes", "xyz"), dr=ride_dr(p) if spec.get("ride") else 0.0)
             d = spec["d"](p)
             pitch = spec.get("pitch")
             pitch = pitch(p) if callable(pitch) else pitch
             rad = spec.get("radius")
             rad = rad(p) if callable(rad) else rad
             x = label[-1] if label else (suffix(i) if len(row["inst"]) > 1 else None)
-            pts = K(tfill(spec["points"], x), p) if spec.get("points") else None
+            pts = spec["points"](x, p) if callable(spec.get("points")) else (K(tfill(spec["points"], x), p) if spec.get("points") else None)
             errs += pattern_errors(name, holes, d, spec["count"](p), pitch, rad, pts)
             mate_holes = []
             for m in mates:
@@ -750,6 +829,7 @@ def test_W9_rating_capacity_covers_the_load(rid):
     errs = rating_errors(rid, r, lf["value"], N("rating.sf_min"), lf["unit"])
     if rid in RATING_NOT_ASSUMED and lf.get("status") == "ASSUMED":
         errs.append(f"rating {rid}: load {key} still ASSUMED (write back the one-pad value at Step {step})")
+    errs += basis_errors(rid, r)
     fail_first(errs)
 
 
@@ -845,7 +925,7 @@ def test_Z_layout_zone_mate_and_datum_ids_resolve():
     errs += [f"{r['id']}: {len(r['layout'])} layout lists for {len(r['inst'])} instances" for r in PARTS
              if r.get("layout") and len(r["layout"]) != len(r["inst"])]
     for r in PARTS:
-        for spec in r.get("holes", []):
+        for spec in [sp for sp in r.get("holes", []) if sp]:
             for i in r["inst"]:
                 for _, zone, mates in hole_groups(r, spec, i):
                     if zone and zone not in q:
@@ -858,7 +938,7 @@ def test_Z_layout_zone_mate_and_datum_ids_resolve():
 @H.label("invariant", 4)
 def test_Z_quinn_printed_envelopes_fit_300_and_the_park_pin_and_guard_are_not_parts():
     q = quinn("start")
-    for s in ("top_bracket_a", "bottom_bracket_a", "node_bracket_acute_a", "node_bracket_obtuse_a", "foot_gusset_l_a"):
+    for s in ("top_bracket_a", "bottom_bracket_a"):
         b = q[s]["bbox"]
         assert max(b[3] - b[0], b[4] - b[1], b[5] - b[2]) <= 300, f"{s}: Quinn envelope over 300"
     assert not any(re.search(r"park_pin|gear_guard", i) for i in ALL_INST), "dropped parts in the table (Design Note 55 (7), (8))"
@@ -953,10 +1033,10 @@ def test_control_points_count_only_holes_at_the_points():
 
 
 @H.label("invariant", 4)
-def test_control_keepout_ids_exclude_the_seated_sleeve():
+def test_control_keepout_ids_exclude_the_seated_sleeve():      # id kept; the sleeve is void (DN 63 (f)), so only the own motor is excluded
     ids = keepout_ids("a")
-    assert "coupling_sleeve_a" not in ids and "liftmotor_a" not in ids
-    assert "bottom_bracket_a" in ids and "loadcell_a" in ids and "coupling_sleeve_b" in ids
+    assert "liftmotor_a" not in ids and "coupling_sleeve_a" not in ids and "coupling_sleeve_b" not in ids
+    assert "bottom_bracket_a" in ids and "loadcell_a" in ids and "liftmotor_b" in ids and "rail_lift_a" in ids
 
 
 @H.label("invariant", 4)
@@ -1013,8 +1093,10 @@ def test_control_rail_hole_count_arithmetic():
     p2 = json.loads(json.dumps(p))
     p2.setdefault("guide", {})["rail_bolt_pitch"] = {"value": 60.0, "unit": "mm", "source": "control", "status": "ASSUMED"}
     p2["guide"]["rail_bolt_end"] = {"value": 20.0, "unit": "mm", "source": "control", "status": "ASSUMED"}
-    assert rail_holes(p2, "guide.rail_length") == 12      # (701.4 - 40) / 60 = 11.02 -> 12
-    assert rail_holes(p2, "guide.rail_length_low") == 13  # (762.8 - 40) / 60 = 12.05 -> 13
+    assert rail_holes(p2, "guide.rail_length") == 20      # (1200 - 40) / 60 = 19.33 -> 20: holes at 20 .. 1160, last 40 from the far end
+    for length, want in ((1180.0, 20), (1179.0, 19), (1160.0, 19)):   # planted lengths: the count steps at 20 + 19 x 60 + 20 = 1180
+        p2["guide"]["rail_length"] = {"value": length, "unit": "mm", "source": "control", "status": "ASSUMED"}
+        assert rail_holes(p2, "guide.rail_length") == want
 
 
 # ================================================================== Step 8.6 production pass (T-069 onward; step83_change_list.md section 5)
@@ -1162,9 +1244,9 @@ def head_overlap_errors(iid, e, tol=0.1):
             if o not in seats and max(v.values()) > tol]
 
 
-HEAD_GROUPS = ("head_cleat", "nut_cleat", "head_topguide", "head_seat", "head_gusset", "nut_gusset", "head_gflange", "head_tie", "head_pad",
-               "head_topbracket", "head_botbracket", "head_ringbracket", "head_stabbracket", "head_nutscrew", "nut_rollerstud", "nut_linktop",
-               "nut_linkbot", "head_stand")
+HEAD_GROUPS = ("head_cleat", "nut_cleat", "head_topguide", "head_seat", "head_tie", "head_pad",
+               "head_topbracket", "head_botbracket", "head_ringbracket", "head_stabbracket", "head_nutscrew", "nut_rollerstud", "head_stand",
+               "head_tower", "head_linksocket")   # 8.6.2: gusset, gusset-flange and link-rod nut groups retired (DN 63 (c), (d)); tower and link socket groups new
 
 
 @H.label("discriminator", 8)
@@ -1195,3 +1277,255 @@ def test_M9_stabilizer_to_camera_declared_face_mount():
     assert abs(cb[5] - sb[2]) <= 0.05, f"camera top {cb[5]:.2f} against stabilizer bottom {sb[2]:.2f}"
     row = _md(inst, "stabilizer_ring", "camera")
     assert min(row.values()) >= 0.0
+
+
+# ================================================================== Step 8.6.2 re-pin (T-072 onward; step83_change_list.md section 5)
+# Rulings: DN 63 (a) to (f), DN 62, rulings 4, 11, 12, 17, 19. Each predicate below has a control that passes a good value and fires on a planted bad one.
+def flange_face_s_want(p):
+    """Column-frame s of a bracket flange face: the HGH15CA inboard face, 58.0 inboard of the column radius in Quinn's drawing (MEASURED from
+    solids_start.json carriage_a col_box s 232.0 at R 290), moved with R to 311 (DN 63 (a))."""
+    return K("frame_upper.radius", p) - (QUINN_R - min(quinn("start")["carriage_a"]["col_box"]["s"]))
+
+
+def whole_stock_errors(members, stock):
+    """Ruling 17: every 30-6060 piece is a whole stock length (cut = source) and the stock on hand has the count."""
+    have = {s["length"]: s["qty"] for s in stock}
+    e = [f"member {m['id']}: cut {m['cut_mm']} from {m['source_mm']} (ruling 17: no cut)" for m in members if m["cut_mm"] != m["source_mm"]]
+    e += [f"member {m['id']}: {m['qty']} x {m['source_mm']} against {have.get(m['source_mm'], 0)} on hand" for m in members if have.get(m["source_mm"], 0) < m["qty"]]
+    return e
+
+
+def rail_set_errors(rails, kit, tol=0.5):
+    """Ruling 4: six uncut rails at the kit length, one lift rail and one stabilizer rail per column on opposite slot lines."""
+    e = [f"rail count {len(rails)} against 6 (ruling 4)"] if len(rails) != 6 else []
+    for i, d in sorted(rails.items()):
+        if d.get("length") is None or abs(d["length"] - kit) > tol:
+            e.append(f"{i}: length {d.get('length')} against the uncut kit length {kit}")
+    for x in X:
+        a, b = rails.get(f"rail_lift_{x}", {}).get("rail_t"), rails.get(f"rail_stab_{x}", {}).get("rail_t")
+        if a is None or b is None or a * b >= 0:
+            e.append(f"column {x}: lift rail t {a} and stabilizer rail t {b} are not on opposite slot lines")
+    return e
+
+
+def block_margin_errors(name, zc, length, z0, z1, offs):
+    """One carriage block on its rail at every pose: both block ends stay on the rail (end margin >= 0)."""
+    e = []
+    for ps, dz in offs.items():
+        lo, hi = (zc + dz - length / 2.0) - z0, z1 - (zc + dz + length / 2.0)
+        if min(lo, hi) < 0.0:
+            e.append(f"{name}: block end {-min(lo, hi):.2f} {'below' if lo < hi else 'above'} the rail end at {ps}")
+    return e
+
+
+def stroke_capture_errors(name, zc, length, rail_top, anchor_top, gmin, capture, stroke, tol=0.05):
+    """Lift block at start: room down to the anchor cover plus g_min must hold the capture; the whole room between the anchor limit and the rail top
+    must hold the stroke (arithmetic on the built positions)."""
+    down = (zc - length / 2.0) - (anchor_top + gmin)
+    room = rail_top - (anchor_top + gmin) - length
+    e = [f"{name}: capture room {down:.2f} below {capture}"] if down < capture - tol else []
+    return e + ([f"{name}: stroke room {room:.2f} below {stroke}"] if room < stroke - tol else [])
+
+
+def close_errors(name, got, want, tol):
+    return [] if abs(got - want) <= tol else [f"{name}: {got:.2f} against {want:.2f} (tol {tol})"]
+
+
+def tie_chord_errors(n, r_out, limit):
+    """Equal arcs tiling the ring: the outer chord 2 r sin(pi / n) is the least bed length the arc can print in."""
+    chord = 2.0 * r_out * math.sin(math.pi / n)
+    return [] if chord <= limit else [f"tie_segment: {n} equal arcs at r_out {r_out} have an outer chord {chord:.1f} over the {limit} print limit"]
+
+
+def socket_fit_errors(bore, od, lo=0.1, hi=0.8):
+    """Printed socket on the PVC pipe: bore within OD + 0.1 to OD + 0.8 (slip fit, ASSUMED window)."""
+    return [] if od + lo <= bore <= od + hi else [f"link_socket: bore {bore} against pipe OD {od}: fit window {od + lo:.2f} to {od + hi:.2f}"]
+
+
+@H.label("discriminator", 8)
+def test_T1_t_frame_and_columns_are_whole_stock_lengths():
+    p = _load_layered()
+    cols = {"id": "columns", "source_mm": K("frame_upper.column_length", p), "cut_mm": K("frame_upper.column_length", p), "qty": len(X)}
+    fail_first(whole_stock_errors(list(K("frame.members", p)) + [cols], K("stock.on_hand", p)))
+
+
+@H.label("invariant", 4)
+def test_control_whole_stock_cut_and_missing_length_fire():
+    stock = [{"length": 952, "qty": 1}, {"length": 1540, "qty": 4}]
+    good = [{"id": "X", "source_mm": 952, "cut_mm": 952, "qty": 1}]
+    assert whole_stock_errors(good, stock) == []
+    assert whole_stock_errors([dict(good[0], cut_mm=950)], stock)
+    assert whole_stock_errors([dict(good[0], source_mm=953, cut_mm=953)], stock)
+    assert whole_stock_errors([dict(good[0], qty=2)], stock)
+
+
+@H.label("discriminator", 8)
+def test_R1_six_uncut_1200_rails_two_per_column_on_opposite_slot_lines():
+    p = _load_layered()
+    assert K("guide.rail_count", p) == 6 and K("guide.rail_length", p) == K("guide.kit_rail_length", p) == 1200.0, "params: rail count 6 at the uncut 1200"
+    ents = part_entries(BY_ID["rail"])
+    fail_first(rail_set_errors({i: e.get("datums", {}) for i, e in ents.items()}, K("guide.kit_rail_length", p)))
+
+
+@H.label("invariant", 4)
+def test_control_rail_set_good_passes_cut_short_and_same_side_fire():
+    good = {f"rail_{k}_{x}": {"length": 1200.0, "rail_t": t} for x in X for k, t in (("lift", -15.0), ("stab", 15.0))}
+    assert rail_set_errors(good, 1200.0) == []
+    assert rail_set_errors(dict(good, rail_lift_a={"length": 701.4, "rail_t": -15.0}), 1200.0)          # a cut run
+    assert rail_set_errors(dict(good, rail_stab_b={"length": 1200.0, "rail_t": -15.0}), 1200.0)        # both rails on one slot line
+    assert rail_set_errors({k: v for k, v in good.items() if k != "rail_stab_c"}, 1200.0)              # five rails
+
+
+def _bracket_datum(inst, iid, name):
+    e = inst.get(iid)
+    assert e, f"{iid}: MISSING probe entry"
+    v = e.get("datums", {}).get(name)
+    assert v is not None, f"part {e.get('part', iid)}/{iid}: ABSENT FEATURE datum {name}"
+    return v
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("x", X)
+def test_R2_blocks_sit_on_their_rails_with_end_margin_at_every_pose(x):
+    p, inst = _load_layered(), _probe_inst()
+    length = K("guide.carriage_length", p)
+    errs = []
+    for br, rl in ((f"top_bracket_{x}", f"rail_lift_{x}"), (f"bottom_bracket_{x}", f"rail_stab_{x}")):
+        assert inst.get(rl), f"{rl}: MISSING probe entry"
+        zc, tb = _bracket_datum(inst, br, "block_zc"), _bracket_datum(inst, br, "block_t")
+        rb, rt = inst[rl]["bbox"], _bracket_datum(inst, rl, "rail_t")
+        errs += block_margin_errors(f"{br} on {rl}", zc, length, rb[2], rb[5], POSE_DZ)
+        errs += close_errors(f"{br}: block t against {rl} t", tb, rt, POS_TOL)
+    fail_first(errs)
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("x", X)
+def test_R3_stroke_and_capture_by_arithmetic_on_the_built_positions(x):
+    p, inst = _load_layered(), _probe_inst()
+    zc, rb = _bracket_datum(inst, f"top_bracket_{x}", "block_zc"), inst.get(f"rail_lift_{x}")
+    assert rb, f"rail_lift_{x}: MISSING probe entry"
+    cover = inst.get(f"anchor_cover_{x}")
+    assert cover, f"anchor_cover_{x}: MISSING probe entry"
+    fail_first(stroke_capture_errors(f"top_bracket_{x}", zc, K("guide.carriage_length", p), rb["bbox"][5], cover["bbox"][5], K("guide.stack_clear", p),
+                                     K("core.length_capture", p), K("guide.stroke", p)))
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("x", X)
+def test_R4_block_positions_follow_the_ring_offsets(x):
+    """Lift block centre 55.7 below the drill ring mid-plane; stabilizer block centre 200 above the stabilizer ring top (start pose)."""
+    p, inst = _load_layered(), _probe_inst()
+    dr, sr = inst.get("drill_ring"), inst.get("stabilizer_ring")
+    assert dr and sr, "drill_ring or stabilizer_ring: MISSING probe entry"
+    fail_first(close_errors(f"top_bracket_{x}: lift block centre", _bracket_datum(inst, f"top_bracket_{x}", "block_zc"),
+                            (dr["bbox"][2] + dr["bbox"][5]) / 2.0 - K("guide.ring_bracket_offset", p), 0.3) +
+               close_errors(f"bottom_bracket_{x}: stabilizer block centre", _bracket_datum(inst, f"bottom_bracket_{x}", "block_zc"),
+                            sr["bbox"][5] + K("guide.stab_stand_offset", p), 0.3))
+
+
+@H.label("invariant", 4)
+def test_control_block_margin_stroke_and_position_fire():
+    offs = POSE_DZ
+    assert block_margin_errors("b", 1695.1, 61.4, 660.39, 1860.39, offs) == []
+    assert block_margin_errors("b", 1695.1, 61.4, 660.39, 1820.0, offs)                    # rail 40 short: top_stop block end past the rail
+    assert block_margin_errors("b", 1695.1, 61.4, 1200.0, 1860.39, offs)                    # block bottom 1164 below a rail bottom at 1200 at capture_end
+    assert stroke_capture_errors("b", 1695.1, 61.4, 1860.39, 1154.39, 10.0, 500, 625) == []
+    assert stroke_capture_errors("b", 1695.1, 61.4, 1860.39, 1194.39, 10.0, 500, 625)      # anchor 40 higher: capture room 460
+    assert stroke_capture_errors("b", 1695.1, 61.4, 1800.0, 1154.39, 10.0, 500, 625)       # rail 60 short: stroke room 574
+    assert close_errors("c", 1695.1, 1694.9, 0.3) == [] and close_errors("c", 1695.1, 1696.0, 0.3)
+    assert all(abs(POSE_DZ[ps] - (quinn(ps)["ring"]["bbox"][2] - quinn("start")["ring"]["bbox"][2])) < 1e-3 for ps in POSES)      # offsets read from Quinn's ring
+
+
+@H.label("discriminator", 8)
+def test_T2_tie_segment_outer_chord_fits_the_print_volume():
+    p = _load_layered()
+    assert len(TIE_IDS) == K("frame_upper.tie_segments", p), "params tie_segments against the suite instance list"
+    fail_first(tie_chord_errors(K("frame_upper.tie_segments", p), K("frame_upper.tie_plate_r_out", p), N("printed.envelope_max", p)))
+
+
+@H.label("invariant", 4)
+def test_control_tie_chord_nine_arcs_pass_six_arcs_fire():
+    assert tie_chord_errors(9, 347.0, 300) == []                  # 2 x 347 x sin 20 deg = 237.4
+    assert tie_chord_errors(6, 347.0, 300)                       # 347.0
+    assert tie_chord_errors(6, 290.0, 300) == []                  # the inner radius alone would pass (the outer edge is the bed length)
+
+
+@H.label("discriminator", 8)
+def test_L1_socket_bore_fits_the_pvc_pipe_and_is_deep_enough():
+    p = _load_layered()
+    od, bore = K("link.pipe", p)[0], N("link.socket_bore", p)
+    errs = socket_fit_errors(bore, od)
+    inst = _probe_inst()
+    for iid in LINK_SOCKETS:
+        e = inst.get(iid)
+        assert e, f"part link_socket: MISSING probe entry for instance {iid}"
+        deep = [h for h in e.get("holes", []) if abs(h["d"] - bore) <= D_TOL and abs(h["axis"][2]) > 0.99]
+        if not deep or min(h["len"] for h in deep) < K("link.socket_depth", p) - 0.05:
+            errs.append(f"part link_socket/{iid}: pipe bore shorter than the {K('link.socket_depth', p)} socket depth")
+    fail_first(errs)
+
+
+@H.label("invariant", 4)
+def test_control_socket_fit_window_fires_both_ways():
+    assert socket_fit_errors(26.97, 26.67) == []
+    assert socket_fit_errors(26.67, 26.67)         # no clearance: the pipe does not enter
+    assert socket_fit_errors(27.80, 26.67)         # loose: the cross pin carries a sloppy joint
+
+
+@H.label("invariant", 4)
+def test_control_tower_insert_count_moves_with_the_column_top():
+    p = _load_layered()
+    p2 = json.loads(json.dumps(p))
+    assert tower_insert_count(p2) == 8
+    p2["frame_upper"]["column_top_z"]["value"] = 1480.0                  # column 60 shorter: one more hole per rail is above the top
+    assert tower_insert_count(p2) == 10
+
+
+@H.label("invariant", 4)
+def test_control_envb_boxes_column_crossbar_and_saddle_points():
+    p = _load_layered()
+    bx = col_env(p, "column_c")
+    assert abs(bx[0] + 30.0) < 1e-6 and abs(bx[3] - 30.0) < 1e-6 and abs(bx[1] + 341.0) < 1e-6 and abs(bx[4] + 281.0) < 1e-6   # R 311 on 270 deg, 60 x 60
+    ba = col_env(p, "column_a")
+    assert abs((ba[3] - ba[0]) - 60.0 * (math.cos(math.radians(30)) + math.sin(math.radians(30)))) < 1e-6      # rotated square on 150 deg
+    xb = t_member_env("base.t_crossbar")(p, "t_crossbar")
+    assert xb[0] == -476.0 and xb[3] == 476.0 and abs(xb[1] - 125.5) < 1e-6 and abs(xb[5] - D(p)) < 1e-9
+    sb = t_member_env("base.t_stem")(p, "t_stem")
+    assert abs(sb[1] + 518.5) < 1e-6 and abs(sb[4] - 125.5) < 1e-6                                        # stem butts the crossbar -y face
+    pa, pc = saddle_points("a", p), saddle_points("c", p)
+    assert len(pa) == len(pc) == 12 and {round(pt[1], 2) for pt in pa} == {140.5, 170.5} and {round(pt[0], 2) for pt in pc} == {-15.0, 15.0}
+    holes = [{"d": 6.6, "c": [pt[0], pt[1], 90.0], "axis": [0, 0, 1]} for pt in pa]
+    assert pattern_errors("a", holes, 6.6, 12, points=pa) == []
+    assert pattern_errors("a", holes, 6.6, 12, points=pc)                                                   # a saddle drilled for the stem axis fires
+
+
+@H.label("invariant", 4)
+def test_control_zone_filter_grows_outward_with_the_column_radius():
+    th = math.radians(150.0)
+    def w(s, t, z):
+        return [s * math.cos(th) - t * math.sin(th), s * math.sin(th) + t * math.cos(th), z]
+    zone = {"bbox": [-400.0, -400.0, 900.0, 400.0, 400.0, 1100.0], "col_box": {"col": "a", "theta": 150, "s": [264.0, 288.0], "t": [30.0, 50.0]}}
+    near, far = {"d": 14.2, "c": w(300.0, 28.0, 1000.0)}, {"d": 14.2, "c": w(300.0, -28.0, 1000.0)}
+    assert zone_filter([near, far], zone) == []                      # R 290 zone: the R 311 bolt at s 300 is outside
+    assert zone_filter([near, far], zone, dr=21.0) == [near]         # grown 21: the near-wall bolt is in, the far-wall bore of the same bolt is not
+    assert ride_dr(_load_layered()) == 21.0
+    assert ride_box([0, 0, 0, 10, 10, 10], "x_a", 20.0)[0] < -17.0 and ride_box([0, 0, 0, 10, 10, 10], "x_a", 20.0)[3] == 10      # 150 deg grows -x and +y only
+
+
+@H.label("invariant", 4)
+def test_control_rating_basis_must_state_the_credit():
+    must = {"column_foot": (r"N5", "the N5 axial credit")}
+    assert basis_errors("column_foot", {"basis": "SF 2.40 with the N5 axial credit"}, must) == []
+    assert basis_errors("column_foot", {"basis": "SF 1.93 moment only"}, must)
+    assert basis_errors("descent_cleat_joint", {"basis": "anything"}, must) == []
+
+
+@H.label("invariant", 4)
+def test_Z_clear_lists_name_no_superseded_quinn_solid_and_instances_match_params():
+    bad = [f"{r['id']}: clear list names superseded Quinn solid {o}" for r in PARTS for lst in r["clear"] for o in lst if o in SUPERSEDED_Q]
+    p = _load_layered()
+    bad += [f"{r['id']}: layout names superseded Quinn solid {s}" for r in PARTS for lst in (r.get("layout") or []) for s in lst if s in SUPERSEDED_Q]
+    assert len(BY_ID["rail"]["inst"]) == K("guide.rail_count", p) and len(BY_ID["link_pipe"]["inst"]) == len(LINK_AZ) * K("link.pipe_count", p)
+    fail_first(bad)
+    assert [o for o in ("rail_a", "carriage_b", "top_tie_plate") if o in SUPERSEDED_Q] == ["rail_a", "carriage_b", "top_tie_plate"]    # the filter fires

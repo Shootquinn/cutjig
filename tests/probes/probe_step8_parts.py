@@ -7,12 +7,16 @@ cylindrical faces grouped by axis line and radius; c = midpoint of the bore insi
 placement, recorded in parts_cache/step8/<part>.json) and the W1 datums measured from the solids as the suite's DATUMS states.
 Writes results/probes/step8_parts.json with sentinel PROBE_OK.
 
+Step 8.6.2 re-pin (2026-12-08, Design Notes 62, 63): retired parts leave PARTS85 (star members, node wedges, foot gussets, stand node pad, tie ring,
+link rods, coupling sleeve); new parts t_crossbar, t_stem, foot_saddle, t_joint, tower, tie_segment, link_pipe, link_socket; rails are rail_lift_<x> and
+rail_stab_<x>; brackets carry flange_face_s and the block centre (block_zc, block_t) read from their own block bolt holes; the bought-carriage mates built
+from Quinn's carriage solids are gone (the carriages ride at t -15 / +15 now). The datum code for the new parts has not run on a build yet.
+
 Step 8.6 additions (2026-12-08): the 8.6 part STEPs and motor_keepout.step (W11 prism, not a part); built parts whose record says "moves"
 ride the lift and are translated by the pose offset (step8col.POSE_DZ, checked against Quinn's ring); Quinn ids are measured to the Quinn solid
 itself (research/quinn/sketch3d/out/jig3d_start.step, moving Quinn solids translated by their solids_<pose>.json offset) where the box gap is
 under EXACT, else the box gap (a lower bound) is recorded; coaxial bores of one radius that are not contiguous along their axis (two walls of a
-tube) are separate holes; bought mates carriage_<x> and stab_carriage_<x> (HGH15CA, Quinn solids) carry their catalogue M4 holes (26 x 26,
-one block on the stabilizer carriage: the upper one)."""
+tube) are separate holes."""
 import json
 import math
 import os
@@ -30,23 +34,21 @@ import step8col as C  # noqa: E402
 
 POSES = ("load", "start", "capture_end", "park", "top_stop")
 OUT = pathlib.Path(os.environ["STEP8_OUT_DEV"]) / "step8_parts.json" if os.environ.get("STEP8_OUT_DEV") else ROOT / "results" / "probes" / "step8_parts.json"
-PARTS85 = ("star_member_c", "star_member_ab", "node_wedge_acute", "node_wedge_obtuse", "foot_gusset", "stand_node_pad", "stand_receiver",
+PARTS85 = ("t_crossbar", "t_stem", "foot_saddle", "t_joint", "stand_receiver",
            "collet", "holder", "wingnut", "washer", "loadcell_box",
-           "column", "tie_ring", "rail", "drill_ring", "link_rod", "top_bracket", "bottom_bracket", "stabilizer_ring", "roller_carrier",
-           "anchor_block", "loadcell_carrier", "loadcell_seat", "top_guide", "descent_arm", "descent_pad", "jackscrew", "coupling_sleeve",
+           "column", "tower", "tie_segment", "rail", "drill_ring", "link_pipe", "link_socket", "top_bracket", "bottom_bracket", "stabilizer_ring",
+           "roller_carrier", "anchor_block", "loadcell_carrier", "loadcell_seat", "top_guide", "descent_arm", "descent_pad", "jackscrew",
            "liftmotor", "motor_keepout", "fastener_heads", "fastener_heads_mov")
 HEADS = ("fastener_heads", "fastener_heads_mov")      # O7: head proxies; measured against everything, never as a neighbour of a non-head
 # built ids that shadow a Quinn id of the same name (suite ALL_INST): the probe never measures the Quinn solid for these
-SHADOW = {"loadcell_box", "holder", "wingnut", "washer", "stabilizer_ring"} | {f"foot_gusset_{s}_{x}" for s in "lr" for x in "abc"} | \
-         {f"{b}_{x}" for b in ("top_bracket", "bottom_bracket", "roller_carrier", "coupling_sleeve") for x in "abc"}
+SHADOW = {"loadcell_box", "holder", "wingnut", "washer", "stabilizer_ring"} | \
+         {f"{b}_{x}" for b in ("top_bracket", "bottom_bracket", "roller_carrier") for x in "abc"}
 # Quinn and built ids every instance is measured against when the box gap is within NEAR at some pose (covers every suite clearance pair:
 # the widest, tie_ring | drill_ring and top_bracket | top_tie_plate, sit under 200); exact distance only under EXACT
 NEAR = 400.0
 EXACT = 25.0
 QSTEP = ROOT / "research" / "quinn" / "sketch3d" / "out" / "jig3d_start.step"
-CLEAR = {"star_member_c": ["loadcell_box"], "foot_gusset_l_c": ["loadcell_box"], "foot_gusset_r_c": ["loadcell_box"],
-         "wingnut": ["base_member_a", "base_member_b", "base_member_c", "stand_node"],
-         "loadcell_box": ["foot_plate_c", "foot_gusset_l_c", "foot_gusset_r_c", "base_member_c", "floor_pad_c"]}
+CLEAR = {"t_stem": ["loadcell_box"], "foot_saddle_c": ["loadcell_box"], "wingnut": ["t_stem", "t_crossbar"], "loadcell_box": ["foot_saddle_c", "t_stem"]}
 
 
 def load_part(pid):
@@ -308,60 +310,20 @@ def main():
                     ov.setdefault(oid, {})[ps] = round(v, 3)
             e["overlap_mm3"] = ov
         print("DIST %s %d ids %.1f s" % (iid, len(md), time.time() - t0), flush=True)
-    # ---------------- bought mates: HGH15CA catalogue M4 holes (Quinn carriage solids; the stabilizer carriage carries one block, the upper)
-    bp = g("guide.block_bolt_pattern")[0]
-    for x in "abc":
-        th = math.radians(C.COL[x])
-        u = App.Vector(math.cos(th), math.sin(th), 0)
-        for qid, zc in ((f"carriage_{x}", (quinn["start"][f"carriage_{x}"]["bbox"][2] + quinn["start"][f"carriage_{x}"]["bbox"][5]) / 2.0),
-                        (f"stab_carriage_{x}", quinn["start"][f"stab_carriage_{x}"]["bbox"][5] - g("guide.carriage_length") / 2.0)):
-            s_face = quinn["start"][qid]["col_box"]["s"][0]
-            hl = []
-            for tt in (-bp / 2, bp / 2):
-                for dz in (-bp / 2, bp / 2):
-                    wx, wy = C.to_world(x, s_face + 4.0, tt)
-                    hl.append({"d": 4.0, "c": [round(wx, 4), round(wy, 4), round(zc + dz, 4)], "axis": [round(u.x, 6), round(u.y, 6), 0.0]})
-            inst[qid] = {"part": "bought mate (HGH15CA, Quinn solid)", "holes": hl, "catalogue": "HGH15CA M4 tapped 4 x on 26 x 26, block centre z_S %.2f" % zc}
     # ---------------- datums (measured from the solids; suite DATUMS)
     V = App.Vector
-    for iid in ("star_member_c", "star_member_a", "star_member_b"):
+    for iid, key in (("t_crossbar", "t_crossbar"), ("t_stem", "t_stem")):                                  # whole 30-6060 lengths (ruling 17)
         if iid in shapes:
             sh = shapes[iid]
             inst[iid]["datums"] = {"length": round(extent_along(sh, longest_edge_dir(sh)), 4), "top_z": round(sh.BoundBox.ZMax, 4)}
-    w2 = g("profile.width") / 2.0
-    for iid, sh in shapes.items():
-        if not iid.startswith("node_wedge_"):
-            continue
-        faces = [f for f in sh.Faces if type(f.Surface).__name__ == "Plane" and abs(abs(f.normalAt(0, 0).x) - 1.0) < 1e-6
-                 and abs(abs(f.CenterOfMass.x) - w2) < 1e-4]
-        leg = max(f.BoundBox.YLength for f in faces) if faces else None
-        inst[iid]["datums"] = {"top_z": round(sh.BoundBox.ZMax, 4), "leg": None if leg is None else round(leg, 4)}
-    for iid, sh in shapes.items():
-        if not iid.startswith("foot_gusset_"):
-            continue
-        x = iid[-1]
-        th = math.radians({"a": 150.0, "b": 30.0, "c": 270.0}[x])
-        u = V(math.cos(th), math.sin(th), 0)
-        t = V(-math.sin(th), math.cos(th), 0)
-        sg = -1.0 if "_l_" in iid else 1.0
-        t0_, t1_ = g("base.foot_gusset_t")
-        s0, s1 = g("base.foot_gusset_s")
-        wmid = (t0_ + t1_) / 2.0
-        zp = sh.BoundBox.ZMin
-        thk = []
-        for z in (12.0, 20.0, 30.0, 45.0):                  # lines along s on the mid-t section
-            a = _mul(u, s0 - 5.0).add(_mul(t, sg * wmid)).add(V(0, 0, zp + z))
-            b = _mul(u, s1 + 5.0).add(_mul(t, sg * wmid)).add(V(0, 0, zp + z))
-            thk += [iv[1] - iv[0] for iv in ivals(sh, a, b)]
-        for s in (300.0, 340.0, 370.0):                     # lines along z on the mid-t section
-            a = _mul(u, s).add(_mul(t, sg * wmid)).add(V(0, 0, zp - 5.0))
-            b = _mul(u, s).add(_mul(t, sg * wmid)).add(V(0, 0, zp + 120.0))
-            thk += [iv[1] - iv[0] for iv in ivals(sh, a, b)]
-        inst[iid]["datums"] = {"height": round(sh.BoundBox.ZLength, 4), "wall": round(min(thk), 4) if thk else None}
-    if "stand_node_pad" in shapes:
-        sh = shapes["stand_node_pad"]
-        c = sh.BoundBox.Center
-        inst["stand_node_pad"]["datums"] = {"top_z": round(sh.BoundBox.ZMax, 4), "axis_r": round(math.hypot(c.x, c.y), 4)}
+    for x in "abc":                                                                                         # foot saddle: socket axis and height
+        iid = f"foot_saddle_{x}"
+        if iid in shapes:
+            sh = shapes[iid]
+            zmid = (sh.BoundBox.ZMin + sh.BoundBox.ZMax) / 2.0
+            sl = sh.common(Part.makeBox(800, 800, 0.2, V(-400, -400, zmid - 0.1)))
+            cm = sl.BoundBox.Center
+            inst[iid]["datums"] = {"socket_axis_r": round(math.hypot(cm.x, cm.y), 4), "height": round(sh.BoundBox.ZLength, 4)}
     if "stand_receiver" in shapes:
         sh = shapes["stand_receiver"]
         reg = [f for f in sh.Faces if type(f.Surface).__name__ == "Cylinder" and abs(f.Surface.Radius - q["r_reg"]) < 0.01]
@@ -452,18 +414,27 @@ def main():
             sh = shapes[f"column_{x}"]
             sl = sh.common(Part.makeBox(800, 800, 0.2, V(-400, -400, 599.9)))
             cm = sl.BoundBox.Center
-            inst[f"column_{x}"]["datums"] = {"axis_r": round(math.hypot(cm.x, cm.y), 4), "foot_bottom_z": round(sh.BoundBox.ZMin, 4)}
-        for run in ("upper", "lower"):
-            iid = f"rail_{run}_{x}"
+            inst[f"column_{x}"]["datums"] = {"axis_r": round(math.hypot(cm.x, cm.y), 4), "foot_bottom_z": round(sh.BoundBox.ZMin, 4),
+                                             "length": round(sh.BoundBox.ZLength, 4)}
+        for kind in ("lift", "stab"):
+            iid = f"rail_{kind}_{x}"
             if iid in shapes:
-                inst[iid]["datums"] = {"length": round(shapes[iid].BoundBox.ZLength, 4)}
+                sh = shapes[iid]
+                tc = colframe(sh, x).BoundBox.Center.y
+                inst[iid]["datums"] = {"length": round(sh.BoundBox.ZLength, 4), "bottom_z": round(sh.BoundBox.ZMin, 4), "top_z": round(sh.BoundBox.ZMax, 4),
+                                       "rail_t": round(tc, 4), "rail_abs_t": round(abs(tc), 4)}
         for b in ("top_bracket", "bottom_bracket"):
             iid = f"{b}_{x}"
             if iid in shapes:
-                face = quinn["start"][("carriage_%s" if b == "top_bracket" else "stab_carriage_%s") % x]["col_box"]["s"][0]
-                inst[iid]["datums"] = {"flange_gap": round(face - colframe(shapes[iid], x).BoundBox.XMax, 4)}
+                dat = {"flange_face_s": round(colframe(shapes[iid], x).BoundBox.XMax, 4), "height": round(shapes[iid].BoundBox.ZLength, 4)}
+                bh = [h for h in inst[iid]["holes"] if abs(h["d"] - g("guide.block_bolt_hole")) <= 0.05 and abs(h["axis"][0] * math.cos(th) + h["axis"][1] * math.sin(th)) > 0.99]
+                if len(bh) >= 4:                                   # the 4 block bolt holes: their mean is the HGH15CA block centre
+                    cs = [C.to_col(x, h["c"][0], h["c"][1]) for h in bh]
+                    dat.update({"block_zc": round(sum(h["c"][2] for h in bh) / len(bh), 4), "block_t": round(sum(c[1] for c in cs) / len(cs), 4),
+                                "block_s": round(sum(c[0] for c in cs) / len(cs), 4)})
+                inst[iid]["datums"] = dat
         if f"roller_carrier_{x}" in shapes:
-            hs = holes_of(f"roller_carrier_{x}", 11.9, 12.1, True)
+            hs = holes_of(f"roller_carrier_{x}", g("stabilizer.stud_d") - 0.05, g("stabilizer.stud_d") + 0.05, True)      # collar bore = stud D (M5 pass, 8.6 production)
             inst[f"roller_carrier_{x}"]["datums"] = {"stud_r": round(math.hypot(hs[0]["c"][0], hs[0]["c"][1]), 4) if hs else None}
         for iid, (dlo, dhi) in ((f"anchor_block_{x}", (25.9, 26.1)), (f"anchor_cover_{x}", (15.9, 16.1))):
             if iid in shapes:
@@ -479,7 +450,11 @@ def main():
         if iid in shapes:
             hs = holes_of(iid, 25.9, 26.1, True)
             inst[iid]["datums"] = {"bearing_z": round(hs[0]["c"][2], 4) if hs else None,
-                                   "axis_r": round(math.hypot(hs[0]["c"][0], hs[0]["c"][1]), 4) if hs else None}
+                                   "axis_r": round(math.hypot(hs[0]["c"][0], hs[0]["c"][1]), 4) if hs else None,
+                                   "stop_face_z": round(shapes[iid].BoundBox.ZMin, 4)}
+        iid = f"tower_{x}"
+        if iid in shapes:
+            inst[iid]["datums"] = {"top_z": round(shapes[iid].BoundBox.ZMax, 4)}
         for b, key, fn in (("descent_arm", "bottom_z", lambda sh: sh.BoundBox.ZMin), ("descent_pad", "face_z", lambda sh: sh.BoundBox.ZMax)):
             iid = f"{b}_{x}"
             if iid in shapes:
@@ -488,10 +463,6 @@ def main():
         if iid in shapes:
             bbj = shapes[iid].BoundBox
             inst[iid]["datums"] = {"bar_length": round(bbj.ZLength, 4), "axis_r": round(math.hypot(bbj.Center.x, bbj.Center.y), 4)}
-        iid = f"coupling_sleeve_{x}"
-        if iid in shapes:
-            cb = colframe(shapes[iid], x).BoundBox
-            inst[iid]["datums"] = {"side": round(max(cb.XLength, cb.YLength), 4)}
         iid = f"liftmotor_{x}"
         if iid in shapes:
             sh = shapes[iid]
@@ -506,10 +477,13 @@ def main():
             inst[iid]["datums"] = {"face": round(max(body.XLength, body.YLength), 4), "bolt_square": None if sq is None else round(sq, 4),
                                    "pilot_d": round(2 * max(rads), 4) if rads else None, "shaft_d": round(2 * min(rads), 4) if rads else None,
                                    "face_z": round(fz, 4)}
-    if "tie_ring" in shapes:
-        sh = shapes["tie_ring"]
-        cyl = [f.Surface.Radius for f in sh.Faces if type(f.Surface).__name__ == "Cylinder" and math.hypot(f.Surface.Center.x, f.Surface.Center.y) < 1e-6]
-        inst["tie_ring"]["datums"] = {"r_out": round(max(cyl), 4), "r_in": round(min(cyl), 4), "bottom_z": round(sh.BoundBox.ZMin, 4)}
+    for k in range(1, 7):                                                                                   # printed tie segments (arc about the jig axis)
+        iid = f"tie_seg_{k}"
+        if iid in shapes:
+            sh = shapes[iid]
+            cyl = [f.Surface.Radius for f in sh.Faces if type(f.Surface).__name__ == "Cylinder" and math.hypot(f.Surface.Center.x, f.Surface.Center.y) < 1e-6]
+            inst[iid]["datums"] = {"r_out": round(max(cyl), 4) if cyl else None, "r_in": round(min(cyl), 4) if cyl else None,
+                                   "bottom_z": round(sh.BoundBox.ZMin, 4)}
     if "drill_ring" in shapes:
         sh = shapes["drill_ring"]
         zm = (sh.BoundBox.ZMin + sh.BoundBox.ZMax) / 2.0
@@ -523,10 +497,16 @@ def main():
         inst["drill_ring"]["datums"] = {"r_at_rail_max": round(rmax, 4), "thickness": round(sh.BoundBox.ZLength, 4)}
     if "stabilizer_ring" in shapes:
         inst["stabilizer_ring"]["datums"] = {"od": round(shapes["stabilizer_ring"].BoundBox.XLength, 4)}
-    for iid in ("link_rod_90", "link_rod_210", "link_rod_330"):
-        if iid in shapes:
-            bl = shapes[iid].BoundBox
-            inst[iid]["datums"] = {"length": round(bl.ZLength, 4), "axis_r": round(math.hypot(bl.Center.x, bl.Center.y), 4)}
+    for a_ in (90, 210, 330):                                                                               # PVC pipes and printed sockets of the three links
+        for k in (0, 1):
+            iid = f"link_pipe_{a_}_{k}"
+            if iid in shapes:
+                bl = shapes[iid].BoundBox
+                inst[iid]["datums"] = {"length": round(bl.ZLength, 4), "od": round(bl.XLength, 4), "axis_r": round(math.hypot(bl.Center.x, bl.Center.y), 4)}
+        for e_ in ("top", "bot"):
+            iid = f"link_socket_{a_}_{e_}"
+            if iid in shapes:
+                inst[iid]["datums"] = {"height": round(shapes[iid].BoundBox.ZLength, 4)}
     data = {"sentinel": "PROBE_OK", "run_started_epoch": t0, "freecad_version": ".".join(App.Version()[:3]), "instances": inst,
             "notes": ["Quinn ids: exact distance to the Quinn solid (jig3d_start.step, moving solids translated per pose) when the box gap is under %.0f, else the box gap (a lower bound)" % EXACT,
                        "built parts with moves=True ride the lift (offsets %s)" % C.POSE_DZ]}

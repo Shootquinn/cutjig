@@ -356,10 +356,11 @@ ICD_FROZEN = {  # key -> expected value (None: must exist with source and status
     "icd.coaxiality_chain": [0.27, 0.25, 0.283, 0.15],  # Step 8.5 re-pin (R2-16h write-back, Design Note 60; step83_change_list.md T-066)
     "icd.keepout_radius": 86.2, "icd.stop_rating": 1852.90,
     "icd.stop_height": 322.84, "icd.core_lead_in_capture": 10, "icd.core_lead_in_centring": 0.25,
-    "icd.core_lead_in_bore": 56.0, "icd.column_foot_moment": 255.3, "icd.torque_reaction": None,  # 8.6 re-pin (step83_change_list.md T-070)
-    "icd.cable_exit": None, "icd.footprint_x": 789.16, "icd.footprint_y": 683.43, "icd.mass_target": 40,
+    "icd.core_lead_in_bore": 56.0, "icd.column_foot_moment": 285.7, "icd.torque_reaction": None,  # 8.6.2 re-pin 255.3 to 285.7 at R 311 (DN 63 (f); T-070, T-072)
+    "icd.cable_exit": None, "icd.footprint_x": 952.0, "icd.footprint_y": 704.0, "icd.mass_target": 40,   # 8.6.2 re-pin: T frame 952 x 704 (DN 63 (c); T-072)
     "icd.tipover_statement": None,
-    "stop.g_stop": 25, "stop.collar_top_z": 147.84, "stop.height_z": 322.84, "stop.height_range": [322.84, 453.0],
+    "stop.g_stop": 25, "stop.collar_top_z": 227.84,   # 8.6.2 re-pin: collet L 112 (DN 63 (b); T-072)
+    "stop.height_z": 322.84, "stop.height_range": [322.84, 453.0],
     "stop.start_z": [822.84, 953], "upper.travel_max": 500, "core.min_exposed": 143.12,
     "upper.park_z": 947.84, "upper.park_lock": None, "upper.manual_raise": None, "upper.raise_fuse": 300,
     "hoist.anchor_member": None, "strap.rating": 80, "strap.handle_radial": 250, "column.spacing": 548,
@@ -419,7 +420,7 @@ def test_P10_working_stroke_per_core_class(params):
     starts, heights = common.get(params, "stop.start_z"), common.get(params, "stop.height_range")
     assert len(starts) == len(heights) == 2
     for s, h in zip(starts, heights):
-        assert s - h <= common.get(params, "upper.travel_max")
+        assert s - h <= common.get(params, "upper.travel_max") + 1e-9   # 822.84 - 322.84 = 500.00000000000006 in floats (test defect, T-075)
     assert common.get(params, "upper.park_z") > max(starts)   # park above the working range
 
 
@@ -522,8 +523,8 @@ def _problem(params, key, want, status):
 NEW_P11 = [
     ('thread.lead_in_length', 1.25, 'DERIVED'),
     ('thread.land_width', 1.5, 'DERIVED'),
-    ('receiver.register_bore_radius', 67.29, 'DERIVED'),
-    ('receiver.register_depth', 48.0, 'DERIVED'),
+    ('receiver.register_bore_radius', 81.7488, 'DERIVED'),   # 8.6.2 re-pin: collet L 112 Set B (DN 63 (b), Loftsman F3; T-073)
+    ('receiver.register_depth', 128.0, 'DERIVED'),   # 8.6.2 re-pin: collet L 112 Set B (T-073)
     ('receiver.key_slot_width', 12, 'ASSUMED'),
     ('receiver.key_slot_depth', 3.3, 'DERIVED'),
     ('receiver.key_offset_deg', 37, 'ASSUMED'),
@@ -538,14 +539,14 @@ def test_P11_key_present(params, key, want, status):
     assert _problem(params, key, want, status) is None
 
 NEW_P12 = [
-    ('nut.washer_pocket_od', 143.8, 'DERIVED'),
+    ('nut.washer_pocket_od', 172.7176, 'DERIVED'),   # 8.6.2 re-pin: collet L 112 Set B (DN 63 (b); T-073)
     ('nut.washer_pocket_depth', 0.8, 'ASSUMED'),
-    ('nut.arrow_length', 21.86, 'DERIVED'),
+    ('nut.arrow_length', 7.4, 'DERIVED'),   # 8.6.2 re-pin (T-073)
     ('nut.arrow_depth', 0.8, 'ASSUMED'),
     ('nut.tommy_hole_dia', 13, 'ASSUMED'),
     ('nut.tommy_hole_count', 4, 'ASSUMED'),
     ('nut.tommy_hole_depth', 20, 'ASSUMED'),
-    ('nut.tommy_bar_length', 122, 'DERIVED'),
+    ('nut.tommy_bar_length', 107.7512, 'DERIVED'),   # 8.6.2 re-pin (T-073)
     ('nut.release_marker', 'aligned mark plus a keep-turning arrow', 'ASSUMED'),
     ('nut.release_dead_turn_deg', 33.75, 'DERIVED'),
     ('nut.washer_window_count', 3, 'ASSUMED'),
@@ -656,7 +657,7 @@ def test_P16_key_present(params, key, want, status):
 NEW_P17 = [
     ('stop.pad_width', 60, 'ASSUMED'),
     ('stop.pad_length', 60, 'ASSUMED'),
-    ('stop.collar_top_z_min', 140.75, 'DERIVED'),   # Step 8.3: 12.3 option B, -12
+    ('stop.collar_top_z_min', 220.75, 'DERIVED'),   # Step 8.3: 12.3 option B, -12; 8.6.2 re-pin 140.75 to 220.75: collet L 112 (DN 63 (b); T-074)
     ('upper.load_clearance', 50, 'ASSUMED'),
 ]
 
@@ -669,7 +670,7 @@ def test_P17_key_present(params, key, want, status):
 CHANGED = [
     ("stop.g_stop", 25, "DECLARED"),
     ("core.min_exposed", 143.12, "DERIVED"),
-    ("stop.collar_top_z", 147.84, "DERIVED"),   # Step 8.3: 12.3 / 12.4 layout values (step83_change_list.md T-001)
+    ("stop.collar_top_z", 227.84, "DERIVED"),   # Step 8.3: 12.3 / 12.4 layout values (T-001); 8.6.2 re-pin 147.84 to 227.84: collet L 112 (DN 63 (b); T-074)
     ("stop.height_z", 322.84, "DERIVED"),
     ("icd.stop_height", 322.84, "DERIVED"),
     ("stop.height_range", [322.84, 453.0], "DERIVED"),
@@ -701,7 +702,7 @@ def test_P18_collar_top_recomputed_from_params(params):
     drop = g("holder.stroke_gap_R") - g("witness.zone_high")
     plate = g("nut.plate_thickness") + g("washer.thickness") - g("nut.washer_pocket_depth")  # 8.0 (LF-13; Step 8.3 T-009)
     top_floor_frame = g("seat.holder_bottom_R") - drop + g("holder.length") + g("holder.flange_thickness") + plate + g("collar.top_above_plate")
-    assert top_floor_frame == pytest.approx(119.84, abs=0.01)
+    assert top_floor_frame == pytest.approx(199.84, abs=0.01)   # 8.6.2 re-pin 119.84 to 199.84: holder 168 and nut plate at collet L 112 (DN 63 (b); T-074)
     assert top_floor_frame + g("icd.floor_above_datum_a") == pytest.approx(g("stop.collar_top_z"), abs=0.01)
 
 
@@ -722,7 +723,7 @@ def test_P18_min_exposed_arithmetic(params):
 def test_P18_start_z_and_park_arithmetic(params):
     g = lambda k: common.get(params, k)
     assert [h + g("upper.travel_max") for h in g("stop.height_range")] == pytest.approx(g("stop.start_z"))
-    assert g("upper.park_z") == pytest.approx(g("stop.collar_top_z") + g("core.length_install") + g("upper.load_clearance"))
+    assert g("upper.park_z") == pytest.approx(g("stop.collar_top_z") + g("core.length_install") - g("upper.bore_feed"))   # 8.6.2 park rule (DN 62 (c), 63 (b); T-074)
     assert g("upper.park_stroke") == pytest.approx(g("upper.park_z") - g("stop.height_z"))
 
 
@@ -1021,11 +1022,11 @@ def test_P6c_working_stroke_per_core_class(params):
 
 
 def test_P6d_park_clears_core_both_lengths(params):
-    top, clr, park = (common.get(params, k) for k in ("stop.collar_top_z", "upper.load_clearance", "upper.park_z"))
+    top, feed, park = (common.get(params, k) for k in ("stop.collar_top_z", "upper.bore_feed", "upper.park_z"))
     Lcap = common.get(params, "core.length_capture")
-    assert park - clr >= top + Lcap - 1e-9  # the 0.5 m core is the asserted case
-    assert park == pytest.approx(top + common.get(params, "core.length_install") + clr)  # install: the park rule, recorded
-    assert not (park - clr >= top + 2 * Lcap)  # known-bad: a core twice as long would not clear
+    assert park >= top + Lcap - 1e-9  # the 0.5 m core is the asserted case; the load clearance term is void, the install core feeds into the bore (DN 62 (c))
+    assert park == pytest.approx(top + common.get(params, "core.length_install") - feed)  # install: the 8.6.2 park rule, recorded (T-074)
+    assert 0.0 <= feed and not (park >= top + 2 * Lcap)  # known-bad: a core twice as long would not clear
 
 
 def test_P7_keys_the_cad_tests_read_exist_or_are_declared_gaps(params, root):
