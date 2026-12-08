@@ -62,15 +62,15 @@ SENTINEL = "SKETCH3D BUILD COMPLETE"
 TOL, TOL_BASE, FUZZ, V_MIN, T_MIN, GROW, PITCH_TOL = 0.01, 0.05, 0.05, 1.0, 0.05, 10.0, 0.05
 ECHO_R7 = {"tie_underside_z_A": 1987.40, "tie_underside_z_S": 2047.40, "frame_top_z_S": 2097.40,
            "moving_top_z_S": {"load": 2041.25, "park": 2041.25, "top_stop": 2046.25}}   # run 7 (12.2 A1 to A4)
-SEAT_DROP_KEY = "base.plate_thickness"   # 12.3 R1, R-a option B: the whole stack drops by the run-7 plate thickness
+RUN7_PLATE = 12.0   # 12.3 R1, R-a option B: run-7 base.plate_thickness; the whole stack drops by it (params now 0.0, Step 8.3)
 PLYWOOD_KEY, FLOOR_PAD_KEY = "base.plywood", "base.floor_pad"   # 12.4 6b: [x, y, thickness]; z_S rise = sum of [2]
 
 
 @functools.lru_cache(maxsize=None)
 def echo():
     """12.3 R1 (option B): each run-7 fixed height minus the run-7 base.plate_thickness (12 -> 1975.40, 2035.40,
-    2085.40, 2029.25, 2034.25)."""
-    d = params().get(SEAT_DROP_KEY)
+    2085.40, 2029.25, 2034.25). The drop is the run-7 constant: Step 8.3 promotion set params to 0.0 (B8-2 (a))."""
+    d = RUN7_PLATE
     return {k: ({p: z - d for p, z in v.items()} if isinstance(v, dict) else v - d) for k, v in ECHO_R7.items()}
 
 
@@ -412,12 +412,14 @@ def t3d0_failures(d, sketch=None):
     got = {(r["sketch"], r["key"]): r for r in gate["rows"]}
     bad = []
     for s in ([sketch] if sketch else ORDER):
-        for k, v in json.loads(RECORDS[s].read_text(encoding="utf-8"))["keys_read"].items():
+        rec = json.loads(RECORDS[s].read_text(encoding="utf-8"))
+        frozen = rec.get("superseded_by") is not None   # B8-2 (c): frozen history (DN 55 (2)); no live params read
+        for k, v in rec["keys_read"].items():
             r = got.get((s, k))
             if r is None:
                 bad.append(f"{s} {k}: no gate row")
                 continue
-            here = params().get(k)
+            here = r["evaluated"] if frozen else params().get(k)
             if here != v["value"]:
                 bad.append(f"{s} {k}: params evaluate {here!r}, record {v['value']!r}")
             if r["recorded"] != v["value"] or r["evaluated"] != here or r["ok"] is not (r["evaluated"] == r["recorded"]):
@@ -1271,8 +1273,15 @@ def _git_show(rel):
     return r.stdout if r.returncode == 0 else None
 
 
+def need_dir(d):
+    """B8-1: out_run7/ and out_r1/ are untracked build copies; a checkout without them skips."""
+    if not Path(d).is_dir():
+        pytest.skip(f"{Path(d).relative_to(ROOT).as_posix()}/ absent (untracked build copy, B8-1)")
+
+
 def test_t1234_layer_and_baseline():
     """Manifest names the 12.3 overlay (sha, keys changed, computed here) and design file; out_run7 is run 7."""
+    need_dir(OUT7)
     need(OVL13), need(DESIGN)
     m = jload(OUT / "manifest.json")
     bad = []
@@ -1579,6 +1588,7 @@ def changes_table(txt):
 
 
 def test_t1249_changes_from_r1():
+    need_dir(OUT_R1)
     txt = text(OUT.parent / "clash_report.md")
     assert CHANGES_HEAD in txt, f"clash_report.md has no '{CHANGES_HEAD}' table"
     got, bad = changes_table(txt)
@@ -2024,8 +2034,33 @@ def t1246_failures(ovl14, md):
             bad.append(f"{k}: row lacks Effect or Owner")
     want = set(sean_changed(ovl14))
     bad += [f"{k}: changed in the 12.4 overlay, not in '{SEAN_HEAD}'" for k in sorted(want - got)]
-    bad += [f"{k}: in '{SEAN_HEAD}', not changed in the 12.4 overlay" for k in sorted(got - want)]
+    # B8-2 (b): Step 8.3 promoted the table keys into params.yaml. Each must sit there at the overlay value or at the
+    # value Sean signed in step83_change_list.md; a key absent from params.yaml passes only on a signed VOID row.
+    base, signed = L.Params().base, sean_signed()
+    for k in sorted(got):
+        sv = signed.get(k)
+        if k not in base:
+            if not (sv and sv[0] == "VOID"):
+                bad.append(f"{k}: in '{SEAN_HEAD}', missing from params.yaml (no signed VOID)")
+            continue
+        pv = base[k].get("value")
+        if pv != (ovl14.get(k) or {}).get("value") and not (sv and str(pv) == sv[1]):
+            bad.append(f"{k}: params.yaml {pv!r}, overlay {(ovl14.get(k) or {}).get('value')!r}, signed {sv}")
     return bad
+
+
+SEAN_LIST = ROOT / "research" / "sean" / "cr_scratch" / "step83_change_list.md"
+
+
+@functools.lru_cache(maxsize=None)
+def sean_signed():
+    """{key: (action, now)} from the signed K- rows of Sean's Step 8.3 change list."""
+    out = {}
+    for line in text(SEAN_LIST).splitlines():
+        c = [x.strip() for x in line.strip().strip("|").split("|")]
+        if len(c) >= 8 and re.fullmatch(r"K-\d+", c[0]) and c[7].startswith("signed") and ticks(c[1]):
+            out[ticks(c[1])[0]] = (c[2], c[4])
+    return out
 
 
 def test_t1246_sean_owned():
@@ -2109,6 +2144,7 @@ def _git_show_at(commit, rel):
 def test_t1249_layer_and_baseline():
     """Manifest names the 12.4 overlay (sha, keys_changed computed here) and design file; out_r1 is the R1 build;
     the handoff DOCX is newer than the manifest."""
+    need_dir(OUT_R1)
     need(OVL14), need(DESIGN14)
     mp = need(OUT / "manifest.json")
     m, bad = jload(mp), []
