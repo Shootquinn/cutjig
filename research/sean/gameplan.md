@@ -226,6 +226,11 @@ Rulings in force, one line each. Number in brackets is the archive Design Note. 
 - [61 (b)] PZRT 3030 M6 roll-in T-nut ASSUMED to meet the >= 2045 N pull-out on the stand pad joint; no pull test (ruling 10).
 - [61 (c)] Load-cell cable entry: 3 cell leads + 1 supply, one M20 gland.
 - [61 (d)] Stand bolts M6 x 22, wedge bolts M6 x 16; `collet.core_seat_width` 5 (core axial SF 4.54 at 10 MPa ASSUMED).
+- [62 (a), Sean 2026-12-08] Build constraint: Sean builds the jig in a basement in about one month. Processes: 3D printing (CF-PC, 300 mm), drill press and hand tools, a mill or lathe. Welding very difficult (ruling 11). No outside services: no laser, waterjet or profile cutting, no vendor machining. Every part is printed, bought off the shelf, or simple drill-press / mill / lathe work from buyable stock; per-part process, stock, tools and hours reported against the month.
+- [62 (b), Sean 2026-12-08] Drill ring and stabilizer ring: saw-cut, drilled bar-stock spiders or triangles, with printed segments only where shape matters (no profile-cut plate); drill ring rated at N5. Tie ring: bolted members or printed segments, no laser-cut plate. Overrides the 8.6.3 targets for tie_ring, drill_ring and stabilizer_ring.
+- [62 (c), Sean 2026-12-08] Collet stays L 96 (DN 60 (b), ruling 9); the 64.0 install shortfall closes by feeding the core top up into the drill bore at load (S-2); `upper.park_z` rule rewritten, no geometry change. A round-1 short-collet (L 32) build is withdrawn.
+- [62 (d), Sean 2026-12-08] Lift motor 17HS19-2004S1 kept (S-1): capture lift rated at mu 0.15, held by a grease rule on the Tr14x3 nuts (KP2K-30, every 500 cycles); unloaded rapid capped at 450 rpm. Arithmetic only (ruling 10).
+- [62 (e), Sean 2026-12-08] Gland count 3 + 1 DECLARED; PZRT T-nut ASSUMED (DN 61 (b)). 3D model shown with every geometry decision (viewer: _scratch/cutjig/view3d/).
 - [N3, 60 (d)] No literature review for detailed design.
 - [compaction] Batch 7: B7-2 stiffness closed, one block; B7-3 ASSEMBLY.md is the ICD authority, test_P10 rewritten to read it; B7-5 "segments". Batch 8: B8-1, B8-2 fixed on Quinn's side; B8-3 `icd.mass_target` retired.
 
@@ -271,8 +276,6 @@ Only open rows. Closed rows (Q1 to Q11, DN23-a to e, N1 to N19, batches 1 to 8) 
 | Q2, N15 | Cutter OD, bore ceiling, iris and cutter envelope below the 70 head | OWNED: sent with batch 4; `drill.bore_ceiling_above_tip` 800 ASSUMED feeds the 8.6.2 install-core pick | Quinn; needed by the 8.6 gate |
 | N13 | Core face radius 71.4375 against the 70 head (sphere pole 1.44 below the tip) | OWNED: sent with batch 4; slice arithmetic on the params basis | Quinn |
 | N14 | Cutter-to-outer-barrel joint form and owner | OWNED: sent with batch 4; drill side, no Sean part reads it | Quinn; recorded at 8.8 |
-| S-1 | Capture lift 3.7 % short at mu 0.20 on the 17HS19-2004S1: 0.65 N m body, or capture at mu 0.15 with a grease interval | OWNED | Sean, 8.6 gate |
-| S-2 | Install core 64.0 short under the parked drill: feed the core top into the drill bore (rule change, no geometry) | OWNED | Sean, 8.6 gate |
 
 ---
 
