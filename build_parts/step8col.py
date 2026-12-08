@@ -1,0 +1,93 @@
+"""Step 8.6 column-frame helpers (exploratory pass, LLM-PLM 7.6). Pure python above the FreeCAD section.
+
+Column frame: s = radial distance from the jig axis along the column azimuth, t = tangential (counter-clockwise positive), z = z_S.
+World (x, y) = s (cos th, sin th) + t (-sin th, cos th). Column azimuths from Quinn's layout (solids_start.json axis_theta):
+a 150, b 30, c 270 (DECLARED, Quinn 12.4). Sides per column read from Quinn's solids (t sign of the solid in the column frame, MEASURED):
+load-cell seat, carrier, descent arm, home switch."""
+import math
+
+COL = {"a": 150.0, "b": 30.0, "c": 270.0}
+SIDE_SEAT = {"a": 1, "b": -1, "c": -1}      # loadcell_seat_leg_<x> t sign (MEASURED, solids_start.json col_box)
+SIDE_CARRIER = {"a": 1, "b": -1, "c": -1}   # bracket_anchor_<x> t sign
+SIDE_ARM = {"a": 1, "b": -1, "c": 1}        # descent arm and pad t sign (pad azimuths 176 / 4 / 296)
+SIDE_SWITCH = {"a": -1, "b": -1, "c": -1}   # home_switch_<x> t sign
+POSE_DZ = {"load": 125.0, "start": 0.0, "capture_end": -500.0, "park": 125.0, "top_stop": 130.0}   # moving group (MEASURED, solids_<pose>.json)
+
+
+def to_world(x, s, t):
+    th = math.radians(COL[x])
+    return (s * math.cos(th) - t * math.sin(th), s * math.sin(th) + t * math.cos(th))
+
+
+def to_col(x, px, py):
+    th = math.radians(COL[x])
+    return (px * math.cos(th) + py * math.sin(th), -px * math.sin(th) + py * math.cos(th))
+
+
+# ------------------------------------------------------------------ FreeCAD (local frame builders; rotate once with place())
+def V(x, y=0.0, z=0.0):
+    import FreeCAD as App
+    return App.Vector(x, y, z)
+
+
+def box(s0, s1, t0, t1, z0, z1):
+    import Part
+    return Part.makeBox(s1 - s0, t1 - t0, z1 - z0, V(s0, t0, z0))
+
+
+def tbox(s0, s1, sg, ta, tb, z0, z1):
+    """box with t band |t| ta..tb on side sg (+1 / -1)."""
+    lo, hi = sorted((sg * ta, sg * tb))
+    return box(s0, s1, lo, hi, z0, z1)
+
+
+def zcyl(s, t, r, z0, z1):
+    import Part
+    return Part.makeCylinder(r, z1 - z0, V(s, t, z0), V(0, 0, 1))
+
+
+def scyl(s0, s1, t, z, r):
+    """cylinder along +s from s0 to s1 at (t, z)."""
+    import Part
+    return Part.makeCylinder(r, s1 - s0, V(s0, t, z), V(1, 0, 0))
+
+
+def tcyl(t0, t1, s, z, r):
+    """cylinder along +t from t0 to t1 at (s, z)."""
+    import Part
+    lo, hi = sorted((t0, t1))
+    return Part.makeCylinder(r, hi - lo, V(s, lo, z), V(0, 1, 0))
+
+
+def poly(pts, z0, z1):
+    import Part
+    v = [V(a, b, z0) for a, b in pts]
+    return Part.Face(Part.makePolygon(v + [v[0]])).extrude(V(0, 0, z1 - z0))
+
+
+def fuse(shapes):
+    s = shapes[0].multiFuse(shapes[1:]) if len(shapes) > 1 else shapes[0]
+    return s.removeSplitter()
+
+
+def cut(base, tools):
+    t = tools[0].multiFuse(tools[1:]) if len(tools) > 1 else tools[0]
+    return base.cut(t).removeSplitter()
+
+
+def place(sh, x):
+    """column frame -> world (rotate about the jig axis by the column azimuth)."""
+    s = sh.copy()
+    s.rotate(V(0, 0, 0), V(0, 0, 1), COL[x])
+    return s
+
+
+def solid(sh):
+    if len(sh.Solids) != 1:
+        raise RuntimeError("expected one solid, got %d" % len(sh.Solids))
+    return sh.Solids[0]
+
+
+# bracket foot bolt points shared by the printed feet (inserts) and the metal rings (clearance), column frame (s, |t|), mirrored in t
+TOP_FOOT_ST = [(198.0, 47.35), (214.0, 47.35)]
+BOT_FOOT_ST = [(133.0, 34.0), (133.0, 48.0), (151.0, 34.0), (151.0, 48.0)]

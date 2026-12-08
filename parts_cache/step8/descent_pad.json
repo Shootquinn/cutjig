@@ -1,0 +1,56 @@
+{
+ "module": "build_parts/lift_stack.py",
+ "make": "machined steel",
+ "material": "steel",
+ "features": [
+  "40 x 15 x 12, top face z_S 1244.39",
+  "2 x D6.6 (M6 into the post)",
+  "shims from descent.shim_set under the pad, faces coplanar to 0.05"
+ ],
+ "part": "descent_pad",
+ "step": "output/step8/descent_pad.step",
+ "instances": [
+  {
+   "id": "descent_pad_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 6378.9,
+   "bbox": [
+    -215.871,
+    -6.001,
+    1232.39,
+    -198.122,
+    34.953,
+    1244.39
+   ]
+  },
+  {
+   "id": "descent_pad_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 6378.9,
+   "bbox": [
+    198.122,
+    -6.001,
+    1232.39,
+    215.871,
+    34.953,
+    1244.39
+   ]
+  },
+  {
+   "id": "descent_pad_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 6378.9,
+   "bbox": [
+    69.7,
+    -202.01,
+    1232.39,
+    112.23,
+    -170.99,
+    1244.39
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "module": "build_parts/lift_stack.py",
+ "make": "machined steel L",
+ "material": "steel",
+ "features": [
+  "leg s 264 to 288, |t| 30 to 50, z_S 969.99 to 1039.99; shelf z_S 1039.99 to 1059.99 to s 320, |t| 64",
+  "2 x M8 tapped (D6.8) through the leg at s 278, z_S 984.99 / 1044.99 (clamp bolts from the far flank, spacer sleeves in the tube)",
+  "2 x D6.6 in the shelf at s 308 / 295 on the cell centre (cell fixed end, M6 from below)"
+ ],
+ "part": "loadcell_seat",
+ "step": "output/step8/loadcell_seat.step",
+ "instances": [
+  {
+   "id": "loadcell_seat_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 62138.85,
+   "bbox": [
+    -309.128,
+    88.574,
+    969.99,
+    -243.631,
+    134.019,
+    1059.99
+   ]
+  },
+  {
+   "id": "loadcell_seat_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 62138.85,
+   "bbox": [
+    243.631,
+    88.574,
+    969.99,
+    309.128,
+    134.019,
+    1059.99
+   ]
+  },
+  {
+   "id": "loadcell_seat_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 62138.85,
+   "bbox": [
+    -64.0,
+    -320.0,
+    969.99,
+    -30.0,
+    -264.0,
+    1059.99
+   ]
+  }
+ ]
+}

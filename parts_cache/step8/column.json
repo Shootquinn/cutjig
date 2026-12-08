@@ -1,0 +1,61 @@
+{
+ "module": "build_parts/frame_upper.py",
+ "make": "steel tube weldment (columns + tie ring, one fixture)",
+ "material": "steel",
+ "features": [
+  "tube 60 x 60 x 4, z_S 91.05 to 2056.45, axis r 290.0",
+  "foot plate 210 x 210 x 10, 8 x D9 at +-60 / +-90 on the slot lines +-15 (frame_upper.foot_bolts_<x>), 4 x D9.0 M8 clearance for the gusset flanges (nuts under the plate overhang)",
+  "rail M4 tapped (D3.3) through the inboard wall: 12 upper (z_S 1178.99 + 60 k), 13 lower (z_S 210.99 + 60 k)",
+  "load-cell seat 2 x M8: near wall D14.2 (spacer sleeve), far wall D9.0 at s 278, z_S [984.99, 1044.99]",
+  "foot gussets 2 x D8.5 through both side walls at s 290, z_S 121.05 / 161.05",
+  "descent cleat 2 x M8: near wall D14.2, far wall D9.0 at s 280 / 300, z_S 1125.53",
+  "top guide 2 x D9.0 through both walls along s at t +-15, z_S 1929.55",
+  "WELD: foot plate to tube, fillet a4 all round (both faces of the joint); tube top to the tie-ring bottom flange, fillet a4 all round (frame_upper.weld_sequence: in the column fixture, top flange last); rails fitted after welding, seat dialled to 0.283 per run"
+ ],
+ "part": "column",
+ "step": "output/step8/column.step",
+ "instances": [
+  {
+   "id": "column_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 2188031.476,
+   "bbox": [
+    -394.58,
+    1.567,
+    81.05,
+    -107.715,
+    288.433,
+    2056.45
+   ]
+  },
+  {
+   "id": "column_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 2188031.476,
+   "bbox": [
+    107.715,
+    1.567,
+    81.05,
+    394.58,
+    288.433,
+    2056.45
+   ]
+  },
+  {
+   "id": "column_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 2188031.476,
+   "bbox": [
+    -105.0,
+    -395.0,
+    81.05,
+    105.0,
+    -185.0,
+    2056.45
+   ]
+  }
+ ]
+}

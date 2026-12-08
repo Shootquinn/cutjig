@@ -1,0 +1,57 @@
+{
+ "module": "build_parts/stabilizer.py",
+ "make": "machined steel",
+ "material": "steel",
+ "moves": true,
+ "features": [
+  "chevron 10 thick, r 82 to 107.3 (apex 110.3), 56 wide",
+  "KRE32 stud hole D12 at r 92.2 (M12x1.5 thin lock nut on top)",
+  "2 x M4 tapped (D3.3) at r 104, t +-23 for the inverted shoulder screws"
+ ],
+ "part": "roller_carrier",
+ "step": "output/step8/roller_carrier.step",
+ "instances": [
+  {
+   "id": "roller_carrier_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 13705.967,
+   "bbox": [
+    -106.925,
+    16.751,
+    1002.39,
+    -57.014,
+    77.899,
+    1012.39
+   ]
+  },
+  {
+   "id": "roller_carrier_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 13705.967,
+   "bbox": [
+    57.014,
+    16.751,
+    1002.39,
+    106.925,
+    77.899,
+    1012.39
+   ]
+  },
+  {
+   "id": "roller_carrier_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 13705.967,
+   "bbox": [
+    -28.0,
+    -110.3,
+    1002.39,
+    28.0,
+    -82.0,
+    1012.39
+   ]
+  }
+ ]
+}

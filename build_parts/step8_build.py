@@ -1,5 +1,5 @@
 """Step 8.5 build driver (exploratory pass). Run under freecadcmd from the repo root:
-    freecadcmd build_parts/step8_build.py            (all 8.5 parts)
+    freecadcmd build_parts/step8_build.py            (all 8.5 and 8.6 parts)
 Optional env STEP8_PARTS="star,base_print,stand,receiver,collet,holder,nut,washer" limits the set.
 Writes output/step8/<part id>.step (one compound per part design, instances named) and parts_cache/step8/<part id>.json.
 Success is the sentinel STEP8_BUILD_OK plus fresh STEP files (A.15). The existing Step 5 to 7 builders in receiver.py, collet_family.py,
@@ -27,7 +27,8 @@ def main():
     t0 = time.time()
     print("START step8_build pid=%d" % os.getpid(), flush=True)
     p = L.params()
-    want = set((os.environ.get("STEP8_PARTS") or "star,base_print,stand,receiver,collet,holder,nut,washer").split(","))
+    want = set((os.environ.get("STEP8_PARTS") or "star,base_print,stand,receiver,collet,holder,nut,washer,"
+                                                  "frame_upper,ring,ring_brackets,stabilizer,lift_stack").split(","))
     if "star" in want:
         load("star").export(p)
     if "base_print" in want:
@@ -69,6 +70,9 @@ def main():
         sol, rec = m.step8_washer(p)
         L.export_part("washer", [("washer", sol)], {
             "module": "build_parts/washer.py", "make": "cut PTFE sheet", "material": "ptfe", "record": rec, "features": ["ring", "tab notch"]})
+    for m86 in ("frame_upper", "ring", "ring_brackets", "stabilizer", "lift_stack"):   # Step 8.6 package
+        if m86 in want:
+            load(m86).export(p)
     print("STEP8_BUILD_OK %.1f s" % (time.time() - t0), flush=True)
 
 

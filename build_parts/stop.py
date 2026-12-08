@@ -1,4 +1,4 @@
-"""RETIRED at Step 8.5 (exploratory pass): superseded by nothing at 8.5; the stop is an upper-assembly interface item (stop.owner) and its keys stay in params. Kept, unedited below, for the Step 6 / Step 7 records and tests that read its outputs.
+"""RETIRED at Step 8.5 (exploratory pass): superseded by nothing at 8.5; the stop is an upper-assembly interface item (stop.owner) and its keys stay in params. Step 8.6: replaced by descent_pad / descent_arm (build_parts/lift_stack.py, Design Note 61). Kept, unedited below, for the Step 6 / Step 7 records and tests that read its outputs.
 Stop (ST1): interface item, owner `upper assembly` (stop.owner). Pad stop.pad_width x stop.pad_length x stop.pad_thickness on the column face,
 top face at stop.height_z (datum A, Loftsman C9). Zero nut volume: the stop is not a nut property. Two M6 clearance holes give the F5 boolean record."""
 import os

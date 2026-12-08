@@ -1,0 +1,128 @@
+{
+ "module": "build_parts/ring_brackets.py",
+ "make": "printed CF-PC",
+ "material": "printed",
+ "moves": true,
+ "print_placement": {
+  "bottom_bracket_a": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    -150.0
+   ],
+   [
+    [
+     0,
+     1,
+     0
+    ],
+    -90.0
+   ]
+  ],
+  "bottom_bracket_b": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    -30.0
+   ],
+   [
+    [
+     0,
+     1,
+     0
+    ],
+    -90.0
+   ]
+  ],
+  "bottom_bracket_c": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    -270.0
+   ],
+   [
+    [
+     0,
+     1,
+     0
+    ],
+    -90.0
+   ]
+  ]
+ },
+ "record": {
+  "zc": 788.0899999999999,
+  "box": [
+   742.3899999999999,
+   852.99
+  ],
+  "flange": [
+   762.3899999999999,
+   813.79
+  ],
+  "body_top": 942.39
+ },
+ "features": [
+  "one HGH15CA (upper of Quinn's two, centre z_S 788.09): flange wall 13 (s 219 to 232), 4 x D4.5 on 26 x 26",
+  "steel washer plate 40 x 40 x 3 on the inner flange face under the M4 heads; 4 x D10 driver holes through the outer wall and diaphragms",
+  "torsion box s 125 to 232, |t| 59.7, walls 12, diaphragms 6 at s 160 / 189.5, z_S 742.39 to 852.99 (top lowered 47.0)",
+  "closed-box body s 125 to 163, walls 10, to z_S 942.39",
+  "two feet |t| 25 to 59.7: blade 5 (s 141.5 to 146.5) x 32, pad 8; 8 x D6.4 M5 heat-set insert bores at s 133 / 151, |t| 34 / 48",
+  "print: flange face on the bed, s along printer Z"
+ ],
+ "part": "bottom_bracket",
+ "step": "output/step8/bottom_bracket.step",
+ "instances": [
+  {
+   "id": "bottom_bracket_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1137876.701,
+   "bbox": [
+    -230.767,
+    10.8,
+    742.39,
+    -78.404,
+    167.7,
+    982.39
+   ]
+  },
+  {
+   "id": "bottom_bracket_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1137876.701,
+   "bbox": [
+    78.404,
+    10.8,
+    742.39,
+    230.767,
+    167.7,
+    982.39
+   ]
+  },
+  {
+   "id": "bottom_bracket_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1137876.701,
+   "bbox": [
+    -59.698,
+    -232.0,
+    742.39,
+    59.698,
+    -125.0,
+    982.39
+   ]
+  }
+ ]
+}

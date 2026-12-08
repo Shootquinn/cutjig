@@ -1,0 +1,116 @@
+{
+ "module": "build_parts/ring_brackets.py",
+ "make": "printed CF-PC",
+ "material": "printed",
+ "moves": true,
+ "print_placement": {
+  "top_bracket_a": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    -150.0
+   ],
+   [
+    [
+     0,
+     1,
+     0
+    ],
+    -90.0
+   ]
+  ],
+  "top_bracket_b": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    -30.0
+   ],
+   [
+    [
+     0,
+     1,
+     0
+    ],
+    -90.0
+   ]
+  ],
+  "top_bracket_c": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    -270.0
+   ],
+   [
+    [
+     0,
+     1,
+     0
+    ],
+    -90.0
+   ]
+  ]
+ },
+ "features": [
+  "flange 10 on the HGH15CA face s 222 to 232, z_S 1668.69 to 1725.39 (block centre 1694.69 +- 26.7)",
+  "4 x D4.5 on 26 x 26; steel washer plate 40 x 40 x 3 in a pocket under the M4 heads (top_bracket.washer_plate)",
+  "two bar halves 10 thick at |t| 17.5 to 59.7 (the screw passes between them, 10.5 clear)",
+  "two radial blades 4 thick (s 204 to 208) to 8 bolting pads under the ring",
+  "4 x D6.4 M5 heat-set insert bores (ring.bracket_insert_hole) at s 198 / 214, |t| 47.35, M5 from the ring top with washer plates",
+  "print: flange face on the bed, s along printer Z"
+ ],
+ "part": "top_bracket",
+ "step": "output/step8/top_bracket.step",
+ "instances": [
+  {
+   "id": "top_bracket_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 101392.708,
+   "bbox": [
+    -230.767,
+    43.3,
+    1668.69,
+    -134.696,
+    167.7,
+    1744.39
+   ]
+  },
+  {
+   "id": "top_bracket_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 101392.708,
+   "bbox": [
+    134.696,
+    43.3,
+    1668.69,
+    230.767,
+    167.7,
+    1744.39
+   ]
+  },
+  {
+   "id": "top_bracket_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 101392.708,
+   "bbox": [
+    -59.698,
+    -232.0,
+    1668.69,
+    59.698,
+    -190.0,
+    1744.39
+   ]
+  }
+ ]
+}

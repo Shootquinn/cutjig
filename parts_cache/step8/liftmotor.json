@@ -1,0 +1,60 @@
+{
+ "module": "build_parts/lift_stack.py",
+ "make": "bought NEMA 17 (frame DECLARED, body length open)",
+ "material": "bought",
+ "mass_kg": {
+  "liftmotor_a": 0.35,
+  "liftmotor_b": 0.35,
+  "liftmotor_c": 0.35
+ },
+ "features": [
+  "17HS19-2004S1: face 42.3 (chamfered corners), body 48, pilot D22 x 2, shaft D5 x 24, 4 x M3 (D2.5) 4.5 deep on 31.0",
+  "mounting face z_S 1087.99; rear keep-out 95 behind the face (probe solid motor_keepout_<x>)"
+ ],
+ "part": "liftmotor",
+ "step": "output/step8/liftmotor.step",
+ "instances": [
+  {
+   "id": "liftmotor_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 85453.797,
+   "bbox": [
+    -204.427,
+    75.609,
+    1039.99,
+    -150.644,
+    129.391,
+    1111.99
+   ]
+  },
+  {
+   "id": "liftmotor_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 85453.797,
+   "bbox": [
+    150.644,
+    75.609,
+    1039.99,
+    204.427,
+    129.391,
+    1111.99
+   ]
+  },
+  {
+   "id": "liftmotor_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 85453.797,
+   "bbox": [
+    -21.15,
+    -226.15,
+    1039.99,
+    21.15,
+    -183.85,
+    1111.99
+   ]
+  }
+ ]
+}

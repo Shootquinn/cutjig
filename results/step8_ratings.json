@@ -57,5 +57,57 @@
    "status": "ASSUMED to meet >= 2045 N: PZRT 3030 M6 roll-in T-nut, Sean 2026-12-08 at the 8.5 gate (Design Note 61); pull test after the design closes",
    "basis": "100 N at the 1000 mm core top, lever to the pad top; pad tips on C's top-wall edge x +-30, bolts at x +-15 (levers 45, 15); prying not counted"
   }
+ },
+ "descent_pad_post_arm": {
+  "load": 1852.9,
+  "capacity": 7505.0,
+  "unit": "N",
+  "sf": 4.05,
+  "basis": "N5 on one pad at (s 186.5, t 90.96); governing: arm bending at the cleat end (flat 40 x 20, lever 83.5, 235 MPa ASSUMED S235); elements (N): {'arm bending at the cleat end (flat 40 x 20, lever 83.5, 235 MPa ASSUMED S235)': 7505.0, 'arm-to-cleat weld a6 all round 40 x 20 (in-plane lever 103.5, out-of-plane 20.0, 94 MPa ASSUMED)': 7523.0, 'post 40 x 15 compression': 141000.0, 'pad 40 x 15 bearing on the post': 141000.0}; pad bolts and shims carry no N5 (bearing)",
+  "closes": "R2-10, R2-16a, R2-16d"
+ },
+ "descent_cleat_joint": {
+  "load": 233.9,
+  "capacity": 392.8,
+  "unit": "N m",
+  "sf": 1.68,
+  "basis": "N5 at the pad: 191.8 N m in the cleat plane (bolt pitch 20) and 113.0 N m out of plane (resultant 222.6, load of record 233.9); worst bolt shear 10515 N, tension 5648 N; M8 8.8 shank shear 0.6 x 640 MPa on 50.3 mm2, tension 640 MPa on 36.6 mm2, interaction (V/Vy)^2 + (T/Ty)^2; friction grip 6000 N (2 x 15 kN preload x mu 0.2, ASSUMED) slips at 29 percent of N5",
+  "closes": "R2-16a, I-7"
+ },
+ "column_foot": {
+  "load": 255.3,
+  "capacity": 1278.8,
+  "unit": "N m",
+  "sf": 5.009,
+  "basis": "one-pad N5 1852.90 N at the pad (s 186.5, t 90.96) about the column axis (s 290): 191.8 N m radial and 168.5 N m tangential, resultant 255.3; cantilever bound (no credit for the tie ring or the anchor's F up); governing: foot weld a4 all round (94 MPa ASSUMED); elements (N m): {'tube 60 x 60 x 4 bending at the plate (235 MPa ASSUMED, components summed)': 2612.6, 'foot weld a4 all round (94 MPa ASSUMED)': 1278.8, 'M8 8.8 foot bolt tension at 0.9 x proof (worst 843 N at N5)': 5788.3}; the 30-series M8 T-nut pull-out (843 N worst) has no vendor figure: case column_foot_tnut",
+  "closes": "R2-16g, T-001"
+ },
+ "top_guide_stall_up": {
+  "load": 402.61,
+  "capacity": 1182.3,
+  "unit": "N",
+  "sf": 2.937,
+  "basis": "liftload.f_stall_up up on the stop boss at r 205.0; lever 55.0 to the column face; bolt tension 738 N (pivot 15 above); governing: far column wall 4 under the nut, strip 30 x 4 over span 52 (235 MPa ASSUMED); elements (N): {'far column wall 4 under the nut, strip 30 x 4 over span 52 (235 MPa ASSUMED)': 1182.0, 'M8 8.8 tension': 12777.0, 'guide block 60 x 30 at the bracket root (6061-T6 240 MPa ASSUMED)': 102857.0}; three screws 3 x 402.61 = 1207.83 N on three guides; bolt preload into the unsleeved tube (no crush sleeve) is outside this rating: finding",
+  "closes": "G-7, R2-1"
+ },
+ "bottom_bracket_one_block": {
+  "load": 100,
+  "capacity": 406.6,
+  "unit": "N",
+  "sf": 4.066,
+  "basis": "stabilizer.lateral_tip_load at the stabilizer mid-plane z_S 992.39 into one bracket, lever 204.3 to the block centre z_S 788.09 (moment 20.43 N m); governing: two feet blades 5 x 34.7 x 32, radial (yield_xy); elements (N): {'HGH15CA static moment (MP / MY 100 N m, ASSUMED catalogue)': 489.0, 'M4 8.8 bolt tension (2 bolts on 26)': 1430.0, 'printed flange under the washer plate (yield_z)': 3128.0, 'two feet blades 5 x 34.7 x 32, radial (yield_xy)': 407.0}",
+  "closes": "G-3, N18"
+ },
+ "_cases_8_6": {
+  "column_foot_tnut": {
+   "worst_tension_N": 842.7,
+   "required_pull_N": 1685.4,
+   "status": "ASSUMED: 30-series M8 T-nut pull-out, no vendor figure on file; pull test with the 8.5 T-nut test"
+  },
+  "cleat_slip": {
+   "friction_grip_N": 6000.0,
+   "shear_demand_N": 21030.4,
+   "note": "the 2-bolt cleat at pitch 20 slips into bearing below N5; pad coplanarity 0.05 is set at fitting, not held under N5"
+  }
  }
 }

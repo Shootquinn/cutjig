@@ -1,11 +1,18 @@
-"""Step 8.5 probe for tests/test_step8_parts.py (contract in the suite docstring). Run under freecadcmd from the repo root:
+"""Step 8.5 / 8.6 probe for tests/test_step8_parts.py (contract in the suite docstring). Run under freecadcmd from the repo root:
     freecadcmd tests/probes/probe_step8_parts.py
 Read-only on output/step8/*.step: opens each STEP, takes each named instance, and measures valid, solids, volume, mass (density by make),
 bbox (z_S, start pose), min_dist at the five poses to the ids each instance is checked against plus near neighbours (built instances: the
 solid; Quinn ids: the box of the Quinn solid at that pose from solids_<pose>.json, a lower bound on the true distance), holes (concave
 cylindrical faces grouped by axis line and radius; c = midpoint of the bore inside the solid), print_bbox (after the module's print
 placement, recorded in parts_cache/step8/<part>.json) and the W1 datums measured from the solids as the suite's DATUMS states.
-Writes results/probes/step8_parts.json with sentinel PROBE_OK."""
+Writes results/probes/step8_parts.json with sentinel PROBE_OK.
+
+Step 8.6 additions (2026-12-08): the 8.6 part STEPs and motor_keepout.step (W11 prism, not a part); built parts whose record says "moves"
+ride the lift and are translated by the pose offset (step8col.POSE_DZ, checked against Quinn's ring); Quinn ids are measured to the Quinn solid
+itself (research/quinn/sketch3d/out/jig3d_start.step, moving Quinn solids translated by their solids_<pose>.json offset) where the box gap is
+under EXACT, else the box gap (a lower bound) is recorded; coaxial bores of one radius that are not contiguous along their axis (two walls of a
+tube) are separate holes; bought mates carriage_<x> and stab_carriage_<x> (HGH15CA, Quinn solids) carry their catalogue M4 holes (26 x 26,
+one block on the stabilizer carriage: the upper one)."""
 import json
 import math
 import os
@@ -19,16 +26,23 @@ import FreeCAD as App  # noqa: E402
 import Import  # noqa: E402
 import Part  # noqa: E402
 import step8lib as L  # noqa: E402
+import step8col as C  # noqa: E402
 
 POSES = ("load", "start", "capture_end", "park", "top_stop")
 OUT = pathlib.Path(os.environ["STEP8_OUT_DEV"]) / "step8_parts.json" if os.environ.get("STEP8_OUT_DEV") else ROOT / "results" / "probes" / "step8_parts.json"
 PARTS85 = ("star_member_c", "star_member_ab", "node_wedge_acute", "node_wedge_obtuse", "foot_gusset", "stand_node_pad", "stand_receiver",
-           "collet", "holder", "wingnut", "washer", "loadcell_box")
+           "collet", "holder", "wingnut", "washer", "loadcell_box",
+           "column", "tie_ring", "rail", "drill_ring", "link_rod", "top_bracket", "bottom_bracket", "stabilizer_ring", "roller_carrier",
+           "anchor_block", "loadcell_carrier", "loadcell_seat", "top_guide", "descent_arm", "descent_pad", "jackscrew", "coupling_sleeve",
+           "liftmotor", "motor_keepout")
 # built ids that shadow a Quinn id of the same name (suite ALL_INST): the probe never measures the Quinn solid for these
 SHADOW = {"loadcell_box", "holder", "wingnut", "washer", "stabilizer_ring"} | {f"foot_gusset_{s}_{x}" for s in "lr" for x in "abc"} | \
          {f"{b}_{x}" for b in ("top_bracket", "bottom_bracket", "roller_carrier", "coupling_sleeve") for x in "abc"}
-# Quinn ids every 8.5 instance is measured against when within NEAR of it (plus the suite's clearance ids)
-NEAR = 150.0
+# Quinn and built ids every instance is measured against when the box gap is within NEAR at some pose (covers every suite clearance pair:
+# the widest, tie_ring | drill_ring and top_bracket | top_tie_plate, sit under 200); exact distance only under EXACT
+NEAR = 400.0
+EXACT = 25.0
+QSTEP = ROOT / "research" / "quinn" / "sketch3d" / "out" / "jig3d_start.step"
 CLEAR = {"star_member_c": ["loadcell_box"], "foot_gusset_l_c": ["loadcell_box"], "foot_gusset_r_c": ["loadcell_box"],
          "wingnut": ["base_member_a", "base_member_b", "base_member_c", "stand_node"],
          "loadcell_box": ["foot_plate_c", "foot_gusset_l_c", "foot_gusset_r_c", "base_member_c", "floor_pad_c"]}
@@ -77,16 +91,27 @@ def concave_cyl_holes(sh):
                 if off.Length < 1e-3:
                     sgn = 1.0 if gq["ax"].dot(h["ax"]) > 0 else -1.0
                     base = d.dot(gq["ax"])
-                    gq["t0"] = min(gq["t0"], base + sgn * h["t0"], base + sgn * h["t1"])
-                    gq["t1"] = max(gq["t1"], base + sgn * h["t0"], base + sgn * h["t1"])
+                    a, b = sorted((base + sgn * h["t0"], base + sgn * h["t1"]))
+                    gq["parts"].append((a, b))
                     break
         else:
-            groups.append(dict(h))
+            g2 = dict(h)
+            g2["parts"] = [(h["t0"], h["t1"])]
+            groups.append(g2)
+    for gq in groups:                     # contiguous spans along the axis are one bore; a gap (two tube walls) makes two holes
+        sp = []
+        for a, b in sorted(gq["parts"]):
+            if sp and a <= sp[-1][1] + 1e-3:
+                sp[-1] = (sp[-1][0], max(sp[-1][1], b))
+            else:
+                sp.append((a, b))
+        gq["spans"] = sp
     out = []
     for gq in groups:
-        mid = gq["c"].add(_mul(gq["ax"], (gq["t0"] + gq["t1"]) / 2.0))
-        out.append({"d": round(2.0 * gq["r"], 4), "c": [round(mid.x, 4), round(mid.y, 4), round(mid.z, 4)],
-                    "axis": [round(gq["ax"].x, 6), round(gq["ax"].y, 6), round(gq["ax"].z, 6)]})
+        for t0, t1 in gq["spans"]:
+            mid = gq["c"].add(_mul(gq["ax"], (t0 + t1) / 2.0))
+            out.append({"d": round(2.0 * gq["r"], 4), "c": [round(mid.x, 4), round(mid.y, 4), round(mid.z, 4)],
+                        "axis": [round(gq["ax"].x, 6), round(gq["ax"].y, 6), round(gq["ax"].z, 6)]})
     return out
 
 
@@ -152,20 +177,56 @@ def main():
         for iid, sh in load_part(pid).items():
             shapes[iid] = sh
             owner[iid] = pid
+    # pose offsets: built parts whose record says "moves" ride with Quinn's moving group (ring, carriages, brackets, stabilizer, links)
+    dz_ring = {ps: quinn[ps]["ring"]["bbox"][2] - quinn["start"]["ring"]["bbox"][2] for ps in POSES}
+    for ps in POSES:
+        assert abs(dz_ring[ps] - C.POSE_DZ[ps]) < 1e-6, ("pose offset", ps, dz_ring[ps])
+    bdz = {iid: (dz_ring if meta[owner[iid]].get("moves") else {ps: 0.0 for ps in POSES}) for iid in shapes}
     inst = {}
     for iid, sh in shapes.items():
         pid = owner[iid]
         m = meta[pid]
         mat = m.get("part_material") or m.get("material")
         vol = sh.Volume
-        mass = g("loadcell.box_mass") if mat == "bought" else vol * 1e-9 * dens[mat]
+        if iid in (m.get("mass_kg") or {}):
+            mass = m["mass_kg"][iid]
+        elif mat == "bought":
+            mass = g("loadcell.box_mass")
+        elif mat == "none":
+            mass = 0.0
+        else:
+            mass = vol * 1e-9 * dens[mat]
         e = {"part": pid, "valid": bool(sh.isValid()), "solids": len(sh.Solids), "volume_mm3": round(vol, 3), "mass_kg": round(mass, 5),
-             "material": mat, "bbox": bbox_list(sh), "holes": concave_cyl_holes(sh), "datums": {}, "min_dist": {}}
+             "material": mat, "moves": bool(m.get("moves")), "bbox": bbox_list(sh), "holes": concave_cyl_holes(sh), "datums": {}, "min_dist": {}}
         pp = m.get("print_placement")
         if pp is not None and mat == "printed":
             e["print_bbox"] = rot_bbox(sh, pp.get(iid, []))
         inst[iid] = e
-    # ---------------- min_dist
+    # Quinn solids (true geometry, start pose) and their per-pose offsets
+    qdoc = App.newDocument("quinn_start")
+    Import.insert(str(QSTEP), qdoc.Name)
+    qshape = {}
+    for o in qdoc.Objects:
+        if o.TypeId == "Part::Feature" and o.Shape.Solids:
+            qshape[o.Label.split("|")[0]] = o.Shape.copy()
+    qdz = {}
+    for oid, qs0 in quinn["start"].items():
+        row = {}
+        for ps in POSES:
+            qs = quinn[ps].get(oid)
+            if qs is None:
+                continue
+            b0, b1 = qs0["bbox"], qs["bbox"]
+            same_plan = all(abs(b0[k] - b1[k]) < 1e-3 for k in (0, 1, 3, 4)) and abs((b1[5] - b1[2]) - (b0[5] - b0[2])) < 1e-3
+            row[ps] = (b1[2] - b0[2]) if same_plan else None          # None: the solid changes shape with the pose, box gap only
+        qdz[oid] = row
+    shadow = set(shapes) & set(quinn["start"])
+    print("QUINN %d solids, %d shadowed by built ids %.1f s" % (len(qshape), len(shadow), time.time() - t0), flush=True)
+
+    def shifted(bbx, dz):
+        return [bbx[0], bbx[1], bbx[2] + dz, bbx[3], bbx[4], bbx[5] + dz]
+
+    # ---------------- min_dist (per pose; exact under EXACT, else the box gap)
     for iid, sh in shapes.items():
         e = inst[iid]
         bb = e["bbox"]
@@ -173,33 +234,72 @@ def main():
         cache = {}
         for oid, osh in shapes.items():
             named = oid in CLEAR.get(iid, []) or iid in CLEAR.get(oid, [])
-            if oid == iid or owner[oid] == owner[iid] or (box_gap(bb, inst[oid]["bbox"]) > NEAR and not named):
+            if oid == iid or owner[oid] == owner[iid]:
                 continue
-            if "collet" in (owner[oid], owner[iid]) and not ({owner[oid], owner[iid]} & {"stand_receiver", "holder"}):
+            if "collet" in (owner[oid], owner[iid]) and not ({owner[oid], owner[iid]} & {"stand_receiver", "holder", "motor_keepout"}):
                 continue
-            d = sh.distToShape(osh)[0]
-            md[oid] = {ps: round(d, 4) for ps in POSES}
-        for oid in set(quinn["start"]) | set(CLEAR.get(iid, [])):
-            if oid in SHADOW or oid in shapes or oid not in quinn["start"]:
-                continue
-            if box_gap(bb, quinn["start"][oid]["bbox"]) > NEAR and oid not in CLEAR.get(iid, []):
+            gaps = {ps: box_gap(shifted(bb, bdz[iid][ps]), shifted(inst[oid]["bbox"], bdz[oid][ps])) for ps in POSES}
+            if min(gaps.values()) > NEAR and not named and owner[iid] != "motor_keepout":
                 continue
             row = {}
+            for ps in POSES:
+                rel = round(bdz[oid][ps] - bdz[iid][ps], 6)
+                if gaps[ps] > EXACT:
+                    row[ps] = round(gaps[ps], 4)
+                    continue
+                if (oid, rel) not in cache:
+                    o2 = osh.copy()
+                    if rel:
+                        o2.translate(App.Vector(0, 0, rel))
+                    cache[(oid, rel)] = round(sh.distToShape(o2)[0], 4)
+                row[ps] = cache[(oid, rel)]
+            md[oid] = row
+        for oid in set(quinn["start"]) | set(CLEAR.get(iid, [])):
+            if oid in shadow or oid not in quinn["start"]:
+                continue
+            row = {}
+            qcache = {}
             for ps in POSES:
                 qs = quinn[ps].get(oid)
                 if qs is None:
                     continue
-                gap = box_gap(bb, qs["bbox"])
-                if gap >= 1e-9:
+                my = shifted(bb, bdz[iid][ps])
+                gap = box_gap(my, qs["bbox"])
+                if gap > EXACT:
                     row[ps] = round(gap, 4)
                     continue
-                key = tuple(round(v, 4) for v in qs["bbox"])          # fixed Quinn items: one solve for every pose
-                if key not in cache:
-                    cache[key] = round(sh.distToShape(qbox(qs["bbox"]))[0], 4)
-                row[ps] = cache[key]
-            md[oid] = row
+                dzq = qdz[oid].get(ps)
+                if dzq is None or oid not in qshape:
+                    key = ("box",) + tuple(round(v - (bdz[iid][ps] if k in (2, 5) else 0.0), 4) for k, v in enumerate(qs["bbox"]))
+                    if key not in qcache:
+                        qcache[key] = round(sh.distToShape(qbox([v - (bdz[iid][ps] if k in (2, 5) else 0.0) for k, v in enumerate(qs["bbox"])]))[0], 4)
+                    row[ps] = qcache[key]
+                    continue
+                rel = round(dzq - bdz[iid][ps], 6)
+                if rel not in qcache:
+                    o2 = qshape[oid].copy()
+                    if rel:
+                        o2.translate(App.Vector(0, 0, rel))
+                    qcache[rel] = round(sh.distToShape(o2)[0], 4)
+                row[ps] = qcache[rel]
+            if row and (min(row.values()) <= NEAR or oid in CLEAR.get(iid, []) or owner[iid] == "motor_keepout"):
+                md[oid] = row
         e["min_dist"] = md
         print("DIST %s %d ids %.1f s" % (iid, len(md), time.time() - t0), flush=True)
+    # ---------------- bought mates: HGH15CA catalogue M4 holes (Quinn carriage solids; the stabilizer carriage carries one block, the upper)
+    bp = g("guide.block_bolt_pattern")[0]
+    for x in "abc":
+        th = math.radians(C.COL[x])
+        u = App.Vector(math.cos(th), math.sin(th), 0)
+        for qid, zc in ((f"carriage_{x}", (quinn["start"][f"carriage_{x}"]["bbox"][2] + quinn["start"][f"carriage_{x}"]["bbox"][5]) / 2.0),
+                        (f"stab_carriage_{x}", quinn["start"][f"stab_carriage_{x}"]["bbox"][5] - g("guide.carriage_length") / 2.0)):
+            s_face = quinn["start"][qid]["col_box"]["s"][0]
+            hl = []
+            for tt in (-bp / 2, bp / 2):
+                for dz in (-bp / 2, bp / 2):
+                    wx, wy = C.to_world(x, s_face + 4.0, tt)
+                    hl.append({"d": 4.0, "c": [round(wx, 4), round(wy, 4), round(zc + dz, 4)], "axis": [round(u.x, 6), round(u.y, 6), 0.0]})
+            inst[qid] = {"part": "bought mate (HGH15CA, Quinn solid)", "holes": hl, "catalogue": "HGH15CA M4 tapped 4 x on 26 x 26, block centre z_S %.2f" % zc}
     # ---------------- datums (measured from the solids; suite DATUMS)
     V = App.Vector
     for iid in ("star_member_c", "star_member_a", "star_member_b"):
@@ -310,8 +410,104 @@ def main():
             inst["washer"]["datums"]["pad_overlap_mm3"] = round(ws.common(ns).Volume, 3)                 # R2-18b: class P press-pad overlap
     if "loadcell_box" in shapes:
         inst["loadcell_box"]["datums"] = {"bottom_z": round(shapes["loadcell_box"].BoundBox.ZMin, 4)}
+    # ---------------- 8.6 datums (measured from the solids; suite DATUMS)
+    def colframe(sh, x):
+        c = sh.copy()
+        c.rotate(V(0, 0, 0), V(0, 0, 1), -C.COL[x])
+        return c
+
+    def holes_of(iid, dmin=0.0, dmax=1e9, vertical=None):
+        out = []
+        for h in inst[iid]["holes"]:
+            if dmin <= h["d"] <= dmax and (vertical is None or (abs(h["axis"][2]) > 0.99) == vertical):
+                out.append(h)
+        return out
+
+    for x in "abc":
+        th = math.radians(C.COL[x])
+        u = V(math.cos(th), math.sin(th), 0)
+        if f"column_{x}" in shapes:
+            sh = shapes[f"column_{x}"]
+            sl = sh.common(Part.makeBox(800, 800, 0.2, V(-400, -400, 599.9)))
+            cm = sl.BoundBox.Center
+            inst[f"column_{x}"]["datums"] = {"axis_r": round(math.hypot(cm.x, cm.y), 4), "foot_bottom_z": round(sh.BoundBox.ZMin, 4)}
+        for run in ("upper", "lower"):
+            iid = f"rail_{run}_{x}"
+            if iid in shapes:
+                inst[iid]["datums"] = {"length": round(shapes[iid].BoundBox.ZLength, 4)}
+        for b in ("top_bracket", "bottom_bracket"):
+            iid = f"{b}_{x}"
+            if iid in shapes:
+                face = quinn["start"][("carriage_%s" if b == "top_bracket" else "stab_carriage_%s") % x]["col_box"]["s"][0]
+                inst[iid]["datums"] = {"flange_gap": round(face - colframe(shapes[iid], x).BoundBox.XMax, 4)}
+        if f"roller_carrier_{x}" in shapes:
+            hs = holes_of(f"roller_carrier_{x}", 11.9, 12.1, True)
+            inst[f"roller_carrier_{x}"]["datums"] = {"stud_r": round(math.hypot(hs[0]["c"][0], hs[0]["c"][1]), 4) if hs else None}
+        for iid, (dlo, dhi) in ((f"anchor_block_{x}", (25.9, 26.1)), (f"anchor_cover_{x}", (15.9, 16.1))):
+            if iid in shapes:
+                hs = holes_of(iid, dlo, dhi, True)
+                inst[iid]["datums"] = {"axis_r": round(math.hypot(hs[0]["c"][0], hs[0]["c"][1]), 4) if hs else None}
+        iid = f"loadcell_seat_{x}"
+        if iid in shapes:
+            sg = C.SIDE_SEAT[x]
+            wx, wy = C.to_world(x, 304.0, sg * 57.0)
+            iv = ivals(shapes[iid], V(wx, wy, 900.0), V(wx, wy, 1200.0))
+            inst[iid]["datums"] = {"shelf_bottom_z": round(900.0 + iv[0][0], 4) if iv else None}
+        iid = f"top_guide_{x}"
+        if iid in shapes:
+            hs = holes_of(iid, 25.9, 26.1, True)
+            inst[iid]["datums"] = {"bearing_z": round(hs[0]["c"][2], 4) if hs else None,
+                                   "axis_r": round(math.hypot(hs[0]["c"][0], hs[0]["c"][1]), 4) if hs else None}
+        for b, key, fn in (("descent_arm", "bottom_z", lambda sh: sh.BoundBox.ZMin), ("descent_pad", "face_z", lambda sh: sh.BoundBox.ZMax)):
+            iid = f"{b}_{x}"
+            if iid in shapes:
+                inst[iid]["datums"] = {key: round(fn(shapes[iid]), 4)}
+        iid = f"jackscrew_{x}"
+        if iid in shapes:
+            bbj = shapes[iid].BoundBox
+            inst[iid]["datums"] = {"bar_length": round(bbj.ZLength, 4), "axis_r": round(math.hypot(bbj.Center.x, bbj.Center.y), 4)}
+        iid = f"coupling_sleeve_{x}"
+        if iid in shapes:
+            cb = colframe(shapes[iid], x).BoundBox
+            inst[iid]["datums"] = {"side": round(max(cb.XLength, cb.YLength), 4)}
+        iid = f"liftmotor_{x}"
+        if iid in shapes:
+            sh = shapes[iid]
+            tops = [f for f in sh.Faces if type(f.Surface).__name__ == "Plane" and f.normalAt(0, 0).z > 0.999]
+            fz = max(tops, key=lambda f: f.Area).CenterOfMass.z
+            body = colframe(sh.common(Part.makeBox(800, 800, 1.0, V(-400, -400, fz - 2.0))), x).BoundBox
+            m3 = holes_of(iid, 2.4, 2.6)
+            sq = min(math.dist(a_["c"], b_["c"]) for a_ in m3 for b_ in m3 if a_ is not b_) if len(m3) > 1 else None
+            conv = [f for f in sh.Faces if type(f.Surface).__name__ == "Cylinder" and abs(abs(f.Surface.Axis.z) - 1) < 1e-6
+                    and f.BoundBox.ZMin >= fz - 1e-3]
+            rads = sorted({round(f.Surface.Radius, 4) for f in conv})
+            inst[iid]["datums"] = {"face": round(max(body.XLength, body.YLength), 4), "bolt_square": None if sq is None else round(sq, 4),
+                                   "pilot_d": round(2 * max(rads), 4) if rads else None, "shaft_d": round(2 * min(rads), 4) if rads else None,
+                                   "face_z": round(fz, 4)}
+    if "tie_ring" in shapes:
+        sh = shapes["tie_ring"]
+        cyl = [f.Surface.Radius for f in sh.Faces if type(f.Surface).__name__ == "Cylinder" and math.hypot(f.Surface.Center.x, f.Surface.Center.y) < 1e-6]
+        inst["tie_ring"]["datums"] = {"r_out": round(max(cyl), 4), "r_in": round(min(cyl), 4), "bottom_z": round(sh.BoundBox.ZMin, 4)}
+    if "drill_ring" in shapes:
+        sh = shapes["drill_ring"]
+        zm = (sh.BoundBox.ZMin + sh.BoundBox.ZMax) / 2.0
+        rmax = 0.0
+        for thd in (30.0, 150.0, 270.0):
+            for dth in (-3.0, 0.0, 3.0):            # the rail azimuth and +-3 deg (rail half width 7.5 at r 245)
+                a_ = math.radians(thd + dth)
+                iv = ivals(sh, V(0, 0, zm), V(400 * math.cos(a_), 400 * math.sin(a_), zm))
+                if iv:
+                    rmax = max(rmax, max(b_ for _, b_ in iv))
+        inst["drill_ring"]["datums"] = {"r_at_rail_max": round(rmax, 4), "thickness": round(sh.BoundBox.ZLength, 4)}
+    if "stabilizer_ring" in shapes:
+        inst["stabilizer_ring"]["datums"] = {"od": round(shapes["stabilizer_ring"].BoundBox.XLength, 4)}
+    for iid in ("link_rod_90", "link_rod_210", "link_rod_330"):
+        if iid in shapes:
+            bl = shapes[iid].BoundBox
+            inst[iid]["datums"] = {"length": round(bl.ZLength, 4), "axis_r": round(math.hypot(bl.Center.x, bl.Center.y), 4)}
     data = {"sentinel": "PROBE_OK", "run_started_epoch": t0, "freecad_version": ".".join(App.Version()[:3]), "instances": inst,
-            "notes": ["Quinn ids: distance to the box of the Quinn solid at each pose (lower bound)", "8.5 parts are fixed: built-built distances equal at every pose"]}
+            "notes": ["Quinn ids: exact distance to the Quinn solid (jig3d_start.step, moving solids translated per pose) when the box gap is under %.0f, else the box gap (a lower bound)" % EXACT,
+                       "built parts with moves=True ride the lift (offsets %s)" % C.POSE_DZ]}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, indent=1), encoding="utf-8")
     print("PROBE_OK %d instances %.1f s" % (len(inst), time.time() - t0), flush=True)

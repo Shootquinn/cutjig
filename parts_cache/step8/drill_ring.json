@@ -1,0 +1,32 @@
+{
+ "module": "build_parts/ring.py",
+ "make": "flat 6061-T6 plate, profile-cut, drilled and tapped",
+ "material": "aluminium",
+ "moves": true,
+ "features": [
+  "plate 12, base r 230 (r <= 235 at the rail azimuths 30 / 150 / 270), bore D260, lobes at 90 / 210 / 330 to r 262, 80 wide",
+  "3 x link M8 helical-coil insert, drill D8.3 at r 150 (link.angle), insert from the underside",
+  "3 x jack-screw pass hole D25 at r 205 (30 / 150 / 270): the flange nut floats under the plate on 3 shoulder screws",
+  "3 x 3 nut-flange M5 tapped (D4.2) through, PCD 32: inboard radial and +-60 from the outboard radial",
+  "3 x 4 top-bracket M5 clearance D5.5 at s 198 / 214, |t| 47.35; washer plates on top",
+  "3 x 4 drive support-box M6 clearance D6.6 per lobe at ring.support_box_holes (working values, Design Note 60 D2)"
+ ],
+ "part": "drill_ring",
+ "step": "output/step8/drill_ring.step",
+ "instances": [
+  {
+   "id": "drill_ring",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1423219.202,
+   "bbox": [
+    -246.899,
+    -230.0,
+    1744.39,
+    246.899,
+    262.0,
+    1756.39
+   ]
+  }
+ ]
+}

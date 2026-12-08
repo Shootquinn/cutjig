@@ -1,0 +1,56 @@
+{
+ "module": "build_parts/lift_stack.py",
+ "make": "machined steel",
+ "material": "steel",
+ "features": [
+  "web s 177 to 233, |t| 23 to 33, z_S 1093.99 to 1146.99; pad |t| 21 to 23 on the block flank; foot s 174 to 226, |t| 23 to 62, 10 thick",
+  "4 x D4.5 through pad and web (M4 x 20 DIN 7984 into the block)",
+  "2 x D6.6 in the foot on the cell centre (M6 into the cell free end)"
+ ],
+ "part": "loadcell_carrier",
+ "step": "output/step8/loadcell_carrier.step",
+ "instances": [
+  {
+   "id": "loadcell_carrier_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 46188.354,
+   "bbox": [
+    -226.722,
+    33.306,
+    1093.99,
+    -162.188,
+    98.313,
+    1146.99
+   ]
+  },
+  {
+   "id": "loadcell_carrier_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 46188.354,
+   "bbox": [
+    162.188,
+    33.306,
+    1093.99,
+    226.722,
+    98.313,
+    1146.99
+   ]
+  },
+  {
+   "id": "loadcell_carrier_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 46188.354,
+   "bbox": [
+    -62.0,
+    -233.0,
+    1093.99,
+    -21.0,
+    -174.0,
+    1146.99
+   ]
+  }
+ ]
+}

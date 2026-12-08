@@ -343,7 +343,7 @@ NEW_KEYS = {  # key: step that writes it back (work order sections 1.4 and 6)
     "stand.bolt_clear": "8.5", "base.foot_gusset_wall": "8.5", "base.foot_gusset_sleeve": "8.5", "loadcell.lamp_hole_d": "8.5",
     "loadcell.cable_entry": "8.5",  # 8.5 production pass (Designer gate FIX 2)
     "descent.cleat_bolts": "8.6", "descent.cleat_moment": "8.6", "descent.pad_bolts": "8.6", "descent.shim_set": "8.6",
-    "ring.material": "8.6", "ring.screw_pass_hole": "8.6", "ring.support_box_holes": "8.6", "ring.support_box_hole_d": "8.6",
+    "ring.material_grade": "8.6", "ring.screw_pass_hole": "8.6", "ring.support_box_holes": "8.6", "ring.support_box_hole_d": "8.6",
     "top_guide.column_bolts": "8.6", "frame_upper.weld_sequence": "8.6", "guide.rail_seat_straightness": "8.6",
     "top_bracket.washer_plate": "8.6", "bottom_bracket.washer_plate": "8.6", "ring.bracket_insert_hole": "8.6",
 }

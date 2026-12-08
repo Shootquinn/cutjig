@@ -1,0 +1,57 @@
+{
+ "module": "build_parts/ring.py",
+ "make": "bought M8 rod, cut",
+ "material": "steel",
+ "moves": true,
+ "features": [
+  "M8 class 4.6 zinc, drawn as D8 x 742, r 150 at 90 / 210 / 330",
+  "top: helical-coil insert in the ring underside, lock nut under the ring",
+  "bottom: through the stabilizer D9, spherical washer pair DIN 6319 C/D, nut and jam nut"
+ ],
+ "part": "link_rod",
+ "step": "output/step8/link_rod.step",
+ "instances": [
+  {
+   "id": "link_rod_90",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 37296.988,
+   "bbox": [
+    -4.0,
+    146.0,
+    1002.39,
+    4.0,
+    154.0,
+    1744.39
+   ]
+  },
+  {
+   "id": "link_rod_210",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 37296.988,
+   "bbox": [
+    -133.904,
+    -79.0,
+    1002.39,
+    -125.904,
+    -71.0,
+    1744.39
+   ]
+  },
+  {
+   "id": "link_rod_330",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 37296.988,
+   "bbox": [
+    125.904,
+    -79.0,
+    1002.39,
+    133.904,
+    -71.0,
+    1744.39
+   ]
+  }
+ ]
+}

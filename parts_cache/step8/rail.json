@@ -1,0 +1,99 @@
+{
+ "module": "build_parts/frame_upper.py",
+ "make": "bought HGR15, cut",
+ "material": "steel",
+ "features": [
+  "HGR15 drawn as its 15 x 15 envelope",
+  "upper runs 701.4 (12 holes), lower runs 762.8 (13 holes), cut from HGR15 1200 (two kits)",
+  "catalogue holes D4.5 through, counterbore D7.5 x 5.3, pitch 60, end 20 at the bottom, 21.4 / 22.8 at the cut top end",
+  "M4 x 16 ISO 4762 into the column wall taps"
+ ],
+ "part": "rail",
+ "step": "output/step8/rail.step",
+ "instances": [
+  {
+   "id": "rail_upper_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 153153.976,
+   "bbox": [
+    -228.917,
+    116.005,
+    1158.99,
+    -208.426,
+    136.495,
+    1860.39
+   ]
+  },
+  {
+   "id": "rail_upper_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 153153.976,
+   "bbox": [
+    208.426,
+    116.005,
+    1158.99,
+    228.917,
+    136.495,
+    1860.39
+   ]
+  },
+  {
+   "id": "rail_upper_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 153153.976,
+   "bbox": [
+    -7.5,
+    -260.0,
+    1158.99,
+    7.5,
+    -245.0,
+    1860.39
+   ]
+  },
+  {
+   "id": "rail_lower_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 166580.557,
+   "bbox": [
+    -228.917,
+    116.005,
+    190.99,
+    -208.426,
+    136.495,
+    953.79
+   ]
+  },
+  {
+   "id": "rail_lower_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 166580.557,
+   "bbox": [
+    208.426,
+    116.005,
+    190.99,
+    228.917,
+    136.495,
+    953.79
+   ]
+  },
+  {
+   "id": "rail_lower_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 166580.557,
+   "bbox": [
+    -7.5,
+    -260.0,
+    190.99,
+    7.5,
+    -245.0,
+    953.79
+   ]
+  }
+ ]
+}
