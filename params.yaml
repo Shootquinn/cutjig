@@ -113,6 +113,10 @@ collet:
   slit_ligament: {value: 3.0, unit: "mm", source: "axial, relief hole edge to far end face; hole bottom z 3.0 clears ring top z 2.0 (research/quinn/cr_scratch/step3_geometry_crossreview.md)", status: ASSUMED}
   slit_length: {value: 25.0, unit: "mm", source: "axial, open face to relief hole centre: 32 - (collet.slit_ligament 3.0 + collet.relief_hole_dia 8.0 / 2) (research/quinn/cr_scratch/step3_geometry_crossreview.md)", status: DERIVED}
   core_stop_z: {value: 30.5, unit: "mm", source: "core-seat ledge top = receiver floor + collet.core_seat_height (params rule, G4); option B floor 28 [Step 8.3 promotion, Design Note 58]", status: DERIVED, expr: "icd.floor_above_datum_a + collet.core_seat_height"}
+  length: {value: [96, 128], unit: "mm", source: "Quinn receiver note item 4 (3 to 4 x 32); built 96 (Design Note 60 (b), D5 B); 128 only if the Q5 load cases need it [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
+  segment_count: {value: 12, unit: "", source: "= collet.slit_count 12 (segments, N19) [Step 8.5 write-back, Design Note 60]", status: DERIVED}
+  print_orientation: {value: "large end on the bed, axis along printer Z", unit: "", source: "8.4 working value (work order 1.4) [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
+  cone_length: {value: 96, unit: "mm", source: "Design Note 60 (b) D5 B: the cone runs the full collet length at cone.alpha 10 (= collet.length) [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
 
 thread:
   pitch: {value: 8, unit: "mm", source: "Design Notes 3 seed, carried by research/quinn/cr_scratch/step2_loftsman_crossreview_reply.md (hand, pitch 8)", status: ASSUMED}
@@ -148,6 +152,7 @@ fit:
   min_contact_patch: {value: 1.0, unit: mm2, source: "A1a floor on the class C patch area per pair (a zero-area line contact fails); positive floor chosen as 1 mm2, below every modelled face contact; seat.min_contact_area governs the holder/collet pair", status: ASSUMED}
   c_r_min: {value: 0.10, unit: mm, source: "T3 floor on measured radial crest clearance: 0.10 = 2 x the E2 tessellation deflection c_r / 10 (0.035) rounded up; built c_r 0.35 passes", status: ASSUMED}
   g_a_min: {value: 0.10, unit: mm, source: "T3 floor on the total axial flank gap at the pitch line: 0.10 = 1/3 of fit.g_a 0.30; built g_a 0.30 passes", status: ASSUMED}
+  holder_receiver_gap: {value: 0.2, unit: "mm", source: "S1 declared G 0.2 (step12.2_manager_close.md G6; work order 1.4) [Step 8.5 write-back, Design Note 60]", status: DECLARED}
 
 seat:
   contact_height_Kmax: {value: 30.0, unit: "mm", source: "interval overlap at K-max; 22.91 at core d + 1.0; L-4 (18.37) withdrawn (research/quinn/cr_scratch/step2_loftsman_crossreview_reply.md D-2)", status: DERIVED}
@@ -200,6 +205,7 @@ holder:
   insert_depth: {value: 12.0, unit: "mm", source: "insert bore depth into the holder top, 2 x M6 diameter (research/quinn/cr_scratch/step3_engineer_first_solids.md)", status: ASSUMED}
   index_notch_width: {value: 6.0, unit: "mm", source: "Rule P index notch on the flange rim, tangential (research/quinn/cr_scratch/step3_engineer_first_solids.md)", status: ASSUMED}
   index_notch_depth: {value: 3.0, unit: "mm", source: "Rule P index notch, radial from the flange rim; angle is -receiver.key_offset_deg (research/quinn/cr_scratch/step3_engineer_first_solids.md)", status: ASSUMED}
+  print_orientation: {value: "flange face on the bed", unit: "", source: "8.4 working value (work order 1.4) [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
 
 receiver:
   rim_above_floor: {value: 88.5, unit: "mm", source: "2 + 88 - 1.5 (research/quinn/cr_scratch/step2_loftsman_crossreview_reply.md section 3)", status: DERIVED}
@@ -257,6 +263,7 @@ nut:
   release_shaft_width: {value: 0.7, unit: "mm", source: "NT8 release arrow shaft width; NT8 recess area matched to the NT4 glyph recess area within 10 percent (Orchestrator ruling, Step 6 fix pass item 3)", status: ASSUMED}
   release_head_width: {value: 3.0, unit: "mm", source: "NT8 release arrowhead base width, radial (Orchestrator ruling, Step 6 fix pass item 3)", status: ASSUMED}
   release_head_length: {value: 4.0, unit: "mm", source: "NT8 release arrowhead length, tangential; shaft length follows from nut.release_dead_turn_deg (Orchestrator ruling, Step 6 fix pass item 3)", status: ASSUMED}
+  print_orientation: {value: "skirt bottom on the bed", unit: "", source: "8.4 working value (work order 1.4) [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
 
 register:
   g_reg: {value: 0.25, unit: "mm", source: "radial register fit, holder in receiver bore; the Step 8 coupon settles it (research/quinn/cr_scratch/step2_system_concept.md tolerance budget)", status: ASSUMED}
@@ -413,7 +420,7 @@ icd:
   datum_c: {value: "rail slot line with two plate keys (rotation, across-slot) and an end-member stop pin (along-slot)", unit: "", source: "research/quinn/cr_scratch/step2_system_concept.md ICD Datum C, decision 5", status: ASSUMED}
   mounting_pattern: {value: "T-slot lines, 30 mm pitch, M6 roll-in T-nuts; slot centres 15 mm off centreline", unit: "", source: "research/quinn/cr_scratch/step2_system_concept.md ICD Mounting; profile measured in step2_engineer_profile_measure.md", status: ASSUMED}
   coaxiality_budget: {value: 1.0, unit: "mm", source: "budget; chain 0.953, margin 0.047 (research/quinn/cr_scratch/step2_system_concept.md decision 5)", status: ASSUMED}
-  coaxiality_chain: {value: [0.32, 0.2, 0.283, 0.15], unit: "mm", source: "entries in order: 0.32 stand node pad to member C (radial), 0.20 collet to stand, 0.283 rail to column, 0.15 carriage guide (HGH15CA on HGR15); linear sum 0.953; allocations confirmed or re-split at Steps 8.5 and 8.6 (G-4) (R2-16h; was plate key and stop pin, receiver spigot in plate hole, column foot) [Step 8.3, Design Note 58]", status: ASSUMED}
+  coaxiality_chain: {value: [0.27, 0.25, 0.283, 0.15], unit: "mm", source: "8.5 allocations [Step 8.5 write-back, Design Note 60]: [0] 0.27 stand node pad and stand to the drill axis, set at assembly with a dial on the axis and clamped (pad and flange holes 6.6 on M6 and the T-nut slot float 0.5 do not locate); [1] 0.25 collet to stand = register.g_reg 0.25 (holder in the stand register bore; the collet centres on the holder cone when clamped); was 0.32 and 0.20; earlier text: entries in order: 0.32 stand node pad to member C (radial), 0.20 collet to stand, 0.283 rail to column, 0.15 carriage guide (HGH15CA on HGR15); linear sum 0.953; allocations confirmed or re-split at Steps 8.5 and 8.6 (G-4) (R2-16h; was plate key and stop pin, receiver spigot in plate hole, column foot) [Step 8.3, Design Note 58]", status: ASSUMED}
   floor_above_datum_a: {value: 28, unit: "mm", source: "receiver floor 40 - 12: receiver shoulder on the seat flush with the frame top; research/quinn/cr_scratch/step12.3_systems_engineer.md section 3 option B and Deletion effects key rows; gate ruling (human, 2026-12-06) item 4 (receiver seat option B, base stack down 12) [Step 8.3 promotion, Design Note 58]", status: DERIVED}
   keepout_radius: {value: 86.2, unit: mm, source: "equals drill.r_face = tube_od / 2 + r_face_margin = 76.2 + 10; the face annulus is the outermost keep-out, so the cylinder about the axis uses the same radius", status: DERIVED}
   stop_height: {value: 322.84, unit: "mm", source: "equals stop.height_z [Step 8.3 promotion, Design Note 58]", status: DERIVED, expr: "stop.height_z"}
@@ -526,6 +533,9 @@ base:
   stand_node_size: {value: [120.0, 120.0, 8.0], unit: "mm", source: "pad 120 x 120 x 8 steel, bolted (was welded in the free_base.py SHS star); research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py) [Step 8.3 promotion, Design Note 58]", status: DECLARED}
   stand_node_tol: {value: 1.0, unit: "mm", source: "pad centre on the drill axis; research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py) [Step 8.3 promotion, Design Note 58]", status: DECLARED}
   uplift_check: {value: "least foot load 31.6 N (foot b, ring path, top_stop, side load at 210 deg) under the jig weight and the 100 N design side load; no foot lifts; the outer contact points of a foot may unload (active set; the secant stiffness at 100 N carries it)", unit: "", source: "preload per foot (N) {'a': 432.2, 'b': 432.2, 'c': 438.2}; mass 132.8 kg DERIVED lower bound (no core, printed parts or fasteners); friction mu 0.3: feet that slip under the side load (friction mu N carried, in the model) ['a', 'b', 'c']; research/quinn/cr_scratch/step12.4_engineer_build.md Rerun: floor contact (2026-12-07) (research/quinn/cr_scratch/step12.4_layout/floor_base.py) [Step 8.3 promotion, Design Note 58]", status: DERIVED}
+  stand_node_bolts: {value: [[-15, -25], [15, -25], [-15, 25], [15, 25]], unit: "mm", source: "plan points (world x, y) of 4 x M6 ISO 4762 through the stand flange and the pad into roll-in T-nuts in C's top slots (x +-15), one set, no A or B slot bolts; heads in the plinth cavity, driven through the receiver floor hole with the collet out, head r 34.15 inside r 40 (Designer re-check R-1, work order 7.1) [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
+  foot_gusset_wall: {value: 5, unit: "mm", source: "Designer row 5 (work order 6.4): least rib thickness on the mid-t section [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
+  foot_gusset_sleeve: {value: [14, 8.5, 56], unit: "mm", source: "sleeve OD, bolt hole, sleeve length (Designer row 5, work order 6.4) [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
 
 tray:
   wall: {value: 3, unit: "mm", source: "tray wall (research/quinn/cr_scratch/step6_loftsman_definition.md section 3)", status: ASSUMED}
@@ -710,6 +720,7 @@ loadcell:
   seat_shelf_s: {value: [288.0, 320.0], unit: "mm", source: "R1 value + 16: the seat bolts to the column side face, which moves out with frame_upper.radius (Sean-owned lift train) [Step 8.3 promotion, Design Note 58]", status: DERIVED}
   seat_shelf_z: {value: [958.94, 978.94], unit: "mm", source: "12.3 value [879.5, 899.5] + 79.44: load-cell group rides with the anchor (Sean-owned lift train); gate 3g ruling 3 (human, 2026-12-07): capture max 500; anchor / lift motor / coupling / load-cell stack moved up 79.44 (research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) Travel (R2)) [Step 8.3 promotion, Design Note 58]", status: DERIVED}
   web_z_top: {value: 1065.94, unit: "mm", source: "12.3 value 986.5 + 79.44: load-cell group rides with the anchor (Sean-owned lift train); gate 3g ruling 3 (human, 2026-12-07): capture max 500; anchor / lift motor / coupling / load-cell stack moved up 79.44 (research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) Travel (R2)) [Step 8.3 promotion, Design Note 58]", status: DERIVED}
+  lamp_hole_d: {value: 16, unit: "mm", source: "Designer row 12 (M-6, enable lamp in the bought lid; work order 6.4) [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
 
 printed:
   E_xy: {value: 2600.0, unit: "MPa", source: "R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf; Prusament PC Blend Carbon Fiber TDS v2.0, 19-04-2023 (Czech copy https://materialpro3d.cz/user/related_files/technicky-list-4.pdf; text is an image, values from the search index: E 2.6 +- 0.1 and 3.2 +- 0.1 GPa, column labels not read, lower taken); HDT 114 C as printed, 130 C annealed (Prusa blog, https://blog.prusa3d.com/pccf_51028); Z knock-down for short-fibre filaments: Bambu PAHT-CF TDS v2 E 3860 (XY) / 2180 MPa (Z), ratio 0.565 (https://uwaterloo.ca/rapid-prototyping-centre/sites/default/files/uploads/documents/bambu_paht-cf_technical_data_sheet_v2.pdf) [Step 8.3 promotion, Design Note 58]", status: ASSUMED}
@@ -730,6 +741,8 @@ printed:
   preload_loss_month: {value: 0.195, unit: "", source: "R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf; bolt preload relaxation in a printed clamp, 720 h, same power law [Step 8.3 promotion, Design Note 58]", status: ASSUMED}
   yield_xy: {value: 45.0, unit: "MPa", source: "R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf; Prusament PC Blend Carbon Fiber TDS v2.0, 19-04-2023 (Czech copy https://materialpro3d.cz/user/related_files/technicky-list-4.pdf; text is an image, values from the search index: E 2.6 +- 0.1 and 3.2 +- 0.1 GPa, column labels not read, lower taken); HDT 114 C as printed, 130 C annealed (Prusa blog, https://blog.prusa3d.com/pccf_51028); Z knock-down for short-fibre filaments: Bambu PAHT-CF TDS v2 E 3860 (XY) / 2180 MPa (Z), ratio 0.565 (https://uwaterloo.ca/rapid-prototyping-centre/sites/default/files/uploads/documents/bambu_paht-cf_technical_data_sheet_v2.pdf) [Step 8.3 promotion, Design Note 58]", status: ASSUMED}
   yield_z: {value: 20.0, unit: "MPa", source: "R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf; Prusament PC Blend Carbon Fiber TDS v2.0, 19-04-2023 (Czech copy https://materialpro3d.cz/user/related_files/technicky-list-4.pdf; text is an image, values from the search index: E 2.6 +- 0.1 and 3.2 +- 0.1 GPa, column labels not read, lower taken); HDT 114 C as printed, 130 C annealed (Prusa blog, https://blog.prusa3d.com/pccf_51028); Z knock-down for short-fibre filaments: Bambu PAHT-CF TDS v2 E 3860 (XY) / 2180 MPa (Z), ratio 0.565 (https://uwaterloo.ca/rapid-prototyping-centre/sites/default/files/uploads/documents/bambu_paht-cf_technical_data_sheet_v2.pdf); ASSUMED [Step 8.3 promotion, Design Note 58]", status: ASSUMED}
+  envelope_max: {value: 300, unit: "mm", source: "Quinn step12.4_engineer_layout.md Brackets: 'All at most 300 (asserted)'; work order 1.4 [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
+  density: {value: 1250, unit: "kg/m3", source: "Quinn step12.1b_loftsman/materials.py CFPC rho (step8.2_engineer_w_restatement.md Correction 5); work order 1.4 [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
 
 stabilizer:
   mass: {value: 3.501, unit: "kg", source: "4.371 - node blocks 0.57 (deleted, R1 gate item 4) - bottom clevis cheeks 0.30 (deleted with the hanger); ring 2.85, carriers 0.354, rollers 0.30 remain (Topologist T2, step12.3_cross_review.md) [Step 8.3 promotion, Design Note 58]", status: DERIVED}
@@ -747,3 +760,25 @@ top_bracket:
   k_blades: {value: 7423.857132, unit: "N/mm", source: "two printed blades in t: shear G A / h and bending 12 E I / h^3 in series, E_xy x load_duration_factor, G = E / 2.76; band x0.5 to x1.5 [Step 8.3 promotion, Design Note 58]", status: DERIVED, expr: "1 / (1 / (2 * printed.E_xy * printed.load_duration_factor / 2.76 * top_bracket.blade_thickness * (top_bracket.foot_t[1] - top_bracket.foot_t[0]) / top_bracket.blade_height) + 1 / (2 * printed.E_xy * printed.load_duration_factor * top_bracket.blade_thickness * (top_bracket.foot_t[1] - top_bracket.foot_t[0]) * (top_bracket.foot_t[1] - top_bracket.foot_t[0]) * (top_bracket.foot_t[1] - top_bracket.foot_t[0]) / (top_bracket.blade_height * top_bracket.blade_height * top_bracket.blade_height)))"}
   material_grade: {value: "printed.material_grade", unit: "", source: "R2-8 (the Engineer, 2026-12-07): CF-PC; gussets do not pay here: the governing terms are the J1 flange-on-block twist and the radial blades, which must stay thin in s [Step 8.3 promotion, Design Note 58]; leaf renamed from 'material' (gate B2 printer-key regex, Decision K-2)", status: DECLARED}
   print_orientation: {value: "flange face on the bed: printer Z along the column radial s; tangential load and the a lever in the layer plane; feet bolts in XY", unit: "", source: "research/quinn/cr_scratch/step12.4_systems_engineer_brackets.md section 1 (load plane in XY) [Step 8.3 promotion, Design Note 58]", status: DECLARED}
+
+layout:
+  g_min: {value: 10, unit: "mm", source: "Quinn 12.4 acceptance: 'no pair below g_min 10'; work order 1.4 [Step 8.5 write-back, Design Note 60]", status: DECLARED}
+
+w:
+  moving_mass: {value: 63.668, unit: "kg", source: "step8.2_engineer_w_restatement.md section 1 (W 63.67 kg); work order 1.4 [Step 8.5 write-back, Design Note 60]", status: DERIVED}
+
+rating:
+  sf_min: {value: 2.0, unit: "", source: "8.4 working value (work order 1.4); Sean rules at 8.5 [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
+
+stand:
+  form: {value: "merge M-1: one printed CF-PC stand_receiver; plinth flange 6 on the stand node pad, bolt cavity 8 (heads inside, driven through the 80 floor hole with the collet out), floor 6, four drain pockets from the cavity to the outside; threaded receiver cup above the floor (register bore, key slot at receiver.key_offset_deg, collet torque-key slot at key_offset - 90); one set of 4 x M6 (base.stand_node_bolts) locates nothing: the stand is set to the drill axis at assembly and clamped; N5 goes down the plinth wall in compression", unit: "", source: "work order M-1, 6.2 row 7, 7.1 Designer R-1; Design Note 60 [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
+  envelope_r: {value: 100, unit: "mm", source: "Design Note 60 (b) D5 B: thread major r 86.43 plus wall (was 80, receiver placeholder r 80) [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
+  height_max: {value: 250, unit: "mm", source: "printed.envelope_max 300 less 50 (work order 1.4); built 172.5 [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
+  print_orientation: {value: "flange face on the bed, axis along printer Z", unit: "", source: "8.4 working value (work order 1.4) [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
+  flange_thickness: {value: 6, unit: "mm", source: "Designer 1.1 (work order 6.4) [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
+  floor_thickness: {value: 6, unit: "mm", source: "Designer 1.1 (work order 6.4) [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
+  drain_pocket: {value: [4, 14, 8], unit: "mm", source: "count, width, height: open from the plinth cavity to the outside, no bolt heads (Designer re-check R-1, work order 6.4 / 7.1); the height is the cavity height [Step 8.5 write-back, Design Note 60]", status: ASSUMED}
+  bolt_clear: {value: 6.6, unit: "mm", source: "ISO 273 medium M6 clearance, as foot.m6_hole (work order 6.4) [Step 8.5 write-back, Design Note 60]", status: DECLARED}
+
+carrier:
+  length: {value: 224, unit: "mm", source: "slice arithmetic on the 96 collet (Q4, Q6, Q10; step8.5_engineer_exploratory.md section 3): 160 + 64 (stack growth collet.length 96 - 32) keeps the 100 mm core exposure 149.41 against core.min_exposed 143.12; was 160 (Designer 1.4 (a) sections 2, 6, 9; Design Notes 34) [Step 8.5 write-back, Design Note 60]", status: DERIVED}

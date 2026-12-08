@@ -477,5 +477,69 @@ def main():
     print("BUILD_DONE collet_family %.1fs" % (time.time() - t0), flush=True)
 
 
+# ======================================================================== Step 8.5: long collet generator (Design Note 60 (b) D5 B), exploratory pass
+# Iteration (Quinn receiver note item 6): CJ_D (diameters), CJ_L (length), CJ_N (segment count), CJ_ALPHA (cone half-angle) override params
+# for a trial run; the run of record uses params (collet.length[0], collet.segment_count, cone.alpha). Leaves are "segments" (N19).
+STEP8_PRINT_PLACEMENT = {"collet": []}      # large end on the bed, axis along printer Z (collet.print_orientation): identity
+
+
+def step8_collet(p, d, L_over=None, n_over=None, alpha_over=None):
+    """One long collet in the jig frame (bottom on the stand floor top, z_S). Full-length 10 deg cone (collet.cone_length = collet.length),
+    free radius at the base set so the holder cone meets it at K-max (holder.bottom_above_floor_Kmax); bore d + core.tol + collet.c_i with the
+    core seat ledge (collet.core_seat_height x collet.core_seat_width); segment_count slits alternating from the top and the bottom, each
+    ending at a relief hole collet.slit_ligament from the far face; rim notches (family index); one torque key at key_offset - 90 deg into the
+    stand's collet slot (R2-18a). Returns (solid, record)."""
+    import step8lib as L
+    g = lambda k: common.get(p, k)
+    q = L.derived(p)
+    Lc = L_over or q["L"]
+    nseg = int(n_over or g("collet.segment_count"))
+    tn = math.tan(math.radians(alpha_over)) if alpha_over else q["tan"]
+    zf = q["floor_top"]
+    r_base = q["r_base"]
+    r_top = r_base - Lc * tn
+    r_b = (d + g("core.tol") + g("collet.c_i")) / 2.0
+    wall_top = r_top - r_b
+    c = 2.5 if g("collet.chamfer_band_lo") < wall_top - g("collet.min_wall") < g("collet.chamfer_band_hi") else min(wall_top - g("collet.min_wall"), g("collet.chamfer_cap"))
+    c = max(0.5, min(c, 2.5))
+    seat, lw = g("collet.core_seat_height"), g("collet.core_seat_width")
+    pts = [(r_b - lw, zf), (r_base, zf), (r_top, zf + Lc), (r_b + c, zf + Lc), (r_b, zf + Lc - c), (r_b, zf + seat), (r_b - lw, zf + seat)]
+    body = L.revolve(pts)
+    # torque key (fused): r_base - 1 to r_reg + key_slot_depth - 0.4, width collet_key_w, height 6
+    kz = 6.0
+    key = L.radial_box(q["collet_key_az"], r_base - 1.5, q["r_reg"] + g("receiver.key_slot_depth") - 0.4, q["collet_key_w"] / 2.0, zf, zf + kz)
+    body = L.fuse([body, key])
+    w = g("collet.slit_width_seed")
+    rh = g("collet.relief_hole_dia") / 2.0
+    lig = g("collet.slit_ligament")
+    tools = []
+    for k in range(nseg):
+        az = 15.0 + k * 360.0 / nseg
+        top_open = (k % 2 == 0)
+        zc = zf + (lig + rh if top_open else Lc - lig - rh)
+        z_lo, z_hi = (zc, zf + Lc + 1.0) if top_open else (zf - 1.0, zc)
+        tools.append(L.radial_box(az, r_b - lw - 1.0, r_base + 1.0, w / 2.0, z_lo, z_hi))
+        hole = L.cyl(L.V(0, 0, 0), L.V(1, 0, 0), rh, r_base + 2.0 - (r_b - lw - 1.0))
+        hole.translate(L.V(r_b - lw - 1.0, 0, zc))
+        hole.rotate(L.V(0, 0, 0), L.V(0, 0, 1), az)
+        tools.append(hole)
+    idx = family_index(p, d)
+    offs = g("collet.notch_azimuth_offsets_deg")
+    for a in offs[:idx]:
+        tools.append(L.radial_box(q["key_az"] + a, r_b - 1.0, r_base + 1.0, g("collet.rim_notch_width") / 2.0, zf + Lc - g("collet.rim_notch_depth"), zf + Lc + 1.0))
+    sol = L.one_solid(L.cut(body, tools))
+    rec = {"d": d, "length": Lc, "segments": nseg, "r_base": r_base, "r_top": r_top, "r_bore": r_b, "wall_top": wall_top,
+           "slit_length": Lc - lig - rh, "notches": idx, "key_az": q["collet_key_az"], "z0": zf}
+    return sol, rec
+
+
+def step8_family(p):
+    import os as _os
+    ds = [float(x) for x in _os.environ["CJ_D"].split(",")] if _os.environ.get("CJ_D") else list(common.get(p, "core.diameters"))
+    L_over = float(_os.environ["CJ_L"]) if _os.environ.get("CJ_L") else None
+    n_over = int(_os.environ["CJ_N"]) if _os.environ.get("CJ_N") else None
+    a_over = float(_os.environ["CJ_ALPHA"]) if _os.environ.get("CJ_ALPHA") else None
+    return [("collet_" + tag(d),) + step8_collet(p, d, L_over, n_over, a_over) for d in ds]
+
 if __name__ in ("__main__", "collet_family"):
     main()

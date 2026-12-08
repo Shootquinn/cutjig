@@ -237,5 +237,44 @@ def build():
     return res
 
 
+# ======================================================================== Step 8.5: stand_receiver (merge M-1), exploratory pass
+STEP8_PRINT_PLACEMENT = {"stand_receiver": []}      # flange face on the bed, axis along printer Z (stand.print_orientation): identity
+
+
+def step8_stand_receiver(p):
+    """Printed CF-PC stand_receiver on the stand node pad (work order row 7, 6.2 row 7, 7.1 R-1; Design Note 60 (b) D5 B).
+    Plinth: flange stand.flange_thickness, bolt cavity stand.drain_pocket[2] (r floor hole + 4), floor stand.floor_thickness with the
+    receiver.floor_hole_dia hole; 4 x stand.bolt_clear at base.stand_node_bolts; stand.drain_pocket pockets at 0/90/180/270 deg.
+    Cup: register bore r_reg, key slot at receiver.key_offset_deg, collet torque-key slot at key_offset - 90 (R2-18a), external thread
+    drawn as its major cylinder over thread.run_turns (helical form at the production pass). Returns (solid, holes, record)."""
+    import step8lib as L
+    q = L.derived(p)
+    g = lambda k: C.G(p, k)
+    z0, zf = q["pad_top"], q["floor_top"]
+    zc0, zc1 = z0 + q["flange"], z0 + q["flange"] + q["cavity"]
+    rim = zf + q["rim"]
+    z_run = rim - g("thread.run_turns") * g("thread.pitch")
+    lead = g("thread.lead_in_length")
+    r_hole = g("receiver.floor_hole_dia") / 2.0
+    pts = [(0.0, z0), (q["plinth_r"], z0), (q["plinth_r"], zf), (q["r_min"], zf), (q["r_min"], z_run), (q["r_maj"], z_run),
+           (q["r_maj"], rim - lead), (q["r_maj"] - lead, rim), (q["r_reg"] + g("receiver.register_chamfer"), rim),
+           (q["r_reg"], rim - g("receiver.register_chamfer")), (q["r_reg"], zf), (r_hole, zf), (r_hole, zc0), (0.0, zc0)]
+    body = L.revolve(pts)
+    tools = [L.cyl(L.V(0, 0, zc0), L.V(0, 0, 1), q["cavity_r"], q["cavity"])]
+    n, w, hgt = g("stand.drain_pocket")
+    for k in range(int(n)):
+        tools.append(L.radial_box(90.0 * k, r_hole, q["plinth_r"] + 1.0, w / 2.0, zc0, zc0 + hgt))
+    holes = []
+    bc = g("stand.bolt_clear")
+    for x, y in g("base.stand_node_bolts"):
+        tools.append(L.cyl(L.V(x, y, z0 - 1.0), L.V(0, 0, 1), bc / 2.0, q["flange"] + 2.0))
+        holes.append({"d": bc, "c": [x, y, z0 + q["flange"] / 2.0], "axis": [0, 0, 1]})
+    tools.append(L.radial_box(q["key_az"], q["r_reg"] - 1.0, q["r_reg"] + g("receiver.key_slot_depth"), g("receiver.key_slot_width") / 2.0, zf, rim + 1.0))
+    tools.append(L.radial_box(q["collet_key_az"], q["r_reg"] - 1.0, q["r_reg"] + g("receiver.key_slot_depth"), q["collet_slot_w"] / 2.0, zf, rim + 1.0))
+    sol = L.one_solid(L.cut(body, tools))
+    rec = {"rim_z": rim, "floor_top_z": zf, "thread_run_z": [z_run, rim], "r_reg": q["r_reg"], "r_maj": q["r_maj"], "r_min": q["r_min"],
+           "plinth_r": q["plinth_r"], "cavity_r": q["cavity_r"], "cavity_z": [zc0, zc1]}
+    return sol, holes, rec
+
 if __name__ in ("__main__", "receiver"):
     C.run_main("receiver", build)

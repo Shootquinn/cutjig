@@ -1,4 +1,5 @@
-"""Build the base-frame members as 30-6060 extrusions and write results/frame_profiles.json.
+"""RETIRED at Step 8.5 (exploratory pass): superseded by build_parts/star.py write_frame_profiles (results/frame_profiles.json, members C_1, A/B_1, A/B_2). Kept, unedited below, for the Step 6 / Step 7 records and tests that read its outputs.
+Build the base-frame members as 30-6060 extrusions and write results/frame_profiles.json.
 Run: freecadcmd.exe build_parts/frame_profiles.py   (success = sentinel line + fresh artifact, A.15)
 Expected duration under 30 s (six small extrusions)."""
 import json

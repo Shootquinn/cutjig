@@ -1,0 +1,34 @@
+{
+ "module": "build_parts/washer.py",
+ "make": "cut PTFE sheet",
+ "material": "ptfe",
+ "record": {
+  "z0": 278.13910227452214,
+  "z_top": 279.43910227452216,
+  "r_in": 80.03758072675869,
+  "r_out": 83.23758072675868,
+  "seat_edge_r": 83.67758072675869
+ },
+ "features": [
+  "ring",
+  "tab notch"
+ ],
+ "part": "washer",
+ "step": "output/step8/washer.step",
+ "instances": [
+  {
+   "id": "washer",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 2118.388,
+   "bbox": [
+    -83.238,
+    -83.238,
+    278.139,
+    83.238,
+    83.238,
+    279.439
+   ]
+  }
+ ]
+}

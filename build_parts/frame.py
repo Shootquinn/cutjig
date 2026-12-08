@@ -1,4 +1,5 @@
-"""Frame (FR1 to FR4). Datum A frame: origin at the plate centre, X along the rails, frame top plane z = 0, members z -profile.width to 0.
+"""RETIRED at Step 8.5 (exploratory pass): superseded by star_member_c and star_member_ab (build_parts/star.py). Kept, unedited below, for the Step 6 / Step 7 records and tests that read its outputs.
+Frame (FR1 to FR4). Datum A frame: origin at the plate centre, X along the rails, frame top plane z = 0, members z -profile.width to 0.
 Six members from stock (whole pieces: rail 644 x2, end 488 x2, plate_support 468 x2), 12 brackets (8 purchased 14089 class, 4 printed 68 mm class),
 96 T-nut proxies (8 per bracket, ASSUMED), datum C slot-line notch on rail_1 (Rule P). Document objects: member_<id>_<n>, bracket_<kind>_<n>, tnut_<n>.
 Step 7 C6 option (a) (Loftsman L5): the four printed brackets on the support-member outer faces (x 142 to 210) are not built; the rail inner face has

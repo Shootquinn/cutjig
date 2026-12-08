@@ -1,0 +1,97 @@
+{
+ "module": "build_parts/stand.py",
+ "make": "bought enclosure, 4 wood screws",
+ "material": "bought",
+ "holes_design": {
+  "loadcell_box": [
+   {
+    "d": 16,
+    "c": [
+     170.0,
+     -285.0,
+     67.8
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "d": 4.5,
+    "c": [
+     140.0,
+     -292.5,
+     20.3
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "d": 4.5,
+    "c": [
+     140.0,
+     -277.5,
+     20.3
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "d": 4.5,
+    "c": [
+     200.0,
+     -292.5,
+     20.3
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "d": 4.5,
+    "c": [
+     200.0,
+     -277.5,
+     20.3
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   }
+  ]
+ },
+ "features": [
+  "envelope 80 x 30 x 50 on the plywood beside foot c",
+  "lamp hole D16 in the lid (M-6)",
+  "4 x 4.5 wood-screw holes in the floor"
+ ],
+ "part": "loadcell_box",
+ "step": "output/step8/loadcell_box.step",
+ "instances": [
+  {
+   "id": "loadcell_box",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 34963.302,
+   "bbox": [
+    130.0,
+    -300.0,
+    19.05,
+    210.0,
+    -270.0,
+    69.05
+   ]
+  }
+ ]
+}

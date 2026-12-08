@@ -1,0 +1,50 @@
+{
+ "module": "build_parts/holder.py",
+ "make": "printed",
+ "material": "printed",
+ "print_placement": {
+  "holder": [
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    180.0
+   ]
+  ]
+ },
+ "record": {
+  "bottom_z": 118.13910227452216,
+  "flange_top_z": 278.13910227452214,
+  "collar_top_z": 292.88910227452214,
+  "length": 152.0,
+  "key_width": 11.56
+ },
+ "features": [
+  "tube with full-length inner cone",
+  "flange",
+  "collar",
+  "key 11.56 at 37 deg",
+  "notch for the collet key",
+  "4 x M6 inserts"
+ ],
+ "part": "holder",
+ "step": "output/step8/holder.step",
+ "instances": [
+  {
+   "id": "holder",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1327670.514,
+   "bbox": [
+    -83.678,
+    -83.678,
+    118.139,
+    83.678,
+    83.678,
+    292.889
+   ]
+  }
+ ]
+}

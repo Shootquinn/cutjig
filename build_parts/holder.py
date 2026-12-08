@@ -146,5 +146,45 @@ def build():
     return res
 
 
+# ======================================================================== Step 8.5: holder re-seat in the stand_receiver (Design Note 60 (b) D5 B), exploratory pass
+def step8_holder_rot():
+    """Flange face on the bed (holder.print_orientation): turn the holder over, 180 deg about x."""
+    return [([1, 0, 0], 180.0)]
+
+
+STEP8_PRINT_PLACEMENT = {"holder": step8_holder_rot()}
+
+
+def step8_holder(p):
+    """Holder at the start pose (K d+1 clamp: bottom z_hold above the stand floor). Tube r_hold, inner 10 deg cone over collet.cone_length,
+    flange holder.flange_od + growth at holder.length + 64, collar ring (collar.*), key at receiver.key_offset_deg with key width
+    receiver.key_slot_width - 2 x 0.22 (G12: 0.22 per side against fit.holder_receiver_gap 0.2), notch at key_offset - 90 for the collet torque
+    key (R2-18a), index notch, 4 x M6 insert bores through the collar. Returns (solid, record)."""
+    import step8lib as L
+    g = lambda k: C.G(p, k)
+    q = L.derived(p)
+    zb = q["hold_bot"]
+    Lh, tf, zt = q["holder_L"], g("holder.flange_thickness"), q["hold_top_rel"]
+    r_od, r_cb, r_ct, r_fl = q["r_hold"], q["r_cb"], q["r_ct"], q["r_fl"]
+    Lc = q["Lc"]
+    pts = [(r_cb, 0), (r_od, 0), (r_od, Lh), (r_fl, Lh), (r_fl, Lh + tf), (r_od, Lh + tf), (r_od, zt), (r_ct, zt), (r_ct, Lc)]
+    body = L.revolve([(r, z + zb) for r, z in pts])
+    th = q["key_az"]
+    key = L.radial_box(th, r_od - 1.0, r_od + g("holder.key_height"), q["key_w_holder"] / 2.0, zb, zb + g("holder.key_length"))
+    ct = g("collar.thickness")
+    ring = L.revolve([(g("collar.id") / 2.0, zb + zt), (g("collar.od") / 2.0, zb + zt), (g("collar.od") / 2.0, zb + zt + ct), (g("collar.id") / 2.0, zb + zt + ct)])
+    body = L.fuse([body, key, ring])
+    tools = [L.radial_box(-th, r_fl - g("holder.index_notch_depth"), r_fl + 1.0, g("holder.index_notch_width") / 2.0, zb + Lh - 1.0, zb + Lh + tf + 1.0),
+             L.radial_box(q["collet_key_az"], r_cb - 1.0, r_od + 1.0, 5.0, zb - 1.0, zb + 8.0)]
+    n = g("holder.insert_count")
+    for k in range(n):
+        a = math.radians(360.0 / n * (k + 0.5))
+        x, y = g("holder.insert_circle_radius") * math.cos(a), g("holder.insert_circle_radius") * math.sin(a)
+        tools.append(L.cyl(L.V(x, y, zb + zt - g("holder.insert_depth")), L.V(0, 0, 1), g("holder.insert_dia") / 2.0, g("holder.insert_depth") + 1.0))
+        tools.append(L.cyl(L.V(x, y, zb + zt - 0.01), L.V(0, 0, 1), g("collar.hole_dia") / 2.0, ct + 1.0))
+    sol = L.one_solid(L.cut(body, tools))
+    rec = {"bottom_z": zb, "flange_top_z": zb + Lh + tf, "collar_top_z": zb + zt + ct, "length": Lh, "key_width": q["key_w_holder"]}
+    return sol, rec
+
 if __name__ == "__main__" or __name__ == "holder":
     C.run_main("holder", build)

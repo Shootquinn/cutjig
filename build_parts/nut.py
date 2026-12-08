@@ -404,5 +404,67 @@ def build():
     return res
 
 
+# ======================================================================== Step 8.5: wingnut re-derive (Design Note 60 (b) D5 B, (c) D7 span 230), exploratory pass
+STEP8_PRINT_PLACEMENT = {"wingnut": []}     # skirt bottom on the bed (nut.print_orientation): identity
+
+
+def step8_wingnut(p):
+    """Wing nut in the jig frame at the start pose (skirt bottom = holder flange underside - nut.skirt_below_flange). Body wingnut.body_od + growth;
+    internal thread drawn as its root bore r_maj + fit.c_r (helical form at the production pass); plate nut.plate_thickness with the holder hole;
+    washer pocket nut.washer_pocket_od / depth + growth with three press pads (nut.pad_*, R2-18b) and the anti-rotation tab (nut.tab_*) at the
+    key azimuth; dust skirt to nut.skirt_r_out + growth; two wings to wingnut.span 230 (arm 20.23); four tommy bosses at 45 + 90 k with
+    nut.tommy_hole_dia x nut.tommy_hole_depth sockets. Glyphs and windows (cosmetic marks) at the production pass. Returns (solid, record)."""
+    import step8lib as L
+    g = lambda k: C.G(p, k)
+    q = L.derived(p)
+    z0 = q["nut_z0"]
+    H = g("nut.overall_height")
+    h_wp = g("washer.thickness") - g("nut.washer_pocket_depth")
+    z_pu = g("nut.length") + h_wp                       # plate underside, nut frame (48.5)
+    pd = g("nut.washer_pocket_depth")
+    rb, rbody, rhole, rpk = q["nut_r_bore"], q["nut_r_body"], q["nut_r_plate_hole"], q["nut_r_pocket"]
+    pts = [(rb, 0.0), (rbody, 0.0), (rbody, H), (rhole, H), (rhole, z_pu + pd), (rpk, z_pu + pd), (rpk, z_pu), (rb, z_pu)]
+    body = L.revolve([(r, z + z0) for r, z in pts])
+    adds = []
+    th = q["key_az"]
+    arc = g("nut.pad_arc")
+    for k in range(int(g("nut.pad_count"))):
+        az = th + 120.0 * k
+        pad = L.radial_box(0.0, q["nut_r_pad"], rpk + 0.5, arc / 2.0, z0 + z_pu, z0 + z_pu + pd)
+        pad.rotate(L.V(0, 0, 0), L.V(0, 0, 1), az + 60.0)        # pads clear of the tab at the key azimuth
+        adds.append(pad)
+    adds.append(L.radial_box(th, q["nut_r_tab"], rpk + 0.5, g("nut.tab_width") / 2.0, z0 + z_pu, z0 + z_pu + pd))
+    zl, zh = g("nut.skirt_z_lo"), g("nut.skirt_z_hi")
+    rs = q["nut_r_skirt"]
+    adds.append(L.revolve([(rbody - 1.0, z0 + zh - 2.0), (rs, z0 + zh - 2.0), (rs, z0 + zh), (rbody - 1.0, z0 + zh)]))
+    adds.append(L.revolve([(rs - g("nut.skirt_rim"), z0 + zl), (rs, z0 + zl), (rs, z0 + zh), (rs - g("nut.skirt_rim"), z0 + zh)]))
+    span = q["span"] / 2.0
+    wz0 = z0 + zh + 2.0
+    for az in (th + 90.0, th + 270.0):
+        wing = L.prism([(rbody - 1.0, wz0), (span, H + z0 - g("wingnut.wing_tip_width")), (span, H + z0), (rbody - 1.0, H + z0)], -g("wingnut.wing_thickness") / 2.0, g("wingnut.wing_thickness") / 2.0)
+        import FreeCAD as App
+        wing.Placement = App.Placement(App.Vector(0, 0, 0), App.Rotation(App.Vector(1, 0, 0), 90))
+        wing = wing.copy()
+        wing.rotate(L.V(0, 0, 0), L.V(0, 0, 1), az)
+        adds.append(wing)
+    bo = g("nut.tommy_boss_od") / 2.0
+    hr_bot = g("nut.tommy_hole_bottom_r") + q["dr"]
+    hd = g("nut.tommy_hole_depth")
+    zb = z0 + (zh + H) / 2.0
+    tools = []
+    for k in range(int(g("nut.tommy_hole_count"))):
+        az = 45.0 + 90.0 * k + th
+        boss = L.cyl(L.V(rbody - 1.0, 0, zb), L.V(1, 0, 0), bo, hr_bot + hd - rbody + 1.0)
+        boss.rotate(L.V(0, 0, 0), L.V(0, 0, 1), az)
+        adds.append(boss)
+        hole = L.cyl(L.V(hr_bot, 0, zb), L.V(1, 0, 0), g("nut.tommy_hole_dia") / 2.0, hd + 1.0)
+        hole.rotate(L.V(0, 0, 0), L.V(0, 0, 1), az)
+        tools.append(hole)
+    body = L.fuse([body] + adds)
+    sol = L.one_solid(L.cut(body, tools))
+    rec = {"z0": z0, "z_top": z0 + H, "pocket_ceiling_z": z0 + z_pu + pd, "plate_underside_z": z0 + z_pu, "r_bore": rb, "r_body": rbody,
+           "wing_r": span, "wing_arm": span - rbody, "pad_interference_r": q["washer_ro"] - q["nut_r_pad"]}
+    return sol, rec
+
 if __name__ in ("__main__", "nut"):
     C.run_main("nut", build)

@@ -39,5 +39,23 @@ def build():
     return res
 
 
+# ======================================================================== Step 8.5: washer re-derive (Design Note 60 (b) D5 B), exploratory pass
+STEP8_PRINT_PLACEMENT = {}      # cut PTFE sheet, not printed
+
+
+def step8_washer(p):
+    """PTFE ring washer.id / washer.od + growth, washer.thickness, on the holder flange top at the start pose; tab notch washer.notch_* at the
+    key azimuth (the nut tab sits in it). Returns (solid, record)."""
+    import step8lib as L
+    g = lambda k: C.G(p, k)
+    q = L.derived(p)
+    z0 = q["hold_bot"] + q["holder_L"] + g("holder.flange_thickness")
+    t = g("washer.thickness")
+    ri, ro = q["washer_ri"], q["washer_ro"]
+    body = L.revolve([(ri, z0), (ro, z0), (ro, z0 + t), (ri, z0 + t)])
+    notch = L.radial_box(q["key_az"], ro - g("washer.notch_depth"), ro + 1.0, g("washer.notch_width") / 2.0, z0 - 1.0, z0 + t + 1.0)
+    sol = L.one_solid(L.cut(body, [notch]))
+    return sol, {"z0": z0, "z_top": z0 + t, "r_in": ri, "r_out": ro, "seat_edge_r": q["r_fl"]}
+
 if __name__ == "__main__" or __name__ == "washer":
     C.run_main("washer", build)

@@ -1,4 +1,5 @@
-"""Brackets (FR2): bracket_purchased (14089 class, legs bracket.purchased_leg, plate bracket.purchased_plate, Ø bracket.hole_dia holes) and
+"""RETIRED at Step 8.5 (exploratory pass): superseded by node_wedge_acute, node_wedge_obtuse and foot_gusset (build_parts/base_print.py). Kept, unedited below, for the Step 6 / Step 7 records and tests that read its outputs.
+Brackets (FR2): bracket_purchased (14089 class, legs bracket.purchased_leg, plate bracket.purchased_plate, Ø bracket.hole_dia holes) and
 bracket_printed (68 mm class, slots hardware.printed_bracket_slot_width wide, bracket.slot_lengths_printed long). Local frame: inside corner
 at the origin, legs along +x and +y, z 0 to bracket.width. Placement of the 12 in the frame is frame.py."""
 import os

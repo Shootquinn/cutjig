@@ -1,4 +1,5 @@
-"""Bolt-down foot (BS7): plate foot.size, two M6 clearance holes on the rail slot pitch, one M8 floor-fastener hole. Local frame: x 0 to 100
+"""RETIRED at Step 8.5 (exploratory pass): superseded by foot_gusset with its foot flange (build_parts/base_print.py). Kept, unedited below, for the Step 6 / Step 7 records and tests that read its outputs.
+Bolt-down foot (BS7): plate foot.size, two M6 clearance holes on the rail slot pitch, one M8 floor-fastener hole. Local frame: x 0 to 100
 (rail covers x 0 to 60), y centred, z 0 to 8."""
 import os
 import sys

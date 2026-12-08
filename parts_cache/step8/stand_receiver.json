@@ -1,0 +1,107 @@
+{
+ "module": "build_parts/receiver.py",
+ "make": "printed CF-PC",
+ "material": "printed",
+ "print_placement": {
+  "stand_receiver": []
+ },
+ "holes_design": {
+  "stand_receiver": [
+   {
+    "d": 6.6,
+    "c": [
+     -15,
+     -25,
+     92.05
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "d": 6.6,
+    "c": [
+     15,
+     -25,
+     92.05
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "d": 6.6,
+    "c": [
+     -15,
+     25,
+     92.05
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "d": 6.6,
+    "c": [
+     15,
+     25,
+     92.05
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   }
+  ]
+ },
+ "record": {
+  "rim_z": 261.55,
+  "floor_top_z": 109.05,
+  "thread_run_z": [
+   213.55,
+   261.55
+  ],
+  "r_reg": 78.92758072675869,
+  "r_maj": 86.42758072675869,
+  "r_min": 83.92758072675869,
+  "plinth_r": 95.0,
+  "cavity_r": 44.0,
+  "cavity_z": [
+   95.05,
+   103.05
+  ]
+ },
+ "features": [
+  "plinth flange 6 / bolt cavity 8 / floor 6",
+  "4 x 6.6 through the flange at base.stand_node_bolts",
+  "4 drain pockets 14 x 8",
+  "receiver.floor_hole_dia 80 floor hole (driver reach)",
+  "register bore, key slot 37 deg, collet torque-key slot -53 deg",
+  "external thread as its major cylinder over 6 turns (helix at the production pass)"
+ ],
+ "part": "stand_receiver",
+ "step": "output/step8/stand_receiver.step",
+ "instances": [
+  {
+   "id": "stand_receiver",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 907749.033,
+   "bbox": [
+    -95.0,
+    -95.0,
+    89.05,
+    95.0,
+    95.0,
+    261.55
+   ]
+  }
+ ]
+}

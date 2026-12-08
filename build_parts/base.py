@@ -1,4 +1,5 @@
-"""Base plate (BS1 to BS4). Datum A frame: origin at the plate centre, x along the rails, plate underside at z = 0 (frame top plane).
+"""RETIRED at Step 8.5 (exploratory pass): superseded by star_member_c, star_member_ab, node_wedge_*, foot_gusset, stand_node_pad and stand_receiver (output/step8). Kept, unedited below, for the Step 6 / Step 7 records and tests that read its outputs.
+Base plate (BS1 to BS4). Datum A frame: origin at the plate centre, x along the rails, plate underside at z = 0 (frame top plane).
 Plate icd.footprint_x x icd.footprint_y x base.plate_thickness; spigot hole, drain hole, eight slots (asymmetric pattern, Rule P), three underside
 pockets (two plate keys, one stop pin), two column notches at the long edges. One tool fuse, one cut."""
 import os

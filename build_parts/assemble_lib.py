@@ -1,4 +1,5 @@
-"""Step 7 assembly library (no main, no save on import): pose numbers, placements, shape loading, document writing, placement audit.
+"""Step 8.5 (exploratory pass): the FIXED base, frame, bracket and tnut instances are RETIRED, superseded by the Step 8.5 parts in output/step8 (star, wedges, gussets, pad, stand). Holder, collet, nut and washer here stay the Step 7 builds for the Step 7 records and tests.
+Step 7 assembly library (no main, no save on import): pose numbers, placements, shape loading, document writing, placement audit.
 Used by assemble.py (poses, ledger, nominal output) and assemble_ws.py (planted states).
 
 Frame: datum A (frame top plane, base plate underside) at z = 0, z up, origin on the datum B axis. Floor-frame heights (holder bottom above the

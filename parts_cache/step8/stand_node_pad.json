@@ -1,0 +1,83 @@
+{
+ "module": "build_parts/stand.py",
+ "make": "machined steel plate 8",
+ "material": "steel",
+ "holes_design": {
+  "stand_node_pad": [
+   {
+    "d": 6.6,
+    "c": [
+     -15,
+     -25,
+     85.05
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "d": 6.6,
+    "c": [
+     15,
+     -25,
+     85.05
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "d": 6.6,
+    "c": [
+     -15,
+     25,
+     85.05
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "d": 6.6,
+    "c": [
+     15,
+     25,
+     85.05
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ]
+   }
+  ]
+ },
+ "features": [
+  "120 x 120 x 8 plate on C top",
+  "4 x 6.6 at base.stand_node_bolts"
+ ],
+ "part": "stand_node_pad",
+ "step": "output/step8/stand_node_pad.step",
+ "instances": [
+  {
+   "id": "stand_node_pad",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 114105.218,
+   "bbox": [
+    -60.0,
+    -60.0,
+    81.05,
+    60.0,
+    60.0,
+    89.05
+   ]
+  }
+ ]
+}

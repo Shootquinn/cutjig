@@ -1,0 +1,44 @@
+{
+ "module": "build_parts/nut.py",
+ "make": "printed",
+ "material": "printed",
+ "print_placement": {
+  "wingnut": []
+ },
+ "record": {
+  "z0": 230.13910227452214,
+  "z_top": 286.13910227452214,
+  "pocket_ceiling_z": 279.43910227452216,
+  "plate_underside_z": 278.63910227452214,
+  "r_bore": 86.77758072675869,
+  "r_body": 94.77758072675869,
+  "wing_r": 115.0,
+  "wing_arm": 20.222419273241314,
+  "pad_interference_r": 0.09999999999999432
+ },
+ "features": [
+  "thread as root bore (helix at the production pass)",
+  "washer pocket, 3 press pads, tab",
+  "dust skirt",
+  "2 wings span 230",
+  "4 tommy bosses"
+ ],
+ "part": "wingnut",
+ "step": "output/step8/wingnut.step",
+ "instances": [
+  {
+   "id": "wingnut",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 340079.425,
+   "bbox": [
+    -110.31,
+    -110.31,
+    230.139,
+    110.31,
+    110.31,
+    286.139
+   ]
+  }
+ ]
+}
