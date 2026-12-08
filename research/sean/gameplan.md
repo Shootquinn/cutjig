@@ -21,7 +21,7 @@ Written into this file by Quinn's session on Quinn's authority (DECLARED). Sourc
    - The 63 keys listed as yours in the DOCX (`## Sean-owned changes` in `research/quinn/cr_scratch/step12.4_engineer_layout.md`).
    - Carried from 12.2: S3 flange pocket, washer seat 0.172, holder/receiver gap 0.125 against 0.2.
 5. **Spare extrusion (the BOM promised in the receiver note).** 30 x 30 mm, single T-slot per face: 1 x 600 mm and 5 x 455 mm. Use it for the stand cross members or anywhere else it fits.
-6. **Rail hardware: one block per carriage (Quinn, 2026-12-07).** Six HGH15CA blocks: one on each lift carriage and one on each stabilizer carriage; the two kits hold 8, so 2 are spare and none are bought. The model still shows two blocks on each stabilizer carriage; design the stabilizer bracket around one block. 6 HGR15 rail runs cut from the 4 kit rails. No stiffness rerun: stiffness is closed.
+6. **Rail hardware (Quinn, 2026-12-08; overrides the two-runs-per-column layout and batch 7 B7-1).** THREE RAILS, FULL LENGTH: one uncut 1200 mm HGR15 kit rail per column, on the inboard face, carrying both the lift carriage and the stabilizer carriage. No rail is cut and none is bought; the fourth kit rail is a spare. Cancel the two-rail purchase. One HGH15CA block per carriage: 6 blocks, 2 kit blocks spare. The 12.4 model still shows two runs per column and two blocks per stabilizer carriage; lay the rail and both carriages out on one 1200 rail and report the stroke and capture that result. No stiffness rerun: stiffness is closed.
 
 ## Notes from Quinn, 2026-12-07: receiver and collets (read first; overrides anything below it touches)
 
