@@ -39,22 +39,33 @@ def colour(name):
     return "#999999"
 
 
+VIEW = ["?"]                         # current view id, named in section errors
+
+
 def section(ax, sh, origin, hdir, vdir, normal, name, alpha=1.0, lw=0.6):
-    """Cut sh with the plane through origin with normal; plot in (h, v) coordinates."""
-    d = normal.dot(origin)
-    wires = sh.slice(normal, d)
+    """Cut sh with the plane through origin with normal; plot in (h, v) coordinates.
+    The cut is Shape.section with a plane face, edges sorted into wires (sh.slice leaves open wires on the helical
+    thread faces of the stand and wingnut). Any failure raises, naming the part and the view (render fix, Designer re-check)."""
+    span = sh.BoundBox.DiagonalLength + sh.BoundBox.Center.sub(origin).Length + 10.0
+    corners = [origin + hdir * a + vdir * b for a, b in ((-span, -span), (span, -span), (span, span), (-span, span), (-span, -span))]
+    plane = Part.Face(Part.makePolygon(corners))
+    try:
+        edges = sh.section(plane).Edges
+        wires = [Part.Wire(es) for es in Part.sortEdges(edges)] if edges else []
+    except Exception as e:
+        raise RuntimeError("section failed: part %s, view %s: %s" % (name, VIEW[0], e))
     if not wires:
-        return False
+        raise RuntimeError("section empty: part %s, view %s (the plane misses the solid)" % (name, VIEW[0]))
+    open_w = [w for w in wires if not w.isClosed()]
+    if open_w:
+        raise RuntimeError("section failed: part %s, view %s: %d open wire(s)" % (name, VIEW[0], len(open_w)))
     try:
         faces = Part.makeFace(wires, "Part::FaceMakerBullseye").Faces
-    except Exception:
-        faces = []
-    to2 = lambda pt: (pt.sub(origin).dot(hdir), pt.sub(origin).dot(vdir))
+    except Exception as e:
+        raise RuntimeError("section failed: part %s, view %s: face build: %s" % (name, VIEW[0], e))
     if not faces:
-        for w in wires:
-            pts = [to2(x) for x in w.discretize(Deflection=0.05)]
-            ax.plot([a for a, _ in pts], [b for _, b in pts], color=colour(name), lw=lw)
-        return True
+        raise RuntimeError("section failed: part %s, view %s: no faces" % (name, VIEW[0]))
+    to2 = lambda pt: (pt.sub(origin).dot(hdir), pt.sub(origin).dot(vdir))
     for f in faces:
         outer = [to2(x) for x in f.OuterWire.discretize(Deflection=0.05)]
         ax.add_patch(Polygon(outer, closed=True, facecolor=colour(name), edgecolor="k", lw=lw, alpha=alpha))
@@ -98,6 +109,7 @@ def main():
     Z = V(0, 0, 1)
 
     # ---- R1 stand bolting reach: plane through the axis and bolt (15, 25); collet, holder, nut out
+    VIEW[0] = "R1"
     bx, by = g("base.stand_node_bolts")[3]
     phi = math.degrees(math.atan2(by, bx))
     h, n = axial_plane(phi)
@@ -141,6 +153,7 @@ def main():
            "normal of the section plane, azimuth %.2f deg" % (phi + 90.0), "+Z (core upright)")
 
     # ---- R2 assembled stack through the key azimuth
+    VIEW[0] = "R2"
     phi = q["key_az"]
     h, n = axial_plane(phi)
     fig, ax = plt.subplots(figsize=(9, 9))
@@ -169,6 +182,7 @@ def main():
            "R2_stand_collet_stack_section.png", "normal of the section plane, azimuth %.0f deg" % (phi + 90.0), "+Z (core upright)")
 
     # ---- R3 collet: axial section through two segment centres, and the unrolled outer face (slits, relief holes, ligaments)
+    VIEW[0] = "R3"
     nseg = int(g("collet.segment_count"))
     phi = 15.0 + 180.0 / nseg
     h, n = axial_plane(phi)
@@ -217,6 +231,7 @@ def main():
     print("RENDER R3_collet_section.png", flush=True)
 
     # ---- R6 stand plan section at the bolt cavity: drain pockets, bolt holes, floor hole
+    VIEW[0] = "R6"
     fig, ax = plt.subplots(figsize=(7.5, 7.5))
     zp = zc0 + 4.0
     section(ax, S["stand_receiver"], V(0, 0, zp), V(1, 0, 0), V(0, 1, 0), Z, "stand_receiver")
@@ -234,6 +249,7 @@ def main():
     finish(fig, ax, "R6 stand_receiver plan section at z_S %.2f (bolt cavity)" % zp, "R6_stand_cavity_plan.png", "-Z (from above)", "+Y")
 
     # ---- R4 load-cell box: plan and section
+    VIEW[0] = "R4"
     qs = L.quinn("start")
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 5.5))
     for oid, c in (("foot_plate_c", "#DDDDDD"), ("floor_pad_c", "#AAAAAA"), ("frame_upper_c", "#888888")):
@@ -270,6 +286,7 @@ def main():
     finish(fig, a2, "section y = %.1f" % yc, "R4_loadcell_box.png", "+Y (section), -Z (plan)", "+Z (section), +Y (plan)")
 
     # ---- R5 node wedges: plan at the upper slot line and the acute wedge C-leg wall
+    VIEW[0] = "R5"
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(13, 6))
     zsl = q["D"] - 60.0 + 45.0
     for k in ("star_member_c", "star_member_a", "star_member_b", "node_wedge_acute_a", "node_wedge_acute_b", "node_wedge_obtuse_a", "node_wedge_obtuse_b"):
@@ -309,3 +326,4 @@ except BaseException:
     import traceback
     traceback.print_exc()
     print("RENDER_FAIL", flush=True)
+    os._exit(1)

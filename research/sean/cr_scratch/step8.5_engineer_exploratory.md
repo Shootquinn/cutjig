@@ -368,8 +368,9 @@ Inputs: the Designer exploratory gate (research/sean/cr_scratch/step8.5_designer
    - No in-void head lies under the pad footprint (x ±60, y ±60): the s 35 holes sit at (-34.0, 86.96) and (-58.31, 72.93) for wedge a, mirrored for b (MEASURED, part record). So the pad order puts no limit on them. Any bolt whose head would sit under the pad footprint is driven before the pad goes on; in this build there are none.
 3. The counterbored holes (acute s 85, obtuse s 30 / 80) are driven from outside the hypotenuse at any stage.
 4. Plywood match-drilled through the assembled base (Design Note 55 (10)) and fitted.
-5. Pad on C, stand on the pad: 4 x M6 x 25 with ISO 7093-1 washers through the floor hole (R1), dialled to the drill axis (chain [0] 0.27), 1.5 N m.
+5. Pad on C, stand on the pad: 4 x M6 x 22 (fix pass, section 10.1) with ISO 7093-1 washers through the floor hole (R1), dialled to the drill axis (chain [0] 0.27), 1.5 N m.
 6. Collet, holder, washer, wingnut.
+7. Load-cell box: screw the box down to the plywood (4 wood screws from inside) **before fitting the M20 gland**. The x 200 floor screws sit under the gland lock nut (screw heads to z_S 25.5, lock nut z_S 30.2 to 57.9), so the nut blocks the driver once the gland is in (render fix, section 12).
 
 ### 8.4 Pad T-nut pull-out (ruling 5)
 
@@ -563,3 +564,28 @@ New:
 ```
 | 8.4 suite green; section renders | Production and fix passes built (research/sean/cr_scratch/step8.5_engineer_exploratory.md sections 8, 10): 8.5 tests 59/60 (foot_gusset W4 waits on the 8.6 column); helical stand and wingnut threads; load-cell box 80 x 40 x 50; ratings stand 3.78, wedges 2.58, core axial 4.54; open: bolt thread engagement at M6 x 22 / x 16 (4.14 / 5.74 against the 6.0 proxy nut) and pad T-nut pull-out (needs >= 2045 N); renders R1 to R6 in docs/renders/step8.5/; awaiting the Designer re-gate and Sean's M2 |
 ```
+
+## 12 Render fix (Designer re-check, Orchestrator ruling, final loop)
+
+The threaded stand_receiver dropped out of R1 and R2. No geometry changed in this fix.
+
+**Cause.**
+- `Shape.slice` returned open wires on the stand's helical thread faces, and the face build raised "Wire is not closed".
+- The old `section()` caught that exception and fell back to plotting the open wires as lines, which drew nothing visible.
+- The run still printed RENDER_OK (e85/render_fix.log).
+
+**Fix, build_parts/step8_render.py `section()`.**
+- The cut is now `Shape.section` with a plane face sized to the part, and the edges are sorted into wires with `Part.sortEdges`.
+- On the threaded stand this gives 3 closed wires at the R1 plane. The threaded solid is sectioned as built, so no thread-free proxy is used.
+- Any failure raises a RuntimeError naming the part and the view. That covers a section error, an empty section, an open wire, and a face build with no faces. A global `VIEW` is set at the head of each view R1 to R6.
+- The line-plot fallback is removed.
+- A failed run prints RENDER_FAIL and exits with code 1. RENDER_OK prints only after all six views render.
+- The first strict run caught one more defect: the washer was empty in R2 because the plane face was too small to reach z_S 278. The plane now spans the part diagonal plus the distance from the view origin.
+
+**Re-render.** R1 to R6, RENDER_OK, exit 0, with no "Wire is not closed" in e85/render_fix2.log.
+- **R1:** the threaded stand is drawn. The bolt heads and washers sit in the bolt cavity, and the dashed driver lines run up through the open D80 floor hole to the rim at z_S 261.55.
+- **R2:** stand, collet, holder, washer and wingnut are drawn, with the stand and wingnut threads meshed. The holder key sits in the stand key slot at 37 deg; the stand wall is thinner on that side.
+
+**Assembly order.** Section 8.3:
+- Step 5 now reads M6 x 22.
+- New step 7: screw the load-cell box down before fitting the M20 gland. The x 200 floor screws sit under the gland lock nut (screw heads to z_S 25.5, nut z_S 30.2 to 57.9).
