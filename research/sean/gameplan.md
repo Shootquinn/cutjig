@@ -74,7 +74,7 @@ No prose document in Steps 8.6 to 8.8. The 8.7 shop release is tables plus a scr
 | 8.3 | Params and tests on the 12.4 keys | Engineer, Software Engineer, Systems Engineer, Sean | A4-1 to A4-4 | Complete 2026-12-07 (DN 59) |
 | 8.4 | Work order and CAD suite | Engineer, Software Engineer, Designer, Sean | Suite red on stubs | Complete 2026-12-07 (DN 60) |
 | 8.5 | Base and stand package | Engineer, Designer, Sean | 8.5 suite rows green | Complete 2026-12-08 (DN 61) |
-| 8.6 | Rings, columns and rail hardware: rail layout on two uncut 1200 rails per column, review fixes, weld and print conversion, rebuild, one cross-review. See detail 8.6. | The Engineer (layout, build, ratings), The Software Engineer (suite edits, red first), The Loftsman and The Topologist (one combined cross-review), Sean (gate) | Changed suite rows red on the current build, green after the rebuild | In progress: exploratory build 176 / 179 green; Designer, Loftsman and Topologist reviews FIX (2026-12-08) |
+| 8.6 | Rings, columns and rail hardware: rail layout on two uncut 1200 rails per column, review fixes, weld and print conversion, rebuild, one cross-review. See detail 8.6. | The Engineer (layout, build, ratings), The Software Engineer (suite edits, red first), The Loftsman and The Topologist (one combined cross-review), Sean (gate) | Changed suite rows red on the current build, green after the rebuild | In progress: 8.6.1 closed 2026-12-08 (round 3 layout at R 311, T frame, PVC links, collet 112, params written; Design Notes 62, 63); next 8.6.2 to 8.6.4 rebuild on the close report's plan |
 | 8.7 | Shop release: tables plus a script check. See detail 8.7. | The Engineer (tables, release_check.py), The Software Engineer (reviews the check), Sean (gate) | release_check.py red on an empty release, green on the tables | Not started |
 | 8.8 | Close: rerun checks and pytest, accumulator, push, gate | The Manager, Sean | Rerun with hash comparison | Not started |
 
@@ -236,6 +236,7 @@ Rulings in force, one line each. Number in brackets is the archive Design Note. 
 - [63 (c)] Base: a T frame of whole 30-6060 that all three columns bolt to (crossbar through columns a and b, stem to column c, stand on the stem at the axis), replacing the star, node wedges and foot gussets (ruling 8 form).
 - [63 (d)] Rings joined by 3/4 in Sch 40 PVC pipe on hand (Sean confirmed; ASTM D1785 OD 26.67, wall 2.87) in place of the three M8 link rods.
 - [63 (e)] Joints use the printed 8020-14089 Qmod bracket (docs/reference/8020_bracket_v2_good.step) or stock 8020 brackets in place of milled blocks wherever possible; each machined part kept only with its reason. Source: research/sean/notes/2026-12-08_quinn_meeting.md.
+- [63 (f), Sean 2026-12-08] 8.6.1 close (research/sean/cr_scratch/step8.6.1_engineer_close.md): T frame crossbar 952, stem 644, whole; column foot on a printed saddle rated SF 2.40 with the N5 axial credit (1.93 moment only; the moment exists only under N5); PVC ring links two 3/4 in Sch 40 pipes per position (SF 3.07); foot moment 285.7 N m and cleat moment 266.7 N m at R 311.
 - [N3, 60 (d)] No literature review for detailed design.
 - [compaction] Batch 7: B7-2 stiffness closed, one block; B7-3 ASSEMBLY.md is the ICD authority, test_P10 rewritten to read it; B7-5 "segments". Batch 8: B8-1, B8-2 fixed on Quinn's side; B8-3 `icd.mass_target` retired.
 
