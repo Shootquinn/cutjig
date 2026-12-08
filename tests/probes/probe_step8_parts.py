@@ -34,7 +34,8 @@ PARTS85 = ("star_member_c", "star_member_ab", "node_wedge_acute", "node_wedge_ob
            "collet", "holder", "wingnut", "washer", "loadcell_box",
            "column", "tie_ring", "rail", "drill_ring", "link_rod", "top_bracket", "bottom_bracket", "stabilizer_ring", "roller_carrier",
            "anchor_block", "loadcell_carrier", "loadcell_seat", "top_guide", "descent_arm", "descent_pad", "jackscrew", "coupling_sleeve",
-           "liftmotor", "motor_keepout")
+           "liftmotor", "motor_keepout", "fastener_heads", "fastener_heads_mov")
+HEADS = ("fastener_heads", "fastener_heads_mov")      # O7: head proxies; measured against everything, never as a neighbour of a non-head
 # built ids that shadow a Quinn id of the same name (suite ALL_INST): the probe never measures the Quinn solid for these
 SHADOW = {"loadcell_box", "holder", "wingnut", "washer", "stabilizer_ring"} | {f"foot_gusset_{s}_{x}" for s in "lr" for x in "abc"} | \
          {f"{b}_{x}" for b in ("top_bracket", "bottom_bracket", "roller_carrier", "coupling_sleeve") for x in "abc"}
@@ -111,7 +112,7 @@ def concave_cyl_holes(sh):
         for t0, t1 in gq["spans"]:
             mid = gq["c"].add(_mul(gq["ax"], (t0 + t1) / 2.0))
             out.append({"d": round(2.0 * gq["r"], 4), "c": [round(mid.x, 4), round(mid.y, 4), round(mid.z, 4)],
-                        "axis": [round(gq["ax"].x, 6), round(gq["ax"].y, 6), round(gq["ax"].z, 6)]})
+                        "axis": [round(gq["ax"].x, 6), round(gq["ax"].y, 6), round(gq["ax"].z, 6)], "len": round(t1 - t0, 4)})
     return out
 
 
@@ -232,14 +233,15 @@ def main():
         bb = e["bbox"]
         md = {}
         cache = {}
+        is_head = owner[iid] in HEADS
         for oid, osh in shapes.items():
             named = oid in CLEAR.get(iid, []) or iid in CLEAR.get(oid, [])
-            if oid == iid or owner[oid] == owner[iid]:
+            if oid == iid or owner[oid] == owner[iid] or (owner[oid] in HEADS and not is_head) or (is_head and owner[oid] in HEADS):
                 continue
             if "collet" in (owner[oid], owner[iid]) and not ({owner[oid], owner[iid]} & {"stand_receiver", "holder", "motor_keepout"}):
                 continue
             gaps = {ps: box_gap(shifted(bb, bdz[iid][ps]), shifted(inst[oid]["bbox"], bdz[oid][ps])) for ps in POSES}
-            if min(gaps.values()) > NEAR and not named and owner[iid] != "motor_keepout":
+            if min(gaps.values()) > (12.0 if is_head else NEAR) and not named and owner[iid] != "motor_keepout":
                 continue
             row = {}
             for ps in POSES:
@@ -282,9 +284,29 @@ def main():
                         o2.translate(App.Vector(0, 0, rel))
                     qcache[rel] = round(sh.distToShape(o2)[0], 4)
                 row[ps] = qcache[rel]
-            if row and (min(row.values()) <= NEAR or oid in CLEAR.get(iid, []) or owner[iid] == "motor_keepout"):
+            if row and (min(row.values()) <= (12.0 if is_head else NEAR) or oid in CLEAR.get(iid, []) or owner[iid] == "motor_keepout"):
                 md[oid] = row
         e["min_dist"] = md
+        if is_head:                                   # O7: overlap volume with every neighbour at distance 0 (pose of the minimum)
+            e["seats"] = meta[owner[iid]].get("seats", {}).get(iid, [])
+            ov = {}
+            for oid, row in md.items():
+                for ps, dv in row.items():
+                    if dv > 1e-6:
+                        continue
+                    if oid in shapes:
+                        o2 = shapes[oid].copy()
+                        rel = bdz[oid][ps] - bdz[iid][ps]
+                    elif oid in qshape and qdz[oid].get(ps) is not None:
+                        o2 = qshape[oid].copy()
+                        rel = qdz[oid][ps] - bdz[iid][ps]
+                    else:
+                        continue
+                    if rel:
+                        o2.translate(App.Vector(0, 0, rel))
+                    v = sh.common(o2).Volume
+                    ov.setdefault(oid, {})[ps] = round(v, 3)
+            e["overlap_mm3"] = ov
         print("DIST %s %d ids %.1f s" % (iid, len(md), time.time() - t0), flush=True)
     # ---------------- bought mates: HGH15CA catalogue M4 holes (Quinn carriage solids; the stabilizer carriage carries one block, the upper)
     bp = g("guide.block_bolt_pattern")[0]

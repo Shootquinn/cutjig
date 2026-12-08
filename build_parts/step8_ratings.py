@@ -33,7 +33,9 @@ def ratings_86(p, g, out):
     # pad centre and column axis, column frame (MEASURED from the 8.6 build: lift_stack.POST_QUINN centroid, frame_upper tube s 260 to 320)
     pad_s, pad_t = 186.5, 90.96
     col_s, cleat_t = 290.0, 30.0
-    bolt_s = (280.0, 300.0)
+    cp = g("descent.cleat_plate")                    # vertical cleat plate 12 x 40 x 80 (O1)
+    bolt_z = [z + g("jig.datum_a_above_floor") for z in g("descent.cleat_bolt_z")]
+    plate_z0 = (bolt_z[0] + bolt_z[1]) / 2 - cp[2] / 2
     # ---- descent_pad_post_arm (one pad at N5)
     lev_arm = 270.0 - pad_s                         # arm cantilever from the cleat inboard end to the post centre
     z_arm = 40.0 * 20.0 ** 2 / 6.0                  # flat 40 (t) x 20 (z), bending in the vertical plane
@@ -60,25 +62,39 @@ def ratings_86(p, g, out):
                                    "basis": "N5 on one pad at (s %.1f, t %.2f); governing: %s; elements (N): %s; pad bolts and shims carry no N5 (bearing)"
                                             % (pad_s, pad_t, gov, {k: round(v, 0) for k, v in el.items()}),
                                    "closes": "R2-10, R2-16a, R2-16d"}
-    # ---- descent_cleat_joint (2 x M8 8.8 through the column, along t, at s 280 / 300, cleat 20 tall)
+    # ---- descent_cleat_joint (2 x M8 8.8 through the column along t at s 290, z pitch 50, vertical plate 12 x 40 x 80; O1, Designer gate 3(a))
     mc = g("descent.cleat_moment")
-    m_t = N5 * (sum(bolt_s) / 2 - pad_s) / 1000.0    # in the cleat face plane (bolt-group twist)
-    m_s = N5 * (pad_t - cleat_t) / 1000.0            # out of plane (cleat prying about its bottom edge)
-    pitch = abs(bolt_s[1] - bolt_s[0])
+    m_t = N5 * (col_s - pad_s) / 1000.0              # in the plate plane (bolt-group twist about t)
+    m_s = N5 * (pad_t - cleat_t) / 1000.0            # out of plane (plate prying about its lower edge)
+    pitch = abs(bolt_z[1] - bolt_z[0])
+    lev_top = bolt_z[1] - plate_z0                   # 65: plate lower edge to the top bolt
     def bolt_util(scale):
-        v = scale * (N5 / 2.0 + m_t * 1000.0 / pitch)          # worst bolt shear, both components along z
-        tt = scale * (m_s * 1000.0 / (2 * 10.0))               # tension, lever 10 to the pivot edge
+        v = scale * math.hypot(N5 / 2.0, m_t * 1000.0 / pitch)   # direct shear along z, twist couple along s
+        tt = scale * (m_s * 1000.0 / lev_top)                  # top bolt in tension about the lower plate edge (prying not counted)
         return math.hypot(v / (0.6 * BOLT88_FY * M8_AD), tt / (BOLT88_FY * M8_AS))
     k_b = 1.0 / bolt_util(1.0)
+    # web-to-plate weld a6 all round the 40 x 20 web on the plate face (|t| 42): same group as the arm-to-web weld, out-of-plane lever to |t| 42
+    lev_o2 = pad_t - (cleat_t + cp[0])
+    def weld_tau2(P):
+        mt = P * (col_s - pad_s)
+        th = mt * (d / 2) / j
+        tv = mt * (b / 2) / j + P / (a * 2 * (b + d))
+        to = P * lev_o2 / (a * (b * d + d * d / 3.0))
+        return math.sqrt(th ** 2 + tv ** 2 + to ** 2)
+    k_w2 = WELD_TAU / weld_tau2(1.0) / N5
     slip = 2 * 15000.0 * 0.2                                  # preload 15 kN ASSUMED, mu 0.2 ASSUMED
-    v_dem = N5 / 2.0 + m_t * 1000.0 / pitch
+    v_dem = math.hypot(N5 / 2.0, m_t * 1000.0 / pitch)
     mres = math.hypot(m_t, m_s)
-    out["descent_cleat_joint"] = {"load": mc, "capacity": round(mc * k_b, 1), "unit": "N m", "sf": round(k_b, 3),
-                                  "basis": "N5 at the pad: %.1f N m in the cleat plane (bolt pitch %.0f) and %.1f N m out of plane (resultant %.1f, load of record %.1f); "
-                                           "worst bolt shear %.0f N, tension %.0f N; M8 8.8 shank shear 0.6 x %.0f MPa on %.1f mm2, tension %.0f MPa on %.1f mm2, "
-                                           "interaction (V/Vy)^2 + (T/Ty)^2; friction grip %.0f N (2 x 15 kN preload x mu 0.2, ASSUMED) slips at %.0f percent of N5"
-                                           % (m_t, pitch, m_s, mres, mc, v_dem, m_s * 1000.0 / 20.0, BOLT88_FY, M8_AD, BOLT88_FY, M8_AS, slip,
-                                              100.0 * slip / (2 * v_dem)),
+    k_j = min(k_b, k_w2)
+    out["descent_cleat_joint"] = {"load": mc, "capacity": round(mc * k_j, 1), "unit": "N m", "sf": round(k_j, 3),
+                                  "basis": "vertical cleat plate 12 x 40 x 80, 2 x M8 8.8 at s 290, z_S %.1f / %.1f (pitch %.0f in z). N5 at the pad: %.1f N m in the plate "
+                                           "plane and %.1f N m out of plane (resultant %.1f, load of record %.1f); worst bolt shear %.0f N (direct %.0f, twist %.0f), "
+                                           "top-bolt tension %.0f N about the plate lower edge (lever %.0f, prying not counted); M8 8.8 shank shear 0.6 x %.0f MPa on "
+                                           "%.1f mm2, tension %.0f MPa on %.1f mm2, interaction (V/Vy)^2 + (T/Ty)^2: bolts sf %.2f; web-to-plate weld a6 all round "
+                                           "40 x 20 (out-of-plane lever %.2f, %.0f MPa ASSUMED): sf %.2f; friction grip %.0f N (2 x 15 kN preload x mu 0.2, ASSUMED) "
+                                           "slips at %.0f percent of N5"
+                                           % (bolt_z[0], bolt_z[1], pitch, m_t, m_s, mres, mc, v_dem, N5 / 2.0, m_t * 1000.0 / pitch, m_s * 1000.0 / lev_top,
+                                              lev_top, BOLT88_FY, M8_AD, BOLT88_FY, M8_AS, k_b, lev_o2, WELD_TAU, k_w2, slip, 100.0 * slip / (2 * v_dem)),
                                   "closes": "R2-16a, I-7"}
     # ---- column_foot (one-pad foot moment, cantilever bound without the anchor's opposing F)
     mf_t = N5 * (col_s - pad_s) / 1000.0
@@ -101,23 +117,25 @@ def ratings_86(p, g, out):
                                    "the 30-series M8 T-nut pull-out (%.0f N worst) has no vendor figure: case column_foot_tnut"
                                    % (N5, pad_s, pad_t, col_s, mf_t, mf_s, mf, govf, {k: round(v, 1) for k, v in elf.items()}, t_b),
                           "closes": "R2-16g, T-001"}
-    # ---- top_guide_stall_up (stall up per screw on the stop boss, carried by 2 x M8 through the column)
+    # ---- top_guide_stall_up (stall up per screw on the stop boss, carried by 2 x M8 from the column outer face, tapped in the bracket, crush sleeve; O2)
     fs = g("liftload.f_stall_up")
     rj = g("jackscrew.pitch_radius")
     lev = 260.0 - rj
     t_bolt = fs * lev / 15.0 / 2.0                   # pivot on the block top edge at the column face, bolts 15 below
-    # far column wall strip under the two nuts (fixed at the side walls, span 52, loads 11 from each wall, strip 30 wide)
-    p_wall = STEEL_YIELD * (30.0 * 4.0 ** 2 / 6.0) / (11.0 * 41.0 / 52.0)
-    c_wall = fs * p_wall / t_bolt
+    le = 260.0 - 225.0 - 2.0                         # engaged M8 thread in the 6061 bracket (blind s 225 to 260, 2 lead)
+    c_strip = fs * (math.pi * 8.0 * le * 0.5 * 0.6 * AL6061_YIELD) / t_bolt     # internal thread strip, shear area pi d Le 0.5, tau 0.6 fy
+    sl = g("top_guide.crush_sleeve")
+    c_slv = fs * (STEEL_YIELD * math.pi / 4.0 * (sl[0] ** 2 - sl[1] ** 2)) / t_bolt
     c_blt = fs * (BOLT88_FY * M8_AS) / t_bolt
     c_blk = AL6061_YIELD * (60.0 * 30.0 ** 2 / 6.0) / (226.0 - rj)
-    elt = {"far column wall 4 under the nut, strip 30 x 4 over span 52 (%.0f MPa ASSUMED)" % STEEL_YIELD: c_wall,
+    elt = {"M8 thread strip in the 6061 bracket, %.0f engaged (6061-T6 %.0f MPa ASSUMED, tau 0.6 fy)" % (le, AL6061_YIELD): c_strip,
+           "crush sleeve 14 / 9 compression (%.0f MPa ASSUMED)" % STEEL_YIELD: c_slv,
            "M8 8.8 tension": c_blt, "guide block 60 x 30 at the bracket root (6061-T6 %.0f MPa ASSUMED)" % AL6061_YIELD: c_blk}
     govt = min(elt, key=elt.get)
     out["top_guide_stall_up"] = {"load": fs, "capacity": round(elt[govt], 1), "unit": "N", "sf": round(elt[govt] / fs, 3),
                                  "basis": "liftload.f_stall_up up on the stop boss at r %.1f; lever %.1f to the column face; bolt tension %.0f N (pivot 15 above); "
-                                          "governing: %s; elements (N): %s; three screws 3 x %.2f = %.2f N on three guides; bolt preload into the unsleeved "
-                                          "tube (no crush sleeve) is outside this rating: finding" % (rj, lev, t_bolt, govt,
+                                          "governing: %s; elements (N): %s; three screws 3 x %.2f = %.2f N on three guides; heads on the column outer face, "
+                                          "preload through the 14 OD crush sleeve (O2)" % (rj, lev, t_bolt, govt,
                                                                                                     {k: round(v, 0) for k, v in elt.items()}, fs, 3 * fs),
                                  "closes": "G-7, R2-1"}
     # ---- bottom_bracket_one_block (lateral tip load through one HGH15CA)
@@ -144,7 +162,68 @@ def ratings_86(p, g, out):
     out["_cases_8_6"] = {"column_foot_tnut": {"worst_tension_N": round(t_b, 1), "required_pull_N": round(g("rating.sf_min") * t_b, 1),
                                               "status": "ASSUMED: 30-series M8 T-nut pull-out, no vendor figure on file; pull test with the 8.5 T-nut test"},
                          "cleat_slip": {"friction_grip_N": slip, "shear_demand_N": round(2 * v_dem, 1),
-                                        "note": "the 2-bolt cleat at pitch 20 slips into bearing below N5; pad coplanarity 0.05 is set at fitting, not held under N5"}}
+                                        "note": "the 2-bolt cleat plate (pitch 50 in z) slips into bearing below N5; re-shim the pads after any full-stall stop (8.7 inspection list)"}}
+    tie_ring_86(p, g, out)
+
+
+def tie_ring_86(p, g, out):
+    """Sean S3: flat bolted tie ring (12 S355 on 12 cap plates, 4 x M8 per column) rated against the M-8 welded box (flanges 5, webs 3, 126 x 50).
+    Loaded column: one-pad N5 moment icd.column_foot_moment at the cleat height, tube fixed at the foot; the ring restrains the top in translation
+    (the other two columns, ring in-plane taken rigid: chord EA / L about 6.6e5 N/mm against 37 N/mm per column) and in rotation (ring torsion,
+    two arcs to the other columns, taken fixed at the far end). E 200 GPa, G 77 GPa (ASSUMED steel)."""
+    E, Gs = 200000.0, 77000.0
+    D = g("jig.datum_a_above_floor")
+    z_tube0 = D + g("frame_upper.foot_plate_thickness")
+    H = g("frame_upper.top_tie_z") + D - g("frame_upper.cap_plate_thickness") - z_tube0
+    a = sum(z + D for z in g("descent.cleat_bolt_z")) / 2.0 - z_tube0
+    I = (60.0 ** 4 - 52.0 ** 4) / 12.0
+    EI = E * I
+    M = g("icd.column_foot_moment") * 1000.0
+    rm = (g("frame_upper.tie_plate_r_in") + g("frame_upper.tie_plate_r_out")) / 2.0
+    w = g("frame_upper.tie_plate_r_out") - g("frame_upper.tie_plate_r_in")
+    La = 2.0 * math.pi * rm / 3.0
+    tt = g("frame_upper.tie_ring_thickness")
+    J_flat = w * tt ** 3 / 3.0 * (1.0 - 0.63 * tt / w)
+    A_b = (w - 3.0) * (50.0 - 5.0)
+    J_box = 4.0 * A_b ** 2 / (2 * (w - 3.0) / 5.0 + 2 * 45.0 / 3.0)
+    kr = {"none": 0.0, "flat": 2 * Gs * J_flat / La, "box": 2 * Gs * J_box / La}
+    f11, f12, f22 = H ** 3 / (3 * EI), H ** 2 / (2 * EI), H / EI
+    dM, tM = M * a * (H - a / 2.0) / EI, M * a / EI
+    def kcol(k):
+        return 1.0 / (f11 - f12 ** 2 / (f22 + (1.0 / k if k else 1e30)))
+    res = {}
+    for name, k in kr.items():
+        kt = 0.0 if name == "none" else 2.0 * kcol(k)
+        # [1 + f11 kt, f12 k; f12 kt, 1 + f22 k] [delta, theta] = [dM, tM]
+        A11, A12, A21, A22 = 1 + f11 * kt, f12 * k, f12 * kt, 1 + f22 * k
+        det = A11 * A22 - A12 * A21
+        de = (dM * A22 - A12 * tM) / det
+        th = (A11 * tM - A21 * dM) / det
+        R, Mt = kt * de, k * th
+        res[name] = {"top_deflection_mm": round(de, 3), "top_rotation_mrad": round(th * 1000, 3), "top_force_N": round(R, 1),
+                     "top_moment_Nm": round(Mt / 1000.0, 2), "foot_moment_Nm": round((M - R * H - Mt) / 1000.0, 1),
+                     "rail_tilt_over_701_mm": round(abs(th) * 701.4, 3), "ring_kr_Nmm_per_rad": round(k, 0)}
+    out["_cases_8_6"]["tie_ring_compare"] = dict(res, basis="column H %.1f (foot plate top to cap), one-pad moment %.1f N m at a %.1f; ring r %.0f, arcs %.1f; "
+                                                 "J flat %.0f mm4, J box %.0f mm4 (closed section 126 x 50, t 5 / 3)" % (H, M / 1000.0, a, rm, La, J_flat, J_box))
+    # bolted joint on the cap: 4 x M8 8.8 on a 36 x 36 square, top force R plus top moment Mt of the flat case
+    rf = res["flat"]
+    F_d = abs(rf["top_force_N"]) / 4.0
+    F_m = abs(rf["top_moment_Nm"]) * 1000.0 / (4 * math.hypot(18.0, 18.0))
+    F_b = F_d + F_m
+    cap_b = 0.6 * BOLT88_FY * M8_AS
+    zw = 4.0 * (60.0 * 60.0 + 60.0 ** 2 / 3.0) * 0.7071                 # a4 fillet all round the 60 x 60 cap (throat)
+    cap_w = WELD_TAU * zw / max(abs(rf["top_moment_Nm"]) * 1000.0, 1.0) * F_b
+    el = {"M8 8.8 thread shear 0.6 x %.0f MPa on %.1f mm2 (worst bolt)" % (BOLT88_FY, M8_AS): cap_b,
+          "cap fillet a4 all round 60 x 60 (%.0f MPa ASSUMED), scaled to the worst-bolt load" % WELD_TAU: cap_w}
+    gov = min(el, key=el.get)
+    out["tie_ring_flat"] = {"load": round(F_b, 1), "capacity": round(el[gov], 1), "unit": "N", "sf": round(el[gov] / F_b, 3),
+                            "basis": "flat ring joint on the loaded column cap under the one-pad N5 moment: top force %.1f N, top moment %.2f N m (tie_ring_compare.flat); "
+                                     "worst bolt %.1f N (direct %.1f + moment %.1f); governing: %s; elements (N): %s; ring against box: top deflection %.3f / %.3f mm, "
+                                     "foot moment %.1f / %.1f N m (cantilever %.1f, the icd value of record)"
+                                     % (rf["top_force_N"], rf["top_moment_Nm"], F_b, F_d, F_m, gov, {k_: round(v, 0) for k_, v in el.items()},
+                                        rf["top_deflection_mm"], res["box"]["top_deflection_mm"], rf["foot_moment_Nm"], res["box"]["foot_moment_Nm"],
+                                        res["none"]["foot_moment_Nm"]),
+                            "closes": "S3 (Sean 2026-12-08), M-8 retired"}
 
 
 def _has(g, k):
@@ -241,14 +320,14 @@ def main():
                             "basis": "K-max core (d %.1f - 1.5) on the collet core seat ledge (collet.core_seat_width %.1f): bearing annulus "
                                      "%.1f mm2, %.2f MPa at N5; capacity at an ASSUMED core compressive strength %.1f MPa (no value on file); "
                                      "SF 2 holds for any core compressive strength >= %.2f MPa (= sf_min x N5 / annulus); the core strength stays off file; "
-                                     "grip friction over the 96 cone not credited"
+                                     "grip friction over the 32 cone not credited"
                                      % (dmin, seat_w, a, sig_c, CORE_SIGMA_C, need),
                             "closes": "G-2, N5", "required_sigma_c_MPa": round(need, 2), "bearing_land_mm": round((dmin + g("collet.grip_window_lo")) / 2.0 - (r_b_min - seat_w), 3)}
 
-    # ---------------- collet length load cases on the B collet (L 96) against the 32 Step 5 collet
-    Lb, Lo = q["L"], q["L_old"]
+    # ---------------- collet length load cases on the S1 short collet (L 32, Sean 2026-12-08) against the D5 B collet (L 96, reference)
+    Lb, Lo = 96.0, q["L"]   # Lb: D5 B reference length; Lo: built
     zf = q["floor_top"]
-    top = zf + Lb
+    top = zf + Lo
     lat = g("stabilizer.lateral_tip_load")
     core_top = zf + seat_h + max(g("core.length_capture"), g("core.length_optional"))
     M_lat = lat * (core_top - top) / 1000.0
@@ -268,7 +347,8 @@ def main():
         "lateral_100N": {"core_top_z": round(core_top, 2), "collet_top_z": round(top, 2), "moment_Nm": round(M_lat, 2),
                          "couple_N_L96": round(couple(Lb), 1), "couple_N_L32": round(couple(Lo), 1),
                          "contact_MPa_L96": round(couple(Lb) / (Lb / 3.0 * min(ds)), 3), "contact_MPa_L32": round(couple(Lo) / (Lo / 3.0 * min(ds)), 3),
-                         "note": "1000 mm core, tip load at the core top; couple over 2/3 of the grip length; contact on a band L/3 x d"}}
+                         "contact_sf_L32_on_yield_xy": round(yxy / (couple(Lo) / (Lo / 3.0 * min(ds))), 2),
+                         "note": "1000 mm core, tip load at the core top; couple over 2/3 of the grip length; contact on a band L/3 x d; built L 32 (S1), L 96 for reference"}}
     # pad joint under the same lateral case: pivot on C's top-wall edge x +-30
     M_pad = lat * (core_top - q["pad_top"]) / 1000.0
     k = M_pad * 1000.0 / (2 * (45.0 ** 2 + 15.0 ** 2))

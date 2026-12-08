@@ -21,7 +21,8 @@ def dims(p):
     q = L.quinn("start")
     D = g("jig.datum_a_above_floor")
     pitch, end = g("guide.rail_bolt_pitch"), g("guide.rail_bolt_end")
-    up0, lo0 = q["rail_a"]["bbox"][2], q["rail_low_a"]["bbox"][2]
+    up0 = q["rail_a"]["bbox"][2]
+    lo0 = q["rail_low_a"]["bbox"][5] - g("guide.rail_length_low")      # S4: one cut length; top end kept at Quinn's rail_low top z_S 953.79
     n_up = int(math.floor((g("guide.rail_length") - 2 * end) / pitch + 1e-9)) + 1
     n_lo = int(math.floor((g("guide.rail_length_low") - 2 * end) / pitch + 1e-9)) + 1
     return {
@@ -40,6 +41,8 @@ def dims(p):
         "tg": g("top_guide.column_bolts"), "tg_z": g("jackscrew.guide_bearing_z") + D,
         "m8": g("foot.m8_hole"), "rows": g("frame_upper.foot_bolt_rows"), "slot": g("frame_upper.foot_bolt_slot_x"),
         "R": g("frame_upper.radius"),
+        "cap": g("frame_upper.cap_plate_thickness"), "tie_t": g("frame_upper.tie_ring_thickness"), "tie_b": g("frame_upper.tie_bolts"),
+        "cleat_z": [z + D for z in g("descent.cleat_bolt_z")],
     }
 
 
@@ -47,7 +50,8 @@ def dims(p):
 # flange holes through the foot plate at (s 375, |t| 60) and (s 300, |t| 65)
 GUSSET_TUBE_Z = (121.05, 161.05)
 GUSSET_PLATE_ST = ((375.0, 60.0), (300.0, 65.0))
-CLEAT_S = (280.0, 300.0)          # cleat through-bolts along t (column frame s)
+CLEAT_S = 290.0                   # cleat through-bolts along t on the tube centreline (column frame s; O1, Designer gate 3(a))
+TIE_ST = [(272.0, -18.0), (272.0, 18.0), (308.0, -18.0), (308.0, 18.0)]   # S3 tie bolts, column frame
 TG_T = 15.0                       # top-guide through-bolts at t +-15
 
 
@@ -56,10 +60,12 @@ def build_column(p, x):
     w = d["wall"]
     R = d["R"]
     ly, lx = d["plate"]
-    tube = C.cut(C.box(S_IN, S_OUT, -T_HALF, T_HALF, d["z_tube0"], d["z_top"]),
-                 [C.box(S_IN + w, S_OUT - w, -T_HALF + w, T_HALF - w, d["z_tube0"] - 1, d["z_top"] + 1)])
+    zc0 = d["z_top"] - d["cap"]                                      # S3: tube shortened by the cap plate, cap welded on top
+    tube = C.cut(C.box(S_IN, S_OUT, -T_HALF, T_HALF, d["z_tube0"], zc0),
+                 [C.box(S_IN + w, S_OUT - w, -T_HALF + w, T_HALF - w, d["z_tube0"] - 1, zc0 + 1)])
+    cap = C.box(S_IN, S_OUT, -T_HALF, T_HALF, zc0 - 0.01, d["z_top"])
     plate = C.box(R - ly / 2, R + ly / 2, -lx / 2, lx / 2, d["z_foot"], d["z_tube0"])
-    body = C.fuse([tube, plate])
+    body = C.fuse([tube, plate, cap])
     tools, holes = [], []
     # rail runs, M4 tapped through the inboard wall
     for zs, tag in ((d["z_rail_up"], "rail upper"), (d["z_rail_lo"], "rail lower")):
@@ -76,13 +82,16 @@ def build_column(p, x):
         tools.append(C.tcyl(-T_HALF - 1, T_HALF + 1, R, z, d["gus_d"] / 2))
     # descent cleat: near wall 14.2 (arm side), far wall 9.0
     sa = C.SIDE_ARM[x]
-    zc = d["arm_z"] + d["arm_t"] / 2
-    for s in CLEAT_S:
-        tools.append(C.tcyl(sa * (T_HALF - w - 1), sa * (T_HALF + 1), s, zc, d["cleat"][1] / 2))
-        tools.append(C.tcyl(-sa * (T_HALF - w - 1), -sa * (T_HALF + 1), s, zc, d["cleat"][2] / 2))
-    # top guide: 2 x 9.0 along s through both walls
+    for zc in d["cleat_z"]:
+        tools.append(C.tcyl(sa * (T_HALF - w - 1), sa * (T_HALF + 1), CLEAT_S, zc, d["cleat"][1] / 2))
+        tools.append(C.tcyl(-sa * (T_HALF - w - 1), -sa * (T_HALF + 1), CLEAT_S, zc, d["cleat"][2] / 2))
+    # top guide: inboard (near) wall 14.2 for the crush sleeve, outer (far) wall 9.0; heads on the outer face (O2)
     for t in (-TG_T, TG_T):
-        tools.append(C.scyl(S_IN - 1, S_OUT + 1, t, d["tg_z"], d["tg"][1] / 2))
+        tools.append(C.scyl(S_IN - 1, S_IN + w + 1, t, d["tg_z"], d["tg"][1] / 2))
+        tools.append(C.scyl(S_OUT - w - 1, S_OUT + 1, t, d["tg_z"], d["tg"][2] / 2))
+    # cap plate: 4 x M8 tapped through (S3)
+    for s, t in TIE_ST:
+        tools.append(C.zcyl(s, t, d["tie_b"][2] / 2, zc0 - 1, d["z_top"] + 1))
     # foot plate: 8 x M8 clearance on the slot lines (+-60, +-90 about R), 4 x gusset flange holes
     for a in d["rows"]:
         for sgn in (-1, 1):
@@ -97,23 +106,13 @@ def build_column(p, x):
 def build_tie_ring(p):
     import Part
     d = dims(p)
-    z0, z1 = d["z_top"], d["z_top"] + d["box_h"]
-    outer = Part.makeCylinder(d["r_out"], z1 - z0, C.V(0, 0, z0)).cut(Part.makeCylinder(d["r_in"], z1 - z0 + 2, C.V(0, 0, z0 - 1)))
-    void = Part.makeCylinder(d["r_out"] - d["tw"], z1 - z0 - 2 * d["tf"], C.V(0, 0, z0 + d["tf"])).cut(
-        Part.makeCylinder(d["r_in"] + d["tw"], z1 - z0, C.V(0, 0, z0 - 1)))
-    ring = outer.cut(void)
-    w = d["wall"]
-    stubs = []
-    for x in "abc":   # 60 x 60 x 4 stubs over each column, welded to both flanges (frame_upper.weld_sequence)
-        st = C.cut(C.box(S_IN, S_OUT, -T_HALF, T_HALF, z0 + d["tf"], z1 - d["tf"]),
-                   [C.box(S_IN + w, S_OUT - w, -T_HALF + w, T_HALF - w, z0, z1)])
-        stubs.append(C.place(st, x))
-    ring = C.fuse([ring] + stubs)
-    vents = []
-    for th in (90.0, 210.0, 330.0):   # 3 x D6 vent holes in the bottom flange between the columns (closed welded box)
-        r = (d["r_in"] + d["r_out"]) / 2.0
-        vents.append(Part.makeCylinder(3.0, d["tf"] + 2, C.V(r * math.cos(math.radians(th)), r * math.sin(math.radians(th)), z0 - 1)))
-    return C.solid(C.cut(ring, vents))
+    z0, z1 = d["z_top"], d["z_top"] + d["tie_t"]                  # S3: flat laser-cut S355 ring on the column cap plates
+    ring = Part.makeCylinder(d["r_out"], z1 - z0, C.V(0, 0, z0)).cut(Part.makeCylinder(d["r_in"], z1 - z0 + 2, C.V(0, 0, z0 - 1)))
+    tools = []
+    for x in "abc":
+        for s, t in TIE_ST:
+            tools.append(C.place(C.zcyl(s, t, d["tie_b"][1] / 2, z0 - 1, z1 + 1), x))
+    return C.solid(C.cut(ring, tools))
 
 
 def build_rail(p, x, run):
@@ -140,20 +139,21 @@ def export(p=None):
                      "rail M4 tapped (D3.3) through the inboard wall: 12 upper (z_S %.2f + 60 k), 13 lower (z_S %.2f + 60 k)" % (d["z_rail_up"][0], d["z_rail_lo"][0]),
                      "load-cell seat 2 x M8: near wall D14.2 (spacer sleeve), far wall D9.0 at s 278, z_S %s" % d["seat_z"],
                      "foot gussets 2 x D8.5 through both side walls at s 290, z_S 121.05 / 161.05",
-                     "descent cleat 2 x M8: near wall D14.2, far wall D9.0 at s 280 / 300, z_S %.2f" % (d["arm_z"] + d["arm_t"] / 2),
-                     "top guide 2 x D9.0 through both walls along s at t +-15, z_S %.2f" % d["tg_z"],
-                     "WELD: foot plate to tube, fillet a4 all round (both faces of the joint); tube top to the tie-ring bottom flange, fillet a4 all round "
-                     "(frame_upper.weld_sequence: in the column fixture, top flange last); rails fitted after welding, seat dialled to 0.283 per run"]})
+                     "descent cleat 2 x M8: near wall D14.2 (crush sleeve), far wall D9.0 at s 290, z_S %.1f / %.1f" % tuple(d["cleat_z"]),
+                     "top guide 2 x M8 at t +-15, z_S %.2f: inboard wall D14.2 (14 OD crush sleeve s 260 to 316), outer wall D9.0, heads outside" % d["tg_z"],
+                     "cap plate 60 x 60 x 12 on the tube top, z_S %.2f to %.2f, 4 x M8 tapped (D6.8) for the flat tie ring" % (d["z_top"] - d["cap"], d["z_top"]),
+                     "WELD: foot plate to tube, fillet a4 all round (both faces of the joint); cap plate to tube top, fillet a4 all round, outside "
+                     "(frame_upper.weld_sequence); rails fitted after, seat dialled on both rail faces (s and t) to 0.283 per run"]})
     L.export_part("tie_ring", [("tie_ring", build_tie_ring(p))], {
-        "module": "build_parts/frame_upper.py", "make": "steel weldment (with the columns)", "material": "steel",
-        "features": ["box ring r 200 to 326, 50 high: flanges 5 (S355 laser-cut annuli), webs 3 (rolled strip) at r 200 to 203 and 323 to 326",
-                     "3 internal 60 x 60 x 4 stubs over the columns, welded to both flanges", "3 x D6 vent holes in the bottom flange at 90 / 210 / 330",
-                     "WELD: webs to flanges fillet a3 both sides (inside before the top flange), stubs to both flanges fillet a3, column tops to the bottom "
-                     "flange fillet a4 all round; top flange last (frame_upper.weld_sequence)"]})
+        "module": "build_parts/frame_upper.py", "make": "flat S355 ring, laser cut, bolted to the column caps (S3)", "material": "steel",
+        "features": ["flat ring r 200 to 326, 12 thick, z_S %.2f to %.2f (Sean S3, 2026-12-08)" % (d["z_top"], d["z_top"] + d["tie_t"]),
+                     "3 x 4 x D9.0 on each column cap (s 272 / 308, t +-18): M8 x 25 8.8 into the tapped cap",
+                     "2 x D8 H7 dowels per column reamed through ring and cap at fit-up (t +-18, s 290), not cut in the laser blank",
+                     "no welds (retires the box's stub and top-flange welds)"]})
     rails = [(f"rail_upper_{x}", build_rail(p, x, "upper")) for x in "abc"] + [(f"rail_lower_{x}", build_rail(p, x, "lower")) for x in "abc"]
     L.export_part("rail", rails, {
         "module": "build_parts/frame_upper.py", "make": "bought HGR15, cut", "material": "steel",
-        "features": ["HGR15 drawn as its 15 x 15 envelope", "upper runs 701.4 (12 holes), lower runs 762.8 (13 holes), cut from HGR15 1200 (two kits)",
+        "features": ["HGR15 drawn as its 15 x 15 envelope", "all six runs 701.4 (12 holes) (Sean S4), one run per HGR15 1200 rail (2 x 701.4 = 1402.8 > 1200), offcut 498.6",
                      "catalogue holes D4.5 through, counterbore D7.5 x 5.3, pitch 60, end 20 at the bottom, 21.4 / 22.8 at the cut top end",
                      "M4 x 16 ISO 4762 into the column wall taps"]})
 

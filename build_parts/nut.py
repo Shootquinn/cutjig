@@ -477,7 +477,12 @@ def step8_wingnut(p):
     z_lo = z_run + P / 2.0 + P * math.floor((z0 - P - z_run - P / 2.0) / P)
     z_end = z0 + z_pu - groove_hw(tq, tq["r_c"])
     stud = C.thread_ridge_stud([(r_in, -hw_cap), (tq["r_root"], -hw_root), (tq["r_root"], hw_root), (r_in, hw_cap)], P, z_lo, z_end)
+    import Part
+    zbed = sol.BoundBox.ZMin                                           # skirt bed face before the thread cut (nut.print_orientation)
     sol = L.one_solid(sol.cut(stud).removeSplitter())
+    if sol.BoundBox.ZMin < zbed - 1e-6:                                # trim the ridge to the skirt plane (Topologist S6, O6)
+        bb = sol.BoundBox
+        sol = L.one_solid(sol.common(Part.makeBox(bb.XLength + 2, bb.YLength + 2, bb.ZMax - zbed + 1, L.V(bb.XMin - 1, bb.YMin - 1, zbed))).removeSplitter())
     rec = {"z0": z0, "thread_groove_z_lo": z_lo, "thread_z_end": z_end, "z_top": z0 + H, "pocket_ceiling_z": z0 + z_pu + pd, "plate_underside_z": z0 + z_pu, "r_bore": rb, "r_body": rbody,
            "wing_r": span, "wing_arm": span - rbody, "pad_interference_r": q["washer_ro"] - q["nut_r_pad"]}
     return sol, rec

@@ -457,10 +457,28 @@ def place_errors(name, datums, rules, p):
     return e
 
 
-def zone_filter(holes, bbox, grow=ZONE_GROW, axes="xyz"):
-    """Holes whose centre lies in bbox grown by `grow` on the named axes (SE FIX 1)."""
-    ks = ["xyz".index(a) for a in axes]
-    return [h for h in holes if all(bbox[k] - grow <= h["c"][k] <= bbox[k + 3] + grow for k in ks)]
+def zone_filter(holes, zone, grow=ZONE_GROW, axes="xyz"):
+    """Holes whose centre lies in the zone grown by `grow` (SE FIX 1). `zone` is a world bbox list, or a Quinn solid record: a solid with a
+    col_box is tested in its own column frame (s, t from col_box, z from bbox; x, y of `axes` mean s, t), so a rotated column's box does not take
+    in the far wall (Topologist 8.6 section 4, T-069)."""
+    cb = zone.get("col_box") if isinstance(zone, dict) else None
+    bb = zone["bbox"] if isinstance(zone, dict) else zone
+    if not cb:
+        ks = ["xyz".index(a) for a in axes]
+        return [h for h in holes if all(bb[k] - grow <= h["c"][k] <= bb[k + 3] + grow for k in ks)]
+    th = math.radians(cb["theta"])
+    s0, s1 = sorted(cb["s"])
+    t0, t1 = sorted(cb["t"])
+    out = []
+    for h in holes:
+        x, y, z = h["c"]
+        s, t = x * math.cos(th) + y * math.sin(th), -x * math.sin(th) + y * math.cos(th)
+        ok = ("x" not in axes or s0 - grow <= s <= s1 + grow) and ("y" not in axes or t0 - grow <= t <= t1 + grow)
+        if "z" in axes:
+            ok = ok and bb[2] - grow <= z <= bb[5] + grow
+        if ok:
+            out.append(h)
+    return out
 
 
 def pattern_errors(name, holes, d, count, pitch=None, radius=None, points=None):
@@ -639,7 +657,7 @@ def test_W4_hole_callouts(pid, k):
             name = f"part {pid}/{i} {spec['name']}{label}"
             holes = e.get("holes", [])
             if zone:
-                holes = zone_filter(holes, q[zone]["bbox"], axes=spec.get("zone_axes", "xyz"))
+                holes = zone_filter(holes, q[zone], axes=spec.get("zone_axes", "xyz"))
             d = spec["d"](p)
             pitch = spec.get("pitch")
             pitch = pitch(p) if callable(pitch) else pitch
@@ -997,3 +1015,183 @@ def test_control_rail_hole_count_arithmetic():
     p2["guide"]["rail_bolt_end"] = {"value": 20.0, "unit": "mm", "source": "control", "status": "ASSUMED"}
     assert rail_holes(p2, "guide.rail_length") == 12      # (701.4 - 40) / 60 = 11.02 -> 12
     assert rail_holes(p2, "guide.rail_length_low") == 13  # (762.8 - 40) / 60 = 12.05 -> 13
+
+
+# ================================================================== Step 8.6 production pass (T-069 onward; step83_change_list.md section 5)
+@H.label("invariant", 4)
+def test_control_zone_filter_column_frame_drops_the_far_wall_bore():
+    """T-069 control: a gusset on column theta 150 at t +30..+80; the far-wall bore at t -28 must be dropped, the near one kept."""
+    th = math.radians(150.0)
+    def w(s, t, z):
+        return [s * math.cos(th) - t * math.sin(th), s * math.sin(th) + t * math.cos(th), z]
+    zone = {"bbox": [-400.0, -400.0, 100.0, 400.0, 400.0, 200.0], "col_box": {"col": "a", "theta": 150, "s": [260.0, 390.0], "t": [30.0, 80.0]}}
+    near, far = {"d": 8.5, "c": w(290.0, 28.0, 121.05)}, {"d": 8.5, "c": w(290.0, -28.0, 121.05)}
+    assert zone_filter([near, far], zone) == [near]
+    assert len(zone_filter([near, far], zone["bbox"])) == 2          # the world-box form takes in the far wall (the planted bad case fires)
+
+
+def _probe_inst():
+    assert PROBE.exists() and PROBE.stat().st_size > 0, f"MISSING probe {PROBE.relative_to(ROOT)}"
+    data = json.loads(PROBE.read_text(encoding="utf-8"))
+    assert data.get("sentinel") == "PROBE_OK", "MISSING PROBE_OK sentinel"
+    return data["instances"]
+
+
+def _md(inst, a, b):
+    e = inst.get(a)
+    assert e, f"{a}: MISSING probe entry"
+    row = e.get("min_dist", {}).get(b)
+    assert row, f"{a}|{b}: MISSING min_dist"
+    return row
+
+
+def stopset_errors(name, nut_top, boss_bottom, ring_gap, stand, tol=0.05):
+    """Ordered stop set (O3): the nut body top lands on the stop boss at top_stop; the ring stays >= the drawn stand - 0.1 below the boss."""
+    e = []
+    if abs(nut_top - boss_bottom) > tol:
+        e.append(f"{name}: nut top {nut_top:.2f} against boss bottom {boss_bottom:.2f} (the nut does not land first)")
+    if ring_gap < stand - 0.1:
+        e.append(f"{name}: ring to boss {ring_gap:.2f} < drawn {stand:.2f} - 0.1")
+    return e
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("x", X)
+def test_O3_ordered_stop_set_nut_lands_first(x):
+    p, inst = _load_layered(), _probe_inst()
+    stand = K("jackscrew.nut_length", p) - K("jackscrew.nut_flange_thickness", p) - K("ring.thickness", p)
+    ring_top = inst["drill_ring"]["bbox"][5] + 130.0                       # top_stop pose offset (Quinn solids_top_stop, MEASURED)
+    boss = inst[f"top_guide_{x}"]["bbox"][2]
+    gap = min(_md(inst, "drill_ring", f"top_guide_{x}").get("top_stop", 1e9), _md(inst, f"top_guide_{x}", "drill_ring").get("top_stop", 1e9))
+    fail_first(stopset_errors(f"drill_ring|top_guide_{x}", ring_top + stand, boss, gap, stand))
+
+
+@H.label("invariant", 4)
+def test_control_stopset_planted_ring_first_fires():
+    assert stopset_errors("c", 1897.39, 1897.39, 11.0, 11.0) == []
+    assert stopset_errors("c", 1896.39, 1897.39, 11.0, 11.0)              # nut short of the boss: ring would land first
+    assert stopset_errors("c", 1897.39, 1897.39, 9.0, 11.0)               # ring gap under the drawn stand
+
+
+# Topologist 8.6 section 1.5 pairs M1 to M9 (new; none relaxes an existing criterion)
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("x", X)
+def test_M1_drill_ring_to_jackscrew_running_clearance(x):
+    row = _md(_probe_inst(), "drill_ring", f"jackscrew_{x}")
+    lo = min(row.values())
+    assert lo > 0.5, f"drill_ring|jackscrew_{x}: {lo:.2f} <= 0.5 running float at {min(row, key=row.get)}"
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("x", X)
+def test_M2_drill_ring_to_top_guide_stop_set_clearance(x):
+    p = _load_layered()
+    stand = K("jackscrew.nut_length", p) - K("jackscrew.nut_flange_thickness", p) - K("ring.thickness", p)
+    row = _md(_probe_inst(), "drill_ring", f"top_guide_{x}")
+    assert min(row.values()) >= stand - 0.1, f"drill_ring|top_guide_{x}: {min(row.values()):.2f} < {stand - 0.1:.2f} at {min(row, key=row.get)}"
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("x", X)
+def test_M3_nut_body_through_the_pass_hole_and_screw_ligament(x):
+    p, inst = _load_layered(), _probe_inst()
+    th = math.radians({"a": 150.0, "b": 30.0, "c": 270.0}[x])
+    rj = K("jackscrew.pitch_radius", p)
+    ax = (rj * math.cos(th), rj * math.sin(th))
+    hs = inst["drill_ring"]["holes"]
+    ph = [h for h in hs if math.hypot(h["c"][0] - ax[0], h["c"][1] - ax[1]) < 1.0]
+    assert ph, f"drill_ring: no pass hole on the screw axis of {x}"
+    need = K("jackscrew.nut_body_od", p) + 2 * K("ring.nut_float", p)
+    assert ph[0]["d"] >= need - 0.05, f"drill_ring pass hole {x}: d {ph[0]['d']:.2f} < nut body + 2 x float {need:.2f}"
+    sc = [h for h in hs if abs(h["d"] - N("ring.nut_screw_tap_drill", p)) < 0.05 and math.hypot(h["c"][0] - ax[0], h["c"][1] - ax[1]) < 25.0]
+    assert len(sc) == 3, f"drill_ring {x}: {len(sc)} nut screws against 3"
+    lig = min(math.hypot(h["c"][0] - ax[0], h["c"][1] - ax[1]) for h in sc) - ph[0]["d"] / 2 - K("ring.nut_screw_thread_d", p) / 2
+    assert lig >= 2.5 - 0.05, f"drill_ring {x}: nut-screw ligament {lig:.2f} < 2.5"
+
+
+def _col_gap_t(a, b):
+    """t gap between two Quinn col_boxes of one column when their s ranges overlap (column frame)."""
+    (as0, as1), (bs0, bs1) = sorted(a["s"]), sorted(b["s"])
+    (at0, at1), (bt0, bt1) = sorted(a["t"]), sorted(b["t"])
+    assert min(as1, bs1) > max(as0, bs0)
+    return max(bt0 - at1, at0 - bt1)
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("x", X)
+def test_M4_top_guide_to_home_switch_no_closer_than_quinns_stop_sleeve(x):
+    """The tab and arm clear the switch by g_min (O2); the stop boss is Quinn's stop_sleeve footprint, so the part may come no closer to the
+    switch than Quinn's own stop_sleeve does, and never into it."""
+    q = quinn("start")
+    bound = min(N("layout.g_min"), _col_gap_t(q[f"stop_sleeve_{x}"]["col_box"], q[f"home_switch_{x}"]["col_box"]))
+    row = _md(_probe_inst(), f"top_guide_{x}", f"home_switch_{x}")
+    assert min(row.values()) >= bound - 0.05, f"top_guide_{x}|home_switch_{x}: {min(row.values()):.2f} < {bound:.2f} at {min(row, key=row.get)}"
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("x", X)
+def test_M5_roller_carrier_seats_the_kre32_eccentric_collar(x):
+    p, e = _load_layered(), _probe_inst().get(f"roller_carrier_{x}")
+    assert e, f"roller_carrier_{x}: MISSING probe entry"
+    d = N("stabilizer.stud_d", p)
+    hs = [h for h in e.get("holes", []) if abs(h["d"] - d) <= 0.05 and abs(h["axis"][2]) > 0.99]
+    assert len(hs) == 1, f"roller_carrier_{x}: {len(hs)} collar bores of d {d}"
+    assert hs[0].get("len", 0.0) >= 11.0 - 0.05, f"roller_carrier_{x}: collar bore {hs[0].get('len')} < KRE32-PP collar width Be 11"
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("x", X)
+def test_M6_descent_pad_heads_below_the_ring_at_capture_end(x):
+    inst = _probe_inst()
+    for j in (0, 1):
+        row = _md(inst, f"head_pad_{x}_{j}", "drill_ring")
+        assert row["capture_end"] >= 0.5 - 0.05, f"head_pad_{x}_{j}|drill_ring: {row['capture_end']:.2f} at capture_end"
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("x", X)
+def test_M7_top_bracket_heads_clear_the_jackscrew(x):
+    inst, gmin = _probe_inst(), N("layout.g_min")
+    lo = min(min(_md(inst, f"head_topbracket_{x}_{j}", f"jackscrew_{x}").values()) for j in range(4))
+    assert lo >= gmin, f"head_topbracket_{x}|jackscrew_{x}: {lo:.2f} < g_min {gmin}"
+
+
+def head_overlap_errors(iid, e, tol=0.1):
+    seats = set(e.get("seats", []))
+    return [f"{iid}|{o}: {max(v.values()):.1f} mm3 at {max(v, key=v.get)}" for o, v in e.get("overlap_mm3", {}).items()
+            if o not in seats and max(v.values()) > tol]
+
+
+HEAD_GROUPS = ("head_cleat", "nut_cleat", "head_topguide", "head_seat", "head_gusset", "nut_gusset", "head_gflange", "head_tie", "head_pad",
+               "head_topbracket", "head_botbracket", "head_ringbracket", "head_stabbracket", "head_nutscrew", "nut_rollerstud", "nut_linktop",
+               "nut_linkbot", "head_stand")
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("grp", HEAD_GROUPS)
+def test_M8_fastener_heads_clash_only_with_their_seats(grp):
+    inst = _probe_inst()
+    hs = {i: e for i, e in inst.items() if i.startswith(grp + "_")}
+    assert hs, f"{grp}: MISSING head instances in the probe"
+    errs = []
+    for i, e in sorted(hs.items()):
+        assert "overlap_mm3" in e, f"{i}: MISSING overlap record"
+        errs += head_overlap_errors(i, e)
+    fail_first(errs)
+
+
+@H.label("invariant", 4)
+def test_control_head_overlap_planted_clash_fires():
+    e = {"seats": ["descent_pad_a"], "overlap_mm3": {"descent_pad_a": {"start": 300.0}}}
+    assert head_overlap_errors("h", e) == []
+    assert head_overlap_errors("h", dict(e, overlap_mm3={"descent_pad_a": {"start": 300.0}, "drill_ring": {"capture_end": 471.2}}))
+
+
+@H.label("discriminator", 8)
+def test_M9_stabilizer_to_camera_declared_face_mount():
+    """Quinn's camera hangs on the stabilizer underside: a declared face contact (camera top = stabilizer bottom), no volume."""
+    inst, q = _probe_inst(), quinn("start")
+    sb, cb = inst["stabilizer_ring"]["bbox"], q["camera"]["bbox"]
+    assert abs(cb[5] - sb[2]) <= 0.05, f"camera top {cb[5]:.2f} against stabilizer bottom {sb[2]:.2f}"
+    row = _md(inst, "stabilizer_ring", "camera")
+    assert min(row.values()) >= 0.0

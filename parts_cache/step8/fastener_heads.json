@@ -1,0 +1,1229 @@
+{
+ "module": "build_parts/step8_heads.py",
+ "make": "bought fasteners (proxies at the standard head size)",
+ "material": "none",
+ "moves": false,
+ "seats": {
+  "head_cleat_a_0": [
+   "descent_arm_a"
+  ],
+  "nut_cleat_a_0": [
+   "column_a"
+  ],
+  "head_cleat_a_1": [
+   "descent_arm_a"
+  ],
+  "nut_cleat_a_1": [
+   "column_a"
+  ],
+  "head_topguide_a_0": [
+   "column_a"
+  ],
+  "head_topguide_a_1": [
+   "column_a"
+  ],
+  "head_seat_a_0": [
+   "column_a",
+   "loadcell_clamp_low_a",
+   "loadcell_clamp_a"
+  ],
+  "head_seat_a_1": [
+   "column_a",
+   "loadcell_clamp_low_a",
+   "loadcell_clamp_a"
+  ],
+  "head_gusset_a_0": [
+   "foot_gusset_l_a"
+  ],
+  "nut_gusset_a_0": [
+   "foot_gusset_r_a"
+  ],
+  "head_gusset_a_1": [
+   "foot_gusset_l_a"
+  ],
+  "nut_gusset_a_1": [
+   "foot_gusset_r_a"
+  ],
+  "head_gflange_a_l0": [
+   "foot_gusset_l_a"
+  ],
+  "head_gflange_a_r0": [
+   "foot_gusset_r_a"
+  ],
+  "head_gflange_a_l1": [
+   "foot_gusset_l_a"
+  ],
+  "head_gflange_a_r1": [
+   "foot_gusset_r_a"
+  ],
+  "head_tie_a_0": [
+   "tie_ring"
+  ],
+  "head_tie_a_1": [
+   "tie_ring"
+  ],
+  "head_tie_a_2": [
+   "tie_ring"
+  ],
+  "head_tie_a_3": [
+   "tie_ring"
+  ],
+  "head_pad_a_0": [
+   "descent_pad_a",
+   "descent_stop_a",
+   "descent_stop"
+  ],
+  "head_pad_a_1": [
+   "descent_pad_a",
+   "descent_stop_a",
+   "descent_stop"
+  ],
+  "head_cleat_b_0": [
+   "descent_arm_b"
+  ],
+  "nut_cleat_b_0": [
+   "column_b"
+  ],
+  "head_cleat_b_1": [
+   "descent_arm_b"
+  ],
+  "nut_cleat_b_1": [
+   "column_b"
+  ],
+  "head_topguide_b_0": [
+   "column_b"
+  ],
+  "head_topguide_b_1": [
+   "column_b"
+  ],
+  "head_seat_b_0": [
+   "column_b",
+   "loadcell_clamp_low_b",
+   "loadcell_clamp_b"
+  ],
+  "head_seat_b_1": [
+   "column_b",
+   "loadcell_clamp_low_b",
+   "loadcell_clamp_b"
+  ],
+  "head_gusset_b_0": [
+   "foot_gusset_l_b"
+  ],
+  "nut_gusset_b_0": [
+   "foot_gusset_r_b"
+  ],
+  "head_gusset_b_1": [
+   "foot_gusset_l_b"
+  ],
+  "nut_gusset_b_1": [
+   "foot_gusset_r_b"
+  ],
+  "head_gflange_b_l0": [
+   "foot_gusset_l_b"
+  ],
+  "head_gflange_b_r0": [
+   "foot_gusset_r_b"
+  ],
+  "head_gflange_b_l1": [
+   "foot_gusset_l_b"
+  ],
+  "head_gflange_b_r1": [
+   "foot_gusset_r_b"
+  ],
+  "head_tie_b_0": [
+   "tie_ring"
+  ],
+  "head_tie_b_1": [
+   "tie_ring"
+  ],
+  "head_tie_b_2": [
+   "tie_ring"
+  ],
+  "head_tie_b_3": [
+   "tie_ring"
+  ],
+  "head_pad_b_0": [
+   "descent_pad_b",
+   "descent_stop_b",
+   "descent_stop"
+  ],
+  "head_pad_b_1": [
+   "descent_pad_b",
+   "descent_stop_b",
+   "descent_stop"
+  ],
+  "head_cleat_c_0": [
+   "descent_arm_c"
+  ],
+  "nut_cleat_c_0": [
+   "column_c"
+  ],
+  "head_cleat_c_1": [
+   "descent_arm_c"
+  ],
+  "nut_cleat_c_1": [
+   "column_c"
+  ],
+  "head_topguide_c_0": [
+   "column_c"
+  ],
+  "head_topguide_c_1": [
+   "column_c"
+  ],
+  "head_seat_c_0": [
+   "column_c",
+   "loadcell_clamp_low_c",
+   "loadcell_clamp_c"
+  ],
+  "head_seat_c_1": [
+   "column_c",
+   "loadcell_clamp_low_c",
+   "loadcell_clamp_c"
+  ],
+  "head_gusset_c_0": [
+   "foot_gusset_l_c"
+  ],
+  "nut_gusset_c_0": [
+   "foot_gusset_r_c"
+  ],
+  "head_gusset_c_1": [
+   "foot_gusset_l_c"
+  ],
+  "nut_gusset_c_1": [
+   "foot_gusset_r_c"
+  ],
+  "head_gflange_c_l0": [
+   "foot_gusset_l_c"
+  ],
+  "head_gflange_c_r0": [
+   "foot_gusset_r_c"
+  ],
+  "head_gflange_c_l1": [
+   "foot_gusset_l_c"
+  ],
+  "head_gflange_c_r1": [
+   "foot_gusset_r_c"
+  ],
+  "head_tie_c_0": [
+   "tie_ring"
+  ],
+  "head_tie_c_1": [
+   "tie_ring"
+  ],
+  "head_tie_c_2": [
+   "tie_ring"
+  ],
+  "head_tie_c_3": [
+   "tie_ring"
+  ],
+  "head_pad_c_0": [
+   "descent_pad_c",
+   "descent_stop_c",
+   "descent_stop"
+  ],
+  "head_pad_c_1": [
+   "descent_pad_c",
+   "descent_stop_c",
+   "descent_stop"
+  ],
+  "head_stand_0": [
+   "stand_receiver"
+  ],
+  "head_stand_1": [
+   "stand_receiver"
+  ],
+  "head_stand_2": [
+   "stand_receiver"
+  ],
+  "head_stand_3": [
+   "stand_receiver"
+  ]
+ },
+ "features": [
+  "ISO 4762 heads dk x k, DIN 7984 M4 low heads, ISO 4032 M8 nuts as e-diameter cylinders, ISO 7379 d 5 heads, M12x1.5 thin nut, DIN 6319 stacks; 70 instances"
+ ],
+ "part": "fastener_heads",
+ "step": "output/step8/fastener_heads.step",
+ "instances": [
+  {
+   "id": "head_cleat_a_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -281.777,
+    98.449,
+    1094.0,
+    -266.518,
+    111.877,
+    1107.0
+   ]
+  },
+  {
+   "id": "nut_cleat_a_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1104.375,
+   "bbox": [
+    -242.374,
+    167.386,
+    1093.31,
+    -226.521,
+    180.465,
+    1107.69
+   ]
+  },
+  {
+   "id": "head_cleat_a_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -281.777,
+    98.449,
+    1144.0,
+    -266.518,
+    111.877,
+    1157.0
+   ]
+  },
+  {
+   "id": "nut_cleat_a_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1104.375,
+   "bbox": [
+    -242.374,
+    167.386,
+    1143.31,
+    -226.521,
+    180.465,
+    1157.69
+   ]
+  },
+  {
+   "id": "head_topguide_a_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -279.806,
+    167.361,
+    1923.05,
+    -266.378,
+    182.62,
+    1936.05
+   ]
+  },
+  {
+   "id": "head_topguide_a_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -294.806,
+    141.38,
+    1923.05,
+    -281.378,
+    156.639,
+    1936.05
+   ]
+  },
+  {
+   "id": "head_seat_a_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -231.384,
+    161.731,
+    978.49,
+    -216.126,
+    175.159,
+    991.49
+   ]
+  },
+  {
+   "id": "head_seat_a_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -231.384,
+    161.731,
+    1038.49,
+    -216.126,
+    175.159,
+    1051.49
+   ]
+  },
+  {
+   "id": "head_gusset_a_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -237.777,
+    174.659,
+    114.55,
+    -222.518,
+    188.087,
+    127.55
+   ]
+  },
+  {
+   "id": "nut_gusset_a_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1104.375,
+   "bbox": [
+    -279.774,
+    102.607,
+    113.86,
+    -263.921,
+    115.686,
+    128.24
+   ]
+  },
+  {
+   "id": "head_gusset_a_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -237.777,
+    174.659,
+    154.55,
+    -222.518,
+    188.087,
+    167.55
+   ]
+  },
+  {
+   "id": "nut_gusset_a_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1104.375,
+   "bbox": [
+    -279.774,
+    102.607,
+    153.86,
+    -263.921,
+    115.686,
+    168.24
+   ]
+  },
+  {
+   "id": "head_gflange_a_l0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -233.808,
+    199.792,
+    101.05,
+    -220.808,
+    212.792,
+    109.05
+   ]
+  },
+  {
+   "id": "head_gflange_a_r0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -298.808,
+    87.208,
+    101.05,
+    -285.808,
+    100.208,
+    109.05
+   ]
+  },
+  {
+   "id": "head_gflange_a_l1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -301.26,
+    232.962,
+    101.05,
+    -288.26,
+    245.962,
+    109.05
+   ]
+  },
+  {
+   "id": "head_gflange_a_r1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -361.26,
+    129.038,
+    101.05,
+    -348.26,
+    142.038,
+    109.05
+   ]
+  },
+  {
+   "id": "head_tie_a_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -233.059,
+    145.088,
+    2068.45,
+    -220.059,
+    158.088,
+    2076.45
+   ]
+  },
+  {
+   "id": "head_tie_a_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -251.059,
+    113.912,
+    2068.45,
+    -238.059,
+    126.912,
+    2076.45
+   ]
+  },
+  {
+   "id": "head_tie_a_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -264.236,
+    163.088,
+    2068.45,
+    -251.236,
+    176.088,
+    2076.45
+   ]
+  },
+  {
+   "id": "head_tie_a_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -282.236,
+    131.912,
+    2068.45,
+    -269.236,
+    144.912,
+    2076.45
+   ]
+  },
+  {
+   "id": "head_pad_a_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -211.299,
+    19.45,
+    1237.89,
+    -201.299,
+    29.45,
+    1243.89
+   ]
+  },
+  {
+   "id": "head_pad_a_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -212.691,
+    -0.502,
+    1237.89,
+    -202.691,
+    9.498,
+    1243.89
+   ]
+  },
+  {
+   "id": "head_cleat_b_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    266.518,
+    98.449,
+    1094.0,
+    281.777,
+    111.877,
+    1107.0
+   ]
+  },
+  {
+   "id": "nut_cleat_b_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1104.375,
+   "bbox": [
+    226.521,
+    167.386,
+    1093.31,
+    242.374,
+    180.465,
+    1107.69
+   ]
+  },
+  {
+   "id": "head_cleat_b_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    266.518,
+    98.449,
+    1144.0,
+    281.777,
+    111.877,
+    1157.0
+   ]
+  },
+  {
+   "id": "nut_cleat_b_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1104.375,
+   "bbox": [
+    226.521,
+    167.386,
+    1143.31,
+    242.374,
+    180.465,
+    1157.69
+   ]
+  },
+  {
+   "id": "head_topguide_b_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    281.378,
+    141.38,
+    1923.05,
+    294.806,
+    156.639,
+    1936.05
+   ]
+  },
+  {
+   "id": "head_topguide_b_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    266.378,
+    167.361,
+    1923.05,
+    279.806,
+    182.62,
+    1936.05
+   ]
+  },
+  {
+   "id": "head_seat_b_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    216.126,
+    161.731,
+    978.49,
+    231.384,
+    175.159,
+    991.49
+   ]
+  },
+  {
+   "id": "head_seat_b_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    216.126,
+    161.731,
+    1038.49,
+    231.384,
+    175.159,
+    1051.49
+   ]
+  },
+  {
+   "id": "head_gusset_b_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    264.518,
+    101.913,
+    114.55,
+    279.777,
+    115.341,
+    127.55
+   ]
+  },
+  {
+   "id": "nut_gusset_b_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1104.375,
+   "bbox": [
+    222.521,
+    174.314,
+    113.86,
+    238.374,
+    187.393,
+    128.24
+   ]
+  },
+  {
+   "id": "head_gusset_b_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    264.518,
+    101.913,
+    154.55,
+    279.777,
+    115.341,
+    167.55
+   ]
+  },
+  {
+   "id": "nut_gusset_b_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1104.375,
+   "bbox": [
+    222.521,
+    174.314,
+    153.86,
+    238.374,
+    187.393,
+    168.24
+   ]
+  },
+  {
+   "id": "head_gflange_b_l0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    285.808,
+    87.208,
+    101.05,
+    298.808,
+    100.208,
+    109.05
+   ]
+  },
+  {
+   "id": "head_gflange_b_r0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    220.808,
+    199.792,
+    101.05,
+    233.808,
+    212.792,
+    109.05
+   ]
+  },
+  {
+   "id": "head_gflange_b_l1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    348.26,
+    129.038,
+    101.05,
+    361.26,
+    142.038,
+    109.05
+   ]
+  },
+  {
+   "id": "head_gflange_b_r1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    288.26,
+    232.962,
+    101.05,
+    301.26,
+    245.962,
+    109.05
+   ]
+  },
+  {
+   "id": "head_tie_b_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    238.059,
+    113.912,
+    2068.45,
+    251.059,
+    126.912,
+    2076.45
+   ]
+  },
+  {
+   "id": "head_tie_b_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    220.059,
+    145.088,
+    2068.45,
+    233.059,
+    158.088,
+    2076.45
+   ]
+  },
+  {
+   "id": "head_tie_b_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    269.236,
+    131.912,
+    2068.45,
+    282.236,
+    144.912,
+    2076.45
+   ]
+  },
+  {
+   "id": "head_tie_b_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    251.236,
+    163.088,
+    2068.45,
+    264.236,
+    176.088,
+    2076.45
+   ]
+  },
+  {
+   "id": "head_pad_b_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    201.299,
+    19.45,
+    1237.89,
+    211.299,
+    29.45,
+    1243.89
+   ]
+  },
+  {
+   "id": "head_pad_b_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    202.691,
+    -0.502,
+    1237.89,
+    212.691,
+    9.498,
+    1243.89
+   ]
+  },
+  {
+   "id": "head_cleat_c_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    42.0,
+    -296.5,
+    1094.0,
+    50.0,
+    -283.5,
+    1107.0
+   ]
+  },
+  {
+   "id": "nut_cleat_c_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1104.375,
+   "bbox": [
+    -36.8,
+    -297.19,
+    1093.31,
+    -30.0,
+    -282.81,
+    1107.69
+   ]
+  },
+  {
+   "id": "head_cleat_c_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    42.0,
+    -296.5,
+    1144.0,
+    50.0,
+    -283.5,
+    1157.0
+   ]
+  },
+  {
+   "id": "nut_cleat_c_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1104.375,
+   "bbox": [
+    -36.8,
+    -297.19,
+    1143.31,
+    -30.0,
+    -282.81,
+    1157.69
+   ]
+  },
+  {
+   "id": "head_topguide_c_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -21.5,
+    -328.0,
+    1923.05,
+    -8.5,
+    -320.0,
+    1936.05
+   ]
+  },
+  {
+   "id": "head_topguide_c_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    8.5,
+    -328.0,
+    1923.05,
+    21.5,
+    -320.0,
+    1936.05
+   ]
+  },
+  {
+   "id": "head_seat_c_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    30.0,
+    -284.5,
+    978.49,
+    38.0,
+    -271.5,
+    991.49
+   ]
+  },
+  {
+   "id": "head_seat_c_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    30.0,
+    -284.5,
+    1038.49,
+    38.0,
+    -271.5,
+    1051.49
+   ]
+  },
+  {
+   "id": "head_gusset_c_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -46.0,
+    -296.5,
+    114.55,
+    -38.0,
+    -283.5,
+    127.55
+   ]
+  },
+  {
+   "id": "nut_gusset_c_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1104.375,
+   "bbox": [
+    38.0,
+    -297.19,
+    113.86,
+    44.8,
+    -282.81,
+    128.24
+   ]
+  },
+  {
+   "id": "head_gusset_c_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -46.0,
+    -296.5,
+    154.55,
+    -38.0,
+    -283.5,
+    167.55
+   ]
+  },
+  {
+   "id": "nut_gusset_c_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1104.375,
+   "bbox": [
+    38.0,
+    -297.19,
+    153.86,
+    44.8,
+    -282.81,
+    168.24
+   ]
+  },
+  {
+   "id": "head_gflange_c_l0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -71.5,
+    -306.5,
+    101.05,
+    -58.5,
+    -293.5,
+    109.05
+   ]
+  },
+  {
+   "id": "head_gflange_c_r0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    58.5,
+    -306.5,
+    101.05,
+    71.5,
+    -293.5,
+    109.05
+   ]
+  },
+  {
+   "id": "head_gflange_c_l1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -66.5,
+    -381.5,
+    101.05,
+    -53.5,
+    -368.5,
+    109.05
+   ]
+  },
+  {
+   "id": "head_gflange_c_r1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    53.5,
+    -381.5,
+    101.05,
+    66.5,
+    -368.5,
+    109.05
+   ]
+  },
+  {
+   "id": "head_tie_c_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -24.5,
+    -278.5,
+    2068.45,
+    -11.5,
+    -265.5,
+    2076.45
+   ]
+  },
+  {
+   "id": "head_tie_c_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    11.5,
+    -278.5,
+    2068.45,
+    24.5,
+    -265.5,
+    2076.45
+   ]
+  },
+  {
+   "id": "head_tie_c_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    -24.5,
+    -314.5,
+    2068.45,
+    -11.5,
+    -301.5,
+    2076.45
+   ]
+  },
+  {
+   "id": "head_tie_c_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1061.858,
+   "bbox": [
+    11.5,
+    -314.5,
+    2068.45,
+    24.5,
+    -301.5,
+    2076.45
+   ]
+  },
+  {
+   "id": "head_pad_c_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    76.975,
+    -195.885,
+    1237.89,
+    86.975,
+    -185.885,
+    1243.89
+   ]
+  },
+  {
+   "id": "head_pad_c_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    94.95,
+    -187.115,
+    1237.89,
+    104.95,
+    -177.115,
+    1243.89
+   ]
+  },
+  {
+   "id": "head_stand_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -20.0,
+    -30.0,
+    96.65,
+    -10.0,
+    -20.0,
+    102.65
+   ]
+  },
+  {
+   "id": "head_stand_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    10.0,
+    -30.0,
+    96.65,
+    20.0,
+    -20.0,
+    102.65
+   ]
+  },
+  {
+   "id": "head_stand_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -20.0,
+    20.0,
+    96.65,
+    -10.0,
+    30.0,
+    102.65
+   ]
+  },
+  {
+   "id": "head_stand_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    10.0,
+    20.0,
+    96.65,
+    20.0,
+    30.0,
+    102.65
+   ]
+  }
+ ]
+}

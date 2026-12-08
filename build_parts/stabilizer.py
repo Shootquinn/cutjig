@@ -45,8 +45,9 @@ def build_carrier(p, x):
     z0 = d["z0"] + d["t"]
     hw = d["c_w"] / 2
     pts = [(d["c_ri"], -hw), (d["c_ro"], -hw), (d["c_apex"], 0.0), (d["c_ro"], hw), (d["c_ri"], hw)]
-    body = C.poly(pts, z0, z0 + d["c_t"])
-    tools = [C.zcyl(d["stud_r"], 0.0, d["stud_d"] / 2, z0 - 1, z0 + d["c_t"] + 1)]
+    bd, bh = L.G(p, "stabilizer.carrier_boss")
+    body = C.fuse([C.poly(pts, z0, z0 + d["c_t"]), C.zcyl(d["stud_r"], 0.0, bd / 2, z0 + d["c_t"] - 0.01, z0 + d["c_t"] + bh)])   # shoulder (O5)
+    tools = [C.zcyl(d["stud_r"], 0.0, d["stud_d"] / 2, z0 - 1, z0 + d["c_t"] + bh + 1)]     # KRE32-PP eccentric collar bore D15 H7, 12 long
     for sg in (-1, 1):
         tools.append(C.zcyl(d["cs_r"], sg * d["cs_t"], 3.3 / 2, z0 - 1, z0 + d["c_t"] + 1))     # M4 tapped (shoulder screw from below)
     return C.solid(C.place(C.cut(body, tools), x))
@@ -61,7 +62,7 @@ def export(p=None):
                      "3 x 8 bottom-bracket M5 clearance D5.5 at s 133 / 151, |t| 34 / 48; washer plates under the heads on the ring top"]})
     L.export_part("roller_carrier", [(f"roller_carrier_{x}", build_carrier(p, x)) for x in "abc"], {
         "module": "build_parts/stabilizer.py", "make": "machined steel", "material": "steel", "moves": True,
-        "features": ["chevron 10 thick, r 82 to 107.3 (apex 110.3), 56 wide", "KRE32 stud hole D12 at r 92.2 (M12x1.5 thin lock nut on top)",
+        "features": ["chevron 10 thick, r 82 to 107.3 (apex 110.3), 56 wide", "KRE32-PP eccentric-collar bore D15 H7 at r 92.2 through a D26 x 2 shoulder (bore 12 >= collar Be 11); M12x1.5 nut on top, 22 N m",
                      "2 x M4 tapped (D3.3) at r 104, t +-23 for the inverted shoulder screws"]})
 
 

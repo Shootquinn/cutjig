@@ -28,7 +28,7 @@ def main():
     print("START step8_build pid=%d" % os.getpid(), flush=True)
     p = L.params()
     want = set((os.environ.get("STEP8_PARTS") or "star,base_print,stand,receiver,collet,holder,nut,washer,"
-                                                  "frame_upper,ring,ring_brackets,stabilizer,lift_stack").split(","))
+                                                  "frame_upper,ring,ring_brackets,stabilizer,lift_stack,step8_heads").split(","))
     if "star" in want:
         load("star").export(p)
     if "base_print" in want:
@@ -70,7 +70,7 @@ def main():
         sol, rec = m.step8_washer(p)
         L.export_part("washer", [("washer", sol)], {
             "module": "build_parts/washer.py", "make": "cut PTFE sheet", "material": "ptfe", "record": rec, "features": ["ring", "tab notch"]})
-    for m86 in ("frame_upper", "ring", "ring_brackets", "stabilizer", "lift_stack"):   # Step 8.6 package
+    for m86 in ("frame_upper", "ring", "ring_brackets", "stabilizer", "lift_stack", "step8_heads"):   # Step 8.6 package; heads O7
         if m86 in want:
             load(m86).export(p)
     print("STEP8_BUILD_OK %.1f s" % (time.time() - t0), flush=True)

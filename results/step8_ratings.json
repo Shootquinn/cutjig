@@ -4,7 +4,7 @@
   "capacity": 7000.7,
   "unit": "N",
   "sf": 3.778,
-  "basis": "N5 down the stand path in compression; governing: collet ledge shear, d 90.0 (root cylinder 700.1 mm2 at 0.5 x printed.yield_z); elements (N): {'collet ledge shear, d 90.0 (root cylinder 700.1 mm2 at 0.5 x printed.yield_z)': 7001.0, 'collet base bearing on the stand floor, d 105.0 (10406 mm2 at printed.yield_z)': 208114.0, 'plinth wall at the drain pockets (19415 mm2 at printed.yield_z)': 388295.0, 'pad on the C top wall (5280 mm2 at 110 MPa, ASSUMED 6063-T5)': 580800.0}; the 4 x M6 pad joint carries no N5 (bearing joint), see case pad_joint_lateral",
+  "basis": "N5 down the stand path in compression; governing: collet ledge shear, d 90.0 (root cylinder 700.1 mm2 at 0.5 x printed.yield_z); elements (N): {'collet ledge shear, d 90.0 (root cylinder 700.1 mm2 at 0.5 x printed.yield_z)': 7001.0, 'collet base bearing on the stand floor, d 105.0 (5534 mm2 at printed.yield_z)': 110683.0, 'plinth wall at the drain pockets (13845 mm2 at printed.yield_z)': 276899.0, 'pad on the C top wall (5280 mm2 at 110 MPa, ASSUMED 6063-T5)': 580800.0}; the 4 x M6 pad joint carries no N5 (bearing joint), see case pad_joint_lateral",
   "closes": "R2-13, G-1, T-030, T-038"
  },
  "node_wedge_n5": {
@@ -20,7 +20,7 @@
   "capacity": 8411.7,
   "unit": "N",
   "sf": 4.54,
-  "basis": "K-max core (d 90.0 - 1.5) on the collet core seat ledge (collet.core_seat_width 5.0): bearing annulus 841.2 mm2, 2.20 MPa at N5; capacity at an ASSUMED core compressive strength 10.0 MPa (no value on file); SF 2 holds for any core compressive strength >= 4.41 MPa (= sf_min x N5 / annulus); the core strength stays off file; grip friction over the 96 cone not credited",
+  "basis": "K-max core (d 90.0 - 1.5) on the collet core seat ledge (collet.core_seat_width 5.0): bearing annulus 841.2 mm2, 2.20 MPa at N5; capacity at an ASSUMED core compressive strength 10.0 MPa (no value on file); SF 2 holds for any core compressive strength >= 4.41 MPa (= sf_min x N5 / annulus); the core strength stays off file; grip friction over the 32 cone not credited",
   "closes": "G-2, N5",
   "required_sigma_c_MPa": 4.41,
   "bearing_land_mm": 3.25
@@ -33,19 +33,20 @@
     "grip_pressure_MPa_L32": 0.0982,
     "mu": 0.25,
     "d": 90.0,
-    "collet_key_force_N": 124.4,
-    "collet_key_bearing_MPa": 7.15,
-    "collet_key_sf_on_yield_xy": 6.29
+    "collet_key_force_N": 144.7,
+    "collet_key_bearing_MPa": 8.32,
+    "collet_key_sf_on_yield_xy": 5.41
    },
    "lateral_100N": {
     "core_top_z": 1111.55,
-    "collet_top_z": 205.05,
-    "moment_Nm": 90.65,
-    "couple_N_L96": 1416.4,
-    "couple_N_L32": 4249.2,
-    "contact_MPa_L96": 0.492,
-    "contact_MPa_L32": 4.426,
-    "note": "1000 mm core, tip load at the core top; couple over 2/3 of the grip length; contact on a band L/3 x d"
+    "collet_top_z": 141.05,
+    "moment_Nm": 97.05,
+    "couple_N_L96": 1516.4,
+    "couple_N_L32": 4549.2,
+    "contact_MPa_L96": 0.527,
+    "contact_MPa_L32": 4.739,
+    "contact_sf_L32_on_yield_xy": 9.5,
+    "note": "1000 mm core, tip load at the core top; couple over 2/3 of the grip length; contact on a band L/3 x d; built L 32 (S1), L 96 for reference"
    }
   },
   "pad_joint_lateral": {
@@ -68,10 +69,10 @@
  },
  "descent_cleat_joint": {
   "load": 233.9,
-  "capacity": 392.8,
+  "capacity": 800.4,
   "unit": "N m",
-  "sf": 1.68,
-  "basis": "N5 at the pad: 191.8 N m in the cleat plane (bolt pitch 20) and 113.0 N m out of plane (resultant 222.6, load of record 233.9); worst bolt shear 10515 N, tension 5648 N; M8 8.8 shank shear 0.6 x 640 MPa on 50.3 mm2, tension 640 MPa on 36.6 mm2, interaction (V/Vy)^2 + (T/Ty)^2; friction grip 6000 N (2 x 15 kN preload x mu 0.2, ASSUMED) slips at 29 percent of N5",
+  "sf": 3.422,
+  "basis": "vertical cleat plate 12 x 40 x 80, 2 x M8 8.8 at s 290, z_S 1100.5 / 1150.5 (pitch 50 in z). N5 at the pad: 191.8 N m in the plate plane and 113.0 N m out of plane (resultant 222.6, load of record 233.9); worst bolt shear 3946 N (direct 926, twist 3836), top-bolt tension 1738 N about the plate lower edge (lever 65, prying not counted); M8 8.8 shank shear 0.6 x 640 MPa on 50.3 mm2, tension 640 MPa on 36.6 mm2, interaction (V/Vy)^2 + (T/Ty)^2: bolts sf 4.60; web-to-plate weld a6 all round 40 x 20 (out-of-plane lever 48.96, 94 MPa ASSUMED): sf 3.42; friction grip 6000 N (2 x 15 kN preload x mu 0.2, ASSUMED) slips at 76 percent of N5",
   "closes": "R2-16a, I-7"
  },
  "column_foot": {
@@ -84,10 +85,10 @@
  },
  "top_guide_stall_up": {
   "load": 402.61,
-  "capacity": 1182.3,
+  "capacity": 11577.5,
   "unit": "N",
-  "sf": 2.937,
-  "basis": "liftload.f_stall_up up on the stop boss at r 205.0; lever 55.0 to the column face; bolt tension 738 N (pivot 15 above); governing: far column wall 4 under the nut, strip 30 x 4 over span 52 (235 MPa ASSUMED); elements (N): {'far column wall 4 under the nut, strip 30 x 4 over span 52 (235 MPa ASSUMED)': 1182.0, 'M8 8.8 tension': 12777.0, 'guide block 60 x 30 at the bracket root (6061-T6 240 MPa ASSUMED)': 102857.0}; three screws 3 x 402.61 = 1207.83 N on three guides; bolt preload into the unsleeved tube (no crush sleeve) is outside this rating: finding",
+  "sf": 28.756,
+  "basis": "liftload.f_stall_up up on the stop boss at r 205.0; lever 55.0 to the column face; bolt tension 738 N (pivot 15 above); governing: crush sleeve 14 / 9 compression (235 MPa ASSUMED); elements (N): {'M8 thread strip in the 6061 bracket, 33 engaged (6061-T6 240 MPa ASSUMED, tau 0.6 fy)': 32572.0, 'crush sleeve 14 / 9 compression (235 MPa ASSUMED)': 11577.0, 'M8 8.8 tension': 12777.0, 'guide block 60 x 30 at the bracket root (6061-T6 240 MPa ASSUMED)': 102857.0}; three screws 3 x 402.61 = 1207.83 N on three guides; heads on the column outer face, preload through the 14 OD crush sleeve (O2)",
   "closes": "G-7, R2-1"
  },
  "bottom_bracket_one_block": {
@@ -106,8 +107,46 @@
   },
   "cleat_slip": {
    "friction_grip_N": 6000.0,
-   "shear_demand_N": 21030.4,
-   "note": "the 2-bolt cleat at pitch 20 slips into bearing below N5; pad coplanarity 0.05 is set at fitting, not held under N5"
+   "shear_demand_N": 7891.6,
+   "note": "the 2-bolt cleat plate (pitch 50 in z) slips into bearing below N5; re-shim the pads after any full-stall stop (8.7 inspection list)"
+  },
+  "tie_ring_compare": {
+   "none": {
+    "top_deflection_mm": 4.029,
+    "top_rotation_mrad": 2.805,
+    "top_force_N": 0.0,
+    "top_moment_Nm": 0.0,
+    "foot_moment_Nm": 255.3,
+    "rail_tilt_over_701_mm": 1.968,
+    "ring_kr_Nmm_per_rad": 0.0
+   },
+   "flat": {
+    "top_deflection_mm": 1.084,
+    "top_rotation_mrad": 0.495,
+    "top_force_N": 104.3,
+    "top_moment_Nm": 9.44,
+    "foot_moment_Nm": 42.1,
+    "rail_tilt_over_701_mm": 0.347,
+    "ring_kr_Nmm_per_rad": 19073362.0
+   },
+   "box": {
+    "top_deflection_mm": 0.521,
+    "top_rotation_mrad": 0.034,
+    "top_force_N": 121.5,
+    "top_moment_Nm": 14.9,
+    "foot_moment_Nm": 3.1,
+    "rail_tilt_over_701_mm": 0.024,
+    "ring_kr_Nmm_per_rad": 432589943.0
+   },
+   "basis": "column H 1953.4 (foot plate top to cap), one-pad moment 255.3 N m at a 1034.5; ring r 263, arcs 550.8; J flat 68221 mm4, J box 1547284 mm4 (closed section 126 x 50, t 5 / 3)"
   }
+ },
+ "tie_ring_flat": {
+  "load": 118.8,
+  "capacity": 14054.4,
+  "unit": "N",
+  "sf": 118.318,
+  "basis": "flat ring joint on the loaded column cap under the one-pad N5 moment: top force 104.3 N, top moment 9.44 N m (tie_ring_compare.flat); worst bolt 118.8 N (direct 26.1 + moment 92.7); governing: M8 8.8 thread shear 0.6 x 640 MPa on 36.6 mm2 (worst bolt); elements (N): {'M8 8.8 thread shear 0.6 x 640 MPa on 36.6 mm2 (worst bolt)': 14054.0, 'cap fillet a4 all round 60 x 60 (94 MPa ASSUMED), scaled to the worst-bolt load': 16058.0}; ring against box: top deflection 1.084 / 0.521 mm, foot moment 42.1 / 3.1 N m (cantilever 255.3, the icd value of record)",
+  "closes": "S3 (Sean 2026-12-08), M-8 retired"
  }
 }

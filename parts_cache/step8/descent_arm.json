@@ -3,11 +3,11 @@
  "make": "steel flat weldment (arm, cleat, post), bolted to the column",
  "material": "steel",
  "features": [
-  "flat 40 x 20: cleat s 270 to 310 on the column face, arm along the radial at |t| 70.96 to 110.96 from s 310 to 173.76",
+  "vertical cleat plate 12 x 40 x 80 (|t| 30 to 42, s 270 to 310, z_S 1085.5 to 1165.5), web 40 x 20 to the arm; arm along the radial at |t| 70.96 to 110.96 from s 310 to 173.76",
   "post 40 x 15 x 96.86 at the pad azimuth (176 / 4 / 296), top z_S 1232.39",
-  "2 x D9.0 through cleat and arm along t at s 280 / 300 (M8 x 150 8.8 through the column, sleeve in the near wall)",
+  "2 x D9.0 through the cleat plate along t at s 290, z_S 1100.5 / 1150.5 (M8 x 90 8.8 through the column, crush sleeve in the near wall)",
   "post top 2 x M6 tapped (D5.0) 12 deep for the pad",
-  "WELD: arm to cleat, fillet a6 both sides, top and bottom; post to arm, fillet a6 all round"
+  "WELD: web to plate and arm to web, fillet a6 all round; post to arm, fillet a6 all round"
  ],
  "part": "descent_arm",
  "step": "output/step8/descent_arm.step",
@@ -16,11 +16,11 @@
    "id": "descent_arm_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 190072.407,
+   "volume_mm3": 227646.498,
    "bbox": [
     -323.948,
     -9.214,
-    1115.53,
+    1085.5,
     -185.711,
     129.019,
     1232.39
@@ -30,11 +30,11 @@
    "id": "descent_arm_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 190072.407,
+   "volume_mm3": 227646.498,
    "bbox": [
     185.711,
     -9.214,
-    1115.53,
+    1085.5,
     323.948,
     129.019,
     1232.39
@@ -44,11 +44,11 @@
    "id": "descent_arm_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 190072.407,
+   "volume_mm3": 227646.498,
    "bbox": [
     30.0,
     -310.0,
-    1115.53,
+    1085.5,
     112.23,
     -170.99,
     1232.39

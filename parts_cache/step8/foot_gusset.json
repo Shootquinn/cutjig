@@ -18,7 +18,7 @@
      0,
      0
     ],
-    90.0
+    -90.0
    ]
   ],
   "foot_gusset_r_a": [
@@ -36,7 +36,7 @@
      0,
      0
     ],
-    -90.0
+    90.0
    ]
   ],
   "foot_gusset_l_b": [
@@ -54,7 +54,7 @@
      0,
      0
     ],
-    90.0
+    -90.0
    ]
   ],
   "foot_gusset_r_b": [
@@ -72,7 +72,7 @@
      0,
      0
     ],
-    -90.0
+    90.0
    ]
   ],
   "foot_gusset_l_c": [
@@ -90,7 +90,7 @@
      0,
      0
     ],
-    90.0
+    -90.0
    ]
   ],
   "foot_gusset_r_c": [
@@ -108,7 +108,7 @@
      0,
      0
     ],
-    -90.0
+    90.0
    ]
   ]
  },
@@ -450,7 +450,7 @@
    "id": "foot_gusset_l_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 141210.379,
+   "volume_mm3": 138870.379,
    "bbox": [
     -322.75,
     155.981,
@@ -464,7 +464,7 @@
    "id": "foot_gusset_r_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 141210.379,
+   "volume_mm3": 138870.379,
    "bbox": [
     -377.75,
     60.718,
@@ -478,7 +478,7 @@
    "id": "foot_gusset_l_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 141210.379,
+   "volume_mm3": 138870.379,
    "bbox": [
     240.167,
     60.718,
@@ -492,7 +492,7 @@
    "id": "foot_gusset_r_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 141210.379,
+   "volume_mm3": 138870.379,
    "bbox": [
     185.167,
     155.981,
@@ -506,7 +506,7 @@
    "id": "foot_gusset_l_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 141210.379,
+   "volume_mm3": 138870.379,
    "bbox": [
     -80.0,
     -390.0,
@@ -520,7 +520,7 @@
    "id": "foot_gusset_r_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 141210.379,
+   "volume_mm3": 138870.379,
    "bbox": [
     30.0,
     -390.0,

@@ -4,7 +4,7 @@
  "material": "steel",
  "features": [
   "40 x 15 x 12, top face z_S 1244.39",
-  "2 x D6.6 (M6 into the post)",
+  "2 x D6.6 (M6 into the post), counterbored D11 x 6.5: heads 0.5 below the contact face",
   "shims from descent.shim_set under the pad, faces coplanar to 0.05"
  ],
  "part": "descent_pad",
@@ -14,7 +14,7 @@
    "id": "descent_pad_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 6378.9,
+   "volume_mm3": 5588.224,
    "bbox": [
     -215.871,
     -6.001,
@@ -28,7 +28,7 @@
    "id": "descent_pad_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 6378.9,
+   "volume_mm3": 5588.224,
    "bbox": [
     198.122,
     -6.001,
@@ -42,7 +42,7 @@
    "id": "descent_pad_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 6378.9,
+   "volume_mm3": 5588.224,
    "bbox": [
     69.7,
     -202.01,

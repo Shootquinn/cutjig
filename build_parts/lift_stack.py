@@ -108,22 +108,25 @@ def build_top_guide(p, x):
     q = d["q"]
     rj = d["rj"]
     gz0, gz1 = q["guide_a"]["bbox"][2], q["guide_a"]["bbox"][5]      # 1914.55 to 1944.55
-    sz0 = q["stop_sleeve_a"]["bbox"][2]                              # 1895.39: stop face (the nut body top at top_stop)
+    sz0 = g("top_guide.stop_face_z") + d["D"]                        # 1897.39: stop face = declared nut top at top_stop (O3, Loftsman F2 rule)
     zb = g("jackscrew.guide_bearing_z") + d["D"]                     # 1929.55
     bw, bod = g("jackscrew.guide_bearing_width"), g("jackscrew.guide_bearing_od")
     sw = C.SIDE_SWITCH[x]
+    tab = g("top_guide.switch_tab")
     blk = C.fuse([C.zcyl(rj, 0, 21.0, gz0, gz1), C.box(rj, 260.0, -21.0, 21.0, gz0, gz1), C.box(226.0, 260.0, -30.0, 30.0, gz0, gz1),
                   C.zcyl(rj, 0, g("jackscrew.stop_sleeve_od") / 2, sz0, gz0 + 0.5),
-                  C.tbox(190.0, 226.0, sw, 21.0 - 0.5, 40.0, gz0, gz0 + 8.0),                       # switch arm under the block side
-                  C.tbox(190.0, 206.0, sw, 37.0, 40.0, gz0 - 13.0, gz0 + 0.5)])                     # home-switch tab, 3 thick
+                  C.tbox(217.0, 226.0, sw, 21.0 - 0.5, tab[1], gz0, gz0 + 8.0),                     # switch arm, s >= 217: 10.3 clear of the switch (s <= 206.7)
+                  C.tbox(190.0, 226.0, sw, tab[0], tab[1], gz0 - 13.0, gz0 + 8.0)])                 # home-switch tab, 3 thick, |t| 53 to 56 (O2, R1)
     tools = [C.zcyl(rj, 0, g("jackscrew.stop_plate_bore") / 2, sz0 - 1, zb - bw / 2 + 0.01),
              C.zcyl(rj, 0, bod / 2, zb - bw / 2, zb + bw / 2),
              C.zcyl(rj, 0, bod / 2 + 1.0, zb + bw / 2 - 0.01, gz1 + 1)]                              # D28 relief above the D26 seat
     cb = g("top_guide.column_bolts")
-    for t in (-15.0, 15.0):
-        tools.append(C.scyl(225.0, 261.0, t, zb, cb[2] / 2))
-    for s in (192.0, 202.0):                    # 2 x M2.5 tapped (D2.05) for the switch body, along t
-        tools.append(C.tcyl(sw * 36.0, sw * 41.0, s, gz0 - 6.5, 2.05 / 2))
+    for t in (-15.0, 15.0):                     # M8 tapped blind (D6.8) from the column face, heads on the column outer face (O2, R5)
+        tools.append(C.scyl(225.0, 261.0, t, zb, g("top_guide.bolt_tap_drill") / 2))
+    for s in (197.0, 207.0):                    # 2 x M2.5 vertical slots 10 long (2.7 wide) for the switch on 10 standoffs, set at fit-up (O2, F4)
+        zc = gz0 - 6.5 + 2.0
+        tools += [C.tcyl(sw * (tab[0] - 1), sw * (tab[1] + 1), s, zc - 5.0, 1.35), C.tcyl(sw * (tab[0] - 1), sw * (tab[1] + 1), s, zc + 5.0, 1.35),
+                  C.tbox(s - 1.35, s + 1.35, sw, tab[0] - 1, tab[1] + 1, zc - 5.0, zc + 5.0)]
     return C.solid(C.place(C.cut(blk, tools), x))
 
 
@@ -140,12 +143,16 @@ def build_descent_arm(p, x):
     z1 = z0 + g("frame_upper.descent_arm_thickness")
     q = d["q"]
     zp1 = q["descent_stop_post_c"]["bbox"][5]                        # post top 1232.39
-    cleat = C.tbox(270.0, 310.0, sa, 30.0, 70.96, z0, z1)
+    cp = g("descent.cleat_plate")
+    zcb = [z + d["D"] for z in g("descent.cleat_bolt_z")]
+    zp0 = (zcb[0] + zcb[1]) / 2 - cp[2] / 2                          # plate z_S 1085.5 to 1165.5
+    plate = C.tbox(270.0, 310.0, sa, 30.0, 30.0 + cp[0], zp0, zp0 + cp[2])     # vertical cleat plate 12 x 40 x 80 on the column face (O1)
+    cleat = C.fuse([plate, C.tbox(270.0, 310.0, sa, 30.0 + cp[0] - 0.5, 70.96, z0, z1)])   # web joining the plate to the arm
     arm = C.tbox(173.76, 310.0, sa, 70.96 - 0.5, 110.96, z0, z1)
     post = C.poly(post_pts(x), z1 - 0.5, zp1)
     body = C.fuse([cleat, arm, post])
     cb = g("descent.cleat_bolts")
-    tools = [C.tcyl(sa * 29.0, sa * 112.0, s, (z0 + z1) / 2, cb[2] / 2) for s in (280.0, 300.0)]
+    tools = [C.tcyl(sa * 29.0, sa * (31.0 + cp[0]), 290.0, z, cb[2] / 2) for z in zcb]
     for (s, t) in pad_bolt_pts(x):
         tools.append(C.zcyl(s, t, 5.0 / 2, zp1 - 12.0, zp1 + 1))     # M6 tapped 12 in the post top
     return C.solid(C.place(C.cut(body, tools), x))
@@ -165,7 +172,9 @@ def build_pad(p, x):
     q = dims(p)["q"]
     z0, z1 = q["descent_stop_c"]["bbox"][2], q["descent_stop_c"]["bbox"][5]
     pad = C.poly(post_pts(x), z0, z1)
+    cbd, cbh = g("descent.pad_cbore")
     tools = [C.zcyl(s, t, g("descent.pad_bolts")[1] / 2, z0 - 1, z1 + 1) for s, t in pad_bolt_pts(x)]
+    tools += [C.zcyl(s, t, cbd / 2, z1 - cbh, z1 + 1) for s, t in pad_bolt_pts(x)]      # head counterbore D11 x 6.5 (O5, R3)
     return C.solid(C.place(C.cut(pad, tools), x))
 
 
@@ -242,19 +251,19 @@ def export(p=None):
         "module": "build_parts/lift_stack.py", "make": "machined 6061", "material": "aluminium",
         "features": ["M-4 one body: guide block r 21 and column bracket s 226 to 260 (|t| 30), z_S 1914.55 to 1944.55",
                      "6000-2RS seat D26 x 8, mid-plane z_S 1929.55; D28 relief above; D18 through below",
-                     "stop boss D50 to z_S 1895.39: the nut body top lands on it at top_stop (nut housing VOID under M-3)",
-                     "2 x D9 radial through-bolt holes at t +-15 (M8 through both column walls, nuts outside)",
-                     "home-switch tab 3 thick on the switch side with 2 x M2.5 tapped (D2.05)"]})
+                     "stop boss D50 to z_S 1897.39 (top_guide.stop_face_z): the Dold EBFM14x3 body top lands on it at top_stop; ring to boss 11.0",
+                     "2 x M8 tapped (D6.8) blind s 225 to 260 at t +-15: heads on the column outer face, 14 OD crush sleeve in the column",
+                     "home-switch tab 3 thick at |t| 53 to 56 (switch side), 2 x M2.5 vertical slots 10 long on 10 standoffs; trip on the top-bracket washer plate"]})
     L.export_part("descent_arm", [(f"descent_arm_{x}", build_descent_arm(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "steel flat weldment (arm, cleat, post), bolted to the column", "material": "steel",
-        "features": ["flat 40 x 20: cleat s 270 to 310 on the column face, arm along the radial at |t| 70.96 to 110.96 from s 310 to 173.76",
+        "features": ["vertical cleat plate 12 x 40 x 80 (|t| 30 to 42, s 270 to 310, z_S 1085.5 to 1165.5), web 40 x 20 to the arm; arm along the radial at |t| 70.96 to 110.96 from s 310 to 173.76",
                      "post 40 x 15 x 96.86 at the pad azimuth (176 / 4 / 296), top z_S 1232.39",
-                     "2 x D9.0 through cleat and arm along t at s 280 / 300 (M8 x 150 8.8 through the column, sleeve in the near wall)",
+                     "2 x D9.0 through the cleat plate along t at s 290, z_S 1100.5 / 1150.5 (M8 x 90 8.8 through the column, crush sleeve in the near wall)",
                      "post top 2 x M6 tapped (D5.0) 12 deep for the pad",
-                     "WELD: arm to cleat, fillet a6 both sides, top and bottom; post to arm, fillet a6 all round"]})
+                     "WELD: web to plate and arm to web, fillet a6 all round; post to arm, fillet a6 all round"]})
     L.export_part("descent_pad", [(f"descent_pad_{x}", build_pad(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "machined steel", "material": "steel",
-        "features": ["40 x 15 x 12, top face z_S 1244.39", "2 x D6.6 (M6 into the post)", "shims from descent.shim_set under the pad, faces coplanar to 0.05"]})
+        "features": ["40 x 15 x 12, top face z_S 1244.39", "2 x D6.6 (M6 into the post), counterbored D11 x 6.5: heads 0.5 below the contact face", "shims from descent.shim_set under the pad, faces coplanar to 0.05"]})
     L.export_part("jackscrew", [(f"jackscrew_{x}", build_screw(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "bought Tr14x3 bar, ends turned", "material": "steel",
         "features": ["bar 831.56: D8 x 11 into the coupling, D10 journal through the anchor pair (locknut M10x0.75), Tr14x3 drawn as its D14 major "

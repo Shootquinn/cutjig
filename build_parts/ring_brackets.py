@@ -20,7 +20,7 @@ BOX_DROP = 47.0         # torsion-box top lowered from Quinn's 899.99 (D1 37.0 +
 
 def print_rot(x):
     """jig frame -> print bed: rotate the column azimuth to +x, then s (+x) onto printer Z (flange face down)."""
-    return [[[0, 0, 1], -C.COL[x]], [[0, 1, 0], -90.0]]
+    return [[[0, 0, 1], -C.COL[x]], [[0, 1, 0], 90.0]]   # +90: s (+x) to -Z, the flange face (s max) on the bed (O6)
 
 
 PRINT_PLACEMENT = {f"{b}_{x}": print_rot(x) for b in ("top_bracket", "bottom_bracket") for x in "abc"}

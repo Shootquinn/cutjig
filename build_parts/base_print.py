@@ -170,6 +170,10 @@ def gusset_local(p):
     for s, w in GUSSET_HOLES_H:
         tools.append(L.cyl(L.V(s, w, -1.0), L.V(0, 0, 1), d8 / 2.0, GH + 2.0))
         holes.append(("z", s, w, GH / 2.0))
+    ch = g("base.foot_gusset_inner_chamfer")              # 6 x 45 along the inner corner (w 0, z 0): clears the a4 foot weld bead (leg 5.66), O5 / R4
+    tri = L.prism([(-1.0, -1.0), (ch + 1.0, -1.0), (-1.0, ch + 1.0)], s0 - 1.0, s1 + 1.0)
+    tri.Placement = App.Placement(App.Vector(0, 0, 0), App.Rotation(App.Vector(1, 1, 1), 120))   # x->y (w), y->z, z->x (s)
+    tools.append(tri.copy())
     return L.one_solid(L.cut(body, tools)), holes, (s0, s1, t0, t1, H, d8)
 
 
@@ -210,8 +214,8 @@ def build_gussets(p):
 
 
 def print_rot_gusset(theta, sg):
-    """Web face on the bed: rotate about z by -theta (s -> x), then about x by -sg 90 (w -> printer Z)."""
-    return [([0, 0, 1], -theta), ([1, 0, 0], -sg * 90.0)]
+    """Web face on the bed: rotate about z by -theta (s -> x), then about x by +sg 90 (the web face, w 0, to the bed; O6)."""
+    return [([0, 0, 1], -theta), ([1, 0, 0], sg * 90.0)]
 
 
 PRINT_PLACEMENT = {"node_wedge_acute": [], "node_wedge_obtuse": [],     # side face on the bed: the 60 height is already printer Z

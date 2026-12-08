@@ -5,9 +5,9 @@
  "features": [
   "M-4 one body: guide block r 21 and column bracket s 226 to 260 (|t| 30), z_S 1914.55 to 1944.55",
   "6000-2RS seat D26 x 8, mid-plane z_S 1929.55; D28 relief above; D18 through below",
-  "stop boss D50 to z_S 1895.39: the nut body top lands on it at top_stop (nut housing VOID under M-3)",
-  "2 x D9 radial through-bolt holes at t +-15 (M8 through both column walls, nuts outside)",
-  "home-switch tab 3 thick on the switch side with 2 x M2.5 tapped (D2.05)"
+  "stop boss D50 to z_S 1897.39 (top_guide.stop_face_z): the Dold EBFM14x3 body top lands on it at top_stop; ring to boss 11.0",
+  "2 x M8 tapped (D6.8) blind s 225 to 260 at t +-15: heads on the column outer face, 14 OD crush sleeve in the column",
+  "home-switch tab 3 thick at |t| 53 to 56 (switch side), 2 x M2.5 vertical slots 10 long on 10 standoffs; trip on the top-bracket washer plate"
  ],
  "part": "top_guide",
  "step": "output/step8/top_guide.step",
@@ -16,13 +16,13 @@
    "id": "top_guide_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 129178.468,
+   "volume_mm3": 125962.217,
    "bbox": [
     -240.167,
     77.5,
-    1895.39,
-    -144.545,
-    155.981,
+    1897.39,
+    -136.545,
+    161.497,
     1944.55
    ]
   },
@@ -30,11 +30,11 @@
    "id": "top_guide_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 129178.468,
+   "volume_mm3": 125962.217,
    "bbox": [
     152.535,
-    60.359,
-    1895.39,
+    46.503,
+    1897.39,
     240.167,
     155.981,
     1944.55
@@ -44,11 +44,11 @@
    "id": "top_guide_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 129178.468,
+   "volume_mm3": 125962.217,
    "bbox": [
-    -40.0,
+    -56.0,
     -260.0,
-    1895.39,
+    1897.39,
     30.0,
     -180.0,
     1944.55

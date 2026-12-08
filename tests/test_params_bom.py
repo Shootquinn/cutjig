@@ -356,7 +356,7 @@ ICD_FROZEN = {  # key -> expected value (None: must exist with source and status
     "icd.coaxiality_chain": [0.27, 0.25, 0.283, 0.15],  # Step 8.5 re-pin (R2-16h write-back, Design Note 60; step83_change_list.md T-066)
     "icd.keepout_radius": 86.2, "icd.stop_rating": 1852.90,
     "icd.stop_height": 322.84, "icd.core_lead_in_capture": 10, "icd.core_lead_in_centring": 0.25,
-    "icd.core_lead_in_bore": 56.0, "icd.column_foot_moment": 100, "icd.torque_reaction": None,
+    "icd.core_lead_in_bore": 56.0, "icd.column_foot_moment": 255.3, "icd.torque_reaction": None,  # 8.6 re-pin (step83_change_list.md T-070)
     "icd.cable_exit": None, "icd.footprint_x": 789.16, "icd.footprint_y": 683.43, "icd.mass_target": 40,
     "icd.tipover_statement": None,
     "stop.g_stop": 25, "stop.collar_top_z": 147.84, "stop.height_z": 322.84, "stop.height_range": [322.84, 453.0],

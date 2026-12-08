@@ -5,7 +5,7 @@
  "moves": true,
  "features": [
   "chevron 10 thick, r 82 to 107.3 (apex 110.3), 56 wide",
-  "KRE32 stud hole D12 at r 92.2 (M12x1.5 thin lock nut on top)",
+  "KRE32-PP eccentric-collar bore D15 H7 at r 92.2 through a D26 x 2 shoulder (bore 12 >= collar Be 11); M12x1.5 nut on top, 22 N m",
   "2 x M4 tapped (D3.3) at r 104, t +-23 for the inverted shoulder screws"
  ],
  "part": "roller_carrier",
@@ -15,42 +15,42 @@
    "id": "roller_carrier_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 13705.967,
+   "volume_mm3": 13778.532,
    "bbox": [
     -106.925,
     16.751,
     1002.39,
     -57.014,
     77.899,
-    1012.39
+    1014.39
    ]
   },
   {
    "id": "roller_carrier_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 13705.967,
+   "volume_mm3": 13778.532,
    "bbox": [
     57.014,
     16.751,
     1002.39,
     106.925,
     77.899,
-    1012.39
+    1014.39
    ]
   },
   {
    "id": "roller_carrier_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 13705.967,
+   "volume_mm3": 13778.532,
    "bbox": [
     -28.0,
     -110.3,
     1002.39,
     28.0,
-    -82.0,
-    1012.39
+    -79.2,
+    1014.39
    ]
   }
  ]
