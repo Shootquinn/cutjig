@@ -1,6 +1,6 @@
 ## Report assumptions list
 
-Counts: DECLARED 97, ASSUMED 327, VERIFIED 38, DERIVED 180, total 642
+Counts: DECLARED 98, ASSUMED 326, VERIFIED 38, DERIVED 180, total 642
 
 | Key | Label | Source |
 |---|---|---|
@@ -391,7 +391,7 @@ Counts: DECLARED 97, ASSUMED 327, VERIFIED 38, DERIVED 180, total 642
 | `link.radius` | DECLARED | inside the stabilizer ring (r 100 to 165) and the ring (bore r 130); D9 clearance hole in the stabilizer, M8 tapped blind (insert) in the ring underside (L5; was D9 clearance, Sean-owned change) [Step 8.3 promotion, Design Note 58] |
 | `link.rod_d` | DECLARED | M8 [Step 8.3 promotion, Design Note 58] |
 | `loadcell.lamp_hole_d` | ASSUMED | Designer row 12 (M-6, enable lamp in the bought lid; work order 6.4) [Step 8.5 write-back, Design Note 60] |
-| `loadcell.cable_entry` | ASSUMED | count, clearance hole mm, place: one M20 cable gland, clearance 20.5 (EN 60423 M20, DECLARED size); sized for 3 load-cell leads plus 1 supply (count ASSUMED pending Sean); the x 130 wall is 25.0 from foot_plate_c, too short for a gland body and a cable bend (Designer 8.5 gate FIX 2) [Step 8.5 production, Design Note 60] |
+| `loadcell.cable_entry` | DECLARED | count, clearance hole mm, place: one M20 cable gland, clearance 20.5 (EN 60423 M20, DECLARED size); sized for 3 load-cell leads plus 1 supply (count DECLARED, Sean 2026-12-08, 8.5 gate); the x 130 wall is 25.0 from foot_plate_c, too short for a gland body and a cable bend (Designer 8.5 gate FIX 2) [Step 8.5 production, Design Note 60; count DECLARED at the 8.5 gate, Design Note 61] |
 | `loadcell.box` | ASSUMED | transmitter box 80 long x 40 deep in plan, standing 50 tall (index order as the proposed layer: length, height, depth; was 80 x 50 x 30). The M20 gland lock nut (about 27.7 across corners) needs the inner depth: 40 - 2 x 2.5 = 35.0 > 27.7 (30 gave 25.0) (Designer production gate FIX 3) [Step 8.5 fix pass, Design Note 60] |
 | `loadcell.box_xy` | ASSUMED | box on the plywood top: x 130 to 210, y -300 to -260 (was -270; the back edge stays at y -300, the box grows 10 toward +y for loadcell.box depth 40); Sean placeholder in the 12.4 layout (research/quinn/sketch3d/s3d_report.py SEAN_PLACE) (Designer production gate FIX 3) [Step 8.5 fix pass, Design Note 60] |
 | `printed.E_xy` | ASSUMED | R2-8 material pick (the Engineer, 2026-12-07): CF-PC for the top bracket, bottom bracket and base node brackets (E 1.7x PETG at 1 h, creep factor 0.80 against 0.65, HDT 114 C); 3b candidates.pccf; Prusament PC Blend Carbon Fiber TDS v2.0, 19-04-2023 (Czech copy https://materialpro3d.cz/user/related_files/technicky-list-4.pdf; text is an image, values from the search index: E 2.6 +- 0.1 and 3.2 +- 0.1 GPa, column labels not read, lower taken); HDT 114 C as printed, 130 C annealed (Prusa blog, https://blog.prusa3d.com/pccf_51028); Z knock-down for short-fibre filaments: Bambu PAHT-CF TDS v2 E 3860 (XY) / 2180 MPa (Z), ratio 0.565 (https://uwaterloo.ca/rapid-prototyping-centre/sites/default/files/uploads/documents/bambu_paht-cf_technical_data_sheet_v2.pdf) [Step 8.3 promotion, Design Note 58] |

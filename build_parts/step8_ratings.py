@@ -138,7 +138,7 @@ def main():
     t_bolt = k * 45.0
     cases["pad_joint_lateral"] = {"moment_Nm": round(M_pad, 2), "worst_bolt_tension_N": round(t_bolt, 1), "tnut_pull_N": TNUT_PULL,
                                   "required_pull_N": round(sf * t_bolt, 1), "sf": None if TNUT_PULL is None else round(TNUT_PULL / t_bolt, 3),
-                                  "status": "OPEN: pull test or vendor figure for the PZRT 3030 M6 roll-in T-nut, needs >= %.0f N" % (sf * t_bolt),
+                                  "status": "ASSUMED to meet >= %.0f N: PZRT 3030 M6 roll-in T-nut, Sean 2026-12-08 at the 8.5 gate (Design Note 61); pull test after the design closes" % (sf * t_bolt),
                                   "basis": "100 N at the 1000 mm core top, lever to the pad top; pad tips on C's top-wall edge x +-30, bolts at x +-15 "
                                            "(levers 45, 15); prying not counted"}
     out["_cases_8_5"] = cases

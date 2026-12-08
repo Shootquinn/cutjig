@@ -54,7 +54,7 @@
    "tnut_pull_N": null,
    "required_pull_N": 2045.0,
    "sf": null,
-   "status": "OPEN: pull test or vendor figure for the PZRT 3030 M6 roll-in T-nut, needs >= 2045 N",
+   "status": "ASSUMED to meet >= 2045 N: PZRT 3030 M6 roll-in T-nut, Sean 2026-12-08 at the 8.5 gate (Design Note 61); pull test after the design closes",
    "basis": "100 N at the 1000 mm core top, lever to the pad top; pad tips on C's top-wall edge x +-30, bolts at x +-15 (levers 45, 15); prying not counted"
   }
  }
