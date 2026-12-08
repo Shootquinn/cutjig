@@ -756,6 +756,7 @@ Ruling: the params-duplicate literals are a defect under the open file's §5.5 t
 | 12.4 rails | 2026-12-08 | Human: three rails, full length, one uncut 1200 per column carrying both carriages (replaces two runs per column). Sean note item 6 and batch 7 B7-1 answered; Stroke recovered by the printed brackets, about 300 mm each (Design Notes 27). |
 | sean 8020 | 2026-12-08 | Human: no 8020 is cut; all 30-6060 used whole from stock on hand. Columns = three whole 1540 30-6060 (steel tube columns and welds void); base star members whole, printed node brackets; 12.4 base cuts void. Sean ruling 17. Sean gameplan compacted (d5d8f11). |
 | sean one-rail | 2026-12-08 | Sean 8.6 found the one-rail carriages cross the lift-stack band (anchor 1.0 overlap, motor 5.85 < g_min 10). Human chose A: jackscrew.pitch_radius 205 -> 194; stop sleeve and top guide redesigned for g_min 10 to the drill bevel (was 11.68 at r 205). Sean ruling 19. Reference printed 8020 bracket v2 to Sean as ruling 18 (7726fbc). |
+| sean rails | 2026-12-08 | Human: ordering 2 more rails. Six uncut 1200 rails, two per column (lift carriage on one, stabilizer carriage on the other); jack screws stay at r 205; option A void. Sean rulings 4 and 19 rewritten. |
 ---
 
 ## Design Notes
