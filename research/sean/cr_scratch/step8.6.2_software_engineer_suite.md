@@ -1,6 +1,6 @@
 # Step 8.6.2 Software Engineer suite
 
-Files edited: `tests/test_step8_parts.py`, `tests/probes/probe_step8_parts.py`, `tests/test_params_bom.py`, `research/sean/cr_scratch/step83_change_list.md` section 5 (T-072 to T-109). Baseline (before): 438 collected, 394 pass, 44 fail (MEASURED). After: 451 collected, 349 pass, 102 fail (MEASURED).
+Files edited: `tests/test_step8_parts.py`, `tests/probes/probe_step8_parts.py`, `tests/test_params_bom.py`, `research/sean/cr_scratch/step83_change_list.md` section 5 (T-072 to T-116). Baseline (before): 438 collected, 394 pass, 44 fail (MEASURED). After: 448 collected, 350 pass, 98 fail (MEASURED, after the holds below).
 
 ## Corrections to the brief
 
@@ -71,15 +71,15 @@ New collected ids: 67.
 | Run | Collected | Pass | Fail |
 |---|---|---|---|
 | Baseline | 438 | 394 | 44 (24 step8, 20 params_bom) |
-| test_step8_parts.py | 238 | 146 | 92 |
-| test_params_bom.py | 213 | 203 | 10 |
-| Total | 451 | 349 | 102 |
+| test_step8_parts.py | 235 | 145 | 90 |
+| test_params_bom.py | 213 | 205 | 8 |
+| Total | 448 | 350 | 98 |
 
-Collect-only diff: 54 baseline ids removed, each covered by a RETIRE row (section 1); no other baseline id lost. Probe smoke run on the current STEPs: PROBE_OK, 210 instances, 555 s, into the scratch dev directory. Datum code reads column length 1975.4, bracket flange_face_s 232.0, block_zc 1694.69 and stop_face_z 1897.39 from the old build; the code for new parts runs on the first rebuild.
+Collect-only diff: 55 baseline ids removed, each covered by a RETIRE row (section 1); no other baseline id lost. Probe smoke run on the current STEPs: PROBE_OK, 210 instances, 555 s, into the scratch dev directory. Datum code reads column length 1975.4, bracket flange_face_s 232.0, block_zc 1694.69 and stop_face_z 1897.39 from the old build; the code for new parts runs on the first rebuild.
 
 Step8 reds by cause: 41 name a part that does not exist yet (module, STEP or probe entry absent); 14 rows name an absent params key or ratings entry; the rest follow a ruling on the old build (collet length 32 against 112 DN 63 (b); column axis_r 290 against 311 DN 63 (a); stand receiver 4 holes against 8 DN 63 (c); column_foot rating 255.3 against 285.7 DN 63 (f); W1 flange face and rail ids).
 
-Params_bom 10 reds: P7 x3, P10_height_soft (report_assumptions.md stale), P22 x2 (banned language in params.yaml and sketches), P7_keys (four new keys), coaxiality chain x2, working stroke (T-005).
+Params_bom 8 reds: P7 x3, P10_height_soft (report_assumptions.md stale), P22 x2 (banned language in params.yaml and sketches), P7_keys (four new keys), working stroke (T-005).
 
 ### Unexplained reds (no ruling explains them; part or test defects)
 
@@ -90,8 +90,7 @@ Params_bom 10 reds: P7 x3, P10_height_soft (report_assumptions.md stale), P22 x2
 | M8 [nut_cleat] | 13.4 mm3 clash with loadcell_c at load | red at baseline; part defect |
 | W3 [roller_carrier], [top_guide] | outside the layout box (z 1002.39; x -240.17) | red at baseline; part defect |
 | W1 [roller_carrier] stud_r | probe selector read D12; now stabilizer.stud_d 15 (test defect fixed, value 92.2 read) | fixed in T-108 |
-| P10 coaxiality chain x2 | params 0.022, pin 0.15 | Loftsman F5, no ruling |
-| T2 tie chord | 347.0 / 317.9 against 300 | design defect (correction 1) |
+| T2 tie chord | params carries 6 arcs; ruling is 9 | red until params carries 9 (section 7) |
 | Load-cell seat against lift rail, t gap 7.5 at R 311 | not verified by the layout report | open, no row until built |
 | Tower skirt 80 against margin 23.66 | print height 356.34 against 300 may fail | open; W5 [tower] fires on the build |
 
@@ -111,3 +110,10 @@ Net effect of the proposals: 9 fewer collected ids. Held until Sean decides.
 ## 6 Gameplan lines to change
 
 none
+
+## 7 Holds ruled (orchestrator, T-110 to T-116)
+
+1. Simplicity gate applied: t_joint W4-0, W5[link_socket], head_tie retired (3 ids, RETIRE rows T-111 to T-113); tie segment W2 reduced to one clearance check (T-114); R1 rail-count assert removed (T-116). Net: 3 collected ids fewer.
+2. Coaxiality chain re-pinned to [0.27, 0.25, 0.283, 0.022], sum 0.825 (O8; T-110). Both coaxiality rows are green.
+3. Tie ring is 9 printed arcs (round 3, DN 63 (a)). T2 asserts 9 segments and outer chord <= 300 (237.4); TIE_IDS has 9 ids. T2 is red until params carries tie_segments 9 (T-115).
+4. Remaining reds stay for the rebuild: descent_arm z, column-6 cleat bolts, nut_cleat clash, roller_carrier and top_guide W3.

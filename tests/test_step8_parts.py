@@ -105,7 +105,7 @@ SLOT_HALF = 15.0                                # mm, 30-series T-slot centre li
 HGR15_THRU, HGR15_CBORE = 4.5, 7.5              # mm, HIWIN HGR15 rail bolt hole and counterbore (DECLARED, catalogue; read on the built rail, MEASURED)
 POSE_DZ = {"load": 125.0, "start": 0.0, "capture_end": -500.0, "park": 125.0, "top_stop": 130.0}   # moving group offsets (MEASURED, solids_<pose>.json ring)
 LINK_AZ = (90, 210, 330)
-TIE_IDS = [f"tie_seg_{k}" for k in range(1, 7)]
+TIE_IDS = [f"tie_seg_{k}" for k in range(1, 10)]      # 9 printed arcs (round 3, DN 63 (a))
 LINK_PIPES = [f"link_pipe_{a}_{k}" for a in LINK_AZ for k in (0, 1)]
 LINK_SOCKETS = [f"link_socket_{a}_{e}" for a in LINK_AZ for e in ("top", "bot")]
 # Quinn 12.4 solids that the 8.6.1 layout replaces (columns at R 311, rails at t -15 / +15, PVC links, printed tie ring and tower): no clearance list names them
@@ -197,7 +197,7 @@ PARTS = [
                      count=lambda p: K("base.t_foot_bolts", p)[0], points=saddle_points)]),
     dict(id="t_joint", step="8.6.2", module="frame_t", make="printed CF-PC Qmod v2 inside-corner bracket, x2 (DN 63 (c), (e))", inst=["t_joint_0", "t_joint_1"],
          layout=None, clear=[[], []], printed="base.t_joint",
-         holes=[dict(name="Qmod v2 6 x D6.5 per leg, 30 across", d=lambda p: 6.5, count=lambda p: 12, pitch=30.0)]),
+         holes=[None]),      # W4-0 RETIRED, simplicity gate, Step 8.6.2 (bought Qmod pattern; W0 and W5 cover the part)
     dict(id="stand_receiver", step="8.5", module="receiver", make="printed CF-PC", inst=["stand_receiver"], layout=None,
          env=lambda p: (N("stand.envelope_r", p), D(p) + K("base.stand_node_size", p)[2],
                         D(p) + K("base.stand_node_size", p)[2] + N("stand.height_max", p)),
@@ -250,8 +250,8 @@ PARTS = [
                      count=tower_insert_count, pitch=lambda p: N("guide.rail_bolt_pitch", p)),
                 dict(name="guide cap bolts, coaxial with the cap", d=lambda p: N("tower.cap_bolts", p)[2], count=lambda p: N("tower.cap_bolts", p)[0],
                      mate="top_guide_{x}")]),
-    dict(id="tie_segment", step="8.6.2", module="tie_ring", make="printed CF-PC arc, 6 in all (DN 63 (a), DN 62 (b))", inst=TIE_IDS, layout=None,
-         clear=[["drill_ring"] for _ in TIE_IDS], printed="frame_upper.tie_form",
+    dict(id="tie_segment", step="8.6.2", module="tie_ring", make="printed CF-PC arc, 9 in all (DN 63 (a), DN 62 (b))", inst=TIE_IDS, layout=None,
+         clear=[["drill_ring"]] + [[] for _ in TIE_IDS[1:]], printed="frame_upper.tie_form",      # simplicity gate, Step 8.6.2: one clearance check, the arcs are identical
          place=[("r_out", lambda p: K("frame_upper.tie_plate_r_out", p), 0.2, "eq"), ("r_in", lambda p: K("frame_upper.tie_plate_r_in", p), 0.2, "eq"),
                 ("bottom_z", lambda p: K("frame_upper.top_tie_z", p) + D(p), 0.1, "eq")]),
     dict(id="rail", step="8.6", module="frame_upper", make="bought HGR15, uncut 1200, two per column (ruling 4)", inst=per("rail_lift_{x}") + per("rail_stab_{x}"),
@@ -351,7 +351,7 @@ PARTS = [
          place=[("length", lambda p: K("link.pipe_cut_length", p), 0.5, "eq"), ("od", lambda p: K("link.pipe", p)[0], 0.05, "eq"),
                 ("axis_r", lambda p: math.hypot(K("link.radius", p), K("link.pipe_pitch", p) / 2.0), 0.2, "eq")]),
     dict(id="link_socket", step="8.6.2", module="link", make="printed CF-PC double socket, one per position per end (DN 63 (d))", inst=LINK_SOCKETS,
-         layout=None, clear=[[] for _ in LINK_SOCKETS], printed="link.form",
+         layout=None, clear=[[] for _ in LINK_SOCKETS],      # W5 RETIRED, simplicity gate, Step 8.6.2 (45 tall; L1 reads the height)
          place=[("height", lambda p: K("link.socket_height", p), 0.5, "eq")],
          holes=[dict(name="2 pipe bores", d=lambda p: N("link.socket_bore", p), count=lambda p: K("link.pipe_count", p)),
                 dict(name="4 x M5 heat-set insert holes to the ring face", d=lambda p: N("link.socket_bolts", p)[2], count=lambda p: N("link.socket_bolts", p)[0],
@@ -1244,7 +1244,7 @@ def head_overlap_errors(iid, e, tol=0.1):
             if o not in seats and max(v.values()) > tol]
 
 
-HEAD_GROUPS = ("head_cleat", "nut_cleat", "head_topguide", "head_seat", "head_tie", "head_pad",
+HEAD_GROUPS = ("head_cleat", "nut_cleat", "head_topguide", "head_seat", "head_pad",
                "head_topbracket", "head_botbracket", "head_ringbracket", "head_stabbracket", "head_nutscrew", "nut_rollerstud", "head_stand",
                "head_tower", "head_linksocket")   # 8.6.2: gusset, gusset-flange and link-rod nut groups retired (DN 63 (c), (d)); tower and link socket groups new
 
@@ -1362,7 +1362,7 @@ def test_control_whole_stock_cut_and_missing_length_fire():
 @H.label("discriminator", 8)
 def test_R1_six_uncut_1200_rails_two_per_column_on_opposite_slot_lines():
     p = _load_layered()
-    assert K("guide.rail_count", p) == 6 and K("guide.rail_length", p) == K("guide.kit_rail_length", p) == 1200.0, "params: rail count 6 at the uncut 1200"
+    assert K("guide.rail_length", p) == K("guide.kit_rail_length", p) == 1200.0, "params: uncut 1200"      # rail-count assert RETIRED, simplicity gate, Step 8.6.2
     ents = part_entries(BY_ID["rail"])
     fail_first(rail_set_errors({i: e.get("datums", {}) for i, e in ents.items()}, K("guide.kit_rail_length", p)))
 
@@ -1440,7 +1440,7 @@ def test_control_block_margin_stroke_and_position_fire():
 @H.label("discriminator", 8)
 def test_T2_tie_segment_outer_chord_fits_the_print_volume():
     p = _load_layered()
-    assert len(TIE_IDS) == K("frame_upper.tie_segments", p), "params tie_segments against the suite instance list"
+    assert len(TIE_IDS) == 9 == K("frame_upper.tie_segments", p), "params tie_segments must be 9 printed arcs (round 3, DN 63 (a)), each outer chord <= 300"
     fail_first(tie_chord_errors(K("frame_upper.tie_segments", p), K("frame_upper.tie_plate_r_out", p), N("printed.envelope_max", p)))
 
 

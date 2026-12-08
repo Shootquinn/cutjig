@@ -353,7 +353,7 @@ CONCEPT = "research/quinn/cr_scratch/step2_system_concept.md"
 ICD_FROZEN = {  # key -> expected value (None: must exist with source and status, no value check); Step 8.3 re-pin to the 12.4 layout (step83_change_list.md T-001)
     "icd.datum_a": None, "icd.datum_b": None, "icd.datum_c": None, "icd.mounting_pattern": None,
     "icd.floor_above_datum_a": 28, "icd.coaxiality_budget": 1.0,
-    "icd.coaxiality_chain": [0.27, 0.25, 0.283, 0.15],  # Step 8.5 re-pin (R2-16h write-back, Design Note 60; step83_change_list.md T-066)
+    "icd.coaxiality_chain": [0.27, 0.25, 0.283, 0.022],   # 8.6.2 re-pin entry [3] 0.15 to 0.022, HIWIN DECLARED (O8, 8.6 production pass section 8.0; T-110);  # Step 8.5 re-pin (R2-16h write-back, Design Note 60; step83_change_list.md T-066)
     "icd.keepout_radius": 86.2, "icd.stop_rating": 1852.90,
     "icd.stop_height": 322.84, "icd.core_lead_in_capture": 10, "icd.core_lead_in_centring": 0.25,
     "icd.core_lead_in_bore": 56.0, "icd.column_foot_moment": 285.7, "icd.torque_reaction": None,  # 8.6.2 re-pin 255.3 to 285.7 at R 311 (DN 63 (f); T-070, T-072)
@@ -411,7 +411,7 @@ def test_P10_every_key_in_concept_icd_table_exists(params, root):
 
 def test_P10_coaxiality_chain_sums_inside_budget(params):
     chain = common.get(params, "icd.coaxiality_chain")
-    assert sum(chain) == pytest.approx(0.953, abs=1e-9)
+    assert sum(chain) == pytest.approx(0.825, abs=1e-9)   # T-110
     assert sum(chain) <= common.get(params, "icd.coaxiality_budget")
     assert sum([0.5, 0.2, 0.283, 0.15]) > common.get(params, "icd.coaxiality_budget")  # a wrong entry can fail
 
