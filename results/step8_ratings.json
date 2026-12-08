@@ -4,26 +4,26 @@
   "capacity": 7000.7,
   "unit": "N",
   "sf": 3.778,
-  "basis": "N5 down the stand path in compression; governing: collet ledge shear, d 90.0 (root cylinder 700.1 mm2 at 0.5 x printed.yield_z); elements (N): {'collet ledge shear, d 90.0 (root cylinder 700.1 mm2 at 0.5 x printed.yield_z)': 7001.0, 'collet base bearing on the stand floor, d 105.0 (9802 mm2 at printed.yield_z)': 196034.0, 'plinth wall at the drain pockets (19415 mm2 at printed.yield_z)': 388295.0, 'pad on the C top wall (5280 mm2 at 110 MPa, ASSUMED 6063-T5)': 580800.0}; the 4 x M6 pad joint carries no N5 (bearing joint), see case pad_joint_lateral",
+  "basis": "N5 down the stand path in compression; governing: collet ledge shear, d 90.0 (root cylinder 700.1 mm2 at 0.5 x printed.yield_z); elements (N): {'collet ledge shear, d 90.0 (root cylinder 700.1 mm2 at 0.5 x printed.yield_z)': 7001.0, 'collet base bearing on the stand floor, d 105.0 (10406 mm2 at printed.yield_z)': 208114.0, 'plinth wall at the drain pockets (19415 mm2 at printed.yield_z)': 388295.0, 'pad on the C top wall (5280 mm2 at 110 MPa, ASSUMED 6063-T5)': 580800.0}; the 4 x M6 pad joint carries no N5 (bearing joint), see case pad_joint_lateral",
   "closes": "R2-13, G-1, T-030, T-038"
  },
  "node_wedge_n5": {
   "load": 1852.9,
-  "capacity": 4670.7,
+  "capacity": 4782.1,
   "unit": "N",
-  "sf": 2.521,
-  "basis": "N5 / 3 = 617.63 N per foot on a 260 lever: 160.6 N m at the node face, carried by the 8 leg bolts on the arm (acute and obtuse wedge legs, slot lines z +-15) as a bolt group, J 9200 mm2; worst bolt 856.9 N; bearing 17.85 MPa on M6 x 8 printed leg wall against printed.yield_xy 45 (compressive bearing); T-nut friction not credited; hub shims to the plywood not credited; wedge body section check at the production pass",
+  "sf": 2.581,
+  "basis": "N5 / 3 = 617.63 N per foot on a 260 lever: 160.6 N m at the node face, carried by the 8 leg bolts on the arm (acute and obtuse wedge legs, slot lines z +-15) as a bolt group, J 9943 mm2; worst bolt 836.9 N; bearing 17.44 MPa on M6 x 8 printed leg wall against printed.yield_xy 45 (compressive bearing); T-nut friction not credited; hub shims to the plywood not credited; wedge body section check at the production pass",
   "closes": "R2-13, G-1"
  },
  "core_axial_n5": {
   "load": 1852.9,
-  "capacity": 3313.8,
+  "capacity": 8411.7,
   "unit": "N",
-  "sf": 1.788,
-  "basis": "K-max core (d 90.0 - 1.5) on the collet core seat ledge (collet.core_seat_width 3.0): bearing annulus 331.4 mm2, 5.59 MPa at N5; capacity at an ASSUMED core compressive strength 10.0 MPa (no value on file); SF 2 needs 11.18 MPa; grip friction over the 96 cone not credited",
+  "sf": 4.54,
+  "basis": "K-max core (d 90.0 - 1.5) on the collet core seat ledge (collet.core_seat_width 5.0): bearing annulus 841.2 mm2, 2.20 MPa at N5; capacity at an ASSUMED core compressive strength 10.0 MPa (no value on file); SF 2 holds for any core compressive strength >= 4.41 MPa (= sf_min x N5 / annulus); the core strength stays off file; grip friction over the 96 cone not credited",
   "closes": "G-2, N5",
-  "required_sigma_c_MPa": 11.18,
-  "with_seat_width_5": 8411.7
+  "required_sigma_c_MPa": 4.41,
+  "bearing_land_mm": 3.25
  },
  "_cases_8_5": {
   "collet_length": {
@@ -51,8 +51,10 @@
   "pad_joint_lateral": {
    "moment_Nm": 102.25,
    "worst_bolt_tension_N": 1022.5,
-   "tnut_pull_ASSUMED_N": 2000.0,
-   "sf": 1.956,
+   "tnut_pull_N": null,
+   "required_pull_N": 2045.0,
+   "sf": null,
+   "status": "OPEN: pull test or vendor figure for the PZRT 3030 M6 roll-in T-nut, needs >= 2045 N",
    "basis": "100 N at the 1000 mm core top, lever to the pad top; pad tips on C's top-wall edge x +-30, bolts at x +-15 (levers 45, 15); prying not counted"
   }
  }

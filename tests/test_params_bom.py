@@ -353,7 +353,8 @@ CONCEPT = "research/quinn/cr_scratch/step2_system_concept.md"
 ICD_FROZEN = {  # key -> expected value (None: must exist with source and status, no value check); Step 8.3 re-pin to the 12.4 layout (step83_change_list.md T-001)
     "icd.datum_a": None, "icd.datum_b": None, "icd.datum_c": None, "icd.mounting_pattern": None,
     "icd.floor_above_datum_a": 28, "icd.coaxiality_budget": 1.0,
-    "icd.coaxiality_chain": [0.32, 0.20, 0.283, 0.15], "icd.keepout_radius": 86.2, "icd.stop_rating": 1852.90,
+    "icd.coaxiality_chain": [0.27, 0.25, 0.283, 0.15],  # Step 8.5 re-pin (R2-16h write-back, Design Note 60; step83_change_list.md T-066)
+    "icd.keepout_radius": 86.2, "icd.stop_rating": 1852.90,
     "icd.stop_height": 322.84, "icd.core_lead_in_capture": 10, "icd.core_lead_in_centring": 0.25,
     "icd.core_lead_in_bore": 56.0, "icd.column_foot_moment": 100, "icd.torque_reaction": None,
     "icd.cable_exit": None, "icd.footprint_x": 789.16, "icd.footprint_y": 683.43, "icd.mass_target": 40,
@@ -592,7 +593,7 @@ NEW_P14 = [
     ('collet.relief_hole_dia', 8.0, 'DERIVED'),
     ('collet.foot_ring_width', 3.2, 'DERIVED'),
     ('collet.core_seat_height', 2.5, 'ASSUMED'),
-    ('collet.core_seat_width', 3, 'ASSUMED'),
+    ('collet.core_seat_width', 5, 'ASSUMED'),  # Step 8.5 re-pin 3 -> 5 (core axial SF; change list T-068)
     ('collet.rim_notch_count', 'clamp(floor((d - core.diameters[0]) / collets.spacing + 0.5) + 1, 1, collets.count)', 'DERIVED'),
     ('collet.rim_notch_width', 6, 'ASSUMED'),
     ('collet.rim_notch_depth', 3, 'ASSUMED'),

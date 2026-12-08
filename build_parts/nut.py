@@ -410,7 +410,7 @@ STEP8_PRINT_PLACEMENT = {"wingnut": []}     # skirt bottom on the bed (nut.print
 
 def step8_wingnut(p):
     """Wing nut in the jig frame at the start pose (skirt bottom = holder flange underside - nut.skirt_below_flange). Body wingnut.body_od + growth;
-    internal thread drawn as its root bore r_maj + fit.c_r (helical form at the production pass); plate nut.plate_thickness with the holder hole;
+    helical 45/45 internal thread (Step 7 stud generator, crest r_min + fit.c_r, root r_maj + fit.c_r, 8.5 fix pass); plate nut.plate_thickness with the holder hole;
     washer pocket nut.washer_pocket_od / depth + growth with three press pads (nut.pad_*, R2-18b) and the anti-rotation tab (nut.tab_*) at the
     key azimuth; dust skirt to nut.skirt_r_out + growth; two wings to wingnut.span 230 (arm 20.23); four tommy bosses at 45 + 90 k with
     nut.tommy_hole_dia x nut.tommy_hole_depth sockets. Glyphs and windows (cosmetic marks) at the production pass. Returns (solid, record)."""
@@ -422,7 +422,8 @@ def step8_wingnut(p):
     h_wp = g("washer.thickness") - g("nut.washer_pocket_depth")
     z_pu = g("nut.length") + h_wp                       # plate underside, nut frame (48.5)
     pd = g("nut.washer_pocket_depth")
-    rb, rbody, rhole, rpk = q["nut_r_bore"], q["nut_r_body"], q["nut_r_plate_hole"], q["nut_r_pocket"]
+    rbody, rhole, rpk = q["nut_r_body"], q["nut_r_plate_hole"], q["nut_r_pocket"]
+    rb = q["nut_r_crest"]                               # bore at the thread crest r_min + fit.c_r; the helical groove runs out to r_maj + fit.c_r
     pts = [(rb, 0.0), (rbody, 0.0), (rbody, H), (rhole, H), (rhole, z_pu + pd), (rpk, z_pu + pd), (rpk, z_pu), (rb, z_pu)]
     body = L.revolve([(r, z + z0) for r, z in pts])
     adds = []
@@ -462,7 +463,22 @@ def step8_wingnut(p):
         tools.append(hole)
     body = L.fuse([body] + adds)
     sol = L.one_solid(L.cut(body, tools))
-    rec = {"z0": z0, "z_top": z0 + H, "pocket_ceiling_z": z0 + z_pu + pd, "plate_underside_z": z0 + z_pu, "r_bore": rb, "r_body": rbody,
+    # helical 45/45 internal thread: the Step 7 stud-subtract (build() above) at the D5 B radii; phase set so the nut groove centres sit on the
+    # stand tooth centres (stand groove at z_run + P theta / 360, teeth half a pitch above), so the pair meshes at the start pose
+    P = g("thread.pitch")
+    tq = {"P": P, "tanf": math.tan(math.radians(g("thread.flank_deg"))), "r_c": q["nut_r_crest"], "r_root": q["nut_r_bore"],
+          "r_pitch": q["r_maj"] - g("chain.h") / 2.0}
+    tq["crest_flat"] = (P / 2.0 - g("fit.g_a")) - 2.0 * (tq["r_pitch"] - tq["r_c"]) * tq["tanf"]
+    hw_cap = g("thread.tool_groove_fraction") * P / 2.0
+    ov = (hw_cap - groove_hw(tq, tq["r_c"])) / tq["tanf"]
+    r_in = tq["r_c"] - ov
+    hw_root = groove_hw(tq, tq["r_root"])
+    z_run = q["rim_z"] - g("thread.run_turns") * P
+    z_lo = z_run + P / 2.0 + P * math.floor((z0 - P - z_run - P / 2.0) / P)
+    z_end = z0 + z_pu - groove_hw(tq, tq["r_c"])
+    stud = C.thread_ridge_stud([(r_in, -hw_cap), (tq["r_root"], -hw_root), (tq["r_root"], hw_root), (r_in, hw_cap)], P, z_lo, z_end)
+    sol = L.one_solid(sol.cut(stud).removeSplitter())
+    rec = {"z0": z0, "thread_groove_z_lo": z_lo, "thread_z_end": z_end, "z_top": z0 + H, "pocket_ceiling_z": z0 + z_pu + pd, "plate_underside_z": z0 + z_pu, "r_bore": rb, "r_body": rbody,
            "wing_r": span, "wing_arm": span - rbody, "pad_interference_r": q["washer_ro"] - q["nut_r_pad"]}
     return sol, rec
 

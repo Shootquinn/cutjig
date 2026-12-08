@@ -245,8 +245,8 @@ def step8_stand_receiver(p):
     """Printed CF-PC stand_receiver on the stand node pad (work order row 7, 6.2 row 7, 7.1 R-1; Design Note 60 (b) D5 B).
     Plinth: flange stand.flange_thickness, bolt cavity stand.drain_pocket[2] (r floor hole + 4), floor stand.floor_thickness with the
     receiver.floor_hole_dia hole; 4 x stand.bolt_clear at base.stand_node_bolts; stand.drain_pocket pockets at 0/90/180/270 deg.
-    Cup: register bore r_reg, key slot at receiver.key_offset_deg, collet torque-key slot at key_offset - 90 (R2-18a), external thread
-    drawn as its major cylinder over thread.run_turns (helical form at the production pass). Returns (solid, holes, record)."""
+    Cup: register bore r_reg, key slot at receiver.key_offset_deg, collet torque-key slot at key_offset - 90 (R2-18a), helical 45/45 external
+    thread over thread.run_turns from the Step 7 stud generator (8.5 fix pass). Returns (solid, holes, record)."""
     import step8lib as L
     q = L.derived(p)
     g = lambda k: C.G(p, k)
@@ -256,7 +256,8 @@ def step8_stand_receiver(p):
     z_run = rim - g("thread.run_turns") * g("thread.pitch")
     lead = g("thread.lead_in_length")
     r_hole = g("receiver.floor_hole_dia") / 2.0
-    pts = [(0.0, z0), (q["plinth_r"], z0), (q["plinth_r"], zf), (q["r_min"], zf), (q["r_min"], z_run), (q["r_maj"], z_run),
+    ch = 0.5                                                   # bed-face outer edge chamfer (first-layer flare); 1.0 on the plinth top edge (handling)
+    pts = [(0.0, z0), (q["plinth_r"] - ch, z0), (q["plinth_r"], z0 + ch), (q["plinth_r"], zf - 1.0), (q["plinth_r"] - 1.0, zf), (q["r_min"], zf), (q["r_min"], z_run), (q["r_maj"], z_run),
            (q["r_maj"], rim - lead), (q["r_maj"] - lead, rim), (q["r_reg"] + g("receiver.register_chamfer"), rim),
            (q["r_reg"], rim - g("receiver.register_chamfer")), (q["r_reg"], zf), (r_hole, zf), (r_hole, zc0), (0.0, zc0)]
     body = L.revolve(pts)
@@ -272,7 +273,17 @@ def step8_stand_receiver(p):
     tools.append(L.radial_box(q["key_az"], q["r_reg"] - 1.0, q["r_reg"] + g("receiver.key_slot_depth"), g("receiver.key_slot_width") / 2.0, zf, rim + 1.0))
     tools.append(L.radial_box(q["collet_key_az"], q["r_reg"] - 1.0, q["r_reg"] + g("receiver.key_slot_depth"), q["collet_slot_w"] / 2.0, zf, rim + 1.0))
     sol = L.one_solid(L.cut(body, tools))
-    rec = {"rim_z": rim, "floor_top_z": zf, "thread_run_z": [z_run, rim], "r_reg": q["r_reg"], "r_maj": q["r_maj"], "r_min": q["r_min"],
+    # helical 45/45 external thread: the Step 7 stud-subtract (cadlib.thread_ridge_stud via common), same profile rule as build(), at the
+    # D5 B radii r_min / r_maj (step8lib.derived); groove starts at z_run (theta 0) and runs past the rim by one pitch
+    P = g("thread.pitch")
+    tq = {"land": g("thread.land_width"), "r_min": q["r_min"], "tanf": math.tan(math.radians(g("thread.flank_deg")))}
+    hw_cap = g("thread.tool_groove_fraction") * P / 2.0
+    ov = (hw_cap - groove_halfwidth(tq, q["r_maj"])) / tq["tanf"]
+    r_out = q["r_maj"] + ov
+    hw_root = groove_halfwidth(tq, q["r_min"])
+    groove = C.thread_ridge_stud([(q["r_min"], -hw_root), (r_out, -hw_cap), (r_out, hw_cap), (q["r_min"], hw_root)], P, z_run, rim + P)
+    sol = L.one_solid(sol.cut(groove).removeSplitter())
+    rec = {"rim_z": rim, "floor_top_z": zf, "thread_run_z": [z_run, rim], "thread_groove_z_lo": z_run, "thread_pitch": P, "r_reg": q["r_reg"], "r_maj": q["r_maj"], "r_min": q["r_min"],
            "plinth_r": q["plinth_r"], "cavity_r": q["cavity_r"], "cavity_z": [zc0, zc1]}
     return sol, holes, rec
 

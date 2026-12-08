@@ -43,12 +43,16 @@ def _offset_line(a, b, inside, d):
     return (a[0] + nx * d, a[1] + ny * d), (dx, dy), (nx, ny)
 
 
-CB_ROOM, CB_D = 12.0, 11.0          # head room needed in the void (M6 ISO 4762 head 6 + 6 driver); counterbore D 11 where it is missing
+KEY_ROOM, CB_D = 31.0, 11.0        # driver room along the bolt axis in the void: M6 ISO 4762 head 6 + 5 mm L-key short arm 25 (ASSUMED, ISO 2936 class);
+                                   # where the void is shorter and the far wall is the hypotenuse: D 11 counterbore from the outside face (head and driver enter there)
+BED_CHAMFER = 0.5
+HOLE_S = {"acute": (35.0, 85.0), "obtuse": (30.0, 80.0)}   # hole s from the corner; acute s 30 moved to 35 (far wall = the other leg, room >= 31); pitch 50 kept
+ROOM_LOG = []                      # (wedge, leg, s, z, room, treatment) per hole, written to the part record
 
 
 def _exit(pt, nrm, tri):
-    """Distance along nrm from pt (on a leg face) to the far side of the triangle."""
-    best = 1e9
+    """Distance along nrm from pt (on a leg face) to the far side of the triangle, and the index of the edge hit (0 leg C, 1 hypotenuse, 2 leg A)."""
+    best, edge = 1e9, None
     for i in range(3):
         a, b = tri[i], tri[(i + 1) % 3]
         d = (b[0] - a[0], b[1] - a[1])
@@ -58,12 +62,12 @@ def _exit(pt, nrm, tri):
         rx, ry = a[0] - pt[0], a[1] - pt[1]
         tt = (rx * (-d[1]) - ry * (-d[0])) / det
         uu = (nrm[0] * ry - nrm[1] * rx) / det
-        if tt > 0.1 and -1e-9 <= uu <= 1 + 1e-9:
-            best = min(best, tt)
-    return best
+        if tt > 0.1 and -1e-9 <= uu <= 1 + 1e-9 and tt < best:
+            best, edge = tt, i
+    return best, edge
 
 
-def wedge(P, dC, dA, leg, z0, z1, m6, slot_z):
+def wedge(P, dC, dA, leg, z0, z1, m6, slot_z, kind="acute", tag=""):
     """Hollow wedge: corner P, leg directions dC (along C) and dA (along A or B). Returns (solid, holes)."""
     Q1 = (P[0] + leg * dC[0], P[1] + leg * dC[1])
     Q2 = (P[0] + leg * dA[0], P[1] + leg * dA[1])
@@ -73,23 +77,37 @@ def wedge(P, dC, dA, leg, z0, z1, m6, slot_z):
     l3 = _offset_line(Q1, Q2, cen, HYP_WALL)
     inner = [_isect(l1[0], l1[1], l2[0], l2[1]), _isect(l1[0], l1[1], l3[0], l3[1]), _isect(l2[0], l2[1], l3[0], l3[1])]
     outer = L.prism([P, Q1, Q2], z0, z1)
+    bed = [e for e in outer.Edges if abs(e.BoundBox.ZMax - z0) < 1e-6 and abs(e.BoundBox.ZMin - z0) < 1e-6]
+    outer = outer.makeChamfer(BED_CHAMFER, bed)          # bed face (member bottom, z0) outer edges: first-layer flare
     zm = (z0 + z1) / 2.0
     void_lo = L.prism(inner, z0 - 1.0, zm - WEB / 2.0)
     void_hi = L.prism(inner, zm + WEB / 2.0, z1 + 1.0)
     tools, holes = [void_lo, void_hi], []
-    for line, d in ((l1, dC), (l2, dA)):
+    for lname, line, d in (("C", l1, dC), ("A/B", l2, dA)):
         nrm = line[2]
-        for s in (30.0, 80.0):
+        for s in HOLE_S[kind]:
             for zz in slot_z:
                 x, y = P[0] + s * d[0], P[1] + s * d[1]
                 c0 = L.V(x - nrm[0] * 1.0, y - nrm[1] * 1.0, zz)
-                d_exit = _exit((x, y), nrm, [P, Q1, Q2])
-                if d_exit - LEG_WALL - HYP_WALL < CB_ROOM:          # no head room in the void: through hole, counterbore from the far face
-                    tools.append(L.cyl(c0, L.V(nrm[0], nrm[1], 0), m6 / 2.0, d_exit + 2.0))
+                d_exit, edge = _exit((x, y), nrm, [P, Q1, Q2])
+                tri = [P, Q1, Q2]
+                ea, eb = tri[edge], tri[(edge + 1) % 3]
+                ex, ey = eb[0] - ea[0], eb[1] - ea[1]
+                sin_far = abs(nrm[0] * ey - nrm[1] * ex) / math.hypot(ex, ey)   # the ray meets the far wall at an angle: its wall
+                far = (HYP_WALL if edge == 1 else LEG_WALL) / sin_far          # length along the ray is thickness / sin (Designer gate FIX 4)
+                room = d_exit - LEG_WALL - far
+                if room >= KEY_ROOM:
+                    tools.append(L.cyl(c0, L.V(nrm[0], nrm[1], 0), m6 / 2.0, LEG_WALL + 2.0))
+                    how = "head and L-key in the void"
+                elif edge == 1:
+                    tools.append(L.cyl(c0, L.V(nrm[0], nrm[1], 0), m6 / 2.0, LEG_WALL + 2.0))
                     cb0 = L.V(x + nrm[0] * LEG_WALL, y + nrm[1] * LEG_WALL, zz)
                     tools.append(L.cyl(cb0, L.V(nrm[0], nrm[1], 0), CB_D / 2.0, d_exit - LEG_WALL + 2.0))
+                    how = "D%.0f counterbore from the outside of the hypotenuse" % CB_D
                 else:
-                    tools.append(L.cyl(c0, L.V(nrm[0], nrm[1], 0), m6 / 2.0, LEG_WALL + 2.0))
+                    raise RuntimeError("wedge %s hole s %.1f: room %.1f < %.0f and the far wall is a leg (blocked by its member)" % (tag, s, room, KEY_ROOM))
+                ROOM_LOG.append({"wedge": tag, "leg": lname, "s": s, "z": round(zz, 2), "room": round(room, 2), "far_wall": "hypotenuse" if edge == 1 else "leg",
+                                 "treatment": how, "xy": [round(x, 2), round(y, 2)], "room_status": "DERIVED"})
                 holes.append({"d": m6, "c": [x + nrm[0] * LEG_WALL / 2.0, y + nrm[1] * LEG_WALL / 2.0, zz], "axis": [nrm[0], nrm[1], 0.0]})
     return L.one_solid(L.cut(outer, tools)), holes
 
@@ -113,8 +131,8 @@ def build_wedges(p):
         P_ac = (u[0] * s_ac + tA[0] * t_ac, u[1] * s_ac + tA[1] * t_ac)
         P_ob = (u[0] * s_ob - tA[0] * t_ac, u[1] * s_ob - tA[1] * t_ac)
         assert abs(P_ac[0] - sx * w2) < 1e-6 and abs(P_ob[0] - sx * w2) < 1e-6, (P_ac, P_ob)
-        sa, ha = wedge(P_ac, (0.0, 1.0), u, leg, z0, z1, m6, slot_z)
-        so, ho = wedge(P_ob, (0.0, -1.0), u, leg, z0, z1, m6, slot_z)
+        sa, ha = wedge(P_ac, (0.0, 1.0), u, leg, z0, z1, m6, slot_z, "acute", f"node_wedge_acute_{x}")
+        so, ho = wedge(P_ob, (0.0, -1.0), u, leg, z0, z1, m6, slot_z, "obtuse", f"node_wedge_obtuse_{x}")
         acute.append((f"node_wedge_acute_{x}", sa, ha))
         obtuse.append((f"node_wedge_obtuse_{x}", so, ho))
     return {"node_wedge_acute": acute, "node_wedge_obtuse": obtuse}
@@ -207,8 +225,11 @@ def export(p=None):
         L.export_part(pid, [(i, s) for i, s, _ in inst], {
             "module": "build_parts/base_print.py", "make": "printed CF-PC", "material": "printed", "print_placement": {i: [] for i, _, _ in inst},
             "holes_design": {i: h for i, _, h in inst},
+            "driver_room": [r for r in ROOM_LOG if r["wedge"].startswith(pid)],
             "features": ["hollow wedge, leg walls %.0f, hypotenuse %.0f, mid web %.0f, open top and bottom" % (LEG_WALL, HYP_WALL, WEB),
-                         "4 x M6 clearance per leg at 30 and 80 from the corner, slot lines z 15 and 45", "60 tall flush with the member top and bottom"]})
+                         "4 x M6 clearance 6.6 (ISO 273 medium) per leg at s %s from the corner, slot lines z 15 and 45" % (HOLE_S[pid.split("_")[-1]],),
+                         "driver room >= %.0f in the void, else D%.0f counterbore from the outside of the hypotenuse" % (KEY_ROOM, CB_D),
+                         "0.5 x 45 chamfer on the bed-face outer edges (first-layer flare)", "60 tall flush with the member top and bottom"]})
     gs = build_gussets(p)
     L.export_part("foot_gusset", [(i, s) for i, s, _, _, _ in gs], {
         "module": "build_parts/base_print.py", "make": "printed CF-PC", "material": "printed",

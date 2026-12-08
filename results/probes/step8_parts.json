@@ -1,6 +1,6 @@
 {
  "sentinel": "PROBE_OK",
- "run_started_epoch": 1796687686.8555589,
+ "run_started_epoch": 1796695226.6510808,
  "freecad_version": "1.1.4",
  "instances": {
   "star_member_c": {
@@ -349,11 +349,11 @@
      "top_stop": 0.0
     },
     "stand_receiver": {
-     "load": 8.0,
-     "start": 8.0,
-     "capture_end": 8.0,
-     "park": 8.0,
-     "top_stop": 8.0
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
     },
     "holder": {
      "load": 37.0891,
@@ -376,6 +376,41 @@
      "park": 100.0,
      "top_stop": 100.0
     },
+    "plywood_base": {
+     "load": 2.0,
+     "start": 2.0,
+     "capture_end": 2.0,
+     "park": 2.0,
+     "top_stop": 2.0
+    },
+    "node_bracket_obtuse_b": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "frame_upper_c": {
+     "load": 10.0,
+     "start": 10.0,
+     "capture_end": 10.0,
+     "park": 10.0,
+     "top_stop": 10.0
+    },
+    "stand_node": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "foot_plate_b": {
+     "load": 77.7147,
+     "start": 77.7147,
+     "capture_end": 77.7147,
+     "park": 77.7147,
+     "top_stop": 77.7147
+    },
     "collar": {
      "load": 141.84,
      "start": 141.84,
@@ -383,7 +418,28 @@
      "park": 141.84,
      "top_stop": 141.84
     },
-    "foot_plate_c": {
+    "floor_pad_b": {
+     "load": 115.2147,
+     "start": 115.2147,
+     "capture_end": 115.2147,
+     "park": 115.2147,
+     "top_stop": 115.2147
+    },
+    "foot_plate_a": {
+     "load": 77.7147,
+     "start": 77.7147,
+     "capture_end": 77.7147,
+     "park": 77.7147,
+     "top_stop": 77.7147
+    },
+    "node_bracket_acute_a": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "node_bracket_obtuse_a": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
@@ -397,73 +453,12 @@
      "park": 109.94,
      "top_stop": 109.94
     },
-    "node_bracket_obtuse_b": {
+    "base_member_b": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
      "park": 0.0,
      "top_stop": 0.0
-    },
-    "receiver_shoulder": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "floor_pad_b": {
-     "load": 115.2147,
-     "start": 115.2147,
-     "capture_end": 115.2147,
-     "park": 115.2147,
-     "top_stop": 115.2147
-    },
-    "core_750": {
-     "load": 89.17,
-     "start": 30.5,
-     "capture_end": 30.5
-    },
-    "core_seat": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
-    "floor_pad_c": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "stand_node": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "plywood_base": {
-     "load": 2.0,
-     "start": 2.0,
-     "capture_end": 2.0,
-     "park": 2.0,
-     "top_stop": 2.0
-    },
-    "receiver": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "foot_plate_b": {
-     "load": 77.7147,
-     "start": 77.7147,
-     "capture_end": 77.7147,
-     "park": 77.7147,
-     "top_stop": 77.7147
     },
     "base_member_c": {
      "load": 0.0,
@@ -479,14 +474,14 @@
      "park": 115.2147,
      "top_stop": 115.2147
     },
-    "frame_upper_c": {
-     "load": 10.0,
-     "start": 10.0,
-     "capture_end": 10.0,
-     "park": 10.0,
-     "top_stop": 10.0
+    "floor_pad_c": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
     },
-    "node_bracket_obtuse_a": {
+    "receiver_shoulder": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
@@ -500,21 +495,7 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "base_member_a": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "base_member_b": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "node_bracket_acute_a": {
+    "foot_plate_c": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
@@ -528,12 +509,31 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "foot_plate_a": {
-     "load": 77.7147,
-     "start": 77.7147,
-     "capture_end": 77.7147,
-     "park": 77.7147,
-     "top_stop": 77.7147
+    "base_member_a": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_seat": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
+    },
+    "receiver": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_750": {
+     "load": 89.17,
+     "start": 30.5,
+     "capture_end": 30.5
     }
    }
   },
@@ -896,12 +896,12 @@
      "park": 149.0891,
      "top_stop": 149.0891
     },
-    "collar": {
-     "load": 141.84,
-     "start": 141.84,
-     "capture_end": 141.84,
-     "park": 141.84,
-     "top_stop": 141.84
+    "plywood_base": {
+     "load": 2.0,
+     "start": 2.0,
+     "capture_end": 2.0,
+     "park": 2.0,
+     "top_stop": 2.0
     },
     "node_bracket_obtuse_b": {
      "load": 60.0,
@@ -910,40 +910,7 @@
      "park": 60.0,
      "top_stop": 60.0
     },
-    "receiver_shoulder": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "core_750": {
-     "load": 89.17,
-     "start": 30.5,
-     "capture_end": 30.5
-    },
-    "core_seat": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
     "stand_node": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "plywood_base": {
-     "load": 2.0,
-     "start": 2.0,
-     "capture_end": 2.0,
-     "park": 2.0,
-     "top_stop": 2.0
-    },
-    "receiver": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
@@ -956,6 +923,48 @@
      "capture_end": 137.7147,
      "park": 137.7147,
      "top_stop": 137.7147
+    },
+    "frame_upper_a": {
+     "load": 10.0,
+     "start": 10.0,
+     "capture_end": 10.0,
+     "park": 10.0,
+     "top_stop": 10.0
+    },
+    "collar": {
+     "load": 141.84,
+     "start": 141.84,
+     "capture_end": 141.84,
+     "park": 141.84,
+     "top_stop": 141.84
+    },
+    "foot_plate_a": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "node_bracket_acute_a": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "node_bracket_obtuse_a": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "base_member_b": {
+     "load": 60.0,
+     "start": 60.0,
+     "capture_end": 60.0,
+     "park": 60.0,
+     "top_stop": 60.0
     },
     "base_member_c": {
      "load": 0.0,
@@ -971,21 +980,7 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "rail_low_a": {
-     "load": 109.94,
-     "start": 109.94,
-     "capture_end": 109.94,
-     "park": 109.94,
-     "top_stop": 109.94
-    },
-    "frame_upper_a": {
-     "load": 10.0,
-     "start": 10.0,
-     "capture_end": 10.0,
-     "park": 10.0,
-     "top_stop": 10.0
-    },
-    "node_bracket_obtuse_a": {
+    "receiver_shoulder": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
@@ -999,27 +994,6 @@
      "park": 60.0,
      "top_stop": 60.0
     },
-    "base_member_a": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "base_member_b": {
-     "load": 60.0,
-     "start": 60.0,
-     "capture_end": 60.0,
-     "park": 60.0,
-     "top_stop": 60.0
-    },
-    "node_bracket_acute_a": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
     "collet": {
      "load": 28.0,
      "start": 28.0,
@@ -1027,12 +1001,38 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "foot_plate_a": {
+    "base_member_a": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
      "park": 0.0,
      "top_stop": 0.0
+    },
+    "core_seat": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
+    },
+    "receiver": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_750": {
+     "load": 89.17,
+     "start": 30.5,
+     "capture_end": 30.5
+    },
+    "rail_low_a": {
+     "load": 109.94,
+     "start": 109.94,
+     "capture_end": 109.94,
+     "park": 109.94,
+     "top_stop": 109.94
     }
    }
   },
@@ -1395,12 +1395,12 @@
      "park": 149.0891,
      "top_stop": 149.0891
     },
-    "collar": {
-     "load": 141.84,
-     "start": 141.84,
-     "capture_end": 141.84,
-     "park": 141.84,
-     "top_stop": 141.84
+    "plywood_base": {
+     "load": 2.0,
+     "start": 2.0,
+     "capture_end": 2.0,
+     "park": 2.0,
+     "top_stop": 2.0
     },
     "node_bracket_obtuse_b": {
      "load": 0.0,
@@ -1409,54 +1409,7 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "receiver_shoulder": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "floor_pad_b": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "core_750": {
-     "load": 89.17,
-     "start": 30.5,
-     "capture_end": 30.5
-    },
-    "core_seat": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
-    "rail_low_b": {
-     "load": 109.94,
-     "start": 109.94,
-     "capture_end": 109.94,
-     "park": 109.94,
-     "top_stop": 109.94
-    },
     "stand_node": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "plywood_base": {
-     "load": 2.0,
-     "start": 2.0,
-     "capture_end": 2.0,
-     "park": 2.0,
-     "top_stop": 2.0
-    },
-    "receiver": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
@@ -1470,28 +1423,49 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "base_member_c": {
+    "collar": {
+     "load": 141.84,
+     "start": 141.84,
+     "capture_end": 141.84,
+     "park": 141.84,
+     "top_stop": 141.84
+    },
+    "floor_pad_b": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
      "park": 0.0,
      "top_stop": 0.0
     },
-    "node_bracket_obtuse_a": {
+    "foot_plate_a": {
+     "load": 137.7147,
+     "start": 137.7147,
+     "capture_end": 137.7147,
+     "park": 137.7147,
+     "top_stop": 137.7147
+    },
+    "node_bracket_acute_a": {
      "load": 60.0,
      "start": 60.0,
      "capture_end": 60.0,
      "park": 60.0,
      "top_stop": 60.0
     },
-    "node_bracket_acute_b": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
+    "rail_low_b": {
+     "load": 109.94,
+     "start": 109.94,
+     "capture_end": 109.94,
+     "park": 109.94,
+     "top_stop": 109.94
     },
-    "base_member_a": {
+    "frame_upper_b": {
+     "load": 10.0,
+     "start": 10.0,
+     "capture_end": 10.0,
+     "park": 10.0,
+     "top_stop": 10.0
+    },
+    "node_bracket_obtuse_a": {
      "load": 60.0,
      "start": 60.0,
      "capture_end": 60.0,
@@ -1505,12 +1479,26 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "node_bracket_acute_a": {
-     "load": 60.0,
-     "start": 60.0,
-     "capture_end": 60.0,
-     "park": 60.0,
-     "top_stop": 60.0
+    "base_member_c": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "receiver_shoulder": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "node_bracket_acute_b": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
     },
     "collet": {
      "load": 28.0,
@@ -1519,19 +1507,31 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "frame_upper_b": {
-     "load": 10.0,
-     "start": 10.0,
-     "capture_end": 10.0,
-     "park": 10.0,
-     "top_stop": 10.0
+    "base_member_a": {
+     "load": 60.0,
+     "start": 60.0,
+     "capture_end": 60.0,
+     "park": 60.0,
+     "top_stop": 60.0
     },
-    "foot_plate_a": {
-     "load": 137.7147,
-     "start": 137.7147,
-     "capture_end": 137.7147,
-     "park": 137.7147,
-     "top_stop": 137.7147
+    "core_seat": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
+    },
+    "receiver": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_750": {
+     "load": 89.17,
+     "start": 30.5,
+     "capture_end": 30.5
     }
    }
   },
@@ -1539,8 +1539,8 @@
    "part": "node_wedge_acute",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 120957.44,
-   "mass_kg": 0.1512,
+   "volume_mm3": 117566.815,
+   "mass_kg": 0.14696,
    "material": "printed",
    "bbox": [
     -116.6025,
@@ -1555,7 +1555,7 @@
      "d": 6.6,
      "c": [
       -34.0,
-      81.9615,
+      86.9615,
       66.05
      ],
      "axis": [
@@ -1568,7 +1568,7 @@
      "d": 6.6,
      "c": [
       -34.0,
-      131.9615,
+      136.9615,
       66.05
      ],
      "axis": [
@@ -1581,7 +1581,7 @@
      "d": 6.6,
      "c": [
       -34.0,
-      81.9615,
+      86.9615,
       36.05
      ],
      "axis": [
@@ -1594,7 +1594,7 @@
      "d": 6.6,
      "c": [
       -34.0,
-      131.9615,
+      136.9615,
       36.05
      ],
      "axis": [
@@ -1606,8 +1606,8 @@
     {
      "d": 6.6,
      "c": [
-      -97.282,
-      95.4256,
+      -101.6122,
+      97.9256,
       66.05
      ],
      "axis": [
@@ -1619,8 +1619,8 @@
     {
      "d": 6.6,
      "c": [
-      -53.9808,
-      70.4256,
+      -58.3109,
+      72.9256,
       66.05
      ],
      "axis": [
@@ -1632,8 +1632,8 @@
     {
      "d": 6.6,
      "c": [
-      -97.282,
-      95.4256,
+      -101.6122,
+      97.9256,
       36.05
      ],
      "axis": [
@@ -1645,8 +1645,60 @@
     {
      "d": 6.6,
      "c": [
-      -53.9808,
-      70.4256,
+      -58.3109,
+      72.9256,
+      36.05
+     ],
+     "axis": [
+      0.5,
+      0.866025,
+      0.0
+     ]
+    },
+    {
+     "d": 11.0,
+     "c": [
+      -47.9904,
+      136.9615,
+      66.05
+     ],
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "d": 11.0,
+     "c": [
+      -94.617,
+      110.0417,
+      66.05
+     ],
+     "axis": [
+      0.5,
+      0.866025,
+      0.0
+     ]
+    },
+    {
+     "d": 11.0,
+     "c": [
+      -47.9904,
+      136.9615,
+      36.05
+     ],
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "d": 11.0,
+     "c": [
+      -94.617,
+      110.0417,
       36.05
      ],
      "axis": [
@@ -1738,12 +1790,12 @@
      "park": 149.0891,
      "top_stop": 149.0891
     },
-    "collar": {
-     "load": 141.84,
-     "start": 141.84,
-     "capture_end": 141.84,
-     "park": 141.84,
-     "top_stop": 141.84
+    "plywood_base": {
+     "load": 2.0,
+     "start": 2.0,
+     "capture_end": 2.0,
+     "park": 2.0,
+     "top_stop": 2.0
     },
     "node_bracket_obtuse_b": {
      "load": 63.0223,
@@ -1752,40 +1804,7 @@
      "park": 63.0223,
      "top_stop": 63.0223
     },
-    "receiver_shoulder": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "core_750": {
-     "load": 89.1916,
-     "start": 30.563,
-     "capture_end": 30.563
-    },
-    "core_seat": {
-     "load": 28.0381,
-     "start": 28.0381,
-     "capture_end": 28.0381,
-     "park": 28.0381,
-     "top_stop": 28.0381
-    },
     "stand_node": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "plywood_base": {
-     "load": 2.0,
-     "start": 2.0,
-     "capture_end": 2.0,
-     "park": 2.0,
-     "top_stop": 2.0
-    },
-    "receiver": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
@@ -1798,6 +1817,48 @@
      "capture_end": 137.7147,
      "park": 137.7147,
      "top_stop": 137.7147
+    },
+    "frame_upper_a": {
+     "load": 94.097,
+     "start": 94.097,
+     "capture_end": 94.097,
+     "park": 94.097,
+     "top_stop": 94.097
+    },
+    "collar": {
+     "load": 141.84,
+     "start": 141.84,
+     "capture_end": 141.84,
+     "park": 141.84,
+     "top_stop": 141.84
+    },
+    "foot_plate_a": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "node_bracket_acute_a": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "node_bracket_obtuse_a": {
+     "load": 19.2825,
+     "start": 19.2825,
+     "capture_end": 19.2825,
+     "park": 19.2825,
+     "top_stop": 19.2825
+    },
+    "base_member_b": {
+     "load": 60.0,
+     "start": 60.0,
+     "capture_end": 60.0,
+     "park": 60.0,
+     "top_stop": 60.0
     },
     "base_member_c": {
      "load": 0.0,
@@ -1813,26 +1874,12 @@
      "park": 28.6122,
      "top_stop": 28.6122
     },
-    "rail_low_a": {
-     "load": 143.2425,
-     "start": 143.2425,
-     "capture_end": 143.2425,
-     "park": 143.2425,
-     "top_stop": 143.2425
-    },
-    "frame_upper_a": {
-     "load": 94.097,
-     "start": 94.097,
-     "capture_end": 94.097,
-     "park": 94.097,
-     "top_stop": 94.097
-    },
-    "node_bracket_obtuse_a": {
-     "load": 19.2825,
-     "start": 19.2825,
-     "capture_end": 19.2825,
-     "park": 19.2825,
-     "top_stop": 19.2825
+    "receiver_shoulder": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
     },
     "node_bracket_acute_b": {
      "load": 60.0,
@@ -1841,27 +1888,6 @@
      "park": 60.0,
      "top_stop": 60.0
     },
-    "base_member_a": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "base_member_b": {
-     "load": 60.0,
-     "start": 60.0,
-     "capture_end": 60.0,
-     "park": 60.0,
-     "top_stop": 60.0
-    },
-    "node_bracket_acute_a": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
     "collet": {
      "load": 28.0,
      "start": 28.0,
@@ -1869,12 +1895,38 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "foot_plate_a": {
+    "base_member_a": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
      "park": 0.0,
      "top_stop": 0.0
+    },
+    "core_seat": {
+     "load": 28.0381,
+     "start": 28.0381,
+     "capture_end": 28.0381,
+     "park": 28.0381,
+     "top_stop": 28.0381
+    },
+    "receiver": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_750": {
+     "load": 89.1916,
+     "start": 30.563,
+     "capture_end": 30.563
+    },
+    "rail_low_a": {
+     "load": 143.2425,
+     "start": 143.2425,
+     "capture_end": 143.2425,
+     "park": 143.2425,
+     "top_stop": 143.2425
     }
    },
    "print_bbox": [
@@ -1887,8 +1939,8 @@
    "part": "node_wedge_acute",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 120957.44,
-   "mass_kg": 0.1512,
+   "volume_mm3": 117566.815,
+   "mass_kg": 0.14696,
    "material": "printed",
    "bbox": [
     30.0,
@@ -1903,7 +1955,7 @@
      "d": 6.6,
      "c": [
       34.0,
-      81.9615,
+      86.9615,
       66.05
      ],
      "axis": [
@@ -1916,7 +1968,7 @@
      "d": 6.6,
      "c": [
       34.0,
-      131.9615,
+      136.9615,
       66.05
      ],
      "axis": [
@@ -1929,7 +1981,7 @@
      "d": 6.6,
      "c": [
       34.0,
-      81.9615,
+      86.9615,
       36.05
      ],
      "axis": [
@@ -1942,7 +1994,7 @@
      "d": 6.6,
      "c": [
       34.0,
-      131.9615,
+      136.9615,
       36.05
      ],
      "axis": [
@@ -1954,8 +2006,8 @@
     {
      "d": 6.6,
      "c": [
-      97.282,
-      95.4256,
+      101.6122,
+      97.9256,
       66.05
      ],
      "axis": [
@@ -1967,8 +2019,8 @@
     {
      "d": 6.6,
      "c": [
-      53.9808,
-      70.4256,
+      58.3109,
+      72.9256,
       66.05
      ],
      "axis": [
@@ -1980,8 +2032,8 @@
     {
      "d": 6.6,
      "c": [
-      97.282,
-      95.4256,
+      101.6122,
+      97.9256,
       36.05
      ],
      "axis": [
@@ -1993,8 +2045,60 @@
     {
      "d": 6.6,
      "c": [
-      53.9808,
-      70.4256,
+      58.3109,
+      72.9256,
+      36.05
+     ],
+     "axis": [
+      -0.5,
+      0.866025,
+      0.0
+     ]
+    },
+    {
+     "d": 11.0,
+     "c": [
+      47.9904,
+      136.9615,
+      66.05
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "d": 11.0,
+     "c": [
+      94.617,
+      110.0417,
+      66.05
+     ],
+     "axis": [
+      -0.5,
+      0.866025,
+      0.0
+     ]
+    },
+    {
+     "d": 11.0,
+     "c": [
+      47.9904,
+      136.9615,
+      36.05
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "d": 11.0,
+     "c": [
+      94.617,
+      110.0417,
       36.05
      ],
      "axis": [
@@ -2086,12 +2190,12 @@
      "park": 149.0891,
      "top_stop": 149.0891
     },
-    "collar": {
-     "load": 141.84,
-     "start": 141.84,
-     "capture_end": 141.84,
-     "park": 141.84,
-     "top_stop": 141.84
+    "plywood_base": {
+     "load": 2.0,
+     "start": 2.0,
+     "capture_end": 2.0,
+     "park": 2.0,
+     "top_stop": 2.0
     },
     "node_bracket_obtuse_b": {
      "load": 19.2825,
@@ -2100,54 +2204,7 @@
      "park": 19.2825,
      "top_stop": 19.2825
     },
-    "receiver_shoulder": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "floor_pad_b": {
-     "load": 28.6122,
-     "start": 28.6122,
-     "capture_end": 28.6122,
-     "park": 28.6122,
-     "top_stop": 28.6122
-    },
-    "core_750": {
-     "load": 89.1916,
-     "start": 30.563,
-     "capture_end": 30.563
-    },
-    "core_seat": {
-     "load": 28.0381,
-     "start": 28.0381,
-     "capture_end": 28.0381,
-     "park": 28.0381,
-     "top_stop": 28.0381
-    },
-    "rail_low_b": {
-     "load": 143.2425,
-     "start": 143.2425,
-     "capture_end": 143.2425,
-     "park": 143.2425,
-     "top_stop": 143.2425
-    },
     "stand_node": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "plywood_base": {
-     "load": 2.0,
-     "start": 2.0,
-     "capture_end": 2.0,
-     "park": 2.0,
-     "top_stop": 2.0
-    },
-    "receiver": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
@@ -2161,40 +2218,26 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "base_member_c": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
+    "collar": {
+     "load": 141.84,
+     "start": 141.84,
+     "capture_end": 141.84,
+     "park": 141.84,
+     "top_stop": 141.84
     },
-    "node_bracket_obtuse_a": {
-     "load": 63.0223,
-     "start": 63.0223,
-     "capture_end": 63.0223,
-     "park": 63.0223,
-     "top_stop": 63.0223
+    "floor_pad_b": {
+     "load": 28.6122,
+     "start": 28.6122,
+     "capture_end": 28.6122,
+     "park": 28.6122,
+     "top_stop": 28.6122
     },
-    "node_bracket_acute_b": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "base_member_a": {
-     "load": 60.0,
-     "start": 60.0,
-     "capture_end": 60.0,
-     "park": 60.0,
-     "top_stop": 60.0
-    },
-    "base_member_b": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
+    "foot_plate_a": {
+     "load": 137.7147,
+     "start": 137.7147,
+     "capture_end": 137.7147,
+     "park": 137.7147,
+     "top_stop": 137.7147
     },
     "node_bracket_acute_a": {
      "load": 60.0,
@@ -2203,12 +2246,12 @@
      "park": 60.0,
      "top_stop": 60.0
     },
-    "collet": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
+    "rail_low_b": {
+     "load": 143.2425,
+     "start": 143.2425,
+     "capture_end": 143.2425,
+     "park": 143.2425,
+     "top_stop": 143.2425
     },
     "frame_upper_b": {
      "load": 94.097,
@@ -2217,12 +2260,73 @@
      "park": 94.097,
      "top_stop": 94.097
     },
-    "foot_plate_a": {
-     "load": 137.7147,
-     "start": 137.7147,
-     "capture_end": 137.7147,
-     "park": 137.7147,
-     "top_stop": 137.7147
+    "node_bracket_obtuse_a": {
+     "load": 63.0223,
+     "start": 63.0223,
+     "capture_end": 63.0223,
+     "park": 63.0223,
+     "top_stop": 63.0223
+    },
+    "base_member_b": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "base_member_c": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "receiver_shoulder": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "node_bracket_acute_b": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "collet": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
+    },
+    "base_member_a": {
+     "load": 60.0,
+     "start": 60.0,
+     "capture_end": 60.0,
+     "park": 60.0,
+     "top_stop": 60.0
+    },
+    "core_seat": {
+     "load": 28.0381,
+     "start": 28.0381,
+     "capture_end": 28.0381,
+     "park": 28.0381,
+     "top_stop": 28.0381
+    },
+    "receiver": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_750": {
+     "load": 89.1916,
+     "start": 30.563,
+     "capture_end": 30.563
     }
    },
    "print_bbox": [
@@ -2235,8 +2339,8 @@
    "part": "node_wedge_obtuse",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 134470.332,
-   "mass_kg": 0.16809,
+   "volume_mm3": 132252.477,
+   "mass_kg": 0.16532,
    "material": "printed",
    "bbox": [
     -116.6025,
@@ -2367,6 +2471,32 @@
     {
      "d": 11.0,
      "c": [
+      -68.5278,
+      -47.3205,
+      66.05
+     ],
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "d": 11.0,
+     "c": [
+      -74.4508,
+      -34.3115,
+      66.05
+     ],
+     "axis": [
+      -0.5,
+      -0.866025,
+      0.0
+     ]
+    },
+    {
+     "d": 11.0,
+     "c": [
       -104.6688,
       13.3494,
       66.05
@@ -2387,6 +2517,32 @@
      "axis": [
       -1.0,
       0.0,
+      0.0
+     ]
+    },
+    {
+     "d": 11.0,
+     "c": [
+      -68.5278,
+      -47.3205,
+      36.05
+     ],
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "d": 11.0,
+     "c": [
+      -74.4508,
+      -34.3115,
+      36.05
+     ],
+     "axis": [
+      -0.5,
+      -0.866025,
       0.0
      ]
     },
@@ -2493,19 +2649,12 @@
      "park": 149.0891,
      "top_stop": 149.0891
     },
-    "collar": {
-     "load": 141.84,
-     "start": 141.84,
-     "capture_end": 141.84,
-     "park": 141.84,
-     "top_stop": 141.84
-    },
-    "foot_plate_c": {
-     "load": 67.6795,
-     "start": 67.6795,
-     "capture_end": 67.6795,
-     "park": 67.6795,
-     "top_stop": 67.6795
+    "plywood_base": {
+     "load": 2.0,
+     "start": 2.0,
+     "capture_end": 2.0,
+     "park": 2.0,
+     "top_stop": 2.0
     },
     "node_bracket_obtuse_b": {
      "load": 60.0,
@@ -2514,47 +2663,14 @@
      "park": 60.0,
      "top_stop": 60.0
     },
-    "receiver_shoulder": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "core_750": {
-     "load": 89.17,
-     "start": 30.5,
-     "capture_end": 30.5
-    },
-    "core_seat": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
-    "floor_pad_c": {
-     "load": 67.6795,
-     "start": 67.6795,
-     "capture_end": 67.6795,
-     "park": 67.6795,
-     "top_stop": 67.6795
+    "frame_upper_c": {
+     "load": 143.0295,
+     "start": 143.0295,
+     "capture_end": 143.0295,
+     "park": 143.0295,
+     "top_stop": 143.0295
     },
     "stand_node": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "plywood_base": {
-     "load": 2.0,
-     "start": 2.0,
-     "capture_end": 2.0,
-     "park": 2.0,
-     "top_stop": 2.0
-    },
-    "receiver": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
@@ -2567,6 +2683,48 @@
      "capture_end": 137.7147,
      "park": 137.7147,
      "top_stop": 137.7147
+    },
+    "frame_upper_a": {
+     "load": 118.083,
+     "start": 118.083,
+     "capture_end": 118.083,
+     "park": 118.083,
+     "top_stop": 118.083
+    },
+    "collar": {
+     "load": 141.84,
+     "start": 141.84,
+     "capture_end": 141.84,
+     "park": 141.84,
+     "top_stop": 141.84
+    },
+    "foot_plate_a": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "node_bracket_acute_a": {
+     "load": 19.2825,
+     "start": 19.2825,
+     "capture_end": 19.2825,
+     "park": 19.2825,
+     "top_stop": 19.2825
+    },
+    "node_bracket_obtuse_a": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "base_member_b": {
+     "load": 60.0,
+     "start": 60.0,
+     "capture_end": 60.0,
+     "park": 60.0,
+     "top_stop": 60.0
     },
     "base_member_c": {
      "load": 0.0,
@@ -2582,21 +2740,14 @@
      "park": 44.3146,
      "top_stop": 44.3146
     },
-    "frame_upper_c": {
-     "load": 143.0295,
-     "start": 143.0295,
-     "capture_end": 143.0295,
-     "park": 143.0295,
-     "top_stop": 143.0295
+    "floor_pad_c": {
+     "load": 67.6795,
+     "start": 67.6795,
+     "capture_end": 67.6795,
+     "park": 67.6795,
+     "top_stop": 67.6795
     },
-    "frame_upper_a": {
-     "load": 118.083,
-     "start": 118.083,
-     "capture_end": 118.083,
-     "park": 118.083,
-     "top_stop": 118.083
-    },
-    "node_bracket_obtuse_a": {
+    "receiver_shoulder": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
@@ -2610,26 +2761,12 @@
      "park": 63.0223,
      "top_stop": 63.0223
     },
-    "base_member_a": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "base_member_b": {
-     "load": 60.0,
-     "start": 60.0,
-     "capture_end": 60.0,
-     "park": 60.0,
-     "top_stop": 60.0
-    },
-    "node_bracket_acute_a": {
-     "load": 19.2825,
-     "start": 19.2825,
-     "capture_end": 19.2825,
-     "park": 19.2825,
-     "top_stop": 19.2825
+    "foot_plate_c": {
+     "load": 67.6795,
+     "start": 67.6795,
+     "capture_end": 67.6795,
+     "park": 67.6795,
+     "top_stop": 67.6795
     },
     "collet": {
      "load": 28.0,
@@ -2638,12 +2775,31 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "foot_plate_a": {
+    "base_member_a": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
      "park": 0.0,
      "top_stop": 0.0
+    },
+    "core_seat": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
+    },
+    "receiver": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_750": {
+     "load": 89.17,
+     "start": 30.5,
+     "capture_end": 30.5
     }
    },
    "print_bbox": [
@@ -2656,8 +2812,8 @@
    "part": "node_wedge_obtuse",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 134470.327,
-   "mass_kg": 0.16809,
+   "volume_mm3": 132252.482,
+   "mass_kg": 0.16532,
    "material": "printed",
    "bbox": [
     30.0,
@@ -2788,6 +2944,32 @@
     {
      "d": 11.0,
      "c": [
+      68.5278,
+      -47.3205,
+      66.05
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "d": 11.0,
+     "c": [
+      76.0385,
+      -37.0615,
+      66.05
+     ],
+     "axis": [
+      0.5,
+      -0.866025,
+      0.0
+     ]
+    },
+    {
+     "d": 11.0,
+     "c": [
       104.6688,
       13.3494,
       66.05
@@ -2808,6 +2990,32 @@
      "axis": [
       1.0,
       0.0,
+      0.0
+     ]
+    },
+    {
+     "d": 11.0,
+     "c": [
+      68.5278,
+      -47.3205,
+      36.05
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "d": 11.0,
+     "c": [
+      76.0385,
+      -37.0615,
+      36.05
+     ],
+     "axis": [
+      0.5,
+      -0.866025,
       0.0
      ]
     },
@@ -2914,66 +3122,12 @@
      "park": 149.0891,
      "top_stop": 149.0891
     },
-    "collar": {
-     "load": 141.84,
-     "start": 141.84,
-     "capture_end": 141.84,
-     "park": 141.84,
-     "top_stop": 141.84
-    },
-    "foot_plate_c": {
-     "load": 67.6795,
-     "start": 67.6795,
-     "capture_end": 67.6795,
-     "park": 67.6795,
-     "top_stop": 67.6795
-    },
-    "node_bracket_obtuse_b": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "receiver_shoulder": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "floor_pad_b": {
-     "load": 44.3146,
-     "start": 44.3146,
-     "capture_end": 44.3146,
-     "park": 44.3146,
-     "top_stop": 44.3146
-    },
-    "core_750": {
-     "load": 89.17,
-     "start": 30.5,
-     "capture_end": 30.5
-    },
-    "core_seat": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
-    "floor_pad_c": {
-     "load": 67.6795,
-     "start": 67.6795,
-     "capture_end": 67.6795,
-     "park": 67.6795,
-     "top_stop": 67.6795
-    },
-    "stand_node": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
+    "loadcell_box": {
+     "load": 174.2339,
+     "start": 174.2339,
+     "capture_end": 174.2339,
+     "park": 174.2339,
+     "top_stop": 174.2339
     },
     "plywood_base": {
      "load": 2.0,
@@ -2982,21 +3136,7 @@
      "park": 2.0,
      "top_stop": 2.0
     },
-    "receiver": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "foot_plate_b": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "base_member_c": {
+    "node_bracket_obtuse_b": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
@@ -3010,21 +3150,56 @@
      "park": 143.0295,
      "top_stop": 143.0295
     },
+    "stand_node": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "foot_plate_b": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "collar": {
+     "load": 141.84,
+     "start": 141.84,
+     "capture_end": 141.84,
+     "park": 141.84,
+     "top_stop": 141.84
+    },
+    "floor_pad_b": {
+     "load": 44.3146,
+     "start": 44.3146,
+     "capture_end": 44.3146,
+     "park": 44.3146,
+     "top_stop": 44.3146
+    },
+    "foot_plate_a": {
+     "load": 137.7147,
+     "start": 137.7147,
+     "capture_end": 137.7147,
+     "park": 137.7147,
+     "top_stop": 137.7147
+    },
+    "node_bracket_acute_a": {
+     "load": 63.0223,
+     "start": 63.0223,
+     "capture_end": 63.0223,
+     "park": 63.0223,
+     "top_stop": 63.0223
+    },
+    "frame_upper_b": {
+     "load": 118.083,
+     "start": 118.083,
+     "capture_end": 118.083,
+     "park": 118.083,
+     "top_stop": 118.083
+    },
     "node_bracket_obtuse_a": {
-     "load": 60.0,
-     "start": 60.0,
-     "capture_end": 60.0,
-     "park": 60.0,
-     "top_stop": 60.0
-    },
-    "node_bracket_acute_b": {
-     "load": 19.2825,
-     "start": 19.2825,
-     "capture_end": 19.2825,
-     "park": 19.2825,
-     "top_stop": 19.2825
-    },
-    "base_member_a": {
      "load": 60.0,
      "start": 60.0,
      "capture_end": 60.0,
@@ -3038,12 +3213,40 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "node_bracket_acute_a": {
-     "load": 63.0223,
-     "start": 63.0223,
-     "capture_end": 63.0223,
-     "park": 63.0223,
-     "top_stop": 63.0223
+    "base_member_c": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "floor_pad_c": {
+     "load": 67.6795,
+     "start": 67.6795,
+     "capture_end": 67.6795,
+     "park": 67.6795,
+     "top_stop": 67.6795
+    },
+    "receiver_shoulder": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "node_bracket_acute_b": {
+     "load": 19.2825,
+     "start": 19.2825,
+     "capture_end": 19.2825,
+     "park": 19.2825,
+     "top_stop": 19.2825
+    },
+    "foot_plate_c": {
+     "load": 67.6795,
+     "start": 67.6795,
+     "capture_end": 67.6795,
+     "park": 67.6795,
+     "top_stop": 67.6795
     },
     "collet": {
      "load": 28.0,
@@ -3052,19 +3255,31 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "frame_upper_b": {
-     "load": 118.083,
-     "start": 118.083,
-     "capture_end": 118.083,
-     "park": 118.083,
-     "top_stop": 118.083
+    "base_member_a": {
+     "load": 60.0,
+     "start": 60.0,
+     "capture_end": 60.0,
+     "park": 60.0,
+     "top_stop": 60.0
     },
-    "foot_plate_a": {
-     "load": 137.7147,
-     "start": 137.7147,
-     "capture_end": 137.7147,
-     "park": 137.7147,
-     "top_stop": 137.7147
+    "core_seat": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
+    },
+    "receiver": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_750": {
+     "load": 89.17,
+     "start": 30.5,
+     "capture_end": 30.5
     }
    },
    "print_bbox": [
@@ -3189,47 +3404,12 @@
      "park": 161.098,
      "top_stop": 161.098
     },
-    "collar": {
-     "load": 138.7533,
-     "start": 138.7533,
-     "capture_end": 138.7533,
-     "park": 138.7533,
-     "top_stop": 138.7533
-    },
-    "receiver_shoulder": {
-     "load": 101.9372,
-     "start": 101.9372,
-     "capture_end": 101.9372,
-     "park": 101.9372,
-     "top_stop": 101.9372
-    },
     "plywood_base": {
      "load": 72.0,
      "start": 72.0,
      "capture_end": 72.0,
      "park": 72.0,
      "top_stop": 72.0
-    },
-    "receiver": {
-     "load": 129.7424,
-     "start": 129.7424,
-     "capture_end": 129.7424,
-     "park": 129.7424,
-     "top_stop": 129.7424
-    },
-    "floor_pad_a": {
-     "load": 70.0,
-     "start": 70.0,
-     "capture_end": 70.0,
-     "park": 70.0,
-     "top_stop": 70.0
-    },
-    "rail_low_a": {
-     "load": 19.4856,
-     "start": 19.4856,
-     "capture_end": 19.4856,
-     "park": 19.4856,
-     "top_stop": 19.4856
     },
     "frame_upper_a": {
      "load": 0.0,
@@ -3238,19 +3418,19 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "node_bracket_obtuse_a": {
-     "load": 141.4366,
-     "start": 141.4366,
-     "capture_end": 141.4366,
-     "park": 141.4366,
-     "top_stop": 141.4366
+    "collar": {
+     "load": 138.7533,
+     "start": 138.7533,
+     "capture_end": 138.7533,
+     "park": 138.7533,
+     "top_stop": 138.7533
     },
-    "base_member_a": {
-     "load": 10.0,
-     "start": 10.0,
-     "capture_end": 10.0,
-     "park": 10.0,
-     "top_stop": 10.0
+    "foot_plate_a": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
     },
     "node_bracket_acute_a": {
      "load": 69.4055,
@@ -3259,6 +3439,27 @@
      "park": 69.4055,
      "top_stop": 69.4055
     },
+    "node_bracket_obtuse_a": {
+     "load": 141.4366,
+     "start": 141.4366,
+     "capture_end": 141.4366,
+     "park": 141.4366,
+     "top_stop": 141.4366
+    },
+    "floor_pad_a": {
+     "load": 70.0,
+     "start": 70.0,
+     "capture_end": 70.0,
+     "park": 70.0,
+     "top_stop": 70.0
+    },
+    "receiver_shoulder": {
+     "load": 101.9372,
+     "start": 101.9372,
+     "capture_end": 101.9372,
+     "park": 101.9372,
+     "top_stop": 101.9372
+    },
     "collet": {
      "load": 147.936,
      "start": 147.936,
@@ -3266,12 +3467,26 @@
      "park": 147.936,
      "top_stop": 147.936
     },
-    "foot_plate_a": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
+    "base_member_a": {
+     "load": 10.0,
+     "start": 10.0,
+     "capture_end": 10.0,
+     "park": 10.0,
+     "top_stop": 10.0
+    },
+    "receiver": {
+     "load": 129.7424,
+     "start": 129.7424,
+     "capture_end": 129.7424,
+     "park": 129.7424,
+     "top_stop": 129.7424
+    },
+    "rail_low_a": {
+     "load": 19.4856,
+     "start": 19.4856,
+     "capture_end": 19.4856,
+     "park": 19.4856,
+     "top_stop": 19.4856
     }
    },
    "print_bbox": [
@@ -3389,33 +3604,12 @@
      "park": 161.098,
      "top_stop": 161.098
     },
-    "receiver_shoulder": {
-     "load": 140.1809,
-     "start": 140.1809,
-     "capture_end": 140.1809,
-     "park": 140.1809,
-     "top_stop": 140.1809
-    },
     "plywood_base": {
      "load": 72.0,
      "start": 72.0,
      "capture_end": 72.0,
      "park": 72.0,
      "top_stop": 72.0
-    },
-    "floor_pad_a": {
-     "load": 70.0,
-     "start": 70.0,
-     "capture_end": 70.0,
-     "park": 70.0,
-     "top_stop": 70.0
-    },
-    "rail_low_a": {
-     "load": 11.25,
-     "start": 11.25,
-     "capture_end": 11.25,
-     "park": 11.25,
-     "top_stop": 11.25
     },
     "frame_upper_a": {
      "load": 0.0,
@@ -3424,19 +3618,12 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "node_bracket_obtuse_a": {
-     "load": 127.099,
-     "start": 127.099,
-     "capture_end": 127.099,
-     "park": 127.099,
-     "top_stop": 127.099
-    },
-    "base_member_a": {
-     "load": 10.0,
-     "start": 10.0,
-     "capture_end": 10.0,
-     "park": 10.0,
-     "top_stop": 10.0
+    "foot_plate_a": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
     },
     "node_bracket_acute_a": {
      "load": 123.9676,
@@ -3445,12 +3632,40 @@
      "park": 123.9676,
      "top_stop": 123.9676
     },
-    "foot_plate_a": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
+    "node_bracket_obtuse_a": {
+     "load": 127.099,
+     "start": 127.099,
+     "capture_end": 127.099,
+     "park": 127.099,
+     "top_stop": 127.099
+    },
+    "floor_pad_a": {
+     "load": 70.0,
+     "start": 70.0,
+     "capture_end": 70.0,
+     "park": 70.0,
+     "top_stop": 70.0
+    },
+    "receiver_shoulder": {
+     "load": 140.1809,
+     "start": 140.1809,
+     "capture_end": 140.1809,
+     "park": 140.1809,
+     "top_stop": 140.1809
+    },
+    "base_member_a": {
+     "load": 10.0,
+     "start": 10.0,
+     "capture_end": 10.0,
+     "park": 10.0,
+     "top_stop": 10.0
+    },
+    "rail_low_a": {
+     "load": 11.25,
+     "start": 11.25,
+     "capture_end": 11.25,
+     "park": 11.25,
+     "top_stop": 11.25
     }
    },
    "print_bbox": [
@@ -3568,6 +3783,13 @@
      "park": 161.098,
      "top_stop": 161.098
     },
+    "plywood_base": {
+     "load": 72.0,
+     "start": 72.0,
+     "capture_end": 72.0,
+     "park": 72.0,
+     "top_stop": 72.0
+    },
     "node_bracket_obtuse_b": {
      "load": 127.099,
      "start": 127.099,
@@ -3575,12 +3797,12 @@
      "park": 127.099,
      "top_stop": 127.099
     },
-    "receiver_shoulder": {
-     "load": 140.1809,
-     "start": 140.1809,
-     "capture_end": 140.1809,
-     "park": 140.1809,
-     "top_stop": 140.1809
+    "foot_plate_b": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
     },
     "floor_pad_b": {
      "load": 70.0,
@@ -3596,26 +3818,12 @@
      "park": 11.25,
      "top_stop": 11.25
     },
-    "plywood_base": {
-     "load": 72.0,
-     "start": 72.0,
-     "capture_end": 72.0,
-     "park": 72.0,
-     "top_stop": 72.0
-    },
-    "foot_plate_b": {
+    "frame_upper_b": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
      "park": 0.0,
      "top_stop": 0.0
-    },
-    "node_bracket_acute_b": {
-     "load": 123.9676,
-     "start": 123.9676,
-     "capture_end": 123.9676,
-     "park": 123.9676,
-     "top_stop": 123.9676
     },
     "base_member_b": {
      "load": 10.0,
@@ -3624,12 +3832,19 @@
      "park": 10.0,
      "top_stop": 10.0
     },
-    "frame_upper_b": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
+    "receiver_shoulder": {
+     "load": 140.1809,
+     "start": 140.1809,
+     "capture_end": 140.1809,
+     "park": 140.1809,
+     "top_stop": 140.1809
+    },
+    "node_bracket_acute_b": {
+     "load": 123.9676,
+     "start": 123.9676,
+     "capture_end": 123.9676,
+     "park": 123.9676,
+     "top_stop": 123.9676
     }
    },
    "print_bbox": [
@@ -3754,12 +3969,12 @@
      "park": 161.098,
      "top_stop": 161.098
     },
-    "collar": {
-     "load": 138.7533,
-     "start": 138.7533,
-     "capture_end": 138.7533,
-     "park": 138.7533,
-     "top_stop": 138.7533
+    "plywood_base": {
+     "load": 72.0,
+     "start": 72.0,
+     "capture_end": 72.0,
+     "park": 72.0,
+     "top_stop": 72.0
     },
     "node_bracket_obtuse_b": {
      "load": 141.4366,
@@ -3768,12 +3983,19 @@
      "park": 141.4366,
      "top_stop": 141.4366
     },
-    "receiver_shoulder": {
-     "load": 101.9372,
-     "start": 101.9372,
-     "capture_end": 101.9372,
-     "park": 101.9372,
-     "top_stop": 101.9372
+    "foot_plate_b": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "collar": {
+     "load": 138.7533,
+     "start": 138.7533,
+     "capture_end": 138.7533,
+     "park": 138.7533,
+     "top_stop": 138.7533
     },
     "floor_pad_b": {
      "load": 70.0,
@@ -3789,33 +4011,12 @@
      "park": 19.4856,
      "top_stop": 19.4856
     },
-    "plywood_base": {
-     "load": 72.0,
-     "start": 72.0,
-     "capture_end": 72.0,
-     "park": 72.0,
-     "top_stop": 72.0
-    },
-    "receiver": {
-     "load": 129.7424,
-     "start": 129.7424,
-     "capture_end": 129.7424,
-     "park": 129.7424,
-     "top_stop": 129.7424
-    },
-    "foot_plate_b": {
+    "frame_upper_b": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
      "park": 0.0,
      "top_stop": 0.0
-    },
-    "node_bracket_acute_b": {
-     "load": 69.4055,
-     "start": 69.4055,
-     "capture_end": 69.4055,
-     "park": 69.4055,
-     "top_stop": 69.4055
     },
     "base_member_b": {
      "load": 10.0,
@@ -3824,6 +4025,20 @@
      "park": 10.0,
      "top_stop": 10.0
     },
+    "receiver_shoulder": {
+     "load": 101.9372,
+     "start": 101.9372,
+     "capture_end": 101.9372,
+     "park": 101.9372,
+     "top_stop": 101.9372
+    },
+    "node_bracket_acute_b": {
+     "load": 69.4055,
+     "start": 69.4055,
+     "capture_end": 69.4055,
+     "park": 69.4055,
+     "top_stop": 69.4055
+    },
     "collet": {
      "load": 147.936,
      "start": 147.936,
@@ -3831,12 +4046,12 @@
      "park": 147.936,
      "top_stop": 147.936
     },
-    "frame_upper_b": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
+    "receiver": {
+     "load": 129.7424,
+     "start": 129.7424,
+     "capture_end": 129.7424,
+     "park": 129.7424,
+     "top_stop": 129.7424
     }
    },
    "print_bbox": [
@@ -3940,40 +4155,12 @@
      "park": 161.5054,
      "top_stop": 161.5054
     },
-    "foot_plate_c": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "rail_low_c": {
-     "load": 22.5,
-     "start": 22.5,
-     "capture_end": 22.5,
-     "park": 22.5,
-     "top_stop": 22.5
-    },
-    "floor_pad_c": {
-     "load": 70.0,
-     "start": 70.0,
-     "capture_end": 70.0,
-     "park": 70.0,
-     "top_stop": 70.0
-    },
     "plywood_base": {
      "load": 72.0,
      "start": 72.0,
      "capture_end": 72.0,
      "park": 72.0,
      "top_stop": 72.0
-    },
-    "base_member_c": {
-     "load": 10.0,
-     "start": 10.0,
-     "capture_end": 10.0,
-     "park": 10.0,
-     "top_stop": 10.0
     },
     "frame_upper_c": {
      "load": 0.0,
@@ -3988,6 +4175,34 @@
      "capture_end": 143.029,
      "park": 143.029,
      "top_stop": 143.029
+    },
+    "rail_low_c": {
+     "load": 22.5,
+     "start": 22.5,
+     "capture_end": 22.5,
+     "park": 22.5,
+     "top_stop": 22.5
+    },
+    "base_member_c": {
+     "load": 10.0,
+     "start": 10.0,
+     "capture_end": 10.0,
+     "park": 10.0,
+     "top_stop": 10.0
+    },
+    "floor_pad_c": {
+     "load": 70.0,
+     "start": 70.0,
+     "capture_end": 70.0,
+     "park": 70.0,
+     "top_stop": 70.0
+    },
+    "foot_plate_c": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
     }
    },
    "print_bbox": [
@@ -4091,7 +4306,21 @@
      "park": 54.626,
      "top_stop": 54.626
     },
-    "foot_plate_c": {
+    "plywood_base": {
+     "load": 72.0,
+     "start": 72.0,
+     "capture_end": 72.0,
+     "park": 72.0,
+     "top_stop": 72.0
+    },
+    "node_bracket_obtuse_b": {
+     "load": 143.029,
+     "start": 143.029,
+     "capture_end": 143.029,
+     "park": 143.029,
+     "top_stop": 143.029
+    },
+    "frame_upper_c": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
@@ -4105,12 +4334,12 @@
      "park": 22.5,
      "top_stop": 22.5
     },
-    "node_bracket_obtuse_b": {
-     "load": 143.029,
-     "start": 143.029,
-     "capture_end": 143.029,
-     "park": 143.029,
-     "top_stop": 143.029
+    "base_member_c": {
+     "load": 10.0,
+     "start": 10.0,
+     "capture_end": 10.0,
+     "park": 10.0,
+     "top_stop": 10.0
     },
     "floor_pad_c": {
      "load": 70.0,
@@ -4119,21 +4348,7 @@
      "park": 70.0,
      "top_stop": 70.0
     },
-    "plywood_base": {
-     "load": 72.0,
-     "start": 72.0,
-     "capture_end": 72.0,
-     "park": 72.0,
-     "top_stop": 72.0
-    },
-    "base_member_c": {
-     "load": 10.0,
-     "start": 10.0,
-     "capture_end": 10.0,
-     "park": 10.0,
-     "top_stop": 10.0
-    },
-    "frame_upper_c": {
+    "foot_plate_c": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
@@ -4285,72 +4500,11 @@
      "top_stop": 29.0891
     },
     "wingnut": {
-     "load": 141.1022,
-     "start": 141.1022,
-     "capture_end": 141.1022,
-     "park": 141.1022,
-     "top_stop": 141.1022
-    },
-    "collar": {
-     "load": 133.84,
-     "start": 133.84,
-     "capture_end": 133.84,
-     "park": 133.84,
-     "top_stop": 133.84
-    },
-    "foot_plate_c": {
-     "load": 125.0,
-     "start": 125.0,
-     "capture_end": 125.0,
-     "park": 125.0,
-     "top_stop": 125.0
-    },
-    "node_bracket_obtuse_b": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "receiver_shoulder": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "floor_pad_b": {
-     "load": 104.4224,
-     "start": 104.4224,
-     "capture_end": 104.4224,
-     "park": 104.4224,
-     "top_stop": 104.4224
-    },
-    "core_750": {
-     "load": 81.17,
-     "start": 22.5,
-     "capture_end": 22.5
-    },
-    "core_seat": {
-     "load": 20.0,
-     "start": 20.0,
-     "capture_end": 20.0,
-     "park": 20.0,
-     "top_stop": 20.0
-    },
-    "floor_pad_c": {
-     "load": 138.6542,
-     "start": 138.6542,
-     "capture_end": 138.6542,
-     "park": 138.6542,
-     "top_stop": 138.6542
-    },
-    "stand_node": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
+     "load": 141.0891,
+     "start": 141.0891,
+     "capture_end": 141.0891,
+     "park": 141.0891,
+     "top_stop": 141.0891
     },
     "plywood_base": {
      "load": 62.0,
@@ -4359,7 +4513,14 @@
      "park": 62.0,
      "top_stop": 62.0
     },
-    "receiver": {
+    "node_bracket_obtuse_b": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "stand_node": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
@@ -4372,6 +4533,48 @@
      "capture_end": 47.7147,
      "park": 47.7147,
      "top_stop": 47.7147
+    },
+    "collar": {
+     "load": 133.84,
+     "start": 133.84,
+     "capture_end": 133.84,
+     "park": 133.84,
+     "top_stop": 133.84
+    },
+    "floor_pad_b": {
+     "load": 104.4224,
+     "start": 104.4224,
+     "capture_end": 104.4224,
+     "park": 104.4224,
+     "top_stop": 104.4224
+    },
+    "foot_plate_a": {
+     "load": 47.7147,
+     "start": 47.7147,
+     "capture_end": 47.7147,
+     "park": 47.7147,
+     "top_stop": 47.7147
+    },
+    "node_bracket_acute_a": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "node_bracket_obtuse_a": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "base_member_b": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
     },
     "base_member_c": {
      "load": 0.0,
@@ -4387,7 +4590,14 @@
      "park": 104.4224,
      "top_stop": 104.4224
     },
-    "node_bracket_obtuse_a": {
+    "floor_pad_c": {
+     "load": 138.6542,
+     "start": 138.6542,
+     "capture_end": 138.6542,
+     "park": 138.6542,
+     "top_stop": 138.6542
+    },
+    "receiver_shoulder": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
@@ -4401,26 +4611,12 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "base_member_a": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "base_member_b": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "node_bracket_acute_a": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
+    "foot_plate_c": {
+     "load": 125.0,
+     "start": 125.0,
+     "capture_end": 125.0,
+     "park": 125.0,
+     "top_stop": 125.0
     },
     "collet": {
      "load": 20.0,
@@ -4429,12 +4625,31 @@
      "park": 20.0,
      "top_stop": 20.0
     },
-    "foot_plate_a": {
-     "load": 47.7147,
-     "start": 47.7147,
-     "capture_end": 47.7147,
-     "park": 47.7147,
-     "top_stop": 47.7147
+    "base_member_a": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_seat": {
+     "load": 20.0,
+     "start": 20.0,
+     "capture_end": 20.0,
+     "park": 20.0,
+     "top_stop": 20.0
+    },
+    "receiver": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_750": {
+     "load": 81.17,
+     "start": 22.5,
+     "capture_end": 22.5
     }
    }
   },
@@ -4442,8 +4657,8 @@
    "part": "stand_receiver",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 907749.033,
-   "mass_kg": 1.13469,
+   "volume_mm3": 875847.085,
+   "mass_kg": 1.09481,
    "material": "printed",
    "bbox": [
     -95.0,
@@ -4520,11 +4735,11 @@
      ]
     },
     {
-     "d": 157.8552,
+     "d": 80.0,
      "c": [
       0.0,
       0.0,
-      184.8
+      106.05
      ],
      "axis": [
       -0.0,
@@ -4533,11 +4748,11 @@
      ]
     },
     {
-     "d": 80.0,
+     "d": 157.8552,
      "c": [
       0.0,
       0.0,
-      106.05
+      184.8
      ],
      "axis": [
       -0.0,
@@ -4554,11 +4769,11 @@
    },
    "min_dist": {
     "star_member_c": {
-     "load": 8.0,
-     "start": 8.0,
-     "capture_end": 8.0,
-     "park": 8.0,
-     "top_stop": 8.0
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
     },
     "star_member_a": {
      "load": 8.0,
@@ -4694,11 +4909,11 @@
      "top_stop": 0.22
     },
     "wingnut": {
-     "load": 0.35,
-     "start": 0.35,
-     "capture_end": 0.35,
-     "park": 0.35,
-     "top_stop": 0.35
+     "load": 0.1061,
+     "start": 0.1061,
+     "capture_end": 0.1061,
+     "park": 0.1061,
+     "top_stop": 0.1061
     },
     "washer": {
      "load": 16.5891,
@@ -4707,26 +4922,12 @@
      "park": 16.5891,
      "top_stop": 16.5891
     },
-    "collar": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "foot_plate_c": {
-     "load": 90.0,
-     "start": 90.0,
-     "capture_end": 90.0,
-     "park": 90.0,
-     "top_stop": 90.0
-    },
-    "rail_low_c": {
-     "load": 150.0,
-     "start": 150.0,
-     "capture_end": 150.0,
-     "park": 150.0,
-     "top_stop": 150.0
+    "plywood_base": {
+     "load": 70.0,
+     "start": 70.0,
+     "capture_end": 70.0,
+     "park": 70.0,
+     "top_stop": 70.0
     },
     "node_bracket_obtuse_b": {
      "load": 8.0,
@@ -4735,7 +4936,28 @@
      "park": 8.0,
      "top_stop": 8.0
     },
-    "receiver_shoulder": {
+    "stand_node": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "foot_plate_b": {
+     "load": 12.7147,
+     "start": 12.7147,
+     "capture_end": 12.7147,
+     "park": 12.7147,
+     "top_stop": 12.7147
+    },
+    "frame_upper_a": {
+     "load": 115.5192,
+     "start": 115.5192,
+     "capture_end": 115.5192,
+     "park": 115.5192,
+     "top_stop": 115.5192
+    },
+    "collar": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
@@ -4749,24 +4971,19 @@
      "park": 84.5312,
      "top_stop": 84.5312
     },
-    "core_750": {
-     "load": 8.2169,
-     "start": 2.5,
-     "capture_end": 2.5
+    "foot_plate_a": {
+     "load": 12.7147,
+     "start": 12.7147,
+     "capture_end": 12.7147,
+     "park": 12.7147,
+     "top_stop": 12.7147
     },
-    "core_seat": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "floor_pad_c": {
-     "load": 112.8007,
-     "start": 112.8007,
-     "capture_end": 112.8007,
-     "park": 112.8007,
-     "top_stop": 112.8007
+    "node_bracket_acute_a": {
+     "load": 8.0,
+     "start": 8.0,
+     "capture_end": 8.0,
+     "park": 8.0,
+     "top_stop": 8.0
     },
     "rail_low_b": {
      "load": 115.3547,
@@ -4775,33 +4992,33 @@
      "park": 115.3547,
      "top_stop": 115.3547
     },
-    "stand_node": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
+    "frame_upper_b": {
+     "load": 115.5192,
+     "start": 115.5192,
+     "capture_end": 115.5192,
+     "park": 115.5192,
+     "top_stop": 115.5192
     },
-    "plywood_base": {
-     "load": 70.0,
-     "start": 70.0,
-     "capture_end": 70.0,
-     "park": 70.0,
-     "top_stop": 70.0
+    "node_bracket_obtuse_a": {
+     "load": 8.0,
+     "start": 8.0,
+     "capture_end": 8.0,
+     "park": 8.0,
+     "top_stop": 8.0
     },
-    "receiver": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
+    "rail_low_c": {
+     "load": 150.0,
+     "start": 150.0,
+     "capture_end": 150.0,
+     "park": 150.0,
+     "top_stop": 150.0
     },
-    "foot_plate_b": {
-     "load": 12.7147,
-     "start": 12.7147,
-     "capture_end": 12.7147,
-     "park": 12.7147,
-     "top_stop": 12.7147
+    "base_member_b": {
+     "load": 8.0,
+     "start": 8.0,
+     "capture_end": 8.0,
+     "park": 8.0,
+     "top_stop": 8.0
     },
     "base_member_c": {
      "load": 8.0,
@@ -4817,26 +5034,19 @@
      "park": 84.5312,
      "top_stop": 84.5312
     },
-    "rail_low_a": {
-     "load": 115.3547,
-     "start": 115.3547,
-     "capture_end": 115.3547,
-     "park": 115.3547,
-     "top_stop": 115.3547
+    "floor_pad_c": {
+     "load": 112.8007,
+     "start": 112.8007,
+     "capture_end": 112.8007,
+     "park": 112.8007,
+     "top_stop": 112.8007
     },
-    "frame_upper_a": {
-     "load": 115.5192,
-     "start": 115.5192,
-     "capture_end": 115.5192,
-     "park": 115.5192,
-     "top_stop": 115.5192
-    },
-    "node_bracket_obtuse_a": {
-     "load": 8.0,
-     "start": 8.0,
-     "capture_end": 8.0,
-     "park": 8.0,
-     "top_stop": 8.0
+    "receiver_shoulder": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
     },
     "node_bracket_acute_b": {
      "load": 8.0,
@@ -4845,26 +5055,12 @@
      "park": 8.0,
      "top_stop": 8.0
     },
-    "base_member_a": {
-     "load": 8.0,
-     "start": 8.0,
-     "capture_end": 8.0,
-     "park": 8.0,
-     "top_stop": 8.0
-    },
-    "base_member_b": {
-     "load": 8.0,
-     "start": 8.0,
-     "capture_end": 8.0,
-     "park": 8.0,
-     "top_stop": 8.0
-    },
-    "node_bracket_acute_a": {
-     "load": 8.0,
-     "start": 8.0,
-     "capture_end": 8.0,
-     "park": 8.0,
-     "top_stop": 8.0
+    "foot_plate_c": {
+     "load": 90.0,
+     "start": 90.0,
+     "capture_end": 90.0,
+     "park": 90.0,
+     "top_stop": 90.0
     },
     "collet": {
      "load": 0.0,
@@ -4873,33 +5069,52 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "frame_upper_b": {
-     "load": 115.5192,
-     "start": 115.5192,
-     "capture_end": 115.5192,
-     "park": 115.5192,
-     "top_stop": 115.5192
+    "base_member_a": {
+     "load": 8.0,
+     "start": 8.0,
+     "capture_end": 8.0,
+     "park": 8.0,
+     "top_stop": 8.0
     },
-    "foot_plate_a": {
-     "load": 12.7147,
-     "start": 12.7147,
-     "capture_end": 12.7147,
-     "park": 12.7147,
-     "top_stop": 12.7147
+    "core_seat": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "receiver": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_750": {
+     "load": 8.2169,
+     "start": 2.5,
+     "capture_end": 2.5
+    },
+    "rail_low_a": {
+     "load": 115.3547,
+     "start": 115.3547,
+     "capture_end": 115.3547,
+     "park": 115.3547,
+     "top_stop": 115.3547
     }
    },
    "print_bbox": [
     190.0,
     190.0,
-    172.5
+    176.1
    ]
   },
   "collet_090p0": {
    "part": "collet",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 691447.918,
-   "mass_kg": 0.86431,
+   "volume_mm3": 692722.422,
+   "mass_kg": 0.8659,
    "material": "printed",
    "bbox": [
     -75.7802,
@@ -4963,7 +5178,7 @@
      ]
     },
     {
-     "d": 86.0,
+     "d": 82.0,
      "c": [
       0.0,
       0.0,
@@ -5018,7 +5233,14 @@
    "datums": {
     "length": 96.0,
     "cone_length": 96.0,
-    "segment_count": 12
+    "segment_count": 12,
+    "holder_contact": {
+     "overlap_mm3": 17147.339,
+     "holder_floor_gap": 9.0891,
+     "z_lo": 118.1391,
+     "z_hi": 205.05,
+     "depth_max": 0.5
+    }
    },
    "min_dist": {
     "stand_receiver": {
@@ -5035,19 +5257,12 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "collar": {
-     "load": 17.84,
-     "start": 17.84,
-     "capture_end": 17.84,
-     "park": 17.84,
-     "top_stop": 17.84
-    },
-    "foot_plate_c": {
-     "load": 110.6931,
-     "start": 110.6931,
-     "capture_end": 110.6931,
-     "park": 110.6931,
-     "top_stop": 110.6931
+    "plywood_base": {
+     "load": 90.0,
+     "start": 90.0,
+     "capture_end": 90.0,
+     "park": 90.0,
+     "top_stop": 90.0
     },
     "node_bracket_obtuse_b": {
      "load": 28.0,
@@ -5056,12 +5271,33 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "receiver_shoulder": {
+    "stand_node": {
      "load": 20.0,
      "start": 20.0,
      "capture_end": 20.0,
      "park": 20.0,
      "top_stop": 20.0
+    },
+    "foot_plate_b": {
+     "load": 36.658,
+     "start": 36.658,
+     "capture_end": 36.658,
+     "park": 36.658,
+     "top_stop": 36.658
+    },
+    "frame_upper_a": {
+     "load": 137.3213,
+     "start": 137.3213,
+     "capture_end": 137.3213,
+     "park": 137.3213,
+     "top_stop": 137.3213
+    },
+    "collar": {
+     "load": 17.84,
+     "start": 17.84,
+     "capture_end": 17.84,
+     "park": 17.84,
+     "top_stop": 17.84
     },
     "floor_pad_b": {
      "load": 112.0944,
@@ -5070,24 +5306,19 @@
      "park": 112.0944,
      "top_stop": 112.0944
     },
-    "core_750": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0
+    "foot_plate_a": {
+     "load": 36.658,
+     "start": 36.658,
+     "capture_end": 36.658,
+     "park": 36.658,
+     "top_stop": 36.658
     },
-    "core_seat": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "floor_pad_c": {
-     "load": 140.2603,
-     "start": 140.2603,
-     "capture_end": 140.2603,
-     "park": 140.2603,
-     "top_stop": 140.2603
+    "node_bracket_acute_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
     "rail_low_b": {
      "load": 138.6109,
@@ -5096,33 +5327,26 @@
      "park": 138.6109,
      "top_stop": 138.6109
     },
-    "stand_node": {
-     "load": 20.0,
-     "start": 20.0,
-     "capture_end": 20.0,
-     "park": 20.0,
-     "top_stop": 20.0
+    "frame_upper_b": {
+     "load": 137.3213,
+     "start": 137.3213,
+     "capture_end": 137.3213,
+     "park": 137.3213,
+     "top_stop": 137.3213
     },
-    "plywood_base": {
-     "load": 90.0,
-     "start": 90.0,
-     "capture_end": 90.0,
-     "park": 90.0,
-     "top_stop": 90.0
+    "node_bracket_obtuse_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
-    "receiver": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "foot_plate_b": {
-     "load": 36.658,
-     "start": 36.658,
-     "capture_end": 36.658,
-     "park": 36.658,
-     "top_stop": 36.658
+    "base_member_b": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
     "base_member_c": {
      "load": 28.0,
@@ -5138,26 +5362,19 @@
      "park": 112.0944,
      "top_stop": 112.0944
     },
-    "rail_low_a": {
-     "load": 138.6109,
-     "start": 138.6109,
-     "capture_end": 138.6109,
-     "park": 138.6109,
-     "top_stop": 138.6109
+    "floor_pad_c": {
+     "load": 140.2603,
+     "start": 140.2603,
+     "capture_end": 140.2603,
+     "park": 140.2603,
+     "top_stop": 140.2603
     },
-    "frame_upper_a": {
-     "load": 137.3213,
-     "start": 137.3213,
-     "capture_end": 137.3213,
-     "park": 137.3213,
-     "top_stop": 137.3213
-    },
-    "node_bracket_obtuse_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
+    "receiver_shoulder": {
+     "load": 20.0,
+     "start": 20.0,
+     "capture_end": 20.0,
+     "park": 20.0,
+     "top_stop": 20.0
     },
     "node_bracket_acute_b": {
      "load": 28.0,
@@ -5166,26 +5383,12 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "base_member_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
-    "base_member_b": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
-    "node_bracket_acute_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
+    "foot_plate_c": {
+     "load": 110.6931,
+     "start": 110.6931,
+     "capture_end": 110.6931,
+     "park": 110.6931,
+     "top_stop": 110.6931
     },
     "collet": {
      "load": 0.0,
@@ -5194,19 +5397,38 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "frame_upper_b": {
-     "load": 137.3213,
-     "start": 137.3213,
-     "capture_end": 137.3213,
-     "park": 137.3213,
-     "top_stop": 137.3213
+    "base_member_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
-    "foot_plate_a": {
-     "load": 36.658,
-     "start": 36.658,
-     "capture_end": 36.658,
-     "park": 36.658,
-     "top_stop": 36.658
+    "core_seat": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "receiver": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_750": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0
+    },
+    "rail_low_a": {
+     "load": 138.6109,
+     "start": 138.6109,
+     "capture_end": 138.6109,
+     "park": 138.6109,
+     "top_stop": 138.6109
     }
    },
    "print_bbox": [
@@ -5219,8 +5441,8 @@
    "part": "collet",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 658822.941,
-   "mass_kg": 0.82353,
+   "volume_mm3": 660136.654,
+   "mass_kg": 0.82517,
    "material": "printed",
    "bbox": [
     -75.7802,
@@ -5284,7 +5506,7 @@
      ]
     },
     {
-     "d": 88.5,
+     "d": 84.5,
      "c": [
       0.0,
       0.0,
@@ -5339,7 +5561,14 @@
    "datums": {
     "length": 96.0,
     "cone_length": 96.0,
-    "segment_count": 12
+    "segment_count": 12,
+    "holder_contact": {
+     "overlap_mm3": 17138.335,
+     "holder_floor_gap": 9.0891,
+     "z_lo": 118.1391,
+     "z_hi": 205.05,
+     "depth_max": 0.5
+    }
    },
    "min_dist": {
     "stand_receiver": {
@@ -5356,19 +5585,12 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "collar": {
-     "load": 17.84,
-     "start": 17.84,
-     "capture_end": 17.84,
-     "park": 17.84,
-     "top_stop": 17.84
-    },
-    "foot_plate_c": {
-     "load": 110.6931,
-     "start": 110.6931,
-     "capture_end": 110.6931,
-     "park": 110.6931,
-     "top_stop": 110.6931
+    "plywood_base": {
+     "load": 90.0,
+     "start": 90.0,
+     "capture_end": 90.0,
+     "park": 90.0,
+     "top_stop": 90.0
     },
     "node_bracket_obtuse_b": {
      "load": 28.0,
@@ -5377,12 +5599,33 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "receiver_shoulder": {
+    "stand_node": {
      "load": 20.0,
      "start": 20.0,
      "capture_end": 20.0,
      "park": 20.0,
      "top_stop": 20.0
+    },
+    "foot_plate_b": {
+     "load": 36.658,
+     "start": 36.658,
+     "capture_end": 36.658,
+     "park": 36.658,
+     "top_stop": 36.658
+    },
+    "frame_upper_a": {
+     "load": 137.3213,
+     "start": 137.3213,
+     "capture_end": 137.3213,
+     "park": 137.3213,
+     "top_stop": 137.3213
+    },
+    "collar": {
+     "load": 17.84,
+     "start": 17.84,
+     "capture_end": 17.84,
+     "park": 17.84,
+     "top_stop": 17.84
     },
     "floor_pad_b": {
      "load": 112.0944,
@@ -5391,24 +5634,19 @@
      "park": 112.0944,
      "top_stop": 112.0944
     },
-    "core_750": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0
+    "foot_plate_a": {
+     "load": 36.658,
+     "start": 36.658,
+     "capture_end": 36.658,
+     "park": 36.658,
+     "top_stop": 36.658
     },
-    "core_seat": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "floor_pad_c": {
-     "load": 140.2603,
-     "start": 140.2603,
-     "capture_end": 140.2603,
-     "park": 140.2603,
-     "top_stop": 140.2603
+    "node_bracket_acute_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
     "rail_low_b": {
      "load": 138.6109,
@@ -5417,33 +5655,26 @@
      "park": 138.6109,
      "top_stop": 138.6109
     },
-    "stand_node": {
-     "load": 20.0,
-     "start": 20.0,
-     "capture_end": 20.0,
-     "park": 20.0,
-     "top_stop": 20.0
+    "frame_upper_b": {
+     "load": 137.3213,
+     "start": 137.3213,
+     "capture_end": 137.3213,
+     "park": 137.3213,
+     "top_stop": 137.3213
     },
-    "plywood_base": {
-     "load": 90.0,
-     "start": 90.0,
-     "capture_end": 90.0,
-     "park": 90.0,
-     "top_stop": 90.0
+    "node_bracket_obtuse_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
-    "receiver": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "foot_plate_b": {
-     "load": 36.658,
-     "start": 36.658,
-     "capture_end": 36.658,
-     "park": 36.658,
-     "top_stop": 36.658
+    "base_member_b": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
     "base_member_c": {
      "load": 28.0,
@@ -5459,26 +5690,19 @@
      "park": 112.0944,
      "top_stop": 112.0944
     },
-    "rail_low_a": {
-     "load": 138.6109,
-     "start": 138.6109,
-     "capture_end": 138.6109,
-     "park": 138.6109,
-     "top_stop": 138.6109
+    "floor_pad_c": {
+     "load": 140.2603,
+     "start": 140.2603,
+     "capture_end": 140.2603,
+     "park": 140.2603,
+     "top_stop": 140.2603
     },
-    "frame_upper_a": {
-     "load": 137.3213,
-     "start": 137.3213,
-     "capture_end": 137.3213,
-     "park": 137.3213,
-     "top_stop": 137.3213
-    },
-    "node_bracket_obtuse_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
+    "receiver_shoulder": {
+     "load": 20.0,
+     "start": 20.0,
+     "capture_end": 20.0,
+     "park": 20.0,
+     "top_stop": 20.0
     },
     "node_bracket_acute_b": {
      "load": 28.0,
@@ -5487,26 +5711,12 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "base_member_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
-    "base_member_b": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
-    "node_bracket_acute_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
+    "foot_plate_c": {
+     "load": 110.6931,
+     "start": 110.6931,
+     "capture_end": 110.6931,
+     "park": 110.6931,
+     "top_stop": 110.6931
     },
     "collet": {
      "load": 0.0,
@@ -5515,19 +5725,38 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "frame_upper_b": {
-     "load": 137.3213,
-     "start": 137.3213,
-     "capture_end": 137.3213,
-     "park": 137.3213,
-     "top_stop": 137.3213
+    "base_member_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
-    "foot_plate_a": {
-     "load": 36.658,
-     "start": 36.658,
-     "capture_end": 36.658,
-     "park": 36.658,
-     "top_stop": 36.658
+    "core_seat": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "receiver": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_750": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0
+    },
+    "rail_low_a": {
+     "load": 138.6109,
+     "start": 138.6109,
+     "capture_end": 138.6109,
+     "park": 138.6109,
+     "top_stop": 138.6109
     }
    },
    "print_bbox": [
@@ -5540,8 +5769,8 @@
    "part": "collet",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 625300.543,
-   "mass_kg": 0.78163,
+   "volume_mm3": 626653.549,
+   "mass_kg": 0.78332,
    "material": "printed",
    "bbox": [
     -75.7802,
@@ -5605,7 +5834,7 @@
      ]
     },
     {
-     "d": 91.0,
+     "d": 87.0,
      "c": [
       0.0,
       0.0,
@@ -5660,7 +5889,14 @@
    "datums": {
     "length": 96.0,
     "cone_length": 96.0,
-    "segment_count": 12
+    "segment_count": 12,
+    "holder_contact": {
+     "overlap_mm3": 17129.331,
+     "holder_floor_gap": 9.0891,
+     "z_lo": 118.1391,
+     "z_hi": 205.05,
+     "depth_max": 0.5
+    }
    },
    "min_dist": {
     "stand_receiver": {
@@ -5677,19 +5913,12 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "collar": {
-     "load": 17.84,
-     "start": 17.84,
-     "capture_end": 17.84,
-     "park": 17.84,
-     "top_stop": 17.84
-    },
-    "foot_plate_c": {
-     "load": 110.6931,
-     "start": 110.6931,
-     "capture_end": 110.6931,
-     "park": 110.6931,
-     "top_stop": 110.6931
+    "plywood_base": {
+     "load": 90.0,
+     "start": 90.0,
+     "capture_end": 90.0,
+     "park": 90.0,
+     "top_stop": 90.0
     },
     "node_bracket_obtuse_b": {
      "load": 28.0,
@@ -5698,12 +5927,33 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "receiver_shoulder": {
+    "stand_node": {
      "load": 20.0,
      "start": 20.0,
      "capture_end": 20.0,
      "park": 20.0,
      "top_stop": 20.0
+    },
+    "foot_plate_b": {
+     "load": 36.658,
+     "start": 36.658,
+     "capture_end": 36.658,
+     "park": 36.658,
+     "top_stop": 36.658
+    },
+    "frame_upper_a": {
+     "load": 137.3213,
+     "start": 137.3213,
+     "capture_end": 137.3213,
+     "park": 137.3213,
+     "top_stop": 137.3213
+    },
+    "collar": {
+     "load": 17.84,
+     "start": 17.84,
+     "capture_end": 17.84,
+     "park": 17.84,
+     "top_stop": 17.84
     },
     "floor_pad_b": {
      "load": 112.0944,
@@ -5712,24 +5962,19 @@
      "park": 112.0944,
      "top_stop": 112.0944
     },
-    "core_750": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0
+    "foot_plate_a": {
+     "load": 36.658,
+     "start": 36.658,
+     "capture_end": 36.658,
+     "park": 36.658,
+     "top_stop": 36.658
     },
-    "core_seat": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "floor_pad_c": {
-     "load": 140.2603,
-     "start": 140.2603,
-     "capture_end": 140.2603,
-     "park": 140.2603,
-     "top_stop": 140.2603
+    "node_bracket_acute_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
     "rail_low_b": {
      "load": 138.6109,
@@ -5738,33 +5983,26 @@
      "park": 138.6109,
      "top_stop": 138.6109
     },
-    "stand_node": {
-     "load": 20.0,
-     "start": 20.0,
-     "capture_end": 20.0,
-     "park": 20.0,
-     "top_stop": 20.0
+    "frame_upper_b": {
+     "load": 137.3213,
+     "start": 137.3213,
+     "capture_end": 137.3213,
+     "park": 137.3213,
+     "top_stop": 137.3213
     },
-    "plywood_base": {
-     "load": 90.0,
-     "start": 90.0,
-     "capture_end": 90.0,
-     "park": 90.0,
-     "top_stop": 90.0
+    "node_bracket_obtuse_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
-    "receiver": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "foot_plate_b": {
-     "load": 36.658,
-     "start": 36.658,
-     "capture_end": 36.658,
-     "park": 36.658,
-     "top_stop": 36.658
+    "base_member_b": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
     "base_member_c": {
      "load": 28.0,
@@ -5780,26 +6018,19 @@
      "park": 112.0944,
      "top_stop": 112.0944
     },
-    "rail_low_a": {
-     "load": 138.6109,
-     "start": 138.6109,
-     "capture_end": 138.6109,
-     "park": 138.6109,
-     "top_stop": 138.6109
+    "floor_pad_c": {
+     "load": 140.2603,
+     "start": 140.2603,
+     "capture_end": 140.2603,
+     "park": 140.2603,
+     "top_stop": 140.2603
     },
-    "frame_upper_a": {
-     "load": 137.3213,
-     "start": 137.3213,
-     "capture_end": 137.3213,
-     "park": 137.3213,
-     "top_stop": 137.3213
-    },
-    "node_bracket_obtuse_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
+    "receiver_shoulder": {
+     "load": 20.0,
+     "start": 20.0,
+     "capture_end": 20.0,
+     "park": 20.0,
+     "top_stop": 20.0
     },
     "node_bracket_acute_b": {
      "load": 28.0,
@@ -5808,26 +6039,12 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "base_member_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
-    "base_member_b": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
-    "node_bracket_acute_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
+    "foot_plate_c": {
+     "load": 110.6931,
+     "start": 110.6931,
+     "capture_end": 110.6931,
+     "park": 110.6931,
+     "top_stop": 110.6931
     },
     "collet": {
      "load": 0.0,
@@ -5836,19 +6053,38 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "frame_upper_b": {
-     "load": 137.3213,
-     "start": 137.3213,
-     "capture_end": 137.3213,
-     "park": 137.3213,
-     "top_stop": 137.3213
+    "base_member_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
-    "foot_plate_a": {
-     "load": 36.658,
-     "start": 36.658,
-     "capture_end": 36.658,
-     "park": 36.658,
-     "top_stop": 36.658
+    "core_seat": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "receiver": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_750": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0
+    },
+    "rail_low_a": {
+     "load": 138.6109,
+     "start": 138.6109,
+     "capture_end": 138.6109,
+     "park": 138.6109,
+     "top_stop": 138.6109
     }
    },
    "print_bbox": [
@@ -5861,8 +6097,8 @@
    "part": "collet",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 590880.536,
-   "mass_kg": 0.7386,
+   "volume_mm3": 592272.899,
+   "mass_kg": 0.74034,
    "material": "printed",
    "bbox": [
     -75.7802,
@@ -5926,7 +6162,7 @@
      ]
     },
     {
-     "d": 93.5,
+     "d": 89.5,
      "c": [
       0.0,
       0.0,
@@ -5981,7 +6217,14 @@
    "datums": {
     "length": 96.0,
     "cone_length": 96.0,
-    "segment_count": 12
+    "segment_count": 12,
+    "holder_contact": {
+     "overlap_mm3": 17120.327,
+     "holder_floor_gap": 9.0891,
+     "z_lo": 118.1391,
+     "z_hi": 205.05,
+     "depth_max": 0.5
+    }
    },
    "min_dist": {
     "stand_receiver": {
@@ -5998,19 +6241,12 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "collar": {
-     "load": 17.84,
-     "start": 17.84,
-     "capture_end": 17.84,
-     "park": 17.84,
-     "top_stop": 17.84
-    },
-    "foot_plate_c": {
-     "load": 110.6931,
-     "start": 110.6931,
-     "capture_end": 110.6931,
-     "park": 110.6931,
-     "top_stop": 110.6931
+    "plywood_base": {
+     "load": 90.0,
+     "start": 90.0,
+     "capture_end": 90.0,
+     "park": 90.0,
+     "top_stop": 90.0
     },
     "node_bracket_obtuse_b": {
      "load": 28.0,
@@ -6019,12 +6255,33 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "receiver_shoulder": {
+    "stand_node": {
      "load": 20.0,
      "start": 20.0,
      "capture_end": 20.0,
      "park": 20.0,
      "top_stop": 20.0
+    },
+    "foot_plate_b": {
+     "load": 36.658,
+     "start": 36.658,
+     "capture_end": 36.658,
+     "park": 36.658,
+     "top_stop": 36.658
+    },
+    "frame_upper_a": {
+     "load": 137.3213,
+     "start": 137.3213,
+     "capture_end": 137.3213,
+     "park": 137.3213,
+     "top_stop": 137.3213
+    },
+    "collar": {
+     "load": 17.84,
+     "start": 17.84,
+     "capture_end": 17.84,
+     "park": 17.84,
+     "top_stop": 17.84
     },
     "floor_pad_b": {
      "load": 112.0944,
@@ -6033,24 +6290,19 @@
      "park": 112.0944,
      "top_stop": 112.0944
     },
-    "core_750": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0
+    "foot_plate_a": {
+     "load": 36.658,
+     "start": 36.658,
+     "capture_end": 36.658,
+     "park": 36.658,
+     "top_stop": 36.658
     },
-    "core_seat": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "floor_pad_c": {
-     "load": 140.2603,
-     "start": 140.2603,
-     "capture_end": 140.2603,
-     "park": 140.2603,
-     "top_stop": 140.2603
+    "node_bracket_acute_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
     "rail_low_b": {
      "load": 138.6109,
@@ -6059,33 +6311,26 @@
      "park": 138.6109,
      "top_stop": 138.6109
     },
-    "stand_node": {
-     "load": 20.0,
-     "start": 20.0,
-     "capture_end": 20.0,
-     "park": 20.0,
-     "top_stop": 20.0
+    "frame_upper_b": {
+     "load": 137.3213,
+     "start": 137.3213,
+     "capture_end": 137.3213,
+     "park": 137.3213,
+     "top_stop": 137.3213
     },
-    "plywood_base": {
-     "load": 90.0,
-     "start": 90.0,
-     "capture_end": 90.0,
-     "park": 90.0,
-     "top_stop": 90.0
+    "node_bracket_obtuse_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
-    "receiver": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "foot_plate_b": {
-     "load": 36.658,
-     "start": 36.658,
-     "capture_end": 36.658,
-     "park": 36.658,
-     "top_stop": 36.658
+    "base_member_b": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
     "base_member_c": {
      "load": 28.0,
@@ -6101,26 +6346,19 @@
      "park": 112.0944,
      "top_stop": 112.0944
     },
-    "rail_low_a": {
-     "load": 138.6109,
-     "start": 138.6109,
-     "capture_end": 138.6109,
-     "park": 138.6109,
-     "top_stop": 138.6109
+    "floor_pad_c": {
+     "load": 140.2603,
+     "start": 140.2603,
+     "capture_end": 140.2603,
+     "park": 140.2603,
+     "top_stop": 140.2603
     },
-    "frame_upper_a": {
-     "load": 137.3213,
-     "start": 137.3213,
-     "capture_end": 137.3213,
-     "park": 137.3213,
-     "top_stop": 137.3213
-    },
-    "node_bracket_obtuse_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
+    "receiver_shoulder": {
+     "load": 20.0,
+     "start": 20.0,
+     "capture_end": 20.0,
+     "park": 20.0,
+     "top_stop": 20.0
     },
     "node_bracket_acute_b": {
      "load": 28.0,
@@ -6129,26 +6367,12 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "base_member_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
-    "base_member_b": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
-    "node_bracket_acute_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
+    "foot_plate_c": {
+     "load": 110.6931,
+     "start": 110.6931,
+     "capture_end": 110.6931,
+     "park": 110.6931,
+     "top_stop": 110.6931
     },
     "collet": {
      "load": 0.0,
@@ -6157,19 +6381,38 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "frame_upper_b": {
-     "load": 137.3213,
-     "start": 137.3213,
-     "capture_end": 137.3213,
-     "park": 137.3213,
-     "top_stop": 137.3213
+    "base_member_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
-    "foot_plate_a": {
-     "load": 36.658,
-     "start": 36.658,
-     "capture_end": 36.658,
-     "park": 36.658,
-     "top_stop": 36.658
+    "core_seat": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "receiver": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_750": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0
+    },
+    "rail_low_a": {
+     "load": 138.6109,
+     "start": 138.6109,
+     "capture_end": 138.6109,
+     "park": 138.6109,
+     "top_stop": 138.6109
     }
    },
    "print_bbox": [
@@ -6182,8 +6425,8 @@
    "part": "collet",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 555563.33,
-   "mass_kg": 0.69445,
+   "volume_mm3": 556994.877,
+   "mass_kg": 0.69624,
    "material": "printed",
    "bbox": [
     -75.7802,
@@ -6247,7 +6490,7 @@
      ]
     },
     {
-     "d": 96.0,
+     "d": 92.0,
      "c": [
       0.0,
       0.0,
@@ -6302,7 +6545,14 @@
    "datums": {
     "length": 96.0,
     "cone_length": 96.0,
-    "segment_count": 12
+    "segment_count": 12,
+    "holder_contact": {
+     "overlap_mm3": 17111.323,
+     "holder_floor_gap": 9.0891,
+     "z_lo": 118.1391,
+     "z_hi": 205.05,
+     "depth_max": 0.5
+    }
    },
    "min_dist": {
     "stand_receiver": {
@@ -6319,19 +6569,12 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "collar": {
-     "load": 17.84,
-     "start": 17.84,
-     "capture_end": 17.84,
-     "park": 17.84,
-     "top_stop": 17.84
-    },
-    "foot_plate_c": {
-     "load": 110.6931,
-     "start": 110.6931,
-     "capture_end": 110.6931,
-     "park": 110.6931,
-     "top_stop": 110.6931
+    "plywood_base": {
+     "load": 90.0,
+     "start": 90.0,
+     "capture_end": 90.0,
+     "park": 90.0,
+     "top_stop": 90.0
     },
     "node_bracket_obtuse_b": {
      "load": 28.0,
@@ -6340,12 +6583,33 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "receiver_shoulder": {
+    "stand_node": {
      "load": 20.0,
      "start": 20.0,
      "capture_end": 20.0,
      "park": 20.0,
      "top_stop": 20.0
+    },
+    "foot_plate_b": {
+     "load": 36.658,
+     "start": 36.658,
+     "capture_end": 36.658,
+     "park": 36.658,
+     "top_stop": 36.658
+    },
+    "frame_upper_a": {
+     "load": 137.3213,
+     "start": 137.3213,
+     "capture_end": 137.3213,
+     "park": 137.3213,
+     "top_stop": 137.3213
+    },
+    "collar": {
+     "load": 17.84,
+     "start": 17.84,
+     "capture_end": 17.84,
+     "park": 17.84,
+     "top_stop": 17.84
     },
     "floor_pad_b": {
      "load": 112.0944,
@@ -6354,24 +6618,19 @@
      "park": 112.0944,
      "top_stop": 112.0944
     },
-    "core_750": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0
+    "foot_plate_a": {
+     "load": 36.658,
+     "start": 36.658,
+     "capture_end": 36.658,
+     "park": 36.658,
+     "top_stop": 36.658
     },
-    "core_seat": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "floor_pad_c": {
-     "load": 140.2603,
-     "start": 140.2603,
-     "capture_end": 140.2603,
-     "park": 140.2603,
-     "top_stop": 140.2603
+    "node_bracket_acute_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
     "rail_low_b": {
      "load": 138.6109,
@@ -6380,33 +6639,26 @@
      "park": 138.6109,
      "top_stop": 138.6109
     },
-    "stand_node": {
-     "load": 20.0,
-     "start": 20.0,
-     "capture_end": 20.0,
-     "park": 20.0,
-     "top_stop": 20.0
+    "frame_upper_b": {
+     "load": 137.3213,
+     "start": 137.3213,
+     "capture_end": 137.3213,
+     "park": 137.3213,
+     "top_stop": 137.3213
     },
-    "plywood_base": {
-     "load": 90.0,
-     "start": 90.0,
-     "capture_end": 90.0,
-     "park": 90.0,
-     "top_stop": 90.0
+    "node_bracket_obtuse_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
-    "receiver": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "foot_plate_b": {
-     "load": 36.658,
-     "start": 36.658,
-     "capture_end": 36.658,
-     "park": 36.658,
-     "top_stop": 36.658
+    "base_member_b": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
     "base_member_c": {
      "load": 28.0,
@@ -6422,26 +6674,19 @@
      "park": 112.0944,
      "top_stop": 112.0944
     },
-    "rail_low_a": {
-     "load": 138.6109,
-     "start": 138.6109,
-     "capture_end": 138.6109,
-     "park": 138.6109,
-     "top_stop": 138.6109
+    "floor_pad_c": {
+     "load": 140.2603,
+     "start": 140.2603,
+     "capture_end": 140.2603,
+     "park": 140.2603,
+     "top_stop": 140.2603
     },
-    "frame_upper_a": {
-     "load": 137.3213,
-     "start": 137.3213,
-     "capture_end": 137.3213,
-     "park": 137.3213,
-     "top_stop": 137.3213
-    },
-    "node_bracket_obtuse_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
+    "receiver_shoulder": {
+     "load": 20.0,
+     "start": 20.0,
+     "capture_end": 20.0,
+     "park": 20.0,
+     "top_stop": 20.0
     },
     "node_bracket_acute_b": {
      "load": 28.0,
@@ -6450,26 +6695,12 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "base_member_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
-    "base_member_b": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
-    "node_bracket_acute_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
+    "foot_plate_c": {
+     "load": 110.6931,
+     "start": 110.6931,
+     "capture_end": 110.6931,
+     "park": 110.6931,
+     "top_stop": 110.6931
     },
     "collet": {
      "load": 0.0,
@@ -6478,19 +6709,38 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "frame_upper_b": {
-     "load": 137.3213,
-     "start": 137.3213,
-     "capture_end": 137.3213,
-     "park": 137.3213,
-     "top_stop": 137.3213
+    "base_member_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
-    "foot_plate_a": {
-     "load": 36.658,
-     "start": 36.658,
-     "capture_end": 36.658,
-     "park": 36.658,
-     "top_stop": 36.658
+    "core_seat": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "receiver": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_750": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0
+    },
+    "rail_low_a": {
+     "load": 138.6109,
+     "start": 138.6109,
+     "capture_end": 138.6109,
+     "park": 138.6109,
+     "top_stop": 138.6109
     }
    },
    "print_bbox": [
@@ -6503,8 +6753,8 @@
    "part": "collet",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 519348.508,
-   "mass_kg": 0.64919,
+   "volume_mm3": 520819.324,
+   "mass_kg": 0.65102,
    "material": "printed",
    "bbox": [
     -75.7802,
@@ -6568,7 +6818,7 @@
      ]
     },
     {
-     "d": 98.5,
+     "d": 94.5,
      "c": [
       0.0,
       0.0,
@@ -6623,7 +6873,14 @@
    "datums": {
     "length": 96.0,
     "cone_length": 96.0,
-    "segment_count": 12
+    "segment_count": 12,
+    "holder_contact": {
+     "overlap_mm3": 17102.319,
+     "holder_floor_gap": 9.0891,
+     "z_lo": 118.1391,
+     "z_hi": 205.05,
+     "depth_max": 0.5
+    }
    },
    "min_dist": {
     "stand_receiver": {
@@ -6640,19 +6897,12 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "collar": {
-     "load": 17.84,
-     "start": 17.84,
-     "capture_end": 17.84,
-     "park": 17.84,
-     "top_stop": 17.84
-    },
-    "foot_plate_c": {
-     "load": 110.6931,
-     "start": 110.6931,
-     "capture_end": 110.6931,
-     "park": 110.6931,
-     "top_stop": 110.6931
+    "plywood_base": {
+     "load": 90.0,
+     "start": 90.0,
+     "capture_end": 90.0,
+     "park": 90.0,
+     "top_stop": 90.0
     },
     "node_bracket_obtuse_b": {
      "load": 28.0,
@@ -6661,12 +6911,33 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "receiver_shoulder": {
+    "stand_node": {
      "load": 20.0,
      "start": 20.0,
      "capture_end": 20.0,
      "park": 20.0,
      "top_stop": 20.0
+    },
+    "foot_plate_b": {
+     "load": 36.658,
+     "start": 36.658,
+     "capture_end": 36.658,
+     "park": 36.658,
+     "top_stop": 36.658
+    },
+    "frame_upper_a": {
+     "load": 137.3213,
+     "start": 137.3213,
+     "capture_end": 137.3213,
+     "park": 137.3213,
+     "top_stop": 137.3213
+    },
+    "collar": {
+     "load": 17.84,
+     "start": 17.84,
+     "capture_end": 17.84,
+     "park": 17.84,
+     "top_stop": 17.84
     },
     "floor_pad_b": {
      "load": 112.0944,
@@ -6675,24 +6946,19 @@
      "park": 112.0944,
      "top_stop": 112.0944
     },
-    "core_750": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0
+    "foot_plate_a": {
+     "load": 36.658,
+     "start": 36.658,
+     "capture_end": 36.658,
+     "park": 36.658,
+     "top_stop": 36.658
     },
-    "core_seat": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "floor_pad_c": {
-     "load": 140.2603,
-     "start": 140.2603,
-     "capture_end": 140.2603,
-     "park": 140.2603,
-     "top_stop": 140.2603
+    "node_bracket_acute_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
     "rail_low_b": {
      "load": 138.6109,
@@ -6701,33 +6967,26 @@
      "park": 138.6109,
      "top_stop": 138.6109
     },
-    "stand_node": {
-     "load": 20.0,
-     "start": 20.0,
-     "capture_end": 20.0,
-     "park": 20.0,
-     "top_stop": 20.0
+    "frame_upper_b": {
+     "load": 137.3213,
+     "start": 137.3213,
+     "capture_end": 137.3213,
+     "park": 137.3213,
+     "top_stop": 137.3213
     },
-    "plywood_base": {
-     "load": 90.0,
-     "start": 90.0,
-     "capture_end": 90.0,
-     "park": 90.0,
-     "top_stop": 90.0
+    "node_bracket_obtuse_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
-    "receiver": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "foot_plate_b": {
-     "load": 36.658,
-     "start": 36.658,
-     "capture_end": 36.658,
-     "park": 36.658,
-     "top_stop": 36.658
+    "base_member_b": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
     "base_member_c": {
      "load": 28.0,
@@ -6743,26 +7002,19 @@
      "park": 112.0944,
      "top_stop": 112.0944
     },
-    "rail_low_a": {
-     "load": 138.6109,
-     "start": 138.6109,
-     "capture_end": 138.6109,
-     "park": 138.6109,
-     "top_stop": 138.6109
+    "floor_pad_c": {
+     "load": 140.2603,
+     "start": 140.2603,
+     "capture_end": 140.2603,
+     "park": 140.2603,
+     "top_stop": 140.2603
     },
-    "frame_upper_a": {
-     "load": 137.3213,
-     "start": 137.3213,
-     "capture_end": 137.3213,
-     "park": 137.3213,
-     "top_stop": 137.3213
-    },
-    "node_bracket_obtuse_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
+    "receiver_shoulder": {
+     "load": 20.0,
+     "start": 20.0,
+     "capture_end": 20.0,
+     "park": 20.0,
+     "top_stop": 20.0
     },
     "node_bracket_acute_b": {
      "load": 28.0,
@@ -6771,26 +7023,12 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "base_member_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
-    "base_member_b": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
-    "node_bracket_acute_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
+    "foot_plate_c": {
+     "load": 110.6931,
+     "start": 110.6931,
+     "capture_end": 110.6931,
+     "park": 110.6931,
+     "top_stop": 110.6931
     },
     "collet": {
      "load": 0.0,
@@ -6799,19 +7037,38 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "frame_upper_b": {
-     "load": 137.3213,
-     "start": 137.3213,
-     "capture_end": 137.3213,
-     "park": 137.3213,
-     "top_stop": 137.3213
+    "base_member_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
-    "foot_plate_a": {
-     "load": 36.658,
-     "start": 36.658,
-     "capture_end": 36.658,
-     "park": 36.658,
-     "top_stop": 36.658
+    "core_seat": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "receiver": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_750": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0
+    },
+    "rail_low_a": {
+     "load": 138.6109,
+     "start": 138.6109,
+     "capture_end": 138.6109,
+     "park": 138.6109,
+     "top_stop": 138.6109
     }
    },
    "print_bbox": [
@@ -6824,8 +7081,8 @@
    "part": "collet",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 482236.15,
-   "mass_kg": 0.6028,
+   "volume_mm3": 483746.237,
+   "mass_kg": 0.60468,
    "material": "printed",
    "bbox": [
     -75.7802,
@@ -6889,7 +7146,7 @@
      ]
     },
     {
-     "d": 101.0,
+     "d": 97.0,
      "c": [
       0.0,
       0.0,
@@ -6944,7 +7201,14 @@
    "datums": {
     "length": 96.0,
     "cone_length": 96.0,
-    "segment_count": 12
+    "segment_count": 12,
+    "holder_contact": {
+     "overlap_mm3": 17093.315,
+     "holder_floor_gap": 9.0891,
+     "z_lo": 118.1391,
+     "z_hi": 205.05,
+     "depth_max": 0.5
+    }
    },
    "min_dist": {
     "stand_receiver": {
@@ -6961,19 +7225,12 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "collar": {
-     "load": 17.84,
-     "start": 17.84,
-     "capture_end": 17.84,
-     "park": 17.84,
-     "top_stop": 17.84
-    },
-    "foot_plate_c": {
-     "load": 110.6931,
-     "start": 110.6931,
-     "capture_end": 110.6931,
-     "park": 110.6931,
-     "top_stop": 110.6931
+    "plywood_base": {
+     "load": 90.0,
+     "start": 90.0,
+     "capture_end": 90.0,
+     "park": 90.0,
+     "top_stop": 90.0
     },
     "node_bracket_obtuse_b": {
      "load": 28.0,
@@ -6982,12 +7239,33 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "receiver_shoulder": {
+    "stand_node": {
      "load": 20.0,
      "start": 20.0,
      "capture_end": 20.0,
      "park": 20.0,
      "top_stop": 20.0
+    },
+    "foot_plate_b": {
+     "load": 36.658,
+     "start": 36.658,
+     "capture_end": 36.658,
+     "park": 36.658,
+     "top_stop": 36.658
+    },
+    "frame_upper_a": {
+     "load": 137.3213,
+     "start": 137.3213,
+     "capture_end": 137.3213,
+     "park": 137.3213,
+     "top_stop": 137.3213
+    },
+    "collar": {
+     "load": 17.84,
+     "start": 17.84,
+     "capture_end": 17.84,
+     "park": 17.84,
+     "top_stop": 17.84
     },
     "floor_pad_b": {
      "load": 112.0944,
@@ -6996,24 +7274,19 @@
      "park": 112.0944,
      "top_stop": 112.0944
     },
-    "core_750": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0
+    "foot_plate_a": {
+     "load": 36.658,
+     "start": 36.658,
+     "capture_end": 36.658,
+     "park": 36.658,
+     "top_stop": 36.658
     },
-    "core_seat": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "floor_pad_c": {
-     "load": 140.2603,
-     "start": 140.2603,
-     "capture_end": 140.2603,
-     "park": 140.2603,
-     "top_stop": 140.2603
+    "node_bracket_acute_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
     "rail_low_b": {
      "load": 138.6109,
@@ -7022,33 +7295,26 @@
      "park": 138.6109,
      "top_stop": 138.6109
     },
-    "stand_node": {
-     "load": 20.0,
-     "start": 20.0,
-     "capture_end": 20.0,
-     "park": 20.0,
-     "top_stop": 20.0
+    "frame_upper_b": {
+     "load": 137.3213,
+     "start": 137.3213,
+     "capture_end": 137.3213,
+     "park": 137.3213,
+     "top_stop": 137.3213
     },
-    "plywood_base": {
-     "load": 90.0,
-     "start": 90.0,
-     "capture_end": 90.0,
-     "park": 90.0,
-     "top_stop": 90.0
+    "node_bracket_obtuse_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
-    "receiver": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "foot_plate_b": {
-     "load": 36.658,
-     "start": 36.658,
-     "capture_end": 36.658,
-     "park": 36.658,
-     "top_stop": 36.658
+    "base_member_b": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
     "base_member_c": {
      "load": 28.0,
@@ -7064,26 +7330,19 @@
      "park": 112.0944,
      "top_stop": 112.0944
     },
-    "rail_low_a": {
-     "load": 138.6109,
-     "start": 138.6109,
-     "capture_end": 138.6109,
-     "park": 138.6109,
-     "top_stop": 138.6109
+    "floor_pad_c": {
+     "load": 140.2603,
+     "start": 140.2603,
+     "capture_end": 140.2603,
+     "park": 140.2603,
+     "top_stop": 140.2603
     },
-    "frame_upper_a": {
-     "load": 137.3213,
-     "start": 137.3213,
-     "capture_end": 137.3213,
-     "park": 137.3213,
-     "top_stop": 137.3213
-    },
-    "node_bracket_obtuse_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
+    "receiver_shoulder": {
+     "load": 20.0,
+     "start": 20.0,
+     "capture_end": 20.0,
+     "park": 20.0,
+     "top_stop": 20.0
     },
     "node_bracket_acute_b": {
      "load": 28.0,
@@ -7092,26 +7351,12 @@
      "park": 28.0,
      "top_stop": 28.0
     },
-    "base_member_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
-    "base_member_b": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
-    },
-    "node_bracket_acute_a": {
-     "load": 28.0,
-     "start": 28.0,
-     "capture_end": 28.0,
-     "park": 28.0,
-     "top_stop": 28.0
+    "foot_plate_c": {
+     "load": 110.6931,
+     "start": 110.6931,
+     "capture_end": 110.6931,
+     "park": 110.6931,
+     "top_stop": 110.6931
     },
     "collet": {
      "load": 0.0,
@@ -7120,19 +7365,38 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "frame_upper_b": {
-     "load": 137.3213,
-     "start": 137.3213,
-     "capture_end": 137.3213,
-     "park": 137.3213,
-     "top_stop": 137.3213
+    "base_member_a": {
+     "load": 28.0,
+     "start": 28.0,
+     "capture_end": 28.0,
+     "park": 28.0,
+     "top_stop": 28.0
     },
-    "foot_plate_a": {
-     "load": 36.658,
-     "start": 36.658,
-     "capture_end": 36.658,
-     "park": 36.658,
-     "top_stop": 36.658
+    "core_seat": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "receiver": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_750": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0
+    },
+    "rail_low_a": {
+     "load": 138.6109,
+     "start": 138.6109,
+     "capture_end": 138.6109,
+     "park": 138.6109,
+     "top_stop": 138.6109
     }
    },
    "print_bbox": [
@@ -7433,19 +7697,12 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "collar": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "foot_plate_c": {
-     "load": 104.8811,
-     "start": 104.8811,
-     "capture_end": 104.8811,
-     "park": 104.8811,
-     "top_stop": 104.8811
+    "plywood_base": {
+     "load": 99.0891,
+     "start": 99.0891,
+     "capture_end": 99.0891,
+     "park": 99.0891,
+     "top_stop": 99.0891
     },
     "node_bracket_obtuse_b": {
      "load": 37.0891,
@@ -7454,12 +7711,33 @@
      "park": 37.0891,
      "top_stop": 37.0891
     },
-    "receiver_shoulder": {
+    "stand_node": {
      "load": 29.0891,
      "start": 29.0891,
      "capture_end": 29.0891,
      "park": 29.0891,
      "top_stop": 29.0891
+    },
+    "foot_plate_b": {
+     "load": 36.216,
+     "start": 36.216,
+     "capture_end": 36.216,
+     "park": 36.216,
+     "top_stop": 36.216
+    },
+    "frame_upper_a": {
+     "load": 128.1142,
+     "start": 128.1142,
+     "capture_end": 128.1142,
+     "park": 128.1142,
+     "top_stop": 128.1142
+    },
+    "collar": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
     },
     "floor_pad_b": {
      "load": 114.9483,
@@ -7468,24 +7746,19 @@
      "park": 114.9483,
      "top_stop": 114.9483
     },
-    "core_750": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0
+    "foot_plate_a": {
+     "load": 36.216,
+     "start": 36.216,
+     "capture_end": 36.216,
+     "park": 36.216,
+     "top_stop": 36.216
     },
-    "core_seat": {
-     "load": 6.5891,
-     "start": 6.5891,
-     "capture_end": 6.5891,
-     "park": 6.5891,
-     "top_stop": 6.5891
-    },
-    "floor_pad_c": {
-     "load": 140.33,
-     "start": 140.33,
-     "capture_end": 140.33,
-     "park": 140.33,
-     "top_stop": 140.33
+    "node_bracket_acute_a": {
+     "load": 37.0891,
+     "start": 37.0891,
+     "capture_end": 37.0891,
+     "park": 37.0891,
+     "top_stop": 37.0891
     },
     "rail_low_b": {
      "load": 128.8692,
@@ -7494,33 +7767,26 @@
      "park": 128.8692,
      "top_stop": 128.8692
     },
-    "stand_node": {
-     "load": 29.0891,
-     "start": 29.0891,
-     "capture_end": 29.0891,
-     "park": 29.0891,
-     "top_stop": 29.0891
+    "frame_upper_b": {
+     "load": 128.1142,
+     "start": 128.1142,
+     "capture_end": 128.1142,
+     "park": 128.1142,
+     "top_stop": 128.1142
     },
-    "plywood_base": {
-     "load": 99.0891,
-     "start": 99.0891,
-     "capture_end": 99.0891,
-     "park": 99.0891,
-     "top_stop": 99.0891
+    "node_bracket_obtuse_a": {
+     "load": 37.0891,
+     "start": 37.0891,
+     "capture_end": 37.0891,
+     "park": 37.0891,
+     "top_stop": 37.0891
     },
-    "receiver": {
-     "load": 0.0,
-     "start": 0.0,
-     "capture_end": 0.0,
-     "park": 0.0,
-     "top_stop": 0.0
-    },
-    "foot_plate_b": {
-     "load": 36.216,
-     "start": 36.216,
-     "capture_end": 36.216,
-     "park": 36.216,
-     "top_stop": 36.216
+    "base_member_b": {
+     "load": 37.0891,
+     "start": 37.0891,
+     "capture_end": 37.0891,
+     "park": 37.0891,
+     "top_stop": 37.0891
     },
     "base_member_c": {
      "load": 37.0891,
@@ -7536,26 +7802,19 @@
      "park": 114.9483,
      "top_stop": 114.9483
     },
-    "rail_low_a": {
-     "load": 128.8692,
-     "start": 128.8692,
-     "capture_end": 128.8692,
-     "park": 128.8692,
-     "top_stop": 128.8692
+    "floor_pad_c": {
+     "load": 140.33,
+     "start": 140.33,
+     "capture_end": 140.33,
+     "park": 140.33,
+     "top_stop": 140.33
     },
-    "frame_upper_a": {
-     "load": 128.1142,
-     "start": 128.1142,
-     "capture_end": 128.1142,
-     "park": 128.1142,
-     "top_stop": 128.1142
-    },
-    "node_bracket_obtuse_a": {
-     "load": 37.0891,
-     "start": 37.0891,
-     "capture_end": 37.0891,
-     "park": 37.0891,
-     "top_stop": 37.0891
+    "receiver_shoulder": {
+     "load": 29.0891,
+     "start": 29.0891,
+     "capture_end": 29.0891,
+     "park": 29.0891,
+     "top_stop": 29.0891
     },
     "node_bracket_acute_b": {
      "load": 37.0891,
@@ -7564,26 +7823,12 @@
      "park": 37.0891,
      "top_stop": 37.0891
     },
-    "base_member_a": {
-     "load": 37.0891,
-     "start": 37.0891,
-     "capture_end": 37.0891,
-     "park": 37.0891,
-     "top_stop": 37.0891
-    },
-    "base_member_b": {
-     "load": 37.0891,
-     "start": 37.0891,
-     "capture_end": 37.0891,
-     "park": 37.0891,
-     "top_stop": 37.0891
-    },
-    "node_bracket_acute_a": {
-     "load": 37.0891,
-     "start": 37.0891,
-     "capture_end": 37.0891,
-     "park": 37.0891,
-     "top_stop": 37.0891
+    "foot_plate_c": {
+     "load": 104.8811,
+     "start": 104.8811,
+     "capture_end": 104.8811,
+     "park": 104.8811,
+     "top_stop": 104.8811
     },
     "collet": {
      "load": 0.0,
@@ -7592,19 +7837,38 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "frame_upper_b": {
-     "load": 128.1142,
-     "start": 128.1142,
-     "capture_end": 128.1142,
-     "park": 128.1142,
-     "top_stop": 128.1142
+    "base_member_a": {
+     "load": 37.0891,
+     "start": 37.0891,
+     "capture_end": 37.0891,
+     "park": 37.0891,
+     "top_stop": 37.0891
     },
-    "foot_plate_a": {
-     "load": 36.216,
-     "start": 36.216,
-     "capture_end": 36.216,
-     "park": 36.216,
-     "top_stop": 36.216
+    "core_seat": {
+     "load": 6.5891,
+     "start": 6.5891,
+     "capture_end": 6.5891,
+     "park": 6.5891,
+     "top_stop": 6.5891
+    },
+    "receiver": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0,
+     "park": 0.0,
+     "top_stop": 0.0
+    },
+    "core_750": {
+     "load": 0.0,
+     "start": 0.0,
+     "capture_end": 0.0
+    },
+    "rail_low_a": {
+     "load": 128.8692,
+     "start": 128.8692,
+     "capture_end": 128.8692,
+     "park": 128.8692,
+     "top_stop": 128.8692
     }
    },
    "print_bbox": [
@@ -7617,8 +7881,8 @@
    "part": "wingnut",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 340087.558,
-   "mass_kg": 0.42511,
+   "volume_mm3": 377859.541,
+   "mass_kg": 0.47232,
    "material": "printed",
    "bbox": [
     -110.3097,
@@ -7695,7 +7959,7 @@
      ]
     },
     {
-     "d": 173.5552,
+     "d": 168.5552,
      "c": [
       0.0,
       0.0,
@@ -7790,18 +8054,18 @@
      "top_stop": 161.098
     },
     "stand_node_pad": {
-     "load": 141.1022,
-     "start": 141.1022,
-     "capture_end": 141.1022,
-     "park": 141.1022,
-     "top_stop": 141.1022
+     "load": 141.0891,
+     "start": 141.0891,
+     "capture_end": 141.0891,
+     "park": 141.0891,
+     "top_stop": 141.0891
     },
     "stand_receiver": {
-     "load": 0.35,
-     "start": 0.35,
-     "capture_end": 0.35,
-     "park": 0.35,
-     "top_stop": 0.35
+     "load": 0.1061,
+     "start": 0.1061,
+     "capture_end": 0.1061,
+     "park": 0.1061,
+     "top_stop": 0.1061
     },
     "holder": {
      "load": 0.5,
@@ -7817,75 +8081,7 @@
      "park": 0.0,
      "top_stop": 0.0
     },
-    "collar": {
-     "load": 1.2491,
-     "start": 1.2491,
-     "capture_end": 1.2491,
-     "park": 1.2491,
-     "top_stop": 1.2491
-    },
-    "rail_low_c": {
-     "load": 134.6903,
-     "start": 134.6903,
-     "capture_end": 134.6903,
-     "park": 134.6903,
-     "top_stop": 134.6903
-    },
     "node_bracket_obtuse_b": {
-     "load": 149.0891,
-     "start": 149.0891,
-     "capture_end": 149.0891,
-     "park": 149.0891,
-     "top_stop": 149.0891
-    },
-    "receiver_shoulder": {
-     "load": 141.0891,
-     "start": 141.0891,
-     "capture_end": 141.0891,
-     "park": 141.0891,
-     "top_stop": 141.0891
-    },
-    "core_750": {
-     "load": 8.9669,
-     "start": 8.9669,
-     "capture_end": 8.9669
-    },
-    "core_seat": {
-     "load": 118.5891,
-     "start": 118.5891,
-     "capture_end": 118.5891,
-     "park": 118.5891,
-     "top_stop": 118.5891
-    },
-    "rail_low_b": {
-     "load": 98.2817,
-     "start": 98.2817,
-     "capture_end": 98.2817,
-     "park": 98.2817,
-     "top_stop": 98.2817
-    },
-    "stand_node": {
-     "load": 141.0891,
-     "start": 141.0891,
-     "capture_end": 141.0891,
-     "park": 141.0891,
-     "top_stop": 141.0891
-    },
-    "receiver": {
-     "load": 32.5891,
-     "start": 32.5891,
-     "capture_end": 32.5891,
-     "park": 32.5891,
-     "top_stop": 32.5891
-    },
-    "foot_plate_b": {
-     "load": 139.0891,
-     "start": 139.0891,
-     "capture_end": 139.0891,
-     "park": 139.0891,
-     "top_stop": 139.0891
-    },
-    "base_member_c": {
      "load": 149.0891,
      "start": 149.0891,
      "capture_end": 149.0891,
@@ -7899,14 +8095,56 @@
      "park": 149.6903,
      "top_stop": 149.6903
     },
-    "rail_low_a": {
+    "stand_node": {
+     "load": 141.0891,
+     "start": 141.0891,
+     "capture_end": 141.0891,
+     "park": 141.0891,
+     "top_stop": 141.0891
+    },
+    "foot_plate_b": {
+     "load": 139.0891,
+     "start": 139.0891,
+     "capture_end": 139.0891,
+     "park": 139.0891,
+     "top_stop": 139.0891
+    },
+    "frame_upper_a": {
+     "load": 99.8569,
+     "start": 99.8569,
+     "capture_end": 99.8569,
+     "park": 99.8569,
+     "top_stop": 99.8569
+    },
+    "collar": {
+     "load": 1.2491,
+     "start": 1.2491,
+     "capture_end": 1.2491,
+     "park": 1.2491,
+     "top_stop": 1.2491
+    },
+    "foot_plate_a": {
+     "load": 139.0891,
+     "start": 139.0891,
+     "capture_end": 139.0891,
+     "park": 139.0891,
+     "top_stop": 139.0891
+    },
+    "node_bracket_acute_a": {
+     "load": 149.0891,
+     "start": 149.0891,
+     "capture_end": 149.0891,
+     "park": 149.0891,
+     "top_stop": 149.0891
+    },
+    "rail_low_b": {
      "load": 98.2817,
      "start": 98.2817,
      "capture_end": 98.2817,
      "park": 98.2817,
      "top_stop": 98.2817
     },
-    "frame_upper_a": {
+    "frame_upper_b": {
      "load": 99.8569,
      "start": 99.8569,
      "capture_end": 99.8569,
@@ -7920,19 +8158,12 @@
      "park": 149.0891,
      "top_stop": 149.0891
     },
-    "node_bracket_acute_b": {
-     "load": 149.0891,
-     "start": 149.0891,
-     "capture_end": 149.0891,
-     "park": 149.0891,
-     "top_stop": 149.0891
-    },
-    "base_member_a": {
-     "load": 149.0891,
-     "start": 149.0891,
-     "capture_end": 149.0891,
-     "park": 149.0891,
-     "top_stop": 149.0891
+    "rail_low_c": {
+     "load": 134.6903,
+     "start": 134.6903,
+     "capture_end": 134.6903,
+     "park": 134.6903,
+     "top_stop": 134.6903
     },
     "base_member_b": {
      "load": 149.0891,
@@ -7941,7 +8172,21 @@
      "park": 149.0891,
      "top_stop": 149.0891
     },
-    "node_bracket_acute_a": {
+    "base_member_c": {
+     "load": 149.0891,
+     "start": 149.0891,
+     "capture_end": 149.0891,
+     "park": 149.0891,
+     "top_stop": 149.0891
+    },
+    "receiver_shoulder": {
+     "load": 141.0891,
+     "start": 141.0891,
+     "capture_end": 141.0891,
+     "park": 141.0891,
+     "top_stop": 141.0891
+    },
+    "node_bracket_acute_b": {
      "load": 149.0891,
      "start": 149.0891,
      "capture_end": 149.0891,
@@ -7955,25 +8200,44 @@
      "park": 89.0891,
      "top_stop": 89.0891
     },
-    "frame_upper_b": {
-     "load": 99.8569,
-     "start": 99.8569,
-     "capture_end": 99.8569,
-     "park": 99.8569,
-     "top_stop": 99.8569
+    "base_member_a": {
+     "load": 149.0891,
+     "start": 149.0891,
+     "capture_end": 149.0891,
+     "park": 149.0891,
+     "top_stop": 149.0891
     },
-    "foot_plate_a": {
-     "load": 139.0891,
-     "start": 139.0891,
-     "capture_end": 139.0891,
-     "park": 139.0891,
-     "top_stop": 139.0891
+    "core_seat": {
+     "load": 118.5891,
+     "start": 118.5891,
+     "capture_end": 118.5891,
+     "park": 118.5891,
+     "top_stop": 118.5891
+    },
+    "receiver": {
+     "load": 32.5891,
+     "start": 32.5891,
+     "capture_end": 32.5891,
+     "park": 32.5891,
+     "top_stop": 32.5891
+    },
+    "core_750": {
+     "load": 8.9669,
+     "start": 8.9669,
+     "capture_end": 8.9669
+    },
+    "rail_low_a": {
+     "load": 98.2817,
+     "start": 98.2817,
+     "capture_end": 98.2817,
+     "park": 98.2817,
+     "top_stop": 98.2817
     }
    },
    "print_bbox": [
     220.619,
     220.619,
-    56.0
+    60.189
    ]
   },
   "washer": {
@@ -8035,17 +8299,19 @@
      "park": 0.0,
      "top_stop": 0.0
     },
+    "frame_upper_a": {
+     "load": 128.619,
+     "start": 128.619,
+     "capture_end": 128.619,
+     "park": 128.619,
+     "top_stop": 128.619
+    },
     "collar": {
      "load": 49.2491,
      "start": 49.2491,
      "capture_end": 49.2491,
      "park": 49.2491,
      "top_stop": 49.2491
-    },
-    "core_750": {
-     "load": 9.3269,
-     "start": 9.3269,
-     "capture_end": 9.3269
     },
     "rail_low_b": {
      "load": 129.4059,
@@ -8054,21 +8320,7 @@
      "park": 129.4059,
      "top_stop": 129.4059
     },
-    "receiver": {
-     "load": 80.5891,
-     "start": 80.5891,
-     "capture_end": 80.5891,
-     "park": 80.5891,
-     "top_stop": 80.5891
-    },
-    "rail_low_a": {
-     "load": 129.4059,
-     "start": 129.4059,
-     "capture_end": 129.4059,
-     "park": 129.4059,
-     "top_stop": 129.4059
-    },
-    "frame_upper_a": {
+    "frame_upper_b": {
      "load": 128.619,
      "start": 128.619,
      "capture_end": 128.619,
@@ -8082,12 +8334,24 @@
      "park": 137.0891,
      "top_stop": 137.0891
     },
-    "frame_upper_b": {
-     "load": 128.619,
-     "start": 128.619,
-     "capture_end": 128.619,
-     "park": 128.619,
-     "top_stop": 128.619
+    "receiver": {
+     "load": 80.5891,
+     "start": 80.5891,
+     "capture_end": 80.5891,
+     "park": 80.5891,
+     "top_stop": 80.5891
+    },
+    "core_750": {
+     "load": 9.3269,
+     "start": 9.3269,
+     "capture_end": 9.3269
+    },
+    "rail_low_a": {
+     "load": 129.4059,
+     "start": 129.4059,
+     "capture_end": 129.4059,
+     "park": 129.4059,
+     "top_stop": 129.4059
     }
    }
   },
@@ -8095,7 +8359,7 @@
    "part": "loadcell_box",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 34963.302,
+   "volume_mm3": 40388.143,
    "mass_kg": 0.25,
    "material": "bought",
    "bbox": [
@@ -8103,7 +8367,7 @@
     -300.0,
     19.05,
     210.0,
-    -270.0,
+    -260.0,
     69.05
    ],
    "holes": [
@@ -8111,7 +8375,7 @@
      "d": 16.0,
      "c": [
       170.0,
-      -285.0,
+      -280.0,
       67.8
      ],
      "axis": [
@@ -8150,7 +8414,7 @@
      "d": 4.5,
      "c": [
       140.0,
-      -277.5,
+      -267.5,
       20.3
      ],
      "axis": [
@@ -8163,13 +8427,26 @@
      "d": 4.5,
      "c": [
       200.0,
-      -277.5,
+      -267.5,
       20.3
      ],
      "axis": [
       0.0,
       0.0,
       1.0
+     ]
+    },
+    {
+     "d": 20.5,
+     "c": [
+      208.75,
+      -280.0,
+      44.05
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      0.0
      ]
     }
    ],
@@ -8183,6 +8460,13 @@
      "capture_end": 100.0,
      "park": 100.0,
      "top_stop": 100.0
+    },
+    "node_wedge_obtuse_b": {
+     "load": 174.2339,
+     "start": 174.2339,
+     "capture_end": 174.2339,
+     "park": 174.2339,
+     "top_stop": 174.2339
     },
     "foot_gusset_l_c": {
      "load": 161.5054,
@@ -8198,26 +8482,26 @@
      "park": 54.626,
      "top_stop": 54.626
     },
-    "foot_plate_c": {
-     "load": 27.7308,
-     "start": 27.7308,
-     "capture_end": 27.7308,
-     "park": 27.7308,
-     "top_stop": 27.7308
-    },
-    "floor_pad_c": {
-     "load": 100.0,
-     "start": 100.0,
-     "capture_end": 100.0,
-     "park": 100.0,
-     "top_stop": 100.0
-    },
     "plywood_base": {
      "load": 0.0,
      "start": 0.0,
      "capture_end": 0.0,
      "park": 0.0,
      "top_stop": 0.0
+    },
+    "node_bracket_obtuse_b": {
+     "load": 143.3066,
+     "start": 143.3066,
+     "capture_end": 143.3066,
+     "park": 143.3066,
+     "top_stop": 143.3066
+    },
+    "frame_upper_c": {
+     "load": 102.3914,
+     "start": 102.3914,
+     "capture_end": 102.3914,
+     "park": 102.3914,
+     "top_stop": 102.3914
     },
     "base_member_c": {
      "load": 100.0,
@@ -8226,12 +8510,19 @@
      "park": 100.0,
      "top_stop": 100.0
     },
-    "frame_upper_c": {
-     "load": 102.3914,
-     "start": 102.3914,
-     "capture_end": 102.3914,
-     "park": 102.3914,
-     "top_stop": 102.3914
+    "floor_pad_c": {
+     "load": 100.0,
+     "start": 100.0,
+     "capture_end": 100.0,
+     "park": 100.0,
+     "top_stop": 100.0
+    },
+    "foot_plate_c": {
+     "load": 27.7308,
+     "start": 27.7308,
+     "capture_end": 27.7308,
+     "park": 27.7308,
+     "top_stop": 27.7308
     }
    }
   }

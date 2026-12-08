@@ -12,7 +12,7 @@
     "d": 6.6,
     "c": [
      -34.00000000000001,
-     81.96152422706632,
+     86.96152422706632,
      36.05
     ],
     "axis": [
@@ -25,7 +25,7 @@
     "d": 6.6,
     "c": [
      -34.00000000000001,
-     81.96152422706632,
+     86.96152422706632,
      66.05
     ],
     "axis": [
@@ -38,7 +38,7 @@
     "d": 6.6,
     "c": [
      -34.00000000000001,
-     131.96152422706632,
+     136.96152422706632,
      36.05
     ],
     "axis": [
@@ -51,7 +51,7 @@
     "d": 6.6,
     "c": [
      -34.00000000000001,
-     131.96152422706632,
+     136.96152422706632,
      66.05
     ],
     "axis": [
@@ -63,8 +63,8 @@
    {
     "d": 6.6,
     "c": [
-     -53.98076211353317,
-     70.42562584220407,
+     -58.31088913245536,
+     72.92562584220407,
      36.05
     ],
     "axis": [
@@ -76,8 +76,8 @@
    {
     "d": 6.6,
     "c": [
-     -53.98076211353317,
-     70.42562584220407,
+     -58.31088913245536,
+     72.92562584220407,
      66.05
     ],
     "axis": [
@@ -89,8 +89,8 @@
    {
     "d": 6.6,
     "c": [
-     -97.28203230275511,
-     95.42562584220407,
+     -101.6121593216773,
+     97.92562584220407,
      36.05
     ],
     "axis": [
@@ -102,8 +102,8 @@
    {
     "d": 6.6,
     "c": [
-     -97.28203230275511,
-     95.42562584220407,
+     -101.6121593216773,
+     97.92562584220407,
      66.05
     ],
     "axis": [
@@ -118,7 +118,7 @@
     "d": 6.6,
     "c": [
      34.00000000000001,
-     81.96152422706632,
+     86.96152422706632,
      36.05
     ],
     "axis": [
@@ -131,7 +131,7 @@
     "d": 6.6,
     "c": [
      34.00000000000001,
-     81.96152422706632,
+     86.96152422706632,
      66.05
     ],
     "axis": [
@@ -144,7 +144,7 @@
     "d": 6.6,
     "c": [
      34.00000000000001,
-     131.96152422706632,
+     136.96152422706632,
      36.05
     ],
     "axis": [
@@ -157,7 +157,7 @@
     "d": 6.6,
     "c": [
      34.00000000000001,
-     131.96152422706632,
+     136.96152422706632,
      66.05
     ],
     "axis": [
@@ -169,8 +169,8 @@
    {
     "d": 6.6,
     "c": [
-     53.98076211353317,
-     70.42562584220407,
+     58.31088913245536,
+     72.92562584220407,
      36.05
     ],
     "axis": [
@@ -182,8 +182,8 @@
    {
     "d": 6.6,
     "c": [
-     53.98076211353317,
-     70.42562584220407,
+     58.31088913245536,
+     72.92562584220407,
      66.05
     ],
     "axis": [
@@ -195,8 +195,8 @@
    {
     "d": 6.6,
     "c": [
-     97.28203230275511,
-     95.42562584220407,
+     101.6121593216773,
+     97.92562584220407,
      36.05
     ],
     "axis": [
@@ -208,8 +208,8 @@
    {
     "d": 6.6,
     "c": [
-     97.28203230275511,
-     95.42562584220407,
+     101.6121593216773,
+     97.92562584220407,
      66.05
     ],
     "axis": [
@@ -220,9 +220,237 @@
    }
   ]
  },
+ "driver_room": [
+  {
+   "wedge": "node_wedge_acute_a",
+   "leg": "C",
+   "s": 35.0,
+   "z": 36.05,
+   "room": 36.62,
+   "far_wall": "leg",
+   "treatment": "head and L-key in the void",
+   "xy": [
+    -30.0,
+    86.96
+   ],
+   "room_status": "DERIVED"
+  },
+  {
+   "wedge": "node_wedge_acute_a",
+   "leg": "C",
+   "s": 35.0,
+   "z": 66.05,
+   "room": 36.62,
+   "far_wall": "leg",
+   "treatment": "head and L-key in the void",
+   "xy": [
+    -30.0,
+    86.96
+   ],
+   "room_status": "DERIVED"
+  },
+  {
+   "wedge": "node_wedge_acute_a",
+   "leg": "C",
+   "s": 85.0,
+   "z": 36.05,
+   "room": 7.98,
+   "far_wall": "hypotenuse",
+   "treatment": "D11 counterbore from the outside of the hypotenuse",
+   "xy": [
+    -30.0,
+    136.96
+   ],
+   "room_status": "DERIVED"
+  },
+  {
+   "wedge": "node_wedge_acute_a",
+   "leg": "C",
+   "s": 85.0,
+   "z": 66.05,
+   "room": 7.98,
+   "far_wall": "hypotenuse",
+   "treatment": "D11 counterbore from the outside of the hypotenuse",
+   "xy": [
+    -30.0,
+    136.96
+   ],
+   "room_status": "DERIVED"
+  },
+  {
+   "wedge": "node_wedge_acute_a",
+   "leg": "A/B",
+   "s": 35.0,
+   "z": 36.05,
+   "room": 36.62,
+   "far_wall": "leg",
+   "treatment": "head and L-key in the void",
+   "xy": [
+    -60.31,
+    69.46
+   ],
+   "room_status": "DERIVED"
+  },
+  {
+   "wedge": "node_wedge_acute_a",
+   "leg": "A/B",
+   "s": 35.0,
+   "z": 66.05,
+   "room": 36.62,
+   "far_wall": "leg",
+   "treatment": "head and L-key in the void",
+   "xy": [
+    -60.31,
+    69.46
+   ],
+   "room_status": "DERIVED"
+  },
+  {
+   "wedge": "node_wedge_acute_a",
+   "leg": "A/B",
+   "s": 85.0,
+   "z": 36.05,
+   "room": 7.98,
+   "far_wall": "hypotenuse",
+   "treatment": "D11 counterbore from the outside of the hypotenuse",
+   "xy": [
+    -103.61,
+    94.46
+   ],
+   "room_status": "DERIVED"
+  },
+  {
+   "wedge": "node_wedge_acute_a",
+   "leg": "A/B",
+   "s": 85.0,
+   "z": 66.05,
+   "room": 7.98,
+   "far_wall": "hypotenuse",
+   "treatment": "D11 counterbore from the outside of the hypotenuse",
+   "xy": [
+    -103.61,
+    94.46
+   ],
+   "room_status": "DERIVED"
+  },
+  {
+   "wedge": "node_wedge_acute_b",
+   "leg": "C",
+   "s": 35.0,
+   "z": 36.05,
+   "room": 36.62,
+   "far_wall": "leg",
+   "treatment": "head and L-key in the void",
+   "xy": [
+    30.0,
+    86.96
+   ],
+   "room_status": "DERIVED"
+  },
+  {
+   "wedge": "node_wedge_acute_b",
+   "leg": "C",
+   "s": 35.0,
+   "z": 66.05,
+   "room": 36.62,
+   "far_wall": "leg",
+   "treatment": "head and L-key in the void",
+   "xy": [
+    30.0,
+    86.96
+   ],
+   "room_status": "DERIVED"
+  },
+  {
+   "wedge": "node_wedge_acute_b",
+   "leg": "C",
+   "s": 85.0,
+   "z": 36.05,
+   "room": 7.98,
+   "far_wall": "hypotenuse",
+   "treatment": "D11 counterbore from the outside of the hypotenuse",
+   "xy": [
+    30.0,
+    136.96
+   ],
+   "room_status": "DERIVED"
+  },
+  {
+   "wedge": "node_wedge_acute_b",
+   "leg": "C",
+   "s": 85.0,
+   "z": 66.05,
+   "room": 7.98,
+   "far_wall": "hypotenuse",
+   "treatment": "D11 counterbore from the outside of the hypotenuse",
+   "xy": [
+    30.0,
+    136.96
+   ],
+   "room_status": "DERIVED"
+  },
+  {
+   "wedge": "node_wedge_acute_b",
+   "leg": "A/B",
+   "s": 35.0,
+   "z": 36.05,
+   "room": 36.62,
+   "far_wall": "leg",
+   "treatment": "head and L-key in the void",
+   "xy": [
+    60.31,
+    69.46
+   ],
+   "room_status": "DERIVED"
+  },
+  {
+   "wedge": "node_wedge_acute_b",
+   "leg": "A/B",
+   "s": 35.0,
+   "z": 66.05,
+   "room": 36.62,
+   "far_wall": "leg",
+   "treatment": "head and L-key in the void",
+   "xy": [
+    60.31,
+    69.46
+   ],
+   "room_status": "DERIVED"
+  },
+  {
+   "wedge": "node_wedge_acute_b",
+   "leg": "A/B",
+   "s": 85.0,
+   "z": 36.05,
+   "room": 7.98,
+   "far_wall": "hypotenuse",
+   "treatment": "D11 counterbore from the outside of the hypotenuse",
+   "xy": [
+    103.61,
+    94.46
+   ],
+   "room_status": "DERIVED"
+  },
+  {
+   "wedge": "node_wedge_acute_b",
+   "leg": "A/B",
+   "s": 85.0,
+   "z": 66.05,
+   "room": 7.98,
+   "far_wall": "hypotenuse",
+   "treatment": "D11 counterbore from the outside of the hypotenuse",
+   "xy": [
+    103.61,
+    94.46
+   ],
+   "room_status": "DERIVED"
+  }
+ ],
  "features": [
   "hollow wedge, leg walls 8, hypotenuse 5, mid web 5, open top and bottom",
-  "4 x M6 clearance per leg at 30 and 80 from the corner, slot lines z 15 and 45",
+  "4 x M6 clearance 6.6 (ISO 273 medium) per leg at s (35.0, 85.0) from the corner, slot lines z 15 and 45",
+  "driver room >= 31 in the void, else D11 counterbore from the outside of the hypotenuse",
+  "0.5 x 45 chamfer on the bed-face outer edges (first-layer flare)",
   "60 tall flush with the member top and bottom"
  ],
  "part": "node_wedge_acute",
@@ -232,7 +460,7 @@
    "id": "node_wedge_acute_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 120957.44,
+   "volume_mm3": 117566.824,
    "bbox": [
     -116.603,
     51.962,
@@ -246,7 +474,7 @@
    "id": "node_wedge_acute_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 120957.44,
+   "volume_mm3": 117566.824,
    "bbox": [
     30.0,
     51.962,

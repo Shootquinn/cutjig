@@ -279,13 +279,287 @@ No part changes a Quinn-fixed item. All 8.5 parts sit in Quinn's envelopes (W1 a
 
 ## 7 Gameplan lines to change
 
-1. Steps table, row 8.5 status.
+Superseded by section 9. The Old text first written here ("8.5 next") does not match the gameplan row; section 9 quotes line 181 as it stands.
+
+## 8 Production pass (LLM-PLM 7.6 Pass 2, 2026-12-07)
+
+Inputs: the Designer exploratory gate (research/sean/cr_scratch/step8.5_designer_exploratory_gate.md, FIX 3 items) and the orchestrator's rulings 1 to 7.
+
+### 8.0 Corrections to the brief
+
+1. **One more existing test is red from ruling 1.** Changing `collet.core_seat_width` from 3 to 5 trips `test_P14_key_present[collet.core_seat_width]` (tests/test_params_bom.py line 596, which pins 3 ASSUMED). Ruling 6 authorizes only the ICD re-pin and the register rows, so I did not edit this pin. **Orchestrator action:** a one-line re-pin from 3 to 5. Basis: Designer gate 3(a) and ruling 1.
+2. **The pad joint has no vendor figure.** No pull-out rating exists for the PZRT 3030 roll-in M6 T-nut (part 3030S-GB6170-86) on the listing or the web (8.4).
+3. **The gate's room estimates differ from the solid.** The gate gave driver room by plan estimate; the solid gives different values (8.3).
+   - Acute s 30, far wall the other leg: 30 tan 60 - 8 - 8 = 35.96 (DERIVED). The gate's s√3 - 24 subtracts a third 8. That already meets the 31 needed.
+   - Moved to 35 per ruling 4: 44.62 (MEASURED on the build geometry, base_print.py ROOM_LOG). Pitch 50 is kept by moving s 80 to 85.
+
+### 8.1 Changes made
+
+| # | Item | Change | Files |
+|---|---|---|---|
+| 1 | FIX 1 / ruling 1 | `collet.core_seat_width` 3 to 5 (ASSUMED, source cites gate 3(a)). `receiver.floor_hole_dia` source rewritten: ledge ID 82.0 at d 90, 1.0 radial. 7 collets rebuilt | params.yaml; output/step8/collet.step |
+| 2 | FIX 2 / ruling 2 | NEW `loadcell.cable_entry` [1, 20.5, "+x wall (x 210), centred y -285, z_S 44"] ASSUMED: count 3 leads + 1 supply, pending Sean; M20 size DECLARED (EN 60423). Hole d 20.5 in the solid at (208.75, -285.0, 44.05), axis +x (MEASURED, probe). W4 entry and NEW_KEYS entry added to the suite | params.yaml; build_parts/stand.py; tests/test_step8_parts.py |
+| 3 | FIX 3 / ruling 3 | R1, R2 and R3 fixed; R4 shows the gland; new R6 (8.7) | build_parts/step8_render.py |
+| 4 | ruling 4 | 8 mm leg walls kept. Driver-room rule on the solid; acute holes at s 35 / 85 (was 30 / 80, pitch 50 kept); assembly order (8.3) | build_parts/base_print.py; build_parts/step8_ratings.py |
+| 5 | ruling 5 | Pad T-nut: no figure found. `TNUT_PULL` set to None; the case is marked OPEN | build_parts/step8_ratings.py |
+| 6 | ruling 6 | ICD re-pin and register rows (8.6) | tests/test_params_bom.py; report_assumptions.md; step83_change_list.md T-066, T-067 |
+| 7 | ruling 7 | Collet / holder declared contact: W12 per collet plus a control (8.5) | tests/test_step8_parts.py; tests/probes/probe_step8_parts.py |
+| 8 | production quality | Chamfers, washers, fits, torque (8.2) | build_parts/receiver.py; base_print.py |
+
+**Test edits to tests/test_step8_parts.py** (pre-edit copy in scratch, e85/test_step8_parts_before_prod.py). None of these relaxes an existing criterion.
+- New W4 hole spec on `loadcell_box` (cable entry).
+- `"loadcell.cable_entry": "8.5"` added to NEW_KEYS.
+- New `test_W12_collet_holder_overlap_is_a_bounded_clamp_contact` (7 ids) and `test_control_collet_contact_bounds_good_passes_planted_bad_fires`.
+- `holder_contact` added to DATUMS.
+
+### 8.2 Production detail per part
+
+**Access side and mating side.** Every 8.5 bolt has its head on the access side:
+- M6 ISO 4762 8.8 through 6.6 clearance (ISO 273 medium, DECLARED) into bought PZRT roll-in M6 T-nuts (`hardware.tnut_sku`, DECLARED) in the member slots.
+- M8 through-bolts in the gussets: 8.5 holes, spacer sleeves `base.foot_gusset_sleeve`, nuts under the foot plate.
+- Load-cell box: 4.5 holes with wood screws into 3.0 pilots match-drilled in the plywood (Design Note 55 (10)).
+- No 8.5 part needs a tapped or insert hole in a printed body. The mating thread is always a bought nut or T-nut.
+
+**Fits and tolerances.**
+
+| Interface | Nominal | Fit / tolerance | Status |
+|---|---|---|---|
+| Holder in the stand register bore | radial 0.25 (`register.g_reg`) | clearance; holder key 11.56 in a 12.0 slot, 0.22 per side; MEASURED gap 0.220 | DECLARED / MEASURED |
+| Collet torque key in the stand slot | 8.0 in 8.4 | clearance 0.2 per side | DERIVED |
+| Wingnut on the stand thread | radial 0.35 (`fit.c_r`) | MEASURED 0.35; thread drawn as its major and minor cylinders (helical form held: 8.8 item 1) | ASSUMED |
+| Washer in the nut pocket (G11) | gap 0.000 at nominal (MEASURED) | pocket depth `nut.washer_pocket_depth` 0.8 +0.20 / +0.10 at print (washer 1.3 cut PTFE, -0.05 / -0.15). The stack never binds | ASSUMED (drawing tolerance; `nut.washer_pocket_depth` key unchanged) |
+| Press pads on the washer (R2-18b) | 1.305 mm3 overlap (MEASURED) | class P; PTFE creep allowance held to Sean's PTFE grade (8.8 item 3) | ASSUMED |
+| M6 clearance holes, printed | 6.6 | +0.2 / 0 as printed, drilled 6.6 if undersize | DECLARED (ISO 273) |
+| Pad and stand to the drill axis | chain [0] 0.27 | dialled at assembly, then clamped | ASSUMED |
+| Gland hole | 20.5 | +0.3 / 0 | DECLARED size |
+
+**Stand flange bolting.**
+- M6 x 25 ISO 4762 8.8 on an ISO 7093-1 large washer (OD 18, 1.6) per head.
+- The washer edge sits at r 29.15 + 9.00 = 38.15, inside the 80 floor hole (r 40.0) and the cavity (r 44). Adjacent bolts at 30 x pitch clear each other's washers.
+- Head top z_S 102.65 sits under the cavity roof at 103.05: gap 0.40 (DERIVED).
+- Torque 1.5 N m (ASSUMED, K 0.2). This gives 1250 N per bolt (DERIVED). Bearing on the printed flange is 5.68 MPa on 220.2 mm2, against `printed.yield_z` 20: SF 3.5, kept low for creep. The flange load runs along printer Z, so yield_z governs.
+- **Rejected alternative:** an ISO 7089 washer (OD 12) at 2 N m bears 21.1 MPa on 78.9 mm2, over `yield_z`.
+- Pad holding force by friction: 4 x 1250 x 0.2 = 1000 N lateral (mu 0.2 ASSUMED).
+
+**Chamfers.**
+- stand_receiver: 0.5 x 45 on the bed-face outer edge (first-layer flare); 1.0 on the plinth top edge.
+- Node wedges: 0.5 x 45 on the bed-face outer edges (printed side face down, `base.node_bracket_print_orientation`).
+- Existing chamfers stay: register lead-in `receiver.register_chamfer`, thread lead-in `thread.lead_in_length`, collet bore entry chamfer.
+
+### 8.3 Node wedges: driver room per hole (MEASURED on the build geometry)
+
+| Wedge | Hole s from the corner | Far wall | Room (mm) | Treatment |
+|---|---|---|---|---|
+| acute | 35 (was 30) | other leg (blocked by its member) | 44.62 | head and 5 mm L-key in the void (needs >= 31) |
+| acute | 85 (was 80) | hypotenuse | 12.98 | D11 counterbore from the outside of the hypotenuse |
+| obtuse | 30 | hypotenuse | 27.41 | D11 counterbore from outside |
+| obtuse | 80 | hypotenuse | -1.45 (no void) | D11 counterbore from outside |
+
+- The rule is in base_print.py: room >= `KEY_ROOM` 31 (head 6 + L-key short arm 25, ASSUMED ISO 2936 class); else counterbore from outside where the far wall is the hypotenuse; else the build raises an error.
+- The table is the same for both slot rows and both legs, and is recorded in parts_cache/step8/node_wedge_*.json `driver_room`.
+- W4 pitch 50 holds and W4 / W1 / W3 stay green.
+- node_wedge_n5 with the new hole group: J 9943 mm2, capacity 4782.1 N, **SF 2.58** (was 2.52).
+
+**Assembly order (base and stand).**
+1. Star on blocks, upside down or with the bottom open. Roll the PZRT T-nuts into the C, A and B side slots and fit the four wedges.
+2. Drive the acute-wedge in-void bolts (s 35):
+   - lower row (z_S 36.05) through the open wedge bottom, **before the plywood goes on**;
+   - upper row (z_S 66.05) through the open top.
+   - No in-void head lies under the pad footprint (x ±60, y ±60): the s 35 holes sit at (-34.0, 86.96) and (-58.31, 72.93) for wedge a, mirrored for b (MEASURED, part record). So the pad order puts no limit on them. Any bolt whose head would sit under the pad footprint is driven before the pad goes on; in this build there are none.
+3. The counterbored holes (acute s 85, obtuse s 30 / 80) are driven from outside the hypotenuse at any stage.
+4. Plywood match-drilled through the assembled base (Design Note 55 (10)) and fitted.
+5. Pad on C, stand on the pad: 4 x M6 x 25 with ISO 7093-1 washers through the floor hole (R1), dialled to the drill axis (chain [0] 0.27), 1.5 N m.
+6. Collet, holder, washer, wingnut.
+
+### 8.4 Pad T-nut pull-out (ruling 5)
+
+- Sources searched 2026-12-07:
+  - the PZRT listing (desertcart mirror: https://www.desertcart.sn/products/77886299). It gives the part number 3030S-GB6170-86, carbon steel, nickel-plated, for the 8 mm slot, and no load rating.
+  - web search on "PZRT 3030 roll-in spring M6 T nut pull-out" and on the part number. The results are 80/20 pages (e.g. https://8020.net/13092.html family; https://8020.net/40-3914.html) and RS PRO M6 T-nuts (https://uk.rs-online.com/web/p/connecting-components/1809116). None is the PZRT part, and none gives a PZRT figure.
+- **No figure found. Status OPEN:** "pull test or vendor figure, needs >= 2045 N" (DERIVED: 2.0 x 1022.5 N worst-bolt tension under the 100 N lateral case). Recorded in results/step8_ratings.json `_cases_8_5.pad_joint_lateral.status`. No value is assumed.
+- The 1.5 N m stand clamp torque (8.2) is not the pull-out case.
+- For Sean: one pull test of a PZRT nut in a 30-6060 offcut with an M6, recorded MEASURED, closes R2-13's remaining item.
+
+### 8.5 Collet / holder declared clamp contact (ruling 7)
+
+The probe measures datum `holder_contact` per collet (MEASURED). W12 holds each collet to three bounds from params (`collet_contact_bounds`):
+
+| Bound | Limit | Measured, all 7 collets |
+|---|---|---|
+| Overlap z inside the cone band | z_S 109.05 to 205.05 | z_S 118.14 to 205.05 |
+| Max radial depth | at most the K d+1 closure 0.50 + 0.05 = 0.55 | 0.500 |
+| Holder bottom above the floor | > 0 | 9.089 |
+
+- Overlap volume: 17093 to 17147 mm3.
+- The control test plants three bad records (overlap below the band, depth 0.9, gap 0) plus an absent datum; each one fires.
+- No blanket exemption: any overlap outside these bounds fails W12.
+
+### 8.6 Ratings (results/step8_ratings.json; N5 1852.90 N, sf_min 2.0)
+
+| Rating | Capacity (N) | SF | Status |
+|---|---|---|---|
+| stand_path_n5 | 7000.7 | 3.78 | pass; governed by collet ledge shear (seat height 2.5, unchanged) |
+| node_wedge_n5 | 4782.1 | 2.58 | pass (hole group with acute s 35 / 85) |
+| core_axial_n5 | 8411.7 | **4.54** | pass (was 1.79). Bearing annulus 841.2 mm2, land 3.25 on the governing core d 88.5 in the d 90 collet. 2.20 MPa at N5. **SF 2 holds for any core compressive strength >= 4.41 MPa.** The core strength stays off file; the 10 MPa in the capacity figure is a working value |
+| pad_joint_lateral (case) | needs >= 2045 | n/a | **OPEN** (8.4) |
+
+Collet length cases, G11, G12 and N6 are unchanged (sections 3.1 to 3.4).
+
+### 8.7 Renders (docs/renders/step8.5/, re-rendered)
+
+- **R1:** stand flange bolting.
+  - Tool path drawn to the rim at z_S 261.55, annotated "5 mm hex driver (bit on an extension), reach >= 165 below the rim". The head top at z_S 102.65 is 158.9 below the rim (DERIVED).
+  - M6 x 25 8.8 on an ISO 7093-1 washer, 1.5 N m.
+  - Plinth layers labelled with z: flange 6, bolt cavity 8, upper floor 6 with D80 hole.
+  - Title and callouts unclipped.
+- **R2:** callouts corrected to "wingnut drives the holder down through the washer and the holder flange" and "the holder cone closes it". Holder bottom 9.09 above the floor is labelled.
+- **R3:** text inside the frame; ledge now 2.5 x 5.0. A second panel shows the outer face unrolled over 0 to 120 deg: slits, D8 relief holes, a rim notch, and the slit-end lines z_S 116.05 / 198.05 with the 3.0 ligament below each hole.
+- **R4:** box plan cut at the gland height z_S 44.05; M20 gland and both gussets c labelled. The section at y -285 cuts the gland hole.
+- **R5:** wedges with the s 35 / 85 acute holes and the D11 counterbores in the plan section.
+- **R6 (new):** stand plan section at z_S 99.05 (bolt cavity). Shows the four drain pockets, the 4 bolt heads on D18 washers, and the floor hole outline (gate 4.1 item 5).
+
+### 8.8 Held for Sean or 8.6
+
+1. **Helical stand thread.** The thread is still modelled as its major and minor cylinders. The fit is stated as `fit.c_r` 0.35 radial (MEASURED). Helical modelling and the print test of the thread pair stay with the production print trial.
+2. **Re-derived existing keys under D5 B** (section 1 table) are not written to their keys. They feed the Step 7 builds and tests (holder.length, thread.*, receiver.*). Writing them is a Step 7 record change outside this pass. Proposed for the 8.6 combined cross-review.
+3. **Press-pad interference against PTFE creep** (R2-18b): needs Sean's PTFE grade.
+4. **Lamp body depth** inside the 45 internal box height: needs the lamp part number (M-6).
+5. **foot_gusset W4:** waits on the 8.6 column holes.
+6. **Cable count for the gland:** 3 + 1 ASSUMED, pending Sean.
+
+### 8.9 Suite runs
+
+pytest is `"D:/Unleashed Robotics/_scratch/cutjig/venv/Scripts/python.exe" -m pytest -p no:cacheprovider`. Logs are in `_scratch/cutjig/open4/e85/`.
+
+- **tests/test_step8_parts.py:**
+  - 179 collected, 79 passed, 100 failed (MEASURED).
+  - **8.5: 59 / 60.** The 52 exploratory ids plus W4 loadcell_box-1 plus W12 x 7. Only red: `test_W4_hole_callouts[foot_gusset-0]` (mate column_x, 8.6).
+  - New control passes. All 17 controls, W7 and Z pass.
+  - Against the exploratory run: newly green `W9[core_axial_n5]`, `W4[loadcell_box-1]`, W12 x 7 and the control; nothing newly red.
+  - **8.6 count unchanged:** the same failing set, plus W6 / W8 / W10 / W11, which wait on 8.6.
+- **Collect:** 842 ids. Against the 833 before 8.5: 0 removed, 9 added (W12 x 7, W4 loadcell_box-1, the W12 control). The 663 existing ids are unchanged.
+- **Ruling 6 tests, red then green:**
+  - Red before the edits: `test_P10_icd_frozen_keys_exist_with_source_and_status`, `test_P7_every_assumed_or_declared_listed`, `test_P7_control_missing_row_fires`, `test_P7_control_wrong_label_fires`, `test_P10_height_soft_recorded_reported_untested`, all 5 failed (log e85/redfirst_prod.txt).
+  - Green after the re-pin and the register regeneration (`bom_tools.gen_assumptions_md`, only report_assumptions.md written; 23 rows added; counts DECLARED 97, ASSUMED 323, VERIFIED 38, DERIVED 180, total 638): all 5 passed (e85/green_prod.txt).
+- **Existing suites on what changed** (test_params_bom, test_step7_fix_controls, test_assembly): 24 failed, 349 passed (977.5 s).
+  - Against the pre-8.5 baseline (24 failures): newly green `test_P5_frame_profile_bbox_and_length`; newly red `test_P14_key_present[collet.core_seat_width]` (8.0 item 1, awaiting the re-pin authorization).
+  - All other existing failures are the same pre-existing set (before_fail_existing.txt).
+
+## 9 Gameplan lines to change
+
+1. Steps table, row 8.5, status cell (line 181).
 
 Old:
 ```
-8.5 next
+| 8.4 suite green; section renders | Not started |
 ```
 New:
 ```
-8.5 exploratory pass built (research/sean/cr_scratch/step8.5_engineer_exploratory.md): 12 parts, 26 instances, 8.5 tests 50/52 (W4 foot_gusset mate column_x waits on 8.6; W9 core_axial_n5 SF 1.79 fails on an ASSUMED core strength, fix: collet.core_seat_width 5 or Sean's core strength >= 11.18 MPa); renders docs/renders/step8.5/ R1 to R5; awaiting Sean's review before the production pass
+| 8.4 suite green; section renders | Production pass built (research/sean/cr_scratch/step8.5_engineer_exploratory.md section 8): 8.5 tests 59/60 (foot_gusset W4 waits on the 8.6 column); ratings stand 3.78, wedges 2.58, core axial 4.54 (holds SF 2 down to 4.41 MPa core strength); pad T-nut pull-out OPEN (pull test or vendor figure, needs >= 2045 N); renders R1 to R6 in docs/renders/step8.5/; awaiting the Designer production gate and Sean's M2 |
+```
+
+## 10 Fix pass (Designer production gate FIX, four items, 2026-12-07)
+
+### 10.1 Item 1, bolt lengths: lengths set; the engagement rule fails at both lengths (ruling needed)
+
+New params keys, ASSUMED, each with its source:
+- `stand.bolt_length` 22: M6 x 22 ISO 4762 8.8 for the 4 stand flange bolts.
+- `base.node_wedge_bolt_length` 16: M6 x 16 ISO 4762 8.8 in all 32 wedge holes.
+
+The R1 callout reads M6 x 22.
+
+Engagement check. The T-nut thread runs from 2.2575 to 8.2575 below the slot face, using the `tnut.body` proxy height 6.0 (ASSUMED) seated under the 2.2575 neck. The slot floor is 9.165 below the face.
+
+| Joint | Tip below the C / A face | Engaged thread | Full nut | Clearance to slot floor | Strip capacity, pi x 6 x L_e x 0.6 x 240 |
+|---|---|---|---|---|---|
+| stand, M6 x 22 (washer 1.6 + flange 6 + pad 8) | 6.40 | 4.14 | 6.0 (short 1.86) | 2.77 | 11.2 kN against the 1250 N clamp |
+| wedge, M6 x 16 (leg wall 8) | 8.00 | 5.74 | 6.0 (short 0.26) | 1.17 | 15.6 kN against the worst bolt of node_wedge_n5 |
+
+- Full engagement without bottoming needs the tip between 8.26 and 9.17 below the face. That window is 0.91 wide, which is less than the length tolerance of a standard bolt, so no standard length meets both conditions on the proxy nut.
+- Both joints carry their loads by a wide strength margin.
+- The ruling's rule (engagement at least the nut thickness) is not met at x 22 or at x 16. **For the coordinator to rule:** accept the strength basis, or take the PZRT nut's real thread length (the 6.0 is a proxy) from the pull test already OPEN in 8.4.
+
+### 10.2 Item 2, helical threads: closed
+
+- Both threads are cut with the Step 7 generator `cadlib.thread_ridge_stud`, with no new generator. The stand gets an external groove from z_run to rim + P. The wingnut gets an internal stud, phased so z_lo = z_run + P/2 (mod P).
+- `fit.c_r` stays 0.35. The wingnut bore becomes `nut_r_crest` = r_min + c_r (new step8lib derived keys `nut_r_crest` and `rim_z`).
+- Rebuilt to output/step8 and re-probed (PROBE_OK, 26 instances). Both solids valid.
+- Wingnut to stand_receiver minimum distance 0.1061 at every pose, with no overlap. Crest-to-root radial 0.35.
+- G11 washer `nut_seat_gap` 0.0. G12 holder `receiver_gap` 0.22. W12 7 / 7 green.
+- Stand-path rating unchanged at 7000.7 N, SF 3.78. The thread sits above the N5 path (pad, flange bolts, flange).
+
+### 10.3 Item 3, load-cell box: closed
+
+- `loadcell.box` [80, 50, 40], following the proposed layer's index order (length, height, depth): 80 x 40 in plan, 50 tall.
+- `loadcell.box_xy` [130, 210, -300, -260]. The back edge stays at y -300.
+- Both keys are written into params.yaml as ASSUMED. They previously came from the proposed layer.
+- The `cable_entry` place text now reads y -280.
+
+| Item | Value |
+|---|---|
+| Inner depth for the M20 gland lock nut (about 27.7 across corners) | 35.0 (was 25.0) |
+| Gland centre | x 210 wall, y -280, z_S 44.05; lock nut z_S 30.2 to 57.9 |
+| Lamp hole | box centre (170, -280), D16 |
+| Screw holes | x 140 / 200, y -292.5 / -267.5. Heads (about 4 high) reach z_S 25.5, under the lock nut bottom at 30.2 |
+| Clearance to foot_plate_c | 27.73 in 3D (25.0 in plan, x 130 against 105) |
+| Clearance to foot_gusset_r_c | 54.63, unchanged |
+
+- W1, W2, W3 and both W4 ids for loadcell_box are green.
+- `loadcell_box` is a Sean placeholder in Quinn's layout (s3d_report.py SEAN_PLACE). No Quinn-fixed item is touched.
+- s1_mass_report.py and checks_s2.py S2-10 also read these keys, with the same index use. Not run here.
+
+### 10.4 Item 4, records and labels: closed
+
+base_print.py:
+- The far-wall length along the ray is now thickness / sin θ, where θ is the angle between the ray and the far edge.
+- Rooms (DERIVED; each record carries `room_status` DERIVED and the hole `xy`):
+
+| Wedge | Hole s from the corner | Room (mm) | Was |
+|---|---|---|---|
+| acute | 35 | 36.62 | 44.62 |
+| acute | 85 | 7.98 | 12.98 |
+| obtuse | 30 | 26.64 | 27.41 |
+| obtuse | 80 | -2.23 | -1.45 |
+
+- Every hole keeps its treatment: acute s 35 is in the void (36.62 >= 31); the rest take a D11 counterbore through the hypotenuse.
+- Section 8.3 is superseded by these values.
+
+R1:
+- The cavity-roof gap callout is removed.
+- New callout: "heads and washers inside r 29.15 + 9.00 = 38.15, under the open D80 floor hole (r 40.0); tip 6.40 below the C top face".
+- The bolt is drawn at the param length.
+
+R5:
+- The plan marks every hole at the upper slot line: green circle for a head in the void, red square for a D11 counterbore through the hypotenuse, each with leg, s and room.
+- The title names M6 x 16.
+
+R4:
+- The gland arrow now points at the box centre y.
+
+### 10.5 Ratings and suites
+
+- **Ratings:** unchanged (stand_path 7000.7 / 3.78, node_wedge 4782.1 / 2.58, core_axial 8411.7 / 4.54). Pad T-nut pull-out is still OPEN (needs at least 2045 N).
+- **Renders:** re-rendered R1 to R6 (RENDER_OK). Content changed in R1, R4 and R5.
+- **Register:** report_assumptions.md regenerated by `bom_tools.gen_assumptions_md`. Counts: DECLARED 97, ASSUMED 327, VERIFIED 38, DERIVED 180, total 642 (4 rows added).
+- **tests/test_step8_parts.py:**
+  - 179 collected, 79 passed, 100 failed.
+  - The failing set is identical to the production pass.
+  - **8.5: 59 / 60.** The only red is `W4[foot_gusset-0]`, which waits on the 8.6 column.
+- **Collect:** 842 ids, identical to the production pass. Against the 833 before 8.5: 0 removed, 9 added.
+- **Existing suites** (test_params_bom, test_step7_fix_controls, test_assembly): 23 failed, 350 passed.
+  - P14 is green after the T-068 re-pin. P5 is still newly green.
+  - Nothing is newly red against the pre-8.5 baseline.
+- Logs are in `_scratch/cutjig/open4/e85/`: s8_fix.txt, existing_fix.txt, probe_fix.log, render_fix.log.
+
+## 11 Gameplan lines to change (supersedes section 9)
+
+1. Steps table, row 8.5, status cell (line 181).
+
+Old:
+```
+| 8.4 suite green; section renders | Not started |
+```
+New:
+```
+| 8.4 suite green; section renders | Production and fix passes built (research/sean/cr_scratch/step8.5_engineer_exploratory.md sections 8, 10): 8.5 tests 59/60 (foot_gusset W4 waits on the 8.6 column); helical stand and wingnut threads; load-cell box 80 x 40 x 50; ratings stand 3.78, wedges 2.58, core axial 4.54; open: bolt thread engagement at M6 x 22 / x 16 (4.14 / 5.74 against the 6.0 proxy nut) and pad T-nut pull-out (needs >= 2045 N); renders R1 to R6 in docs/renders/step8.5/; awaiting the Designer re-gate and Sean's M2 |
 ```

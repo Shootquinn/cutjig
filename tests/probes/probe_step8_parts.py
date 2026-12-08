@@ -264,13 +264,33 @@ def main():
         seg = len(sh.common(slab).Solids)
         inst[iid]["datums"] = {"length": round(sh.BoundBox.ZLength, 4), "cone_length": None if cones is None or zc0 is None else round(zc1 - zc0, 4),
                                "segment_count": seg}
+        if "holder" in shapes:                                                    # W12: declared clamp contact with the holder (start pose)
+            hs = shapes["holder"]
+            com = sh.common(hs)
+            vol = com.Volume
+            hc = {"overlap_mm3": round(vol, 3), "holder_floor_gap": round(hs.BoundBox.ZMin - q["floor_top"], 4)}
+            if vol > 1e-6:
+                cb = com.BoundBox
+                nseg = g("collet.segment_count")
+                depth = 0.0
+                for k in range(int(nseg)):
+                    a = math.radians(15.0 + (k + 0.5) * 360.0 / nseg)
+                    u = V(math.cos(a), math.sin(a), 0)
+                    for j in range(9):
+                        z = cb.ZMin + 0.25 + j * (cb.ZLength - 0.5) / 8.0
+                        for iv in ivals(com, V(u.x * 30.0, u.y * 30.0, z), V(u.x * 110.0, u.y * 110.0, z)):
+                            depth = max(depth, iv[1] - iv[0])
+                hc.update({"z_lo": round(cb.ZMin, 4), "z_hi": round(cb.ZMax, 4), "depth_max": round(depth, 4)})
+            else:
+                hc.update({"z_lo": None, "z_hi": None, "depth_max": 0.0})
+            inst[iid]["datums"]["holder_contact"] = hc
     if "holder" in shapes:
         sh = shapes["holder"]
         d = sh.distToShape(shapes["stand_receiver"])[0] if "stand_receiver" in shapes else None
         inst["holder"]["datums"] = {"collar_top_z": round(sh.BoundBox.ZMax, 4), "receiver_gap": None if d is None else round(d, 4)}
     if "wingnut" in shapes:
         sh = shapes["wingnut"]
-        bore = [f for f in sh.Faces if type(f.Surface).__name__ == "Cylinder" and abs(f.Surface.Radius - q["nut_r_bore"]) < 0.01]
+        bore = [f for f in sh.Faces if type(f.Surface).__name__ == "Cylinder" and abs(f.Surface.Radius - q["nut_r_crest"]) < 0.01]
         c = bore[0].Surface.Center if bore else None
         inst["wingnut"]["datums"] = {"axis_r": None if c is None else round(math.hypot(c.x, c.y), 4)}
     if "washer" in shapes and "holder" in shapes:

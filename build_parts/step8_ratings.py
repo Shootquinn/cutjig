@@ -12,7 +12,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import step8lib as L  # noqa: E402
 
 CORE_SIGMA_C = 10.0          # MPa, ASSUMED placeholder for the core's prescribed compressive strength (Quinn receiver note item 5); no value on file
-TNUT_PULL = 2000.0           # N, ASSUMED pull-out of one M6 roll-in spring T-nut in a 30-series slot (catalogue class, not fetched)
+TNUT_PULL = None             # N: pull-out of the PZRT 3030 roll-in spring M6 T-nut (hardware.tnut_sku); no vendor figure found (listing and web search
+                             # 2026-12-07); OPEN: pull test or vendor figure, needs >= sf_min x worst bolt tension
 AL_YIELD = 110.0             # MPa, ASSUMED 6063-T5 class for the 30-6060 top wall under the pad
 MU_GRIP = 0.25               # mu_k,min (cone.alpha source)
 
@@ -61,8 +62,8 @@ def main():
     # ---------------- node wedges: arm moment at the node face carried by the 8 leg bolts on the A (B) side, bearing in the 8 mm printed leg wall
     w2 = g("profile.width") / 2.0
     s_ob, s_ac = w2 / math.tan(math.radians(60.0)), w2 / math.tan(math.radians(30.0))
-    pts = [(s_ac + 30.0, z) for z in (-15.0, 15.0)] + [(s_ac + 80.0, z) for z in (-15.0, 15.0)] + \
-          [(s_ob + 30.0, z) for z in (-15.0, 15.0)] + [(s_ob + 80.0, z) for z in (-15.0, 15.0)]
+    hs = {"acute": (35.0, 85.0), "obtuse": (30.0, 80.0)}                    # = base_print.HOLE_S (hole s from the corner per wedge)
+    pts = [(s_ac + s, z) for s in hs["acute"] for z in (-15.0, 15.0)] + [(s_ob + s, z) for s in hs["obtuse"] for z in (-15.0, 15.0)]
     sc = sum(s for s, _ in pts) / len(pts)
     J = sum((s - sc) ** 2 + z ** 2 for s, z in pts)
     lever = 260.0                                                            # node face to the foot load point (R2-13, Systems Engineer 1.4)
@@ -95,17 +96,17 @@ def main():
         rows[d] = a
     dmin = min(rows, key=rows.get)
     a = rows[dmin]
+    r_b_min = (dmin + g("core.tol") + g("collet.c_i")) / 2.0
     sig_c = N5 / a
     cap = CORE_SIGMA_C * a
     need = sf * sig_c
     out["core_axial_n5"] = {"load": N5, "capacity": round(cap, 1), "unit": "N", "sf": round(cap / N5, 3),
                             "basis": "K-max core (d %.1f - 1.5) on the collet core seat ledge (collet.core_seat_width %.1f): bearing annulus "
                                      "%.1f mm2, %.2f MPa at N5; capacity at an ASSUMED core compressive strength %.1f MPa (no value on file); "
-                                     "SF 2 needs %.2f MPa; grip friction over the 96 cone not credited"
+                                     "SF 2 holds for any core compressive strength >= %.2f MPa (= sf_min x N5 / annulus); the core strength stays off file; "
+                                     "grip friction over the 96 cone not credited"
                                      % (dmin, seat_w, a, sig_c, CORE_SIGMA_C, need),
-                            "closes": "G-2, N5", "required_sigma_c_MPa": round(need, 2),
-                            "with_seat_width_5": round(CORE_SIGMA_C * (math.pi * (((dmin - 1.5) / 2.0) ** 2 - ((dmin + 2) / 2.0 - 5.0) ** 2)
-                                                                        - (nseg / 2) * w_s * ((dmin - 1.5) / 2.0 - (dmin + 2) / 2.0 + 5.0)), 1)}
+                            "closes": "G-2, N5", "required_sigma_c_MPa": round(need, 2), "bearing_land_mm": round((dmin + g("collet.grip_window_lo")) / 2.0 - (r_b_min - seat_w), 3)}
 
     # ---------------- collet length load cases on the B collet (L 96) against the 32 Step 5 collet
     Lb, Lo = q["L"], q["L_old"]
@@ -135,8 +136,9 @@ def main():
     M_pad = lat * (core_top - q["pad_top"]) / 1000.0
     k = M_pad * 1000.0 / (2 * (45.0 ** 2 + 15.0 ** 2))
     t_bolt = k * 45.0
-    cases["pad_joint_lateral"] = {"moment_Nm": round(M_pad, 2), "worst_bolt_tension_N": round(t_bolt, 1), "tnut_pull_ASSUMED_N": TNUT_PULL,
-                                  "sf": round(TNUT_PULL / t_bolt, 3),
+    cases["pad_joint_lateral"] = {"moment_Nm": round(M_pad, 2), "worst_bolt_tension_N": round(t_bolt, 1), "tnut_pull_N": TNUT_PULL,
+                                  "required_pull_N": round(sf * t_bolt, 1), "sf": None if TNUT_PULL is None else round(TNUT_PULL / t_bolt, 3),
+                                  "status": "OPEN: pull test or vendor figure for the PZRT 3030 M6 roll-in T-nut, needs >= %.0f N" % (sf * t_bolt),
                                   "basis": "100 N at the 1000 mm core top, lever to the pad top; pad tips on C's top-wall edge x +-30, bolts at x +-15 "
                                            "(levers 45, 15); prying not counted"}
     out["_cases_8_5"] = cases

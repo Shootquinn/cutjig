@@ -177,7 +177,9 @@ PARTS = [
     dict(id="loadcell_box", step="8.5", module="stand", make="bought enclosure, 4 wood screws", inst=["loadcell_box"], layout=None,
          env="box_xy", clear=[["foot_plate_c", "foot_gusset_l_c", "foot_gusset_r_c", "base_member_c", "floor_pad_c"]],
          place=[("bottom_z", lambda p: K("base.plywood", p)[2], 0.05, "eq")],
-         holes=[dict(name="lamp hole in the bought lid", d=lambda p: N("loadcell.lamp_hole_d", p), count=lambda p: 1)]),
+         holes=[dict(name="lamp hole in the bought lid", d=lambda p: N("loadcell.lamp_hole_d", p), count=lambda p: 1),
+                dict(name="cable entry, M20 gland in the +x wall (8.5 production, Designer gate FIX 2)", d=lambda p: N("loadcell.cable_entry", p)[1],
+                     count=lambda p: N("loadcell.cable_entry", p)[0])]),
     # ---- Step 8.6 rings, columns and rail hardware package
     dict(id="column", step="8.6", module="frame_upper", make="steel tube weldment (columns + tie ring, one fixture)", inst=per("column_{x}"),
          layout=col(["frame_upper_{x}", "foot_plate_{x}", "tie_post_{x}"]), clear=[[], [], []],
@@ -310,6 +312,7 @@ DATUMS = {
     "collar_top_z": "max z of the holder collar, wings included (z_S)",
     "receiver_gap": "least radial gap between the holder and the receiver bore at the start pose",
     "seat_overlap": "radial overlap of the washer past the receiver seat edge (0 or less = no overhang)",
+    "holder_contact": "collet: common solid with the holder at the start pose: volume, z extent, max radial depth on radial lines at the segment centres, holder bottom minus the stand floor top (W12)",
     "foot_bottom_z": "min z of the foot plate",
     "r_out": "outer radius of the plate", "r_in": "inner radius of the plate",
     "r_at_rail_max": "max plan radius of the ring at the rail azimuths",
@@ -338,6 +341,7 @@ NEW_KEYS = {  # key: step that writes it back (work order sections 1.4 and 6)
     # fix pass (section 6)
     "collet.cone_length": "8.5", "stand.flange_thickness": "8.5", "stand.floor_thickness": "8.5", "stand.drain_pocket": "8.5",
     "stand.bolt_clear": "8.5", "base.foot_gusset_wall": "8.5", "base.foot_gusset_sleeve": "8.5", "loadcell.lamp_hole_d": "8.5",
+    "loadcell.cable_entry": "8.5",  # 8.5 production pass (Designer gate FIX 2)
     "descent.cleat_bolts": "8.6", "descent.cleat_moment": "8.6", "descent.pad_bolts": "8.6", "descent.shim_set": "8.6",
     "ring.material": "8.6", "ring.screw_pass_hole": "8.6", "ring.support_box_holes": "8.6", "ring.support_box_hole_d": "8.6",
     "top_guide.column_bolts": "8.6", "frame_upper.weld_sequence": "8.6", "guide.rail_seat_straightness": "8.6",
@@ -771,6 +775,46 @@ def test_W11_rear_keepout_behind_lift_motor_is_empty(x):
     assert ko, f"motor_keepout_{x} (part liftmotor_{x}): MISSING probe entry"
     N("liftmotor.rear_keepout")
     fail_first(keepout_errors(f"motor_keepout_{x} [{MOTOR}]", ko.get("min_dist", {}), keepout_ids(x)))
+
+
+# ------------------------------------------------------------------ W12 collet / holder declared clamp contact (8.5 production; Designer gate 3(d))
+def collet_contact_bounds(p):
+    """(z_lo, z_hi, depth_max): the collet cone z band in z_S and the clamp closure at K d+1 plus 0.05."""
+    z_lo = D(p) + K("base.stand_node_size", p)[2] + N("stand.flange_thickness", p) + N("stand.drain_pocket", p)[2] + N("stand.floor_thickness", p)
+    close = (K("core.tol", p) + K("collet.c_i", p) - K("collet.grip_window_hi", p)) / 2.0
+    return z_lo, z_lo + N("collet.cone_length", p), close + 0.05
+
+
+def contact_errors(name, c, z_lo, z_hi, depth_max, tol=0.05):
+    """The collet / holder overlap is a declared clamp contact only inside three bounds; anything else is a clash."""
+    if not c or any(k not in c for k in ("overlap_mm3", "z_lo", "z_hi", "depth_max", "holder_floor_gap")):
+        return [f"{name}: ABSENT FEATURE holder_contact datum"]
+    e = []
+    if c["overlap_mm3"] > 0 and (c["z_lo"] < z_lo - tol or c["z_hi"] > z_hi + tol):
+        e.append(f"{name}: overlap z {c['z_lo']:.2f} to {c['z_hi']:.2f} outside the cone band {z_lo:.2f} to {z_hi:.2f}")
+    if c["depth_max"] > depth_max:
+        e.append(f"{name}: overlap depth {c['depth_max']:.3f} over the closure bound {depth_max:.3f}")
+    if not c["holder_floor_gap"] > 0.0:
+        e.append(f"{name}: holder bottom to floor gap {c['holder_floor_gap']:.3f}, not above zero")
+    return e
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("tag", list(TAGS))
+def test_W12_collet_holder_overlap_is_a_bounded_clamp_contact(tag):
+    ents = part_entries(BY_ID["collet"])
+    p = _load_layered()
+    fail_first(contact_errors(f"collet_{tag}|holder", ents[f"collet_{tag}"].get("datums", {}).get("holder_contact"), *collet_contact_bounds(p)))
+
+
+@H.label("invariant", 4)
+def test_control_collet_contact_bounds_good_passes_planted_bad_fires():
+    good = {"overlap_mm3": 17000.0, "z_lo": 118.2, "z_hi": 205.0, "depth_max": 0.5, "holder_floor_gap": 9.0}
+    assert contact_errors("c", good, 109.05, 205.05, 0.55) == []
+    assert contact_errors("c", dict(good, z_lo=100.0), 109.05, 205.05, 0.55)          # overlap below the cone band (holder on the collet base)
+    assert contact_errors("c", dict(good, depth_max=0.9), 109.05, 205.05, 0.55)       # deeper than the closure
+    assert contact_errors("c", dict(good, holder_floor_gap=0.0), 109.05, 205.05, 0.55)  # holder bottomed on the floor
+    assert contact_errors("c", {}, 109.05, 205.05, 0.55)
 
 
 # ------------------------------------------------------------------ invariants on the table (green_at_4)
