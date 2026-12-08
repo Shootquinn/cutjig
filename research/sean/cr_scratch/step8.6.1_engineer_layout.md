@@ -134,3 +134,83 @@ New:
 ```
 - Top bracket hangs the lift carriage 55.7 below the ring mid-plane and the bottom bracket hangs the stabilizer carriage 235.0 below the stabilizer mid-plane (present values): a carriage that moves 630 cannot pass the anchor (s gap -1.0) or the motor (5.85) at R 290 and r 205, need 10. The ~300 offsets (ruling 5) need R 301 or r 194; held for Quinn. Brackets stay at most 300 per axis after `PRINT_PLACEMENT`, gusseted (ruling 12).
 ```
+
+## 7 Flip: stabilizer bracket above the stabilizer ring (Sean, 2026-12-08)
+
+Scripts: `_scratch/cutjig/open4/e861/flip861.py` (gaps), `step861.py` (STEP). Column c frame: s radial from the axis, t tangential (t = x at column c), z_S. Tags: MEASURED = probe; DERIVED = arithmetic; ASSUMED = working value.
+
+### 7.1 Layout
+
+- Bottom bracket stands on the stabilizer ring top (ring top = stabilizer bottom + 20: capture_end 502.39, start 1002.39, park/load 1127.39, top_stop 1132.39; DERIVED). Stabilizer carriage centre = ring top + d.
+- Rails (inboard 60 face, slot centres 30 apart): lift rail at t = -15, stabilizer rail at t = +15 (column c frame; the load-cell seat is at t -64 to -30 on the -t side, so the stabilizer block, t -2 to +32, keeps t gap 28.0 to it; ASSUMED handedness, mirrored on a and b per Designer P-1). Both uncut 1200, z 660.39 to 1860.39 (identical placement).
+- Top bracket: unchanged (offset 55.7 below the ring mid-plane, lift block above the band at every pose, gap 10.0 at capture_end).
+- Bracket form (ASSUMED, detail is 8.6.2): flange plate 10 thick on the block face, vertical gusseted web, arm on the ring top. The arm must run at t >= 31.15 (anchor t 21.0 and motor t 21.15, plus 10; DERIVED), on the +t side only because the load-cell carrier fills t -62 to -21. Plate then spans t -2 to 61.1.
+
+### 7.2 Offset window and pick
+
+| Constraint | Result |
+|---|---|
+| Print: block top above ring top = d + 30.7, bracket at most 300 per axis | d <= 280 (centre 280 from the ring face; DERIVED) |
+| Block above the ring with g_min 10 (block bottom 10 over ring top) | d >= 40.7 (ASSUMED) |
+| End margin >= 0 on the 1200 rail, any placement | any d; the stabilizer run is 630 + 61.4 = 691.4 against 1200 |
+| Same rail placement as the lift rail (z 660.39 to 1860.39, end margin 5) | 193.7 <= d <= 280 (DERIVED) |
+| **Clear the lift-stack band in s and t at R 290, r 205** | **no d works** (7.3) |
+
+**Pick: d = 200** (centre 200 above the ring top, bracket 230.7 tall, inside the 300 limit; end margin >= 11.3 on the common rail). The pick holds only with the s clearance in 7.3.
+
+### 7.3 Why no offset clears the band at R 290
+
+The stabilizer block (t -2 to +32) overlaps the anchor (t +/-21.0) and motor (t +/-21.15) in t, so t gives -23.0, and only s can clear. Block face s 232.0 against anchor s_max 233.0 and motor 226.15; the flange is 10 inboard of the face (s 222.0).
+- s gaps at R 290: anchor and cover -11.0 (flange), motor and keep-out -4.2 (flange); the block face alone gives -1.0 and 5.85. Need 10.
+- Pose z positions at d = 200 are all clear of the band (z gap below) but the carriage moves 630 and the band is 161 tall: the block is inside the band's z range (952.3 to 1194.7 for centre z, DERIVED) for ring offsets -250.1 to -7.7 between capture_end and start. Hence a z-separation cannot exist for any d from 40.7 to 280: travel range 502.39 + d to 1132.39 + d always contains 952.3 to 1194.7.
+- The bracket arm on the ring top also crosses the anchor s range (174 to 233) at ring tops 992.99 to 1153.99 (start, park, load, top_stop all sit in that range). It must pass at t >= 31.15 (7.1).
+- Needed: block face >= anchor s_max 233.0 + 10 + flange 10 = 253.0, a shift of +21.0 in s (DERIVED); motor needs +14.15. Either columns at R 311 (ruling 3 +21.0) or lift stack inboard by 21.0 (r 184; ruling 19 void). For the unflanged block alone, 11.0. Held for Quinn and Sean.
+
+### 7.4 Per pose at d = 200 (stabilizer block, 61.4 long, rail z 660.39 to 1860.39)
+
+Gaps in mm, z / s / t, to each part; s given at R 290 and (with +21.0 shift). Separation = largest of the three; a negative s with z overlap is a collision.
+
+| Pose | Block z | Margin to rail top / bottom | Anchor + cover z gap | Motor / keep-out z gap | Carrier z gap | Seat z gap |
+|---|---|---|---|---|---|---|
+| load (+125) | 1327.39 | 502.3 / 636.3 | 142.7 | 184.7 / 208.7 | 149.7 | 236.7 |
+| start (0) | 1202.39 | 627.3 / 511.3 | 17.7 | 59.7 / 83.7 | 24.7 | 111.7 |
+| capture_end (-500) | 702.39 | 1127.3 / 11.3 | 413.9 | 306.9 / 259.9 | 360.9 | 236.9 |
+| park (+125) | 1327.39 | 502.3 / 636.3 | 142.7 | 184.7 / 208.7 | 149.7 | 236.7 |
+| top_stop (+130) | 1332.39 | 497.3 / 641.3 | 147.7 | 189.7 / 213.7 | 154.7 | 241.7 |
+
+- s gaps (flange face), same at every pose: anchor -11.0 (R 290) / +10.0 (R 311), motor and keep-out -4.2 / +16.8, carrier -11.0 / +10.0, seat +8.3 / -12.7 (seat is at s >= 264, t gap 28.0 so it clears in t).
+- t gaps: anchor -23.0, motor -23.1, carrier +19.0, seat +28.0.
+- Every pose position clears the band in z by at least 17.7; the transit between capture_end and start does not (7.3).
+- Block-to-lift-block gap: lift bottom - stabilizer top = 630.9 - d = 430.9 at every pose (different rails).
+- Stroke 625 and capture 500 unchanged (`guide.stroke` 625.0: lift block at capture_end 10.0 above the anchor cover; the stabilizer carriage does not limit).
+
+### 7.5 Column height need (flip)
+
+The flip moves only the stabilizer carriage; the drill poses are unchanged. Stabilizer rail top, d = 200: 1132.39 + 200 + 30.7 + 5 = 1368.09 (DERIVED), below every other row.
+
+| Governing row | Top z_S needed | Short against 1621.05 |
+|---|---|---|
+| Lift rail top (lift block at top_stop plus 5) | 1860.39 | 239.34 |
+| Top guide top | 1944.55 | 323.50 |
+| Tie-ring underside | 2056.45 | 435.40 |
+| Stabilizer rail top (new, d = 200) | 1368.09 | fits, margin 252.96 |
+
+Shortfall unchanged: 435.40 against the tie ring, 323.50 without it. Section 4 options A to E stand.
+
+### 7.6 3D files (z_S world placement, columns at R 290, a 150, b 30, c 270 deg; R 290 geometry of record, so the stabilizer flange sits in the anchor's s range)
+
+- D:/Unleashed Robotics/_scratch/cutjig/view3d/layout861_flip.step (start pose)
+- D:/Unleashed Robotics/_scratch/cutjig/view3d/layout861_flip_capture_end.step
+- 47 solids each: 3 columns (1540), 6 rails (1200, z 660.39 to 1860.39), 6 blocks with flanges, 3 lift brackets, 3 stabilizer brackets (arm, web, flange plate), drill ring (r 230 envelope), stabilizer ring (r 165), screw, anchor + cover, motor, keep-out slab, load-cell carrier envelopes. Drill, tie ring and load-cell seat not drawn.
+
+### 7.7 Gameplan lines to change (flip)
+
+1.
+Old:
+```
+- Top bracket hangs the lift carriage 55.7 below the ring mid-plane and the bottom bracket hangs the stabilizer carriage 235.0 below the stabilizer mid-plane (present values): a carriage that moves 630 cannot pass the anchor (s gap -1.0) or the motor (5.85) at R 290 and r 205, need 10. The ~300 offsets (ruling 5) need R 301 or r 194; held for Quinn. Brackets stay at most 300 per axis after `PRINT_PLACEMENT`, gusseted (ruling 12).
+```
+New:
+```
+- Top bracket stays 55.7 below the ring mid-plane. Bottom bracket flipped (Sean 2026-12-08): stands on the stabilizer ring top, carriage 200 above it (window 40.7 to 280, pick 200), arm at t >= 31.15 on the +t side; lift rail t -15, stabilizer rail t +15. At R 290 and r 205 the stabilizer block (with its 10 flange) cannot pass the anchor (s gap -11.0) or motor (-4.2), need 10: needs a +21.0 s shift (R 311 or lift stack at r 184); held for Quinn and Sean. Stroke 625, capture 500 hold. Column need unchanged (tie underside 2056.45, 435.40 short on 1540). Brackets at most 300 per axis, gusseted.
+```
