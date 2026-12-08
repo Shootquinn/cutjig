@@ -214,3 +214,59 @@ New:
 ```
 - Top bracket stays 55.7 below the ring mid-plane. Bottom bracket flipped (Sean 2026-12-08): stands on the stabilizer ring top, carriage 200 above it (window 40.7 to 280, pick 200), arm at t >= 31.15 on the +t side; lift rail t -15, stabilizer rail t +15. At R 290 and r 205 the stabilizer block (with its 10 flange) cannot pass the anchor (s gap -11.0) or motor (-4.2), need 10: needs a +21.0 s shift (R 311 or lift stack at r 184); held for Quinn and Sean. Stroke 625, capture 500 hold. Column need unchanged (tie underside 2056.45, 435.40 short on 1540). Brackets at most 300 per axis, gusseted.
 ```
+
+## 8 Round 3 (Sean, 2026-12-08): columns at R 311 (Sean's pick pending Quinn; changes ruling 3), tie ring moved to the column tops
+
+Scripts: `_scratch/cutjig/open4/e861/step861_r3.py`. All z_S. q = optional drop of the whole drill and lift stack (0 to 81.00, section 1.3).
+
+### 8.1 Tie ring
+
+- Z: 1609.05 to 1621.05 (12 thick, top flush with the 1540 column top 1621.05; DERIVED). It no longer sits over the drill, so the 2056.45 row is void.
+- Form: three bay arcs between columns, bolted to the column side faces with printed brackets; each bay arc about 590 long, so 3 printed segments per bay, 9 in all, each at most 300 (Design Note 62 (b); ASSUMED count).
+- Opening r_in 290.0, r_out 347.0 (DECLARED pick; was r_out 326, +21 with R). Clearances at top_stop (DERIVED/MEASURED):
+  - drill ring OD 493.8 (r 246.9; ring lobe to r 262, MEASURED): 28.0 inside the opening.
+  - lift block and flange, t 32 at s 276.7: arc inner edge at t 32 is s 288.2, gap 11.5 (>= 10).
+  - stabilizer arm and plate (s <= 253): 37.0.
+  - jack screw r 205 plus top guide s 180 to 260: inside the opening.
+- Columns R 311: face s 281.0 to 341.0 (DERIVED). The stabilizer block face is 253.0, s gaps anchor 10.0, motor 16.8 (section 7).
+
+### 8.2 Rows above the column top 1621.05
+
+| Row | Sets it | Lowest value (q = 0 / q = 81.00) | On the column? |
+|---|---|---|---|
+| Drill ring bottom at top_stop | capture_end 1244.39 + 625 stroke + 5 overtravel; capture_end tip floor = collar L 96 292.89 + g_stop 25 + margin 5 | 1874.39 / 1793.39 | rises through the tie opening; not on the column |
+| Drill top end at park (rod top, `drill.rod_top_above_tip` 960.41) | park = capture_end + 625; install rule DN 62 (c): core top 14.0 inside the bore at park, no height term | 1989.30 / 1908.30 | free in the opening; nothing above it |
+| Stop face (nut top at top_stop, ring bottom + 23) | stroke 625 and overtravel | 1897.39 / 1816.39 | printed tower on the column cap |
+| Top guide top = screw top | stop face + 47.16 guide body; screw bar 831.56 | 1944.55 / 1863.55 | printed tower, bolted (not on the tie ring: the ring is 276 below it) |
+| Lift rail top | lift block top at top_stop + 5 (ring mid - 55.7 + 30.7 + 5) | 1860.39 / 1779.39 | rail runs 239.34 / 158.34 above the column top on the tower's inboard face |
+| Stabilizer rail top | block at top_stop with d = 200 | 1368.09 / 1287.09 | on the column |
+
+All DERIVED. The lift rail and the stop face cannot go lower than the poses allow; the 625 stroke is tied to capture_end 1244.39 and the collar floor caps q at 81.00.
+
+### 8.3 Result
+
+- Printed tower per column (3): 60 x 60 section on the column top, inboard face flush with the column face carrying the rail's top 239.34 and the top guide, bridge arm to the screw (s 180 to 260). Height to the stop face 276.34 (q = 0) / 195.34 (q = 81); bbox <= 300 per axis (rule: tower <= 300, ruling 5 / Detail 8.6.1). Printed share goes up; rated once by arithmetic (ruling 10): stall-up 402.61 N at the stop acts about 76 to 100 mm from the tower centreline, a bending moment of about 31 to 40 N m at the tower base (DERIVED, ASSUMED lever).
+- **Smallest column top that keeps 625 / 500 with the tower at 300: 1597.39 (q = 0), 1516.39 (q = 81.00).** 1540 column top 1621.05: **fits**, margin +23.66 (q = 0), +104.66 (q = 81). Without towers the rows still need 1860.39 / 1944.55 on the column.
+- Lift-stack z shift: none needed. Optional drop up to 81.00 (collar floor) lowers anchor, motor, carrier, pads and screw by the same amount and raises the margin to 104.66.
+- Stroke 625, capture 500, unchanged.
+- Remaining checks owed to 8.6.2: base and star at R 311 (foot gussets s 260 to 390 become 281 to 411; member C ends at r 395), plywood sheet, drilling pattern, load-cell seat s 264 to 320 becomes 285 to 341; `install.hook_height_min` recomputed (frame top is now 1621.05 + 50 box).
+- No closing options needed. If Sean wants the tower below 300 at the 23.66 margin: q = 81.00 (tower 195.34, no new parts).
+
+### 8.4 3D files (R 311, tie ring solid, towers)
+
+- D:/Unleashed Robotics/_scratch/cutjig/view3d/layout861_r3.step (start)
+- D:/Unleashed Robotics/_scratch/cutjig/view3d/layout861_r3_capture_end.step
+- D:/Unleashed Robotics/_scratch/cutjig/view3d/layout861_r3_top_stop.step
+- 57 solids each: the 47 of section 7 at R 311, 3 towers, 3 top-guide bodies, 3 bridge arms (replacing the 6 not drawn), plus the tie ring cut to 3 bay arcs.
+
+### 8.5 Gameplan lines to change (round 3)
+
+1.
+Old:
+```
+- Top bracket stays 55.7 below the ring mid-plane. Bottom bracket flipped (Sean 2026-12-08): stands on the stabilizer ring top, carriage 200 above it (window 40.7 to 280, pick 200), arm at t >= 31.15 on the +t side; lift rail t -15, stabilizer rail t +15. At R 290 and r 205 the stabilizer block (with its 10 flange) cannot pass the anchor (s gap -11.0) or motor (-4.2), need 10: needs a +21.0 s shift (R 311 or lift stack at r 184); held for Quinn and Sean. Stroke 625, capture 500 hold. Column need unchanged (tie underside 2056.45, 435.40 short on 1540). Brackets at most 300 per axis, gusseted.
+```
+New:
+```
+- Top bracket stays 55.7 below the ring mid-plane. Bottom bracket stands on the stabilizer ring top, carriage 200 above it (window 40.7 to 280), arm at t >= 31.15; lift rail t -15, stabilizer rail t +15. Columns at R 311 (Sean's pick, pending Quinn; changes ruling 3) give block face s 253.0 and gaps anchor 10.0, motor 16.8. Tie ring moves to the column tops (z 1609.05 to 1621.05, r 290 to 347, 9 printed arc segments); a printed tower (<= 300) on each column top carries the lift rail's top 239.34 and the top guide (stop face 1897.39). 1540 columns fit with +23.66 margin; stroke 625, capture 500. Brackets at most 300 per axis, gusseted.
+```
