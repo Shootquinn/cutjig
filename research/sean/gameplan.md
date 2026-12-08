@@ -234,7 +234,7 @@ Rulings in force, one line each. Number in brackets is the archive Design Note. 
 - [63 (a), Sean and Quinn meeting 2026-12-08] 8.6.1 round 3 layout is the direction (research/sean/cr_scratch/step8.6.1_engineer_layout.md section 8): columns at R 311 (pending Quinn's one-line confirmation, ruling 3), tie ring at the 1540 column tops in printed segments with an r 290 opening, printed towers on the column tops carrying the lift rail top and the top guide; stroke 625, capture 500.
 - [63 (b)] Collet `collet.length` 112 ("a bit taller", Quinn; Sean picks 112); supersedes 96 in DN 60 (b) and DN 62 (c); core still fed into the bore at load.
 - [63 (c)] Base: a T frame of whole 30-6060 that all three columns bolt to (crossbar through columns a and b, stem to column c, stand on the stem at the axis), replacing the star, node wedges and foot gussets (ruling 8 form).
-- [63 (d)] Rings joined by 3/4 in PVC pipe on hand (Sch 40 taken, ASTM D1785 OD 26.67, wall 2.87) in place of the three M8 link rods.
+- [63 (d)] Rings joined by 3/4 in Sch 40 PVC pipe on hand (Sean confirmed; ASTM D1785 OD 26.67, wall 2.87) in place of the three M8 link rods.
 - [63 (e)] Joints use the printed 8020-14089 Qmod bracket (docs/reference/8020_bracket_v2_good.step) or stock 8020 brackets in place of milled blocks wherever possible; each machined part kept only with its reason. Source: research/sean/notes/2026-12-08_quinn_meeting.md.
 - [N3, 60 (d)] No literature review for detailed design.
 - [compaction] Batch 7: B7-2 stiffness closed, one block; B7-3 ASSEMBLY.md is the ICD authority, test_P10 rewritten to read it; B7-5 "segments". Batch 8: B8-1, B8-2 fixed on Quinn's side; B8-3 `icd.mass_target` retired.
