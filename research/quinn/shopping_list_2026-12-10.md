@@ -41,9 +41,9 @@ Status: ON HAND = already ours; FIND = look in the shed or yard; BUY UNLESS FOUN
   Found ____ Size ____ Where ____
 - [ ] 1 x Pinion bar 4140 QT, round 70 dia x 300 for all 6 pinions (ASSUMED); BUY UNLESS FOUND (sub: alloy steel round 70 to 75)
   Found ____ Size ____ Where ____
-- [ ] 2 x Race insert ring stock, hardened steel (12.1), V insert r 141.0 to 161.0; arc insert r 143.0 to 159.0; BUY UNLESS FOUND (sub: none acceptable: hardened steel rings run on 52100 balls (race check 0.581))
+- [ ] 2 x Race insert ring stock, hardened steel, V insert r 141.0 to 161.0; arc insert r 143.0 to 159.0; BUY UNLESS FOUND (sub: none acceptable: hardened steel rings run on 52100 balls (race check 0.581))
   Found ____ Size ____ Where ____
-- [ ] 1 x Hex bar 8 A/F (rod), 8 A/F, 81.24 long; BUY UNLESS FOUND (sub: steel hex 8 A/F, 82 long or more (grade not given in step12.1))
+- [ ] 1 x Hex bar 8 A/F (rod), 8 A/F, 81.24 long; BUY UNLESS FOUND (sub: steel hex 8 A/F, 82 long or more, any grade)
   Found ____ Size ____ Where ____
 - [ ] 2 x top-end bevel plate: same plates as the Bevel blank line, get them once; BUY UNLESS FOUND (sub: none)
   Found ____ Size ____ Where ____
@@ -89,7 +89,7 @@ Status: ON HAND = already ours; FIND = look in the shed or yard; BUY UNLESS FOUN
   Found ____ Size ____ Where ____
 - [ ] 1 x top-end PTFE sheet, 2 thick, 100 x 100; BUY UNLESS FOUND (sub: 1.5 to 3 thick; size ASSUMED)
   Found ____ Size ____ Where ____
-- [ ] 10 x Filament, Prusament PC Blend Carbon Fiber, 800 g spool (+1 spare); BUY (sub: none acceptable: CF-PC is the material of every printed part and of printed.density in print_list.md)
+- [ ] 10 x Filament, Prusament PC Blend Carbon Fiber, 800 g spool (+1 spare); BUY (sub: none acceptable: every printed part is CF-PC)
   Found ____ Size ____ Where ____
 
 <div style="page-break-before: always"></div>
@@ -176,7 +176,7 @@ Status: ON HAND = already ours; FIND = look in the shed or yard; BUY UNLESS FOUN
   Found ____ Size ____ Where ____
 - [ ] 4 x wood screw #6 x 3/4, ASME B18.6.1; BUY UNLESS FOUND (sub: #6 to #8 x 5/8 to 3/4, or 3.5 x 16 to 19 wood screw (sheet is 19.05))
   Found ____ Size ____ Where ____
-- [ ] 20 x Dowel pin D4, back cap and gearbox rings (count ASSUMED); BUY UNLESS FOUND (sub: none acceptable at another diameter: holes D4 in step12.1)
+- [ ] 20 x Dowel pin D4, back cap and gearbox rings (count ASSUMED); BUY UNLESS FOUND (sub: none acceptable at another diameter: the holes are 4 mm)
   Found ____ Size ____ Where ____
 - [ ] 2 x top-end dowel pin, 3 dia; BUY UNLESS FOUND (sub: none; size ASSUMED)
   Found ____ Size ____ Where ____
