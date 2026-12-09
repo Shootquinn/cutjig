@@ -11,7 +11,7 @@
 - research/sean/cr_scratch/step8_compaction_report.md (this compaction: removals, weld and machined-part list, params keys 8.6 changes)
 - workorder.md, ASSEMBLY.md, bom_stock_allocation.md, supplements/llm_plm_cad.md (7.2, 7.6), method/tdd_method.md
 **Date:** 2026-12-08
-**Current step:** 8.6 (exploratory build and three reviews done 2026-12-08; next: rail and carriage layout on two uncut 1200 rails per column (ruling 4), then the review fixes and the weld/print conversion). Compacted 2026-12-08 on Quinn's authority (DECLARED).
+**Current step:** 8.7 shop release (8.6 closed by Sean 2026-12-09 at 93550ae). Compacted 2026-12-08 on Quinn's authority (DECLARED).
 **lit_review:** no
 
 ---
@@ -74,8 +74,8 @@ No prose document in Steps 8.6 to 8.8. The 8.7 shop release is tables plus a scr
 | 8.3 | Params and tests on the 12.4 keys | Engineer, Software Engineer, Systems Engineer, Sean | A4-1 to A4-4 | Complete 2026-12-07 (DN 59) |
 | 8.4 | Work order and CAD suite | Engineer, Software Engineer, Designer, Sean | Suite red on stubs | Complete 2026-12-07 (DN 60) |
 | 8.5 | Base and stand package | Engineer, Designer, Sean | 8.5 suite rows green | Complete 2026-12-08 (DN 61) |
-| 8.6 | Rings, columns and rail hardware: rail layout on two uncut 1200 rails per column, review fixes, weld and print conversion, rebuild, one cross-review. See detail 8.6. | The Engineer (layout, build, ratings), The Software Engineer (suite edits, red first), The Loftsman and The Topologist (one combined cross-review), Sean (gate) | Changed suite rows red on the current build, green after the rebuild | In progress: 8.6.1 closed 2026-12-08 (round 3 layout at R 311, T frame, PVC links, collet 112, params written; Design Notes 62, 63); next 8.6.2 to 8.6.4 rebuild on the close report's plan |
-| 8.7 | Shop release: tables plus a script check. See detail 8.7. | The Engineer (tables, release_check.py), The Software Engineer (reviews the check), Sean (gate) | release_check.py red on an empty release, green on the tables | Not started |
+| 8.6 | Rings, columns and rail hardware: rail layout on two uncut 1200 rails per column, review fixes, weld and print conversion, rebuild, one cross-review. See detail 8.6. | The Engineer (layout, build, ratings), The Software Engineer (suite edits, red first), The Loftsman and The Topologist (one combined cross-review), Sean (gate) | Changed suite rows red on the current build, green after the rebuild | Closed 2026-12-09 (Sean gate; 468 / 468 green, lowest SF 2.049, print 297.1 h, least swept gap 10.0; Design Notes 63 (f) to (k)) |
+| 8.7 | Shop release: tables plus a script check. See detail 8.7. | The Engineer (tables, release_check.py), The Software Engineer (reviews the check), Sean (gate) | release_check.py red on an empty release, green on the tables | In progress 2026-12-09 |
 | 8.8 | Close: rerun checks and pytest, accumulator, push, gate | The Manager, Sean | Rerun with hash comparison | Not started |
 
 **Execution order:** 8.6.1, 8.6.2, 8.6.3, 8.6.4, 8.7, 8.8. Closed-step detail is in the archive.
@@ -186,6 +186,7 @@ The Manager reruns every 8.x check (step8 suite, release_check.py, ratings) and 
 | 8.4 | 2026-12-07 | Work order 31 rows, merges M-1 to M-9, suite 170 collected red on stubs; D1 to D7 ruled (DN 60). |
 | 8.5 | 2026-12-08 | Base and stand closed: renders R1 to R6 accepted, ratings stand 3.78, wedges 2.58, core 4.54 (DN 61). |
 | 8.6 | 2026-12-08 | Exploratory build 176 / 179 green; motor 17HS19-2004S1 DECLARED; Designer, Loftsman, Topologist reviews FIX (step8.6_*). |
+| 8.6 close | 2026-12-09 | Gate passed by Sean at 93550ae: suite 468 / 468, lowest SF 2.049 (column foot), print 297.1 h of 300, swept least gap 10.0 mm; Design Notes 63 (f) to (k). |
 | compaction | 2026-12-08 | Gameplan compacted and re-planned on Quinn's authority: rulings consolidated; one uncut 1200 rail per column; no qualification testing; welding minimised; printed share high; batches 7 and 8 answered; archive research/sean/archive/gameplan_2026-12-08.md; report step8_compaction_report.md. |
 
 ---
