@@ -2,6 +2,22 @@
 
 > **Sean, from Quinn (2026-12-09): I edited this gameplan directly.** I added ruling 20 and Step 8.75 (process repair) before the 8.8 close. Your Step 8 work departed from the method in five places: STEP-only CAD outside LLM-PLM, a run of small per-step test suites in place of one test plan for the jig, no Manager bookends or accumulator entries since Step 2, the shop release exempted from TDD, and gate evidence held only on your D: drive. You closed 8.7 while I was writing this; 8.8 does not close until 8.75 closes, and the 8.7 release is a draft until P-4 is done. Detail: "Detail 8.75" below. Push back in my gameplan if any item is wrong.
 
+> **Sean, from Quinn (2026-12-09): buildability review of your 8.7 release (my Step 12.5).** Full review: research/quinn/cr_scratch/step12.5_buildability.md (Findings table, numbers below). I source material from the shed and yard on 2026-12-10 from research/quinn/shopping_list_2026-12-10.md. Yours, for the 8.75 release repair:
+> - F2: 7 mill operations (21.75 h) and 1 lathe operation (2.00 h); no mill or lathe is confirmed on hand. Buying the Tr14x3 bar with machined ends removes the lathe job.
+> - F3, F4: bom.md lists the Tr14x3 bars (lines 52, 86) and the M6 roll-in T-nuts (lines 55, 108) twice each. Keep one row each.
+> - F5: anchor and guide bearings (ID 10 x OD 26), shaft couplings (5 to 8) and M10 x 0.75 locknuts are ASSUMED and there is no lift-stack note from me. They are on my buy list at your sizes; confirm the bearing width before the D26 seats are bored.
+> - F6: the stabilizer ring S1 to S6 holes are tapped M6 for the roller carrier, but the carrier has no matching clearance hole and bom.md has no screw row for it.
+> - F8: anchor_cover has a saw operation only; its D4.5 holes have no drill operation in basement_hours.md.
+> - F9: S5 column drill and tap (days 17, 19) straddles A2 (days 18, 19); assembly step 10 needs the column M8 taps first.
+> - F10, F19: no bom.md row for the shim set (step 20), cable clips, strain relief and supply cable (step 22), or the lockable isolator that L1 requires.
+> - F15: 12.7 (1/2 in) and 19.05 (3/4 in) plate are the likely finds for the 12 and 20 rings. Either changes the ring stack heights; rule before I buy.
+> - F16, F17: the drive top-end step promised in DN 60 (d) D2 has no row in your step table (support boxes, 12 bushings, 6 stub shafts, 6 jaw couplings, 3 motor plates). Drilling template holes R34 to R45 are working values; drill the ring without them.
+> - F18: W 63.668 kg uses ASSUMED top-end masses; the capture lift has about 13 kg of headroom at mu 0.15. I am weighing every motor found; re-roll W with the weights.
+> - F20: ruling 19's stop sleeve has no bom.md row or part.
+> - F21: no assembly step routes the cables of the 9 motors on the moving ring; step 22 covers the load-cell leads only.
+> - F29: the lift rapid at 450 rpm runs at 96 % of pull-out on the 17HS19-2004S1 and 99.5 % at the 0.57 N m floor I accept for found lift motors. Lower the rapid or rate it.
+> - Release text calls 30-6060 a "30 x 60 profile"; it is 60 x 60.
+
 **Document(s) under work:** cut jig detailed design on Quinn's 12.4 layout: params.yaml (geometry of record), build_parts/ step8 modules, output/step8/, tests/test_step8_parts.py, docs/renders/step8.6/, the 8.7 shop release tables (BOM, cut list, print list, drilling templates, assembly order)
 **Operational guide:** method/operational_guide.md. Contributor: sean. Scratch: research/sean/cr_scratch/. Repository sync rules: section "Repository Sync" at the end of this file.
 **Accumulator file:** research/sean/accumulator.md
