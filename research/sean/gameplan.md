@@ -237,6 +237,7 @@ Rulings in force, one line each. Number in brackets is the archive Design Note. 
 - [63 (d)] Rings joined by 3/4 in Sch 40 PVC pipe on hand (Sean confirmed; ASTM D1785 OD 26.67, wall 2.87) in place of the three M8 link rods.
 - [63 (e)] Joints use the printed 8020-14089 Qmod bracket (docs/reference/8020_bracket_v2_good.step) or stock 8020 brackets in place of milled blocks wherever possible; each machined part kept only with its reason. Source: research/sean/notes/2026-12-08_quinn_meeting.md.
 - [63 (f), Sean 2026-12-08] 8.6.1 close (research/sean/cr_scratch/step8.6.1_engineer_close.md): T frame crossbar 952, stem 644, whole; column foot on a printed saddle rated SF 2.40 with the N5 axial credit (1.93 moment only; the moment exists only under N5); PVC ring links two 3/4 in Sch 40 pipes per position (SF 3.07); foot moment 285.7 N m and cleat moment 266.7 N m at R 311.
+- [63 (g), Sean 2026-12-08] One CF-PC printer for the build. Print budget about 300 machine hours including collets, which leaves time in the month for reprints.
 - [N3, 60 (d)] No literature review for detailed design.
 - [compaction] Batch 7: B7-2 stiffness closed, one block; B7-3 ASSEMBLY.md is the ICD authority, test_P10 rewritten to read it; B7-5 "segments". Batch 8: B8-1, B8-2 fixed on Quinn's side; B8-3 `icd.mass_target` retired.
 
