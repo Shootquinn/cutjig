@@ -8,7 +8,7 @@
   "3 roller pockets r to 112, 36 wide, full depth, at 30 / 150 / 270",
   "3 x 4 PVC link socket bolts D5.5 at r 150, 90 / 210 / 330",
   "3 x 2 carrier shoulder-screw holes D5 H7 at r 104, t +-23",
-  "3 x 8 bottom-bracket M5 clearance D5.5, 2 columns x 4 rows on the +t side; washer plates under the heads"
+  "3 x 8 bottom-bracket M5 clearance D5.5, 2 columns x 4 rows on the arm side step8col.ARM_SIDE (a -t, b and c +t); washer plates under the heads"
  ],
  "part": "stabilizer_ring",
  "step": "output/step8/stabilizer_ring.step",
@@ -17,7 +17,7 @@
    "id": "stabilizer_ring",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1035724.367,
+   "volume_mm3": 1035085.367,
    "bbox": [
     -165.0,
     -165.0,

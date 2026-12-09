@@ -32,8 +32,8 @@ def build_ring(p):
         loc = [C.box(d["ri"] - 10.0, d["pk_r"], -d["pk_hw"], d["pk_hw"], z0 - 1, z1 + 1)]          # roller pocket, full depth
         for sg in (-1, 1):
             loc.append(C.zcyl(d["cs_r"], sg * d["cs_t"], 2.5, z0 - 1, z1 + 1))                    # ISO 7379 D5 shoulder, H7
-        for s, t in C.BOT_FOOT_ST:                                                              # bottom-bracket M5 clearance, +t side only
-            loc.append(C.zcyl(s, t, d["m5"] / 2, z0 - 1, z1 + 1))
+        for s, t in C.BOT_FOOT_ST:                                                              # bottom-bracket M5 clearance, arm side C.ARM_SIDE[x]
+            loc.append(C.zcyl(s, C.ARM_SIDE[x] * t, d["m5"] / 2, z0 - 1, z1 + 1))
         tools += [C.place(sh, x) for sh in loc]
     for th in d["link_th"]:                              # PVC link socket bolts 4 x M5 clearance per position
         for s_, t_ in C.LINK_BOLT_ST:
@@ -62,7 +62,7 @@ def export(p=None):
         "module": "build_parts/stabilizer.py", "make": "machined 6061 plate", "material": "aluminium", "moves": True,
         "features": ["ring OD 330 / ID 200 x 20", "3 roller pockets r to 112, 36 wide, full depth, at 30 / 150 / 270",
                      "3 x 4 PVC link socket bolts D5.5 at r 150, 90 / 210 / 330", "3 x 2 carrier shoulder-screw holes D5 H7 at r 104, t +-23",
-                     "3 x 8 bottom-bracket M5 clearance D5.5, 2 columns x 4 rows on the +t side; washer plates under the heads"]})
+                     "3 x 8 bottom-bracket M5 clearance D5.5, 2 columns x 4 rows on the arm side step8col.ARM_SIDE (a -t, b and c +t); washer plates under the heads"]})
     L.export_part("roller_carrier", [(f"roller_carrier_{x}", build_carrier(p, x)) for x in "abc"], {
         "module": "build_parts/stabilizer.py", "make": "machined steel", "material": "steel", "moves": True,
         "features": ["chevron 10 thick, r 82 to 107.3 (apex 110.3), 56 wide", "KRE32-PP eccentric-collar bore D15 H7 at r 92.2 through a D26 x 2 shoulder (bore 12 >= collar Be 11); M12x1.5 nut on top, 22 N m",

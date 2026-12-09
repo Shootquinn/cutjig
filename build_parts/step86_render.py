@@ -143,7 +143,7 @@ def main():
     h, n = radial("c")
     fig, ax = plt.subplots(figsize=(9, 6))
     cut(ax, S, ["foot_saddle_c", "column_c", "t_stem"], O, h, Z, n)
-    ax.text(30, 215, "socket 120 tall, wall 30; 12 x M6 on the stem slots", fontsize=FS)
+    ax.text(30, 215, "socket 120 tall, wall 12; bar rib 12 x 50 taper to u 135; 12 x M6 on the stem slots", fontsize=FS)
     ax.set_xlim(-60, 420)
     ax.set_ylim(0, 260)
     leg(ax, "upper right")
@@ -181,6 +181,17 @@ def main():
     fin(fig, ax, "R2d top bracket bar from the flange to the ring, radial section at t +47.35 (foot inserts), start", "R2d_bracket_to_ring_section.png", "-t", "+z",
         "s, radial from the jig axis (mm)", "z_S (mm)")
     # ---- R3 tie ring and tower at top_stop: radial section column a; plan of the nine arcs
+    R.VIEW[0] = "R2e"
+    Tl = at_pose(S, moves, "load")
+    zl = Tl["bottom_bracket_c"].BoundBox.ZMin + 4.0
+    fig, ax = plt.subplots(figsize=(10, 9))
+    cut(ax, Tl, ["column_c", "rail_lift_c", "rail_stab_c", "descent_arm_c", "descent_pad_c", "bottom_bracket_c"], V(0, 0, zl), V(1, 0, 0), V(0, 1, 0), Z)
+    ax.set_xlim(-40, 170)
+    ax.set_ylim(-350, -110)
+    ax.text(66, -135, "bracket arm |t| 31.15 to 59.15; descent post (above this plane) from |t| 69.7: gap 10.55 in t, g_min 10", fontsize=9, wrap=True)
+    leg(ax, "lower right")
+    fin(fig, ax, "R2e column c at load, plan at z_S %.2f: descent arm (to s 330), bottom-bracket arm (28 wide), post and rails" % zl, "R2e_descent_arm_bracket_plan.png", "-z (from above)", "+y",
+        "x (mm)", "y (mm)")
     R.VIEW[0] = "R3"
     T = at_pose(S, moves, "top_stop")
     fig, ax = plt.subplots(figsize=(9, 10))
@@ -242,10 +253,11 @@ def main():
     fig, ax = plt.subplots(figsize=(10, 10))
     cut(ax, S, ["stabilizer_ring", "column_a", "column_b", "column_c", "rail_stab_a", "rail_stab_b", "rail_stab_c", "bottom_bracket_a", "bottom_bracket_b", "bottom_bracket_c"] + ids("link_socket_") , V(0, 0, zst + 6.0), V(1, 0, 0), V(0, 1, 0), Z)
     cut(ax, S, ["roller_carrier_a", "roller_carrier_b", "roller_carrier_c"], V(0, 0, S["roller_carrier_a"].BoundBox.ZMin + 5.0), V(1, 0, 0), V(0, 1, 0), Z, alpha=0.7)
+    cut(ax, S, ["bottom_bracket_a", "bottom_bracket_b", "bottom_bracket_c"], V(0, 0, S["stabilizer_ring"].BoundBox.ZMax + 5.0), V(1, 0, 0), V(0, 1, 0), Z, alpha=0.8)
     ax.set_xlim(-400, 400)
     ax.set_ylim(-400, 400)
     leg(ax, "lower left")
-    fin(fig, ax, "R6b stabilizer ring, plan at z_S %.2f (start): ring, three roller carriers, three bottom brackets, link sockets" % (zst + 6.0), "R6b_stabilizer_plan.png", "-z (from above)", "+y", "x (mm)", "y (mm)")
+    fin(fig, ax, "R6b stabilizer ring, plan at z_S %.2f (start); bottom-bracket arms cut 5 above the ring top (holes on the ARM_SIDE table: a -t, b and c +t)" % (zst + 6.0), "R6b_stabilizer_plan.png", "-z (from above)", "+y", "x (mm)", "y (mm)")
     for l_ in LOG:
         print(l_)
     print("RENDER_OK", flush=True)

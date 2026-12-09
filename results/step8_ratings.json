@@ -61,25 +61,25 @@
  },
  "descent_cleat_joint": {
   "load": 266.7,
-  "capacity": 644.3,
+  "capacity": 594.4,
   "unit": "N m",
-  "sf": 2.416,
-  "basis": "N5 on the pad: 267.6 N m in the s-z plane (bolt pair on pitch 32 in s: couple 8364 N in z) and 113.0 N m out of plane; worst bolt shear 8415 N (direct 926), tension 5648 N (pivot on the lower block edge, lever 10); M10 8.8 As 58 mm2; governing: M10 8.8 shear + tension interaction (worst bolt V 8415 N, T 5648 N); elements (N): {'M10 8.8 shear + tension interaction (worst bolt V 8415 N, T 5648 N)': 4477.0, 'plate bearing 20 x D11 (worst bolt)': 17076.0}; friction grip alone (mu 0.2 ASSUMED, 0.7 proof) reaches 62 percent of the shear",
+  "sf": 2.229,
+  "basis": "N5 on the pad: 253.3 N m in the s-z plane (bolt pair on pitch 28 in s: couple 9210 N in z) and 113.0 N m out of plane; worst bolt shear 9256 N (direct 926), tension 5648 N (pivot on the lower block edge, lever 10); M10 8.8 As 58 mm2; governing: M10 8.8 shear + tension interaction (worst bolt V 9256 N, T 5648 N); elements (N): {'M10 8.8 shear + tension interaction (worst bolt V 9256 N, T 5648 N)': 4130.0, 'plate bearing 20 x D11 (worst bolt)': 15524.0}; friction grip alone (mu 0.2 ASSUMED, 0.7 proof) reaches 56 percent of the shear",
   "closes": "R2-16a, I-7"
  },
  "column_foot": {
   "load": 285.7,
-  "capacity": 651.2,
+  "capacity": 612.1,
   "unit": "N m",
-  "sf": 2.279,
-  "basis": "one-pad N5 1852.90 N at pad s 167.06 t 90.96: foot moment 285.7 N m; N5 axial credit: N5 x 30 mm = 55.6 N m restores about the bar edge (bolt SF on moment alone: 11.02, with N5: 11.21); governing: saddle socket wall root, in the layer plane (printed on the across-bar side; 120.6 x 30, yield_xy x creep 36.0 MPa; no ribs); elements (N m): {'saddle socket wall root, in the layer plane (printed on the across-bar side; 120.6 x 30, yield_xy x creep 36.0 MPa; no ribs)': 651.2, 'M6 8.8 bolt tension 0.9 proof (far bolt 767 N at 230.1 N m net of N5; credit +55.6 N m)': 3203.2, 'M6 fender washer 18 OD bearing on the printed plate (yield_z x creep)': 1112.8}; T-nut pull-out (PZRT 3030): no vendor figure, worst bolt 767 N, needs 1534 N",
+  "sf": 2.142,
+  "basis": "one-pad N5 1852.90 N at pad s 167.06 t 90.96: foot moment 285.7 N m; ribbed saddle (4 perimeters x 0.45 = 1.80 skin per face, infill not credited); N5 axial credit: N5 x 30 mm = 55.6 N m (bolt SF on moment alone: 11.02, with N5: 11.21); governing: plate wing + bar rib at the wing root (skins only, rib 12 x 46.7, bolt-row couple 0.284 N m per N m); elements (N m): {'socket root section, skins only, in the layer plane (84.6 outside, wall 12, 4 ribs 12 x 20; Z 23910 mm3, yield_xy x creep 36.0 MPa)': 860.8, 'wall panel strip, skins only, across the layers (span 24.3, yield_z x creep 16.0 MPa, contact 5.13 MPa at skin yield)': 621.4, 'plate wing + bar rib at the wing root (skins only, rib 12 x 46.7, bolt-row couple 0.284 N m per N m)': 612.1, 'M6 8.8 bolt tension 0.9 proof (far bolt 767 N at 230.1 N m net of N5; credit +55.6 N m)': 3203.2, 'M6 fender washer 18 OD bearing on the printed plate (yield_z x creep)': 1112.8}; T-nut pull-out (PZRT 3030): no vendor figure, worst bolt 767 N, needs 1534 N",
   "closes": "R2-16g, T-001"
  },
  "foot_saddle_a": {
   "load": 285.7,
-  "capacity": 651.2,
+  "capacity": 612.1,
   "unit": "N m",
-  "sf": 2.279,
+  "sf": 2.142,
   "basis": "same case as column_foot; see column_foot",
   "closes": "DN 63 (f)"
  },

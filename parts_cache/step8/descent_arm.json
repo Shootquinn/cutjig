@@ -3,9 +3,9 @@
  "make": "steel plate 20, sawn and drilled, bolted to the column",
  "material": "steel",
  "features": [
-  "one 20 thick plate: bar |t| 70.96 to 110.96 from s 173.76 to 260, block |t| 30 to 62 at s 288 to 340 on the column side face, tie |t| 62 to 111 from s 240; D18 head pockets from t 111 to 80",
+  "one 20 thick plate: bar |t| 70.96 to 110.96 from s 173.76 to 272, block |t| 30 to 62.5 at s 288 to 330 on the column side face, relieved to |t| 33 over s 277 to 288 (10.5 to the stabilizer rail), tie |t| 62 to 108 from s 263 to 330; D18 head pockets from t 112 to 80",
   "post 40 x 15 x 96.86 at the pad azimuth (176 / 4 / 296), top z_S 1232.39",
-  "2 x D11 through the block along t at s 295.5 / 327.5, z_S 1125.53 (M10 x 130 through the column, head in the D18 pocket at t 80, nut on the far flank)",
+  "2 x D11 through the block along t at s 290 / 317.5, z_S 1125.53 (M10 x 130 through the column, head in the D18 pocket at t 80, nut on the far flank)",
   "post top 2 x M6 tapped (D5.0) 12 deep for the pad",
   "post 40 x 15 on the bar, one piece (cut from plate, no weld)"
  ],
@@ -16,13 +16,13 @@
    "id": "descent_arm_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 212461.915,
+   "volume_mm3": 200800.806,
    "bbox": [
-    -349.929,
+    -339.788,
     -9.214,
     1115.53,
     -185.961,
-    144.019,
+    139.019,
     1232.39
    ]
   },
@@ -30,13 +30,13 @@
    "id": "descent_arm_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 212461.915,
+   "volume_mm3": 200800.806,
    "bbox": [
     185.961,
     -9.214,
     1115.53,
-    349.929,
-    144.019,
+    339.788,
+    139.019,
     1232.39
    ]
   },
@@ -44,10 +44,10 @@
    "id": "descent_arm_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 212461.915,
+   "volume_mm3": 200800.806,
    "bbox": [
     30.0,
-    -340.0,
+    -330.0,
     1115.53,
     112.23,
     -170.99,

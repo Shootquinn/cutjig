@@ -10,6 +10,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import step8lib as L  # noqa: E402
+from print_plan import PLAN, LINE_W  # noqa: E402
 
 CORE_SIGMA_C = 10.0          # MPa, ASSUMED placeholder for the core's prescribed compressive strength (Quinn receiver note item 5); no value on file
 TNUT_PULL = None             # N: pull-out of the PZRT 3030 roll-in spring M6 T-nut (hardware.tnut_sku); no vendor figure found (listing and web search
@@ -76,30 +77,66 @@ def ratings_86(p, g, out):
                                            "grip alone (mu 0.2 ASSUMED, 0.7 proof) reaches %.0f percent of the shear" % (m_t, pitch, m_t * 1000.0 / pitch, m_s, v, N5 / 2.0, tt, M10_AS,
                                            min(el, key=el.get), {a: round(b, 0) for a, b in el.items()}, 100.0 * k_slip),
                                   "closes": "R2-16a, I-7"}
-    # ---- foot saddle (column_foot): moment M on the socket; N5 axial credit
+    # ---- foot saddle (column_foot): ribbed socket printed on its across-bar side, N5 axial credit (Step 8.6.4)
     M = g("icd.column_foot_moment")
-    sd = g("base.t_foot_saddle")                                  # 290 x 112 x 14, socket 120 tall, wall 14
-    wall, hs = sd[4], sd[3]
-    fl = M * 1000.0 / hs                                          # couple force at the socket top/bottom edge, lever = socket height
-    # wall root bending: the 88.6 wide wall, 14 thick, cantilever lever hs (printed, bending across layers: yield_z); with ribs none
-    ro = g("profile.width") + 0.6 + 2.0 * wall                 # socket outside, 120.6
-    zw = ro * wall ** 2 / 6.0
-    c_wall = pxy * zw / 1000.0                                      # moment capacity of the wall root (N m)
-    # bolt tension: pivot on the bar edge across the bar (|t| 30); 12 bolts, 6 at 15 (lever 45) and 6 at -15... (lever 15)
+    pl, pw, pt, hs, wall, frt, frd, brt, brh = g("base.t_foot_saddle")
+    skin = PLAN["foot_saddle"]["walls"] * LINE_W                  # printed skin per face (infill gives no credit)
+    w_in = g("profile.width") + 0.6
+    ro = w_in + 2.0 * wall
+    # (1) socket root section in the layer plane (sigma_zz along the layers whatever the moment direction): outer and inner skin of the box, four skinned face ribs
+    def sq(a):
+        return (-a / 2.0, a / 2.0, -a / 2.0, a / 2.0)
+    rects = [(sq(ro), 1), (sq(ro - 2 * skin), -1), (sq(w_in + 2 * skin), 1), (sq(w_in), -1)]
+    def rot90(r):
+        return (-r[3], -r[2], r[0], r[1])
+    for k in range(4):
+        for r, sgn in (((ro / 2.0 - 0.5, ro / 2.0 + frd, -frt / 2.0, frt / 2.0), 1),
+                       ((ro / 2.0 - 0.5, ro / 2.0 + frd - skin, -frt / 2.0 + skin, frt / 2.0 - skin), -1)):
+            rr = r
+            for _ in range(k):
+                rr = rot90(rr)
+            rects.append((rr, sgn))
+    Ixx = sum(sgn * ((r[1] - r[0]) * (r[3] - r[2]) ** 3 / 12.0 + (r[1] - r[0]) * (r[3] - r[2]) * ((r[2] + r[3]) / 2.0) ** 2) for r, sgn in rects)
+    zmin = min(Ixx / max(abs(x * math.sin(ph) - y * math.cos(ph)) for r, sgn in rects if sgn > 0 for x in (r[0], r[1]) for y in (r[2], r[3]))
+               for ph in [math.radians(a) for a in range(0, 91, 5)])
+    c_box = pxy * zmin / 1000.0
+    # (2) wall panel between the face rib and the side wall, strip bending across the layers (yield_z, worst case), contact bands 20 mm at the socket top and bottom
+    z_pan = (wall ** 3 - (wall - 2.0 * skin) ** 3) / (6.0 * wall)             # mm3 per mm of height, skins only
+    l_cl = (w_in - frt) / 2.0
+    p_cap = 12.0 * pz * z_pan / l_cl ** 2                                     # MPa contact pressure at skin yield, fixed-fixed strip
+    lev_f = hs - 20.0                                                         # lever between the two contact bands
+    c_pan = p_cap * w_in * 20.0 * lev_f / 1000.0
+    # (3) plate wing and bar rib in bending at the wing root u = pw / 2 (bolt couple of the far rows), skins only
+    rows = g("base.t_foot_bolt_rows")
+    up = pw / 2.0
+    d_i = [r_ + up for r_ in rows]
+    k_b = M * 1000.0 / (2.0 * sum(d ** 2 for d in d_i))                       # N per mm of lever, 2 bolt lines per row
+    m_pl_per_Nm = 2.0 * k_b * sum(d * (r_ - up) for d, r_ in zip(d_i, rows)) / 1000.0 / M     # N m in the wing per N m on the foot
+    hr = brh * (135.0 - up) / (135.0 - 60.0)                                   # bar rib height at the wing root (taper from 60 to 135)
+    wing = [((-30.0, 30.0, 0.0, pt), 1), ((-30.0 + skin, 30.0 - skin, skin, pt - skin), -1),
+            ((-brt / 2.0, brt / 2.0, pt, pt + hr), 1), ((-brt / 2.0 + skin, brt / 2.0 - skin, pt, pt + hr - skin), -1)]
+    a_w = sum(sgn * (r[1] - r[0]) * (r[3] - r[2]) for r, sgn in wing)
+    yc = sum(sgn * (r[1] - r[0]) * (r[3] - r[2]) * (r[2] + r[3]) / 2.0 for r, sgn in wing) / a_w
+    i_w = sum(sgn * ((r[1] - r[0]) * (r[3] - r[2]) ** 3 / 12.0 + (r[1] - r[0]) * (r[3] - r[2]) * ((r[2] + r[3]) / 2.0 - yc) ** 2) for r, sgn in wing)
+    c_pl_Nm = pxy * i_w / (pt + hr - yc) / 1000.0                              # N m, rib tip in tension
+    # (4) bolts and washers: pivot on the bar edge across the bar (|t| 30), 12 bolts, 6 at 45 and 6 at 15
     d2 = 6 * 45.0 ** 2 + 6 * 15.0 ** 2
     t_per_Nm = 45.0 * 1000.0 / d2                                 # N tension per N m on the far bolt
     m_net = M - N5 * 30.0 / 1000.0                                # N5 acts at the column axis, 30 from the pivot: restoring
     t_bolt = m_net * t_per_Nm
     bolt_nm = 0.9 * 580.0 * M6_AS / t_per_Nm
-    el_m = {"saddle socket wall root, in the layer plane (printed on the across-bar side; %.1f x %.0f, yield_xy x creep %.1f MPa; no ribs)" % (ro, wall, pxy): c_wall,
-            "M6 8.8 bolt tension 0.9 proof (far bolt %.0f N at %.1f N m net of N5; credit +%.1f N m)" % (t_bolt, m_net, N5 * 0.03): bolt_nm + N5 * 0.03,
-            "M6 fender washer 18 OD bearing on the printed plate (yield_z x creep)": pz * math.pi / 4.0 * (18.0 ** 2 - 6.6 ** 2) / t_per_Nm + N5 * 0.03}
+    cred = N5 * 0.03
+    el_m = {"socket root section, skins only, in the layer plane (%.1f outside, wall %.0f, 4 ribs %.0f x %.0f; Z %.0f mm3, yield_xy x creep %.1f MPa)" % (ro, wall, frt, frd, zmin, pxy): c_box,
+            "wall panel strip, skins only, across the layers (span %.1f, yield_z x creep %.1f MPa, contact %.2f MPa at skin yield)" % (l_cl, pz, p_cap): c_pan,
+            "plate wing + bar rib at the wing root (skins only, rib %.0f x %.1f, bolt-row couple %.3f N m per N m)" % (brt, hr, m_pl_per_Nm): c_pl_Nm / m_pl_per_Nm * (M / m_net) if m_pl_per_Nm else 1e9,
+            "M6 8.8 bolt tension 0.9 proof (far bolt %.0f N at %.1f N m net of N5; credit +%.1f N m)" % (t_bolt, m_net, cred): bolt_nm + cred,
+            "M6 fender washer 18 OD bearing on the printed plate (yield_z x creep)": pz * math.pi / 4.0 * (18.0 ** 2 - 6.6 ** 2) / t_per_Nm + cred}
     gk = min(el_m, key=el_m.get)
     cap = min(el_m.values())
     out["column_foot"] = {"load": M, "capacity": round(cap, 1), "unit": "N m", "sf": round(cap / M, 3),
-                          "basis": "one-pad N5 %.2f N at pad s %.2f t %.2f: foot moment %.1f N m; N5 axial credit: N5 x 30 mm = %.1f N m restores about the bar edge (bolt SF on moment alone: "
-                                   "%.2f, with N5: %.2f); governing: %s; elements (N m): %s; T-nut pull-out (PZRT 3030): no vendor figure, worst bolt %.0f N, needs %.0f N"
-                                   % (N5, pad_s, pad_t, M, N5 * 30.0 / 1000.0, bolt_nm / M, (bolt_nm + N5 * 0.03) / M, gk,
+                          "basis": "one-pad N5 %.2f N at pad s %.2f t %.2f: foot moment %.1f N m; ribbed saddle (%d perimeters x %.2f = %.2f skin per face, infill not credited); N5 axial credit: N5 x 30 mm = %.1f N m "
+                                   "(bolt SF on moment alone: %.2f, with N5: %.2f); governing: %s; elements (N m): %s; T-nut pull-out (PZRT 3030): no vendor figure, worst bolt %.0f N, needs %.0f N"
+                                   % (N5, pad_s, pad_t, M, PLAN["foot_saddle"]["walls"], LINE_W, skin, cred, bolt_nm / M, (bolt_nm + cred) / M, gk,
                                       {a: round(b, 1) for a, b in el_m.items()}, t_bolt, g("rating.sf_min") * t_bolt),
                           "closes": "R2-16g, T-001"}
     out["foot_saddle_a"] = {"load": M, "capacity": round(cap, 1), "unit": "N m", "sf": round(cap / M, 3), "basis": "same case as column_foot; see column_foot", "closes": "DN 63 (f)"}

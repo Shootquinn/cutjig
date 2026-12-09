@@ -69,7 +69,7 @@ def derived(p):
     z_kmax = g("holder.bottom_above_floor_Kmax")
     r_base = r_cb + z_kmax * tn + d_max / 2.0                                           # free collet cone radius at z 0 (contact at K-max)
     pad_top = D + g("base.stand_node_size")[2]
-    fl, fh, ft = g("stand.flange_thickness"), g("stand.drain_pocket")[2], g("stand.floor_thickness")
+    fl, fh, ft = g("stand.flange_thickness"), g("stand.drain_pocket")[2], g("stand.plinth_slab")      # slab above the cavity (stand.floor_thickness is the flange, 8.6.4)
     floor_top = pad_top + fl + fh + ft
     holder_L = g("holder.length") + dL
     rim = g("receiver.rim_above_floor") + dL

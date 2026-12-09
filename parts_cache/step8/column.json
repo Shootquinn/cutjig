@@ -5,7 +5,7 @@
  "features": [
   "whole stock 1540, z_S 81.05 to 1621.05, axis r 311.0, foot on the T frame bar inside the printed saddle",
   "load-cell seat 2 x D14.2 through the profile at s 298.5, z_S [984.99, 1044.99]",
-  "descent arm 2 x D11.0 through the profile at s [295.5, 327.5], z_S 1125.53",
+  "descent arm 2 x D11.0 through the profile at s [290.0, 317.5], z_S 1125.53",
   "no rail holes, no foot holes: rails sit on M4 drop-in T-nuts in the inboard slots, the saddle on roll-in T-nuts"
  ],
  "part": "column",
@@ -15,7 +15,7 @@
    "id": "column_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1403840.415,
+   "volume_mm3": 1403327.964,
    "bbox": [
     -309.582,
     115.252,
@@ -29,7 +29,7 @@
    "id": "column_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1403840.415,
+   "volume_mm3": 1403327.964,
    "bbox": [
     229.086,
     115.252,
@@ -43,7 +43,7 @@
    "id": "column_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1403840.415,
+   "volume_mm3": 1403327.964,
    "bbox": [
     -30.0,
     -341.0,

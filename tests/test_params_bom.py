@@ -835,7 +835,8 @@ def _live_files(root):
     for sub in ("docs", "reference"):
         d = root / sub
         if d.exists():
-            out += [f for f in sorted(d.rglob("*")) if f.is_file() and f.suffix in (".md", ".txt", ".py", ".yaml")]
+            out += [f for f in sorted(d.rglob("*")) if f.is_file() and f.suffix in (".md", ".txt", ".py", ".yaml")
+                    and f.relative_to(root).parts[:2] != ("docs", "sketches")]   # T-121: the 2D sketches are frozen history (Step 8.2 closed, DN 57), not live
     return out
 
 

@@ -16,8 +16,8 @@ Total on hand 15688 mm (DECLARED, step0_human_stock_80-20.md; computed here). St
 
 | Member | Source_mm | Cut_mm | Qty | Role |
 |---|---|---|---|---|
-| C | 644 | 560 | 1 | base member C along column c's radial, through the drill axis (12.4 star) |
-| A/B | 468 | 378 | 2 | base members A and B, mitred onto C at the node (12.4 star) |
+| X | 952 | 952 | 1 | crossbar through columns a and b, centre y +155.5, whole length (ruling 17) |
+| S | 644 | 644 | 1 | stem along x 0 from the crossbar -y face (y +125.5) to y -518.5 under column c and the drill axis, whole length |
 
 Allocation is from on-hand stock. Each member is one saw cut from one stock piece; Cut_mm is the cut length in whole mm (frame.members keeps 0.01; Step 8.3 Decision K-3).
 
@@ -27,13 +27,13 @@ Allocation is from on-hand stock. Each member is one saw cut from one stock piec
 |---|---|---|---|---|---|
 | 1540 | 4 | 0 | 4 | 0 | 6160 |
 | 980 | 4 | 0 | 4 | 0 | 3920 |
-| 952 | 1 | 0 | 1 | 0 | 952 |
+| 952 | 1 | 1 | 0 | 952 | 0 |
 | 728 | 2 | 0 | 2 | 0 | 1456 |
-| 644 | 2 | 1 | 1 | 560 | 728 |
+| 644 | 2 | 1 | 1 | 644 | 644 |
 | 488 | 2 | 0 | 2 | 0 | 976 |
-| 468 | 2 | 2 | 0 | 756 | 180 |
+| 468 | 2 | 0 | 2 | 0 | 936 |
 
-Jig consumes 1316 mm of 15688 mm; 14372 mm remains for other projects (computed).
+Jig consumes 1596 mm of 15688 mm; 14092 mm remains for other projects (computed).
 
 ## Extra cuts
 

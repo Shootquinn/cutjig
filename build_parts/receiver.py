@@ -243,7 +243,7 @@ STEP8_PRINT_PLACEMENT = {"stand_receiver": []}      # flange face on the bed, ax
 
 def step8_stand_receiver(p):
     """Printed CF-PC stand_receiver on the stand node pad (work order row 7, 6.2 row 7, 7.1 R-1; Design Note 60 (b) D5 B).
-    Plinth: flange stand.flange_thickness, bolt cavity stand.drain_pocket[2] (r floor hole + 4), floor stand.floor_thickness with the
+    Plinth: flange stand.flange_thickness, bolt cavity stand.drain_pocket[2] (r floor hole + 4), floor slab stand.plinth_slab with the
     receiver.floor_hole_dia hole; 4 x stand.bolt_clear at base.stand_node_bolts; stand.drain_pocket pockets at 0/90/180/270 deg.
     Cup: register bore r_reg, key slot at receiver.key_offset_deg, collet torque-key slot at key_offset - 90 (R2-18a), helical 45/45 external
     thread over thread.run_turns from the Step 7 stud generator (8.5 fix pass). Returns (solid, holes, record)."""

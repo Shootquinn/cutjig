@@ -49,6 +49,9 @@ NEAR = 400.0
 EXACT = 25.0
 QSTEP = ROOT / "research" / "quinn" / "sketch3d" / "out" / "jig3d_start.step"
 CLEAR = {"t_stem": ["loadcell_box"], "foot_saddle_c": ["loadcell_box"], "wingnut": ["t_stem", "t_crossbar"], "loadcell_box": ["foot_saddle_c", "t_stem"]}
+TIE_IDS = [f"tie_seg_{k}" for k in range(1, 10)]      # same list as the suite TIE_IDS (T-118)
+# M7 (T-119): the top-bracket heads moved more than 12 mm from the jackscrew; the pair is named so min_dist is written at any gap (4 heads per column)
+CLEAR.update({f"head_topbracket_{x}_{j}": [f"jackscrew_{x}"] for x in "abc" for j in range(4)})
 
 
 def load_part(pid):
@@ -477,8 +480,7 @@ def main():
             inst[iid]["datums"] = {"face": round(max(body.XLength, body.YLength), 4), "bolt_square": None if sq is None else round(sq, 4),
                                    "pilot_d": round(2 * max(rads), 4) if rads else None, "shaft_d": round(2 * min(rads), 4) if rads else None,
                                    "face_z": round(fz, 4)}
-    for k in range(1, 7):                                                                                   # printed tie segments (arc about the jig axis)
-        iid = f"tie_seg_{k}"
+    for iid in TIE_IDS:                                                                                     # printed tie segments, 9 arcs (DN 63 (a); T-118)
         if iid in shapes:
             sh = shapes[iid]
             cyl = [f.Surface.Radius for f in sh.Faces if type(f.Surface).__name__ == "Cylinder" and math.hypot(f.Surface.Center.x, f.Surface.Center.y) < 1e-6]

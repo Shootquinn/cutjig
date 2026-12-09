@@ -305,20 +305,20 @@ PARTS = [
                      count=lambda p: len(LINK_AZ) * N("link.socket_bolts", p)[0], mate=[f"link_socket_{a}_bot" for a in LINK_AZ])]),
     dict(id="roller_carrier", step="8.6", module="stabilizer", make="machined steel", inst=per("roller_carrier_{x}"),
          layout=col(["roller_carrier_{x}"]), clear=[[], [], []], place=[("stud_r", lambda p: K("stabilizer.stud_r", p), 0.2, "eq")]),
-    dict(id="anchor_block", step="8.6", module="lift_stack", make="printed CF-PC block and cover (DN 63 (e); close report section 4)",
-         inst=per("anchor_block_{x}") + per("anchor_cover_{x}"), printed="lift_stack.print_orientation",
+    dict(id="anchor_block", step="8.6", module="lift_stack", make="machined 6061 block and cover (build meta, 8.6.3 rebuild)",
+         inst=per("anchor_block_{x}") + per("anchor_cover_{x}"), machined="aluminium",
          layout=col(["anchor_{x}"]) * 2,
          clear=col(["rail_lift_{x}", "rail_stab_{x}", "column_{x}", "top_bracket_{x}", "descent_arm_{x}"]) * 2,
          place=[("axis_r", lambda p: K("jackscrew.pitch_radius", p), 0.1, "eq")], motor=True),
-    dict(id="loadcell_carrier", step="8.6", module="lift_stack", make="printed CF-PC, 16 to 20 thick (close report section 4)", inst=per("loadcell_carrier_{x}"),
-         layout=col(["bracket_anchor_{x}", "loadcell_foot_{x}"]), printed="lift_stack.print_orientation",
+    dict(id="loadcell_carrier", step="8.6", module="lift_stack", make="machined steel (build meta, 8.6.3 rebuild)", inst=per("loadcell_carrier_{x}"),
+         layout=col(["bracket_anchor_{x}", "loadcell_foot_{x}"]), machined="steel",
          clear=col(["rail_lift_{x}", "rail_stab_{x}", "top_bracket_{x}", "descent_arm_{x}"]), place=[]),
-    dict(id="loadcell_seat", step="8.6", module="lift_stack", make="printed CF-PC, leg B 20 thick (close report section 4)", inst=per("loadcell_seat_{x}"),
-         layout=col(["loadcell_seat_{x}", "loadcell_seat_leg_{x}"]), ride=True, printed="lift_stack.print_orientation",
+    dict(id="loadcell_seat", step="8.6", module="lift_stack", make="machined steel L (build meta, 8.6.3 rebuild)", inst=per("loadcell_seat_{x}"),
+         layout=col(["loadcell_seat_{x}", "loadcell_seat_leg_{x}"]), ride=True, machined="steel",
          clear=col(["rail_lift_{x}", "rail_stab_{x}", "bottom_bracket_{x}", "descent_arm_{x}"]),
          place=[("shelf_bottom_z", lambda p: K("loadcell.seat_shelf_z", p)[0] + D(p), 0.1, "eq")]),
-    dict(id="top_guide", step="8.6", module="lift_stack", make="printed CF-PC guide cap on the tower (close report section 4)", inst=per("top_guide_{x}"),
-         layout=col(["guide_{x}", "bracket_guide_{x}", "stop_sleeve_{x}", "home_switch_{x}"]), ride=True, printed="tower.print_orientation",
+    dict(id="top_guide", step="8.6", module="lift_stack", make="machined 6061 guide cap on the tower (build meta, 8.6.3 rebuild)", inst=per("top_guide_{x}"),
+         layout=col(["guide_{x}", "bracket_guide_{x}", "stop_sleeve_{x}", "home_switch_{x}"]), ride=True, machined="aluminium",
          clear=col(["top_bracket_{x}", "rail_lift_{x}"]),
          place=[("bearing_z", lambda p: K("jackscrew.guide_bearing_z", p) + D(p), 0.1, "eq"),
                 ("axis_r", lambda p: K("jackscrew.pitch_radius", p), 0.1, "eq"),
@@ -420,7 +420,7 @@ NEW_KEYS = {  # key: step that writes it back (work order sections 1.4 and 6)
 KEEPOUT_FIXED = ("loadcell_{x}", "camera")     # Quinn solids that stay; the rails, columns, carriages and links are built ids (or void) from 8.6.2
 RATINGS_DUE = {  # rating id: (load key, step, closes)
     "stand_path_n5": ("stop.rated_load", "8.5", "R2-13, G-1, T-030, T-038"),
-    "node_wedge_n5": ("stop.rated_load", "8.5", "R2-13, G-1"),
+    # node_wedge_n5 RETIRED, Step 8.6.4 (T-117): the wedges retired with the T frame, DN 63 (c); no rating is written for them
     "core_axial_n5": ("stop.rated_load", "8.5", "G-2, N5"),
     "descent_pad_post_arm": ("stop.rated_load", "8.6", "R2-10, R2-16a, R2-16d"),
     "descent_cleat_joint": ("descent.cleat_moment", "8.6", "R2-16a, I-7"),
@@ -764,6 +764,17 @@ def test_W5_printed_within_build_volume(pid):
     ents = part_entries(row)
     limit = N("printed.envelope_max")
     fail_first([x for i, e in ents.items() for x in print_errors(f"part {pid}/{i}", e, limit)])
+
+
+# W5 skips machined parts (T-120). The row's `machined` value is checked against the build meta material in the probe, so a part that goes back
+# to printing (or a printed row that is really machined) fails here instead of being skipped or drawing a print_bbox error.
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("pid", [r["id"] for r in PARTS if r.get("machined")])
+def test_W5_machined_rows_match_the_build_meta_material(pid):
+    row = BY_ID[pid]
+    errs = [f"part {pid}/{i}: build meta material {e.get('material')!r}, PARTS row says {row['machined']!r}" for i, e in part_entries(row).items()
+            if e.get("material") != row["machined"]]
+    fail_first(errs)
 
 
 # ------------------------------------------------------------------ W6 mass rollup against W 63.67 kg

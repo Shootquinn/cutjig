@@ -52,18 +52,18 @@ def heads(p):
         sa = C.SIDE_ARM[x]
         # descent arm: M10 heads in the D18 pockets of the arm (t 80 to 90), nuts on the far flank of the column behind a 2 mm washer (Step 8.6.3)
         for j, (s_, z_) in enumerate(zip(g("descent.cleat_bolt_s"), [zz + D for zz in g("descent.cleat_bolt_z")])):
-            add(st, f"head_cleat_{x}_{j}", C.place(C.tcyl(sa * 80.0, sa * (80.0 + k10), s_, z_, dk10 / 2), x), [f"descent_arm_{x}"])
+            add(st, f"head_cleat_{x}_{j}", C.place(C.tcyl(sa * 80.0, sa * (80.0 + k10), s_, z_, dk10 / 2), x), [f"descent_arm_{x}", "descent_arm" if x == "a" else f"descent_arm_{x}"])
             add(st, f"nut_cleat_{x}_{j}", C.place(C.tcyl(-sa * 32.0, -sa * (32.0 + 8.0), s_, z_, 18.9 / 2), x), [col])
         dk, k = ISO4762[8]
         # guide cap: M6 heads on the cap top
         dk6, k6 = ISO4762[6]
         import tower_cfg as TC
         for j, (s_, t_) in enumerate([(s_, t_) for s_ in TC.CAP_S for t_ in (-TC.CAP_T, TC.CAP_T)]):
-            add(st, f"head_topguide_{x}_{j}", C.place(C.zcyl(s_, t_, dk6 / 2, gz1, gz1 + k6), x), [f"top_guide_{x}"])
+            add(st, f"head_topguide_{x}_{j}", C.place(C.zcyl(s_, t_, dk6 / 2, gz1, gz1 + k6), x), [f"top_guide_{x}", f"frame_upper_{x}"])
         # tower: 2 x M6 heads on the outer wall (T-nut bolts), M8 rod nut in the pocket under the cap
         for j, t_ in enumerate((-TC.CAP_T, TC.CAP_T)):
             add(st, f"head_tower_{x}_{j}", C.place(C.scyl(R + 30.0 + 14.0, R + 30.0 + 14.0 + k6, t_, zc_col - 11.8, dk6 / 2), x), [f"tower_{x}"])
-        add(st, f"head_tower_{x}_2", C.place(C.zcyl(R, 0.0, NUT_M8[0] / 2, zt_tower - 8.0, zt_tower - 8.0 + NUT_M8[1]), x), [f"tower_{x}"])
+        add(st, f"head_tower_{x}_2", C.place(C.zcyl(R, 0.0, NUT_M8[0] / 2, zt_tower - 8.0, zt_tower - 8.0 + NUT_M8[1]), x), [f"tower_{x}", f"frame_upper_{x}"])
         # load-cell seat clamp: M8 heads on the far flank
         sg = C.SIDE_SEAT[x]
         for j, z in enumerate(g("loadcell.clamp_bolt_z")):
@@ -79,7 +79,7 @@ def heads(p):
         zc_b = stab_z0 + stab_t + g("guide.stab_stand_offset")
         fs = rb.FACE_S - g("printed.flange_thickness")
         for j, (t, dz) in enumerate([(a_, b_) for a_ in (-bp / 2, bp / 2) for b_ in (-bp / 2, bp / 2)]):
-            add(mov, f"head_topbracket_{x}_{j}", C.place(C.scyl(fs - DIN7984_M4[1], fs, rb.T_TOP + t, zc_t + dz, DIN7984_M4[0] / 2), x), [f"top_bracket_{x}"])
+            add(mov, f"head_topbracket_{x}_{j}", C.place(C.scyl(fs - DIN7984_M4[1], fs, rb.T_TOP + t, zc_t + dz, DIN7984_M4[0] / 2), x), [f"top_bracket_{x}", f"carriage_{x}"])
             add(mov, f"head_botbracket_{x}_{j}", C.place(C.scyl(fs - ISO4762[4][1], fs, rb.T_BOT + t, zc_b + dz, ISO4762[4][0] / 2), x), [f"bottom_bracket_{x}"])
         # ring: top-bracket M5 heads on 3 washer plates on the ring top; stabilizer: bottom-bracket M5 heads under the ring (bolts from below into the arm inserts)
         dk5, k5 = ISO4762[5]
@@ -87,7 +87,7 @@ def heads(p):
         for j, (s, t) in enumerate([(s_, sg_ * t_) for s_, t_ in C.TOP_FOOT_ST for sg_ in (-1, 1)]):
             add(mov, f"head_ringbracket_{x}_{j}", C.place(C.zcyl(s, t, dk5 / 2, zr, zr + k5), x), ["drill_ring"])
         for j, (s, t) in enumerate(C.BOT_FOOT_ST):
-            add(mov, f"head_stabbracket_{x}_{j}", C.place(C.zcyl(s, rb.ARM_SIDE[x] * t, dk5 / 2, stab_z0 - k5, stab_z0), x), ["stabilizer_ring"])
+            add(mov, f"head_stabbracket_{x}_{j}", C.place(C.zcyl(s, C.ARM_SIDE[x] * t, dk5 / 2, stab_z0 - k5, stab_z0), x), ["stabilizer_ring"])
         # nut shoulder screws: ISO 7379 d 5 heads under the Dold flange (O3)
         dr = rg.dims(p)
         zf = ring_z0 - g("jackscrew.nut_flange_thickness")
@@ -105,7 +105,7 @@ def heads(p):
             add(mov, f"head_linksocket_{int(th)}_bot_{j}", _at(C.zcyl(0, 0, dk5 / 2, stab_z0 - k5, stab_z0), w), ["stabilizer_ring", f"link_socket_{int(th)}_bot"])
     # stand flange: 4 x M6 heads on ISO 7093-1 washers (8.5), head bottom z_S 96.65 (stand.bolt_length source)
     for j, (xx, yy) in enumerate(g("base.stand_node_bolts")):
-        add(st, f"head_stand_{j}", _at(C.zcyl(0, 0, ISO4762[6][0] / 2, 96.65, 96.65 + ISO4762[6][1]), (xx, yy)), ["stand_receiver"])
+        add(st, f"head_stand_{j}", _at(C.zcyl(0, 0, ISO4762[6][0] / 2, 96.65, 96.65 + ISO4762[6][1]), (xx, yy)), ["stand_receiver", "receiver"])
     return st, mov
 
 

@@ -35,8 +35,8 @@
   ]
  },
  "features": [
-  "plate 290 x 165 x 14 on the bar top, 60.6 square window for the column foot (0.3 per side)",
-  "socket 120.6 outside, walls 30, to z_S 201.05 (120 above the bar top), faces on the column azimuth",
+  "plate 14 thick: 130 square under the socket and 60 wide wings to 290 along the bar, 60.6 square window for the column foot (0.3 per side)",
+  "socket 84.6 outside, walls 12, to z_S 201.05 (120 above the bar top), faces on the column azimuth; four face ribs 8 thick, 20 deep at the plate to the top 20 below the rim; two bar ribs 10 thick, 30 high from the socket to the first bolt row",
   "12 x D6.6 on the two T-slot lines, rows |u| 95 / 115 / 135 (M6 x 20 into roll-in T-nuts in the top slots, M6 fender washer 18 OD under each head)",
   "print: lying on the across-bar side, so the socket walls bend in the layer plane (yield_xy)"
  ],
@@ -47,13 +47,13 @@
    "id": "foot_saddle_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1765171.353,
+   "volume_mm3": 780929.84,
    "bbox": [
     -414.334,
-    73.0,
+    90.5,
     81.05,
     -124.334,
-    238.0,
+    220.5,
     201.05
    ]
   },
@@ -61,13 +61,13 @@
    "id": "foot_saddle_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1765171.353,
+   "volume_mm3": 780929.84,
    "bbox": [
     124.334,
-    73.0,
+    90.5,
     81.05,
     414.334,
-    238.0,
+    220.5,
     201.05
    ]
   },
@@ -75,12 +75,12 @@
    "id": "foot_saddle_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1765171.353,
+   "volume_mm3": 772108.021,
    "bbox": [
-    -82.5,
+    -65.0,
     -456.0,
     81.05,
-    82.5,
+    65.0,
     -166.0,
     201.05
    ]

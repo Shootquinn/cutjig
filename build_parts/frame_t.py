@@ -15,6 +15,7 @@ import step8lib as L  # noqa: E402
 COL_DEG = {"a": 150.0, "b": 30.0, "c": 270.0}
 SLOT_HALF = 15.0
 WINDOW_CLEAR = 0.3          # saddle window clearance per side on the 60 column (60.6 square)
+WING_W = 60.0               # saddle plate wing width along the bar (Step 8.6.4)
 WEDGE_T = 10.0              # gusset thickness of the Qmod v2 bracket (ASSUMED, reference wedge)
 QMOD_LEG, QMOD_T = 136.4, 14.0      # reference docs/reference/8020_bracket_v2_good.step: legs 136.41, 14 thick (MEASURED, e863/qmod.py)
 QMOD_ALONG = (42.6, 82.3, 122.0)    # M6 holes along the leg from the corner (MEASURED)
@@ -58,20 +59,49 @@ def saddle_points(p, x):
     return [(cx + sg * u * m[0] + v * n[0], cy + sg * u * m[1] + v * n[1]) for u in L.G(p, "base.t_foot_bolt_rows") for sg in (-1, 1) for v in (-SLOT_HALF, SLOT_HALF)]
 
 
+def _xz_prism(pts, y0, y1):
+    """Polygon in the (x, z) plane extruded along y from y0 to y1."""
+    import Part
+    v = [L.V(a, y0, b) for a, b in pts]
+    return Part.Face(Part.makePolygon(v + [v[0]])).extrude(L.V(0, y1 - y0, 0))
+
+
 def build_saddle(p, x):
+    """Ribbed saddle (Step 8.6.4): 14 plate, socket of 12 walls (84.6 outside) with four face ribs, and two bar ribs on the plate from the socket to the first
+    bolt rows; printed on its across-bar side so every wall and rib bends in the layer plane (base.t_foot_saddle: plate L, W, t, socket height, wall, face rib t,
+    face rib depth, bar rib t, bar rib height)."""
     g = lambda k: L.G(p, k)
     D = g("jig.datum_a_above_floor")
-    pl, pw, pt, hh, wall = g("base.t_foot_saddle")
+    pl, pw, pt, hh, wall, frt, frd, brt, brh = g("base.t_foot_saddle")
     cx, cy = column_xy(p, x)
     w = g("profile.width") + 2 * WINDOW_CLEAR
     ro = w + 2 * wall
-    along_x = x in "ab"
-    plate = L.box(cx - (pl if along_x else pw) / 2, cx + (pl if along_x else pw) / 2, cy - (pw if along_x else pl) / 2, cy + (pw if along_x else pl) / 2, D, D + pt)
+    z0 = D + pt
+    # bar frame (u along the bar, centred on the column): plate and bar ribs; rotated 90 for column c (stem along y)
+    plate = L.fuse([L.box(cx - pl / 2, cx + pl / 2, cy - WING_W / 2, cy + WING_W / 2, D, D + pt),      # bolt wings along the bar, 60 wide (bolt lines at +-15, washer 18)
+                    L.box(cx - pw / 2, cx + pw / 2, cy - pw / 2, cy + pw / 2, D, D + pt)])          # central square under the socket and its ribs
+    bar_ribs = []
+    for sg in (-1, 1):
+        u1, u2 = 135.0, 60.0
+        r = _xz_prism([(0.0, z0 - 0.5), (sg * u1, z0 - 0.5), (sg * u1, z0), (sg * u2, z0 + brh), (0.0, z0 + brh)], -brt / 2, brt / 2)
+        r.translate(L.V(cx, cy, 0))
+        bar_ribs.append(r)
+    bar = L.fuse([plate] + bar_ribs)
+    if x == "c":
+        bar.rotate(L.V(cx, cy, 0), L.V(0, 0, 1), 90.0)
+    # column frame (rotated on the azimuth): socket and face ribs
     sock = L.box(cx - ro / 2, cx + ro / 2, cy - ro / 2, cy + ro / 2, D, D + hh)
-    sock.rotate(L.V(cx, cy, 0), L.V(0, 0, 1), COL_DEG[x])
+    fr = []
+    for k in range(4):
+        r = _xz_prism([(ro / 2 - 1.0, z0 - 0.5), (ro / 2 + frd, z0 - 0.5), (ro / 2 + frd, z0), (ro / 2 - 1.0, D + hh - 20.0)], -frt / 2, frt / 2)
+        r.translate(L.V(cx, cy, 0))
+        r.rotate(L.V(cx, cy, 0), L.V(0, 0, 1), 90.0 * k)
+        fr.append(r)
+    colp = L.fuse([sock] + fr)
+    colp.rotate(L.V(cx, cy, 0), L.V(0, 0, 1), COL_DEG[x])
     win = L.box(cx - w / 2, cx + w / 2, cy - w / 2, cy + w / 2, D - 1.0, D + hh + 1.0)
     win.rotate(L.V(cx, cy, 0), L.V(0, 0, 1), COL_DEG[x])
-    body = L.fuse([plate, sock])
+    body = L.fuse([bar, colp])
     tools = [win] + [L.cyl(L.V(px, py, D - 1.0), L.V(0, 0, 1), g("foot.m6_hole") / 2.0, pt + 2.0) for px, py in saddle_points(p, x)]
     return L.one_solid(L.cut(body, tools))
 
@@ -115,8 +145,8 @@ def export(p=None):
     L.export_part("foot_saddle", sad, {
         "module": "build_parts/frame_t.py", "make": "printed CF-PC, one identical part x3 (DN 63 (f))", "material": "printed",
         "print_placement": {i: ([[[1, 0, 0], 90.0]] if i[-1] in "ab" else [[[0, 1, 0], 90.0]]) for i, _ in sad},
-        "features": ["plate 290 x 165 x 14 on the bar top, 60.6 square window for the column foot (0.3 per side)",
-                     "socket 120.6 outside, walls 30, to z_S %.2f (120 above the bar top), faces on the column azimuth" % (g("jig.datum_a_above_floor") + g("base.t_foot_saddle")[3]),
+        "features": ["plate 14 thick: 130 square under the socket and 60 wide wings to 290 along the bar, 60.6 square window for the column foot (0.3 per side)",
+                     "socket 84.6 outside, walls 12, to z_S %.2f (120 above the bar top), faces on the column azimuth; four face ribs 8 thick, 20 deep at the plate to the top 20 below the rim; two bar ribs 10 thick, 30 high from the socket to the first bolt row" % (g("jig.datum_a_above_floor") + g("base.t_foot_saddle")[3]),
                      "12 x D6.6 on the two T-slot lines, rows |u| 95 / 115 / 135 (M6 x 20 into roll-in T-nuts in the top slots, M6 fender washer 18 OD under each head)", "print: lying on the across-bar side, so the socket walls bend in the layer plane (yield_xy)"]})
     jt = [("t_joint_0", build_joint(p, 1)), ("t_joint_1", build_joint(p, -1))]
     L.export_part("t_joint", jt, {

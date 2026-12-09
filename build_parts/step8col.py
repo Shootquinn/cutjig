@@ -11,6 +11,7 @@ SIDE_SEAT = {"a": 1, "b": -1, "c": -1}      # loadcell_seat_leg_<x> t sign (MEAS
 SIDE_CARRIER = {"a": 1, "b": -1, "c": -1}   # bracket_anchor_<x> t sign
 SIDE_ARM = {"a": 1, "b": -1, "c": 1}        # descent arm and pad t sign (pad azimuths 176 / 4 / 296)
 SIDE_SWITCH = {"a": -1, "b": -1, "c": -1}   # home_switch_<x> t sign
+ARM_SIDE = {"a": -1, "b": 1, "c": 1}        # bottom-bracket arm, stabilizer-ring bracket holes and their heads: t sign, opposite the load-cell seat (SIDE_SEAT); ONE table (Step 8.6.4)
 POSE_DZ = {"load": 125.0, "start": 0.0, "capture_end": -500.0, "park": 125.0, "top_stop": 130.0}   # moving group (MEASURED, solids_<pose>.json)
 
 

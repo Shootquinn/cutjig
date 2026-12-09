@@ -67,7 +67,7 @@
  "features": [
   "stands on the stabilizer ring top, flipped: block centre 200 above the ring (z_S 1202.39), height 230.7",
   "flange 10 on the HGH15CA face s 243 to 253, 4 x D4.5 on 26 x 26 at t 2 / 28; steel washer plate 40 x 40 x 3 in a pocket on the inboard face",
-  "leg |t| 40 to 50 down to a 10 thick arm on the ring top (t 31.15 to 61.15, s 115 to 253) with a 10 thick gusset; arm side opposite the load cell (a: -t, b and c: +t)",
+  "leg |t| 40 to 50 down to a 10 thick arm on the ring top (t 31.15 to 59.15, s 115 to 253) with a 10 thick gusset; arm side opposite the load cell (a: -t, b and c: +t)",
   "8 x D6.4 M5 heat-set insert bores in the arm, 4 s x 2 t, M5 from below through the ring",
   "print: flange face on the bed, s along printer Z"
  ],
@@ -78,13 +78,13 @@
    "id": "bottom_bracket_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 142024.555,
+   "volume_mm3": 139264.555,
    "bbox": [
     -238.104,
     84.477,
     1002.39,
-    -69.018,
-    179.457,
+    -70.018,
+    177.725,
     1233.09
    ]
   },
@@ -92,13 +92,13 @@
    "id": "bottom_bracket_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 125014.555,
+   "volume_mm3": 122254.555,
    "bbox": [
-    69.018,
+    70.018,
     84.477,
     1002.39,
     223.104,
-    179.457,
+    177.725,
     1233.09
    ]
   },
@@ -106,12 +106,12 @@
    "id": "bottom_bracket_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 125014.555,
+   "volume_mm3": 122254.555,
    "bbox": [
     -8.0,
     -253.0,
     1002.39,
-    61.15,
+    59.15,
     -115.0,
     1233.09
    ]

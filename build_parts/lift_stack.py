@@ -14,6 +14,7 @@ import step8lib as L  # noqa: E402
 import step8col as C  # noqa: E402
 
 COVER_BOLT = (15.0, 14.0)          # anchor cover 4 x M4 at s 205 +- 15, t +- 14 (clear of the carrier bolts at s +- 23.5 and the D26 seat)
+ARM_END = 19.0                     # descent arm block and tie end at s = R + 19 (Step 8.6.4)
 POST_QUINN = [(170.99, 105.65), (184.47, 112.23), (202.01, 76.27), (188.53, 69.7)]   # descent post / pad plan, column frame, arm side +t (MEASURED,
                                                                                    # Quinn descent_stop_post_c, jig3d_start.step)
 
@@ -127,7 +128,18 @@ def build_top_guide(p, x):
             tools.append(C.zcyl(s, t, cb[1] / 2, sz0 - 1, gz1 + 1))
     for s in (191.0, 202.0):                    # 2 x M2.5 tapped (D2.1) 8 deep into the switch face for the switch on 8.3 standoffs
         tools.append(C.tcyl(sw * (20.8 - 8.0), sw * (20.8 + 1.0), s, 1908.0, 2.1 / 2))
-    return C.solid(C.place(C.cut(blk, tools), x))
+    return C.solid(env_clip(C.place(C.cut(blk, tools), x), x, d["q"], g("frame_upper.radius") - 290.0))
+
+
+def env_clip(sh, x, q, dr):
+    """Planar clip of a placed part to the layout envelope (union of Quinn's guide, bracket-guide, stop-sleeve and home-switch boxes, grown outward by the
+    column shift dr as the suite does): one saw cut on the inboard switch-side corner of the cap (Step 8.6.4)."""
+    ids = [f"guide_{x}", f"bracket_guide_{x}", f"stop_sleeve_{x}", f"home_switch_{x}"]
+    bb = [min(q[i]["bbox"][k] for i in ids) for k in range(3)] + [max(q[i]["bbox"][k] for i in ids) for k in range(3, 6)]
+    c, s_ = math.cos(math.radians(C.COL[x])), math.sin(math.radians(C.COL[x]))
+    bb = [bb[0] - dr * max(-c, 0.0), bb[1] - dr * max(-s_, 0.0), bb[2], bb[3] + dr * max(c, 0.0), bb[4] + dr * max(s_, 0.0), bb[5]]
+    m = 0.02
+    return sh.common(C.box(bb[0] + m, bb[3] - m, bb[1] + m, bb[4] - m, bb[2] - 1000.0, bb[5] + 1000.0)).removeSplitter()
 
 
 def post_pts(x):
@@ -146,9 +158,12 @@ def build_descent_arm(p, x):
     zp1 = q["descent_stop_post_c"]["bbox"][5]                        # post top 1232.39
     R = g("frame_upper.radius")
     cb = g("descent.cleat_bolts")
+    s_end = R + ARM_END                                              # s 330: suite W3 envelope (Quinn's arm box s 310 grown by R 311 - 290 = 21, less 1)
+    s_blk = min(cb_s for cb_s in g("descent.cleat_bolt_s")) - 13.0   # 13 edge (1.2 x D11) behind the first bolt
     bar = C.tbox(173.76, 272.0, sa, 70.96, 110.96, z0, z1)
-    tie = C.tbox(263.0, R + 29.0, sa, 62.0, 110.96, z0, z1)
-    block = C.tbox(288.0, R + 29.0, sa, 30.0, 62.5, z0, z1)
+    tie = C.tbox(263.0, s_end, sa, 62.0, 108.0, z0, z1)
+    block = C.fuse([C.tbox(288.0, s_end, sa, 30.0, 62.5, z0, z1),
+                    C.tbox(s_blk, 288.5, sa, 33.0, 62.5, z0, z1)])      # inboard 11 stands 3 off the column face: 10.5 to the stab rail (t 22.5) beside the column section
     post = C.poly(post_pts(x), z1 - 0.5, zp1)
     body = C.fuse([bar, tie, block, post])
     zb = [zz + d["D"] for zz in g("descent.cleat_bolt_z")]
@@ -245,9 +260,9 @@ def export(p=None):
                      "4 x D6.6 M6 clearance at s 255 / 276, t +-15 into the tower head inserts", "2 x M2.5 tapped for the home switch on 8.3 standoffs; trip on the top-bracket washer plate"]})
     L.export_part("descent_arm", [(f"descent_arm_{x}", build_descent_arm(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "steel plate 20, sawn and drilled, bolted to the column", "material": "steel",
-        "features": ["one 20 thick plate: bar |t| 70.96 to 110.96 from s 173.76 to 260, block |t| 30 to 62 at s 288 to 340 on the column side face, tie |t| 62 to 111 from s 240; D18 head pockets from t 111 to 80",
+        "features": ["one 20 thick plate: bar |t| 70.96 to 110.96 from s 173.76 to 272, block |t| 30 to 62.5 at s 288 to 330 on the column side face, relieved to |t| 33 over s 277 to 288 (10.5 to the stabilizer rail), tie |t| 62 to 108 from s 263 to 330; D18 head pockets from t 112 to 80",
                      "post 40 x 15 x 96.86 at the pad azimuth (176 / 4 / 296), top z_S 1232.39",
-                     "2 x D11 through the block along t at s 295.5 / 327.5, z_S 1125.53 (M10 x 130 through the column, head in the D18 pocket at t 80, nut on the far flank)",
+                     "2 x D11 through the block along t at s 290 / 317.5, z_S 1125.53 (M10 x 130 through the column, head in the D18 pocket at t 80, nut on the far flank)",
                      "post top 2 x M6 tapped (D5.0) 12 deep for the pad",
                      "post 40 x 15 on the bar, one piece (cut from plate, no weld)"]})
     L.export_part("descent_pad", [(f"descent_pad_{x}", build_pad(p, x)) for x in "abc"], {

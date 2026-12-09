@@ -5,25 +5,29 @@
  "moves": true,
  "seats": {
   "head_topbracket_a_0": [
-   "top_bracket_a"
+   "top_bracket_a",
+   "carriage_a"
   ],
   "head_botbracket_a_0": [
    "bottom_bracket_a"
   ],
   "head_topbracket_a_1": [
-   "top_bracket_a"
+   "top_bracket_a",
+   "carriage_a"
   ],
   "head_botbracket_a_1": [
    "bottom_bracket_a"
   ],
   "head_topbracket_a_2": [
-   "top_bracket_a"
+   "top_bracket_a",
+   "carriage_a"
   ],
   "head_botbracket_a_2": [
    "bottom_bracket_a"
   ],
   "head_topbracket_a_3": [
-   "top_bracket_a"
+   "top_bracket_a",
+   "carriage_a"
   ],
   "head_botbracket_a_3": [
    "bottom_bracket_a"
@@ -78,25 +82,29 @@
    "roller_stud_a"
   ],
   "head_topbracket_b_0": [
-   "top_bracket_b"
+   "top_bracket_b",
+   "carriage_b"
   ],
   "head_botbracket_b_0": [
    "bottom_bracket_b"
   ],
   "head_topbracket_b_1": [
-   "top_bracket_b"
+   "top_bracket_b",
+   "carriage_b"
   ],
   "head_botbracket_b_1": [
    "bottom_bracket_b"
   ],
   "head_topbracket_b_2": [
-   "top_bracket_b"
+   "top_bracket_b",
+   "carriage_b"
   ],
   "head_botbracket_b_2": [
    "bottom_bracket_b"
   ],
   "head_topbracket_b_3": [
-   "top_bracket_b"
+   "top_bracket_b",
+   "carriage_b"
   ],
   "head_botbracket_b_3": [
    "bottom_bracket_b"
@@ -151,25 +159,29 @@
    "roller_stud_b"
   ],
   "head_topbracket_c_0": [
-   "top_bracket_c"
+   "top_bracket_c",
+   "carriage_c"
   ],
   "head_botbracket_c_0": [
    "bottom_bracket_c"
   ],
   "head_topbracket_c_1": [
-   "top_bracket_c"
+   "top_bracket_c",
+   "carriage_c"
   ],
   "head_botbracket_c_1": [
    "bottom_bracket_c"
   ],
   "head_topbracket_c_2": [
-   "top_bracket_c"
+   "top_bracket_c",
+   "carriage_c"
   ],
   "head_botbracket_c_2": [
    "bottom_bracket_c"
   ],
   "head_topbracket_c_3": [
-   "top_bracket_c"
+   "top_bracket_c",
+   "carriage_c"
   ],
   "head_botbracket_c_3": [
    "bottom_bracket_c"
@@ -656,10 +668,10 @@
    "bbox": [
     -90.288,
     35.66,
-    1014.39,
+    1013.39,
     -69.408,
     56.54,
-    1021.39
+    1020.39
    ]
   },
   {
@@ -992,10 +1004,10 @@
    "bbox": [
     69.408,
     35.66,
-    1014.39,
+    1013.39,
     90.288,
     56.54,
-    1021.39
+    1020.39
    ]
   },
   {
@@ -1328,10 +1340,10 @@
    "bbox": [
     -10.44,
     -102.64,
-    1014.39,
+    1013.39,
     10.44,
     -81.76,
-    1021.39
+    1020.39
    ]
   },
   {

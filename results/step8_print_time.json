@@ -1,0 +1,131 @@
+{
+ "rate_cm3_per_h": 20.0,
+ "line_w_mm": 0.45,
+ "groups": {
+  "bottom_bracket": {
+   "count": 3,
+   "solid_cm3": 383.8,
+   "extruded_cm3": 217.4,
+   "walls": 3,
+   "infill": 0.15,
+   "zone": 20.0,
+   "why": "8 insert collars in the arm, flange pull-through plate zone",
+   "fraction": 0.567,
+   "machine_h": 10.9
+  },
+  "collet": {
+   "count": 7,
+   "solid_cm3": 5297.7,
+   "extruded_cm3": 1280.2,
+   "walls": 2,
+   "infill": 0.08,
+   "zone": 0.0,
+   "why": "12 slit fingers: contact pressure 0.1 MPa (collet_length case); key bearing zone solid in the shell",
+   "fraction": 0.242,
+   "machine_h": 64.0
+  },
+  "foot_saddle": {
+   "count": 3,
+   "solid_cm3": 2334.0,
+   "extruded_cm3": 1181.7,
+   "walls": 4,
+   "infill": 0.2,
+   "zone": 70.0,
+   "why": "12 M6 washer faces (D22 x 14) and the rib roots; ratings use skin only (4 x 0.45 per face)",
+   "fraction": 0.506,
+   "machine_h": 59.1
+  },
+  "holder": {
+   "count": 1,
+   "solid_cm3": 1618.4,
+   "extruded_cm3": 371.2,
+   "walls": 3,
+   "infill": 0.08,
+   "zone": 0.0,
+   "why": "cone and thread surfaces in the shell",
+   "fraction": 0.229,
+   "machine_h": 18.6
+  },
+  "link_socket": {
+   "count": 6,
+   "solid_cm3": 968.9,
+   "extruded_cm3": 351.8,
+   "walls": 3,
+   "infill": 0.1,
+   "zone": 12.0,
+   "why": "insert collars (4 x D14 x 12) and the bore walls",
+   "fraction": 0.363,
+   "machine_h": 17.6
+  },
+  "stand_receiver": {
+   "count": 1,
+   "solid_cm3": 1204.9,
+   "extruded_cm3": 464.0,
+   "walls": 3,
+   "infill": 0.1,
+   "zone": 0.0,
+   "why": "N5 path stand_path_n5 SF 3.78 is arithmetic on the shell area (not on infill)",
+   "fraction": 0.385,
+   "machine_h": 23.2
+  },
+  "t_joint": {
+   "count": 2,
+   "solid_cm3": 573.1,
+   "extruded_cm3": 287.8,
+   "walls": 3,
+   "infill": 0.1,
+   "zone": 70.0,
+   "why": "12 M6 washer faces on the legs",
+   "fraction": 0.502,
+   "machine_h": 14.4
+  },
+  "tie_seg": {
+   "count": 9,
+   "solid_cm3": 1097.3,
+   "extruded_cm3": 540.1,
+   "walls": 3,
+   "infill": 0.05,
+   "zone": 25.0,
+   "why": "two half-laps 30 x 57 x 6 at 100 percent (M5 bearing in the 6 mm tongue)",
+   "fraction": 0.492,
+   "machine_h": 27.0
+  },
+  "top_bracket": {
+   "count": 3,
+   "solid_cm3": 357.0,
+   "extruded_cm3": 212.8,
+   "walls": 3,
+   "infill": 0.15,
+   "zone": 25.0,
+   "why": "4 insert collars, flange bolt zone",
+   "fraction": 0.596,
+   "machine_h": 10.6
+  },
+  "tower": {
+   "count": 3,
+   "solid_cm3": 3638.7,
+   "extruded_cm3": 783.0,
+   "walls": 3,
+   "infill": 0.05,
+   "zone": 55.0,
+   "why": "collars D14 x 12 round 12 rail inserts, 4 cap inserts, the rod nut pocket, 2 T-nut bolts",
+   "fraction": 0.215,
+   "machine_h": 39.2
+  },
+  "wingnut": {
+   "count": 1,
+   "solid_cm3": 385.3,
+   "extruded_cm3": 189.4,
+   "walls": 3,
+   "infill": 0.1,
+   "zone": 0.0,
+   "why": "thread and wings in the shell",
+   "fraction": 0.492,
+   "machine_h": 9.5
+  }
+ },
+ "total_machine_h": 294.1,
+ "total_machine_h_one_collet_size": 239.2,
+ "solid_total_cm3": 17859.1,
+ "extruded_total_cm3": 5879.4
+}
