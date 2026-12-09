@@ -54,7 +54,8 @@ def ratings_86(p, g, out):
     el = {"arm bar bending at s 240 (40 x 20, lever %.1f, S235 ASSUMED %.0f MPa)" % (lev, STEEL_YIELD): STEEL_YIELD * z_arm / lev,
           "post 40 x 15 compression": STEEL_YIELD * 600.0, "pad 40 x 15 bearing on the post": STEEL_YIELD * 600.0}
     _put(out, "descent_pad_post_arm", N5, "N", el, "N5 on one pad at s %.2f, t %.2f; one plate, no weld" % (pad_s, pad_t), "R2-10, R2-16a, R2-16d")
-    # ---- cleat: 2 x M10 8.8 along t through the column, pitch 20 in s, same z; block 20 thick
+    # ---- cleat: 2 x M8 10.9 (D9) along t through the column ribs at s 286.5 / 316.5, same z; block 20 thick (Step 8.6.4)
+    AS_C, FY_C, D_C = 36.6, 900.0, g("descent.cleat_bolts")[2]                  # ISO 898-1 class 10.9 yield 900 MPa, M8 stress area 36.6
     mc = g("descent.cleat_moment")
     bs = g("descent.cleat_bolt_s")
     pitch = abs(bs[1] - bs[0])
@@ -64,17 +65,17 @@ def ratings_86(p, g, out):
     v = math.hypot(N5 / 2.0, m_t * 1000.0 / pitch)                # worst bolt shear: direct + couple on the 20 pitch
     tt = m_s * 1000.0 / 10.0 / 2.0                                # tension per bolt
     def util(k):
-        return math.hypot(k * v / (0.6 * BOLT88_FY * M10_AS), k * tt / (0.9 * BOLT88_FY * M10_AS))
+        return math.hypot(k * v / (0.6 * FY_C * AS_C), k * tt / (0.9 * FY_C * AS_C))
     k_b = 1.0 / util(1.0)
-    k_brg = (20.0 * 11.0 * STEEL_YIELD * 1.5) / v        # bearing in the 20 plate (S235 x 1.5)
-    k_slip = 2 * 0.2 * 0.7 * 640.0 * M10_AS / (2 * v)                         # friction grip 0.7 proof, mu 0.2 ASSUMED, resisting shear couple
-    el = {"M10 8.8 shear + tension interaction (worst bolt V %.0f N, T %.0f N)" % (v, tt): k_b * N5,
-          "plate bearing 20 x D11 (worst bolt)": k_brg * N5}
+    k_brg = (20.0 * D_C * STEEL_YIELD * 1.5) / v        # bearing in the 20 plate (S235 x 1.5)
+    k_slip = 2 * 0.2 * 0.7 * 0.9 * FY_C * AS_C / (2 * v)                         # friction grip 0.7 proof, mu 0.2 ASSUMED, resisting shear couple
+    el = {"M8 10.9 shear + tension interaction (worst bolt V %.0f N, T %.0f N)" % (v, tt): k_b * N5,
+          "plate bearing 20 x D%.0f (worst bolt)" % D_C: k_brg * N5}
     k = min(k_b, k_brg)
     out["descent_cleat_joint"] = {"load": mc, "capacity": round(mc * k, 1), "unit": "N m", "sf": round(k, 3),
                                   "basis": "N5 on the pad: %.1f N m in the s-z plane (bolt pair on pitch %.0f in s: couple %.0f N in z) and %.1f N m out of plane; worst bolt shear %.0f N "
-                                           "(direct %.0f), tension %.0f N (pivot on the lower block edge, lever 10); M10 8.8 As %.0f mm2; governing: %s; elements (N): %s; friction "
-                                           "grip alone (mu 0.2 ASSUMED, 0.7 proof) reaches %.0f percent of the shear" % (m_t, pitch, m_t * 1000.0 / pitch, m_s, v, N5 / 2.0, tt, M10_AS,
+                                           "(direct %.0f), tension %.0f N (pivot on the lower block edge, lever 10); M8 10.9 As %.1f mm2; governing: %s; elements (N): %s; friction "
+                                           "grip alone (mu 0.2 ASSUMED, 0.7 proof) reaches %.0f percent of the shear" % (m_t, pitch, m_t * 1000.0 / pitch, m_s, v, N5 / 2.0, tt, AS_C,
                                            min(el, key=el.get), {a: round(b, 0) for a, b in el.items()}, 100.0 * k_slip),
                                   "closes": "R2-16a, I-7"}
     # ---- foot saddle (column_foot): ribbed socket printed on its across-bar side, N5 axial credit (Step 8.6.4)

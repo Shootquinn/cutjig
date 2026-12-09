@@ -25,7 +25,7 @@ def dims(p):
     D = g("jig.datum_a_above_floor")
     rj = g("jackscrew.pitch_radius")
     an = q["anchor_a"]["bbox"]
-    return {"D": D, "rj": rj, "q": q, "an_z": (an[2], an[5]), "brg_od": g("jackscrew.anchor_bearing_od"), "brg_w": g("jackscrew.anchor_bearing_width"),
+    return {"pdz": L.park_dz(p), "D": D, "rj": rj, "q": q, "an_z": (an[2], an[5]), "brg_od": g("jackscrew.anchor_bearing_od"), "brg_w": g("jackscrew.anchor_bearing_width"),
             "sh_bore": g("jackscrew.anchor_shoulder_bore"), "cv_bore": g("jackscrew.anchor_cover_bore"), "aw": g("jackscrew.anchor_block_width"),
             "al": g("jackscrew.anchor_block_length"), "lock_t": g("jackscrew.locknut_thickness"), "m3": g("liftmotor.bolt_pattern"),
             "cb_s": g("loadcell.carrier_bolt_s"), "cb_z": [z + D for z in g("loadcell.carrier_bolt_z")], "cb_drill": g("loadcell.carrier_bolt_drill"),
@@ -104,11 +104,11 @@ def build_seat(p, x):
 
 
 def build_top_guide(p, x):
-    """Guide cap on the tower head (Step 8.6.3): s 180 to 281 (suite W3: Quinn's guide and bracket boxes grown by the column shift), z_S 1897.39 (stop face) to 1944.55."""
+    """Guide cap on the tower head (Step 8.6.3): s 180 to 281 (suite W3: Quinn's guide and bracket boxes grown by the column shift), z_S 1902.55 (stop face) to 1949.71."""
     g = lambda k: L.G(p, k)
     d = dims(p)
     rj = d["rj"]
-    gz1 = d["q"]["guide_a"]["bbox"][5]                                # 1944.55
+    gz1 = d["q"]["guide_a"]["bbox"][5] + d["pdz"]                     # 1944.55 + 5.16 (Design Note 63 (h))
     sz0 = g("top_guide.stop_face_z") + d["D"]                         # 1897.39: stop face = declared nut top at top_stop (O3)
     zb = g("jackscrew.guide_bearing_z") + d["D"]                      # 1929.55
     bw, bod = g("jackscrew.guide_bearing_width"), g("jackscrew.guide_bearing_od")
@@ -127,7 +127,7 @@ def build_top_guide(p, x):
         for t in (-TC.CAP_T, TC.CAP_T):
             tools.append(C.zcyl(s, t, cb[1] / 2, sz0 - 1, gz1 + 1))
     for s in (191.0, 202.0):                    # 2 x M2.5 tapped (D2.1) 8 deep into the switch face for the switch on 8.3 standoffs
-        tools.append(C.tcyl(sw * (20.8 - 8.0), sw * (20.8 + 1.0), s, 1908.0, 2.1 / 2))
+        tools.append(C.tcyl(sw * (20.8 - 8.0), sw * (20.8 + 1.0), s, 1908.0 + d["pdz"], 2.1 / 2))
     return C.solid(env_clip(C.place(C.cut(blk, tools), x), x, d["q"], g("frame_upper.radius") - 290.0))
 
 
@@ -148,7 +148,7 @@ def post_pts(x):
 
 
 def build_descent_arm(p, x):
-    """One 20 thick plate (saw, drill press, file): arm bar from the post, tie, and the block on the column side face with 2 x M10 through-bolts (Step 8.6.3)."""
+    """One 20 thick plate (saw, drill press, file): arm bar from the post, tie, and the block on the column side face with 2 x M8 10.9 through-bolts on the solid ribs (Step 8.6.4)."""
     g = lambda k: L.G(p, k)
     d = dims(p)
     sa = C.SIDE_ARM[x]
@@ -159,7 +159,7 @@ def build_descent_arm(p, x):
     R = g("frame_upper.radius")
     cb = g("descent.cleat_bolts")
     s_end = R + ARM_END                                              # s 330: suite W3 envelope (Quinn's arm box s 310 grown by R 311 - 290 = 21, less 1)
-    s_blk = min(cb_s for cb_s in g("descent.cleat_bolt_s")) - 13.0   # 13 edge (1.2 x D11) behind the first bolt
+    s_blk = min(cb_s for cb_s in g("descent.cleat_bolt_s")) - 11.0   # 11 edge (1.2 x D9) behind the first bolt
     bar = C.tbox(173.76, 272.0, sa, 70.96, 110.96, z0, z1)
     tie = C.tbox(263.0, s_end, sa, 62.0, 108.0, z0, z1)
     block = C.fuse([C.tbox(288.0, s_end, sa, 30.0, 62.5, z0, z1),
@@ -168,7 +168,7 @@ def build_descent_arm(p, x):
     body = C.fuse([bar, tie, block, post])
     zb = [zz + d["D"] for zz in g("descent.cleat_bolt_z")]
     tools = [C.tcyl(sa * 29.0, sa * 81.0, s, z, cb[2] / 2) for s, z in zip(g("descent.cleat_bolt_s"), zb)]
-    tools += [C.tcyl(sa * 80.0, sa * 112.0, s, z, 18.0 / 2) for s, z in zip(g("descent.cleat_bolt_s"), zb)]      # D18 head pocket from the outer face (M10 head and a long key)
+    tools += [C.tcyl(sa * 80.0, sa * 112.0, s, z, 18.0 / 2) for s, z in zip(g("descent.cleat_bolt_s"), zb)]      # D18 head pocket from the outer face (M8 head)
     for (s, t) in pad_bolt_pts(x):
         tools.append(C.zcyl(s, t, 5.0 / 2, zp1 - 12.0, zp1 + 1))     # M6 tapped 12 in the post top
     return C.solid(C.place(C.cut(body, tools), x))
@@ -200,7 +200,7 @@ def build_screw(p, x):
     z_end = q["screw_end_a"]["bbox"][2]          # 1112.99
     zt = z_end + d["bar"]                         # 1944.55
     an0, an1 = d["an_z"]
-    gz0 = q["guide_a"]["bbox"][2]
+    gz0 = q["guide_a"]["bbox"][2] + d["pdz"]
     segs = [(d["end_d"], z_end, an0), (d["jd"], an0, an1), (d["nom"], an1, gz0), (d["jd"], gz0, zt)]
     sh = C.fuse([C.zcyl(d["rj"], 0, dd / 2, a, b) for dd, a, b in segs])
     return C.solid(C.place(sh, x))
@@ -254,15 +254,15 @@ def export(p=None):
                      "2 x D6.6 in the shelf at s 308 / 295 on the cell centre (cell fixed end, M6 from below)"]})
     L.export_part("top_guide", [(f"top_guide_{x}", build_top_guide(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "machined 6061", "material": "aluminium",
-        "features": ["guide cap on the tower head, s 180 to 281, z_S 1897.39 to 1944.55; |t| 25 at the screw, 30 over the head",
+        "features": ["guide cap on the tower head, s 180 to 281, z_S 1902.55 to 1949.71; |t| 25 at the screw, 30 over the head",
                      "6000-2RS seat D26 x 8, mid-plane z_S 1929.55; D28 relief above; D18 through below",
-                     "underside is the stop face z_S 1897.39 (top_guide.stop_face_z): the Dold EBFM14x3 body top lands on it at top_stop",
+                     "underside is the stop face z_S 1902.55 (top_guide.stop_face_z): the Dold EBFM14x3 body top lands on it at top_stop",
                      "4 x D6.6 M6 clearance at s 255 / 276, t +-15 into the tower head inserts", "2 x M2.5 tapped for the home switch on 8.3 standoffs; trip on the top-bracket washer plate"]})
     L.export_part("descent_arm", [(f"descent_arm_{x}", build_descent_arm(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "steel plate 20, sawn and drilled, bolted to the column", "material": "steel",
-        "features": ["one 20 thick plate: bar |t| 70.96 to 110.96 from s 173.76 to 272, block |t| 30 to 62.5 at s 288 to 330 on the column side face, relieved to |t| 33 over s 277 to 288 (10.5 to the stabilizer rail), tie |t| 62 to 108 from s 263 to 330; D18 head pockets from t 112 to 80",
+        "features": ["one 20 thick plate: bar |t| 70.96 to 110.96 from s 173.76 to 272, block |t| 30 to 62.5 at s 288 to 330 on the column side face, relieved to |t| 33 over s 275.5 to 288 (10.5 to the stabilizer rail), tie |t| 62 to 108 from s 263 to 330; D18 head pockets from t 112 to 80",
                      "post 40 x 15 x 96.86 at the pad azimuth (176 / 4 / 296), top z_S 1232.39",
-                     "2 x D11 through the block along t at s 290 / 317.5, z_S 1125.53 (M10 x 130 through the column, head in the D18 pocket at t 80, nut on the far flank)",
+                     "2 x D9 through the block along t at s 286.5 / 316.5, z_S 1125.53 (M8 10.9 through the column ribs, head in the D18 pocket at t 80, nut on the far flank)",
                      "post top 2 x M6 tapped (D5.0) 12 deep for the pad",
                      "post 40 x 15 on the bar, one piece (cut from plate, no weld)"]})
     L.export_part("descent_pad", [(f"descent_pad_{x}", build_pad(p, x)) for x in "abc"], {
@@ -270,7 +270,7 @@ def export(p=None):
         "features": ["40 x 15 x 12, top face z_S 1244.39", "2 x D6.6 (M6 into the post), counterbored D11 x 6.5: heads 0.5 below the contact face", "shims from descent.shim_set under the pad, faces coplanar to 0.05"]})
     L.export_part("jackscrew", [(f"jackscrew_{x}", build_screw(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "bought Tr14x3 bar, ends turned", "material": "steel",
-        "features": ["bar 831.56: D8 x 11 into the coupling, D10 journal through the anchor pair (locknut M10x0.75), Tr14x3 drawn as its D14 major "
+        "features": ["bar 836.72: D8 x 11 into the coupling, D10 journal through the anchor pair (locknut M10x0.75), Tr14x3 drawn as its D14 major "
                      "cylinder to the guide, D10 top journal 30 through the 6000-2RS"]})
     L.export_part("liftmotor", [(f"liftmotor_{x}", build_motor(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "bought NEMA 17 (frame DECLARED, body length open)", "material": "bought",

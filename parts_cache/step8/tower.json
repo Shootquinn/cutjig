@@ -8,8 +8,8 @@
   "tower_c": []
  },
  "features": [
-  "upright, skirt bottom z_S 1597.39 to the stop face 1897.39 = 300.00 tall",
-  "U skirt 23.66 deep, walls 14, open inboard; 2 x M6 through the outer wall into T-nuts in the outboard slots",
+  "upright, skirt bottom z_S 1602.55 to the stop face 1902.55 = 300.00 tall",
+  "U skirt 18.5 deep, walls 14, open inboard; 2 x M6 through the outer wall into T-nuts in the outboard slots",
   "body 60 x 60, inboard face flush with the column face; 8 x D5.6 M4 heat-set inserts for the two rails above the column top",
   "head to s 240 for the guide cap, 4 x D8.0 M6 inserts; M8 tie-down rod bore D9.0 from the column centre bore to a nut pocket under the cap",
   "tie-ring wings |t| 44 to 80, top half relieved over 30 for the arc tongues, one M5 insert per wing"
@@ -21,42 +21,42 @@
    "id": "tower_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1212912.852,
+   "volume_mm3": 1193967.307,
    "bbox": [
     -335.315,
     71.218,
-    1597.39,
+    1602.55,
     -192.846,
     239.782,
-    1897.39
+    1902.55
    ]
   },
   {
    "id": "tower_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1212912.852,
+   "volume_mm3": 1193967.307,
    "bbox": [
     192.846,
     71.218,
-    1597.39,
+    1602.55,
     335.315,
     239.782,
-    1897.39
+    1902.55
    ]
   },
   {
    "id": "tower_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1212912.852,
+   "volume_mm3": 1193967.307,
    "bbox": [
     -80.0,
     -355.0,
-    1597.39,
+    1602.55,
     80.0,
     -240.0,
-    1897.39
+    1902.55
    ]
   }
  ]

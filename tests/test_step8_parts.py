@@ -236,12 +236,12 @@ PARTS = [
          holes=[None,   # 0 RETIRED: rail M4 tapped, upper run (ruling 17: rails sit on drop-in T-nuts, the column carries no rail holes)
                 None,   # 1 RETIRED: rail M4 tapped, lower run (ruling 4, 17)
                 dict(name="load-cell seat 2 x M8, near wall", d=lambda p: K("loadcell.hole_near", p), count=lambda p: 2,
-                     zone="loadcell_seat_leg_{x}", mate="loadcell_seat_{x}", ride=True),
+                     zone="loadcell_seat_leg_{x}", mate="loadcell_seat_{x}", ride=True, near_wall=True),
                 None,   # 3 RETIRED: foot plate 8 x M8 (steel foot plates void, DN 63 (c), (f))
                 None,   # 4 RETIRED: foot gusset l (gussets void, DN 63 (c))
                 None,   # 5 RETIRED: foot gusset r
                 dict(name="descent cleat through-bolts, near wall", d=lambda p: N("descent.cleat_bolts", p)[1],
-                     count=lambda p: N("descent.cleat_bolts", p)[0], zone=lambda x: qd("descent_arm", x), mate="descent_arm_{x}", ride=True),
+                     count=lambda p: N("descent.cleat_bolts", p)[0], zone=lambda x: qd("descent_arm", x), mate="descent_arm_{x}", ride=True, near_wall=True),
                 None]),  # 7 RETIRED: top guide through-bolts (the guide sits on the tower, DN 63 (a))
     dict(id="tower", step="8.6.2", module="tower", make="printed CF-PC, one per column (DN 63 (a), (e))", inst=per("tower_{x}"), layout=None,
          clear=col(["drill_ring", "screw_{x}"]), printed="tower.print_orientation",
@@ -304,7 +304,7 @@ PARTS = [
                 dict(name="PVC link sockets, 4 x M5 clearance per position", d=lambda p: N("link.socket_bolts", p)[1],
                      count=lambda p: len(LINK_AZ) * N("link.socket_bolts", p)[0], mate=[f"link_socket_{a}_bot" for a in LINK_AZ])]),
     dict(id="roller_carrier", step="8.6", module="stabilizer", make="machined steel", inst=per("roller_carrier_{x}"),
-         layout=col(["roller_carrier_{x}"]), clear=[[], [], []], place=[("stud_r", lambda p: K("stabilizer.stud_r", p), 0.2, "eq")]),
+         layout=col(["roller_carrier_{x}"]), env_top_grow=1.0, clear=[[], [], []], place=[("stud_r", lambda p: K("stabilizer.stud_r", p), 0.2, "eq")]),
     dict(id="anchor_block", step="8.6", module="lift_stack", make="machined 6061 block and cover (build meta, 8.6.3 rebuild)",
          inst=per("anchor_block_{x}") + per("anchor_cover_{x}"), machined="aluminium",
          layout=col(["anchor_{x}"]) * 2,
@@ -448,7 +448,15 @@ def keepout_ids(x):
 @functools.lru_cache(maxsize=None)
 def quinn(pose="start"):
     d = json.loads(H.require(QUINN / f"solids_{pose}.json").read_text(encoding="utf-8"))
-    return {s["id"]: s for s in d["solids"]}
+    out = {s["id"]: s for s in d["solids"]}
+    da = out.get("descent_arm")
+    if da and da.get("col_box", {}).get("col") != "a":      # T-123: Quinn's solids_*.json writes descent_arm (column a) as column c, theta 270; corrected here, research/quinn/ untouched
+        out["descent_arm"] = dict(da, col_box=DESCENT_ARM_A_COL_BOX)
+    return out
+
+
+# descent_arm_b mirrored across the y axis (column a is at 150 deg, b at 30 deg): same s, t sign flipped (T-123)
+DESCENT_ARM_A_COL_BOX = {"col": "a", "theta": 150, "s": [173.7588, 310.0], "t": [30.0, 110.9620]}
 
 
 def part_entries(row):
@@ -550,6 +558,40 @@ def zone_filter(holes, zone, grow=ZONE_GROW, axes="xyz", dr=0.0):
             ok = ok and bb[2] - grow <= z <= bb[5] + grow
         if ok:
             out.append(h)
+    return out
+
+
+def near_wall_filter(holes, zone, half, grow=ZONE_GROW, dr=0.0):
+    """T-124: holes of a column's near-wall bolt on the side of the mating Quinn solid. Column frame (s, t) from the solid's col_box; the built 30-6060
+    column is `half` wide each side of its axis, a through hole shows as one merged cylinder span per side, so the near-wall span centre lies at
+    0 < sign * t <= half (the far-wall span has the other sign). s runs over the Quinn s range grown by `grow` and the ride shift dr; z over the bbox grown by `grow`."""
+    cb, bb = zone["col_box"], zone["bbox"]
+    th = math.radians(cb["theta"])
+    s0, s1 = sorted(cb["s"])
+    sign = 1.0 if sum(cb["t"]) > 0 else -1.0
+    out = []
+    for h in holes:
+        x, y, z = h["c"]
+        s, t = x * math.cos(th) + y * math.sin(th), -x * math.sin(th) + y * math.cos(th)
+        if s0 - grow <= s <= s1 + dr + grow and 0.0 < sign * t <= half and bb[2] - grow <= z <= bb[5] + grow:
+            out.append((round(s, 1), round(z, 1), abs(t), h))
+    best = {}
+    for s_, z_, at, h in out:                              # a bolt through a slotted face is several spans (lip, web) on one axis: one hole per bolt, the outermost span
+        if (s_, z_) not in best or at > best[(s_, z_)][0]:
+            best[(s_, z_)] = (at, h)
+    return [h for _, h in best.values()]
+
+
+def slot_clear_errors(name, holes, d, s_face, slot_open, slot_offset):
+    """T-124: a near-wall bolt must pass through solid profile material: its edge clears both T-slot openings of the face (each `slot_open` wide,
+    centred `slot_offset` either side of the face centre s_face; 30-6060 has two slots per face)."""
+    out = []
+    for h in holes:
+        if abs(h["d"] - d) > D_TOL:
+            continue
+        gap = min(abs(h["s"] - (s_face + sg * slot_offset)) for sg in (-1, 1)) - h["d"] / 2 - slot_open / 2
+        if gap < -1e-6:
+            out.append(f"{name}: hole D{h['d']} at s {h['s']:.2f} cuts the T-slot opening (edge to opening edge {gap:.2f}, needs >= 0)")
     return out
 
 
@@ -714,6 +756,9 @@ def test_W3_envelope_within_layout(pid):
         else:
             r, z0, z1 = row["env"](p)
             env = [-r, -r, z0, r, r, z1]
+        if row.get("env_top_grow"):      # T-122: KRE32 collar bore 11 is DECLARED catalog data and wins over Quinn's envelope top; clash pairs still judge the neighbours
+            env = list(env)
+            env[5] += row["env_top_grow"]
         errs += envelope_errors(f"part {pid}/{i}{motor_note(row)}", e["bbox"], env)
     fail_first(errs)
 
@@ -735,7 +780,10 @@ def test_W4_hole_callouts(pid, k):
         for label, zone, mates in hole_groups(row, spec, i):
             name = f"part {pid}/{i} {spec['name']}{label}"
             holes = e.get("holes", [])
-            if zone:
+            near = bool(zone) and spec.get("near_wall")
+            if near:
+                holes = near_wall_filter(holes, q[zone], K("profile.width", p) / 2.0, dr=ride_dr(p) if spec.get("ride") else 0.0)
+            elif zone:
                 holes = zone_filter(holes, q[zone], axes=spec.get("zone_axes", "xyz"), dr=ride_dr(p) if spec.get("ride") else 0.0)
             d = spec["d"](p)
             pitch = spec.get("pitch")
@@ -745,6 +793,10 @@ def test_W4_hole_callouts(pid, k):
             x = label[-1] if label else (suffix(i) if len(row["inst"]) > 1 else None)
             pts = spec["points"](x, p) if callable(spec.get("points")) else (K(tfill(spec["points"], x), p) if spec.get("points") else None)
             errs += pattern_errors(name, holes, d, spec["count"](p), pitch, rad, pts)
+            if near:
+                th = math.radians(q[zone]["col_box"]["theta"])
+                sh = [dict(h, s=h["c"][0] * math.cos(th) + h["c"][1] * math.sin(th)) for h in holes]
+                errs += slot_clear_errors(name, sh, d, K("frame_upper.radius", p), K("profile.slot_opening", p), K("profile.slot_offset", p))
             mate_holes = []
             for m in mates:
                 if not probe_all.get(m):
@@ -1540,3 +1592,24 @@ def test_Z_clear_lists_name_no_superseded_quinn_solid_and_instances_match_params
     assert len(BY_ID["rail"]["inst"]) == K("guide.rail_count", p) and len(BY_ID["link_pipe"]["inst"]) == len(LINK_AZ) * K("link.pipe_count", p)
     fail_first(bad)
     assert [o for o in ("rail_a", "carriage_b", "top_tie_plate") if o in SUPERSEDED_Q] == ["rail_a", "carriage_b", "top_tie_plate"]    # the filter fires
+
+
+@H.label("discriminator", 8)
+def test_control_near_wall_zone_takes_the_built_column_wall_and_clears_the_slot():
+    """T-124 planted-bad control. Column a (theta 150), seat leg on the +t side. Near-wall span centre at t +19.58 (built column, MEASURED), far-wall at -19.58."""
+    th = math.radians(150.0)
+    def at(s_, t_, z=1000.0, d=9.0):
+        return {"d": d, "c": [s_ * math.cos(th) - t_ * math.sin(th), s_ * math.sin(th) + t_ * math.cos(th), z]}
+    zone = {"bbox": [-400.0, 0.0, 970.0, 0.0, 200.0, 1040.0], "col_box": {"col": "a", "theta": 150, "s": [264.0, 288.0], "t": [30.0, 50.0]}}
+    near, far, off_z = at(305.0, 19.58), at(305.0, -19.58), at(305.0, 19.58, z=1500.0)
+    assert near_wall_filter([near, far, off_z], zone, 30.0, dr=21.0) == [near]            # far wall and a hole off the z band drop
+    assert zone_filter([near, far], zone, dr=21.0) == []                                  # the old Quinn-t zone loses the near wall (the planted bad case)
+    bad_s = dict(near, s=296.0)                                                           # on the slot centre line (face 311, offset 15)
+    good_s = dict(near, s=311.0)                                                          # on the rib between the two slots
+    assert slot_clear_errors("x", [bad_s], 9.0, 311.0, 8.0, 15.0)
+    assert slot_clear_errors("x", [good_s], 9.0, 311.0, 8.0, 15.0) == []
+    assert slot_clear_errors("x", [dict(near, s=311.0 + 15 + 8.6)], 9.0, 311.0, 8.0, 15.0) == []   # D9 edge 0.1 clear of the opening edge
+    assert slot_clear_errors("x", [dict(near, s=311.0 + 15 + 8.0)], 9.0, 311.0, 8.0, 15.0)         # 0.5 mm into the opening
+    # descent_arm column a is column a, theta 150, t on the + side (data fault corrected in quinn(), T-123)
+    cb = quinn("start")["descent_arm"]["col_box"]
+    assert cb["col"] == "a" and cb["theta"] == 150 and min(cb["t"]) > 0

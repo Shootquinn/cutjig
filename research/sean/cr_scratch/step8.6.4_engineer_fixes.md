@@ -21,6 +21,9 @@
 | 7 | stand.floor_thickness 6 vs measured 14 | stand.floor_thickness 14 [Step 8.6.4] (the solid under the cavity, which the probe reads); the 6 mm slab above the cavity is new key stand.plinth_slab 6 so floor_top stays D + 28 (step8lib reads it) | W1 stand_receiver passes |
 | 8 | link socket hole count 24 / 36 vs 12 | link.socket_bolts[1] 5.5 to 5.8 (ISO 273 coarse); bracket holes stay D5.5; diameters differ by 0.3 > D_TOL 0.1 | W4 drill_ring-5, stabilizer_ring-2 pass |
 | 9 | M8 head overlaps | the overlaps were with the Quinn solids the build supersedes (descent_arm for a, receiver, carriage_x, frame_upper_x), not with built parts. step8_heads now lists them as seats of the heads that sit in them | M8 groups pass |
+| 5a | seat holes D14.2 | loadcell.hole_near 14.2 -> 9.0 (M8 clearance, ISO 273 medium; the 14.2 was tube-era); clamp_bolt_s 298.5 -> 311.0 (central rib s 300 to 322, 6.5 of wall each side); seat_leg_s [288, 309] -> [288, 320] so the M8 tap at 311 has leg around it (inside the seat and shelf envelope) | W4 column-2 passes |
+| 5b | cleat holes D11 at 290 / 317.5 on the slot openings | 2 x M8 10.9 D9 at s 286.5 (rib 281 to 292, wall 1.0 each side) and 316.5 (rib 300 to 322, wall 12 / 1.0); pitch 30.0; block start 275.5; heads D13 in the D18 pockets, nuts AF 13. M10 D11 fits no rib pair with wall (rib 22 wide holds one, the 11 wide ribs hold none). Re-rated: SF 2.157 (M8 10.9 shear + prying, worst bolt V 8355 N, T 5648 N, As 36.6, fy 900); 2 x M8 8.8 gives 1.41 and fails | W4 column-6 passes |
+| 5c | roller_carrier_c 2.8 inboard (s 79.2 vs 82.0) | the D26 boss around the stud at r 92.2 reached r 79.2; boss D26 -> D20 (r 82.2 to 102.2, inside the chevron edge r 82) | W3 roller_carrier passes |
 | P1 | params 874 "crush sleeve" | "spacer sleeve" | P22 |
 | P2 | params 876 key | top_guide.crush_sleeve renamed spacer_sleeve | P22 |
 | P3 | 11 overlay-only keys | written into params.yaml with value, unit, status from docs/sketches/proposed_params.yaml, source tagged [Step 8.6.4]: loadcell.hole_near, ring.thickness, stabilizer.ring_od, stabilizer.stud_r, jackscrew.pitch_radius (205, ruling 19), ring.position_above_tip, liftmotor.coupling_length, ring.mass, stabilizer.lateral_tip_load, ring.nut_float, guide.carriage_length; each checked against the build or the 12.4 solids | P7 keys |
@@ -53,12 +56,12 @@ Settings sanity: the printed ratings use the skin only (infill gives no credit) 
 
 ## 3 Ratings
 
-results/step8_ratings.json rerun (build_parts/step8_ratings.py). sf_min 2.0 (ASSUMED). Lowest SF: column_foot 2.142.
+results/step8_ratings.json rerun (build_parts/step8_ratings.py). sf_min 2.0 (ASSUMED). Lowest SF: column_foot 2.142 (cleat 2.157 after the M8 10.9 ribs layout).
 
 | Rating | Load | Capacity | SF | Governing |
 |---|---|---|---|---|
 | column_foot / foot_saddle_a (changed) | 285.7 N m | 612.1 N m | 2.14 | plate wing + 12 x 46.7 bar rib at the wing root, skins only (bolt-row couple 0.284 N m per N m); socket root section 861 N m (Z 23910 mm3, yield_xy x creep 36 MPa); wall panel strip across layers 621 N m; M6 bolts 3203; washers 1113 |
-| descent_cleat_joint (changed) | 266.7 N m | 594.4 N m | 2.23 | 2 x M10 8.8 shear + prying, pitch 27.5 in s, worst bolt V 9256 N |
+| descent_cleat_joint (changed) | 266.7 N m | 575.2 N m | 2.16 | 2 x M8 10.9 on ribs, pitch 30 in s, worst bolt V 8355 N, T 5648 N |
 | descent_pad_post_arm | 1852.9 N | 8591 N | 4.64 | unchanged |
 | top_guide_stall_up | 402.61 N | 1712 N | 4.25 | unchanged (cap root s 281 not touched by the clip) |
 | bottom_bracket_one_block | 100 N | 513 N | 5.13 | unchanged (insert pull-out, lever 49) |
@@ -69,22 +72,19 @@ results/step8_ratings.json rerun (build_parts/step8_ratings.py). sf_min 2.0 (ASS
 | collet_stack_L112 | 1193 N | 7764 N | 6.51 | unchanged |
 | stand_path_n5 / core_axial_n5 | 1852.9 N | 7001 / 8412 N | 3.78 / 4.54 | unchanged |
 
-Notes. The saddle rating has a new element the old one lacked: bending of the plate wing between the socket and the bolt rows (the old 14 mm walls and 165 plate were never checked there; the 8.6.3 plate at 165 x 14 solid gives about 1.3 on the same arithmetic, so the old saddle was not safer on that path). The panel strip check uses yield_z (across layers) as the worst case. Cleat pitch 27.5 is the smallest that keeps SF >= 2.0 and the bolts inside the arm envelope; slot-centre bolts (296 / 326, pitch 30, SF 2.27) need the block to s 339, 9 mm over the envelope. T-nut pull-out (PZRT M6) still has no vendor figure (worst bolt 767 N, needs 1534 N).
+Notes. The saddle rating has a new element the old one lacked: bending of the plate wing between the socket and the bolt rows (the old 14 mm walls and 165 plate were never checked there; the 8.6.3 plate at 165 x 14 solid gives about 1.3 on the same arithmetic, so the old saddle was not safer on that path). The panel strip check uses yield_z (across layers) as the worst case. Cleat bolts sit on the solid side-wall ribs (s 281 to 292 and 300 to 322; 330 to 341 lies outside the arm envelope). The block has one z row (arm 20 thick, Quinn z 1115.5 to 1135.5), so strength comes from class 10.9 and a 30 pitch. T-nut pull-out (PZRT M6) still has no vendor figure (worst bolt 767 N, needs 1534 N).
 
 ## 4 Runs
 
-Build: freecadcmd build_parts/step8_build.py, STEP8_BUILD_OK (85 s, MEASURED). Probe: 242 instances, PROBE_OK, 18.6 min, run after the last geometry change (params key moves in section 1 P3 do not touch geometry). frame_profiles.py rerun (results/frame_profiles.json was stale against the regenerated allocation; 2 members OK).
+Final run (after Design Note 63 (h), the seat, cleat and carrier fixes): STEP8_BUILD_OK 78.6 s, probe 242 instances PROBE_OK 18 min, run after the last geometry change; frame_profiles rerun earlier; bom_tools regenerated report_assumptions.md (772 keys). Suite: 448 collected, 439 passed, 9 failed (MEASURED). Earlier runs this step: 12 failed, then 5 failed.
 
-| Suite | Collected | Passed | Failed | Baseline (448 / 414 / 34) |
-|---|---|---|---|---|
-| test_step8_parts.py + test_params_bom.py | 447 | 443 | 4 | 447 / 414 / 34 base per SE; now 443 / 4 |
+Closed in this pass: W4 column-2, W4 column-6, W3 roller_carrier, P5, P7 (6 ids), P22 (2), P10 height-soft.
 
-Reds left (MEASURED):
-- W3 roller_carrier[a]: z top 1013.39 vs envelope 1012.39 (1.0 over). Layout conflict, open item 1.
-- W4 column-2 (seat 2 x M8, near wall D14.2): 0 holes against 2 in the zone; the D14.2 through-hole is one merged span (bore centre t 19.58 against zone t >= 25). Zone or hole-size defect, open item 2.
-- W4 column-6 (cleat through-bolts D11): 1 hole of 2 at column a, 0 at b and c; same merge (t 17 to 19.6). Also Quinn's descent_arm col_box has col c / theta 270 (data fault). Open item 2.
-- P10 working_stroke_per_core_class: upper.park_z 947.84 vs stop.start_z 953, Quinn (D-3), untouched.
-Closed since baseline: W2 descent_arm, W2 bottom_bracket, W3 descent_arm, W3 top_guide, W4 bottom_bracket-1, stabilizer_ring-1/-2, drill_ring-5, W1 stand_receiver, M8 head groups, P7 (6 ids), P22 (2 ids), P10 height-soft, P5 (after frame_profiles rerun).
+Reds left (all follow from the 5.16 raise and read frozen numbers or Quinn's solids; none is a geometry error in the built parts):
+- W3 top_guide, W3 jackscrew: z top 1949.71 against Quinn's envelope 1944.55 (the guide and screw moved up 5.16 with the park). Needs Quinn's solids_start guide_a at park 953 or the envelope grown 5.16.
+- O3 stop set nut lands first (a, b, c): the test adds Quinn's top_stop offset 130 to the ring; the ring now rides 135.16. Test constant.
+- P10 icd_frozen_keys, P18 changed_value[upper.park_z], P18 changed_value[upper.park_stroke]: frozen expectations 947.84 and 625.0 in tests/test_params_bom.py lines 365, 678, 679.
+- P10 working_stroke_per_core_class: asserts park_z > max(start_z); park 953.00 equals start_z max 953. Sean's ruling makes them equal; the assertion needs >=.
 
 ## 5 Renders
 
@@ -92,7 +92,7 @@ docs/renders/step8.6/ (14 PNGs; each title states view direction and up axis). O
 
 ## 6 Basement build table
 
-Printed share: 39 of 90 instances by count (43 percent, MEASURED from meta); 5879 cm3 extruded of 17859 cm3 solid (33 percent by extruded volume). Welds: none (DERIVED). Machine hours total 294.1 (one printer, all 7 collets).
+Printed share: 39 of 90 instances by count (43 percent, MEASURED from meta); 5879 cm3 extruded of 17859 cm3 solid (33 percent by extruded volume). Welds: none (DERIVED). Machine hours total 293.6 (one printer, all 7 collets; 238.7 with one collet size).
 
 | Part (count) | Process | Stock | Tools | Hands-on h (ASSUMED) | Machine h (ASSUMED) |
 |---|---|---|---|---|---|
@@ -112,17 +112,45 @@ Printed share: 39 of 90 instances by count (43 percent, MEASURED from meta); 587
 | drill_ring, stabilizer_ring (2) | cut, drill, tap | 6061 plate | jigsaw, drill press | 12 | 0 |
 | assembly and check | | | hand tools | 25 | 0 |
 
-Hands-on about 100 h (ASSUMED) against about 110 h of evenings and weekends in four weeks. Printer: 294.1 h is 12.3 days of continuous printing, leaving 15.7 days of the four weeks for reprints (ASSUMED 24 h per day).
+Hands-on about 100 h (ASSUMED) against about 110 h of evenings and weekends in four weeks. Printer: 293.6 h is 12.2 days of continuous printing, leaving 15.7 days of the four weeks for reprints (ASSUMED 24 h per day).
 
 ## 7 Open items
 
-1. Roller carrier top 1013.39 against envelope 1012.39 (W3): one ruling either way (envelope +1, or bore 10 and drop the M5 collar-width check). Owner: Quinn or Sean.
-2. Column-6 (cleat holes) and column-2 (seat holes): the near-wall zone rule (hole centre within the Quinn solid's t band) holds only when a bolt sits on a T-slot centre line. The suite also reads Quinn's descent_arm (column a) col_box as column c / theta 270 (data fault in solids_start.json), which cuts the allowed s to 318 for column a. Slot-centre bolts (296 / 326) would pass both zones for b and c and fail W3 by 9 mm. Needs the SE or Quinn to correct the zone or accept the envelope. The seat D14.2 through-hole is oversize for an M8 in a solid profile; D9 is enough.
-3. Printed margin: 5.9 h under the 300 cap; fallback list in section 2.
-4. P10 (upper.park_z 947.84 against stop.start_z 953) is Quinn's, untouched.
-5. Probe 18.6 min; suite 3.4 min.
-6. T-nut pull-out figure still absent.
+1. Roller carrier, column-2 and column-6 are closed (section 1, rows 5a to 5c; SE raised the carrier envelope by 1).
+2. Park raise leaves 9 reds, all on frozen numbers or Quinn's solids (section 4): Quinn regenerates guide and screw envelopes at park 953 or the SE grows them 5.16; four test constants change; P10 needs >= for park against start_z max.
+3. Printed margin: 6.4 h under the 300 cap (293.6 h); fallback list in section 2.
+4. Tower skirt is 18.5 deep: the column-top socket has 4.5 less seat than at 23.66; M6 T-nut bolts moved to mid-skirt. Watch the printed socket under the stall-up moment (tower_stall_up SF 5.46 was rated at 23.66).
+5. Cleat bolt wall on the ribs is 1.0 at three of four edges (ribs 11 and 22 wide).
+6. Probe 18 min; suite 3.3 min. T-nut pull-out figure still absent.
 
-## 8 Gameplan lines to change
+## 8 Stroke 625 to 630.16 cascade (Sean ruling, Design Note 63 (h), 2026-12-08; Quinn may veto)
+
+Raise upper park by 5.16 mm. capture_end (stop.height_z 322.84) and capture 500 hold; z_A unless stated; all DERIVED from the ruling.
+
+| Key | Old | New | Rule |
+|---|---|---|---|
+| upper.park_z | 947.84 | 953.00 | equals stop.start_z max 953 (class 2 start) |
+| upper.bore_feed | 30.0 | 24.84 | collar top 227.84 + core.length_install 750 - 953.00; core top 725.16 above the tip, 74.84 under the 800 bore ceiling; park >= collar top + 500 (727.84) holds; 0 <= feed holds. Core-in-bore rule passes |
+| guide.stroke, upper.park_stroke | 625.0 | 630.16 | park - capture_end 322.84 |
+| jackscrew.length | 820.56 | 825.72 | anchor_z 1042.94 + length = top_guide_z |
+| jackscrew.top_guide_z | 1863.5 | 1868.66 | |
+| jackscrew.guide_bearing_z | 1848.5 | 1853.66 | |
+| jackscrew.bar_length | 831.56 | 836.72 | screw end z_S 1112.99 to guide top 1949.71 |
+| jackscrew.hook_height_min | text | 1949.71 | follows the guide top |
+| top_guide.stop_face_z | 1816.34 | 1821.50 | z_S 1902.55 (nut top at top_stop, ring top 1891.55 + 11) |
+| top guide solid | z_S 1897.39 to 1944.55 | 1902.55 to 1949.71 | cap 47.16 unchanged; switch tap holes z 1908 -> 1913.16 |
+| tower.stop_face_height | 276.34 | 281.50 | column top z_S 1621.05 to the stop face |
+| tower.skirt, tower.height_total | 23.66 / 300 | 18.5 / 300 | skirt + body = 300 = printed.envelope_max still; skirt bottom z_S 1602.55 |
+| tower.margin | +23.66 | +18.50 | column top 1621.05 less 1602.55; fits |
+| tower skirt M6 bolts | 11.8 below the column top | 9.25 below | middle of the 18.5 skirt: 6.0 of wall above and below the D6.6 hole (was 3.4 below it at 11.8) |
+| guide.rail_z | [579.34, 1779.34] | [584.50, 1784.50] | rails z_S 665.55 to 1865.55, the lift block top at top_stop + 5 margin 5.0; stabilizer rail bottom margin at capture_end 11.3 -> 6.14 (>= 5); 4 holes above the column top as before |
+| tower.rail_overrun | 239.34 | 244.50 | rail top 1865.55 less column top 1621.05 |
+| jackscrew.anchor_z, thread_start_z, ring.position_above_tip, stop.start_z, stop.height_z, descent.arm_z, cleat bolt z | unchanged | | they sit at start or capture_end, which do not move |
+
+Run record. Heads: top_guide cap bolt heads, tower skirt heads and the screw are shifted with the stack (step8lib.park_dz, QUINN_PARK_Z 947.84 as the baseline of Quinn's solids). Renders: R3 now shows the nut top on the stop face at 1902.55 (ring and nut drawn at top_stop + 5.16). HGR15 block end margins at top_stop: lift block top to rail top 5.0; capture_end lift block bottom to the anchor 10.0 (stroke expression) holds. Lift stall-up clearances: unchanged (the stall-up load path is at the stop face, which moved with the guide). Descent arm and cleat positions do not move. Column-top fit holds at +18.50.
+
+Nothing that no longer fits in the built parts. What no longer matches: (1) Quinn's solids_start guide_a and screw envelopes by 5.16 (W3 top_guide, W3 jackscrew); (2) four frozen test constants (O3 offset 130, P10/P18 947.84 and 625); (3) P10 strict inequality against start_z max.
+
+## 9 Gameplan lines to change
 
 none

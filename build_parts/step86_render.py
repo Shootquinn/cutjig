@@ -66,12 +66,15 @@ def quinn_shapes(names):
     return out
 
 
+PARK_DZ = L.park_dz(L.params())          # Design Note 63 (h): the upper stack rides 5.16 above Quinn's park and top_stop poses
+
+
 def at_pose(S, moves, pose):
     out = {}
     for k, sh in S.items():
         c = sh.copy()
         if moves.get(k):
-            c.translate(V(0, 0, C.POSE_DZ[pose]))
+            c.translate(V(0, 0, C.POSE_DZ[pose] + (PARK_DZ if pose in ("park", "top_stop") else 0.0)))
         out[k] = c
     return out
 
@@ -119,7 +122,7 @@ def main():
         moves[k] = "carriage" in k
     p = L.params()
     for ps in ("start", "top_stop"):
-        S["lift_nut_a@" + ps] = RG.build_nut(p, "a", C.POSE_DZ[ps])
+        S["lift_nut_a@" + ps] = RG.build_nut(p, "a", C.POSE_DZ[ps] + (PARK_DZ if ps == "top_stop" else 0.0))
         moves["lift_nut_a@" + ps] = False
     q = L.quinn("start")
     T = at_pose(S, moves, "top_stop")

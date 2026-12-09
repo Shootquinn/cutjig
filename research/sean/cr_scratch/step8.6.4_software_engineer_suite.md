@@ -62,6 +62,21 @@ Result of params_bom after T-121: 8 failed, 205 passed (MEASURED). All 8 are par
 4. After 1 to 3 and the last params edit, regenerate `report_assumptions.md` (bom_tools line 176) so the 42 rows and the counts line match.
 5. Not the Engineer's: `upper.park_z` 947.84 against `stop.start_z` 953 (Quinn, D-3).
 
+## Addendum: last reds (orchestrator rulings 1 and 2), T-122 to T-125
+
+Edits in tests/test_step8_parts.py, logged in step83_change_list.md section 5.
+- T-122: roller_carrier row carries `env_top_grow=1.0`; W3 raises the envelope top by it. The z overshoot is gone.
+- T-123: `quinn()` replaces Quinn's descent_arm col_box (written column c, theta 270) with column a, theta 150, s 173.76 to 310, t 30 to 110.96 (mirror of descent_arm_b, DERIVED). research/quinn/ untouched.
+- T-124: the two column W4 specs use `near_wall_filter` (near side of the built 60 x 60 column, 0 < sign*t <= 30, one hole per bolt, s grown by ride dr) and `slot_clear_errors` (bolt edge clear of both T-slot openings: opening 8, offset 15 about the face centre s 311). Hole counts and coaxiality with the mating part now pass.
+- T-125: planted-bad control, passes.
+
+Run (probe finished 21:56:02 on the Engineer's build, MEASURED): test_step8_parts 232 passed, 3 failed (235 ids with the new control).
+
+Reds left, all hole or part geometry, not zone defects:
+1. W4 column-2: seat holes D9 at s 298.5 sit 2.5 from the slot centre line s 296; edge is 6.0 mm into the opening (MEASURED). A D9 at s 311 (the rib, 300 to 322) clears it.
+2. W4 column-6: cleat holes D11 at s 317.5 (1.0 into the opening of the s 326 slot) and s 290.0 (3.5 into the opening of the s 296 slot). Solid at the column face: ribs s 281 to 292, 300 to 322, 330 to 341. Two D11 bolts fit at, for example, s 286.5 and s 311 (needs the arm block moved to match); the Engineer owns the position.
+3. W3 roller_carrier_c: after the 1.0 z ruling a second overshoot shows: s from 79.20 against Quinn's 82.00, 2.8 mm inboard (y -110.30 to -79.20 against -110.30 to -82.00, MEASURED). Carriers a and b pass only because their world boxes are axis-aligned. No ruling covers it; either the carrier loses 2.8 mm inboard or the envelope grows 2.8 in s.
+
 ## Gameplan lines to change
 
 none

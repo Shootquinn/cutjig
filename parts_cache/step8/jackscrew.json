@@ -3,7 +3,7 @@
  "make": "bought Tr14x3 bar, ends turned",
  "material": "steel",
  "features": [
-  "bar 831.56: D8 x 11 into the coupling, D10 journal through the anchor pair (locknut M10x0.75), Tr14x3 drawn as its D14 major cylinder to the guide, D10 top journal 30 through the 6000-2RS"
+  "bar 836.72: D8 x 11 into the coupling, D10 journal through the anchor pair (locknut M10x0.75), Tr14x3 drawn as its D14 major cylinder to the guide, D10 top journal 30 through the 6000-2RS"
  ],
  "part": "jackscrew",
  "step": "output/step8/jackscrew.step",
@@ -12,42 +12,42 @@
    "id": "jackscrew_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 122344.425,
+   "volume_mm3": 123138.745,
    "bbox": [
     -184.535,
     95.5,
     1112.99,
     -170.535,
     109.5,
-    1944.55
+    1949.71
    ]
   },
   {
    "id": "jackscrew_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 122344.425,
+   "volume_mm3": 123138.745,
    "bbox": [
     170.535,
     95.5,
     1112.99,
     184.535,
     109.5,
-    1944.55
+    1949.71
    ]
   },
   {
    "id": "jackscrew_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 122344.425,
+   "volume_mm3": 123138.745,
    "bbox": [
     -7.0,
     -212.0,
     1112.99,
     7.0,
     -198.0,
-    1944.55
+    1949.71
    ]
   }
  ]

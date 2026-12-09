@@ -44,16 +44,16 @@ def heads(p):
     stab_t = g("stabilizer.ring_thickness")
     zc_col = g("frame_upper.column_top_z") + D
     zt_tower = g("top_guide.stop_face_z") + D
-    gz1 = q["guide_a"]["bbox"][5]
+    gz1 = q["guide_a"]["bbox"][5] + L.park_dz(p)
     R = g("frame_upper.radius")
-    dk10, k10 = 16.0, 10.0                                                      # ISO 4762 M10 (DECLARED)
+    dk10, k10 = 13.0, 8.0                                                       # ISO 4762 M8 (DECLARED); names kept from the M10 cleat
     for x in "abc":
         col = f"column_{x}"
         sa = C.SIDE_ARM[x]
         # descent arm: M10 heads in the D18 pockets of the arm (t 80 to 90), nuts on the far flank of the column behind a 2 mm washer (Step 8.6.3)
         for j, (s_, z_) in enumerate(zip(g("descent.cleat_bolt_s"), [zz + D for zz in g("descent.cleat_bolt_z")])):
             add(st, f"head_cleat_{x}_{j}", C.place(C.tcyl(sa * 80.0, sa * (80.0 + k10), s_, z_, dk10 / 2), x), [f"descent_arm_{x}", "descent_arm" if x == "a" else f"descent_arm_{x}"])
-            add(st, f"nut_cleat_{x}_{j}", C.place(C.tcyl(-sa * 32.0, -sa * (32.0 + 8.0), s_, z_, 18.9 / 2), x), [col])
+            add(st, f"nut_cleat_{x}_{j}", C.place(C.tcyl(-sa * 32.0, -sa * (32.0 + 6.8), s_, z_, 14.4 / 2), x), [col])
         dk, k = ISO4762[8]
         # guide cap: M6 heads on the cap top
         dk6, k6 = ISO4762[6]
@@ -62,7 +62,7 @@ def heads(p):
             add(st, f"head_topguide_{x}_{j}", C.place(C.zcyl(s_, t_, dk6 / 2, gz1, gz1 + k6), x), [f"top_guide_{x}", f"frame_upper_{x}"])
         # tower: 2 x M6 heads on the outer wall (T-nut bolts), M8 rod nut in the pocket under the cap
         for j, t_ in enumerate((-TC.CAP_T, TC.CAP_T)):
-            add(st, f"head_tower_{x}_{j}", C.place(C.scyl(R + 30.0 + 14.0, R + 30.0 + 14.0 + k6, t_, zc_col - 11.8, dk6 / 2), x), [f"tower_{x}"])
+            add(st, f"head_tower_{x}_{j}", C.place(C.scyl(R + 30.0 + 14.0, R + 30.0 + 14.0 + k6, t_, zc_col - g("tower.skirt")[0] / 2.0, dk6 / 2), x), [f"tower_{x}"])
         add(st, f"head_tower_{x}_2", C.place(C.zcyl(R, 0.0, NUT_M8[0] / 2, zt_tower - 8.0, zt_tower - 8.0 + NUT_M8[1]), x), [f"tower_{x}", f"frame_upper_{x}"])
         # load-cell seat clamp: M8 heads on the far flank
         sg = C.SIDE_SEAT[x]

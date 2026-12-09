@@ -43,6 +43,14 @@ def G(p, k):
     return common.get(p, k)
 
 
+QUINN_PARK_Z = 947.84     # upper.park_z of Quinn's 12.4 solids (z_A); the top of the stack sits park_dz above his solids
+
+
+def park_dz(p):
+    """Rise of the upper stack over Quinn's solids: upper.park_z less QUINN_PARK_Z (5.16 at Design Note 63 (h))."""
+    return G(p, "upper.park_z") - QUINN_PARK_Z
+
+
 def quinn(pose="start"):
     d = json.loads((QUINN / f"solids_{pose}.json").read_text(encoding="utf-8"))
     return {s["id"]: s for s in d["solids"]}

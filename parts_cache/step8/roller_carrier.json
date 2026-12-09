@@ -15,7 +15,7 @@
    "id": "roller_carrier_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 13424.317,
+   "volume_mm3": 13207.239,
    "bbox": [
     -106.925,
     16.751,
@@ -29,7 +29,7 @@
    "id": "roller_carrier_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 13424.317,
+   "volume_mm3": 13207.239,
    "bbox": [
     57.014,
     16.751,
@@ -43,13 +43,13 @@
    "id": "roller_carrier_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 13424.317,
+   "volume_mm3": 13207.239,
    "bbox": [
     -28.0,
     -110.3,
     1002.39,
     28.0,
-    -79.2,
+    -82.0,
     1013.39
    ]
   }

@@ -1,5 +1,5 @@
-"""Step 8.6.3 tower (Design Note 63 (a), (e)): printed CF-PC socket and tower on each column top, 300.0 tall from the skirt bottom to the stop face (skirt 23.66 +
-body 276.34, printed.envelope_max). U skirt on the column (side and outer walls, open inboard), body 60 x 60 with the inboard face flush with the column face so the
+"""Step 8.6.3 tower (Design Note 63 (a), (e)): printed CF-PC socket and tower on each column top, 300.0 tall from the skirt bottom to the stop face (skirt 18.5 +
+body 281.50, printed.envelope_max). U skirt on the column (side and outer walls, open inboard), body 60 x 60 with the inboard face flush with the column face so the
 rails run on, head extending inboard to s 240 for the guide cap, ring-level wings for the tie arcs, M8 tie-down rod bore, 8 rail inserts, 4 cap inserts.
 Column frame (step8col), z_S. Run through step8_build.py (STEP8_PARTS=tower)."""
 import os
@@ -67,7 +67,7 @@ def build_tower(p, x):
         for t in (-CAP_T, CAP_T):
             tools.append(C.zcyl(s, t, d["cap"][2] / 2, zt - INSERT_DEPTH, zt + 1))
     for t in (-CAP_T, CAP_T):                                                                       # T-nut bolts through the outer wall
-        tools.append(C.scyl(s1 - 1, s1 + d["sw"] + 1, t, zc - 11.8, d["skb"][1] / 2))
+        tools.append(C.scyl(s1 - 1, s1 + d["sw"] + 1, t, zb + d["sk"] / 2.0, d["skb"][1] / 2))
     for sg in (-1, 1):                                                                              # lap inserts in the wing tongues
         tools.append(C.zcyl(sm, sg * (w0 + (w1 - w0 - tl) + tl / 2.0), d["lap"][2] * 0 + 6.4 / 2, zc - tt - 8.0, zc - tt + 1))
     return C.solid(C.place(C.cut(sol, tools), x))
@@ -81,7 +81,7 @@ def export(p=None):
         "module": "build_parts/tower.py", "make": "printed CF-PC, one per column (DN 63 (a), (e))", "material": "printed",
         "print_placement": {i: [] for i, _ in ins},
         "features": ["upright, skirt bottom z_S %.2f to the stop face %.2f = %.2f tall" % (d["zb"], d["zt"], d["zt"] - d["zb"]),
-                     "U skirt 23.66 deep, walls 14, open inboard; 2 x M6 through the outer wall into T-nuts in the outboard slots",
+                     "U skirt 18.5 deep, walls 14, open inboard; 2 x M6 through the outer wall into T-nuts in the outboard slots",
                      "body 60 x 60, inboard face flush with the column face; %d x D%.1f M4 heat-set inserts for the two rails above the column top" % (
                          sum(1 for k in range(d['n']) if d['rail_z0'] + d['end'] + k * d['pitch'] > d['zc']) * 2, d["ins"]),
                      "head to s %.0f for the guide cap, 4 x D%.1f M6 inserts; M8 tie-down rod bore D%.1f from the column centre bore to a nut pocket under the cap" % (

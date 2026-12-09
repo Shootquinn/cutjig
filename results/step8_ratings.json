@@ -61,10 +61,10 @@
  },
  "descent_cleat_joint": {
   "load": 266.7,
-  "capacity": 594.4,
+  "capacity": 575.2,
   "unit": "N m",
-  "sf": 2.229,
-  "basis": "N5 on the pad: 253.3 N m in the s-z plane (bolt pair on pitch 28 in s: couple 9210 N in z) and 113.0 N m out of plane; worst bolt shear 9256 N (direct 926), tension 5648 N (pivot on the lower block edge, lever 10); M10 8.8 As 58 mm2; governing: M10 8.8 shear + tension interaction (worst bolt V 9256 N, T 5648 N); elements (N): {'M10 8.8 shear + tension interaction (worst bolt V 9256 N, T 5648 N)': 4130.0, 'plate bearing 20 x D11 (worst bolt)': 15524.0}; friction grip alone (mu 0.2 ASSUMED, 0.7 proof) reaches 56 percent of the shear",
+  "sf": 2.157,
+  "basis": "N5 on the pad: 249.1 N m in the s-z plane (bolt pair on pitch 30 in s: couple 8303 N in z) and 113.0 N m out of plane; worst bolt shear 8355 N (direct 926), tension 5648 N (pivot on the lower block edge, lever 10); M8 10.9 As 36.6 mm2; governing: M8 10.9 shear + tension interaction (worst bolt V 8355 N, T 5648 N); elements (N): {'M8 10.9 shear + tension interaction (worst bolt V 8355 N, T 5648 N)': 3996.0, 'plate bearing 20 x D9 (worst bolt)': 14071.0}; friction grip alone (mu 0.2 ASSUMED, 0.7 proof) reaches 50 percent of the shear",
   "closes": "R2-16a, I-7"
  },
  "column_foot": {

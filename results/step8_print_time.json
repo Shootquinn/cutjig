@@ -103,14 +103,14 @@
   },
   "tower": {
    "count": 3,
-   "solid_cm3": 3638.7,
-   "extruded_cm3": 783.0,
+   "solid_cm3": 3581.9,
+   "extruded_cm3": 773.8,
    "walls": 3,
    "infill": 0.05,
    "zone": 55.0,
    "why": "collars D14 x 12 round 12 rail inserts, 4 cap inserts, the rod nut pocket, 2 T-nut bolts",
-   "fraction": 0.215,
-   "machine_h": 39.2
+   "fraction": 0.216,
+   "machine_h": 38.7
   },
   "wingnut": {
    "count": 1,
@@ -124,8 +124,8 @@
    "machine_h": 9.5
   }
  },
- "total_machine_h": 294.1,
- "total_machine_h_one_collet_size": 239.2,
- "solid_total_cm3": 17859.1,
- "extruded_total_cm3": 5879.4
+ "total_machine_h": 293.6,
+ "total_machine_h_one_collet_size": 238.7,
+ "solid_total_cm3": 17802.3,
+ "extruded_total_cm3": 5870.2
 }
