@@ -75,7 +75,7 @@ CONTROLS = [
     ("bom_row_dropped", "bom.md", _drop("| tower |"), "C1_bom", "built part tower has no BOM row"),
     ("bom_qty_wrong", "bom.md", _cell("| tower |", 3, "2"), "C1_bom", "built part tower counted 2, the build has 3 instances"),
     ("rails_spares", "bom.md", _rep("| 6 | 0 | 6 owned", "| 6 | 1 | 6 owned"), "C1_bom", "HGR15 rails must be qty 6, spares 0"),
-    ("bom_share_wrong", "bom.md", _rep("37 of 70 shop-made pieces = 52.9 %", "12 of 70 shop-made pieces = 17.1 %"), "C1_bom", "printed share"),
+    ("bom_share_wrong", "bom.md", _rep("37 of 73 shop-made pieces = 50.7 %", "12 of 73 shop-made pieces = 16.4 %"), "C1_bom", "printed share"),
     ("rail_row_in_cut_list", "cut_list.md", _rep("| 3 | column a, b, c |", "| 3 | column a, b, c rail HGR15 |"), "C2_cut_list", "is a rail row; rails are uncut"),
     ("cut_8020_shortened", "cut_list.md", _rep("| 1540 | 1540 | 3 |", "| 1540 | 1500 | 3 |"), "C2_cut_list", "ruling 17 allows whole members only"),
     ("cut_8020_over_stock", "cut_list.md", _rep("| 1540 | 1540 | 3 |", "| 1540 | 1540 | 5 |"), "C2_cut_list", "8020 length 1540 used 5, on hand 4"),
@@ -96,7 +96,7 @@ CONTROLS = [
     ("phrase_missing", "assembly_order.md", _rep("coplanar", "flush"), "C6_assembly", "required text 'coplanar' is absent"),
     ("zero_minutes", "basement_hours.md", _rep("| saw | cleat_block | cut 42 from 110 x 35 bar | 3 | 10 |", "| saw | cleat_block | cut 42 from 110 x 35 bar | 3 | 0 |"), "C7_hours", "(cleat_block) has no minutes or count"),
     ("blank_minutes", "basement_hours.md", _rep("| saw | cleat_block | cut 42 from 110 x 35 bar | 3 | 10 |", "| saw | cleat_block | cut 42 from 110 x 35 bar | 3 |  |"), "C7_hours", "(cleat_block) has no minutes or count"),
-    ("grand_total_wrong", "basement_hours.md", _rep("| grand total | 119.88 |", "| grand total | 124.88 |"), "C7_hours", "grand total 124.88 differs from the operations sum 119.88 h"),
+    ("grand_total_wrong", "basement_hours.md", _rep("| grand total | 110.40 |", "| grand total | 115.40 |"), "C7_hours", "grand total 115.4 differs from the operations sum 110.40 h"),
 ]
 
 

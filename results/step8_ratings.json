@@ -56,8 +56,16 @@
   "capacity": 8591.5,
   "unit": "N",
   "sf": 4.637,
-  "basis": "N5 on one pad at s 167.06, t 90.96; one plate, no weld; governing: arm bar bending at s 240 (40 x 20, lever 72.9, S235 ASSUMED 235 MPa); elements (N): {'arm bar bending at s 240 (40 x 20, lever 72.9, S235 ASSUMED 235 MPa)': 8591.5, 'post 40 x 15 compression': 141000.0, 'pad 40 x 15 bearing on the post': 141000.0}",
-  "closes": "R2-10, R2-16a, R2-16d"
+  "basis": "N5 on one pad at s 167.06, t 90.96; plate 20 with a bolted post, no weld; tipping lever: H = 0.15 x N5 = 277.9 N at 108.86 above the plate top about the post bottom edge, bolts 7.5 from that edge (M 30.3 N m, params descent.post_tip_moment), N5 at the compression edge; joint bolts pitch 20; governing: arm bar bending at s 240 (40 x 20, lever 72.9, S235 ASSUMED 235 MPa); elements (N): {'arm bar bending at s 240 (40 x 20, lever 72.9, S235 ASSUMED 235 MPa)': 8591.5, 'post compression (40 x 15 x 96.86, K 2 Johnson 222 MPa, plus bending of H = 0.15 N at lever 108.86)': 17659.0, 'post bearing on the plate (tipped edge reaction 5887 N on a 3 x 40 band; square-on 137757 N over the 586 mm2 that lies on the bar)': 8671.6, 'joint bolt tension (2 x M6 8.8, T 2017 N each at N5, lever 7.5 from the tipping edge, 0.9 Fy As)': 10635.3, 'joint thread strip in the post (M6 tapped, 13 engaged)': 24310.8, 'pad 40 x 15 bearing on the post': 141000.0}",
+  "closes": "R2-10, R2-16a, R2-16d",
+  "elements": {
+   "arm bar bending at s 240 (40 x 20, lever 72.9, S235 ASSUMED 235 MPa)": 8591.5,
+   "post compression (40 x 15 x 96.86, K 2 Johnson 222 MPa, plus bending of H = 0.15 N at lever 108.86)": 17659.0,
+   "post bearing on the plate (tipped edge reaction 5887 N on a 3 x 40 band; square-on 137757 N over the 586 mm2 that lies on the bar)": 8671.6,
+   "joint bolt tension (2 x M6 8.8, T 2017 N each at N5, lever 7.5 from the tipping edge, 0.9 Fy As)": 10635.3,
+   "joint thread strip in the post (M6 tapped, 13 engaged)": 24310.8,
+   "pad 40 x 15 bearing on the post": 141000.0
+  }
  },
  "descent_cleat_joint": {
   "load": 266.7,

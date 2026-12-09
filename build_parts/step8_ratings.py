@@ -10,6 +10,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import step8lib as L  # noqa: E402
+POST_QUINN = [(170.99, 105.65), (184.47, 112.23), (202.01, 76.27), (188.53, 69.7)]   # copy of lift_stack.POST_QUINN (MEASURED; lift_stack needs FreeCAD, this module does not)
 from print_plan import PLAN, LINE_W  # noqa: E402
 
 CORE_SIGMA_C = 10.0          # MPa, ASSUMED placeholder for the core's prescribed compressive strength (Quinn receiver note item 5); no value on file
@@ -34,10 +35,12 @@ def _gov(el):
     return k, el[k]
 
 
-def _put(out, rid, load, unit, el, basis, closes):
+def _put(out, rid, load, unit, el, basis, closes, keep_elements=False):
     k, c = _gov(el)
     out[rid] = {"load": load, "capacity": round(c, 1), "unit": unit, "sf": round(c / load, 3),
                 "basis": basis + "; governing: %s; elements (%s): %s" % (k, unit, {a: round(b, 1) for a, b in el.items()}), "closes": closes}
+    if keep_elements:
+        out[rid]["elements"] = {a: round(b, 1) for a, b in el.items()}
 
 
 def ratings_86(p, g, out):
@@ -49,12 +52,53 @@ def ratings_86(p, g, out):
     M10_AS, M10_AD, M6_AS = 58.0, 78.5, 20.1
     pad_s = R - 143.94                                            # lever of record descent.cleat_moment = 266.7 N m / N5
     pad_t = 90.96
-    # ---- descent arm plate 20 thick (z) x 40 (t) bar, post 40 x 15, pad 40 x 15
+    # ---- descent arm plate 20 thick (z) x 40 (t) bar, post 40 x 15 sawn flat bolted to the plate, pad 40 x 15 (Step 8.7, Design Note 63 (l))
     z_arm = 40.0 * 20.0 ** 2 / 6.0
     lev = 240.0 - pad_s                                           # bar ends where the tie widens (s 240)
+    pw_, pt_, ph_ = g("descent.post_stock")                       # post 40 x 15 x 96.86
+    nb, _, _, pitch_b, _ = g("descent.post_bolts")
+    a_post = pw_ * pt_
+    h_lev = ph_ + 12.0                                            # pad contact face above the plate top: post + 12 pad
+    mu_ = 0.15                                                    # mu of the N5 derivation (stop.rated_load), ASSUMED at the pad contact face
+    z_post = pw_ * pt_ ** 2 / 6.0                                 # section modulus about the short (15) axis
+    lam = 2.0 * ph_ / (pt_ / math.sqrt(12.0))                     # slenderness, K 2 (free top, fixed base), weak axis
+    sig_e = math.pi ** 2 * 210000.0 / lam ** 2
+    sig_cr = STEEL_YIELD * (1.0 - STEEL_YIELD / (4.0 * sig_e)) if sig_e > STEEL_YIELD / 2.0 else sig_e     # Johnson parabola
+    # (a) post: axial N plus the bending of H = mu N at the lever h_lev, stress sum at the post root = critical stress
+    cap_post = sig_cr / (1.0 / a_post + mu_ * h_lev / z_post)
+    # (b) joint: H tips the post about the bottom long edge; the bolts (on the 15 wide centreline, lever pt_ / 2 from the edge) take the whole tipping moment (N5 at the edge: no restoring moment)
+    m_tip = mu_ * N5 * h_lev                                      # N mm; params descent.post_tip_moment 30.3 N m
+    t_tot = m_tip / (pt_ / 2.0)                                   # N over the nb bolts
+    t_bolt = t_tot / nb
+    FY88, AS6 = 640.0, 20.1                                       # ISO 898-1 class 8.8 yield, M6 stress area
+    k_bolt = 0.9 * FY88 * AS6 / t_bolt
+    k_thread = (0.5 * math.pi * 6.0 * (g("descent.post_bolts")[4] - 1.0) * 0.6 * 360.0) / t_bolt   # tapped thread strip in S235 (Rm 360), engaged length tap depth - 1, As = 0.5 pi d Le
+    # (c) bearing of the post bottom on the plate: pure N5 over the footprint; tipped, the edge reaction N5 + T over a contact band 0.2 x 15 x 40 (ASSUMED)
+    poly = [tuple(q) for q in POST_QUINN]                      # post footprint (column a frame); the plate bar covers s >= 173.76, t 70.96 to 110.96, so the post corners overhang a little
+    for axis, lo, sgn in ((0, 173.76, 1), (1, 70.96, 1), (1, 110.96, -1)):
+        clipped = []
+        for i_, a_ in enumerate(poly):
+            b_ = poly[(i_ + 1) % len(poly)]
+            ina, inb = sgn * (a_[axis] - lo) >= 0, sgn * (b_[axis] - lo) >= 0
+            if ina:
+                clipped.append(a_)
+            if ina != inb:
+                f_ = (lo - a_[axis]) / (b_[axis] - a_[axis])
+                clipped.append((a_[0] + f_ * (b_[0] - a_[0]), a_[1] + f_ * (b_[1] - a_[1])))
+        poly = clipped
+    a_bear = 0.5 * abs(sum(poly[i_][0] * poly[(i_ + 1) % len(poly)][1] - poly[(i_ + 1) % len(poly)][0] * poly[i_][1] for i_ in range(len(poly))))   # footprint on the plate top
+    k_brg0 = STEEL_YIELD * a_bear / N5
+    k_brg = STEEL_YIELD * (0.2 * pt_ * pw_ * a_bear / a_post) / (N5 + t_tot)
     el = {"arm bar bending at s 240 (40 x 20, lever %.1f, S235 ASSUMED %.0f MPa)" % (lev, STEEL_YIELD): STEEL_YIELD * z_arm / lev,
-          "post 40 x 15 compression": STEEL_YIELD * 600.0, "pad 40 x 15 bearing on the post": STEEL_YIELD * 600.0}
-    _put(out, "descent_pad_post_arm", N5, "N", el, "N5 on one pad at s %.2f, t %.2f; one plate, no weld" % (pad_s, pad_t), "R2-10, R2-16a, R2-16d")
+          "post compression (40 x 15 x %.2f, K 2 Johnson %.0f MPa, plus bending of H = 0.15 N at lever %.2f)" % (ph_, sig_cr, h_lev): cap_post,
+          "post bearing on the plate (tipped edge reaction %.0f N on a 3 x 40 band; square-on %.0f N over the %.0f mm2 that lies on the bar)" % (N5 + t_tot, STEEL_YIELD * a_bear, a_bear): min(k_brg, k_brg0) * N5,
+          "joint bolt tension (2 x M6 8.8, T %.0f N each at N5, lever %.1f from the tipping edge, 0.9 Fy As)" % (t_bolt, pt_ / 2.0): k_bolt * N5,
+          "joint thread strip in the post (M6 tapped, %.0f engaged)" % (g("descent.post_bolts")[4] - 1.0): k_thread * N5,
+          "pad 40 x 15 bearing on the post": STEEL_YIELD * a_post}
+    _put(out, "descent_pad_post_arm", N5, "N", el,
+         "N5 on one pad at s %.2f, t %.2f; plate 20 with a bolted post, no weld; tipping lever: H = %.2f x N5 = %.1f N at %.2f above the plate top about the post bottom edge, bolts %.1f from that edge "
+         "(M %.1f N m, params descent.post_tip_moment), N5 at the compression edge; joint bolts pitch %.0f" % (pad_s, pad_t, mu_, mu_ * N5, h_lev, pt_ / 2.0, m_tip / 1000.0, pitch_b),
+         "R2-10, R2-16a, R2-16d", keep_elements=True)
     # ---- cleat (Step 8.6.5, B3, Design Note 63 (i)): 110 tall steel cleat block on the arm plate, 4 x M8 10.9 (D9) along t through the hollow 30-6060, one line
     # (s 311, z_S 1106 / 1146 / 1176 / 1196). The arm plate tongue sits in the block pocket; N5 reaches the block by bearing on the pocket faces, the block reaches the column by the 4 bolts.
     AS_C, FY_C, D_C = 36.6, 900.0, g("descent.cleat_bolts")[2]                  # ISO 898-1 class 10.9 yield 900 MPa, M8 stress area 36.6

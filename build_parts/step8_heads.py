@@ -87,6 +87,10 @@ def heads(p):
         z1 = q["descent_stop_c"]["bbox"][5]
         for j, (s, t) in enumerate(ls.pad_bolt_pts(x)):
             add(st, f"head_pad_{x}_{j}", C.place(C.zcyl(s, t, dk6 / 2, z1 - 0.5 - k6, z1 - 0.5), x), [f"descent_pad_{x}", f"descent_stop_{x}", "descent_stop"])
+        # descent post joint: 2 x M6 ISO 4762 heads under the arm plate, bolts from below into the post bottom taps (Step 8.7, DN 63 (l))
+        za = g("descent.arm_z") + D
+        for j, (s, t) in enumerate(ls.pad_bolt_pts(x)):
+            add(st, f"head_post_{x}_{j}", C.place(C.zcyl(s, t, dk6 / 2, za - k6, za), x), [f"descent_arm_{x}", f"descent_post_{x}"])
         # top bracket: DIN 7984 M4 on the washer plate at the inboard flange face s 243; bottom bracket: ISO 4762 M4, same face
         bp = g("guide.block_bolt_pattern")[0]
         zc_t = (q[f"carriage_{x}"]["bbox"][2] + q[f"carriage_{x}"]["bbox"][5]) / 2.0

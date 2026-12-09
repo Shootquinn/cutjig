@@ -12,7 +12,7 @@ import Import
 ROOT = "D:/Unleashed Robotics/cutjig/"
 COL = {"a": 150.0, "b": 30.0, "c": 270.0}
 PLATES = ["drill_ring", "stabilizer_ring", "descent_arm_a", "descent_arm_b"]
-BBOX_PARTS = ["cleat_block", "descent_arm", "descent_pad", "loadcell_seat", "loadcell_carrier", "anchor_block", "top_guide", "roller_carrier", "jackscrew",
+BBOX_PARTS = ["cleat_block", "descent_arm", "descent_post", "descent_pad", "loadcell_seat", "loadcell_carrier", "anchor_block", "top_guide", "roller_carrier", "jackscrew",
               "drill_ring", "stabilizer_ring", "column", "rail", "t_crossbar", "t_stem", "washer", "tower", "link_pipe"]
 out = {"plates": {}, "bbox": {}}
 
@@ -78,7 +78,7 @@ for part in BBOX_PARTS:
         x = lab[-1] if lab[-1] in COL and part not in ("drill_ring", "stabilizer_ring", "t_crossbar", "t_stem", "washer") else None
         if lab.split("_")[-1] in COL and part in ("column", "rail", "tower", "link_pipe"):
             pass
-        if x and part in ("cleat_block", "descent_arm", "descent_pad", "loadcell_seat", "loadcell_carrier", "anchor_block", "top_guide", "roller_carrier", "jackscrew", "column", "tower"):
+        if x and part in ("cleat_block", "descent_arm", "descent_post", "descent_pad", "loadcell_seat", "loadcell_carrier", "anchor_block", "top_guide", "roller_carrier", "jackscrew", "column", "tower"):
             out["bbox"][lab] = {"frame": "column", "bbox": bb(rot_to_col(sh, x)), "volume_mm3": round(sh.Volume, 1)}
         else:
             out["bbox"][lab] = {"frame": "world", "bbox": bb(sh), "volume_mm3": round(sh.Volume, 1)}

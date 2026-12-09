@@ -132,7 +132,9 @@ def bb_dims(label):
 
 SHOP = {}       # stem -> (class, stock text, cut mm, note)
 SHOP["cleat_block"] = ("sawn-drilled", "S235 flat 110 x 35", 42, "cut 42 long from the bar, mill to 110 x 42 x 32.5; keeper hole and pocket 20.2 x 17.5")
-SHOP["descent_arm"] = ("machined", "S235 block 120 x 70", 165, "ONE PIECE as drawn: 20 plate outline plus a 96.9 tall post 40 x 15 (bbox 159 x 67.2 x 116.9); needs a 120 x 70 x 165 blank, 10.5 kg to 1.6 kg (open item 1)")
+_arm_stk, _arm_cut = stock_flat(bb_dims("descent_arm_a"), "S235")
+SHOP["descent_arm"] = ("machined", _arm_stk, _arm_cut, "PLATE 20 only (DN 63 (l)): blank = outline envelope %.0f x %.0f x %.0f plus saw kerf; mill the outline and the tongue; 3 D6.6 holes (keeper, 2 post bolts); the post is a separate part" % tuple(sorted(bb_dims("descent_arm_a"), reverse=True)))
+SHOP["descent_post"] = ("sawn-drilled", "S235 flat 40 x 15", 99, "40 x 15 x 96.86 (descent.post_stock): saw 99 from the bar, face both ends square to 96.86 on the mill; 2 x D5.0 tap 14 deep in the bottom, 2 x D5.0 tap 12 deep in the top")
 SHOP["descent_pad"] = ("sawn-drilled", "S235 flat 40 x 12", 15, "40 x 15 x 12; 2 x D6.6 with D11 x 6.5 counterbore")
 for stem, kind, lab in (("loadcell_seat", "S235", "loadcell_seat_a"), ("loadcell_carrier", "S235", "loadcell_carrier_a"), ("roller_carrier", "S235", "roller_carrier_a"),
                         ("anchor_block", "6061", "anchor_block_a"), ("top_guide", "6061", "top_guide_a")):
@@ -199,6 +201,7 @@ FASTENERS = [
     ("M8 washer 24 x 2 (fender)", "ISO 7093-1", 6, "under the seat clamp heads on the strip", "ASSUMED thickness 2.5 in params, standard 2"),
     ("M6 x 100 socket head cap screw", "ISO 4762", 3, "keeper through the arm tongue into the cleat block", "descent.cleat_block (Designer FIX 3)"),
     ("M6 x 16 socket head cap screw", "ISO 4762", 6, "descent pad to arm post, 2 per pad", "descent.pad_bolts, 6 head proxies"),
+    ("M6 x 30 socket head cap screw 8.8", "ISO 4762", 6, "arm post to arm plate, 2 per post from under the plate into the post bottom taps (10 engaged in the 14 deep tap)", f"descent.post_bolts, {count_inst('head_post')} head proxies"),
     ("M6 x 55 socket head cap screw", "ISO 4762", 12, "top guide cap to tower inserts, 4 per column", "tower.cap_bolts"),
     ("M6 x 25 socket head cap screw", "ISO 4762", 6, "tower skirt to roll-in T-nuts, 2 per tower", "tower.skirt_bolts"),
     ("M6 x 22 socket head cap screw", "ISO 4762", 44, "foot saddles 36, stand flange 8", "base.t_foot_bolts 12 per saddle; base.stand_node_bolts 8"),
@@ -269,7 +272,8 @@ def bom_md():
     flat = lambda lab: SHOP  # noqa
     stock = [
         ["S235 flat 110 x 35", "200 mm", 1, "cleat_block", "3 cuts of 42 + kerf"],
-        ["S235 block 120 x 70", "520 mm", 1, "descent_arm", "3 blanks of 165 + kerf; 33 kg of steel for 4.8 kg of arms (open item 1)"],
+        [SHOP["descent_arm"][1], "500 mm", 1, "descent_arm", f"3 plate blanks of {SHOP['descent_arm'][2]} + kerf"],
+        [SHOP["descent_post"][1], "320 mm", 1, "descent_post", f"3 posts, cut {SHOP['descent_post'][2]} + kerf, faced to 96.86"],
         ["S235 flat 40 x 12", "100 mm", 1, "descent_pad", "3 cuts of 15"],
         [SHOP["loadcell_seat"][1], "300 mm", 1, "loadcell_seat", f"3 cuts of {SHOP['loadcell_seat'][2]}"],
         [SHOP["loadcell_carrier"][1], "300 mm", 1, "loadcell_carrier", f"3 cuts of {SHOP['loadcell_carrier'][2]}"],
@@ -302,7 +306,8 @@ def cut_md():
         ["30-6060", "30 x 60 profile", 952, 952, 1, "t_crossbar", "whole, no cut; allocation X"],
         ["30-6060", "30 x 60 profile", 644, 644, 1, "t_stem", "whole, no cut; allocation S"],
         ["S235 flat 110 x 35", "bar 200", "-", 42, 3, "cleat_block", "hacksaw, then mill to 110 x 42 x 32.5"],
-        ["S235 block 120 x 70", "bar 520", "-", 165, 3, "descent_arm", "hacksaw blank (open item 1)"],
+        [SHOP["descent_arm"][1], "bar 500", "-", SHOP["descent_arm"][2], 3, "descent_arm", "hacksaw plate blank"],
+        [SHOP["descent_post"][1], "bar 320", "-", SHOP["descent_post"][2], 3, "descent_post", "hacksaw, then face both ends to 96.86"],
         ["S235 flat 40 x 12", "bar 100", "-", 15, 3, "descent_pad", ""],
         [SHOP["loadcell_seat"][1], "bar 300", "-", SHOP["loadcell_seat"][2], 3, "loadcell_seat", ""],
         [SHOP["loadcell_carrier"][1], "bar 300", "-", SHOP["loadcell_carrier"][2], 3, "loadcell_carrier", ""],
@@ -414,9 +419,15 @@ def drill_members():
     # ---- descent arm
     arm = OUT["plates"]["descent_arm_a"]
     holes.append(["descent_arm", "A1", "keeper, 33.0 from edge A (s 330), 8.75 from edge B (t 45)", "6.6", "clearance M6", "through 20"])
-    holes.append(["descent_arm", "A2", "pad tap, 147.88 from edge A, 54.95 from edge B, on the post top", "5", "tap M6 x 1 (tap drill)", "blind 12"])
-    holes.append(["descent_arm", "A3", "pad tap, 139.12 from edge A, 36.98 from edge B, on the post top", "5", "tap M6 x 1 (tap drill)", "blind 12"])
-    rows.append(["descent_arm", 3, "edge A = outboard tongue end (s 330), edge B = tongue inner edge (t 45); a and c as drawn, b is the same pattern turned over", "Scribe from release/templates/descent_arm_template.png (1:1 paper, glued to the blank). Saw outline, mill to line, post to 40 x 15 x 96.86, drill A1, drill and tap A2, A3 from the post top.", "release/templates/descent_arm_template.png"])
+    holes.append(["descent_arm", "A2", "post joint bolt, 147.88 from edge A, 54.95 from edge B (on the post long centreline, 10 from the post centre)", "6.6", "clearance M6", "through 20"])
+    holes.append(["descent_arm", "A3", "post joint bolt, 139.12 from edge A, 36.98 from edge B (same line, 10 the other side of the post centre)", "6.6", "clearance M6", "through 20"])
+    rows.append(["descent_arm", 3, "edge A = outboard tongue end (s 330), edge B = tongue inner edge (t 45); a and c as drawn, b is the same pattern turned over", "Scribe from release/templates/descent_arm_template.png (1:1 paper, glued to the blank). Saw outline, mill to line (plate 20, no post), drill A1, A2, A3 D6.6 through.", "release/templates/descent_arm_template.png"])
+    # ---- descent post
+    holes.append(["descent_post", "P1", "bottom face, on the long centreline, 10 from the centre toward one end (coaxial with A2)", "5", "tap M6 x 1 (tap drill), joint bolt from under the plate", "blind 14"])
+    holes.append(["descent_post", "P2", "bottom face, on the long centreline, 10 from the centre toward the other end (coaxial with A3)", "5", "tap M6 x 1 (tap drill), joint bolt from under the plate", "blind 14"])
+    holes.append(["descent_post", "P3", "top face, on the long centreline, 10 from the centre toward one end (pad bolt)", "5", "tap M6 x 1 (tap drill)", "blind 12"])
+    holes.append(["descent_post", "P4", "top face, on the long centreline, 10 from the centre toward the other end (pad bolt)", "5", "tap M6 x 1 (tap drill)", "blind 12"])
+    rows.append(["descent_post", 3, "post centre; 40 x 15 bar, long centreline, bottom face = the face that sits on the plate", "Saw 99 from the 40 x 15 bar, face both ends square to 96.86 on the mill (bottom to top, length from the bottom face). Mark the long centreline and the 20 pitch on both end faces, drill P1 to P4 D5.0 on the drill press with the post stood on a square, tap M6 by hand. Fit to the plate: bottom P1, P2 line up with A2, A3.", "pitch 20 on the centreline, both ends"])
     # ---- pad
     holes.append(["descent_pad", "D1", "on the long centreline, 10 from the centre toward one end", "6.6", "clearance M6, counterbore D11 x 6.5", "through 12"])
     holes.append(["descent_pad", "D2", "on the long centreline, 10 from the centre toward the other end", "6.6", "clearance M6, counterbore D11 x 6.5", "through 12"])
@@ -493,16 +504,15 @@ def pngs():
     labels += [((0, -150), "column c, 270 deg (-y)")]
     draw_template("stabilizer_ring", "STABILIZER RING, plate 20, 6061-T6; holes S1..S37 per drilling_templates.md; origin = bore centre, x right, y up", st["outer"], st["holes"], [], "Tile on sheets, align by the crosses.", labels, fname="stabilizer_ring_template.png")
     ar = OUT["plates"]["descent_arm_a"]
-    ex = [((182.12, 99.95), 5.0, "A2 tap D5 (post top)"), ((190.88, 81.98), 5.0, "A3 tap D5 (post top)")]
-    labs = [((330, 108), "edge A (s 330)"), ((288, 45), "edge B (t 45)"), ((297 + 4, 53.75 + 4), "A1")]
-    draw_template("descent_arm", "DESCENT ARM, plate 20, column a frame (s right, t up); b: turn over", ar["outer"], ar["holes"], ex, "Outline is the plate; dashed = holes drilled from the post top.", labs, fname="descent_arm_template.png")
+    labs = [((330, 108), "edge A (s 330)"), ((288, 45), "edge B (t 45)"), ((297 + 4, 53.75 + 4), "A1 keeper"), ((182.12 + 4, 99.95 + 4), "A2 post bolt"), ((190.88 + 4, 81.98 + 4), "A3 post bolt")]
+    draw_template("descent_arm", "DESCENT ARM, plate 20 only, column a frame (s right, t up); b: turn over", ar["outer"], ar["holes"], [], "Outline is the plate; A1 to A3 are D6.6 through holes.", labs, fname="descent_arm_template.png")
 
 
 # ============================================================ 5. welds
 def weld_md():
     s = "# Weld list (Step 8.7.2)\n\nExpected empty, and it is. No weld in the build of record: `frame_upper.weld_sequence` reads \"none: columns are whole 30-6060, feet, towers and tie ring are bolted (rulings 11, 17)\"; no part in parts_cache/step8 carries a weld key (MEASURED by the Designer gate 8.6.5, section 7). No weld is expected anywhere in the shop work.\n\n## Welds\n\n"
     s += table(["Weld", "Parts", "Reason"], [])
-    s += "\nNo welds. The descent arm post is one piece with the plate in the model (open item 1 in basement_hours.md and the report), so no weld joins them.\n"
+    s += "\nNo welds. The descent arm post is a separate sawn bar bolted to the plate (2 x M6 from under the plate, DN 63 (l)), so no weld joins them.\n"
     return s
 
 
@@ -532,13 +542,14 @@ STEPS = [
     (13, "A3", "Tie ring: nine printed arcs lapped on the towers, 6 laps M5 x 20 with nut under the lower tongue, 6 M5 into the tower wing inserts; bridge arcs 2, 5, 8 outboard of the motors and hood.", "tie_segment", 1, 90),
     (14, "A4", "Ring group on trestles (before it goes on the columns): Dold nuts floated on 3 shoulder screws each under the drill ring; roller carriers with KRE32 studs on the stabilizer ring (22 N m); top brackets and bottom brackets on their rings with the washer plates; link sockets and PVC pipes with M5 cross pins joining the rings.", "drill_ring, stabilizer_ring, roller_carrier, top_bracket, bottom_bracket, link_socket, link_pipe", 1, 240),
     (15, "A4", "Feed the ring group onto the rails from the bottom end: the six HGH15CA blocks go on the rails from the bottom end of the mounted rails, stabilizer blocks first, then the lift blocks, all three columns together; park at the start pose.", "rail", 1, 60),
-    (16, "A5", "Cleat block on each column (shop-drilled through the block): four M8 x 110 with heads on the block face, 25 x 3 x 110 strip, D16 washer and nut on the far flank, nuts snug 2 N m; then the arm slid in along t over the heads; then the keeper M6 x 100 from the top.", "cleat_block, descent_arm", 3, 40),
-    (17, "A5", "Load-cell seat on the column flank (2 M8 x 80, strip 25 x 3 x 90, snug 2 N m), load-cell carrier on the anchor flank (4 M4 x 20) with the cell unbolted, cells fitted after.", "loadcell_seat, loadcell_carrier", 3, 30),
-    (18, "A5", "Lift stack per column: anchor block and cover on the carrier, motor on 4 M3 x 36 standoffs, coupling, jackscrew up through the ring nut with its journals in the anchor and top-guide bearings, locknut M10x0.75, top guide on the tower cap (4 M6 x 55).", "anchor_block, liftmotor, jackscrew, top_guide", 3, 75),
-    (19, "A5", "Descent pads on the arm posts (2 M6 x 16 each); shim each pad with the 0.1 / 0.2 / 0.5 set until the three pad faces are coplanar at fitting (straightedge across the three, then feeler), then snug.", "descent_pad", 3, 30),
-    (20, "A6", "Core stand: stand_receiver is bolted (step 8); fit holder, one collet (d 100 first), PTFE washer and wingnut; the other collet sizes are fitted as they are printed.", "holder, collet, washer, wingnut", 1, 45),
-    (21, "A6", "Load-cell cable route: from each cell the lead runs outboard to the drop line at s 340 (strain relief), down the outboard flank of the column to the saddle, then along the base T-slot side faces to the cell box beside foot c; a and b ride the crossbar slot to the stem, then along the stem. Clip in the slots every 150 mm, one M20 gland, 3 leads + 1 supply.", "loadcell_box", 1, 60),
-    (22, "A6", "Dry run of the load and unload sequence below with no core, ring travelled park to capture end by hand command, enable lamp checked dark when the drivers are off.", "", 1, 30),
+    (16, "A5", "Arm post on the bench, before the arm goes on the column: set the post bottom face on the plate top over A2 and A3, two M6 x 30 from under the plate into the post taps P1, P2, snug 8 N m (ASSUMED); the pad goes on after the post (step 20).", "descent_post, descent_arm", 3, 15),
+    (17, "A5", "Cleat block on each column (shop-drilled through the block): four M8 x 110 with heads on the block face, 25 x 3 x 110 strip, D16 washer and nut on the far flank, nuts snug 2 N m; then the arm slid in along t over the heads; then the keeper M6 x 100 from the top.", "cleat_block, descent_arm", 3, 40),
+    (18, "A5", "Load-cell seat on the column flank (2 M8 x 80, strip 25 x 3 x 90, snug 2 N m), load-cell carrier on the anchor flank (4 M4 x 20) with the cell unbolted, cells fitted after.", "loadcell_seat, loadcell_carrier", 3, 30),
+    (19, "A5", "Lift stack per column: anchor block and cover on the carrier, motor on 4 M3 x 36 standoffs, coupling, jackscrew up through the ring nut with its journals in the anchor and top-guide bearings, locknut M10x0.75, top guide on the tower cap (4 M6 x 55).", "anchor_block, liftmotor, jackscrew, top_guide", 3, 75),
+    (20, "A5", "Descent pads on the arm posts, which are already bolted to the plates (2 M6 x 16 each); shim each pad with the 0.1 / 0.2 / 0.5 set until the three pad faces are coplanar at fitting (straightedge across the three, then feeler), then snug.", "descent_pad", 3, 30),
+    (21, "A6", "Core stand: stand_receiver is bolted (step 8); fit holder, one collet (d 100 first), PTFE washer and wingnut; the other collet sizes are fitted as they are printed.", "holder, collet, washer, wingnut", 1, 45),
+    (22, "A6", "Load-cell cable route: from each cell the lead runs outboard to the drop line at s 340 (strain relief), down the outboard flank of the column to the saddle, then along the base T-slot side faces to the cell box beside foot c; a and b ride the crossbar slot to the stem, then along the stem. Clip in the slots every 150 mm, one M20 gland, 3 leads + 1 supply.", "loadcell_box", 1, 60),
+    (23, "A6", "Dry run of the load and unload sequence below with no core, ring travelled park to capture end by hand command, enable lamp checked dark when the drivers are off.", "", 1, 30),
 ]
 LOADSEQ = [
     ("L1", "LOAD", "Lock out the drivers at the isolator and tag it; confirm the enable lamp is OFF before any hand goes under the drill ring or into the mesh. The lead screws hold the ring; no pin, block or flag is fitted."),
@@ -579,7 +590,7 @@ def nholes(member, lo=0, hi=999):
 
 RATES = [
     ("hacksaw cut, small section (<= 40 x 12, rod, pipe, strip)", "4 min per cut"),
-    ("hacksaw cut, medium (110 x 35, 90 x 35, 60 x 60, 6061 bar)", "10 min per cut; 14 mm Tr bar 10; 120 x 70 block 30"),
+    ("hacksaw cut, medium (110 x 35, 90 x 35, 70 x 20, 60 x 60, 40 x 15, 6061 bar)", "10 min per cut; 14 mm Tr bar 10"),
     ("jigsaw in 6061: 12 mm", "5 min per 100 mm of cut"),
     ("jigsaw in 6061: 20 mm", "8 min per 100 mm of cut"),
     ("drill press hole up to D9", "2 min each including mark, clamp and chamfer"),
@@ -604,7 +615,8 @@ def ops():
         O.append([step, proc, part, op, q, mn, phase])
     # saw
     add("saw", "cleat_block", "cut 42 from 110 x 35 bar", 3, 10, "S1")
-    add("saw", "descent_arm", "cut 165 from the 120 x 70 block", 3, 30, "S1")
+    add("saw", "descent_arm", f"cut {SHOP['descent_arm'][2]} from {SHOP['descent_arm'][1]}", 3, 10, "S1")
+    add("saw", "descent_post", "cut 99 from 40 x 15 bar", 3, 10, "S1")
     add("saw", "descent_pad", "cut 15 from 40 x 12 bar", 3, 4, "S1")
     for stem in ("loadcell_seat", "loadcell_carrier", "anchor_block", "top_guide"):
         add("saw", stem, f"cut {SHOP[stem][2]} from {SHOP[stem][1]}", 3, 10, "S1")
@@ -617,7 +629,7 @@ def ops():
     add("saw", "jackscrew", "cut Tr14x3 bar to 836.72", 3, 10, "S1")
     add("saw", "plywood", "trim the panel to 914.4 square", 1, 30, "S1")
     # layout
-    for stem, q in (("descent_arm", 3), ("loadcell_seat", 3), ("loadcell_carrier", 3), ("anchor_block", 3), ("top_guide", 3), ("cleat_block", 3), ("roller_carrier", 3)):
+    for stem, q in (("descent_arm", 3), ("descent_post", 3), ("loadcell_seat", 3), ("loadcell_carrier", 3), ("anchor_block", 3), ("top_guide", 3), ("cleat_block", 3), ("roller_carrier", 3)):
         add("layout", stem, "scribe and punch from the hole table", 1, 15 + 5 * (q - 1), "S2")
     add("layout", "drill_ring", "glue the tiled 1:1 template, punch 48 holes", 1, 60, "S3")
     add("layout", "stabilizer_ring", "glue the tiled 1:1 template, punch 36 holes", 1, 50, "S3")
@@ -633,10 +645,13 @@ def ops():
     add("drill", "stabilizer_ring", "drill 36 holes D5 to D5.8", 36, 2.0, "S3")
     add("tap", "stabilizer_ring", "tap M6 x 6 through 20", 6, 3, "S3")
     # arms
-    add("mill", "descent_arm", "mill the blank to the outline, the tongue and the post (as drawn, one piece), 3 arms", 3, 330, "S4")
-    add("drill", "descent_arm", "drill keeper D6.6 and 2 x D5.0 pad taps", 3, 8, "S4")
-    add("tap", "descent_arm", "tap 2 x M6 in the post top", 6, 3, "S4")
+    add("mill", "descent_arm", "mill the plate blank to the outline and the tongue (plate 20 only, no post), 3 plates", 3, 90, "S4")
+    add("drill", "descent_arm", "drill keeper D6.6 and 2 x D6.6 post bolt holes", 9, 2, "S4")
     add("deburr", "descent_arm", "deburr", 3, 10, "S4")
+    add("mill", "descent_post", "face both ends of the sawn bar square to 96.86 (set-up 15 plus cutting 5)", 3, 20, "S4")
+    add("drill", "descent_post", "drill 4 x D5.0 on the drill press (2 bottom 14 deep, 2 top 12 deep)", 12, 2, "S4")
+    add("tap", "descent_post", "tap 4 x M6", 12, 3, "S4")
+    add("deburr", "descent_post", "deburr", 3, 5, "S4")
     # cleat blocks, pads
     add("mill", "cleat_block", "face to 32.5, mill the pocket 20.2 x 17.5 x 42, square the ends", 3, 45, "S2")
     add("drill", "cleat_block", "4 x D9 and the keeper D6.6 / D5.0", 6, 2.5, "S2")

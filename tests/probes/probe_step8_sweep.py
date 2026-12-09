@@ -29,7 +29,7 @@ POSES = ("load", "start", "capture_end", "park", "top_stop")
 OUT = pathlib.Path(os.environ["STEP8_OUT_DEV"]) / "step8_sweep.json" if os.environ.get("STEP8_OUT_DEV") else ROOT / "results" / "probes" / "step8_sweep.json"
 QSTEP = ROOT / "research" / "quinn" / "sketch3d" / "out" / "jig3d_start.step"
 DZ_LO, COARSE, FINE, PREFILTER, REFINE, WIN = -500.0, 10.0, 1.0, 40.0, 30.0, 10.0
-PARTS = ("tie_segment", "top_bracket", "bottom_bracket", "roller_carrier", "descent_arm", "descent_pad", "cleat_block", "loadcell_seat", "loadcell_carrier",
+PARTS = ("tie_segment", "top_bracket", "bottom_bracket", "roller_carrier", "descent_arm", "descent_post", "descent_pad", "cleat_block", "loadcell_seat", "loadcell_carrier",
          "fastener_heads")
 X = "abc"
 
@@ -133,8 +133,8 @@ def main():
                 add("bridge", arc, oid, shapes[arc], qshape[oid])
     # moving brackets and roller carrier against the static arm, pad, cleat block, seat, carrier, nut stacks and Quinn cell
     for x in X:
-        targets = [f"descent_arm_{x}", f"descent_pad_{x}", f"cleat_block_{x}", f"loadcell_seat_{x}", f"loadcell_carrier_{x}"] + \
-                  [i for i in shapes if i.startswith((f"head_cleat_{x}_", f"nut_cleat_{x}_"))]
+        targets = [f"descent_arm_{x}", f"descent_post_{x}", f"descent_pad_{x}", f"cleat_block_{x}", f"loadcell_seat_{x}", f"loadcell_carrier_{x}"] + \
+                  [i for i in shapes if i.startswith((f"head_cleat_{x}_", f"nut_cleat_{x}_", f"head_post_{x}_"))]
         # Quinn's loadcell_x and loadcell_foot_x are not swept: the cell moved 41 mm outboard (DN 63 (j)) and his solids sit where it no longer is; the built seat and carrier stand for it
         for mv in (f"top_bracket_{x}", f"bottom_bracket_{x}", f"roller_carrier_{x}"):
             if mv not in shapes:

@@ -23,10 +23,10 @@ exec(compile(_src[:_src.index("\ntry:\n    main()")], R.__file__, "exec"), R.__d
 import step8col as C  # noqa: E402
 import step8lib as L  # noqa: E402
 
-R.OUT = ROOT / "docs" / "renders" / "step8.6"
+R.OUT = pathlib.Path(os.environ["STEP86_OUT"]) if os.environ.get("STEP86_OUT") else ROOT / "docs" / "renders" / "step8.6"      # STEP86_OUT: render into another folder, copy only the PNGs that changed
 R.COL.update({"column": "#9AA5B1", "tie_ring": "#7F8C8D", "rail": "#34495E", "drill_ring": "#5DADE2", "link_pipe": "#222222", "link_socket": "#E67E22", "tower": "#58D68D", "tie_seg": "#7F8C8D", "foot_saddle": "#E67E22", "t_": "#9AA5B1", "rail_": "#34495E",
               "top_bracket": "#E67E22", "bottom_bracket": "#E67E22", "stabilizer_ring": "#48C9B0", "roller_carrier": "#1F618D",
-              "anchor": "#A569BD", "loadcell_carrier": "#7D3C98", "loadcell_seat": "#6C3483", "top_guide": "#D4AC0D", "descent_arm": "#CB4335", "cleat_block": "#8E44AD",
+              "anchor": "#A569BD", "loadcell_carrier": "#7D3C98", "loadcell_seat": "#6C3483", "top_guide": "#D4AC0D", "descent_arm": "#CB4335", "descent_post": "#E74C3C", "cleat_block": "#8E44AD",
               "descent_pad": "#F1948A", "jackscrew": "#566573", "coupling_sleeve": "#AAB7B8", "liftmotor": "#F4D03F", "motor_keepout": "#FADBD8",
               "head_": "#111111", "nut_": "#555555", "lift_nut": "#B9770E", "Q carriage": "#2E4053", "Q stab_carriage": "#2E4053",
               "hgh": "#2E4053", "bolt_cleat": "#17202A", "Q home_switch": "#D35400", "Q camera": "#7B241C"})
@@ -35,7 +35,7 @@ O = V(0, 0, 0)
 Z = V(0, 0, 1)
 PARTS = ("t_crossbar", "t_stem", "foot_saddle", "t_joint", "column", "rail", "tower", "tie_segment", "link_pipe", "link_socket", "drill_ring",
          "top_bracket", "bottom_bracket", "stabilizer_ring", "roller_carrier", "anchor_block", "loadcell_carrier", "loadcell_seat", "top_guide",
-         "descent_arm", "cleat_block", "descent_pad", "jackscrew", "liftmotor", "motor_keepout", "stand_receiver", "collet", "holder", "washer", "wingnut",
+         "descent_arm", "descent_post", "cleat_block", "descent_pad", "jackscrew", "liftmotor", "motor_keepout", "stand_receiver", "collet", "holder", "washer", "wingnut",
          "fastener_heads", "fastener_heads_mov")
 LOG = []
 
@@ -136,11 +136,11 @@ def r2f(S, moves, p, Qs, x, dz, ylim=(1040.0, 1210.0), xlim=(-110.0, 110.0)):
     shift = L.G(p, "loadcell.cell_shift")["abc".index(x)]
     cell = rot(cell)
     cell.translate(V(0, C.SIDE_SEAT[x] * shift, 0))
-    cols = {"column": "#9AA5B1", "rail": "#34495E", "descent arm": "#CB4335", "cleat block": "#8E44AD", "descent pad": "#F1948A", "load cell": "#F4D03F", "cell seat": "#6C3483",
+    cols = {"column": "#9AA5B1", "rail": "#34495E", "descent arm": "#CB4335", "descent post": "#E74C3C", "cleat block": "#8E44AD", "descent pad": "#F1948A", "load cell": "#F4D03F", "cell seat": "#6C3483",
             "cell carrier": "#7D3C98", "bolt, strip, nut": "#E67E22", "HGH15CA blocks": "#2E86C1", "bottom bracket": "#D68910", "top bracket": "#F5B041"}
     up = lambda sh, d: _shift(rot(sh), d)
     items = [("column", rot(S["column_" + x]), 0.3), ("rail", rot(S["rail_lift_" + x]), 0.9), ("rail", rot(S["rail_stab_" + x]), 0.9),
-             ("descent arm", rot(S["descent_arm_" + x]), 0.9), ("cleat block", rot(S["cleat_block_" + x]), 0.9), ("descent pad", rot(S["descent_pad_" + x]), 0.9),
+             ("descent arm", rot(S["descent_arm_" + x]), 0.9), ("descent post", rot(S["descent_post_" + x]), 0.9), ("cleat block", rot(S["cleat_block_" + x]), 0.9), ("descent pad", rot(S["descent_pad_" + x]), 0.9),
              ("load cell", cell, 0.9), ("cell seat", rot(S["loadcell_seat_" + x]), 0.9), ("cell carrier", rot(S["loadcell_carrier_" + x]), 0.9)]
     items += [("bolt, strip, nut", rot(S[k]), 0.9) for k in S if k.startswith(("bolt_cleat_%s_" % x, "head_cleat_%s_" % x, "nut_cleat_%s_" % x, "nut_cleat_strip_%s" % x))]
     items += [("HGH15CA blocks", up(S["hgh_stab_" + x], dz), 0.7), ("HGH15CA blocks", up(S["hgh_lift_" + x], dz), 0.7),
@@ -278,7 +278,7 @@ def main():
     Tl = at_pose(S, moves, "load")
     zl = Tl["bottom_bracket_c"].BoundBox.ZMin + 4.0
     fig, ax = plt.subplots(figsize=(10, 9))
-    cut(ax, Tl, ["column_c", "rail_lift_c", "rail_stab_c", "descent_arm_c", "cleat_block_c", "descent_pad_c", "bottom_bracket_c"], V(0, 0, zl), V(1, 0, 0), V(0, 1, 0), Z)
+    cut(ax, Tl, ["column_c", "rail_lift_c", "rail_stab_c", "descent_arm_c", "descent_post_c", "head_post_c_0", "head_post_c_1", "cleat_block_c", "descent_pad_c", "bottom_bracket_c"], V(0, 0, zl), V(1, 0, 0), V(0, 1, 0), Z)
     zbolt = L.G(p, "descent.cleat_bolt_z")[0] + D_                                  # lowest cleat bolt: head, shank, strip, washer and nut cut on the bolt axis
     cut(ax, Tl, ["cleat_block_c", "head_cleat_c_0", "bolt_cleat_c_0", "nut_cleat_strip_c", "nut_cleat_c_0"], V(0, 0, zbolt), V(1, 0, 0), V(0, 1, 0), Z, alpha=0.55)
     ax.set_xlim(-110, 170)

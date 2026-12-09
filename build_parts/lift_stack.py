@@ -1,5 +1,5 @@
 """Step 8.6 lift stack per column: anchor block and cover (6061), load-cell carrier (steel), load-cell seat (steel L), top guide (M-4, 6061: guide
-block, column bracket, stop face and home-switch tab in one body), descent arm (M-5: arm, cleat, post weldment, bolted to the column), descent pad,
+block, column bracket, stop face and home-switch tab in one body), descent arm (M-5: 20 plate with the tongue, DN 63 (l)), descent post (sawn 40 x 15 flat bolted to the plate), cleat block, descent pad,
 jack screw (Tr14x3 bar, ends turned), coupling sleeve (bent sheet) and the lift motor (17HS19-2004S1, NEMA 17 frame DECLARED to NEMA ICS 16).
 Work order rows 22 to 30 (1.2, 6.2). Column frame (step8col), start pose, z_S; every item here is fixed (does not ride the lift).
 Run through step8_build.py (STEP8_PARTS=lift_stack)."""
@@ -158,19 +158,34 @@ def build_descent_arm(p, x):
     z0 = g("descent.arm_z") + d["D"]
     z1 = z0 + g("frame_upper.descent_arm_thickness")
     q = d["q"]
-    zp1 = q["descent_stop_post_c"]["bbox"][5]                        # post top 1232.39
     R = g("frame_upper.radius")
     ch, pw, pdp, s_blk, keeper = g("descent.cleat_block")
     s_end = R + ARM_END                                              # s 330: suite W3 envelope (Quinn's arm box s 310 grown by R 311 - 290 = 21, less 1)
     bar = C.tbox(173.76, 272.0, sa, 70.96, 110.96, z0, z1)
     tie = C.tbox(263.0, s_end, sa, 62.0, 108.0, z0, z1)
     tongue = C.tbox(s_blk, s_end, sa, BLOCK_T1 - pdp, BLOCK_T1 + 0.5, z0, z1)       # t 45 to 63.0 (0.5 overlap with the tie), s from the block start
-    post = C.poly(post_pts(x), z1 - 0.5, zp1)
-    body = C.fuse([bar, tie, tongue, post])
+    body = C.fuse([bar, tie, tongue])
     tools = [C.zcyl(keeper_s(p), sa * (BLOCK_T1 - pdp / 2.0), keeper[0] / 2.0, z0 - 1, z1 + 1)]
+    pb = g("descent.post_bolts")
     for (s, t) in pad_bolt_pts(x):
-        tools.append(C.zcyl(s, t, 5.0 / 2, zp1 - 12.0, zp1 + 1))     # M6 tapped 12 in the post top
+        tools.append(C.zcyl(s, t, pb[2] / 2.0, z0 - 1, z1 + 1))       # D6.6 through the plate under each post joint bolt (Step 8.7)
     return C.solid(C.place(C.cut(body, tools), x))
+
+
+def build_descent_post(p, x):
+    """Post: saw-cut 40 x 15 flat bar (descent.post_stock), square ends, standing on the plate top and ending at the pad seat (Quinn's descent_stop_post top, z_S 1232.39).
+    Plan = POST_QUINN. 2 x M6 tapped (D5.0) 14 deep in the bottom for the joint bolts from under the plate, 2 x M6 tapped 12 deep in the top for the pad (Step 8.7, DN 63 (l))."""
+    g = lambda k: L.G(p, k)
+    d = dims(p)
+    z1 = g("descent.arm_z") + d["D"] + g("frame_upper.descent_arm_thickness")     # plate top
+    zp1 = d["q"]["descent_stop_post_c"]["bbox"][5]                               # post top 1232.39
+    pb = g("descent.post_bolts")
+    post = C.poly(post_pts(x), z1, zp1)
+    tools = []
+    for (s, t) in pad_bolt_pts(x):
+        tools.append(C.zcyl(s, t, pb[1] / 2.0, z1 - 1, z1 + pb[4]))        # joint taps from the bottom
+        tools.append(C.zcyl(s, t, 5.0 / 2, zp1 - 12.0, zp1 + 1))           # pad taps from the top
+    return C.solid(C.place(C.cut(post, tools), x))
 
 
 BLOCK_T0, BLOCK_T1 = 30.0, 62.5      # cleat block |t| from the column side face to 62.5 (the old plate block footprint)
@@ -291,10 +306,13 @@ def export(p=None):
     L.export_part("descent_arm", [(f"descent_arm_{x}", build_descent_arm(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "steel plate 20, sawn and drilled, tongue in the cleat block pocket", "material": "steel",
         "features": ["one 20 thick plate: bar |t| 70.96 to 110.96 from s 173.76 to 272, tie |t| 62 to 108 from s 263 to 330, tongue |t| 45 to 62.5 over s 288 to 330 (drops into the cleat block pocket)",
-                     "post 40 x 15 x 96.86 at the pad azimuth (176 / 4 / 296), top z_S 1232.39",
                      "1 x D6.6 keeper hole along z through the tongue at s 297, |t| 53.75 (M6 x 100 into the cleat block)",
-                     "post top 2 x M6 tapped (D5.0) 12 deep for the pad",
-                     "post 40 x 15 on the bar, one piece (cut from plate, no weld); the column bolts moved to the cleat block (DN 63 (i))"]})
+                     "2 x D6.6 through the plate at the pad bolt points (post joint bolts M6 from under the plate, DN 63 (l))",
+                     "the post is a separate part (descent_post); the column bolts moved to the cleat block (DN 63 (i))"]})
+    L.export_part("descent_post", [(f"descent_post_{x}", build_descent_post(p, x)) for x in "abc"], {
+        "module": "build_parts/lift_stack.py", "make": "sawn 40 x 15 S235 flat bar, square ends, 4 tapped holes, bolted to the arm plate", "material": "steel",
+        "features": ["40 x 15 x 96.86 at the pad azimuth (176 / 4 / 296), bottom on the plate top, top z_S 1232.39",
+                     "bottom 2 x M6 tapped (D5.0) 14 deep for the joint bolts from under the plate", "top 2 x M6 tapped (D5.0) 12 deep for the pad"]})
     L.export_part("cleat_block", [(f"cleat_block_{x}", build_cleat_block(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "steel block 110 tall, sawn and milled, bolted through the column", "material": "steel",
         "features": ["block s 288 to 330, |t| 30 to 62.5, 110 tall z_S 1096 to 1206",

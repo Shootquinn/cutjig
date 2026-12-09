@@ -364,13 +364,21 @@ PARTS = [
          holes=[None,   # 0 RETIRED: column through-bolts (DN 63 (a): the cap bolts to the tower)
                 dict(name="cap bolts to the tower", d=lambda p: N("tower.cap_bolts", p)[1], count=lambda p: N("tower.cap_bolts", p)[0],
                      mate="tower_{x}")]),
-    dict(id="descent_arm", step="8.6", module="lift_stack", make="steel flat 40 x 20, bolted to the column, no weld (close report section 4)",
+    dict(id="descent_arm", step="8.6", module="lift_stack", make="steel plate 20, sawn and drilled, no weld (DN 63 (l): the post is a separate bolted part)",
          inst=per("descent_arm_{x}"),
-         layout=[[qd("descent_arm", x), qd("descent_stop_post", x)] for x in X], ride=True,
+         layout=[[qd("descent_arm", x)] for x in X], ride=True,
          clear=[[f"rail_lift_{x}", f"rail_stab_{x}", f"bottom_bracket_{x}", "stabilizer_ring", f"loadcell_seat_{x}"] + LINK_PIPES for x in X],
          place=[("bottom_z", lambda p: K("descent.arm_z", p) + D(p), 0.1, "eq")],
          holes=[dict(name="keeper hole through the tongue, D6.6 (the column bolts moved to the cleat block, T-137)", d=lambda p: K("descent.cleat_block", p)[4][0],
-                     count=lambda p: 1)]),
+                     count=lambda p: 1 + N("descent.post_bolts", p)[0]),      # the D6.6 holes of the plate: keeper plus the post joint bolts (Step 8.7)
+                dict(name="post joint bolts, clearance through the plate (Step 8.7, DN 63 (l))", d=lambda p: N("descent.post_bolts", p)[2], count=lambda p: N("descent.post_bolts", p)[0],
+                     mate="descent_post_{x}", zone=lambda x: qd("descent_stop_post", x), zone_axes="xy", ride=True)]),
+    dict(id="descent_post", step="8.7", module="lift_stack", make="sawn 40 x 15 flat bar, square ends, bolted to the arm plate (DN 63 (l))", inst=per("descent_post_{x}"),
+         layout=[[qd("descent_stop_post", x)] for x in X], ride=True,
+         clear=[[f"rail_lift_{x}", f"rail_stab_{x}", f"bottom_bracket_{x}", "stabilizer_ring", f"loadcell_seat_{x}"] + LINK_PIPES for x in X],
+         place=[("top_z", lambda p: quinn("start")["descent_stop_post"]["bbox"][5], 0.05, "eq")],
+         holes=[dict(name="4 x D5.0 taps: 2 joint bolts in the bottom, 2 pad bolts in the top (Step 8.7, DN 63 (l))", d=lambda p: N("descent.post_bolts", p)[1],
+                     count=lambda p: N("descent.post_bolts", p)[0] + N("descent.pad_bolts", p)[0], mate=["descent_arm_{x}", "descent_pad_{x}"])]),
     dict(id="cleat_block", step="8.6.5", module="lift_stack", make="machined steel block 60 tall, bolted through the column (DN 63 (i), B3)", inst=per("cleat_block_{x}"),
          layout=None, machined="steel", clear=[[], [], []],
          holes=[dict(name="4 x M8 clearance through along t, coaxial with the column bores", d=lambda p: N("descent.cleat_bolts", p)[2],
@@ -379,7 +387,7 @@ PARTS = [
          layout=[[qd("descent_stop", x)] for x in X], clear=[[], [], []],
          place=[("face_z", lambda p: K("stop.height_z", p) + K("ring.position_above_tip", p) + D(p), 0.1, "eq")],
          holes=[dict(name="pad bolts to the post", d=lambda p: N("descent.pad_bolts", p)[1], count=lambda p: N("descent.pad_bolts", p)[0],
-                     mate="descent_arm_{x}")]),
+                     mate="descent_post_{x}")]),
     dict(id="jackscrew", step="8.6", module="lift_stack", make="bought Tr14x3 bar, ends turned", inst=per("jackscrew_{x}"),
          layout=col(["screw_{x}", "screw_end_{x}"]), env_top_park=True, clear=col(["rail_lift_{x}", "rail_stab_{x}", "column_{x}"]),
          place=[("bar_length", lambda p: N("jackscrew.bar_length", p), 0.5, "eq"), ("axis_r", lambda p: K("jackscrew.pitch_radius", p), 0.1, "eq")]),
@@ -465,7 +473,7 @@ RATINGS_DUE = {  # rating id: (load key, step, closes)
     "stand_path_n5": ("stop.rated_load", "8.5", "R2-13, G-1, T-030, T-038"),
     # node_wedge_n5 RETIRED, Step 8.6.4 (T-117): the wedges retired with the T frame, DN 63 (c); no rating is written for them
     "core_axial_n5": ("stop.rated_load", "8.5", "G-2, N5"),
-    "descent_pad_post_arm": ("stop.rated_load", "8.6", "R2-10, R2-16a, R2-16d"),
+    "descent_pad_post_arm": ("stop.rated_load", "8.6", "R2-10, R2-16a, R2-16d"),   # Step 8.7: split into post compression, post bearing, joint bolt tension, arm bar bending
     "descent_cleat_joint": ("descent.cleat_moment", "8.6", "R2-16a, I-7"),
     "column_foot": ("icd.column_foot_moment", "8.6", "R2-16g, T-001"),
     "top_guide_stall_up": ("liftload.f_stall_up", "8.6", "G-7, R2-1"),
@@ -1380,7 +1388,7 @@ def head_overlap_errors(iid, e, tol=0.1):
             if o not in seats and max(v.values()) > tol]
 
 
-HEAD_GROUPS = ("head_cleat", "nut_cleat", "head_topguide", "head_seat", "head_pad",
+HEAD_GROUPS = ("head_cleat", "nut_cleat", "head_topguide", "head_seat", "head_pad", "head_post",
                "head_topbracket", "head_botbracket", "head_ringbracket", "head_stabbracket", "head_nutscrew", "nut_rollerstud", "head_stand",
                "head_tower", "head_linksocket")   # 8.6.2: gusset, gusset-flange and link-rod nut groups retired (DN 63 (c), (d)); tower and link socket groups new
 
@@ -1906,11 +1914,11 @@ def test_control_print_plan_cap_and_stale_total_fire():
 
 # ================================================================== Step 8.6.5 swept clearances (T-140; Designer gate FIX 4)
 SWEEP = ROOT / "results" / "probes" / "step8_sweep.json"
-SWEEP_PARTS = ("tie_segment", "top_bracket", "bottom_bracket", "roller_carrier", "descent_arm", "descent_pad", "cleat_block", "loadcell_seat", "loadcell_carrier", "fastener_heads")   # same list as the probe
+SWEEP_PARTS = ("tie_segment", "top_bracket", "bottom_bracket", "roller_carrier", "descent_arm", "descent_post", "descent_pad", "cleat_block", "loadcell_seat", "loadcell_carrier", "fastener_heads")   # same list as the probe
 SWEEP_GAP = 10.0                  # mm, least gap in the sweep (DN 63 (i): the bridge arcs, brackets and the arm / pad / cell hold 10.0)
 SWEEP_BRIDGE_ARCS = ("tie_seg_2", "tie_seg_5", "tie_seg_8")
 SWEEP_BRACKETS = tuple(f"{b}_{x}" for b in ("top_bracket", "bottom_bracket") for x in X)
-SWEEP_TARGETS = ("descent_arm", "descent_pad", "cleat_block", "loadcell_seat", "loadcell_carrier")      # per column, against each bracket
+SWEEP_TARGETS = ("descent_arm", "descent_post", "descent_pad", "cleat_block", "loadcell_seat", "loadcell_carrier")      # per column, against each bracket
 
 
 def sweep_errors(data, gap, pairs_want):
@@ -1962,7 +1970,7 @@ def test_S3_brackets_hold_the_gap_to_arm_pad_cleat_block_nuts_cell_seat_and_carr
     data = _sweep_data()
     want = [(f"{t}_{x}", f"{b}_{x}") for x in X for b in ("top_bracket", "bottom_bracket") for t in SWEEP_TARGETS]
     names = {r["static"] for r in data["pairs"]}
-    want += [(n, f"{b}_{x}") for x in X for b in ("top_bracket", "bottom_bracket") for n in sorted(names) if n.startswith((f"head_cleat_{x}_", f"nut_cleat_{x}_"))]
+    want += [(n, f"{b}_{x}") for x in X for b in ("top_bracket", "bottom_bracket") for n in sorted(names) if n.startswith((f"head_cleat_{x}_", f"nut_cleat_{x}_", f"head_post_{x}_"))]
     assert any(w[0].startswith("nut_cleat") for w in want), "no nut stack in the sweep record"
     fail_first(sweep_errors(data, SWEEP_GAP, want))
 
@@ -1973,3 +1981,112 @@ def test_control_sweep_gap_deflection_and_absent_pair_fire():
     assert sweep_errors(data, 10.0, [("a", "b"), ("c", "d")]) == []                 # 9.6 passes: inside the 0.5 deflection of 10.0 is 9.5
     assert sweep_errors(dict(data, pairs=[dict(data["pairs"][0], min=9.4)]), 10.0, [("a", "b")])      # 9.4 fires
     assert sweep_errors(data, 10.0, [("a", "x")])                                   # a missing pair reads absent
+
+
+# ------------------------------------------------------------------ Step 8.7 descent arm plate and bolted post (Design Note 63 (l))
+POST_BOLT_ELEMENTS = ("post compression", "post bearing on the plate", "joint bolt tension", "arm bar bending")
+
+
+def arm_plate_errors(name, bb, t, tol=0.05):
+    ext = bb[5] - bb[2]
+    return [] if abs(ext - t) <= tol else [f"{name}: z extent {ext:.2f} against the plate thickness {t} (a fused post makes it taller)"]
+
+
+def post_seat_errors(name, post_bb, arm_bb, pad_bb, top_z, tol=0.05, ptol=POS_TOL):
+    e = []
+    if abs(post_bb[2] - arm_bb[5]) > tol:
+        e.append(f"{name}: post bottom z {post_bb[2]:.2f} against the plate top {arm_bb[5]:.2f}")
+    if abs(post_bb[5] - top_z) > tol:
+        e.append(f"{name}: post top z {post_bb[5]:.2f} against the pad seat {top_z:.2f}")
+    if any(abs(post_bb[k] - pad_bb[k]) > ptol for k in (0, 1, 3, 4)):
+        e.append(f"{name}: post plan box {[round(post_bb[k], 2) for k in (0, 1, 3, 4)]} against the pad {[round(pad_bb[k], 2) for k in (0, 1, 3, 4)]}")
+    return e
+
+
+def joint_overlap_errors(name, ov, md, tol=0.1, gap=0.05):
+    e = []
+    if ov is None:
+        return [f"{name}: ABSENT FEATURE datum arm_overlap_mm3"]
+    if ov > tol:
+        e.append(f"{name}: post and plate overlap {ov:.1f} mm3 (a bolted joint has none)")
+    if md is None or max(md.values()) > gap:
+        e.append(f"{name}: post bottom does not bear on the plate top (min_dist {md})")
+    return e
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("x", X)
+def test_P87_1_descent_arm_is_a_20_thick_plate(x):
+    inst = _probe_inst()
+    e = inst.get(f"descent_arm_{x}")
+    assert e, f"descent_arm_{x}: MISSING probe entry"
+    fail_first(arm_plate_errors(f"descent_arm_{x}", e["bbox"], K("descent.cleat_plate")[0]))      # plate thickness 20 (params descent.cleat_plate; the builder reads frame_upper.descent_arm_thickness, also 20)
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("x", X)
+def test_P87_2_descent_post_stands_on_the_plate_top_at_the_pad_seat(x):
+    inst = _probe_inst()
+    for i in (f"descent_post_{x}", f"descent_arm_{x}", f"descent_pad_{x}"):
+        assert inst.get(i), f"{i}: MISSING probe entry"
+    top = quinn("start")["descent_stop_post"]["bbox"][5]
+    fail_first(post_seat_errors(f"descent_post_{x}", inst[f"descent_post_{x}"]["bbox"], inst[f"descent_arm_{x}"]["bbox"], inst[f"descent_pad_{x}"]["bbox"], top))
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("x", X)
+def test_P87_3_post_and_plate_share_no_volume_and_the_post_bears_on_the_plate(x):
+    inst = _probe_inst()
+    e = inst.get(f"descent_post_{x}")
+    assert e, f"descent_post_{x}: MISSING probe entry"
+    md = e.get("min_dist", {}).get(f"descent_arm_{x}")
+    fail_first(joint_overlap_errors(f"descent_post_{x}|descent_arm_{x}", e.get("datums", {}).get("arm_overlap_mm3"), md))
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("x", X)
+def test_P87_4_post_is_bolted_to_the_plate_two_bolts_coaxial_holes_in_both(x):
+    """Holes: the W4 rows descent_arm (post joint bolts) and descent_post (4 x D5.0 taps, coaxial with the plate and pad holes) carry the count, diameter and coaxiality;
+    this one names the pair and reads the joint bolt count from params."""
+    inst, p = _probe_inst(), _load_layered()
+    n, tap, clr = N("descent.post_bolts", p)[:3]
+    post = [h for h in inst[f"descent_post_{x}"]["holes"] if abs(h["d"] - tap) <= D_TOL and abs(h["axis"][2]) > 0.99]
+    low = sorted(h["c"][2] for h in post)[:n]
+    arm_z = inst[f"descent_arm_{x}"]["bbox"]
+    plate = [h for h in inst[f"descent_arm_{x}"]["holes"] if abs(h["d"] - clr) <= D_TOL and abs(h["axis"][2]) > 0.99 and arm_z[2] <= h["c"][2] <= arm_z[5]]
+    errs = []
+    if len(post) != n + N("descent.pad_bolts", p)[0]:
+        errs.append(f"descent_post_{x}: {len(post)} vertical D{tap} holes against {n + N('descent.pad_bolts', p)[0]}")
+    mates = [h for h in plate if any(math.hypot(h["c"][0] - c[0], h["c"][1] - c[1]) <= POS_TOL for c in [hh["c"] for hh in post])]
+    if len(mates) != n:
+        errs.append(f"descent_arm_{x}: {len(mates)} plate holes D{clr} coaxial with the post taps against {n}")
+    fail_first(errs)
+
+
+@H.label("discriminator", 8)
+def test_P87_5_descent_pad_post_arm_rating_is_split_and_every_element_reaches_sf_min():
+    r = json.loads(H.require(RATINGS).read_text(encoding="utf-8")).get("descent_pad_post_arm")
+    assert r, "rating descent_pad_post_arm: MISSING entry"
+    el = r.get("elements", {})
+    sf = N("rating.sf_min")
+    errs = []
+    for key in POST_BOLT_ELEMENTS:
+        hit = {k: v for k, v in el.items() if key in k}
+        if not hit:
+            errs.append(f"descent_pad_post_arm: ABSENT FEATURE element {key!r}")
+        for k, v in hit.items():
+            if v < sf * r["load"]:
+                errs.append(f"descent_pad_post_arm: {k} {v} below {sf} x {r['load']}")
+    if not re.search(r"lever", str(r.get("basis", "")), re.I):
+        errs.append("descent_pad_post_arm: basis does not state the tipping lever")
+    fail_first(errs)
+
+
+@H.label("invariant", 4)
+def test_control_post_plate_joint_planted_bad_fire():
+    bb_arm, bb_post, bb_pad = [0, 0, 1116.0, 1, 1, 1136.0], [0, 0, 1136.0, 1, 1, 1232.4], [0, 0, 1232.4, 1, 1, 1244.4]
+    assert arm_plate_errors("a", bb_arm, 20.0) == [] and arm_plate_errors("a", [0, 0, 1116.0, 1, 1, 1232.4], 20.0)
+    assert post_seat_errors("p", bb_post, bb_arm, bb_pad, 1232.4) == []
+    assert post_seat_errors("p", [0, 0, 1135.5, 1, 1, 1232.4], bb_arm, bb_pad, 1232.4) and post_seat_errors("p", bb_post, bb_arm, bb_pad, 1240.0)
+    assert joint_overlap_errors("j", 0.0, {"start": 0.0}) == [] and joint_overlap_errors("j", 37.0, {"start": 0.0}) and joint_overlap_errors("j", 0.0, {"start": 3.0})
+    assert joint_overlap_errors("j", None, {"start": 0.0})

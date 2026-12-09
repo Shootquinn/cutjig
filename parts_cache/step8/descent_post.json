@@ -1,0 +1,56 @@
+{
+ "module": "build_parts/lift_stack.py",
+ "make": "sawn 40 x 15 S235 flat bar, square ends, 4 tapped holes, bolted to the arm plate",
+ "material": "steel",
+ "features": [
+  "40 x 15 x 96.86 at the pad azimuth (176 / 4 / 296), bottom on the plate top, top z_S 1232.39",
+  "bottom 2 x M6 tapped (D5.0) 14 deep for the joint bolts from under the plate",
+  "top 2 x M6 tapped (D5.0) 12 deep for the pad"
+ ],
+ "part": "descent_post",
+ "step": "output/step8/descent_post.step",
+ "instances": [
+  {
+   "id": "descent_post_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 57094.876,
+   "bbox": [
+    -215.871,
+    -6.001,
+    1135.53,
+    -198.122,
+    34.953,
+    1232.39
+   ]
+  },
+  {
+   "id": "descent_post_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 57094.876,
+   "bbox": [
+    198.122,
+    -6.001,
+    1135.53,
+    215.871,
+    34.953,
+    1232.39
+   ]
+  },
+  {
+   "id": "descent_post_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 57094.876,
+   "bbox": [
+    69.7,
+    -202.01,
+    1135.53,
+    112.23,
+    -170.99,
+    1232.39
+   ]
+  }
+ ]
+}

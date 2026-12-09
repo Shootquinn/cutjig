@@ -7,4 +7,4 @@ Expected empty, and it is. No weld in the build of record: `frame_upper.weld_seq
 | Weld | Parts | Reason |
 |---|---|---|
 
-No welds. The descent arm post is one piece with the plate in the model (open item 1 in basement_hours.md and the report), so no weld joins them.
+No welds. The descent arm post is a separate sawn bar bolted to the plate (2 x M6 from under the plate, DN 63 (l)), so no weld joins them.

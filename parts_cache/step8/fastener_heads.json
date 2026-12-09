@@ -92,6 +92,14 @@
    "descent_stop_a",
    "descent_stop"
   ],
+  "head_post_a_0": [
+   "descent_arm_a",
+   "descent_post_a"
+  ],
+  "head_post_a_1": [
+   "descent_arm_a",
+   "descent_post_a"
+  ],
   "head_cleat_b_0": [
    "cleat_block_b"
   ],
@@ -179,6 +187,14 @@
    "descent_pad_b",
    "descent_stop_b",
    "descent_stop"
+  ],
+  "head_post_b_0": [
+   "descent_arm_b",
+   "descent_post_b"
+  ],
+  "head_post_b_1": [
+   "descent_arm_b",
+   "descent_post_b"
   ],
   "head_cleat_c_0": [
    "cleat_block_c"
@@ -268,6 +284,14 @@
    "descent_stop_c",
    "descent_stop"
   ],
+  "head_post_c_0": [
+   "descent_arm_c",
+   "descent_post_c"
+  ],
+  "head_post_c_1": [
+   "descent_arm_c",
+   "descent_post_c"
+  ],
   "head_stand_0": [
    "stand_receiver",
    "receiver"
@@ -302,7 +326,7 @@
   ]
  },
  "features": [
-  "ISO 4762 heads dk x k, DIN 7984 M4 low heads, ISO 4032 M8 nuts as e-diameter cylinders, ISO 7379 d 5 heads, M12x1.5 thin nut, DIN 6319 stacks; 71 instances"
+  "ISO 4762 heads dk x k, DIN 7984 M4 low heads, ISO 4032 M8 nuts as e-diameter cylinders, ISO 7379 d 5 heads, M12x1.5 thin nut, DIN 6319 stacks; 77 instances"
  ],
  "part": "fastener_heads",
  "step": "output/step8/fastener_heads.step",
@@ -602,6 +626,34 @@
    ]
   },
   {
+   "id": "head_post_a_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -211.299,
+    19.45,
+    1109.53,
+    -201.299,
+    29.45,
+    1115.53
+   ]
+  },
+  {
+   "id": "head_post_a_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    -212.691,
+    -0.502,
+    1109.53,
+    -202.691,
+    9.498,
+    1115.53
+   ]
+  },
+  {
    "id": "head_cleat_b_0",
    "valid": true,
    "solids": 1,
@@ -896,6 +948,34 @@
    ]
   },
   {
+   "id": "head_post_b_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    201.299,
+    19.45,
+    1109.53,
+    211.299,
+    29.45,
+    1115.53
+   ]
+  },
+  {
+   "id": "head_post_b_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    202.691,
+    -0.502,
+    1109.53,
+    212.691,
+    9.498,
+    1115.53
+   ]
+  },
+  {
    "id": "head_cleat_c_0",
    "valid": true,
    "solids": 1,
@@ -1187,6 +1267,34 @@
     104.95,
     -177.115,
     1243.89
+   ]
+  },
+  {
+   "id": "head_post_c_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    76.975,
+    -195.885,
+    1109.53,
+    86.975,
+    -185.885,
+    1115.53
+   ]
+  },
+  {
+   "id": "head_post_c_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 471.239,
+   "bbox": [
+    94.95,
+    -187.115,
+    1109.53,
+    104.95,
+    -177.115,
+    1115.53
    ]
   },
   {

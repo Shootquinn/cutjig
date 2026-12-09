@@ -10,7 +10,8 @@ Every saw cut. 8020 members are whole stock pieces from bom_stock_allocation.md 
 | 30-6060 | 30 x 60 profile | 952 | 952 | 1 | t_crossbar | whole, no cut; allocation X |
 | 30-6060 | 30 x 60 profile | 644 | 644 | 1 | t_stem | whole, no cut; allocation S |
 | S235 flat 110 x 35 | bar 200 | - | 42 | 3 | cleat_block | hacksaw, then mill to 110 x 42 x 32.5 |
-| S235 block 120 x 70 | bar 520 | - | 165 | 3 | descent_arm | hacksaw blank (open item 1) |
+| S235 flat 70 x 20 | bar 500 | - | 160 | 3 | descent_arm | hacksaw plate blank |
+| S235 flat 40 x 15 | bar 320 | - | 99 | 3 | descent_post | hacksaw, then face both ends to 96.86 |
 | S235 flat 40 x 12 | bar 100 | - | 15 | 3 | descent_pad |  |
 | S235 flat 80 x 35 | bar 300 | - | 93 | 3 | loadcell_seat |  |
 | S235 flat 60 x 60 | bar 300 | - | 85 | 3 | loadcell_carrier |  |

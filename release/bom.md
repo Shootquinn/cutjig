@@ -12,8 +12,9 @@ Counts: built parts from parts_cache/step8 (MEASURED); fasteners counted from th
 | cleat_block | cleat_block | sawn-drilled | 3 | S235 flat 110 x 35 | cut 42 long from the bar, mill to 110 x 42 x 32.5; keeper hole and pocket 20.2 x 17.5 |
 | collet | collet | printed | 7 | CF-PC (Prusament PC Blend Carbon Fiber) | 64.7 h planned |
 | column | column | whole-8020 | 3 | 30-6060 on hand, 1540 whole | no cut (ruling 17) |
-| descent_arm | descent_arm | machined | 3 | S235 block 120 x 70 | ONE PIECE as drawn: 20 plate outline plus a 96.9 tall post 40 x 15 (bbox 159 x 67.2 x 116.9); needs a 120 x 70 x 165 blank, 10.5 kg to 1.6 kg (open item 1) |
+| descent_arm | descent_arm | machined | 3 | S235 flat 70 x 20 | PLATE 20 only (DN 63 (l)): blank = outline envelope 156 x 66 x 20 plus saw kerf; mill the outline and the tongue; 3 D6.6 holes (keeper, 2 post bolts); the post is a separate part |
 | descent_pad | descent_pad | sawn-drilled | 3 | S235 flat 40 x 12 | 40 x 15 x 12; 2 x D6.6 with D11 x 6.5 counterbore |
+| descent_post | descent_post | sawn-drilled | 3 | S235 flat 40 x 15 | 40 x 15 x 96.86 (descent.post_stock): saw 99 from the bar, face both ends square to 96.86 on the mill; 2 x D5.0 tap 14 deep in the bottom, 2 x D5.0 tap 12 deep in the top |
 | drill_ring | drill_ring | plate-jigsaw | 1 | 6061-T6 plate 12 x 500 x 500 | annular plate cut with a jigsaw and drill press (Sean 2026-12-09) |
 | foot_saddle | foot_saddle | printed | 3 | CF-PC (Prusament PC Blend Carbon Fiber) | 66.3 h planned |
 | holder | holder | printed | 1 | CF-PC (Prusament PC Blend Carbon Fiber) | 16.6 h planned |
@@ -38,7 +39,7 @@ Counts: built parts from parts_cache/step8 (MEASURED); fasteners counted from th
 | washer | washer | sheet | 1 | PTFE sheet 1.3 mm, 180 x 180 | cut OD 172.1, bore from the probe; knife or circle cutter |
 | wingnut | wingnut | printed | 1 | CF-PC (Prusament PC Blend Carbon Fiber) | 13.0 h planned |
 
-Pieces 93; printed 37; shop-made (printed + sawn, drilled, machined, plate, turned, sheet) 70. Printed share by part count: 37 of 70 shop-made pieces = 52.9 %; 37 of 93 all pieces = 39.8 %.
+Pieces 96; printed 37; shop-made (printed + sawn, drilled, machined, plate, turned, sheet) 73. Printed share by part count: 37 of 73 shop-made pieces = 50.7 %; 37 of 96 all pieces = 38.5 %.
 
 ## Bought
 
@@ -67,7 +68,8 @@ Pieces 93; printed 37; shop-made (printed + sawn, drilled, machined, plate, turn
 | Stock | Size | Qty | Feeds | Note |
 |---|---|---|---|---|
 | S235 flat 110 x 35 | 200 mm | 1 | cleat_block | 3 cuts of 42 + kerf |
-| S235 block 120 x 70 | 520 mm | 1 | descent_arm | 3 blanks of 165 + kerf; 33 kg of steel for 4.8 kg of arms (open item 1) |
+| S235 flat 70 x 20 | 500 mm | 1 | descent_arm | 3 plate blanks of 160 + kerf |
+| S235 flat 40 x 15 | 320 mm | 1 | descent_post | 3 posts, cut 99 + kerf, faced to 96.86 |
 | S235 flat 40 x 12 | 100 mm | 1 | descent_pad | 3 cuts of 15 |
 | S235 flat 80 x 35 | 300 mm | 1 | loadcell_seat | 3 cuts of 93 |
 | S235 flat 60 x 60 | 300 mm | 1 | loadcell_carrier | 3 cuts of 85 |
@@ -96,6 +98,7 @@ Pieces 93; printed 37; shop-made (printed + sawn, drilled, machined, plate, turn
 | M8 washer 24 x 2 (fender) | ISO 7093-1 | 6 | 0 | under the seat clamp heads on the strip | ASSUMED thickness 2.5 in params, standard 2 |
 | M6 x 100 socket head cap screw | ISO 4762 | 3 | 0 | keeper through the arm tongue into the cleat block | descent.cleat_block (Designer FIX 3) |
 | M6 x 16 socket head cap screw | ISO 4762 | 6 | 0 | descent pad to arm post, 2 per pad | descent.pad_bolts, 6 head proxies |
+| M6 x 30 socket head cap screw 8.8 | ISO 4762 | 6 | 0 | arm post to arm plate, 2 per post from under the plate into the post bottom taps (10 engaged in the 14 deep tap) | descent.post_bolts, 6 head proxies |
 | M6 x 55 socket head cap screw | ISO 4762 | 12 | 2 | top guide cap to tower inserts, 4 per column | tower.cap_bolts |
 | M6 x 25 socket head cap screw | ISO 4762 | 6 | 0 | tower skirt to roll-in T-nuts, 2 per tower | tower.skirt_bolts |
 | M6 x 22 socket head cap screw | ISO 4762 | 44 | 5 | foot saddles 36, stand flange 8 | base.t_foot_bolts 12 per saddle; base.stand_node_bolts 8 |
