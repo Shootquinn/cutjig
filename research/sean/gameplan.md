@@ -1,5 +1,7 @@
 # Cut Jig Detailed Design Gameplan (sean)
 
+> **Sean, from Quinn (2026-12-09): I edited this gameplan directly.** I added ruling 20 and Step 8.75 (process repair) before the 8.8 close. Your Step 8 work departed from the method in five places: STEP-only CAD outside LLM-PLM, a run of small per-step test suites in place of one test plan for the jig, no Manager bookends or accumulator entries since Step 2, the shop release exempted from TDD, and gate evidence held only on your D: drive. You closed 8.7 while I was writing this; 8.8 does not close until 8.75 closes, and the 8.7 release is a draft until P-4 is done. Detail: "Detail 8.75" below. Push back in my gameplan if any item is wrong.
+
 **Document(s) under work:** cut jig detailed design on Quinn's 12.4 layout: params.yaml (geometry of record), build_parts/ step8 modules, output/step8/, tests/test_step8_parts.py, docs/renders/step8.6/, the 8.7 shop release tables (BOM, cut list, print list, drilling templates, assembly order)
 **Operational guide:** method/operational_guide.md. Contributor: sean. Scratch: research/sean/cr_scratch/. Repository sync rules: section "Repository Sync" at the end of this file.
 **Accumulator file:** research/sean/accumulator.md
@@ -39,6 +41,7 @@ Source tags: Q-12.4 = Notes from Quinn 2026-12-07 (12.4 handoff, archive lines 3
 17. **NO CUTTING OF 8020 (Quinn, 2026-12-08; overrides every column, base-member and cut-list line below).** Every 30-6060 piece is used whole from the stock on hand (`stock.on_hand`: 1540 x 4, 980 x 4, 952 x 1, 728 x 2, 644 x 2, 488 x 2, 468 x 2). No cuts, no mitres, no purchases of 8020. Columns are three whole 1540 30-6060 lengths (the fourth is a spare); the 60 x 60 x 4 steel tube columns, their welded foot plates and top stubs are void. Base star members are whole lengths butted at the hub with printed CF-PC node brackets for the odd angles (the 12.4 cuts C 559.96 from 644 and A/B 377.68 from 468 are void). Rails mount on the column face with M4 screws into M4 drop-in T-nuts in one face slot (rail holes at 60 pitch, 20 from each end). Report the jig height, stroke and capture that result on 1540 columns; if the drill height stack does not fit, tell Quinn in one line with the number.
 18. **Reference 8020 bracket (Quinn, 2026-12-08).** The proven printed 30-6060 joint bracket is `docs/reference/8020_bracket_v2_good.step` (60.6 x 136.4 x 136.4, 203 cm3; from Quinn's drivetrain test rig, `Vertical Test Rig Version 0.step` part "8020-14089 qmod v2"). Base every printed 8020 joint bracket (column feet, base star nodes, cross members) on it; the smaller v1 (`8020-14089 qmod.step`, 68 x 68 x 58) is superseded. Stock source: the QMRD3 80/20 order (inches), which matches `stock.on_hand` exactly. The four 1540 columns are in the drivetrain test rig now; three come out for the jig.
 19. **Lift stack stays at r 205 (Quinn, 2026-12-08).** With two rails per column (ruling 4) the jack screws stay at `jackscrew.pitch_radius` 205; the stop sleeve keeps its 11.68 to the drill bevel. The earlier option A (r 194) is void.
+20. **Process repair before release (Quinn, 2026-12-09).** Step 8.75 runs before 8.8 closes; the 8.7 release is a draft until 8.75 P-4 closes. CAD follows supplements/llm_plm_cad.md (PartDesign FCStd per part, assembly FCStd, STEP as export only); the jig has one test plan written to the end product; the Manager bookends every step and writes the accumulator; the shop release is a reader-facing deliverable under the TDD precondition. This overrides the Document Structure line and the "no prose and no TDD writing stages" line in Detail 8.7.
 
 ---
 
@@ -76,9 +79,10 @@ No prose document in Steps 8.6 to 8.8. The 8.7 shop release is tables plus a scr
 | 8.5 | Base and stand package | Engineer, Designer, Sean | 8.5 suite rows green | Complete 2026-12-08 (DN 61) |
 | 8.6 | Rings, columns and rail hardware: rail layout on two uncut 1200 rails per column, review fixes, weld and print conversion, rebuild, one cross-review. See detail 8.6. | The Engineer (layout, build, ratings), The Software Engineer (suite edits, red first), The Loftsman and The Topologist (one combined cross-review), Sean (gate) | Changed suite rows red on the current build, green after the rebuild | Closed 2026-12-09 (Sean gate; 468 / 468 green, lowest SF 2.049, print 297.1 h, least swept gap 10.0; Design Notes 63 (f) to (k)) |
 | 8.7 | Shop release: tables plus a script check. See detail 8.7. | The Engineer (tables, release_check.py), The Software Engineer (reviews the check), Sean (gate) | release_check.py red on an empty release, green on the tables | Closed 2026-12-09 (Sean gate at 9f00b2c; release_check 0 failures on 31 parts, 40 controls green; printed share 52.9 %; hand 110.4 h, print 297.1 h; Design Note 63 (l)) |
+| 8.75 | Process repair (ruling 20): LLM-PLM CAD, one jig test plan, Manager bookends and accumulator, shop release under TDD, evidence in the repo. See detail 8.75. | The Manager (open, close, accumulator 8.0 to 8.7), The Software Engineer (test plan, review), The Engineer (FCStd conversion, assembly), The Loftsman and The Topologist (conversion cross-review), The Designer and The Fact-Checker (Wave 2 on the release), Sean (gate) | Jig test plan reviewed and red first; FCStd parts match the STEP records; release outline validated | Not started; 8.8 holds for it (ruling 20) |
 | 8.8 | Close: rerun checks and pytest, accumulator, push, gate | The Manager, Sean | Rerun with hash comparison | In progress 2026-12-09 |
 
-**Execution order:** 8.6.1, 8.6.2, 8.6.3, 8.6.4, 8.7, 8.8. Closed-step detail is in the archive.
+**Execution order:** 8.6.1, 8.6.2, 8.6.3, 8.6.4, 8.7, 8.75, 8.8 (8.8 closes after 8.75; ruling 20). Closed-step detail is in the archive.
 
 ### Detail 8.6. Rings, columns and rail hardware
 
@@ -144,6 +148,38 @@ Tables plus one script check; no prose and no TDD writing stages. No qualificati
 - **8.7.2** Tables: BOM (bought, cut, printed, with counts and spares: 0 rails, 2 blocks); cut list (30-6060 star members C 560, A/B 378, spare 30 x 30, tube, flat bar); print list (part, qty, orientation, bbox, mass, printed share); drilling templates (one column pattern, plywood per DOCX 4.1 match-drilled through the assembled base, star members); weld list (expected empty or each with its reason).
 - **8.7.2 assembly order:** the build sequence with the load and unload sequence under the lead-only hold (drivers locked out, enable lamp off, before any reach under the ring or into the mesh), load-cell cable route from the three anchors to the box beside foot c, descent pads shimmed coplanar at fitting.
 - Block-out r3 replaces block-out r2 (docs/blockout/blockout_2026-12-07.md); r2 rows 12, 13 (cut rail runs) are dropped.
+
+### Detail 8.75. Process repair (Quinn, 2026-12-09; ruling 20)
+
+The Manager opens this step. Each item states what the record shows and what closes it.
+
+**P-1 CAD under LLM-PLM.**
+- Record: build_parts/step8lib.py builds each part from Part primitives (makeBox, makeCylinder, extrude, cut), `export_part` writes output/step8/<part>.step and closes the document unsaved. parts_cache/step8/ holds JSON only. step8_build.py builds all 33 parts in one script. No PartDesign Body, no per-part FCStd, no preflight_check, no assembly FCStd. The step8lib docstring cites LLM-PLM 7.6, but 7.6 relaxes feature detail in the exploratory pass, not the toolchain, and 8.6 was the production pass. Step 7 had assembly FCStds (output/jig_assembly.FCStd, parts_cache/assembly/).
+- Likely root cause: step8.5_designer_exploratory_gate.md line 23 says "FreeCAD is not installed on this machine (the `freecadcmd_path()` candidates in build_parts/common.py are absent)". `freecadcmd_path()` (common.py line 26) checks two hard-coded folders only. A winget install puts FreeCAD in neither and does not add it to PATH. After that run, STEP-only became the habit even where freecadcmd was found.
+- Fix the finder first: `freecadcmd_path()` also checks `shutil.which("freecadcmd")`, the FREECADCMD environment variable, and the winget and Program Files install folders for any FreeCAD 1.x; it raises with the folders it searched rather than returning None. A test covers the miss. No agent writes "FreeCAD is not installed" without listing the folders it searched.
+- Convert every released part to a PartDesign::Body in its own FCStd (one script, one part, one FCStd; step8lib stays as the shared helper), with preflight_check before any rebuild (LLM-PLM 5.2). FCStd files live on the D: scratch drive behind a junction (LLM-PLM section 4, cloud-synced roots) if OneDrive size is a problem.
+- Write an assembly script that builds output/step8/jig_assembly.FCStd from App::Links with placements checked against a ledger, plus the poses Quinn needs to review (load, start, capture_end, park, top_stop). STEP is exported from it.
+- Done when: each converted part's volume and bbox match its parts_cache/step8/<part>.json within 0.1 %; Quinn can open the assembly FCStd, change a sketch dimension in one part, and the next build's preflight reports the divergence instead of overwriting it. The Loftsman and The Topologist cross-review the converted parts (geometry cross-review rule, A.4 step 2).
+
+**P-2 One test plan for the jig.**
+- Record: since Step 2 there is no test plan written to the end product. Contracts were step-scoped and rewritten at each step: A4-1 to A4-4 (8.3), a 170-test CAD suite on stubs (8.4), "8.5 suite rows", 54 ids retired with 11 re-pin groups and 67 new ids (8.6.2), re-pins again at 8.6.4 and 8.6.5, and 468 ids by the 8.6 close. Checks are spread across eleven pytest files, blockout_check.py, step2_check.py, step82_check.py, step83_audit.py, release_check.py and its own 40-case test file. method/tdd_method.md "On Test Count": "Avoid creating 5 tests for this document and 10 for this document ... it should be dedicated to the support of that single deliverable."
+- Write research/sean/jig_test_plan.md, one plan for the released jig: geometry and interfaces, clearances at every pose, ratings, stroke and capture, print budget, stock use, the release tables and the assembly order. Each test traces to workorder.md, a Quinn ruling, a Design Note or a cited source (A.10 item 2).
+- Map every existing check id and pytest id to a plan row, or retire it with its reason. Step scripts stay as the means of running plan rows, not as separate contracts.
+- The Software Engineer reviews the plan; it runs red first on stub parts. From then on, step closes report plan rows. Re-pinning a plan value needs a Design Note naming who ruled.
+
+**P-3 Manager bookends and accumulator.**
+- Record: no Manager open or close file for 8.1 to 8.7 (last bookends: step2_manager_open.md, step2_manager_close.md; step_replan_manager_open.md for 8.0). research/sean/accumulator.md was last updated 2026-12-05 at the Step 2 close and has no entries for 8.0 to 8.7.
+- The Manager opens and closes 8.75 and every later step (A.4 steps 1 and 7). At the 8.75 close the Manager writes accumulator entries for 8.0 to 8.7 from the cr_scratch record, per persona.
+
+**P-4 Shop release under TDD.**
+- Record: Document Structure and Detail 8.7 exempt the release ("no prose and no TDD writing stages"). The release carries an assembly order and a load and unload sequence under the lead-only hold that a person follows at the bench. That is a reader-facing deliverable (A.4 TDD precondition; A.10 item 7).
+- The release tests sit inside the P-2 plan, including comprehension tests: someone who knows the shop but not this design can build from the release cold; every internal code (W4, S6, DN numbers, part ids) is defined or removed. Outline the assembly order and validate it against the plan before it is written. The Designer and The Fact-Checker review it in Wave 2. release_check.py stays as the scripted subset.
+
+**P-5 Evidence in the repo.**
+- Record: the 8.6 close and 8.7.3 cite logs on D: only (D:/Unleashed Robotics/_scratch/cutjig/open4/e867, e871). Quinn's checkout cannot verify those claims.
+- Copy the summary lines each gate claim rests on into the cr_scratch report or a results/ JSON. Raw logs stay on D:.
+
+**Gate:** Sean, with a one-line note to Quinn's gameplan when 8.75 closes.
 
 ### Detail 8.8. Close
 
