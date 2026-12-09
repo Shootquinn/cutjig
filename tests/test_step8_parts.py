@@ -103,6 +103,7 @@ COL_DEG = {"a": 150.0, "b": 30.0, "c": 270.0}   # column azimuths (DECLARED, Qui
 QUINN_R = 290.0                                 # mm, column radius of Quinn's layout solids (DECLARED); params frame_upper.radius is 311 (DN 63 (a))
 SLOT_HALF = 15.0                                # mm, 30-series T-slot centre lines sit 15 either side of the face centre (slot pitch 30, DECLARED)
 HGR15_THRU, HGR15_CBORE = 4.5, 7.5              # mm, HIWIN HGR15 rail bolt hole and counterbore (DECLARED, catalogue; read on the built rail, MEASURED)
+QUINN_PARK_Z = 947.84                           # mm, upper.park_z of Quinn's 12.4 solids (DECLARED, solids_<pose>.json); the built top of stack sits park_dz above them (DN 63 (h))
 POSE_DZ = {"load": 125.0, "start": 0.0, "capture_end": -500.0, "park": 125.0, "top_stop": 130.0}   # moving group offsets (MEASURED, solids_<pose>.json ring)
 LINK_AZ = (90, 210, 330)
 TIE_IDS = [f"tie_seg_{k}" for k in range(1, 10)]      # 9 printed arcs (round 3, DN 63 (a))
@@ -318,7 +319,7 @@ PARTS = [
          clear=col(["rail_lift_{x}", "rail_stab_{x}", "bottom_bracket_{x}", "descent_arm_{x}"]),
          place=[("shelf_bottom_z", lambda p: K("loadcell.seat_shelf_z", p)[0] + D(p), 0.1, "eq")]),
     dict(id="top_guide", step="8.6", module="lift_stack", make="machined 6061 guide cap on the tower (build meta, 8.6.3 rebuild)", inst=per("top_guide_{x}"),
-         layout=col(["guide_{x}", "bracket_guide_{x}", "stop_sleeve_{x}", "home_switch_{x}"]), ride=True, machined="aluminium",
+         layout=col(["guide_{x}", "bracket_guide_{x}", "stop_sleeve_{x}", "home_switch_{x}"]), ride=True, machined="aluminium", env_top_park=True,
          clear=col(["top_bracket_{x}", "rail_lift_{x}"]),
          place=[("bearing_z", lambda p: K("jackscrew.guide_bearing_z", p) + D(p), 0.1, "eq"),
                 ("axis_r", lambda p: K("jackscrew.pitch_radius", p), 0.1, "eq"),
@@ -339,7 +340,7 @@ PARTS = [
          holes=[dict(name="pad bolts to the post", d=lambda p: N("descent.pad_bolts", p)[1], count=lambda p: N("descent.pad_bolts", p)[0],
                      mate="descent_arm_{x}")]),
     dict(id="jackscrew", step="8.6", module="lift_stack", make="bought Tr14x3 bar, ends turned", inst=per("jackscrew_{x}"),
-         layout=col(["screw_{x}", "screw_end_{x}"]), clear=col(["rail_lift_{x}", "rail_stab_{x}", "column_{x}"]),
+         layout=col(["screw_{x}", "screw_end_{x}"]), env_top_park=True, clear=col(["rail_lift_{x}", "rail_stab_{x}", "column_{x}"]),
          place=[("bar_length", lambda p: N("jackscrew.bar_length", p), 0.5, "eq"), ("axis_r", lambda p: K("jackscrew.pitch_radius", p), 0.1, "eq")]),
     dict(id="liftmotor", step="8.6", module="lift_stack", make="bought NEMA 17 (frame DECLARED, body length open)", inst=per("liftmotor_{x}"),
          layout=None, env=None, clear=[[], [], []], motor=True,
@@ -457,6 +458,11 @@ def quinn(pose="start"):
 
 # descent_arm_b mirrored across the y axis (column a is at 150 deg, b at 30 deg): same s, t sign flipped (T-123)
 DESCENT_ARM_A_COL_BOX = {"col": "a", "theta": 150, "s": [173.7588, 310.0], "t": [30.0, 110.9620]}
+
+
+def park_dz(p=None):
+    """T-126: rise of the upper stack over Quinn's solids, params upper.park_z less QUINN_PARK_Z (5.16 at Design Note 63 (h)); follows any later ruling."""
+    return K("upper.park_z", p) - QUINN_PARK_Z
 
 
 def part_entries(row):
@@ -756,6 +762,9 @@ def test_W3_envelope_within_layout(pid):
         else:
             r, z0, z1 = row["env"](p)
             env = [-r, -r, z0, r, r, z1]
+        if row.get("env_top_park"):      # T-126: the stack rides park_dz above Quinn's solids (DN 63 (h)); top edge only
+            env = list(env)
+            env[5] += park_dz(p)
         if row.get("env_top_grow"):      # T-122: KRE32 collar bore 11 is DECLARED catalog data and wins over Quinn's envelope top; clash pairs still judge the neighbours
             env = list(env)
             env[5] += row["env_top_grow"]
@@ -1205,7 +1214,7 @@ def stopset_errors(name, nut_top, boss_bottom, ring_gap, stand, tol=0.05):
 def test_O3_ordered_stop_set_nut_lands_first(x):
     p, inst = _load_layered(), _probe_inst()
     stand = K("jackscrew.nut_length", p) - K("jackscrew.nut_flange_thickness", p) - K("ring.thickness", p)
-    ring_top = inst["drill_ring"]["bbox"][5] + 130.0                       # top_stop pose offset (Quinn solids_top_stop, MEASURED)
+    ring_top = inst["drill_ring"]["bbox"][5] + POSE_DZ["top_stop"] + park_dz(p)    # top_stop pose offset (Quinn solids_top_stop, MEASURED) plus the park rise (DN 63 (h); T-127)
     boss = inst[f"top_guide_{x}"]["bbox"][2]
     gap = min(_md(inst, "drill_ring", f"top_guide_{x}").get("top_stop", 1e9), _md(inst, f"top_guide_{x}", "drill_ring").get("top_stop", 1e9))
     fail_first(stopset_errors(f"drill_ring|top_guide_{x}", ring_top + stand, boss, gap, stand))

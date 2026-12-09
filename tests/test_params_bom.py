@@ -362,7 +362,7 @@ ICD_FROZEN = {  # key -> expected value (None: must exist with source and status
     "stop.g_stop": 25, "stop.collar_top_z": 227.84,   # 8.6.2 re-pin: collet L 112 (DN 63 (b); T-072)
     "stop.height_z": 322.84, "stop.height_range": [322.84, 453.0],
     "stop.start_z": [822.84, 953], "upper.travel_max": 500, "core.min_exposed": 143.12,
-    "upper.park_z": 947.84, "upper.park_lock": None, "upper.manual_raise": None, "upper.raise_fuse": 300,
+    "upper.park_z": 953.0, "upper.park_lock": None, "upper.manual_raise": None, "upper.raise_fuse": 300,
     "hoist.anchor_member": None, "strap.rating": 80, "strap.handle_radial": 250, "column.spacing": 548,
     "rest.height_positions": [310, 560], "rest.roller_count": 3, "rest.centre_repeatability": 0.25,
     "rest.release_tower": 250, "rest.cam_lug_radius": 95, "jig.height_target": 2000,
@@ -421,7 +421,7 @@ def test_P10_working_stroke_per_core_class(params):
     assert len(starts) == len(heights) == 2
     for s, h in zip(starts, heights):
         assert s - h <= common.get(params, "upper.travel_max") + 1e-9   # 822.84 - 322.84 = 500.00000000000006 in floats (test defect, T-075)
-    assert common.get(params, "upper.park_z") > max(starts)   # park above the working range
+    assert common.get(params, "upper.park_z") >= max(starts)   # DN 63 (h) (T-129): park equals the class 2 start, the cut begins at park
 
 
 def test_P10_stop_ownership_upper_assembly(params, root):
@@ -675,8 +675,8 @@ CHANGED = [
     ("icd.stop_height", 322.84, "DERIVED"),
     ("stop.height_range", [322.84, 453.0], "DERIVED"),
     ("stop.start_z", [822.84, 953], "DERIVED"),
-    ("upper.park_z", 947.84, "DERIVED"),
-    ("upper.park_stroke", 625.0, "DERIVED"),
+    ("upper.park_z", 953.0, "DERIVED"),   # DN 63 (h): park 947.84 to 953.00 (T-128)
+    ("upper.park_stroke", 630.16, "DERIVED"),   # DN 63 (h): 625 to 630.16 (T-128)
     ("hardware.bracket_sku", "8020-14089", "ASSUMED"),
     ("hardware.tnut_sku", "PZRT 3030 Series Roll-in Spring M6 T Nut, roll-ball elastic, 8 mm T-slot European standard, 12-pack (Amazon)", "DECLARED"),
     ("hardware.tnut_thread", "M6", "DECLARED"),

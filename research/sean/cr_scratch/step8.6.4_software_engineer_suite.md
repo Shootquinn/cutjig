@@ -77,6 +77,15 @@ Reds left, all hole or part geometry, not zone defects:
 2. W4 column-6: cleat holes D11 at s 317.5 (1.0 into the opening of the s 326 slot) and s 290.0 (3.5 into the opening of the s 296 slot). Solid at the column face: ribs s 281 to 292, 300 to 322, 330 to 341. Two D11 bolts fit at, for example, s 286.5 and s 311 (needs the arm block moved to match); the Engineer owns the position.
 3. W3 roller_carrier_c: after the 1.0 z ruling a second overshoot shows: s from 79.20 against Quinn's 82.00, 2.8 mm inboard (y -110.30 to -79.20 against -110.30 to -82.00, MEASURED). Carriers a and b pass only because their world boxes are axis-aligned. No ruling covers it; either the carrier loses 2.8 mm inboard or the envelope grows 2.8 in s.
 
+## Addendum 2: Design Note 63 (h) re-pin, T-126 to T-129
+
+- T-126: W3 top_guide and jackscrew envelopes: top raised by `park_dz(p)` = params upper.park_z less 947.84 (Quinn's solids), 5.16 now.
+- T-127: O3 x3: the 130 literal is `POSE_DZ["top_stop"] + park_dz(p)` (135.16 now), so a later ruling moves it.
+- T-128: ICD_FROZEN and CHANGED re-frozen at upper.park_z 953.0 and upper.park_stroke 630.16.
+- T-129: P10 working stroke asserts park >= max(start_z). T-005 EXPECTED-RED closes.
+
+Run on the probe finished 22:21 (after the last STEP at 22:03), MEASURED: test_step8_parts 235 passed, 0 failed; test_params_bom 213 passed, 0 failed. Total 448 / 448. The three reds of Addendum 1 and the P10 red are gone with the Engineer's rebuild and these pins. No red remains.
+
 ## Gameplan lines to change
 
 none
