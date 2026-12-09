@@ -95,7 +95,7 @@ def heads(p):
         dr = rg.dims(p)
         zf = ring_z0 - g("jackscrew.nut_flange_thickness")
         for j, (s, t) in enumerate(rg.nut_screw_points(dr, x)):
-            add(mov, f"head_nutscrew_{x}_{j}", C.place(C.zcyl(s, t, ISO7379_D5[0] / 2, zf - ISO7379_D5[1], zf), x), ["drill_ring"])
+            add(mov, f"head_nutscrew_{x}_{j}", C.place(C.zcyl(s, t, ISO7379_D5[0] / 2, zf - ISO7379_D5[1], zf), x), ["drill_ring", f"nut_{x}", f"nut_housing_{x}"])
         # roller stud nut on the carrier shoulder (O5)
         zc = stab_z0 + stab_t + g("stabilizer.carrier_thickness") + g("stabilizer.carrier_boss")[1]
         add(mov, f"nut_rollerstud_{x}", C.place(C.zcyl(g("stabilizer.stud_r"), 0.0, NUT_M12F[0] / 2, zc, zc + NUT_M12F[1]), x), [f"roller_carrier_{x}", f"roller_stud_{x}"])

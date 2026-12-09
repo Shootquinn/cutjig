@@ -37,7 +37,7 @@ OUT = pathlib.Path(os.environ["STEP8_OUT_DEV"]) / "step8_parts.json" if os.envir
 PARTS85 = ("t_crossbar", "t_stem", "foot_saddle", "t_joint", "stand_receiver",
            "collet", "holder", "wingnut", "washer", "loadcell_box",
            "column", "tower", "tie_segment", "rail", "drill_ring", "link_pipe", "link_socket", "top_bracket", "bottom_bracket", "stabilizer_ring",
-           "roller_carrier", "anchor_block", "loadcell_carrier", "loadcell_seat", "top_guide", "descent_arm", "descent_pad", "jackscrew",
+           "roller_carrier", "anchor_block", "loadcell_carrier", "loadcell_seat", "top_guide", "descent_arm", "cleat_block", "descent_pad", "jackscrew",
            "liftmotor", "motor_keepout", "fastener_heads", "fastener_heads_mov")
 HEADS = ("fastener_heads", "fastener_heads_mov")      # O7: head proxies; measured against everything, never as a neighbour of a non-head
 # built ids that shadow a Quinn id of the same name (suite ALL_INST): the probe never measures the Quinn solid for these

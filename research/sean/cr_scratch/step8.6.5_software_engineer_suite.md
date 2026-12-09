@@ -73,3 +73,22 @@ The probe edit (T-130) needs that re-run once: `bdz` now shifts built moving par
 # Gameplan lines to change
 
 none
+
+# 8.6.5 follow-up (build b1c8928, Engineer section 7)
+
+Corrections to the brief: the probe output file already holds cleat_block_a, b, c (the Engineer ran a patched copy), so adding the id to the committed PARTS85 list changes no output and no probe re-run was needed. The arm no longer carries the four column bolts (they sit in the cleat block), so descent_arm-0 could not simply take a new zone.
+
+- Item 1: new synthetic zone `cleat_footprint_{x}` (built in `quinn()`, not a Quinn solid): column frame of the arm, s 288 to 345, |t| 30 to 62.5, z from the mean of `descent.cleat_bolt_z` +- `descent.cleat_block`[0] / 2 (z_S 1095.53 to 1155.53, read from params, DERIVED). column-6 reads it (no ride shift, mate `cleat_block_{x}`). The probe shows 4 bolts per column at z_S 1105.5 and 1145.5, s 294.5 and 322.5 (MEASURED); the count passes. descent_arm-0 is now the D6.6 keeper hole (1 per arm, `descent.cleat_block`[4][0]); new PARTS row `cleat_block` (machined steel, W0, W3-free, W4 4 x D9 coaxial with the column, W5 material). T-137.
+- Item 2: `cleat_block` added to PARTS85 in tests/probes/probe_step8_parts.py.
+- Item 3: W3 carrier and seat, M8 head_nutscrew left red.
+
+Run (venv, two suites): 465 collected, 460 pass, 5 fail at first read; a defect of mine (a `height` datum rule the probe does not write for cleat_block) was removed, leaving 4 red:
+1. W3 loadcell_carrier, loadcell_seat: design pending (load cell 41 mm outboard of Quinn's box; Sean and Quinn).
+2. M8 head_nutscrew: design pending (nut_a 85.8 mm3 at park; Engineer).
+3. W4 column-6: design. Every cleat bolt (D9 at s 294.5 and 322.5) cuts a T-slot opening of the near face: slot centres at s 296 and 326, opening 8 wide (MEASURED, params profile), overlap 5.0 mm at s 322.5 (12 reports, 3 columns x 4 bolts). The check is the T-124 rule; the skin-bearing capacity of the rating assumes the skin under the bolt. Engineer to move the bolts off the openings (ribs are at s 281 to 292 and 300 to 322) or state why the skin is not needed.
+
+W9 descent_cleat_joint, B3, B4, B5 and the params_bom tests pass on this build.
+
+# Gameplan lines to change
+
+none

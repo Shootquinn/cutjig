@@ -89,3 +89,25 @@ Accept the build; fix the three test/layout items in section 7 and the nutscrew 
 ## Gameplan lines to change
 
 none
+
+## 8.6.5 follow-up
+
+### head_nutscrew park overlap (fixed)
+
+Cause (MEASURED): nut_{x} and nut_housing_{x} are Quinn solids; the probe moves them by Quinn's pose offset (125 at park) while the built heads ride at 125 + park_dz (5.16). The heads sit under the Dold flange (head top at the flange underside), so at park they intrude 5.16 mm into the flange and housing: 85.8 and 108.6 mm3 per head, 18 pairs. The build is consistent (heads fixed to the ring); the heads bear on the flange by design.
+Fix: `build_parts/step8_heads.py` lists nut_{x} and nut_housing_{x} as seats of head_nutscrew_{x}_{j} (the screw heads bear on the nut flange). Rebuilt, probe re-run (PROBE_OK 251, patched probe), test_M8 head_nutscrew green.
+
+### test_W4 column-6: cleat bolts versus the T-slot openings (open, no passing s position)
+
+Slot openings on the near face: s 292 to 300 and 322 to 330 (centres 296, 326, 8 wide). D9 holes clear of both openings need centre s in 304.5 to 317.5 (or <= 287.5, or >= 334.5). The block cannot start below s 288 (rail 7.5 in t from the block face; sqrt(7.5^2 + (s-281)^2) >= 10 needs s >= 287.6), so s <= 287.5 has no block around the bolt; s >= 334.5 leaves the 330 envelope. Only the 304.5 to 317.5 band is usable. Cavity side walls are at s 304.25 and 317.75, so a hole fully clear of cavities allows centre 308.75 to 313.25.
+Tested layout: 4 bolts alternating s 306.5 / 315.5 at z_S 1103.5, 1118.2, 1132.9, 1147.6 (pitch 14.7, nut diagonals 17 > 15). Rating descent_cleat_joint = 1.271 (DERIVED): governing bolt bearing on the two 2.26 mm skins, worst bolt 5280 N against 6712 N, group sum r2 1161 mm2 (the s spread is 9 mm, so the group cannot resist the 266.7 N m in-plane moment). SF 2.0 needs sum r2 / r_max >= 79.5; this band gives 50. A single line at s 311 gives about the same.
+Not passing, so params are left at s 294.5 / 322.5 (SF 2.257, W4 column-6 red: hole at s 322.5 cuts the slot opening 5.0 mm; 294.5 cuts the first opening).
+Alternatives (ratings ASSUMED, not built):
+- T-nuts in the slots (bolts at s 296 / 326, z pitch 40): lips carry the tension (1256 N, lip shear capacity about 5.9 kN, SF > 4); in-plane shear rides on friction / serrations only: about 2.7 kN worst nut against an assumed 2.4 to 4 kN slip, SF 0.9 to 1.5. Below 2.
+- Block wrapping the column with a far-side plate and tie bolts outside the section (r about 40 or more, 2.0 achievable): needs bolts at s >= 341, past the s 330 envelope, or at s < 281 through the rail zone. Needs Sean's ruling on the envelope.
+- Moving the moment arm down: N5 lever (sc - pad_s) is the driver; no change available with the pad fixed.
+Recommendation: rule on the s 330 envelope (wrap plate) or accept T-nuts plus a friction pad with a test of slip; W4 column-6 stays red until then.
+
+### Suites
+
+collected 464, passed 461, failed 3 (MEASURED): test_W3 loadcell_carrier, test_W3 loadcell_seat (cell shift, waits on Sean), test_W4 column-6 (design red above).

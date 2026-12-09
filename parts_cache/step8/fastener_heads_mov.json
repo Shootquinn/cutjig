@@ -63,13 +63,19 @@
    "stabilizer_ring"
   ],
   "head_nutscrew_a_0": [
-   "drill_ring"
+   "drill_ring",
+   "nut_a",
+   "nut_housing_a"
   ],
   "head_nutscrew_a_1": [
-   "drill_ring"
+   "drill_ring",
+   "nut_a",
+   "nut_housing_a"
   ],
   "head_nutscrew_a_2": [
-   "drill_ring"
+   "drill_ring",
+   "nut_a",
+   "nut_housing_a"
   ],
   "nut_rollerstud_a": [
    "roller_carrier_a",
@@ -134,13 +140,19 @@
    "stabilizer_ring"
   ],
   "head_nutscrew_b_0": [
-   "drill_ring"
+   "drill_ring",
+   "nut_b",
+   "nut_housing_b"
   ],
   "head_nutscrew_b_1": [
-   "drill_ring"
+   "drill_ring",
+   "nut_b",
+   "nut_housing_b"
   ],
   "head_nutscrew_b_2": [
-   "drill_ring"
+   "drill_ring",
+   "nut_b",
+   "nut_housing_b"
   ],
   "nut_rollerstud_b": [
    "roller_carrier_b",
@@ -205,13 +217,19 @@
    "stabilizer_ring"
   ],
   "head_nutscrew_c_0": [
-   "drill_ring"
+   "drill_ring",
+   "nut_c",
+   "nut_housing_c"
   ],
   "head_nutscrew_c_1": [
-   "drill_ring"
+   "drill_ring",
+   "nut_c",
+   "nut_housing_c"
   ],
   "head_nutscrew_c_2": [
-   "drill_ring"
+   "drill_ring",
+   "nut_c",
+   "nut_housing_c"
   ],
   "nut_rollerstud_c": [
    "roller_carrier_c",

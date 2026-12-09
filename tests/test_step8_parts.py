@@ -272,8 +272,8 @@ PARTS = [
                 None,   # 3 RETIRED: foot plate 8 x M8 (steel foot plates void, DN 63 (c), (f))
                 None,   # 4 RETIRED: foot gusset l (gussets void, DN 63 (c))
                 None,   # 5 RETIRED: foot gusset r
-                dict(name="descent cleat through-bolts, near wall", d=lambda p: N("descent.cleat_bolts", p)[1],
-                     count=lambda p: N("descent.cleat_bolts", p)[0], zone=lambda x: qd("descent_arm", x), mate="descent_arm_{x}", ride=True, near_wall=True),
+                dict(name="descent cleat through-bolts, near wall, in the cleat block footprint (T-137)", d=lambda p: N("descent.cleat_bolts", p)[1],
+                     count=lambda p: N("descent.cleat_bolts", p)[0], zone="cleat_footprint_{x}", mate="cleat_block_{x}", near_wall=True),
                 None]),  # 7 RETIRED: top guide through-bolts (the guide sits on the tower, DN 63 (a))
     dict(id="tower", step="8.6.2", module="tower", make="printed CF-PC, one per column (DN 63 (a), (e))", inst=per("tower_{x}"), layout=None,
          clear=col(["drill_ring", "screw_{x}"]), printed="tower.print_orientation",
@@ -367,7 +367,11 @@ PARTS = [
          layout=[[qd("descent_arm", x), qd("descent_stop_post", x)] for x in X], ride=True,
          clear=[[f"rail_lift_{x}", f"rail_stab_{x}", f"bottom_bracket_{x}", "stabilizer_ring", f"loadcell_seat_{x}"] + LINK_PIPES for x in X],
          place=[("bottom_z", lambda p: K("descent.arm_z", p) + D(p), 0.1, "eq")],
-         holes=[dict(name="cleat through-bolts to the column", d=lambda p: N("descent.cleat_bolts", p)[2],
+         holes=[dict(name="keeper hole through the tongue, D6.6 (the column bolts moved to the cleat block, T-137)", d=lambda p: K("descent.cleat_block", p)[4][0],
+                     count=lambda p: 1)]),
+    dict(id="cleat_block", step="8.6.5", module="lift_stack", make="machined steel block 60 tall, bolted through the column (DN 63 (i), B3)", inst=per("cleat_block_{x}"),
+         layout=None, machined="steel", clear=[[], [], []],
+         holes=[dict(name="4 x M8 clearance through along t, coaxial with the column bores", d=lambda p: N("descent.cleat_bolts", p)[2],
                      count=lambda p: N("descent.cleat_bolts", p)[0], mate="column_{x}")]),
     dict(id="descent_pad", step="8.6", module="lift_stack", make="machined steel", inst=per("descent_pad_{x}"),
          layout=[[qd("descent_stop", x)] for x in X], clear=[[], [], []],
@@ -489,6 +493,15 @@ def quinn(pose="start"):
     da = out.get("descent_arm")
     if da and da.get("col_box", {}).get("col") != "a":      # T-123: Quinn's solids_*.json writes descent_arm (column a) as column c, theta 270; corrected here, research/quinn/ untouched
         out["descent_arm"] = dict(da, col_box=DESCENT_ARM_A_COL_BOX)
+    p = _load_layered()      # T-137: the cleat block footprint per column (not a Quinn solid): the arm's column frame and t side, block s and z from params
+    ch, _, _, s_blk, _ = K("descent.cleat_block", p)
+    zc = sum(K("descent.cleat_bolt_z", p)) / len(K("descent.cleat_bolt_z", p)) + D(p)
+    for x in X:
+        cb = out[qd("descent_arm", x)]["col_box"]
+        sg = 1.0 if sum(cb["t"]) > 0 else -1.0
+        out[f"cleat_footprint_{x}"] = {"id": f"cleat_footprint_{x}", "bbox": [0.0, 0.0, zc - ch / 2.0, 0.0, 0.0, zc + ch / 2.0],
+                                       "col_box": {"col": x, "theta": cb["theta"], "s": [s_blk, K("frame_upper.radius", p) + K("profile.width", p) / 2.0 + 4.0],
+                                                   "t": sorted([sg * 30.0, sg * 62.5])}}
     return out
 
 
