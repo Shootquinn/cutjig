@@ -161,3 +161,23 @@ Build defects (sweep omits anchor_block, liftmotor, top_guide, jackscrew, tower;
 | `w2_digest_a.txt`, `w2_digest_b.txt` | 8.75.19 | Manager (digest mode) | `step8.75_digest_*.md` | yes |
 
 File overlap check: pilot touches new files and `results/probes/step8_fcstd.json`; parity_fix keeps the probe CLI; defects forbids regeneration of the six pilot parts; merge and digests write only their own reports. Next prompts, at their turn: 8.75.7 reviews (after merge), 8.75.9 pilot cross-review (after pilot), 8.75.8b (D-1), B1 to B7, 8.75.10 NEW-rows red.
+
+## 6. Wave 3 (added 2026-12-09 after Wave 2, pushed at 3538030)
+
+Wave 2 reading: plan 171 rows, 1260 ids mapped (keep 796, retire 377, rewrite 6, review 81); merge finding: about 239 keep ids read the 2026-11-24 caches (L 32 collet, Step 3 receiver); T-039, T-047, T-050 mapped retire against the triage's keep; G-27 open on a 1.2 mm top wall at d100 under the D-2 rule. Pilot: six FCStds, parity green, one Body per instance, preflight demo captured; the 30-6060 section is a 412-edge undimensioned transcription. Defects: sweep now covers the five parts and shows 36 pairs under g_min 10; capture_lift_motor is a NAMED_EXCEPTION at SF 1.183; N5 1832.41 live with four descendants still 1852.90-based (test_P10 red); the drill ring bbox is the three lobes to r 262 and 265.04; 17 stale registry rows; tower 300.0; capture 500.00 with the lift block 5.00 under the rail top at top_stop. Five Sean questions are open (anchor gap S-1, jackscrew gaps S-2, capture margin S-3, tower height S-4, N5 re-roll S-5). Prompts do not depend on them; outputs touching one carry [PENDING S-n].
+
+| File (prompts/) | Sub-step | Persona | Writes | Parallel |
+|---|---|---|---|---|
+| `w3_plan_review_se.txt` | 8.75.7a | Software Engineer (fresh, review mode) | `step8.75_se_plan_review.md` | yes |
+| `w3_plan_factcheck.txt` | 8.75.7b | Fact-Checker (source gate) | `step8.75_fact_checker_plan.md`, `.json` | yes |
+| `w3_pilot_loftsman.txt` | 8.75.9 | Loftsman | `step8.75_loftsman_pilot.md` | yes |
+| `w3_pilot_topologist.txt` | 8.75.9 | Topologist | `step8.75_topologist_pilot.md` | yes |
+| `w3_holder_d1.txt` | 8.75.8b | Engineer | `params.yaml` (collar.od), `tests/test_assembly.py` (test_A1), holder STEP, JSON, FCStd, print results, release numeric cells, `step8.75_engineer_holder_d1.md` | yes |
+| `w3_outline.txt` | 8.75.13 | Engineer | `step8.75_engineer_outline.md` | yes |
+
+Decisions:
+- All six run at once. Files do not overlap: only `w3_holder_d1` edits repo files; the two cross-reviewers copy the six pilot FCStds into scratch first because the holder FCStd is rebuilt during their review (they review the current-collar holder and say so); the two plan reviewers and the outline write only their reports.
+- D-1 runs beside the pilot cross-review. If the pattern comes back with fixes, `pd_holder.py` changes again (one script); the rebuild needs STEP8_PD_REBUILD=1 for the holder only, authorized by DN 63 (m) and logged in its report. `rerun_d1.sh` lets the print-plan refresh be repeated after S-4 or S-5.
+- The outline starts now. It rests on plan rows O and T that the reviews may amend; the cost of a rework is one outline line. Pending Sean answers are tagged and carry no numbers. Validation (8.75.14) waits for the plan's acceptance (8.75.7) and then signs the outline.
+- Plan acceptance (8.75.7) needs both 8.75.7a and 8.75.7b, then fixes by the merge owner. 8.75.10 (NEW rows red) and the conversion batches B1 to B3, B6 to B7 follow the pilot sign-off; B4 and B5 wait for S-1 to S-4 (ring and tower records).
+- 8.75.7b counts as the A.10 item 2 gate; "SOURCE GATE PASSED" is a close condition for the plan.
