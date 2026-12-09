@@ -53,7 +53,7 @@ Source tags: Q-12.4 = Notes from Quinn 2026-12-07 (12.4 handoff, archive lines 3
 
 ## Document Structure
 
-No prose document in Steps 8.6 to 8.8. The 8.7 shop release is tables plus a script check; the TDD stages for it are the red-first release check (8.7.1) and the tables (8.7.2).
+No prose document in Steps 8.6 and 8.7. Step 8.75 (ruling 20) puts the shop release's assembly order under TDD: plan rows O and T in research/sean/jig_test_plan.md, a validated outline, then the prose; release_check.py stays as the scripted subset.
 
 ---
 
@@ -79,7 +79,7 @@ No prose document in Steps 8.6 to 8.8. The 8.7 shop release is tables plus a scr
 | 8.5 | Base and stand package | Engineer, Designer, Sean | 8.5 suite rows green | Complete 2026-12-08 (DN 61) |
 | 8.6 | Rings, columns and rail hardware: rail layout on two uncut 1200 rails per column, review fixes, weld and print conversion, rebuild, one cross-review. See detail 8.6. | The Engineer (layout, build, ratings), The Software Engineer (suite edits, red first), The Loftsman and The Topologist (one combined cross-review), Sean (gate) | Changed suite rows red on the current build, green after the rebuild | Closed 2026-12-09 (Sean gate; 468 / 468 green, lowest SF 2.049, print 297.1 h, least swept gap 10.0; Design Notes 63 (f) to (k)) |
 | 8.7 | Shop release: tables plus a script check. See detail 8.7. | The Engineer (tables, release_check.py), The Software Engineer (reviews the check), Sean (gate) | release_check.py red on an empty release, green on the tables | Closed 2026-12-09 (Sean gate at 9f00b2c; release_check 0 failures on 31 parts, 40 controls green; printed share 52.9 %; hand 110.4 h, print 297.1 h; Design Note 63 (l)) |
-| 8.75 | Process repair (ruling 20): LLM-PLM CAD, one jig test plan, Manager bookends and accumulator, shop release under TDD, evidence in the repo. See detail 8.75. | The Manager (open, close, accumulator 8.0 to 8.7), The Software Engineer (test plan, review), The Engineer (FCStd conversion, assembly), The Loftsman and The Topologist (conversion cross-review), The Designer and The Fact-Checker (Wave 2 on the release), Sean (gate) | Jig test plan reviewed and red first; FCStd parts match the STEP records; release outline validated | In progress 2026-12-09 (Sean: start); 8.8 holds for it (ruling 20) |
+| 8.75 | Process repair (ruling 20): LLM-PLM CAD, one jig test plan, Manager bookends and accumulator, shop release under TDD, evidence in the repo. See detail 8.75. | The Manager (open, close, accumulator 8.0 to 8.7), The Software Engineer (test plan, parity test, outline validation; a fresh spawn reviews the plan), The Fact-Checker (plan source gate, release Wave 2), The Engineer (finder, FCStd conversion, assembly, release copy), The Writer and The Editor (release writing wave), The Loftsman and The Topologist (pilot and conversion cross-review), The Designer (Wave 2 on the release), Sean (gate) | Jig test plan reviewed and red first; FCStd parts match the STEP records; release outline validated | In progress 2026-12-09 (Sean: start); 8.8 holds for it (ruling 20) |
 | 8.8 | Close: rerun checks and pytest, accumulator, push, gate | The Manager, Sean | Rerun with hash comparison | In progress 2026-12-09 |
 
 **Execution order:** 8.6.1, 8.6.2, 8.6.3, 8.6.4, 8.7, 8.75, 8.8 (8.8 closes after 8.75; ruling 20). Closed-step detail is in the archive.
@@ -143,7 +143,7 @@ Inputs: the exploratory build (step8.6_engineer_exploratory.md), the three revie
 
 ### Detail 8.7. Shop release
 
-Tables plus one script check; no prose and no TDD writing stages. No qualification, inspection or verification-test steps.
+Tables plus one script check (8.7). The assembly order is rewritten under TDD in Step 8.75 P-4 (ruling 20). No qualification, inspection or verification-test steps.
 - **8.7.1** `release_check.py` red first on an empty release: every built part in the BOM; cut list holds extrusion and stock cuts only (no rail rows; rails uncut); cut list fits `bom_stock_allocation.md` stock on hand; every printed part has orientation, bbox <= 300 and mass; printed share computed by part count; every drilled member has a template; every remaining weld has a reason line.
 - **8.7.2** Tables: BOM (bought, cut, printed, with counts and spares: 0 rails, 2 blocks); cut list (30-6060 star members C 560, A/B 378, spare 30 x 30, tube, flat bar); print list (part, qty, orientation, bbox, mass, printed share); drilling templates (one column pattern, plywood per DOCX 4.1 match-drilled through the assembled base, star members); weld list (expected empty or each with its reason).
 - **8.7.2 assembly order:** the build sequence with the load and unload sequence under the lead-only hold (drivers locked out, enable lamp off, before any reach under the ring or into the mesh), load-cell cable route from the three anchors to the box beside foot c, descent pads shimmed coplanar at fitting.
@@ -155,8 +155,8 @@ The Manager opens this step. Each item states what the record shows and what clo
 
 **P-1 CAD under LLM-PLM.**
 - Record: build_parts/step8lib.py builds each part from Part primitives (makeBox, makeCylinder, extrude, cut), `export_part` writes output/step8/<part>.step and closes the document unsaved. parts_cache/step8/ holds JSON only. step8_build.py builds all 33 parts in one script. No PartDesign Body, no per-part FCStd, no preflight_check, no assembly FCStd. The step8lib docstring cites LLM-PLM 7.6, but 7.6 relaxes feature detail in the exploratory pass, not the toolchain, and 8.6 was the production pass. Step 7 had assembly FCStds (output/jig_assembly.FCStd, parts_cache/assembly/).
-- Likely root cause: step8.5_designer_exploratory_gate.md line 23 says "FreeCAD is not installed on this machine (the `freecadcmd_path()` candidates in build_parts/common.py are absent)". `freecadcmd_path()` (common.py line 26) checks two hard-coded folders only. A winget install puts FreeCAD in neither and does not add it to PATH. After that run, STEP-only became the habit even where freecadcmd was found.
-- Fix the finder first: `freecadcmd_path()` also checks `shutil.which("freecadcmd")`, the FREECADCMD environment variable, and the winget and Program Files install folders for any FreeCAD 1.x; it raises with the folders it searched rather than returning None. A test covers the miss. No agent writes "FreeCAD is not installed" without listing the folders it searched.
+- Likely root cause: step8.5_designer_exploratory_gate.md line 23 says "FreeCAD is not installed on this machine (the `freecadcmd_path()` candidates in build_parts/common.py are absent)". `freecadcmd_path()` (common.py line 26) checks two hard-coded folders only. Measured 2026-12-09: FreeCAD 1.1.4 is at D:/Program Files (x86)/bin/freecadcmd.exe (flat install layout, not on PATH); neither candidate matches it. After that run, STEP-only became the habit even where freecadcmd was found.
+- Fix the finder first: `freecadcmd_path()` also checks `shutil.which("freecadcmd")`, the FREECADCMD environment variable, and the winget and Program Files install folders for any FreeCAD 1.x, on every drive, including the flat "Program Files*/bin" layout; it raises with the folders it searched rather than returning None. A test covers the miss. No agent writes "FreeCAD is not installed" without listing the folders it searched.
 - Convert every released part to a PartDesign::Body in its own FCStd (one script, one part, one FCStd; step8lib stays as the shared helper), with preflight_check before any rebuild (LLM-PLM 5.2). FCStd files live on the D: scratch drive behind a junction (LLM-PLM section 4, cloud-synced roots) if OneDrive size is a problem.
 - Write an assembly script that builds output/step8/jig_assembly.FCStd from App::Links with placements checked against a ledger, plus the poses Quinn needs to review (load, start, capture_end, park, top_stop). STEP is exported from it.
 - Done when: each converted part's volume and bbox match its parts_cache/step8/<part>.json within 0.1 %; Quinn can open the assembly FCStd, change a sketch dimension in one part, and the next build's preflight reports the divergence instead of overwriting it. The Loftsman and The Topologist cross-review the converted parts (geometry cross-review rule, A.4 step 2).
@@ -179,7 +179,7 @@ The Manager opens this step. Each item states what the record shows and what clo
 - Record: the 8.6 close and 8.7.3 cite logs on D: only (D:/Unleashed Robotics/_scratch/cutjig/open4/e867, e871). Quinn's checkout cannot verify those claims.
 - Copy the summary lines each gate claim rests on into the cr_scratch report or a results/ JSON. Raw logs stay on D:.
 
-**Gate:** Sean, with a one-line note to Quinn's gameplan when 8.75 closes.
+**Gate:** Sean, with a one-line note to Quinn's gameplan when 8.75 closes, naming the release files changed (Quinn's Step 12.5 reads release/ at 9f00b2c) and the FCStd paths.
 
 ### Detail 8.8. Close
 
@@ -197,6 +197,16 @@ The Manager reruns every 8.x check (step8 suite, release_check.py, ratings) and 
 | 8.6.4 | The Loftsman, The Topologist | rebuilt output/step8/ STEPs, parts_cache/step8/, results/probes/step8_parts.json, results/step8_ratings.json, params.yaml keys the parts read, jig3d_start.step, this gameplan detail 8.6 |
 | 8.6.4 | Sean (gate) | docs/renders/step8.6/ PNGs, the gate list (two picks), ratings table |
 | 8.7 | The Engineer, The Software Engineer | params.yaml, bom_stock_allocation.md, parts_cache/step8/, results/step8_ratings.json, docs/blockout/blockout_2026-12-07.md, Step12.4_3D_Handoff.docx section 4.1, ASSEMBLY.md, this gameplan detail 8.7 |
+| 8.75.1 | The Engineer | build_parts/common.py lines 20 to 36, supplements/llm_plm_cad.md 5.2.1, method/tdd_method.md principle 9, step8.5_designer_exploratory_gate.md line 23 |
+| 8.75.2, 8.75.3, 8.75.6 | The Software Engineer | this gameplan (rulings, Details 8.6 to 8.75, Echo Site Registry), method/tdd_method.md, operational guide A.10, step8.4_engineer_work_order.md, params.yaml, results/*.json, release/, tests/ (names and docstrings), step8.75_se_inventory.md, step8.8_test_triage.md |
+| 8.75.4, 8.75.10 | The Software Engineer | jig_test_plan.md rows F, O, T; parts_cache/step8/*.json; tests/probes/probe_step8_parts.py, probe_lib.py; LLM-PLM 2.4, 2.5, 7.1 |
+| 8.75.5 | The Engineer | closes 8.6 and 8.7 (step8.6.4_engineer_review_close.md, step8.6.6, step8.7_engineer_release.md), D: logs open4/e867, e871, results/*.json |
+| 8.75.7 | The Software Engineer (fresh), The Fact-Checker | jig_test_plan.md, primary sources named in its Source column, tdd_method.md, operational guide A.10 |
+| 8.75.8, 8.75.11, 8.75.12 | The Engineer | LLM-PLM 2.1 to 2.7, 5.2, 7.4, 7.5; parity test; step8lib.py and the part module; parts_cache/step8/<part>.json; assemble_lib.py; results/probes/step8_sweep.json |
+| 8.75.9, 8.75.17 | The Loftsman, The Topologist | converted FCStds, `pd_*.py`, results/probes/step8_fcstd.json, output/step8/*.step, jig_assembly.FCStd, jig3d_start.step |
+| 8.75.13 to 8.75.15 | The Engineer, The Software Engineer, The Writer, The Editor | jig_test_plan.md rows O and T, release/*.md, release_check.py, step8.7_engineer_release.md, supplements/writing-guides/*, signs_of_ai_writing.md (Editor) |
+| 8.75.17 | The Designer, The Fact-Checker | rewritten release/, jig_test_plan.md, params.yaml, bom_stock_allocation.md, STEP/FCStd |
+| 8.75.19, 8.75.20 | The Manager | this gameplan, research/sean/cr_scratch/step8.75_manager_open.md, all step8.75_* reports, step8.* reports, research/sean/accumulator.md |
 | 8.8 | The Manager | this gameplan, 8.6 and 8.7 outputs and checks, research/sean/accumulator.md |
 
 ---
@@ -224,6 +234,7 @@ The Manager reruns every 8.x check (step8 suite, release_check.py, ratings) and 
 | 8.6 | 2026-12-08 | Exploratory build 176 / 179 green; motor 17HS19-2004S1 DECLARED; Designer, Loftsman, Topologist reviews FIX (step8.6_*). |
 | 8.6 close | 2026-12-09 | Gate passed by Sean at 93550ae: suite 468 / 468, lowest SF 2.049 (column foot), print 297.1 h of 300, swept least gap 10.0 mm; Design Notes 63 (f) to (k). |
 | 8.7 | 2026-12-09 | Shop release passed by Sean at 9f00b2c: release/ tables, release_check red then green, Software Engineer review FIX applied, descent arm as plate + bolted post (DN 63 (l)); suite 489 + 40 green. |
+| 8.75 open | 2026-12-09 | Manager open step8.75_manager_open.md; W1 six spawns; C-1 finder cause is a non-PATH D: install, not winget. |
 | compaction | 2026-12-08 | Gameplan compacted and re-planned on Quinn's authority: rulings consolidated; one uncut 1200 rail per column; no qualification testing; welding minimised; printed share high; batches 7 and 8 answered; archive research/sean/archive/gameplan_2026-12-08.md; report step8_compaction_report.md. |
 
 ---
