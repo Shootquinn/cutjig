@@ -5,7 +5,7 @@
  "features": [
   "one 20 thick plate: bar |t| 70.96 to 110.96 from s 173.76 to 272, tie |t| 62 to 108 from s 263 to 330, tongue |t| 45 to 62.5 over s 288 to 330 (drops into the cleat block pocket)",
   "post 40 x 15 x 96.86 at the pad azimuth (176 / 4 / 296), top z_S 1232.39",
-  "1 x D6.6 keeper hole along z through the tongue at s 308.5, |t| 53.75 (M6 x 60 into the cleat block)",
+  "1 x D6.6 keeper hole along z through the tongue at s 297, |t| 53.75 (M6 x 120 into the cleat block)",
   "post top 2 x M6 tapped (D5.0) 12 deep for the pad",
   "post 40 x 15 on the bar, one piece (cut from plate, no weld); the column bolts moved to the cleat block (DN 63 (i))"
  ],

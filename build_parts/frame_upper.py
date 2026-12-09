@@ -62,7 +62,7 @@ def export(p=None):
         "module": "build_parts/frame_upper.py", "make": "whole 1540 30-6060, no weld (rulings 11, 17)", "material": "aluminium",
         "features": ["whole stock 1540, z_S %.2f to %.2f, axis r %.1f, foot on the T frame bar inside the printed saddle" % (d["D"], d["D"] + d["len"], d["R"]),
                      "load-cell seat 2 x D%.1f through the profile at s %.1f, z_S %s" % (d["near"], d["seat_s"], d["seat_z"]),
-                     "cleat block %d x D%.1f through the profile along t at s %s, z_S %s (2 x 2 pattern, z pitch 40; M8 10.9, heads on the block, nuts on the far flank)" % (d["cl"][0], d["cl"][1], d["cl_s"], d["cl_z"]),
+                     "cleat block %d x D%.1f through the profile along t at s %s, z_S %s (one line at s 311, z pitch 40 / 30 / 20; M8 10.9, heads on the block, nuts on the far flank)" % (d["cl"][0], d["cl"][1], d["cl_s"], d["cl_z"]),
                      "no rail holes, no foot holes: rails sit on M4 drop-in T-nuts in the inboard slots, the saddle on roll-in T-nuts"]})
     rails = [(f"rail_lift_{x}", build_rail(p, x, L.G(p, "guide.lift_rail_t"))) for x in "abc"] + \
             [(f"rail_stab_{x}", build_rail(p, x, L.G(p, "guide.stab_rail_t"))) for x in "abc"]

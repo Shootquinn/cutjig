@@ -92,3 +92,23 @@ W9 descent_cleat_joint, B3, B4, B5 and the params_bom tests pass on this build.
 # Gameplan lines to change
 
 none
+
+# 8.6.5 follow-up 2: load-cell shift (DN 63 (j), commit e7d8aff)
+
+`test_W3_envelope_within_layout[loadcell_carrier]` and `[loadcell_seat]`: rows carry `cell_shift=True`. The layout box grows outboard in t by `loadcell.cell_shift[x]` (41.0, params, DECLARED by Sean) on the seat side (`SIDE_SEAT` a +, b -, c -; MEASURED from Quinn's col_box, same table as build_parts/step8col.py). The box is the union of Quinn's and the shifted box, so the unshifted bracket_anchor part of the carrier row stays inside. Other W3 rows unchanged. T-138.
+
+Check against the 02:52 probe (MEASURED, before the Engineer's latest rebuild): carrier and seat, all three columns, zero envelope errors. The full two-suite run at 03:05 reads 464 collected, 416 pass, 48 fail, and 96 messages "MISSING probe older than <part>.step": the Engineer's rebuild (STEP files 03:02 and later) outran the probe (02:52). The reds in that run are stale-probe artifacts plus W4 column-6; a probe re-run on the finished cleat block clears them. I did not run the probe.
+
+# Gameplan lines to change
+
+none
+
+# 8.6.5 follow-up 3: tall cleat block (T-139)
+
+`test_B3_cleat_block_four_m8_bolts_through_the_column_at_40_pitch[a,b,c]` renamed `test_B3_cleat_block_four_m8_bolts_through_the_column[a,b,c]`. No literals for height, pitch or zone: block height reads `descent.cleat_block[0]` (110.0), bolt positions read `descent.cleat_bolt_s` and `descent.cleat_bolt_z` (z_S 1106 / 1146 / 1176 / 1196 at s 311). Checks per column: count 4; block steel, params height, 4 block holes of D9 coaxial with the column bores; column bores reach both faces at each params (s, z); centre-to-end distance of every bolt >= 1.0 x d (ASSUMED working value; smallest is 10 against 9). `cleat_through_errors` takes the wanted (s, z) list instead of a pitch; new `cleat_edge_errors`; the control is rewritten (one-wall bolt, three bolts, line moved off s, 6 mm from the end all fire). `CLEAT_BLOCK_H` and `CLEAT_BLOCK_PITCH` removed. The W4 footprint zone already reads params (mean bolt z +- height / 2), so column-6 stays green.
+
+Run (venv, two suites, no rebuild, no re-probe): 464 collected, 464 pass, 0 fail.
+
+# Gameplan lines to change
+
+none

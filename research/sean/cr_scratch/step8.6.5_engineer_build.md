@@ -111,3 +111,52 @@ Recommendation: rule on the s 330 envelope (wrap plate) or accept T-nuts plus a 
 ### Suites
 
 collected 464, passed 461, failed 3 (MEASURED): test_W3 loadcell_carrier, test_W3 loadcell_seat (cell shift, waits on Sean), test_W4 column-6 (design red above).
+
+## 8.6.5 tall cleat block
+
+Result: 110 tall block, 4 bolts on one line at s 311, descent_cleat_joint SF 2.286 (DERIVED, hollow section). Built into params and build_parts; probe re-run (PROBE_OK 251); W4 column-6 green.
+
+### Layout search (single line at s 311, DERIVED)
+
+Constraints (MEASURED / DECLARED): bolt centre s 311 (D9 spans 306.5 to 315.5, web between cavities); bolt z outside the arm-plate pocket (z_S 1115.33 to 1135.73) by the D16 washer radius 8, so z_S <= 1107 or >= 1143.7; lowest washer over the unshifted Quinn load cell top (z_S 1094), so the lowest bolt z_S >= 1102; min pitch 20 (D16 washers). SF 2.0 criterion: sum r2 / r_max >= 79.5 (skin bearing 6712 N per bolt).
+
+| Bolts | Shortest block | z_S of bolts | SF |
+|---|---|---|---|
+| 2 | 104 (cell not binding, seat limit z_S 1070) | 1080, 1164 | 2.03 |
+| 3 | 102 | 1104, 1145, 1186 | 2.03 |
+| 4 | 101 | 1107, 1144, 1168, 1188 | 2.03 |
+| 4 (built) | 110 | 1106, 1146, 1176, 1196 | 2.286 |
+
+The built layout trades 9 mm of height for a 12.6 percent SF margin and a 40 pitch pair (1106 / 1146). Block z_S 1096 to 1206, |t| 30 to 62.5, s 288 to 330; bolt edge distance 10 at both ends; sum r2 4600 mm2, r_max 50, ratio 92.0. Worst bolt shear 2936 N against 6712 N skin bearing. Print or mill size: saw and mill from 110 x 35 flat bar (S235, ASSUMED), 110 x 42 x 32.5 finished; M6 keeper lengthened to M6 x 120 (moved to s 297, 14 from the bolt line).
+
+Nut stacks: 4 per column on one line, pitch 40 / 30 / 20 (centre to centre), D16 washers so the closest gap is 4 mm (nut across corners 14.4); stand-off tube OD 10 x 12.
+
+An earlier 98 tall variant (z_S 1086, 1106, 1144, 1164, SF 2.396) put the lowest nut stack inside the unshifted Quinn load cell at column c (2214 mm3, test_M8 nut_cleat red); the lowest bolt moved to 1106 to clear it.
+
+### Clearance over dz -500 to +135 (MEASURED, 5 mm steps, columns a, b, c)
+
+| Pair | Min (mm) | dz |
+|---|---|---|
+| a bottom bracket to cell carrier (unmoved) | 10.0 | -95 |
+| top bracket to descent arm and pad | 10.11 | -500 |
+| rail to cleat block / seat (static) | 10.26 | |
+| c bottom bracket to descent arm | 10.4 | 105 |
+| static cleat block to load cell (shifted 41) | 10.69 | |
+| stab block to cleat block (a, c) | 11.3 | -135 |
+| b lift block to cleat block | 11.3 | -500 |
+| stab block to cell seat (a) | 11.3 | -260 |
+| arm to carrier (static) | 11.54 | |
+| stab block to descent arm | 17.22 | -115 |
+| stab block to cell carrier | 20.0 | -135 |
+
+Nut stacks to every moving or static partner: >= 28.1 (moving blocks); static rails and cell not listed under 15. Quinn ring, links, carriage: >= 34.8. No pair under 10. Worst: 10.0 (bottom bracket to carrier, a, unmoved by this change); the closest pair to the new block is stab block to cleat block 11.3.
+
+### Suites
+
+collected 464, passed 461, failed 3 (MEASURED). test_W4 column-6 green. test_M8 head_nutscrew green (8.6.5 follow-up) and nut_cleat green. Red: test_B3_cleat_block_four_m8_bolts_through_the_column_at_40_pitch[a, b, c]: the test pins the block height to 60 (CLEAT_BLOCK_H) and counts bolt axes in a 60 tall cleat zone (2 of 4 found). Software Engineer: set the height to params descent.cleat_block[0] (110) and the zone to z_S 1096 to 1206.
+
+### Exports (scratch, not output/step8)
+
+Solid order (all in the column frame, per file): column, rail_lift, rail_stab, descent_arm, cleat_block, descent_pad, load_cell (shifted 41), cell_seat, cell_carrier, cleat_nut_stack (compound of 4 stacks: tube OD 10, washer D16, nut), stab_block, lift_block, bottom_bracket, top_bracket. The 4 nut stacks are 4 extra solids inside the cleat_nut_stack compound.
+- Worst pose overall (dz -500, top bracket to arm 10.1): `D:/Unleashed Robotics/_scratch/cutjig/open4/e866/out/tall_colc_worst_pose.step`, `tall_cola_worst_pose.step`, PNGs `tall_colc.png`, `tall_cola.png`.
+- Closest pair to the block (dz -155, stab block to cleat block 11.3, view centred on the block): `out/tall_colc_dz-155_worst_pose.step`, `out/tall_cola_dz-155_worst_pose.step`, PNGs `out/tall_colc_dz-155.png`, `out/tall_cola_dz-155.png`.

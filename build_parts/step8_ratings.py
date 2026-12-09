@@ -55,8 +55,8 @@ def ratings_86(p, g, out):
     el = {"arm bar bending at s 240 (40 x 20, lever %.1f, S235 ASSUMED %.0f MPa)" % (lev, STEEL_YIELD): STEEL_YIELD * z_arm / lev,
           "post 40 x 15 compression": STEEL_YIELD * 600.0, "pad 40 x 15 bearing on the post": STEEL_YIELD * 600.0}
     _put(out, "descent_pad_post_arm", N5, "N", el, "N5 on one pad at s %.2f, t %.2f; one plate, no weld" % (pad_s, pad_t), "R2-10, R2-16a, R2-16d")
-    # ---- cleat (Step 8.6.5, B3, Design Note 63 (i)): 60 tall steel cleat block on the arm plate, 4 x M8 10.9 (D9) along t through the hollow 30-6060, 2 x 2 pattern
-    # (s 286.5 / 316.5, z pitch 40). The arm plate tongue sits in the block pocket; N5 reaches the block by bearing on the pocket faces, the block reaches the column by the 4 bolts.
+    # ---- cleat (Step 8.6.5, B3, Design Note 63 (i)): 110 tall steel cleat block on the arm plate, 4 x M8 10.9 (D9) along t through the hollow 30-6060, one line
+    # (s 311, z_S 1106 / 1146 / 1176 / 1196). The arm plate tongue sits in the block pocket; N5 reaches the block by bearing on the pocket faces, the block reaches the column by the 4 bolts.
     AS_C, FY_C, D_C = 36.6, 900.0, g("descent.cleat_bolts")[2]                  # ISO 898-1 class 10.9 yield 900 MPa, M8 stress area 36.6
     mc = g("descent.cleat_moment")
     bs, bz = g("descent.cleat_bolt_s"), g("descent.cleat_bolt_z")
@@ -72,7 +72,7 @@ def ratings_86(p, g, out):
         fz_ = N5 / len(rel) + m_t * a / sr2
         v_i.append(math.hypot(fs_, fz_))
     v = max(v_i)
-    lev = [(z_ - (zc_ - ch / 2.0)) for z_ in bz]                                  # block centred on the bolt group                                  # lever of each bolt above the pivot
+    lev = [(z_ - (min(bz) - (ch - (max(bz) - min(bz))) / 2.0)) for z_ in bz]                                  # block centred on the bolt group                                  # lever of each bolt above the pivot
     k_t = m_s / sum(l_ * l_ for l_ in lev)                                        # N per mm of lever (rigid block rotating about the lower edge)
     tt = max(k_t * l_ for l_ in lev)                                              # worst bolt tension (upper row)
     def util(k):
@@ -97,10 +97,10 @@ def ratings_86(p, g, out):
           "arm tongue bearing on the pocket faces (%.0f N at the mouth, band %.1f x %.1f)" % (f1, 0.2 * (s_out - s_mouth), pdp): k_pocket * N5}
     k = min(k_b, k_brg, k_skin, k_pull, k_pocket)
     out["descent_cleat_joint"] = {"load": mc, "capacity": round(mc * k, 1), "unit": "N m", "sf": round(k, 3),
-                                  "basis": "cleat block (60 tall steel, 4 x M8 10.9 through the hollow 30-6060, 2 x 2 pattern at s %s, z pitch %.0f): N5 on the pad: %.1f N m in the s-z plane "
-                                           "(bolt group rotation, sum r2 %.0f mm2) and %.1f N m out of plane (prying about the lower block edge, 60 tall, lever to the upper row %.0f); worst bolt shear %.0f N "
+                                  "basis": "cleat block (%.0f tall steel, 4 x M8 10.9 through the hollow 30-6060, one line at s %s, z spread %.0f): N5 on the pad: %.1f N m in the s-z plane "
+                                           "(bolt group rotation, sum r2 %.0f mm2) and %.1f N m out of plane (prying about the lower block edge, block tall, lever to the upper row %.0f); worst bolt shear %.0f N "
                                            "(direct %.0f), tension %.0f N; M8 10.9 As %.1f mm2; governing: %s; elements (N): %s; friction grip alone (mu 0.2 ASSUMED) is not credited"
-                                           % (bs[:2], abs(bz[0] - bz[-1]), m_t / 1000.0, sr2, m_s / 1000.0, max(lev), v, N5 / len(rel), tt, AS_C,
+                                           % (ch, bs[:1], abs(bz[0] - bz[-1]), m_t / 1000.0, sr2, m_s / 1000.0, max(lev), v, N5 / len(rel), tt, AS_C,
                                               min(el, key=el.get), {a: round(b, 0) for a, b in el.items()}),
                                   "closes": "R2-16a, I-7"}
     # ---- foot saddle (column_foot): ribbed socket printed on its across-bar side, N5 axial credit (Step 8.6.4)

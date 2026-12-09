@@ -112,13 +112,15 @@ def _quinn_park_z():
 QUINN_PARK_Z = _quinn_park_z()
 POSE_DZ_Q = {"load": 125.0, "start": 0.0, "capture_end": -500.0, "park": 125.0, "top_stop": 130.0}   # Quinn's moving group offsets (MEASURED, solids_<pose>.json ring; the probe asserts them)
 LINK_AZ = (90, 210, 330)
+SIDE_SEAT = {"a": 1.0, "b": -1.0, "c": -1.0}    # t sign of the load-cell seat leg (MEASURED, solids_start.json col_box; build_parts/step8col.py SIDE_SEAT)
 TOWER_RODS = 2                                  # two M8 rods per tower (params tower.rod text, Step 8.6.4 close; the key carries diameters, not a count)
 TIE_IDS = [f"tie_seg_{k}" for k in range(1, 10)]      # 9 printed arcs (round 3, DN 63 (a)), three per bay, bay order 1-2-3, 4-5-6, 7-8-9
 TIE_BRIDGE_IDS = ["tie_seg_2", "tie_seg_5", "tie_seg_8"]   # T-133: the middle arc of each bay is a printed bridge arc outboard of the motors and hood (DN 63 (i), B1 (ii))
 TIE_BAYS = [TIE_IDS[b:b + 3] for b in (0, 3, 6)]
 BRIDGE_CLEAR = 10.0                                   # mm, least gap bridge arc to motor and hood (DN 63 (i), B1 (ii): 10.0 at the worst pose, DERIVED by the Engineer)
 BRIDGE_NEAR = ("hood_23c", "motor23_{x}", "motor17_{x}")      # Quinn solids the review close measured the arcs against (step8.6.4_engineer_review_close.md section 5)
-CLEAT_BLOCK_H, CLEAT_BLOCK_PITCH, CLEAT_BLOCK_BOLTS = 60.0, 40.0, 4       # T-134: steel cleat block on the arm plate, 4 M8 through-bolts at z pitch 40 (DN 63 (i), B3)
+CLEAT_BLOCK_BOLTS = 4       # T-134: steel cleat block on the arm plate, 4 M8 through-bolts (DN 63 (i), B3); height, bolt z and s are read from params (T-139)
+CLEAT_EDGE_MIN = 1.0       # x bolt diameter, centre to block end (ASSUMED working value; 1.0 d)
 LINK_PIPES = [f"link_pipe_{a}_{k}" for a in LINK_AZ for k in (0, 1)]
 LINK_SOCKETS = [f"link_socket_{a}_{e}" for a in LINK_AZ for e in ("top", "bot")]
 # Quinn 12.4 solids that the 8.6.1 layout replaces (columns at R 311, rails at t -15 / +15, PVC links, printed tie ring and tower): no clearance list names them
@@ -347,10 +349,10 @@ PARTS = [
          clear=col(["rail_lift_{x}", "rail_stab_{x}", "column_{x}", "top_bracket_{x}", "descent_arm_{x}"]) * 2,
          place=[("axis_r", lambda p: K("jackscrew.pitch_radius", p), 0.1, "eq")], motor=True),
     dict(id="loadcell_carrier", step="8.6", module="lift_stack", make="machined steel (build meta, 8.6.3 rebuild)", inst=per("loadcell_carrier_{x}"),
-         layout=col(["bracket_anchor_{x}", "loadcell_foot_{x}"]), machined="steel",
+         layout=col(["bracket_anchor_{x}", "loadcell_foot_{x}"]), machined="steel", cell_shift=True,
          clear=col(["rail_lift_{x}", "rail_stab_{x}", "top_bracket_{x}", "descent_arm_{x}"]), place=[]),
     dict(id="loadcell_seat", step="8.6", module="lift_stack", make="machined steel L (build meta, 8.6.3 rebuild)", inst=per("loadcell_seat_{x}"),
-         layout=col(["loadcell_seat_{x}", "loadcell_seat_leg_{x}"]), ride=True, machined="steel",
+         layout=col(["loadcell_seat_{x}", "loadcell_seat_leg_{x}"]), ride=True, machined="steel", cell_shift=True,
          clear=col(["rail_lift_{x}", "rail_stab_{x}", "bottom_bracket_{x}", "descent_arm_{x}"]),
          place=[("shelf_bottom_z", lambda p: K("loadcell.seat_shelf_z", p)[0] + D(p), 0.1, "eq")]),
     dict(id="top_guide", step="8.6", module="lift_stack", make="machined 6061 guide cap on the tower (build meta, 8.6.3 rebuild)", inst=per("top_guide_{x}"),
@@ -820,6 +822,10 @@ def test_W3_envelope_within_layout(pid):
         else:
             r, z0, z1 = row["env"](p)
             env = [-r, -r, z0, r, r, z1]
+        if row.get("cell_shift"):        # T-138 (DN 63 (j)): the cell, seat shelf and carrier foot sit loadcell.cell_shift outboard in t of Quinn's cell box; the box grows that way
+            sh, th = K("loadcell.cell_shift", p)["abc".index(suffix(i))] * SIDE_SEAT[suffix(i)], math.radians(COL_DEG[suffix(i)])
+            dx, dy = -sh * math.sin(th), sh * math.cos(th)
+            env = [min(env[0], env[0] + dx), min(env[1], env[1] + dy), env[2], max(env[3], env[3] + dx), max(env[4], env[4] + dy), env[5]]
         if row.get("env_top_park"):      # T-126: the stack rides park_dz above Quinn's solids (DN 63 (h)); top edge only
             env = list(env)
             env[5] += park_dz(p)
@@ -1767,9 +1773,9 @@ PRINT_TIME = ROOT / "results" / "step8_print_time.json"
 PRINT_CAP_H = 300.0       # machine hours, Design Note 63 (g)
 
 
-def cleat_through_errors(name, col_holes, d, count, pitch, half=30.0):
-    """T-134: the cleat bolts go through the whole column: on one axis at one (s, z) the probe shows bore spans (two walls with the void between, or one span
-    where the bolt runs through a rib); together they must reach both faces, |t| >= half - 1. `count` such axes, and the z levels include a pair `pitch` apart."""
+def cleat_through_errors(name, col_holes, d, count, want, half=30.0):
+    """T-134, T-139: the cleat bolts go through the whole column: on one axis at one (s, z) the probe shows bore spans (two walls with the void between, or one
+    span where the bolt runs through a rib); together they must reach both faces, |t| >= half - 1. `count` such axes, each at a wanted (s, z) from params."""
     axes = {}
     for h in col_holes:
         if abs(h["d"] - d) <= D_TOL:
@@ -1780,19 +1786,30 @@ def cleat_through_errors(name, col_holes, d, count, pitch, half=30.0):
     for (s_, z_), ts in axes.items():
         if min(a for a, _ in ts) > -half + 1.0 or max(b for _, b in ts) < half - 1.0:
             e.append(f"{name}: bolt at s {s_}, z {z_} bored over t {min(a for a, _ in ts):.1f} to {max(b for _, b in ts):.1f} only, not through the column (faces at +-{half})")
-    zs = sorted({z for _, z in axes})
-    if not any(abs((b - a) - pitch) <= POS_TOL for a in zs for b in zs if b > a):
-        e.append(f"{name}: no bolt pair at z pitch {pitch} (levels {zs})")
+    for ws, wz in want:
+        if not any(abs(s_ - ws) <= POS_TOL and abs(z_ - wz) <= POS_TOL for s_, z_ in axes):
+            e.append(f"{name}: no bolt axis at s {ws:.1f}, z {wz:.1f} (params)")
     return e
+
+
+def cleat_edge_errors(name, zs, z_lo, z_hi, d):
+    """T-139: centre-to-end distance of every bolt in the block height is at least CLEAT_EDGE_MIN x d."""
+    return [f"{name}: bolt z {z:.1f} is {min(z - z_lo, z_hi - z):.1f} from a block end, under {CLEAT_EDGE_MIN} x d {d}" for z in zs if min(z - z_lo, z_hi - z) < CLEAT_EDGE_MIN * d]
 
 
 @H.label("discriminator", 8)
 @pytest.mark.parametrize("x", X)
-def test_B3_cleat_block_four_m8_bolts_through_the_column_at_40_pitch(x):
-    """T-134 (DN 63 (i), B3): a 60 mm steel cleat block on the arm plate, 4 M8 through-bolts at z pitch 40, through the column. Red until the block is built."""
+def test_B3_cleat_block_four_m8_bolts_through_the_column(x):
+    """T-134, T-139 (DN 63 (i), B3): a steel cleat block on the arm plate, 4 M8 through-bolts through the column. Height, bolt z and bolt s come from params
+    (descent.cleat_block[0], descent.cleat_bolt_z, descent.cleat_bolt_s); the pitch is not pinned. Checks: count 4, block steel and the params height, block holes
+    coaxial with the column bores, column bores through both faces at the params positions, edge distance >= 1.0 d to both block ends."""
     p, inst = _load_layered(), _probe_inst()
     bolts = N("descent.cleat_bolts", p)
     assert bolts[0] == CLEAT_BLOCK_BOLTS, f"ABSENT FEATURE: descent.cleat_bolts count {bolts[0]} against {CLEAT_BLOCK_BOLTS} through-bolts (DN 63 (i))"
+    height = K("descent.cleat_block", p)[0]
+    zs = [z + D(p) for z in K("descent.cleat_bolt_z", p)]
+    want = list(zip(K("descent.cleat_bolt_s", p), zs))
+    assert len(want) == CLEAT_BLOCK_BOLTS, f"params cleat_bolt_s / cleat_bolt_z list {len(want)} bolts against {CLEAT_BLOCK_BOLTS}"
     blocks = [i for i in inst if i.startswith("cleat_block") and i.endswith(f"_{x}")]
     assert blocks, f"ABSENT FEATURE: no cleat_block_{x} instance in the probe (DN 63 (i), B3: steel cleat block on the arm plate)"
     errs = []
@@ -1801,23 +1818,21 @@ def test_B3_cleat_block_four_m8_bolts_through_the_column_at_40_pitch(x):
         if e.get("material") != "steel":
             errs.append(f"{i}: material {e.get('material')!r} against steel")
         h = e["bbox"][5] - e["bbox"][2]
-        if abs(h - CLEAT_BLOCK_H) > ENV_TOL:
-            errs.append(f"{i}: height {h:.2f} against {CLEAT_BLOCK_H}")
-        mine = [g for g in e.get("holes", []) if abs(g["d"] - bolts[1]) <= D_TOL]
+        if abs(h - height) > ENV_TOL:
+            errs.append(f"{i}: height {h:.2f} against params {height}")
+        mine = [g for g in e.get("holes", []) if abs(g["d"] - bolts[2]) <= D_TOL]
         if len(mine) != CLEAT_BLOCK_BOLTS:
-            errs.append(f"{i}: {len(mine)} holes of d {bolts[1]} against {CLEAT_BLOCK_BOLTS}")
-        errs += coaxial_errors(i, mine, inst[f"column_{x}"].get("holes", []), bolts[1])
-    zone = quinn("start")[qd("descent_arm", x)]
-    cb, zb = zone["col_box"], zone["bbox"]
-    th = math.radians(cb["theta"])
-    s0, s1 = sorted(cb["s"])
+            errs.append(f"{i}: {len(mine)} holes of d {bolts[2]} against {CLEAT_BLOCK_BOLTS}")
+        errs += coaxial_errors(i, mine, inst[f"column_{x}"].get("holes", []), bolts[2])
+        errs += cleat_edge_errors(i, zs, e["bbox"][2], e["bbox"][5], bolts[1])
+    th = math.radians(COL_DEG[x])
+    z0, z1 = min(zs) - height / 2.0, max(zs) + height / 2.0
     ch = []
     for g in inst[f"column_{x}"].get("holes", []):         # column frame (s, t); bolts lie along t, so their axis has no z part
         cx, cy, cz = g["c"]
-        s_, t_ = cx * math.cos(th) + cy * math.sin(th), -cx * math.sin(th) + cy * math.cos(th)
-        if abs(g["axis"][2]) < 0.5 and s0 - ZONE_GROW <= s_ <= s1 + ride_dr(p) + ZONE_GROW and zb[2] - CLEAT_BLOCK_H / 2 <= cz <= zb[5] + CLEAT_BLOCK_H / 2:
-            ch.append(dict(g, s=s_, t=t_))
-    errs += cleat_through_errors(f"column_{x}", ch, bolts[1], CLEAT_BLOCK_BOLTS, CLEAT_BLOCK_PITCH, K("profile.width", p) / 2.0)
+        if abs(g["axis"][2]) < 0.5 and z0 <= cz <= z1:
+            ch.append(dict(g, s=cx * math.cos(th) + cy * math.sin(th), t=-cx * math.sin(th) + cy * math.cos(th)))
+    errs += cleat_through_errors(f"column_{x}", ch, bolts[1], CLEAT_BLOCK_BOLTS, want, K("profile.width", p) / 2.0)
     fail_first(errs)
 
 
@@ -1837,11 +1852,14 @@ def test_B3_cleat_joint_rating_with_the_block_reaches_sf_min():
 @H.label("invariant", 4)
 def test_control_cleat_through_bolts_planted_bad_fire():
     bolt = lambda s_, z_, t_: {"d": 9.0, "s": s_, "t": t_, "len": 12.0, "c": [0, 0, z_]}
-    good = [bolt(s_, z_, t_) for s_ in (290.0, 330.0) for z_ in (1100.0, 1140.0) for t_ in (-24.0, 24.0)]
-    assert cleat_through_errors("c", good, 9.0, 4, 40.0) == []
-    assert cleat_through_errors("c", [b for b in good if not (b["t"] < 0 and b["s"] == 330.0)], 9.0, 4, 40.0)       # one bolt bored on one wall only
-    assert cleat_through_errors("c", good[:4], 9.0, 4, 40.0)                                                         # two bolts only
-    assert cleat_through_errors("c", [dict(b, c=[0, 0, b["c"][2] + (10.0 if b["c"][2] > 1100.0 else 0.0)]) for b in good], 9.0, 4, 40.0)   # pitch 50
+    zs = (1106.0, 1146.0, 1176.0, 1196.0)
+    good = [bolt(311.0, z_, t_) for z_ in zs for t_ in (-24.0, 24.0)]
+    want = [(311.0, z_) for z_ in zs]
+    assert cleat_through_errors("c", good, 9.0, 4, want) == []
+    assert cleat_through_errors("c", [b for b in good if not (b["t"] < 0 and b["c"][2] == 1196.0)], 9.0, 4, want)          # one bolt bored on one wall only
+    assert cleat_through_errors("c", good[:6], 9.0, 4, want)                                                              # three bolts only
+    assert cleat_through_errors("c", [dict(b, s=300.0) for b in good], 9.0, 4, want)                                      # line moved off params s
+    assert cleat_edge_errors("b", zs, 1096.0, 1206.0, 9.0) == [] and cleat_edge_errors("b", zs, 1100.0, 1206.0, 9.0)      # 6 from the end: fires
 
 
 @H.label("discriminator", 8)
