@@ -13,7 +13,7 @@
 - research/sean/cr_scratch/step8_compaction_report.md (this compaction: removals, weld and machined-part list, params keys 8.6 changes)
 - workorder.md, ASSEMBLY.md, bom_stock_allocation.md, supplements/llm_plm_cad.md (7.2, 7.6), method/tdd_method.md
 **Date:** 2026-12-08
-**Current step:** 8.8 close (8.7 closed by Sean 2026-12-09 at 9f00b2c). Compacted 2026-12-08 on Quinn's authority (DECLARED).
+**Current step:** 8.75 process repair (ruling 20; opened 2026-12-09 on Sean's word); 8.8 holds for it. Compacted 2026-12-08 on Quinn's authority (DECLARED).
 **lit_review:** no
 
 ---
@@ -79,7 +79,7 @@ No prose document in Steps 8.6 to 8.8. The 8.7 shop release is tables plus a scr
 | 8.5 | Base and stand package | Engineer, Designer, Sean | 8.5 suite rows green | Complete 2026-12-08 (DN 61) |
 | 8.6 | Rings, columns and rail hardware: rail layout on two uncut 1200 rails per column, review fixes, weld and print conversion, rebuild, one cross-review. See detail 8.6. | The Engineer (layout, build, ratings), The Software Engineer (suite edits, red first), The Loftsman and The Topologist (one combined cross-review), Sean (gate) | Changed suite rows red on the current build, green after the rebuild | Closed 2026-12-09 (Sean gate; 468 / 468 green, lowest SF 2.049, print 297.1 h, least swept gap 10.0; Design Notes 63 (f) to (k)) |
 | 8.7 | Shop release: tables plus a script check. See detail 8.7. | The Engineer (tables, release_check.py), The Software Engineer (reviews the check), Sean (gate) | release_check.py red on an empty release, green on the tables | Closed 2026-12-09 (Sean gate at 9f00b2c; release_check 0 failures on 31 parts, 40 controls green; printed share 52.9 %; hand 110.4 h, print 297.1 h; Design Note 63 (l)) |
-| 8.75 | Process repair (ruling 20): LLM-PLM CAD, one jig test plan, Manager bookends and accumulator, shop release under TDD, evidence in the repo. See detail 8.75. | The Manager (open, close, accumulator 8.0 to 8.7), The Software Engineer (test plan, review), The Engineer (FCStd conversion, assembly), The Loftsman and The Topologist (conversion cross-review), The Designer and The Fact-Checker (Wave 2 on the release), Sean (gate) | Jig test plan reviewed and red first; FCStd parts match the STEP records; release outline validated | Not started; 8.8 holds for it (ruling 20) |
+| 8.75 | Process repair (ruling 20): LLM-PLM CAD, one jig test plan, Manager bookends and accumulator, shop release under TDD, evidence in the repo. See detail 8.75. | The Manager (open, close, accumulator 8.0 to 8.7), The Software Engineer (test plan, review), The Engineer (FCStd conversion, assembly), The Loftsman and The Topologist (conversion cross-review), The Designer and The Fact-Checker (Wave 2 on the release), Sean (gate) | Jig test plan reviewed and red first; FCStd parts match the STEP records; release outline validated | In progress 2026-12-09 (Sean: start); 8.8 holds for it (ruling 20) |
 | 8.8 | Close: rerun checks and pytest, accumulator, push, gate | The Manager, Sean | Rerun with hash comparison | In progress 2026-12-09 |
 
 **Execution order:** 8.6.1, 8.6.2, 8.6.3, 8.6.4, 8.7, 8.75, 8.8 (8.8 closes after 8.75; ruling 20). Closed-step detail is in the archive.
