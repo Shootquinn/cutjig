@@ -1,6 +1,6 @@
 """Step 8.5 strength ratings (W9 stand_path_n5, node_wedge_n5, core_axial_n5) and the collet length load cases, written to
 results/step8_ratings.json. Pure python (venv):  python build_parts/step8_ratings.py
-Load N5 = stop.rated_load 1852.90 N (one-pad bound, W 63.67 kg). Capacity = the load at which the governing element reaches its allowable;
+Load N5 = stop.rated_load (1832.41 N: 3 x liftload.f_stall_up + w.moving_mass x 9.81; Step 8.75 item 3). Capacity = the load at which the governing element reaches its allowable;
 W9 needs capacity >= rating.sf_min x load. Material allowables are params values (printed.yield_xy, printed.yield_z) or ASSUMED values named in
 each basis. Geometry is the 8.5 build (step8lib.derived; output/step8)."""
 import json
@@ -321,6 +321,42 @@ def _stack_L112(p, g, out):
                                 "closes": "DN 63 (b)"}
 
 
+def ratings_capture_lift(p, g, out):
+    """Step 8.75.6b item 2: capture-lift motor torque, a NAMED EXCEPTION to rating.sf_min (Sean, Design Note 62 (d)), not a pass.
+    Demand per screw: (w.moving_mass + liftload.core_mass_capture) x 9.81 / jackscrew.count at liftload.capture_mu on the Tr14x3 thread:
+    T = F lead / (2 pi eta), eta = tan(lam) / tan(lam + atan(mu / cos(half angle))), lam = atan(lead / (pi d2)). Capacity liftmotor.pullout_150rpm.
+    The figures stated in the liftload.capture_mu source text (0.355 N m, 0.42 N m) are re-read and compared with the recomputed ones."""
+    import re
+    mu = g("liftload.capture_mu")
+    lead, d2, half, n = g("jackscrew.lead"), g("jackscrew.mean_diameter"), g("jackscrew.thread_half_angle"), g("jackscrew.count")
+    W_kg, core_kg = g("w.moving_mass"), g("liftload.core_mass_capture")
+    lam = math.atan(lead / (math.pi * d2))
+    eta = math.tan(lam) / math.tan(lam + math.atan(mu / math.cos(math.radians(half))))
+    f_screw = (W_kg + core_kg) * 9.81 / n
+    t_dem = f_screw * lead / (2.0 * math.pi * eta) / 1000.0                    # N m
+    cap = g("liftmotor.pullout_150rpm")
+    txt = str(L.common.leaf(p, "liftload.capture_mu").get("source", ""))
+    m = re.search(r"demand ([0-9.]+) N m against pull-out ([0-9.]+) at 150 rpm", txt)
+    stated = (float(m.group(1)), float(m.group(2))) if m else None
+    rapid_rpm, rapid_cap = g("liftmotor.rapid_rpm_max"), g("liftmotor.pullout_450rpm")
+    lube = str(g("jackscrew.lube_rule"))
+    cycles = re.search(r"every (\d+) lift cycles", lube)
+    out["capture_lift_motor"] = {
+        "load": round(t_dem, 4), "capacity": cap, "unit": "N m", "sf": round(cap / t_dem, 3),
+        "status": "NAMED_EXCEPTION", "meets_sf_min": cap >= g("rating.sf_min") * t_dem, "sf_min": g("rating.sf_min"),
+        "acceptance": "Sean, DN 62 (d)",
+        "basis": "17HS19-2004S1 pull-out at 150 rpm (liftmotor.pullout_150rpm %.2f N m) against the capture lift at mu %.2f: per screw (W %.3f + core %.1f kg) x 9.81 / %d = %.2f N, "
+                 "lead %g, d2 %g, eta %.5f: %.4f N m. SF %.3f is under rating.sf_min %.1f; accepted by Sean as a named exception, not a pass. "
+                 "Source-text figures: demand %s, pull-out %s. Conditions: %s; unloaded rapid capped at %d rpm (pull-out %.2f N m at %d rpm against the empty-ring rapid threshold)"
+                 % (cap, mu, W_kg, core_kg, n, f_screw, lead, d2, eta, t_dem, cap / t_dem, g("rating.sf_min"),
+                    stated[0] if stated else "ABSENT", stated[1] if stated else "ABSENT",
+                    "grease KP2K-30 to DIN 51502, relubricate every %s lift cycles (jackscrew.lube_rule)" % (cycles.group(1) if cycles else "ABSENT"), rapid_rpm, rapid_cap, rapid_rpm),
+        "grease_rule": {"grease": "KP2K-30", "standard": "DIN 51502", "relube_cycles": int(cycles.group(1)) if cycles else None, "key": "jackscrew.lube_rule"},
+        "rapid_cap_rpm": rapid_rpm,
+        "source_text_figures": {"demand_N_m": stated[0] if stated else None, "pullout_N_m": stated[1] if stated else None},
+        "closes": "DN 62 (d), liftload.capture_mu"}
+
+
 def _has(g, k):
     try:
         g(k)
@@ -429,6 +465,7 @@ def main():
                                            "(levers 45, 15); prying not counted"}
     out["_cases_8_5"] = cases
     ratings_86(p, g, out)
+    ratings_capture_lift(p, g, out)
     (L.ROOT / "results" / "step8_ratings.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     for k_, v in out.items():
         if not k_.startswith("_"):

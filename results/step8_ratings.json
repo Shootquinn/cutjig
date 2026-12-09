@@ -1,20 +1,20 @@
 {
  "stand_path_n5": {
-  "load": 1852.9,
+  "load": 1832.41,
   "capacity": 7000.7,
   "unit": "N",
-  "sf": 3.778,
+  "sf": 3.82,
   "basis": "N5 down the stand path in compression; governing: collet ledge shear, d 90.0 (root cylinder 700.1 mm2 at 0.5 x printed.yield_z); elements (N): {'collet ledge shear, d 90.0 (root cylinder 700.1 mm2 at 0.5 x printed.yield_z)': 7001.0, 'collet base bearing on the stand floor, d 105.0 (11749 mm2 at printed.yield_z)': 234973.0, 'plinth wall at the drain pockets (21066 mm2 at printed.yield_z)': 421315.0, 'pad on the C top wall (5280 mm2 at 110 MPa, ASSUMED 6063-T5)': 580800.0}; the 4 x M6 pad joint carries no N5 (bearing joint), see case pad_joint_lateral",
   "closes": "R2-13, G-1, T-030, T-038"
  },
  "core_axial_n5": {
-  "load": 1852.9,
+  "load": 1832.41,
   "capacity": 8411.7,
   "unit": "N",
-  "sf": 4.54,
-  "basis": "K-max core (d 90.0 - 1.5) on the collet core seat ledge (collet.core_seat_width 5.0): bearing annulus 841.2 mm2, 2.20 MPa at N5; capacity at an ASSUMED core compressive strength 10.0 MPa (no value on file); SF 2 holds for any core compressive strength >= 4.41 MPa (= sf_min x N5 / annulus); the core strength stays off file; grip friction over the 32 cone not credited",
+  "sf": 4.59,
+  "basis": "K-max core (d 90.0 - 1.5) on the collet core seat ledge (collet.core_seat_width 5.0): bearing annulus 841.2 mm2, 2.18 MPa at N5; capacity at an ASSUMED core compressive strength 10.0 MPa (no value on file); SF 2 holds for any core compressive strength >= 4.36 MPa (= sf_min x N5 / annulus); the core strength stays off file; grip friction over the 32 cone not credited",
   "closes": "G-2, N5",
-  "required_sigma_c_MPa": 4.41,
+  "required_sigma_c_MPa": 4.36,
   "bearing_land_mm": 3.25
  },
  "_cases_8_5": {
@@ -52,42 +52,42 @@
   }
  },
  "descent_pad_post_arm": {
-  "load": 1852.9,
+  "load": 1832.41,
   "capacity": 8591.5,
   "unit": "N",
-  "sf": 4.637,
-  "basis": "N5 on one pad at s 167.06, t 90.96; plate 20 with a bolted post, no weld; tipping lever: H = 0.15 x N5 = 277.9 N at 108.86 above the plate top about the post bottom edge, bolts 7.5 from that edge (M 30.3 N m, params descent.post_tip_moment), N5 at the compression edge; joint bolts pitch 20; governing: arm bar bending at s 240 (40 x 20, lever 72.9, S235 ASSUMED 235 MPa); elements (N): {'arm bar bending at s 240 (40 x 20, lever 72.9, S235 ASSUMED 235 MPa)': 8591.5, 'post compression (40 x 15 x 96.86, K 2 Johnson 222 MPa, plus bending of H = 0.15 N at lever 108.86)': 17659.0, 'post bearing on the plate (tipped edge reaction 5887 N on a 3 x 40 band; square-on 137757 N over the 586 mm2 that lies on the bar)': 8671.6, 'joint bolt tension (2 x M6 8.8, T 2017 N each at N5, lever 7.5 from the tipping edge, 0.9 Fy As)': 10635.3, 'joint thread strip in the post (M6 tapped, 13 engaged)': 24310.8, 'pad 40 x 15 bearing on the post': 141000.0}",
+  "sf": 4.689,
+  "basis": "N5 on one pad at s 167.06, t 90.96; plate 20 with a bolted post, no weld; tipping lever: H = 0.15 x N5 = 274.9 N at 108.86 above the plate top about the post bottom edge, bolts 7.5 from that edge (M 29.9 N m, params descent.post_tip_moment), N5 at the compression edge; joint bolts pitch 20; governing: arm bar bending at s 240 (40 x 20, lever 72.9, S235 ASSUMED 235 MPa); elements (N): {'arm bar bending at s 240 (40 x 20, lever 72.9, S235 ASSUMED 235 MPa)': 8591.5, 'post compression (40 x 15 x 96.86, K 2 Johnson 222 MPa, plus bending of H = 0.15 N at lever 108.86)': 17659.0, 'post bearing on the plate (tipped edge reaction 5822 N on a 3 x 40 band; square-on 137757 N over the 586 mm2 that lies on the bar)': 8671.6, 'joint bolt tension (2 x M6 8.8, T 1995 N each at N5, lever 7.5 from the tipping edge, 0.9 Fy As)': 10635.3, 'joint thread strip in the post (M6 tapped, 13 engaged)': 24310.8, 'pad 40 x 15 bearing on the post': 141000.0}",
   "closes": "R2-10, R2-16a, R2-16d",
   "elements": {
    "arm bar bending at s 240 (40 x 20, lever 72.9, S235 ASSUMED 235 MPa)": 8591.5,
    "post compression (40 x 15 x 96.86, K 2 Johnson 222 MPa, plus bending of H = 0.15 N at lever 108.86)": 17659.0,
-   "post bearing on the plate (tipped edge reaction 5887 N on a 3 x 40 band; square-on 137757 N over the 586 mm2 that lies on the bar)": 8671.6,
-   "joint bolt tension (2 x M6 8.8, T 2017 N each at N5, lever 7.5 from the tipping edge, 0.9 Fy As)": 10635.3,
+   "post bearing on the plate (tipped edge reaction 5822 N on a 3 x 40 band; square-on 137757 N over the 586 mm2 that lies on the bar)": 8671.6,
+   "joint bolt tension (2 x M6 8.8, T 1995 N each at N5, lever 7.5 from the tipping edge, 0.9 Fy As)": 10635.3,
    "joint thread strip in the post (M6 tapped, 13 engaged)": 24310.8,
    "pad 40 x 15 bearing on the post": 141000.0
   }
  },
  "descent_cleat_joint": {
   "load": 266.7,
-  "capacity": 609.8,
+  "capacity": 616.6,
   "unit": "N m",
-  "sf": 2.286,
-  "basis": "cleat block (110 tall steel, 4 x M8 10.9 through the hollow 30-6060, one line at s [311.0], z spread 90): N5 on the pad: 266.7 N m in the s-z plane (bolt group rotation, sum r2 4600 mm2) and 113.0 N m out of plane (prying about the lower block edge, block tall, lever to the upper row 100); worst bolt shear 2936 N (direct 463), tension 594 N; M8 10.9 As 36.6 mm2; governing: bolt bearing on the two 2.26 mm skins of the hollow 30-6060 (2 x 2.26 x D9 x 165 MPa = 6712 N against the worst bolt 2936 N); elements (N): {'M8 10.9 shear + tension interaction (worst bolt V 2936 N, T 594 N)': 12362.0, 'block bearing 32.5 x D9 (worst bolt)': 65075.0, 'bolt bearing on the two 2.26 mm skins of the hollow 30-6060 (2 x 2.26 x D9 x 165 MPa = 6712 N against the worst bolt 2936 N)': 4236.0, 'D16 washer pull-through on the far 2.26 mm skin (worst bolt tension 594 N)': 23369.0, 'skin bending under the 3 x 25 x 110 strip (snug 2 N m preload 1250 N on each of 4 bolts + external tension 1427 N; collapse 18312 N)': 17287.0, 'arm tongue bearing on the pocket faces (7188 N at the mouth, band 8.4 x 17.5)': 13357.0}; friction grip alone (mu 0.2 ASSUMED) is not credited; skin bending: strip k 9.33, a plain D16 washer would give k 0.14 (below 1: collapse at snug torque)",
+  "sf": 2.312,
+  "basis": "cleat block (110 tall steel, 4 x M8 10.9 through the hollow 30-6060, one line at s [311.0], z spread 90): N5 on the pad: 263.8 N m in the s-z plane (bolt group rotation, sum r2 4600 mm2) and 111.7 N m out of plane (prying about the lower block edge, block tall, lever to the upper row 100); worst bolt shear 2903 N (direct 458), tension 588 N; M8 10.9 As 36.6 mm2; governing: bolt bearing on the two 2.26 mm skins of the hollow 30-6060 (2 x 2.26 x D9 x 165 MPa = 6712 N against the worst bolt 2903 N); elements (N): {'M8 10.9 shear + tension interaction (worst bolt V 2903 N, T 588 N)': 12362.0, 'block bearing 32.5 x D9 (worst bolt)': 65075.0, 'bolt bearing on the two 2.26 mm skins of the hollow 30-6060 (2 x 2.26 x D9 x 165 MPa = 6712 N against the worst bolt 2903 N)': 4236.0, 'D16 washer pull-through on the far 2.26 mm skin (worst bolt tension 588 N)': 23369.0, 'skin bending under the 3 x 25 x 110 strip (snug 2 N m preload 1250 N on each of 4 bolts + external tension 1411 N; collapse 18312 N)': 17287.0, 'arm tongue bearing on the pocket faces (7109 N at the mouth, band 8.4 x 17.5)': 13357.0}; friction grip alone (mu 0.2 ASSUMED) is not credited; skin bending: strip k 9.43, a plain D16 washer would give k 0.14 (below 1: collapse at snug torque)",
   "closes": "R2-16a, I-7"
  },
  "column_foot": {
   "load": 285.7,
-  "capacity": 585.4,
+  "capacity": 583.8,
   "unit": "N m",
-  "sf": 2.049,
-  "basis": "one-pad N5 1852.90 N at pad s 167.06 t 90.96: foot moment 285.7 N m; ribbed saddle (4 perimeters x 0.45 = 1.80 skin per face, infill not credited); N5 axial credit: N5 x 30 mm = 55.6 N m (bolt SF on moment alone: 11.02, with N5: 11.21); governing: plate wing + bar rib at the wing root (skins only, rib 10 x 46.7, bolt-row couple 0.284 N m per N m); elements (N m): {'socket root section, skins only, in the layer plane (84.6 outside, wall 12, 4 ribs 12 x 20; Z 23910 mm3, yield_xy x creep 36.0 MPa)': 860.8, 'wall panel strip, skins only, across the layers (span 24.3, yield_z x creep 16.0 MPa, contact 5.13 MPa at skin yield)': 621.4, 'plate wing + bar rib at the wing root (skins only, rib 10 x 46.7, bolt-row couple 0.284 N m per N m)': 585.4, 'M6 8.8 bolt tension 0.9 proof (far bolt 767 N at 230.1 N m net of N5; credit +55.6 N m)': 3203.2, 'M6 fender washer 18 OD bearing on the printed plate (yield_z x creep)': 1112.8}; T-nut pull-out (PZRT 3030): no vendor figure, worst bolt 767 N, needs 1534 N",
+  "sf": 2.043,
+  "basis": "one-pad N5 1832.41 N at pad s 167.06 t 90.96: foot moment 285.7 N m; ribbed saddle (4 perimeters x 0.45 = 1.80 skin per face, infill not credited); N5 axial credit: N5 x 30 mm = 55.0 N m (bolt SF on moment alone: 11.02, with N5: 11.21); governing: plate wing + bar rib at the wing root (skins only, rib 10 x 46.7, bolt-row couple 0.284 N m per N m); elements (N m): {'socket root section, skins only, in the layer plane (84.6 outside, wall 12, 4 ribs 12 x 20; Z 23910 mm3, yield_xy x creep 36.0 MPa)': 860.8, 'wall panel strip, skins only, across the layers (span 24.3, yield_z x creep 16.0 MPa, contact 5.13 MPa at skin yield)': 621.4, 'plate wing + bar rib at the wing root (skins only, rib 10 x 46.7, bolt-row couple 0.284 N m per N m)': 583.8, 'M6 8.8 bolt tension 0.9 proof (far bolt 769 N at 230.7 N m net of N5; credit +55.0 N m)': 3202.6, 'M6 fender washer 18 OD bearing on the printed plate (yield_z x creep)': 1112.2}; T-nut pull-out (PZRT 3030): no vendor figure, worst bolt 769 N, needs 1538 N",
   "closes": "R2-16g, T-001"
  },
  "foot_saddle_a": {
   "load": 285.7,
-  "capacity": 585.4,
+  "capacity": 583.8,
   "unit": "N m",
-  "sf": 2.049,
+  "sf": 2.043,
   "basis": "same case as column_foot; see column_foot",
   "closes": "DN 63 (f)"
  },
@@ -154,5 +154,28 @@
   "sf": 6.51,
   "basis": "collet L 112 built; core top z 1111.5, collet top 221.1; moment 89.05 N m; couple 1193 N over 2/3 of L; governing: 10 N m torque: collet key bearing (6.91 MPa); elements (sf on yield_xy): {'lateral 100 N: grip contact band L/3 x d on printed yield_xy (0.355 MPa)': 126.78, '10 N m torque: collet key bearing (6.91 MPa)': 6.51}; N5 on the ledge: core_axial_n5 and stand_path_n5",
   "closes": "DN 63 (b)"
+ },
+ "capture_lift_motor": {
+  "load": 0.3549,
+  "capacity": 0.42,
+  "unit": "N m",
+  "sf": 1.183,
+  "status": "NAMED_EXCEPTION",
+  "meets_sf_min": false,
+  "sf_min": 2.0,
+  "acceptance": "Sean, DN 62 (d)",
+  "basis": "17HS19-2004S1 pull-out at 150 rpm (liftmotor.pullout_150rpm 0.42 N m) against the capture lift at mu 0.15: per screw (W 63.668 + core 10.4 kg) x 9.81 / 3 = 242.20 N, lead 3, d2 12.5, eta 0.32582: 0.3549 N m. SF 1.183 is under rating.sf_min 2.0; accepted by Sean as a named exception, not a pass. Source-text figures: demand 0.355, pull-out 0.42. Conditions: grease KP2K-30 to DIN 51502, relubricate every 500 lift cycles (jackscrew.lube_rule); unloaded rapid capped at 450 rpm (pull-out 0.39 N m at 450 rpm against the empty-ring rapid threshold)",
+  "grease_rule": {
+   "grease": "KP2K-30",
+   "standard": "DIN 51502",
+   "relube_cycles": 500,
+   "key": "jackscrew.lube_rule"
+  },
+  "rapid_cap_rpm": 450,
+  "source_text_figures": {
+   "demand_N_m": 0.355,
+   "pullout_N_m": 0.42
+  },
+  "closes": "DN 62 (d), liftload.capture_mu"
  }
 }

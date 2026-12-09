@@ -143,3 +143,21 @@ New: **Gate:** Sean, with a one-line note to Quinn's gameplan when 8.75 closes, 
 6. Context Recipes table: add the rows in this section; Progress Log: one row `8.75 open | 2026-12-09 | Manager open step8.75_manager_open.md; W1 six spawns; C-1 finder cause is a non-PATH D: install, not winget.` Execution-order line needs no change.
 
 Line numbers 1 to 6 are G-1 to G-6 in section 0.
+
+## 5. Wave 2 (added 2026-12-09 after Wave 1, pushed at 90997cd)
+
+Wave 1 reading (from the reports): finder and preflight_check 27 green; parity test 1398 red / 14 green with controls that default to a D: folder (P-5 defect); inventory 1260 ids, 497 retire candidates (113 value pins are a judgment call); plan A 70 rows, plan B 87 rows; triage 79 reds (A 8, B 1, C 57, D 8, E 5); Sean's DN 63 (m): D-1 holder collar.od 152.4 to 181.3176, D-2 collets to the params rule.
+
+Decision: **8.75.8 (pilot) starts before 8.75.7 accepts the plan.** The parity test and the finder exist; conversion adds no requirement; the plan's F rows gate conversion *acceptance* (section 1, P-1b), not the builds. Risk: a plan row that changes the parity rule invalidates pilot output; accepted, since the 0.1 % rule is in the gameplan. Holder is in the pilot at its current collar so parity against the existing JSON holds. D-1 (collar.od 181.3176, holder rebuild, test_A1 rewrite) is 8.75.8b, after the pilot pattern is signed (8.75.9); D-2 (collet rule, 7 collets, print plan) is part of batch B6 as change-then-convert: regenerate by the params rule through the existing builder, refresh the JSON, then convert. B6 loses the holder (now in B0): B6 = wingnut (1), collet (7). Batch totals stay 34 designs: B0 = washer, descent_pad, t_stem, t_crossbar, jackscrew, holder.
+
+Build defects (sweep omits anchor_block, liftmotor, top_guide, jackscrew, tower; no capture-lift rating record; N5 on the retired F_stall, 1852.90 against 1832.43; drill ring bbox 493.8 x 492.0 against OD 460; stale Echo rows; capture margin 0.00; tower bbox margin 0) are Engineer build work (8.75.6b), run beside the merge. Geometry or DECLARED-value changes from items 4 to 6 go to Sean as questions. Batches B4 (drill_ring) and B5 (tower) wait for 8.75.6b so their JSON records are final before conversion.
+
+| File (prompts/) | Sub-step | Persona | Writes | Parallel |
+|---|---|---|---|---|
+| `w2_merge.txt` | 8.75.6 | Software Engineer | `research/sean/jig_test_plan.md`, `step8.75_se_idmap.json`, `step8.75_se_merge.md` | yes |
+| `w2_parity_fix.txt` | 8.75.4b | Software Engineer | `tests/probes/make_step8_fcstd_controls.py`, `tests/test_step8_fcstd_parity.py` | yes |
+| `w2_pilot.txt` | 8.75.8 | Engineer (background) | `build_parts/step8pd.py`, `pd_*.py`, `step8_pd_build.py`, 6 FCStds | yes |
+| `w2_defects.txt` | 8.75.6b | Engineer (background) | sweep probe, `step8_ratings.py`, `params.yaml` (N5), results JSON | yes |
+| `w2_digest_a.txt`, `w2_digest_b.txt` | 8.75.19 | Manager (digest mode) | `step8.75_digest_*.md` | yes |
+
+File overlap check: pilot touches new files and `results/probes/step8_fcstd.json`; parity_fix keeps the probe CLI; defects forbids regeneration of the six pilot parts; merge and digests write only their own reports. Next prompts, at their turn: 8.75.7 reviews (after merge), 8.75.9 pilot cross-review (after pilot), 8.75.8b (D-1), B1 to B7, 8.75.10 NEW-rows red.

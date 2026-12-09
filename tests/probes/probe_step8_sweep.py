@@ -26,12 +26,24 @@ import Import  # noqa: E402
 import step8lib as L  # noqa: E402
 
 POSES = ("load", "start", "capture_end", "park", "top_stop")
-OUT = pathlib.Path(os.environ["STEP8_OUT_DEV"]) / "step8_sweep.json" if os.environ.get("STEP8_OUT_DEV") else ROOT / "results" / "probes" / "step8_sweep.json"
+OUT = pathlib.Path(os.environ["STEP8_SWEEP_OUT"]) if os.environ.get("STEP8_SWEEP_OUT") else (pathlib.Path(os.environ["STEP8_OUT_DEV"]) / "step8_sweep.json" if os.environ.get("STEP8_OUT_DEV") else ROOT / "results" / "probes" / "step8_sweep.json")
 QSTEP = ROOT / "research" / "quinn" / "sketch3d" / "out" / "jig3d_start.step"
 DZ_LO, COARSE, FINE, PREFILTER, REFINE, WIN = -500.0, 10.0, 1.0, 40.0, 30.0, 10.0
 PARTS = ("tie_segment", "top_bracket", "bottom_bracket", "roller_carrier", "descent_arm", "descent_post", "descent_pad", "cleat_block", "loadcell_seat", "loadcell_carrier",
          "fastener_heads")
+# Step 8.75.6b item 1: the column and tower parts the 8.6.5 sweep left out are swept as static members against every moving part they can meet;
+# the moving parts the records mark `moves: true` and the Quinn rigid movers (hood, motors) are the moving members.
+ADDED_STATIC = ("anchor_block", "liftmotor", "top_guide", "jackscrew", "tower")
+ADDED_MOVING = ("drill_ring", "stabilizer_ring", "link_pipe", "link_socket", "fastener_heads_mov")
+NEAR_RECORD = 100.0      # an added pair is written to `pairs` when its least gap is under this (mm); every pair is in the coverage count
 X = "abc"
+
+
+def coverage_errors(pairs, required_static, required_moving):
+    """Item 1 coverage assertion: every required part id appears in the pair list (as static or as moving); a part dropped from the pair list shows by name."""
+    have_s = {p[1] for p in pairs}
+    have_m = {p[2] for p in pairs}
+    return [f"{i}: static member absent from the swept pair list" for i in sorted(required_static) if i not in have_s] +            [f"{i}: moving member absent from the swept pair list" for i in sorted(required_moving) if i not in have_m]
 
 
 def load_part(pid):
@@ -66,7 +78,7 @@ def sweep(static, moving, dz_hi):
         return cache[dz], True
 
     n = int(round((dz_hi - DZ_LO) / COARSE))
-    grid = [DZ_LO + k * COARSE for k in range(n + 1)] + [dz_hi]
+    grid = [DZ_LO + k * COARSE for k in range(n + 1) if DZ_LO + k * COARSE < dz_hi - 1e-9] + [dz_hi]      # Step 8.75.6b: the grid stops at dz_hi (it ran to 140.0, 4.84 past top_stop)
     vals = [at(z) for z in grid]
     best = min((v for v, _ in vals))
     arg = grid[[v for v, _ in vals].index(best)]
@@ -92,10 +104,12 @@ def main():
     dz_hi = 130.0 + L.park_dz(p)
     quinn = {ps: L.quinn(ps) for ps in POSES}
     ring = {ps: quinn[ps]["ring"]["bbox"][2] - quinn["start"]["ring"]["bbox"][2] for ps in POSES}
-    shapes = {}
-    for pid in PARTS:
+    shapes, load_ids = {}, {}
+    for pid in PARTS + ADDED_STATIC + ADDED_MOVING:
         if (L.STEP_DIR / f"{pid}.step").exists():
-            shapes.update(load_part(pid))
+            ls = load_part(pid)
+            load_ids[pid] = sorted(ls)
+            shapes.update(ls)
     qdoc = App.newDocument("sw_quinn")
     Import.insert(str(QSTEP), qdoc.Name)
     qshape = {o.Label.split("|")[0]: o.Shape.copy() for o in qdoc.Objects if o.TypeId == "Part::Feature" and o.Shape.Solids}
@@ -143,13 +157,46 @@ def main():
             for t in targets:
                 if t in shapes:
                     add("bracket", t, mv, shapes[t], shapes[mv])
-    out = []
+    # Step 8.75.6b item 1: added static members (anchor block and cover, lift motor, top guide, jack screw, tower) against every moving member
+    static_ids = sorted(i for pid in ADDED_STATIC for i in load_ids.get(pid, []))
+    moving_ids = [f"{b}_{x}" for b in ("top_bracket", "bottom_bracket", "roller_carrier") for x in X]
+    moving_ids += [i for pid in ADDED_MOVING for i in load_ids.get(pid, [])]
+    moving_shapes = {i: shapes[i] for i in moving_ids if i in shapes}
+    for oid in ["hood_23c"] + [f"{b}_{x}" for b in ("motor23", "motor17") for x in X]:
+        if oid in qshape and q_rigid_moving(oid):
+            moving_shapes[oid] = qshape[oid]
+    for sid in static_ids:
+        for mid, msh in moving_shapes.items():
+            add("added", sid, mid, shapes[sid], msh)
+    required_static = set(static_ids)
+    required_moving = set(moving_shapes)
+    out, least = [], {}
+    n_added = 0
     for kind, a, b, sa, sb_ in pairs:
         mn, arg, meas, n = sweep(sa, sb_, dz_hi)
-        out.append({"kind": kind, "static": a, "moving": b, "min": round(mn, 3), "dz_at_min": arg, "measured": meas, "samples": n})
+        rec = {"kind": kind, "static": a, "moving": b, "min": round(mn, 3), "dz_at_min": arg, "measured": meas, "samples": n}
+        if kind == "added":
+            n_added += 1
+            for pid, ids in load_ids.items():
+                if pid in ADDED_STATIC and a in ids and (pid not in least or mn < least[pid]["min"]):
+                    least[pid] = {"min": round(mn, 3), "static": a, "moving": b, "dz_at_min": arg}
+            if mn >= NEAR_RECORD:
+                continue
+        out.append(rec)
         print("SWEEP %s | %s min %.2f at dz %.1f (%d measured) %.1f s" % (a, b, mn, arg, meas, time.time() - t0), flush=True)
+    # coverage assertion and its zero control (a pair list with one part dropped must fire)
+    cov = coverage_errors(pairs, required_static, required_moving)
+    dropped = next(iter(sorted(required_static)))
+    zero = coverage_errors([p_ for p_ in pairs if p_[1] != dropped and p_[2] != dropped], required_static, required_moving)
+    if cov:
+        raise RuntimeError("COVERAGE_FAIL " + "; ".join(cov))
+    if not zero or dropped not in zero[0]:
+        raise RuntimeError("COVERAGE_ZERO_CONTROL_FAIL: dropping %s did not fire" % dropped)
+    print("COVERAGE_OK %d static, %d moving, %d added pairs; zero control (%s dropped) fired: %s" % (len(required_static), len(required_moving), n_added, dropped, zero[0]), flush=True)
     data = {"sentinel": "SWEEP_OK", "run_started_epoch": t0, "dz_range": [DZ_LO, dz_hi], "coarse_mm": COARSE, "fine_mm": FINE, "prefilter_mm": PREFILTER,
-            "deflection_mm": FINE / 2.0, "pairs": out, "notes": notes}
+            "deflection_mm": FINE / 2.0, "pairs": out, "notes": notes,
+            "coverage": {"static_added": sorted(required_static), "moving_added": sorted(required_moving), "added_pairs_total": n_added, "added_pairs_recorded_under_mm": NEAR_RECORD,
+                         "least_gap_by_added_part": least, "zero_control": {"dropped": dropped, "fired": zero[0]}}}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, indent=1), encoding="utf-8")
     print("SWEEP_OK %d pairs %.1f s" % (len(out), time.time() - t0), flush=True)

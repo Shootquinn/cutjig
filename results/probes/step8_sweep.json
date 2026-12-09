@@ -1,6 +1,6 @@
 {
  "sentinel": "SWEEP_OK",
- "run_started_epoch": 1796843131.1381624,
+ "run_started_epoch": 1796853402.4455628,
  "dz_range": [
   -500.0,
   135.15999999999997
@@ -17,7 +17,7 @@
    "min": 10.0,
    "dz_at_min": -220.0,
    "measured": 310,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -26,7 +26,7 @@
    "min": 394.248,
    "dz_at_min": -210.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -35,7 +35,7 @@
    "min": 394.248,
    "dz_at_min": -210.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -44,7 +44,7 @@
    "min": 24.5,
    "dz_at_min": -210.0,
    "measured": 224,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -53,7 +53,7 @@
    "min": 401.456,
    "dz_at_min": -300.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -62,7 +62,7 @@
    "min": 401.456,
    "dz_at_min": -300.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -71,7 +71,7 @@
    "min": 40.1,
    "dz_at_min": -210.0,
    "measured": 13,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -80,7 +80,7 @@
    "min": 358.364,
    "dz_at_min": -220.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -89,7 +89,7 @@
    "min": 24.5,
    "dz_at_min": -210.0,
    "measured": 224,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -98,7 +98,7 @@
    "min": 404.167,
    "dz_at_min": -210.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -107,7 +107,7 @@
    "min": 360.422,
    "dz_at_min": -210.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -116,7 +116,7 @@
    "min": 40.1,
    "dz_at_min": -210.0,
    "measured": 13,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -125,7 +125,7 @@
    "min": 407.892,
    "dz_at_min": -300.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -134,7 +134,7 @@
    "min": 363.925,
    "dz_at_min": -300.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -143,7 +143,7 @@
    "min": 358.364,
    "dz_at_min": -220.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -152,7 +152,7 @@
    "min": 404.167,
    "dz_at_min": -210.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -161,7 +161,7 @@
    "min": 24.5,
    "dz_at_min": -210.0,
    "measured": 224,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -170,7 +170,7 @@
    "min": 360.422,
    "dz_at_min": -210.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -179,7 +179,7 @@
    "min": 407.892,
    "dz_at_min": -300.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -188,7 +188,7 @@
    "min": 40.1,
    "dz_at_min": -210.0,
    "measured": 13,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bridge",
@@ -197,7 +197,7 @@
    "min": 363.925,
    "dz_at_min": -300.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -206,7 +206,7 @@
    "min": 34.711,
    "dz_at_min": -500.0,
    "measured": 1,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -215,7 +215,7 @@
    "min": 10.109,
    "dz_at_min": -500.0,
    "measured": 106,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -224,7 +224,7 @@
    "min": 10.109,
    "dz_at_min": -500.0,
    "measured": 128,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -233,7 +233,7 @@
    "min": 35.0,
    "dz_at_min": -500.0,
    "measured": 8,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -242,7 +242,7 @@
    "min": 109.794,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -251,7 +251,7 @@
    "min": 23.893,
    "dz_at_min": -500.0,
    "measured": 13,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -260,7 +260,7 @@
    "min": 72.618,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -269,7 +269,7 @@
    "min": 54.722,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -278,7 +278,7 @@
    "min": 48.767,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -287,7 +287,7 @@
    "min": 44.729,
    "dz_at_min": -470.0,
    "measured": 3,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -296,7 +296,7 @@
    "min": 46.001,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -305,7 +305,7 @@
    "min": 44.729,
    "dz_at_min": -440.0,
    "measured": 6,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -314,7 +314,7 @@
    "min": 46.001,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -323,7 +323,7 @@
    "min": 44.729,
    "dz_at_min": -420.0,
    "measured": 8,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -332,7 +332,7 @@
    "min": 54.935,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -341,7 +341,7 @@
    "min": 62.996,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -349,8 +349,8 @@
    "moving": "bottom_bracket_a",
    "min": 26.0,
    "dz_at_min": -110.0,
-   "measured": 262,
-   "samples": 66
+   "measured": 261,
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -359,7 +359,7 @@
    "min": 51.023,
    "dz_at_min": -90.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -368,7 +368,7 @@
    "min": 51.023,
    "dz_at_min": 0.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -376,8 +376,8 @@
    "moving": "bottom_bracket_a",
    "min": 35.0,
    "dz_at_min": -130.0,
-   "measured": 32,
-   "samples": 66
+   "measured": 31,
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -386,7 +386,7 @@
    "min": 35.0,
    "dz_at_min": -260.0,
    "measured": 38,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -394,8 +394,8 @@
    "moving": "bottom_bracket_a",
    "min": 10.0,
    "dz_at_min": -90.0,
-   "measured": 369,
-   "samples": 66
+   "measured": 368,
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -404,7 +404,7 @@
    "min": 56.85,
    "dz_at_min": -130.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -412,8 +412,8 @@
    "moving": "bottom_bracket_a",
    "min": 45.176,
    "dz_at_min": -180.0,
-   "measured": 33,
-   "samples": 66
+   "measured": 32,
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -422,7 +422,7 @@
    "min": 56.85,
    "dz_at_min": -90.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -430,8 +430,8 @@
    "moving": "bottom_bracket_a",
    "min": 45.176,
    "dz_at_min": -140.0,
-   "measured": 29,
-   "samples": 66
+   "measured": 28,
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -440,7 +440,7 @@
    "min": 56.85,
    "dz_at_min": -60.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -448,8 +448,8 @@
    "moving": "bottom_bracket_a",
    "min": 45.176,
    "dz_at_min": -110.0,
-   "measured": 26,
-   "samples": 66
+   "measured": 25,
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -458,7 +458,7 @@
    "min": 56.85,
    "dz_at_min": -40.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -466,8 +466,8 @@
    "moving": "bottom_bracket_a",
    "min": 45.176,
    "dz_at_min": -90.0,
-   "measured": 24,
-   "samples": 66
+   "measured": 23,
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -476,7 +476,7 @@
    "min": 56.527,
    "dz_at_min": -120.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -485,7 +485,7 @@
    "min": 76.478,
    "dz_at_min": -120.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -494,7 +494,7 @@
    "min": 79.036,
    "dz_at_min": 110.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -503,16 +503,16 @@
    "min": 91.197,
    "dz_at_min": 130.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
    "static": "descent_pad_a",
    "moving": "roller_carrier_a",
-   "min": 120.656,
-   "dz_at_min": 140.0,
+   "min": 123.879,
+   "dz_at_min": 135.15999999999997,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -521,7 +521,7 @@
    "min": 157.945,
    "dz_at_min": 90.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -530,7 +530,7 @@
    "min": 157.491,
    "dz_at_min": -40.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -539,7 +539,7 @@
    "min": 55.264,
    "dz_at_min": 90.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -548,7 +548,7 @@
    "min": 188.5,
    "dz_at_min": 90.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -557,7 +557,7 @@
    "min": 169.688,
    "dz_at_min": 90.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -566,7 +566,7 @@
    "min": 188.5,
    "dz_at_min": 130.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -575,43 +575,43 @@
    "min": 169.688,
    "dz_at_min": 130.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
    "static": "head_cleat_a_2",
    "moving": "roller_carrier_a",
-   "min": 189.187,
-   "dz_at_min": 140.0,
+   "min": 189.66,
+   "dz_at_min": 135.15999999999997,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
    "static": "nut_cleat_a_2",
    "moving": "roller_carrier_a",
-   "min": 170.316,
-   "dz_at_min": 140.0,
+   "min": 170.799,
+   "dz_at_min": 135.15999999999997,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
    "static": "head_cleat_a_3",
    "moving": "roller_carrier_a",
-   "min": 191.927,
-   "dz_at_min": 140.0,
+   "min": 192.896,
+   "dz_at_min": 135.15999999999997,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
    "static": "nut_cleat_a_3",
    "moving": "roller_carrier_a",
-   "min": 173.182,
-   "dz_at_min": 140.0,
+   "min": 174.213,
+   "dz_at_min": 135.15999999999997,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -620,7 +620,7 @@
    "min": 94.374,
    "dz_at_min": 100.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -629,7 +629,7 @@
    "min": 96.041,
    "dz_at_min": 100.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -638,7 +638,7 @@
    "min": 34.711,
    "dz_at_min": -500.0,
    "measured": 1,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -647,7 +647,7 @@
    "min": 10.109,
    "dz_at_min": -500.0,
    "measured": 106,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -656,7 +656,7 @@
    "min": 10.109,
    "dz_at_min": -500.0,
    "measured": 128,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -665,7 +665,7 @@
    "min": 35.0,
    "dz_at_min": -500.0,
    "measured": 8,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -674,7 +674,7 @@
    "min": 109.794,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -683,7 +683,7 @@
    "min": 23.977,
    "dz_at_min": -500.0,
    "measured": 13,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -692,7 +692,7 @@
    "min": 72.618,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -701,7 +701,7 @@
    "min": 54.722,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -710,7 +710,7 @@
    "min": 48.767,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -719,7 +719,7 @@
    "min": 44.729,
    "dz_at_min": -470.0,
    "measured": 3,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -728,7 +728,7 @@
    "min": 46.001,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -737,7 +737,7 @@
    "min": 44.729,
    "dz_at_min": -440.0,
    "measured": 6,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -746,7 +746,7 @@
    "min": 46.001,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -755,7 +755,7 @@
    "min": 44.729,
    "dz_at_min": -420.0,
    "measured": 8,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -764,7 +764,7 @@
    "min": 54.935,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -773,7 +773,7 @@
    "min": 62.996,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -781,8 +781,8 @@
    "moving": "bottom_bracket_b",
    "min": 42.44,
    "dz_at_min": -160.0,
-   "measured": 31,
-   "samples": 66
+   "measured": 30,
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -791,7 +791,7 @@
    "min": 51.023,
    "dz_at_min": -90.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -800,7 +800,7 @@
    "min": 51.023,
    "dz_at_min": 0.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -809,7 +809,7 @@
    "min": 41.311,
    "dz_at_min": -130.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -818,7 +818,7 @@
    "min": 41.311,
    "dz_at_min": -260.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -826,8 +826,8 @@
    "moving": "bottom_bracket_b",
    "min": 16.401,
    "dz_at_min": -100.0,
-   "measured": 369,
-   "samples": 66
+   "measured": 368,
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -836,7 +836,7 @@
    "min": 71.85,
    "dz_at_min": -130.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -844,8 +844,8 @@
    "moving": "bottom_bracket_b",
    "min": 48.936,
    "dz_at_min": -180.0,
-   "measured": 33,
-   "samples": 66
+   "measured": 32,
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -854,7 +854,7 @@
    "min": 71.85,
    "dz_at_min": -90.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -862,8 +862,8 @@
    "moving": "bottom_bracket_b",
    "min": 48.936,
    "dz_at_min": -140.0,
-   "measured": 29,
-   "samples": 66
+   "measured": 28,
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -872,7 +872,7 @@
    "min": 71.85,
    "dz_at_min": -60.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -880,8 +880,8 @@
    "moving": "bottom_bracket_b",
    "min": 48.936,
    "dz_at_min": -110.0,
-   "measured": 26,
-   "samples": 66
+   "measured": 25,
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -890,7 +890,7 @@
    "min": 71.85,
    "dz_at_min": -40.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -898,8 +898,8 @@
    "moving": "bottom_bracket_b",
    "min": 48.936,
    "dz_at_min": -90.0,
-   "measured": 24,
-   "samples": 66
+   "measured": 23,
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -908,7 +908,7 @@
    "min": 56.527,
    "dz_at_min": -120.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -917,7 +917,7 @@
    "min": 76.478,
    "dz_at_min": -120.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -926,7 +926,7 @@
    "min": 79.036,
    "dz_at_min": 110.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -935,16 +935,16 @@
    "min": 91.197,
    "dz_at_min": 130.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
    "static": "descent_pad_b",
    "moving": "roller_carrier_b",
-   "min": 120.656,
-   "dz_at_min": 140.0,
+   "min": 123.879,
+   "dz_at_min": 135.15999999999997,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -953,7 +953,7 @@
    "min": 157.945,
    "dz_at_min": 90.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -962,7 +962,7 @@
    "min": 157.491,
    "dz_at_min": -40.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -971,7 +971,7 @@
    "min": 55.264,
    "dz_at_min": 90.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -980,7 +980,7 @@
    "min": 188.5,
    "dz_at_min": 90.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -989,7 +989,7 @@
    "min": 169.688,
    "dz_at_min": 90.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -998,7 +998,7 @@
    "min": 188.5,
    "dz_at_min": 130.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1007,43 +1007,43 @@
    "min": 169.688,
    "dz_at_min": 130.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
    "static": "head_cleat_b_2",
    "moving": "roller_carrier_b",
-   "min": 189.187,
-   "dz_at_min": 140.0,
+   "min": 189.66,
+   "dz_at_min": 135.15999999999997,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
    "static": "nut_cleat_b_2",
    "moving": "roller_carrier_b",
-   "min": 170.316,
-   "dz_at_min": 140.0,
+   "min": 170.799,
+   "dz_at_min": 135.15999999999997,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
    "static": "head_cleat_b_3",
    "moving": "roller_carrier_b",
-   "min": 191.927,
-   "dz_at_min": 140.0,
+   "min": 192.896,
+   "dz_at_min": 135.15999999999997,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
    "static": "nut_cleat_b_3",
    "moving": "roller_carrier_b",
-   "min": 173.182,
-   "dz_at_min": 140.0,
+   "min": 174.213,
+   "dz_at_min": 135.15999999999997,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1052,7 +1052,7 @@
    "min": 94.374,
    "dz_at_min": 100.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1061,7 +1061,7 @@
    "min": 96.041,
    "dz_at_min": 100.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1070,7 +1070,7 @@
    "min": 34.711,
    "dz_at_min": -500.0,
    "measured": 1,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1079,7 +1079,7 @@
    "min": 10.109,
    "dz_at_min": -500.0,
    "measured": 106,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1088,7 +1088,7 @@
    "min": 10.109,
    "dz_at_min": -500.0,
    "measured": 128,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1097,7 +1097,7 @@
    "min": 35.0,
    "dz_at_min": -500.0,
    "measured": 6,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1106,7 +1106,7 @@
    "min": 114.196,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1115,7 +1115,7 @@
    "min": 23.977,
    "dz_at_min": -500.0,
    "measured": 13,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1124,7 +1124,7 @@
    "min": 76.272,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1133,7 +1133,7 @@
    "min": 74.101,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1142,7 +1142,7 @@
    "min": 54.058,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1151,7 +1151,7 @@
    "min": 52.113,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1160,7 +1160,7 @@
    "min": 51.576,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1169,7 +1169,7 @@
    "min": 50.0,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1178,7 +1178,7 @@
    "min": 51.576,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1187,7 +1187,7 @@
    "min": 50.0,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1196,7 +1196,7 @@
    "min": 55.897,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1205,7 +1205,7 @@
    "min": 63.851,
    "dz_at_min": -500.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1213,8 +1213,8 @@
    "moving": "bottom_bracket_c",
    "min": 10.398,
    "dz_at_min": 110.0,
-   "measured": 631,
-   "samples": 66
+   "measured": 624,
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1222,17 +1222,17 @@
    "moving": "bottom_bracket_c",
    "min": 10.55,
    "dz_at_min": 130.0,
-   "measured": 209,
-   "samples": 66
+   "measured": 202,
+   "samples": 65
   },
   {
    "kind": "bracket",
    "static": "descent_pad_c",
    "moving": "bottom_bracket_c",
-   "min": 34.308,
-   "dz_at_min": 140.0,
-   "measured": 19,
-   "samples": 66
+   "min": 36.616,
+   "dz_at_min": 135.15999999999997,
+   "measured": 18,
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1240,8 +1240,8 @@
    "moving": "bottom_bracket_c",
    "min": 35.0,
    "dz_at_min": -130.0,
-   "measured": 31,
-   "samples": 66
+   "measured": 30,
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1250,7 +1250,7 @@
    "min": 41.34,
    "dz_at_min": -260.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1258,8 +1258,8 @@
    "moving": "bottom_bracket_c",
    "min": 16.401,
    "dz_at_min": -100.0,
-   "measured": 369,
-   "samples": 66
+   "measured": 368,
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1268,7 +1268,7 @@
    "min": 51.609,
    "dz_at_min": -130.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1277,7 +1277,7 @@
    "min": 55.902,
    "dz_at_min": -130.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1286,7 +1286,7 @@
    "min": 51.609,
    "dz_at_min": -90.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1295,7 +1295,7 @@
    "min": 55.902,
    "dz_at_min": -90.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1304,7 +1304,7 @@
    "min": 51.609,
    "dz_at_min": -60.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1313,7 +1313,7 @@
    "min": 55.902,
    "dz_at_min": -60.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1322,7 +1322,7 @@
    "min": 51.609,
    "dz_at_min": -40.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1331,7 +1331,7 @@
    "min": 55.902,
    "dz_at_min": -40.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1339,8 +1339,8 @@
    "moving": "bottom_bracket_c",
    "min": 17.825,
    "dz_at_min": 100.0,
-   "measured": 247,
-   "samples": 66
+   "measured": 246,
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1349,7 +1349,7 @@
    "min": 35.8,
    "dz_at_min": 100.0,
    "measured": 28,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1358,7 +1358,7 @@
    "min": 65.698,
    "dz_at_min": 110.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1367,16 +1367,16 @@
    "min": 73.635,
    "dz_at_min": 130.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
    "static": "descent_pad_c",
    "moving": "roller_carrier_c",
-   "min": 107.996,
-   "dz_at_min": 140.0,
+   "min": 111.585,
+   "dz_at_min": 135.15999999999997,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1385,7 +1385,7 @@
    "min": 177.711,
    "dz_at_min": 90.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1394,7 +1394,7 @@
    "min": 177.711,
    "dz_at_min": -40.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1403,7 +1403,7 @@
    "min": 63.7,
    "dz_at_min": 90.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1412,7 +1412,7 @@
    "min": 197.241,
    "dz_at_min": 90.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1421,7 +1421,7 @@
    "min": 192.765,
    "dz_at_min": 90.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1430,7 +1430,7 @@
    "min": 197.241,
    "dz_at_min": 130.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1439,43 +1439,43 @@
    "min": 192.765,
    "dz_at_min": 130.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
    "static": "head_cleat_c_2",
    "moving": "roller_carrier_c",
-   "min": 197.898,
-   "dz_at_min": 140.0,
+   "min": 198.35,
+   "dz_at_min": 135.15999999999997,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
    "static": "nut_cleat_c_2",
    "moving": "roller_carrier_c",
-   "min": 193.318,
-   "dz_at_min": 140.0,
+   "min": 193.744,
+   "dz_at_min": 135.15999999999997,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
    "static": "head_cleat_c_3",
    "moving": "roller_carrier_c",
-   "min": 200.519,
-   "dz_at_min": 140.0,
+   "min": 201.447,
+   "dz_at_min": 135.15999999999997,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
    "static": "nut_cleat_c_3",
    "moving": "roller_carrier_c",
-   "min": 195.847,
-   "dz_at_min": 140.0,
+   "min": 196.76,
+   "dz_at_min": 135.15999999999997,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1484,7 +1484,7 @@
    "min": 90.065,
    "dz_at_min": 100.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
   },
   {
    "kind": "bracket",
@@ -1493,8 +1493,3871 @@
    "min": 94.586,
    "dz_at_min": 100.0,
    "measured": 0,
-   "samples": 66
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "top_bracket_a",
+   "min": 23.893,
+   "dz_at_min": -500.0,
+   "measured": 13,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "bottom_bracket_a",
+   "min": 10.0,
+   "dz_at_min": -90.0,
+   "measured": 602,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "roller_carrier_a",
+   "min": 41.357,
+   "dz_at_min": 90.0,
+   "measured": 5,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "drill_ring",
+   "min": 97.4,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "stabilizer_ring",
+   "min": 12.0,
+   "dz_at_min": 130.16,
+   "measured": 96,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "link_socket_210_bot",
+   "min": 85.182,
+   "dz_at_min": 80.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "link_socket_90_bot",
+   "min": 87.786,
+   "dz_at_min": 80.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_botbracket_a_0",
+   "min": 6.0,
+   "dz_at_min": -40.0,
+   "measured": 200,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_botbracket_a_1",
+   "min": 6.0,
+   "dz_at_min": -90.0,
+   "measured": 200,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_botbracket_a_2",
+   "min": 6.946,
+   "dz_at_min": -60.0,
+   "measured": 179,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_botbracket_a_3",
+   "min": 6.946,
+   "dz_at_min": -90.0,
+   "measured": 200,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_linksocket_210_bot_0",
+   "min": 96.923,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_linksocket_90_bot_1",
+   "min": 94.756,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_linksocket_90_bot_3",
+   "min": 95.057,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_nutscrew_a_0",
+   "min": 81.9,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_nutscrew_a_1",
+   "min": 81.9,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_nutscrew_a_2",
+   "min": 81.9,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_stabbracket_a_0",
+   "min": 49.207,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_stabbracket_a_1",
+   "min": 55.161,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_stabbracket_a_2",
+   "min": 40.637,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_stabbracket_a_3",
+   "min": 46.57,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_stabbracket_a_4",
+   "min": 32.178,
+   "dz_at_min": 135.15999999999997,
+   "measured": 3,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_stabbracket_a_5",
+   "min": 38.809,
+   "dz_at_min": 135.15999999999997,
+   "measured": 2,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_topbracket_a_0",
+   "min": 32.701,
+   "dz_at_min": -500.0,
+   "measured": 1,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_topbracket_a_1",
+   "min": 57.583,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_topbracket_a_2",
+   "min": 32.02,
+   "dz_at_min": -500.0,
+   "measured": 1,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_topbracket_a_3",
+   "min": 57.2,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "nut_rollerstud_a",
+   "min": 54.276,
+   "dz_at_min": 110.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "top_bracket_b",
+   "min": 23.893,
+   "dz_at_min": -500.0,
+   "measured": 13,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "bottom_bracket_b",
+   "min": 10.0,
+   "dz_at_min": -100.0,
+   "measured": 602,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "roller_carrier_b",
+   "min": 41.357,
+   "dz_at_min": 90.0,
+   "measured": 5,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "drill_ring",
+   "min": 97.4,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "stabilizer_ring",
+   "min": 12.0,
+   "dz_at_min": 135.0,
+   "measured": 96,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "link_socket_330_bot",
+   "min": 85.182,
+   "dz_at_min": 80.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "link_socket_90_bot",
+   "min": 87.786,
+   "dz_at_min": 80.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_botbracket_b_0",
+   "min": 6.0,
+   "dz_at_min": -65.0,
+   "measured": 200,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_botbracket_b_1",
+   "min": 6.0,
+   "dz_at_min": -91.0,
+   "measured": 200,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_botbracket_b_2",
+   "min": 6.946,
+   "dz_at_min": -60.0,
+   "measured": 179,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_botbracket_b_3",
+   "min": 6.946,
+   "dz_at_min": -90.0,
+   "measured": 200,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_linksocket_330_bot_1",
+   "min": 96.923,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_linksocket_90_bot_0",
+   "min": 94.756,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_linksocket_90_bot_2",
+   "min": 95.057,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_nutscrew_b_0",
+   "min": 81.9,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_nutscrew_b_1",
+   "min": 81.9,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_nutscrew_b_2",
+   "min": 81.9,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_stabbracket_b_0",
+   "min": 49.207,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_stabbracket_b_1",
+   "min": 55.161,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_stabbracket_b_2",
+   "min": 40.637,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_stabbracket_b_3",
+   "min": 46.57,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_stabbracket_b_4",
+   "min": 32.178,
+   "dz_at_min": 135.15999999999997,
+   "measured": 3,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_stabbracket_b_5",
+   "min": 38.809,
+   "dz_at_min": 135.15999999999997,
+   "measured": 2,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_topbracket_b_0",
+   "min": 32.701,
+   "dz_at_min": -500.0,
+   "measured": 1,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_topbracket_b_1",
+   "min": 57.755,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_topbracket_b_2",
+   "min": 32.02,
+   "dz_at_min": -500.0,
+   "measured": 1,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_topbracket_b_3",
+   "min": 57.2,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "nut_rollerstud_b",
+   "min": 54.276,
+   "dz_at_min": 110.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "top_bracket_c",
+   "min": 23.893,
+   "dz_at_min": -500.0,
+   "measured": 13,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "bottom_bracket_c",
+   "min": 10.0,
+   "dz_at_min": -100.0,
+   "measured": 602,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "roller_carrier_c",
+   "min": 66.7,
+   "dz_at_min": 120.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "drill_ring",
+   "min": 97.4,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "stabilizer_ring",
+   "min": 12.0,
+   "dz_at_min": 130.0,
+   "measured": 96,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "link_socket_210_bot",
+   "min": 72.962,
+   "dz_at_min": 80.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "link_socket_210_top",
+   "min": 89.829,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "link_socket_330_bot",
+   "min": 72.962,
+   "dz_at_min": 80.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "link_socket_330_top",
+   "min": 89.829,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_botbracket_c_0",
+   "min": 6.0,
+   "dz_at_min": -60.0,
+   "measured": 200,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_botbracket_c_1",
+   "min": 6.0,
+   "dz_at_min": -90.0,
+   "measured": 200,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_botbracket_c_2",
+   "min": 6.946,
+   "dz_at_min": -60.0,
+   "measured": 179,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_botbracket_c_3",
+   "min": 6.946,
+   "dz_at_min": -90.0,
+   "measured": 200,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_linksocket_210_bot_1",
+   "min": 97.688,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_linksocket_330_bot_0",
+   "min": 97.688,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_nutscrew_c_0",
+   "min": 81.9,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_nutscrew_c_1",
+   "min": 81.9,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_nutscrew_c_2",
+   "min": 81.9,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_stabbracket_c_0",
+   "min": 49.594,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_stabbracket_c_1",
+   "min": 53.718,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_stabbracket_c_2",
+   "min": 40.057,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_stabbracket_c_3",
+   "min": 45.062,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_stabbracket_c_4",
+   "min": 32.178,
+   "dz_at_min": 135.15999999999997,
+   "measured": 3,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_stabbracket_c_5",
+   "min": 38.809,
+   "dz_at_min": 135.15999999999997,
+   "measured": 2,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_topbracket_c_0",
+   "min": 32.701,
+   "dz_at_min": -500.0,
+   "measured": 1,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_topbracket_c_1",
+   "min": 57.758,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_topbracket_c_2",
+   "min": 32.02,
+   "dz_at_min": -500.0,
+   "measured": 1,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_topbracket_c_3",
+   "min": 57.651,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "nut_rollerstud_c",
+   "min": 74.36,
+   "dz_at_min": 110.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "top_bracket_a",
+   "min": 17.779,
+   "dz_at_min": -500.0,
+   "measured": 35,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "bottom_bracket_a",
+   "min": 10.0,
+   "dz_at_min": -70.0,
+   "measured": 558,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "roller_carrier_a",
+   "min": 42.931,
+   "dz_at_min": 110.0,
+   "measured": 3,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "drill_ring",
+   "min": 90.4,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "stabilizer_ring",
+   "min": 15.268,
+   "dz_at_min": 135.15999999999997,
+   "measured": 52,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "link_socket_210_bot",
+   "min": 85.182,
+   "dz_at_min": 100.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "link_socket_210_top",
+   "min": 96.525,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "link_socket_90_bot",
+   "min": 87.786,
+   "dz_at_min": 100.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "link_socket_90_top",
+   "min": 98.831,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_botbracket_a_0",
+   "min": 6.0,
+   "dz_at_min": -40.0,
+   "measured": 156,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_botbracket_a_1",
+   "min": 6.0,
+   "dz_at_min": -70.0,
+   "measured": 178,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_botbracket_a_2",
+   "min": 6.946,
+   "dz_at_min": -40.0,
+   "measured": 156,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_botbracket_a_3",
+   "min": 6.946,
+   "dz_at_min": -68.0,
+   "measured": 178,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_linksocket_90_bot_1",
+   "min": 99.014,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_linksocket_90_bot_3",
+   "min": 99.303,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_nutscrew_a_0",
+   "min": 74.9,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_nutscrew_a_1",
+   "min": 74.9,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_nutscrew_a_2",
+   "min": 74.9,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_stabbracket_a_0",
+   "min": 56.978,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_stabbracket_a_1",
+   "min": 62.193,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_stabbracket_a_2",
+   "min": 49.765,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_stabbracket_a_3",
+   "min": 54.718,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_stabbracket_a_4",
+   "min": 43.089,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_stabbracket_a_5",
+   "min": 47.646,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_topbracket_a_0",
+   "min": 26.084,
+   "dz_at_min": -500.0,
+   "measured": 13,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_topbracket_a_1",
+   "min": 50.636,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_topbracket_a_2",
+   "min": 25.248,
+   "dz_at_min": -500.0,
+   "measured": 13,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_topbracket_a_3",
+   "min": 50.2,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "nut_rollerstud_a",
+   "min": 54.276,
+   "dz_at_min": 130.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "top_bracket_b",
+   "min": 17.779,
+   "dz_at_min": -500.0,
+   "measured": 35,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "bottom_bracket_b",
+   "min": 10.0,
+   "dz_at_min": -80.0,
+   "measured": 558,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "roller_carrier_b",
+   "min": 42.931,
+   "dz_at_min": 110.0,
+   "measured": 3,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "drill_ring",
+   "min": 90.4,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "stabilizer_ring",
+   "min": 15.268,
+   "dz_at_min": 135.15999999999997,
+   "measured": 52,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "link_socket_330_bot",
+   "min": 85.182,
+   "dz_at_min": 100.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "link_socket_330_top",
+   "min": 96.525,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "link_socket_90_bot",
+   "min": 87.786,
+   "dz_at_min": 100.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "link_socket_90_top",
+   "min": 98.831,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_botbracket_b_0",
+   "min": 6.0,
+   "dz_at_min": -42.0,
+   "measured": 156,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_botbracket_b_1",
+   "min": 6.0,
+   "dz_at_min": -68.0,
+   "measured": 178,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_botbracket_b_2",
+   "min": 6.946,
+   "dz_at_min": -40.0,
+   "measured": 156,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_botbracket_b_3",
+   "min": 6.946,
+   "dz_at_min": -68.0,
+   "measured": 178,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_linksocket_90_bot_0",
+   "min": 99.014,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_linksocket_90_bot_2",
+   "min": 99.303,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_nutscrew_b_0",
+   "min": 74.9,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_nutscrew_b_1",
+   "min": 74.9,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_nutscrew_b_2",
+   "min": 74.9,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_stabbracket_b_0",
+   "min": 56.978,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_stabbracket_b_1",
+   "min": 62.193,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_stabbracket_b_2",
+   "min": 49.765,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_stabbracket_b_3",
+   "min": 54.718,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_stabbracket_b_4",
+   "min": 43.089,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_stabbracket_b_5",
+   "min": 47.646,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_topbracket_b_0",
+   "min": 26.084,
+   "dz_at_min": -500.0,
+   "measured": 13,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_topbracket_b_1",
+   "min": 50.831,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_topbracket_b_2",
+   "min": 25.248,
+   "dz_at_min": -500.0,
+   "measured": 13,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_topbracket_b_3",
+   "min": 50.2,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "nut_rollerstud_b",
+   "min": 54.276,
+   "dz_at_min": 130.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "top_bracket_c",
+   "min": 17.779,
+   "dz_at_min": -500.0,
+   "measured": 35,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "bottom_bracket_c",
+   "min": 10.0,
+   "dz_at_min": -80.0,
+   "measured": 558,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "roller_carrier_c",
+   "min": 66.7,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "drill_ring",
+   "min": 90.4,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "stabilizer_ring",
+   "min": 15.268,
+   "dz_at_min": 135.15999999999997,
+   "measured": 52,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "link_socket_210_bot",
+   "min": 72.962,
+   "dz_at_min": 100.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "link_socket_210_top",
+   "min": 85.934,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "link_socket_330_bot",
+   "min": 72.962,
+   "dz_at_min": 100.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "link_socket_330_top",
+   "min": 85.934,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "head_botbracket_c_0",
+   "min": 6.0,
+   "dz_at_min": -40.0,
+   "measured": 156,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "head_botbracket_c_1",
+   "min": 6.0,
+   "dz_at_min": -70.0,
+   "measured": 178,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "head_botbracket_c_2",
+   "min": 6.946,
+   "dz_at_min": -40.0,
+   "measured": 156,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "head_botbracket_c_3",
+   "min": 6.946,
+   "dz_at_min": -68.0,
+   "measured": 178,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "head_nutscrew_c_0",
+   "min": 74.9,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "head_nutscrew_c_1",
+   "min": 74.9,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "head_nutscrew_c_2",
+   "min": 74.9,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "head_stabbracket_c_0",
+   "min": 57.314,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "head_stabbracket_c_1",
+   "min": 60.917,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "head_stabbracket_c_2",
+   "min": 49.293,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "head_stabbracket_c_3",
+   "min": 53.44,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "head_stabbracket_c_4",
+   "min": 42.129,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "head_stabbracket_c_5",
+   "min": 46.913,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "head_topbracket_c_0",
+   "min": 26.084,
+   "dz_at_min": -500.0,
+   "measured": 13,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "head_topbracket_c_1",
+   "min": 50.834,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "head_topbracket_c_2",
+   "min": 25.248,
+   "dz_at_min": -500.0,
+   "measured": 13,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "head_topbracket_c_3",
+   "min": 50.714,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "nut_rollerstud_c",
+   "min": 74.36,
+   "dz_at_min": 130.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "top_bracket_a",
+   "min": 10.5,
+   "dz_at_min": -360.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "bottom_bracket_a",
+   "min": 24.994,
+   "dz_at_min": 135.15999999999997,
+   "measured": 142,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "roller_carrier_a",
+   "min": 66.001,
+   "dz_at_min": 100.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "drill_ring",
+   "min": 7.5,
+   "dz_at_min": -500.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "stabilizer_ring",
+   "min": 35.0,
+   "dz_at_min": 130.0,
+   "measured": 7,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_botbracket_a_0",
+   "min": 27.0,
+   "dz_at_min": -30.0,
+   "measured": 473,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_botbracket_a_1",
+   "min": 27.0,
+   "dz_at_min": -60.0,
+   "measured": 538,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_botbracket_a_2",
+   "min": 34.908,
+   "dz_at_min": -30.0,
+   "measured": 24,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_botbracket_a_3",
+   "min": 34.908,
+   "dz_at_min": -60.0,
+   "measured": 27,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_nutscrew_a_0",
+   "min": 8.0,
+   "dz_at_min": -500.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_nutscrew_a_1",
+   "min": 8.0,
+   "dz_at_min": -495.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_nutscrew_a_2",
+   "min": 8.0,
+   "dz_at_min": -500.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_ringbracket_a_0",
+   "min": 36.615,
+   "dz_at_min": -500.0,
+   "measured": 65,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_ringbracket_a_1",
+   "min": 36.615,
+   "dz_at_min": -500.0,
+   "measured": 65,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_ringbracket_a_2",
+   "min": 36.948,
+   "dz_at_min": -500.0,
+   "measured": 65,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_ringbracket_a_3",
+   "min": 36.948,
+   "dz_at_min": -500.0,
+   "measured": 65,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_stabbracket_a_0",
+   "min": 76.532,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_stabbracket_a_1",
+   "min": 82.532,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_stabbracket_a_2",
+   "min": 67.872,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_stabbracket_a_3",
+   "min": 73.872,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_stabbracket_a_4",
+   "min": 59.212,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_stabbracket_a_5",
+   "min": 65.222,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_topbracket_a_0",
+   "min": 35.887,
+   "dz_at_min": -500.0,
+   "measured": 65,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_topbracket_a_1",
+   "min": 35.887,
+   "dz_at_min": -500.0,
+   "measured": 65,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_topbracket_a_2",
+   "min": 28.2,
+   "dz_at_min": -500.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_topbracket_a_3",
+   "min": 28.2,
+   "dz_at_min": -500.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "nut_rollerstud_a",
+   "min": 89.205,
+   "dz_at_min": 100.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "top_bracket_b",
+   "min": 10.5,
+   "dz_at_min": -247.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "bottom_bracket_b",
+   "min": 24.994,
+   "dz_at_min": 135.15999999999997,
+   "measured": 142,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "roller_carrier_b",
+   "min": 66.001,
+   "dz_at_min": 100.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "drill_ring",
+   "min": 7.5,
+   "dz_at_min": -500.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "stabilizer_ring",
+   "min": 35.0,
+   "dz_at_min": 130.0,
+   "measured": 7,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_botbracket_b_0",
+   "min": 27.0,
+   "dz_at_min": -30.0,
+   "measured": 473,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_botbracket_b_1",
+   "min": 27.0,
+   "dz_at_min": -60.0,
+   "measured": 538,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_botbracket_b_2",
+   "min": 34.908,
+   "dz_at_min": -30.0,
+   "measured": 25,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_botbracket_b_3",
+   "min": 34.908,
+   "dz_at_min": -60.0,
+   "measured": 27,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_nutscrew_b_0",
+   "min": 8.0,
+   "dz_at_min": -500.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_nutscrew_b_1",
+   "min": 8.0,
+   "dz_at_min": -500.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_nutscrew_b_2",
+   "min": 8.0,
+   "dz_at_min": -13.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_ringbracket_b_0",
+   "min": 36.615,
+   "dz_at_min": -500.0,
+   "measured": 65,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_ringbracket_b_1",
+   "min": 36.615,
+   "dz_at_min": -500.0,
+   "measured": 65,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_ringbracket_b_2",
+   "min": 36.948,
+   "dz_at_min": -500.0,
+   "measured": 65,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_ringbracket_b_3",
+   "min": 36.948,
+   "dz_at_min": -500.0,
+   "measured": 65,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_stabbracket_b_0",
+   "min": 76.532,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_stabbracket_b_1",
+   "min": 82.532,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_stabbracket_b_2",
+   "min": 67.872,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_stabbracket_b_3",
+   "min": 73.872,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_stabbracket_b_4",
+   "min": 59.212,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_stabbracket_b_5",
+   "min": 65.222,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_topbracket_b_0",
+   "min": 35.887,
+   "dz_at_min": -500.0,
+   "measured": 65,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_topbracket_b_1",
+   "min": 35.887,
+   "dz_at_min": -500.0,
+   "measured": 65,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_topbracket_b_2",
+   "min": 28.2,
+   "dz_at_min": -500.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_topbracket_b_3",
+   "min": 28.2,
+   "dz_at_min": -500.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "nut_rollerstud_b",
+   "min": 89.205,
+   "dz_at_min": 100.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "top_bracket_c",
+   "min": 10.5,
+   "dz_at_min": -500.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "bottom_bracket_c",
+   "min": 24.994,
+   "dz_at_min": 135.15999999999997,
+   "measured": 142,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "roller_carrier_c",
+   "min": 87.7,
+   "dz_at_min": 100.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "drill_ring",
+   "min": 7.5,
+   "dz_at_min": -390.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "stabilizer_ring",
+   "min": 35.0,
+   "dz_at_min": 130.0,
+   "measured": 6,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "link_socket_210_bot",
+   "min": 96.912,
+   "dz_at_min": 70.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "link_socket_210_top",
+   "min": 96.912,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "link_socket_330_bot",
+   "min": 96.912,
+   "dz_at_min": 70.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "link_socket_330_top",
+   "min": 96.912,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_botbracket_c_0",
+   "min": 27.0,
+   "dz_at_min": -30.0,
+   "measured": 472,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_botbracket_c_1",
+   "min": 27.0,
+   "dz_at_min": -60.0,
+   "measured": 538,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_botbracket_c_2",
+   "min": 34.908,
+   "dz_at_min": -30.0,
+   "measured": 25,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_botbracket_c_3",
+   "min": 34.908,
+   "dz_at_min": -60.0,
+   "measured": 27,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_nutscrew_c_0",
+   "min": 8.0,
+   "dz_at_min": -500.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_nutscrew_c_1",
+   "min": 8.0,
+   "dz_at_min": -375.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_nutscrew_c_2",
+   "min": 8.0,
+   "dz_at_min": -336.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_ringbracket_c_0",
+   "min": 36.615,
+   "dz_at_min": -490.0,
+   "measured": 65,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_ringbracket_c_1",
+   "min": 36.615,
+   "dz_at_min": -500.0,
+   "measured": 65,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_ringbracket_c_2",
+   "min": 36.948,
+   "dz_at_min": -500.0,
+   "measured": 65,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_ringbracket_c_3",
+   "min": 36.948,
+   "dz_at_min": -500.0,
+   "measured": 65,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_stabbracket_c_0",
+   "min": 73.414,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_stabbracket_c_1",
+   "min": 78.432,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_stabbracket_c_2",
+   "min": 64.145,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_stabbracket_c_3",
+   "min": 69.833,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_stabbracket_c_4",
+   "min": 55.133,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_stabbracket_c_5",
+   "min": 61.657,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_topbracket_c_0",
+   "min": 35.887,
+   "dz_at_min": -500.0,
+   "measured": 65,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_topbracket_c_1",
+   "min": 35.887,
+   "dz_at_min": -500.0,
+   "measured": 65,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_topbracket_c_2",
+   "min": 28.2,
+   "dz_at_min": -500.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_topbracket_c_3",
+   "min": 28.2,
+   "dz_at_min": -500.0,
+   "measured": 1405,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "nut_rollerstud_c",
+   "min": 95.36,
+   "dz_at_min": 100.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "top_bracket_a",
+   "min": 56.7,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "bottom_bracket_a",
+   "min": 10.0,
+   "dz_at_min": 30.0,
+   "measured": 731,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "roller_carrier_a",
+   "min": 43.719,
+   "dz_at_min": 30.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "stabilizer_ring",
+   "min": 18.85,
+   "dz_at_min": 39.0,
+   "measured": 246,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "link_socket_210_bot",
+   "min": 90.477,
+   "dz_at_min": 0.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "link_socket_90_bot",
+   "min": 95.644,
+   "dz_at_min": 0.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "head_botbracket_a_0",
+   "min": 12.85,
+   "dz_at_min": -150.0,
+   "measured": 247,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "head_botbracket_a_1",
+   "min": 12.85,
+   "dz_at_min": -176.0,
+   "measured": 247,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "head_botbracket_a_2",
+   "min": 14.804,
+   "dz_at_min": -140.0,
+   "measured": 226,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "head_botbracket_a_3",
+   "min": 14.804,
+   "dz_at_min": -170.0,
+   "measured": 246,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "head_stabbracket_a_0",
+   "min": 56.641,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "head_stabbracket_a_1",
+   "min": 62.641,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "head_stabbracket_a_2",
+   "min": 47.98,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "head_stabbracket_a_3",
+   "min": 53.98,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "head_stabbracket_a_4",
+   "min": 39.377,
+   "dz_at_min": 60.0,
+   "measured": 9,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "head_stabbracket_a_5",
+   "min": 45.32,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "head_topbracket_a_0",
+   "min": 67.266,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "head_topbracket_a_1",
+   "min": 92.968,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "head_topbracket_a_2",
+   "min": 66.205,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "head_topbracket_a_3",
+   "min": 92.204,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "nut_rollerstud_a",
+   "min": 63.297,
+   "dz_at_min": 20.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "top_bracket_b",
+   "min": 56.7,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "bottom_bracket_b",
+   "min": 10.0,
+   "dz_at_min": 30.0,
+   "measured": 731,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "roller_carrier_b",
+   "min": 43.719,
+   "dz_at_min": 30.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "stabilizer_ring",
+   "min": 18.85,
+   "dz_at_min": 50.0,
+   "measured": 246,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "link_socket_330_bot",
+   "min": 90.477,
+   "dz_at_min": 0.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "link_socket_90_bot",
+   "min": 95.644,
+   "dz_at_min": 0.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "head_botbracket_b_0",
+   "min": 12.85,
+   "dz_at_min": -151.0,
+   "measured": 247,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "head_botbracket_b_1",
+   "min": 12.85,
+   "dz_at_min": -177.0,
+   "measured": 247,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "head_botbracket_b_2",
+   "min": 14.804,
+   "dz_at_min": -140.0,
+   "measured": 226,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "head_botbracket_b_3",
+   "min": 14.804,
+   "dz_at_min": -170.0,
+   "measured": 246,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "head_stabbracket_b_0",
+   "min": 56.641,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "head_stabbracket_b_1",
+   "min": 62.641,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "head_stabbracket_b_2",
+   "min": 47.98,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "head_stabbracket_b_3",
+   "min": 53.98,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "head_stabbracket_b_4",
+   "min": 39.377,
+   "dz_at_min": 60.0,
+   "measured": 9,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "head_stabbracket_b_5",
+   "min": 45.32,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "head_topbracket_b_0",
+   "min": 68.069,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "head_topbracket_b_1",
+   "min": 93.551,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "head_topbracket_b_2",
+   "min": 66.261,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "head_topbracket_b_3",
+   "min": 92.244,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "nut_rollerstud_b",
+   "min": 63.297,
+   "dz_at_min": 20.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "top_bracket_c",
+   "min": 56.7,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "bottom_bracket_c",
+   "min": 10.0,
+   "dz_at_min": 30.0,
+   "measured": 731,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "roller_carrier_c",
+   "min": 73.55,
+   "dz_at_min": 30.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "stabilizer_ring",
+   "min": 18.85,
+   "dz_at_min": 40.0,
+   "measured": 245,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "link_socket_210_bot",
+   "min": 76.981,
+   "dz_at_min": 0.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "link_socket_330_bot",
+   "min": 76.981,
+   "dz_at_min": 0.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "head_botbracket_c_0",
+   "min": 12.85,
+   "dz_at_min": -150.0,
+   "measured": 247,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "head_botbracket_c_1",
+   "min": 12.85,
+   "dz_at_min": -170.0,
+   "measured": 246,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "head_botbracket_c_2",
+   "min": 14.804,
+   "dz_at_min": -140.0,
+   "measured": 226,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "head_botbracket_c_3",
+   "min": 14.804,
+   "dz_at_min": -170.0,
+   "measured": 246,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "head_stabbracket_c_0",
+   "min": 55.819,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "head_stabbracket_c_1",
+   "min": 59.482,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "head_stabbracket_c_2",
+   "min": 46.084,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "head_stabbracket_c_3",
+   "min": 50.459,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "head_stabbracket_c_4",
+   "min": 39.377,
+   "dz_at_min": 60.0,
+   "measured": 10,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "head_stabbracket_c_5",
+   "min": 41.882,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "head_topbracket_c_0",
+   "min": 67.757,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "head_topbracket_c_1",
+   "min": 93.325,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "head_topbracket_c_2",
+   "min": 67.675,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "head_topbracket_c_3",
+   "min": 93.264,
+   "dz_at_min": -500.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "nut_rollerstud_c",
+   "min": 81.21,
+   "dz_at_min": 20.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_a",
+   "moving": "top_bracket_a",
+   "min": 23.796,
+   "dz_at_min": 135.15999999999997,
+   "measured": 30,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_a",
+   "moving": "drill_ring",
+   "min": 11.0,
+   "dz_at_min": 135.15999999999997,
+   "measured": 52,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_a",
+   "moving": "link_socket_210_top",
+   "min": 95.208,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_a",
+   "moving": "link_socket_90_top",
+   "min": 93.362,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_a",
+   "moving": "head_linksocket_90_top_1",
+   "min": 97.42,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_a",
+   "moving": "head_linksocket_90_top_3",
+   "min": 97.42,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_a",
+   "moving": "head_nutscrew_a_0",
+   "min": 35.0,
+   "dz_at_min": 135.15999999999997,
+   "measured": 1,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_a",
+   "moving": "head_nutscrew_a_1",
+   "min": 35.0,
+   "dz_at_min": 135.15999999999997,
+   "measured": 1,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_a",
+   "moving": "head_nutscrew_a_2",
+   "min": 35.0,
+   "dz_at_min": 135.15999999999997,
+   "measured": 1,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_a",
+   "moving": "head_ringbracket_a_0",
+   "min": 22.501,
+   "dz_at_min": 135.15999999999997,
+   "measured": 53,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_a",
+   "moving": "head_ringbracket_a_1",
+   "min": 18.35,
+   "dz_at_min": 135.15999999999997,
+   "measured": 52,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_a",
+   "moving": "head_ringbracket_a_2",
+   "min": 22.501,
+   "dz_at_min": 135.15999999999997,
+   "measured": 53,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_a",
+   "moving": "head_ringbracket_a_3",
+   "min": 17.111,
+   "dz_at_min": 135.15999999999997,
+   "measured": 53,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_a",
+   "moving": "head_topbracket_a_0",
+   "min": 82.2,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_a",
+   "moving": "head_topbracket_a_1",
+   "min": 56.2,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_a",
+   "moving": "head_topbracket_a_2",
+   "min": 82.2,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_a",
+   "moving": "head_topbracket_a_3",
+   "min": 56.2,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_b",
+   "moving": "top_bracket_b",
+   "min": 23.796,
+   "dz_at_min": 135.15999999999997,
+   "measured": 30,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_b",
+   "moving": "drill_ring",
+   "min": 11.0,
+   "dz_at_min": 135.15999999999997,
+   "measured": 52,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_b",
+   "moving": "link_socket_330_top",
+   "min": 89.849,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_b",
+   "moving": "head_linksocket_330_top_1",
+   "min": 98.829,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_b",
+   "moving": "head_nutscrew_b_0",
+   "min": 35.0,
+   "dz_at_min": 135.15999999999997,
+   "measured": 1,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_b",
+   "moving": "head_nutscrew_b_1",
+   "min": 35.0,
+   "dz_at_min": 135.15999999999997,
+   "measured": 1,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_b",
+   "moving": "head_nutscrew_b_2",
+   "min": 35.0,
+   "dz_at_min": 135.15999999999997,
+   "measured": 1,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_b",
+   "moving": "head_ringbracket_b_0",
+   "min": 22.501,
+   "dz_at_min": 135.15999999999997,
+   "measured": 53,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_b",
+   "moving": "head_ringbracket_b_1",
+   "min": 18.347,
+   "dz_at_min": 135.15999999999997,
+   "measured": 53,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_b",
+   "moving": "head_ringbracket_b_2",
+   "min": 22.501,
+   "dz_at_min": 135.15999999999997,
+   "measured": 53,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_b",
+   "moving": "head_ringbracket_b_3",
+   "min": 17.111,
+   "dz_at_min": 135.15999999999997,
+   "measured": 53,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_b",
+   "moving": "head_topbracket_b_0",
+   "min": 82.2,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_b",
+   "moving": "head_topbracket_b_1",
+   "min": 56.2,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_b",
+   "moving": "head_topbracket_b_2",
+   "min": 82.2,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_b",
+   "moving": "head_topbracket_b_3",
+   "min": 56.2,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_c",
+   "moving": "top_bracket_c",
+   "min": 23.8,
+   "dz_at_min": 135.15999999999997,
+   "measured": 30,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_c",
+   "moving": "drill_ring",
+   "min": 11.0,
+   "dz_at_min": 135.15999999999997,
+   "measured": 52,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_c",
+   "moving": "link_socket_210_top",
+   "min": 78.348,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_c",
+   "moving": "link_socket_330_top",
+   "min": 71.567,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_c",
+   "moving": "head_linksocket_210_top_1",
+   "min": 99.867,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_c",
+   "moving": "head_linksocket_330_top_0",
+   "min": 93.462,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_c",
+   "moving": "head_linksocket_330_top_2",
+   "min": 95.79,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_c",
+   "moving": "head_nutscrew_c_0",
+   "min": 35.0,
+   "dz_at_min": 135.15999999999997,
+   "measured": 1,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_c",
+   "moving": "head_nutscrew_c_1",
+   "min": 35.0,
+   "dz_at_min": 135.15999999999997,
+   "measured": 1,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_c",
+   "moving": "head_nutscrew_c_2",
+   "min": 35.0,
+   "dz_at_min": 135.15999999999997,
+   "measured": 1,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_c",
+   "moving": "head_ringbracket_c_0",
+   "min": 22.501,
+   "dz_at_min": 135.15999999999997,
+   "measured": 52,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_c",
+   "moving": "head_ringbracket_c_1",
+   "min": 18.347,
+   "dz_at_min": 135.15999999999997,
+   "measured": 52,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_c",
+   "moving": "head_ringbracket_c_2",
+   "min": 22.501,
+   "dz_at_min": 135.15999999999997,
+   "measured": 52,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_c",
+   "moving": "head_ringbracket_c_3",
+   "min": 17.127,
+   "dz_at_min": 135.15999999999997,
+   "measured": 52,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_c",
+   "moving": "head_topbracket_c_0",
+   "min": 82.283,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_c",
+   "moving": "head_topbracket_c_1",
+   "min": 56.322,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_c",
+   "moving": "head_topbracket_c_2",
+   "min": 82.2,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "top_guide_c",
+   "moving": "head_topbracket_c_3",
+   "min": 56.2,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_a",
+   "moving": "top_bracket_a",
+   "min": 22.777,
+   "dz_at_min": 135.15999999999997,
+   "measured": 606,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_a",
+   "moving": "drill_ring",
+   "min": 14.866,
+   "dz_at_min": 135.15999999999997,
+   "measured": 82,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_a",
+   "moving": "link_socket_210_top",
+   "min": 87.184,
+   "dz_at_min": -140.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_a",
+   "moving": "head_nutscrew_a_0",
+   "min": 40.994,
+   "dz_at_min": -160.0,
+   "measured": 30,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_a",
+   "moving": "head_nutscrew_a_1",
+   "min": 40.16,
+   "dz_at_min": -170.0,
+   "measured": 31,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_a",
+   "moving": "head_nutscrew_a_2",
+   "min": 40.447,
+   "dz_at_min": 135.15999999999997,
+   "measured": 31,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_a",
+   "moving": "head_ringbracket_a_0",
+   "min": 40.798,
+   "dz_at_min": -160.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_a",
+   "moving": "head_ringbracket_a_1",
+   "min": 41.302,
+   "dz_at_min": 135.15999999999997,
+   "measured": 35,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_a",
+   "moving": "head_ringbracket_a_2",
+   "min": 27.173,
+   "dz_at_min": 135.15999999999997,
+   "measured": 61,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_a",
+   "moving": "head_ringbracket_a_3",
+   "min": 27.173,
+   "dz_at_min": 135.15999999999997,
+   "measured": 62,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_a",
+   "moving": "head_topbracket_a_0",
+   "min": 38.0,
+   "dz_at_min": -60.0,
+   "measured": 27,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_a",
+   "moving": "head_topbracket_a_1",
+   "min": 38.0,
+   "dz_at_min": -90.0,
+   "measured": 29,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_a",
+   "moving": "head_topbracket_a_2",
+   "min": 38.0,
+   "dz_at_min": -60.0,
+   "measured": 27,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_a",
+   "moving": "head_topbracket_a_3",
+   "min": 38.0,
+   "dz_at_min": -90.0,
+   "measured": 29,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_b",
+   "moving": "top_bracket_b",
+   "min": 22.777,
+   "dz_at_min": 135.15999999999997,
+   "measured": 606,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_b",
+   "moving": "drill_ring",
+   "min": 14.866,
+   "dz_at_min": 135.15999999999997,
+   "measured": 82,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_b",
+   "moving": "link_socket_330_top",
+   "min": 87.184,
+   "dz_at_min": -140.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_b",
+   "moving": "head_nutscrew_b_0",
+   "min": 40.994,
+   "dz_at_min": -160.0,
+   "measured": 30,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_b",
+   "moving": "head_nutscrew_b_1",
+   "min": 40.447,
+   "dz_at_min": 135.15999999999997,
+   "measured": 31,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_b",
+   "moving": "head_nutscrew_b_2",
+   "min": 40.16,
+   "dz_at_min": -170.0,
+   "measured": 31,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_b",
+   "moving": "head_ringbracket_b_0",
+   "min": 41.302,
+   "dz_at_min": 135.15999999999997,
+   "measured": 35,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_b",
+   "moving": "head_ringbracket_b_1",
+   "min": 40.798,
+   "dz_at_min": -160.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_b",
+   "moving": "head_ringbracket_b_2",
+   "min": 27.173,
+   "dz_at_min": 135.15999999999997,
+   "measured": 62,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_b",
+   "moving": "head_ringbracket_b_3",
+   "min": 27.173,
+   "dz_at_min": 135.15999999999997,
+   "measured": 61,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_b",
+   "moving": "head_topbracket_b_0",
+   "min": 38.0,
+   "dz_at_min": -80.0,
+   "measured": 27,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_b",
+   "moving": "head_topbracket_b_1",
+   "min": 38.0,
+   "dz_at_min": -90.0,
+   "measured": 29,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_b",
+   "moving": "head_topbracket_b_2",
+   "min": 38.0,
+   "dz_at_min": -60.0,
+   "measured": 27,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_b",
+   "moving": "head_topbracket_b_3",
+   "min": 38.0,
+   "dz_at_min": -90.0,
+   "measured": 29,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_c",
+   "moving": "top_bracket_c",
+   "min": 22.777,
+   "dz_at_min": 135.15999999999997,
+   "measured": 606,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_c",
+   "moving": "drill_ring",
+   "min": 14.866,
+   "dz_at_min": 135.15999999999997,
+   "measured": 82,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_c",
+   "moving": "head_nutscrew_c_0",
+   "min": 50.0,
+   "dz_at_min": -120.0,
+   "measured": 0,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_c",
+   "moving": "head_nutscrew_c_1",
+   "min": 40.447,
+   "dz_at_min": 135.15999999999997,
+   "measured": 31,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_c",
+   "moving": "head_nutscrew_c_2",
+   "min": 40.447,
+   "dz_at_min": 135.15999999999997,
+   "measured": 31,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_c",
+   "moving": "head_ringbracket_c_0",
+   "min": 41.302,
+   "dz_at_min": 135.15999999999997,
+   "measured": 32,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_c",
+   "moving": "head_ringbracket_c_1",
+   "min": 41.302,
+   "dz_at_min": 135.15999999999997,
+   "measured": 32,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_c",
+   "moving": "head_ringbracket_c_2",
+   "min": 27.173,
+   "dz_at_min": 135.15999999999997,
+   "measured": 61,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_c",
+   "moving": "head_ringbracket_c_3",
+   "min": 27.173,
+   "dz_at_min": 135.15999999999997,
+   "measured": 61,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_c",
+   "moving": "head_topbracket_c_0",
+   "min": 38.0,
+   "dz_at_min": -80.0,
+   "measured": 27,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_c",
+   "moving": "head_topbracket_c_1",
+   "min": 38.0,
+   "dz_at_min": -100.0,
+   "measured": 29,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_c",
+   "moving": "head_topbracket_c_2",
+   "min": 38.0,
+   "dz_at_min": -60.0,
+   "measured": 27,
+   "samples": 65
+  },
+  {
+   "kind": "added",
+   "static": "tower_c",
+   "moving": "head_topbracket_c_3",
+   "min": 38.0,
+   "dz_at_min": -90.0,
+   "measured": 29,
+   "samples": 65
   }
  ],
- "notes": []
+ "notes": [],
+ "coverage": {
+  "static_added": [
+   "anchor_block_a",
+   "anchor_block_b",
+   "anchor_block_c",
+   "anchor_cover_a",
+   "anchor_cover_b",
+   "anchor_cover_c",
+   "jackscrew_a",
+   "jackscrew_b",
+   "jackscrew_c",
+   "liftmotor_a",
+   "liftmotor_b",
+   "liftmotor_c",
+   "top_guide_a",
+   "top_guide_b",
+   "top_guide_c",
+   "tower_a",
+   "tower_b",
+   "tower_c"
+  ],
+  "moving_added": [
+   "bottom_bracket_a",
+   "bottom_bracket_b",
+   "bottom_bracket_c",
+   "drill_ring",
+   "head_botbracket_a_0",
+   "head_botbracket_a_1",
+   "head_botbracket_a_2",
+   "head_botbracket_a_3",
+   "head_botbracket_b_0",
+   "head_botbracket_b_1",
+   "head_botbracket_b_2",
+   "head_botbracket_b_3",
+   "head_botbracket_c_0",
+   "head_botbracket_c_1",
+   "head_botbracket_c_2",
+   "head_botbracket_c_3",
+   "head_linksocket_210_bot_0",
+   "head_linksocket_210_bot_1",
+   "head_linksocket_210_bot_2",
+   "head_linksocket_210_bot_3",
+   "head_linksocket_210_top_0",
+   "head_linksocket_210_top_1",
+   "head_linksocket_210_top_2",
+   "head_linksocket_210_top_3",
+   "head_linksocket_330_bot_0",
+   "head_linksocket_330_bot_1",
+   "head_linksocket_330_bot_2",
+   "head_linksocket_330_bot_3",
+   "head_linksocket_330_top_0",
+   "head_linksocket_330_top_1",
+   "head_linksocket_330_top_2",
+   "head_linksocket_330_top_3",
+   "head_linksocket_90_bot_0",
+   "head_linksocket_90_bot_1",
+   "head_linksocket_90_bot_2",
+   "head_linksocket_90_bot_3",
+   "head_linksocket_90_top_0",
+   "head_linksocket_90_top_1",
+   "head_linksocket_90_top_2",
+   "head_linksocket_90_top_3",
+   "head_nutscrew_a_0",
+   "head_nutscrew_a_1",
+   "head_nutscrew_a_2",
+   "head_nutscrew_b_0",
+   "head_nutscrew_b_1",
+   "head_nutscrew_b_2",
+   "head_nutscrew_c_0",
+   "head_nutscrew_c_1",
+   "head_nutscrew_c_2",
+   "head_ringbracket_a_0",
+   "head_ringbracket_a_1",
+   "head_ringbracket_a_2",
+   "head_ringbracket_a_3",
+   "head_ringbracket_b_0",
+   "head_ringbracket_b_1",
+   "head_ringbracket_b_2",
+   "head_ringbracket_b_3",
+   "head_ringbracket_c_0",
+   "head_ringbracket_c_1",
+   "head_ringbracket_c_2",
+   "head_ringbracket_c_3",
+   "head_stabbracket_a_0",
+   "head_stabbracket_a_1",
+   "head_stabbracket_a_2",
+   "head_stabbracket_a_3",
+   "head_stabbracket_a_4",
+   "head_stabbracket_a_5",
+   "head_stabbracket_b_0",
+   "head_stabbracket_b_1",
+   "head_stabbracket_b_2",
+   "head_stabbracket_b_3",
+   "head_stabbracket_b_4",
+   "head_stabbracket_b_5",
+   "head_stabbracket_c_0",
+   "head_stabbracket_c_1",
+   "head_stabbracket_c_2",
+   "head_stabbracket_c_3",
+   "head_stabbracket_c_4",
+   "head_stabbracket_c_5",
+   "head_topbracket_a_0",
+   "head_topbracket_a_1",
+   "head_topbracket_a_2",
+   "head_topbracket_a_3",
+   "head_topbracket_b_0",
+   "head_topbracket_b_1",
+   "head_topbracket_b_2",
+   "head_topbracket_b_3",
+   "head_topbracket_c_0",
+   "head_topbracket_c_1",
+   "head_topbracket_c_2",
+   "head_topbracket_c_3",
+   "hood_23c",
+   "link_pipe_210_0",
+   "link_pipe_210_1",
+   "link_pipe_330_0",
+   "link_pipe_330_1",
+   "link_pipe_90_0",
+   "link_pipe_90_1",
+   "link_socket_210_bot",
+   "link_socket_210_top",
+   "link_socket_330_bot",
+   "link_socket_330_top",
+   "link_socket_90_bot",
+   "link_socket_90_top",
+   "motor17_a",
+   "motor17_b",
+   "motor17_c",
+   "motor23_a",
+   "motor23_b",
+   "motor23_c",
+   "nut_rollerstud_a",
+   "nut_rollerstud_b",
+   "nut_rollerstud_c",
+   "roller_carrier_a",
+   "roller_carrier_b",
+   "roller_carrier_c",
+   "stabilizer_ring",
+   "top_bracket_a",
+   "top_bracket_b",
+   "top_bracket_c"
+  ],
+  "added_pairs_total": 2160,
+  "added_pairs_recorded_under_mm": 100.0,
+  "least_gap_by_added_part": {
+   "anchor_block": {
+    "min": 6.0,
+    "static": "anchor_cover_a",
+    "moving": "head_botbracket_a_1",
+    "dz_at_min": -70.0
+   },
+   "jackscrew": {
+    "min": 7.5,
+    "static": "jackscrew_c",
+    "moving": "drill_ring",
+    "dz_at_min": -390.0
+   },
+   "liftmotor": {
+    "min": 10.0,
+    "static": "liftmotor_a",
+    "moving": "bottom_bracket_a",
+    "dz_at_min": 30.0
+   },
+   "top_guide": {
+    "min": 11.0,
+    "static": "top_guide_c",
+    "moving": "drill_ring",
+    "dz_at_min": 135.15999999999997
+   },
+   "tower": {
+    "min": 14.866,
+    "static": "tower_a",
+    "moving": "drill_ring",
+    "dz_at_min": 135.15999999999997
+   }
+  },
+  "zero_control": {
+   "dropped": "anchor_block_a",
+   "fired": "anchor_block_a: static member absent from the swept pair list"
+  }
+ }
 }

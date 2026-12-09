@@ -1,7 +1,7 @@
 """Step 8.75 P-1 parity suite: each converted PartDesign FCStd matches its parts_cache/step8/<part>.json record within 0.1 %.
 Pure python on JSON; pytest never launches FreeCAD. Inputs: parts_cache/step8/*.json (the record) and results/probes/step8_fcstd.json
 (tests/probes/probe_step8_fcstd.py under freecadcmd, read-only on every FCStd). Controls read results/probes/step8_fcstd_controls.json
-(tests/probes/make_step8_fcstd_controls.py).
+(tests/probes/make_step8_fcstd_controls.py, built under freecadcmd at test time into STEP8_FCSTD_CTRL or results/probes/_ctrl_tmp).
 
 Rows (every message starts "part <id>" or "control <id>")
 FP-1 parts_cache/step8/<part>.FCStd exists                                          (per part design)
@@ -16,6 +16,7 @@ Controls (Key Principle 9): ctrl_zero passes FP-1..FP-7; ctrl_nofile fires FP-1,
 ctrl_nofeat FP-4, ctrl_vol FP-5, ctrl_bbox FP-6, ctrl_solids FP-7; ctrl_link and the allowlist pass FP-3; a stale probe file fires FP-8."""
 import json
 import os
+import pathlib
 
 import pytest
 
@@ -218,18 +219,51 @@ def test_FP8_probe_not_stale():
 
 
 # ------------------------------------------------------------------ controls
-CP = load_probe(CTRL)
-CTRL_DIR = os.environ.get("STEP8_FCSTD_CTRL_DIR") or "D:/Unleashed Robotics/_scratch/cutjig/m875_w1_parity/ctrl"
+CP = None
+CTRL_DIR = None
+MAKE = ROOT / "tests" / "probes" / "make_step8_fcstd_controls.py"
+CTRL_TMP = ROOT / "results" / "probes" / "_ctrl_tmp"
+_BUILT = {}
+
+
+def build_controls():
+    """Build the planted controls under freecadcmd once per session: into STEP8_FCSTD_CTRL if set, else results/probes/_ctrl_tmp
+    (removed by ctrl_cleanup). Writes results/probes/step8_fcstd_controls.json and returns (probe, folder)."""
+    import shutil
+    import subprocess
+    if _BUILT:
+        return _BUILT["cp"], _BUILT["dir"]
+    named = os.environ.get("STEP8_FCSTD_CTRL")
+    d = pathlib.Path(named) if named else CTRL_TMP
+    if d.exists():
+        shutil.rmtree(d)
+    d.mkdir(parents=True)
+    CTRL.parent.mkdir(parents=True, exist_ok=True)
+    if CTRL.exists():
+        CTRL.unlink()
+    env = dict(os.environ, STEP8_FCSTD_CACHE=str(d), STEP8_FCSTD_OUT=str(CTRL), PYTHONDONTWRITEBYTECODE="1")
+    run = subprocess.run([str(common.freecadcmd_path()), str(MAKE)], cwd=str(ROOT), env=env, capture_output=True, text=True, timeout=600)
+    cp = load_probe(CTRL)
+    assert cp is not None, f"control build failed (rc {run.returncode}): {(run.stdout + run.stderr)[-1500:]}"
+    _BUILT.update(cp=cp, dir=d, remove=not named)
+    return cp, d
+
+
+@pytest.fixture(scope="session", autouse=True)
+def ctrl_cleanup():
+    yield
+    import shutil
+    if _BUILT.get("remove") and _BUILT["dir"].exists():
+        shutil.rmtree(_BUILT["dir"], ignore_errors=True)
 
 
 def crec(name):
-    from pathlib import Path
-    ids = json.loads((Path(CTRL_DIR) / f"{name}.json").read_text(encoding="utf-8"))["instances"]
-    return ids
+    return json.loads((CTRL_DIR / f"{name}.json").read_text(encoding="utf-8"))["instances"]
 
 
 def need_ctrl():
-    assert CP is not None, f"control probe {CTRL} missing: run tests/probes/make_step8_fcstd_controls.py (see the report)"
+    global CP, CTRL_DIR
+    CP, CTRL_DIR = build_controls()
 
 
 @H.label("invariant", 4)
@@ -304,3 +338,18 @@ def test_control_FP8_fresh_passes_stale_fires(tmp_path):
     errs = fp8(pr, probe)                                            # bad: FCStd newer than the probe
     assert errs and "stale probe" in errs[0]
     assert fp8(pr, None) != []                                       # no probe at all fires
+
+
+SCOPE_875 = ("tests/test_freecad_finder.py", "tests/*fcstd*.py", "tests/probes/*fcstd*.py", "tests/test_jig_*.py", "build_parts/common.py",
+             "build_parts/*fcstd*.py", "build_parts/*partdesign*.py", "build_parts/convert_*.py")
+
+
+@H.label("invariant", 4)
+def test_no_tmp_folder_path_in_875_files():
+    """No file written in 8.75 under tests/ or build_parts/ names the scratch folder, so the controls cannot depend on a D: path.
+    Files from earlier steps (cad_helpers.py, step6lib.py, step8lib.py, ...) predate 8.75 and are outside SCOPE_875."""
+    needle = "_" + "scratch"
+    files = sorted({f for pat in SCOPE_875 for f in ROOT.glob(pat) if f.is_file()})
+    assert len(files) >= 4, files
+    hits = [str(f.relative_to(ROOT)) for f in files if needle in f.read_text(encoding="utf-8", errors="replace")]
+    assert hits == [], f"scratch path in: {hits}"
