@@ -1,0 +1,31 @@
+# Cut list (Step 8.7.2)
+
+Every saw cut. 8020 members are whole stock pieces from bom_stock_allocation.md (ruling 17: no cutting, no mitres, no purchase). Rails are not cut and are not on this list. Kerf 3 mm (ASSUMED).
+
+## Cuts
+
+| Stock | Stock size | Source mm | Cut mm | Qty | Part | Note |
+|---|---|---|---|---|---|---|
+| 30-6060 | 30 x 60 profile | 1540 | 1540 | 3 | column a, b, c | whole, no cut; 4 on hand, 1 spare |
+| 30-6060 | 30 x 60 profile | 952 | 952 | 1 | t_crossbar | whole, no cut; allocation X |
+| 30-6060 | 30 x 60 profile | 644 | 644 | 1 | t_stem | whole, no cut; allocation S |
+| S235 flat 110 x 35 | bar 200 | - | 42 | 3 | cleat_block | hacksaw, then mill to 110 x 42 x 32.5 |
+| S235 block 120 x 70 | bar 520 | - | 165 | 3 | descent_arm | hacksaw blank (open item 1) |
+| S235 flat 40 x 12 | bar 100 | - | 15 | 3 | descent_pad |  |
+| S235 flat 80 x 35 | bar 300 | - | 93 | 3 | loadcell_seat |  |
+| S235 flat 60 x 60 | bar 300 | - | 85 | 3 | loadcell_carrier |  |
+| S235 flat 30 x 12 | bar 200 | - | 59 | 3 | roller_carrier |  |
+| 6061 flat 50 x 25 | bar 200 | - | 59 | 3 | anchor_block |  |
+| 6061 flat 50 x 8 | bar 200 | - | 59 | 3 | anchor_cover |  |
+| 6061 flat 60 x 50 | bar 350 | - | 104 | 3 | top_guide |  |
+| S235 flat 25 x 3 | bar 1000 | - | 110 | 6 | cleat strip 3, ring-top washer plate 3 | hacksaw |
+| S235 flat 25 x 3 | bar 1000 | - | 90 | 3 | seat clamp strip |  |
+| S235 flat 40 x 3 | bar 300 | - | 40 | 6 | washer plate under block bolts | 3 x 40 x 40 |
+| S235 flat 60 x 2 | bar 1700 | - | 952 | 1 | floor strip, crossbar |  |
+| S235 flat 60 x 2 | bar 1700 | - | 644 | 1 | floor strip, stem |  |
+| PVC 3/4 in Sch 40 | pipe on hand | - | 722 | 6 | link_pipe | hacksaw, deburr the bore |
+| M8 threaded rod | rod 2000 | - | 300 | 6 | tower rods | hacksaw, file the ends |
+| Tr14x3 RH bar | bar 1000 | - | 836.72 | 3 | jackscrew | hacksaw, then turn the ends |
+| plywood 3/4 in | panel | - | 914.4 | 2 | plywood base | trim to 914.4 square only if the panel is larger |
+
+8020 used: 1540 x 3 of 4, 952 x 1 of 1, 644 x 1 of 2 (whole members count as one piece each). Plate rings are jigsaw cuts, listed in drilling_templates.md and basement_hours.md, not saw cuts.

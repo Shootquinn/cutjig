@@ -1,0 +1,13 @@
+FAIL C1_bom bom.md: file absent (table built parts)
+FAIL C1_bom bom.md: file absent (table bought)
+FAIL C1_bom bom.md: file absent (table stock to buy)
+FAIL C1_bom bom.md: file absent (table fasteners and inserts)
+FAIL C2_cut_list cut_list.md: file absent (table cuts)
+FAIL C3_print_list print_list.md: file absent (table printed parts)
+FAIL C4_drilling drilling_templates.md: file absent (table members)
+FAIL C4_drilling drilling_templates.md: file absent (table holes)
+FAIL C5_welds weld_list.md: file absent
+FAIL C6_assembly assembly_order.md: file absent (table steps)
+FAIL C7_hours basement_hours.md: file absent (table operations)
+printed share by part count: not computable (bom.md Built parts table absent or empty)
+release_check: 11 failures in 7 of 7 families; 30 built parts read; release dir D:\Unleashed Robotics\cutjig\release
