@@ -19,7 +19,8 @@ FAMILIES = ["C1_bom", "C2_cut_list", "C3_print_list", "C4_drilling", "C5_welds",
 PRINT_MAX = 300.0          # mm per axis (printed.envelope_max)
 HOURS_CAP = 300.0          # machine hours (ruling 62 (g), Design Note 63 (g))
 NATIVE_BORES = (7.06, 2.144)   # the 30-6060 extrusion's own cell and corner bores: not drilled
-PROBE_FIELDS = ("print_bbox",)
+HOURS_TOL = 0.1            # h: print_list hours total vs hours each x qty (rounding of 2 decimals x qty)
+MASS_TOL = 0.02            # print_list mass vs probe STEP volume x printed.density (table rounds to 3 decimals)
 
 
 # ------------------------------------------------------------------ parsing
@@ -188,6 +189,15 @@ def check_bom(rel, parts, p, probe):
             f.append(f"FAIL {fam} bom.md: HGR15 rails must be qty 6, spares 0")
         if not blocks or num(blocks[0].get("qty")) != 6 or num(blocks[0].get("spares")) != 2:
             f.append(f"FAIL {fam} bom.md: HGH15CA blocks must be qty 6, spares 2")
+    share = printed_share(rel, parts)
+    if share:
+        txt = (rel / "bom.md").read_text(encoding="utf-8")
+        m = re.search(r"pieces printed (\d+) of (\d+) shop-made.*?= ([\d.]+) %; \d+ of (\d+) all pieces.*?= ([\d.]+) %", share)
+        if m:
+            pr, made, p1, allp, p2 = m.groups()
+            for tail in (f"{pr} of {made} shop-made pieces = {p1} %", f"{pr} of {allp} all pieces = {p2} %"):
+                if tail not in txt:
+                    f.append(f"FAIL {fam} bom.md: printed share text does not contain the computed '{tail}'")
     need(t, "bom.md", "stock to buy", f, fam)
     need(t, "bom.md", "fasteners and inserts", f, fam)
     return f
@@ -237,6 +247,7 @@ def check_print_list(rel, parts, p, probe):
         return f
     got = {}
     total_h = 0.0
+    RHO = leaf(p, "printed.density")
     for r in rows:
         nm = r.get("part", "")
         got[nm] = r
@@ -254,6 +265,8 @@ def check_print_list(rel, parts, p, probe):
             f.append(f"FAIL {fam} print_list.md: {nm} has no hours")
         else:
             total_h += ht
+            if abs(ht - h * q) > HOURS_TOL:
+                f.append(f"FAIL {fam} print_list.md: {nm} hours total {ht:g} differs from hours each {h:g} x qty {q:g} = {h * q:.2f}")
     for stem, m in printed.items():
         n = len(m.get("instances", []))
         if stem not in got:
@@ -267,6 +280,15 @@ def check_print_list(rel, parts, p, probe):
                 if pb:
                     mx = [max(a, b) for a, b in zip(mx, pb)]
             box = [num(got[stem].get(k)) for k in ("bbox x", "bbox y", "bbox z")]
+            ms, vols = num(got[stem].get("mass kg each")), []
+            for i in m["instances"]:
+                v = (probe.get(i["id"] if isinstance(i, dict) else i) or {}).get("volume_mm3")
+                if v:
+                    vols.append(v)
+            if ms and vols and RHO:
+                vm = sum(vols) / len(vols) * 1e-9 * RHO
+                if abs(ms - vm) > MASS_TOL * vm:
+                    f.append(f"FAIL {fam} print_list.md: {stem} mass {ms:g} kg differs from the STEP volume mass {vm:.3f} kg (probe volume x printed.density {RHO:g}) by more than {MASS_TOL * 100:g} %")
             if probe and all(b is not None for b in box) and any(abs(a - b) > 0.1 for a, b in zip(mx, box)):
                 f.append(f"FAIL {fam} print_list.md: {stem} bbox {box} differs from the probe print_bbox maximum {[round(v, 1) for v in mx]}")
     if total_h > HOURS_CAP:

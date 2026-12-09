@@ -42,56 +42,79 @@ def _copy(tmp_path):
     return d
 
 
-def _edit(d, name, old, new, count=1):
-    p = d / name
-    s = p.read_text(encoding="utf-8")
-    assert old in s, f"control text '{old}' absent from {name}"
-    p.write_text(s.replace(old, new, count), encoding="utf-8")
+def _drop(prefix):
+    return lambda s: "\n".join(l for l in s.split("\n") if not l.startswith(prefix))
 
 
+def _rep(old, new):
+    def fn(s):
+        assert old in s, f"control text '{old}' absent"
+        return s.replace(old, new, 1)
+    return fn
+
+
+def _cell(prefix, idx, val):
+    """Set cell idx (0-based) of the first row starting with prefix."""
+    def fn(s):
+        out, hit = [], False
+        for ln in s.split(chr(10)):
+            if ln.startswith(prefix) and not hit:
+                c = [x.strip() for x in ln.strip().strip("|").split("|")]
+                c[idx] = val
+                ln = "| " + " | ".join(c) + " |"
+                hit = True
+            out.append(ln)
+        assert hit, f"row '{prefix}' absent"
+        return "\n".join(out)
+    return fn
+
+
+W_ROW = "|---|---|---|\n| W1 | column to foot |  |\n"
+# (name, file, edit, family, text the FAIL line must contain)
 CONTROLS = [
-    ("rail_row_in_cut_list", "cut_list.md", "| 3 | column a, b, c |", "| 3 | column a, b, c rail HGR15 |", "C2_cut_list"),
-    ("cut_8020", "cut_list.md", "| 1540 | 1540 | 3 |", "| 1540 | 1500 | 3 |", "C2_cut_list"),
-    ("rails_spares", "bom.md", "| 6 | 0 | 6 owned", "| 6 | 1 | 6 owned", "C1_bom"),
-    ("bbox_over_300", "print_list.md", "| tower | 3 |", "| tower | 3 |", "C3_print_list"),
-    ("weld_without_reason", "weld_list.md", "|---|---|---|\n", "|---|---|---|\n| W1 | column to foot |  |\n", "C5_welds"),
-    ("step_missing_part", "assembly_order.md", "foot_saddle", "foot saddle part", "C6_assembly"),
-    ("zero_minutes", "basement_hours.md", "| saw | cleat_block | cut 42 from 110 x 35 bar | 3 | 10 |", "| saw | cleat_block | cut 42 from 110 x 35 bar | 3 | 0 |", "C7_hours"),
-    ("plywood_hole_dropped", "drilling_templates.md", "| plywood | P42 |", "| plywood | PX |", "C4_drilling"),
+    ("bom_row_dropped", "bom.md", _drop("| tower |"), "C1_bom", "built part tower has no BOM row"),
+    ("bom_qty_wrong", "bom.md", _cell("| tower |", 3, "2"), "C1_bom", "built part tower counted 2, the build has 3 instances"),
+    ("rails_spares", "bom.md", _rep("| 6 | 0 | 6 owned", "| 6 | 1 | 6 owned"), "C1_bom", "HGR15 rails must be qty 6, spares 0"),
+    ("bom_share_wrong", "bom.md", _rep("37 of 70 shop-made pieces = 52.9 %", "12 of 70 shop-made pieces = 17.1 %"), "C1_bom", "printed share"),
+    ("rail_row_in_cut_list", "cut_list.md", _rep("| 3 | column a, b, c |", "| 3 | column a, b, c rail HGR15 |"), "C2_cut_list", "is a rail row; rails are uncut"),
+    ("cut_8020_shortened", "cut_list.md", _rep("| 1540 | 1540 | 3 |", "| 1540 | 1500 | 3 |"), "C2_cut_list", "ruling 17 allows whole members only"),
+    ("cut_8020_over_stock", "cut_list.md", _rep("| 1540 | 1540 | 3 |", "| 1540 | 1540 | 5 |"), "C2_cut_list", "8020 length 1540 used 5, on hand 4"),
+    ("cut_8020_no_such_length", "cut_list.md", _rep("| 952 | 952 | 1 | t_crossbar", "| 1200 | 1200 | 1 | t_crossbar"), "C2_cut_list", "is not an 8020 length on hand"),
+    ("bbox_over_300", "print_list.md", _cell("| tower |", 5, "301.0"), "C3_print_list", "tower bbox [160.0, 168.6, 301.0] exceeds 300"),
+    ("bbox_x_over_300", "print_list.md", _cell("| collet |", 3, "301.0"), "C3_print_list", "collet bbox [301.0"),
+    ("print_row_dropped", "print_list.md", _drop("| wingnut |"), "C3_print_list", "printed part wingnut is not on the print list"),
+    ("orientation_blank", "print_list.md", _cell("| holder |", 2, ""), "C3_print_list", "holder has no orientation"),
+    ("mass_blank", "print_list.md", _cell("| holder |", 6, ""), "C3_print_list", "holder has no mass"),
+    ("mass_tiny", "print_list.md", _cell("| tower |", 6, "0.001"), "C3_print_list", "tower mass 0.001 kg differs from the STEP volume mass"),
+    ("hours_each_times_qty", "print_list.md", _cell("| tower |", 7, "5.00"), "C3_print_list", "tower hours total 42 differs from hours each 5 x qty 3"),
+    ("hours_over_cap", "print_list.md", _cell("| tower |", 8, "50.0"), "C3_print_list", "hours total 305.1 exceeds the 300 h cap"),
+    ("drill_member_dropped", "drilling_templates.md", _drop("| drill_ring | 1 |"), "C4_drilling", "drilled member drill_ring has no template row"),
+    ("plywood_hole_dropped", "drilling_templates.md", _drop("| plywood | P42 |"), "C4_drilling", "plywood hole rows 41, base.plywood_bolts has 42"),
+    ("cleat_holes_dropped", "drilling_templates.md", _drop("| cleat_block | B"), "C4_drilling", "cleat_block has no hole rows"),
+    ("weld_without_reason", "weld_list.md", _rep("|---|---|---|\n", W_ROW), "C5_welds", "weld 'W1' has no reason"),
+    ("step_missing_part", "assembly_order.md", _rep("| foot_saddle |", "| none |"), "C6_assembly", "part foot_saddle has no assembly-order step"),
+    ("phrase_missing", "assembly_order.md", _rep("coplanar", "flush"), "C6_assembly", "required text 'coplanar' is absent"),
+    ("zero_minutes", "basement_hours.md", _rep("| saw | cleat_block | cut 42 from 110 x 35 bar | 3 | 10 |", "| saw | cleat_block | cut 42 from 110 x 35 bar | 3 | 0 |"), "C7_hours", "(cleat_block) has no minutes or count"),
+    ("blank_minutes", "basement_hours.md", _rep("| saw | cleat_block | cut 42 from 110 x 35 bar | 3 | 10 |", "| saw | cleat_block | cut 42 from 110 x 35 bar | 3 |  |"), "C7_hours", "(cleat_block) has no minutes or count"),
+    ("grand_total_wrong", "basement_hours.md", _rep("| grand total | 119.88 |", "| grand total | 124.88 |"), "C7_hours", "grand total 124.88 differs from the operations sum 119.88 h"),
 ]
 
 
 @pytest.mark.invariant
 @pytest.mark.green_at_4
-@pytest.mark.parametrize("name,fname,old,new,fam", CONTROLS, ids=[c[0] for c in CONTROLS])
-def test_broken_table_is_red(tmp_path, name, fname, old, new, fam):
+def test_weld_with_reason_is_clean(tmp_path):
     d = _copy(tmp_path)
-    if name == "bbox_over_300":
-        p = d / fname
-        lines = p.read_text(encoding="utf-8").splitlines()
-        out = []
-        for ln in lines:
-            if ln.startswith("| tower |"):
-                c = [x.strip() for x in ln.strip("|").split("|")]
-                c[5] = "301.0"
-                ln = "| " + " | ".join(c) + " |"
-            out.append(ln)
-        p.write_text("\n".join(out) + "\n", encoding="utf-8")
-    elif name == "plywood_hole_dropped":
-        p = d / fname
-        s = p.read_text(encoding="utf-8").splitlines()
-        s = [x for x in s if not x.startswith("| plywood | P42 |")]
-        p.write_text("\n".join(s) + "\n", encoding="utf-8")
-    elif name == "step_missing_part":
-        p = d / fname
-        s = p.read_text(encoding="utf-8")
-        s = s.replace("| foot_saddle |", "| none |")
-        p.write_text(s, encoding="utf-8")
-    elif name == "weld_without_reason":
-        p = d / fname
-        s = p.read_text(encoding="utf-8").replace("| Weld | Parts | Reason |\n|---|---|---|\n", "| Weld | Parts | Reason |\n|---|---|---|\n| W1 | column to foot |  |\n")
-        p.write_text(s, encoding="utf-8")
-    else:
-        _edit(d, fname, old, new)
+    p = d / "weld_list.md"
+    p.write_text(_rep("|---|---|---|\n", "|---|---|---|\n| W1 | column to foot | stiffness |\n")(p.read_text(encoding="utf-8")), encoding="utf-8")
+    assert RC.run_all(d)["C5_welds"] == []
+
+
+@pytest.mark.invariant
+@pytest.mark.green_at_4
+@pytest.mark.parametrize("name,fname,edit,fam,text", CONTROLS, ids=[c[0] for c in CONTROLS])
+def test_broken_table_is_red(tmp_path, name, fname, edit, fam, text):
+    d = _copy(tmp_path)
+    p = d / fname
+    p.write_text(edit(p.read_text(encoding="utf-8")), encoding="utf-8")
     res = RC.run_all(d)
-    assert res[fam], f"{name}: {fam} stayed clean"
+    assert any(text in line for line in res[fam]), f"{name}: no {fam} FAIL line contains '{text}'; got {res[fam]}"

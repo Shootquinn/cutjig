@@ -71,3 +71,13 @@ Plan at 4 h weekdays, 8 h weekend days: hands finish day 28 of 30; printer finis
 ## Gameplan lines to change
 
 none
+
+## 8.7.3 review fixes
+- Controls: CONTROLS rewritten as (name, file, edit, family, FAIL text); each asserts a phrase of the expected FAIL line. 25 controls plus a weld-with-reason clean control; dead tuple fields removed. Added: BOM row dropped, qty wrong, 8020 over stock on hand (1540 used 5, on hand 4), source length not on hand, print hours over cap (305.1), hours each x qty, tiny mass, BOM printed-share text, drill member row dropped, blank minutes, grand total wrong, phrase missing (MEASURED).
+- Red against the old check: 3 failed, 37 passed (bom_share_wrong, mass_tiny, hours_each_times_qty). The other new controls were already red with the right line. Log: D:/Unleashed Robotics/_scratch/cutjig/open4/e871/red.log.
+- release_check.py: hours total vs hours each x qty (tol 0.1 h); table mass vs probe STEP volume_mm3 x printed.density 1250 (tol 2 %, DECLARED here as ASSUMED working value); BOM printed-share text must contain the computed "N of M shop-made pieces = X %" and "N of A all pieces = Y %"; unused PROBE_FIELDS removed.
+- Green: tests/test_release_check.py 40 passed; release_check.py on release/ 0 failures in 7 families, 30 parts. Log: .../e871/green.log.
+- Tables changed: none.
+
+## Gameplan lines to change
+none
