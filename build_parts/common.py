@@ -18,16 +18,177 @@ PARTS_CACHE = ROOT / "parts_cache"
 REFERENCE_DIR = ROOT / "reference"
 
 _FC_CANDIDATES = [
-    r"C:/Program Files/FreeCAD 1.1/bin/freecadcmd.exe",  # gameplan path (absent on this machine)
+    r"C:/Program Files/FreeCAD 1.1/bin/freecadcmd.exe",  # gameplan path
     os.path.expandvars(r"%LOCALAPPDATA%/Programs/FreeCAD 1.1/bin/freecadcmd.exe"),
+]
+_FC_EXE_NAMES = ("freecadcmd.exe", "FreeCADCmd.exe")
+_FC_ROOT_PATTERNS = [  # relative to a drive root
+    "Program Files*/FreeCAD*/bin/{exe}",
+    "Program Files*/bin/{exe}",  # flat NSIS layout
+]
+_FC_LOCAL_PATTERNS = [  # relative to %LOCALAPPDATA%
+    "Programs/FreeCAD*/bin/{exe}",
+    "Microsoft/WinGet/Packages/*FreeCAD*/**/bin/{exe}",
+    "Microsoft/WinGet/Links/{exe}",
 ]
 
 
-def freecadcmd_path():
+class FreeCADNotFound(RuntimeError):
+    """No usable FreeCAD 1.x freecadcmd was found; the message lists everything searched."""
+
+
+class PreflightDivergence(RuntimeError):
+    """The FCStd disagrees with params (LLM-PLM 5.2.1 step 5: the FCStd wins). .report holds the preflight report."""
+
+    def __init__(self, report):
+        self.report = report
+        super().__init__("preflight divergence: " + "; ".join(str(d) for d in report.get("divergences", [])))
+
+
+def _drive_roots():
+    import string
+    return [f"{c}:/" for c in string.ascii_uppercase[2:] if os.path.exists(f"{c}:/")]
+
+
+def _probe_version(path):
+    """Run `<path> --version`; returns (major, minor, patch) or None."""
+    import subprocess
+    try:
+        r = subprocess.run([str(path), "--version"], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    m = re.search(r"FreeCAD\s+(\d+)\.(\d+)(?:\.(\d+))?", (r.stdout or "") + (r.stderr or ""))
+    return tuple(int(x or 0) for x in m.groups()) if m else None
+
+
+def _vkey(v):
+    return tuple(v) if isinstance(v, (tuple, list)) else tuple(int(x) for x in re.findall(r"\d+", str(v)))
+
+
+def freecadcmd_path(env=None, which=None, roots=None, version_of=None):
+    """Locate freecadcmd (FreeCAD 1.x). Order: FREECADCMD env var, PATH lookup, drive scan (newest version first).
+    env: mapping (default os.environ); which: callable name -> path|None (default shutil.which);
+    roots: drive-root folders to scan (default every existing drive letter); version_of: callable path -> version tuple|None.
+    Raises FreeCADNotFound listing every folder and pattern searched; never returns None."""
+    import glob
+    import shutil
+    env = os.environ if env is None else env
+    which = which or shutil.which
+    version_of = version_of or _probe_version
+    roots = _drive_roots() if roots is None else list(roots)
+    local = env.get("LOCALAPPDATA") or ""
+    searched, rejected, seen, found = [], [], set(), []
+
+    def consider(path, origin):
+        key = os.path.normcase(os.path.normpath(str(path)))
+        if key in seen:
+            return
+        seen.add(key)
+        ver = version_of(path)
+        if ver is None:
+            rejected.append(f"{path} ({origin}): version unreadable")
+        elif _vkey(ver)[0] < 1:
+            rejected.append(f"{path} ({origin}): FreeCAD {'.'.join(str(x) for x in _vkey(ver))} rejected, need 1.x")
+        else:
+            found.append((_vkey(ver), str(path), origin))
+
+    searched.append("env FREECADCMD")
+    ev = env.get("FREECADCMD")
+    if ev and os.path.isfile(ev):
+        consider(ev, "FREECADCMD")
+        if found:
+            return found[0][1]
+    searched.append("PATH lookup: freecadcmd, FreeCADCmd")
+    for name in ("freecadcmd", "FreeCADCmd"):
+        w = which(name)
+        if w and os.path.isfile(w):
+            consider(w, "PATH")
+            if found:
+                return found[0][1]
     for c in _FC_CANDIDATES:
-        if os.path.exists(c):
-            return c
-    return None
+        searched.append(c)
+        if os.path.isfile(c):
+            consider(c, "candidate")
+    for root in roots:
+        for pat in _FC_ROOT_PATTERNS:
+            for exe in _FC_EXE_NAMES:
+                full = os.path.join(str(root), pat.format(exe=exe)).replace("\\", "/")
+                if exe == _FC_EXE_NAMES[0]:
+                    searched.append(full)
+                for hit in glob.glob(full, recursive=True):
+                    consider(hit, "drive scan")
+    if local:
+        for pat in _FC_LOCAL_PATTERNS:
+            for exe in _FC_EXE_NAMES:
+                full = os.path.join(local, pat.format(exe=exe)).replace("\\", "/")
+                if exe == _FC_EXE_NAMES[0]:
+                    searched.append(full)
+                for hit in glob.glob(full, recursive=True):
+                    consider(hit, "LOCALAPPDATA scan")
+    else:
+        searched.append("%LOCALAPPDATA% unset: Programs, Microsoft/WinGet/Packages, Microsoft/WinGet/Links skipped")
+    if not found:
+        msg = ["FreeCAD 1.x freecadcmd not found. Searched (names tried: " + ", ".join(_FC_EXE_NAMES) + "):"]
+        msg += ["  " + s for s in searched]
+        msg.append("Drive roots scanned: " + (", ".join(str(r).replace("\\", "/") for r in roots) or "none"))
+        if rejected:
+            msg.append("Rejected:")
+            msg += ["  " + r for r in rejected]
+        raise FreeCADNotFound("\n".join(msg))
+    found.sort(key=lambda t: t[0], reverse=True)
+    return found[0][1]
+
+
+def preflight_check(fcstd_path, expected_volume=None, expected_features=None, expected_bbox=None,
+                    tol_volume=0.001, tol_bbox=0.001, body=None):
+    """LLM-PLM 5.2.1 pre-flight diff. Opens the FCStd read-only (never saves), takes the Tip body (or the named body),
+    compares volume (relative tol_volume), feature names and count, and optimalBoundingBox extents (relative tol_bbox,
+    floor 1 mm on the reference extent). Returns {"status", "divergences", "mtime", ...};
+    raises PreflightDivergence(report) on any divergence. Runs under freecadcmd."""
+    import FreeCAD as App
+    path = str(fcstd_path)
+    mtime = os.stat(path).st_mtime
+    doc = App.openDocument(path)
+    try:
+        b = doc.getObject(body) if body else None
+        if body and b is None:
+            raise PreflightDivergence({"status": "diverged", "mtime": mtime, "divergences": [f"body {body} absent"]})
+        if b is None:
+            bodies = [o for o in doc.Objects if o.TypeId == "PartDesign::Body"]
+            tips = [o for o in bodies if getattr(o, "Tip", None) is not None]
+            b = tips[0] if tips else (bodies[0] if bodies else None)
+        div = []
+        report = {"status": "match", "divergences": div, "mtime": mtime, "body": getattr(b, "Name", None)}
+        if b is None:
+            div.append("no PartDesign::Body in document")
+        else:
+            shape = b.Shape
+            vol = shape.Volume
+            names = [o.Name for o in b.Group if o.isDerivedFrom("PartDesign::Feature")]
+            labels = [o.Label for o in b.Group if o.isDerivedFrom("PartDesign::Feature")]
+            types = [o.TypeId.split("::")[-1] for o in b.Group if o.isDerivedFrom("PartDesign::Feature")]
+            bb = shape.optimalBoundingBox(True, False)
+            ext = (bb.XLength, bb.YLength, bb.ZLength)
+            report.update(volume=vol, features=names, feature_types=types, bbox=list(ext))
+            if expected_volume is not None and abs(vol - expected_volume) > tol_volume * abs(expected_volume):
+                div.append(f"volume {vol:.6g} vs expected {expected_volume:.6g}")
+            if expected_features is not None:
+                have = set(names) | set(labels) | set(types)
+                for want in expected_features:
+                    if not any(h == want or h.rstrip("0123456789") == want or h.startswith(want) for h in have):
+                        div.append(f"feature {want} missing (have {names})")
+                if len(names) != len(expected_features):
+                    div.append(f"feature count {len(names)} vs expected {len(expected_features)}")
+            if expected_bbox is not None:
+                for ax, h, e in zip("XYZ", ext, expected_bbox):
+                    if abs(h - e) > tol_bbox * max(abs(e), 1.0):
+                        div.append(f"bbox {ax} extent {h:.6g} vs expected {e:.6g}")
+        if div:
+            report["status"] = "diverged"
+            raise PreflightDivergence(report)
+        return report
+    finally:
+        App.closeDocument(doc.Name)
 
 
 STATUSES = ("DECLARED", "ASSUMED", "VERIFIED", "DERIVED")

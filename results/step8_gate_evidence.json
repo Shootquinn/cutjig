@@ -1,0 +1,1340 @@
+[
+ {
+  "id": "S-01",
+  "claim": "suite tests/test_step8_parts.py + tests/test_params_bom.py 468 / 468 green",
+  "claimed_in": [
+   "research/sean/gameplan.md Steps row 8.6",
+   "research/sean/gameplan.md Progress Log '8.6 close'",
+   "research/sean/cr_scratch/step8.6.6_engineer_close.md section 4"
+  ],
+  "claimed_value": "468 collected, 468 passed, 0 failed (213 s)",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e867/pytest.log",
+  "log_mtime": "2026-12-09 11:34:44",
+  "log_sha256": "716735f7b42bdbf3af0951e6ec06e5376f2cb8028e0639431ec200dfbf0579c5",
+  "lines": [
+   "pytest.log:8: 468 passed in 213.31s (0:03:33)"
+  ],
+  "repo_artifact": "(none)",
+  "repo_value": "no pytest result is stored in the repo; pytest not rerun (brief)",
+  "repo_compare": "n/a",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "S-02",
+  "claim": "suite 489 / 489 green after the arm plate + bolted post change (+21 rows)",
+  "claimed_in": [
+   "research/sean/gameplan.md Progress Log '8.7' ('suite 489 + 40')",
+   "research/sean/cr_scratch/step8.7_engineer_arm_post.md Suite counts"
+  ],
+  "claimed_value": "489 passed",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e872/green_full.log",
+  "log_mtime": "2026-12-09 14:26:45",
+  "log_sha256": "8f158d4b7bddde413f6b3cb533ba552f99138e3ea1c4fc70fd1bc437e1a220f4",
+  "lines": [
+   "green_full.log:8: 489 passed in 209.47s (0:03:29)"
+  ],
+  "repo_artifact": "(none)",
+  "repo_value": "no pytest result in the repo; not rerun",
+  "repo_compare": "n/a",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "S-03",
+  "claim": "tests/test_release_check.py 40 controls green",
+  "claimed_in": [
+   "research/sean/gameplan.md Steps row 8.7",
+   "research/sean/gameplan.md Progress Log '8.7'",
+   "research/sean/cr_scratch/step8.7_engineer_release.md 8.7.3 review fixes"
+  ],
+  "claimed_value": "40 passed",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e871/green.log",
+  "log_mtime": "2026-12-09 13:21:06",
+  "log_sha256": "3974994d192be70c2f9cd3ad5abd45842d38a9b64bd86f465922d518df57baef",
+  "lines": [
+   "green.log:2: 40 passed in 37.27s"
+  ],
+  "repo_artifact": "(none)",
+  "repo_value": "no pytest result in the repo; not rerun",
+  "repo_compare": "n/a",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "S-04",
+  "claim": "suite 489 + 40 = 529 green (orchestrator run)",
+  "claimed_in": [
+   "research/sean/gameplan.md Progress Log '8.7' ('suite 489 + 40 green')"
+  ],
+  "claimed_value": "529 passed",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e872/orch_suite.log",
+  "log_mtime": "2026-12-09 14:31:38",
+  "log_sha256": "143584c4298c1f7776e9f6c8a05041edbff804f2218582bc4604ceafa2533908",
+  "lines": [
+   "orch_suite.log:9: 529 passed in 246.44s (0:04:06)"
+  ],
+  "repo_artifact": "(none)",
+  "repo_value": "no pytest result in the repo; not rerun",
+  "repo_compare": "n/a",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "S-05",
+  "claim": "red-first run of the release_check controls against the old check: 3 failed, 37 passed (bom_share_wrong, mass_tiny, hours_each_times_qty)",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.7_engineer_release.md 8.7.3 review fixes",
+   "research/sean/cr_scratch/step8.7_software_engineer_review.md verdict items 1 to 3",
+   "research/sean/gameplan.md Steps row 8.7 ('release_check red then green')"
+  ],
+  "claimed_value": "3 failed, 37 passed",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e871/red.log",
+  "log_mtime": "2026-12-09 13:19:25",
+  "log_sha256": "a5c217df2aa81b9cd65badd80d1f6064c3cf1cefd192746a7bffa7f758937cef",
+  "lines": [
+   "red.log:70: 3 failed, 37 passed in 39.73s",
+   "red.log:67: FAILED tests/test_release_check.py::test_broken_table_is_red[bom_share_wrong]",
+   "red.log:68: FAILED tests/test_release_check.py::test_broken_table_is_red[mass_tiny] - Ass...",
+   "red.log:69: FAILED tests/test_release_check.py::test_broken_table_is_red[hours_each_times_qty]"
+  ],
+  "repo_artifact": "tests/test_release_check.py (controls bom_share_wrong, mass_tiny, hours_each_times_qty present)",
+  "repo_value": "present: True",
+  "repo_compare": "AGREES",
+  "repo_note": "controls exist in the test file; the red run itself is only in the D: log",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "S-06",
+  "claim": "tests/test_release_check.py 22 passed (first 8.7 run: 7 real, 7 empty, 8 broken-table)",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.7_engineer_release.md Green log",
+   "research/sean/cr_scratch/step8.7_software_engineer_review.md Corrections"
+  ],
+  "claimed_value": "22 passed",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e87/test_release_check.log",
+  "log_mtime": "2026-12-09 13:02:14",
+  "log_sha256": "aa3428a31ea0017b6110372dab36014073de22f7cc7071a807b57aa9f29f785d",
+  "lines": [
+   "test_release_check.log:2: 22 passed in 18.24s"
+  ],
+  "repo_artifact": "(none)",
+  "repo_value": "the repo test file now carries 40 rows (S-03); 22 is the pre-8.7.3 count",
+  "repo_compare": "n/a",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "S-07",
+  "claim": "tests/test_params_bom.py 213 passed (run because bom.md exists)",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.7_engineer_release.md Green log"
+  ],
+  "claimed_value": "213 passed",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e87/test_params_bom.log",
+  "log_mtime": "2026-12-09 13:12:29",
+  "log_sha256": "0eba711a8f8308e5c0a60a7c212b4d0fc9b5ea859f19c979fedb658e255cd5c2",
+  "lines": [
+   "test_params_bom.log:4: 213 passed in 183.36s (0:03:03)"
+  ],
+  "repo_artifact": "(none)",
+  "repo_value": "no pytest result in the repo; not rerun",
+  "repo_compare": "n/a",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "S-08",
+  "claim": "Exploratory build 176 / 179 green (3 failed, 176 passed)",
+  "claimed_in": [
+   "research/sean/gameplan.md Progress Log '8.6'"
+  ],
+  "claimed_value": "176 / 179",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e86/run2.txt",
+  "log_mtime": "2026-12-08 12:39:47",
+  "log_sha256": "9a28dd0b2c562beb579def8c80b88bb17f197c92e2010632489eb4518bc284a6",
+  "lines": [
+   "run2.txt:133: 3 failed, 176 passed in 12.49s"
+  ],
+  "repo_artifact": "(none)",
+  "repo_value": "no pytest result in the repo",
+  "repo_compare": "n/a",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "S-09",
+  "claim": "8.6.4: tests/test_step8_parts.py 235 collected, 232 pass, 3 fail",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.4_engineer_review_close.md section 3"
+  ],
+  "claimed_value": "232 passed, 3 failed",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e865/pt_step8.log",
+  "log_mtime": "2026-12-09 00:10:09",
+  "log_sha256": "ae8523c762b527c4df0f025367ead6865d9f72408c03fcad6fabb7f154acf271",
+  "lines": [
+   "pt_step8.log:149: 3 failed, 232 passed in 19.55s"
+  ],
+  "repo_artifact": "(none)",
+  "repo_value": "superseded by S-01",
+  "repo_compare": "n/a",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "S-10",
+  "claim": "8.6.4: test_params_bom + test_probe_import + test_exports 263 collected, 233 pass, 30 fail",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.4_engineer_review_close.md section 3"
+  ],
+  "claimed_value": "233 passed, 30 failed",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e865/pt_pb.log",
+  "log_mtime": "2026-12-09 00:12:51",
+  "log_sha256": "5cf76f0101b1a5ad3e277b39cc24df3ecd631a6743d15cc0448054b8b39b2572",
+  "lines": [
+   "pt_pb.log:783: 30 failed, 233 passed in 182.34s (0:03:02)"
+  ],
+  "repo_artifact": "(none)",
+  "repo_value": "superseded by S-01",
+  "repo_compare": "n/a",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "S-11",
+  "claim": "8.6.5: collected 461, passed 456, failed 5",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.5_engineer_build.md section 3"
+  ],
+  "claimed_value": "456 passed, 5 failed",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e866/pytest2.log",
+  "log_mtime": "2026-12-09 02:18:31",
+  "log_sha256": "d221f61c6f883b29e92ae396b4b1e2a1ec80c12334753a6ef0534ed83dcbcebf",
+  "lines": [
+   "pytest2.log:242: 5 failed, 456 passed in 219.18s (0:03:39)"
+  ],
+  "repo_artifact": "(none)",
+  "repo_value": "superseded by S-01",
+  "repo_compare": "n/a",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "S-12",
+  "claim": "8.6.5 follow-up: collected 464, passed 461, failed 3",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.5_engineer_build.md follow-up Suites"
+  ],
+  "claimed_value": "461 passed, 3 failed",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e866/pytest5.log",
+  "log_mtime": "2026-12-09 03:47:47",
+  "log_sha256": "85a37c389f66d6f02310d7d3177751643de879ed8dbb35e46b6cd1a627c34cc4",
+  "lines": [
+   "pytest5.log:160: 3 failed, 461 passed in 199.66s (0:03:19)"
+  ],
+  "repo_artifact": "(none)",
+  "repo_value": "superseded by S-01",
+  "repo_compare": "n/a",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "S-13",
+  "claim": "8.6.5 Designer gate: 464 / 464 suite figure (quoted from the Software Engineer)",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.5_designer_gate.md Corrections to the brief"
+  ],
+  "claimed_value": "464 / 464",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/s866/run5.txt",
+  "log_mtime": "2026-12-09 03:52:25",
+  "log_sha256": "2e8ff947910915cd0c67b557631c32049138e9c3dd45563d02672ee1636b0346",
+  "lines": [
+   "run5.txt:8: 464 passed in 203.59s (0:03:23)"
+  ],
+  "repo_artifact": "(none)",
+  "repo_value": "no repo artifact; the Engineer's e866 runs of 8.6.5 end 3 failed, 461 passed (S-12)",
+  "repo_compare": "n/a",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "S-14",
+  "claim": "8.7 arm change: red on the current build before geometry, 24 failed of 41 selected",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.7_engineer_arm_post.md Suite counts"
+  ],
+  "claimed_value": "24 failed, 17 passed, 235 deselected",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e872/red.log",
+  "log_mtime": "2026-12-09 13:59:37",
+  "log_sha256": "3a20813f94a8cb2080e036d82b1d339ce81db7c8e373dc21779e8dadb53df731",
+  "lines": [
+   "red.log:60: 24 failed, 17 passed, 235 deselected in 11.40s"
+  ],
+  "repo_artifact": "(none)",
+  "repo_value": "red log only",
+  "repo_compare": "n/a",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "R-01",
+  "claim": "release_check.py red on an empty release: 11 failures in 7 of 7 families, 30 built parts read",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.7_engineer_release.md Red log",
+   "research/sean/gameplan.md Steps row 8.7 ('red then green')"
+  ],
+  "claimed_value": "11 failures in 7 of 7 families; 30 built parts read",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "release/release_check_red.log",
+  "repo_value": "release_check: 11 failures in 7 of 7 families; 30 built parts read; release dir D:\\Unleashed Robotics\\cutjig\\release",
+  "repo_compare": "AGREES",
+  "repo_note": "mtime 2026-12-09 12:53",
+  "status": "evidenced-in-repo"
+ },
+ {
+  "id": "R-02",
+  "claim": "release_check 0 failures, 30 built parts read (8.7.3 green)",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.7_engineer_release.md Green log",
+   "research/sean/cr_scratch/step8.7_engineer_release.md 8.7.3"
+  ],
+  "claimed_value": "0 failures in 0 of 7 families; 30 built parts read",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e87/release_check_green.log",
+  "log_mtime": "2026-12-09 13:01:55",
+  "log_sha256": "e179391f7a5ea219e6099e540f5a11b85feab29ac6a238102bc0a209adb9cf77",
+  "lines": [
+   "release_check_green.log:2: release_check: 0 failures in 0 of 7 families; 30 built parts read; release dir D:\\Unleashed Robotics\\cutjig\\release"
+  ],
+  "repo_artifact": "release/release_check.py run_all() on release/ (read-only call)",
+  "repo_value": "0 failures; 31 built parts read",
+  "repo_compare": "DIFFERS",
+  "repo_note": "31 after the arm plate + post split added descent_post",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "R-03",
+  "claim": "release_check 0 failures on 31 parts",
+  "claimed_in": [
+   "research/sean/gameplan.md Steps row 8.7"
+  ],
+  "claimed_value": "0 failures; 31 built parts read",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "release/release_check.py run_all() on release/ (read-only call)",
+  "repo_value": "0 failures; 31 built parts read",
+  "repo_compare": "AGREES",
+  "repo_note": "31 = 34 parts_cache files minus fastener_heads, fastener_heads_mov, motor_keepout",
+  "status": "evidenced-in-repo"
+ },
+ {
+  "id": "R-04",
+  "claim": "printed share by count 52.9 % (37 of 70 shop-made); 39.8 % (37 of 93 all); part types 43.5 % (10 of 23)",
+  "claimed_in": [
+   "research/sean/gameplan.md Steps row 8.7",
+   "research/sean/cr_scratch/step8.7_engineer_release.md Green log and Printed share"
+  ],
+  "claimed_value": "52.9 % ; 39.8 % ; 43.5 %",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e87/release_check_green.log",
+  "log_mtime": "2026-12-09 13:01:55",
+  "log_sha256": "e179391f7a5ea219e6099e540f5a11b85feab29ac6a238102bc0a209adb9cf77",
+  "lines": [
+   "release_check_green.log:1: printed share by part count: pieces printed 37 of 70 shop-made (printed + sawn/drilled/machined) = 52.9 %; 37 of 93 all pieces incl. whole 8020 and bought = 39.8 %; pa..."
+  ],
+  "repo_artifact": "release/bom.md via release_check.printed_share",
+  "repo_value": "37 of 73 = 50.7 %; 37 of 96 = 38.5 %; types 10 of 24 = 41.7 %",
+  "repo_compare": "DIFFERS",
+  "repo_note": "arm plate + bolted post (DN 63 (l)) added 3 shop-made posts: 37 of 73 = 50.7 % in the repo; the gameplan row still quotes 52.9 %",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "R-05",
+  "claim": "Sean's hand hours 110.4 h",
+  "claimed_in": [
+   "research/sean/gameplan.md Steps row 8.7"
+  ],
+  "claimed_value": "110.4 h",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e872/gen.log",
+  "log_mtime": "2026-12-09 14:20:47",
+  "log_sha256": "1a81e8763714aec5d224aedf526158551791e6c6f61f55b8d17ab8857e1eb61c",
+  "lines": [
+   "gen.log:1: GEN_OK hands 110.4 h; top3 [('anchor_block', 7.366666666666667), ('drill_ring', 6.8500000000000005), ('descent_arm', 6.216666666666667)]; hands last day 25; print end ..."
+  ],
+  "repo_artifact": "release/basement_hours.md grand total",
+  "repo_value": "110.40 h",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "R-06",
+  "claim": "Sean's hand hours 119.9 h (8.7 release report, one-piece arm)",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.7_engineer_release.md Basement hours"
+  ],
+  "claimed_value": "119.9 h",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "release/basement_hours.md grand total",
+  "repo_value": "110.40 h",
+  "repo_compare": "DIFFERS",
+  "repo_note": "superseded: the arm plate + post change cut 9.5 h (F87A)",
+  "status": "NOT FOUND"
+ },
+ {
+  "id": "R-07",
+  "claim": "hands finish day 28 of 30; printer finishes day 15",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.7_engineer_release.md Basement hours"
+  ],
+  "claimed_value": "hands day 28; printer day 15",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "release/basement_hours.md schedule",
+  "repo_value": "hands day 25; printer day 15",
+  "repo_compare": "DIFFERS",
+  "repo_note": "hands day 25 after the arm change; printer day 15 unchanged",
+  "status": "NOT FOUND"
+ },
+ {
+  "id": "R-08",
+  "claim": "after the arm change: hands 110.4 h, hands last day 25, print end day 15",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.7_engineer_arm_post.md Release table",
+   "research/sean/gameplan.md Steps row 8.7 (hand 110.4 h)"
+  ],
+  "claimed_value": "110.4 h; day 25; day 15",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e872/gen.log",
+  "log_mtime": "2026-12-09 14:20:47",
+  "log_sha256": "1a81e8763714aec5d224aedf526158551791e6c6f61f55b8d17ab8857e1eb61c",
+  "lines": [
+   "gen.log:1: GEN_OK hands 110.4 h; top3 [('anchor_block', 7.366666666666667), ('drill_ring', 6.8500000000000005), ('descent_arm', 6.216666666666667)]; hands last day 25; print end ..."
+  ],
+  "repo_artifact": "release/basement_hours.md",
+  "repo_value": "110.40 h; hands day 25; printer day 15",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "R-09",
+  "claim": "DN 63 (l): arm plate milled about 1.5 h each (90 min); plate hand total 6.2 h for 3",
+  "claimed_in": [
+   "research/sean/gameplan.md Design Notes 63 (l)",
+   "research/sean/cr_scratch/step8.7_engineer_arm_post.md"
+  ],
+  "claimed_value": "90 min mill each; 6.2 h descent_arm",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e872/gen.log",
+  "log_mtime": "2026-12-09 14:20:47",
+  "log_sha256": "1a81e8763714aec5d224aedf526158551791e6c6f61f55b8d17ab8857e1eb61c",
+  "lines": [
+   "gen.log:1: GEN_OK hands 110.4 h; top3 [('anchor_block', 7.366666666666667), ('drill_ring', 6.8500000000000005), ('descent_arm', 6.216666666666667)]; hands last day 25; print end ..."
+  ],
+  "repo_artifact": "release/basement_hours.md descent_arm rows",
+  "repo_value": "mill row 90 min each, 270 min total; all descent_arm rows 373.0 min = 6.22 h",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "R-10",
+  "claim": "DN 63 (l): one-piece arm about 6.5 h each (19.6 h for 3)",
+  "claimed_in": [
+   "research/sean/gameplan.md Design Notes 63 (l)",
+   "research/sean/cr_scratch/step8.7_engineer_release.md Basement hours and open item 1"
+  ],
+  "claimed_value": "about 6.5 h each; 19.6 h for 3",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "release/basement_hours.md",
+  "repo_value": "one-piece arm rows no longer in the table (plate only, 6.22 h for 3)",
+  "repo_compare": "n/a",
+  "repo_note": "pre-change figure; not reproducible from repo files",
+  "status": "NOT FOUND"
+ },
+ {
+  "id": "P-01",
+  "claim": "print 297.1 h of 300 (total machine hours)",
+  "claimed_in": [
+   "research/sean/gameplan.md Steps row 8.6",
+   "research/sean/gameplan.md Progress Log '8.6 close'",
+   "research/sean/gameplan.md Steps row 8.7",
+   "research/sean/cr_scratch/step8.6.6_engineer_close.md section 5",
+   "research/sean/cr_scratch/step8.6.5_engineer_build.md section 4",
+   "research/sean/cr_scratch/step8.6.5_designer_gate.md Corrections 7"
+  ],
+  "claimed_value": "297.1 h; cap 300",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "results/step8_print_time.json total_machine_h; sum of groups",
+  "repo_value": "total_machine_h 297.1; groups sum 297.1; 37 instances; <= 300: True",
+  "repo_compare": "AGREES",
+  "repo_note": "mtime 2026-12-09 11:35",
+  "status": "evidenced-in-repo"
+ },
+ {
+  "id": "P-02",
+  "claim": "print plan with one collet size 241.6 h",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.6_engineer_close.md section 5",
+   "research/sean/cr_scratch/step8.7_engineer_release.md Basement hours",
+   "research/sean/cr_scratch/step8.6.5_designer_gate.md section 4"
+  ],
+  "claimed_value": "241.6 h",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "results/step8_print_time.json total_machine_h_one_collet_size",
+  "repo_value": "241.6",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "evidenced-in-repo"
+ },
+ {
+  "id": "P-03",
+  "claim": "printed instances 37 (10 part types)",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.5_designer_gate.md section 8 shop list",
+   "research/sean/cr_scratch/step8.7_engineer_release.md Printed share"
+  ],
+  "claimed_value": "37 instances",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "results/step8_print_time.json groups",
+  "repo_value": "37 instances in 10 groups",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "evidenced-in-repo"
+ },
+ {
+  "id": "P-04",
+  "claim": "8.6.4: print plan 325.2 h, 25.2 h over the 300 h cap",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.4_engineer_review_close.md Corrections and section 4"
+  ],
+  "claimed_value": "325.2 h",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/s866/run1.txt",
+  "log_mtime": "2026-12-09 00:56:00",
+  "log_sha256": "0cccbaf2693dda2ce3ca6ad21d8a6433f54494376fd00bb16ce77114bcd2349f",
+  "lines": [
+   "run1.txt:291: errs = ['print plan 325.2 h over the 300.0 h cap (DN 63 (g))']"
+  ],
+  "repo_artifact": "results/step8_print_time.json total_machine_h",
+  "repo_value": "297.1",
+  "repo_compare": "DIFFERS",
+  "repo_note": "superseded by 297.1 after t_joint bought (-17.0 h) and infill reliefs",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "P-05",
+  "claim": "8.6.4: 269.7 h with one collet size",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.4_engineer_review_close.md Corrections"
+  ],
+  "claimed_value": "269.7 h",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "results/step8_print_time.json total_machine_h_one_collet_size",
+  "repo_value": "241.6",
+  "repo_compare": "DIFFERS",
+  "repo_note": "superseded",
+  "status": "NOT FOUND"
+ },
+ {
+  "id": "T-01",
+  "claim": "lowest SF 2.049 (column foot; foot_saddle_a equal)",
+  "claimed_in": [
+   "research/sean/gameplan.md Steps row 8.6",
+   "research/sean/gameplan.md Progress Log '8.6 close'",
+   "research/sean/cr_scratch/step8.6.5_engineer_build.md section 2",
+   "research/sean/cr_scratch/step8.6.6_engineer_close.md 1",
+   "research/sean/cr_scratch/step8.6.5_designer_gate.md"
+  ],
+  "claimed_value": "2.049 column_foot",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e872/ratings.log",
+  "log_mtime": "2026-12-09 14:07:29",
+  "log_sha256": "767cf9b9d6620f013c0879759aea9ec2301aa24b2ac23ef165a377858a6a8db2",
+  "lines": [
+   "ratings.log:5: column_foot 285.7 585.4 2.049",
+   "ratings.log:6: foot_saddle_a 285.7 585.4 2.049",
+   "ratings.log:4: descent_cleat_joint 266.7 609.8 2.286"
+  ],
+  "repo_artifact": "results/step8_ratings.json min sf",
+  "repo_value": "min 2.049 at ['column_foot', 'foot_saddle_a']; column_foot 2.049 foot_saddle_a 2.049",
+  "repo_compare": "AGREES",
+  "repo_note": "D: log e872/ratings.log is the 8.7 run (no 8.6 ratings log survives on D:); values equal",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "T-02",
+  "claim": "descent_cleat_joint SF 2.286 (110 tall block, 4 M8 at s 311); seat clamp SF 9.437",
+  "claimed_in": [
+   "research/sean/gameplan.md Design Notes 63 (i)",
+   "research/sean/cr_scratch/step8.6.6_engineer_close.md 1 FIX 2 and 3",
+   "research/sean/cr_scratch/step8.6.5_engineer_build.md 8.6.5 tall cleat block"
+  ],
+  "claimed_value": "2.286; 9.437",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e872/ratings.log",
+  "log_mtime": "2026-12-09 14:07:29",
+  "log_sha256": "767cf9b9d6620f013c0879759aea9ec2301aa24b2ac23ef165a377858a6a8db2",
+  "lines": [
+   "ratings.log:4: descent_cleat_joint 266.7 609.8 2.286",
+   "ratings.log:9: loadcell_seat_clamp 711.3 6712.2 9.437"
+  ],
+  "repo_artifact": "results/step8_ratings.json",
+  "repo_value": "descent_cleat_joint 2.286; loadcell_seat_clamp 9.437",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "T-03",
+  "claim": "next ratings: link_pvc_buckling 3.239, stand_path_n5 3.778, t_frame_tipping 3.874, tie_segment_lap 4.121, top_guide_stall_up 4.252",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.5_engineer_build.md section 2",
+   "research/sean/cr_scratch/step8.6.4_engineer_review_close.md section 2"
+  ],
+  "claimed_value": "3.239; 3.778; 3.874; 4.121; 4.252",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e872/ratings.log",
+  "log_mtime": "2026-12-09 14:07:29",
+  "log_sha256": "767cf9b9d6620f013c0879759aea9ec2301aa24b2ac23ef165a377858a6a8db2",
+  "lines": [
+   "ratings.log:11: link_pvc_buckling 402.61 1303.9 3.239",
+   "ratings.log:1: stand_path_n5 1852.9 7000.7 3.778",
+   "ratings.log:13: t_frame_tipping 105.9 410.2 3.874",
+   "ratings.log:12: tie_segment_lap 288.283015821763 1188.0 4.121",
+   "ratings.log:7: top_guide_stall_up 402.61 1711.9 4.252"
+  ],
+  "repo_artifact": "results/step8_ratings.json",
+  "repo_value": "link_pvc_buckling 3.239; stand_path_n5 3.778; t_frame_tipping 3.874; tie_segment_lap 4.121; top_guide_stall_up 4.252",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "T-04",
+  "claim": "8.6.4: descent_cleat_joint SF 0.803 (hollow section, before the cleat block)",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.4_engineer_review_close.md section 2"
+  ],
+  "claimed_value": "0.803",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "results/step8_ratings.json descent_cleat_joint",
+  "repo_value": "2.286",
+  "repo_compare": "DIFFERS",
+  "repo_note": "superseded by the 8.6.5 tall cleat block (2.286)",
+  "status": "NOT FOUND"
+ },
+ {
+  "id": "T-05",
+  "claim": "8.6.5 intermediate: descent_cleat_joint SF 2.257",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.5_engineer_build.md section 2"
+  ],
+  "claimed_value": "2.257",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "results/step8_ratings.json descent_cleat_joint",
+  "repo_value": "2.286",
+  "repo_compare": "DIFFERS",
+  "repo_note": "superseded by 2.286",
+  "status": "NOT FOUND"
+ },
+ {
+  "id": "T-06",
+  "claim": "descent_pad_post_arm rating (arm plate + bolted post)",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.7_engineer_arm_post.md Rating"
+  ],
+  "claimed_value": "4.637",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e872/ratings.log",
+  "log_mtime": "2026-12-09 14:07:29",
+  "log_sha256": "767cf9b9d6620f013c0879759aea9ec2301aa24b2ac23ef165a377858a6a8db2",
+  "lines": [
+   "ratings.log:3: descent_pad_post_arm 1852.9 8591.5 4.637"
+  ],
+  "repo_artifact": "results/step8_ratings.json descent_pad_post_arm",
+  "repo_value": "4.637",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "T-07",
+  "claim": "DN 63 (f): foot moment 285.7 N m and cleat moment 266.7 N m at R 311",
+  "claimed_in": [
+   "research/sean/gameplan.md Design Notes 63 (f)"
+  ],
+  "claimed_value": "285.7; 266.7",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e872/ratings.log",
+  "log_mtime": "2026-12-09 14:07:29",
+  "log_sha256": "767cf9b9d6620f013c0879759aea9ec2301aa24b2ac23ef165a377858a6a8db2",
+  "lines": [
+   "ratings.log:5: column_foot 285.7 585.4 2.049",
+   "ratings.log:4: descent_cleat_joint 266.7 609.8 2.286"
+  ],
+  "repo_artifact": "results/step8_ratings.json load",
+  "repo_value": "column_foot load 285.7; descent_cleat_joint load 266.7",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "T-08",
+  "claim": "DN 63 (f): column foot on a printed saddle SF 2.40 with the N5 axial credit (1.93 moment only)",
+  "claimed_in": [
+   "research/sean/gameplan.md Design Notes 63 (f)"
+  ],
+  "claimed_value": "2.40; 1.93",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "results/step8_ratings.json column_foot",
+  "repo_value": "2.049",
+  "repo_compare": "DIFFERS",
+  "repo_note": "8.6.4 reduced the saddle rib 12 to 10 and set M6 x 22: 2.049; DN 63 (f) text is the 8.6.1 close value",
+  "status": "NOT FOUND"
+ },
+ {
+  "id": "T-09",
+  "claim": "DN 63 (f): PVC ring links, two 3/4 in pipes per position, SF 3.07",
+  "claimed_in": [
+   "research/sean/gameplan.md Design Notes 63 (f)"
+  ],
+  "claimed_value": "3.07",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "results/step8_ratings.json link_pvc_buckling",
+  "repo_value": "3.239",
+  "repo_compare": "DIFFERS",
+  "repo_note": "3.239 after the 8.6.4 pipe length change",
+  "status": "NOT FOUND"
+ },
+ {
+  "id": "B-01",
+  "claim": "8.6.6: STEP8_BUILD_OK 56.7 s",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.6_engineer_close.md section 4"
+  ],
+  "claimed_value": "STEP8_BUILD_OK 56.7 s",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e867/build.log",
+  "log_mtime": "2026-12-09 11:12:27",
+  "log_sha256": "7a8a2897615792b1ccba5aca56dffb0df313823df9d774f9e34e7ec069a78bb9",
+  "lines": [
+   "build.log:548: STEP8_BUILD_OK 56.7 s"
+  ],
+  "repo_artifact": "output/step8/*.step; parts_cache/step8/*.json",
+  "repo_value": "34 STEP files, 34 JSON records",
+  "repo_compare": "n/a",
+  "repo_note": "build sentinel is log-only",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "B-02",
+  "claim": "8.6.6: probe PROBE_OK 257 instances, 1102.5 s",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.6_engineer_close.md section 4"
+  ],
+  "claimed_value": "PROBE_OK 257 instances 1102.5 s",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e867/probe.log",
+  "log_mtime": "2026-12-09 11:31:02",
+  "log_sha256": "69dc56e8ec2fc67f0724779b1870790885f511b044b7b6697133564b86d60d74",
+  "lines": [
+   "probe.log:259: PROBE_OK 257 instances 1102.5 s"
+  ],
+  "repo_artifact": "results/probes/step8_parts.json",
+  "repo_value": "PROBE_OK, 266 instances, freecad 1.1.4",
+  "repo_compare": "DIFFERS",
+  "repo_note": "file is the 8.7 rerun (mtime 2026-12-09 14:20) after descent_post added instances",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "B-03",
+  "claim": "8.6.5: PROBE_OK 251 instances (patched probe copy)",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.5_engineer_build.md section 3"
+  ],
+  "claimed_value": "PROBE_OK 251 instances",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "results/probes/step8_parts.json",
+  "repo_value": "PROBE_OK, 266 instances",
+  "repo_compare": "DIFFERS",
+  "repo_note": "superseded",
+  "status": "NOT FOUND"
+ },
+ {
+  "id": "B-04",
+  "claim": "8.6.4: PROBE_OK 236 instances, 1166.8 s",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.4_engineer_review_close.md section 3"
+  ],
+  "claimed_value": "PROBE_OK 236 instances 1166.8 s",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e865/probe.log",
+  "log_mtime": "2026-12-08 23:47:17",
+  "log_sha256": "20e2630a873f6916da449b43ef1398ee37035852c0e202d3eed165cf4a8c5bdf",
+  "lines": [
+   "probe.log:238: PROBE_OK 236 instances 1166.8 s"
+  ],
+  "repo_artifact": "results/probes/step8_parts.json",
+  "repo_value": "PROBE_OK, 266 instances",
+  "repo_compare": "DIFFERS",
+  "repo_note": "superseded",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "B-05",
+  "claim": "8.6.6: SWEEP_OK 138 pairs, 118.5 s",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.6_engineer_close.md section 4"
+  ],
+  "claimed_value": "SWEEP_OK 138 pairs 118.5 s",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e867/sweep.log",
+  "log_mtime": "2026-12-09 11:14:38",
+  "log_sha256": "bd16960e8897b987fadd9a85520f1562a4dd399183bdc8e5ac27b5fc91975ddb",
+  "lines": [
+   "sweep.log:139: SWEEP_OK 138 pairs 118.5 s"
+  ],
+  "repo_artifact": "results/probes/step8_sweep.json",
+  "repo_value": "SWEEP_OK, 165 pairs",
+  "repo_compare": "DIFFERS",
+  "repo_note": "file is the 8.7 rerun (mtime 14:08): 165 pairs = 138 + 27 post and head_post pairs",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "B-06",
+  "claim": "swept least gap 10.0 mm (overall minimum over 138 pairs)",
+  "claimed_in": [
+   "research/sean/gameplan.md Steps row 8.6",
+   "research/sean/gameplan.md Progress Log '8.6 close'",
+   "research/sean/cr_scratch/step8.6.6_engineer_close.md section 4"
+  ],
+  "claimed_value": "10.0 mm",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e867/sweep.log",
+  "log_mtime": "2026-12-09 11:14:38",
+  "log_sha256": "bd16960e8897b987fadd9a85520f1562a4dd399183bdc8e5ac27b5fc91975ddb",
+  "lines": [
+   "sweep.log:1: SWEEP tie_seg_2 | hood_23c min 10.00 at dz -220.0 (310 measured) 11.9 s",
+   "sweep.log:39: SWEEP loadcell_carrier_a | bottom_bracket_a min 10.00 at dz -90.0 (369 measured) 53.2 s",
+   "sweep.log:139: SWEEP_OK 138 pairs 118.5 s"
+  ],
+  "repo_artifact": "results/probes/step8_sweep.json min over pairs",
+  "repo_value": "min 10.0 over 165 pairs (tie_seg_2 | hood_23c)",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "B-07",
+  "claim": "sweep: tie_seg_2 | hood_23c 10.0 at dz -220; loadcell_carrier_a | bottom_bracket_a 10.0 at dz -90",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.6_engineer_close.md section 4"
+  ],
+  "claimed_value": "10.0 @ -220; 10.0 @ -90",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e867/sweep.log",
+  "log_mtime": "2026-12-09 11:14:38",
+  "log_sha256": "bd16960e8897b987fadd9a85520f1562a4dd399183bdc8e5ac27b5fc91975ddb",
+  "lines": [
+   "sweep.log:1: SWEEP tie_seg_2 | hood_23c min 10.00 at dz -220.0 (310 measured) 11.9 s",
+   "sweep.log:39: SWEEP loadcell_carrier_a | bottom_bracket_a min 10.00 at dz -90.0 (369 measured) 53.2 s"
+  ],
+  "repo_artifact": "results/probes/step8_sweep.json",
+  "repo_value": "(10.0, -220.0); (10.0, -90.0)",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "B-08",
+  "claim": "sweep: descent_arm and descent_pad | top_bracket 10.109 at dz -500 (arm, pad, columns a to c)",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.6_engineer_close.md section 4"
+  ],
+  "claimed_value": "10.109 @ -500",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e867/sweep.log",
+  "log_mtime": "2026-12-09 11:14:38",
+  "log_sha256": "bd16960e8897b987fadd9a85520f1562a4dd399183bdc8e5ac27b5fc91975ddb",
+  "lines": [
+   "sweep.log:22: SWEEP descent_arm_a | top_bracket_a min 10.11 at dz -500.0 (106 measured) 24.4 s",
+   "sweep.log:23: SWEEP descent_pad_a | top_bracket_a min 10.11 at dz -500.0 (128 measured) 26.7 s"
+  ],
+  "repo_artifact": "results/probes/step8_sweep.json",
+  "repo_value": "descent_pad_a|top_bracket_a (10.109, -500.0); descent_arm_a|top_bracket_a (34.711, -500.0); descent_post_a|top_bracket_a (10.109, -500.0)",
+  "repo_compare": "DIFFERS",
+  "repo_note": "pad 10.109 agrees; the 10.109 of the old fused arm+post moved to descent_post (arm now 34.711), F87A table",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "B-09",
+  "claim": "sweep: descent_arm_c | bottom_bracket_c 10.398 at dz 110",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.6_engineer_close.md section 4"
+  ],
+  "claimed_value": "10.398 @ 110",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e867/sweep.log",
+  "log_mtime": "2026-12-09 11:14:38",
+  "log_sha256": "bd16960e8897b987fadd9a85520f1562a4dd399183bdc8e5ac27b5fc91975ddb",
+  "lines": [
+   "sweep.log:113: SWEEP descent_arm_c | bottom_bracket_c min 10.40 at dz 110.0 (631 measured) 108.8 s"
+  ],
+  "repo_artifact": "results/probes/step8_sweep.json",
+  "repo_value": "(10.398, 110.0)",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "B-10",
+  "claim": "sweep: cleat block | bottom bracket 35.0 (a, c), 41.3 (b)",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.6_engineer_close.md section 4"
+  ],
+  "claimed_value": "35.0 / 41.3",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e867/sweep.log",
+  "log_mtime": "2026-12-09 11:14:38",
+  "log_sha256": "bd16960e8897b987fadd9a85520f1562a4dd399183bdc8e5ac27b5fc91975ddb",
+  "lines": [
+   "sweep.log:37: SWEEP cleat_block_a | bottom_bracket_a min 35.00 at dz -130.0 (32 measured) 40.3 s",
+   "sweep.log:76: SWEEP cleat_block_b | bottom_bracket_b min 41.31 at dz -130.0 (0 measured) 67.0 s",
+   "sweep.log:115: SWEEP cleat_block_c | bottom_bracket_c min 35.00 at dz -130.0 (31 measured) 110.8 s"
+  ],
+  "repo_artifact": "results/probes/step8_sweep.json",
+  "repo_value": "a (35.0, -130.0); b (41.311, -130.0); c (35.0, -130.0)",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "B-11",
+  "claim": "8.7 arm change: SWEEP_OK 165 pairs (was 138); descent_post_c | top_bracket_c 10.109 at dz -500; descent_post_c | bottom_bracket_c 10.550 at dz 130",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.7_engineer_arm_post.md Sweep least gaps"
+  ],
+  "claimed_value": "165 pairs; 10.109; 10.550",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e872/sweep1.log",
+  "log_mtime": "2026-12-09 14:08:10",
+  "log_sha256": "445adce3f92e50a7aaa4bff8a66a3ffdbf6c8f2cc59ffaea08d8c7a0c264c507",
+  "lines": [
+   "sweep1.log:166: SWEEP_OK 165 pairs 158.7 s",
+   "sweep1.log:119: SWEEP descent_post_c | top_bracket_c min 10.11 at dz -500.0 (106 measured) 116.4 s",
+   "sweep1.log:135: SWEEP descent_post_c | bottom_bracket_c min 10.55 at dz 130.0 (209 measured) 141.2 s"
+  ],
+  "repo_artifact": "results/probes/step8_sweep.json",
+  "repo_value": "165 pairs; post|top (10.109, -500.0); post|bottom (10.55, 130.0)",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "B-12",
+  "claim": "8.6.6: RENDER_OK, 16 PNGs in docs/renders/step8.6/",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.6_engineer_close.md section 4"
+  ],
+  "claimed_value": "RENDER_OK; 16 PNGs",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e867/render.log",
+  "log_mtime": "2026-12-09 11:23:55",
+  "log_sha256": "5c8ce35c08cf68589464284fc11e210c91927ff4bb90401402ab59a13b65454d",
+  "lines": [
+   "render.log:52: RENDER_OK"
+  ],
+  "repo_artifact": "docs/renders/step8.6/*.png",
+  "repo_value": "16 PNGs",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "B-13",
+  "claim": "8.6.6: bom_tools BOM_TOOLS_OK DECLARED 138, ASSUMED 395, VERIFIED 39, DERIVED 205, total 777",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.6_engineer_close.md section 1"
+  ],
+  "claimed_value": "138 / 395 / 39 / 205 / 777",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "report_assumptions.md Counts line",
+  "repo_value": "DECLARED 138, ASSUMED 397, VERIFIED 39, DERIVED 206, total 780",
+  "repo_compare": "DIFFERS",
+  "repo_note": "report_assumptions.md was regenerated after later params edits",
+  "status": "NOT FOUND"
+ },
+ {
+  "id": "N-01",
+  "claim": "DN 63 (f): T frame crossbar 952, stem 644, whole 30-6060",
+  "claimed_in": [
+   "research/sean/gameplan.md Design Notes 63 (f)"
+  ],
+  "claimed_value": "952; 644",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "parts_cache/step8/t_crossbar.json, t_stem.json bbox",
+  "repo_value": "crossbar [952.0, 60.0, 60.0]; stem [60.0, 644.0, 60.0]",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "evidenced-in-repo"
+ },
+ {
+  "id": "N-02",
+  "claim": "DN 63 (h): park_z 953.00, stroke 630.16, capture_end 322.84, bore feed 24.84",
+  "claimed_in": [
+   "research/sean/gameplan.md Design Notes 63 (h)"
+  ],
+  "claimed_value": "953.0; 630.16; 322.84; 24.84",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "params.yaml upper.park_z, park_stroke, guide.stroke, height_z, bore_feed",
+  "repo_value": "park_z 953.0; park_stroke 630.16; stroke 630.16; height_z 322.84; bore_feed 24.84",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "evidenced-in-repo"
+ },
+ {
+  "id": "N-03",
+  "claim": "DN 63 (i): cleat block 110 tall, 4 M8 through-bolts",
+  "claimed_in": [
+   "research/sean/gameplan.md Design Notes 63 (i)"
+  ],
+  "claimed_value": "110 tall; 4 bolts",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "parts_cache/step8/cleat_block.json bbox z; params.yaml descent.cleat_bolts",
+  "repo_value": "bbox z 110.0; cleat_bolts [4, 9.0, 9.0]",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "evidenced-in-repo"
+ },
+ {
+  "id": "N-04",
+  "claim": "DN 63 (i): tie bridge arcs 10.0 mm clearance to the hood",
+  "claimed_in": [
+   "research/sean/gameplan.md Design Notes 63 (i)",
+   "research/sean/cr_scratch/step8.6.5_engineer_build.md section 1"
+  ],
+  "claimed_value": "10.0 mm",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/open4/e867/sweep.log",
+  "log_mtime": "2026-12-09 11:14:38",
+  "log_sha256": "bd16960e8897b987fadd9a85520f1562a4dd399183bdc8e5ac27b5fc91975ddb",
+  "lines": [
+   "sweep.log:1: SWEEP tie_seg_2 | hood_23c min 10.00 at dz -220.0 (310 measured) 11.9 s"
+  ],
+  "repo_artifact": "results/probes/step8_sweep.json; params.yaml frame_upper.tie_bridge",
+  "repo_value": "sweep (10.0, -220.0); tie_bridge [10.0, 30.0]",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "copied-from-log"
+ },
+ {
+  "id": "N-05",
+  "claim": "DN 63 (i): bridge-arc stiffness 50.3 N/mm",
+  "claimed_in": [
+   "research/sean/gameplan.md Design Notes 63 (i)",
+   "research/sean/cr_scratch/step8.6.4_engineer_review_close.md section 5"
+  ],
+  "claimed_value": "50.3 N/mm",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "(none)",
+  "repo_value": "beam model computed in the report; no results file carries it",
+  "repo_compare": "n/a",
+  "repo_note": "",
+  "status": "NOT FOUND"
+ },
+ {
+  "id": "N-06",
+  "claim": "DN 63 (i): t_joints bought, -17.0 print hours",
+  "claimed_in": [
+   "research/sean/gameplan.md Design Notes 63 (i)",
+   "research/sean/cr_scratch/step8.6.4_engineer_review_close.md section 4"
+  ],
+  "claimed_value": "-17.0 h",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "results/step8_print_time.json groups",
+  "repo_value": "no t_joint group in the plan (groups: bottom_bracket, collet, foot_saddle, holder, link_socket, stand_receiver, tie_seg, top_bracket, tower, wingnut)",
+  "repo_compare": "n/a",
+  "repo_note": "removal is visible; the 17.0 h figure is not recomputable from the file",
+  "status": "NOT FOUND"
+ },
+ {
+  "id": "N-07",
+  "claim": "DN 63 (j): cell_shift [41, 41, 41]",
+  "claimed_in": [
+   "research/sean/gameplan.md Design Notes 63 (j)"
+  ],
+  "claimed_value": "[41, 41, 41]",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "params.yaml loadcell.cell_shift",
+  "repo_value": "[41.0, 41.0, 41.0]",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "evidenced-in-repo"
+ },
+ {
+  "id": "N-08",
+  "claim": "DN 63 (k): drill ring OD 460 x 12, bore D260",
+  "claimed_in": [
+   "research/sean/gameplan.md Design Notes 63 (k)"
+  ],
+  "claimed_value": "OD 460 x 12",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "parts_cache/step8/drill_ring.json bbox",
+  "repo_value": "bbox [493.798, 492.0, 12.0] (three lobes)",
+  "repo_compare": "DIFFERS",
+  "repo_note": "thickness 12.0 agrees; the outline spans 493.8 x 492.0 because of the three lobes",
+  "status": "NOT FOUND"
+ },
+ {
+  "id": "N-09",
+  "claim": "DN 63 (k): stabilizer ring OD 330 x 20, bore D200",
+  "claimed_in": [
+   "research/sean/gameplan.md Design Notes 63 (k)"
+  ],
+  "claimed_value": "OD 330 x 20",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "parts_cache/step8/stabilizer_ring.json bbox",
+  "repo_value": "bbox [330.0, 330.0, 20.0]",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "evidenced-in-repo"
+ },
+ {
+  "id": "N-10",
+  "claim": "8.6.5 Designer gate: tower 300.0 tall (zero Z margin)",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.6.5_designer_gate.md section 3"
+  ],
+  "claimed_value": "300.0",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "parts_cache/step8/tower.json bbox",
+  "repo_value": "[142.469, 168.564, 300.0]",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "evidenced-in-repo"
+ },
+ {
+  "id": "X-01",
+  "claim": "Gate passed by Sean at commit 93550ae (8.6)",
+  "claimed_in": [
+   "research/sean/gameplan.md Progress Log '8.6 close'"
+  ],
+  "claimed_value": "93550ae",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "(none)",
+  "repo_value": "a commit id; git not run (brief)",
+  "repo_compare": "n/a",
+  "repo_note": "",
+  "status": "NOT FOUND"
+ },
+ {
+  "id": "X-02",
+  "claim": "Gate passed by Sean at commit 9f00b2c (8.7)",
+  "claimed_in": [
+   "research/sean/gameplan.md Progress Log '8.7'",
+   "research/sean/gameplan.md Steps row 8.7"
+  ],
+  "claimed_value": "9f00b2c",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "(none)",
+  "repo_value": "a commit id; git not run (brief)",
+  "repo_compare": "n/a",
+  "repo_note": "",
+  "status": "NOT FOUND"
+ },
+ {
+  "id": "X-03",
+  "claim": "8.7 mutation table: every rule-breaking mutation of release/ is red in the right family (21 rows); 3 holes stay green",
+  "claimed_in": [
+   "research/sean/cr_scratch/step8.7_software_engineer_review.md Mutation table and Holes"
+  ],
+  "claimed_value": "21 red, 3 holes",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "release/release_check.py, tests/test_release_check.py",
+  "repo_value": "mutation drivers are in D:/.../open4/s87 (mut.py, mut2.py) with 25+ copies; no output log kept",
+  "repo_compare": "n/a",
+  "repo_note": "the 3 holes reappear as the red run S-05",
+  "status": "NOT FOUND"
+ },
+ {
+  "id": "Z-01",
+  "claim": "PLANTED FALSE: suite 469 / 469 green",
+  "claimed_in": [
+   "planted by the script; not a gate claim"
+  ],
+  "claimed_value": "PLANTED FALSE: suite 469 / 469 green",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "(none)",
+  "repo_value": "no repo artifact",
+  "repo_compare": "n/a",
+  "repo_note": "",
+  "status": "NOT FOUND",
+  "control": true
+ },
+ {
+  "id": "Z-02",
+  "claim": "PLANTED FALSE: lowest SF 2.149 (column foot)",
+  "claimed_in": [
+   "planted by the script; not a gate claim"
+  ],
+  "claimed_value": "PLANTED FALSE: lowest SF 2.149 (column foot)",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "results/step8_ratings.json min sf",
+  "repo_value": "2.049",
+  "repo_compare": "DIFFERS",
+  "repo_note": "",
+  "status": "NOT FOUND",
+  "control": true
+ },
+ {
+  "id": "Z-03",
+  "claim": "PLANTED FALSE: print 298.1 h of 300",
+  "claimed_in": [
+   "planted by the script; not a gate claim"
+  ],
+  "claimed_value": "PLANTED FALSE: print 298.1 h of 300",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "results/step8_print_time.json total_machine_h",
+  "repo_value": "297.1",
+  "repo_compare": "DIFFERS",
+  "repo_note": "",
+  "status": "NOT FOUND",
+  "control": true
+ },
+ {
+  "id": "Z-04",
+  "claim": "PLANTED FALSE: PROBE_OK 258 instances",
+  "claimed_in": [
+   "planted by the script; not a gate claim"
+  ],
+  "claimed_value": "PLANTED FALSE: PROBE_OK 258 instances",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "results/probes/step8_parts.json",
+  "repo_value": "266",
+  "repo_compare": "DIFFERS",
+  "repo_note": "",
+  "status": "NOT FOUND",
+  "control": true
+ },
+ {
+  "id": "Z-05",
+  "claim": "PLANTED FALSE: swept least gap 9.0 mm",
+  "claimed_in": [
+   "planted by the script; not a gate claim"
+  ],
+  "claimed_value": "PLANTED FALSE: swept least gap 9.0 mm",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "searched": "296 .log/.txt files under D:/Unleashed Robotics/_scratch/cutjig/open4 (excluding m875, m88, t88 and brief/task files)",
+  "repo_artifact": "results/probes/step8_sweep.json min",
+  "repo_value": "10.0",
+  "repo_compare": "DIFFERS",
+  "repo_note": "",
+  "status": "NOT FOUND",
+  "control": true
+ }
+]

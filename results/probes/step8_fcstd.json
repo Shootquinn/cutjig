@@ -1,0 +1,178 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796849462.873734,
+ "freecad_version": "1.1.4",
+ "cache": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8",
+ "parts": {
+  "anchor_block": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\anchor_block.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "bottom_bracket": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\bottom_bracket.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "cleat_block": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\cleat_block.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "collet": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\collet.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "column": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\column.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "descent_arm": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\descent_arm.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "descent_pad": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\descent_pad.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "descent_post": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\descent_post.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "drill_ring": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\drill_ring.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "fastener_heads": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\fastener_heads.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "fastener_heads_mov": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\fastener_heads_mov.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "foot_saddle": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\foot_saddle.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "holder": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\holder.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "jackscrew": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\jackscrew.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "liftmotor": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\liftmotor.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "link_pipe": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\link_pipe.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "link_socket": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\link_socket.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "loadcell_box": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\loadcell_box.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "loadcell_carrier": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\loadcell_carrier.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "loadcell_seat": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\loadcell_seat.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "motor_keepout": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\motor_keepout.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "rail": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\rail.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "roller_carrier": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\roller_carrier.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "stabilizer_ring": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\stabilizer_ring.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "stand_receiver": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\stand_receiver.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "t_crossbar": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\t_crossbar.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "t_joint": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\t_joint.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "t_stem": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\t_stem.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "tie_segment": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\tie_segment.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "top_bracket": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\top_bracket.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "top_guide": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\top_guide.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "tower": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\tower.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "washer": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\washer.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "wingnut": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\wingnut.FCStd",
+   "exists": false,
+   "instances": {}
+  }
+ }
+}

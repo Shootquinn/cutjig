@@ -1,0 +1,306 @@
+"""Step 8.75 P-1 parity suite: each converted PartDesign FCStd matches its parts_cache/step8/<part>.json record within 0.1 %.
+Pure python on JSON; pytest never launches FreeCAD. Inputs: parts_cache/step8/*.json (the record) and results/probes/step8_fcstd.json
+(tests/probes/probe_step8_fcstd.py under freecadcmd, read-only on every FCStd). Controls read results/probes/step8_fcstd_controls.json
+(tests/probes/make_step8_fcstd_controls.py).
+
+Rows (every message starts "part <id>" or "control <id>")
+FP-1 parts_cache/step8/<part>.FCStd exists                                          (per part design)
+FP-2 every JSON instance id has an object with that Label                           (per part design)
+FP-3 object is a PartDesign::Body or an App::Link to one; Part::Feature only in ALLOW_FEATURE   (per instance)
+FP-4 a Body (or the linked Body) has at least one feature and a Tip                 (per instance)
+FP-5 volume within 0.1 % of the JSON volume_mm3                                      (per instance)
+FP-6 each bbox value within 0.1 % of the JSON extent on its axis plus 0.01 mm       (per instance)
+FP-7 isValid and solid count equals the JSON solids                                  (per instance)
+FP-8 the probe file is newer than every FCStd it reports                             (one test)
+Controls (Key Principle 9): ctrl_zero passes FP-1..FP-7; ctrl_nofile fires FP-1, ctrl_missing FP-2, ctrl_type and ctrl_badlink FP-3,
+ctrl_nofeat FP-4, ctrl_vol FP-5, ctrl_bbox FP-6, ctrl_solids FP-7; ctrl_link and the allowlist pass FP-3; a stale probe file fires FP-8."""
+import json
+import os
+
+import pytest
+
+import cad_helpers as H
+from build_parts import common
+
+ROOT = common.ROOT
+META_DIR = ROOT / "parts_cache" / "step8"
+PROBE = ROOT / "results" / "probes" / "step8_fcstd.json"
+CTRL = ROOT / "results" / "probes" / "step8_fcstd_controls.json"
+SENTINEL = "STEP8_FCSTD_PROBE_OK"
+REL_TOL = 1e-3          # 0.1 %
+BBOX_ABS = 0.01         # mm
+ALLOW_FEATURE = ("fastener_heads", "fastener_heads_mov", "motor_keepout")
+BODY, LINK, FEAT = "PartDesign::Body", "App::Link", "Part::Feature"
+
+
+def meta(path=META_DIR):
+    out = {}
+    for jp in sorted(path.glob("*.json")):
+        out[jp.stem] = json.loads(jp.read_text(encoding="utf-8")).get("instances", [])
+    return out
+
+
+def load_probe(path):
+    if not path.is_file():
+        return None
+    d = json.loads(path.read_text(encoding="utf-8"))
+    return d if d.get("sentinel") == SENTINEL else None
+
+
+def pent(probe, pid):
+    return (probe or {}).get("parts", {}).get(pid)
+
+
+# ------------------------------------------------------------------ comparison functions (shared by the cases and the controls)
+def fp1(pid, probe):
+    if probe is None:
+        return [f"part {pid}: FP-1 probe results/probes/step8_fcstd.json missing or without sentinel {SENTINEL}"]
+    e = pent(probe, pid)
+    if e is None or not e.get("exists"):
+        return [f"part {pid}: FP-1 FCStd MISSING (parts_cache/step8/{pid}.FCStd)"]
+    return []
+
+
+def inst(probe, pid, iid):
+    e = pent(probe, pid)
+    if e is None or not e.get("exists"):
+        return None
+    r = e["instances"].get(iid)
+    return r if r and r.get("found") else None
+
+
+def fp2(pid, ids, probe):
+    if fp1(pid, probe):
+        return [f"part {pid}: FP-2 FCStd MISSING"]
+    return [f"part {pid}/{i}: FP-2 no object with Label {i!r}" for i in ids if inst(probe, pid, i) is None]
+
+
+def fp3(pid, iid, probe):
+    r = inst(probe, pid, iid)
+    if r is None:
+        return [f"part {pid}/{iid}: FP-3 object ABSENT"]
+    t = r["type"]
+    if t == BODY:
+        return []
+    if t == LINK:
+        return [] if r.get("linked_type") == BODY else [f"part {pid}/{iid}: FP-3 App::Link to {r.get('linked_type')}, not a PartDesign::Body"]
+    if t == FEAT and pid in ALLOW_FEATURE:
+        return []
+    return [f"part {pid}/{iid}: FP-3 type {t} not allowed (Body, Link to Body" + (", or Part::Feature for " + "/".join(ALLOW_FEATURE) if t == FEAT else "") + ")"]
+
+
+def fp4(pid, iid, probe):
+    r = inst(probe, pid, iid)
+    if r is None:
+        return [f"part {pid}/{iid}: FP-4 object ABSENT"]
+    if r["type"] == FEAT:
+        return []                      # allowlisted proxies have no feature tree; FP-3 decides whether the type is allowed
+    if r.get("n_features") is None:
+        return [f"part {pid}/{iid}: FP-4 no Body to read a feature tree from"]
+    errs = []
+    if r["n_features"] < 1:
+        errs.append(f"part {pid}/{iid}: FP-4 Body has no feature")
+    if not r.get("tip"):
+        errs.append(f"part {pid}/{iid}: FP-4 Body has no Tip")
+    return errs
+
+
+def fp5(pid, iid, rec, probe):
+    r = inst(probe, pid, iid)
+    if r is None:
+        return [f"part {pid}/{iid}: FP-5 object ABSENT"]
+    v, j = r.get("volume"), rec["volume_mm3"]
+    if v is None:
+        return [f"part {pid}/{iid}: FP-5 no shape"]
+    if abs(v - j) > REL_TOL * abs(j):
+        return [f"part {pid}/{iid}: FP-5 volume {v:.3f} vs JSON {j:.3f} ({100 * (v - j) / j:+.3f} %, limit 0.1 %)"]
+    return []
+
+
+def fp6(pid, iid, rec, probe):
+    r = inst(probe, pid, iid)
+    if r is None:
+        return [f"part {pid}/{iid}: FP-6 object ABSENT"]
+    b, j = r.get("bbox"), rec["bbox"]
+    if b is None:
+        return [f"part {pid}/{iid}: FP-6 no shape"]
+    errs = []
+    for k, nm in enumerate(("xmin", "ymin", "zmin", "xmax", "ymax", "zmax")):
+        ext = j[k % 3 + 3] - j[k % 3]
+        lim = REL_TOL * abs(ext) + BBOX_ABS
+        if abs(b[k] - j[k]) > lim:
+            errs.append(f"part {pid}/{iid}: FP-6 bbox {nm} {b[k]:.3f} vs JSON {j[k]:.3f} (off {b[k] - j[k]:+.3f}, limit {lim:.3f})")
+    return errs
+
+
+def fp7(pid, iid, rec, probe):
+    r = inst(probe, pid, iid)
+    if r is None:
+        return [f"part {pid}/{iid}: FP-7 object ABSENT"]
+    errs = []
+    if not r.get("valid"):
+        errs.append(f"part {pid}/{iid}: FP-7 shape not valid")
+    if r.get("solids") != rec["solids"]:
+        errs.append(f"part {pid}/{iid}: FP-7 solids {r.get('solids')} vs JSON {rec['solids']}")
+    return errs
+
+
+def fp8(probe_path, probe):
+    if probe is None:
+        return [f"FP-8 probe {probe_path} missing or without sentinel"]
+    pm = probe_path.stat().st_mtime
+    return [f"FP-8 stale probe: {pid}.FCStd mtime {os.path.getmtime(e['fcstd']):.0f} newer than probe {pm:.0f}"
+            for pid, e in probe["parts"].items() if e.get("exists") and os.path.exists(e["fcstd"]) and os.path.getmtime(e["fcstd"]) > pm]
+
+
+def all_rows(pid, rec, probe):
+    iid = rec["id"]
+    return fp3(pid, iid, probe) + fp4(pid, iid, probe) + fp5(pid, iid, rec, probe) + fp6(pid, iid, rec, probe) + fp7(pid, iid, rec, probe)
+
+
+def fail_first(errs):
+    assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:6]))
+
+
+# ------------------------------------------------------------------ cases
+META = meta()
+PROBED = load_probe(PROBE)
+PARTS = list(META)
+INST = [(p, r) for p in PARTS for r in META[p]]
+INST_IDS = [f"{p}/{r['id']}" for p, r in INST]
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("pid", PARTS)
+def test_FP1_fcstd_exists(pid):
+    fail_first(fp1(pid, PROBED))
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("pid", PARTS)
+def test_FP2_instance_ids_have_objects(pid):
+    fail_first(fp2(pid, [r["id"] for r in META[pid]], PROBED))
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("pid,rec", INST, ids=INST_IDS)
+def test_FP3_object_type(pid, rec):
+    fail_first(fp3(pid, rec["id"], PROBED))
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("pid,rec", INST, ids=INST_IDS)
+def test_FP4_feature_tree_and_tip(pid, rec):
+    fail_first(fp4(pid, rec["id"], PROBED))
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("pid,rec", INST, ids=INST_IDS)
+def test_FP5_volume(pid, rec):
+    fail_first(fp5(pid, rec["id"], rec, PROBED))
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("pid,rec", INST, ids=INST_IDS)
+def test_FP6_bbox(pid, rec):
+    fail_first(fp6(pid, rec["id"], rec, PROBED))
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("pid,rec", INST, ids=INST_IDS)
+def test_FP7_valid_and_solids(pid, rec):
+    fail_first(fp7(pid, rec["id"], rec, PROBED))
+
+
+@H.label("invariant", 4)
+def test_FP8_probe_not_stale():
+    fail_first(fp8(PROBE, PROBED))
+
+
+# ------------------------------------------------------------------ controls
+CP = load_probe(CTRL)
+CTRL_DIR = os.environ.get("STEP8_FCSTD_CTRL_DIR") or "D:/Unleashed Robotics/_scratch/cutjig/m875_w1_parity/ctrl"
+
+
+def crec(name):
+    from pathlib import Path
+    ids = json.loads((Path(CTRL_DIR) / f"{name}.json").read_text(encoding="utf-8"))["instances"]
+    return ids
+
+
+def need_ctrl():
+    assert CP is not None, f"control probe {CTRL} missing: run tests/probes/make_step8_fcstd_controls.py (see the report)"
+
+
+@H.label("invariant", 4)
+def test_control_zero_passes_FP1_to_FP7():
+    need_ctrl()
+    errs = fp1("ctrl_zero", CP) + fp2("ctrl_zero", [r["id"] for r in crec("ctrl_zero")], CP)
+    for r in crec("ctrl_zero"):
+        errs += all_rows("ctrl_zero", r, CP)
+    assert errs == []
+
+
+@H.label("invariant", 4)
+def test_control_link_to_body_passes_FP1_to_FP7():
+    need_ctrl()
+    errs = []
+    for r in crec("ctrl_link"):
+        errs += all_rows("ctrl_link", r, CP)
+    assert errs == []
+
+
+@H.label("invariant", 4)
+def test_control_allowlist_accepts_part_feature():
+    need_ctrl()
+    assert fp3("ctrl_type", "c_type", CP) != []                     # not allowlisted: fires
+    for name in ALLOW_FEATURE:                                      # allowlisted part name: passes
+        cp = json.loads(json.dumps(CP))
+        cp["parts"][name] = cp["parts"]["ctrl_type"]
+        assert fp3(name, "c_type", cp) == [], name
+
+
+KNOWN_BAD = [
+    ("FP-1", "ctrl_nofile", lambda: fp1("ctrl_nofile", CP), "FCStd MISSING"),
+    ("FP-2", "ctrl_missing", lambda: fp2("ctrl_missing", [r["id"] for r in crec("ctrl_missing")], CP), "no object with Label 'c_absent'"),
+    ("FP-3", "ctrl_type", lambda: fp3("ctrl_type", "c_type", CP), "type Part::Feature not allowed"),
+    ("FP-3b", "ctrl_badlink", lambda: fp3("ctrl_badlink", "c_badlink", CP), "App::Link to Part::Feature"),
+    ("FP-4", "ctrl_nofeat", lambda: fp4("ctrl_nofeat", "c_nofeat", CP), "Body has no feature"),
+    ("FP-5", "ctrl_vol", lambda: fp5("ctrl_vol", "c_vol", crec("ctrl_vol")[0], CP), "volume"),
+    ("FP-6", "ctrl_bbox", lambda: fp6("ctrl_bbox", "c_bbox", crec("ctrl_bbox")[0], CP), "bbox xmax"),
+    ("FP-7", "ctrl_solids", lambda: fp7("ctrl_solids", "c_solids", crec("ctrl_solids")[0], CP), "solids 1 vs JSON 2"),
+]
+
+
+@H.label("invariant", 4)
+@pytest.mark.parametrize("row,name,fn,reason", KNOWN_BAD, ids=[k[0] for k in KNOWN_BAD])
+def test_control_known_bad_fires(row, name, fn, reason):
+    need_ctrl()
+    errs = fn()
+    assert errs, f"{row} did not fire on {name}"
+    assert reason in errs[0], errs
+
+
+@H.label("invariant", 4)
+def test_control_known_bad_fires_only_its_own_row():
+    need_ctrl()
+    r = crec("ctrl_vol")[0]
+    assert fp5("ctrl_vol", "c_vol", r, CP) and not fp6("ctrl_vol", "c_vol", r, CP) and not fp7("ctrl_vol", "c_vol", r, CP)
+    r = crec("ctrl_bbox")[0]
+    assert fp6("ctrl_bbox", "c_bbox", r, CP) and not fp5("ctrl_bbox", "c_bbox", r, CP)
+
+
+@H.label("invariant", 4)
+def test_control_FP8_fresh_passes_stale_fires(tmp_path):
+    fc = tmp_path / "p.FCStd"
+    fc.write_text("x")
+    pr = tmp_path / "probe.json"
+    pr.write_text("{}")
+    probe = {"sentinel": SENTINEL, "parts": {"p": {"exists": True, "fcstd": str(fc)}}}
+    os.utime(fc, (1000, 1000))
+    os.utime(pr, (2000, 2000))
+    assert fp8(pr, probe) == []                                      # zero: probe newer
+    os.utime(fc, (3000, 3000))
+    errs = fp8(pr, probe)                                            # bad: FCStd newer than the probe
+    assert errs and "stale probe" in errs[0]
+    assert fp8(pr, None) != []                                       # no probe at all fires
