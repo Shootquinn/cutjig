@@ -24,10 +24,10 @@ Release: `release/` at 9f00b2c, a draft under Sean ruling 20. One row per releas
 | Tr14x3 RH bar | 3 | 3 x 1000 long; cut to 836.72 | none acceptable: thread set by the Dold EBFM14x3 Tr14x3 RH 7H nut (jackscrew.nut_model) | jackscrew x3 jack screw | release/bom.md:86; release/cut_list.md:29 | buy |
 | Lead screw bar | 3 | Tr14x3 RH, 1000 lengths | none acceptable: same bars as Tr14x3 RH bar (duplicate release row, Findings 3); buy with machined ends if offered | jackscrew x3 jack screw | release/bom.md:52 | buy |
 | Plywood 3/4 in (19.05) | 1 | 914.4 x 914.4 | plywood 18 to 19.05 thick, 914.4 square or larger (trim); thinner sheet changes only the D20 x 8 counterbore depth | plywood base (no part id) | release/bom.md:88; release/cut_list.md:30 | find |
-| Bevel blank 6061-T6 (12.1 drill and iris bevels) | 2 | OD 337.15 or more; thickness not given in step12.1 | none acceptable: 6061-T6 machined plus Type III hard anodize named; printed bevels for fit mock-up only | 12.1 drill bevel (flange-integral) and iris bevel; no release id | research/quinn/step12.1_feasibility.md (Numbers for Sean: Bevels, Bevel material) | buy unless found |
-| Pinion bar 4140 QT (12.1 pinions) | 6 | 16 teeth m 3.5, pitch D 56 (16 x 3.5); bar section not given in step12.1 | none acceptable: 4140 QT named for the pinions | 12.1 six pinions, configuration (A), 3 drill + 3 iris; no release id | research/quinn/step12.1_feasibility.md (Bevels, Bevel material) | buy unless found |
+| Bevel blank 6061-T6 (drill and iris bevels) | 2 | OD 337.15 or more; thickness not given in step12.1 | none acceptable: 6061-T6 machined plus Type III hard anodize named; printed bevels for fit mock-up only | 12.1 drill bevel (flange-integral) and iris bevel; no release id | research/quinn/step12.1_feasibility.md (Numbers for Sean: Bevels, Bevel material) | buy unless found |
+| Pinion bar 4140 QT | 6 | 16 teeth m 3.5, pitch D 56 (16 x 3.5); bar section not given in step12.1 | none acceptable: 4140 QT named for the pinions | 12.1 six pinions, configuration (A), 3 drill + 3 iris; no release id | research/quinn/step12.1_feasibility.md (Bevels, Bevel material) | buy unless found |
 | Race insert ring stock, hardened steel (12.1) | 2 | V insert r 141.0 to 161.0; arc insert r 143.0 to 159.0 | none acceptable: hardened steel rings run on 52100 balls (race check 0.581) | 12.1 race inserts in the drill and iris bevels; no release id | research/quinn/step12.1_feasibility.md (Race, Insert recesses) | buy unless found |
-| Hex bar 8 A/F (12.1 rod) | 1 | 8 A/F, 81.24 long | steel hex 8 A/F, 82 long or more (grade not given in step12.1) | 12.1 rod into the sun shaft socket (R15); no release id | research/quinn/step12.1_feasibility.md (Rod and sun shaft socket) | buy unless found |
+| Hex bar 8 A/F (rod) | 1 | 8 A/F, 81.24 long | steel hex 8 A/F, 82 long or more (grade not given in step12.1) | 12.1 rod into the sun shaft socket (R15); no release id | research/quinn/step12.1_feasibility.md (Rod and sun shaft socket) | buy unless found |
 
 ### 8020
 
@@ -90,7 +90,7 @@ Release: `release/` at 9f00b2c, a draft under Sean ruling 20. One row per releas
 | M6 heat-set insert | 12 (+2) | brass, D8.0 bore | none acceptable at another OD: printed bore D8.0 (probe) | tower cap | release/bom.md:130 | buy unless found |
 | wood screw #6 x 3/4 | 4 | ASME B18.6.1 | #6 to #8 x 5/8 to 3/4, or 3.5 x 16 to 19 wood screw (sheet is 19.05) | load-cell box to the plywood | release/bom.md:131 | buy unless found |
 | M8 threaded rod | 1 | 2000 long; 6 cuts of 300 | M8 rod in two 1000 lengths | tower rods (6 x 300) | release/bom.md:87; release/cut_list.md:28 | find |
-| Dowel pin D4 (12.1 back cap and PSRU rings) | 6 | D4; length not given in step12.1; plus 3 per PSRU ring (ring count not given) | none acceptable at another diameter: holes D4 in step12.1 | 12.1 back cap, six D4 dowels; ring anti-rotation pins; no release id | research/quinn/step12.1_feasibility.md (Back cap) | buy unless found |
+| Dowel pin D4 | 6 | D4; length not given in step12.1; plus 3 per PSRU ring (ring count not given) | none acceptable at another diameter: holes D4 in step12.1 | 12.1 back cap, six D4 dowels; ring anti-rotation pins; no release id | research/quinn/step12.1_feasibility.md (Back cap) | buy unless found |
 
 ### Bearings and couplings
 
@@ -104,7 +104,7 @@ Release: `release/` at 9f00b2c, a draft under Sean ruling 20. One row per releas
 | Shaft coupling | 3 | 5 mm to 8 mm flexible, 20 long (ASSUMED bores) | jaw (spider) or beam coupling, bores 5 and 8, 20 long; rigid coupling not acceptable (no misalignment allowance) | liftmotor shaft to jack screw D8 end | release/bom.md:60 | buy unless found |
 | Jackscrew locknut | 3 | M10 x 0.75 | KM 0 slotted locknut (M10 x 0.75) with MB 0 tab washer | jack screw journal retention (Designer P-4) | release/bom.md:61 | buy unless found |
 | Grease | 1 | KP2K-30 (DIN 51502, NLGI 2 EP) | lithium or lithium-complex NLGI 2 EP grease (jackscrew.lube_rule) | lift nuts and screws | release/bom.md:63; params.yaml jackscrew.lube_rule | buy unless found |
-| Ball 52100 (12.1 race) | 74 | D12.7 (1/2 in) | none acceptable: race count, pitch circle D302 and the 0.581 check are at D12.7 52100 | 12.1 race between the drill and iris bevels; no release id | research/quinn/step12.1_feasibility.md (Race) | buy unless found |
+| Ball 52100 (race) | 74 | D12.7 (1/2 in) | none acceptable: race count, pitch circle D302 and the 0.581 check are at D12.7 52100 | 12.1 race between the drill and iris bevels; no release id | research/quinn/step12.1_feasibility.md (Race) | buy unless found |
 
 ### Motors and electrical
 
@@ -114,8 +114,8 @@ Release: `release/` at 9f00b2c, a draft under Sean ruling 20. One row per releas
 | Load cell | 3 | beam cell, user's | fillers when running without cells (bom note) | load cell between seat and carrier | release/bom.md:57 | on hand |
 | Cell box | 1 | enclosure 80 x 50 x 40, M20 gland, D16 lamp | larger enclosure that fits beside foot c and takes an M20 gland and a D16 lamp | loadcell_box x1 load-cell box | release/bom.md:58; release/bom.md:25 | buy unless found |
 | Home switch | 3 | microswitch, 2 x M2.5 holes | microswitch with 2 x M2.5 holes at the T1 spacing (s 11 and 22, drilling_templates.md) | top_guide switch tab | release/bom.md:62 | buy unless found |
-| NEMA 23 stepper (drill, 12.1) | 3 | basis 23HS30-3004S, 1.9 N m holding, 48 V, no gearbox; 1 in hand | any NEMA 23 passing the Motor acceptance drill table | 12.1 drill pinions; no release id | research/quinn/gameplan.md Detail 12.5 item 2; research/quinn/cr_scratch/step12.5_manager_open.md 3c | find |
-| NEMA 17 stepper (iris, 12.1) | 3 | NEMA 17, no gearbox (back-cap planetary is the reduction) | any NEMA 17 passing the Motor acceptance iris table | 12.1 iris pinions; no release id | research/quinn/gameplan.md Detail 12.5 item 2; release/bom.md:50 (DN 45: at least 6 NEMA 17) | find |
+| NEMA 23 stepper (drill) | 3 | basis 23HS30-3004S, 1.9 N m holding, 48 V, no gearbox; 1 in hand | any NEMA 23 passing the Motor acceptance drill table | 12.1 drill pinions; no release id | research/quinn/gameplan.md Detail 12.5 item 2; research/quinn/cr_scratch/step12.5_manager_open.md 3c | find |
+| NEMA 17 stepper (iris) | 3 | NEMA 17, no gearbox (back-cap planetary is the reduction) | any NEMA 17 passing the Motor acceptance iris table | 12.1 iris pinions; no release id | research/quinn/gameplan.md Detail 12.5 item 2; release/bom.md:50 (DN 45: at least 6 NEMA 17) | find |
 
 ## Tool and operation map
 
