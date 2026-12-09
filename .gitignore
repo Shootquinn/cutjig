@@ -3,3 +3,11 @@ __pycache__/
 .pytest_cache/
 .contributor
 *_transcript.md
+# FreeCAD backups
+*.FCBak
+# superseded sketch3d runs and build meshes (regenerable)
+research/quinn/sketch3d/out_r1/
+research/quinn/sketch3d/out_r2a/
+research/quinn/sketch3d/out_run7/
+research/quinn/cr_scratch/step12.3_build/mesh/
+research/quinn/cr_scratch/step12.3_build/*.out
