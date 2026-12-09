@@ -37,50 +37,50 @@
   "foot_saddle": {
    "count": 3,
    "solid_cm3": 2306.2,
-   "extruded_cm3": 1176.1,
+   "extruded_cm3": 1034.8,
    "support_cm3": 285.3,
    "brim_cm3": 6.0,
    "walls": 4,
-   "infill": 0.2,
+   "infill": 0.1,
    "zone": 70.0,
    "why": "12 M6 washer faces (D22 x 14) and the rib roots; ratings use skin only (4 x 0.45 per face)",
-   "fraction": 0.51,
-   "part_h": 58.8,
+   "fraction": 0.449,
+   "part_h": 51.7,
    "support_h": 14.3,
    "brim_h": 0.3,
-   "machine_h": 73.4
+   "machine_h": 66.3
   },
   "holder": {
    "count": 1,
    "solid_cm3": 1618.4,
-   "extruded_cm3": 371.2,
+   "extruded_cm3": 330.6,
    "support_cm3": 0.0,
    "brim_cm3": 2.0,
    "walls": 3,
-   "infill": 0.08,
+   "infill": 0.05,
    "zone": 0.0,
    "why": "cone and thread surfaces in the shell",
-   "fraction": 0.229,
-   "part_h": 18.6,
+   "fraction": 0.204,
+   "part_h": 16.5,
    "support_h": 0.0,
    "brim_h": 0.1,
-   "machine_h": 18.7
+   "machine_h": 16.6
   },
   "link_socket": {
    "count": 6,
    "solid_cm3": 1238.9,
-   "extruded_cm3": 408.2,
+   "extruded_cm3": 362.1,
    "support_cm3": 0.0,
    "brim_cm3": 12.0,
    "walls": 3,
-   "infill": 0.1,
+   "infill": 0.05,
    "zone": 12.0,
    "why": "insert collars (4 x D14 x 12) and the bore walls",
-   "fraction": 0.33,
-   "part_h": 20.4,
+   "fraction": 0.292,
+   "part_h": 18.1,
    "support_h": 0.0,
    "brim_h": 0.6,
-   "machine_h": 21.0
+   "machine_h": 18.7
   },
   "stand_receiver": {
    "count": 1,
@@ -98,37 +98,21 @@
    "brim_h": 0.1,
    "machine_h": 25.5
   },
-  "t_joint": {
-   "count": 2,
-   "solid_cm3": 573.1,
-   "extruded_cm3": 287.8,
-   "support_cm3": 48.4,
-   "brim_cm3": 4.0,
-   "walls": 3,
-   "infill": 0.1,
-   "zone": 70.0,
-   "why": "12 M6 washer faces on the legs",
-   "fraction": 0.502,
-   "part_h": 14.4,
-   "support_h": 2.4,
-   "brim_h": 0.2,
-   "machine_h": 17.0
-  },
   "tie_seg": {
    "count": 9,
-   "solid_cm3": 1097.3,
-   "extruded_cm3": 540.1,
+   "solid_cm3": 1092.7,
+   "extruded_cm3": 547.5,
    "support_cm3": 0.0,
    "brim_cm3": 18.0,
    "walls": 3,
    "infill": 0.05,
    "zone": 25.0,
    "why": "two half-laps 30 x 57 x 6 at 100 percent (M5 bearing in the 6 mm tongue)",
-   "fraction": 0.492,
-   "part_h": 27.0,
+   "fraction": 0.501,
+   "part_h": 27.4,
    "support_h": 0.0,
    "brim_h": 0.9,
-   "machine_h": 27.9
+   "machine_h": 28.3
   },
   "top_bracket": {
    "count": 3,
@@ -179,8 +163,8 @@
    "machine_h": 13.0
   }
  },
- "total_machine_h": 325.2,
- "total_machine_h_one_collet_size": 269.7,
- "solid_total_cm3": 17984.8,
- "extruded_total_cm3": 5945.6
+ "total_machine_h": 297.1,
+ "total_machine_h_one_collet_size": 241.6,
+ "solid_total_cm3": 17407.1,
+ "extruded_total_cm3": 5437.2
 }

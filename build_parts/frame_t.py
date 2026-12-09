@@ -1,5 +1,5 @@
 """Step 8.6.3 T frame (Design Note 63 (c), (e), (f); rulings 11, 12, 17, 18): whole 30-6060 crossbar 952 and stem 644 on the plywood, three identical printed
-foot saddles (one per column) and two printed Qmod v2 inside-corner brackets at the T joint. Jig frame z_S (floor 0); the bars lie on 2 mm strips on the
+foot saddles (one per column) and two stock 8020 inside-corner brackets at the T joint (bought, Design Note 63 (i)). Jig frame z_S (floor 0); the bars lie on 2 mm strips on the
 3/4 in plywood, top at datum A (81.05). Replaces star.py (star members), base_print.py (node wedges, foot gussets) and the steel foot plates.
 Run through step8_build.py (STEP8_PARTS=frame_t)."""
 import math
@@ -16,9 +16,7 @@ COL_DEG = {"a": 150.0, "b": 30.0, "c": 270.0}
 SLOT_HALF = 15.0
 WINDOW_CLEAR = 0.3          # saddle window clearance per side on the 60 column (60.6 square)
 WING_W = 60.0               # saddle plate wing width along the bar (Step 8.6.4)
-WEDGE_T = 10.0              # gusset thickness of the Qmod v2 bracket (ASSUMED, reference wedge)
-QMOD_LEG, QMOD_T = 136.4, 14.0      # reference docs/reference/8020_bracket_v2_good.step: legs 136.41, 14 thick (MEASURED, e863/qmod.py)
-QMOD_ALONG = (42.6, 82.3, 122.0)    # M6 holes along the leg from the corner (MEASURED)
+STOCK_BRK = (57.35, 6.0, 57.0)      # stock 30-series inside-corner bracket 8020-14089 class: leg, plate, width (ASSUMED SKU; 57.35 x 57.35 x 57.0, plate 6.0: bracket_sku in params)
 
 
 def _apply(sh, m):
@@ -107,8 +105,9 @@ def build_saddle(p, x):
 
 
 def build_joint(p, side):
-    """Qmod v2 inside-corner bracket in the re-entrant corner of the T, side +1 (x > 30) or -1 (x < -30): leg on the stem side face, leg on the crossbar -y face,
-    width trimmed to the 60 bar height, gusset wedge at mid height; M6 clearance holes at the reference pitch on the T-slot lines."""
+    """Stock 80/20 30-series inside-corner bracket (8020-14089 class, ASSUMED SKU: 57.35 x 57.35 x 57.0, plate 6.0, 8 holes, 4 per leg; docs/reference has no catalogue page) in the
+    re-entrant corner of the T, side +1 (x > 30) or -1 (x < -30): one plate on the stem side face, one on the crossbar -y face, 57 high centred on the bar height, 4 x D6.6 per leg
+    on the T-slot lines (hole pitch 29.2 ASSUMED, from the printed 68 mm class). Envelope only: the part is bought (Design Note 63 (i))."""
     g = lambda k: L.G(p, k)
     D, h = g("jig.datum_a_above_floor"), g("profile.height")
     z0, z1 = D - h, D
@@ -116,18 +115,17 @@ def build_joint(p, side):
     y_face = yc - h / 2.0                                  # crossbar -y face, 125.5
     hw = h / 2.0                                           # stem half width 30
     sg = side
-    leg_stem = L.box(*sorted((sg * hw, sg * (hw + QMOD_T))), y_face - QMOD_LEG, y_face, z0, z1)
-    leg_cross = L.box(*sorted((sg * hw, sg * (hw + QMOD_LEG))), y_face - QMOD_T, y_face, z0, z1)
     zm = (z0 + z1) / 2.0
-    tri = [(sg * (hw + QMOD_T), y_face - QMOD_T), (sg * (hw + QMOD_T), y_face - QMOD_LEG), (sg * (hw + QMOD_LEG), y_face - QMOD_T)]
-    wedge = L.prism(tri, zm - WEDGE_T / 2.0, zm + WEDGE_T / 2.0)
-    body = L.fuse([leg_stem, leg_cross, wedge])
+    lz0, lz1 = zm - STOCK_BRK[2] / 2.0, zm + STOCK_BRK[2] / 2.0
+    leg_stem = L.box(*sorted((sg * hw, sg * (hw + STOCK_BRK[1]))), y_face - STOCK_BRK[0], y_face, lz0, lz1)
+    leg_cross = L.box(*sorted((sg * hw, sg * (hw + STOCK_BRK[0]))), y_face - STOCK_BRK[1], y_face, lz0, lz1)
+    body = L.fuse([leg_stem, leg_cross])
     tools = []
     d = g("foot.m6_hole")
-    for a in QMOD_ALONG:
+    for a in (14.0, 14.0 + 29.2):                                                                 # two rows along the leg from the corner, 29.2 apart
         for dz in (-SLOT_HALF, SLOT_HALF):
-            tools.append(L.cyl(L.V(sg * (hw - 1.0), y_face - a + QMOD_T, zm + dz), L.V(sg, 0, 0), d / 2.0, QMOD_T + 2.0))          # stem leg, along x
-            tools.append(L.cyl(L.V(sg * (hw + a - QMOD_T), y_face + 1.0, zm + dz), L.V(0, -1, 0), d / 2.0, QMOD_T + 2.0))            # crossbar leg, along y
+            tools.append(L.cyl(L.V(sg * (hw - 1.0), y_face - a, zm + dz), L.V(sg, 0, 0), d / 2.0, STOCK_BRK[1] + 2.0))             # stem leg, along x
+            tools.append(L.cyl(L.V(sg * (hw + a), y_face + 1.0, zm + dz), L.V(0, -1, 0), d / 2.0, STOCK_BRK[1] + 2.0))              # crossbar leg, along y
     return L.one_solid(L.cut(body, tools))
 
 
@@ -150,9 +148,9 @@ def export(p=None):
                      "12 x D6.6 on the two T-slot lines, rows |u| 95 / 115 / 135 (M6 x 22 into roll-in T-nuts in the top slots, M6 fender washer 18 OD under each head)", "print: lying on the across-bar side, so the socket walls bend in the layer plane (yield_xy)"]})
     jt = [("t_joint_0", build_joint(p, 1)), ("t_joint_1", build_joint(p, -1))]
     L.export_part("t_joint", jt, {
-        "module": "build_parts/frame_t.py", "make": "printed CF-PC Qmod v2 inside-corner bracket, x2 (DN 63 (c), (e))", "material": "printed",
-        "print_placement": {"t_joint_0": [], "t_joint_1": []},
-        "features": ["legs 136.4 x 14 x 60 on the stem side face and the crossbar -y face, gusset wedge 10 at mid height", "M6 clearance at 42.6 / 82.3 / 122 from the corner on both slot lines"]})
+        "module": "build_parts/frame_t.py", "make": "bought stock 8020 joining hardware, x2, in place of the printed Qmod bracket (DN 63 (i))", "material": "bought",
+        "stock_part": "80/20 30-series 8-hole inside-corner bracket 8020-14089 (SKU unconfirmed, ASSUMED); x2, 16 M6 drop-in T-nuts (hardware.tnuts_per_bracket 8)",
+        "features": ["envelope only: 2 plates 57.35 x 6 x 57 on the stem side face and the crossbar -y face", "4 x D6.6 per leg on the T-slot lines at 29.2 pitch (ASSUMED)"]})
 
 
 if __name__ in ("__main__", "frame_t"):

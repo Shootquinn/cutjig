@@ -1,13 +1,13 @@
 {
  "module": "build_parts/lift_stack.py",
- "make": "steel plate 20, sawn and drilled, bolted to the column",
+ "make": "steel plate 20, sawn and drilled, tongue in the cleat block pocket",
  "material": "steel",
  "features": [
-  "one 20 thick plate: bar |t| 70.96 to 110.96 from s 173.76 to 272, block |t| 30 to 62.5 at s 288 to 330 on the column side face, relieved to |t| 33 over s 275.5 to 288 (10.5 to the stabilizer rail), tie |t| 62 to 108 from s 263 to 330; D18 head pockets from t 112 to 80",
+  "one 20 thick plate: bar |t| 70.96 to 110.96 from s 173.76 to 272, tie |t| 62 to 108 from s 263 to 330, tongue |t| 45 to 62.5 over s 288 to 330 (drops into the cleat block pocket)",
   "post 40 x 15 x 96.86 at the pad azimuth (176 / 4 / 296), top z_S 1232.39",
-  "2 x D9 through the block along t at s 286.5 / 316.5, z_S 1125.53 (M8 10.9 through the column ribs, head in the D18 pocket at t 80, nut on the far flank)",
+  "1 x D6.6 keeper hole along z through the tongue at s 308.5, |t| 53.75 (M6 x 60 into the cleat block)",
   "post top 2 x M6 tapped (D5.0) 12 deep for the pad",
-  "post 40 x 15 on the bar, one piece (cut from plate, no weld)"
+  "post 40 x 15 on the bar, one piece (cut from plate, no weld); the column bolts moved to the cleat block (DN 63 (i))"
  ],
  "part": "descent_arm",
  "step": "output/step8/descent_arm.step",
@@ -16,13 +16,13 @@
    "id": "descent_arm_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 204869.527,
+   "volume_mm3": 204812.114,
    "bbox": [
     -339.788,
     -9.214,
     1115.53,
     -185.961,
-    139.019,
+    126.029,
     1232.39
    ]
   },
@@ -30,13 +30,13 @@
    "id": "descent_arm_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 204869.527,
+   "volume_mm3": 204812.114,
    "bbox": [
     185.961,
     -9.214,
     1115.53,
     339.788,
-    139.019,
+    126.029,
     1232.39
    ]
   },
@@ -44,9 +44,9 @@
    "id": "descent_arm_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 204869.527,
+   "volume_mm3": 204812.114,
    "bbox": [
-    30.0,
+    45.0,
     -330.0,
     1115.53,
     112.23,

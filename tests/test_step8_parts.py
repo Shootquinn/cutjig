@@ -103,10 +103,22 @@ COL_DEG = {"a": 150.0, "b": 30.0, "c": 270.0}   # column azimuths (DECLARED, Qui
 QUINN_R = 290.0                                 # mm, column radius of Quinn's layout solids (DECLARED); params frame_upper.radius is 311 (DN 63 (a))
 SLOT_HALF = 15.0                                # mm, 30-series T-slot centre lines sit 15 either side of the face centre (slot pitch 30, DECLARED)
 HGR15_THRU, HGR15_CBORE = 4.5, 7.5              # mm, HIWIN HGR15 rail bolt hole and counterbore (DECLARED, catalogue; read on the built rail, MEASURED)
-QUINN_PARK_Z = 947.84                           # mm, upper.park_z of Quinn's 12.4 solids (DECLARED, solids_<pose>.json); the built top of stack sits park_dz above them (DN 63 (h))
-POSE_DZ = {"load": 125.0, "start": 0.0, "capture_end": -500.0, "park": 125.0, "top_stop": 130.0}   # moving group offsets (MEASURED, solids_<pose>.json ring)
+def _quinn_park_z():
+    """T-130: upper.park_z of Quinn's solids is read from his overlay (DECLARED there, 947.84 today), not copied here; the built top of stack sits park_dz above it (DN 63 (h))."""
+    ov = yaml.safe_load((ROOT / "research" / "quinn" / "sketch3d" / "proposed_overlay_12.3.yaml").read_text(encoding="utf-8"))
+    return float(ov["upper"]["park_z"]["value"])
+
+
+QUINN_PARK_Z = _quinn_park_z()
+POSE_DZ_Q = {"load": 125.0, "start": 0.0, "capture_end": -500.0, "park": 125.0, "top_stop": 130.0}   # Quinn's moving group offsets (MEASURED, solids_<pose>.json ring; the probe asserts them)
 LINK_AZ = (90, 210, 330)
-TIE_IDS = [f"tie_seg_{k}" for k in range(1, 10)]      # 9 printed arcs (round 3, DN 63 (a))
+TOWER_RODS = 2                                  # two M8 rods per tower (params tower.rod text, Step 8.6.4 close; the key carries diameters, not a count)
+TIE_IDS = [f"tie_seg_{k}" for k in range(1, 10)]      # 9 printed arcs (round 3, DN 63 (a)), three per bay, bay order 1-2-3, 4-5-6, 7-8-9
+TIE_BRIDGE_IDS = ["tie_seg_2", "tie_seg_5", "tie_seg_8"]   # T-133: the middle arc of each bay is a printed bridge arc outboard of the motors and hood (DN 63 (i), B1 (ii))
+TIE_BAYS = [TIE_IDS[b:b + 3] for b in (0, 3, 6)]
+BRIDGE_CLEAR = 10.0                                   # mm, least gap bridge arc to motor and hood (DN 63 (i), B1 (ii): 10.0 at the worst pose, DERIVED by the Engineer)
+BRIDGE_NEAR = ("hood_23c", "motor23_{x}", "motor17_{x}")      # Quinn solids the review close measured the arcs against (step8.6.4_engineer_review_close.md section 5)
+CLEAT_BLOCK_H, CLEAT_BLOCK_PITCH, CLEAT_BLOCK_BOLTS = 60.0, 40.0, 4       # T-134: steel cleat block on the arm plate, 4 M8 through-bolts at z pitch 40 (DN 63 (i), B3)
 LINK_PIPES = [f"link_pipe_{a}_{k}" for a in LINK_AZ for k in (0, 1)]
 LINK_SOCKETS = [f"link_socket_{a}_{e}" for a in LINK_AZ for e in ("top", "bot")]
 # Quinn 12.4 solids that the 8.6.1 layout replaces (columns at R 311, rails at t -15 / +15, PVC links, printed tie ring and tower): no clearance list names them
@@ -167,6 +179,25 @@ def saddle_points(x, p):
     return [[cx + sg * u * m[0] + v * n[0], cy + sg * u * m[1] + v * n[1]] for u in K("base.t_foot_bolt_rows", p) for sg in (-1, 1) for v in (-SLOT_HALF, SLOT_HALF)]
 
 
+# Hole positions of the 8.6.4 close (DECLARED build constants, build_parts/step8col.py BOT_FOOT_ST, ARM_SIDE, LINK_BOLT_ST; Step 8.6.4 close, Loftsman F1, F3, F4)
+BOT_FOOT_ST = [(s_, t_) for s_ in (125.0, 135.0, 145.0) for t_ in (37.0, 49.0)]      # bottom bracket / stabilizer ring: 3 rows x 2 = 6 inserts per foot, column frame (s, t)
+ARM_SIDE = {"a": -1.0, "b": 1.0, "c": 1.0}                                            # t sign of the bracket arm, opposite the load-cell seat
+LINK_BOLT_ST = [(137.5, -44.0), (137.5, 44.0), (146.5, -44.0), (146.5, 44.0)]         # PVC link socket bolts, link frame (s radial at the link azimuth, t)
+
+
+def foot_points(x, p=None):
+    """T-131: plan points of the 6 bracket inserts / clearance holes of column x (world xy, from the column frame)."""
+    th = math.radians(COL_DEG[x])
+    return [[s_ * math.cos(th) - ARM_SIDE[x] * t_ * math.sin(th), s_ * math.sin(th) + ARM_SIDE[x] * t_ * math.cos(th)] for s_, t_ in BOT_FOOT_ST]
+
+
+def link_points(az, p=None):
+    """T-131: plan points of the 4 socket bolts at one link azimuth (all three azimuths when az is None)."""
+    azs = LINK_AZ if az is None else (az,)
+    return [[s_ * math.cos(math.radians(a)) - t_ * math.sin(math.radians(a)), s_ * math.sin(math.radians(a)) + t_ * math.cos(math.radians(a))]
+            for a in azs for s_, t_ in LINK_BOLT_ST]
+
+
 def tower_insert_count(p):
     """HGR15 holes per tower: the rail holes above the column top (heat-set inserts in the tower face), for both rails of the column."""
     z0, e, pitch = K("guide.rail_z", p)[0] + D(p), N("guide.rail_bolt_end", p), N("guide.rail_bolt_pitch", p)
@@ -196,9 +227,9 @@ PARTS = [
          place=[("socket_axis_r", lambda p: K("frame_upper.radius", p), 0.2, "eq"), ("height", lambda p: K("base.t_foot_saddle", p)[3], 0.5, "ge")],
          holes=[dict(name="12 x M6 clearance on the two T-slot lines, rows |u| 55 / 95 / 135", d=lambda p: K("foot.m6_hole", p),
                      count=lambda p: K("base.t_foot_bolts", p)[0], points=saddle_points)]),
-    dict(id="t_joint", step="8.6.2", module="frame_t", make="printed CF-PC Qmod v2 inside-corner bracket, x2 (DN 63 (c), (e))", inst=["t_joint_0", "t_joint_1"],
-         layout=None, clear=[[], []], printed="base.t_joint",
-         holes=[None]),      # W4-0 RETIRED, simplicity gate, Step 8.6.2 (bought Qmod pattern; W0 and W5 cover the part)
+    dict(id="t_joint", step="8.6.2", module="frame_t", make="bought stock 8020 joining hardware, x2, in place of the printed Qmod bracket (DN 63 (i))",
+         inst=["t_joint_0", "t_joint_1"], layout=None, clear=[[], []], bought=True,      # T-132: no `printed` flag (W5 no longer applies); B4 tests read material bought and the print plan
+         holes=[None]),      # W4-0 RETIRED, simplicity gate, Step 8.6.2; W0 covers the part
     dict(id="stand_receiver", step="8.5", module="receiver", make="printed CF-PC", inst=["stand_receiver"], layout=None,
          env=lambda p: (N("stand.envelope_r", p), D(p) + K("base.stand_node_size", p)[2],
                         D(p) + K("base.stand_node_size", p)[2] + N("stand.height_max", p)),
@@ -250,11 +281,14 @@ PARTS = [
          holes=[dict(name="rail M4 heat-set insert holes above the column top, both rails, 60 pitch", d=lambda p: N("tower.insert_hole", p),
                      count=tower_insert_count, pitch=lambda p: N("guide.rail_bolt_pitch", p)),
                 dict(name="guide cap bolts, coaxial with the cap", d=lambda p: N("tower.cap_bolts", p)[2], count=lambda p: N("tower.cap_bolts", p)[0],
-                     mate="top_guide_{x}")]),
-    dict(id="tie_segment", step="8.6.2", module="tie_ring", make="printed CF-PC arc, 9 in all (DN 63 (a), DN 62 (b))", inst=TIE_IDS, layout=None,
-         clear=[["drill_ring"]] + [[] for _ in TIE_IDS[1:]], printed="frame_upper.tie_form",      # simplicity gate, Step 8.6.2: one clearance check, the arcs are identical
+                     mate="top_guide_{x}"),
+                dict(name="tie-down rod bores, 2 per tower (params tower.rod: two M8 rods in the cell bores, 8.6.4 close)", d=lambda p: K("tower.rod", p)[1], count=lambda p: TOWER_RODS),
+                dict(name="skirt bolts through the outer wall", d=lambda p: K("tower.skirt_bolts", p)[1], count=lambda p: K("tower.skirt_bolts", p)[0])]),
+    dict(id="tie_segment", step="8.6.2", module="tie_ring", make="printed CF-PC arcs, 9 in all: 6 ring arcs and 3 bridge arcs (arcs 2, 5, 8) (DN 63 (a), (i))", inst=TIE_IDS, layout=None,
+         clear=[["drill_ring"]] + [[] for _ in TIE_IDS[1:]], printed="frame_upper.tie_form",      # simplicity gate, Step 8.6.2: one clearance check; the bridge arcs have T2c
          place=[("r_out", lambda p: K("frame_upper.tie_plate_r_out", p), 0.2, "eq"), ("r_in", lambda p: K("frame_upper.tie_plate_r_in", p), 0.2, "eq"),
-                ("bottom_z", lambda p: K("frame_upper.top_tie_z", p) + D(p), 0.1, "eq")]),
+                ("bottom_z", lambda p: K("frame_upper.top_tie_z", p) + D(p), 0.1, "eq")],
+         place_skip={"r_out": TIE_BRIDGE_IDS, "r_in": TIE_BRIDGE_IDS}),      # T-133: a bridge arc leaves the ring radii (outboard of the motors and hood, DN 63 (i)); bottom_z still holds
     dict(id="rail", step="8.6", module="frame_upper", make="bought HGR15, uncut 1200, two per column (ruling 4)", inst=per("rail_lift_{x}") + per("rail_stab_{x}"),
          layout=None, clear=[[] for _ in range(6)],
          place=[("length", lambda p: K("guide.rail_length", p), 0.5, "eq"), ("bottom_z", lambda p: K("guide.rail_z", p)[0] + D(p), 0.1, "eq"),
@@ -277,7 +311,7 @@ PARTS = [
                 dict(name="drive support box holes on the lobe", d=lambda p: N("ring.support_box_hole_d", p),
                      count=lambda p: len(nonempty("ring.support_box_holes", p)), zone="ring_lobe_{x}", zone_axes="xy", per_x=True),
                 dict(name="PVC link sockets, 4 x M5 clearance per position", d=lambda p: N("link.socket_bolts", p)[1],
-                     count=lambda p: len(LINK_AZ) * N("link.socket_bolts", p)[0], mate=[f"link_socket_{a}_top" for a in LINK_AZ])]),
+                     count=lambda p: len(LINK_AZ) * N("link.socket_bolts", p)[0], points=lambda x, p: link_points(None), mate=[f"link_socket_{a}_top" for a in LINK_AZ])]),
     dict(id="top_bracket", step="8.6", module="ring_brackets", make="printed CF-PC, gusseted", inst=per("top_bracket_{x}"),
          layout=col(["top_bracket_{x}"]), ride=True,
          clear=col(["rail_lift_{x}", "rail_stab_{x}", "column_{x}", "screw_{x}", "anchor_block_{x}", "tower_{x}", "top_guide_{x}"]),
@@ -288,22 +322,23 @@ PARTS = [
                 dict(name="ring 2 x M5 heat-set inserts per foot", d=lambda p: N("ring.bracket_insert_hole", p), count=lambda p: 4, mate="drill_ring")]),
     dict(id="bottom_bracket", step="8.6", module="ring_brackets", make="printed CF-PC, gusseted, stands on the stabilizer ring", inst=per("bottom_bracket_{x}"),
          layout=None,
-         clear=col(["column_{x}", "rail_lift_{x}", "rail_stab_{x}", "screw_{x}", "camera", "loadcell_seat_{x}", "descent_arm_{x}"]),
+         clear=col(["column_{x}", "rail_lift_{x}", "rail_stab_{x}", "screw_{x}", "camera", "loadcell_seat_{x}", "descent_arm_{x}", "roller_carrier_{x}"]),
          printed="bottom_bracket.print_orientation", motor=True,
          place=[("flange_face_s", lambda p: flange_face_s_want(p), lambda p: K("fit.model_contact_gap", p), "eq"),
                 ("height", lambda p: K("bottom_bracket.stand_height", p), 0.5, "eq")],
          holes=[dict(name="HGH15CA 4 x M4 (one block)", d=lambda p: N("guide.block_bolt_hole", p), count=lambda p: 4,
                      pitch=lambda p: N("guide.block_bolt_pattern", p)[0]),
-                dict(name="stabilizer 4 x M5 heat-set inserts per foot", d=lambda p: N("ring.bracket_insert_hole", p), count=lambda p: 8, mate="stabilizer_ring")]),
+                dict(name="stabilizer 6 x M5 heat-set inserts per foot (s 125 / 135 / 145, |t| 37 / 49; 8.6.4 close)", d=lambda p: N("ring.bracket_insert_hole", p),
+                     count=lambda p: len(BOT_FOOT_ST), points=foot_points, mate="stabilizer_ring")]),
     dict(id="stabilizer_ring", step="8.6", module="stabilizer", make="saw-cut, drilled bar-stock (DN 62 (b))", inst=["stabilizer_ring"],
          layout=[["stabilizer_ring"]],
          clear=[per("column_{x}") + per("rail_lift_{x}") + per("rail_stab_{x}") + per("screw_{x}") + per("descent_arm_{x}")],
          place=[("od", lambda p: K("stabilizer.ring_od", p), 0.2, "eq")],
          holes=[None,   # 0 RETIRED: link D9 clearance (M8 link rods void, DN 63 (d))
-                dict(name="bottom bracket 4 x M5 clearance per foot", d=lambda p: N("ring.bracket_bolt_hole", p), count=lambda p: 8,
-                     zone="bottom_bracket_{x}", zone_axes="xy", per_x=True, mate="bottom_bracket_{x}"),
+                dict(name="bottom bracket 6 x M5 clearance per foot (8.6.4 close)", d=lambda p: N("ring.bracket_bolt_hole", p), count=lambda p: len(BOT_FOOT_ST),
+                     zone="bottom_bracket_{x}", zone_axes="xy", per_x=True, points=foot_points, mate="bottom_bracket_{x}"),
                 dict(name="PVC link sockets, 4 x M5 clearance per position", d=lambda p: N("link.socket_bolts", p)[1],
-                     count=lambda p: len(LINK_AZ) * N("link.socket_bolts", p)[0], mate=[f"link_socket_{a}_bot" for a in LINK_AZ])]),
+                     count=lambda p: len(LINK_AZ) * N("link.socket_bolts", p)[0], points=lambda x, p: link_points(None), mate=[f"link_socket_{a}_bot" for a in LINK_AZ])]),
     dict(id="roller_carrier", step="8.6", module="stabilizer", make="machined steel", inst=per("roller_carrier_{x}"),
          layout=col(["roller_carrier_{x}"]), env_top_grow=1.0, clear=[[], [], []], place=[("stud_r", lambda p: K("stabilizer.stud_r", p), 0.2, "eq")]),
     dict(id="anchor_block", step="8.6", module="lift_stack", make="machined 6061 block and cover (build meta, 8.6.3 rebuild)",
@@ -355,7 +390,8 @@ PARTS = [
          layout=None, clear=[[] for _ in LINK_SOCKETS],      # W5 RETIRED, simplicity gate, Step 8.6.2 (45 tall; L1 reads the height)
          place=[("height", lambda p: K("link.socket_height", p), 0.5, "eq")],
          holes=[dict(name="2 pipe bores", d=lambda p: N("link.socket_bore", p), count=lambda p: K("link.pipe_count", p)),
-                dict(name="4 x M5 heat-set insert holes to the ring face", d=lambda p: N("link.socket_bolts", p)[2], count=lambda p: N("link.socket_bolts", p)[0],
+                dict(name="4 x M5 heat-set insert holes to the ring face (s 137.5 / 146.5, t +-44 in the link frame; 8.6.4 close)", d=lambda p: N("link.socket_bolts", p)[2],
+                     count=lambda p: N("link.socket_bolts", p)[0], points_i=lambda i, p: link_points(int(i.split("_")[2])),
                      mate=lambda x: "drill_ring" if x == "top" else "stabilizer_ring")]),
 ]
 BY_ID = {r["id"]: r for r in PARTS}
@@ -463,6 +499,14 @@ DESCENT_ARM_A_COL_BOX = {"col": "a", "theta": 150, "s": [173.7588, 310.0], "t": 
 def park_dz(p=None):
     """T-126: rise of the upper stack over Quinn's solids, params upper.park_z less QUINN_PARK_Z (5.16 at Design Note 63 (h)); follows any later ruling."""
     return K("upper.park_z", p) - QUINN_PARK_Z
+
+
+def pose_dz(p=None):
+    """T-130: pose offsets of the BUILT moving group: Quinn's ring offsets, with park = 125 + park_dz and top_stop = 130 + park_dz read from params (DN 63 (h))."""
+    d = dict(POSE_DZ_Q)
+    d["park"] += park_dz(p)
+    d["top_stop"] += park_dz(p)
+    return d
 
 
 def part_entries(row):
@@ -723,7 +767,8 @@ def test_W1_placement_against_layout(pid):
     ents = part_entries(row)
     errs = []
     for i, e in ents.items():
-        errs += place_errors(f"part {pid}/{i}{motor_note(row)}", e.get("datums", {}), row["place"], p)
+        rules = [r for r in row["place"] if i not in row.get("place_skip", {}).get(r[0], ())]
+        errs += place_errors(f"part {pid}/{i}{motor_note(row)}", e.get("datums", {}), rules, p)
     fail_first(errs)
 
 
@@ -800,7 +845,7 @@ def test_W4_hole_callouts(pid, k):
             rad = spec.get("radius")
             rad = rad(p) if callable(rad) else rad
             x = label[-1] if label else (suffix(i) if len(row["inst"]) > 1 else None)
-            pts = spec["points"](x, p) if callable(spec.get("points")) else (K(tfill(spec["points"], x), p) if spec.get("points") else None)
+            pts = spec["points_i"](i, p) if spec.get("points_i") else spec["points"](x, p) if callable(spec.get("points")) else                 (K(tfill(spec["points"], x), p) if spec.get("points") else None)
             errs += pattern_errors(name, holes, d, spec["count"](p), pitch, rad, pts)
             if near:
                 th = math.radians(q[zone]["col_box"]["theta"])
@@ -1214,7 +1259,7 @@ def stopset_errors(name, nut_top, boss_bottom, ring_gap, stand, tol=0.05):
 def test_O3_ordered_stop_set_nut_lands_first(x):
     p, inst = _load_layered(), _probe_inst()
     stand = K("jackscrew.nut_length", p) - K("jackscrew.nut_flange_thickness", p) - K("ring.thickness", p)
-    ring_top = inst["drill_ring"]["bbox"][5] + POSE_DZ["top_stop"] + park_dz(p)    # top_stop pose offset (Quinn solids_top_stop, MEASURED) plus the park rise (DN 63 (h); T-127)
+    ring_top = inst["drill_ring"]["bbox"][5] + pose_dz(p)["top_stop"]    # built top_stop offset: Quinn 130 plus the park rise, both read (DN 63 (h); T-127, T-130)
     boss = inst[f"top_guide_{x}"]["bbox"][2]
     gap = min(_md(inst, "drill_ring", f"top_guide_{x}").get("top_stop", 1e9), _md(inst, f"top_guide_{x}", "drill_ring").get("top_stop", 1e9))
     fail_first(stopset_errors(f"drill_ring|top_guide_{x}", ring_top + stand, boss, gap, stand))
@@ -1403,10 +1448,39 @@ def close_errors(name, got, want, tol):
     return [] if abs(got - want) <= tol else [f"{name}: {got:.2f} against {want:.2f} (tol {tol})"]
 
 
-def tie_chord_errors(n, r_out, limit):
-    """Equal arcs tiling the ring: the outer chord 2 r sin(pi / n) is the least bed length the arc can print in."""
-    chord = 2.0 * r_out * math.sin(math.pi / n)
-    return [] if chord <= limit else [f"tie_segment: {n} equal arcs at r_out {r_out} have an outer chord {chord:.1f} over the {limit} print limit"]
+def tie_chord_errors(iid, e, limit):
+    """T-133: per arc, from the probe record. The arcs are not equal (three shapes, bridge arcs among them): the least bed the arc prints in is its own print_bbox,
+    and both plan sides must fit the build volume."""
+    pb = e.get("print_bbox")
+    if not pb:
+        return [f"{iid}: ABSENT FEATURE print_bbox"]
+    side = sorted(pb[:2], reverse=True)
+    return [] if side[0] <= limit else [f"{iid}: print bed {side[0]:.1f} x {side[1]:.1f} over the {limit} print limit"]
+
+
+def tie_lap_errors(bay, holes_by_id, d, tongue, tol=POS_TOL):
+    """T-133: half-lap joints of one bay, per arc from the probe holes. Each joint is a pair of vertical holes of diameter d, coaxial, one in each of two
+    neighbouring arcs, whose centres sit `tongue` apart in z (upper tongue over lower) and which are `tongue` long. The bay has len(bay) - 1 joints; the
+    holes with no partner in the bay (the wing-tongue bolts) sit on the first and last arc only."""
+    hs = {i: [h for h in holes_by_id.get(i, []) if abs(h["d"] - d) <= D_TOL and abs(h["axis"][2]) > 0.99] for i in bay}
+    e, matched = [], {i: set() for i in bay}
+    for k in range(len(bay) - 1):
+        a, b = bay[k], bay[k + 1]
+        pairs = [(m, n) for m, h in enumerate(hs[a]) for n, g in enumerate(hs[b]) if math.dist(h["c"][:2], g["c"][:2]) <= tol]
+        if not pairs:
+            e.append(f"{a}|{b}: no coaxial lap hole")
+            continue
+        for m, n in pairs:
+            matched[a].add(m)
+            matched[b].add(n)
+            h, g = hs[a][m], hs[b][n]
+            if abs(abs(h["c"][2] - g["c"][2]) - tongue) > tol or abs(h["len"] - tongue) > tol or abs(g["len"] - tongue) > tol:
+                e.append(f"{a}|{b}: lap holes at z {h['c'][2]:.2f} / {g['c'][2]:.2f}, lengths {h['len']} / {g['len']}: not a half-lap of tongue {tongue}")
+    for k, i in enumerate(bay):
+        free = [h for m, h in enumerate(hs[i]) if m not in matched[i]]
+        if free and k not in (0, len(bay) - 1):
+            e.append(f"{i}: {len(free)} lap hole(s) with no partner on a middle arc")
+    return e
 
 
 def socket_fit_errors(bore, od, lo=0.1, hi=0.8):
@@ -1466,7 +1540,7 @@ def test_R2_blocks_sit_on_their_rails_with_end_margin_at_every_pose(x):
         assert inst.get(rl), f"{rl}: MISSING probe entry"
         zc, tb = _bracket_datum(inst, br, "block_zc"), _bracket_datum(inst, br, "block_t")
         rb, rt = inst[rl]["bbox"], _bracket_datum(inst, rl, "rail_t")
-        errs += block_margin_errors(f"{br} on {rl}", zc, length, rb[2], rb[5], POSE_DZ)
+        errs += block_margin_errors(f"{br} on {rl}", zc, length, rb[2], rb[5], pose_dz(p))
         errs += close_errors(f"{br}: block t against {rl} t", tb, rt, POS_TOL)
     fail_first(errs)
 
@@ -1498,7 +1572,7 @@ def test_R4_block_positions_follow_the_ring_offsets(x):
 
 @H.label("invariant", 4)
 def test_control_block_margin_stroke_and_position_fire():
-    offs = POSE_DZ
+    offs = POSE_DZ_Q
     assert block_margin_errors("b", 1695.1, 61.4, 660.39, 1860.39, offs) == []
     assert block_margin_errors("b", 1695.1, 61.4, 660.39, 1820.0, offs)                    # rail 40 short: top_stop block end past the rail
     assert block_margin_errors("b", 1695.1, 61.4, 1200.0, 1860.39, offs)                    # block bottom 1164 below a rail bottom at 1200 at capture_end
@@ -1506,21 +1580,72 @@ def test_control_block_margin_stroke_and_position_fire():
     assert stroke_capture_errors("b", 1695.1, 61.4, 1860.39, 1194.39, 10.0, 500, 625)      # anchor 40 higher: capture room 460
     assert stroke_capture_errors("b", 1695.1, 61.4, 1800.0, 1154.39, 10.0, 500, 625)       # rail 60 short: stroke room 574
     assert close_errors("c", 1695.1, 1694.9, 0.3) == [] and close_errors("c", 1695.1, 1696.0, 0.3)
-    assert all(abs(POSE_DZ[ps] - (quinn(ps)["ring"]["bbox"][2] - quinn("start")["ring"]["bbox"][2])) < 1e-3 for ps in POSES)      # offsets read from Quinn's ring
+    assert all(abs(POSE_DZ_Q[ps] - (quinn(ps)["ring"]["bbox"][2] - quinn("start")["ring"]["bbox"][2])) < 1e-3 for ps in POSES)      # offsets read from Quinn's ring
+    pz = pose_dz(_load_layered())                                                                                              # T-130: park and top_stop follow params, no frozen 5.16
+    assert pz["park"] == pytest.approx(125.0 + park_dz(_load_layered())) and pz["top_stop"] == pytest.approx(130.0 + park_dz(_load_layered()))
+    assert pz["load"] == 125.0 and pz["start"] == 0.0 and pz["capture_end"] == -500.0
 
 
 @H.label("discriminator", 8)
-def test_T2_tie_segment_outer_chord_fits_the_print_volume():
-    p = _load_layered()
-    assert len(TIE_IDS) == 9 == K("frame_upper.tie_segments", p), "params tie_segments must be 9 printed arcs (round 3, DN 63 (a)), each outer chord <= 300"
-    fail_first(tie_chord_errors(K("frame_upper.tie_segments", p), K("frame_upper.tie_plate_r_out", p), N("printed.envelope_max", p)))
+def test_T2_tie_arc_chord_fits_the_print_volume_per_arc():
+    """T-133 (DN 63 (i)): the nine arcs are no longer equal; each arc's own print bed must fit (arcs 2, 5, 8 are bridge arcs)."""
+    p, inst = _load_layered(), _probe_inst()
+    assert len(TIE_IDS) == 9 == K("frame_upper.tie_segments", p), "params tie_segments must be 9 printed arcs (round 3, DN 63 (a)), 3 per bay"
+    errs = []
+    for i in TIE_IDS:
+        assert inst.get(i), f"{i}: MISSING probe entry"
+        errs += tie_chord_errors(i, inst[i], N("printed.envelope_max", p))
+    fail_first(errs)
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("bay", range(3))
+def test_T2b_tie_bay_laps_join_the_arcs_with_half_lap_bolts(bay):
+    """T-133: lap holes per arc from the probe: two coaxial half-lap joints per bay (arc 1-2, arc 2-3); the wing-tongue bolts sit on the outer arcs only."""
+    p, inst = _load_layered(), _probe_inst()
+    lap = K("frame_upper.tie_lap", p)
+    ids = TIE_BAYS[bay]
+    assert all(inst.get(i) for i in ids), f"{ids}: MISSING probe entry"
+    fail_first(tie_lap_errors(ids, {i: inst[i].get("holes", []) for i in ids}, lap[2], lap[1]))
+
+
+@H.label("discriminator", 8)
+def test_T2c_bridge_arcs_are_the_middle_arc_of_each_bay_and_clear_the_motors_and_hood():
+    """T-133 (DN 63 (i), B1 (ii)): arcs 2, 5, 8 are the bridge arcs; each holds BRIDGE_CLEAR (10.0) to the Quinn motors and hood at the five poses.
+    The probe poses are load, start, capture_end, park, top_stop only: the review close found its worst gap at dz -210, between them (see the suite report)."""
+    inst = _probe_inst()
+    assert TIE_BRIDGE_IDS == [b[1] for b in TIE_BAYS]
+    errs = []
+    for i in TIE_BRIDGE_IDS:
+        assert inst.get(i), f"{i}: MISSING probe entry"
+        md = inst[i].get("min_dist", {})
+        for t in BRIDGE_NEAR:
+            for x in (X if "{x}" in t else [None]):
+                o = t.format(x=x)
+                if o not in md:
+                    continue            # Quinn solid beyond the probe's NEAR window: farther than the limit
+                d = md[o]
+                worst = min(POSES, key=lambda ps: d[ps])
+                if d[worst] < BRIDGE_CLEAR:
+                    errs.append(f"{i}|{o}: {d[worst]:.2f} < {BRIDGE_CLEAR} at {worst}")
+        assert any(o.startswith(("hood_23c", "motor")) for o in md), f"{i}: ABSENT FEATURE no motor or hood distance in the probe record"
+    fail_first(errs)
 
 
 @H.label("invariant", 4)
-def test_control_tie_chord_nine_arcs_pass_six_arcs_fire():
-    assert tie_chord_errors(9, 347.0, 300) == []                  # 2 x 347 x sin 20 deg = 237.4
-    assert tie_chord_errors(6, 347.0, 300)                       # 347.0
-    assert tie_chord_errors(6, 290.0, 300) == []                  # the inner radius alone would pass (the outer edge is the bed length)
+def test_control_tie_arc_chord_and_lap_planted_bad_fire():
+    ok = {"print_bbox": [210.6, 152.9, 12.0]}
+    assert tie_chord_errors("a", ok, 300) == []
+    assert tie_chord_errors("a", {"print_bbox": [310.0, 70.0, 12.0]}, 300)         # one over-long arc fires
+    assert tie_chord_errors("a", {}, 300)                                           # no record reads absent
+    assert tie_chord_errors("a", {"print_bbox": [347.0 * 2 * math.sin(math.pi / 6), 100.0, 12.0]}, 300)   # a six-arc ring: 347.0
+    bay = ["u", "v", "w"]
+    hole = lambda x, y, z: {"d": 5.5, "c": [x, y, z], "axis": [0.0, 0.0, 1.0], "len": 6.0}
+    good = {"u": [hole(0, 0, 1.0), hole(9, 9, 5.0)], "v": [hole(0, 0, 7.0), hole(50, 0, 1.0)], "w": [hole(50, 0, 7.0), hole(99, 9, 1.0)]}
+    assert tie_lap_errors(bay, good, 5.5, 6.0) == []
+    assert tie_lap_errors(bay, dict(good, w=[hole(60, 0, 7.0)]), 5.5, 6.0)          # arc 2-3 joint off 10 mm: no coaxial hole
+    assert tie_lap_errors(bay, dict(good, v=[hole(0, 0, 7.0), hole(50, 0, 1.0), hole(20, 20, 1.0)]), 5.5, 6.0)   # stray hole on the middle arc
+    assert tie_lap_errors(bay, dict(good, v=[hole(0, 0, 1.0), hole(50, 0, 1.0)]), 5.5, 6.0)                      # both tongues at one z: not a half-lap
 
 
 @H.label("discriminator", 8)
@@ -1622,3 +1747,127 @@ def test_control_near_wall_zone_takes_the_built_column_wall_and_clears_the_slot(
     # descent_arm column a is column a, theta 150, t on the + side (data fault corrected in quinn(), T-123)
     cb = quinn("start")["descent_arm"]["col_box"]
     assert cb["col"] == "a" and cb["theta"] == 150 and min(cb["t"]) > 0
+
+
+# ================================================================== Step 8.6.5 (T-130 onward): Design Note 63 (i) parts and the print-plan cap
+PRINT_TIME = ROOT / "results" / "step8_print_time.json"
+PRINT_CAP_H = 300.0       # machine hours, Design Note 63 (g)
+
+
+def cleat_through_errors(name, col_holes, d, count, pitch, half=30.0):
+    """T-134: the cleat bolts go through the whole column: on one axis at one (s, z) the probe shows bore spans (two walls with the void between, or one span
+    where the bolt runs through a rib); together they must reach both faces, |t| >= half - 1. `count` such axes, and the z levels include a pair `pitch` apart."""
+    axes = {}
+    for h in col_holes:
+        if abs(h["d"] - d) <= D_TOL:
+            axes.setdefault((round(h["s"], 1), round(h["c"][2], 1)), []).append((h["t"] - h["len"] / 2.0, h["t"] + h["len"] / 2.0))
+    e = []
+    if len(axes) != count:
+        e.append(f"{name}: {len(axes)} bolt axes of d {d} in the cleat zone against {count}")
+    for (s_, z_), ts in axes.items():
+        if min(a for a, _ in ts) > -half + 1.0 or max(b for _, b in ts) < half - 1.0:
+            e.append(f"{name}: bolt at s {s_}, z {z_} bored over t {min(a for a, _ in ts):.1f} to {max(b for _, b in ts):.1f} only, not through the column (faces at +-{half})")
+    zs = sorted({z for _, z in axes})
+    if not any(abs((b - a) - pitch) <= POS_TOL for a in zs for b in zs if b > a):
+        e.append(f"{name}: no bolt pair at z pitch {pitch} (levels {zs})")
+    return e
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("x", X)
+def test_B3_cleat_block_four_m8_bolts_through_the_column_at_40_pitch(x):
+    """T-134 (DN 63 (i), B3): a 60 mm steel cleat block on the arm plate, 4 M8 through-bolts at z pitch 40, through the column. Red until the block is built."""
+    p, inst = _load_layered(), _probe_inst()
+    bolts = N("descent.cleat_bolts", p)
+    assert bolts[0] == CLEAT_BLOCK_BOLTS, f"ABSENT FEATURE: descent.cleat_bolts count {bolts[0]} against {CLEAT_BLOCK_BOLTS} through-bolts (DN 63 (i))"
+    blocks = [i for i in inst if i.startswith("cleat_block") and i.endswith(f"_{x}")]
+    assert blocks, f"ABSENT FEATURE: no cleat_block_{x} instance in the probe (DN 63 (i), B3: steel cleat block on the arm plate)"
+    errs = []
+    for i in blocks:
+        e = inst[i]
+        if e.get("material") != "steel":
+            errs.append(f"{i}: material {e.get('material')!r} against steel")
+        h = e["bbox"][5] - e["bbox"][2]
+        if abs(h - CLEAT_BLOCK_H) > ENV_TOL:
+            errs.append(f"{i}: height {h:.2f} against {CLEAT_BLOCK_H}")
+        mine = [g for g in e.get("holes", []) if abs(g["d"] - bolts[1]) <= D_TOL]
+        if len(mine) != CLEAT_BLOCK_BOLTS:
+            errs.append(f"{i}: {len(mine)} holes of d {bolts[1]} against {CLEAT_BLOCK_BOLTS}")
+        errs += coaxial_errors(i, mine, inst[f"column_{x}"].get("holes", []), bolts[1])
+    zone = quinn("start")[qd("descent_arm", x)]
+    cb, zb = zone["col_box"], zone["bbox"]
+    th = math.radians(cb["theta"])
+    s0, s1 = sorted(cb["s"])
+    ch = []
+    for g in inst[f"column_{x}"].get("holes", []):         # column frame (s, t); bolts lie along t, so their axis has no z part
+        cx, cy, cz = g["c"]
+        s_, t_ = cx * math.cos(th) + cy * math.sin(th), -cx * math.sin(th) + cy * math.cos(th)
+        if abs(g["axis"][2]) < 0.5 and s0 - ZONE_GROW <= s_ <= s1 + ride_dr(p) + ZONE_GROW and zb[2] - CLEAT_BLOCK_H / 2 <= cz <= zb[5] + CLEAT_BLOCK_H / 2:
+            ch.append(dict(g, s=s_, t=t_))
+    errs += cleat_through_errors(f"column_{x}", ch, bolts[1], CLEAT_BLOCK_BOLTS, CLEAT_BLOCK_PITCH, K("profile.width", p) / 2.0)
+    fail_first(errs)
+
+
+@H.label("discriminator", 8)
+def test_B3_cleat_joint_rating_with_the_block_reaches_sf_min():
+    """T-134: results/step8_ratings.json descent_cleat_joint is computed for the block (named in its basis) and its capacity is at least sf_min (2.0) x the load.
+    W9 judges the same entry against params; this adds the block. Red until the block is rated."""
+    r = json.loads(H.require(RATINGS).read_text(encoding="utf-8")).get("descent_cleat_joint")
+    assert r, "rating descent_cleat_joint: MISSING entry"
+    sf = N("rating.sf_min")
+    errs = [] if r["capacity"] >= sf * r["load"] else [f"descent_cleat_joint: capacity {r['capacity']} against {sf} x {r['load']} = {sf * r['load']:.1f} (SF {r['capacity'] / r['load']:.3f})"]
+    if not re.search(r"cleat block", str(r.get("basis", "")), re.I):
+        errs.append("descent_cleat_joint: basis does not name the cleat block (DN 63 (i), B3)")
+    fail_first(errs)
+
+
+@H.label("invariant", 4)
+def test_control_cleat_through_bolts_planted_bad_fire():
+    bolt = lambda s_, z_, t_: {"d": 9.0, "s": s_, "t": t_, "len": 12.0, "c": [0, 0, z_]}
+    good = [bolt(s_, z_, t_) for s_ in (290.0, 330.0) for z_ in (1100.0, 1140.0) for t_ in (-24.0, 24.0)]
+    assert cleat_through_errors("c", good, 9.0, 4, 40.0) == []
+    assert cleat_through_errors("c", [b for b in good if not (b["t"] < 0 and b["s"] == 330.0)], 9.0, 4, 40.0)       # one bolt bored on one wall only
+    assert cleat_through_errors("c", good[:4], 9.0, 4, 40.0)                                                         # two bolts only
+    assert cleat_through_errors("c", [dict(b, c=[0, 0, b["c"][2] + (10.0 if b["c"][2] > 1100.0 else 0.0)]) for b in good], 9.0, 4, 40.0)   # pitch 50
+
+
+@H.label("discriminator", 8)
+def test_B4_t_joints_are_bought_hardware_and_absent_from_the_print_plan():
+    """T-132 (DN 63 (i)): the two T joints are stock 8020 joining hardware: build material bought, no print flag, no print-plan group and no print-geometry entry."""
+    row = BY_ID["t_joint"]
+    assert not row.get("printed") and row.get("bought"), "suite row t_joint must be a bought row (T-132)"
+    inst = _probe_inst()
+    errs = []
+    for i in row["inst"]:
+        e = inst.get(i)
+        assert e, f"{i}: MISSING probe entry"
+        if e.get("material") != "bought":
+            errs.append(f"{i}: build material {e.get('material')!r} against 'bought' (printed Qmod bracket still in the build)")
+        if e.get("print_bbox"):
+            errs.append(f"{i}: carries a print_bbox")
+    plan = json.loads(H.require(PRINT_TIME).read_text(encoding="utf-8"))
+    errs += ["print plan results/step8_print_time.json still has a t_joint group"] if "t_joint" in plan.get("groups", {}) else []
+    geom = json.loads(H.require(ROOT / "results" / "step8_print_geom.json").read_text(encoding="utf-8"))
+    errs += [f"print geometry results/step8_print_geom.json still has {i}" for i in row["inst"] if i in geom]
+    fail_first(errs)
+
+
+def print_plan_errors(plan, cap):
+    """T-135: the stated total equals the sum of the group hours (so a stale total cannot pass) and stays within the cap."""
+    s = sum(g["machine_h"] for g in plan["groups"].values())
+    e = [f"print plan total_machine_h {plan['total_machine_h']} does not equal the group sum {s:.1f}"] if abs(plan["total_machine_h"] - s) > 0.5 else []
+    return e + ([f"print plan {plan['total_machine_h']} h over the {cap} h cap (DN 63 (g))"] if plan["total_machine_h"] > cap else [])
+
+
+@H.label("discriminator", 8)
+def test_B5_print_plan_total_within_the_300_hour_cap():
+    """T-135 (DN 63 (g)): total machine hours of results/step8_print_time.json at most 300. Red while the plan is over the cap (design pending: 325.2 h at 8.6.4)."""
+    fail_first(print_plan_errors(json.loads(H.require(PRINT_TIME).read_text(encoding="utf-8")), PRINT_CAP_H))
+
+
+@H.label("invariant", 4)
+def test_control_print_plan_cap_and_stale_total_fire():
+    plan = {"total_machine_h": 30.0, "groups": {"a": {"machine_h": 10.0}, "b": {"machine_h": 20.0}}}
+    assert print_plan_errors(plan, 300) == []
+    assert print_plan_errors(dict(plan, total_machine_h=325.2, groups={"a": {"machine_h": 325.2}}), 300)      # over the cap
+    assert print_plan_errors(dict(plan, total_machine_h=20.0), 300)                                           # a stale total

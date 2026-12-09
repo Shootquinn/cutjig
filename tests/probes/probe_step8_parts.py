@@ -186,8 +186,12 @@ def main():
     # pose offsets: built parts whose record says "moves" ride with Quinn's moving group (ring, carriages, brackets, stabilizer, links)
     dz_ring = {ps: quinn[ps]["ring"]["bbox"][2] - quinn["start"]["ring"]["bbox"][2] for ps in POSES}
     for ps in POSES:
-        assert abs(dz_ring[ps] - C.POSE_DZ[ps]) < 1e-6, ("pose offset", ps, dz_ring[ps])
-    bdz = {iid: (dz_ring if meta[owner[iid]].get("moves") else {ps: 0.0 for ps in POSES}) for iid in shapes}
+        assert abs(dz_ring[ps] - C.POSE_DZ[ps]) < 1e-6, ("pose offset", ps, dz_ring[ps])      # Quinn's ring offsets (MEASURED), asserted as before
+    # T-130 (Step 8.6.5): the BUILT moving group rides park_dz above Quinn's solids at park and top_stop (125 + park_dz, 130 + park_dz; DN 63 (h)), read from params.
+    # Built-to-built gaps are unchanged (all moving parts shift together); built-to-Quinn gaps use qdz (Quinn's own offsets) against these.
+    pdz = L.park_dz(p)
+    built_dz = {ps: dz_ring[ps] + (pdz if ps in ("park", "top_stop") else 0.0) for ps in POSES}
+    bdz = {iid: (built_dz if meta[owner[iid]].get("moves") else {ps: 0.0 for ps in POSES}) for iid in shapes}
     inst = {}
     for iid, sh in shapes.items():
         pid = owner[iid]
@@ -511,7 +515,7 @@ def main():
                 inst[iid]["datums"] = {"height": round(shapes[iid].BoundBox.ZLength, 4)}
     data = {"sentinel": "PROBE_OK", "run_started_epoch": t0, "freecad_version": ".".join(App.Version()[:3]), "instances": inst,
             "notes": ["Quinn ids: exact distance to the Quinn solid (jig3d_start.step, moving solids translated per pose) when the box gap is under %.0f, else the box gap (a lower bound)" % EXACT,
-                       "built parts with moves=True ride the lift (offsets %s)" % C.POSE_DZ]}
+                       "built parts with moves=True ride the lift (offsets %s; park and top_stop include park_dz, T-130)" % built_dz]}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, indent=1), encoding="utf-8")
     print("PROBE_OK %d instances %.1f s" % (len(inst), time.time() - t0), flush=True)

@@ -23,7 +23,8 @@ MU_GRIP = 0.25               # mu_k,min (cone.alpha source)
 STEEL_YIELD = 235.0          # MPa, ASSUMED S235 for the column tube, flats, plates and pads
 WELD_TAU = 94.0              # MPa, ASSUMED fillet-weld throat allowable 0.4 x 235
 AL6061_YIELD = 240.0         # MPa, ASSUMED 6061-T6 (ring.material_grade)
-M8_AS, M8_AD, M4_AS = 36.6, 50.3, 8.78   # mm2 tensile-stress and shank areas (ISO 898-1)
+M8_AS, M8_AD, M4_AS = 36.6, 50.3, 8.78
+BLOCK_T0_, BLOCK_T1_ = 30.0, 62.5   # cleat block |t| from the column side face to the outboard face (lift_stack.BLOCK_T0, BLOCK_T1)   # mm2 tensile-stress and shank areas (ISO 898-1)
 BOLT88_FY = 640.0            # MPa, 8.8 yield (ISO 898-1)
 HGH15_M = {"MR": 120.0, "MP": 100.0, "MY": 100.0}   # N m static moment ratings HGH15CA, ASSUMED: confirm on the HIWIN catalogue at the 8.6 gate
 
@@ -54,34 +55,53 @@ def ratings_86(p, g, out):
     el = {"arm bar bending at s 240 (40 x 20, lever %.1f, S235 ASSUMED %.0f MPa)" % (lev, STEEL_YIELD): STEEL_YIELD * z_arm / lev,
           "post 40 x 15 compression": STEEL_YIELD * 600.0, "pad 40 x 15 bearing on the post": STEEL_YIELD * 600.0}
     _put(out, "descent_pad_post_arm", N5, "N", el, "N5 on one pad at s %.2f, t %.2f; one plate, no weld" % (pad_s, pad_t), "R2-10, R2-16a, R2-16d")
-    # ---- cleat: 2 x M8 10.9 (D9) along t through the column ribs at s 286.5 / 316.5, same z; block 20 thick (Step 8.6.4)
+    # ---- cleat (Step 8.6.5, B3, Design Note 63 (i)): 60 tall steel cleat block on the arm plate, 4 x M8 10.9 (D9) along t through the hollow 30-6060, 2 x 2 pattern
+    # (s 286.5 / 316.5, z pitch 40). The arm plate tongue sits in the block pocket; N5 reaches the block by bearing on the pocket faces, the block reaches the column by the 4 bolts.
     AS_C, FY_C, D_C = 36.6, 900.0, g("descent.cleat_bolts")[2]                  # ISO 898-1 class 10.9 yield 900 MPa, M8 stress area 36.6
     mc = g("descent.cleat_moment")
-    bs = g("descent.cleat_bolt_s")
-    pitch = abs(bs[1] - bs[0])
-    s_mid = sum(bs) / 2.0
-    m_t = N5 * (s_mid - pad_s) / 1000.0                           # in the s-z plane: vertical force offset in s from the bolt pair
-    m_s = N5 * (pad_t - 30.0) / 1000.0                            # about s: prying on the lower block edge, lever 10 to the bolt axis
-    v = math.hypot(N5 / 2.0, m_t * 1000.0 / pitch)                # worst bolt shear: direct + couple on the 20 pitch
-    tt = m_s * 1000.0 / 10.0 / 2.0                                # tension per bolt
+    bs, bz = g("descent.cleat_bolt_s"), g("descent.cleat_bolt_z")
+    ch, pw, pdp, s_blk, keeper = g("descent.cleat_block")
+    sc, zc_ = sum(bs) / len(bs), sum(bz) / len(bz)
+    rel = [(s_ - sc, z_ - zc_) for s_, z_ in zip(bs, bz)]                       # bolt group about its centroid in the s-z plane
+    sr2 = sum(a * a + b * b for a, b in rel)
+    m_t = N5 * (sc - pad_s)                                                       # N mm about t: N5 at the pad s, group centre at sc
+    m_s = N5 * (pad_t - 30.0)                                                     # N mm about s: prying about the lower block edge, lever from the column face to the pad
+    v_i = []
+    for a, b in rel:                                                              # force on a bolt: direct N5 / n in z + rigid rotation (F = M r / sum r2, perpendicular to r)
+        fs_ = -m_t * b / sr2
+        fz_ = N5 / len(rel) + m_t * a / sr2
+        v_i.append(math.hypot(fs_, fz_))
+    v = max(v_i)
+    lev = [(z_ - (zc_ - ch / 2.0)) for z_ in bz]                                  # block centred on the bolt group                                  # lever of each bolt above the pivot
+    k_t = m_s / sum(l_ * l_ for l_ in lev)                                        # N per mm of lever (rigid block rotating about the lower edge)
+    tt = max(k_t * l_ for l_ in lev)                                              # worst bolt tension (upper row)
     def util(k):
         return math.hypot(k * v / (0.6 * FY_C * AS_C), k * tt / (0.9 * FY_C * AS_C))
     k_b = 1.0 / util(1.0)
-    k_brg = (20.0 * D_C * STEEL_YIELD * 1.5) / v        # bearing in the 20 plate (S235 x 1.5)
-    k_slip = 2 * 0.2 * 0.7 * 0.9 * FY_C * AS_C / (2 * v)                         # friction grip 0.7 proof, mu 0.2 ASSUMED, resisting shear couple
+    k_brg = ((BLOCK_T1_ - BLOCK_T0_) * D_C * STEEL_YIELD * 1.5) / v               # bearing in the 32.5 thick block (S235 x 1.5)
     # the 30-6060 is hollow (MEASURED slice, Step 8.6.4 close): the bolt bears on the near and the far 2.26 mm skin only; no spacer tube fits (section scan: no cylinder of
     # OD 2 or more lies along t between the skins at any s), so there is no sleeve to carry the clamp load or the bearing
     SKIN, AL_BRG = 2.26, 1.5 * AL_YIELD
     k_skin = (2.0 * SKIN * D_C * AL_BRG) / v
+    k_pull = math.pi * 16.0 * SKIN * 0.6 * AL_YIELD / tt                          # D16 washer pull-through on the far skin, shear 0.6 x 110
+    # pocket bearing: the tongue (cantilever from the pocket mouth) reacts N5 as a couple on the pocket faces over the block s length
+    s_mouth, s_out = s_blk, g("frame_upper.radius") + 19.0
+    f2 = N5 * (s_mouth - pad_s) / (s_out - s_mouth)                               # downward force on the tongue top at the outer end
+    f1 = N5 + f2                                                                  # upward force on the tongue underside at the mouth
+    a_pk = 0.2 * (s_out - s_mouth) * pdp                                          # contact band 0.2 of the block length x pocket depth (ASSUMED)
+    k_pocket = a_pk * STEEL_YIELD * 1.5 / f1
     el = {"M8 10.9 shear + tension interaction (worst bolt V %.0f N, T %.0f N)" % (v, tt): k_b * N5,
-          "plate bearing 20 x D%.0f (worst bolt)" % D_C: k_brg * N5,
-          "bolt bearing on the two 2.26 mm skins of the hollow 30-6060 (2 x 2.26 x D%.0f x %.0f MPa = %.0f N against the worst bolt %.0f N)" % (D_C, AL_BRG, 2.0 * SKIN * D_C * AL_BRG, v): k_skin * N5}
-    k = min(k_b, k_brg, k_skin)
+          "block bearing %.1f x D%.0f (worst bolt)" % (BLOCK_T1_ - BLOCK_T0_, D_C): k_brg * N5,
+          "bolt bearing on the two 2.26 mm skins of the hollow 30-6060 (2 x 2.26 x D%.0f x %.0f MPa = %.0f N against the worst bolt %.0f N)" % (D_C, AL_BRG, 2.0 * SKIN * D_C * AL_BRG, v): k_skin * N5,
+          "D16 washer pull-through on the far 2.26 mm skin (worst bolt tension %.0f N)" % tt: k_pull * N5,
+          "arm tongue bearing on the pocket faces (%.0f N at the mouth, band %.1f x %.1f)" % (f1, 0.2 * (s_out - s_mouth), pdp): k_pocket * N5}
+    k = min(k_b, k_brg, k_skin, k_pull, k_pocket)
     out["descent_cleat_joint"] = {"load": mc, "capacity": round(mc * k, 1), "unit": "N m", "sf": round(k, 3),
-                                  "basis": "N5 on the pad: %.1f N m in the s-z plane (bolt pair on pitch %.0f in s: couple %.0f N in z) and %.1f N m out of plane; worst bolt shear %.0f N "
-                                           "(direct %.0f), tension %.0f N (pivot on the lower block edge, lever 10); M8 10.9 As %.1f mm2; governing: %s; elements (N): %s; friction "
-                                           "grip alone (mu 0.2 ASSUMED, 0.7 proof) reaches %.0f percent of the shear" % (m_t, pitch, m_t * 1000.0 / pitch, m_s, v, N5 / 2.0, tt, AS_C,
-                                           min(el, key=el.get), {a: round(b, 0) for a, b in el.items()}, 100.0 * k_slip),
+                                  "basis": "cleat block (60 tall steel, 4 x M8 10.9 through the hollow 30-6060, 2 x 2 pattern at s %s, z pitch %.0f): N5 on the pad: %.1f N m in the s-z plane "
+                                           "(bolt group rotation, sum r2 %.0f mm2) and %.1f N m out of plane (prying about the lower block edge, 60 tall, lever to the upper row %.0f); worst bolt shear %.0f N "
+                                           "(direct %.0f), tension %.0f N; M8 10.9 As %.1f mm2; governing: %s; elements (N): %s; friction grip alone (mu 0.2 ASSUMED) is not credited"
+                                           % (bs[:2], abs(bz[0] - bz[-1]), m_t / 1000.0, sr2, m_s / 1000.0, max(lev), v, N5 / len(rel), tt, AS_C,
+                                              min(el, key=el.get), {a: round(b, 0) for a, b in el.items()}),
                                   "closes": "R2-16a, I-7"}
     # ---- foot saddle (column_foot): ribbed socket printed on its across-bar side, N5 axial credit (Step 8.6.4)
     M = g("icd.column_foot_moment")

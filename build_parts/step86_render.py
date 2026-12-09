@@ -26,7 +26,7 @@ import step8lib as L  # noqa: E402
 R.OUT = ROOT / "docs" / "renders" / "step8.6"
 R.COL.update({"column": "#9AA5B1", "tie_ring": "#7F8C8D", "rail": "#34495E", "drill_ring": "#5DADE2", "link_pipe": "#222222", "link_socket": "#E67E22", "tower": "#58D68D", "tie_seg": "#7F8C8D", "foot_saddle": "#E67E22", "t_": "#9AA5B1", "rail_": "#34495E",
               "top_bracket": "#E67E22", "bottom_bracket": "#E67E22", "stabilizer_ring": "#48C9B0", "roller_carrier": "#1F618D",
-              "anchor": "#A569BD", "loadcell_carrier": "#7D3C98", "loadcell_seat": "#6C3483", "top_guide": "#58D68D", "descent_arm": "#CB4335",
+              "anchor": "#A569BD", "loadcell_carrier": "#7D3C98", "loadcell_seat": "#6C3483", "top_guide": "#58D68D", "descent_arm": "#CB4335", "cleat_block": "#8E44AD",
               "descent_pad": "#F1948A", "jackscrew": "#566573", "coupling_sleeve": "#AAB7B8", "liftmotor": "#F4D03F", "motor_keepout": "#FADBD8",
               "head_": "#111111", "nut_": "#555555", "lift_nut": "#B9770E", "Q carriage": "#2E4053", "Q stab_carriage": "#2E4053",
               "Q home_switch": "#D35400", "Q camera": "#7B241C"})
@@ -35,7 +35,7 @@ O = V(0, 0, 0)
 Z = V(0, 0, 1)
 PARTS = ("t_crossbar", "t_stem", "foot_saddle", "t_joint", "column", "rail", "tower", "tie_segment", "link_pipe", "link_socket", "drill_ring",
          "top_bracket", "bottom_bracket", "stabilizer_ring", "roller_carrier", "anchor_block", "loadcell_carrier", "loadcell_seat", "top_guide",
-         "descent_arm", "descent_pad", "jackscrew", "liftmotor", "motor_keepout", "stand_receiver", "collet", "holder", "washer", "wingnut",
+         "descent_arm", "cleat_block", "descent_pad", "jackscrew", "liftmotor", "motor_keepout", "stand_receiver", "collet", "holder", "washer", "wingnut",
          "fastener_heads", "fastener_heads_mov")
 LOG = []
 

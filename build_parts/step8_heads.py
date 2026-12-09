@@ -50,10 +50,13 @@ def heads(p):
     for x in "abc":
         col = f"column_{x}"
         sa = C.SIDE_ARM[x]
-        # descent arm: M10 heads in the D18 pockets of the arm (t 80 to 90), nuts on the far flank of the column behind a 2 mm washer (Step 8.6.3)
+        # cleat block: 4 x M8 ISO 4762 heads (dk 13, k 8) on the block outboard face t 62.5 to 70.5, nuts on the far flank of the column behind a washer (Step 8.6.5, B3)
         for j, (s_, z_) in enumerate(zip(g("descent.cleat_bolt_s"), [zz + D for zz in g("descent.cleat_bolt_z")])):
-            add(st, f"head_cleat_{x}_{j}", C.place(C.tcyl(sa * 80.0, sa * (80.0 + k10), s_, z_, dk10 / 2), x), [f"descent_arm_{x}", "descent_arm" if x == "a" else f"descent_arm_{x}"])
-            add(st, f"nut_cleat_{x}_{j}", C.place(C.tcyl(-sa * 32.0, -sa * (32.0 + 6.8), s_, z_, 14.4 / 2), x), [col])
+            add(st, f"head_cleat_{x}_{j}", C.place(C.tcyl(sa * 62.5, sa * (62.5 + k10), s_, z_, dk10 / 2), x), [f"cleat_block_{x}"])
+            xo, odt = g("descent.cleat_standoff")                                   # stand-off tube OD 10 x 12 from the flank, then washer D16 x 1.6 and the nut (Step 8.6.5)
+            stack = C.fuse([C.tcyl(-sa * 30.0, -sa * (30.0 + xo), s_, z_, odt / 2), C.tcyl(-sa * (30.0 + xo), -sa * (30.0 + xo + 1.6), s_, z_, 8.0),
+                            C.tcyl(-sa * (30.0 + xo + 1.6), -sa * (30.0 + xo + 1.6 + 6.8), s_, z_, 14.4 / 2)])
+            add(st, f"nut_cleat_{x}_{j}", C.place(stack, x), [col])
         dk, k = ISO4762[8]
         # guide cap: M6 heads on the cap top
         dk6, k6 = ISO4762[6]

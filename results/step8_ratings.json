@@ -61,10 +61,10 @@
  },
  "descent_cleat_joint": {
   "load": 266.7,
-  "capacity": 214.3,
+  "capacity": 602.0,
   "unit": "N m",
-  "sf": 0.803,
-  "basis": "N5 on the pad: 249.1 N m in the s-z plane (bolt pair on pitch 30 in s: couple 8303 N in z) and 113.0 N m out of plane; worst bolt shear 8355 N (direct 926), tension 5648 N (pivot on the lower block edge, lever 10); M8 10.9 As 36.6 mm2; governing: bolt bearing on the two 2.26 mm skins of the hollow 30-6060 (2 x 2.26 x D9 x 165 MPa = 6712 N against the worst bolt 8355 N); elements (N): {'M8 10.9 shear + tension interaction (worst bolt V 8355 N, T 5648 N)': 3996.0, 'plate bearing 20 x D9 (worst bolt)': 14071.0, 'bolt bearing on the two 2.26 mm skins of the hollow 30-6060 (2 x 2.26 x D9 x 165 MPa = 6712 N against the worst bolt 8355 N)': 1489.0}; friction grip alone (mu 0.2 ASSUMED, 0.7 proof) reaches 50 percent of the shear",
+  "sf": 2.257,
+  "basis": "cleat block (60 tall steel, 4 x M8 10.9 through the hollow 30-6060, 2 x 2 pattern at s [294.5, 322.5], z pitch 40): N5 on the pad: 262.1 N m in the s-z plane (bolt group rotation, sum r2 2384 mm2) and 113.0 N m out of plane (prying about the lower block edge, 60 tall, lever to the upper row 50); worst bolt shear 2974 N (direct 463), tension 1086 N; M8 10.9 As 36.6 mm2; governing: bolt bearing on the two 2.26 mm skins of the hollow 30-6060 (2 x 2.26 x D9 x 165 MPa = 6712 N against the worst bolt 2974 N); elements (N): {'M8 10.9 shear + tension interaction (worst bolt V 2974 N, T 1086 N)': 11965.0, 'block bearing 32.5 x D9 (worst bolt)': 64245.0, 'bolt bearing on the two 2.26 mm skins of the hollow 30-6060 (2 x 2.26 x D9 x 165 MPa = 6712 N against the worst bolt 2974 N)': 4182.0, 'D16 washer pull-through on the far 2.26 mm skin (worst bolt tension 1086 N)': 12791.0, 'arm tongue bearing on the pocket faces (7188 N at the mouth, band 8.4 x 17.5)': 13357.0}; friction grip alone (mu 0.2 ASSUMED) is not credited",
   "closes": "R2-16a, I-7"
  },
  "column_foot": {

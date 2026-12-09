@@ -1,6 +1,6 @@
 {
  "module": "build_parts/tie_ring.py",
- "make": "printed CF-PC arc, 9 in all (DN 63 (a), DN 62 (b))",
+ "make": "printed CF-PC, 9 in all: 6 ring arcs and 3 bridge arcs (tie_seg_2, 5, 8) outboard of the motors and hood (DN 63 (a), (i), DN 62 (b))",
  "material": "printed",
  "print_placement": {
   "tie_seg_1": [],
@@ -16,6 +16,7 @@
  "features": [
   "annulus r 290 to 347, 12 thick, z_S 1609.05 to 1621.05, 3 arcs per bay between the tower wings (|t| 80)",
   "half-lap joints 30 long (6 + 6), 1 x D5.5 per lap (M5 x 20 and nut under the lower tongue)",
+  "bridge arcs tie_seg_2, 5, 8: lap tongues, 30 wide legs |x| 75 to 105 out to a straight span 30 wide, 10.0 outboard of the hood at its highest extent (frame_upper.tie_bridge)",
   "outer arcs of each bay run an upper tongue over the wing tongue of the tower, M5 into the wing insert"
  ],
  "part": "tie_segment",
@@ -39,13 +40,13 @@
    "id": "tie_seg_2",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 113782.988,
+   "volume_mm3": 112255.793,
    "bbox": [
     -105.49,
     276.274,
     1609.05,
     105.49,
-    347.0,
+    388.33,
     1621.05
    ]
   },
@@ -81,10 +82,10 @@
    "id": "tie_seg_5",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 113782.988,
+   "volume_mm3": 112255.793,
    "bbox": [
-    -339.033,
-    -256.645,
+    -388.804,
+    -285.098,
     1609.05,
     -195.18,
     -61.787,
@@ -123,12 +124,12 @@
    "id": "tie_seg_8",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 113782.988,
+   "volume_mm3": 112255.793,
    "bbox": [
     195.18,
-    -256.645,
+    -285.098,
     1609.05,
-    339.033,
+    388.804,
     -61.787,
     1621.05
    ]

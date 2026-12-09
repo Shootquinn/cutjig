@@ -19,14 +19,13 @@ OUT = ROOT / "results" / "step8_print_time.json"
 # group: perimeters, sparse infill (gyroid), solid zone cm3 per instance, what the zone is
 PLAN = {
     "collet":         dict(walls=2, infill=0.08, zone=0.0, why="12 slit fingers: contact pressure 0.1 MPa (collet_length case); key bearing zone solid in the shell"),
-    "foot_saddle":    dict(walls=4, infill=0.20, zone=70.0, why="12 M6 washer faces (D22 x 14) and the rib roots; ratings use skin only (4 x 0.45 per face)"),
+    "foot_saddle":    dict(walls=4, infill=0.10, zone=70.0, why="12 M6 washer faces (D22 x 14) and the rib roots; ratings use skin only (4 x 0.45 per face)"),
     "tower":          dict(walls=3, infill=0.05, zone=55.0, why="collars D14 x 12 round 8 rail inserts, 4 cap inserts, the 2 rod nut pockets, 2 T-nut bolts"),
     "tie_seg":        dict(walls=3, infill=0.05, zone=25.0, why="two half-laps 30 x 57 x 6 at 100 percent (M5 bearing in the 6 mm tongue)"),
-    "holder":         dict(walls=3, infill=0.08, zone=0.0, why="cone and thread surfaces in the shell"),
+    "holder":         dict(walls=3, infill=0.05, zone=0.0, why="cone and thread surfaces in the shell"),
     "stand_receiver": dict(walls=3, infill=0.10, zone=0.0, why="N5 path stand_path_n5 SF 3.78 is arithmetic on the shell area (not on infill)"),
     "wingnut":        dict(walls=3, infill=0.10, zone=0.0, why="thread and wings in the shell"),
-    "link_socket":    dict(walls=3, infill=0.10, zone=12.0, why="insert collars (4 x D14 x 12) and the bore walls"),
-    "t_joint":        dict(walls=3, infill=0.10, zone=70.0, why="12 M6 washer faces on the legs"),
+    "link_socket":    dict(walls=3, infill=0.05, zone=12.0, why="insert collars (4 x D14 x 12) and the bore walls"),
     "bottom_bracket": dict(walls=3, infill=0.15, zone=20.0, why="8 insert collars in the arm, flange pull-through plate zone"),
     "top_bracket":    dict(walls=3, infill=0.15, zone=25.0, why="4 insert collars, flange bolt zone"),
 }
@@ -38,7 +37,7 @@ PLAN = {
 # link sockets and tie arcs print native or flat with no measured overhang (0); the bracket gussets and arm are in the layer plane (print_orientation text).
 SUPPORT_FILL = 0.10
 BRIM_CM3 = 2.0
-SUPPORT_AREAS = {"foot_saddle_a": (71.06, 184.87, 5.0), "foot_saddle_b": (71.06, 184.87, 5.0), "foot_saddle_c": (232.65, 21.73, 5.0), "t_joint": (74.91, 11.61, 3.0),
+SUPPORT_AREAS = {"foot_saddle_a": (71.06, 184.87, 5.0), "foot_saddle_b": (71.06, 184.87, 5.0), "foot_saddle_c": (232.65, 21.73, 5.0),
                  "stand_receiver": (52.58, 115.97, 4.0), "tower": (35.36, 40.10, 2.0), "wingnut": (157.22, 147.23, 3.0)}
 
 
