@@ -238,6 +238,7 @@ Rulings in force, one line each. Number in brackets is the archive Design Note. 
 - [63 (e)] Joints use the printed 8020-14089 Qmod bracket (docs/reference/8020_bracket_v2_good.step) or stock 8020 brackets in place of milled blocks wherever possible; each machined part kept only with its reason. Source: research/sean/notes/2026-12-08_quinn_meeting.md.
 - [63 (f), Sean 2026-12-08] 8.6.1 close (research/sean/cr_scratch/step8.6.1_engineer_close.md): T frame crossbar 952, stem 644, whole; column foot on a printed saddle rated SF 2.40 with the N5 axial credit (1.93 moment only; the moment exists only under N5); PVC ring links two 3/4 in Sch 40 pipes per position (SF 3.07); foot moment 285.7 N m and cleat moment 266.7 N m at R 311.
 - [63 (g), Sean 2026-12-08] One CF-PC printer for the build. Print budget about 300 machine hours including collets, which leaves time in the month for reprints.
+- [63 (h), Sean 2026-12-08] Upper park raised 5.16 mm: park_z 947.84 to 953.00 (z_A), equal to the class 2 start (stop.start_z max 953); capture_end 322.84 and capture 500 unchanged; stroke 625 to 630.16; bore feed 30 to 24.84. Clears P10 (D-3). Quinn may veto; Sean handles it then.
 - [N3, 60 (d)] No literature review for detailed design.
 - [compaction] Batch 7: B7-2 stiffness closed, one block; B7-3 ASSEMBLY.md is the ICD authority, test_P10 rewritten to read it; B7-5 "segments". Batch 8: B8-1, B8-2 fixed on Quinn's side; B8-3 `icd.mass_target` retired.
 
