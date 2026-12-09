@@ -1,0 +1,857 @@
+[
+ {
+  "row": "Y-01",
+  "grade": "WRONG LOCATION",
+  "note": "LLM-PLM 2.8 does not state the four-field leaf rule; params.yaml header lines 1-2 do."
+ },
+ {
+  "row": "Y-02",
+  "grade": "WRONG LOCATION",
+  "note": "DN 58 K-2 is the material_grade rename; no status-count text."
+ },
+ {
+  "row": "Y-03",
+  "grade": "DIFFERS",
+  "note": "LLM-PLM 2.8 has no expr rule; leaves with expr now 43, plan says 42."
+ },
+ {
+  "row": "Y-04",
+  "grade": "DIFFERS",
+  "note": "LLM-PLM 2.8 does not say a DERIVED leaf carries its expression; ratchet now 163 (stop.rated_load gained an expr), plan says 164."
+ },
+ {
+  "row": "Y-05",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "Y-06",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "Y-07",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "Y-08",
+  "grade": "UNVERIFIED",
+  "note": "Cites a standard or vendor sheet not on disk; the repo-side parts of the row check out."
+ },
+ {
+  "row": "Y-09",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "Y-10",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "Y-11",
+  "grade": "INFERENCE",
+  "note": "Detail 8.75 P-1 0.1 % rule compares FCStd to the JSON records; a rebuild-against-records reading is the plan's inference."
+ },
+ {
+  "row": "Y-12",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "Y-13",
+  "grade": "DIFFERS",
+  "note": "Evidence says 14 pytest ids; 10 named tests found, 12 collected."
+ },
+ {
+  "row": "G-01",
+  "grade": "WRONG LOCATION",
+  "note": "\"33 parts\" is Detail 8.75 P-1; \"34 designs\" is Manager open P-1b. Counts 34 JSON, 34 STEP, 266 instances agree."
+ },
+ {
+  "row": "G-02",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-03",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-04",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-05",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-06",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-07",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-08",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-09",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-10",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-11",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-12",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-13",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-14",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-15",
+  "grade": "UNVERIFIED",
+  "note": "Cites a standard or vendor sheet not on disk; the repo-side parts of the row check out."
+ },
+ {
+  "row": "G-16",
+  "grade": "WRONG LOCATION",
+  "note": "Nine arcs and half-laps are in params frame_upper.tie_form, tie_segments, tie_lap; not DN 63 (a) or (i)."
+ },
+ {
+  "row": "G-17",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-18",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-19",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-20",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-21",
+  "grade": "UNVERIFIED",
+  "note": "Cites a standard or vendor sheet not on disk; the repo-side parts of the row check out."
+ },
+ {
+  "row": "G-22",
+  "grade": "DIFFERS",
+  "note": "Tower exactly 300.0 holds today; DN 63 (n) S-3 rebuild moves it to 299.0."
+ },
+ {
+  "row": "G-23",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-24",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-25",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-26",
+  "grade": "DIFFERS",
+  "note": "Pin collar.od 181.3176 (DN 63 (m)); params collar.od 152.4, ASSUMED. Pin tag DERIVED against leaf status ASSUMED."
+ },
+ {
+  "row": "G-27",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-28",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-29",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-30",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-31",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "G-32",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "C-01",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "C-02",
+  "grade": "DIFFERS",
+  "note": "Baseline \"every pair at least 10\" is false: jackscrew/drill_ring 7.5 at all five poses; DN 63 (n) S-1, S-2 grant named exceptions."
+ },
+ {
+  "row": "C-03",
+  "grade": "DIFFERS",
+  "note": "Evidence 165 pairs / least 10.0 now 574 pairs / least 6.00; Designer quote is in section 3.1 not FIX 4; steps 10 and 1 differ from Designer 5."
+ },
+ {
+  "row": "C-04",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "C-05",
+  "grade": "DIFFERS",
+  "note": "Baseline \"sweep omits anchor_block, liftmotor\" stale; sweep regenerated 17:13 includes them."
+ },
+ {
+  "row": "C-06",
+  "grade": "NO SUCH SOURCE",
+  "note": "descent.pad_coplanar_tol is not a params leaf; appears only in shim_set source text and work order row 27."
+ },
+ {
+  "row": "C-07",
+  "grade": "MISQUOTED",
+  "note": "Row says ring gap 11.0; cited Detail 8.6.2 quote says 10.00. 11.0 is in top_guide.stop_face_z source text."
+ },
+ {
+  "row": "C-08",
+  "grade": "NO SUCH SOURCE",
+  "note": "drill.bore_ceiling_above_tip is not a leaf; text inside other leaves only."
+ },
+ {
+  "row": "C-09",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "C-10",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "C-11",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "C-12",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "C-13",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "S-01",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "S-02",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "S-03",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "S-04",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "S-05",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "S-06",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "S-07",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "S-09",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "S-10",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "S-11",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "S-12",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "R-01",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "R-02",
+  "grade": "DIFFERS",
+  "note": "Quote \"8.6 close: lowest SF 2.049 (column foot)\" not verbatim; value now 2.043."
+ },
+ {
+  "row": "R-03",
+  "grade": "MISQUOTED",
+  "note": "Quoted params text \"N5 = 3 F_stall + W at mu 0.15\" no longer present (rewritten); baseline live 1852.90 stale, stop.rated_load now 1832.41 with expr."
+ },
+ {
+  "row": "R-04",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "R-05",
+  "grade": "WRONG LOCATION",
+  "note": "Detail 8.6.3 table has no tower row; SF 3.07 is in DN 63 (f) not (d)."
+ },
+ {
+  "row": "R-06",
+  "grade": "DIFFERS",
+  "note": "SF 2.049 now 2.043; SF 2.286 now 2.312."
+ },
+ {
+  "row": "R-07",
+  "grade": "DIFFERS",
+  "note": "SF 4.637 now 4.689."
+ },
+ {
+  "row": "R-08",
+  "grade": "DIFFERS",
+  "note": "Credit 55.6 N m now 55.0 N m."
+ },
+ {
+  "row": "R-09",
+  "grade": "DIFFERS",
+  "note": "Entry key is capture_lift_motor, status NAMED_EXCEPTION, meets_sf_min false (not exception:true); baseline \"RED, entry absent\" stale. Numbers 0.355, 0.42, 0.065, 1.18, 84.5 %, 0.375/0.39/0.436 agree."
+ },
+ {
+  "row": "R-10",
+  "grade": "DIFFERS",
+  "note": "Required sigma 4.41 now 4.36 MPa."
+ },
+ {
+  "row": "R-11",
+  "grade": "DIFFERS",
+  "note": "SF 3.778 now 3.82; 6.51 agrees."
+ },
+ {
+  "row": "R-12",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "R-13",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "R-14",
+  "grade": "DIFFERS",
+  "note": "List omits icd.stop_rating, descent.post_tip_moment and the upper.metal_stop text named in DN 63 (n) S-5."
+ },
+ {
+  "row": "R-15",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "P-01",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "P-02",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "P-03",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "P-04",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "P-05",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "P-06",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "P-07",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "P-08",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "P-09",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "P-10",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "P-11",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "P-12",
+  "grade": "DIFFERS",
+  "note": "OPEN flag superseded: DN 63 (n) S-3 sets tower print 299.0 (margin 1.0, not 0.0)."
+ },
+ {
+  "row": "P-13",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "K-01",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "K-02",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "K-03",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "K-04",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "K-06",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "K-07",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "K-08",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "K-09",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "K-10",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "K-11",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "K-12",
+  "grade": "DIFFERS",
+  "note": "Baseline lists the load cell untagged; row accepts \"user's\"; count is 9 not 10."
+ },
+ {
+  "row": "K-13",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "K-14",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "K-15",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "T-01",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "T-02",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "T-03",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "T-04",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "T-05",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "T-06",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "T-07",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "T-08",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "T-09",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "T-10",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "T-11",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "T-12",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "T-13",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "T-14",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-01",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-02",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-03",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-04",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-05",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-06",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-07",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-08",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-09",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-10",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-11",
+  "grade": "DIFFERS",
+  "note": "Baseline \"only step 5 names a table\" false; steps 1 and 5 do."
+ },
+ {
+  "row": "O-12",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-13",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-14",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-15",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-16",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-17",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-18",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-19",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-20",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-21",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-22",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-23",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-24",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-25",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "O-26",
+  "grade": "DIFFERS",
+  "note": "Baseline \"outline absent\" false (step8.75_engineer_outline.md exists); quote \"Order: plan O rows, then the topic-sentence outline\" not verbatim."
+ },
+ {
+  "row": "O-27",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "F-01",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "F-02",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "F-03",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "F-04",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "F-05",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "F-06",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "F-07",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "F-08",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "F-09",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "F-11",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "F-12",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "F-14",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "F-15",
+  "grade": "DIFFERS",
+  "note": "Baseline \"step8_gate_evidence.json absent\" false; file exists."
+ },
+ {
+  "row": "F-16",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "F-17",
+  "grade": "WRONG LOCATION",
+  "note": "\"each persona section\" is Manager open P-3, not Detail 8.75 P-3."
+ },
+ {
+  "row": "F-18",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "F-19",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "F-20",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ },
+ {
+  "row": "F-21",
+  "grade": "VERIFIED",
+  "note": "Source located and agrees."
+ }
+]

@@ -142,9 +142,9 @@ Every operation with minutes. All minutes are ASSUMED working rates (stated once
 | saw | 7.12 |
 | tap | 3.90 |
 | grand total | 110.40 |
-| printer machine hours (separate, not in the grand total) | 297.1 |
+| printer machine hours (separate, not in the grand total) | 297.7 |
 
-Sean's hands: 110.4 h. Printer: 297.1 h planned (241.6 h with one collet size).
+Sean's hands: 110.4 h. Printer: 297.7 h planned (242.2 h with one collet size).
 
 Three longest hand jobs (by part, all processes): anchor_block 7.4 h; drill_ring 6.9 h; descent_arm 6.2 h.
 

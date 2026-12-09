@@ -144,7 +144,7 @@ def test_A2_control_a_ring_in_the_face_annulus_path_fires():
 
 # ---------------------------------------------------------------- A1 contact area is the common-face intersection (Revision 1)
 def collar_plate_area_max():
-    """Geometric maximum of the collar underside on the nut plate top: annulus from the plate hole radius to the collar outer radius (3,694 mm2)."""
+    """Geometric maximum of the collar underside on the nut plate top: annulus from the plate hole radius to the collar outer radius (4,440 mm2 at collar.od 181.3176 [Step 8.75 D-1]; was 3,694)."""
     import math
     return math.pi * ((G("collar.od") / 2.0) ** 2 - (G("nut.plate_hole_dia") / 2.0) ** 2)
 
@@ -156,11 +156,57 @@ def test_A1_control_collar_contact_bound_is_3694_and_the_old_9978_read_fires():
     assert 9978.0 > math.pi * (76.2 ** 2 - 68.04 ** 2) + 0.5  # known-bad: the sum-of-smaller-face reading exceeds the bound
 
 
+def holder_nut_catch_errors(collar_r, hole_r, area, under_z, plate_top_z, lift_play, need_overlap, tol_area=1.0, tol_z=0.01):
+    """ASSEMBLY.md row holder|nut, Release (2): the collar underside meets the wingnut plate top, so the collar lifts the holder when the wingnut backs off.
+    Requires the collar outer radius to reach the plate hole radius by need_overlap (the Step 7 overlap, collar.od/2 - nut.plate_hole_dia/2 = 8.16), the
+    collar-to-plate gap to equal nut.lift_play, and the common-face area (measured) to equal the annulus pi (r_c^2 - r_h^2)."""
+    import math
+    e = []
+    if collar_r is None or hole_r is None or area is None or under_z is None or plate_top_z is None:
+        return ["ABSENT datum: holder collar_r_out, collar_underside_z, plate_contact_area_mm2 or wingnut plate_hole_r, plate_top_z"]
+    if collar_r < hole_r + need_overlap - 0.01:
+        e.append(f"collar r {collar_r:.3f} does not reach the plate hole r {hole_r:.3f} by {need_overlap:.2f} (overlap {collar_r - hole_r:.3f})")
+    if not area > 0.0:
+        e.append(f"collar underside on the plate area {area:.1f} mm2 is not positive")
+    elif collar_r > hole_r and abs(area - math.pi * (collar_r ** 2 - hole_r ** 2)) > tol_area:
+        e.append(f"area {area:.1f} differs from the annulus {math.pi * (collar_r ** 2 - hole_r ** 2):.1f}")
+    if abs((under_z - plate_top_z) - lift_play) > tol_z:
+        e.append(f"collar underside to plate top {under_z - plate_top_z:.3f} against lift_play {lift_play:.3f}")
+    return e
+
+
+@H.label("invariant", 4)
+def test_A1_control_holder_nut_catch_predicate_fires_on_a_small_collar():
+    import math
+    hole, need, play, top = 82.499, 8.16, 0.75, 302.139
+    good = (90.6588, hole, math.pi * (90.6588 ** 2 - hole ** 2), top + play, top, play, need)
+    assert holder_nut_catch_errors(*good) == []                                   # zero control: the ruled collar (r 90.6588, 4,440 mm2)
+    old = (76.2, hole, 0.0, top + play, top, play, need)                          # the old holder STEP: collar r 76.2, no overlap with the plate
+    assert holder_nut_catch_errors(*old) != []
+    r80 = (80.0, hole, 0.0, top + play, top, play, need)                          # known-bad: r 80 is 2.5 short of the hole
+    assert holder_nut_catch_errors(*r80) != []
+    short = (82.6, hole, math.pi * (82.6 ** 2 - hole ** 2), top + play, top, play, need)   # reaches the hole, overlap 0.1 against 8.16
+    assert holder_nut_catch_errors(*short) != []
+    assert holder_nut_catch_errors(*(good[:3] + (top + 2.0, top, play, need))) != []       # gap 2.0 against lift_play 0.75
+    assert holder_nut_catch_errors(90.6588, hole, 1000.0, top + play, top, play, need) != []  # area not the annulus
+    assert holder_nut_catch_errors(None, hole, 0.0, top + play, top, play, need)[0].startswith("ABSENT")
+
+
 @H.label("discriminator", 7)
 def test_A1_holder_nut_contact_area_at_R_is_within_the_geometric_maximum():
-    m = _pd("R", NOMINAL)["pairs"].get("holder|nut")
-    H.need(m is not None, "pair holder|nut in the pose probe")
-    assert 0.0 < m["contact_area_mm2"] <= collar_plate_area_max() + 1.0, (m["contact_area_mm2"], collar_plate_area_max())
+    """D-1 (Step 8.75, Design Note 63 (m)): read from the built holder and wingnut STEPs (probe datums in results/probes/step8_parts.json), not the Step 7 pose json."""
+    import json
+    path = H.ROOT / "results" / "probes" / "step8_parts.json"
+    H.need(path.exists(), "results/probes/step8_parts.json (tests/probes/probe_step8_parts.py)")
+    inst = json.loads(path.read_text(encoding="utf-8"))["instances"]
+    hd, nd = inst["holder"]["datums"], inst["wingnut"]["datums"]
+    need = G("collar.od") / 2.0 - G("nut.plate_hole_dia") / 2.0
+    errs = holder_nut_catch_errors(hd.get("collar_r_out"), nd.get("plate_hole_r"), hd.get("plate_contact_area_mm2"), hd.get("collar_underside_z"),
+                                   nd.get("plate_top_z"), G("nut.lift_play"), need)
+    assert errs == [], errs
+    # the measured radii equal the params that built them, and the area equals the params bound
+    assert hd["collar_r_out"] == pytest.approx(G("collar.od") / 2.0, abs=0.01) and nd["plate_hole_r"] == pytest.approx(G("nut.plate_hole_dia") / 2.0, abs=0.01)
+    assert hd["plate_contact_area_mm2"] == pytest.approx(collar_plate_area_max(), abs=1.0)
 
 
 # ---------------------------------------------------------------- A1a matrix (discriminator, step 7)

@@ -1,4 +1,4 @@
-"""Holder as a PartDesign Body (Step 8.75 pilot), at the CURRENT geometry (collar.od 152.4). Feature tree: Revolution of the tube / cone / flange
+"""Holder as a PartDesign Body (Step 8.75 pilot), at the CURRENT geometry (collar.od 181.3176 since D-1, Design Note 63 (m); was 152.4). Feature tree: Revolution of the tube / cone / flange
 half-section; Pad key; Pad collar ring (annulus of two circles); Pocket index notch; Pocket collet-key notch; Hole 4 x (D6.6 counterbore over D5 insert bore).
 All values from step8lib derived() as holder.step8_holder. Body.Placement identity (jig frame); heights in the sketch offsets.
 Run: freecadcmd build_parts/pd_holder.py from the repo root."""

@@ -37,6 +37,21 @@ ADDED_STATIC = ("anchor_block", "liftmotor", "top_guide", "jackscrew", "tower")
 ADDED_MOVING = ("drill_ring", "stabilizer_ring", "link_pipe", "link_socket", "fastener_heads_mov")
 NEAR_RECORD = 100.0      # an added pair is written to `pairs` when its least gap is under this (mm); every pair is in the coverage count
 X = "abc"
+G_MIN = 10.0             # mm, least gap in the sweep (suite SWEEP_GAP)
+
+
+def named_exception(a, b, mn):
+    """Step 8.75 D-S1/S2 (Design Note 63 (n), Sean): the bottom-bracket bolt heads to the anchor block and cover (S-1) and the jack screw to its ring pass hole and to the
+    nut shoulder-screw heads (S-2) hold their measured gap under g_min as named exceptions. Any other pair under g_min stays an open failure."""
+    if mn >= G_MIN:
+        return None
+    if a.startswith(("anchor_block_", "anchor_cover_")) and b.startswith("head_botbracket_"):
+        fam = "S-1 bottom-bracket bolt heads to anchor block / cover"
+    elif a.startswith("jackscrew_") and (b == "drill_ring" or b.startswith("head_nutscrew_")):
+        fam = "S-2 jack screw to ring pass hole / nut shoulder-screw heads"
+    else:
+        return None
+    return {"by": "Sean, DN 63 (n)", "family": fam, "gap_mm": round(mn, 3)}
 
 
 def coverage_errors(pairs, required_static, required_moving):
@@ -175,6 +190,9 @@ def main():
     for kind, a, b, sa, sb_ in pairs:
         mn, arg, meas, n = sweep(sa, sb_, dz_hi)
         rec = {"kind": kind, "static": a, "moving": b, "min": round(mn, 3), "dz_at_min": arg, "measured": meas, "samples": n}
+        exc = named_exception(a, b, mn)
+        if exc:
+            rec["exception"] = exc
         if kind == "added":
             n_added += 1
             for pid, ids in load_ids.items():
@@ -196,6 +214,7 @@ def main():
     data = {"sentinel": "SWEEP_OK", "run_started_epoch": t0, "dz_range": [DZ_LO, dz_hi], "coarse_mm": COARSE, "fine_mm": FINE, "prefilter_mm": PREFILTER,
             "deflection_mm": FINE / 2.0, "pairs": out, "notes": notes,
             "coverage": {"static_added": sorted(required_static), "moving_added": sorted(required_moving), "added_pairs_total": n_added, "added_pairs_recorded_under_mm": NEAR_RECORD,
+                         "named_exceptions": sum(1 for r_ in out if "exception" in r_), "open_under_g_min": [f"{r_['static']}|{r_['moving']}" for r_ in out if r_["min"] < G_MIN and "exception" not in r_],
                          "least_gap_by_added_part": least, "zero_control": {"dropped": dropped, "fired": zero[0]}}}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, indent=1), encoding="utf-8")

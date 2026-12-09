@@ -1,6 +1,6 @@
 {
  "sentinel": "SWEEP_OK",
- "run_started_epoch": 1796853402.4455628,
+ "run_started_epoch": 1796857675.590177,
  "dz_range": [
   -500.0,
   135.15999999999997
@@ -1565,7 +1565,12 @@
    "min": 6.0,
    "dz_at_min": -40.0,
    "measured": 200,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.0
+   }
   },
   {
    "kind": "added",
@@ -1574,7 +1579,12 @@
    "min": 6.0,
    "dz_at_min": -90.0,
    "measured": 200,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.0
+   }
   },
   {
    "kind": "added",
@@ -1583,7 +1593,12 @@
    "min": 6.946,
    "dz_at_min": -60.0,
    "measured": 179,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.946
+   }
   },
   {
    "kind": "added",
@@ -1592,7 +1607,12 @@
    "min": 6.946,
    "dz_at_min": -90.0,
    "measured": 200,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.946
+   }
   },
   {
    "kind": "added",
@@ -1817,7 +1837,12 @@
    "min": 6.0,
    "dz_at_min": -65.0,
    "measured": 200,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.0
+   }
   },
   {
    "kind": "added",
@@ -1826,7 +1851,12 @@
    "min": 6.0,
    "dz_at_min": -91.0,
    "measured": 200,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.0
+   }
   },
   {
    "kind": "added",
@@ -1835,7 +1865,12 @@
    "min": 6.946,
    "dz_at_min": -60.0,
    "measured": 179,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.946
+   }
   },
   {
    "kind": "added",
@@ -1844,7 +1879,12 @@
    "min": 6.946,
    "dz_at_min": -90.0,
    "measured": 200,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.946
+   }
   },
   {
    "kind": "added",
@@ -2087,7 +2127,12 @@
    "min": 6.0,
    "dz_at_min": -60.0,
    "measured": 200,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.0
+   }
   },
   {
    "kind": "added",
@@ -2096,7 +2141,12 @@
    "min": 6.0,
    "dz_at_min": -90.0,
    "measured": 200,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.0
+   }
   },
   {
    "kind": "added",
@@ -2105,7 +2155,12 @@
    "min": 6.946,
    "dz_at_min": -60.0,
    "measured": 179,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.946
+   }
   },
   {
    "kind": "added",
@@ -2114,7 +2169,12 @@
    "min": 6.946,
    "dz_at_min": -90.0,
    "measured": 200,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.946
+   }
   },
   {
    "kind": "added",
@@ -2348,7 +2408,12 @@
    "min": 6.0,
    "dz_at_min": -40.0,
    "measured": 156,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.0
+   }
   },
   {
    "kind": "added",
@@ -2357,7 +2422,12 @@
    "min": 6.0,
    "dz_at_min": -70.0,
    "measured": 178,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.0
+   }
   },
   {
    "kind": "added",
@@ -2366,7 +2436,12 @@
    "min": 6.946,
    "dz_at_min": -40.0,
    "measured": 156,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.946
+   }
   },
   {
    "kind": "added",
@@ -2375,7 +2450,12 @@
    "min": 6.946,
    "dz_at_min": -68.0,
    "measured": 178,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.946
+   }
   },
   {
    "kind": "added",
@@ -2609,7 +2689,12 @@
    "min": 6.0,
    "dz_at_min": -42.0,
    "measured": 156,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.0
+   }
   },
   {
    "kind": "added",
@@ -2618,7 +2703,12 @@
    "min": 6.0,
    "dz_at_min": -68.0,
    "measured": 178,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.0
+   }
   },
   {
    "kind": "added",
@@ -2627,7 +2717,12 @@
    "min": 6.946,
    "dz_at_min": -40.0,
    "measured": 156,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.946
+   }
   },
   {
    "kind": "added",
@@ -2636,7 +2731,12 @@
    "min": 6.946,
    "dz_at_min": -68.0,
    "measured": 178,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.946
+   }
   },
   {
    "kind": "added",
@@ -2870,7 +2970,12 @@
    "min": 6.0,
    "dz_at_min": -40.0,
    "measured": 156,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.0
+   }
   },
   {
    "kind": "added",
@@ -2879,7 +2984,12 @@
    "min": 6.0,
    "dz_at_min": -70.0,
    "measured": 178,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.0
+   }
   },
   {
    "kind": "added",
@@ -2888,7 +2998,12 @@
    "min": 6.946,
    "dz_at_min": -40.0,
    "measured": 156,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.946
+   }
   },
   {
    "kind": "added",
@@ -2897,7 +3012,12 @@
    "min": 6.946,
    "dz_at_min": -68.0,
    "measured": 178,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
+    "gap_mm": 6.946
+   }
   },
   {
    "kind": "added",
@@ -3059,7 +3179,12 @@
    "min": 7.5,
    "dz_at_min": -500.0,
    "measured": 1405,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-2 jack screw to ring pass hole / nut shoulder-screw heads",
+    "gap_mm": 7.5
+   }
   },
   {
    "kind": "added",
@@ -3113,7 +3238,12 @@
    "min": 8.0,
    "dz_at_min": -500.0,
    "measured": 1405,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-2 jack screw to ring pass hole / nut shoulder-screw heads",
+    "gap_mm": 8.0
+   }
   },
   {
    "kind": "added",
@@ -3122,7 +3252,12 @@
    "min": 8.0,
    "dz_at_min": -495.0,
    "measured": 1405,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-2 jack screw to ring pass hole / nut shoulder-screw heads",
+    "gap_mm": 8.0
+   }
   },
   {
    "kind": "added",
@@ -3131,7 +3266,12 @@
    "min": 8.0,
    "dz_at_min": -500.0,
    "measured": 1405,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-2 jack screw to ring pass hole / nut shoulder-screw heads",
+    "gap_mm": 8.0
+   }
   },
   {
    "kind": "added",
@@ -3302,7 +3442,12 @@
    "min": 7.5,
    "dz_at_min": -500.0,
    "measured": 1405,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-2 jack screw to ring pass hole / nut shoulder-screw heads",
+    "gap_mm": 7.5
+   }
   },
   {
    "kind": "added",
@@ -3356,7 +3501,12 @@
    "min": 8.0,
    "dz_at_min": -500.0,
    "measured": 1405,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-2 jack screw to ring pass hole / nut shoulder-screw heads",
+    "gap_mm": 8.0
+   }
   },
   {
    "kind": "added",
@@ -3365,7 +3515,12 @@
    "min": 8.0,
    "dz_at_min": -500.0,
    "measured": 1405,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-2 jack screw to ring pass hole / nut shoulder-screw heads",
+    "gap_mm": 8.0
+   }
   },
   {
    "kind": "added",
@@ -3374,7 +3529,12 @@
    "min": 8.0,
    "dz_at_min": -13.0,
    "measured": 1405,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-2 jack screw to ring pass hole / nut shoulder-screw heads",
+    "gap_mm": 8.0
+   }
   },
   {
    "kind": "added",
@@ -3545,7 +3705,12 @@
    "min": 7.5,
    "dz_at_min": -390.0,
    "measured": 1405,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-2 jack screw to ring pass hole / nut shoulder-screw heads",
+    "gap_mm": 7.5
+   }
   },
   {
    "kind": "added",
@@ -3635,7 +3800,12 @@
    "min": 8.0,
    "dz_at_min": -500.0,
    "measured": 1405,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-2 jack screw to ring pass hole / nut shoulder-screw heads",
+    "gap_mm": 8.0
+   }
   },
   {
    "kind": "added",
@@ -3644,7 +3814,12 @@
    "min": 8.0,
    "dz_at_min": -375.0,
    "measured": 1405,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-2 jack screw to ring pass hole / nut shoulder-screw heads",
+    "gap_mm": 8.0
+   }
   },
   {
    "kind": "added",
@@ -3653,7 +3828,12 @@
    "min": 8.0,
    "dz_at_min": -336.0,
    "measured": 1405,
-   "samples": 65
+   "samples": 65,
+   "exception": {
+    "by": "Sean, DN 63 (n)",
+    "family": "S-2 jack screw to ring pass hole / nut shoulder-screw heads",
+    "gap_mm": 8.0
+   }
   },
   {
    "kind": "added",
@@ -4838,7 +5018,7 @@
    "kind": "added",
    "static": "tower_a",
    "moving": "head_nutscrew_a_0",
-   "min": 40.994,
+   "min": 41.736,
    "dz_at_min": -160.0,
    "measured": 30,
    "samples": 65
@@ -4847,8 +5027,8 @@
    "kind": "added",
    "static": "tower_a",
    "moving": "head_nutscrew_a_1",
-   "min": 40.16,
-   "dz_at_min": -170.0,
+   "min": 40.447,
+   "dz_at_min": 135.15999999999997,
    "measured": 31,
    "samples": 65
   },
@@ -4874,9 +5054,9 @@
    "kind": "added",
    "static": "tower_a",
    "moving": "head_ringbracket_a_1",
-   "min": 41.302,
-   "dz_at_min": 135.15999999999997,
-   "measured": 35,
+   "min": 40.175,
+   "dz_at_min": -200.0,
+   "measured": 34,
    "samples": 65
   },
   {
@@ -4964,7 +5144,7 @@
    "kind": "added",
    "static": "tower_b",
    "moving": "head_nutscrew_b_0",
-   "min": 40.994,
+   "min": 41.736,
    "dz_at_min": -160.0,
    "measured": 30,
    "samples": 65
@@ -4982,8 +5162,8 @@
    "kind": "added",
    "static": "tower_b",
    "moving": "head_nutscrew_b_2",
-   "min": 40.16,
-   "dz_at_min": -170.0,
+   "min": 40.447,
+   "dz_at_min": 135.15999999999997,
    "measured": 31,
    "samples": 65
   },
@@ -4991,9 +5171,9 @@
    "kind": "added",
    "static": "tower_b",
    "moving": "head_ringbracket_b_0",
-   "min": 41.302,
-   "dz_at_min": 135.15999999999997,
-   "measured": 35,
+   "min": 40.175,
+   "dz_at_min": -200.0,
+   "measured": 34,
    "samples": 65
   },
   {
@@ -5323,6 +5503,8 @@
   ],
   "added_pairs_total": 2160,
   "added_pairs_recorded_under_mm": 100.0,
+  "named_exceptions": 36,
+  "open_under_g_min": [],
   "least_gap_by_added_part": {
    "anchor_block": {
     "min": 6.0,

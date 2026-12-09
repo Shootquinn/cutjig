@@ -68,26 +68,26 @@
   }
  },
  "descent_cleat_joint": {
-  "load": 266.7,
-  "capacity": 616.6,
+  "load": 263.76,
+  "capacity": 609.8,
   "unit": "N m",
   "sf": 2.312,
   "basis": "cleat block (110 tall steel, 4 x M8 10.9 through the hollow 30-6060, one line at s [311.0], z spread 90): N5 on the pad: 263.8 N m in the s-z plane (bolt group rotation, sum r2 4600 mm2) and 111.7 N m out of plane (prying about the lower block edge, block tall, lever to the upper row 100); worst bolt shear 2903 N (direct 458), tension 588 N; M8 10.9 As 36.6 mm2; governing: bolt bearing on the two 2.26 mm skins of the hollow 30-6060 (2 x 2.26 x D9 x 165 MPa = 6712 N against the worst bolt 2903 N); elements (N): {'M8 10.9 shear + tension interaction (worst bolt V 2903 N, T 588 N)': 12362.0, 'block bearing 32.5 x D9 (worst bolt)': 65075.0, 'bolt bearing on the two 2.26 mm skins of the hollow 30-6060 (2 x 2.26 x D9 x 165 MPa = 6712 N against the worst bolt 2903 N)': 4236.0, 'D16 washer pull-through on the far 2.26 mm skin (worst bolt tension 588 N)': 23369.0, 'skin bending under the 3 x 25 x 110 strip (snug 2 N m preload 1250 N on each of 4 bolts + external tension 1411 N; collapse 18312 N)': 17287.0, 'arm tongue bearing on the pocket faces (7109 N at the mouth, band 8.4 x 17.5)': 13357.0}; friction grip alone (mu 0.2 ASSUMED) is not credited; skin bending: strip k 9.43, a plain D16 washer would give k 0.14 (below 1: collapse at snug torque)",
   "closes": "R2-16a, I-7"
  },
  "column_foot": {
-  "load": 285.7,
-  "capacity": 583.8,
+  "load": 282.5,
+  "capacity": 585.4,
   "unit": "N m",
-  "sf": 2.043,
-  "basis": "one-pad N5 1832.41 N at pad s 167.06 t 90.96: foot moment 285.7 N m; ribbed saddle (4 perimeters x 0.45 = 1.80 skin per face, infill not credited); N5 axial credit: N5 x 30 mm = 55.0 N m (bolt SF on moment alone: 11.02, with N5: 11.21); governing: plate wing + bar rib at the wing root (skins only, rib 10 x 46.7, bolt-row couple 0.284 N m per N m); elements (N m): {'socket root section, skins only, in the layer plane (84.6 outside, wall 12, 4 ribs 12 x 20; Z 23910 mm3, yield_xy x creep 36.0 MPa)': 860.8, 'wall panel strip, skins only, across the layers (span 24.3, yield_z x creep 16.0 MPa, contact 5.13 MPa at skin yield)': 621.4, 'plate wing + bar rib at the wing root (skins only, rib 10 x 46.7, bolt-row couple 0.284 N m per N m)': 583.8, 'M6 8.8 bolt tension 0.9 proof (far bolt 769 N at 230.7 N m net of N5; credit +55.0 N m)': 3202.6, 'M6 fender washer 18 OD bearing on the printed plate (yield_z x creep)': 1112.2}; T-nut pull-out (PZRT 3030): no vendor figure, worst bolt 769 N, needs 1538 N",
+  "sf": 2.072,
+  "basis": "one-pad N5 1832.41 N at pad s 167.06 t 90.96: foot moment 282.5 N m; ribbed saddle (4 perimeters x 0.45 = 1.80 skin per face, infill not credited); N5 axial credit: N5 x 30 mm = 55.0 N m (bolt SF on moment alone: 11.14, with N5: 11.34); governing: plate wing + bar rib at the wing root (skins only, rib 10 x 46.7, bolt-row couple 0.284 N m per N m); elements (N m): {'socket root section, skins only, in the layer plane (84.6 outside, wall 12, 4 ribs 12 x 20; Z 23910 mm3, yield_xy x creep 36.0 MPa)': 860.8, 'wall panel strip, skins only, across the layers (span 24.3, yield_z x creep 16.0 MPa, contact 5.13 MPa at skin yield)': 621.4, 'plate wing + bar rib at the wing root (skins only, rib 10 x 46.7, bolt-row couple 0.284 N m per N m)': 585.4, 'M6 8.8 bolt tension 0.9 proof (far bolt 758 N at 227.5 N m net of N5; credit +55.0 N m)': 3202.6, 'M6 fender washer 18 OD bearing on the printed plate (yield_z x creep)': 1112.2}; T-nut pull-out (PZRT 3030): no vendor figure, worst bolt 758 N, needs 1517 N",
   "closes": "R2-16g, T-001"
  },
  "foot_saddle_a": {
-  "load": 285.7,
-  "capacity": 583.8,
+  "load": 282.5,
+  "capacity": 585.4,
   "unit": "N m",
-  "sf": 2.043,
+  "sf": 2.072,
   "basis": "same case as column_foot; see column_foot",
   "closes": "DN 63 (f)"
  },
@@ -132,11 +132,11 @@
   "closes": "DN 63 (d)"
  },
  "tie_segment_lap": {
-  "load": 288.283015821763,
+  "load": 285.0540845979981,
   "capacity": 1188.0,
   "unit": "N",
-  "sf": 4.121,
-  "basis": "tie force bound 577 N (foot moment 285.7 N m over the 496 from the cleat to the column top, foot taken pinned), shared by two arcs; governing: M5 lap bearing in the 6 thick tongue (D5.5 x 6, yield_xy x creep); elements (N): {'M5 lap bearing in the 6 thick tongue (D5.5 x 6, yield_xy x creep)': 1188.0, 'tongue net tension (30 - 5.5) x 6': 5292.0, 'M5 8.8 shear 0.6 x 640 x 14.2': 5452.8}",
+  "sf": 4.168,
+  "basis": "tie force bound 570 N (foot moment 282.5 N m over the 496 from the cleat to the column top, foot taken pinned), shared by two arcs; governing: M5 lap bearing in the 6 thick tongue (D5.5 x 6, yield_xy x creep); elements (N): {'M5 lap bearing in the 6 thick tongue (D5.5 x 6, yield_xy x creep)': 1188.0, 'tongue net tension (30 - 5.5) x 6': 5292.0, 'M5 8.8 shear 0.6 x 640 x 14.2': 5452.8}",
   "closes": "DN 63 tie"
  },
  "t_frame_tipping": {

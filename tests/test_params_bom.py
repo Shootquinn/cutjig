@@ -354,9 +354,10 @@ ICD_FROZEN = {  # key -> expected value (None: must exist with source and status
     "icd.datum_a": None, "icd.datum_b": None, "icd.datum_c": None, "icd.mounting_pattern": None,
     "icd.floor_above_datum_a": 28, "icd.coaxiality_budget": 1.0,
     "icd.coaxiality_chain": [0.27, 0.25, 0.283, 0.022],   # 8.6.2 re-pin entry [3] 0.15 to 0.022, HIWIN DECLARED (O8, 8.6 production pass section 8.0; T-110);  # Step 8.5 re-pin (R2-16h write-back, Design Note 60; step83_change_list.md T-066)
-    "icd.keepout_radius": 86.2, "icd.stop_rating": 1852.90,
+    "icd.keepout_radius": 86.2, "icd.stop_rating": 1832.41,   # DN 63 (n) S-5 re-pin from 1852.90 [Step 8.75 S-5, Design Note 63 (n)]
+   
     "icd.stop_height": 322.84, "icd.core_lead_in_capture": 10, "icd.core_lead_in_centring": 0.25,
-    "icd.core_lead_in_bore": 56.0, "icd.column_foot_moment": 285.7, "icd.torque_reaction": None,  # 8.6.2 re-pin 255.3 to 285.7 at R 311 (DN 63 (f); T-070, T-072)
+    "icd.core_lead_in_bore": 56.0, "icd.column_foot_moment": 282.5, "icd.torque_reaction": None,  # 8.6.2 re-pin 255.3 to 285.7 at R 311 (DN 63 (f); T-070, T-072); 285.7 to 282.5 at N5 1832.41 [Step 8.75 S-5, Design Note 63 (n)]
     "icd.cable_exit": None, "icd.footprint_x": 952.0, "icd.footprint_y": 704.0, "icd.mass_target": 40,   # 8.6.2 re-pin: T frame 952 x 704 (DN 63 (c); T-072)
     "icd.tipover_statement": None,
     "stop.g_stop": 25, "stop.collar_top_z": 227.84,   # 8.6.2 re-pin: collet L 112 (DN 63 (b); T-072)

@@ -181,3 +181,37 @@ Decisions:
 - The outline starts now. It rests on plan rows O and T that the reviews may amend; the cost of a rework is one outline line. Pending Sean answers are tagged and carry no numbers. Validation (8.75.14) waits for the plan's acceptance (8.75.7) and then signs the outline.
 - Plan acceptance (8.75.7) needs both 8.75.7a and 8.75.7b, then fixes by the merge owner. 8.75.10 (NEW rows red) and the conversion batches B1 to B3, B6 to B7 follow the pilot sign-off; B4 and B5 wait for S-1 to S-4 (ring and tower records).
 - 8.75.7b counts as the A.10 item 2 gate; "SOURCE GATE PASSED" is a close condition for the plan.
+
+## 7. Wave 4 (added 2026-12-09 after Wave 3)
+
+Wave 3 reading: plan review ACCEPT WITH FIXES (21 FIX); source gate FAILED (35 defects); both pilot reviews PATTERN SIGNED WITH FIXES (5 each: preflight blind to reversed pads, rotated bodies, flipped notches, deleted holes, offset shifts; FP-9 xor, COM, bbox-min, ParamsSha256; 30-6060 section frozen with Block constraints; true R 2.0 arcs, +0.0044 % volume; batched solves; named cone_alpha; jackscrew axis token); outline 101 lines, OPEN-1 to OPEN-7. Sean's DN 63 (n), (o): named exceptions S-1 and S-2, tower skirt 17.5, N5 re-roll, capture margin 5 by lowering the anchor stack 5, lift rails up 5, OPEN-1 and OPEN-2 ruled; OPEN-3 to OPEN-7 go to the Designer and Writer.
+
+Editing-rights rule: the D-1 agent (w3_holder_d1 plus its S-5, S-3, S-1/S-2 addendum and one print-plan rerun) is the sole editor of `params.yaml`, the sweep record and the print plan until it hands back; then the S-4 apply is. Every Wave 4 file set is disjoint from those and from each other.
+
+| File (prompts/) | Sub-step | Persona | File set | Starts |
+|---|---|---|---|---|
+| `w4_plan_revise.txt` | 8.75.7c | Software Engineer | `jig_test_plan.md`, `step8.75_se_idmap.json`, `step8.75_se_plan_revision.md` | now |
+| `w4_preflight_fix.txt` | 8.75.8c | Engineer | `common.py`, `step8pd.py`, parity probe and test, five pilot FCStds, `t_stem`/`t_crossbar` STEP and JSON (holder in phase 2) | now |
+| `w4_assembly.txt` | 8.75.12 | Engineer | `step8_assemble.py`, assembly probe and test (partial run in scratch) | now |
+| `w4_plan_recheck_se.txt`, `w4_plan_recheck_fc.txt` | 8.75.7d, 7e | Software Engineer (fresh), Fact-Checker | their own reports | after `w4_plan_revise`; parallel with each other |
+| `w4_outline_validation.txt` | 8.75.14 | Software Engineer | its own report | after `w4_plan_revise`; parallel with the rechecks |
+| `w4_b1a.txt` foot_saddle, t_joint, loadcell_box | 8.75.11 | Engineer | `pd_*` of its parts, own FCStds, own report | after `w4_preflight_fix` phase 1 |
+| `w4_b2a.txt` cleat_block, descent_arm, descent_post, loadcell_seat | 8.75.11 | Engineer | same | same |
+| `w4_b3a.txt` roller_carrier, link_pipe, link_socket | 8.75.11 | Engineer | same | same |
+| `w4_b4.txt` drill_ring, stabilizer_ring, top_bracket, bottom_bracket | 8.75.11 | Engineer | same | same |
+| `w4_b5a.txt` stand_receiver, wingnut | 8.75.11 | Engineer | same | same |
+| `w4_s4_apply.txt` | 8.75.6c | Engineer | `params.yaml`, `test_step8_parts.py` pins, frame_upper/lift_stack/tower/ratings code, STEP and JSON of moved parts, sweep, print plan, jackscrew FCStd | after D-1 hands back AND `preflight_fix` phase 1 (true arcs in `common.py`) |
+
+Batches stay disjoint: each writes only its own `pd_<part>.py`, its own `step8pd_ext_<tag>.py`, its own FCStds and report; probes go to a per-agent file (`STEP8_FCSTD_OUT`, read back by the parity test through `STEP8_FCSTD_PROBE`, added in 8.75.8c). The authoritative repo probe run is made once at the conversion close.
+
+Batch map (34 designs; B0 is done):
+- Now, under the fixed pattern: B1a (3 designs), B2a (4), B3a (3), B4 (4), B5a (2) = 16 designs.
+- Wait for the S-4 apply (anchor stack, rails, tower, bar move): B1b column, rail; B2b anchor_block, loadcell_carrier; B3b top_guide, liftmotor, motor_keepout; B5b tower, tie_segment; B7 fastener_heads, fastener_heads_mov (proxies follow every moved part, so last). Prompts at their turn.
+- Wait for D-2: B6 collet (7 instances): regenerate the 7 collets by the params rule through the existing builder (print plan again: after the S-4 apply hands back the print plan), refresh JSON, then convert. G-27 (six of seven sizes at a 1.2 top wall, knife-edge) needs Sean's minimum first; one line to Sean.
+- Check: 6 (B0) + 16 + 12 (column, rail, anchor_block, loadcell_carrier, top_guide, liftmotor, motor_keepout, tower, tie_segment, fastener_heads, fastener_heads_mov, and collet is 1) = 6 + 16 + 11 + 1 = 34.
+
+Assembly (8.75.12): the script and tests start now against the six pilot FCStds in a scratch partial run; the full run writes `output/step8/jig_assembly.FCStd` and the STEP at the conversion close (8.75.16), when all 34 designs have FCStds.
+
+Release rewrite (8.75.15): NOT ready. It waits on (1) plan acceptance (8.75.7d and 7e), (2) outline validation SIGNED (8.75.14), (3) the S-4 apply's final numbers (capture 505.00, rail-end gap 10.00, tower 299.0, N5 1832.41, print plan total) so the tables are written once, (4) the Designer and Writer rulings on OPEN-3 to OPEN-7 (the load pose L2 at +125, the glossary terms trestles and tommy bar, mesh and hood, the cable route). Prompts for the Writer, Editor, Designer and Fact-Checker Wave 2 are written when 8.75.14 is signed. Quinn's Step 12.5 reads the 9f00b2c tables; send him the list of changed release files at the close.
+
+Order of spawn: now `w4_plan_revise`, `w4_preflight_fix`, `w4_assembly`; then on the sentinels above the three rechecks and validation, the five batches, the S-4 apply.

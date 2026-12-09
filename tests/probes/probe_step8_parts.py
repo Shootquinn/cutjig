@@ -379,11 +379,32 @@ def main():
         sh = shapes["holder"]
         d = sh.distToShape(shapes["stand_receiver"])[0] if "stand_receiver" in shapes else None
         inst["holder"]["datums"] = {"collar_top_z": round(sh.BoundBox.ZMax, 4), "receiver_gap": None if d is None else round(d, 4)}
+        # D-1 (Step 8.75, Design Note 63 (m)): collar outer radius on the clear azimuth (-90 deg), collar underside z, and the collar underside
+        # overlap area on the wingnut plate top (underside faces of the holder against the plate-top faces of the wingnut moved down by the gap)
+        ct_h = g("collar.thickness")
+        zc_u = sh.BoundBox.ZMax - ct_h
+        iv_c = ivals(sh, V(0, 0, sh.BoundBox.ZMax - ct_h / 2.0), V(0, -150, sh.BoundBox.ZMax - ct_h / 2.0))
+        inst["holder"]["datums"].update({"collar_r_out": round(max(i[1] for i in iv_c), 4) if iv_c else None, "collar_underside_z": round(zc_u, 4)})
+        if "wingnut" in shapes:
+            ns_ = shapes["wingnut"]
+            zp = ns_.BoundBox.ZMax
+            unders = [f for f in sh.Faces if type(f.Surface).__name__ == "Plane" and f.normalAt(0, 0).z < -0.999 and abs(f.BoundBox.ZMin - zc_u) < 1e-3]
+            tops = [f for f in ns_.Faces if type(f.Surface).__name__ == "Plane" and f.normalAt(0, 0).z > 0.999 and abs(f.BoundBox.ZMax - zp) < 1e-3]
+            area = 0.0
+            for fu in unders:
+                for ft in tops:
+                    mv = ft.copy()
+                    mv.translate(V(0, 0, zc_u - zp))
+                    area += fu.common(mv).Area
+            inst["holder"]["datums"]["plate_contact_area_mm2"] = round(area, 3)
     if "wingnut" in shapes:
         sh = shapes["wingnut"]
         bore = [f for f in sh.Faces if type(f.Surface).__name__ == "Cylinder" and abs(f.Surface.Radius - q["nut_r_crest"]) < 0.01]
         c = bore[0].Surface.Center if bore else None
         inst["wingnut"]["datums"] = {"axis_r": None if c is None else round(math.hypot(c.x, c.y), 4)}
+        zp_ = sh.BoundBox.ZMax
+        iv_h = ivals(sh, V(0, 0, zp_ - 1.0), V(0, -150, zp_ - 1.0))
+        inst["wingnut"]["datums"].update({"plate_top_z": round(zp_, 4), "plate_hole_r": round(min(i[0] for i in iv_h), 4) if iv_h else None})
     if "washer" in shapes and "holder" in shapes:
         ws, hs = shapes["washer"], shapes["holder"]
         z = (ws.BoundBox.ZMin + ws.BoundBox.ZMax) / 2.0
