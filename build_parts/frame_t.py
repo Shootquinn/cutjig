@@ -149,7 +149,7 @@ def export(p=None):
     jt = [("t_joint_0", build_joint(p, 1)), ("t_joint_1", build_joint(p, -1))]
     L.export_part("t_joint", jt, {
         "module": "build_parts/frame_t.py", "make": "bought stock 8020 joining hardware, x2, in place of the printed Qmod bracket (DN 63 (i))", "material": "bought",
-        "stock_part": "80/20 30-series 8-hole inside-corner bracket 8020-14089 (SKU unconfirmed, ASSUMED); x2, 16 M6 drop-in T-nuts (hardware.tnuts_per_bracket 8)",
+        "stock_part": "80/20 30-series 8-hole inside-corner bracket 8020-14089 (confirmed by Sean 2026-12-09, DECLARED); x2, 16 M6 drop-in T-nuts (hardware.tnuts_per_bracket 8)",
         "features": ["envelope only: 2 plates 57.35 x 6 x 57 on the stem side face and the crossbar -y face", "4 x D6.6 per leg on the T-slot lines at 29.2 pitch (ASSUMED)"]})
 
 

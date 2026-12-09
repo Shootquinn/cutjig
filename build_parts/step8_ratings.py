@@ -84,6 +84,15 @@ def ratings_86(p, g, out):
     SKIN, AL_BRG = 2.26, 1.5 * AL_YIELD
     k_skin = (2.0 * SKIN * D_C * AL_BRG) / v
     k_pull = math.pi * 16.0 * SKIN * 0.6 * AL_YIELD / tt                          # D16 washer pull-through on the far skin, shear 0.6 x 110
+    # skin bending under the nut clamp (Designer FIX 2): the 2.26 mm skin spans 13.5 mm between the T-slot cavity walls (ASSUMED fixed-fixed strip, yield AL_YIELD, plastic Mp = sy t^2 / 4 per mm).
+    # Clamp force on the skin = snug preload (2 N m, K 0.2: 1250 N) on every bolt plus the prying tension (the skin is far softer than the bolt, so the bolt carries the whole external tension).
+    SPAN, PRE = 13.5, 2000.0 / (0.2 * 8.0)
+    mp = AL_YIELD * SKIN ** 2 / 4.0
+    strip_t, strip_w, strip_l = g("descent.cleat_strip")
+    f_strip = 16.0 * mp / SPAN * strip_l                                          # uniform line load over the strip length: collapse force 16 Mp / L per mm
+    ext = k_t * sum(lev)                                                          # N, total external tension at N5
+    k_bend = (f_strip - len(lev) * PRE) / ext
+    k_wash = (8.0 * mp * 16.0 / SPAN - PRE) / tt                                  # plain D16 washer on the skin (point load across 16 mm), worst bolt: not used
     # pocket bearing: the tongue (cantilever from the pocket mouth) reacts N5 as a couple on the pocket faces over the block s length
     s_mouth, s_out = s_blk, g("frame_upper.radius") + 19.0
     f2 = N5 * (s_mouth - pad_s) / (s_out - s_mouth)                               # downward force on the tongue top at the outer end
@@ -94,14 +103,15 @@ def ratings_86(p, g, out):
           "block bearing %.1f x D%.0f (worst bolt)" % (BLOCK_T1_ - BLOCK_T0_, D_C): k_brg * N5,
           "bolt bearing on the two 2.26 mm skins of the hollow 30-6060 (2 x 2.26 x D%.0f x %.0f MPa = %.0f N against the worst bolt %.0f N)" % (D_C, AL_BRG, 2.0 * SKIN * D_C * AL_BRG, v): k_skin * N5,
           "D16 washer pull-through on the far 2.26 mm skin (worst bolt tension %.0f N)" % tt: k_pull * N5,
+          "skin bending under the %.0f x %.0f x %.0f strip (snug 2 N m preload %.0f N on each of 4 bolts + external tension %.0f N; collapse %.0f N)" % (strip_t, strip_w, strip_l, PRE, ext, f_strip): k_bend * N5,
           "arm tongue bearing on the pocket faces (%.0f N at the mouth, band %.1f x %.1f)" % (f1, 0.2 * (s_out - s_mouth), pdp): k_pocket * N5}
-    k = min(k_b, k_brg, k_skin, k_pull, k_pocket)
+    k = min(k_b, k_brg, k_skin, k_pull, k_pocket, k_bend)
     out["descent_cleat_joint"] = {"load": mc, "capacity": round(mc * k, 1), "unit": "N m", "sf": round(k, 3),
                                   "basis": "cleat block (%.0f tall steel, 4 x M8 10.9 through the hollow 30-6060, one line at s %s, z spread %.0f): N5 on the pad: %.1f N m in the s-z plane "
                                            "(bolt group rotation, sum r2 %.0f mm2) and %.1f N m out of plane (prying about the lower block edge, block tall, lever to the upper row %.0f); worst bolt shear %.0f N "
-                                           "(direct %.0f), tension %.0f N; M8 10.9 As %.1f mm2; governing: %s; elements (N): %s; friction grip alone (mu 0.2 ASSUMED) is not credited"
+                                           "(direct %.0f), tension %.0f N; M8 10.9 As %.1f mm2; governing: %s; elements (N): %s; friction grip alone (mu 0.2 ASSUMED) is not credited; skin bending: strip k %.2f, a plain D16 washer would give k %.2f (below 1: collapse at snug torque)"
                                            % (ch, bs[:1], abs(bz[0] - bz[-1]), m_t / 1000.0, sr2, m_s / 1000.0, max(lev), v, N5 / len(rel), tt, AS_C,
-                                              min(el, key=el.get), {a: round(b, 0) for a, b in el.items()}),
+                                              min(el, key=el.get), {a: round(b, 0) for a, b in el.items()}, k_bend, k_wash),
                                   "closes": "R2-16a, I-7"}
     # ---- foot saddle (column_foot): ribbed socket printed on its across-bar side, N5 axial credit (Step 8.6.4)
     M = g("icd.column_foot_moment")
@@ -195,10 +205,17 @@ def ratings_86(p, g, out):
     el = {"M8 8.8 tension (0.9 x 640 x 36.6)": BOLT88_FY * 0.9 * M8_AS,
           "washer pull-through on the 2.26 mm skin (D24 washer, shear 0.6 x %.0f MPa)" % AL_YIELD: math.pi * 24.0 * 2.26 * 0.6 * AL_YIELD,
           "bolt bearing on the two 2.26 mm skins (shear %.0f N per bolt)" % (fs / 2.0): 2 * 2.26 * 9.0 * 1.5 * AL_YIELD * 1.0}
+    # skin bending (Designer FIX 2): clamp snug 2 N m (K 0.2, 1250 N) on both bolts under a 25 x 3 x 90 strip; the 2.26 mm skin spans 13.5 mm between the cavity walls (ASSUMED fixed-fixed, plastic Mp = sy t^2 / 4)
+    PRE_S, SPAN_S, MP_S = 2000.0 / (0.2 * 8.0), 13.5, AL_YIELD * 2.26 ** 2 / 4.0
+    ts_, ws_, ls_ = g("loadcell.clamp_strip")
+    f_ss = 16.0 * MP_S / SPAN_S * ls_
+    el["skin bending under the %.0f x %.0f x %.0f strip (2 x snug %.0f N preload, collapse %.0f N, left for the stall tension)" % (ts_, ws_, ls_, PRE_S, f_ss)] = f_ss - 2.0 * PRE_S
+    f_w24 = 8.0 * MP_S * 24.0 / SPAN_S                                          # plain D24 washer, one bolt: reference only
+    sf_w24 = (f_w24 - PRE_S) / t_seat
     kk = min(el.values())
     out["loadcell_seat_clamp"] = {"load": round(t_seat, 1), "capacity": round(kk, 1), "unit": "N", "sf": round(kk / t_seat, 3),
-                                  "basis": "stall-up %.2f N at the screw r %.0f, lever %.0f to the clamp at s 311: bolt tension %.0f N on the 60 pitch, shear %.0f N per bolt; clamp torque limited to 10 N m (ASSUMED; the hollow section sets the preload limit); elements (N): %s"
-                                           % (fs, rj, lev_s, t_seat, fs / 2.0, {a: round(b, 0) for a, b in el.items()}), "closes": "Topologist F3 (Step 8.6.4 close)"}
+                                  "basis": "stall-up %.2f N at the screw r %.0f, lever %.0f to the clamp at s 311: bolt tension %.0f N on the 60 pitch, shear %.0f N per bolt; clamp torque snug, 2 N m (K 0.2, 1250 N preload, ASSUMED; the hollow section sets the preload limit); a plain D24 washer alone would give a skin-bending SF %.2f; elements (N): %s"
+                                           % (fs, rj, lev_s, t_seat, fs / 2.0, sf_w24, {a: round(b, 0) for a, b in el.items()}), "closes": "Topologist F3 (Step 8.6.4 close)"}
     # ---- bottom bracket one block
     lat = g("stabilizer.lateral_tip_load")
     arm = 195.0

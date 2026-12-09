@@ -127,7 +127,7 @@ Constraints (MEASURED / DECLARED): bolt centre s 311 (D9 spans 306.5 to 315.5, w
 | 4 | 101 | 1107, 1144, 1168, 1188 | 2.03 |
 | 4 (built) | 110 | 1106, 1146, 1176, 1196 | 2.286 |
 
-The built layout trades 9 mm of height for a 12.6 percent SF margin and a 40 pitch pair (1106 / 1146). Block z_S 1096 to 1206, |t| 30 to 62.5, s 288 to 330; bolt edge distance 10 at both ends; sum r2 4600 mm2, r_max 50, ratio 92.0. Worst bolt shear 2936 N against 6712 N skin bearing. Print or mill size: saw and mill from 110 x 35 flat bar (S235, ASSUMED), 110 x 42 x 32.5 finished; M6 keeper lengthened to M6 x 120 (moved to s 297, 14 from the bolt line).
+The built layout trades 9 mm of height for a 12.6 percent SF margin and a 40 pitch pair (1106 / 1146). Block z_S 1096 to 1206, |t| 30 to 62.5, s 288 to 330; bolt edge distance 10 at both ends; sum r2 4600 mm2, r_max 50, ratio 92.0. Worst bolt shear 2936 N against 6712 N skin bearing. Print or mill size: saw and mill from 110 x 35 flat bar (S235, ASSUMED), 110 x 42 x 32.5 finished; M6 keeper lengthened to M6 x 100 (moved to s 297, 14 from the bolt line).
 
 Nut stacks: 4 per column on one line, pitch 40 / 30 / 20 (centre to centre), D16 washers so the closest gap is 4 mm (nut across corners 14.4); stand-off tube OD 10 x 12.
 

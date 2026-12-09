@@ -4,9 +4,9 @@
  "material": "steel",
  "features": [
   "block s 288 to 330, |t| 30 to 62.5, 110 tall z_S 1096 to 1206",
-  "4 x D9 through along t on one line at s 311.0, z_S 1106 / 1146 / 1176 / 1196: M8 10.9 x 110 through the column, heads on the block outboard face, nuts on the far flank behind OD 10 x 12 stand-off tubes",
+  "4 x D9 through along t on one line at s 311.0, z_S 1106 / 1146 / 1176 / 1196: M8 10.9 x 110 through the column, heads on the block outboard face, nuts on the far flank behind a D16 washer on a 25 x 3 x 110 spreader strip (M8 x 110, 6.1 thread past the nut)",
   "open pocket 20.2 (z) x 17.5 (t) in the outboard face over the full s length for the arm plate tongue",
-  "keeper: D6.6 from the top face, D5.0 tap drill 18 deep in the lower half (M6 x 120 through the tongue)"
+  "keeper: D6.6 from the top face, D5.0 tap drill 18 deep in the lower half (M6 x 100 through the tongue, tap floor 108.6 below the block top)"
  ],
  "part": "cleat_block",
  "step": "output/step8/cleat_block.step",

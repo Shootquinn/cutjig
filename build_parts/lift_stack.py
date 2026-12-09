@@ -280,7 +280,7 @@ def export(p=None):
     L.export_part("loadcell_seat", [(f"loadcell_seat_{x}", build_seat(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "machined steel L", "material": "steel",
         "features": ["leg s 288 to 320, |t| 30 to 50, z_S 969.99 to 1039.99; shelf z_S 1039.99 to 1059.99 to s 320, |t| 64",
-                     "2 x M8 tapped (D6.8) through the leg at s 311, z_S 984.99 / 1044.99 (clamp bolts from the far flank through the hollow 30-6060; no spacer sleeve fits the section, clamp torque limited to 10 N m)",
+                     "2 x M8 tapped (D6.8) through the leg at s 311, z_S 984.99 / 1044.99 (clamp bolts from the far flank through the hollow 30-6060; no spacer sleeve fits the section, clamp torque snug, 2 N m, under a 25 x 3 x 90 spreader strip)",
                      "2 x D6.6 in the shelf at s 308 / 295 on the cell centre (cell fixed end, M6 from below)"]})
     L.export_part("top_guide", [(f"top_guide_{x}", build_top_guide(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "machined 6061", "material": "aluminium",
@@ -292,15 +292,15 @@ def export(p=None):
         "module": "build_parts/lift_stack.py", "make": "steel plate 20, sawn and drilled, tongue in the cleat block pocket", "material": "steel",
         "features": ["one 20 thick plate: bar |t| 70.96 to 110.96 from s 173.76 to 272, tie |t| 62 to 108 from s 263 to 330, tongue |t| 45 to 62.5 over s 288 to 330 (drops into the cleat block pocket)",
                      "post 40 x 15 x 96.86 at the pad azimuth (176 / 4 / 296), top z_S 1232.39",
-                     "1 x D6.6 keeper hole along z through the tongue at s 297, |t| 53.75 (M6 x 120 into the cleat block)",
+                     "1 x D6.6 keeper hole along z through the tongue at s 297, |t| 53.75 (M6 x 100 into the cleat block)",
                      "post top 2 x M6 tapped (D5.0) 12 deep for the pad",
                      "post 40 x 15 on the bar, one piece (cut from plate, no weld); the column bolts moved to the cleat block (DN 63 (i))"]})
     L.export_part("cleat_block", [(f"cleat_block_{x}", build_cleat_block(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "steel block 110 tall, sawn and milled, bolted through the column", "material": "steel",
         "features": ["block s 288 to 330, |t| 30 to 62.5, 110 tall z_S 1096 to 1206",
-                     "4 x D9 through along t on one line at s 311.0, z_S 1106 / 1146 / 1176 / 1196: M8 10.9 x 110 through the column, heads on the block outboard face, nuts on the far flank behind OD 10 x 12 stand-off tubes",
+                     "4 x D9 through along t on one line at s 311.0, z_S 1106 / 1146 / 1176 / 1196: M8 10.9 x 110 through the column, heads on the block outboard face, nuts on the far flank behind a D16 washer on a 25 x 3 x 110 spreader strip (M8 x 110, 6.1 thread past the nut)",
                      "open pocket 20.2 (z) x 17.5 (t) in the outboard face over the full s length for the arm plate tongue",
-                     "keeper: D6.6 from the top face, D5.0 tap drill 18 deep in the lower half (M6 x 120 through the tongue)"]})
+                     "keeper: D6.6 from the top face, D5.0 tap drill 18 deep in the lower half (M6 x 100 through the tongue, tap floor 108.6 below the block top)"]})
     L.export_part("descent_pad", [(f"descent_pad_{x}", build_pad(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "machined steel", "material": "steel",
         "features": ["40 x 15 x 12, top face z_S 1244.39", "2 x D6.6 (M6 into the post), counterbored D11 x 6.5: heads 0.5 below the contact face", "shims from descent.shim_set under the pad, faces coplanar to 0.05"]})

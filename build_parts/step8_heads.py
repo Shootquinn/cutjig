@@ -53,10 +53,15 @@ def heads(p):
         # cleat block: 4 x M8 ISO 4762 heads (dk 13, k 8) on the block outboard face t 62.5 to 70.5, nuts on the far flank of the column behind a washer (Step 8.6.5, B3)
         for j, (s_, z_) in enumerate(zip(g("descent.cleat_bolt_s"), [zz + D for zz in g("descent.cleat_bolt_z")])):
             add(st, f"head_cleat_{x}_{j}", C.place(C.tcyl(sa * 62.5, sa * (62.5 + k10), s_, z_, dk10 / 2), x), [f"cleat_block_{x}"])
-            xo, odt = g("descent.cleat_standoff")                                   # stand-off tube OD 10 x 12 from the flank, then washer D16 x 1.6 and the nut (Step 8.6.5)
-            stack = C.fuse([C.tcyl(-sa * 30.0, -sa * (30.0 + xo), s_, z_, odt / 2), C.tcyl(-sa * (30.0 + xo), -sa * (30.0 + xo + 1.6), s_, z_, 8.0),
-                            C.tcyl(-sa * (30.0 + xo + 1.6), -sa * (30.0 + xo + 1.6 + 6.8), s_, z_, 14.4 / 2)])
-            add(st, f"nut_cleat_{x}_{j}", C.place(stack, x), [col])
+            ts, wst, lst = g("descent.cleat_strip")                                  # spreader strip t thick on the far flank, then washer D16 x 1.6 and the nut (Step 8.6 Designer FIX 2)
+            stack = C.fuse([C.tcyl(-sa * (30.0 + ts), -sa * (30.0 + ts + 1.6), s_, z_, 8.0),
+                            C.tcyl(-sa * (30.0 + ts + 1.6), -sa * (30.0 + ts + 1.6 + 6.8), s_, z_, 14.4 / 2)])
+            add(st, f"nut_cleat_{x}_{j}", C.place(stack, x), [col, f"nut_cleat_strip_{x}"])
+        bzs = [zz + D for zz in g("descent.cleat_bolt_z")]
+        zm_ = (min(bzs) + max(bzs)) / 2.0
+        strip = C.tbox(g("descent.cleat_bolt_s")[0] - wst / 2.0, g("descent.cleat_bolt_s")[0] + wst / 2.0, -sa, 30.0, 30.0 + ts, zm_ - lst / 2.0, zm_ + lst / 2.0)
+        strip = C.cut(strip, [C.tcyl(-sa * 29.0, -sa * (31.0 + ts), s_, z_, 9.0 / 2) for s_, z_ in zip(g("descent.cleat_bolt_s"), bzs)])
+        add(st, f"nut_cleat_strip_{x}", C.place(strip, x), [col] + [f"nut_cleat_{x}_{j}" for j in range(4)])
         dk, k = ISO4762[8]
         # guide cap: M6 heads on the cap top
         dk6, k6 = ISO4762[6]
@@ -69,9 +74,15 @@ def heads(p):
         add(st, f"head_tower_{x}_2", C.place(C.zcyl(R, 0.0, NUT_M8[0] / 2, zt_tower - 8.0, zt_tower - 8.0 + NUT_M8[1]), x), [f"tower_{x}", f"frame_upper_{x}"])
         # load-cell seat clamp: M8 heads on the far flank
         sg = C.SIDE_SEAT[x]
+        tss, wss, lss = g("loadcell.clamp_strip")                                   # spreader strip on the far flank under the 2 clamp heads (Step 8.6 Designer FIX 2)
+        zcs = [z + D for z in g("loadcell.clamp_bolt_z")]
         for j, z in enumerate(g("loadcell.clamp_bolt_z")):
-            add(st, f"head_seat_{x}_{j}", C.place(C.tcyl(-sg * 30.0, -sg * (30.0 + k), g("loadcell.clamp_bolt_s"), z + D, dk / 2), x),
-                [col, f"loadcell_clamp_low_{x}", f"loadcell_clamp_{x}"])
+            add(st, f"head_seat_{x}_{j}", C.place(C.tcyl(-sg * (30.0 + tss), -sg * (30.0 + tss + k), g("loadcell.clamp_bolt_s"), z + D, dk / 2), x),
+                [col, f"loadcell_clamp_low_{x}", f"loadcell_clamp_{x}", f"head_seat_strip_{x}"])
+        cs = g("loadcell.clamp_bolt_s")
+        sstrip = C.tbox(cs - wss / 2.0, cs + wss / 2.0, -sg, 30.0, 30.0 + tss, sum(zcs) / 2.0 - lss / 2.0, sum(zcs) / 2.0 + lss / 2.0)
+        sstrip = C.cut(sstrip, [C.tcyl(-sg * 29.0, -sg * (31.0 + tss), cs, z_, 9.0 / 2) for z_ in zcs])
+        add(st, f"head_seat_strip_{x}", C.place(sstrip, x), [col, f"head_seat_{x}_0", f"head_seat_{x}_1"])
         # descent pad: M6 heads in the D11 x 6.5 counterbore, 0.5 below the contact face (O5)
         z1 = q["descent_stop_c"]["bbox"][5]
         for j, (s, t) in enumerate(ls.pad_bolt_pts(x)):

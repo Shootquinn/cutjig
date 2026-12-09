@@ -112,3 +112,20 @@ Run (venv, two suites, no rebuild, no re-probe): 464 collected, 464 pass, 0 fail
 # Gameplan lines to change
 
 none
+
+# 8.6.5 follow-up 4: swept clearances (Designer gate FIX 4, T-140)
+
+The sweep is a probe, not a pytest loop: new `tests/probes/probe_step8_sweep.py` (freecadcmd, about 125 to 150 s, MEASURED) writes `results/probes/step8_sweep.json` (sentinel SWEEP_OK). Tests read it: S1, S2, S3 and a control (3.8 s in pytest, MEASURED).
+
+- Range: dz -500 to 130 + park_dz = 135.16 (top_stop). One body moves rigidly, the other is fixed, exact `distToShape` per sample.
+- Step, with the reason: distance is 1-Lipschitz in dz, so a grid of step h misses the true minimum by at most h / 2. Coarse pass 10 mm over the range (64 samples), with a bounding-box prefilter (boxes more than 40 mm apart: the box gap, a lower bound, stands in, so most samples cost nothing). Every coarse sample within 30 mm of contact is re-sampled at 1 mm over +-10 mm. Deflection = 0.5 mm (fine step / 2), written in the record.
+- Tolerance: swept min >= 10.0 - 0.5 = 9.5 (`SWEEP_GAP` 10.0, from DN 63 (i); the deflection read from the record). Worst case it accepts a true gap of 9.0 if the true minimum falls between two 1 mm samples next to a coarse sample; every value below is 0.1 or more from the line.
+- Pairs (138): bridge arcs 2, 5, 8 (static) against Quinn's hood_23c, motor23_{a,b,c}, motor17_{a,b,c} (rigid with his ring: checked per pose, all pass); top bracket, bottom bracket and roller carrier (moving) against, per column, descent arm, descent pad, cleat block, load cell seat, load cell carrier, and every cleat head and nut stack (fastener_heads). The HGH15CA blocks are not solids in the build, so "stab block" and "lift block" are their brackets. Quinn's own cell solids (loadcell_x, loadcell_foot_x) are not swept: the cell moved 41 mm outboard (DN 63 (j)) and his solid reads 0.00 at dz -170 where no cell is; the built seat and carrier stand for it.
+- Result (MEASURED, 138 pairs): least gaps bridge arc 2 to hood_23c 10.00 at dz -220; bottom bracket a to cell carrier a 10.00 at dz -90 (b, c: 16.40); top bracket to arm and pad 10.11 at dz -500 (capture_end, also seen by the five poses); bottom bracket c to arm 10.40 at dz 110. Nothing under 10.0, so nothing is red first. The five-pose tests read 146 mm for the arc and hood: the sweep is what sees the 10.0.
+- Tests: `test_S1_sweep_record_covers_the_lift_range_at_a_stated_step` (range, coarse <= 10, fine <= 1, deflection), `test_S2_bridge_arcs_hold_the_gap_to_the_motors_and_hood_over_the_whole_stroke`, `test_S3_brackets_hold_the_gap_to_arm_pad_cleat_block_nuts_cell_seat_and_carrier`, `test_control_sweep_gap_deflection_and_absent_pair_fire`. The stub gate: the sweep file must be newer than the STEP files of the swept parts (list `SWEEP_PARTS`), so a rebuild forces a sweep re-run.
+- Run (two suites, venv): 468 collected. The last run, with the Engineer rebuilding build_parts (stand-off tubes), reads 430 pass, 38 fail; all 38 are W0 to W5 reds carrying "MISSING probe older than <part>.step" (76 messages): stale main probe, not a design or test fault. S1 to S3 and the control pass (run on a sweep taken after the last swept-part STEP). The sweep adds about 2.5 min in the probe and 4 s in pytest; the main probe (about 1170 s) is not changed.
+- The `-k "S1 or S2 or S3 or control_sweep"` run: 4 pass.
+
+# Gameplan lines to change
+
+none

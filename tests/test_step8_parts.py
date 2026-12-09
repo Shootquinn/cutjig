@@ -1902,3 +1902,74 @@ def test_control_print_plan_cap_and_stale_total_fire():
     assert print_plan_errors(plan, 300) == []
     assert print_plan_errors(dict(plan, total_machine_h=325.2, groups={"a": {"machine_h": 325.2}}), 300)      # over the cap
     assert print_plan_errors(dict(plan, total_machine_h=20.0), 300)                                           # a stale total
+
+
+# ================================================================== Step 8.6.5 swept clearances (T-140; Designer gate FIX 4)
+SWEEP = ROOT / "results" / "probes" / "step8_sweep.json"
+SWEEP_PARTS = ("tie_segment", "top_bracket", "bottom_bracket", "roller_carrier", "descent_arm", "descent_pad", "cleat_block", "loadcell_seat", "loadcell_carrier", "fastener_heads")   # same list as the probe
+SWEEP_GAP = 10.0                  # mm, least gap in the sweep (DN 63 (i): the bridge arcs, brackets and the arm / pad / cell hold 10.0)
+SWEEP_BRIDGE_ARCS = ("tie_seg_2", "tie_seg_5", "tie_seg_8")
+SWEEP_BRACKETS = tuple(f"{b}_{x}" for b in ("top_bracket", "bottom_bracket") for x in X)
+SWEEP_TARGETS = ("descent_arm", "descent_pad", "cleat_block", "loadcell_seat", "loadcell_carrier")      # per column, against each bracket
+
+
+def sweep_errors(data, gap, pairs_want):
+    """T-140: every wanted (static, moving) pair is in the sweep record and its least distance over dz -500 to top_stop is at least gap minus the deflection
+    (fine step / 2 = 0.5 mm: the grid can sit that far from the true minimum, distance being 1-Lipschitz in dz)."""
+    defl = data.get("deflection_mm", 0.5)
+    have = {(r["static"], r["moving"]): r for r in data.get("pairs", [])}
+    e = []
+    for pr in pairs_want:
+        r = have.get(pr)
+        if r is None:
+            e.append(f"{pr[0]}|{pr[1]}: ABSENT FEATURE in the sweep record")
+        elif r["min"] < gap - defl:
+            e.append(f"{pr[0]}|{pr[1]}: swept min {r['min']:.2f} at dz {r['dz_at_min']:.1f} < {gap} - {defl} (deflection)")
+    return e
+
+
+def _sweep_data():
+    assert SWEEP.exists() and SWEEP.stat().st_size > 0, f"MISSING sweep record {SWEEP.relative_to(ROOT)} (run tests/probes/probe_step8_sweep.py)"
+    data = json.loads(SWEEP.read_text(encoding="utf-8"))
+    assert data.get("sentinel") == "SWEEP_OK", "MISSING SWEEP_OK sentinel"
+    newest = max((STEP_DIR / f"{n}.step").stat().st_mtime for n in SWEEP_PARTS if (STEP_DIR / f"{n}.step").exists())
+    assert SWEEP.stat().st_mtime >= newest, "MISSING sweep record older than a swept part STEP file (re-run tests/probes/probe_step8_sweep.py)"
+    return data
+
+
+@H.label("discriminator", 8)
+def test_S1_sweep_record_covers_the_lift_range_at_a_stated_step():
+    """T-140: the sweep runs dz -500 to 130 + park_dz (top_stop), coarse step 10, fine step 1 near contact; the deflection it states is half the fine step."""
+    data, p = _sweep_data(), _load_layered()
+    assert data["dz_range"][0] == -500.0 and abs(data["dz_range"][1] - pose_dz(p)["top_stop"]) < 1e-6, f"sweep range {data['dz_range']} against -500 to {pose_dz(p)['top_stop']}"
+    assert data["coarse_mm"] <= 10.0 and data["fine_mm"] <= 1.0 and abs(data["deflection_mm"] - data["fine_mm"] / 2.0) < 1e-9
+
+
+@H.label("discriminator", 8)
+def test_S2_bridge_arcs_hold_the_gap_to_the_motors_and_hood_over_the_whole_stroke():
+    data = _sweep_data()
+    want = [(a, o) for a in SWEEP_BRIDGE_ARCS for o in ["hood_23c"] + [f"{b}_{x}" for b in ("motor23", "motor17") for x in X]]
+    have = {(r["static"], r["moving"]) for r in data["pairs"]}
+    # a Quinn solid that does not ride rigidly with his ring is named in the notes and is not a wanted pair
+    skipped = {n.split(":")[0] for n in data.get("notes", [])}
+    want = [w for w in want if w[1] not in skipped or w in have]
+    assert any(w[1] == "hood_23c" for w in want), "hood_23c missing from the sweep"
+    fail_first(sweep_errors(data, SWEEP_GAP, want))
+
+
+@H.label("discriminator", 8)
+def test_S3_brackets_hold_the_gap_to_arm_pad_cleat_block_nuts_cell_seat_and_carrier():
+    data = _sweep_data()
+    want = [(f"{t}_{x}", f"{b}_{x}") for x in X for b in ("top_bracket", "bottom_bracket") for t in SWEEP_TARGETS]
+    names = {r["static"] for r in data["pairs"]}
+    want += [(n, f"{b}_{x}") for x in X for b in ("top_bracket", "bottom_bracket") for n in sorted(names) if n.startswith((f"head_cleat_{x}_", f"nut_cleat_{x}_"))]
+    assert any(w[0].startswith("nut_cleat") for w in want), "no nut stack in the sweep record"
+    fail_first(sweep_errors(data, SWEEP_GAP, want))
+
+
+@H.label("invariant", 4)
+def test_control_sweep_gap_deflection_and_absent_pair_fire():
+    data = {"deflection_mm": 0.5, "pairs": [{"static": "a", "moving": "b", "min": 10.0, "dz_at_min": -210.0}, {"static": "c", "moving": "d", "min": 9.6, "dz_at_min": 0.0}]}
+    assert sweep_errors(data, 10.0, [("a", "b"), ("c", "d")]) == []                 # 9.6 passes: inside the 0.5 deflection of 10.0 is 9.5
+    assert sweep_errors(dict(data, pairs=[dict(data["pairs"][0], min=9.4)]), 10.0, [("a", "b")])      # 9.4 fires
+    assert sweep_errors(data, 10.0, [("a", "x")])                                   # a missing pair reads absent

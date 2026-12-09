@@ -8,25 +8,36 @@
    "cleat_block_a"
   ],
   "nut_cleat_a_0": [
-   "column_a"
+   "column_a",
+   "nut_cleat_strip_a"
   ],
   "head_cleat_a_1": [
    "cleat_block_a"
   ],
   "nut_cleat_a_1": [
-   "column_a"
+   "column_a",
+   "nut_cleat_strip_a"
   ],
   "head_cleat_a_2": [
    "cleat_block_a"
   ],
   "nut_cleat_a_2": [
-   "column_a"
+   "column_a",
+   "nut_cleat_strip_a"
   ],
   "head_cleat_a_3": [
    "cleat_block_a"
   ],
   "nut_cleat_a_3": [
-   "column_a"
+   "column_a",
+   "nut_cleat_strip_a"
+  ],
+  "nut_cleat_strip_a": [
+   "column_a",
+   "nut_cleat_a_0",
+   "nut_cleat_a_1",
+   "nut_cleat_a_2",
+   "nut_cleat_a_3"
   ],
   "head_topguide_a_0": [
    "top_guide_a",
@@ -57,12 +68,19 @@
   "head_seat_a_0": [
    "column_a",
    "loadcell_clamp_low_a",
-   "loadcell_clamp_a"
+   "loadcell_clamp_a",
+   "head_seat_strip_a"
   ],
   "head_seat_a_1": [
    "column_a",
    "loadcell_clamp_low_a",
-   "loadcell_clamp_a"
+   "loadcell_clamp_a",
+   "head_seat_strip_a"
+  ],
+  "head_seat_strip_a": [
+   "column_a",
+   "head_seat_a_0",
+   "head_seat_a_1"
   ],
   "head_pad_a_0": [
    "descent_pad_a",
@@ -78,25 +96,36 @@
    "cleat_block_b"
   ],
   "nut_cleat_b_0": [
-   "column_b"
+   "column_b",
+   "nut_cleat_strip_b"
   ],
   "head_cleat_b_1": [
    "cleat_block_b"
   ],
   "nut_cleat_b_1": [
-   "column_b"
+   "column_b",
+   "nut_cleat_strip_b"
   ],
   "head_cleat_b_2": [
    "cleat_block_b"
   ],
   "nut_cleat_b_2": [
-   "column_b"
+   "column_b",
+   "nut_cleat_strip_b"
   ],
   "head_cleat_b_3": [
    "cleat_block_b"
   ],
   "nut_cleat_b_3": [
-   "column_b"
+   "column_b",
+   "nut_cleat_strip_b"
+  ],
+  "nut_cleat_strip_b": [
+   "column_b",
+   "nut_cleat_b_0",
+   "nut_cleat_b_1",
+   "nut_cleat_b_2",
+   "nut_cleat_b_3"
   ],
   "head_topguide_b_0": [
    "top_guide_b",
@@ -127,12 +156,19 @@
   "head_seat_b_0": [
    "column_b",
    "loadcell_clamp_low_b",
-   "loadcell_clamp_b"
+   "loadcell_clamp_b",
+   "head_seat_strip_b"
   ],
   "head_seat_b_1": [
    "column_b",
    "loadcell_clamp_low_b",
-   "loadcell_clamp_b"
+   "loadcell_clamp_b",
+   "head_seat_strip_b"
+  ],
+  "head_seat_strip_b": [
+   "column_b",
+   "head_seat_b_0",
+   "head_seat_b_1"
   ],
   "head_pad_b_0": [
    "descent_pad_b",
@@ -148,25 +184,36 @@
    "cleat_block_c"
   ],
   "nut_cleat_c_0": [
-   "column_c"
+   "column_c",
+   "nut_cleat_strip_c"
   ],
   "head_cleat_c_1": [
    "cleat_block_c"
   ],
   "nut_cleat_c_1": [
-   "column_c"
+   "column_c",
+   "nut_cleat_strip_c"
   ],
   "head_cleat_c_2": [
    "cleat_block_c"
   ],
   "nut_cleat_c_2": [
-   "column_c"
+   "column_c",
+   "nut_cleat_strip_c"
   ],
   "head_cleat_c_3": [
    "cleat_block_c"
   ],
   "nut_cleat_c_3": [
-   "column_c"
+   "column_c",
+   "nut_cleat_strip_c"
+  ],
+  "nut_cleat_strip_c": [
+   "column_c",
+   "nut_cleat_c_0",
+   "nut_cleat_c_1",
+   "nut_cleat_c_2",
+   "nut_cleat_c_3"
   ],
   "head_topguide_c_0": [
    "top_guide_c",
@@ -197,12 +244,19 @@
   "head_seat_c_0": [
    "column_c",
    "loadcell_clamp_low_c",
-   "loadcell_clamp_c"
+   "loadcell_clamp_c",
+   "head_seat_strip_c"
   ],
   "head_seat_c_1": [
    "column_c",
    "loadcell_clamp_low_c",
-   "loadcell_clamp_c"
+   "loadcell_clamp_c",
+   "head_seat_strip_c"
+  ],
+  "head_seat_strip_c": [
+   "column_c",
+   "head_seat_c_0",
+   "head_seat_c_1"
   ],
   "head_pad_c_0": [
    "descent_pad_c",
@@ -248,7 +302,7 @@
   ]
  },
  "features": [
-  "ISO 4762 heads dk x k, DIN 7984 M4 low heads, ISO 4032 M8 nuts as e-diameter cylinders, ISO 7379 d 5 heads, M12x1.5 thin nut, DIN 6319 stacks; 65 instances"
+  "ISO 4762 heads dk x k, DIN 7984 M4 low heads, ISO 4032 M8 nuts as e-diameter cylinders, ISO 7379 d 5 heads, M12x1.5 thin nut, DIN 6319 stacks; 71 instances"
  ],
  "part": "fastener_heads",
  "step": "output/step8/fastener_heads.step",
@@ -271,13 +325,13 @@
    "id": "nut_cleat_a_0",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 2371.626,
+   "volume_mm3": 1429.148,
    "bbox": [
-    -258.664,
-    178.981,
+    -259.762,
+    180.079,
     1098.0,
-    -237.899,
-    202.748,
+    -242.399,
+    194.953,
     1114.0
    ]
   },
@@ -299,13 +353,13 @@
    "id": "nut_cleat_a_1",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 2371.626,
+   "volume_mm3": 1429.148,
    "bbox": [
-    -258.664,
-    178.981,
+    -259.762,
+    180.079,
     1138.0,
-    -237.899,
-    202.748,
+    -242.399,
+    194.953,
     1154.0
    ]
   },
@@ -327,13 +381,13 @@
    "id": "nut_cleat_a_2",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 2371.626,
+   "volume_mm3": 1429.148,
    "bbox": [
-    -258.664,
-    178.981,
+    -259.762,
+    180.079,
     1168.0,
-    -237.899,
-    202.748,
+    -242.399,
+    194.953,
     1184.0
    ]
   },
@@ -355,14 +409,28 @@
    "id": "nut_cleat_a_3",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 2371.626,
+   "volume_mm3": 1429.148,
    "bbox": [
-    -258.664,
-    178.981,
+    -259.762,
+    180.079,
     1188.0,
-    -237.899,
-    202.748,
+    -242.399,
+    194.953,
     1204.0
+   ]
+  },
+  {
+   "id": "nut_cleat_strip_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 7486.593,
+   "bbox": [
+    -265.159,
+    175.231,
+    1096.0,
+    -242.009,
+    190.329,
+    1206.0
    ]
   },
   {
@@ -469,11 +537,11 @@
    "solids": 1,
    "volume_mm3": 1061.858,
    "bbox": [
-    -259.963,
-    178.231,
+    -258.463,
+    180.829,
     978.49,
-    -244.705,
-    191.659,
+    -243.205,
+    194.257,
     991.49
    ]
   },
@@ -483,12 +551,26 @@
    "solids": 1,
    "volume_mm3": 1061.858,
    "bbox": [
-    -259.963,
-    178.231,
+    -258.463,
+    180.829,
     1038.49,
-    -244.705,
-    191.659,
+    -243.205,
+    194.257,
     1051.49
+   ]
+  },
+  {
+   "id": "head_seat_strip_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 6368.296,
+   "bbox": [
+    -265.159,
+    175.231,
+    969.99,
+    -242.009,
+    190.329,
+    1059.99
    ]
   },
   {
@@ -537,13 +619,13 @@
    "id": "nut_cleat_b_0",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 2371.626,
+   "volume_mm3": 1429.148,
    "bbox": [
-    237.899,
-    178.981,
+    242.399,
+    180.079,
     1098.0,
-    258.664,
-    202.748,
+    259.762,
+    194.953,
     1114.0
    ]
   },
@@ -565,13 +647,13 @@
    "id": "nut_cleat_b_1",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 2371.626,
+   "volume_mm3": 1429.148,
    "bbox": [
-    237.899,
-    178.981,
+    242.399,
+    180.079,
     1138.0,
-    258.664,
-    202.748,
+    259.762,
+    194.953,
     1154.0
    ]
   },
@@ -593,13 +675,13 @@
    "id": "nut_cleat_b_2",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 2371.626,
+   "volume_mm3": 1429.148,
    "bbox": [
-    237.899,
-    178.981,
+    242.399,
+    180.079,
     1168.0,
-    258.664,
-    202.748,
+    259.762,
+    194.953,
     1184.0
    ]
   },
@@ -621,14 +703,28 @@
    "id": "nut_cleat_b_3",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 2371.626,
+   "volume_mm3": 1429.148,
    "bbox": [
-    237.899,
-    178.981,
+    242.399,
+    180.079,
     1188.0,
-    258.664,
-    202.748,
+    259.762,
+    194.953,
     1204.0
+   ]
+  },
+  {
+   "id": "nut_cleat_strip_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 7486.593,
+   "bbox": [
+    242.009,
+    175.231,
+    1096.0,
+    265.159,
+    190.329,
+    1206.0
    ]
   },
   {
@@ -735,11 +831,11 @@
    "solids": 1,
    "volume_mm3": 1061.858,
    "bbox": [
-    244.705,
-    178.231,
+    243.205,
+    180.829,
     978.49,
-    259.963,
-    191.659,
+    258.463,
+    194.257,
     991.49
    ]
   },
@@ -749,12 +845,26 @@
    "solids": 1,
    "volume_mm3": 1061.858,
    "bbox": [
-    244.705,
-    178.231,
+    243.205,
+    180.829,
     1038.49,
-    259.963,
-    191.659,
+    258.463,
+    194.257,
     1051.49
+   ]
+  },
+  {
+   "id": "head_seat_strip_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 6368.296,
+   "bbox": [
+    242.009,
+    175.231,
+    969.99,
+    265.159,
+    190.329,
+    1059.99
    ]
   },
   {
@@ -803,12 +913,12 @@
    "id": "nut_cleat_c_0",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 2371.626,
+   "volume_mm3": 1429.148,
    "bbox": [
-    -50.4,
+    -41.4,
     -319.0,
     1098.0,
-    -30.0,
+    -33.0,
     -303.0,
     1114.0
    ]
@@ -831,12 +941,12 @@
    "id": "nut_cleat_c_1",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 2371.626,
+   "volume_mm3": 1429.148,
    "bbox": [
-    -50.4,
+    -41.4,
     -319.0,
     1138.0,
-    -30.0,
+    -33.0,
     -303.0,
     1154.0
    ]
@@ -859,12 +969,12 @@
    "id": "nut_cleat_c_2",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 2371.626,
+   "volume_mm3": 1429.148,
    "bbox": [
-    -50.4,
+    -41.4,
     -319.0,
     1168.0,
-    -30.0,
+    -33.0,
     -303.0,
     1184.0
    ]
@@ -887,14 +997,28 @@
    "id": "nut_cleat_c_3",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 2371.626,
+   "volume_mm3": 1429.148,
    "bbox": [
-    -50.4,
+    -41.4,
     -319.0,
     1188.0,
-    -30.0,
+    -33.0,
     -303.0,
     1204.0
+   ]
+  },
+  {
+   "id": "nut_cleat_strip_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 7486.593,
+   "bbox": [
+    -33.0,
+    -323.5,
+    1096.0,
+    -30.0,
+    -298.5,
+    1206.0
    ]
   },
   {
@@ -1001,10 +1125,10 @@
    "solids": 1,
    "volume_mm3": 1061.858,
    "bbox": [
-    30.0,
+    33.0,
     -317.5,
     978.49,
-    38.0,
+    41.0,
     -304.5,
     991.49
    ]
@@ -1015,12 +1139,26 @@
    "solids": 1,
    "volume_mm3": 1061.858,
    "bbox": [
-    30.0,
+    33.0,
     -317.5,
     1038.49,
-    38.0,
+    41.0,
     -304.5,
     1051.49
+   ]
+  },
+  {
+   "id": "head_seat_strip_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 6368.296,
+   "bbox": [
+    30.0,
+    -323.5,
+    969.99,
+    33.0,
+    -298.5,
+    1059.99
    ]
   },
   {
