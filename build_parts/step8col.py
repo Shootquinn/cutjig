@@ -91,7 +91,7 @@ def solid(sh):
 
 # bracket foot bolt points shared by the printed feet (inserts) and the metal rings (clearance), column frame (s, |t|), mirrored in t
 TOP_FOOT_ST = [(198.0, 47.35), (214.0, 47.35)]
-BOT_FOOT_ST = [(s_, t_) for s_ in (122.0, 132.0, 142.0, 152.0) for t_ in (37.0, 49.0)]   # arm side only (mirrored for column a), s 120..152 for the suite zone
+BOT_FOOT_ST = [(s_, t_) for s_ in (125.0, 135.0, 145.0) for t_ in (37.0, 49.0)]   # arm side only (mirrored for column a): 3 rows x 2; worst hole edge to the ring rim (145, 49) 9.2 >= 1.5 D 8.25 (Step 8.6.4 close, Loftsman F3)
 
 
 def to_world_xy(th_deg, s, t):
@@ -99,4 +99,4 @@ def to_world_xy(th_deg, s, t):
     return (s * math.cos(th) - t * math.sin(th), s * math.sin(th) + t * math.cos(th))
 
 
-LINK_BOLT_ST = [(142.0, -39.5), (142.0, 39.5), (156.0, -39.5), (156.0, 39.5)]   # PVC link socket bolts, link frame (s radial at the link azimuth, t)
+LINK_BOLT_ST = [(137.5, -44.0), (137.5, 44.0), (146.5, -44.0), (146.5, 44.0)]   # PVC link socket bolts, link frame (s radial at the link azimuth, t)

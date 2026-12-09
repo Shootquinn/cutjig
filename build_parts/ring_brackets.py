@@ -12,11 +12,12 @@ import step8lib as L  # noqa: E402
 import step8col as C  # noqa: E402
 
 FACE_S = 253.0          # HGH15CA mounting face: column radius 311 less the 58.0 of Quinn's drawing (suite flange_face_s_want)
-HW = 59.69834843183213  # top bracket half width in t (top_bracket.foot_t[1])
+_P = L.params()
+T_TOP, T_BOT = L.G(_P, "guide.lift_rail_t"), L.G(_P, "guide.stab_rail_t")   # block rail lines read from params (Step 8.6.4 close, Loftsman F10)
+HW = L.G(_P, "top_bracket.foot_t")[1]                                       # top bracket half width in t
 TOP_INSERT_ST = C.TOP_FOOT_ST
 BOT_INSERT_ST = C.BOT_FOOT_ST
 ARM_W = 28.0           # bottom-bracket arm width in t (was 30: 8.55 to the descent post of column c, Step 8.6.4)
-T_TOP, T_BOT = -15.0, 15.0     # lift block on the rail at t -15, stabilizer block on the rail at t +15
 ARM_SIDE = C.ARM_SIDE   # one sign table, step8col (Step 8.6.4): bracket arm, stabilizer-ring holes, heads
 
 
@@ -83,7 +84,7 @@ def build_bottom(p, x):
     fl_z0, fl_z1 = zc - bp / 2 - 13.0, zc + h_half
     parts = [C.box(s_f0, FACE_S, min(T_BOT - 23.0, sg * 52.0), max(T_BOT + 23.0, sg * 52.0), fl_z0, fl_z1)]
     parts.append(C.tbox(s_f0, FACE_S, sg, 40.0, 50.0, z_top, fl_z0 + 0.5))                     # leg, |t| 40 to 50
-    parts.append(C.tbox(122.0 - 7.0, FACE_S, sg, arm_t0, arm_t0 + ARM_W, z_top, z_top + pad))   # arm 28 wide on the ring top, s 115 to 253 (10.55 to Quinn's descent post at |t| 69.7, g_min 10)
+    parts.append(C.tbox(BOT_INSERT_ST[0][0] - 7.0, FACE_S, sg, arm_t0, arm_t0 + ARM_W, z_top, z_top + pad))   # arm 28 wide on the ring top, s 118 to 253 (10.55 to Quinn's descent post at |t| 69.7; 11.15 to the roller carrier corner, g_min 10)
     gus = [(152.0, z_top + pad - 0.5), (s_f0 + 0.5, z_top + pad - 0.5), (s_f0 + 0.5, z_top + 100.0)]
     parts.append(gus_solid(gus, sg))
     body = C.fuse(parts)
@@ -121,8 +122,8 @@ def export(p=None):
         "print_placement": {f"bottom_bracket_{x}": PRINT_PLACEMENT[f"bottom_bracket_{x}"] for x in "abc"}, "record": bots[0][1],
         "features": ["stands on the stabilizer ring top, flipped: block centre 200 above the ring (z_S %.2f), height 230.7" % bots[0][1]["zc"],
                      "flange 10 on the HGH15CA face s 243 to 253, 4 x D4.5 on 26 x 26 at t 2 / 28; steel washer plate 40 x 40 x 3 in a pocket on the inboard face",
-                     "leg |t| 40 to 50 down to a 10 thick arm on the ring top (t 31.15 to 59.15, s 115 to 253) with a 10 thick gusset; arm side opposite the load cell (a: -t, b and c: +t)",
-                     "8 x D6.4 M5 heat-set insert bores in the arm, 4 s x 2 t, M5 from below through the ring",
+                     "leg |t| 40 to 50 down to a 10 thick arm on the ring top (t 31.15 to 59.15, s 118 to 253) with a 10 thick gusset; arm side opposite the load cell (a: -t, b and c: +t)",
+                     "6 x D6.4 M5 heat-set insert bores in the arm, 3 s (125 / 135 / 145) x 2 t, M5 from below through the ring",
                      "print: flange face on the bed, s along printer Z"]})
 
 

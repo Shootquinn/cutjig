@@ -69,9 +69,14 @@ def ratings_86(p, g, out):
     k_b = 1.0 / util(1.0)
     k_brg = (20.0 * D_C * STEEL_YIELD * 1.5) / v        # bearing in the 20 plate (S235 x 1.5)
     k_slip = 2 * 0.2 * 0.7 * 0.9 * FY_C * AS_C / (2 * v)                         # friction grip 0.7 proof, mu 0.2 ASSUMED, resisting shear couple
+    # the 30-6060 is hollow (MEASURED slice, Step 8.6.4 close): the bolt bears on the near and the far 2.26 mm skin only; no spacer tube fits (section scan: no cylinder of
+    # OD 2 or more lies along t between the skins at any s), so there is no sleeve to carry the clamp load or the bearing
+    SKIN, AL_BRG = 2.26, 1.5 * AL_YIELD
+    k_skin = (2.0 * SKIN * D_C * AL_BRG) / v
     el = {"M8 10.9 shear + tension interaction (worst bolt V %.0f N, T %.0f N)" % (v, tt): k_b * N5,
-          "plate bearing 20 x D%.0f (worst bolt)" % D_C: k_brg * N5}
-    k = min(k_b, k_brg)
+          "plate bearing 20 x D%.0f (worst bolt)" % D_C: k_brg * N5,
+          "bolt bearing on the two 2.26 mm skins of the hollow 30-6060 (2 x 2.26 x D%.0f x %.0f MPa = %.0f N against the worst bolt %.0f N)" % (D_C, AL_BRG, 2.0 * SKIN * D_C * AL_BRG, v): k_skin * N5}
+    k = min(k_b, k_brg, k_skin)
     out["descent_cleat_joint"] = {"load": mc, "capacity": round(mc * k, 1), "unit": "N m", "sf": round(k, 3),
                                   "basis": "N5 on the pad: %.1f N m in the s-z plane (bolt pair on pitch %.0f in s: couple %.0f N in z) and %.1f N m out of plane; worst bolt shear %.0f N "
                                            "(direct %.0f), tension %.0f N (pivot on the lower block edge, lever 10); M8 10.9 As %.1f mm2; governing: %s; elements (N): %s; friction "
@@ -156,20 +161,35 @@ def ratings_86(p, g, out):
     _put(out, "top_guide_stall_up", fs, "N", el, "liftload.f_stall_up up on the stop face at r %.1f; lever %.1f to the pivot s 281; 4 x M6 into D8 inserts at s 255 / 276" % (rj, levp), "G-7, R2-1")
     # ---- tower: M8 rod from the column bore holds the tower down at the stall-up; T-nut bolts hold the outer wall
     rod_t = fs * 3.0                                                          # worst: a jam lifts one tower with the three screws' stall (3 x 402.61 shared on one link position)
-    el = {"M8 rod 4.8 tension (0.9 x 310 MPa proof, ASSUMED class 4.8, As 36.6)": 0.9 * 310.0 * 36.6,
-          "M8 washer bearing on the pocket floor (D16, printed yield_z x creep)": pz * math.pi / 4.0 * (16.0 ** 2 - 9.0 ** 2)}
-    _put(out, "tower_stall_up", fs, "N", el, "402.61 N stall-up reaction down the tower on the M8 rod (stall moment %.1f N m at the stop boss)" % g("tower.stall_moment"), "DN 63 tower")
+    # two M8 rods in the outboard cell bores of the column (s 326, t +-15; the 30-6060 has no centre bore, Step 8.6.4 close); worst case one rod takes the whole stall-up
+    thr = 0.5 * math.pi * 8.0 * 20.0 * 0.6 * AL_YIELD                        # M8 thread tapped 20 deep in the cell bore, shear 0.6 x 110 on 0.5 x pi x d x Le
+    el = {"M8 rod 4.8 tension (0.9 x 310 MPa proof, ASSUMED class 4.8, As 36.6), one rod": 0.9 * 310.0 * 36.6,
+          "M8 washer bearing on the pocket floor (D16, printed yield_z x creep), one rod": pz * math.pi / 4.0 * (16.0 ** 2 - 9.0 ** 2),
+          "M8 thread tapped 20 deep in the column cell bore (0.5 pi d Le x 0.6 x %.0f MPa ASSUMED 6063-T5), one rod" % AL_YIELD: thr,
+          "T-nut bolts 2 x M6 at the skirt are not credited": 1e9}
+    el.pop("T-nut bolts 2 x M6 at the skirt are not credited")
+    _put(out, "tower_stall_up", fs, "N", el, "402.61 N stall-up reaction down the tower on one of two M8 rods (cell bores s 326, t +-15; stall moment %.1f N m at the stop boss)" % g("tower.stall_moment"), "DN 63 tower")
+    # ---- load-cell seat clamp: 2 x M8 across the hollow 30-6060 at s 311, z pitch 60 (clamp from the far flank into the tapped steel leg); load = stall-up reaction at the screw r 205, lever to s 311
+    lev_s = 311.0 - rj
+    t_seat = fs * lev_s / 60.0 / 1000.0 * 1000.0                              # N tension per bolt, pivot on the lower bolt row, couple on the 60 pitch (conservative: one bolt)
+    el = {"M8 8.8 tension (0.9 x 640 x 36.6)": BOLT88_FY * 0.9 * M8_AS,
+          "washer pull-through on the 2.26 mm skin (D24 washer, shear 0.6 x %.0f MPa)" % AL_YIELD: math.pi * 24.0 * 2.26 * 0.6 * AL_YIELD,
+          "bolt bearing on the two 2.26 mm skins (shear %.0f N per bolt)" % (fs / 2.0): 2 * 2.26 * 9.0 * 1.5 * AL_YIELD * 1.0}
+    kk = min(el.values())
+    out["loadcell_seat_clamp"] = {"load": round(t_seat, 1), "capacity": round(kk, 1), "unit": "N", "sf": round(kk / t_seat, 3),
+                                  "basis": "stall-up %.2f N at the screw r %.0f, lever %.0f to the clamp at s 311: bolt tension %.0f N on the 60 pitch, shear %.0f N per bolt; clamp torque limited to 10 N m (ASSUMED; the hollow section sets the preload limit); elements (N): %s"
+                                           % (fs, rj, lev_s, t_seat, fs / 2.0, {a: round(b, 0) for a, b in el.items()}), "closes": "Topologist F3 (Step 8.6.4 close)"}
     # ---- bottom bracket one block
     lat = g("stabilizer.lateral_tip_load")
     arm = 195.0
     m_b = lat * arm / 1000.0
     t_m4 = m_b * 1000.0 / 26.0 / 2.0
-    t_m5 = m_b * 1000.0 / (2 * 49.0) / 4.0                                     # 8 M5 inserts, 2 t rows 12 apart... arm couple lever 49 across
+    t_m5 = m_b * 1000.0 / (2 * 49.0) / 3.0                                     # 6 M5 inserts (3 rows x 2 t), arm couple lever 49 across
     ins5 = math.pi * 6.4 * 8.0 * 0.5 * pz
     el = {"HGH15CA static moment (MP/MY 100 N m, ASSUMED catalogue)": 100.0 / m_b * lat,
           "M4 8.8 bolt tension (2 bolts, 26 spacing)": lat * (BOLT88_FY * M4_AS) / t_m4,
           "printed flange pull-through under the 40 x 40 x 3 plate (yield_z x creep)": lat * (40.0 * 40.0 - 4 * math.pi * 2.25 ** 2) * pz / (2 * t_m4),
-          "arm M5 insert pull-out (D6.4 x 8 deep, 4 inserts per side at lever 49)": lat * 4 * ins5 / (m_b * 1000.0 / 49.0)}
+          "arm M5 insert pull-out (D6.4 x 8 deep, 3 inserts per side at lever 49)": lat * 3 * ins5 / (m_b * 1000.0 / 49.0)}
     _put(out, "bottom_bracket_one_block", lat, "N", el, "stabilizer.lateral_tip_load at the ring mid-plane, lever %.0f to the block centre (%.2f N m)" % (arm, m_b), "G-3, N18")
     # ---- PVC links: two pipes per position, fault load
     fl_ = g("link.fault_load")

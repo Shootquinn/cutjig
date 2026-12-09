@@ -12,7 +12,7 @@
   "link_socket_330_bot": []
  },
  "features": [
-  "45 tall, 90 x 50, two D26.97 bores 35 deep (10 floor), 4 x D6.4 M5 heat-set insert holes to the ring face",
+  "45 tall, 110 x 50, two D26.97 bores 35 deep (10 floor), 4 x D6.4 M5 heat-set insert holes to the ring face",
   "M5 cross pin through socket and pipe at fit-up"
  ],
  "part": "link_socket",
@@ -22,12 +22,12 @@
    "id": "link_socket_90_top",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 161480.709,
+   "volume_mm3": 206480.709,
    "bbox": [
-    -45.0,
+    -55.0,
     125.0,
     1699.39,
-    45.0,
+    55.0,
     175.0,
     1744.39
    ]
@@ -36,12 +36,12 @@
    "id": "link_socket_90_bot",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 161480.709,
+   "volume_mm3": 206480.709,
    "bbox": [
-    -45.0,
+    -55.0,
     125.0,
     1002.39,
-    45.0,
+    55.0,
     175.0,
     1047.39
    ]
@@ -50,13 +50,13 @@
    "id": "link_socket_210_top",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 161480.709,
+   "volume_mm3": 206480.709,
    "bbox": [
-    -174.054,
-    -126.471,
+    -179.054,
+    -135.131,
     1699.39,
-    -85.753,
-    -23.529,
+    -80.753,
+    -14.869,
     1744.39
    ]
   },
@@ -64,13 +64,13 @@
    "id": "link_socket_210_bot",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 161480.709,
+   "volume_mm3": 206480.709,
    "bbox": [
-    -174.054,
-    -126.471,
+    -179.054,
+    -135.131,
     1002.39,
-    -85.753,
-    -23.529,
+    -80.753,
+    -14.869,
     1047.39
    ]
   },
@@ -78,13 +78,13 @@
    "id": "link_socket_330_top",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 161480.709,
+   "volume_mm3": 206480.709,
    "bbox": [
-    85.753,
-    -126.471,
+    80.753,
+    -135.131,
     1699.39,
-    174.054,
-    -23.529,
+    179.054,
+    -14.869,
     1744.39
    ]
   },
@@ -92,13 +92,13 @@
    "id": "link_socket_330_bot",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 161480.709,
+   "volume_mm3": 206480.709,
    "bbox": [
-    85.753,
-    -126.471,
+    80.753,
+    -135.131,
     1002.39,
-    174.054,
-    -23.529,
+    179.054,
+    -14.869,
     1047.39
    ]
   }

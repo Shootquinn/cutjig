@@ -1,6 +1,6 @@
 """Step 8.6.3 tower (Design Note 63 (a), (e)): printed CF-PC socket and tower on each column top, 300.0 tall from the skirt bottom to the stop face (skirt 18.5 +
 body 281.50, printed.envelope_max). U skirt on the column (side and outer walls, open inboard), body 60 x 60 with the inboard face flush with the column face so the
-rails run on, head extending inboard to s 240 for the guide cap, ring-level wings for the tie arcs, M8 tie-down rod bore, 8 rail inserts, 4 cap inserts.
+rails run on, head extending inboard to s 240 for the guide cap, ring-level wings for the tie arcs, two M8 tie-down rod bores (cell bores s 326, t +-15), 8 rail inserts, 4 cap inserts.
 Column frame (step8col), z_S. Run through step8_build.py (STEP8_PARTS=tower)."""
 import os
 import sys
@@ -56,8 +56,9 @@ def build_tower(p, x):
     sol = C.fuse(parts)
     tools = []
     sm = (s0 + s1) / 2.0
-    tools.append(C.zcyl(sm, 0.0, d["rod"][1] / 2, zc - 1, zt + 1))                               # M8 tie-down rod bore
-    tools.append(C.zcyl(sm, 0.0, 16.0 / 2, zt - 8.0, zt + 1))                                      # nut pocket under the cap
+    for t in (-_TC.ROD_T, _TC.ROD_T):                                                             # two M8 tie-down rods in the outboard cell bores of the column
+        tools.append(C.zcyl(_TC.ROD_S, t, d["rod"][1] / 2, zc - 1, zt + 1))                       # rod bore D9
+        tools.append(C.zcyl(_TC.ROD_S, t, 16.0 / 2, zt - 10.0, zt + 1))                            # nut and washer pocket in the stop face, open above (s 326 is outboard of the cap)
     for t in d["rails_t"]:                                                                          # rail inserts above the column top
         for k in range(d["n"]):
             z = d["rail_z0"] + d["end"] + k * d["pitch"]
@@ -84,7 +85,7 @@ def export(p=None):
                      "U skirt 18.5 deep, walls 14, open inboard; 2 x M6 through the outer wall into T-nuts in the outboard slots",
                      "body 60 x 60, inboard face flush with the column face; %d x D%.1f M4 heat-set inserts for the two rails above the column top" % (
                          sum(1 for k in range(d['n']) if d['rail_z0'] + d['end'] + k * d['pitch'] > d['zc']) * 2, d["ins"]),
-                     "head to s %.0f for the guide cap, 4 x D%.1f M6 inserts; M8 tie-down rod bore D%.1f from the column centre bore to a nut pocket under the cap" % (
+                     "head to s %.0f for the guide cap, 4 x D%.1f M6 inserts; two M8 tie-down rod bores D%.1f at s 326, t +-15 (the column outboard cell bores, M8 tapped 20 deep) to nut pockets D16 x 10 in the stop face" % (
                          d["head"][0], d["cap"][2], d["rod"][1]),
                      "tie-ring wings |t| 44 to 80, top half relieved over 30 for the arc tongues, one M5 insert per wing"]})
 

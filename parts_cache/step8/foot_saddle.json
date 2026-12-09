@@ -1,6 +1,6 @@
 {
  "module": "build_parts/frame_t.py",
- "make": "printed CF-PC, one identical part x3 (DN 63 (f))",
+ "make": "printed CF-PC, 3 saddles: a and b are mirror images (socket on the bar at +30 / -30 deg), c differs (socket square to the stem); 2 + 1 on the print list (DN 63 (f))",
  "material": "printed",
  "print_placement": {
   "foot_saddle_a": [
@@ -36,8 +36,8 @@
  },
  "features": [
   "plate 14 thick: 130 square under the socket and 60 wide wings to 290 along the bar, 60.6 square window for the column foot (0.3 per side)",
-  "socket 84.6 outside, walls 12, to z_S 201.05 (120 above the bar top), faces on the column azimuth; four face ribs 8 thick, 20 deep at the plate to the top 20 below the rim; two bar ribs 10 thick, 30 high from the socket to the first bolt row",
-  "12 x D6.6 on the two T-slot lines, rows |u| 95 / 115 / 135 (M6 x 20 into roll-in T-nuts in the top slots, M6 fender washer 18 OD under each head)",
+  "socket 84.6 outside, walls 12, to z_S 201.05 (120 above the bar top), faces on the column azimuth; four face ribs 12 thick, 20 deep at the plate to the top 20 below the rim; two bar ribs 10 thick, 50 high at the socket tapering to 0 at |u| 135",
+  "12 x D6.6 on the two T-slot lines, rows |u| 95 / 115 / 135 (M6 x 22 into roll-in T-nuts in the top slots, M6 fender washer 18 OD under each head)",
   "print: lying on the across-bar side, so the socket walls bend in the layer plane (yield_xy)"
  ],
  "part": "foot_saddle",
@@ -47,7 +47,7 @@
    "id": "foot_saddle_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 780929.84,
+   "volume_mm3": 771198.606,
    "bbox": [
     -414.334,
     90.5,
@@ -61,7 +61,7 @@
    "id": "foot_saddle_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 780929.84,
+   "volume_mm3": 771198.606,
    "bbox": [
     124.334,
     90.5,
@@ -75,7 +75,7 @@
    "id": "foot_saddle_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 772108.021,
+   "volume_mm3": 763847.09,
    "bbox": [
     -65.0,
     -456.0,

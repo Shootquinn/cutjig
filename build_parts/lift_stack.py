@@ -249,8 +249,8 @@ def export(p=None):
                      "4 x D4.5 through pad and web (M4 x 20 DIN 7984 into the block)", "2 x D6.6 in the foot on the cell centre (M6 into the cell free end)"]})
     L.export_part("loadcell_seat", [(f"loadcell_seat_{x}", build_seat(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "machined steel L", "material": "steel",
-        "features": ["leg s 264 to 288, |t| 30 to 50, z_S 969.99 to 1039.99; shelf z_S 1039.99 to 1059.99 to s 320, |t| 64",
-                     "2 x M8 tapped (D6.8) through the leg at s 278, z_S 984.99 / 1044.99 (clamp bolts from the far flank, spacer sleeves in the tube)",
+        "features": ["leg s 288 to 320, |t| 30 to 50, z_S 969.99 to 1039.99; shelf z_S 1039.99 to 1059.99 to s 320, |t| 64",
+                     "2 x M8 tapped (D6.8) through the leg at s 311, z_S 984.99 / 1044.99 (clamp bolts from the far flank through the hollow 30-6060; no spacer sleeve fits the section, clamp torque limited to 10 N m)",
                      "2 x D6.6 in the shelf at s 308 / 295 on the cell centre (cell fixed end, M6 from below)"]})
     L.export_part("top_guide", [(f"top_guide_{x}", build_top_guide(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "machined 6061", "material": "aluminium",

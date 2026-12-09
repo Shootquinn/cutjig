@@ -61,25 +61,25 @@
  },
  "descent_cleat_joint": {
   "load": 266.7,
-  "capacity": 575.2,
+  "capacity": 214.3,
   "unit": "N m",
-  "sf": 2.157,
-  "basis": "N5 on the pad: 249.1 N m in the s-z plane (bolt pair on pitch 30 in s: couple 8303 N in z) and 113.0 N m out of plane; worst bolt shear 8355 N (direct 926), tension 5648 N (pivot on the lower block edge, lever 10); M8 10.9 As 36.6 mm2; governing: M8 10.9 shear + tension interaction (worst bolt V 8355 N, T 5648 N); elements (N): {'M8 10.9 shear + tension interaction (worst bolt V 8355 N, T 5648 N)': 3996.0, 'plate bearing 20 x D9 (worst bolt)': 14071.0}; friction grip alone (mu 0.2 ASSUMED, 0.7 proof) reaches 50 percent of the shear",
+  "sf": 0.803,
+  "basis": "N5 on the pad: 249.1 N m in the s-z plane (bolt pair on pitch 30 in s: couple 8303 N in z) and 113.0 N m out of plane; worst bolt shear 8355 N (direct 926), tension 5648 N (pivot on the lower block edge, lever 10); M8 10.9 As 36.6 mm2; governing: bolt bearing on the two 2.26 mm skins of the hollow 30-6060 (2 x 2.26 x D9 x 165 MPa = 6712 N against the worst bolt 8355 N); elements (N): {'M8 10.9 shear + tension interaction (worst bolt V 8355 N, T 5648 N)': 3996.0, 'plate bearing 20 x D9 (worst bolt)': 14071.0, 'bolt bearing on the two 2.26 mm skins of the hollow 30-6060 (2 x 2.26 x D9 x 165 MPa = 6712 N against the worst bolt 8355 N)': 1489.0}; friction grip alone (mu 0.2 ASSUMED, 0.7 proof) reaches 50 percent of the shear",
   "closes": "R2-16a, I-7"
  },
  "column_foot": {
   "load": 285.7,
-  "capacity": 612.1,
+  "capacity": 585.4,
   "unit": "N m",
-  "sf": 2.142,
-  "basis": "one-pad N5 1852.90 N at pad s 167.06 t 90.96: foot moment 285.7 N m; ribbed saddle (4 perimeters x 0.45 = 1.80 skin per face, infill not credited); N5 axial credit: N5 x 30 mm = 55.6 N m (bolt SF on moment alone: 11.02, with N5: 11.21); governing: plate wing + bar rib at the wing root (skins only, rib 12 x 46.7, bolt-row couple 0.284 N m per N m); elements (N m): {'socket root section, skins only, in the layer plane (84.6 outside, wall 12, 4 ribs 12 x 20; Z 23910 mm3, yield_xy x creep 36.0 MPa)': 860.8, 'wall panel strip, skins only, across the layers (span 24.3, yield_z x creep 16.0 MPa, contact 5.13 MPa at skin yield)': 621.4, 'plate wing + bar rib at the wing root (skins only, rib 12 x 46.7, bolt-row couple 0.284 N m per N m)': 612.1, 'M6 8.8 bolt tension 0.9 proof (far bolt 767 N at 230.1 N m net of N5; credit +55.6 N m)': 3203.2, 'M6 fender washer 18 OD bearing on the printed plate (yield_z x creep)': 1112.8}; T-nut pull-out (PZRT 3030): no vendor figure, worst bolt 767 N, needs 1534 N",
+  "sf": 2.049,
+  "basis": "one-pad N5 1852.90 N at pad s 167.06 t 90.96: foot moment 285.7 N m; ribbed saddle (4 perimeters x 0.45 = 1.80 skin per face, infill not credited); N5 axial credit: N5 x 30 mm = 55.6 N m (bolt SF on moment alone: 11.02, with N5: 11.21); governing: plate wing + bar rib at the wing root (skins only, rib 10 x 46.7, bolt-row couple 0.284 N m per N m); elements (N m): {'socket root section, skins only, in the layer plane (84.6 outside, wall 12, 4 ribs 12 x 20; Z 23910 mm3, yield_xy x creep 36.0 MPa)': 860.8, 'wall panel strip, skins only, across the layers (span 24.3, yield_z x creep 16.0 MPa, contact 5.13 MPa at skin yield)': 621.4, 'plate wing + bar rib at the wing root (skins only, rib 10 x 46.7, bolt-row couple 0.284 N m per N m)': 585.4, 'M6 8.8 bolt tension 0.9 proof (far bolt 767 N at 230.1 N m net of N5; credit +55.6 N m)': 3203.2, 'M6 fender washer 18 OD bearing on the printed plate (yield_z x creep)': 1112.8}; T-nut pull-out (PZRT 3030): no vendor figure, worst bolt 767 N, needs 1534 N",
   "closes": "R2-16g, T-001"
  },
  "foot_saddle_a": {
   "load": 285.7,
-  "capacity": 612.1,
+  "capacity": 585.4,
   "unit": "N m",
-  "sf": 2.142,
+  "sf": 2.049,
   "basis": "same case as column_foot; see column_foot",
   "closes": "DN 63 (f)"
  },
@@ -96,15 +96,23 @@
   "capacity": 2199.1,
   "unit": "N",
   "sf": 5.462,
-  "basis": "402.61 N stall-up reaction down the tower on the M8 rod (stall moment 42.7 N m at the stop boss); governing: M8 washer bearing on the pocket floor (D16, printed yield_z x creep); elements (N): {'M8 rod 4.8 tension (0.9 x 310 MPa proof, ASSUMED class 4.8, As 36.6)': 10211.4, 'M8 washer bearing on the pocket floor (D16, printed yield_z x creep)': 2199.1}",
+  "basis": "402.61 N stall-up reaction down the tower on one of two M8 rods (cell bores s 326, t +-15; stall moment 42.7 N m at the stop boss); governing: M8 washer bearing on the pocket floor (D16, printed yield_z x creep), one rod; elements (N): {'M8 rod 4.8 tension (0.9 x 310 MPa proof, ASSUMED class 4.8, As 36.6), one rod': 10211.4, 'M8 washer bearing on the pocket floor (D16, printed yield_z x creep), one rod': 2199.1, 'M8 thread tapped 20 deep in the column cell bore (0.5 pi d Le x 0.6 x 110 MPa ASSUMED 6063-T5), one rod': 16587.6}",
   "closes": "DN 63 tower"
+ },
+ "loadcell_seat_clamp": {
+  "load": 711.3,
+  "capacity": 6712.2,
+  "unit": "N",
+  "sf": 9.437,
+  "basis": "stall-up 402.61 N at the screw r 205, lever 106 to the clamp at s 311: bolt tension 711 N on the 60 pitch, shear 201 N per bolt; clamp torque limited to 10 N m (ASSUMED; the hollow section sets the preload limit); elements (N): {'M8 8.8 tension (0.9 x 640 x 36.6)': 21082.0, 'washer pull-through on the 2.26 mm skin (D24 washer, shear 0.6 x 110 MPa)': 11246.0, 'bolt bearing on the two 2.26 mm skins (shear 201 N per bolt)': 6712.0}",
+  "closes": "Topologist F3 (Step 8.6.4 close)"
  },
  "bottom_bracket_one_block": {
   "load": 100,
   "capacity": 512.8,
   "unit": "N",
   "sf": 5.128,
-  "basis": "stabilizer.lateral_tip_load at the ring mid-plane, lever 195 to the block centre (19.50 N m); governing: HGH15CA static moment (MP/MY 100 N m, ASSUMED catalogue); elements (N): {'HGH15CA static moment (MP/MY 100 N m, ASSUMED catalogue)': 512.8, 'M4 8.8 bolt tension (2 bolts, 26 spacing)': 1498.5, 'printed flange pull-through under the 40 x 40 x 3 plate (yield_z x creep)': 3277.6, 'arm M5 insert pull-out (D6.4 x 8 deep, 4 inserts per side at lever 49)': 1293.4}",
+  "basis": "stabilizer.lateral_tip_load at the ring mid-plane, lever 195 to the block centre (19.50 N m); governing: HGH15CA static moment (MP/MY 100 N m, ASSUMED catalogue); elements (N): {'HGH15CA static moment (MP/MY 100 N m, ASSUMED catalogue)': 512.8, 'M4 8.8 bolt tension (2 bolts, 26 spacing)': 1498.5, 'printed flange pull-through under the 40 x 40 x 3 plate (yield_z x creep)': 3277.6, 'arm M5 insert pull-out (D6.4 x 8 deep, 3 inserts per side at lever 49)': 970.0}",
   "closes": "G-3, N18"
  },
  "link_pvc_buckling": {

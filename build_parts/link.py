@@ -12,7 +12,7 @@ import step8lib as L  # noqa: E402
 import step8col as C  # noqa: E402
 
 SOCK_S = (125.0, 175.0)
-SOCK_HW = 45.0
+SOCK_HW = 55.0   # was 45: bolt rows now at |t| 44 (Step 8.6.4 close, Loftsman F1): 7.8 of socket wall outside the insert
 BOLT_ST = C.LINK_BOLT_ST
 
 
@@ -72,7 +72,7 @@ def export(p=None):
     L.export_part("link_socket", socks, {
         "module": "build_parts/link.py", "make": "printed CF-PC double socket, one per position per end (DN 63 (d))", "material": "printed", "moves": True,
         "print_placement": {i: [] for i, _ in socks},
-        "features": ["45 tall, 90 x 50, two D%.2f bores 35 deep (10 floor), 4 x D%.1f M5 heat-set insert holes to the ring face" % (d["bore"], d["bolts"][2]),
+        "features": ["45 tall, 110 x 50, two D%.2f bores 35 deep (10 floor), 4 x D%.1f M5 heat-set insert holes to the ring face" % (d["bore"], d["bolts"][2]),
                      "M5 cross pin through socket and pipe at fit-up"]})
 
 
