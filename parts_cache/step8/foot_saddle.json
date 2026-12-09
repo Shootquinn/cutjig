@@ -1,0 +1,89 @@
+{
+ "module": "build_parts/frame_t.py",
+ "make": "printed CF-PC, one identical part x3 (DN 63 (f))",
+ "material": "printed",
+ "print_placement": {
+  "foot_saddle_a": [
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    90.0
+   ]
+  ],
+  "foot_saddle_b": [
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    90.0
+   ]
+  ],
+  "foot_saddle_c": [
+   [
+    [
+     0,
+     1,
+     0
+    ],
+    90.0
+   ]
+  ]
+ },
+ "features": [
+  "plate 290 x 165 x 14 on the bar top, 60.6 square window for the column foot (0.3 per side)",
+  "socket 120.6 outside, walls 30, to z_S 201.05 (120 above the bar top), faces on the column azimuth",
+  "12 x D6.6 on the two T-slot lines, rows |u| 95 / 115 / 135 (M6 x 20 into roll-in T-nuts in the top slots, M6 fender washer 18 OD under each head)",
+  "print: lying on the across-bar side, so the socket walls bend in the layer plane (yield_xy)"
+ ],
+ "part": "foot_saddle",
+ "step": "output/step8/foot_saddle.step",
+ "instances": [
+  {
+   "id": "foot_saddle_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1765171.353,
+   "bbox": [
+    -414.334,
+    73.0,
+    81.05,
+    -124.334,
+    238.0,
+    201.05
+   ]
+  },
+  {
+   "id": "foot_saddle_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1765171.353,
+   "bbox": [
+    124.334,
+    73.0,
+    81.05,
+    414.334,
+    238.0,
+    201.05
+   ]
+  },
+  {
+   "id": "foot_saddle_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1765171.353,
+   "bbox": [
+    -82.5,
+    -456.0,
+    81.05,
+    82.5,
+    -166.0,
+    201.05
+   ]
+  }
+ ]
+}

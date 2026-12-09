@@ -6,17 +6,17 @@
   "wingnut": []
  },
  "record": {
-  "z0": 166.1391022745221,
-  "thread_groove_z_lo": 153.55,
-  "thread_z_end": 211.58910227452208,
-  "z_top": 222.1391022745221,
-  "pocket_ceiling_z": 215.4391022745221,
-  "plate_underside_z": 214.6391022745221,
-  "r_bore": 72.99265396141693,
-  "r_body": 83.49265396141693,
+  "z0": 246.13910227452214,
+  "thread_groove_z_lo": 233.55,
+  "thread_z_end": 291.58910227452213,
+  "z_top": 302.13910227452214,
+  "pocket_ceiling_z": 295.43910227452216,
+  "plate_underside_z": 294.63910227452214,
+  "r_bore": 87.0988,
+  "r_body": 97.5988,
   "wing_r": 115.0,
-  "wing_arm": 31.507346038583066,
-  "pad_interference_r": 0.09999999999999432
+  "wing_arm": 17.401200000000003,
+  "pad_interference_r": 0.10000000000000853
  },
  "features": [
   "thread as root bore (helix at the production pass)",
@@ -32,14 +32,14 @@
    "id": "wingnut",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 345659.252,
+   "volume_mm3": 385320.101,
    "bbox": [
-    -99.135,
-    -99.135,
-    161.95,
-    99.135,
-    99.135,
-    222.139
+    -112.757,
+    -112.757,
+    241.95,
+    112.757,
+    112.757,
+    302.139
    ]
   }
  ]

@@ -23,8 +23,8 @@ def dims(p):
             "bore": g("ring.clearance_bore") / 2.0, "rj": g("jackscrew.pitch_radius"), "pass": g("ring.screw_pass_hole"),
             "pcd": g("ring.nut_screw_pcd"), "tap5": g("ring.nut_screw_tap_drill"), "m5": g("ring.bracket_bolt_hole"),
             "link_r": g("link.radius"), "link_d": g("link.ring_hole_drill"), "link_th": g("link.angle"), "link_L": g("link.length"),
-            "rod_d": g("link.rod_d"), "box_pts": g("ring.support_box_holes"), "box_d": g("ring.support_box_hole_d"),
-            "cut_L": g("link.cut_length"), "nut": (g("jackscrew.nut_flange_od"), g("jackscrew.nut_flange_thickness"), g("jackscrew.nut_length"),
+            "sock_d": g("link.socket_bolts")[1], "box_pts": g("ring.support_box_holes"), "box_d": g("ring.support_box_hole_d"),
+            "nut": (g("jackscrew.nut_flange_od"), g("jackscrew.nut_flange_thickness"), g("jackscrew.nut_length"),
                                                    g("jackscrew.nut_body_od"))}
 
 
@@ -48,9 +48,11 @@ def build_ring(p):
     ring = C.fuse([plate] + lobes)
     tools = [Part.makeCylinder(d["bore"], d["t"] + 2, C.V(0, 0, z0 - 1))]
     holes = []
-    for th in d["link_th"]:                                  # link M8 helical-coil insert, drilled through the 12 plate
-        c = (d["link_r"] * math.cos(math.radians(th)), d["link_r"] * math.sin(math.radians(th)))
-        tools.append(Part.makeCylinder(d["link_d"] / 2, d["t"] + 2, C.V(c[0], c[1], z0 - 1)))
+    for th in d["link_th"]:                                  # PVC link socket bolts: 4 x M5 clearance per position (link frame, rotated to the azimuth)
+        for s_, t_ in C.LINK_BOLT_ST:
+            sh = C.zcyl(s_, t_, d["sock_d"] / 2, z0 - 1, z1 + 1)
+            sh.rotate(C.V(0, 0, 0), C.V(0, 0, 1), th)
+            tools.append(sh)
     for x in "abc":
         loc = [C.zcyl(d["rj"], 0.0, d["pass"] / 2, z0 - 1, z1 + 1)]
         for s, t in nut_screw_points(d, x):
@@ -68,18 +70,6 @@ def build_ring(p):
     return C.solid(C.cut(ring, tools))
 
 
-def build_links(p):
-    import Part
-    d = dims(p)
-    out = []
-    for th in d["link_th"]:
-        c = (d["link_r"] * math.cos(math.radians(th)), d["link_r"] * math.sin(math.radians(th)))
-        z_top = d["z0"] + d["t"]                                   # rod top flush with the ring top (insert through the 12 plate)
-        rod = Part.makeCylinder(d["rod_d"] / 2, d["cut_L"], C.V(c[0], c[1], z_top - d["cut_L"]))   # full stack, link.cut_length 791.5 (O4)
-        out.append(("link_rod_%d" % int(round(th)), rod))
-    return out
-
-
 def export(p=None):
     p = p or L.params()
     d = dims(p)
@@ -87,16 +77,11 @@ def export(p=None):
         "module": "build_parts/ring.py", "make": "flat 6061-T6 plate, profile-cut, drilled and tapped", "material": "aluminium", "moves": True,
         "features": ["plate 12, base r %.0f (r <= 235 at the rail azimuths 30 / 150 / 270), bore D%.0f, lobes at 90 / 210 / 330 to r %.0f, 80 wide"
                      % (d["r_base"], 2 * d["bore"], d["r_lobe"]),
-                     "3 x link M8 helical-coil insert, drill D8.3 at r 150 (link.angle), insert from the underside",
+                     "3 x 4 PVC link socket bolts D5.5 (M5) at the socket pattern, r 150 (link.angle)",
                      "3 x jack-screw pass hole D29 at r 205 (30 / 150 / 270): the Dold EBFM14x3 flange nut (D48 x 12, body D28, L 35) floats under the plate on 3 shoulder screws",
                      "3 x 3 nut-flange M4 tapped (D3.3) through, PCD 38: inboard radial and +-60 from the outboard radial; ligament 2.5 to the pass hole",
                      "3 x 4 top-bracket M5 clearance D5.5 at s 198 / 214, |t| 47.35; washer plates on top",
                      "3 x 4 drive support-box M6 clearance D6.6 per lobe at ring.support_box_holes (working values, Design Note 60 D2)"]})
-    L.export_part("link_rod", build_links(p), {
-        "module": "build_parts/ring.py", "make": "bought M8 rod, cut", "material": "steel", "moves": True,
-        "features": ["M8 class 4.6 zinc, drawn as D8 x 791.5 (link.cut_length: 12 in the ring + 742 span + 20 stabilizer + 17.5 below), r 150 at 90 / 210 / 330", "top: helical-coil insert in the ring underside, lock nut under the ring",
-                     "bottom: through the stabilizer D9, spherical washer pair DIN 6319 C/D, nut and jam nut"]})
-
 
 
 def build_nut(p, x, dz=0.0):

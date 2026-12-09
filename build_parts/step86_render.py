@@ -24,7 +24,7 @@ import step8col as C  # noqa: E402
 import step8lib as L  # noqa: E402
 
 R.OUT = ROOT / "docs" / "renders" / "step8.6"
-R.COL.update({"column": "#9AA5B1", "tie_ring": "#7F8C8D", "rail": "#34495E", "drill_ring": "#5DADE2", "link_rod": "#222222",
+R.COL.update({"column": "#9AA5B1", "tie_ring": "#7F8C8D", "rail": "#34495E", "drill_ring": "#5DADE2", "link_pipe": "#222222", "link_socket": "#E67E22", "tower": "#58D68D", "tie_seg": "#7F8C8D", "foot_saddle": "#E67E22", "t_": "#9AA5B1", "rail_": "#34495E",
               "top_bracket": "#E67E22", "bottom_bracket": "#E67E22", "stabilizer_ring": "#48C9B0", "roller_carrier": "#1F618D",
               "anchor": "#A569BD", "loadcell_carrier": "#7D3C98", "loadcell_seat": "#6C3483", "top_guide": "#58D68D", "descent_arm": "#CB4335",
               "descent_pad": "#F1948A", "jackscrew": "#566573", "coupling_sleeve": "#AAB7B8", "liftmotor": "#F4D03F", "motor_keepout": "#FADBD8",
@@ -33,9 +33,10 @@ R.COL.update({"column": "#9AA5B1", "tie_ring": "#7F8C8D", "rail": "#34495E", "dr
 V = App.Vector
 O = V(0, 0, 0)
 Z = V(0, 0, 1)
-PARTS = ("column", "tie_ring", "rail", "drill_ring", "link_rod", "top_bracket", "bottom_bracket", "stabilizer_ring", "roller_carrier", "anchor_block",
-         "loadcell_carrier", "loadcell_seat", "top_guide", "descent_arm", "descent_pad", "jackscrew", "coupling_sleeve", "liftmotor", "motor_keepout",
-         "foot_gusset", "fastener_heads", "fastener_heads_mov")
+PARTS = ("t_crossbar", "t_stem", "foot_saddle", "t_joint", "column", "rail", "tower", "tie_segment", "link_pipe", "link_socket", "drill_ring",
+         "top_bracket", "bottom_bracket", "stabilizer_ring", "roller_carrier", "anchor_block", "loadcell_carrier", "loadcell_seat", "top_guide",
+         "descent_arm", "descent_pad", "jackscrew", "liftmotor", "motor_keepout", "stand_receiver", "collet", "holder", "washer", "wingnut",
+         "fastener_heads", "fastener_heads_mov")
 LOG = []
 
 
@@ -102,6 +103,9 @@ def radial(x):
     return V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)
 
 
+R_COL = 311.0
+
+
 def main():
     S, moves = {}, {}
     for pid in PARTS:
@@ -120,156 +124,128 @@ def main():
     q = L.quinn("start")
     T = at_pose(S, moves, "top_stop")
 
-    # ---- V1 drill ring at the rails: plan section through the ring mid-plane, start pose
-    R.VIEW[0] = "V1"
-    zr = (S["drill_ring"].BoundBox.ZMin + S["drill_ring"].BoundBox.ZMax) / 2.0
-    fig, ax = plt.subplots(figsize=(10, 10))
-    cut(ax, S, ["drill_ring", "column_a", "column_b", "column_c", "rail_upper_a", "rail_upper_b", "rail_upper_c"], V(0, 0, zr), V(1, 0, 0), V(0, 1, 0), Z)
-    ax.add_patch(Circle((0, 0), 235.0, fill=False, ls="--", color="r", lw=1.0))
-    ax.text(0, -250, "r 235: ring limit at the rails", ha="center", fontsize=FS, color="r")
+    ids = lambda pre: [k for k in S if k.startswith(pre)]
+    # ---- R1 T frame and the three column feet: plan section 4 above the bar top
+    R.VIEW[0] = "R1"
+    fig, ax = plt.subplots(figsize=(11, 10))
+    cut(ax, S, ["t_crossbar", "t_stem"] + ids("t_joint"), V(0, 0, 60.0), V(1, 0, 0), V(0, 1, 0), Z, alpha=0.6)
+    cut(ax, S, ids("foot_saddle") + ids("column_") + ["stand_receiver"], V(0, 0, 150.0), V(1, 0, 0), V(0, 1, 0), Z)
     for x in "abc":
-        a = math.radians(C.COL[x])
-        ax.text(360 * math.cos(a), 360 * math.sin(a), "column %s" % x, ha="center", fontsize=FS)
-    ax.set_xlim(-400, 400)
-    ax.set_ylim(-400, 400)
-    leg(ax, "lower left")
-    fin(fig, ax, "V1 drill ring and upper rails, plan at z_S %.2f (start)" % zr, "V1_ring_at_rails_plan.png", "-z (from above)", "+y",
-        "x (mm)", "y (mm)")
-
-    # ---- V2 bottom bracket with its mates (one HGH15CA, lower rail, stabilizer) and the motor keep-out: radial section column a, top_stop
-    R.VIEW[0] = "V2"
-    h, n = radial("a")
-    fig, ax = plt.subplots(figsize=(9, 11))
-    cut(ax, T, ["motor_keepout_a"], O, h, Z, n, alpha=0.5)
-    cut(ax, T, ["bottom_bracket_a", "Q stab_carriage_a", "rail_lower_a", "stabilizer_ring", "roller_carrier_a", "liftmotor_a", "coupling_sleeve_a",
-                "column_a", "jackscrew_a", "anchor_block_a"], O, h, Z, n)
-    ko = S["motor_keepout_a"].BoundBox
-    gap = T["bottom_bracket_a"].distToShape(S["motor_keepout_a"])[0]
-    ax.axhline(ko.ZMin, color="r", lw=0.8, ls=":")
-    ax.annotate("bracket to keep-out %.2f" % gap, (205, ko.ZMin - 5), (40, 905), fontsize=FS, color="r", arrowprops=dict(arrowstyle="->", color="r"))
-    leg(ax, "upper left")
-    ax.set_xlim(30, 340)
-    ax.set_ylim(700, 1160)
-    fin(fig, ax, "V2 bottom bracket a on its carriage and the stabilizer, radial section, top_stop", "V2_stabilizer_bottom_bracket_keepout.png",
-        "-t (normal to the radial plane of column a)", "+z", "s, radial from the jig axis (mm)", "z_S (mm)")
-
-    # ---- V3 stop set: top guide, declared Dold nut, ring, top bracket on its carriage and rail; radial section column a, top_stop
-    R.VIEW[0] = "V3"
-    fig, ax = plt.subplots(figsize=(9, 10))
-    cut(ax, T, ["top_guide_a", "lift_nut_a@top_stop", "jackscrew_a", "column_a", "drill_ring", "top_bracket_a", "Q carriage_a", "rail_upper_a",
-                "tie_ring"], O, h, Z, n)
-    zs = S["top_guide_a"].BoundBox.ZMin
-    nz = S["lift_nut_a@top_stop"].BoundBox.ZMax
-    rz = T["drill_ring"].BoundBox.ZMax
-    ax.axhline(zs, color="r", lw=0.8, ls=":")
-    ax.annotate("nut lands on the boss: z_S %.2f" % zs, (205, zs), (240, zs + 40), fontsize=FS, color="r", arrowprops=dict(arrowstyle="->", color="r"))
-    ax.annotate("ring to boss %.2f" % (zs - rz), (175, rz), (140, rz - 45), fontsize=FS, color="b", arrowprops=dict(arrowstyle="->", color="b"))
+        a_ = math.radians(C.COL[x])
+        ax.text(R_COL * math.cos(a_) * 1.28, R_COL * math.sin(a_) * 1.28, "column %s" % x, ha="center", fontsize=FS)
+    ax.set_xlim(-520, 520)
+    ax.set_ylim(-540, 260)
     leg(ax, "lower right")
-    ax.set_xlim(130, 340)
-    ax.set_ylim(1640, 2090)
-    fin(fig, ax, "V3 stop set at top_stop: Dold EBFM14x3 nut, boss, ring; radial section column a (nut top z_S %.2f)" % nz, "V3_top_guide_stop.png",
-        "-t (normal to the radial plane of column a)", "+z", "s, radial from the jig axis (mm)", "z_S (mm)")
-
-    # ---- V4 column top: cap plate and flat tie ring; section at t +18 through two tie bolts, column c
-    R.VIEW[0] = "V4"
+    fin(fig, ax, "R1 T frame (bars and joint cut at z_S 60) and foot saddles with columns (cut at z_S 150)", "R1_t_frame_plan.png",
+        "-z (from above)", "+y", "x (mm)", "y (mm)")
+    # ---- R1b column foot: radial section of column c through the stem
+    R.VIEW[0] = "R1b"
     h, n = radial("c")
-    fig, ax = plt.subplots(figsize=(10, 6))
-    cut(ax, S, ["column_c", "tie_ring", "head_tie_c_1", "head_tie_c_3"], n * 18.0, h, Z, n)
-    ax.text(205, 2085, "flat ring 12 on a 12 cap plate, 4 x M8 per column", fontsize=FS)
-    leg(ax, "lower left")
-    ax.set_xlim(190, 340)
-    ax.set_ylim(2010, 2100)
-    fin(fig, ax, "V4 column c top: flat tie ring bolted to the cap plate, section at t +18", "V4_column_top_tie_ring.png",
-        "-t (normal to the radial plane of column c)", "+z", "s, radial from the jig axis (mm)", "z_S (mm)")
-
-    # ---- V4b foot gusset inner chamfer: section normal to s at s 340, column c
-    R.VIEW[0] = "V4b"
-    fig, ax = plt.subplots(figsize=(10, 6))
-    gus = [k for k in S if k.startswith("foot_gusset") and k.endswith("_c")]
-    cut(ax, S, ["column_c"] + gus, h * 340.0, n, Z, h)
-    ax.text(-85, 190, "6 x 45 chamfer on each gusset's inner corner\nclears the a4 foot weld (leg 5.66)", fontsize=FS)
+    fig, ax = plt.subplots(figsize=(9, 6))
+    cut(ax, S, ["foot_saddle_c", "column_c", "t_stem"], O, h, Z, n)
+    ax.text(30, 215, "socket 120 tall, wall 30; 12 x M6 on the stem slots", fontsize=FS)
+    ax.set_xlim(-60, 420)
+    ax.set_ylim(0, 260)
     leg(ax, "upper right")
-    ax.set_xlim(-100, 100)
-    ax.set_ylim(70, 210)
-    fin(fig, ax, "V4b column c foot gussets, section normal to s at s 340", "V4b_foot_gusset_chamfer.png", "-s (towards the jig axis)", "+z",
-        "t, tangential (mm)", "z_S (mm)")
-
-    # ---- V5 descent arm, plan in the column a frame at the arm mid-height (start)
-    R.VIEW[0] = "V5"
-    za = S["descent_arm_a"].BoundBox.ZMin + (L.G(p, "descent.arm_z") + 81.05 - S["descent_arm_a"].BoundBox.ZMin) + 10.0
-    u, tv = radial("a")
-    fig, ax = plt.subplots(figsize=(10, 10))
-    cut(ax, S, ["descent_arm_a", "column_a", "jackscrew_a", "rail_lower_a", "head_cleat_a_0", "nut_cleat_a_0"], V(0, 0, za), u, tv, Z)
-    sa = C.SIDE_ARM["a"]
-    ax.text(178, sa * 125, "post and pad", fontsize=FS)
-    ax.text(268, sa * 55, "cleat plate 12\nbolted to the column", fontsize=FS)
-    ax.text(262, -sa * 40, "column", fontsize=FS)
-    ax.set_xlim(140, 340)
-    ax.set_ylim(-100, 100) if sa > 0 else ax.set_ylim(-140, 60)
-    ax.set_ylim(min(-60, sa * 140), max(60, sa * 140))
-    leg(ax, "lower left")
-    fin(fig, ax, "V5 descent arm a, plan at z_S %.1f (column a frame)" % za, "V5_descent_arm_plan.png", "-z (from above)", "+t of column a",
-        "s, radial from the jig axis (mm)", "t, tangential (mm)")
-
-    # ---- V5b cleat plate and bolts: section normal to t through the plate (|t| 36), column a
-    R.VIEW[0] = "V5b"
-    fig, ax = plt.subplots(figsize=(8, 8))
-    cut(ax, S, ["descent_arm_a", "column_a", "head_cleat_a_0", "head_cleat_a_1"], tv * (sa * 36.0), u, Z, tv)
-    ax.text(262, 1180, "2 x M8 at s 290, z_S 1100.5 / 1150.5", fontsize=FS)
-    leg(ax, "lower left")
-    ax.set_xlim(160, 340)
-    ax.set_ylim(1060, 1200)
-    fin(fig, ax, "V5b cleat plate 12 x 40 x 80 on column a, section at |t| 36", "V5b_cleat_plate.png", "+-t (normal to the plate)", "+z",
+    fin(fig, ax, "R1b column c foot: printed saddle on the stem, radial section", "R1b_column_foot_section.png", "-t (normal to the radial plane of column c)", "+z",
         "s, radial from the jig axis (mm)", "z_S (mm)")
-
-    # ---- V6 lift stack axial section with the declared nut, column a, start
-    R.VIEW[0] = "V6"
+    # ---- R2 rail - carriage - bracket - ring stack at column a: plan, then radial sections at start and capture_end
+    R.VIEW[0] = "R2"
     h, n = radial("a")
-    fig, ax = plt.subplots(figsize=(8, 16))
-    cut(ax, S, ["motor_keepout_a"], O, h, Z, n, alpha=0.4)
-    cut(ax, S, ["liftmotor_a", "coupling_sleeve_a", "anchor_block_a", "anchor_cover_a", "jackscrew_a", "lift_nut_a@start", "top_guide_a", "column_a",
-                "drill_ring", "top_bracket_a", "Q carriage_a", "bottom_bracket_a", "Q stab_carriage_a", "stabilizer_ring", "tie_ring"], O, h, Z, n)
-    leg(ax, "center left")
-    ax.set_xlim(60, 340)
-    ax.set_ylim(940, 2100)
-    fin(fig, ax, "V6 lift stack through the screw axis, column a, start", "V6_lift_stack_axial.png", "-t (normal to the radial plane of column a)",
-        "+z", "s, radial from the jig axis (mm)", "z_S (mm)")
-
-    # ---- V7 rail - carriage - top bracket - ring joint: plan at the carriage mid-height, column a frame, start
-    R.VIEW[0] = "V7"
+    u, tv = h, n
     zc = (q["carriage_a"]["bbox"][2] + q["carriage_a"]["bbox"][5]) / 2.0 + 13.0
     fig, ax = plt.subplots(figsize=(10, 8))
-    cut(ax, S, ["column_a", "rail_upper_a", "Q carriage_a", "top_bracket_a", "jackscrew_a"] + ["head_topbracket_a_%d" % j for j in range(4)],
-        V(0, 0, zc), u, tv, Z)
-    ax.text(150, 62, "column - rail - carriage - bracket flange (DIN 7984 heads on the washer plate)", fontsize=FS)
-    leg(ax, "lower left")
-    ax.set_xlim(140, 340)
+    cut(ax, S, ["column_a", "rail_lift_a", "Q carriage_a", "top_bracket_a", "jackscrew_a"] + ["head_topbracket_a_%d" % j for j in range(4)], V(0, 0, zc), u, tv, Z)
+    ax.set_xlim(140, 360)
     ax.set_ylim(-80, 80)
-    fin(fig, ax, "V7 upper rail joint, plan at z_S %.2f (top bolt row), column a frame" % zc, "V7_rail_carriage_bracket_plan.png", "-z (from above)",
+    leg(ax, "lower left")
+    fin(fig, ax, "R2 rail, carriage and top bracket, plan at z_S %.2f (start), column a frame" % zc, "R2_rail_carriage_bracket_plan.png", "-z (from above)",
         "+t of column a", "s, radial from the jig axis (mm)", "t, tangential (mm)")
-
-    # ---- V7b same joint in the radial section: bracket up to the ring
-    R.VIEW[0] = "V7b"
+    for pose, fn in (("start", "R2b_stack_start.png"), ("capture_end", "R2c_stack_capture_end.png")):
+        R.VIEW[0] = "R2" + pose
+        Tp = at_pose(S, moves, pose)
+        fig, ax = plt.subplots(figsize=(9, 11))
+        lo, hi = (1560, 1800) if pose == "start" else (940, 1180)
+        cut(ax, Tp, ["column_a", "rail_lift_a", "Q carriage_a", "top_bracket_a", "drill_ring"] + (["Q carriage_a"] if False else []), n * -15.0, h, Z, n)
+        ax.set_xlim(150, 360)
+        ax.set_ylim(lo, hi)
+        leg(ax, "lower left")
+        fin(fig, ax, "R2 rail - carriage - top bracket - ring at %s, radial section at t -15 (rail line), column a" % pose, fn, "-t", "+z",
+            "s, radial from the jig axis (mm)", "z_S (mm)")
+    R.VIEW[0] = "R2d"
     fig, ax = plt.subplots(figsize=(9, 9))
-    cut(ax, S, ["column_a", "rail_upper_a", "Q carriage_a", "top_bracket_a", "drill_ring", "jackscrew_a", "lift_nut_a@start"], n * 47.35, h, Z, n)
-    leg(ax, "lower left")
-    ax.set_xlim(150, 340)
+    cut(ax, S, ["column_a", "top_bracket_a", "drill_ring", "jackscrew_a", "lift_nut_a@start", "tower_a"], n * 47.35, h, Z, n)
+    ax.set_xlim(150, 360)
     ax.set_ylim(1640, 1790)
-    fin(fig, ax, "V7b top bracket from the carriage to the ring, radial section at t +47.35 (foot bolts), start", "V7b_bracket_to_ring_section.png",
-        "-t", "+z", "s, radial from the jig axis (mm)", "z_S (mm)")
-
-    # ---- V8 stabilizer plan at its mid-plane, start
-    R.VIEW[0] = "V8"
-    zst = (S["stabilizer_ring"].BoundBox.ZMin + S["stabilizer_ring"].BoundBox.ZMax) / 2.0
-    fig, ax = plt.subplots(figsize=(10, 10))
-    cut(ax, S, ["stabilizer_ring", "link_rod_90", "link_rod_210", "link_rod_330", "column_a", "column_b", "column_c", "rail_lower_a",
-                "rail_lower_b", "rail_lower_c"], V(0, 0, zst), V(1, 0, 0), V(0, 1, 0), Z)
-    cut(ax, S, ["roller_carrier_a", "roller_carrier_b", "roller_carrier_c"], V(0, 0, S["roller_carrier_a"].BoundBox.ZMin + 5.0), V(1, 0, 0), V(0, 1, 0), Z, alpha=0.7)
-    ax.text(-380, 370, "stabilizer ring OD 330, links r 150, roller carriers on top (drawn at their mid-plane)", fontsize=FS)
     leg(ax, "lower left")
+    fin(fig, ax, "R2d top bracket bar from the flange to the ring, radial section at t +47.35 (foot inserts), start", "R2d_bracket_to_ring_section.png", "-t", "+z",
+        "s, radial from the jig axis (mm)", "z_S (mm)")
+    # ---- R3 tie ring and tower at top_stop: radial section column a; plan of the nine arcs
+    R.VIEW[0] = "R3"
+    T = at_pose(S, moves, "top_stop")
+    fig, ax = plt.subplots(figsize=(9, 10))
+    cut(ax, T, ["tower_a", "column_a", "top_guide_a", "drill_ring", "jackscrew_a", "lift_nut_a@top_stop", "rail_lift_a", "top_bracket_a", "Q carriage_a"] + ids("tie_seg_"), O, h, Z, n)
+    zs = S["top_guide_a"].BoundBox.ZMin
+    ax.axhline(zs, color="r", lw=0.8, ls=":")
+    ax.annotate("stop face z_S %.2f" % zs, (210, zs), (250, zs + 50), fontsize=FS, color="r", arrowprops=dict(arrowstyle="->", color="r"))
+    ax.set_xlim(130, 370)
+    ax.set_ylim(1560, 1990)
+    leg(ax, "lower right")
+    fin(fig, ax, "R3 tower, tie arc and stop set at top_stop, radial section column a", "R3_tower_stop_section.png", "-t (normal to the radial plane of column a)", "+z",
+        "s, radial from the jig axis (mm)", "z_S (mm)")
+    R.VIEW[0] = "R3b"
+    fig, ax = plt.subplots(figsize=(10, 10))
+    cut(ax, S, ids("tie_seg_") + ["tower_a", "tower_b", "tower_c", "column_a", "column_b", "column_c", "drill_ring"], V(0, 0, 1615.0), V(1, 0, 0), V(0, 1, 0), Z)
     ax.set_xlim(-400, 400)
     ax.set_ylim(-400, 400)
-    fin(fig, ax, "V8 stabilizer ring, plan at z_S %.2f (start)" % zst, "V8_stabilizer_plan.png", "-z (from above)", "+y", "x (mm)", "y (mm)")
+    leg(ax, "lower left")
+    fin(fig, ax, "R3b nine tie arcs r 290 to 347 between the towers, plan at z_S 1615", "R3b_tie_arcs_plan.png", "-z (from above)", "+y", "x (mm)", "y (mm)")
+    # ---- R4 PVC links and sockets: vertical section through link 90 (plane x = 0), then plan at the pipes
+    R.VIEW[0] = "R4"
+    fig, ax = plt.subplots(figsize=(9, 11))
+    cut(ax, S, ids("link_pipe_90") + ["link_socket_90_top", "link_socket_90_bot", "drill_ring", "stabilizer_ring", "head_linksocket_90_top_0", "head_linksocket_90_bot_0"],
+        V(20, 0, 0), V(0, 1, 0), Z, V(1, 0, 0))
+    ax.set_xlim(90, 210)
+    ax.set_ylim(980, 1770)
+    leg(ax, "center right")
+    fin(fig, ax, "R4 PVC link 90: two 3/4 in pipes in printed sockets, section at x +20 (one pipe axis)", "R4_pvc_link_section.png", "-x (normal to the plane x = 20)", "+z",
+        "y (mm)", "z_S (mm)")
+    R.VIEW[0] = "R4b"
+    fig, ax = plt.subplots(figsize=(9, 9))
+    cut(ax, S, ids("link_pipe_90") + ["link_socket_90_top", "drill_ring"], V(0, 0, 1720.0), V(1, 0, 0), V(0, 1, 0), Z)
+    cut(ax, S, ["link_socket_90_bot", "stabilizer_ring"] + ids("link_pipe_90"), V(0, 0, 1030.0), V(1, 0, 0), V(0, 1, 0), Z, alpha=0.5)
+    ax.set_xlim(-80, 80)
+    ax.set_ylim(100, 200)
+    leg(ax, "lower left")
+    fin(fig, ax, "R4b link 90 sockets: 2 x D26.97 bores, 4 x M5, plan at z_S 1720 (top) over z_S 1030 (bottom, faint)", "R4b_link_socket_plan.png", "-z (from above)", "+y",
+        "x (mm)", "y (mm)")
+    # ---- R5 collet stack at L 112: axial section, x-z plane
+    R.VIEW[0] = "R5"
+    fig, ax = plt.subplots(figsize=(9, 10))
+    cut(ax, S, ["stand_receiver", "collet_090p0", "holder", "washer", "wingnut"], V(0, 0.7, 0), V(1, 0, 0), Z, V(0, 1, 0))
+    ax.set_xlim(-110, 110)
+    ax.set_ylim(70, 320)
+    leg(ax, "lower right")
+    fin(fig, ax, "R5 collet stack L 112 (d 90) in the receiver, axial section y = 0", "R5_collet_stack_L112.png", "-y (normal to the x-z plane)", "+z", "x (mm)", "z_S (mm)")
+    # ---- R6 drill ring and stabilizer ring forms: plan sections
+    R.VIEW[0] = "R6"
+    zr = (S["drill_ring"].BoundBox.ZMin + S["drill_ring"].BoundBox.ZMax) / 2.0
+    fig, ax = plt.subplots(figsize=(10, 10))
+    cut(ax, S, ["drill_ring", "column_a", "column_b", "column_c", "rail_lift_a", "rail_lift_b", "rail_lift_c"], V(0, 0, zr), V(1, 0, 0), V(0, 1, 0), Z)
+    ax.add_patch(Circle((0, 0), 235.0, fill=False, ls="--", color="r", lw=1.0))
+    ax.set_xlim(-400, 400)
+    ax.set_ylim(-400, 400)
+    leg(ax, "lower left")
+    fin(fig, ax, "R6 drill ring, plan at z_S %.2f (start); dashed r 235" % zr, "R6_drill_ring_plan.png", "-z (from above)", "+y", "x (mm)", "y (mm)")
+    R.VIEW[0] = "R6b"
+    zst = (S["stabilizer_ring"].BoundBox.ZMin + S["stabilizer_ring"].BoundBox.ZMax) / 2.0
+    fig, ax = plt.subplots(figsize=(10, 10))
+    cut(ax, S, ["stabilizer_ring", "column_a", "column_b", "column_c", "rail_stab_a", "rail_stab_b", "rail_stab_c", "bottom_bracket_a", "bottom_bracket_b", "bottom_bracket_c"] + ids("link_socket_") , V(0, 0, zst + 6.0), V(1, 0, 0), V(0, 1, 0), Z)
+    cut(ax, S, ["roller_carrier_a", "roller_carrier_b", "roller_carrier_c"], V(0, 0, S["roller_carrier_a"].BoundBox.ZMin + 5.0), V(1, 0, 0), V(0, 1, 0), Z, alpha=0.7)
+    ax.set_xlim(-400, 400)
+    ax.set_ylim(-400, 400)
+    leg(ax, "lower left")
+    fin(fig, ax, "R6b stabilizer ring, plan at z_S %.2f (start): ring, three roller carriers, three bottom brackets, link sockets" % (zst + 6.0), "R6b_stabilizer_plan.png", "-z (from above)", "+y", "x (mm)", "y (mm)")
     for l_ in LOG:
         print(l_)
     print("RENDER_OK", flush=True)

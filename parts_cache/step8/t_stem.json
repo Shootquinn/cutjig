@@ -1,0 +1,28 @@
+{
+ "module": "build_parts/frame_t.py",
+ "make": "whole 30-6060 644, no cut (ruling 17)",
+ "material": "aluminium",
+ "print_placement": {},
+ "features": [
+  "whole stock 644 along y from the crossbar -y face to y -518.5",
+  "column c and the stand receiver stand on it"
+ ],
+ "part": "t_stem",
+ "step": "output/step8/t_stem.step",
+ "instances": [
+  {
+   "id": "t_stem",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 589831.286,
+   "bbox": [
+    -30.0,
+    -518.5,
+    21.05,
+    30.0,
+    125.5,
+    81.05
+   ]
+  }
+ ]
+}

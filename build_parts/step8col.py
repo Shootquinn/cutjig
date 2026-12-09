@@ -90,4 +90,12 @@ def solid(sh):
 
 # bracket foot bolt points shared by the printed feet (inserts) and the metal rings (clearance), column frame (s, |t|), mirrored in t
 TOP_FOOT_ST = [(198.0, 47.35), (214.0, 47.35)]
-BOT_FOOT_ST = [(133.0, 34.0), (133.0, 48.0), (151.0, 34.0), (151.0, 48.0)]
+BOT_FOOT_ST = [(s_, t_) for s_ in (122.0, 132.0, 142.0, 152.0) for t_ in (37.0, 49.0)]   # arm side only (mirrored for column a), s 120..152 for the suite zone
+
+
+def to_world_xy(th_deg, s, t):
+    th = math.radians(th_deg)
+    return (s * math.cos(th) - t * math.sin(th), s * math.sin(th) + t * math.cos(th))
+
+
+LINK_BOLT_ST = [(142.0, -39.5), (142.0, 39.5), (156.0, -39.5), (156.0, 39.5)]   # PVC link socket bolts, link frame (s radial at the link azimuth, t)

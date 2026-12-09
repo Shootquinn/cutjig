@@ -1,0 +1,151 @@
+{
+ "module": "build_parts/tie_ring.py",
+ "make": "printed CF-PC arc, 9 in all (DN 63 (a), DN 62 (b))",
+ "material": "printed",
+ "print_placement": {
+  "tie_seg_1": [],
+  "tie_seg_2": [],
+  "tie_seg_3": [],
+  "tie_seg_4": [],
+  "tie_seg_5": [],
+  "tie_seg_6": [],
+  "tie_seg_7": [],
+  "tie_seg_8": [],
+  "tie_seg_9": []
+ },
+ "features": [
+  "annulus r 290 to 347, 12 thick, z_S 1609.05 to 1621.05, 3 arcs per bay between the tower wings (|t| 80)",
+  "half-lap joints 30 long (6 + 6), 1 x D5.5 per lap (M5 x 20 and nut under the lower tongue)",
+  "outer arcs of each bay run an upper tongue over the wing tongue of the tower, M5 into the wing insert"
+ ],
+ "part": "tie_segment",
+ "step": "output/step8/tie_segment.step",
+ "instances": [
+  {
+   "id": "tie_seg_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 125986.674,
+   "bbox": [
+    61.787,
+    186.13,
+    1609.05,
+    272.375,
+    339.033,
+    1621.05
+   ]
+  },
+  {
+   "id": "tie_seg_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 113782.988,
+   "bbox": [
+    -105.49,
+    276.274,
+    1609.05,
+    105.49,
+    347.0,
+    1621.05
+   ]
+  },
+  {
+   "id": "tie_seg_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 125986.674,
+   "bbox": [
+    -272.375,
+    186.13,
+    1609.05,
+    -61.787,
+    339.033,
+    1621.05
+   ]
+  },
+  {
+   "id": "tie_seg_4",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 125986.674,
+   "bbox": [
+    -347.0,
+    -105.49,
+    1609.05,
+    -272.386,
+    128.388,
+    1621.05
+   ]
+  },
+  {
+   "id": "tie_seg_5",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 113782.988,
+   "bbox": [
+    -339.033,
+    -256.645,
+    1609.05,
+    -195.18,
+    -61.787,
+    1621.05
+   ]
+  },
+  {
+   "id": "tie_seg_6",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 125986.674,
+   "bbox": [
+    -256.645,
+    -343.379,
+    1609.05,
+    -50.0,
+    -195.18,
+    1621.05
+   ]
+  },
+  {
+   "id": "tie_seg_7",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 125986.674,
+   "bbox": [
+    50.0,
+    -343.379,
+    1609.05,
+    256.645,
+    -195.18,
+    1621.05
+   ]
+  },
+  {
+   "id": "tie_seg_8",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 113782.988,
+   "bbox": [
+    195.18,
+    -256.645,
+    1609.05,
+    339.033,
+    -61.787,
+    1621.05
+   ]
+  },
+  {
+   "id": "tie_seg_9",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 125986.674,
+   "bbox": [
+    272.386,
+    -105.49,
+    1609.05,
+    347.0,
+    128.388,
+    1621.05
+   ]
+  }
+ ]
+}

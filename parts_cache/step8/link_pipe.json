@@ -1,0 +1,105 @@
+{
+ "module": "build_parts/link.py",
+ "make": "bought 3/4 in Sch 40 PVC, hacksaw cut (DN 63 (d))",
+ "material": "bought",
+ "moves": true,
+ "mass_kg": {
+  "link_pipe_90_0": 0.21691,
+  "link_pipe_90_1": 0.21691,
+  "link_pipe_210_0": 0.21691,
+  "link_pipe_210_1": 0.21691,
+  "link_pipe_330_0": 0.21691,
+  "link_pipe_330_1": 0.21691
+ },
+ "features": [
+  "OD 26.67, wall 2.87, cut length 722.0, two per link position 40 apart in t, r 150, 35 into each socket"
+ ],
+ "part": "link_pipe",
+ "step": "output/step8/link_pipe.step",
+ "instances": [
+  {
+   "id": "link_pipe_90_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 154933.711,
+   "bbox": [
+    6.665,
+    136.665,
+    1012.39,
+    33.335,
+    163.335,
+    1734.39
+   ]
+  },
+  {
+   "id": "link_pipe_90_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 154933.711,
+   "bbox": [
+    -33.335,
+    136.665,
+    1012.39,
+    -6.665,
+    163.335,
+    1734.39
+   ]
+  },
+  {
+   "id": "link_pipe_210_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 154933.711,
+   "bbox": [
+    -153.239,
+    -71.014,
+    1012.39,
+    -126.569,
+    -44.344,
+    1734.39
+   ]
+  },
+  {
+   "id": "link_pipe_210_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 154933.711,
+   "bbox": [
+    -133.239,
+    -105.656,
+    1012.39,
+    -106.569,
+    -78.986,
+    1734.39
+   ]
+  },
+  {
+   "id": "link_pipe_330_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 154933.711,
+   "bbox": [
+    106.569,
+    -105.656,
+    1012.39,
+    133.239,
+    -78.986,
+    1734.39
+   ]
+  },
+  {
+   "id": "link_pipe_330_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 154933.711,
+   "bbox": [
+    126.569,
+    -71.014,
+    1012.39,
+    153.239,
+    -44.344,
+    1734.39
+   ]
+  }
+ ]
+}

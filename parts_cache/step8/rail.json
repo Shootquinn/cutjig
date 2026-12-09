@@ -1,98 +1,97 @@
 {
  "module": "build_parts/frame_upper.py",
- "make": "bought HGR15, cut",
+ "make": "bought HGR15, uncut 1200, two per column (ruling 4)",
  "material": "steel",
  "features": [
-  "HGR15 drawn as its 15 x 15 envelope",
-  "all six runs 701.4 (12 holes) (Sean S4), one run per HGR15 1200 rail (2 x 701.4 = 1402.8 > 1200), offcut 498.6",
-  "catalogue holes D4.5 through, counterbore D7.5 x 5.3, pitch 60, end 20 at the bottom, 21.4 / 22.8 at the cut top end",
-  "M4 x 16 ISO 4762 into the column wall taps"
+  "HGR15 drawn as its 15 x 15 envelope, 1200 uncut, z_S 660.39 to 1860.39",
+  "20 catalogue holes D4.5 through, counterbore D7.5 x 5.3, pitch 60, end 20",
+  "lift rail t -15, stabilizer rail t +15 (the two inboard slot lines); M4 x 16 into drop-in T-nuts, tower inserts above the column top"
  ],
  "part": "rail",
  "step": "output/step8/rail.step",
  "instances": [
   {
-   "id": "rail_upper_a",
+   "id": "rail_lift_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 153153.976,
+   "volume_mm3": 262231.627,
    "bbox": [
-    -228.917,
-    116.005,
-    1158.99,
-    -208.426,
-    136.495,
+    -239.603,
+    139.495,
+    660.39,
+    -219.113,
+    159.986,
     1860.39
    ]
   },
   {
-   "id": "rail_upper_b",
+   "id": "rail_lift_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 153153.976,
+   "volume_mm3": 262231.627,
    "bbox": [
-    208.426,
-    116.005,
-    1158.99,
-    228.917,
-    136.495,
+    234.113,
+    113.514,
+    660.39,
+    254.603,
+    134.005,
     1860.39
    ]
   },
   {
-   "id": "rail_upper_c",
+   "id": "rail_lift_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 153153.976,
+   "volume_mm3": 262231.627,
    "bbox": [
+    -22.5,
+    -281.0,
+    660.39,
     -7.5,
-    -260.0,
-    1158.99,
-    7.5,
-    -245.0,
+    -266.0,
     1860.39
    ]
   },
   {
-   "id": "rail_lower_a",
+   "id": "rail_stab_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 153153.976,
+   "volume_mm3": 262231.627,
    "bbox": [
-    -228.917,
-    116.005,
-    252.39,
-    -208.426,
-    136.495,
-    953.79
+    -254.603,
+    113.514,
+    660.39,
+    -234.113,
+    134.005,
+    1860.39
    ]
   },
   {
-   "id": "rail_lower_b",
+   "id": "rail_stab_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 153153.976,
+   "volume_mm3": 262231.627,
    "bbox": [
-    208.426,
-    116.005,
-    252.39,
-    228.917,
-    136.495,
-    953.79
+    219.113,
+    139.495,
+    660.39,
+    239.603,
+    159.986,
+    1860.39
    ]
   },
   {
-   "id": "rail_lower_c",
+   "id": "rail_stab_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 153153.976,
+   "volume_mm3": 262231.627,
    "bbox": [
-    -7.5,
-    -260.0,
-    252.39,
     7.5,
-    -245.0,
-    953.79
+    -281.0,
+    660.39,
+    22.5,
+    -266.0,
+    1860.39
    ]
   }
  ]

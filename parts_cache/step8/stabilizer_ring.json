@@ -6,9 +6,9 @@
  "features": [
   "ring OD 330 / ID 200 x 20",
   "3 roller pockets r to 112, 36 wide, full depth, at 30 / 150 / 270",
-  "3 x link D9 at r 150, 90 / 210 / 330",
+  "3 x 4 PVC link socket bolts D5.5 at r 150, 90 / 210 / 330",
   "3 x 2 carrier shoulder-screw holes D5 H7 at r 104, t +-23",
-  "3 x 8 bottom-bracket M5 clearance D5.5 at s 133 / 151, |t| 34 / 48; washer plates under the heads on the ring top"
+  "3 x 8 bottom-bracket M5 clearance D5.5, 2 columns x 4 rows on the +t side; washer plates under the heads"
  ],
  "part": "stabilizer_ring",
  "step": "output/step8/stabilizer_ring.step",
@@ -17,7 +17,7 @@
    "id": "stabilizer_ring",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1037609.323,
+   "volume_mm3": 1035724.367,
    "bbox": [
     -165.0,
     -165.0,

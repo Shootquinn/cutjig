@@ -11,11 +11,12 @@ if HERE not in sys.path:
 import step8lib as L  # noqa: E402
 import step8col as C  # noqa: E402
 
-FACE_S = 232.0          # HGH15CA mounting face (carriage_<x> s 232 to 255.7, MEASURED solids_start.json)
-HW = 59.69834843183213  # bracket half width in t (top_bracket.foot_t[1], bottom_bracket.half_width)
+FACE_S = 253.0          # HGH15CA mounting face: column radius 311 less the 58.0 of Quinn's drawing (suite flange_face_s_want)
+HW = 59.69834843183213  # top bracket half width in t (top_bracket.foot_t[1])
 TOP_INSERT_ST = C.TOP_FOOT_ST
 BOT_INSERT_ST = C.BOT_FOOT_ST
-BOX_DROP = 47.0         # torsion-box top lowered from Quinn's 899.99 (D1 37.0 + 10: the 10 g_min under the 95 keep-out at top_stop; section 6)
+T_TOP, T_BOT = -15.0, 15.0     # lift block on the rail at t -15, stabilizer block on the rail at t +15
+ARM_SIDE = {"a": -1, "b": 1, "c": 1}   # stabilizer bracket foot arm side: opposite the load-cell and carrier of the column (a: cell on +t, b and c: -t)
 
 
 def print_rot(x):
@@ -26,10 +27,10 @@ def print_rot(x):
 PRINT_PLACEMENT = {f"{b}_{x}": print_rot(x) for b in ("top_bracket", "bottom_bracket") for x in "abc"}
 
 
-def block_holes(zc, d):
+def block_holes(zc, d, tc):
     """HGH15CA 4 x M4 on 26 x 26 about the block centre (column frame t, z)."""
     a = d / 2.0
-    return [(t, zc + dz) for t in (-a, a) for dz in (-a, a)]
+    return [(tc + t, zc + dz) for t in (-a, a) for dz in (-a, a)]
 
 
 def build_top(p, x):
@@ -37,7 +38,7 @@ def build_top(p, x):
     q = L.quinn("start")
     car = q["carriage_a"]["bbox"]
     zc = (car[2] + car[5]) / 2.0                     # block centre 1694.69
-    z_bar1 = car[5]                                  # bar top = carriage top 1725.39
+    z_bar1 = zc + g("guide.carriage_length") / 2.0   # bar top = carriage top 1725.39
     z_ring = q["top_bracket_a"]["bbox"][5]           # ring underside 1744.39
     bt = g("top_bracket.blade_thickness")
     fl = g("printed.flange_thickness")
@@ -51,13 +52,13 @@ def build_top(p, x):
     parts = [flange]
     for sg in (-1, 1):
         parts.append(C.tbox(s_in, s_f0 + 0.5, sg, 17.5, HW, z_bar1 - 10.0, z_bar1))                  # bar half, 10 thick, clear of the screw
-        sb = (s_in + s_f0) / 2.0
+        sb = 206.0
         parts.append(C.tbox(sb - bt / 2, sb + bt / 2, sg, t_in, HW, z_bar1 - 0.5, z_ring - pad_h + 0.5))  # radial blade 4
-        parts.append(C.tbox(s_in, s_f0 + 0.5, sg, t_in, HW, z_ring - pad_h, z_ring))                 # bolting pad
+        parts.append(C.tbox(s_in, 222.5, sg, t_in, HW, z_ring - pad_h, z_ring))                 # bolting pad
     body = C.fuse(parts)
     # washer-plate slot 40 wide x 3 deep over the full flange height: plate located by the 4 bolts; keeps the flange face 13 from the screw
-    tools = [C.box(s_f0 - 1, s_f0 + wp[0], -wp[1] / 2, wp[1] / 2, zc - bp / 2 - 20.0, z_bar1 + 1.0)]
-    for t, z in block_holes(zc, bp):
+    tools = [C.box(s_f0 - 1, s_f0 + wp[0], T_TOP - wp[1] / 2, T_TOP + wp[1] / 2, zc - bp / 2 - 20.0, z_bar1 + 1.0)]
+    for t, z in block_holes(zc, bp, T_TOP):
         tools.append(C.scyl(s_f0 - 1, FACE_S + 1, t, z, g("guide.block_bolt_hole") / 2))
     for s, t in TOP_INSERT_ST:
         for sg in (-1, 1):
@@ -68,44 +69,37 @@ def build_top(p, x):
 def build_bottom(p, x):
     g = lambda k: L.G(p, k)
     q = L.quinn("start")
-    sc = q["stab_carriage_a"]["bbox"]
-    zc = sc[5] - g("guide.carriage_length") / 2.0    # the one built block: the upper of Quinn's two (centre 788.09)
-    qb = q["bottom_bracket_a"]["bbox"]
-    z_feet = qb[5]                                   # stabilizer underside 982.39
+    sg = ARM_SIDE[x]
+    z_top = q["stabilizer_ring"]["bbox"][5]           # ring top 1002.39: the arm stands on it
+    zc = z_top + g("guide.stab_stand_offset")         # block centre 200 above the ring top
+    h_half = g("guide.carriage_length") / 2.0
     bp = g("guide.block_bolt_pattern")[0]
     wp = g("bottom_bracket.washer_plate")
-    s0, s1 = g("bottom_bracket.body_s")              # 125, 163
-    bw = g("bottom_bracket.box_wall")                # 12
-    wall = g("bottom_bracket.wall")                  # 10
-    diaph = g("bottom_bracket.diaphragms")           # [163, 192.5, 222]
-    blade_t = g("bottom_bracket.blade_thickness")
-    blade_h = g("bottom_bracket.blade_height")
-    pad_h = 8.0
-    fz0, fz1 = zc - bp / 2 - 12.7, zc + bp / 2 + 12.7    # flange 51.4 on one block
-    zb0 = fz0 - g("bottom_bracket.box_down")             # box bottom
-    zb1 = 899.99 - BOX_DROP                              # box top (Quinn 686.69 + 213.3 = 899.99, less the drop)
-    z_body1 = z_feet - pad_h - blade_h                   # body top 942.39
-    box = C.box(s0, FACE_S, -HW, HW, zb0, zb1)
-    cav = [C.box(s0 + bw, 219.0, -HW + bw, HW - bw, zb0 + bw, zb1 - bw)]
-    body = C.cut(box, cav)
-    for sd in diaph[:2]:                                 # two t-z diaphragms 6 inside the box (the third at 222 is the flange wall)
-        body = C.fuse([body, C.box(sd - 3.0, sd + 3.0, -HW + bw, HW - bw, zb0 + bw, zb1 - bw)])
-    up = C.cut(C.box(s0, s1, -HW, HW, zb1, z_body1), [C.box(s0 + wall, s1 - wall, -HW + wall, HW - wall, zb1 + wall, z_body1 - wall)])
-    parts = [body, up]
-    t_in = 25.0                                          # feet |t| 25 to 59.7, beside the camera (|t| 15 + g 10)
-    for sg in (-1, 1):
-        sb = (s0 + s1) / 2.0
-        parts.append(C.tbox(sb - blade_t / 2, sb + blade_t / 2, sg, t_in, HW, z_body1 - 0.5, z_feet - pad_h + 0.5))
-        parts.append(C.tbox(s0, s1, sg, t_in, HW, z_feet - pad_h, z_feet))
-    sol = C.fuse(parts)
-    tools = [C.box(219.0 - wp[0], 219.0 + 0.01, -wp[1] / 2, wp[1] / 2, zc - wp[2] / 2, zc + wp[2] / 2)]   # washer plate on the inner flange face
-    for t, z in block_holes(zc, bp):
-        tools.append(C.scyl(215.0, FACE_S + 1, t, z, g("guide.block_bolt_hole") / 2))
-        tools.append(C.scyl(s0 - 1, 216.0 - wp[0], t, z, 5.0))          # D10 driver and bolt access through the outer wall and diaphragms
+    arm_t0 = g("bottom_bracket.arm_t_min")            # 31.15
+    s_f0 = FACE_S - g("printed.flange_thickness")
+    pad = 10.0
+    # flange on the block face; leg down to the arm; arm on the ring; gusset in the corner (all t on the arm side by sg)
+    fl_z0, fl_z1 = zc - bp / 2 - 13.0, zc + h_half
+    parts = [C.box(s_f0, FACE_S, min(T_BOT - 23.0, sg * 52.0), max(T_BOT + 23.0, sg * 52.0), fl_z0, fl_z1)]
+    parts.append(C.tbox(s_f0, FACE_S, sg, 40.0, 50.0, z_top, fl_z0 + 0.5))                     # leg, |t| 40 to 50
+    parts.append(C.tbox(122.0 - 7.0, FACE_S, sg, arm_t0, arm_t0 + 30.0, z_top, z_top + pad))   # arm 30 wide on the ring top, s 115 to 253
+    gus = [(152.0, z_top + pad - 0.5), (s_f0 + 0.5, z_top + pad - 0.5), (s_f0 + 0.5, z_top + 100.0)]
+    parts.append(gus_solid(gus, sg))
+    body = C.fuse(parts)
+    tools = [C.box(s_f0 - 1, s_f0 + wp[0], T_BOT - wp[1] / 2, T_BOT + wp[1] / 2, zc - wp[2] / 2, zc + wp[2] / 2)]
+    for t, z in block_holes(zc, bp, T_BOT):
+        tools.append(C.scyl(s_f0 - 1, FACE_S + 1, t, z, g("guide.block_bolt_hole") / 2))
     for s, t in BOT_INSERT_ST:
-        for sg in (-1, 1):
-            tools.append(C.zcyl(s, sg * t, g("ring.bracket_insert_hole") / 2, z_feet - pad_h - 1, z_feet + 1))
-    return C.solid(C.place(C.cut(sol, tools), x)), {"zc": zc, "box": [zb0, zb1], "flange": [fz0, fz1], "body_top": z_body1}
+        tools.append(C.zcyl(s, sg * t, g("ring.bracket_insert_hole") / 2, z_top - 1, z_top + 8.0))
+    return C.solid(C.place(C.cut(body, tools), x)), {"zc": zc, "arm_side": sg, "height": fl_z1 - z_top}
+
+
+def gus_solid(pts, sg):
+    import Part
+    t0, t1 = sorted((sg * 40.0, sg * 50.0))
+    v = [C.V(s, t0, z) for s, z in pts]
+    f = Part.Face(Part.makePolygon(v + [v[0]]))
+    return f.extrude(C.V(0, t1 - t0, 0))
 
 
 def export(p=None):
@@ -124,12 +118,10 @@ def export(p=None):
     L.export_part("bottom_bracket", [(f"bottom_bracket_{x}", b[0]) for x, b in zip("abc", bots)], {
         "module": "build_parts/ring_brackets.py", "make": "printed CF-PC", "material": "printed", "moves": True,
         "print_placement": {f"bottom_bracket_{x}": PRINT_PLACEMENT[f"bottom_bracket_{x}"] for x in "abc"}, "record": bots[0][1],
-        "features": ["one HGH15CA (upper of Quinn's two, centre z_S %.2f): flange wall 13 (s 219 to 232), 4 x D4.5 on 26 x 26" % bots[0][1]["zc"],
-                     "steel washer plate 40 x 40 x 3 on the inner flange face under the M4 heads; 4 x D10 driver holes through the outer wall and diaphragms",
-                     "torsion box s 125 to 232, |t| 59.7, walls 12, diaphragms 6 at s 160 / 189.5, z_S %.2f to %.2f (top lowered %.1f)"
-                     % (bots[0][1]["box"][0], bots[0][1]["box"][1], BOX_DROP),
-                     "closed-box body s 125 to 163, walls 10, to z_S %.2f" % bots[0][1]["body_top"],
-                     "two feet |t| 25 to 59.7: blade 5 (s 141.5 to 146.5) x 32, pad 8; 8 x D6.4 M5 heat-set insert bores at s 133 / 151, |t| 34 / 48",
+        "features": ["stands on the stabilizer ring top, flipped: block centre 200 above the ring (z_S %.2f), height 230.7" % bots[0][1]["zc"],
+                     "flange 10 on the HGH15CA face s 243 to 253, 4 x D4.5 on 26 x 26 at t 2 / 28; steel washer plate 40 x 40 x 3 in a pocket on the inboard face",
+                     "leg |t| 40 to 50 down to a 10 thick arm on the ring top (t 31.15 to 61.15, s 115 to 253) with a 10 thick gusset; arm side opposite the load cell (a: -t, b and c: +t)",
+                     "8 x D6.4 M5 heat-set insert bores in the arm, 4 s x 2 t, M5 from below through the ring",
                      "print: flange face on the bed, s along printer Z"]})
 
 

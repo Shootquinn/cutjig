@@ -1,0 +1,106 @@
+{
+ "module": "build_parts/link.py",
+ "make": "printed CF-PC double socket, one per position per end (DN 63 (d))",
+ "material": "printed",
+ "moves": true,
+ "print_placement": {
+  "link_socket_90_top": [],
+  "link_socket_90_bot": [],
+  "link_socket_210_top": [],
+  "link_socket_210_bot": [],
+  "link_socket_330_top": [],
+  "link_socket_330_bot": []
+ },
+ "features": [
+  "45 tall, 90 x 50, two D26.97 bores 35 deep (10 floor), 4 x D6.4 M5 heat-set insert holes to the ring face",
+  "M5 cross pin through socket and pipe at fit-up"
+ ],
+ "part": "link_socket",
+ "step": "output/step8/link_socket.step",
+ "instances": [
+  {
+   "id": "link_socket_90_top",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 161480.709,
+   "bbox": [
+    -45.0,
+    125.0,
+    1699.39,
+    45.0,
+    175.0,
+    1744.39
+   ]
+  },
+  {
+   "id": "link_socket_90_bot",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 161480.709,
+   "bbox": [
+    -45.0,
+    125.0,
+    1002.39,
+    45.0,
+    175.0,
+    1047.39
+   ]
+  },
+  {
+   "id": "link_socket_210_top",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 161480.709,
+   "bbox": [
+    -174.054,
+    -126.471,
+    1699.39,
+    -85.753,
+    -23.529,
+    1744.39
+   ]
+  },
+  {
+   "id": "link_socket_210_bot",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 161480.709,
+   "bbox": [
+    -174.054,
+    -126.471,
+    1002.39,
+    -85.753,
+    -23.529,
+    1047.39
+   ]
+  },
+  {
+   "id": "link_socket_330_top",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 161480.709,
+   "bbox": [
+    85.753,
+    -126.471,
+    1699.39,
+    174.054,
+    -23.529,
+    1744.39
+   ]
+  },
+  {
+   "id": "link_socket_330_bot",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 161480.709,
+   "bbox": [
+    85.753,
+    -126.471,
+    1002.39,
+    174.054,
+    -23.529,
+    1047.39
+   ]
+  }
+ ]
+}

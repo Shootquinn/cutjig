@@ -51,10 +51,6 @@ def build_box(p):
 
 def export(p=None):
     p = p or L.params()
-    pad, ph = build_pad(p)
-    L.export_part("stand_node_pad", [("stand_node_pad", pad)], {
-        "module": "build_parts/stand.py", "make": "machined steel plate 8", "material": "steel", "holes_design": {"stand_node_pad": ph},
-        "features": ["120 x 120 x 8 plate on C top", "4 x 6.6 at base.stand_node_bolts"]})
     box, bh = build_box(p)
     L.export_part("loadcell_box", [("loadcell_box", box)], {
         "module": "build_parts/stand.py", "make": "bought enclosure, 4 wood screws", "material": "bought", "holes_design": {"loadcell_box": bh},

@@ -1,17 +1,12 @@
 {
  "module": "build_parts/frame_upper.py",
- "make": "steel tube weldment (columns + tie ring, one fixture)",
- "material": "steel",
+ "make": "whole 1540 30-6060, no weld (rulings 11, 17)",
+ "material": "aluminium",
  "features": [
-  "tube 60 x 60 x 4, z_S 91.05 to 2056.45, axis r 290.0",
-  "foot plate 210 x 210 x 10, 8 x D9 at +-60 / +-90 on the slot lines +-15 (frame_upper.foot_bolts_<x>), 4 x D9.0 M8 clearance for the gusset flanges (nuts under the plate overhang)",
-  "rail M4 tapped (D3.3) through the inboard wall: 12 upper (z_S 1178.99 + 60 k), 13 lower (z_S 272.39 + 60 k)",
-  "load-cell seat 2 x M8: near wall D14.2 (spacer sleeve), far wall D9.0 at s 278, z_S [984.99, 1044.99]",
-  "foot gussets 2 x D8.5 through both side walls at s 290, z_S 121.05 / 161.05",
-  "descent cleat 2 x M8: near wall D14.2 (crush sleeve), far wall D9.0 at s 290, z_S 1100.5 / 1150.5",
-  "top guide 2 x M8 at t +-15, z_S 1929.55: inboard wall D14.2 (14 OD crush sleeve s 260 to 316), outer wall D9.0, heads outside",
-  "cap plate 60 x 60 x 12 on the tube top, z_S 2044.45 to 2056.45, 4 x M8 tapped (D6.8) for the flat tie ring",
-  "WELD: foot plate to tube, fillet a4 all round (both faces of the joint); cap plate to tube top, fillet a4 all round, outside (frame_upper.weld_sequence); rails fitted after, seat dialled on both rail faces (s and t) to 0.283 per run"
+  "whole stock 1540, z_S 81.05 to 1621.05, axis r 311.0, foot on the T frame bar inside the printed saddle",
+  "load-cell seat 2 x D14.2 through the profile at s 298.5, z_S [984.99, 1044.99]",
+  "descent arm 2 x D11.0 through the profile at s [295.5, 327.5], z_S 1125.53",
+  "no rail holes, no foot holes: rails sit on M4 drop-in T-nuts in the inboard slots, the saddle on roll-in T-nuts"
  ],
  "part": "column",
  "step": "output/step8/column.step",
@@ -20,42 +15,42 @@
    "id": "column_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 2218038.065,
+   "volume_mm3": 1403840.415,
    "bbox": [
-    -394.58,
-    1.567,
+    -309.582,
+    115.252,
     81.05,
-    -107.715,
-    288.433,
-    2056.45
+    -229.086,
+    195.748,
+    1621.05
    ]
   },
   {
    "id": "column_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 2218038.065,
+   "volume_mm3": 1403840.415,
    "bbox": [
-    107.715,
-    1.567,
+    229.086,
+    115.252,
     81.05,
-    394.58,
-    288.433,
-    2056.45
+    309.582,
+    195.748,
+    1621.05
    ]
   },
   {
    "id": "column_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 2218038.065,
+   "volume_mm3": 1403840.415,
    "bbox": [
-    -105.0,
-    -395.0,
+    -30.0,
+    -341.0,
     81.05,
-    105.0,
-    -185.0,
-    2056.45
+    30.0,
+    -281.0,
+    1621.05
    ]
   }
  ]

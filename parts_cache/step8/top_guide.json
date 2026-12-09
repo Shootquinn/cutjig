@@ -3,11 +3,11 @@
  "make": "machined 6061",
  "material": "aluminium",
  "features": [
-  "M-4 one body: guide block r 21 and column bracket s 226 to 260 (|t| 30), z_S 1914.55 to 1944.55",
+  "guide cap on the tower head, s 180 to 281, z_S 1897.39 to 1944.55; |t| 25 at the screw, 30 over the head",
   "6000-2RS seat D26 x 8, mid-plane z_S 1929.55; D28 relief above; D18 through below",
-  "stop boss D50 to z_S 1897.39 (top_guide.stop_face_z): the Dold EBFM14x3 body top lands on it at top_stop; ring to boss 11.0",
-  "2 x M8 tapped (D6.8) blind s 225 to 260 at t +-15: heads on the column outer face, 14 OD crush sleeve in the column",
-  "home-switch tab 3 thick at |t| 53 to 56 (switch side), 2 x M2.5 vertical slots 10 long on 10 standoffs; trip on the top-bracket washer plate"
+  "underside is the stop face z_S 1897.39 (top_guide.stop_face_z): the Dold EBFM14x3 body top lands on it at top_stop",
+  "4 x D6.6 M6 clearance at s 255 / 276, t +-15 into the tower head inserts",
+  "2 x M2.5 tapped for the home switch on 8.3 standoffs; trip on the top-bracket washer plate"
  ],
  "part": "top_guide",
  "step": "output/step8/top_guide.step",
@@ -16,13 +16,13 @@
    "id": "top_guide_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 125962.217,
+   "volume_mm3": 206425.167,
    "bbox": [
-    -240.167,
-    77.5,
+    -258.353,
+    68.349,
     1897.39,
-    -136.545,
-    161.497,
+    -145.485,
+    158.513,
     1944.55
    ]
   },
@@ -30,13 +30,13 @@
    "id": "top_guide_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 125962.217,
+   "volume_mm3": 206425.167,
    "bbox": [
-    152.535,
-    46.503,
+    143.385,
+    71.987,
     1897.39,
-    240.167,
-    155.981,
+    253.753,
+    166.481,
     1944.55
    ]
   },
@@ -44,10 +44,10 @@
    "id": "top_guide_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 125962.217,
+   "volume_mm3": 206425.167,
    "bbox": [
-    -56.0,
-    -260.0,
+    -20.8,
+    -281.0,
     1897.39,
     30.0,
     -180.0,

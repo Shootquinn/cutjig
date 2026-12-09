@@ -32,7 +32,7 @@ def heads(p):
     g = lambda k: L.G(p, k)
     q = L.quinn("start")
     D = g("jig.datum_a_above_floor")
-    ls, fu, rg = _mod("lift_stack"), _mod("frame_upper"), _mod("ring")
+    ls, rg, rb = _mod("lift_stack"), _mod("ring"), _mod("ring_brackets")
     st, mov = [], []
 
     def add(lst, iid, sh, seats):
@@ -42,57 +42,52 @@ def heads(p):
     ring_t = g("ring.thickness")
     stab_z0 = q["stabilizer_ring"]["bbox"][2]
     stab_t = g("stabilizer.ring_thickness")
+    zc_col = g("frame_upper.column_top_z") + D
+    zt_tower = g("top_guide.stop_face_z") + D
+    gz1 = q["guide_a"]["bbox"][5]
+    R = g("frame_upper.radius")
+    dk10, k10 = 16.0, 10.0                                                      # ISO 4762 M10 (DECLARED)
     for x in "abc":
         col = f"column_{x}"
-        # descent cleat: M8 heads on the plate outer face, nuts on the far flank (O1)
         sa = C.SIDE_ARM[x]
-        cp = g("descent.cleat_plate")
+        # descent arm: M10 heads in the D18 pockets of the arm (t 80 to 90), nuts on the far flank of the column behind a 2 mm washer (Step 8.6.3)
+        for j, (s_, z_) in enumerate(zip(g("descent.cleat_bolt_s"), [zz + D for zz in g("descent.cleat_bolt_z")])):
+            add(st, f"head_cleat_{x}_{j}", C.place(C.tcyl(sa * 80.0, sa * (80.0 + k10), s_, z_, dk10 / 2), x), [f"descent_arm_{x}"])
+            add(st, f"nut_cleat_{x}_{j}", C.place(C.tcyl(-sa * 32.0, -sa * (32.0 + 8.0), s_, z_, 18.9 / 2), x), [col])
         dk, k = ISO4762[8]
-        for j, z in enumerate(g("descent.cleat_bolt_z")):
-            zs = z + D
-            add(st, f"head_cleat_{x}_{j}", C.place(C.tcyl(sa * (30.0 + cp[0]), sa * (30.0 + cp[0] + k), 290.0, zs, dk / 2), x), [f"descent_arm_{x}"])
-            add(st, f"nut_cleat_{x}_{j}", C.place(C.tcyl(-sa * 30.0, -sa * (30.0 + NUT_M8[1]), 290.0, zs, NUT_M8[0] / 2), x), [col])
-        # top guide: M8 heads on the column outer face (O2)
-        zb = g("jackscrew.guide_bearing_z") + D
-        for j, t in enumerate((-15.0, 15.0)):
-            add(st, f"head_topguide_{x}_{j}", C.place(C.scyl(320.0, 320.0 + k, t, zb, dk / 2), x), [col])
+        # guide cap: M6 heads on the cap top
+        dk6, k6 = ISO4762[6]
+        import tower_cfg as TC
+        for j, (s_, t_) in enumerate([(s_, t_) for s_ in TC.CAP_S for t_ in (-TC.CAP_T, TC.CAP_T)]):
+            add(st, f"head_topguide_{x}_{j}", C.place(C.zcyl(s_, t_, dk6 / 2, gz1, gz1 + k6), x), [f"top_guide_{x}"])
+        # tower: 2 x M6 heads on the outer wall (T-nut bolts), M8 rod nut in the pocket under the cap
+        for j, t_ in enumerate((-TC.CAP_T, TC.CAP_T)):
+            add(st, f"head_tower_{x}_{j}", C.place(C.scyl(R + 30.0 + 14.0, R + 30.0 + 14.0 + k6, t_, zc_col - 11.8, dk6 / 2), x), [f"tower_{x}"])
+        add(st, f"head_tower_{x}_2", C.place(C.zcyl(R, 0.0, NUT_M8[0] / 2, zt_tower - 8.0, zt_tower - 8.0 + NUT_M8[1]), x), [f"tower_{x}"])
         # load-cell seat clamp: M8 heads on the far flank
         sg = C.SIDE_SEAT[x]
         for j, z in enumerate(g("loadcell.clamp_bolt_z")):
             add(st, f"head_seat_{x}_{j}", C.place(C.tcyl(-sg * 30.0, -sg * (30.0 + k), g("loadcell.clamp_bolt_s"), z + D, dk / 2), x),
-                [col, f"loadcell_clamp_low_{x}", f"loadcell_clamp_{x}"])          # Quinn's clamp solids are this clamp hardware's envelope
-        # foot gussets: M8 through gusset l, tube, gusset r (head on the l web, nut on the r web); flange bolts heads on the flange top
-        zp = q["foot_plate_c"]["bbox"][5]
-        for j, zz in enumerate((30.0, 70.0)):
-            add(st, f"head_gusset_{x}_{j}", C.place(C.tcyl(-38.0, -38.0 - k, 290.0, zp + zz, dk / 2), x), [f"foot_gusset_l_{x}"])
-            add(st, f"nut_gusset_{x}_{j}", C.place(C.tcyl(38.0, 38.0 + NUT_M8[1], 290.0, zp + zz, NUT_M8[0] / 2), x), [f"foot_gusset_r_{x}"])
-        for j, (s, w) in enumerate(((300.0, 35.0), (375.0, 30.0))):
-            for sgn, side in ((-1, "l"), (1, "r")):
-                add(st, f"head_gflange_{x}_{side}{j}", C.place(C.zcyl(s, sgn * (30.0 + w), dk / 2, zp + 10.0, zp + 10.0 + k), x), [f"foot_gusset_{side}_{x}"])
-        # flat tie ring: M8 heads on the ring top (S3)
-        zt = g("frame_upper.top_tie_z") + D + g("frame_upper.tie_ring_thickness")
-        for j, (s, t) in enumerate(fu.TIE_ST):
-            add(st, f"head_tie_{x}_{j}", C.place(C.zcyl(s, t, dk / 2, zt, zt + k), x), ["tie_ring"])
+                [col, f"loadcell_clamp_low_{x}", f"loadcell_clamp_{x}"])
         # descent pad: M6 heads in the D11 x 6.5 counterbore, 0.5 below the contact face (O5)
         z1 = q["descent_stop_c"]["bbox"][5]
-        dk6, k6 = ISO4762[6]
         for j, (s, t) in enumerate(ls.pad_bolt_pts(x)):
-            add(st, f"head_pad_{x}_{j}", C.place(C.zcyl(s, t, dk6 / 2, z1 - 0.5 - k6, z1 - 0.5), x), [f"descent_pad_{x}", f"descent_stop_{x}", "descent_stop"])   # descent_stop: Quinn's pad envelope (named without suffix on column a)
-        # top bracket: DIN 7984 M4 on the washer plate, s 222 to 219.2 (O5, R6); bottom bracket: ISO 4762 M4, washer plate s 216 to 219
+            add(st, f"head_pad_{x}_{j}", C.place(C.zcyl(s, t, dk6 / 2, z1 - 0.5 - k6, z1 - 0.5), x), [f"descent_pad_{x}", f"descent_stop_{x}", "descent_stop"])
+        # top bracket: DIN 7984 M4 on the washer plate at the inboard flange face s 243; bottom bracket: ISO 4762 M4, same face
         bp = g("guide.block_bolt_pattern")[0]
         zc_t = (q[f"carriage_{x}"]["bbox"][2] + q[f"carriage_{x}"]["bbox"][5]) / 2.0
-        zc_b = q[f"stab_carriage_{x}"]["bbox"][5] - g("guide.carriage_length") / 2.0
+        zc_b = stab_z0 + stab_t + g("guide.stab_stand_offset")
+        fs = rb.FACE_S - g("printed.flange_thickness")
         for j, (t, dz) in enumerate([(a_, b_) for a_ in (-bp / 2, bp / 2) for b_ in (-bp / 2, bp / 2)]):
-            add(mov, f"head_topbracket_{x}_{j}", C.place(C.scyl(222.0 - DIN7984_M4[1], 222.0, t, zc_t + dz, DIN7984_M4[0] / 2), x), [f"top_bracket_{x}"])
-            add(mov, f"head_botbracket_{x}_{j}", C.place(C.scyl(216.0 - ISO4762[4][1], 216.0, t, zc_b + dz, ISO4762[4][0] / 2), x), [f"bottom_bracket_{x}"])
-        # ring: top-bracket M5 heads on 3 washer plates on the ring top; stabilizer: bottom-bracket M5 heads on the stabilizer top
+            add(mov, f"head_topbracket_{x}_{j}", C.place(C.scyl(fs - DIN7984_M4[1], fs, rb.T_TOP + t, zc_t + dz, DIN7984_M4[0] / 2), x), [f"top_bracket_{x}"])
+            add(mov, f"head_botbracket_{x}_{j}", C.place(C.scyl(fs - ISO4762[4][1], fs, rb.T_BOT + t, zc_b + dz, ISO4762[4][0] / 2), x), [f"bottom_bracket_{x}"])
+        # ring: top-bracket M5 heads on 3 washer plates on the ring top; stabilizer: bottom-bracket M5 heads under the ring (bolts from below into the arm inserts)
         dk5, k5 = ISO4762[5]
         zr = ring_z0 + ring_t + 3.0
         for j, (s, t) in enumerate([(s_, sg_ * t_) for s_, t_ in C.TOP_FOOT_ST for sg_ in (-1, 1)]):
             add(mov, f"head_ringbracket_{x}_{j}", C.place(C.zcyl(s, t, dk5 / 2, zr, zr + k5), x), ["drill_ring"])
-        zs_ = stab_z0 + stab_t + 3.0
-        for j, (s, t) in enumerate([(s_, sg_ * t_) for s_, t_ in C.BOT_FOOT_ST for sg_ in (-1, 1)]):
-            add(mov, f"head_stabbracket_{x}_{j}", C.place(C.zcyl(s, t, dk5 / 2, zs_, zs_ + k5), x), ["stabilizer_ring"])
+        for j, (s, t) in enumerate(C.BOT_FOOT_ST):
+            add(mov, f"head_stabbracket_{x}_{j}", C.place(C.zcyl(s, rb.ARM_SIDE[x] * t, dk5 / 2, stab_z0 - k5, stab_z0), x), ["stabilizer_ring"])
         # nut shoulder screws: ISO 7379 d 5 heads under the Dold flange (O3)
         dr = rg.dims(p)
         zf = ring_z0 - g("jackscrew.nut_flange_thickness")
@@ -100,13 +95,14 @@ def heads(p):
             add(mov, f"head_nutscrew_{x}_{j}", C.place(C.zcyl(s, t, ISO7379_D5[0] / 2, zf - ISO7379_D5[1], zf), x), ["drill_ring"])
         # roller stud nut on the carrier shoulder (O5)
         zc = stab_z0 + stab_t + g("stabilizer.carrier_thickness") + g("stabilizer.carrier_boss")[1]
-        add(mov, f"nut_rollerstud_{x}", C.place(C.zcyl(g("stabilizer.stud_r"), 0.0, NUT_M12F[0] / 2, zc, zc + NUT_M12F[1]), x), [f"roller_carrier_{x}", f"roller_stud_{x}"])   # roller_stud: Quinn's D19 stud envelope
-    # link rods: lock nut under the ring; DIN 6319 C + D pair, nut and jam nut under the stabilizer (17.5, link.cut_length)
+        add(mov, f"nut_rollerstud_{x}", C.place(C.zcyl(g("stabilizer.stud_r"), 0.0, NUT_M12F[0] / 2, zc, zc + NUT_M12F[1]), x), [f"roller_carrier_{x}", f"roller_stud_{x}"])
+    # PVC link sockets: M5 heads on the drill ring top and under the stabilizer ring (bolts into the socket inserts)
+    dk5, k5 = ISO4762[5]
     for th in g("link.angle"):
-        c = (g("link.radius") * math.cos(math.radians(th)), g("link.radius") * math.sin(math.radians(th)))
-        rid = "link_rod_%d" % int(round(th))
-        add(mov, f"nut_linktop_{int(round(th))}", _at(C.zcyl(0, 0, NUT_M8[0] / 2, ring_z0 - 6.5, ring_z0), c), [rid, "drill_ring", "link_%d" % int(round(th))])
-        add(mov, f"nut_linkbot_{int(round(th))}", _at(C.zcyl(0, 0, 17.0 / 2, stab_z0 - 17.5, stab_z0), c), [rid, "stabilizer_ring", "link_%d" % int(round(th))])
+        for j, (s_, t_) in enumerate(C.LINK_BOLT_ST):
+            w = C.to_world_xy(th, s_, t_)
+            add(mov, f"head_linksocket_{int(th)}_top_{j}", _at(C.zcyl(0, 0, dk5 / 2, ring_z0 + ring_t, ring_z0 + ring_t + k5), w), ["drill_ring", f"link_socket_{int(th)}_top"])
+            add(mov, f"head_linksocket_{int(th)}_bot_{j}", _at(C.zcyl(0, 0, dk5 / 2, stab_z0 - k5, stab_z0), w), ["stabilizer_ring", f"link_socket_{int(th)}_bot"])
     # stand flange: 4 x M6 heads on ISO 7093-1 washers (8.5), head bottom z_S 96.65 (stand.bolt_length source)
     for j, (xx, yy) in enumerate(g("base.stand_node_bolts")):
         add(st, f"head_stand_{j}", _at(C.zcyl(0, 0, ISO4762[6][0] / 2, 96.65, 96.65 + ISO4762[6][1]), (xx, yy)), ["stand_receiver"])

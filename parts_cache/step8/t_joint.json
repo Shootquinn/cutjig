@@ -1,0 +1,45 @@
+{
+ "module": "build_parts/frame_t.py",
+ "make": "printed CF-PC Qmod v2 inside-corner bracket, x2 (DN 63 (c), (e))",
+ "material": "printed",
+ "print_placement": {
+  "t_joint_0": [],
+  "t_joint_1": []
+ },
+ "features": [
+  "legs 136.4 x 14 x 60 on the stem side face and the crossbar -y face, gusset wedge 10 at mid height",
+  "M6 clearance at 42.6 / 82.3 / 122 from the corner on both slot lines"
+ ],
+ "part": "t_joint",
+ "step": "output/step8/t_joint.step",
+ "instances": [
+  {
+   "id": "t_joint_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 286553.193,
+   "bbox": [
+    30.0,
+    -10.9,
+    21.05,
+    166.4,
+    125.5,
+    81.05
+   ]
+  },
+  {
+   "id": "t_joint_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 286553.193,
+   "bbox": [
+    -166.4,
+    -10.9,
+    21.05,
+    -30.0,
+    125.5,
+    81.05
+   ]
+  }
+ ]
+}
