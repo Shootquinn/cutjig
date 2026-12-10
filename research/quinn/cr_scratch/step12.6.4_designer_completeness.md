@@ -133,3 +133,28 @@ The partial and "no" renders that are not stale go to Wave 2 (12.6.7). Each need
 3. **te_support_box (B1).** Add 4 hex M5 nut pockets on the motor wall inner face at the NEMA 23 bolt pattern. Back each with a local boss so the pocket floor keeps wall under the nut. The bosses sit at t ±23.57, clear of the couplings at t ±12.5. The screws go in from the motor side, so no tool enters the box. Record row D-3.
 4. **b1_te_stub_shaft, b1_lobe90_set (B1).** Re-render with the Flat (feature added 02:37, render 01:54).
 5. **c2_te_pinion_drill, c2_te_pinion_iris, c2_mesh_drill_090, c2_mesh_iris_090 (C2).** Re-render with the D-bore flat (rebuild 02:41/02:43, renders 02:18). Show the bore and the cross-pin hole at a scale where they can be read, and add the fix-1 pin.
+
+## Recheck (2026-12-10)
+
+All 8 new renders were opened. Records re-read: te_support_box, te_motor_envelope, te_cross_pin, te_fastener_heads. Render times: 12:55 to 12:57. FCStd times: box 12:55, stub 02:37, pinions 02:41.
+
+1. **te_cross_pin (B2): holds.** 7 instances: te_cross_pin (rod) plus te_cross_pin_drill_090/210/330 and _iris_090/210/330. Each is Ø3 x 28 at r 173.08, axis t, z_F -32.00 / 59.91. b2_te_cross_pin shows all 7. The pinion renders draw the pin through the hub and the stub hole (axis plane u, w2).
+2. **te_fastener_heads (B2): holds.** 98 instances. The added groups:
+   - te_nut_box 12
+   - te_head_n23 12 and te_nut_n23 12
+   - te_head_n17 12
+
+   The other 50 are unchanged. The NEMA 23 heads sit on the motor flange back face (r 262.83 to 267.83). The nuts sit in the box pockets (r 247.13 to 251.83, lane B1 table). b2_te_fastener_heads shows 98, z_F -113.30 to 78.16. As a function picture it is still a dot cloud (Wave 2).
+3. **te_support_box (B1): holds.** New features "N23 nut bosses" and "N23 nut pockets". The bosses span t ±16.57 to ±30 and are fused to the side wall, 4.07 clear of the coupling. The pockets are M5 hex, 8.2 x 4.9, with the floor on the motor wall inner face and a 2.1 cap on the box side. The nut drops in from +z. The bolt holes run through the boss. Free-body row D-3 is recorded in step12.6.4_engineer_lane_b1.md: load along r in the layer plane, arm 0, cap unloaded. In print, the bridge is 4.9 in r and the corners point along z: no support needed. b1_lobe90_set is titled for the bosses, but at that scale they cannot be told from the motor wall. Wave 2 note only.
+4. **b1_te_stub_shaft, b1_lobe90_set (B1): holds.** The stub render shows the flat facing +z_F over r 137.72 to 168.83 and the Ø3 cross hole at r 173.08 on both stubs. b1_lobe90_set shows the motor-side shafts with the clearance-cut envelopes.
+5. **c2 pinion and mesh renders (C2): holds.** Both pinion sheets show four views:
+   - the toe view
+   - a section at a 155.04: D bore, flat q 5.00, bore r 6.00, stub D
+   - the axis plane (u, w1): flat from a 141.253 to 168.83 and the hub to 177.33
+   - the axis plane (u, w2): Ø3 pin at a 173.08 through hub and stub
+
+   The drill flat is on the +w1 side and the iris flat on the -w1 side, both facing +z_F. c2_mesh_drill_090 and c2_mesh_iris_090 show the D-bore pinion with stub and pin, least flank 0.1161.
+
+All 5 fixes hold. No item in (a) or (b) remains open. The notes in section 4 and the Wave 2 render requests in section 3 do not gate 12.6.5.
+
+Verdict: PASS
