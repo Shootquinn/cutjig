@@ -1,4 +1,4 @@
-STEP8_PD_OK te_fastener_heads 47 Part::Feature, no Body, params 315627bd9f9b (20 keys) 43.4 KB 0.2 s
+STEP8_PD_OK te_fastener_heads 47 Part::Feature, no Body, params cc9e0eb404c3 (20 keys) 43.4 KB 1.3 s
 TE_B2_RECORD_OK te_fastener_heads 47 instances volume 18608.535 mass 0.1461 kg -> C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig\parts_cache\topend\te_fastener_heads.json
 FreeCAD 1.1.4, Libs: 1.1.4R20260928 (Git shallow)
 (C) 2001-2026 FreeCAD contributors

@@ -1,0 +1,818 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796898393.5700586,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\Quinn Morley\\AppData\\Local\\Temp\\claude\\s\\548801345784\\scratchpad\\c2cache",
+ "parts": {
+  "te_drill_flange": {
+   "fcstd": "C:\\Users\\Quinn Morley\\AppData\\Local\\Temp\\claude\\s\\548801345784\\scratchpad\\c2cache\\te_drill_flange.FCStd",
+   "exists": true,
+   "instances": {
+    "te_drill_flange": {
+     "type": "PartDesign::Body",
+     "n_features": 4,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Groove",
+      "PartDesign::Hole",
+      "PartDesign::Boolean"
+     ],
+     "tip": "teeth",
+     "features": [
+      {
+       "name": "bolt_hole",
+       "type": "Hole",
+       "sketch": "HoleSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        12.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -9305.64876734442,
+       "changed_volume": 9305.648767345252,
+       "along_min": -4.973799150320701e-14,
+       "along_max": 12.00000000000007
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "blank_and_bore",
+       "axis_object": "BlankSketch",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "BlankSketch",
+       "dof": 0,
+       "geometry": 10,
+       "constraints": 30
+      },
+      {
+       "name": "RaceGrooveSketch",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      },
+      {
+       "name": "HoleSketch",
+       "dof": 0,
+       "geometry": 12,
+       "constraints": 36
+      }
+     ],
+     "params_sha": "1021556fed8cc6bbb2e4ddf954693eae42207603ded687f6a845164dd1906da3",
+     "shape": true,
+     "volume": 1131946.8627321427,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -168.2678762549272,
+      -168.26787625492722,
+      -10.504219134226618,
+      168.26787625492724,
+      168.2678762549272,
+      12.000000100000069
+     ],
+     "com": [
+      1.4920372842060632e-11,
+      -5.533720008819079e-11,
+      4.524815915458927
+     ],
+     "bbox_min": [
+      -168.2678762549272,
+      -168.26787625492722,
+      -10.504219134226618
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796898393.2014349,
+   "step_file": "C:\\Users\\Quinn Morley\\AppData\\Local\\Temp\\claude\\s\\548801345784\\scratchpad\\c2cache\\te_drill_flange.step",
+   "step_exists": false
+  },
+  "te_iris_bevel": {
+   "fcstd": "C:\\Users\\Quinn Morley\\AppData\\Local\\Temp\\claude\\s\\548801345784\\scratchpad\\c2cache\\te_iris_bevel.FCStd",
+   "exists": true,
+   "instances": {
+    "te_iris_bevel": {
+     "type": "PartDesign::Body",
+     "n_features": 4,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Groove",
+      "PartDesign::Hole",
+      "PartDesign::Boolean"
+     ],
+     "tip": "teeth",
+     "features": [
+      {
+       "name": "dowel_hole",
+       "type": "Hole",
+       "sketch": "HoleSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        23.91
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -452.3893421170069,
+       "changed_volume": 452.38934211693044,
+       "along_min": -5.3290705182007514e-14,
+       "along_max": 6.000000000000053
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "blank_and_bore",
+       "axis_object": "BlankSketch",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "BlankSketch",
+       "dof": 0,
+       "geometry": 8,
+       "constraints": 24
+      },
+      {
+       "name": "RaceGrooveSketch",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      },
+      {
+       "name": "HoleSketch",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      }
+     ],
+     "params_sha": "6835484f2c1a4aa264df16320eb792efc82fd63dd9af2397afb80596834c18cf",
+     "shape": true,
+     "volume": 613042.9335050227,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -168.26787625492724,
+      -168.26787625492724,
+      15.909999899999944,
+      168.26787625492724,
+      168.26787625492722,
+      38.414219134226634
+     ],
+     "com": [
+      -2.326416055804942e-10,
+      -2.0750703734062525e-10,
+      24.08765156427981
+     ],
+     "bbox_min": [
+      -168.26787625492724,
+      -168.26787625492724,
+      15.909999899999944
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796898393.2287767,
+   "step_file": "C:\\Users\\Quinn Morley\\AppData\\Local\\Temp\\claude\\s\\548801345784\\scratchpad\\c2cache\\te_iris_bevel.step",
+   "step_exists": false
+  },
+  "te_pinion_drill": {
+   "fcstd": "C:\\Users\\Quinn Morley\\AppData\\Local\\Temp\\claude\\s\\548801345784\\scratchpad\\c2cache\\te_pinion_drill.FCStd",
+   "exists": true,
+   "instances": {
+    "te_pinion_drill_090": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Pocket",
+      "PartDesign::Boolean"
+     ],
+     "tip": "teeth",
+     "features": [
+      {
+       "name": "torque_feature_cross_pin_hole",
+       "type": "Pocket",
+       "sketch": "CrossPinSketch",
+       "normal": [
+        -1.0000000000000002,
+        -7.85046229341888e-17,
+        3.3306690738754696e-16
+       ],
+       "origin": [
+        -16.000000000000004,
+        7.888609052210118e-31,
+        -31.999999999999996
+       ],
+       "nominal_dir": [
+        1.0000000000000002,
+        7.85046229341888e-17,
+        -3.3306690738754696e-16
+       ],
+       "effective_dir": [
+        1.0000000000000002,
+        7.85046229341888e-17,
+        -3.3306690738754696e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -127.65192866019788,
+       "changed_volume": 127.63975222921309,
+       "along_min": 1.0751884434008252,
+       "along_max": 30.924811556599444
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "blank_and_bore",
+       "axis_object": "BlankSketch",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "BlankSketch",
+       "dof": 0,
+       "geometry": 7,
+       "constraints": 21
+      },
+      {
+       "name": "CrossPinSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "8757c7ec5689b564f041291bd586c34790eb5186b29a53732f4ba98ec0e33123",
+     "shape": true,
+     "volume": 67049.02135005007,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -32.99635954172058,
+      137.72213354577855,
+      -64.99635954172061,
+      32.99635954172072,
+      177.3300001,
+      0.9963595417206875
+     ],
+     "com": [
+      -0.0003027568815838835,
+      156.27716987004027,
+      -32.00001753636924
+     ],
+     "bbox_min": [
+      -32.99635954172057,
+      137.72213354577852,
+      -64.99635954172064
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_pinion_drill_210": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Pocket",
+      "PartDesign::Boolean"
+     ],
+     "tip": "teeth001",
+     "features": [
+      {
+       "name": "torque_feature_cross_pin_hole001",
+       "type": "Pocket",
+       "sketch": "CrossPinSketch001",
+       "normal": [
+        0.5000000000000002,
+        -0.8660254037844387,
+        1.1102230246251565e-16
+       ],
+       "origin": [
+        8.000000000000002,
+        -13.85640646055102,
+        -32.0
+       ],
+       "nominal_dir": [
+        -0.5000000000000002,
+        0.8660254037844387,
+        -1.1102230246251565e-16
+       ],
+       "effective_dir": [
+        -0.5000000000000002,
+        0.8660254037844387,
+        -1.1102230246251565e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -127.65192866018333,
+       "changed_volume": 127.63975222407534,
+       "along_min": 1.0751884434007477,
+       "along_max": 30.924811556599394
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "blank_and_bore001",
+       "axis_object": "BlankSketch001",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "BlankSketch001",
+       "dof": 0,
+       "geometry": 7,
+       "constraints": 21
+      },
+      {
+       "name": "CrossPinSketch001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "8757c7ec5689b564f041291bd586c34790eb5186b29a53732f4ba98ec0e33123",
+     "shape": true,
+     "volume": 67049.0213500501,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -161.26928528948466,
+      -112.15932232212253,
+      -64.99635954172068,
+      -105.67870519244863,
+      -45.31875309884047,
+      0.9963595417206182
+     ],
+     "com": [
+      -135.33984776055019,
+      -78.13884713017084,
+      -32.00001753636924
+     ],
+     "bbox_min": [
+      -161.26928528948466,
+      -112.15932232212248,
+      -64.99635954172064
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_pinion_drill_330": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Pocket",
+      "PartDesign::Boolean"
+     ],
+     "tip": "teeth002",
+     "features": [
+      {
+       "name": "torque_feature_cross_pin_hole002",
+       "type": "Pocket",
+       "sketch": "CrossPinSketch002",
+       "normal": [
+        0.5000000000000007,
+        0.8660254037844386,
+        1.1102230246251565e-16
+       ],
+       "origin": [
+        8.00000000000001,
+        13.856406460551016,
+        -32.0
+       ],
+       "nominal_dir": [
+        -0.5000000000000007,
+        -0.8660254037844386,
+        -1.1102230246251565e-16
+       ],
+       "effective_dir": [
+        -0.5000000000000007,
+        -0.8660254037844386,
+        -1.1102230246251565e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -127.65192866019788,
+       "changed_volume": 127.63975222561604,
+       "along_min": 1.075188443400762,
+       "along_max": 30.924811556599394
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "blank_and_bore002",
+       "axis_object": "BlankSketch002",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "BlankSketch002",
+       "dof": 0,
+       "geometry": 7,
+       "constraints": 21
+      },
+      {
+       "name": "CrossPinSketch002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "8757c7ec5689b564f041291bd586c34790eb5186b29a53732f4ba98ec0e33123",
+     "shape": true,
+     "volume": 67049.02135005013,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      105.67870519244856,
+      -112.15932232212268,
+      -64.99635954172062,
+      161.26928528948463,
+      -45.31875309884059,
+      0.9963595417206706
+     ],
+     "com": [
+      135.3401505174317,
+      -78.13832273986955,
+      -32.000017536369214
+     ],
+     "bbox_min": [
+      105.67870519244858,
+      -112.15932232212266,
+      -64.99635954172061
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796898393.257868,
+   "step_file": "C:\\Users\\Quinn Morley\\AppData\\Local\\Temp\\claude\\s\\548801345784\\scratchpad\\c2cache\\te_pinion_drill.step",
+   "step_exists": false
+  },
+  "te_pinion_iris": {
+   "fcstd": "C:\\Users\\Quinn Morley\\AppData\\Local\\Temp\\claude\\s\\548801345784\\scratchpad\\c2cache\\te_pinion_iris.FCStd",
+   "exists": true,
+   "instances": {
+    "te_pinion_iris_090": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Pocket",
+      "PartDesign::Boolean"
+     ],
+     "tip": "teeth",
+     "features": [
+      {
+       "name": "torque_feature_cross_pin_hole",
+       "type": "Pocket",
+       "sketch": "CrossPinSketch",
+       "normal": [
+        1.0000000000000002,
+        -7.85046229341888e-17,
+        3.3306690738754696e-16
+       ],
+       "origin": [
+        16.000000000000004,
+        7.888609052210118e-31,
+        59.910000000000004
+       ],
+       "nominal_dir": [
+        -1.0000000000000002,
+        7.85046229341888e-17,
+        -3.3306690738754696e-16
+       ],
+       "effective_dir": [
+        -1.0000000000000002,
+        7.85046229341888e-17,
+        -3.3306690738754696e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -127.65192866024154,
+       "changed_volume": 127.63975222931725,
+       "along_min": 1.075188443400826,
+       "along_max": 30.924811556599444
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "blank_and_bore",
+       "axis_object": "BlankSketch",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "BlankSketch",
+       "dof": 0,
+       "geometry": 7,
+       "constraints": 21
+      },
+      {
+       "name": "CrossPinSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "246f1b09eb88068c2c8193438d9bed4cd6384c7994e8a66b1436d6fa7ca93c59",
+     "shape": true,
+     "volume": 67049.02135005008,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -32.99635954172072,
+      137.72213354577855,
+      26.91364045827938,
+      32.99635954172058,
+      177.3300001,
+      92.90635954172068
+     ],
+     "com": [
+      0.00030275688158489905,
+      156.2771698700404,
+      59.91001753636924
+     ],
+     "bbox_min": [
+      -32.996359541720715,
+      137.72213354577852,
+      26.913640458279353
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_pinion_iris_210": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Pocket",
+      "PartDesign::Boolean"
+     ],
+     "tip": "teeth001",
+     "features": [
+      {
+       "name": "torque_feature_cross_pin_hole001",
+       "type": "Pocket",
+       "sketch": "CrossPinSketch001",
+       "normal": [
+        -0.5000000000000003,
+        0.8660254037844386,
+        1.1102230246251565e-16
+       ],
+       "origin": [
+        -8.000000000000007,
+        13.856406460551018,
+        59.91
+       ],
+       "nominal_dir": [
+        0.5000000000000003,
+        -0.8660254037844386,
+        -1.1102230246251565e-16
+       ],
+       "effective_dir": [
+        0.5000000000000003,
+        -0.8660254037844386,
+        -1.1102230246251565e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -127.65192866016878,
+       "changed_volume": 127.63975220981874,
+       "along_min": 1.0751884434007766,
+       "along_max": 30.924811556599423
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "blank_and_bore001",
+       "axis_object": "BlankSketch001",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "BlankSketch001",
+       "dof": 0,
+       "geometry": 7,
+       "constraints": 21
+      },
+      {
+       "name": "CrossPinSketch001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "246f1b09eb88068c2c8193438d9bed4cd6384c7994e8a66b1436d6fa7ca93c59",
+     "shape": true,
+     "volume": 67049.02135005011,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -161.26928528948466,
+      -112.15932232212266,
+      26.91364045827938,
+      -105.67870519244858,
+      -45.318753098840574,
+      92.90635954172068
+     ],
+     "com": [
+      -135.3401505174318,
+      -78.13832273986954,
+      59.91001753636927
+     ],
+     "bbox_min": [
+      -161.26928528948466,
+      -112.15932232212266,
+      26.91364045827938
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_pinion_iris_330": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Pocket",
+      "PartDesign::Boolean"
+     ],
+     "tip": "teeth002",
+     "features": [
+      {
+       "name": "torque_feature_cross_pin_hole002",
+       "type": "Pocket",
+       "sketch": "CrossPinSketch002",
+       "normal": [
+        -0.5000000000000007,
+        -0.8660254037844385,
+        0.0
+       ],
+       "origin": [
+        -8.000000000000005,
+        -13.856406460551018,
+        59.91
+       ],
+       "nominal_dir": [
+        0.5000000000000007,
+        0.8660254037844385,
+        -0.0
+       ],
+       "effective_dir": [
+        0.5000000000000007,
+        0.8660254037844385,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -127.65192866018333,
+       "changed_volume": 127.63975226189551,
+       "along_min": 1.0751884434008048,
+       "along_max": 30.924811556599437
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "blank_and_bore002",
+       "axis_object": "BlankSketch002",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "BlankSketch002",
+       "dof": 0,
+       "geometry": 7,
+       "constraints": 21
+      },
+      {
+       "name": "CrossPinSketch002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "246f1b09eb88068c2c8193438d9bed4cd6384c7994e8a66b1436d6fa7ca93c59",
+     "shape": true,
+     "volume": 67049.02135005005,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      105.67870519244862,
+      -112.15932232212258,
+      26.91364045827931,
+      161.26928528948463,
+      -45.318753098840496,
+      92.9063595417206
+     ],
+     "com": [
+      135.3398477605503,
+      -78.1388471301709,
+      59.910017536369274
+     ],
+     "bbox_min": [
+      105.67870519244859,
+      -112.15932232212252,
+      26.913640458279392
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796898393.284311,
+   "step_file": "C:\\Users\\Quinn Morley\\AppData\\Local\\Temp\\claude\\s\\548801345784\\scratchpad\\c2cache\\te_pinion_iris.step",
+   "step_exists": false
+  }
+ }
+}

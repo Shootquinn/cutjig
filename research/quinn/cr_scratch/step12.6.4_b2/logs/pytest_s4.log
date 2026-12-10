@@ -1,0 +1,238 @@
+..FF.FFFFFF.FF..............                                             [100%]
+================================== FAILURES ===================================
+__________________________ test_TE_B1_fcstd_and_body __________________________
+
+    @te(4)
+    def test_TE_B1_fcstd_and_body():
+>       fail(te_b1(fprobe(), records()))
+
+tests\test_topend.py:1309: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B1 part te_drill_flange: FP-1 FCStd MISSING (parts_cache/step8/te_drill_flange.FCStd)', 'TE-B1 part te_drill_flan...evel: FP-1 FCStd MISSING (parts_cache/step8/te_iris_bevel.FCStd)', 'TE-B1 part te_iris_bevel: FP-2 FCStd MISSING', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 32 error(s); first: TE-B1 part te_drill_flange: FP-1 FCStd MISSING (parts_cache/step8/te_drill_flange.FCStd)
+E         TE-B1 part te_drill_flange: FP-2 FCStd MISSING
+E         TE-B1 part te_drill_flange/te_drill_flange: FP-3 object ABSENT
+E         TE-B1 part te_drill_flange/te_drill_flange: FP-4 object ABSENT
+E         TE-B1 part te_iris_bevel: FP-1 FCStd MISSING (parts_cache/step8/te_iris_bevel.FCStd)
+E         TE-B1 part te_iris_bevel: FP-2 FCStd MISSING
+E         TE-B1 part te_iris_bevel/te_iris_bevel: FP-3 object ABSENT
+E         TE-B1 part te_iris_bevel/te_iris_bevel: FP-4 object ABSENT
+E       assert not ['TE-B1 part te_drill_flange: FP-1 FCStd MISSING (parts_cache/step8/te_drill_flange.FCStd)', 'TE-B1 part te_drill_flan...evel: FP-1 FCStd MISSING (parts_cache/step8/te_iris_bevel.FCStd)', 'TE-B1 part te_iris_bevel: FP-2 FCStd MISSING', ...]
+
+tests\test_topend.py:113: AssertionError
+___________________________ test_TE_B2_part_id_set ____________________________
+
+    @te(4)
+    def test_TE_B2_part_id_set():
+>       fail(te_b2(list(records())))
+
+tests\test_topend.py:1314: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B2 part te_planet_in absent from parts_cache/topend', 'TE-B2 part te_planet_out absent from parts_cache/topend', ...nd', 'TE-B2 part te_ring_out absent from parts_cache/topend', 'TE-B2 part te_sun_shaft absent from parts_cache/topend']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 5 error(s); first: TE-B2 part te_planet_in absent from parts_cache/topend
+E         TE-B2 part te_planet_out absent from parts_cache/topend
+E         TE-B2 part te_ring_in absent from parts_cache/topend
+E         TE-B2 part te_ring_out absent from parts_cache/topend
+E         TE-B2 part te_sun_shaft absent from parts_cache/topend
+E       assert not ['TE-B2 part te_planet_in absent from parts_cache/topend', 'TE-B2 part te_planet_out absent from parts_cache/topend', ...nd', 'TE-B2 part te_ring_out absent from parts_cache/topend', 'TE-B2 part te_sun_shaft absent from parts_cache/topend']
+
+tests\test_topend.py:113: AssertionError
+___________________________ test_TE_B4_solid_health ___________________________
+
+    @te(4)
+    def test_TE_B4_solid_health():
+>       fail(te_b4(fprobe(), records()))
+
+tests\test_topend.py:1324: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B4 part te_drill_flange/te_drill_flange: FP-7 object ABSENT', 'TE-B4 part te_drill_flange/te_drill_flange: FP-11 ... te_iris_bevel/te_iris_bevel: FP-11 object ABSENT', 'TE-B4 part te_iris_bevel/te_iris_bevel: FP-12 object ABSENT', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 30 error(s); first: TE-B4 part te_drill_flange/te_drill_flange: FP-7 object ABSENT
+E         TE-B4 part te_drill_flange/te_drill_flange: FP-11 object ABSENT
+E         TE-B4 part te_drill_flange/te_drill_flange: FP-12 object ABSENT
+E         TE-B4 part te_iris_bevel/te_iris_bevel: FP-7 object ABSENT
+E         TE-B4 part te_iris_bevel/te_iris_bevel: FP-11 object ABSENT
+E         TE-B4 part te_iris_bevel/te_iris_bevel: FP-12 object ABSENT
+E         TE-B4 part te_pinion_drill/te_pinion_drill_090: FP-7 object ABSENT
+E         TE-B4 part te_pinion_drill/te_pinion_drill_090: FP-11 object ABSENT
+E       assert not ['TE-B4 part te_drill_flange/te_drill_flange: FP-7 object ABSENT', 'TE-B4 part te_drill_flange/te_drill_flange: FP-11 ... te_iris_bevel/te_iris_bevel: FP-11 object ABSENT', 'TE-B4 part te_iris_bevel/te_iris_bevel: FP-12 object ABSENT', ...]
+
+tests\test_topend.py:113: AssertionError
+________________________ test_TE_B5_feature_direction _________________________
+
+    @te(4)
+    def test_TE_B5_feature_direction():
+>       fail(te_b5(fprobe(), records()))
+
+tests\test_topend.py:1329: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B5 part te_drill_flange/te_drill_flange: FP-10 object ABSENT', 'TE-B5 part te_iris_bevel/te_iris_bevel: FP-10 obj...ll/te_pinion_drill_330: FP-10 object ABSENT', 'TE-B5 part te_pinion_iris/te_pinion_iris_090: FP-10 object ABSENT', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 10 error(s); first: TE-B5 part te_drill_flange/te_drill_flange: FP-10 object ABSENT
+E         TE-B5 part te_iris_bevel/te_iris_bevel: FP-10 object ABSENT
+E         TE-B5 part te_pinion_drill/te_pinion_drill_090: FP-10 object ABSENT
+E         TE-B5 part te_pinion_drill/te_pinion_drill_210: FP-10 object ABSENT
+E         TE-B5 part te_pinion_drill/te_pinion_drill_330: FP-10 object ABSENT
+E         TE-B5 part te_pinion_iris/te_pinion_iris_090: FP-10 object ABSENT
+E         TE-B5 part te_pinion_iris/te_pinion_iris_210: FP-10 object ABSENT
+E         TE-B5 part te_pinion_iris/te_pinion_iris_330: FP-10 object ABSENT
+E       assert not ['TE-B5 part te_drill_flange/te_drill_flange: FP-10 object ABSENT', 'TE-B5 part te_iris_bevel/te_iris_bevel: FP-10 obj...ll/te_pinion_drill_330: FP-10 object ABSENT', 'TE-B5 part te_pinion_iris/te_pinion_iris_090: FP-10 object ABSENT', ...]
+
+tests\test_topend.py:113: AssertionError
+_______________________ test_TE_B6_functional_features ________________________
+
+    @te(4)
+    def test_TE_B6_functional_features():
+>       fail(te_b6(tprobe(), records()))
+
+tests\test_topend.py:1334: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B6 te_drill_flange not probed', 'TE-B6 te_iris_bevel not probed', 'TE-B6 te_pinion_drill not probed', 'TE-B6 te_pinion_iris not probed', 'TE-B6 te_sun_shaft not probed', 'TE-B6 te_spider_in not probed', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 11 error(s); first: TE-B6 te_drill_flange not probed
+E         TE-B6 te_iris_bevel not probed
+E         TE-B6 te_pinion_drill not probed
+E         TE-B6 te_pinion_iris not probed
+E         TE-B6 te_sun_shaft not probed
+E         TE-B6 te_spider_in not probed
+E         TE-B6 te_spider_out not probed
+E         TE-B6 te_planet_in not probed
+E       assert not ['TE-B6 te_drill_flange not probed', 'TE-B6 te_iris_bevel not probed', 'TE-B6 te_pinion_drill not probed', 'TE-B6 te_pinion_iris not probed', 'TE-B6 te_sun_shaft not probed', 'TE-B6 te_spider_in not probed', ...]
+
+tests\test_topend.py:113: AssertionError
+_______________________ test_TE_B7_tooth_count_one_tool _______________________
+
+    @te(4)
+    def test_TE_B7_tooth_count_one_tool():
+>       fail(te_b7(tprobe(), records(), params()))
+
+tests\test_topend.py:1339: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B7 te_drill_flange not probed', 'TE-B7 te_iris_bevel not probed', 'TE-B7 te_pinion_drill not probed', 'TE-B7 te_pinion_iris not probed', 'TE-B7 te_planet_in not probed', 'TE-B7 te_planet_out not probed', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 9 error(s); first: TE-B7 te_drill_flange not probed
+E         TE-B7 te_iris_bevel not probed
+E         TE-B7 te_pinion_drill not probed
+E         TE-B7 te_pinion_iris not probed
+E         TE-B7 te_planet_in not probed
+E         TE-B7 te_planet_out not probed
+E         TE-B7 te_ring_in not probed
+E         TE-B7 te_ring_out not probed
+E       assert not ['TE-B7 te_drill_flange not probed', 'TE-B7 te_iris_bevel not probed', 'TE-B7 te_pinion_drill not probed', 'TE-B7 te_pinion_iris not probed', 'TE-B7 te_planet_in not probed', 'TE-B7 te_planet_out not probed', ...]
+
+tests\test_topend.py:113: AssertionError
+__________________________ test_TE_B8_internal_sweep __________________________
+
+    @te(4)
+    def test_TE_B8_internal_sweep():
+        recs = records()
+>       fail(need_tp("TE-B8", tprobe(), recs) or te_b8(tprobe(), n_instances(recs)))
+
+tests\test_topend.py:1345: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B8 22578 pairs swept, 24753 required']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-B8 22578 pairs swept, 24753 required
+E       assert not ['TE-B8 22578 pairs swept, 24753 required']
+
+tests\test_topend.py:113: AssertionError
+___________________________ test_TE_B12_probe_fresh ___________________________
+
+    @te(4)
+    def test_TE_B12_probe_fresh():
+>       fail(te_b12(FPROBE, fprobe(), TPROBE, tprobe()))
+
+tests\test_topend.py:1350: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B12 FP-8 stale probe: te_carrier_out_top.FCStd mtime 1796898269 newer than probe 1796897038', 'TE-B12 FP-8 stale ...robe 1796897038', 'TE-B12 FP-8 stale probe: te_fastener_heads.FCStd mtime 1796898267 newer than probe 1796897038', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 15 error(s); first: TE-B12 FP-8 stale probe: te_carrier_out_top.FCStd mtime 1796898269 newer than probe 1796897038
+E         TE-B12 FP-8 stale probe: te_cross_pin.FCStd mtime 1796898268 newer than probe 1796897038
+E         TE-B12 FP-8 stale probe: te_dowel_barrel.FCStd mtime 1796898269 newer than probe 1796897038
+E         TE-B12 FP-8 stale probe: te_dowel_iris_flange.FCStd mtime 1796898269 newer than probe 1796897038
+E         TE-B12 FP-8 stale probe: te_dowel_ring_pin.FCStd mtime 1796898269 newer than probe 1796897038
+E         TE-B12 FP-8 stale probe: te_fastener_heads.FCStd mtime 1796898267 newer than probe 1796897038
+E         TE-B12 FP-8 stale probe: te_iris_flange.FCStd mtime 1796898269 newer than probe 1796897038
+E         TE-B12 FP-8 stale probe: te_planet_pin_in.FCStd mtime 1796898269 newer than probe 1796897038
+E       assert not ['TE-B12 FP-8 stale probe: te_carrier_out_top.FCStd mtime 1796898269 newer than probe 1796897038', 'TE-B12 FP-8 stale ...robe 1796897038', 'TE-B12 FP-8 stale probe: te_fastener_heads.FCStd mtime 1796898267 newer than probe 1796897038', ...]
+
+tests\test_topend.py:113: AssertionError
+______________________ test_TE_B14_designer_completeness ______________________
+
+    @te(4)
+    def test_TE_B14_designer_completeness():
+>       fail(te_b14())
+
+tests\test_topend.py:1360: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B14 MISSING research/quinn/cr_scratch/step12.6.4_designer_completeness.md (12.6.4)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-B14 MISSING research/quinn/cr_scratch/step12.6.4_designer_completeness.md (12.6.4)
+E       assert not ['TE-B14 MISSING research/quinn/cr_scratch/step12.6.4_designer_completeness.md (12.6.4)']
+
+tests\test_topend.py:113: AssertionError
+_________________________ test_TE_B15_tooth_surfaces __________________________
+
+    @te(4)
+    def test_TE_B15_tooth_surfaces():
+>       fail(te_b15(tprobe(), load_json(SAMPLES, "TOPEND_SAMPLES_OK")))
+
+tests\test_topend.py:1365: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B15 bevel_drill: not probed', 'TE-B15 pinion_drill_090: not probed', 'TE-B15 pinion_drill_210: not probed', 'TE-B15 pinion_drill_330: not probed', 'TE-B15 bevel_iris: not probed', 'TE-B15 pinion_iris_090: not probed', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 20 error(s); first: TE-B15 bevel_drill: not probed
+E         TE-B15 pinion_drill_090: not probed
+E         TE-B15 pinion_drill_210: not probed
+E         TE-B15 pinion_drill_330: not probed
+E         TE-B15 bevel_iris: not probed
+E         TE-B15 pinion_iris_090: not probed
+E         TE-B15 pinion_iris_210: not probed
+E         TE-B15 pinion_iris_330: not probed
+E       assert not ['TE-B15 bevel_drill: not probed', 'TE-B15 pinion_drill_090: not probed', 'TE-B15 pinion_drill_210: not probed', 'TE-B15 pinion_drill_330: not probed', 'TE-B15 bevel_iris: not probed', 'TE-B15 pinion_iris_090: not probed', ...]
+
+tests\test_topend.py:113: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_topend.py::test_TE_B1_fcstd_and_body - AssertionError: 32 e...
+FAILED tests/test_topend.py::test_TE_B2_part_id_set - AssertionError: 5 error...
+FAILED tests/test_topend.py::test_TE_B4_solid_health - AssertionError: 30 err...
+FAILED tests/test_topend.py::test_TE_B5_feature_direction - AssertionError: 1...
+FAILED tests/test_topend.py::test_TE_B6_functional_features - AssertionError:...
+FAILED tests/test_topend.py::test_TE_B7_tooth_count_one_tool - AssertionError...
+FAILED tests/test_topend.py::test_TE_B8_internal_sweep - AssertionError: 1 er...
+FAILED tests/test_topend.py::test_TE_B12_probe_fresh - AssertionError: 15 err...
+FAILED tests/test_topend.py::test_TE_B14_designer_completeness - AssertionErr...
+FAILED tests/test_topend.py::test_TE_B15_tooth_surfaces - AssertionError: 20 ...
+10 failed, 18 passed, 98 deselected in 12.28s

@@ -254,3 +254,18 @@ Signed: The Software Engineer, 2026-12-10 (12.6.2).
 Applied 7, modified 1, rejected 0.
 
 Signed: The Software Engineer, 2026-12-10 (12.6.4).
+
+| Amendment | Result | Change |
+|---|---|---|
+| 12.6.4 P4a instance spin axis | applied | instance field `spin_axis` [[point], [dir]] (z_F) overrides record `rotates_axis`, which overrides the z_F axis. A record with any instance `spin_axis` must be `rotates: true`, and then every instance carries one. TE-K1 compares the resolved axis with the clash row `envelope_axis` within 1e-6. `probe_topend_clash.spin_axis` reads instance `spin_axis` (was instance `rotates_axis`). Planets: `rotates: true`, no axis; the z_F orbit envelope contains the own-axis spin. Controls: two instances with own axes pass; wrong envelope axis fires; a spinning instance with no `spin_axis` fires; instance axes on `rotates: false` fire |
+Applied 1. Signed: The Software Engineer, 2026-12-10 (12.6.4 P4a).
+
+| Amendment | Result | Change |
+|---|---|---|
+| 12.6.4 P4a TE-B7 instance teeth | applied | `probe_topend.teeth_entries(rec, ins)` = instance `teeth` list, else record `teeth`; `count_teeth` shells use it, so pinions 210 and 330 are counted on their own axes (lane C2: 16 / 0 / 0 on the record axis). Control `test_ctrl_TE_B7_instance_teeth_axis_used`: instance list wins, record list without one. Shared probe rerun deferred to the orchestrator after C3 |
+Applied 1. Signed: The Software Engineer, 2026-12-10 (12.6.4 P4a, TE-B7).
+
+| Amendment | Result | Change |
+|---|---|---|
+| 12.6.4 P4b TE-M3 flank gap | applied | `probe_topend.flank_gap(a, b, margin=3)`: the larger shape clipped to the smaller's bbox enlarged by 3, then `distToShape`; full call when the clip is empty. `gear_pairs.least_flank` uses it (lane C2: full-gear call reads a false 0 at a toe vertex 69 to 268 from each drill pinion; clipped 0.1161). Control `test_ctrl_TE_M3_flank_gap_clipped` (shape controls `m3_flank_0_2`, `m3_flank_5`): cube 0.2 over a 400 plate reads 0.2, 5 over reads 5 in either argument order. Shared probe rerun deferred to the orchestrator |
+Applied 1. Signed: The Software Engineer, 2026-12-10 (12.6.4 P4b).

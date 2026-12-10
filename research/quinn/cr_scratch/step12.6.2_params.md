@@ -127,3 +127,21 @@ Checks: `-m "s2 or s3"` 36 passed; `te_geo_psru.py` and `te_geo_bevel.py` print 
 - te_sun.tie_nut_z -64.0 → **-63.95** (DECLARED): nut z_F -66.45 to -61.45; waist pocket 8.2 wide x 5.2 high, z_F -66.45 to -61.25; tip -58.30 is 3.15 past the nut; pocket roof 9.92 below the socket floor.
 
 Checks: `-m "s2 or s3"` 36 passed; `te_geo_psru.py` prints 0 KEYCHANGE and 0 FALLBACK lines.
+
+## Key merge 5 (12.6.4 lanes C1, C2; C2-1 free-body fix)
+
+- Lane C1: te_backcap.seam_deg 15.0, tool_overrun 1.0 (DECLARED); te_mass.petg 1.27 (ASSUMED).
+- Lane C2: te_mass.cf_pc 1.20 (ASSUMED; te_mass.density CF_PC 1.20 stands); te_pinion.hub_z [168.83, 177.33] (DERIVED: hub face = shaft_r[0] + section[0], hub centred on cross_pin_r); te_bevel.tooth_count_shell (DECLARED, the TE-B7 shell).
+- te_pinion.cross_pin_dir "t" now agrees with te_pinion.cross_pin_psi 90: w2 lies along ±t at every lobe (C2 reconciliation). The merge 3 conflict flag is closed.
+- **C2-1 free-body fix as keys.** Torque now enters the pinion over the whole tooth band through a flat on the stub and a matching D bore. The Ø3 cross pin keeps axial location only. Sizes follow from the stub diameter and the pinion hub, with no stress arithmetic:
+
+| Key | Value | Status | Basis |
+|---|---|---|---|
+| te_pinion.shaft_flat_depth | 1.0 | DERIVED | shaft_d / 12: D-shaft proportion, across-flat 11.0 on the Ø12 ground stub; milled in the basement |
+| te_pinion.shaft_flat_r | [137.72, 168.83] | DERIVED | [shaft_r[0], hub_z[0]]: toe tip to hub start, under the tooth band only. The cross pin (r 173.08) and the bushing journals (from 177.33) stay on round bar |
+| te_pinion.shaft_flat_l | 31.11 | DERIVED | shaft_flat_r[1] - shaft_flat_r[0] |
+| te_pinion.bore_across_flat | 11.0 | DERIVED | bore_d - shaft_flat_depth over the same band; round bore_d 12 through the hub |
+
+Lanes B1 (te_stub_shaft flat) and C2 (te_pinion D bore) read these keys.
+
+Check: `-m "s2 or s3"` 36 passed.

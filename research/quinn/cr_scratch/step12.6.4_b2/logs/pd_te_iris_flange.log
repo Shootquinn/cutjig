@@ -1,10 +1,12 @@
-STEP8_PD_OK te_iris_flange 1 bodies te_iris_flange:400412.980 params 46206d2b300c (11 keys) 50.2 KB 0.5 s
+STEP8_PD_OK te_iris_flange 1 bodies te_iris_flange:400412.980 params 46206d2b300c (11 keys) 50.2 KB 3.2 s
 TE_B2_RECORD_OK te_iris_flange 1 instances volume 400412.980 mass 0.5085 kg -> C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig\parts_cache\topend\te_iris_flange.json
 FreeCAD 1.1.4, Libs: 1.1.4R20260928 (Git shallow)
 (C) 2001-2026 FreeCAD contributors
 FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
 
-Recompute......
+Importing project files......
+						(2 %)							(5 %)							(8 %)							(11 %)							(14 %)							(17 %)							(20 %)							(22 %)							(25 %)							(28 %)							(31 %)							(34 %)							(37 %)							(40 %)							(42 %)							(45 %)							(48 %)							(51 %)							(54 %)							(57 %)							(60 %)							(62 %)							(65 %)							(68 %)							(71 %)							(74 %)							(77 %)							(80 %)							(82 %)							(85 %)							(88 %)							(91 %)							(94 %)							(97 %)							(100 %)									Postprocessing......
+						(100 %)									Recompute......
 						(9 %)							(18 %)							(27 %)							(36 %)							(45 %)							(54 %)							(63 %)							(72 %)							(81 %)							(90 %)							(100 %)									Recompute......
 						(7 %)							(15 %)							(23 %)							(30 %)							(38 %)							(46 %)							(53 %)							(61 %)							(69 %)							(76 %)							(84 %)							(92 %)							(100 %)									Recompute......
 						(6 %)							(13 %)							(20 %)							(26 %)							(33 %)							(40 %)							(46 %)							(53 %)							(60 %)							(66 %)							(73 %)							(80 %)							(86 %)							(93 %)							(100 %)									Recompute......

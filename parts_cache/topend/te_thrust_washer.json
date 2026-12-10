@@ -277,5 +277,17 @@
    ]
   }
  ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
  "purchase": "16 bronze washers, sizes not catalogue: \u00d840/20, \u00d828/20 x 3 each, \u00d830/16, \u00d822/16 x 5 each, 1.0 thick"
 }

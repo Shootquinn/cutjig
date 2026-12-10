@@ -1,0 +1,198 @@
+{
+ "part": "te_drill_flange",
+ "module": "build_parts/pd_te_drill_flange.py",
+ "make": "print",
+ "material": "CF-PC",
+ "rotates": true,
+ "print_round": true,
+ "features": [
+  "blank and bore",
+  "race groove",
+  "bolt hole",
+  "teeth"
+ ],
+ "teeth": [
+  {
+   "name": "heel",
+   "r": 165.0,
+   "axis": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "band": [
+    -7.5,
+    0.5
+   ]
+  }
+ ],
+ "tooth_band_z": [
+  -10.504219034226566,
+  -5.908398025104475
+ ],
+ "record": {
+  "set": "drill",
+  "z_gear": 96,
+  "seam_theta_deg": 16.875,
+  "pitch_apex_z": -32.0,
+  "half_section": [
+   [
+    10.25,
+    0.0,
+    "plane z_mount"
+   ],
+   [
+    118.0,
+    0.0,
+    "cylinder skirt ID"
+   ],
+   [
+    118.0,
+    -4.0,
+    "plane skirt foot"
+   ],
+   [
+    124.0,
+    -4.0,
+    "cylinder skirt OD"
+   ],
+   [
+    124.0,
+    0.0,
+    "plane z_mount"
+   ],
+   [
+    136.91952068184222,
+    0.0,
+    "front cone"
+   ],
+   [
+    138.6702238542133,
+    -10.504219034226566,
+    "face cone"
+   ],
+   [
+    168.3180663375174,
+    -5.908398025104475,
+    "back cone (rim)"
+   ],
+   [
+    165.33333333333331,
+    12.0,
+    "plane z_top (race face)"
+   ],
+   [
+    10.25,
+    12.0,
+    "cylinder bore"
+   ]
+  ],
+  "groove_apex_rz": [
+   151.0,
+   4.5
+  ],
+  "groove_face_z": 12.0,
+  "groove_angle": 90.0,
+  "holes_xy": [
+   [
+    110.5,
+    0.0
+   ],
+   [
+    95.6958,
+    55.25
+   ],
+   [
+    55.25,
+    95.6958
+   ],
+   [
+    0.0,
+    110.5
+   ],
+   [
+    -55.25,
+    95.6958
+   ],
+   [
+    -95.6958,
+    55.25
+   ],
+   [
+    -110.5,
+    0.0
+   ],
+   [
+    -95.6958,
+    -55.25
+   ],
+   [
+    -55.25,
+    -95.6958
+   ],
+   [
+    -0.0,
+    -110.5
+   ],
+   [
+    55.25,
+    -95.6958
+   ],
+   [
+    95.6958,
+    -55.25
+   ]
+  ],
+  "hole_d": 6.6,
+  "cbore": [
+   11.0,
+   6.0
+  ],
+  "hole_depth": null,
+  "hole_face_z": 12.0,
+  "print_orientation": "race face on the bed, round part, full bed (HR)"
+ },
+ "moves": true,
+ "frame": "z_F",
+ "mass_kg": 1.3583,
+ "volume_mm3": 1131946.863,
+ "bbox": [
+  -169.342,
+  -169.342,
+  -10.83,
+  169.342,
+  169.342,
+  12.0
+ ],
+ "density_g_cm3": 1.2,
+ "density_tag": "ASSUMED",
+ "step": "output/topend/te_drill_flange.step",
+ "instances": [
+  {
+   "id": "te_drill_flange",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1131946.863,
+   "bbox": [
+    -169.342,
+    -169.342,
+    -10.83,
+    169.342,
+    169.342,
+    12.0
+   ],
+   "meshes_with": [
+    "te_pinion_drill_090",
+    "te_pinion_drill_210",
+    "te_pinion_drill_330"
+   ]
+  }
+ ]
+}

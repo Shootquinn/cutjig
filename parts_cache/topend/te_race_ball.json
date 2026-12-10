@@ -1067,6 +1067,18 @@
    ]
   }
  ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
  "stock": "steel ball 1/2 in (12.7) grade G25",
  "purchase": "74 + 8 spares unless on hand"
 }

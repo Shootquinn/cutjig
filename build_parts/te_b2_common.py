@@ -203,9 +203,10 @@ def write_record(part, meta, path=None):
            "frame": "z_F", "features": meta["features"], "mass_kg": round(vol * rho * 1e-6, 4), "volume_mm3": round(vol, 3),
            "bbox": [round(min(i["bbox"][k] for i in insts), 3) for k in range(3)] + [round(max(i["bbox"][k] for i in insts), 3) for k in range(3, 6)],
            "density_g_cm3": rho, "step": f"output/topend/{part}.step", "record": meta.get("record", {}), "instances": insts}
+    rec["rotates_axis"] = meta.get("rotates_axis", [[0.0, 0.0, 0.0], [0.0, 0.0, 1.0]])   # z_F axis: every B2 part turns with the drill or a carrier about z_F
     if meta["make"] == "print":
         rec["print_round"] = meta["print_round"]
-    for k in ("stock", "seats", "purchase", "note", "make_detail", "teeth"):
+    for k in ("stock", "seats", "purchase", "note", "make_detail", "teeth", "mounts_on"):
         if k in meta:
             rec[k] = meta[k]
     out = path.with_suffix(".json")

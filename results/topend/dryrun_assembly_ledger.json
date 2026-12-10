@@ -369,29 +369,29 @@
    ]
   },
   {
-   "id": "te_dry_plant_0",
-   "part": "te_dry_plant",
+   "id": "te_dry_pinion_0",
+   "part": "te_dry_pinion",
    "group": "moving",
    "proxy": false,
-   "rotates": false,
+   "rotates": true,
    "source_type": "PartDesign::Body",
    "json_bbox": [
+    140.0,
     -20.0,
-    -290.0,
+    -52.0,
+    180.0,
     20.0,
-    -10.0,
-    -270.0,
-    30.0
+    -12.0
    ],
    "json_bbox_min": [
+    140.0,
     -20.0,
-    -290.0,
-    20.0
+    -52.0
    ],
    "world_bbox_min_start": [
+    140.0,
     -20.0,
-    -290.0,
-    1852.39
+    1780.39
    ],
    "source_placement": [
     [
@@ -445,15 +445,15 @@
      1.0
     ]
    ],
-   "source_volume": 2000.0,
+   "source_volume": 50265.482457,
    "source_extent": [
-    10.0,
-    20.0,
-    10.0
+    40.0,
+    40.0,
+    40.0
    ]
   }
  ],
- "sha256": "866d4ac56a0ee76a86e0e626ad163b48fe32fa27714ee73727a45e250c2824f6",
+ "sha256": "889f869cb080c9e6074d7845759e15f24ce0789bdbbd8b5ab9ecb2d96dc2ef5a",
  "jig_check": {
   "load": {
    "dz": 125.0,

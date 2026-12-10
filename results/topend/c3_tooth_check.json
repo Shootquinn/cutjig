@@ -1,0 +1,67 @@
+{
+ "sentinel": "C3_TOOTH_CHECK_OK",
+ "tooth_surface": {
+  "psru_out_planet_030": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_out_030 not built"
+  },
+  "psru_out_planet_150": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_out_150 not built"
+  },
+  "psru_out_planet_270": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_out_270 not built"
+  },
+  "psru_sun_out": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_sun_shaft not built"
+  },
+  "psru_ring_out": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_ring_out not built"
+  },
+  "psru_in_planet_090": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_090 not built"
+  },
+  "psru_in_planet_162": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_162 not built"
+  },
+  "psru_in_planet_234": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_234 not built"
+  },
+  "psru_in_planet_306": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_306 not built"
+  },
+  "psru_in_planet_018": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_018 not built"
+  },
+  "psru_sun_in": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_sun_shaft not built"
+  },
+  "psru_ring_in": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_ring_in not built"
+  }
+ },
+ "teeth": {},
+ "hands": {}
+}

@@ -2,13 +2,15 @@
     freecadcmd tests/probes/probe_topend_clash.py
 Read-only on every FCStd and STEP. Writes results/topend/clash.json (sentinel TOPEND_CLASH_OK; TOPEND_CLASH_MISSING with the missing inputs named).
 
-Pairs. Every top-end instance (parts_cache/topend/*.json, proxies included; `rotates: true` instances as their revolved envelope about z_F) against every
+Pairs. Every top-end instance (parts_cache/topend/*.json, proxies included; `rotates: true` instances as their revolved envelope about the record
+`rotates_axis` [[point], [dir]] in z_F (instance `spin_axis` first, z_F axis when absent; written per instance as `envelope_axis`, amendment 12.6.4 P4)) against every
 instance of every parts_cache/step8/*.json record (proxies included) at the five poses; Sean's shapes are the world shapes of the App::Links of his
 output/step8/jig_assembly.FCStd at its saved start pose (8.75), pose dz from his probe of that assembly (build_parts/te_assemble.pose_table). The top end is joined by pure translation
 z_jig = drill_ring bbox z min - te_join.ring_underside_zF + z_F and rides with the drill ring (pose dz = step8col.POSE_DZ plus park_dz on park and top_stop);
 Sean instances move by the pose dz when their record says `moves: true` (class ring-borne), else stay (class fixed). A pair skips the boolean only when its
 bounding boxes are disjoint (common 0, least = box gap, a lower bound); a skipped pair whose box gap is under the floor of its class (G_MIN fixed,
-te_join.min_gap_moving ring-borne) has its distance read exactly. There is no distance prefilter on the pair list and no named pair list.
+te_join.min_gap_moving ring-borne) has its distance read exactly. A ring-borne Sean instance named in the te record `mounts_on` is a mount pair:
+floor 0, common <= 0.01 (P1). Floors compare as least < floor - 1e-6 (P2). There is no distance prefilter on the pair list and no named pair list.
 Between poses (TE-K3): top end against every fixed Sean instance, Sean's `sweep` (probe_step8_sweep.py, 8.6.5 Lipschitz rule) over dz from capture_end
 to top_stop. Box-bolt access (TE-K5): per fastener of the box-to-ring hole set (ring.support_box_holes plus every te_box.ring_holes_* key) on each lobe,
 at the start pose, with the top end and Sean solids in place: head_clear_radius_min, key_sector_deg_min, key_arm_reach_mm.
@@ -134,6 +136,34 @@ def revolved_envelope(sh, step=ENV_STEP):
     for s in solids[1:]:
         env = env.fuse(s)
     return env.removeSplitter()
+
+
+Z_AXIS = [[0.0, 0.0, 0.0], [0.0, 0.0, 1.0]]
+FLOOR_TOL = 1e-6         # gap floors compare as least < floor - FLOOR_TOL (amendment 12.6.4 P2)
+
+
+def spin_axis(rec, ins):
+    """Spin axis [[point], [dir]] in z_F: instance spin_axis, else record rotates_axis, else the z_F axis (amendment 12.6.4 P4, P4a)."""
+    ax = ins.get("spin_axis") or rec.get("rotates_axis") or Z_AXIS
+    return [[float(v) for v in ax[0]], [float(v) for v in ax[1]]]
+
+
+def revolved_envelope_about(sh, axis, step=ENV_STEP):
+    """revolved_envelope about an arbitrary axis [[point], [dir]]: the shape is moved rigidly so the axis lies on z through the origin, revolved, and moved back."""
+    import FreeCAD as App
+    V = App.Vector
+    pt, d = V(*axis[0]), V(*axis[1])
+    if d.Length < 1e-12:
+        raise ValueError(f"rotates_axis direction is zero: {axis}")
+    d.normalize()
+    if pt.Length < 1e-9 and abs(d.z - 1.0) < 1e-12:
+        return revolved_envelope(sh, step)
+    to_z = App.Placement(V(0, 0, 0), App.Rotation(d, V(0, 0, 1))).multiply(App.Placement(-pt, App.Rotation()))
+    c = sh.copy()
+    c.transformShape(to_z.toMatrix())
+    env = revolved_envelope(c, step)
+    env.transformShape(to_z.inverse().toMatrix())
+    return env
 
 
 def access_at(axis_xy, z_head, solids, arm_len, band_h, step=SECTOR_STEP, arm_w=ARM_W, arm_t=ARM_T):
@@ -302,11 +332,11 @@ def finding_note(r, te, sean):
         what = f"least gap {r['least']:.3f} mm"
     mount = ""
     if r.get("class") == "ring-borne" and r.get("least", 1.0) < 1e-6 and r.get("common", 0.0) <= 0.01:
-        mount = "; face contact with a ring-borne Sean part (a mounting face if the te part bolts to it); TE-K2 has no mount exception (proposal P1)"
+        mount = f"; face contact with a ring-borne Sean part not in this part's mounts_on ({sorted(te.get('mounts_on') or [])})"
     fl = r.get("floor")
     eq = ""
-    if fl is not None and r.get("common", 0.0) <= 0.01 and fl - 1e-6 <= r["least"] < fl:
-        eq = f"; equals the floor {fl} to 1e-6 (float noise {r['least'] - fl:.1e}); TE-K2/K3 compare strictly (proposal P2)"
+    if fl is not None and r.get("common", 0.0) <= 0.01 and fl - FLOOR_TOL <= r["least"] < fl:
+        eq = f"; equals the floor {fl} to {FLOOR_TOL} (float noise {r['least'] - fl:.1e})"
     return f"{r['te']} ({te['pid']}) to {r['sean']} ({sean['pid']}, {r.get('class')}) at {r.get('pose', 'between poses')}: {what}{loc}{mount}{eq}"
 
 
@@ -340,8 +370,10 @@ def main():
                 te_missing.append({"id": ins["id"], "pid": pid, "error": f"no Body / Part::Feature labelled {ins['id']} in {fc.name}"})
                 continue
             env = bool(r.get("rotates"))
-            s0 = revolved_envelope(s) if env else s
-            te[ins["id"]] = {"pid": pid, "shape": moved(s0, join), "envelope": env, "proxy": pid in TE_PROXIES}
+            ax = spin_axis(r, ins) if env else None
+            s0 = revolved_envelope_about(s, ax) if env else s
+            te[ins["id"]] = {"pid": pid, "shape": moved(s0, join), "envelope": env, "envelope_axis": ax, "proxy": pid in TE_PROXIES,
+                             "mounts_on": set(ins.get("mounts_on") or r.get("mounts_on") or ())}
     timing["te_load_s"] = time.time() - t0 - timing.pop("start")
     # Sean instances: world shapes of his assembly links at start; class from his records
     t1 = time.time()
@@ -373,7 +405,8 @@ def main():
                     continue
                 sbb = [b + (dz if (s["moves"] and i in (2, 5)) else 0.0) for i, b in enumerate(s["bbox"])]
                 g = box_gap(tbb[ti], sbb)
-                floor = g_moving if s["moves"] else g_min
+                mount = s["moves"] and si in t["mounts_on"]
+                floor = 0.0 if mount else (g_moving if s["moves"] else g_min)
                 if g > 1e-6 and g >= floor:
                     rec = {"common": 0.0, "least": g, "bbox_skip": True}
                 else:
@@ -431,9 +464,13 @@ def main():
         if r.get("error"):
             find.append({"kind": "error", "te": r["te"], "sean": r["sean"], "pose": r["pose"], "notes": f"{r['te']} to {r['sean']} at {r['pose']}: {r['error']}"})
             continue
-        floor = g_moving if r["class"] == "ring-borne" else g_min
+        mount = r["sean"] in t["mounts_on"]
+        if mount and r["class"] == "fixed":
+            find.append({"kind": "mount", "te": r["te"], "sean": r["sean"], "pose": r["pose"], "class": r["class"],
+                         "notes": f"{r['te']} ({t['pid']}) mounts_on names {r['sean']} ({s['pid']}), a fixed Sean part; mount contact is allowed on ring-borne parts only (P1)"})
+        floor = 0.0 if (mount and r["class"] == "ring-borne") else (g_moving if r["class"] == "ring-borne" else g_min)
         exc = ns["named_exception"](r["sean"], r["te"], r["least"]) if r["class"] == "fixed" else None
-        if r["common"] > 0.01 or (r["least"] < floor and not exc):
+        if r["common"] > 0.01 or (r["least"] < floor - FLOOR_TOL and not exc):
             find.append({"kind": "overlap" if r["common"] > 0.01 else "gap", "te": r["te"], "sean": r["sean"], "pose": r["pose"], "class": r["class"],
                          "common": r["common"], "least": r["least"], "floor": floor, "notes": finding_note(dict(r, floor=floor), t, s)})
     for r in btw:
@@ -441,7 +478,7 @@ def main():
             find.append({"kind": "error", "te": r["te"], "sean": r["sean"], "pose": "between", "notes": f"{r['te']} to {r['sean']} between poses: {r['error']}"})
             continue
         exc = ns["named_exception"](r["sean"], r["te"], r["min"])
-        if r["overlap_mm3"] > 0.01 or (r["min"] < g_min and not exc):
+        if r["overlap_mm3"] > 0.01 or (r["min"] < g_min - FLOOR_TOL and not exc):
             rr = {"te": r["te"], "sean": r["sean"], "pose": f"between poses (dz {r['dz_at_min']})", "class": "fixed", "common": r["overlap_mm3"], "least": r["min"],
                   "floor": g_min}
             find.append({"kind": "overlap" if r["overlap_mm3"] > 0.01 else "gap", "te": r["te"], "sean": r["sean"], "pose": "between", "class": "fixed",
@@ -480,7 +517,8 @@ def main():
     timing["total_s"] = round(time.time() - t0, 2)
     data = {"sentinel": SENTINEL, "run_started_epoch": t0, "sean_sha": sha, "sean_assembly": str(SEAN_ASM), "te_cache": str(TE_CACHE),
             "join_dz": join, "join": jn, "pose_dz": pose_dz, "g_min": g_min, "min_gap_moving": g_moving,
-            "te_instances": [{"id": k, "pid": v["pid"], "envelope": v["envelope"], "proxy": v["proxy"], "bbox_jig_start": v["bbox"]} for k, v in te.items()],
+            "te_instances": [{"id": k, "pid": v["pid"], "envelope": v["envelope"], "envelope_axis": v["envelope_axis"], "proxy": v["proxy"],
+                              "mounts_on": sorted(v["mounts_on"]), "bbox_jig_start": v["bbox"]} for k, v in te.items()],
             "te_missing": te_missing,
             "sean_instances": [{"id": k, "pid": v["pid"], "moves": v["moves"], "read": v["read"]} for k, v in sean.items()],
             "n_te": len(te), "n_sean": len(sean), "pairs": pairs, "between": btw, "access": acc, "proxies": prox, "named": named, "findings": find,

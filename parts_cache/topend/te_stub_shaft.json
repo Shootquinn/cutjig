@@ -4,22 +4,23 @@
  "make": "cut",
  "material": "steel",
  "moves": true,
- "rotates": false,
+ "rotates": true,
  "frame": "z_F",
  "features": [
   "Shaft",
+  "Flat",
   "Cross pin hole"
  ],
- "mass_kg": 0.492,
+ "mass_kg": 0.4854,
  "mass_basis": "volume x 7.85 g/cm3 (ASSUMED)",
- "volume_mm3": 62678.004,
+ "volume_mm3": 61837.752,
  "step": "output/topend/te_stub_shaft.step",
  "instances": [
   {
    "id": "te_stub_shaft_drill_90",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 10446.334,
+   "volume_mm3": 10306.292,
    "bbox": [
     -6.0,
     137.72,
@@ -28,16 +29,28 @@
     230.83,
     -26.0
    ],
-   "mass_kg": 0.082,
+   "mass_kg": 0.0809,
    "set": "drill",
    "lobe_deg": 90.0,
-   "axis_z_F": -32.0
+   "axis_z_F": -32.0,
+   "spin_axis": [
+    [
+     0.0,
+     0.0,
+     -32.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
   },
   {
    "id": "te_stub_shaft_iris_90",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 10446.334,
+   "volume_mm3": 10306.292,
    "bbox": [
     -6.0,
     137.72,
@@ -46,16 +59,28 @@
     230.83,
     65.91
    ],
-   "mass_kg": 0.082,
+   "mass_kg": 0.0809,
    "set": "iris",
    "lobe_deg": 90.0,
-   "axis_z_F": 59.91
+   "axis_z_F": 59.91,
+   "spin_axis": [
+    [
+     0.0,
+     0.0,
+     59.91
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
   },
   {
    "id": "te_stub_shaft_drill_210",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 10446.334,
+   "volume_mm3": 10306.292,
    "bbox": [
     -202.905,
     -120.611,
@@ -64,16 +89,28 @@
     -63.664,
     -26.0
    ],
-   "mass_kg": 0.082,
+   "mass_kg": 0.0809,
    "set": "drill",
    "lobe_deg": 210.0,
-   "axis_z_F": -32.0
+   "axis_z_F": -32.0,
+   "spin_axis": [
+    [
+     0.0,
+     0.0,
+     -32.0
+    ],
+    [
+     -0.866025403784,
+     -0.5,
+     0.0
+    ]
+   ]
   },
   {
    "id": "te_stub_shaft_iris_210",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 10446.334,
+   "volume_mm3": 10306.292,
    "bbox": [
     -202.905,
     -120.611,
@@ -82,16 +119,28 @@
     -63.664,
     65.91
    ],
-   "mass_kg": 0.082,
+   "mass_kg": 0.0809,
    "set": "iris",
    "lobe_deg": 210.0,
-   "axis_z_F": 59.91
+   "axis_z_F": 59.91,
+   "spin_axis": [
+    [
+     0.0,
+     0.0,
+     59.91
+    ],
+    [
+     -0.866025403784,
+     -0.5,
+     0.0
+    ]
+   ]
   },
   {
    "id": "te_stub_shaft_drill_330",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 10446.334,
+   "volume_mm3": 10306.292,
    "bbox": [
     116.269,
     -120.611,
@@ -100,16 +149,28 @@
     -63.664,
     -26.0
    ],
-   "mass_kg": 0.082,
+   "mass_kg": 0.0809,
    "set": "drill",
    "lobe_deg": 330.0,
-   "axis_z_F": -32.0
+   "axis_z_F": -32.0,
+   "spin_axis": [
+    [
+     0.0,
+     0.0,
+     -32.0
+    ],
+    [
+     0.866025403784,
+     -0.5,
+     0.0
+    ]
+   ]
   },
   {
    "id": "te_stub_shaft_iris_330",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 10446.334,
+   "volume_mm3": 10306.292,
    "bbox": [
     116.269,
     -120.611,
@@ -118,11 +179,23 @@
     -63.664,
     65.91
    ],
-   "mass_kg": 0.082,
+   "mass_kg": 0.0809,
    "set": "iris",
    "lobe_deg": 330.0,
-   "axis_z_F": 59.91
+   "axis_z_F": 59.91,
+   "spin_axis": [
+    [
+     0.0,
+     0.0,
+     59.91
+    ],
+    [
+     0.866025403784,
+     -0.5,
+     0.0
+    ]
+   ]
   }
  ],
- "note": "ground D12 bar, saw 93.11 (te_pinion.shaft_l); D3 cross hole at r 173.08 = 35.36 from the toe end, axis along t, drilled at assembly through the pinion hub"
+ "note": "ground D12 bar, saw 93.11 (te_pinion.shaft_l); flat 1.0 deep r 137.72 to 168.83 facing +z_F (normal 0, 0, 1), milled; D3 cross hole (axial location only) at r 173.08 = 35.36 from the toe end, axis along t, drilled at assembly through the pinion hub"
 }

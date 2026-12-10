@@ -55,7 +55,7 @@
    90.0
   ],
   "screw": "ISO 10642 M5 x 45",
-  "nut_z": -108.3,
+  "nut_z": -107.3,
   "print_orientation": "flat"
  },
  "instances": [
@@ -73,6 +73,18 @@
     -66.1
    ]
   }
+ ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
  ],
  "print_round": true
 }

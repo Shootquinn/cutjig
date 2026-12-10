@@ -112,6 +112,24 @@ def by_lobe(points):
     return out
 
 
+def teeth_entries(rec, ins):
+    """Tooth shells for one instance: the instance teeth list (own axis), else the record list (amendment 12.6.4 P4a)."""
+    return ins.get("teeth") or rec.get("teeth", [])
+
+
+def flank_gap(a, b, margin=3.0):
+    """Least distance a to b with the larger shape clipped to the smaller's bbox enlarged by margin (amendment 12.6.4 P4b:
+    full-gear distToShape on the 96T drill set returns a false 0 at a toe vertex 69 to 268 from the pinion). Falls back to the
+    full call when the clip is empty (gap over margin)."""
+    import Part
+    small, big = (a, b) if a.BoundBox.DiagonalLength <= b.BoundBox.DiagonalLength else (b, a)
+    bb = small.BoundBox
+    clip = Part.makeBox(bb.XLength + 2 * margin, bb.YLength + 2 * margin, bb.ZLength + 2 * margin,
+                        __import__("FreeCAD").Vector(bb.XMin - margin, bb.YMin - margin, bb.ZMin - margin))
+    near = big.common(clip)
+    return small.distToShape(near)[0] if near.Solids else small.distToShape(big)[0]
+
+
 def count_teeth(sh, entry):
     """Solids in the common of the part with a 0.2 mm cylindrical shell of radius entry['r'] about entry['axis'] ([[point], [dir]]) over entry['band']."""
     import FreeCAD as App
@@ -256,7 +274,7 @@ def main():
                     props = b.PropertiesList
                     ie["params_slice"] = b.ParamsSlice if "ParamsSlice" in props else None
                     ie["params_sha"] = b.ParamsSha256 if "ParamsSha256" in props else None
-                ie["teeth"] = {t["name"]: count_teeth(sh, t) for t in r.get("teeth", [])}
+                ie["teeth"] = {t["name"]: count_teeth(sh, t) for t in teeth_entries(r, ins)}
                 ie["hole_d"] = hole_diams(sh)
                 ie["com"] = list(sh.CenterOfMass) if sh.Solids else None
                 ie["bbox"] = bbox(sh)
@@ -310,7 +328,7 @@ def main():
             for other in ins.get("meshes_with", []):
                 if ins["id"] < other and ins["id"] in shapes and other in shapes:
                     a, b = shapes[ins["id"]][1], shapes[other][1]
-                    data["gear_pairs"].append({"a": ins["id"], "b": other, "common": a.common(b).Volume, "least_flank": a.distToShape(b)[0]})
+                    data["gear_pairs"].append({"a": ins["id"], "b": other, "common": a.common(b).Volume, "least_flank": flank_gap(a, b)})
     data["psru"] = {}
     for stage in ("in", "out"):
         pl = [list(sh.CenterOfMass)[:2] for k, (pid, sh) in shapes.items() if pid == f"te_planet_{stage}"]

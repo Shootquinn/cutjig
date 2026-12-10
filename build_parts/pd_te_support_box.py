@@ -165,7 +165,7 @@ def main():
         pb.save()
     C.write_record(PART, {
         "module": "build_parts/pd_te_support_box.py", "make": "print", "material": "PETG", "density_key": "PETG", "rotates": False, "print_round": False,
-        "features": FEATS, "ids": ids(d),
+        "features": FEATS, "ids": ids(d), "mounts_on": ["drill_ring"],
         "print_orientation": "on a side wall (te_box.print_orientation): build Z = tangential t; layers are r-z planes",
         "instance_extra": {iid: {"lobe_deg": lobe} for iid, lobe in zip(ids(d), d["lobes"])},
         "note": "lobe frame x = r, y = t; Body.Placement = lobe azimuth; tubes on the stub axes z_F apex_z_drill / apex_z_iris"})

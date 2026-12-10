@@ -14,7 +14,7 @@
  "bbox": [
   -235.738,
   -152.651,
-  -110.65,
+  -109.65,
   235.738,
   257.0,
   12.0
@@ -586,10 +586,10 @@
    "bbox": [
     -4.0,
     75.381,
-    -110.65,
+    -109.65,
     4.0,
     84.619,
-    -105.95
+    -104.95
    ],
    "rotates": true
   },
@@ -616,10 +616,10 @@
    "bbox": [
     -73.282,
     -44.619,
-    -110.65,
+    -109.65,
     -65.282,
     -35.381,
-    -105.95
+    -104.95
    ],
    "rotates": true
   },
@@ -646,10 +646,10 @@
    "bbox": [
     65.282,
     -44.619,
-    -110.65,
+    -109.65,
     73.282,
     -35.381,
-    -105.95
+    -104.95
    ],
    "rotates": true
   },
@@ -728,6 +728,18 @@
    ],
    "rotates": true
   }
+ ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
  ],
  "seats": {
   "te_head_flange_00": [
@@ -872,5 +884,8 @@
    "te_retainer_in"
   ]
  },
- "note": "mass_kg is the steel mass of the proxied heads and nuts; the BOM counts fasteners by line"
+ "note": "mass_kg is the steel mass of the proxied heads and nuts; the BOM counts fasteners by line",
+ "mounts_on": [
+  "drill_ring"
+ ]
 }

@@ -1,0 +1,637 @@
+{
+ "sentinel": "TOPEND_PROBE_OK",
+ "run_started_epoch": 1796898393.5670593,
+ "parts": {
+  "te_drill_flange": {
+   "exists": true,
+   "instances": {
+    "te_drill_flange": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "blank and bore",
+      "race groove",
+      "bolt hole",
+      "teeth"
+     ],
+     "n_boolean": 1,
+     "params_slice": "{\"te_backcap.bolt_n\": 12, \"te_backcap.bolt_pcd\": 221.0, \"te_backcap.bolt_theta0\": 0.0, \"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.backlash\": 0.3, \"te_bevel.blank_drill\": 22.5, \"te_bevel.cone_distance\": 170.317351, \"te_bevel.delta_g\": 80.537678, \"te_bevel.delta_p\": 9.462322, \"te_bevel.face\": 30.0, \"te_bevel.face_apex_z_drill\": -32.0, \"te_bevel.h\": 7.708, \"te_bevel.heel_pitch_z_drill\": -4.0, \"te_bevel.m\": 3.5, \"te_bevel.od\": 336.636133, \"te_bevel.pitch_d\": 336.0, \"te_bevel.seam_theta\": 16.875, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_bevel.zv_g\": 583.945203, \"te_bevel.zv_p\": 16.2207, \"te_flange.bolt_cbore\": [11.0, 6.0], \"te_flange.bolt_hole_d\": 6.6, \"te_flange.pilot_skirt\": [236.0, 248.0, 4.0], \"te_flange.z_mount\": 0.0, \"te_flange.z_top\": 12.0, \"te_pinion.azimuths_drill\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_psi\": 90.0, \"te_pinion.z\": 16, \"te_race.apex_r\": 151.0, \"te_race.groove_angle\": 90.0, \"te_race.lower_apex_z\": 4.5, \"te_rod.clear_bore_d\": 20.5}",
+     "params_sha": "1021556fed8cc6bbb2e4ddf954693eae42207603ded687f6a845164dd1906da3",
+     "teeth": {
+      "heel": 96
+     },
+     "hole_d": [
+      6.6,
+      11.0,
+      20.5
+     ],
+     "com": [
+      1.4920372842060632e-11,
+      -5.533720008819079e-11,
+      4.524815915458927
+     ],
+     "bbox": [
+      -169.3416888104372,
+      -169.3416888104372,
+      -10.829949313615405,
+      169.3416888104372,
+      169.3416888104372,
+      12.000000000000071
+     ]
+    }
+   },
+   "mtime": 1796898393.2014349
+  },
+  "te_iris_bevel": {
+   "exists": true,
+   "instances": {
+    "te_iris_bevel": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "blank and bore",
+      "race groove",
+      "dowel hole",
+      "teeth"
+     ],
+     "n_boolean": 1,
+     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_iris\": 59.91, \"te_bevel.backlash\": 0.3, \"te_bevel.blank_iris\": 22.5, \"te_bevel.cone_distance\": 170.317351, \"te_bevel.delta_g\": 80.537678, \"te_bevel.delta_p\": 9.462322, \"te_bevel.face\": 30.0, \"te_bevel.face_apex_z_iris\": 59.91, \"te_bevel.h\": 7.708, \"te_bevel.heel_pitch_z_iris\": 31.91, \"te_bevel.iris_bore_r\": 114.0, \"te_bevel.iris_flange_disc_r\": 126.0, \"te_bevel.iris_flange_disc_z\": [23.91, 31.91], \"te_bevel.iris_flange_dowel_d\": 4.0, \"te_bevel.iris_flange_dowel_depth_bevel\": 6.0, \"te_bevel.iris_flange_dowel_r\": 120.0, \"te_bevel.iris_flange_dowel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_bevel.iris_underside_z\": 15.91, \"te_bevel.m\": 3.5, \"te_bevel.od\": 336.636133, \"te_bevel.pitch_d\": 336.0, \"te_bevel.seam_theta\": 16.875, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_bevel.zv_g\": 583.945203, \"te_bevel.zv_p\": 16.2207, \"te_flange.z_mount\": 0.0, \"te_flange.z_top\": 12.0, \"te_pinion.azimuths_iris\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_psi\": 90.0, \"te_pinion.z\": 16, \"te_race.apex_r\": 151.0, \"te_race.groove_angle\": 90.0, \"te_race.upper_apex_z\": 22.460512}",
+     "params_sha": "6835484f2c1a4aa264df16320eb792efc82fd63dd9af2397afb80596834c18cf",
+     "teeth": {
+      "heel": 96
+     },
+     "hole_d": [
+      4.0
+     ],
+     "com": [
+      -2.326416055804942e-10,
+      -2.0750703734062525e-10,
+      24.08765156427981
+     ],
+     "bbox": [
+      -169.3416888104372,
+      -169.3416888104372,
+      15.909999999999943,
+      169.3416888104372,
+      169.3416888104372,
+      38.73994931361541
+     ]
+    }
+   },
+   "mtime": 1796898393.2287767
+  },
+  "te_pinion_drill": {
+   "exists": true,
+   "instances": {
+    "te_pinion_drill_090": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "blank and bore",
+      "torque feature cross pin hole",
+      "teeth"
+     ],
+     "n_boolean": 1,
+     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.backlash\": 0.3, \"te_bevel.face\": 30.0, \"te_bevel.h\": 7.708, \"te_bevel.m\": 3.5, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_pinion.azimuths_drill\": [90.0, 210.0, 330.0], \"te_pinion.bore_d\": 12.0, \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.hub_d\": 30.0, \"te_pinion.section\": [39.61, 65.99], \"te_pinion.shaft_r\": [137.72, 230.83], \"te_pinion.z\": 16}",
+     "params_sha": "8757c7ec5689b564f041291bd586c34790eb5186b29a53732f4ba98ec0e33123",
+     "teeth": {
+      "heel": 16
+     },
+     "hole_d": [
+      3.0,
+      12.0
+     ],
+     "com": [
+      -0.00030275688158247857,
+      156.27716987004035,
+      -32.00001753636921
+     ],
+     "bbox": [
+      -33.460072174024724,
+      136.77827849408462,
+      -65.46007217402469,
+      33.460072174024724,
+      177.33,
+      1.4600721740247593
+     ]
+    },
+    "te_pinion_drill_210": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "blank and bore",
+      "torque feature cross pin hole",
+      "teeth"
+     ],
+     "n_boolean": 1,
+     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.backlash\": 0.3, \"te_bevel.face\": 30.0, \"te_bevel.h\": 7.708, \"te_bevel.m\": 3.5, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_pinion.azimuths_drill\": [90.0, 210.0, 330.0], \"te_pinion.bore_d\": 12.0, \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.hub_d\": 30.0, \"te_pinion.section\": [39.61, 65.99], \"te_pinion.shaft_r\": [137.72, 230.83], \"te_pinion.z\": 16}",
+     "params_sha": "8757c7ec5689b564f041291bd586c34790eb5186b29a53732f4ba98ec0e33123",
+     "teeth": {
+      "heel": 0
+     },
+     "hole_d": [
+      3.0,
+      12.0
+     ],
+     "com": [
+      -135.33984776055033,
+      -78.13884713017083,
+      -32.00001753636927
+     ],
+     "bbox": [
+      -162.39124414214137,
+      -113.07481019628112,
+      -65.46007217402476,
+      -104.84839528175588,
+      -44.824469225981595,
+      1.4600721740246883
+     ]
+    },
+    "te_pinion_drill_330": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "blank and bore",
+      "torque feature cross pin hole",
+      "teeth"
+     ],
+     "n_boolean": 1,
+     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.backlash\": 0.3, \"te_bevel.face\": 30.0, \"te_bevel.h\": 7.708, \"te_bevel.m\": 3.5, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_pinion.azimuths_drill\": [90.0, 210.0, 330.0], \"te_pinion.bore_d\": 12.0, \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.hub_d\": 30.0, \"te_pinion.section\": [39.61, 65.99], \"te_pinion.shaft_r\": [137.72, 230.83], \"te_pinion.z\": 16}",
+     "params_sha": "8757c7ec5689b564f041291bd586c34790eb5186b29a53732f4ba98ec0e33123",
+     "teeth": {
+      "heel": 0
+     },
+     "hole_d": [
+      3.0,
+      12.0
+     ],
+     "com": [
+      135.3401505174317,
+      -78.13832273986958,
+      -32.00001753636922
+     ],
+     "bbox": [
+      104.84839528175587,
+      -113.07481019628112,
+      -65.4600721740247,
+      162.3912441421414,
+      -44.824469225981595,
+      1.460072174024745
+     ]
+    }
+   },
+   "mtime": 1796898393.257868
+  },
+  "te_pinion_iris": {
+   "exists": true,
+   "instances": {
+    "te_pinion_iris_090": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "blank and bore",
+      "torque feature cross pin hole",
+      "teeth"
+     ],
+     "n_boolean": 1,
+     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_iris\": 59.91, \"te_bevel.backlash\": 0.3, \"te_bevel.face\": 30.0, \"te_bevel.h\": 7.708, \"te_bevel.m\": 3.5, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_pinion.azimuths_iris\": [90.0, 210.0, 330.0], \"te_pinion.bore_d\": 12.0, \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.hub_d\": 30.0, \"te_pinion.section\": [39.61, 65.99], \"te_pinion.shaft_r\": [137.72, 230.83], \"te_pinion.z\": 16}",
+     "params_sha": "246f1b09eb88068c2c8193438d9bed4cd6384c7994e8a66b1436d6fa7ca93c59",
+     "teeth": {
+      "heel": 16
+     },
+     "hole_d": [
+      3.0,
+      12.0
+     ],
+     "com": [
+      0.00030275688158316183,
+      156.27716987004032,
+      59.910017536369274
+     ],
+     "bbox": [
+      -33.460072174024724,
+      136.77827849408462,
+      26.44992782597531,
+      33.460072174024724,
+      177.33,
+      93.37007217402476
+     ]
+    },
+    "te_pinion_iris_210": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "blank and bore",
+      "torque feature cross pin hole",
+      "teeth"
+     ],
+     "n_boolean": 1,
+     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_iris\": 59.91, \"te_bevel.backlash\": 0.3, \"te_bevel.face\": 30.0, \"te_bevel.h\": 7.708, \"te_bevel.m\": 3.5, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_pinion.azimuths_iris\": [90.0, 210.0, 330.0], \"te_pinion.bore_d\": 12.0, \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.hub_d\": 30.0, \"te_pinion.section\": [39.61, 65.99], \"te_pinion.shaft_r\": [137.72, 230.83], \"te_pinion.z\": 16}",
+     "params_sha": "246f1b09eb88068c2c8193438d9bed4cd6384c7994e8a66b1436d6fa7ca93c59",
+     "teeth": {
+      "heel": 0
+     },
+     "hole_d": [
+      3.0,
+      12.0
+     ],
+     "com": [
+      -135.34015051743182,
+      -78.13832273986954,
+      59.91001753636927
+     ],
+     "bbox": [
+      -162.3912441421414,
+      -113.0748101962811,
+      26.44992782597531,
+      -104.8483952817559,
+      -44.82446922598158,
+      93.37007217402476
+     ]
+    },
+    "te_pinion_iris_330": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "blank and bore",
+      "torque feature cross pin hole",
+      "teeth"
+     ],
+     "n_boolean": 1,
+     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_iris\": 59.91, \"te_bevel.backlash\": 0.3, \"te_bevel.face\": 30.0, \"te_bevel.h\": 7.708, \"te_bevel.m\": 3.5, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_pinion.azimuths_iris\": [90.0, 210.0, 330.0], \"te_pinion.bore_d\": 12.0, \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.hub_d\": 30.0, \"te_pinion.section\": [39.61, 65.99], \"te_pinion.shaft_r\": [137.72, 230.83], \"te_pinion.z\": 16}",
+     "params_sha": "246f1b09eb88068c2c8193438d9bed4cd6384c7994e8a66b1436d6fa7ca93c59",
+     "teeth": {
+      "heel": 0
+     },
+     "hole_d": [
+      3.0,
+      12.0
+     ],
+     "com": [
+      135.3398477605503,
+      -78.13884713017093,
+      59.9100175363692
+     ],
+     "bbox": [
+      104.84839528175586,
+      -113.07481019628116,
+      26.449927825975237,
+      162.3912441421414,
+      -44.82446922598163,
+      93.37007217402468
+     ]
+    }
+   },
+   "mtime": 1796898393.284311
+  }
+ },
+ "assembly": {
+  "path": "C:\\Users\\Quinn Morley\\AppData\\Local\\Temp\\claude\\s\\548801345784\\scratchpad\\none\\topend_assembly.FCStd",
+  "exists": false
+ },
+ "step": {
+  "path": "C:\\Users\\Quinn Morley\\AppData\\Local\\Temp\\claude\\s\\548801345784\\scratchpad\\none\\topend_assembly.step",
+  "exists": false
+ },
+ "links": {},
+ "poses": {},
+ "internal": {
+  "pairs": 28,
+  "common": {},
+  "over": []
+ },
+ "box_holes": {},
+ "ring_holes": {
+  "90.0": [
+   [
+    238.0,
+    25.0
+   ],
+   [
+    252.0,
+    25.0
+   ],
+   [
+    238.0,
+    -25.0
+   ],
+   [
+    252.0,
+    -25.0
+   ]
+  ],
+  "210.0": [
+   [
+    252.0,
+    25.000000000000014
+   ],
+   [
+    238.0,
+    25.0
+   ],
+   [
+    252.0,
+    -25.0
+   ],
+   [
+    238.00000000000003,
+    -25.0
+   ]
+  ],
+  "330.0": [
+   [
+    238.0,
+    -25.0
+   ],
+   [
+    252.0,
+    -25.0
+   ],
+   [
+    252.0,
+    24.999999999999986
+   ],
+   [
+    237.99999999999997,
+    25.0
+   ]
+  ]
+ },
+ "ring_mtime": 1796880780.1657703,
+ "tooth_surface": {
+  "bevel_drill": {
+   "n": 336,
+   "max_dist": 7.817131743075914e-07
+  },
+  "pinion_drill_090": {
+   "n": 96,
+   "max_dist": 7.492778162088552e-07
+  },
+  "pinion_drill_210": {
+   "n": 96,
+   "max_dist": 6.175090252336926e-07
+  },
+  "pinion_drill_330": {
+   "n": 96,
+   "max_dist": 6.817629825583633e-07
+  },
+  "bevel_iris": {
+   "n": 336,
+   "max_dist": 7.817132100565881e-07
+  },
+  "pinion_iris_090": {
+   "n": 96,
+   "max_dist": 7.492778083254114e-07
+  },
+  "pinion_iris_210": {
+   "n": 96,
+   "max_dist": 6.817629699121411e-07
+  },
+  "pinion_iris_330": {
+   "n": 96,
+   "max_dist": 6.175090570005855e-07
+  },
+  "psru_out_planet_030": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_out_030 not built"
+  },
+  "psru_out_planet_150": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_out_150 not built"
+  },
+  "psru_out_planet_270": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_out_270 not built"
+  },
+  "psru_sun_out": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_sun_shaft not built"
+  },
+  "psru_ring_out": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_ring_out not built"
+  },
+  "psru_in_planet_090": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_090 not built"
+  },
+  "psru_in_planet_162": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_162 not built"
+  },
+  "psru_in_planet_234": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_234 not built"
+  },
+  "psru_in_planet_306": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_306 not built"
+  },
+  "psru_in_planet_018": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_018 not built"
+  },
+  "psru_sun_in": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_sun_shaft not built"
+  },
+  "psru_ring_in": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_ring_in not built"
+  }
+ },
+ "pinion_axes": [
+  {
+   "id": "te_pinion_drill_090",
+   "set": "drill",
+   "point": [
+    7.875000000000003e-14,
+    177.33,
+    -31.99999999999996
+   ],
+   "dir": [
+    -4.4000000000000005e-16,
+    -1.0,
+    -2.2204460492503126e-16
+   ]
+  },
+  {
+   "id": "te_pinion_drill_210",
+   "set": "drill",
+   "point": [
+    -153.57228485309452,
+    -88.66499999999999,
+    -32.000000000000036
+   ],
+   "dir": [
+    0.8660254037844387,
+    0.49999999999999994,
+    1.9229626863835636e-16
+   ]
+  },
+  {
+   "id": "te_pinion_drill_330",
+   "set": "drill",
+   "point": [
+    153.57228485309446,
+    -88.66500000000013,
+    -31.999999999999982
+   ],
+   "dir": [
+    -0.8660254037844383,
+    0.5000000000000007,
+    -1.0902954179146946e-16
+   ]
+  },
+  {
+   "id": "te_pinion_iris_090",
+   "set": "iris",
+   "point": [
+    -7.875000000000003e-14,
+    177.33,
+    59.91000000000004
+   ],
+   "dir": [
+    4.4000000000000005e-16,
+    -1.0,
+    -2.2204460492503126e-16
+   ]
+  },
+  {
+   "id": "te_pinion_iris_210",
+   "set": "iris",
+   "point": [
+    -153.5722848530945,
+    -88.66500000000012,
+    59.91000000000003
+   ],
+   "dir": [
+    0.8660254037844384,
+    0.5000000000000006,
+    -2.200518442539852e-16
+   ]
+  },
+  {
+   "id": "te_pinion_iris_330",
+   "set": "iris",
+   "point": [
+    153.5722848530945,
+    -88.66500000000003,
+    59.90999999999996
+   ],
+   "dir": [
+    -0.8660254037844386,
+    0.5000000000000002,
+    1.9229626863835633e-16
+   ]
+  }
+ ],
+ "bevel_face": {
+  "drill": {
+   "z": [
+    -9.355263781946043,
+    -7.057353277384998
+   ],
+   "tip_r": [
+    146.08218447504163,
+    160.90610571669362
+   ],
+   "axis": [
+    1.298552779245372e-13,
+    2.0539125955565396e-14,
+    1.0000000000000002
+   ],
+   "com_xy": [
+    1.4920372842060632e-11,
+    -5.533720008819079e-11
+   ]
+  },
+  "iris": {
+   "z": [
+    34.967353277384994,
+    37.26526378194604
+   ],
+   "tip_r": [
+    160.9061057166932,
+    146.08218447504112
+   ],
+   "axis": [
+    1.0554664221191288e-13,
+    1.0572098751993053e-13,
+    1.0
+   ],
+   "com_xy": [
+    -2.326416055804942e-10,
+    -2.0750703734062525e-10
+   ]
+  }
+ },
+ "gear_pairs": [
+  {
+   "a": "te_drill_flange",
+   "b": "te_pinion_drill_090",
+   "common": 0.0,
+   "least_flank": 0.11613112018198209
+  },
+  {
+   "a": "te_drill_flange",
+   "b": "te_pinion_drill_210",
+   "common": 0.0,
+   "least_flank": 0.11613112018206524
+  },
+  {
+   "a": "te_drill_flange",
+   "b": "te_pinion_drill_330",
+   "common": 0.0,
+   "least_flank": 0.11613112018197434
+  },
+  {
+   "a": "te_iris_bevel",
+   "b": "te_pinion_iris_090",
+   "common": 0.0,
+   "least_flank": 0.11613112018200215
+  },
+  {
+   "a": "te_iris_bevel",
+   "b": "te_pinion_iris_210",
+   "common": 0.0,
+   "least_flank": 0.11613112018195203
+  },
+  {
+   "a": "te_iris_bevel",
+   "b": "te_pinion_iris_330",
+   "common": 0.0,
+   "least_flank": 0.11613112018202759
+  }
+ ],
+ "psru": {
+  "in": {
+   "planet_centres": [],
+   "ring_axis": null,
+   "sun_axis": null
+  },
+  "out": {
+   "planet_centres": [],
+   "ring_axis": null,
+   "sun_axis": null
+  }
+ },
+ "race": {
+  "centres": [],
+  "to_flank": []
+ },
+ "stack": {},
+ "rod": {
+  "z": null,
+  "length": null,
+  "af": null,
+  "sun_hex": null,
+  "hub_hex": null,
+  "seat": null,
+  "sun_seated_from": "te_sun_shaft built on its seat (z_F)"
+ }
+}

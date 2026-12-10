@@ -1,0 +1,473 @@
+{
+ "sentinel": "C2_CHECK_OK",
+ "run_started_epoch": 1796900061.388558,
+ "solids": {
+  "te_drill_flange": {
+   "valid": true,
+   "solids": 1,
+   "volume": 1131946.8627321427
+  },
+  "te_iris_bevel": {
+   "valid": true,
+   "solids": 1,
+   "volume": 613042.9335050227
+  },
+  "te_pinion_drill_090": {
+   "valid": true,
+   "solids": 1,
+   "volume": 67173.19719260701
+  },
+  "te_pinion_drill_210": {
+   "valid": true,
+   "solids": 1,
+   "volume": 67173.19719260698
+  },
+  "te_pinion_drill_330": {
+   "valid": true,
+   "solids": 1,
+   "volume": 67173.19719260704
+  },
+  "te_pinion_iris_090": {
+   "valid": true,
+   "solids": 1,
+   "volume": 67173.16523699714
+  },
+  "te_pinion_iris_210": {
+   "valid": true,
+   "solids": 1,
+   "volume": 67173.16523699716
+  },
+  "te_pinion_iris_330": {
+   "valid": true,
+   "solids": 1,
+   "volume": 67173.16523699716
+  }
+ },
+ "teeth": {
+  "te_drill_flange": {
+   "n": 96,
+   "want": 96,
+   "ok": true
+  },
+  "te_iris_bevel": {
+   "n": 96,
+   "want": 96,
+   "ok": true
+  },
+  "te_pinion_drill_090": {
+   "n": 16,
+   "want": 16,
+   "ok": true
+  },
+  "te_pinion_drill_210": {
+   "n": 16,
+   "want": 16,
+   "ok": true
+  },
+  "te_pinion_drill_330": {
+   "n": 16,
+   "want": 16,
+   "ok": true
+  },
+  "te_pinion_iris_090": {
+   "n": 16,
+   "want": 16,
+   "ok": true
+  },
+  "te_pinion_iris_210": {
+   "n": 16,
+   "want": 16,
+   "ok": true
+  },
+  "te_pinion_iris_330": {
+   "n": 16,
+   "want": 16,
+   "ok": true
+  }
+ },
+ "tooth_surface": {
+  "bevel_drill": {
+   "instance": "te_drill_flange",
+   "n": 336,
+   "of": 336,
+   "max_dist": 7.817131743075914e-07,
+   "ok": true
+  },
+  "pinion_drill_090": {
+   "instance": "te_pinion_drill_090",
+   "n": 96,
+   "of": 96,
+   "max_dist": 7.492778598596008e-07,
+   "ok": true
+  },
+  "pinion_drill_210": {
+   "instance": "te_pinion_drill_210",
+   "n": 96,
+   "of": 96,
+   "max_dist": 6.175090832014298e-07,
+   "ok": true
+  },
+  "pinion_drill_330": {
+   "instance": "te_pinion_drill_330",
+   "n": 96,
+   "of": 96,
+   "max_dist": 6.817630006976857e-07,
+   "ok": true
+  },
+  "bevel_iris": {
+   "instance": "te_iris_bevel",
+   "n": 336,
+   "of": 336,
+   "max_dist": 7.817132100565881e-07,
+   "ok": true
+  },
+  "pinion_iris_090": {
+   "instance": "te_pinion_iris_090",
+   "n": 96,
+   "of": 96,
+   "max_dist": 7.49277851579187e-07,
+   "ok": true
+  },
+  "pinion_iris_210": {
+   "instance": "te_pinion_iris_210",
+   "n": 96,
+   "of": 96,
+   "max_dist": 6.817630192985651e-07,
+   "ok": true
+  },
+  "pinion_iris_330": {
+   "instance": "te_pinion_iris_330",
+   "n": 96,
+   "of": 96,
+   "max_dist": 6.175090886689021e-07,
+   "ok": true
+  }
+ },
+ "mesh": [
+  {
+   "gear": "te_drill_flange",
+   "pinion": "te_pinion_drill_090",
+   "common_mm3": 0.0,
+   "least_mm": 0.1161311201819706,
+   "least_full_gear_mm": 0.0,
+   "ok": true
+  },
+  {
+   "gear": "te_drill_flange",
+   "pinion": "te_pinion_drill_210",
+   "common_mm3": 0.0,
+   "least_mm": 0.11613112018205196,
+   "least_full_gear_mm": 0.0,
+   "ok": true
+  },
+  {
+   "gear": "te_drill_flange",
+   "pinion": "te_pinion_drill_330",
+   "common_mm3": 0.0,
+   "least_mm": 0.11613112018197494,
+   "least_full_gear_mm": 0.0,
+   "ok": true
+  },
+  {
+   "gear": "te_iris_bevel",
+   "pinion": "te_pinion_iris_090",
+   "common_mm3": 0.0,
+   "least_mm": 0.11613112018199546,
+   "least_full_gear_mm": 0.11613112018199546,
+   "ok": true
+  },
+  {
+   "gear": "te_iris_bevel",
+   "pinion": "te_pinion_iris_210",
+   "common_mm3": 0.0,
+   "least_mm": 0.11613112018194516,
+   "least_full_gear_mm": 0.11613112018194516,
+   "ok": true
+  },
+  {
+   "gear": "te_iris_bevel",
+   "pinion": "te_pinion_iris_330",
+   "common_mm3": 0.0,
+   "least_mm": 0.11613112018201607,
+   "least_full_gear_mm": 0.11613112018201607,
+   "ok": true
+  }
+ ],
+ "race": {
+  "te_drill_flange": {
+   "cone_apex_z": [
+    -146.5,
+    155.5
+   ],
+   "v_apex": [
+    151.0,
+    4.5
+   ],
+   "key": [
+    151.0,
+    4.5
+   ],
+   "dev": 0.0,
+   "ok": true,
+   "meridian_line_azimuths_deg": [
+    16.875
+   ]
+  },
+  "te_iris_bevel": {
+   "cone_apex_z": [
+    -128.539488,
+    173.460512
+   ],
+   "v_apex": [
+    151.0,
+    22.460511999999994
+   ],
+   "key": [
+    151.0,
+    22.460512
+   ],
+   "dev": 7.105427357601002e-15,
+   "ok": true,
+   "meridian_line_azimuths_deg": [
+    16.875
+   ]
+  }
+ },
+ "cross_pin": [
+  {
+   "pinion": "te_pinion_drill_090",
+   "stub": "te_stub_shaft_drill_90",
+   "pinion_hole_faces": 2,
+   "angle_deg": 0.0,
+   "axis_offset_mm": 9.508185975297591e-14,
+   "ok": true,
+   "pinion_flat": [
+    {
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "dist": 5.0,
+     "a": [
+      141.253,
+      168.83
+     ]
+    }
+   ],
+   "stub_flat": [
+    {
+     "normal": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "dist": 5.0,
+     "a": [
+      168.83,
+      137.72
+     ]
+    }
+   ],
+   "stub_common_mm3": 0.0,
+   "stub_least_mm": 4.166162750916641e-14
+  },
+  {
+   "pinion": "te_pinion_drill_210",
+   "stub": "te_stub_shaft_drill_210",
+   "pinion_hole_faces": 2,
+   "angle_deg": 0.0,
+   "axis_offset_mm": 4.9835165002372513e-14,
+   "ok": true,
+   "pinion_flat": [
+    {
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "dist": 5.0,
+     "a": [
+      141.253,
+      168.83
+     ]
+    }
+   ],
+   "stub_flat": [
+    {
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "dist": 5.0,
+     "a": [
+      168.83,
+      137.72
+     ]
+    }
+   ],
+   "stub_common_mm3": 0.0,
+   "stub_least_mm": 1.4210854715202004e-14
+  },
+  {
+   "pinion": "te_pinion_drill_330",
+   "stub": "te_stub_shaft_drill_330",
+   "pinion_hole_faces": 2,
+   "angle_deg": 0.0,
+   "axis_offset_mm": 2.5901045191428755e-14,
+   "ok": true,
+   "pinion_flat": [
+    {
+     "normal": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "dist": 5.0,
+     "a": [
+      141.253,
+      168.83
+     ]
+    }
+   ],
+   "stub_flat": [
+    {
+     "normal": [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     "dist": 5.0,
+     "a": [
+      168.83,
+      137.72
+     ]
+    }
+   ],
+   "stub_common_mm3": 0.0,
+   "stub_least_mm": 1.4210854715202004e-14
+  },
+  {
+   "pinion": "te_pinion_iris_090",
+   "stub": "te_stub_shaft_iris_90",
+   "pinion_hole_faces": 2,
+   "angle_deg": 0.0,
+   "axis_offset_mm": 6.121717767993724e-14,
+   "ok": true,
+   "pinion_flat": [
+    {
+     "normal": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "dist": 5.0,
+     "a": [
+      141.253,
+      168.83
+     ]
+    }
+   ],
+   "stub_flat": [
+    {
+     "normal": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "dist": 5.0,
+     "a": [
+      168.83,
+      137.72
+     ]
+    }
+   ],
+   "stub_common_mm3": 0.0,
+   "stub_least_mm": 0.0
+  },
+  {
+   "pinion": "te_pinion_iris_210",
+   "stub": "te_stub_shaft_iris_210",
+   "pinion_hole_faces": 2,
+   "angle_deg": 0.0,
+   "axis_offset_mm": 1.9214141005467134e-14,
+   "ok": true,
+   "pinion_flat": [
+    {
+     "normal": [
+      -0.0,
+      -0.0,
+      -1.0
+     ],
+     "dist": 5.0,
+     "a": [
+      141.253,
+      168.83
+     ]
+    }
+   ],
+   "stub_flat": [
+    {
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "dist": 5.0,
+     "a": [
+      168.83,
+      137.72
+     ]
+    }
+   ],
+   "stub_common_mm3": 0.0,
+   "stub_least_mm": 0.0
+  },
+  {
+   "pinion": "te_pinion_iris_330",
+   "stub": "te_stub_shaft_iris_330",
+   "pinion_hole_faces": 2,
+   "angle_deg": 0.0,
+   "axis_offset_mm": 6.213609909971481e-14,
+   "ok": true,
+   "pinion_flat": [
+    {
+     "normal": [
+      -0.0,
+      -0.0,
+      -1.0
+     ],
+     "dist": 5.0,
+     "a": [
+      141.253,
+      168.83
+     ]
+    }
+   ],
+   "stub_flat": [
+    {
+     "normal": [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     "dist": 5.0,
+     "a": [
+      168.83,
+      137.72
+     ]
+    }
+   ],
+   "stub_common_mm3": 0.0,
+   "stub_least_mm": 0.0
+  }
+ ],
+ "overlap_other": {},
+ "overlap": {
+  "pairs": 1324,
+  "common_over_1e-9": [],
+  "n_other_instances": 162
+ },
+ "seconds": 590.1515274047852
+}

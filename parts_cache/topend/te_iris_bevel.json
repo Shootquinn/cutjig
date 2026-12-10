@@ -1,0 +1,161 @@
+{
+ "part": "te_iris_bevel",
+ "module": "build_parts/pd_te_iris_bevel.py",
+ "make": "print",
+ "material": "CF-PC",
+ "rotates": true,
+ "print_round": true,
+ "features": [
+  "blank and bore",
+  "race groove",
+  "dowel hole",
+  "teeth"
+ ],
+ "teeth": [
+  {
+   "name": "heel",
+   "r": 165.0,
+   "axis": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "band": [
+    27.41,
+    35.41
+   ]
+  }
+ ],
+ "tooth_band_z": [
+  33.81839802510447,
+  38.41421903422656
+ ],
+ "record": {
+  "set": "iris",
+  "z_gear": 96,
+  "seam_theta_deg": 16.875,
+  "pitch_apex_z": 59.91,
+  "half_section": [
+   [
+    114.0,
+    15.91,
+    "plane underside (race face)"
+   ],
+   [
+    165.33333333333331,
+    15.91,
+    "back cone (rim)"
+   ],
+   [
+    168.3180663375174,
+    33.81839802510447,
+    "face cone"
+   ],
+   [
+    138.6702238542133,
+    38.41421903422656,
+    "front cone"
+   ],
+   [
+    136.91952068184222,
+    27.91,
+    "plane top"
+   ],
+   [
+    126.0,
+    27.91,
+    "cylinder disc recess"
+   ],
+   [
+    126.0,
+    23.91,
+    "plane ledge"
+   ],
+   [
+    114.0,
+    23.91,
+    "cylinder bore"
+   ]
+  ],
+  "groove_apex_rz": [
+   151.0,
+   22.460512
+  ],
+  "groove_face_z": 15.91,
+  "groove_angle": 90.0,
+  "holes_xy": [
+   [
+    103.923,
+    60.0
+   ],
+   [
+    0.0,
+    120.0
+   ],
+   [
+    -103.923,
+    60.0
+   ],
+   [
+    -103.923,
+    -60.0
+   ],
+   [
+    -0.0,
+    -120.0
+   ],
+   [
+    103.923,
+    -60.0
+   ]
+  ],
+  "hole_d": 4.0,
+  "cbore": [],
+  "hole_depth": 6.0,
+  "hole_face_z": 23.91,
+  "print_orientation": "race face on the bed, round part, full bed (HR)"
+ },
+ "moves": true,
+ "frame": "z_F",
+ "mass_kg": 0.7357,
+ "volume_mm3": 613042.934,
+ "bbox": [
+  -169.342,
+  -169.342,
+  15.91,
+  169.342,
+  169.342,
+  38.74
+ ],
+ "density_g_cm3": 1.2,
+ "density_tag": "ASSUMED",
+ "step": "output/topend/te_iris_bevel.step",
+ "instances": [
+  {
+   "id": "te_iris_bevel",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 613042.934,
+   "bbox": [
+    -169.342,
+    -169.342,
+    15.91,
+    169.342,
+    169.342,
+    38.74
+   ],
+   "meshes_with": [
+    "te_pinion_iris_090",
+    "te_pinion_iris_210",
+    "te_pinion_iris_330"
+   ]
+  }
+ ]
+}

@@ -102,6 +102,18 @@
    ]
   }
  ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
  "purchase": "2 mm steel plate if none on hand",
  "make_detail": "cut and drill from 2 mm steel plate (basement)"
 }

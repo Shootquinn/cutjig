@@ -79,5 +79,8 @@
  ],
  "print_round": false,
  "print_orientation": "on a side wall (te_box.print_orientation): build Z = tangential t; layers are r-z planes",
- "note": "lobe frame x = r, y = t; Body.Placement = lobe azimuth; tubes on the stub axes z_F apex_z_drill / apex_z_iris"
+ "note": "lobe frame x = r, y = t; Body.Placement = lobe azimuth; tubes on the stub axes z_F apex_z_drill / apex_z_iris",
+ "mounts_on": [
+  "drill_ring"
+ ]
 }

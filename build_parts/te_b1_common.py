@@ -92,6 +92,8 @@ def dims(p):
     d["shaft_r"] = list(g(p, "te_pinion.shaft_r"))
     d["xpin_d"] = g(p, "te_pinion.cross_pin_d")
     d["xpin_r"] = g(p, "te_pinion.cross_pin_r")
+    d["flat_depth"] = g(p, "te_pinion.shaft_flat_depth")
+    d["flat_r"] = list(g(p, "te_pinion.shaft_flat_r"))
     # stub axes: pinion axis through the bevel pitch apex (HO H1, H2); drill set drives the NEMA 23, iris set the NEMA 17 (te_box.coupling_bores_*)
     d["z_stub"] = {"drill": g(p, "te_bevel.apex_z_drill"), "iris": g(p, "te_bevel.apex_z_iris")}
     d["motor_of"] = {"drill": "n23", "iris": "n17"}
@@ -103,6 +105,12 @@ def dims(p):
     zs = d["z_stub"]
     d["mm_split"] = 0.5 * ((zs["drill"] + d["n23"]["sq"] / 2) + (zs["iris"] - d["n17"]["sq"] / 2))   # motor wall split between the two mounts
     return d
+
+
+def spin_axis(a, z):
+    """Own radial spin axis [[point], [dir]] in z_F at lobe azimuth a, height z (instance field spin_axis, amendment 12.6.4 P4a; record rotates true, no rotates_axis)."""
+    import math
+    return [[0.0, 0.0, z], [round(math.cos(math.radians(a)), 12), round(math.sin(math.radians(a)), 12), 0.0]]
 
 
 def lobe_rot(deg):
@@ -226,7 +234,7 @@ def write_record(part, meta):
            "volume_mm3": round(sum(i["volume_mm3"] for i in insts), 3), "step": f"output/topend/{part}.step", "instances": insts}
     if meta["make"] == "print":
         rec["print_round"] = meta["print_round"]
-    for k in ("print_orientation", "note", "seats", "purchase", "record"):
+    for k in ("mounts_on", "print_orientation", "note", "seats", "purchase", "record"):
         if k in meta:
             rec[k] = meta[k]
     out = path.with_suffix(".json")

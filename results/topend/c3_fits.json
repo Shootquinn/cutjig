@@ -1,0 +1,372 @@
+{
+ "solids": {
+  "te_spider_out": {
+   "valid": true,
+   "solids": 1,
+   "shells": 1,
+   "volume": 271847.35,
+   "faces": 46
+  },
+  "te_spider_in": {
+   "valid": true,
+   "solids": 1,
+   "shells": 1,
+   "volume": 331989.964,
+   "faces": 16
+  }
+ },
+ "teeth": {},
+ "hands": {},
+ "meshes": [],
+ "fits": [
+  {
+   "a": "te_carrier_out_top",
+   "b": "te_planet_pin_out_a",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "pin top in the carrier ring"
+  },
+  {
+   "a": "te_carrier_out_top",
+   "b": "te_planet_pin_out_b",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "pin top in the carrier ring"
+  },
+  {
+   "a": "te_carrier_out_top",
+   "b": "te_planet_pin_out_c",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "pin top in the carrier ring"
+  },
+  {
+   "a": "te_spider_out",
+   "b": "te_carrier_out_top",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "posts under the carrier ring, z_F -71.10"
+  },
+  {
+   "a": "te_spider_out",
+   "b": "te_thrust_washer_out_lo_a",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "lower output washer on the spider top -102.30"
+  },
+  {
+   "a": "te_spider_out",
+   "b": "te_thrust_washer_out_lo_b",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "lower output washer on the spider top -102.30"
+  },
+  {
+   "a": "te_spider_out",
+   "b": "te_thrust_washer_out_lo_c",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "lower output washer on the spider top -102.30"
+  },
+  {
+   "a": "te_spider_in",
+   "b": "te_thrust_washer_in_hi_a",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "upper input washer under the spider -26.20"
+  },
+  {
+   "a": "te_spider_in",
+   "b": "te_thrust_washer_in_hi_b",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "upper input washer under the spider -26.20"
+  },
+  {
+   "a": "te_spider_in",
+   "b": "te_thrust_washer_in_hi_c",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "upper input washer under the spider -26.20"
+  },
+  {
+   "a": "te_spider_in",
+   "b": "te_thrust_washer_in_hi_d",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "upper input washer under the spider -26.20"
+  },
+  {
+   "a": "te_spider_in",
+   "b": "te_thrust_washer_in_hi_e",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "upper input washer under the spider -26.20"
+  },
+  {
+   "a": "te_spider_in",
+   "b": "te_sun_bushing_upper",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "bushing in the D30 counterbore"
+  },
+  {
+   "a": "te_sun_shaft",
+   "b": "te_sun_bushing_upper",
+   "missing": true,
+   "note": "journal D25 in the bushing"
+  },
+  {
+   "a": "te_sun_shaft",
+   "b": "te_ptfe_washer_sun_upper",
+   "missing": true,
+   "note": "hub top -27.20 on the upper PTFE"
+  },
+  {
+   "a": "te_spider_in",
+   "b": "te_ptfe_washer_sun_upper",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "upper PTFE under the input spider -26.20"
+  },
+  {
+   "a": "te_spider_in",
+   "b": "te_ptfe_washer_aft",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "aft PTFE on the input spider top -14.20"
+  },
+  {
+   "a": "te_spider_out",
+   "b": "te_ptfe_washer_bottom",
+   "common_mm3": 0.0,
+   "least": 0.2,
+   "want_least": 0.2,
+   "pass": true,
+   "note": "bottom PTFE under the output spider: 0.20 running gap (Topologist ruling)"
+  },
+  {
+   "a": "te_ring_out",
+   "b": "te_ring_spacer_lower",
+   "missing": true,
+   "note": "output ring on the lower spacer -88.30"
+  },
+  {
+   "a": "te_ring_out",
+   "b": "te_ring_spacer_mid",
+   "missing": true,
+   "note": "mid spacer on the output ring -72.30"
+  },
+  {
+   "a": "te_ring_in",
+   "b": "te_ring_spacer_mid",
+   "missing": true,
+   "note": "input ring on the mid spacer -56.20"
+  },
+  {
+   "a": "te_ring_out",
+   "b": "te_backcap_cup",
+   "missing": true,
+   "note": "output ring OD in the cup D220 bore"
+  },
+  {
+   "a": "te_ring_in",
+   "b": "te_backcap_cup",
+   "missing": true,
+   "note": "input ring OD in the cup bore and under the shoulder -40.20"
+  },
+  {
+   "a": "te_ring_out",
+   "b": "te_dowel_ring_pin_out_090",
+   "missing": true,
+   "note": "ring pin D4 in the flat-floored ring hole, r 106"
+  },
+  {
+   "a": "te_ring_out",
+   "b": "te_dowel_ring_pin_out_210",
+   "missing": true,
+   "note": "ring pin D4 in the flat-floored ring hole, r 106"
+  },
+  {
+   "a": "te_ring_out",
+   "b": "te_dowel_ring_pin_out_330",
+   "missing": true,
+   "note": "ring pin D4 in the flat-floored ring hole, r 106"
+  },
+  {
+   "a": "te_ring_in",
+   "b": "te_dowel_ring_pin_in_090",
+   "missing": true,
+   "note": "ring pin D4 in the flat-floored ring hole, r 106"
+  },
+  {
+   "a": "te_ring_in",
+   "b": "te_dowel_ring_pin_in_210",
+   "missing": true,
+   "note": "ring pin D4 in the flat-floored ring hole, r 106"
+  },
+  {
+   "a": "te_ring_in",
+   "b": "te_dowel_ring_pin_in_330",
+   "missing": true,
+   "note": "ring pin D4 in the flat-floored ring hole, r 106"
+  },
+  {
+   "a": "te_sun_shaft",
+   "b": "te_rod",
+   "missing": true,
+   "note": "rod hex in the sun socket, line-to-line"
+  },
+  {
+   "a": "te_sun_shaft",
+   "b": "te_spider_out",
+   "missing": true,
+   "note": "seat: male cone on the female cone"
+  },
+  {
+   "a": "te_sun_shaft",
+   "b": "te_carrier_out_top",
+   "missing": true,
+   "note": "waist D52 to the carrier ring bore r 30"
+  },
+  {
+   "a": "te_spider_out",
+   "b": "te_nut_carrier_090",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "carrier nut in the spider-rim pocket (proxy at te_psru.carrier_nut_z as built by B2)"
+  },
+  {
+   "a": "te_spider_out",
+   "b": "te_nut_carrier_210",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "carrier nut in the spider-rim pocket (proxy at te_psru.carrier_nut_z as built by B2)"
+  },
+  {
+   "a": "te_spider_out",
+   "b": "te_nut_carrier_330",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "carrier nut in the spider-rim pocket (proxy at te_psru.carrier_nut_z as built by B2)"
+  }
+ ],
+ "sweep_mine": {
+  "pairs": 443,
+  "common_over_1e-9": [],
+  "over_0.01": []
+ },
+ "seat": null,
+ "rod": null,
+ "tooth_surface": {
+  "psru_out_planet_030": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_out_030 not built"
+  },
+  "psru_out_planet_150": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_out_150 not built"
+  },
+  "psru_out_planet_270": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_out_270 not built"
+  },
+  "psru_sun_out": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_sun_shaft not built"
+  },
+  "psru_ring_out": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_ring_out not built"
+  },
+  "psru_in_planet_090": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_090 not built"
+  },
+  "psru_in_planet_162": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_162 not built"
+  },
+  "psru_in_planet_234": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_234 not built"
+  },
+  "psru_in_planet_306": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_306 not built"
+  },
+  "psru_in_planet_018": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_018 not built"
+  },
+  "psru_sun_in": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_sun_shaft not built"
+  },
+  "psru_ring_in": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_ring_in not built"
+  }
+ },
+ "com": {
+  "te_spider_out": [
+   0.0,
+   0.0,
+   -107.04907
+  ],
+  "te_spider_in": [
+   -0.0,
+   -0.0,
+   -20.1375
+  ]
+ },
+ "seconds": 4.1
+}

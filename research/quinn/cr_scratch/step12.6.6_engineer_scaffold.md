@@ -142,3 +142,22 @@ Cannot pass as written:
   - Proposal: a record field `rotates_axis` ([point, dir]); the envelope is revolved about it, and `rotates` means a spin about z_F unless `rotates_axis` says otherwise. The driver and helper change follows the amendment.
 
 Excluded per M8: drilling loads, stiffness, iris torque past the spider face, socket tilt and barrel clearance, qualification tests.
+
+## Addendum: amendments 12.6.4 P1, P2, P4 applied to the driver (2026-12-10)
+
+`tests/probes/probe_topend_clash.py`. The tested helpers are unchanged. New: `Z_AXIS`, `FLOOR_TOL` 1e-6, `spin_axis`, `revolved_envelope_about`.
+
+- **P4 rotation axis.** The spin axis is the instance `rotates_axis`, else the record `rotates_axis`, else the z_F axis. The shape is moved rigidly so the axis lies on z, run through `revolved_envelope`, and moved back. `envelope_axis` is written per te instance (None when not rotating).
+  - Dry run: `te_dry_pinion` is a cylinder r 20 x 40, `rotates_axis` [[0, 0, -32], [1, 0, 0]]. Its envelope bbox is x 140 to 180, y ±20, z 1780.39 to 1820.39 (MEASURED). Revolved about z_F it would reach r 180 all round.
+  - Residual: TE-K1 compares the record-level axis only. A part whose instances sit at three azimuths (pinions x 3, stub shafts x 6, couplings x 6) needs an instance-level `rotates_axis`; the driver reads one, the test does not. Today's lane records set those parts `rotates: false`, so they are swept as built. Nothing hangs on this at E2 unless a lane sets them rotating.
+- **P1 mount contact.** `mounts_on` (instance, else record) gives a ring-borne pair floor 0 and common ≤ 0.01. `mounts_on` naming a fixed Sean part is a finding (kind `mount`). `te_mounts_on` is written per te instance.
+- **P2.** Findings use `least < floor - 1e-6` at the poses and between poses.
+- **P3** sits in `probe_topend.py` (Software Engineer). `te_assemble.py` needs no change: the dry probe reads `base_z_start` 1832.39.
+
+Rerun with the new dry cache:
+- Parts: `te_dry_box` x 3 with `mounts_on: ["drill_ring"]`, `te_dry_backcap`, and `te_dry_pinion` with a radial axis. The overlap plant from the first rerun is left out; its detection is recorded above.
+- FreeCAD runs: cache EXIT 0 DRY_CACHE_OK; te_assemble EXIT 0 TE_ASM_OK, join_dz 1832.390, 266 + 5 links; probe_topend EXIT 0 TOPEND_PROBE_OK; clash EXIT 0 TOPEND_CLASH_OK, 6,650 pairs, 765 between, 12 access, 0 findings.
+- Clash time: 41.0 s in all. Per pose 0.53, 0.44, 0.59, 0.38, 0.37 s; between poses 4.15 s (MEASURED).
+- Amended `test_topend.py` checks on the dry-run files: TE-A1 to A5 PASS; TE-K1, K2, K3, K4 PASS; TE-K5 2 errors (no n23 or n17 motor envelope in the synthetic cache).
+
+`python -m pytest tests/test_topend.py -q -m s6 -k "A or K"`: 17 passed (controls), 17 failed. Every failure is MISSING `output/topend/topend_assembly.FCStd` or `results/topend/clash.json` (MEASURED). The tests read fixed paths, so they cannot be pointed at the dry-run files. The `-k "A or K"` filter also selects TE-M1 to M7, because "A" matches inside their names.

@@ -44,6 +44,7 @@ ROOT = common.ROOT
 sys.path.insert(0, str(ROOT / "tests" / "probes"))
 sys.path.insert(0, str(ROOT / "release"))
 import probe_topend_clash as PC  # noqa: E402  (pure helpers; FreeCAD is imported inside its functions)
+import probe_topend as PT  # noqa: E402  (main() runs only under FreeCAD)
 from release_check import read_tables  # noqa: E402
 
 BASE_SHA = "b579149ee237cef94e3bb12bd133e0648c87ad45"      # 12.6.1 open commit; params.yaml unchanged by 12.6.1
@@ -1474,6 +1475,23 @@ def test_ctrl_TE_B7_95_teeth_and_one_sun_set_fire():
 
 
 @inv(4)
+def test_ctrl_TE_M3_flank_gap_clipped(shape_ctrl):
+    assert abs(shape_ctrl["m3_flank_0_2"] - 0.2) < 1e-6, shape_ctrl["m3_flank_0_2"]    # clipped gear: true flank gap (P4b)
+    assert abs(shape_ctrl["m3_flank_5"] - 5.0) < 1e-6, shape_ctrl["m3_flank_5"]        # gap over the margin: full call, either argument order
+    assert shape_ctrl["m3_flank_0_2"] > 0.05                                             # control: a false 0 fails this
+
+
+@inv(4)
+def test_ctrl_TE_B7_instance_teeth_axis_used():
+    rec_t = [{"name": "pinion", "r": 20.0, "band": [0, 10], "axis": [[0, 150, -60], [0, 1, 0]]}]
+    own = [{"name": "pinion", "r": 20.0, "band": [0, 10], "axis": [[129.9, -75, -60], [0.866025, -0.5, 0]]}]
+    rec = {"teeth": rec_t, "instances": [{"id": "p_090"}, {"id": "p_210", "teeth": own}]}
+    assert PT.teeth_entries(rec, rec["instances"][0]) == rec_t                  # no instance list: record axis
+    assert PT.teeth_entries(rec, rec["instances"][1]) == own                    # instance list wins (P4a)
+    assert PT.teeth_entries(rec, rec["instances"][1]) != rec_t                  # control: the record axis at 210 counts 0 (lane C2)
+
+
+@inv(4)
 def test_ctrl_TE_B8_planted_overlap_fires_line_to_line_passes(shape_ctrl):
     fires(te_b8({"internal": shape_ctrl["b8_overlap"]}, 2), "te_a | te_b common 2000.000 mm3")
     assert te_b8({"internal": shape_ctrl["b8_line"]}, 2) == []
@@ -1934,14 +1952,19 @@ def te_k1(cl, sean_recs, te_recs):
     errs += [f"TE-K1 Sean instance {i['id']} ({pid}) not swept" for pid, r in sean_recs.items() for i in r.get("instances", []) if i["id"] not in have]
     tin = {t["id"]: t for t in cl["te_instances"]}
     for pid, r in te_recs.items():
+        per_inst = any(i.get("spin_axis") for i in r.get("instances", []))   # instance spin axes (amendment 12.6.4 P4a)
+        if per_inst and not r.get("rotates"):
+            errs.append(f"TE-K1 {pid}: instance spin_axis on rotates {r.get('rotates')}")
         for i in r.get("instances", []):
             t = tin.get(i["id"])
             if t is None:
                 errs.append(f"TE-K1 te instance {i['id']} ({pid}) not swept")
             elif t["envelope"] != bool(r.get("rotates")):
                 errs.append(f"TE-K1 {i['id']}: envelope flag {t['envelope']} on rotates {r.get('rotates')}")
-            elif r.get("rotates"):   # spin axis: record rotates_axis [point, dir], z_F axis when absent (amendment 12.6.4 P4)
-                ax = r.get("rotates_axis") or Z_AXIS
+            elif r.get("rotates") and per_inst and not i.get("spin_axis"):
+                errs.append(f"TE-K1 {i['id']}: spinning instance with no spin_axis")
+            elif r.get("rotates"):   # axis: instance spin_axis, else record rotates_axis, else z_F (amendment 12.6.4 P4, P4a)
+                ax = i.get("spin_axis") or r.get("rotates_axis") or Z_AXIS
                 got = t.get("envelope_axis") or Z_AXIS
                 if any(abs(a - b) > 1e-6 for a, b in zip(ax[0] + ax[1], got[0] + got[1])):
                     errs.append(f"TE-K1 {i['id']}: envelope axis {got} vs rotates_axis {ax}")
@@ -2354,6 +2377,21 @@ def test_ctrl_TE_K1_dropped_prefiltered_and_plain_flange_fire():
     fires(te_k1(cl, sean_recs, te_recs), "te_drill_flange: envelope axis")
     cl["te_instances"][1]["envelope_axis"] = rad
     assert te_k1(cl, sean_recs, te_recs) == []
+    # P4a: instance spin_axis overrides the record axis; a spinning sibling with no axis fires; instance axes on rotates false fire
+    ids3 = ("te_p_0", "te_p_1")
+    ax0, ax1 = [[0.0, 150.0, -60.0], [0.0, 1.0, 0.0]], [[129.9, -75.0, -60.0], [0.866025, -0.5, 0.0]]
+    recs3 = {"te_p": {"rotates": True, "rotates_axis": rad, "instances": [{"id": "te_p_0", "spin_axis": ax0}, {"id": "te_p_1", "spin_axis": ax1}]}}
+    cl = syn_clash(p, ids3, rotates={k: True for k in ids3})
+    cl["te_instances"][0]["envelope_axis"], cl["te_instances"][1]["envelope_axis"] = ax0, ax1
+    assert te_k1(cl, sean_recs, recs3) == []
+    cl["te_instances"][1]["envelope_axis"] = rad
+    fires(te_k1(cl, sean_recs, recs3), "te_p_1: envelope axis")
+    cl["te_instances"][1]["envelope_axis"] = ax1
+    recs3["te_p"]["instances"][1].pop("spin_axis")
+    fires(te_k1(cl, sean_recs, recs3), "te_p_1: spinning instance with no spin_axis")
+    recs3["te_p"]["instances"][1]["spin_axis"] = ax1
+    recs3["te_p"]["rotates"] = False
+    fires(te_k1(syn_clash(p, ids3), sean_recs, recs3), "te_p: instance spin_axis on rotates False")
 
 
 def k2_with(p, row):

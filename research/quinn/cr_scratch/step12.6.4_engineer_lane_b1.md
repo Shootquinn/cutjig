@@ -107,3 +107,27 @@ On the scratch probes, lane B1 parts give 0 errors on TE-B1, B3, B4, B5, B6, B8,
 - `parts_cache/topend/{te_support_box, te_stub_shaft, te_bushing, te_jaw_coupling, te_motor_envelope}.FCStd` and `.json`
 - `output/topend/renders/b1_*.png`
 - `research/quinn/cr_scratch/step12.6.4_key_proposals_b1.md`
+
+## Amendments 12.6.4 P1 and P4, applied 2026-12-10
+
+- **P1:** `mounts_on: ["drill_ring"]` is set on te_support_box.
+- **P4:** `rotates_axis` is null on all five records, and `rotates` stays false. The field is record-level in `te_k1`, but my instances spin about six different radial axes. Each part is a solid of revolution about its own axis, or a proxy that does not turn, so no revolved envelope is needed. Each instance carries its own axis as `spin_axis` [[0, 0, z_stub], [cos a, sin a, 0]]; it is null on the bushings, which do not turn.
+- **Amendment proposal (Software Engineer):** if a lane sets `rotates: true` on a part with per-instance radial axes, `te_k1` should read `i.get("rotates_axis") or r.get("rotates_axis")`.
+- **Records:** regenerated in place; shapes unchanged, no rebuild. `te_b1_common.write_record` and the scripts now write these fields.
+- **Tests:** `python -m pytest tests/test_topend.py -q -m s4 -k "K1 or K2 or B"` gives 18 passed, 10 failed. No error line names a lane B1 part. The reds are other lanes' parts not yet built (B1, B2, B4 to B7, B15), a stale probe from before the latest builds (B8 at 22578 of 24753 pairs, B12), and the missing Designer file (B14). TE-K1 and TE-K2 are marked s6, so `-m s4` deselects them.
+
+## Amendment 12.6.4 P4a, applied 2026-12-10
+
+- **Spinning parts:** te_stub_shaft and te_jaw_coupling are `rotates: true` with no `rotates_axis`. Each instance has `spin_axis` [[0, 0, z_stub], [cos a, sin a, 0]] in z_F, the radial axis at lobe azimuth a; z_stub is -32.00 (drill) or 59.91 (iris).
+- **Non-spinning parts:** te_support_box, te_bushing and te_motor_envelope are `rotates: false` with no `spin_axis`. The motor envelope is a static keep-out.
+- **Records:** regenerated in place; shapes unchanged, no rebuild. The scripts and `te_b1_common.write_record` write the same fields.
+
+## Free-body fix C2-1 on te_stub_shaft, 2026-12-10
+
+- **Change:** te_stub_shaft has a new feature, "Flat", between Shaft and Cross pin hole. It is te_pinion.shaft_flat_depth 1.0 deep over te_pinion.shaft_flat_r 137.72 to 168.83, giving 11.0 across the flat (DERIVED keys).
+- **Clocking:** the flat faces +z_F, normal (0, 0, 1). That is 90 deg from the cross pin axis (t), and the same on all six stubs. Lane C2 clocks the D-bore flat to +z_F.
+- **Unchanged:** the cross pin at r 173.08 and both bushing journals (r 177.33 to 220.33) stay on round bar. The pin now gives axial location only.
+- **Build:** `STEP8_PD_REBUILD=1 freecadcmd build_parts/pd_te_stub_shaft.py` exited 0. The preflight divergence is the expected one (the new Flat feature and the new params), and the rebuild flag authorized the overwrite. STEP8_PD_OK, TE_B1_RECORD_OK.
+- **Result:** 10306.292 mm3 and 0.0809 kg per stub (MEASURED). The record keeps rotates true and spin_axis per instance (P4a).
+- **Overlap:** each stub against its pinion and both bushings: common 0.00000 mm3, least distance 0.0000, on all 18 pairs (MEASURED).
+- **The pinion D bores have not landed.** The pinion files on disk still have a round bore: pinion material inside the flat band reads the same on the top and bottom sides, 0.1823 mm3 each, on all six (MEASURED). The stub-to-pinion overlap check needs a rerun after C2 lands.

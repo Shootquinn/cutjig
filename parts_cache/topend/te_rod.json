@@ -53,6 +53,18 @@
    ]
   }
  ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
  "stock": "aluminium hex 16 A/F, on hand; saw 81.24, drill D3",
  "make_detail": "saw to length, drill the cross-pin hole (basement)"
 }

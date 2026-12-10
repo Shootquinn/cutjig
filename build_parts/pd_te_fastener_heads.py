@@ -59,7 +59,7 @@ def main():
     lst = spec(p)
     pd.proxy_part(PART, [(i, B.solid(s)) for i, s, _, _ in lst], "build_parts/pd_te_fastener_heads.py spec()")
     B.write_record(PART, {"ids": [i for i, _, _, _ in lst], "module": "build_parts/pd_te_fastener_heads.py", "make": "bought", "material": "none",
-                          "mass_material": "steel", "rotates": True, "features": [
+                          "mass_material": "steel", "rotates": True, "mounts_on": ["drill_ring"], "features": [
                               "ISO 4762 M6 heads dk x k (flange, box-to-ring), ISO 4032 M6 and M5 nuts as hex prisms, ISO 10642 M5 heads as 90 deg cones, "
                               f"ISO 4762 M4 heads; {len(lst)} instances"],
                           "seats": {i: s for i, _, s, _ in lst}, "instance_extra": {i: {"rotates": rot} for i, _, _, rot in lst},

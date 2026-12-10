@@ -14,7 +14,9 @@ Builds planted shapes in memory (nothing saved but the result JSON) and measures
   k3_clear         a fixed box 30 beside the path
   k5_zero          fastener axis with nothing within the arm: sector 360, head clear 1e9
   k5_planted_20    a solid planted 20 from the head axis
-  k5_sector_50     a wall ring r 60 to 70 around the axis leaving a 50 deg opening"""
+  k5_sector_50     a wall ring r 60 to 70 around the axis leaving a 50 deg opening
+  m3_flank_0_2     a 10 mm cube 0.2 above a 400 x 400 plate: flank_gap 0.2 (clipped)
+  m3_flank_5       the cube 5 above the plate: flank_gap 5 (clip empty, full call)"""
 import json
 import math
 import os
@@ -75,6 +77,9 @@ def main():
     h = 100 * math.tan(math.radians(25.0))                       # 50 deg wedge about +x
     gap = Part.Face(Part.makePolygon([V(0, 0, -band), V(100, -h, -band), V(100, h, -band), V(0, 0, -band)])).extrude(V(0, 0, band))
     out["k5_sector_50"] = PC.access_at((0.0, 0.0), zh, [wall.cut(gap)], arm, band, step=1.0)
+    plate = box(-200, -200, -5, 400, 400, 5)
+    out["m3_flank_0_2"] = PT.flank_gap(box(0, 0, 0.2, 10, 10, 10), plate)
+    out["m3_flank_5"] = PT.flank_gap(plate, box(0, 0, 5.0, 10, 10, 10))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print("TOPEND_CONTROLS_OK %.1f s" % (time.time() - t0), flush=True)

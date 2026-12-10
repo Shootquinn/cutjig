@@ -115,3 +115,12 @@ Screws and nuts M4 to M6 are on hand (DN 32 (h)).
 - output/topend/renders/b2_<part>.png (15)
 - research/quinn/cr_scratch/step12.6.4_key_proposals_b2.md
 - research/quinn/cr_scratch/step12.6.4_b2/
+
+## Amendments 12.6.4 record fields (2026-12-10)
+
+- Every B2 record carries `rotates_axis` [[0, 0, 0], [0, 0, 1]] (DECLARED). Rod, iris flange and the race turn with the drill axis. Pins, washers, retainers and the carrier ring orbit with their carrier about the same axis.
+- te_fastener_heads carries `mounts_on: ["drill_ring"]` at part level for the 12 box-to-ring heads. Those instances keep `rotates: false` at instance level, while the part-level `rotates` is true.
+- All 15 parts were rebuilt, with preflight matching (logs: both sentinels each).
+- `python -m pytest tests/test_topend.py -q -m s4 -k "K1 or K2 or B"`: **18 passed, 10 failed.**
+  - The only messages naming B2 parts are TE-B12 FP-8: their FCStds are newer than the shared probe, which needs a rerun.
+  - Every other red names parts from other lanes or waits on the Designer: bevel, pinion and PSRU parts missing or not probed, B14, B15.

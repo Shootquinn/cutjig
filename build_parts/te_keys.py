@@ -104,6 +104,13 @@ DERIVED = {
     "te_backcap.nut_pocket_r_in": lambda p: g(p, "te_backcap.bolt_pcd") / 2.0 - g(p, "te_backcap.nut_pocket")[0] / math.sqrt(3.0),
     "te_psru.step_to_zF": lambda p: g(p, "te_sun.hub_bottom_z") - PG_OUT_SUN_Z0,
     "te_box.mount_split_z": lambda p: ((g(p, "te_bevel.apex_z_drill") + g(p, "te_box.n23_sq") / 2.0) + (g(p, "te_bevel.apex_z_iris") - g(p, "te_box.n17_sq") / 2.0)) / 2.0,
+    # key merge 5: pinion hub and the C2-1 stub flat / D bore
+    "te_pinion.hub_z": lambda p: [2.0 * g(p, "te_pinion.cross_pin_r") - (g(p, "te_pinion.shaft_r")[0] + g(p, "te_pinion.section")[0]),
+                                  g(p, "te_pinion.shaft_r")[0] + g(p, "te_pinion.section")[0]],
+    "te_pinion.shaft_flat_depth": lambda p: g(p, "te_pinion.shaft_d") / 12.0,
+    "te_pinion.shaft_flat_r": lambda p: [g(p, "te_pinion.shaft_r")[0], g(p, "te_pinion.hub_z")[0]],
+    "te_pinion.shaft_flat_l": lambda p: g(p, "te_pinion.shaft_flat_r")[1] - g(p, "te_pinion.shaft_flat_r")[0],
+    "te_pinion.bore_across_flat": lambda p: g(p, "te_pinion.bore_d") - g(p, "te_pinion.shaft_flat_depth"),
     # join (HO, SE 3)
     "te_join.ring_top_zF": lambda p: g(p, "te_join.ring_underside_zF") + g(p, "ring.thickness"),
     "te_join.min_gap_moving": lambda p: g(p, "te_join.link_socket_r_in") - g(p, "te_backcap.od") / 2.0,

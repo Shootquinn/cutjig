@@ -1,7 +1,7 @@
 """te_jaw_coupling (6, aluminium hubs with elastomer spider, D25 x 30, ASSUMED te_box.coupling_*) as PartDesign Bodies, Step 12.6.4 lane B1. Bought.
 Envelope solid: Hub (D25, r te_box.coupling_r 220.83 to 250.83), Stub bore (D12, 15 deep from the stub end: stub end at 230.83, 10 engaged), Motor bore
 (drill D8 for the NEMA 23, iris D5 for the NEMA 17, te_box.coupling_bores_*; 15 deep from the motor end). Bores line to line with the shafts.
-Lobe frame, Body.Placement = lobe azimuth. rotates false (turns about its own radial axis).
+Lobe frame, Body.Placement = lobe azimuth. rotates true about its own radial axis, per instance spin_axis (amendment 12.6.4 P4a).
 Run: freecadcmd build_parts/pd_te_jaw_coupling.py from the repo root."""
 import os
 import sys
@@ -59,10 +59,10 @@ def main():
             C.lab(pb.hole(b, sk, mb, "MotorBore", depth=d["cpl_l"] - d["coupling_split"]), "Motor bore")
         pb.save()
     C.write_record(PART, {
-        "module": "build_parts/pd_te_jaw_coupling.py", "make": "bought", "material": "aluminium / elastomer", "density_key": "aluminium", "rotates": False,
+        "module": "build_parts/pd_te_jaw_coupling.py", "make": "bought", "material": "aluminium / elastomer", "density_key": "aluminium", "rotates": True,
         "features": FEATS, "ids": [i for i, _, _ in ids(d)],
         "mass_basis": "envelope volume x 2.70 g/cm3 aluminium (ASSUMED; spider not separated)",
-        "instance_extra": {i: {"set": s, "lobe_deg": a, "bores": d["cpl_bores"][s]} for i, s, a in ids(d)},
+        "instance_extra": {i: {"set": s, "lobe_deg": a, "bores": d["cpl_bores"][s], "spin_axis": C.spin_axis(a, d["z_stub"][s])} for i, s, a in ids(d)},
         "purchase": "6 jaw couplings D25 x 30: 3 bored 12-8 (NEMA 23), 3 bored 12-5 (NEMA 17) (ASSUMED; listed for the 12.6.8 buy-list walk, not decided)"})
 
 

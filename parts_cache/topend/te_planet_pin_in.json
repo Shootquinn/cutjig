@@ -115,6 +115,18 @@
    ]
   }
  ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
  "stock": "ISO 2338 m6 16 x 40, unhardened",
  "make_detail": "drill 3.3 x 10 and tap M4 in the lower end (basement)"
 }

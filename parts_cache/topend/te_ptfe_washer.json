@@ -90,5 +90,17 @@
    ]
   }
  ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
  "stock": "PTFE sheet on hand (2.0; the sun upper washer needs 1.0, sheet thickness not on file)"
 }

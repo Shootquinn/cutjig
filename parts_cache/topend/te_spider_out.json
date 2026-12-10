@@ -1,0 +1,149 @@
+{
+ "module": "build_parts/pd_te_spider_out.py",
+ "part": "te_spider_out",
+ "make": "print",
+ "material": "PETG",
+ "moves": true,
+ "rotates": true,
+ "rotation_axis": "z_F axis (output carrier, 1/6 of the sun)",
+ "frame": "z_F",
+ "features": [
+  "disc and seat bore",
+  "post",
+  "pin hole",
+  "screw hole",
+  "nut pocket"
+ ],
+ "mass_kg": 0.3452,
+ "mass_basis": "volume x te_mass.density PETG 1.27 g/cm3 (ASSUMED)",
+ "volume_mm3": 271847.35,
+ "bbox": [
+  -84.0,
+  -84.0,
+  -114.3,
+  84.0,
+  88.0,
+  -71.1
+ ],
+ "density_g_cm3": 1.27,
+ "print_round": false,
+ "step": "output/topend/te_spider_out.step",
+ "record": {
+  "profile_rz": [
+   [
+    6.5,
+    -114.3
+   ],
+   [
+    84.0,
+    -114.3
+   ],
+   [
+    84.0,
+    -102.3
+   ],
+   [
+    12.5,
+    -102.3
+   ],
+   [
+    9.5,
+    -105.3
+   ],
+   [
+    3.0,
+    -105.3
+   ],
+   [
+    3.0,
+    -107.3
+   ],
+   [
+    6.5,
+    -107.3
+   ]
+  ],
+  "seam_deg": 0.0,
+  "seat_cone": {
+   "semi_deg": 45.0,
+   "apex_z": -114.8,
+   "mouth": [
+    12.5,
+    -102.3
+   ],
+   "bottom": [
+    9.5,
+    -105.3
+   ]
+  },
+  "posts": {
+   "d": 16.0,
+   "r": 80.0,
+   "theta_deg": [
+    90.0,
+    210.0,
+    330.0
+   ],
+   "z": [
+    -114.3,
+    -71.1
+   ],
+   "note": "run to the underside (C3-1); key proposal te_psru.post_z"
+  },
+  "pin_holes": {
+   "d": 20.0,
+   "r": 60.0,
+   "theta_deg": [
+    30.0,
+    150.0,
+    270.0
+   ],
+   "z": [
+    -111.1,
+    -102.3
+   ]
+  },
+  "screw_holes": {
+   "d": 5.5,
+   "z": [
+    -111.6,
+    -71.1
+   ],
+   "screw_tip_z": -111.1
+  },
+  "nut_pockets": {
+   "w": 8.2,
+   "z": [
+    -109.75,
+    -104.85
+   ],
+   "r": [
+    75.38119784648299,
+    89.0
+   ]
+  },
+  "print_orientation": "flat, underside z_F -114.30 on the bed, posts up"
+ },
+ "instances": [
+  {
+   "id": "te_spider_out",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 271847.35,
+   "bbox": [
+    -84.0,
+    -84.0,
+    -114.3,
+    84.0,
+    88.0,
+    -71.1
+   ],
+   "mass_kg": 0.3452,
+   "com": [
+    0.0,
+    0.0,
+    -107.0491
+   ]
+  }
+ ]
+}

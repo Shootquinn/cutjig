@@ -992,6 +992,7 @@ te_bevel:
   tool_ext_tip: {value: 0.5, unit: "mm", source: "tooth-space tool extended past the face cone (LO 1; step12.6.3_key_proposals_bevel.md)", status: DECLARED}
   seam_theta: {value: 16.875, unit: "deg", source: "180 / z_gear + 4 x 360 / z_gear: revolve seam of te_drill_flange and te_iris_bevel on a tooth centre, 13.125 deg from the nearest drill bolt counterbore and clear of the iris dowels (Topologist bevel FIX 1; step12.6.3_key_proposals_topologist.md; step12.6.3_key_proposals_bevel.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
   iris_bore_r: {value: 114.0, unit: "mm", source: "iris bevel bore r 114 above z_F 15.91, inner edge of the ledge r 114 to 126 (BC; Topologist bevel FIX 2; step12.6.3_key_proposals_bevel.md)", status: DECLARED}
+  tooth_count_shell: {value: {gear_r: 165.0, drill_z: [-7.5, 0.5], iris_z: [27.41, 35.41], pinion_r: 26.0, pinion_a: [145.0, 165.0]}, unit: "mm", source: "TE-B7 shell for probe_topend.count_teeth, between root and face cones; pinion shell about the pinion axis, band in a from the apex (step12.6.4_key_proposals_c2.md)", status: DECLARED}
 
 te_flange:
   z_mount: {value: 0.0, unit: "mm", source: "drill flange underside = mounting face on the back cap aft face, z_F 0 (R6; HO H1)", status: DECLARED}
@@ -1015,7 +1016,12 @@ te_pinion:
   shaft_r: {value: [137.72, 230.83], unit: "mm", source: "stub shaft radial extent, toe tip to 10 into the jaw coupling (BC external members)", status: DECLARED}
   shaft_l: {value: 93.11, unit: "mm", source: "shaft_r[1] - shaft_r[0], 93.11 (BC) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
   cross_pin_psi: {value: 90.0, unit: "deg", source: "D3 cross-pin axis along w2 (psi 90 / 270), 75.5 deg clear of the pinion revolve seam at psi 0 (Topologist bevel FIX 4; step12.6.3_key_proposals_bevel.md)", status: DECLARED}
-  cross_pin_dir: {value: "t", unit: "", source: "lane B1: D3 cross pin axis through hub and stub along t (horizontal); the stub cross hole is built that way. CONFLICT FLAG: te_pinion.cross_pin_psi 90 (Topologist bevel FIX 4) is also on file; the pinion lane reconciles the clocking (step12.6.4_key_proposals_b1.md)", status: DECLARED}
+  cross_pin_dir: {value: "t", unit: "", source: "cross pin axis along t = w2 (psi 90): w2 = (sin th, -cos th, 0) drill, (-sin th, cos th, 0) iris, both along +-t; agrees with te_pinion.cross_pin_psi 90 (lane C2 reconciliation; step12.6.4_key_proposals_b1.md; step12.6.4_key_proposals_c2.md). The pin keeps axial location only; torque goes through the stub flat (C2-1 free-body fix, step12.6.4_engineer_lane_c2.md)", status: DECLARED}
+  hub_z: {value: [168.83, 177.33], unit: "mm", source: "hub band along the pinion axis from the pitch apex: [2 cross_pin_r - hub face, hub face], hub face = shaft_r[0] + section[0] = 177.33 (step12.6.4_key_proposals_c2.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
+  shaft_flat_depth: {value: 1.0, unit: "mm", source: "stub flat depth shaft_d / 12 = 1.0 (D-shaft proportion: across-flat 11.0 on the D12 ground stub, milled in the basement); torque enters the pinion over the whole tooth band, each layer takes its share in its plane (C2-1 free-body fix, step12.6.4_engineer_lane_c2.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
+  shaft_flat_r: {value: [137.72, 168.83], unit: "mm", source: "flat extent along the stub [shaft_r[0], hub_z[0]] = toe tip 137.72 to hub start 168.83: under the tooth band only; the D3 cross pin at cross_pin_r 173.08 and the bushing journals from 177.33 stay on round bar (C2-1 free-body fix, step12.6.4_engineer_lane_c2.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
+  shaft_flat_l: {value: 31.11, unit: "mm", source: "shaft_flat_r[1] - shaft_flat_r[0] = 31.11 (C2-1 free-body fix, step12.6.4_engineer_lane_c2.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
+  bore_across_flat: {value: 11.0, unit: "mm", source: "pinion D bore across the flat bore_d - shaft_flat_depth = 11.0 over the same band [shaft_flat_r]; round bore_d through the hub (C2-1 free-body fix, step12.6.4_engineer_lane_c2.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
 
 te_race:
   ball_d: {value: 12.7, unit: "mm", source: "steel ball 1/2 in, grade G25, CD bearing ball (CD; H5; LR2 section 1)", status: DECLARED}
@@ -1123,6 +1129,8 @@ te_backcap:
   bolt_hole_z_bottom: {value: -34.4, unit: "mm", source: "nut_z - nut_pocket[1] - 4.0: bolt hole run below the nut pocket for the M6 x 40 tip z_F -34.0 (step12.6.3_key_proposals_backcap.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
   nut_pocket_r_in: {value: 104.611027, unit: "mm", source: "pocket inner corner radius bolt_pcd / 2 - nut_pocket[0] / sqrt 3, corners radial (step12.6.3_key_proposals_backcap.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
   wall_min: {value: 1.2, unit: "mm", source: "printed wall floor for back-cap holes and pockets, same value as collet.min_wall (step12.6.3_key_proposals_backcap.md)", status: ASSUMED}
+  seam_deg: {value: 15.0, unit: "deg", source: "revolve seam at theta 15, 12.5 deg or more from every hole edge (Topologist 12.6.3 back-cap SIGN; step12.6.4_key_proposals_c1.md)", status: DECLARED}
+  tool_overrun: {value: 1.0, unit: "mm", source: "radial hole and nut-pocket cut tools start 1.0 outside the OD; removes no material outside the part (step12.6.4_key_proposals_c1.md)", status: DECLARED}
 
 te_psru:
   ring_count: {value: 2, unit: "", source: "two 100T ring gears, input and output stage (PG; 12.5 F11 size)", status: DECLARED}
@@ -1248,3 +1256,5 @@ te_join:
 
 te_mass:
   density: {value: {PETG: 1.27, CF_PC: 1.2, steel: 7.85, aluminium: 2.7, bronze_sintered: 7.0, PTFE: 2.2}, unit: "g/cm3", source: "catalogue densities for mass_kg; bushings are sintered bronze (BC), so 7.0 (B2) over 8.8 (B1); CF_PC 1.2 not proposed by either lane, Prusament PC Blend CF class (step12.6.4_key_proposals_b1.md; step12.6.4_key_proposals_b2.md)", status: ASSUMED}
+  petg: {value: 1.27, unit: "g/cm3", source: "PETG density, = te_mass.density PETG (step12.6.4_key_proposals_c1.md)", status: ASSUMED}
+  cf_pc: {value: 1.2, unit: "g/cm3", source: "CF-PC density, = te_mass.density CF_PC (step12.6.4_key_proposals_c2.md)", status: ASSUMED}

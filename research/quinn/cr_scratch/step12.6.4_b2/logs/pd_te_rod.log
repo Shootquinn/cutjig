@@ -1,10 +1,12 @@
-STEP8_PD_OK te_rod 1 bodies te_rod:17898.014 params 4162ae7ddb84 (5 keys) 14.5 KB 0.2 s
+STEP8_PD_OK te_rod 1 bodies te_rod:17898.014 params 4162ae7ddb84 (5 keys) 14.5 KB 2.0 s
 TE_B2_RECORD_OK te_rod 1 instances volume 17898.014 mass 0.0483 kg -> C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig\parts_cache\topend\te_rod.json
 FreeCAD 1.1.4, Libs: 1.1.4R20260928 (Git shallow)
 (C) 2001-2026 FreeCAD contributors
 FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
 
-Recompute......
+Importing project files......
+						(5 %)							(10 %)							(15 %)							(21 %)							(26 %)							(31 %)							(36 %)							(42 %)							(47 %)							(52 %)							(57 %)							(63 %)							(68 %)							(73 %)							(78 %)							(84 %)							(89 %)							(94 %)							(100 %)									Postprocessing......
+						(100 %)									Recompute......
 						(9 %)							(18 %)							(27 %)							(36 %)							(45 %)							(54 %)							(63 %)							(72 %)							(81 %)							(90 %)							(100 %)									Recompute......
 						(7 %)							(15 %)							(23 %)							(30 %)							(38 %)							(46 %)							(53 %)							(61 %)							(69 %)							(76 %)							(84 %)							(92 %)							(100 %)									Recompute......
 						(7 %)							(15 %)							(23 %)							(30 %)							(38 %)							(46 %)							(53 %)							(61 %)							(69 %)							(76 %)							(84 %)							(92 %)							(100 %)									Importing project files......
