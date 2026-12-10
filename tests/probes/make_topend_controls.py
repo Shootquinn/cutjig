@@ -22,7 +22,10 @@ Builds planted shapes in memory (nothing saved but the result JSON) and measures
   m4_sun_pocket_com  its centre of mass xy (the old read)
   p4d_push         planet stand-in (r 20, 24 teeth) pushed 0.2 radially into a ring stand-in (inner r 60): clipped and full common, clip box
   p4d_clear        the same planet 0.2 short of the ring: clipped common 0
-  p4d_sweep        internal_sweep of the pushed pair with the planet as a gear id"""
+  p4d_sweep        internal_sweep of the pushed pair with the planet as a gear id
+  p4e_tree         GearTree (LEAF 20) on 24T and 96T stand-ins against the full calls: common for a ball 0.2 into a tooth, 0.2 clear and
+                   straddling the first split plane; dist for a point on a tooth face, 0.05 outside, 0.05 inside, a ball 3 clear and 10 clear
+                   (fallback); flank_gap with a nonempty clip and the true nearest point outside it"""
 import json
 import math
 import os
@@ -51,6 +54,53 @@ def box(x, y, z, dx, dy, dz):
 
 def poses_min(static, moving):
     return min(PC.pair_rec(static, PC.moved(moving, dz))["least"] for dz in POSE_DZ.values())
+
+
+def stand_in_gear(r, n, h=20.0):
+    g = Part.makeCylinder(r - 2.0, h, V(0, 0, 0))
+    teeth = []
+    for k in range(n):
+        t = Part.makeBox(5.0, 2.0, h, V(r - 3.0, -1.0, 0))   # 1 into the core: one solid
+        t.rotate(V(0, 0, 0), V(0, 0, 1), 360.0 * k / n)
+        teeth.append(t)
+    sh = g.multiFuse(teeth).removeSplitter()
+    assert len(sh.Solids) == 1, f"stand-in gear {n}T: {len(sh.Solids)} solids"
+    return sh.Solids[0]
+
+
+def p4e_tree():
+    """P4e precondition: GearTree common and dist against the full-shape calls (amendment 12.6.4 P4e)."""
+    t0 = time.time()
+    res = {"common": {}, "dist": {}}
+    for name, r, n in (("g24", 20.0, 24), ("g96", 80.0, 96)):
+        g = stand_in_gear(r, n)
+        tr = PT.GearTree(g, leaf=20.0)
+        tip = r + 2.0                                     # tooth 0 face at x = tip, y -1..1
+        balls = {"push_0_2": Part.makeSphere(3.0, V(tip + 3.0 - 0.2, 0, 10)), "clear_0_2": Part.makeSphere(3.0, V(tip + 3.2, 0, 10)),
+                 "straddle": Part.makeSphere(3.0, V(PT.SPLIT_OFF, r - 2.0, 10))}
+        for k, b in balls.items():
+            res["common"][f"{name}_{k}"] = [tr.common(b), b.common(g).Volume]
+        pts = {"on_face": (tip, 0.0, 10.0), "out_0_05": (tip + 0.05, 0.5, 10.0), "in_0_05": (tip - 0.05, 0.0, 10.0)}
+        for k, pt in pts.items():
+            v = Part.Vertex(V(*pt))
+            res["dist"][f"{name}_{k}"] = [tr.dist(v, 2.0), v.distToShape(g)[0]]
+        for k, gap in (("ball_3", 3.0), ("ball_10", 10.0)):
+            b = Part.makeSphere(3.0, V(tip + 3.0 + gap, 0, 10))
+            res["dist"][f"{name}_{k}"] = [tr.dist(b, 5.0), b.distToShape(g)[0]]
+        res[f"{name}_leaves"] = len(tr.leaves)
+    g = stand_in_gear(20.0, 24)
+    tr = PT.GearTree(g, leaf=20.0)
+    push = box(22.0 - 0.2, -0.9, 2.0, 4.0, 1.8, 16.0)          # tooth stand-in pushed 0.2 into tooth 0 face (x 22)
+    gap = box(22.0 + 0.13, -0.9, 2.0, 4.0, 1.8, 16.0)          # 0.13 flank gap
+    res["p4f"] = {"tree_push": PT.tree_pair(tr, push), "tree_gap": PT.tree_pair(tr, gap),
+                  "tree_push_inproc": PT.tree_pair(tr, push, guard=False), "tree_gap_inproc": PT.tree_pair(tr, gap, guard=False),
+                  "mesh_push": PT.mesh_pair(push, g)[:2], "mesh_gap": PT.mesh_pair(gap, g)[:2], "full_push": push.common(g).Volume,
+                  "guard_push": PT.guarded_common(push, g, 120), "guard_timeout": PT.guarded_common(push, g, 0.01)}
+    small = box(0, 0, 0, 10, 10, 10)
+    big = box(12.5, 12.5, 12.5, 1.5, 1.5, 1.5).fuse(box(13.5, 0, 0, 6.5, 10, 10))   # corner block in the clip at 4.33; side block outside it at 3.5
+    res["flank_far"] = [PT.flank_gap(small, big, 3.0), small.distToShape(big)[0]]
+    res["s"] = time.time() - t0
+    return res
 
 
 def main():
@@ -107,6 +157,7 @@ def main():
     out["p4d_push"] = {"clipped": v, "full": push.common(ring).Volume, "box": bx}
     out["p4d_clear"] = PT.clip_common(planet(39.8), ring, 3.0)[0]
     out["p4d_sweep"] = PT.internal_sweep({"te_planet_0": push, "te_ring_0": ring}, {"te_planet_0"})
+    out["p4e_tree"] = p4e_tree()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print("TOPEND_CONTROLS_OK %.1f s" % (time.time() - t0), flush=True)

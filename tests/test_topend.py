@@ -1185,6 +1185,7 @@ def te_b8(tp, n_inst):
         return miss("TE-B8", "results/probes/topend.json (probe_topend.py)", 4)
     it = tp.get("internal") or {}
     errs = [f"TE-B8 {a} | {b} common {v:.3f} mm3 > 0.01" for a, b, v in it.get("over", [])]
+    errs += [f"TE-B8 {a} | {b} common unresolved (guard timeout, least {d:.6f})" for a, b, d in it.get("unresolved", [])]   # P4f
     if it.get("pairs") != n_inst * (n_inst - 1) // 2:
         errs.append(f"TE-B8 {it.get('pairs')} pairs swept, {n_inst * (n_inst - 1) // 2} required")
     return errs
@@ -1489,6 +1490,28 @@ def test_ctrl_TE_M3_clip_common_keeps_planted_overlap(shape_ctrl):
     assert len(d["box"]) == 6 and d["box"][3] - d["box"][0] == pytest.approx(2 * (20.0 + 3.0), abs=1e-6)
     assert shape_ctrl["p4d_clear"] == 0.0                                        # zero control: 0.2 short reads 0
     fires(te_b8({"internal": shape_ctrl["p4d_sweep"]}, 2), "te_planet_0 | te_ring_0 common")
+    fires(te_b8({"internal": {"pairs": 1, "over": [], "unresolved": [["te_a", "te_b", 0.0]]}}, 2), "te_a | te_b common unresolved")
+
+
+@inv(4)
+def test_ctrl_P4e_gear_tree_matches_full_calls(shape_ctrl):
+    t = shape_ctrl["p4e_tree"]
+    assert t["g24_leaves"] > 1 and t["g96_leaves"] > 1, t
+    for k, (tree_v, full_v) in t["common"].items():
+        assert abs(tree_v - full_v) <= max(1e-6, 1e-5 * full_v), (k, tree_v, full_v)   # leaves partition space; OCC volume noise 1e-5 relative
+    assert t["common"]["g96_push_0_2"][0] > 0.01 and t["common"]["g96_clear_0_2"][0] == 0.0    # planted push still reads; zero control
+    for k, (tree_v, full_v) in t["dist"].items():
+        if k.endswith("in_0_05") and PT.TOOTH_SURFACE_FULL:
+            continue                                                             # inside points: tooth_surface keeps the full call
+        assert abs(tree_v - full_v) <= 1e-6, (k, tree_v, full_v)
+    f = t["p4f"]                                                                 # P4f distance-first path, internal_sweep and gear_pairs
+    for k in ("tree_push", "mesh_push", "tree_push_inproc"):
+        assert f[k][0] > 0.01 and abs(f[k][0] - f["full_push"]) <= max(1e-6, 1e-5 * f["full_push"]) and f[k][1] <= 1e-6, (k, f)
+    assert f["guard_push"] is not None and abs(f["guard_push"] - f["full_push"]) <= max(1e-6, 1e-5 * f["full_push"]), f   # guarded worker
+    assert f["guard_timeout"] is None, f                                          # guard: a timed-out common reads unresolved
+    for k in ("tree_gap", "mesh_gap", "tree_gap_inproc"):
+        assert f[k][0] == 0.0 and abs(f[k][1] - 0.13) <= 1e-6, (k, f)
+    assert abs(t["flank_far"][0] - t["flank_far"][1]) <= 1e-6 and abs(t["flank_far"][1] - 3.5) <= 1e-6, t["flank_far"]
 
 
 @inv(4)

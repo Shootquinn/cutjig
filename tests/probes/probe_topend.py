@@ -36,6 +36,16 @@ POSES = ("load", "start", "capture_end", "park", "top_stop")
 LOBES_DEG = (90.0, 210.0, 330.0)
 SENTINEL = "TOPEND_PROBE_OK"
 OVL = 0.01
+T0 = [time.time()]
+LEAF = 60.0     # GearTree leaf edge, mm (P4e)
+TOOTH_SURFACE_FULL = False   # True: tooth_surface keeps the full distToShape (P4e control p4e_tree, inside points)
+SPLIT_OFF = 0.123457   # split planes off round coordinates so no drawn planar face lies on one (P4e)
+
+
+def stage(name, **kw):
+    """P4e progress line: TOPEND_STAGE <name> <elapsed s> [k=v ...], flushed."""
+    extra = " ".join(f"{k}={v}" for k, v in kw.items())
+    print(f"TOPEND_STAGE {name} {time.time() - T0[0]:.1f} s {extra}".rstrip(), flush=True)
 
 
 def sean_rows():
@@ -63,23 +73,186 @@ def box_gap(a, b):
     return math.sqrt(sum(v * v for v in d))
 
 
+def box_overlap_vol(a, b):
+    """Volume of the intersection of two bboxes [xmin, ymin, zmin, xmax, ymax, zmax]; 0 when they only touch."""
+    v = 1.0
+    for k in range(3):
+        v *= max(0.0, min(a[k + 3], b[k + 3]) - max(a[k], b[k]))
+    return v
+
+
+class GearTree:
+    """P4e. A gear split once into axis-aligned leaves (recursive halving of the longest bbox side at SPLIT_OFF past the midpoint, down to
+    LEAF). The leaf boxes partition space, so the sum of other.common(leaf) over leaves whose box meets other's bbox is the full common.
+    Each halving level costs about one full-gear boolean in total (the pieces shrink as they multiply); a 96T bevel (341 x 341 x 25 box)
+    takes 6 levels to leaves of about 43 x 43 x 25; halves with no solid stop early."""
+
+    def __init__(self, sh, leaf=None):
+        self.sh, self.leaves, self.leaf = sh, [], leaf or LEAF
+        b = sh.BoundBox
+        self._split(sh, [b.XMin - 1, b.YMin - 1, b.ZMin - 1, b.XMax + 1, b.YMax + 1, b.ZMax + 1])
+
+    def _split(self, sh, box):
+        import FreeCAD as App
+        import Part
+        if not sh.Solids:
+            return
+        ext = [box[k + 3] - box[k] for k in range(3)]
+        k = max(range(3), key=lambda i: ext[i])
+        if ext[k] <= self.leaf:
+            self.leaves.append((box, sh))
+            return
+        cut = box[k] + ext[k] / 2 + SPLIT_OFF
+        for lo, hi in ((box[k], cut), (cut, box[k + 3])):
+            nb = list(box)
+            nb[k], nb[k + 3] = lo, hi
+            half = sh.common(Part.makeBox(nb[3] - nb[0], nb[4] - nb[1], nb[5] - nb[2], App.Vector(*nb[:3])))
+            self._split(half, nb)
+
+    def common(self, other):
+        ob = bbox(other)
+        return sum(other.common(sh).Volume for box, sh in self.leaves if box_overlap_vol(box, ob) > 0)
+
+    def near_dist(self, other, grow=1.0):
+        """min(true distance, grow) without a full-gear call: the least leaf distance over leaves within grow of other's bbox,
+        capped at grow. Every leaf point is a gear point (so the leaf minimum is >= the true distance) and a true nearest point
+        closer than grow lies in a chosen leaf, so near_dist > tol <=> true distance > tol for any tol < grow (P4f)."""
+        ob = bbox(other)
+        g = [ob[0] - grow, ob[1] - grow, ob[2] - grow, ob[3] + grow, ob[4] + grow, ob[5] + grow]
+        best = grow
+        for lb, sh in sorted(((box_gap(box, ob), sh) for box, sh in self.leaves if box_overlap_vol(box, g) > 0), key=lambda t: t[0]):
+            if lb >= best:
+                break
+            best = min(best, other.distToShape(sh)[0])
+        return best
+
+    def dist(self, other, grow=5.0):
+        """Least distance other to the gear. Leaves within grow of other's bbox; for shapes outside the gear every leaf point is a gear point,
+        so the leaf minimum is >= the true distance and equals it when the true nearest point lies in a chosen leaf, which holds when the
+        result is < grow. Otherwise, or with no leaf chosen, the full call."""
+        ob = bbox(other)
+        if other.ShapeType == "Vertex":   # a point inside the solid reads 0 on the full call (p4e_tree); the leaf holding it decides
+            pt = other.Point
+            for box, sh in self.leaves:
+                if all(box[k] < c < box[k + 3] for k, c in enumerate((pt.x, pt.y, pt.z))):
+                    if sh.isInside(pt, 1e-7, True):
+                        return 0.0
+                    break
+        g = [ob[0] - grow, ob[1] - grow, ob[2] - grow, ob[3] + grow, ob[4] + grow, ob[5] + grow]
+        near = sorted(((box_gap(box, ob), sh) for box, sh in self.leaves if box_overlap_vol(box, g) > 0), key=lambda t: t[0])
+        best = None
+        for lb, sh in near:
+            if best is not None and lb >= best:
+                break
+            d = other.distToShape(sh)[0]
+            best = d if best is None else min(best, d)
+        return best if best is not None and best < grow else other.distToShape(self.sh)[0]
+
+
+TREES = {}
+CONTACT_TOL = 1e-6   # P4f: a least distance above this means common 0 by construction (disjoint solids)
+
+
+GUARD_S = float(os.environ.get("TOPEND_GUARD_S") or 180.0)
+WORKER = ROOT / "tests" / "probes" / "topend_common_worker.py"
+
+
+def guarded_pair(a, b, tol=-1.0, timeout=None):
+    """P4f guard: (common, least) of a and b in a separate freecadcmd (BREP hand-off) with a wall-clock limit; (None, None) on timeout
+    or failure. Distance first when tol >= 0 (common only at least <= tol). On coincident faces (D12 stub in the D12 pinion bore) the
+    in-process common and distToShape both ran over 50 min."""
+    import subprocess
+    import tempfile
+    common, _ = params()
+    with tempfile.TemporaryDirectory() as td:
+        pa, pb = os.path.join(td, "a.brep"), os.path.join(td, "b.brep")
+        a.exportBrep(pa)
+        b.exportBrep(pb)
+        env = dict(os.environ, TOPEND_PAIR_A=pa, TOPEND_PAIR_B=pb, TOPEND_PAIR_TOL=repr(tol))
+        try:
+            run = subprocess.run([str(common.freecadcmd_path()), str(WORKER)], env=env, capture_output=True, text=True,
+                                 timeout=timeout or GUARD_S)
+        except subprocess.TimeoutExpired:
+            return None, None
+        for line in run.stdout.splitlines():
+            if "PAIR_OK" in line:
+                v, d = (float(x) for x in line.split("PAIR_OK")[1].split()[:2])
+                return v, (None if d < 0 else d)
+    return None, None
+
+
+def guarded_common(a, b, timeout=None):
+    """Common volume under the P4f guard; None on timeout."""
+    return guarded_pair(a, b, -1.0, timeout)[0]
+
+
+def tree_pair(tg, other, guard=True):
+    """P4f distance-first gear pair: (common, least). least > CONTACT_TOL gives common 0 without a boolean (mesh flanks in line
+    contact hung the leaf boolean on pinion_iris_210 | iris_bevel; the D12 stub in the D12 pinion bore hung on pinion_iris_090);
+    at contact the common of the near leaves runs under guarded_common (None = unresolved)."""
+    import Part
+    if not guard:
+        d = tg.near_dist(other, 1.0)
+        if d > CONTACT_TOL:
+            return 0.0, d
+        return tg.common(other), d
+    ob = bbox(other)
+    g = [ob[0] - 1.0, ob[1] - 1.0, ob[2] - 1.0, ob[3] + 1.0, ob[4] + 1.0, ob[5] + 1.0]
+    near = [sh for box, sh in tg.leaves if box_overlap_vol(box, g) > 0]
+    if not near:
+        return 0.0, 1.0
+    v, d = guarded_pair(other, Part.makeCompound(near), CONTACT_TOL)   # whole test in the guarded worker
+    return v, (None if d is None else min(d, 1.0))
+
+
+def mesh_pair(a, b, margin=3.0):
+    """P4f for gear_pairs: (common, least flank, clip box). Clipped distance first (flank_gap, P4b); common on the clipped region
+    (clip_common, P4d) only when the distance is at most CONTACT_TOL."""
+    d = flank_gap(a, b, margin)
+    small, near, box = clip_near(a, b, margin)
+    if d > CONTACT_TOL:
+        return 0.0, d, box
+    return (small.common(near).Volume if near.Solids else 0.0), d, box
+
+
+def tree(key, sh):
+    if key not in TREES:
+        stage("gear_tree", id=key)
+        TREES[key] = GearTree(sh)
+        stage("gear_tree_done", id=key, leaves=len(TREES[key].leaves))
+    return TREES[key]
+
+
 def internal_sweep(shapes, gear_ids=()):
     """{id: shape} in one frame: every pair; returns {"pairs": n, "common": {a|b: v > 1e-9}, "over": [[a, b, v] with v > OVL]}.
-    A pair with an id in gear_ids takes its common through clip_common with a 1 mm grow (amendment 12.6.4 P4d)."""
+    Pairs whose bboxes only touch have common 0 (the common lies in the bbox intersection) and are not booleaned (P4e). A pair with an id
+    in gear_ids takes its common from the gear's GearTree (P4e; was clip_common with a 1 mm grow, P4d)."""
     ids = sorted(shapes)
     gear_ids = set(gear_ids)
-    n, com, over = 0, {}, []
+    n, k, com, over, unresolved = 0, 0, {}, [], []
     for i, a in enumerate(ids):
         for b in ids[i + 1:]:
             n += 1
-            if box_gap(bbox(shapes[a]), bbox(shapes[b])) > 1e-6:
+            ba, bb = bbox(shapes[a]), bbox(shapes[b])
+            if box_gap(ba, bb) > 1e-6 or box_overlap_vol(ba, bb) <= 0.0:
                 continue
-            v = clip_common(shapes[a], shapes[b], 1.0)[0] if (a in gear_ids or b in gear_ids) else shapes[a].common(shapes[b]).Volume
+            k += 1
+            if k % 50 == 0:
+                stage("internal_sweep", booleans=k, pair=f"{a}|{b}")
+            if a in gear_ids or b in gear_ids:
+                g, o = (a, b) if a in gear_ids else (b, a)
+                v, d = tree_pair(tree(g, shapes[g]), shapes[o])   # P4f: distance first; guarded common at contact
+                if v is None:
+                    unresolved.append([a, b, -1.0 if d is None else d])
+                    stage("internal_unresolved", pair=f"{a}|{b}")
+                    continue
+            else:
+                v = shapes[a].common(shapes[b]).Volume
             if v > 1e-9:
                 com[f"{a}|{b}"] = v
             if v > OVL:
                 over.append([a, b, v])
-    return {"pairs": n, "common": com, "over": over}
+    return {"pairs": n, "common": com, "over": over, "unresolved": unresolved}
 
 
 def vertical_holes(sh, d, tol=0.05):
@@ -143,7 +316,11 @@ def flank_gap(a, b, margin=3.0):
     full-gear distToShape on the 96T drill set returns a false 0 at a toe vertex 69 to 268 from the pinion). Falls back to the
     full call when the clip is empty (gap over margin)."""
     small, near, _ = clip_near(a, b, margin)
-    return small.distToShape(near)[0] if near.Solids else small.distToShape(b if small is a else a)[0]
+    if near.Solids:
+        d = small.distToShape(near)[0]
+        if d < margin:   # P4e: a clipped distance >= margin can come from a clip face; then the full call
+            return d
+    return small.distToShape(b if small is a else a)[0]
 
 
 def count_teeth(sh, entry):
@@ -275,6 +452,7 @@ def missing_inputs(common, p):
 
 def main():
     t0 = time.time()
+    T0[0] = t0
     common, p = params()
     data = {"sentinel": SENTINEL, "run_started_epoch": t0, "parts": {}, "assembly": {"path": str(FCSTD), "exists": FCSTD.is_file()},
             "step": {"path": str(STEP), "exists": STEP.is_file()}, "links": {}, "poses": {}}
@@ -296,6 +474,7 @@ def main():
         if not fc.is_file():
             continue
         e["mtime"] = fc.stat().st_mtime
+        stage("load", part=pid)
         doc, objs = open_bodies(fc)
         try:
             for ins in r.get("instances", []):
@@ -311,6 +490,8 @@ def main():
                     props = b.PropertiesList
                     ie["params_slice"] = b.ParamsSlice if "ParamsSlice" in props else None
                     ie["params_sha"] = b.ParamsSha256 if "ParamsSha256" in props else None
+                if teeth_entries(r, ins):
+                    stage("count_teeth", id=ins["id"])
                 ie["teeth"] = {t["name"]: count_teeth(sh, t) for t in teeth_entries(r, ins)}
                 ie["hole_d"] = hole_diams(sh)
                 ie["com"] = list(sh.CenterOfMass) if sh.Solids else None
@@ -320,8 +501,10 @@ def main():
         finally:
             App.closeDocument(doc.Name)
     gear_ids = {i["id"] for r in recs.values() for i in r.get("instances", []) if r.get("teeth") or i.get("teeth")}
+    stage("internal_sweep", instances=len(shapes), gears=len(gear_ids))
     data["internal"] = internal_sweep({k: v[1] for k, v in shapes.items()}, gear_ids)
     # box and ring holes
+    stage("holes")
     bd = common.get(p, "te_box.bolt_hole_d")
     data["box_holes"] = {k: by_lobe(vertical_holes(sh, bd)) for k, (pid, sh) in shapes.items() if pid == "te_support_box"}
     if SEAN_RING.is_file():
@@ -333,6 +516,7 @@ def main():
         finally:
             App.closeDocument(doc.Name)
     # tooth surfaces
+    stage("tooth_surface")
     if SAMPLES.is_file():
         smp = json.loads(SAMPLES.read_text(encoding="utf-8"))
         ts = {}
@@ -341,10 +525,17 @@ def main():
             if got is None:
                 ts[member] = {"n": 0, "max_dist": None, "error": f"instance {m.get('instance')} not built"}
                 continue
-            d = [got[1].distToShape(__import__("Part").Vertex(V(*pt)))[0] for pt in m["points"]]
+            stage("tooth_surface", member=member, points=len(m["points"]))
+            vx = [__import__("Part").Vertex(V(*pt)) for pt in m["points"]]
+            if TOOTH_SURFACE_FULL:
+                d = [got[1].distToShape(v)[0] for v in vx]
+            else:
+                t = tree(m.get("instance"), got[1])   # P4e: leaf distance with the grow rule, full call otherwise
+                d = [t.dist(v, 2.0) for v in vx]
             ts[member] = {"n": len(d), "max_dist": max(d) if d else None}
         data["tooth_surface"] = ts
     # mesh relations (z_F)
+    stage("mesh_relations")
     data["pinion_axes"] = []
     for k, (pid, sh) in shapes.items():
         if pid in ("te_pinion_drill", "te_pinion_iris"):
@@ -366,19 +557,23 @@ def main():
             for other in ins.get("meshes_with", []):
                 if ins["id"] < other and ins["id"] in shapes and other in shapes:
                     a, b = shapes[ins["id"]][1], shapes[other][1]
-                    v, box = clip_common(a, b, 3.0)   # P4d
-                    data["gear_pairs"].append({"a": ins["id"], "b": other, "common": v, "clip_box": box, "least_flank": flank_gap(a, b)})
+                    stage("gear_pair", a=ins["id"], b=other)
+                    v, d, box = mesh_pair(a, b, 3.0)   # P4f: distance first, common only at contact
+                    data["gear_pairs"].append({"a": ins["id"], "b": other, "common": v, "clip_box": box, "least_flank": d})
     data["psru"] = {}
-    for stage in ("in", "out"):
-        pl = [list(sh.CenterOfMass)[:2] for k, (pid, sh) in shapes.items() if pid == f"te_planet_{stage}"]
-        ring = [list(sh.CenterOfMass)[:2] for k, (pid, sh) in shapes.items() if pid == f"te_ring_{stage}"]
+    for st in ("in", "out"):
+        pl = [list(sh.CenterOfMass)[:2] for k, (pid, sh) in shapes.items() if pid == f"te_planet_{st}"]
+        ring = [list(sh.CenterOfMass)[:2] for k, (pid, sh) in shapes.items() if pid == f"te_ring_{st}"]
         sun = [axis_xy(shapes["te_sun_shaft"][1])] if "te_sun_shaft" in shapes else []   # geometric axis (P4c)
-        data["psru"][stage] = {"planet_centres": pl, "ring_axis": ring[0] if ring else None, "sun_axis": sun[0] if sun else None}
+        data["psru"][st] = {"planet_centres": pl, "ring_axis": ring[0] if ring else None, "sun_axis": sun[0] if sun else None}
     balls = [sh for k, (pid, sh) in shapes.items() if pid == "te_race_ball"]
     fl = [sh for k, (pid, sh) in shapes.items() if pid == "te_drill_flange"]
     ib = [sh for k, (pid, sh) in shapes.items() if pid == "te_iris_bevel"]
+    stage("race", balls=len(balls))
+    tf = tree("te_drill_flange", fl[0]) if fl else None   # P4e: leaf distance with the grow rule, full call otherwise
+    ti = tree("te_iris_bevel", ib[0]) if ib else None
     data["race"] = {"centres": [list(b.CenterOfMass) for b in balls],
-                    "to_flank": [[fl[0].distToShape(b)[0] if fl else None, ib[0].distToShape(b)[0] if ib else None] for b in balls]}
+                    "to_flank": [[tf.dist(b) if tf else None, ti.dist(b) if ti else None] for b in balls]}
     data["stack"] = {pid: [sh.BoundBox.ZMin, sh.BoundBox.ZMax] for k, (pid, sh) in shapes.items()
                      if pid in ("te_backcap_cup", "te_backcap_plate", "te_ring_spacer_lower", "te_ring_spacer_mid")}
     rod = next((sh for k, (pid, sh) in shapes.items() if pid == "te_rod"), None)
@@ -393,6 +588,7 @@ def main():
                    "seat": {"partner": seat_on, "least": sun.distToShape(seat)[0], "common": clip_common(sun, seat, 1.0)[0]} if (sun and seat) else None,   # P4d
                    "sun_seated_from": "te_sun_shaft built on its seat (z_F)"}
     # assembly
+    stage("assembly")
     if FCSTD.is_file():
         rows = sean_rows()
         import Part

@@ -277,3 +277,18 @@ index 738700b..d6c9461 100644
          rows = sean_rows()
          import Part
 ```
+
+## Shared probe runs, 2026-12-10 (applied P4e, then P4f)
+
+Run 1 is the P4d probe (PID 6968, started 08:55), before the stage log existed. Runs 2 to 8 are P4e and later, logged to `research/quinn/cr_scratch/step12.6.4_b2/logs/shared_probe_topend.log`; each run overwrote the log. Run 2 died at start, so the orchestrator's count of seven restarts is runs 2 to 8. Diagnostic scripts ran in the scratchpad between runs, one FreeCAD job at a time. Run 8 is the final run: a pair that times out stays in `internal.unresolved`.
+
+| Run | Stopped at (stage, pair) | Why | Change before the next run |
+|---|---|---|---|
+| 1 (P4d) | no stage output. Stopped by the orchestrator at 1 h 34 min CPU, 1.7 GB | `internal_sweep`: 331 gear-involved pairs, each a P4d clip that is itself a full-gear boolean | P4e applied: GearTree leaves for common and distance, touch-only skip, stage log, flank_gap fallback. `GearTree.dist` inside points: `isInside` on the leaf holding the point (control p4e_tree) |
+| 2 | start: `UnboundLocalError: stage` | the loop variable `stage` in `main()` shadowed the `stage()` logger | loop variable renamed `st` |
+| 3 | `internal_sweep` after booleans=250 (260 s). Stopped at 1 h 01 min CPU | diagnostic: `te_pinion_iris_210` against the `te_iris_bevel` leaves ran over 5 min (pinion 090: 0.87 s). Leaf boolean on mesh flanks in line contact | P4f distance first. `tree_pair` (GearTree.dist, grow 1) and `mesh_pair` (gear_pairs) run the common only at a least distance of 1e-6 or less. Controls: 0.2 tooth push reads nonzero; 0.13 flank gap reads 0 with the gap. All three iris pinions then read least 0.116131 and common 0 in 0.55 to 1.68 s |
+| 4 | `internal_sweep`, booleans=100 at 1180 s. Stopped | `GearTree.dist` falls back to a full-gear `distToShape` when the leaf distance is 1 or more: about 90 s per planet pair | `GearTree.near_dist`: least leaf distance capped at the grow, no full-gear call. A leaf distance above tol means the gear distance is above tol |
+| 5 | `internal_sweep`, booleans=50 at 324 s, about 35 s per planet against `te_backcap_cup`. Stopped | `near_dist` on a whole planet (one leaf) against the cup is slower than the leaf common | distance first only for gear against gear; gear against plain parts back to the leaf common |
+| 6 | `internal_sweep` after booleans=400 (274 s): `te_pinion_iris_090` / `te_stub_shaft_iris_90`. No further line at 58 min CPU, 5.9 GB. Stopped | leaf common on the D12 stub shaft in the D12 pinion bore: coincident cylinder and flat faces | every GearTree pair distance first (`near_dist`). The contact common runs in a separate freecadcmd under a time limit (`guarded_common`). A timeout goes to `internal.unresolved`, and TE-B8 fails on it (control) |
+| 7 | `internal_sweep` after booleans=400 (633 s): `te_pinion_drill_090` / `te_stub_shaft_drill_90` took 173 s; `te_pinion_iris_090` / `te_stub_shaft_iris_90` ran over 29 min, 5.2 GB. Stopped | the in-process `near_dist` (distToShape) hangs on the same coincident faces | the whole pair test (distance first, common at contact) runs in the separate freecadcmd (`guarded_pair`, BREP hand-off, 180 s limit). A timeout records the pair in `internal.unresolved` |
+| 8 | (in progress; filled at close) | | |
