@@ -2305,6 +2305,19 @@ def test_ctrl_TE_M4_planet_2deg_off_fires():
 
 
 @inv(6)
+def test_ctrl_TE_M4_sun_axis_from_geometry(shape_ctrl):
+    p = syn_params()
+    com = shape_ctrl["m4_sun_pocket_com"]
+    assert math.hypot(*com) > 0.01, com                                         # the pocket moves the centre of mass past the limit
+    tp = syn_mesh(p)
+    for st in ("in", "out"):
+        tp["psru"][st]["sun_axis"] = shape_ctrl["m4_sun_pocket"]
+    assert te_m4(tp, p) == [], te_m4(tp, p)                                     # geometric axis: off-axis pocket passes (P4c)
+    tp["psru"]["in"]["sun_axis"] = shape_ctrl["m4_sun_shift"]
+    fires(te_m4(tp, p), "in: sun and ring axes 0.050 apart")                    # sun translated 0.05 fires
+
+
+@inv(6)
 def test_ctrl_TE_M5_73_balls_fires():
     p = syn_params()
     tp = syn_mesh(p)

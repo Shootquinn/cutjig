@@ -145,3 +145,11 @@ Checks: `-m "s2 or s3"` 36 passed; `te_geo_psru.py` prints 0 KEYCHANGE and 0 FAL
 Lanes B1 (te_stub_shaft flat) and C2 (te_pinion D bore) read these keys.
 
 Check: `-m "s2 or s3"` 36 passed.
+
+## Key merge 6 (12.6.4 lane C3)
+
+- te_psru.post_z [-102.30, -71.10] → **[-114.30, -71.10]** (DECLARED, C3-1): the D16 posts at r 80 reach r 88, past the r 84 spider disc. Each post now runs from the spider underside on the bed to the carrier ring underside, so no post layer starts in air.
+- te_psru.carrier_nut_pocket_r [75.381, 89.0] (DERIVED: inner end at the M5 nut corner post_r - s / sqrt 3, outer end post OD + tool_overrun; new te_keys formula). Replaces the 12.6.3 "from r 75.4", which interfered 0.019 with the nut corner.
+- te_psru.tool_overrun 1.0, ring_pin_floor "flat" (DECLARED); planet_hub_out [29.40, -101.30, -88.30], planet_hub_in [15.52, -40.20, -27.20] (MEASURED, PG); te_sun.tie_nut_pocket [8.2, 5.2, 4.7] (DECLARED). te_geo_psru.tie() still draws the pocket 4.9 tall; the build reads the keys (PSRU lane to align).
+
+Check: `-m "s2 or s3"` 36 passed.

@@ -88,7 +88,7 @@
     -114.3,
     -71.1
    ],
-   "note": "run to the underside (C3-1); key proposal te_psru.post_z"
+   "note": "run to the underside (C3-1; te_psru.post_z)"
   },
   "pin_holes": {
    "d": 20.0,
@@ -118,7 +118,7 @@
     -104.85
    ],
    "r": [
-    75.38119784648299,
+    75.381198,
     89.0
    ]
   },

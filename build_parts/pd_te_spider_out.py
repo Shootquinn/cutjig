@@ -1,7 +1,7 @@
 """te_spider_out: PETG output carrier (Step 12.6.4 lane C3). Disc D168 x 12, z_F -114.30 to -102.30 (BC), revolve seam theta 0 (Topologist PSRU 3).
   female seat cone 45 deg semi from the mouth r 12.50 at z_F -102.30 to r 9.50 at -105.30 (DN 32 (g); te_sun.seat_*), floor -105.30 r 3.0 to 9.5,
   tie throat D6.0 to -107.30, counterbore D13.0 to the underside (M5 tie head and PTFE washer, te_sun.tie_*)
-  3 posts D16 at r 80, theta 90 / 210 / 330, to the carrier ring underside z_F -71.10 (LR2 F4), each run down to the underside -114.30: the post
+  3 posts D16 at r 80, theta 90 / 210 / 330, to the carrier ring underside z_F -71.10 (LR2 F4), each run down to the underside -114.30 (te_psru.post_z): the post
      reaches r 88 and the disc ends at r 84, so a post started on the disc top would print its outer 4 mm in air (lane C3 fix C3-1)
   3 output pin holes D20 at r 60, theta 30 / 150 / 270, blind 8.8 from the top (floor -111.10 = pin bottom; te_psru.pin_out_hole_depth)
   3 screw holes D5.5 down each post from -71.10 to -111.60 (ISO 10642 M5 x 45, tip -111.10; te_fast.carrier_screw_l)
@@ -22,7 +22,6 @@ _spec.loader.exec_module(L)
 pd, common, B = L.pd, L.common, L.B
 PART = "te_spider_out"
 FEATS = ["disc and seat bore", "post", "pin hole", "screw hole", "nut pocket"]
-POCKET_OVERRUN_R = 89.0       # DECLARED 12.6.4: nut pocket box runs to r 89, past the post OD r 88 (no tangent exit face)
 
 
 def dims(p):
@@ -37,7 +36,9 @@ def dims(p):
     if abs(fe["mouth"][1] - zt) > 1e-9 or abs(fe["counterbore"]["z"][0] - zb) > 1e-9:
         raise RuntimeError("seat mouth or counterbore not on the spider faces")
     post_d, post_r, post_th = g(p, "te_psru.post_d"), g(p, "te_psru.post_r"), g(p, "te_psru.post_theta")
-    post_top = g(p, "te_psru.post_z")[1]
+    post_bot, post_top = g(p, "te_psru.post_z")
+    if abs(post_bot - zb) > 1e-9:
+        raise RuntimeError(f"post bottom {post_bot} is not the spider underside {zb} (C3-1: posts print from the bed)")
     if abs(post_top - g(p, "te_psru.carrier_z")[0]) > 1e-9:
         raise RuntimeError("post top differs from the carrier ring underside")
     pin_d, pin_r, pin_th = g(p, "te_psru.pin_out_d"), g(p, "te_psru.centre_out"), g(p, "te_psru.planet_theta_out")
@@ -49,9 +50,11 @@ def dims(p):
     pw, ph = g(p, "te_psru.carrier_nut_pocket")
     nz = g(p, "te_psru.carrier_nut_z")
     pk = [nz - ph / 2.0, nz + ph / 2.0]
-    r_in = post_r - nut_s / math.sqrt(3.0)                    # ISO 4032 corner, corners radial (te_fastener_heads clocking)
-    return {"ps": ps, "zb": zb, "zt": zt, "R": R, "prof": prof, "post": (post_d, post_r, post_th, zb, post_top), "pin": (pin_d, pin_r, pin_th, pin_depth),
-            "screw": (sc_d, post_top, sc_bot, sc_tip), "pocket": (pw, pk, r_in, POCKET_OVERRUN_R), "nut": (nut_s, nut_m)}
+    r_in, r_out = g(p, "te_psru.carrier_nut_pocket_r")      # inner end at the ISO 4032 corner (corners radial), outer 1.0 past the post OD
+    if abs(r_in - (post_r - nut_s / math.sqrt(3.0))) > 1e-5:
+        raise RuntimeError(f"carrier_nut_pocket_r inner {r_in} vs nut corner {post_r - nut_s / math.sqrt(3.0)}")
+    return {"ps": ps, "zb": zb, "zt": zt, "R": R, "prof": prof, "post": (post_d, post_r, post_th, post_bot, post_top), "pin": (pin_d, pin_r, pin_th, pin_depth),
+            "screw": (sc_d, post_top, sc_bot, sc_tip), "pocket": (pw, pk, r_in, r_out), "nut": (nut_s, nut_m)}
 
 
 def pocket_pts(d, th):
@@ -136,7 +139,7 @@ def main():
         "rotation_axis": "z_F axis (output carrier, 1/6 of the sun)", "print_round": False,
         "record": {"profile_rz": [list(q) for q in d["prof"]], "seam_deg": 0.0, "seat_cone": {"semi_deg": 45.0, "apex_z": d["ps"]["seat"]["female"]["cone_apex_z"],
                    "mouth": d["ps"]["seat"]["female"]["mouth"], "bottom": d["ps"]["seat"]["female"]["bottom"]},
-                   "posts": {"d": post_d, "r": post_r, "theta_deg": post_th, "z": [z0, z1], "note": "run to the underside (C3-1); key proposal te_psru.post_z"},
+                   "posts": {"d": post_d, "r": post_r, "theta_deg": post_th, "z": [z0, z1], "note": "run to the underside (C3-1; te_psru.post_z)"},
                    "pin_holes": {"d": pin_d, "r": pin_r, "theta_deg": pin_th, "z": [d["zt"] - depth, d["zt"]]},
                    "screw_holes": {"d": sc_d, "z": [bot, top], "screw_tip_z": tip}, "nut_pockets": {"w": d["pocket"][0], "z": pk, "r": [d["pocket"][2], d["pocket"][3]]},
                    "print_orientation": "flat, underside z_F -114.30 on the bed, posts up"}})

@@ -1,0 +1,380 @@
+{
+ "module": "build_parts/pd_te_planet_in.py",
+ "part": "te_planet_in",
+ "make": "print",
+ "material": "PETG",
+ "moves": true,
+ "rotates": true,
+ "rotation_axis": "own axis (planet centre, +Z) carried about z_F by the carrier; swept about z_F (amendment 12.6.4 P4a)",
+ "frame": "z_F",
+ "features": [
+  "hub",
+  "teeth",
+  "bore"
+ ],
+ "mass_kg": 0.1437,
+ "mass_basis": "volume x te_mass.density PETG 1.27 g/cm3 (ASSUMED)",
+ "volume_mm3": 113126.268,
+ "bbox": [
+  -97.43,
+  -86.066,
+  -57.2,
+  97.43,
+  101.345,
+  -27.2
+ ],
+ "density_g_cm3": 1.27,
+ "print_round": true,
+ "step": "output/topend/te_planet_in.step",
+ "record": {
+  "z": 20,
+  "hand": "R",
+  "lead": 319.01590316280704,
+  "phase_deg": 9.0,
+  "tip_r": 21.34,
+  "root_r": 16.766,
+  "band_z": [
+   -56.2,
+   -40.2
+  ],
+  "body_z": [
+   -56.199999999999996,
+   -27.200000000000003
+  ],
+  "hub_r": 15.52,
+  "bore_d": 16.0,
+  "segments": {
+   "n": 9,
+   "twist_deg": 2.256940775872713,
+   "limit_deg": 2.480640903590386,
+   "r_max": 21.34,
+   "ends_z": [
+    -57.2,
+    -55.2,
+    -53.2,
+    -51.2,
+    -49.2,
+    -47.2,
+    -45.2,
+    -43.2,
+    -41.2,
+    -39.2
+   ]
+  },
+  "loft": {
+   "edges_per_section": 161,
+   "sections": 10,
+   "twist_deg": [
+    2.256941,
+    2.256941,
+    2.256941,
+    2.256941,
+    2.256941,
+    2.256941,
+    2.256941,
+    2.256941,
+    2.256941
+   ],
+   "limit_deg": 2.480640903590386,
+   "fillet_tangent_r": 17.224724553229834,
+   "loft_s": 1.1,
+   "faces": 1451
+  },
+  "seam": "loft seam at the tooth-0 tip-land midpoint; chamfer cone seams at each end's tooth-0 centre; hub revolve seam theta 0 (planet frame)",
+  "print_orientation": "axis vertical, tooth face (z_F -56.20) on the bed"
+ },
+ "instances": [
+  {
+   "id": "te_planet_in_018",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 22625.254,
+   "bbox": [
+    54.739,
+    3.376,
+    -57.2,
+    97.43,
+    46.066,
+    -27.2
+   ],
+   "mass_kg": 0.0287,
+   "com": [
+    76.0845,
+    24.7214,
+    -43.5706
+   ],
+   "centre_xy": [
+    76.084521,
+    24.72136
+   ],
+   "theta_deg": 18.0,
+   "phase_deg": 9.0,
+   "meshes_with": [
+    "te_sun_shaft",
+    "te_ring_in"
+   ],
+   "teeth": [
+    {
+     "name": "mid",
+     "r": 19.053,
+     "axis": [
+      [
+       76.08452130361228,
+       24.721359549995793,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "band": [
+      -54.7,
+      -41.7
+     ]
+    }
+   ],
+   "pg_label": "in planet 20 (e)"
+  },
+  {
+   "id": "te_planet_in_090",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 22625.254,
+   "bbox": [
+    -21.345,
+    58.655,
+    -57.2,
+    21.345,
+    101.345,
+    -27.2
+   ],
+   "mass_kg": 0.0287,
+   "com": [
+    -0.0,
+    80.0,
+    -43.5706
+   ],
+   "centre_xy": [
+    0.0,
+    80.0
+   ],
+   "theta_deg": 90.0,
+   "phase_deg": 9.000000000000052,
+   "meshes_with": [
+    "te_sun_shaft",
+    "te_ring_in"
+   ],
+   "teeth": [
+    {
+     "name": "mid",
+     "r": 19.053,
+     "axis": [
+      [
+       4.898587196589413e-15,
+       80.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "band": [
+      -54.7,
+      -41.7
+     ]
+    }
+   ],
+   "pg_label": "in planet 20 (a)"
+  },
+  {
+   "id": "te_planet_in_162",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 22625.254,
+   "bbox": [
+    -97.43,
+    3.376,
+    -57.2,
+    -54.739,
+    46.066,
+    -27.2
+   ],
+   "mass_kg": 0.0287,
+   "com": [
+    -76.0845,
+    24.7214,
+    -43.5706
+   ],
+   "centre_xy": [
+    -76.084521,
+    24.72136
+   ],
+   "theta_deg": 162.0,
+   "phase_deg": 9.000000000000052,
+   "meshes_with": [
+    "te_sun_shaft",
+    "te_ring_in"
+   ],
+   "teeth": [
+    {
+     "name": "mid",
+     "r": 19.053,
+     "axis": [
+      [
+       -76.08452130361228,
+       24.7213595499958,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "band": [
+      -54.7,
+      -41.7
+     ]
+    }
+   ],
+   "pg_label": "in planet 20 (b)"
+  },
+  {
+   "id": "te_planet_in_234",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 22625.254,
+   "bbox": [
+    -68.368,
+    -86.066,
+    -57.2,
+    -25.678,
+    -43.376,
+    -27.2
+   ],
+   "mass_kg": 0.0287,
+   "com": [
+    -47.0228,
+    -64.7214,
+    -43.5706
+   ],
+   "centre_xy": [
+    -47.02282,
+    -64.72136
+   ],
+   "theta_deg": 234.0,
+   "phase_deg": 9.000000000000153,
+   "meshes_with": [
+    "te_sun_shaft",
+    "te_ring_in"
+   ],
+   "teeth": [
+    {
+     "name": "mid",
+     "r": 19.053,
+     "axis": [
+      [
+       -47.02282018339786,
+       -64.72135954999578,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "band": [
+      -54.7,
+      -41.7
+     ]
+    }
+   ],
+   "pg_label": "in planet 20 (c)"
+  },
+  {
+   "id": "te_planet_in_306",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 22625.254,
+   "bbox": [
+    25.678,
+    -86.066,
+    -57.2,
+    68.368,
+    -43.376,
+    -27.2
+   ],
+   "mass_kg": 0.0287,
+   "com": [
+    47.0228,
+    -64.7214,
+    -43.5706
+   ],
+   "centre_xy": [
+    47.02282,
+    -64.72136
+   ],
+   "theta_deg": 306.0,
+   "phase_deg": 8.999999999999847,
+   "meshes_with": [
+    "te_sun_shaft",
+    "te_ring_in"
+   ],
+   "teeth": [
+    {
+     "name": "mid",
+     "r": 19.053,
+     "axis": [
+      [
+       47.02282018339783,
+       -64.72135954999581,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "band": [
+      -54.7,
+      -41.7
+     ]
+    }
+   ],
+   "pg_label": "in planet 20 (d)"
+  }
+ ],
+ "teeth": [
+  {
+   "name": "mid",
+   "r": 19.053,
+   "axis": [
+    [
+     76.08452130361228,
+     24.721359549995793,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "band": [
+    -54.7,
+    -41.7
+   ],
+   "per_instance": true
+  }
+ ],
+ "tooth_band_z": [
+  -56.2,
+  -40.2
+ ]
+}

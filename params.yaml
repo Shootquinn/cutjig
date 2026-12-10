@@ -1159,7 +1159,7 @@ te_psru:
   post_d: {value: 16.0, unit: "mm", source: "3 posts integral with te_spider_out (LR2 F4)", status: DECLARED}
   post_r: {value: 80.0, unit: "mm", source: "post axis radius (LR2 F4)", status: DECLARED}
   post_theta: {value: [90.0, 210.0, 330.0], unit: "deg", source: "midway between the output planets at 30 / 150 / 270 (PG centres; BC correction 10 clocking)", status: DECLARED}
-  post_z: {value: [-102.3, -71.1], unit: "mm", source: "post band z_F, spider top to carrier underside (LR2 F4)", status: DECLARED}
+  post_z: {value: [-114.3, -71.1], unit: "mm", source: "posts D16 at r 80 reach r 88 past the r 84 spider disc: each post runs from the spider underside (bed) to the carrier ring underside so no post layer prints in air; nut pocket opens at the post OD (lane C3 fix C3-1; LR2 F4; step12.6.4_key_proposals_c3.md)", status: DECLARED}
   pin_out_d: {value: 20.0, unit: "mm", source: "output planet pin: ground dowel m6, ISO 8734 hardened (Detail 12.6; SE 12)", status: DECLARED}
   pin_out_l: {value: 45.0, unit: "mm", source: "stock 45 (46.2 for the BC shank depth 10): top flush at pin_out_top_z, bottom z_F -111.10", status: DECLARED}
   pin_out_top_z: {value: -66.1, unit: "mm", source: "output pin top flush with the carrier top (LR2 F4)", status: DECLARED}
@@ -1189,6 +1189,11 @@ te_psru:
   pin_in_tap_drill: {value: 3.3, unit: "mm", source: "ISO 2306 M4 tap drill (step12.6.4_key_proposals_b2.md)", status: DECLARED}
   retainer_in: {value: [22.0, 2.0, 4.5], unit: "mm", source: "input retainer OD, thickness, M4 clearance hole (BC C1; ISO 273 medium; step12.6.4_key_proposals_b2.md)", status: DECLARED}
   thrust_washers: {value: [["out_lo", 40.0, -102.3], ["out_hi", 28.0, -72.3], ["in_hi", 30.0, -27.2], ["in_lo", 22.0, -57.2]], unit: "mm", source: "planet thrust washers: row, OD, underside z_F; t 1.0; ID = pin d (BC C1 bands; step12.6.4_key_proposals_b2.md)", status: ASSUMED}
+  tool_overrun: {value: 1.0, unit: "mm", source: "cut tools (bores, pockets, ring-pin holes) run 1.0 past the face they open through (step12.6.4_key_proposals_c3.md)", status: DECLARED}
+  carrier_nut_pocket_r: {value: [75.381198, 89.0], unit: "mm", source: "[post_r - te_fast.m5_nut[0] / sqrt 3, post_r + post_d / 2 + tool_overrun] = [75.381, 89.0]: inner end at the M5 nut corner (corners radial), outer end 1.0 past the post OD; replaces the 12.6.3 text 'from r 75.4' (step12.6.4_key_proposals_c3.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
+  ring_pin_floor: {value: "flat", unit: "", source: "ring-pin holes D4 from r 110 to a flat floor at r 106, web 4.0 to the root r 102; te_dowel_ring_pin bears line-to-line on the floor (Topologist r2 NOTE 4; step12.6.4_key_proposals_c3.md)", status: DECLARED}
+  planet_hub_out: {value: [29.4, -101.3, -88.3], unit: "mm", source: "output planet hub radius and z_F band below the teeth: PG coax_cyl_r[1] 29.4, body z[0] + step_to_zF (step12.6.4_key_proposals_c3.md)", status: MEASURED}
+  planet_hub_in: {value: [15.52, -40.2, -27.2], unit: "mm", source: "input planet hub radius and z_F band above the teeth: PG coax_cyl_r[1] 15.52, body z[1] + step_to_zF (step12.6.4_key_proposals_c3.md)", status: MEASURED}
 
 te_sun:
   socket_af: {value: 16.0, unit: "mm", source: "sun-shaft hex socket across flats = te_rod.af (DN 32 (e)) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
@@ -1218,6 +1223,7 @@ te_sun:
   tie_ptfe: {value: [5.5, 12.0, 1.0], unit: "mm", source: "PTFE washer ID, OD, thickness between the tie head and the throat face (running face); cut from sheet on hand (DN 32 (f)), sheet thickness not on file (step12.6.3_key_proposals_psru.md Revision r2)", status: ASSUMED}
   tie_hole_d: {value: 5.5, unit: "mm", source: "tie screw clearance in te_sun_shaft z_F -104.80 to -57.80; 6.47 web under the socket floor -51.33 (step12.6.3_key_proposals_psru.md Revision r2)", status: DECLARED}
   tie_nut: {value: [8.0, 5.0], unit: "mm", source: "DIN 985 M5 nylon-insert nut s, h: prevailing torque locks the tie screw to the sun; head drag on the PTFE overlaps the plain-thread loosening torque (cross-review r2 finding 1; step12.6.3_key_proposals_topologist.md Revision r2)", status: DECLARED}
+  tie_nut_pocket: {value: [8.2, 5.2, 4.7], unit: "mm", source: "waist pocket width (DIN 985 s 8 + 0.2), height (h 5.0 + 0.2), closed end past the axis x +4.7 (corner r 4.619); floor tie_nut_z - h / 2 = -66.45, roof -61.25 (step12.6.4_key_proposals_c3.md)", status: DECLARED}
 
 te_rod:
   af: {value: 16.0, unit: "mm", source: "16 A/F aluminium hex bar from stock, human ruling 2026-12-10 (DN 32 (e))", status: DECLARED}

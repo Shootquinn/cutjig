@@ -36,7 +36,7 @@ Source text change on all three: "seated on the **output** spider cone" (the te_
 | Key | Now | Proposed | Reason |
 |---|---|---|---|
 | te_sun.envelope | [124.0, 94.0] | [124.0, 85.6] | lower journal deleted; shaft z_F -104.80 to -19.20 (C2) |
-| te_psru.carrier_nut_pocket | [8.2, 4.9], nut top -75.10 in the post side | [8.2, 4.9], pocket in the te_spider_out rim under each post, open to the OD (r 75.4 to 84), z_F -110.75 to -105.85 | F-P1 |
+| te_psru.carrier_nut_pocket | [8.2, 4.9], nut top -75.10 in the post side | [8.2, 4.9], pocket in the te_spider_out rim under each post, open to the OD (r 75.381 to 84), z_F -110.75 to -105.85 (r2: -109.75 to -104.85) | F-P1 |
 | te_fast.carrier_screw_l | 16.0 | 45.0 | ISO 10642 M5 x 45, head flush z_F -66.10, through the carrier ring and the full post into the spider-rim nut, tip -111.10; hole D5.5 to -111.60 (F-P1) |
 
 ## Deleted keys and parts

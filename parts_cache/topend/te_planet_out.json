@@ -1,0 +1,268 @@
+{
+ "module": "build_parts/pd_te_planet_out.py",
+ "part": "te_planet_out",
+ "make": "print",
+ "material": "PETG",
+ "moves": true,
+ "rotates": true,
+ "rotation_axis": "own axis (planet centre, +Z) carried about z_F by the carrier; swept about z_F (amendment 12.6.4 P4a)",
+ "frame": "z_F",
+ "features": [
+  "hub",
+  "teeth",
+  "bore"
+ ],
+ "mass_kg": 0.3953,
+ "mass_basis": "volume x te_mass.density PETG 1.27 g/cm3 (ASSUMED)",
+ "volume_mm3": 311230.751,
+ "bbox": [
+  -93.125,
+  -101.163,
+  -101.3,
+  93.125,
+  71.163,
+  -71.3
+ ],
+ "density_g_cm3": 1.27,
+ "print_round": true,
+ "step": "output/topend/te_planet_out.step",
+ "record": {
+  "z": 40,
+  "hand": "R",
+  "lead": 638.0318063256141,
+  "phase_deg": 4.499999999999974,
+  "tip_r": 41.16,
+  "root_r": 36.637,
+  "band_z": [
+   -88.3,
+   -72.3
+  ],
+  "body_z": [
+   -101.3,
+   -72.3
+  ],
+  "hub_r": 29.4,
+  "bore_d": 20.0,
+  "segments": {
+   "n": 6,
+   "twist_deg": 1.6927055819045347,
+   "limit_deg": 1.7861558138497173,
+   "r_max": 41.16,
+   "ends_z": [
+    -89.3,
+    -86.3,
+    -83.3,
+    -80.3,
+    -77.3,
+    -74.3,
+    -71.3
+   ]
+  },
+  "loft": {
+   "edges_per_section": 321,
+   "sections": 7,
+   "twist_deg": [
+    1.692706,
+    1.692706,
+    1.692706,
+    1.692706,
+    1.692706,
+    1.692706
+   ],
+   "limit_deg": 1.7861558138497173,
+   "fillet_tangent_r": 37.09908594174432,
+   "loft_s": 1.9,
+   "faces": 1928
+  },
+  "seam": "loft seam at the tooth-0 tip-land midpoint; chamfer cone seams at each end's tooth-0 centre; hub revolve seam theta 0 (planet frame)",
+  "print_orientation": "axis vertical, hub face on the bed"
+ },
+ "instances": [
+  {
+   "id": "te_planet_out_030",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 103743.584,
+   "bbox": [
+    10.798,
+    -11.163,
+    -101.3,
+    93.125,
+    71.163,
+    -71.3
+   ],
+   "mass_kg": 0.1318,
+   "com": [
+    51.9615,
+    30.0,
+    -84.6631
+   ],
+   "centre_xy": [
+    51.961524,
+    30.0
+   ],
+   "theta_deg": 30.0,
+   "phase_deg": 4.499999999999974,
+   "meshes_with": [
+    "te_sun_shaft",
+    "te_ring_out"
+   ],
+   "teeth": [
+    {
+     "name": "mid",
+     "r": 38.8985,
+     "axis": [
+      [
+       51.96152422706632,
+       29.999999999999996,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "band": [
+      -86.8,
+      -73.8
+     ]
+    }
+   ],
+   "pg_label": "out planet 40 (a)"
+  },
+  {
+   "id": "te_planet_out_150",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 103743.584,
+   "bbox": [
+    -93.125,
+    -11.163,
+    -101.3,
+    -10.798,
+    71.163,
+    -71.3
+   ],
+   "mass_kg": 0.1318,
+   "com": [
+    -51.9615,
+    30.0,
+    -84.6631
+   ],
+   "centre_xy": [
+    -51.961524,
+    30.0
+   ],
+   "theta_deg": 150.0,
+   "phase_deg": 4.500000000000076,
+   "meshes_with": [
+    "te_sun_shaft",
+    "te_ring_out"
+   ],
+   "teeth": [
+    {
+     "name": "mid",
+     "r": 38.8985,
+     "axis": [
+      [
+       -51.96152422706632,
+       29.999999999999996,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "band": [
+      -86.8,
+      -73.8
+     ]
+    }
+   ],
+   "pg_label": "out planet 40 (b)"
+  },
+  {
+   "id": "te_planet_out_270",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 103743.584,
+   "bbox": [
+    -41.163,
+    -101.163,
+    -101.3,
+    41.163,
+    -18.837,
+    -71.3
+   ],
+   "mass_kg": 0.1318,
+   "com": [
+    -0.0,
+    -60.0,
+    -84.6631
+   ],
+   "centre_xy": [
+    -0.0,
+    -60.0
+   ],
+   "theta_deg": 270.0,
+   "phase_deg": 4.500000000000076,
+   "meshes_with": [
+    "te_sun_shaft",
+    "te_ring_out"
+   ],
+   "teeth": [
+    {
+     "name": "mid",
+     "r": 38.8985,
+     "axis": [
+      [
+       -1.1021821192326178e-14,
+       -60.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "band": [
+      -86.8,
+      -73.8
+     ]
+    }
+   ],
+   "pg_label": "out planet 40 (c)"
+  }
+ ],
+ "teeth": [
+  {
+   "name": "mid",
+   "r": 38.8985,
+   "axis": [
+    [
+     51.96152422706632,
+     29.999999999999996,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "band": [
+    -86.8,
+    -73.8
+   ],
+   "per_instance": true
+  }
+ ],
+ "tooth_band_z": [
+  -88.3,
+  -72.3
+ ]
+}

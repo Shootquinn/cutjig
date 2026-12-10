@@ -159,7 +159,7 @@ Sun axial thrust (DERIVED): with the left-hand sun driving counter-clockwise see
 
 | # | Part, feature | Load path | Moment arm the print adds | Fix |
 |---|---|---|---|---|
-| F-P1 | te_spider_out posts + te_carrier_out_top | The pin tops put the top ring's share of each planet's tangential load into the ring. The ring returns it to the spider through 3 posts D16, 31.2 tall. | Racking bends each post as a cantilever from the spider. The root sees tension across the layers (posts print axis-vertical). The 12.6.2 nut in the post side at -75.10 clamps only the top 4 of the post. | M5 ISO 10642 x 45 runs from the flush head at -66.10 through the ring and the full post length into an M5 nut in a pocket in the spider rim under each post. Pocket z_F -110.75 to -105.85, open to the OD r 84, from r 75.4. The post layers stay in compression and the steel screw carries the root tension. Arm removed from the print. Keys: KP. |
+| F-P1 | te_spider_out posts + te_carrier_out_top | The pin tops put the top ring's share of each planet's tangential load into the ring. The ring returns it to the spider through 3 posts D16, 31.2 tall. | Racking bends each post as a cantilever from the spider. The root sees tension across the layers (posts print axis-vertical). The 12.6.2 nut in the post side at -75.10 clamps only the top 4 of the post. | M5 ISO 10642 x 45 runs from the flush head at -66.10 through the ring and the full post length into an M5 nut in a pocket in the spider rim under each post. Pocket z_F -109.75 to -104.85 (r2, FIX 1), open to the OD r 84, from r 75.381. The post layers stay in compression and the steel screw carries the root tension. Arm removed from the print. Keys: KP. |
 | F-P2 | Seat cone, spider lip | -Z sun load onto the 45 deg cone. Its radial part becomes hoop in the spider lip. | None: hoop is in the layer plane (spider prints flat). | none |
 | F-P3 | Sun shaft axial | -Z: nose cone to hub; +Z: hub top face to the PTFE washer. | None: compression across layers both ways. | none |
 | F-P4 | Hex socket, waist | Rod torque on the flats (in the layer plane), then torsion down the D32 waist to the output teeth. | None added: the torsion is the problem's own load about z. | none |
@@ -210,8 +210,8 @@ Source: `step12.6.3_topologist_crossreview.md` (PSRU, SIGN WITH EDITS). Keys: KP
 - **In the counterbore:** PTFE washer 5.5 / 12 x 1.0 (-108.30 to -107.30), then the M5 head (-113.30 to -108.30). The head sits 1.0 above the underside, so nothing protrudes into the R14 output face. The head is reachable from below through the D141 plate bore.
 - **te_sun_shaft:**
   - D5.5 hole from the nose face (-104.80) to -57.80, leaving a 6.47 web under the socket floor (-51.33);
-  - nut pocket 8.2 wide at θ 180, z_F -66.45 to -61.55, open at the waist OD and running through the axis;
-  - nut drawn down on the pocket floor; screw tip at -58.30, 3.45 past the nut.
+  - nut pocket 8.2 wide x 5.2 high at θ 180, z_F -66.45 to -61.25 (te_sun.tie_nut_z -63.95), open at the waist OD and running through the axis; pocket roof 9.92 below the socket floor;
+  - DIN 985 M5 nylon-insert nut (te_sun.tie_nut [8.0, 5.0]) drawn down on the pocket floor (-66.45 to -61.45); screw tip at -58.30, 3.15 past the nut.
 - **Waist:** D52 from -72.00 (0.30 above the output planet top faces at -72.30) to the input sun at -56.20, with a D32 neck from -72.30 to -72.00. The carrier ring bore r 30 clears it by 4.0, so the ring still slides on over the output sun from below.
 
 **Assembly** (replaces BC steps 3 and 7 for the sun):
@@ -219,7 +219,7 @@ Source: `step12.6.3_topologist_crossreview.md` (PSRU, SIGN WITH EDITS). Keys: KP
 2. Seat the sun on te_spider_out (its planets and pins already fitted).
 3. Fit the PTFE washer and the screw from below.
 4. Tighten until the sun has no axial shake and turns by hand on its cone.
-5. No lock part is needed. The screw and nut turn with the sun, and only the head face runs, on the PTFE, so running never turns the screw in the nut.
+5. The nylon-insert nut locks the screw to the sun. The screw and nut turn with the sun, and only the head face runs, on the PTFE.
 
 The adjustment takes up print-length error; no shims.
 

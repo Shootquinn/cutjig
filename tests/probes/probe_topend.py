@@ -191,6 +191,27 @@ def sym_axis(sh):
     return [float(ax[0]), float(ax[1]), float(ax[2])]
 
 
+def axis_xy(sh, tol=0.005):
+    """Plan position of a part's revolve axis from geometry (amendment 12.6.4 P4c): cylindrical faces parallel to z grouped by
+    centre xy within tol; the group with the largest face area wins (journals, bores, tip cylinders), so an off-axis pocket
+    does not move it. Centre of mass when no such face exists."""
+    groups = []
+    for f in sh.Faces:
+        s = f.Surface
+        if type(s).__name__ != "Cylinder" or abs(abs(s.Axis.z) - 1.0) > 1e-9:
+            continue
+        c = (s.Center.x, s.Center.y)
+        for gr in groups:
+            if abs(gr[0][0] - c[0]) <= tol and abs(gr[0][1] - c[1]) <= tol:
+                gr[1] += f.Area
+                break
+        else:
+            groups.append([c, f.Area])
+    if not groups:
+        return [sh.CenterOfMass.x, sh.CenterOfMass.y]
+    return list(max(groups, key=lambda gr: gr[1])[0])
+
+
 def hex_faces(sh, af, tol=0.5):
     """Planar faces with a horizontal normal at distance af / 2 (within tol) from the z axis: z band [min, max] and the measured across-flats (2 x mean distance)."""
     ds, zs = [], []
@@ -333,7 +354,7 @@ def main():
     for stage in ("in", "out"):
         pl = [list(sh.CenterOfMass)[:2] for k, (pid, sh) in shapes.items() if pid == f"te_planet_{stage}"]
         ring = [list(sh.CenterOfMass)[:2] for k, (pid, sh) in shapes.items() if pid == f"te_ring_{stage}"]
-        sun = [list(shapes["te_sun_shaft"][1].CenterOfMass)[:2]] if "te_sun_shaft" in shapes else []
+        sun = [axis_xy(shapes["te_sun_shaft"][1])] if "te_sun_shaft" in shapes else []   # geometric axis (P4c)
         data["psru"][stage] = {"planet_centres": pl, "ring_axis": ring[0] if ring else None, "sun_axis": sun[0] if sun else None}
     balls = [sh for k, (pid, sh) in shapes.items() if pid == "te_race_ball"]
     fl = [sh for k, (pid, sh) in shapes.items() if pid == "te_drill_flange"]

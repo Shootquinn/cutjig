@@ -1,0 +1,9 @@
+C3TRY out ring 100 valid True vol 565176.809 solids 1 faces 2406 {'edges_per_section': 601, 'sections': 5, 'twist_deg': [1.015623, 1.015623, 1.015623, 1.015623], 'limit_deg': 1.134630141114953, 'fillet_tangent_r': 101.72116292622843, 'loft_s': 7.3, 'faces': 2406} 9.8 s
+C3TRY out sun 20 valid True vol 19302.33 solids 1 faces 1493 {'edges_per_section': 161, 'sections': 10, 'twist_deg': [-2.256941, -2.256941, -2.256941, -2.256941, -2.256941, -2.256941, -2.256941, -2.256941, -2.256941], 'limit_deg': 2.4431465204728333, 'fillet_tangent_r': 17.743908112499817, 'loft_s': 5.8, 'faces': 1451} 27.6 s
+C3TRY in sun 60 valid True vol 179361.392 solids 1 faces 1929 {'edges_per_section': 361, 'sections': 6, 'twist_deg': [-1.354164, -1.354164, -1.354164, -1.354164, -1.354164], 'limit_deg': 1.4553240354628183, 'fillet_tangent_r': 57.76629364316767, 'loft_s': 6.8, 'faces': 1807} 45.4 s
+C3TRY in planet 20 (a) valid True vol 18618.733 solids 1 faces 1493 {'edges_per_section': 161, 'sections': 10, 'twist_deg': [2.256941, 2.256941, 2.256941, 2.256941, 2.256941, 2.256941, 2.256941, 2.256941, 2.256941], 'limit_deg': 2.480640903590386, 'fillet_tangent_r': 17.224724553229834, 'loft_s': 3.3, 'faces': 1451} 24.1 s
+C3TRY_DONE
+FreeCAD 1.1.4, Libs: 1.1.4R20260928 (Git shallow)
+(C) 2001-2026 FreeCAD contributors
+FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
+

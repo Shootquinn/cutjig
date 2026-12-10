@@ -111,6 +111,9 @@ DERIVED = {
     "te_pinion.shaft_flat_r": lambda p: [g(p, "te_pinion.shaft_r")[0], g(p, "te_pinion.hub_z")[0]],
     "te_pinion.shaft_flat_l": lambda p: g(p, "te_pinion.shaft_flat_r")[1] - g(p, "te_pinion.shaft_flat_r")[0],
     "te_pinion.bore_across_flat": lambda p: g(p, "te_pinion.bore_d") - g(p, "te_pinion.shaft_flat_depth"),
+    # key merge 6: carrier nut pocket radial band (lane C3)
+    "te_psru.carrier_nut_pocket_r": lambda p: [g(p, "te_psru.post_r") - g(p, "te_fast.m5_nut")[0] / math.sqrt(3.0),
+                                               g(p, "te_psru.post_r") + g(p, "te_psru.post_d") / 2.0 + g(p, "te_psru.tool_overrun")],
     # join (HO, SE 3)
     "te_join.ring_top_zF": lambda p: g(p, "te_join.ring_underside_zF") + g(p, "ring.thickness"),
     "te_join.min_gap_moving": lambda p: g(p, "te_join.link_socket_r_in") - g(p, "te_backcap.od") / 2.0,

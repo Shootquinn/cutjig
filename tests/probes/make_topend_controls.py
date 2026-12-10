@@ -16,7 +16,10 @@ Builds planted shapes in memory (nothing saved but the result JSON) and measures
   k5_planted_20    a solid planted 20 from the head axis
   k5_sector_50     a wall ring r 60 to 70 around the axis leaving a 50 deg opening
   m3_flank_0_2     a 10 mm cube 0.2 above a 400 x 400 plate: flank_gap 0.2 (clipped)
-  m3_flank_5       the cube 5 above the plate: flank_gap 5 (clip empty, full call)"""
+  m3_flank_5       the cube 5 above the plate: flank_gap 5 (clip empty, full call)
+  m4_sun_pocket    axis_xy of a z-axis sun (journal r 7.4, body r 26) with an off-axis pocket at theta 180: [0, 0]
+  m4_sun_shift     the same sun translated 0.05 in x: [0.05, 0]
+  m4_sun_pocket_com  its centre of mass xy (the old read)"""
 import json
 import math
 import os
@@ -80,6 +83,13 @@ def main():
     plate = box(-200, -200, -5, 400, 400, 5)
     out["m3_flank_0_2"] = PT.flank_gap(box(0, 0, 0.2, 10, 10, 10), plate)
     out["m3_flank_5"] = PT.flank_gap(plate, box(0, 0, 5.0, 10, 10, 10))
+    sun = Part.makeCylinder(26.0, 40.0, V(0, 0, -60)).fuse(Part.makeCylinder(7.4, 30.0, V(0, 0, -20))).cut(box(-27.0, -6.0, -50.0, 31.7, 12.0, 5.2))
+    sun = sun.removeSplitter().Solids[0]
+    out["m4_sun_pocket"] = PT.axis_xy(sun)
+    out["m4_sun_pocket_com"] = [sun.CenterOfMass.x, sun.CenterOfMass.y]
+    sh = sun.copy()
+    sh.translate(V(0.05, 0, 0))
+    out["m4_sun_shift"] = PT.axis_xy(sh)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print("TOPEND_CONTROLS_OK %.1f s" % (time.time() - t0), flush=True)

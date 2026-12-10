@@ -62,7 +62,9 @@ FALLBACK = {
     "te_psru.seam_theta": (0.0, "DECLARED", "Topologist KP: revolve seam angle"),
     "te_psru.carrier_nut_z": (-107.30, "DECLARED", "Topologist KP (cross-review PSRU 1)"),
     "te_sun.tie_screw": ([5.0, 50.0], "DECLARED", "KP: ISO 4762 M5 x 50, head under the te_spider_out throat"),
-    "te_sun.tie_nut_z": (-64.0, "DECLARED", "KP: M5 nut centre in the waist side pocket at theta 180"),
+    "te_sun.tie_nut_z": (-63.95, "DECLARED", "Topologist r2: nut centre, pocket z_F -66.45 to -61.25"),
+    "te_sun.tie_nut": ([8.0, 5.0], "DECLARED", "DIN 985 M5 nylon-insert nut s, h (Topologist r2)"),
+    "te_sun.tie_hole_d": (5.5, "DECLARED", "KP r2: screw clearance in te_sun_shaft"),
     "te_sun.tie_throat": ([6.0, -107.30], "DECLARED", "KP: te_spider_out throat bore d, throat underside z_F"),
     "te_sun.tie_counterbore_d": (13.0, "DECLARED", "KP: te_spider_out counterbore for head and PTFE washer"),
     "te_sun.tie_ptfe": ([5.5, 12.0, 1.0], "ASSUMED", "KP: PTFE washer ID, OD, t between head and throat; sheet on hand"),
@@ -275,13 +277,16 @@ def tie(p):
     w = k(p, "te_sun.tie_ptfe")
     head_top = th_z - w[2]
     nz = k(p, "te_sun.tie_nut_z")
-    m_nut = 4.7
-    nut = [nz - 2.45, nz - 2.45 + m_nut]          # nut drawn down on the pocket floor (pocket 4.9 tall)
+    ns, nh = k(p, "te_sun.tie_nut")
+    hd = k(p, "te_sun.tie_hole_d")
+    floor = nz - nh / 2                            # nut drawn down on the pocket floor
+    nut = [floor, floor + nh]
     tip = head_top + L
-    return {"screw": f"ISO 4762 M{d:g} x {L:g}", "head_z": [head_top - 5.0, head_top], "ptfe_z": [head_top, th_z], "ptfe": w,
-            "nut_pocket": {"theta_deg": 180.0, "w": 8.2, "z": [nz - 2.45, nz + 2.45], "r_from": -4.7, "r_to": k(p, "te_sun.waist_d") / 2},
-            "nut_z": nut, "tip_z": tip, "thread_past_nut": tip - nut[1], "hole_d": 5.5, "hole_z": [k(p, "te_sun.seat_z") - k(p, "te_sun.seat_nose"), tip + 0.5],
-            "socket_floor_web": k(p, "te_sun.socket_floor") - (tip + 0.5),
+    return {"screw": f"ISO 4762 M{d:g} x {L:g}", "nut": f"DIN 985 M{d:g} (s {ns:g}, h {nh:g})", "head_z": [head_top - 5.0, head_top],
+            "ptfe_z": [head_top, th_z], "ptfe": w,
+            "nut_pocket": {"theta_deg": 180.0, "w": ns + 0.2, "z": [floor, floor + nh + 0.2], "r_from": -4.7, "r_to": k(p, "te_sun.waist_d") / 2},
+            "nut_z": nut, "tip_z": tip, "thread_past_nut": tip - nut[1], "hole_d": hd, "hole_z": [k(p, "te_sun.seat_z") - k(p, "te_sun.seat_nose"), tip + 0.5],
+            "socket_floor_web": k(p, "te_sun.socket_floor") - (tip + 0.5), "pocket_roof_to_socket_floor": k(p, "te_sun.socket_floor") - (floor + nh + 0.2),
             "head_recess_below_spider": head_top - 5.0 - k(p, "te_psru.spider_out_z")[0]}
 
 

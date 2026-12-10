@@ -269,3 +269,9 @@ Applied 1. Signed: The Software Engineer, 2026-12-10 (12.6.4 P4a, TE-B7).
 |---|---|---|
 | 12.6.4 P4b TE-M3 flank gap | applied | `probe_topend.flank_gap(a, b, margin=3)`: the larger shape clipped to the smaller's bbox enlarged by 3, then `distToShape`; full call when the clip is empty. `gear_pairs.least_flank` uses it (lane C2: full-gear call reads a false 0 at a toe vertex 69 to 268 from each drill pinion; clipped 0.1161). Control `test_ctrl_TE_M3_flank_gap_clipped` (shape controls `m3_flank_0_2`, `m3_flank_5`): cube 0.2 over a 400 plate reads 0.2, 5 over reads 5 in either argument order. Shared probe rerun deferred to the orchestrator |
 Applied 1. Signed: The Software Engineer, 2026-12-10 (12.6.4 P4b).
+
+| Amendment | Result | Change |
+|---|---|---|
+| 12.6.4 P4c TE-M4 sun axis from geometry | applied | `probe_topend.axis_xy(sh)`: z-parallel cylindrical faces grouped by centre xy (0.005), the group with the largest area gives the axis; centre of mass only when no such face exists. `psru.<stage>.sun_axis` uses it (lane C3: tie nut pocket at theta 180 moves the centre of mass about 0.05). TE-M4 criterion unchanged. Control `test_ctrl_TE_M4_sun_axis_from_geometry` (shape controls `m4_sun_pocket`, `m4_sun_shift`, `m4_sun_pocket_com`): pocketed sun reads [0, 0] and passes while its centre of mass is 0.227 off; the sun translated 0.05 fires "sun and ring axes 0.050 apart" |
+| 12.6.4 P4a TE-B7 planets | confirmed | `pd_te_planet_out.py` (planets in and out) writes per-instance `teeth` with the shell axis at each planet centre (`instance_extra`); `teeth_entries` reads them. No change |
+Applied 1, confirmed 1. Signed: The Software Engineer, 2026-12-10 (12.6.4 P4c).

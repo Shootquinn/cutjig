@@ -1,5 +1,75 @@
 {
  "solids": {
+  "te_planet_out_030": {
+   "valid": true,
+   "solids": 1,
+   "shells": 1,
+   "volume": 103743.584,
+   "faces": 2013
+  },
+  "te_planet_out_150": {
+   "valid": true,
+   "solids": 1,
+   "shells": 1,
+   "volume": 103743.584,
+   "faces": 2013
+  },
+  "te_planet_out_270": {
+   "valid": true,
+   "solids": 1,
+   "shells": 1,
+   "volume": 103743.584,
+   "faces": 2013
+  },
+  "te_planet_in_018": {
+   "valid": true,
+   "solids": 1,
+   "shells": 1,
+   "volume": 22625.254,
+   "faces": 1496
+  },
+  "te_planet_in_090": {
+   "valid": true,
+   "solids": 1,
+   "shells": 1,
+   "volume": 22625.254,
+   "faces": 1496
+  },
+  "te_planet_in_162": {
+   "valid": true,
+   "solids": 1,
+   "shells": 1,
+   "volume": 22625.254,
+   "faces": 1496
+  },
+  "te_planet_in_234": {
+   "valid": true,
+   "solids": 1,
+   "shells": 1,
+   "volume": 22625.254,
+   "faces": 1496
+  },
+  "te_planet_in_306": {
+   "valid": true,
+   "solids": 1,
+   "shells": 1,
+   "volume": 22625.254,
+   "faces": 1496
+  },
+  "te_ring_out": {
+   "valid": true,
+   "solids": 1,
+   "shells": 1,
+   "volume": 105683.688,
+   "faces": 2413
+  },
+  "te_ring_in": {
+   "valid": true,
+   "solids": 1,
+   "shells": 1,
+   "volume": 105683.688,
+   "faces": 2413
+  },
   "te_spider_out": {
    "valid": true,
    "solids": 1,
@@ -13,12 +83,594 @@
    "shells": 1,
    "volume": 331989.964,
    "faces": 16
+  },
+  "te_sun_shaft": {
+   "valid": true,
+   "solids": 1,
+   "shells": 1,
+   "volume": 281480.833,
+   "faces": 3454
   }
  },
- "teeth": {},
- "hands": {},
- "meshes": [],
+ "teeth": {
+  "te_planet_out_030/mid": 40,
+  "te_planet_out_150/mid": 40,
+  "te_planet_out_270/mid": 40,
+  "te_planet_in_018/mid": 20,
+  "te_planet_in_090/mid": 20,
+  "te_planet_in_162/mid": 20,
+  "te_planet_in_234/mid": 20,
+  "te_planet_in_306/mid": 20,
+  "te_ring_out/mid": 100,
+  "te_ring_in/mid": 100,
+  "te_sun_shaft/sun_out": 20,
+  "te_sun_shaft/sun_in": 60
+ },
+ "hands": {
+  "te_planet_out_030/mid": {
+   "dtheta_deg_over_band": 6.7708,
+   "hand_built": "R"
+  },
+  "te_planet_out_150/mid": {
+   "dtheta_deg_over_band": 6.7708,
+   "hand_built": "R"
+  },
+  "te_planet_out_270/mid": {
+   "dtheta_deg_over_band": 6.7708,
+   "hand_built": "R"
+  },
+  "te_planet_in_018/mid": {
+   "dtheta_deg_over_band": 13.5416,
+   "hand_built": "R"
+  },
+  "te_planet_in_090/mid": {
+   "dtheta_deg_over_band": 13.5416,
+   "hand_built": "R"
+  },
+  "te_planet_in_162/mid": {
+   "dtheta_deg_over_band": 13.5416,
+   "hand_built": "R"
+  },
+  "te_planet_in_234/mid": {
+   "dtheta_deg_over_band": 13.5416,
+   "hand_built": "R"
+  },
+  "te_planet_in_306/mid": {
+   "dtheta_deg_over_band": 13.5416,
+   "hand_built": "R"
+  },
+  "te_ring_out/mid": {
+   "dtheta_deg_over_band": 2.7083,
+   "hand_built": "R"
+  },
+  "te_ring_in/mid": {
+   "dtheta_deg_over_band": 2.7083,
+   "hand_built": "R"
+  },
+  "te_sun_shaft/sun_out": {
+   "dtheta_deg_over_band": -13.5416,
+   "hand_built": "L"
+  },
+  "te_sun_shaft/sun_in": {
+   "dtheta_deg_over_band": -4.5139,
+   "hand_built": "L"
+  }
+ },
+ "meshes": [
+  {
+   "a": "te_planet_out_030",
+   "b": "te_sun_shaft",
+   "common_mm3": 0.0,
+   "least": 0.1312,
+   "clip_box": [
+    7.798,
+    -14.163,
+    -104.3,
+    96.125,
+    74.163,
+    -68.3
+   ]
+  },
+  {
+   "a": "te_planet_out_030",
+   "b": "te_ring_out",
+   "common_mm3": 0.0,
+   "least": 0.1299,
+   "clip_box": [
+    7.798,
+    -14.163,
+    -104.3,
+    96.125,
+    74.163,
+    -68.3
+   ]
+  },
+  {
+   "a": "te_planet_out_150",
+   "b": "te_sun_shaft",
+   "common_mm3": 0.0,
+   "least": 0.1312,
+   "clip_box": [
+    -96.125,
+    -14.163,
+    -104.3,
+    -7.798,
+    74.163,
+    -68.3
+   ]
+  },
+  {
+   "a": "te_planet_out_150",
+   "b": "te_ring_out",
+   "common_mm3": 0.0,
+   "least": 0.1299,
+   "clip_box": [
+    -96.125,
+    -14.163,
+    -104.3,
+    -7.798,
+    74.163,
+    -68.3
+   ]
+  },
+  {
+   "a": "te_planet_out_270",
+   "b": "te_sun_shaft",
+   "common_mm3": 0.0,
+   "least": 0.1312,
+   "clip_box": [
+    -44.163,
+    -104.163,
+    -104.3,
+    44.163,
+    -15.837,
+    -68.3
+   ]
+  },
+  {
+   "a": "te_planet_out_270",
+   "b": "te_ring_out",
+   "common_mm3": 0.0,
+   "least": 0.1299,
+   "clip_box": [
+    -44.163,
+    -104.163,
+    -104.3,
+    44.163,
+    -15.837,
+    -68.3
+   ]
+  },
+  {
+   "a": "te_planet_in_018",
+   "b": "te_sun_shaft",
+   "common_mm3": 0.0,
+   "least": 0.1315,
+   "clip_box": [
+    51.739,
+    0.376,
+    -60.2,
+    100.43,
+    49.066,
+    -24.2
+   ]
+  },
+  {
+   "a": "te_planet_in_018",
+   "b": "te_ring_in",
+   "common_mm3": 0.0,
+   "least": 0.1298,
+   "clip_box": [
+    51.739,
+    0.376,
+    -60.2,
+    100.43,
+    49.066,
+    -24.2
+   ]
+  },
+  {
+   "a": "te_planet_in_090",
+   "b": "te_sun_shaft",
+   "common_mm3": 0.0,
+   "least": 0.1315,
+   "clip_box": [
+    -24.345,
+    55.655,
+    -60.2,
+    24.345,
+    104.345,
+    -24.2
+   ]
+  },
+  {
+   "a": "te_planet_in_090",
+   "b": "te_ring_in",
+   "common_mm3": 0.0,
+   "least": 0.1298,
+   "clip_box": [
+    -24.345,
+    55.655,
+    -60.2,
+    24.345,
+    104.345,
+    -24.2
+   ]
+  },
+  {
+   "a": "te_planet_in_162",
+   "b": "te_sun_shaft",
+   "common_mm3": 0.0,
+   "least": 0.1315,
+   "clip_box": [
+    -100.43,
+    0.376,
+    -60.2,
+    -51.739,
+    49.066,
+    -24.2
+   ]
+  },
+  {
+   "a": "te_planet_in_162",
+   "b": "te_ring_in",
+   "common_mm3": 0.0,
+   "least": 0.1298,
+   "clip_box": [
+    -100.43,
+    0.376,
+    -60.2,
+    -51.739,
+    49.066,
+    -24.2
+   ]
+  },
+  {
+   "a": "te_planet_in_234",
+   "b": "te_sun_shaft",
+   "common_mm3": 0.0,
+   "least": 0.1315,
+   "clip_box": [
+    -71.368,
+    -89.066,
+    -60.2,
+    -22.678,
+    -40.376,
+    -24.2
+   ]
+  },
+  {
+   "a": "te_planet_in_234",
+   "b": "te_ring_in",
+   "common_mm3": 0.0,
+   "least": 0.1298,
+   "clip_box": [
+    -71.368,
+    -89.066,
+    -60.2,
+    -22.678,
+    -40.376,
+    -24.2
+   ]
+  },
+  {
+   "a": "te_planet_in_306",
+   "b": "te_sun_shaft",
+   "common_mm3": 0.0,
+   "least": 0.1315,
+   "clip_box": [
+    22.678,
+    -89.066,
+    -60.2,
+    71.368,
+    -40.376,
+    -24.2
+   ]
+  },
+  {
+   "a": "te_planet_in_306",
+   "b": "te_ring_in",
+   "common_mm3": 0.0,
+   "least": 0.1298,
+   "clip_box": [
+    22.678,
+    -89.066,
+    -60.2,
+    71.368,
+    -40.376,
+    -24.2
+   ]
+  }
+ ],
  "fits": [
+  {
+   "a": "te_planet_out_030",
+   "b": "te_planet_pin_out_a",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "output planet bore D20 on the D20 pin"
+  },
+  {
+   "a": "te_spider_out",
+   "b": "te_planet_pin_out_a",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "pin in the spider blind hole, floor -111.10"
+  },
+  {
+   "a": "te_planet_out_030",
+   "b": "te_thrust_washer_out_lo_a",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "planet face on the lo thrust washer"
+  },
+  {
+   "a": "te_planet_out_030",
+   "b": "te_thrust_washer_out_hi_a",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "planet face on the hi thrust washer"
+  },
+  {
+   "a": "te_planet_out_150",
+   "b": "te_planet_pin_out_b",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "output planet bore D20 on the D20 pin"
+  },
+  {
+   "a": "te_spider_out",
+   "b": "te_planet_pin_out_b",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "pin in the spider blind hole, floor -111.10"
+  },
+  {
+   "a": "te_planet_out_150",
+   "b": "te_thrust_washer_out_lo_b",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "planet face on the lo thrust washer"
+  },
+  {
+   "a": "te_planet_out_150",
+   "b": "te_thrust_washer_out_hi_b",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "planet face on the hi thrust washer"
+  },
+  {
+   "a": "te_planet_out_270",
+   "b": "te_planet_pin_out_c",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "output planet bore D20 on the D20 pin"
+  },
+  {
+   "a": "te_spider_out",
+   "b": "te_planet_pin_out_c",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "pin in the spider blind hole, floor -111.10"
+  },
+  {
+   "a": "te_planet_out_270",
+   "b": "te_thrust_washer_out_lo_c",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "planet face on the lo thrust washer"
+  },
+  {
+   "a": "te_planet_out_270",
+   "b": "te_thrust_washer_out_hi_c",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "planet face on the hi thrust washer"
+  },
+  {
+   "a": "te_planet_in_018",
+   "b": "te_planet_pin_in_e",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "input planet bore D16 on the D16 pin"
+  },
+  {
+   "a": "te_spider_in",
+   "b": "te_planet_pin_in_e",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "pin in the spider blind hole, top -17.40"
+  },
+  {
+   "a": "te_planet_in_018",
+   "b": "te_thrust_washer_in_lo_e",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "planet face on the lo thrust washer"
+  },
+  {
+   "a": "te_planet_in_018",
+   "b": "te_thrust_washer_in_hi_e",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "planet face on the hi thrust washer"
+  },
+  {
+   "a": "te_planet_in_090",
+   "b": "te_planet_pin_in_a",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "input planet bore D16 on the D16 pin"
+  },
+  {
+   "a": "te_spider_in",
+   "b": "te_planet_pin_in_a",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "pin in the spider blind hole, top -17.40"
+  },
+  {
+   "a": "te_planet_in_090",
+   "b": "te_thrust_washer_in_lo_a",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "planet face on the lo thrust washer"
+  },
+  {
+   "a": "te_planet_in_090",
+   "b": "te_thrust_washer_in_hi_a",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "planet face on the hi thrust washer"
+  },
+  {
+   "a": "te_planet_in_162",
+   "b": "te_planet_pin_in_b",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "input planet bore D16 on the D16 pin"
+  },
+  {
+   "a": "te_spider_in",
+   "b": "te_planet_pin_in_b",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "pin in the spider blind hole, top -17.40"
+  },
+  {
+   "a": "te_planet_in_162",
+   "b": "te_thrust_washer_in_lo_b",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "planet face on the lo thrust washer"
+  },
+  {
+   "a": "te_planet_in_162",
+   "b": "te_thrust_washer_in_hi_b",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "planet face on the hi thrust washer"
+  },
+  {
+   "a": "te_planet_in_234",
+   "b": "te_planet_pin_in_c",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "input planet bore D16 on the D16 pin"
+  },
+  {
+   "a": "te_spider_in",
+   "b": "te_planet_pin_in_c",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "pin in the spider blind hole, top -17.40"
+  },
+  {
+   "a": "te_planet_in_234",
+   "b": "te_thrust_washer_in_lo_c",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "planet face on the lo thrust washer"
+  },
+  {
+   "a": "te_planet_in_234",
+   "b": "te_thrust_washer_in_hi_c",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "planet face on the hi thrust washer"
+  },
+  {
+   "a": "te_planet_in_306",
+   "b": "te_planet_pin_in_d",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "input planet bore D16 on the D16 pin"
+  },
+  {
+   "a": "te_spider_in",
+   "b": "te_planet_pin_in_d",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "pin in the spider blind hole, top -17.40"
+  },
+  {
+   "a": "te_planet_in_306",
+   "b": "te_thrust_washer_in_lo_d",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "planet face on the lo thrust washer"
+  },
+  {
+   "a": "te_planet_in_306",
+   "b": "te_thrust_washer_in_hi_d",
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
+   "note": "planet face on the hi thrust washer"
+  },
   {
    "a": "te_carrier_out_top",
    "b": "te_planet_pin_out_a",
@@ -139,13 +791,19 @@
   {
    "a": "te_sun_shaft",
    "b": "te_sun_bushing_upper",
-   "missing": true,
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
    "note": "journal D25 in the bushing"
   },
   {
    "a": "te_sun_shaft",
    "b": "te_ptfe_washer_sun_upper",
-   "missing": true,
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
    "note": "hub top -27.20 on the upper PTFE"
   },
   {
@@ -178,85 +836,127 @@
   {
    "a": "te_ring_out",
    "b": "te_ring_spacer_lower",
-   "missing": true,
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
    "note": "output ring on the lower spacer -88.30"
   },
   {
    "a": "te_ring_out",
    "b": "te_ring_spacer_mid",
-   "missing": true,
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
    "note": "mid spacer on the output ring -72.30"
   },
   {
    "a": "te_ring_in",
    "b": "te_ring_spacer_mid",
-   "missing": true,
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
    "note": "input ring on the mid spacer -56.20"
   },
   {
    "a": "te_ring_out",
    "b": "te_backcap_cup",
-   "missing": true,
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
    "note": "output ring OD in the cup D220 bore"
   },
   {
    "a": "te_ring_in",
    "b": "te_backcap_cup",
-   "missing": true,
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
    "note": "input ring OD in the cup bore and under the shoulder -40.20"
   },
   {
    "a": "te_ring_out",
    "b": "te_dowel_ring_pin_out_090",
-   "missing": true,
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
    "note": "ring pin D4 in the flat-floored ring hole, r 106"
   },
   {
    "a": "te_ring_out",
    "b": "te_dowel_ring_pin_out_210",
-   "missing": true,
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
    "note": "ring pin D4 in the flat-floored ring hole, r 106"
   },
   {
    "a": "te_ring_out",
    "b": "te_dowel_ring_pin_out_330",
-   "missing": true,
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
    "note": "ring pin D4 in the flat-floored ring hole, r 106"
   },
   {
    "a": "te_ring_in",
    "b": "te_dowel_ring_pin_in_090",
-   "missing": true,
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
    "note": "ring pin D4 in the flat-floored ring hole, r 106"
   },
   {
    "a": "te_ring_in",
    "b": "te_dowel_ring_pin_in_210",
-   "missing": true,
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
    "note": "ring pin D4 in the flat-floored ring hole, r 106"
   },
   {
    "a": "te_ring_in",
    "b": "te_dowel_ring_pin_in_330",
-   "missing": true,
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
    "note": "ring pin D4 in the flat-floored ring hole, r 106"
   },
   {
    "a": "te_sun_shaft",
    "b": "te_rod",
-   "missing": true,
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
    "note": "rod hex in the sun socket, line-to-line"
   },
   {
    "a": "te_sun_shaft",
    "b": "te_spider_out",
-   "missing": true,
+   "common_mm3": 0.0,
+   "least": 0.0,
+   "want_least": 0.0,
+   "pass": true,
    "note": "seat: male cone on the female cone"
   },
   {
    "a": "te_sun_shaft",
    "b": "te_carrier_out_top",
-   "missing": true,
+   "common_mm3": 0.0,
+   "least": 4.0,
+   "want_least": 4.0,
+   "pass": true,
    "note": "waist D52 to the carrier ring bore r 30"
   },
   {
@@ -288,75 +988,120 @@
   }
  ],
  "sweep_mine": {
-  "pairs": 443,
+  "pairs": 2951,
   "common_over_1e-9": [],
   "over_0.01": []
  },
- "seat": null,
- "rod": null,
+ "seat": {
+  "least": 0.0,
+  "common": 0.0
+ },
+ "rod": {
+  "sun_hex": {
+   "af": 16.0,
+   "z": [
+    -51.33,
+    -27.200000000000003
+   ],
+   "n_faces": 6
+  },
+  "rod_z": [
+   -49.33,
+   31.909999999999997
+  ],
+  "engagement": 22.129999999999995,
+  "floor_gap": 2.0
+ },
  "tooth_surface": {
   "psru_out_planet_030": {
-   "n": 0,
-   "max_dist": null,
-   "error": "instance te_planet_out_030 not built"
+   "instance": "te_planet_out_030",
+   "n": 18,
+   "max_dist": 2.0056897826802225e-05,
+   "pass": true
   },
   "psru_out_planet_150": {
-   "n": 0,
-   "max_dist": null,
-   "error": "instance te_planet_out_150 not built"
+   "instance": "te_planet_out_150",
+   "n": 18,
+   "max_dist": 1.9931076575713587e-05,
+   "pass": true
   },
   "psru_out_planet_270": {
-   "n": 0,
-   "max_dist": null,
-   "error": "instance te_planet_out_270 not built"
+   "instance": "te_planet_out_270",
+   "n": 18,
+   "max_dist": 1.9902622822236463e-05,
+   "pass": true
   },
   "psru_sun_out": {
-   "n": 0,
-   "max_dist": null,
-   "error": "instance te_sun_shaft not built"
+   "instance": "te_sun_shaft",
+   "n": 18,
+   "max_dist": 1.9116627447114964e-05,
+   "pass": true
   },
   "psru_ring_out": {
-   "n": 0,
-   "max_dist": null,
-   "error": "instance te_ring_out not built"
+   "instance": "te_ring_out",
+   "n": 18,
+   "max_dist": 4.739088768630555e-07,
+   "pass": true
   },
   "psru_in_planet_090": {
-   "n": 0,
-   "max_dist": null,
-   "error": "instance te_planet_in_090 not built"
+   "instance": "te_planet_in_090",
+   "n": 18,
+   "max_dist": 8.24116611141514e-06,
+   "pass": true
   },
   "psru_in_planet_162": {
-   "n": 0,
-   "max_dist": null,
-   "error": "instance te_planet_in_162 not built"
+   "instance": "te_planet_in_162",
+   "n": 18,
+   "max_dist": 8.315057826594156e-06,
+   "pass": true
   },
   "psru_in_planet_234": {
-   "n": 0,
-   "max_dist": null,
-   "error": "instance te_planet_in_234 not built"
+   "instance": "te_planet_in_234",
+   "n": 18,
+   "max_dist": 8.33880675367859e-06,
+   "pass": true
   },
   "psru_in_planet_306": {
-   "n": 0,
-   "max_dist": null,
-   "error": "instance te_planet_in_306 not built"
+   "instance": "te_planet_in_306",
+   "n": 18,
+   "max_dist": 8.320109581181113e-06,
+   "pass": true
   },
   "psru_in_planet_018": {
-   "n": 0,
-   "max_dist": null,
-   "error": "instance te_planet_in_018 not built"
+   "instance": "te_planet_in_018",
+   "n": 18,
+   "max_dist": 8.24820417111956e-06,
+   "pass": true
   },
   "psru_sun_in": {
-   "n": 0,
-   "max_dist": null,
-   "error": "instance te_sun_shaft not built"
+   "instance": "te_sun_shaft",
+   "n": 18,
+   "max_dist": 4.958541558251498e-07,
+   "pass": true
   },
   "psru_ring_in": {
-   "n": 0,
-   "max_dist": null,
-   "error": "instance te_ring_in not built"
+   "instance": "te_ring_in",
+   "n": 18,
+   "max_dist": 4.739088768630555e-07,
+   "pass": true
   }
  },
+ "sun_com": [
+  0.04910425282807184,
+  -1.985440515680682e-08,
+  -51.96448078006897
+ ],
  "com": {
+  "te_ring_out": [
+   0.0,
+   -2e-05,
+   -80.29984
+  ],
+  "te_ring_in": [
+   0.0,
+   -2e-05,
+   -48.19984
+  ],
   "te_spider_out": [
    0.0,
    0.0,
@@ -366,7 +1111,47 @@
    -0.0,
    -0.0,
    -20.1375
+  ],
+  "te_planet_out_030": [
+   51.96152,
+   30.0,
+   -84.66313
+  ],
+  "te_planet_out_150": [
+   -51.96152,
+   30.0,
+   -84.66313
+  ],
+  "te_planet_out_270": [
+   -0.0,
+   -60.0,
+   -84.66313
+  ],
+  "te_planet_in_018": [
+   76.08452,
+   24.72136,
+   -43.57062
+  ],
+  "te_planet_in_090": [
+   -0.0,
+   80.0,
+   -43.57062
+  ],
+  "te_planet_in_162": [
+   -76.08452,
+   24.72136,
+   -43.57062
+  ],
+  "te_planet_in_234": [
+   -47.02282,
+   -64.72136,
+   -43.57062
+  ],
+  "te_planet_in_306": [
+   47.02282,
+   -64.72136,
+   -43.57062
   ]
  },
- "seconds": 4.1
+ "seconds": 843.8
 }
