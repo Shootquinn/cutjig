@@ -23,7 +23,12 @@
    "slit_length": 105.0,
    "notches": 1,
    "key_az": -53.0,
-   "z0": 109.05
+   "z0": 109.05,
+   "chamfer_c": 10.5,
+   "chamfer_rule": 10.5,
+   "top_wall": 2.352832122068861,
+   "lip_radius": 1.0,
+   "chamfer_edge_z": 210.55
   },
   "collet_092p5": {
    "d": 92.5,
@@ -36,7 +41,12 @@
    "slit_length": 105.0,
    "notches": 2,
    "key_az": -53.0,
-   "z0": 109.05
+   "z0": 109.05,
+   "chamfer_c": 9.602832122068861,
+   "chamfer_rule": 10.402832122068862,
+   "top_wall": 2.0,
+   "lip_radius": 1.0,
+   "chamfer_edge_z": 211.44716787793115
   },
   "collet_095p0": {
    "d": 95.0,
@@ -49,7 +59,12 @@
    "slit_length": 105.0,
    "notches": 3,
    "key_az": -53.0,
-   "z0": 109.05
+   "z0": 109.05,
+   "chamfer_c": 8.352832122068861,
+   "chamfer_rule": 9.152832122068862,
+   "top_wall": 2.0,
+   "lip_radius": 1.0,
+   "chamfer_edge_z": 212.69716787793115
   },
   "collet_097p5": {
    "d": 97.5,
@@ -62,7 +77,12 @@
    "slit_length": 105.0,
    "notches": 4,
    "key_az": -53.0,
-   "z0": 109.05
+   "z0": 109.05,
+   "chamfer_c": 7.102832122068861,
+   "chamfer_rule": 7.902832122068861,
+   "top_wall": 2.0,
+   "lip_radius": 1.0,
+   "chamfer_edge_z": 213.94716787793115
   },
   "collet_100p0": {
    "d": 100.0,
@@ -75,7 +95,12 @@
    "slit_length": 105.0,
    "notches": 5,
    "key_az": -53.0,
-   "z0": 109.05
+   "z0": 109.05,
+   "chamfer_c": 5.852832122068861,
+   "chamfer_rule": 6.652832122068861,
+   "top_wall": 2.0,
+   "lip_radius": 1.0,
+   "chamfer_edge_z": 215.19716787793115
   },
   "collet_102p5": {
    "d": 102.5,
@@ -88,7 +113,12 @@
    "slit_length": 105.0,
    "notches": 6,
    "key_az": -53.0,
-   "z0": 109.05
+   "z0": 109.05,
+   "chamfer_c": 4.602832122068861,
+   "chamfer_rule": 5.402832122068861,
+   "top_wall": 2.0,
+   "lip_radius": 1.0,
+   "chamfer_edge_z": 216.44716787793115
   },
   "collet_105p0": {
    "d": 105.0,
@@ -101,7 +131,12 @@
    "slit_length": 105.0,
    "notches": 7,
    "key_az": -53.0,
-   "z0": 109.05
+   "z0": 109.05,
+   "chamfer_c": 3.352832122068861,
+   "chamfer_rule": 4.152832122068861,
+   "top_wall": 2.0,
+   "lip_radius": 1.0,
+   "chamfer_edge_z": 217.69716787793115
   }
  },
  "features": [
@@ -118,7 +153,7 @@
    "id": "collet_090p0",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 876343.612,
+   "volume_mm3": 861783.165,
    "bbox": [
     -78.601,
     -78.601,
@@ -132,7 +167,7 @@
    "id": "collet_092p5",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 838258.997,
+   "volume_mm3": 826029.991,
    "bbox": [
     -78.601,
     -78.601,
@@ -146,7 +181,7 @@
    "id": "collet_095p0",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 799119.865,
+   "volume_mm3": 789946.954,
    "bbox": [
     -78.601,
     -78.601,
@@ -160,7 +195,7 @@
    "id": "collet_097p5",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 758928.29,
+   "volume_mm3": 752454.236,
    "bbox": [
     -78.601,
     -78.601,
@@ -174,7 +209,7 @@
    "id": "collet_100p0",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 717680.129,
+   "volume_mm3": 713531.612,
    "bbox": [
     -78.601,
     -78.601,
@@ -188,7 +223,7 @@
    "id": "collet_102p5",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 675377.402,
+   "volume_mm3": 673151.228,
    "bbox": [
     -78.601,
     -78.601,
@@ -202,7 +237,7 @@
    "id": "collet_105p0",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 632020.105,
+   "volume_mm3": 631275.584,
    "bbox": [
     -78.601,
     -78.601,

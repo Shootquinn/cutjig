@@ -483,6 +483,63 @@ def main():
 STEP8_PRINT_PLACEMENT = {"collet": []}      # large end on the bed, axis along printer Z (collet.print_orientation): identity
 
 
+TOP_WALL_FLOOR = 2.0      # Design Note 63 (p): collet top wall floor, five 0.4 mm perimeters; candidate params key collet.top_wall_floor
+
+
+def step8_dims(p, d, L_over=None, alpha_over=None):
+    """Radii and heights of the long collet profile (jig frame z), shared by step8_collet and build_parts/pd_collet.py.
+    Chamfer c: params rule (collet.chamfer_lead_in: chamfer_band_lo inside (band_lo, band_hi), else min(wall - min_wall, chamfer_cap)), cut back so the
+    top wall r_top - (r_bore + c) stays at least TOP_WALL_FLOOR (Design Note 63 (m) D-2, (p)). Bore lip: fillet of collet.bore_lip_radius between the
+    bore and the chamfer, tangent length t = R tan(angle / 2) (angle = collet.chamfer_angle_deg, 45)."""
+    import step8lib as L
+    g = lambda k: common.get(p, k)
+    q = L.derived(p)
+    Lc = L_over or q["L"]
+    tn = math.tan(math.radians(alpha_over)) if alpha_over else q["tan"]
+    zf = q["floor_top"]
+    r_base = q["r_base"]
+    r_top = r_base - Lc * tn
+    r_b = (d + g("core.tol") + g("collet.c_i")) / 2.0
+    wall_top = r_top - r_b
+    room = wall_top - g("collet.min_wall")
+    c_rule = g("collet.chamfer_band_lo") if g("collet.chamfer_band_lo") < room < g("collet.chamfer_band_hi") else min(room, g("collet.chamfer_cap"))
+    c = min(c_rule, wall_top - TOP_WALL_FLOOR)
+    ang = math.radians(g("collet.chamfer_angle_deg"))
+    R = g("collet.bore_lip_radius")
+    return {"Lc": Lc, "zf": zf, "r_base": r_base, "r_top": r_top, "r_b": r_b, "wall_top": wall_top, "c_rule": c_rule, "c": c, "lw": g("collet.core_seat_width"),
+            "seat": g("collet.core_seat_height"), "lip_r": R, "angle": ang, "t_lip": R * math.tan(ang / 2.0), "z_e": zf + Lc - c}
+
+
+def step8_lip_points(Dm):
+    """(lip start on the chamfer, arc mid point, lip end on the bore, arc centre) in (r, z)."""
+    rb, ze, R, tl, a = Dm["r_b"], Dm["z_e"], Dm["lip_r"], Dm["t_lip"], Dm["angle"]
+    cen = (rb + R, ze - tl)
+    pb = (rb + tl * math.sin(a), ze + tl * math.cos(a))
+    pa = (rb, ze - tl)
+    mid = (cen[0] - R * math.cos(a / 2.0), cen[1] + R * math.sin(a / 2.0))
+    return pb, mid, pa, cen
+
+
+def step8_revolve(Dm):
+    """Revolved collet body with the bore lip (Part primitive reference; the PartDesign Revolution sketch carries the same outline)."""
+    import Part
+    import step8lib as L
+    zf, Lc, c, rb, lw = Dm["zf"], Dm["Lc"], Dm["c"], Dm["r_b"], Dm["lw"]
+    pb, mid, pa, _ = step8_lip_points(Dm)
+    V = lambda pt: L.V(pt[0], 0, pt[1])
+    edges = []
+    poly = [(rb - lw, zf), (Dm["r_base"], zf), (Dm["r_top"], zf + Lc), (rb + c, zf + Lc), pb]
+    for a, b in zip(poly, poly[1:]):
+        edges.append(Part.makeLine(V(a), V(b)))
+    edges.append(Part.Arc(V(pb), V(mid), V(pa)).toShape())
+    tail = [pa, (rb, zf + Dm["seat"]), (rb - lw, zf + Dm["seat"]), (rb - lw, zf)]
+    for a, b in zip(tail, tail[1:]):
+        edges.append(Part.makeLine(V(a), V(b)))
+    face = Part.Face(Part.Wire(edges))
+    return face.revolve(L.V(0, 0, 0), L.V(0, 0, 1), 360)
+
+
+
 def step8_collet(p, d, L_over=None, n_over=None, alpha_over=None):
     """One long collet in the jig frame (bottom on the stand floor top, z_S). Full-length 10 deg cone (collet.cone_length = collet.length),
     free radius at the base set so the holder cone meets it at K-max (holder.bottom_above_floor_Kmax); bore d + core.tol + collet.c_i with the
@@ -492,19 +549,11 @@ def step8_collet(p, d, L_over=None, n_over=None, alpha_over=None):
     import step8lib as L
     g = lambda k: common.get(p, k)
     q = L.derived(p)
-    Lc = L_over or q["L"]
+    Dm = step8_dims(p, d, L_over, alpha_over)
+    Lc, zf, r_base, r_top, r_b, c, lw = Dm["Lc"], Dm["zf"], Dm["r_base"], Dm["r_top"], Dm["r_b"], Dm["c"], Dm["lw"]
     nseg = int(n_over or g("collet.segment_count"))
-    tn = math.tan(math.radians(alpha_over)) if alpha_over else q["tan"]
-    zf = q["floor_top"]
-    r_base = q["r_base"]
-    r_top = r_base - Lc * tn
-    r_b = (d + g("core.tol") + g("collet.c_i")) / 2.0
-    wall_top = r_top - r_b
-    c = 2.5 if g("collet.chamfer_band_lo") < wall_top - g("collet.min_wall") < g("collet.chamfer_band_hi") else min(wall_top - g("collet.min_wall"), g("collet.chamfer_cap"))
-    c = max(0.5, min(c, 2.5))
-    seat, lw = g("collet.core_seat_height"), g("collet.core_seat_width")
-    pts = [(r_b - lw, zf), (r_base, zf), (r_top, zf + Lc), (r_b + c, zf + Lc), (r_b, zf + Lc - c), (r_b, zf + seat), (r_b - lw, zf + seat)]
-    body = L.revolve(pts)
+    wall_top = Dm["wall_top"]
+    body = step8_revolve(Dm)
     # torque key (fused): r_base - 1 to r_reg + key_slot_depth - 0.4, width collet_key_w, height 6
     kz = 6.0
     key = L.radial_box(q["collet_key_az"], r_base - 1.5, q["r_reg"] + g("receiver.key_slot_depth") - 0.4, q["collet_key_w"] / 2.0, zf, zf + kz)
@@ -529,7 +578,8 @@ def step8_collet(p, d, L_over=None, n_over=None, alpha_over=None):
         tools.append(L.radial_box(q["key_az"] + a, r_b - 1.0, r_base + 1.0, g("collet.rim_notch_width") / 2.0, zf + Lc - g("collet.rim_notch_depth"), zf + Lc + 1.0))
     sol = L.one_solid(L.cut(body, tools))
     rec = {"d": d, "length": Lc, "segments": nseg, "r_base": r_base, "r_top": r_top, "r_bore": r_b, "wall_top": wall_top,
-           "slit_length": Lc - lig - rh, "notches": idx, "key_az": q["collet_key_az"], "z0": zf}
+           "slit_length": Lc - lig - rh, "notches": idx, "key_az": q["collet_key_az"], "z0": zf,
+           "chamfer_c": c, "chamfer_rule": Dm["c_rule"], "top_wall": r_top - (r_b + c), "lip_radius": Dm["lip_r"], "chamfer_edge_z": zf + Lc - c}
     return sol, rec
 
 
