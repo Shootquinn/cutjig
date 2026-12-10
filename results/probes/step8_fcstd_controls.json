@@ -1,6 +1,6 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796852837.025086,
+ "run_started_epoch": 1796869810.536108,
  "freecad_version": "1.1.4",
  "cache": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp",
  "parts": {
@@ -24,10 +24,25 @@
       10.0,
       10.0
      ],
-     "found": true
+     "com": [
+      5.0,
+      5.0,
+      5.0
+     ],
+     "bbox_min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
     }
    },
-   "mtime": 1796852837.025086
+   "mtime": 1796869810.5204842,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_badlink.step",
+   "step_exists": false
   },
   "ctrl_bbox": {
    "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_bbox.FCStd",
@@ -40,6 +55,10 @@
       "PartDesign::AdditiveBox"
      ],
      "tip": "Box",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": null,
      "shape": true,
      "volume": 999.9999999999998,
      "valid": true,
@@ -52,10 +71,25 @@
       10.0,
       10.0
      ],
-     "found": true
+     "com": [
+      5.0,
+      5.0,
+      5.0
+     ],
+     "bbox_min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
     }
    },
-   "mtime": 1796852836.902267
+   "mtime": 1796869810.3955433,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_bbox.step",
+   "step_exists": false
   },
   "ctrl_link": {
    "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_link.FCStd",
@@ -70,6 +104,10 @@
       "PartDesign::AdditiveBox"
      ],
      "tip": "Box",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": null,
      "shape": true,
      "volume": 999.9999999999998,
      "valid": true,
@@ -82,10 +120,25 @@
       10.0,
       10.0
      ],
-     "found": true
+     "com": [
+      5.0,
+      5.0,
+      5.0
+     ],
+     "bbox_min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
     }
    },
-   "mtime": 1796852837.0019665
+   "mtime": 1796869810.5048597,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_link.step",
+   "step_exists": false
   },
   "ctrl_missing": {
    "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_missing.FCStd",
@@ -98,6 +151,10 @@
       "PartDesign::AdditiveBox"
      ],
      "tip": "Box",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": null,
      "shape": true,
      "volume": 999.9999999999998,
      "valid": true,
@@ -110,13 +167,31 @@
       10.0,
       10.0
      ],
-     "found": true
+     "com": [
+      5.0,
+      5.0,
+      5.0
+     ],
+     "bbox_min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
     },
     "c_absent": {
-     "found": false
+     "found": false,
+     "step": {
+      "found": false
+     }
     }
    },
-   "mtime": 1796852836.935284
+   "mtime": 1796869810.4424124,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_missing.step",
+   "step_exists": false
   },
   "ctrl_nofeat": {
    "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_nofeat.FCStd",
@@ -127,20 +202,1248 @@
      "n_features": 0,
      "feature_types": [],
      "tip": null,
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": null,
      "shape": false,
      "volume": null,
      "valid": false,
      "solids": 0,
      "bbox": null,
-     "found": true
+     "found": true,
+     "step": {
+      "found": false
+     }
     }
    },
-   "mtime": 1796852836.9519315
+   "mtime": 1796869810.457987,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_nofeat.step",
+   "step_exists": false
   },
   "ctrl_nofile": {
    "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_nofile.FCStd",
    "exists": false,
    "instances": {}
+  },
+  "ctrl_pf_hole": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_hole.FCStd",
+   "exists": true,
+   "instances": {
+    "ctrl_pf_hole": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket"
+     ],
+     "tip": "Notch",
+     "features": [
+      {
+       "name": "Pad",
+       "type": "Pad",
+       "sketch": "Plate",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 15000.0,
+       "changed_volume": 15000.0,
+       "along_min": 0.0,
+       "along_max": 10.0
+      },
+      {
+       "name": "Notch",
+       "type": "Pocket",
+       "sketch": "NotchSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        10.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -144.0,
+       "changed_volume": 144.0,
+       "along_min": 0.0,
+       "along_max": 4.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "Plate",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 4
+      },
+      {
+       "name": "NotchSketch",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 4
+      }
+     ],
+     "params_sha": null,
+     "shape": true,
+     "volume": 14856.0,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -20.0,
+      -15.0,
+      0.0,
+      30.0,
+      15.0,
+      10.0
+     ],
+     "com": [
+      4.786752827140549,
+      -4.900178121224782e-16,
+      4.97092084006462
+     ],
+     "bbox_min": [
+      -20.0,
+      -15.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "volume": 14659.650459150638,
+      "com": [
+       4.8508660010792735,
+       -2.459997492448023e-16,
+       4.970531357401475
+      ],
+      "bbox_min": [
+       -20.0,
+       -15.0,
+       0.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 14659.650459150638,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 196.34954084936206,
+       "ratio": 0.01339387602702352
+      }
+     }
+    }
+   },
+   "mtime": 1796869809.1088152,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_hole.step",
+   "step_exists": true
+  },
+  "ctrl_pf_notch": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_notch.FCStd",
+   "exists": true,
+   "instances": {
+    "ctrl_pf_notch": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Hole"
+     ],
+     "tip": "Hole",
+     "features": [
+      {
+       "name": "Pad",
+       "type": "Pad",
+       "sketch": "Plate",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 15000.0,
+       "changed_volume": 15000.0,
+       "along_min": 0.0,
+       "along_max": 10.0
+      },
+      {
+       "name": "Notch",
+       "type": "Pocket",
+       "sketch": "NotchSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        10.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -144.0,
+       "changed_volume": 144.0,
+       "along_min": 0.0,
+       "along_max": 4.0
+      },
+      {
+       "name": "Hole",
+       "type": "Hole",
+       "sketch": "HoleSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        10.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -196.34954084936362,
+       "changed_volume": 196.34954084936206,
+       "along_min": -0.0,
+       "along_max": 10.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "Plate",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 4
+      },
+      {
+       "name": "NotchSketch",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 4
+      },
+      {
+       "name": "HoleSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 1
+      }
+     ],
+     "params_sha": null,
+     "shape": true,
+     "volume": 14659.650459150636,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -20.0,
+      -15.0,
+      0.0,
+      30.0,
+      15.0,
+      10.0
+     ],
+     "com": [
+      5.283072759190961,
+      -4.946186776058834e-16,
+      4.970531357401477
+     ],
+     "bbox_min": [
+      -20.0,
+      -15.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "volume": 14659.650459150638,
+      "com": [
+       4.8508660010792735,
+       -2.459997492448023e-16,
+       4.970531357401475
+      ],
+      "bbox_min": [
+       -20.0,
+       -15.0,
+       0.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 14515.650459150638,
+       "step_minus_fcstd": 144.0,
+       "fcstd_minus_step": 144.0,
+       "ratio": 0.019645761732349405
+      }
+     }
+    }
+   },
+   "mtime": 1796869808.732902,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_notch.step",
+   "step_exists": true
+  },
+  "ctrl_pf_pzero": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_pzero.FCStd",
+   "exists": true,
+   "instances": {
+    "ctrl_pf_pzero": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "Pad",
+     "features": [
+      {
+       "name": "Pad",
+       "type": "Pad",
+       "sketch": "Plate",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 15000.0,
+       "changed_volume": 15000.0,
+       "along_min": 0.0,
+       "along_max": 10.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "Plate",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 4
+      }
+     ],
+     "params_sha": null,
+     "shape": true,
+     "volume": 15000.0,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -20.0,
+      -15.0,
+      0.0,
+      30.0,
+      15.0,
+      10.0
+     ],
+     "com": [
+      5.0,
+      -1.1968204205459188e-16,
+      5.0
+     ],
+     "bbox_min": [
+      -20.0,
+      -15.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "volume": 15000.0,
+      "com": [
+       5.0,
+       -1.1968204205459188e-16,
+       5.0
+      ],
+      "bbox_min": [
+       -20.0,
+       -15.0,
+       0.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 15000.0,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796869807.8217046,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_pzero.step",
+   "step_exists": true
+  },
+  "ctrl_pf_rev": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_rev.FCStd",
+   "exists": true,
+   "instances": {
+    "ctrl_pf_rev": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "Pad",
+     "features": [
+      {
+       "name": "Pad",
+       "type": "Pad",
+       "sketch": "Plate",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": true,
+       "midplane": false,
+       "half_space_ok": false,
+       "dv_sign_ok": true,
+       "dv": 15000.0,
+       "changed_volume": 15000.0,
+       "along_min": -10.0,
+       "along_max": 0.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "Plate",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 4
+      }
+     ],
+     "params_sha": null,
+     "shape": true,
+     "volume": 15000.0,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -20.0,
+      -15.0,
+      -10.0,
+      30.0,
+      15.0,
+      0.0
+     ],
+     "com": [
+      5.0,
+      -1.1968204205459188e-16,
+      -5.0
+     ],
+     "bbox_min": [
+      -20.0,
+      -15.0,
+      -10.0
+     ],
+     "found": true,
+     "step": {
+      "volume": 15000.0,
+      "com": [
+       5.0,
+       -1.1968204205459188e-16,
+       5.0
+      ],
+      "bbox_min": [
+       -20.0,
+       -15.0,
+       0.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 0.0,
+       "step_minus_fcstd": 15000.0,
+       "fcstd_minus_step": 15000.0,
+       "ratio": 2.0
+      }
+     }
+    }
+   },
+   "mtime": 1796869807.9771771,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_rev.step",
+   "step_exists": true
+  },
+  "ctrl_pf_rev_axis": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_rev_axis.FCStd",
+   "exists": true,
+   "instances": {
+    "ctrl_pf_rev_axis": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Revolution"
+     ],
+     "tip": "Screw",
+     "features": [],
+     "revolutions": [
+      {
+       "name": "Screw",
+       "axis_object": "Half",
+       "axis_subs": [
+        "Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "Half",
+       "dof": 20,
+       "geometry": 5,
+       "constraints": 0
+      }
+     ],
+     "params_sha": null,
+     "shape": true,
+     "volume": 282.74333882308133,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      2.0,
+      -3.0,
+      -6.6e-16,
+      8.0,
+      3.000000000000002,
+      10.0
+     ],
+     "com": [
+      5.000000000000001,
+      1.099140069084194e-15,
+      5.000000000000001
+     ],
+     "bbox_min": [
+      2.0,
+      -3.0,
+      -6.6e-16
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796869810.2409217,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_rev_axis.step",
+   "step_exists": false
+  },
+  "ctrl_pf_rev_vaxis": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_rev_vaxis.FCStd",
+   "exists": true,
+   "instances": {
+    "ctrl_pf_rev_vaxis": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Revolution"
+     ],
+     "tip": "Screw",
+     "features": [],
+     "revolutions": [
+      {
+       "name": "Screw",
+       "axis_object": "Half",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "Half",
+       "dof": 16,
+       "geometry": 4,
+       "constraints": 0
+      }
+     ],
+     "params_sha": null,
+     "shape": true,
+     "volume": 282.74333882308133,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -3.0,
+      -3.0,
+      -6.6e-16,
+      3.0,
+      3.000000000000002,
+      10.0
+     ],
+     "com": [
+      -5.026061718855929e-17,
+      1.1391350825581039e-15,
+      5.000000000000001
+     ],
+     "bbox_min": [
+      -3.0,
+      -3.0,
+      -6.6e-16
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796869810.303481,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_rev_vaxis.step",
+   "step_exists": false
+  },
+  "ctrl_pf_rot": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_rot.FCStd",
+   "exists": true,
+   "instances": {
+    "ctrl_pf_rot": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Hole"
+     ],
+     "tip": "Hole",
+     "features": [
+      {
+       "name": "Pad",
+       "type": "Pad",
+       "sketch": "Plate",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 15000.0,
+       "changed_volume": 15000.0,
+       "along_min": 0.0,
+       "along_max": 10.0
+      },
+      {
+       "name": "Notch",
+       "type": "Pocket",
+       "sketch": "NotchSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        10.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -144.0,
+       "changed_volume": 144.0,
+       "along_min": 0.0,
+       "along_max": 4.0
+      },
+      {
+       "name": "Hole",
+       "type": "Hole",
+       "sketch": "HoleSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        10.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -196.3495408493618,
+       "changed_volume": 196.34954084936206,
+       "along_min": -0.0,
+       "along_max": 10.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "Plate",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 4
+      },
+      {
+       "name": "NotchSketch",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 4
+      },
+      {
+       "name": "HoleSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 1
+      }
+     ],
+     "params_sha": null,
+     "shape": true,
+     "volume": 14659.650459150638,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -30.000000000000004,
+      -15.000000000000002,
+      0.0,
+      20.000000000000004,
+      15.000000000000004,
+      10.0
+     ],
+     "com": [
+      -4.8508660010792735,
+      2.5080282047080125e-16,
+      4.970531357401475
+     ],
+     "bbox_min": [
+      -30.0,
+      -15.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "volume": 14659.650459150638,
+      "com": [
+       4.8508660010792735,
+       -2.459997492448023e-16,
+       4.970531357401475
+      ],
+      "bbox_min": [
+       -20.0,
+       -15.0,
+       0.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 11803.650459150638,
+       "step_minus_fcstd": 2856.0,
+       "fcstd_minus_step": 2856.0,
+       "ratio": 0.38964094102492985
+      }
+     }
+    }
+   },
+   "mtime": 1796869808.3004901,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_rot.step",
+   "step_exists": true
+  },
+  "ctrl_pf_shift": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_shift.FCStd",
+   "exists": true,
+   "instances": {
+    "ctrl_pf_shift": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Hole"
+     ],
+     "tip": "Hole",
+     "features": [
+      {
+       "name": "Pad",
+       "type": "Pad",
+       "sketch": "Plate",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        0.5
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 15000.0,
+       "changed_volume": 15000.0,
+       "along_min": 0.0,
+       "along_max": 10.0
+      },
+      {
+       "name": "Notch",
+       "type": "Pocket",
+       "sketch": "NotchSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        10.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -144.0,
+       "changed_volume": 144.0,
+       "along_min": 0.0,
+       "along_max": 4.0
+      },
+      {
+       "name": "Hole",
+       "type": "Hole",
+       "sketch": "HoleSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        10.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -186.53206380689335,
+       "changed_volume": 186.53206380689397,
+       "along_min": -0.0,
+       "along_max": 9.5
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "Plate",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 4
+      },
+      {
+       "name": "NotchSketch",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 4
+      },
+      {
+       "name": "HoleSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 1
+      }
+     ],
+     "params_sha": null,
+     "shape": true,
+     "volume": 14669.467936193107,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -20.0,
+      -15.0,
+      0.5,
+      30.0,
+      15.0,
+      10.5
+     ],
+     "com": [
+      4.847619580295043,
+      -2.0903572224786072e-18,
+      5.478638149289987
+     ],
+     "bbox_min": [
+      -20.0,
+      -15.0,
+      0.5
+     ],
+     "found": true,
+     "step": {
+      "volume": 14659.650459150638,
+      "com": [
+       4.8508660010792735,
+       -2.459997492448023e-16,
+       4.970531357401475
+      ],
+      "bbox_min": [
+       -20.0,
+       -15.0,
+       0.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 13919.467936193107,
+       "step_minus_fcstd": 740.1825229575319,
+       "fcstd_minus_step": 750.0,
+       "ratio": 0.10165198188796865
+      }
+     }
+    }
+   },
+   "mtime": 1796869809.5373857,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_shift.step",
+   "step_exists": true
+  },
+  "ctrl_pf_zero": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_zero.FCStd",
+   "exists": true,
+   "instances": {
+    "ctrl_pf_zero": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Hole"
+     ],
+     "tip": "Hole",
+     "features": [
+      {
+       "name": "Pad",
+       "type": "Pad",
+       "sketch": "Plate",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 15000.0,
+       "changed_volume": 15000.0,
+       "along_min": 0.0,
+       "along_max": 10.0
+      },
+      {
+       "name": "Notch",
+       "type": "Pocket",
+       "sketch": "NotchSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        10.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -144.0,
+       "changed_volume": 144.0,
+       "along_min": 0.0,
+       "along_max": 4.0
+      },
+      {
+       "name": "Hole",
+       "type": "Hole",
+       "sketch": "HoleSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        10.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -196.3495408493618,
+       "changed_volume": 196.34954084936206,
+       "along_min": -0.0,
+       "along_max": 10.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "Plate",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 4
+      },
+      {
+       "name": "NotchSketch",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 4
+      },
+      {
+       "name": "HoleSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 1
+      }
+     ],
+     "params_sha": null,
+     "shape": true,
+     "volume": 14659.650459150638,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -20.0,
+      -15.0,
+      0.0,
+      30.0,
+      15.0,
+      10.0
+     ],
+     "com": [
+      4.8508660010792735,
+      -2.5080282047080125e-16,
+      4.970531357401475
+     ],
+     "bbox_min": [
+      -20.0,
+      -15.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "volume": 14659.650459150638,
+      "com": [
+       4.8508660010792735,
+       -2.459997492448023e-16,
+       4.970531357401475
+      ],
+      "bbox_min": [
+       -20.0,
+       -15.0,
+       0.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 14659.650459150638,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796869807.4512875,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_zero.step",
+   "step_exists": true
   },
   "ctrl_solids": {
    "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_solids.FCStd",
@@ -153,6 +1456,10 @@
       "PartDesign::AdditiveBox"
      ],
      "tip": "Box",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": null,
      "shape": true,
      "volume": 999.9999999999998,
      "valid": true,
@@ -165,10 +1472,25 @@
       10.0,
       10.0
      ],
-     "found": true
+     "com": [
+      5.0,
+      5.0,
+      5.0
+     ],
+     "bbox_min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
     }
    },
-   "mtime": 1796852836.968593
+   "mtime": 1796869810.4736114,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_solids.step",
+   "step_exists": false
   },
   "ctrl_type": {
    "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_type.FCStd",
@@ -188,10 +1510,25 @@
       10.0,
       10.0
      ],
-     "found": true
+     "com": [
+      5.0,
+      5.0,
+      5.0
+     ],
+     "bbox_min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
     }
    },
-   "mtime": 1796852836.9185884
+   "mtime": 1796869810.4111135,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_type.step",
+   "step_exists": false
   },
   "ctrl_vol": {
    "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_vol.FCStd",
@@ -204,6 +1541,10 @@
       "PartDesign::AdditiveBox"
      ],
      "tip": "Box",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": null,
      "shape": true,
      "volume": 999.9999999999998,
      "valid": true,
@@ -216,10 +1557,25 @@
       10.0,
       10.0
      ],
-     "found": true
+     "com": [
+      5.0,
+      5.0,
+      5.0
+     ],
+     "bbox_min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
     }
    },
-   "mtime": 1796852836.8852832
+   "mtime": 1796869810.3799245,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_vol.step",
+   "step_exists": false
   },
   "ctrl_zero": {
    "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_zero.FCStd",
@@ -232,6 +1588,10 @@
       "PartDesign::AdditiveBox"
      ],
      "tip": "Box",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": null,
      "shape": true,
      "volume": 999.9999999999998,
      "valid": true,
@@ -244,10 +1604,382 @@
       10.0,
       10.0
      ],
-     "found": true
+     "com": [
+      5.0,
+      5.0,
+      5.0
+     ],
+     "bbox_min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
     }
    },
-   "mtime": 1796852836.851925
+   "mtime": 1796869810.3486087,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_zero.step",
+   "step_exists": false
+  },
+  "preflight_controls": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\preflight_controls.FCStd",
+   "exists": false,
+   "instances": {}
+  },
+  "sha_cancel": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\sha_cancel.FCStd",
+   "exists": true,
+   "instances": {
+    "sha_cancel": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "Pad",
+     "features": [
+      {
+       "name": "Pad",
+       "type": "Pad",
+       "sketch": "Plate",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 15450.0,
+       "changed_volume": 15450.0,
+       "along_min": 0.0,
+       "along_max": 10.3
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "Plate",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 4
+      }
+     ],
+     "params_sha": "1966ee7a8b36bb9bdbb7a6b24b2e3c1a6e3a316d24528b79155c9a22e1630f2e",
+     "shape": true,
+     "volume": 15450.0,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -20.0,
+      -15.0,
+      0.0,
+      30.0,
+      15.0,
+      10.3
+     ],
+     "com": [
+      5.0,
+      -1.0133210344175821e-16,
+      5.150000000000001
+     ],
+     "bbox_min": [
+      -20.0,
+      -15.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796869810.1095867,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\sha_cancel.step",
+   "step_exists": false
+  },
+  "sha_fcstd": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\sha_fcstd.FCStd",
+   "exists": true,
+   "instances": {
+    "sha_fcstd": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "Pad",
+     "features": [
+      {
+       "name": "Pad",
+       "type": "Pad",
+       "sketch": "Plate",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        0.5
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 15000.0,
+       "changed_volume": 15000.0,
+       "along_min": 0.0,
+       "along_max": 10.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "Plate",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 4
+      }
+     ],
+     "params_sha": "1966ee7a8b36bb9bdbb7a6b24b2e3c1a6e3a316d24528b79155c9a22e1630f2e",
+     "shape": true,
+     "volume": 15000.0,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -20.0,
+      -15.0,
+      0.5,
+      30.0,
+      15.0,
+      10.5
+     ],
+     "com": [
+      5.0,
+      -1.1968204205459188e-16,
+      5.5
+     ],
+     "bbox_min": [
+      -20.0,
+      -15.0,
+      0.5
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796869809.972064,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\sha_fcstd.step",
+   "step_exists": false
+  },
+  "sha_ok": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\sha_ok.FCStd",
+   "exists": true,
+   "instances": {
+    "sha_ok": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "Pad",
+     "features": [
+      {
+       "name": "Pad",
+       "type": "Pad",
+       "sketch": "Plate",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 15000.0,
+       "changed_volume": 15000.0,
+       "along_min": 0.0,
+       "along_max": 10.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "Plate",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 4
+      }
+     ],
+     "params_sha": "1966ee7a8b36bb9bdbb7a6b24b2e3c1a6e3a316d24528b79155c9a22e1630f2e",
+     "shape": true,
+     "volume": 15000.0,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -20.0,
+      -15.0,
+      0.0,
+      30.0,
+      15.0,
+      10.0
+     ],
+     "com": [
+      5.0,
+      -1.1968204205459188e-16,
+      5.0
+     ],
+     "bbox_min": [
+      -20.0,
+      -15.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796869809.742513,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\sha_ok.step",
+   "step_exists": false
+  },
+  "sha_params": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\sha_params.FCStd",
+   "exists": true,
+   "instances": {
+    "sha_params": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "Pad",
+     "features": [
+      {
+       "name": "Pad",
+       "type": "Pad",
+       "sketch": "Plate",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 15000.0,
+       "changed_volume": 15000.0,
+       "along_min": 0.0,
+       "along_max": 10.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "Plate",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 4
+      }
+     ],
+     "params_sha": "1966ee7a8b36bb9bdbb7a6b24b2e3c1a6e3a316d24528b79155c9a22e1630f2e",
+     "shape": true,
+     "volume": 15000.0,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -20.0,
+      -15.0,
+      0.0,
+      30.0,
+      15.0,
+      10.0
+     ],
+     "com": [
+      5.0,
+      -1.1968204205459188e-16,
+      5.0
+     ],
+     "bbox_min": [
+      -20.0,
+      -15.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796869809.8599143,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\sha_params.step",
+   "step_exists": false
   }
  }
 }

@@ -7,7 +7,12 @@ Pattern (reasons in research/sean/cr_scratch/step8.75_engineer_pilot.md):
     AttachmentOffset (support = an Origin plane of the Body). The Body Shape is in the jig frame, as the STEP is.
   * Feature tree: Sketch (coincident + named DistanceX/DistanceY/Diameter constraints) -> Pad / Revolution / Pocket / Hole. OCCT tool shapes through
     PartDesign::Boolean (tool()) only where a sketch feature cannot express the geometry.
-  * preflight_check (common.py) runs before any existing FCStd is rebuilt; a divergence stops the script with the report (STEP8_PD_REBUILD=1 authorizes).
+  * preflight_check (common.py) runs before any existing FCStd is rebuilt: volume 1e-5, bbox extents and minimum corner 1e-3 mm, centre of mass 1e-3 mm,
+    symmetric difference with the reference solid 1e-5, exact feature names, and the stored build record (ParamsSlice, ParamsSha256, RefVolume, RefCog, RefMin on the Body)
+    against the current params. A divergence stops the script with the report and its cause (params changed / FCStd edited / both); STEP8_PD_REBUILD=1 authorizes.
+  * Feature direction (Step 8.75.8c): pad, pocket and hole take no `reverse`; Reversed and Midplane are False and the invariant (changed solid on the nominal
+    side of the sketch plane, dV of the nominal sign) is checked at build time. Revolutions use V_Axis (fixed name): a sketch is offset so the screw axis is its V_Axis.
+  * 30-6060 sections (from_face) are frozen catalogue profiles: one Block constraint per edge; Pad Bar.Length and the sketch AttachmentOffset are the edit handles.
 
 A part script, in outline:
     pb = pd.PartBuild("washer", {"washer": ["Ring", "TabNotch"]})       # feature labels expected per instance (preflight and end check)
@@ -17,7 +22,9 @@ A part script, in outline:
     ...
     pb.save()                                                          # recompute, check, saveAs, sentinel STEP8_PD_OK
     run via pd.run(main) as the last line of the script."""
+import hashlib
 import importlib.util
+import json
 import math
 import os
 import pathlib
@@ -31,6 +38,35 @@ if HERE not in sys.path:
 import common  # noqa: E402
 import step8lib as L  # noqa: E402
 
+# ---- params slice read by the build (ParamsSlice / ParamsSha256 on each Body). Every common.get (L.G, profile primitives) records key and value.
+_READ = {}
+_get_orig = common.get
+
+
+def _get_recorded(params, key):
+    v = _get_orig(params, key)
+    _READ[key] = json.loads(json.dumps(v, default=str))
+    return v
+
+
+common.get = _get_recorded
+
+
+def params_slice():
+    """{key: value} of every params key read since this module was imported, JSON-normalised."""
+    return dict(sorted(_READ.items()))
+
+
+_NOW = []
+
+
+def params_now(key):
+    """Current value of a params key from the layered params, loaded once (preflight: compare with the stored slice)."""
+    if not _NOW:
+        _NOW.append(L.params())
+    return _get_orig(_NOW[0], key)
+
+
 PART_DIR = pathlib.Path(os.environ["STEP8_PD_DIR"]) if os.environ.get("STEP8_PD_DIR") else common.ROOT / "parts_cache" / "step8"
 SENTINEL = "STEP8_PD_OK"
 REBUILD = os.environ.get("STEP8_PD_REBUILD") == "1"
@@ -43,6 +79,11 @@ def load_module(name):
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     return m
+
+
+def _App():
+    import FreeCAD as App
+    return App
 
 
 def V(x=0.0, y=0.0, z=0.0):
@@ -72,6 +113,51 @@ def section_face(p):
     return [f for f in sol.Faces if abs(f.BoundBox.ZMax) < 1e-6][0]
 
 
+DIRECTIONAL = ("PartDesign::Pad", "PartDesign::Pocket", "PartDesign::Hole")
+HS_TOL = 1e-6
+
+
+def _baked(sh):
+    c = sh.copy()
+    m = c.Placement.toMatrix()
+    c.Placement = _App().Placement()
+    c.transformShape(m)
+    return c.Solids[0] if len(c.Solids) == 1 else c     # a one-solid Compound has no CenterOfMass
+
+
+def direction_problems(f):
+    """Feature direction invariant (Topologist finding 3). n = global sketch normal, o = sketch origin; nominal direction d = +n (Pad), -n (Pocket, Hole).
+    The changed solid (Pad: feature minus base, first Pad: the feature; Pocket, Hole: base minus feature) lies on the d side of the sketch plane
+    (min over its vertices of (v - o).d >= 0) and dV has the sign of the feature (+ Pad, - Pocket and Hole). Reversed and Midplane must be False.
+    Returns the list of problems (empty = ok)."""
+    kind = f.TypeId.split("::")[-1]
+    sk = f.Profile[0] if isinstance(f.Profile, (list, tuple)) else f.Profile
+    gp = sk.getGlobalPlacement()
+    n = gp.Rotation.multVec(V(0, 0, 1))
+    o = gp.Base
+    sg = 1.0 if kind == "Pad" else -1.0
+    d = V(n.x * sg, n.y * sg, n.z * sg)
+    out = []
+    if f.Reversed:
+        out.append("Reversed is set")
+    if (f.SideType != "One side") if "SideType" in f.PropertiesList else getattr(f, "Midplane", False):
+        out.append("Midplane / symmetric side type is set")
+    fs = _baked(f.Shape)
+    base = _baked(f.BaseFeature.Shape) if getattr(f, "BaseFeature", None) is not None and not f.BaseFeature.Shape.isNull() else None
+    if kind == "Pad":
+        ch = fs.cut(base) if base is not None else fs
+        dv = fs.Volume - (base.Volume if base is not None else 0.0)
+    else:
+        ch = base.cut(fs)
+        dv = fs.Volume - base.Volume
+    vs = [(v.Point - o).dot(d) for v in ch.Vertexes]
+    if not vs or min(vs) < -HS_TOL:
+        out.append(f"changed solid is not on the nominal side of the sketch plane (min {min(vs) if vs else None})")
+    if (dv <= 0) if kind == "Pad" else (dv >= 0):
+        out.append(f"dV {dv:.6g} has the wrong sign")
+    return out
+
+
 class PreflightStop(RuntimeError):
     pass
 
@@ -87,20 +173,22 @@ class PartBuild:
         self.t0 = time.time()
         self.doc = None
         self.bodies = {}
+        self.refs = {}
 
     # ------------------------------------------------------------------ pre-flight (LLM-PLM 5.2.1)
     def preflight(self, refs):
-        """refs: {instance id: reference OCCT solid} built from the same params by the step8lib module. No FCStd yet: nothing to check.
-        FCStd present: every Body is compared with its reference (volume 0.1 %, bbox extents 0.1 %, feature list); any divergence stops the build."""
+        """refs: {instance id: reference OCCT solid} built from the same params by the step8lib module (jig frame). Kept for the end-of-build check and the
+        Ref* properties. No FCStd yet: nothing to check. FCStd present: every Body is compared with its reference (volume 1e-5, bbox extents and minimum corner
+        1e-3 mm, centre of mass 1e-3 mm, symmetric difference 1e-5, exact feature names) and with the stored build record (params changed / FCStd edited);
+        any divergence stops the build."""
+        self.refs = dict(refs)
         if not self.path.is_file():
             print(f"PREFLIGHT {self.part}: no FCStd at {self.path}, build from params", flush=True)
             return
         for iid, ref in refs.items():
-            bb = ref.optimalBoundingBox(True, False)
             try:
-                rep = common.preflight_check(self.path, expected_volume=ref.Volume, expected_features=self.features[iid],
-                                             expected_bbox=(bb.XLength, bb.YLength, bb.ZLength), body=iid)
-                print(f"PREFLIGHT {self.part}/{iid}: match (volume {rep['volume']:.3f}, {len(rep['features'])} features)", flush=True)
+                rep = common.preflight_check(self.path, expected_features=self.features[iid], body=iid, expected_shape=ref, params_lookup=params_now)
+                print(f"PREFLIGHT {self.part}/{iid}: match (volume {rep['volume']:.3f}, xor {rep.get('xor_ratio', 0.0):.2e}, {len(rep['features'])} features, params {rep['params_sha'][:12]})", flush=True)
             except common.PreflightDivergence as e:
                 if REBUILD:
                     print(f"PREFLIGHT {self.part}/{iid}: DIVERGED {e.report['divergences']}; STEP8_PD_REBUILD=1 authorizes the overwrite of {self.path}", flush=True)
@@ -134,10 +222,13 @@ class PartBuild:
         return sk
 
     # ------------------------------------------------------------------ sketch geometry with constraints
-    def _pin(self, sk, g, pos, x, y, nx, ny):
-        """Fix a sketch point: DistanceX / DistanceY from the origin, named; a coordinate of 0 is PointOnObject on the axis."""
+    def _pin(self, sk, g, pos, x, y, nx, ny, free=()):
+        """Fix a sketch point: DistanceX / DistanceY from the origin, named; a coordinate of 0 is PointOnObject on the axis.
+        A name in `free` is left unpinned (another constraint, e.g. an Angle, fixes that coordinate)."""
         import Sketcher
         for val, kind, name, axis in ((x, "DistanceX", nx, -2), (y, "DistanceY", ny, -1)):
+            if name in free:
+                continue
             if abs(val) < 1e-9:
                 sk.addConstraint(Sketcher.Constraint("PointOnObject", g, pos, axis))
                 continue
@@ -148,8 +239,9 @@ class PartBuild:
             if name:
                 sk.renameConstraint(i, name)
 
-    def poly(self, sk, pts, prefix, axes=("x", "y"), construction=False):
-        """Closed polygon: lines, coincident joints, every vertex pinned by named constraints <prefix><i>_<axis> (names are the edit handles)."""
+    def poly(self, sk, pts, prefix, axes=("x", "y"), construction=False, free=()):
+        """Closed polygon: lines, coincident joints, every vertex pinned by named constraints <prefix><i>_<axis> (names are the edit handles);
+        names listed in `free` are not pinned (the caller adds the constraint that fixes them)."""
         import Part
         import Sketcher
         n = len(pts)
@@ -157,8 +249,15 @@ class PartBuild:
         for i in range(n):
             sk.addConstraint(Sketcher.Constraint("Coincident", ids[i], 2, ids[(i + 1) % n], 1))
         for i, (x, y) in enumerate(pts):
-            self._pin(sk, ids[i], 1, x, y, f"{prefix}{i}_{axes[0]}", f"{prefix}{i}_{axes[1]}")
+            self._pin(sk, ids[i], 1, x, y, f"{prefix}{i}_{axes[0]}", f"{prefix}{i}_{axes[1]}", free)
         return ids
+
+    def angle_to_axis(self, sk, geo, pos, deg, name, axis=-2):
+        """Named Angle constraint between a sketch axis (-2 = V axis, -1 = H axis) and the line `geo` at its point `pos` (1 start, 2 end), signed like Sketcher."""
+        import Sketcher
+        i = sk.addConstraint(Sketcher.Constraint("Angle", axis, 1, geo, pos, math.radians(deg)))
+        sk.renameConstraint(i, name)
+        return i
 
     def axis_line(self, sk, p0, p1, prefix):
         """Construction line (revolution axis, Axis0 of the sketch): endpoints pinned like poly()."""
@@ -178,43 +277,37 @@ class PartBuild:
         self._pin(sk, g, 3, cx, cy, name + "_x", name + "_y")
         return g
 
-    def from_face(self, sk, face, tol=1e-5):
-        """Transcribe a planar face in the XY plane (outer wire and holes) into sketch lines and arcs, joined by coincident constraints.
-        Used for the 30-6060 section (build_profile). Constraints: coincident only (the section is a transcription, not a dimensioned drawing)."""
+    def from_face(self, sk, face, note=None):
+        """Transcribe a planar face in the XY plane (outer wire and holes) into sketch lines, arcs and circles, one Block constraint per edge, no Coincident
+        constraints (DoF 0). Used for the 30-6060 section (build_profile): a frozen catalogue profile; Pad Bar.Length and the sketch AttachmentOffset are the edit
+        handles. Geometry and constraints go in as lists (one solver pass each). Returns (edges, blocks)."""
         import Part
         import Sketcher
-        ends = {}
-        n = 0
+        geo = []
         for w in face.Wires:
             for e in w.Edges:
                 c = e.Curve
                 a, b = e.valueAt(e.FirstParameter), e.valueAt(e.LastParameter)
                 if type(c).__name__ == "Line":
-                    g = sk.addGeometry(Part.LineSegment(V(a.x, a.y, 0), V(b.x, b.y, 0)), False)
-                    s, t = a, b
+                    geo.append(Part.LineSegment(V(a.x, a.y, 0), V(b.x, b.y, 0)))
                 elif type(c).__name__ == "Circle":
                     ctr = c.Center
                     if e.isClosed():
-                        sk.addGeometry(Part.Circle(V(ctr.x, ctr.y, 0), V(0, 0, 1), c.Radius), False)
-                        n += 1
+                        geo.append(Part.Circle(V(ctr.x, ctr.y, 0), V(0, 0, 1), c.Radius))
                         continue
                     s, t = (a, b) if c.Axis.z > 0 else (b, a)                  # counter-clockwise from s to t
                     a0 = math.atan2(s.y - ctr.y, s.x - ctr.x)
                     a1 = math.atan2(t.y - ctr.y, t.x - ctr.x)
                     if a1 <= a0:
                         a1 += 2 * math.pi
-                    g = sk.addGeometry(Part.ArcOfCircle(Part.Circle(V(ctr.x, ctr.y, 0), V(0, 0, 1), c.Radius), a0, a1), False)
+                    geo.append(Part.ArcOfCircle(Part.Circle(V(ctr.x, ctr.y, 0), V(0, 0, 1), c.Radius), a0, a1))
                 else:
                     raise RuntimeError("from_face: unsupported edge curve " + type(c).__name__)
-                n += 1
-                for pos, pt in ((1, s), (2, t)):
-                    ends.setdefault((round(pt.x / tol), round(pt.y / tol)), []).append((g, pos))
-        joined = 0
-        for k, lst in ends.items():
-            for (g1, p1), (g2, p2) in zip(lst, lst[1:]):
-                sk.addConstraint(Sketcher.Constraint("Coincident", g1, p1, g2, p2))
-                joined += 1
-        return n, joined
+        ids = sk.addGeometry(geo, False)
+        sk.addConstraint([Sketcher.Constraint("Block", i) for i in ids])
+        txt = note or f"Frozen catalogue profile ({len(ids)} edges, one Block each, DoF 0). Edit handles: Pad Bar.Length and the sketch AttachmentOffset."
+        sk.Label2 = txt
+        return len(ids), len(ids)
 
     # ------------------------------------------------------------------ features
     def _feat(self, body, typ, label, sk):
@@ -226,16 +319,20 @@ class PartBuild:
         self.doc.recompute()
         if "Invalid" in f.State or f.Shape.isNull():
             raise RuntimeError(f"feature {f.Label} ({f.TypeId}) failed: {f.getStatusString()}")
+        if f.TypeId in DIRECTIONAL:
+            bad = direction_problems(f)
+            if bad:
+                raise RuntimeError(f"feature {f.Label} ({f.TypeId}) direction invariant: " + "; ".join(bad))
         return f
 
-    def pad(self, body, sk, length, label, reverse=False):
+    def pad(self, body, sk, length, label):
         f = self._feat(body, "PartDesign::Pad", label, sk)
-        f.Type, f.Length, f.Reversed, f.Refine = 0, length, reverse, True
+        f.Type, f.Length, f.Reversed, f.Refine = 0, length, False, True      # SideType stays 'One side' (Midplane is deprecated)
         return self._done(f)
 
-    def pocket(self, body, sk, length, label, reverse=False):
+    def pocket(self, body, sk, length, label):
         f = self._feat(body, "PartDesign::Pocket", label, sk)
-        f.Type, f.Length, f.Reversed, f.Refine = 0, length, reverse, True
+        f.Type, f.Length, f.Reversed, f.Refine = 0, length, False, True      # SideType stays 'One side' (Midplane is deprecated)
         return self._done(f)
 
     def revolve(self, body, sk, label, axis=("V_Axis",)):
@@ -248,6 +345,7 @@ class PartBuild:
         """Hole at every circle centre of sk. depth None = through all; cbore = (diameter, depth) counterbore from the sketch plane."""
         f = self._feat(body, "PartDesign::Hole", label, sk)
         f.Threaded = False
+        f.Reversed = False
         f.Diameter = dia
         f.DrillPoint = "Flat"
         if depth is None:
@@ -272,9 +370,13 @@ class PartBuild:
 
     # ------------------------------------------------------------------ end of part
     def save(self):
+        """Recompute, check each Body (feature list, validity, one solid, equality with the reference solid), store the build record on the Body
+        (ParamsSlice, ParamsSha256, RefVolume, RefCog, RefMin), saveAs, reload and check every Revolution axis token, print the sentinel."""
         doc = self._doc()
         doc.recompute()
         out = []
+        sl = json.dumps(params_slice(), sort_keys=True)
+        sha = hashlib.sha256(sl.encode()).hexdigest()
         for iid, b in self.bodies.items():
             feats = [o.Label for o in b.Group if o.isDerivedFrom("PartDesign::Feature")]
             want = self.features[iid]
@@ -283,11 +385,42 @@ class PartBuild:
             sh = b.Shape
             if b.Tip is None or sh.isNull() or not sh.isValid() or len(sh.Solids) != 1:
                 raise RuntimeError(f"{iid}: Tip {b.Tip}, valid {sh.isValid() if not sh.isNull() else None}, solids {len(sh.Solids)}")
+            mine = _baked(sh)
+            ref = _baked(self.refs[iid]) if iid in self.refs else mine
+            if iid in self.refs:
+                c1, c2 = ref.cut(mine).Volume, mine.cut(ref).Volume
+                bbm, bbr = mine.optimalBoundingBox(True, False), ref.optimalBoundingBox(True, False)
+                dcom = mine.CenterOfMass.distanceToPoint(ref.CenterOfMass)
+                dmin = max(abs(bbm.XMin - bbr.XMin), abs(bbm.YMin - bbr.YMin), abs(bbm.ZMin - bbr.ZMin))
+                if (c1 + c2) / ref.Volume > 1e-5 or dcom > 1e-3 or dmin > 1e-3:
+                    raise RuntimeError(f"{iid}: Body differs from its reference solid (xor {(c1 + c2) / ref.Volume:.3e} = {c1:.4g} + {c2:.4g} mm3, centre of mass {dcom:.4g} mm, bbox minimum {dmin:.4g} mm)")
+            rbb = ref.optimalBoundingBox(True, False)
+            for name, typ, val in (("ParamsSlice", "App::PropertyString", sl), ("ParamsSha256", "App::PropertyString", sha),
+                                   ("RefVolume", "App::PropertyFloat", ref.Volume), ("RefCog", "App::PropertyVector", ref.CenterOfMass),
+                                   ("RefMin", "App::PropertyVector", V(rbb.XMin, rbb.YMin, rbb.ZMin))):
+                if name not in b.PropertiesList:
+                    b.addProperty(typ, name, "Build")
+                setattr(b, name, val)
             out.append((iid, sh.Volume))
         PART_DIR.mkdir(parents=True, exist_ok=True)
         doc.saveAs(str(self.path))
-        print(f"{SENTINEL} {self.part} {len(out)} bodies " + " ".join(f"{i}:{v:.3f}" for i, v in out) + f" {os.path.getsize(self.path) / 1024:.1f} KB {time.time() - self.t0:.1f} s", flush=True)
+        self.App.closeDocument(doc.Name)
+        self.doc = None
+        self._reload_check()
+        print(f"{SENTINEL} {self.part} {len(out)} bodies " + " ".join(f"{i}:{v:.3f}" for i, v in out) + f" params {sha[:12]} ({len(_READ)} keys) {os.path.getsize(self.path) / 1024:.1f} KB {time.time() - self.t0:.1f} s", flush=True)
         return out
+
+    def _reload_check(self):
+        """Open the saved file: every Revolution ReferenceAxis must still be a named axis (V_Axis, H_Axis, N_Axis); a bare 'Axis' lost its ordinal on save."""
+        doc = self.App.openDocument(str(self.path))
+        try:
+            for o in doc.Objects:
+                if o.TypeId == "PartDesign::Revolution":
+                    subs = list(o.ReferenceAxis[1])
+                    if not subs or subs[0] not in ("V_Axis", "H_Axis", "N_Axis"):
+                        raise RuntimeError(f"{o.Name}: ReferenceAxis {subs} does not survive save and reload (use V_Axis)")
+        finally:
+            self.App.closeDocument(doc.Name)
 
 
 def run(main):

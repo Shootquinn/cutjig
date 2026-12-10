@@ -1,4 +1,4 @@
-"""T-frame crossbar as a PartDesign Body (Step 8.75 pilot): the 30-6060 section (common.build_profile, transcribed into a sketch) padded 952 mm
+"""T-frame crossbar as a PartDesign Body (Step 8.75 pilot): the 30-6060 section (common.build_profile, transcribed into a frozen sketch: one Block per edge) padded 952 mm
 along +x. Sketch on the YZ plane (x -> y, y -> z, normal +x); offset (yc, zc, -L/2) puts the section centre at the bar centreline.
 Run: freecadcmd build_parts/pd_t_crossbar.py from the repo root."""
 import os
@@ -25,7 +25,7 @@ def main():
     b = pb.body("t_crossbar")
     sk = pb.sketch(b, "Section30x60", "YZ", pd.off(yc, D - h / 2.0, -xl / 2.0))
     n, j = pb.from_face(sk, pd.section_face(p))
-    print(f"SECTION {n} edges, {j} coincident joints", flush=True)
+    print(f"SECTION {n} edges, {j} Block constraints", flush=True)
     pb.pad(b, sk, xl, "Bar")
     pb.save()
 

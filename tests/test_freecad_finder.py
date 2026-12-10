@@ -262,6 +262,13 @@ def _run_preflight(exe, fcstd_path, **kw):
         kw = json.loads({json.dumps(json.dumps(kw))})
         if kw.get("expected_bbox") is not None:
             kw["expected_bbox"] = tuple(kw["expected_bbox"])
+        for k in ("expected_com", "expected_min"):
+            if kw.get(k) is not None:
+                kw[k] = tuple(kw[k])
+        box = kw.pop("shape_box", None)
+        if box is not None:
+            import FreeCAD as App, Part
+            kw["expected_shape"] = Part.makeBox(box[3], box[4], box[5], App.Vector(box[0], box[1], box[2]))
         try:
             rep = common.preflight_check(r"{pathlib.Path(fcstd_path).as_posix()}", **kw)
             print("PFRES " + json.dumps({{"raised": False, "report": rep}}))
@@ -335,3 +342,52 @@ def test_F7_read_only(fcstd, fc_exe, tmp_path):
     _run_preflight(fc_exe, copy, expected_volume=2000.0)
     after = (copy.stat().st_mtime_ns, copy.read_bytes())
     assert before == after
+
+
+# ---- Step 8.75.8c: tolerances 1e-5 volume / 1e-3 mm extent, exact feature names, centre of mass, bbox minimum, symmetric difference
+@pytest.mark.discriminator
+@pytest.mark.green_at_8
+def test_F7_volume_5e5_off_raises(fcstd, fc_exe):
+    res = _run_preflight(fc_exe, fcstd, expected_volume=1000.05)
+    assert res["raised"] is True and any("volume" in str(d) for d in res["report"]["divergences"])
+
+
+@pytest.mark.discriminator
+@pytest.mark.green_at_8
+def test_F7_bbox_extent_is_absolute_1e3_mm(fcstd, fc_exe):
+    assert _run_preflight(fc_exe, fcstd, expected_bbox=(10, 10, 10.0004))["raised"] is False
+    res = _run_preflight(fc_exe, fcstd, expected_bbox=(10, 10, 10.002))
+    assert res["raised"] is True and any("bbox Z extent" in str(d) for d in res["report"]["divergences"])
+
+
+@pytest.mark.discriminator
+@pytest.mark.green_at_8
+def test_F7_feature_name_prefix_is_not_a_match(fcstd, fc_exe):
+    res = _run_preflight(fc_exe, fcstd, expected_features=["Pa"])
+    assert res["raised"] is True and any("feature Pa missing" in str(d) for d in res["report"]["divergences"])
+    assert _run_preflight(fc_exe, fcstd, expected_features=["Pad"])["raised"] is False
+
+
+@pytest.mark.discriminator
+@pytest.mark.green_at_8
+def test_F7_reference_shape_zero_control_reads_xor_zero(fcstd, fc_exe):
+    res = _run_preflight(fc_exe, fcstd, shape_box=[0, 0, 0, 10, 10, 10], expected_features=["Pad"])
+    assert res["raised"] is False and res["report"]["xor_ratio"] < 1e-12
+
+
+@pytest.mark.discriminator
+@pytest.mark.green_at_8
+def test_F7_equal_volume_shifted_reference_fires_xor_com_and_min(fcstd, fc_exe):
+    res = _run_preflight(fc_exe, fcstd, shape_box=[0.5, 0, 0, 10, 10, 10])
+    ds = " | ".join(str(d) for d in res["report"]["divergences"])
+    assert res["raised"] is True and "xor" in ds and "centre of mass" in ds and "bbox minimum" in ds, ds
+
+
+@pytest.mark.discriminator
+@pytest.mark.green_at_8
+def test_F7_expected_com_and_min_alone(fcstd, fc_exe):
+    assert _run_preflight(fc_exe, fcstd, expected_com=[5, 5, 5], expected_min=[0, 0, 0])["raised"] is False
+    ds = " | ".join(str(d) for d in _run_preflight(fc_exe, fcstd, expected_com=[5, 5, 5.01])["report"]["divergences"])
+    assert "centre of mass" in ds
+    ds = " | ".join(str(d) for d in _run_preflight(fc_exe, fcstd, expected_min=[0, 0, 0.01])["report"]["divergences"])
+    assert "bbox minimum" in ds

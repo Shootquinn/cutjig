@@ -1,11 +1,15 @@
 """Step 8.75 P-1 controls builder. Run under freecadcmd from the repo root with STEP8_FCSTD_CACHE set to an empty control directory:
     STEP8_FCSTD_CACHE=<ctrl dir> freecadcmd tests/probes/make_step8_fcstd_controls.py
 Builds <ctrl dir>/<name>.FCStd and <name>.json for the controls of tests/test_step8_fcstd_parity.py, then runs probe_step8_fcstd.py on the
-directory (STEP8_FCSTD_OUT names the result)."""
+directory (STEP8_FCSTD_OUT names the result).
+Step 8.75.8c: also plants the FP-9 / preflight faults (ctrl_pf_*: reference STEP of the good shape next to the faulty FCStd, probe records the xor) and
+runs common.preflight_check on each (<ctrl dir>/preflight_controls.json: raised, divergences, xor_ratio; sha_* = stored-record cause controls)."""
 import json
 import os
 import pathlib
 import traceback
+
+import sys
 
 import FreeCAD as App
 import Part
@@ -38,7 +42,182 @@ def emit(name, doc, instances, save=True):
     (D / f"{name}.json").write_text(json.dumps({"part": name, "instances": instances}, indent=1), encoding="utf-8")
 
 
+def origin_plane(body, role):
+    return [f for f in body.Origin.OriginFeatures if f.Role == role + "_Plane"][0]
+
+
+def rect_sketch(body, name, x0, y0, x1, y1, z=0.0):
+    import Sketcher
+    sk = body.newObject("Sketcher::SketchObject", name)
+    sk.AttachmentSupport = [(origin_plane(body, "XY"), "")]
+    sk.MapMode = "FlatFace"
+    sk.AttachmentOffset = App.Placement(App.Vector(0, 0, z), App.Rotation())
+    pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    for i in range(4):
+        sk.addGeometry(Part.LineSegment(App.Vector(*pts[i], 0), App.Vector(*pts[(i + 1) % 4], 0)))
+    sk.addConstraint([Sketcher.Constraint("Block", i) for i in range(4)])        # DoF 0 (FP-11)
+    return sk
+
+
+def plate(name, label, notch="E", hole=True, notch_on=True, reverse=False, rot=0.0, shift=0.0, length=10.0):
+    """Plate 50 x 30 x 10 (x -20..30, y -15..15) with an end notch 6 x 6 x 4 (E: x 24..30; W: x -20..-14) and a D5 through hole at the origin."""
+    doc = App.newDocument(name)
+    b = doc.addObject("PartDesign::Body", label)                  # Name = Label = instance id, as step8pd names Bodies
+    b.Label = label
+    if rot:
+        b.Placement = App.Placement(App.Vector(), App.Rotation(App.Vector(0, 0, 1), rot))
+    sk = rect_sketch(b, "Plate", -20, -15, 30, 15, z=shift)
+    doc.recompute()
+    pad = b.newObject("PartDesign::Pad", "Pad")
+    pad.Profile, pad.Length, pad.Reversed, pad.Refine = sk, length, reverse, True
+    doc.recompute()
+    if notch_on:
+        x0, x1 = (24, 30) if notch == "E" else (-20, -14)
+        sk2 = rect_sketch(b, "NotchSketch", x0, -3, x1, 3, z=10.0)
+        doc.recompute()
+        po = b.newObject("PartDesign::Pocket", "Notch")
+        po.Profile, po.Length, po.Refine = sk2, 4.0, True
+        doc.recompute()
+    if hole:
+        import Sketcher
+        sk3 = b.newObject("Sketcher::SketchObject", "HoleSketch")
+        sk3.AttachmentSupport = [(origin_plane(b, "XY"), "")]
+        sk3.MapMode = "FlatFace"
+        sk3.AttachmentOffset = App.Placement(App.Vector(0, 0, 10.0), App.Rotation())
+        sk3.addGeometry(Part.Circle(App.Vector(0, 0, 0), App.Vector(0, 0, 1), 2.5))
+        sk3.addConstraint(Sketcher.Constraint("Block", 0))
+        doc.recompute()
+        ho = b.newObject("PartDesign::Hole", "Hole")
+        ho.Profile, ho.Threaded, ho.Diameter, ho.DrillPoint, ho.DepthType, ho.Refine = sk3, False, 5.0, "Flat", "ThroughAll", True
+        doc.recompute()
+    return doc, b
+
+
+def baked_shape(sh):
+    c = sh.copy()
+    m = c.Placement.toMatrix()
+    c.Placement = App.Placement()
+    c.transformShape(m)
+    return c
+
+
+def write_step(name, label, shape):
+    import Import
+    d = App.newDocument(name + "_ref")
+    o = d.addObject("Part::Feature", label)
+    o.Label = label
+    o.Shape = shape
+    d.recompute()
+    Import.export([o], str(D / f"{name}.step"))
+    App.closeDocument(d.Name)
+
+
+def planted(name, good_kw, bad_kw, pf_features):
+    """FCStd of the faulty build next to the STEP and JSON of the good build; returns the good shape (jig frame)."""
+    gd, gb = plate(name + "_g", name, **good_kw)
+    good = baked_shape(gb.Shape)
+    bb = good.BoundBox
+    write_step(name, name, good)
+    App.closeDocument(gd.Name)
+    bd, bbody = plate(name + "_b", name, **bad_kw)
+    emit(name, bd, [rec(name, vol=round(good.Volume, 3), bbox=[round(v, 3) for v in (bb.XMin, bb.YMin, bb.ZMin, bb.XMax, bb.YMax, bb.ZMax)])])
+    return good
+
+
+def run_pf(name, good, features, lookup=None, extra=None):
+    from build_parts import common
+    try:
+        kw = dict(expected_shape=good, expected_features=features, body=name, params_lookup=lookup)
+        rep = common.preflight_check(str(D / f"{name}.FCStd"), **kw)
+        return {"raised": False, "divergences": [], "xor_ratio": rep.get("xor_ratio"), "params_sha": rep.get("params_sha")}
+    except common.PreflightDivergence as e:
+        r = e.report
+        return {"raised": True, "divergences": [str(x) for x in r["divergences"]], "xor_ratio": r.get("xor_ratio"), "params_sha": r.get("params_sha")}
+    except BaseException as e:  # noqa: BLE001 - recorded: the pre-8.75.8c preflight raises TypeError on expected_shape
+        return {"error": repr(e)}
+
+
 def main():
+    sys.path.insert(0, str(ROOT))
+    FULL, PLATE = ["Pad", "Notch", "Hole"], ["Pad"]
+    pf = {}
+    cases = [("ctrl_pf_zero", {}, {}, FULL), ("ctrl_pf_pzero", dict(notch_on=False, hole=False), dict(notch_on=False, hole=False), PLATE),
+             ("ctrl_pf_rev", dict(notch_on=False, hole=False), dict(notch_on=False, hole=False, reverse=True), PLATE),
+             ("ctrl_pf_rot", {}, dict(rot=180.0), FULL), ("ctrl_pf_notch", {}, dict(notch="W"), FULL),
+             ("ctrl_pf_hole", {}, dict(hole=False), ["Pad", "Notch"]), ("ctrl_pf_shift", {}, dict(shift=0.5), FULL)]
+    goods = {}
+    for name, gk, bk, feats in cases:
+        goods[name] = planted(name, gk, bk, feats)
+        pf[name] = run_pf(name, goods[name], FULL if name != "ctrl_pf_pzero" and name != "ctrl_pf_rev" else PLATE)
+        pf[name]["xor_ratio"] = pf[name].get("xor_ratio")
+    # stored-record causes: Body properties written at build time (ParamsSlice, ParamsSha256, RefVolume, RefCog, RefMin)
+    import hashlib
+    import json as _json
+    base = dict(notch_on=False, hole=False)
+
+    def stored(name, bad_kw, slice_):
+        gd, gb = plate(name + "_g", name, **base)
+        good = baked_shape(gb.Shape)
+        App.closeDocument(gd.Name)
+        bd, b = plate(name + "_b", name, **bad_kw)
+        txt = _json.dumps(slice_, sort_keys=True)
+        for pn, pt, val in (("ParamsSlice", "App::PropertyString", txt), ("ParamsSha256", "App::PropertyString", hashlib.sha256(txt.encode()).hexdigest()),
+                            ("RefVolume", "App::PropertyFloat", good.Volume), ("RefCog", "App::PropertyVector", good.CenterOfMass),
+                            ("RefMin", "App::PropertyVector", App.Vector(*[good.optimalBoundingBox(True, False).__getattribute__(a) for a in ("XMin", "YMin", "ZMin")]))):
+            b.addProperty(pt, pn, "Build")
+            setattr(b, pn, val)
+        emit(name, bd, [rec(name)])
+        return good
+
+    sl = {"plate.x0": -20.0, "plate.t": 10.0, "plate.list": [1, 2]}
+    same = lambda k: sl[k]
+    g = stored("sha_ok", base, sl)
+    pf["sha_ok"] = run_pf("sha_ok", g, PLATE, same)
+    g = stored("sha_params", base, sl)                                   # params key changed, FCStd and reference equal
+    pf["sha_params"] = run_pf("sha_params", g, PLATE, lambda k: {"plate.t": 10.5}.get(k, sl[k]))
+    g = stored("sha_fcstd", dict(base, shift=0.5), sl)                   # FCStd edited, params as stored
+    pf["sha_fcstd"] = run_pf("sha_fcstd", g, PLATE, same)
+    gd, gb = plate("sha_cancel_ref", "sha_cancel", length=10.3, **base)   # params edit t 10 -> 10.3 rebuilt reference ...
+    ref_new = baked_shape(gb.Shape)
+    App.closeDocument(gd.Name)
+    stored("sha_cancel", dict(base, length=10.3), sl)                    # ... and the FCStd carries the same +0.3: the comparison cancels
+    pf["sha_cancel"] = run_pf("sha_cancel", ref_new, PLATE, lambda k: {"plate.t": 10.3}.get(k, sl[k]))
+    # build-time direction invariant (step8pd.direction_problems) and the signature of PartBuild.pad
+    try:
+        import inspect
+        sys.path.insert(0, str(ROOT / "build_parts"))
+        import step8pd as pd
+        zd, zb = plate("dir_zero", "dir_zero", notch_on=False, hole=False)
+        rd, rb = plate("dir_rev", "dir_rev", notch_on=False, hole=False, reverse=True)
+        pf["direction"] = {"zero": pd.direction_problems([o for o in zb.Group if o.TypeId == "PartDesign::Pad"][0]),
+                           "reversed": pd.direction_problems([o for o in rb.Group if o.TypeId == "PartDesign::Pad"][0]),
+                           "pad_reverse_arg_removed": "reverse" not in inspect.signature(pd.PartBuild.pad).parameters
+                           and "reverse" not in inspect.signature(pd.PartBuild.pocket).parameters}
+        zd.recompute()
+    except BaseException as e:  # noqa: BLE001
+        pf["direction"] = {"error": repr(e)}
+    # Revolution axis token after save and reload: a construction line (Axis0 -> stored "Axis") against V_Axis
+    for nm, use_v in (("ctrl_pf_rev_axis", False), ("ctrl_pf_rev_vaxis", True)):
+        doc = App.newDocument(nm)
+        b = doc.addObject("PartDesign::Body", "Body")
+        b.Label = nm
+        sk = b.newObject("Sketcher::SketchObject", "Half")
+        sk.AttachmentSupport = [(origin_plane(b, "XZ"), "")]
+        sk.MapMode = "FlatFace"
+        x0 = 0.0 if use_v else 5.0
+        pts = [(x0, 0), (x0 + 3, 0), (x0 + 3, 10), (x0, 10)]
+        for i in range(4):
+            sk.addGeometry(Part.LineSegment(App.Vector(*pts[i], 0), App.Vector(*pts[(i + 1) % 4], 0)))
+        if not use_v:
+            sk.addGeometry(Part.LineSegment(App.Vector(x0, 0, 0), App.Vector(x0, 10, 0)), True)
+        doc.recompute()
+        rv = b.newObject("PartDesign::Revolution", "Screw")
+        rv.Profile = sk
+        rv.ReferenceAxis = (sk, ["V_Axis"] if use_v else ["Axis0"])
+        rv.Angle = 360.0
+        doc.recompute()
+        emit(nm, doc, [rec(nm, vol=round(rv.Shape.Volume, 3), bbox=[round(v, 3) for v in (rv.Shape.BoundBox.XMin, rv.Shape.BoundBox.YMin, rv.Shape.BoundBox.ZMin, rv.Shape.BoundBox.XMax, rv.Shape.BoundBox.YMax, rv.Shape.BoundBox.ZMax)])])
+    (D / "preflight_controls.json").write_text(_json.dumps(pf, indent=1), encoding="utf-8")
     doc, _ = body_doc("c0", "c_zero"); emit("ctrl_zero", doc, [rec("c_zero")])
     doc, _ = body_doc("c1", "c_vol"); emit("ctrl_vol", doc, [rec("c_vol", vol=1010.0)])                      # JSON volume 1.0 % above the FCStd
     doc, _ = body_doc("c2", "c_bbox"); emit("ctrl_bbox", doc, [rec("c_bbox", bbox=[0, 0, 0, 10.5, 10, 10])])  # x extent 0.5 mm off

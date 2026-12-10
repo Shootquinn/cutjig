@@ -25,7 +25,7 @@ def main():
     b = pb.body("t_stem")
     sk = pb.sketch(b, "Section30x60", "XZ", pd.off(0, D - h / 2.0, -y_end, flip=True))
     n, j = pb.from_face(sk, pd.section_face(p))
-    print(f"SECTION {n} edges, {j} coincident joints", flush=True)
+    print(f"SECTION {n} edges, {j} Block constraints", flush=True)
     pb.pad(b, sk, sl, "Bar")
     pb.save()
 

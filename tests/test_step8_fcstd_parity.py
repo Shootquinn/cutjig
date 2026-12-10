@@ -12,6 +12,16 @@ FP-5 volume within 0.1 % of the JSON volume_mm3                                 
 FP-6 each bbox value within 0.1 % of the JSON extent on its axis plus 0.01 mm       (per instance)
 FP-7 isValid and solid count equals the JSON solids                                  (per instance)
 FP-8 the probe file is newer than every FCStd it reports                             (one test)
+FP-9 symmetric difference |STEP xor FCStd| / |STEP| <= 1e-5; centre of mass and bbox minimum within 1e-3 mm of the STEP instance (per instance)
+FP-10 feature direction: every Pad, Pocket, Hole has Reversed False, Midplane False, its changed solid on the nominal side of the sketch plane
+      (Pad +n, Pocket and Hole -n for the global sketch normal n) and dV of the nominal sign                                  (per instance)
+FP-12 every Revolution ReferenceAxis, read from the saved file, is a named axis (V_Axis, H_Axis, N_Axis): a bare "Axis" lost its ordinal on save (per instance)
+FP-11 every sketch has DoF 0 after solve()                                                                                    (per instance)
+Probe path: env STEP8_FCSTD_PROBE (default results/probes/step8_fcstd.json), so parallel batch agents probe into their own files
+(freecadcmd tests/probes/probe_step8_fcstd.py with STEP8_FCSTD_OUT=<file>; STEP8_FCSTD_STEP names the STEP folder, default output/step8).
+Controls built at test time (ctrl_pf_*: known-bad planted shapes; no D: path): reversed pad of equal volume, body rotated 180 deg about the z axis,
+flipped notch, deleted hole, 0.5 mm sketch-offset shift; the xor fires on each (probe row FP-9 and common.preflight_check); the unedited body reads xor 0;
+FP-10 fires on a Reversed Pad; preflight causes: params changed / FCStd edited / both (params edit cancelled by an FCStd edit).
 Controls (Key Principle 9): ctrl_zero passes FP-1..FP-7; ctrl_nofile fires FP-1, ctrl_missing FP-2, ctrl_type and ctrl_badlink FP-3,
 ctrl_nofeat FP-4, ctrl_vol FP-5, ctrl_bbox FP-6, ctrl_solids FP-7; ctrl_link and the allowlist pass FP-3; a stale probe file fires FP-8."""
 import json
@@ -25,11 +35,13 @@ from build_parts import common
 
 ROOT = common.ROOT
 META_DIR = ROOT / "parts_cache" / "step8"
-PROBE = ROOT / "results" / "probes" / "step8_fcstd.json"
+PROBE = pathlib.Path(os.environ.get("STEP8_FCSTD_PROBE") or ROOT / "results" / "probes" / "step8_fcstd.json")
 CTRL = ROOT / "results" / "probes" / "step8_fcstd_controls.json"
 SENTINEL = "STEP8_FCSTD_PROBE_OK"
 REL_TOL = 1e-3          # 0.1 %
 BBOX_ABS = 0.01         # mm
+XOR_TOL = 1e-5          # FP-9: (|STEP minus FCStd| + |FCStd minus STEP|) / |STEP|
+POS_TOL = 1e-3          # FP-9: centre of mass and bbox minimum, mm
 ALLOW_FEATURE = ("fastener_heads", "fastener_heads_mov", "motor_keepout")
 BODY, LINK, FEAT = "PartDesign::Body", "App::Link", "Part::Feature"
 
@@ -154,6 +166,76 @@ def fp8(probe_path, probe):
             for pid, e in probe["parts"].items() if e.get("exists") and os.path.exists(e["fcstd"]) and os.path.getmtime(e["fcstd"]) > pm]
 
 
+def fp9(pid, iid, probe):
+    r = inst(probe, pid, iid)
+    if r is None:
+        return [f"part {pid}/{iid}: FP-9 object ABSENT"]
+    st = r.get("step") or {}
+    if not st.get("found"):
+        return [f"part {pid}/{iid}: FP-9 STEP instance MISSING (output/step8/{pid}.step has no solid labelled {iid})"]
+    x = st.get("xor") or {}
+    if x.get("ratio") is None:
+        return [f"part {pid}/{iid}: FP-9 no xor ratio ({st.get('xor_error')})"]
+    errs = []
+    if x["ratio"] > XOR_TOL:
+        errs.append(f"part {pid}/{iid}: FP-9 xor ratio {x['ratio']:.3e} > {XOR_TOL:g} (STEP minus FCStd {x['step_minus_fcstd']:.4g} mm3, FCStd minus STEP {x['fcstd_minus_step']:.4g} mm3)")
+    if r.get("com") is None or r.get("bbox_min") is None:
+        return errs + [f"part {pid}/{iid}: FP-9 no centre of mass or bbox minimum"]
+    dc = max(abs(a - b) for a, b in zip(r["com"], st["com"]))
+    if dc > POS_TOL:
+        errs.append(f"part {pid}/{iid}: FP-9 centre of mass off by {dc:.4g} mm (limit {POS_TOL:g})")
+    dm = max(abs(a - b) for a, b in zip(r["bbox_min"], st["bbox_min"]))
+    if dm > POS_TOL:
+        errs.append(f"part {pid}/{iid}: FP-9 bbox minimum off by {dm:.4g} mm (limit {POS_TOL:g})")
+    return errs
+
+
+def fp10(pid, iid, probe):
+    r = inst(probe, pid, iid)
+    if r is None:
+        return [f"part {pid}/{iid}: FP-10 object ABSENT"]
+    if r["type"] != BODY and not (r["type"] == LINK and r.get("linked_type") == BODY):
+        return []
+    if "features" not in r:
+        return [f"part {pid}/{iid}: FP-10 probe has no feature direction record (probe predates 8.75.8c)"]
+    errs = []
+    for f in r["features"]:
+        tag = f"part {pid}/{iid}: FP-10 {f['type']} {f['name']}"
+        if f.get("error"):
+            errs.append(f"{tag} not evaluated ({f['error']})")
+            continue
+        if f["reversed"]:
+            errs.append(f"{tag} is Reversed (effective direction {[round(v, 3) for v in f['effective_dir']]} against nominal {[round(v, 3) for v in f['nominal_dir']]})")
+        if f["midplane"]:
+            errs.append(f"{tag} is Midplane")
+        if not f["half_space_ok"]:
+            errs.append(f"{tag} changed solid is not on the nominal side of its sketch plane (along {f.get('along_min')} to {f.get('along_max')})")
+        if not f["dv_sign_ok"]:
+            errs.append(f"{tag} volume change {f.get('dv')} has the wrong sign")
+    return errs
+
+
+def fp11(pid, iid, probe):
+    r = inst(probe, pid, iid)
+    if r is None:
+        return [f"part {pid}/{iid}: FP-11 object ABSENT"]
+    if "sketches" not in r and (r["type"] == BODY or r.get("linked_type") == BODY):
+        return [f"part {pid}/{iid}: FP-11 probe has no sketch DoF record"]
+    return [f"part {pid}/{iid}: FP-11 sketch {s['name']} has DoF {s['dof']} ({s['geometry']} geometry, {s['constraints']} constraints)"
+            for s in r.get("sketches") or [] if s["dof"] != 0]
+
+
+NAMED_AXES = ("V_Axis", "H_Axis", "N_Axis")
+
+
+def fp12(pid, iid, probe):
+    r = inst(probe, pid, iid)
+    if r is None:
+        return [f"part {pid}/{iid}: FP-12 object ABSENT"]
+    return [f"part {pid}/{iid}: FP-12 Revolution {v['name']} ReferenceAxis {v['axis_subs']} is not a named axis {NAMED_AXES} (the stored token does not survive reload)"
+            for v in r.get("revolutions") or [] if not v["axis_subs"] or v["axis_subs"][0] not in NAMED_AXES]
+
+
 def all_rows(pid, rec, probe):
     iid = rec["id"]
     return fp3(pid, iid, probe) + fp4(pid, iid, probe) + fp5(pid, iid, rec, probe) + fp6(pid, iid, rec, probe) + fp7(pid, iid, rec, probe)
@@ -218,6 +300,30 @@ def test_FP8_probe_not_stale():
     fail_first(fp8(PROBE, PROBED))
 
 
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("pid,rec", INST, ids=INST_IDS)
+def test_FP9_symmetric_difference_and_position(pid, rec):
+    fail_first(fp9(pid, rec["id"], PROBED))
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("pid,rec", INST, ids=INST_IDS)
+def test_FP10_feature_direction(pid, rec):
+    fail_first(fp10(pid, rec["id"], PROBED))
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("pid,rec", INST, ids=INST_IDS)
+def test_FP11_sketches_fully_constrained(pid, rec):
+    fail_first(fp11(pid, rec["id"], PROBED))
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("pid,rec", INST, ids=INST_IDS)
+def test_FP12_revolution_axis_survives_reload(pid, rec):
+    fail_first(fp12(pid, rec["id"], PROBED))
+
+
 # ------------------------------------------------------------------ controls
 CP = None
 CTRL_DIR = None
@@ -241,8 +347,8 @@ def build_controls():
     CTRL.parent.mkdir(parents=True, exist_ok=True)
     if CTRL.exists():
         CTRL.unlink()
-    env = dict(os.environ, STEP8_FCSTD_CACHE=str(d), STEP8_FCSTD_OUT=str(CTRL), PYTHONDONTWRITEBYTECODE="1")
-    run = subprocess.run([str(common.freecadcmd_path()), str(MAKE)], cwd=str(ROOT), env=env, capture_output=True, text=True, timeout=600)
+    env = dict(os.environ, STEP8_FCSTD_CACHE=str(d), STEP8_FCSTD_STEP=str(d), STEP8_FCSTD_OUT=str(CTRL), PYTHONDONTWRITEBYTECODE="1")
+    run = subprocess.run([str(common.freecadcmd_path()), str(MAKE)], cwd=str(ROOT), env=env, capture_output=True, text=True, timeout=900)
     cp = load_probe(CTRL)
     assert cp is not None, f"control build failed (rc {run.returncode}): {(run.stdout + run.stderr)[-1500:]}"
     _BUILT.update(cp=cp, dir=d, remove=not named)
@@ -255,6 +361,11 @@ def ctrl_cleanup():
     import shutil
     if _BUILT.get("remove") and _BUILT["dir"].exists():
         shutil.rmtree(_BUILT["dir"], ignore_errors=True)
+
+
+def pfc():
+    """Preflight results of the planted controls (written by the controls builder next to the controls)."""
+    return json.loads((CTRL_DIR / "preflight_controls.json").read_text(encoding="utf-8"))
 
 
 def crec(name):
@@ -338,6 +449,101 @@ def test_control_FP8_fresh_passes_stale_fires(tmp_path):
     errs = fp8(pr, probe)                                            # bad: FCStd newer than the probe
     assert errs and "stale probe" in errs[0]
     assert fp8(pr, None) != []                                       # no probe at all fires
+
+
+PLANTED = [("rev", "reversed pad of equal volume"), ("rot", "body rotated 180 deg about its axis"), ("notch", "flipped notch"),
+           ("hole", "deleted hole"), ("shift", "0.5 mm sketch-offset shift")]
+
+
+@H.label("invariant", 4)
+def test_control_planted_zero_reads_xor_zero():
+    need_ctrl()
+    for z in ("ctrl_pf_zero", "ctrl_pf_pzero"):
+        r = crec(z)[0]
+        assert fp9(z, r["id"], CP) == [] and fp10(z, r["id"], CP) == [] and fp11(z, r["id"], CP) == [], z
+        assert inst(CP, z, r["id"])["step"]["xor"]["ratio"] == 0.0, z
+        pf = pfc()[z]
+        assert pf.get("raised") is False and pf["xor_ratio"] < 1e-9, pf
+
+
+@H.label("invariant", 4)
+@pytest.mark.parametrize("tag,what", PLANTED, ids=[t for t, _ in PLANTED])
+def test_control_planted_fault_fires_FP9(tag, what):
+    need_ctrl()
+    name = f"ctrl_pf_{tag}"
+    errs = fp9(name, crec(name)[0]["id"], CP)
+    assert errs and "FP-9 xor ratio" in errs[0], (what, errs)
+
+
+@H.label("invariant", 4)
+@pytest.mark.parametrize("tag,what", PLANTED, ids=[t for t, _ in PLANTED])
+def test_control_planted_fault_fires_preflight(tag, what):
+    need_ctrl()
+    pf = pfc()[f"ctrl_pf_{tag}"]
+    assert "error" not in pf, pf
+    assert pf["raised"] is True, (what, pf)
+    assert any("xor" in d for d in pf["divergences"]), (what, pf["divergences"])
+
+
+@H.label("invariant", 4)
+def test_control_reversed_pad_fires_FP10_only_where_planted():
+    need_ctrl()
+    errs = fp10("ctrl_pf_rev", crec("ctrl_pf_rev")[0]["id"], CP)
+    assert errs and "Reversed" in errs[0], errs
+    for z in ("ctrl_pf_zero", "ctrl_pf_shift", "ctrl_pf_notch"):
+        assert fp10(z, crec(z)[0]["id"], CP) == [], z
+
+
+@H.label("invariant", 4)
+def test_control_params_changed_equal_shape_reports_params_changed():
+    need_ctrl()
+    pf = pfc()["sha_params"]
+    assert "error" not in pf and pf["raised"] is True, pf
+    assert any("params changed" in d for d in pf["divergences"]), pf
+    assert not any("FCStd edited" in d for d in pf["divergences"]), pf
+
+
+@H.label("invariant", 4)
+def test_control_fcstd_edit_reports_fcstd_edited():
+    need_ctrl()
+    pf = pfc()["sha_fcstd"]
+    assert "error" not in pf and pf["raised"] is True, pf
+    assert any("FCStd edited" in d for d in pf["divergences"]), pf
+    assert not any("params changed" in d for d in pf["divergences"]), pf
+
+
+@H.label("invariant", 4)
+def test_control_cancelling_params_and_fcstd_edits_are_reported():
+    need_ctrl()
+    pf = pfc()["sha_cancel"]
+    assert "error" not in pf and pf["raised"] is True, pf
+    assert any("params changed" in d for d in pf["divergences"]) and any("FCStd edited" in d for d in pf["divergences"]), pf
+
+
+@H.label("invariant", 4)
+def test_control_revolution_axis_token_Axis_fires_FP12():
+    need_ctrl()
+    r = crec("ctrl_pf_rev_axis")[0]
+    errs = fp12("ctrl_pf_rev_axis", r["id"], CP)
+    assert errs and "['Axis']" in errs[0], errs
+    z = crec("ctrl_pf_rev_vaxis")[0]
+    assert fp12("ctrl_pf_rev_vaxis", z["id"], CP) == []
+
+
+@H.label("invariant", 4)
+def test_control_build_time_direction_invariant():
+    need_ctrl()
+    d = pfc()["direction"]
+    assert "error" not in d, d
+    assert d["zero"] == [] and d["reversed"] and any("Reversed" in m for m in d["reversed"]), d
+    assert d["pad_reverse_arg_removed"] is True, d
+
+
+@H.label("invariant", 4)
+def test_control_stored_hash_matches_passes():
+    need_ctrl()
+    pf = pfc()["sha_ok"]
+    assert "error" not in pf and pf["raised"] is False and len(pf["params_sha"]) == 64, pf
 
 
 SCOPE_875 = ("tests/test_freecad_finder.py", "tests/*fcstd*.py", "tests/probes/*fcstd*.py", "tests/test_jig_*.py", "build_parts/common.py",

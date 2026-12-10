@@ -1,4 +1,4 @@
-"""Holder as a PartDesign Body (Step 8.75 pilot), at the CURRENT geometry (collar.od 181.3176 since D-1, Design Note 63 (m); was 152.4). Feature tree: Revolution of the tube / cone / flange
+"""Holder as a PartDesign Body (Step 8.75 pilot), at the CURRENT geometry (collar.od 181.3176 since D-1, Design Note 63 (m); was 152.4). Cone half-angle is the named constraint cone_alpha (8.75.8c; r at the cone top follows). Feature tree: Revolution of the tube / cone / flange
 half-section; Pad key; Pad collar ring (annulus of two circles); Pocket index notch; Pocket collet-key notch; Hole 4 x (D6.6 counterbore over D5 insert bore).
 All values from step8lib derived() as holder.step8_holder. Body.Placement identity (jig frame); heights in the sketch offsets.
 Run: freecadcmd build_parts/pd_holder.py from the repo root."""
@@ -28,7 +28,8 @@ def main():
     b = pb.body("holder")
     sk = pb.sketch(b, "TubeProfile", "XZ")
     prof = [(r_cb, 0), (r_od, 0), (r_od, Lh), (r_fl, Lh), (r_fl, Lh + tf), (r_od, Lh + tf), (r_od, zt), (r_ct, zt), (r_ct, Lc)]
-    pb.poly(sk, [(r, z + zb) for r, z in prof], "p", ("r", "z"))
+    ids = pb.poly(sk, [(r, z + zb) for r, z in prof], "p", ("r", "z"), free=("p8_r",))     # p8_r follows from the named cone angle
+    pb.angle_to_axis(sk, ids[-1], 2, g("cone.alpha"), "cone_alpha")                          # closing line P8-P0 = the inner cone, half-angle to the V axis
     pb.revolve(b, sk, "Tube")
     kh, kl = g("holder.key_height"), g("holder.key_length")
     sk = pb.sketch(b, "KeyProfile", "XY", pd.off(0, 0, zb, spin=th))

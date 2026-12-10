@@ -139,12 +139,44 @@ def freecadcmd_path(env=None, which=None, roots=None, version_of=None):
     return found[0][1]
 
 
+def _baked(shape):
+    """Copy of a shape with its Placement folded into the geometry (jig frame)."""
+    import FreeCAD as App
+    c = shape.copy()
+    m = c.Placement.toMatrix()
+    c.Placement = App.Placement()
+    c.transformShape(m)
+    return c.Solids[0] if len(c.Solids) == 1 else c     # a one-solid Compound has no CenterOfMass
+
+
+def _slice_now(stored, params_lookup):
+    """Keys of the stored params slice whose current value differs: {key: (stored, now)}."""
+    import json
+    out = {}
+    for k, v in stored.items():
+        try:
+            now = json.loads(json.dumps(params_lookup(k)))
+        except Exception:  # noqa: BLE001 - key gone or unreadable counts as changed
+            now = "<absent>"
+        if now != v:
+            out[k] = (v, now)
+    return out
+
+
 def preflight_check(fcstd_path, expected_volume=None, expected_features=None, expected_bbox=None,
-                    tol_volume=0.001, tol_bbox=0.001, body=None):
-    """LLM-PLM 5.2.1 pre-flight diff. Opens the FCStd read-only (never saves), takes the Tip body (or the named body),
-    compares volume (relative tol_volume), feature names and count, and optimalBoundingBox extents (relative tol_bbox,
-    floor 1 mm on the reference extent). Returns {"status", "divergences", "mtime", ...};
-    raises PreflightDivergence(report) on any divergence. Runs under freecadcmd."""
+                    tol_volume=1e-5, tol_bbox=1e-3, body=None, expected_shape=None, expected_com=None, expected_min=None,
+                    tol_xor=1e-5, tol_pos=1e-3, params_lookup=None):
+    """LLM-PLM 5.2.1 pre-flight diff (Step 8.75.8c). Opens the FCStd read-only (never saves), takes the Tip body (or the named body) and compares
+    volume (relative tol_volume, 1e-5), optimalBoundingBox extents (absolute tol_bbox mm), exact feature names (trailing digits stripped),
+    and, from expected_shape (the reference solid, jig frame; supplies expected_volume, expected_bbox, expected_com and expected_min when those are None),
+    the centre of mass and the bounding-box minimum corner (tol_pos mm each) and the symmetric difference
+    (cut(ref, fc) + cut(fc, ref)) / ref.Volume <= tol_xor.
+    params_lookup(key) -> current params value: with the Body properties ParamsSlice / ParamsSha256 / RefVolume / RefCog / RefMin written at build time
+    the report names the cause: "params changed" (a stored key has another value now), "FCStd edited" (the Body no longer equals the reference it was built from),
+    or both (a params edit and an FCStd edit that cancel; refused). A Body without the properties reports params_sha "absent" and no cause.
+    Returns {"status", "divergences", "mtime", ...}; raises PreflightDivergence(report) on any divergence. Runs under freecadcmd."""
+    import json
+    import hashlib
     import FreeCAD as App
     path = str(fcstd_path)
     mtime = os.stat(path).st_mtime
@@ -158,31 +190,86 @@ def preflight_check(fcstd_path, expected_volume=None, expected_features=None, ex
             tips = [o for o in bodies if getattr(o, "Tip", None) is not None]
             b = tips[0] if tips else (bodies[0] if bodies else None)
         div = []
-        report = {"status": "match", "divergences": div, "mtime": mtime, "body": getattr(b, "Name", None)}
+        report = {"status": "match", "divergences": div, "mtime": mtime, "body": getattr(b, "Name", None), "params_sha": "absent"}
         if b is None:
             div.append("no PartDesign::Body in document")
         else:
-            shape = b.Shape
+            shape = _baked(b.Shape)
             vol = shape.Volume
-            names = [o.Name for o in b.Group if o.isDerivedFrom("PartDesign::Feature")]
-            labels = [o.Label for o in b.Group if o.isDerivedFrom("PartDesign::Feature")]
-            types = [o.TypeId.split("::")[-1] for o in b.Group if o.isDerivedFrom("PartDesign::Feature")]
+            feats = [o for o in b.Group if o.isDerivedFrom("PartDesign::Feature")]
+            names = [o.Name for o in feats]
+            labels = [o.Label for o in feats]
             bb = shape.optimalBoundingBox(True, False)
             ext = (bb.XLength, bb.YLength, bb.ZLength)
-            report.update(volume=vol, features=names, feature_types=types, bbox=list(ext))
+            com = shape.CenterOfMass
+            mn = (bb.XMin, bb.YMin, bb.ZMin)
+            report.update(volume=vol, features=names, feature_types=[o.TypeId.split("::")[-1] for o in feats], bbox=list(ext), com=[com.x, com.y, com.z], bbox_min=list(mn))
+            ref = _baked(expected_shape) if expected_shape is not None else None
+            if ref is not None:
+                rbb = ref.optimalBoundingBox(True, False)
+                if expected_volume is None:
+                    expected_volume = ref.Volume
+                if expected_bbox is None:
+                    expected_bbox = (rbb.XLength, rbb.YLength, rbb.ZLength)
+                if expected_com is None:
+                    rc = ref.CenterOfMass
+                    expected_com = (rc.x, rc.y, rc.z)
+                if expected_min is None:
+                    expected_min = (rbb.XMin, rbb.YMin, rbb.ZMin)
+            shape_div = []
             if expected_volume is not None and abs(vol - expected_volume) > tol_volume * abs(expected_volume):
-                div.append(f"volume {vol:.6g} vs expected {expected_volume:.6g}")
+                shape_div.append(f"volume {vol:.6g} vs expected {expected_volume:.6g} ({(vol - expected_volume) / expected_volume:+.2e}, limit {tol_volume:g})")
+            if expected_bbox is not None:
+                for ax, h, e in zip("XYZ", ext, expected_bbox):
+                    if abs(h - e) > tol_bbox:
+                        shape_div.append(f"bbox {ax} extent {h:.6g} vs expected {e:.6g} (limit {tol_bbox:g} mm)")
+            if expected_com is not None:
+                d = math.dist((com.x, com.y, com.z), tuple(expected_com))
+                report["com_offset"] = d
+                if d > tol_pos:
+                    shape_div.append(f"centre of mass off by {d:.4g} mm (limit {tol_pos:g} mm)")
+            if expected_min is not None:
+                d = max(abs(h - e) for h, e in zip(mn, expected_min))
+                report["min_offset"] = d
+                if d > tol_pos:
+                    shape_div.append(f"bbox minimum corner off by {d:.4g} mm (limit {tol_pos:g} mm)")
+            if ref is not None and ref.Volume > 0:
+                c1, c2 = ref.cut(shape).Volume, shape.cut(ref).Volume
+                ratio = (c1 + c2) / ref.Volume
+                report["xor_ratio"] = ratio
+                if ratio > tol_xor:
+                    shape_div.append(f"xor |ref xor FCStd| / |ref| = {ratio:.3e} (ref minus FCStd {c1:.4g} mm3, FCStd minus ref {c2:.4g} mm3, limit {tol_xor:g})")
             if expected_features is not None:
-                have = set(names) | set(labels) | set(types)
+                have = set(names) | set(labels) | {x.rstrip("0123456789") for x in names + labels}
                 for want in expected_features:
-                    if not any(h == want or h.rstrip("0123456789") == want or h.startswith(want) for h in have):
+                    if want not in have:
                         div.append(f"feature {want} missing (have {names})")
                 if len(names) != len(expected_features):
                     div.append(f"feature count {len(names)} vs expected {len(expected_features)}")
-            if expected_bbox is not None:
-                for ax, h, e in zip("XYZ", ext, expected_bbox):
-                    if abs(h - e) > tol_bbox * max(abs(e), 1.0):
-                        div.append(f"bbox {ax} extent {h:.6g} vs expected {e:.6g}")
+            # cause: stored build record against the current params and the reference the Body was built from
+            props = set(b.PropertiesList)
+            if "ParamsSlice" in props and "ParamsSha256" in props:
+                slice_txt = b.ParamsSlice
+                stored = json.loads(slice_txt)
+                ok_sha = hashlib.sha256(slice_txt.encode()).hexdigest() == b.ParamsSha256
+                report["params_sha"] = b.ParamsSha256
+                if not ok_sha:
+                    div.append("ParamsSha256 does not match the stored ParamsSlice (stored record edited)")
+                changed = _slice_now(stored, params_lookup) if params_lookup is not None else {}
+                edited = False
+                if "RefVolume" in props and "RefCog" in props and "RefMin" in props:
+                    rc, rm = b.RefCog, b.RefMin
+                    edited = (abs(vol - b.RefVolume) > tol_volume * abs(b.RefVolume)
+                              or math.dist((com.x, com.y, com.z), (rc.x, rc.y, rc.z)) > tol_pos
+                              or max(abs(h - e) for h, e in zip(mn, (rm.x, rm.y, rm.z))) > tol_pos)
+                report["params_changed"] = sorted(changed)
+                report["fcstd_edited"] = bool(edited or (shape_div and not changed))
+                if changed:
+                    ks = ", ".join(f"{k} {v[0]} -> {v[1]}" for k, v in sorted(changed.items())[:6])
+                    div.append(f"params changed since the FCStd was built ({len(changed)} key(s): {ks})")
+                if edited or (shape_div and not changed):
+                    div.append("FCStd edited: the Body no longer equals the reference it was built from" + ("; a params change cancels it in the comparison" if changed and not shape_div else ""))
+            div.extend(shape_div)
         if div:
             report["status"] = "diverged"
             raise PreflightDivergence(report)
@@ -392,26 +479,56 @@ def _rot(pts, deg, cx, cy):
     return [(cx + x * ca - y * sa, cy + x * sa + y * ca) for x, y in pts]
 
 
+class _ArcPoly(list):
+    """Corner-rounded convex polygon. As a list it is the chord polygon (_ARC_SEGS chords per corner) the pure-python scanline area model integrates;
+    .edges is the true outline for build_profile: ("L", p0, p1) lines and ("A", p0, pmid, p1) three-point arcs of the R corners (Step 8.75.8c, Loftsman finding 4)."""
+    edges = ()
+
+
+def _corner(cx, cy, r, start, n):
+    """Chord points and the three-point arc of the corner arc about (cx, cy), from angle start to start + 90 deg."""
+    pt = lambda deg: (cx + r * math.cos(math.radians(deg)), cy + r * math.sin(math.radians(deg)))
+    return [pt(start + 90.0 * i / n) for i in range(n + 1)], ("A", pt(start), pt(start + 45.0), pt(start + 90.0))
+
+
+def _loop(items):
+    """Closed edge list from ordered items ("P", pt) (a sharp vertex) or an arc tuple; lines join each end to the next start."""
+    last = lambda it: it[1] if it[0] == "P" else it[3]
+    edges = []
+    for i, it in enumerate(items):
+        if it[0] == "A":
+            edges.append(it)
+        nxt = items[(i + 1) % len(items)]
+        a, b = last(it), nxt[1]
+        if math.dist(a, b) > 1e-9:
+            edges.append(("L", a, b))
+    return tuple(edges)
+
+
 def _rounded_square(half, r, n=_ARC_SEGS):
-    pts = []
+    pts = _ArcPoly()
+    items = []
     for (sx, sy), start in (((1, 1), 0), ((-1, 1), 90), ((-1, -1), 180), ((1, -1), 270)):
-        cx, cy = sx * (half - r), sy * (half - r)
-        for i in range(n + 1):
-            a = math.radians(start + 90.0 * i / n)
-            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+        chords, arc = _corner(sx * (half - r), sy * (half - r), r, start, n)
+        pts += chords
+        items.append(arc)
+    pts.edges = _loop(items)
     return pts
 
 
 def _tube(cx, cy, th, kx, ky, r, n=_ARC_SEGS):
     """Square block of half-size th about (cx, cy); the corner toward (kx, ky) is rounded with radius r."""
-    pts = []
+    pts = _ArcPoly()
+    items = []
     for (sx, sy), start in (((1, 1), 0), ((-1, 1), 90), ((-1, -1), 180), ((1, -1), 270)):
         if (sx, sy) == (kx, ky):
-            ax, ay = cx + sx * (th - r), cy + sy * (th - r)
-            pts += [(ax + r * math.cos(math.radians(start + 90.0 * i / n)),
-                     ay + r * math.sin(math.radians(start + 90.0 * i / n))) for i in range(n + 1)]
+            chords, arc = _corner(cx + sx * (th - r), cy + sy * (th - r), r, start, n)
+            pts += chords
+            items.append(arc)
         else:
             pts.append((cx + sx * th, cy + sy * th))
+            items.append(("P", pts[-1]))
+    pts.edges = _loop(items)
     return pts
 
 
@@ -562,6 +679,10 @@ def build_profile(length, params=None):
     P = profile_primitives(params)
 
     def face(pts):
+        if getattr(pts, "edges", ()):                       # R corners as true arcs
+            vec = lambda q: App.Vector(q[0], q[1], 0)
+            es = [Part.makeLine(vec(e[1]), vec(e[2])) if e[0] == "L" else Part.Arc(vec(e[1]), vec(e[2]), vec(e[3])).toShape() for e in pts.edges]
+            return Part.Face(Part.Wire(es))
         v = [App.Vector(x, y, 0) for x, y in pts]
         return Part.Face(Part.makePolygon(v + [v[0]]))
 

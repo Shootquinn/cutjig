@@ -1,6 +1,6 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796852827.2312007,
+ "run_started_epoch": 1796869765.6094053,
  "freecad_version": "1.1.4",
  "cache": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8",
  "parts": {
@@ -46,6 +46,90 @@
       "PartDesign::Hole"
      ],
      "tip": "BoltHoles",
+     "features": [
+      {
+       "name": "Pad",
+       "type": "Pad",
+       "sketch": "Outline",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        1232.3899999999999
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 7199.986799999995,
+       "changed_volume": 7199.986799999995,
+       "along_min": 0.0,
+       "along_max": 12.0
+      },
+      {
+       "name": "BoltHoles",
+       "type": "Hole",
+       "sketch": "BoltCentres",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        1244.3899999999999
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1611.7626949977039,
+       "changed_volume": 1611.7626949977073,
+       "along_min": -0.0,
+       "along_max": 11.999999999999773
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "Outline",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "BoltCentres",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "8c92fa2f074e2f3a4062f1f90ada04f85d394dbd4f4ecbaa27bcbe8888fd5a09",
      "shape": true,
      "volume": 5588.22410500229,
      "valid": true,
@@ -58,7 +142,37 @@
       34.953242453360836,
       1244.3899999999999
      ],
-     "found": true
+     "com": [
+      -206.99543619971817,
+      14.472936829377321,
+      1238.000903380654
+     ],
+     "bbox_min": [
+      -215.8707062361154,
+      -6.000583909825977,
+      1232.3899999999999
+     ],
+     "found": true,
+     "step": {
+      "volume": 5588.224105017671,
+      "com": [
+       -206.99543619966585,
+       14.472936829385276,
+       1238.000903380655
+      ],
+      "bbox_min": [
+       -215.8707062361001,
+       -6.000583909831398,
+       1232.39
+      ],
+      "found": true,
+      "xor": {
+       "common": 5588.22410501767,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
     },
     "descent_pad_b": {
      "type": "PartDesign::Body",
@@ -68,6 +182,90 @@
       "PartDesign::Hole"
      ],
      "tip": "BoltHoles001",
+     "features": [
+      {
+       "name": "Pad001",
+       "type": "Pad",
+       "sketch": "Outline001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        1232.3899999999999
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 7199.986799999995,
+       "changed_volume": 7199.986799999995,
+       "along_min": 0.0,
+       "along_max": 12.0
+      },
+      {
+       "name": "BoltHoles001",
+       "type": "Hole",
+       "sketch": "BoltCentres001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        1244.3899999999999
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1611.7626949977039,
+       "changed_volume": 1611.7626949977073,
+       "along_min": 0.0,
+       "along_max": 11.999999999999773
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "Outline001",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "BoltCentres001",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "8c92fa2f074e2f3a4062f1f90ada04f85d394dbd4f4ecbaa27bcbe8888fd5a09",
      "shape": true,
      "volume": 5588.22410500229,
      "valid": true,
@@ -80,7 +278,37 @@
       34.95324245336084,
       1244.3899999999999
      ],
-     "found": true
+     "com": [
+      206.9954361997181,
+      14.472936829377323,
+      1238.0009033806539
+     ],
+     "bbox_min": [
+      198.12176937548023,
+      -6.000583909825963,
+      1232.3899999999999
+     ],
+     "found": true,
+     "step": {
+      "volume": 5588.224105000068,
+      "com": [
+       206.99543619971715,
+       14.47293682937768,
+       1238.0009033806537
+      ],
+      "bbox_min": [
+       198.12176937547997,
+       -6.000583909826,
+       1232.39
+      ],
+      "found": true,
+      "xor": {
+       "common": 5588.2241050000675,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
     },
     "descent_pad_c": {
      "type": "PartDesign::Body",
@@ -90,6 +318,90 @@
       "PartDesign::Hole"
      ],
      "tip": "BoltHoles002",
+     "features": [
+      {
+       "name": "Pad002",
+       "type": "Pad",
+       "sketch": "Outline002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        1232.3899999999999
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 7199.986799999995,
+       "changed_volume": 7199.986799999995,
+       "along_min": 0.0,
+       "along_max": 12.0
+      },
+      {
+       "name": "BoltHoles002",
+       "type": "Hole",
+       "sketch": "BoltCentres002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        1244.3899999999999
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1611.7626949977039,
+       "changed_volume": 1611.7626949977073,
+       "along_min": -0.0,
+       "along_max": 11.999999999999773
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "Outline002",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "BoltCentres002",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "8c92fa2f074e2f3a4062f1f90ada04f85d394dbd4f4ecbaa27bcbe8888fd5a09",
      "shape": true,
      "volume": 5588.224105002289,
      "valid": true,
@@ -102,10 +414,42 @@
       -170.99000000000004,
       1244.3899999999999
      ],
-     "found": true
+     "com": [
+      90.96378713825091,
+      -186.4997746310856,
+      1238.0009033806539
+     ],
+     "bbox_min": [
+      69.70000000000005,
+      -202.00999999999996,
+      1232.3899999999999
+     ],
+     "found": true,
+     "step": {
+      "volume": 5588.224105000043,
+      "com": [
+       90.96378713825088,
+       -186.49977463110204,
+       1238.000903380654
+      ],
+      "bbox_min": [
+       69.7,
+       -202.01,
+       1232.39
+      ],
+      "found": true,
+      "xor": {
+       "common": 5588.224105000044,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
     }
    },
-   "mtime": 1796852731.491138
+   "mtime": 1796869631.6510878,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\descent_pad.step",
+   "step_exists": true
   },
   "descent_post": {
    "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\descent_post.FCStd",
@@ -148,22 +492,269 @@
       "PartDesign::Hole"
      ],
      "tip": "InsertHoles",
+     "features": [
+      {
+       "name": "Key",
+       "type": "Pad",
+       "sketch": "KeyProfile",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        118.13910227452216
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 1418.8154354516882,
+       "changed_volume": 1418.8154354464066,
+       "along_min": -2.842170943040401e-14,
+       "along_max": 39.999999999999986
+      },
+      {
+       "name": "Collar",
+       "type": "Pad",
+       "sketch": "CollarRing",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        302.88910227452214
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 97904.93307721452,
+       "changed_volume": 97904.93307721517,
+       "along_min": 0.0,
+       "along_max": 6.0
+      },
+      {
+       "name": "IndexNotch",
+       "type": "Pocket",
+       "sketch": "IndexNotchProfile",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        295.13910227452214
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -143.16746825445443,
+       "changed_volume": 143.16746825748447,
+       "along_min": 0.9999999999998295,
+       "along_max": 8.99999999999983
+      },
+      {
+       "name": "ColletKeyNotch",
+       "type": "Pocket",
+       "sketch": "ColletKeyNotchProfile",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        126.13910227452216
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -450.507149373414,
+       "changed_volume": 450.5071491713396,
+       "along_min": -2.842170943040401e-14,
+       "along_max": 7.999999999999858
+      },
+      {
+       "name": "InsertHoles",
+       "type": "Hole",
+       "sketch": "InsertCentres",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        308.88910227452214
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1763.5644522374496,
+       "changed_volume": 1763.5644520191654,
+       "along_min": 0.0,
+       "along_max": 18.0
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "Tube",
+       "axis_object": "TubeProfile",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "TubeProfile",
+       "dof": 0,
+       "geometry": 9,
+       "constraints": 27
+      },
+      {
+       "name": "KeyProfile",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "CollarRing",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "IndexNotchProfile",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "ColletKeyNotchProfile",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "InsertCentres",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      }
+     ],
+     "params_sha": "af89b95a1754c627371fe163f53f3a438c40066633578dc4fde739ec92c29a41",
      "shape": true,
-     "volume": 1618371.9519885215,
+     "volume": 1663847.9762433385,
      "valid": true,
      "solids": 1,
      "bbox": [
-      -86.4988,
-      -86.49879999999995,
+      -90.6588,
+      -90.65880000000006,
       118.13910227452214,
-      86.4988,
-      86.49880000000007,
+      90.6588,
+      90.65879999999994,
       308.88910227452214
      ],
-     "found": true
+     "com": [
+      0.03784824345698191,
+      0.06397864110247735,
+      231.81080553639066
+     ],
+     "bbox_min": [
+      -90.6588,
+      -90.65880000000006,
+      118.13910227452214
+     ],
+     "found": true,
+     "step": {
+      "volume": 1663847.393164386,
+      "com": [
+       0.037848256726405835,
+       0.06397866351205354,
+       231.81078062939625
+      ],
+      "bbox_min": [
+       -90.6588,
+       -90.6588,
+       118.13910227451976
+      ],
+      "found": true,
+      "xor": {
+       "common": 1663847.3931643385,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.583079596637336,
+       "ratio": 3.504405506375238e-07
+      }
+     }
     }
    },
-   "mtime": 1796852735.3093402
+   "mtime": 1796869631.8014348,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\holder.step",
+   "step_exists": true
   },
   "jackscrew": {
    "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\jackscrew.FCStd",
@@ -176,6 +767,25 @@
       "PartDesign::Revolution"
      ],
      "tip": "Screw",
+     "features": [],
+     "revolutions": [
+      {
+       "name": "Screw",
+       "axis_object": "HalfSection",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "HalfSection",
+       "dof": 0,
+       "geometry": 10,
+       "constraints": 30
+      }
+     ],
+     "params_sha": "f4bbbc94656b3f7618abe3d3005c4f09e32d692a646b26351b4f04991255e449",
      "shape": true,
      "volume": 123138.74529604861,
      "valid": true,
@@ -188,7 +798,37 @@
       109.49999999999976,
       1949.71
      ],
-     "found": true
+     "com": [
+      -177.53520777581014,
+      102.49999999999966,
+      1534.971470710996
+     ],
+     "bbox_min": [
+      -184.53520777581016,
+      95.4999999999996,
+      1112.99
+     ],
+     "found": true,
+     "step": {
+      "volume": 123138.74529604867,
+      "com": [
+       -177.53520777580005,
+       102.5,
+       1534.971470710996
+      ],
+      "bbox_min": [
+       -184.5352077758,
+       95.5,
+       1112.99
+      ],
+      "found": true,
+      "xor": {
+       "common": 123138.74529604867,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
     },
     "jackscrew_b": {
      "type": "PartDesign::Body",
@@ -197,6 +837,25 @@
       "PartDesign::Revolution"
      ],
      "tip": "Screw001",
+     "features": [],
+     "revolutions": [
+      {
+       "name": "Screw001",
+       "axis_object": "HalfSection001",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "HalfSection001",
+       "dof": 0,
+       "geometry": 10,
+       "constraints": 30
+      }
+     ],
+     "params_sha": "f4bbbc94656b3f7618abe3d3005c4f09e32d692a646b26351b4f04991255e449",
      "shape": true,
      "volume": 123138.74529604863,
      "valid": true,
@@ -209,7 +868,37 @@
       109.50000000000036,
       1949.71
      ],
-     "found": true
+     "com": [
+      177.5352077758097,
+      102.50000000000027,
+      1534.9714707109958
+     ],
+     "bbox_min": [
+      170.53520777580974,
+      95.5000000000002,
+      1112.99
+     ],
+     "found": true,
+     "step": {
+      "volume": 123138.74529604867,
+      "com": [
+       177.53520777581002,
+       102.5,
+       1534.971470710996
+      ],
+      "bbox_min": [
+       170.53520777581,
+       95.5,
+       1112.99
+      ],
+      "found": true,
+      "xor": {
+       "common": 123138.74529604867,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
     },
     "jackscrew_c": {
      "type": "PartDesign::Body",
@@ -218,6 +907,25 @@
       "PartDesign::Revolution"
      ],
      "tip": "Screw002",
+     "features": [],
+     "revolutions": [
+      {
+       "name": "Screw002",
+       "axis_object": "HalfSection002",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "HalfSection002",
+       "dof": 0,
+       "geometry": 10,
+       "constraints": 30
+      }
+     ],
+     "params_sha": "f4bbbc94656b3f7618abe3d3005c4f09e32d692a646b26351b4f04991255e449",
      "shape": true,
      "volume": 123138.74529604858,
      "valid": true,
@@ -230,10 +938,42 @@
       -198.0,
       1949.71
      ],
-     "found": true
+     "com": [
+      3.8575966497024174e-13,
+      -204.99999999999997,
+      1534.9714707109958
+     ],
+     "bbox_min": [
+      -6.999999999999698,
+      -212.0,
+      1112.99
+     ],
+     "found": true,
+     "step": {
+      "volume": 123138.74529604857,
+      "com": [
+       4.5250337439911053e-14,
+       -205.0,
+       1534.971470710996
+      ],
+      "bbox_min": [
+       -6.999999999999955,
+       -212.0,
+       1112.99
+      ],
+      "found": true,
+      "xor": {
+       "common": 123138.74529604857,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
     }
    },
-   "mtime": 1796852730.8074863
+   "mtime": 1796869630.9612727,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\jackscrew.step",
+   "step_exists": true
   },
   "liftmotor": {
    "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\liftmotor.FCStd",
@@ -301,8 +1041,53 @@
       "PartDesign::Pad"
      ],
      "tip": "Bar",
+     "features": [
+      {
+       "name": "Bar",
+       "type": "Pad",
+       "sketch": "Section30x60",
+       "normal": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "origin": [
+        -476.0,
+        155.5,
+        51.05
+       ],
+       "nominal_dir": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "effective_dir": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 871962.9267722677,
+       "changed_volume": 871962.9267722677,
+       "along_min": 0.0,
+       "along_max": 952.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "Section30x60",
+       "dof": 0,
+       "geometry": 292,
+       "constraints": 292
+      }
+     ],
+     "params_sha": "9d7ee3f6bd1e869444845ccfad09a5d79af4375e71e0c57279a1d8e7accb94f1",
      "shape": true,
-     "volume": 871924.510426531,
+     "volume": 871962.9267722671,
      "valid": true,
      "solids": 1,
      "bbox": [
@@ -313,10 +1098,42 @@
       185.50000000000014,
       81.05000000000035
      ],
-     "found": true
+     "com": [
+      -1.2863298929273798e-12,
+      155.50000000000026,
+      51.049999999999955
+     ],
+     "bbox_min": [
+      -476.00000000000045,
+      125.49999999999993,
+      21.049999999999887
+     ],
+     "found": true,
+     "step": {
+      "volume": 871962.9267715629,
+      "com": [
+       1.7089214158472436e-14,
+       155.50000000000514,
+       51.0500000000001
+      ],
+      "bbox_min": [
+       -476.0,
+       125.5,
+       21.05
+      ],
+      "found": true,
+      "xor": {
+       "common": 871962.9267715637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
     }
    },
-   "mtime": 1796852817.7939572
+   "mtime": 1796869660.6120403,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\t_crossbar.step",
+   "step_exists": true
   },
   "t_joint": {
    "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\t_joint.FCStd",
@@ -334,8 +1151,53 @@
       "PartDesign::Pad"
      ],
      "tip": "Bar",
+     "features": [
+      {
+       "name": "Bar",
+       "type": "Pad",
+       "sketch": "Section30x60",
+       "normal": [
+        1.2246467991473532e-16,
+        1.0,
+        -2.220446049250313e-16
+       ],
+       "origin": [
+        0.0,
+        -518.5,
+        51.05000000000011
+       ],
+       "nominal_dir": [
+        1.2246467991473532e-16,
+        1.0,
+        -2.220446049250313e-16
+       ],
+       "effective_dir": [
+        1.2246467991473532e-16,
+        1.0,
+        -2.220446049250313e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 589857.2739930043,
+       "changed_volume": 589857.2739930043,
+       "along_min": -1.0090349185363553e-14,
+       "along_max": 644.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "Section30x60",
+       "dof": 0,
+       "geometry": 292,
+       "constraints": 292
+      }
+     ],
+     "params_sha": "9d7ee3f6bd1e869444845ccfad09a5d79af4375e71e0c57279a1d8e7accb94f1",
      "shape": true,
-     "volume": 589831.2864650058,
+     "volume": 589857.273993004,
      "valid": true,
      "solids": 1,
      "bbox": [
@@ -346,10 +1208,42 @@
       125.5,
       81.05000000000011
      ],
-     "found": true
+     "com": [
+      -3.0097681865355997e-15,
+      -196.50000000000006,
+      51.05000000000015
+     ],
+     "bbox_min": [
+      -30.00000000000006,
+      -518.5,
+      21.04999999999989
+     ],
+     "found": true,
+     "step": {
+      "volume": 589857.2739925332,
+      "com": [
+       -3.479638177817171e-12,
+       -196.50000000000034,
+       51.04999999999999
+      ],
+      "bbox_min": [
+       -30.0,
+       -518.5,
+       21.05
+      ],
+      "found": true,
+      "xor": {
+       "common": 589857.2739925343,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
     }
    },
-   "mtime": 1796852811.457895
+   "mtime": 1796869658.0644486,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\t_stem.step",
+   "step_exists": true
   },
   "tie_segment": {
    "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\tie_segment.FCStd",
@@ -383,6 +1277,65 @@
       "PartDesign::Pocket"
      ],
      "tip": "TabNotch",
+     "features": [
+      {
+       "name": "TabNotch",
+       "type": "Pocket",
+       "sketch": "NotchProfile",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        296.43910227452216
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -15.464021650037466,
+       "changed_volume": 15.464021650050746,
+       "along_min": 0.9999999999999432,
+       "along_max": 2.2999999999999545
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "Ring",
+       "axis_object": "RingProfile",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "RingProfile",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "NotchProfile",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      }
+     ],
+     "params_sha": "94f2c5488fdbf49a58cf4172d99787cceafa005f116912eeda0904919dc237bc",
      "shape": true,
      "volume": 2192.124389833578,
      "valid": true,
@@ -395,10 +1348,42 @@
       86.05880000000008,
       295.4391022745222
      ],
-     "found": true
+     "com": [
+      -0.4791604108357291,
+      -0.3610732682341497,
+      294.78910227452286
+     ],
+     "bbox_min": [
+      -86.0588,
+      -86.05879999999993,
+      294.13910227452214
+     ],
+     "found": true,
+     "step": {
+      "volume": 2192.1243898335742,
+      "com": [
+       -0.47916041083602195,
+       -0.3610732682341901,
+       294.78910227451996
+      ],
+      "bbox_min": [
+       -86.0588,
+       -86.0588,
+       294.13910227452
+      ],
+      "found": true,
+      "xor": {
+       "common": 2192.1243898335742,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
     }
    },
-   "mtime": 1796852730.466859
+   "mtime": 1796869634.0853555,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\washer.step",
+   "step_exists": true
   },
   "wingnut": {
    "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\wingnut.FCStd",
