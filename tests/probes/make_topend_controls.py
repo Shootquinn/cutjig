@@ -19,7 +19,10 @@ Builds planted shapes in memory (nothing saved but the result JSON) and measures
   m3_flank_5       the cube 5 above the plate: flank_gap 5 (clip empty, full call)
   m4_sun_pocket    axis_xy of a z-axis sun (journal r 7.4, body r 26) with an off-axis pocket at theta 180: [0, 0]
   m4_sun_shift     the same sun translated 0.05 in x: [0.05, 0]
-  m4_sun_pocket_com  its centre of mass xy (the old read)"""
+  m4_sun_pocket_com  its centre of mass xy (the old read)
+  p4d_push         planet stand-in (r 20, 24 teeth) pushed 0.2 radially into a ring stand-in (inner r 60): clipped and full common, clip box
+  p4d_clear        the same planet 0.2 short of the ring: clipped common 0
+  p4d_sweep        internal_sweep of the pushed pair with the planet as a gear id"""
 import json
 import math
 import os
@@ -90,6 +93,20 @@ def main():
     sh = sun.copy()
     sh.translate(V(0.05, 0, 0))
     out["m4_sun_shift"] = PT.axis_xy(sh)
+    def planet(cx):
+        g = Part.makeCylinder(18.0, 20.0, V(cx, 0, 0))
+        for k in range(24):
+            t = Part.makeBox(4.0, 2.0, 20.0, V(16.0, -1.0, 0))
+            t.rotate(V(0, 0, 0), V(0, 0, 1), 15.0 * k)
+            t.translate(V(cx, 0, 0))
+            g = g.fuse(t)
+        return g.removeSplitter().Solids[0]
+    ring = Part.makeCylinder(80.0, 20.0, V(0, 0, 0)).cut(Part.makeCylinder(60.0, 20.0, V(0, 0, 0)))
+    push = planet(40.2)
+    v, bx = PT.clip_common(push, ring, 3.0)
+    out["p4d_push"] = {"clipped": v, "full": push.common(ring).Volume, "box": bx}
+    out["p4d_clear"] = PT.clip_common(planet(39.8), ring, 3.0)[0]
+    out["p4d_sweep"] = PT.internal_sweep({"te_planet_0": push, "te_ring_0": ring}, {"te_planet_0"})
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print("TOPEND_CONTROLS_OK %.1f s" % (time.time() - t0), flush=True)

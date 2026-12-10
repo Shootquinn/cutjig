@@ -63,16 +63,18 @@ def box_gap(a, b):
     return math.sqrt(sum(v * v for v in d))
 
 
-def internal_sweep(shapes):
-    """{id: shape} in one frame: every pair; returns {"pairs": n, "common": {a|b: v > 1e-9}, "over": [[a, b, v] with v > OVL]}."""
+def internal_sweep(shapes, gear_ids=()):
+    """{id: shape} in one frame: every pair; returns {"pairs": n, "common": {a|b: v > 1e-9}, "over": [[a, b, v] with v > OVL]}.
+    A pair with an id in gear_ids takes its common through clip_common with a 1 mm grow (amendment 12.6.4 P4d)."""
     ids = sorted(shapes)
+    gear_ids = set(gear_ids)
     n, com, over = 0, {}, []
     for i, a in enumerate(ids):
         for b in ids[i + 1:]:
             n += 1
             if box_gap(bbox(shapes[a]), bbox(shapes[b])) > 1e-6:
                 continue
-            v = shapes[a].common(shapes[b]).Volume
+            v = clip_common(shapes[a], shapes[b], 1.0)[0] if (a in gear_ids or b in gear_ids) else shapes[a].common(shapes[b]).Volume
             if v > 1e-9:
                 com[f"{a}|{b}"] = v
             if v > OVL:
@@ -117,17 +119,31 @@ def teeth_entries(rec, ins):
     return ins.get("teeth") or rec.get("teeth", [])
 
 
+def clip_near(a, b, margin):
+    """(small, big clipped to small's bbox grown by margin, clip box [xmin, ymin, zmin, xmax, ymax, zmax]); small = the shape with the
+    shorter bbox diagonal. One helper for P4b (flank_gap) and P4d (clip_common)."""
+    import FreeCAD as App
+    import Part
+    small, big = (a, b) if a.BoundBox.DiagonalLength <= b.BoundBox.DiagonalLength else (b, a)
+    bb = small.BoundBox
+    box = [bb.XMin - margin, bb.YMin - margin, bb.ZMin - margin, bb.XMax + margin, bb.YMax + margin, bb.ZMax + margin]
+    clip = Part.makeBox(box[3] - box[0], box[4] - box[1], box[5] - box[2], App.Vector(*box[:3]))
+    return small, big.common(clip), box
+
+
+def clip_common(a, b, margin=3.0):
+    """(common volume, clip box). The common of a and b lies inside small's bbox, which the clip contains, so the volume equals the
+    full-shape common; the boolean runs on the clipped big shape (amendment 12.6.4 P4d: full helical gears about 500 s per pair)."""
+    small, near, box = clip_near(a, b, margin)
+    return (small.common(near).Volume if near.Solids else 0.0), box
+
+
 def flank_gap(a, b, margin=3.0):
     """Least distance a to b with the larger shape clipped to the smaller's bbox enlarged by margin (amendment 12.6.4 P4b:
     full-gear distToShape on the 96T drill set returns a false 0 at a toe vertex 69 to 268 from the pinion). Falls back to the
     full call when the clip is empty (gap over margin)."""
-    import Part
-    small, big = (a, b) if a.BoundBox.DiagonalLength <= b.BoundBox.DiagonalLength else (b, a)
-    bb = small.BoundBox
-    clip = Part.makeBox(bb.XLength + 2 * margin, bb.YLength + 2 * margin, bb.ZLength + 2 * margin,
-                        __import__("FreeCAD").Vector(bb.XMin - margin, bb.YMin - margin, bb.ZMin - margin))
-    near = big.common(clip)
-    return small.distToShape(near)[0] if near.Solids else small.distToShape(big)[0]
+    small, near, _ = clip_near(a, b, margin)
+    return small.distToShape(near)[0] if near.Solids else small.distToShape(b if small is a else a)[0]
 
 
 def count_teeth(sh, entry):
@@ -303,7 +319,8 @@ def main():
                 shapes[ins["id"]] = (pid, sh)
         finally:
             App.closeDocument(doc.Name)
-    data["internal"] = internal_sweep({k: v[1] for k, v in shapes.items()})
+    gear_ids = {i["id"] for r in recs.values() for i in r.get("instances", []) if r.get("teeth") or i.get("teeth")}
+    data["internal"] = internal_sweep({k: v[1] for k, v in shapes.items()}, gear_ids)
     # box and ring holes
     bd = common.get(p, "te_box.bolt_hole_d")
     data["box_holes"] = {k: by_lobe(vertical_holes(sh, bd)) for k, (pid, sh) in shapes.items() if pid == "te_support_box"}
@@ -349,7 +366,8 @@ def main():
             for other in ins.get("meshes_with", []):
                 if ins["id"] < other and ins["id"] in shapes and other in shapes:
                     a, b = shapes[ins["id"]][1], shapes[other][1]
-                    data["gear_pairs"].append({"a": ins["id"], "b": other, "common": a.common(b).Volume, "least_flank": flank_gap(a, b)})
+                    v, box = clip_common(a, b, 3.0)   # P4d
+                    data["gear_pairs"].append({"a": ins["id"], "b": other, "common": v, "clip_box": box, "least_flank": flank_gap(a, b)})
     data["psru"] = {}
     for stage in ("in", "out"):
         pl = [list(sh.CenterOfMass)[:2] for k, (pid, sh) in shapes.items() if pid == f"te_planet_{stage}"]
@@ -372,7 +390,7 @@ def main():
     data["rod"] = {"z": [rod.BoundBox.ZMin, rod.BoundBox.ZMax] if rod else None, "length": rod.BoundBox.ZLength if rod else None,
                    "af": (hex_faces(rod, af) or {}).get("af") if rod else None,
                    "sun_hex": hex_faces(sun, af) if sun else None, "hub_hex": hex_faces(hub, af) if hub else None,
-                   "seat": {"partner": seat_on, "least": sun.distToShape(seat)[0], "common": sun.common(seat).Volume} if (sun and seat) else None,
+                   "seat": {"partner": seat_on, "least": sun.distToShape(seat)[0], "common": clip_common(sun, seat, 1.0)[0]} if (sun and seat) else None,   # P4d
                    "sun_seated_from": "te_sun_shaft built on its seat (z_F)"}
     # assembly
     if FCSTD.is_file():

@@ -7,14 +7,14 @@
  "rotates": true,
  "frame": "z_F",
  "features": [
-  "ISO 4762 M6 heads dk x k (flange, box-to-ring), ISO 4032 M6 and M5 nuts as hex prisms, ISO 10642 M5 heads as 90 deg cones, ISO 4762 M4 heads; 47 instances"
+  "ISO 4762 M6 heads dk x k (flange, box-to-ring), ISO 4032 M6 and M5 nuts as hex prisms, ISO 10642 M5 heads as 90 deg cones, ISO 4762 M4 heads, sun tie: ISO 4762 M5 x 50 head, PTFE washer 5.5/12 x 1.0, DIN 985 M5 nut; 50 instances"
  ],
- "mass_kg": 0.1461,
- "volume_mm3": 18608.535,
+ "mass_kg": 0.1512,
+ "volume_mm3": 19258.728,
  "bbox": [
   -235.738,
   -152.651,
-  -109.65,
+  -113.3,
   235.738,
   257.0,
   12.0
@@ -727,6 +727,51 @@
     -59.4
    ],
    "rotates": true
+  },
+  {
+   "id": "te_ptfe_sun_tie",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 89.339,
+   "bbox": [
+    -6.0,
+    -6.0,
+    -108.3,
+    6.0,
+    6.0,
+    -107.3
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_head_sun_tie",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -4.25,
+    -4.25,
+    -113.3,
+    4.25,
+    4.25,
+    -108.3
+   ],
+   "rotates": true
+  },
+  {
+   "id": "te_nut_sun_tie",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 277.128,
+   "bbox": [
+    -4.619,
+    -4.0,
+    -66.45,
+    4.619,
+    4.0,
+    -61.45
+   ],
+   "rotates": true
   }
  ],
  "rotates_axis": [
@@ -882,6 +927,16 @@
   ],
   "te_head_retainer_in_e": [
    "te_retainer_in"
+  ],
+  "te_ptfe_sun_tie": [
+   "te_spider_out",
+   "te_head_sun_tie"
+  ],
+  "te_head_sun_tie": [
+   "te_ptfe_sun_tie"
+  ],
+  "te_nut_sun_tie": [
+   "te_sun_shaft"
   ]
  },
  "note": "mass_kg is the steel mass of the proxied heads and nuts; the BOM counts fasteners by line",

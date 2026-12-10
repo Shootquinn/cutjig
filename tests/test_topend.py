@@ -1482,6 +1482,16 @@ def test_ctrl_TE_M3_flank_gap_clipped(shape_ctrl):
 
 
 @inv(4)
+def test_ctrl_TE_M3_clip_common_keeps_planted_overlap(shape_ctrl):
+    d = shape_ctrl["p4d_push"]
+    assert d["clipped"] > 0.01, d                                               # 0.2 radial push still reads with the clip (P4d)
+    assert abs(d["clipped"] - d["full"]) <= 1e-6, d                             # clipped common equals the full-shape common
+    assert len(d["box"]) == 6 and d["box"][3] - d["box"][0] == pytest.approx(2 * (20.0 + 3.0), abs=1e-6)
+    assert shape_ctrl["p4d_clear"] == 0.0                                        # zero control: 0.2 short reads 0
+    fires(te_b8({"internal": shape_ctrl["p4d_sweep"]}, 2), "te_planet_0 | te_ring_0 common")
+
+
+@inv(4)
 def test_ctrl_TE_B7_instance_teeth_axis_used():
     rec_t = [{"name": "pinion", "r": 20.0, "band": [0, 10], "axis": [[0, 150, -60], [0, 1, 0]]}]
     own = [{"name": "pinion", "r": 20.0, "band": [0, 10], "axis": [[129.9, -75, -60], [0.866025, -0.5, 0]]}]
