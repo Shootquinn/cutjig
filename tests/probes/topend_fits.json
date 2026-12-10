@@ -1,5 +1,5 @@
 {
- "doc": "Declared fits for probe_topend internal_sweep (amendment 12.6.4 P4g). Pairs listed here are checked by diameter (cyl: coaxial cylinder faces, gap = bore r - shaft r) or seat face (face: upper part's down face minus lower part's up face at z_key) against want within 0.005; no boolean runs on them. Method after results/topend/c3_fits.json (lane C3 pair()). clip: lane C3 method, both shapes clipped to their grown bbox intersection (grow max(3, want + 2)); least distance and common in the guarded worker; ok when common <= 0.01 and |least - want| <= tol; a timeout leaves the fit unresolved (not ok).",
+ "doc": "Declared fits for probe_topend internal_sweep (amendment 12.6.4 P4g). Pairs listed here are checked by diameter (cyl: coaxial cylinder faces, gap = bore r - shaft r) or seat face (face: upper part's down face minus lower part's up face at z_key) against want within 0.005; no boolean runs on them. Method after results/topend/c3_fits.json (lane C3 pair()). clip: lane C3 method, both shapes clipped to their grown bbox intersection (grow max(3, want + 2)); least distance and common in the guarded worker; ok when common <= 0.01 and |least - want| <= tol; a timeout leaves the fit unresolved (not ok). mesh_c3: PSRU mesh pair taken from lane C3's clipped mesh check (results/topend/c3_fits.json meshes): ok when common <= 0.01, least > 1e-6 and the source file is not older than either part's FCStd; no probe boolean.",
  "tol": 0.005,
  "fits": [
   {
@@ -536,6 +536,118 @@
    "b": "te_nut_carrier_330",
    "want": 0.0,
    "note": "carrier nut in the spider-rim pocket (proxy at te_psru.carrier_nut_z as built by B2) (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "mesh_c3",
+   "a": "te_planet_out_030",
+   "b": "te_sun_shaft",
+   "source": "results/topend/c3_fits.json meshes",
+   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
+  },
+  {
+   "kind": "mesh_c3",
+   "a": "te_planet_out_030",
+   "b": "te_ring_out",
+   "source": "results/topend/c3_fits.json meshes",
+   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
+  },
+  {
+   "kind": "mesh_c3",
+   "a": "te_planet_out_150",
+   "b": "te_sun_shaft",
+   "source": "results/topend/c3_fits.json meshes",
+   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
+  },
+  {
+   "kind": "mesh_c3",
+   "a": "te_planet_out_150",
+   "b": "te_ring_out",
+   "source": "results/topend/c3_fits.json meshes",
+   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
+  },
+  {
+   "kind": "mesh_c3",
+   "a": "te_planet_out_270",
+   "b": "te_sun_shaft",
+   "source": "results/topend/c3_fits.json meshes",
+   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
+  },
+  {
+   "kind": "mesh_c3",
+   "a": "te_planet_out_270",
+   "b": "te_ring_out",
+   "source": "results/topend/c3_fits.json meshes",
+   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
+  },
+  {
+   "kind": "mesh_c3",
+   "a": "te_planet_in_018",
+   "b": "te_sun_shaft",
+   "source": "results/topend/c3_fits.json meshes",
+   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
+  },
+  {
+   "kind": "mesh_c3",
+   "a": "te_planet_in_018",
+   "b": "te_ring_in",
+   "source": "results/topend/c3_fits.json meshes",
+   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
+  },
+  {
+   "kind": "mesh_c3",
+   "a": "te_planet_in_090",
+   "b": "te_sun_shaft",
+   "source": "results/topend/c3_fits.json meshes",
+   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
+  },
+  {
+   "kind": "mesh_c3",
+   "a": "te_planet_in_090",
+   "b": "te_ring_in",
+   "source": "results/topend/c3_fits.json meshes",
+   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
+  },
+  {
+   "kind": "mesh_c3",
+   "a": "te_planet_in_162",
+   "b": "te_sun_shaft",
+   "source": "results/topend/c3_fits.json meshes",
+   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
+  },
+  {
+   "kind": "mesh_c3",
+   "a": "te_planet_in_162",
+   "b": "te_ring_in",
+   "source": "results/topend/c3_fits.json meshes",
+   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
+  },
+  {
+   "kind": "mesh_c3",
+   "a": "te_planet_in_234",
+   "b": "te_sun_shaft",
+   "source": "results/topend/c3_fits.json meshes",
+   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
+  },
+  {
+   "kind": "mesh_c3",
+   "a": "te_planet_in_234",
+   "b": "te_ring_in",
+   "source": "results/topend/c3_fits.json meshes",
+   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
+  },
+  {
+   "kind": "mesh_c3",
+   "a": "te_planet_in_306",
+   "b": "te_sun_shaft",
+   "source": "results/topend/c3_fits.json meshes",
+   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
+  },
+  {
+   "kind": "mesh_c3",
+   "a": "te_planet_in_306",
+   "b": "te_ring_in",
+   "source": "results/topend/c3_fits.json meshes",
+   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
   }
  ]
 }

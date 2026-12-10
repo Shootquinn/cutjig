@@ -1532,6 +1532,28 @@ def test_ctrl_TE_B8_declared_fit_by_geometry(shape_ctrl):
 
 
 @inv(4)
+def test_ctrl_TE_B8_mesh_c3_source_fresh_and_clear(tmp_path):
+    src, fc = tmp_path / "c3_fits.json", tmp_path / "te_planet_in.FCStd"
+    fc.write_text("x")
+    row = {"a": "te_planet_in_018", "b": "te_ring_in", "common_mm3": 0.0, "least": 0.1302}
+    fit = {"kind": "mesh_c3", "a": "te_planet_in_018", "b": "te_ring_in", "source_path": str(src), "cache_path": str(tmp_path), "tol": 0.005}
+    pid_of = {"te_planet_in_018": "te_planet_in", "te_ring_in": "te_ring_in"}
+    src.write_text(json.dumps({"meshes": [row]}))
+    os.utime(fc, (1000, 1000))
+    os.utime(src, (2000, 2000))
+    r = PT.fit_check(fit, {}, None, None, pid_of)
+    assert r["ok"] and r["gap"] == 0.1302, r                                     # C3 mesh, fresh, clear: passes
+    src.write_text(json.dumps({"meshes": [dict(row, common_mm3=1.0)]}))
+    os.utime(src, (2000, 2000))
+    assert not PT.fit_check(fit, {}, None, None, pid_of)["ok"]                    # C3 overlap 1 mm3 fails
+    src.write_text(json.dumps({"meshes": [row]}))
+    os.utime(src, (2000, 2000))
+    os.utime(fc, (3000, 3000))
+    r = PT.fit_check(fit, {}, None, None, pid_of)
+    assert not r["ok"] and "older than te_planet_in.FCStd" in r["error"], r     # part rebuilt after the C3 check: fails
+
+
+@inv(4)
 def test_ctrl_TE_B7_instance_teeth_axis_used():
     rec_t = [{"name": "pinion", "r": 20.0, "band": [0, 10], "axis": [[0, 150, -60], [0, 1, 0]]}]
     own = [{"name": "pinion", "r": 20.0, "band": [0, 10], "axis": [[129.9, -75, -60], [0.866025, -0.5, 0]]}]

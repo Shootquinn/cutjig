@@ -249,7 +249,7 @@ def z_faces(sh, z, nz, tol=0.5):
     return out
 
 
-def fit_check(fit, shapes, p, common):
+def fit_check(fit, shapes, p, common, pid_of=None):
     """P4g declared fit by geometry, no boolean. cyl: coaxial cylinder faces near the nominal radii, gap = bore r - shaft r (the pair
     closest to want). face: least (down face z of upper) - (up face z of lower) over faces near z_key whose plan boxes overlap."""
     r = dict(fit, gap=None, ok=False)
@@ -275,6 +275,25 @@ def fit_check(fit, shapes, p, common):
             r["error"] = "no coaxial cylinder faces at the nominal diameters"
             return r
         r["gap"] = best
+    elif fit["kind"] == "mesh_c3":   # P4g: PSRU mesh from lane C3's clipped mesh check, with a staleness check
+        src = pathlib.Path(fit.get("source_path") or ROOT / "results" / "topend" / "c3_fits.json")
+        if not src.is_file():
+            r["error"] = "results/topend/c3_fits.json missing"
+            return r
+        row = next((x for x in json.loads(src.read_text(encoding="utf-8")).get("meshes", [])
+                    if {x["a"], x["b"]} == {fit["a"], fit["b"]}), None)
+        if row is None:
+            r["error"] = "pair not in c3_fits.json meshes"
+            return r
+        cache = pathlib.Path(fit.get("cache_path") or CACHE)
+        fc = [cache / f"{(pid_of or {}).get(i, '')}.FCStd" for i in (fit["a"], fit["b"])]
+        stale = [str(f.name) for f in fc if f.is_file() and f.stat().st_mtime > src.stat().st_mtime]
+        r.update(gap=row["least"], common=row["common_mm3"], source=fit.get("source"), source_mtime=src.stat().st_mtime)
+        if stale:
+            r["error"] = f"c3_fits.json older than {', '.join(stale)}"
+            return r
+        r["ok"] = row["common_mm3"] <= OVL and row["least"] > CONTACT_TOL
+        return r
     elif fit["kind"] == "clip":
         import FreeCAD as App
         import Part
@@ -312,7 +331,7 @@ def fit_check(fit, shapes, p, common):
     return r
 
 
-def declared_fits(shapes, p, common, path=None):
+def declared_fits(shapes, p, common, path=None, pid_of=None):
     """{frozenset(ids): [fit results]} from tests/probes/topend_fits.json (P4g)."""
     path = path or FITS
     if not path.is_file():
@@ -321,8 +340,8 @@ def declared_fits(shapes, p, common, path=None):
     out = {}
     for f in doc.get("fits", []):
         f = dict(f, tol=doc.get("tol", 0.005))
-        ids = frozenset((f["shaft"], f["bore"]) if f["kind"] == "cyl" else (f["a"], f["b"]) if f["kind"] == "clip" else (f["upper"], f["lower"]))
-        out.setdefault(ids, []).append(fit_check(f, shapes, p, common))
+        ids = frozenset((f["shaft"], f["bore"]) if f["kind"] == "cyl" else (f["upper"], f["lower"]) if f["kind"] == "face" else (f["a"], f["b"]))
+        out.setdefault(ids, []).append(fit_check(f, shapes, p, common, pid_of))
     return out
 
 
@@ -610,7 +629,8 @@ def main():
     gear_ids = {i["id"] for r in recs.values() for i in r.get("instances", []) if r.get("teeth") or i.get("teeth")}
     stage("internal_sweep", instances=len(shapes), gears=len(gear_ids))
     sh_only = {k: v[1] for k, v in shapes.items()}
-    data["internal"] = internal_sweep(sh_only, gear_ids, declared_fits(sh_only, p, common))
+    pid_of = {k: v[0] for k, v in shapes.items()}
+    data["internal"] = internal_sweep(sh_only, gear_ids, declared_fits(sh_only, p, common, pid_of=pid_of))
     # box and ring holes
     stage("holes")
     bd = common.get(p, "te_box.bolt_hole_d")
