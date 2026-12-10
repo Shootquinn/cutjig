@@ -1,0 +1,145 @@
+# Step 12.6.0 Software Engineer: tests per sub-step and test plan specification (The Software Engineer, 2026-12-10)
+
+Deliverable under test: the released top end (te_ params block, per-part FCStds and STEPs in `parts_cache/topend/` and `output/topend/`, the top-end assembly and clash sweep, `release/topend/`). One plan, one file: `tests/test_topend.py`. 62 tests, 1 invariant, 57 scripted checks each with at least one `ctrl_` control.
+
+## A. Sub-step line changes
+
+**12.6.1**
+- Quote: "Done: `step12.6.0_software_engineer_tests.md` signed; `tests/test_topend.py` collects, every test red for its stated reason; every control fires. Outputs: `tests/test_topend.py`, `results/topend/red_run.log`."
+- New: "Done: `tests/test_topend.py` collects the 62 TE tests and their `ctrl_` functions; 61 tests red for the reason in the plan table; TE-P4 passes and is labelled invariant (no edit exists yet); every `ctrl_` fires; signature line in section D filled. Outputs: `tests/test_topend.py`, `tests/probes/probe_topend.py`, `tests/probes/probe_topend_clash.py`, `tests/probes/make_topend_controls.py`, `results/topend/red_run.log`."
+
+**12.6.2**
+- Quote: "Done: params loads; te_ keys green; ratings file has every member at ≤ 1.0."
+- New: "Done: `-m s2` green: TE-P1 to TE-P7, TE-R1, TE-H1. `build_parts/te_keys.py` lands here: `DERIVED` (formula per DERIVED te_ key) and `SOURCES` (te_ key to 12.1 file and field) registries, read by TE-P6 and TE-P7. `ring.support_box_holes` and `_hole_d` carry status DERIVED, a source naming the te_box footprint keys, and no 'working values' text."
+
+**12.6.3**
+- Quote: "Done: the definition file gives each curve as equations with sample points; the scripted checks pass (pitch apex coincidence, tooth thickness at the heel, involute base radius, helix lead); the Topologist signs mesh senses and face classes."
+- New: "Done: `-m s3` green: TE-G1 to TE-G8 and TE-G10, pure python on `build_parts/te_geometry.py` (no FreeCAD), sample points written to `results/topend/geometry_samples.json`; TE-G9 Topologist SIGN line."
+
+**12.6.4**
+- Quote: "One Body per instance in `parts_cache/topend/<part>.FCStd` with a `<part>.json` (`moves: true`)."
+- New: "One Body per instance in `parts_cache/topend/<part>.FCStd` with a `<part>.json` carrying `moves: true`, `frame: "z_F"`, `make` (print, cut, outside, bought), `print_round` (true only for round printed parts, Design Notes 32), `features` (the PartBuild labels), and per instance volume and bbox in z_F. Bought parts that occupy space (balls, bushings, couplings, dowels) get solids. Proxies are Part::Feature records with `material: none`: `te_motor_envelope` (NEMA 23 and 17 bodies plus rear keep-out, F27), `te_fastener_heads`, `te_stop_sleeve_env` (Sean has no record for the stop sleeve envelope)."
+- Quote: "Top-end internal sweep at zero tolerance."
+- New: "Top-end internal sweep: every top-end instance pair at its z_F position, common volume ≤ 0.01 mm3 (LLM-PLM 7.4). Press and transition fits are modelled line-to-line at nominal; gear pairs at their backlash."
+- Quote: "Done: all parts build valid; internal sweep 0 overlaps; Designer PASS on completeness."
+- New: "Done: `-m s4` green: TE-H2, TE-B1 to TE-B8, TE-B12, TE-B13; TE-B14 Designer PASS."
+
+**12.6.5**
+- Quote: "Done: parity FCStd against STEP (volume 1e-5, bbox 1e-3); preflight match on rerun; suite green for these ids."
+- New: "Done: `-m s5` green: TE-B9 to TE-B11 (Sean's FP-5, FP-6, FP-9 by import: symmetric difference ≤ 1e-5 of the STEP volume, centre of mass and bbox minimum within 1e-3 mm), and the `-m s4` set rerun on the production FCStds."
+
+**12.6.6**
+- Quote: "`build_parts/te_assemble.py` writes `output/topend/topend_assembly.FCStd` (App::Link per instance)."
+- New: "`build_parts/te_assemble.py` writes `output/topend/topend_assembly.FCStd` (App::Link per instance, LinkTransform False), `output/topend/topend_assembly.step` exported from it, and the ledger `results/topend/assembly_ledger.json`. `tests/probes/probe_topend.py` imports `rows` from `probe_step8_assembly.py`; that probe hard-codes `jig_assembly.FCStd` and is not run on the top end."
+- Quote: "The sweep runs `Part.common` between every top-end solid (motor envelopes and keep-outs included, F27) and every Sean solid at 5 poses."
+- New: "`tests/probes/probe_topend_clash.py` runs `Part.common` between every top-end instance (proxies included) and every instance of every `parts_cache/step8/*.json` record (proxies included) at the 5 poses. Moving-against-moving pairs (drill_ring, stabilizer_ring, link_socket and the other `moves: true` records) are swept with the rest. A pair skips the boolean only when its bounding boxes are disjoint; there is no distance prefilter and no named pair list. Top-end against fixed Sean instances is also sampled over dz from capture_end to top_stop at 5 mm with the 8.6.5 Lipschitz rule (`probe_step8_sweep.py` sampling by import). clash.json records the pair count, the Sean commit sha and the least clearance per pair."
+- Done appended: "`-m s6` green: TE-A1 to TE-A5, TE-M1 to TE-M7, TE-K1 to TE-K5."
+
+**12.6.7**
+- Quote: "Done: every part id in bom and in exactly one of print, cut or outside operation; Designer PASS."
+- New: "Done: `-m s7` green: TE-L1 to TE-L7; TE-L8 Designer PASS. Every release table carries an `Id` column (bom TB-nn, cut TC-nn, print TP-nn, drilling TD-nn, operations TO-nn, assembly TA-nn) and a `Part id` column; tests key on those two columns, names are free text. `release/release_check.py` is not run on `release/topend/` (step8 paths and PRINT_MAX 300 are hard-coded there); its `read_tables` is imported."
+
+**12.6.8**
+- Quote: "Done: suite green or each failure dispositioned;"
+- New: "Done: the three probes rerun, then `python -m pytest tests/test_topend.py` in full; 62 green or each failure dispositioned (TE-H3 can close red pending Sean's drill_ring rebuild, disposition 'Sean'); every `ctrl_` fires; signed in `step12.6.8_check_results.md`;"
+
+## B. Test plan specification
+
+Values are read from params at run time; the numbers in the Source column state the current key value and its basis, the tests do not pin them. A = automated, M = manual. Sub-step = where the test turns green.
+
+| ID | What is tested | Pass criterion | Evidence | A/M | Green | Source (tag) | Known-bad control |
+|---|---|---|---|---|---|---|---|
+| TE-P1 | te_ sections present | te_bevel, te_flange, te_pinion, te_race, te_box, te_backcap, te_psru, te_sun, te_rod, te_fast, te_join all present; params loads and `common.validate_params` passes | pytest | A | 12.6.2 | M2 (DECLARED) | te_race removed fires |
+| TE-P2 | te_ leaf form | every te_ leaf has value, unit, non-empty source, status in MEASURED/DERIVED/DECLARED/ASSUMED | pytest, per key message | A | 12.6.2 | M2 | leaf with empty source fires; status "TBD" fires |
+| TE-P3 | block position | te_ sections are one contiguous block after the last non-te_ section | pytest | A | 12.6.2 | M2 | te_ section ahead of `ring:` fires |
+| TE-P4 | Sean's sections untouched | params diff against BASE_SHA (the 12.6.1 commit), outside te_: only `ring.support_box_holes`, `ring.support_box_hole_d` change. Invariant at red | `git show BASE_SHA:params.yaml` compare | A | 12.6.1 | M2 | synthetic diff on `ring.thickness` fires |
+| TE-P5 | F11 sizes are keys | keys present, numeric, status set: bevel blank thickness (drill, iris), pinion section, V and arc insert sections, barrel and ring-pin dowel lengths, PSRU ring count | pytest | A | 12.6.2 | FIND F11 | dowel key missing fires |
+| TE-P6 | DERIVED keys recompute | every DERIVED te_ key in `te_keys.DERIVED` recomputes within 1e-3 (pitch dia m z, cone angles, cone distance, Z_v, insert sections from radii, dowel lengths from radii, stack sum) | pytest | A | 12.6.2 | LR6, BC (DERIVED) | te_bevel pitch dia +0.1 fires |
+| TE-P7 | values equal their 12.1 source | every key in `te_keys.SOURCES` equals the cited file field (VAL, LR6, BC section JSON, proposed_params `pinion.*`) to its stated decimals | pytest | A | 12.6.2 | VAL, LR6, BC (DECLARED) | one value perturbed 0.01 fires |
+| TE-R1 | ratings | `results/topend/ratings.json` rows: iris flange hex pocket, cup ring-pin bearing, flange insert pull-out, box bushing seat at W+T and iris fault; each ratio ≤ 1.0; every input names a te_ key present in params | pytest | A | 12.6.2 | HO (A) 110.2 N, MAT 311 N (DERIVED) | ratio 1.01 fires; unknown key fires |
+| TE-H1 | ring hole key fixed | `ring.support_box_holes`, `_hole_d` status DERIVED, source names te_box keys, no "working values"; hole_d ≥ te_fast box bolt d + 0.4 | pytest | A | 12.6.2 | M1, F7 | ASSUMED status fires |
+| TE-H2 | box holes match key | te_support_box probed bolt-hole axes in the lobe frame equal `ring.support_box_holes` within 0.01; diameter equals te_box bolt hole key | probe topend.json | A | 12.6.4 | M1 | hole shifted 0.5 fires |
+| TE-H3 | Sean's ring matches box | drill_ring FCStd lobe hole axes (Sean probe) equal te_support_box holes within 0.01 | step8_fcstd probe | A | after Sean rebuild | F7 | ring hole shifted 0.5 fires |
+| TE-G1 | pitch apex coincidence (definition) | bevel and pinion pitch cones meet at the apex key per set (drill, iris) within 0.01 | te_geometry | A | 12.6.3 | LR6 apex z_F -32.00 / 59.91 (DERIVED) | apex +0.1 fires |
+| TE-G2 | cone angles | δ_p + δ_g = Σ within 1e-6 deg; δ = atan(z1/z2) | te_geometry | A | 12.6.3 | LR6 16/96, Σ 90 (DECLARED) | 16/95 fires |
+| TE-G3 | back-cone involute | heel and toe sample points on the involute of r_b = (Z_v m / 2) cos α within 1e-3; Z_v = z / cos δ | samples JSON | A | 12.6.3 | LR6 Z_v 16.221 / 583.945 (DERIVED) | α 25 fires |
+| TE-G4 | heel tooth thickness | thickness at heel pitch = Gleason value from the addendum keys less backlash / 2, within 0.005 | te_geometry | A | 12.6.3 | LR6 addenda 5.065 / 1.935 (DERIVED) | unmodified addendum fires |
+| TE-G5 | taper to apex | toe section = heel section scaled (A − F) / A about the apex within 1e-3 | samples JSON | A | 12.6.3 | LR6 face 30 (DERIVED) | toe unscaled fires |
+| TE-G6 | PSRU helix | lead = π d / tan β, d = z m_n / cos β; quarter-turn segment ends on the helix within 1e-3 | samples JSON | A | 12.6.3 | VAL psru m_n 1.8608, β 21.5 (MEASURED) | β 20 fires |
+| TE-G7 | PSRU counts | per stage z_r = z_s + 2 z_p; (z_s + z_r) / n integer; centre distance (z_s + z_p) m_n / (2 cos β) equals the planet pin circle key | te_geometry | A | 12.6.3 | VAL psru counts (MEASURED) | 3 planets on 60/100 fires |
+| TE-G8 | race groove and balls | V flanks ±45° through apex key; arc radius and centre keys; ball centre at ball radius from each contact surface within 1e-3; n π-pitch gap: π D_pitch / n − d_ball > 0 | te_geometry | A | 12.6.3 | H5 74 x 12.7 on Ø302 (DECLARED); MAT R 6.40 | n = 75 fires |
+| TE-G9 | Topologist cross-review | `step12.6.3_topologist_crossreview.md` SIGN line; mesh senses and face classes listed | file | M | 12.6.3 | M7 | none (manual) |
+| TE-G10 | insert recess | each groove profile inside its insert section with wall ≥ te_race wall key | te_geometry | A | 12.6.3 | MAT r 141.0 to 161.0, 143.0 to 159.0 (DERIVED) | V insert r_in 145 fires |
+| TE-B1 | FCStd and Body | FP-1 to FP-4 by import on `topend_fcstd.json`: FCStd exists, Label = instance id, one PartDesign::Body, feature and Tip; Part::Feature only for te proxies | probe | A | 12.6.4 | LLM-PLM 2.4 | Sean ctrl_nofile, ctrl_type, ctrl_nofeat reused |
+| TE-B2 | part-id set | `parts_cache/topend/*.json` stems equal the PARTS registry (section A part list ids) | pytest | A | 12.6.4 | plan section A | te_spider_out absent fires |
+| TE-B3 | record fields | frame z_F, moves true, make in the four words, material, features, instances; print_round only on make print | pytest | A | 12.6.4 | M3, M5 | moves false fires |
+| TE-B4 | solid health | FP-7, FP-11, FP-12 by import: valid, one solid, sketch DoF 0, Revolution axes named | probe | A | 12.6.4 | LLM-PLM 2.4 | ctrl_solids reused |
+| TE-B5 | feature direction | FP-10 by import | probe | A | 12.6.4 | Step 8.75.8c | Reversed Pad fires |
+| TE-B6 | functional features | probed feature labels equal the record `features` labels; each part's required labels (teeth, bore, torque feature, bolt and dowel holes, recess, groove) present | probe | A | 12.6.4 | LLM-PLM 7.6 | deleted hole fires |
+| TE-B7 | tooth count, one tool | teeth counted on a section at the heel pitch radius = z key (96, 16, PSRU counts); teeth come from one PartDesign::Boolean | probe | A | 12.6.4 | LLM-PLM 2.6 | 95-tooth bevel fires |
+| TE-B8 | internal sweep | every top-end pair common ≤ 0.01 mm3 | probe | A | 12.6.4 | LLM-PLM 7.4 (DECLARED) | two te solids 5 mm into each other fire; line-to-line pair reads ≤ 0.01 |
+| TE-B9 | volume and bbox | FP-5, FP-6 by import | probe | A | 12.6.5 | records | ctrl_vol, ctrl_bbox reused |
+| TE-B10 | STEP parity | FP-9 by import, STEP folder `output/topend` | probe | A | 12.6.5 | LLM-PLM 5.2.1 | 0.5 mm sketch shift fires |
+| TE-B11 | preflight | every `pd_te_*.py` and `te_assemble.py` calls preflight before newDocument (AST); stored ParamsSha256 equals the current slice | pytest | A | 12.6.5 | LLM-PLM 5.2.1 | call after newDocument fires; slice edit fires |
+| TE-B12 | probe fresh | FP-8 by import | pytest | A | 12.6.4 | | stale probe fires |
+| TE-B13 | print envelope | make print: every bbox extent ≤ 300; print_round parts ≤ 360 and x, y extents within 1 % | probe | A | 12.6.4 | Design Notes 32 (DECLARED) | 310 x 200 plate fires; Ø361 round fires; Ø337.15 round passes |
+| TE-B14 | completeness | Designer PASS file | file | M | 12.6.4 | LLM-PLM 7.6 | none (manual) |
+| TE-A1 | links | F-09 by import: one link per instance, count = instance sum, LinkTransform False | probe | A | 12.6.6 | LLM-PLM 2.7 | missing link fires |
+| TE-A2 | join | link base z at start = drill_ring.json bbox z min − te_join.ring_underside_zF within 0.01 | probe | A | 12.6.6 | HO z_F −88 (DECLARED); ring.position_above_tip | offset +1 fires; ring top used fires |
+| TE-A3 | poses | F-11 by import: every te link moves by the drill_ring dz at the 5 poses (step8col.POSE_DZ + park_dz) | probe | A | 12.6.6 | step8col (MEASURED) | one te link left behind fires |
+| TE-A4 | assembly STEP | F-12 by import on topend_assembly.step | probe | A | 12.6.6 | | STEP older fires |
+| TE-A5 | ledger match | C-11 logic with the join offset: link placement = ledger row within 0.01 mm, 0.01 deg | probe | A | 12.6.6 | | link displaced 0.5 fires |
+| TE-M1 | pinion axes | each pinion bore axis radial, ⟂ drill axis within 0.01 deg, crosses the axis at its bevel apex key within 0.05; azimuths = te_pinion keys | probe | A | 12.6.6 | LR6 (DERIVED) | iris pinion at drill apex fires |
+| TE-M2 | bevel face-cone apex | tip-edge lines of 3 teeth meet the axis at the face-cone apex from keys within 0.05; bevel axis on z within 0.01 | probe | A | 12.6.6 | LR6 | bevel tilted 0.1 deg fires |
+| TE-M3 | mesh engaged | per gear pair common ≤ 0.01 and least flank distance ≤ backlash key + 0.05 | probe | A | 12.6.6 | te_bevel.backlash | pinion out 1 mm radial fires |
+| TE-M4 | PSRU layout | planet centres on the centre-distance circle within 0.01, spacing 360 / n within 0.01 deg; sun and ring coaxial | probe | A | 12.6.6 | VAL psru | one planet 2 deg off fires |
+| TE-M5 | race assembly | ball count = te_race.n_balls; centres on D_pitch / 2 within 0.01 at the centre z key; ball-to-ball distance > 0; each ball within 0.01 of both inserts | probe | A | 12.6.6 | H5 (DECLARED) | 73 balls fires |
+| TE-M6 | back cap stack | z extent of cup, plate and spacers = te_backcap.length within 0.01; aft face at z_F 0 | probe | A | 12.6.6 | BC 128.5 (DECLARED) | plate 13 fires |
+| TE-M7 | rod and socket | rod length = te_rod.length within 0.01; rod z overlap with the sun-shaft hex socket ≥ te_sun.socket_depth − 0.01 | probe | A | 12.6.6 | R15 81.24, 22.1 (DECLARED) | rod 5 short fires |
+| TE-K1 | sweep coverage | clash.json pair count = N_te × N_sean × 5; every Sean instance and every te proxy present; no distance prefilter field | clash.json | A | 12.6.6 | M3 | one Sean instance dropped fires; prefiltered run fires |
+| TE-K2 | no overlap at poses | every pair common ≤ 0.01 mm3 at all 5 poses | clash.json | A | 12.6.6 | LLM-PLM 7.4; anchor top 1148.99 DN 63 (o) (DECLARED) | DN 63 (r) plant: 5 mm interpenetration, 5,435 mm3, in a relative-fixed pair (te solid into drill_ring) fires; same plant against a fixed Sean solid fires; zero control reads 0 |
+| TE-K3 | no overlap between poses | te vs fixed Sean: every sample least distance > h / 2 or refined common ≤ 0.01 | clash.json | A | 12.6.6 | 8.6.5 Lipschitz rule | fixed box on the path at dz −250, clear at the 5 poses, fires |
+| TE-K4 | sweep fresh | clash.json newer than every te FCStd and every Sean FCStd and STEP read; Sean sha recorded | pytest | A | 12.6.6 | | stale file fires |
+| TE-K5 | proxies sized | te_motor_envelope length = body + rear keep-out keys; te_stop_sleeve_env from its key | probe | A | 12.6.6 | R5 76 / 48 (DECLARED), F27 | keep-out 0 fires |
+| TE-L1 | release files | six files in `release/topend/`, each table with `Id` and `Part id` columns; no TBD, TODO, XXX | pytest | A | 12.6.7 | 12.6.7 | missing column fires |
+| TE-L2 | bom | every te part id in bom; qty = instance count (built) or record qty (bought) | pytest | A | 12.6.7 | | row dropped fires; qty off fires |
+| TE-L3 | one route | each built id in exactly one of print_list, cut_list, operations outside rows, agreeing with record `make`; every `outside` and `bought` id has an operations or bom buy row | pytest | A | 12.6.7 | M5 | id in print and cut fires |
+| TE-L4 | print hours | total = Σ hours × qty within 0.1 h and equals `results/topend/print_time.json` | pytest | A | 12.6.7 | M4 | edited total fires |
+| TE-L5 | make reason, no welds | every non-CF-PC built row carries a reason; zero weld rows | pytest | A | 12.6.7 | M5, build philosophy | empty reason fires |
+| TE-L6 | drilling templates | lobe pattern rows equal `ring.support_box_holes`, `_hole_d`; te hole rows equal probed diameters | pytest | A | 12.6.7 | M1 | one coordinate off fires |
+| TE-L7 | assembly order | steps contiguous; cite bom row ids only; every te id in a step | pytest | A | 12.6.7 | BC order | unknown row id fires |
+| TE-L8 | visual gate | Designer Wave 2 PASS | file | M | 12.6.7 | M7 | none (manual) |
+| TE-X1 | red run | `results/topend/red_run.log` shows 61 red with reasons, TE-P4 invariant, controls fire | log | M | 12.6.1 | TDD rule 10 | none (manual) |
+| TE-X2 | check run | `step12.6.8_check_results.md` signed | file | M | 12.6.8 | M7 | none (manual) |
+
+## C. Location, runner, subsets
+
+- Tests: `tests/test_topend.py`, pure python on JSON; pytest never launches FreeCAD (Sean's pattern). Markers `s2` to `s7` per sub-step.
+- Probes under `freecadcmd` from the repo root:
+  - `STEP8_FCSTD_CACHE=parts_cache/topend STEP8_FCSTD_STEP=output/topend STEP8_FCSTD_OUT=results/probes/topend_fcstd.json freecadcmd tests/probes/probe_step8_fcstd.py` (Sean's probe, unedited).
+  - `freecadcmd tests/probes/probe_topend.py` writes `results/probes/topend.json` (holes, axes, teeth, mesh, race, stack, rod, links, join; sentinel TOPEND_PROBE_OK).
+  - `freecadcmd tests/probes/probe_topend_clash.py` writes `results/topend/clash.json` (sentinel TOPEND_CLASH_OK).
+  - `freecadcmd tests/probes/make_topend_controls.py` builds the planted shapes at test time in tmp.
+- Runner: `python -m pytest tests/test_topend.py -m s<n>` per sub-step after the probes that sub-step touches (Design Notes 24: run what changed). 12.6.2 and 12.6.3 run no probe. Full run at 12.6.8: all three probes, then `python -m pytest tests/test_topend.py`.
+- Sean machinery by import: FP-1 to FP-12 comparison functions from `test_step8_fcstd_parity.py` (te allowlist passed in), F-09, F-11, F-12, F-14 functions from `test_step8_assembly_fcstd.py`, `read_tables` from `release/release_check.py`, sampling from `probe_step8_sweep.py`. No Sean file is edited.
+
+Cut as ceremony:
+- Per-id parametrization: one test per ID loops over ids and names each failing id in its message (12.2 lesson).
+- Render, prose and readability tests: the Designer gates (TE-B14, TE-L8) catch reader defects; structural tests passed all 9 majors at 12.5.
+- Reproducibility rebuild tests: TE-B11's stored build record covers rerun identity.
+- Fastener length and print-hour cap tests: bought hardware; hours go to the human as one line (M4).
+- Rerating tests inside ratings.json: TE-R1 checks the ratio and that inputs are live keys; the arithmetic is the Engineer's, read at the check run.
+- `release_check.py` rerun on the top end: its paths and the 300 cap do not fit; TE-L1 to TE-L7 replace it.
+
+Problems in the plan:
+1. "zero tolerance" internal sweep: a boolean on touching faces returns noise above 0; the gate is 0.01 mm3 (LLM-PLM 7.4).
+2. The 12.6.6 sweep text names no pair rule. The DN 63 (r) overlap went unreported in a sweep that worked from named pairs; TE-K1 makes coverage a counted output and TE-K2 plants the case in a pair that never moves relative to itself.
+3. Sean has no stop sleeve record; the "stop sleeve envelope 11.68" input needs `te_stop_sleeve_env`.
+4. Sean's `probe_step8_sweep.py` carries Quinn's sketch3d hood and motor solids (hood_23c, motor23_x, motor17_x) as movers; once the top end is released those stand for parts that now exist. One line to Sean.
+5. TE-H3 depends on Sean's drill_ring rebuild and can close red.
+
+## D. Signature
+
+Signed: ______________ (The Software Engineer), red run `results/topend/red_run.log`, commit ________.
+
+Word count: 1282 excluding the test table (62 rows)
