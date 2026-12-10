@@ -5,6 +5,7 @@ an id deleted from the map, a retired id with no reason, a plan_row that is not 
 import copy
 import json
 import pathlib
+import re
 import sys
 
 import pytest
@@ -58,6 +59,16 @@ def test_F19_control_pass_on_new_method_fires(tmp_path, word):
     c[5] = "PASS-invariant (%s)" % word
     bad = "| " + " | ".join(c) + " |"
     assert any("PASS-invariant on a NEW test" in p for p in lint_text(tmp_path, TEXT.replace(row, bad)))
+
+
+@H.label("discriminator", 8)
+def test_F19_control_dangling_test_id_on_pass_row_fires(tmp_path):
+    row = next(ln for ln in TEXT.split("\n") if PL.ROW.match(ln) and len(PL.cells(ln)) == 6 and PL.cells(ln)[5].startswith("PASS") and "`test_" in PL.cells(ln)[3])
+    c = PL.cells(row)
+    name = re.search(r"`(test_\w+)", c[3]).group(1)
+    c[3] = c[3].replace(name, "test_ZZ_dangling_id", 1)
+    bad = "| " + " | ".join(c) + " |"
+    assert any("test_ZZ_dangling_id" in p and "does not exist" in p for p in lint_text(tmp_path, TEXT.replace(row, bad)))
 
 
 @H.label("discriminator", 8)

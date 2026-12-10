@@ -4,7 +4,7 @@ Checks: six cells per row; unique IDs; Source names a location; Baseline in the 
 AUTO files exist; every AUTO or NEW row names a zero and a known-bad control (in the row or in its section controls);
 no hardware test; [U-n] tags resolve to the closing list and every list item is cited; a reference to a row that does not exist
 is a problem unless the id is listed in the Merges section; PASS-invariant on a row whose Method contains NEW is a problem
-(whatever the wording of the Baseline); PASS-invariant on a stale input is a problem.
+(whatever the wording of the Baseline); PASS-invariant on a stale input is a problem; a test id cited by a PASS row must be a def under tests/.
 """
 import os
 import pathlib
@@ -52,6 +52,11 @@ def lint(path=PLAN, root=ROOT):
         return s
 
     ment = {k: mentioned(k) for k in "YGCSRPKTOF"}
+    defs = set()
+    for dp, _, fns in os.walk(os.path.join(root, "tests")):
+        for fn in fns:
+            if fn.endswith(".py"):
+                defs.update(re.findall(r"def (test_\w+)", open(os.path.join(dp, fn), encoding="utf-8", errors="ignore").read()))
     skip = set()
     mg = [i for i, x in enumerate(lines) if x.startswith("## Merges and conflicts")]
     if mg:
@@ -107,6 +112,9 @@ def lint(path=PLAN, root=ROOT):
                 probs.append("%s PASS-invariant on a NEW test" % rid)
             if "stale" in base or "2026-11-24" in base:
                 probs.append("%s PASS-invariant on a stale input" % rid)
+            for nm in sorted(set(re.findall(r"`(test_\w+)", meth + " " + evid))):
+                if not nm.endswith("_") and not any(d == nm or d.startswith(nm + "_") for d in defs):
+                    probs.append("%s PASS row cites %s, which does not exist under tests/" % (rid, nm))
     for t in unv - used:
         probs.append("closing list item %s is cited by no row" % t)
     merges = text.split("## Merges and conflicts resolved")[-1].split("## Id map")[0]
