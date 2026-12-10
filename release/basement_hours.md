@@ -7,7 +7,7 @@ Every operation with minutes. All minutes are ASSUMED working rates (stated once
 | Operation | Rate (ASSUMED) |
 |---|---|
 | hacksaw cut, small section (<= 40 x 12, rod, pipe, strip) | 4 min per cut |
-| hacksaw cut, medium (110 x 35, 90 x 35, 70 x 20, 60 x 60, 40 x 15, 6061 bar) | 10 min per cut; 14 mm Tr bar 10 |
+| hacksaw cut, medium (110 x 35, 90 x 35, 70 x 20, 60 x 60, 60 x 50, 40 x 15, 6061 bar) | 10 min per cut; 14 mm Tr bar 10 |
 | jigsaw in 6061: 12 mm | 5 min per 100 mm of cut |
 | jigsaw in 6061: 20 mm | 8 min per 100 mm of cut |
 | drill press hole up to D9 | 2 min each including mark, clamp and chamfer |
@@ -32,7 +32,7 @@ Every operation with minutes. All minutes are ASSUMED working rates (stated once
 |  | saw | descent_post | cut 99 from 40 x 15 bar | 3 | 10 | 30 | S1 |
 |  | saw | descent_pad | cut 15 from 40 x 12 bar | 3 | 4 | 12 | S1 |
 |  | saw | loadcell_seat | cut 93 from S235 flat 80 x 35 | 3 | 10 | 30 | S1 |
-|  | saw | loadcell_carrier | cut 85 from S235 flat 60 x 60 | 3 | 10 | 30 | S1 |
+|  | saw | loadcell_carrier | cut 85 from S235 flat 60 x 50 | 3 | 10 | 30 | S1 |
 |  | saw | anchor_block | cut 59 from 6061 flat 50 x 25 | 3 | 10 | 30 | S1 |
 |  | saw | top_guide | cut 104 from 6061 flat 60 x 50 | 3 | 10 | 30 | S1 |
 |  | saw | anchor_cover | cut 59 from 6061 flat 50 x 8 | 3 | 5 | 15 | S1 |

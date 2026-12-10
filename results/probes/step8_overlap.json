@@ -1,0 +1,7634 @@
+{
+ "sentinel": "OVERLAP_OK",
+ "run_started_epoch": 1796881206.6226194,
+ "poses": [
+  "load",
+  "start",
+  "capture_end",
+  "park",
+  "top_stop"
+ ],
+ "built_instances": 266,
+ "quinn_solids": 200,
+ "pairs_measured": 2872,
+ "record_min_mm3": 0.01,
+ "shadowed": [
+  "bottom_bracket_a",
+  "bottom_bracket_b",
+  "bottom_bracket_c",
+  "descent_arm_b",
+  "descent_arm_c",
+  "holder",
+  "liftmotor_a",
+  "liftmotor_b",
+  "liftmotor_c",
+  "loadcell_box",
+  "loadcell_seat_a",
+  "loadcell_seat_b",
+  "loadcell_seat_c",
+  "roller_carrier_a",
+  "roller_carrier_b",
+  "roller_carrier_c",
+  "stabilizer_ring",
+  "top_bracket_a",
+  "top_bracket_b",
+  "top_bracket_c",
+  "washer",
+  "wingnut"
+ ],
+ "overlaps": [
+  {
+   "built": "anchor_block_a",
+   "quinn": "anchor_a",
+   "pose": "load",
+   "overlap_mm3": 32478.224
+  },
+  {
+   "built": "anchor_block_a",
+   "quinn": "anchor_a",
+   "pose": "start",
+   "overlap_mm3": 32478.224
+  },
+  {
+   "built": "anchor_block_a",
+   "quinn": "anchor_a",
+   "pose": "capture_end",
+   "overlap_mm3": 32478.224
+  },
+  {
+   "built": "anchor_block_a",
+   "quinn": "anchor_a",
+   "pose": "park",
+   "overlap_mm3": 32478.224
+  },
+  {
+   "built": "anchor_block_a",
+   "quinn": "anchor_a",
+   "pose": "top_stop",
+   "overlap_mm3": 32478.224
+  },
+  {
+   "built": "anchor_block_a",
+   "quinn": "coupling_sleeve_a",
+   "pose": "load",
+   "overlap_mm3": 7151.029
+  },
+  {
+   "built": "anchor_block_a",
+   "quinn": "coupling_sleeve_a",
+   "pose": "start",
+   "overlap_mm3": 7151.029
+  },
+  {
+   "built": "anchor_block_a",
+   "quinn": "coupling_sleeve_a",
+   "pose": "capture_end",
+   "overlap_mm3": 7151.029
+  },
+  {
+   "built": "anchor_block_a",
+   "quinn": "coupling_sleeve_a",
+   "pose": "park",
+   "overlap_mm3": 7151.029
+  },
+  {
+   "built": "anchor_block_a",
+   "quinn": "coupling_sleeve_a",
+   "pose": "top_stop",
+   "overlap_mm3": 7151.029
+  },
+  {
+   "built": "anchor_block_b",
+   "quinn": "anchor_b",
+   "pose": "load",
+   "overlap_mm3": 32478.224
+  },
+  {
+   "built": "anchor_block_b",
+   "quinn": "anchor_b",
+   "pose": "start",
+   "overlap_mm3": 32478.224
+  },
+  {
+   "built": "anchor_block_b",
+   "quinn": "anchor_b",
+   "pose": "capture_end",
+   "overlap_mm3": 32478.224
+  },
+  {
+   "built": "anchor_block_b",
+   "quinn": "anchor_b",
+   "pose": "park",
+   "overlap_mm3": 32478.224
+  },
+  {
+   "built": "anchor_block_b",
+   "quinn": "anchor_b",
+   "pose": "top_stop",
+   "overlap_mm3": 32478.224
+  },
+  {
+   "built": "anchor_block_b",
+   "quinn": "coupling_sleeve_b",
+   "pose": "load",
+   "overlap_mm3": 7151.029
+  },
+  {
+   "built": "anchor_block_b",
+   "quinn": "coupling_sleeve_b",
+   "pose": "start",
+   "overlap_mm3": 7151.029
+  },
+  {
+   "built": "anchor_block_b",
+   "quinn": "coupling_sleeve_b",
+   "pose": "capture_end",
+   "overlap_mm3": 7151.029
+  },
+  {
+   "built": "anchor_block_b",
+   "quinn": "coupling_sleeve_b",
+   "pose": "park",
+   "overlap_mm3": 7151.029
+  },
+  {
+   "built": "anchor_block_b",
+   "quinn": "coupling_sleeve_b",
+   "pose": "top_stop",
+   "overlap_mm3": 7151.029
+  },
+  {
+   "built": "anchor_block_c",
+   "quinn": "anchor_c",
+   "pose": "load",
+   "overlap_mm3": 32478.224
+  },
+  {
+   "built": "anchor_block_c",
+   "quinn": "anchor_c",
+   "pose": "start",
+   "overlap_mm3": 32478.224
+  },
+  {
+   "built": "anchor_block_c",
+   "quinn": "anchor_c",
+   "pose": "capture_end",
+   "overlap_mm3": 32478.224
+  },
+  {
+   "built": "anchor_block_c",
+   "quinn": "anchor_c",
+   "pose": "park",
+   "overlap_mm3": 32478.224
+  },
+  {
+   "built": "anchor_block_c",
+   "quinn": "anchor_c",
+   "pose": "top_stop",
+   "overlap_mm3": 32478.224
+  },
+  {
+   "built": "anchor_block_c",
+   "quinn": "coupling_sleeve_c",
+   "pose": "load",
+   "overlap_mm3": 7151.029
+  },
+  {
+   "built": "anchor_block_c",
+   "quinn": "coupling_sleeve_c",
+   "pose": "start",
+   "overlap_mm3": 7151.029
+  },
+  {
+   "built": "anchor_block_c",
+   "quinn": "coupling_sleeve_c",
+   "pose": "capture_end",
+   "overlap_mm3": 7151.029
+  },
+  {
+   "built": "anchor_block_c",
+   "quinn": "coupling_sleeve_c",
+   "pose": "park",
+   "overlap_mm3": 7151.029
+  },
+  {
+   "built": "anchor_block_c",
+   "quinn": "coupling_sleeve_c",
+   "pose": "top_stop",
+   "overlap_mm3": 7151.029
+  },
+  {
+   "built": "anchor_cover_a",
+   "quinn": "anchor_a",
+   "pose": "load",
+   "overlap_mm3": 14611.246
+  },
+  {
+   "built": "anchor_cover_a",
+   "quinn": "anchor_a",
+   "pose": "start",
+   "overlap_mm3": 14611.246
+  },
+  {
+   "built": "anchor_cover_a",
+   "quinn": "anchor_a",
+   "pose": "capture_end",
+   "overlap_mm3": 14611.246
+  },
+  {
+   "built": "anchor_cover_a",
+   "quinn": "anchor_a",
+   "pose": "park",
+   "overlap_mm3": 14611.246
+  },
+  {
+   "built": "anchor_cover_a",
+   "quinn": "anchor_a",
+   "pose": "top_stop",
+   "overlap_mm3": 14611.246
+  },
+  {
+   "built": "anchor_cover_a",
+   "quinn": "anchor_bearing_a",
+   "pose": "load",
+   "overlap_mm3": 1649.336
+  },
+  {
+   "built": "anchor_cover_a",
+   "quinn": "anchor_bearing_a",
+   "pose": "start",
+   "overlap_mm3": 1649.336
+  },
+  {
+   "built": "anchor_cover_a",
+   "quinn": "anchor_bearing_a",
+   "pose": "capture_end",
+   "overlap_mm3": 1649.336
+  },
+  {
+   "built": "anchor_cover_a",
+   "quinn": "anchor_bearing_a",
+   "pose": "park",
+   "overlap_mm3": 1649.336
+  },
+  {
+   "built": "anchor_cover_a",
+   "quinn": "anchor_bearing_a",
+   "pose": "top_stop",
+   "overlap_mm3": 1649.336
+  },
+  {
+   "built": "anchor_cover_b",
+   "quinn": "anchor_b",
+   "pose": "load",
+   "overlap_mm3": 14611.246
+  },
+  {
+   "built": "anchor_cover_b",
+   "quinn": "anchor_b",
+   "pose": "start",
+   "overlap_mm3": 14611.246
+  },
+  {
+   "built": "anchor_cover_b",
+   "quinn": "anchor_b",
+   "pose": "capture_end",
+   "overlap_mm3": 14611.246
+  },
+  {
+   "built": "anchor_cover_b",
+   "quinn": "anchor_b",
+   "pose": "park",
+   "overlap_mm3": 14611.246
+  },
+  {
+   "built": "anchor_cover_b",
+   "quinn": "anchor_b",
+   "pose": "top_stop",
+   "overlap_mm3": 14611.246
+  },
+  {
+   "built": "anchor_cover_b",
+   "quinn": "anchor_bearing_b",
+   "pose": "load",
+   "overlap_mm3": 1649.336
+  },
+  {
+   "built": "anchor_cover_b",
+   "quinn": "anchor_bearing_b",
+   "pose": "start",
+   "overlap_mm3": 1649.336
+  },
+  {
+   "built": "anchor_cover_b",
+   "quinn": "anchor_bearing_b",
+   "pose": "capture_end",
+   "overlap_mm3": 1649.336
+  },
+  {
+   "built": "anchor_cover_b",
+   "quinn": "anchor_bearing_b",
+   "pose": "park",
+   "overlap_mm3": 1649.336
+  },
+  {
+   "built": "anchor_cover_b",
+   "quinn": "anchor_bearing_b",
+   "pose": "top_stop",
+   "overlap_mm3": 1649.336
+  },
+  {
+   "built": "anchor_cover_c",
+   "quinn": "anchor_bearing_c",
+   "pose": "load",
+   "overlap_mm3": 1649.336
+  },
+  {
+   "built": "anchor_cover_c",
+   "quinn": "anchor_bearing_c",
+   "pose": "start",
+   "overlap_mm3": 1649.336
+  },
+  {
+   "built": "anchor_cover_c",
+   "quinn": "anchor_bearing_c",
+   "pose": "capture_end",
+   "overlap_mm3": 1649.336
+  },
+  {
+   "built": "anchor_cover_c",
+   "quinn": "anchor_bearing_c",
+   "pose": "park",
+   "overlap_mm3": 1649.336
+  },
+  {
+   "built": "anchor_cover_c",
+   "quinn": "anchor_bearing_c",
+   "pose": "top_stop",
+   "overlap_mm3": 1649.336
+  },
+  {
+   "built": "anchor_cover_c",
+   "quinn": "anchor_c",
+   "pose": "load",
+   "overlap_mm3": 14611.246
+  },
+  {
+   "built": "anchor_cover_c",
+   "quinn": "anchor_c",
+   "pose": "start",
+   "overlap_mm3": 14611.246
+  },
+  {
+   "built": "anchor_cover_c",
+   "quinn": "anchor_c",
+   "pose": "capture_end",
+   "overlap_mm3": 14611.246
+  },
+  {
+   "built": "anchor_cover_c",
+   "quinn": "anchor_c",
+   "pose": "park",
+   "overlap_mm3": 14611.246
+  },
+  {
+   "built": "anchor_cover_c",
+   "quinn": "anchor_c",
+   "pose": "top_stop",
+   "overlap_mm3": 14611.246
+  },
+  {
+   "built": "bottom_bracket_a",
+   "quinn": "rail_a",
+   "pose": "load",
+   "overlap_mm3": 6081.34
+  },
+  {
+   "built": "bottom_bracket_a",
+   "quinn": "rail_a",
+   "pose": "start",
+   "overlap_mm3": 6081.34
+  },
+  {
+   "built": "bottom_bracket_a",
+   "quinn": "rail_a",
+   "pose": "park",
+   "overlap_mm3": 6081.34
+  },
+  {
+   "built": "bottom_bracket_a",
+   "quinn": "rail_a",
+   "pose": "top_stop",
+   "overlap_mm3": 6081.34
+  },
+  {
+   "built": "bottom_bracket_a",
+   "quinn": "rail_low_a",
+   "pose": "capture_end",
+   "overlap_mm3": 6081.34
+  },
+  {
+   "built": "bottom_bracket_b",
+   "quinn": "rail_b",
+   "pose": "load",
+   "overlap_mm3": 6081.34
+  },
+  {
+   "built": "bottom_bracket_b",
+   "quinn": "rail_b",
+   "pose": "start",
+   "overlap_mm3": 6081.34
+  },
+  {
+   "built": "bottom_bracket_b",
+   "quinn": "rail_b",
+   "pose": "park",
+   "overlap_mm3": 6081.34
+  },
+  {
+   "built": "bottom_bracket_b",
+   "quinn": "rail_b",
+   "pose": "top_stop",
+   "overlap_mm3": 6081.34
+  },
+  {
+   "built": "bottom_bracket_b",
+   "quinn": "rail_low_b",
+   "pose": "capture_end",
+   "overlap_mm3": 6081.34
+  },
+  {
+   "built": "bottom_bracket_c",
+   "quinn": "rail_c",
+   "pose": "load",
+   "overlap_mm3": 6081.34
+  },
+  {
+   "built": "bottom_bracket_c",
+   "quinn": "rail_c",
+   "pose": "start",
+   "overlap_mm3": 6081.34
+  },
+  {
+   "built": "bottom_bracket_c",
+   "quinn": "rail_c",
+   "pose": "park",
+   "overlap_mm3": 6081.34
+  },
+  {
+   "built": "bottom_bracket_c",
+   "quinn": "rail_c",
+   "pose": "top_stop",
+   "overlap_mm3": 6081.34
+  },
+  {
+   "built": "bottom_bracket_c",
+   "quinn": "rail_low_c",
+   "pose": "capture_end",
+   "overlap_mm3": 6081.34
+  },
+  {
+   "built": "cleat_block_a",
+   "quinn": "descent_arm",
+   "pose": "load",
+   "overlap_mm3": 6600.0
+  },
+  {
+   "built": "cleat_block_a",
+   "quinn": "descent_arm",
+   "pose": "start",
+   "overlap_mm3": 6600.0
+  },
+  {
+   "built": "cleat_block_a",
+   "quinn": "descent_arm",
+   "pose": "capture_end",
+   "overlap_mm3": 6600.0
+  },
+  {
+   "built": "cleat_block_a",
+   "quinn": "descent_arm",
+   "pose": "park",
+   "overlap_mm3": 6600.0
+  },
+  {
+   "built": "cleat_block_a",
+   "quinn": "descent_arm",
+   "pose": "top_stop",
+   "overlap_mm3": 6600.0
+  },
+  {
+   "built": "collet_090p0",
+   "quinn": "collet",
+   "pose": "load",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_090p0",
+   "quinn": "collet",
+   "pose": "start",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_090p0",
+   "quinn": "collet",
+   "pose": "capture_end",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_090p0",
+   "quinn": "collet",
+   "pose": "park",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_090p0",
+   "quinn": "collet",
+   "pose": "top_stop",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_090p0",
+   "quinn": "core_750",
+   "pose": "load",
+   "overlap_mm3": 55902.91
+  },
+  {
+   "built": "collet_090p0",
+   "quinn": "core_750",
+   "pose": "start",
+   "overlap_mm3": 121543.165
+  },
+  {
+   "built": "collet_090p0",
+   "quinn": "core_750",
+   "pose": "capture_end",
+   "overlap_mm3": 121543.165
+  },
+  {
+   "built": "collet_090p0",
+   "quinn": "core_seat",
+   "pose": "load",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_090p0",
+   "quinn": "core_seat",
+   "pose": "start",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_090p0",
+   "quinn": "core_seat",
+   "pose": "capture_end",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_090p0",
+   "quinn": "core_seat",
+   "pose": "park",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_090p0",
+   "quinn": "core_seat",
+   "pose": "top_stop",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_090p0",
+   "quinn": "receiver",
+   "pose": "load",
+   "overlap_mm3": 151315.841
+  },
+  {
+   "built": "collet_090p0",
+   "quinn": "receiver",
+   "pose": "start",
+   "overlap_mm3": 151315.841
+  },
+  {
+   "built": "collet_090p0",
+   "quinn": "receiver",
+   "pose": "capture_end",
+   "overlap_mm3": 151315.841
+  },
+  {
+   "built": "collet_090p0",
+   "quinn": "receiver",
+   "pose": "park",
+   "overlap_mm3": 151315.841
+  },
+  {
+   "built": "collet_090p0",
+   "quinn": "receiver",
+   "pose": "top_stop",
+   "overlap_mm3": 151315.841
+  },
+  {
+   "built": "collet_092p5",
+   "quinn": "collet",
+   "pose": "load",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_092p5",
+   "quinn": "collet",
+   "pose": "start",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_092p5",
+   "quinn": "collet",
+   "pose": "capture_end",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_092p5",
+   "quinn": "collet",
+   "pose": "park",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_092p5",
+   "quinn": "collet",
+   "pose": "top_stop",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_092p5",
+   "quinn": "core_750",
+   "pose": "load",
+   "overlap_mm3": 38654.15
+  },
+  {
+   "built": "collet_092p5",
+   "quinn": "core_750",
+   "pose": "start",
+   "overlap_mm3": 84411.895
+  },
+  {
+   "built": "collet_092p5",
+   "quinn": "core_750",
+   "pose": "capture_end",
+   "overlap_mm3": 84411.895
+  },
+  {
+   "built": "collet_092p5",
+   "quinn": "core_seat",
+   "pose": "load",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_092p5",
+   "quinn": "core_seat",
+   "pose": "start",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_092p5",
+   "quinn": "core_seat",
+   "pose": "capture_end",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_092p5",
+   "quinn": "core_seat",
+   "pose": "park",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_092p5",
+   "quinn": "core_seat",
+   "pose": "top_stop",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_092p5",
+   "quinn": "receiver",
+   "pose": "load",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_092p5",
+   "quinn": "receiver",
+   "pose": "start",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_092p5",
+   "quinn": "receiver",
+   "pose": "capture_end",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_092p5",
+   "quinn": "receiver",
+   "pose": "park",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_092p5",
+   "quinn": "receiver",
+   "pose": "top_stop",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_095p0",
+   "quinn": "collet",
+   "pose": "load",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_095p0",
+   "quinn": "collet",
+   "pose": "start",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_095p0",
+   "quinn": "collet",
+   "pose": "capture_end",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_095p0",
+   "quinn": "collet",
+   "pose": "park",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_095p0",
+   "quinn": "collet",
+   "pose": "top_stop",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_095p0",
+   "quinn": "core_750",
+   "pose": "load",
+   "overlap_mm3": 21095.996
+  },
+  {
+   "built": "collet_095p0",
+   "quinn": "core_750",
+   "pose": "start",
+   "overlap_mm3": 46395.165
+  },
+  {
+   "built": "collet_095p0",
+   "quinn": "core_750",
+   "pose": "capture_end",
+   "overlap_mm3": 46395.165
+  },
+  {
+   "built": "collet_095p0",
+   "quinn": "core_seat",
+   "pose": "load",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_095p0",
+   "quinn": "core_seat",
+   "pose": "start",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_095p0",
+   "quinn": "core_seat",
+   "pose": "capture_end",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_095p0",
+   "quinn": "core_seat",
+   "pose": "park",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_095p0",
+   "quinn": "core_seat",
+   "pose": "top_stop",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_095p0",
+   "quinn": "receiver",
+   "pose": "load",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_095p0",
+   "quinn": "receiver",
+   "pose": "start",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_095p0",
+   "quinn": "receiver",
+   "pose": "capture_end",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_095p0",
+   "quinn": "receiver",
+   "pose": "park",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_095p0",
+   "quinn": "receiver",
+   "pose": "top_stop",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_097p5",
+   "quinn": "collet",
+   "pose": "load",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_097p5",
+   "quinn": "collet",
+   "pose": "start",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_097p5",
+   "quinn": "collet",
+   "pose": "capture_end",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_097p5",
+   "quinn": "collet",
+   "pose": "park",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_097p5",
+   "quinn": "collet",
+   "pose": "top_stop",
+   "overlap_mm3": 96608.484
+  },
+  {
+   "built": "collet_097p5",
+   "quinn": "core_750",
+   "pose": "load",
+   "overlap_mm3": 3518.251
+  },
+  {
+   "built": "collet_097p5",
+   "quinn": "core_750",
+   "pose": "start",
+   "overlap_mm3": 7782.669
+  },
+  {
+   "built": "collet_097p5",
+   "quinn": "core_750",
+   "pose": "capture_end",
+   "overlap_mm3": 7782.669
+  },
+  {
+   "built": "collet_097p5",
+   "quinn": "core_seat",
+   "pose": "load",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_097p5",
+   "quinn": "core_seat",
+   "pose": "start",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_097p5",
+   "quinn": "core_seat",
+   "pose": "capture_end",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_097p5",
+   "quinn": "core_seat",
+   "pose": "park",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_097p5",
+   "quinn": "core_seat",
+   "pose": "top_stop",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_097p5",
+   "quinn": "receiver",
+   "pose": "load",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_097p5",
+   "quinn": "receiver",
+   "pose": "start",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_097p5",
+   "quinn": "receiver",
+   "pose": "capture_end",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_097p5",
+   "quinn": "receiver",
+   "pose": "park",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_097p5",
+   "quinn": "receiver",
+   "pose": "top_stop",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_100p0",
+   "quinn": "collet",
+   "pose": "load",
+   "overlap_mm3": 78019.57
+  },
+  {
+   "built": "collet_100p0",
+   "quinn": "collet",
+   "pose": "start",
+   "overlap_mm3": 78019.57
+  },
+  {
+   "built": "collet_100p0",
+   "quinn": "collet",
+   "pose": "capture_end",
+   "overlap_mm3": 78019.57
+  },
+  {
+   "built": "collet_100p0",
+   "quinn": "collet",
+   "pose": "park",
+   "overlap_mm3": 78019.57
+  },
+  {
+   "built": "collet_100p0",
+   "quinn": "collet",
+   "pose": "top_stop",
+   "overlap_mm3": 78019.57
+  },
+  {
+   "built": "collet_100p0",
+   "quinn": "core_seat",
+   "pose": "load",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_100p0",
+   "quinn": "core_seat",
+   "pose": "start",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_100p0",
+   "quinn": "core_seat",
+   "pose": "capture_end",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_100p0",
+   "quinn": "core_seat",
+   "pose": "park",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_100p0",
+   "quinn": "core_seat",
+   "pose": "top_stop",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_100p0",
+   "quinn": "receiver",
+   "pose": "load",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_100p0",
+   "quinn": "receiver",
+   "pose": "start",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_100p0",
+   "quinn": "receiver",
+   "pose": "capture_end",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_100p0",
+   "quinn": "receiver",
+   "pose": "park",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_100p0",
+   "quinn": "receiver",
+   "pose": "top_stop",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_102p5",
+   "quinn": "collet",
+   "pose": "load",
+   "overlap_mm3": 71317.199
+  },
+  {
+   "built": "collet_102p5",
+   "quinn": "collet",
+   "pose": "start",
+   "overlap_mm3": 71317.199
+  },
+  {
+   "built": "collet_102p5",
+   "quinn": "collet",
+   "pose": "capture_end",
+   "overlap_mm3": 71317.199
+  },
+  {
+   "built": "collet_102p5",
+   "quinn": "collet",
+   "pose": "park",
+   "overlap_mm3": 71317.199
+  },
+  {
+   "built": "collet_102p5",
+   "quinn": "collet",
+   "pose": "top_stop",
+   "overlap_mm3": 71317.199
+  },
+  {
+   "built": "collet_102p5",
+   "quinn": "core_seat",
+   "pose": "load",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_102p5",
+   "quinn": "core_seat",
+   "pose": "start",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_102p5",
+   "quinn": "core_seat",
+   "pose": "capture_end",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_102p5",
+   "quinn": "core_seat",
+   "pose": "park",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_102p5",
+   "quinn": "core_seat",
+   "pose": "top_stop",
+   "overlap_mm3": 2241.568
+  },
+  {
+   "built": "collet_102p5",
+   "quinn": "receiver",
+   "pose": "load",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_102p5",
+   "quinn": "receiver",
+   "pose": "start",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_102p5",
+   "quinn": "receiver",
+   "pose": "capture_end",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_102p5",
+   "quinn": "receiver",
+   "pose": "park",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_102p5",
+   "quinn": "receiver",
+   "pose": "top_stop",
+   "overlap_mm3": 151315.855
+  },
+  {
+   "built": "collet_105p0",
+   "quinn": "collet",
+   "pose": "load",
+   "overlap_mm3": 63473.592
+  },
+  {
+   "built": "collet_105p0",
+   "quinn": "collet",
+   "pose": "start",
+   "overlap_mm3": 63473.592
+  },
+  {
+   "built": "collet_105p0",
+   "quinn": "collet",
+   "pose": "capture_end",
+   "overlap_mm3": 63473.592
+  },
+  {
+   "built": "collet_105p0",
+   "quinn": "collet",
+   "pose": "park",
+   "overlap_mm3": 63473.592
+  },
+  {
+   "built": "collet_105p0",
+   "quinn": "collet",
+   "pose": "top_stop",
+   "overlap_mm3": 63473.592
+  },
+  {
+   "built": "collet_105p0",
+   "quinn": "core_seat",
+   "pose": "load",
+   "overlap_mm3": 1510.087
+  },
+  {
+   "built": "collet_105p0",
+   "quinn": "core_seat",
+   "pose": "start",
+   "overlap_mm3": 1510.087
+  },
+  {
+   "built": "collet_105p0",
+   "quinn": "core_seat",
+   "pose": "capture_end",
+   "overlap_mm3": 1510.087
+  },
+  {
+   "built": "collet_105p0",
+   "quinn": "core_seat",
+   "pose": "park",
+   "overlap_mm3": 1510.087
+  },
+  {
+   "built": "collet_105p0",
+   "quinn": "core_seat",
+   "pose": "top_stop",
+   "overlap_mm3": 1510.087
+  },
+  {
+   "built": "collet_105p0",
+   "quinn": "receiver",
+   "pose": "load",
+   "overlap_mm3": 151315.844
+  },
+  {
+   "built": "collet_105p0",
+   "quinn": "receiver",
+   "pose": "start",
+   "overlap_mm3": 151315.844
+  },
+  {
+   "built": "collet_105p0",
+   "quinn": "receiver",
+   "pose": "capture_end",
+   "overlap_mm3": 151315.844
+  },
+  {
+   "built": "collet_105p0",
+   "quinn": "receiver",
+   "pose": "park",
+   "overlap_mm3": 151315.844
+  },
+  {
+   "built": "collet_105p0",
+   "quinn": "receiver",
+   "pose": "top_stop",
+   "overlap_mm3": 151315.844
+  },
+  {
+   "built": "column_a",
+   "quinn": "foot_plate_a",
+   "pose": "load",
+   "overlap_mm3": 9158.871
+  },
+  {
+   "built": "column_a",
+   "quinn": "foot_plate_a",
+   "pose": "start",
+   "overlap_mm3": 9158.871
+  },
+  {
+   "built": "column_a",
+   "quinn": "foot_plate_a",
+   "pose": "capture_end",
+   "overlap_mm3": 9158.871
+  },
+  {
+   "built": "column_a",
+   "quinn": "foot_plate_a",
+   "pose": "park",
+   "overlap_mm3": 9158.871
+  },
+  {
+   "built": "column_a",
+   "quinn": "foot_plate_a",
+   "pose": "top_stop",
+   "overlap_mm3": 9158.871
+  },
+  {
+   "built": "column_a",
+   "quinn": "frame_upper_a",
+   "pose": "load",
+   "overlap_mm3": 820148.487
+  },
+  {
+   "built": "column_a",
+   "quinn": "frame_upper_a",
+   "pose": "start",
+   "overlap_mm3": 820148.487
+  },
+  {
+   "built": "column_a",
+   "quinn": "frame_upper_a",
+   "pose": "capture_end",
+   "overlap_mm3": 820148.487
+  },
+  {
+   "built": "column_a",
+   "quinn": "frame_upper_a",
+   "pose": "park",
+   "overlap_mm3": 820148.487
+  },
+  {
+   "built": "column_a",
+   "quinn": "frame_upper_a",
+   "pose": "top_stop",
+   "overlap_mm3": 820148.487
+  },
+  {
+   "built": "column_a",
+   "quinn": "loadcell_clamp_a",
+   "pose": "load",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_a",
+   "quinn": "loadcell_clamp_a",
+   "pose": "start",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_a",
+   "quinn": "loadcell_clamp_a",
+   "pose": "capture_end",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_a",
+   "quinn": "loadcell_clamp_a",
+   "pose": "park",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_a",
+   "quinn": "loadcell_clamp_a",
+   "pose": "top_stop",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_a",
+   "quinn": "loadcell_clamp_low_a",
+   "pose": "load",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_a",
+   "quinn": "loadcell_clamp_low_a",
+   "pose": "start",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_a",
+   "quinn": "loadcell_clamp_low_a",
+   "pose": "capture_end",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_a",
+   "quinn": "loadcell_clamp_low_a",
+   "pose": "park",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_a",
+   "quinn": "loadcell_clamp_low_a",
+   "pose": "top_stop",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_b",
+   "quinn": "foot_plate_b",
+   "pose": "load",
+   "overlap_mm3": 9158.871
+  },
+  {
+   "built": "column_b",
+   "quinn": "foot_plate_b",
+   "pose": "start",
+   "overlap_mm3": 9158.871
+  },
+  {
+   "built": "column_b",
+   "quinn": "foot_plate_b",
+   "pose": "capture_end",
+   "overlap_mm3": 9158.871
+  },
+  {
+   "built": "column_b",
+   "quinn": "foot_plate_b",
+   "pose": "park",
+   "overlap_mm3": 9158.871
+  },
+  {
+   "built": "column_b",
+   "quinn": "foot_plate_b",
+   "pose": "top_stop",
+   "overlap_mm3": 9158.871
+  },
+  {
+   "built": "column_b",
+   "quinn": "frame_upper_b",
+   "pose": "load",
+   "overlap_mm3": 820148.487
+  },
+  {
+   "built": "column_b",
+   "quinn": "frame_upper_b",
+   "pose": "start",
+   "overlap_mm3": 820148.487
+  },
+  {
+   "built": "column_b",
+   "quinn": "frame_upper_b",
+   "pose": "capture_end",
+   "overlap_mm3": 820148.487
+  },
+  {
+   "built": "column_b",
+   "quinn": "frame_upper_b",
+   "pose": "park",
+   "overlap_mm3": 820148.487
+  },
+  {
+   "built": "column_b",
+   "quinn": "frame_upper_b",
+   "pose": "top_stop",
+   "overlap_mm3": 820148.487
+  },
+  {
+   "built": "column_b",
+   "quinn": "loadcell_clamp_b",
+   "pose": "load",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_b",
+   "quinn": "loadcell_clamp_b",
+   "pose": "start",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_b",
+   "quinn": "loadcell_clamp_b",
+   "pose": "capture_end",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_b",
+   "quinn": "loadcell_clamp_b",
+   "pose": "park",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_b",
+   "quinn": "loadcell_clamp_b",
+   "pose": "top_stop",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_b",
+   "quinn": "loadcell_clamp_low_b",
+   "pose": "load",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_b",
+   "quinn": "loadcell_clamp_low_b",
+   "pose": "start",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_b",
+   "quinn": "loadcell_clamp_low_b",
+   "pose": "capture_end",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_b",
+   "quinn": "loadcell_clamp_low_b",
+   "pose": "park",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_b",
+   "quinn": "loadcell_clamp_low_b",
+   "pose": "top_stop",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_c",
+   "quinn": "foot_plate_c",
+   "pose": "load",
+   "overlap_mm3": 9158.871
+  },
+  {
+   "built": "column_c",
+   "quinn": "foot_plate_c",
+   "pose": "start",
+   "overlap_mm3": 9158.871
+  },
+  {
+   "built": "column_c",
+   "quinn": "foot_plate_c",
+   "pose": "capture_end",
+   "overlap_mm3": 9158.871
+  },
+  {
+   "built": "column_c",
+   "quinn": "foot_plate_c",
+   "pose": "park",
+   "overlap_mm3": 9158.871
+  },
+  {
+   "built": "column_c",
+   "quinn": "foot_plate_c",
+   "pose": "top_stop",
+   "overlap_mm3": 9158.871
+  },
+  {
+   "built": "column_c",
+   "quinn": "frame_upper_c",
+   "pose": "load",
+   "overlap_mm3": 820148.487
+  },
+  {
+   "built": "column_c",
+   "quinn": "frame_upper_c",
+   "pose": "start",
+   "overlap_mm3": 820148.487
+  },
+  {
+   "built": "column_c",
+   "quinn": "frame_upper_c",
+   "pose": "capture_end",
+   "overlap_mm3": 820148.487
+  },
+  {
+   "built": "column_c",
+   "quinn": "frame_upper_c",
+   "pose": "park",
+   "overlap_mm3": 820148.487
+  },
+  {
+   "built": "column_c",
+   "quinn": "frame_upper_c",
+   "pose": "top_stop",
+   "overlap_mm3": 820148.487
+  },
+  {
+   "built": "column_c",
+   "quinn": "loadcell_clamp_c",
+   "pose": "load",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_c",
+   "quinn": "loadcell_clamp_c",
+   "pose": "start",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_c",
+   "quinn": "loadcell_clamp_c",
+   "pose": "capture_end",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_c",
+   "quinn": "loadcell_clamp_c",
+   "pose": "park",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_c",
+   "quinn": "loadcell_clamp_c",
+   "pose": "top_stop",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_c",
+   "quinn": "loadcell_clamp_low_c",
+   "pose": "load",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_c",
+   "quinn": "loadcell_clamp_low_c",
+   "pose": "start",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_c",
+   "quinn": "loadcell_clamp_low_c",
+   "pose": "capture_end",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_c",
+   "quinn": "loadcell_clamp_low_c",
+   "pose": "park",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "column_c",
+   "quinn": "loadcell_clamp_low_c",
+   "pose": "top_stop",
+   "overlap_mm3": 1615.505
+  },
+  {
+   "built": "descent_arm_a",
+   "quinn": "descent_arm",
+   "pose": "load",
+   "overlap_mm3": 119333.809
+  },
+  {
+   "built": "descent_arm_a",
+   "quinn": "descent_arm",
+   "pose": "start",
+   "overlap_mm3": 119333.809
+  },
+  {
+   "built": "descent_arm_a",
+   "quinn": "descent_arm",
+   "pose": "capture_end",
+   "overlap_mm3": 119333.809
+  },
+  {
+   "built": "descent_arm_a",
+   "quinn": "descent_arm",
+   "pose": "park",
+   "overlap_mm3": 119333.809
+  },
+  {
+   "built": "descent_arm_a",
+   "quinn": "descent_arm",
+   "pose": "top_stop",
+   "overlap_mm3": 119333.809
+  },
+  {
+   "built": "descent_pad_a",
+   "quinn": "descent_stop",
+   "pose": "load",
+   "overlap_mm3": 5587.219
+  },
+  {
+   "built": "descent_pad_a",
+   "quinn": "descent_stop",
+   "pose": "start",
+   "overlap_mm3": 5587.219
+  },
+  {
+   "built": "descent_pad_a",
+   "quinn": "descent_stop",
+   "pose": "capture_end",
+   "overlap_mm3": 5587.219
+  },
+  {
+   "built": "descent_pad_a",
+   "quinn": "descent_stop",
+   "pose": "park",
+   "overlap_mm3": 5587.219
+  },
+  {
+   "built": "descent_pad_a",
+   "quinn": "descent_stop",
+   "pose": "top_stop",
+   "overlap_mm3": 5587.219
+  },
+  {
+   "built": "descent_pad_b",
+   "quinn": "descent_stop_b",
+   "pose": "load",
+   "overlap_mm3": 5587.219
+  },
+  {
+   "built": "descent_pad_b",
+   "quinn": "descent_stop_b",
+   "pose": "start",
+   "overlap_mm3": 5587.219
+  },
+  {
+   "built": "descent_pad_b",
+   "quinn": "descent_stop_b",
+   "pose": "capture_end",
+   "overlap_mm3": 5587.219
+  },
+  {
+   "built": "descent_pad_b",
+   "quinn": "descent_stop_b",
+   "pose": "park",
+   "overlap_mm3": 5587.219
+  },
+  {
+   "built": "descent_pad_b",
+   "quinn": "descent_stop_b",
+   "pose": "top_stop",
+   "overlap_mm3": 5587.219
+  },
+  {
+   "built": "descent_pad_c",
+   "quinn": "descent_stop_c",
+   "pose": "load",
+   "overlap_mm3": 5587.219
+  },
+  {
+   "built": "descent_pad_c",
+   "quinn": "descent_stop_c",
+   "pose": "start",
+   "overlap_mm3": 5587.219
+  },
+  {
+   "built": "descent_pad_c",
+   "quinn": "descent_stop_c",
+   "pose": "capture_end",
+   "overlap_mm3": 5587.219
+  },
+  {
+   "built": "descent_pad_c",
+   "quinn": "descent_stop_c",
+   "pose": "park",
+   "overlap_mm3": 5587.219
+  },
+  {
+   "built": "descent_pad_c",
+   "quinn": "descent_stop_c",
+   "pose": "top_stop",
+   "overlap_mm3": 5587.219
+  },
+  {
+   "built": "descent_post_a",
+   "quinn": "descent_stop_post",
+   "pose": "load",
+   "overlap_mm3": 57086.765
+  },
+  {
+   "built": "descent_post_a",
+   "quinn": "descent_stop_post",
+   "pose": "start",
+   "overlap_mm3": 57086.765
+  },
+  {
+   "built": "descent_post_a",
+   "quinn": "descent_stop_post",
+   "pose": "capture_end",
+   "overlap_mm3": 57086.765
+  },
+  {
+   "built": "descent_post_a",
+   "quinn": "descent_stop_post",
+   "pose": "park",
+   "overlap_mm3": 57086.765
+  },
+  {
+   "built": "descent_post_a",
+   "quinn": "descent_stop_post",
+   "pose": "top_stop",
+   "overlap_mm3": 57086.765
+  },
+  {
+   "built": "descent_post_b",
+   "quinn": "descent_stop_post_b",
+   "pose": "load",
+   "overlap_mm3": 57086.765
+  },
+  {
+   "built": "descent_post_b",
+   "quinn": "descent_stop_post_b",
+   "pose": "start",
+   "overlap_mm3": 57086.765
+  },
+  {
+   "built": "descent_post_b",
+   "quinn": "descent_stop_post_b",
+   "pose": "capture_end",
+   "overlap_mm3": 57086.765
+  },
+  {
+   "built": "descent_post_b",
+   "quinn": "descent_stop_post_b",
+   "pose": "park",
+   "overlap_mm3": 57086.765
+  },
+  {
+   "built": "descent_post_b",
+   "quinn": "descent_stop_post_b",
+   "pose": "top_stop",
+   "overlap_mm3": 57086.765
+  },
+  {
+   "built": "descent_post_c",
+   "quinn": "descent_stop_post_c",
+   "pose": "load",
+   "overlap_mm3": 57086.765
+  },
+  {
+   "built": "descent_post_c",
+   "quinn": "descent_stop_post_c",
+   "pose": "start",
+   "overlap_mm3": 57086.765
+  },
+  {
+   "built": "descent_post_c",
+   "quinn": "descent_stop_post_c",
+   "pose": "capture_end",
+   "overlap_mm3": 57086.765
+  },
+  {
+   "built": "descent_post_c",
+   "quinn": "descent_stop_post_c",
+   "pose": "park",
+   "overlap_mm3": 57086.765
+  },
+  {
+   "built": "descent_post_c",
+   "quinn": "descent_stop_post_c",
+   "pose": "top_stop",
+   "overlap_mm3": 57086.765
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_a",
+   "pose": "load",
+   "overlap_mm3": 8391.163
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_a",
+   "pose": "start",
+   "overlap_mm3": 8391.163
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_a",
+   "pose": "capture_end",
+   "overlap_mm3": 8391.163
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_a",
+   "pose": "park",
+   "overlap_mm3": 8391.163
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_a",
+   "pose": "top_stop",
+   "overlap_mm3": 8391.163
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_b",
+   "pose": "load",
+   "overlap_mm3": 8391.163
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_b",
+   "pose": "start",
+   "overlap_mm3": 8391.163
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_b",
+   "pose": "capture_end",
+   "overlap_mm3": 8391.163
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_b",
+   "pose": "park",
+   "overlap_mm3": 8391.163
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_b",
+   "pose": "top_stop",
+   "overlap_mm3": 8391.163
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_c",
+   "pose": "load",
+   "overlap_mm3": 8391.163
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_c",
+   "pose": "start",
+   "overlap_mm3": 8391.163
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_c",
+   "pose": "capture_end",
+   "overlap_mm3": 8391.163
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_c",
+   "pose": "park",
+   "overlap_mm3": 8391.163
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_c",
+   "pose": "top_stop",
+   "overlap_mm3": 8391.163
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_housing_a",
+   "pose": "load",
+   "overlap_mm3": 15327.799
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_housing_a",
+   "pose": "start",
+   "overlap_mm3": 15327.799
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_housing_a",
+   "pose": "capture_end",
+   "overlap_mm3": 15327.799
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_housing_a",
+   "pose": "park",
+   "overlap_mm3": 15327.799
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_housing_a",
+   "pose": "top_stop",
+   "overlap_mm3": 15327.799
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_housing_b",
+   "pose": "load",
+   "overlap_mm3": 15327.799
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_housing_b",
+   "pose": "start",
+   "overlap_mm3": 15327.799
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_housing_b",
+   "pose": "capture_end",
+   "overlap_mm3": 15327.799
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_housing_b",
+   "pose": "park",
+   "overlap_mm3": 15327.799
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_housing_b",
+   "pose": "top_stop",
+   "overlap_mm3": 15327.799
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_housing_c",
+   "pose": "load",
+   "overlap_mm3": 15327.799
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_housing_c",
+   "pose": "start",
+   "overlap_mm3": 15327.799
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_housing_c",
+   "pose": "capture_end",
+   "overlap_mm3": 15327.799
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_housing_c",
+   "pose": "park",
+   "overlap_mm3": 15327.799
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "nut_housing_c",
+   "pose": "top_stop",
+   "overlap_mm3": 15327.799
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring",
+   "pose": "load",
+   "overlap_mm3": 1412886.102
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring",
+   "pose": "start",
+   "overlap_mm3": 1412886.102
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring",
+   "pose": "capture_end",
+   "overlap_mm3": 1412886.102
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring",
+   "pose": "park",
+   "overlap_mm3": 805345.077
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring",
+   "pose": "top_stop",
+   "overlap_mm3": 805345.077
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring_lobe_a",
+   "pose": "load",
+   "overlap_mm3": 29077.827
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring_lobe_a",
+   "pose": "start",
+   "overlap_mm3": 29077.827
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring_lobe_a",
+   "pose": "capture_end",
+   "overlap_mm3": 29077.827
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring_lobe_a",
+   "pose": "park",
+   "overlap_mm3": 16574.361
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring_lobe_a",
+   "pose": "top_stop",
+   "overlap_mm3": 16574.361
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring_lobe_b",
+   "pose": "load",
+   "overlap_mm3": 29077.827
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring_lobe_b",
+   "pose": "start",
+   "overlap_mm3": 29077.827
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring_lobe_b",
+   "pose": "capture_end",
+   "overlap_mm3": 29077.827
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring_lobe_b",
+   "pose": "park",
+   "overlap_mm3": 16574.361
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring_lobe_b",
+   "pose": "top_stop",
+   "overlap_mm3": 16574.361
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring_lobe_c",
+   "pose": "load",
+   "overlap_mm3": 29077.827
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring_lobe_c",
+   "pose": "start",
+   "overlap_mm3": 29077.827
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring_lobe_c",
+   "pose": "capture_end",
+   "overlap_mm3": 29077.827
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring_lobe_c",
+   "pose": "park",
+   "overlap_mm3": 16574.361
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "ring_lobe_c",
+   "pose": "top_stop",
+   "overlap_mm3": 16574.361
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "support_box_a",
+   "pose": "park",
+   "overlap_mm3": 23752.265
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "support_box_a",
+   "pose": "top_stop",
+   "overlap_mm3": 23752.265
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "support_box_b",
+   "pose": "park",
+   "overlap_mm3": 23752.265
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "support_box_b",
+   "pose": "top_stop",
+   "overlap_mm3": 23752.265
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "support_box_c",
+   "pose": "park",
+   "overlap_mm3": 23752.265
+  },
+  {
+   "built": "drill_ring",
+   "quinn": "support_box_c",
+   "pose": "top_stop",
+   "overlap_mm3": 23752.265
+  },
+  {
+   "built": "head_topguide_a_2",
+   "quinn": "frame_upper_a",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_a_2",
+   "quinn": "frame_upper_a",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_a_2",
+   "quinn": "frame_upper_a",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_a_2",
+   "quinn": "frame_upper_a",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_a_2",
+   "quinn": "frame_upper_a",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_a_3",
+   "quinn": "frame_upper_a",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_a_3",
+   "quinn": "frame_upper_a",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_a_3",
+   "quinn": "frame_upper_a",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_a_3",
+   "quinn": "frame_upper_a",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_a_3",
+   "quinn": "frame_upper_a",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_tower_a_2",
+   "quinn": "frame_upper_a",
+   "pose": "load",
+   "overlap_mm3": 1104.375
+  },
+  {
+   "built": "head_tower_a_2",
+   "quinn": "frame_upper_a",
+   "pose": "start",
+   "overlap_mm3": 1104.375
+  },
+  {
+   "built": "head_tower_a_2",
+   "quinn": "frame_upper_a",
+   "pose": "capture_end",
+   "overlap_mm3": 1104.375
+  },
+  {
+   "built": "head_tower_a_2",
+   "quinn": "frame_upper_a",
+   "pose": "park",
+   "overlap_mm3": 1104.375
+  },
+  {
+   "built": "head_tower_a_2",
+   "quinn": "frame_upper_a",
+   "pose": "top_stop",
+   "overlap_mm3": 1104.375
+  },
+  {
+   "built": "head_pad_a_0",
+   "quinn": "descent_stop",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_a_0",
+   "quinn": "descent_stop",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_a_0",
+   "quinn": "descent_stop",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_a_0",
+   "quinn": "descent_stop",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_a_0",
+   "quinn": "descent_stop",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_a_1",
+   "quinn": "descent_stop",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_a_1",
+   "quinn": "descent_stop",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_a_1",
+   "quinn": "descent_stop",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_a_1",
+   "quinn": "descent_stop",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_a_1",
+   "quinn": "descent_stop",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_b_2",
+   "quinn": "frame_upper_b",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_b_2",
+   "quinn": "frame_upper_b",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_b_2",
+   "quinn": "frame_upper_b",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_b_2",
+   "quinn": "frame_upper_b",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_b_2",
+   "quinn": "frame_upper_b",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_b_3",
+   "quinn": "frame_upper_b",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_b_3",
+   "quinn": "frame_upper_b",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_b_3",
+   "quinn": "frame_upper_b",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_b_3",
+   "quinn": "frame_upper_b",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_b_3",
+   "quinn": "frame_upper_b",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_tower_b_2",
+   "quinn": "frame_upper_b",
+   "pose": "load",
+   "overlap_mm3": 1104.375
+  },
+  {
+   "built": "head_tower_b_2",
+   "quinn": "frame_upper_b",
+   "pose": "start",
+   "overlap_mm3": 1104.375
+  },
+  {
+   "built": "head_tower_b_2",
+   "quinn": "frame_upper_b",
+   "pose": "capture_end",
+   "overlap_mm3": 1104.375
+  },
+  {
+   "built": "head_tower_b_2",
+   "quinn": "frame_upper_b",
+   "pose": "park",
+   "overlap_mm3": 1104.375
+  },
+  {
+   "built": "head_tower_b_2",
+   "quinn": "frame_upper_b",
+   "pose": "top_stop",
+   "overlap_mm3": 1104.375
+  },
+  {
+   "built": "head_pad_b_0",
+   "quinn": "descent_stop_b",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_b_0",
+   "quinn": "descent_stop_b",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_b_0",
+   "quinn": "descent_stop_b",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_b_0",
+   "quinn": "descent_stop_b",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_b_0",
+   "quinn": "descent_stop_b",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_b_1",
+   "quinn": "descent_stop_b",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_b_1",
+   "quinn": "descent_stop_b",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_b_1",
+   "quinn": "descent_stop_b",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_b_1",
+   "quinn": "descent_stop_b",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_b_1",
+   "quinn": "descent_stop_b",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_c_2",
+   "quinn": "frame_upper_c",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_c_2",
+   "quinn": "frame_upper_c",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_c_2",
+   "quinn": "frame_upper_c",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_c_2",
+   "quinn": "frame_upper_c",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_c_2",
+   "quinn": "frame_upper_c",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_c_3",
+   "quinn": "frame_upper_c",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_c_3",
+   "quinn": "frame_upper_c",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_c_3",
+   "quinn": "frame_upper_c",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_c_3",
+   "quinn": "frame_upper_c",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topguide_c_3",
+   "quinn": "frame_upper_c",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_tower_c_2",
+   "quinn": "frame_upper_c",
+   "pose": "load",
+   "overlap_mm3": 1104.375
+  },
+  {
+   "built": "head_tower_c_2",
+   "quinn": "frame_upper_c",
+   "pose": "start",
+   "overlap_mm3": 1104.375
+  },
+  {
+   "built": "head_tower_c_2",
+   "quinn": "frame_upper_c",
+   "pose": "capture_end",
+   "overlap_mm3": 1104.375
+  },
+  {
+   "built": "head_tower_c_2",
+   "quinn": "frame_upper_c",
+   "pose": "park",
+   "overlap_mm3": 1104.375
+  },
+  {
+   "built": "head_tower_c_2",
+   "quinn": "frame_upper_c",
+   "pose": "top_stop",
+   "overlap_mm3": 1104.375
+  },
+  {
+   "built": "head_pad_c_0",
+   "quinn": "descent_stop_c",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_c_0",
+   "quinn": "descent_stop_c",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_c_0",
+   "quinn": "descent_stop_c",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_c_0",
+   "quinn": "descent_stop_c",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_c_0",
+   "quinn": "descent_stop_c",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_c_1",
+   "quinn": "descent_stop_c",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_c_1",
+   "quinn": "descent_stop_c",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_c_1",
+   "quinn": "descent_stop_c",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_c_1",
+   "quinn": "descent_stop_c",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_c_1",
+   "quinn": "descent_stop_c",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_4",
+   "quinn": "receiver",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_4",
+   "quinn": "receiver",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_4",
+   "quinn": "receiver",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_4",
+   "quinn": "receiver",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_4",
+   "quinn": "receiver",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_5",
+   "quinn": "receiver",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_5",
+   "quinn": "receiver",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_5",
+   "quinn": "receiver",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_5",
+   "quinn": "receiver",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_5",
+   "quinn": "receiver",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_6",
+   "quinn": "receiver",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_6",
+   "quinn": "receiver",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_6",
+   "quinn": "receiver",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_6",
+   "quinn": "receiver",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_6",
+   "quinn": "receiver",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_7",
+   "quinn": "receiver",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_7",
+   "quinn": "receiver",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_7",
+   "quinn": "receiver",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_7",
+   "quinn": "receiver",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_stand_7",
+   "quinn": "receiver",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_topbracket_a_2",
+   "quinn": "carriage_a",
+   "pose": "load",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_a_2",
+   "quinn": "carriage_a",
+   "pose": "start",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_a_2",
+   "quinn": "carriage_a",
+   "pose": "capture_end",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_a_2",
+   "quinn": "carriage_a",
+   "pose": "park",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_a_2",
+   "quinn": "carriage_a",
+   "pose": "top_stop",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_a_3",
+   "quinn": "carriage_a",
+   "pose": "load",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_a_3",
+   "quinn": "carriage_a",
+   "pose": "start",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_a_3",
+   "quinn": "carriage_a",
+   "pose": "capture_end",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_a_3",
+   "quinn": "carriage_a",
+   "pose": "park",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_a_3",
+   "quinn": "carriage_a",
+   "pose": "top_stop",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_nutscrew_a_0",
+   "quinn": "nut_a",
+   "pose": "park",
+   "overlap_mm3": 85.81
+  },
+  {
+   "built": "head_nutscrew_a_0",
+   "quinn": "nut_a",
+   "pose": "top_stop",
+   "overlap_mm3": 85.81
+  },
+  {
+   "built": "head_nutscrew_a_0",
+   "quinn": "nut_housing_a",
+   "pose": "park",
+   "overlap_mm3": 108.573
+  },
+  {
+   "built": "head_nutscrew_a_0",
+   "quinn": "nut_housing_a",
+   "pose": "top_stop",
+   "overlap_mm3": 108.573
+  },
+  {
+   "built": "head_nutscrew_a_1",
+   "quinn": "nut_a",
+   "pose": "park",
+   "overlap_mm3": 85.81
+  },
+  {
+   "built": "head_nutscrew_a_1",
+   "quinn": "nut_a",
+   "pose": "top_stop",
+   "overlap_mm3": 85.81
+  },
+  {
+   "built": "head_nutscrew_a_1",
+   "quinn": "nut_housing_a",
+   "pose": "park",
+   "overlap_mm3": 108.573
+  },
+  {
+   "built": "head_nutscrew_a_1",
+   "quinn": "nut_housing_a",
+   "pose": "top_stop",
+   "overlap_mm3": 108.573
+  },
+  {
+   "built": "head_nutscrew_a_2",
+   "quinn": "nut_a",
+   "pose": "park",
+   "overlap_mm3": 85.81
+  },
+  {
+   "built": "head_nutscrew_a_2",
+   "quinn": "nut_a",
+   "pose": "top_stop",
+   "overlap_mm3": 85.81
+  },
+  {
+   "built": "head_nutscrew_a_2",
+   "quinn": "nut_housing_a",
+   "pose": "park",
+   "overlap_mm3": 108.573
+  },
+  {
+   "built": "head_nutscrew_a_2",
+   "quinn": "nut_housing_a",
+   "pose": "top_stop",
+   "overlap_mm3": 108.573
+  },
+  {
+   "built": "head_topbracket_b_2",
+   "quinn": "carriage_b",
+   "pose": "load",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_b_2",
+   "quinn": "carriage_b",
+   "pose": "start",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_b_2",
+   "quinn": "carriage_b",
+   "pose": "capture_end",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_b_2",
+   "quinn": "carriage_b",
+   "pose": "park",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_b_2",
+   "quinn": "carriage_b",
+   "pose": "top_stop",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_b_3",
+   "quinn": "carriage_b",
+   "pose": "load",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_b_3",
+   "quinn": "carriage_b",
+   "pose": "start",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_b_3",
+   "quinn": "carriage_b",
+   "pose": "capture_end",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_b_3",
+   "quinn": "carriage_b",
+   "pose": "park",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_b_3",
+   "quinn": "carriage_b",
+   "pose": "top_stop",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_nutscrew_b_0",
+   "quinn": "nut_b",
+   "pose": "park",
+   "overlap_mm3": 85.81
+  },
+  {
+   "built": "head_nutscrew_b_0",
+   "quinn": "nut_b",
+   "pose": "top_stop",
+   "overlap_mm3": 85.81
+  },
+  {
+   "built": "head_nutscrew_b_0",
+   "quinn": "nut_housing_b",
+   "pose": "park",
+   "overlap_mm3": 108.573
+  },
+  {
+   "built": "head_nutscrew_b_0",
+   "quinn": "nut_housing_b",
+   "pose": "top_stop",
+   "overlap_mm3": 108.573
+  },
+  {
+   "built": "head_nutscrew_b_1",
+   "quinn": "nut_b",
+   "pose": "park",
+   "overlap_mm3": 85.81
+  },
+  {
+   "built": "head_nutscrew_b_1",
+   "quinn": "nut_b",
+   "pose": "top_stop",
+   "overlap_mm3": 85.81
+  },
+  {
+   "built": "head_nutscrew_b_1",
+   "quinn": "nut_housing_b",
+   "pose": "park",
+   "overlap_mm3": 108.573
+  },
+  {
+   "built": "head_nutscrew_b_1",
+   "quinn": "nut_housing_b",
+   "pose": "top_stop",
+   "overlap_mm3": 108.573
+  },
+  {
+   "built": "head_nutscrew_b_2",
+   "quinn": "nut_b",
+   "pose": "park",
+   "overlap_mm3": 85.81
+  },
+  {
+   "built": "head_nutscrew_b_2",
+   "quinn": "nut_b",
+   "pose": "top_stop",
+   "overlap_mm3": 85.81
+  },
+  {
+   "built": "head_nutscrew_b_2",
+   "quinn": "nut_housing_b",
+   "pose": "park",
+   "overlap_mm3": 108.573
+  },
+  {
+   "built": "head_nutscrew_b_2",
+   "quinn": "nut_housing_b",
+   "pose": "top_stop",
+   "overlap_mm3": 108.573
+  },
+  {
+   "built": "head_topbracket_c_2",
+   "quinn": "carriage_c",
+   "pose": "load",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_c_2",
+   "quinn": "carriage_c",
+   "pose": "start",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_c_2",
+   "quinn": "carriage_c",
+   "pose": "capture_end",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_c_2",
+   "quinn": "carriage_c",
+   "pose": "park",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_c_2",
+   "quinn": "carriage_c",
+   "pose": "top_stop",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_c_3",
+   "quinn": "carriage_c",
+   "pose": "load",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_c_3",
+   "quinn": "carriage_c",
+   "pose": "start",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_c_3",
+   "quinn": "carriage_c",
+   "pose": "capture_end",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_c_3",
+   "quinn": "carriage_c",
+   "pose": "park",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_topbracket_c_3",
+   "quinn": "carriage_c",
+   "pose": "top_stop",
+   "overlap_mm3": 107.757
+  },
+  {
+   "built": "head_nutscrew_c_0",
+   "quinn": "nut_c",
+   "pose": "park",
+   "overlap_mm3": 85.81
+  },
+  {
+   "built": "head_nutscrew_c_0",
+   "quinn": "nut_c",
+   "pose": "top_stop",
+   "overlap_mm3": 85.81
+  },
+  {
+   "built": "head_nutscrew_c_0",
+   "quinn": "nut_housing_c",
+   "pose": "park",
+   "overlap_mm3": 108.573
+  },
+  {
+   "built": "head_nutscrew_c_0",
+   "quinn": "nut_housing_c",
+   "pose": "top_stop",
+   "overlap_mm3": 108.573
+  },
+  {
+   "built": "head_nutscrew_c_1",
+   "quinn": "nut_c",
+   "pose": "park",
+   "overlap_mm3": 85.81
+  },
+  {
+   "built": "head_nutscrew_c_1",
+   "quinn": "nut_c",
+   "pose": "top_stop",
+   "overlap_mm3": 85.81
+  },
+  {
+   "built": "head_nutscrew_c_1",
+   "quinn": "nut_housing_c",
+   "pose": "park",
+   "overlap_mm3": 108.573
+  },
+  {
+   "built": "head_nutscrew_c_1",
+   "quinn": "nut_housing_c",
+   "pose": "top_stop",
+   "overlap_mm3": 108.573
+  },
+  {
+   "built": "head_nutscrew_c_2",
+   "quinn": "nut_c",
+   "pose": "park",
+   "overlap_mm3": 85.81
+  },
+  {
+   "built": "head_nutscrew_c_2",
+   "quinn": "nut_c",
+   "pose": "top_stop",
+   "overlap_mm3": 85.81
+  },
+  {
+   "built": "head_nutscrew_c_2",
+   "quinn": "nut_housing_c",
+   "pose": "park",
+   "overlap_mm3": 108.573
+  },
+  {
+   "built": "head_nutscrew_c_2",
+   "quinn": "nut_housing_c",
+   "pose": "top_stop",
+   "overlap_mm3": 108.573
+  },
+  {
+   "built": "nut_rollerstud_c",
+   "quinn": "roller_stud_c",
+   "pose": "load",
+   "overlap_mm3": 1984.701
+  },
+  {
+   "built": "nut_rollerstud_c",
+   "quinn": "roller_stud_c",
+   "pose": "start",
+   "overlap_mm3": 1984.701
+  },
+  {
+   "built": "nut_rollerstud_c",
+   "quinn": "roller_stud_c",
+   "pose": "capture_end",
+   "overlap_mm3": 1984.701
+  },
+  {
+   "built": "nut_rollerstud_c",
+   "quinn": "roller_stud_c",
+   "pose": "park",
+   "overlap_mm3": 521.693
+  },
+  {
+   "built": "nut_rollerstud_c",
+   "quinn": "roller_stud_c",
+   "pose": "top_stop",
+   "overlap_mm3": 521.693
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "foot_gusset_l_a",
+   "pose": "load",
+   "overlap_mm3": 124968.564
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "foot_gusset_l_a",
+   "pose": "start",
+   "overlap_mm3": 124968.564
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "foot_gusset_l_a",
+   "pose": "capture_end",
+   "overlap_mm3": 124968.564
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "foot_gusset_l_a",
+   "pose": "park",
+   "overlap_mm3": 124968.564
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "foot_gusset_l_a",
+   "pose": "top_stop",
+   "overlap_mm3": 124968.564
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "foot_gusset_r_a",
+   "pose": "load",
+   "overlap_mm3": 139925.988
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "foot_gusset_r_a",
+   "pose": "start",
+   "overlap_mm3": 139925.988
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "foot_gusset_r_a",
+   "pose": "capture_end",
+   "overlap_mm3": 139925.988
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "foot_gusset_r_a",
+   "pose": "park",
+   "overlap_mm3": 139925.988
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "foot_gusset_r_a",
+   "pose": "top_stop",
+   "overlap_mm3": 139925.988
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "foot_plate_a",
+   "pose": "load",
+   "overlap_mm3": 194431.391
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "foot_plate_a",
+   "pose": "start",
+   "overlap_mm3": 194431.391
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "foot_plate_a",
+   "pose": "capture_end",
+   "overlap_mm3": 194431.391
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "foot_plate_a",
+   "pose": "park",
+   "overlap_mm3": 194431.391
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "foot_plate_a",
+   "pose": "top_stop",
+   "overlap_mm3": 194431.391
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "frame_upper_a",
+   "pose": "load",
+   "overlap_mm3": 91824.495
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "frame_upper_a",
+   "pose": "start",
+   "overlap_mm3": 91824.495
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "frame_upper_a",
+   "pose": "capture_end",
+   "overlap_mm3": 91824.495
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "frame_upper_a",
+   "pose": "park",
+   "overlap_mm3": 91824.495
+  },
+  {
+   "built": "foot_saddle_a",
+   "quinn": "frame_upper_a",
+   "pose": "top_stop",
+   "overlap_mm3": 91824.495
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "foot_gusset_l_b",
+   "pose": "load",
+   "overlap_mm3": 139925.988
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "foot_gusset_l_b",
+   "pose": "start",
+   "overlap_mm3": 139925.988
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "foot_gusset_l_b",
+   "pose": "capture_end",
+   "overlap_mm3": 139925.988
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "foot_gusset_l_b",
+   "pose": "park",
+   "overlap_mm3": 139925.988
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "foot_gusset_l_b",
+   "pose": "top_stop",
+   "overlap_mm3": 139925.988
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "foot_gusset_r_b",
+   "pose": "load",
+   "overlap_mm3": 124968.564
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "foot_gusset_r_b",
+   "pose": "start",
+   "overlap_mm3": 124968.564
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "foot_gusset_r_b",
+   "pose": "capture_end",
+   "overlap_mm3": 124968.564
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "foot_gusset_r_b",
+   "pose": "park",
+   "overlap_mm3": 124968.564
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "foot_gusset_r_b",
+   "pose": "top_stop",
+   "overlap_mm3": 124968.564
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "foot_plate_b",
+   "pose": "load",
+   "overlap_mm3": 194431.391
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "foot_plate_b",
+   "pose": "start",
+   "overlap_mm3": 194431.391
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "foot_plate_b",
+   "pose": "capture_end",
+   "overlap_mm3": 194431.391
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "foot_plate_b",
+   "pose": "park",
+   "overlap_mm3": 194431.391
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "foot_plate_b",
+   "pose": "top_stop",
+   "overlap_mm3": 194431.391
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "frame_upper_b",
+   "pose": "load",
+   "overlap_mm3": 91824.495
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "frame_upper_b",
+   "pose": "start",
+   "overlap_mm3": 91824.495
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "frame_upper_b",
+   "pose": "capture_end",
+   "overlap_mm3": 91824.495
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "frame_upper_b",
+   "pose": "park",
+   "overlap_mm3": 91824.495
+  },
+  {
+   "built": "foot_saddle_b",
+   "quinn": "frame_upper_b",
+   "pose": "top_stop",
+   "overlap_mm3": 91824.495
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "foot_gusset_l_c",
+   "pose": "load",
+   "overlap_mm3": 124146.251
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "foot_gusset_l_c",
+   "pose": "start",
+   "overlap_mm3": 124146.251
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "foot_gusset_l_c",
+   "pose": "capture_end",
+   "overlap_mm3": 124146.251
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "foot_gusset_l_c",
+   "pose": "park",
+   "overlap_mm3": 124146.251
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "foot_gusset_l_c",
+   "pose": "top_stop",
+   "overlap_mm3": 124146.251
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "foot_gusset_r_c",
+   "pose": "load",
+   "overlap_mm3": 124146.251
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "foot_gusset_r_c",
+   "pose": "start",
+   "overlap_mm3": 124146.251
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "foot_gusset_r_c",
+   "pose": "capture_end",
+   "overlap_mm3": 124146.251
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "foot_gusset_r_c",
+   "pose": "park",
+   "overlap_mm3": 124146.251
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "foot_gusset_r_c",
+   "pose": "top_stop",
+   "overlap_mm3": 124146.251
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "foot_plate_c",
+   "pose": "load",
+   "overlap_mm3": 178907.922
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "foot_plate_c",
+   "pose": "start",
+   "overlap_mm3": 178907.922
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "foot_plate_c",
+   "pose": "capture_end",
+   "overlap_mm3": 178907.922
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "foot_plate_c",
+   "pose": "park",
+   "overlap_mm3": 178907.922
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "foot_plate_c",
+   "pose": "top_stop",
+   "overlap_mm3": 178907.922
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "frame_upper_c",
+   "pose": "load",
+   "overlap_mm3": 87995.976
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "frame_upper_c",
+   "pose": "start",
+   "overlap_mm3": 87995.976
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "frame_upper_c",
+   "pose": "capture_end",
+   "overlap_mm3": 87995.976
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "frame_upper_c",
+   "pose": "park",
+   "overlap_mm3": 87995.976
+  },
+  {
+   "built": "foot_saddle_c",
+   "quinn": "frame_upper_c",
+   "pose": "top_stop",
+   "overlap_mm3": 87995.976
+  },
+  {
+   "built": "holder",
+   "quinn": "collar",
+   "pose": "load",
+   "overlap_mm3": 47126.993
+  },
+  {
+   "built": "holder",
+   "quinn": "collar",
+   "pose": "start",
+   "overlap_mm3": 47126.993
+  },
+  {
+   "built": "holder",
+   "quinn": "collar",
+   "pose": "capture_end",
+   "overlap_mm3": 47126.993
+  },
+  {
+   "built": "holder",
+   "quinn": "collar",
+   "pose": "park",
+   "overlap_mm3": 47126.993
+  },
+  {
+   "built": "holder",
+   "quinn": "collar",
+   "pose": "top_stop",
+   "overlap_mm3": 47126.993
+  },
+  {
+   "built": "holder",
+   "quinn": "receiver",
+   "pose": "load",
+   "overlap_mm3": 194418.255
+  },
+  {
+   "built": "holder",
+   "quinn": "receiver",
+   "pose": "start",
+   "overlap_mm3": 194418.255
+  },
+  {
+   "built": "holder",
+   "quinn": "receiver",
+   "pose": "capture_end",
+   "overlap_mm3": 194418.255
+  },
+  {
+   "built": "holder",
+   "quinn": "receiver",
+   "pose": "park",
+   "overlap_mm3": 194418.255
+  },
+  {
+   "built": "holder",
+   "quinn": "receiver",
+   "pose": "top_stop",
+   "overlap_mm3": 194418.255
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "anchor_a",
+   "pose": "load",
+   "overlap_mm3": 2733.186
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "anchor_a",
+   "pose": "start",
+   "overlap_mm3": 2733.186
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "anchor_a",
+   "pose": "capture_end",
+   "overlap_mm3": 2733.186
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "anchor_a",
+   "pose": "park",
+   "overlap_mm3": 2733.186
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "anchor_a",
+   "pose": "top_stop",
+   "overlap_mm3": 2733.186
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "anchor_bearing_a",
+   "pose": "load",
+   "overlap_mm3": 1256.637
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "anchor_bearing_a",
+   "pose": "start",
+   "overlap_mm3": 1256.637
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "anchor_bearing_a",
+   "pose": "capture_end",
+   "overlap_mm3": 1256.637
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "anchor_bearing_a",
+   "pose": "park",
+   "overlap_mm3": 1256.637
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "anchor_bearing_a",
+   "pose": "top_stop",
+   "overlap_mm3": 1256.637
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "anchor_locknut_a",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "anchor_locknut_a",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "anchor_locknut_a",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "anchor_locknut_a",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "anchor_locknut_a",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "coupling_a",
+   "pose": "load",
+   "overlap_mm3": 788.54
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "coupling_a",
+   "pose": "start",
+   "overlap_mm3": 788.54
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "coupling_a",
+   "pose": "capture_end",
+   "overlap_mm3": 788.54
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "coupling_a",
+   "pose": "park",
+   "overlap_mm3": 788.54
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "coupling_a",
+   "pose": "top_stop",
+   "overlap_mm3": 788.54
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "coupling_sleeve_a",
+   "pose": "load",
+   "overlap_mm3": 945.619
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "coupling_sleeve_a",
+   "pose": "start",
+   "overlap_mm3": 945.619
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "coupling_sleeve_a",
+   "pose": "capture_end",
+   "overlap_mm3": 945.619
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "coupling_sleeve_a",
+   "pose": "park",
+   "overlap_mm3": 945.619
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "coupling_sleeve_a",
+   "pose": "top_stop",
+   "overlap_mm3": 945.619
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "guide_a",
+   "pose": "load",
+   "overlap_mm3": 2745.249
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "guide_a",
+   "pose": "start",
+   "overlap_mm3": 2745.249
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "guide_a",
+   "pose": "capture_end",
+   "overlap_mm3": 2745.249
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "guide_a",
+   "pose": "park",
+   "overlap_mm3": 2745.249
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "guide_a",
+   "pose": "top_stop",
+   "overlap_mm3": 2745.249
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "guide_bearing_a",
+   "pose": "load",
+   "overlap_mm3": 628.319
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "guide_bearing_a",
+   "pose": "start",
+   "overlap_mm3": 628.319
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "guide_bearing_a",
+   "pose": "capture_end",
+   "overlap_mm3": 628.319
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "guide_bearing_a",
+   "pose": "park",
+   "overlap_mm3": 628.319
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "guide_bearing_a",
+   "pose": "top_stop",
+   "overlap_mm3": 628.319
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "liftmotor_shaft_a",
+   "pose": "load",
+   "overlap_mm3": 201.062
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "liftmotor_shaft_a",
+   "pose": "start",
+   "overlap_mm3": 201.062
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "liftmotor_shaft_a",
+   "pose": "capture_end",
+   "overlap_mm3": 201.062
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "liftmotor_shaft_a",
+   "pose": "park",
+   "overlap_mm3": 201.062
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "liftmotor_shaft_a",
+   "pose": "top_stop",
+   "overlap_mm3": 201.062
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "nut_a",
+   "pose": "load",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "nut_a",
+   "pose": "start",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "nut_a",
+   "pose": "capture_end",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "nut_a",
+   "pose": "park",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "nut_a",
+   "pose": "top_stop",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "nut_housing_a",
+   "pose": "load",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "nut_housing_a",
+   "pose": "start",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "nut_housing_a",
+   "pose": "capture_end",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "nut_housing_a",
+   "pose": "park",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "nut_housing_a",
+   "pose": "top_stop",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "ring",
+   "pose": "load",
+   "overlap_mm3": 1847.256
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "ring",
+   "pose": "start",
+   "overlap_mm3": 1847.256
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "ring",
+   "pose": "capture_end",
+   "overlap_mm3": 1847.256
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "ring",
+   "pose": "park",
+   "overlap_mm3": 1847.256
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "ring",
+   "pose": "top_stop",
+   "overlap_mm3": 1847.256
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "screw_a",
+   "pose": "load",
+   "overlap_mm3": 122557.551
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "screw_a",
+   "pose": "start",
+   "overlap_mm3": 122557.551
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "screw_a",
+   "pose": "capture_end",
+   "overlap_mm3": 122557.551
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "screw_a",
+   "pose": "park",
+   "overlap_mm3": 122557.551
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "screw_a",
+   "pose": "top_stop",
+   "overlap_mm3": 122557.551
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "screw_end_a",
+   "pose": "load",
+   "overlap_mm3": 552.92
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "screw_end_a",
+   "pose": "start",
+   "overlap_mm3": 552.92
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "screw_end_a",
+   "pose": "capture_end",
+   "overlap_mm3": 552.92
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "screw_end_a",
+   "pose": "park",
+   "overlap_mm3": 552.92
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "screw_end_a",
+   "pose": "top_stop",
+   "overlap_mm3": 552.92
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "stop_sleeve_a",
+   "pose": "load",
+   "overlap_mm3": 2949.453
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "stop_sleeve_a",
+   "pose": "start",
+   "overlap_mm3": 2949.453
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "stop_sleeve_a",
+   "pose": "capture_end",
+   "overlap_mm3": 2949.453
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "stop_sleeve_a",
+   "pose": "park",
+   "overlap_mm3": 2949.453
+  },
+  {
+   "built": "jackscrew_a",
+   "quinn": "stop_sleeve_a",
+   "pose": "top_stop",
+   "overlap_mm3": 2949.453
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "anchor_b",
+   "pose": "load",
+   "overlap_mm3": 2733.186
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "anchor_b",
+   "pose": "start",
+   "overlap_mm3": 2733.186
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "anchor_b",
+   "pose": "capture_end",
+   "overlap_mm3": 2733.186
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "anchor_b",
+   "pose": "park",
+   "overlap_mm3": 2733.186
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "anchor_b",
+   "pose": "top_stop",
+   "overlap_mm3": 2733.186
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "anchor_bearing_b",
+   "pose": "load",
+   "overlap_mm3": 1256.637
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "anchor_bearing_b",
+   "pose": "start",
+   "overlap_mm3": 1256.637
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "anchor_bearing_b",
+   "pose": "capture_end",
+   "overlap_mm3": 1256.637
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "anchor_bearing_b",
+   "pose": "park",
+   "overlap_mm3": 1256.637
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "anchor_bearing_b",
+   "pose": "top_stop",
+   "overlap_mm3": 1256.637
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "anchor_locknut_b",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "anchor_locknut_b",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "anchor_locknut_b",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "anchor_locknut_b",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "anchor_locknut_b",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "coupling_b",
+   "pose": "load",
+   "overlap_mm3": 788.54
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "coupling_b",
+   "pose": "start",
+   "overlap_mm3": 788.54
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "coupling_b",
+   "pose": "capture_end",
+   "overlap_mm3": 788.54
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "coupling_b",
+   "pose": "park",
+   "overlap_mm3": 788.54
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "coupling_b",
+   "pose": "top_stop",
+   "overlap_mm3": 788.54
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "coupling_sleeve_b",
+   "pose": "load",
+   "overlap_mm3": 945.619
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "coupling_sleeve_b",
+   "pose": "start",
+   "overlap_mm3": 945.619
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "coupling_sleeve_b",
+   "pose": "capture_end",
+   "overlap_mm3": 945.619
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "coupling_sleeve_b",
+   "pose": "park",
+   "overlap_mm3": 945.619
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "coupling_sleeve_b",
+   "pose": "top_stop",
+   "overlap_mm3": 945.619
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "guide_b",
+   "pose": "load",
+   "overlap_mm3": 2745.249
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "guide_b",
+   "pose": "start",
+   "overlap_mm3": 2745.249
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "guide_b",
+   "pose": "capture_end",
+   "overlap_mm3": 2745.249
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "guide_b",
+   "pose": "park",
+   "overlap_mm3": 2745.249
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "guide_b",
+   "pose": "top_stop",
+   "overlap_mm3": 2745.249
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "guide_bearing_b",
+   "pose": "load",
+   "overlap_mm3": 628.319
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "guide_bearing_b",
+   "pose": "start",
+   "overlap_mm3": 628.319
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "guide_bearing_b",
+   "pose": "capture_end",
+   "overlap_mm3": 628.319
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "guide_bearing_b",
+   "pose": "park",
+   "overlap_mm3": 628.319
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "guide_bearing_b",
+   "pose": "top_stop",
+   "overlap_mm3": 628.319
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "liftmotor_shaft_b",
+   "pose": "load",
+   "overlap_mm3": 201.062
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "liftmotor_shaft_b",
+   "pose": "start",
+   "overlap_mm3": 201.062
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "liftmotor_shaft_b",
+   "pose": "capture_end",
+   "overlap_mm3": 201.062
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "liftmotor_shaft_b",
+   "pose": "park",
+   "overlap_mm3": 201.062
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "liftmotor_shaft_b",
+   "pose": "top_stop",
+   "overlap_mm3": 201.062
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "nut_b",
+   "pose": "load",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "nut_b",
+   "pose": "start",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "nut_b",
+   "pose": "capture_end",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "nut_b",
+   "pose": "park",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "nut_b",
+   "pose": "top_stop",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "nut_housing_b",
+   "pose": "load",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "nut_housing_b",
+   "pose": "start",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "nut_housing_b",
+   "pose": "capture_end",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "nut_housing_b",
+   "pose": "park",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "nut_housing_b",
+   "pose": "top_stop",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "ring",
+   "pose": "load",
+   "overlap_mm3": 1847.256
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "ring",
+   "pose": "start",
+   "overlap_mm3": 1847.256
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "ring",
+   "pose": "capture_end",
+   "overlap_mm3": 1847.256
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "ring",
+   "pose": "park",
+   "overlap_mm3": 1847.256
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "ring",
+   "pose": "top_stop",
+   "overlap_mm3": 1847.256
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "screw_b",
+   "pose": "load",
+   "overlap_mm3": 122557.551
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "screw_b",
+   "pose": "start",
+   "overlap_mm3": 122557.551
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "screw_b",
+   "pose": "capture_end",
+   "overlap_mm3": 122557.551
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "screw_b",
+   "pose": "park",
+   "overlap_mm3": 122557.551
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "screw_b",
+   "pose": "top_stop",
+   "overlap_mm3": 122557.551
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "screw_end_b",
+   "pose": "load",
+   "overlap_mm3": 552.92
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "screw_end_b",
+   "pose": "start",
+   "overlap_mm3": 552.92
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "screw_end_b",
+   "pose": "capture_end",
+   "overlap_mm3": 552.92
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "screw_end_b",
+   "pose": "park",
+   "overlap_mm3": 552.92
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "screw_end_b",
+   "pose": "top_stop",
+   "overlap_mm3": 552.92
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "stop_sleeve_b",
+   "pose": "load",
+   "overlap_mm3": 2949.453
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "stop_sleeve_b",
+   "pose": "start",
+   "overlap_mm3": 2949.453
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "stop_sleeve_b",
+   "pose": "capture_end",
+   "overlap_mm3": 2949.453
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "stop_sleeve_b",
+   "pose": "park",
+   "overlap_mm3": 2949.453
+  },
+  {
+   "built": "jackscrew_b",
+   "quinn": "stop_sleeve_b",
+   "pose": "top_stop",
+   "overlap_mm3": 2949.453
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "anchor_bearing_c",
+   "pose": "load",
+   "overlap_mm3": 1256.637
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "anchor_bearing_c",
+   "pose": "start",
+   "overlap_mm3": 1256.637
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "anchor_bearing_c",
+   "pose": "capture_end",
+   "overlap_mm3": 1256.637
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "anchor_bearing_c",
+   "pose": "park",
+   "overlap_mm3": 1256.637
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "anchor_bearing_c",
+   "pose": "top_stop",
+   "overlap_mm3": 1256.637
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "anchor_c",
+   "pose": "load",
+   "overlap_mm3": 2733.186
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "anchor_c",
+   "pose": "start",
+   "overlap_mm3": 2733.186
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "anchor_c",
+   "pose": "capture_end",
+   "overlap_mm3": 2733.186
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "anchor_c",
+   "pose": "park",
+   "overlap_mm3": 2733.186
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "anchor_c",
+   "pose": "top_stop",
+   "overlap_mm3": 2733.186
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "anchor_locknut_c",
+   "pose": "load",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "anchor_locknut_c",
+   "pose": "start",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "anchor_locknut_c",
+   "pose": "capture_end",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "anchor_locknut_c",
+   "pose": "park",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "anchor_locknut_c",
+   "pose": "top_stop",
+   "overlap_mm3": 471.239
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "coupling_c",
+   "pose": "load",
+   "overlap_mm3": 788.54
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "coupling_c",
+   "pose": "start",
+   "overlap_mm3": 788.54
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "coupling_c",
+   "pose": "capture_end",
+   "overlap_mm3": 788.54
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "coupling_c",
+   "pose": "park",
+   "overlap_mm3": 788.54
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "coupling_c",
+   "pose": "top_stop",
+   "overlap_mm3": 788.54
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "coupling_sleeve_c",
+   "pose": "load",
+   "overlap_mm3": 945.619
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "coupling_sleeve_c",
+   "pose": "start",
+   "overlap_mm3": 945.619
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "coupling_sleeve_c",
+   "pose": "capture_end",
+   "overlap_mm3": 945.619
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "coupling_sleeve_c",
+   "pose": "park",
+   "overlap_mm3": 945.619
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "coupling_sleeve_c",
+   "pose": "top_stop",
+   "overlap_mm3": 945.619
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "guide_bearing_c",
+   "pose": "load",
+   "overlap_mm3": 628.319
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "guide_bearing_c",
+   "pose": "start",
+   "overlap_mm3": 628.319
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "guide_bearing_c",
+   "pose": "capture_end",
+   "overlap_mm3": 628.319
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "guide_bearing_c",
+   "pose": "park",
+   "overlap_mm3": 628.319
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "guide_bearing_c",
+   "pose": "top_stop",
+   "overlap_mm3": 628.319
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "guide_c",
+   "pose": "load",
+   "overlap_mm3": 2745.249
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "guide_c",
+   "pose": "start",
+   "overlap_mm3": 2745.249
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "guide_c",
+   "pose": "capture_end",
+   "overlap_mm3": 2745.249
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "guide_c",
+   "pose": "park",
+   "overlap_mm3": 2745.249
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "guide_c",
+   "pose": "top_stop",
+   "overlap_mm3": 2745.249
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "liftmotor_shaft_c",
+   "pose": "load",
+   "overlap_mm3": 201.062
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "liftmotor_shaft_c",
+   "pose": "start",
+   "overlap_mm3": 201.062
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "liftmotor_shaft_c",
+   "pose": "capture_end",
+   "overlap_mm3": 201.062
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "liftmotor_shaft_c",
+   "pose": "park",
+   "overlap_mm3": 201.062
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "liftmotor_shaft_c",
+   "pose": "top_stop",
+   "overlap_mm3": 201.062
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "nut_c",
+   "pose": "load",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "nut_c",
+   "pose": "start",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "nut_c",
+   "pose": "capture_end",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "nut_c",
+   "pose": "park",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "nut_c",
+   "pose": "top_stop",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "nut_housing_c",
+   "pose": "load",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "nut_housing_c",
+   "pose": "start",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "nut_housing_c",
+   "pose": "capture_end",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "nut_housing_c",
+   "pose": "park",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "nut_housing_c",
+   "pose": "top_stop",
+   "overlap_mm3": 4618.141
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "ring",
+   "pose": "load",
+   "overlap_mm3": 1847.256
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "ring",
+   "pose": "start",
+   "overlap_mm3": 1847.256
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "ring",
+   "pose": "capture_end",
+   "overlap_mm3": 1847.256
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "ring",
+   "pose": "park",
+   "overlap_mm3": 1847.256
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "ring",
+   "pose": "top_stop",
+   "overlap_mm3": 1847.256
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "screw_c",
+   "pose": "load",
+   "overlap_mm3": 122557.551
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "screw_c",
+   "pose": "start",
+   "overlap_mm3": 122557.551
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "screw_c",
+   "pose": "capture_end",
+   "overlap_mm3": 122557.551
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "screw_c",
+   "pose": "park",
+   "overlap_mm3": 122557.551
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "screw_c",
+   "pose": "top_stop",
+   "overlap_mm3": 122557.551
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "screw_end_c",
+   "pose": "load",
+   "overlap_mm3": 552.92
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "screw_end_c",
+   "pose": "start",
+   "overlap_mm3": 552.92
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "screw_end_c",
+   "pose": "capture_end",
+   "overlap_mm3": 552.92
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "screw_end_c",
+   "pose": "park",
+   "overlap_mm3": 552.92
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "screw_end_c",
+   "pose": "top_stop",
+   "overlap_mm3": 552.92
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "stop_sleeve_c",
+   "pose": "load",
+   "overlap_mm3": 2949.453
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "stop_sleeve_c",
+   "pose": "start",
+   "overlap_mm3": 2949.453
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "stop_sleeve_c",
+   "pose": "capture_end",
+   "overlap_mm3": 2949.453
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "stop_sleeve_c",
+   "pose": "park",
+   "overlap_mm3": 2949.453
+  },
+  {
+   "built": "jackscrew_c",
+   "quinn": "stop_sleeve_c",
+   "pose": "top_stop",
+   "overlap_mm3": 2949.453
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "coupling_a",
+   "pose": "load",
+   "overlap_mm3": 98.175
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "coupling_a",
+   "pose": "start",
+   "overlap_mm3": 98.175
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "coupling_a",
+   "pose": "capture_end",
+   "overlap_mm3": 98.175
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "coupling_a",
+   "pose": "park",
+   "overlap_mm3": 98.175
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "coupling_a",
+   "pose": "top_stop",
+   "overlap_mm3": 98.175
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "coupling_sleeve_a",
+   "pose": "load",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "coupling_sleeve_a",
+   "pose": "start",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "coupling_sleeve_a",
+   "pose": "capture_end",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "coupling_sleeve_a",
+   "pose": "park",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "coupling_sleeve_a",
+   "pose": "top_stop",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "liftmotor_pilot_a",
+   "pose": "load",
+   "overlap_mm3": 39.27
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "liftmotor_pilot_a",
+   "pose": "start",
+   "overlap_mm3": 39.27
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "liftmotor_pilot_a",
+   "pose": "capture_end",
+   "overlap_mm3": 39.27
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "liftmotor_pilot_a",
+   "pose": "park",
+   "overlap_mm3": 39.27
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "liftmotor_pilot_a",
+   "pose": "top_stop",
+   "overlap_mm3": 39.27
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "liftmotor_shaft_a",
+   "pose": "load",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "liftmotor_shaft_a",
+   "pose": "start",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "liftmotor_shaft_a",
+   "pose": "capture_end",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "liftmotor_shaft_a",
+   "pose": "park",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_a",
+   "quinn": "liftmotor_shaft_a",
+   "pose": "top_stop",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "coupling_b",
+   "pose": "load",
+   "overlap_mm3": 98.175
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "coupling_b",
+   "pose": "start",
+   "overlap_mm3": 98.175
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "coupling_b",
+   "pose": "capture_end",
+   "overlap_mm3": 98.175
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "coupling_b",
+   "pose": "park",
+   "overlap_mm3": 98.175
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "coupling_b",
+   "pose": "top_stop",
+   "overlap_mm3": 98.175
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "coupling_sleeve_b",
+   "pose": "load",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "coupling_sleeve_b",
+   "pose": "start",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "coupling_sleeve_b",
+   "pose": "capture_end",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "coupling_sleeve_b",
+   "pose": "park",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "coupling_sleeve_b",
+   "pose": "top_stop",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "liftmotor_pilot_b",
+   "pose": "load",
+   "overlap_mm3": 39.27
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "liftmotor_pilot_b",
+   "pose": "start",
+   "overlap_mm3": 39.27
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "liftmotor_pilot_b",
+   "pose": "capture_end",
+   "overlap_mm3": 39.27
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "liftmotor_pilot_b",
+   "pose": "park",
+   "overlap_mm3": 39.27
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "liftmotor_pilot_b",
+   "pose": "top_stop",
+   "overlap_mm3": 39.27
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "liftmotor_shaft_b",
+   "pose": "load",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "liftmotor_shaft_b",
+   "pose": "start",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "liftmotor_shaft_b",
+   "pose": "capture_end",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "liftmotor_shaft_b",
+   "pose": "park",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_b",
+   "quinn": "liftmotor_shaft_b",
+   "pose": "top_stop",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "coupling_c",
+   "pose": "load",
+   "overlap_mm3": 98.175
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "coupling_c",
+   "pose": "start",
+   "overlap_mm3": 98.175
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "coupling_c",
+   "pose": "capture_end",
+   "overlap_mm3": 98.175
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "coupling_c",
+   "pose": "park",
+   "overlap_mm3": 98.175
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "coupling_c",
+   "pose": "top_stop",
+   "overlap_mm3": 98.175
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "coupling_sleeve_c",
+   "pose": "load",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "coupling_sleeve_c",
+   "pose": "start",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "coupling_sleeve_c",
+   "pose": "capture_end",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "coupling_sleeve_c",
+   "pose": "park",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "coupling_sleeve_c",
+   "pose": "top_stop",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "liftmotor_pilot_c",
+   "pose": "load",
+   "overlap_mm3": 39.27
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "liftmotor_pilot_c",
+   "pose": "start",
+   "overlap_mm3": 39.27
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "liftmotor_pilot_c",
+   "pose": "capture_end",
+   "overlap_mm3": 39.27
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "liftmotor_pilot_c",
+   "pose": "park",
+   "overlap_mm3": 39.27
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "liftmotor_pilot_c",
+   "pose": "top_stop",
+   "overlap_mm3": 39.27
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "liftmotor_shaft_c",
+   "pose": "load",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "liftmotor_shaft_c",
+   "pose": "start",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "liftmotor_shaft_c",
+   "pose": "capture_end",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "liftmotor_shaft_c",
+   "pose": "park",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "liftmotor_c",
+   "quinn": "liftmotor_shaft_c",
+   "pose": "top_stop",
+   "overlap_mm3": 373.064
+  },
+  {
+   "built": "link_socket_90_top",
+   "quinn": "link_90",
+   "pose": "load",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_90_top",
+   "quinn": "link_90",
+   "pose": "start",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_90_top",
+   "quinn": "link_90",
+   "pose": "capture_end",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_90_top",
+   "quinn": "link_90",
+   "pose": "park",
+   "overlap_mm3": 2002.577
+  },
+  {
+   "built": "link_socket_90_top",
+   "quinn": "link_90",
+   "pose": "top_stop",
+   "overlap_mm3": 2002.577
+  },
+  {
+   "built": "link_socket_90_top",
+   "quinn": "ring",
+   "pose": "park",
+   "overlap_mm3": 27716.013
+  },
+  {
+   "built": "link_socket_90_top",
+   "quinn": "ring",
+   "pose": "top_stop",
+   "overlap_mm3": 27716.013
+  },
+  {
+   "built": "link_socket_90_bot",
+   "quinn": "link_90",
+   "pose": "load",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_90_bot",
+   "quinn": "link_90",
+   "pose": "start",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_90_bot",
+   "quinn": "link_90",
+   "pose": "capture_end",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_90_bot",
+   "quinn": "link_90",
+   "pose": "park",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_90_bot",
+   "quinn": "link_90",
+   "pose": "top_stop",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_210_top",
+   "quinn": "link_210",
+   "pose": "load",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_210_top",
+   "quinn": "link_210",
+   "pose": "start",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_210_top",
+   "quinn": "link_210",
+   "pose": "capture_end",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_210_top",
+   "quinn": "link_210",
+   "pose": "park",
+   "overlap_mm3": 2002.577
+  },
+  {
+   "built": "link_socket_210_top",
+   "quinn": "link_210",
+   "pose": "top_stop",
+   "overlap_mm3": 2002.577
+  },
+  {
+   "built": "link_socket_210_top",
+   "quinn": "ring",
+   "pose": "park",
+   "overlap_mm3": 27716.013
+  },
+  {
+   "built": "link_socket_210_top",
+   "quinn": "ring",
+   "pose": "top_stop",
+   "overlap_mm3": 27716.013
+  },
+  {
+   "built": "link_socket_210_bot",
+   "quinn": "link_210",
+   "pose": "load",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_210_bot",
+   "quinn": "link_210",
+   "pose": "start",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_210_bot",
+   "quinn": "link_210",
+   "pose": "capture_end",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_210_bot",
+   "quinn": "link_210",
+   "pose": "park",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_210_bot",
+   "quinn": "link_210",
+   "pose": "top_stop",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_330_top",
+   "quinn": "link_330",
+   "pose": "load",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_330_top",
+   "quinn": "link_330",
+   "pose": "start",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_330_top",
+   "quinn": "link_330",
+   "pose": "capture_end",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_330_top",
+   "quinn": "link_330",
+   "pose": "park",
+   "overlap_mm3": 2002.577
+  },
+  {
+   "built": "link_socket_330_top",
+   "quinn": "link_330",
+   "pose": "top_stop",
+   "overlap_mm3": 2002.577
+  },
+  {
+   "built": "link_socket_330_top",
+   "quinn": "ring",
+   "pose": "park",
+   "overlap_mm3": 27716.013
+  },
+  {
+   "built": "link_socket_330_top",
+   "quinn": "ring",
+   "pose": "top_stop",
+   "overlap_mm3": 27716.013
+  },
+  {
+   "built": "link_socket_330_bot",
+   "quinn": "link_330",
+   "pose": "load",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_330_bot",
+   "quinn": "link_330",
+   "pose": "start",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_330_bot",
+   "quinn": "link_330",
+   "pose": "capture_end",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_330_bot",
+   "quinn": "link_330",
+   "pose": "park",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "link_socket_330_bot",
+   "quinn": "link_330",
+   "pose": "top_stop",
+   "overlap_mm3": 2261.947
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "bracket_anchor_a",
+   "pose": "load",
+   "overlap_mm3": 28692.593
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "bracket_anchor_a",
+   "pose": "start",
+   "overlap_mm3": 28692.593
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "bracket_anchor_a",
+   "pose": "capture_end",
+   "overlap_mm3": 28692.593
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "bracket_anchor_a",
+   "pose": "park",
+   "overlap_mm3": 28692.593
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "bracket_anchor_a",
+   "pose": "top_stop",
+   "overlap_mm3": 28692.593
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "loadcell_foot_a",
+   "pose": "load",
+   "overlap_mm3": 14695.761
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "loadcell_foot_a",
+   "pose": "start",
+   "overlap_mm3": 14695.761
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "loadcell_foot_a",
+   "pose": "capture_end",
+   "overlap_mm3": 14695.761
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "loadcell_foot_a",
+   "pose": "park",
+   "overlap_mm3": 14695.761
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "loadcell_foot_a",
+   "pose": "top_stop",
+   "overlap_mm3": 14695.761
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "bracket_anchor_b",
+   "pose": "load",
+   "overlap_mm3": 28692.593
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "bracket_anchor_b",
+   "pose": "start",
+   "overlap_mm3": 28692.593
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "bracket_anchor_b",
+   "pose": "capture_end",
+   "overlap_mm3": 28692.593
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "bracket_anchor_b",
+   "pose": "park",
+   "overlap_mm3": 28692.593
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "bracket_anchor_b",
+   "pose": "top_stop",
+   "overlap_mm3": 28692.593
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "loadcell_foot_b",
+   "pose": "load",
+   "overlap_mm3": 14695.761
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "loadcell_foot_b",
+   "pose": "start",
+   "overlap_mm3": 14695.761
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "loadcell_foot_b",
+   "pose": "capture_end",
+   "overlap_mm3": 14695.761
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "loadcell_foot_b",
+   "pose": "park",
+   "overlap_mm3": 14695.761
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "loadcell_foot_b",
+   "pose": "top_stop",
+   "overlap_mm3": 14695.761
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "bracket_anchor_c",
+   "pose": "load",
+   "overlap_mm3": 28692.593
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "bracket_anchor_c",
+   "pose": "start",
+   "overlap_mm3": 28692.593
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "bracket_anchor_c",
+   "pose": "capture_end",
+   "overlap_mm3": 28692.593
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "bracket_anchor_c",
+   "pose": "park",
+   "overlap_mm3": 28692.593
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "bracket_anchor_c",
+   "pose": "top_stop",
+   "overlap_mm3": 28692.593
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "loadcell_foot_c",
+   "pose": "load",
+   "overlap_mm3": 14695.761
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "loadcell_foot_c",
+   "pose": "start",
+   "overlap_mm3": 14695.761
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "loadcell_foot_c",
+   "pose": "capture_end",
+   "overlap_mm3": 14695.761
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "loadcell_foot_c",
+   "pose": "park",
+   "overlap_mm3": 14695.761
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "loadcell_foot_c",
+   "pose": "top_stop",
+   "overlap_mm3": 14695.761
+  },
+  {
+   "built": "rail_lift_a",
+   "quinn": "frame_upper_a",
+   "pose": "load",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_lift_a",
+   "quinn": "frame_upper_a",
+   "pose": "start",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_lift_a",
+   "quinn": "frame_upper_a",
+   "pose": "capture_end",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_lift_a",
+   "quinn": "frame_upper_a",
+   "pose": "park",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_lift_a",
+   "quinn": "frame_upper_a",
+   "pose": "top_stop",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_lift_a",
+   "quinn": "loadcell_clamp_a",
+   "pose": "load",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_a",
+   "quinn": "loadcell_clamp_a",
+   "pose": "start",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_a",
+   "quinn": "loadcell_clamp_a",
+   "pose": "capture_end",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_a",
+   "quinn": "loadcell_clamp_a",
+   "pose": "park",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_a",
+   "quinn": "loadcell_clamp_a",
+   "pose": "top_stop",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_a",
+   "quinn": "loadcell_clamp_low_a",
+   "pose": "load",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_a",
+   "quinn": "loadcell_clamp_low_a",
+   "pose": "start",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_a",
+   "quinn": "loadcell_clamp_low_a",
+   "pose": "capture_end",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_a",
+   "quinn": "loadcell_clamp_low_a",
+   "pose": "park",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_a",
+   "quinn": "loadcell_clamp_low_a",
+   "pose": "top_stop",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_b",
+   "quinn": "frame_upper_b",
+   "pose": "load",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_lift_b",
+   "quinn": "frame_upper_b",
+   "pose": "start",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_lift_b",
+   "quinn": "frame_upper_b",
+   "pose": "capture_end",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_lift_b",
+   "quinn": "frame_upper_b",
+   "pose": "park",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_lift_b",
+   "quinn": "frame_upper_b",
+   "pose": "top_stop",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_lift_b",
+   "quinn": "loadcell_clamp_b",
+   "pose": "load",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_b",
+   "quinn": "loadcell_clamp_b",
+   "pose": "start",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_b",
+   "quinn": "loadcell_clamp_b",
+   "pose": "capture_end",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_b",
+   "quinn": "loadcell_clamp_b",
+   "pose": "park",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_b",
+   "quinn": "loadcell_clamp_b",
+   "pose": "top_stop",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_b",
+   "quinn": "loadcell_clamp_low_b",
+   "pose": "load",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_b",
+   "quinn": "loadcell_clamp_low_b",
+   "pose": "start",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_b",
+   "quinn": "loadcell_clamp_low_b",
+   "pose": "capture_end",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_b",
+   "quinn": "loadcell_clamp_low_b",
+   "pose": "park",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_b",
+   "quinn": "loadcell_clamp_low_b",
+   "pose": "top_stop",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_c",
+   "quinn": "frame_upper_c",
+   "pose": "load",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_lift_c",
+   "quinn": "frame_upper_c",
+   "pose": "start",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_lift_c",
+   "quinn": "frame_upper_c",
+   "pose": "capture_end",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_lift_c",
+   "quinn": "frame_upper_c",
+   "pose": "park",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_lift_c",
+   "quinn": "frame_upper_c",
+   "pose": "top_stop",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_lift_c",
+   "quinn": "loadcell_clamp_c",
+   "pose": "load",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_c",
+   "quinn": "loadcell_clamp_c",
+   "pose": "start",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_c",
+   "quinn": "loadcell_clamp_c",
+   "pose": "capture_end",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_c",
+   "quinn": "loadcell_clamp_c",
+   "pose": "park",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_c",
+   "quinn": "loadcell_clamp_c",
+   "pose": "top_stop",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_c",
+   "quinn": "loadcell_clamp_low_c",
+   "pose": "load",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_c",
+   "quinn": "loadcell_clamp_low_c",
+   "pose": "start",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_c",
+   "quinn": "loadcell_clamp_low_c",
+   "pose": "capture_end",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_c",
+   "quinn": "loadcell_clamp_low_c",
+   "pose": "park",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_lift_c",
+   "quinn": "loadcell_clamp_low_c",
+   "pose": "top_stop",
+   "overlap_mm3": 2234.028
+  },
+  {
+   "built": "rail_stab_a",
+   "quinn": "frame_upper_a",
+   "pose": "load",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_stab_a",
+   "quinn": "frame_upper_a",
+   "pose": "start",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_stab_a",
+   "quinn": "frame_upper_a",
+   "pose": "capture_end",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_stab_a",
+   "quinn": "frame_upper_a",
+   "pose": "park",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_stab_a",
+   "quinn": "frame_upper_a",
+   "pose": "top_stop",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_stab_a",
+   "quinn": "loadcell_clamp_a",
+   "pose": "load",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_a",
+   "quinn": "loadcell_clamp_a",
+   "pose": "start",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_a",
+   "quinn": "loadcell_clamp_a",
+   "pose": "capture_end",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_a",
+   "quinn": "loadcell_clamp_a",
+   "pose": "park",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_a",
+   "quinn": "loadcell_clamp_a",
+   "pose": "top_stop",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_a",
+   "quinn": "loadcell_clamp_low_a",
+   "pose": "load",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_a",
+   "quinn": "loadcell_clamp_low_a",
+   "pose": "start",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_a",
+   "quinn": "loadcell_clamp_low_a",
+   "pose": "capture_end",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_a",
+   "quinn": "loadcell_clamp_low_a",
+   "pose": "park",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_a",
+   "quinn": "loadcell_clamp_low_a",
+   "pose": "top_stop",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_b",
+   "quinn": "frame_upper_b",
+   "pose": "load",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_stab_b",
+   "quinn": "frame_upper_b",
+   "pose": "start",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_stab_b",
+   "quinn": "frame_upper_b",
+   "pose": "capture_end",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_stab_b",
+   "quinn": "frame_upper_b",
+   "pose": "park",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_stab_b",
+   "quinn": "frame_upper_b",
+   "pose": "top_stop",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_stab_b",
+   "quinn": "loadcell_clamp_b",
+   "pose": "load",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_b",
+   "quinn": "loadcell_clamp_b",
+   "pose": "start",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_b",
+   "quinn": "loadcell_clamp_b",
+   "pose": "capture_end",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_b",
+   "quinn": "loadcell_clamp_b",
+   "pose": "park",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_b",
+   "quinn": "loadcell_clamp_b",
+   "pose": "top_stop",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_b",
+   "quinn": "loadcell_clamp_low_b",
+   "pose": "load",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_b",
+   "quinn": "loadcell_clamp_low_b",
+   "pose": "start",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_b",
+   "quinn": "loadcell_clamp_low_b",
+   "pose": "capture_end",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_b",
+   "quinn": "loadcell_clamp_low_b",
+   "pose": "park",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_b",
+   "quinn": "loadcell_clamp_low_b",
+   "pose": "top_stop",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_c",
+   "quinn": "frame_upper_c",
+   "pose": "load",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_stab_c",
+   "quinn": "frame_upper_c",
+   "pose": "start",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_stab_c",
+   "quinn": "frame_upper_c",
+   "pose": "capture_end",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_stab_c",
+   "quinn": "frame_upper_c",
+   "pose": "park",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_stab_c",
+   "quinn": "frame_upper_c",
+   "pose": "top_stop",
+   "overlap_mm3": 262231.627
+  },
+  {
+   "built": "rail_stab_c",
+   "quinn": "loadcell_clamp_c",
+   "pose": "load",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_c",
+   "quinn": "loadcell_clamp_c",
+   "pose": "start",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_c",
+   "quinn": "loadcell_clamp_c",
+   "pose": "capture_end",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_c",
+   "quinn": "loadcell_clamp_c",
+   "pose": "park",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_c",
+   "quinn": "loadcell_clamp_c",
+   "pose": "top_stop",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_c",
+   "quinn": "loadcell_clamp_low_c",
+   "pose": "load",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_c",
+   "quinn": "loadcell_clamp_low_c",
+   "pose": "start",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_c",
+   "quinn": "loadcell_clamp_low_c",
+   "pose": "capture_end",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_c",
+   "quinn": "loadcell_clamp_low_c",
+   "pose": "park",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "rail_stab_c",
+   "quinn": "loadcell_clamp_low_c",
+   "pose": "top_stop",
+   "overlap_mm3": 2232.475
+  },
+  {
+   "built": "roller_carrier_c",
+   "quinn": "roller_stud_c",
+   "pose": "load",
+   "overlap_mm3": 1174.956
+  },
+  {
+   "built": "roller_carrier_c",
+   "quinn": "roller_stud_c",
+   "pose": "start",
+   "overlap_mm3": 1174.956
+  },
+  {
+   "built": "roller_carrier_c",
+   "quinn": "roller_stud_c",
+   "pose": "capture_end",
+   "overlap_mm3": 1174.956
+  },
+  {
+   "built": "roller_carrier_c",
+   "quinn": "roller_stud_c",
+   "pose": "park",
+   "overlap_mm3": 1174.956
+  },
+  {
+   "built": "roller_carrier_c",
+   "quinn": "roller_stud_c",
+   "pose": "top_stop",
+   "overlap_mm3": 1174.956
+  },
+  {
+   "built": "stabilizer_ring",
+   "quinn": "link_210",
+   "pose": "park",
+   "overlap_mm3": 259.37
+  },
+  {
+   "built": "stabilizer_ring",
+   "quinn": "link_210",
+   "pose": "top_stop",
+   "overlap_mm3": 259.37
+  },
+  {
+   "built": "stabilizer_ring",
+   "quinn": "link_330",
+   "pose": "park",
+   "overlap_mm3": 259.37
+  },
+  {
+   "built": "stabilizer_ring",
+   "quinn": "link_330",
+   "pose": "top_stop",
+   "overlap_mm3": 259.37
+  },
+  {
+   "built": "stabilizer_ring",
+   "quinn": "link_90",
+   "pose": "park",
+   "overlap_mm3": 259.37
+  },
+  {
+   "built": "stabilizer_ring",
+   "quinn": "link_90",
+   "pose": "top_stop",
+   "overlap_mm3": 259.37
+  },
+  {
+   "built": "stand_receiver",
+   "quinn": "receiver",
+   "pose": "load",
+   "overlap_mm3": 395567.051
+  },
+  {
+   "built": "stand_receiver",
+   "quinn": "receiver",
+   "pose": "start",
+   "overlap_mm3": 395567.051
+  },
+  {
+   "built": "stand_receiver",
+   "quinn": "receiver",
+   "pose": "capture_end",
+   "overlap_mm3": 395567.051
+  },
+  {
+   "built": "stand_receiver",
+   "quinn": "receiver",
+   "pose": "park",
+   "overlap_mm3": 395567.051
+  },
+  {
+   "built": "stand_receiver",
+   "quinn": "receiver",
+   "pose": "top_stop",
+   "overlap_mm3": 395567.051
+  },
+  {
+   "built": "stand_receiver",
+   "quinn": "receiver_shoulder",
+   "pose": "load",
+   "overlap_mm3": 239108.444
+  },
+  {
+   "built": "stand_receiver",
+   "quinn": "receiver_shoulder",
+   "pose": "start",
+   "overlap_mm3": 239108.444
+  },
+  {
+   "built": "stand_receiver",
+   "quinn": "receiver_shoulder",
+   "pose": "capture_end",
+   "overlap_mm3": 239108.444
+  },
+  {
+   "built": "stand_receiver",
+   "quinn": "receiver_shoulder",
+   "pose": "park",
+   "overlap_mm3": 239108.444
+  },
+  {
+   "built": "stand_receiver",
+   "quinn": "receiver_shoulder",
+   "pose": "top_stop",
+   "overlap_mm3": 239108.444
+  },
+  {
+   "built": "stand_receiver",
+   "quinn": "stand_node",
+   "pose": "load",
+   "overlap_mm3": 114105.218
+  },
+  {
+   "built": "stand_receiver",
+   "quinn": "stand_node",
+   "pose": "start",
+   "overlap_mm3": 114105.218
+  },
+  {
+   "built": "stand_receiver",
+   "quinn": "stand_node",
+   "pose": "capture_end",
+   "overlap_mm3": 114105.218
+  },
+  {
+   "built": "stand_receiver",
+   "quinn": "stand_node",
+   "pose": "park",
+   "overlap_mm3": 114105.218
+  },
+  {
+   "built": "stand_receiver",
+   "quinn": "stand_node",
+   "pose": "top_stop",
+   "overlap_mm3": 114105.218
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "base_member_a",
+   "pose": "load",
+   "overlap_mm3": 104766.842
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "base_member_a",
+   "pose": "start",
+   "overlap_mm3": 104766.842
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "base_member_a",
+   "pose": "capture_end",
+   "overlap_mm3": 104766.842
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "base_member_a",
+   "pose": "park",
+   "overlap_mm3": 104766.842
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "base_member_a",
+   "pose": "top_stop",
+   "overlap_mm3": 104766.842
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "base_member_b",
+   "pose": "load",
+   "overlap_mm3": 104766.842
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "base_member_b",
+   "pose": "start",
+   "overlap_mm3": 104766.842
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "base_member_b",
+   "pose": "capture_end",
+   "overlap_mm3": 104766.842
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "base_member_b",
+   "pose": "park",
+   "overlap_mm3": 104766.842
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "base_member_b",
+   "pose": "top_stop",
+   "overlap_mm3": 104766.842
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "base_member_c",
+   "pose": "load",
+   "overlap_mm3": 32805.969
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "base_member_c",
+   "pose": "start",
+   "overlap_mm3": 32805.969
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "base_member_c",
+   "pose": "capture_end",
+   "overlap_mm3": 32805.969
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "base_member_c",
+   "pose": "park",
+   "overlap_mm3": 32805.969
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "base_member_c",
+   "pose": "top_stop",
+   "overlap_mm3": 32805.969
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "node_bracket_acute_a",
+   "pose": "load",
+   "overlap_mm3": 11610.588
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "node_bracket_acute_a",
+   "pose": "start",
+   "overlap_mm3": 11610.588
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "node_bracket_acute_a",
+   "pose": "capture_end",
+   "overlap_mm3": 11610.588
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "node_bracket_acute_a",
+   "pose": "park",
+   "overlap_mm3": 11610.588
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "node_bracket_acute_a",
+   "pose": "top_stop",
+   "overlap_mm3": 11610.588
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "node_bracket_acute_b",
+   "pose": "load",
+   "overlap_mm3": 11610.588
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "node_bracket_acute_b",
+   "pose": "start",
+   "overlap_mm3": 11610.588
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "node_bracket_acute_b",
+   "pose": "capture_end",
+   "overlap_mm3": 11610.588
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "node_bracket_acute_b",
+   "pose": "park",
+   "overlap_mm3": 11610.588
+  },
+  {
+   "built": "t_crossbar",
+   "quinn": "node_bracket_acute_b",
+   "pose": "top_stop",
+   "overlap_mm3": 11610.588
+  },
+  {
+   "built": "t_joint_0",
+   "quinn": "node_bracket_acute_b",
+   "pose": "load",
+   "overlap_mm3": 33372.331
+  },
+  {
+   "built": "t_joint_0",
+   "quinn": "node_bracket_acute_b",
+   "pose": "start",
+   "overlap_mm3": 33372.331
+  },
+  {
+   "built": "t_joint_0",
+   "quinn": "node_bracket_acute_b",
+   "pose": "capture_end",
+   "overlap_mm3": 33372.331
+  },
+  {
+   "built": "t_joint_0",
+   "quinn": "node_bracket_acute_b",
+   "pose": "park",
+   "overlap_mm3": 33372.331
+  },
+  {
+   "built": "t_joint_0",
+   "quinn": "node_bracket_acute_b",
+   "pose": "top_stop",
+   "overlap_mm3": 33372.331
+  },
+  {
+   "built": "t_joint_0",
+   "quinn": "receiver",
+   "pose": "load",
+   "overlap_mm3": 296.213
+  },
+  {
+   "built": "t_joint_0",
+   "quinn": "receiver",
+   "pose": "start",
+   "overlap_mm3": 296.213
+  },
+  {
+   "built": "t_joint_0",
+   "quinn": "receiver",
+   "pose": "capture_end",
+   "overlap_mm3": 296.213
+  },
+  {
+   "built": "t_joint_0",
+   "quinn": "receiver",
+   "pose": "park",
+   "overlap_mm3": 296.213
+  },
+  {
+   "built": "t_joint_0",
+   "quinn": "receiver",
+   "pose": "top_stop",
+   "overlap_mm3": 296.213
+  },
+  {
+   "built": "t_joint_1",
+   "quinn": "node_bracket_acute_a",
+   "pose": "load",
+   "overlap_mm3": 33372.331
+  },
+  {
+   "built": "t_joint_1",
+   "quinn": "node_bracket_acute_a",
+   "pose": "start",
+   "overlap_mm3": 33372.331
+  },
+  {
+   "built": "t_joint_1",
+   "quinn": "node_bracket_acute_a",
+   "pose": "capture_end",
+   "overlap_mm3": 33372.331
+  },
+  {
+   "built": "t_joint_1",
+   "quinn": "node_bracket_acute_a",
+   "pose": "park",
+   "overlap_mm3": 33372.331
+  },
+  {
+   "built": "t_joint_1",
+   "quinn": "node_bracket_acute_a",
+   "pose": "top_stop",
+   "overlap_mm3": 33372.331
+  },
+  {
+   "built": "t_joint_1",
+   "quinn": "receiver",
+   "pose": "load",
+   "overlap_mm3": 296.213
+  },
+  {
+   "built": "t_joint_1",
+   "quinn": "receiver",
+   "pose": "start",
+   "overlap_mm3": 296.213
+  },
+  {
+   "built": "t_joint_1",
+   "quinn": "receiver",
+   "pose": "capture_end",
+   "overlap_mm3": 296.213
+  },
+  {
+   "built": "t_joint_1",
+   "quinn": "receiver",
+   "pose": "park",
+   "overlap_mm3": 296.213
+  },
+  {
+   "built": "t_joint_1",
+   "quinn": "receiver",
+   "pose": "top_stop",
+   "overlap_mm3": 296.213
+  },
+  {
+   "built": "t_stem",
+   "quinn": "base_member_c",
+   "pose": "load",
+   "overlap_mm3": 476740.235
+  },
+  {
+   "built": "t_stem",
+   "quinn": "base_member_c",
+   "pose": "start",
+   "overlap_mm3": 476740.235
+  },
+  {
+   "built": "t_stem",
+   "quinn": "base_member_c",
+   "pose": "capture_end",
+   "overlap_mm3": 476740.235
+  },
+  {
+   "built": "t_stem",
+   "quinn": "base_member_c",
+   "pose": "park",
+   "overlap_mm3": 476740.235
+  },
+  {
+   "built": "t_stem",
+   "quinn": "base_member_c",
+   "pose": "top_stop",
+   "overlap_mm3": 476740.235
+  },
+  {
+   "built": "t_stem",
+   "quinn": "receiver",
+   "pose": "load",
+   "overlap_mm3": 22373.119
+  },
+  {
+   "built": "t_stem",
+   "quinn": "receiver",
+   "pose": "start",
+   "overlap_mm3": 22373.119
+  },
+  {
+   "built": "t_stem",
+   "quinn": "receiver",
+   "pose": "capture_end",
+   "overlap_mm3": 22373.119
+  },
+  {
+   "built": "t_stem",
+   "quinn": "receiver",
+   "pose": "park",
+   "overlap_mm3": 22373.119
+  },
+  {
+   "built": "t_stem",
+   "quinn": "receiver",
+   "pose": "top_stop",
+   "overlap_mm3": 22373.119
+  },
+  {
+   "built": "top_bracket_a",
+   "quinn": "carriage_a",
+   "pose": "load",
+   "overlap_mm3": 15313.14
+  },
+  {
+   "built": "top_bracket_a",
+   "quinn": "carriage_a",
+   "pose": "start",
+   "overlap_mm3": 15313.14
+  },
+  {
+   "built": "top_bracket_a",
+   "quinn": "carriage_a",
+   "pose": "capture_end",
+   "overlap_mm3": 15313.14
+  },
+  {
+   "built": "top_bracket_a",
+   "quinn": "carriage_a",
+   "pose": "park",
+   "overlap_mm3": 13899.3
+  },
+  {
+   "built": "top_bracket_a",
+   "quinn": "carriage_a",
+   "pose": "top_stop",
+   "overlap_mm3": 13899.3
+  },
+  {
+   "built": "top_bracket_a",
+   "quinn": "park_pin_lug",
+   "pose": "load",
+   "overlap_mm3": 4333.637
+  },
+  {
+   "built": "top_bracket_a",
+   "quinn": "park_pin_lug",
+   "pose": "start",
+   "overlap_mm3": 4333.637
+  },
+  {
+   "built": "top_bracket_a",
+   "quinn": "park_pin_lug",
+   "pose": "capture_end",
+   "overlap_mm3": 4333.637
+  },
+  {
+   "built": "top_bracket_a",
+   "quinn": "park_pin_lug",
+   "pose": "park",
+   "overlap_mm3": 5350.071
+  },
+  {
+   "built": "top_bracket_a",
+   "quinn": "park_pin_lug",
+   "pose": "top_stop",
+   "overlap_mm3": 5350.071
+  },
+  {
+   "built": "top_bracket_a",
+   "quinn": "rail_a",
+   "pose": "load",
+   "overlap_mm3": 5872.59
+  },
+  {
+   "built": "top_bracket_a",
+   "quinn": "rail_a",
+   "pose": "start",
+   "overlap_mm3": 5872.59
+  },
+  {
+   "built": "top_bracket_a",
+   "quinn": "rail_a",
+   "pose": "capture_end",
+   "overlap_mm3": 5872.59
+  },
+  {
+   "built": "top_bracket_a",
+   "quinn": "rail_a",
+   "pose": "park",
+   "overlap_mm3": 5872.59
+  },
+  {
+   "built": "top_bracket_a",
+   "quinn": "rail_a",
+   "pose": "top_stop",
+   "overlap_mm3": 5855.39
+  },
+  {
+   "built": "top_bracket_a",
+   "quinn": "ring",
+   "pose": "park",
+   "overlap_mm3": 7619.839
+  },
+  {
+   "built": "top_bracket_a",
+   "quinn": "ring",
+   "pose": "top_stop",
+   "overlap_mm3": 7619.839
+  },
+  {
+   "built": "top_bracket_b",
+   "quinn": "carriage_b",
+   "pose": "load",
+   "overlap_mm3": 15313.14
+  },
+  {
+   "built": "top_bracket_b",
+   "quinn": "carriage_b",
+   "pose": "start",
+   "overlap_mm3": 15313.14
+  },
+  {
+   "built": "top_bracket_b",
+   "quinn": "carriage_b",
+   "pose": "capture_end",
+   "overlap_mm3": 15313.14
+  },
+  {
+   "built": "top_bracket_b",
+   "quinn": "carriage_b",
+   "pose": "park",
+   "overlap_mm3": 13899.3
+  },
+  {
+   "built": "top_bracket_b",
+   "quinn": "carriage_b",
+   "pose": "top_stop",
+   "overlap_mm3": 13899.3
+  },
+  {
+   "built": "top_bracket_b",
+   "quinn": "rail_b",
+   "pose": "load",
+   "overlap_mm3": 5872.59
+  },
+  {
+   "built": "top_bracket_b",
+   "quinn": "rail_b",
+   "pose": "start",
+   "overlap_mm3": 5872.59
+  },
+  {
+   "built": "top_bracket_b",
+   "quinn": "rail_b",
+   "pose": "capture_end",
+   "overlap_mm3": 5872.59
+  },
+  {
+   "built": "top_bracket_b",
+   "quinn": "rail_b",
+   "pose": "park",
+   "overlap_mm3": 5872.59
+  },
+  {
+   "built": "top_bracket_b",
+   "quinn": "rail_b",
+   "pose": "top_stop",
+   "overlap_mm3": 5855.39
+  },
+  {
+   "built": "top_bracket_b",
+   "quinn": "ring",
+   "pose": "park",
+   "overlap_mm3": 7619.839
+  },
+  {
+   "built": "top_bracket_b",
+   "quinn": "ring",
+   "pose": "top_stop",
+   "overlap_mm3": 7619.839
+  },
+  {
+   "built": "top_bracket_c",
+   "quinn": "carriage_c",
+   "pose": "load",
+   "overlap_mm3": 15313.14
+  },
+  {
+   "built": "top_bracket_c",
+   "quinn": "carriage_c",
+   "pose": "start",
+   "overlap_mm3": 15313.14
+  },
+  {
+   "built": "top_bracket_c",
+   "quinn": "carriage_c",
+   "pose": "capture_end",
+   "overlap_mm3": 15313.14
+  },
+  {
+   "built": "top_bracket_c",
+   "quinn": "carriage_c",
+   "pose": "park",
+   "overlap_mm3": 13899.3
+  },
+  {
+   "built": "top_bracket_c",
+   "quinn": "carriage_c",
+   "pose": "top_stop",
+   "overlap_mm3": 13899.3
+  },
+  {
+   "built": "top_bracket_c",
+   "quinn": "rail_c",
+   "pose": "load",
+   "overlap_mm3": 5872.59
+  },
+  {
+   "built": "top_bracket_c",
+   "quinn": "rail_c",
+   "pose": "start",
+   "overlap_mm3": 5872.59
+  },
+  {
+   "built": "top_bracket_c",
+   "quinn": "rail_c",
+   "pose": "capture_end",
+   "overlap_mm3": 5872.59
+  },
+  {
+   "built": "top_bracket_c",
+   "quinn": "rail_c",
+   "pose": "park",
+   "overlap_mm3": 5872.59
+  },
+  {
+   "built": "top_bracket_c",
+   "quinn": "rail_c",
+   "pose": "top_stop",
+   "overlap_mm3": 5855.39
+  },
+  {
+   "built": "top_bracket_c",
+   "quinn": "ring",
+   "pose": "park",
+   "overlap_mm3": 7619.839
+  },
+  {
+   "built": "top_bracket_c",
+   "quinn": "ring",
+   "pose": "top_stop",
+   "overlap_mm3": 7619.839
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "bracket_guide_a",
+   "pose": "load",
+   "overlap_mm3": 49763.283
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "bracket_guide_a",
+   "pose": "start",
+   "overlap_mm3": 49763.283
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "bracket_guide_a",
+   "pose": "capture_end",
+   "overlap_mm3": 49763.283
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "bracket_guide_a",
+   "pose": "park",
+   "overlap_mm3": 49763.283
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "bracket_guide_a",
+   "pose": "top_stop",
+   "overlap_mm3": 49763.283
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "frame_upper_a",
+   "pose": "load",
+   "overlap_mm3": 47083.396
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "frame_upper_a",
+   "pose": "start",
+   "overlap_mm3": 47083.396
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "frame_upper_a",
+   "pose": "capture_end",
+   "overlap_mm3": 47083.396
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "frame_upper_a",
+   "pose": "park",
+   "overlap_mm3": 47083.396
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "frame_upper_a",
+   "pose": "top_stop",
+   "overlap_mm3": 47083.396
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "guide_a",
+   "pose": "load",
+   "overlap_mm3": 29583.625
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "guide_a",
+   "pose": "start",
+   "overlap_mm3": 29583.625
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "guide_a",
+   "pose": "capture_end",
+   "overlap_mm3": 29583.625
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "guide_a",
+   "pose": "park",
+   "overlap_mm3": 29583.625
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "guide_a",
+   "pose": "top_stop",
+   "overlap_mm3": 29583.625
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "guide_bearing_a",
+   "pose": "load",
+   "overlap_mm3": 1426.534
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "guide_bearing_a",
+   "pose": "start",
+   "overlap_mm3": 1426.534
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "guide_bearing_a",
+   "pose": "capture_end",
+   "overlap_mm3": 1426.534
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "guide_bearing_a",
+   "pose": "park",
+   "overlap_mm3": 1426.534
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "guide_bearing_a",
+   "pose": "top_stop",
+   "overlap_mm3": 1426.534
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "stop_sleeve_a",
+   "pose": "load",
+   "overlap_mm3": 19504.383
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "stop_sleeve_a",
+   "pose": "start",
+   "overlap_mm3": 19504.383
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "stop_sleeve_a",
+   "pose": "capture_end",
+   "overlap_mm3": 19504.383
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "stop_sleeve_a",
+   "pose": "park",
+   "overlap_mm3": 19504.383
+  },
+  {
+   "built": "top_guide_a",
+   "quinn": "stop_sleeve_a",
+   "pose": "top_stop",
+   "overlap_mm3": 19504.383
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "bracket_guide_b",
+   "pose": "load",
+   "overlap_mm3": 49763.283
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "bracket_guide_b",
+   "pose": "start",
+   "overlap_mm3": 49763.283
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "bracket_guide_b",
+   "pose": "capture_end",
+   "overlap_mm3": 49763.283
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "bracket_guide_b",
+   "pose": "park",
+   "overlap_mm3": 49763.283
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "bracket_guide_b",
+   "pose": "top_stop",
+   "overlap_mm3": 49763.283
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "frame_upper_b",
+   "pose": "load",
+   "overlap_mm3": 47083.396
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "frame_upper_b",
+   "pose": "start",
+   "overlap_mm3": 47083.396
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "frame_upper_b",
+   "pose": "capture_end",
+   "overlap_mm3": 47083.396
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "frame_upper_b",
+   "pose": "park",
+   "overlap_mm3": 47083.396
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "frame_upper_b",
+   "pose": "top_stop",
+   "overlap_mm3": 47083.396
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "guide_b",
+   "pose": "load",
+   "overlap_mm3": 29583.625
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "guide_b",
+   "pose": "start",
+   "overlap_mm3": 29583.625
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "guide_b",
+   "pose": "capture_end",
+   "overlap_mm3": 29583.625
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "guide_b",
+   "pose": "park",
+   "overlap_mm3": 29583.625
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "guide_b",
+   "pose": "top_stop",
+   "overlap_mm3": 29583.625
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "guide_bearing_b",
+   "pose": "load",
+   "overlap_mm3": 1426.534
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "guide_bearing_b",
+   "pose": "start",
+   "overlap_mm3": 1426.534
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "guide_bearing_b",
+   "pose": "capture_end",
+   "overlap_mm3": 1426.534
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "guide_bearing_b",
+   "pose": "park",
+   "overlap_mm3": 1426.534
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "guide_bearing_b",
+   "pose": "top_stop",
+   "overlap_mm3": 1426.534
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "stop_sleeve_b",
+   "pose": "load",
+   "overlap_mm3": 19504.382
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "stop_sleeve_b",
+   "pose": "start",
+   "overlap_mm3": 19504.382
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "stop_sleeve_b",
+   "pose": "capture_end",
+   "overlap_mm3": 19504.382
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "stop_sleeve_b",
+   "pose": "park",
+   "overlap_mm3": 19504.382
+  },
+  {
+   "built": "top_guide_b",
+   "quinn": "stop_sleeve_b",
+   "pose": "top_stop",
+   "overlap_mm3": 19504.382
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "bracket_guide_c",
+   "pose": "load",
+   "overlap_mm3": 49742.883
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "bracket_guide_c",
+   "pose": "start",
+   "overlap_mm3": 49742.883
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "bracket_guide_c",
+   "pose": "capture_end",
+   "overlap_mm3": 49742.883
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "bracket_guide_c",
+   "pose": "park",
+   "overlap_mm3": 49742.883
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "bracket_guide_c",
+   "pose": "top_stop",
+   "overlap_mm3": 49742.883
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "frame_upper_c",
+   "pose": "load",
+   "overlap_mm3": 47015.715
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "frame_upper_c",
+   "pose": "start",
+   "overlap_mm3": 47015.715
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "frame_upper_c",
+   "pose": "capture_end",
+   "overlap_mm3": 47015.715
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "frame_upper_c",
+   "pose": "park",
+   "overlap_mm3": 47015.715
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "frame_upper_c",
+   "pose": "top_stop",
+   "overlap_mm3": 47015.715
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "guide_bearing_c",
+   "pose": "load",
+   "overlap_mm3": 1426.534
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "guide_bearing_c",
+   "pose": "start",
+   "overlap_mm3": 1426.534
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "guide_bearing_c",
+   "pose": "capture_end",
+   "overlap_mm3": 1426.534
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "guide_bearing_c",
+   "pose": "park",
+   "overlap_mm3": 1426.534
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "guide_bearing_c",
+   "pose": "top_stop",
+   "overlap_mm3": 1426.534
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "guide_c",
+   "pose": "load",
+   "overlap_mm3": 29583.625
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "guide_c",
+   "pose": "start",
+   "overlap_mm3": 29583.625
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "guide_c",
+   "pose": "capture_end",
+   "overlap_mm3": 29583.625
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "guide_c",
+   "pose": "park",
+   "overlap_mm3": 29583.625
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "guide_c",
+   "pose": "top_stop",
+   "overlap_mm3": 29583.625
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "stop_sleeve_c",
+   "pose": "load",
+   "overlap_mm3": 19504.382
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "stop_sleeve_c",
+   "pose": "start",
+   "overlap_mm3": 19504.382
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "stop_sleeve_c",
+   "pose": "capture_end",
+   "overlap_mm3": 19504.382
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "stop_sleeve_c",
+   "pose": "park",
+   "overlap_mm3": 19504.382
+  },
+  {
+   "built": "top_guide_c",
+   "quinn": "stop_sleeve_c",
+   "pose": "top_stop",
+   "overlap_mm3": 19504.382
+  },
+  {
+   "built": "tower_a",
+   "quinn": "frame_upper_a",
+   "pose": "load",
+   "overlap_mm3": 684280.777
+  },
+  {
+   "built": "tower_a",
+   "quinn": "frame_upper_a",
+   "pose": "start",
+   "overlap_mm3": 684280.777
+  },
+  {
+   "built": "tower_a",
+   "quinn": "frame_upper_a",
+   "pose": "capture_end",
+   "overlap_mm3": 684280.777
+  },
+  {
+   "built": "tower_a",
+   "quinn": "frame_upper_a",
+   "pose": "park",
+   "overlap_mm3": 684280.777
+  },
+  {
+   "built": "tower_a",
+   "quinn": "frame_upper_a",
+   "pose": "top_stop",
+   "overlap_mm3": 684280.777
+  },
+  {
+   "built": "tower_a",
+   "quinn": "ring",
+   "pose": "top_stop",
+   "overlap_mm3": 7.169
+  },
+  {
+   "built": "tower_b",
+   "quinn": "frame_upper_b",
+   "pose": "load",
+   "overlap_mm3": 684280.777
+  },
+  {
+   "built": "tower_b",
+   "quinn": "frame_upper_b",
+   "pose": "start",
+   "overlap_mm3": 684280.777
+  },
+  {
+   "built": "tower_b",
+   "quinn": "frame_upper_b",
+   "pose": "capture_end",
+   "overlap_mm3": 684280.777
+  },
+  {
+   "built": "tower_b",
+   "quinn": "frame_upper_b",
+   "pose": "park",
+   "overlap_mm3": 684280.777
+  },
+  {
+   "built": "tower_b",
+   "quinn": "frame_upper_b",
+   "pose": "top_stop",
+   "overlap_mm3": 684280.777
+  },
+  {
+   "built": "tower_b",
+   "quinn": "ring",
+   "pose": "top_stop",
+   "overlap_mm3": 7.169
+  },
+  {
+   "built": "tower_c",
+   "quinn": "frame_upper_c",
+   "pose": "load",
+   "overlap_mm3": 684280.777
+  },
+  {
+   "built": "tower_c",
+   "quinn": "frame_upper_c",
+   "pose": "start",
+   "overlap_mm3": 684280.777
+  },
+  {
+   "built": "tower_c",
+   "quinn": "frame_upper_c",
+   "pose": "capture_end",
+   "overlap_mm3": 684280.777
+  },
+  {
+   "built": "tower_c",
+   "quinn": "frame_upper_c",
+   "pose": "park",
+   "overlap_mm3": 684280.777
+  },
+  {
+   "built": "tower_c",
+   "quinn": "frame_upper_c",
+   "pose": "top_stop",
+   "overlap_mm3": 684280.777
+  },
+  {
+   "built": "tower_c",
+   "quinn": "ring",
+   "pose": "top_stop",
+   "overlap_mm3": 7.169
+  }
+ ],
+ "named": [
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "loadcell_a",
+   "pose": "load",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 132600.0
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "loadcell_a",
+   "pose": "start",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 132600.0
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "loadcell_a",
+   "pose": "capture_end",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 132600.0
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "loadcell_a",
+   "pose": "park",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 132600.0
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "loadcell_a",
+   "pose": "top_stop",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 132600.0
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "loadcell_foot_a",
+   "pose": "load",
+   "overlap_mm3": 14695.761,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 15380.0
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "loadcell_foot_a",
+   "pose": "start",
+   "overlap_mm3": 14695.761,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 15380.0
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "loadcell_foot_a",
+   "pose": "capture_end",
+   "overlap_mm3": 14695.761,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 15380.0
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "loadcell_foot_a",
+   "pose": "park",
+   "overlap_mm3": 14695.761,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 15380.0
+  },
+  {
+   "built": "loadcell_carrier_a",
+   "quinn": "loadcell_foot_a",
+   "pose": "top_stop",
+   "overlap_mm3": 14695.761,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 15380.0
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "loadcell_b",
+   "pose": "load",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 132600.0
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "loadcell_b",
+   "pose": "start",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 132600.0
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "loadcell_b",
+   "pose": "capture_end",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 132600.0
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "loadcell_b",
+   "pose": "park",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 132600.0
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "loadcell_b",
+   "pose": "top_stop",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 132600.0
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "loadcell_foot_b",
+   "pose": "load",
+   "overlap_mm3": 14695.761,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 15380.0
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "loadcell_foot_b",
+   "pose": "start",
+   "overlap_mm3": 14695.761,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 15380.0
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "loadcell_foot_b",
+   "pose": "capture_end",
+   "overlap_mm3": 14695.761,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 15380.0
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "loadcell_foot_b",
+   "pose": "park",
+   "overlap_mm3": 14695.761,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 15380.0
+  },
+  {
+   "built": "loadcell_carrier_b",
+   "quinn": "loadcell_foot_b",
+   "pose": "top_stop",
+   "overlap_mm3": 14695.761,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 15380.0
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "loadcell_c",
+   "pose": "load",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 132600.0
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "loadcell_c",
+   "pose": "start",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 132600.0
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "loadcell_c",
+   "pose": "capture_end",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 132600.0
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "loadcell_c",
+   "pose": "park",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 132600.0
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "loadcell_c",
+   "pose": "top_stop",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 132600.0
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "loadcell_foot_c",
+   "pose": "load",
+   "overlap_mm3": 14695.761,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 15380.0
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "loadcell_foot_c",
+   "pose": "start",
+   "overlap_mm3": 14695.761,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 15380.0
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "loadcell_foot_c",
+   "pose": "capture_end",
+   "overlap_mm3": 14695.761,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 15380.0
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "loadcell_foot_c",
+   "pose": "park",
+   "overlap_mm3": 14695.761,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 15380.0
+  },
+  {
+   "built": "loadcell_carrier_c",
+   "quinn": "loadcell_foot_c",
+   "pose": "top_stop",
+   "overlap_mm3": 14695.761,
+   "gap_mm": 0.0,
+   "quinn_volume_mm3": 15380.0
+  }
+ ],
+ "notes": []
+}

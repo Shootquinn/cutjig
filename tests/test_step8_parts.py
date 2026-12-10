@@ -348,7 +348,7 @@ PARTS = [
          clear=col(["rail_lift_{x}", "rail_stab_{x}", "column_{x}", "top_bracket_{x}", "descent_arm_{x}"]) * 2,
          place=[("axis_r", lambda p: K("jackscrew.pitch_radius", p), 0.1, "eq")], motor=True),
     dict(id="loadcell_carrier", step="8.6", module="lift_stack", make="machined steel (build meta, 8.6.3 rebuild)", inst=per("loadcell_carrier_{x}"),
-         layout=col(["bracket_anchor_{x}", "loadcell_foot_{x}"]), machined="steel", cell_shift=True, layout_dz=lambda p: -K("guide.capture_margin", p),     # [S-4, DN 63 (o)]
+         layout=col(["bracket_anchor_{x}", "loadcell_foot_{x}"]), machined="steel", cell_shift=True,     # [DN 63 (r)] the carrier sits on the cell top again: Quinn's boxes, no layout_dz (S-4 had -5)
          clear=col(["rail_lift_{x}", "rail_stab_{x}", "top_bracket_{x}", "descent_arm_{x}"]), place=[]),
     dict(id="loadcell_seat", step="8.6", module="lift_stack", make="machined steel L (build meta, 8.6.3 rebuild)", inst=per("loadcell_seat_{x}"),
          layout=col(["loadcell_seat_{x}", "loadcell_seat_leg_{x}"]), ride=True, machined="steel", cell_shift=True,
@@ -2190,3 +2190,52 @@ def test_control_post_plate_joint_planted_bad_fire():
     assert post_seat_errors("p", [0, 0, 1135.5, 1, 1, 1232.4], bb_arm, bb_pad, 1232.4) and post_seat_errors("p", bb_post, bb_arm, bb_pad, 1240.0)
     assert joint_overlap_errors("j", 0.0, {"start": 0.0}) == [] and joint_overlap_errors("j", 37.0, {"start": 0.0}) and joint_overlap_errors("j", 0.0, {"start": 3.0})
     assert joint_overlap_errors("j", None, {"start": 0.0})
+
+
+# ---- Step 8.75 DN 63 (r): the load-cell carrier sits on the cell top; its pad and bolts stay on the anchor block (5 lower than the cell group since S-4)
+def carrier_fit_errors(tag, car, cell_top, blk, bolt_z, tol=0.01):
+    """car, blk: probe instances (bbox, holes). The carrier bottom is on the cell top; the carrier wall top is flush with the block top; the carrier M4 clearance holes
+    (D4.5, horizontal) and the block taps (D3.3, horizontal) are coaxial at loadcell.carrier_bolt_z (+ datum) in both parts."""
+    errs = []
+    if abs(car["bbox"][2] - cell_top) > tol:
+        errs.append(f"{tag}: carrier bottom {car['bbox'][2]:.2f} is {car['bbox'][2] - cell_top:+.2f} from the cell top {cell_top:.2f}")
+    if abs(car["bbox"][5] - blk["bbox"][5]) > tol:
+        errs.append(f"{tag}: carrier wall top {car['bbox'][5]:.2f} is {car['bbox'][5] - blk['bbox'][5]:+.2f} from the block top {blk['bbox'][5]:.2f}")
+    hz = lambda e, d: [h for h in e["holes"] if abs(h["d"] - d) < 0.01 and abs(h["axis"][2]) < 1e-3]
+    ch, bh = hz(car, 4.5), hz(blk, 3.3)
+    if sorted(round(h["c"][2], 2) for h in ch) != sorted(round(z, 2) for z in bolt_z for _ in (0, 1)):
+        errs.append(f"{tag}: carrier bolt holes at z {sorted(round(h['c'][2], 2) for h in ch)} are not at loadcell.carrier_bolt_z {bolt_z} (two s positions each)")
+    for h in ch:
+        m = [b for b in bh if abs(b["c"][2] - h["c"][2]) < tol and abs(abs(sum(u * v for u, v in zip(b["axis"], h["axis"]))) - 1.0) < 1e-4]
+        off = []
+        for b in m:
+            dv = [b["c"][k] - h["c"][k] for k in range(3)]
+            al = sum(dv[k] * h["axis"][k] for k in range(3))
+            off.append(math.sqrt(sum((dv[k] - al * h["axis"][k]) ** 2 for k in range(3))))
+        if not off or min(off) > 0.05:
+            errs.append(f"{tag}: carrier hole at {h['c']} has no coaxial block tap (best offset {min(off) if off else None})")
+    return errs
+
+
+@H.label("discriminator", 8)
+@pytest.mark.parametrize("x", X)
+def test_S5_carrier_on_cell_top_and_bolted_to_the_block(x):
+    inst, q = _probe_inst(), quinn("start")
+    bz = [z + D() for z in K("loadcell.carrier_bolt_z")]
+    errs = carrier_fit_errors(f"column {x}", inst[f"loadcell_carrier_{x}"], q[f"loadcell_{x}"]["bbox"][5], inst[f"anchor_block_{x}"], bz)
+    fail_first(errs)
+
+
+@H.label("invariant", 4)
+def test_control_carrier_fit_fires_on_the_s4_state_and_passes_the_fit():
+    blk = {"bbox": [0, 0, 1118.99, 1, 1, 1141.99], "holes": [{"d": 3.3, "c": [0, 0, z], "axis": [0.0, 1.0, 0.0]} for z in (1123.99, 1136.99)]}
+    car = {"bbox": [0, 0, 1093.99, 1, 1, 1141.99], "holes": [{"d": 4.5, "c": [0, 5, z], "axis": [0.0, 1.0, 0.0]} for z in (1123.99, 1136.99)]}
+    bz = [1123.99, 1136.99]
+    two = lambda e: {"bbox": e["bbox"], "holes": e["holes"] * 2}      # two s positions per height: the same holes listed twice stand in for them
+    assert carrier_fit_errors("ok", two(car), 1093.99, two(blk), bz) == []
+    s4 = dict(car, bbox=[0, 0, 1088.99, 1, 1, 1141.99])
+    assert carrier_fit_errors("s4", two(s4), 1093.99, two(blk), bz), "the S-4 state (carrier 5 into the cell) must fire"
+    up = dict(car, bbox=[0, 0, 1093.99, 1, 1, 1146.99])
+    assert carrier_fit_errors("top", two(up), 1093.99, two(blk), bz), "a wall top 5 over the block top must fire"
+    off = dict(car, holes=[dict(h, c=[0, 5, h["c"][2] + 5.0]) for h in car["holes"]])
+    assert carrier_fit_errors("holes", two(off), 1093.99, two(blk), bz), "bolt holes 5 off the block taps must fire"

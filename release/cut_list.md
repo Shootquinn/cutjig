@@ -14,7 +14,7 @@ Every saw cut. 8020 members are whole stock pieces from bom_stock_allocation.md 
 | S235 flat 40 x 15 | bar 320 | - | 99 | 3 | descent_post | hacksaw, then face both ends to 96.86 |
 | S235 flat 40 x 12 | bar 100 | - | 15 | 3 | descent_pad |  |
 | S235 flat 80 x 35 | bar 300 | - | 93 | 3 | loadcell_seat |  |
-| S235 flat 60 x 60 | bar 300 | - | 85 | 3 | loadcell_carrier |  |
+| S235 flat 60 x 50 | bar 300 | - | 85 | 3 | loadcell_carrier |  |
 | S235 flat 30 x 12 | bar 200 | - | 59 | 3 | roller_carrier |  |
 | 6061 flat 50 x 25 | bar 200 | - | 59 | 3 | anchor_block |  |
 | 6061 flat 50 x 8 | bar 200 | - | 59 | 3 | anchor_cover |  |

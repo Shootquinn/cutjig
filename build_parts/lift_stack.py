@@ -68,20 +68,22 @@ def build_carrier(p, x):
     q = d["q"]
     sg = C.SIDE_CARRIER[x]
     ba, lf = q["bracket_anchor_c"]["bbox"], q["loadcell_foot_c"]["bbox"]   # column-c boxes are column-frame aligned (theta 270: t = x, s = -y)
-    zw0, zw1 = ba[2] + d["adz"], ba[5] + d["adz"]                           # the carrier rides with the anchor stack (S-4)
+    # DN 63 (r): the foot sits on the cell top again (Quinn's foot box, no adz); the wall is flush with the anchor block top (ba top + adz) and the pad stays on the block,
+    # so the four M4 holes stay at loadcell.carrier_bolt_z (coaxial with the block taps) and sit 30 / 43 over the carrier bottom (35 / 48 before S-4)
+    zw0, zw1 = ba[2], ba[5] + d["adz"]
     hw = d["aw"] / 2
     rj = d["rj"]
     web = C.tbox(177.0, 233.0, sg, 23.0, 33.0, zw0, zw1)
     pad = C.tbox(177.0, 233.0, sg, hw, 23.0, d["an_z"][0], d["an_z"][1] - 7.0)
     sh = L.G(p, "loadcell.cell_shift")["abc".index(x)]                 # outboard shift of the cell (Step 8.6.5, B2 as built)
-    foot = C.tbox(174.0, 226.0, sg, 23.0, 62.0 + sh, lf[2] + d["adz"], lf[5] + d["adz"])
+    foot = C.tbox(174.0, 226.0, sg, 23.0, 62.0 + sh, lf[2], lf[5])
     body = C.fuse([web, pad, foot])
     tools = []
     for ds in (-1, 1):
         for z in d["cb_z"]:
             tools.append(C.tcyl(sg * (hw - 1), sg * 34.0, rj + ds * d["cb_s"], z, 4.5 / 2))
     for s in (202.0, 215.0):                    # M6 into the cell free end, 12 and 25 from the cell end s 190, on the cell centre t 47
-        tools.append(C.zcyl(s, sg * (47.0 + sh), 6.6 / 2, lf[2] + d["adz"] - 1, lf[5] + d["adz"] + 1))
+        tools.append(C.zcyl(s, sg * (47.0 + sh), 6.6 / 2, lf[2] - 1, lf[5] + 1))
     return C.solid(C.place(C.cut(body, tools), x))
 
 
@@ -291,7 +293,7 @@ def export(p=None):
                      "cover 56 x 42 x 7: D16 bore on the upper outer race, 4 x D4.5 at s 205 +- 15, t +- 14 into M4 tapped (D3.3) 10 in the block"]})
     L.export_part("loadcell_carrier", [(f"loadcell_carrier_{x}", build_carrier(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "machined steel", "material": "steel",
-        "features": ["web s 177 to 233, |t| 23 to 33, z_S 1093.99 to 1146.99; pad |t| 21 to 23 on the block flank; foot s 174 to 226, |t| 23 to 62 (+ loadcell.cell_shift 41: to 103), 10 thick",
+        "features": ["web s 177 to 233, |t| 23 to 33, z_S 1093.99 (on the cell top) to 1141.99 (flush with the block top); pad |t| 21 to 23 on the block flank, z_S 1118.99 to 1141.99; foot s 174 to 226, |t| 23 to 62 (+ loadcell.cell_shift 41: to 103), 10 thick",
                      "4 x D4.5 through pad and web (M4 x 20 DIN 7984 into the block)", "2 x D6.6 in the foot on the cell centre (M6 into the cell free end)"]})
     L.export_part("loadcell_seat", [(f"loadcell_seat_{x}", build_seat(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "machined steel L", "material": "steel",

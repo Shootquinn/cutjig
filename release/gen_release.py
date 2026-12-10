@@ -98,11 +98,11 @@ QUEUE = [
 
 
 def print_list_md():
-    s = "# Print list (Step 8.7.2)\n\nSource: results/step8_print_time.json (plan 297.1 h, MEASURED model volume at the ASSUMED 20 cm3/h rate, cap 300 h), results/probes/step8_parts.json (mass, print bbox, MEASURED).\n"
+    s = "# Print list (Step 8.7.2)\n\nSource: results/step8_print_time.json (plan 297.6 h, MEASURED model volume at the ASSUMED 20 cm3/h rate, cap 300 h), results/probes/step8_parts.json (mass, print bbox, MEASURED).\n"
     s += "Mass is the solid CF-PC mass at printed.density 1250 kg/m3 (ASSUMED); filament use is lower. Hours are the planned machine hours per group divided by the count (DERIVED); the last column is for the real hours.\n\n"
     s += "## Printed parts\n\n" + table(["Part", "Qty", "Orientation", "Bbox x", "Bbox y", "Bbox z", "Mass kg each", "Hours each", "Hours total", "Real hours (record)"], PRINT_ROWS)
     s += f"\nPlan total {PRINT_TOTAL} h of the 300 h cap (MEASURED model, ASSUMED rate); margin {round(300 - PRINT_TOTAL, 1)} h. One collet size only: {H_ONE} h. Filament about {FIL_KG:.1f} kg (DERIVED: extruded + support + brim volume x 1.25 g/cm3).\n"
-    s += "\n## Print order\n\nFIX 6 (Designer 8.6.5): before the first print run a slicer pass on foot_saddle, tower and collet (real supports, real hours); record the real hours in the right column and compare the running total with 297.1. Print one collet size first, the other six on demand.\n\n"
+    s += "\n## Print order\n\nFIX 6 (Designer 8.6.5): before the first print run a slicer pass on foot_saddle, tower and collet (real supports, real hours); record the real hours in the right column and compare the running total with 297.6. Print one collet size first, the other six on demand.\n\n"
     cum, rows = 0.0, []
     rows.append(["0", "Slicer pass: foot_saddle, tower, collet (no print)", 0, 0, "", "set the real hours per part here"])
     for k, (job, _, h, note) in enumerate(QUEUE, 1):
@@ -440,10 +440,10 @@ def drill_members():
               ["loadcell_seat", "L4", "shelf, s 20.0 from the inboard edge, 58 out from the column face, vertical", "6.6", "clearance M6 (cell bolt)", "through 20"]]
     rows.append(["loadcell_seat", 3, "bottom face (z 969.99), inboard edge (s 288), leg face against the column (t 30)", "Mill the L from the blank, drill the leg holes D6.8, clamp to the column and use L1 and L2 as the pilot guide for the column skins; tap M8 after the column is open to D9.", "hole table"])
     # ---- carrier
-    holes += [["loadcell_carrier", "C1", "wall, s 7.5 from the inboard edge, z 35 from the bottom, along t", "4.5", "clearance M4", "through 12"],
-              ["loadcell_carrier", "C2", "wall, s 7.5, z 48", "4.5", "clearance M4", "through 12"],
-              ["loadcell_carrier", "C3", "wall, s 54.5, z 35", "4.5", "clearance M4", "through 12"],
-              ["loadcell_carrier", "C4", "wall, s 54.5, z 48", "4.5", "clearance M4", "through 12"],
+    holes += [["loadcell_carrier", "C1", "wall, s 7.5 from the inboard edge, z 30 from the bottom, along t", "4.5", "clearance M4", "through 12"],
+              ["loadcell_carrier", "C2", "wall, s 7.5, z 43", "4.5", "clearance M4", "through 12"],
+              ["loadcell_carrier", "C3", "wall, s 54.5, z 30", "4.5", "clearance M4", "through 12"],
+              ["loadcell_carrier", "C4", "wall, s 54.5, z 43", "4.5", "clearance M4", "through 12"],
               ["loadcell_carrier", "C5", "foot, s 28, 67 out from the wall face, vertical", "6.6", "clearance M6 (cell bolt)", "through 10"],
               ["loadcell_carrier", "C6", "foot, s 41, 67 out from the wall face, vertical", "6.6", "clearance M6 (cell bolt)", "through 10"]]
     rows.append(["loadcell_carrier", 3, "bottom face (z 1093.99), inboard edge (s 174), wall face against the anchor flank (t 21)", "Drill C1 to C4 and use them as the guide for the anchor flank taps (M4, D3.3, 13 deep).", "hole table"])
@@ -590,7 +590,7 @@ def nholes(member, lo=0, hi=999):
 
 RATES = [
     ("hacksaw cut, small section (<= 40 x 12, rod, pipe, strip)", "4 min per cut"),
-    ("hacksaw cut, medium (110 x 35, 90 x 35, 70 x 20, 60 x 60, 40 x 15, 6061 bar)", "10 min per cut; 14 mm Tr bar 10"),
+    ("hacksaw cut, medium (110 x 35, 90 x 35, 70 x 20, 60 x 60, 60 x 50, 40 x 15, 6061 bar)", "10 min per cut; 14 mm Tr bar 10"),
     ("jigsaw in 6061: 12 mm", "5 min per 100 mm of cut"),
     ("jigsaw in 6061: 20 mm", "8 min per 100 mm of cut"),
     ("drill press hole up to D9", "2 min each including mark, clamp and chamfer"),

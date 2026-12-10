@@ -17,13 +17,13 @@ Counts: built parts from parts_cache/step8 (MEASURED); fasteners counted from th
 | descent_post | descent_post | sawn-drilled | 3 | S235 flat 40 x 15 | 40 x 15 x 96.86 (descent.post_stock): saw 99 from the bar, face both ends square to 96.86 on the mill; 2 x D5.0 tap 14 deep in the bottom, 2 x D5.0 tap 12 deep in the top |
 | drill_ring | drill_ring | plate-jigsaw | 1 | 6061-T6 plate 12 x 500 x 500 | annular plate cut with a jigsaw and drill press (Sean 2026-12-09) |
 | foot_saddle | foot_saddle | printed | 3 | CF-PC (Prusament PC Blend Carbon Fiber) | 66.3 h planned |
-| holder | holder | printed | 1 | CF-PC (Prusament PC Blend Carbon Fiber) | 16.6 h planned |
+| holder | holder | printed | 1 | CF-PC (Prusament PC Blend Carbon Fiber) | 17.4 h planned |
 | jackscrew | jackscrew | turned-bar | 3 | Tr14x3 RH bar, 1000 mm lengths | cut to 841.72, ends turned on the lathe (D8 x 11, D10 x 30) |
 | liftmotor | liftmotor | bought | 3 | StepperOnline 17HS19-2004S1 (NEMA 17) | on hand (DN 45) |
 | link_pipe | link_pipe | bought | 6 | 3/4 in Sch 40 PVC, ASTM D1785, cut 722.0 | on hand; hacksaw cut |
 | link_socket | link_socket | printed | 6 | CF-PC (Prusament PC Blend Carbon Fiber) | 18.7 h planned |
 | loadcell_box | loadcell_box | bought | 1 | enclosure 80 x 50 x 40 with M20 gland and D16 lamp | 4 wood screws to the plywood |
-| loadcell_carrier | loadcell_carrier | machined | 3 | S235 flat 60 x 60 | blank = envelope 82 x 59 x 53 plus saw kerf (ASSUMED rule: smallest standard flat bar over the two smaller dims) |
+| loadcell_carrier | loadcell_carrier | machined | 3 | S235 flat 60 x 50 | blank = envelope 82 x 59 x 48 plus saw kerf (ASSUMED rule: smallest standard flat bar over the two smaller dims) |
 | loadcell_seat | loadcell_seat | machined | 3 | S235 flat 80 x 35 | blank = envelope 90 x 75 x 32 plus saw kerf (ASSUMED rule: smallest standard flat bar over the two smaller dims) |
 | rail | rail | bought | 6 | HIWIN HGR15, 1200 mm, uncut | ruling 4 |
 | roller_carrier | roller_carrier | machined | 3 | S235 flat 30 x 12 | blank = envelope 56 x 28 x 11 plus saw kerf (ASSUMED rule: smallest standard flat bar over the two smaller dims) |
@@ -35,7 +35,7 @@ Counts: built parts from parts_cache/step8 (MEASURED); fasteners counted from th
 | tie_segment | tie_segment | printed | 9 | CF-PC (Prusament PC Blend Carbon Fiber) | 28.3 h planned |
 | top_bracket | top_bracket | printed | 3 | CF-PC (Prusament PC Blend Carbon Fiber) | 10.9 h planned |
 | top_guide | top_guide | machined | 3 | 6061 flat 60 x 50 | blank = envelope 101 x 51 x 47 plus saw kerf (ASSUMED rule: smallest standard flat bar over the two smaller dims) |
-| tower | tower | printed | 3 | CF-PC (Prusament PC Blend Carbon Fiber) | 42.0 h planned |
+| tower | tower | printed | 3 | CF-PC (Prusament PC Blend Carbon Fiber) | 41.7 h planned |
 | washer | washer | sheet | 1 | PTFE sheet 1.3 mm, 180 x 180 | cut OD 172.1, bore from the probe; knife or circle cutter |
 | wingnut | wingnut | printed | 1 | CF-PC (Prusament PC Blend Carbon Fiber) | 13.0 h planned |
 
@@ -72,7 +72,7 @@ Pieces 96; printed 37; shop-made (printed + sawn, drilled, machined, plate, turn
 | S235 flat 40 x 15 | 320 mm | 1 | descent_post | 3 posts, cut 99 + kerf, faced to 96.86 |
 | S235 flat 40 x 12 | 100 mm | 1 | descent_pad | 3 cuts of 15 |
 | S235 flat 80 x 35 | 300 mm | 1 | loadcell_seat | 3 cuts of 93 |
-| S235 flat 60 x 60 | 300 mm | 1 | loadcell_carrier | 3 cuts of 85 |
+| S235 flat 60 x 50 | 300 mm | 1 | loadcell_carrier | 3 cuts of 85 |
 | S235 flat 30 x 12 | 200 mm | 1 | roller_carrier | 3 cuts of 59 |
 | 6061 flat 50 x 25 | 200 mm | 1 | anchor_block | 3 cuts of 59 |
 | 6061 flat 50 x 8 | 200 mm | 1 | anchor_cover | 3 cuts of 59 |

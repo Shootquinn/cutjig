@@ -56,10 +56,10 @@ Methods follow Designer 8.6.5 section 7 item 2: column holes are drilled through
 | loadcell_seat | L2 | leg, s 23.0, z 75.0 from the bottom, along t | 6.8 | tap M8 x 1.25 (tap drill) | through the 20 leg |
 | loadcell_seat | L3 | shelf, s 7.0 from the inboard edge, 58 out from the column face, vertical | 6.6 | clearance M6 (cell bolt) | through 20 |
 | loadcell_seat | L4 | shelf, s 20.0 from the inboard edge, 58 out from the column face, vertical | 6.6 | clearance M6 (cell bolt) | through 20 |
-| loadcell_carrier | C1 | wall, s 7.5 from the inboard edge, z 35 from the bottom, along t | 4.5 | clearance M4 | through 12 |
-| loadcell_carrier | C2 | wall, s 7.5, z 48 | 4.5 | clearance M4 | through 12 |
-| loadcell_carrier | C3 | wall, s 54.5, z 35 | 4.5 | clearance M4 | through 12 |
-| loadcell_carrier | C4 | wall, s 54.5, z 48 | 4.5 | clearance M4 | through 12 |
+| loadcell_carrier | C1 | wall, s 7.5 from the inboard edge, z 30 from the bottom, along t | 4.5 | clearance M4 | through 12 |
+| loadcell_carrier | C2 | wall, s 7.5, z 43 | 4.5 | clearance M4 | through 12 |
+| loadcell_carrier | C3 | wall, s 54.5, z 30 | 4.5 | clearance M4 | through 12 |
+| loadcell_carrier | C4 | wall, s 54.5, z 43 | 4.5 | clearance M4 | through 12 |
 | loadcell_carrier | C5 | foot, s 28, 67 out from the wall face, vertical | 6.6 | clearance M6 (cell bolt) | through 10 |
 | loadcell_carrier | C6 | foot, s 41, 67 out from the wall face, vertical | 6.6 | clearance M6 (cell bolt) | through 10 |
 | anchor_block | N1 | top face, s 13 and 43 from the inboard edge, t +-14, 10 deep (4 holes) | 3.3 | tap M4 (cover) | blind 10 |
