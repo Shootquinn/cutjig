@@ -357,6 +357,33 @@ def ratings_capture_lift(p, g, out):
         "closes": "DN 62 (d), liftload.capture_mu"}
 
 
+BAR_D3, BAR_E, BAR_RHO, BAR_K, BAR_LAMBDA, BAR_WORK = 10.5, 210000.0, 7850.0, 0.7, 3.9266, 0.8
+
+
+def ratings_jackscrew_bar(p, g, out):
+    """[Step 8.75 S-4, Design Note 63 (o), plan R-16] Tr14x3 bar at bar_length 841.72, free span jackscrew.length 830.72 (anchor bearing to guide bearing side): Euler buckling
+    against the stall-up screw force and rotating critical speed against the unloaded rapid cap. Root diameter d3 10.5 (DIN 103, DECLARED; text not on disk, plan U-3), steel E 210 GPa
+    and rho 7850 kg/m3 (ASSUMED), fixed (anchor bearing pair) - pinned (guide bearing): K 0.7, first-mode constant 3.9266, working speed at most 0.8 of critical (ASSUMED)."""
+    span, bar = g("jackscrew.length"), g("jackscrew.bar_length")
+    f_up, rapid, sf = g("liftload.f_stall_up"), g("liftmotor.rapid_rpm_max"), g("rating.sf_min")
+    I, A = math.pi / 64.0 * BAR_D3 ** 4, math.pi / 4.0 * BAR_D3 ** 2
+    pcr = math.pi ** 2 * BAR_E * I / (BAR_K * span) ** 2
+    crit = BAR_LAMBDA ** 2 / (span / 1000.0) ** 2 * math.sqrt(BAR_E * 1e6 * I * 1e-12 / (BAR_RHO * A * 1e-6)) * 60.0 / (2.0 * math.pi)
+    sf3 = g("jackscrew.buckling_sf") if _has(g, "jackscrew.buckling_sf") else None
+    out["jackscrew_bar_buckling"] = {
+        "load": f_up, "capacity": round(pcr, 1), "unit": "N", "sf": round(pcr / f_up, 3),
+        "basis": "DERIVED: Euler Pcr = pi^2 E I / (K L)^2 with E %.0f MPa (ASSUMED steel), I %.1f mm4 (d3 %.1f DECLARED, DIN 103 Tr14x3), K %.1f (fixed-pinned, ASSUMED), L %.2f = jackscrew.length "
+                 "(bar %.2f); load liftload.f_stall_up %.2f N; SF %.2f against rating.sf_min %.1f%s" % (
+                     BAR_E, I, BAR_D3, BAR_K, span, bar, f_up, pcr / f_up, sf, ("; against jackscrew.buckling_sf %g: %s" % (sf3, "holds" if pcr >= sf3 * f_up else "short")) if sf3 else ""),
+        "closes": "DN 63 (o), plan R-16"}
+    out["jackscrew_bar_critical_speed"] = {
+        "load": rapid, "capacity": round(BAR_WORK * crit, 1), "unit": "rpm", "sf": round(BAR_WORK * crit / rapid, 3),
+        "basis": "DERIVED: critical speed n = (lambda^2 / L^2) sqrt(E I / (rho A)) 60 / 2 pi with lambda %.4f (fixed-pinned), L %.2f, E %.0f MPa, rho %.0f kg/m3 (ASSUMED), d3 %.1f: critical %.0f rpm; "
+                 "capacity = %.1f x critical (ASSUMED working ratio); load = liftmotor.rapid_rpm_max %d rpm (unloaded rapid; the loaded capture lift runs at 150 rpm, ratio %.1f)" % (
+                     BAR_LAMBDA, span, BAR_E, BAR_RHO, BAR_D3, crit, BAR_WORK, rapid, BAR_WORK * crit / 150.0),
+        "critical_rpm": round(crit, 1), "closes": "DN 63 (o), plan R-16"}
+
+
 def _has(g, k):
     try:
         g(k)
@@ -466,6 +493,7 @@ def main():
     out["_cases_8_5"] = cases
     ratings_86(p, g, out)
     ratings_capture_lift(p, g, out)
+    ratings_jackscrew_bar(p, g, out)
     (L.ROOT / "results" / "step8_ratings.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     for k_, v in out.items():
         if not k_.startswith("_"):

@@ -132,8 +132,8 @@
   },
   "tower": {
    "count": 3,
-   "solid_cm3": 3501.6,
-   "extruded_cm3": 796.8,
+   "solid_cm3": 3483.4,
+   "extruded_cm3": 795.1,
    "support_cm3": 33.2,
    "brim_cm3": 6.0,
    "walls": 3,
@@ -144,7 +144,7 @@
    "part_h": 39.8,
    "support_h": 1.7,
    "brim_h": 0.3,
-   "machine_h": 41.8
+   "machine_h": 41.7
   },
   "wingnut": {
    "count": 1,
@@ -163,8 +163,8 @@
    "machine_h": 13.0
   }
  },
- "total_machine_h": 297.7,
- "total_machine_h_one_collet_size": 242.2,
- "solid_total_cm3": 17430.9,
- "extruded_total_cm3": 5449.5
+ "total_machine_h": 297.6,
+ "total_machine_h_one_collet_size": 242.1,
+ "solid_total_cm3": 17412.7,
+ "extruded_total_cm3": 5447.8
 }

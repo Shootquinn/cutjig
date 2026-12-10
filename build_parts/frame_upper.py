@@ -20,10 +20,10 @@ def dims(p):
     g = lambda k: L.G(p, k)
     D = g("jig.datum_a_above_floor")
     pitch, end = g("guide.rail_bolt_pitch"), g("guide.rail_bolt_end")
-    z0 = g("guide.rail_z")[0] + D
+    z0, zl0 = g("guide.rail_z")[0] + D, g("guide.lift_rail_z")[0] + D       # stabilizer rail and lift rail bottoms (Step 8.75 S-4, DN 63 (o): lift rails 5 higher)
     n = int(math.floor((g("guide.rail_length") - 2 * end) / pitch + 1e-9)) + 1
-    return {"D": D, "R": g("frame_upper.radius"), "len": g("frame_upper.column_length"), "z0": z0, "L": g("guide.rail_length"),
-            "zs": [z0 + end + k * pitch for k in range(n)], "near": g("loadcell.hole_near"), "far": g("loadcell.hole_far"),
+    return {"D": D, "R": g("frame_upper.radius"), "len": g("frame_upper.column_length"), "z0": z0, "zl0": zl0, "L": g("guide.rail_length"),
+            "zs": [z0 + end + k * pitch for k in range(n)], "zls": [zl0 + end + k * pitch for k in range(n)], "near": g("loadcell.hole_near"), "far": g("loadcell.hole_far"),
             "seat_s": g("loadcell.clamp_bolt_s"), "seat_z": [z + D for z in g("loadcell.clamp_bolt_z")],
             "cl": g("descent.cleat_bolts"), "cl_s": g("descent.cleat_bolt_s"), "cl_z": [z + D for z in g("descent.cleat_bolt_z")]}
 
@@ -45,11 +45,13 @@ def build_column(p, x):
 
 def build_rail(p, x, t_c):
     d = dims(p)
+    lift = t_c == L.G(p, "guide.lift_rail_t")
+    z0, zs = (d["zl0"], d["zls"]) if lift else (d["z0"], d["zs"])
     s0 = d["R"] - HALF - RAIL_W
     s1 = d["R"] - HALF
-    bar = C.box(s0, s1, t_c - RAIL_W / 2, t_c + RAIL_W / 2, d["z0"], d["z0"] + d["L"])
+    bar = C.box(s0, s1, t_c - RAIL_W / 2, t_c + RAIL_W / 2, z0, z0 + d["L"])
     tools = []
-    for z in d["zs"]:             # catalogue hole D4.5 through, counterbore D7.5 x 5.3 from the carriage (inboard) face
+    for z in zs:             # catalogue hole D4.5 through, counterbore D7.5 x 5.3 from the carriage (inboard) face
         tools.append(C.scyl(s0 - 1, s1 + 1, t_c, z, 2.25))
         tools.append(C.scyl(s0 - 1, s0 + 5.3, t_c, z, 3.75))
     return C.solid(C.place(C.cut(bar, tools), x))
@@ -68,7 +70,7 @@ def export(p=None):
             [(f"rail_stab_{x}", build_rail(p, x, L.G(p, "guide.stab_rail_t"))) for x in "abc"]
     L.export_part("rail", rails, {
         "module": "build_parts/frame_upper.py", "make": "bought HGR15, uncut 1200, two per column (ruling 4)", "material": "steel",
-        "features": ["HGR15 drawn as its 15 x 15 envelope, 1200 uncut, z_S %.2f to %.2f" % (d["z0"], d["z0"] + d["L"]),
+        "features": ["HGR15 drawn as its 15 x 15 envelope, 1200 uncut, stabilizer z_S %.2f to %.2f, lift z_S %.2f to %.2f" % (d["z0"], d["z0"] + d["L"], d["zl0"], d["zl0"] + d["L"]),
                      "%d catalogue holes D4.5 through, counterbore D7.5 x 5.3, pitch 60, end 20" % len(d["zs"]),
                      "lift rail t -15, stabilizer rail t +15 (the two inboard slot lines); M4 x 16 into drop-in T-nuts, tower inserts above the column top"]})
 

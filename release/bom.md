@@ -18,7 +18,7 @@ Counts: built parts from parts_cache/step8 (MEASURED); fasteners counted from th
 | drill_ring | drill_ring | plate-jigsaw | 1 | 6061-T6 plate 12 x 500 x 500 | annular plate cut with a jigsaw and drill press (Sean 2026-12-09) |
 | foot_saddle | foot_saddle | printed | 3 | CF-PC (Prusament PC Blend Carbon Fiber) | 66.3 h planned |
 | holder | holder | printed | 1 | CF-PC (Prusament PC Blend Carbon Fiber) | 16.6 h planned |
-| jackscrew | jackscrew | turned-bar | 3 | Tr14x3 RH bar, 1000 mm lengths | cut to 836.72, ends turned on the lathe (D8 x 11, D10 x 30) |
+| jackscrew | jackscrew | turned-bar | 3 | Tr14x3 RH bar, 1000 mm lengths | cut to 841.72, ends turned on the lathe (D8 x 11, D10 x 30) |
 | liftmotor | liftmotor | bought | 3 | StepperOnline 17HS19-2004S1 (NEMA 17) | on hand (DN 45) |
 | link_pipe | link_pipe | bought | 6 | 3/4 in Sch 40 PVC, ASTM D1785, cut 722.0 | on hand; hacksaw cut |
 | link_socket | link_socket | printed | 6 | CF-PC (Prusament PC Blend Carbon Fiber) | 18.7 h planned |
@@ -49,7 +49,7 @@ Pieces 96; printed 37; shop-made (printed + sawn, drilled, machined, plate, turn
 | Linear block | HIWIN HGH15CA | 6 | 2 | 8 owned (4 kit blocks x 2 kits) | one per carriage, 6 used, 2 kit blocks spare, none bought (ruling 6) |
 | Lift motor | StepperOnline 17HS19-2004S1, NEMA 17 | 3 | 0 | on hand (DN 45: at least 6 NEMA 17) | liftmotor.model DECLARED |
 | Lift nut | Dold Mechatronik EBFM14x3 item 25465 RH, gunmetal flange nut DIN 103 | 3 | 0 | buy | jackscrew.nut_model DECLARED; grease KP2K-30 |
-| Lead screw bar | Tr14x3 RH, 1000 mm lengths | 3 | 0 | buy | cut to 836.72 and turn the ends (jackscrew.bar_length); buy with machined ends if offered |
+| Lead screw bar | Tr14x3 RH, 1000 mm lengths | 3 | 0 | buy | cut to 841.72 and turn the ends (jackscrew.bar_length); buy with machined ends if offered |
 | Track roller | Schaeffler KRE32-PP-A, stud M12x1.5, collar de 15 | 3 | 0 | buy | stabilizer.stud_d; M12x1.5 nut 22 N m comes with the roller |
 | Corner bracket | 80/20 8020-14089 | 2 | 0 | buy | base.t_joint DECLARED (Sean 2026-12-09); 8 holes, 57 mm legs |
 | Roll-in T-nut | PZRT 3030 M6 spring-ball, 12-pack | 108 | 12 | buy 10 packs | see Fasteners; DECLARED fit by use |

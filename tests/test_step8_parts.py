@@ -202,10 +202,10 @@ def link_points(az, p=None):
 
 def tower_insert_count(p):
     """HGR15 holes per tower: the rail holes above the column top (heat-set inserts in the tower face), for both rails of the column."""
-    z0, e, pitch = K("guide.rail_z", p)[0] + D(p), N("guide.rail_bolt_end", p), N("guide.rail_bolt_pitch", p)
+    e, pitch = N("guide.rail_bolt_end", p), N("guide.rail_bolt_pitch", p)
     top = D(p) + K("frame_upper.column_top_z", p)
-    above = sum(1 for k in range(rail_holes(p, "guide.rail_length")) if z0 + e + k * pitch > top)
-    return above * (K("guide.rail_count", p) // len(X))
+    n = rail_holes(p, "guide.rail_length")
+    return sum(sum(1 for k in range(n) if K(key, p)[0] + D(p) + e + k * pitch > top) for key in ("guide.lift_rail_z", "guide.rail_z"))   # [Step 8.75 S-4, DN 63 (o)] one lift and one stabilizer rail per tower
 
 
 TAGS = ("090p0", "092p5", "095p0", "097p5", "100p0", "102p5", "105p0")
@@ -293,8 +293,7 @@ PARTS = [
          place_skip={"r_out": TIE_BRIDGE_IDS, "r_in": TIE_BRIDGE_IDS}),      # T-133: a bridge arc leaves the ring radii (outboard of the motors and hood, DN 63 (i)); bottom_z still holds
     dict(id="rail", step="8.6", module="frame_upper", make="bought HGR15, uncut 1200, two per column (ruling 4)", inst=per("rail_lift_{x}") + per("rail_stab_{x}"),
          layout=None, clear=[[] for _ in range(6)],
-         place=[("length", lambda p: K("guide.rail_length", p), 0.5, "eq"), ("bottom_z", lambda p: K("guide.rail_z", p)[0] + D(p), 0.1, "eq"),
-                ("top_z", lambda p: K("guide.rail_z", p)[1] + D(p), 0.1, "eq"), ("rail_abs_t", lambda p: abs(K("guide.lift_rail_t", p)), 0.2, "eq")],
+         place=[("length", lambda p: K("guide.rail_length", p), 0.5, "eq"), ("rail_abs_t", lambda p: abs(K("guide.lift_rail_t", p)), 0.2, "eq")],      # bottom_z, top_z per rail: test_R5 (S-4, DN 63 (o))
          holes=[dict(name="HGR15 bolt holes (4.5 through), 60 pitch from 20", d=lambda p: HGR15_THRU, count=lambda p: rail_holes(p, "guide.rail_length"),
                      pitch=lambda p: N("guide.rail_bolt_pitch", p)),
                 dict(name="HGR15 counterbores (7.5), 60 pitch from 20", d=lambda p: HGR15_CBORE, count=lambda p: rail_holes(p, "guide.rail_length"),
@@ -345,11 +344,11 @@ PARTS = [
          layout=col(["roller_carrier_{x}"]), env_top_grow=1.0, clear=[[], [], []], place=[("stud_r", lambda p: K("stabilizer.stud_r", p), 0.2, "eq")]),
     dict(id="anchor_block", step="8.6", module="lift_stack", make="machined 6061 block and cover (build meta, 8.6.3 rebuild)",
          inst=per("anchor_block_{x}") + per("anchor_cover_{x}"), machined="aluminium",
-         layout=col(["anchor_{x}"]) * 2,
+         layout=col(["anchor_{x}"]) * 2, layout_dz=lambda p: -K("guide.capture_margin", p),     # [Step 8.75 S-4, DN 63 (o)] Quinn's anchor box moves down with the stack
          clear=col(["rail_lift_{x}", "rail_stab_{x}", "column_{x}", "top_bracket_{x}", "descent_arm_{x}"]) * 2,
          place=[("axis_r", lambda p: K("jackscrew.pitch_radius", p), 0.1, "eq")], motor=True),
     dict(id="loadcell_carrier", step="8.6", module="lift_stack", make="machined steel (build meta, 8.6.3 rebuild)", inst=per("loadcell_carrier_{x}"),
-         layout=col(["bracket_anchor_{x}", "loadcell_foot_{x}"]), machined="steel", cell_shift=True,
+         layout=col(["bracket_anchor_{x}", "loadcell_foot_{x}"]), machined="steel", cell_shift=True, layout_dz=lambda p: -K("guide.capture_margin", p),     # [S-4, DN 63 (o)]
          clear=col(["rail_lift_{x}", "rail_stab_{x}", "top_bracket_{x}", "descent_arm_{x}"]), place=[]),
     dict(id="loadcell_seat", step="8.6", module="lift_stack", make="machined steel L (build meta, 8.6.3 rebuild)", inst=per("loadcell_seat_{x}"),
          layout=col(["loadcell_seat_{x}", "loadcell_seat_leg_{x}"]), ride=True, machined="steel", cell_shift=True,
@@ -389,7 +388,7 @@ PARTS = [
          holes=[dict(name="pad bolts to the post", d=lambda p: N("descent.pad_bolts", p)[1], count=lambda p: N("descent.pad_bolts", p)[0],
                      mate="descent_post_{x}")]),
     dict(id="jackscrew", step="8.6", module="lift_stack", make="bought Tr14x3 bar, ends turned", inst=per("jackscrew_{x}"),
-         layout=col(["screw_{x}", "screw_end_{x}"]), env_top_park=True, clear=col(["rail_lift_{x}", "rail_stab_{x}", "column_{x}"]),
+         layout=col(["screw_{x}", "screw_end_{x}"]), env_top_park=True, layout_dz_bottom=lambda p: -K("guide.capture_margin", p), clear=col(["rail_lift_{x}", "rail_stab_{x}", "column_{x}"]),
          place=[("bar_length", lambda p: N("jackscrew.bar_length", p), 0.5, "eq"), ("axis_r", lambda p: K("jackscrew.pitch_radius", p), 0.1, "eq")]),
     dict(id="liftmotor", step="8.6", module="lift_stack", make="bought NEMA 17 (frame DECLARED, body length open)", inst=per("liftmotor_{x}"),
          layout=None, env=None, clear=[[], [], []], motor=True,
@@ -479,6 +478,8 @@ RATINGS_DUE = {  # rating id: (load key, step, closes)
     "top_guide_stall_up": ("liftload.f_stall_up", "8.6", "G-7, R2-1"),
     "bottom_bracket_one_block": ("stabilizer.lateral_tip_load", "8.6", "G-3, N18"),
     "link_pvc_buckling": ("link.fault_load", "8.6.2", "DN 63 (d): two 3/4 in Sch 40 pipes per position, fault jam 402.61 N"),
+    "jackscrew_bar_buckling": ("liftload.f_stall_up", "8.75", "DN 63 (o), plan R-16: Euler buckling of the 841.72 bar, fixed-pinned"),       # [Step 8.75 S-4]
+    "jackscrew_bar_critical_speed": ("liftmotor.rapid_rpm_max", "8.75", "DN 63 (o), plan R-16: rotating critical speed of the bar against the 450 rpm rapid cap"),
 }
 RATING_BASIS_MUST = {"column_foot": (r"N5", "the N5 axial credit (DN 63 (f): SF 2.40 with it, 1.93 on moment alone)")}
 RATING_NOT_ASSUMED = ("column_foot",)  # the load leaf must be written back (one-pad foot moment) before the rating counts
@@ -723,6 +724,25 @@ def rating_errors(rid, r, load, sf, unit):
     return e
 
 
+BAR_D3, BAR_E, BAR_RHO, BAR_K, BAR_LAMBDA, BAR_WORK = 10.5, 210000.0, 7850.0, 0.7, 3.9266, 0.8
+# Tr14x3 root diameter d3 10.5 (DIN 103, DECLARED; the standard text is not on disk, plan U-3); steel E 210 GPa and rho 7850 kg/m3 ASSUMED; fixed-pinned K 0.7 and the
+# first-mode constant 3.9266; working speed at most 0.8 of critical (ASSUMED). [Step 8.75 S-4, DN 63 (o), plan R-16]
+
+
+def bar_limits(d3, span):
+    """Euler buckling load (N) and rotating critical speed (rpm) of a round bar of root diameter d3 over `span` mm, fixed-pinned."""
+    I, A = math.pi / 64.0 * d3 ** 4, math.pi / 4.0 * d3 ** 2                                   # mm4, mm2
+    pcr = math.pi ** 2 * BAR_E * I / (BAR_K * span) ** 2
+    w = BAR_LAMBDA ** 2 / (span / 1000.0) ** 2 * math.sqrt(BAR_E * 1e6 * I * 1e-12 / (BAR_RHO * A * 1e-6))
+    return pcr, w * 60.0 / (2.0 * math.pi)
+
+
+def bar_errors(d3, span, f_load, rapid_rpm, sf):
+    pcr, crit = bar_limits(d3, span)
+    e = [f"bar d3 {d3} over {span}: buckling {pcr:.0f} N below {sf} x {f_load}"] if pcr < sf * f_load else []
+    return e + ([f"bar d3 {d3} over {span}: {BAR_WORK} x critical {BAR_WORK * crit:.0f} rpm below the rapid cap {rapid_rpm}"] if BAR_WORK * crit < rapid_rpm else [])
+
+
 def basis_errors(rid, r, must=None):
     """A rating whose acceptance rests on a stated credit names it in its basis (RATING_BASIS_MUST)."""
     pat, what = (must or RATING_BASIS_MUST).get(rid, (None, None))
@@ -830,6 +850,13 @@ def test_W3_envelope_within_layout(pid):
         else:
             r, z0, z1 = row["env"](p)
             env = [-r, -r, z0, r, r, z1]
+        if row.get("layout_dz") or row.get("layout_dz_bottom"):      # [Step 8.75 S-4, DN 63 (o)] the anchor stack sits capture_margin below Quinn's drawing: the box (or its bottom edge) follows
+            env = list(env)
+            if row.get("layout_dz"):
+                env[2] += row["layout_dz"](p)
+                env[5] += row["layout_dz"](p)
+            else:
+                env[2] += row["layout_dz_bottom"](p)
         if row.get("cell_shift"):        # T-138 (DN 63 (j)): the cell, seat shelf and carrier foot sit loadcell.cell_shift outboard in t of Quinn's cell box; the box grows that way
             sh, th = K("loadcell.cell_shift", p)["abc".index(suffix(i))] * SIDE_SEAT[suffix(i)], math.radians(COL_DEG[suffix(i)])
             dx, dy = -sh * math.sin(th), sh * math.cos(th)
@@ -975,6 +1002,32 @@ def test_W9_rating_capacity_covers_the_load(rid):
         errs.append(f"rating {rid}: load {key} still ASSUMED (write back the one-pad value at Step {step})")
     errs += basis_errors(rid, r)
     fail_first(errs)
+
+
+@H.label("discriminator", 8)
+def test_R16_jackscrew_bar_buckling_and_critical_speed_records_equal_the_arithmetic():
+    """[Step 8.75 S-4, DN 63 (o), plan R-16] the 841.72 bar over its 830.72 free span: records recomputed from params, d3 and the stated material."""
+    p = _load_layered()
+    rec = json.loads(RATINGS.read_text(encoding="utf-8"))
+    span = K("jackscrew.length", p)
+    pcr, crit = bar_limits(BAR_D3, span)
+    errs = bar_errors(BAR_D3, span, K("liftload.f_stall_up", p), K("liftmotor.rapid_rpm_max", p), N("rating.sf_min", p))
+    for rid, cap in (("jackscrew_bar_buckling", pcr), ("jackscrew_bar_critical_speed", BAR_WORK * crit)):
+        r = rec.get(rid)
+        assert r, f"rating {rid}: MISSING entry"
+        errs += close_errors(f"{rid} capacity", r["capacity"], cap, 0.5)
+        errs += [f"{rid}: basis does not state DERIVED / ASSUMED tags"] if not re.search(r"DERIVED", str(r.get("basis", ""))) else []
+    fail_first(errs)
+
+
+@H.label("invariant", 4)
+def test_control_bar_buckling_and_critical_speed_fire():
+    pcr, crit = bar_limits(10.5, 830.72)
+    assert round(pcr) == 3657 and abs(BAR_WORK * crit - 2318) < 2 and abs(crit - 2898) < 2.5      # plan R-16 plan-time arithmetic (lambda 3.9266 gives 2896.7)
+    assert bar_errors(10.5, 830.72, 402.61, 450, 2.0) == []
+    assert bar_errors(6.0, 830.72, 402.61, 450, 2.0)                                           # d3 6.0: buckling 390 N under 805 N
+    assert round(bar_limits(6.0, 830.72)[0]) == 390
+    assert bar_errors(10.5, 830.72, 402.61, 2400, 2.0)                                         # rapid cap 2400 rpm over 0.8 x critical
 
 
 # ------------------------------------------------------------------ W10 NEW keys written back with status and source
@@ -1452,13 +1505,30 @@ def rail_set_errors(rails, kit, tol=0.5):
     return e
 
 
-def block_margin_errors(name, zc, length, z0, z1, offs):
-    """One carriage block on its rail at every pose: both block ends stay on the rail (end margin >= 0)."""
+LIFT_END_GAP_MIN = 10.0   # mm, lift block end to lift rail end at every pose, top_stop the least (Sean, Step 8.75 S-4, Design Note 63 (o); was 5.00)
+
+
+def block_margin_errors(name, zc, length, z0, z1, offs, margin=0.0, tol=0.005):
+    """One carriage block on its rail at every pose: both block ends stay on the rail (end margin >= `margin`; 0 for the stabilizer block, LIFT_END_GAP_MIN for the lift block)."""
     e = []
     for ps, dz in offs.items():
         lo, hi = (zc + dz - length / 2.0) - z0, z1 - (zc + dz + length / 2.0)
-        if min(lo, hi) < 0.0:
-            e.append(f"{name}: block end {-min(lo, hi):.2f} {'below' if lo < hi else 'above'} the rail end at {ps}")
+        if min(lo, hi) < margin - tol:
+            e.append(f"{name}: block end margin {min(lo, hi):.2f} {'at the bottom' if lo < hi else 'at the top'} of the rail, below {margin:.2f}, at {ps}")
+    return e
+
+
+def rail_z_errors(rails, lift_z, stab_z, D_, tol=0.1):
+    """[Step 8.75 S-4, DN 63 (o)] Rail ends per rail: the lift rails stand on guide.lift_rail_z, the stabilizer rails on guide.rail_z (z_A + datum)."""
+    e = []
+    for i, d in sorted(rails.items()):
+        want = lift_z if i.startswith("rail_lift_") else stab_z if i.startswith("rail_stab_") else None
+        if want is None:
+            e.append(f"{i}: neither a lift nor a stabilizer rail")
+            continue
+        for k, nm in ((0, "bottom_z"), (1, "top_z")):
+            if d.get(nm) is None or abs(d[nm] - (want[k] + D_)) > tol:
+                e.append(f"{i}: {nm} {d.get(nm)} against {want[k] + D_:.2f}")
     return e
 
 
@@ -1567,7 +1637,7 @@ def test_R2_blocks_sit_on_their_rails_with_end_margin_at_every_pose(x):
         assert inst.get(rl), f"{rl}: MISSING probe entry"
         zc, tb = _bracket_datum(inst, br, "block_zc"), _bracket_datum(inst, br, "block_t")
         rb, rt = inst[rl]["bbox"], _bracket_datum(inst, rl, "rail_t")
-        errs += block_margin_errors(f"{br} on {rl}", zc, length, rb[2], rb[5], pose_dz(p))
+        errs += block_margin_errors(f"{br} on {rl}", zc, length, rb[2], rb[5], pose_dz(p), LIFT_END_GAP_MIN if br.startswith("top_bracket") else 0.0)
         errs += close_errors(f"{br}: block t against {rl} t", tb, rt, POS_TOL)
     fail_first(errs)
 
@@ -1581,7 +1651,27 @@ def test_R3_stroke_and_capture_by_arithmetic_on_the_built_positions(x):
     cover = inst.get(f"anchor_cover_{x}")
     assert cover, f"anchor_cover_{x}: MISSING probe entry"
     fail_first(stroke_capture_errors(f"top_bracket_{x}", zc, K("guide.carriage_length", p), rb["bbox"][5], cover["bbox"][5], K("guide.stack_clear", p),
-                                     K("core.length_capture", p), K("guide.stroke", p)))
+                                     K("core.length_capture", p) + K("guide.capture_margin", p), K("guide.stroke", p)))     # [Step 8.75 S-4, DN 63 (o)] capture 500 + margin 5
+
+
+@H.label("discriminator", 8)
+def test_R5_rail_ends_per_rail_lift_rails_5_higher_than_the_stabilizer_rails():
+    """[Step 8.75 S-4, DN 63 (o)] lift rails z_A [589.5, 1789.5], stabilizer rails [584.5, 1784.5]; each rail's built ends read from the probe."""
+    p, ents = _load_layered(), part_entries(BY_ID["rail"])
+    assert K("guide.lift_rail_z", p) == [589.5, 1789.5] and K("guide.rail_z", p) == [584.5, 1784.5]
+    fail_first(rail_z_errors({i: e.get("datums", {}) for i, e in ents.items()}, K("guide.lift_rail_z", p), K("guide.rail_z", p), D(p)))
+
+
+@H.label("discriminator", 8)
+def test_S4_capture_margin_anchor_stack_and_bar_follow_the_ruling():
+    """[Step 8.75 S-4, DN 63 (o)] capture margin 5 DECLARED; anchor stack 5 lower; bar 5 longer; park, stroke, bore feed unchanged."""
+    p = _load_layered()
+    assert K("guide.capture_margin", p) == 5 and p["guide"]["capture_margin"]["status"] == "DECLARED"
+    assert K("jackscrew.anchor_z", p) == pytest.approx(1037.94, abs=1e-6) and K("jackscrew.bar_length", p) == pytest.approx(841.72, abs=1e-6)
+    assert K("jackscrew.top_guide_z", p) == pytest.approx(1868.66, abs=1e-6)         # top guide held: the bar grows at the anchor end
+    assert K("guide.stroke", p) == pytest.approx(630.16, abs=0.005) and K("upper.park_z", p) == 953 and K("stop.height_z", p) == pytest.approx(322.84, abs=0.005)
+    assert K("tower.rail_overrun", p) == pytest.approx(249.5, abs=1e-6)
+    assert K("guide.lift_rail_z", p)[1] + D(p) - (K("frame_upper.column_top_z", p) + D(p)) == pytest.approx(K("tower.rail_overrun", p), abs=0.01)
 
 
 @H.label("discriminator", 8)
@@ -1603,8 +1693,18 @@ def test_control_block_margin_stroke_and_position_fire():
     assert block_margin_errors("b", 1695.1, 61.4, 660.39, 1860.39, offs) == []
     assert block_margin_errors("b", 1695.1, 61.4, 660.39, 1820.0, offs)                    # rail 40 short: top_stop block end past the rail
     assert block_margin_errors("b", 1695.1, 61.4, 1200.0, 1860.39, offs)                    # block bottom 1164 below a rail bottom at 1200 at capture_end
+    assert block_margin_errors("b", 1695.1, 61.4, 660.39, 1865.8, offs, LIFT_END_GAP_MIN) == []                # [S-4, DN 63 (o)] top_stop end gap 10.00 holds
+    assert block_margin_errors("b", 1695.1, 61.4, 660.39, 1860.8, offs, LIFT_END_GAP_MIN)                      # gap 5.00 (the pre-S-4 rail): fires
+    assert block_margin_errors("b", 1695.1, 61.4, 660.39, 1860.8, offs) == []                                  # stabilizer margin 0: same rail passes
+    zl, zs = [589.5, 1789.5], [584.5, 1784.5]
+    good_rails = {f"rail_{k}_{x}": {"bottom_z": z[0] + 81.05, "top_z": z[1] + 81.05} for x in X for k, z in (("lift", zl), ("stab", zs))}
+    assert rail_z_errors(good_rails, zl, zs, 81.05) == []
+    assert rail_z_errors(dict(good_rails, rail_lift_b={"bottom_z": 665.55, "top_z": 1865.55}), zl, zs, 81.05)   # a lift rail left at the stabilizer height
+    assert rail_z_errors(dict(good_rails, rail_stab_c={"bottom_z": 670.55, "top_z": 1870.55}), zl, zs, 81.05)   # a stabilizer rail raised with the lift rails
     assert stroke_capture_errors("b", 1695.1, 61.4, 1860.39, 1154.39, 10.0, 500, 625) == []
     assert stroke_capture_errors("b", 1695.1, 61.4, 1860.39, 1194.39, 10.0, 500, 625)      # anchor 40 higher: capture room 460
+    assert stroke_capture_errors("b", 1695.1, 61.4, 1860.39, 1154.39, 10.0, 505, 625)      # [S-4, DN 63 (o)] margin 5 on the old anchor: room 500 fires
+    assert stroke_capture_errors("b", 1695.1, 61.4, 1865.39, 1149.39, 10.0, 505, 625) == []   # anchor 5 lower: room 505 holds
     assert stroke_capture_errors("b", 1695.1, 61.4, 1800.0, 1154.39, 10.0, 500, 625)       # rail 60 short: stroke room 574
     assert close_errors("c", 1695.1, 1694.9, 0.3) == [] and close_errors("c", 1695.1, 1696.0, 0.3)
     assert all(abs(POSE_DZ_Q[ps] - (quinn(ps)["ring"]["bbox"][2] - quinn("start")["ring"]["bbox"][2])) < 1e-3 for ps in POSES)      # offsets read from Quinn's ring

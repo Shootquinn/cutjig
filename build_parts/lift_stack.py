@@ -25,7 +25,8 @@ def dims(p):
     D = g("jig.datum_a_above_floor")
     rj = g("jackscrew.pitch_radius")
     an = q["anchor_a"]["bbox"]
-    return {"pdz": L.park_dz(p), "D": D, "rj": rj, "q": q, "an_z": (an[2], an[5]), "brg_od": g("jackscrew.anchor_bearing_od"), "brg_w": g("jackscrew.anchor_bearing_width"),
+    adz = g("jackscrew.anchor_z") + D + g("jackscrew.anchor_allowance") - an[5]      # anchor stack offset from Quinn's drawing: -guide.capture_margin 5 (Step 8.75 S-4, DN 63 (o))
+    return {"pdz": L.park_dz(p), "D": D, "rj": rj, "q": q, "adz": adz, "an_z": (an[2] + adz, an[5] + adz), "brg_od": g("jackscrew.anchor_bearing_od"), "brg_w": g("jackscrew.anchor_bearing_width"),
             "sh_bore": g("jackscrew.anchor_shoulder_bore"), "cv_bore": g("jackscrew.anchor_cover_bore"), "aw": g("jackscrew.anchor_block_width"),
             "al": g("jackscrew.anchor_block_length"), "lock_t": g("jackscrew.locknut_thickness"), "m3": g("liftmotor.bolt_pattern"),
             "cb_s": g("loadcell.carrier_bolt_s"), "cb_z": [z + D for z in g("loadcell.carrier_bolt_z")], "cb_drill": g("loadcell.carrier_bolt_drill"),
@@ -67,20 +68,20 @@ def build_carrier(p, x):
     q = d["q"]
     sg = C.SIDE_CARRIER[x]
     ba, lf = q["bracket_anchor_c"]["bbox"], q["loadcell_foot_c"]["bbox"]   # column-c boxes are column-frame aligned (theta 270: t = x, s = -y)
-    zw0, zw1 = ba[2], ba[5]
+    zw0, zw1 = ba[2] + d["adz"], ba[5] + d["adz"]                           # the carrier rides with the anchor stack (S-4)
     hw = d["aw"] / 2
     rj = d["rj"]
     web = C.tbox(177.0, 233.0, sg, 23.0, 33.0, zw0, zw1)
     pad = C.tbox(177.0, 233.0, sg, hw, 23.0, d["an_z"][0], d["an_z"][1] - 7.0)
     sh = L.G(p, "loadcell.cell_shift")["abc".index(x)]                 # outboard shift of the cell (Step 8.6.5, B2 as built)
-    foot = C.tbox(174.0, 226.0, sg, 23.0, 62.0 + sh, lf[2], lf[5])
+    foot = C.tbox(174.0, 226.0, sg, 23.0, 62.0 + sh, lf[2] + d["adz"], lf[5] + d["adz"])
     body = C.fuse([web, pad, foot])
     tools = []
     for ds in (-1, 1):
         for z in d["cb_z"]:
             tools.append(C.tcyl(sg * (hw - 1), sg * 34.0, rj + ds * d["cb_s"], z, 4.5 / 2))
     for s in (202.0, 215.0):                    # M6 into the cell free end, 12 and 25 from the cell end s 190, on the cell centre t 47
-        tools.append(C.zcyl(s, sg * (47.0 + sh), 6.6 / 2, lf[2] - 1, lf[5] + 1))
+        tools.append(C.zcyl(s, sg * (47.0 + sh), 6.6 / 2, lf[2] + d["adz"] - 1, lf[5] + d["adz"] + 1))
     return C.solid(C.place(C.cut(body, tools), x))
 
 
@@ -242,8 +243,8 @@ def build_pad(p, x):
 def build_screw(p, x):
     d = dims(p)
     q = d["q"]
-    z_end = q["screw_end_a"]["bbox"][2]          # 1112.99
-    zt = z_end + d["bar"]                         # 1944.55
+    z_end = q["screw_end_a"]["bbox"][2] + d["adz"]          # 1107.99 (Quinn 1112.99, anchor stack 5 lower)
+    zt = z_end + d["bar"]                                   # 1949.71
     an0, an1 = d["an_z"]
     gz0 = q["guide_a"]["bbox"][2] + d["pdz"]
     segs = [(d["end_d"], z_end, an0), (d["jd"], an0, an1), (d["nom"], an1, gz0), (d["jd"], gz0, zt)]

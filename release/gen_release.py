@@ -166,7 +166,7 @@ def built_rows():
             sz = "6061-T6 plate 12 x 500 x 500" if stem == "drill_ring" else "6061-T6 plate 20 x 340 x 340"
             rows.append([stem, stem, "plate-jigsaw", 1, sz, "annular plate cut with a jigsaw and drill press (Sean 2026-12-09)"])
         elif stem == "jackscrew":
-            rows.append([stem, stem, "turned-bar", 3, "Tr14x3 RH bar, 1000 mm lengths", "cut to 836.72, ends turned on the lathe (D8 x 11, D10 x 30)"])
+            rows.append([stem, stem, "turned-bar", 3, "Tr14x3 RH bar, 1000 mm lengths", "cut to 841.72, ends turned on the lathe (D8 x 11, D10 x 30)"])
         elif stem == "washer":
             rows.append([stem, stem, "sheet", 1, "PTFE sheet 1.3 mm, 180 x 180", "cut OD 172.1, bore from the probe; knife or circle cutter"])
         elif stem == "rail":
@@ -253,7 +253,7 @@ def bom_md():
         ["Linear block", "HIWIN HGH15CA", 6, 2, "8 owned (4 kit blocks x 2 kits)", "one per carriage, 6 used, 2 kit blocks spare, none bought (ruling 6)"],
         ["Lift motor", "StepperOnline 17HS19-2004S1, NEMA 17", 3, 0, "on hand (DN 45: at least 6 NEMA 17)", "liftmotor.model DECLARED"],
         ["Lift nut", "Dold Mechatronik EBFM14x3 item 25465 RH, gunmetal flange nut DIN 103", 3, 0, "buy", "jackscrew.nut_model DECLARED; grease KP2K-30"],
-        ["Lead screw bar", "Tr14x3 RH, 1000 mm lengths", 3, 0, "buy", "cut to 836.72 and turn the ends (jackscrew.bar_length); buy with machined ends if offered"],
+        ["Lead screw bar", "Tr14x3 RH, 1000 mm lengths", 3, 0, "buy", "cut to 841.72 and turn the ends (jackscrew.bar_length); buy with machined ends if offered"],
         ["Track roller", "Schaeffler KRE32-PP-A, stud M12x1.5, collar de 15", 3, 0, "buy", "stabilizer.stud_d; M12x1.5 nut 22 N m comes with the roller"],
         ["Corner bracket", "80/20 8020-14089", 2, 0, "buy", "base.t_joint DECLARED (Sean 2026-12-09); 8 holes, 57 mm legs"],
         ["Roll-in T-nut", "PZRT 3030 M6 spring-ball, 12-pack", 108, 12, "buy 10 packs", "see Fasteners; DECLARED fit by use"],
@@ -322,7 +322,7 @@ def cut_md():
         ["S235 flat 60 x 2", "bar 1700", "-", 644, 1, "floor strip, stem", ""],
         ["PVC 3/4 in Sch 40", "pipe on hand", "-", 722, 6, "link_pipe", "hacksaw, deburr the bore"],
         ["M8 threaded rod", "rod 2000", "-", 300, 6, "tower rods", "hacksaw, file the ends"],
-        ["Tr14x3 RH bar", "bar 1000", "-", 836.72, 3, "jackscrew", "hacksaw, then turn the ends"],
+        ["Tr14x3 RH bar", "bar 1000", "-", 841.72, 3, "jackscrew", "hacksaw, then turn the ends"],
         ["plywood 3/4 in", "panel", "-", 914.4, 2, "plywood base", "trim to 914.4 square only if the panel is larger"],
     ]
     s += table(["Stock", "Stock size", "Source mm", "Cut mm", "Qty", "Part", "Note"], rows)
@@ -470,7 +470,7 @@ def drill_members():
     # ---- jackscrew
     holes += [["jackscrew", "J1", "each end: D8 x 11 end", "8", "turned", "end"],
               ["jackscrew", "J2", "each end: D10 journal x 30", "10", "turned", "end"]]
-    rows.append(["jackscrew", 3, "bar length 836.72 between the end faces", "Cut the 1000 bar to 836.72, centre drill, turn both ends between centres (steady the long bar). Thread Tr14 is bought; do not touch it.", "turned dimensions"])
+    rows.append(["jackscrew", 3, "bar length 841.72 between the end faces", "Cut the 1000 bar to 841.72, centre drill, turn both ends between centres (steady the long bar). Thread Tr14 is bought; do not touch it.", "turned dimensions"])
     # ---- washer
     for k, h in enumerate(PROBE["washer"]["holes"], 1):
         holes.append(["washer", f"W{k}", f"centre, {h['len']:.2f} thick", f"{h['d']:g}", "cut", "through"])
@@ -626,7 +626,7 @@ def ops():
     add("saw", "floor strip", "60 x 2 strips 952 and 644", 2, 5, "S1")
     add("saw", "link_pipe", "cut 722, deburr the bore", 6, 4, "S1")
     add("saw", "tower rods", "M8 rod cut 300, file the ends", 6, 4, "S1")
-    add("saw", "jackscrew", "cut Tr14x3 bar to 836.72", 3, 10, "S1")
+    add("saw", "jackscrew", "cut Tr14x3 bar to 841.72", 3, 10, "S1")
     add("saw", "plywood", "trim the panel to 914.4 square", 1, 30, "S1")
     # layout
     for stem, q in (("descent_arm", 3), ("descent_post", 3), ("loadcell_seat", 3), ("loadcell_carrier", 3), ("anchor_block", 3), ("top_guide", 3), ("cleat_block", 3), ("roller_carrier", 3)):

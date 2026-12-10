@@ -41,7 +41,7 @@ Every operation with minutes. All minutes are ASSUMED working rates (stated once
 |  | saw | floor strip | 60 x 2 strips 952 and 644 | 2 | 5 | 10 | S1 |
 |  | saw | link_pipe | cut 722, deburr the bore | 6 | 4 | 24 | S1 |
 |  | saw | tower rods | M8 rod cut 300, file the ends | 6 | 4 | 24 | S1 |
-|  | saw | jackscrew | cut Tr14x3 bar to 836.72 | 3 | 10 | 30 | S1 |
+|  | saw | jackscrew | cut Tr14x3 bar to 841.72 | 3 | 10 | 30 | S1 |
 |  | saw | plywood | trim the panel to 914.4 square | 1 | 30 | 30 | S1 |
 |  | layout | descent_arm | scribe and punch from the hole table | 1 | 25 | 25 | S2 |
 |  | layout | descent_post | scribe and punch from the hole table | 1 | 25 | 25 | S2 |
@@ -142,9 +142,9 @@ Every operation with minutes. All minutes are ASSUMED working rates (stated once
 | saw | 7.12 |
 | tap | 3.90 |
 | grand total | 110.40 |
-| printer machine hours (separate, not in the grand total) | 297.7 |
+| printer machine hours (separate, not in the grand total) | 297.6 |
 
-Sean's hands: 110.4 h. Printer: 297.7 h planned (242.2 h with one collet size).
+Sean's hands: 110.4 h. Printer: 297.6 h planned (242.1 h with one collet size).
 
 Three longest hand jobs (by part, all processes): anchor_block 7.4 h; drill_ring 6.9 h; descent_arm 6.2 h.
 

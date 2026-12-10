@@ -27,8 +27,9 @@ def dims(p):
     return {"D": D, "R": R, "hw": hw, "s0": R - hw, "s1": R + hw, "sk": sk, "sw": sw, "zc": ztop, "zb": ztop - sk, "zt": g("top_guide.stop_face_z") + D,
             "head": g("tower.head"), "wing": g("tower.wing"), "ins": g("tower.insert_hole"), "cap": g("tower.cap_bolts"), "rod": g("tower.rod"),
             "lap": g("frame_upper.tie_lap"), "ring_t": g("frame_upper.tie_ring_thickness"), "pitch": g("guide.rail_bolt_pitch"), "end": g("guide.rail_bolt_end"),
-            "rail_z0": g("guide.rail_z")[0] + D, "rails_t": (g("guide.lift_rail_t"), g("guide.stab_rail_t")), "n": 20, "skb": g("tower.skirt_bolts"),
-            "rail_top": g("guide.rail_z")[1] + D}
+            "rail_z0": g("guide.rail_z")[0] + D, "lift_z0": g("guide.lift_rail_z")[0] + D,       # per rail (Step 8.75 S-4, DN 63 (o))
+            "rails_t": (g("guide.lift_rail_t"), g("guide.stab_rail_t")), "n": 20, "skb": g("tower.skirt_bolts"),
+            "rail_top": max(g("guide.rail_z")[1], g("guide.lift_rail_z")[1]) + D}
 
 
 def build_tower(p, x):
@@ -59,9 +60,9 @@ def build_tower(p, x):
     for t in (-_TC.ROD_T, _TC.ROD_T):                                                             # two M8 tie-down rods in the outboard cell bores of the column
         tools.append(C.zcyl(_TC.ROD_S, t, d["rod"][1] / 2, zc - 1, zt + 1))                       # rod bore D9
         tools.append(C.zcyl(_TC.ROD_S, t, 16.0 / 2, zt - 10.0, zt + 1))                            # nut and washer pocket in the stop face, open above (s 326 is outboard of the cap)
-    for t in d["rails_t"]:                                                                          # rail inserts above the column top
+    for t, rz0 in zip(d["rails_t"], (d["lift_z0"], d["rail_z0"])):                                  # rail inserts above the column top: lift rail, then stabilizer rail
         for k in range(d["n"]):
-            z = d["rail_z0"] + d["end"] + k * d["pitch"]
+            z = rz0 + d["end"] + k * d["pitch"]
             if z > zc:
                 tools.append(C.scyl(s0 - 1, s0 + INSERT_DEPTH, t, z, d["ins"] / 2))
     for s in CAP_S:
@@ -84,7 +85,7 @@ def export(p=None):
         "features": ["upright, skirt bottom z_S %.2f to the stop face %.2f = %.2f tall" % (d["zb"], d["zt"], d["zt"] - d["zb"]),
                      "U skirt 18.5 deep, walls 14, open inboard; 2 x M6 through the outer wall into T-nuts in the outboard slots",
                      "body 60 x 60, inboard face flush with the column face; %d x D%.1f M4 heat-set inserts for the two rails above the column top" % (
-                         sum(1 for k in range(d['n']) if d['rail_z0'] + d['end'] + k * d['pitch'] > d['zc']) * 2, d["ins"]),
+                         sum(1 for rz0 in (d['lift_z0'], d['rail_z0']) for k in range(d['n']) if rz0 + d['end'] + k * d['pitch'] > d['zc']), d["ins"]),
                      "head to s %.0f for the guide cap, 4 x D%.1f M6 inserts; two M8 tie-down rod bores D%.1f at s 326, t +-15 (the column outboard cell bores, M8 tapped 20 deep) to nut pockets D16 x 10 in the stop face" % (
                          d["head"][0], d["cap"][2], d["rod"][1]),
                      "tie-ring wings |t| 44 to 80, top half relieved over 30 for the arc tongues, one M5 insert per wing"]})

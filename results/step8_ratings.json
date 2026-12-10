@@ -177,5 +177,22 @@
    "pullout_N_m": 0.42
   },
   "closes": "DN 62 (d), liftload.capture_mu"
+ },
+ "jackscrew_bar_buckling": {
+  "load": 402.61,
+  "capacity": 3657.1,
+  "unit": "N",
+  "sf": 9.084,
+  "basis": "DERIVED: Euler Pcr = pi^2 E I / (K L)^2 with E 210000 MPa (ASSUMED steel), I 596.7 mm4 (d3 10.5 DECLARED, DIN 103 Tr14x3), K 0.7 (fixed-pinned, ASSUMED), L 830.72 = jackscrew.length (bar 841.72); load liftload.f_stall_up 402.61 N; SF 9.08 against rating.sf_min 2.0; against jackscrew.buckling_sf 3: holds",
+  "closes": "DN 63 (o), plan R-16"
+ },
+ "jackscrew_bar_critical_speed": {
+  "load": 450,
+  "capacity": 2317.3,
+  "unit": "rpm",
+  "sf": 5.15,
+  "basis": "DERIVED: critical speed n = (lambda^2 / L^2) sqrt(E I / (rho A)) 60 / 2 pi with lambda 3.9266 (fixed-pinned), L 830.72, E 210000 MPa, rho 7850 kg/m3 (ASSUMED), d3 10.5: critical 2897 rpm; capacity = 0.8 x critical (ASSUMED working ratio); load = liftmotor.rapid_rpm_max 450 rpm (unloaded rapid; the loaded capture lift runs at 150 rpm, ratio 15.4)",
+  "critical_rpm": 2896.7,
+  "closes": "DN 63 (o), plan R-16"
  }
 }

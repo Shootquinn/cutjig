@@ -22,7 +22,7 @@ def main():
     d = LS.dims(p)
     q = d["q"]
     rj = d["rj"]
-    z_end = q["screw_end_a"]["bbox"][2]
+    z_end = q["screw_end_a"]["bbox"][2] + d["adz"]            # anchor stack guide.capture_margin lower than Quinn's drawing (Step 8.75 S-4, DN 63 (o))
     zt = z_end + d["bar"]
     an0, an1 = d["an_z"]
     gz0 = q["guide_a"]["bbox"][2] + d["pdz"]

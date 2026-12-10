@@ -3,7 +3,7 @@
  "make": "bought HGR15, uncut 1200, two per column (ruling 4)",
  "material": "steel",
  "features": [
-  "HGR15 drawn as its 15 x 15 envelope, 1200 uncut, z_S 665.55 to 1865.55",
+  "HGR15 drawn as its 15 x 15 envelope, 1200 uncut, stabilizer z_S 665.55 to 1865.55, lift z_S 670.55 to 1870.55",
   "20 catalogue holes D4.5 through, counterbore D7.5 x 5.3, pitch 60, end 20",
   "lift rail t -15, stabilizer rail t +15 (the two inboard slot lines); M4 x 16 into drop-in T-nuts, tower inserts above the column top"
  ],
@@ -18,10 +18,10 @@
    "bbox": [
     -239.603,
     139.495,
-    665.55,
+    670.55,
     -219.113,
     159.986,
-    1865.55
+    1870.55
    ]
   },
   {
@@ -32,10 +32,10 @@
    "bbox": [
     234.113,
     113.514,
-    665.55,
+    670.55,
     254.603,
     134.005,
-    1865.55
+    1870.55
    ]
   },
   {
@@ -46,10 +46,10 @@
    "bbox": [
     -22.5,
     -281.0,
-    665.55,
+    670.55,
     -7.5,
     -266.0,
-    1865.55
+    1870.55
    ]
   },
   {
