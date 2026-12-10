@@ -6,7 +6,7 @@ Pure python on JSON; pytest never launches FreeCAD. Inputs: parts_cache/step8/*.
 Rows (every message starts "part <id>" or "control <id>")
 FP-1 parts_cache/step8/<part>.FCStd exists                                          (per part design)
 FP-2 every JSON instance id has an object with that Label                           (per part design)
-FP-3 object is a PartDesign::Body or an App::Link to one; Part::Feature only in ALLOW_FEATURE   (per instance)
+FP-3 object is a PartDesign::Body or an App::Link to one; a proxy part (PROXY_PARTS) must be a Part::Feature   (per instance)
 FP-4 a Body (or the linked Body) has at least one feature and a Tip                 (per instance)
 FP-5 volume within 0.1 % of the JSON volume_mm3                                      (per instance)
 FP-6 each bbox value within 0.1 % of the JSON extent on its axis plus 0.01 mm       (per instance)
@@ -42,7 +42,17 @@ REL_TOL = 1e-3          # 0.1 %
 BBOX_ABS = 0.01         # mm
 XOR_TOL = 1e-5          # FP-9: (|STEP minus FCStd| + |FCStd minus STEP|) / |STEP|
 POS_TOL = 1e-3          # FP-9: centre of mass and bbox minimum, mm
-ALLOW_FEATURE = ("fastener_heads", "fastener_heads_mov", "motor_keepout")
+# Proxy rule (Step 8.75 B7, supplements/llm_plm_cad.md 2.5 case 1, manager table B7): the two fastener-head parts are frozen proxy solids, stored as one
+# Part::Feature per instance and no PartDesign::Body. Rows that read a Body (FP-4 feature tree and Tip, FP-10 feature direction, FP-11 sketch DoF,
+# FP-12 revolution axis) have nothing to read there and are skipped by rule for a proxy part. Rows that read the shape (FP-1, 2, 5, 6, 7, 9) apply in full,
+# FP-3 requires Part::Feature, and a head missing from the FCStd fails FP-2. is_proxy() also accepts the control parts named ctrl_proxy_*.
+PROXY_PARTS = ("fastener_heads", "fastener_heads_mov")
+ALLOW_FEATURE = PROXY_PARTS
+BODY_ROWS_SKIPPED_FOR_PROXY = ("FP-4", "FP-10", "FP-11", "FP-12")
+
+
+def is_proxy(pid):
+    return pid in PROXY_PARTS or pid.startswith("ctrl_proxy")
 BODY, LINK, FEAT = "PartDesign::Body", "App::Link", "Part::Feature"
 
 
@@ -93,6 +103,8 @@ def fp3(pid, iid, probe):
     if r is None:
         return [f"part {pid}/{iid}: FP-3 object ABSENT"]
     t = r["type"]
+    if is_proxy(pid):
+        return [] if t == FEAT else [f"part {pid}/{iid}: FP-3 proxy part must be a Part::Feature compound (no Body), found {t}"]
     if t == BODY:
         return []
     if t == LINK:
@@ -103,6 +115,8 @@ def fp3(pid, iid, probe):
 
 
 def fp4(pid, iid, probe):
+    if is_proxy(pid):
+        return []                      # skipped by the proxy rule (module header)
     r = inst(probe, pid, iid)
     if r is None:
         return [f"part {pid}/{iid}: FP-4 object ABSENT"]
@@ -191,6 +205,8 @@ def fp9(pid, iid, probe):
 
 
 def fp10(pid, iid, probe):
+    if is_proxy(pid):
+        return []                      # skipped by the proxy rule (module header)
     r = inst(probe, pid, iid)
     if r is None:
         return [f"part {pid}/{iid}: FP-10 object ABSENT"]
@@ -216,6 +232,8 @@ def fp10(pid, iid, probe):
 
 
 def fp11(pid, iid, probe):
+    if is_proxy(pid):
+        return []                      # skipped by the proxy rule (module header)
     r = inst(probe, pid, iid)
     if r is None:
         return [f"part {pid}/{iid}: FP-11 object ABSENT"]
@@ -229,6 +247,8 @@ NAMED_AXES = ("V_Axis", "H_Axis", "N_Axis")
 
 
 def fp12(pid, iid, probe):
+    if is_proxy(pid):
+        return []                      # skipped by the proxy rule (module header)
     r = inst(probe, pid, iid)
     if r is None:
         return [f"part {pid}/{iid}: FP-12 object ABSENT"]
@@ -403,6 +423,44 @@ def test_control_allowlist_accepts_part_feature():
         cp = json.loads(json.dumps(CP))
         cp["parts"][name] = cp["parts"]["ctrl_type"]
         assert fp3(name, "c_type", cp) == [], name
+
+
+@H.label("invariant", 4)
+def test_control_proxy_zero_passes_rows_that_apply_and_skips_body_rows():
+    """Zero control: a proxy FCStd with every head present (Part::Feature, no Body) passes FP-1 to FP-7 and the skipped rows return nothing."""
+    need_ctrl()
+    ids = [r["id"] for r in crec("ctrl_proxy_zero")]
+    errs = fp1("ctrl_proxy_zero", CP) + fp2("ctrl_proxy_zero", ids, CP)
+    for r in crec("ctrl_proxy_zero"):
+        errs += all_rows("ctrl_proxy_zero", r, CP) + fp4("ctrl_proxy_zero", r["id"], CP) + fp10("ctrl_proxy_zero", r["id"], CP)             + fp11("ctrl_proxy_zero", r["id"], CP) + fp12("ctrl_proxy_zero", r["id"], CP)
+    assert errs == [] and len(ids) == 3
+
+
+@H.label("invariant", 4)
+def test_control_proxy_missing_head_fires_FP2():
+    """Known-bad control: the proxy FCStd lacks one head the JSON lists; FP-2 names it. The present heads still pass."""
+    need_ctrl()
+    recs = crec("ctrl_proxy_missing")
+    errs = fp2("ctrl_proxy_missing", [r["id"] for r in recs], CP)
+    assert len(errs) == 1 and "no object with Label 'h_3'" in errs[0], errs
+    for r in recs[:3]:
+        assert all_rows("ctrl_proxy_missing", r, CP) == [], r["id"]
+
+
+@H.label("invariant", 4)
+def test_control_proxy_rule_skips_body_rows_only_for_proxy_parts():
+    """The skip is by part, not by row content: a Body record with no feature data fires FP-4/FP-11 for a normal part and returns nothing for a proxy part;
+    a proxy part that is a Body fires FP-3."""
+    rec_body = {"type": BODY, "found": True, "n_features": 0, "tip": None, "sketches": [{"name": "S", "dof": 2, "geometry": 1, "constraints": 0}],
+                "features": [{"type": "PartDesign::Pad", "name": "P", "reversed": True, "midplane": False, "half_space_ok": True, "dv_sign_ok": True,
+                              "effective_dir": [0, 0, 1], "nominal_dir": [0, 0, 1]}]}
+    probe = {"sentinel": SENTINEL, "parts": {pid: {"exists": True, "instances": {"i": rec_body}} for pid in ("plain", "fastener_heads", "ctrl_proxy_x")}}
+    for row in (fp4, fp10, fp11):
+        assert row("plain", "i", probe) != [], row.__name__
+        for pid in ("fastener_heads", "ctrl_proxy_x"):
+            assert row(pid, "i", probe) == [], (row.__name__, pid)
+    assert fp3("fastener_heads", "i", probe) and "Part::Feature compound" in fp3("fastener_heads", "i", probe)[0]
+    assert set(PROXY_PARTS) == {"fastener_heads", "fastener_heads_mov"} and len(BODY_ROWS_SKIPPED_FOR_PROXY) == 4
 
 
 KNOWN_BAD = [

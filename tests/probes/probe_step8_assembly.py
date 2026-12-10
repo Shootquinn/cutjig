@@ -54,7 +54,7 @@ def main():
                     r = data["links"][o.Name]
                     r["placement"][n] = rows(o.Placement)
                     sh_o = Part.getShape(o)
-                    bb = sh_o.BoundBox
+                    bb = sh_o.optimalBoundingBox(False, False)      # tight box: the plain BoundBox of a BSpline (thread) face includes its control points (wingnut +4.2 mm)
                     r["bbox"][n] = [bb.XMin, bb.YMin, bb.ZMin, bb.XMax, bb.YMax, bb.ZMax]
                     if n == "start":
                         ob = sh_o.optimalBoundingBox(False, False)

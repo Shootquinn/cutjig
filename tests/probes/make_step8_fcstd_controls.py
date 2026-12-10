@@ -277,6 +277,18 @@ def main():
     ln = doc.addObject("App::Link", "Lnk"); ln.LinkedObject = b.Group[-1] if False else doc.addObject("Part::Feature", "Raw2"); ln.Label = "c_badlink"
     ln.LinkedObject.Shape = Part.makeBox(10, 10, 10); doc.recompute()
     emit("ctrl_badlink", doc, [rec("c_badlink")])                                                              # Link to a Part::Feature
+    for nm, n_obj in (("ctrl_proxy_zero", 3), ("ctrl_proxy_missing", 3)):                                    # proxy parts: Part::Feature per head, no Body
+        doc = App.newDocument(nm)
+        heads = []
+        for k in range(n_obj):
+            o = doc.addObject("Part::Feature", f"H{k}")
+            o.Shape = Part.makeBox(10, 10, 10, App.Vector(20 * k, 0, 0))
+            o.Label = f"h_{k}"
+            heads.append(rec(f"h_{k}", bbox=[20 * k, 0, 0, 20 * k + 10, 10, 10]))
+        doc.recompute()
+        if nm == "ctrl_proxy_missing":
+            heads.append(rec("h_3", bbox=[60, 0, 0, 70, 10, 10]))                                              # JSON lists a fourth head the FCStd lacks (FP-2)
+        emit(nm, doc, heads)
     (D / "ctrl_nofile.json").write_text(json.dumps({"part": "ctrl_nofile", "instances": [rec("c_none")]}), encoding="utf-8")  # no FCStd (FP-1)
     exec(compile((ROOT / "tests" / "probes" / "probe_step8_fcstd.py").read_text(encoding="utf-8"), "probe_step8_fcstd.py", "exec"), {"__name__": "probe"})
 

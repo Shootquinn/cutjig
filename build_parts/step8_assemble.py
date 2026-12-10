@@ -49,7 +49,7 @@ SENTINEL = "STEP8_ASM_OK"
 ALLOW_MISSING = os.environ.get("STEP8_ASM_ALLOW_MISSING") == "1" or "--allow-missing" in sys.argv
 REBUILD = os.environ.get("STEP8_ASM_REBUILD") == "1"
 TOL_MM, TOL_DEG, TOL_VOL, TOL_BBOX = 0.01, 0.01, 1e-5, 0.01     # ASSUMED (no params key); C-11 pins 0.01 mm and 0.01 deg
-PROXIES = ("fastener_heads", "fastener_heads_mov", "motor_keepout")
+PROXIES = ("fastener_heads", "fastener_heads_mov")      # Part::Feature compounds (no Body); motor_keepout is a Body since B3b
 SHEET = "Poses"
 
 

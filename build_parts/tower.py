@@ -1,5 +1,5 @@
-"""Step 8.6.3 tower (Design Note 63 (a), (e)): printed CF-PC socket and tower on each column top, 300.0 tall from the skirt bottom to the stop face (skirt 18.5 +
-body 281.50, printed.envelope_max). U skirt on the column (side and outer walls, open inboard), body 60 x 60 with the inboard face flush with the column face so the
+"""Step 8.6.3 tower (Design Note 63 (a), (e)): printed CF-PC socket and tower on each column top, 299.0 tall from the skirt bottom to the stop face (skirt 17.5 +
+body 281.50, tower.height_total, under printed.envelope_max 300). U skirt on the column (side and outer walls, open inboard), body 60 x 60 with the inboard face flush with the column face so the
 rails run on, head extending inboard to s 240 for the guide cap, ring-level wings for the tie arcs, two M8 tie-down rod bores (cell bores s 326, t +-15), 8 rail inserts, 4 cap inserts.
 Column frame (step8col), z_S. Run through step8_build.py (STEP8_PARTS=tower)."""
 import os
@@ -28,7 +28,7 @@ def dims(p):
             "head": g("tower.head"), "wing": g("tower.wing"), "ins": g("tower.insert_hole"), "cap": g("tower.cap_bolts"), "rod": g("tower.rod"),
             "lap": g("frame_upper.tie_lap"), "ring_t": g("frame_upper.tie_ring_thickness"), "pitch": g("guide.rail_bolt_pitch"), "end": g("guide.rail_bolt_end"),
             "rail_z0": g("guide.rail_z")[0] + D, "lift_z0": g("guide.lift_rail_z")[0] + D,       # per rail (Step 8.75 S-4, DN 63 (o))
-            "rails_t": (g("guide.lift_rail_t"), g("guide.stab_rail_t")), "n": 20, "skb": g("tower.skirt_bolts"),
+            "rails_t": (g("guide.lift_rail_t"), g("guide.stab_rail_t")), "n": 20, "skb": g("tower.skirt_bolts"), "lapins": g("tower.lap_insert_hole"),
             "rail_top": max(g("guide.rail_z")[1], g("guide.lift_rail_z")[1]) + D}
 
 
@@ -71,7 +71,7 @@ def build_tower(p, x):
     for t in (-CAP_T, CAP_T):                                                                       # T-nut bolts through the outer wall
         tools.append(C.scyl(s1 - 1, s1 + d["sw"] + 1, t, zb + d["sk"] / 2.0, d["skb"][1] / 2))
     for sg in (-1, 1):                                                                              # lap inserts in the wing tongues
-        tools.append(C.zcyl(sm, sg * (w0 + (w1 - w0 - tl) + tl / 2.0), d["lap"][2] * 0 + 6.4 / 2, zc - tt - 8.0, zc - tt + 1))
+        tools.append(C.zcyl(sm, sg * (w0 + (w1 - w0 - tl) + tl / 2.0), d["lapins"] / 2, zc - tt - 8.0, zc - tt + 1))
     return C.solid(C.place(C.cut(sol, tools), x))
 
 
@@ -83,7 +83,7 @@ def export(p=None):
         "module": "build_parts/tower.py", "make": "printed CF-PC, one per column (DN 63 (a), (e))", "material": "printed",
         "print_placement": {i: [] for i, _ in ins},
         "features": ["upright, skirt bottom z_S %.2f to the stop face %.2f = %.2f tall" % (d["zb"], d["zt"], d["zt"] - d["zb"]),
-                     "U skirt 18.5 deep, walls 14, open inboard; 2 x M6 through the outer wall into T-nuts in the outboard slots",
+                     "U skirt %.1f deep, walls %.1f, open inboard; 2 x M6 through the outer wall into T-nuts in the outboard slots" % (d["sk"], d["sw"]),
                      "body 60 x 60, inboard face flush with the column face; %d x D%.1f M4 heat-set inserts for the two rails above the column top" % (
                          sum(1 for rz0 in (d['lift_z0'], d['rail_z0']) for k in range(d['n']) if rz0 + d['end'] + k * d['pitch'] > d['zc']), d["ins"]),
                      "head to s %.0f for the guide cap, 4 x D%.1f M6 inserts; two M8 tie-down rod bores D%.1f at s 326, t +-15 (the column outboard cell bores, M8 tapped 20 deep) to nut pockets D16 x 10 in the stop face" % (

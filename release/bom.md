@@ -10,7 +10,7 @@ Counts: built parts from parts_cache/step8 (MEASURED); fasteners counted from th
 | anchor_cover | anchor_block | machined | 3 | 6061 flat 50 x 8 | cover 56 x 42 x 7, blank cut 59 long |
 | bottom_bracket | bottom_bracket | printed | 3 | CF-PC (Prusament PC Blend Carbon Fiber) | 11.1 h planned |
 | cleat_block | cleat_block | sawn-drilled | 3 | S235 flat 110 x 35 | cut 42 long from the bar, mill to 110 x 42 x 32.5; keeper hole and pocket 20.2 x 17.5 |
-| collet | collet | printed | 7 | CF-PC (Prusament PC Blend Carbon Fiber) | 64.7 h planned |
+| collet | collet | printed | 7 | CF-PC (Prusament PC Blend Carbon Fiber) | 64.1 h planned |
 | column | column | whole-8020 | 3 | 30-6060 on hand, 1540 whole | no cut (ruling 17) |
 | descent_arm | descent_arm | machined | 3 | S235 flat 70 x 20 | PLATE 20 only (DN 63 (l)): blank = outline envelope 156 x 66 x 20 plus saw kerf; mill the outline and the tongue; 3 D6.6 holes (keeper, 2 post bolts); the post is a separate part |
 | descent_pad | descent_pad | sawn-drilled | 3 | S235 flat 40 x 12 | 40 x 15 x 12; 2 x D6.6 with D11 x 6.5 counterbore |

@@ -1,6 +1,6 @@
 ## Report assumptions list
 
-Counts: DECLARED 140, ASSUMED 397, VERIFIED 39, DERIVED 207, total 783
+Counts: DECLARED 141, ASSUMED 398, VERIFIED 39, DERIVED 207, total 785
 
 | Key | Label | Source |
 |---|---|---|
@@ -15,7 +15,7 @@ Counts: DECLARED 140, ASSUMED 397, VERIFIED 39, DERIVED 207, total 783
 | `core.top_chamfer` | DECLARED | core stand-in chamfer, 3.0 x 45 deg on the top end only; bottom end square; Rule P mark of the stand-in (research/quinn/cr_scratch/step7_loftsman_definition.md L2) |
 | `core.density` | ASSUMED | Design Notes 12 assumption; Mines density not stated |
 | `upper.travel_max` | DECLARED | capture = start - capture_end [Step 8.3 promotion, Design Note 58]; status DECLARED: human gate 3g ruling 3 (capture max 500), test_P2 REGISTER_STATUS |
-| `upper.metal_stop` | DECLARED | R2-16a (W 63.67 kg, research/sean/cr_scratch/step2_lift_decision.md 6.2); gate B5 (stop owner); pad, post and arm rating written back at Step 8.6 [Step 8.3, Design Note 58] |
+| `upper.metal_stop` | DECLARED | R2-16a (W 63.67 kg, research/sean/cr_scratch/step2_lift_decision.md 6.2); gate B5 (stop owner); pad, post and arm rating written back at Step 8.6 [Step 8.3, Design Note 58] [Step 8.75 S-5, Design Note 63 (n)] |
 | `upper.park_lock` | DECLARED | R2-16b; Design Note 55 (7); R2-11 RETIRED [Step 8.3, Design Note 58] |
 | `upper.manual_raise` | ASSUMED | VOID 2026-12-07 (R2-16n manual raise RETIRE; no hoist line on the jig (R2-15e); ICD_FIELDS entry waits on N8/N9): U15 (research/quinn/cr_scratch/step2_system_concept.md); 80 N is an assumption |
 | `upper.raise_fuse` | ASSUMED | VOID 2026-12-07 (shear link in the manual-raise hoist line (U15) retires with it, R2-16n; ICD_FIELDS entry waits on N8/N9): U15: shear link in the hoist line = 147 N carriage weight + 150 N jam force; jam force on the core at most 150 N below the 204 N of H2 (research/quinn/cr_scratch/step2_system_concept.md) |
@@ -41,6 +41,7 @@ Counts: DECLARED 140, ASSUMED 397, VERIFIED 39, DERIVED 207, total 783
 | `collet.slit_width_seed` | ASSUMED | Echo registry seed w_s about 1.5 mm; confirmed in research/quinn/cr_scratch/step2_system_concept.md decision 7 |
 | `collet.min_slit_clamped` | ASSUMED | Echo registry seed |
 | `collet.min_wall` | ASSUMED | design rule: minimum collet wall at the cone top, checked by C6 and C9 (formerly print.min_wall); not a printer value |
+| `collet.top_wall_floor` | DECLARED | Sean 2026-12-09, DN 63 (p) |
 | `collet.web_strain_allow` | ASSUMED | Register row (design assumption, not a material property) |
 | `collet.core_seat_height` | ASSUMED | Topologist W-2: relief hole bottom z 3.0 clears the ledge top by 0.5 (no OCC tangency); ledge shear 0.30 MPa at 204 N (research/quinn/cr_scratch/step3_geometry_crossreview.md) |
 | `collet.core_seat_width` | ASSUMED | Designer 8.5 gate 3(a): SF 4.54 at 10 MPa; holds SF 2 down to 4.41 MPa (core compressive strength not on file); bearing land 3.25 on the governing core d 90 - 1.5; ledge ID 82.0 at d 90 stays 1.0 radial over the 80 floor hole; was 3 (core weight seat width, leaves the bore open; Designer name core_stop_width, renamed) [Step 8.5 production, Design Note 60] |
@@ -149,7 +150,7 @@ Counts: DECLARED 140, ASSUMED 397, VERIFIED 39, DERIVED 207, total 783
 | `nut.release_head_length` | ASSUMED | NT8 release arrowhead length, tangential; shaft length follows from nut.release_dead_turn_deg (Orchestrator ruling, Step 6 fix pass item 3) |
 | `nut.print_orientation` | ASSUMED | 8.4 working value (work order 1.4) [Step 8.5 write-back, Design Note 60] |
 | `register.g_reg` | ASSUMED | radial register fit, holder in receiver bore; the Step 8 coupon settles it (research/quinn/cr_scratch/step2_system_concept.md tolerance budget) |
-| `collar.od` | ASSUMED | research/quinn/cr_scratch/step2_loftsman_crossreview_reply.md section 4 |
+| `collar.od` | ASSUMED | research/quinn/cr_scratch/step2_loftsman_crossreview_reply.md section 4; was 152.4: nut.plate_hole_dia 164.9976 + 2 x 8.16 (the Step 7 radial overlap 76.2 - 68.04), collar area on the plate 4,439 mm2 against 3,698 [Step 8.75 D-1, Design Note 63 (m)] |
 | `collar.hole_dia` | DECLARED | clearance hole through the collar ring over each holder insert bore (M6 clearance, equal to bracket.hole_dia); opens the Dia 5 insert bores so the ring forms no void shell (research/quinn/cr_scratch/step7_loftsman_definition.md Revision 1; step7_topologist_crossreview.md E1) |
 | `washer.type` | ASSUMED | key renamed from washer.material (gate B2 printer-key filter bans the name material); always fitted, adopted design response (research/quinn/cr_scratch/step2_system_concept.md decision 4) |
 | `washer.id` | ASSUMED | 136.8 + 2 dr; L 112 set, one atomic write: derived() now returns dr 0 and dL 0 (chain.H = collet.cone_length 112, slit_length + 7 = collet.length 112); every value below equals the former Step 7 value plus the growth derived() added (dr 14.4588 radial, dL 80 axial) [Step 8.6.1 close, Design Note 63] |
@@ -250,9 +251,9 @@ Counts: DECLARED 140, ASSUMED 397, VERIFIED 39, DERIVED 207, total 783
 | `witness.scale_pitch` | ASSUMED | graduation pitch on the witness scale |
 | `witness.wrong_collet_band_low` | ASSUMED | gap band below the zone (flange on the rim): wrong collet |
 | `witness.wrong_collet_band_high` | ASSUMED | gap band above the zone up to the release gap holder.stroke_gap_R: wrong collet |
-| `access.key_sector_deg` | ASSUMED | hand access sector (research/quinn/cr_scratch/step3_designer_params.md S2-6) |
-| `access.key_arm_length` | ASSUMED | arm reach (research/quinn/cr_scratch/step3_designer_params.md S2-6) |
-| `access.head_clear_radius` | ASSUMED | bolt head clearance radius (research/quinn/cr_scratch/step3_designer_params.md S2-6) |
+| `access.key_sector_deg` | ASSUMED | hand access sector (research/quinn/cr_scratch/step3_designer_params.md S2-6); kept by Sean, value unchanged [Step 8.75, Design Note 63 (p)] |
+| `access.key_arm_length` | ASSUMED | arm reach (research/quinn/cr_scratch/step3_designer_params.md S2-6); kept by Sean, value unchanged [Step 8.75, Design Note 63 (p)] |
+| `access.head_clear_radius` | ASSUMED | bolt head clearance radius (research/quinn/cr_scratch/step3_designer_params.md S2-6); kept by Sean, value unchanged [Step 8.75, Design Note 63 (p)] |
 | `bracket.holes_purchased` | ASSUMED | purchased bracket hole positions along the leg (research/quinn/cr_scratch/step6_loftsman_definition.md section 4) |
 | `bracket.slots_printed` | ASSUMED | printed bracket slot centres along the leg (research/quinn/cr_scratch/step6_loftsman_definition.md section 4) |
 | `bracket.slot_lengths_printed` | ASSUMED | printed bracket slot overall lengths at slots_printed; hardware.printed_bracket_slot_width is the width (research/quinn/cr_scratch/step6_loftsman_definition.md section 4) |
@@ -426,7 +427,7 @@ Counts: DECLARED 140, ASSUMED 397, VERIFIED 39, DERIVED 207, total 783
 | `guide.stab_rail_t` | DECLARED | tangential offset of the stabilizer rail on the inboard face, slot line; clears the load-cell seat by 28.0 in t (layout section 7.1) [Step 8.6.1 close, Design Note 63] |
 | `guide.stab_stand_offset` | ASSUMED | stabilizer carriage centre above the stabilizer ring top; window 40.7 to 280 (print limit, g_min); bracket 230.7 tall (layout section 7.2) [Step 8.6.1 close, Design Note 63] |
 | `guide.carriage_length` | ASSUMED | carriage class HGH15CA (catalogue class), Designer pick, Designer 1.5 (b) sign-off (research/sean/cr_scratch/step1.5_designer_spec_signoff.md) ruling on item 4 (catalogue class) [Step 8.6.4: moved from the frozen overlay docs/sketches/proposed_params.yaml, checked against the 12.4 layout] |
-| `jackscrew.length` | DECLARED | 900 - 79.44: jackscrew.top_guide_z held at 1868.66; drawn bar (screw_end bottom to guide top) 836.72, was 911.00; gate 3g ruling 3 (human, 2026-12-07): capture max 500; anchor / lift motor / coupling / load-cell stack moved up 79.44 (research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) Travel (R2)) [Step 8.3 promotion, Design Note 58] [Step 8.6.4, Design Note 63 (h)] |
+| `jackscrew.length` | DECLARED | 900 - 79.44 + 5.00 (anchor 5 lower): jackscrew.top_guide_z held at 1868.66; drawn bar (screw_end bottom to guide top) 841.72, was 911.00; gate 3g ruling 3 (human, 2026-12-07): capture max 500; anchor / lift motor / coupling / load-cell stack moved up 79.44 (research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) Travel (R2)) [Step 8.3 promotion, Design Note 58] [Step 8.6.4, Design Note 63 (h)] [Step 8.75 S-4, Design Note 63 (o)] |
 | `jackscrew.placement` | DECLARED | R2-5: screw, nut housing, stop sleeve, guide and its bracket, anchor and its bracket, lift motor, coupling and load cell inboard of the rails; the rails run above and below the lift stack (research/quinn/cr_scratch/step12.4_engineer_layout.md (The Engineer, 3a, research/quinn/cr_scratch/step12.4_layout/r2_layout.py) section 3) [Step 8.3 promotion, Design Note 58] |
 | `jackscrew.lube_rule` | DECLARED | Dold Mechatronik datasheet 'Trapezoidal screws and thread nuts', Version 2023_04_17, https://www.dold-mechatronik.de/documents/Datasheets/Trapezoidal-screws/Datasheet-trapezoidal-screws-and-thread-nuts.pdf page 7 ('KP2K-30-type grease in accordance with DIN 51502'; 'lubricated every 500 cycles'; clean and regrease when dirty, yearly in normal conditions). Holds liftload.capture_mu 0.15; for The Systems Engineer: ASSEMBLY note list item (8.7 maintenance) [Step 8.6 write-back, Design Note 61] |
 | `jackscrew.nut_model` | DECLARED | Dold Mechatronik datasheet 'Trapezoidal screws and thread nuts', Version 2023_04_17, https://www.dold-mechatronik.de/documents/Datasheets/Trapezoidal-screws/Datasheet-trapezoidal-screws-and-thread-nuts.pdf pages 28 to 29 [Step 8.6 write-back, Design Note 61] |
@@ -533,10 +534,11 @@ Counts: DECLARED 140, ASSUMED 397, VERIFIED 39, DERIVED 207, total 783
 | `liftsync.lever_free_gap` | ASSUMED | lever tip 1.16 above the top-bracket washer-plate top at park (z_S 1885.55), set at fit-up in the 10 slots (Loftsman F4, O2; was on the nut-housing top) [Step 8.6 write-back, Design Note 61] |
 | `liftsync.lever_tip_t_max` | ASSUMED | /t/ of the lever tip, column frame: over the washer plate and 7.1 clear of the M5 bracket head (Loftsman F4, O2) [Step 8.6 write-back, Design Note 61] |
 | `tower.section` | DECLARED | printed CF-PC tower on each column top, 60 x 60, inboard face flush with the column inboard face (layout section 8.3) [Step 8.6.1 close, Design Note 63] |
-| `tower.skirt` | ASSUMED | re-seat: skirt depth 18.5 (was 23.66) so tower skirt + body = 300.0 = printed.envelope_max; U socket on the column top, side and outer walls 14, open inboard; 4 x M6 through the side walls into roll-in T-nuts at s 296 / 326, 9.25 below the column top [Step 8.6.3, Design Note 63] [Step 8.6.4, Design Note 63 (h)] |
+| `tower.skirt` | ASSUMED | skirt depth 17.5 (was 18.5, 23.66 before the 8.6.4 re-seat) so tower skirt + body = 281.50 + 17.5 = 299.0, 1.0 under printed.envelope_max 300 [Step 8.75 S-3, Design Note 63 (n)]; U socket on the column top, side and outer walls 14, open inboard; 4 x M6 through the side walls into roll-in T-nuts at s 296 / 326, 9.25 below the column top [Step 8.6.3, Design Note 63] [Step 8.6.4, Design Note 63 (h)] [Step 8.75 S-3, Design Note 63 (n)] |
 | `tower.print_orientation` | ASSUMED | working value, Design Note 63 [Step 8.6.1 close, Design Note 63] |
-| `tower.wing` | ASSUMED | tie-ring wings on each side of the skirt: /t/ 44 to 80 at the ring level z_S 1602.55 to 1621.05, s 281 to 341; the last 30 carry the lap tongue [Step 8.6.3, Design Note 63] [Step 8.6.4, Design Note 63 (h)] |
+| `tower.wing` | ASSUMED | tie-ring wings on each side of the skirt: /t/ 44 to 80 at the ring level z_S 1603.55 to 1621.05 (was 1602.55 at skirt 18.5, [Step 8.75 S-3, Design Note 63 (n)]), s 281 to 341; the last 30 carry the lap tongue [Step 8.6.3, Design Note 63] [Step 8.6.4, Design Note 63 (h)] |
 | `tower.insert_hole` | ASSUMED | M4 heat-set insert bore D5.6 (catalogue class) for the rail bolts in the tower inboard face; 8 per tower: 4 per rail, z_S 1620 to 1865 at 60 pitch [Step 8.6.3, Design Note 63] [Step 8.6.4, Design Note 63 (h)] |
+| `tower.lap_insert_hole` | ASSUMED | M5 heat-set insert bore D6.4 (catalogue class) in the wing tongues for the tie-arc lap bolts; same insert as link.socket_bolts[2] and printed.bracket_insert_hole; tower named as a user of the D6.4 bore in research/quinn/cr_scratch/step12.5_buildability.md (M5 heat-set insert row) [Step 8.75 consolidate: was the literal 6.4 in tower.py and pd_tower.py] |
 | `tower.cap_bolts` | ASSUMED | count, clearance in the guide cap (M6, ISO 273 medium), heat-set insert bore in the tower top (M6, D8.0), at s 296 / 326, t +- 15 [Step 8.6.3, Design Note 63] Cap M6 x 55: 47.16 cap + 8 insert depth, thread 7.8 past the cap (ASSUMED length) [Step 8.6.4 close] |
 | `tower.rod` | ASSUMED | two M8 rods, see below [Step 8.6.3, Design Note 63] Replaced at 8.6.4: TWO M8 rods (4.8) 300 long in the outboard cell bores of the 30-6060 at s 326, t +-15 (M8 tapped 20 deep in the D7.06 cell bore; the section has no centre bore), through the tower to nuts and washers in D16 x 10 pockets in the stop face; tower bores D9.0 [Step 8.6.4 close] |
 | `tower.head` | ASSUMED | tower head: inboard extension to s 240 over the top 30 (z_S 1872.55 to 1902.55, underside chamfer from the face at z 1866) so the guide cap (s <= 281, suite W3) bolts to the tower; ring r 230 gives 10.0 [Step 8.6.3, Design Note 63] [Step 8.6.4, Design Note 63 (h)] |

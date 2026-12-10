@@ -71,7 +71,7 @@ def export(p=None):
     socks = [(f"link_socket_{int(a)}_{e}", build_socket(p, a, e)) for a in d["az"] for e in ("top", "bot")]
     L.export_part("link_socket", socks, {
         "module": "build_parts/link.py", "make": "printed CF-PC double socket, one per position per end (DN 63 (d))", "material": "printed", "moves": True,
-        "print_placement": {i: [] for i, _ in socks},
+        "print_placement": {f"link_socket_{int(a)}_{e}": [[[0, 0, 1], -float(a)]] for a in d["az"] for e in ("top", "bot")},   # rotated back by the position azimuth so the footprint is square to the bed (as top_bracket); bores stay along Z
         "features": ["45 tall, 110 x 50, two D%.2f bores 35 deep (10 floor), 4 x D%.1f M5 heat-set insert holes to the ring face" % (d["bore"], d["bolts"][2]),
                      "M5 cross pin through socket and pipe at fit-up"]})
 

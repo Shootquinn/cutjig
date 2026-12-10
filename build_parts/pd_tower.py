@@ -16,7 +16,6 @@ import step8pd_ext_b5b as ext  # noqa: E402
 import step8lib as L  # noqa: E402
 
 FEATS = {f"tower_{x}": ["Head", "Buttress", "Skirt", "Wings", "WingRelief", "RodBores", "CapInserts", "RailInserts", "RailInsertPattern", "SkirtBolts", "WingInserts"] for x in "abc"}
-LAP_INSERT_D = 6.4          # tower.py literal (lap inserts in the wing tongues), not a params key
 
 
 def main():
@@ -77,8 +76,8 @@ def main():
         pb.hole(b, sk, d["skb"][1], "SkirtBolts", depth=sw + 1.0)
         sk = pb.sketch(b, "WingInsertCentres", "XY", pd.off(0, 0, zc - tt))
         sm = (s0 + s1) / 2.0
-        ext.circles(pb, sk, [(sm, -(t_rel + tl / 2.0)), (sm, t_rel + tl / 2.0)], LAP_INSERT_D, "wi")
-        pb.hole(b, sk, LAP_INSERT_D, "WingInserts", depth=8.0)
+        ext.circles(pb, sk, [(sm, -(t_rel + tl / 2.0)), (sm, t_rel + tl / 2.0)], d["lapins"], "wi")
+        pb.hole(b, sk, d["lapins"], "WingInserts", depth=8.0)
     pb.save()
 
 

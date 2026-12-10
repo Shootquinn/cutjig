@@ -54,7 +54,7 @@ ORIENT = {
     "wingnut": "skirt bottom on the bed",
     "tower": "upright on its base flange, axis along printer Z; guide cap flat",
     "tie_segment": "flat on the bed, 12 thick along Z",
-    "link_socket": "as modelled (identity placement), pipe bores along printer Z",
+    "link_socket": "rotated back by the position azimuth (footprint square to the bed), pipe bores along printer Z",
     "top_bracket": "flange face on the bed, column radial s along printer Z (Rz -theta, Ry +90)",
     "bottom_bracket": "flange face on the bed, column radial s along printer Z (Rz -theta, Ry +90); arm and web in the layer plane",
 }

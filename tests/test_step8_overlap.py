@@ -65,7 +65,7 @@ def named_errors(d):
 
 
 def stale_errors(path=OVERLAP):
-    newest = max(p.stat().st_mtime for p in STEPS.glob("*.step"))
+    newest = max(p.stat().st_mtime for p in STEPS.glob("*.step") if p.stem != "jig_assembly")      # the probes read part STEPs; the assembly STEP is written after them
     return [] if path.stat().st_mtime >= newest else [f"{path.name} older than a STEP file in output/step8"]
 
 

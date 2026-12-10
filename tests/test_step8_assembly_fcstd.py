@@ -38,7 +38,7 @@ POSES = ("load", "start", "capture_end", "park", "top_stop")
 POSE_DZ_Q = {"load": 125.0, "start": 0.0, "capture_end": -500.0, "park": 125.0, "top_stop": 130.0}   # Quinn's ring offsets (DECLARED, solids_<pose>.json)
 QUINN_PARK_Z = 947.84                                                                              # Quinn's upper.park_z, z_A (DECLARED, step8lib.QUINN_PARK_Z)
 TOL_MM, TOL_DEG, STEP_VOL_TOL = 0.01, 0.01, 1e-3
-PROXIES = ("fastener_heads", "fastener_heads_mov", "motor_keepout")
+PROXIES = ("fastener_heads", "fastener_heads_mov")      # Part::Feature compounds (no Body); motor_keepout is a Body since B3b
 
 
 def load_meta(path):

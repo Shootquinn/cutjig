@@ -285,11 +285,13 @@ def export(p=None):
     p = p or L.params()
     g = lambda k: L.G(p, k)
     anc = {x: build_anchor(p, x) for x in "abc"}
+    dn = dims(p)
+    za0, za1, zc0, zc1 = dn["an_z"][0], dn["an_z"][1] - 7.0, min(dn["cb_z"]), max(dn["cb_z"])     # block bottom and top (cover 7 above), carrier tap heights
     L.export_part("anchor_block", [(f"anchor_block_{x}", anc[x][0]) for x in "abc"] + [(f"anchor_cover_{x}", anc[x][1]) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "machined 6061", "material": "aluminium",
-        "features": ["block 56 x 42 x 23 (z_S 1123.99 to 1146.99): D26 seat 16 deep for the 7000 back-to-back pair, D20 outer-race shoulder bore, locknut below",
+        "features": ["block 56 x 42 x 23 (z_S %.2f to %.2f): D26 seat 16 deep for the 7000 back-to-back pair, D20 outer-race shoulder bore, locknut below" % (za0, za1),
                      "motor: 4 x M3 tapped (D2.5) 8 deep on the 31.0 square in the underside, standoffs 36 (pilot unseated, beam coupling takes the offset)",
-                     "carrier: 4 x M4 tapped (D3.3) 13 deep in the flank at s 205 +- 23.5, z_S 1128.99 / 1141.99",
+                     "carrier: 4 x M4 tapped (D3.3) 13 deep in the flank at s 205 +- 23.5, z_S %.2f / %.2f" % (zc0, zc1),
                      "cover 56 x 42 x 7: D16 bore on the upper outer race, 4 x D4.5 at s 205 +- 15, t +- 14 into M4 tapped (D3.3) 10 in the block"]})
     L.export_part("loadcell_carrier", [(f"loadcell_carrier_{x}", build_carrier(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "machined steel", "material": "steel",

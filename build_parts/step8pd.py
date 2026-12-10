@@ -449,6 +449,44 @@ class PartBuild:
             self.App.closeDocument(doc.Name)
 
 
+def proxy_part(part, shapes, source):
+    """Proxy part as Part::Feature compounds, no Body (supplements/llm_plm_cad.md 2.5 case 1, frozen proxy solids; manager table B7).
+    shapes: [(instance id, shape in the jig frame)]. One Part::Feature per instance, Name and Label = the id, in one App::DocumentObjectGroup named after the part.
+    Each object carries ParamsSha256 (the params slice of the build) and Source. Saves PART_DIR/<part>.FCStd, reloads it, checks every id and volume, prints the sentinel."""
+    App = _App()
+    t0 = time.time()
+    doc = App.newDocument(part)
+    grp = doc.addObject("App::DocumentObjectGroup", "Group")
+    grp.Label = part
+    sl = json.dumps(params_slice(), sort_keys=True)
+    sha = hashlib.sha256(sl.encode()).hexdigest()
+    want = {}
+    for iid, sh in shapes:
+        o = doc.addObject("Part::Feature", iid)
+        o.Label = iid
+        o.Shape = _baked(sh)
+        for name, typ, val in (("ParamsSha256", "App::PropertyString", sha), ("Source", "App::PropertyString", source)):
+            o.addProperty(typ, name, "Build")
+            setattr(o, name, val)
+        grp.addObject(o)
+        want[iid] = o.Shape.Volume
+    doc.recompute()
+    PART_DIR.mkdir(parents=True, exist_ok=True)
+    path = PART_DIR / f"{part}.FCStd"
+    doc.saveAs(str(path))
+    App.closeDocument(doc.Name)
+    d2 = App.openDocument(str(path))
+    try:
+        got = {o.Label: o.Shape.Volume for o in d2.Objects if o.TypeId == "Part::Feature"}
+        bodies = [o for o in d2.Objects if o.TypeId == "PartDesign::Body"]
+    finally:
+        App.closeDocument(d2.Name)
+    if bodies or set(got) != set(want) or any(abs(got[i] - want[i]) > 1e-6 * max(1.0, want[i]) for i in want):
+        raise RuntimeError(f"{part}: reload check failed ({len(got)} of {len(want)} instances, {len(bodies)} Bodies)")
+    print(f"{SENTINEL} {part} {len(want)} Part::Feature, no Body, params {sha[:12]} ({len(_READ)} keys) {os.path.getsize(path) / 1024:.1f} KB {time.time() - t0:.1f} s", flush=True)
+    return len(want)
+
+
 def run(main):
     """Top-level wrapper: a preflight divergence prints the report and stops without writing; any other error prints the traceback and STEP8_PD_FAIL."""
     try:

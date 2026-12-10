@@ -163,7 +163,7 @@ def check_bom(rel, parts, p, probe):
                 f.append(f"FAIL {fam} bom.md: built part {stem} has no BOM row")
             elif by_cache[stem] != n:
                 f.append(f"FAIL {fam} bom.md: built part {stem} counted {by_cache[stem]}, the build has {n} instances")
-        step_files = {q.stem for q in (ROOT / "output" / "step8").glob("*.step")}
+        step_files = {q.stem for q in (ROOT / "output" / "step8").glob("*.step") if q.stem != "jig_assembly"}      # the assembly STEP is not a part design
         for stem in sorted(step_files - set(parts)):
             f.append(f"FAIL {fam} bom.md: output/step8/{stem}.step has no parts_cache record")
         for stem in sorted(set(parts) - step_files):
