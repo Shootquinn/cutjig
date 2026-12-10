@@ -20,6 +20,8 @@ def pytest_configure(config):
     config.addinivalue_line("markers", "invariant: passes at B4 and stays green (includes zero and known-bad controls)")
     for n in GREEN:
         config.addinivalue_line("markers", f"green_at_{n}: the step that builds the measured artifact is step {n}")
+    for n in range(1, 9):
+        config.addinivalue_line("markers", f"s{n}: Step 12.6.{n} sub-step subset of tests/test_topend.py (tests turning green there and their ctrl_ controls)")
 
 
 def pytest_collection_modifyitems(config, items):

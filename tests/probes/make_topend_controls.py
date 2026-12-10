@@ -1,0 +1,87 @@
+"""Step 12.6 shape controls for tests/test_topend.py. Run under freecadcmd from the repo root:
+    TOPEND_CTRL_OUT=<tmp>/topend_controls.json freecadcmd tests/probes/make_topend_controls.py
+Builds planted shapes in memory (nothing saved but the result JSON) and measures them with the probe functions the real run uses
+(probe_topend.internal_sweep, probe_topend_clash.pair_rec, .between with Sean's sweep, .access_at). Sentinel TOPEND_CONTROLS_OK.
+  b8_overlap       two te solids 5 mm into each other (20 x 20 x 20 boxes): TE-B8 fires
+  b8_line          two boxes face to face (line-to-line fit): common <= 0.01
+  k2_ring_plant    DN 63 (r) plant: a te solid 5 mm into a drill_ring stand-in plate, 32.94 x 33.00 x 5 = 5,435 mm3, both riding the ring (relative-fixed pair)
+  k2_fixed_plant   the same plant against a fixed Sean stand-in
+  k2_zero          the same te solid 20 clear of the plate: common 0
+  k2_gap_9_9       a fixed box 9.9 from a te solid
+  k2_ring_6_9      a ring-borne box 6.9 from a te solid (min_gap_moving basis 7.0 less 0.1)
+  k3_on_path       a fixed box on the te solid's path at dz -250, clear at the five poses
+  k3_9_from_path   a fixed box 9 beside the path at dz -250
+  k3_clear         a fixed box 30 beside the path
+  k5_zero          fastener axis with nothing within the arm: sector 360, head clear 1e9
+  k5_planted_20    a solid planted 20 from the head axis
+  k5_sector_50     a wall ring r 60 to 70 around the axis leaving a 50 deg opening"""
+import json
+import math
+import os
+import pathlib
+import sys
+import time
+import traceback
+
+os.environ["TOPEND_NO_MAIN"] = "1"
+ROOT = pathlib.Path(os.getcwd())
+OUT = pathlib.Path(os.environ.get("TOPEND_CTRL_OUT") or ROOT / "results" / "probes" / "_topend_ctrl" / "topend_controls.json")
+sys.path.insert(0, str(ROOT / "tests" / "probes"))
+
+import FreeCAD as App  # noqa: E402
+import Part  # noqa: E402
+import probe_topend as PT  # noqa: E402
+import probe_topend_clash as PC  # noqa: E402
+
+V = App.Vector
+POSE_DZ = {"load": 125.0, "start": 0.0, "capture_end": -500.0, "park": 130.16, "top_stop": 135.16}
+
+
+def box(x, y, z, dx, dy, dz):
+    return Part.makeBox(dx, dy, dz, V(x, y, z))
+
+
+def poses_min(static, moving):
+    return min(PC.pair_rec(static, PC.moved(moving, dz))["least"] for dz in POSE_DZ.values())
+
+
+def main():
+    t0 = time.time()
+    out = {"sentinel": "TOPEND_CONTROLS_OK", "run_started_epoch": t0}
+    a = box(0, 0, 0, 20, 20, 20)
+    out["b8_overlap"] = PT.internal_sweep({"te_a": a, "te_b": box(15, 0, 0, 20, 20, 20)})
+    out["b8_line"] = PT.internal_sweep({"te_a": a, "te_b": box(20, 0, 0, 20, 20, 20)})
+    plate = box(-50, -50, 0, 100, 100, 12)
+    te = box(0, 0, -28, 32.94, 33.0, 33.0)                         # top at z 5: 5 mm into the plate
+    out["k2_ring_plant"] = PC.pair_rec(PC.moved(te, -250.0), PC.moved(plate, -250.0))   # both ride the ring: same dz
+    out["k2_fixed_plant"] = PC.pair_rec(te, plate)
+    out["k2_zero"] = PC.pair_rec(PC.moved(te, -25.0), plate)
+    out["k2_gap_9_9"] = PC.pair_rec(te, box(32.94 + 9.9, 0, -28, 10, 10, 10))
+    out["k2_ring_6_9"] = PC.pair_rec(te, box(32.94 + 6.9, 0, -28, 10, 10, 10))
+    ns = PC.sean_sweep_ns()
+    mov = box(0, 0, 0, 20, 20, 10)
+    on_path = box(0, 0, -250.0, 20, 20, 5)                       # met at dz -250 only (poses: 125, 0, -500, 130.16, 135.16)
+    out["k3_on_path"] = PC.between(ns, on_path, mov, -500.0, 135.16)
+    out["k3_on_path"]["poses_min"] = poses_min(on_path, mov)
+    side9 = box(29.0, 0, -250.0, 20, 20, 5)
+    out["k3_9_from_path"] = PC.between(ns, side9, mov, -500.0, 135.16)
+    out["k3_9_from_path"]["poses_min"] = poses_min(side9, mov)
+    out["k3_clear"] = PC.between(ns, box(50.0, 0, -250.0, 20, 20, 5), mov, -500.0, 135.16)
+    out["g_min"] = ns["G_MIN"]
+    zh, band, arm = 0.0, 8.0, 150.0
+    out["k5_zero"] = PC.access_at((0.0, 0.0), zh, [], arm, band, step=5.0)
+    out["k5_planted_20"] = PC.access_at((0.0, 0.0), zh, [box(20.0, -5, -band, 10, 10, band)], arm, band, step=5.0)
+    wall = Part.makeCylinder(70, band, V(0, 0, -band)).cut(Part.makeCylinder(60, band, V(0, 0, -band)))
+    h = 100 * math.tan(math.radians(25.0))                       # 50 deg wedge about +x
+    gap = Part.Face(Part.makePolygon([V(0, 0, -band), V(100, -h, -band), V(100, h, -band), V(0, 0, -band)])).extrude(V(0, 0, band))
+    out["k5_sector_50"] = PC.access_at((0.0, 0.0), zh, [wall.cut(gap)], arm, band, step=1.0)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(out, indent=1), encoding="utf-8")
+    print("TOPEND_CONTROLS_OK %.1f s" % (time.time() - t0), flush=True)
+
+
+try:
+    main()
+except BaseException:
+    traceback.print_exc()
+    print("TOPEND_CONTROLS_FAIL", flush=True)

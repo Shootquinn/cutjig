@@ -143,7 +143,7 @@ Problems in the plan:
 
 ## D. Signature
 
-Signed: ______________ (The Software Engineer), red run `results/topend/red_run.log`, commit ________.
+Signed: The Software Engineer, 2026-12-10. Red run `results/topend/red_run.log` (`python -m pytest tests/test_topend.py -v -rf`): 126 collected, 63 TE tests and 63 `test_ctrl_` controls; 62 TE tests red, each on the MISSING input of the sub-step that owns it (12.6.2 8, 12.6.3 10, 12.6.4 14, 12.6.5 3, 12.6.6 17, 12.6.7 8, TE-X1 1, TE-X2 1); TE-P4 passed (invariant); 63 of 63 controls fire, 4 of them (TE-B8, TE-K2, TE-K3, TE-K5) on shapes built by `make_topend_controls.py` under freecadcmd. `tests/` collects 5412 (5286 before). Commit ________ (orchestrator).
 
 ## Amendments 2026-12-10
 
@@ -171,6 +171,8 @@ Source: `step12.6.0_engineer_revision.md` section G (SE = Systems Engineer revie
 | TE-M7 (LO 6) | applied | rod lower end at `te_sun.socket_floor`; control: floor 1 high |
 
 Applied 16, modified 2, rejected 0.
+
+Signed: The Software Engineer, 2026-12-10 (12.6.1); coded in `tests/test_topend.py`.
 
 ## Amendments r2 2026-12-10
 
@@ -204,5 +206,25 @@ Source: `step12.6.0_engineer_revision_r2.md` section D, `step12.6.0_manager_clos
 | Amendments, TE-G10 row | applied | control reads web_min 2.03 |
 
 Applied 18, modified 6, rejected 0.
+
+Signed: The Software Engineer, 2026-12-10 (12.6.1); TE-M7 carries the C2 amendment (rod lower end = `te_sun.socket_floor` + `te_sun.floor_gap` within 0.01; overlap >= `te_sun.engagement` - 0.01; control: rod bottomed on the floor fires) and the section D additions; all coded in `tests/test_topend.py`.
+
+## Amendments 12.6.1 2026-12-10 (suite build)
+
+| Amendment | Result | Change |
+|---|---|---|
+| A1 BASE_SHA | applied | `b579149` (12.6.1 open commit; params.yaml is the same at 12.6.1); TE-P4 and TE-H1 read it |
+| A2 TE-P1 and MEASURED | modified | `common.STATUSES` has no MEASURED, so `validate_params` rejects `te_sun.seat_*`; TE-P1 drops that one message on te_ keys and TE-P2 holds te_ statuses to the four tags; `common.py` unedited |
+| A3 Sean probes by AST | modified | `probe_step8_sweep.py` and `probe_step8_assembly.py` run main() at import; `G_MIN`, `named_exception`, `sweep` and `rows` load from their AST without the main() call (`probe_topend_clash.sean_sweep_ns`, `probe_topend.sean_rows`); no Sean file edited |
+| A4 te proxies in FP-3 and F-09 | modified | Sean's allowlists name his proxies only; TE-B1 and TE-A1 accept a Part::Feature (link) for `te_motor_envelope` and `te_fastener_heads` and run FP-3 / F-09 by import for every other part |
+| A5 TE-M2 measure | modified | face-cone apex from the tip radius on two sections across the tooth band (the envelope of every tooth); criterion unchanged: axis crossing within 0.05 of `te_bevel.face_apex_z_<set>`, axis within 0.01 deg of z |
+| A6 TE-G8 control | modified | n = 75 gives -0.0536 (prints -0.054); the control asserts the chord gap below 0 |
+| A7 labels and markers | applied | TE tests: discriminator, green_at_12, s<n>; TE-P4 and every control: invariant, green_at_4 (conftest label rule), s<n>; s1 to s8 registered in `conftest.py`; controls are named `test_ctrl_TE_<id>_...` so pytest collects them |
+| A8 key and part-id contract | applied | the te_ key names and the PARTS registry the checks read are listed in the `tests/test_topend.py` docstring; 12.6.2 and 12.6.4 add keys freely, a rename comes back as an amendment |
+| A9 TE-X1 | applied | red in the run that writes the log (the log is written after it); green on every later run; it is one of the 62 |
+
+Applied 4, modified 5, rejected 0.
+
+Signed: The Software Engineer, 2026-12-10.
 
 Word count: 1425 excluding the test and amendment tables (63 test rows)

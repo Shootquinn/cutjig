@@ -1,0 +1,1284 @@
+================================================================================================================== test session starts ==================================================================================================================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Quinn Morley\AppData\Local\Programs\Python\Python314\python.exe
+rootdir: C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig
+plugins: xdist-3.8.0
+collecting ... collected 126 items
+
+tests/test_topend.py::test_TE_P1_sections_present FAILED                                                                                                                                                                                           [  0%]
+tests/test_topend.py::test_TE_P2_leaf_form FAILED                                                                                                                                                                                                  [  1%]
+tests/test_topend.py::test_TE_P3_one_contiguous_block FAILED                                                                                                                                                                                       [  2%]
+tests/test_topend.py::test_TE_P4_sean_sections_untouched PASSED                                                                                                                                                                                    [  3%]
+tests/test_topend.py::test_TE_P5_f11_sizes_are_keys FAILED                                                                                                                                                                                         [  3%]
+tests/test_topend.py::test_TE_P6_derived_keys_recompute FAILED                                                                                                                                                                                     [  4%]
+tests/test_topend.py::test_TE_P7_values_equal_sources FAILED                                                                                                                                                                                       [  5%]
+tests/test_topend.py::test_TE_F1_free_body_fixes_present FAILED                                                                                                                                                                                    [  6%]
+tests/test_topend.py::test_TE_H1_ring_hole_key_fixed FAILED                                                                                                                                                                                        [  7%]
+tests/test_topend.py::test_ctrl_TE_P1_zero_passes_te_race_removed_fires PASSED                                                                                                                                                                     [  7%]
+tests/test_topend.py::test_ctrl_TE_P2_empty_source_and_TBD_status_fire PASSED                                                                                                                                                                      [  8%]
+tests/test_topend.py::test_ctrl_TE_P3_section_inside_fires_sean_after_passes PASSED                                                                                                                                                                [  9%]
+tests/test_topend.py::test_ctrl_TE_P4_quinn_edit_fires_sean_edit_passes PASSED                                                                                                                                                                     [ 10%]
+tests/test_topend.py::test_ctrl_TE_P5_dowel_key_missing_fires PASSED                                                                                                                                                                               [ 11%]
+tests/test_topend.py::test_ctrl_TE_P6_pitch_dia_plus_0_1_fires PASSED                                                                                                                                                                              [ 11%]
+tests/test_topend.py::test_ctrl_TE_P7_value_perturbed_fires PASSED                                                                                                                                                                                 [ 12%]
+tests/test_topend.py::test_ctrl_TE_F1_pcd_insert_and_both_keys_fire PASSED                                                                                                                                                                         [ 13%]
+tests/test_topend.py::test_ctrl_TE_H1_assumed_and_moved_hole_fire PASSED                                                                                                                                                                           [ 14%]
+tests/test_topend.py::test_TE_G1_pitch_apex_coincidence FAILED                                                                                                                                                                                     [ 15%]
+tests/test_topend.py::test_TE_G2_cone_angles FAILED                                                                                                                                                                                                [ 15%]
+tests/test_topend.py::test_TE_G3_back_cone_involute FAILED                                                                                                                                                                                         [ 16%]
+tests/test_topend.py::test_TE_G4_heel_tooth_thickness FAILED                                                                                                                                                                                       [ 17%]
+tests/test_topend.py::test_TE_G5_taper_to_apex FAILED                                                                                                                                                                                              [ 18%]
+tests/test_topend.py::test_TE_G6_psru_helix FAILED                                                                                                                                                                                                 [ 19%]
+tests/test_topend.py::test_TE_G7_psru_counts_and_source_parity FAILED                                                                                                                                                                              [ 19%]
+tests/test_topend.py::test_TE_G8_race_groove_and_balls FAILED                                                                                                                                                                                      [ 20%]
+tests/test_topend.py::test_TE_G9_topologist_cross_review_signed FAILED                                                                                                                                                                             [ 21%]
+tests/test_topend.py::test_TE_G10_race_web FAILED                                                                                                                                                                                                  [ 22%]
+tests/test_topend.py::test_ctrl_TE_G1_apex_plus_0_1_fires PASSED                                                                                                                                                                                   [ 23%]
+tests/test_topend.py::test_ctrl_TE_G2_16_95_fires PASSED                                                                                                                                                                                           [ 23%]
+tests/test_topend.py::test_ctrl_TE_G3_alpha_25_fires PASSED                                                                                                                                                                                        [ 24%]
+tests/test_topend.py::test_ctrl_TE_G4_addendum_backlash_and_K_fire PASSED                                                                                                                                                                          [ 25%]
+tests/test_topend.py::test_ctrl_TE_G5_toe_unscaled_fires PASSED                                                                                                                                                                                    [ 26%]
+tests/test_topend.py::test_ctrl_TE_G6_beta_20_and_one_segment_sun_fire PASSED                                                                                                                                                                      [ 26%]
+tests/test_topend.py::test_ctrl_TE_G7_three_planets_m_n_centre_and_hand_fire PASSED                                                                                                                                                                [ 27%]
+tests/test_topend.py::test_ctrl_TE_G8_75_balls_and_arc_upper_fire PASSED                                                                                                                                                                           [ 28%]
+tests/test_topend.py::test_ctrl_TE_G10_apex_minus_2_and_web_2_03_fire PASSED                                                                                                                                                                       [ 29%]
+tests/test_topend.py::test_TE_H2_box_holes_match_hole_set FAILED                                                                                                                                                                                   [ 30%]
+tests/test_topend.py::test_TE_H3_sean_ring_matches_box FAILED                                                                                                                                                                                      [ 30%]
+tests/test_topend.py::test_TE_B1_fcstd_and_body FAILED                                                                                                                                                                                             [ 31%]
+tests/test_topend.py::test_TE_B2_part_id_set FAILED                                                                                                                                                                                                [ 32%]
+tests/test_topend.py::test_TE_B3_record_fields FAILED                                                                                                                                                                                              [ 33%]
+tests/test_topend.py::test_TE_B4_solid_health FAILED                                                                                                                                                                                               [ 34%]
+tests/test_topend.py::test_TE_B5_feature_direction FAILED                                                                                                                                                                                          [ 34%]
+tests/test_topend.py::test_TE_B6_functional_features FAILED                                                                                                                                                                                        [ 35%]
+tests/test_topend.py::test_TE_B7_tooth_count_one_tool FAILED                                                                                                                                                                                       [ 36%]
+tests/test_topend.py::test_TE_B8_internal_sweep FAILED                                                                                                                                                                                             [ 37%]
+tests/test_topend.py::test_TE_B12_probe_fresh FAILED                                                                                                                                                                                               [ 38%]
+tests/test_topend.py::test_TE_B13_print_envelope FAILED                                                                                                                                                                                            [ 38%]
+tests/test_topend.py::test_TE_B14_designer_completeness FAILED                                                                                                                                                                                     [ 39%]
+tests/test_topend.py::test_TE_B15_tooth_surfaces FAILED                                                                                                                                                                                            [ 40%]
+tests/test_topend.py::test_ctrl_TE_B1_nofile_type_nofeat_fire_proxy_passes PASSED                                                                                                                                                                  [ 41%]
+tests/test_topend.py::test_ctrl_TE_B2_spider_out_absent_fires PASSED                                                                                                                                                                               [ 42%]
+tests/test_topend.py::test_ctrl_TE_B3_moves_mass_rotates_make_fire PASSED                                                                                                                                                                          [ 42%]
+tests/test_topend.py::test_ctrl_TE_B4_solids_fires PASSED                                                                                                                                                                                          [ 43%]
+tests/test_topend.py::test_ctrl_TE_B5_reversed_pad_fires PASSED                                                                                                                                                                                    [ 44%]
+tests/test_topend.py::test_ctrl_TE_B6_deleted_hole_and_mount_without_pattern_fire PASSED                                                                                                                                                           [ 45%]
+tests/test_topend.py::test_ctrl_TE_B7_95_teeth_and_one_sun_set_fire PASSED                                                                                                                                                                         [ 46%]
+tests/test_topend.py::test_ctrl_TE_B8_planted_overlap_fires_line_to_line_passes PASSED                                                                                                                                                             [ 46%]
+tests/test_topend.py::test_ctrl_TE_B12_stale_probe_fires PASSED                                                                                                                                                                                    [ 47%]
+tests/test_topend.py::test_ctrl_TE_B13_310_plate_and_361_round_fire_bevel_od_passes PASSED                                                                                                                                                         [ 48%]
+tests/test_topend.py::test_ctrl_TE_B15_planar_pinion_and_one_segment_sun_fire PASSED                                                                                                                                                               [ 49%]
+tests/test_topend.py::test_ctrl_TE_H2_shift_and_inner_pair_absent_fire PASSED                                                                                                                                                                      [ 50%]
+tests/test_topend.py::test_ctrl_TE_H3_ring_hole_shift_and_inner_pair_absent_fire PASSED                                                                                                                                                            [ 50%]
+tests/test_topend.py::test_TE_B9_volume_and_bbox FAILED                                                                                                                                                                                            [ 51%]
+tests/test_topend.py::test_TE_B10_step_parity FAILED                                                                                                                                                                                               [ 52%]
+tests/test_topend.py::test_TE_B11_preflight FAILED                                                                                                                                                                                                 [ 53%]
+tests/test_topend.py::test_ctrl_TE_B9_vol_and_bbox_fire PASSED                                                                                                                                                                                     [ 53%]
+tests/test_topend.py::test_ctrl_TE_B10_sketch_shift_fires PASSED                                                                                                                                                                                   [ 54%]
+tests/test_topend.py::test_ctrl_TE_B11_call_after_newdocument_and_slice_edit_fire PASSED                                                                                                                                                           [ 55%]
+tests/test_topend.py::test_TE_A1_links FAILED                                                                                                                                                                                                      [ 56%]
+tests/test_topend.py::test_TE_A2_join FAILED                                                                                                                                                                                                       [ 57%]
+tests/test_topend.py::test_TE_A3_poses FAILED                                                                                                                                                                                                      [ 57%]
+tests/test_topend.py::test_TE_A4_assembly_step FAILED                                                                                                                                                                                              [ 58%]
+tests/test_topend.py::test_TE_A5_ledger_match FAILED                                                                                                                                                                                               [ 59%]
+tests/test_topend.py::test_TE_M1_pinion_axes FAILED                                                                                                                                                                                                [ 60%]
+tests/test_topend.py::test_TE_M2_bevel_face_cone_apex FAILED                                                                                                                                                                                       [ 61%]
+tests/test_topend.py::test_TE_M3_mesh_engaged FAILED                                                                                                                                                                                               [ 61%]
+tests/test_topend.py::test_TE_M4_psru_layout FAILED                                                                                                                                                                                                [ 62%]
+tests/test_topend.py::test_TE_M5_race_assembly FAILED                                                                                                                                                                                              [ 63%]
+tests/test_topend.py::test_TE_M6_back_cap_stack FAILED                                                                                                                                                                                             [ 64%]
+tests/test_topend.py::test_TE_M7_rod_and_socket FAILED                                                                                                                                                                                             [ 65%]
+tests/test_topend.py::test_TE_K1_sweep_coverage FAILED                                                                                                                                                                                             [ 65%]
+tests/test_topend.py::test_TE_K2_no_overlap_gap_floor_at_poses FAILED                                                                                                                                                                              [ 66%]
+tests/test_topend.py::test_TE_K3_gap_floor_between_poses FAILED                                                                                                                                                                                    [ 67%]
+tests/test_topend.py::test_TE_K4_sweep_fresh FAILED                                                                                                                                                                                                [ 68%]
+tests/test_topend.py::test_TE_K5_proxies_and_box_bolt_access FAILED                                                                                                                                                                                [ 69%]
+tests/test_topend.py::test_ctrl_TE_A1_missing_link_fires PASSED                                                                                                                                                                                    [ 69%]
+tests/test_topend.py::test_ctrl_TE_A2_offset_and_ring_top_fire PASSED                                                                                                                                                                              [ 70%]
+tests/test_topend.py::test_ctrl_TE_A3_link_left_behind_fires PASSED                                                                                                                                                                                [ 71%]
+tests/test_topend.py::test_ctrl_TE_A4_step_older_fires PASSED                                                                                                                                                                                      [ 72%]
+tests/test_topend.py::test_ctrl_TE_A5_link_displaced_fires PASSED                                                                                                                                                                                  [ 73%]
+tests/test_topend.py::test_ctrl_TE_M1_iris_pinion_at_drill_apex_fires PASSED                                                                                                                                                                       [ 73%]
+tests/test_topend.py::test_ctrl_TE_M2_bevel_tilted_fires PASSED                                                                                                                                                                                    [ 74%]
+tests/test_topend.py::test_ctrl_TE_M3_pinion_out_1mm_fires PASSED                                                                                                                                                                                  [ 75%]
+tests/test_topend.py::test_ctrl_TE_M4_planet_2deg_off_fires PASSED                                                                                                                                                                                 [ 76%]
+tests/test_topend.py::test_ctrl_TE_M5_73_balls_fires PASSED                                                                                                                                                                                        [ 76%]
+tests/test_topend.py::test_ctrl_TE_M6_plate_13_fires PASSED                                                                                                                                                                                        [ 77%]
+tests/test_topend.py::test_ctrl_TE_M7_rod_floor_bottomed_af_and_seat_fire PASSED                                                                                                                                                                   [ 78%]
+tests/test_topend.py::test_ctrl_TE_K1_dropped_prefiltered_and_plain_flange_fire PASSED                                                                                                                                                             [ 79%]
+tests/test_topend.py::test_ctrl_TE_K2_plants_gaps_exception_and_zero PASSED                                                                                                                                                                        [ 80%]
+tests/test_topend.py::test_ctrl_TE_K3_box_on_path_and_9_from_path_fire PASSED                                                                                                                                                                      [ 80%]
+tests/test_topend.py::test_ctrl_TE_K4_stale_fires PASSED                                                                                                                                                                                           [ 81%]
+tests/test_topend.py::test_ctrl_TE_K5_keepout_leadbox_planted_sector_and_row_fire PASSED                                                                                                                                                           [ 82%]
+tests/test_topend.py::test_TE_L1_release_files FAILED                                                                                                                                                                                              [ 83%]
+tests/test_topend.py::test_TE_L2_bom FAILED                                                                                                                                                                                                        [ 84%]
+tests/test_topend.py::test_TE_L3_one_route FAILED                                                                                                                                                                                                  [ 84%]
+tests/test_topend.py::test_TE_L4_print_hours FAILED                                                                                                                                                                                                [ 85%]
+tests/test_topend.py::test_TE_L5_make_reason_no_welds FAILED                                                                                                                                                                                       [ 86%]
+tests/test_topend.py::test_TE_L6_drilling_templates FAILED                                                                                                                                                                                         [ 87%]
+tests/test_topend.py::test_TE_L7_assembly_order FAILED                                                                                                                                                                                             [ 88%]
+tests/test_topend.py::test_TE_L8_designer_wave2 FAILED                                                                                                                                                                                             [ 88%]
+tests/test_topend.py::test_ctrl_TE_L1_cache_part_column_and_operations_md_fire PASSED                                                                                                                                                              [ 89%]
+tests/test_topend.py::test_ctrl_TE_L2_row_dropped_and_qty_off_fire PASSED                                                                                                                                                                          [ 90%]
+tests/test_topend.py::test_ctrl_TE_L3_print_and_cut_and_outside_row_fire PASSED                                                                                                                                                                    [ 91%]
+tests/test_topend.py::test_ctrl_TE_L4_edited_total_fires PASSED                                                                                                                                                                                    [ 92%]
+tests/test_topend.py::test_ctrl_TE_L5_empty_reason_fires PASSED                                                                                                                                                                                    [ 92%]
+tests/test_topend.py::test_ctrl_TE_L6_coordinate_off_and_inner_pair_absent_fire PASSED                                                                                                                                                             [ 93%]
+tests/test_topend.py::test_ctrl_TE_L7_unknown_bom_row_fires PASSED                                                                                                                                                                                 [ 94%]
+tests/test_topend.py::test_TE_X1_red_run_log FAILED                                                                                                                                                                                                [ 95%]
+tests/test_topend.py::test_TE_X2_check_run_signed FAILED                                                                                                                                                                                           [ 96%]
+tests/test_topend.py::test_ctrl_TE_X2_unsigned_fires PASSED                                                                                                                                                                                        [ 96%]
+tests/test_topend.py::test_ctrl_TE_X1_wrong_reason_and_ctrl_failure_fire PASSED                                                                                                                                                                    [ 97%]
+tests/test_topend.py::test_ctrl_TE_G9_unsigned_fires PASSED                                                                                                                                                                                        [ 98%]
+tests/test_topend.py::test_ctrl_TE_B14_no_pass_and_no_free_body_rows_fire PASSED                                                                                                                                                                   [ 99%]
+tests/test_topend.py::test_ctrl_TE_L8_no_pass_fires PASSED                                                                                                                                                                                         [100%]
+
+======================================================================================================================= FAILURES ========================================================================================================================
+______________________________________________________________________________________________________________ test_TE_P1_sections_present ______________________________________________________________________________________________________________
+
+    @te(2)
+    def test_TE_P1_sections_present():
+>       fail(te_p1(params()))
+
+tests\test_topend.py:450: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-P1 section te_bevel absent from params.yaml (12.6.2)', 'TE-P1 section te_flange absent from params.yaml (12.6.2)'...-P1 section te_box absent from params.yaml (12.6.2)', 'TE-P1 section te_backcap absent from params.yaml (12.6.2)', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 11 error(s); first: TE-P1 section te_bevel absent from params.yaml (12.6.2)
+E         TE-P1 section te_flange absent from params.yaml (12.6.2)
+E         TE-P1 section te_pinion absent from params.yaml (12.6.2)
+E         TE-P1 section te_race absent from params.yaml (12.6.2)
+E         TE-P1 section te_box absent from params.yaml (12.6.2)
+E         TE-P1 section te_backcap absent from params.yaml (12.6.2)
+E         TE-P1 section te_psru absent from params.yaml (12.6.2)
+E         TE-P1 section te_sun absent from params.yaml (12.6.2)
+E       assert not ['TE-P1 section te_bevel absent from params.yaml (12.6.2)', 'TE-P1 section te_flange absent from params.yaml (12.6.2)', 'TE-P1 section te_pinion absent from params.yaml (12.6.2)', 'TE-P1 section te_race absent from params.yaml (12.6.2)', 'TE-P1 section te_box absent from params.yaml (12.6.2)', 'TE-P1 section te_backcap absent from params.yaml (12.6.2)', ...]
+
+tests\test_topend.py:113: AssertionError
+_________________________________________________________________________________________________________________ test_TE_P2_leaf_form __________________________________________________________________________________________________________________
+
+    @te(2)
+    def test_TE_P2_leaf_form():
+>       fail(te_p2(params()))
+
+tests\test_topend.py:455: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-P2 MISSING te_ leaves (12.6.2)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-P2 MISSING te_ leaves (12.6.2)
+E       assert not ['TE-P2 MISSING te_ leaves (12.6.2)']
+
+tests\test_topend.py:113: AssertionError
+____________________________________________________________________________________________________________ test_TE_P3_one_contiguous_block ____________________________________________________________________________________________________________
+
+    @te(2)
+    def test_TE_P3_one_contiguous_block():
+>       fail(te_p3(list(params())))
+
+tests\test_topend.py:460: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-P3 MISSING te_ block in params.yaml (12.6.2)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-P3 MISSING te_ block in params.yaml (12.6.2)
+E       assert not ['TE-P3 MISSING te_ block in params.yaml (12.6.2)']
+
+tests\test_topend.py:113: AssertionError
+_____________________________________________________________________________________________________________ test_TE_P5_f11_sizes_are_keys _____________________________________________________________________________________________________________
+
+    @te(2)
+    def test_TE_P5_f11_sizes_are_keys():
+>       fail(te_p5(params()))
+
+tests\test_topend.py:470: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-P5 F11 key te_bevel.blank_drill missing', 'TE-P5 F11 key te_bevel.blank_iris missing', 'TE-P5 F11 key te_pinion.s..._race.lower_apex_z missing', 'TE-P5 F11 key te_race.upper_apex_z missing', 'TE-P5 F11 key te_race.ball_d missing', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 10 error(s); first: TE-P5 F11 key te_bevel.blank_drill missing
+E         TE-P5 F11 key te_bevel.blank_iris missing
+E         TE-P5 F11 key te_pinion.section missing
+E         TE-P5 F11 key te_race.lower_apex_z missing
+E         TE-P5 F11 key te_race.upper_apex_z missing
+E         TE-P5 F11 key te_race.ball_d missing
+E         TE-P5 F11 key te_race.n_balls missing
+E         TE-P5 F11 key te_backcap.dowel_barrel_l missing
+E       assert not ['TE-P5 F11 key te_bevel.blank_drill missing', 'TE-P5 F11 key te_bevel.blank_iris missing', 'TE-P5 F11 key te_pinion.section missing', 'TE-P5 F11 key te_race.lower_apex_z missing', 'TE-P5 F11 key te_race.upper_apex_z missing', 'TE-P5 F11 key te_race.ball_d missing', ...]
+
+tests\test_topend.py:113: AssertionError
+___________________________________________________________________________________________________________ test_TE_P6_derived_keys_recompute ___________________________________________________________________________________________________________
+
+    @te(2)
+    def test_TE_P6_derived_keys_recompute():
+        k = mod("te_keys")
+>       fail(te_p6(params(), getattr(k, "DERIVED", None) if k else None))
+
+tests\test_topend.py:476: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-P6 MISSING build_parts/te_keys.py DERIVED registry (12.6.2)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-P6 MISSING build_parts/te_keys.py DERIVED registry (12.6.2)
+E       assert not ['TE-P6 MISSING build_parts/te_keys.py DERIVED registry (12.6.2)']
+
+tests\test_topend.py:113: AssertionError
+____________________________________________________________________________________________________________ test_TE_P7_values_equal_sources ____________________________________________________________________________________________________________
+
+    @te(2)
+    def test_TE_P7_values_equal_sources():
+        k = mod("te_keys")
+>       fail(te_p7(params(), getattr(k, "SOURCES", None) if k else None))
+
+tests\test_topend.py:482: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-P7 MISSING build_parts/te_keys.py SOURCES registry (12.6.2)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-P7 MISSING build_parts/te_keys.py SOURCES registry (12.6.2)
+E       assert not ['TE-P7 MISSING build_parts/te_keys.py SOURCES registry (12.6.2)']
+
+tests\test_topend.py:113: AssertionError
+__________________________________________________________________________________________________________ test_TE_F1_free_body_fixes_present ___________________________________________________________________________________________________________
+
+    @te(2)
+    def test_TE_F1_free_body_fixes_present():
+>       fail(te_f1(params()))
+
+tests\test_topend.py:487: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-F1 MISSING te_ block (free-body keys LR2 F1 to F6) (12.6.2)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-F1 MISSING te_ block (free-body keys LR2 F1 to F6) (12.6.2)
+E       assert not ['TE-F1 MISSING te_ block (free-body keys LR2 F1 to F6) (12.6.2)']
+
+tests\test_topend.py:113: AssertionError
+____________________________________________________________________________________________________________ test_TE_H1_ring_hole_key_fixed _____________________________________________________________________________________________________________
+
+    @te(2)
+    def test_TE_H1_ring_hole_key_fixed():
+>       fail(te_h1(params(), base_params()))
+
+tests\test_topend.py:492: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-H1 ring.support_box_holes status ASSUMED (DERIVED required, 12.6.2)', 'TE-H1 ring.support_box_holes source names ...ox_hole_d source names no te_box key (12.6.2)', "TE-H1 ring.support_box_hole_d source still says 'working value'", ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 7 error(s); first: TE-H1 ring.support_box_holes status ASSUMED (DERIVED required, 12.6.2)
+E         TE-H1 ring.support_box_holes source names no te_box key (12.6.2)
+E         TE-H1 ring.support_box_holes source still says 'working value'
+E         TE-H1 ring.support_box_hole_d status ASSUMED (DERIVED required, 12.6.2)
+E         TE-H1 ring.support_box_hole_d source names no te_box key (12.6.2)
+E         TE-H1 ring.support_box_hole_d source still says 'working value'
+E         TE-H1 te_fast.box_bolt_d MISSING (12.6.2)
+E       assert not ['TE-H1 ring.support_box_holes status ASSUMED (DERIVED required, 12.6.2)', 'TE-H1 ring.support_box_holes source names no te_box key (12.6.2)', "TE-H1 ring.support_box_holes source still says 'working value'", 'TE-H1 ring.support_box_hole_d status ASSUMED (DERIVED required, 12.6.2)', 'TE-H1 ring.support_box_hole_d source names no te_box key (12.6.2)', "TE-H1 ring.support_box_hole_d source still says 'working value'", ...]
+
+tests\test_topend.py:113: AssertionError
+___________________________________________________________________________________________________________ test_TE_G1_pitch_apex_coincidence ___________________________________________________________________________________________________________
+
+    @te(3)
+    def test_TE_G1_pitch_apex_coincidence():
+>       fail(run_geo("TE-G1", lambda m, p: te_g1({s: m.bevel(p, s) for s in ("drill", "iris")}, p)))
+
+tests\test_topend.py:823: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-G1 MISSING build_parts/te_geometry.py (12.6.3)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-G1 MISSING build_parts/te_geometry.py (12.6.3)
+E       assert not ['TE-G1 MISSING build_parts/te_geometry.py (12.6.3)']
+
+tests\test_topend.py:113: AssertionError
+________________________________________________________________________________________________________________ test_TE_G2_cone_angles _________________________________________________________________________________________________________________
+
+    @te(3)
+    def test_TE_G2_cone_angles():
+>       fail(run_geo("TE-G2", lambda m, p: te_g2({s: m.bevel(p, s) for s in ("drill", "iris")})))
+
+tests\test_topend.py:828: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-G2 MISSING build_parts/te_geometry.py (12.6.3)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-G2 MISSING build_parts/te_geometry.py (12.6.3)
+E       assert not ['TE-G2 MISSING build_parts/te_geometry.py (12.6.3)']
+
+tests\test_topend.py:113: AssertionError
+_____________________________________________________________________________________________________________ test_TE_G3_back_cone_involute _____________________________________________________________________________________________________________
+
+    @te(3)
+    def test_TE_G3_back_cone_involute():
+>       fail(run_geo("TE-G3", lambda m, p: te_g3({s: m.bevel(p, s) for s in ("drill", "iris")}, load_json(SAMPLES, "TOPEND_SAMPLES_OK"), p)))
+
+tests\test_topend.py:833: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-G3 MISSING build_parts/te_geometry.py (12.6.3)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-G3 MISSING build_parts/te_geometry.py (12.6.3)
+E       assert not ['TE-G3 MISSING build_parts/te_geometry.py (12.6.3)']
+
+tests\test_topend.py:113: AssertionError
+____________________________________________________________________________________________________________ test_TE_G4_heel_tooth_thickness ____________________________________________________________________________________________________________
+
+    @te(3)
+    def test_TE_G4_heel_tooth_thickness():
+>       fail(run_geo("TE-G4", lambda m, p: te_g4({s: m.bevel(p, s) for s in ("drill", "iris")}, p)))
+
+tests\test_topend.py:838: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-G4 MISSING build_parts/te_geometry.py (12.6.3)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-G4 MISSING build_parts/te_geometry.py (12.6.3)
+E       assert not ['TE-G4 MISSING build_parts/te_geometry.py (12.6.3)']
+
+tests\test_topend.py:113: AssertionError
+_______________________________________________________________________________________________________________ test_TE_G5_taper_to_apex ________________________________________________________________________________________________________________
+
+    @te(3)
+    def test_TE_G5_taper_to_apex():
+>       fail(run_geo("TE-G5", lambda m, p: te_g5({s: m.bevel(p, s) for s in ("drill", "iris")}, load_json(SAMPLES, "TOPEND_SAMPLES_OK"), p)))
+
+tests\test_topend.py:843: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-G5 MISSING build_parts/te_geometry.py (12.6.3)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-G5 MISSING build_parts/te_geometry.py (12.6.3)
+E       assert not ['TE-G5 MISSING build_parts/te_geometry.py (12.6.3)']
+
+tests\test_topend.py:113: AssertionError
+_________________________________________________________________________________________________________________ test_TE_G6_psru_helix _________________________________________________________________________________________________________________
+
+    @te(3)
+    def test_TE_G6_psru_helix():
+>       fail(run_geo("TE-G6", lambda m, p: te_g6(m.psru(p), load_json(SAMPLES, "TOPEND_SAMPLES_OK"), p)))
+
+tests\test_topend.py:848: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-G6 MISSING build_parts/te_geometry.py (12.6.3)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-G6 MISSING build_parts/te_geometry.py (12.6.3)
+E       assert not ['TE-G6 MISSING build_parts/te_geometry.py (12.6.3)']
+
+tests\test_topend.py:113: AssertionError
+_______________________________________________________________________________________________________ test_TE_G7_psru_counts_and_source_parity ________________________________________________________________________________________________________
+
+    @te(3)
+    def test_TE_G7_psru_counts_and_source_parity():
+>       fail(run_geo("TE-G7", lambda m, p: te_g7(m.psru(p), json.loads(PG.read_text(encoding="utf-8")), p)))
+
+tests\test_topend.py:853: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-G7 MISSING build_parts/te_geometry.py (12.6.3)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-G7 MISSING build_parts/te_geometry.py (12.6.3)
+E       assert not ['TE-G7 MISSING build_parts/te_geometry.py (12.6.3)']
+
+tests\test_topend.py:113: AssertionError
+___________________________________________________________________________________________________________ test_TE_G8_race_groove_and_balls ____________________________________________________________________________________________________________
+
+    @te(3)
+    def test_TE_G8_race_groove_and_balls():
+>       fail(run_geo("TE-G8", lambda m, p: te_g8(m.race(p), p)))
+
+tests\test_topend.py:858: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-G8 MISSING build_parts/te_geometry.py (12.6.3)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-G8 MISSING build_parts/te_geometry.py (12.6.3)
+E       assert not ['TE-G8 MISSING build_parts/te_geometry.py (12.6.3)']
+
+tests\test_topend.py:113: AssertionError
+_______________________________________________________________________________________________________ test_TE_G9_topologist_cross_review_signed _______________________________________________________________________________________________________
+
+    @te(3)
+    def test_TE_G9_topologist_cross_review_signed():
+>       fail(te_g9())
+
+tests\test_topend.py:863: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-G9 MISSING research/quinn/cr_scratch/step12.6.3_topologist_crossreview.md (12.6.3)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-G9 MISSING research/quinn/cr_scratch/step12.6.3_topologist_crossreview.md (12.6.3)
+E       assert not ['TE-G9 MISSING research/quinn/cr_scratch/step12.6.3_topologist_crossreview.md (12.6.3)']
+
+tests\test_topend.py:113: AssertionError
+_________________________________________________________________________________________________________________ test_TE_G10_race_web __________________________________________________________________________________________________________________
+
+    @te(3)
+    def test_TE_G10_race_web():
+>       fail(run_geo("TE-G10", lambda m, p: te_g10({s: m.bevel(p, s) for s in ("drill", "iris")}, m.race(p), p)))
+
+tests\test_topend.py:868: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-G10 MISSING build_parts/te_geometry.py (12.6.3)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-G10 MISSING build_parts/te_geometry.py (12.6.3)
+E       assert not ['TE-G10 MISSING build_parts/te_geometry.py (12.6.3)']
+
+tests\test_topend.py:113: AssertionError
+__________________________________________________________________________________________________________ test_TE_H2_box_holes_match_hole_set __________________________________________________________________________________________________________
+
+    @te(4)
+    def test_TE_H2_box_holes_match_hole_set():
+>       fail(te_h2(tprobe(), records(), params()))
+
+tests\test_topend.py:1299: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-H2 MISSING parts_cache/topend records (12.6.4)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-H2 MISSING parts_cache/topend records (12.6.4)
+E       assert not ['TE-H2 MISSING parts_cache/topend records (12.6.4)']
+
+tests\test_topend.py:113: AssertionError
+___________________________________________________________________________________________________________ test_TE_H3_sean_ring_matches_box ____________________________________________________________________________________________________________
+
+    @te(4)
+    def test_TE_H3_sean_ring_matches_box():
+>       fail(te_h3(tprobe(), records(), params()))
+
+tests\test_topend.py:1304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-H3 MISSING parts_cache/topend records (12.6.4)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-H3 MISSING parts_cache/topend records (12.6.4)
+E       assert not ['TE-H3 MISSING parts_cache/topend records (12.6.4)']
+
+tests\test_topend.py:113: AssertionError
+_______________________________________________________________________________________________________________ test_TE_B1_fcstd_and_body _______________________________________________________________________________________________________________
+
+    @te(4)
+    def test_TE_B1_fcstd_and_body():
+>       fail(te_b1(fprobe(), records()))
+
+tests\test_topend.py:1309: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B1 MISSING parts_cache/topend records (12.6.4)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-B1 MISSING parts_cache/topend records (12.6.4)
+E       assert not ['TE-B1 MISSING parts_cache/topend records (12.6.4)']
+
+tests\test_topend.py:113: AssertionError
+________________________________________________________________________________________________________________ test_TE_B2_part_id_set _________________________________________________________________________________________________________________
+
+    @te(4)
+    def test_TE_B2_part_id_set():
+>       fail(te_b2(list(records())))
+
+tests\test_topend.py:1314: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B2 MISSING parts_cache/topend/*.json (12.6.4)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-B2 MISSING parts_cache/topend/*.json (12.6.4)
+E       assert not ['TE-B2 MISSING parts_cache/topend/*.json (12.6.4)']
+
+tests\test_topend.py:113: AssertionError
+_______________________________________________________________________________________________________________ test_TE_B3_record_fields ________________________________________________________________________________________________________________
+
+    @te(4)
+    def test_TE_B3_record_fields():
+>       fail(te_b3(records()))
+
+tests\test_topend.py:1319: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B3 MISSING parts_cache/topend records (12.6.4)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-B3 MISSING parts_cache/topend records (12.6.4)
+E       assert not ['TE-B3 MISSING parts_cache/topend records (12.6.4)']
+
+tests\test_topend.py:113: AssertionError
+________________________________________________________________________________________________________________ test_TE_B4_solid_health ________________________________________________________________________________________________________________
+
+    @te(4)
+    def test_TE_B4_solid_health():
+>       fail(te_b4(fprobe(), records()))
+
+tests\test_topend.py:1324: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B4 MISSING parts_cache/topend records (12.6.4)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-B4 MISSING parts_cache/topend records (12.6.4)
+E       assert not ['TE-B4 MISSING parts_cache/topend records (12.6.4)']
+
+tests\test_topend.py:113: AssertionError
+_____________________________________________________________________________________________________________ test_TE_B5_feature_direction ______________________________________________________________________________________________________________
+
+    @te(4)
+    def test_TE_B5_feature_direction():
+>       fail(te_b5(fprobe(), records()))
+
+tests\test_topend.py:1329: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B5 MISSING parts_cache/topend records (12.6.4)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-B5 MISSING parts_cache/topend records (12.6.4)
+E       assert not ['TE-B5 MISSING parts_cache/topend records (12.6.4)']
+
+tests\test_topend.py:113: AssertionError
+____________________________________________________________________________________________________________ test_TE_B6_functional_features _____________________________________________________________________________________________________________
+
+    @te(4)
+    def test_TE_B6_functional_features():
+>       fail(te_b6(tprobe(), records()))
+
+tests\test_topend.py:1334: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B6 MISSING parts_cache/topend records (12.6.4)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-B6 MISSING parts_cache/topend records (12.6.4)
+E       assert not ['TE-B6 MISSING parts_cache/topend records (12.6.4)']
+
+tests\test_topend.py:113: AssertionError
+____________________________________________________________________________________________________________ test_TE_B7_tooth_count_one_tool ____________________________________________________________________________________________________________
+
+    @te(4)
+    def test_TE_B7_tooth_count_one_tool():
+>       fail(te_b7(tprobe(), records(), params()))
+
+tests\test_topend.py:1339: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B7 MISSING parts_cache/topend records (12.6.4)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-B7 MISSING parts_cache/topend records (12.6.4)
+E       assert not ['TE-B7 MISSING parts_cache/topend records (12.6.4)']
+
+tests\test_topend.py:113: AssertionError
+_______________________________________________________________________________________________________________ test_TE_B8_internal_sweep _______________________________________________________________________________________________________________
+
+    @te(4)
+    def test_TE_B8_internal_sweep():
+        recs = records()
+>       fail(need_tp("TE-B8", tprobe(), recs) or te_b8(tprobe(), n_instances(recs)))
+
+tests\test_topend.py:1345: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B8 MISSING parts_cache/topend records (12.6.4)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-B8 MISSING parts_cache/topend records (12.6.4)
+E       assert not ['TE-B8 MISSING parts_cache/topend records (12.6.4)']
+
+tests\test_topend.py:113: AssertionError
+________________________________________________________________________________________________________________ test_TE_B12_probe_fresh ________________________________________________________________________________________________________________
+
+    @te(4)
+    def test_TE_B12_probe_fresh():
+>       fail(te_b12(FPROBE, fprobe(), TPROBE, tprobe()))
+
+tests\test_topend.py:1350: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B12 MISSING results/probes/topend_fcstd.json and results/probes/topend.json (12.6.4)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-B12 MISSING results/probes/topend_fcstd.json and results/probes/topend.json (12.6.4)
+E       assert not ['TE-B12 MISSING results/probes/topend_fcstd.json and results/probes/topend.json (12.6.4)']
+
+tests\test_topend.py:113: AssertionError
+______________________________________________________________________________________________________________ test_TE_B13_print_envelope _______________________________________________________________________________________________________________
+
+    @te(4)
+    def test_TE_B13_print_envelope():
+>       fail(te_b13(records()))
+
+tests\test_topend.py:1355: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B13 MISSING parts_cache/topend records (12.6.4)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-B13 MISSING parts_cache/topend records (12.6.4)
+E       assert not ['TE-B13 MISSING parts_cache/topend records (12.6.4)']
+
+tests\test_topend.py:113: AssertionError
+___________________________________________________________________________________________________________ test_TE_B14_designer_completeness ___________________________________________________________________________________________________________
+
+    @te(4)
+    def test_TE_B14_designer_completeness():
+>       fail(te_b14())
+
+tests\test_topend.py:1360: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B14 MISSING research/quinn/cr_scratch/step12.6.4_designer_completeness.md (12.6.4)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-B14 MISSING research/quinn/cr_scratch/step12.6.4_designer_completeness.md (12.6.4)
+E       assert not ['TE-B14 MISSING research/quinn/cr_scratch/step12.6.4_designer_completeness.md (12.6.4)']
+
+tests\test_topend.py:113: AssertionError
+______________________________________________________________________________________________________________ test_TE_B15_tooth_surfaces _______________________________________________________________________________________________________________
+
+    @te(4)
+    def test_TE_B15_tooth_surfaces():
+>       fail(te_b15(tprobe(), load_json(SAMPLES, "TOPEND_SAMPLES_OK")))
+
+tests\test_topend.py:1365: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B15 MISSING results/topend/geometry_samples.json (12.6.3)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-B15 MISSING results/topend/geometry_samples.json (12.6.3)
+E       assert not ['TE-B15 MISSING results/topend/geometry_samples.json (12.6.3)']
+
+tests\test_topend.py:113: AssertionError
+______________________________________________________________________________________________________________ test_TE_B9_volume_and_bbox _______________________________________________________________________________________________________________
+
+    @te(5)
+    def test_TE_B9_volume_and_bbox():
+>       fail(te_b9(fprobe(), records()))
+
+tests\test_topend.py:1597: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B9 MISSING parts_cache/topend records (12.6.4)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-B9 MISSING parts_cache/topend records (12.6.4)
+E       assert not ['TE-B9 MISSING parts_cache/topend records (12.6.4)']
+
+tests\test_topend.py:113: AssertionError
+________________________________________________________________________________________________________________ test_TE_B10_step_parity ________________________________________________________________________________________________________________
+
+    @te(5)
+    def test_TE_B10_step_parity():
+>       fail(te_b10(fprobe(), records()))
+
+tests\test_topend.py:1602: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B10 MISSING parts_cache/topend records (12.6.4)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-B10 MISSING parts_cache/topend records (12.6.4)
+E       assert not ['TE-B10 MISSING parts_cache/topend records (12.6.4)']
+
+tests\test_topend.py:113: AssertionError
+_________________________________________________________________________________________________________________ test_TE_B11_preflight _________________________________________________________________________________________________________________
+
+    @te(5)
+    def test_TE_B11_preflight():
+        s, sl = b11_inputs()
+>       fail(te_b11(s, sl, params()))
+
+tests\test_topend.py:1608: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B11 MISSING build_parts/pd_te_*.py and build_parts/te_assemble.py (12.6.5)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-B11 MISSING build_parts/pd_te_*.py and build_parts/te_assemble.py (12.6.5)
+E       assert not ['TE-B11 MISSING build_parts/pd_te_*.py and build_parts/te_assemble.py (12.6.5)']
+
+tests\test_topend.py:113: AssertionError
+___________________________________________________________________________________________________________________ test_TE_A1_links ____________________________________________________________________________________________________________________
+
+    @te(6)
+    def test_TE_A1_links():
+>       fail(te_a1(tprobe(), records()))
+
+tests\test_topend.py:2018: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-A1 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-A1 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+E       assert not ['TE-A1 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+tests\test_topend.py:113: AssertionError
+____________________________________________________________________________________________________________________ test_TE_A2_join ____________________________________________________________________________________________________________________
+
+    @te(6)
+    def test_TE_A2_join():
+>       fail(te_a2(tprobe(), params(), ring_rec()))
+
+tests\test_topend.py:2023: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-A2 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-A2 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+E       assert not ['TE-A2 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+tests\test_topend.py:113: AssertionError
+___________________________________________________________________________________________________________________ test_TE_A3_poses ____________________________________________________________________________________________________________________
+
+    @te(6)
+    def test_TE_A3_poses():
+>       fail(te_a3(tprobe(), FA.expected_poses()[0]))
+
+tests\test_topend.py:2028: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-A3 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-A3 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+E       assert not ['TE-A3 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+tests\test_topend.py:113: AssertionError
+_______________________________________________________________________________________________________________ test_TE_A4_assembly_step ________________________________________________________________________________________________________________
+
+    @te(6)
+    def test_TE_A4_assembly_step():
+>       fail(te_a4(tprobe()))
+
+tests\test_topend.py:2033: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-A4 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-A4 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+E       assert not ['TE-A4 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+tests\test_topend.py:113: AssertionError
+________________________________________________________________________________________________________________ test_TE_A5_ledger_match ________________________________________________________________________________________________________________
+
+    @te(6)
+    def test_TE_A5_ledger_match():
+        tp, p = tprobe(), params()
+>       fail(need_asm("TE-A5", tp) or te_a5(tp, load_json(LEDGER), records(), join_dz(p)))
+
+tests\test_topend.py:2039: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-A5 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-A5 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+E       assert not ['TE-A5 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+tests\test_topend.py:113: AssertionError
+________________________________________________________________________________________________________________ test_TE_M1_pinion_axes _________________________________________________________________________________________________________________
+
+    @te(6)
+    def test_TE_M1_pinion_axes():
+>       fail(te_m1(tprobe(), params()))
+
+tests\test_topend.py:2044: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-M1 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-M1 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+E       assert not ['TE-M1 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+tests\test_topend.py:113: AssertionError
+____________________________________________________________________________________________________________ test_TE_M2_bevel_face_cone_apex ____________________________________________________________________________________________________________
+
+    @te(6)
+    def test_TE_M2_bevel_face_cone_apex():
+>       fail(te_m2(tprobe(), params()))
+
+tests\test_topend.py:2049: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-M2 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-M2 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+E       assert not ['TE-M2 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+tests\test_topend.py:113: AssertionError
+________________________________________________________________________________________________________________ test_TE_M3_mesh_engaged ________________________________________________________________________________________________________________
+
+    @te(6)
+    def test_TE_M3_mesh_engaged():
+>       fail(te_m3(tprobe(), params()))
+
+tests\test_topend.py:2054: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-M3 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-M3 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+E       assert not ['TE-M3 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+tests\test_topend.py:113: AssertionError
+________________________________________________________________________________________________________________ test_TE_M4_psru_layout _________________________________________________________________________________________________________________
+
+    @te(6)
+    def test_TE_M4_psru_layout():
+>       fail(te_m4(tprobe(), params()))
+
+tests\test_topend.py:2059: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-M4 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-M4 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+E       assert not ['TE-M4 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+tests\test_topend.py:113: AssertionError
+_______________________________________________________________________________________________________________ test_TE_M5_race_assembly ________________________________________________________________________________________________________________
+
+    @te(6)
+    def test_TE_M5_race_assembly():
+>       fail(te_m5(tprobe(), params()))
+
+tests\test_topend.py:2064: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-M5 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-M5 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+E       assert not ['TE-M5 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+tests\test_topend.py:113: AssertionError
+_______________________________________________________________________________________________________________ test_TE_M6_back_cap_stack _______________________________________________________________________________________________________________
+
+    @te(6)
+    def test_TE_M6_back_cap_stack():
+>       fail(te_m6(tprobe(), params()))
+
+tests\test_topend.py:2069: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-M6 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-M6 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+E       assert not ['TE-M6 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+tests\test_topend.py:113: AssertionError
+_______________________________________________________________________________________________________________ test_TE_M7_rod_and_socket _______________________________________________________________________________________________________________
+
+    @te(6)
+    def test_TE_M7_rod_and_socket():
+>       fail(te_m7(tprobe(), params()))
+
+tests\test_topend.py:2074: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-M7 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-M7 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+E       assert not ['TE-M7 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)']
+
+tests\test_topend.py:113: AssertionError
+_______________________________________________________________________________________________________________ test_TE_K1_sweep_coverage _______________________________________________________________________________________________________________
+
+    @te(6)
+    def test_TE_K1_sweep_coverage():
+>       fail(te_k1(clash(), records(SEAN_CACHE), records()))
+
+tests\test_topend.py:2079: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-K1 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-K1 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)
+E       assert not ['TE-K1 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+tests\test_topend.py:113: AssertionError
+_______________________________________________________________________________________________________ test_TE_K2_no_overlap_gap_floor_at_poses ________________________________________________________________________________________________________
+
+    @te(6)
+    def test_TE_K2_no_overlap_gap_floor_at_poses():
+        cl = clash()
+>       fail(need_cl("TE-K2", cl) or te_k2(cl, params(), sweep_ns()))
+
+tests\test_topend.py:2085: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-K2 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-K2 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)
+E       assert not ['TE-K2 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+tests\test_topend.py:113: AssertionError
+__________________________________________________________________________________________________________ test_TE_K3_gap_floor_between_poses ___________________________________________________________________________________________________________
+
+    @te(6)
+    def test_TE_K3_gap_floor_between_poses():
+        cl = clash()
+        n_fixed = sum(len(r.get("instances", [])) for r in records(SEAN_CACHE).values() if not r.get("moves"))
+>       fail(need_cl("TE-K3", cl) or te_k3(cl, sweep_ns(), n_fixed))
+
+tests\test_topend.py:2092: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-K3 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-K3 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)
+E       assert not ['TE-K3 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+tests\test_topend.py:113: AssertionError
+________________________________________________________________________________________________________________ test_TE_K4_sweep_fresh _________________________________________________________________________________________________________________
+
+    @te(6)
+    def test_TE_K4_sweep_fresh():
+        cl = clash()
+        te_fc = sorted(TE_CACHE.glob("*.FCStd")) if TE_CACHE.is_dir() else []
+>       fail(te_k4(CLASH, cl, te_fc, [s["read"] for s in (cl or {}).get("sean_instances", [])]))
+
+tests\test_topend.py:2099: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-K4 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-K4 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)
+E       assert not ['TE-K4 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+tests\test_topend.py:113: AssertionError
+________________________________________________________________________________________________________ test_TE_K5_proxies_and_box_bolt_access _________________________________________________________________________________________________________
+
+    @te(6)
+    def test_TE_K5_proxies_and_box_bolt_access():
+>       fail(te_k5(clash(), params()))
+
+tests\test_topend.py:2104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-K5 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-K5 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)
+E       assert not ['TE-K5 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+tests\test_topend.py:113: AssertionError
+_______________________________________________________________________________________________________________ test_TE_L1_release_files ________________________________________________________________________________________________________________
+
+    @te(7)
+    def test_TE_L1_release_files():
+>       fail(te_l1())
+
+tests\test_topend.py:2577: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-L1 MISSING release/topend/ (12.6.7)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-L1 MISSING release/topend/ (12.6.7)
+E       assert not ['TE-L1 MISSING release/topend/ (12.6.7)']
+
+tests\test_topend.py:113: AssertionError
+____________________________________________________________________________________________________________________ test_TE_L2_bom _____________________________________________________________________________________________________________________
+
+    @te(7)
+    def test_TE_L2_bom():
+>       fail(te_l2(rel_tables(), records()))
+
+tests\test_topend.py:2582: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-L2 MISSING release/topend/bom.md (12.6.7)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-L2 MISSING release/topend/bom.md (12.6.7)
+E       assert not ['TE-L2 MISSING release/topend/bom.md (12.6.7)']
+
+tests\test_topend.py:113: AssertionError
+_________________________________________________________________________________________________________________ test_TE_L3_one_route __________________________________________________________________________________________________________________
+
+    @te(7)
+    def test_TE_L3_one_route():
+>       fail(te_l3(rel_tables(), records()))
+
+tests\test_topend.py:2587: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-L3 MISSING release/topend/bom.md, print_list.md, cut_list.md (12.6.7)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-L3 MISSING release/topend/bom.md, print_list.md, cut_list.md (12.6.7)
+E       assert not ['TE-L3 MISSING release/topend/bom.md, print_list.md, cut_list.md (12.6.7)']
+
+tests\test_topend.py:113: AssertionError
+________________________________________________________________________________________________________________ test_TE_L4_print_hours _________________________________________________________________________________________________________________
+
+    @te(7)
+    def test_TE_L4_print_hours():
+>       fail(te_l4(rel_tables(), load_json(PRINT_TIME)))
+
+tests\test_topend.py:2592: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-L4 MISSING release/topend/print_list.md (12.6.7)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-L4 MISSING release/topend/print_list.md (12.6.7)
+E       assert not ['TE-L4 MISSING release/topend/print_list.md (12.6.7)']
+
+tests\test_topend.py:113: AssertionError
+____________________________________________________________________________________________________________ test_TE_L5_make_reason_no_welds ____________________________________________________________________________________________________________
+
+    @te(7)
+    def test_TE_L5_make_reason_no_welds():
+>       fail(te_l5(rel_tables()))
+
+tests\test_topend.py:2597: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-L5 MISSING release/topend/print_list.md, cut_list.md (12.6.7)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-L5 MISSING release/topend/print_list.md, cut_list.md (12.6.7)
+E       assert not ['TE-L5 MISSING release/topend/print_list.md, cut_list.md (12.6.7)']
+
+tests\test_topend.py:113: AssertionError
+_____________________________________________________________________________________________________________ test_TE_L6_drilling_templates _____________________________________________________________________________________________________________
+
+    @te(7)
+    def test_TE_L6_drilling_templates():
+>       fail(te_l6(rel_tables(), params(), tprobe()))
+
+tests\test_topend.py:2602: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-L6 MISSING release/topend/drilling_templates.md (12.6.7)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-L6 MISSING release/topend/drilling_templates.md (12.6.7)
+E       assert not ['TE-L6 MISSING release/topend/drilling_templates.md (12.6.7)']
+
+tests\test_topend.py:113: AssertionError
+_______________________________________________________________________________________________________________ test_TE_L7_assembly_order _______________________________________________________________________________________________________________
+
+    @te(7)
+    def test_TE_L7_assembly_order():
+>       fail(te_l7(rel_tables()))
+
+tests\test_topend.py:2607: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-L7 MISSING release/topend/assembly_order.md, bom.md (12.6.7)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-L7 MISSING release/topend/assembly_order.md, bom.md (12.6.7)
+E       assert not ['TE-L7 MISSING release/topend/assembly_order.md, bom.md (12.6.7)']
+
+tests\test_topend.py:113: AssertionError
+_______________________________________________________________________________________________________________ test_TE_L8_designer_wave2 _______________________________________________________________________________________________________________
+
+    @te(7)
+    def test_TE_L8_designer_wave2():
+>       fail(te_l8())
+
+tests\test_topend.py:2612: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-L8 MISSING research/quinn/cr_scratch/step12.6.7_designer_wave2.md (12.6.7)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-L8 MISSING research/quinn/cr_scratch/step12.6.7_designer_wave2.md (12.6.7)
+E       assert not ['TE-L8 MISSING research/quinn/cr_scratch/step12.6.7_designer_wave2.md (12.6.7)']
+
+tests\test_topend.py:113: AssertionError
+________________________________________________________________________________________________________________ test_TE_X1_red_run_log _________________________________________________________________________________________________________________
+
+    @pytest.mark.s1
+    @H.label("discriminator", 12)
+    def test_TE_X1_red_run_log():
+>       fail(te_x1())
+
+tests\test_topend.py:2764: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-X1 MISSING results/topend/red_run.log (12.6.1)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-X1 MISSING results/topend/red_run.log (12.6.1)
+E       assert not ['TE-X1 MISSING results/topend/red_run.log (12.6.1)']
+
+tests\test_topend.py:113: AssertionError
+______________________________________________________________________________________________________________ test_TE_X2_check_run_signed ______________________________________________________________________________________________________________
+
+    @pytest.mark.s8
+    @H.label("discriminator", 12)
+    def test_TE_X2_check_run_signed():
+>       fail(te_x2())
+
+tests\test_topend.py:2770: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-X2 MISSING research/quinn/cr_scratch/step12.6.8_check_results.md (12.6.8)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-X2 MISSING research/quinn/cr_scratch/step12.6.8_check_results.md (12.6.8)
+E       assert not ['TE-X2 MISSING research/quinn/cr_scratch/step12.6.8_check_results.md (12.6.8)']
+
+tests\test_topend.py:113: AssertionError
+================================================================================================================ short test summary info ================================================================================================================
+FAILED tests/test_topend.py::test_TE_P1_sections_present - AssertionError: 11 error(s); first: TE-P1 section te_bevel absent from params.yaml (12.6.2)
+FAILED tests/test_topend.py::test_TE_P2_leaf_form - AssertionError: 1 error(s); first: TE-P2 MISSING te_ leaves (12.6.2)
+FAILED tests/test_topend.py::test_TE_P3_one_contiguous_block - AssertionError: 1 error(s); first: TE-P3 MISSING te_ block in params.yaml (12.6.2)
+FAILED tests/test_topend.py::test_TE_P5_f11_sizes_are_keys - AssertionError: 10 error(s); first: TE-P5 F11 key te_bevel.blank_drill missing
+FAILED tests/test_topend.py::test_TE_P6_derived_keys_recompute - AssertionError: 1 error(s); first: TE-P6 MISSING build_parts/te_keys.py DERIVED registry (12.6.2)
+FAILED tests/test_topend.py::test_TE_P7_values_equal_sources - AssertionError: 1 error(s); first: TE-P7 MISSING build_parts/te_keys.py SOURCES registry (12.6.2)
+FAILED tests/test_topend.py::test_TE_F1_free_body_fixes_present - AssertionError: 1 error(s); first: TE-F1 MISSING te_ block (free-body keys LR2 F1 to F6) (12.6.2)
+FAILED tests/test_topend.py::test_TE_H1_ring_hole_key_fixed - AssertionError: 7 error(s); first: TE-H1 ring.support_box_holes status ASSUMED (DERIVED required, 12.6.2)
+FAILED tests/test_topend.py::test_TE_G1_pitch_apex_coincidence - AssertionError: 1 error(s); first: TE-G1 MISSING build_parts/te_geometry.py (12.6.3)
+FAILED tests/test_topend.py::test_TE_G2_cone_angles - AssertionError: 1 error(s); first: TE-G2 MISSING build_parts/te_geometry.py (12.6.3)
+FAILED tests/test_topend.py::test_TE_G3_back_cone_involute - AssertionError: 1 error(s); first: TE-G3 MISSING build_parts/te_geometry.py (12.6.3)
+FAILED tests/test_topend.py::test_TE_G4_heel_tooth_thickness - AssertionError: 1 error(s); first: TE-G4 MISSING build_parts/te_geometry.py (12.6.3)
+FAILED tests/test_topend.py::test_TE_G5_taper_to_apex - AssertionError: 1 error(s); first: TE-G5 MISSING build_parts/te_geometry.py (12.6.3)
+FAILED tests/test_topend.py::test_TE_G6_psru_helix - AssertionError: 1 error(s); first: TE-G6 MISSING build_parts/te_geometry.py (12.6.3)
+FAILED tests/test_topend.py::test_TE_G7_psru_counts_and_source_parity - AssertionError: 1 error(s); first: TE-G7 MISSING build_parts/te_geometry.py (12.6.3)
+FAILED tests/test_topend.py::test_TE_G8_race_groove_and_balls - AssertionError: 1 error(s); first: TE-G8 MISSING build_parts/te_geometry.py (12.6.3)
+FAILED tests/test_topend.py::test_TE_G9_topologist_cross_review_signed - AssertionError: 1 error(s); first: TE-G9 MISSING research/quinn/cr_scratch/step12.6.3_topologist_crossreview.md (12.6.3)
+FAILED tests/test_topend.py::test_TE_G10_race_web - AssertionError: 1 error(s); first: TE-G10 MISSING build_parts/te_geometry.py (12.6.3)
+FAILED tests/test_topend.py::test_TE_H2_box_holes_match_hole_set - AssertionError: 1 error(s); first: TE-H2 MISSING parts_cache/topend records (12.6.4)
+FAILED tests/test_topend.py::test_TE_H3_sean_ring_matches_box - AssertionError: 1 error(s); first: TE-H3 MISSING parts_cache/topend records (12.6.4)
+FAILED tests/test_topend.py::test_TE_B1_fcstd_and_body - AssertionError: 1 error(s); first: TE-B1 MISSING parts_cache/topend records (12.6.4)
+FAILED tests/test_topend.py::test_TE_B2_part_id_set - AssertionError: 1 error(s); first: TE-B2 MISSING parts_cache/topend/*.json (12.6.4)
+FAILED tests/test_topend.py::test_TE_B3_record_fields - AssertionError: 1 error(s); first: TE-B3 MISSING parts_cache/topend records (12.6.4)
+FAILED tests/test_topend.py::test_TE_B4_solid_health - AssertionError: 1 error(s); first: TE-B4 MISSING parts_cache/topend records (12.6.4)
+FAILED tests/test_topend.py::test_TE_B5_feature_direction - AssertionError: 1 error(s); first: TE-B5 MISSING parts_cache/topend records (12.6.4)
+FAILED tests/test_topend.py::test_TE_B6_functional_features - AssertionError: 1 error(s); first: TE-B6 MISSING parts_cache/topend records (12.6.4)
+FAILED tests/test_topend.py::test_TE_B7_tooth_count_one_tool - AssertionError: 1 error(s); first: TE-B7 MISSING parts_cache/topend records (12.6.4)
+FAILED tests/test_topend.py::test_TE_B8_internal_sweep - AssertionError: 1 error(s); first: TE-B8 MISSING parts_cache/topend records (12.6.4)
+FAILED tests/test_topend.py::test_TE_B12_probe_fresh - AssertionError: 1 error(s); first: TE-B12 MISSING results/probes/topend_fcstd.json and results/probes/topend.json (12.6.4)
+FAILED tests/test_topend.py::test_TE_B13_print_envelope - AssertionError: 1 error(s); first: TE-B13 MISSING parts_cache/topend records (12.6.4)
+FAILED tests/test_topend.py::test_TE_B14_designer_completeness - AssertionError: 1 error(s); first: TE-B14 MISSING research/quinn/cr_scratch/step12.6.4_designer_completeness.md (12.6.4)
+FAILED tests/test_topend.py::test_TE_B15_tooth_surfaces - AssertionError: 1 error(s); first: TE-B15 MISSING results/topend/geometry_samples.json (12.6.3)
+FAILED tests/test_topend.py::test_TE_B9_volume_and_bbox - AssertionError: 1 error(s); first: TE-B9 MISSING parts_cache/topend records (12.6.4)
+FAILED tests/test_topend.py::test_TE_B10_step_parity - AssertionError: 1 error(s); first: TE-B10 MISSING parts_cache/topend records (12.6.4)
+FAILED tests/test_topend.py::test_TE_B11_preflight - AssertionError: 1 error(s); first: TE-B11 MISSING build_parts/pd_te_*.py and build_parts/te_assemble.py (12.6.5)
+FAILED tests/test_topend.py::test_TE_A1_links - AssertionError: 1 error(s); first: TE-A1 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+FAILED tests/test_topend.py::test_TE_A2_join - AssertionError: 1 error(s); first: TE-A2 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+FAILED tests/test_topend.py::test_TE_A3_poses - AssertionError: 1 error(s); first: TE-A3 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+FAILED tests/test_topend.py::test_TE_A4_assembly_step - AssertionError: 1 error(s); first: TE-A4 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+FAILED tests/test_topend.py::test_TE_A5_ledger_match - AssertionError: 1 error(s); first: TE-A5 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+FAILED tests/test_topend.py::test_TE_M1_pinion_axes - AssertionError: 1 error(s); first: TE-M1 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+FAILED tests/test_topend.py::test_TE_M2_bevel_face_cone_apex - AssertionError: 1 error(s); first: TE-M2 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+FAILED tests/test_topend.py::test_TE_M3_mesh_engaged - AssertionError: 1 error(s); first: TE-M3 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+FAILED tests/test_topend.py::test_TE_M4_psru_layout - AssertionError: 1 error(s); first: TE-M4 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+FAILED tests/test_topend.py::test_TE_M5_race_assembly - AssertionError: 1 error(s); first: TE-M5 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+FAILED tests/test_topend.py::test_TE_M6_back_cap_stack - AssertionError: 1 error(s); first: TE-M6 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+FAILED tests/test_topend.py::test_TE_M7_rod_and_socket - AssertionError: 1 error(s); first: TE-M7 MISSING results/probes/topend.json (probe_topend.py on the assembly) (12.6.6)
+FAILED tests/test_topend.py::test_TE_K1_sweep_coverage - AssertionError: 1 error(s); first: TE-K1 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)
+FAILED tests/test_topend.py::test_TE_K2_no_overlap_gap_floor_at_poses - AssertionError: 1 error(s); first: TE-K2 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)
+FAILED tests/test_topend.py::test_TE_K3_gap_floor_between_poses - AssertionError: 1 error(s); first: TE-K3 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)
+FAILED tests/test_topend.py::test_TE_K4_sweep_fresh - AssertionError: 1 error(s); first: TE-K4 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)
+FAILED tests/test_topend.py::test_TE_K5_proxies_and_box_bolt_access - AssertionError: 1 error(s); first: TE-K5 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)
+FAILED tests/test_topend.py::test_TE_L1_release_files - AssertionError: 1 error(s); first: TE-L1 MISSING release/topend/ (12.6.7)
+FAILED tests/test_topend.py::test_TE_L2_bom - AssertionError: 1 error(s); first: TE-L2 MISSING release/topend/bom.md (12.6.7)
+FAILED tests/test_topend.py::test_TE_L3_one_route - AssertionError: 1 error(s); first: TE-L3 MISSING release/topend/bom.md, print_list.md, cut_list.md (12.6.7)
+FAILED tests/test_topend.py::test_TE_L4_print_hours - AssertionError: 1 error(s); first: TE-L4 MISSING release/topend/print_list.md (12.6.7)
+FAILED tests/test_topend.py::test_TE_L5_make_reason_no_welds - AssertionError: 1 error(s); first: TE-L5 MISSING release/topend/print_list.md, cut_list.md (12.6.7)
+FAILED tests/test_topend.py::test_TE_L6_drilling_templates - AssertionError: 1 error(s); first: TE-L6 MISSING release/topend/drilling_templates.md (12.6.7)
+FAILED tests/test_topend.py::test_TE_L7_assembly_order - AssertionError: 1 error(s); first: TE-L7 MISSING release/topend/assembly_order.md, bom.md (12.6.7)
+FAILED tests/test_topend.py::test_TE_L8_designer_wave2 - AssertionError: 1 error(s); first: TE-L8 MISSING research/quinn/cr_scratch/step12.6.7_designer_wave2.md (12.6.7)
+FAILED tests/test_topend.py::test_TE_X1_red_run_log - AssertionError: 1 error(s); first: TE-X1 MISSING results/topend/red_run.log (12.6.1)
+FAILED tests/test_topend.py::test_TE_X2_check_run_signed - AssertionError: 1 error(s); first: TE-X2 MISSING research/quinn/cr_scratch/step12.6.8_check_results.md (12.6.8)
+======================================================================================================= 62 failed, 64 passed in 64.25s (0:01:04) ========================================================================================================
