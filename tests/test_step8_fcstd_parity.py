@@ -540,6 +540,33 @@ def test_control_build_time_direction_invariant():
 
 
 @H.label("invariant", 4)
+def test_control_column_azimuth_yz_pad_correct_side_passes_FP10():
+    """A Body with Placement Rz(37) and a Pad on a YZ sketch, on the nominal side: the probe row and the build-time check both read it as correct."""
+    need_ctrl()
+    c = pfc()
+    assert fp10("ctrl_az_yz", crec("ctrl_az_yz")[0]["id"], CP) == []
+    assert c["ctrl_az_yz_build"] == [], c["ctrl_az_yz_build"]
+
+
+@H.label("invariant", 4)
+def test_control_column_azimuth_yz_reversed_pad_fires_FP10():
+    need_ctrl()
+    errs = fp10("ctrl_az_yz_rev", crec("ctrl_az_yz_rev")[0]["id"], CP)
+    assert errs and "Reversed" in errs[0] and any("nominal side" in e for e in errs), errs
+    assert any("Reversed" in m for m in pfc()["ctrl_az_yz_rev_build"]), pfc()["ctrl_az_yz_rev_build"]
+
+
+@H.label("invariant", 4)
+def test_control_threaded_part_json_bbox_equals_optimal_bbox():
+    """export_part writes the tight bbox: a NURBS solid's JSON bbox equals its optimalBoundingBox within 1e-3 mm (the loose BoundBox is wider)."""
+    need_ctrl()
+    t = pfc()["thread_bbox"]
+    assert "error" not in t, t
+    assert max(abs(a - b) for a, b in zip(t["json"], t["optimal"])) <= 1e-3, t
+    assert max(abs(a - b) for a, b in zip(t["loose"], t["optimal"])) > 0.1, t          # the control is a solid whose loose bbox is off
+
+
+@H.label("invariant", 4)
 def test_control_stored_hash_matches_passes():
     need_ctrl()
     pf = pfc()["sha_ok"]

@@ -13,6 +13,7 @@ import sys
 
 import FreeCAD as App
 import Part
+import Sketcher
 
 D = pathlib.Path(os.environ["STEP8_FCSTD_CACHE"])
 D.mkdir(parents=True, exist_ok=True)
@@ -137,6 +138,15 @@ def run_pf(name, good, features, lookup=None, extra=None):
         return {"error": repr(e)}
 
 
+def pd_direction(feature):
+    """step8pd.direction_problems of one feature (the build-time check), or the error text."""
+    try:
+        import step8pd as pd
+        return pd.direction_problems(feature)
+    except BaseException as e:  # noqa: BLE001
+        return ["error: " + repr(e)]
+
+
 def main():
     sys.path.insert(0, str(ROOT))
     FULL, PLATE = ["Pad", "Notch", "Hole"], ["Pad"]
@@ -196,6 +206,40 @@ def main():
         zd.recompute()
     except BaseException as e:  # noqa: BLE001
         pf["direction"] = {"error": repr(e)}
+    # Step 8.75 tooling (W5): a column-azimuth Body (Placement = Rz(37)) with a YZ sketch Pad: the feature Shape is Body-local, the sketch normal global
+    for nm, rev in (("ctrl_az_yz", False), ("ctrl_az_yz_rev", True)):
+        doc = App.newDocument(nm)
+        b = doc.addObject("PartDesign::Body", "Body")
+        b.Label = nm
+        b.Placement = App.Placement(App.Vector(), App.Rotation(App.Vector(0, 0, 1), 37.0))
+        sk = b.newObject("Sketcher::SketchObject", "Plate")
+        sk.AttachmentSupport = [(origin_plane(b, "YZ"), "")]
+        sk.MapMode = "FlatFace"
+        sk.AttachmentOffset = App.Placement(App.Vector(0, 0, 100.0), App.Rotation())      # plane 100 mm out along the column radial (s), as a bracket flange
+        pts = [(-15, 0), (15, 0), (15, 20), (-15, 20)]
+        for i in range(4):
+            sk.addGeometry(Part.LineSegment(App.Vector(*pts[i], 0), App.Vector(*pts[(i + 1) % 4], 0)))
+        sk.addConstraint([Sketcher.Constraint("Block", i) for i in range(4)])
+        doc.recompute()
+        pad = b.newObject("PartDesign::Pad", "Pad")
+        pad.Profile, pad.Length, pad.Reversed, pad.Refine = sk, 10.0, rev, True
+        doc.recompute()
+        bb = baked_shape(b.Shape).BoundBox
+        pf[nm + "_build"] = pd_direction(pad)
+        emit(nm, doc, [rec(nm, vol=round(b.Shape.Volume, 3), bbox=[round(v, 3) for v in (bb.XMin, bb.YMin, bb.ZMin, bb.XMax, bb.YMax, bb.ZMax)])])
+    # Step 8.75 tooling (W5): step8lib.export_part writes the JSON bbox of a NURBS (thread-like) solid; the control reads it back against the tight bbox
+    try:
+        sys.path.insert(0, str(ROOT / "build_parts"))
+        import step8lib as SL
+        SL.STEP_DIR, SL.META_DIR = D / "_export_step", D / "_export_meta"
+        nurbs = Part.makeCylinder(5.0, 10.0, App.Vector(100, 0, 0)).toNurbs()
+        SL.export_part("ctrl_thread", [("c_thread", nurbs)], {"features": "NURBS cylinder"})
+        row = json.loads((SL.META_DIR / "ctrl_thread.json").read_text(encoding="utf-8"))["instances"][0]
+        tb = nurbs.optimalBoundingBox(False, False)
+        pf["thread_bbox"] = {"json": row["bbox"], "optimal": [tb.XMin, tb.YMin, tb.ZMin, tb.XMax, tb.YMax, tb.ZMax],
+                             "loose": [nurbs.BoundBox.XMin, nurbs.BoundBox.YMin, nurbs.BoundBox.ZMin, nurbs.BoundBox.XMax, nurbs.BoundBox.YMax, nurbs.BoundBox.ZMax]}
+    except BaseException as e:  # noqa: BLE001
+        pf["thread_bbox"] = {"error": repr(e)}
     # Revolution axis token after save and reload: a construction line (Axis0 -> stored "Axis") against V_Axis
     for nm, use_v in (("ctrl_pf_rev_axis", False), ("ctrl_pf_rev_vaxis", True)):
         doc = App.newDocument(nm)

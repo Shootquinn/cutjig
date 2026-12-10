@@ -42,7 +42,7 @@ def main():
     sk = pb.sketch(b, "PressPadProfile", "XY", pd.off(0, 0, z0 + z_pu, spin=th + 60.0))
     pb.poly(sk, [(q["nut_r_pad"], -arc / 2), (rpk + 0.5, -arc / 2), (rpk + 0.5, arc / 2), (q["nut_r_pad"], arc / 2)], "pp", ("r", "w"))
     pad = pb.pad(b, sk, pdp, "PressPad")
-    ext.polar(pb, b, pad, int(g("nut.pad_count")), "PressPads")
+    pb.polar(b, pad, int(g("nut.pad_count")), "PressPads")
     # anti-rotation tab at the key azimuth
     tw = g("nut.tab_width")
     sk = pb.sketch(b, "TabProfile", "XY", pd.off(0, 0, z0 + z_pu, spin=th))
@@ -68,7 +68,7 @@ def main():
     sk = ext.sketch_at(pb, b, "WingProfile", "XZ", fr)
     pb.poly(sk, [(rbody - 1.0, wz0), (span, H + z0 - tipw), (span, H + z0), (rbody - 1.0, H + z0)], "w", ("r", "z"))
     wing = pb.pad(b, sk, wt, "Wing")
-    ext.polar(pb, b, wing, 2, "Wings")
+    pb.polar(b, wing, 2, "Wings")
     # tommy bosses: horizontal cylinders at key + 45 + 90 k, pattern 4 x 90 deg; sockets cut from the boss end
     bo = g("nut.tommy_boss_od") / 2.0
     hr_bot = g("nut.tommy_hole_bottom_r") + q["dr"]
@@ -78,11 +78,11 @@ def main():
     sk = ext.sketch_at(pb, b, "TommyBossProfile", "XY", ext.radial_frame(a0, rbody - 1.0, zb))
     pb.circle(sk, 0, 0, 2.0 * bo, "bs")
     boss = pb.pad(b, sk, hr_bot + hd - rbody + 1.0, "TommyBoss")
-    ext.polar(pb, b, boss, int(g("nut.tommy_hole_count")), "TommyBosses")
+    pb.polar(b, boss, int(g("nut.tommy_hole_count")), "TommyBosses")
     sk = ext.sketch_at(pb, b, "TommyHoleProfile", "XY", ext.radial_frame(a0, hr_bot + hd + 1.0, zb))
     pb.circle(sk, 0, 0, g("nut.tommy_hole_dia"), "th")
     hole = pb.pocket(b, sk, hd + 1.0, "TommyHole")
-    ext.polar(pb, b, hole, int(g("nut.tommy_hole_count")), "TommyHoles")
+    pb.polar(b, hole, int(g("nut.tommy_hole_count")), "TommyHoles")
     # internal thread: male stud at the fit dimensions, one OCCT tool (same construction as the primitive)
     P = g("thread.pitch")
     tq = {"P": P, "tanf": math.tan(math.radians(g("thread.flank_deg"))), "r_c": q["nut_r_crest"], "r_root": q["nut_r_bore"], "r_pitch": q["r_maj"] - g("chain.h") / 2.0}

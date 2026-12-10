@@ -138,7 +138,7 @@
   "4 drain pockets 14 x 8",
   "receiver.floor_hole_dia 80 floor hole (driver reach)",
   "register bore, key slot 37 deg, collet torque-key slot -53 deg",
-  "external thread as its major cylinder over 6 turns (helix at the production pass)"
+  "external thread: 6-turn helical groove (cadlib.thread_ridge_stud, BSpline faces)"
  ],
  "part": "stand_receiver",
  "step": "output/step8/stand_receiver.step",
@@ -154,7 +154,7 @@
     81.05,
     98.0,
     98.0,
-    281.15
+    277.55
    ]
   }
  ]

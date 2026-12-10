@@ -125,6 +125,15 @@ def _baked(sh):
     return c.Solids[0] if len(c.Solids) == 1 else c     # a one-solid Compound has no CenterOfMass
 
 
+def _global_baked(sh, body):
+    """Feature shape in the jig frame: its own Placement folded in, then the Body.Placement (a PartDesign feature Shape is in the Body frame, a sketch's
+    getGlobalPlacement is not). Without the second step a YZ or XZ sketch under a column-azimuth Body reads on the wrong side."""
+    c = _baked(sh).copy()
+    if body is not None:
+        c.transformShape(body.Placement.toMatrix())
+    return c
+
+
 def direction_problems(f):
     """Feature direction invariant (Topologist finding 3). n = global sketch normal, o = sketch origin; nominal direction d = +n (Pad), -n (Pocket, Hole).
     The changed solid (Pad: feature minus base, first Pad: the feature; Pocket, Hole: base minus feature) lies on the d side of the sketch plane
@@ -142,8 +151,9 @@ def direction_problems(f):
         out.append("Reversed is set")
     if (f.SideType != "One side") if "SideType" in f.PropertiesList else getattr(f, "Midplane", False):
         out.append("Midplane / symmetric side type is set")
-    fs = _baked(f.Shape)
-    base = _baked(f.BaseFeature.Shape) if getattr(f, "BaseFeature", None) is not None and not f.BaseFeature.Shape.isNull() else None
+    body = f.getParentGeoFeatureGroup()
+    fs = _global_baked(f.Shape, body)
+    base = _global_baked(f.BaseFeature.Shape, body) if getattr(f, "BaseFeature", None) is not None and not f.BaseFeature.Shape.isNull() else None
     if kind == "Pad":
         ch = fs.cut(base) if base is not None else fs
         dv = fs.Volume - (base.Volume if base is not None else 0.0)
@@ -356,6 +366,22 @@ class PartBuild:
             f.HoleCutType, f.HoleCutDiameter, f.HoleCutDepth = "Counterbore", cbore[0], cbore[1]
         f.Refine = True
         return self._done(f)
+
+    def polar(self, body, feature, count, label, angle=360.0, axis_sketch=None):
+        """PartDesign::PolarPattern of `feature` (a Pad or Pocket): `count` occurrences over `angle` degrees (360 = full circle, spacing 360/count). The axis is the
+        normal axis (N_Axis) of `axis_sketch` when given (a plan sketch whose origin sits on the pattern axis, e.g. a column off the jig axis), else the Body Z axis.
+        occurrences and angle are the edit handles. A Transformed feature does not take the Tip itself; the next feature must follow it."""
+        pp = body.newObject("PartDesign::PolarPattern", label)
+        pp.Originals = [feature]
+        if axis_sketch is not None:
+            pp.Axis = (axis_sketch, ["N_Axis"])
+        else:
+            pp.Axis = ([f for f in body.Origin.OriginFeatures if f.Role == "Z_Axis"][0], [""])
+        pp.Angle = angle
+        pp.Occurrences = count
+        pp.Refine = True
+        body.Tip = pp
+        return self._done(pp)
 
     def tool(self, body, shape, label, fuse=False):
         """PartDesign::Boolean with an OCCT tool shape (2.5 case 3, 'fuse tools first, one Boolean per Body'): the caller passes ONE fused shape.

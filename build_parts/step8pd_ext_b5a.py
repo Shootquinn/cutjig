@@ -1,5 +1,5 @@
-"""Step 8.75 B5a extension helpers for step8pd (candidates for step8pd): a sketch placed by a global frame, and a PolarPattern feature.
-Both run under freecadcmd, on the PartBuild of build_parts/step8pd.py."""
+"""Step 8.75 B5a extension helpers for step8pd (single use, wingnut): a sketch placed by a global frame. The PolarPattern helper moved to step8pd.PartBuild.polar.
+Run under freecadcmd, on the PartBuild of build_parts/step8pd.py."""
 import math
 
 
@@ -29,15 +29,3 @@ def sketch_at(pb, body, label, plane, placement):
     o = [f for f in body.Origin.OriginFeatures if f.Role == plane + "_Plane"][0]
     return pb.sketch(body, label, plane, o.Placement.inverse().multiply(placement))
 
-
-def polar(pb, body, feature, count, label, angle=360.0):
-    """PartDesign::PolarPattern of `feature` about the Body Z axis: `count` occurrences over `angle` degrees (360 = full circle, spacing 360/count)."""
-    ax = [f for f in body.Origin.OriginFeatures if f.Role == "Z_Axis"][0]
-    pp = body.newObject("PartDesign::PolarPattern", label)
-    pp.Originals = [feature]
-    pp.Axis = (ax, [""])
-    pp.Angle = angle
-    pp.Occurrences = count
-    pp.Refine = True
-    body.Tip = pp                      # a Transformed feature does not take the Tip itself; the next feature must follow it
-    return pb._done(pp)

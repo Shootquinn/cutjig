@@ -77,7 +77,7 @@ def export(p=None):
         "module": "build_parts/ring.py", "make": "flat 6061-T6 plate, profile-cut, drilled and tapped", "material": "aluminium", "moves": True,
         "features": ["plate 12, base r %.0f (r <= 235 at the rail azimuths 30 / 150 / 270), bore D%.0f, lobes at 90 / 210 / 330 to r %.0f, 80 wide"
                      % (d["r_base"], 2 * d["bore"], d["r_lobe"]),
-                     "3 x 4 PVC link socket bolts D5.5 (M5) at the socket pattern, r 150 (link.angle)",
+                     "3 x 4 PVC link socket bolts D%.1f (M5 clearance, plain holes) at the socket pattern, r 150 (link.angle)" % d["sock_d"],
                      "3 x jack-screw pass hole D29 at r 205 (30 / 150 / 270): the Dold EBFM14x3 flange nut (D48 x 12, body D28, L 35) floats under the plate on 3 shoulder screws",
                      "3 x 3 nut-flange M4 tapped (D3.3) through, PCD 38: inboard radial and +-60 from the outboard radial; ligament 2.5 to the pass hole",
                      "3 x 4 top-bracket M5 clearance D5.5 at s 198 / 214, |t| 47.35; washer plates on top",

@@ -110,7 +110,7 @@ def export(p=None):
     L.export_part("top_bracket", tops, {
         "module": "build_parts/ring_brackets.py", "make": "printed CF-PC", "material": "printed", "moves": True,
         "print_placement": {i: PRINT_PLACEMENT[i] for i, _ in tops},
-        "features": ["flange 10 on the HGH15CA face s 222 to 232, z_S 1668.69 to 1725.39 (block centre 1694.69 +- 26.7)",
+        "features": ["flange 10 on the HGH15CA face s %.0f to %.0f, z_S 1668.69 to 1725.39 (block centre 1694.69 +- 26.7)" % (FACE_S - L.G(p, "printed.flange_thickness"), FACE_S),
                      "4 x D4.5 on 26 x 26; steel washer plate 40 x 40 x 3 in a pocket under the M4 heads (top_bracket.washer_plate)",
                      "two bar halves 10 thick at |t| 17.5 to 59.7 (the screw passes between them, 10.5 clear)",
                      "two radial blades 4 thick (s 204 to 208) to 8 bolting pads under the ring",

@@ -58,10 +58,11 @@ def build_carrier(p, x):
 
 def export(p=None):
     p = p or L.params()
+    d = dims(p)
     L.export_part("stabilizer_ring", [("stabilizer_ring", build_ring(p))], {
         "module": "build_parts/stabilizer.py", "make": "machined 6061 plate", "material": "aluminium", "moves": True,
         "features": ["ring OD 330 / ID 200 x 20", "3 roller pockets r to 112, 36 wide, full depth, at 30 / 150 / 270",
-                     "3 x 4 PVC link socket bolts D5.5 at r 150, 90 / 210 / 330", "3 x 2 carrier shoulder-screw holes D5 H7 at r 104, t +-23",
+                     "3 x 4 PVC link socket bolts D%.1f at r 150, 90 / 210 / 330" % d["sock_d"], "3 x 2 carrier shoulder-screw holes D5 H7 at r 104, t +-23",
                      "3 x 8 bottom-bracket M5 clearance D5.5, 2 columns x 4 rows on the arm side step8col.ARM_SIDE (a -t, b and c +t); washer plates under the heads"]})
     L.export_part("roller_carrier", [(f"roller_carrier_{x}", build_carrier(p, x)) for x in "abc"], {
         "module": "build_parts/stabilizer.py", "make": "machined steel", "material": "steel", "moves": True,

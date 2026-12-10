@@ -10,14 +10,12 @@ HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() els
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import step8pd as pd  # noqa: E402
-import step8pd_ext_b2a as ext  # noqa: E402
 import step8lib as L  # noqa: E402
 
 FEATS = {f"cleat_block_{x}": ["Block", "TonguePocket", "BoltHoles", "KeeperClearance", "KeeperTap"] for x in "abc"}
 
 
 def main():
-    ext.install()
     p = L.params()
     g = lambda k: L.G(p, k)
     LS = pd.load_module("lift_stack")

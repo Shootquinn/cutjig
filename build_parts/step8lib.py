@@ -199,7 +199,7 @@ def export_part(part_id, instances, meta):
         o.Label = iid
         o.Shape = sol
         objs.append(o)
-        bb = sol.BoundBox
+        bb = sol.optimalBoundingBox(False, False)      # tight: the plain BoundBox of a BSpline (thread) face includes its control points, up to 4.2 mm wide
         rec.append({"id": iid, "valid": bool(sol.isValid()), "solids": len(sol.Solids), "volume_mm3": round(sol.Volume, 3),
                     "bbox": [round(v, 3) for v in (bb.XMin, bb.YMin, bb.ZMin, bb.XMax, bb.YMax, bb.ZMax)]})
     doc.recompute()

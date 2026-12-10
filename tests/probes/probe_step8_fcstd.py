@@ -45,6 +45,14 @@ def baked(sh):
     return c.Solids[0] if len(c.Solids) == 1 else c      # a one-solid Compound (Part.getShape of a Body) has no CenterOfMass
 
 
+def global_baked(sh, body):
+    """Feature shape in the jig frame: baked(), then the Body.Placement (a PartDesign feature Shape is in the Body frame; sketch.getGlobalPlacement is global)."""
+    c = baked(sh).copy()
+    if body is not None:
+        c.transformShape(body.Placement.toMatrix())
+    return c
+
+
 def solid_stats(sh):
     bb = sh.optimalBoundingBox(True, False)
     c = sh.CenterOfMass
@@ -74,8 +82,9 @@ def feature_rec(f):
            "nominal_dir": [nominal.x, nominal.y, nominal.z], "effective_dir": [eff.x, eff.y, eff.z],
            "reversed": rev, "midplane": (f.SideType != "One side") if "SideType" in f.PropertiesList else bool(getattr(f, "Midplane", False)), "half_space_ok": None, "dv_sign_ok": None}
     try:
-        fs = baked(f.Shape)
-        base = baked(f.BaseFeature.Shape) if getattr(f, "BaseFeature", None) is not None and not f.BaseFeature.Shape.isNull() else None
+        body = f.getParentGeoFeatureGroup()
+        fs = global_baked(f.Shape, body)
+        base = global_baked(f.BaseFeature.Shape, body) if getattr(f, "BaseFeature", None) is not None and not f.BaseFeature.Shape.isNull() else None
         if kind == "Pad":
             d = fs.cut(base) if base is not None else fs
             dv = fs.Volume - (base.Volume if base is not None else 0.0)

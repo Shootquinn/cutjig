@@ -16,7 +16,6 @@ FEATS = {f"descent_post_{x}": ["Post", "JointTaps", "PadTaps"] for x in "abc"}
 
 
 def main():
-    ext.install()
     p = L.params()
     g = lambda k: L.G(p, k)
     LS = pd.load_module("lift_stack")

@@ -19,7 +19,7 @@
   "pad_interference_r": 0.10000000000000853
  },
  "features": [
-  "thread as root bore (helix at the production pass)",
+  "internal thread: helical groove cut as a male stud (stud-subtract, BSpline faces)",
   "washer pocket, 3 press pads, tab",
   "dust skirt",
   "2 wings span 230",
@@ -36,7 +36,7 @@
    "bbox": [
     -112.757,
     -112.757,
-    241.95,
+    246.139,
     112.757,
     112.757,
     302.139

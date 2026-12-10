@@ -1,4 +1,4 @@
-"""Step 8.75.11 (batch B4, rings and brackets) helpers that step8pd.py does not have; candidates for step8pd. Runs under freecadcmd.
+"""Step 8.75.11 (batch B4, rings and brackets) helpers that step8pd.py does not have (single batch). Runs under freecadcmd.
   lobed_outline  closed outline of a disc with radial lobes: arcs about the origin and straight lobe sides, DoF 0, named handles
   circles        many circles of one diameter in one sketch (hole centres), every centre named and pinned
   rect           rectangle by its four corners, named p<i>_<axis>; the thin wrapper that keeps the part scripts short
@@ -64,15 +64,3 @@ def rect(pb, sk, x0, x1, y0, y1, prefix, axes=("x", "y")):
     """Rectangle by its corners (x0, y0), (x1, y0), (x1, y1), (x0, y1); poly() names p<i>_<axis> become <prefix><i>_<axis>."""
     return pb.poly(sk, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], prefix, axes)
 
-
-def col_sketch(pb, body, label, plane, theta_deg, offset=None):
-    """Sketch drawn in a column frame (s radial, t tangential, z) on a Body whose Placement is identity (jig frame). offset = pd.off(u, v, n) as for the
-    column at azimuth 0; the sketch is turned by theta_deg about the jig axis through AttachmentOffset = P_sup^-1 Rz(theta) P_sup offset0, so the sketch
-    placement is Rz(theta) * (P_sup * offset0) and the numbers in the sketch are the column-frame numbers. Reason: the probe and the build-time
-    direction check (step8pd.direction_problems) compare the feature shape (body-local frame) with the GLOBAL sketch plane; with a rotated Body.Placement
-    they disagree whenever the sketch normal is not the jig axis (found on the top bracket YZ sketch, min -491.95 mm), with a identity Body.Placement they agree."""
-    sk = pb.sketch(body, label, plane, offset)
-    sup = sk.AttachmentSupport[0][0].Placement
-    o0 = offset if offset is not None else pd._App().Placement()
-    sk.AttachmentOffset = sup.inverse().multiply(pd.azimuth(theta_deg)).multiply(sup).multiply(o0)
-    return sk

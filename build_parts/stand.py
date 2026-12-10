@@ -52,9 +52,11 @@ def build_box(p):
 def export(p=None):
     p = p or L.params()
     box, bh = build_box(p)
+    bl, bh_, bd = L.G(p, "loadcell.box")                       # length, height, depth in plan
+    bx0, bx1, by0, by1 = L.G(p, "loadcell.box_xy")
     L.export_part("loadcell_box", [("loadcell_box", box)], {
         "module": "build_parts/stand.py", "make": "bought enclosure, 4 wood screws", "material": "bought", "holes_design": {"loadcell_box": bh},
-        "features": ["envelope 80 x 30 x 50 on the plywood beside foot c", "lamp hole D16 in the lid (M-6)", "4 x 4.5 wood-screw holes in the floor (pilot 3.0 match-drilled in the plywood)", "cable entry: 1 x M20 gland, hole 20.5 in the +x wall at y -285, z_S 44"]})
+        "features": ["envelope %g x %g x %g on the plywood beside foot c" % (bl, bd, bh_), "lamp hole D16 in the lid (M-6)", "4 x 4.5 wood-screw holes in the floor (pilot 3.0 match-drilled in the plywood)", "cable entry: 1 x M20 gland, hole %g in the +x wall at y %g, z_S 44" % (L.G(p, "loadcell.cable_entry")[1], (by0 + by1) / 2.0)]})
 
 
 if __name__ in ("__main__", "stand"):

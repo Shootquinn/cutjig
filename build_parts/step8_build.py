@@ -41,7 +41,7 @@ def main():
             "holes_design": {"stand_receiver": holes}, "record": rec,
             "features": ["plinth flange 6 / bolt cavity 8 / floor 6", "4 x 6.6 through the flange at base.stand_node_bolts", "4 drain pockets 14 x 8",
                          "receiver.floor_hole_dia 80 floor hole (driver reach)", "register bore, key slot 37 deg, collet torque-key slot -53 deg",
-                         "external thread as its major cylinder over 6 turns (helix at the production pass)"]})
+                         "external thread: 6-turn helical groove (cadlib.thread_ridge_stud, BSpline faces)"]})
     if "collet" in want:
         m = load("collet_family")
         fam = m.step8_family(p)
@@ -61,7 +61,7 @@ def main():
         sol, rec = m.step8_wingnut(p)
         L.export_part("wingnut", [("wingnut", sol)], {
             "module": "build_parts/nut.py", "make": "printed", "material": "printed", "print_placement": {"wingnut": []}, "record": rec,
-            "features": ["thread as root bore (helix at the production pass)", "washer pocket, 3 press pads, tab", "dust skirt", "2 wings span 230",
+            "features": ["internal thread: helical groove cut as a male stud (stud-subtract, BSpline faces)", "washer pocket, 3 press pads, tab", "dust skirt", "2 wings span 230",
                          "4 tommy bosses"]})
     if "washer" in want:
         m = load("washer")

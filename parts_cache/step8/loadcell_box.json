@@ -85,10 +85,10 @@
   ]
  },
  "features": [
-  "envelope 80 x 30 x 50 on the plywood beside foot c",
+  "envelope 80 x 40 x 50 on the plywood beside foot c",
   "lamp hole D16 in the lid (M-6)",
   "4 x 4.5 wood-screw holes in the floor (pilot 3.0 match-drilled in the plywood)",
-  "cable entry: 1 x M20 gland, hole 20.5 in the +x wall at y -285, z_S 44"
+  "cable entry: 1 x M20 gland, hole 20.5 in the +x wall at y -280, z_S 44"
  ],
  "part": "loadcell_box",
  "step": "output/step8/loadcell_box.step",
