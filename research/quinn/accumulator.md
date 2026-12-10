@@ -1,5 +1,5 @@
 # Accumulator: Core Cutter Test Jig
-## Last updated: 2026-12-09 (Step 12.5 close)
+## Last updated: 2026-12-10 (Step 12.6.0 close)
 
 ### The Manager
 - Step 0 open: scoped as drafting variant; set launch order (Engineer, Software Engineer, then four parallel reviewers, Designer, Engineer revise); named Motor Designer, Space Resources Engineer, Recruiter as not needed, with revisit triggers (spindle drive in jig scope; TRL claim in report; ergonomic/tolerancing gap).
@@ -22,6 +22,8 @@
   Lessons: T3D-4 pinned absolute heights and broke twice (option B, plywood): common cause, fixed by reading keys. Opens state the floor boundary condition; three late floor rulings (free-standing, plywood, L6 cancelled) drove mid-run redirects.
 - Step 12.5: open (5-item scope, 7-row sequence, ceiling 70, one test plan for the deliverable, lift-stack note resolved to the buy list). Close: READY; checker 59/59, 7 controls fire, Designer PASS WITH FIXES landed, Sean's 16 findings at the top of his gameplan (853188e). Clerical: test plan has no signature line; four shopping lines keep "12.1" or a file citation.
   Lesson (common cause): the checker keyed on release names, which forced duplicate shopping lines (D4) and collided with the Designer's d5 name cut. Key reader-facing checkers on row ids; let the reader page carry names.
+- Step 12.6.0 (drafting variant): open (scope, D1 to D7, M1 to M8, four specialists). Close: READY for the human gate, D1 to D7 MET, six close edits: socket-floor label (rod end -49.33, floor -51.33, gap 2.0); TE-M7 amendment to 12.6.1 (the amended test bottomed the rod and locked the slip joint); 12.6.8 "dispositioned" clause cut (63 green); bevel creep basis restored; stage and output fields; dowel stock length. One gate item (support-box ownership).
+  Correction received: M1 had Sean rebuild drill_ring before anyone checked the existing lobe holes; SE 1 showed they fit; orchestrator withdrew the rebuild. Lesson: in an open, check whether an existing interface serves before moving its ownership.
 
 ### The Loftsman
 - Position: analytic definition before any solid; Tr 60 x 8 is impossible (60 mm major is smaller than a 90 to 105 mm core); thread major is an output of the radial chain (about 165 mm at 20 degree cone); 45/45 trapezoid; releasing cone; alternating slits; 7 collets at 2.5 mm; holding torque about 6.9 to 8.1 N m at 12 N m nut torque.
@@ -38,6 +40,8 @@
   Correction received: the uncut cylinder formula left tilted end caps 6.59 outside the z band (10 C findings in run 6); the Engineer cut on the band. Still relevant: S2 back_cap / hanger N figure 0.32 mm2 stale.
 - Step 12.3 cross-review: SIGN WITH EDITS (6). Closed-form stroke 615.60 matched the build; found L5 (M8 rod top stack in the pinion envelope, invisible because rods ended at the ring underside). Ruled: tapped blind, lock nut below.
 - Step 12.4 cross-review: L1 to L5 SOUND or one-edit (L3 NO ROLE keys, L4 wedge table, L5 M4 heads 9.10 from the screw, counterbore 4.5); all landed. WITHHELD on L6 (core moment F*L_c missing: ring 0.0388 N/um low band at L_c 500). Human closed stiffness and cancelled L6. Strength: hand bounds 24.5 to 49.1 N bracketed the 31.6 N uplift figure.
+- Step 12.6.0 review: SIGN WITH EDITS, 7 FIX and 2 NOTE, all accepted. Strongest calls: full straight-bevel tooth definition (Tredgold heel, wrapped pinion sections, 0.36 planar error); bevel OD 336.64 Gleason over 337.15 (orchestrator adopted); quarter-turn rule replaced by a twist bound (one segment errs 0.27); race web 2.03 (MAT 4.21 does not reproduce). 899 of 900 words.
+  Weakness: LO 6 wrote the socket floor as "-51.33 = 31.91 - 81.24"; the arithmetic gives -49.33 (rod end), the floor sits 2.0 below. The label carried into the revision and TE-M7. Fixed at close.
 
 ### The Software Engineer
 - Position: write the whole CAD suite first with pending thresholds; about 130 report tests; full re-measure script.
@@ -53,6 +57,8 @@
 - Step 12.3: plan signed 48 tests (26 red), Amendment R1 (31 red), R2 two controls; 52 green at 6b. Under the 500 ceiling.
 - Step 12.4: plan signed 70 (33 red); G1 69, G2 74. G3 and its floor-contact block were signed by the Engineer with Software Engineer review pending; the T3D-4 echo fix (1c29eb8) went in without review. Weakness: T3D-4 pinned absolute z twice, broken by option B (-12) and the plywood (+21.05). Rule going forward: height tests read base keys; review every amendment before the dependent build.
 - Step 12.5: test plan and checker, 59 tests under the 70 ceiling, red 58 of 59 on stubs, 7 controls fire, `--selftest` fixture from release/. Accepted whole; served as the column contract for Wave 1 and integration. Weakness: X1 passes on a stub; tests keyed on release names (his own Problem 3) caused the D4 doubles and the d5/P6 conflict; plan carries no signature line. The checker passed all 9 Designer majors: structural tests do not see reader defects.
+- Step 12.6.0: one test plan for the released top end, 62 then 63 tests under 80, a control per scripted check, keyed on part ids and release `Id` / `Cache part`, Sean's parity and sweep machinery by import, signature line present (blank until 12.6.1). Amendments 16 applied, 2 modified, signed by him. Right: 0.01 mm3 gate, counted sweep coverage (TE-K1), the DN 63 (r) plant in a relative-fixed pair.
+  Weakness: amended TE-M7 from the review sentence without the BC stack row; it put the rod on the socket floor, closing the 2.0 slip-joint gap. Third test in three steps to place a part without re-deriving from source (12.2 T3D-2, 12.4 T3D-4). Amendment routed to 12.6.1.
 
 ### The Systems Engineer
 - Position: no load case, force loop ambiguous, release undefined, binding tolerance is core versus iris aperture, hard-stop load path runs through a printed nut, hand-off to upper assembly lacks an interface, test plan covers parts not the system, report overstates its thesis, about 60 tests suffice.
@@ -62,6 +68,7 @@
 - Step 12.3: side-stiffness requirement re-derived for the test jig: k_min 0.134 N/um (100 N tip case), 0.038 precast-only alternative; R1 budget put the whole 0.730 tip budget on stabilizer-to-frame, 0.143 gates both paths. Accepted.
 - Step 12.4 3b: printed-bracket basis (PETG, joint terms, creep); bottom bracket needed two blocks; proposed a split requirement (0.143 / ~0.09), rejected at 3g (single 0.143). Material later went to CF-PC by the Engineer; moduli ASSUMED.
 - Step 12.5: gap list (six top-end parts, owners, release paths) and findings F16 to F26: no drive-top-end step in Sean's table, R34 to R45 working values, W 63.668 kg on ASSUMED masses (about 13 kg capture-lift headroom), isolator and stop sleeve without bom rows, no cable route for 9 moving-ring motors, no step releasing 12.1 parts, PSRU prints outside the print budget. Accepted whole; 6 findings to Sean, 4 to Quinn, 1 to the human.
+- Step 12.6.0 review: SIGN WITH EDITS, 8 FIX and 4 NOTE, all accepted or modified. Strongest call: SE 1, the boxes fit Sean's existing lobe holes, so no drill_ring rebuild (orchestrator withdrew M1's rebuild). Also: NEMA 23 keep-out 10.5 into the bridge span (SE 2, redesigned with a turned motor and side lead box), G_MIN floor and ring-borne floor, revolved envelopes for rotating parts, TE-P3 / P4 against Sean's concurrent params edits. 863 of 900 words.
 
 ### The Designer
 - Position: four first-hour defects (clamp cannot hold; nut is clamp and crash target; wrong-collet defence is a label; core loading is three-handed); params review before geometry; captured-flange nut; caddy, color, notches, witness line; footprint and tip-over; image-capable reviewer for renders. Text-only: no visual gate run.
@@ -95,6 +102,8 @@
 - Step 12.3: R1 layout (0/600 split, stroke 600, capture 475), build d9b2ce8 (48 pass, 10 controls, stabilizer 0.1520 two-block), 6b after a reboot cut (042f715, 52 pass), DOCX. Weakness: s3d_report.py crash masked as exit 0; run_all.sh now logs per-stage exits.
 - Step 12.4: layout R 290, two rail runs, travel 625 / capture 500; 3a2 STAR base and gusseted CF-PC brackets; build 5ada76e free-standing floor contact (ring 0.1738 / 0.1535, stabilizer 0.2504 / 0.2092, no uplift). First free-standing pass went to a welded SHS base on a hub-only support: rejected by the orchestrator. 6b landed L1 to L5, T1/T3/T5, Y1 to Y9, plywood (margin 76.06, 19 x M6), one FCStd; filed the T3D-4 defect without editing the test. Correction: signed G3 test amendments himself.
 - Step 12.5 Wave 1: find list (106 release rows plus 12.1 top-end stock, six groups), tool and operation map (61 operations, 7 mill and 1 lathe FLAG), assembly-order walk, findings F1 to F15. Accepted; seven top-end item names later renamed to drop "12.1" (d5). Found the bom doubles (Tr14x3 bars, roll-in T-nuts), the roller-carrier and anchor_cover hole gaps, the S5/A2 day-plan straddle. Weakness: top-end rows lack sizes 12.1 never gave (bevel thickness, pinion section, insert ring section); flagged as F11, not invented.
+- Step 12.6.0: plan and revision of Step 12.6 (8 sub-steps, part list with make routes, F11 sizes set with bases, Context Recipes, note to Sean, one gate item). Dispositioned 25 rows, 0 rejected; designed SE 2 on Quinn's side (NEMA 23 turned, lead box, rear keep-out 14.0, gap 10.5, bridge stays). Printed CF-PC bevels and pinions for the first build, machined route kept as `make_alt`.
+  Weaknesses: the revision dropped the plan's creep sentence from the bevel make route (word-cap cut of a deciding basis); copied LO 6's socket-floor label; 12.6.8 Done allowed "dispositioned" failures. All fixed at close. 3,072 of 3,500 words.
 
 ### The Editor
 - (no entries yet; first run at Step 17)
