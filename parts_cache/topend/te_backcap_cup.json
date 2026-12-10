@@ -1,0 +1,159 @@
+{
+ "module": "build_parts/pd_te_backcap_cup.py",
+ "part": "te_backcap_cup",
+ "make": "print",
+ "material": "PETG",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "cup and bores",
+  "bolt hole",
+  "nut pocket",
+  "nut pocket pattern",
+  "ring pin dowel hole",
+  "ring pin dowel hole pattern",
+  "barrel dowel hole",
+  "barrel dowel hole pattern"
+ ],
+ "mass_kg": 1.6506,
+ "volume_mm3": 1299665.177,
+ "bbox": [
+  -118.0,
+  -118.001,
+  -128.5,
+  118.0,
+  118.001,
+  0.0
+ ],
+ "density_g_cm3": 1.27,
+ "step": "output/topend/te_backcap_cup.step",
+ "record": {
+  "profile_rz": [
+   [
+    110.0,
+    -128.5
+   ],
+   [
+    118.0,
+    -128.5
+   ],
+   [
+    118.0,
+    0.0
+   ],
+   [
+    10.25,
+    0.0
+   ],
+   [
+    10.25,
+    -12.0
+   ],
+   [
+    103.0,
+    -12.0
+   ],
+   [
+    103.0,
+    -40.2
+   ],
+   [
+    110.0,
+    -40.2
+   ]
+  ],
+  "seam_deg": 15.0,
+  "bolt_holes": [
+   6.6,
+   221.0,
+   [
+    0.0,
+    30.0,
+    60.0,
+    90.0,
+    120.0,
+    150.0,
+    180.0,
+    210.0,
+    240.0,
+    270.0,
+    300.0,
+    330.0
+   ],
+   [
+    -34.4,
+    0.0
+   ]
+  ],
+  "nut_pockets": [
+   10.2,
+   5.4,
+   [
+    104.611,
+    118.0
+   ],
+   [
+    -30.4,
+    -25.0
+   ]
+  ],
+  "ring_pin_holes": [
+   4.0,
+   [
+    90.0,
+    210.0,
+    330.0
+   ],
+   [
+    -80.3,
+    -48.2
+   ],
+   [
+    106.0,
+    118.0
+   ]
+  ],
+  "barrel_dowel_holes": [
+   4.0,
+   [
+    30.0,
+    90.0,
+    150.0,
+    210.0,
+    270.0,
+    330.0
+   ],
+   -123.5,
+   [
+    73.0,
+    118.0
+   ]
+  ],
+  "feature_counts": {
+   "bore": 3,
+   "bolt hole": 12,
+   "nut pocket": 12,
+   "ring pin dowel hole": 6,
+   "barrel dowel hole": 6
+  },
+  "print_orientation": "aft face (z_F 0) on the bed, build Z = -z_F"
+ },
+ "instances": [
+  {
+   "id": "te_backcap_cup",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1299665.177,
+   "bbox": [
+    -118.0,
+    -118.001,
+    -128.5,
+    118.0,
+    118.001,
+    0.0
+   ]
+  }
+ ],
+ "print_round": true
+}

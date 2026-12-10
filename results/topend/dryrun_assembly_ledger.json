@@ -1,0 +1,505 @@
+{
+ "sentinel": "TE_ASM_LEDGER_OK",
+ "generated_by": "build_parts/te_assemble.py",
+ "parts_dir": "C:/Users/Quinn Morley/AppData/Local/Temp/claude/s/548801345784/scratchpad/dry_cache",
+ "pose_order": [
+  "load",
+  "start",
+  "capture_end",
+  "park",
+  "top_stop"
+ ],
+ "poses": {
+  "load": 125.0,
+  "start": 0.0,
+  "capture_end": -500.0,
+  "park": 130.16,
+  "top_stop": 135.16
+ },
+ "park_dz": 5.159999999999968,
+ "pose_source": "results/probes/step8_assembly.json",
+ "join": {
+  "ring_zmin": 1744.39,
+  "ring_underside_zF": -88.0,
+  "join_dz": 1832.39,
+  "formula": "z_jig = z_F + drill_ring z min - te_join.ring_underside_zF",
+  "sean_N5": 1832.41,
+  "vs_sean_N5": -0.02
+ },
+ "rule": "Link.Placement = T(0,0,join_dz + dz) * Source.Placement; every top-end link is moving: Placement.Base.z = Poses.dz_moving + join_dz + source base z",
+ "source_base_z_nonzero": [],
+ "partial": false,
+ "missing_designs": [],
+ "missing_instances": [],
+ "instances": [
+  {
+   "id": "te_dry_backcap_0",
+   "part": "te_dry_backcap",
+   "group": "moving",
+   "proxy": false,
+   "rotates": true,
+   "source_type": "PartDesign::Body",
+   "json_bbox": [
+    -118.0,
+    -118.0,
+    -128.5,
+    118.0,
+    118.0,
+    0.0
+   ],
+   "json_bbox_min": [
+    -118.0,
+    -118.0,
+    -128.5
+   ],
+   "world_bbox_min_start": [
+    -118.0,
+    -118.0,
+    1703.89
+   ],
+   "source_placement": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "link_placement_start": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     1832.39
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "source_volume": 5621044.389953,
+   "source_extent": [
+    236.0,
+    236.0,
+    128.5
+   ]
+  },
+  {
+   "id": "te_dry_box_0",
+   "part": "te_dry_box",
+   "group": "moving",
+   "proxy": false,
+   "rotates": false,
+   "source_type": "PartDesign::Body",
+   "json_bbox": [
+    -36.0,
+    178.83,
+    -76.0,
+    36.0,
+    257.83,
+    84.06
+   ],
+   "json_bbox_min": [
+    -36.0,
+    178.83,
+    -76.0
+   ],
+   "world_bbox_min_start": [
+    -36.0,
+    178.83,
+    1756.39
+   ],
+   "source_placement": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "link_placement_start": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     1832.39
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "source_volume": 910421.28,
+   "source_extent": [
+    72.0,
+    79.0,
+    160.06
+   ]
+  },
+  {
+   "id": "te_dry_box_1",
+   "part": "te_dry_box",
+   "group": "moving",
+   "proxy": false,
+   "rotates": false,
+   "source_type": "PartDesign::Body",
+   "json_bbox": [
+    -241.28733,
+    -160.091915,
+    -76.0,
+    -136.871323,
+    -58.238085,
+    84.06
+   ],
+   "json_bbox_min": [
+    -241.28733,
+    -160.091915,
+    -76.0
+   ],
+   "world_bbox_min_start": [
+    -241.28733,
+    -160.091915,
+    1756.39
+   ],
+   "source_placement": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "link_placement_start": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     1832.39
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "source_volume": 910421.28,
+   "source_extent": [
+    104.416007,
+    101.853829,
+    160.06
+   ]
+  },
+  {
+   "id": "te_dry_box_2",
+   "part": "te_dry_box",
+   "group": "moving",
+   "proxy": false,
+   "rotates": false,
+   "source_type": "PartDesign::Body",
+   "json_bbox": [
+    136.871323,
+    -160.091915,
+    -76.0,
+    241.28733,
+    -58.238085,
+    84.06
+   ],
+   "json_bbox_min": [
+    136.871323,
+    -160.091915,
+    -76.0
+   ],
+   "world_bbox_min_start": [
+    136.871323,
+    -160.091915,
+    1756.39
+   ],
+   "source_placement": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "link_placement_start": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     1832.39
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "source_volume": 910421.28,
+   "source_extent": [
+    104.416007,
+    101.853829,
+    160.06
+   ]
+  },
+  {
+   "id": "te_dry_plant_0",
+   "part": "te_dry_plant",
+   "group": "moving",
+   "proxy": false,
+   "rotates": false,
+   "source_type": "PartDesign::Body",
+   "json_bbox": [
+    -20.0,
+    -290.0,
+    20.0,
+    -10.0,
+    -270.0,
+    30.0
+   ],
+   "json_bbox_min": [
+    -20.0,
+    -290.0,
+    20.0
+   ],
+   "world_bbox_min_start": [
+    -20.0,
+    -290.0,
+    1852.39
+   ],
+   "source_placement": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "link_placement_start": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     1832.39
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "source_volume": 2000.0,
+   "source_extent": [
+    10.0,
+    20.0,
+    10.0
+   ]
+  }
+ ],
+ "sha256": "866d4ac56a0ee76a86e0e626ad163b48fe32fa27714ee73727a45e250c2824f6",
+ "jig_check": {
+  "load": {
+   "dz": 125.0,
+   "ring_zmin": 1869.3899999999999,
+   "ring_zmin_expected": 1869.39,
+   "zF_underside_plane_jig": 1869.39,
+   "underside_mismatch": -0.0,
+   "te_link_z_worst": 0.0
+  },
+  "start": {
+   "dz": 0.0,
+   "ring_zmin": 1744.3899999999999,
+   "ring_zmin_expected": 1744.39,
+   "zF_underside_plane_jig": 1744.39,
+   "underside_mismatch": -0.0,
+   "te_link_z_worst": 0.0
+  },
+  "capture_end": {
+   "dz": -500.0,
+   "ring_zmin": 1244.3899999999999,
+   "ring_zmin_expected": 1244.39,
+   "zF_underside_plane_jig": 1244.39,
+   "underside_mismatch": -0.0,
+   "te_link_z_worst": 0.0
+  },
+  "park": {
+   "dz": 130.16,
+   "ring_zmin": 1874.55,
+   "ring_zmin_expected": 1874.5500000000002,
+   "zF_underside_plane_jig": 1874.5500000000002,
+   "underside_mismatch": -0.0,
+   "te_link_z_worst": 0.0
+  },
+  "top_stop": {
+   "dz": 135.16,
+   "ring_zmin": 1879.55,
+   "ring_zmin_expected": 1879.5500000000002,
+   "zF_underside_plane_jig": 1879.5500000000002,
+   "underside_mismatch": -0.0,
+   "te_link_z_worst": 0.0
+  }
+ },
+ "jig_with_topend": {
+  "path": "C:\\Users\\Quinn Morley\\AppData\\Local\\Temp\\claude\\s\\548801345784\\scratchpad\\dry_out\\jig_with_topend.FCStd",
+  "sean_links": 266,
+  "topend_links": 5,
+  "sean_assembly": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\step8\\jig_assembly.FCStd"
+ }
+}

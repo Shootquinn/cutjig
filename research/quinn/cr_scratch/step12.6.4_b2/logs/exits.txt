@@ -1,0 +1,25 @@
+te_planet_pin_out exit 0
+te_cross_pin exit 0
+te_sun_bushing_lower exit 0
+te_dowel_barrel exit 0
+te_ptfe_washer exit 0
+te_dowel_iris_flange exit 0
+te_dowel_ring_pin exit 0
+te_retainer_in exit 0
+te_sun_bushing_upper exit 0
+te_planet_pin_in exit 0
+te_thrust_washer exit 0
+te_race_ball exit 0
+te_fastener_heads exit 0
+te_fastener_heads exit 0 (rerun)
+te_cross_pin exit 0 (dup_labels rebuild)
+te_planet_pin_out exit 0 (dup_labels rebuild)
+te_sun_bushing_upper exit 0 (dup_labels rebuild)
+te_dowel_iris_flange exit 0 (dup_labels rebuild)
+te_ptfe_washer exit 0 (dup_labels rebuild)
+te_dowel_barrel exit 0 (dup_labels rebuild)
+te_retainer_in exit 0 (dup_labels rebuild)
+te_planet_pin_in exit 0 (dup_labels rebuild)
+te_dowel_ring_pin exit 0 (dup_labels rebuild)
+te_thrust_washer exit 0 (dup_labels rebuild)
+te_race_ball exit 0 (dup_labels rebuild)

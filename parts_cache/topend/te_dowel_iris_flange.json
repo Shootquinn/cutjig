@@ -1,0 +1,128 @@
+{
+ "module": "build_parts/pd_te_dowel_iris_flange.py",
+ "part": "te_dowel_iris_flange",
+ "make": "bought",
+ "material": "steel",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "dowel"
+ ],
+ "mass_kg": 0.0071,
+ "volume_mm3": 904.779,
+ "bbox": [
+  -105.923,
+  -122.0,
+  17.91,
+  105.923,
+  122.0,
+  29.91
+ ],
+ "density_g_cm3": 7.85,
+ "step": "output/topend/te_dowel_iris_flange.step",
+ "record": {
+  "d": 4.0,
+  "l": 12.0,
+  "r": 120.0,
+  "theta": [
+   30.0,
+   90.0,
+   150.0,
+   210.0,
+   270.0,
+   330.0
+  ],
+  "z": [
+   17.91,
+   29.91
+  ]
+ },
+ "instances": [
+  {
+   "id": "te_dowel_iris_flange_030",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 150.796,
+   "bbox": [
+    101.923,
+    58.0,
+    17.91,
+    105.923,
+    62.0,
+    29.91
+   ]
+  },
+  {
+   "id": "te_dowel_iris_flange_090",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 150.796,
+   "bbox": [
+    -2.0,
+    118.0,
+    17.91,
+    2.0,
+    122.0,
+    29.91
+   ]
+  },
+  {
+   "id": "te_dowel_iris_flange_150",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 150.796,
+   "bbox": [
+    -105.923,
+    58.0,
+    17.91,
+    -101.923,
+    62.0,
+    29.91
+   ]
+  },
+  {
+   "id": "te_dowel_iris_flange_210",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 150.796,
+   "bbox": [
+    -105.923,
+    -62.0,
+    17.91,
+    -101.923,
+    -58.0,
+    29.91
+   ]
+  },
+  {
+   "id": "te_dowel_iris_flange_270",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 150.796,
+   "bbox": [
+    -2.0,
+    -122.0,
+    17.91,
+    2.0,
+    -118.0,
+    29.91
+   ]
+  },
+  {
+   "id": "te_dowel_iris_flange_330",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 150.796,
+   "bbox": [
+    101.923,
+    -62.0,
+    17.91,
+    105.923,
+    -58.0,
+    29.91
+   ]
+  }
+ ],
+ "stock": "ISO 2338 m6 4 x 12"
+}

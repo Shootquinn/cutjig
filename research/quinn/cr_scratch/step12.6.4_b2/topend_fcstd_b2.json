@@ -1,0 +1,9166 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796896495.3433082,
+ "freecad_version": "1.1.4",
+ "cache": "parts_cache\\topend",
+ "parts": {
+  "te_carrier_out_top": {
+   "fcstd": "parts_cache\\topend\\te_carrier_out_top.FCStd",
+   "exists": true,
+   "instances": {
+    "te_carrier_out_top": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Hole"
+     ],
+     "tip": "countersink",
+     "features": [
+      {
+       "name": "ring",
+       "type": "Pad",
+       "sketch": "RingSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -71.1
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 118815.03415876595,
+       "changed_volume": 118815.03415876595,
+       "along_min": 0.0,
+       "along_max": 5.0
+      },
+      {
+       "name": "pin_hole",
+       "type": "Pocket",
+       "sketch": "PinHoleSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -66.1
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -4712.388980384669,
+       "changed_volume": 4712.38898038469,
+       "along_min": 0.0,
+       "along_max": 5.0
+      },
+      {
+       "name": "countersink",
+       "type": "Hole",
+       "sketch": "CountersinkSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -66.1
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -558.1487026055693,
+       "changed_volume": 558.1487026055402,
+       "along_min": 0.0,
+       "along_max": 5.000000000000014
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "RingSketch",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "PinHoleSketch",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      },
+      {
+       "name": "CountersinkSketch",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      }
+     ],
+     "params_sha": "8aeef8bb0cd1fc419bdd7f4c32d188393fbaf396ff60fedfd86fedb1a40668ea",
+     "shape": true,
+     "volume": 113544.49647577571,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -92.0,
+      -92.0,
+      -71.10000000000001,
+      92.0,
+      92.0,
+      -66.1
+     ],
+     "com": [
+      -9.033810754201709e-15,
+      -3.1799814857683156e-15,
+      -68.60307444240617
+     ],
+     "bbox_min": [
+      -92.0,
+      -92.0,
+      -71.10000000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796896213.485189,
+   "step_file": "output\\topend\\te_carrier_out_top.step",
+   "step_exists": false
+  },
+  "te_cross_pin": {
+   "fcstd": "parts_cache\\topend\\te_cross_pin.FCStd",
+   "exists": true,
+   "instances": {
+    "te_cross_pin": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "pin",
+     "features": [
+      {
+       "name": "pin",
+       "type": "Pad",
+       "sketch": "PinSketch",
+       "normal": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "origin": [
+        -14.0,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "effective_dir": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 197.920337176157,
+       "changed_volume": 197.920337176157,
+       "along_min": 0.0,
+       "along_max": 28.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PinSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "da5a6e3b227078dfd0e52b68341c8fc0d1cea24d870d28fa5406f236bfe66ae5",
+     "shape": true,
+     "volume": 197.92033717615698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -14.000000000000018,
+      -1.5000000000000022,
+      18.410000000000004,
+      13.999999999999991,
+      1.5000000000000058,
+      21.410000000000018
+     ],
+     "com": [
+      -8.32890227696125e-15,
+      3.1502636844971976e-15,
+      19.91000000000001
+     ],
+     "bbox_min": [
+      -14.000000000000018,
+      -1.5000000000000022,
+      18.410000000000004
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796896288.4782531,
+   "step_file": "output\\topend\\te_cross_pin.step",
+   "step_exists": false
+  },
+  "te_dowel_barrel": {
+   "fcstd": "parts_cache\\topend\\te_dowel_barrel.FCStd",
+   "exists": true,
+   "instances": {
+    "te_dowel_barrel_030": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel",
+     "features": [
+      {
+       "name": "dowel",
+       "type": "Pad",
+       "sketch": "DowelSketch",
+       "normal": [
+        0.8660254037844386,
+        0.49999999999999983,
+        0.0
+       ],
+       "origin": [
+        63.219854476264025,
+        36.49999999999999,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844386,
+        0.49999999999999983,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844386,
+        0.49999999999999983,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 565.4866776461627,
+       "changed_volume": 565.4866776461627,
+       "along_min": -1.4432899320127035e-15,
+       "along_max": 45.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "1e9dab260681b5fb89cee101841eee7967635a9f717dee7b5b6961db60b98a10",
+     "shape": true,
+     "volume": 565.4866776461628,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      62.21985447626409,
+      34.767949192431175,
+      -125.50000000000011,
+      103.19099764656386,
+      60.73205080756893,
+      -121.50000000000011
+     ],
+     "com": [
+      82.70542606141397,
+      47.75,
+      -123.50000000000003
+     ],
+     "bbox_min": [
+      62.21985447626409,
+      34.767949192431175,
+      -125.50000000000011
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_dowel_barrel_090": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel001",
+     "features": [
+      {
+       "name": "dowel001",
+       "type": "Pad",
+       "sketch": "DowelSketch001",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        73.00000000000001,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 565.4866776461631,
+       "changed_volume": 565.4866776461631,
+       "along_min": 0.0,
+       "along_max": 45.00000000000002
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "1e9dab260681b5fb89cee101841eee7967635a9f717dee7b5b6961db60b98a10",
+     "shape": true,
+     "volume": 565.4866776461631,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -2.0000000000000404,
+      73.00000000000007,
+      -125.50000000000016,
+      1.9999999999999705,
+      118.00000000000013,
+      -121.50000000000014
+     ],
+     "com": [
+      4.0484927145384494e-14,
+      95.50000000000006,
+      -123.50000000000003
+     ],
+     "bbox_min": [
+      -1.9999999999999976,
+      73.00000000000006,
+      -125.50000000000011
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_dowel_barrel_150": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel002",
+     "features": [
+      {
+       "name": "dowel002",
+       "type": "Pad",
+       "sketch": "DowelSketch002",
+       "normal": [
+        -0.8660254037844386,
+        0.49999999999999983,
+        0.0
+       ],
+       "origin": [
+        -63.219854476264025,
+        36.49999999999999,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        0.49999999999999983,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        0.49999999999999983,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 565.4866776461628,
+       "changed_volume": 565.4866776461628,
+       "along_min": 7.549516567451064e-15,
+       "along_max": 45.000000000000014
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "1e9dab260681b5fb89cee101841eee7967635a9f717dee7b5b6961db60b98a10",
+     "shape": true,
+     "volume": 565.4866776461629,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -103.19099764656386,
+      34.767949192431146,
+      -125.50000000000011,
+      -62.21985447626412,
+      60.7320508075689,
+      -121.50000000000011
+     ],
+     "com": [
+      -82.70542606141396,
+      47.75000000000004,
+      -123.50000000000004
+     ],
+     "bbox_min": [
+      -103.19099764656386,
+      34.767949192431146,
+      -125.50000000000011
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_dowel_barrel_210": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel003",
+     "features": [
+      {
+       "name": "dowel003",
+       "type": "Pad",
+       "sketch": "DowelSketch003",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -63.219854476264025,
+        -36.500000000000014,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 565.4866776461631,
+       "changed_volume": 565.4866776461631,
+       "along_min": 5.329070518200751e-15,
+       "along_max": 45.00000000000003
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch003",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "1e9dab260681b5fb89cee101841eee7967635a9f717dee7b5b6961db60b98a10",
+     "shape": true,
+     "volume": 565.4866776461632,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -103.19099764656387,
+      -60.73205080756897,
+      -125.50000000000016,
+      -62.219854476264096,
+      -34.767949192431196,
+      -121.50000000000014
+     ],
+     "com": [
+      -82.70542606141396,
+      -47.750000000000036,
+      -123.50000000000007
+     ],
+     "bbox_min": [
+      -103.19099764656387,
+      -60.73205080756897,
+      -125.50000000000016
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_dowel_barrel_270": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel004",
+     "features": [
+      {
+       "name": "dowel004",
+       "type": "Pad",
+       "sketch": "DowelSketch004",
+       "normal": [
+        -1.5700924586837754e-16,
+        -1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        -1.6209256159527285e-14,
+        -73.0,
+        0.0
+       ],
+       "nominal_dir": [
+        -1.5700924586837754e-16,
+        -1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -1.5700924586837754e-16,
+        -1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 565.4866776461628,
+       "changed_volume": 565.4866776461628,
+       "along_min": -3.140184917367551e-16,
+       "along_max": 45.00000000000001
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch004",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "1e9dab260681b5fb89cee101841eee7967635a9f717dee7b5b6961db60b98a10",
+     "shape": true,
+     "volume": 565.4866776461628,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -2.0000000000000124,
+      -118.0000000000001,
+      -125.50000000000011,
+      1.9999999999999976,
+      -73.00000000000006,
+      -121.50000000000011
+     ],
+     "com": [
+      1.935033761759532e-15,
+      -95.50000000000006,
+      -123.50000000000003
+     ],
+     "bbox_min": [
+      -1.99999999999997,
+      -118.0000000000001,
+      -125.50000000000011
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_dowel_barrel_330": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel005",
+     "features": [
+      {
+       "name": "dowel005",
+       "type": "Pad",
+       "sketch": "DowelSketch005",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        63.219854476264004,
+        -36.500000000000036,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 565.4866776461625,
+       "changed_volume": 565.4866776461625,
+       "along_min": 3.3306690738754696e-16,
+       "along_max": 45.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch005",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "1e9dab260681b5fb89cee101841eee7967635a9f717dee7b5b6961db60b98a10",
+     "shape": true,
+     "volume": 565.4866776461629,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      62.21985447626408,
+      -60.73205080756896,
+      -125.50000000000011,
+      103.19099764656382,
+      -34.76794919243119,
+      -121.50000000000011
+     ],
+     "com": [
+      82.7054260614139,
+      -47.75000000000009,
+      -123.50000000000004
+     ],
+     "bbox_min": [
+      62.21985447626408,
+      -60.73205080756896,
+      -125.50000000000011
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796896288.4806502,
+   "step_file": "output\\topend\\te_dowel_barrel.step",
+   "step_exists": false
+  },
+  "te_dowel_iris_flange": {
+   "fcstd": "parts_cache\\topend\\te_dowel_iris_flange.FCStd",
+   "exists": true,
+   "instances": {
+    "te_dowel_iris_flange_030": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel",
+     "features": [
+      {
+       "name": "dowel",
+       "type": "Pad",
+       "sketch": "DowelSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        103.92304845413264,
+        59.99999999999999,
+        17.91
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 150.79644737231007,
+       "changed_volume": 150.79644737231007,
+       "along_min": 0.0,
+       "along_max": 12.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "16167008dc34f7527d18e34087a4bfadcc15ce5cfcee171a025210fc897fd0fa",
+     "shape": true,
+     "volume": 150.79644737231007,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      101.92304845413264,
+      57.99999999999999,
+      17.91,
+      105.92304845413264,
+      61.99999999999999,
+      29.91
+     ],
+     "com": [
+      103.92304845413264,
+      59.99999999999999,
+      23.91
+     ],
+     "bbox_min": [
+      101.92304845413264,
+      57.99999999999999,
+      17.91
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_dowel_iris_flange_090": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel001",
+     "features": [
+      {
+       "name": "dowel001",
+       "type": "Pad",
+       "sketch": "DowelSketch001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        7.3e-15,
+        120.0,
+        17.91
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 150.79644737230998,
+       "changed_volume": 150.79644737230998,
+       "along_min": 0.0,
+       "along_max": 12.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "16167008dc34f7527d18e34087a4bfadcc15ce5cfcee171a025210fc897fd0fa",
+     "shape": true,
+     "volume": 150.79644737230998,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -1.9999999999999927,
+      118.0,
+      17.91,
+      2.000000000000007,
+      122.0,
+      29.91
+     ],
+     "com": [
+      6.981944531853648e-15,
+      120.0,
+      23.91
+     ],
+     "bbox_min": [
+      -1.9999999999999927,
+      118.0,
+      17.91
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_dowel_iris_flange_150": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel002",
+     "features": [
+      {
+       "name": "dowel002",
+       "type": "Pad",
+       "sketch": "DowelSketch002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -103.92304845413264,
+        59.99999999999999,
+        17.91
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 150.79644737231007,
+       "changed_volume": 150.79644737231007,
+       "along_min": 0.0,
+       "along_max": 12.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "16167008dc34f7527d18e34087a4bfadcc15ce5cfcee171a025210fc897fd0fa",
+     "shape": true,
+     "volume": 150.79644737231007,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -105.92304845413264,
+      57.99999999999999,
+      17.91,
+      -101.92304845413264,
+      61.99999999999999,
+      29.91
+     ],
+     "com": [
+      -103.92304845413264,
+      59.99999999999999,
+      23.91
+     ],
+     "bbox_min": [
+      -105.92304845413264,
+      57.99999999999999,
+      17.91
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_dowel_iris_flange_210": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel003",
+     "features": [
+      {
+       "name": "dowel003",
+       "type": "Pad",
+       "sketch": "DowelSketch003",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -103.92304845413263,
+        -60.000000000000014,
+        17.91
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 150.79644737230998,
+       "changed_volume": 150.79644737230998,
+       "along_min": 0.0,
+       "along_max": 12.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch003",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "16167008dc34f7527d18e34087a4bfadcc15ce5cfcee171a025210fc897fd0fa",
+     "shape": true,
+     "volume": 150.79644737230998,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -105.92304845413263,
+      -62.000000000000014,
+      17.91,
+      -101.92304845413263,
+      -58.000000000000014,
+      29.91
+     ],
+     "com": [
+      -103.92304845413263,
+      -60.000000000000014,
+      23.91
+     ],
+     "bbox_min": [
+      -105.92304845413263,
+      -62.000000000000014,
+      17.91
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_dowel_iris_flange_270": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel004",
+     "features": [
+      {
+       "name": "dowel004",
+       "type": "Pad",
+       "sketch": "DowelSketch004",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -2.2e-14,
+        -120.0,
+        17.91
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 150.79644737230998,
+       "changed_volume": 150.79644737230998,
+       "along_min": 0.0,
+       "along_max": 12.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch004",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "16167008dc34f7527d18e34087a4bfadcc15ce5cfcee171a025210fc897fd0fa",
+     "shape": true,
+     "volume": 150.79644737230998,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -2.000000000000022,
+      -122.0,
+      17.91,
+      1.999999999999978,
+      -118.0,
+      29.91
+     ],
+     "com": [
+      -2.2318055468146352e-14,
+      -120.0,
+      23.91
+     ],
+     "bbox_min": [
+      -2.000000000000022,
+      -122.0,
+      17.91
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_dowel_iris_flange_330": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel005",
+     "features": [
+      {
+       "name": "dowel005",
+       "type": "Pad",
+       "sketch": "DowelSketch005",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        103.92304845413261,
+        -60.00000000000006,
+        17.91
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 150.79644737231007,
+       "changed_volume": 150.79644737231007,
+       "along_min": 0.0,
+       "along_max": 12.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch005",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "16167008dc34f7527d18e34087a4bfadcc15ce5cfcee171a025210fc897fd0fa",
+     "shape": true,
+     "volume": 150.79644737231007,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      101.92304845413261,
+      -62.00000000000006,
+      17.91,
+      105.92304845413261,
+      -58.00000000000006,
+      29.91
+     ],
+     "com": [
+      103.92304845413261,
+      -60.00000000000006,
+      23.909999999999997
+     ],
+     "bbox_min": [
+      101.92304845413261,
+      -62.00000000000006,
+      17.91
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796896288.5165102,
+   "step_file": "output\\topend\\te_dowel_iris_flange.step",
+   "step_exists": false
+  },
+  "te_dowel_ring_pin": {
+   "fcstd": "parts_cache\\topend\\te_dowel_ring_pin.FCStd",
+   "exists": true,
+   "instances": {
+    "te_dowel_ring_pin_out_090": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel",
+     "features": [
+      {
+       "name": "dowel",
+       "type": "Pad",
+       "sketch": "DowelSketch",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        106.00000000000003,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 150.7964473723101,
+       "changed_volume": 150.7964473723101,
+       "along_min": 0.0,
+       "along_max": 12.000000000000004
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "bab192f391e76032e9405fbe1b7b10a1695653d4f60c65277d2c537c6144ae7f",
+     "shape": true,
+     "volume": 150.79644737231013,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -2.0000000000000355,
+      106.00000000000009,
+      -82.30000000000015,
+      1.999999999999968,
+      118.00000000000014,
+      -78.30000000000013
+     ],
+     "com": [
+      4.702508995704578e-14,
+      112.00000000000007,
+      -80.30000000000003
+     ],
+     "bbox_min": [
+      -1.9999999999999853,
+      106.00000000000006,
+      -82.30000000000013
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_dowel_ring_pin_out_210": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel001",
+     "features": [
+      {
+       "name": "dowel001",
+       "type": "Pad",
+       "sketch": "DowelSketch001",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -91.79869280115051,
+        -53.00000000000002,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 150.79644737231013,
+       "changed_volume": 150.79644737231013,
+       "along_min": 2.7755575615628914e-15,
+       "along_max": 12.000000000000016
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "bab192f391e76032e9405fbe1b7b10a1695653d4f60c65277d2c537c6144ae7f",
+     "shape": true,
+     "volume": 150.79644737231018,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -103.19099764656389,
+      -60.73205080756897,
+      -82.30000000000015,
+      -90.79869280115057,
+      -51.26794919243122,
+      -78.30000000000013
+     ],
+     "com": [
+      -96.99484522385721,
+      -56.000000000000036,
+      -80.30000000000004
+     ],
+     "bbox_min": [
+      -103.19099764656389,
+      -60.73205080756897,
+      -82.30000000000015
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_dowel_ring_pin_out_330": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel002",
+     "features": [
+      {
+       "name": "dowel002",
+       "type": "Pad",
+       "sketch": "DowelSketch002",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        91.79869280115047,
+        -53.00000000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 150.7964473723101,
+       "changed_volume": 150.7964473723101,
+       "along_min": 3.3306690738754696e-16,
+       "along_max": 12.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "bab192f391e76032e9405fbe1b7b10a1695653d4f60c65277d2c537c6144ae7f",
+     "shape": true,
+     "volume": 150.79644737230998,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      90.79869280115057,
+      -60.732050807568974,
+      -82.30000000000013,
+      103.19099764656383,
+      -51.267949192431225,
+      -78.30000000000013
+     ],
+     "com": [
+      96.99484522385713,
+      -56.00000000000009,
+      -80.30000000000001
+     ],
+     "bbox_min": [
+      90.79869280115057,
+      -60.732050807568974,
+      -82.30000000000013
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_dowel_ring_pin_in_090": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel003",
+     "features": [
+      {
+       "name": "dowel003",
+       "type": "Pad",
+       "sketch": "DowelSketch003",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        106.00000000000003,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 150.79644737231027,
+       "changed_volume": 150.79644737231027,
+       "along_min": 0.0,
+       "along_max": 12.000000000000004
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch003",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "bab192f391e76032e9405fbe1b7b10a1695653d4f60c65277d2c537c6144ae7f",
+     "shape": true,
+     "volume": 150.79644737231027,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -2.000000000000032,
+      106.00000000000007,
+      -50.2000000000001,
+      1.9999999999999716,
+      118.00000000000013,
+      -46.2000000000001
+     ],
+     "com": [
+      4.5199215973242654e-14,
+      112.00000000000006,
+      -48.200000000000024
+     ],
+     "bbox_min": [
+      -1.9999999999999818,
+      106.00000000000004,
+      -50.2000000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_dowel_ring_pin_in_210": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel004",
+     "features": [
+      {
+       "name": "dowel004",
+       "type": "Pad",
+       "sketch": "DowelSketch004",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -91.79869280115051,
+        -53.00000000000002,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 150.79644737231027,
+       "changed_volume": 150.79644737231027,
+       "along_min": 2.7755575615628914e-15,
+       "along_max": 12.000000000000016
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch004",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "bab192f391e76032e9405fbe1b7b10a1695653d4f60c65277d2c537c6144ae7f",
+     "shape": true,
+     "volume": 150.7964473723104,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -103.19099764656387,
+      -60.73205080756896,
+      -50.2000000000001,
+      -90.79869280115055,
+      -51.26794919243121,
+      -46.2000000000001
+     ],
+     "com": [
+      -96.99484522385718,
+      -56.00000000000004,
+      -48.20000000000004
+     ],
+     "bbox_min": [
+      -103.19099764656387,
+      -60.73205080756896,
+      -50.2000000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_dowel_ring_pin_in_330": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel005",
+     "features": [
+      {
+       "name": "dowel005",
+       "type": "Pad",
+       "sketch": "DowelSketch005",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        91.79869280115047,
+        -53.00000000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 150.7964473723101,
+       "changed_volume": 150.7964473723101,
+       "along_min": 3.3306690738754696e-16,
+       "along_max": 12.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch005",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "bab192f391e76032e9405fbe1b7b10a1695653d4f60c65277d2c537c6144ae7f",
+     "shape": true,
+     "volume": 150.79644737231,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      90.79869280115055,
+      -60.73205080756897,
+      -50.2000000000001,
+      103.19099764656382,
+      -51.26794919243122,
+      -46.2000000000001
+     ],
+     "com": [
+      96.99484522385714,
+      -56.000000000000085,
+      -48.20000000000003
+     ],
+     "bbox_min": [
+      90.79869280115055,
+      -60.73205080756897,
+      -50.2000000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796896288.5511074,
+   "step_file": "output\\topend\\te_dowel_ring_pin.step",
+   "step_exists": false
+  },
+  "te_fastener_heads": {
+   "fcstd": "parts_cache\\topend\\te_fastener_heads.FCStd",
+   "exists": true,
+   "instances": {
+    "te_head_flange_00": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.23889803846896,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      105.5,
+      -5.0,
+      6.0,
+      115.5,
+      5.0,
+      12.0
+     ],
+     "com": [
+      110.50000000000001,
+      -8.212311439115206e-17,
+      9.000000000000002
+     ],
+     "bbox_min": [
+      105.5,
+      -5.0,
+      6.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_nut_flange_00": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 450.33320996790775,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      104.72649730810375,
+      -5.0,
+      -30.2,
+      116.27350269189625,
+      5.0,
+      -25.0
+     ],
+     "com": [
+      110.49999999999999,
+      2.291180495128512e-16,
+      -27.6
+     ],
+     "bbox_min": [
+      104.72649730810375,
+      -5.0,
+      -30.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_flange_01": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.238898038469,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      90.69580711818048,
+      50.24999999999999,
+      6.0,
+      100.69580711818048,
+      60.24999999999999,
+      12.0
+     ],
+     "com": [
+      95.69580711818047,
+      55.25,
+      9.000000000000002
+     ],
+     "bbox_min": [
+      90.69580711818048,
+      50.24999999999999,
+      6.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_nut_flange_01": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 450.3332099679079,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      90.69580711818048,
+      49.47649730810374,
+      -30.2,
+      100.69580711818048,
+      61.02350269189625,
+      -25.0
+     ],
+     "com": [
+      95.69580711818048,
+      55.249999999999986,
+      -27.599999999999998
+     ],
+     "bbox_min": [
+      90.69580711818048,
+      49.47649730810374,
+      -30.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_flange_02": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.2388980384689,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      50.250000000000014,
+      90.69580711818047,
+      6.0,
+      60.250000000000014,
+      100.69580711818047,
+      12.0
+     ],
+     "com": [
+      55.25000000000002,
+      95.69580711818047,
+      9.0
+     ],
+     "bbox_min": [
+      50.250000000000014,
+      90.69580711818047,
+      6.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_nut_flange_02": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 450.3332099679079,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      49.47649730810376,
+      90.69580711818047,
+      -30.2,
+      61.02350269189627,
+      100.69580711818047,
+      -25.0
+     ],
+     "com": [
+      55.25000000000002,
+      95.6958071181805,
+      -27.6
+     ],
+     "bbox_min": [
+      49.47649730810376,
+      90.69580711818047,
+      -30.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_flange_03": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.23889803846885,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -4.999999999999993,
+      105.5,
+      6.0,
+      5.000000000000007,
+      115.5,
+      12.0
+     ],
+     "com": [
+      6.272525025132199e-15,
+      110.5,
+      9.0
+     ],
+     "bbox_min": [
+      -4.999999999999993,
+      105.5,
+      6.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_nut_flange_03": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 450.33320996790775,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -4.999999999999994,
+      104.72649730810375,
+      -30.2,
+      5.000000000000006,
+      116.27350269189625,
+      -25.0
+     ],
+     "com": [
+      6.6367640550716974e-15,
+      110.49999999999999,
+      -27.6
+     ],
+     "bbox_min": [
+      -4.999999999999994,
+      104.72649730810375,
+      -30.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_flange_04": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.23889803846885,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -60.24999999999998,
+      90.69580711818048,
+      6.0,
+      -50.24999999999998,
+      100.69580711818048,
+      12.0
+     ],
+     "com": [
+      -55.249999999999986,
+      95.69580711818048,
+      9.0
+     ],
+     "bbox_min": [
+      -60.24999999999998,
+      90.69580711818048,
+      6.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_nut_flange_04": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 450.3332099679079,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -61.02350269189623,
+      90.69580711818048,
+      -30.2,
+      -49.476497308103724,
+      100.69580711818048,
+      -25.0
+     ],
+     "com": [
+      -55.24999999999997,
+      95.69580711818048,
+      -27.6
+     ],
+     "bbox_min": [
+      -61.02350269189623,
+      90.69580711818048,
+      -30.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_flange_05": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.238898038469,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -100.69580711818048,
+      50.24999999999999,
+      6.0,
+      -90.69580711818048,
+      60.24999999999999,
+      12.0
+     ],
+     "com": [
+      -95.69580711818048,
+      55.25,
+      9.000000000000002
+     ],
+     "bbox_min": [
+      -100.69580711818048,
+      50.24999999999999,
+      6.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_nut_flange_05": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 450.33320996790786,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -100.69580711818048,
+      49.47649730810374,
+      -30.2,
+      -90.69580711818048,
+      61.02350269189625,
+      -25.0
+     ],
+     "com": [
+      -95.69580711818047,
+      55.24999999999998,
+      -27.6
+     ],
+     "bbox_min": [
+      -100.69580711818048,
+      49.47649730810374,
+      -30.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_flange_06": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.23889803846896,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -115.5,
+      -4.999999999999987,
+      6.0,
+      -105.5,
+      5.000000000000013,
+      12.0
+     ],
+     "com": [
+      -110.50000000000001,
+      1.3186180783226596e-14,
+      9.000000000000002
+     ],
+     "bbox_min": [
+      -115.5,
+      -4.999999999999987,
+      6.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_nut_flange_06": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 450.3332099679078,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -116.27350269189625,
+      -4.999999999999987,
+      -30.2,
+      -104.72649730810375,
+      5.000000000000016,
+      -25.0
+     ],
+     "com": [
+      -110.49999999999999,
+      1.426203670042785e-14,
+      -27.600000000000005
+     ],
+     "bbox_min": [
+      -116.27350269189625,
+      -4.999999999999987,
+      -30.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_flange_07": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.238898038469,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -100.69580711818047,
+      -60.250000000000014,
+      6.0,
+      -90.69580711818047,
+      -50.250000000000014,
+      12.0
+     ],
+     "com": [
+      -95.69580711818047,
+      -55.250000000000014,
+      9.000000000000002
+     ],
+     "bbox_min": [
+      -100.69580711818047,
+      -60.250000000000014,
+      6.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_nut_flange_07": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 450.3332099679079,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -100.69580711818047,
+      -61.02350269189627,
+      -30.2,
+      -90.69580711818047,
+      -49.47649730810376,
+      -25.0
+     ],
+     "com": [
+      -95.69580711818045,
+      -55.250000000000014,
+      -27.6
+     ],
+     "bbox_min": [
+      -100.69580711818047,
+      -61.02350269189627,
+      -30.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_flange_08": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.23889803846885,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -60.25000000000005,
+      -100.69580711818045,
+      6.0,
+      -50.25000000000005,
+      -90.69580711818045,
+      12.0
+     ],
+     "com": [
+      -55.25000000000005,
+      -95.69580711818047,
+      9.0
+     ],
+     "bbox_min": [
+      -60.25000000000005,
+      -100.69580711818045,
+      6.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_nut_flange_08": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 450.333209967908,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -61.023502691896304,
+      -100.69580711818045,
+      -30.2,
+      -49.476497308103795,
+      -90.69580711818045,
+      -25.0
+     ],
+     "com": [
+      -55.25000000000005,
+      -95.69580711818045,
+      -27.599999999999998
+     ],
+     "bbox_min": [
+      -61.023502691896304,
+      -100.69580711818045,
+      -30.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_flange_09": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.23889803846885,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -5.00000000000002,
+      -115.5,
+      6.0,
+      4.99999999999998,
+      -105.5,
+      12.0
+     ],
+     "com": [
+      -2.1230084700447444e-14,
+      -110.5,
+      9.0
+     ],
+     "bbox_min": [
+      -5.00000000000002,
+      -115.5,
+      6.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_nut_flange_09": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 450.33320996790786,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -5.000000000000023,
+      -116.27350269189625,
+      -30.2,
+      4.999999999999979,
+      -104.72649730810375,
+      -25.0
+     ],
+     "com": [
+      -2.197338930387425e-14,
+      -110.49999999999997,
+      -27.6
+     ],
+     "bbox_min": [
+      -5.000000000000023,
+      -116.27350269189625,
+      -30.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_flange_10": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.2388980384689,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      50.250000000000014,
+      -100.69580711818047,
+      6.0,
+      60.250000000000014,
+      -90.69580711818047,
+      12.0
+     ],
+     "com": [
+      55.25000000000002,
+      -95.69580711818047,
+      9.0
+     ],
+     "bbox_min": [
+      50.250000000000014,
+      -100.69580711818047,
+      6.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_nut_flange_10": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 450.3332099679078,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      49.47649730810376,
+      -100.69580711818047,
+      -30.2,
+      61.02350269189627,
+      -90.69580711818047,
+      -25.0
+     ],
+     "com": [
+      55.25000000000001,
+      -95.69580711818047,
+      -27.600000000000005
+     ],
+     "bbox_min": [
+      49.47649730810376,
+      -100.69580711818047,
+      -30.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_flange_11": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.2388980384689,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      90.69580711818044,
+      -60.25000000000005,
+      6.0,
+      100.69580711818044,
+      -50.25000000000005,
+      12.0
+     ],
+     "com": [
+      95.69580711818045,
+      -55.25000000000005,
+      9.0
+     ],
+     "bbox_min": [
+      90.69580711818044,
+      -60.25000000000005,
+      6.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_nut_flange_11": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 450.3332099679078,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      90.69580711818044,
+      -61.023502691896304,
+      -30.2,
+      100.69580711818044,
+      -49.476497308103795,
+      -25.0
+     ],
+     "com": [
+      95.69580711818044,
+      -55.25000000000005,
+      -27.600000000000005
+     ],
+     "bbox_min": [
+      90.69580711818044,
+      -61.023502691896304,
+      -30.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_box_090_238_m": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.2388980384689,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      20.000000000000014,
+      233.0,
+      -94.0,
+      30.000000000000014,
+      243.0,
+      -88.0
+     ],
+     "com": [
+      25.000000000000014,
+      238.00000000000003,
+      -91.0
+     ],
+     "bbox_min": [
+      20.000000000000014,
+      233.0,
+      -94.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_box_090_238_p": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.23889803846885,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -29.999999999999986,
+      233.0,
+      -94.0,
+      -19.999999999999986,
+      243.0,
+      -88.0
+     ],
+     "com": [
+      -24.999999999999993,
+      238.00000000000003,
+      -91.0
+     ],
+     "bbox_min": [
+      -29.999999999999986,
+      233.0,
+      -94.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_box_090_252_m": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.23889803846885,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      20.000000000000014,
+      247.0,
+      -94.0,
+      30.000000000000014,
+      257.0,
+      -88.0
+     ],
+     "com": [
+      25.000000000000018,
+      252.0,
+      -91.0
+     ],
+     "bbox_min": [
+      20.000000000000014,
+      247.0,
+      -94.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_box_090_252_p": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.23889803846885,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -29.999999999999986,
+      247.0,
+      -94.0,
+      -19.999999999999986,
+      257.0,
+      -88.0
+     ],
+     "com": [
+      -24.999999999999993,
+      252.0,
+      -91.0
+     ],
+     "bbox_min": [
+      -29.999999999999986,
+      247.0,
+      -94.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_box_210_238_m": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.23889803846873,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -223.61404610069638,
+      -102.34936490538907,
+      -94.0,
+      -213.61404610069638,
+      -92.34936490538907,
+      -88.0
+     ],
+     "com": [
+      -218.61404610069638,
+      -97.34936490538907,
+      -91.0
+     ],
+     "bbox_min": [
+      -223.61404610069638,
+      -102.34936490538907,
+      -94.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_box_210_238_p": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.23889803846873,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -198.61404610069638,
+      -145.650635094611,
+      -94.0,
+      -188.61404610069638,
+      -135.650635094611,
+      -88.0
+     ],
+     "com": [
+      -193.6140461006964,
+      -140.650635094611,
+      -91.0
+     ],
+     "bbox_min": [
+      -198.61404610069638,
+      -145.650635094611,
+      -94.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_box_210_252_m": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.23889803846873,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -235.73840175367852,
+      -109.34936490538907,
+      -94.0,
+      -225.73840175367852,
+      -99.34936490538907,
+      -88.0
+     ],
+     "com": [
+      -230.73840175367852,
+      -104.34936490538908,
+      -91.0
+     ],
+     "bbox_min": [
+      -235.73840175367852,
+      -109.34936490538907,
+      -94.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_box_210_252_p": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.23889803846873,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -210.73840175367852,
+      -152.650635094611,
+      -94.0,
+      -200.73840175367852,
+      -142.650635094611,
+      -88.0
+     ],
+     "com": [
+      -205.73840175367854,
+      -147.65063509461103,
+      -91.0
+     ],
+     "bbox_min": [
+      -210.73840175367852,
+      -152.650635094611,
+      -94.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_box_330_238_m": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.23889803846873,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      188.61404610069633,
+      -145.65063509461106,
+      -94.0,
+      198.61404610069633,
+      -135.65063509461106,
+      -88.0
+     ],
+     "com": [
+      193.61404610069636,
+      -140.6506350946111,
+      -91.0
+     ],
+     "bbox_min": [
+      188.61404610069633,
+      -145.65063509461106,
+      -94.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_box_330_238_p": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.23889803846873,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      213.61404610069633,
+      -102.34936490538914,
+      -94.0,
+      223.61404610069633,
+      -92.34936490538914,
+      -88.0
+     ],
+     "com": [
+      218.6140461006963,
+      -97.34936490538914,
+      -91.0
+     ],
+     "bbox_min": [
+      213.61404610069633,
+      -102.34936490538914,
+      -94.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_box_330_252_m": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.23889803846873,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      200.73840175367846,
+      -152.65063509461106,
+      -94.0,
+      210.73840175367846,
+      -142.65063509461106,
+      -88.0
+     ],
+     "com": [
+      205.7384017536785,
+      -147.6506350946111,
+      -91.0
+     ],
+     "bbox_min": [
+      200.73840175367846,
+      -152.65063509461106,
+      -94.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_box_330_252_p": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 471.23889803846873,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      225.73840175367846,
+      -109.34936490538915,
+      -94.0,
+      235.73840175367846,
+      -99.34936490538915,
+      -88.0
+     ],
+     "com": [
+      230.7384017536785,
+      -104.34936490538917,
+      -91.0
+     ],
+     "bbox_min": [
+      225.73840175367846,
+      -109.34936490538915,
+      -94.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_carrier_090": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 114.53723216212788,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -4.999999999999995,
+      75.0,
+      -68.6,
+      5.000000000000007,
+      85.0,
+      -66.1
+     ],
+     "com": [
+      4.4433257629954314e-15,
+      80.0,
+      -67.08214285714286
+     ],
+     "bbox_min": [
+      -4.999999999999995,
+      75.0,
+      -68.6
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_nut_carrier_090": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 260.50044145835864,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -3.999999999999995,
+      75.38119784648299,
+      -110.64999999999999,
+      4.000000000000004,
+      84.61880215351701,
+      -105.95
+     ],
+     "com": [
+      4.550275764246261e-15,
+      80.00000000000001,
+      -108.3
+     ],
+     "bbox_min": [
+      -3.999999999999995,
+      75.38119784648299,
+      -110.64999999999999
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_carrier_210": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 114.53723216212788,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -74.28203230275508,
+      -45.00000000000001,
+      -68.6,
+      -64.28203230275508,
+      -35.00000000000001,
+      -66.1
+     ],
+     "com": [
+      -69.28203230275508,
+      -40.0,
+      -67.08214285714286
+     ],
+     "bbox_min": [
+      -74.28203230275508,
+      -45.00000000000001,
+      -68.6
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_nut_carrier_210": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 260.50044145835847,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -73.28203230275508,
+      -44.61880215351701,
+      -110.64999999999999,
+      -65.28203230275508,
+      -35.381197846483005,
+      -105.95
+     ],
+     "com": [
+      -69.28203230275507,
+      -40.000000000000014,
+      -108.29999999999998
+     ],
+     "bbox_min": [
+      -73.28203230275508,
+      -44.61880215351701,
+      -110.64999999999999
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_carrier_330": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 114.53723216212788,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      64.28203230275507,
+      -45.000000000000036,
+      -68.6,
+      74.28203230275507,
+      -35.000000000000036,
+      -66.1
+     ],
+     "com": [
+      69.28203230275506,
+      -40.000000000000036,
+      -67.08214285714286
+     ],
+     "bbox_min": [
+      64.28203230275507,
+      -45.000000000000036,
+      -68.6
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_nut_carrier_330": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 260.50044145835835,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      65.28203230275507,
+      -44.61880215351704,
+      -110.64999999999999,
+      73.28203230275507,
+      -35.38119784648303,
+      -105.95
+     ],
+     "com": [
+      69.28203230275508,
+      -40.00000000000003,
+      -108.30000000000001
+     ],
+     "bbox_min": [
+      65.28203230275507,
+      -44.61880215351704,
+      -110.64999999999999
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_retainer_in_a": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 153.93804002589985,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -3.499999999999995,
+      76.5,
+      -63.4,
+      3.500000000000005,
+      83.5,
+      -59.4
+     ],
+     "com": [
+      4.108036160003672e-15,
+      80.0,
+      -61.39999999999999
+     ],
+     "bbox_min": [
+      -3.499999999999995,
+      76.5,
+      -63.4
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_retainer_in_b": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 153.9380400258999,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -79.58452130361228,
+      21.2213595499958,
+      -63.4,
+      -72.58452130361228,
+      28.2213595499958,
+      -59.4
+     ],
+     "com": [
+      -76.08452130361228,
+      24.721359549995796,
+      -61.39999999999999
+     ],
+     "bbox_min": [
+      -79.58452130361228,
+      21.2213595499958,
+      -63.4
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_retainer_in_c": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 153.93804002589985,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -50.52282018339786,
+      -68.22135954999578,
+      -63.4,
+      -43.52282018339786,
+      -61.22135954999578,
+      -59.4
+     ],
+     "com": [
+      -47.02282018339786,
+      -64.72135954999577,
+      -61.400000000000006
+     ],
+     "bbox_min": [
+      -50.52282018339786,
+      -68.22135954999578,
+      -63.4
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_retainer_in_d": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 153.93804002589985,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      43.52282018339783,
+      -68.22135954999581,
+      -63.4,
+      50.52282018339783,
+      -61.22135954999581,
+      -59.4
+     ],
+     "com": [
+      47.022820183397826,
+      -64.72135954999581,
+      -61.400000000000006
+     ],
+     "bbox_min": [
+      43.52282018339783,
+      -68.22135954999581,
+      -63.4
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_head_retainer_in_e": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 153.9380400258999,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      72.58452130361228,
+      21.221359549995793,
+      -63.4,
+      79.58452130361228,
+      28.221359549995793,
+      -59.4
+     ],
+     "com": [
+      76.08452130361226,
+      24.721359549995793,
+      -61.39999999999999
+     ],
+     "bbox_min": [
+      72.58452130361228,
+      21.221359549995793,
+      -63.4
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796896324.690704,
+   "step_file": "output\\topend\\te_fastener_heads.step",
+   "step_exists": false
+  },
+  "te_iris_flange": {
+   "fcstd": "parts_cache\\topend\\te_iris_flange.FCStd",
+   "exists": true,
+   "instances": {
+    "te_iris_flange": {
+     "type": "PartDesign::Body",
+     "n_features": 4,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Pocket",
+      "PartDesign::Pocket",
+      "PartDesign::Pocket"
+     ],
+     "tip": "dowel_hole",
+     "features": [
+      {
+       "name": "hex_pocket",
+       "type": "Pocket",
+       "sketch": "HexPocketSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        31.91
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -3547.240053900983,
+       "changed_volume": 3547.2400539010605,
+       "along_min": -7.105427357601002e-15,
+       "along_max": 16.000000000000004
+      },
+      {
+       "name": "cross_pin_hole",
+       "type": "Pocket",
+       "sketch": "CrossPinHoleSketch",
+       "normal": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "origin": [
+        16.0,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        -1.0,
+        -0.0,
+        -0.0
+       ],
+       "effective_dir": [
+        -1.0,
+        -0.0,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -98.86058627191233,
+       "changed_volume": 98.70167999311978,
+       "along_min": 0.9999999999999929,
+       "along_max": 30.92481155659931
+      },
+      {
+       "name": "dowel_hole",
+       "type": "Pocket",
+       "sketch": "DowelHoleSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        31.91
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -603.1861330262036,
+       "changed_volume": 603.1857894892402,
+       "along_min": -5.3290705182007514e-14,
+       "along_max": 8.000000000000053
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "disc_and_hub",
+       "axis_object": "DiscAndHubSketch",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "DiscAndHubSketch",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      },
+      {
+       "name": "HexPocketSketch",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      },
+      {
+       "name": "CrossPinHoleSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "DowelHoleSketch",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      }
+     ],
+     "params_sha": "46206d2b300c308577817ae0945ad6fe2455af911713405bfcb76120f0110c1a",
+     "shape": true,
+     "volume": 400412.97975039494,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -126.0,
+      -126.0,
+      15.909999899999997,
+      126.0,
+      126.0,
+      31.91000000000003
+     ],
+     "com": [
+      5.432560850874415e-07,
+      -2.546232086831909e-06,
+      27.834429878431
+     ],
+     "bbox_min": [
+      -126.0,
+      -126.0,
+      15.909999899999997
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796896190.8038206,
+   "step_file": "output\\topend\\te_iris_flange.step",
+   "step_exists": false
+  },
+  "te_planet_pin_in": {
+   "fcstd": "parts_cache\\topend\\te_planet_pin_in.FCStd",
+   "exists": true,
+   "instances": {
+    "te_planet_pin_in_a": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Hole"
+     ],
+     "tip": "m4_tap_hole",
+     "features": [
+      {
+       "name": "pin",
+       "type": "Pad",
+       "sketch": "PinSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        4.9e-15,
+        80.0,
+        -57.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 8042.477193189873,
+       "changed_volume": 8042.477193189873,
+       "along_min": 0.0,
+       "along_max": 40.0
+      },
+      {
+       "name": "m4_tap_hole",
+       "type": "Hole",
+       "sketch": "M4TapHoleSketch",
+       "normal": [
+        1.2246467991473532e-16,
+        0.0,
+        -1.0
+       ],
+       "origin": [
+        4.9e-15,
+        80.0,
+        -57.4
+       ],
+       "nominal_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "effective_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -85.52985999398425,
+       "changed_volume": 85.52985999398207,
+       "along_min": 2.0206672185931328e-16,
+       "along_max": 10.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PinSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "M4TapHoleSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "06e5a416ad934275dc7d8c97d2b59304f6cfb8940d8ee585dea3d341cb7038f9",
+     "shape": true,
+     "volume": 7956.947333195889,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -7.999999999999995,
+      72.0,
+      -57.4,
+      8.000000000000005,
+      88.0,
+      -17.4
+     ],
+     "com": [
+      4.582990648759864e-15,
+      80.0,
+      -37.23876380649683
+     ],
+     "bbox_min": [
+      -7.999999999999995,
+      72.0,
+      -57.4
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_planet_pin_in_b": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Hole"
+     ],
+     "tip": "m4_tap_hole001",
+     "features": [
+      {
+       "name": "pin001",
+       "type": "Pad",
+       "sketch": "PinSketch001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -76.08452130361228,
+        24.7213595499958,
+        -57.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 8042.4771931898695,
+       "changed_volume": 8042.4771931898695,
+       "along_min": 0.0,
+       "along_max": 40.0
+      },
+      {
+       "name": "m4_tap_hole001",
+       "type": "Hole",
+       "sketch": "M4TapHoleSketch001",
+       "normal": [
+        1.2246467991473532e-16,
+        0.0,
+        -1.0
+       ],
+       "origin": [
+        -76.08452130361228,
+        24.7213595499958,
+        -57.4
+       ],
+       "nominal_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "effective_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -85.52985999398334,
+       "changed_volume": 85.52985999398209,
+       "along_min": 2.0206672185931397e-16,
+       "along_max": 10.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PinSketch001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "M4TapHoleSketch001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "06e5a416ad934275dc7d8c97d2b59304f6cfb8940d8ee585dea3d341cb7038f9",
+     "shape": true,
+     "volume": 7956.947333195886,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -84.08452130361228,
+      16.7213595499958,
+      -57.4,
+      -68.08452130361228,
+      32.721359549995796,
+      -17.4
+     ],
+     "com": [
+      -76.08452130361228,
+      24.7213595499958,
+      -37.23876380649683
+     ],
+     "bbox_min": [
+      -84.08452130361228,
+      16.7213595499958,
+      -57.4
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_planet_pin_in_c": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Hole"
+     ],
+     "tip": "m4_tap_hole002",
+     "features": [
+      {
+       "name": "pin002",
+       "type": "Pad",
+       "sketch": "PinSketch002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -47.02282018339786,
+        -64.72135954999578,
+        -57.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 8042.477193189871,
+       "changed_volume": 8042.477193189871,
+       "along_min": 0.0,
+       "along_max": 40.0
+      },
+      {
+       "name": "m4_tap_hole002",
+       "type": "Hole",
+       "sketch": "M4TapHoleSketch002",
+       "normal": [
+        1.2246467991473532e-16,
+        0.0,
+        -1.0
+       ],
+       "origin": [
+        -47.02282018339786,
+        -64.72135954999578,
+        -57.4
+       ],
+       "nominal_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "effective_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -85.52985999398243,
+       "changed_volume": 85.52985999398207,
+       "along_min": 2.020667218593131e-16,
+       "along_max": 10.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PinSketch002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "M4TapHoleSketch002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "06e5a416ad934275dc7d8c97d2b59304f6cfb8940d8ee585dea3d341cb7038f9",
+     "shape": true,
+     "volume": 7956.947333195889,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -55.02282018339786,
+      -72.72135954999578,
+      -57.4,
+      -39.02282018339786,
+      -56.72135954999578,
+      -17.4
+     ],
+     "com": [
+      -47.02282018339786,
+      -64.72135954999578,
+      -37.23876380649683
+     ],
+     "bbox_min": [
+      -55.02282018339786,
+      -72.72135954999578,
+      -57.4
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_planet_pin_in_d": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Hole"
+     ],
+     "tip": "m4_tap_hole003",
+     "features": [
+      {
+       "name": "pin003",
+       "type": "Pad",
+       "sketch": "PinSketch003",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        47.02282018339783,
+        -64.72135954999581,
+        -57.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 8042.477193189873,
+       "changed_volume": 8042.477193189873,
+       "along_min": 0.0,
+       "along_max": 40.0
+      },
+      {
+       "name": "m4_tap_hole003",
+       "type": "Hole",
+       "sketch": "M4TapHoleSketch003",
+       "normal": [
+        1.2246467991473532e-16,
+        0.0,
+        -1.0
+       ],
+       "origin": [
+        47.02282018339783,
+        -64.72135954999581,
+        -57.4
+       ],
+       "nominal_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "effective_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -85.52985999398425,
+       "changed_volume": 85.52985999398207,
+       "along_min": 2.020667218593131e-16,
+       "along_max": 10.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PinSketch003",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "M4TapHoleSketch003",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "06e5a416ad934275dc7d8c97d2b59304f6cfb8940d8ee585dea3d341cb7038f9",
+     "shape": true,
+     "volume": 7956.947333195889,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      39.02282018339783,
+      -72.72135954999581,
+      -57.4,
+      55.02282018339783,
+      -56.72135954999581,
+      -17.4
+     ],
+     "com": [
+      47.02282018339783,
+      -64.72135954999581,
+      -37.23876380649683
+     ],
+     "bbox_min": [
+      39.02282018339783,
+      -72.72135954999581,
+      -57.4
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_planet_pin_in_e": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Hole"
+     ],
+     "tip": "m4_tap_hole004",
+     "features": [
+      {
+       "name": "pin004",
+       "type": "Pad",
+       "sketch": "PinSketch004",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        76.08452130361228,
+        24.721359549995793,
+        -57.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 8042.4771931898695,
+       "changed_volume": 8042.4771931898695,
+       "along_min": 0.0,
+       "along_max": 40.0
+      },
+      {
+       "name": "m4_tap_hole004",
+       "type": "Hole",
+       "sketch": "M4TapHoleSketch004",
+       "normal": [
+        1.2246467991473532e-16,
+        0.0,
+        -1.0
+       ],
+       "origin": [
+        76.08452130361228,
+        24.721359549995793,
+        -57.4
+       ],
+       "nominal_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "effective_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -85.52985999398334,
+       "changed_volume": 85.52985999398209,
+       "along_min": 2.0206672185931397e-16,
+       "along_max": 10.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PinSketch004",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "M4TapHoleSketch004",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "06e5a416ad934275dc7d8c97d2b59304f6cfb8940d8ee585dea3d341cb7038f9",
+     "shape": true,
+     "volume": 7956.947333195886,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      68.08452130361228,
+      16.721359549995793,
+      -57.4,
+      84.08452130361228,
+      32.721359549995796,
+      -17.4
+     ],
+     "com": [
+      76.08452130361228,
+      24.721359549995793,
+      -37.23876380649683
+     ],
+     "bbox_min": [
+      68.08452130361228,
+      16.721359549995793,
+      -57.4
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796896288.6027899,
+   "step_file": "output\\topend\\te_planet_pin_in.step",
+   "step_exists": false
+  },
+  "te_planet_pin_out": {
+   "fcstd": "parts_cache\\topend\\te_planet_pin_out.FCStd",
+   "exists": true,
+   "instances": {
+    "te_planet_pin_out_a": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "pin",
+     "features": [
+      {
+       "name": "pin",
+       "type": "Pad",
+       "sketch": "PinSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        51.96152422706632,
+        29.999999999999996,
+        -111.1
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 14137.166941154072,
+       "changed_volume": 14137.166941154072,
+       "along_min": 0.0,
+       "along_max": 45.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PinSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "420ceeaa3276f087123cf5fa801ec5b3e45015ee3b0e7d808ce364288d511947",
+     "shape": true,
+     "volume": 14137.166941154072,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      41.96152422706632,
+      19.999999999999996,
+      -111.1,
+      61.96152422706632,
+      40.0,
+      -66.1
+     ],
+     "com": [
+      51.96152422706632,
+      29.999999999999996,
+      -88.6
+     ],
+     "bbox_min": [
+      41.96152422706632,
+      19.999999999999996,
+      -111.1
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_planet_pin_out_b": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "pin001",
+     "features": [
+      {
+       "name": "pin001",
+       "type": "Pad",
+       "sketch": "PinSketch001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -51.96152422706632,
+        29.999999999999996,
+        -111.1
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 14137.166941154072,
+       "changed_volume": 14137.166941154072,
+       "along_min": 0.0,
+       "along_max": 45.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PinSketch001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "420ceeaa3276f087123cf5fa801ec5b3e45015ee3b0e7d808ce364288d511947",
+     "shape": true,
+     "volume": 14137.166941154072,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -61.96152422706632,
+      19.999999999999996,
+      -111.1,
+      -41.96152422706632,
+      40.0,
+      -66.1
+     ],
+     "com": [
+      -51.96152422706632,
+      29.999999999999996,
+      -88.6
+     ],
+     "bbox_min": [
+      -61.96152422706632,
+      19.999999999999996,
+      -111.1
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_planet_pin_out_c": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "pin002",
+     "features": [
+      {
+       "name": "pin002",
+       "type": "Pad",
+       "sketch": "PinSketch002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -1.1e-14,
+        -60.0,
+        -111.1
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 14137.166941154072,
+       "changed_volume": 14137.166941154072,
+       "along_min": 0.0,
+       "along_max": 45.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PinSketch002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "420ceeaa3276f087123cf5fa801ec5b3e45015ee3b0e7d808ce364288d511947",
+     "shape": true,
+     "volume": 14137.166941154072,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -10.00000000000001,
+      -70.0,
+      -111.1,
+      9.99999999999999,
+      -50.0,
+      -66.1
+     ],
+     "com": [
+      -1.2801340520037964e-14,
+      -60.0,
+      -88.6
+     ],
+     "bbox_min": [
+      -10.00000000000001,
+      -70.0,
+      -111.1
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796896288.4217513,
+   "step_file": "output\\topend\\te_planet_pin_out.step",
+   "step_exists": false
+  },
+  "te_ptfe_washer": {
+   "fcstd": "parts_cache\\topend\\te_ptfe_washer.FCStd",
+   "exists": true,
+   "instances": {
+    "te_ptfe_washer_aft": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer",
+     "features": [
+      {
+       "name": "washer",
+       "type": "Pad",
+       "sketch": "WasherSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -14.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 4994.739620126073,
+       "changed_volume": 4994.739620126073,
+       "along_min": 0.0,
+       "along_max": 2.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "d9eb1a5f7c5b1d9ed721337ff8e78f415cb454c500f377e791a994ff47d4412b",
+     "shape": true,
+     "volume": 4994.739620126073,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -30.0,
+      -30.0,
+      -14.2,
+      30.0,
+      30.0,
+      -12.2
+     ],
+     "com": [
+      -2.731357701134694e-15,
+      2.5474289449375393e-16,
+      -13.199999999999994
+     ],
+     "bbox_min": [
+      -30.0,
+      -30.0,
+      -14.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_ptfe_washer_bottom": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer001",
+     "features": [
+      {
+       "name": "washer001",
+       "type": "Pad",
+       "sketch": "WasherSketch001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -116.5
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 7755.398456504847,
+       "changed_volume": 7755.398456504847,
+       "along_min": 0.0,
+       "along_max": 2.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch001",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "d9eb1a5f7c5b1d9ed721337ff8e78f415cb454c500f377e791a994ff47d4412b",
+     "shape": true,
+     "volume": 7755.398456504847,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -84.0,
+      -84.0,
+      -116.5,
+      84.0,
+      84.0,
+      -114.5
+     ],
+     "com": [
+      6.00435025897561e-14,
+      -2.042441223417806e-14,
+      -115.50000000000001
+     ],
+     "bbox_min": [
+      -84.0,
+      -84.0,
+      -116.5
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_ptfe_washer_sun_upper": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer002",
+     "features": [
+      {
+       "name": "washer002",
+       "type": "Pad",
+       "sketch": "WasherSketch002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -27.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 745.9319056867265,
+       "changed_volume": 745.9319056867265,
+       "along_min": 0.0,
+       "along_max": 1.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch002",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "d9eb1a5f7c5b1d9ed721337ff8e78f415cb454c500f377e791a994ff47d4412b",
+     "shape": true,
+     "volume": 745.9319056867265,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -20.0,
+      -20.0,
+      -27.2,
+      20.0,
+      20.0,
+      -26.2
+     ],
+     "com": [
+      4.877092371779545e-15,
+      -3.9183654420042375e-16,
+      -26.7
+     ],
+     "bbox_min": [
+      -20.0,
+      -20.0,
+      -27.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796896288.521753,
+   "step_file": "output\\topend\\te_ptfe_washer.step",
+   "step_exists": false
+  },
+  "te_race_ball": {
+   "fcstd": "parts_cache\\topend\\te_race_ball.FCStd",
+   "exists": true,
+   "instances": {
+    "te_race_ball_00": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      144.65,
+      -6.35,
+      7.130256000000001,
+      157.35,
+      6.35,
+      19.830256
+     ],
+     "com": [
+      151.0,
+      -8.209853754452191e-17,
+      13.480256
+     ],
+     "bbox_min": [
+      144.65,
+      -6.35,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_01": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball001",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      144.1060207699215,
+      6.455694595801889,
+      7.130256000000001,
+      156.8060207699215,
+      19.15569459580189,
+      19.830256
+     ],
+     "com": [
+      150.4560207699215,
+      12.805694595801889,
+      13.480256
+     ],
+     "bbox_min": [
+      144.1060207699215,
+      6.455694595801889,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_02": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball002",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      142.47800246250398,
+      19.169123868599208,
+      7.130256000000001,
+      155.17800246250397,
+      31.86912386859921,
+      19.830256
+     ],
+     "com": [
+      148.82800246250397,
+      25.51912386859921,
+      13.480256
+     ],
+     "bbox_min": [
+      142.47800246250398,
+      19.169123868599208,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_03": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball003",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      139.77767498695835,
+      31.6986872691539,
+      7.130256000000001,
+      152.47767498695833,
+      44.3986872691539,
+      19.830256
+     ],
+     "com": [
+      146.12767498695834,
+      38.0486872691539,
+      13.480256
+     ],
+     "bbox_min": [
+      139.77767498695835,
+      31.6986872691539,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_04": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball004",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      136.0244942646237,
+      43.95410900605069,
+      7.130256000000001,
+      148.7244942646237,
+      56.654109006050696,
+      19.830256
+     ],
+     "com": [
+      142.3744942646237,
+      50.304109006050695,
+      13.480256
+     ],
+     "bbox_min": [
+      136.0244942646237,
+      43.95410900605069,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_05": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball005",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      131.2455020486085,
+      55.84708848484288,
+      7.130256000000001,
+      143.9455020486085,
+      68.54708848484287,
+      19.830256
+     ],
+     "com": [
+      137.5955020486085,
+      62.19708848484288,
+      13.480256
+     ],
+     "bbox_min": [
+      131.2455020486085,
+      55.84708848484288,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_06": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball006",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      125.4751310873394,
+      67.29193651585882,
+      7.130256000000001,
+      138.1751310873394,
+      79.99193651585881,
+      19.830256
+     ],
+     "com": [
+      131.8251310873394,
+      73.64193651585882,
+      13.480256
+     ],
+     "bbox_min": [
+      125.4751310873394,
+      67.29193651585882,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_07": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball007",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      118.75495703582017,
+      78.2061927067769,
+      7.130256000000001,
+      131.45495703582017,
+      90.90619270677689,
+      19.830256
+     ],
+     "com": [
+      125.10495703582016,
+      84.5561927067769,
+      13.480256
+     ],
+     "bbox_min": [
+      118.75495703582017,
+      78.2061927067769,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_08": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball008",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      111.13339890208438,
+      88.51121959164199,
+      7.130256000000001,
+      123.83339890208437,
+      101.21121959164198,
+      19.830256
+     ],
+     "com": [
+      117.48339890208437,
+      94.86121959164198,
+      13.480256
+     ],
+     "bbox_min": [
+      111.13339890208438,
+      88.51121959164199,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_09": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball009",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      102.6653701871332,
+      98.13276921560947,
+      7.130256000000001,
+      115.3653701871332,
+      110.83276921560946,
+      19.830256
+     ],
+     "com": [
+      109.0153701871332,
+      104.48276921560947,
+      13.480256
+     ],
+     "bbox_min": [
+      102.6653701871332,
+      98.13276921560947,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_10": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball010",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      93.41188323190231,
+      107.00151809316138,
+      7.130256000000001,
+      106.1118832319023,
+      119.70151809316137,
+      19.830256
+     ],
+     "com": [
+      99.7618832319023,
+      113.35151809316137,
+      13.480256
+     ],
+     "bbox_min": [
+      93.41188323190231,
+      107.00151809316138,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_11": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball011",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      83.43960962194728,
+      115.05356668540804,
+      7.130256000000001,
+      96.13960962194727,
+      127.75356668540803,
+      19.830256
+     ],
+     "com": [
+      89.78960962194728,
+      121.40356668540804,
+      13.480256
+     ],
+     "bbox_min": [
+      83.43960962194728,
+      115.05356668540804,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_12": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball012",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      72.82039981714199,
+      122.23089979773002,
+      7.130256000000001,
+      85.52039981714198,
+      134.93089979773,
+      19.830256
+     ],
+     "com": [
+      79.17039981714198,
+      128.58089979773,
+      13.480256
+     ],
+     "bbox_min": [
+      72.82039981714199,
+      122.23089979773002,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_13": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball013",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      61.63076546746867,
+      128.48180458058485,
+      7.130256000000001,
+      74.33076546746867,
+      141.18180458058484,
+      19.830256
+     ],
+     "com": [
+      67.98076546746867,
+      134.83180458058484,
+      13.480256
+     ],
+     "bbox_min": [
+      61.63076546746867,
+      128.48180458058485,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_14": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball014",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      49.9513281448266,
+      133.7612431217729,
+      7.130256000000001,
+      62.6513281448266,
+      146.4612431217729,
+      19.830256
+     ],
+     "com": [
+      56.3013281448266,
+      140.1112431217729,
+      13.480256
+     ],
+     "bbox_min": [
+      49.9513281448266,
+      133.7612431217729,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_15": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball015",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      37.866238462759114,
+      138.0311769456269,
+      7.130256000000001,
+      50.56623846275912,
+      150.73117694562688,
+      19.830256
+     ],
+     "com": [
+      44.216238462759115,
+      144.3811769456269,
+      13.480256
+     ],
+     "bbox_min": [
+      37.866238462759114,
+      138.0311769456269,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_16": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball016",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      25.462569769354687,
+      141.2608410811006,
+      7.130256000000001,
+      38.16256976935469,
+      153.9608410811006,
+      19.830256
+     ],
+     "com": [
+      31.81256976935469,
+      147.6108410811006,
+      13.480256
+     ],
+     "bbox_min": [
+      25.462569769354687,
+      141.2608410811006,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_17": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball017",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      12.829690781778675,
+      143.42696572409042,
+      7.130256000000001,
+      25.529690781778676,
+      156.1269657240904,
+      19.830256
+     ],
+     "com": [
+      19.179690781778675,
+      149.77696572409042,
+      13.480256
+     ],
+     "bbox_min": [
+      12.829690781778675,
+      143.42696572409042,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_18": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball018",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      0.05862168261841827,
+      144.5139438969069,
+      7.130256000000001,
+      12.758621682618418,
+      157.2139438969069,
+      19.830256
+     ],
+     "com": [
+      6.408621682618418,
+      150.8639438969069,
+      13.480256
+     ],
+     "bbox_min": [
+      0.05862168261841827,
+      144.5139438969069,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_19": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball019",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -12.758621682618399,
+      144.5139438969069,
+      7.130256000000001,
+      -0.05862168261839962,
+      157.2139438969069,
+      19.830256
+     ],
+     "com": [
+      -6.408621682618399,
+      150.8639438969069,
+      13.480256
+     ],
+     "bbox_min": [
+      -12.758621682618399,
+      144.5139438969069,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_20": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball020",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -25.529690781778662,
+      143.42696572409042,
+      7.130256000000001,
+      -12.82969078177866,
+      156.1269657240904,
+      19.830256
+     ],
+     "com": [
+      -19.17969078177866,
+      149.77696572409042,
+      13.480256
+     ],
+     "bbox_min": [
+      -25.529690781778662,
+      143.42696572409042,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_21": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball021",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -38.16256976935467,
+      141.26084108110064,
+      7.130256000000001,
+      -25.462569769354666,
+      153.96084108110063,
+      19.830256
+     ],
+     "com": [
+      -31.812569769354667,
+      147.61084108110063,
+      13.480256
+     ],
+     "bbox_min": [
+      -38.16256976935467,
+      141.26084108110064,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_22": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball022",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -50.56623846275913,
+      138.0311769456269,
+      7.130256000000001,
+      -37.86623846275913,
+      150.73117694562688,
+      19.830256
+     ],
+     "com": [
+      -44.21623846275913,
+      144.3811769456269,
+      13.480256
+     ],
+     "bbox_min": [
+      -50.56623846275913,
+      138.0311769456269,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_23": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball023",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -62.651328144826586,
+      133.7612431217729,
+      7.130256000000001,
+      -49.95132814482658,
+      146.4612431217729,
+      19.830256
+     ],
+     "com": [
+      -56.301328144826584,
+      140.1112431217729,
+      13.480256
+     ],
+     "bbox_min": [
+      -62.651328144826586,
+      133.7612431217729,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_24": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball024",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -74.33076546746868,
+      128.48180458058485,
+      7.130256000000001,
+      -61.630765467468684,
+      141.18180458058484,
+      19.830256
+     ],
+     "com": [
+      -67.98076546746869,
+      134.83180458058484,
+      13.480256
+     ],
+     "bbox_min": [
+      -74.33076546746868,
+      128.48180458058485,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_25": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball025",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -85.520399817142,
+      122.23089979772999,
+      7.130256000000001,
+      -72.82039981714202,
+      134.93089979772998,
+      19.830256
+     ],
+     "com": [
+      -79.17039981714201,
+      128.58089979772998,
+      13.480256
+     ],
+     "bbox_min": [
+      -85.520399817142,
+      122.23089979772999,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_26": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball026",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -96.13960962194729,
+      115.05356668540803,
+      7.130256000000001,
+      -83.4396096219473,
+      127.75356668540802,
+      19.830256
+     ],
+     "com": [
+      -89.78960962194729,
+      121.40356668540802,
+      13.480256
+     ],
+     "bbox_min": [
+      -96.13960962194729,
+      115.05356668540803,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_27": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball027",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -106.11188323190231,
+      107.00151809316137,
+      7.130256000000001,
+      -93.41188323190232,
+      119.70151809316135,
+      19.830256
+     ],
+     "com": [
+      -99.76188323190232,
+      113.35151809316136,
+      13.480256
+     ],
+     "bbox_min": [
+      -106.11188323190231,
+      107.00151809316137,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_28": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball028",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -115.36537018713318,
+      98.13276921560949,
+      7.130256000000001,
+      -102.66537018713319,
+      110.83276921560947,
+      19.830256
+     ],
+     "com": [
+      -109.01537018713319,
+      104.48276921560948,
+      13.480256
+     ],
+     "bbox_min": [
+      -115.36537018713318,
+      98.13276921560949,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_29": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball029",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -123.83339890208438,
+      88.51121959164198,
+      7.130256000000001,
+      -111.1333989020844,
+      101.21121959164196,
+      19.830256
+     ],
+     "com": [
+      -117.48339890208439,
+      94.86121959164197,
+      13.480256
+     ],
+     "bbox_min": [
+      -123.83339890208438,
+      88.51121959164198,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_30": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball030",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563696,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -131.45495703582014,
+      78.20619270677692,
+      7.130256000000001,
+      -118.75495703582015,
+      90.9061927067769,
+      19.830256
+     ],
+     "com": [
+      -125.10495703582015,
+      84.55619270677691,
+      13.480256
+     ],
+     "bbox_min": [
+      -131.45495703582014,
+      78.20619270677692,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_31": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball031",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -138.1751310873394,
+      67.29193651585881,
+      7.130256000000001,
+      -125.4751310873394,
+      79.9919365158588,
+      19.830256
+     ],
+     "com": [
+      -131.8251310873394,
+      73.6419365158588,
+      13.480256
+     ],
+     "bbox_min": [
+      -138.1751310873394,
+      67.29193651585881,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_32": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball032",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -143.94550204860846,
+      55.847088484842914,
+      7.130256000000001,
+      -131.24550204860847,
+      68.54708848484292,
+      19.830256
+     ],
+     "com": [
+      -137.59550204860847,
+      62.197088484842915,
+      13.480256
+     ],
+     "bbox_min": [
+      -143.94550204860846,
+      55.847088484842914,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_33": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball033",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -148.7244942646237,
+      43.95410900605069,
+      7.130256000000001,
+      -136.0244942646237,
+      56.654109006050696,
+      19.830256
+     ],
+     "com": [
+      -142.3744942646237,
+      50.304109006050695,
+      13.480256
+     ],
+     "bbox_min": [
+      -148.7244942646237,
+      43.95410900605069,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_34": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball034",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -152.47767498695833,
+      31.69868726915388,
+      7.130256000000001,
+      -139.77767498695835,
+      44.39868726915388,
+      19.830256
+     ],
+     "com": [
+      -146.12767498695834,
+      38.04868726915388,
+      13.480256
+     ],
+     "bbox_min": [
+      -152.47767498695833,
+      31.69868726915388,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_35": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball035",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -155.17800246250397,
+      19.169123868599222,
+      7.130256000000001,
+      -142.47800246250398,
+      31.869123868599218,
+      19.830256
+     ],
+     "com": [
+      -148.82800246250397,
+      25.51912386859922,
+      13.480256
+     ],
+     "bbox_min": [
+      -155.17800246250397,
+      19.169123868599222,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_36": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball036",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -156.8060207699215,
+      6.455694595801935,
+      7.130256000000001,
+      -144.1060207699215,
+      19.155694595801933,
+      19.830256
+     ],
+     "com": [
+      -150.4560207699215,
+      12.805694595801935,
+      13.480256
+     ],
+     "bbox_min": [
+      -156.8060207699215,
+      6.455694595801935,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_37": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball037",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -157.35,
+      -6.349999999999981,
+      7.130256000000001,
+      -144.65,
+      6.350000000000018,
+      19.830256
+     ],
+     "com": [
+      -151.0,
+      1.841790146245548e-14,
+      13.480256
+     ],
+     "bbox_min": [
+      -157.35,
+      -6.349999999999981,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_38": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball038",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -156.8060207699215,
+      -19.155694595801897,
+      7.130256000000001,
+      -144.1060207699215,
+      -6.4556945958019,
+      19.830256
+     ],
+     "com": [
+      -150.4560207699215,
+      -12.8056945958019,
+      13.480256
+     ],
+     "bbox_min": [
+      -156.8060207699215,
+      -19.155694595801897,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_39": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball039",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -155.17800246250397,
+      -31.869123868599246,
+      7.130256000000001,
+      -142.47800246250398,
+      -19.16912386859925,
+      19.830256
+     ],
+     "com": [
+      -148.82800246250397,
+      -25.519123868599248,
+      13.480256
+     ],
+     "bbox_min": [
+      -155.17800246250397,
+      -31.869123868599246,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_40": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball040",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -152.47767498695833,
+      -44.39868726915384,
+      7.130256000000001,
+      -139.77767498695835,
+      -31.698687269153837,
+      19.830256
+     ],
+     "com": [
+      -146.12767498695834,
+      -38.04868726915384,
+      13.480256
+     ],
+     "bbox_min": [
+      -152.47767498695833,
+      -44.39868726915384,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_41": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball041",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -148.7244942646237,
+      -56.65410900605066,
+      7.130256000000001,
+      -136.0244942646237,
+      -43.95410900605066,
+      19.830256
+     ],
+     "com": [
+      -142.3744942646237,
+      -50.30410900605066,
+      13.480256
+     ],
+     "bbox_min": [
+      -148.7244942646237,
+      -56.65410900605066,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_42": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball042",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -143.9455020486085,
+      -68.54708848484287,
+      7.130256000000001,
+      -131.2455020486085,
+      -55.84708848484288,
+      19.830256
+     ],
+     "com": [
+      -137.5955020486085,
+      -62.19708848484288,
+      13.480256
+     ],
+     "bbox_min": [
+      -143.9455020486085,
+      -68.54708848484287,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_43": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball043",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -138.1751310873394,
+      -79.99193651585882,
+      7.130256000000001,
+      -125.4751310873394,
+      -67.29193651585884,
+      19.830256
+     ],
+     "com": [
+      -131.8251310873394,
+      -73.64193651585883,
+      13.480256
+     ],
+     "bbox_min": [
+      -138.1751310873394,
+      -79.99193651585882,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_44": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball044",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -131.45495703582014,
+      -90.90619270677693,
+      7.130256000000001,
+      -118.75495703582014,
+      -78.20619270677695,
+      19.830256
+     ],
+     "com": [
+      -125.10495703582014,
+      -84.55619270677694,
+      13.480256
+     ],
+     "bbox_min": [
+      -131.45495703582014,
+      -90.90619270677693,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_45": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball045",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -123.8333989020844,
+      -101.21121959164195,
+      7.130256000000001,
+      -111.13339890208441,
+      -88.51121959164196,
+      19.830256
+     ],
+     "com": [
+      -117.4833989020844,
+      -94.86121959164196,
+      13.480256
+     ],
+     "bbox_min": [
+      -123.8333989020844,
+      -101.21121959164195,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_46": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball046",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -115.36537018713321,
+      -110.83276921560946,
+      7.130256000000001,
+      -102.66537018713322,
+      -98.13276921560947,
+      19.830256
+     ],
+     "com": [
+      -109.01537018713321,
+      -104.48276921560947,
+      13.480256
+     ],
+     "bbox_min": [
+      -115.36537018713321,
+      -110.83276921560946,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_47": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball047",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -106.1118832319023,
+      -119.70151809316137,
+      7.130256000000001,
+      -93.41188323190231,
+      -107.00151809316138,
+      19.830256
+     ],
+     "com": [
+      -99.7618832319023,
+      -113.35151809316137,
+      13.480256
+     ],
+     "bbox_min": [
+      -106.1118832319023,
+      -119.70151809316137,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_48": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball048",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -96.13960962194726,
+      -127.75356668540803,
+      7.130256000000001,
+      -83.43960962194727,
+      -115.05356668540804,
+      19.830256
+     ],
+     "com": [
+      -89.78960962194726,
+      -121.40356668540804,
+      13.480256
+     ],
+     "bbox_min": [
+      -96.13960962194726,
+      -127.75356668540803,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_49": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball049",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -85.52039981714192,
+      -134.93089979773004,
+      7.130256000000001,
+      -72.82039981714193,
+      -122.23089979773005,
+      19.830256
+     ],
+     "com": [
+      -79.17039981714193,
+      -128.58089979773004,
+      13.480256
+     ],
+     "bbox_min": [
+      -85.52039981714192,
+      -134.93089979773004,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_50": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball050",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -74.33076546746858,
+      -141.18180458058487,
+      7.130256000000001,
+      -61.630765467468585,
+      -128.48180458058488,
+      19.830256
+     ],
+     "com": [
+      -67.98076546746859,
+      -134.83180458058487,
+      13.480256
+     ],
+     "bbox_min": [
+      -74.33076546746858,
+      -141.18180458058487,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_51": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball051",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -62.65132814482662,
+      -146.4612431217729,
+      7.130256000000001,
+      -49.95132814482662,
+      -133.7612431217729,
+      19.830256
+     ],
+     "com": [
+      -56.30132814482662,
+      -140.1112431217729,
+      13.480256
+     ],
+     "bbox_min": [
+      -62.65132814482662,
+      -146.4612431217729,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_52": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball052",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -50.5662384627591,
+      -150.73117694562688,
+      7.130256000000001,
+      -37.8662384627591,
+      -138.0311769456269,
+      19.830256
+     ],
+     "com": [
+      -44.2162384627591,
+      -144.3811769456269,
+      13.480256
+     ],
+     "bbox_min": [
+      -50.5662384627591,
+      -150.73117694562688,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_53": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball053",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -38.16256976935477,
+      -153.9608410811006,
+      7.130256000000001,
+      -25.462569769354772,
+      -141.2608410811006,
+      19.830256
+     ],
+     "com": [
+      -31.81256976935477,
+      -147.6108410811006,
+      13.480256
+     ],
+     "bbox_min": [
+      -38.16256976935477,
+      -153.9608410811006,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_54": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball054",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -25.529690781778626,
+      -156.1269657240904,
+      7.130256000000001,
+      -12.829690781778629,
+      -143.42696572409042,
+      19.830256
+     ],
+     "com": [
+      -19.17969078177863,
+      -149.77696572409042,
+      13.480256
+     ],
+     "bbox_min": [
+      -25.529690781778626,
+      -156.1269657240904,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_55": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball055",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -12.758621682618436,
+      -157.2139438969069,
+      7.130256000000001,
+      -0.05862168261843603,
+      -144.5139438969069,
+      19.830256
+     ],
+     "com": [
+      -6.408621682618436,
+      -150.8639438969069,
+      13.480256
+     ],
+     "bbox_min": [
+      -12.758621682618436,
+      -157.2139438969069,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_56": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball056",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      0.058621682618381854,
+      -157.2139438969069,
+      7.130256000000001,
+      12.758621682618381,
+      -144.5139438969069,
+      19.830256
+     ],
+     "com": [
+      6.4086216826183815,
+      -150.8639438969069,
+      13.480256
+     ],
+     "bbox_min": [
+      0.058621682618381854,
+      -157.2139438969069,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_57": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball057",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      12.829690781778707,
+      -156.12696572409038,
+      7.130256000000001,
+      25.529690781778704,
+      -143.4269657240904,
+      19.830256
+     ],
+     "com": [
+      19.179690781778707,
+      -149.7769657240904,
+      13.480256
+     ],
+     "bbox_min": [
+      12.829690781778707,
+      -156.12696572409038,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_58": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball058",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      25.462569769354722,
+      -153.9608410811006,
+      7.130256000000001,
+      38.16256976935472,
+      -141.2608410811006,
+      19.830256
+     ],
+     "com": [
+      31.81256976935472,
+      -147.6108410811006,
+      13.480256
+     ],
+     "bbox_min": [
+      25.462569769354722,
+      -153.9608410811006,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_59": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball059",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      37.86623846275905,
+      -150.7311769456269,
+      7.130256000000001,
+      50.56623846275905,
+      -138.03117694562692,
+      19.830256
+     ],
+     "com": [
+      44.21623846275905,
+      -144.38117694562692,
+      13.480256
+     ],
+     "bbox_min": [
+      37.86623846275905,
+      -150.7311769456269,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_60": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball060",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      49.95132814482657,
+      -146.46124312177292,
+      7.130256000000001,
+      62.65132814482657,
+      -133.76124312177294,
+      19.830256
+     ],
+     "com": [
+      56.30132814482657,
+      -140.11124312177293,
+      13.480256
+     ],
+     "bbox_min": [
+      49.95132814482657,
+      -146.46124312177292,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_61": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball061",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      61.63076546746867,
+      -141.18180458058484,
+      7.130256000000001,
+      74.33076546746867,
+      -128.48180458058485,
+      19.830256
+     ],
+     "com": [
+      67.98076546746867,
+      -134.83180458058484,
+      13.480256
+     ],
+     "bbox_min": [
+      61.63076546746867,
+      -141.18180458058484,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_62": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball062",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      72.820399817142,
+      -134.93089979772998,
+      7.130256000000001,
+      85.52039981714199,
+      -122.23089979772999,
+      19.830256
+     ],
+     "com": [
+      79.170399817142,
+      -128.58089979772998,
+      13.480256
+     ],
+     "bbox_min": [
+      72.820399817142,
+      -134.93089979772998,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_63": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball063",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      83.43960962194733,
+      -127.75356668540798,
+      7.130256000000001,
+      96.13960962194732,
+      -115.05356668540799,
+      19.830256
+     ],
+     "com": [
+      89.78960962194732,
+      -121.40356668540798,
+      13.480256
+     ],
+     "bbox_min": [
+      83.43960962194733,
+      -127.75356668540798,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_64": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball064",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      93.41188323190227,
+      -119.7015180931614,
+      7.130256000000001,
+      106.11188323190225,
+      -107.00151809316141,
+      19.830256
+     ],
+     "com": [
+      99.76188323190226,
+      -113.3515180931614,
+      13.480256
+     ],
+     "bbox_min": [
+      93.41188323190227,
+      -119.7015180931614,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_65": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball065",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      102.66537018713318,
+      -110.83276921560949,
+      7.130256000000001,
+      115.36537018713317,
+      -98.1327692156095,
+      19.830256
+     ],
+     "com": [
+      109.01537018713317,
+      -104.4827692156095,
+      13.480256
+     ],
+     "bbox_min": [
+      102.66537018713318,
+      -110.83276921560949,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_66": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball066",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      111.13339890208438,
+      -101.21121959164198,
+      7.130256000000001,
+      123.83339890208437,
+      -88.51121959164199,
+      19.830256
+     ],
+     "com": [
+      117.48339890208437,
+      -94.86121959164198,
+      13.480256
+     ],
+     "bbox_min": [
+      111.13339890208438,
+      -101.21121959164198,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_67": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball067",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      118.75495703582011,
+      -90.90619270677699,
+      7.130256000000001,
+      131.45495703582012,
+      -78.206192706777,
+      19.830256
+     ],
+     "com": [
+      125.1049570358201,
+      -84.556192706777,
+      13.480256
+     ],
+     "bbox_min": [
+      118.75495703582011,
+      -90.90619270677699,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_68": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball068",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      125.47513108733946,
+      -79.99193651585875,
+      7.130256000000001,
+      138.17513108733945,
+      -67.29193651585877,
+      19.830256
+     ],
+     "com": [
+      131.82513108733946,
+      -73.64193651585876,
+      13.480256
+     ],
+     "bbox_min": [
+      125.47513108733946,
+      -79.99193651585875,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_69": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball069",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      131.24550204860847,
+      -68.54708848484293,
+      7.130256000000001,
+      143.94550204860846,
+      -55.847088484842935,
+      19.830256
+     ],
+     "com": [
+      137.59550204860847,
+      -62.197088484842936,
+      13.480256
+     ],
+     "bbox_min": [
+      131.24550204860847,
+      -68.54708848484293,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_70": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball070",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      136.0244942646237,
+      -56.65410900605071,
+      7.130256000000001,
+      148.7244942646237,
+      -43.95410900605071,
+      19.830256
+     ],
+     "com": [
+      142.3744942646237,
+      -50.30410900605071,
+      13.480256
+     ],
+     "bbox_min": [
+      136.0244942646237,
+      -56.65410900605071,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_71": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball071",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      139.77767498695835,
+      -44.398687269153896,
+      7.130256000000001,
+      152.47767498695833,
+      -31.698687269153893,
+      19.830256
+     ],
+     "com": [
+      146.12767498695834,
+      -38.048687269153895,
+      13.480256
+     ],
+     "bbox_min": [
+      139.77767498695835,
+      -44.398687269153896,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_72": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball072",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      142.47800246250398,
+      -31.869123868599303,
+      7.130256000000001,
+      155.17800246250397,
+      -19.1691238685993,
+      19.830256
+     ],
+     "com": [
+      148.82800246250397,
+      -25.5191238685993,
+      13.480256
+     ],
+     "bbox_min": [
+      142.47800246250398,
+      -31.869123868599303,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_race_ball_73": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball073",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      144.1060207699215,
+      -19.15569459580182,
+      7.130256000000001,
+      156.8060207699215,
+      -6.45569459580182,
+      19.830256
+     ],
+     "com": [
+      150.4560207699215,
+      -12.80569459580182,
+      13.480256
+     ],
+     "bbox_min": [
+      144.1060207699215,
+      -19.15569459580182,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796896288.8624809,
+   "step_file": "output\\topend\\te_race_ball.step",
+   "step_exists": false
+  },
+  "te_retainer_in": {
+   "fcstd": "parts_cache\\topend\\te_retainer_in.FCStd",
+   "exists": true,
+   "instances": {
+    "te_retainer_in_a": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "disc",
+     "features": [
+      {
+       "name": "disc",
+       "type": "Pad",
+       "sketch": "DiscSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        4.9e-15,
+        80.0,
+        -59.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 728.4567965511332,
+       "changed_volume": 728.4567965511332,
+       "along_min": 0.0,
+       "along_max": 2.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DiscSketch",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "0bd4ab7d2118b9d3f337f94f7988354b0c30767f74b51f45dfe63f59a50b1718",
+     "shape": true,
+     "volume": 728.4567965511332,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -10.999999999999995,
+      69.0,
+      -59.4,
+      11.000000000000005,
+      91.0,
+      -57.4
+     ],
+     "com": [
+      2.7931182789313367e-15,
+      80.0,
+      -58.40000000000002
+     ],
+     "bbox_min": [
+      -10.999999999999995,
+      69.0,
+      -59.4
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_retainer_in_b": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "disc001",
+     "features": [
+      {
+       "name": "disc001",
+       "type": "Pad",
+       "sketch": "DiscSketch001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -76.08452130361228,
+        24.7213595499958,
+        -59.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 728.4567965511332,
+       "changed_volume": 728.4567965511332,
+       "along_min": 0.0,
+       "along_max": 2.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DiscSketch001",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "0bd4ab7d2118b9d3f337f94f7988354b0c30767f74b51f45dfe63f59a50b1718",
+     "shape": true,
+     "volume": 728.4567965511332,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -87.08452130361228,
+      13.7213595499958,
+      -59.4,
+      -65.08452130361228,
+      35.721359549995796,
+      -57.4
+     ],
+     "com": [
+      -76.08452130361228,
+      24.7213595499958,
+      -58.40000000000002
+     ],
+     "bbox_min": [
+      -87.08452130361228,
+      13.7213595499958,
+      -59.4
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_retainer_in_c": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "disc002",
+     "features": [
+      {
+       "name": "disc002",
+       "type": "Pad",
+       "sketch": "DiscSketch002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -47.02282018339786,
+        -64.72135954999578,
+        -59.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 728.4567965511333,
+       "changed_volume": 728.4567965511333,
+       "along_min": 0.0,
+       "along_max": 2.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DiscSketch002",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "0bd4ab7d2118b9d3f337f94f7988354b0c30767f74b51f45dfe63f59a50b1718",
+     "shape": true,
+     "volume": 728.4567965511333,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -58.02282018339786,
+      -75.72135954999578,
+      -59.4,
+      -36.02282018339786,
+      -53.72135954999578,
+      -57.4
+     ],
+     "com": [
+      -47.02282018339786,
+      -64.72135954999578,
+      -58.400000000000006
+     ],
+     "bbox_min": [
+      -58.02282018339786,
+      -75.72135954999578,
+      -59.4
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_retainer_in_d": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "disc003",
+     "features": [
+      {
+       "name": "disc003",
+       "type": "Pad",
+       "sketch": "DiscSketch003",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        47.02282018339783,
+        -64.72135954999581,
+        -59.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 728.4567965511333,
+       "changed_volume": 728.4567965511333,
+       "along_min": 0.0,
+       "along_max": 2.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DiscSketch003",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "0bd4ab7d2118b9d3f337f94f7988354b0c30767f74b51f45dfe63f59a50b1718",
+     "shape": true,
+     "volume": 728.4567965511333,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      36.02282018339783,
+      -75.72135954999581,
+      -59.4,
+      58.02282018339783,
+      -53.72135954999581,
+      -57.4
+     ],
+     "com": [
+      47.02282018339783,
+      -64.72135954999581,
+      -58.400000000000006
+     ],
+     "bbox_min": [
+      36.02282018339783,
+      -75.72135954999581,
+      -59.4
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_retainer_in_e": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "disc004",
+     "features": [
+      {
+       "name": "disc004",
+       "type": "Pad",
+       "sketch": "DiscSketch004",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        76.08452130361228,
+        24.721359549995793,
+        -59.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 728.4567965511332,
+       "changed_volume": 728.4567965511332,
+       "along_min": 0.0,
+       "along_max": 2.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DiscSketch004",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "0bd4ab7d2118b9d3f337f94f7988354b0c30767f74b51f45dfe63f59a50b1718",
+     "shape": true,
+     "volume": 728.4567965511332,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      65.08452130361228,
+      13.721359549995793,
+      -59.4,
+      87.08452130361228,
+      35.721359549995796,
+      -57.4
+     ],
+     "com": [
+      76.08452130361228,
+      24.721359549995793,
+      -58.40000000000002
+     ],
+     "bbox_min": [
+      65.08452130361228,
+      13.721359549995793,
+      -59.4
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796896288.5716822,
+   "step_file": "output\\topend\\te_retainer_in.step",
+   "step_exists": false
+  },
+  "te_rod": {
+   "fcstd": "parts_cache\\topend\\te_rod.FCStd",
+   "exists": true,
+   "instances": {
+    "te_rod": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket"
+     ],
+     "tip": "cross_pin_hole",
+     "features": [
+      {
+       "name": "hex_bar",
+       "type": "Pad",
+       "sketch": "HexSection",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -49.33
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 18011.111373682634,
+       "changed_volume": 18011.111373682634,
+       "along_min": 0.0,
+       "along_max": 81.24
+      },
+      {
+       "name": "cross_pin_hole",
+       "type": "Pocket",
+       "sketch": "CrossPinHole",
+       "normal": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "origin": [
+        10.237604307034012,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        -1.0,
+        -0.0,
+        -0.0
+       ],
+       "effective_dir": [
+        -1.0,
+        -0.0,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -113.09733552923353,
+       "changed_volume": 113.09733552923251,
+       "along_min": 2.2376043070340126,
+       "along_max": 18.23760430703401
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "HexSection",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      },
+      {
+       "name": "CrossPinHole",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "4162ae7ddb84d0e29e977417b11a4eef65c64b1cc1433fb4e5e9f4df660c28d5",
+     "shape": true,
+     "volume": 17898.0140381534,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -8.000000000000002,
+      -9.237604307034012,
+      -49.33,
+      8.0,
+      9.237604307034012,
+      31.909999999999997
+     ],
+     "com": [
+      -5.081539772145379e-17,
+      -3.048923863287227e-16,
+      -8.890849435917678
+     ],
+     "bbox_min": [
+      -8.000000000000002,
+      -9.237604307034012,
+      -49.33
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796896144.0170832,
+   "step_file": "output\\topend\\te_rod.step",
+   "step_exists": false
+  },
+  "te_sun_bushing_lower": {
+   "fcstd": "parts_cache\\topend\\te_sun_bushing_lower.FCStd",
+   "exists": true,
+   "instances": {
+    "te_sun_bushing_lower": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "bushing",
+     "features": [
+      {
+       "name": "bushing",
+       "type": "Pad",
+       "sketch": "BushingSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -113.3
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 1563.382168132424,
+       "changed_volume": 1563.382168132424,
+       "along_min": 0.0,
+       "along_max": 11.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "BushingSketch",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "cbbfd29be5be75aaf629af002e9a2ea33a9602152aed0c301eef8ecc4c20030d",
+     "shape": true,
+     "volume": 1563.382168132424,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -10.0,
+      -10.0,
+      -113.3,
+      10.0,
+      10.0,
+      -102.3
+     ],
+     "com": [
+      -3.781363048669038e-15,
+      -5.999095155568377e-16,
+      -107.80000000000001
+     ],
+     "bbox_min": [
+      -10.0,
+      -10.0,
+      -113.3
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796896288.5006864,
+   "step_file": "output\\topend\\te_sun_bushing_lower.step",
+   "step_exists": false
+  },
+  "te_sun_bushing_upper": {
+   "fcstd": "parts_cache\\topend\\te_sun_bushing_upper.FCStd",
+   "exists": true,
+   "instances": {
+    "te_sun_bushing_upper": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "bushing",
+     "features": [
+      {
+       "name": "bushing",
+       "type": "Pad",
+       "sketch": "BushingSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -26.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 1511.891464540087,
+       "changed_volume": 1511.891464540087,
+       "along_min": 0.0,
+       "along_max": 7.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "BushingSketch",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "30ea3a5710e999d71274be3dbdd4384a2011b35d68ac2ba10ecb8add0a1e343c",
+     "shape": true,
+     "volume": 1511.891464540087,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -15.0,
+      -15.0,
+      -26.2,
+      15.0,
+      15.0,
+      -19.2
+     ],
+     "com": [
+      -3.3085846286411612e-15,
+      -5.981939330603703e-16,
+      -22.699999999999996
+     ],
+     "bbox_min": [
+      -15.0,
+      -15.0,
+      -26.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796896288.526252,
+   "step_file": "output\\topend\\te_sun_bushing_upper.step",
+   "step_exists": false
+  },
+  "te_thrust_washer": {
+   "fcstd": "parts_cache\\topend\\te_thrust_washer.FCStd",
+   "exists": true,
+   "instances": {
+    "te_thrust_washer_out_lo_a": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer",
+     "features": [
+      {
+       "name": "washer",
+       "type": "Pad",
+       "sketch": "WasherSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        51.96152422706632,
+        29.999999999999996,
+        -102.3
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 942.4777960769379,
+       "changed_volume": 942.4777960769379,
+       "along_min": 0.0,
+       "along_max": 1.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "shape": true,
+     "volume": 942.4777960769379,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      31.96152422706632,
+      9.999999999999996,
+      -102.3,
+      71.96152422706632,
+      50.0,
+      -101.3
+     ],
+     "com": [
+      51.96152422706632,
+      29.999999999999996,
+      -101.80000000000001
+     ],
+     "bbox_min": [
+      31.96152422706632,
+      9.999999999999996,
+      -102.3
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_thrust_washer_out_lo_b": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer001",
+     "features": [
+      {
+       "name": "washer001",
+       "type": "Pad",
+       "sketch": "WasherSketch001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -51.96152422706632,
+        29.999999999999996,
+        -102.3
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 942.4777960769379,
+       "changed_volume": 942.4777960769379,
+       "along_min": 0.0,
+       "along_max": 1.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch001",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "shape": true,
+     "volume": 942.4777960769379,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -71.96152422706632,
+      9.999999999999996,
+      -102.3,
+      -31.96152422706632,
+      50.0,
+      -101.3
+     ],
+     "com": [
+      -51.96152422706632,
+      29.999999999999996,
+      -101.80000000000001
+     ],
+     "bbox_min": [
+      -71.96152422706632,
+      9.999999999999996,
+      -102.3
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_thrust_washer_out_lo_c": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer002",
+     "features": [
+      {
+       "name": "washer002",
+       "type": "Pad",
+       "sketch": "WasherSketch002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -1.1e-14,
+        -60.0,
+        -102.3
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 942.4777960769379,
+       "changed_volume": 942.4777960769379,
+       "along_min": 0.0,
+       "along_max": 1.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch002",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "shape": true,
+     "volume": 942.4777960769379,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -20.00000000000001,
+      -80.0,
+      -102.3,
+      19.99999999999999,
+      -40.0,
+      -101.3
+     ],
+     "com": [
+      -1.3895011550061015e-14,
+      -60.0,
+      -101.8
+     ],
+     "bbox_min": [
+      -20.00000000000001,
+      -80.0,
+      -102.3
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_thrust_washer_out_hi_a": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer003",
+     "features": [
+      {
+       "name": "washer003",
+       "type": "Pad",
+       "sketch": "WasherSketch003",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        51.96152422706632,
+        29.999999999999996,
+        -72.3
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 301.59289474462014,
+       "changed_volume": 301.59289474462014,
+       "along_min": 0.0,
+       "along_max": 1.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch003",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "shape": true,
+     "volume": 301.59289474462014,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      37.96152422706632,
+      15.999999999999996,
+      -72.3,
+      65.96152422706632,
+      44.0,
+      -71.3
+     ],
+     "com": [
+      51.96152422706632,
+      29.999999999999996,
+      -71.80000000000001
+     ],
+     "bbox_min": [
+      37.96152422706632,
+      15.999999999999996,
+      -72.3
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_thrust_washer_out_hi_b": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer004",
+     "features": [
+      {
+       "name": "washer004",
+       "type": "Pad",
+       "sketch": "WasherSketch004",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -51.96152422706632,
+        29.999999999999996,
+        -72.3
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 301.59289474462014,
+       "changed_volume": 301.59289474462014,
+       "along_min": 0.0,
+       "along_max": 1.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch004",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "shape": true,
+     "volume": 301.59289474462014,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -65.96152422706632,
+      15.999999999999996,
+      -72.3,
+      -37.96152422706632,
+      44.0,
+      -71.3
+     ],
+     "com": [
+      -51.96152422706631,
+      29.999999999999996,
+      -71.80000000000001
+     ],
+     "bbox_min": [
+      -65.96152422706632,
+      15.999999999999996,
+      -72.3
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_thrust_washer_out_hi_c": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer005",
+     "features": [
+      {
+       "name": "washer005",
+       "type": "Pad",
+       "sketch": "WasherSketch005",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -1.1e-14,
+        -60.0,
+        -72.3
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 301.5928947446202,
+       "changed_volume": 301.5928947446202,
+       "along_min": 0.0,
+       "along_max": 1.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch005",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "shape": true,
+     "volume": 301.5928947446202,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -14.00000000000001,
+      -74.0,
+      -72.3,
+      13.99999999999999,
+      -46.0,
+      -71.3
+     ],
+     "com": [
+      -9.492181484343223e-15,
+      -60.0,
+      -71.80000000000001
+     ],
+     "bbox_min": [
+      -14.00000000000001,
+      -74.0,
+      -72.3
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_thrust_washer_in_hi_a": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer006",
+     "features": [
+      {
+       "name": "washer006",
+       "type": "Pad",
+       "sketch": "WasherSketch006",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        4.9e-15,
+        80.0,
+        -27.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 505.79641722795657,
+       "changed_volume": 505.79641722795657,
+       "along_min": 0.0,
+       "along_max": 1.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch006",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "shape": true,
+     "volume": 505.79641722795657,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -14.999999999999995,
+      65.0,
+      -27.2,
+      15.000000000000005,
+      95.0,
+      -26.2
+     ],
+     "com": [
+      1.865632303895675e-15,
+      80.0,
+      -26.699999999999996
+     ],
+     "bbox_min": [
+      -14.999999999999995,
+      65.0,
+      -27.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_thrust_washer_in_hi_b": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer007",
+     "features": [
+      {
+       "name": "washer007",
+       "type": "Pad",
+       "sketch": "WasherSketch007",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -76.08452130361228,
+        24.7213595499958,
+        -27.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 505.7964172279567,
+       "changed_volume": 505.7964172279567,
+       "along_min": 0.0,
+       "along_max": 1.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch007",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "shape": true,
+     "volume": 505.7964172279567,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -91.08452130361228,
+      9.7213595499958,
+      -27.2,
+      -61.08452130361228,
+      39.721359549995796,
+      -26.2
+     ],
+     "com": [
+      -76.08452130361228,
+      24.7213595499958,
+      -26.699999999999992
+     ],
+     "bbox_min": [
+      -91.08452130361228,
+      9.7213595499958,
+      -27.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_thrust_washer_in_hi_c": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer008",
+     "features": [
+      {
+       "name": "washer008",
+       "type": "Pad",
+       "sketch": "WasherSketch008",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -47.02282018339786,
+        -64.72135954999578,
+        -27.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 505.7964172279567,
+       "changed_volume": 505.7964172279567,
+       "along_min": 0.0,
+       "along_max": 1.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch008",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "shape": true,
+     "volume": 505.7964172279567,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -62.02282018339786,
+      -79.72135954999578,
+      -27.2,
+      -32.02282018339786,
+      -49.72135954999578,
+      -26.2
+     ],
+     "com": [
+      -47.02282018339786,
+      -64.72135954999578,
+      -26.699999999999996
+     ],
+     "bbox_min": [
+      -62.02282018339786,
+      -79.72135954999578,
+      -27.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_thrust_washer_in_hi_d": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer009",
+     "features": [
+      {
+       "name": "washer009",
+       "type": "Pad",
+       "sketch": "WasherSketch009",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        47.02282018339783,
+        -64.72135954999581,
+        -27.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 505.7964172279567,
+       "changed_volume": 505.7964172279567,
+       "along_min": 0.0,
+       "along_max": 1.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch009",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "shape": true,
+     "volume": 505.7964172279567,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      32.02282018339783,
+      -79.72135954999581,
+      -27.2,
+      62.02282018339783,
+      -49.72135954999581,
+      -26.2
+     ],
+     "com": [
+      47.022820183397826,
+      -64.72135954999581,
+      -26.699999999999992
+     ],
+     "bbox_min": [
+      32.02282018339783,
+      -79.72135954999581,
+      -27.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_thrust_washer_in_hi_e": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer010",
+     "features": [
+      {
+       "name": "washer010",
+       "type": "Pad",
+       "sketch": "WasherSketch010",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        76.08452130361228,
+        24.721359549995793,
+        -27.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 505.7964172279567,
+       "changed_volume": 505.7964172279567,
+       "along_min": 0.0,
+       "along_max": 1.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch010",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "shape": true,
+     "volume": 505.7964172279567,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      61.08452130361228,
+      9.721359549995793,
+      -27.2,
+      91.08452130361228,
+      39.721359549995796,
+      -26.2
+     ],
+     "com": [
+      76.08452130361228,
+      24.721359549995793,
+      -26.699999999999996
+     ],
+     "bbox_min": [
+      61.08452130361228,
+      9.721359549995793,
+      -27.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_thrust_washer_in_lo_a": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer011",
+     "features": [
+      {
+       "name": "washer011",
+       "type": "Pad",
+       "sketch": "WasherSketch011",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        4.9e-15,
+        80.0,
+        -57.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 179.07078125461817,
+       "changed_volume": 179.07078125461817,
+       "along_min": 0.0,
+       "along_max": 1.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch011",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "shape": true,
+     "volume": 179.07078125461817,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -10.999999999999995,
+      69.0,
+      -57.2,
+      11.000000000000005,
+      91.0,
+      -56.2
+     ],
+     "com": [
+      1.4875686224609747e-15,
+      80.0,
+      -56.69999999999999
+     ],
+     "bbox_min": [
+      -10.999999999999995,
+      69.0,
+      -57.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_thrust_washer_in_lo_b": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer012",
+     "features": [
+      {
+       "name": "washer012",
+       "type": "Pad",
+       "sketch": "WasherSketch012",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -76.08452130361228,
+        24.7213595499958,
+        -57.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 179.07078125461825,
+       "changed_volume": 179.07078125461825,
+       "along_min": 0.0,
+       "along_max": 1.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch012",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "shape": true,
+     "volume": 179.07078125461825,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -87.08452130361228,
+      13.7213595499958,
+      -57.2,
+      -65.08452130361228,
+      35.721359549995796,
+      -56.2
+     ],
+     "com": [
+      -76.08452130361228,
+      24.7213595499958,
+      -56.699999999999996
+     ],
+     "bbox_min": [
+      -87.08452130361228,
+      13.7213595499958,
+      -57.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_thrust_washer_in_lo_c": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer013",
+     "features": [
+      {
+       "name": "washer013",
+       "type": "Pad",
+       "sketch": "WasherSketch013",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -47.02282018339786,
+        -64.72135954999578,
+        -57.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 179.0707812546182,
+       "changed_volume": 179.0707812546182,
+       "along_min": 0.0,
+       "along_max": 1.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch013",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "shape": true,
+     "volume": 179.0707812546182,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -58.02282018339786,
+      -75.72135954999578,
+      -57.2,
+      -36.02282018339786,
+      -53.72135954999578,
+      -56.2
+     ],
+     "com": [
+      -47.02282018339786,
+      -64.72135954999578,
+      -56.7
+     ],
+     "bbox_min": [
+      -58.02282018339786,
+      -75.72135954999578,
+      -57.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_thrust_washer_in_lo_d": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer014",
+     "features": [
+      {
+       "name": "washer014",
+       "type": "Pad",
+       "sketch": "WasherSketch014",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        47.02282018339783,
+        -64.72135954999581,
+        -57.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 179.07078125461823,
+       "changed_volume": 179.07078125461823,
+       "along_min": 0.0,
+       "along_max": 1.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch014",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "shape": true,
+     "volume": 179.07078125461823,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      36.02282018339783,
+      -75.72135954999581,
+      -57.2,
+      58.02282018339783,
+      -53.72135954999581,
+      -56.2
+     ],
+     "com": [
+      47.02282018339783,
+      -64.72135954999581,
+      -56.699999999999996
+     ],
+     "bbox_min": [
+      36.02282018339783,
+      -75.72135954999581,
+      -57.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "te_thrust_washer_in_lo_e": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer015",
+     "features": [
+      {
+       "name": "washer015",
+       "type": "Pad",
+       "sketch": "WasherSketch015",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        76.08452130361228,
+        24.721359549995793,
+        -57.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 179.07078125461825,
+       "changed_volume": 179.07078125461825,
+       "along_min": 0.0,
+       "along_max": 1.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch015",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "shape": true,
+     "volume": 179.07078125461825,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      65.08452130361228,
+      13.721359549995793,
+      -57.2,
+      87.08452130361228,
+      35.721359549995796,
+      -56.2
+     ],
+     "com": [
+      76.08452130361228,
+      24.721359549995793,
+      -56.699999999999996
+     ],
+     "bbox_min": [
+      65.08452130361228,
+      13.721359549995793,
+      -57.2
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796896288.7470002,
+   "step_file": "output\\topend\\te_thrust_washer.step",
+   "step_exists": false
+  }
+ }
+}

@@ -1,0 +1,53 @@
+keys read 45; fallbacks none
+K1 PASS
+  te_backcap_cup           n 8 area  2422.400 ccw True simple True valid True
+  te_backcap_plate         n 6 area   416.000 ccw True simple True valid True
+  te_ring_spacer_lower     n 4 area   197.400 ccw True simple True valid True
+  te_ring_spacer_mid       n 4 area   112.700 ccw True simple True valid True
+  te_ptfe_washer#aft       n 4 area    39.500 ccw True simple True valid True
+  te_ptfe_washer#bottom    n 4 area    15.400 ccw True simple True valid True
+K2 PASS
+  cup aft face / te_drill_flange underside                                   0.000     0.000 gap 0.000 (declared 0.00)
+  cup rim / plate bottom                                                  -128.500  -128.500 gap 0.000 (declared 0.00)
+  cup bore D220 / plate OD                                                 110.000   110.000 gap 0.000 (declared 0.00)
+  cup bore D220 / spacer OD                                                110.000   110.000 gap 0.000 (declared 0.00)
+  cup bore D220 / ring OD (PSRU)                                           110.000   110.000 gap 0.000 (declared 0.00)
+  plate top / lower spacer bottom                                         -116.500  -116.500 gap 0.000 (declared 0.00)
+  plate top / bottom PTFE underside                                       -116.500  -116.500 gap 0.000 (declared 0.00)
+  lower spacer top / output ring bottom                                    -88.300   -88.300 gap 0.000 (declared 0.00)
+  output ring top / mid spacer bottom                                      -72.300   -72.300 gap 0.000 (declared 0.00)
+  mid spacer top / input ring bottom                                       -56.200   -56.200 gap 0.000 (declared 0.00)
+  input ring top / cup shoulder                                            -40.200   -40.200 gap 0.000 (declared 0.00)
+  input spider top / aft PTFE underside                                    -14.200   -14.200 gap 0.000 (declared 0.00)
+  aft PTFE top to aft wall underside (shim deleted, running gap)           -12.200   -12.000 gap 0.200 (declared 0.20)
+  bottom PTFE top to output spider underside (shim deleted, running gap)  -114.500  -114.300 gap 0.200 (declared 0.20)
+  barrel top end / socket floor underside (R14)                           -118.500  -118.500 gap 0.000 (declared 0.00)
+  stack extent z_F -128.5 to 0.0 = 128.500 (te_backcap.length 128.5)
+  section overlap, 10 members pairwise: largest 0.000000 mm2
+K3 PASS
+  barrel dowel hole (cup) z wall                   min   3.000 at   111.250  (floor 1.2) OK
+  barrel dowel hole (plate) z wall                 min   3.000 at    76.300  (floor 1.2) OK
+  bolt hole floor                                  min   5.800 at   107.200  (floor 1.2) OK
+  bolt hole radial wall                            min   4.200 at   -34.400  (floor 1.2) OK
+  bolt hole radial wall (OD)                       min   4.200 at   -34.400  (floor 1.2) OK
+  nut pocket floor web                             min   9.800 at   104.611  (floor 1.2) OK
+  nut pocket inner web                             min   1.611 at   -30.400  (floor 1.2) OK
+  nut pocket ligament (inner end, chord)           min  43.951 at   104.611  (floor 1.2) OK
+  nut pocket roof web                              min  25.000 at   104.611  (floor 1.2) OK
+  ring pin hole (cup) z wall                       min  46.200 at   110.200  (floor 1.2) OK
+  ring pin hole to bolt hole bottom (same theta)   min  11.800 at     0.000  (floor 1.2) OK
+K4 PASS
+  rod 16 A/F corners D18.4752, bore D20.5: radial clearance 1.0124
+  te_backcap_cup inner r 10.25 (bore D20.5)
+  te_ptfe_washer#aft inner r 10.25 (bore D20.5)
+K5 PASS
+  M6 x 40.0: head underside z_F 6.0, nut z_F [-30.2, -25.0], thread past nut 3.8, tip z_F -34.0, tip to hole bottom 0.4
+controls
+  K1 bow-tie spacer profile                               fired
+  K2 mid spacer top 0.5 off the input ring                fired
+  K2 lower spacer 1.0 into the output ring (overlap)      fired
+  K3 bolt PCD 212 (hole breaks toward the D206 bore)      fired
+  K4 rod bore D18                                         fired
+  K5 M6 x 41 tip past the hole bottom                     fired
+RESULT PASS
+SENTINEL backcap_check done

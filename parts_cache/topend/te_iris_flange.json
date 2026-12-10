@@ -1,0 +1,77 @@
+{
+ "module": "build_parts/pd_te_iris_flange.py",
+ "part": "te_iris_flange",
+ "make": "print",
+ "material": "PETG",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "disc and hub",
+  "hex pocket",
+  "cross pin hole",
+  "dowel hole"
+ ],
+ "mass_kg": 0.5085,
+ "volume_mm3": 400412.98,
+ "bbox": [
+  -126.0,
+  -126.0,
+  15.91,
+  126.0,
+  126.0,
+  31.91
+ ],
+ "density_g_cm3": 1.27,
+ "step": "output/topend/te_iris_flange.step",
+ "record": {
+  "disc": [
+   126.0,
+   23.91,
+   31.91
+  ],
+  "hub": [
+   15.0,
+   15.91,
+   23.91
+  ],
+  "hex_af": 16.0,
+  "corner_theta0_deg": 30.0,
+  "cross_pin_hole": [
+   3.0,
+   19.91,
+   "x"
+  ],
+  "dowel_holes": [
+   4.0,
+   120.0,
+   [
+    30.0,
+    90.0,
+    150.0,
+    210.0,
+    270.0,
+    330.0
+   ],
+   8.0
+  ],
+  "print_orientation": "disc on the bed, hub up"
+ },
+ "instances": [
+  {
+   "id": "te_iris_flange",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 400412.98,
+   "bbox": [
+    -126.0,
+    -126.0,
+    15.91,
+    126.0,
+    126.0,
+    31.91
+   ]
+  }
+ ],
+ "print_round": true
+}

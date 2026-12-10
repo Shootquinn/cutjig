@@ -202,7 +202,10 @@ def open_bodies(path):
     out = {}
     for o in doc.Objects:
         if o.TypeId in ("PartDesign::Body", "App::Link") or (o.TypeId == "Part::Feature" and not o.getParentGeoFeatureGroup()):
-            out[o.Label] = (o, Part.getShape(o).copy())
+            sh = Part.getShape(o).copy()
+            if sh.ShapeType == "Compound" and len(sh.Solids) == 1:   # FreeCAD 1.1.4: Body shape is a one-solid compound (A-B2-4)
+                sh = sh.Solids[0]
+            out[o.Label] = (o, sh)
     return doc, out
 
 
@@ -344,7 +347,8 @@ def main():
             for o in links:
                 lo = o.LinkedObject
                 data["links"][o.Label] = {"type": o.TypeId, "linked_type": lo.TypeId if lo is not None else None, "linked_label": lo.Label if lo is not None else None,
-                                          "link_transform": bool(o.LinkTransform), "placement": {}, "bbox": {}}
+                                          "link_transform": bool(o.LinkTransform), "placement": {}, "bbox": {},
+                                          "source_z": lo.Placement.Base.z if lo is not None else None}   # TE-A2 base = link z - source z (12.6.4 P3)
             if sh is not None:
                 for i, n in enumerate(POSES):
                     data["poses"][n] = {"index": i, "dz_cell": float(sh.get("B%d" % (4 + i)))}
@@ -359,7 +363,7 @@ def main():
                         if n == "start":
                             r["volume"] = Part.getShape(o).Volume
                 sh.set("B1", "1")
-            zs = [r["placement"]["start"][2][3] for r in data["links"].values() if "start" in r["placement"]]
+            zs = [r["placement"]["start"][2][3] - (r["source_z"] or 0.0) for r in data["links"].values() if "start" in r["placement"]]
             data["join"] = {"base_z_start": zs[0] if zs else None, "spread": (max(zs) - min(zs)) if zs else None}
             data["assembly"]["link_volume_sum_start"] = sum(r.get("volume", 0.0) for r in data["links"].values())
             data["shim_instances"] = [k for k in data["links"] if "shim" in k.lower()]

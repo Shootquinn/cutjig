@@ -1,0 +1,52 @@
+{
+ "spider_cone_faces": {
+  "output spider": 0,
+  "input spider": 0
+ },
+ "sun_assembly_cone_semi_deg": [
+  45.0
+ ],
+ "shaft_shoulder_cone": [
+  {
+   "apex_z": 27.8849,
+   "apex_xy": [
+    0.0,
+    -0.0
+   ],
+   "axis": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "semi_deg": 45.0,
+   "z": [
+    35.8707,
+    39.6991
+   ],
+   "r": [
+    7.9858,
+    11.8142
+   ],
+   "faces_alike": 1
+  }
+ ],
+ "output_spider_top_z_step": -1.7651,
+ "output_spider_bore_at_top": [
+  {
+   "r": 12.5,
+   "z": [
+    -13.7651,
+    -1.7651
+   ]
+  }
+ ],
+ "output_sun_hub_bottom_z_step": -0.7651,
+ "seat_angle_included_deg": 90.0,
+ "seat_d": 25.0,
+ "seat_z_F": -102.3
+}
+SENTINEL sun_seat_probe done 7.4 s
+FreeCAD 1.1.4, Libs: 1.1.4R20260928 (Git shallow)
+(C) 2001-2026 FreeCAD contributors
+FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
+

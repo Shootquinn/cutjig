@@ -13,6 +13,35 @@ from build_parts import bom_tools
 # Every test in this module reads params, text files, or Step 3 artifacts that exist at B4: invariant, green_at_4.
 pytestmark = [pytest.mark.invariant, pytest.mark.green_at_4]
 
+TE_PREFIX = "te_"   # top-end block (Step 12.6); statuses and provenance are TE-P1/TE-P2 in tests/test_topend.py (amendment 12.6.2-A10)
+
+
+def jig_scope(p):
+    """params without the te_ top-level sections: the jig params this module checks."""
+    return {k: v for k, v in p.items() if not str(k).startswith(TE_PREFIX)}
+
+
+@pytest.fixture
+def params():
+    """Module override of the conftest fixture (conftest mutated() resolves to this one here)."""
+    return jig_scope(common.load_params())
+
+
+def test_P0_jig_scope_drops_only_te_sections():
+    full = common.load_params()
+    scoped = jig_scope(full)
+    assert scoped and all(not k.startswith(TE_PREFIX) for k in scoped)
+    assert {k: v for k, v in full.items() if not k.startswith(TE_PREFIX)} == scoped
+    # control: a bad status planted in a jig section survives the scope and fires; one planted in a te_ section is scoped out
+    bad = {"value": 1, "source": "planted", "status": "BOGUS"}
+    p = jig_scope(full)
+    p["core"] = dict(p["core"], planted=bad)
+    assert any("core.planted" in e for e in common.validate_params(jig_scope(p)))
+    p = jig_scope(full)
+    p["te_planted"] = {"x": bad}
+    assert any("te_planted.x" in e for e in common.validate_params(p))
+    assert not any("te_planted" in e for e in common.validate_params(jig_scope(p)))
+
 REGISTER_STATUS = {  # gameplan Source Verification Register, mapped to params keys
     "iris.throat_open_radius": "DECLARED",
     "iris.throat_open_diameter": "DERIVED",

@@ -1,0 +1,47 @@
+{
+ "module": "build_parts/pd_te_cross_pin.py",
+ "part": "te_cross_pin",
+ "make": "bought",
+ "material": "steel",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "pin"
+ ],
+ "mass_kg": 0.0016,
+ "volume_mm3": 197.92,
+ "bbox": [
+  -14.0,
+  -1.5,
+  18.41,
+  14.0,
+  1.5,
+  21.41
+ ],
+ "density_g_cm3": 7.85,
+ "step": "output/topend/te_cross_pin.step",
+ "record": {
+  "d": 3.0,
+  "l": 28.0,
+  "z": 19.91,
+  "axis": "x"
+ },
+ "instances": [
+  {
+   "id": "te_cross_pin",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 197.92,
+   "bbox": [
+    -14.0,
+    -1.5,
+    18.41,
+    14.0,
+    1.5,
+    21.41
+   ]
+  }
+ ],
+ "stock": "ISO 2338 / ISO 8734 dowel 3 x 28 (on hand or buy list)"
+}

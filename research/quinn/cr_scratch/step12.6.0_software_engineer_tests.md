@@ -228,3 +228,29 @@ Applied 4, modified 5, rejected 0.
 Signed: The Software Engineer, 2026-12-10.
 
 Word count: 1425 excluding the test and amendment tables (63 test rows)
+
+## Amendments 12.6.2 2026-12-10 (params regression)
+
+| Amendment | Result | Change |
+|---|---|---|
+| A10 test_params_bom scoped to jig sections | applied | `tests/test_params_bom.py` gets a module `params` fixture = `jig_scope(load_params())`, the te_ top-level sections dropped (conftest `mutated` resolves to it in that module). P1, P2, P7, P10, P20, P23 and the envelope guard read Sean's sections as before; te_ statuses and provenance stay with TE-P1, TE-P2, TE-P7 and `build_parts/te_keys.py` SOURCES. `common.STATUSES` unchanged: adding MEASURED would loosen `validate_params` for Sean's sections and still leave P7 red on 159 te_ register rows and the counts line. Control `test_P0_jig_scope_drops_only_te_sections`: a bad status planted in `core` fires after scoping; one planted in a te_ section fires unscoped and is dropped scoped. `report_assumptions.md` regenerated from `bom_tools.gen_assumptions_md(jig_scope(p))`: the 12.6.2 status change of `ring.support_box_holes` and `ring.support_box_hole_d` (ASSUMED to DERIVED) removes their two rows; counts line ASSUMED 396, DERIVED 209, total 785. Open: `bom_tools.main()` reads the full params; a rerun writes te_ rows and te_ counts into `report_assumptions.md` and turns P7 red until it applies the same scope |
+| A11 te_geometry.py lane aggregator | recorded | `build_parts/te_geometry.py` aggregates the three 12.6.3 lane modules; until all three land, TE-G tests stop on ModuleNotFoundError in place of MISSING; clears when the lanes land; no test change |
+Applied 1, recorded 1, modified 0, rejected 0.
+
+Signed: The Software Engineer, 2026-12-10 (12.6.2).
+
+## Amendments 12.6.4 2026-12-10 (lane batch)
+
+| Amendment | Result | Change |
+|---|---|---|
+| A-B2-4 probe Body shape | applied | `tests/probes/probe_topend.py` `open_bodies`: a one-solid Compound (FreeCAD 1.1.4 `Part.getShape` of a Body) is replaced by its solid, so every `.CenterOfMass` read in the probe gets a Solid. Run: TOPEND_PROBE_OK, 24 parts, 22578 internal pairs |
+| A-B2-1 te_sun_bushing_lower | applied | removed from PARTS (lower journal deleted by PSRU C2, Topologist ruling; `te_sun.bushing_lower_id` dropped from params). A8 rename rule. TE-B2 control unchanged |
+| A-B2-3 TE-B11 proxies | applied | `te_b11` skips F-14 on `pd_<proxy>.py` for TE_PROXIES; `b11_inputs` drops proxy instances from the ParamsSlice set. Control: bad F-14 source on `pd_te_fastener_heads.py` passes, the same source on `pd_te_support_box.py` fires |
+| 12.6.6 P1 TE-K2 mount contact | applied | record field `mounts_on: [Sean instance ids]`; `mounts_of(records())` feeds `te_k2`. A mount pair (ring-borne) skips `te_join.min_gap_moving` and keeps common <= 0.01; `mounts_on` naming a fixed part fires. Controls: box on drill_ring at 0 passes with the field and fires without it; same box 6.9 from link_socket fires; mount pair common 1 mm3 fires; `mounts_on` tower fires. Lanes set `mounts_on: ["drill_ring"]` on `te_support_box` and `te_fastener_heads` |
+| 12.6.6 P2 floor tolerance | applied | TE-K2 and TE-K3 compare `least < floor - 1e-6` (FLOOR_TOL). Controls: 6.999999999999968 against 7.0 passes; G_MIN - 1e-9 between poses passes; 6.9 and 9.9 still fire |
+| 12.6.6 P3 TE-A2 base z | modified | TE-A2 reads every link: base = link z at start - `source_z` (source Body Placement z), each within 0.01 of the join; probe writes `source_z` per link and `join.base_z_start` as link z - source z. Controls: Bodies at z 5 with links carrying it pass; one link without the offset fires; missing `source_z` fires |
+| 12.6.6 P4 rotation axis | applied | record field `rotates_axis` [[point], [dir]] (z_F axis when absent); TE-K1 compares it with the clash row `envelope_axis` (z_F when absent) within 1e-6. Control: radial axis in the record, z envelope fires; matching `envelope_axis` passes. Driver (`probe_topend_clash.py`) writes `envelope_axis` and revolves about it: lane 3 |
+| 12.6.7 TE-L2 fastener heads | applied, plan text | the `te_fastener_heads` bom row carries the proxy record's `qty` or instance count; fastener sizes and counts sit in rows with Cache part `te_fast`, outside the per-part sums. No test change |
+Applied 7, modified 1, rejected 0.
+
+Signed: The Software Engineer, 2026-12-10 (12.6.4).

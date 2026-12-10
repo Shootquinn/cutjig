@@ -1,0 +1,1378 @@
+{
+ "backcap": {
+  "frame": "z_F: 0 = cup aft face, +Z aft (up); r radial; theta from +X",
+  "section_source": "research/quinn/cr_scratch/step12.1b_back_cap/back_cap_section.json",
+  "keys_read": [
+   "te_backcap.length",
+   "te_backcap.od",
+   "te_backcap.upper_wall_r",
+   "te_backcap.bolt_pcd",
+   "te_backcap.bolt_n",
+   "te_backcap.bolt_theta0",
+   "te_backcap.nut_z",
+   "te_backcap.nut_pocket",
+   "te_backcap.bolt_hole_d",
+   "te_backcap.dowel_barrel_d",
+   "te_backcap.dowel_barrel_l",
+   "te_backcap.dowel_barrel_hole_depth",
+   "te_backcap.dowel_barrel_z",
+   "te_backcap.dowel_barrel_theta",
+   "te_backcap.dowel_ring_pin_d",
+   "te_backcap.dowel_ring_pin_l",
+   "te_backcap.dowel_ring_pin_hole_depth",
+   "te_backcap.ring_pin_z",
+   "te_backcap.ring_pin_theta",
+   "te_backcap.ptfe_t",
+   "te_rod.af",
+   "te_rod.clear_bore_d",
+   "te_flange.z_mount",
+   "te_flange.t",
+   "te_flange.bolt_cbore",
+   "te_fast.flange_bolt_l",
+   "te_fast.m6_nut",
+   "te_psru.spider_in_z",
+   "te_psru.spider_out_z",
+   "te_backcap.lower_wall_r",
+   "te_backcap.shoulder_z",
+   "te_backcap.aft_t",
+   "te_backcap.plate_t",
+   "te_backcap.plate_floor_t",
+   "te_backcap.plate_bore_d",
+   "te_backcap.socket_d",
+   "te_backcap.socket_depth",
+   "te_backcap.spacer_r",
+   "te_backcap.spacer_lower_z",
+   "te_backcap.spacer_mid_z",
+   "te_backcap.ptfe_aft_d",
+   "te_backcap.ptfe_bottom_d",
+   "te_backcap.bolt_hole_z_bottom",
+   "te_backcap.nut_pocket_r_in",
+   "te_backcap.wall_min"
+  ],
+  "fallbacks": [],
+  "wall_min": 1.2,
+  "wall_min_source": "te_backcap.wall_min",
+  "rod": {
+   "af": 16.0,
+   "corner_d": 18.4752,
+   "clear_bore_d": 20.5,
+   "radial_clear": 1.0124
+  },
+  "parts": {
+   "te_backcap_cup": {
+    "part": "te_backcap_cup",
+    "instance": "0",
+    "material": "PETG",
+    "make": "print, aft face (z_F 0) on the bed; round part, whole (HR)",
+    "profile": [
+     [
+      110.0,
+      -128.5
+     ],
+     [
+      118.0,
+      -128.5
+     ],
+     [
+      118.0,
+      0.0
+     ],
+     [
+      10.25,
+      0.0
+     ],
+     [
+      10.25,
+      -12.0
+     ],
+     [
+      103.0,
+      -12.0
+     ],
+     [
+      103.0,
+      -40.2
+     ],
+     [
+      110.0,
+      -40.2
+     ]
+    ],
+    "closed": true,
+    "arcs": [],
+    "signed_area": 2422.4,
+    "faces": [
+     {
+      "edge": [
+       [
+        110.0,
+        -128.5
+       ],
+       [
+        118.0,
+        -128.5
+       ]
+      ],
+      "face": "plane z_F -128.5 annulus r 110.0 to 118.0",
+      "normal": "-Z"
+     },
+     {
+      "edge": [
+       [
+        118.0,
+        -128.5
+       ],
+       [
+        118.0,
+        0.0
+       ]
+      ],
+      "face": "cylinder r 118.0 z_F -128.5 to 0.0",
+      "normal": "+r (OD)"
+     },
+     {
+      "edge": [
+       [
+        118.0,
+        0.0
+       ],
+       [
+        10.25,
+        0.0
+       ]
+      ],
+      "face": "plane z_F 0.0 annulus r 10.25 to 118.0",
+      "normal": "+Z"
+     },
+     {
+      "edge": [
+       [
+        10.25,
+        0.0
+       ],
+       [
+        10.25,
+        -12.0
+       ]
+      ],
+      "face": "cylinder r 10.25 z_F -12.0 to 0.0",
+      "normal": "-r (bore)"
+     },
+     {
+      "edge": [
+       [
+        10.25,
+        -12.0
+       ],
+       [
+        103.0,
+        -12.0
+       ]
+      ],
+      "face": "plane z_F -12.0 annulus r 10.25 to 103.0",
+      "normal": "-Z"
+     },
+     {
+      "edge": [
+       [
+        103.0,
+        -12.0
+       ],
+       [
+        103.0,
+        -40.2
+       ]
+      ],
+      "face": "cylinder r 103.0 z_F -40.2 to -12.0",
+      "normal": "-r (bore)"
+     },
+     {
+      "edge": [
+       [
+        103.0,
+        -40.2
+       ],
+       [
+        110.0,
+        -40.2
+       ]
+      ],
+      "face": "plane z_F -40.2 annulus r 103.0 to 110.0",
+      "normal": "-Z"
+     },
+     {
+      "edge": [
+       [
+        110.0,
+        -40.2
+       ],
+       [
+        110.0,
+        -128.5
+       ]
+      ],
+      "face": "cylinder r 110.0 z_F -128.5 to -40.2",
+      "normal": "-r (bore)"
+     }
+    ],
+    "features": [
+     {
+      "feature": "bore",
+      "name": "rod clearance bore",
+      "count": 1,
+      "position": "axis",
+      "d": 20.5,
+      "depth": "through aft wall",
+      "z_F": [
+       -12.0,
+       0.0
+      ],
+      "tag": "DECLARED (te_rod.clear_bore_d; Detail 12.6)"
+     },
+     {
+      "feature": "bore",
+      "name": "upper bore D206",
+      "count": 1,
+      "position": "axis",
+      "d": 206.0,
+      "depth": "z_F -40.2 to -12.0",
+      "z_F": [
+       -40.2,
+       -12.0
+      ],
+      "tag": "DECLARED (BC; te_backcap.upper_wall_r)"
+     },
+     {
+      "feature": "bore",
+      "name": "lower bore D220",
+      "count": 1,
+      "position": "axis",
+      "d": 220.0,
+      "depth": "z_F -128.5 to -40.2",
+      "z_F": [
+       -128.5,
+       -40.2
+      ],
+      "tag": "DECLARED (BC)"
+     },
+     {
+      "feature": "bolt hole",
+      "count": 12,
+      "pcd": 221.0,
+      "theta_deg": [
+       0.0,
+       30.0,
+       60.0,
+       90.0,
+       120.0,
+       150.0,
+       180.0,
+       210.0,
+       240.0,
+       270.0,
+       300.0,
+       330.0
+      ],
+      "d": 6.6,
+      "axis": "z",
+      "depth": "blind from the aft face",
+      "z_F": [
+       -34.4,
+       0.0
+      ],
+      "tag": "DECLARED (LR2 F1; te_backcap.bolt_hole_d); bottom te_backcap.bolt_hole_z_bottom"
+     },
+     {
+      "feature": "nut pocket",
+      "count": 12,
+      "pcd": 221.0,
+      "theta_deg": [
+       0.0,
+       30.0,
+       60.0,
+       90.0,
+       120.0,
+       150.0,
+       180.0,
+       210.0,
+       240.0,
+       270.0,
+       300.0,
+       330.0
+      ],
+      "form": "radial slot, width = A/F, opens at the cup OD, inner end half hex about the bolt axis, corners radial",
+      "af": 10.2,
+      "height": 5.4,
+      "r": [
+       104.611,
+       118.0
+      ],
+      "z_F": [
+       -30.4,
+       -25.0
+      ],
+      "bearing_face": "roof z_F -25.0 (nut top bears up on it)",
+      "tag": "DECLARED (LR2 F1; te_backcap.nut_z, nut_pocket); inner corner te_backcap.nut_pocket_r_in"
+     },
+     {
+      "feature": "dowel hole",
+      "name": "ring pin hole",
+      "count": 6,
+      "theta_deg": [
+       90.0,
+       210.0,
+       330.0
+      ],
+      "z_F": [
+       -80.3,
+       -48.2
+      ],
+      "d": 4.0,
+      "axis": "radial",
+      "r": [
+       106.0,
+       118.0
+      ],
+      "depth": "through the cup wall r 118.0 to 110.0, continues 4.0 into the ring OD (PSRU lane)",
+      "tag": "DECLARED (BC; LO 4; te_backcap.ring_pin_*)"
+     },
+     {
+      "feature": "dowel hole",
+      "name": "barrel dowel hole",
+      "count": 6,
+      "theta_deg": [
+       30.0,
+       90.0,
+       150.0,
+       210.0,
+       270.0,
+       330.0
+      ],
+      "z_F": -123.5,
+      "d": 4.0,
+      "axis": "radial",
+      "r": [
+       73.0,
+       118.0
+      ],
+      "depth": "through the cup wall r 118.0 to 110.0; continues through te_backcap_plate and the barrel wall to r 73.0",
+      "tag": "DECLARED (HO Joints; BC; te_backcap.dowel_barrel_*)"
+     }
+    ],
+    "z_F": [
+     -128.5,
+     0.0
+    ],
+    "r": [
+     10.25,
+     118.0
+    ]
+   },
+   "te_backcap_plate": {
+    "part": "te_backcap_plate",
+    "instance": "0",
+    "material": "PETG",
+    "make": "print, top face (z_F -116.5) on the bed, socket opening up",
+    "profile": [
+     [
+      76.3,
+      -128.5
+     ],
+     [
+      110.0,
+      -128.5
+     ],
+     [
+      110.0,
+      -116.5
+     ],
+     [
+      70.5,
+      -116.5
+     ],
+     [
+      70.5,
+      -118.5
+     ],
+     [
+      76.3,
+      -118.5
+     ]
+    ],
+    "closed": true,
+    "arcs": [],
+    "signed_area": 416.0,
+    "faces": [
+     {
+      "edge": [
+       [
+        76.3,
+        -128.5
+       ],
+       [
+        110.0,
+        -128.5
+       ]
+      ],
+      "face": "plane z_F -128.5 annulus r 76.3 to 110.0",
+      "normal": "-Z"
+     },
+     {
+      "edge": [
+       [
+        110.0,
+        -128.5
+       ],
+       [
+        110.0,
+        -116.5
+       ]
+      ],
+      "face": "cylinder r 110.0 z_F -128.5 to -116.5",
+      "normal": "+r (OD)"
+     },
+     {
+      "edge": [
+       [
+        110.0,
+        -116.5
+       ],
+       [
+        70.5,
+        -116.5
+       ]
+      ],
+      "face": "plane z_F -116.5 annulus r 70.5 to 110.0",
+      "normal": "+Z"
+     },
+     {
+      "edge": [
+       [
+        70.5,
+        -116.5
+       ],
+       [
+        70.5,
+        -118.5
+       ]
+      ],
+      "face": "cylinder r 70.5 z_F -118.5 to -116.5",
+      "normal": "-r (bore)"
+     },
+     {
+      "edge": [
+       [
+        70.5,
+        -118.5
+       ],
+       [
+        76.3,
+        -118.5
+       ]
+      ],
+      "face": "plane z_F -118.5 annulus r 70.5 to 76.3",
+      "normal": "-Z"
+     },
+     {
+      "edge": [
+       [
+        76.3,
+        -118.5
+       ],
+       [
+        76.3,
+        -128.5
+       ]
+      ],
+      "face": "cylinder r 76.3 z_F -128.5 to -118.5",
+      "normal": "-r (bore)"
+     }
+    ],
+    "features": [
+     {
+      "feature": "bore",
+      "name": "floor bore D141",
+      "count": 1,
+      "position": "axis",
+      "d": 141.0,
+      "depth": "through floor",
+      "z_F": [
+       -118.5,
+       -116.5
+      ],
+      "tag": "DECLARED (BC)"
+     },
+     {
+      "feature": "bore",
+      "name": "barrel socket D152.6",
+      "count": 1,
+      "position": "axis",
+      "d": 152.6,
+      "depth": 10.0,
+      "z_F": [
+       -128.5,
+       -118.5
+      ],
+      "tag": "DECLARED (BC; R7 barrel OD 152.40 + bond 0.10 a side)"
+     },
+     {
+      "feature": "dowel hole",
+      "name": "barrel dowel hole",
+      "count": 6,
+      "theta_deg": [
+       30.0,
+       90.0,
+       150.0,
+       210.0,
+       270.0,
+       330.0
+      ],
+      "z_F": -123.5,
+      "d": 4.0,
+      "axis": "radial",
+      "r": [
+       76.3,
+       110.0
+      ],
+      "depth": "through the socket wall",
+      "tag": "DECLARED (BC)"
+     }
+    ],
+    "z_F": [
+     -128.5,
+     -116.5
+    ],
+    "r": [
+     70.5,
+     110.0
+    ]
+   },
+   "te_ring_spacer_lower": {
+    "part": "te_ring_spacer_lower",
+    "instance": "0",
+    "material": "PETG",
+    "make": "print flat",
+    "profile": [
+     [
+      103.0,
+      -116.5
+     ],
+     [
+      110.0,
+      -116.5
+     ],
+     [
+      110.0,
+      -88.3
+     ],
+     [
+      103.0,
+      -88.3
+     ]
+    ],
+    "closed": true,
+    "arcs": [],
+    "signed_area": 197.4,
+    "faces": [
+     {
+      "edge": [
+       [
+        103.0,
+        -116.5
+       ],
+       [
+        110.0,
+        -116.5
+       ]
+      ],
+      "face": "plane z_F -116.5 annulus r 103.0 to 110.0",
+      "normal": "-Z"
+     },
+     {
+      "edge": [
+       [
+        110.0,
+        -116.5
+       ],
+       [
+        110.0,
+        -88.3
+       ]
+      ],
+      "face": "cylinder r 110.0 z_F -116.5 to -88.3",
+      "normal": "+r (OD)"
+     },
+     {
+      "edge": [
+       [
+        110.0,
+        -88.3
+       ],
+       [
+        103.0,
+        -88.3
+       ]
+      ],
+      "face": "plane z_F -88.3 annulus r 103.0 to 110.0",
+      "normal": "+Z"
+     },
+     {
+      "edge": [
+       [
+        103.0,
+        -88.3
+       ],
+       [
+        103.0,
+        -116.5
+       ]
+      ],
+      "face": "cylinder r 103.0 z_F -116.5 to -88.3",
+      "normal": "-r (bore)"
+     }
+    ],
+    "features": [],
+    "z_F": [
+     -116.5,
+     -88.3
+    ],
+    "r": [
+     103.0,
+     110.0
+    ]
+   },
+   "te_ring_spacer_mid": {
+    "part": "te_ring_spacer_mid",
+    "instance": "0",
+    "material": "PETG",
+    "make": "print flat",
+    "profile": [
+     [
+      103.0,
+      -72.3
+     ],
+     [
+      110.0,
+      -72.3
+     ],
+     [
+      110.0,
+      -56.2
+     ],
+     [
+      103.0,
+      -56.2
+     ]
+    ],
+    "closed": true,
+    "arcs": [],
+    "signed_area": 112.7,
+    "faces": [
+     {
+      "edge": [
+       [
+        103.0,
+        -72.3
+       ],
+       [
+        110.0,
+        -72.3
+       ]
+      ],
+      "face": "plane z_F -72.3 annulus r 103.0 to 110.0",
+      "normal": "-Z"
+     },
+     {
+      "edge": [
+       [
+        110.0,
+        -72.3
+       ],
+       [
+        110.0,
+        -56.2
+       ]
+      ],
+      "face": "cylinder r 110.0 z_F -72.3 to -56.2",
+      "normal": "+r (OD)"
+     },
+     {
+      "edge": [
+       [
+        110.0,
+        -56.2
+       ],
+       [
+        103.0,
+        -56.2
+       ]
+      ],
+      "face": "plane z_F -56.2 annulus r 103.0 to 110.0",
+      "normal": "+Z"
+     },
+     {
+      "edge": [
+       [
+        103.0,
+        -56.2
+       ],
+       [
+        103.0,
+        -72.3
+       ]
+      ],
+      "face": "cylinder r 103.0 z_F -72.3 to -56.2",
+      "normal": "-r (bore)"
+     }
+    ],
+    "features": [],
+    "z_F": [
+     -72.3,
+     -56.2
+    ],
+    "r": [
+     103.0,
+     110.0
+    ]
+   },
+   "te_ptfe_washer#aft": {
+    "part": "te_ptfe_washer",
+    "instance": "aft",
+    "material": "PTFE",
+    "make": "cut from sheet on hand (DN 32 (f))",
+    "profile": [
+     [
+      10.25,
+      -14.2
+     ],
+     [
+      30.0,
+      -14.2
+     ],
+     [
+      30.0,
+      -12.2
+     ],
+     [
+      10.25,
+      -12.2
+     ]
+    ],
+    "closed": true,
+    "arcs": [],
+    "signed_area": 39.5,
+    "faces": [
+     {
+      "edge": [
+       [
+        10.25,
+        -14.2
+       ],
+       [
+        30.0,
+        -14.2
+       ]
+      ],
+      "face": "plane z_F -14.2 annulus r 10.25 to 30.0",
+      "normal": "-Z"
+     },
+     {
+      "edge": [
+       [
+        30.0,
+        -14.2
+       ],
+       [
+        30.0,
+        -12.2
+       ]
+      ],
+      "face": "cylinder r 30.0 z_F -14.2 to -12.2",
+      "normal": "+r (OD)"
+     },
+     {
+      "edge": [
+       [
+        30.0,
+        -12.2
+       ],
+       [
+        10.25,
+        -12.2
+       ]
+      ],
+      "face": "plane z_F -12.2 annulus r 10.25 to 30.0",
+      "normal": "+Z"
+     },
+     {
+      "edge": [
+       [
+        10.25,
+        -12.2
+       ],
+       [
+        10.25,
+        -14.2
+       ]
+      ],
+      "face": "cylinder r 10.25 z_F -14.2 to -12.2",
+      "normal": "-r (bore)"
+     }
+    ],
+    "features": [],
+    "z_F": [
+     -14.2,
+     -12.2
+    ],
+    "r": [
+     10.25,
+     30.0
+    ]
+   },
+   "te_ptfe_washer#bottom": {
+    "part": "te_ptfe_washer",
+    "instance": "bottom",
+    "material": "PTFE",
+    "make": "cut from sheet on hand (DN 32 (f))",
+    "profile": [
+     [
+      76.3,
+      -116.5
+     ],
+     [
+      84.0,
+      -116.5
+     ],
+     [
+      84.0,
+      -114.5
+     ],
+     [
+      76.3,
+      -114.5
+     ]
+    ],
+    "closed": true,
+    "arcs": [],
+    "signed_area": 15.4,
+    "faces": [
+     {
+      "edge": [
+       [
+        76.3,
+        -116.5
+       ],
+       [
+        84.0,
+        -116.5
+       ]
+      ],
+      "face": "plane z_F -116.5 annulus r 76.3 to 84.0",
+      "normal": "-Z"
+     },
+     {
+      "edge": [
+       [
+        84.0,
+        -116.5
+       ],
+       [
+        84.0,
+        -114.5
+       ]
+      ],
+      "face": "cylinder r 84.0 z_F -116.5 to -114.5",
+      "normal": "+r (OD)"
+     },
+     {
+      "edge": [
+       [
+        84.0,
+        -114.5
+       ],
+       [
+        76.3,
+        -114.5
+       ]
+      ],
+      "face": "plane z_F -114.5 annulus r 76.3 to 84.0",
+      "normal": "+Z"
+     },
+     {
+      "edge": [
+       [
+        76.3,
+        -114.5
+       ],
+       [
+        76.3,
+        -116.5
+       ]
+      ],
+      "face": "cylinder r 76.3 z_F -116.5 to -114.5",
+      "normal": "-r (bore)"
+     }
+    ],
+    "features": [],
+    "z_F": [
+     -116.5,
+     -114.5
+    ],
+    "r": [
+     76.3,
+     84.0
+    ]
+   }
+  },
+  "dowels": {
+   "te_dowel_barrel": [
+    {
+     "theta_deg": 30.0,
+     "z_F": -123.5,
+     "axis": "radial",
+     "d": 4.0,
+     "l": 45.0,
+     "r": [
+      73.0,
+      118.0
+     ],
+     "through": [
+      "te_backcap_cup",
+      "te_backcap_plate",
+      "outer barrel (R14)"
+     ]
+    },
+    {
+     "theta_deg": 90.0,
+     "z_F": -123.5,
+     "axis": "radial",
+     "d": 4.0,
+     "l": 45.0,
+     "r": [
+      73.0,
+      118.0
+     ],
+     "through": [
+      "te_backcap_cup",
+      "te_backcap_plate",
+      "outer barrel (R14)"
+     ]
+    },
+    {
+     "theta_deg": 150.0,
+     "z_F": -123.5,
+     "axis": "radial",
+     "d": 4.0,
+     "l": 45.0,
+     "r": [
+      73.0,
+      118.0
+     ],
+     "through": [
+      "te_backcap_cup",
+      "te_backcap_plate",
+      "outer barrel (R14)"
+     ]
+    },
+    {
+     "theta_deg": 210.0,
+     "z_F": -123.5,
+     "axis": "radial",
+     "d": 4.0,
+     "l": 45.0,
+     "r": [
+      73.0,
+      118.0
+     ],
+     "through": [
+      "te_backcap_cup",
+      "te_backcap_plate",
+      "outer barrel (R14)"
+     ]
+    },
+    {
+     "theta_deg": 270.0,
+     "z_F": -123.5,
+     "axis": "radial",
+     "d": 4.0,
+     "l": 45.0,
+     "r": [
+      73.0,
+      118.0
+     ],
+     "through": [
+      "te_backcap_cup",
+      "te_backcap_plate",
+      "outer barrel (R14)"
+     ]
+    },
+    {
+     "theta_deg": 330.0,
+     "z_F": -123.5,
+     "axis": "radial",
+     "d": 4.0,
+     "l": 45.0,
+     "r": [
+      73.0,
+      118.0
+     ],
+     "through": [
+      "te_backcap_cup",
+      "te_backcap_plate",
+      "outer barrel (R14)"
+     ]
+    }
+   ],
+   "te_dowel_ring_pin": [
+    {
+     "theta_deg": 90.0,
+     "z_F": -80.3,
+     "axis": "radial",
+     "d": 4.0,
+     "l": 12.0,
+     "r": [
+      106.0,
+      118.0
+     ],
+     "through": [
+      "te_backcap_cup",
+      "te_ring_out"
+     ]
+    },
+    {
+     "theta_deg": 210.0,
+     "z_F": -80.3,
+     "axis": "radial",
+     "d": 4.0,
+     "l": 12.0,
+     "r": [
+      106.0,
+      118.0
+     ],
+     "through": [
+      "te_backcap_cup",
+      "te_ring_out"
+     ]
+    },
+    {
+     "theta_deg": 330.0,
+     "z_F": -80.3,
+     "axis": "radial",
+     "d": 4.0,
+     "l": 12.0,
+     "r": [
+      106.0,
+      118.0
+     ],
+     "through": [
+      "te_backcap_cup",
+      "te_ring_out"
+     ]
+    },
+    {
+     "theta_deg": 90.0,
+     "z_F": -48.2,
+     "axis": "radial",
+     "d": 4.0,
+     "l": 12.0,
+     "r": [
+      106.0,
+      118.0
+     ],
+     "through": [
+      "te_backcap_cup",
+      "te_ring_in"
+     ]
+    },
+    {
+     "theta_deg": 210.0,
+     "z_F": -48.2,
+     "axis": "radial",
+     "d": 4.0,
+     "l": 12.0,
+     "r": [
+      106.0,
+      118.0
+     ],
+     "through": [
+      "te_backcap_cup",
+      "te_ring_in"
+     ]
+    },
+    {
+     "theta_deg": 330.0,
+     "z_F": -48.2,
+     "axis": "radial",
+     "d": 4.0,
+     "l": 12.0,
+     "r": [
+      106.0,
+      118.0
+     ],
+     "through": [
+      "te_backcap_cup",
+      "te_ring_in"
+     ]
+    }
+   ]
+  },
+  "bolts": {
+   "flange_bolt": {
+    "count": 12,
+    "pcd": 221.0,
+    "theta_deg": [
+     0.0,
+     30.0,
+     60.0,
+     90.0,
+     120.0,
+     150.0,
+     180.0,
+     210.0,
+     240.0,
+     270.0,
+     300.0,
+     330.0
+    ],
+    "size": "M6",
+    "l": 40.0,
+    "head_underside_z_F": 6.0,
+    "tip_z_F": -34.0,
+    "nut_z_F": [
+     -30.2,
+     -25.0
+    ],
+    "thread_past_nut": 3.8,
+    "tip_to_hole_bottom": 0.4
+   }
+  },
+  "stack": [
+   {
+    "member": "te_backcap_plate",
+    "z_F": [
+     -128.5,
+     -116.5
+    ],
+    "r": [
+     70.5,
+     110.0
+    ]
+   },
+   {
+    "member": "te_ring_spacer_lower",
+    "z_F": [
+     -116.5,
+     -88.3
+    ],
+    "r": [
+     103.0,
+     110.0
+    ]
+   },
+   {
+    "member": "te_ptfe_washer#bottom",
+    "z_F": [
+     -116.5,
+     -114.5
+    ],
+    "r": [
+     76.3,
+     84.0
+    ]
+   },
+   {
+    "member": "te_spider_out (PSRU lane)",
+    "z_F": [
+     -114.3,
+     -102.3
+    ],
+    "r": "lane psru"
+   },
+   {
+    "member": "te_ring_out (PSRU lane)",
+    "z_F": [
+     -88.3,
+     -72.3
+    ],
+    "r": "lane psru"
+   },
+   {
+    "member": "te_ring_spacer_mid",
+    "z_F": [
+     -72.3,
+     -56.2
+    ],
+    "r": [
+     103.0,
+     110.0
+    ]
+   },
+   {
+    "member": "te_ring_in (PSRU lane)",
+    "z_F": [
+     -56.2,
+     -40.2
+    ],
+    "r": "lane psru"
+   },
+   {
+    "member": "te_spider_in (PSRU lane)",
+    "z_F": [
+     -26.2,
+     -14.2
+    ],
+    "r": "lane psru"
+   },
+   {
+    "member": "te_ptfe_washer#aft",
+    "z_F": [
+     -14.2,
+     -12.2
+    ],
+    "r": [
+     10.25,
+     30.0
+    ]
+   },
+   {
+    "member": "te_backcap_cup",
+    "z_F": [
+     -128.5,
+     0.0
+    ],
+    "r": [
+     10.25,
+     118.0
+    ]
+   }
+  ],
+  "mates": [
+   {
+    "pair": "cup aft face / te_drill_flange underside",
+    "a": 0.0,
+    "b": 0.0,
+    "axis": "z",
+    "gap": 0.0,
+    "gap_declared": 0.0
+   },
+   {
+    "pair": "cup rim / plate bottom",
+    "a": -128.5,
+    "b": -128.5,
+    "axis": "z",
+    "gap": 0.0,
+    "gap_declared": 0.0
+   },
+   {
+    "pair": "cup bore D220 / plate OD",
+    "a": 110.0,
+    "b": 110.0,
+    "axis": "r",
+    "gap": 0.0,
+    "gap_declared": 0.0
+   },
+   {
+    "pair": "cup bore D220 / spacer OD",
+    "a": 110.0,
+    "b": 110.0,
+    "axis": "r",
+    "gap": 0.0,
+    "gap_declared": 0.0
+   },
+   {
+    "pair": "cup bore D220 / ring OD (PSRU)",
+    "a": 110.0,
+    "b": 110.0,
+    "axis": "r",
+    "gap": 0.0,
+    "gap_declared": 0.0
+   },
+   {
+    "pair": "plate top / lower spacer bottom",
+    "a": -116.5,
+    "b": -116.5,
+    "axis": "z",
+    "gap": 0.0,
+    "gap_declared": 0.0
+   },
+   {
+    "pair": "plate top / bottom PTFE underside",
+    "a": -116.5,
+    "b": -116.5,
+    "axis": "z",
+    "gap": 0.0,
+    "gap_declared": 0.0
+   },
+   {
+    "pair": "lower spacer top / output ring bottom",
+    "a": -88.3,
+    "b": -88.3,
+    "axis": "z",
+    "gap": 0.0,
+    "gap_declared": 0.0
+   },
+   {
+    "pair": "output ring top / mid spacer bottom",
+    "a": -72.3,
+    "b": -72.3,
+    "axis": "z",
+    "gap": 0.0,
+    "gap_declared": 0.0
+   },
+   {
+    "pair": "mid spacer top / input ring bottom",
+    "a": -56.2,
+    "b": -56.2,
+    "axis": "z",
+    "gap": 0.0,
+    "gap_declared": 0.0
+   },
+   {
+    "pair": "input ring top / cup shoulder",
+    "a": -40.2,
+    "b": -40.2,
+    "axis": "z",
+    "gap": 0.0,
+    "gap_declared": 0.0
+   },
+   {
+    "pair": "input spider top / aft PTFE underside",
+    "a": -14.2,
+    "b": -14.2,
+    "axis": "z",
+    "gap": 0.0,
+    "gap_declared": 0.0
+   },
+   {
+    "pair": "aft PTFE top to aft wall underside (shim deleted, running gap)",
+    "a": -12.2,
+    "b": -12.0,
+    "axis": "z",
+    "gap": 0.2,
+    "gap_declared": 0.2
+   },
+   {
+    "pair": "bottom PTFE top to output spider underside (shim deleted, running gap)",
+    "a": -114.5,
+    "b": -114.3,
+    "axis": "z",
+    "gap": 0.2,
+    "gap_declared": 0.2
+   },
+   {
+    "pair": "barrel top end / socket floor underside (R14)",
+    "a": -118.5,
+    "b": -118.5,
+    "axis": "z",
+    "gap": 0.0,
+    "gap_declared": 0.0
+   }
+  ],
+  "stack_extent": [
+   -128.5,
+   0.0
+  ],
+  "length": 128.5,
+  "orientation": "profiles CCW in (r right, z up); revolve about +z_F; outward normal on the right of each directed edge"
+ }
+}

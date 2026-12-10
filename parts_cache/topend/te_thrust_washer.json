@@ -1,0 +1,281 @@
+{
+ "module": "build_parts/pd_te_thrust_washer.py",
+ "part": "te_thrust_washer",
+ "make": "bought",
+ "material": "sintered bronze",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "washer"
+ ],
+ "mass_kg": 0.0501,
+ "volume_mm3": 7156.548,
+ "bbox": [
+  -91.085,
+  -80.0,
+  -102.3,
+  91.085,
+  95.0,
+  -26.2
+ ],
+ "density_g_cm3": 7.0,
+ "step": "output/topend/te_thrust_washer.step",
+ "record": {
+  "rows": [
+   [
+    "out_lo",
+    "out",
+    40.0,
+    -102.3
+   ],
+   [
+    "out_hi",
+    "out",
+    28.0,
+    -72.3
+   ],
+   [
+    "in_hi",
+    "in",
+    30.0,
+    -27.2
+   ],
+   [
+    "in_lo",
+    "in",
+    22.0,
+    -57.2
+   ]
+  ],
+  "t": 1.0,
+  "sun_thrust_washer": "deleted (cone seat)"
+ },
+ "instances": [
+  {
+   "id": "te_thrust_washer_out_lo_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 942.478,
+   "bbox": [
+    31.962,
+    10.0,
+    -102.3,
+    71.962,
+    50.0,
+    -101.3
+   ]
+  },
+  {
+   "id": "te_thrust_washer_out_lo_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 942.478,
+   "bbox": [
+    -71.962,
+    10.0,
+    -102.3,
+    -31.962,
+    50.0,
+    -101.3
+   ]
+  },
+  {
+   "id": "te_thrust_washer_out_lo_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 942.478,
+   "bbox": [
+    -20.0,
+    -80.0,
+    -102.3,
+    20.0,
+    -40.0,
+    -101.3
+   ]
+  },
+  {
+   "id": "te_thrust_washer_out_hi_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 301.593,
+   "bbox": [
+    37.962,
+    16.0,
+    -72.3,
+    65.962,
+    44.0,
+    -71.3
+   ]
+  },
+  {
+   "id": "te_thrust_washer_out_hi_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 301.593,
+   "bbox": [
+    -65.962,
+    16.0,
+    -72.3,
+    -37.962,
+    44.0,
+    -71.3
+   ]
+  },
+  {
+   "id": "te_thrust_washer_out_hi_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 301.593,
+   "bbox": [
+    -14.0,
+    -74.0,
+    -72.3,
+    14.0,
+    -46.0,
+    -71.3
+   ]
+  },
+  {
+   "id": "te_thrust_washer_in_hi_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 505.796,
+   "bbox": [
+    -15.0,
+    65.0,
+    -27.2,
+    15.0,
+    95.0,
+    -26.2
+   ]
+  },
+  {
+   "id": "te_thrust_washer_in_hi_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 505.796,
+   "bbox": [
+    -91.085,
+    9.721,
+    -27.2,
+    -61.085,
+    39.721,
+    -26.2
+   ]
+  },
+  {
+   "id": "te_thrust_washer_in_hi_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 505.796,
+   "bbox": [
+    -62.023,
+    -79.721,
+    -27.2,
+    -32.023,
+    -49.721,
+    -26.2
+   ]
+  },
+  {
+   "id": "te_thrust_washer_in_hi_d",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 505.796,
+   "bbox": [
+    32.023,
+    -79.721,
+    -27.2,
+    62.023,
+    -49.721,
+    -26.2
+   ]
+  },
+  {
+   "id": "te_thrust_washer_in_hi_e",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 505.796,
+   "bbox": [
+    61.085,
+    9.721,
+    -27.2,
+    91.085,
+    39.721,
+    -26.2
+   ]
+  },
+  {
+   "id": "te_thrust_washer_in_lo_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 179.071,
+   "bbox": [
+    -11.0,
+    69.0,
+    -57.2,
+    11.0,
+    91.0,
+    -56.2
+   ]
+  },
+  {
+   "id": "te_thrust_washer_in_lo_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 179.071,
+   "bbox": [
+    -87.085,
+    13.721,
+    -57.2,
+    -65.085,
+    35.721,
+    -56.2
+   ]
+  },
+  {
+   "id": "te_thrust_washer_in_lo_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 179.071,
+   "bbox": [
+    -58.023,
+    -75.721,
+    -57.2,
+    -36.023,
+    -53.721,
+    -56.2
+   ]
+  },
+  {
+   "id": "te_thrust_washer_in_lo_d",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 179.071,
+   "bbox": [
+    36.023,
+    -75.721,
+    -57.2,
+    58.023,
+    -53.721,
+    -56.2
+   ]
+  },
+  {
+   "id": "te_thrust_washer_in_lo_e",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 179.071,
+   "bbox": [
+    65.085,
+    13.721,
+    -57.2,
+    87.085,
+    35.721,
+    -56.2
+   ]
+  }
+ ],
+ "purchase": "16 bronze washers, sizes not catalogue: \u00d840/20, \u00d828/20 x 3 each, \u00d830/16, \u00d822/16 x 5 each, 1.0 thick"
+}

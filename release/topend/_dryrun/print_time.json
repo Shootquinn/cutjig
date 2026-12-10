@@ -1,0 +1,137 @@
+{
+ "rate_cm3_per_h": 20.0,
+ "line_w_mm": 0.45,
+ "brim_cm3": 2.0,
+ "fallback_ratio": 0.3131,
+ "parts": {
+  "te_drill_flange": {
+   "qty": 1,
+   "hours_each": 0.0,
+   "hours": 0.0,
+   "material": "CF-PC",
+   "basis": "no record"
+  },
+  "te_iris_bevel": {
+   "qty": 1,
+   "hours_each": 0.0,
+   "hours": 0.0,
+   "material": "CF-PC",
+   "basis": "no record"
+  },
+  "te_iris_flange": {
+   "qty": 1,
+   "hours_each": 0.0,
+   "hours": 0.0,
+   "material": "PETG",
+   "basis": "no record"
+  },
+  "te_pinion_drill": {
+   "qty": 3,
+   "hours_each": 0.0,
+   "hours": 0.0,
+   "material": "CF-PC",
+   "basis": "no record"
+  },
+  "te_pinion_iris": {
+   "qty": 3,
+   "hours_each": 0.0,
+   "hours": 0.0,
+   "material": "CF-PC",
+   "basis": "no record"
+  },
+  "te_support_box": {
+   "qty": 3,
+   "hours_each": 0.0,
+   "hours": 0.0,
+   "material": "PETG",
+   "basis": "no record"
+  },
+  "te_backcap_cup": {
+   "qty": 1,
+   "hours_each": 0.0,
+   "hours": 0.0,
+   "material": "PETG",
+   "basis": "no record"
+  },
+  "te_backcap_plate": {
+   "qty": 1,
+   "hours_each": 0.0,
+   "hours": 0.0,
+   "material": "PETG",
+   "basis": "no record"
+  },
+  "te_ring_spacer_lower": {
+   "qty": 1,
+   "hours_each": 0.0,
+   "hours": 0.0,
+   "material": "PETG",
+   "basis": "no record"
+  },
+  "te_ring_spacer_mid": {
+   "qty": 1,
+   "hours_each": 0.0,
+   "hours": 0.0,
+   "material": "PETG",
+   "basis": "no record"
+  },
+  "te_planet_in": {
+   "qty": 5,
+   "hours_each": 0.0,
+   "hours": 0.0,
+   "material": "PETG",
+   "basis": "no record"
+  },
+  "te_planet_out": {
+   "qty": 3,
+   "hours_each": 0.0,
+   "hours": 0.0,
+   "material": "PETG",
+   "basis": "no record"
+  },
+  "te_ring_in": {
+   "qty": 1,
+   "hours_each": 0.0,
+   "hours": 0.0,
+   "material": "PETG",
+   "basis": "no record"
+  },
+  "te_ring_out": {
+   "qty": 1,
+   "hours_each": 0.0,
+   "hours": 0.0,
+   "material": "PETG",
+   "basis": "no record"
+  },
+  "te_spider_in": {
+   "qty": 1,
+   "hours_each": 0.0,
+   "hours": 0.0,
+   "material": "PETG",
+   "basis": "no record"
+  },
+  "te_spider_out": {
+   "qty": 1,
+   "hours_each": 0.0,
+   "hours": 0.0,
+   "material": "PETG",
+   "basis": "no record"
+  },
+  "te_carrier_out_top": {
+   "qty": 1,
+   "hours_each": 0.0,
+   "hours": 0.0,
+   "material": "PETG",
+   "basis": "no record"
+  },
+  "te_sun_shaft": {
+   "qty": 1,
+   "hours_each": 0.0,
+   "hours": 0.0,
+   "material": "PETG",
+   "basis": "no record"
+  }
+ },
+ "total_h": 0.0,
+ "sean_total_h": 297.0,
+ "combined_h": 297.0
+}

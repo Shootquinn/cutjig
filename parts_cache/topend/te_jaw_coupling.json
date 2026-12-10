@@ -1,0 +1,147 @@
+{
+ "module": "build_parts/pd_te_jaw_coupling.py",
+ "part": "te_jaw_coupling",
+ "make": "bought",
+ "material": "aluminium / elastomer",
+ "moves": true,
+ "rotates": false,
+ "frame": "z_F",
+ "features": [
+  "Hub",
+  "Stub bore",
+  "Motor bore"
+ ],
+ "mass_kg": 0.2025,
+ "mass_basis": "envelope volume x 2.70 g/cm3 aluminium (ASSUMED; spider not separated)",
+ "volume_mm3": 75033.012,
+ "step": "output/topend/te_jaw_coupling.step",
+ "instances": [
+  {
+   "id": "te_jaw_coupling_drill_90",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 12275.773,
+   "bbox": [
+    -12.5,
+    220.83,
+    -44.5,
+    12.5,
+    250.83,
+    -19.5
+   ],
+   "mass_kg": 0.0331,
+   "set": "drill",
+   "lobe_deg": 90.0,
+   "bores": [
+    12.0,
+    8.0
+   ]
+  },
+  {
+   "id": "te_jaw_coupling_iris_90",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 12735.231,
+   "bbox": [
+    -12.5,
+    220.83,
+    47.41,
+    12.5,
+    250.83,
+    72.41
+   ],
+   "mass_kg": 0.0344,
+   "set": "iris",
+   "lobe_deg": 90.0,
+   "bores": [
+    12.0,
+    5.0
+   ]
+  },
+  {
+   "id": "te_jaw_coupling_drill_210",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 12275.773,
+   "bbox": [
+    -223.475,
+    -136.24,
+    -44.5,
+    -184.994,
+    -99.59,
+    -19.5
+   ],
+   "mass_kg": 0.0331,
+   "set": "drill",
+   "lobe_deg": 210.0,
+   "bores": [
+    12.0,
+    8.0
+   ]
+  },
+  {
+   "id": "te_jaw_coupling_iris_210",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 12735.231,
+   "bbox": [
+    -223.475,
+    -136.24,
+    47.41,
+    -184.994,
+    -99.59,
+    72.41
+   ],
+   "mass_kg": 0.0344,
+   "set": "iris",
+   "lobe_deg": 210.0,
+   "bores": [
+    12.0,
+    5.0
+   ]
+  },
+  {
+   "id": "te_jaw_coupling_drill_330",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 12275.773,
+   "bbox": [
+    184.994,
+    -136.24,
+    -44.5,
+    223.475,
+    -99.59,
+    -19.5
+   ],
+   "mass_kg": 0.0331,
+   "set": "drill",
+   "lobe_deg": 330.0,
+   "bores": [
+    12.0,
+    8.0
+   ]
+  },
+  {
+   "id": "te_jaw_coupling_iris_330",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 12735.231,
+   "bbox": [
+    184.994,
+    -136.24,
+    47.41,
+    223.475,
+    -99.59,
+    72.41
+   ],
+   "mass_kg": 0.0344,
+   "set": "iris",
+   "lobe_deg": 330.0,
+   "bores": [
+    12.0,
+    5.0
+   ]
+  }
+ ],
+ "purchase": "6 jaw couplings D25 x 30: 3 bored 12-8 (NEMA 23), 3 bored 12-5 (NEMA 17) (ASSUMED; listed for the 12.6.8 buy-list walk, not decided)"
+}

@@ -1,0 +1,637 @@
+{
+ "source": "Double Planetary - Helical Gear Remix.step",
+ "zF_offset": -100.535,
+ "parts": {
+  "output sun 20T": {
+   "label": "KHG2-20R_On v1 (1)",
+   "bbox_z": [
+    -0.7651,
+    28.2349
+   ],
+   "cones": [
+    {
+     "apex_z": -9.2651,
+     "apex_xy": [
+      0.0,
+      -0.0
+     ],
+     "axis": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "semi_deg": 45.0,
+     "z": [
+      12.2349,
+      12.7349
+     ],
+     "r": [
+      21.5,
+      22.0
+     ],
+     "faces_alike": 1
+    },
+    {
+     "apex_z": 49.7349,
+     "apex_xy": [
+      0.0,
+      -0.0
+     ],
+     "axis": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "semi_deg": 45.0,
+     "z": [
+      27.7349,
+      28.2349
+     ],
+     "r": [
+      21.5,
+      22.0
+     ],
+     "faces_alike": 1
+    },
+    {
+     "apex_z": -16.2651,
+     "apex_xy": [
+      0.0,
+      -0.0
+     ],
+     "axis": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "semi_deg": 45.0,
+     "z": [
+      -0.7651,
+      -0.2651
+     ],
+     "r": [
+      15.5,
+      16.0
+     ],
+     "faces_alike": 1
+    },
+    {
+     "apex_z": 20.2349,
+     "apex_xy": [
+      0.0,
+      -0.0
+     ],
+     "axis": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "semi_deg": 45.0,
+     "z": [
+      27.7349,
+      28.2349
+     ],
+     "r": [
+      7.5,
+      8.0
+     ],
+     "faces_alike": 1
+    },
+    {
+     "apex_z": 7.2349,
+     "apex_xy": [
+      0.0,
+      -0.0
+     ],
+     "axis": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "semi_deg": 45.0,
+     "z": [
+      -0.7651,
+      -0.2651
+     ],
+     "r": [
+      7.5,
+      8.0
+     ],
+     "faces_alike": 1
+    }
+   ],
+   "axial_cylinders": [
+    {
+     "r": 22.0,
+     "z": [
+      12.7349,
+      27.7349
+     ]
+    },
+    {
+     "r": 16.0,
+     "z": [
+      -0.2651,
+      11.2349
+     ]
+    },
+    {
+     "r": 7.5,
+     "z": [
+      -0.2651,
+      27.7349
+     ]
+    }
+   ],
+   "axial_planes": [
+    {
+     "z": 12.2349,
+     "normal_z": -1.0,
+     "r_min_vertex": 17.0,
+     "r_max_vertex": 21.5
+    },
+    {
+     "z": 28.2349,
+     "normal_z": 1.0,
+     "r_min_vertex": 8.0,
+     "r_max_vertex": 21.5
+    },
+    {
+     "z": -0.7651,
+     "normal_z": -1.0,
+     "r_min_vertex": 8.0,
+     "r_max_vertex": 15.5
+    }
+   ],
+   "inclined_planar_facets": 0
+  },
+  "output spider": {
+   "label": "SOLID",
+   "bbox_z": [
+    -96.3842,
+    -1.7651
+   ],
+   "cones": [],
+   "axial_cylinders": [
+    {
+     "r": 16.0,
+     "z": [
+      -26.5151,
+      -13.7651
+     ]
+    },
+    {
+     "r": 12.5,
+     "z": [
+      -13.7651,
+      -1.7651
+     ]
+    },
+    {
+     "r": 11.1908,
+     "z": [
+      -96.3842,
+      -26.5151
+     ]
+    },
+    {
+     "r": 12.455,
+     "z": [
+      -96.3842,
+      -26.5151
+     ]
+    }
+   ],
+   "axial_planes": [
+    {
+     "z": -26.5151,
+     "normal_z": -1.0,
+     "r_min_vertex": 11.1908,
+     "r_max_vertex": 16.0
+    },
+    {
+     "z": -13.7651,
+     "normal_z": 1.0,
+     "r_min_vertex": 12.5,
+     "r_max_vertex": 12.5
+    },
+    {
+     "z": -1.7651,
+     "normal_z": 1.0,
+     "r_min_vertex": 12.5,
+     "r_max_vertex": 68.6621
+    },
+    {
+     "z": -96.3842,
+     "normal_z": -1.0,
+     "r_min_vertex": 11.1908,
+     "r_max_vertex": 12.455
+    }
+   ],
+   "inclined_planar_facets": 0
+  },
+  "input sun 60T": {
+   "label": "60t pinion khk",
+   "bbox_z": [
+    44.3349,
+    73.3349
+   ],
+   "cones": [
+    {
+     "apex_z": 121.8349,
+     "apex_xy": [
+      0.0,
+      0.0
+     ],
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "semi_deg": 45.0,
+     "z": [
+      59.8349,
+      60.3349
+     ],
+     "r": [
+      61.5,
+      62.0
+     ],
+     "faces_alike": 1
+    },
+    {
+     "apex_z": -17.1651,
+     "apex_xy": [
+      0.0,
+      0.0
+     ],
+     "axis": [
+      -0.0,
+      -0.0,
+      1.0
+     ],
+     "semi_deg": 45.0,
+     "z": [
+      44.3349,
+      44.8349
+     ],
+     "r": [
+      61.5,
+      62.0
+     ],
+     "faces_alike": 1
+    },
+    {
+     "apex_z": 104.8349,
+     "apex_xy": [
+      0.0,
+      0.0
+     ],
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "semi_deg": 45.0,
+     "z": [
+      72.3349,
+      73.3349
+     ],
+     "r": [
+      31.5,
+      32.5
+     ],
+     "faces_alike": 1
+    },
+    {
+     "apex_z": 57.8349,
+     "apex_xy": [
+      0.0,
+      0.0
+     ],
+     "axis": [
+      0.0,
+      -0.0,
+      -1.0
+     ],
+     "semi_deg": 45.0,
+     "z": [
+      44.3349,
+      45.3349
+     ],
+     "r": [
+      12.5,
+      13.5
+     ],
+     "faces_alike": 1
+    },
+    {
+     "apex_z": 59.8349,
+     "apex_xy": [
+      0.0,
+      0.0
+     ],
+     "axis": [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     "semi_deg": 45.0,
+     "z": [
+      72.3349,
+      73.3349
+     ],
+     "r": [
+      12.5,
+      13.5
+     ],
+     "faces_alike": 1
+    }
+   ],
+   "axial_cylinders": [
+    {
+     "r": 62.0,
+     "z": [
+      44.8349,
+      59.8349
+     ]
+    },
+    {
+     "r": 32.5,
+     "z": [
+      61.8349,
+      72.3349
+     ]
+    },
+    {
+     "r": 12.5,
+     "z": [
+      45.3349,
+      72.3349
+     ]
+    }
+   ],
+   "axial_planes": [
+    {
+     "z": 60.3349,
+     "normal_z": 1.0,
+     "r_min_vertex": 34.0,
+     "r_max_vertex": 61.5
+    },
+    {
+     "z": 44.3349,
+     "normal_z": -1.0,
+     "r_min_vertex": 13.5,
+     "r_max_vertex": 61.5
+    },
+    {
+     "z": 73.3349,
+     "normal_z": 1.0,
+     "r_min_vertex": 13.5,
+     "r_max_vertex": 31.5
+    }
+   ],
+   "inclined_planar_facets": 0
+  },
+  "input spider": {
+   "label": "COMPOUND",
+   "bbox_z": [
+    74.3349,
+    119.9153
+   ],
+   "cones": [],
+   "axial_cylinders": [
+    {
+     "r": 10.0,
+     "z": [
+      74.3349,
+      82.3349
+     ]
+    },
+    {
+     "r": 12.5,
+     "z": [
+      86.3349,
+      119.9153
+     ]
+    }
+   ],
+   "axial_planes": [
+    {
+     "z": 82.3349,
+     "normal_z": -1.0,
+     "r_min_vertex": 10.0,
+     "r_max_vertex": 10.0
+    },
+    {
+     "z": 74.3349,
+     "normal_z": -1.0,
+     "r_min_vertex": 10.0,
+     "r_max_vertex": 86.948
+    },
+    {
+     "z": 86.3349,
+     "normal_z": 1.0,
+     "r_min_vertex": 12.5,
+     "r_max_vertex": 86.948
+    },
+    {
+     "z": 119.9153,
+     "normal_z": 1.0,
+     "r_min_vertex": 12.5,
+     "r_max_vertex": 12.5
+    }
+   ],
+   "inclined_planar_facets": 0
+  },
+  "sun shaft": {
+   "label": "COMPOUND001",
+   "bbox_z": [
+    -12.7151,
+    81.3349
+   ],
+   "cones": [
+    {
+     "apex_z": -19.6151,
+     "apex_xy": [
+      0.0,
+      -0.0
+     ],
+     "axis": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "semi_deg": 45.0,
+     "z": [
+      -12.7151,
+      -12.2151
+     ],
+     "r": [
+      6.9,
+      7.4
+     ],
+     "faces_alike": 1
+    },
+    {
+     "apex_z": 88.2349,
+     "apex_xy": [
+      0.0,
+      -0.0
+     ],
+     "axis": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "semi_deg": 45.0,
+     "z": [
+      80.8349,
+      81.3349
+     ],
+     "r": [
+      6.9,
+      7.4
+     ],
+     "faces_alike": 1
+    },
+    {
+     "apex_z": 84.7349,
+     "apex_xy": [
+      0.0,
+      0.0
+     ],
+     "axis": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "semi_deg": 45.0,
+     "z": [
+      72.3349,
+      73.3349
+     ],
+     "r": [
+      11.4,
+      12.4
+     ],
+     "faces_alike": 1
+    },
+    {
+     "apex_z": 27.8849,
+     "apex_xy": [
+      0.0,
+      -0.0
+     ],
+     "axis": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "semi_deg": 45.0,
+     "z": [
+      35.8707,
+      39.6991
+     ],
+     "r": [
+      7.9858,
+      11.8142
+     ],
+     "faces_alike": 1
+    }
+   ],
+   "axial_cylinders": [
+    {
+     "r": 7.4,
+     "z": [
+      -12.2151,
+      34.4565
+     ]
+    },
+    {
+     "r": 7.4,
+     "z": [
+      73.8349,
+      80.8349
+     ]
+    },
+    {
+     "r": 12.4,
+     "z": [
+      41.1133,
+      72.3349
+     ]
+    }
+   ],
+   "axial_planes": [
+    {
+     "z": -12.7151,
+     "normal_z": -1.0,
+     "r_min_vertex": 6.9,
+     "r_max_vertex": 6.9
+    },
+    {
+     "z": 81.3349,
+     "normal_z": 1.0,
+     "r_min_vertex": 6.9,
+     "r_max_vertex": 6.9
+    },
+    {
+     "z": 73.3349,
+     "normal_z": 1.0,
+     "r_min_vertex": 7.9,
+     "r_max_vertex": 11.4
+    }
+   ],
+   "inclined_planar_facets": 0
+  }
+ },
+ "seat": {
+  "spider_cone_faces": {
+   "output spider": 0,
+   "input spider": 0
+  },
+  "sun_assembly_cone_semi_deg": [
+   45.0
+  ],
+  "shaft_shoulder_cone": [
+   {
+    "apex_z": 27.8849,
+    "apex_xy": [
+     0.0,
+     -0.0
+    ],
+    "axis": [
+     0.0,
+     -0.0,
+     1.0
+    ],
+    "semi_deg": 45.0,
+    "z": [
+     35.8707,
+     39.6991
+    ],
+    "r": [
+     7.9858,
+     11.8142
+    ],
+    "faces_alike": 1
+   }
+  ],
+  "output_spider_top_z_step": -1.7651,
+  "output_spider_bore_at_top": [
+   {
+    "r": 12.5,
+    "z": [
+     -13.7651,
+     -1.7651
+    ]
+   }
+  ],
+  "output_sun_hub_bottom_z_step": -0.7651,
+  "seat_angle_included_deg": 90.0,
+  "seat_d": 25.0,
+  "seat_z_F": -102.3
+ },
+ "run_s": 7.4
+}

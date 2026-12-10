@@ -1,0 +1,6149 @@
+{
+ "sentinel": "TOPEND_PROBE_OK",
+ "run_started_epoch": 1796896986.0554345,
+ "parts": {
+  "te_backcap_cup": {
+   "exists": true,
+   "instances": {
+    "te_backcap_cup": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "cup and bores",
+      "bolt hole",
+      "nut pocket",
+      "nut pocket pattern",
+      "ring pin dowel hole",
+      "ring pin dowel hole pattern",
+      "barrel dowel hole",
+      "barrel dowel hole pattern"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.aft_t\": 12.0, \"te_backcap.bolt_hole_d\": 6.6, \"te_backcap.bolt_hole_z_bottom\": -34.4, \"te_backcap.bolt_n\": 12, \"te_backcap.bolt_pcd\": 221.0, \"te_backcap.bolt_theta0\": 0.0, \"te_backcap.dowel_barrel_d\": 4.0, \"te_backcap.dowel_barrel_hole_depth\": 45.0, \"te_backcap.dowel_barrel_l\": 45.0, \"te_backcap.dowel_barrel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_backcap.dowel_barrel_z\": -123.5, \"te_backcap.dowel_ring_pin_d\": 4.0, \"te_backcap.dowel_ring_pin_hole_depth\": 12.0, \"te_backcap.dowel_ring_pin_l\": 12.0, \"te_backcap.length\": 128.5, \"te_backcap.lower_wall_r\": [110.0, 118.0], \"te_backcap.nut_pocket\": [10.2, 5.4], \"te_backcap.nut_pocket_r_in\": 104.611027, \"te_backcap.nut_z\": -25.0, \"te_backcap.od\": 236.0, \"te_backcap.plate_bore_d\": 141.0, \"te_backcap.plate_floor_t\": 2.0, \"te_backcap.plate_t\": 12.0, \"te_backcap.ptfe_aft_d\": [20.5, 60.0], \"te_backcap.ptfe_bottom_d\": [152.6, 168.0], \"te_backcap.ptfe_t\": 2.0, \"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2], \"te_backcap.shoulder_z\": -40.2, \"te_backcap.socket_d\": 152.6, \"te_backcap.socket_depth\": 10.0, \"te_backcap.spacer_lower_z\": [-116.5, -88.3], \"te_backcap.spacer_mid_z\": [-72.3, -56.2], \"te_backcap.spacer_r\": [103.0, 110.0], \"te_backcap.upper_wall_r\": [103.0, 118.0], \"te_backcap.wall_min\": 1.2, \"te_fast.flange_bolt_l\": 40.0, \"te_fast.m6_nut\": [10.0, 5.2], \"te_flange.bolt_cbore\": [11.0, 6.0], \"te_flange.t\": 12.0, \"te_flange.z_mount\": 0.0, \"te_psru.spider_in_z\": [-26.2, -14.2], \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_rod.af\": 16.0, \"te_rod.clear_bore_d\": 20.5}",
+     "params_sha": "5c5c00ee3b9fa2f0c6e85a46a565d8d65e4997445ae686028928001962917b9f",
+     "teeth": {},
+     "hole_d": [
+      4.0,
+      6.6,
+      20.5
+     ],
+     "com": [
+      4.110232926257844e-07,
+      -1.4859408746189849e-06,
+      -40.747653677887996
+     ],
+     "bbox": [
+      -118.00000000000004,
+      -118.00056511668633,
+      -128.50000000000003,
+      118.00000000000004,
+      118.00056511669534,
+      4.8481709430404e-14
+     ]
+    }
+   },
+   "mtime": 1796896657.9027016
+  },
+  "te_backcap_plate": {
+   "exists": true,
+   "instances": {
+    "te_backcap_plate": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "plate and bores",
+      "barrel dowel hole",
+      "barrel dowel hole pattern"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.aft_t\": 12.0, \"te_backcap.bolt_hole_d\": 6.6, \"te_backcap.bolt_hole_z_bottom\": -34.4, \"te_backcap.bolt_n\": 12, \"te_backcap.bolt_pcd\": 221.0, \"te_backcap.bolt_theta0\": 0.0, \"te_backcap.dowel_barrel_d\": 4.0, \"te_backcap.dowel_barrel_hole_depth\": 45.0, \"te_backcap.dowel_barrel_l\": 45.0, \"te_backcap.dowel_barrel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_backcap.dowel_barrel_z\": -123.5, \"te_backcap.dowel_ring_pin_d\": 4.0, \"te_backcap.dowel_ring_pin_hole_depth\": 12.0, \"te_backcap.dowel_ring_pin_l\": 12.0, \"te_backcap.length\": 128.5, \"te_backcap.lower_wall_r\": [110.0, 118.0], \"te_backcap.nut_pocket\": [10.2, 5.4], \"te_backcap.nut_pocket_r_in\": 104.611027, \"te_backcap.nut_z\": -25.0, \"te_backcap.od\": 236.0, \"te_backcap.plate_bore_d\": 141.0, \"te_backcap.plate_floor_t\": 2.0, \"te_backcap.plate_t\": 12.0, \"te_backcap.ptfe_aft_d\": [20.5, 60.0], \"te_backcap.ptfe_bottom_d\": [152.6, 168.0], \"te_backcap.ptfe_t\": 2.0, \"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2], \"te_backcap.shoulder_z\": -40.2, \"te_backcap.socket_d\": 152.6, \"te_backcap.socket_depth\": 10.0, \"te_backcap.spacer_lower_z\": [-116.5, -88.3], \"te_backcap.spacer_mid_z\": [-72.3, -56.2], \"te_backcap.spacer_r\": [103.0, 110.0], \"te_backcap.upper_wall_r\": [103.0, 118.0], \"te_backcap.wall_min\": 1.2, \"te_fast.flange_bolt_l\": 40.0, \"te_fast.m6_nut\": [10.0, 5.2], \"te_flange.bolt_cbore\": [11.0, 6.0], \"te_flange.t\": 12.0, \"te_flange.z_mount\": 0.0, \"te_psru.spider_in_z\": [-26.2, -14.2], \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_rod.af\": 16.0, \"te_rod.clear_bore_d\": 20.5}",
+     "params_sha": "5c5c00ee3b9fa2f0c6e85a46a565d8d65e4997445ae686028928001962917b9f",
+     "teeth": {},
+     "hole_d": [
+      4.0
+     ],
+     "com": [
+      3.6607069392537578e-06,
+      -1.1194195229727988e-05,
+      -122.37764404709246
+     ],
+     "bbox": [
+      -109.99999999999999,
+      -110.00060621678585,
+      -128.5,
+      109.99999999999999,
+      110.00060621678597,
+      -116.49999999999996
+     ]
+    }
+   },
+   "mtime": 1796896691.9725735
+  },
+  "te_bushing": {
+   "exists": true,
+   "instances": {
+    "te_bushing_drill_90_in": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Flange",
+      "Sleeve"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      12.0
+     ],
+     "com": [
+      -5.1151124320096204e-14,
+      182.03092024539893,
+      -32.000000000000085
+     ],
+     "bbox": [
+      -11.000000000000073,
+      177.33000000000015,
+      -43.000000000000256,
+      11.000000000000018,
+      188.83000000000013,
+      -21.00000000000003
+     ]
+    },
+    "te_bushing_drill_90_out": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Flange",
+      "Sleeve"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      12.0
+     ],
+     "com": [
+      -7.885798332681531e-14,
+      215.62907975460146,
+      -32.00000000000011
+     ],
+     "bbox": [
+      -11.000000000000085,
+      208.83000000000013,
+      -43.000000000000256,
+      11.000000000000023,
+      220.33000000000035,
+      -21.00000000000003
+     ]
+    },
+    "te_bushing_iris_90_in": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Flange",
+      "Sleeve"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      12.0
+     ],
+     "com": [
+      -3.2946297088117674e-14,
+      182.03092024539887,
+      59.90999999999996
+     ],
+     "bbox": [
+      -11.00000000000004,
+      177.3300000000001,
+      48.909999999999854,
+      11.000000000000028,
+      188.8300000000001,
+      70.91000000000005
+     ]
+    },
+    "te_bushing_iris_90_out": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Flange",
+      "Sleeve"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      12.0
+     ],
+     "com": [
+      -5.461448169593614e-14,
+      215.62907975460135,
+      59.90999999999994
+     ],
+     "bbox": [
+      -11.000000000000055,
+      208.83000000000013,
+      48.909999999999854,
+      11.000000000000032,
+      220.3300000000003,
+      70.91000000000005
+     ]
+    },
+    "te_bushing_drill_210_in": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Flange",
+      "Sleeve"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      12.0
+     ],
+     "com": [
+      -157.6434012067745,
+      -91.0154601226995,
+      -32.00000000000008
+     ],
+     "bbox": [
+      -167.53157699661566,
+      -101.34320323027559,
+      -43.000000000000256,
+      -148.0722848530947,
+      -79.13872055837123,
+      -21.00000000000003
+     ]
+    },
+    "te_bushing_drill_210_out": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Flange",
+      "Sleeve"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      12.0
+     ],
+     "com": [
+      -186.74026086214553,
+      -107.81453987730073,
+      -32.0000000000001
+     ],
+     "bbox": [
+      -196.31137721582562,
+      -119.69127944162906,
+      -43.000000000000256,
+      -176.85208507230442,
+      -97.48679676972453,
+      -21.00000000000003
+     ]
+    },
+    "te_bushing_iris_210_in": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Flange",
+      "Sleeve"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      12.0
+     ],
+     "com": [
+      -157.6434012067745,
+      -91.01546012269948,
+      59.909999999999975
+     ],
+     "bbox": [
+      -167.53157699661566,
+      -101.34320323027558,
+      48.909999999999854,
+      -148.07228485309463,
+      -79.13872055837119,
+      70.91000000000005
+     ]
+    },
+    "te_bushing_iris_210_out": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Flange",
+      "Sleeve"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      12.0
+     ],
+     "com": [
+      -186.74026086214553,
+      -107.81453987730073,
+      59.90999999999993
+     ],
+     "bbox": [
+      -196.3113772158256,
+      -119.691279441629,
+      48.909999999999854,
+      -176.85208507230442,
+      -97.48679676972455,
+      70.91000000000005
+     ]
+    },
+    "te_bushing_drill_330_in": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Flange",
+      "Sleeve"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      12.0
+     ],
+     "com": [
+      157.6434012067745,
+      -91.01546012269954,
+      -32.00000000000008
+     ],
+     "bbox": [
+      148.07228485309457,
+      -101.34320323027566,
+      -43.00000000000023,
+      167.53157699661557,
+      -79.13872055837138,
+      -21.00000000000002
+     ]
+    },
+    "te_bushing_drill_330_out": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Flange",
+      "Sleeve"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      12.0
+     ],
+     "com": [
+      186.74026086214553,
+      -107.81453987730076,
+      -32.0000000000001
+     ],
+     "bbox": [
+      176.8520850723043,
+      -119.69127944162906,
+      -43.000000000000256,
+      196.3113772158256,
+      -97.48679676972466,
+      -21.00000000000002
+     ]
+    },
+    "te_bushing_iris_330_in": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Flange",
+      "Sleeve"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      12.0
+     ],
+     "com": [
+      157.64340120677434,
+      -91.01546012269954,
+      59.90999999999995
+     ],
+     "bbox": [
+      148.07228485309452,
+      -101.34320323027563,
+      48.909999999999854,
+      167.53157699661557,
+      -79.13872055837138,
+      70.91000000000004
+     ]
+    },
+    "te_bushing_iris_330_out": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Flange",
+      "Sleeve"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      12.0
+     ],
+     "com": [
+      186.7402608621455,
+      -107.81453987730077,
+      59.90999999999994
+     ],
+     "bbox": [
+      176.8520850723043,
+      -119.69127944162906,
+      48.909999999999826,
+      196.3113772158255,
+      -97.48679676972466,
+      70.91000000000004
+     ]
+    }
+   },
+   "mtime": 1796896516.1210504
+  },
+  "te_carrier_out_top": {
+   "exists": true,
+   "instances": {
+    "te_carrier_out_top": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ring",
+      "pin hole",
+      "countersink"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.carrier_r\": [30.0, 92.0], \"te_psru.carrier_z\": [-71.1, -66.1], \"te_psru.centre_out\": 60.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.pin_out_top_z\": -66.1, \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.post_r\": 80.0, \"te_psru.post_theta\": [90.0, 210.0, 330.0]}",
+     "params_sha": "8aeef8bb0cd1fc419bdd7f4c32d188393fbaf396ff60fedfd86fedb1a40668ea",
+     "teeth": {},
+     "hole_d": [
+      5.5,
+      20.0
+     ],
+     "com": [
+      -9.033810754201709e-15,
+      -3.1799814857683156e-15,
+      -68.60307444240617
+     ],
+     "bbox": [
+      -92.0,
+      -92.0,
+      -71.10000000000001,
+      92.0,
+      92.0,
+      -66.1
+     ]
+    }
+   },
+   "mtime": 1796896213.485189
+  },
+  "te_cross_pin": {
+   "exists": true,
+   "instances": {
+    "te_cross_pin": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "pin"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_rod.cross_pin_d\": 3.0, \"te_rod.cross_pin_l\": 28.0, \"te_rod.cross_pin_z\": 19.91}",
+     "params_sha": "da5a6e3b227078dfd0e52b68341c8fc0d1cea24d870d28fa5406f236bfe66ae5",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -8.32890227696125e-15,
+      3.1502636844971976e-15,
+      19.91000000000001
+     ],
+     "bbox": [
+      -14.000000000000018,
+      -1.5000000000000022,
+      18.410000000000004,
+      13.999999999999991,
+      1.5000000000000053,
+      21.410000000000018
+     ]
+    }
+   },
+   "mtime": 1796896724.0287693
+  },
+  "te_dowel_barrel": {
+   "exists": true,
+   "instances": {
+    "te_dowel_barrel_030": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "dowel"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.dowel_barrel_d\": 4.0, \"te_backcap.dowel_barrel_hole_depth\": 45.0, \"te_backcap.dowel_barrel_l\": 45.0, \"te_backcap.dowel_barrel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_backcap.dowel_barrel_z\": -123.5, \"te_backcap.od\": 236.0}",
+     "params_sha": "1e9dab260681b5fb89cee101841eee7967635a9f717dee7b5b6961db60b98a10",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      82.70542606141397,
+      47.75000000000001,
+      -123.50000000000003
+     ],
+     "bbox": [
+      62.21985447626409,
+      34.76794919243111,
+      -125.50000000000011,
+      103.19099764656386,
+      60.73205080756893,
+      -121.5
+     ]
+    },
+    "te_dowel_barrel_090": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "dowel"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.dowel_barrel_d\": 4.0, \"te_backcap.dowel_barrel_hole_depth\": 45.0, \"te_backcap.dowel_barrel_l\": 45.0, \"te_backcap.dowel_barrel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_backcap.dowel_barrel_z\": -123.5, \"te_backcap.od\": 236.0}",
+     "params_sha": "1e9dab260681b5fb89cee101841eee7967635a9f717dee7b5b6961db60b98a10",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -2.136076230513768e-15,
+      95.50000000000009,
+      -123.50000000000006
+     ],
+     "bbox": [
+      -2.0000000000000404,
+      73.00000000000007,
+      -125.50000000000016,
+      2.000000000000014,
+      118.00000000000013,
+      -121.50000000000003
+     ]
+    },
+    "te_dowel_barrel_150": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "dowel"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.dowel_barrel_d\": 4.0, \"te_backcap.dowel_barrel_hole_depth\": 45.0, \"te_backcap.dowel_barrel_l\": 45.0, \"te_backcap.dowel_barrel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_backcap.dowel_barrel_z\": -123.5, \"te_backcap.od\": 236.0}",
+     "params_sha": "1e9dab260681b5fb89cee101841eee7967635a9f717dee7b5b6961db60b98a10",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -82.70542606141397,
+      47.75000000000004,
+      -123.50000000000004
+     ],
+     "bbox": [
+      -103.19099764656386,
+      34.767949192431146,
+      -125.50000000000011,
+      -62.21985447626407,
+      60.73205080756892,
+      -121.5
+     ]
+    },
+    "te_dowel_barrel_210": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "dowel"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.dowel_barrel_d\": 4.0, \"te_backcap.dowel_barrel_hole_depth\": 45.0, \"te_backcap.dowel_barrel_l\": 45.0, \"te_backcap.dowel_barrel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_backcap.dowel_barrel_z\": -123.5, \"te_backcap.od\": 236.0}",
+     "params_sha": "1e9dab260681b5fb89cee101841eee7967635a9f717dee7b5b6961db60b98a10",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -82.70542606141396,
+      -47.750000000000036,
+      -123.50000000000007
+     ],
+     "bbox": [
+      -103.19099764656387,
+      -60.73205080756897,
+      -125.50000000000016,
+      -62.21985447626409,
+      -34.76794919243114,
+      -121.50000000000003
+     ]
+    },
+    "te_dowel_barrel_270": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "dowel"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.dowel_barrel_d\": 4.0, \"te_backcap.dowel_barrel_hole_depth\": 45.0, \"te_backcap.dowel_barrel_l\": 45.0, \"te_backcap.dowel_barrel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_backcap.dowel_barrel_z\": -123.5, \"te_backcap.od\": 236.0}",
+     "params_sha": "1e9dab260681b5fb89cee101841eee7967635a9f717dee7b5b6961db60b98a10",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -4.0484927145384494e-14,
+      -95.50000000000006,
+      -123.50000000000003
+     ],
+     "bbox": [
+      -2.000000000000056,
+      -118.0000000000001,
+      -125.50000000000011,
+      1.9999999999999976,
+      -73.00000000000006,
+      -121.5
+     ]
+    },
+    "te_dowel_barrel_330": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "dowel"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.dowel_barrel_d\": 4.0, \"te_backcap.dowel_barrel_hole_depth\": 45.0, \"te_backcap.dowel_barrel_l\": 45.0, \"te_backcap.dowel_barrel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_backcap.dowel_barrel_z\": -123.5, \"te_backcap.od\": 236.0}",
+     "params_sha": "1e9dab260681b5fb89cee101841eee7967635a9f717dee7b5b6961db60b98a10",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      82.7054260614139,
+      -47.75000000000009,
+      -123.50000000000004
+     ],
+     "bbox": [
+      62.21985447626405,
+      -60.73205080756899,
+      -125.50000000000011,
+      103.19099764656382,
+      -34.76794919243119,
+      -121.5
+     ]
+    }
+   },
+   "mtime": 1796896724.4121964
+  },
+  "te_dowel_iris_flange": {
+   "exists": true,
+   "instances": {
+    "te_dowel_iris_flange_030": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "dowel"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_bevel.iris_flange_disc_z\": [23.91, 31.91], \"te_bevel.iris_flange_dowel_d\": 4.0, \"te_bevel.iris_flange_dowel_depth_bevel\": 6.0, \"te_bevel.iris_flange_dowel_l\": 12.0, \"te_bevel.iris_flange_dowel_r\": 120.0, \"te_bevel.iris_flange_dowel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0]}",
+     "params_sha": "16167008dc34f7527d18e34087a4bfadcc15ce5cfcee171a025210fc897fd0fa",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      103.92304845413264,
+      59.99999999999999,
+      23.91
+     ],
+     "bbox": [
+      101.92304845413264,
+      57.99999999999999,
+      17.91,
+      105.92304845413264,
+      61.99999999999999,
+      29.91
+     ]
+    },
+    "te_dowel_iris_flange_090": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "dowel"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_bevel.iris_flange_disc_z\": [23.91, 31.91], \"te_bevel.iris_flange_dowel_d\": 4.0, \"te_bevel.iris_flange_dowel_depth_bevel\": 6.0, \"te_bevel.iris_flange_dowel_l\": 12.0, \"te_bevel.iris_flange_dowel_r\": 120.0, \"te_bevel.iris_flange_dowel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0]}",
+     "params_sha": "16167008dc34f7527d18e34087a4bfadcc15ce5cfcee171a025210fc897fd0fa",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      6.981944531853648e-15,
+      120.0,
+      23.91
+     ],
+     "bbox": [
+      -1.9999999999999927,
+      118.0,
+      17.91,
+      2.000000000000007,
+      122.0,
+      29.91
+     ]
+    },
+    "te_dowel_iris_flange_150": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "dowel"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_bevel.iris_flange_disc_z\": [23.91, 31.91], \"te_bevel.iris_flange_dowel_d\": 4.0, \"te_bevel.iris_flange_dowel_depth_bevel\": 6.0, \"te_bevel.iris_flange_dowel_l\": 12.0, \"te_bevel.iris_flange_dowel_r\": 120.0, \"te_bevel.iris_flange_dowel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0]}",
+     "params_sha": "16167008dc34f7527d18e34087a4bfadcc15ce5cfcee171a025210fc897fd0fa",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -103.92304845413264,
+      59.99999999999999,
+      23.91
+     ],
+     "bbox": [
+      -105.92304845413264,
+      57.99999999999999,
+      17.91,
+      -101.92304845413264,
+      61.99999999999999,
+      29.91
+     ]
+    },
+    "te_dowel_iris_flange_210": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "dowel"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_bevel.iris_flange_disc_z\": [23.91, 31.91], \"te_bevel.iris_flange_dowel_d\": 4.0, \"te_bevel.iris_flange_dowel_depth_bevel\": 6.0, \"te_bevel.iris_flange_dowel_l\": 12.0, \"te_bevel.iris_flange_dowel_r\": 120.0, \"te_bevel.iris_flange_dowel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0]}",
+     "params_sha": "16167008dc34f7527d18e34087a4bfadcc15ce5cfcee171a025210fc897fd0fa",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -103.92304845413263,
+      -60.000000000000014,
+      23.91
+     ],
+     "bbox": [
+      -105.92304845413263,
+      -62.000000000000014,
+      17.91,
+      -101.92304845413263,
+      -58.000000000000014,
+      29.91
+     ]
+    },
+    "te_dowel_iris_flange_270": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "dowel"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_bevel.iris_flange_disc_z\": [23.91, 31.91], \"te_bevel.iris_flange_dowel_d\": 4.0, \"te_bevel.iris_flange_dowel_depth_bevel\": 6.0, \"te_bevel.iris_flange_dowel_l\": 12.0, \"te_bevel.iris_flange_dowel_r\": 120.0, \"te_bevel.iris_flange_dowel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0]}",
+     "params_sha": "16167008dc34f7527d18e34087a4bfadcc15ce5cfcee171a025210fc897fd0fa",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -2.2318055468146352e-14,
+      -120.0,
+      23.91
+     ],
+     "bbox": [
+      -2.000000000000022,
+      -122.0,
+      17.91,
+      1.999999999999978,
+      -118.0,
+      29.91
+     ]
+    },
+    "te_dowel_iris_flange_330": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "dowel"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_bevel.iris_flange_disc_z\": [23.91, 31.91], \"te_bevel.iris_flange_dowel_d\": 4.0, \"te_bevel.iris_flange_dowel_depth_bevel\": 6.0, \"te_bevel.iris_flange_dowel_l\": 12.0, \"te_bevel.iris_flange_dowel_r\": 120.0, \"te_bevel.iris_flange_dowel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0]}",
+     "params_sha": "16167008dc34f7527d18e34087a4bfadcc15ce5cfcee171a025210fc897fd0fa",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      103.92304845413261,
+      -60.00000000000006,
+      23.909999999999997
+     ],
+     "bbox": [
+      101.92304845413261,
+      -62.00000000000006,
+      17.91,
+      105.92304845413261,
+      -58.00000000000006,
+      29.91
+     ]
+    }
+   },
+   "mtime": 1796896724.396091
+  },
+  "te_dowel_ring_pin": {
+   "exists": true,
+   "instances": {
+    "te_dowel_ring_pin_out_090": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "dowel"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.dowel_ring_pin_d\": 4.0, \"te_backcap.dowel_ring_pin_hole_depth\": 12.0, \"te_backcap.dowel_ring_pin_l\": 12.0, \"te_backcap.od\": 236.0, \"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2]}",
+     "params_sha": "bab192f391e76032e9405fbe1b7b10a1695653d4f60c65277d2c537c6144ae7f",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -2.5444437451708125e-15,
+      112.00000000000009,
+      -80.30000000000005
+     ],
+     "bbox": [
+      -2.0000000000000355,
+      106.00000000000009,
+      -82.30000000000015,
+      2.0000000000000093,
+      118.00000000000014,
+      -78.30000000000001
+     ]
+    },
+    "te_dowel_ring_pin_out_210": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "dowel"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.dowel_ring_pin_d\": 4.0, \"te_backcap.dowel_ring_pin_hole_depth\": 12.0, \"te_backcap.dowel_ring_pin_l\": 12.0, \"te_backcap.od\": 236.0, \"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2]}",
+     "params_sha": "bab192f391e76032e9405fbe1b7b10a1695653d4f60c65277d2c537c6144ae7f",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -96.99484522385721,
+      -56.000000000000036,
+      -80.30000000000004
+     ],
+     "bbox": [
+      -103.19099764656389,
+      -60.73205080756897,
+      -82.30000000000015,
+      -90.79869280115057,
+      -51.26794919243115,
+      -78.30000000000001
+     ]
+    },
+    "te_dowel_ring_pin_out_330": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "dowel"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.dowel_ring_pin_d\": 4.0, \"te_backcap.dowel_ring_pin_hole_depth\": 12.0, \"te_backcap.dowel_ring_pin_l\": 12.0, \"te_backcap.od\": 236.0, \"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2]}",
+     "params_sha": "bab192f391e76032e9405fbe1b7b10a1695653d4f60c65277d2c537c6144ae7f",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      96.99484522385713,
+      -56.00000000000009,
+      -80.30000000000001
+     ],
+     "bbox": [
+      90.79869280115051,
+      -60.73205080756899,
+      -82.30000000000013,
+      103.19099764656383,
+      -51.267949192431225,
+      -78.3
+     ]
+    },
+    "te_dowel_ring_pin_in_090": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "dowel"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.dowel_ring_pin_d\": 4.0, \"te_backcap.dowel_ring_pin_hole_depth\": 12.0, \"te_backcap.dowel_ring_pin_l\": 12.0, \"te_backcap.od\": 236.0, \"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2]}",
+     "params_sha": "bab192f391e76032e9405fbe1b7b10a1695653d4f60c65277d2c537c6144ae7f",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -5.489401783562951e-15,
+      112.00000000000007,
+      -48.200000000000045
+     ],
+     "bbox": [
+      -2.000000000000032,
+      106.00000000000007,
+      -50.2000000000001,
+      2.0000000000000058,
+      118.00000000000013,
+      -46.20000000000001
+     ]
+    },
+    "te_dowel_ring_pin_in_210": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "dowel"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.dowel_ring_pin_d\": 4.0, \"te_backcap.dowel_ring_pin_hole_depth\": 12.0, \"te_backcap.dowel_ring_pin_l\": 12.0, \"te_backcap.od\": 236.0, \"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2]}",
+     "params_sha": "bab192f391e76032e9405fbe1b7b10a1695653d4f60c65277d2c537c6144ae7f",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -96.99484522385718,
+      -56.00000000000004,
+      -48.20000000000004
+     ],
+     "bbox": [
+      -103.19099764656387,
+      -60.73205080756896,
+      -50.2000000000001,
+      -90.79869280115055,
+      -51.267949192431146,
+      -46.20000000000001
+     ]
+    },
+    "te_dowel_ring_pin_in_330": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "dowel"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.dowel_ring_pin_d\": 4.0, \"te_backcap.dowel_ring_pin_hole_depth\": 12.0, \"te_backcap.dowel_ring_pin_l\": 12.0, \"te_backcap.od\": 236.0, \"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2]}",
+     "params_sha": "bab192f391e76032e9405fbe1b7b10a1695653d4f60c65277d2c537c6144ae7f",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      96.99484522385714,
+      -56.000000000000085,
+      -48.20000000000003
+     ],
+     "bbox": [
+      90.7986928011505,
+      -60.73205080756898,
+      -50.2000000000001,
+      103.19099764656382,
+      -51.26794919243122,
+      -46.199999999999996
+     ]
+    }
+   },
+   "mtime": 1796896724.4859247
+  },
+  "te_fastener_heads": {
+   "exists": true,
+   "instances": {
+    "te_head_flange_00": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      110.50000000000001,
+      -8.212311439115206e-17,
+      9.000000000000002
+     ],
+     "bbox": [
+      105.5,
+      -5.0,
+      6.0,
+      115.5,
+      5.0,
+      12.0
+     ]
+    },
+    "te_nut_flange_00": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      110.49999999999999,
+      2.291180495128512e-16,
+      -27.6
+     ],
+     "bbox": [
+      104.72649730810375,
+      -5.0,
+      -30.2,
+      116.27350269189625,
+      5.0,
+      -25.0
+     ]
+    },
+    "te_head_flange_01": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      95.69580711818047,
+      55.25,
+      9.000000000000002
+     ],
+     "bbox": [
+      90.69580711818048,
+      50.24999999999999,
+      6.0,
+      100.69580711818048,
+      60.24999999999999,
+      12.0
+     ]
+    },
+    "te_nut_flange_01": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      95.69580711818048,
+      55.249999999999986,
+      -27.599999999999998
+     ],
+     "bbox": [
+      90.69580711818048,
+      49.47649730810374,
+      -30.2,
+      100.69580711818048,
+      61.02350269189625,
+      -25.0
+     ]
+    },
+    "te_head_flange_02": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      55.25000000000002,
+      95.69580711818047,
+      9.0
+     ],
+     "bbox": [
+      50.250000000000014,
+      90.69580711818047,
+      6.0,
+      60.250000000000014,
+      100.69580711818047,
+      12.0
+     ]
+    },
+    "te_nut_flange_02": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      55.25000000000002,
+      95.6958071181805,
+      -27.6
+     ],
+     "bbox": [
+      49.47649730810376,
+      90.69580711818047,
+      -30.2,
+      61.02350269189627,
+      100.69580711818047,
+      -25.0
+     ]
+    },
+    "te_head_flange_03": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      6.272525025132199e-15,
+      110.5,
+      9.0
+     ],
+     "bbox": [
+      -4.999999999999993,
+      105.5,
+      6.0,
+      5.000000000000007,
+      115.5,
+      12.0
+     ]
+    },
+    "te_nut_flange_03": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      6.6367640550716974e-15,
+      110.49999999999999,
+      -27.6
+     ],
+     "bbox": [
+      -4.999999999999994,
+      104.72649730810375,
+      -30.2,
+      5.000000000000006,
+      116.27350269189625,
+      -25.0
+     ]
+    },
+    "te_head_flange_04": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -55.249999999999986,
+      95.69580711818048,
+      9.0
+     ],
+     "bbox": [
+      -60.24999999999998,
+      90.69580711818048,
+      6.0,
+      -50.24999999999998,
+      100.69580711818048,
+      12.0
+     ]
+    },
+    "te_nut_flange_04": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -55.24999999999997,
+      95.69580711818048,
+      -27.6
+     ],
+     "bbox": [
+      -61.02350269189623,
+      90.69580711818048,
+      -30.2,
+      -49.476497308103724,
+      100.69580711818048,
+      -25.0
+     ]
+    },
+    "te_head_flange_05": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -95.69580711818048,
+      55.25,
+      9.000000000000002
+     ],
+     "bbox": [
+      -100.69580711818048,
+      50.24999999999999,
+      6.0,
+      -90.69580711818048,
+      60.24999999999999,
+      12.0
+     ]
+    },
+    "te_nut_flange_05": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -95.69580711818047,
+      55.24999999999998,
+      -27.6
+     ],
+     "bbox": [
+      -100.69580711818048,
+      49.47649730810374,
+      -30.2,
+      -90.69580711818048,
+      61.02350269189625,
+      -25.0
+     ]
+    },
+    "te_head_flange_06": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -110.50000000000001,
+      1.3186180783226596e-14,
+      9.000000000000002
+     ],
+     "bbox": [
+      -115.5,
+      -4.999999999999987,
+      6.0,
+      -105.5,
+      5.000000000000013,
+      12.0
+     ]
+    },
+    "te_nut_flange_06": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -110.49999999999999,
+      1.426203670042785e-14,
+      -27.600000000000005
+     ],
+     "bbox": [
+      -116.27350269189625,
+      -4.999999999999987,
+      -30.2,
+      -104.72649730810375,
+      5.000000000000016,
+      -25.0
+     ]
+    },
+    "te_head_flange_07": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -95.69580711818047,
+      -55.250000000000014,
+      9.000000000000002
+     ],
+     "bbox": [
+      -100.69580711818047,
+      -60.250000000000014,
+      6.0,
+      -90.69580711818047,
+      -50.250000000000014,
+      12.0
+     ]
+    },
+    "te_nut_flange_07": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -95.69580711818045,
+      -55.250000000000014,
+      -27.6
+     ],
+     "bbox": [
+      -100.69580711818047,
+      -61.02350269189627,
+      -30.2,
+      -90.69580711818047,
+      -49.47649730810376,
+      -25.0
+     ]
+    },
+    "te_head_flange_08": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -55.25000000000005,
+      -95.69580711818047,
+      9.0
+     ],
+     "bbox": [
+      -60.25000000000005,
+      -100.69580711818045,
+      6.0,
+      -50.25000000000005,
+      -90.69580711818045,
+      12.0
+     ]
+    },
+    "te_nut_flange_08": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -55.25000000000005,
+      -95.69580711818045,
+      -27.599999999999998
+     ],
+     "bbox": [
+      -61.023502691896304,
+      -100.69580711818045,
+      -30.2,
+      -49.476497308103795,
+      -90.69580711818045,
+      -25.0
+     ]
+    },
+    "te_head_flange_09": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -2.1230084700447444e-14,
+      -110.5,
+      9.0
+     ],
+     "bbox": [
+      -5.00000000000002,
+      -115.5,
+      6.0,
+      4.99999999999998,
+      -105.5,
+      12.0
+     ]
+    },
+    "te_nut_flange_09": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -2.197338930387425e-14,
+      -110.49999999999997,
+      -27.6
+     ],
+     "bbox": [
+      -5.000000000000023,
+      -116.27350269189625,
+      -30.2,
+      4.999999999999979,
+      -104.72649730810375,
+      -25.0
+     ]
+    },
+    "te_head_flange_10": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      55.25000000000002,
+      -95.69580711818047,
+      9.0
+     ],
+     "bbox": [
+      50.250000000000014,
+      -100.69580711818047,
+      6.0,
+      60.250000000000014,
+      -90.69580711818047,
+      12.0
+     ]
+    },
+    "te_nut_flange_10": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      55.25000000000001,
+      -95.69580711818047,
+      -27.600000000000005
+     ],
+     "bbox": [
+      49.47649730810376,
+      -100.69580711818047,
+      -30.2,
+      61.02350269189627,
+      -90.69580711818047,
+      -25.0
+     ]
+    },
+    "te_head_flange_11": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      95.69580711818045,
+      -55.25000000000005,
+      9.0
+     ],
+     "bbox": [
+      90.69580711818044,
+      -60.25000000000005,
+      6.0,
+      100.69580711818044,
+      -50.25000000000005,
+      12.0
+     ]
+    },
+    "te_nut_flange_11": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      95.69580711818044,
+      -55.25000000000005,
+      -27.600000000000005
+     ],
+     "bbox": [
+      90.69580711818044,
+      -61.023502691896304,
+      -30.2,
+      100.69580711818044,
+      -49.476497308103795,
+      -25.0
+     ]
+    },
+    "te_head_box_090_238_m": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      25.000000000000014,
+      238.00000000000003,
+      -91.0
+     ],
+     "bbox": [
+      20.000000000000014,
+      233.0,
+      -94.0,
+      30.000000000000014,
+      243.0,
+      -88.0
+     ]
+    },
+    "te_head_box_090_238_p": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -24.999999999999993,
+      238.00000000000003,
+      -91.0
+     ],
+     "bbox": [
+      -29.999999999999986,
+      233.0,
+      -94.0,
+      -19.999999999999986,
+      243.0,
+      -88.0
+     ]
+    },
+    "te_head_box_090_252_m": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      25.000000000000018,
+      252.0,
+      -91.0
+     ],
+     "bbox": [
+      20.000000000000014,
+      247.0,
+      -94.0,
+      30.000000000000014,
+      257.0,
+      -88.0
+     ]
+    },
+    "te_head_box_090_252_p": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -24.999999999999993,
+      252.0,
+      -91.0
+     ],
+     "bbox": [
+      -29.999999999999986,
+      247.0,
+      -94.0,
+      -19.999999999999986,
+      257.0,
+      -88.0
+     ]
+    },
+    "te_head_box_210_238_m": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -218.61404610069638,
+      -97.34936490538907,
+      -91.0
+     ],
+     "bbox": [
+      -223.61404610069638,
+      -102.34936490538907,
+      -94.0,
+      -213.61404610069638,
+      -92.34936490538907,
+      -88.0
+     ]
+    },
+    "te_head_box_210_238_p": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -193.6140461006964,
+      -140.650635094611,
+      -91.0
+     ],
+     "bbox": [
+      -198.61404610069638,
+      -145.650635094611,
+      -94.0,
+      -188.61404610069638,
+      -135.650635094611,
+      -88.0
+     ]
+    },
+    "te_head_box_210_252_m": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -230.73840175367852,
+      -104.34936490538908,
+      -91.0
+     ],
+     "bbox": [
+      -235.73840175367852,
+      -109.34936490538907,
+      -94.0,
+      -225.73840175367852,
+      -99.34936490538907,
+      -88.0
+     ]
+    },
+    "te_head_box_210_252_p": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -205.73840175367854,
+      -147.65063509461103,
+      -91.0
+     ],
+     "bbox": [
+      -210.73840175367852,
+      -152.650635094611,
+      -94.0,
+      -200.73840175367852,
+      -142.650635094611,
+      -88.0
+     ]
+    },
+    "te_head_box_330_238_m": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      193.61404610069636,
+      -140.6506350946111,
+      -91.0
+     ],
+     "bbox": [
+      188.61404610069633,
+      -145.65063509461106,
+      -94.0,
+      198.61404610069633,
+      -135.65063509461106,
+      -88.0
+     ]
+    },
+    "te_head_box_330_238_p": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      218.6140461006963,
+      -97.34936490538914,
+      -91.0
+     ],
+     "bbox": [
+      213.61404610069633,
+      -102.34936490538914,
+      -94.0,
+      223.61404610069633,
+      -92.34936490538914,
+      -88.0
+     ]
+    },
+    "te_head_box_330_252_m": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      205.7384017536785,
+      -147.6506350946111,
+      -91.0
+     ],
+     "bbox": [
+      200.73840175367846,
+      -152.65063509461106,
+      -94.0,
+      210.73840175367846,
+      -142.65063509461106,
+      -88.0
+     ]
+    },
+    "te_head_box_330_252_p": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      230.7384017536785,
+      -104.34936490538917,
+      -91.0
+     ],
+     "bbox": [
+      225.73840175367846,
+      -109.34936490538915,
+      -94.0,
+      235.73840175367846,
+      -99.34936490538915,
+      -88.0
+     ]
+    },
+    "te_head_carrier_090": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      4.4433257629954314e-15,
+      80.0,
+      -67.08214285714286
+     ],
+     "bbox": [
+      -4.999999999999995,
+      75.0,
+      -68.6,
+      5.000000000000005,
+      85.0,
+      -66.1
+     ]
+    },
+    "te_nut_carrier_090": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      4.550275764246261e-15,
+      80.00000000000001,
+      -108.3
+     ],
+     "bbox": [
+      -3.999999999999995,
+      75.38119784648299,
+      -110.64999999999999,
+      4.000000000000004,
+      84.61880215351701,
+      -105.95
+     ]
+    },
+    "te_head_carrier_210": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -69.28203230275508,
+      -40.0,
+      -67.08214285714286
+     ],
+     "bbox": [
+      -74.28203230275508,
+      -45.00000000000001,
+      -68.6,
+      -64.28203230275508,
+      -35.00000000000001,
+      -66.1
+     ]
+    },
+    "te_nut_carrier_210": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -69.28203230275507,
+      -40.000000000000014,
+      -108.29999999999998
+     ],
+     "bbox": [
+      -73.28203230275508,
+      -44.61880215351701,
+      -110.64999999999999,
+      -65.28203230275508,
+      -35.381197846483005,
+      -105.95
+     ]
+    },
+    "te_head_carrier_330": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      69.28203230275506,
+      -40.000000000000036,
+      -67.08214285714286
+     ],
+     "bbox": [
+      64.28203230275507,
+      -45.000000000000036,
+      -68.6,
+      74.28203230275507,
+      -35.000000000000036,
+      -66.1
+     ]
+    },
+    "te_nut_carrier_330": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      69.28203230275508,
+      -40.00000000000003,
+      -108.30000000000001
+     ],
+     "bbox": [
+      65.28203230275507,
+      -44.61880215351704,
+      -110.64999999999999,
+      73.28203230275507,
+      -35.38119784648303,
+      -105.95
+     ]
+    },
+    "te_head_retainer_in_a": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      4.108036160003672e-15,
+      80.0,
+      -61.39999999999999
+     ],
+     "bbox": [
+      -3.499999999999995,
+      76.5,
+      -63.4,
+      3.500000000000005,
+      83.5,
+      -59.4
+     ]
+    },
+    "te_head_retainer_in_b": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -76.08452130361228,
+      24.721359549995796,
+      -61.39999999999999
+     ],
+     "bbox": [
+      -79.58452130361228,
+      21.2213595499958,
+      -63.4,
+      -72.58452130361228,
+      28.2213595499958,
+      -59.4
+     ]
+    },
+    "te_head_retainer_in_c": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -47.02282018339786,
+      -64.72135954999577,
+      -61.400000000000006
+     ],
+     "bbox": [
+      -50.52282018339786,
+      -68.22135954999578,
+      -63.4,
+      -43.52282018339786,
+      -61.22135954999578,
+      -59.4
+     ]
+    },
+    "te_head_retainer_in_d": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      47.022820183397826,
+      -64.72135954999581,
+      -61.400000000000006
+     ],
+     "bbox": [
+      43.52282018339783,
+      -68.22135954999581,
+      -63.4,
+      50.52282018339783,
+      -61.22135954999581,
+      -59.4
+     ]
+    },
+    "te_head_retainer_in_e": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      76.08452130361226,
+      24.721359549995793,
+      -61.39999999999999
+     ],
+     "bbox": [
+      72.58452130361228,
+      21.221359549995793,
+      -63.4,
+      79.58452130361228,
+      28.221359549995793,
+      -59.4
+     ]
+    }
+   },
+   "mtime": 1796896324.690704
+  },
+  "te_iris_flange": {
+   "exists": true,
+   "instances": {
+    "te_iris_flange": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "disc and hub",
+      "hex pocket",
+      "cross pin hole",
+      "dowel hole"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_bevel.iris_flange_disc_r\": 126.0, \"te_bevel.iris_flange_disc_z\": [23.91, 31.91], \"te_bevel.iris_flange_dowel_d\": 4.0, \"te_bevel.iris_flange_dowel_depth_flange\": 8.0, \"te_bevel.iris_flange_dowel_r\": 120.0, \"te_bevel.iris_flange_dowel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_bevel.iris_flange_hex_af\": 16.0, \"te_bevel.iris_flange_hub_r\": 15.0, \"te_bevel.iris_flange_hub_z\": [15.91, 23.91], \"te_rod.cross_pin_d\": 3.0, \"te_rod.cross_pin_z\": 19.91}",
+     "params_sha": "46206d2b300c308577817ae0945ad6fe2455af911713405bfcb76120f0110c1a",
+     "teeth": {},
+     "hole_d": [
+      3.0,
+      4.0
+     ],
+     "com": [
+      5.432560850874415e-07,
+      -2.546232086831909e-06,
+      27.834429878431
+     ],
+     "bbox": [
+      -126.0,
+      -126.0,
+      15.909999999999997,
+      126.0,
+      126.0,
+      31.91000000000003
+     ]
+    }
+   },
+   "mtime": 1796896190.8038206
+  },
+  "te_jaw_coupling": {
+   "exists": true,
+   "instances": {
+    "te_jaw_coupling_drill_90": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Hub",
+      "Stub bore",
+      "Motor bore"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      8.0,
+      12.0
+     ],
+     "com": [
+      3.4447940768888724e-15,
+      236.40581573896395,
+      -32.00000000000016
+     ],
+     "bbox": [
+      -12.500000000000133,
+      220.83000000000033,
+      -44.500000000000426,
+      12.500000000000043,
+      250.8300000000006,
+      -19.50000000000006
+     ]
+    },
+    "te_jaw_coupling_iris_90": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Hub",
+      "Stub bore",
+      "Motor bore"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      5.0,
+      12.0
+     ],
+     "com": [
+      3.8673793219658224e-14,
+      236.65562442183196,
+      59.90999999999996
+     ],
+     "bbox": [
+      -12.500000000000082,
+      220.83000000000027,
+      47.40999999999971,
+      12.500000000000073,
+      250.83000000000052,
+      72.41000000000005
+     ]
+    },
+    "te_jaw_coupling_drill_210": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Hub",
+      "Stub bore",
+      "Motor bore"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      8.0,
+      12.0
+     ],
+     "com": [
+      -204.7334420323259,
+      -118.20290786948192,
+      -32.00000000000016
+     ],
+     "bbox": [
+      -223.4751520312512,
+      -136.24031754730586,
+      -44.500000000000426,
+      -184.9943899177179,
+      -99.58968245269465,
+      -19.50000000000006
+     ]
+    },
+    "te_jaw_coupling_iris_210": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Hub",
+      "Stub bore",
+      "Motor bore"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      5.0,
+      12.0
+     ],
+     "com": [
+      -204.94978269777553,
+      -118.32781221091595,
+      59.90999999999997
+     ],
+     "bbox": [
+      -223.47515203125116,
+      -136.24031754730578,
+      47.40999999999971,
+      -184.99438991771785,
+      -99.58968245269457,
+      72.41000000000005
+     ]
+    },
+    "te_jaw_coupling_drill_330": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Hub",
+      "Stub bore",
+      "Motor bore"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      8.0,
+      12.0
+     ],
+     "com": [
+      204.7334420323257,
+      -118.20290786948212,
+      -32.00000000000016
+     ],
+     "bbox": [
+      184.99438991771774,
+      -136.2403175473058,
+      -44.500000000000426,
+      223.47515203125116,
+      -99.58968245269479,
+      -19.500000000000057
+     ]
+    },
+    "te_jaw_coupling_iris_330": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Hub",
+      "Stub bore",
+      "Motor bore"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      5.0,
+      12.0
+     ],
+     "com": [
+      204.9497826977753,
+      -118.32781221091614,
+      59.90999999999995
+     ],
+     "bbox": [
+      184.99438991771765,
+      -136.2403175473058,
+      47.409999999999684,
+      223.47515203125107,
+      -99.58968245269479,
+      72.41000000000004
+     ]
+    }
+   },
+   "mtime": 1796896517.5525727
+  },
+  "te_motor_envelope": {
+   "exists": true,
+   "instances": {
+    "te_motor_envelope_n23_90": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -6.833649290984486e-14,
+      304.9123685373429,
+      -26.527669135964167
+     ],
+     "bbox": [
+      -28.600000000000087,
+      236.83000000000004,
+      -60.600000000000016,
+      28.59999999999995,
+      347.83000000000004,
+      31.60000000000001
+     ]
+    },
+    "te_motor_envelope_n17_90": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -6.589731041459132e-14,
+      298.9569047593214,
+      59.91000000000001
+     ],
+     "bbox": [
+      -21.150000000000077,
+      233.83000000000004,
+      38.760000000000005,
+      21.149999999999945,
+      340.83000000000004,
+      81.06000000000002
+     ]
+    },
+    "te_motor_envelope_n23_210": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -264.0618570814219,
+      -152.45618426867145,
+      -26.527669135964167
+     ],
+     "bbox": [
+      -315.52961619834133,
+      -198.68332654823502,
+      -60.600000000000016,
+      -203.10079637826863,
+      -104.14667345176511,
+      31.60000000000001
+     ]
+    },
+    "te_motor_envelope_n17_210": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -258.9042741583372,
+      -149.47845237966072,
+      59.910000000000025
+     ],
+     "bbox": [
+      -305.74243837185026,
+      -188.73143729004093,
+      38.760000000000005,
+      -201.2527201669153,
+      -110.59856270995917,
+      81.06000000000002
+     ]
+    },
+    "te_motor_envelope_n23_330": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      264.06185708142175,
+      -152.45618426867156,
+      -26.527669135964153
+     ],
+     "bbox": [
+      203.1007963782685,
+      -198.68332654823513,
+      -60.6,
+      315.5296161983412,
+      -104.1466734517652,
+      31.6
+     ]
+    },
+    "te_motor_envelope_n17_330": {
+     "type": "Part::Feature",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      258.90427415833716,
+      -149.47845237966087,
+      59.91000000000001
+     ],
+     "bbox": [
+      201.25272016691522,
+      -188.73143729004107,
+      38.76,
+      305.74243837185014,
+      -110.59856270995927,
+      81.06
+     ]
+    }
+   },
+   "mtime": 1796896585.3545792
+  },
+  "te_planet_pin_in": {
+   "exists": true,
+   "instances": {
+    "te_planet_pin_in_a": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "pin",
+      "m4 tap hole"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.pin_in_bottom_z\": -57.4, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_in_l\": 40.0, \"te_psru.pin_in_tap\": [4.0, 10.0], \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0]}",
+     "params_sha": "06e5a416ad934275dc7d8c97d2b59304f6cfb8940d8ee585dea3d341cb7038f9",
+     "teeth": {},
+     "hole_d": [
+      3.3
+     ],
+     "com": [
+      4.582990648759864e-15,
+      80.0,
+      -37.23876380649683
+     ],
+     "bbox": [
+      -7.999999999999995,
+      72.0,
+      -57.4,
+      8.000000000000005,
+      88.0,
+      -17.4
+     ]
+    },
+    "te_planet_pin_in_b": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "pin",
+      "m4 tap hole"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.pin_in_bottom_z\": -57.4, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_in_l\": 40.0, \"te_psru.pin_in_tap\": [4.0, 10.0], \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0]}",
+     "params_sha": "06e5a416ad934275dc7d8c97d2b59304f6cfb8940d8ee585dea3d341cb7038f9",
+     "teeth": {},
+     "hole_d": [
+      3.3
+     ],
+     "com": [
+      -76.08452130361228,
+      24.7213595499958,
+      -37.23876380649683
+     ],
+     "bbox": [
+      -84.08452130361228,
+      16.7213595499958,
+      -57.4,
+      -68.08452130361228,
+      32.721359549995796,
+      -17.4
+     ]
+    },
+    "te_planet_pin_in_c": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "pin",
+      "m4 tap hole"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.pin_in_bottom_z\": -57.4, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_in_l\": 40.0, \"te_psru.pin_in_tap\": [4.0, 10.0], \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0]}",
+     "params_sha": "06e5a416ad934275dc7d8c97d2b59304f6cfb8940d8ee585dea3d341cb7038f9",
+     "teeth": {},
+     "hole_d": [
+      3.3
+     ],
+     "com": [
+      -47.02282018339786,
+      -64.72135954999578,
+      -37.23876380649683
+     ],
+     "bbox": [
+      -55.02282018339786,
+      -72.72135954999578,
+      -57.4,
+      -39.02282018339786,
+      -56.72135954999578,
+      -17.4
+     ]
+    },
+    "te_planet_pin_in_d": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "pin",
+      "m4 tap hole"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.pin_in_bottom_z\": -57.4, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_in_l\": 40.0, \"te_psru.pin_in_tap\": [4.0, 10.0], \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0]}",
+     "params_sha": "06e5a416ad934275dc7d8c97d2b59304f6cfb8940d8ee585dea3d341cb7038f9",
+     "teeth": {},
+     "hole_d": [
+      3.3
+     ],
+     "com": [
+      47.02282018339783,
+      -64.72135954999581,
+      -37.23876380649683
+     ],
+     "bbox": [
+      39.02282018339783,
+      -72.72135954999581,
+      -57.4,
+      55.02282018339783,
+      -56.72135954999581,
+      -17.4
+     ]
+    },
+    "te_planet_pin_in_e": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "pin",
+      "m4 tap hole"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.pin_in_bottom_z\": -57.4, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_in_l\": 40.0, \"te_psru.pin_in_tap\": [4.0, 10.0], \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0]}",
+     "params_sha": "06e5a416ad934275dc7d8c97d2b59304f6cfb8940d8ee585dea3d341cb7038f9",
+     "teeth": {},
+     "hole_d": [
+      3.3
+     ],
+     "com": [
+      76.08452130361228,
+      24.721359549995793,
+      -37.23876380649683
+     ],
+     "bbox": [
+      68.08452130361228,
+      16.721359549995793,
+      -57.4,
+      84.08452130361228,
+      32.721359549995796,
+      -17.4
+     ]
+    }
+   },
+   "mtime": 1796896724.53109
+  },
+  "te_planet_pin_out": {
+   "exists": true,
+   "instances": {
+    "te_planet_pin_out_a": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "pin"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_out\": 60.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.pin_out_l\": 45.0, \"te_psru.pin_out_top_z\": -66.1, \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "420ceeaa3276f087123cf5fa801ec5b3e45015ee3b0e7d808ce364288d511947",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      51.96152422706632,
+      29.999999999999996,
+      -88.6
+     ],
+     "bbox": [
+      41.96152422706632,
+      19.999999999999996,
+      -111.1,
+      61.96152422706632,
+      40.0,
+      -66.1
+     ]
+    },
+    "te_planet_pin_out_b": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "pin"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_out\": 60.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.pin_out_l\": 45.0, \"te_psru.pin_out_top_z\": -66.1, \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "420ceeaa3276f087123cf5fa801ec5b3e45015ee3b0e7d808ce364288d511947",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -51.96152422706632,
+      29.999999999999996,
+      -88.6
+     ],
+     "bbox": [
+      -61.96152422706632,
+      19.999999999999996,
+      -111.1,
+      -41.96152422706632,
+      40.0,
+      -66.1
+     ]
+    },
+    "te_planet_pin_out_c": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "pin"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_out\": 60.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.pin_out_l\": 45.0, \"te_psru.pin_out_top_z\": -66.1, \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "420ceeaa3276f087123cf5fa801ec5b3e45015ee3b0e7d808ce364288d511947",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -1.2801340520037964e-14,
+      -60.0,
+      -88.6
+     ],
+     "bbox": [
+      -10.00000000000001,
+      -70.0,
+      -111.1,
+      9.99999999999999,
+      -50.0,
+      -66.1
+     ]
+    }
+   },
+   "mtime": 1796896724.372816
+  },
+  "te_ptfe_washer": {
+   "exists": true,
+   "instances": {
+    "te_ptfe_washer_aft": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.ptfe_aft_d\": [20.5, 60.0], \"te_backcap.ptfe_bottom_d\": [152.6, 168.0], \"te_backcap.ptfe_t\": 2.0, \"te_psru.spider_in_z\": [-26.2, -14.2], \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_sun.socket_top_z\": -27.2, \"te_sun.thrust_washer_upper\": [25.5, 40.0, 1.0]}",
+     "params_sha": "d9eb1a5f7c5b1d9ed721337ff8e78f415cb454c500f377e791a994ff47d4412b",
+     "teeth": {},
+     "hole_d": [
+      20.5
+     ],
+     "com": [
+      -2.731357701134694e-15,
+      2.5474289449375393e-16,
+      -13.199999999999994
+     ],
+     "bbox": [
+      -30.0,
+      -30.0,
+      -14.2,
+      30.0,
+      30.0,
+      -12.2
+     ]
+    },
+    "te_ptfe_washer_bottom": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.ptfe_aft_d\": [20.5, 60.0], \"te_backcap.ptfe_bottom_d\": [152.6, 168.0], \"te_backcap.ptfe_t\": 2.0, \"te_psru.spider_in_z\": [-26.2, -14.2], \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_sun.socket_top_z\": -27.2, \"te_sun.thrust_washer_upper\": [25.5, 40.0, 1.0]}",
+     "params_sha": "d9eb1a5f7c5b1d9ed721337ff8e78f415cb454c500f377e791a994ff47d4412b",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      6.00435025897561e-14,
+      -2.042441223417806e-14,
+      -115.50000000000001
+     ],
+     "bbox": [
+      -84.0,
+      -84.0,
+      -116.5,
+      84.0,
+      84.0,
+      -114.5
+     ]
+    },
+    "te_ptfe_washer_sun_upper": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.ptfe_aft_d\": [20.5, 60.0], \"te_backcap.ptfe_bottom_d\": [152.6, 168.0], \"te_backcap.ptfe_t\": 2.0, \"te_psru.spider_in_z\": [-26.2, -14.2], \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_sun.socket_top_z\": -27.2, \"te_sun.thrust_washer_upper\": [25.5, 40.0, 1.0]}",
+     "params_sha": "d9eb1a5f7c5b1d9ed721337ff8e78f415cb454c500f377e791a994ff47d4412b",
+     "teeth": {},
+     "hole_d": [
+      25.5
+     ],
+     "com": [
+      4.877092371779545e-15,
+      -3.9183654420042375e-16,
+      -26.7
+     ],
+     "bbox": [
+      -20.0,
+      -20.0,
+      -27.2,
+      20.0,
+      20.0,
+      -26.2
+     ]
+    }
+   },
+   "mtime": 1796896724.433458
+  },
+  "te_race_ball": {
+   "exists": true,
+   "instances": {
+    "te_race_ball_00": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      151.0,
+      -8.209853754452191e-17,
+      13.480256
+     ],
+     "bbox": [
+      144.65,
+      -6.35,
+      7.130256000000001,
+      157.35,
+      6.35,
+      19.830256
+     ]
+    },
+    "te_race_ball_01": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      150.4560207699215,
+      12.805694595801889,
+      13.480256
+     ],
+     "bbox": [
+      144.1060207699215,
+      6.455694595801889,
+      7.130256000000001,
+      156.8060207699215,
+      19.15569459580189,
+      19.830256
+     ]
+    },
+    "te_race_ball_02": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      148.82800246250397,
+      25.51912386859921,
+      13.480256
+     ],
+     "bbox": [
+      142.47800246250398,
+      19.169123868599208,
+      7.130256000000001,
+      155.17800246250397,
+      31.86912386859921,
+      19.830256
+     ]
+    },
+    "te_race_ball_03": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      146.12767498695834,
+      38.0486872691539,
+      13.480256
+     ],
+     "bbox": [
+      139.77767498695835,
+      31.6986872691539,
+      7.130256000000001,
+      152.47767498695833,
+      44.3986872691539,
+      19.830256
+     ]
+    },
+    "te_race_ball_04": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      142.3744942646237,
+      50.304109006050695,
+      13.480256
+     ],
+     "bbox": [
+      136.0244942646237,
+      43.95410900605069,
+      7.130256000000001,
+      148.7244942646237,
+      56.654109006050696,
+      19.830256
+     ]
+    },
+    "te_race_ball_05": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      137.5955020486085,
+      62.19708848484288,
+      13.480256
+     ],
+     "bbox": [
+      131.2455020486085,
+      55.84708848484288,
+      7.130256000000001,
+      143.9455020486085,
+      68.54708848484287,
+      19.830256
+     ]
+    },
+    "te_race_ball_06": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      131.8251310873394,
+      73.64193651585882,
+      13.480256
+     ],
+     "bbox": [
+      125.4751310873394,
+      67.29193651585882,
+      7.130256000000001,
+      138.1751310873394,
+      79.99193651585881,
+      19.830256
+     ]
+    },
+    "te_race_ball_07": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      125.10495703582016,
+      84.5561927067769,
+      13.480256
+     ],
+     "bbox": [
+      118.75495703582017,
+      78.2061927067769,
+      7.130256000000001,
+      131.45495703582017,
+      90.90619270677689,
+      19.830256
+     ]
+    },
+    "te_race_ball_08": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      117.48339890208437,
+      94.86121959164198,
+      13.480256
+     ],
+     "bbox": [
+      111.13339890208438,
+      88.51121959164199,
+      7.130256000000001,
+      123.83339890208437,
+      101.21121959164198,
+      19.830256
+     ]
+    },
+    "te_race_ball_09": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      109.0153701871332,
+      104.48276921560947,
+      13.480256
+     ],
+     "bbox": [
+      102.6653701871332,
+      98.13276921560947,
+      7.130256000000001,
+      115.3653701871332,
+      110.83276921560946,
+      19.830256
+     ]
+    },
+    "te_race_ball_10": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      99.7618832319023,
+      113.35151809316137,
+      13.480256
+     ],
+     "bbox": [
+      93.41188323190231,
+      107.00151809316138,
+      7.130256000000001,
+      106.1118832319023,
+      119.70151809316137,
+      19.830256
+     ]
+    },
+    "te_race_ball_11": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      89.78960962194728,
+      121.40356668540804,
+      13.480256
+     ],
+     "bbox": [
+      83.43960962194728,
+      115.05356668540804,
+      7.130256000000001,
+      96.13960962194727,
+      127.75356668540803,
+      19.830256
+     ]
+    },
+    "te_race_ball_12": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      79.17039981714198,
+      128.58089979773,
+      13.480256
+     ],
+     "bbox": [
+      72.82039981714199,
+      122.23089979773002,
+      7.130256000000001,
+      85.52039981714198,
+      134.93089979773,
+      19.830256
+     ]
+    },
+    "te_race_ball_13": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      67.98076546746867,
+      134.83180458058484,
+      13.480256
+     ],
+     "bbox": [
+      61.63076546746867,
+      128.48180458058485,
+      7.130256000000001,
+      74.33076546746867,
+      141.18180458058484,
+      19.830256
+     ]
+    },
+    "te_race_ball_14": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      56.3013281448266,
+      140.1112431217729,
+      13.480256
+     ],
+     "bbox": [
+      49.9513281448266,
+      133.7612431217729,
+      7.130256000000001,
+      62.6513281448266,
+      146.4612431217729,
+      19.830256
+     ]
+    },
+    "te_race_ball_15": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      44.216238462759115,
+      144.3811769456269,
+      13.480256
+     ],
+     "bbox": [
+      37.866238462759114,
+      138.0311769456269,
+      7.130256000000001,
+      50.56623846275912,
+      150.73117694562688,
+      19.830256
+     ]
+    },
+    "te_race_ball_16": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      31.81256976935469,
+      147.6108410811006,
+      13.480256
+     ],
+     "bbox": [
+      25.462569769354687,
+      141.2608410811006,
+      7.130256000000001,
+      38.16256976935469,
+      153.9608410811006,
+      19.830256
+     ]
+    },
+    "te_race_ball_17": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      19.179690781778675,
+      149.77696572409042,
+      13.480256
+     ],
+     "bbox": [
+      12.829690781778675,
+      143.42696572409042,
+      7.130256000000001,
+      25.529690781778676,
+      156.1269657240904,
+      19.830256
+     ]
+    },
+    "te_race_ball_18": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      6.408621682618418,
+      150.8639438969069,
+      13.480256
+     ],
+     "bbox": [
+      0.05862168261841827,
+      144.5139438969069,
+      7.130256000000001,
+      12.758621682618418,
+      157.2139438969069,
+      19.830256
+     ]
+    },
+    "te_race_ball_19": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -6.408621682618399,
+      150.8639438969069,
+      13.480256
+     ],
+     "bbox": [
+      -12.758621682618399,
+      144.5139438969069,
+      7.130256000000001,
+      -0.05862168261839962,
+      157.2139438969069,
+      19.830256
+     ]
+    },
+    "te_race_ball_20": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -19.17969078177866,
+      149.77696572409042,
+      13.480256
+     ],
+     "bbox": [
+      -25.529690781778662,
+      143.42696572409042,
+      7.130256000000001,
+      -12.82969078177866,
+      156.1269657240904,
+      19.830256
+     ]
+    },
+    "te_race_ball_21": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -31.812569769354667,
+      147.61084108110063,
+      13.480256
+     ],
+     "bbox": [
+      -38.16256976935467,
+      141.26084108110064,
+      7.130256000000001,
+      -25.462569769354666,
+      153.96084108110063,
+      19.830256
+     ]
+    },
+    "te_race_ball_22": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -44.21623846275913,
+      144.3811769456269,
+      13.480256
+     ],
+     "bbox": [
+      -50.56623846275913,
+      138.0311769456269,
+      7.130256000000001,
+      -37.86623846275913,
+      150.73117694562688,
+      19.830256
+     ]
+    },
+    "te_race_ball_23": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -56.301328144826584,
+      140.1112431217729,
+      13.480256
+     ],
+     "bbox": [
+      -62.651328144826586,
+      133.7612431217729,
+      7.130256000000001,
+      -49.95132814482658,
+      146.4612431217729,
+      19.830256
+     ]
+    },
+    "te_race_ball_24": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -67.98076546746869,
+      134.83180458058484,
+      13.480256
+     ],
+     "bbox": [
+      -74.33076546746868,
+      128.48180458058485,
+      7.130256000000001,
+      -61.630765467468684,
+      141.18180458058484,
+      19.830256
+     ]
+    },
+    "te_race_ball_25": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -79.17039981714201,
+      128.58089979772998,
+      13.480256
+     ],
+     "bbox": [
+      -85.520399817142,
+      122.23089979772999,
+      7.130256000000001,
+      -72.82039981714202,
+      134.93089979772998,
+      19.830256
+     ]
+    },
+    "te_race_ball_26": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -89.78960962194729,
+      121.40356668540802,
+      13.480256
+     ],
+     "bbox": [
+      -96.13960962194729,
+      115.05356668540803,
+      7.130256000000001,
+      -83.4396096219473,
+      127.75356668540802,
+      19.830256
+     ]
+    },
+    "te_race_ball_27": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -99.76188323190232,
+      113.35151809316136,
+      13.480256
+     ],
+     "bbox": [
+      -106.11188323190231,
+      107.00151809316137,
+      7.130256000000001,
+      -93.41188323190232,
+      119.70151809316135,
+      19.830256
+     ]
+    },
+    "te_race_ball_28": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -109.01537018713319,
+      104.48276921560948,
+      13.480256
+     ],
+     "bbox": [
+      -115.36537018713318,
+      98.13276921560949,
+      7.130256000000001,
+      -102.66537018713319,
+      110.83276921560947,
+      19.830256
+     ]
+    },
+    "te_race_ball_29": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -117.48339890208439,
+      94.86121959164197,
+      13.480256
+     ],
+     "bbox": [
+      -123.83339890208438,
+      88.51121959164198,
+      7.130256000000001,
+      -111.1333989020844,
+      101.21121959164196,
+      19.830256
+     ]
+    },
+    "te_race_ball_30": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -125.10495703582015,
+      84.55619270677691,
+      13.480256
+     ],
+     "bbox": [
+      -131.45495703582014,
+      78.20619270677692,
+      7.130256000000001,
+      -118.75495703582015,
+      90.9061927067769,
+      19.830256
+     ]
+    },
+    "te_race_ball_31": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -131.8251310873394,
+      73.6419365158588,
+      13.480256
+     ],
+     "bbox": [
+      -138.1751310873394,
+      67.29193651585881,
+      7.130256000000001,
+      -125.4751310873394,
+      79.9919365158588,
+      19.830256
+     ]
+    },
+    "te_race_ball_32": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -137.59550204860847,
+      62.197088484842915,
+      13.480256
+     ],
+     "bbox": [
+      -143.94550204860846,
+      55.847088484842914,
+      7.130256000000001,
+      -131.24550204860847,
+      68.54708848484292,
+      19.830256
+     ]
+    },
+    "te_race_ball_33": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -142.3744942646237,
+      50.304109006050695,
+      13.480256
+     ],
+     "bbox": [
+      -148.7244942646237,
+      43.95410900605069,
+      7.130256000000001,
+      -136.0244942646237,
+      56.654109006050696,
+      19.830256
+     ]
+    },
+    "te_race_ball_34": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -146.12767498695834,
+      38.04868726915388,
+      13.480256
+     ],
+     "bbox": [
+      -152.47767498695833,
+      31.69868726915388,
+      7.130256000000001,
+      -139.77767498695835,
+      44.39868726915388,
+      19.830256
+     ]
+    },
+    "te_race_ball_35": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -148.82800246250397,
+      25.51912386859922,
+      13.480256
+     ],
+     "bbox": [
+      -155.17800246250397,
+      19.169123868599222,
+      7.130256000000001,
+      -142.47800246250398,
+      31.869123868599218,
+      19.830256
+     ]
+    },
+    "te_race_ball_36": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -150.4560207699215,
+      12.805694595801935,
+      13.480256
+     ],
+     "bbox": [
+      -156.8060207699215,
+      6.455694595801935,
+      7.130256000000001,
+      -144.1060207699215,
+      19.155694595801933,
+      19.830256
+     ]
+    },
+    "te_race_ball_37": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -151.0,
+      1.841790146245548e-14,
+      13.480256
+     ],
+     "bbox": [
+      -157.35,
+      -6.349999999999981,
+      7.130256000000001,
+      -144.65,
+      6.350000000000018,
+      19.830256
+     ]
+    },
+    "te_race_ball_38": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -150.4560207699215,
+      -12.8056945958019,
+      13.480256
+     ],
+     "bbox": [
+      -156.8060207699215,
+      -19.155694595801897,
+      7.130256000000001,
+      -144.1060207699215,
+      -6.4556945958019,
+      19.830256
+     ]
+    },
+    "te_race_ball_39": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -148.82800246250397,
+      -25.519123868599248,
+      13.480256
+     ],
+     "bbox": [
+      -155.17800246250397,
+      -31.869123868599246,
+      7.130256000000001,
+      -142.47800246250398,
+      -19.16912386859925,
+      19.830256
+     ]
+    },
+    "te_race_ball_40": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -146.12767498695834,
+      -38.04868726915384,
+      13.480256
+     ],
+     "bbox": [
+      -152.47767498695833,
+      -44.39868726915384,
+      7.130256000000001,
+      -139.77767498695835,
+      -31.698687269153837,
+      19.830256
+     ]
+    },
+    "te_race_ball_41": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -142.3744942646237,
+      -50.30410900605066,
+      13.480256
+     ],
+     "bbox": [
+      -148.7244942646237,
+      -56.65410900605066,
+      7.130256000000001,
+      -136.0244942646237,
+      -43.95410900605066,
+      19.830256
+     ]
+    },
+    "te_race_ball_42": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -137.5955020486085,
+      -62.19708848484288,
+      13.480256
+     ],
+     "bbox": [
+      -143.9455020486085,
+      -68.54708848484287,
+      7.130256000000001,
+      -131.2455020486085,
+      -55.84708848484288,
+      19.830256
+     ]
+    },
+    "te_race_ball_43": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -131.8251310873394,
+      -73.64193651585883,
+      13.480256
+     ],
+     "bbox": [
+      -138.1751310873394,
+      -79.99193651585882,
+      7.130256000000001,
+      -125.4751310873394,
+      -67.29193651585884,
+      19.830256
+     ]
+    },
+    "te_race_ball_44": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -125.10495703582014,
+      -84.55619270677694,
+      13.480256
+     ],
+     "bbox": [
+      -131.45495703582014,
+      -90.90619270677693,
+      7.130256000000001,
+      -118.75495703582014,
+      -78.20619270677695,
+      19.830256
+     ]
+    },
+    "te_race_ball_45": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -117.4833989020844,
+      -94.86121959164196,
+      13.480256
+     ],
+     "bbox": [
+      -123.8333989020844,
+      -101.21121959164195,
+      7.130256000000001,
+      -111.13339890208441,
+      -88.51121959164196,
+      19.830256
+     ]
+    },
+    "te_race_ball_46": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -109.01537018713321,
+      -104.48276921560947,
+      13.480256
+     ],
+     "bbox": [
+      -115.36537018713321,
+      -110.83276921560946,
+      7.130256000000001,
+      -102.66537018713322,
+      -98.13276921560947,
+      19.830256
+     ]
+    },
+    "te_race_ball_47": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -99.7618832319023,
+      -113.35151809316137,
+      13.480256
+     ],
+     "bbox": [
+      -106.1118832319023,
+      -119.70151809316137,
+      7.130256000000001,
+      -93.41188323190231,
+      -107.00151809316138,
+      19.830256
+     ]
+    },
+    "te_race_ball_48": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -89.78960962194726,
+      -121.40356668540804,
+      13.480256
+     ],
+     "bbox": [
+      -96.13960962194726,
+      -127.75356668540803,
+      7.130256000000001,
+      -83.43960962194727,
+      -115.05356668540804,
+      19.830256
+     ]
+    },
+    "te_race_ball_49": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -79.17039981714193,
+      -128.58089979773004,
+      13.480256
+     ],
+     "bbox": [
+      -85.52039981714192,
+      -134.93089979773004,
+      7.130256000000001,
+      -72.82039981714193,
+      -122.23089979773005,
+      19.830256
+     ]
+    },
+    "te_race_ball_50": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -67.98076546746859,
+      -134.83180458058487,
+      13.480256
+     ],
+     "bbox": [
+      -74.33076546746858,
+      -141.18180458058487,
+      7.130256000000001,
+      -61.630765467468585,
+      -128.48180458058488,
+      19.830256
+     ]
+    },
+    "te_race_ball_51": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -56.30132814482662,
+      -140.1112431217729,
+      13.480256
+     ],
+     "bbox": [
+      -62.65132814482662,
+      -146.4612431217729,
+      7.130256000000001,
+      -49.95132814482662,
+      -133.7612431217729,
+      19.830256
+     ]
+    },
+    "te_race_ball_52": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -44.2162384627591,
+      -144.3811769456269,
+      13.480256
+     ],
+     "bbox": [
+      -50.5662384627591,
+      -150.73117694562688,
+      7.130256000000001,
+      -37.8662384627591,
+      -138.0311769456269,
+      19.830256
+     ]
+    },
+    "te_race_ball_53": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -31.81256976935477,
+      -147.6108410811006,
+      13.480256
+     ],
+     "bbox": [
+      -38.16256976935477,
+      -153.9608410811006,
+      7.130256000000001,
+      -25.462569769354772,
+      -141.2608410811006,
+      19.830256
+     ]
+    },
+    "te_race_ball_54": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -19.17969078177863,
+      -149.77696572409042,
+      13.480256
+     ],
+     "bbox": [
+      -25.529690781778626,
+      -156.1269657240904,
+      7.130256000000001,
+      -12.829690781778629,
+      -143.42696572409042,
+      19.830256
+     ]
+    },
+    "te_race_ball_55": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -6.408621682618436,
+      -150.8639438969069,
+      13.480256
+     ],
+     "bbox": [
+      -12.758621682618436,
+      -157.2139438969069,
+      7.130256000000001,
+      -0.05862168261843603,
+      -144.5139438969069,
+      19.830256
+     ]
+    },
+    "te_race_ball_56": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      6.4086216826183815,
+      -150.8639438969069,
+      13.480256
+     ],
+     "bbox": [
+      0.058621682618381854,
+      -157.2139438969069,
+      7.130256000000001,
+      12.758621682618381,
+      -144.5139438969069,
+      19.830256
+     ]
+    },
+    "te_race_ball_57": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      19.179690781778707,
+      -149.7769657240904,
+      13.480256
+     ],
+     "bbox": [
+      12.829690781778707,
+      -156.12696572409038,
+      7.130256000000001,
+      25.529690781778704,
+      -143.4269657240904,
+      19.830256
+     ]
+    },
+    "te_race_ball_58": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      31.81256976935472,
+      -147.6108410811006,
+      13.480256
+     ],
+     "bbox": [
+      25.462569769354722,
+      -153.9608410811006,
+      7.130256000000001,
+      38.16256976935472,
+      -141.2608410811006,
+      19.830256
+     ]
+    },
+    "te_race_ball_59": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      44.21623846275905,
+      -144.38117694562692,
+      13.480256
+     ],
+     "bbox": [
+      37.86623846275905,
+      -150.7311769456269,
+      7.130256000000001,
+      50.56623846275905,
+      -138.03117694562692,
+      19.830256
+     ]
+    },
+    "te_race_ball_60": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      56.30132814482657,
+      -140.11124312177293,
+      13.480256
+     ],
+     "bbox": [
+      49.95132814482657,
+      -146.46124312177292,
+      7.130256000000001,
+      62.65132814482657,
+      -133.76124312177294,
+      19.830256
+     ]
+    },
+    "te_race_ball_61": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      67.98076546746867,
+      -134.83180458058484,
+      13.480256
+     ],
+     "bbox": [
+      61.63076546746867,
+      -141.18180458058484,
+      7.130256000000001,
+      74.33076546746867,
+      -128.48180458058485,
+      19.830256
+     ]
+    },
+    "te_race_ball_62": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      79.170399817142,
+      -128.58089979772998,
+      13.480256
+     ],
+     "bbox": [
+      72.820399817142,
+      -134.93089979772998,
+      7.130256000000001,
+      85.52039981714199,
+      -122.23089979772999,
+      19.830256
+     ]
+    },
+    "te_race_ball_63": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      89.78960962194732,
+      -121.40356668540798,
+      13.480256
+     ],
+     "bbox": [
+      83.43960962194733,
+      -127.75356668540798,
+      7.130256000000001,
+      96.13960962194732,
+      -115.05356668540799,
+      19.830256
+     ]
+    },
+    "te_race_ball_64": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      99.76188323190226,
+      -113.3515180931614,
+      13.480256
+     ],
+     "bbox": [
+      93.41188323190227,
+      -119.7015180931614,
+      7.130256000000001,
+      106.11188323190225,
+      -107.00151809316141,
+      19.830256
+     ]
+    },
+    "te_race_ball_65": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      109.01537018713317,
+      -104.4827692156095,
+      13.480256
+     ],
+     "bbox": [
+      102.66537018713318,
+      -110.83276921560949,
+      7.130256000000001,
+      115.36537018713317,
+      -98.1327692156095,
+      19.830256
+     ]
+    },
+    "te_race_ball_66": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      117.48339890208437,
+      -94.86121959164198,
+      13.480256
+     ],
+     "bbox": [
+      111.13339890208438,
+      -101.21121959164198,
+      7.130256000000001,
+      123.83339890208437,
+      -88.51121959164199,
+      19.830256
+     ]
+    },
+    "te_race_ball_67": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      125.1049570358201,
+      -84.556192706777,
+      13.480256
+     ],
+     "bbox": [
+      118.75495703582011,
+      -90.90619270677699,
+      7.130256000000001,
+      131.45495703582012,
+      -78.206192706777,
+      19.830256
+     ]
+    },
+    "te_race_ball_68": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      131.82513108733946,
+      -73.64193651585876,
+      13.480256
+     ],
+     "bbox": [
+      125.47513108733946,
+      -79.99193651585875,
+      7.130256000000001,
+      138.17513108733945,
+      -67.29193651585877,
+      19.830256
+     ]
+    },
+    "te_race_ball_69": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      137.59550204860847,
+      -62.197088484842936,
+      13.480256
+     ],
+     "bbox": [
+      131.24550204860847,
+      -68.54708848484293,
+      7.130256000000001,
+      143.94550204860846,
+      -55.847088484842935,
+      19.830256
+     ]
+    },
+    "te_race_ball_70": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      142.3744942646237,
+      -50.30410900605071,
+      13.480256
+     ],
+     "bbox": [
+      136.0244942646237,
+      -56.65410900605071,
+      7.130256000000001,
+      148.7244942646237,
+      -43.95410900605071,
+      19.830256
+     ]
+    },
+    "te_race_ball_71": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      146.12767498695834,
+      -38.048687269153895,
+      13.480256
+     ],
+     "bbox": [
+      139.77767498695835,
+      -44.398687269153896,
+      7.130256000000001,
+      152.47767498695833,
+      -31.698687269153893,
+      19.830256
+     ]
+    },
+    "te_race_ball_72": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      148.82800246250397,
+      -25.5191238685993,
+      13.480256
+     ],
+     "bbox": [
+      142.47800246250398,
+      -31.869123868599303,
+      7.130256000000001,
+      155.17800246250397,
+      -19.1691238685993,
+      19.830256
+     ]
+    },
+    "te_race_ball_73": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "ball"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_race.apex_r\": 151.0, \"te_race.ball_d\": 12.7, \"te_race.centre_z\": 13.480256, \"te_race.n_balls\": 74, \"te_race.spares\": 8}",
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      150.4560207699215,
+      -12.80569459580182,
+      13.480256
+     ],
+     "bbox": [
+      144.1060207699215,
+      -19.15569459580182,
+      7.130256000000001,
+      156.8060207699215,
+      -6.45569459580182,
+      19.830256
+     ]
+    }
+   },
+   "mtime": 1796896724.657915
+  },
+  "te_retainer_in": {
+   "exists": true,
+   "instances": {
+    "te_retainer_in_a": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "disc"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.pin_in_bottom_z\": -57.4, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0]}",
+     "params_sha": "0bd4ab7d2118b9d3f337f94f7988354b0c30767f74b51f45dfe63f59a50b1718",
+     "teeth": {},
+     "hole_d": [
+      4.5
+     ],
+     "com": [
+      2.7931182789313367e-15,
+      80.0,
+      -58.40000000000002
+     ],
+     "bbox": [
+      -10.999999999999995,
+      69.0,
+      -59.4,
+      11.000000000000005,
+      91.0,
+      -57.4
+     ]
+    },
+    "te_retainer_in_b": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "disc"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.pin_in_bottom_z\": -57.4, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0]}",
+     "params_sha": "0bd4ab7d2118b9d3f337f94f7988354b0c30767f74b51f45dfe63f59a50b1718",
+     "teeth": {},
+     "hole_d": [
+      4.5
+     ],
+     "com": [
+      -76.08452130361228,
+      24.7213595499958,
+      -58.40000000000002
+     ],
+     "bbox": [
+      -87.08452130361228,
+      13.7213595499958,
+      -59.4,
+      -65.08452130361228,
+      35.721359549995796,
+      -57.4
+     ]
+    },
+    "te_retainer_in_c": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "disc"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.pin_in_bottom_z\": -57.4, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0]}",
+     "params_sha": "0bd4ab7d2118b9d3f337f94f7988354b0c30767f74b51f45dfe63f59a50b1718",
+     "teeth": {},
+     "hole_d": [
+      4.5
+     ],
+     "com": [
+      -47.02282018339786,
+      -64.72135954999578,
+      -58.400000000000006
+     ],
+     "bbox": [
+      -58.02282018339786,
+      -75.72135954999578,
+      -59.4,
+      -36.02282018339786,
+      -53.72135954999578,
+      -57.4
+     ]
+    },
+    "te_retainer_in_d": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "disc"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.pin_in_bottom_z\": -57.4, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0]}",
+     "params_sha": "0bd4ab7d2118b9d3f337f94f7988354b0c30767f74b51f45dfe63f59a50b1718",
+     "teeth": {},
+     "hole_d": [
+      4.5
+     ],
+     "com": [
+      47.02282018339783,
+      -64.72135954999581,
+      -58.400000000000006
+     ],
+     "bbox": [
+      36.02282018339783,
+      -75.72135954999581,
+      -59.4,
+      58.02282018339783,
+      -53.72135954999581,
+      -57.4
+     ]
+    },
+    "te_retainer_in_e": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "disc"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.pin_in_bottom_z\": -57.4, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0]}",
+     "params_sha": "0bd4ab7d2118b9d3f337f94f7988354b0c30767f74b51f45dfe63f59a50b1718",
+     "teeth": {},
+     "hole_d": [
+      4.5
+     ],
+     "com": [
+      76.08452130361228,
+      24.721359549995793,
+      -58.40000000000002
+     ],
+     "bbox": [
+      65.08452130361228,
+      13.721359549995793,
+      -59.4,
+      87.08452130361228,
+      35.721359549995796,
+      -57.4
+     ]
+    }
+   },
+   "mtime": 1796896724.4869237
+  },
+  "te_ring_spacer_lower": {
+   "exists": true,
+   "instances": {
+    "te_ring_spacer_lower": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "spacer ring"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.aft_t\": 12.0, \"te_backcap.bolt_hole_d\": 6.6, \"te_backcap.bolt_hole_z_bottom\": -34.4, \"te_backcap.bolt_n\": 12, \"te_backcap.bolt_pcd\": 221.0, \"te_backcap.bolt_theta0\": 0.0, \"te_backcap.dowel_barrel_d\": 4.0, \"te_backcap.dowel_barrel_hole_depth\": 45.0, \"te_backcap.dowel_barrel_l\": 45.0, \"te_backcap.dowel_barrel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_backcap.dowel_barrel_z\": -123.5, \"te_backcap.dowel_ring_pin_d\": 4.0, \"te_backcap.dowel_ring_pin_hole_depth\": 12.0, \"te_backcap.dowel_ring_pin_l\": 12.0, \"te_backcap.length\": 128.5, \"te_backcap.lower_wall_r\": [110.0, 118.0], \"te_backcap.nut_pocket\": [10.2, 5.4], \"te_backcap.nut_pocket_r_in\": 104.611027, \"te_backcap.nut_z\": -25.0, \"te_backcap.od\": 236.0, \"te_backcap.plate_bore_d\": 141.0, \"te_backcap.plate_floor_t\": 2.0, \"te_backcap.plate_t\": 12.0, \"te_backcap.ptfe_aft_d\": [20.5, 60.0], \"te_backcap.ptfe_bottom_d\": [152.6, 168.0], \"te_backcap.ptfe_t\": 2.0, \"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2], \"te_backcap.shoulder_z\": -40.2, \"te_backcap.socket_d\": 152.6, \"te_backcap.socket_depth\": 10.0, \"te_backcap.spacer_lower_z\": [-116.5, -88.3], \"te_backcap.spacer_mid_z\": [-72.3, -56.2], \"te_backcap.spacer_r\": [103.0, 110.0], \"te_backcap.upper_wall_r\": [103.0, 118.0], \"te_backcap.wall_min\": 1.2, \"te_fast.flange_bolt_l\": 40.0, \"te_fast.m6_nut\": [10.0, 5.2], \"te_flange.bolt_cbore\": [11.0, 6.0], \"te_flange.t\": 12.0, \"te_flange.z_mount\": 0.0, \"te_psru.spider_in_z\": [-26.2, -14.2], \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_rod.af\": 16.0, \"te_rod.clear_bore_d\": 20.5}",
+     "params_sha": "5c5c00ee3b9fa2f0c6e85a46a565d8d65e4997445ae686028928001962917b9f",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      4.935390782243661e-14,
+      -6.698030347330682e-14,
+      -102.39999999999989
+     ],
+     "bbox": [
+      -109.99999999999999,
+      -110.0,
+      -116.5,
+      109.99999999999999,
+      109.99999999999997,
+      -88.29999999999997
+     ]
+    }
+   },
+   "mtime": 1796896692.9769022
+  },
+  "te_ring_spacer_mid": {
+   "exists": true,
+   "instances": {
+    "te_ring_spacer_mid": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "spacer ring"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_backcap.aft_t\": 12.0, \"te_backcap.bolt_hole_d\": 6.6, \"te_backcap.bolt_hole_z_bottom\": -34.4, \"te_backcap.bolt_n\": 12, \"te_backcap.bolt_pcd\": 221.0, \"te_backcap.bolt_theta0\": 0.0, \"te_backcap.dowel_barrel_d\": 4.0, \"te_backcap.dowel_barrel_hole_depth\": 45.0, \"te_backcap.dowel_barrel_l\": 45.0, \"te_backcap.dowel_barrel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_backcap.dowel_barrel_z\": -123.5, \"te_backcap.dowel_ring_pin_d\": 4.0, \"te_backcap.dowel_ring_pin_hole_depth\": 12.0, \"te_backcap.dowel_ring_pin_l\": 12.0, \"te_backcap.length\": 128.5, \"te_backcap.lower_wall_r\": [110.0, 118.0], \"te_backcap.nut_pocket\": [10.2, 5.4], \"te_backcap.nut_pocket_r_in\": 104.611027, \"te_backcap.nut_z\": -25.0, \"te_backcap.od\": 236.0, \"te_backcap.plate_bore_d\": 141.0, \"te_backcap.plate_floor_t\": 2.0, \"te_backcap.plate_t\": 12.0, \"te_backcap.ptfe_aft_d\": [20.5, 60.0], \"te_backcap.ptfe_bottom_d\": [152.6, 168.0], \"te_backcap.ptfe_t\": 2.0, \"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2], \"te_backcap.shoulder_z\": -40.2, \"te_backcap.socket_d\": 152.6, \"te_backcap.socket_depth\": 10.0, \"te_backcap.spacer_lower_z\": [-116.5, -88.3], \"te_backcap.spacer_mid_z\": [-72.3, -56.2], \"te_backcap.spacer_r\": [103.0, 110.0], \"te_backcap.upper_wall_r\": [103.0, 118.0], \"te_backcap.wall_min\": 1.2, \"te_fast.flange_bolt_l\": 40.0, \"te_fast.m6_nut\": [10.0, 5.2], \"te_flange.bolt_cbore\": [11.0, 6.0], \"te_flange.t\": 12.0, \"te_flange.z_mount\": 0.0, \"te_psru.spider_in_z\": [-26.2, -14.2], \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_rod.af\": 16.0, \"te_rod.clear_bore_d\": 20.5}",
+     "params_sha": "5c5c00ee3b9fa2f0c6e85a46a565d8d65e4997445ae686028928001962917b9f",
+     "teeth": {},
+     "hole_d": [],
+     "com": [
+      -7.409655016465204e-14,
+      -4.322298759604702e-14,
+      -64.25000000000001
+     ],
+     "bbox": [
+      -109.99999999999999,
+      -110.0,
+      -72.3,
+      109.99999999999999,
+      109.99999999999997,
+      -56.19999999999997
+     ]
+    }
+   },
+   "mtime": 1796896693.9674137
+  },
+  "te_rod": {
+   "exists": true,
+   "instances": {
+    "te_rod": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "hex bar",
+      "cross pin hole"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_rod.af\": 16.0, \"te_rod.cross_pin_d\": 3.0, \"te_rod.cross_pin_z\": 19.91, \"te_rod.length\": 81.24, \"te_rod.top_z\": 31.91}",
+     "params_sha": "4162ae7ddb84d0e29e977417b11a4eef65c64b1cc1433fb4e5e9f4df660c28d5",
+     "teeth": {},
+     "hole_d": [
+      3.0
+     ],
+     "com": [
+      -5.081539772145379e-17,
+      -3.048923863287227e-16,
+      -8.890849435917678
+     ],
+     "bbox": [
+      -8.000000000000002,
+      -9.237604307034012,
+      -49.33,
+      8.0,
+      9.237604307034012,
+      31.909999999999997
+     ]
+    }
+   },
+   "mtime": 1796896144.0170832
+  },
+  "te_stub_shaft": {
+   "exists": true,
+   "instances": {
+    "te_stub_shaft_drill_90": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Shaft",
+      "Cross pin hole"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      3.0
+     ],
+     "com": [
+      -2.806365635037495e-08,
+      184.36518989613506,
+      -32.00000190899165
+     ],
+     "bbox": [
+      -6.00000000000009,
+      137.72000000000014,
+      -38.000000000000284,
+      6.003225180764234,
+      230.83000000000038,
+      -26.000000000000007
+     ]
+    },
+    "te_stub_shaft_iris_90": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Shaft",
+      "Cross pin hole"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      3.0
+     ],
+     "com": [
+      -2.806151547975869e-08,
+      184.36518989608817,
+      59.90999809100851
+     ],
+     "bbox": [
+      -6.000000000000059,
+      137.72000000000008,
+      53.9099999999998,
+      6.003225180764207,
+      230.83000000000033,
+      65.91000000000008
+     ]
+    },
+    "te_stub_shaft_drill_210": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Shaft",
+      "Cross pin hole"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      3.0
+     ],
+     "com": [
+      -159.66493800956326,
+      -92.18259497237138,
+      -32.00000190899165
+     ],
+     "bbox": [
+      -202.90464395556228,
+      -120.61115242270688,
+      -38.000000000000284,
+      -116.26901860919301,
+      -63.66384757729341,
+      -26.000000000000007
+     ]
+    },
+    "te_stub_shaft_iris_210": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Shaft",
+      "Cross pin hole"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      3.0
+     ],
+     "com": [
+      -159.6649380095237,
+      -92.18259497234604,
+      59.9099980910085
+     ],
+     "bbox": [
+      -202.90464395556225,
+      -120.61115242270682,
+      53.9099999999998,
+      -116.26901860919298,
+      -63.66384757729338,
+      65.91000000000008
+     ]
+    },
+    "te_stub_shaft_drill_330": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Shaft",
+      "Cross pin hole"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      3.0
+     ],
+     "com": [
+      159.6649380376268,
+      -92.18259492376377,
+      -32.00000190899163
+     ],
+     "bbox": [
+      116.26901860919293,
+      -120.61115242270687,
+      -38.000000000000256,
+      202.90464395556222,
+      -63.663847577293495,
+      -26.0
+     ]
+    },
+    "te_stub_shaft_iris_330": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Shaft",
+      "Cross pin hole"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      3.0
+     ],
+     "com": [
+      159.66493803758513,
+      -92.18259492374222,
+      59.9099980910085
+     ],
+     "bbox": [
+      116.26901860919287,
+      -120.61115242270687,
+      53.9099999999998,
+      202.90464395556214,
+      -63.663847577293495,
+      65.91000000000005
+     ]
+    }
+   },
+   "mtime": 1796896514.3853774
+  },
+  "te_sun_bushing_upper": {
+   "exists": true,
+   "instances": {
+    "te_sun_bushing_upper": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "bushing"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_sun.bushing_upper\": [25.0, 30.0, 7.0], \"te_sun.clear_z_top\": -19.2}",
+     "params_sha": "30ea3a5710e999d71274be3dbdd4384a2011b35d68ac2ba10ecb8add0a1e343c",
+     "teeth": {},
+     "hole_d": [
+      25.0
+     ],
+     "com": [
+      -3.3085846286411612e-15,
+      -5.981939330603703e-16,
+      -22.699999999999996
+     ],
+     "bbox": [
+      -15.0,
+      -15.0,
+      -26.2,
+      15.0,
+      15.0,
+      -19.2
+     ]
+    }
+   },
+   "mtime": 1796896724.418319
+  },
+  "te_support_box": {
+   "exists": true,
+   "instances": {
+    "te_support_box_90": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Base pad",
+      "Side walls",
+      "Bulkhead",
+      "Motor mount n23",
+      "Motor mount n17",
+      "Bushing tubes",
+      "Stub ribs",
+      "Tube bores",
+      "Pilot bore n23",
+      "N23 bolt pattern",
+      "Pilot bore n17",
+      "N17 bolt pattern",
+      "Coupling windows",
+      "Bolt holes",
+      "Nut pockets"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      3.4,
+      5.5,
+      6.6,
+      16.0,
+      22.0,
+      38.1
+     ],
+     "com": [
+      -4.4132189151687666e-14,
+      212.21508774400553,
+      -4.7680328658590625
+     ],
+     "bbox": [
+      -36.000000000000064,
+      178.83,
+      -76.00000000000001,
+      35.999999999999964,
+      262.00000000000006,
+      84.06000000000002
+     ]
+    },
+    "te_support_box_210": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Base pad",
+      "Side walls",
+      "Bulkhead",
+      "Motor mount n23",
+      "Motor mount n17",
+      "Bushing tubes",
+      "Stub ribs",
+      "Tube bores",
+      "Pilot bore n23",
+      "N23 bolt pattern",
+      "Pilot bore n17",
+      "N17 bolt pattern",
+      "Coupling windows",
+      "Bolt holes",
+      "Nut pockets"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      3.4,
+      5.5,
+      6.6,
+      16.0,
+      22.0,
+      38.1
+     ],
+     "com": [
+      -183.78365705265216,
+      -106.10754387200265,
+      -4.768032865859065
+     ],
+     "bbox": [
+      -244.89865579152297,
+      -162.17691453623985,
+      -76.00000000000001,
+      -136.8713229587712,
+      -58.23808546376024,
+      84.06000000000002
+     ]
+    },
+    "te_support_box_330": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "Base pad",
+      "Side walls",
+      "Bulkhead",
+      "Motor mount n23",
+      "Motor mount n17",
+      "Bushing tubes",
+      "Stub ribs",
+      "Tube bores",
+      "Pilot bore n23",
+      "N23 bolt pattern",
+      "Pilot bore n17",
+      "N17 bolt pattern",
+      "Coupling windows",
+      "Bolt holes",
+      "Nut pockets"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "teeth": {},
+     "hole_d": [
+      3.4,
+      5.5,
+      6.6,
+      16.0,
+      22.0,
+      38.1
+     ],
+     "com": [
+      183.78365705265216,
+      -106.10754387200284,
+      -4.768032865859064
+     ],
+     "bbox": [
+      136.8713229587711,
+      -162.1769145362399,
+      -76.0,
+      244.89865579152288,
+      -58.23808546376031,
+      84.06
+     ]
+    }
+   },
+   "mtime": 1796896551.678632
+  },
+  "te_thrust_washer": {
+   "exists": true,
+   "instances": {
+    "te_thrust_washer_out_lo_a": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "teeth": {},
+     "hole_d": [
+      20.0
+     ],
+     "com": [
+      51.96152422706632,
+      29.999999999999996,
+      -101.80000000000001
+     ],
+     "bbox": [
+      31.96152422706632,
+      9.999999999999996,
+      -102.3,
+      71.96152422706632,
+      50.0,
+      -101.3
+     ]
+    },
+    "te_thrust_washer_out_lo_b": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "teeth": {},
+     "hole_d": [
+      20.0
+     ],
+     "com": [
+      -51.96152422706632,
+      29.999999999999996,
+      -101.80000000000001
+     ],
+     "bbox": [
+      -71.96152422706632,
+      9.999999999999996,
+      -102.3,
+      -31.96152422706632,
+      50.0,
+      -101.3
+     ]
+    },
+    "te_thrust_washer_out_lo_c": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "teeth": {},
+     "hole_d": [
+      20.0
+     ],
+     "com": [
+      -1.3895011550061015e-14,
+      -60.0,
+      -101.8
+     ],
+     "bbox": [
+      -20.00000000000001,
+      -80.0,
+      -102.3,
+      19.99999999999999,
+      -40.0,
+      -101.3
+     ]
+    },
+    "te_thrust_washer_out_hi_a": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "teeth": {},
+     "hole_d": [
+      20.0
+     ],
+     "com": [
+      51.96152422706632,
+      29.999999999999996,
+      -71.80000000000001
+     ],
+     "bbox": [
+      37.96152422706632,
+      15.999999999999996,
+      -72.3,
+      65.96152422706632,
+      44.0,
+      -71.3
+     ]
+    },
+    "te_thrust_washer_out_hi_b": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "teeth": {},
+     "hole_d": [
+      20.0
+     ],
+     "com": [
+      -51.96152422706631,
+      29.999999999999996,
+      -71.80000000000001
+     ],
+     "bbox": [
+      -65.96152422706632,
+      15.999999999999996,
+      -72.3,
+      -37.96152422706632,
+      44.0,
+      -71.3
+     ]
+    },
+    "te_thrust_washer_out_hi_c": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "teeth": {},
+     "hole_d": [
+      20.0
+     ],
+     "com": [
+      -9.492181484343223e-15,
+      -60.0,
+      -71.80000000000001
+     ],
+     "bbox": [
+      -14.00000000000001,
+      -74.0,
+      -72.3,
+      13.99999999999999,
+      -46.0,
+      -71.3
+     ]
+    },
+    "te_thrust_washer_in_hi_a": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "teeth": {},
+     "hole_d": [
+      16.0
+     ],
+     "com": [
+      1.865632303895675e-15,
+      80.0,
+      -26.699999999999996
+     ],
+     "bbox": [
+      -14.999999999999995,
+      65.0,
+      -27.2,
+      15.000000000000005,
+      95.0,
+      -26.2
+     ]
+    },
+    "te_thrust_washer_in_hi_b": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "teeth": {},
+     "hole_d": [
+      16.0
+     ],
+     "com": [
+      -76.08452130361228,
+      24.7213595499958,
+      -26.699999999999992
+     ],
+     "bbox": [
+      -91.08452130361228,
+      9.7213595499958,
+      -27.2,
+      -61.08452130361228,
+      39.721359549995796,
+      -26.2
+     ]
+    },
+    "te_thrust_washer_in_hi_c": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "teeth": {},
+     "hole_d": [
+      16.0
+     ],
+     "com": [
+      -47.02282018339786,
+      -64.72135954999578,
+      -26.699999999999996
+     ],
+     "bbox": [
+      -62.02282018339786,
+      -79.72135954999578,
+      -27.2,
+      -32.02282018339786,
+      -49.72135954999578,
+      -26.2
+     ]
+    },
+    "te_thrust_washer_in_hi_d": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "teeth": {},
+     "hole_d": [
+      16.0
+     ],
+     "com": [
+      47.022820183397826,
+      -64.72135954999581,
+      -26.699999999999992
+     ],
+     "bbox": [
+      32.02282018339783,
+      -79.72135954999581,
+      -27.2,
+      62.02282018339783,
+      -49.72135954999581,
+      -26.2
+     ]
+    },
+    "te_thrust_washer_in_hi_e": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "teeth": {},
+     "hole_d": [
+      16.0
+     ],
+     "com": [
+      76.08452130361228,
+      24.721359549995793,
+      -26.699999999999996
+     ],
+     "bbox": [
+      61.08452130361228,
+      9.721359549995793,
+      -27.2,
+      91.08452130361228,
+      39.721359549995796,
+      -26.2
+     ]
+    },
+    "te_thrust_washer_in_lo_a": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "teeth": {},
+     "hole_d": [
+      16.0
+     ],
+     "com": [
+      1.4875686224609747e-15,
+      80.0,
+      -56.69999999999999
+     ],
+     "bbox": [
+      -10.999999999999995,
+      69.0,
+      -57.2,
+      11.000000000000005,
+      91.0,
+      -56.2
+     ]
+    },
+    "te_thrust_washer_in_lo_b": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "teeth": {},
+     "hole_d": [
+      16.0
+     ],
+     "com": [
+      -76.08452130361228,
+      24.7213595499958,
+      -56.699999999999996
+     ],
+     "bbox": [
+      -87.08452130361228,
+      13.7213595499958,
+      -57.2,
+      -65.08452130361228,
+      35.721359549995796,
+      -56.2
+     ]
+    },
+    "te_thrust_washer_in_lo_c": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "teeth": {},
+     "hole_d": [
+      16.0
+     ],
+     "com": [
+      -47.02282018339786,
+      -64.72135954999578,
+      -56.7
+     ],
+     "bbox": [
+      -58.02282018339786,
+      -75.72135954999578,
+      -57.2,
+      -36.02282018339786,
+      -53.72135954999578,
+      -56.2
+     ]
+    },
+    "te_thrust_washer_in_lo_d": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "teeth": {},
+     "hole_d": [
+      16.0
+     ],
+     "com": [
+      47.02282018339783,
+      -64.72135954999581,
+      -56.699999999999996
+     ],
+     "bbox": [
+      36.02282018339783,
+      -75.72135954999581,
+      -57.2,
+      58.02282018339783,
+      -53.72135954999581,
+      -56.2
+     ]
+    },
+    "te_thrust_washer_in_lo_e": {
+     "type": "PartDesign::Body",
+     "feature_labels": [
+      "washer"
+     ],
+     "n_boolean": 0,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_out_d\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0]}",
+     "params_sha": "6eebf0d51469f15218a768004b2e33c2f0caf554a8eb4ac3cead320be1de550a",
+     "teeth": {},
+     "hole_d": [
+      16.0
+     ],
+     "com": [
+      76.08452130361228,
+      24.721359549995793,
+      -56.699999999999996
+     ],
+     "bbox": [
+      65.08452130361228,
+      13.721359549995793,
+      -57.2,
+      87.08452130361228,
+      35.721359549995796,
+      -56.2
+     ]
+    }
+   },
+   "mtime": 1796896724.7170126
+  }
+ },
+ "assembly": {
+  "path": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\topend_assembly.FCStd",
+  "exists": false
+ },
+ "step": {
+  "path": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\topend_assembly.step",
+  "exists": false
+ },
+ "links": {},
+ "poses": {},
+ "internal": {
+  "pairs": 22578,
+  "common": {},
+  "over": []
+ },
+ "box_holes": {
+  "te_support_box_90": {
+   "90.0": [
+    [
+     238.00000000000006,
+     -24.99999999999994
+    ],
+    [
+     252.00000000000006,
+     -24.999999999999936
+    ],
+    [
+     238.00000000000006,
+     25.000000000000075
+    ],
+    [
+     252.00000000000006,
+     25.000000000000078
+    ]
+   ],
+   "210.0": [],
+   "330.0": []
+  },
+  "te_support_box_210": {
+   "90.0": [],
+   "210.0": [
+    [
+     238.00000000000006,
+     -25.0
+    ],
+    [
+     252.00000000000006,
+     -25.0
+    ],
+    [
+     238.00000000000009,
+     25.0
+    ],
+    [
+     252.00000000000006,
+     25.0
+    ]
+   ],
+   "330.0": []
+  },
+  "te_support_box_330": {
+   "90.0": [],
+   "210.0": [],
+   "330.0": [
+    [
+     238.0,
+     -25.0
+    ],
+    [
+     252.0,
+     -25.0
+    ],
+    [
+     237.99999999999997,
+     25.0
+    ],
+    [
+     252.0,
+     24.999999999999986
+    ]
+   ]
+  }
+ },
+ "ring_holes": {
+  "90.0": [
+   [
+    238.0,
+    25.0
+   ],
+   [
+    252.0,
+    25.0
+   ],
+   [
+    238.0,
+    -25.0
+   ],
+   [
+    252.0,
+    -25.0
+   ]
+  ],
+  "210.0": [
+   [
+    252.0,
+    25.000000000000014
+   ],
+   [
+    238.0,
+    25.0
+   ],
+   [
+    252.0,
+    -25.0
+   ],
+   [
+    238.00000000000003,
+    -25.0
+   ]
+  ],
+  "330.0": [
+   [
+    238.0,
+    -25.0
+   ],
+   [
+    252.0,
+    -25.0
+   ],
+   [
+    252.0,
+    24.999999999999986
+   ],
+   [
+    237.99999999999997,
+    25.0
+   ]
+  ]
+ },
+ "ring_mtime": 1796880780.1657703,
+ "tooth_surface": {
+  "bevel_drill": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_drill_flange not built"
+  },
+  "pinion_drill_090": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_pinion_drill_090 not built"
+  },
+  "pinion_drill_210": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_pinion_drill_210 not built"
+  },
+  "pinion_drill_330": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_pinion_drill_330 not built"
+  },
+  "bevel_iris": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_iris_bevel not built"
+  },
+  "pinion_iris_090": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_pinion_iris_090 not built"
+  },
+  "pinion_iris_210": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_pinion_iris_210 not built"
+  },
+  "pinion_iris_330": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_pinion_iris_330 not built"
+  },
+  "psru_out_planet_030": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_out_030 not built"
+  },
+  "psru_out_planet_150": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_out_150 not built"
+  },
+  "psru_out_planet_270": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_out_270 not built"
+  },
+  "psru_sun_out": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_sun_shaft not built"
+  },
+  "psru_ring_out": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_ring_out not built"
+  },
+  "psru_in_planet_090": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_090 not built"
+  },
+  "psru_in_planet_162": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_162 not built"
+  },
+  "psru_in_planet_234": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_234 not built"
+  },
+  "psru_in_planet_306": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_306 not built"
+  },
+  "psru_in_planet_018": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_planet_in_018 not built"
+  },
+  "psru_sun_in": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_sun_shaft not built"
+  },
+  "psru_ring_in": {
+   "n": 0,
+   "max_dist": null,
+   "error": "instance te_ring_in not built"
+  }
+ },
+ "pinion_axes": [],
+ "bevel_face": {},
+ "gear_pairs": [],
+ "psru": {
+  "in": {
+   "planet_centres": [],
+   "ring_axis": null,
+   "sun_axis": null
+  },
+  "out": {
+   "planet_centres": [],
+   "ring_axis": null,
+   "sun_axis": null
+  }
+ },
+ "race": {
+  "centres": [
+   [
+    151.0,
+    -8.209853754452191e-17,
+    13.480256
+   ],
+   [
+    150.4560207699215,
+    12.805694595801889,
+    13.480256
+   ],
+   [
+    148.82800246250397,
+    25.51912386859921,
+    13.480256
+   ],
+   [
+    146.12767498695834,
+    38.0486872691539,
+    13.480256
+   ],
+   [
+    142.3744942646237,
+    50.304109006050695,
+    13.480256
+   ],
+   [
+    137.5955020486085,
+    62.19708848484288,
+    13.480256
+   ],
+   [
+    131.8251310873394,
+    73.64193651585882,
+    13.480256
+   ],
+   [
+    125.10495703582016,
+    84.5561927067769,
+    13.480256
+   ],
+   [
+    117.48339890208437,
+    94.86121959164198,
+    13.480256
+   ],
+   [
+    109.0153701871332,
+    104.48276921560947,
+    13.480256
+   ],
+   [
+    99.7618832319023,
+    113.35151809316137,
+    13.480256
+   ],
+   [
+    89.78960962194728,
+    121.40356668540804,
+    13.480256
+   ],
+   [
+    79.17039981714198,
+    128.58089979773,
+    13.480256
+   ],
+   [
+    67.98076546746867,
+    134.83180458058484,
+    13.480256
+   ],
+   [
+    56.3013281448266,
+    140.1112431217729,
+    13.480256
+   ],
+   [
+    44.216238462759115,
+    144.3811769456269,
+    13.480256
+   ],
+   [
+    31.81256976935469,
+    147.6108410811006,
+    13.480256
+   ],
+   [
+    19.179690781778675,
+    149.77696572409042,
+    13.480256
+   ],
+   [
+    6.408621682618418,
+    150.8639438969069,
+    13.480256
+   ],
+   [
+    -6.408621682618399,
+    150.8639438969069,
+    13.480256
+   ],
+   [
+    -19.17969078177866,
+    149.77696572409042,
+    13.480256
+   ],
+   [
+    -31.812569769354667,
+    147.61084108110063,
+    13.480256
+   ],
+   [
+    -44.21623846275913,
+    144.3811769456269,
+    13.480256
+   ],
+   [
+    -56.301328144826584,
+    140.1112431217729,
+    13.480256
+   ],
+   [
+    -67.98076546746869,
+    134.83180458058484,
+    13.480256
+   ],
+   [
+    -79.17039981714201,
+    128.58089979772998,
+    13.480256
+   ],
+   [
+    -89.78960962194729,
+    121.40356668540802,
+    13.480256
+   ],
+   [
+    -99.76188323190232,
+    113.35151809316136,
+    13.480256
+   ],
+   [
+    -109.01537018713319,
+    104.48276921560948,
+    13.480256
+   ],
+   [
+    -117.48339890208439,
+    94.86121959164197,
+    13.480256
+   ],
+   [
+    -125.10495703582015,
+    84.55619270677691,
+    13.480256
+   ],
+   [
+    -131.8251310873394,
+    73.6419365158588,
+    13.480256
+   ],
+   [
+    -137.59550204860847,
+    62.197088484842915,
+    13.480256
+   ],
+   [
+    -142.3744942646237,
+    50.304109006050695,
+    13.480256
+   ],
+   [
+    -146.12767498695834,
+    38.04868726915388,
+    13.480256
+   ],
+   [
+    -148.82800246250397,
+    25.51912386859922,
+    13.480256
+   ],
+   [
+    -150.4560207699215,
+    12.805694595801935,
+    13.480256
+   ],
+   [
+    -151.0,
+    1.841790146245548e-14,
+    13.480256
+   ],
+   [
+    -150.4560207699215,
+    -12.8056945958019,
+    13.480256
+   ],
+   [
+    -148.82800246250397,
+    -25.519123868599248,
+    13.480256
+   ],
+   [
+    -146.12767498695834,
+    -38.04868726915384,
+    13.480256
+   ],
+   [
+    -142.3744942646237,
+    -50.30410900605066,
+    13.480256
+   ],
+   [
+    -137.5955020486085,
+    -62.19708848484288,
+    13.480256
+   ],
+   [
+    -131.8251310873394,
+    -73.64193651585883,
+    13.480256
+   ],
+   [
+    -125.10495703582014,
+    -84.55619270677694,
+    13.480256
+   ],
+   [
+    -117.4833989020844,
+    -94.86121959164196,
+    13.480256
+   ],
+   [
+    -109.01537018713321,
+    -104.48276921560947,
+    13.480256
+   ],
+   [
+    -99.7618832319023,
+    -113.35151809316137,
+    13.480256
+   ],
+   [
+    -89.78960962194726,
+    -121.40356668540804,
+    13.480256
+   ],
+   [
+    -79.17039981714193,
+    -128.58089979773004,
+    13.480256
+   ],
+   [
+    -67.98076546746859,
+    -134.83180458058487,
+    13.480256
+   ],
+   [
+    -56.30132814482662,
+    -140.1112431217729,
+    13.480256
+   ],
+   [
+    -44.2162384627591,
+    -144.3811769456269,
+    13.480256
+   ],
+   [
+    -31.81256976935477,
+    -147.6108410811006,
+    13.480256
+   ],
+   [
+    -19.17969078177863,
+    -149.77696572409042,
+    13.480256
+   ],
+   [
+    -6.408621682618436,
+    -150.8639438969069,
+    13.480256
+   ],
+   [
+    6.4086216826183815,
+    -150.8639438969069,
+    13.480256
+   ],
+   [
+    19.179690781778707,
+    -149.7769657240904,
+    13.480256
+   ],
+   [
+    31.81256976935472,
+    -147.6108410811006,
+    13.480256
+   ],
+   [
+    44.21623846275905,
+    -144.38117694562692,
+    13.480256
+   ],
+   [
+    56.30132814482657,
+    -140.11124312177293,
+    13.480256
+   ],
+   [
+    67.98076546746867,
+    -134.83180458058484,
+    13.480256
+   ],
+   [
+    79.170399817142,
+    -128.58089979772998,
+    13.480256
+   ],
+   [
+    89.78960962194732,
+    -121.40356668540798,
+    13.480256
+   ],
+   [
+    99.76188323190226,
+    -113.3515180931614,
+    13.480256
+   ],
+   [
+    109.01537018713317,
+    -104.4827692156095,
+    13.480256
+   ],
+   [
+    117.48339890208437,
+    -94.86121959164198,
+    13.480256
+   ],
+   [
+    125.1049570358201,
+    -84.556192706777,
+    13.480256
+   ],
+   [
+    131.82513108733946,
+    -73.64193651585876,
+    13.480256
+   ],
+   [
+    137.59550204860847,
+    -62.197088484842936,
+    13.480256
+   ],
+   [
+    142.3744942646237,
+    -50.30410900605071,
+    13.480256
+   ],
+   [
+    146.12767498695834,
+    -38.048687269153895,
+    13.480256
+   ],
+   [
+    148.82800246250397,
+    -25.5191238685993,
+    13.480256
+   ],
+   [
+    150.4560207699215,
+    -12.80569459580182,
+    13.480256
+   ]
+  ],
+  "to_flank": [
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ]
+  ]
+ },
+ "stack": {
+  "te_backcap_cup": [
+   -128.50000000000003,
+   4.8481709430404e-14
+  ],
+  "te_backcap_plate": [
+   -128.5,
+   -116.49999999999996
+  ],
+  "te_ring_spacer_lower": [
+   -116.5,
+   -88.29999999999997
+  ],
+  "te_ring_spacer_mid": [
+   -72.3,
+   -56.19999999999997
+  ]
+ },
+ "rod": {
+  "z": [
+   -49.33,
+   31.909999999999997
+  ],
+  "length": 81.24,
+  "af": 16.0,
+  "sun_hex": null,
+  "hub_hex": {
+   "af": 16.0,
+   "z": [
+    15.91,
+    31.910000000000004
+   ],
+   "n_faces": 6
+  },
+  "seat": null,
+  "sun_seated_from": "te_sun_shaft built on its seat (z_F)"
+ }
+}

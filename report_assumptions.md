@@ -1,6 +1,6 @@
 ## Report assumptions list
 
-Counts: DECLARED 141, ASSUMED 398, VERIFIED 39, DERIVED 207, total 785
+Counts: DECLARED 141, ASSUMED 396, VERIFIED 39, DERIVED 209, total 785
 
 | Key | Label | Source |
 |---|---|---|
@@ -504,8 +504,6 @@ Counts: DECLARED 141, ASSUMED 398, VERIFIED 39, DERIVED 207, total 785
 | `ring.bracket_bolt_hole` | ASSUMED | M5 clearance, ISO 273 medium; ring and stabilizer holes for the printed bracket feet (work order 1.4, Correction 6.0.4) [Step 8.6 write-back, Design Note 61] |
 | `ring.bracket_insert_hole` | ASSUMED | M5 heat-set insert bore in the printed bracket feet, supplier sheet at 8.7 purchasing (work order 6.4) [Step 8.6 write-back, Design Note 61] |
 | `ring.material_grade` | ASSUMED | key named material_grade (a key named material is a printer key to common.validate_params); Designer M-3 (work order 6.4); flat plate 12, profile-cut [Step 8.6 write-back, Design Note 61] |
-| `ring.support_box_holes` | ASSUMED | plan points per lobe in the lobe frame (radius from the jig axis, tangential offset from the lobe radial): 4 x M6 clearance for the drive support box flange; working values pending the drive-top-end step (Design Note 60 D2: fixed before the ring is cut) [Step 8.6 write-back, Design Note 61] |
-| `ring.support_box_hole_d` | ASSUMED | M6 clearance ISO 273 medium; working value pending the drive-top-end step (Design Note 60 D2) [Step 8.6 write-back, Design Note 61] |
 | `ring.nut_screw_pcd` | DECLARED | jackscrew.nut_flange_holes PCD 38 (Dold EBFM14x3); 3 of the 6 holes: inboard radial and +-60 from the outboard radial [Step 8.6 write-back, Design Note 61] |
 | `ring.nut_screw_thread_d` | ASSUMED | ISO 7379 shoulder screw d 5 x M4 in the D6 flange holes (float 0.5 radial = ring.nut_float); ligament to the pass hole 19.0 - 14.5 - 2.0 = 2.5 (Designer FIX 3, O3) [Step 8.6 write-back, Design Note 61] |
 | `ring.thickness` | ASSUMED | plate thickness; no source [Step 8.6.4: moved from the frozen overlay docs/sketches/proposed_params.yaml, checked against the 12.4 layout] |

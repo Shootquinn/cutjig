@@ -1,0 +1,50 @@
+{
+ "module": "build_parts/pd_te_sun_bushing_upper.py",
+ "part": "te_sun_bushing_upper",
+ "make": "bought",
+ "material": "sintered bronze",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "bushing"
+ ],
+ "mass_kg": 0.0106,
+ "volume_mm3": 1511.891,
+ "bbox": [
+  -15.0,
+  -15.0,
+  -26.2,
+  15.0,
+  15.0,
+  -19.2
+ ],
+ "density_g_cm3": 7.0,
+ "step": "output/topend/te_sun_bushing_upper.step",
+ "record": {
+  "id": 25.0,
+  "od": 30.0,
+  "l": 7.0,
+  "z": [
+   -26.2,
+   -19.2
+  ]
+ },
+ "instances": [
+  {
+   "id": "te_sun_bushing_upper",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1511.891,
+   "bbox": [
+    -15.0,
+    -15.0,
+    -26.2,
+    15.0,
+    15.0,
+    -19.2
+   ]
+  }
+ ],
+ "purchase": "plain sintered bronze bushing 25 x 30 x 7 (ISO 2795 form C 25 x 30 x 10 cut to 7 if 7 is not stocked)"
+}

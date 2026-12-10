@@ -70,7 +70,7 @@ STATUS = ("MEASURED", "DERIVED", "DECLARED", "ASSUMED")
 TE_PROXIES = ("te_motor_envelope", "te_fastener_heads")
 PARTS = ("te_drill_flange", "te_iris_bevel", "te_iris_flange", "te_race_ball", "te_pinion_drill", "te_pinion_iris", "te_stub_shaft", "te_bushing", "te_jaw_coupling",
          "te_support_box", "te_backcap_cup", "te_backcap_plate", "te_ring_spacer_lower", "te_ring_spacer_mid", "te_planet_in", "te_planet_out", "te_ring_in", "te_ring_out",
-         "te_spider_in", "te_spider_out", "te_carrier_out_top", "te_sun_shaft", "te_planet_pin_in", "te_planet_pin_out", "te_rod", "te_sun_bushing_lower",
+         "te_spider_in", "te_spider_out", "te_carrier_out_top", "te_sun_shaft", "te_planet_pin_in", "te_planet_pin_out", "te_rod",
          "te_sun_bushing_upper", "te_thrust_washer", "te_ptfe_washer", "te_retainer_in", "te_dowel_barrel", "te_dowel_ring_pin", "te_dowel_iris_flange", "te_cross_pin",
          "te_motor_envelope", "te_fastener_heads")
 F11_KEYS = ("te_bevel.blank_drill", "te_bevel.blank_iris", "te_pinion.section", "te_race.lower_apex_z", "te_race.upper_apex_z", "te_race.ball_d", "te_race.n_balls",
@@ -1567,7 +1567,8 @@ def te_b11(sources, slices, p):
     """sources {name: python source}; slices {instance: (ParamsSlice json text or None, ParamsSha256 or None)}."""
     if not sources:
         return miss("TE-B11", "build_parts/pd_te_*.py and build_parts/te_assemble.py", 5)
-    errs = [f"TE-B11 {n}: {e}" for n, s in sources.items() for e in FA.f14(s)]
+    proxy_src = {f"pd_{x}.py" for x in TE_PROXIES}   # a Part::Feature proxy has no Body to preflight (amendment 12.6.4 A-B2-3)
+    errs = [f"TE-B11 {n}: {e}" for n, s in sources.items() if n not in proxy_src for e in FA.f14(s)]
     if "te_assemble.py" not in sources:
         errs.append("TE-B11 build_parts/te_assemble.py MISSING (12.6.6)")
     if not slices:
@@ -1588,7 +1589,7 @@ def b11_inputs():
     if srcs and (ROOT / "build_parts" / "te_assemble.py").is_file():
         srcs["te_assemble.py"] = (ROOT / "build_parts" / "te_assemble.py").read_text(encoding="utf-8")
     tp = tprobe() or {"parts": {}}
-    sl = {iid: (ie.get("params_slice"), ie.get("params_sha")) for e in tp["parts"].values() for iid, ie in e.get("instances", {}).items()}
+    sl = {iid: (ie.get("params_slice"), ie.get("params_sha")) for pid, e in tp["parts"].items() if pid not in TE_PROXIES for iid, ie in e.get("instances", {}).items()}
     return srcs, sl
 
 
@@ -1633,6 +1634,8 @@ def test_ctrl_TE_B11_call_after_newdocument_and_slice_edit_fire():
     ok = {"te_rod_0": (sl, hashlib.sha256(sl.encode()).hexdigest())}
     assert te_b11({"pd_te_rod.py": good, "te_assemble.py": good}, ok, p) == []
     fires(te_b11({"pd_te_rod.py": bad, "te_assemble.py": good}, ok, p), "after the first document creation")
+    assert te_b11({"pd_te_rod.py": good, "pd_te_fastener_heads.py": bad, "te_assemble.py": good}, ok, p) == []   # proxy source skipped (A-B2-3)
+    fires(te_b11({"pd_te_rod.py": good, "pd_te_support_box.py": bad, "te_assemble.py": good}, ok, p), "pd_te_support_box.py")
     q = copy.deepcopy(p)
     q["te_rod"]["length"]["value"] = 81.0
     fires(te_b11({"pd_te_rod.py": good, "te_assemble.py": good}, ok, q), "params slice key te_rod.length stored 81.24, now 81.0")
@@ -1681,10 +1684,18 @@ def te_a2(tp, p, rr):
     if e:
         return e
     want = join_dz(p, rr)
-    z = (tp.get("join") or {}).get("base_z_start")
-    if z is None:
+    links = {k: v for k, v in (tp.get("links") or {}).items() if "start" in (v.get("placement") or {})}
+    if not links:
         return ["TE-A2 join base z not probed"]
-    return [] if abs(z - want) <= 0.01 else [f"TE-A2 link base z at start {z:.3f} vs drill_ring z min - te_join.ring_underside_zF {want:.3f}"]
+    errs = []
+    for iid, lk in links.items():   # base = link z at start - source Body z (amendment 12.6.4 P3)
+        if lk.get("source_z") is None:
+            errs.append(f"TE-A2 {iid}: source Body z not probed")
+            continue
+        z = lk["placement"]["start"][2][3] - lk["source_z"]
+        if abs(z - want) > 0.01:
+            errs.append(f"TE-A2 {iid}: link base z at start {z:.3f} vs drill_ring z min - te_join.ring_underside_zF {want:.3f}")
+    return errs
 
 
 def te_a3(tp, want):
@@ -1908,6 +1919,9 @@ def need_cl(tid, cl):
     return miss(tid, "results/topend/clash.json (probe_topend_clash.py)", 6) if cl is None else []
 
 
+Z_AXIS = [[0.0, 0.0, 0.0], [0.0, 0.0, 1.0]]
+
+
 def te_k1(cl, sean_recs, te_recs):
     e = need_cl("TE-K1", cl)
     if e:
@@ -1926,16 +1940,30 @@ def te_k1(cl, sean_recs, te_recs):
                 errs.append(f"TE-K1 te instance {i['id']} ({pid}) not swept")
             elif t["envelope"] != bool(r.get("rotates")):
                 errs.append(f"TE-K1 {i['id']}: envelope flag {t['envelope']} on rotates {r.get('rotates')}")
+            elif r.get("rotates"):   # spin axis: record rotates_axis [point, dir], z_F axis when absent (amendment 12.6.4 P4)
+                ax = r.get("rotates_axis") or Z_AXIS
+                got = t.get("envelope_axis") or Z_AXIS
+                if any(abs(a - b) > 1e-6 for a, b in zip(ax[0] + ax[1], got[0] + got[1])):
+                    errs.append(f"TE-K1 {i['id']}: envelope axis {got} vs rotates_axis {ax}")
     if "prefilter" in cl or "prefilter_mm" in cl or any("prefilter" in pr for pr in cl["pairs"]):
         errs.append("TE-K1 distance prefilter field present")
     return errs
 
 
-def te_k2(cl, p, ns):
+FLOOR_TOL = 1e-6   # gap floors compare as least < floor - FLOOR_TOL (amendment 12.6.4 P2)
+
+
+def mounts_of(te_recs):
+    """{te instance id: set of Sean instance ids it bolts to}, from record field mounts_on (amendment 12.6.4 P1)."""
+    return {i["id"]: set(r.get("mounts_on") or ()) for r in (te_recs or {}).values() for i in r.get("instances", []) if r.get("mounts_on")}
+
+
+def te_k2(cl, p, ns, mounts=None):
     e = need_cl("TE-K2", cl)
     if e:
         return e
     gm, gmov = ns["G_MIN"], g(p, "te_join.min_gap_moving")
+    mounts = mounts or {}
     errs = []
     for r in cl["pairs"]:
         t = f"TE-K2 {r['te']} | {r['sean']} @ {r['pose']} ({r['class']})"
@@ -1944,9 +1972,12 @@ def te_k2(cl, p, ns):
             continue
         if r["common"] > 0.01:
             errs.append(f"{t}: common {r['common']:.3f} mm3 > 0.01")
-        if r["class"] == "fixed" and r["least"] < gm and not ns["named_exception"](r["sean"], r["te"], r["least"]):
+        mount = r["sean"] in mounts.get(r["te"], ())
+        if mount and r["class"] != "ring-borne":
+            errs.append(f"{t}: mounts_on names a {r['class']} part")
+        if r["class"] == "fixed" and r["least"] < gm - FLOOR_TOL and not ns["named_exception"](r["sean"], r["te"], r["least"]):
             errs.append(f"{t}: least gap {r['least']:.3f} < G_MIN {gm}")
-        if r["class"] == "ring-borne" and r["least"] < gmov:
+        if r["class"] == "ring-borne" and not mount and r["least"] < gmov - FLOOR_TOL:
             errs.append(f"{t}: least gap {r['least']:.3f} < te_join.min_gap_moving {gmov}")
     return errs
 
@@ -1963,7 +1994,7 @@ def te_k3(cl, ns, n_fixed=None):
         t = f"TE-K3 {r['te']} | {r['sean']}"
         if r["overlap_mm3"] > 0.01:
             errs.append(f"{t}: common {r['overlap_mm3']:.3f} mm3 at dz {r['overlap_dz']}")
-        if r["min"] < gm and not ns["named_exception"](r["sean"], r["te"], r["min"]):
+        if r["min"] < gm - FLOOR_TOL and not ns["named_exception"](r["sean"], r["te"], r["min"]):
             errs.append(f"{t}: least gap {r['min']:.3f} between poses (dz {r['dz_at_min']}) < G_MIN {gm}")
     return errs
 
@@ -2082,7 +2113,7 @@ def test_TE_K1_sweep_coverage():
 @te(6)
 def test_TE_K2_no_overlap_gap_floor_at_poses():
     cl = clash()
-    fail(need_cl("TE-K2", cl) or te_k2(cl, params(), sweep_ns()))
+    fail(need_cl("TE-K2", cl) or te_k2(cl, params(), sweep_ns(), mounts_of(records())))
 
 
 @te(6)
@@ -2116,7 +2147,7 @@ def syn_asm(p, n=2, dz=None, **kw):
         iid = f"te_rod_{k}"
         pl = {pose: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, dz + want[pose]], [0, 0, 0, 1]] for pose in POSES}
         bb = {pose: [0, 0, dz + want[pose], 10, 10, dz + want[pose] + 10] for pose in POSES}
-        tp["links"][iid] = {"type": "App::Link", "linked_type": "PartDesign::Body", "linked_label": iid, "link_transform": False, "placement": pl, "bbox": bb}
+        tp["links"][iid] = {"type": "App::Link", "linked_type": "PartDesign::Body", "linked_label": iid, "link_transform": False, "placement": pl, "bbox": bb, "source_z": 0.0}
     tp.update(kw)
     return tp
 
@@ -2136,9 +2167,19 @@ def test_ctrl_TE_A2_offset_and_ring_top_fire():
     p = syn_params()
     rr = ring_rec()
     assert te_a2(syn_asm(p), p, rr) == []
-    fires(te_a2(syn_asm(p, dz=join_dz(p) + 1.0), p, rr), "TE-A2 link base z")
+    fires(te_a2(syn_asm(p, dz=join_dz(p) + 1.0), p, rr), "link base z at start")
     top = rr["instances"][0]["bbox"][5] - g(p, "te_join.ring_underside_zF")
-    fires(te_a2(syn_asm(p, dz=top), p, rr), "TE-A2 link base z")
+    fires(te_a2(syn_asm(p, dz=top), p, rr), "link base z at start")
+    tp = syn_asm(p)                                                       # source Body at z 5: link z carries it, base unchanged (P3)
+    for lk in tp["links"].values():
+        lk["source_z"] = 5.0
+        for pose in POSES:
+            lk["placement"][pose][2][3] += 5.0
+    assert te_a2(tp, p, rr) == []
+    tp["links"]["te_rod_1"]["placement"]["start"][2][3] -= 5.0            # second link loses its source offset
+    fires(te_a2(tp, p, rr), "TE-A2 te_rod_1: link base z")
+    tp["links"]["te_rod_1"]["source_z"] = None
+    fires(te_a2(tp, p, rr), "te_rod_1: source Body z not probed")
 
 
 @inv(6)
@@ -2307,6 +2348,12 @@ def test_ctrl_TE_K1_dropped_prefiltered_and_plain_flange_fire():
     cl = syn_clash(p, ids, rotates={"te_drill_flange": True}, prefilter_mm=40.0)
     fires(te_k1(cl, sean_recs, te_recs), "distance prefilter field present")
     fires(te_k1(syn_clash(p, ids), sean_recs, te_recs), "te_drill_flange: envelope flag False on rotates True")
+    rad = [[0.0, 150.0, -60.0], [0.0, 1.0, 0.0]]                         # pinion spins on a radial axis (P4)
+    te_recs["te_drill_flange"]["rotates_axis"] = rad
+    cl = syn_clash(p, ids, rotates={"te_drill_flange": True})
+    fires(te_k1(cl, sean_recs, te_recs), "te_drill_flange: envelope axis")
+    cl["te_instances"][1]["envelope_axis"] = rad
+    assert te_k1(cl, sean_recs, te_recs) == []
 
 
 def k2_with(p, row):
@@ -2333,6 +2380,16 @@ def test_ctrl_TE_K2_plants_gaps_exception_and_zero(shape_ctrl):
     z = shape_ctrl["k2_zero"]
     assert z["common"] == 0.0
     assert te_k2(k2_with(p, dict(z, te="te_a", sean="tower", pose="start", **{"class": "fixed"})), p, ns) == []
+    # P2: a pair at the floor in float noise passes; 6.9 above fires
+    assert te_k2(k2_with(p, {"te": "te_a", "sean": "link_socket_210_top", "pose": "start", "class": "ring-borne", "common": 0.0, "least": 6.999999999999968}), p, ns) == []
+    # P1: box on its ring at contact passes; the same box 6.9 from link_socket fires; a mount pair with common 1 mm3 fires; mounts_on naming tower fires
+    m = mounts_of({"te_support_box": {"mounts_on": ["drill_ring"], "instances": [{"id": "te_a"}]}})
+    on = {"te": "te_a", "sean": "drill_ring", "pose": "start", "class": "ring-borne", "common": 0.0, "least": 0.0}
+    assert te_k2(k2_with(p, on), p, ns, m) == []
+    fires(te_k2(k2_with(p, on), p, ns), "least gap 0.000 < te_join.min_gap_moving 7.0")
+    fires(te_k2(k2_with(p, dict(on, sean="link_socket_210_top", least=6.9)), p, ns, m), "link_socket_210_top @ start (ring-borne): least gap 6.900")
+    fires(te_k2(k2_with(p, dict(on, common=1.0)), p, ns, m), "drill_ring @ start (ring-borne): common 1.000")
+    fires(te_k2(syn_clash(p), p, ns, mounts_of({"te_support_box": {"mounts_on": ["tower"], "instances": [{"id": "te_a"}]}})), "tower @ start (fixed): mounts_on names a fixed part")
 
 
 @inv(6)
@@ -2345,6 +2402,7 @@ def test_ctrl_TE_K3_box_on_path_and_9_from_path_fire(shape_ctrl):
     assert te_k3(syn_clash(p, between=[row(clear)]), ns) == []
     fires(te_k3(syn_clash(p, between=[row(on)]), ns), "te_a | tower: common")
     fires(te_k3(syn_clash(p, between=[row(nine)]), ns), "least gap 9.000 between poses")
+    assert te_k3(syn_clash(p, between=[dict(row(clear), min=ns["G_MIN"] - 1e-9)]), ns) == []   # P2 float noise at the floor
 
 
 @inv(6)

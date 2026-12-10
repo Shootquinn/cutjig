@@ -1,0 +1,66 @@
+{
+ "module": "build_parts/pd_te_ring_spacer_lower.py",
+ "part": "te_ring_spacer_lower",
+ "make": "print",
+ "material": "PETG",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "spacer ring"
+ ],
+ "mass_kg": 0.1678,
+ "volume_mm3": 132092.033,
+ "bbox": [
+  -110.0,
+  -110.0,
+  -116.5,
+  110.0,
+  110.0,
+  -88.3
+ ],
+ "density_g_cm3": 1.27,
+ "step": "output/topend/te_ring_spacer_lower.step",
+ "record": {
+  "profile_rz": [
+   [
+    103.0,
+    -116.5
+   ],
+   [
+    110.0,
+    -116.5
+   ],
+   [
+    110.0,
+    -88.3
+   ],
+   [
+    103.0,
+    -88.3
+   ]
+  ],
+  "seam_deg": 15.0,
+  "feature_counts": {
+   "spacer ring": 1
+  },
+  "print_orientation": "flat"
+ },
+ "instances": [
+  {
+   "id": "te_ring_spacer_lower",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 132092.033,
+   "bbox": [
+    -110.0,
+    -110.0,
+    -116.5,
+    110.0,
+    110.0,
+    -88.3
+   ]
+  }
+ ],
+ "print_round": true
+}

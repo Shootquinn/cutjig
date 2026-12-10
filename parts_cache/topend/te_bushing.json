@@ -1,0 +1,248 @@
+{
+ "module": "build_parts/pd_te_bushing.py",
+ "part": "te_bushing",
+ "make": "bought",
+ "material": "bronze",
+ "moves": true,
+ "rotates": false,
+ "frame": "z_F",
+ "features": [
+  "Flange",
+  "Sleeve"
+ ],
+ "mass_kg": 0.1356,
+ "mass_basis": "volume x 8.8 g/cm3 (ASSUMED)",
+ "volume_mm3": 15362.388,
+ "step": "output/topend/te_bushing.step",
+ "instances": [
+  {
+   "id": "te_bushing_drill_90_in",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1280.199,
+   "bbox": [
+    -11.0,
+    177.33,
+    -43.0,
+    11.0,
+    188.83,
+    -21.0
+   ],
+   "mass_kg": 0.0113,
+   "set": "drill",
+   "lobe_deg": 90.0,
+   "end": "in",
+   "centre_r": 183.83
+  },
+  {
+   "id": "te_bushing_drill_90_out",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1280.199,
+   "bbox": [
+    -11.0,
+    208.83,
+    -43.0,
+    11.0,
+    220.33,
+    -21.0
+   ],
+   "mass_kg": 0.0113,
+   "set": "drill",
+   "lobe_deg": 90.0,
+   "end": "out",
+   "centre_r": 213.83
+  },
+  {
+   "id": "te_bushing_iris_90_in",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1280.199,
+   "bbox": [
+    -11.0,
+    177.33,
+    48.91,
+    11.0,
+    188.83,
+    70.91
+   ],
+   "mass_kg": 0.0113,
+   "set": "iris",
+   "lobe_deg": 90.0,
+   "end": "in",
+   "centre_r": 183.83
+  },
+  {
+   "id": "te_bushing_iris_90_out",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1280.199,
+   "bbox": [
+    -11.0,
+    208.83,
+    48.91,
+    11.0,
+    220.33,
+    70.91
+   ],
+   "mass_kg": 0.0113,
+   "set": "iris",
+   "lobe_deg": 90.0,
+   "end": "out",
+   "centre_r": 213.83
+  },
+  {
+   "id": "te_bushing_drill_210_in",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1280.199,
+   "bbox": [
+    -167.532,
+    -101.343,
+    -43.0,
+    -148.072,
+    -79.139,
+    -21.0
+   ],
+   "mass_kg": 0.0113,
+   "set": "drill",
+   "lobe_deg": 210.0,
+   "end": "in",
+   "centre_r": 183.83
+  },
+  {
+   "id": "te_bushing_drill_210_out",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1280.199,
+   "bbox": [
+    -196.311,
+    -119.691,
+    -43.0,
+    -176.852,
+    -97.487,
+    -21.0
+   ],
+   "mass_kg": 0.0113,
+   "set": "drill",
+   "lobe_deg": 210.0,
+   "end": "out",
+   "centre_r": 213.83
+  },
+  {
+   "id": "te_bushing_iris_210_in",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1280.199,
+   "bbox": [
+    -167.532,
+    -101.343,
+    48.91,
+    -148.072,
+    -79.139,
+    70.91
+   ],
+   "mass_kg": 0.0113,
+   "set": "iris",
+   "lobe_deg": 210.0,
+   "end": "in",
+   "centre_r": 183.83
+  },
+  {
+   "id": "te_bushing_iris_210_out",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1280.199,
+   "bbox": [
+    -196.311,
+    -119.691,
+    48.91,
+    -176.852,
+    -97.487,
+    70.91
+   ],
+   "mass_kg": 0.0113,
+   "set": "iris",
+   "lobe_deg": 210.0,
+   "end": "out",
+   "centre_r": 213.83
+  },
+  {
+   "id": "te_bushing_drill_330_in",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1280.199,
+   "bbox": [
+    148.072,
+    -101.343,
+    -43.0,
+    167.532,
+    -79.139,
+    -21.0
+   ],
+   "mass_kg": 0.0113,
+   "set": "drill",
+   "lobe_deg": 330.0,
+   "end": "in",
+   "centre_r": 183.83
+  },
+  {
+   "id": "te_bushing_drill_330_out",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1280.199,
+   "bbox": [
+    176.852,
+    -119.691,
+    -43.0,
+    196.311,
+    -97.487,
+    -21.0
+   ],
+   "mass_kg": 0.0113,
+   "set": "drill",
+   "lobe_deg": 330.0,
+   "end": "out",
+   "centre_r": 213.83
+  },
+  {
+   "id": "te_bushing_iris_330_in",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1280.199,
+   "bbox": [
+    148.072,
+    -101.343,
+    48.91,
+    167.532,
+    -79.139,
+    70.91
+   ],
+   "mass_kg": 0.0113,
+   "set": "iris",
+   "lobe_deg": 330.0,
+   "end": "in",
+   "centre_r": 183.83
+  },
+  {
+   "id": "te_bushing_iris_330_out",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1280.199,
+   "bbox": [
+    176.852,
+    -119.691,
+    48.91,
+    196.311,
+    -97.487,
+    70.91
+   ],
+   "mass_kg": 0.0113,
+   "set": "iris",
+   "lobe_deg": 330.0,
+   "end": "out",
+   "centre_r": 213.83
+  }
+ ],
+ "purchase": "12 + 2 spares, flanged bronze 12 x 16 x 10, flange 22 x 1.5 (ASSUMED; listed for the 12.6.8 buy-list walk, not decided)"
+}

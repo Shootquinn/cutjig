@@ -3,15 +3,19 @@
 Read-only on every FCStd and STEP. Writes results/topend/clash.json (sentinel TOPEND_CLASH_OK; TOPEND_CLASH_MISSING with the missing inputs named).
 
 Pairs. Every top-end instance (parts_cache/topend/*.json, proxies included; `rotates: true` instances as their revolved envelope about z_F) against every
-instance of every parts_cache/step8/*.json record (proxies included) at the five poses. The top end is joined by pure translation
+instance of every parts_cache/step8/*.json record (proxies included) at the five poses; Sean's shapes are the world shapes of the App::Links of his
+output/step8/jig_assembly.FCStd at its saved start pose (8.75), pose dz from his probe of that assembly (build_parts/te_assemble.pose_table). The top end is joined by pure translation
 z_jig = drill_ring bbox z min - te_join.ring_underside_zF + z_F and rides with the drill ring (pose dz = step8col.POSE_DZ plus park_dz on park and top_stop);
 Sean instances move by the pose dz when their record says `moves: true` (class ring-borne), else stay (class fixed). A pair skips the boolean only when its
-bounding boxes are disjoint (common 0, least = box gap, a lower bound). There is no distance prefilter on the pair list and no named pair list.
+bounding boxes are disjoint (common 0, least = box gap, a lower bound); a skipped pair whose box gap is under the floor of its class (G_MIN fixed,
+te_join.min_gap_moving ring-borne) has its distance read exactly. There is no distance prefilter on the pair list and no named pair list.
 Between poses (TE-K3): top end against every fixed Sean instance, Sean's `sweep` (probe_step8_sweep.py, 8.6.5 Lipschitz rule) over dz from capture_end
 to top_stop. Box-bolt access (TE-K5): per fastener of the box-to-ring hole set (ring.support_box_holes plus every te_box.ring_holes_* key) on each lobe,
 at the start pose, with the top end and Sean solids in place: head_clear_radius_min, key_sector_deg_min, key_arm_reach_mm.
 Sean machinery: probe_step8_sweep.py runs its main() at import, so its symbols are loaded from its AST without the trailing main() call (sean_sweep_ns).
-Env: TOPEND_CLASH_OUT (output json), TOPEND_CACHE (top-end records and FCStds), TOPEND_NO_MAIN=1 (import the functions only; the controls builder sets it)."""
+Also written: findings (each with notes), named (Sean load cell group, foot saddle, anchor block top 1148.99 named explicitly), timing per pose.
+A crash writes TOPEND_CLASH_FAIL with the traceback to the output json.
+Env: TOPEND_CLASH_OUT (output json), TOPEND_CACHE (top-end records and FCStds), TOPEND_ASM_OUT (folder with topend_assembly.FCStd), TOPEND_NO_MAIN=1 (import the functions only; the controls builder sets it)."""
 import ast
 import json
 import math
@@ -26,6 +30,8 @@ OUT = pathlib.Path(os.environ.get("TOPEND_CLASH_OUT") or ROOT / "results" / "top
 TE_CACHE = pathlib.Path(os.environ.get("TOPEND_CACHE") or ROOT / "parts_cache" / "topend")
 SEAN_CACHE = ROOT / "parts_cache" / "step8"
 SEAN_STEP = ROOT / "output" / "step8"
+SEAN_ASM = SEAN_STEP / "jig_assembly.FCStd"
+ASM_DIR = pathlib.Path(os.environ.get("TOPEND_ASM_OUT") or ROOT / "output" / "topend")
 SWEEP_SRC = ROOT / "tests" / "probes" / "probe_step8_sweep.py"
 POSES = ("load", "start", "capture_end", "park", "top_stop")
 LOBES_DEG = (90.0, 210.0, 330.0)
@@ -231,8 +237,10 @@ def missing_inputs():
     miss = []
     if not TE_CACHE.is_dir() or not any(TE_CACHE.glob("*.json")):
         miss.append(f"{TE_CACHE} (12.6.4 builds)")
-    if not (ROOT / "output" / "topend" / "topend_assembly.FCStd").is_file():
-        miss.append("output/topend/topend_assembly.FCStd (12.6.6)")
+    if not (ASM_DIR / "topend_assembly.FCStd").is_file():
+        miss.append(f"{ASM_DIR / 'topend_assembly.FCStd'} (12.6.6)")
+    if not SEAN_ASM.is_file():
+        miss.append(f"{SEAN_ASM} (Sean 8.75)")
     try:
         common, p = params()
         if "te_join" not in p:
@@ -240,6 +248,66 @@ def missing_inputs():
     except Exception as e:  # noqa: BLE001
         miss.append(f"params.yaml unreadable: {e}")
     return miss
+
+
+# ------------------------------------------------------------------ driver helpers
+NAMED = (("loadcell_", "Sean load cell group (seat, carrier, box): DN 63 (r) carrier ran 5 into Quinn's load cell (5,435 mm3) and foot (7,690 mm3)"),
+         ("foot_saddle", "Sean foot saddle"),
+         ("anchor_", "Sean anchor block and cover, top z 1148.99 (DN 63 (o))"))
+
+
+def pose_table():
+    """{pose: dz} from Sean's probe of his assembly; build_parts/te_assemble.pose_table cross-checks it against his ledger and step8col + park_dz."""
+    os.environ["TE_ASM_NO_MAIN"] = "1"
+    sys.path.insert(0, str(ROOT / "build_parts"))
+    import te_assemble as A
+    common, p = params()
+    return A.pose_table(p)[0], A.join_numbers(p)
+
+
+def sean_assembly_shapes(path=None):
+    """{instance id: world shape at the start pose} from the App::Links of Sean's jig_assembly.FCStd (read-only; his Poses sheet left at start)."""
+    import FreeCAD as App
+    import Part
+    before = set(App.listDocuments())
+    doc = App.openDocument(str(path or SEAN_ASM))
+    try:
+        sh = doc.getObject("Poses")
+        if sh is not None and str(sh.get("B1")) not in ("1", "1.0"):
+            raise RuntimeError(f"Sean's assembly saved at pose_index {sh.get('B1')}, start (1) expected")
+        return {o.Label: Part.getShape(o).copy() for o in doc.Objects if o.TypeId == "App::Link"}
+    finally:
+        for name in [n for n in App.listDocuments() if n not in before]:
+            App.closeDocument(name)
+
+
+def exact_floor(a, b, rec, floor):
+    """pair_rec skipped the boolean on disjoint boxes and wrote the box gap (a lower bound). Under the floor of its class the distance is read exactly
+    (boxes disjoint: common stays 0)."""
+    if rec["bbox_skip"] and rec["least"] < floor:
+        rec["least_box"] = rec["least"]
+        rec["least"] = a.distToShape(b)[0]
+        rec["bbox_skip"] = False
+    return rec
+
+
+def finding_note(r, te, sean):
+    tb, sb = te.get("bbox"), sean.get("bbox")
+    loc = ""
+    if tb and sb:
+        loc = f"; te z {tb[2]:.1f} to {tb[5]:.1f}, Sean z {sb[2]:.1f} to {sb[5]:.1f} at start"
+    if r.get("common", 0.0) > 0.01:
+        what = f"overlap {r['common']:.3f} mm3"
+    else:
+        what = f"least gap {r['least']:.3f} mm"
+    mount = ""
+    if r.get("class") == "ring-borne" and r.get("least", 1.0) < 1e-6 and r.get("common", 0.0) <= 0.01:
+        mount = "; face contact with a ring-borne Sean part (a mounting face if the te part bolts to it); TE-K2 has no mount exception (proposal P1)"
+    fl = r.get("floor")
+    eq = ""
+    if fl is not None and r.get("common", 0.0) <= 0.01 and fl - 1e-6 <= r["least"] < fl:
+        eq = f"; equals the floor {fl} to 1e-6 (float noise {r['least'] - fl:.1e}); TE-K2/K3 compare strictly (proposal P2)"
+    return f"{r['te']} ({te['pid']}) to {r['sean']} ({sean['pid']}, {r.get('class')}) at {r.get('pose', 'between poses')}: {what}{loc}{mount}{eq}"
 
 
 # ------------------------------------------------------------------ main
@@ -253,59 +321,89 @@ def main():
         return
     import FreeCAD as App  # noqa: F401
     common, p = params()
-    sys.path.insert(0, str(ROOT / "build_parts"))
-    import step8col as C
-    import step8lib as L
     ns = sean_sweep_ns()
-    pdz = L.park_dz(L.params())
-    pose_dz = {k: C.POSE_DZ[k] + (pdz if k in ("park", "top_stop") else 0.0) for k in POSES}
+    pose_dz, jn = pose_table()
+    join = jn["join_dz"]
     srec = records(SEAN_CACHE)
-    ring_zmin = srec["drill_ring"]["instances"][0]["bbox"][2]
-    join = ring_zmin - common.get(p, "te_join.ring_underside_zF")
-    g_moving = common.get(p, "te_join.min_gap_moving")
+    ring_zmin = jn["ring_zmin"]
+    g_min, g_moving = ns["G_MIN"], common.get(p, "te_join.min_gap_moving")
+    timing = {"start": time.time() - t0}
+    # top-end instances (z_F, joined by translation; rotates -> revolved envelope)
     trec = records(TE_CACHE)
-    te = {}
+    te, te_missing = {}, []
     for pid, r in trec.items():
-        shp = fcstd_shapes(TE_CACHE / f"{pid}.FCStd")
+        fc = TE_CACHE / f"{pid}.FCStd"
+        shp = fcstd_shapes(fc) if fc.is_file() else {}
         for ins in r.get("instances", []):
             s = shp.get(ins["id"])
             if s is None:
+                te_missing.append({"id": ins["id"], "pid": pid, "error": f"no Body / Part::Feature labelled {ins['id']} in {fc.name}"})
                 continue
             env = bool(r.get("rotates"))
             s0 = revolved_envelope(s) if env else s
             te[ins["id"]] = {"pid": pid, "shape": moved(s0, join), "envelope": env, "proxy": pid in TE_PROXIES}
+    timing["te_load_s"] = time.time() - t0 - timing.pop("start")
+    # Sean instances: world shapes of his assembly links at start; class from his records
+    t1 = time.time()
+    ashp = sean_assembly_shapes()
     sean = {}
     for pid, r in srec.items():
-        src = SEAN_STEP / f"{pid}.step"
-        shp = step_shapes(src) if src.is_file() else (fcstd_shapes(SEAN_CACHE / f"{pid}.FCStd") if (SEAN_CACHE / f"{pid}.FCStd").is_file() else {})
         for ins in r.get("instances", []):
-            s = shp.get(ins["id"])
-            sean[ins["id"]] = {"pid": pid, "shape": s, "moves": bool(r.get("moves")), "read": str(src if src.is_file() else SEAN_CACHE / f"{pid}.FCStd")}
-    pairs = []
-    for ti, t in te.items():
-        for si, s in sean.items():
-            for pose in POSES:
-                a = moved(t["shape"], pose_dz[pose])
+            s = ashp.get(ins["id"])
+            src = SEAN_CACHE / f"{pid}.FCStd"
+            sean[ins["id"]] = {"pid": pid, "shape": s, "moves": bool(r.get("moves")), "read": str(src)}
+    timing["sean_load_s"] = time.time() - t1
+    for d in (te, sean):
+        for v in d.values():
+            v["bbox"] = bbox(v["shape"]) if v["shape"] is not None else None
+    # pairs at the five poses: the top end and ring-borne Sean parts share the pose dz
+    pairs, per_pose = [], {}
+    for pose in POSES:
+        tp = time.time()
+        dz = pose_dz[pose]
+        tsh = {k: moved(v["shape"], dz) for k, v in te.items()}
+        tbb = {k: [b + (dz if i in (2, 5) else 0.0) for i, b in enumerate(v["bbox"])] for k, v in te.items()}
+        n_bool = 0
+        for ti, t in te.items():
+            for si, s in sean.items():
+                cls = "ring-borne" if s["moves"] else "fixed"
+                base = {"te": ti, "sean": si, "pose": pose, "class": cls, "envelope": t["envelope"]}
                 if s["shape"] is None:
-                    pairs.append({"te": ti, "sean": si, "pose": pose, "class": "ring-borne" if s["moves"] else "fixed", "envelope": t["envelope"], "error": "Sean shape not found"})
+                    pairs.append(dict(base, error="Sean shape not found in jig_assembly.FCStd"))
                     continue
-                b = moved(s["shape"], pose_dz[pose]) if s["moves"] else s["shape"]
-                rec = pair_rec(a, b)
-                rec.update(te=ti, sean=si, pose=pose, envelope=t["envelope"], **{"class": "ring-borne" if s["moves"] else "fixed"})
+                sbb = [b + (dz if (s["moves"] and i in (2, 5)) else 0.0) for i, b in enumerate(s["bbox"])]
+                g = box_gap(tbb[ti], sbb)
+                floor = g_moving if s["moves"] else g_min
+                if g > 1e-6 and g >= floor:
+                    rec = {"common": 0.0, "least": g, "bbox_skip": True}
+                else:
+                    b = moved(s["shape"], dz) if s["moves"] else s["shape"]
+                    rec = exact_floor(tsh[ti], b, pair_rec(tsh[ti], b), floor)
+                    n_bool += 1
+                rec.update(base)
                 pairs.append(rec)
+        per_pose[pose] = {"s": round(time.time() - tp, 2), "exact_pairs": n_bool}
+    timing["poses"] = per_pose
+    # between poses: top end against every fixed Sean instance over dz capture_end .. top_stop (Sean's sweep, imported)
+    tb = time.time()
     btw = []
     lo, hi = pose_dz["capture_end"], pose_dz["top_stop"]
     for ti, t in te.items():
         for si, s in sean.items():
-            if s["moves"] or s["shape"] is None:
+            if s["moves"]:
+                continue
+            if s["shape"] is None:
+                btw.append({"te": ti, "sean": si, "error": "Sean shape not found", "min": 0.0, "overlap_mm3": 0.0, "overlap_dz": None, "dz_at_min": None})
                 continue
             r = between(ns, s["shape"], t["shape"], lo, hi)
             r.update(te=ti, sean=si)
             btw.append(r)
+    timing["between_s"] = round(time.time() - tb, 2)
+    # box-bolt access at the start pose
+    ta = time.time()
     acc = []
     band = common.get(p, "te_fast.box_bolt_head_h")
     arm = common.get(p, "access.key_arm_length")
-    # driven end = the head under the lobe (nuts sit in box pockets); the ring the head bears on and the head proxies themselves are not obstacles
     solids_start = [t["shape"] for t in te.values() if t["pid"] != "te_fastener_heads"] + \
                    [s["shape"] for s in sean.values() if s["shape"] is not None and s["pid"] != "drill_ring"]
     for lobe in LOBES_DEG:
@@ -314,26 +412,85 @@ def main():
             win = [xy[0] - arm, xy[1] - arm, ring_zmin - band - 1, xy[0] + arm, xy[1] + arm, ring_zmin + 1]
             near = [s for s in solids_start if box_gap(bbox(s), win) < 1e-6]
             r = access_at(xy, ring_zmin, near, arm, band)
-            r.update(lobe_deg=lobe, hole=h)
+            r.update(lobe_deg=lobe, hole=h, xy=list(xy), n_near=len(near))
             acc.append(r)
+    timing["access_s"] = round(time.time() - ta, 2)
+    # motor envelope proxies (record contract: instance `kind` n23 / n17 and motor `axis`)
     prox = []
     for ti, t in te.items():
-        if trec[t["pid"]].get("part", t["pid"]) == "te_motor_envelope" or t["pid"] == "te_motor_envelope":
+        if t["pid"] == "te_motor_envelope":
             ins = next(i for i in trec[t["pid"]]["instances"] if i["id"] == ti)
             ax = ins.get("axis", [0, 0, 1])
             pts = [v.Point for v in t["shape"].Vertexes]
-            proj = [x * ax[0] + y * ax[1] + z * ax[2] for x, y, z in ((q.x, q.y, q.z) for q in pts)]
-            prox.append({"id": ti, "kind": ins.get("kind"), "length_along_axis": max(proj) - min(proj), "solids": len(t["shape"].Solids)})
+            proj = [q.x * ax[0] + q.y * ax[1] + q.z * ax[2] for q in pts]
+            prox.append({"id": ti, "kind": ins.get("kind"), "length_along_axis": max(proj) - min(proj), "solids": len(t["shape"].Solids), "axis": ax})
+    # findings, each with notes
+    find = []
+    for r in pairs:
+        t, s = te[r["te"]], sean[r["sean"]]
+        if r.get("error"):
+            find.append({"kind": "error", "te": r["te"], "sean": r["sean"], "pose": r["pose"], "notes": f"{r['te']} to {r['sean']} at {r['pose']}: {r['error']}"})
+            continue
+        floor = g_moving if r["class"] == "ring-borne" else g_min
+        exc = ns["named_exception"](r["sean"], r["te"], r["least"]) if r["class"] == "fixed" else None
+        if r["common"] > 0.01 or (r["least"] < floor and not exc):
+            find.append({"kind": "overlap" if r["common"] > 0.01 else "gap", "te": r["te"], "sean": r["sean"], "pose": r["pose"], "class": r["class"],
+                         "common": r["common"], "least": r["least"], "floor": floor, "notes": finding_note(dict(r, floor=floor), t, s)})
+    for r in btw:
+        if r.get("error"):
+            find.append({"kind": "error", "te": r["te"], "sean": r["sean"], "pose": "between", "notes": f"{r['te']} to {r['sean']} between poses: {r['error']}"})
+            continue
+        exc = ns["named_exception"](r["sean"], r["te"], r["min"])
+        if r["overlap_mm3"] > 0.01 or (r["min"] < g_min and not exc):
+            rr = {"te": r["te"], "sean": r["sean"], "pose": f"between poses (dz {r['dz_at_min']})", "class": "fixed", "common": r["overlap_mm3"], "least": r["min"],
+                  "floor": g_min}
+            find.append({"kind": "overlap" if r["overlap_mm3"] > 0.01 else "gap", "te": r["te"], "sean": r["sean"], "pose": "between", "class": "fixed",
+                         "common": r["overlap_mm3"], "least": r["min"], "dz_at_min": r["dz_at_min"], "overlap_dz": r["overlap_dz"], "floor": g_min,
+                         "notes": finding_note(rr, te[r["te"]], sean[r["sean"]])})
+    hc, sec = common.get(p, "access.head_clear_radius"), common.get(p, "access.key_sector_deg")
+    for a in acc:
+        if a["head_clear_radius_min"] < hc or a["key_sector_deg_min"] < sec or a["key_arm_reach_mm"] < arm:
+            find.append({"kind": "access", "lobe_deg": a["lobe_deg"], "hole": a["hole"],
+                         "notes": f"box bolt lobe {a['lobe_deg']:g} hole {a['hole']} at the start pose: head clear {a['head_clear_radius_min']:.2f} (>= {hc}), "
+                                  f"key sector {a['key_sector_deg_min']:.0f} deg (>= {sec}), arm {a['key_arm_reach_mm']:.0f} (>= {arm}); {a['n_near']} solids in the window"})
+    for m in te_missing:
+        find.append({"kind": "error", "te": m["id"], "notes": f"top-end instance {m['id']} ({m['pid']}) not swept: {m['error']}"})
+    # named Sean parts: load cell group, foot, anchor top
+    te_zmin = min((v["bbox"][2] for v in te.values()), default=None)
+    named = []
+    for prefix, why in NAMED:
+        ids = [k for k in sean if k.startswith(prefix)]
+        rows = [r for r in pairs if r["sean"] in ids and not r.get("error")]
+        brow = [r for r in btw if r["sean"] in ids and not r.get("error")]
+        best = min(rows, key=lambda r: r["least"], default=None)
+        bbest = min(brow, key=lambda r: r["min"], default=None)
+        ztop = max((sean[k]["bbox"][5] for k in ids if sean[k]["bbox"]), default=None)
+        low = None if te_zmin is None else te_zmin + min(pose_dz.values())
+        named.append({"group": prefix, "instances": ids, "why": why, "z_top": ztop, "pairs": len(rows), "max_common": max((r["common"] for r in rows), default=0.0),
+                      "least_at_poses": None if best is None else best["least"], "least_at": None if best is None else [best["te"], best["sean"], best["pose"]],
+                      "least_between": None if bbest is None else bbest["min"], "between_overlap_mm3": max((r["overlap_mm3"] for r in brow), default=0.0),
+                      "te_lowest_z_over_travel": low, "vertical_clearance": None if (low is None or ztop is None) else low - ztop,
+                      "notes": (f"{why}: {len(ids)} instances, top z {ztop if ztop is None else round(ztop, 2)}; top end lowest z over the travel "
+                                f"{low if low is None else round(low, 2)} (capture_end), vertical clearance {None if (low is None or ztop is None) else round(low - ztop, 2)}; "
+                                f"least gap at the poses {None if best is None else round(best['least'], 3)}, between poses {None if bbest is None else round(bbest['min'], 3)}, "
+                                f"largest common {max((r['common'] for r in rows), default=0.0):.3f} mm3")})
     newest = max([pathlib.Path(s["read"]).stat().st_mtime for s in sean.values() if pathlib.Path(s["read"]).exists()] +
                  [(TE_CACHE / f"{pid}.FCStd").stat().st_mtime for pid in trec if (TE_CACHE / f"{pid}.FCStd").exists()])
     sha = subprocess.run(["git", "log", "-1", "--format=%H", "--", "parts_cache/step8", "output/step8"], cwd=str(ROOT), capture_output=True, text=True).stdout.strip()
-    data = {"sentinel": SENTINEL, "run_started_epoch": t0, "sean_sha": sha, "join_dz": join, "pose_dz": pose_dz, "g_min": ns["G_MIN"], "min_gap_moving": g_moving,
-            "te_instances": [{"id": k, "pid": v["pid"], "envelope": v["envelope"], "proxy": v["proxy"]} for k, v in te.items()],
+    timing["total_s"] = round(time.time() - t0, 2)
+    data = {"sentinel": SENTINEL, "run_started_epoch": t0, "sean_sha": sha, "sean_assembly": str(SEAN_ASM), "te_cache": str(TE_CACHE),
+            "join_dz": join, "join": jn, "pose_dz": pose_dz, "g_min": g_min, "min_gap_moving": g_moving,
+            "te_instances": [{"id": k, "pid": v["pid"], "envelope": v["envelope"], "proxy": v["proxy"], "bbox_jig_start": v["bbox"]} for k, v in te.items()],
+            "te_missing": te_missing,
             "sean_instances": [{"id": k, "pid": v["pid"], "moves": v["moves"], "read": v["read"]} for k, v in sean.items()],
-            "n_te": len(te), "n_sean": len(sean), "pairs": pairs, "between": btw, "access": acc, "proxies": prox, "inputs_newest_mtime": newest}
+            "n_te": len(te), "n_sean": len(sean), "pairs": pairs, "between": btw, "access": acc, "proxies": prox, "named": named, "findings": find,
+            "notes": (f"{len(find)} findings over {len(pairs)} pose pairs, {len(btw)} between-pose rows, {len(acc)} access rows" if find else
+                      f"no findings: {len(pairs)} pose pairs, {len(btw)} between-pose rows, {len(acc)} access rows"),
+            "timing": timing, "inputs_newest_mtime": newest}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, indent=1), encoding="utf-8")
-    print("%s %d pairs, %d between, %d access rows %.1f s" % (SENTINEL, len(pairs), len(btw), len(acc), time.time() - t0), flush=True)
+    print("%s %d te x %d Sean, %d pairs, %d between, %d access rows, %d findings, %.1f s" % (SENTINEL, len(te), len(sean), len(pairs), len(btw), len(acc), len(find),
+                                                                                         time.time() - t0), flush=True)
 
 
 if "FreeCAD" in sys.modules and os.environ.get("TOPEND_NO_MAIN") != "1":
@@ -341,5 +498,8 @@ if "FreeCAD" in sys.modules and os.environ.get("TOPEND_NO_MAIN") != "1":
         main()
     except BaseException:
         import traceback
-        traceback.print_exc()
+        tb = traceback.format_exc()
+        print(tb, flush=True)
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        OUT.write_text(json.dumps({"sentinel": "TOPEND_CLASH_FAIL", "traceback": tb}, indent=1), encoding="utf-8")
         print("TOPEND_CLASH_FAIL", flush=True)
