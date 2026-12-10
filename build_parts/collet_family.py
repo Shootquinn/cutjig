@@ -483,13 +483,10 @@ def main():
 STEP8_PRINT_PLACEMENT = {"collet": []}      # large end on the bed, axis along printer Z (collet.print_orientation): identity
 
 
-TOP_WALL_FLOOR = 2.0      # Design Note 63 (p): collet top wall floor, five 0.4 mm perimeters; candidate params key collet.top_wall_floor
-
-
 def step8_dims(p, d, L_over=None, alpha_over=None):
     """Radii and heights of the long collet profile (jig frame z), shared by step8_collet and build_parts/pd_collet.py.
     Chamfer c: params rule (collet.chamfer_lead_in: chamfer_band_lo inside (band_lo, band_hi), else min(wall - min_wall, chamfer_cap)), cut back so the
-    top wall r_top - (r_bore + c) stays at least TOP_WALL_FLOOR (Design Note 63 (m) D-2, (p)). Bore lip: fillet of collet.bore_lip_radius between the
+    top wall r_top - (r_bore + c) stays at least collet.top_wall_floor (Design Note 63 (m) D-2, (p)). Bore lip: fillet of collet.bore_lip_radius between the
     bore and the chamfer, tangent length t = R tan(angle / 2) (angle = collet.chamfer_angle_deg, 45)."""
     import step8lib as L
     g = lambda k: common.get(p, k)
@@ -503,7 +500,7 @@ def step8_dims(p, d, L_over=None, alpha_over=None):
     wall_top = r_top - r_b
     room = wall_top - g("collet.min_wall")
     c_rule = g("collet.chamfer_band_lo") if g("collet.chamfer_band_lo") < room < g("collet.chamfer_band_hi") else min(room, g("collet.chamfer_cap"))
-    c = min(c_rule, wall_top - TOP_WALL_FLOOR)
+    c = min(c_rule, wall_top - g("collet.top_wall_floor"))
     ang = math.radians(g("collet.chamfer_angle_deg"))
     R = g("collet.bore_lip_radius")
     return {"Lc": Lc, "zf": zf, "r_base": r_base, "r_top": r_top, "r_b": r_b, "wall_top": wall_top, "c_rule": c_rule, "c": c, "lw": g("collet.core_seat_width"),

@@ -20,8 +20,8 @@
   },
   "collet": {
    "count": 7,
-   "solid_cm3": 5297.7,
-   "extruded_cm3": 1280.2,
+   "solid_cm3": 5248.2,
+   "extruded_cm3": 1268.1,
    "support_cm3": 0.0,
    "brim_cm3": 14.0,
    "walls": 2,
@@ -29,10 +29,10 @@
    "zone": 0.0,
    "why": "12 slit fingers: contact pressure 0.1 MPa (collet_length case); key bearing zone solid in the shell",
    "fraction": 0.242,
-   "part_h": 64.0,
+   "part_h": 63.4,
    "support_h": 0.0,
    "brim_h": 0.7,
-   "machine_h": 64.7
+   "machine_h": 64.1
   },
   "foot_saddle": {
    "count": 3,
@@ -163,8 +163,8 @@
    "machine_h": 13.0
   }
  },
- "total_machine_h": 297.6,
+ "total_machine_h": 297.0,
  "total_machine_h_one_collet_size": 242.1,
- "solid_total_cm3": 17412.7,
- "extruded_total_cm3": 5447.8
+ "solid_total_cm3": 17363.2,
+ "extruded_total_cm3": 5435.7
 }

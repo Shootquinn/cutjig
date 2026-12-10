@@ -29,12 +29,13 @@ sys.path.insert(0, str(ROOT / "build_parts"))
 import common  # noqa: E402
 import step8lib as L  # noqa: E402
 
-TOP_WALL_FLOOR = 2.0          # DN 63 (p): five 0.4 mm perimeters
+TOP_WALL_FLOOR = common.get(common.load_params(), "collet.top_wall_floor")      # DN 63 (p): five 0.4 mm perimeters, params key since the consolidation run
 TOL_C = 0.01                  # mm
 TOL_WALL = 0.01
 TOL_LIP = 0.02
-STEP = ROOT / "output" / "step8" / "collet.step"
-RECORD = ROOT / "parts_cache" / "step8" / "collet.json"
+PART = "collet"
+STEP = ROOT / "output" / "step8" / f"{PART}.step"
+RECORD = ROOT / "parts_cache" / "step8" / f"{PART}.json"
 
 PROBE = r'''
 import json, math, os, sys

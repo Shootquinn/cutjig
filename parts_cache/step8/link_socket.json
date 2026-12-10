@@ -4,12 +4,66 @@
  "material": "printed",
  "moves": true,
  "print_placement": {
-  "link_socket_90_top": [],
-  "link_socket_90_bot": [],
-  "link_socket_210_top": [],
-  "link_socket_210_bot": [],
-  "link_socket_330_top": [],
-  "link_socket_330_bot": []
+  "link_socket_90_top": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    -90.0
+   ]
+  ],
+  "link_socket_90_bot": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    -90.0
+   ]
+  ],
+  "link_socket_210_top": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    -210.0
+   ]
+  ],
+  "link_socket_210_bot": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    -210.0
+   ]
+  ],
+  "link_socket_330_top": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    -330.0
+   ]
+  ],
+  "link_socket_330_bot": [
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    -330.0
+   ]
+  ]
  },
  "features": [
   "45 tall, 110 x 50, two D26.97 bores 35 deep (10 floor), 4 x D6.4 M5 heat-set insert holes to the ring face",

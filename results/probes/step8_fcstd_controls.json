@@ -1,6 +1,6 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796886233.505089,
+ "run_started_epoch": 1796894790.2085087,
  "freecad_version": "1.1.4",
  "cache": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp",
  "parts": {
@@ -88,7 +88,7 @@
      }
     }
    },
-   "mtime": 1796886233.1713808,
+   "mtime": 1796894789.8248184,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_az_yz.step",
    "step_exists": false
   },
@@ -176,7 +176,7 @@
      }
     }
    },
-   "mtime": 1796886233.2182872,
+   "mtime": 1796894789.8580413,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_az_yz_rev.step",
    "step_exists": false
   },
@@ -216,7 +216,7 @@
      }
     }
    },
-   "mtime": 1796886233.505089,
+   "mtime": 1796894790.1580336,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_badlink.step",
    "step_exists": false
   },
@@ -263,7 +263,7 @@
      }
     }
    },
-   "mtime": 1796886233.3644698,
+   "mtime": 1796894790.0245385,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_bbox.step",
    "step_exists": false
   },
@@ -312,7 +312,7 @@
      }
     }
    },
-   "mtime": 1796886233.4738524,
+   "mtime": 1796894790.1246085,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_link.step",
    "step_exists": false
   },
@@ -365,7 +365,7 @@
      }
     }
    },
-   "mtime": 1796886233.4113543,
+   "mtime": 1796894790.0578196,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_missing.step",
    "step_exists": false
   },
@@ -393,7 +393,7 @@
      }
     }
    },
-   "mtime": 1796886233.4269648,
+   "mtime": 1796894790.0749032,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_nofeat.step",
    "step_exists": false
   },
@@ -543,7 +543,7 @@
      }
     }
    },
-   "mtime": 1796886232.1042032,
+   "mtime": 1796894788.690566,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_hole.step",
    "step_exists": true
   },
@@ -728,7 +728,7 @@
      }
     }
    },
-   "mtime": 1796886231.722857,
+   "mtime": 1796894788.307299,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_notch.step",
    "step_exists": true
   },
@@ -833,7 +833,7 @@
      }
     }
    },
-   "mtime": 1796886230.8780031,
+   "mtime": 1796894787.4235866,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_pzero.step",
    "step_exists": true
   },
@@ -938,7 +938,7 @@
      }
     }
    },
-   "mtime": 1796886231.002995,
+   "mtime": 1796894787.5406182,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_rev.step",
    "step_exists": true
   },
@@ -1000,7 +1000,7 @@
      }
     }
    },
-   "mtime": 1796886233.280785,
+   "mtime": 1796894789.924412,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_rev_axis.step",
    "step_exists": false
   },
@@ -1062,7 +1062,7 @@
      }
     }
    },
-   "mtime": 1796886233.2964094,
+   "mtime": 1796894789.9580376,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_rev_vaxis.step",
    "step_exists": false
   },
@@ -1247,7 +1247,7 @@
      }
     }
    },
-   "mtime": 1796886231.306426,
+   "mtime": 1796894787.8567164,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_rot.step",
    "step_exists": true
   },
@@ -1432,7 +1432,7 @@
      }
     }
    },
-   "mtime": 1796886232.4627564,
+   "mtime": 1796894789.0745244,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_shift.step",
    "step_exists": true
   },
@@ -1617,9 +1617,207 @@
      }
     }
    },
-   "mtime": 1796886230.5498872,
+   "mtime": 1796894787.0896516,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_pf_zero.step",
    "step_exists": true
+  },
+  "ctrl_proxy_missing": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_proxy_missing.FCStd",
+   "exists": true,
+   "instances": {
+    "h_0": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 999.9999999999998,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      0.0,
+      0.0,
+      0.0,
+      10.0,
+      10.0,
+      10.0
+     ],
+     "com": [
+      5.0,
+      5.0,
+      5.0
+     ],
+     "bbox_min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "h_1": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 999.9999999999998,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      20.0,
+      0.0,
+      0.0,
+      30.0,
+      10.0,
+      10.0
+     ],
+     "com": [
+      25.0,
+      5.0,
+      5.0
+     ],
+     "bbox_min": [
+      20.0,
+      0.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "h_2": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 999.9999999999998,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      40.0,
+      0.0,
+      0.0,
+      50.0,
+      10.0,
+      10.0
+     ],
+     "com": [
+      45.0,
+      5.0,
+      5.0
+     ],
+     "bbox_min": [
+      40.0,
+      0.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "h_3": {
+     "found": false,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796894790.191525,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_proxy_missing.step",
+   "step_exists": false
+  },
+  "ctrl_proxy_zero": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_proxy_zero.FCStd",
+   "exists": true,
+   "instances": {
+    "h_0": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 999.9999999999998,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      0.0,
+      0.0,
+      0.0,
+      10.0,
+      10.0,
+      10.0
+     ],
+     "com": [
+      5.0,
+      5.0,
+      5.0
+     ],
+     "bbox_min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "h_1": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 999.9999999999998,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      20.0,
+      0.0,
+      0.0,
+      30.0,
+      10.0,
+      10.0
+     ],
+     "com": [
+      25.0,
+      5.0,
+      5.0
+     ],
+     "bbox_min": [
+      20.0,
+      0.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    },
+    "h_2": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 999.9999999999998,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      40.0,
+      0.0,
+      0.0,
+      50.0,
+      10.0,
+      10.0
+     ],
+     "com": [
+      45.0,
+      5.0,
+      5.0
+     ],
+     "bbox_min": [
+      40.0,
+      0.0,
+      0.0
+     ],
+     "found": true,
+     "step": {
+      "found": false
+     }
+    }
+   },
+   "mtime": 1796894790.1750116,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_proxy_zero.step",
+   "step_exists": false
   },
   "ctrl_solids": {
    "fcstd": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_solids.FCStd",
@@ -1664,7 +1862,7 @@
      }
     }
    },
-   "mtime": 1796886233.4582305,
+   "mtime": 1796894790.1083095,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_solids.step",
    "step_exists": false
   },
@@ -1702,7 +1900,7 @@
      }
     }
    },
-   "mtime": 1796886233.3957336,
+   "mtime": 1796894790.0435398,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_type.step",
    "step_exists": false
   },
@@ -1749,7 +1947,7 @@
      }
     }
    },
-   "mtime": 1796886233.3488564,
+   "mtime": 1796894790.0074866,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_vol.step",
    "step_exists": false
   },
@@ -1796,7 +1994,7 @@
      }
     }
    },
-   "mtime": 1796886233.3331974,
+   "mtime": 1796894789.9748209,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\ctrl_zero.step",
    "step_exists": false
   },
@@ -1889,7 +2087,7 @@
      }
     }
    },
-   "mtime": 1796886233.0278056,
+   "mtime": 1796894789.6749387,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\sha_cancel.step",
    "step_exists": false
   },
@@ -1977,7 +2175,7 @@
      }
     }
    },
-   "mtime": 1796886232.887189,
+   "mtime": 1796894789.5242164,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\sha_fcstd.step",
    "step_exists": false
   },
@@ -2065,7 +2263,7 @@
      }
     }
    },
-   "mtime": 1796886232.684069,
+   "mtime": 1796894789.2907374,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\sha_ok.step",
    "step_exists": false
   },
@@ -2153,7 +2351,7 @@
      }
     }
    },
-   "mtime": 1796886232.7934413,
+   "mtime": 1796894789.4082005,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\results\\probes\\_ctrl_tmp\\sha_params.step",
    "step_exists": false
   }
