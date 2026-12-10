@@ -60,6 +60,13 @@ def _over_cap_text():
     return f"hours total {d['total_machine_h'] - d['groups']['tower']['machine_h'] + 50.0:.1f} exceeds the 300 h cap"
 
 
+def _tower_total_text():
+    """The tower group total read from results/step8_print_time.json (the table row, set to 5.00 each x qty 3, no longer matches it)."""
+    import json
+    d = json.loads((ROOT / "results" / "step8_print_time.json").read_text(encoding="utf-8"))
+    return f"tower hours total {d['groups']['tower']['machine_h']:g} differs from hours each 5 x qty {d['groups']['tower']['count']:g}"
+
+
 def _cell(prefix, idx, val):
     """Set cell idx (0-based) of the first row starting with prefix."""
     def fn(s):
@@ -93,7 +100,7 @@ CONTROLS = [
     ("orientation_blank", "print_list.md", _cell("| holder |", 2, ""), "C3_print_list", "holder has no orientation"),
     ("mass_blank", "print_list.md", _cell("| holder |", 6, ""), "C3_print_list", "holder has no mass"),
     ("mass_tiny", "print_list.md", _cell("| tower |", 6, "0.001"), "C3_print_list", "tower mass 0.001 kg differs from the STEP volume mass"),
-    ("hours_each_times_qty", "print_list.md", _cell("| tower |", 7, "5.00"), "C3_print_list", "tower hours total 41.7 differs from hours each 5 x qty 3"),
+    ("hours_each_times_qty", "print_list.md", _cell("| tower |", 7, "5.00"), "C3_print_list", _tower_total_text()),
     ("hours_over_cap", "print_list.md", _cell("| tower |", 8, "50.0"), "C3_print_list", _over_cap_text()),
     ("drill_member_dropped", "drilling_templates.md", _drop("| drill_ring | 1 |"), "C4_drilling", "drilled member drill_ring has no template row"),
     ("plywood_hole_dropped", "drilling_templates.md", _drop("| plywood | P42 |"), "C4_drilling", "plywood hole rows 41, base.plywood_bolts has 42"),
