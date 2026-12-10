@@ -223,17 +223,124 @@ def tree(key, sh):
     return TREES[key]
 
 
-def internal_sweep(shapes, gear_ids=()):
+FITS = ROOT / "tests" / "probes" / "topend_fits.json"
+
+
+def cyl_faces(sh, r, tol=0.5):
+    out = []
+    for f in sh.Faces:
+        s = f.Surface
+        if type(s).__name__ == "Cylinder" and abs(s.Radius - r) <= tol:
+            out.append((s.Radius, s.Center, s.Axis))
+    return out
+
+
+def z_faces(sh, z, nz, tol=0.5):
+    """Planar faces with normal sign nz (+1 up, -1 down) at z within tol: [(z, bbox)]."""
+    out = []
+    for f in sh.Faces:
+        s = f.Surface
+        if type(s).__name__ != "Plane":
+            continue
+        n = f.normalAt(*f.Surface.parameter(f.CenterOfMass)) if hasattr(f, "normalAt") else s.Axis
+        if abs(abs(n.z) - 1.0) > 1e-9 or (n.z > 0) != (nz > 0) or abs(f.CenterOfMass.z - z) > tol:
+            continue
+        out.append((f.CenterOfMass.z, f.BoundBox))
+    return out
+
+
+def fit_check(fit, shapes, p, common):
+    """P4g declared fit by geometry, no boolean. cyl: coaxial cylinder faces near the nominal radii, gap = bore r - shaft r (the pair
+    closest to want). face: least (down face z of upper) - (up face z of lower) over faces near z_key whose plan boxes overlap."""
+    r = dict(fit, gap=None, ok=False)
+    tol = fit.get("tol", 0.005)
+    if fit["kind"] == "cyl":
+        a, b = shapes.get(fit["shaft"]), shapes.get(fit["bore"])
+        if a is None or b is None:
+            r["error"] = "part not built"
+            return r
+        rs, rb = common.get(p, fit["shaft_key"]) / 2.0, common.get(p, fit["bore_key"]) / 2.0
+        best = None
+        for ra, ca, xa in cyl_faces(a, rs):
+            for rbb, cb, xb in cyl_faces(b, rb):
+                if abs(abs(xa.dot(xb)) - 1.0) > 1e-9:
+                    continue
+                off = (cb - ca) - xa * (cb - ca).dot(xa)
+                if off.Length > 0.01:
+                    continue
+                g = rbb - ra
+                if best is None or abs(g - fit["want"]) < abs(best - fit["want"]):
+                    best = g
+        if best is None:
+            r["error"] = "no coaxial cylinder faces at the nominal diameters"
+            return r
+        r["gap"] = best
+    elif fit["kind"] == "clip":
+        import FreeCAD as App
+        import Part
+        a, b = shapes.get(fit["a"]), shapes.get(fit["b"])
+        if a is None or b is None:
+            r["error"] = "part not built"
+            return r
+        g = max(3.0, fit["want"] + 2.0)
+        ba, bb = bbox(a), bbox(b)
+        box = [max(ba[k], bb[k]) - g for k in range(3)] + [min(ba[k + 3], bb[k + 3]) + g for k in range(3)]
+        if any(box[k + 3] <= box[k] for k in range(3)):
+            r["error"] = "bboxes apart"
+            return r
+        clip = Part.makeBox(box[3] - box[0], box[4] - box[1], box[5] - box[2], App.Vector(*box[:3]))
+        v, d = guarded_pair(a.common(clip), b.common(clip), 1e9)
+        if v is None:
+            r["error"] = "guard timeout"
+            return r
+        r["gap"], r["common"] = d, v
+        r["ok"] = v <= OVL and abs(d - fit["want"]) <= tol
+        return r
+    else:
+        a, b = shapes.get(fit["upper"]), shapes.get(fit["lower"])
+        if a is None or b is None:
+            r["error"] = "part not built"
+            return r
+        z = common.get(p, fit["z_key"])
+        gs = [za - zb for za, ba in z_faces(a, z, -1) for zb, bb in z_faces(b, z, +1)
+              if min(ba.XMax, bb.XMax) > max(ba.XMin, bb.XMin) and min(ba.YMax, bb.YMax) > max(ba.YMin, bb.YMin)]
+        if not gs:
+            r["error"] = "no facing seat faces at z_key"
+            return r
+        r["gap"] = min(gs, key=lambda g: abs(g - fit["want"]))
+    r["ok"] = abs(r["gap"] - fit["want"]) <= tol
+    return r
+
+
+def declared_fits(shapes, p, common, path=None):
+    """{frozenset(ids): [fit results]} from tests/probes/topend_fits.json (P4g)."""
+    path = path or FITS
+    if not path.is_file():
+        return {}
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    out = {}
+    for f in doc.get("fits", []):
+        f = dict(f, tol=doc.get("tol", 0.005))
+        ids = frozenset((f["shaft"], f["bore"]) if f["kind"] == "cyl" else (f["a"], f["b"]) if f["kind"] == "clip" else (f["upper"], f["lower"]))
+        out.setdefault(ids, []).append(fit_check(f, shapes, p, common))
+    return out
+
+
+def internal_sweep(shapes, gear_ids=(), fits=None):
     """{id: shape} in one frame: every pair; returns {"pairs": n, "common": {a|b: v > 1e-9}, "over": [[a, b, v] with v > OVL]}.
     Pairs whose bboxes only touch have common 0 (the common lies in the bbox intersection) and are not booleaned (P4e). A pair with an id
     in gear_ids takes its common from the gear's GearTree (P4e; was clip_common with a 1 mm grow, P4d)."""
     ids = sorted(shapes)
     gear_ids = set(gear_ids)
-    n, k, com, over, unresolved = 0, 0, {}, [], []
+    fits = fits or {}
+    n, k, com, over, unresolved, fit_rows = 0, 0, {}, [], [], []
     for i, a in enumerate(ids):
         for b in ids[i + 1:]:
             n += 1
             ba, bb = bbox(shapes[a]), bbox(shapes[b])
+            if frozenset((a, b)) in fits:   # P4g declared fit: geometry check, no boolean
+                fit_rows += [dict(x, a=a, b=b) for x in fits[frozenset((a, b))]]
+                continue
             if box_gap(ba, bb) > 1e-6 or box_overlap_vol(ba, bb) <= 0.0:
                 continue
             k += 1
@@ -252,7 +359,7 @@ def internal_sweep(shapes, gear_ids=()):
                 com[f"{a}|{b}"] = v
             if v > OVL:
                 over.append([a, b, v])
-    return {"pairs": n, "common": com, "over": over, "unresolved": unresolved}
+    return {"pairs": n, "common": com, "over": over, "unresolved": unresolved, "fits": fit_rows}
 
 
 def vertical_holes(sh, d, tol=0.05):
@@ -502,7 +609,8 @@ def main():
             App.closeDocument(doc.Name)
     gear_ids = {i["id"] for r in recs.values() for i in r.get("instances", []) if r.get("teeth") or i.get("teeth")}
     stage("internal_sweep", instances=len(shapes), gears=len(gear_ids))
-    data["internal"] = internal_sweep({k: v[1] for k, v in shapes.items()}, gear_ids)
+    sh_only = {k: v[1] for k, v in shapes.items()}
+    data["internal"] = internal_sweep(sh_only, gear_ids, declared_fits(sh_only, p, common))
     # box and ring holes
     stage("holes")
     bd = common.get(p, "te_box.bolt_hole_d")

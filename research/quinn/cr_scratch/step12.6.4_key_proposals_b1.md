@@ -20,3 +20,14 @@ These are for the params.yaml merger. The values live in `build_parts/te_b1_comm
 | te_box.n17_mass | 0.39 | kg | ASSUMED | 17HS19-2004S1 catalogue mass |
 | te_pinion.cross_pin_dir | t | — | DECLARED | the Ø3 cross pin axis through the hub and the stub runs along t (horizontal). The stub cross hole is built that way. The pinion lane drills its hub hole on the same axis |
 | te_mass.density | {PETG: 1.27, steel: 7.85, bronze: 8.8, aluminium: 2.70} | g/cm3 | ASSUMED | catalogue values. Lane 2 proposes the same keys in te_b2_common.DENSITY with sintered bronze at 7.0. One value is picked at the merge |
+
+## Added 2026-12-10 (Designer completeness fix 3)
+
+| Proposed key | Value | Unit | Status | Source / basis |
+|---|---|---|---|---|
+| te_box.n23_nut_pocket | [8.2, 4.9] | mm | DECLARED | M5 hex pocket, ISO 4032 s 8.0 / m 4.7 + 0.2 (same as te_psru.carrier_nut_pocket); floor on the motor wall inner face r 251.83 |
+| te_box.n23_boss | [7.0, 7.0] | mm | DECLARED | nut boss half height (z) and depth (r 244.83 to 251.83), t from the hole − 7 to the side wall |
+| te_box.boss_snap | 2.0 | mm | DECLARED | a boss edge within 2 of the pad top runs down to the pad |
+| te_box.n23_flange_t | 5.0 | mm | ASSUMED | NEMA 23 flange thickness (te_fast.n23_screw source: "flange 5 (not on file)"); M5 head underside r 262.83 |
+| te_box.n23_head_relief | [10.0, 10.0] | mm | ASSUMED | envelope relief behind the flange at each corner hole, D x depth |
+| te_box.n17_tap_relief_depth | 4.5 | mm | ASSUMED | NEMA 17 tapped-hole relief in the envelope: te_fast.n17_screw l 10 − wall 6 + 0.5 |

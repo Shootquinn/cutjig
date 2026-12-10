@@ -17,7 +17,7 @@ ROOT = pathlib.Path(os.getcwd())
 CACHE = ROOT / "parts_cache" / "topend"
 OUT = ROOT / "research" / "quinn" / "cr_scratch" / "step12.6.4_b2" / "internal_b2.json"
 RDIR = ROOT / "output" / "topend" / "renders"
-MINE = ("te_rod", "te_iris_flange", "te_carrier_out_top", "te_race_ball", "te_planet_pin_in", "te_planet_pin_out", "te_dowel_barrel", "te_dowel_ring_pin",
+MINE = tuple(os.environ.get("B2_PARTS").split(",")) if os.environ.get("B2_PARTS") else ("te_rod", "te_iris_flange", "te_carrier_out_top", "te_race_ball", "te_planet_pin_in", "te_planet_pin_out", "te_dowel_barrel", "te_dowel_ring_pin",
         "te_dowel_iris_flange", "te_cross_pin", "te_thrust_washer", "te_ptfe_washer", "te_sun_bushing_upper", "te_retainer_in",
         "te_fastener_heads")
 COL = {"PETG": "#55A868", "steel": "#8C8C8C", "aluminium": "#C0C8D0", "sintered bronze": "#C49A45", "PTFE": "#F2F2F2", "none": "#C44E52"}
@@ -38,7 +38,7 @@ def bb(s):
     return (b.XMin, b.YMin, b.ZMin, b.XMax, b.YMax, b.ZMax)
 
 
-ids = sorted(shapes)
+ids = sorted(shapes) if not os.environ.get("B2_RENDER_ONLY") else []
 pairs, over, touch = 0, [], []
 B = {i: bb(shapes[i]) for i in ids}
 for a_i, a in enumerate(ids):

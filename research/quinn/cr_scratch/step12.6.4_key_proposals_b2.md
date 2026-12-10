@@ -17,3 +17,15 @@ Constants the B2 scripts hold today. For the params merger to append. Values are
 Keys read from the 12.6.3 lanes, already merged into params.yaml at build time: te_backcap.ptfe_aft_d, ptfe_bottom_d; te_psru.planet_theta_in, planet_theta_out, carrier_nut_z; te_sun.bushing_upper, thrust_washer_upper; te_fast.carrier_screw_l 45.
 
 Removal: te_sun.bushing_lower_id (done by the merger, Topologist ruling).
+
+## Designer completeness fixes 1 and 2 (2026-12-10)
+
+| Name | Value | Unit | Source | Status | Read by |
+|---|---|---|---|---|---|
+| te_fast.m3_head | [5.5, 3.0] | mm | ISO 4762 M3 dk, k (NEMA 17 screws, head on the motor wall inner face) | DECLARED | pd_te_fastener_heads (M3_HEAD) |
+| te_box.n23_nut_seat | [251.83, z] | mm | NEMA 23 M5 nut bearing face on the pocket floor (motor wall inner face), corners on z (lane B1 fix 3) | DECLARED | pd_te_fastener_heads (N23_NUT_FLOOR_R, N23_NUT_CORNER_DEG 0) |
+| te_box.n23_flange_t | 5.0 | mm | NEMA 23 flange thickness: M5 head underside r 262.83 (lane B1; maker drawing not on file) | ASSUMED | pd_te_fastener_heads (N23_FLANGE_T) |
+
+The six pinion cross pins read existing keys only: te_pinion.cross_pin_d, _l, _r, azimuths_*, and te_bevel.apex_z_drill / apex_z_iris. The box pad nuts read te_join.ring_top_zF, te_box.nut_floor, ring.support_box_holes and te_fast.m6_nut.
+
+**Correction to merge 7.** `te_box.n23_nut_seat` merged as [251.83, 90.0] with "corners along t (lane B2 default)". B1's pocket (fix 3) has corners on z, so a nut clocked with corners along t would cut its flats into the pocket walls. Proposal: change the second entry to the clocking with corners on z, and the source text to "corners on z (lane B1 fix 3)". The B2 build uses corners on z and reads only entry [0] from the key.

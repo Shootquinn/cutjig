@@ -1090,6 +1090,13 @@ te_box:
   n17_shaft: {value: [5.0, 24.0], unit: "mm", source: "17HS19-2004S1 front shaft D x 24 (params liftmotor.shaft_od source) (step12.6.4_key_proposals_b1.md)", status: ASSUMED}
   n23_mass: {value: 1.15, unit: "kg", source: "23HS30-3004S catalogue mass (step12.6.4_key_proposals_b1.md)", status: ASSUMED}
   n17_mass: {value: 0.39, unit: "kg", source: "17HS19-2004S1 catalogue mass (step12.6.4_key_proposals_b1.md)", status: ASSUMED}
+  n23_nut_pocket: {value: [8.2, 4.9], unit: "mm", source: "M5 hex pocket, ISO 4032 s 8.0 / m 4.7 + 0.2 (as te_psru.carrier_nut_pocket); floor on the motor wall inner face r 251.83 (step12.6.4_key_proposals_b1.md, Designer completeness fix 3)", status: DECLARED}
+  n23_boss: {value: [7.0, 7.0], unit: "mm", source: "nut boss half height (z) and depth (r 244.83 to 251.83), t from the hole - 7 to the side wall (step12.6.4_key_proposals_b1.md, Designer completeness fix 3)", status: DECLARED}
+  boss_snap: {value: 2.0, unit: "mm", source: "a boss edge within 2 of the pad top runs down to the pad (step12.6.4_key_proposals_b1.md, Designer completeness fix 3)", status: DECLARED}
+  n23_flange_t: {value: 5.0, unit: "mm", source: "NEMA 23 flange thickness, not on file (te_fast.n23_screw basis); M5 head underside r 262.83 (step12.6.4_key_proposals_b1.md, Designer completeness fix 3)", status: ASSUMED}
+  n23_head_relief: {value: [10.0, 10.0], unit: "mm", source: "motor envelope relief behind the flange at each corner hole, D x depth (step12.6.4_key_proposals_b1.md, Designer completeness fix 3)", status: ASSUMED}
+  n17_tap_relief_depth: {value: 4.5, unit: "mm", source: "NEMA 17 tapped-hole relief in the motor envelope: te_fast.n17_screw l 10 - wall 6 + 0.5 (step12.6.4_key_proposals_b1.md, Designer completeness fix 3)", status: ASSUMED}
+  n23_nut_seat: {value: [251.83, 0.0], unit: "mm, deg", source: "NEMA 23 M5 nut face radius on the motor-wall pocket floor (= te_box.n23_nut_pocket floor, wall inner face r 251.83, lane B1 fix 3) and hex corner clocking in the lobe frame, corners on z, clocking 0.0 deg (lane B1 fix 3; B2 corrected proposal, step12.6.4_key_proposals_b2.md) (step12.6.4_key_proposals_b2.md, Designer completeness fixes 1 and 2)", status: DECLARED}
 
 te_backcap:
   length: {value: 128.5, unit: "mm", source: "back cap length z_F -128.5 to 0 (R8; VAL cap.len)", status: DECLARED}
@@ -1252,6 +1259,7 @@ te_fast:
   box_nut_count: {value: 24, unit: "", source: "M6 hex nuts in pockets: 12 box (pad option, no inner pair) + 12 flange", status: DECLARED}
   m4_head: {value: [7.0, 4.0], unit: "mm", source: "ISO 4762 M4 dk, k (step12.6.4_key_proposals_b2.md)", status: DECLARED}
   m5_csk_head_d: {value: 10.0, unit: "mm", source: "ISO 10642 M5 head at the flush face, 90 deg (step12.6.4_key_proposals_b2.md)", status: DECLARED}
+  m3_head: {value: [5.5, 3.0], unit: "mm", source: "ISO 4762 M3 dk, k: NEMA 17 screws, head on the motor wall inner face (step12.6.4_key_proposals_b2.md, Designer completeness fixes 1 and 2)", status: DECLARED}
 
 te_join:
   ring_underside_zF: {value: -88.0, unit: "mm", source: "drill ring underside z_F, configuration (A) (HO weight-path table; VAL motors_layout.ring_zF.A)", status: DECLARED}

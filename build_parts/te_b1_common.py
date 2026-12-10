@@ -40,6 +40,11 @@ LANE = {
     "coupling_split": 15.0,      # ASSUMED: coupling stub-side bore depth (half of te_box.coupling_l 30); motor-side bore the other 15
     "n23_shaft_l": 21.0,         # ASSUMED: 23HS30-3004S front shaft length from the mounting face (maker drawing not on file)
     "n17_shaft_l": 24.0,         # ASSUMED: 17HS19-2004S1 front shaft length from the mounting face (maker drawing not on file)
+    "n23_nut_pocket": [8.2, 4.9],  # DECLARED 12.6.4 (Designer fix 3): M5 hex pocket, ISO 4032 s 8.0 / m 4.7 + 0.2 (as te_psru.carrier_nut_pocket)
+    "n23_boss": [7.0, 7.0],      # DECLARED 12.6.4: nut boss half height (z) and depth (r) on the motor wall inner face; boss runs to the side wall
+    "boss_snap": 2.0,            # DECLARED 12.6.4: a boss edge within 2 of the pad top runs down to it (no sliver gap)
+    "n23_flange_t": 5.0,         # ASSUMED: NEMA 23 flange thickness behind the mounting face (te_fast.n23_screw source: "flange 5 (not on file)")
+    "n23_head_relief": [10.0, 10.0],  # ASSUMED: envelope relief behind the flange at each corner hole, D x depth (M5 ISO 4762 head dk 8.5, k 5)
     "n23_mass_kg": 1.15,         # ASSUMED: 23HS30-3004S catalogue mass
     "n17_mass_kg": 0.39,         # ASSUMED: 17HS19-2004S1 catalogue mass
 }
@@ -60,6 +65,27 @@ def V(x=0.0, y=0.0, z=0.0):
 def dims(p):
     """All box-side numbers in the lobe frame (x = r, y = t, z = z_F)."""
     d = dict(LANE)
+    # merged keys (params merge 7) replace the lane constants of the same meaning; values equal to LANE at the merge
+    d["side_wall_t"] = g(p, "te_box.side_wall_t")
+    d["tube_wall"] = g(p, "te_box.tube_wall")
+    d["rib_t"] = g(p, "te_box.rib_t")
+    bh = g(p, "te_box.bulkhead")
+    d["bulkhead_t"] = bh[1] - bh[0]
+    d["window_r_margin"], d["window_half_h"] = g(p, "te_box.window")
+    d["n23_hole_d"] = g(p, "te_box.n23_hole_d")
+    d["n17_hole_d"] = g(p, "te_box.n17_hole_d")
+    d["coupling_split"] = g(p, "te_box.coupling_split")
+    d["n23_shaft_l"] = g(p, "te_box.n23_shaft")[1]
+    d["n17_shaft_l"] = g(p, "te_box.n17_shaft")[1]
+    d["n23_mass_kg"] = g(p, "te_box.n23_mass")
+    d["n17_mass_kg"] = g(p, "te_box.n17_mass")
+    d["n23_nut_pocket"] = list(g(p, "te_box.n23_nut_pocket"))
+    d["n23_boss"] = list(g(p, "te_box.n23_boss"))
+    d["boss_snap"] = g(p, "te_box.boss_snap")
+    d["n23_flange_t"] = g(p, "te_box.n23_flange_t")
+    d["n23_head_relief"] = list(g(p, "te_box.n23_head_relief"))
+    d["n17_tap_relief_depth"] = g(p, "te_box.n17_tap_relief_depth")
+    d["n23_nut_seat_r"] = g(p, "te_box.n23_nut_seat")[0]
     d["lobes"] = [float(a) for a in g(p, "te_join.lobes")]
     d["r_in"], d["r_face"] = g(p, "te_box.r")
     d["z_bot"], d["z_top"] = g(p, "te_box.z")
@@ -99,11 +125,18 @@ def dims(p):
     d["motor_of"] = {"drill": "n23", "iris": "n17"}
     d["motor_shaft_d"] = {"n23": d["cpl_bores"]["drill"][1], "n17": d["cpl_bores"]["iris"][1]}
     d["motor_shaft_l"] = {"n23": d["n23_shaft_l"], "n17": d["n17_shaft_l"]}
-    d["mw_r0"] = d["mf_r"] - d["mw_t"]                                       # motor wall inner face 251.83
+    d["mw_r0"] = d["mf_r"] - d["mw_t"]
+    d["m5_nut"] = list(g(p, "te_fast.m5_nut"))
+    d["n23_screw"] = list(g(p, "te_fast.n23_screw"))
+    d["n17_screw"] = list(g(p, "te_fast.n17_screw"))
+    d["m6_head"] = list(g(p, "te_fast.m6_head"))                                       # motor wall inner face 251.83
     d["wall_in"] = d["half_w"] - d["side_wall_t"]                            # side wall inner face |t| 30
     d["tube_od"] = d["bush_od"] + 2 * d["tube_wall"]
     zs = d["z_stub"]
-    d["mm_split"] = 0.5 * ((zs["drill"] + d["n23"]["sq"] / 2) + (zs["iris"] - d["n17"]["sq"] / 2))   # motor wall split between the two mounts
+    d["mm_split"] = g(p, "te_box.mount_split_z")
+    ms = 0.5 * ((zs["drill"] + d["n23"]["sq"] / 2) + (zs["iris"] - d["n17"]["sq"] / 2))
+    assert abs(d["mm_split"] - ms) < 0.01, (d["mm_split"], ms)
+    assert abs(d["n23_nut_seat_r"] - d["mf_r"] + d["mw_t"]) < 1e-6, d["n23_nut_seat_r"]     # nut seat = motor wall inner face
     return d
 
 

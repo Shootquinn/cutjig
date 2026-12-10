@@ -131,3 +131,60 @@ On the scratch probes, lane B1 parts give 0 errors on TE-B1, B3, B4, B5, B6, B8,
 - **Result:** 10306.292 mm3 and 0.0809 kg per stub (MEASURED). The record keeps rotates true and spin_axis per instance (P4a).
 - **Overlap:** each stub against its pinion and both bushings: common 0.00000 mm3, least distance 0.0000, on all 18 pairs (MEASURED).
 - **The pinion D bores have not landed.** The pinion files on disk still have a round bore: pinion material inside the flat band reads the same on the top and bottom sides, 0.1823 mm3 each, on all six (MEASURED). The stub-to-pinion overlap check needs a rerun after C2 lands.
+
+## Designer completeness fixes 3 and 4 (2026-12-10): scripts edited, build waits for "go build"
+
+### Fix 3: te_support_box, NEMA 23 M5 nut pockets
+
+The screws go in from the motor side. Each nut drops into a captive hex pocket on the motor wall inner face, so no tool enters the box.
+
+**New features:**
+- **"N23 nut bosses"** (Pad), after Motor mount n17. Four bosses at the NEMA 23 bolt pattern on the motor wall inner face: r 244.83 to 251.83 (7 deep), t ±16.57 to ±30 (fused to the side wall), z_hole ±7. The lower pair runs down to the pad top, z_F -63.00 to -48.57; the upper pair spans z_F -15.43 to -1.43. All DECLARED 12.6.4.
+- **"N23 nut pockets"** (Pocket), after N23 bolt pattern. Four M5 hex pockets 8.2 across flats x 4.9, r 246.93 to 251.83. The pocket floor is the motor wall inner face (r 251.83), with the full 6 wall behind the nut. Hex corners are on z. An entry slot 8.2 wide runs up (+z) through the boss top: the nut drops in from above and sits on the two lower hex faces, and the hex stops it turning. A 2.1 cap (r 244.83 to 246.93) closes the pocket on the box side.
+- **N23 bolt pattern** holes now run through the boss: Ø5.5, 14.0 deep from r 257.83 to 243.83.
+
+**Print orientation** (box on a side wall, build Z = t; layers are r-z planes): the pocket axis r lies in the layers. The face of the pocket and slot farthest from the bed is a flat bridge 4.9 long in r, spanning from the cap to the motor wall. The hex corners point along z, in the bed plane. No support is needed.
+
+**Clearances:** bosses to coupling 4.07 in t (boss |t| ≥ 16.57, coupling r 12.5); bosses to pilot bore Ø38.1, no intersection; bosses lie outside the coupling windows in z (DERIVED).
+
+**Free-body row D-3** (Designer file): screw tension pulls the nut +r onto the pocket floor, which is the motor wall inner face. The load lies in the layer plane, the arm is 0, and the cap carries no load. Built as fix 3.
+
+**NEMA 23 fasteners for lane B2** (ISO 4762 M5 x 20, te_fast.n23_screw; nut ISO 4032 M5 s 8.0 m 4.7, te_fast.m5_nut):
+- **Screw axis:** radial, pointing inward (−r). Head underside at r 262.83 (motor face 257.83 + flange 5.0 ASSUMED); head top at r 267.83 (k 5.0); tip at r 242.83.
+- **Nut:** r 247.13 to 251.83, centre r 249.48; flats parallel to the radial-z plane, corners on z.
+- **Positions:** lobe frame t ±23.57, z_F -55.57 and -8.43. Per box instance in z_F (x, y), with the screw axis direction (cos a, sin a, 0):
+
+| Box | Hole (t, z_F) | Nut centre (x, y) | Head underside (x, y) | Tip (x, y) |
+|---|---|---|---|---|
+| te_support_box_90 | (-23.57, -55.57), (-23.57, -8.43) | (23.570, 249.480) | (23.570, 262.830) | (23.570, 242.830) |
+| te_support_box_90 | (+23.57, -55.57), (+23.57, -8.43) | (-23.570, 249.480) | (-23.570, 262.830) | (-23.570, 242.830) |
+| te_support_box_210 | (-23.57, -55.57), (-23.57, -8.43) | (-227.841, -104.328) | (-239.402, -111.003) | (-222.082, -101.003) |
+| te_support_box_210 | (+23.57, -55.57), (+23.57, -8.43) | (-204.271, -145.152) | (-215.832, -151.827) | (-198.512, -141.827) |
+| te_support_box_330 | (-23.57, -55.57), (-23.57, -8.43) | (204.271, -145.152) | (215.832, -151.827) | (198.512, -141.827) |
+| te_support_box_330 | (+23.57, -55.57), (+23.57, -8.43) | (227.841, -104.328) | (239.402, -111.003) | (222.082, -101.003) |
+
+Each row is two fasteners, one at each z_F given.
+
+**NEMA 17 fasteners for lane B2** (ISO 4762 M3 x 10, te_fast.n17_screw):
+- Heads on the motor wall inner face, r 248.83 to 251.83 (k 3.0); screw axis +r; tip at r 261.83, 4.0 into the motor flange.
+- Positions: lobe frame t ±15.5, z_F 44.41 and 75.41. The global (x, y) for lobe azimuth a is x = r cos a − t sin a, y = r sin a + t cos a, as for the NEMA 23.
+
+**te_motor_envelope:** the proxy gets reliefs so that these fasteners do not overlap it.
+- NEMA 23: four Ø10 x 10 reliefs behind the 5 flange at the corner holes, r 262.83 to 272.83 (ASSUMED).
+- NEMA 17: four Ø3 x 4.5 tapped-hole reliefs from the face, r 257.83 to 262.33 (ASSUMED; thread depth not on file).
+
+### Fix 4: renders
+
+- b1_te_stub_shaft.png and b1_lobe90_set.png re-render after the build, showing the Flat.
+- The tessellation script reads the rebuilt FCStds; no FreeCAD run until "go build".
+
+### Build after "go build" (params merge 7)
+
+- **Keys:** `te_b1_common.dims` now reads the merged te_box keys in place of the `LANE` constants; the values are unchanged.
+  - The pocket floor is `te_box.n23_nut_seat[0]` 251.83.
+  - `te_box.mount_split_z` 17.68 is asserted against its formula.
+  - The NEMA 17 relief depth is `te_box.n17_tap_relief_depth`.
+- **te_support_box:** built with `STEP8_PD_REBUILD=1`, exit 0. Preflight diverged as expected (the new N23 nut bosses and nut pockets features) and the rebuild flag authorized the overwrite. STEP8_PD_OK, 17 features, 369966.109 mm3 and 0.4699 kg per box (MEASURED). `mounts_on` is ["drill_ring"].
+- **te_motor_envelope:** exit 0, STEP8_PD_OK, TE_B1_RECORD_OK.
+- **Overlap:** lane B1 parts with the six pinions: 726 pairs, 0 over 0.01 mm3, worst 0.00000 (MEASURED).
+- **Renders:** b1_te_stub_shaft.png (flat visible on top) and b1_lobe90_set.png were redone.

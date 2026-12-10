@@ -124,3 +124,45 @@ Screws and nuts M4 to M6 are on hand (DN 32 (h)).
 - `python -m pytest tests/test_topend.py -q -m s4 -k "K1 or K2 or B"`: **18 passed, 10 failed.**
   - The only messages naming B2 parts are TE-B12 FP-8: their FCStds are newer than the shared probe, which needs a rerun.
   - Every other red names parts from other lanes or waits on the Designer: bevel, pinion and PSRU parts missing or not probed, B14, B15.
+
+## Sun-tie proxies and the shared probe runs (2026-12-10)
+
+- **te_fastener_heads, 47 to 50 instances (C3 geometry, te_sun.tie_*).** Rebuilt with DuplicateLabels on. Both sentinels present: `STEP8_PD_OK te_fastener_heads 50 Part::Feature`, `TE_B2_RECORD_OK` (MEASURED).
+  - te_head_sun_tie: ISO 4762 M5 x 50 head, Ø8.5 x 5.0, z_F -113.30 to -108.30.
+  - te_ptfe_sun_tie: 5.5 / 12 x 1.0, z_F -108.30 to -107.30, on the throat face.
+  - te_nut_sun_tie: DIN 985 M5, AF 8 x 5.0, z_F -66.45 to -61.45 on the pocket floor, corners along the θ 180 pocket axis.
+  - The carrier nuts follow te_psru.carrier_nut_z -107.30.
+- **Heads against the whole cache** (check_heads_cache.py, heads_vs_cache.json): 50 heads vs 237 instances, 78 pairs near by bbox, **0 over 0.01 mm3** (MEASURED).
+  - PTFE on the te_spider_out throat face: 0.000.
+  - Head on the PTFE: 0.000.
+  - Tie nut on the te_sun_shaft pocket floor: 0.000.
+  - Head to te_spider_out: 1.0 (the PTFE thickness).
+  - Flange heads and nuts, carrier nuts and retainer heads: contact at 0.000.
+  - Carrier CSK heads: 0.141 from the countersink cone.
+- **Shared probes: not completed; results/probes/topend.json and topend_fcstd.json are still the 02:03 files.**
+  1. Pre-P4d probe_topend: stopped on the orchestrator's order (unclipped gear commons).
+  2. Fcstd probe, chained after it: killed by me after more than 60 min at 20.6 GB RAM, before the no-time-cap instruction arrived.
+  3. Post-P4d probe_topend, started 08:55:39 alone, run time logged:
+     - Ended after **5302 s wall**, exit 127, with no sentinel and no traceback.
+     - At 1 h 08 min CPU it held 1.73 GB RAM, flat.
+     - Its log was last written at 08:56, after the FCStd loads. The probe prints nothing in its compute phase (internal sweep, clip_common), so the log does not show the part or pair it was on.
+     - The process was ended from outside this lane; I issued no kill on PID 6968.
+- s4 not run on fresh probes (the brief orders it after both probes).
+
+## Designer completeness fixes 1 and 2 (2026-12-10)
+
+- **te_cross_pin, 1 to 7 instances.** Added the 6 Ø3 x 28 pinion-to-stub pins.
+  - Position: on each stub axis at r 173.08, axis along t, centred (te_pinion.cross_pin_*; z_F te_bevel.apex_z_drill / apex_z_iris).
+  - Each instance has a `spin_axis`: z_F for the rod pin, the radial stub axis for the pinion pins.
+  - Both sentinels are present (MEASURED).
+- **te_fastener_heads, 50 to 98 instances.** All 48 new instances have `rotates: false` at instance level (ring-borne). Both sentinels are present.
+  - 12 box-pad M6 nuts on the 4 floor, z_F -72.0 to -66.8, corners on t (B1 slot).
+  - 12 NEMA 23 M5 x 20 heads: underside on the flange back at r 262.83 (flange 5.0 ASSUMED), in B1's envelope relief.
+  - 12 NEMA 23 M5 nuts on the pocket floor r 251.83, corners on z (B1 fix 3).
+  - 12 NEMA 17 M3 heads on the motor wall inner face, r 248.83 to 251.83 (te_fast.m3_head).
+- **Against the cache** (291 instances, including the new te_support_box and te_motor_envelope): 105 checked instances, 181 pairs near by bbox, **0 over 0.01 mm3** (MEASURED).
+  - Each pinion pin touches its pinion and its stub at 0.000.
+  - Each nut and M3 head touches its box at 0.000.
+  - Each M5 head touches its envelope at 0.000.
+- **Merge 7 key.** te_box.n23_nut_seat [251.83, 90.0] says "corners along t". B1's pocket has corners on z. The build reads the floor radius from the key and keeps the corners on z. The correction is in the key proposals.
+- **Renders.** b2_te_cross_pin.png and b2_te_fastener_heads.png were re-rendered.

@@ -1186,6 +1186,9 @@ def te_b8(tp, n_inst):
     it = tp.get("internal") or {}
     errs = [f"TE-B8 {a} | {b} common {v:.3f} mm3 > 0.01" for a, b, v in it.get("over", [])]
     errs += [f"TE-B8 {a} | {b} common unresolved (guard timeout, least {d:.6f})" for a, b, d in it.get("unresolved", [])]   # P4f
+    for f in it.get("fits", []):   # P4g declared fits: geometry check in place of the boolean
+        if not f.get("ok"):
+            errs.append(f"TE-B8 {f['a']} | {f['b']} declared fit gap {f.get('gap')} vs {f.get('want')} ({f.get('error') or 'outside tol'})")
     if it.get("pairs") != n_inst * (n_inst - 1) // 2:
         errs.append(f"TE-B8 {it.get('pairs')} pairs swept, {n_inst * (n_inst - 1) // 2} required")
     return errs
@@ -1512,6 +1515,20 @@ def test_ctrl_P4e_gear_tree_matches_full_calls(shape_ctrl):
     for k in ("tree_gap", "mesh_gap", "tree_gap_inproc"):
         assert f[k][0] == 0.0 and abs(f[k][1] - 0.13) <= 1e-6, (k, f)
     assert abs(t["flank_far"][0] - t["flank_far"][1]) <= 1e-6 and abs(t["flank_far"][1] - 3.5) <= 1e-6, t["flank_far"]
+
+
+@inv(4)
+def test_ctrl_TE_B8_declared_fit_by_geometry(shape_ctrl):
+    f = shape_ctrl["p4g_fits"]
+    assert f["line"]["ok"] and abs(f["line"]["gap"]) <= 1e-9, f["line"]                      # line-to-line D12 in D12 passes
+    assert not f["push"]["ok"] and abs(f["push"]["gap"] + 0.2) <= 1e-9, f["push"]            # pushed 0.2 past line-to-line fails
+    assert f["gap_13"]["ok"] and not f["gap_13_as_line"]["ok"], (f["gap_13"], f["gap_13_as_line"])   # stated gap read, not assumed
+    assert f["clip_seat"]["ok"] and not f["clip_push"]["ok"] and f["clip_push"]["common"] > 0.01, (f["clip_seat"], f["clip_push"])   # C3 method
+    assert f["seat"]["ok"] and not f["seat_push"]["ok"] and abs(f["seat_push"]["gap"] + 0.2) <= 1e-9, (f["seat"], f["seat_push"])
+    it = {"pairs": 1, "over": [], "unresolved": [], "fits": [dict(f["push"], a="te_stub_shaft_drill_90", b="te_pinion_drill_090")]}
+    fires(te_b8({"internal": it}, 2), "te_stub_shaft_drill_90 | te_pinion_drill_090 declared fit gap")
+    it["fits"] = [dict(f["line"], a="te_stub_shaft_drill_90", b="te_pinion_drill_090")]
+    assert te_b8({"internal": it}, 2) == [] or all("pairs swept" in e for e in te_b8({"internal": it}, 2))
 
 
 @inv(4)

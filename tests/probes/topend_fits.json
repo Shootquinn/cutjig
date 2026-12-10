@@ -1,0 +1,541 @@
+{
+ "doc": "Declared fits for probe_topend internal_sweep (amendment 12.6.4 P4g). Pairs listed here are checked by diameter (cyl: coaxial cylinder faces, gap = bore r - shaft r) or seat face (face: upper part's down face minus lower part's up face at z_key) against want within 0.005; no boolean runs on them. Method after results/topend/c3_fits.json (lane C3 pair()). clip: lane C3 method, both shapes clipped to their grown bbox intersection (grow max(3, want + 2)); least distance and common in the guarded worker; ok when common <= 0.01 and |least - want| <= tol; a timeout leaves the fit unresolved (not ok).",
+ "tol": 0.005,
+ "fits": [
+  {
+   "kind": "cyl",
+   "shaft": "te_stub_shaft_drill_90",
+   "bore": "te_pinion_drill_090",
+   "shaft_key": "te_pinion.shaft_d",
+   "bore_key": "te_pinion.bore_d",
+   "want": 0.0,
+   "note": "steel D12 stub in the printed CF-PC pinion round bore, line-to-line, pinned D3 (ruling 2026-12-10)"
+  },
+  {
+   "kind": "cyl",
+   "shaft": "te_stub_shaft_drill_210",
+   "bore": "te_pinion_drill_210",
+   "shaft_key": "te_pinion.shaft_d",
+   "bore_key": "te_pinion.bore_d",
+   "want": 0.0,
+   "note": "steel D12 stub in the printed CF-PC pinion round bore, line-to-line, pinned D3 (ruling 2026-12-10)"
+  },
+  {
+   "kind": "cyl",
+   "shaft": "te_stub_shaft_drill_330",
+   "bore": "te_pinion_drill_330",
+   "shaft_key": "te_pinion.shaft_d",
+   "bore_key": "te_pinion.bore_d",
+   "want": 0.0,
+   "note": "steel D12 stub in the printed CF-PC pinion round bore, line-to-line, pinned D3 (ruling 2026-12-10)"
+  },
+  {
+   "kind": "cyl",
+   "shaft": "te_stub_shaft_iris_90",
+   "bore": "te_pinion_iris_090",
+   "shaft_key": "te_pinion.shaft_d",
+   "bore_key": "te_pinion.bore_d",
+   "want": 0.0,
+   "note": "steel D12 stub in the printed CF-PC pinion round bore, line-to-line, pinned D3 (ruling 2026-12-10)"
+  },
+  {
+   "kind": "cyl",
+   "shaft": "te_stub_shaft_iris_210",
+   "bore": "te_pinion_iris_210",
+   "shaft_key": "te_pinion.shaft_d",
+   "bore_key": "te_pinion.bore_d",
+   "want": 0.0,
+   "note": "steel D12 stub in the printed CF-PC pinion round bore, line-to-line, pinned D3 (ruling 2026-12-10)"
+  },
+  {
+   "kind": "cyl",
+   "shaft": "te_stub_shaft_iris_330",
+   "bore": "te_pinion_iris_330",
+   "shaft_key": "te_pinion.shaft_d",
+   "bore_key": "te_pinion.bore_d",
+   "want": 0.0,
+   "note": "steel D12 stub in the printed CF-PC pinion round bore, line-to-line, pinned D3 (ruling 2026-12-10)"
+  },
+  {
+   "kind": "cyl",
+   "shaft": "te_ring_in",
+   "bore": "te_backcap_cup",
+   "shaft_key": "te_psru.ring_od",
+   "bore_key": "te_psru.ring_od",
+   "want": 0.0,
+   "note": "in ring OD line-to-line in the cup D220 bore (te_psru.ring_od; ruling 2026-12-10)"
+  },
+  {
+   "kind": "cyl",
+   "shaft": "te_ring_out",
+   "bore": "te_backcap_cup",
+   "shaft_key": "te_psru.ring_od",
+   "bore_key": "te_psru.ring_od",
+   "want": 0.0,
+   "note": "out ring OD line-to-line in the cup D220 bore (te_psru.ring_od; ruling 2026-12-10)"
+  },
+  {
+   "kind": "face",
+   "upper": "te_backcap_cup",
+   "lower": "te_ring_in",
+   "z_key": "te_backcap.shoulder_z",
+   "want": 0.0,
+   "note": "input ring top under the cup shoulder (te_backcap.shoulder_z; ruling 2026-12-10)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_out_030",
+   "b": "te_planet_pin_out_a",
+   "want": 0.0,
+   "note": "output planet bore D20 on the D20 pin (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_out",
+   "b": "te_planet_pin_out_a",
+   "want": 0.0,
+   "note": "pin in the spider blind hole, floor -111.10 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_out_030",
+   "b": "te_thrust_washer_out_lo_a",
+   "want": 0.0,
+   "note": "planet face on the lo thrust washer (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_out_030",
+   "b": "te_thrust_washer_out_hi_a",
+   "want": 0.0,
+   "note": "planet face on the hi thrust washer (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_out_150",
+   "b": "te_planet_pin_out_b",
+   "want": 0.0,
+   "note": "output planet bore D20 on the D20 pin (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_out",
+   "b": "te_planet_pin_out_b",
+   "want": 0.0,
+   "note": "pin in the spider blind hole, floor -111.10 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_out_150",
+   "b": "te_thrust_washer_out_lo_b",
+   "want": 0.0,
+   "note": "planet face on the lo thrust washer (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_out_150",
+   "b": "te_thrust_washer_out_hi_b",
+   "want": 0.0,
+   "note": "planet face on the hi thrust washer (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_out_270",
+   "b": "te_planet_pin_out_c",
+   "want": 0.0,
+   "note": "output planet bore D20 on the D20 pin (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_out",
+   "b": "te_planet_pin_out_c",
+   "want": 0.0,
+   "note": "pin in the spider blind hole, floor -111.10 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_out_270",
+   "b": "te_thrust_washer_out_lo_c",
+   "want": 0.0,
+   "note": "planet face on the lo thrust washer (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_out_270",
+   "b": "te_thrust_washer_out_hi_c",
+   "want": 0.0,
+   "note": "planet face on the hi thrust washer (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_in_018",
+   "b": "te_planet_pin_in_e",
+   "want": 0.0,
+   "note": "input planet bore D16 on the D16 pin (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_in",
+   "b": "te_planet_pin_in_e",
+   "want": 0.0,
+   "note": "pin in the spider blind hole, top -17.40 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_in_018",
+   "b": "te_thrust_washer_in_lo_e",
+   "want": 0.0,
+   "note": "planet face on the lo thrust washer (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_in_018",
+   "b": "te_thrust_washer_in_hi_e",
+   "want": 0.0,
+   "note": "planet face on the hi thrust washer (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_in_090",
+   "b": "te_planet_pin_in_a",
+   "want": 0.0,
+   "note": "input planet bore D16 on the D16 pin (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_in",
+   "b": "te_planet_pin_in_a",
+   "want": 0.0,
+   "note": "pin in the spider blind hole, top -17.40 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_in_090",
+   "b": "te_thrust_washer_in_lo_a",
+   "want": 0.0,
+   "note": "planet face on the lo thrust washer (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_in_090",
+   "b": "te_thrust_washer_in_hi_a",
+   "want": 0.0,
+   "note": "planet face on the hi thrust washer (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_in_162",
+   "b": "te_planet_pin_in_b",
+   "want": 0.0,
+   "note": "input planet bore D16 on the D16 pin (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_in",
+   "b": "te_planet_pin_in_b",
+   "want": 0.0,
+   "note": "pin in the spider blind hole, top -17.40 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_in_162",
+   "b": "te_thrust_washer_in_lo_b",
+   "want": 0.0,
+   "note": "planet face on the lo thrust washer (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_in_162",
+   "b": "te_thrust_washer_in_hi_b",
+   "want": 0.0,
+   "note": "planet face on the hi thrust washer (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_in_234",
+   "b": "te_planet_pin_in_c",
+   "want": 0.0,
+   "note": "input planet bore D16 on the D16 pin (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_in",
+   "b": "te_planet_pin_in_c",
+   "want": 0.0,
+   "note": "pin in the spider blind hole, top -17.40 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_in_234",
+   "b": "te_thrust_washer_in_lo_c",
+   "want": 0.0,
+   "note": "planet face on the lo thrust washer (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_in_234",
+   "b": "te_thrust_washer_in_hi_c",
+   "want": 0.0,
+   "note": "planet face on the hi thrust washer (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_in_306",
+   "b": "te_planet_pin_in_d",
+   "want": 0.0,
+   "note": "input planet bore D16 on the D16 pin (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_in",
+   "b": "te_planet_pin_in_d",
+   "want": 0.0,
+   "note": "pin in the spider blind hole, top -17.40 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_in_306",
+   "b": "te_thrust_washer_in_lo_d",
+   "want": 0.0,
+   "note": "planet face on the lo thrust washer (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_planet_in_306",
+   "b": "te_thrust_washer_in_hi_d",
+   "want": 0.0,
+   "note": "planet face on the hi thrust washer (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_carrier_out_top",
+   "b": "te_planet_pin_out_a",
+   "want": 0.0,
+   "note": "pin top in the carrier ring (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_carrier_out_top",
+   "b": "te_planet_pin_out_b",
+   "want": 0.0,
+   "note": "pin top in the carrier ring (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_carrier_out_top",
+   "b": "te_planet_pin_out_c",
+   "want": 0.0,
+   "note": "pin top in the carrier ring (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_out",
+   "b": "te_carrier_out_top",
+   "want": 0.0,
+   "note": "posts under the carrier ring, z_F -71.10 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_out",
+   "b": "te_thrust_washer_out_lo_a",
+   "want": 0.0,
+   "note": "lower output washer on the spider top -102.30 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_out",
+   "b": "te_thrust_washer_out_lo_b",
+   "want": 0.0,
+   "note": "lower output washer on the spider top -102.30 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_out",
+   "b": "te_thrust_washer_out_lo_c",
+   "want": 0.0,
+   "note": "lower output washer on the spider top -102.30 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_in",
+   "b": "te_thrust_washer_in_hi_a",
+   "want": 0.0,
+   "note": "upper input washer under the spider -26.20 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_in",
+   "b": "te_thrust_washer_in_hi_b",
+   "want": 0.0,
+   "note": "upper input washer under the spider -26.20 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_in",
+   "b": "te_thrust_washer_in_hi_c",
+   "want": 0.0,
+   "note": "upper input washer under the spider -26.20 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_in",
+   "b": "te_thrust_washer_in_hi_d",
+   "want": 0.0,
+   "note": "upper input washer under the spider -26.20 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_in",
+   "b": "te_thrust_washer_in_hi_e",
+   "want": 0.0,
+   "note": "upper input washer under the spider -26.20 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_in",
+   "b": "te_sun_bushing_upper",
+   "want": 0.0,
+   "note": "bushing in the D30 counterbore (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_sun_shaft",
+   "b": "te_sun_bushing_upper",
+   "want": 0.0,
+   "note": "journal D25 in the bushing (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_sun_shaft",
+   "b": "te_ptfe_washer_sun_upper",
+   "want": 0.0,
+   "note": "hub top -27.20 on the upper PTFE (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_in",
+   "b": "te_ptfe_washer_sun_upper",
+   "want": 0.0,
+   "note": "upper PTFE under the input spider -26.20 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_in",
+   "b": "te_ptfe_washer_aft",
+   "want": 0.0,
+   "note": "aft PTFE on the input spider top -14.20 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_out",
+   "b": "te_ptfe_washer_bottom",
+   "want": 0.2,
+   "note": "bottom PTFE under the output spider: 0.20 running gap (Topologist ruling) (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_ring_out",
+   "b": "te_ring_spacer_lower",
+   "want": 0.0,
+   "note": "output ring on the lower spacer -88.30 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_ring_out",
+   "b": "te_ring_spacer_mid",
+   "want": 0.0,
+   "note": "mid spacer on the output ring -72.30 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_ring_in",
+   "b": "te_ring_spacer_mid",
+   "want": 0.0,
+   "note": "input ring on the mid spacer -56.20 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_ring_out",
+   "b": "te_dowel_ring_pin_out_090",
+   "want": 0.0,
+   "note": "ring pin D4 in the flat-floored ring hole, r 106 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_ring_out",
+   "b": "te_dowel_ring_pin_out_210",
+   "want": 0.0,
+   "note": "ring pin D4 in the flat-floored ring hole, r 106 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_ring_out",
+   "b": "te_dowel_ring_pin_out_330",
+   "want": 0.0,
+   "note": "ring pin D4 in the flat-floored ring hole, r 106 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_ring_in",
+   "b": "te_dowel_ring_pin_in_090",
+   "want": 0.0,
+   "note": "ring pin D4 in the flat-floored ring hole, r 106 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_ring_in",
+   "b": "te_dowel_ring_pin_in_210",
+   "want": 0.0,
+   "note": "ring pin D4 in the flat-floored ring hole, r 106 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_ring_in",
+   "b": "te_dowel_ring_pin_in_330",
+   "want": 0.0,
+   "note": "ring pin D4 in the flat-floored ring hole, r 106 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_sun_shaft",
+   "b": "te_rod",
+   "want": 0.0,
+   "note": "rod hex in the sun socket, line-to-line (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_sun_shaft",
+   "b": "te_spider_out",
+   "want": 0.0,
+   "note": "seat: male cone on the female cone (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_sun_shaft",
+   "b": "te_carrier_out_top",
+   "want": 4.0,
+   "note": "waist D52 to the carrier ring bore r 30 (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_out",
+   "b": "te_nut_carrier_090",
+   "want": 0.0,
+   "note": "carrier nut in the spider-rim pocket (proxy at te_psru.carrier_nut_z as built by B2) (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_out",
+   "b": "te_nut_carrier_210",
+   "want": 0.0,
+   "note": "carrier nut in the spider-rim pocket (proxy at te_psru.carrier_nut_z as built by B2) (lane C3 fit, results/topend/c3_fits.json)"
+  },
+  {
+   "kind": "clip",
+   "a": "te_spider_out",
+   "b": "te_nut_carrier_330",
+   "want": 0.0,
+   "note": "carrier nut in the spider-rim pocket (proxy at te_psru.carrier_nut_z as built by B2) (lane C3 fit, results/topend/c3_fits.json)"
+  }
+ ]
+}

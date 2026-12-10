@@ -5,15 +5,20 @@ Tree per instance (all sketch features, no Boolean):
   Bulkhead        r 178.83 to 188.83 wall to wall, pad top to box top (free-body row B1-1)
   Motor mount n23 motor wall r 251.83 to 257.83 (te_box.motor_wall_t), pad top to the split between the motors
   Motor mount n17 motor wall from the split to the box top
+  N23 nut bosses  4 bosses on the motor wall inner face at the NEMA 23 bolt pattern (t +-16.57 to +-30, z_hole +-7, r 244.83 to 251.83), fused to the
+                  side wall; the lower pair runs down to the pad top (Designer completeness fix 3)
   Bushing tubes   OD 28 on each stub axis (z_F apex_z_drill -32.00, apex_z_iris 59.91), r 178.83 to 218.83 (te_box.bushing_tube, LR2 F3)
   Stub ribs       z_stub +-5, wall to wall over the tube length (LR2 F3)
   Tube bores      D16 (te_box.bushing_od) through both tubes: both bushings in one bore
   Pilot bore n23  D38.1 (te_box.n23_pilot) through the motor wall;  N23 bolt pattern 4 x D5.5 on the 47.14 square
+  N23 nut pockets 4 x M5 hex 8.2 x 4.9, floor on the motor wall inner face r 251.83 (nut pulled +r onto it), corners on z, entry slot up (+z) through
+                  the boss top: the nut drops in from above and is held against turning; the screw goes in from the motor side, no tool in the box
   Pilot bore n17  D22 (te_box.n17_pilot);  N17 bolt pattern 4 x D3.4 on the 31.0 square
   Coupling windows  both side walls, r 222.83 to 247.83, z_stub +-15 (set-screw access)
   Bolt holes      4 x D6.6 (te_box.bolt_hole_d) at ring.support_box_holes, through the pad
   Nut pockets     4 x M6 hex (te_box.nut_pockets 10.2 x 5.4) on te_box.nut_floor 4, entry slot along t to the pad side face
 Run: freecadcmd build_parts/pd_te_support_box.py from the repo root. Sentinel STEP8_PD_OK, then TE_B1_RECORD_OK."""
+import math
 import os
 import sys
 
@@ -24,8 +29,8 @@ import te_b1_common as C  # noqa: E402  (sets STEP8_PD_DIR before step8pd)
 import step8pd as pd  # noqa: E402
 
 PART = "te_support_box"
-FEATS = ["Base pad", "Side walls", "Bulkhead", "Motor mount n23", "Motor mount n17", "Bushing tubes", "Stub ribs", "Tube bores", "Pilot bore n23",
-         "N23 bolt pattern", "Pilot bore n17", "N17 bolt pattern", "Coupling windows", "Bolt holes", "Nut pockets"]
+FEATS = ["Base pad", "Side walls", "Bulkhead", "Motor mount n23", "Motor mount n17", "N23 nut bosses", "Bushing tubes", "Stub ribs", "Tube bores",
+         "Pilot bore n23", "N23 bolt pattern", "N23 nut pockets", "Pilot bore n17", "N17 bolt pattern", "Coupling windows", "Bolt holes", "Nut pockets"]
 
 
 def ids(d):
@@ -37,6 +42,25 @@ def bolt_pts(sq, zc):
     return [(-h, zc - h), (h, zc - h), (h, zc + h), (-h, zc + h)]
 
 
+def n23_nuts(d):
+    """NEMA 23 M5 nut provision in the lobe frame: per hole (t, z) the boss rectangle (t0, t1, z0, z1), the pocket outline in (t, z) and the r values."""
+    z = d["z_stub"]["drill"]
+    a = d["n23_nut_pocket"][0] / 2.0
+    c = a / math.cos(math.radians(30))
+    hz, dep = d["n23_boss"]
+    out = []
+    for t, zc in bolt_pts(d["n23"]["bolt_sq"], z):
+        sgn = 1.0 if t > 0 else -1.0
+        tb = sorted((t - sgn * hz, sgn * d["wall_in"]))
+        zb0 = zc - hz if zc - hz - d["pad_top"] > d["boss_snap"] else d["pad_top"]
+        top = zc + hz
+        poly = [(t - a, zc - c / 2), (t, zc - c), (t + a, zc - c / 2), (t + a, top + 1.0), (t - a, top + 1.0)]
+        out.append({"t": t, "z": zc, "boss": (tb[0], tb[1], zb0, top), "poly": poly})
+    r_floor = d["n23_nut_seat_r"]
+    return out, {"boss_r": (d["mw_r0"] - dep, d["mw_r0"]), "pocket_r": (r_floor - d["n23_nut_pocket"][1], r_floor),
+                 "hole_depth": d["mf_r"] - (d["mw_r0"] - dep) + d["hole_overrun"]}
+
+
 def reference(d):
     """OCCT reference solid in the lobe frame (same numbers, primitive construction)."""
     zs, wi, hw = d["z_stub"], d["wall_in"], d["half_w"]
@@ -45,6 +69,8 @@ def reference(d):
            C.box(d["r_in"], d["r_face"], wi, hw, zp, zt), C.box(d["r_in"], d["r_face"], -hw, -wi, zp, zt),
            C.box(d["r_in"], d["r_in"] + d["bulkhead_t"], -wi, wi, zp, zt),
            C.box(d["mw_r0"], d["mf_r"], -wi, wi, zp, d["mm_split"]), C.box(d["mw_r0"], d["mf_r"], -wi, wi, d["mm_split"], zt)]
+    nuts, nr = n23_nuts(d)
+    add += [C.box(nr["boss_r"][0], nr["boss_r"][1], n["boss"][0], n["boss"][1], n["boss"][2], n["boss"][3]) for n in nuts]
     for s in ("drill", "iris"):
         add.append(C.cyl_x(d["tube_od"], d["tube_r"][0], d["tube_r"][1], 0.0, zs[s]))
         add.append(C.box(d["tube_r"][0], d["tube_r"][1], -wi, wi, zs[s] - d["rib_t"] / 2, zs[s] + d["rib_t"] / 2))
@@ -56,9 +82,14 @@ def reference(d):
         hd = d["n23_hole_d"] if s == "drill" else d["n17_hole_d"]
         x0 = d["mw_r0"] - d["hole_overrun"]
         cut.append(C.cyl_x(m["pilot"][0], x0, d["mf_r"], 0.0, zs[s]))
-        cut += [C.cyl_x(hd, x0, d["mf_r"], t, z) for t, z in bolt_pts(m["bolt_sq"], zs[s])]
+        xb = d["mf_r"] - nr["hole_depth"] if s == "drill" else x0
+        cut += [C.cyl_x(hd, xb, d["mf_r"], t, z) for t, z in bolt_pts(m["bolt_sq"], zs[s])]
         wr0, wr1 = d["tube_r"][1] + d["window_r_margin"], d["mw_r0"] - d["window_r_margin"]
         cut.append(C.box(wr0, wr1, -hw - 1, hw + 1, zs[s] - d["window_half_h"], zs[s] + d["window_half_h"]))
+    import Part
+    for n in nuts:
+        w = Part.makePolygon([C.V(nr["pocket_r"][0], t, z) for t, z in n["poly"]] + [C.V(nr["pocket_r"][0], n["poly"][0][0], n["poly"][0][1])])
+        cut.append(Part.Face(w).extrude(C.V(nr["pocket_r"][1] - nr["pocket_r"][0], 0, 0)))
     for r, t in d["holes"]:
         cut.append(C.cyl_z(d["bolt_hole_d"], z0 - 1.0, zp, r, t))
         zn = z0 + d["nut_floor"]
@@ -98,6 +129,13 @@ def build_body(pb, d, iid, lobe):
     rect(sk, d["mw_r0"], d["mf_r"], -wi, wi, "m")
     C.lab(pb.pad(b, sk, zt - d["mm_split"], "MotorMountN"), "Motor mount n17")
 
+    nuts, nr = n23_nuts(d)
+    sk = pb.sketch(b, "N23BossOutlines", "YZ", pd.off(0, 0, nr["boss_r"][0]))
+    for k, n in enumerate(nuts):
+        t0, t1, za, zb = n["boss"]
+        rect(sk, t0, t1, za, zb, f"nb{k}_", ("t", "z"))
+    C.lab(pb.pad(b, sk, nr["boss_r"][1] - nr["boss_r"][0], "N23NutBosses"), "N23 nut bosses")
+
     # YZ sketches: sketch x = t, sketch y = z_F, normal +r; offset n = r of the sketch plane
     sk = pb.sketch(b, "TubeCircles", "YZ", pd.off(0, 0, d["tube_r"][0]))
     pb.circle(sk, 0.0, zs["drill"], d["tube_od"], "tube_drill")
@@ -116,7 +154,7 @@ def build_body(pb, d, iid, lobe):
 
     for s, mk, hd in (("drill", "n23", d["n23_hole_d"]), ("iris", "n17", d["n17_hole_d"])):
         m = d[mk]
-        dep = d["mw_t"] + d["hole_overrun"]
+        dep = nr["hole_depth"] if mk == "n23" else d["mw_t"] + d["hole_overrun"]
         sk = pb.sketch(b, f"Pilot{mk.upper()}Centre", "YZ", pd.off(0, 0, d["mf_r"]))
         pb.circle(sk, 0.0, zs[s], m["pilot"][0], "pilot_" + mk)
         C.lab(pb.hole(b, sk, m["pilot"][0], "PilotBore", depth=dep), f"Pilot bore {mk}")
@@ -124,6 +162,11 @@ def build_body(pb, d, iid, lobe):
         for k, (t, z) in enumerate(bolt_pts(m["bolt_sq"], zs[s])):
             pb.circle(sk, t, z, hd, f"{mk}_bolt{k}")
         C.lab(pb.hole(b, sk, hd, "BoltPattern", depth=dep), f"{mk.upper()} bolt pattern")
+        if mk == "n23":
+            sk = pb.sketch(b, "N23NutPocketOutlines", "YZ", pd.off(0, 0, nr["pocket_r"][1]))
+            for k, n in enumerate(nuts):
+                pb.poly(sk, n["poly"], f"np{k}_", ("t", "z"))
+            C.lab(pb.pocket(b, sk, nr["pocket_r"][1] - nr["pocket_r"][0], "N23NutPockets"), "N23 nut pockets")
 
     # XZ sketch: sketch x = r, sketch y = z_F, normal -t; offset n puts the plane at t = -n; pocket cuts toward +t
     sk = pb.sketch(b, "WindowOutlines", "XZ", pd.off(0, 0, hw + 1.0))

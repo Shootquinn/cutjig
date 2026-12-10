@@ -24,12 +24,13 @@ for jp in sorted(CACHE.glob("*.json")):
             shapes[ins["id"]] = s.Solids[0] if len(s.Solids) == 1 else s
             owner[ins["id"]] = jp.stem
     App.closeDocument(doc.Name)
-heads = [i for i in shapes if owner[i] == "te_fastener_heads"]
+CHECK = (os.environ.get("B2_CHECK_PARTS") or "te_fastener_heads").split(",")
+heads = [i for i in shapes if owner[i] in CHECK]
 rows, over = [], []
 for h in heads:
     A = shapes[h].BoundBox
     for o, s in shapes.items():
-        if o == h or owner[o] == "te_fastener_heads" and o < h:
+        if o == h or owner[o] in CHECK and o < h:
             continue
         Bb = s.BoundBox
         if (max(A.XMin, Bb.XMin) - min(A.XMax, Bb.XMax) > 1e-6 or max(A.YMin, Bb.YMin) - min(A.YMax, Bb.YMax) > 1e-6

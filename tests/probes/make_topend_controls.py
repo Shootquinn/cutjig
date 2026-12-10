@@ -68,6 +68,27 @@ def stand_in_gear(r, n, h=20.0):
     return sh.Solids[0]
 
 
+def p4g_fits():
+    """P4g declared fits by geometry: D12 shaft in a D12 bore (line-to-line), the shaft pushed 0.2 past line-to-line, a 0.13 declared gap;
+    a ring seated under a shoulder face and the same ring 0.2 into it."""
+    class C:
+        @staticmethod
+        def get(p, k):
+            return p[k]
+    p = {"s": 12.0, "b": 12.0, "z": 10.0}
+    block = box(-20, -20, 0, 40, 40, 20).cut(Part.makeCylinder(6.0, 20.0, V(0, 0, 0)))
+    block_13 = box(-20, -20, 0, 40, 40, 20).cut(Part.makeCylinder(6.13, 20.0, V(0, 0, 0)))
+    shapes = {"shaft": Part.makeCylinder(6.0, 40.0, V(0, 0, -10)), "shaft_push": Part.makeCylinder(6.2, 40.0, V(0, 0, -10)),
+              "bore": block, "bore_13": block_13,
+              "upper": box(-20, -20, 10, 40, 40, 5), "lower": box(-10, -10, 0, 20, 20, 10), "lower_push": box(-10, -10, 0, 20, 20, 10.2)}
+    cyl = lambda s, b, w: PT.fit_check({"kind": "cyl", "shaft": s, "bore": b, "shaft_key": "s", "bore_key": "b", "want": w, "tol": 0.005}, shapes, p, C)   # noqa: E731
+    face = lambda lo: PT.fit_check({"kind": "face", "upper": "upper", "lower": lo, "z_key": "z", "want": 0.0, "tol": 0.005}, shapes, p, C)   # noqa: E731
+    clip = lambda a, b, w: PT.fit_check({"kind": "clip", "a": a, "b": b, "want": w, "tol": 0.005}, shapes, p, C)   # noqa: E731
+    return {"clip_seat": clip("upper", "lower", 0.0), "clip_push": clip("upper", "lower_push", 0.0),
+            "line": cyl("shaft", "bore", 0.0), "push": cyl("shaft_push", "bore", 0.0), "gap_13": cyl("shaft", "bore_13", 0.13),
+            "gap_13_as_line": cyl("shaft", "bore_13", 0.0), "seat": face("lower"), "seat_push": face("lower_push")}
+
+
 def p4e_tree():
     """P4e precondition: GearTree common and dist against the full-shape calls (amendment 12.6.4 P4e)."""
     t0 = time.time()
@@ -158,6 +179,7 @@ def main():
     out["p4d_clear"] = PT.clip_common(planet(39.8), ring, 3.0)[0]
     out["p4d_sweep"] = PT.internal_sweep({"te_planet_0": push, "te_ring_0": ring}, {"te_planet_0"})
     out["p4e_tree"] = p4e_tree()
+    out["p4g_fits"] = p4g_fits()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print("TOPEND_CONTROLS_OK %.1f s" % (time.time() - t0), flush=True)

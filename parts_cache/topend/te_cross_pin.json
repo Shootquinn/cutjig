@@ -9,23 +9,35 @@
  "features": [
   "pin"
  ],
- "mass_kg": 0.0016,
- "volume_mm3": 197.92,
+ "mass_kg": 0.0109,
+ "volume_mm3": 1385.442,
  "bbox": [
-  -14.0,
-  -1.5,
-  18.41,
-  14.0,
-  1.5,
-  21.41
+  -158.191,
+  -99.414,
+  -33.5,
+  158.191,
+  174.58,
+  61.41
  ],
  "density_g_cm3": 7.85,
  "step": "output/topend/te_cross_pin.step",
  "record": {
-  "d": 3.0,
-  "l": 28.0,
-  "z": 19.91,
-  "axis": "x"
+  "rod_pin": {
+   "d": 3.0,
+   "l": 28.0,
+   "z": 19.91,
+   "axis": "x"
+  },
+  "pinion_pins": {
+   "d": 3.0,
+   "l": 28.0,
+   "r": 173.08,
+   "axis": "t",
+   "z": {
+    "drill": -32.0,
+    "iris": 59.91
+   }
+  }
  },
  "instances": [
   {
@@ -40,7 +52,182 @@
     14.0,
     1.5,
     21.41
-   ]
+   ],
+   "spin_axis": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "joint": "rod to iris flange hub"
+  },
+  {
+   "id": "te_cross_pin_drill_090",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 197.92,
+   "bbox": [
+    -14.0,
+    171.58,
+    -33.5,
+    14.0,
+    174.58,
+    -30.5
+   ],
+   "spin_axis": [
+    [
+     0.0,
+     0.0,
+     -32.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "joint": "pinion drill 90 to stub shaft"
+  },
+  {
+   "id": "te_cross_pin_drill_210",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 197.92,
+   "bbox": [
+    -158.191,
+    -99.414,
+    -33.5,
+    -141.593,
+    -73.666,
+    -30.5
+   ],
+   "spin_axis": [
+    [
+     0.0,
+     0.0,
+     -32.0
+    ],
+    [
+     -0.866025403784,
+     -0.5,
+     0.0
+    ]
+   ],
+   "joint": "pinion drill 210 to stub shaft"
+  },
+  {
+   "id": "te_cross_pin_drill_330",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 197.92,
+   "bbox": [
+    141.593,
+    -99.414,
+    -33.5,
+    158.191,
+    -73.666,
+    -30.5
+   ],
+   "spin_axis": [
+    [
+     0.0,
+     0.0,
+     -32.0
+    ],
+    [
+     0.866025403784,
+     -0.5,
+     0.0
+    ]
+   ],
+   "joint": "pinion drill 330 to stub shaft"
+  },
+  {
+   "id": "te_cross_pin_iris_090",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 197.92,
+   "bbox": [
+    -14.0,
+    171.58,
+    58.41,
+    14.0,
+    174.58,
+    61.41
+   ],
+   "spin_axis": [
+    [
+     0.0,
+     0.0,
+     59.91
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "joint": "pinion iris 90 to stub shaft"
+  },
+  {
+   "id": "te_cross_pin_iris_210",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 197.92,
+   "bbox": [
+    -158.191,
+    -99.414,
+    58.41,
+    -141.593,
+    -73.666,
+    61.41
+   ],
+   "spin_axis": [
+    [
+     0.0,
+     0.0,
+     59.91
+    ],
+    [
+     -0.866025403784,
+     -0.5,
+     0.0
+    ]
+   ],
+   "joint": "pinion iris 210 to stub shaft"
+  },
+  {
+   "id": "te_cross_pin_iris_330",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 197.92,
+   "bbox": [
+    141.593,
+    -99.414,
+    58.41,
+    158.191,
+    -73.666,
+    61.41
+   ],
+   "spin_axis": [
+    [
+     0.0,
+     0.0,
+     59.91
+    ],
+    [
+     0.866025403784,
+     -0.5,
+     0.0
+    ]
+   ],
+   "joint": "pinion iris 330 to stub shaft"
   }
  ],
  "rotates_axis": [
@@ -55,5 +242,5 @@
    1.0
   ]
  ],
- "stock": "ISO 2338 / ISO 8734 dowel 3 x 28 (on hand or buy list)"
+ "stock": "ISO 2338 / ISO 8734 dowel 3 x 28, 7 off (on hand or buy list)"
 }

@@ -2,7 +2,8 @@
 step8pd.proxy_part; parity skip rule FP-4, FP-10, FP-11, FP-12; TE-B1 accepts Part::Feature for te_ proxies, 12.6.1 A4). Step 12.6.4 lane B1.
 Each instance is one fused solid in z_F (lobe frame rotated to the lobe azimuth): pilot boss (in the box pilot bore, line to line), front shaft (in the
 coupling motor bore, line to line), body (frame square x body length behind the motor face r 257.83), rear keep-out (te_box.n23_rear_keepout 14 /
-n17_rear_keepout 35, frame square), and for the NEMA 23 the side lead box over the rear 20 of the body, 35 above its +z_F face (te_box.n23_lead_box).
+n17_rear_keepout 35, frame square), for the NEMA 23 four head reliefs D10 x 10 behind the 5 flange at the corner holes (ASSUMED; M5 heads
+of the motor screws, Designer completeness fix 3), for the NEMA 17 four D3 x 4.5 tapped holes at the corners (ASSUMED), and for the NEMA 23 the side lead box over the rear 20 of the body, 35 above its +z_F face (te_box.n23_lead_box).
 Run: freecadcmd build_parts/pd_te_motor_envelope.py from the repo root."""
 import os
 import sys
@@ -27,6 +28,23 @@ def envelope(d, s):
     parts = [C.cyl_x(m["pilot"][0], f - m["pilot"][1], f, 0.0, z),
              C.cyl_x(d["motor_shaft_d"][mk], f - d["motor_shaft_l"][mk], f, 0.0, z),
              C.box(f, f + m["body"] + m["rear"], -h, h, z - h, z + h)]
+    env = C.fuse_all(parts)
+    if mk == "n23":                    # relief behind the flange at each corner hole for the M5 heads (screws in from the motor side; Designer fix 3)
+        rd, rl = d["n23_head_relief"]
+        r0 = f + d["n23_flange_t"]
+        hb = m["bolt_sq"] / 2.0
+        for t, zz in ((-hb, z - hb), (hb, z - hb), (hb, z + hb), (-hb, z + hb)):
+            env = env.cut(C.cyl_x(rd, r0, r0 + rl, t, zz))
+        env = env.removeSplitter()
+        env = env.Solids[0] if len(env.Solids) == 1 else env
+    if mk == "n17":                    # tapped corner holes for the M3 screws driven from inside the box (ASSUMED depth: screw past the wall + 0.5)
+        hb = m["bolt_sq"] / 2.0
+        dep = d["n17_tap_relief_depth"]
+        for t, zz in ((-hb, z - hb), (hb, z - hb), (hb, z + hb), (-hb, z + hb)):
+            env = env.cut(C.cyl_x(d["n17_screw"][0], f, f + dep, t, zz))
+        env = env.removeSplitter()
+        env = env.Solids[0] if len(env.Solids) == 1 else env
+    parts = [env]
     if m["lead"]:
         L, w, ht = m["lead"]
         parts.append(C.box(f + m["body"] - L, f + m["body"], -w / 2, w / 2, z + h, z + h + ht))

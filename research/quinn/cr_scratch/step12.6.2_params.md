@@ -153,3 +153,14 @@ Check: `-m "s2 or s3"` 36 passed.
 - te_psru.tool_overrun 1.0, ring_pin_floor "flat" (DECLARED); planet_hub_out [29.40, -101.30, -88.30], planet_hub_in [15.52, -40.20, -27.20] (MEASURED, PG); te_sun.tie_nut_pocket [8.2, 5.2, 4.7] (DECLARED). te_geo_psru.tie() still draws the pocket 4.9 tall; the build reads the keys (PSRU lane to align).
 
 Check: `-m "s2 or s3"` 36 passed.
+
+## Key merge 7 (12.6.4 Designer completeness fixes 1 to 3)
+
+- Lane B1 (fix 3, motor-wall M5 nut pockets and motor envelope clearance): te_box.n23_nut_pocket [8.2, 4.9], n23_boss [7.0, 7.0], boss_snap 2.0 (DECLARED); n23_flange_t 5.0, n23_head_relief [10.0, 10.0], n17_tap_relief_depth 4.5 (ASSUMED). Tags as proposed. The file tags 3 of the 6 ASSUMED; the brief said 4.
+- Lane B2 (fixes 1 and 2): te_fast.m3_head [5.5, 3.0] (DECLARED). te_box.n23_nut_seat was proposed "PENDING lane B1". PENDING is not a te_ status, so it is entered as [251.83, 90.0] (mm, deg; DECLARED): the floor radius is the lane B1 pocket floor (motor wall inner face) and the clocking is the lane B2 default, corners along t. The pinion cross pins and the box-pad nut proxies read existing keys only.
+
+Check: `-m s2` green (16 passed).
+
+## Key merge 7 correction
+
+`te_box.n23_nut_seat` changed from [251.83, 90.0] to [251.83, 0.0] (mm, deg), DECLARED. Entry [1] is the hex corner clocking in the lobe frame: 0.0 puts the corners on z, matching B1's pocket (fix 3) and pd_te_fastener_heads N23_NUT_CORNER_DEG 0. The 90.0 entry was B2's corners-along-t placeholder. Source: step12.6.4_key_proposals_b2.md, correction to merge 7. Radius 251.83 unchanged. `-m s2`: 16 passed.

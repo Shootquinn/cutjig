@@ -7,17 +7,17 @@
  "rotates": true,
  "frame": "z_F",
  "features": [
-  "ISO 4762 M6 heads dk x k (flange, box-to-ring), ISO 4032 M6 and M5 nuts as hex prisms, ISO 10642 M5 heads as 90 deg cones, ISO 4762 M4 heads, sun tie: ISO 4762 M5 x 50 head, PTFE washer 5.5/12 x 1.0, DIN 985 M5 nut; 50 instances"
+  "ISO 4762 M6 heads dk x k (flange, box-to-ring), ISO 4032 M6 and M5 nuts as hex prisms, ISO 10642 M5 heads as 90 deg cones, ISO 4762 M4 heads, box pad M6 nuts, NEMA 23 M5 heads and nuts, NEMA 17 ISO 4762 M3 heads, sun tie: ISO 4762 M5 x 50 head, PTFE washer 5.5/12 x 1.0, DIN 985 M5 nut; 98 instances"
  ],
- "mass_kg": 0.1512,
- "volume_mm3": 19258.728,
+ "mass_kg": 0.2516,
+ "volume_mm3": 32048.731,
  "bbox": [
-  -235.738,
-  -152.651,
+  -245.858,
+  -158.008,
   -113.3,
-  235.738,
-  257.0,
-  12.0
+  245.858,
+  267.83,
+  78.16
  ],
  "density_g_cm3": 7.85,
  "step": "output/topend/te_fastener_heads.step",
@@ -729,6 +729,726 @@
    "rotates": true
   },
   {
+   "id": "te_nut_box_090_238_m",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 450.333,
+   "bbox": [
+    19.226,
+    233.0,
+    -72.0,
+    30.774,
+    243.0,
+    -66.8
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_box_090_238_p",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 450.333,
+   "bbox": [
+    -30.774,
+    233.0,
+    -72.0,
+    -19.226,
+    243.0,
+    -66.8
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_box_090_252_m",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 450.333,
+   "bbox": [
+    19.226,
+    247.0,
+    -72.0,
+    30.774,
+    257.0,
+    -66.8
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_box_090_252_p",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 450.333,
+   "bbox": [
+    -30.774,
+    247.0,
+    -72.0,
+    -19.226,
+    257.0,
+    -66.8
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_box_210_238_m",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 450.333,
+   "bbox": [
+    -224.388,
+    -102.349,
+    -72.0,
+    -212.841,
+    -92.349,
+    -66.8
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_box_210_238_p",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 450.333,
+   "bbox": [
+    -199.388,
+    -145.651,
+    -72.0,
+    -187.841,
+    -135.651,
+    -66.8
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_box_210_252_m",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 450.333,
+   "bbox": [
+    -236.512,
+    -109.349,
+    -72.0,
+    -224.965,
+    -99.349,
+    -66.8
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_box_210_252_p",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 450.333,
+   "bbox": [
+    -211.512,
+    -152.651,
+    -72.0,
+    -199.965,
+    -142.651,
+    -66.8
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_box_330_238_m",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 450.333,
+   "bbox": [
+    187.841,
+    -145.651,
+    -72.0,
+    199.388,
+    -135.651,
+    -66.8
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_box_330_238_p",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 450.333,
+   "bbox": [
+    212.841,
+    -102.349,
+    -72.0,
+    224.388,
+    -92.349,
+    -66.8
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_box_330_252_m",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 450.333,
+   "bbox": [
+    199.965,
+    -152.651,
+    -72.0,
+    211.512,
+    -142.651,
+    -66.8
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_box_330_252_p",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 450.333,
+   "bbox": [
+    224.965,
+    -109.349,
+    -72.0,
+    236.512,
+    -99.349,
+    -66.8
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_n23_090_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 260.5,
+   "bbox": [
+    -27.57,
+    247.13,
+    -13.049,
+    -19.57,
+    251.83,
+    -3.811
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n23_090_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -27.82,
+    262.83,
+    -12.68,
+    -19.32,
+    267.83,
+    -4.18
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_n23_090_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 260.5,
+   "bbox": [
+    19.57,
+    247.13,
+    -13.049,
+    27.57,
+    251.83,
+    -3.811
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n23_090_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    19.32,
+    262.83,
+    -12.68,
+    27.82,
+    267.83,
+    -4.18
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_n23_090_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 260.5,
+   "bbox": [
+    19.57,
+    247.13,
+    -60.189,
+    27.57,
+    251.83,
+    -50.951
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n23_090_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    19.32,
+    262.83,
+    -59.82,
+    27.82,
+    267.83,
+    -51.32
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_n23_090_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 260.5,
+   "bbox": [
+    -27.57,
+    247.13,
+    -60.189,
+    -19.57,
+    251.83,
+    -50.951
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n23_090_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -27.82,
+    262.83,
+    -59.82,
+    -19.32,
+    267.83,
+    -51.32
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n17_090_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    -18.25,
+    248.83,
+    72.66,
+    -12.75,
+    251.83,
+    78.16
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n17_090_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    12.75,
+    248.83,
+    72.66,
+    18.25,
+    251.83,
+    78.16
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n17_090_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    12.75,
+    248.83,
+    41.66,
+    18.25,
+    251.83,
+    47.16
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n17_090_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    -18.25,
+    248.83,
+    41.66,
+    -12.75,
+    251.83,
+    47.16
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_n23_210_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 260.5,
+   "bbox": [
+    -208.306,
+    -149.791,
+    -13.049,
+    -200.236,
+    -140.513,
+    -3.811
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n23_210_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -222.288,
+    -158.008,
+    -12.68,
+    -213.707,
+    -148.147,
+    -4.18
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_n23_210_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 260.5,
+   "bbox": [
+    -231.876,
+    -108.967,
+    -13.049,
+    -223.806,
+    -99.689,
+    -3.811
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n23_210_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -245.858,
+    -117.183,
+    -12.68,
+    -237.277,
+    -107.322,
+    -4.18
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_n23_210_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 260.5,
+   "bbox": [
+    -231.876,
+    -108.967,
+    -60.189,
+    -223.806,
+    -99.689,
+    -50.951
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n23_210_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -245.858,
+    -117.183,
+    -59.82,
+    -237.277,
+    -107.322,
+    -51.32
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_n23_210_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 260.5,
+   "bbox": [
+    -208.306,
+    -149.791,
+    -60.189,
+    -200.236,
+    -140.513,
+    -50.951
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n23_210_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    -222.288,
+    -158.008,
+    -59.82,
+    -213.707,
+    -148.147,
+    -51.32
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n17_210_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    -211.716,
+    -141.72,
+    72.66,
+    -206.368,
+    -135.457,
+    78.16
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n17_210_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    -227.216,
+    -114.873,
+    72.66,
+    -221.868,
+    -108.61,
+    78.16
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n17_210_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    -227.216,
+    -114.873,
+    41.66,
+    -221.868,
+    -108.61,
+    47.16
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n17_210_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    -211.716,
+    -141.72,
+    41.66,
+    -206.368,
+    -135.457,
+    47.16
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_n23_330_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 260.5,
+   "bbox": [
+    223.806,
+    -108.967,
+    -13.049,
+    231.876,
+    -99.689,
+    -3.811
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n23_330_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    237.277,
+    -117.183,
+    -12.68,
+    245.858,
+    -107.322,
+    -4.18
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_n23_330_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 260.5,
+   "bbox": [
+    200.236,
+    -149.791,
+    -13.049,
+    208.306,
+    -140.513,
+    -3.811
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n23_330_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    213.707,
+    -158.008,
+    -12.68,
+    222.288,
+    -148.147,
+    -4.18
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_n23_330_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 260.5,
+   "bbox": [
+    200.236,
+    -149.791,
+    -60.189,
+    208.306,
+    -140.513,
+    -50.951
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n23_330_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    213.707,
+    -158.008,
+    -59.82,
+    222.288,
+    -148.147,
+    -51.32
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_nut_n23_330_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 260.5,
+   "bbox": [
+    223.806,
+    -108.967,
+    -60.189,
+    231.876,
+    -99.689,
+    -50.951
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n23_330_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 283.725,
+   "bbox": [
+    237.277,
+    -117.183,
+    -59.82,
+    245.858,
+    -107.322,
+    -51.32
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n17_330_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    221.868,
+    -114.873,
+    72.66,
+    227.216,
+    -108.61,
+    78.16
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n17_330_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    206.368,
+    -141.72,
+    72.66,
+    211.716,
+    -135.457,
+    78.16
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n17_330_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    206.368,
+    -141.72,
+    41.66,
+    211.716,
+    -135.457,
+    47.16
+   ],
+   "rotates": false
+  },
+  {
+   "id": "te_head_n17_330_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 71.275,
+   "bbox": [
+    221.868,
+    -114.873,
+    41.66,
+    227.216,
+    -108.61,
+    47.16
+   ],
+   "rotates": false
+  },
+  {
    "id": "te_ptfe_sun_tie",
    "valid": true,
    "solids": 1,
@@ -927,6 +1647,150 @@
   ],
   "te_head_retainer_in_e": [
    "te_retainer_in"
+  ],
+  "te_nut_box_090_238_m": [
+   "te_support_box"
+  ],
+  "te_nut_box_090_238_p": [
+   "te_support_box"
+  ],
+  "te_nut_box_090_252_m": [
+   "te_support_box"
+  ],
+  "te_nut_box_090_252_p": [
+   "te_support_box"
+  ],
+  "te_nut_box_210_238_m": [
+   "te_support_box"
+  ],
+  "te_nut_box_210_238_p": [
+   "te_support_box"
+  ],
+  "te_nut_box_210_252_m": [
+   "te_support_box"
+  ],
+  "te_nut_box_210_252_p": [
+   "te_support_box"
+  ],
+  "te_nut_box_330_238_m": [
+   "te_support_box"
+  ],
+  "te_nut_box_330_238_p": [
+   "te_support_box"
+  ],
+  "te_nut_box_330_252_m": [
+   "te_support_box"
+  ],
+  "te_nut_box_330_252_p": [
+   "te_support_box"
+  ],
+  "te_nut_n23_090_0": [
+   "te_support_box"
+  ],
+  "te_head_n23_090_0": [
+   "te_motor_envelope"
+  ],
+  "te_nut_n23_090_1": [
+   "te_support_box"
+  ],
+  "te_head_n23_090_1": [
+   "te_motor_envelope"
+  ],
+  "te_nut_n23_090_2": [
+   "te_support_box"
+  ],
+  "te_head_n23_090_2": [
+   "te_motor_envelope"
+  ],
+  "te_nut_n23_090_3": [
+   "te_support_box"
+  ],
+  "te_head_n23_090_3": [
+   "te_motor_envelope"
+  ],
+  "te_head_n17_090_0": [
+   "te_support_box"
+  ],
+  "te_head_n17_090_1": [
+   "te_support_box"
+  ],
+  "te_head_n17_090_2": [
+   "te_support_box"
+  ],
+  "te_head_n17_090_3": [
+   "te_support_box"
+  ],
+  "te_nut_n23_210_0": [
+   "te_support_box"
+  ],
+  "te_head_n23_210_0": [
+   "te_motor_envelope"
+  ],
+  "te_nut_n23_210_1": [
+   "te_support_box"
+  ],
+  "te_head_n23_210_1": [
+   "te_motor_envelope"
+  ],
+  "te_nut_n23_210_2": [
+   "te_support_box"
+  ],
+  "te_head_n23_210_2": [
+   "te_motor_envelope"
+  ],
+  "te_nut_n23_210_3": [
+   "te_support_box"
+  ],
+  "te_head_n23_210_3": [
+   "te_motor_envelope"
+  ],
+  "te_head_n17_210_0": [
+   "te_support_box"
+  ],
+  "te_head_n17_210_1": [
+   "te_support_box"
+  ],
+  "te_head_n17_210_2": [
+   "te_support_box"
+  ],
+  "te_head_n17_210_3": [
+   "te_support_box"
+  ],
+  "te_nut_n23_330_0": [
+   "te_support_box"
+  ],
+  "te_head_n23_330_0": [
+   "te_motor_envelope"
+  ],
+  "te_nut_n23_330_1": [
+   "te_support_box"
+  ],
+  "te_head_n23_330_1": [
+   "te_motor_envelope"
+  ],
+  "te_nut_n23_330_2": [
+   "te_support_box"
+  ],
+  "te_head_n23_330_2": [
+   "te_motor_envelope"
+  ],
+  "te_nut_n23_330_3": [
+   "te_support_box"
+  ],
+  "te_head_n23_330_3": [
+   "te_motor_envelope"
+  ],
+  "te_head_n17_330_0": [
+   "te_support_box"
+  ],
+  "te_head_n17_330_1": [
+   "te_support_box"
+  ],
+  "te_head_n17_330_2": [
+   "te_support_box"
+  ],
+  "te_head_n17_330_3": [
+   "te_support_box"
   ],
   "te_ptfe_sun_tie": [
    "te_spider_out",
