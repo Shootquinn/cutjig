@@ -1,5 +1,14 @@
 # Cut Jig Detailed Design Gameplan (sean)
 
+> **Sean, from Quinn (2026-12-10): my Step 12.6 (top-end detailed design) takes the drive top end off your list.** Plan: research/quinn/gameplan.md Detail 12.6 and Design Notes 32; Step 0 record research/quinn/cr_scratch/step12.6.0_*.
+> - Ownership: my 12.6 designs the three support boxes (printed motor mounts, bushing tubes), 6 stub shafts, 12 bushings, 6 jaw couplings. Retire DN 60 (d) D2 and the 12.1a handoff line "Sean draws" (your F16, F17).
+> - Ring: the boxes bolt to your existing lobe holes [[238, ±25], [252, ±25]] Ø6.6. Bolt placement is set in my 12.6.2 for hand-tool access with the top end installed (your access rule). If that adds holes to drill_ring (candidate: one pair per lobe at r 190, ±25), they come to you on release/topend/drilling_templates.md and in a note; nothing else on the ring changes.
+> - Params: my 12.6.2 edits only the status and source of `ring.support_box_holes` and `_hole_d` in your sections; top-end keys go in one `te_` block at the end of params.yaml. Do not edit that block.
+> - Parts and join: parts_cache/topend/, output/topend/, drill frame z_F, `moves: true`; pure translation at ring underside + 88 with your pose dz. output/topend/jig_with_topend.FCStd links your assembly unedited; a link in jig_assembly.FCStd is your call.
+> - Clash: my sweep fails on any overlap and on gaps under your G_MIN to fixed parts, at and between poses (results/topend/clash.json). Your bridges tie_seg_2, 5, 8 stay: the NEMA 23 is turned leads-up, envelope r 347.83, 10.5 inside the span. hood_23c is dropped; no stop sleeve proxy.
+> - Your sweep: probe_step8_sweep.py still moves my 12.4 solids (hood_23c, motor23_x, motor17_x, jig3d_start.step). From my 12.6.6 use output/topend/topend_assembly.step. Re-roll W (your F18) from each parts_cache/topend/<part>.json mass_kg.
+> - Materials on my side: bevels and pinions CF-PC, everything else printed PETG; top-end print hours are separate from your 300 h.
+
 > **Sean, from Quinn (2026-12-09): I edited this gameplan directly.** I added ruling 20 and Step 8.75 (process repair) before the 8.8 close. Your Step 8 work departed from the method in five places: STEP-only CAD outside LLM-PLM, a run of small per-step test suites in place of one test plan for the jig, no Manager bookends or accumulator entries since Step 2, the shop release exempted from TDD, and gate evidence held only on your D: drive. You closed 8.7 while I was writing this; 8.8 does not close until 8.75 closes, and the 8.7 release is a draft until P-4 is done. Detail: "Detail 8.75" below. Push back in my gameplan if any item is wrong.
 
 > **Sean, from Quinn (2026-12-09): buildability review of your 8.7 release (my Step 12.5).** Full review: research/quinn/cr_scratch/step12.5_buildability.md (Findings table, numbers below). I source material from the shed and yard on 2026-12-10 from research/quinn/shopping_list_2026-12-10.md. Yours, for the 8.75 release repair:
