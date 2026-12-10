@@ -202,6 +202,82 @@ def groove_tri(p, side):
     return pts, (R, az), face
 
 
+def chamfer_tri(a, b):
+    """Closed (r, z) triangle of an edge chamfer: a on the face, b on the adjacent surface, both legs measured from the corner.
+    The chamfer line a-b is extended 1.0 past each end into air; the third vertex (b'.r, a'.z) sits on the air side of the corner."""
+    ln = math.dist(a, b)
+    ux, uz = (a[0] - b[0]) / ln, (a[1] - b[1]) / ln
+    a2, b2 = (a[0] + ux, a[1] + uz), (b[0] - ux, b[1] - uz)
+    return [a2, b2, (b2[0], a2[1])]
+
+
+def gear_production(p, s, d):
+    """12.6.5 production feature, additive on the 12.6.4 FCStd, te_drill_flange only (orchestrator ruling: G1 approved, G2 and G3 rejected):
+    bed chamfer, te_bevel.bed_chamfer x 45 deg on the rod bore edge (r 10.25) of the race face z_F 12 (the bed face), so the first layers keep the
+    Ø20.5 rod clearance bore open. Counterbores and bolt holes unchanged (Ø11 x 6 holds). te_iris_bevel: no feature."""
+    c = g(p, "te_bevel.bed_chamfer")
+    hs = d["b"]["half_section"]
+    face_tag = "race face"
+    i = [k for k, e in enumerate(hs) if face_tag in e[2]][0]
+    if s == "drill":
+        rim, cone_far, bore_r = hs[i], hs[i - 1], hs[-1][0]      # race face (165.33, 12) -> bore (10.25, 12); back cone runs from (168.32, -5.91)
+    else:
+        rim, cone_far, bore_r = hs[i + 1], hs[i + 2], hs[i][0]   # race face (114, 15.91) -> (165.33, 15.91); back cone up to (168.32, 33.82)
+    zb = rim[1]
+    sp = -1.0 if s == "drill" else 1.0                             # into the part from the bed face
+    ln = math.dist(rim[:2], cone_far[:2])
+    ur, uz = (cone_far[0] - rim[0]) / ln, (cone_far[1] - rim[1]) / ln
+    tri_rim = chamfer_tri((rim[0] - c, zb), (rim[0] + c * ur, zb + c * uz))
+    tri_bore = chamfer_tri((bore_r + c, zb), (bore_r, zb + sp * c))
+    if s != "drill":                                               # orchestrator ruling 12.6.5 (G3 rejected): te_iris_bevel keeps its 12.6.4 FCStd
+        return [], {"c": None, "note": "no production feature (G3 rejected: nothing seats on the bore or rim edge)"}
+    return [("bed chamfer", "BedChamferSketch", [tri_bore])], {"c": c, "face_z": zb, "bore_r": bore_r, "edge": "rod bore only (G1; rim chamfer G2 rejected)"}
+
+
+def pinion_production(p, s, info, fd):
+    """12.6.5 production features, additive on the 12.6.4 FCStd (pinion-local (q, a)):
+    bore lead-in chamfer: te_pinion.bore_lead_in x 45 deg on the round bore at the hub face a 177.33 (hub face on the bed; the stub enters here).
+    D flat lead-in: 45 deg cone from the flat (q 5.0) to the bore wall (q 6.0) at the flat entry a 168.83, depth te_pinion.shaft_flat_depth 1.0 at the
+    flat centre, tapering to 0 at the chord ends; the stub flat engages it after the round hub bore. Line-to-line D-bore fit unchanged (bore_d 12.0,
+    bore_across_flat 11.0 on the stub's 12.0 / 11.0)."""
+    c = g(p, "te_pinion.bore_lead_in")
+    lead = g(p, "te_pinion.shaft_flat_depth")
+    br, af = fd["bore_r"], info["hub"][1]
+    a1, qf = fd["a1"], fd["q_flat"]
+    tri_bore = chamfer_tri((br + c, af), (br, af - c))
+    tri_flat = [(br, a1), (qf - 0.5, a1 - lead - 0.5), (qf - 0.5, a1 + 0.5)]   # hypotenuse q = qf + (a - (a1 - lead)); qf + lead = br
+    return ([("bore lead-in chamfer", "BoreLeadInSketch", [tri_bore]), ("D flat lead-in", "FlatLeadInSketch", [tri_flat])],
+            {"bore_lead_in": c, "hub_face_a": af, "flat_lead": lead, "flat_entry_a": a1})
+
+
+def add_production(pb, b, prod, seam_deg, axes):
+    """Append each production Groove (one sketch, closed triangles, revolved 360 about the sketch V axis) after the Tip."""
+    for label, skname, polys in prod:
+        sk = pb.sketch(b, skname, "XZ", seam_offset(seam_deg))
+        for k, tri in enumerate(polys):
+            pb.poly(sk, poly_ccw(tri), f"c{k}_", axes)
+        groove(pb, b, sk, label)
+
+
+def cut_production(ref, prod, seam_deg):
+    for _, _, polys in prod:
+        for tri in polys:
+            ref = ref.cut(ref_revolve(poly_ccw(tri), seam_deg))
+    return solid1(ref.removeSplitter())
+
+
+def open_doc(ctx):
+    """Additive edit (LLM-PLM 5.2.1): open the 12.6.4 FCStd that matched its preflight and hand its Bodies to the PartBuild."""
+    import FreeCAD as App
+    pb = ctx["pb"]
+    with dup_labels():
+        pb.doc = App.openDocument(str(pb.path))
+    for iid in ctx["feats"]:
+        pb.bodies[iid] = pb.doc.getObject(iid)
+        assert pb.bodies[iid] is not None, iid
+    return pb.doc
+
+
 def poly_ccw(pts):
     a = 0.5 * sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
     return pts if a > 0 else list(reversed(pts))
@@ -265,19 +341,31 @@ def prepare_gear(s):
     p = params()
     d = gear_dims(p, s)
     hole_label = "bolt hole" if s == "drill" else "dowel hole"
-    feats = {part: ["blank and bore", "race groove", hole_label, "teeth"]}
-    pb = pd.PartBuild(part, feats)
+    feats = {part: ["blank and bore", "race groove", hole_label, "teeth"]}                 # 12.6.4 tree (preflight of the existing FCStd)
+    prod, prod_info = gear_production(p, s, d)
+    feats_prod = {part: feats[part] + [x[0] for x in prod]}
+    pb = pd.PartBuild(part, feats_prod)
     tool, t0 = gear_tool(p, s)
     print(f"C2 {part}: tool {len(tool.Solids)} solids, one space {t0.Volume:.3f} mm3, {time.time() - t_start:.1f} s", flush=True)
     ref = gear_reference(p, s, d, tool)
     print(f"C2 {part}: reference volume {ref.Volume:.3f}, valid {ref.isValid()}, {time.time() - t_start:.1f} s", flush=True)
-    pb.refs = {part: ref}
-    return {"s": s, "part": part, "p": p, "d": d, "pb": pb, "feats": feats, "refs": {part: ref}, "tool": tool, "hole_label": hole_label, "t0": t_start}
+    ref_prod = cut_production(ref, prod, d["seam"])
+    print(f"C2 {part}: production reference volume {ref_prod.Volume:.3f} (bed chamfer {ref.Volume - ref_prod.Volume:.3f} mm3), {time.time() - t_start:.1f} s", flush=True)
+    pb.refs = {part: ref_prod}
+    return {"s": s, "part": part, "p": p, "d": d, "pb": pb, "feats": feats, "refs": {part: ref}, "feats_prod": feats_prod, "refs_prod": {part: ref_prod},
+            "prod": prod, "prod_info": prod_info, "tool": tool, "hole_label": hole_label, "t0": t_start, "additive": False}
 
 
 def make_gear(ctx):
     s, part, p, d, pb, tool, hole_label, t_start = (ctx[k] for k in ("s", "part", "p", "d", "pb", "tool", "hole_label", "t0"))
     with dup_labels():
+        if ctx["additive"]:
+            b = pb.bodies[part]
+            add_production(pb, b, ctx["prod"], d["seam"], ("r", "z"))
+            print(f"C2 {part}: additive production features on the 12.6.4 FCStd, Body volume {b.Shape.Volume:.3f}, {time.time() - t_start:.1f} s", flush=True)
+            pb.save()
+            write_gear_record(p, s, d, ctx)
+            return
         b = pb.body(part)
         sk = pb.sketch(b, "BlankSketch", "XZ", seam_offset(d["seam"]))
         pb.poly(sk, d["poly"], "p", ("r", "z"))
@@ -294,9 +382,10 @@ def make_gear(ctx):
         else:
             lab(pb.hole(b, sk, d["hole_d"], "dowel_hole", d["depth"]), "dowel hole")
         lab(pb.tool(b, tool, "teeth"), "teeth")
+        add_production(pb, b, ctx["prod"], d["seam"], ("r", "z"))
         print(f"C2 {part}: Body volume {b.Shape.Volume:.3f}, {time.time() - t_start:.1f} s", flush=True)
         pb.save()
-    write_gear_record(p, s, d)
+    write_gear_record(p, s, d, ctx)
 
 
 def gear_teeth_entry(p, s, d):
@@ -309,19 +398,20 @@ def gear_teeth_entry(p, s, d):
     return [{"name": "heel", "r": 165.0, "axis": [[0.0, 0.0, 0.0], [0.0, 0.0, 1.0]], "band": band}]
 
 
-def write_gear_record(p, s, d):
+def write_gear_record(p, s, d, ctx):
     part = GEAR_PARTS[s]
     b = d["b"]
     pins = [f"te_pinion_{s}_{int(round(a)):03d}" for a in g(p, f"te_pinion.azimuths_{s}")]
     tri, apex, face = groove_tri(p, "lower" if s == "drill" else "upper")
     rec = {"part": part, "module": f"build_parts/pd_{part}.py", "make": "print", "material": MATERIAL, "rotates": True, "print_round": True,
-           "features": ["blank and bore", "race groove", "bolt hole" if s == "drill" else "dowel hole", "teeth"],
+           "features": ctx["feats_prod"][part],
            "rotates_axis": [[0.0, 0.0, 0.0], [0.0, 0.0, 1.0]],
            "teeth": gear_teeth_entry(p, s, d), "tooth_band_z": sorted([b["toe_tip"][1], b["heel_tip"][1]]),
            "record": {"set": s, "z_gear": g(p, "te_bevel.z_gear"), "seam_theta_deg": d["seam"], "pitch_apex_z": d["apex"],
                       "half_section": b["half_section"], "groove_apex_rz": list(apex), "groove_face_z": face, "groove_angle": g(p, "te_race.groove_angle"),
                       "holes_xy": [[round(x, 4), round(y, 4)] for x, y in d["holes"]], "hole_d": d["hole_d"],
                       "cbore": list(d.get("cbore", ())), "hole_depth": d.get("depth"), "hole_face_z": d["hole_face_z"],
+                      "bed_chamfer": ctx["prod_info"], "production": "12.6.5 additive on the 12.6.4 FCStd: bed chamfer" if ctx["additive"] else "12.6.5 full build",
                       "print_orientation": "race face on the bed, round part, full bed (HR)"},
            "instance_extra": {part: {"meshes_with": pins}}}
     return write_record(part, [part], rec)
@@ -452,21 +542,28 @@ def prepare_pinion(s):
     p = params()
     azs = g(p, f"te_pinion.azimuths_{s}")
     ids = [(f"{part}_{int(round(a)):03d}", a) for a in azs]
-    feat_list = ["blank and bore", "torque feature D bore flat", "cross pin hole", "teeth"]
+    feat_list = ["blank and bore", "torque feature D bore flat", "cross pin hole", "teeth"]          # 12.6.4 tree (preflight of the existing FCStd)
     feats = {i: feat_list for i, _ in ids}
     prof, info = pinion_profile(p, s)
+    fd = flat_dims(p, s)
+    prod, prod_info = pinion_production(p, s, info, fd)
+    feat_prod = feat_list + [x[0] for x in prod]
+    feats_prod = {i: feat_prod for i, _ in ids}
     tool, t0 = pinion_tool(p, s)
     print(f"C2 {part}: tool {len(tool.Solids)} solids, one space {t0.Volume:.3f} mm3", flush=True)
     ref_local = solid1(pinion_reference(p, s, prof, tool))
-    refs = {}
+    ref_prod_local = cut_production(ref_local, prod, fd["seam_psi_deg"])
+    print(f"C2 {part}: production reference {ref_prod_local.Volume:.3f} (lead-ins {ref_local.Volume - ref_prod_local.Volume:.3f} mm3 per pinion)", flush=True)
+    refs, refs_prod = {}, {}
     for iid, a in ids:
-        r = ref_local.copy()
-        r.Placement = pinion_placement(p, s, a)[0]
-        refs[iid] = solid1(pd._baked(r))
-    pb = pd.PartBuild(part, feats)
-    pb.refs = refs
-    return {"s": s, "part": part, "p": p, "pb": pb, "feats": feats, "refs": refs, "tool": tool, "ids": ids, "prof": prof, "info": info,
-            "feat_list": feat_list, "t0": t_start}
+        for src, dst in ((ref_local, refs), (ref_prod_local, refs_prod)):
+            r = src.copy()
+            r.Placement = pinion_placement(p, s, a)[0]
+            dst[iid] = solid1(pd._baked(r))
+    pb = pd.PartBuild(part, feats_prod)
+    pb.refs = refs_prod
+    return {"s": s, "part": part, "p": p, "pb": pb, "feats": feats, "refs": refs, "feats_prod": feats_prod, "refs_prod": refs_prod, "prod": prod,
+            "prod_info": prod_info, "tool": tool, "ids": ids, "prof": prof, "info": info, "feat_list": feat_prod, "t0": t_start, "additive": False}
 
 
 def make_pinion(ctx):
@@ -475,9 +572,14 @@ def make_pinion(ctx):
     hub_r = g(p, "te_pinion.hub_d") / 2
     with dup_labels():
         for iid, a in ids:
+            fd = flat_dims(p, s)
+            if ctx["additive"]:
+                b = pb.bodies[iid]
+                add_production(pb, b, ctx["prod"], fd["seam_psi_deg"], ("q", "a"))
+                print(f"C2 {part}/{iid}: additive production features, Body volume {b.Shape.Volume:.3f} (ref {pb.refs[iid].Volume:.3f}), {time.time() - t_start:.1f} s", flush=True)
+                continue
             pl = pinion_placement(p, s, a)[0]
             b = pb.body(iid, pl)
-            fd = flat_dims(p, s)
             sk = pb.sketch(b, "BlankSketch", "XZ", seam_offset(fd["seam_psi_deg"]))
             pb.poly(sk, prof, "p", ("q", "a"))
             lab(pb.revolve(b, sk, "blank_and_bore"), "blank and bore")
@@ -489,6 +591,7 @@ def make_pinion(ctx):
             pb.circle(sk, 0.0, pin_a, pin_d, "xpin")
             lab(pb.pocket(b, sk, 2 * hub_r + 2.0, "cross_pin_hole"), "cross pin hole")
             lab(pb.tool(b, tool, "teeth"), "teeth")        # Boolean reads the tool shape in Body coordinates (pinion-local frame), identity Placement
+            add_production(pb, b, ctx["prod"], fd["seam_psi_deg"], ("q", "a"))
             print(f"C2 {part}/{iid}: Body volume {b.Shape.Volume:.3f} (ref {pb.refs[iid].Volume:.3f}), {time.time() - t_start:.1f} s", flush=True)
         pb.save()
     gear = GEAR_PARTS[s]
@@ -507,8 +610,10 @@ def make_pinion(ctx):
                       "per_instance": True}],
            "record": {"set": s, "z": g(p, "te_pinion.z"), "seam_psi_deg": flat_dims(p, s)["seam_psi_deg"], "profile_qa": [list(x) for x in prof], "profile_info": info,
                       "cross_pin": {"d": pin_d, "a": pin_a, "psi_deg": g(p, "te_pinion.cross_pin_psi"), "dir": g(p, "te_pinion.cross_pin_dir"),
-                                    "role": "axial location", "make": "hand-drilled through hub and stub shaft at assembly"},
+                                    "role": "axial location", "route": g(p, "te_pinion.cross_pin_route"),
+                                    "make": "bench-drilled through pinion hub and stub together at subassembly, before the stub goes into the box: drill press, D flat down on parallels, toes flush, printed Ø3 hub hole as the guide (agreed with lane B1, 12.6.5)"},
                       "d_bore": dict(flat_dims(p, s), note="flat normal +z_F on all six (lane B1 stub clocking): psi 0 drill, psi 180 iris; perpendicular to the cross pin (w2, t)"),
+                      "lead_ins": ctx["prod_info"], "production": "12.6.5 additive on the 12.6.4 FCStd: bore lead-in chamfer, D flat lead-in" if ctx["additive"] else "12.6.5 full build",
                       "print_orientation": "axis vertical, hub face on the bed (LR2 F11)"},
            "instance_extra": insts}
     out = write_record(part, [i for i, _ in ids], rec)
@@ -523,10 +628,25 @@ def new_doc(ctx):
 
 def main():
     ctx = prepare_gear("drill")
-    if ctx["pb"].path.is_file() and not pd.REBUILD:
-        for iid, ref in ctx["refs"].items():
-            common.preflight_check(ctx["pb"].path, expected_features=ctx["feats"][iid], body=iid, expected_shape=ref, params_lookup=pd.params_now)
-    new_doc(ctx)
+    pb = ctx["pb"]
+    done = False
+    if pb.path.is_file() and not pd.REBUILD:
+        try:                       # production tree already saved? feature names only (no booleans), then the full check below
+            for iid in ctx["feats_prod"]:
+                common.preflight_check(pb.path, expected_features=ctx["feats_prod"][iid], body=iid)
+            done = True
+        except common.PreflightDivergence:
+            done = False
+        feats, refs = (ctx["feats_prod"], ctx["refs_prod"]) if done else (ctx["feats"], ctx["refs"])
+        for iid, ref in refs.items():
+            common.preflight_check(pb.path, expected_features=feats[iid], body=iid, expected_shape=ref, params_lookup=pd.params_now)
+        if done:
+            print(f"PREFLIGHT {pb.part}: production FCStd matches params, nothing to build", flush=True)
+            return
+        ctx["additive"] = True     # 12.6.4 FCStd matches its params: additive edit (LLM-PLM 5.2.1), no rebuild of the teeth
+        open_doc(ctx)
+    else:
+        new_doc(ctx)
     make_gear(ctx)
 
 

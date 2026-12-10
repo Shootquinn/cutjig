@@ -993,6 +993,10 @@ te_bevel:
   seam_theta: {value: 16.875, unit: "deg", source: "180 / z_gear + 4 x 360 / z_gear: revolve seam of te_drill_flange and te_iris_bevel on a tooth centre, 13.125 deg from the nearest drill bolt counterbore and clear of the iris dowels (Topologist bevel FIX 1; step12.6.3_key_proposals_topologist.md; step12.6.3_key_proposals_bevel.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
   iris_bore_r: {value: 114.0, unit: "mm", source: "iris bevel bore r 114 above z_F 15.91, inner edge of the ledge r 114 to 126 (BC; Topologist bevel FIX 2; step12.6.3_key_proposals_bevel.md)", status: DECLARED}
   tooth_count_shell: {value: {gear_r: 165.0, drill_z: [-7.5, 0.5], iris_z: [27.41, 35.41], pinion_r: 26.0, pinion_a: [145.0, 165.0]}, unit: "mm", source: "TE-B7 shell for probe_topend.count_teeth, between root and face cones; pinion shell about the pinion axis, band in a from the apex (step12.6.4_key_proposals_c2.md)", status: DECLARED}
+  iris_flange_hex_lead_in: {value: 0.5, unit: "mm", source: "radial reach of the 45 deg lead-in cone past the hex corner radius 9.2376 (16 / sqrt 3); cone radius 9.7376 at both pocket ends, depth 2.7376 to the bore (step12.6.5_key_proposals_b2.md)", status: ASSUMED}
+  iris_flange_bore_r: {value: 7.0, unit: "mm", source: "construction: revolve bore under the hex, inside the 8.0 flat radius; the hex pocket removes it; sets the cone depth (step12.6.5_key_proposals_b2.md)", status: DECLARED}
+  iris_flange_edge_chamfer: {value: 0.5, unit: "mm", source: "45 deg chamfer on the bed-face (z_F 31.91) outer edge r 126, elephant-foot relief (step12.6.5_key_proposals_b2.md)", status: ASSUMED}
+  bed_chamfer: {value: 0.5, unit: "mm", source: "45 deg chamfer on the rod bore edge r 10.25 of the te_drill_flange race face z_F 12 (bed face); te_drill_flange only (G1 approved; G2, G3 rejected) (step12.6.5_key_proposals_c2.md)", status: ASSUMED}
 
 te_flange:
   z_mount: {value: 0.0, unit: "mm", source: "drill flange underside = mounting face on the back cap aft face, z_F 0 (R6; HO H1)", status: DECLARED}
@@ -1022,6 +1026,8 @@ te_pinion:
   shaft_flat_r: {value: [137.72, 168.83], unit: "mm", source: "flat extent along the stub [shaft_r[0], hub_z[0]] = toe tip 137.72 to hub start 168.83: under the tooth band only; the D3 cross pin at cross_pin_r 173.08 and the bushing journals from 177.33 stay on round bar (C2-1 free-body fix, step12.6.4_engineer_lane_c2.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
   shaft_flat_l: {value: 31.11, unit: "mm", source: "shaft_flat_r[1] - shaft_flat_r[0] = 31.11 (C2-1 free-body fix, step12.6.4_engineer_lane_c2.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
   bore_across_flat: {value: 11.0, unit: "mm", source: "pinion D bore across the flat bore_d - shaft_flat_depth = 11.0 over the same band [shaft_flat_r]; round bore_d through the hub (C2-1 free-body fix, step12.6.4_engineer_lane_c2.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
+  cross_pin_route: {value: "bench, through hub and stub", unit: "", source: "D3 cross hole drilled through pinion hub and stub together at subassembly (drill press, D flat down on parallels, toes flush, printed hub hole as guide), before the stub goes into the box; stub stock unhardened ground D12 bar (step12.6.5_key_proposals_b1.md; step12.6.5_key_proposals_c2.md)", status: DECLARED}
+  bore_lead_in: {value: 0.5, unit: "mm", source: "45 deg chamfer on the round D12 bore at the hub face a 177.33 (bed face, stub entry); D-bore fit unchanged (step12.6.5_key_proposals_c2.md)", status: ASSUMED}
 
 te_race:
   ball_d: {value: 12.7, unit: "mm", source: "steel ball 1/2 in, grade G25, CD bearing ball (CD; H5; LR2 section 1)", status: DECLARED}
@@ -1097,6 +1103,10 @@ te_box:
   n23_head_relief: {value: [10.0, 10.0], unit: "mm", source: "motor envelope relief behind the flange at each corner hole, D x depth (step12.6.4_key_proposals_b1.md, Designer completeness fix 3)", status: ASSUMED}
   n17_tap_relief_depth: {value: 4.5, unit: "mm", source: "NEMA 17 tapped-hole relief in the motor envelope: te_fast.n17_screw l 10 - wall 6 + 0.5 (step12.6.4_key_proposals_b1.md, Designer completeness fix 3)", status: ASSUMED}
   n23_nut_seat: {value: [251.83, 0.0], unit: "mm, deg", source: "NEMA 23 M5 nut face radius on the motor-wall pocket floor (= te_box.n23_nut_pocket floor, wall inner face r 251.83, lane B1 fix 3) and hex corner clocking in the lobe frame, corners on z, clocking 0.0 deg (lane B1 fix 3; B2 corrected proposal, step12.6.4_key_proposals_b2.md) (step12.6.4_key_proposals_b2.md, Designer completeness fixes 1 and 2)", status: DECLARED}
+  lead_in: {value: [0.5, 90.0], unit: "mm, deg", source: "lead-in countersink on the tube bores (both ends) and the motor pilot bores (motor face): 0.5 radial, 90 deg included (step12.6.5_key_proposals_b1.md)", status: DECLARED}
+  bushing_fit: {value: 0.0, unit: "mm", source: "tube bore = bushing OD 16, line to line, net shape; bushing pressed in, printed bore undersize gives the interference (step12.6.5_key_proposals_b1.md)", status: DECLARED}
+  print_bed_face: {value: "t = -36 side wall", unit: "", source: "box prints on its -t side wall (te_box.print_orientation); build Z = +t; bore and pilot roofs point +t (step12.6.5_key_proposals_b1.md)", status: DECLARED}
+  roof_form: {value: [45.0, 1.0], unit: "deg, R", source: "print roof on horizontal bores D16 and pilots D38.1 / D22: 45 deg flanks from the tangent points to a flat bridge at t = R; bridge width 0.828 R (step12.6.5_key_proposals_b1.md)", status: DECLARED}
 
 te_backcap:
   length: {value: 128.5, unit: "mm", source: "back cap length z_F -128.5 to 0 (R8; VAL cap.len)", status: DECLARED}
@@ -1106,7 +1116,7 @@ te_backcap:
   bolt_n: {value: 12, unit: "", source: "12 x M6 flange to cup at 0 + 30n deg (LR2 F1; HO H8 pattern count)", status: DECLARED}
   bolt_theta0: {value: 0.0, unit: "deg", source: "first bolt at 0 deg, then every 30 deg (LR2 F1)", status: DECLARED}
   nut_z: {value: -25.0, unit: "mm", source: "M6 nut bearing face (nut top) z_F; nut z_F -30.2 to -25.0 in a radial pocket opening at the cup OD; the nut bears up on the wall above it, compression (LR2 F1)", status: DECLARED}
-  nut_pocket: {value: [10.2, 5.4], unit: "mm", source: "M6 nut pocket across flats and height (ISO 4032 s 10.0, m 5.2, + 0.2)", status: DECLARED}
+  nut_pocket: {value: [10.4, 5.6], unit: "mm", source: "M6 nut pocket across flats and height: ISO 4032 s 10.0, m 5.2, + 0.4 print clearance (0.2 a side on the slot walls; 0.4 height for the bridged floor); roof at nut_z -25.0; was [10.2, 5.4] (step12.6.5_key_proposals_c1.md)", status: DECLARED}
   bolt_hole_d: {value: 6.6, unit: "mm", source: "M6 clearance through the aft wall and the side wall to the pocket and 4 below it for the bolt tip (te_fast.flange_bolt_l)", status: DECLARED}
   dowel_barrel_d: {value: 4.0, unit: "mm", source: "barrel joint dowels, 6 radial (HO Joints; BC)", status: DECLARED}
   dowel_barrel_l: {value: 45.0, unit: "mm", source: "stock 45 for the 44.5 path r 118 to 73.5 (12.5 F11 size set at 12.6.2)", status: DECLARED}
@@ -1133,11 +1143,13 @@ te_backcap:
   spacer_mid_z: {value: [-72.3, -56.2], unit: "mm", source: "output ring top to input ring bottom (BC; step12.6.3_key_proposals_backcap.md)", status: DECLARED}
   ptfe_aft_d: {value: [20.5, 60.0], unit: "mm", source: "aft PTFE washer ID (= te_rod.clear_bore_d), OD (BC; step12.6.3_key_proposals_backcap.md)", status: DECLARED}
   ptfe_bottom_d: {value: [152.6, 168.0], unit: "mm", source: "bottom PTFE washer ID at the socket diameter so it sits over the socket wall only (FBD B5), OD = spider_out D168 (step12.6.3_key_proposals_backcap.md)", status: DECLARED}
-  bolt_hole_z_bottom: {value: -34.4, unit: "mm", source: "nut_z - nut_pocket[1] - 4.0: bolt hole run below the nut pocket for the M6 x 40 tip z_F -34.0 (step12.6.3_key_proposals_backcap.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
-  nut_pocket_r_in: {value: 104.611027, unit: "mm", source: "pocket inner corner radius bolt_pcd / 2 - nut_pocket[0] / sqrt 3, corners radial (step12.6.3_key_proposals_backcap.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
+  bolt_hole_z_bottom: {value: -34.6, unit: "mm", source: "nut_z - nut_pocket[1] - 4.0: bolt hole run below the nut pocket for the M6 x 40 tip z_F -34.0 (step12.6.3_key_proposals_backcap.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
+  nut_pocket_r_in: {value: 104.495557, unit: "mm", source: "pocket inner corner radius bolt_pcd / 2 - nut_pocket[0] / sqrt 3, corners radial (step12.6.3_key_proposals_backcap.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
   wall_min: {value: 1.2, unit: "mm", source: "printed wall floor for back-cap holes and pockets, same value as collet.min_wall (step12.6.3_key_proposals_backcap.md)", status: ASSUMED}
   seam_deg: {value: 15.0, unit: "deg", source: "revolve seam at theta 15, 12.5 deg or more from every hole edge (Topologist 12.6.3 back-cap SIGN; step12.6.4_key_proposals_c1.md)", status: DECLARED}
   tool_overrun: {value: 1.0, unit: "mm", source: "radial hole and nut-pocket cut tools start 1.0 outside the OD; removes no material outside the part (step12.6.4_key_proposals_c1.md)", status: DECLARED}
+  bed_chamfer: {value: 0.5, unit: "mm", source: "45 deg chamfer on the bed-face edges of the cup (z_F 0: r 118, r 10.25), plate (z_F -116.5: r 110, r 70.5) and both spacers (r 103, r 110); elephant-foot relief and lead-in into the flange pilot D236 and the cup bore D220 (step12.6.5_key_proposals_c1.md)", status: DECLARED}
+  bolt_csk: {value: [7.6, 90.0], unit: "mm, deg", source: "entry countersink on the 12 D6.6 bolt holes at the cup bed face z_F 0, depth 0.5 = bed_chamfer (step12.6.5_key_proposals_c1.md)", status: DECLARED}
 
 te_psru:
   ring_count: {value: 2, unit: "", source: "two 100T ring gears, input and output stage (PG; 12.5 F11 size)", status: DECLARED}
@@ -1201,6 +1213,9 @@ te_psru:
   ring_pin_floor: {value: "flat", unit: "", source: "ring-pin holes D4 from r 110 to a flat floor at r 106, web 4.0 to the root r 102; te_dowel_ring_pin bears line-to-line on the floor (Topologist r2 NOTE 4; step12.6.4_key_proposals_c3.md)", status: DECLARED}
   planet_hub_out: {value: [29.4, -101.3, -88.3], unit: "mm", source: "output planet hub radius and z_F band below the teeth: PG coax_cyl_r[1] 29.4, body z[0] + step_to_zF (step12.6.4_key_proposals_c3.md)", status: MEASURED}
   planet_hub_in: {value: [15.52, -40.2, -27.2], unit: "mm", source: "input planet hub radius and z_F band above the teeth: PG coax_cyl_r[1] 15.52, body z[1] + step_to_zF (step12.6.4_key_proposals_c3.md)", status: MEASURED}
+  planet_bore_clear: {value: 0.3, unit: "mm", source: "diametral running clearance of the planet bore on its fixed pin: 20.3 on D20, 16.3 on D16; planet_bore_out / _in stay the pin diameter (step12.6.5_key_proposals_c3.md)", status: ASSUMED}
+  bore_lead_in: {value: 0.5, unit: "mm", source: "0.5 x 45 lead-in at both planet-bore mouths (step12.6.5_key_proposals_c3.md)", status: DECLARED}
+  pin_hole_lead_in: {value: 0.5, unit: "mm", source: "0.5 x 45 press-in lead-in at the mouths of the te_spider_out pin holes (z_F -102.30), te_spider_in pin holes and bushing counterbore (z_F -26.20); holes stay line to line (step12.6.5_key_proposals_c3.md)", status: DECLARED}
 
 te_sun:
   socket_af: {value: 16.0, unit: "mm", source: "sun-shaft hex socket across flats = te_rod.af (DN 32 (e)) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
@@ -1231,6 +1246,8 @@ te_sun:
   tie_hole_d: {value: 5.5, unit: "mm", source: "tie screw clearance in te_sun_shaft z_F -104.80 to -57.80; 6.47 web under the socket floor -51.33 (step12.6.3_key_proposals_psru.md Revision r2)", status: DECLARED}
   tie_nut: {value: [8.0, 5.0], unit: "mm", source: "DIN 985 M5 nylon-insert nut s, h: prevailing torque locks the tie screw to the sun; head drag on the PTFE overlaps the plain-thread loosening torque (cross-review r2 finding 1; step12.6.3_key_proposals_topologist.md Revision r2)", status: DECLARED}
   tie_nut_pocket: {value: [8.2, 5.2, 4.7], unit: "mm", source: "waist pocket width (DIN 985 s 8 + 0.2), height (h 5.0 + 0.2), closed end past the axis x +4.7 (corner r 4.619); floor tie_nut_z - h / 2 = -66.45, roof -61.25 (step12.6.4_key_proposals_c3.md)", status: DECLARED}
+  journal_clear: {value: 0.2, unit: "mm", source: "diametral running clearance of the sun top journal in te_sun_bushing_upper: journal cut 25.0 to 24.8 from z_F -27.20 to -19.20; journal_top_d stays 25.0 (step12.6.5_key_proposals_c3.md)", status: ASSUMED}
+  journal_lead_in: {value: 0.5, unit: "mm", source: "0.5 x 45 lead-in at the journal top z_F -19.20 (step12.6.5_key_proposals_c3.md)", status: DECLARED}
 
 te_rod:
   af: {value: 16.0, unit: "mm", source: "16 A/F aluminium hex bar from stock, human ruling 2026-12-10 (DN 32 (e))", status: DECLARED}

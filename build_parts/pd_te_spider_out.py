@@ -7,6 +7,8 @@
   3 screw holes D5.5 down each post from -71.10 to -111.60 (ISO 10642 M5 x 45, tip -111.10; te_fast.carrier_screw_l)
   3 nut pockets z_F -109.75 to -104.85 (te_psru.carrier_nut_z -107.30, carrier_nut_pocket 8.2 x 4.9), open at the post OD, inner end at the ISO 4032 nut
      inner corner r 80 - 4.619 (corners radial)
+  12.6.5 pin hole lead-in: te_psru.pin_hole_lead_in x 45 at the 3 pin-hole mouths (z_F -102.30), the pins press in from the top (one Boolean, OCCT
+     cones). Pin holes, nut pockets and screw holes hold. Additive on the existing FCStd (c3lib additive).
 Run: freecadcmd build_parts/pd_te_spider_out.py from the repo root. Sentinels STEP8_PD_OK, TE_C3_RECORD_OK."""
 import importlib.util
 import math
@@ -21,7 +23,8 @@ L = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(L)
 pd, common, B = L.pd, L.common, L.B
 PART = "te_spider_out"
-FEATS = ["disc and seat bore", "post", "pin hole", "screw hole", "nut pocket"]
+FEATS_OLD = ["disc and seat bore", "post", "pin hole", "screw hole", "nut pocket"]
+FEATS = FEATS_OLD + ["pin hole lead-in"]
 
 
 def dims(p):
@@ -53,7 +56,8 @@ def dims(p):
     r_in, r_out = g(p, "te_psru.carrier_nut_pocket_r")      # inner end at the ISO 4032 corner (corners radial), outer 1.0 past the post OD
     if abs(r_in - (post_r - nut_s / math.sqrt(3.0))) > 1e-5:
         raise RuntimeError(f"carrier_nut_pocket_r inner {r_in} vs nut corner {post_r - nut_s / math.sqrt(3.0)}")
-    return {"ps": ps, "zb": zb, "zt": zt, "R": R, "prof": prof, "post": (post_d, post_r, post_th, post_bot, post_top), "pin": (pin_d, pin_r, pin_th, pin_depth),
+    lead = g(p, "te_psru.pin_hole_lead_in")
+    return {"lead": lead, "ps": ps, "zb": zb, "zt": zt, "R": R, "prof": prof, "post": (post_d, post_r, post_th, post_bot, post_top), "pin": (pin_d, pin_r, pin_th, pin_depth),
             "screw": (sc_d, post_top, sc_bot, sc_tip), "pocket": (pw, pk, r_in, r_out), "nut": (nut_s, nut_m)}
 
 
@@ -66,6 +70,17 @@ def pocket_pts(d, th):
 
 def clean(v):
     return 0.0 if abs(v) < 1e-9 else v
+
+
+def lead_tools(d):
+    """Lead-in cones at the pin-hole mouths (top face, material below), global frame, one solid per hole."""
+    pin_d, pin_r, pin_th, _ = d["pin"]
+    return [L.rz_tool(L.lead_in_rz(pin_d / 2.0, d["zt"], +1, d["lead"]), *B.polar(pin_r, t)) for t in pin_th]
+
+
+def compound(tools):
+    import Part
+    return Part.makeCompound(tools)
 
 
 def reference(d):
@@ -83,6 +98,8 @@ def reference(d):
     for t in post_th:
         w = Part.makePolygon([L.V(x, y, pk[0]) for x, y in pocket_pts(d, t)] + [L.V(*pocket_pts(d, t)[0], pk[0])])
         ref = L.solid1(ref).cut(Part.Face(w).extrude(L.V(0, 0, pk[1] - pk[0])))
+    for t in lead_tools(d):
+        ref = L.solid1(ref).cut(t)
     return L.solid1(ref.removeSplitter())
 
 
@@ -92,14 +109,33 @@ def new_doc(pb):
     return pb.doc
 
 
+def lead_record(d):
+    return {"chamfer": d["lead"], "z": d["zt"], "holes": "3 pin-hole mouths", "note": "press-in lead-in (12.6.5)"}
+
+
 def main():
+    path = pd.PART_DIR / f"{PART}.FCStd"
+
+    def check(want):
+        common.preflight_check(path, expected_features=want, body=PART, params_lookup=pd.params_now)
+    state = L.production_state(PART, [PART], FEATS_OLD, FEATS, check)
+    print(f"C3 {PART}: FCStd state {state}", flush=True)
+    if state == "production":
+        print(f"{pd.SENTINEL} {PART} production features present, nothing to do", flush=True)
+        return
+    if state == "exploratory":
+        d = dims(L.params())
+
+        def add(pb, b, iid):
+            L.lab(pb.tool(b, compound(lead_tools(d)), "pin_hole_lead_in"), "pin hole lead-in")
+            return lead_tools(d)
+        L.additive(PART, [PART], FEATS, add, {"pin_hole_lead_in": lead_record(d)})
+        return
     p = L.params()
     d = dims(p)
     refs = {PART: reference(d)}
     feats = {PART: FEATS}
     pb = pd.PartBuild(PART, feats)
-    if pb.path.is_file() and not pd.REBUILD:
-        common.preflight_check(pb.path, expected_features=FEATS, body=PART, expected_shape=refs[PART], params_lookup=pd.params_now)
     pb.refs = refs
     new_doc(pb)
     post_d, post_r, post_th, z0, z1 = d["post"]
@@ -132,6 +168,7 @@ def main():
         for k, t in enumerate(post_th):
             pb.poly(sk, [(clean(x), clean(y)) for x, y in pocket_pts(d, t)], f"k{k}_")
         L.lab(pb.pocket(b, sk, pk[1] - pk[0], "nut_pocket"), "nut pocket")
+        L.lab(pb.tool(b, compound(lead_tools(d)), "pin_hole_lead_in"), "pin hole lead-in")
         print(f"C3 {PART}: Body volume {b.Shape.Volume:.3f} (ref {refs[PART].Volume:.3f})", flush=True)
         pb.save()
     L.write_record(PART, {
@@ -142,6 +179,7 @@ def main():
                    "posts": {"d": post_d, "r": post_r, "theta_deg": post_th, "z": [z0, z1], "note": "run to the underside (C3-1; te_psru.post_z)"},
                    "pin_holes": {"d": pin_d, "r": pin_r, "theta_deg": pin_th, "z": [d["zt"] - depth, d["zt"]]},
                    "screw_holes": {"d": sc_d, "z": [bot, top], "screw_tip_z": tip}, "nut_pockets": {"w": d["pocket"][0], "z": pk, "r": [d["pocket"][2], d["pocket"][3]]},
+                   "pin_hole_lead_in": lead_record(d),
                    "print_orientation": "flat, underside z_F -114.30 on the bed, posts up"}})
 
 

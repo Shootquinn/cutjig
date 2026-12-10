@@ -62,6 +62,9 @@ def main():
     C.write_record(PART, {
         "module": "build_parts/pd_te_stub_shaft.py", "make": "cut", "material": "steel", "density_key": "steel", "rotates": True,
         "features": FEATS, "ids": [i for i, _, _ in ids(d)],
+        "make_detail": "D3 cross hole drilled through pinion hub and stub together at subassembly (drill press, D flat down on parallels, toes flush; "
+                       "the printed D3 hub hole is the guide), before the stub goes into the box (te_pinion.cross_pin_route; agreed with lane C2). "
+                       "Stock: unhardened ground D12 bar (a hardened linear shaft cannot be drilled); deburr the sawn ends",
         "instance_extra": {i: {"set": s, "lobe_deg": a, "axis_z_F": d["z_stub"][s], "spin_axis": C.spin_axis(a, d["z_stub"][s])} for i, s, a in ids(d)},
         "note": "ground D12 bar, saw 93.11 (te_pinion.shaft_l); flat 1.0 deep r 137.72 to 168.83 facing +z_F (normal 0, 0, 1), milled; D3 cross hole (axial location only) at r 173.08 = 35.36 from the toe end, axis along t, drilled at assembly through the pinion hub"})
 

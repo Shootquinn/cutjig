@@ -22,10 +22,25 @@ def new_doc(ctx):
 
 def main():
     ctx = L.prepare_pinion("drill")
-    if ctx["pb"].path.is_file() and not pd.REBUILD:
-        for iid, ref in ctx["refs"].items():
-            common.preflight_check(ctx["pb"].path, expected_features=ctx["feats"][iid], body=iid, expected_shape=ref, params_lookup=pd.params_now)
-    new_doc(ctx)
+    pb = ctx["pb"]
+    done = False
+    if pb.path.is_file() and not pd.REBUILD:
+        try:                       # production tree already saved? feature names only (no booleans), then the full check below
+            for iid in ctx["feats_prod"]:
+                common.preflight_check(pb.path, expected_features=ctx["feats_prod"][iid], body=iid)
+            done = True
+        except common.PreflightDivergence:
+            done = False
+        feats, refs = (ctx["feats_prod"], ctx["refs_prod"]) if done else (ctx["feats"], ctx["refs"])
+        for iid, ref in refs.items():
+            common.preflight_check(pb.path, expected_features=feats[iid], body=iid, expected_shape=ref, params_lookup=pd.params_now)
+        if done:
+            print(f"PREFLIGHT {pb.part}: production FCStd matches params, nothing to build", flush=True)
+            return
+        ctx["additive"] = True     # 12.6.4 FCStd matches its params: additive edit (LLM-PLM 5.2.1), no rebuild of the teeth
+        L.open_doc(ctx)
+    else:
+        new_doc(ctx)
     L.make_pinion(ctx)
 
 

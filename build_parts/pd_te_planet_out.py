@@ -11,7 +11,10 @@ turned sense x 360 (z - z_ref) / lead about the member axis; a ruled loft throug
 Transverse profile per member: involute flank (B-spline through N_FLANK points), radial line below r_b where r_b > root_r, root fillet tangent to the
 flank and the root circle, root arc, tip arc. Each planet Body is built in its own frame (centre at the origin) with Body.Placement = translation to
 the planet centre (the PSRU lane puts every planet of a stage at the same phase psi in that frame).
+12.6.5 production (LLM-PLM 5.2.1 Additive, 7.6): planet bore fit (te_psru.planet_bore_clear, bore_lead_in), ring-pin hole flat print roof (lane C1 form);
+a part whose FCStd holds the 12.6.4 feature list takes them as features added on the existing FCStd, checked inside the feature tool box (additive()).
 Run: freecadcmd build_parts/pd_te_planet_out.py from the repo root. Sentinels STEP8_PD_OK, TE_C3_RECORD_OK."""
+import hashlib
 import json
 import math
 import os
@@ -527,9 +530,11 @@ def planet_build(stage, script):
     hub_s = rz_reference(poly_segs(hub), 0.0)
     ref_local = hub_s.fuse(teeth).removeSplitter()
     ref_local = solid1(ref_local).cut(B.cyl_z(bore_d / 2.0, zb[0] - OVERRUN, zb[1] + OVERRUN))
+    d0, d1, ch = planet_fit(p, stage)
+    ref_local = solid1(ref_local).cut(rz_tool(bore_fit_rz(d0 / 2.0, d1 / 2.0, zb[0], zb[1], ch)))
     ref_local = solid1(ref_local.removeSplitter())
     ids = [m["instance"] for m in mems]
-    feats = {i: ["hub", "teeth", "bore"] for i in ids}
+    feats = {i: list(PLANET_FEATS) for i in ids}
     refs = {}
     for m in mems:
         r = ref_local.copy()
@@ -554,6 +559,7 @@ def planet_make(ctx):
             sk = pb.sketch(b, "BoreSketch", "XY", pd.off(n=zb[1]))
             pb.circle(sk, 0.0, 0.0, bore_d, "bore")
             lab(pb.pocket(b, sk, zb[1] - zb[0] + OVERRUN, "bore"), "bore")
+            planet_bore_fit(pb, b, ctx["stage"], p, zb)
             print(f"C3 {part}/{m['instance']}: Body volume {b.Shape.Volume:.3f} (ref {pb.refs[m['instance']].Volume:.3f})", flush=True)
         pb.save()
     st = ctx["stage"]
@@ -564,11 +570,12 @@ def planet_make(ctx):
                                 "meshes_with": mesh_partners(ps, m), "teeth": [teeth_entry(m, "mid", c)], "pg_label": next(k for k, v in ps["members"].items() if v is m)}
     m0 = mems[0]
     rec = write_record(part, {
-        "ids": [m["instance"] for m in mems], "module": f"build_parts/pd_{part}.py", "features": ["hub", "teeth", "bore"], "rotates": True,
+        "ids": [m["instance"] for m in mems], "module": f"build_parts/pd_{part}.py", "features": list(PLANET_FEATS), "rotates": True,
         "rotation_axis": "own axis (planet centre, +Z) carried about z_F by the carrier; swept about z_F (amendment 12.6.4 P4a)", "print_round": True,
         "teeth": [dict(teeth_entry(m0, "mid", m0["centre_xy"]), per_instance=True)], "tooth_band_z": m0["band_z"],
         "record": {"z": m0["z"], "hand": m0["hand"], "lead": m0["lead"], "phase_deg": m0["phase_deg"], "tip_r": m0["tip_r"], "root_r": m0["root_r"],
                    "band_z": m0["band_z"], "body_z": ctx["zb"], "hub_r": ctx["hub_r"], "bore_d": bore_d, "segments": m0["segments"],
+                   "bore_fit": dict(zip(("on_pin_d", "d", "lead_in"), planet_fit(p, st)), z=ctx["zb"], note="running fit on the pin (12.6.5)"),
                    "loft": ctx["info"], "seam": "loft seam at the tooth-0 tip-land midpoint; chamfer cone seams at each end's tooth-0 centre; hub revolve seam theta 0 (planet frame)",
                    "print_orientation": "axis vertical, hub face on the bed" if st == "out" else "axis vertical, tooth face (z_F -56.20) on the bed"},
         "instance_extra": insts})
@@ -601,8 +608,10 @@ def ring_build(stage):
     ref = B.cyl_z(R, z0, z1).cut(cutter)
     for t in hp["theta_deg"]:
         ref = solid1(ref).cut(B.cyl_radial(hp["d"], r_floor, R + OVERRUN, zpin, t))
+    for t in hp["theta_deg"]:
+        ref = solid1(ref).cut(roof_tool(hp["d"], r_floor, R + OVERRUN, zpin, t))
     ref = solid1(ref.removeSplitter())
-    feats = {part: ["disc", "teeth", "ring pin hole", "ring pin hole pattern"]}
+    feats = {part: list(RING_FEATS)}
     pb = pd.PartBuild(part, feats)
     pb.refs = {part: ref}
     return {"part": part, "p": p, "ps": ps, "m": m, "pb": pb, "feats": feats, "refs": pb.refs, "cutter": cutter, "info": info, "R": R, "z": [z0, z1],
@@ -624,6 +633,7 @@ def ring_make(ctx):
         check_radial(sk, th0, R + OVERRUN)
         f = lab(pb.pocket(b, sk, R + OVERRUN - r_floor, "ring_pin_hole"), "ring pin hole")
         lab(pb.polar(b, f, len(hp["theta_deg"]), "ring_pin_hole_pattern"), "ring pin hole pattern")
+        ring_roof(pb, b, hp, zpin, r_floor, R)
         print(f"C3 {part}: Body volume {b.Shape.Volume:.3f} (ref {pb.refs[part].Volume:.3f})", flush=True)
         pb.save()
     rec = write_record(part, {
@@ -632,12 +642,274 @@ def ring_make(ctx):
         "teeth": [teeth_entry(m, "mid")], "tooth_band_z": m["band_z"],
         "record": {"z": m["z"], "hand": m["hand"], "lead": m["lead"], "space_phase_deg": m["phase_deg"], "tip_r": m["tip_r"], "root_r": m["root_r"],
                    "band_z": m["band_z"], "disc_r": R, "segments": m["segments"], "loft": ctx["info"],
-                   "ring_pin_holes": {"d": hp["d"], "theta_deg": hp["theta_deg"], "z": zpin, "r": [r_floor, R], "floor": "flat (web 4.0 to the root r 102)"},
+                   "ring_pin_holes": {"d": hp["d"], "theta_deg": hp["theta_deg"], "z": zpin, "r": [r_floor, R], "floor": "flat (web 4.0 to the root r 102)",
+                                      "roof": "flat, tangent to the D4 circle on the +z_F side (build top), 4.0 bridge (12.6.5, lane C1 form)"},
                    "seam": "cutter loft seam at the root-land midpoint beside space 0 (phase + 180 / z), twisting with the helix; disc seam theta 0",
-                   "print_orientation": "flat, either face on the bed"},
+                   "print_orientation": "flat, -z_F face on the bed (build Z = +z_F): ring-pin hole roofs bridge at the build top"},
         "instance_extra": {part: {"meshes_with": mesh_partners(ps, m), "teeth": [teeth_entry(m, "mid")]}}})
     print(f"C3 {part} done {time.time() - ctx['t0']:.1f} s", flush=True)
     return rec
+
+
+# ------------------------------------------------------------------ 12.6.5 production features (LLM-PLM 5.2.1 Additive, 7.6 Pass 2)
+# A part whose FCStd holds the 12.6.4 exploratory feature list takes its production features as Additive edits on that FCStd (5.2.1 step 3):
+# the file is opened, the new features go on the Body tip, and the end check compares Body and reference inside the new tool's box only
+# (clipped, as P4b / P4d: a full-gear xor peaks at 40 GB). A part with no FCStd, or STEP8_PD_REBUILD=1, builds from params with the same features.
+CLIP_GROW = 1.0             # DECLARED 12.6.5: the clipped end check box is the feature tool's box grown 1.0
+EDGE_RUN = 0.1              # DECLARED 12.6.5: lead-in and fit tools run 0.1 past the faces and bore walls they open
+
+
+def lead_in_rz(r_h, z_f, s, ch):
+    """(r, z) triangle a ch x 45 lead-in removes at the mouth of a bore of radius r_h opening at face z_f.
+    s = +1: material below the face (mouth faces +Z); s = -1: material above it. The 45 deg line passes (r_h, z_f - s ch) and (r_h + ch, z_f)."""
+    e = EDGE_RUN
+    return [(r_h - e, z_f - s * (ch + e)), (r_h + ch + e, z_f + s * e), (r_h - e, z_f + s * e)]
+
+
+def bore_fit_rz(r0, r1, z0, z1, ch):
+    """(r, z) section a bore enlargement r0 -> r1 removes over z0..z1 with a ch x 45 lead-in at both mouths (planet bores)."""
+    e = EDGE_RUN
+    return [(r0 - e, z0 - e), (r1 + ch + e, z0 - e), (r1, z0 + ch), (r1, z1 - ch), (r1 + ch + e, z1 + e), (r0 - e, z1 + e)]
+
+
+def journal_fit_rz(r0, r1, z0, z1, ch):
+    """(r, z) section a journal reduction r0 -> r1 removes from the shoulder face z0 to the journal end z1, with a ch x 45 lead-in at z1 (sun journal)."""
+    e = EDGE_RUN
+    return [(r1, z0), (r0 + e, z0), (r0 + e, z1 + e), (r1 - ch - e, z1 + e), (r1, z1 - ch)]
+
+
+def groove(pb, body, sk, label, refine=True):
+    """PartDesign::Groove of an XZ sketch about its V_Axis (= the Body Z axis). Refine off on gear Bodies (a refine pass over 1500 to 3500 faces)."""
+    f = body.newObject("PartDesign::Groove", label.replace(" ", "_"))
+    f.Profile = sk
+    f.ReferenceAxis = (sk, ["V_Axis"])
+    f.Angle = 360.0
+    f.Refine = refine
+    return lab(pb._done(f), label)
+
+
+def rz_groove(pb, body, pts, sk_label, label, refine=True):
+    sk = pb.sketch(body, sk_label, "XZ")
+    rz_profile(pb, sk, poly_segs(pts), "f")
+    pb.doc.recompute()
+    gp = sk.getGlobalPlacement()
+    vx, vy = gp.Rotation.multVec(V(1, 0, 0)), gp.Rotation.multVec(V(0, 1, 0))
+    if (vx - V(1, 0, 0)).Length > 1e-9 or (vy - V(0, 0, 1)).Length > 1e-9:
+        raise RuntimeError(f"{sk.Label}: sketch x {vx}, y {vy}")
+    return groove(pb, body, sk, label, refine)
+
+
+def rz_tool(pts, x=0.0, y=0.0):
+    """OCCT solid of revolution of an (r, z) polygon about a z-parallel axis through (x, y), global frame."""
+    t = rz_reference(poly_segs(pts), 0.0)
+    if x or y:
+        t.translate(V(x, y, 0.0))
+    return t
+
+
+def record_meta(part, features, record_update):
+    """write_record meta from the part's current record, with the production feature list and record entries."""
+    rec = json.loads((pd.PART_DIR / f"{part}.json").read_text(encoding="utf-8"))
+    measured = ("id", "valid", "solids", "volume_mm3", "bbox", "mass_kg", "com")
+    meta = {k: rec[k] for k in ("module", "rotates", "rotation_axis", "print_round") if k in rec}
+    meta.update({k: rec[k] for k in ("teeth", "seat_on", "tooth_band_z", "note") if k in rec})
+    meta["ids"] = [i["id"] for i in rec["instances"]]
+    meta["features"] = list(features)
+    meta["record"] = dict(rec.get("record", {}), **record_update)
+    meta["instance_extra"] = {i["id"]: {k: v for k, v in i.items() if k not in measured} for i in rec["instances"]}
+    return meta
+
+
+def additive(part, ids, feats_new, add, record_update):
+    """LLM-PLM 5.2.1 Additive on parts_cache/topend/<part>.FCStd (its preflight already matched the exploratory list in main()).
+    add(pb, body, iid) puts the new features on the Body and returns their OCCT tools (global frame), one solid per separate feature region.
+    End check per Body: valid, one solid, feature list; inside each tool's box grown CLIP_GROW (boxes disjoint), xor(Body, pre-edit Body - tool)
+    <= 1e-5 of the clipped reference; outside the boxes the volume is unchanged.
+    The Body build record (ParamsSlice: stored slice plus the keys read now; RefVolume, RefCog, RefMin) is rewritten, the file saved in place."""
+    import FreeCAD as App
+    import Part
+    t0 = time.time()
+    pb = pd.PartBuild(part, {i: feats_new for i in ids})
+    doc = App.openDocument(str(pb.path))
+    pb.doc = doc
+    bodies = {o.Label: o for o in doc.Objects if o.TypeId == "PartDesign::Body"}
+    pre, tools = {}, {}
+    with B.dup_labels():
+        for iid in ids:
+            b = bodies[iid]
+            pb.bodies[iid] = b
+            pre[iid] = pd._baked(b.Shape)
+            tools[iid] = add(pb, b, iid)
+            print(f"C3 {part}/{iid}: additive features on the tip ({time.time() - t0:.1f} s)", flush=True)
+    doc.recompute()
+    out = []
+    for iid in ids:
+        b = bodies[iid]
+        feats = [o.Label for o in b.Group if o.isDerivedFrom("PartDesign::Feature")]
+        if [x.rstrip("0123456789") for x in feats] != [x.rstrip("0123456789") for x in feats_new]:
+            raise RuntimeError(f"{iid}: feature list {feats} differs from {feats_new}")
+        sh = pd._baked(b.Shape)
+        if sh.isNull() or not sh.isValid() or len(sh.Solids) != 1:
+            raise RuntimeError(f"{iid}: valid {sh.isValid() if not sh.isNull() else None}, solids {len(sh.Solids)}")
+        xor, mine_in, pre_in, ref_in, boxes = 0.0, 0.0, 0.0, 0.0, []
+        for t in tools[iid]:
+            bb = App.BoundBox(t.BoundBox)
+            bb.enlarge(CLIP_GROW)
+            if any(bb.intersect(o) for o in boxes):
+                raise RuntimeError(f"{iid}: clip boxes overlap")
+            boxes.append(bb)
+            box = Part.makeBox(bb.XLength, bb.YLength, bb.ZLength, V(bb.XMin, bb.YMin, bb.ZMin))
+            mine_c, pre_c = sh.common(box), pre[iid].common(box)
+            ref_c = pre_c.cut(t)
+            xor += mine_c.cut(ref_c).Volume + ref_c.cut(mine_c).Volume
+            mine_in, pre_in, ref_in = mine_in + mine_c.Volume, pre_in + pre_c.Volume, ref_in + ref_c.Volume
+        outside = (sh.Volume - mine_in) - (pre[iid].Volume - pre_in)
+        removed = pre[iid].Volume - sh.Volume
+        if xor > 1e-5 * ref_in or abs(outside) > 1e-6 * pre[iid].Volume or removed <= 0.0:
+            raise RuntimeError(f"{iid}: clipped check xor {xor:.4g} mm3 (ref {ref_in:.4g}), outside {outside:.4g} mm3, removed {removed:.4g} mm3")
+        stored = json.loads(b.ParamsSlice) if "ParamsSlice" in b.PropertiesList else {}
+        stored.update(pd.params_slice())
+        sl = json.dumps(dict(sorted(stored.items())), sort_keys=True)
+        obb = sh.optimalBoundingBox(True, False)
+        for name, typ, val in (("ParamsSlice", "App::PropertyString", sl), ("ParamsSha256", "App::PropertyString", hashlib.sha256(sl.encode()).hexdigest()),
+                               ("RefVolume", "App::PropertyFloat", pre[iid].Volume - (pre_in - ref_in)), ("RefCog", "App::PropertyVector", sh.CenterOfMass),
+                               ("RefMin", "App::PropertyVector", V(obb.XMin, obb.YMin, obb.ZMin))):
+            if name not in b.PropertiesList:
+                b.addProperty(typ, name, "Build")
+            setattr(b, name, val)
+        out.append((iid, sh.Volume, removed, xor))
+        print(f"C3 {part}/{iid}: removed {removed:.3f} mm3, clipped xor {xor:.3g} mm3, outside {outside:.3g} mm3", flush=True)
+    doc.save()
+    App.closeDocument(doc.Name)
+    pb.doc = None
+    pb._reload_check()
+    print(f"{pd.SENTINEL} {part} additive {len(out)} bodies " + " ".join(f"{i}:{v:.3f}" for i, v, _, _ in out) + f" {time.time() - t0:.1f} s", flush=True)
+    return write_record(part, record_meta(part, feats_new, record_update))
+
+
+def production_state(part, ids, feats_old, feats_new, check):
+    """'new' (no FCStd or STEP8_PD_REBUILD=1), 'production' (the FCStd already holds feats_new) or 'exploratory' (it holds feats_old: Additive).
+    check(want) runs common.preflight_check for every id (called from main(), F-14); anything else stops with the preflight report."""
+    if not (pd.PART_DIR / f"{part}.FCStd").is_file() or pd.REBUILD:
+        return "new"
+    err = None
+    for want, state in ((feats_new, "production"), (feats_old, "exploratory")):
+        try:
+            check(want)
+            return state
+        except common.PreflightDivergence as e:
+            err = e
+    raise err
+
+
+# ---- planets: bore running fit on the pin, lead-in at both mouths
+PLANET_FEATS_OLD = ["hub", "teeth", "bore"]
+PLANET_FEATS = PLANET_FEATS_OLD + ["bore fit"]
+
+
+def planet_fit(p, stage):
+    """(bore_d, fit_d, lead-in) of te_planet_<stage>: bore on the pin (te_psru.planet_bore_<stage>) plus te_psru.planet_bore_clear (diametral)."""
+    d0 = g(p, f"te_psru.planet_bore_{stage}")
+    return d0, d0 + g(p, "te_psru.planet_bore_clear"), g(p, "te_psru.bore_lead_in")
+
+
+def planet_body_z(stage):
+    """Planet body z_F (PG body z + step_to_zF), as planet_build reads it."""
+    p = params()
+    ps = geo(p)
+    lbl = next(k for k, m in ps["members"].items() if part_of(m) == f"te_planet_{stage}")
+    src = GP.pg()[lbl]
+    off = g(p, "te_psru.step_to_zF")
+    return p, ps, [src["z"][0] + off, src["z"][1] + off]
+
+
+def planet_ids(stage):
+    p = params()
+    return [m["instance"] for m in sorted(members_of(geo(p), f"te_planet_{stage}"), key=lambda m: m["instance"])]
+
+
+def planet_bore_fit(pb, b, stage, p, zb):
+    d0, d1, ch = planet_fit(p, stage)
+    return rz_groove(pb, b, bore_fit_rz(d0 / 2.0, d1 / 2.0, zb[0], zb[1], ch), "BoreFitSketch", "bore fit", refine=False)
+
+
+def planet_additive(stage):
+    part = f"te_planet_{stage}"
+    p, ps, zb = planet_body_z(stage)
+    mems = {m["instance"]: m for m in members_of(ps, part)}
+    d0, d1, ch = planet_fit(p, stage)
+
+    def add(pb, b, iid):
+        planet_bore_fit(pb, b, stage, p, zb)
+        c = mems[iid]["centre_xy"]
+        return [rz_tool(bore_fit_rz(d0 / 2.0, d1 / 2.0, zb[0], zb[1], ch), c[0], c[1])]
+    return additive(part, sorted(mems), PLANET_FEATS, add,
+                    {"bore_fit": {"d": d1, "on_pin_d": d0, "clear": d1 - d0, "lead_in": ch, "z": zb, "note": "running fit on the pin (12.6.5)"}})
+
+
+# ---- rings: flat print roof on the radial ring-pin holes (lane C1 form, Designer D-2)
+RING_FEATS_OLD = ["disc", "teeth", "ring pin hole", "ring pin hole pattern"]
+RING_FEATS = RING_FEATS_OLD + ["ring pin hole roof", "ring pin hole roof pattern"]
+
+
+def roof_rect(d, zpin):
+    """Radial-sketch rectangle (x tangential, y = z_F) a hole's flat roof adds: x +-d/2, from the axis up to y = zpin + d/2 (the build top when the
+    ring prints with its -z_F face on the bed, build Z = +z_F). With the round hole it makes a D: round on the -z_F half, vertical sides, flat roof."""
+    r = d / 2.0
+    return [(-r, zpin), (r, zpin), (r, zpin + r), (-r, zpin + r)]
+
+
+def roof_tool(d, r0, r1, zpin, theta):
+    """OCCT solid of roof_rect run radially r0..r1 at azimuth theta (global)."""
+    import Part
+    r = d / 2.0
+    box = Part.makeBox(r1 - r0, d, r, V(r0, -r, zpin))
+    box.rotate(V(), V(0, 0, 1), theta)
+    return box
+
+
+def plain_pocket(pb, body, sk, length, label):
+    """Pocket with Refine off (gear Bodies)."""
+    f = pb._feat(body, "PartDesign::Pocket", label.replace(" ", "_"), sk)
+    f.Type, f.Length, f.Reversed, f.Refine = 0, length, False, False
+    return lab(pb._done(f), label)
+
+
+def plain_polar(pb, body, feature, count, label):
+    """PolarPattern about the Body Z axis, Refine off (gear Bodies)."""
+    pp = body.newObject("PartDesign::PolarPattern", label.replace(" ", "_"))
+    pp.Originals = [feature]
+    pp.Axis = ([f for f in body.Origin.OriginFeatures if f.Role == "Z_Axis"][0], [""])
+    pp.Angle, pp.Occurrences, pp.Refine = 360.0, count, False
+    body.Tip = pp
+    return lab(pb._done(pp), label)
+
+
+def ring_roof(pb, b, hp, zpin, r_floor, R):
+    th0 = hp["theta_deg"][0]
+    sk = pb.sketch(b, "RingPinRoofSketch", "YZ", radial_off(th0, R + OVERRUN))
+    pb.poly(sk, roof_rect(hp["d"], zpin), "q")
+    pb.doc.recompute()
+    check_radial(sk, th0, R + OVERRUN)
+    f = plain_pocket(pb, b, sk, R + OVERRUN - r_floor, "ring pin hole roof")
+    plain_polar(pb, b, f, len(hp["theta_deg"]), "ring pin hole roof pattern")
+
+
+def ring_additive(stage):
+    part = f"te_ring_{stage}"
+    p = params()
+    m = members_of(geo(p), part)[0]
+    bl = m["blank"]
+    R, hp = bl["disc_r"], bl["ring_pin_holes"]
+    zpin, r_floor = hp["z"], hp["r"][0]
+
+    def add(pb, b, iid):
+        ring_roof(pb, b, hp, zpin, r_floor, R)
+        return [roof_tool(hp["d"], r_floor, R + OVERRUN, zpin, t) for t in hp["theta_deg"]]
+    return additive(part, [part], RING_FEATS, add, {
+        "ring_pin_holes": {"d": hp["d"], "theta_deg": hp["theta_deg"], "z": zpin, "r": [r_floor, R], "floor": "flat (web 4.0 to the root r 102)",
+                           "roof": "flat, tangent to the D4 circle on the +z_F side (build top), 4.0 bridge (12.6.5, lane C1 form)"},
+        "print_orientation": "flat, -z_F face on the bed (build Z = +z_F): ring-pin hole roofs bridge at the build top"})
 
 
 def new_doc(ctx):
@@ -647,10 +919,21 @@ def new_doc(ctx):
 
 
 def main():
+    part, ids = "te_planet_out", planet_ids("out")
+    path = pd.PART_DIR / f"{part}.FCStd"
+
+    def check(want):
+        for iid in ids:
+            common.preflight_check(path, expected_features=want, body=iid, params_lookup=pd.params_now)
+    state = production_state(part, ids, PLANET_FEATS_OLD, PLANET_FEATS, check)
+    print(f"C3 {part}: FCStd state {state}", flush=True)
+    if state == "production":
+        print(f"{pd.SENTINEL} {part} production features present, nothing to do", flush=True)
+        return
+    if state == "exploratory":
+        planet_additive("out")
+        return
     ctx = planet_build("out", __file__ if "__file__" in globals() else "pd_te_planet_out.py")
-    if ctx["pb"].path.is_file() and not pd.REBUILD:
-        for iid, ref in ctx["refs"].items():
-            common.preflight_check(ctx["pb"].path, expected_features=ctx["feats"][iid], body=iid, expected_shape=ref, params_lookup=pd.params_now)
     new_doc(ctx)
     planet_make(ctx)
 

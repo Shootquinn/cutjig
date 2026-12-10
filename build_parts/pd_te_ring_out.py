@@ -1,5 +1,6 @@
 """te_ring_out: PETG 100T helical ring (hand R), output ring, z_F -88.30 to -72.30, ring pins at z_F -80.30 (Step 12.6.4 lane C3). Solid disc D220 over the band, minus the
-full-outline cutter (one PartDesign::Boolean cut), 3 radial blind D4 ring-pin holes with flat floors at r 106 (theta 90 / 210 / 330).
+full-outline cutter (one PartDesign::Boolean cut), 3 radial blind D4 ring-pin holes with flat floors at r 106 (theta 90 / 210 / 330);
+12.6.5: flat print roof on each ring-pin hole (+z_F side, lane C1 form), Additive on the existing FCStd (c3lib ring_additive).
 Builder: build_parts/pd_te_planet_out.py (lane C3 library, loaded as "c3lib"; ring_build, ring_make) on te_geo_psru.py.
 Run: freecadcmd build_parts/pd_te_ring_out.py from the repo root. Sentinels STEP8_PD_OK, TE_C3_RECORD_OK."""
 import importlib.util
@@ -22,10 +23,20 @@ def new_doc(ctx):
 
 
 def main():
+    part = "te_ring_out"
+    path = pd.PART_DIR / f"{part}.FCStd"
+
+    def check(want):
+        common.preflight_check(path, expected_features=want, body=part, params_lookup=pd.params_now)
+    state = L.production_state(part, [part], L.RING_FEATS_OLD, L.RING_FEATS, check)
+    print(f"C3 {part}: FCStd state {state}", flush=True)
+    if state == "production":
+        print(f"{pd.SENTINEL} {part} production features present, nothing to do", flush=True)
+        return
+    if state == "exploratory":
+        L.ring_additive("out")
+        return
     ctx = L.ring_build("out")
-    if ctx["pb"].path.is_file() and not pd.REBUILD:
-        for iid, ref in ctx["refs"].items():
-            common.preflight_check(ctx["pb"].path, expected_features=ctx["feats"][iid], body=iid, expected_shape=ref, params_lookup=pd.params_now)
     new_doc(ctx)
     L.ring_make(ctx)
 

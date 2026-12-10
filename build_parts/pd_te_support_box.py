@@ -13,7 +13,12 @@ Tree per instance (all sketch features, no Boolean):
   Pilot bore n23  D38.1 (te_box.n23_pilot) through the motor wall;  N23 bolt pattern 4 x D5.5 on the 47.14 square
   N23 nut pockets 4 x M5 hex 8.2 x 4.9, floor on the motor wall inner face r 251.83 (nut pulled +r onto it), corners on z, entry slot up (+z) through
                   the boss top: the nut drops in from above and is held against turning; the screw goes in from the motor side, no tool in the box
+  Tube bores      (12.6.5) lead-in countersink te_box.lead_in 0.5 x 90 deg at the outer end; bushing seat line to line (te_box.bushing_fit 0.0, net shape)
+  Bore lead-ins   (12.6.5) the same lead-in at the inner end (Hole from a flipped sketch, depth 1, countersink)
+  Bore roofs      (12.6.5) print roof on both tube bores: 45 deg flanks from the bore tangent points to a flat bridge at the bore top, toward +t (the box
+                  prints with the t = -36 side wall on the bed, te_box.print_bed_face); bridge 0.828 R
   Pilot bore n17  D22 (te_box.n17_pilot);  N17 bolt pattern 4 x D3.4 on the 31.0 square
+  Pilot bores     (12.6.5) lead-in countersink 0.5 x 90 deg at the motor face; Pilot roofs: the same 45 deg roof form on both pilots
   Coupling windows  both side walls, r 222.83 to 247.83, z_stub +-15 (set-screw access)
   Bolt holes      4 x D6.6 (te_box.bolt_hole_d) at ring.support_box_holes, through the pad
   Nut pockets     4 x M6 hex (te_box.nut_pockets 10.2 x 5.4) on te_box.nut_floor 4, entry slot along t to the pad side face
@@ -30,7 +35,8 @@ import step8pd as pd  # noqa: E402
 
 PART = "te_support_box"
 FEATS = ["Base pad", "Side walls", "Bulkhead", "Motor mount n23", "Motor mount n17", "N23 nut bosses", "Bushing tubes", "Stub ribs", "Tube bores",
-         "Pilot bore n23", "N23 bolt pattern", "N23 nut pockets", "Pilot bore n17", "N17 bolt pattern", "Coupling windows", "Bolt holes", "Nut pockets"]
+         "Bore lead-ins", "Bore roofs", "Pilot bore n23", "N23 bolt pattern", "N23 nut pockets", "Pilot bore n17", "N17 bolt pattern", "Pilot roofs",
+         "Coupling windows", "Bolt holes", "Nut pockets"]
 
 
 def ids(d):
@@ -40,6 +46,36 @@ def ids(d):
 def bolt_pts(sq, zc):
     h = sq / 2.0
     return [(-h, zc - h), (h, zc - h), (h, zc + h), (-h, zc + h)]
+
+
+def roof_pts(R, zc):
+    """Print roof on a horizontal bore of radius R about the r axis at (t 0, z zc), sketch (t, z): 45 deg flanks from the tangent points (0.7071 R, +-0.7071 R)
+    to a flat bridge at t = R (the bore top in print, +t), closed through the bore. Adds void only outside the circle on the +t side."""
+    c, b = R * math.sqrt(0.5), R * (math.sqrt(2.0) - 1.0)
+    return [(0.0, zc - c), (c, zc - c), (R, zc - b), (R, zc + b), (c, zc + c), (0.0, zc + c)]
+
+
+def csk(pb, f, dia, lead):
+    """Lead-in countersink on a Hole: cut diameter dia + 2 x lead[0] at the sketch plane, included angle lead[1] (12.6.5)."""
+    f.HoleCutType = "Countersink"
+    f.HoleCutDiameter = dia + 2.0 * lead[0]
+    f.HoleCutCountersinkAngle = lead[1]
+    return pb._done(f)
+
+
+def roof_prism(R, zc, r0, r1):
+    import Part
+    pts = roof_pts(R, zc)
+    w = Part.makePolygon([C.V(r0, t, z) for t, z in pts] + [C.V(r0, pts[0][0], pts[0][1])])
+    return Part.Face(w).extrude(C.V(r1 - r0, 0, 0))
+
+
+def lead_cone(R, lead, r_face, zc, inward):
+    """Countersink cone at a bore end face r_face: radius R + lead at the face to R at depth lead (90 deg included), into the material (inward = +r)."""
+    import Part
+    import math as _m
+    h = lead[0] / _m.tan(_m.radians(lead[1] / 2.0))
+    return Part.makeCone(R + lead[0], R, h, C.V(r_face, 0, zc), C.V(1 if inward else -1, 0, 0))
 
 
 def n23_nuts(d):
@@ -86,6 +122,13 @@ def reference(d):
         cut += [C.cyl_x(hd, xb, d["mf_r"], t, z) for t, z in bolt_pts(m["bolt_sq"], zs[s])]
         wr0, wr1 = d["tube_r"][1] + d["window_r_margin"], d["mw_r0"] - d["window_r_margin"]
         cut.append(C.box(wr0, wr1, -hw - 1, hw + 1, zs[s] - d["window_half_h"], zs[s] + d["window_half_h"]))
+    for s in ("drill", "iris"):
+        R = d["bush_od"] / 2
+        cut += [lead_cone(R, d["lead_in"], d["tube_r"][1], zs[s], False), lead_cone(R, d["lead_in"], d["tube_r"][0], zs[s], True),
+                roof_prism(R, zs[s], d["tube_r"][0] - 1.0, d["tube_r"][1] + 1.0)]
+        Rp = d[d["motor_of"][s]]["pilot"][0] / 2
+        cut += [lead_cone(Rp, d["lead_in"], d["mf_r"], zs[s], False),
+                roof_prism(Rp, zs[s], d["mw_r0"] - d["hole_overrun"], d["mf_r"] + 1.0)]
     import Part
     for n in nuts:
         w = Part.makePolygon([C.V(nr["pocket_r"][0], t, z) for t, z in n["poly"]] + [C.V(nr["pocket_r"][0], n["poly"][0][0], n["poly"][0][1])])
@@ -150,14 +193,25 @@ def build_body(pb, d, iid, lobe):
     sk = pb.sketch(b, "BoreCentres", "YZ", pd.off(0, 0, d["tube_r"][1]))
     pb.circle(sk, 0.0, zs["drill"], d["bush_od"], "bore_drill")
     pb.circle(sk, 0.0, zs["iris"], d["bush_od"], "bore_iris")
-    C.lab(pb.hole(b, sk, d["bush_od"], "TubeBores"), "Tube bores")
+    C.lab(csk(pb, pb.hole(b, sk, d["bush_od"], "TubeBores"), d["bush_od"], d["lead_in"]), "Tube bores")
+
+    sk = pb.sketch(b, "LeadInCentres", "YZ", pd.off(0, 0, d["tube_r"][0], flip=True))      # flipped: normal -r, the hole cuts toward +r
+    pb.circle(sk, 0.0, zs["drill"], d["bush_od"], "lead_drill")                                # flip reverses sketch x; t = 0 is unchanged
+    pb.circle(sk, 0.0, zs["iris"], d["bush_od"], "lead_iris")
+    C.lab(csk(pb, pb.hole(b, sk, d["bush_od"], "BoreLeadIns", depth=2 * d["lead_in"][0]), d["bush_od"], d["lead_in"]), "Bore lead-ins")
+
+    sk = pb.sketch(b, "BoreRoofOutlines", "YZ", pd.off(0, 0, d["tube_r"][1] + 1.0))
+    for s in ("drill", "iris"):
+        pb.poly(sk, roof_pts(d["bush_od"] / 2, zs[s]), "rf" + s[0], ("t", "z"))
+    C.lab(pb.pocket(b, sk, d["tube_r"][1] - d["tube_r"][0] + 2.0, "BoreRoofs"), "Bore roofs")
 
     for s, mk, hd in (("drill", "n23", d["n23_hole_d"]), ("iris", "n17", d["n17_hole_d"])):
         m = d[mk]
         dep = nr["hole_depth"] if mk == "n23" else d["mw_t"] + d["hole_overrun"]
+        pdep = d["mw_t"] + d["hole_overrun"]
         sk = pb.sketch(b, f"Pilot{mk.upper()}Centre", "YZ", pd.off(0, 0, d["mf_r"]))
         pb.circle(sk, 0.0, zs[s], m["pilot"][0], "pilot_" + mk)
-        C.lab(pb.hole(b, sk, m["pilot"][0], "PilotBore", depth=dep), f"Pilot bore {mk}")
+        C.lab(csk(pb, pb.hole(b, sk, m["pilot"][0], "PilotBore", depth=pdep), m["pilot"][0], d["lead_in"]), f"Pilot bore {mk}")
         sk = pb.sketch(b, f"Bolts{mk.upper()}Centres", "YZ", pd.off(0, 0, d["mf_r"]))
         for k, (t, z) in enumerate(bolt_pts(m["bolt_sq"], zs[s])):
             pb.circle(sk, t, z, hd, f"{mk}_bolt{k}")
@@ -167,6 +221,11 @@ def build_body(pb, d, iid, lobe):
             for k, n in enumerate(nuts):
                 pb.poly(sk, n["poly"], f"np{k}_", ("t", "z"))
             C.lab(pb.pocket(b, sk, nr["pocket_r"][1] - nr["pocket_r"][0], "N23NutPockets"), "N23 nut pockets")
+
+    sk = pb.sketch(b, "PilotRoofOutlines", "YZ", pd.off(0, 0, d["mf_r"] + 1.0))
+    for s, mk in (("drill", "n23"), ("iris", "n17")):
+        pb.poly(sk, roof_pts(d[mk]["pilot"][0] / 2, zs[s]), "pr" + mk[1:], ("t", "z"))
+    C.lab(pb.pocket(b, sk, d["mw_t"] + d["hole_overrun"] + 1.0, "PilotRoofs"), "Pilot roofs")
 
     # XZ sketch: sketch x = r, sketch y = z_F, normal -t; offset n puts the plane at t = -n; pocket cuts toward +t
     sk = pb.sketch(b, "WindowOutlines", "XZ", pd.off(0, 0, hw + 1.0))
@@ -209,7 +268,7 @@ def main():
     C.write_record(PART, {
         "module": "build_parts/pd_te_support_box.py", "make": "print", "material": "PETG", "density_key": "PETG", "rotates": False, "print_round": False,
         "features": FEATS, "ids": ids(d), "mounts_on": ["drill_ring"],
-        "print_orientation": "on a side wall (te_box.print_orientation): build Z = tangential t; layers are r-z planes",
+        "print_orientation": "on the t = -36 side wall (te_box.print_orientation, te_box.print_bed_face): build Z = +t; layers are r-z planes; bore and pilot roofs toward +t",
         "instance_extra": {iid: {"lobe_deg": lobe} for iid, lobe in zip(ids(d), d["lobes"])},
         "note": "lobe frame x = r, y = t; Body.Placement = lobe azimuth; tubes on the stub axes z_F apex_z_drill / apex_z_iris"})
 

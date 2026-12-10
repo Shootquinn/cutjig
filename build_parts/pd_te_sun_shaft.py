@@ -7,6 +7,9 @@
   tie screw hole D5.5 from the nose -104.80 to -57.80 (M5 x 50 from below the te_spider_out throat; te_sun.tie_*)
   tie nut pocket at theta 180 for a DIN 985 M5 (te_sun.tie_nut s 8, h 5.0): 8.2 wide, floor at the nut bottom te_sun.tie_nut_z - h / 2, height h + 0.2,
      from the waist OD through the axis to x +4.7 (te_geo_psru tie r_from)
+  12.6.5 journal fit: journal D25 (te_sun.journal_top_d, on the bushing bore) turned to D25 - te_sun.journal_clear from the hub top face -27.20 to the
+     journal top -19.20, with a te_sun.journal_lead_in x 45 lead-in at the top: running fit in the bronze bushing (te_spider_in idles at 0.375 of the sun).
+     The hex socket stays line-to-line on the rod (TE-M7, DN 32 (e)). Additive on the existing FCStd (c3lib additive), Refine off on the gear Body.
 Builder library: build_parts/pd_te_planet_out.py ("c3lib"). Run: freecadcmd build_parts/pd_te_sun_shaft.py from the repo root.
 Sentinels STEP8_PD_OK, TE_C3_RECORD_OK."""
 import importlib.util
@@ -23,7 +26,8 @@ L = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(L)
 pd, common, B = L.pd, L.common, L.B
 PART = "te_sun_shaft"
-FEATS = ["shaft and journal", "teeth", "hex socket", "tie screw hole", "tie nut pocket"]
+FEATS_OLD = ["shaft and journal", "teeth", "hex socket", "tie screw hole", "tie nut pocket"]
+FEATS = FEATS_OLD + ["journal fit"]
 
 
 def dims(p):
@@ -76,7 +80,21 @@ def dims(p):
     sock = sh["socket"]
     return {"ps": ps, "segs": segs, "so": so, "si": si, "socket": (sock["af"], sock["z"][0], sock["z"][1], g(p, "te_rod.corner_theta0")),
             "tie_hole": (hole_d, tie["hole_z"][0], tie["hole_z"][1]), "nut_pocket": (pw, pk, -x_end, wr), "tie": tie,
-            "nut": (nut_s, nut_h, nz), "clear_r": jt[1][0]}
+            "nut": (nut_s, nut_h, nz), "clear_r": jt[1][0], "journal_fit": journal_fit(p, jr)}
+
+
+def journal_fit(p, jr):
+    """(r0, r1, z0, z1, lead-in): journal radius on the bushing bore, fit radius, hub top face, journal top."""
+    r0 = L.g(p, "te_sun.journal_top_d") / 2.0
+    if abs(jr[0][0] - r0) > 1e-9 or abs(jr[1][0] - r0) > 1e-9:
+        raise RuntimeError(f"te_geo journal {jr} vs te_sun.journal_top_d")
+    z0, z1 = sorted((jr[0][1], jr[1][1]))
+    return r0, r0 - L.g(p, "te_sun.journal_clear") / 2.0, z0, z1, L.g(p, "te_sun.journal_lead_in")
+
+
+def journal_pts(d):
+    r0, r1, z0, z1, ch = d["journal_fit"]
+    return L.journal_fit_rz(r0, r1, z0, z1, ch)
 
 
 def nut_pts(d):
@@ -96,6 +114,7 @@ def reference(d, teeth):
     pk = d["nut_pocket"][1]
     w = Part.makePolygon([L.V(x, y, pk[0]) for x, y in nut_pts(d)] + [L.V(*nut_pts(d)[0], pk[0])])
     ref = L.solid1(ref).cut(Part.Face(w).extrude(L.V(0, 0, pk[1] - pk[0])))
+    ref = L.solid1(ref).cut(L.rz_tool(journal_pts(d)))
     return L.solid1(ref.removeSplitter())
 
 
@@ -112,16 +131,42 @@ def new_doc(pb):
     return pb.doc
 
 
+def journal_record(d):
+    r0, r1, z0, z1, ch = d["journal_fit"]
+    return {"d": 2 * r1, "on_bushing_d": 2 * r0, "clear": 2 * (r0 - r1), "z": [z0, z1], "lead_in_top": ch,
+            "note": "running fit in te_sun_bushing_upper (12.6.5); hex socket line-to-line on the rod (TE-M7)"}
+
+
+def additive_journal():
+    d = dims(L.params())
+
+    def add(pb, b, iid):
+        L.rz_groove(pb, b, journal_pts(d), "JournalFitSketch", "journal fit", refine=False)
+        return [L.rz_tool(journal_pts(d))]
+    return L.additive(PART, [PART], FEATS, add, {"journal_fit": journal_record(d)})
+
+
 def main():
     t0 = time.time()
+    path = pd.PART_DIR / f"{PART}.FCStd"
+
+    def check(want):
+        common.preflight_check(path, expected_features=want, body=PART, params_lookup=pd.params_now)
+    state = L.production_state(PART, [PART], FEATS_OLD, FEATS, check)
+    print(f"C3 {PART}: FCStd state {state}", flush=True)
+    if state == "production":
+        print(f"{pd.SENTINEL} {PART} production features present, nothing to do", flush=True)
+        return
+    if state == "exploratory":
+        additive_journal()
+        print(f"C3 {PART} additive done {time.time() - t0:.1f} s", flush=True)
+        return
     p = L.params()
     d = dims(p)
     teeth, info = tooth_tool(d, L.g(p, "te_psru.root_fillet"))
     print(f"C3 {PART}: tooth sets {[round(s.Volume, 3) for s in teeth.Solids]} mm3, {info}", flush=True)
     refs = {PART: reference(d, teeth)}
     pb = pd.PartBuild(PART, {PART: FEATS})
-    if pb.path.is_file() and not pd.REBUILD:
-        common.preflight_check(pb.path, expected_features=FEATS, body=PART, expected_shape=refs[PART], params_lookup=pd.params_now)
     pb.refs = refs
     new_doc(pb)
     af, z0, z1, th0 = d["socket"]
@@ -146,6 +191,7 @@ def main():
         sk = pb.sketch(b, "TieNutPocketSketch", "XY", pd.off(n=pk[1]))
         pb.poly(sk, nut_pts(d), "n")
         L.lab(pb.pocket(b, sk, pk[1] - pk[0], "tie_nut_pocket"), "tie nut pocket")
+        L.rz_groove(pb, b, journal_pts(d), "JournalFitSketch", "journal fit", refine=False)
         print(f"C3 {PART}: Body volume {b.Shape.Volume:.3f} (ref {refs[PART].Volume:.3f})", flush=True)
         pb.save()
     ps, so, si = d["ps"], d["so"], d["si"]
@@ -162,7 +208,7 @@ def main():
                    "hex_socket": {"af": af, "z": [z0, z1], "corner_theta0": th0}, "tie_hole": {"d": hd, "z": [h0, h1]},
                    "tie_nut_pocket": {"w": d["nut_pocket"][0], "z": pk, "x": [nut_pts(d)[0][0], nut_pts(d)[1][0]], "theta_deg": 180.0,
                                       "nut": {"type": "DIN 985 M5", "s": d["nut"][0], "h": d["nut"][1], "centre_z": d["nut"][2]}},
-                   "tie_screw": d["tie"]["screw"], "tie_tip_z": d["tie"]["tip_z"],
+                   "journal_fit": journal_record(d), "tie_screw": d["tie"]["screw"], "tie_tip_z": d["tie"]["tip_z"],
                    "print_orientation": "axis vertical, nose (z_F -104.80) on the bed; the male cone widens upward at 45 deg"},
         "instance_extra": {PART: {"meshes_with": planets, "teeth": teeth_rec}}})
     print(f"C3 {PART} done {time.time() - t0:.1f} s", flush=True)

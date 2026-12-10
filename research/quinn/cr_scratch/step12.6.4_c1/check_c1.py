@@ -77,7 +77,7 @@ cnt["te_backcap_cup"] = {
     "bore D20.5 (cyl r 10.25)": len(axis_groups(cup, 10.25)), "bore D206 (cyl r 103)": len(axis_groups(cup, 103.0)),
     "bore D220 (cyl r 110)": len(axis_groups(cup, 110.0)),
     "bolt hole D6.6 axes": len([a for a in axis_groups(cup, 3.3) if abs(a[1].z) > 0.999]),
-    "nut pocket roofs z -25.0": len(planes_at(cup, -25.0)), "nut pocket floors z -30.4": len(planes_at(cup, -30.4)),
+    "nut pocket roofs": len(planes_at(cup, recs["te_backcap_cup"]["record"]["nut_pockets"][3][1])), "nut pocket floors": len(planes_at(cup, recs["te_backcap_cup"]["record"]["nut_pockets"][3][0])),
     "radial D4 axes": len([a for a in axis_groups(cup, 2.0) if abs(a[1].z) < 1e-9]),
     "radial D4 axes at z -80.3": len([a for a in axis_groups(cup, 2.0) if abs(a[0].z + 80.3) < 1e-6]),
     "radial D4 axes at z -48.2": len([a for a in axis_groups(cup, 2.0) if abs(a[0].z + 48.2) < 1e-6]),

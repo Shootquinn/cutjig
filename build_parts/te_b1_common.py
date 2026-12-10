@@ -86,6 +86,11 @@ def dims(p):
     d["n23_head_relief"] = list(g(p, "te_box.n23_head_relief"))
     d["n17_tap_relief_depth"] = g(p, "te_box.n17_tap_relief_depth")
     d["n23_nut_seat_r"] = g(p, "te_box.n23_nut_seat")[0]
+    # 12.6.5 production keys (step12.6.5_key_proposals_b1.md; params merge 8)
+    d["lead_in"] = list(g(p, "te_box.lead_in"))                 # [chamfer 0.5, included angle 90]
+    d["bushing_fit"] = g(p, "te_box.bushing_fit")              # 0.0: tube bore = bushing OD (net shape)
+    d["print_bed_face"] = g(p, "te_box.print_bed_face")        # "t = -36 side wall"; roofs toward +t
+    assert d["bushing_fit"] == 0.0, "te_box.bushing_fit other than 0 needs the bore diameter term in pd_te_support_box"
     d["lobes"] = [float(a) for a in g(p, "te_join.lobes")]
     d["r_in"], d["r_face"] = g(p, "te_box.r")
     d["z_bot"], d["z_top"] = g(p, "te_box.z")
@@ -267,7 +272,7 @@ def write_record(part, meta):
            "volume_mm3": round(sum(i["volume_mm3"] for i in insts), 3), "step": f"output/topend/{part}.step", "instances": insts}
     if meta["make"] == "print":
         rec["print_round"] = meta["print_round"]
-    for k in ("mounts_on", "print_orientation", "note", "seats", "purchase", "record"):
+    for k in ("mounts_on", "print_orientation", "note", "seats", "purchase", "record", "make_detail"):
         if k in meta:
             rec[k] = meta[k]
     out = path.with_suffix(".json")

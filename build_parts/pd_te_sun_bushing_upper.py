@@ -37,7 +37,6 @@ def spec(p):
     return [{"id": PART, "ref": B.annulus_z(di / 2.0, do / 2.0, z0, z1),
 
              "ops": [{"label": "bushing", "kind": "pad", "off": {"n": z0}, "circles": [(0.0, 0.0, do, "od"), (0.0, 0.0, di, "id")], "len": l}]}], \
-
         {"make": "bought", "material": "sintered bronze", "rotates": True, "record": {"id": di, "od": do, "l": l, "z": [z0, z1]},
 
          "purchase": "plain sintered bronze bushing 25 x 30 x 7 (ISO 2795 form C 25 x 30 x 10 cut to 7 if 7 is not stocked)"}
