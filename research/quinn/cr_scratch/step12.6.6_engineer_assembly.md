@@ -76,3 +76,36 @@ Cause: R-B6-7 moved the part records to the tight bbox. `probe_topend.py` record
 3. If AM-2 (a): rerun probe_topend.
 4. Rerun probe_topend_clash, then `-m s6`.
 5. The orchestrator refreshes the root `jig_with_topend.FCStd` and `.step` from the 21:40 te_assemble outputs.
+
+## Second pass: rulings R-S6-1, R-S6-2, R-S6-3
+
+### R-S6-3 re-pin to Sean 8.75.18 (cb97201)
+
+- Pins found: `build_parts/te_assemble.py` docstring line 8 only (266 links, 6515b67), now 271 links at 8.75.18, cb97201. The tests and both probes carry no link-count or sha pin; the clash probe reads Sean's sha from `git log` at run time (MEASURED, grep).
+- te_assemble 22:29:05 to 22:30:47, exit 0, PREFLIGHT match, TE_ASM_OK 291 links, join_dz 1832.390 against Sean N5 1832.41 (DECLARED, his 8.75 outline S-5), -0.020; drill_ring z min 1744.39 unchanged (MEASURED); jig_with_topend 271 + 291 links; ring underside worst 0.000000 over 5 poses; 100.6 s (MEASURED). Log `research/quinn/cr_scratch/step12.6.6_asm/logs/te_assemble_s6_r3.log`.
+
+TE_ASM_DONE 22:30:47
+
+### R-S6-1 and R-S6-2 applied, controls red first
+
+- R-S6-1, `tests/probes/probe_topend_clash.py` `revolved_envelope`: an empty section is retried at insets 1e-3 and 1e-2, each step's midpoint is sampled too, and a null shape or empty profile raises a ValueError with the instance id (`name`, passed from `main` through `revolved_envelope_about`).
+- R-S6-2, `tests/probes/probe_topend.py`: new `link_bbox` (optimalBoundingBox(True, False)) for the recorded link bbox. `bbox` (Shape.BoundBox) stays the prefilter box.
+- Control builder `tests/probes/make_topend_controls.py`: `s6_env_thin` (cache te_thrust_washer_in_hi_c and _in_hi_b, a synthetic 1 mm washer r 50 to 70, an empty shape) and `s6_link_bbox` (NURBS sphere r 40, record basis optimalBoundingBox(True, False)).
+- Tests `tests/test_topend.py`: `test_ctrl_TE_K1_thin_part_envelope`, `test_ctrl_TE_A5_tight_link_bbox`.
+- Red first, before the probe edits (MEASURED):
+  - K1 control: in_hi_c IndexError, synthetic 1 mm washer IndexError, empty shape OverflowError.
+  - A5 control: the NURBS sphere's loose box is 40.000 out (BoundBox x -80.0 against the tight -40.0); TE-A5 fires "off the record plus the join by 40.000".
+- After the edits: 2 passed (MEASURED).
+  - in_hi_c 15075.614 against in_hi_b 15076.794 mm3 (MEASURED).
+  - The synthetic washer is 7539.822 against the exact 7539.822 (MEASURED).
+  - The empty shape raises ValueError naming `empty_shape`.
+  - The moved sphere fires at 0.050.
+  - Sibling tolerance 5 mm3 (DERIVED: discretize deflection 0.01 x 2 pi x 70 x 1 mm = 4.4 mm3). The first try at 1.0 mm3 read 1.18.
+
+### Clash rerun
+
+| Run | Start | PID | Log | Expected finish | Exit | Sentinel |
+|---|---|---|---|---|---|---|
+| probe_topend_clash r2 | 22:33:07 | win 27692 | `research/quinn/cr_scratch/step12.6.6_asm/logs/clash_s6_r2.log` | 23:45 to 01:00 (DERIVED: 40 min envelope stage at the first run, midpoint sampling about doubles it, plus pairs) | | |
+
+Stops as before; watchdog log `research/quinn/cr_scratch/step12.6.6_asm/logs/clash_s6_r2_watch.log`.

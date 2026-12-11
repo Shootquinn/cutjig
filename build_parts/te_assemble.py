@@ -5,7 +5,7 @@ Outputs (OUT = TE_ASM_OUT, default output/topend): topend_assembly.FCStd (App::L
 one Poses sheet driving both moving groups); ledger TE_ASM_LEDGER (default results/topend/assembly_ledger.json).
 Inputs: TE_ASM_PARTS (default parts_cache/topend): <part>.json records and <part>.FCStd (one Body per instance, Label = instance id; Part::Feature for the proxies),
 geometry in the top-end frame z_F. Sean: parts_cache/step8/drill_ring.json (ring z min), results/probes/step8_assembly.json (pose dz, his probe of his assembly),
-results/step8_assembly_ledger.json (his groups), output/step8/jig_assembly.FCStd (266 links at 8.75, 6515b67).
+results/step8_assembly_ledger.json (his groups), output/step8/jig_assembly.FCStd (271 links at 8.75.18, cb97201; R-S6-3).
 
 Join (Detail 12.6.6): pure translation. x_jig = x_F, y_jig = y_F, z_jig = z_F + join_dz, join_dz = drill_ring bbox z min - te_join.ring_underside_zF
 (1744.39 + 88.0 = 1832.39 against Sean N5 1832.41). The top end rides the drill ring: every top-end link is in the moving group.
