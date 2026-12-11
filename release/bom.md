@@ -64,8 +64,9 @@ Pieces 96; printed 37; shop-made (printed + sawn, drilled, machined, plate, turn
 | Lift motor | StepperOnline 17HS19-2004S1, NEMA 17 | 3 | 0 | on hand (at least 6 NEMA 17) | owned | 0 | DECLARED | one per column |
 | Step-stick driver | step-stick motor driver, Vref 0.75 V (Sean's own; model named at the bench) | 3 | 0 | on hand | owned | 0 | user's, ASSUMED model (OI-3) | one per lift motor; screwed to the electrics board; the drivers are not bought |
 | Step/direction controller | Sean's own STEP/DIR controller (not modelled; model named at the bench) | 1 | 0 | on hand | owned | 0 | user's, not modelled | sends STEP, DIR and EN to the three drivers and reads the three home switches; used in assembly steps 24 and 25 |
-| Power supply | 24 V DC supply sized for 3 x 2.0 A = 6.0 A | 1 | 0 | buy | buy | 1 | DECLARED | feeds the three drivers through the isolator; screwed to the electrics board |
+| Power supply | 24 V DC supply sized for 3 x 2.0 A = 6.0 A | 1 | 0 | buy | buy | 1 | DECLARED | feeds the three drivers through the isolator; screwed to the electrics board; Sean and Quinn choose it, not modelled |
 | Isolator | 2-pole DC isolator rated for 24 V DC and at least 6.0 A, with a lockout hasp | 1 | 0 | buy | buy | 1 | DECLARED | cuts both supply poles; screwed to the electrics board; the padlock and the lockout tag hang on the hasp |
+| Wire, cable and connectors | motor, home-switch, load-cell and 24 V wiring with connectors | 1 | 0 | on hand | owned | 0 | DECLARED (owned) | one set; wired at assembly step 23; not modelled |
 | Padlock | padlock that fits the isolator hasp | 1 | 0 | on hand | owned | 0 | DECLARED (owned) | locks the isolator open while the drivers are locked out |
 | Lockout tag | lockout tag for the isolator hasp | 1 | 0 | buy | buy | 1 | DECLARED | hung on the isolator hasp while the drivers are locked out |
 | Lift nut | Dold Mechatronik EBFM14x3 item 25465 RH, gunmetal flange nut DIN 103 | 3 | 0 | buy | buy | 3 | DECLARED | lubricate with the KP2K-30 grease below |
@@ -109,7 +110,7 @@ Pieces 96; printed 37; shop-made (printed + sawn, drilled, machined, plate, turn
 | M8 threaded rod | 2 x 1000 mm | 2 | tower rods | 6 cuts of 300, 3 per bar (DIN 975 is sold in 1000 mm lengths) |
 | Plywood 3/4 in (19.05) | 914.4 x 914.4 | 1 | plywood base | 3 ft x 3 ft panel; trim if bought larger |
 | Wood 60 x 60 | 3 x 470 mm | 3 | wood blocks | shop stock (scrap lumber or on hand), not bought; cut 470 and trim in place (assembly step 15) |
-| Electrics board, 12 mm plywood or MDF | 215 x 80 mm at most | 1 | electrics board | shop stock (on hand), not bought; cut to the parts on it (open item OI-4) |
+| Electrics board, 12 mm plywood or MDF | 220 x 220 mm at most | 1 | electrics board | shop stock (on hand), not bought; cut to the parts on it (open item OI-4) |
 
 Blank sizes follow the rule: smallest standard flat bar over the two smaller dimensions, cut = longest dimension + 3 mm (a working value, OI-5).
 
@@ -156,7 +157,7 @@ Blank sizes follow the rule: smallest standard flat bar over the two smaller dim
 | M5 heat-set insert | brass, D6.4 bore | 60 | 6 | tower 6, link sockets 24, top bracket 12, bottom bracket 18 | 60 holes of 6.4 mm in the model |
 | M6 heat-set insert | brass, D8.0 bore | 12 | 2 | tower cap, 4 per tower | 12 holes of 8.0 mm in the model |
 | wood screw #6 x 3/4 | ASME B18.6.1 | 4 | 0 | cell box to the plywood | cell box mounting |
-| wood screw #6 x 3/4 | ASME B18.6.1 | 4 | 0 | electrics board to the plywood, 4 corners, 15 mm outboard of the cell box | board mounting; the plywood is 19.05 thick |
+| wood screw #6 x 3/4 | ASME B18.6.1 | 4 | 0 | electrics board to the plywood, 4 corners, 17 mm outboard of the cell box | board mounting; the plywood is 19.05 thick |
 | wood screw #6 x 1/2 | ASME B18.6.1 | 12 | 2 | isolator 2, 24 V supply 4 and the 3 drivers 6 (2 each) to the electrics board | ASSUMED count: the mounting holes of the owned parts are counted at the bench (OI-21) |
 
 Spares are 10 % of any count above 6 (a working value, OI-6); the roll-in T-nuts take the remainder of their packs (16), as on the Bought row.
@@ -168,7 +169,7 @@ Spares are 10 % of any count above 6 (a working value, OI-6); the roll-in T-nuts
 | OI-1 | Anchor and guide bearing bore and seat sizes (ID 10 x OD 26) | Bought: Anchor and guide bearings | Confirm the bearing size against the lift-stack note in the top-end release before ordering | before the bearings are ordered |
 | OI-2 | Shaft coupling bore sizes (motor shaft 5 mm, screw end D8) | Bought: Shaft coupling | Measure the motor shaft in hand and the turned screw end; order the coupling bores to match | before the couplings are ordered |
 | OI-3 | Step-stick driver model and Vref setting | Bought: step-stick drivers | Name the driver model at the bench, set Vref 0.75 V with a meter and confirm from the driver datasheet that this Vref gives the motor rated current of 2.0 A (the stall force 402.61 N assumes it) before the first powered check | assembly step 23 |
-| OI-4 | Electrics board size: the free area is 215 x 80 mm (x 225 to 440, y -330 to -250); the supply, isolator and three drivers must fit on it | Bought: Power supply, Isolator; Stock to buy: electrics board | Check the datasheet footprint of the supply and isolator against the free area before the supply is bought | before the supply is bought |
+| OI-4 | Electrics board and power supply: Sean and Quinn choose and lay them out; the block reserved for them is 220 x 220 mm (x 227 to 447, y -390 to -170) | Bought: Power supply, Isolator; Stock to buy: electrics board | Sean and Quinn pick the supply, isolator and board and check their footprints against the reserved block | before the supply is bought |
 | OI-5 | Blank sizes in Stock to buy | Stock to buy | Check each blank against the supplier's bar sizes (rule: smallest standard flat bar over the two smaller dimensions, cut = longest dimension + 3 mm) | before the stock is ordered |
 | OI-6 | Fastener spares of 10 % | Fasteners and inserts | Confirm the spares count when the packs are chosen | when the fasteners are ordered |
 | OI-7 | M8 washer 24 x 2 (fender) length or value | Fasteners: under the seat clamp heads on the strip | Measure the fender washer in hand (standard 2 mm; the model uses 2.5 mm) and confirm the seat clamp stack | at fit-up |

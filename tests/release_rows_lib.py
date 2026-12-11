@@ -945,7 +945,7 @@ def check_O13(c):
 
 
 # ------------------------------------------------------------------ DN 63 (v) rows (Step 8.75.18t): K-18 electrics board, K-19 stand bolts, O-29 wood blocks
-BOARD_FREE = (215.0, 80.0)      # mm, the free plywood area beside the load-cell box: x 225 to 440, y -330 to -250 (DN 63 (v) 2)
+BOARD_FREE = (220.0, 220.0)     # mm, the block reserved beside the load-cell box: x 227 to 447, y -390 to -170 (DN 63 (x))
 BLOCK_REST_Z = 489.0            # mm, stabilizer ring underside above the floor with the ring group on the wood blocks (DN 63 (v) 1)
 BLOCK_TOL = 0.5
 
