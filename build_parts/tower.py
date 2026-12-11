@@ -65,9 +65,9 @@ def build_tower(p, x):
             z = rz0 + d["end"] + k * d["pitch"]
             if z > zc:
                 tools.append(C.scyl(s0 - 1, s0 + INSERT_DEPTH, t, z, d["ins"] / 2))
-    for s in CAP_S:
+    for s, dep in zip(CAP_S, _TC.CAP_DEPTH):
         for t in (-CAP_T, CAP_T):
-            tools.append(C.zcyl(s, t, d["cap"][2] / 2, zt - INSERT_DEPTH, zt + 1))
+            tools.append(C.zcyl(s, t, d["cap"][2] / 2, zt - dep, zt + 1))
     for t in (-CAP_T, CAP_T):                                                                       # T-nut bolts through the outer wall
         tools.append(C.scyl(s1 - 1, s1 + d["sw"] + 1, t, zb + d["sk"] / 2.0, d["skb"][1] / 2))
     for sg in (-1, 1):                                                                              # lap inserts in the wing tongues
@@ -86,7 +86,7 @@ def export(p=None):
                      "U skirt %.1f deep, walls %.1f, open inboard; 2 x M6 through the outer wall into T-nuts in the outboard slots" % (d["sk"], d["sw"]),
                      "body 60 x 60, inboard face flush with the column face; %d x D%.1f M4 heat-set inserts for the two rails above the column top" % (
                          sum(1 for rz0 in (d['lift_z0'], d['rail_z0']) for k in range(d['n']) if rz0 + d['end'] + k * d['pitch'] > d['zc']), d["ins"]),
-                     "head to s %.0f for the guide cap, 4 x D%.1f M6 inserts; two M8 tie-down rod bores D%.1f at s 326, t +-15 (the column outboard cell bores, M8 tapped 20 deep) to nut pockets D16 x 10 in the stop face" % (
+                     "head to s %.0f for the guide cap, 4 x D%.1f M6 inserts (s 255 bores 8.0 deep, s 276 bores 12.0 deep: the head underside slope leaves 8.42 at the s 255 inboard edge); two M8 tie-down rod bores D%.1f at s 326, t +-15 (the column outboard cell bores, M8 tapped 20 deep) to nut pockets D16 x 10 in the stop face" % (
                          d["head"][0], d["cap"][2], d["rod"][1]),
                      "tie-ring wings |t| 44 to 80, top half relieved over 30 for the arc tongues, one M5 insert per wing"]})
 

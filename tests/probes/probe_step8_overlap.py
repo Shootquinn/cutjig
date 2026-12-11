@@ -55,6 +55,8 @@ def main():
     shapes, moves = {}, {}
     for fp in sorted(STEP_DIR.glob("*.step")):
         pid = fp.stem
+        if pid == "jig_assembly":      # the assembly STEP replaces part shapes by label (collet alternates on the park row); it is not a part
+            continue
         mp = L.META_DIR / f"{pid}.json"
         mv = bool(json.loads(mp.read_text(encoding="utf-8")).get("moves")) if mp.exists() else False
         doc = App.newDocument("ov_" + pid)

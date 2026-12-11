@@ -2,7 +2,7 @@
 Body.Placement = column azimuth; heights and offsets in the sketch AttachmentOffset. Every feature is a sketch feature, no Boolean tool shape.
 Feature tree: Head (Pad, (s, z) section 60 wide along t, XZ sketch), Buttress (Pad, outer-wall extension above the skirt), Skirt (Pad, U outline open inboard),
 Wings (Pad, two ring-level wings), WingRelief (Pocket, tongue relief 30 long over the top half), RodBores (Hole 2 x D9 with a D16 x 10 counterbore in the stop face),
-CapInserts (Hole 4 x D8 from the stop face), RailInserts (Hole 2 x D5.6 into the inboard face) + RailInsertPattern (LinearPattern, 4 occurrences at the rail bolt pitch),
+CapInsertsInboard (Hole 2 x D8 at s 255, 8.0 deep: the underside slope leaves 8.42 at the inboard edge) + CapInserts (Hole 2 x D8 at s 276, 12 deep), RailInserts (Hole 2 x D5.6 into the inboard face) + RailInsertPattern (LinearPattern, 4 occurrences at the rail bolt pitch),
 SkirtBolts (Hole 2 x D6.6 through the outer wall), WingInserts (Hole 2 x D6.4 in the wing tongues). Sketch handles: corner coordinates p<i>_<axis> and
 hole centres and diameters. Run: freecadcmd build_parts/pd_tower.py from the repo root."""
 import os
@@ -15,7 +15,7 @@ import step8pd as pd  # noqa: E402
 import step8pd_ext_b5b as ext  # noqa: E402
 import step8lib as L  # noqa: E402
 
-FEATS = {f"tower_{x}": ["Head", "Buttress", "Skirt", "Wings", "WingRelief", "RodBores", "CapInserts", "RailInserts", "RailInsertPattern", "SkirtBolts", "WingInserts"] for x in "abc"}
+FEATS = {f"tower_{x}": ["Head", "Buttress", "Skirt", "Wings", "WingRelief", "RodBores", "CapInsertsInboard", "CapInserts", "RailInserts", "RailInsertPattern", "SkirtBolts", "WingInserts"] for x in "abc"}
 
 
 def main():
@@ -64,9 +64,10 @@ def main():
         sk = pb.sketch(b, "RodCentres", "XY", pd.off(0, 0, zt))
         ext.circles(pb, sk, [(TC.ROD_S, -TC.ROD_T), (TC.ROD_S, TC.ROD_T)], d["rod"][1], "r")
         pb.hole(b, sk, d["rod"][1], "RodBores", depth=zt - (zc - 1.0), cbore=(16.0, 10.0))
-        sk = pb.sketch(b, "CapCentres", "XY", pd.off(0, 0, zt))
-        ext.circles(pb, sk, [(s, t) for s in TC.CAP_S for t in (-TC.CAP_T, TC.CAP_T)], d["cap"][2], "c")
-        pb.hole(b, sk, d["cap"][2], "CapInserts", depth=T.INSERT_DEPTH)
+        for fname, skname, k, pre in (("CapInsertsInboard", "CapCentresInboard", 0, "ci"), ("CapInserts", "CapCentres", 1, "c")):
+            sk = pb.sketch(b, skname, "XY", pd.off(0, 0, zt))
+            ext.circles(pb, sk, [(TC.CAP_S[k], t) for t in (-TC.CAP_T, TC.CAP_T)], d["cap"][2], pre)
+            pb.hole(b, sk, d["cap"][2], fname, depth=TC.CAP_DEPTH[k])
         sk = pb.sketch(b, "RailInsertCentres", "YZ", pd.off(0, 0, s0, flip=True))      # sketch (-t, z); normal -s, the holes run toward +s
         ext.circles(pb, sk, [(-t, z) for t, z in first], d["ins"], "i")
         h = pb.hole(b, sk, d["ins"], "RailInserts", depth=T.INSERT_DEPTH)

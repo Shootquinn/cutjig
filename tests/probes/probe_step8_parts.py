@@ -245,7 +245,8 @@ def main():
         is_head = owner[iid] in HEADS
         for oid, osh in shapes.items():
             named = oid in CLEAR.get(iid, []) or iid in CLEAR.get(oid, [])
-            if oid == iid or owner[oid] == owner[iid] or (owner[oid] in HEADS and not is_head) or (is_head and owner[oid] in HEADS):
+            decl = is_head and oid in meta[owner[iid]].get("seats", {}).get(iid, [])        # a seat that is itself a proxy of the same part (spreader strip under a nut or head)
+            if oid == iid or (owner[oid] == owner[iid] and not decl) or (owner[oid] in HEADS and not is_head) or (is_head and owner[oid] in HEADS and not decl):
                 continue
             if "collet" in (owner[oid], owner[iid]) and not ({owner[oid], owner[iid]} & {"stand_receiver", "holder", "motor_keepout"}):
                 continue

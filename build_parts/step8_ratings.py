@@ -6,6 +6,7 @@ each basis. Geometry is the 8.5 build (step8lib.derived; output/step8)."""
 import json
 import math
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -490,6 +491,17 @@ def main():
                                   "status": "ASSUMED to meet >= %.0f N: PZRT 3030 M6 roll-in T-nut, Sean 2026-12-08 at the 8.5 gate (Design Note 61); pull test after the design closes" % (sf * t_bolt),
                                   "basis": "100 N at the 1000 mm core top, lever to the pad top; pad tips on C's top-wall edge x +-30, bolts at x +-15 "
                                            "(levers 45, 15); prying not counted"}
+    # stand flange bolts, 4 inner positions (DN 63 (v) 4): the pad_joint_lateral case against the ASSUMED T-nut pull-out of the base.stand_node_bolts source text
+    m_pull = re.search(r"pull-out (\d+(?:\.\d+)?) N", str(L.common.leaf(p, "base.stand_node_bolts").get("source", "")))
+    pull = float(m_pull.group(1)) if m_pull else None
+    out["stand_bolt_tipping"] = {
+        "load": round(t_bolt, 1), "capacity": pull, "unit": "N", "sf": None if pull is None else round(pull / t_bolt, 3),
+        "status": "NAMED_EXCEPTION", "meets_sf_min": pull is not None and pull >= sf * t_bolt, "sf_min": sf, "acceptance": "Sean, DN 63 (w)",
+        "basis": "4 x M6 in roll-in T-nuts at (+-15, +-25); 100 N lateral at the core top, %.0f mm above the pad top, gives %.2f N m about the stem edge x 30; rigid pad, bolt tension proportional to the "
+                 "distance from the pivot (levers 45 and 15, 2 bolts each): worst bolt %.1f N. Capacity is the T-nut pull-out %s N, ASSUMED (DN 61 (b); no vendor figure, pull test after "
+                 "the design closes). SF %s is under rating.sf_min %.1f; accepted by Sean as a named exception, not a pass" % (
+                     core_top - q["pad_top"], M_pad, t_bolt, pull, None if pull is None else round(pull / t_bolt, 3), sf),
+        "closes": "DN 63 (v) 4, DN 63 (w)"}
     out["_cases_8_5"] = cases
     ratings_86(p, g, out)
     ratings_capture_lift(p, g, out)

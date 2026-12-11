@@ -181,7 +181,7 @@ def step8_holder(p):
         a = math.radians(360.0 / n * (k + 0.5))
         x, y = g("holder.insert_circle_radius") * math.cos(a), g("holder.insert_circle_radius") * math.sin(a)
         tools.append(L.cyl(L.V(x, y, zb + zt - g("holder.insert_depth")), L.V(0, 0, 1), g("holder.insert_dia") / 2.0, g("holder.insert_depth") + 1.0))
-        tools.append(L.cyl(L.V(x, y, zb + zt - 0.01), L.V(0, 0, 1), g("collar.hole_dia") / 2.0, ct + 1.0))
+        tools.append(L.cyl(L.V(x, y, zb + zt), L.V(0, 0, 1), g("collar.hole_dia") / 2.0, ct + 1.0))      # starts on the ring bottom plane: no counterbore into the tube top (Loftsman F-2)
     sol = L.one_solid(L.cut(body, tools))
     rec = {"bottom_z": zb, "flange_top_z": zb + Lh + tf, "collar_top_z": zb + zt + ct, "length": Lh, "key_width": q["key_w_holder"]}
     return sol, rec

@@ -123,9 +123,10 @@ def build_top_guide(p, x):
     lo_, hi_ = (-20.8, hs) if sw < 0 else (-hs, 20.8)             # switch side |t| 20.8: suite W3 envelope (Quinn's guide box, 9.15 inside the cap at the switch side)
     lo2, hi2 = (-20.8, 30.0) if sw < 0 else (-30.0, 20.8)
     blk = C.fuse([C.box(180.0, 230.0, lo_, hi_, sz0, gz1), C.box(226.0, 281.0, lo2, hi2, sz0, gz1)])
-    tools = [C.zcyl(rj, 0, g("jackscrew.stop_plate_bore") / 2, sz0 - 1, zb - bw / 2 + 0.01),
-             C.zcyl(rj, 0, bod / 2, zb - bw / 2, zb + bw / 2),
-             C.zcyl(rj, 0, bod / 2 + 1.0, zb + bw / 2 - 0.01, gz1 + 1)]                              # D28 relief above the D26 seat
+    r_b, r_s, r_r = g("jackscrew.stop_plate_bore") / 2, bod / 2, bod / 2 + 1.0
+    void = L.revolve([(0.0, sz0 - 1), (r_b, sz0 - 1), (r_b, zb - bw / 2), (r_s, zb - bw / 2), (r_s, zb + bw / 2), (r_r, zb + bw / 2), (r_r, gz1 + 1), (0.0, gz1 + 1)])
+    void.translate(C.V(rj, 0.0, 0.0))                                                              # one stepped revolve: D18 bore, D26 seat, D28 relief above the seat; no tool starts inside a neighbour
+    tools = [void]
     cb = g("tower.cap_bolts")
     import tower_cfg as TC
     for s in TC.CAP_S:
@@ -143,7 +144,7 @@ def env_clip(sh, x, q, dr):
     bb = [min(q[i]["bbox"][k] for i in ids) for k in range(3)] + [max(q[i]["bbox"][k] for i in ids) for k in range(3, 6)]
     c, s_ = math.cos(math.radians(C.COL[x])), math.sin(math.radians(C.COL[x]))
     bb = [bb[0] - dr * max(-c, 0.0), bb[1] - dr * max(-s_, 0.0), bb[2], bb[3] + dr * max(c, 0.0), bb[4] + dr * max(s_, 0.0), bb[5]]
-    m = 0.02
+    m = 0.0                                                          # faces on Quinn's boxes: no margin wedge, no sliver (Loftsman F-1)
     return sh.common(C.box(bb[0] + m, bb[3] - m, bb[1] + m, bb[4] - m, bb[2] - 1000.0, bb[5] + 1000.0)).removeSplitter()
 
 
@@ -305,9 +306,9 @@ def export(p=None):
     L.export_part("top_guide", [(f"top_guide_{x}", build_top_guide(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "machined 6061", "material": "aluminium",
         "features": ["guide cap on the tower head, s 180 to 281, z_S 1902.55 to 1949.71; |t| 25 at the screw, 30 over the head",
-                     "6000-2RS seat D26 x 8, mid-plane z_S 1929.55; D28 relief above; D18 through below",
+                     "6000-2RS seat D26 x 8, mid-plane z_S 1934.71 (jackscrew.guide_bearing_z 1853.66 + datum 81.05); D28 relief above; D18 through below",
                      "underside is the stop face z_S 1902.55 (top_guide.stop_face_z): the Dold EBFM14x3 body top lands on it at top_stop",
-                     "4 x D6.6 M6 clearance at s 255 / 276, t +-15 into the tower head inserts", "2 x M2.5 tapped for the home switch on 8.3 standoffs; trip on the top-bracket washer plate"]})
+                     "4 x D6.6 M6 clearance at s 255 / 276, t +-15 into the tower head inserts", "2 x M2.5 tapped (D2.1, no insert in aluminium) for the home switch on 8.3 standoffs; trip on the top-bracket washer plate"]})
     L.export_part("descent_arm", [(f"descent_arm_{x}", build_descent_arm(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "steel plate 20, sawn and drilled, tongue in the cleat block pocket", "material": "steel",
         "features": ["one 20 thick plate: bar |t| 70.96 to 110.96 from s 173.76 to 272, tie |t| 62 to 108 from s 263 to 330, tongue |t| 45 to 62.5 over s 288 to 330 (drops into the cleat block pocket)",
@@ -337,7 +338,7 @@ def export(p=None):
         "features": ["17HS19-2004S1: face 42.3 (chamfered corners), body 48, pilot D22 x 2, shaft D5 x 24, 4 x M3 (D2.5) 4.5 deep on 31.0",
                      "mounting face z_S %.2f; rear keep-out 95 behind the face (probe solid motor_keepout_<x>)" % dims(p)["face_z"]]})
     L.export_part("motor_keepout", [(f"motor_keepout_{x}", keepout(p, x)) for x in "abc"], {
-        "module": "build_parts/lift_stack.py", "make": "keep-out prism (not a part)", "material": "none",
+        "module": "build_parts/lift_stack.py", "make": "keep-out prism (not a part)", "material": "none", "not_a_part": True,
         "features": ["42.3 square from the motor mounting face down liftmotor.rear_keepout 95"]})
 
 

@@ -68,10 +68,11 @@ def heads(p):
         import tower_cfg as TC
         for j, (s_, t_) in enumerate([(s_, t_) for s_ in TC.CAP_S for t_ in (-TC.CAP_T, TC.CAP_T)]):
             add(st, f"head_topguide_{x}_{j}", C.place(C.zcyl(s_, t_, dk6 / 2, gz1, gz1 + k6), x), [f"top_guide_{x}", f"frame_upper_{x}"])
-        # tower: 2 x M6 heads on the outer wall (T-nut bolts), M8 rod nut in the pocket under the cap
+        # tower: 2 x M6 heads on the outer wall (T-nut bolts), two M8 rod nuts in the pockets of the stop face
         for j, t_ in enumerate((-TC.CAP_T, TC.CAP_T)):
             add(st, f"head_tower_{x}_{j}", C.place(C.scyl(R + 30.0 + 14.0, R + 30.0 + 14.0 + k6, t_, zc_col - g("tower.skirt")[0] / 2.0, dk6 / 2), x), [f"tower_{x}"])
-        add(st, f"head_tower_{x}_2", C.place(C.zcyl(R, 0.0, NUT_M8[0] / 2, zt_tower - 8.0, zt_tower - 8.0 + NUT_M8[1]), x), [f"tower_{x}", f"frame_upper_{x}"])
+        for jn, t_ in enumerate((-TC.ROD_T, TC.ROD_T)):                                  # M8 tie-down rod nuts in the D16 x 10 pockets of the stop face, at the rod bores (s ROD_S, t +-ROD_T)
+            add(st, f"head_tower_{x}_{2 + jn}", C.place(C.zcyl(TC.ROD_S, t_, NUT_M8[0] / 2, zt_tower - 8.0, zt_tower - 8.0 + NUT_M8[1]), x), [f"tower_{x}", f"frame_upper_{x}"])      # frame_upper: Quinn's column-top box overlaps the nut by 43.5 mm3 (placeholder)
         # load-cell seat clamp: M8 heads on the far flank
         sg = C.SIDE_SEAT[x]
         tss, wss, lss = g("loadcell.clamp_strip")                                   # spreader strip on the far flank under the 2 clamp heads (Step 8.6 Designer FIX 2)
@@ -111,6 +112,10 @@ def heads(p):
         zf = ring_z0 - g("jackscrew.nut_flange_thickness")
         for j, (s, t) in enumerate(rg.nut_screw_points(dr, x)):
             add(mov, f"head_nutscrew_{x}_{j}", C.place(C.zcyl(s, t, ISO7379_D5[0] / 2, zf - ISO7379_D5[1], zf), x), ["drill_ring", f"nut_{x}", f"nut_housing_{x}"])
+        # roller-carrier shoulder screws: ISO 7379 d 5 x 20, heads under the stabilizer ring, shoulder through the D5 H7 ring holes, M4 thread into the carrier (stabilizer.py: 2 per carrier at r cs_r, t +-cs_t)
+        for j, sg_ in enumerate((-1, 1)):
+            add(mov, f"head_carrier_{x}_{j}", C.place(C.zcyl(g("stabilizer.carrier_screw_r"), sg_ * g("stabilizer.carrier_screw_t"), ISO7379_D5[0] / 2, stab_z0 - ISO7379_D5[1], stab_z0), x),
+                ["stabilizer_ring", f"roller_carrier_{x}"] + (["carrier_screw_c"] if (x, j) == ("c", 0) else []))     # carrier_screw_c: Quinn draws this one screw head (D8 x 4.5, z_S 977.9 to 982.4) where head_carrier_c_0 sits
         # roller stud nut on the carrier shoulder (O5)
         zc = stab_z0 + stab_t + g("stabilizer.carrier_thickness") + g("stabilizer.carrier_boss")[1]
         add(mov, f"nut_rollerstud_{x}", C.place(C.zcyl(g("stabilizer.stud_r"), 0.0, NUT_M12F[0] / 2, zc, zc + NUT_M12F[1]), x), [f"roller_carrier_{x}", f"roller_stud_{x}"])
@@ -127,6 +132,36 @@ def heads(p):
     return st, mov
 
 
+# Heads whose underside is not on a modelled solid (Topologist FIX-6, Loftsman F-4): the washer or plate they bear on is a bought part and is not modelled. Gap = underside to the
+# nearest seat solid at the start pose (probe, 2026-12-10, W16 G: scripts/probe_heads.py over output/step8 and Quinn's jig3d_start.step). `washer`: the BOM carries the washer or plate;
+# `envelope`: the gap is the difference between Quinn's drawn solid and the declared part, nothing is missing in the build; `open`: the gap has no BOM row and goes back as a finding (none at 8.75.18c).
+UNSEATED = [
+    (r"head_ringbracket_[abc]_\d+$", 3.0, "washer", "3 mm ring-top washer plate (BOM: S235 flat 25 x 3, 3 x 110 ring-top washer plates)"),
+    (r"head_topbracket_[abc]_[0-3]$", 3.0, "washer", "3 mm washer plate in the bracket flange pocket (top_bracket.washer_plate [3, 40, 40]; BOM: S235 flat 40 x 3, 6 plates 40 x 40 x 3 = 3 top bracket + 3 bottom bracket)"),
+    (r"head_botbracket_[abc]_\d+$", 3.0, "washer", "3 mm washer plate in the bottom bracket flange pocket (bottom_bracket.washer_plate [3, 40, 40], pocket cut s 243 to 246 in ring_brackets.py; BOM: the same 6 plates, 3 of them bottom bracket)"),
+    (r"head_nutscrew_[abc]_\d+$", 3.0, "envelope", "heads sit on the declared flange underside, ring bottom - jackscrew.nut_flange_thickness 12 = z_S 1732.39; Quinn's nut_a / nut_housing_a are drawn 1735.39 to 1765.39 (30 tall) against the declared nut_length 35, so the 3.0 is Quinn's envelope; no washer is meant"),
+    (r"head_stand_\d+$", 1.6, "washer", "ISO 7093-1 M6 washer, 1.6 thick, under the head (BOM fender washer)"),
+    (r"head_tower_[abc]_[23]$", 2.0, "washer", "M8 washer under the rod nut, pocket floor 10 below the stop face, nut base 8 below (bought, not modelled)"),
+]
+
+
+# Measured least distance to the built seats where it is not the gap: the M8 rod nut sits 2.0 above the pocket floor and 0.81 from the pocket wall (D16 pocket, nut across corners 14.38).
+MIN_DIST = {r"head_tower_[abc]_[23]$": 0.81}
+
+
+def unseated_gaps(ids):
+    import re
+    out = {}
+    for i in ids:
+        for pat, gap, kind, why in UNSEATED:
+            if re.match(pat, i):
+                out[i] = {"gap_mm": gap, "seat_kind": kind, "reason": why}
+                for mp, md in MIN_DIST.items():
+                    if re.match(mp, i):
+                        out[i]["min_dist_mm"] = md
+    return out
+
+
 def _at(sh, c):
     s2 = sh.copy()
     s2.translate(C.V(c[0], c[1], 0))
@@ -139,7 +174,7 @@ def export(p=None):
     for pid, lst, moves in (("fastener_heads", st, False), ("fastener_heads_mov", mov, True)):
         L.export_part(pid, [(i, s) for i, s, _ in lst], {
             "module": "build_parts/step8_heads.py", "make": "bought fasteners (proxies at the standard head size)", "material": "none", "moves": moves,
-            "seats": {i: se for i, _, se in lst},
+            "seats": {i: se for i, _, se in lst}, "unseated_gap": unseated_gaps([i for i, _, _ in lst]),
             "features": ["ISO 4762 heads dk x k, DIN 7984 M4 low heads, ISO 4032 M8 nuts as e-diameter cylinders, ISO 7379 d 5 heads, M12x1.5 thin nut, "
                          "DIN 6319 stacks; %d instances" % len(lst)]})
 

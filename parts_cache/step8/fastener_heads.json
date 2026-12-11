@@ -65,6 +65,10 @@
    "tower_a",
    "frame_upper_a"
   ],
+  "head_tower_a_3": [
+   "tower_a",
+   "frame_upper_a"
+  ],
   "head_seat_a_0": [
    "column_a",
    "loadcell_clamp_low_a",
@@ -158,6 +162,10 @@
    "tower_b"
   ],
   "head_tower_b_2": [
+   "tower_b",
+   "frame_upper_b"
+  ],
+  "head_tower_b_3": [
    "tower_b",
    "frame_upper_b"
   ],
@@ -257,6 +265,10 @@
    "tower_c",
    "frame_upper_c"
   ],
+  "head_tower_c_3": [
+   "tower_c",
+   "frame_upper_c"
+  ],
   "head_seat_c_0": [
    "column_c",
    "loadcell_clamp_low_c",
@@ -307,26 +319,68 @@
   "head_stand_3": [
    "stand_receiver",
    "receiver"
-  ],
-  "head_stand_4": [
-   "stand_receiver",
-   "receiver"
-  ],
-  "head_stand_5": [
-   "stand_receiver",
-   "receiver"
-  ],
-  "head_stand_6": [
-   "stand_receiver",
-   "receiver"
-  ],
-  "head_stand_7": [
-   "stand_receiver",
-   "receiver"
   ]
  },
+ "unseated_gap": {
+  "head_tower_a_2": {
+   "gap_mm": 2.0,
+   "seat_kind": "washer",
+   "reason": "M8 washer under the rod nut, pocket floor 10 below the stop face, nut base 8 below (bought, not modelled)",
+   "min_dist_mm": 0.81
+  },
+  "head_tower_a_3": {
+   "gap_mm": 2.0,
+   "seat_kind": "washer",
+   "reason": "M8 washer under the rod nut, pocket floor 10 below the stop face, nut base 8 below (bought, not modelled)",
+   "min_dist_mm": 0.81
+  },
+  "head_tower_b_2": {
+   "gap_mm": 2.0,
+   "seat_kind": "washer",
+   "reason": "M8 washer under the rod nut, pocket floor 10 below the stop face, nut base 8 below (bought, not modelled)",
+   "min_dist_mm": 0.81
+  },
+  "head_tower_b_3": {
+   "gap_mm": 2.0,
+   "seat_kind": "washer",
+   "reason": "M8 washer under the rod nut, pocket floor 10 below the stop face, nut base 8 below (bought, not modelled)",
+   "min_dist_mm": 0.81
+  },
+  "head_tower_c_2": {
+   "gap_mm": 2.0,
+   "seat_kind": "washer",
+   "reason": "M8 washer under the rod nut, pocket floor 10 below the stop face, nut base 8 below (bought, not modelled)",
+   "min_dist_mm": 0.81
+  },
+  "head_tower_c_3": {
+   "gap_mm": 2.0,
+   "seat_kind": "washer",
+   "reason": "M8 washer under the rod nut, pocket floor 10 below the stop face, nut base 8 below (bought, not modelled)",
+   "min_dist_mm": 0.81
+  },
+  "head_stand_0": {
+   "gap_mm": 1.6,
+   "seat_kind": "washer",
+   "reason": "ISO 7093-1 M6 washer, 1.6 thick, under the head (BOM fender washer)"
+  },
+  "head_stand_1": {
+   "gap_mm": 1.6,
+   "seat_kind": "washer",
+   "reason": "ISO 7093-1 M6 washer, 1.6 thick, under the head (BOM fender washer)"
+  },
+  "head_stand_2": {
+   "gap_mm": 1.6,
+   "seat_kind": "washer",
+   "reason": "ISO 7093-1 M6 washer, 1.6 thick, under the head (BOM fender washer)"
+  },
+  "head_stand_3": {
+   "gap_mm": 1.6,
+   "seat_kind": "washer",
+   "reason": "ISO 7093-1 M6 washer, 1.6 thick, under the head (BOM fender washer)"
+  }
+ },
  "features": [
-  "ISO 4762 heads dk x k, DIN 7984 M4 low heads, ISO 4032 M8 nuts as e-diameter cylinders, ISO 7379 d 5 heads, M12x1.5 thin nut, DIN 6319 stacks; 77 instances"
+  "ISO 4762 heads dk x k, DIN 7984 M4 low heads, ISO 4032 M8 nuts as e-diameter cylinders, ISO 7379 d 5 heads, M12x1.5 thin nut, DIN 6319 stacks; 76 instances"
  ],
  "part": "fastener_heads",
  "step": "output/step8/fastener_heads.step",
@@ -547,11 +601,25 @@
    "solids": 1,
    "volume_mm3": 1104.375,
    "bbox": [
-    -276.524,
-    148.31,
+    -282.014,
+    168.8,
     1894.55,
-    -262.144,
-    162.69,
+    -267.634,
+    183.18,
+    1901.35
+   ]
+  },
+  {
+   "id": "head_tower_a_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1104.375,
+   "bbox": [
+    -297.014,
+    142.82,
+    1894.55,
+    -282.634,
+    157.2,
     1901.35
    ]
   },
@@ -869,11 +937,25 @@
    "solids": 1,
    "volume_mm3": 1104.375,
    "bbox": [
-    262.144,
-    148.31,
+    282.634,
+    142.82,
     1894.55,
-    276.524,
-    162.69,
+    297.014,
+    157.2,
+    1901.35
+   ]
+  },
+  {
+   "id": "head_tower_b_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1104.375,
+   "bbox": [
+    267.634,
+    168.8,
+    1894.55,
+    282.014,
+    183.18,
     1901.35
    ]
   },
@@ -1191,11 +1273,25 @@
    "solids": 1,
    "volume_mm3": 1104.375,
    "bbox": [
-    -7.19,
-    -318.19,
+    -22.19,
+    -333.19,
     1894.55,
-    7.19,
-    -303.81,
+    -7.81,
+    -318.81,
+    1901.35
+   ]
+  },
+  {
+   "id": "head_tower_c_3",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1104.375,
+   "bbox": [
+    7.81,
+    -333.19,
+    1894.55,
+    22.19,
+    -318.81,
     1901.35
    ]
   },
@@ -1350,62 +1446,6 @@
     96.65,
     20.0,
     30.0,
-    102.65
-   ]
-  },
-  {
-   "id": "head_stand_4",
-   "valid": true,
-   "solids": 1,
-   "volume_mm3": 471.239,
-   "bbox": [
-    -20.0,
-    -70.0,
-    96.65,
-    -10.0,
-    -60.0,
-    102.65
-   ]
-  },
-  {
-   "id": "head_stand_5",
-   "valid": true,
-   "solids": 1,
-   "volume_mm3": 471.239,
-   "bbox": [
-    10.0,
-    -70.0,
-    96.65,
-    20.0,
-    -60.0,
-    102.65
-   ]
-  },
-  {
-   "id": "head_stand_6",
-   "valid": true,
-   "solids": 1,
-   "volume_mm3": 471.239,
-   "bbox": [
-    -20.0,
-    60.0,
-    96.65,
-    -10.0,
-    70.0,
-    102.65
-   ]
-  },
-  {
-   "id": "head_stand_7",
-   "valid": true,
-   "solids": 1,
-   "volume_mm3": 471.239,
-   "bbox": [
-    10.0,
-    60.0,
-    96.65,
-    20.0,
-    70.0,
     102.65
    ]
   }

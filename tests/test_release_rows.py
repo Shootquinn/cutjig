@@ -104,6 +104,15 @@ def test_O17(ctx): _pass(L.check_O17, ctx)
 @pytest.mark.discriminator
 @pytest.mark.green_at_8
 def test_O21(ctx): _pass(L.check_O21, ctx)
+@pytest.mark.discriminator
+@pytest.mark.green_at_8
+def test_K18(ctx): _pass(L.check_K18, ctx)
+@pytest.mark.discriminator
+@pytest.mark.green_at_8
+def test_K19(ctx): _pass(L.check_K19, ctx)
+@pytest.mark.discriminator
+@pytest.mark.green_at_8
+def test_O29(ctx): _pass(L.check_O29, ctx)
 
 
 # ------------------------------------------------------------------ zero fixes (applied to a copy of the release under test)
@@ -246,12 +255,31 @@ def fix_T14():
 
 def fix_O08():
     return {"assembly_order.md": [L._fn("steps", lambda lines, a, b, cols: [
-        L.mk([c + (" The ring group rests on three cut wood blocks on the base, one per column, until the lead screws engage." if "onto the rails" in c else "")
+        L.mk([c + (" The ring group rests on three wood blocks at azimuths 210, 250 and 330 deg until the lead screws engage." if "onto the rails" in c else "")
               for c in L.cells(ln)]) if i > a + 1 and "onto the rails" in ln else ln for i, ln in enumerate(lines)])]}
 
 
 def fix_O17():
-    return {"assembly_order.md": [add_row("steps", {"no": "22.5", "operation": "Mount the enable lamp in the cell box D16 hole and wire it to the driver enable line.", "parts": "loadcell_box", "phase": "A6"})]}
+    return {"assembly_order.md": [add_row("steps", {"no": "22.5", "operation": "Mount the enable lamp in the cell box D16 hole and wire it to the driver enable line.", "parts": "loadcell_box", "stage": "Lift stack"})]}
+
+
+def _drop_col(heading, col):
+    def rowfn(lines, a, b, cols):
+        if col not in cols:
+            return lines
+        ci = cols.index(col)
+        for i in range(a, b):
+            cs = L.cells(lines[i])
+            del cs[ci]
+            lines[i] = "|" + "|".join(["---"] * len(cs)) + "|" if i == a + 1 else L.mk(cs)
+        return lines
+    return L._fn(heading, rowfn)
+
+
+def codefree():
+    """The release with the A0 to A8 phase codes removed: no Phase column in the steps table, no code in the day plan, header 'stage, hours'."""
+    return {"assembly_order.md": [_drop_col("steps", "phase")],
+            "basement_hours.md": [sub(r" A\d(?= [\d.]+ h)", "", must=False), sub(r"Sean's work \(phase, hours\)", "Sean's work (stage, hours)", must=False)]}
 
 
 def scale_min(k):
@@ -294,23 +322,25 @@ O10_BOM = """## Fasteners and inserts
 | Item | Standard | Qty | Spares | Where | Basis |
 |---|---|---|---|---|---|
 | M6 x 25 socket head cap screw | ISO 4762 | 42 | 5 | plywood | x |
-| M6 x 22 socket head cap screw | ISO 4762 | 44 | 5 | saddles, stand | x |
+| M6 x 22 socket head cap screw | ISO 4762 | 40 | 5 | saddles, stand | x |
 """
 O10_ASM = """## Steps
 
-| No | Operation | Parts | Phase |
+| No | Stage | Operation | Parts |
 |---|---|---|---|
-| 1 | Bolt the base to the plywood with 42 M6 x 25, snug. |  | A1 |
-| 2 | Bolt the three saddles, 12 M6 x 22 each = 36, fender washers. | foot_saddle | A1 |
-| 3 | Bolt stand_receiver with 8 M6 x 22. | stand_receiver | A1 |
+| 1 | Base | Bolt the base to the plywood with 42 M6 x 25, snug. |  |
+| 2 | Base | Bolt the three saddles, 12 M6 x 22 each = 36, fender washers. | foot_saddle |
+| 3 | Base | Bolt stand_receiver with 4 M6 x 22. | stand_receiver |
+| 4 | Electrics | Screw the board to the plywood with 4 wood screws. Screw the isolator, supply and drivers to the board (12 wood screws #6 x 1/2). | electrics |
 """
 O10_HRS = """## Operations
 
-| Step | Process | Part | Operation | Qty | Min each | Total min | Phase |
+| Step | Process | Part | Operation | Qty | Min each | Total min | Stage or shop work |
 |---|---|---|---|---|---|---|---|
-| 1 | assembly | all | a | 1 | 10 | 10 | A1 |
-| 2 | assembly | foot_saddle | b | 3 | 10 | 30 | A1 |
-| 3 | assembly | stand_receiver | c | 1 | 10 | 10 | A1 |
+| 1 | assembly | all | a | 1 | 10 | 10 | Base |
+| 2 | assembly | foot_saddle | b | 3 | 10 | 30 | Base |
+| 3 | assembly | stand_receiver | c | 1 | 10 | 10 | Base |
+| 4 | assembly | all | d | 1 | 10 | 10 | Base |
 """
 
 
@@ -392,20 +422,33 @@ C("T08-parts-cache-welded", L.check_T08, Z0, {}, "column.json names a weld", 1, 
 C("T08-table-names-weld", L.check_T08, Z0, {"bom.md": [add_row("bought", {"item": "Weld nuts", "qty": 4})]}, "bom.md names a weld", 1)
 C("T08-params-weld-sequence", L.check_T08, Z0, {}, "frame_upper.weld_sequence reads", 1, check=lambda c: L.check_T08(c, p=p_weld()))
 C("T11-minutes-x1.3", L.check_T11, Z0, {"basement_hours.md": [scale_min(1.3)]}, "Operations table totals", 1)
-C("T11-day-31", L.check_T11, Z0, {"basement_hours.md": [add_row("day plan", {"day": "31", "hours available": "4.0", "work": "A6 1.0 h", "printer": "-"})]}, "last hand day 31 exceeds 30", 1)
-C("T11-day-5-overfull", L.check_T11, Z0, {"basement_hours.md": [set_cell("day plan", lambda r: r["day"] == "5", "work", "S2 5.0 h")]}, "day 5 allocates", 1)
+C("T11-day-31", L.check_T11, Z0, {"basement_hours.md": [add_row("day plan", {"day": "31", "hours available": "4.0", "work": "Cables and dry run 1.0 h", "printer": "-"})]}, "last hand day 31 exceeds 30", 1)
+C("T11-day-5-overfull", L.check_T11, Z0, {"basement_hours.md": [set_cell("day plan", lambda r: r["day"] == "5", "work", "Rings 5.0 h")]}, "day 5 allocates", 1)
 C("T12-5h-per-day", L.check_T12, Z0, {"basement_hours.md": [sub(r"printer 20 h per day", "printer 5 h per day", count=1)]}, "printer days 60 exceed 30", 1)
 C("T12-tower-late", L.check_T12, Z0, {"basement_hours.md": [set_cell("day plan", lambda r: r["day"] == "20", "printer", "tower x3")]}, "tower finishes on printer day 20", 1)
+ZC = codefree()
+C("T12-codefree-zero", L.check_T12, ZC, None, None, 0)
+C("T11-codefree-zero", L.check_T11, ZC, None, None, 0)
+C("T12-stage-renamed", L.check_T12, ZC, {"assembly_order.md": [set_cell("steps", lambda r: r["no"] == "9", "stage", "Pillars")]}, "stage 'Pillars' has no entry in the day plan", 1)
+C("T12-stage-renamed-with-codes", L.check_T12, Z0, {"assembly_order.md": [set_cell("steps", lambda r: r["no"] == "9", "stage", "Pillars")]}, "stage 'Pillars' has no entry in the day plan", 1)
+C("T12-codefree-tower-late", L.check_T12, ZC, {"basement_hours.md": [set_cell("day plan", lambda r: r["day"] == "20", "printer", "tower x3")]}, "tower finishes on printer day 20", 1)
+C("T12-codefree-days-waiting-3", L.check_T12, ZC, {"basement_hours.md": [sub(r"Days waiting on prints: 0", "Days waiting on prints: 3")]}, "days waiting on prints reads 3", 1)
+C("T11-codefree-day-5-overfull", L.check_T11, ZC, {"basement_hours.md": [set_cell("day plan", lambda r: r["day"] == "5", "work", "Rings 5.0 h")]}, "day 5 allocates", 1)
 C("T12-days-waiting-3", L.check_T12, Z0, {"basement_hours.md": [sub(r"Days waiting on prints: 0", "Days waiting on prints: 3")]}, "days waiting on prints reads 3", 1)
 C("T13-bar-100", L.check_T13, Z0, {"bom.md": [set_cell("stock to buy", lambda r: r["stock"] == "6061 flat 50 x 25", "size", "100 mm")]}, "6061 flat 50 x 25: cuts and kerf need", 1)
 C("T13-line-dropped", L.check_T13, Z0, {"bom.md": [del_row("stock to buy", lambda r: r["stock"] == "6061 flat 50 x 25")]}, "Stock to buy has no such line", 1)
 C("T14-laser-process", L.check_T14, fix_T14(), {"basement_hours.md": [set_cell("operations", lambda r: True, "process", "laser")]}, "process 'laser'", 1)
 C("T14-waterjet-vendor", L.check_T14, fix_T14(), {"bom.md": [set_cell("bought", _first("rail"), "note", "waterjet cut by a vendor")]}, "asks for an outside service", 1)
+C("T14-outside-machining-negated", L.check_T14, fix_T14(), {"weld_list.md": [lambda s: s + "\nThere is no welding and no outside machining.\n"]}, "asks for an outside service", 0)
+C("T14-outside-machining-positive", L.check_T14, fix_T14(), {"weld_list.md": [lambda s: s + "\nThe rail ends go to an outside machining shop.\n"]}, "asks for an outside service", 1)
+C("T14-outside-machining-negation-on-another-line", L.check_T14, fix_T14(), {"weld_list.md": [lambda s: s + "\nNo outside machining for the rails.\nSend the rail ends to outside machining.\n"]}, "asks for an outside service", 1)
 C("T14-if-offered", L.check_T14, fix_T14(), {"bom.md": [set_cell("bought", _first("rail"), "note", "buy with machined ends if offered")]}, "'machined ends'", 1)
 C("T14-cut-to-order", L.check_T14, fix_T14(), {"bom_stock_allocation.md": [lambda s: s + "\nCut-to-order lengths of 30-6060 are allowed.\n"]}, "'Cut-to-order'", 1)
 C("O04-nuts-after-joint", L.check_O04, Z0, {"assembly_order.md": swap_step_numbers("T-nuts into the crossbar", "Set the stem against", "4", "2")}, "step 2 covers", 2)
 C("O04-column-nuts-late", L.check_O04, Z0, {"assembly_order.md": [set_cell("steps", lambda r: r["operation"].startswith("Column prep"), "no", "13")]}, "covers column slots", 2)
 C("O08-no-wood-block", L.check_O08, fix_O08(), {"assembly_order.md": [sub(r"wood\w*\s+blocks?", "blocks")]}, "state no rest of the ring group on three wood blocks", 1)
+C("O08-one-per-column", L.check_O08, fix_O08(), {"assembly_order.md": [sub(r"at azimuths 210, 250 and 330 deg", "one per column", must=False)]}, "state no rest of the ring group on three wood blocks", 1)
+C("O08-wrong-azimuth", L.check_O08, fix_O08(), {"assembly_order.md": [sub(r"azimuths 210, 250 and 330 deg", "azimuths 210, 270 and 330 deg", must=False)]}, "state no rest of the ring group on three wood blocks", 1)
 C("O08-lift-off", L.check_O08, fix_O08(), {"assembly_order.md": [set_cell("steps", lambda r: r["operation"].startswith("Arm post on the bench"), "operation", lambda s: s + " Lift the ring group off the wood blocks.")]}, "lifts the ring group off the wood blocks", 1)
 C("O13-isolator-missing", L.check_O13, ZE, {"bom.md": [del_row("bought", _first("isolator"))]}, "steps name the isolator", 1)
 C("O13-tag-missing", L.check_O13, ZE, {"bom.md": [del_row("bought", _first("lockout tag"))]}, "steps name the lockout tag", 1)
@@ -427,6 +470,47 @@ C("O17-lamp-after-dry-run", L.check_O17, fix_O17(), {"assembly_order.md": [set_c
 C("O21-dry-run-before-lift-stack", L.check_O21, Z0, {"assembly_order.md": [set_cell("steps", lambda r: "dry run" in r["operation"].lower(), "no", "18.5")]}, "does not follow the lift stack", 1)
 C("O21-dry-run-before-cable", L.check_O21, Z0, {"assembly_order.md": [set_cell("steps", lambda r: "dry run" in r["operation"].lower(), "no", "18.5")]}, "does not follow the cable route", 1)
 C("O21-lamp-check-removed", L.check_O21, Z0, {"assembly_order.md": [sub(r"enable lamp checked dark when the drivers are off", "done")]}, "does not check the lamp dark", 1)
+
+
+# ------------------------------------------------------------------ DN 63 (v) rows (Step 8.75.18t): K-18 electrics board, K-19 stand bolts, O-29 wood blocks
+def drop_rows(pattern):
+    """Delete every table row of the file whose text matches pattern."""
+    return lambda t: "\n".join(ln for ln in t.split("\n") if not (ln.startswith("|") and re.search(pattern, ln, re.I)))
+
+
+def fix_K18():
+    return {"bom.md": [
+        add_row("bought", {"item": "Electrics board", "qty": 1, "sku": "plywood board 200 x 70 x 12 mm", "owned": "buy", "note": "DN 63 (v) DECLARED"}),
+        add_row("fasteners", {"item": "wood screw #6 x 1/2", "standard": "ASME B18.6.1", "qty": 16, "spares": 0, "where": "electrics board to the plywood (4) and isolator, supply, drivers to the board (12)"})]}
+
+
+def fix_K19():
+    return {"bom.md": [sub(r"stand \(8\)", "stand (4)", must=False), sub(r"8 stand\b", "4 stand", must=False), sub(r"stand flange 8", "stand flange 4", must=False),
+                       set_cell("fasteners", lambda r: r["item"].startswith("M6 x 22"), "qty", "40"),
+                       set_cell("fasteners", lambda r: "fender washer 18" in r["item"], "qty", "82")],
+            "assembly_order.md": [set_cell("steps", lambda r: "stand_receiver" in r.get("parts", "") and "M6 x 22" in r["operation"], "operation", lambda s: re.sub(r"\b\d+ M6 x 22", "4 M6 x 22", s))]}
+
+
+def fix_O29():
+    return {"bom.md": [add_row("bought", {"item": "Wood block", "qty": 3, "sku": "cut from 60 x 60 lumber, 60 x 60 x 470 mm", "owned": "buy", "note": "DN 63 (v) DECLARED"})]}
+
+
+ZK18, ZK19, ZO29 = fix_K18(), fix_K19(), fix_O29()
+C("K18-board-missing", L.check_K18, ZK18, {"bom.md": [drop_rows("electrics board")]}, "has no electrics board row", 1)
+C("K18-qty-2", L.check_K18, ZK18, {"bom.md": [set_cell("bought", _first("electrics board"), "qty", "2")]}, "qty '2'", 1)
+C("K18-too-big", L.check_K18, ZK18, {"bom.md": [set_cell("bought", _first("electrics board"), "sku", "plywood board 300 x 200 x 12 mm")]}, "does not fit the free area", 1)
+C("K18-no-size", L.check_K18, ZK18, {"bom.md": [set_cell("bought", _first("electrics board"), "sku", "plywood board")]}, "states no size", 1)
+C("K18-no-screw-row", L.check_K18, ZK18, {"bom.md": [drop_rows(r"wood screw[^|]*\|.*electrics board")]}, "no wood-screw row", 1)
+C("K18-step-lacks-isolator", L.check_K18, ZK18, {"assembly_order.md": [sub(r"isolator", "switch")]}, "no step screws the isolator, supply and drivers", 1)
+C("K19-washer-text-8", L.check_K19, ZK19, {"bom.md": [set_cell("fasteners", lambda r: "fender washer 18" in r["item"], "where", "under saddle (36) and plywood (42) and stand (8) heads")]}, "the stand count reads 8", 1)
+C("K19-m6x22-qty-44", L.check_K19, ZK19, {"bom.md": [set_cell("fasteners", lambda r: r["item"].startswith("M6 x 22"), "qty", "44")]}, "M6 x 22 qty 44", 1)
+C("K19-washer-qty-86", L.check_K19, ZK19, {"bom.md": [set_cell("fasteners", lambda r: "fender washer 18" in r["item"], "qty", "86")]}, "M6 fender washer qty 86", 1)
+C("K19-step-8-bolts", L.check_K19, ZK19, {"assembly_order.md": [set_cell("steps", lambda r: "stand_receiver" in r.get("parts", "") and "M6 x 22" in r["operation"], "operation", lambda s: re.sub(r"\b\d+ M6 x 22", "8 M6 x 22", s))]}, "bolts the stand receiver with 8 M6 x 22", 1)
+C("O29-block-missing", L.check_O29, ZO29, {"bom.md": [drop_rows("wood block")]}, "has no wood block row", 1)
+C("O29-qty-2", L.check_O29, ZO29, {"bom.md": [set_cell("bought", _first("wood block"), "qty", "2"), set_cell("bought", _first("wood block"), "sku", "cut from lumber 60 x 60 x 470 mm")]}, "wood block qty '2'", 1)
+C("O29-length-450", L.check_O29, ZO29, {"bom.md": [set_cell("bought", _first("wood block"), "sku", "cut from 60 x 60 lumber, 60 x 60 x 450 mm")]}, "the ring group rests at 489", 1)
+C("O29-under-capture-end", L.check_O29, ZO29, {}, "under the capture-end underside", 1, check=lambda c: L.check_O29(c, floor=495.0))
+C("O29-steps-name-other-length", L.check_O29, ZO29, {"assembly_order.md": [sub(r"60 x 60 x 470", "60 x 60 x 450")]}, "do not name the 470 mm block length", 1)
 
 
 def _ids():
@@ -466,8 +550,10 @@ def test_O10_zero_mini(tmp_path):
 
 @pytest.mark.parametrize("name,edits,reason", [
     ("qty-43-against-42", {"assembly_order.md": [rep("42 M6 x 25", "43 M6 x 25")]}, "M6 x 25: steps place 43"),
-    ("count-removed", {"assembly_order.md": [rep("with 8 M6 x 22.", "with M6 x 22 screws.")]}, "places fasteners and states no count x size"),
-    ("multiplier-dropped", {"assembly_order.md": [rep("12 M6 x 22 each = 36", "12 M6 x 22")]}, "M6 x 22: steps place 20"),
+    ("count-removed", {"assembly_order.md": [rep("with 4 M6 x 22.", "with M6 x 22 screws.")]}, "places fasteners and states no count x size"),
+    ("multiplier-dropped", {"assembly_order.md": [rep("12 M6 x 22 each = 36", "12 M6 x 22")]}, "M6 x 22: steps place 16"),
+    ("wood-screw-count-removed", {"assembly_order.md": [rep("with 4 wood screws", "with wood screws")]}, "places fasteners and states no count x size"),
+    ("bolts-without-count-beside-wood-screws", {"assembly_order.md": [rep("(12 wood screws #6 x 1/2).", "(12 wood screws #6 x 1/2) and bolts.")]}, "places fasteners and states no count x size"),
     ("stated-total-wrong", {"assembly_order.md": [rep("each = 36", "each = 35")]}, "12 M6 x 22 each x 3 = 36, the step states 35"),
     ("bom-qty-41", {"bom.md": [set_cell("fasteners", lambda r: r["item"].startswith("M6 x 25"), "qty", "41")]}, "M6 x 25: steps place 42"),
 ])
@@ -481,5 +567,5 @@ def test_O10_bad_red(tmp_path, name, edits, reason):
 @pytest.mark.invariant
 @pytest.mark.green_at_4
 def test_O10_per_unit_applied_green(tmp_path):
-    """'12 M6 x 22 per saddle' multiplies by the step Qty (3): 36 + 8 = 44 equals the BOM."""
+    """'12 M6 x 22 per saddle' multiplies by the step Qty (3): 36 + 4 = 40 equals the BOM."""
     assert not L.check_O10(mini_O10(tmp_path, {"assembly_order.md": [rep("12 M6 x 22 each = 36", "12 M6 x 22 per saddle")]}))

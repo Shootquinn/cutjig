@@ -1,6 +1,6 @@
 # Basement hours
 
-This file totals the hands-on hours for every operation and lays them out day by day. Hands finish on day 26 and the printer on day 15 with all seven collets (day 13 with one collet size).
+This file totals the hands-on hours for every operation and lays them out day by day. Hands finish on day 23 and the printer on day 15 with all seven collets (day 13 with one collet size).
 
 Minutes are working rates, stated once in the Rates table; the counts come from the hole tables, the cut list and the assembly order. Printer machine hours run unattended and are not Sean's hours. Part is the model file name; bom.md gives the plain name.
 
@@ -64,7 +64,7 @@ Minutes are working rates, stated once in the Rates table; the counts come from 
 |  | drill | drill_ring | drill 48 holes D3.3 to D29 on the drill press | 48 | 2.5 | 120 | Rings |
 |  | tap | drill_ring | tap M4 x 9 through 12 | 9 | 3 | 27 | Rings |
 |  | drill | stabilizer_ring | drill 36 holes D5 to D5.8 | 36 | 2 | 72 | Rings |
-|  | tap | stabilizer_ring | tap M6 x 6 through 20 | 6 | 3 | 18 | Rings |
+|  | drill | stabilizer_ring | ream 6 x D5 H7 for the ISO 7379 shoulder screws (drill D4.8 first, ream through 20) | 6 | 4 | 24 | Rings |
 |  | mill | descent_arm | mill the plate blank to the outline and the tongue (plate 20 only, no post), 3 plates | 3 | 90 | 270 | Arms |
 |  | drill | descent_arm | drill keeper D6.6 and 2 x D6.6 post bolt holes | 9 | 2 | 18 | Arms |
 |  | deburr | descent_arm | deburr | 3 | 10 | 30 | Arms |
@@ -73,12 +73,15 @@ Minutes are working rates, stated once in the Rates table; the counts come from 
 |  | tap | descent_post | tap 4 x M6 | 12 | 3 | 36 | Arms |
 |  | deburr | descent_post | deburr | 3 | 5 | 15 | Arms |
 |  | mill | cleat_block | face to 32.5, mill the pocket 20.2 x 17.5 x 42, square the ends | 3 | 45 | 135 | Small machined parts |
-|  | drill | cleat_block | 4 x D9 and the keeper D6.6 / D5.0 | 6 | 2.5 | 15 | Small machined parts |
+|  | drill | cleat_block | 6 holes per block: 4 x D9, the keeper D6.6 and the keeper tap drill D5.0 (3 blocks, 18 holes) | 18 | 2.5 | 45 | Small machined parts |
 |  | tap | cleat_block | tap M6 keeper | 3 | 3 | 9 | Small machined parts |
 |  | deburr | cleat_block | deburr | 3 | 5 | 15 | Small machined parts |
 |  | drill | descent_pad | 2 x D6.6 and D11 counterbore | 6 | 3 | 18 | Small machined parts |
 |  | deburr | descent_pad | file the contact face flat | 3 | 8 | 24 | Small machined parts |
-|  | drill | strips and washer plates | 9 strips x 4 holes D9, 6 plates x 4 holes D4.5 (+ ring plates) | 60 | 1.5 | 90 | Small machined parts |
+|  | drill | cleat_strip | 3 strips x 4 holes D9 | 12 | 1.5 | 18 | Small machined parts |
+|  | drill | seat_strip | 3 strips x 2 holes D9 | 6 | 1.5 | 9 | Small machined parts |
+|  | drill | ring_top_strip | 3 strips x 4 holes D5.5 | 12 | 1.5 | 18 | Small machined parts |
+|  | drill | washer_plate | 6 plates x 4 holes D4.5 | 24 | 1.5 | 36 | Small machined parts |
 |  | mill | loadcell_seat | mill the L from the blank | 3 | 60 | 180 | Small machined parts |
 |  | drill | loadcell_seat | 4 holes | 12 | 2.5 | 30 | Small machined parts |
 |  | mill | loadcell_carrier | mill the L-shaped carrier | 3 | 55 | 165 | Small machined parts |
@@ -87,6 +90,7 @@ Minutes are working rates, stated once in the Rates table; the counts come from 
 |  | mill | anchor_block | bore D20 and D26 in one setup | 3 | 25 | 75 | Small machined parts |
 |  | drill | anchor_block | 12 small holes | 36 | 2 | 72 | Small machined parts |
 |  | tap | anchor_block | tap M3 x 4 and M4 x 8 per block | 36 | 2.5 | 90 | Small machined parts |
+|  | drill | anchor_cover | cover holes N6 (4 x D4.5) and N7 (D16), 5 per cover, 3 covers | 15 | 2.5 | 38 | Small machined parts |
 |  | mill | top_guide | mill the block | 3 | 60 | 180 | Small machined parts |
 |  | mill | top_guide | bore D18 / D26 / D28 in one setup | 3 | 30 | 90 | Small machined parts |
 |  | drill | top_guide | 4 x D6.6 and 2 x D2.1 | 18 | 2 | 36 | Small machined parts |
@@ -99,26 +103,27 @@ Minutes are working rates, stated once in the Rates table; the counts come from 
 |  | drill | column | set-up and clamp per column, pilot pass | 3 | 10 | 30 | Column drilling |
 |  | tap | column | tap M8 x 2 in the top cell bores | 6 | 4 | 24 | Column drilling |
 |  | drill | plywood | match-drill 42 holes D6.6 with pilot check and D20 x 8 counterbore from the underside | 42 | 5.5 | 231 | Plywood match-drill |
+|  | tap | holder | tap 4 x M6 (D5.0 x 12) in the printed holder, no insert | 4 | 3 | 12 | Core stand |
 |  | insert | tower | heat-set 8 x M4, 4 x M6, 2 x M5 | 3 | 21 | 63 | Heat-set inserts |
 |  | insert | link_socket | heat-set 4 x M5 | 6 | 6 | 36 | Heat-set inserts |
 |  | insert | top_bracket, bottom_bracket | heat-set 4 + 6 M5 | 3 | 15 | 45 | Heat-set inserts |
 |  | print | all printed parts | set-up and removal per print job (jobs counted in print_list.md order: 3 saddles, 3 towers, 5 arc plates, 6 brackets, 2 socket plates, stand, holder, wingnut, 7 collets); taken from the day each job starts | 29 | 20 | 580 | Print set-up |
 |  | print | slicer | slicer pass on foot saddle, tower, collet before the first print | 1 | 180 | 180 | Slicer pass |
 | 1 | assembly | all | Lay out the parts and mark the plywood corner | 1 | 60 | 60 | Lay out |
-| 2 | assembly | t_crossbar | T-nuts into the crossbar slots | 1 | 25 | 25 | Base |
-| 3 | assembly | t_stem | T-nuts into the stem slots | 1 | 25 | 25 | Base |
-| 4 | assembly | t_stem | Set the stem on the crossbar with the corner brackets | 1 | 30 | 30 | Base |
-| 5 | assembly | all | Match-drill the plywood | 1 | 60 | 60 | Base |
-| 6 | assembly | t_crossbar | Bolt the base to the plywood | 1 | 45 | 45 | Base |
-| 7 | assembly | foot_saddle | Bolt on the three foot saddles | 3 | 20 | 60 | Base |
-| 8 | assembly | stand_receiver | Bolt on the stand receiver and the cell box | 1 | 30 | 30 | Base |
-| 9 | assembly | column | Column prep: drop-in and roll-in T-nuts | 3 | 35 | 105 | Columns |
-| 10 | assembly | tower | Fit the towers | 3 | 35 | 105 | Columns |
-| 11 | assembly | rail | Fit the rails | 6 | 25 | 150 | Columns |
-| 12 | assembly | column | Stand the columns in the saddles | 3 | 15 | 45 | Columns |
-| 13 | assembly | tie_segment | Fit the tie ring | 1 | 90 | 90 | Columns |
+| 2 | assembly | t_crossbar | T-nuts into the crossbar slots | 1 | 25 | 25 | Base frame |
+| 3 | assembly | t_stem | T-nuts into the stem slots | 1 | 25 | 25 | Base frame |
+| 4 | assembly | t_stem | Set the stem on the crossbar with the corner brackets | 1 | 30 | 30 | Base frame |
+| 5 | assembly | all | Set the base bottom up and transfer the plywood marks | 1 | 60 | 60 | Base frame |
+| 6 | assembly | t_crossbar | Bolt the base to the plywood | 1 | 45 | 45 | Base on the plywood |
+| 7 | assembly | foot_saddle | Bolt on the three foot saddles | 3 | 20 | 60 | Base on the plywood |
+| 8 | assembly | stand_receiver | Bolt on the stand receiver and the cell box | 1 | 30 | 30 | Base on the plywood |
+| 9 | assembly | column | Column prep: drop-in and roll-in T-nuts | 3 | 35 | 105 | Column prep |
+| 10 | assembly | tower | Fit the towers | 3 | 35 | 105 | Column prep |
+| 11 | assembly | rail | Fit the rails | 6 | 25 | 150 | Column prep |
+| 12 | assembly | column | Stand the columns in the saddles | 3 | 15 | 45 | Stand columns and tie ring |
+| 13 | assembly | tie_segment | Fit the tie ring | 1 | 90 | 90 | Stand columns and tie ring |
 | 14 | assembly | drill_ring | Build the ring group on the bench | 1 | 240 | 240 | Ring group |
-| 15 | assembly | rail | Feed the ring group onto the rails and set it on the wood blocks | 1 | 60 | 60 | Ring group |
+| 15 | assembly | rail | Set the ring group on the wood blocks and bolt the rail blocks | 1 | 60 | 60 | Ring group |
 | 16 | assembly | descent_post | Bolt the arm posts to the arms | 3 | 15 | 45 | Arms and load cells |
 | 17 | assembly | cleat_block | Fit the cleat blocks, arms and keepers | 3 | 40 | 120 | Arms and load cells |
 | 18 | assembly | loadcell_seat | Fit the load-cell seats and carriers | 3 | 30 | 90 | Arms and load cells |
@@ -126,7 +131,7 @@ Minutes are working rates, stated once in the Rates table; the counts come from 
 | 20 | assembly | descent_pad | Fit and shim the descent pads | 3 | 30 | 90 | Arms and load cells |
 | 21 | assembly | holder | Fit the core stand | 1 | 45 | 45 | Core stand |
 | 22 | assembly | loadcell_box | Run the load-cell cable route | 1 | 60 | 60 | Cables and dry run |
-| 23 | assembly | loadcell_box | Mount the lamp and wire the drivers | 1 | 60 | 60 | Cables and dry run |
+| 23 | assembly | loadcell_box | Mount the electrics board, lamp and drivers and wire them | 1 | 120 | 120 | Cables and dry run |
 | 24 | assembly | liftmotor | First powered check under lockout | 1 | 30 | 30 | Cables and dry run |
 | 25 | assembly | all | Dry run | 1 | 30 | 30 | Cables and dry run |
 
@@ -134,9 +139,9 @@ Minutes are working rates, stated once in the Rates table; the counts come from 
 
 | Process | Hours |
 |---|---|
-| assembly | 32.08 |
+| assembly | 33.08 |
 | deburr | 4.15 |
-| drill | 15.60 |
+| drill | 16.97 |
 | insert | 2.40 |
 | jigsaw | 5.07 |
 | lathe | 2.00 |
@@ -144,15 +149,15 @@ Minutes are working rates, stated once in the Rates table; the counts come from 
 | mill | 21.75 |
 | print | 12.67 |
 | saw | 7.12 |
-| tap | 3.90 |
-| grand total | 111.90 |
-| printer machine hours (separate, not in the grand total) | 297.0 |
+| tap | 3.80 |
+| grand total | 114.17 |
+| printer machine hours (separate, not in the grand total) | 296.9 |
 
 The three longest hand jobs, by part and across all processes: anchor block 7.4 h; drill ring 6.9 h; arm 6.2 h.
 
 ## Day plan
 
-Start on a Monday: days 1 to 5 are weekdays at 4 h, and days 6 and 7 are weekend days at 8 h (working values). Print jobs run in the order of print_list.md at 20 h per day on the printer, and each stage waits for the printed parts it needs. Assembly stages carry the short code from the Phase column of assembly_order.md.
+Start on a Monday: days 1 to 5 are weekdays at 4 h, and days 6 and 7 are weekend days at 8 h (working values). Hours available is net of the print set-up hours of that day. Print jobs run in the order of print_list.md at 20 h per day on the printer, and each stage waits for the printed parts it needs. Assembly stages carry the stage names of the Stage column of assembly_order.md. A stage starts as soon as the one before it is done, on the same day when hours remain, so the finish day is the day the last hour is worked.
 
 | Day | Hours available | Sean's work (phase, hours) | Printer |
 |---|---|---|---|
@@ -165,22 +170,19 @@ Start on a Monday: days 1 to 5 are weekdays at 4 h, and days 6 and 7 are weekend
 | 7 | 6.0 | Small machined parts 6.0 h; print set-up 2.0 h | tie_segment x9; top_bracket x3, bottom_bracket x3 |
 | 8 | 3.3 | Small machined parts 3.3 h; print set-up 0.7 h | top_bracket x3, bottom_bracket x3; link_socket x6 |
 | 9 | 3.7 | Small machined parts 3.7 h; print set-up 0.3 h | link_socket x6; stand_receiver x1 |
-| 10 | 4.0 | Small machined parts 3.5 h; Rings 0.5 h | stand_receiver x1 |
-| 11 | 3.3 | Rings 3.3 h; print set-up 0.7 h | stand_receiver x1; holder x1; wingnut x1 |
+| 10 | 4.0 | Small machined parts 4.0 h | stand_receiver x1 |
+| 11 | 3.3 | Small machined parts 0.4 h; Rings 2.9 h; print set-up 0.7 h | stand_receiver x1; holder x1; wingnut x1 |
 | 12 | 3.7 | Rings 3.7 h; print set-up 0.3 h | wingnut x1; collet x1 |
-| 13 | 6.0 | Rings 5.3 h; Arms 0.7 h; print set-up 2.0 h | collet x1; collet x6 |
-| 14 | 8.0 | Arms 6.9 h; Heat-set inserts 1.1 h | collet x6 |
-| 15 | 4.0 | Heat-set inserts 1.3 h; Plywood match-drill 2.7 h | collet x6 |
-| 16 | 4.0 | Plywood match-drill 1.1 h; Lay out A0 1.0 h; Base A1 1.9 h | - |
-| 17 | 4.0 | Base A1 2.7 h; Column drilling 1.3 h | - |
-| 18 | 4.0 | Columns A2 4.0 h | - |
-| 19 | 4.0 | Columns A2 2.0 h; Column drilling 1.4 h | - |
-| 20 | 8.0 | Columns A3 2.2 h | - |
-| 21 | 8.0 | Ring group A4 5.0 h | - |
-| 22 | 4.0 | Arms and load cells A5 4.0 h | - |
-| 23 | 4.0 | Arms and load cells A5 1.8 h | - |
-| 24 | 4.0 | Lift stack A6 3.8 h | - |
-| 25 | 4.0 | Core stand A7 0.8 h | - |
-| 26 | 4.0 | Cables and dry run A8 3.0 h | - |
+| 13 | 6.0 | Rings 6.0 h; print set-up 2.0 h | collet x1; collet x6 |
+| 14 | 8.0 | Rings 0.4 h; Arms 7.5 h; Heat-set inserts 0.1 h | collet x6 |
+| 15 | 4.0 | Heat-set inserts 2.3 h; Lay out 1.0 h; Base frame 0.7 h | collet x6 |
+| 16 | 4.0 | Base frame 1.7 h; Plywood match-drill 2.3 h | - |
+| 17 | 4.0 | Plywood match-drill 1.5 h; Base on the plywood 2.2 h; Column drilling 0.2 h | - |
+| 18 | 4.0 | Column drilling 2.5 h; Column prep 1.5 h | - |
+| 19 | 4.0 | Column prep 4.0 h | - |
+| 20 | 8.0 | Column prep 0.5 h; Stand columns and tie ring 2.2 h; Ring group 5.0 h; Arms and load cells 0.3 h | - |
+| 21 | 8.0 | Arms and load cells 5.5 h; Lift stack 2.5 h | - |
+| 22 | 4.0 | Lift stack 1.2 h; Core stand 0.9 h; Cables and dry run 1.8 h | - |
+| 23 | 4.0 | Cables and dry run 2.2 h | - |
 
 Days waiting on prints: 0.

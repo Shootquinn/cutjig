@@ -84,19 +84,19 @@
   },
   "stand_receiver": {
    "count": 1,
-   "solid_cm3": 1204.9,
-   "extruded_cm3": 464.0,
+   "solid_cm3": 1207.0,
+   "extruded_cm3": 462.7,
    "support_cm3": 44.2,
    "brim_cm3": 2.0,
    "walls": 3,
    "infill": 0.1,
    "zone": 0.0,
    "why": "N5 path stand_path_n5 SF 3.78 is arithmetic on the shell area (not on infill)",
-   "fraction": 0.385,
-   "part_h": 23.2,
+   "fraction": 0.383,
+   "part_h": 23.1,
    "support_h": 2.2,
    "brim_h": 0.1,
-   "machine_h": 25.5
+   "machine_h": 25.4
   },
   "tie_seg": {
    "count": 9,
@@ -132,7 +132,7 @@
   },
   "tower": {
    "count": 3,
-   "solid_cm3": 3483.4,
+   "solid_cm3": 3484.3,
    "extruded_cm3": 795.1,
    "support_cm3": 33.2,
    "brim_cm3": 6.0,
@@ -163,8 +163,8 @@
    "machine_h": 13.0
   }
  },
- "total_machine_h": 297.0,
- "total_machine_h_one_collet_size": 242.1,
- "solid_total_cm3": 17363.2,
- "extruded_total_cm3": 5435.7
+ "total_machine_h": 296.9,
+ "total_machine_h_one_collet_size": 242.0,
+ "solid_total_cm3": 17366.2,
+ "extruded_total_cm3": 5434.4
 }

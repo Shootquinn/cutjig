@@ -77,6 +77,14 @@
    "nut_a",
    "nut_housing_a"
   ],
+  "head_carrier_a_0": [
+   "stabilizer_ring",
+   "roller_carrier_a"
+  ],
+  "head_carrier_a_1": [
+   "stabilizer_ring",
+   "roller_carrier_a"
+  ],
   "nut_rollerstud_a": [
    "roller_carrier_a",
    "roller_stud_a"
@@ -154,6 +162,14 @@
    "nut_b",
    "nut_housing_b"
   ],
+  "head_carrier_b_0": [
+   "stabilizer_ring",
+   "roller_carrier_b"
+  ],
+  "head_carrier_b_1": [
+   "stabilizer_ring",
+   "roller_carrier_b"
+  ],
   "nut_rollerstud_b": [
    "roller_carrier_b",
    "roller_stud_b"
@@ -230,6 +246,15 @@
    "drill_ring",
    "nut_c",
    "nut_housing_c"
+  ],
+  "head_carrier_c_0": [
+   "stabilizer_ring",
+   "roller_carrier_c",
+   "carrier_screw_c"
+  ],
+  "head_carrier_c_1": [
+   "stabilizer_ring",
+   "roller_carrier_c"
   ],
   "nut_rollerstud_c": [
    "roller_carrier_c",
@@ -332,8 +357,235 @@
    "link_socket_330_bot"
   ]
  },
+ "unseated_gap": {
+  "head_topbracket_a_0": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bracket flange pocket (top_bracket.washer_plate [3, 40, 40]; BOM: S235 flat 40 x 3, 6 plates 40 x 40 x 3 = 3 top bracket + 3 bottom bracket)"
+  },
+  "head_botbracket_a_0": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bottom bracket flange pocket (bottom_bracket.washer_plate [3, 40, 40], pocket cut s 243 to 246 in ring_brackets.py; BOM: the same 6 plates, 3 of them bottom bracket)"
+  },
+  "head_topbracket_a_1": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bracket flange pocket (top_bracket.washer_plate [3, 40, 40]; BOM: S235 flat 40 x 3, 6 plates 40 x 40 x 3 = 3 top bracket + 3 bottom bracket)"
+  },
+  "head_botbracket_a_1": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bottom bracket flange pocket (bottom_bracket.washer_plate [3, 40, 40], pocket cut s 243 to 246 in ring_brackets.py; BOM: the same 6 plates, 3 of them bottom bracket)"
+  },
+  "head_topbracket_a_2": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bracket flange pocket (top_bracket.washer_plate [3, 40, 40]; BOM: S235 flat 40 x 3, 6 plates 40 x 40 x 3 = 3 top bracket + 3 bottom bracket)"
+  },
+  "head_botbracket_a_2": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bottom bracket flange pocket (bottom_bracket.washer_plate [3, 40, 40], pocket cut s 243 to 246 in ring_brackets.py; BOM: the same 6 plates, 3 of them bottom bracket)"
+  },
+  "head_topbracket_a_3": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bracket flange pocket (top_bracket.washer_plate [3, 40, 40]; BOM: S235 flat 40 x 3, 6 plates 40 x 40 x 3 = 3 top bracket + 3 bottom bracket)"
+  },
+  "head_botbracket_a_3": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bottom bracket flange pocket (bottom_bracket.washer_plate [3, 40, 40], pocket cut s 243 to 246 in ring_brackets.py; BOM: the same 6 plates, 3 of them bottom bracket)"
+  },
+  "head_ringbracket_a_0": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm ring-top washer plate (BOM: S235 flat 25 x 3, 3 x 110 ring-top washer plates)"
+  },
+  "head_ringbracket_a_1": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm ring-top washer plate (BOM: S235 flat 25 x 3, 3 x 110 ring-top washer plates)"
+  },
+  "head_ringbracket_a_2": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm ring-top washer plate (BOM: S235 flat 25 x 3, 3 x 110 ring-top washer plates)"
+  },
+  "head_ringbracket_a_3": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm ring-top washer plate (BOM: S235 flat 25 x 3, 3 x 110 ring-top washer plates)"
+  },
+  "head_nutscrew_a_0": {
+   "gap_mm": 3.0,
+   "seat_kind": "envelope",
+   "reason": "heads sit on the declared flange underside, ring bottom - jackscrew.nut_flange_thickness 12 = z_S 1732.39; Quinn's nut_a / nut_housing_a are drawn 1735.39 to 1765.39 (30 tall) against the declared nut_length 35, so the 3.0 is Quinn's envelope; no washer is meant"
+  },
+  "head_nutscrew_a_1": {
+   "gap_mm": 3.0,
+   "seat_kind": "envelope",
+   "reason": "heads sit on the declared flange underside, ring bottom - jackscrew.nut_flange_thickness 12 = z_S 1732.39; Quinn's nut_a / nut_housing_a are drawn 1735.39 to 1765.39 (30 tall) against the declared nut_length 35, so the 3.0 is Quinn's envelope; no washer is meant"
+  },
+  "head_nutscrew_a_2": {
+   "gap_mm": 3.0,
+   "seat_kind": "envelope",
+   "reason": "heads sit on the declared flange underside, ring bottom - jackscrew.nut_flange_thickness 12 = z_S 1732.39; Quinn's nut_a / nut_housing_a are drawn 1735.39 to 1765.39 (30 tall) against the declared nut_length 35, so the 3.0 is Quinn's envelope; no washer is meant"
+  },
+  "head_topbracket_b_0": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bracket flange pocket (top_bracket.washer_plate [3, 40, 40]; BOM: S235 flat 40 x 3, 6 plates 40 x 40 x 3 = 3 top bracket + 3 bottom bracket)"
+  },
+  "head_botbracket_b_0": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bottom bracket flange pocket (bottom_bracket.washer_plate [3, 40, 40], pocket cut s 243 to 246 in ring_brackets.py; BOM: the same 6 plates, 3 of them bottom bracket)"
+  },
+  "head_topbracket_b_1": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bracket flange pocket (top_bracket.washer_plate [3, 40, 40]; BOM: S235 flat 40 x 3, 6 plates 40 x 40 x 3 = 3 top bracket + 3 bottom bracket)"
+  },
+  "head_botbracket_b_1": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bottom bracket flange pocket (bottom_bracket.washer_plate [3, 40, 40], pocket cut s 243 to 246 in ring_brackets.py; BOM: the same 6 plates, 3 of them bottom bracket)"
+  },
+  "head_topbracket_b_2": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bracket flange pocket (top_bracket.washer_plate [3, 40, 40]; BOM: S235 flat 40 x 3, 6 plates 40 x 40 x 3 = 3 top bracket + 3 bottom bracket)"
+  },
+  "head_botbracket_b_2": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bottom bracket flange pocket (bottom_bracket.washer_plate [3, 40, 40], pocket cut s 243 to 246 in ring_brackets.py; BOM: the same 6 plates, 3 of them bottom bracket)"
+  },
+  "head_topbracket_b_3": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bracket flange pocket (top_bracket.washer_plate [3, 40, 40]; BOM: S235 flat 40 x 3, 6 plates 40 x 40 x 3 = 3 top bracket + 3 bottom bracket)"
+  },
+  "head_botbracket_b_3": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bottom bracket flange pocket (bottom_bracket.washer_plate [3, 40, 40], pocket cut s 243 to 246 in ring_brackets.py; BOM: the same 6 plates, 3 of them bottom bracket)"
+  },
+  "head_ringbracket_b_0": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm ring-top washer plate (BOM: S235 flat 25 x 3, 3 x 110 ring-top washer plates)"
+  },
+  "head_ringbracket_b_1": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm ring-top washer plate (BOM: S235 flat 25 x 3, 3 x 110 ring-top washer plates)"
+  },
+  "head_ringbracket_b_2": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm ring-top washer plate (BOM: S235 flat 25 x 3, 3 x 110 ring-top washer plates)"
+  },
+  "head_ringbracket_b_3": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm ring-top washer plate (BOM: S235 flat 25 x 3, 3 x 110 ring-top washer plates)"
+  },
+  "head_nutscrew_b_0": {
+   "gap_mm": 3.0,
+   "seat_kind": "envelope",
+   "reason": "heads sit on the declared flange underside, ring bottom - jackscrew.nut_flange_thickness 12 = z_S 1732.39; Quinn's nut_a / nut_housing_a are drawn 1735.39 to 1765.39 (30 tall) against the declared nut_length 35, so the 3.0 is Quinn's envelope; no washer is meant"
+  },
+  "head_nutscrew_b_1": {
+   "gap_mm": 3.0,
+   "seat_kind": "envelope",
+   "reason": "heads sit on the declared flange underside, ring bottom - jackscrew.nut_flange_thickness 12 = z_S 1732.39; Quinn's nut_a / nut_housing_a are drawn 1735.39 to 1765.39 (30 tall) against the declared nut_length 35, so the 3.0 is Quinn's envelope; no washer is meant"
+  },
+  "head_nutscrew_b_2": {
+   "gap_mm": 3.0,
+   "seat_kind": "envelope",
+   "reason": "heads sit on the declared flange underside, ring bottom - jackscrew.nut_flange_thickness 12 = z_S 1732.39; Quinn's nut_a / nut_housing_a are drawn 1735.39 to 1765.39 (30 tall) against the declared nut_length 35, so the 3.0 is Quinn's envelope; no washer is meant"
+  },
+  "head_topbracket_c_0": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bracket flange pocket (top_bracket.washer_plate [3, 40, 40]; BOM: S235 flat 40 x 3, 6 plates 40 x 40 x 3 = 3 top bracket + 3 bottom bracket)"
+  },
+  "head_botbracket_c_0": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bottom bracket flange pocket (bottom_bracket.washer_plate [3, 40, 40], pocket cut s 243 to 246 in ring_brackets.py; BOM: the same 6 plates, 3 of them bottom bracket)"
+  },
+  "head_topbracket_c_1": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bracket flange pocket (top_bracket.washer_plate [3, 40, 40]; BOM: S235 flat 40 x 3, 6 plates 40 x 40 x 3 = 3 top bracket + 3 bottom bracket)"
+  },
+  "head_botbracket_c_1": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bottom bracket flange pocket (bottom_bracket.washer_plate [3, 40, 40], pocket cut s 243 to 246 in ring_brackets.py; BOM: the same 6 plates, 3 of them bottom bracket)"
+  },
+  "head_topbracket_c_2": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bracket flange pocket (top_bracket.washer_plate [3, 40, 40]; BOM: S235 flat 40 x 3, 6 plates 40 x 40 x 3 = 3 top bracket + 3 bottom bracket)"
+  },
+  "head_botbracket_c_2": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bottom bracket flange pocket (bottom_bracket.washer_plate [3, 40, 40], pocket cut s 243 to 246 in ring_brackets.py; BOM: the same 6 plates, 3 of them bottom bracket)"
+  },
+  "head_topbracket_c_3": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bracket flange pocket (top_bracket.washer_plate [3, 40, 40]; BOM: S235 flat 40 x 3, 6 plates 40 x 40 x 3 = 3 top bracket + 3 bottom bracket)"
+  },
+  "head_botbracket_c_3": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm washer plate in the bottom bracket flange pocket (bottom_bracket.washer_plate [3, 40, 40], pocket cut s 243 to 246 in ring_brackets.py; BOM: the same 6 plates, 3 of them bottom bracket)"
+  },
+  "head_ringbracket_c_0": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm ring-top washer plate (BOM: S235 flat 25 x 3, 3 x 110 ring-top washer plates)"
+  },
+  "head_ringbracket_c_1": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm ring-top washer plate (BOM: S235 flat 25 x 3, 3 x 110 ring-top washer plates)"
+  },
+  "head_ringbracket_c_2": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm ring-top washer plate (BOM: S235 flat 25 x 3, 3 x 110 ring-top washer plates)"
+  },
+  "head_ringbracket_c_3": {
+   "gap_mm": 3.0,
+   "seat_kind": "washer",
+   "reason": "3 mm ring-top washer plate (BOM: S235 flat 25 x 3, 3 x 110 ring-top washer plates)"
+  },
+  "head_nutscrew_c_0": {
+   "gap_mm": 3.0,
+   "seat_kind": "envelope",
+   "reason": "heads sit on the declared flange underside, ring bottom - jackscrew.nut_flange_thickness 12 = z_S 1732.39; Quinn's nut_a / nut_housing_a are drawn 1735.39 to 1765.39 (30 tall) against the declared nut_length 35, so the 3.0 is Quinn's envelope; no washer is meant"
+  },
+  "head_nutscrew_c_1": {
+   "gap_mm": 3.0,
+   "seat_kind": "envelope",
+   "reason": "heads sit on the declared flange underside, ring bottom - jackscrew.nut_flange_thickness 12 = z_S 1732.39; Quinn's nut_a / nut_housing_a are drawn 1735.39 to 1765.39 (30 tall) against the declared nut_length 35, so the 3.0 is Quinn's envelope; no washer is meant"
+  },
+  "head_nutscrew_c_2": {
+   "gap_mm": 3.0,
+   "seat_kind": "envelope",
+   "reason": "heads sit on the declared flange underside, ring bottom - jackscrew.nut_flange_thickness 12 = z_S 1732.39; Quinn's nut_a / nut_housing_a are drawn 1735.39 to 1765.39 (30 tall) against the declared nut_length 35, so the 3.0 is Quinn's envelope; no washer is meant"
+  }
+ },
  "features": [
-  "ISO 4762 heads dk x k, DIN 7984 M4 low heads, ISO 4032 M8 nuts as e-diameter cylinders, ISO 7379 d 5 heads, M12x1.5 thin nut, DIN 6319 stacks; 90 instances"
+  "ISO 4762 heads dk x k, DIN 7984 M4 low heads, ISO 4032 M8 nuts as e-diameter cylinders, ISO 7379 d 5 heads, M12x1.5 thin nut, DIN 6319 stacks; 96 instances"
  ],
  "part": "fastener_heads_mov",
  "step": "output/step8/fastener_heads_mov.step",
@@ -630,6 +882,34 @@
     -173.535,
     125.5,
     1732.39
+   ]
+  },
+  {
+   "id": "head_carrier_a_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 175.929,
+   "bbox": [
+    -82.567,
+    67.919,
+    978.89,
+    -74.567,
+    75.919,
+    982.39
+   ]
+  },
+  {
+   "id": "head_carrier_a_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 175.929,
+   "bbox": [
+    -105.567,
+    28.081,
+    978.89,
+    -97.567,
+    36.081,
+    982.39
    ]
   },
   {
@@ -941,6 +1221,34 @@
    ]
   },
   {
+   "id": "head_carrier_b_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 175.929,
+   "bbox": [
+    97.567,
+    28.081,
+    978.89,
+    105.567,
+    36.081,
+    982.39
+   ]
+  },
+  {
+   "id": "head_carrier_b_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 175.929,
+   "bbox": [
+    74.567,
+    67.919,
+    978.89,
+    82.567,
+    75.919,
+    982.39
+   ]
+  },
+  {
    "id": "nut_rollerstud_b",
    "valid": true,
    "solids": 1,
@@ -1246,6 +1554,34 @@
     -12.454,
     -210.5,
     1732.39
+   ]
+  },
+  {
+   "id": "head_carrier_c_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 175.929,
+   "bbox": [
+    -27.0,
+    -108.0,
+    978.89,
+    -19.0,
+    -100.0,
+    982.39
+   ]
+  },
+  {
+   "id": "head_carrier_c_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 175.929,
+   "bbox": [
+    19.0,
+    -108.0,
+    978.89,
+    27.0,
+    -100.0,
+    982.39
    ]
   },
   {
