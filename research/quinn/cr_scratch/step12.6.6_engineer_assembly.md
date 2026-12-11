@@ -142,3 +142,15 @@ R-S6-4 (01:55): the 4 h stop moved to 8 h (06:33). The watchdog was restarted wi
 | Run | Start | PID | Log | Expected finish | Stops |
 |---|---|---|---|---|---|
 | probe_topend_clash r3 (TOPEND_CLASH_SKIP_DONE=1, checkpoint `results/topend/clash.json.ckpt.jsonl`) | 06:40:20 | win 20368 | `research/quinn/cr_scratch/step12.6.6_asm/logs/clash_s6_r3.log` | unknown; r2 ran 8 h without finishing; stage lines give the rate | 30 min without a stage line (log mtime), 40 GB, 8 h (14:40); watchdog `clash_s6_r3_watch.log` |
+- r3 stopped 07:31:34 by the watchdog's 30 min stage-line rule (log age 30.9 min, CPU 4060 s, 0.55 GB) during the envelope load, which printed no stage line. Watchdog setup error, Engineer. No checkpoint rows existed yet.
+- Fix: stage lines added per top-end instance as it loads, and before the Sean load.
+
+| Run | Start | PID | Log | Expected finish | Stops |
+|---|---|---|---|---|---|
+| probe_topend_clash r4 | 07:31:52 | win 38840 | `research/quinn/cr_scratch/step12.6.6_asm/logs/clash_s6_r4.log` | load about 80 min (r2), pairs unknown | 30 min without a stage line, 40 GB, 8 h (15:31); watchdog `clash_s6_r4_watch.log` |
+- R-S6-6 (08:13): the r4 watchdog was restarted without restarting r4.
+  - While the last stage line is a "load te ... envelope" line, the stop is 30 min with no CPU growth; otherwise 30 min of log age.
+  - 40 GB and 8 h are unchanged.
+  - The first restart read the log with ReadAllText, which the shell's open redirect locks. The read fell back to the log-age rule. It was corrected to Get-Content -Raw within 1 min (MEASURED: envelope True at 08:13:10).
+  - Envelope rate (MEASURED): te_planet_in about 7 min per instance (te_planet_in_090 at 1657.0 s, _162 at 2068.8 s).
+  - If r4 dies: compute one envelope per (part, axis) and reuse it for instances at the same radius about z (R-S6-6). Not applied mid-run.

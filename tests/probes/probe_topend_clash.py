@@ -17,7 +17,7 @@ at the start pose, with the top end and Sean solids in place: head_clear_radius_
 Sean machinery: probe_step8_sweep.py runs its main() at import, so its symbols are loaded from its AST without the trailing main() call (sean_sweep_ns).
 Also written: findings (each with notes), named (Sean load cell group, foot saddle, anchor block top 1148.99 named explicitly), timing per pose.
 A crash writes TOPEND_CLASH_FAIL with the traceback to the output json.
-Stage lines TOPEND_CLASH_STAGE (per pose, per top-end instance at each pose and between poses, elapsed s). Checkpoint (R-S6-5): every exact pose pair
+Stage lines TOPEND_CLASH_STAGE (per top-end instance as it loads, Sean load, per pose, per top-end instance at each pose and between poses, elapsed s). Checkpoint (R-S6-5): every exact pose pair
 and every between-pose row is appended to TOPEND_CLASH_CKPT (default <out>.ckpt.jsonl) as it lands, under a header line that fingerprints the inputs;
 `--skip-done` (or TOPEND_CLASH_SKIP_DONE=1) reuses the rows of a checkpoint with the same header and computes the rest. TOPEND_CLASH_DIE_AFTER=N (controls only)
 ends the process after N new checkpoint rows, as a kill would.
@@ -430,6 +430,7 @@ def main():
                 te_missing.append({"id": ins["id"], "pid": pid, "error": f"no Body / Part::Feature labelled {ins['id']} in {fc.name}"})
                 continue
             env = bool(r.get("rotates"))
+            stage(t0, f"load te {ins['id']}{' envelope' if env else ''}")
             ax = spin_axis(r, ins) if env else None
             s0 = revolved_envelope_about(s, ax, name=ins["id"]) if env else s
             te[ins["id"]] = {"pid": pid, "shape": moved(s0, join), "envelope": env, "envelope_axis": ax, "proxy": pid in TE_PROXIES,
@@ -437,6 +438,7 @@ def main():
     timing["te_load_s"] = time.time() - t0 - timing.pop("start")
     # Sean instances: world shapes of his assembly links at start; class from his records
     t1 = time.time()
+    stage(t0, "load sean assembly")
     ashp = sean_assembly_shapes()
     sean = {}
     for pid, r in srec.items():
