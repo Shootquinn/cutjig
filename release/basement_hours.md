@@ -1,10 +1,12 @@
-# Basement hours (Step 8.7.2)
+# Basement hours
 
-Every operation with minutes. All minutes are ASSUMED working rates (stated once below); counts are DERIVED from the hole tables, the cut list and the assembly order. Printer machine hours are separate: they run unattended and are not Sean's hours.
+This file totals the hands-on hours for every operation and lays them out day by day. Use it to plan the month: hands finish on day 26, the printer finishes on day 15, and no day waits on a print.
+
+Every operation has minutes. All minutes are working rates, stated once below, and the counts come from the hole tables, the cut list and the assembly order. Printer machine hours are separate: they run unattended and are not Sean's hours. The Part column holds the file name of the part's model, and bom.md gives its plain name.
 
 ## Rates
 
-| Operation | Rate (ASSUMED) |
+| Operation | Rate (working value) |
 |---|---|
 | hacksaw cut, small section (<= 40 x 12, rod, pipe, strip) | 4 min per cut |
 | hacksaw cut, medium (110 x 35, 90 x 35, 70 x 20, 60 x 60, 60 x 50, 40 x 15, 6061 bar) | 10 min per cut; 14 mm Tr bar 10 |
@@ -21,112 +23,112 @@ Every operation with minutes. All minutes are ASSUMED working rates (stated once
 | heat-set insert | 1.5 min each |
 | print set-up and removal | 20 min per print job |
 | assembly | per step, minutes in the Operations table |
-| Sean's hours | 4 h per weekday, 8 h per weekend day (ASSUMED); printer 20 h per day (ASSUMED) |
+| Sean's hours | 4 h per weekday, 8 h per weekend day; printer 20 h per day (both working values) |
 
 ## Operations
 
-| Step | Process | Part | Operation | Qty | Min each | Total min | Phase |
+| Step | Process | Part | Operation | Qty | Min each | Total min | Stage or shop work |
 |---|---|---|---|---|---|---|---|
-|  | saw | cleat_block | cut 42 from 110 x 35 bar | 3 | 10 | 30 | S1 |
-|  | saw | descent_arm | cut 160 from S235 flat 70 x 20 | 3 | 10 | 30 | S1 |
-|  | saw | descent_post | cut 99 from 40 x 15 bar | 3 | 10 | 30 | S1 |
-|  | saw | descent_pad | cut 15 from 40 x 12 bar | 3 | 4 | 12 | S1 |
-|  | saw | loadcell_seat | cut 93 from S235 flat 80 x 35 | 3 | 10 | 30 | S1 |
-|  | saw | loadcell_carrier | cut 85 from S235 flat 60 x 50 | 3 | 10 | 30 | S1 |
-|  | saw | anchor_block | cut 59 from 6061 flat 50 x 25 | 3 | 10 | 30 | S1 |
-|  | saw | top_guide | cut 104 from 6061 flat 60 x 50 | 3 | 10 | 30 | S1 |
-|  | saw | anchor_cover | cut 59 from 6061 flat 50 x 8 | 3 | 5 | 15 | S1 |
-|  | saw | roller_carrier | cut 59 | 3 | 4 | 12 | S1 |
-|  | saw | strips and washer plates | 25 x 3 strips (9) and 40 x 3 plates (6) | 15 | 4 | 60 | S1 |
-|  | saw | floor strip | 60 x 2 strips 952 and 644 | 2 | 5 | 10 | S1 |
-|  | saw | link_pipe | cut 722, deburr the bore | 6 | 4 | 24 | S1 |
-|  | saw | tower rods | M8 rod cut 300, file the ends | 6 | 4 | 24 | S1 |
-|  | saw | jackscrew | cut Tr14x3 bar to 841.72 | 3 | 10 | 30 | S1 |
-|  | saw | plywood | trim the panel to 914.4 square | 1 | 30 | 30 | S1 |
-|  | layout | descent_arm | scribe and punch from the hole table | 1 | 25 | 25 | S2 |
-|  | layout | descent_post | scribe and punch from the hole table | 1 | 25 | 25 | S2 |
-|  | layout | loadcell_seat | scribe and punch from the hole table | 1 | 25 | 25 | S2 |
-|  | layout | loadcell_carrier | scribe and punch from the hole table | 1 | 25 | 25 | S2 |
-|  | layout | anchor_block | scribe and punch from the hole table | 1 | 25 | 25 | S2 |
-|  | layout | top_guide | scribe and punch from the hole table | 1 | 25 | 25 | S2 |
-|  | layout | cleat_block | scribe and punch from the hole table | 1 | 25 | 25 | S2 |
-|  | layout | roller_carrier | scribe and punch from the hole table | 1 | 25 | 25 | S2 |
-|  | layout | drill_ring | glue the tiled 1:1 template, punch 48 holes | 1 | 60 | 60 | S3 |
-|  | layout | stabilizer_ring | glue the tiled 1:1 template, punch 36 holes | 1 | 50 | 50 | S3 |
-|  | jigsaw | drill_ring | outline and opening, 2474 mm of cut (from the STEP outline) at 5 min per 100 mm | 1 | 124 | 124 | S3 |
-|  | jigsaw | drill_ring | drill the pilot, change blades, finish to the line | 1 | 20 | 20 | S3 |
-|  | deburr | drill_ring | file to the line, deburr the edges | 1 | 60 | 60 | S3 |
-|  | jigsaw | stabilizer_ring | outline and opening, 1746 mm of cut (from the STEP outline) at 8 min per 100 mm | 1 | 140 | 140 | S3 |
-|  | jigsaw | stabilizer_ring | drill the pilot, change blades, finish to the line | 1 | 20 | 20 | S3 |
-|  | deburr | stabilizer_ring | file to the line, deburr the edges | 1 | 60 | 60 | S3 |
-|  | drill | drill_ring | drill 48 holes D3.3 to D29 on the drill press | 48 | 2.5 | 120 | S3 |
-|  | tap | drill_ring | tap M4 x 9 through 12 | 9 | 3 | 27 | S3 |
-|  | drill | stabilizer_ring | drill 36 holes D5 to D5.8 | 36 | 2 | 72 | S3 |
-|  | tap | stabilizer_ring | tap M6 x 6 through 20 | 6 | 3 | 18 | S3 |
-|  | mill | descent_arm | mill the plate blank to the outline and the tongue (plate 20 only, no post), 3 plates | 3 | 90 | 270 | S4 |
-|  | drill | descent_arm | drill keeper D6.6 and 2 x D6.6 post bolt holes | 9 | 2 | 18 | S4 |
-|  | deburr | descent_arm | deburr | 3 | 10 | 30 | S4 |
-|  | mill | descent_post | face both ends of the sawn bar square to 96.86 (set-up 15 plus cutting 5) | 3 | 20 | 60 | S4 |
-|  | drill | descent_post | drill 4 x D5.0 on the drill press (2 bottom 14 deep, 2 top 12 deep) | 12 | 2 | 24 | S4 |
-|  | tap | descent_post | tap 4 x M6 | 12 | 3 | 36 | S4 |
-|  | deburr | descent_post | deburr | 3 | 5 | 15 | S4 |
-|  | mill | cleat_block | face to 32.5, mill the pocket 20.2 x 17.5 x 42, square the ends | 3 | 45 | 135 | S2 |
-|  | drill | cleat_block | 4 x D9 and the keeper D6.6 / D5.0 | 6 | 2.5 | 15 | S2 |
-|  | tap | cleat_block | tap M6 keeper | 3 | 3 | 9 | S2 |
-|  | deburr | cleat_block | deburr | 3 | 5 | 15 | S2 |
-|  | drill | descent_pad | 2 x D6.6 and D11 counterbore | 6 | 3 | 18 | S2 |
-|  | deburr | descent_pad | file the contact face flat | 3 | 8 | 24 | S2 |
-|  | drill | strips and washer plates | 9 strips x 4 holes D9, 6 plates x 4 holes D4.5 (+ ring plates) | 60 | 1.5 | 90 | S2 |
-|  | mill | loadcell_seat | mill the L from the blank | 3 | 60 | 180 | S2 |
-|  | drill | loadcell_seat | 4 holes | 12 | 2.5 | 30 | S2 |
-|  | mill | loadcell_carrier | mill the L-shaped carrier | 3 | 55 | 165 | S2 |
-|  | drill | loadcell_carrier | 6 holes | 18 | 2 | 36 | S2 |
-|  | mill | anchor_block | mill outline and cover | 3 | 50 | 150 | S2 |
-|  | mill | anchor_block | bore D20 and D26 in one setup | 3 | 25 | 75 | S2 |
-|  | drill | anchor_block | 12 small holes | 36 | 2 | 72 | S2 |
-|  | tap | anchor_block | tap M3 x 4 and M4 x 8 per block | 36 | 2.5 | 90 | S2 |
-|  | mill | top_guide | mill the block | 3 | 60 | 180 | S2 |
-|  | mill | top_guide | bore D18 / D26 / D28 in one setup | 3 | 30 | 90 | S2 |
-|  | drill | top_guide | 4 x D6.6 and 2 x D2.1 | 18 | 2 | 36 | S2 |
-|  | tap | top_guide | tap M2.5 x 2 | 6 | 2 | 12 | S2 |
-|  | drill | roller_carrier | D14.5, ream D15, 2 x D3.3 | 9 | 4 | 36 | S2 |
-|  | tap | roller_carrier | tap M4 x 2 | 6 | 3 | 18 | S2 |
-|  | deburr | small parts | deburr seat, carrier, anchor, guide, roller carrier | 15 | 3 | 45 | S2 |
-|  | lathe | jackscrew | turn both ends D8 x 11 and D10 x 30 | 3 | 40 | 120 | S2 |
-|  | drill | column | 6 holes D9 through the guides (cleat block, seat leg), a, b, c | 18 | 6 | 108 | S5 |
-|  | drill | column | set-up and clamp per column, pilot pass | 3 | 10 | 30 | S5 |
-|  | tap | column | tap M8 x 2 in the top cell bores | 6 | 4 | 24 | S5 |
-|  | drill | plywood | match-drill 42 holes D6.6 with pilot check and D20 x 8 counterbore from the underside | 42 | 5.5 | 231 | S6 |
-|  | insert | tower | heat-set 8 x M4, 4 x M6, 2 x M5 | 3 | 21 | 63 | P1 |
-|  | insert | link_socket | heat-set 4 x M5 | 6 | 6 | 36 | P1 |
-|  | insert | top_bracket, bottom_bracket | heat-set 4 + 6 M5 | 3 | 15 | 45 | P1 |
-|  | print | all printed parts | set-up and removal per print job (jobs counted in print_list.md order: 3 saddles, 3 towers, 5 arc plates, 6 brackets, 2 socket plates, stand, holder, wingnut, 7 collets); taken from the day each job starts | 29 | 20 | 580 | PJ |
-|  | print | slicer | slicer pass on foot_saddle, tower, collet before the first print | 1 | 180 | 180 | P0 |
-| 1 | assembly | all | Lay out the parts against bom.md, print_list.md and the shop tables; mark columns a, b, c ... | 1 | 60 | 60 | A0 |
-| 2 | assembly | t_crossbar | T-nuts into the crossbar slots from its two ends BEFORE anything covers a slot: top lines ... | 1 | 25 | 25 | A1 |
-| 3 | assembly | t_stem | T-nuts into the stem from its free end y -518.5: top lines 12 (saddle c) + 8 (stand), bott... | 1 | 25 | 25 | A1 |
-| 4 | assembly | t_stem | Set the stem against the crossbar centre and fit the two bought t_joint corner brackets (8... | 1 | 30 | 30 | A1 |
-| 5 | assembly | all | Match-drill the plywood (drilling_templates.md, 42 holes) with the base turned bottom up o... | 1 | 60 | 60 | A1 |
-| 6 | assembly | t_crossbar | Bolt the base to the plywood from below: 42 M6 x 25 with fender washers, snug. | 1 | 45 | 45 | A1 |
-| 7 | assembly | foot_saddle | Bolt the three foot saddles on their rows (12 M6 x 22 each = 36, fender washers): a and b ... | 3 | 20 | 60 | A1 |
-| 8 | assembly | stand_receiver | Bolt stand_receiver to the stem top (8 M6 x 22); screw the loadcell_box to the plywood bes... | 1 | 30 | 30 | A1 |
-| 9 | assembly | column | Column prep on trestles: M4 drop-in T-nuts into the inboard rail slots (16 per rail, 32 pe... | 3 | 35 | 105 | A2 |
-| 10 | assembly | tower | Tower on each column top: skirt bolts (6 M6 x 25) into the roll-in T-nuts, two M8 rods per... | 3 | 35 | 105 | A2 |
-| 11 | assembly | rail | Rails: lift rail at t -15 and stabilizer rail at t +15, 16 M4 x 16 each into the drop-in T... | 6 | 25 | 150 | A2 |
-| 12 | assembly | column | Stand the three columns in the saddles (60.6 socket on the 60 column; the socket gives no ... | 3 | 15 | 45 | A3 |
-| 13 | assembly | tie_segment | Tie ring: nine printed arcs lapped on the towers, 6 laps M5 x 20 with nut under the lower ... | 1 | 90 | 90 | A3 |
-| 14 | assembly | drill_ring | Ring group on trestles (before it goes on the columns): Dold nuts floated on 3 shoulder sc... | 1 | 240 | 240 | A4 |
-| 15 | assembly | rail | Feed the ring group onto the rails from the bottom end: the six HGH15CA blocks go on the r... | 1 | 60 | 60 | A4 |
-| 16 | assembly | descent_post | Arm post on the bench, before the arm goes on the column: set the post bottom face on the ... | 3 | 15 | 45 | A5 |
-| 17 | assembly | cleat_block | Cleat block on each column (shop-drilled through the block): four M8 x 110 per column (12 ... | 3 | 40 | 120 | A5 |
-| 18 | assembly | loadcell_seat | Load-cell seat on the column flank (6 M8 x 80 in all, strip 25 x 3 x 90, snug 2 N m), load... | 3 | 30 | 90 | A5 |
-| 19 | assembly | anchor_block | Lift stack per column: anchor block and cover on the carrier (12 M4 x 12), motor on 12 M3 ... | 3 | 75 | 225 | A6 |
-| 20 | assembly | descent_pad | Descent pads on the arm posts, which are already bolted to the plates (6 M6 x 16 in all); ... | 3 | 30 | 90 | A5 |
-| 21 | assembly | holder | Core stand: stand_receiver is bolted (step 8); fit holder (4 M6 x 16), one collet (d 100 f... | 1 | 45 | 45 | A7 |
-| 22 | assembly | loadcell_box | Load-cell cable route: from each cell the lead runs outboard to the drop line at s 340 (st... | 1 | 60 | 60 | A8 |
-| 23 | assembly | loadcell_box | Mount the enable lamp (16 mm hole) in the cell box and the isolator beside it. Wire the 3 ... | 1 | 60 | 60 | A8 |
-| 24 | assembly | liftmotor | First powered check of the three lift motors: from here on, before any hand goes under the... | 1 | 30 | 30 | A8 |
-| 25 | assembly | all | Dry run of the load and unload sequence below with no core, ring travelled from the parkin... | 1 | 30 | 30 | A8 |
+|  | saw | cleat_block | cut 42 from 110 x 35 bar | 3 | 10 | 30 | Saw cuts |
+|  | saw | descent_arm | cut 160 from S235 flat 70 x 20 | 3 | 10 | 30 | Saw cuts |
+|  | saw | descent_post | cut 99 from 40 x 15 bar | 3 | 10 | 30 | Saw cuts |
+|  | saw | descent_pad | cut 15 from 40 x 12 bar | 3 | 4 | 12 | Saw cuts |
+|  | saw | loadcell_seat | cut 93 from S235 flat 80 x 35 | 3 | 10 | 30 | Saw cuts |
+|  | saw | loadcell_carrier | cut 85 from S235 flat 60 x 50 | 3 | 10 | 30 | Saw cuts |
+|  | saw | anchor_block | cut 59 from 6061 flat 50 x 25 | 3 | 10 | 30 | Saw cuts |
+|  | saw | top_guide | cut 104 from 6061 flat 60 x 50 | 3 | 10 | 30 | Saw cuts |
+|  | saw | anchor_cover | cut 59 from 6061 flat 50 x 8 | 3 | 5 | 15 | Saw cuts |
+|  | saw | roller_carrier | cut 59 | 3 | 4 | 12 | Saw cuts |
+|  | saw | strips and washer plates | 25 x 3 strips (9) and 40 x 3 plates (6) | 15 | 4 | 60 | Saw cuts |
+|  | saw | floor strip | 60 x 2 strips 952 and 644 | 2 | 5 | 10 | Saw cuts |
+|  | saw | link_pipe | cut 722, deburr the bore | 6 | 4 | 24 | Saw cuts |
+|  | saw | tower rods | M8 rod cut 300, file the ends | 6 | 4 | 24 | Saw cuts |
+|  | saw | jackscrew | cut Tr14x3 bar to 841.72 | 3 | 10 | 30 | Saw cuts |
+|  | saw | plywood | trim the panel to 914.4 square | 1 | 30 | 30 | Saw cuts |
+|  | layout | descent_arm | scribe and punch from the hole table | 1 | 25 | 25 | Small machined parts |
+|  | layout | descent_post | scribe and punch from the hole table | 1 | 25 | 25 | Small machined parts |
+|  | layout | loadcell_seat | scribe and punch from the hole table | 1 | 25 | 25 | Small machined parts |
+|  | layout | loadcell_carrier | scribe and punch from the hole table | 1 | 25 | 25 | Small machined parts |
+|  | layout | anchor_block | scribe and punch from the hole table | 1 | 25 | 25 | Small machined parts |
+|  | layout | top_guide | scribe and punch from the hole table | 1 | 25 | 25 | Small machined parts |
+|  | layout | cleat_block | scribe and punch from the hole table | 1 | 25 | 25 | Small machined parts |
+|  | layout | roller_carrier | scribe and punch from the hole table | 1 | 25 | 25 | Small machined parts |
+|  | layout | drill_ring | glue the tiled 1:1 template, punch 48 holes | 1 | 60 | 60 | Rings |
+|  | layout | stabilizer_ring | glue the tiled 1:1 template, punch 36 holes | 1 | 50 | 50 | Rings |
+|  | jigsaw | drill_ring | outline and opening, 2474 mm of cut (from the STEP outline) at 5 min per 100 mm | 1 | 124 | 124 | Rings |
+|  | jigsaw | drill_ring | drill the pilot, change blades, finish to the line | 1 | 20 | 20 | Rings |
+|  | deburr | drill_ring | file to the line, deburr the edges | 1 | 60 | 60 | Rings |
+|  | jigsaw | stabilizer_ring | outline and opening, 1746 mm of cut (from the STEP outline) at 8 min per 100 mm | 1 | 140 | 140 | Rings |
+|  | jigsaw | stabilizer_ring | drill the pilot, change blades, finish to the line | 1 | 20 | 20 | Rings |
+|  | deburr | stabilizer_ring | file to the line, deburr the edges | 1 | 60 | 60 | Rings |
+|  | drill | drill_ring | drill 48 holes D3.3 to D29 on the drill press | 48 | 2.5 | 120 | Rings |
+|  | tap | drill_ring | tap M4 x 9 through 12 | 9 | 3 | 27 | Rings |
+|  | drill | stabilizer_ring | drill 36 holes D5 to D5.8 | 36 | 2 | 72 | Rings |
+|  | tap | stabilizer_ring | tap M6 x 6 through 20 | 6 | 3 | 18 | Rings |
+|  | mill | descent_arm | mill the plate blank to the outline and the tongue (plate 20 only, no post), 3 plates | 3 | 90 | 270 | Arms |
+|  | drill | descent_arm | drill keeper D6.6 and 2 x D6.6 post bolt holes | 9 | 2 | 18 | Arms |
+|  | deburr | descent_arm | deburr | 3 | 10 | 30 | Arms |
+|  | mill | descent_post | face both ends of the sawn bar square to 96.86 (set-up 15 plus cutting 5) | 3 | 20 | 60 | Arms |
+|  | drill | descent_post | drill 4 x D5.0 on the drill press (2 bottom 14 deep, 2 top 12 deep) | 12 | 2 | 24 | Arms |
+|  | tap | descent_post | tap 4 x M6 | 12 | 3 | 36 | Arms |
+|  | deburr | descent_post | deburr | 3 | 5 | 15 | Arms |
+|  | mill | cleat_block | face to 32.5, mill the pocket 20.2 x 17.5 x 42, square the ends | 3 | 45 | 135 | Small machined parts |
+|  | drill | cleat_block | 4 x D9 and the keeper D6.6 / D5.0 | 6 | 2.5 | 15 | Small machined parts |
+|  | tap | cleat_block | tap M6 keeper | 3 | 3 | 9 | Small machined parts |
+|  | deburr | cleat_block | deburr | 3 | 5 | 15 | Small machined parts |
+|  | drill | descent_pad | 2 x D6.6 and D11 counterbore | 6 | 3 | 18 | Small machined parts |
+|  | deburr | descent_pad | file the contact face flat | 3 | 8 | 24 | Small machined parts |
+|  | drill | strips and washer plates | 9 strips x 4 holes D9, 6 plates x 4 holes D4.5 (+ ring plates) | 60 | 1.5 | 90 | Small machined parts |
+|  | mill | loadcell_seat | mill the L from the blank | 3 | 60 | 180 | Small machined parts |
+|  | drill | loadcell_seat | 4 holes | 12 | 2.5 | 30 | Small machined parts |
+|  | mill | loadcell_carrier | mill the L-shaped carrier | 3 | 55 | 165 | Small machined parts |
+|  | drill | loadcell_carrier | 6 holes | 18 | 2 | 36 | Small machined parts |
+|  | mill | anchor_block | mill outline and cover | 3 | 50 | 150 | Small machined parts |
+|  | mill | anchor_block | bore D20 and D26 in one setup | 3 | 25 | 75 | Small machined parts |
+|  | drill | anchor_block | 12 small holes | 36 | 2 | 72 | Small machined parts |
+|  | tap | anchor_block | tap M3 x 4 and M4 x 8 per block | 36 | 2.5 | 90 | Small machined parts |
+|  | mill | top_guide | mill the block | 3 | 60 | 180 | Small machined parts |
+|  | mill | top_guide | bore D18 / D26 / D28 in one setup | 3 | 30 | 90 | Small machined parts |
+|  | drill | top_guide | 4 x D6.6 and 2 x D2.1 | 18 | 2 | 36 | Small machined parts |
+|  | tap | top_guide | tap M2.5 x 2 | 6 | 2 | 12 | Small machined parts |
+|  | drill | roller_carrier | D14.5, ream D15, 2 x D3.3 | 9 | 4 | 36 | Small machined parts |
+|  | tap | roller_carrier | tap M4 x 2 | 6 | 3 | 18 | Small machined parts |
+|  | deburr | small parts | deburr seat, carrier, anchor, guide, roller carrier | 15 | 3 | 45 | Small machined parts |
+|  | lathe | jackscrew | turn both ends D8 x 11 and D10 x 30 | 3 | 40 | 120 | Small machined parts |
+|  | drill | column | 6 holes D9 through the guides (cleat block, seat leg), a, b, c | 18 | 6 | 108 | Column drilling |
+|  | drill | column | set-up and clamp per column, pilot pass | 3 | 10 | 30 | Column drilling |
+|  | tap | column | tap M8 x 2 in the top cell bores | 6 | 4 | 24 | Column drilling |
+|  | drill | plywood | match-drill 42 holes D6.6 with pilot check and D20 x 8 counterbore from the underside | 42 | 5.5 | 231 | Plywood match-drill |
+|  | insert | tower | heat-set 8 x M4, 4 x M6, 2 x M5 | 3 | 21 | 63 | Heat-set inserts |
+|  | insert | link_socket | heat-set 4 x M5 | 6 | 6 | 36 | Heat-set inserts |
+|  | insert | top_bracket, bottom_bracket | heat-set 4 + 6 M5 | 3 | 15 | 45 | Heat-set inserts |
+|  | print | all printed parts | set-up and removal per print job (jobs counted in print_list.md order: 3 saddles, 3 towers, 5 arc plates, 6 brackets, 2 socket plates, stand, holder, wingnut, 7 collets); taken from the day each job starts | 29 | 20 | 580 | Print set-up |
+|  | print | slicer | slicer pass on foot saddle, tower, collet before the first print | 1 | 180 | 180 | Slicer pass |
+| 1 | assembly | all | Lay out the parts and mark the plywood corner | 1 | 60 | 60 | Lay out |
+| 2 | assembly | t_crossbar | T-nuts into the crossbar slots | 1 | 25 | 25 | Base |
+| 3 | assembly | t_stem | T-nuts into the stem slots | 1 | 25 | 25 | Base |
+| 4 | assembly | t_stem | Set the stem on the crossbar with the corner brackets | 1 | 30 | 30 | Base |
+| 5 | assembly | all | Match-drill the plywood | 1 | 60 | 60 | Base |
+| 6 | assembly | t_crossbar | Bolt the base to the plywood | 1 | 45 | 45 | Base |
+| 7 | assembly | foot_saddle | Bolt on the three foot saddles | 3 | 20 | 60 | Base |
+| 8 | assembly | stand_receiver | Bolt on the stand receiver and the cell box | 1 | 30 | 30 | Base |
+| 9 | assembly | column | Column prep: drop-in and roll-in T-nuts | 3 | 35 | 105 | Columns |
+| 10 | assembly | tower | Fit the towers | 3 | 35 | 105 | Columns |
+| 11 | assembly | rail | Fit the rails | 6 | 25 | 150 | Columns |
+| 12 | assembly | column | Stand the columns in the saddles | 3 | 15 | 45 | Columns |
+| 13 | assembly | tie_segment | Fit the tie ring | 1 | 90 | 90 | Columns |
+| 14 | assembly | drill_ring | Build the ring group on the bench | 1 | 240 | 240 | Ring group |
+| 15 | assembly | rail | Feed the ring group onto the rails and set it on the wood blocks | 1 | 60 | 60 | Ring group |
+| 16 | assembly | descent_post | Bolt the arm posts to the arms | 3 | 15 | 45 | Arms and load cells |
+| 17 | assembly | cleat_block | Fit the cleat blocks, arms and keepers | 3 | 40 | 120 | Arms and load cells |
+| 18 | assembly | loadcell_seat | Fit the load-cell seats and carriers | 3 | 30 | 90 | Arms and load cells |
+| 19 | assembly | anchor_block | Fit the lift stack and take out the wood blocks | 3 | 75 | 225 | Lift stack |
+| 20 | assembly | descent_pad | Fit and shim the descent pads | 3 | 30 | 90 | Arms and load cells |
+| 21 | assembly | holder | Fit the core stand | 1 | 45 | 45 | Core stand |
+| 22 | assembly | loadcell_box | Run the load-cell cable route | 1 | 60 | 60 | Cables and dry run |
+| 23 | assembly | loadcell_box | Mount the lamp and wire the drivers | 1 | 60 | 60 | Cables and dry run |
+| 24 | assembly | liftmotor | First powered check under lockout | 1 | 30 | 30 | Cables and dry run |
+| 25 | assembly | all | Dry run | 1 | 30 | 30 | Cables and dry run |
 
 ## Totals
 
@@ -146,43 +148,41 @@ Every operation with minutes. All minutes are ASSUMED working rates (stated once
 | grand total | 111.90 |
 | printer machine hours (separate, not in the grand total) | 297.0 |
 
-Sean's hands: 111.9 h. Printer: 297.0 h planned (242.1 h with one collet size).
+Hands-on time is 111.9 h. The printer plan is 297.0 h (242.1 h with one collet size).
 
-Three longest hand jobs (by part, all processes): anchor_block 7.4 h; drill_ring 6.9 h; descent_arm 6.2 h.
+The three longest hand jobs, by part and across all processes: anchor block 7.4 h; drill ring 6.9 h; arm 6.2 h.
 
 ## Day plan
 
-Start on a Monday: day 1 to 5 weekdays at 4 h, days 6 and 7 at 8 h (ASSUMED). Print jobs run in the order of print_list.md at 20 h per day on the printer. A phase waits for the print group it needs (cumulative completion day in the Printer column).
+Start on a Monday: days 1 to 5 are weekdays at 4 h, and days 6 and 7 are weekend days at 8 h (working values). Print jobs run in the order of print_list.md at 20 h per day on the printer, and each stage waits for the printed parts it needs. Stage names in the work column carry the stage's short code, which also appears in the Phase column of assembly_order.md.
 
 | Day | Hours available | Sean's work (phase, hours) | Printer |
 |---|---|---|---|
-| 1 | 3.0 | P0 3.0 h; print set-up 1.0 h | foot_saddle x3 |
-| 2 | 4.0 | S1 4.0 h | foot_saddle x3 |
-| 3 | 4.0 | S1 3.1 h; S2 0.9 h | foot_saddle x3 |
-| 4 | 3.0 | S2 3.0 h; print set-up 1.0 h | foot_saddle x3; tower x3 |
-| 5 | 4.0 | S2 4.0 h | tower x3 |
-| 6 | 6.3 | S2 6.3 h; print set-up 1.7 h | tower x3; tie_segment x9 |
-| 7 | 6.0 | S2 6.0 h; print set-up 2.0 h | tie_segment x9; top_bracket x3, bottom_bracket x3 |
-| 8 | 3.3 | S2 3.3 h; print set-up 0.7 h | top_bracket x3, bottom_bracket x3; link_socket x6 |
-| 9 | 3.7 | S2 3.7 h; print set-up 0.3 h | link_socket x6; stand_receiver x1 |
-| 10 | 4.0 | S2 3.5 h; S3 0.5 h | stand_receiver x1 |
-| 11 | 3.3 | S3 3.3 h; print set-up 0.7 h | stand_receiver x1; holder x1; wingnut x1 |
-| 12 | 3.7 | S3 3.7 h; print set-up 0.3 h | wingnut x1; collet x1 |
-| 13 | 6.0 | S3 5.3 h; S4 0.7 h; print set-up 2.0 h | collet x1; collet x6 |
-| 14 | 8.0 | S4 6.9 h; P1 1.1 h | collet x6 |
-| 15 | 4.0 | P1 1.3 h; S6 2.7 h | collet x6 |
-| 16 | 4.0 | S6 1.1 h; A0 1.0 h; A1 1.9 h | - |
-| 17 | 4.0 | A1 2.7 h; S5 1.3 h | - |
-| 18 | 4.0 | A2 4.0 h | - |
-| 19 | 4.0 | A2 2.0 h; S5 1.4 h | - |
-| 20 | 8.0 | A3 2.2 h | - |
-| 21 | 8.0 | A4 5.0 h | - |
-| 22 | 4.0 | A5 4.0 h | - |
-| 23 | 4.0 | A5 1.8 h | - |
-| 24 | 4.0 | A6 3.8 h | - |
-| 25 | 4.0 | A7 0.8 h | - |
-| 26 | 4.0 | A8 3.0 h | - |
-
-Phases: P0 Slicer pass and print set-up; S1 Saw cuts; S2 Cleat blocks, pads, small machined parts, lathe; S3 Rings: jigsaw, drill, tap; S4 Arms (mill); P1 Heat-set inserts; S6 Plywood match-drill; A0 Lay out; A1 Base build; A2 Column prep, towers, rails; S5 Column drilling through guides; A3 Stand columns, tie ring; A4 Ring group, feed up the rails; A5 Arms, cleats, load-cell seats, pads; A6 Lift stack; A7 Core stand; A8 Cables, lamp and drivers, dry run.
+| 1 | 3.0 | Slicer pass 3.0 h; print set-up 1.0 h | foot_saddle x3 |
+| 2 | 4.0 | Saw cuts 4.0 h | foot_saddle x3 |
+| 3 | 4.0 | Saw cuts 3.1 h; Small machined parts 0.9 h | foot_saddle x3 |
+| 4 | 3.0 | Small machined parts 3.0 h; print set-up 1.0 h | foot_saddle x3; tower x3 |
+| 5 | 4.0 | Small machined parts 4.0 h | tower x3 |
+| 6 | 6.3 | Small machined parts 6.3 h; print set-up 1.7 h | tower x3; tie_segment x9 |
+| 7 | 6.0 | Small machined parts 6.0 h; print set-up 2.0 h | tie_segment x9; top_bracket x3, bottom_bracket x3 |
+| 8 | 3.3 | Small machined parts 3.3 h; print set-up 0.7 h | top_bracket x3, bottom_bracket x3; link_socket x6 |
+| 9 | 3.7 | Small machined parts 3.7 h; print set-up 0.3 h | link_socket x6; stand_receiver x1 |
+| 10 | 4.0 | Small machined parts 3.5 h; Rings 0.5 h | stand_receiver x1 |
+| 11 | 3.3 | Rings 3.3 h; print set-up 0.7 h | stand_receiver x1; holder x1; wingnut x1 |
+| 12 | 3.7 | Rings 3.7 h; print set-up 0.3 h | wingnut x1; collet x1 |
+| 13 | 6.0 | Rings 5.3 h; Arms 0.7 h; print set-up 2.0 h | collet x1; collet x6 |
+| 14 | 8.0 | Arms 6.9 h; Heat-set inserts 1.1 h | collet x6 |
+| 15 | 4.0 | Heat-set inserts 1.3 h; Plywood match-drill 2.7 h | collet x6 |
+| 16 | 4.0 | Plywood match-drill 1.1 h; Lay out A0 1.0 h; Base A1 1.9 h | - |
+| 17 | 4.0 | Base A1 2.7 h; Column drilling 1.3 h | - |
+| 18 | 4.0 | Columns A2 4.0 h | - |
+| 19 | 4.0 | Columns A2 2.0 h; Column drilling 1.4 h | - |
+| 20 | 8.0 | Columns A3 2.2 h | - |
+| 21 | 8.0 | Ring group A4 5.0 h | - |
+| 22 | 4.0 | Arms and load cells A5 4.0 h | - |
+| 23 | 4.0 | Arms and load cells A5 1.8 h | - |
+| 24 | 4.0 | Lift stack A6 3.8 h | - |
+| 25 | 4.0 | Core stand A7 0.8 h | - |
+| 26 | 4.0 | Cables and dry run A8 3.0 h | - |
 
 Hands finish on day 26; the printer (all seven collets) finishes on day 15; one collet size on day 13. Days waiting on prints: 0.
