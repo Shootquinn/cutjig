@@ -1,0 +1,6 @@
+pinion_drill: 88.4 s, peak 2.53 GB, rc 0, missing [], fail False
+pinion_iris: 83.1 s, peak 2.53 GB, rc 0, missing [], fail False
+drill_flange: 258.3 s, peak 12.32 GB, rc 0, missing [], fail False
+iris_bevel: 121.1 s, peak 11.59 GB, rc 0, missing [], fail False
+check: 251.0 s, peak 1.21 GB, rc 0, missing [], fail False
+C2_QUEUE_OK

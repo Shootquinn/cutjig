@@ -9,7 +9,20 @@
   "blank and bore",
   "race groove",
   "bolt hole",
-  "teeth"
+  "teeth",
+  "bed chamfer"
+ ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
  ],
  "teeth": [
   {
@@ -157,12 +170,19 @@
   ],
   "hole_depth": null,
   "hole_face_z": 12.0,
+  "bed_chamfer": {
+   "c": 0.5,
+   "face_z": 12.0,
+   "bore_r": 10.25,
+   "edge": "rod bore only (G1; rim chamfer G2 rejected)"
+  },
+  "production": "12.6.5 additive on the 12.6.4 FCStd: bed chamfer",
   "print_orientation": "race face on the bed, round part, full bed (HR)"
  },
  "moves": true,
  "frame": "z_F",
  "mass_kg": 1.3583,
- "volume_mm3": 1131946.863,
+ "volume_mm3": 1131938.682,
  "bbox": [
   -169.342,
   -169.342,
@@ -179,7 +199,7 @@
    "id": "te_drill_flange",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1131946.863,
+   "volume_mm3": 1131938.682,
    "bbox": [
     -169.342,
     -169.342,

@@ -1,11 +1,11 @@
 {
  "sentinel": "C2_CHECK_OK",
- "run_started_epoch": 1796900061.388558,
+ "run_started_epoch": 1796949750.222363,
  "solids": {
   "te_drill_flange": {
    "valid": true,
    "solids": 1,
-   "volume": 1131946.8627321427
+   "volume": 1131938.6815012766
   },
   "te_iris_bevel": {
    "valid": true,
@@ -15,32 +15,32 @@
   "te_pinion_drill_090": {
    "valid": true,
    "solids": 1,
-   "volume": 67173.19719260701
+   "volume": 67166.58182524821
   },
   "te_pinion_drill_210": {
    "valid": true,
    "solids": 1,
-   "volume": 67173.19719260698
+   "volume": 67166.58182524821
   },
   "te_pinion_drill_330": {
    "valid": true,
    "solids": 1,
-   "volume": 67173.19719260704
+   "volume": 67166.58182524818
   },
   "te_pinion_iris_090": {
    "valid": true,
    "solids": 1,
-   "volume": 67173.16523699714
+   "volume": 67166.50366572282
   },
   "te_pinion_iris_210": {
    "valid": true,
    "solids": 1,
-   "volume": 67173.16523699716
+   "volume": 67166.50366572283
   },
   "te_pinion_iris_330": {
    "valid": true,
    "solids": 1,
-   "volume": 67173.16523699716
+   "volume": 67166.50366572283
   }
  },
  "teeth": {
@@ -156,7 +156,7 @@
    "gear": "te_drill_flange",
    "pinion": "te_pinion_drill_210",
    "common_mm3": 0.0,
-   "least_mm": 0.11613112018205196,
+   "least_mm": 0.11613112018205138,
    "least_full_gear_mm": 0.0,
    "ok": true
   },
@@ -197,18 +197,9 @@
   "te_drill_flange": {
    "cone_apex_z": [
     -146.5,
+    1.25,
     155.5
    ],
-   "v_apex": [
-    151.0,
-    4.5
-   ],
-   "key": [
-    151.0,
-    4.5
-   ],
-   "dev": 0.0,
-   "ok": true,
    "meridian_line_azimuths_deg": [
     16.875
    ]
@@ -251,7 +242,7 @@
      "dist": 5.0,
      "a": [
       141.253,
-      168.83
+      141.253
      ]
     }
    ],
@@ -270,7 +261,7 @@
     }
    ],
    "stub_common_mm3": 0.0,
-   "stub_least_mm": 4.166162750916641e-14
+   "stub_least_mm": 3.6905523389740094e-15
   },
   {
    "pinion": "te_pinion_drill_210",
@@ -289,7 +280,7 @@
      "dist": 5.0,
      "a": [
       141.253,
-      168.83
+      141.253
      ]
     }
    ],
@@ -327,7 +318,7 @@
      "dist": 5.0,
      "a": [
       141.253,
-      168.83
+      141.253
      ]
     }
    ],
@@ -346,7 +337,7 @@
     }
    ],
    "stub_common_mm3": 0.0,
-   "stub_least_mm": 1.4210854715202004e-14
+   "stub_least_mm": 2.5618982671915014e-14
   },
   {
    "pinion": "te_pinion_iris_090",
@@ -365,7 +356,7 @@
      "dist": 5.0,
      "a": [
       141.253,
-      168.83
+      141.253
      ]
     }
    ],
@@ -403,7 +394,7 @@
      "dist": 5.0,
      "a": [
       141.253,
-      168.83
+      141.253
      ]
     }
    ],
@@ -441,7 +432,7 @@
      "dist": 5.0,
      "a": [
       141.253,
-      168.83
+      141.253
      ]
     }
    ],
@@ -465,9 +456,60 @@
  ],
  "overlap_other": {},
  "overlap": {
-  "pairs": 1324,
+  "pairs": 1460,
   "common_over_1e-9": [],
-  "n_other_instances": 162
+  "n_other_instances": 179
  },
- "seconds": 590.1515274047852
+ "production_12_6_5": {
+  "te_drill_flange": {
+   "volume": 1131938.6815012766,
+   "volume_12_6_4": 1131946.863,
+   "removed": 8.181498723337427,
+   "corner_ring_volume": 8.181230868723418,
+   "common_with_corner": 0.0
+  },
+  "te_iris_bevel": {
+   "volume": 613042.9335050227,
+   "volume_12_6_4": 613042.934,
+   "delta": -0.0004949773428961635
+  },
+  "te_pinion_drill_090": {
+   "volume": 67166.58182524821,
+   "bore_corner_common": 0.0,
+   "flat_corner_common": 0.0,
+   "bore_corner_ring": 4.891227912342508
+  },
+  "te_pinion_drill_210": {
+   "volume": 67166.58182524821,
+   "bore_corner_common": 0.0,
+   "flat_corner_common": 0.0,
+   "bore_corner_ring": 4.891227912342721
+  },
+  "te_pinion_drill_330": {
+   "volume": 67166.58182524818,
+   "bore_corner_common": 0.0,
+   "flat_corner_common": 0.0,
+   "bore_corner_ring": 4.891227912342295
+  },
+  "te_pinion_iris_090": {
+   "volume": 67166.50366572282,
+   "bore_corner_common": 0.0,
+   "flat_corner_common": 0.0,
+   "bore_corner_ring": 4.891227912342508
+  },
+  "te_pinion_iris_210": {
+   "volume": 67166.50366572283,
+   "bore_corner_common": 0.0,
+   "flat_corner_common": 0.0,
+   "bore_corner_ring": 4.891227912342536
+  },
+  "te_pinion_iris_330": {
+   "volume": 67166.50366572283,
+   "bore_corner_common": 0.0,
+   "flat_corner_common": 0.0,
+   "bore_corner_ring": 4.891227912342401
+  },
+  "ok": true
+ },
+ "seconds": 249.72317028045654
 }
