@@ -10,7 +10,7 @@ FP-3 object is a PartDesign::Body or an App::Link to one; a proxy part (PROXY_PA
 FP-4 a Body (or the linked Body) has at least one feature and a Tip                 (per instance)
 FP-5 volume within 0.1 % of the JSON volume_mm3                                      (per instance)
 FP-6 each bbox value within 0.1 % of the JSON extent on its axis plus 0.01 mm       (per instance)
-FP-7 isValid and solid count equals the JSON solids                                  (per instance)
+FP-7 isValid, solid count equals the JSON solids, every shell closed, one shell per solid, every solid volume positive (outward faces) (per instance)
 FP-8 the probe file is newer than every FCStd it reports                             (one test)
 FP-9 symmetric difference |STEP xor FCStd| / |STEP| <= 1e-5; centre of mass and bbox minimum within 1e-3 mm of the STEP instance (per instance)
 FP-10 feature direction: every Pad, Pocket, Hole has Reversed False, Midplane False, its changed solid on the nominal side of the sketch plane
@@ -169,6 +169,12 @@ def fp7(pid, iid, rec, probe):
         errs.append(f"part {pid}/{iid}: FP-7 shape not valid")
     if r.get("solids") != rec["solids"]:
         errs.append(f"part {pid}/{iid}: FP-7 solids {r.get('solids')} vs JSON {rec['solids']}")
+    if not r.get("closed"):
+        errs.append(f"part {pid}/{iid}: FP-7 open shell")
+    if r.get("shells") != r.get("solids"):
+        errs.append(f"part {pid}/{iid}: FP-7 shells {r.get('shells')} vs solids {r.get('solids')}")
+    if not r.get("solids_positive"):
+        errs.append(f"part {pid}/{iid}: FP-7 solid volume not positive (inward faces)")
     return errs
 
 
@@ -484,6 +490,22 @@ def test_control_known_bad_fires(row, name, fn, reason):
     errs = fn()
     assert errs, f"{row} did not fire on {name}"
     assert reason in errs[0], errs
+
+
+@H.label("invariant", 4)
+@pytest.mark.parametrize("key,bad,reason", [("closed", False, "open shell"), ("shells", 2, "shells 2 vs solids 1"), ("solids_positive", False, "inward faces")])
+def test_control_FP7_shell_and_orientation_fire(key, bad, reason):
+    good = {"valid": True, "solids": 1, "shells": 1, "closed": True, "solids_positive": True}
+    import sys
+    mod = sys.modules[__name__]
+    keep = mod.inst
+    try:
+        mod.inst = lambda pr, pid, iid: pr
+        assert fp7("p", "i", {"solids": 1}, good) == []
+        errs = fp7("p", "i", {"solids": 1}, dict(good, **{key: bad}))
+    finally:
+        mod.inst = keep
+    assert len(errs) == 1 and reason in errs[0], errs
 
 
 @H.label("invariant", 4)

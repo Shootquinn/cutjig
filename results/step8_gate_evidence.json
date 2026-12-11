@@ -313,7 +313,11 @@
   "repo_value": "0 failures; 31 built parts read",
   "repo_compare": "DIFFERS",
   "repo_note": "31 after the arm plate + post split added descent_post",
-  "status": "copied-from-log"
+  "status": "copied-from-log",
+  "status_8_75": "SUPERSEDED",
+  "current_value": "0 failures; 31 built parts read (re-run 2026-12-11)",
+  "current_file": "release/release_check.py run_all()",
+  "current_note": "30 to 31 built parts after the arm plate + post split added descent_post"
  },
  {
   "id": "R-03",
@@ -351,7 +355,11 @@
   "repo_value": "37 of 73 = 50.7 %; 37 of 96 = 38.5 %; types 10 of 24 = 41.7 %",
   "repo_compare": "DIFFERS",
   "repo_note": "arm plate + bolted post (DN 63 (l)) added 3 shop-made posts: 37 of 73 = 50.7 % in the repo; the gameplan row still quotes 52.9 %",
-  "status": "copied-from-log"
+  "status": "copied-from-log",
+  "status_8_75": "SUPERSEDED",
+  "current_value": "37 of 73 = 50.7 %; 37 of 96 = 38.5 %; part types 10 of 24 = 41.7 %",
+  "current_file": "release/bom.md line 56; release/release_check.py output",
+  "current_note": "3 shop-made posts added (DN 63 (l))"
  },
  {
   "id": "R-05",
@@ -388,7 +396,11 @@
   "repo_value": "110.40 h",
   "repo_compare": "DIFFERS",
   "repo_note": "superseded: the arm plate + post change cut 9.5 h (F87A)",
-  "status": "NOT FOUND"
+  "status": "NOT FOUND",
+  "status_8_75": "SUPERSEDED",
+  "current_value": "114.17 h",
+  "current_file": "release/basement_hours.md grand total",
+  "current_note": "arm plate + post split, later release revisions"
  },
  {
   "id": "R-07",
@@ -406,7 +418,11 @@
   "repo_value": "hands day 25; printer day 15",
   "repo_compare": "DIFFERS",
   "repo_note": "hands day 25 after the arm change; printer day 15 unchanged",
-  "status": "NOT FOUND"
+  "status": "NOT FOUND",
+  "status_8_75": "SUPERSEDED",
+  "current_value": "hands day 23, printer day 15",
+  "current_file": "release/basement_hours.md line 3",
+  "current_note": "hands day 28 to 25 to 23 as the hours fell; printer day 15 unchanged"
  },
  {
   "id": "R-08",
@@ -465,7 +481,11 @@
   "repo_value": "one-piece arm rows no longer in the table (plate only, 6.22 h for 3)",
   "repo_compare": "n/a",
   "repo_note": "pre-change figure; not reproducible from repo files",
-  "status": "NOT FOUND"
+  "status": "NOT FOUND",
+  "status_8_75": "UNVERIFIABLE",
+  "current_value": null,
+  "current_file": "release/basement_hours.md",
+  "current_note": "the one-piece arm design was retired in 8.7; its 6.5 h row no longer exists and no repo file holds it. Current arm: plate 20 only, 3 plates, mill 90 min each (rows 48, 68 to 70)"
  },
  {
   "id": "P-01",
@@ -546,7 +566,11 @@
   "repo_value": "297.1",
   "repo_compare": "DIFFERS",
   "repo_note": "superseded by 297.1 after t_joint bought (-17.0 h) and infill reliefs",
-  "status": "copied-from-log"
+  "status": "copied-from-log",
+  "status_8_75": "SUPERSEDED",
+  "current_value": "296.9 h",
+  "current_file": "results/step8_print_time.json total_machine_h",
+  "current_note": "297.1 after t_joint bought, then 296.9 at 8.75"
  },
  {
   "id": "P-05",
@@ -564,7 +588,11 @@
   "repo_value": "241.6",
   "repo_compare": "DIFFERS",
   "repo_note": "superseded",
-  "status": "NOT FOUND"
+  "status": "NOT FOUND",
+  "status_8_75": "SUPERSEDED",
+  "current_value": "242.0 h",
+  "current_file": "results/step8_print_time.json total_machine_h_one_collet_size",
+  "current_note": "one-collet-size figure moved with the print plan"
  },
  {
   "id": "T-01",
@@ -653,7 +681,11 @@
   "repo_value": "2.286",
   "repo_compare": "DIFFERS",
   "repo_note": "superseded by the 8.6.5 tall cleat block (2.286)",
-  "status": "NOT FOUND"
+  "status": "NOT FOUND",
+  "status_8_75": "SUPERSEDED",
+  "current_value": "2.312",
+  "current_file": "results/step8_ratings.json descent_cleat_joint.sf",
+  "current_note": "tall cleat block (8.6.5); 2.286 at 8.7, 2.312 at 8.75"
  },
  {
   "id": "T-05",
@@ -671,7 +703,11 @@
   "repo_value": "2.286",
   "repo_compare": "DIFFERS",
   "repo_note": "superseded by 2.286",
-  "status": "NOT FOUND"
+  "status": "NOT FOUND",
+  "status_8_75": "SUPERSEDED",
+  "current_value": "2.312",
+  "current_file": "results/step8_ratings.json descent_cleat_joint.sf",
+  "current_note": "intermediate value; same joint now 2.312"
  },
  {
   "id": "T-06",
@@ -728,7 +764,11 @@
   "repo_value": "2.049",
   "repo_compare": "DIFFERS",
   "repo_note": "8.6.4 reduced the saddle rib 12 to 10 and set M6 x 22: 2.049; DN 63 (f) text is the 8.6.1 close value",
-  "status": "NOT FOUND"
+  "status": "NOT FOUND",
+  "status_8_75": "SUPERSEDED",
+  "current_value": "2.072",
+  "current_file": "results/step8_ratings.json column_foot.sf",
+  "current_note": "8.6.4 saddle rib 12 to 10 and M6 x 22 (2.049), then 2.072 at 8.75"
  },
  {
   "id": "T-09",
@@ -746,7 +786,11 @@
   "repo_value": "3.239",
   "repo_compare": "DIFFERS",
   "repo_note": "3.239 after the 8.6.4 pipe length change",
-  "status": "NOT FOUND"
+  "status": "NOT FOUND",
+  "status_8_75": "SUPERSEDED",
+  "current_value": "3.239",
+  "current_file": "results/step8_ratings.json link_pvc_buckling.sf",
+  "current_note": "pipe length change at 8.6.4"
  },
  {
   "id": "B-01",
@@ -784,7 +828,11 @@
   "repo_value": "PROBE_OK, 266 instances, freecad 1.1.4",
   "repo_compare": "DIFFERS",
   "repo_note": "file is the 8.7 rerun (mtime 2026-12-09 14:20) after descent_post added instances",
-  "status": "copied-from-log"
+  "status": "copied-from-log",
+  "status_8_75": "SUPERSEDED",
+  "current_value": "PROBE_OK, 271 instances",
+  "current_file": "results/probes/step8_parts.json",
+  "current_note": "descent_post added instances (266 at 8.7), 271 at 8.75"
  },
  {
   "id": "B-03",
@@ -802,7 +850,11 @@
   "repo_value": "PROBE_OK, 266 instances",
   "repo_compare": "DIFFERS",
   "repo_note": "superseded",
-  "status": "NOT FOUND"
+  "status": "NOT FOUND",
+  "status_8_75": "SUPERSEDED",
+  "current_value": "PROBE_OK, 271 instances",
+  "current_file": "results/probes/step8_parts.json",
+  "current_note": "patched probe copy superseded by the 8.7 and 8.75 reruns"
  },
  {
   "id": "B-04",
@@ -821,7 +873,11 @@
   "repo_value": "PROBE_OK, 266 instances",
   "repo_compare": "DIFFERS",
   "repo_note": "superseded",
-  "status": "copied-from-log"
+  "status": "copied-from-log",
+  "status_8_75": "SUPERSEDED",
+  "current_value": "PROBE_OK, 271 instances",
+  "current_file": "results/probes/step8_parts.json",
+  "current_note": "superseded by later reruns"
  },
  {
   "id": "B-05",
@@ -840,7 +896,11 @@
   "repo_value": "SWEEP_OK, 165 pairs",
   "repo_compare": "DIFFERS",
   "repo_note": "file is the 8.7 rerun (mtime 14:08): 165 pairs = 138 + 27 post and head_post pairs",
-  "status": "copied-from-log"
+  "status": "copied-from-log",
+  "status_8_75": "SUPERSEDED",
+  "current_value": "SWEEP_OK, 595 pairs",
+  "current_file": "results/probes/step8_sweep.json",
+  "current_note": "138 pairs at 8.6.6, 165 at 8.7, 595 at 8.75 (Quinn ids and bridge, added and head pairs)"
  },
  {
   "id": "B-06",
@@ -903,7 +963,11 @@
   "repo_value": "descent_pad_a|top_bracket_a (10.109, -500.0); descent_arm_a|top_bracket_a (34.711, -500.0); descent_post_a|top_bracket_a (10.109, -500.0)",
   "repo_compare": "DIFFERS",
   "repo_note": "pad 10.109 agrees; the 10.109 of the old fused arm+post moved to descent_post (arm now 34.711), F87A table",
-  "status": "copied-from-log"
+  "status": "copied-from-log",
+  "status_8_75": "SUPERSEDED",
+  "current_value": "descent_pad|top_bracket 10.109 at dz -500 (a to c); descent_arm|top_bracket 34.711 at dz -500",
+  "current_file": "results/probes/step8_sweep.json",
+  "current_note": "pad value agrees; the 10.109 of the old fused arm + post is now the pad pair; the arm plate alone clears at 34.711"
  },
  {
   "id": "B-09",
@@ -1001,7 +1065,11 @@
   "repo_value": "DECLARED 138, ASSUMED 397, VERIFIED 39, DERIVED 206, total 780",
   "repo_compare": "DIFFERS",
   "repo_note": "report_assumptions.md was regenerated after later params edits",
-  "status": "NOT FOUND"
+  "status": "NOT FOUND",
+  "status_8_75": "SUPERSEDED",
+  "current_value": "DECLARED 142, ASSUMED 399, VERIFIED 39, DERIVED 210, total 790",
+  "current_file": "report_assumptions.md line 3",
+  "current_note": "regenerated after later params edits"
  },
  {
   "id": "N-01",
@@ -1094,7 +1162,11 @@
   "repo_value": "beam model computed in the report; no results file carries it",
   "repo_compare": "n/a",
   "repo_note": "",
-  "status": "NOT FOUND"
+  "status": "NOT FOUND",
+  "status_8_75": "UNVERIFIABLE",
+  "current_value": null,
+  "current_file": "(none)",
+  "current_note": "50.3 N/mm came from a beam model run in the 8.6.4 report; no results file or test stores it and the model script is not in the repo"
  },
  {
   "id": "N-06",
@@ -1113,7 +1185,11 @@
   "repo_value": "no t_joint group in the plan (groups: bottom_bracket, collet, foot_saddle, holder, link_socket, stand_receiver, tie_seg, top_bracket, tower, wingnut)",
   "repo_compare": "n/a",
   "repo_note": "removal is visible; the 17.0 h figure is not recomputable from the file",
-  "status": "NOT FOUND"
+  "status": "NOT FOUND",
+  "status_8_75": "UNVERIFIABLE",
+  "current_value": null,
+  "current_file": "results/step8_print_time.json; release/bom.md line 47",
+  "current_note": "the t_joint is bought (BOM row 47, no t_joint group in the print plan); the 17.0 h figure needs the removed group's volume and is not recomputable from repo files"
  },
  {
   "id": "N-07",
@@ -1149,7 +1225,11 @@
   "repo_value": "bbox [493.798, 492.0, 12.0] (three lobes)",
   "repo_compare": "DIFFERS",
   "repo_note": "thickness 12.0 agrees; the outline spans 493.8 x 492.0 because of the three lobes",
-  "status": "NOT FOUND"
+  "status": "NOT FOUND",
+  "status_8_75": "FOUND",
+  "current_value": "plate 12, base r 230 (OD 460), bore D260, lobes to r 262; bbox thickness 12.0, spans 493.8 x 492.0",
+  "current_file": "parts_cache/step8/drill_ring.json features and instances bbox",
+  "current_note": "OD 460 x 12 and bore D260 read in the part record"
  },
  {
   "id": "N-09",
@@ -1203,7 +1283,11 @@
   "repo_value": "a commit id; git not run (brief)",
   "repo_compare": "n/a",
   "repo_note": "",
-  "status": "NOT FOUND"
+  "status": "NOT FOUND",
+  "status_8_75": "UNVERIFIABLE",
+  "current_value": null,
+  "current_file": "(none)",
+  "current_note": "commit id; the repo files hold no git object and git is not run in this pass"
  },
  {
   "id": "X-02",
@@ -1222,7 +1306,11 @@
   "repo_value": "a commit id; git not run (brief)",
   "repo_compare": "n/a",
   "repo_note": "",
-  "status": "NOT FOUND"
+  "status": "NOT FOUND",
+  "status_8_75": "UNVERIFIABLE",
+  "current_value": null,
+  "current_file": "(none)",
+  "current_note": "commit id; the repo files hold no git object and git is not run in this pass"
  },
  {
   "id": "X-03",
@@ -1240,7 +1328,11 @@
   "repo_value": "mutation drivers are in D:/.../open4/s87 (mut.py, mut2.py) with 25+ copies; no output log kept",
   "repo_compare": "n/a",
   "repo_note": "the 3 holes reappear as the red run S-05",
-  "status": "NOT FOUND"
+  "status": "NOT FOUND",
+  "status_8_75": "UNVERIFIABLE",
+  "current_value": null,
+  "current_file": "release/release_check.py, tests/test_release_check.py",
+  "current_note": "mutation drivers and their output stayed in D: scratch (open4/s87); no repo file records the 21 red rows and 3 holes"
  },
  {
   "id": "Z-01",
@@ -1259,7 +1351,11 @@
   "repo_compare": "n/a",
   "repo_note": "",
   "status": "NOT FOUND",
-  "control": true
+  "control": true,
+  "status_8_75": "UNVERIFIABLE",
+  "current_value": null,
+  "current_file": "(none)",
+  "current_note": "planted false control; no suite of 469 exists, correct result is not found"
  },
  {
   "id": "Z-02",
@@ -1278,7 +1374,11 @@
   "repo_compare": "DIFFERS",
   "repo_note": "",
   "status": "NOT FOUND",
-  "control": true
+  "control": true,
+  "status_8_75": "UNVERIFIABLE",
+  "current_value": "lowest rated SF 1.984 (stand_bolt_tipping, named exception); column foot 2.072",
+  "current_file": "results/step8_ratings.json",
+  "current_note": "planted false control; the value 2.149 matches no row"
  },
  {
   "id": "Z-03",
@@ -1297,7 +1397,11 @@
   "repo_compare": "DIFFERS",
   "repo_note": "",
   "status": "NOT FOUND",
-  "control": true
+  "control": true,
+  "status_8_75": "UNVERIFIABLE",
+  "current_value": "296.9 h",
+  "current_file": "results/step8_print_time.json total_machine_h",
+  "current_note": "planted false control; 298.1 h matches no file"
  },
  {
   "id": "Z-04",
@@ -1316,7 +1420,11 @@
   "repo_compare": "DIFFERS",
   "repo_note": "",
   "status": "NOT FOUND",
-  "control": true
+  "control": true,
+  "status_8_75": "UNVERIFIABLE",
+  "current_value": "271",
+  "current_file": "results/probes/step8_parts.json",
+  "current_note": "planted false control; 258 matches no file"
  },
  {
   "id": "Z-05",
@@ -1335,6 +1443,201 @@
   "repo_compare": "DIFFERS",
   "repo_note": "",
   "status": "NOT FOUND",
-  "control": true
+  "control": true,
+  "status_8_75": "UNVERIFIABLE",
+  "current_value": "least swept gap 10.0 (6.0 for the named-exception bolt-head pairs, DN 63 (n))",
+  "current_file": "results/probes/step8_sweep.json",
+  "current_note": "planted false control; 9.0 matches no pair"
+ },
+ {
+  "id": "C-01",
+  "claim": "8.75 assembly: 271 App::Link objects",
+  "claimed_in": [
+   "Step 8.75 close (w19 evidence pass, 2026-12-11)"
+  ],
+  "claimed_value": "271",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "repo_artifact": "output/step8/jig_assembly.FCStd; results/step8_assembly_ledger.json",
+  "repo_value": "271 App::Link objects in Document.xml; 271 ledger instances",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "evidenced-in-repo",
+  "status_8_75": "FOUND",
+  "current_value": "271 App::Link objects in Document.xml; 271 ledger instances",
+  "current_file": "output/step8/jig_assembly.FCStd; results/step8_assembly_ledger.json",
+  "current_note": "read 2026-12-11"
+ },
+ {
+  "id": "C-02",
+  "claim": "8.75: 34 part designs as FCStd",
+  "claimed_in": [
+   "Step 8.75 close (w19 evidence pass, 2026-12-11)"
+  ],
+  "claimed_value": "34",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "repo_artifact": "parts_cache/step8/*.FCStd",
+  "repo_value": "34 files",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "evidenced-in-repo",
+  "status_8_75": "FOUND",
+  "current_value": "34 files",
+  "current_file": "parts_cache/step8/*.FCStd",
+  "current_note": "read 2026-12-11"
+ },
+ {
+  "id": "C-03",
+  "claim": "8.75: printer 296.9 h of 300",
+  "claimed_in": [
+   "Step 8.75 close (w19 evidence pass, 2026-12-11)"
+  ],
+  "claimed_value": "296.9 h",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "repo_artifact": "results/step8_print_time.json",
+  "repo_value": "total_machine_h 296.9",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "evidenced-in-repo",
+  "status_8_75": "FOUND",
+  "current_value": "total_machine_h 296.9",
+  "current_file": "results/step8_print_time.json",
+  "current_note": "read 2026-12-11"
+ },
+ {
+  "id": "C-04",
+  "claim": "8.75: Sean's hands 114.2 h",
+  "claimed_in": [
+   "Step 8.75 close (w19 evidence pass, 2026-12-11)"
+  ],
+  "claimed_value": "114.2 h",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "repo_artifact": "release/basement_hours.md",
+  "repo_value": "grand total 114.17 h (114.2 rounded); hands day 23, printer day 15",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "evidenced-in-repo",
+  "status_8_75": "FOUND",
+  "current_value": "grand total 114.17 h (114.2 rounded); hands day 23, printer day 15",
+  "current_file": "release/basement_hours.md",
+  "current_note": "read 2026-12-11"
+ },
+ {
+  "id": "C-05",
+  "claim": "8.75: test plan 154 rows",
+  "claimed_in": [
+   "Step 8.75 close (w19 evidence pass, 2026-12-11)"
+  ],
+  "claimed_value": "154",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "repo_artifact": "research/sean/jig_test_plan.md via tests/plan_lint.py",
+  "repo_value": "plan_lint: rows 154 problems 0",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "evidenced-in-repo",
+  "status_8_75": "FOUND",
+  "current_value": "plan_lint: rows 154 problems 0",
+  "current_file": "research/sean/jig_test_plan.md via tests/plan_lint.py",
+  "current_note": "read 2026-12-11"
+ },
+ {
+  "id": "C-06",
+  "claim": "8.75: release_check 0 failures",
+  "claimed_in": [
+   "Step 8.75 close (w19 evidence pass, 2026-12-11)"
+  ],
+  "claimed_value": "0 failures",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "repo_artifact": "release/release_check.py run_all()",
+  "repo_value": "0 failures in 0 of 7 families; 31 built parts read",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "evidenced-in-repo",
+  "status_8_75": "FOUND",
+  "current_value": "0 failures in 0 of 7 families; 31 built parts read",
+  "current_file": "release/release_check.py run_all()",
+  "current_note": "read 2026-12-11"
+ },
+ {
+  "id": "C-07",
+  "claim": "8.75: 104 roll-in T-nuts",
+  "claimed_in": [
+   "Step 8.75 close (w19 evidence pass, 2026-12-11)"
+  ],
+  "claimed_value": "104",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "repo_artifact": "release/bom.md lines 77 and 135",
+  "repo_value": "104 (36 saddle + 42 plywood + 4 stand + 16 corner bracket + 6 tower skirt)",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "evidenced-in-repo",
+  "status_8_75": "FOUND",
+  "current_value": "104 (36 saddle + 42 plywood + 4 stand + 16 corner bracket + 6 tower skirt)",
+  "current_file": "release/bom.md lines 77 and 135",
+  "current_note": "read 2026-12-11"
+ },
+ {
+  "id": "C-08",
+  "claim": "8.75: stand bolt tipping SF 1.984",
+  "claimed_in": [
+   "Step 8.75 close (w19 evidence pass, 2026-12-11)"
+  ],
+  "claimed_value": "1.984",
+  "log_path_on_D": "NOT FOUND ON D:",
+  "log_mtime": null,
+  "log_sha256": null,
+  "lines": [],
+  "repo_artifact": "results/step8_ratings.json stand_bolt_tipping",
+  "repo_value": "sf 1.984 (load 1030.5 N, capacity 2045.0 N); named exception under rating.sf_min 2.0",
+  "repo_compare": "AGREES",
+  "repo_note": "",
+  "status": "evidenced-in-repo",
+  "status_8_75": "FOUND",
+  "current_value": "sf 1.984 (load 1030.5 N, capacity 2045.0 N); named exception under rating.sf_min 2.0",
+  "current_file": "results/step8_ratings.json stand_bolt_tipping",
+  "current_note": "read 2026-12-11"
+ },
+ {
+  "id": "C-09",
+  "claim": "8.75 gate run: 5183 passed in 354.43s (2026-12-11)",
+  "claimed_in": [
+   "Step 8.75 close (w19 evidence pass, 2026-12-11)"
+  ],
+  "claimed_value": "5183 passed in 354.43s",
+  "log_path_on_D": "D:/Unleashed Robotics/_scratch/cutjig/tmp/gate_merged.txt",
+  "log_mtime": "2026-12-11 00:56",
+  "log_sha256": "6611456ceab62f5d2361fe2a7b7213098280e81b856b41c166b3bf7669d105bc",
+  "lines": [
+   "5183 passed in 354.43s (0:05:54)"
+  ],
+  "repo_artifact": "(none)",
+  "repo_value": "no pytest result is stored in the repo; the log stays on D:",
+  "repo_compare": "n/a",
+  "repo_note": "log last line copied; sha256 of the whole file",
+  "status": "copied-from-log",
+  "status_8_75": "FOUND",
+  "current_value": "5183 passed in 354.43s (0:05:54)",
+  "current_file": "D:/Unleashed Robotics/_scratch/cutjig/tmp/gate_merged.txt",
+  "current_note": "log on D: only"
  }
 ]

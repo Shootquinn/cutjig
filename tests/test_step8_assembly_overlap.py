@@ -107,6 +107,29 @@ def test_AO4_probe_not_older_than_the_assembly():
     _fail(stale_errors())
 
 
+def pad_overlap_errors(v, lo, hi):
+    """Wing nut pad: the washer|wingnut common volume lies in [nut.pad_overlap_min, nut.pad_overlap_max] (class P, params nut.retention)."""
+    if v is None:
+        return ["washer|wingnut overlap not measured"]
+    return [] if lo <= v <= hi else [f"washer|wingnut overlap {v} mm3 outside nut.pad_overlap_min {lo} to nut.pad_overlap_max {hi}"]
+
+
+@pytest.mark.xfail(strict=True, reason="wing nut pad, Sean gate 8.75")
+@H.label("discriminator", 8)
+def test_AO5_wingnut_pad_overlap_within_params_min_and_max():
+    nut = common.load_params()["nut"]
+    v = next((p["overlap_mm3"] for p in load()["pairs"] if key(p["a"], p["b"]) == ("washer", "wingnut")), None)
+    _fail(pad_overlap_errors(v, nut["pad_overlap_min"]["value"], nut["pad_overlap_max"]["value"]))
+
+
+@pytest.mark.invariant
+@pytest.mark.green_at_4
+def test_control_AO5_pad_overlap_predicate_zero_and_known_bad():
+    assert not pad_overlap_errors(2.40, 2.0, 2.45)
+    assert pad_overlap_errors(1.327, 2.0, 2.45)
+    assert pad_overlap_errors(2.5, 2.0, 2.45) and pad_overlap_errors(None, 2.0, 2.45)
+
+
 # ---------------------------------------------------------------- controls
 def _moved_links():
     d = load()

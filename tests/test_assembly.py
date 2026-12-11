@@ -187,6 +187,8 @@ def test_A1_control_holder_nut_catch_predicate_fires_on_a_small_collar():
     assert holder_nut_catch_errors(*r80) != []
     short = (82.6, hole, math.pi * (82.6 ** 2 - hole ** 2), top + play, top, play, need)   # reaches the hole, overlap 0.1 against 8.16
     assert holder_nut_catch_errors(*short) != []
+    r90 = (90.0, hole, math.pi * (90.0 ** 2 - hole ** 2), top + play, top, play, need)     # overlap 7.50 against 8.16
+    assert holder_nut_catch_errors(*r90) != []
     assert holder_nut_catch_errors(*(good[:3] + (top + 2.0, top, play, need))) != []       # gap 2.0 against lift_play 0.75
     assert holder_nut_catch_errors(90.6588, hole, 1000.0, top + play, top, play, need) != []  # area not the annulus
     assert holder_nut_catch_errors(None, hole, 0.0, top + play, top, play, need)[0].startswith("ABSENT")
