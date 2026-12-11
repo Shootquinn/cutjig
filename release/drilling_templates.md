@@ -25,6 +25,10 @@ Column holes are drilled through the clamped cleat block and seat leg, which ser
 | top_guide | 3 | bottom face (z 1902.55), inboard edge (s 180), centreline t 0 | Mill the block to 101 x 50.8 x 47.2, bore T3 to T5 from one side in one setup, drill T2 on the drill press, tap T1. | hole table | top guide |
 | roller_carrier | 3 | bottom face (z 1002.39), inboard edge (s 82), centreline t 0 | Drill D14.5 and ream D15 H7 on the drill press, drill and tap Q1. | hole table | roller carrier |
 | jackscrew | 3 | bar length 841.72 between the end faces | Cut the 1000 bar to 841.72, centre drill, and turn both ends between centres, steadying the long bar. The Tr14 thread is bought as supplied; leave it alone. | turned dimensions | lead screw |
+| cleat_strip | 3 | S235 flat 25 x 3 sawn to 110; end face, centreline | Saw 110 from the 25 x 3 bar, scribe the centreline and the four positions, drill D9 on the drill press, deburr. The strip goes on the far flank under the four cleat nuts. | hole table | cleat_strip |
+| seat_strip | 3 | S235 flat 25 x 3 sawn to 90; end face, centreline | Saw 90 from the 25 x 3 bar, drill both D9 holes on the drill press, deburr. The strip goes on the far flank under the two seat clamp heads. | hole table | seat_strip |
+| ring_top_strip | 3 | S235 flat 25 x 3 sawn to 110; one end face, centreline | Saw 110 from the 25 x 3 bar, drill four D5.5 on the drill press on the foot pattern, deburr. The strip lies on the top of the drill ring under the four M5 heads of one top bracket. | hole table | ring_top_strip |
+| washer_plate | 6 | S235 flat 40 x 3 sawn to 40; plate centre | Saw 40 from the 40 x 3 bar, scribe the centre and the 26 x 26 pattern, drill four D4.5 on the drill press, deburr. The plate sits in the bracket flange pocket under the four M4 heads of one rail block. | hole table | washer_plate |
 | washer | 1 | centre of the sheet | Cut OD and bore with a circle cutter or knife on a paper template ring (OD 172.1, bore as listed). | dimensions | PTFE washer |
 | drill_ring | 1 | bore centre; column c azimuth 270 deg is the -y direction of the template; r and angle from the bore centre | Glue the 1:1 template (tiled) to the 12 plate. Centre-punch every hole, drill on the drill press, then jigsaw the outline and the D260 bore (drill a pilot hole inside the line), file to the line, deburr. | release/templates/drill_ring_template.png | drill ring |
 | stabilizer_ring | 1 | bore centre; column c azimuth 270 deg is the -y direction of the template | Glue the 1:1 template to the 20 plate. Punch and drill every hole, jigsaw the OD 330 and the chevron opening, file to the line, deburr. | release/templates/stabilizer_ring_template.png | stabilizer ring |
@@ -60,7 +64,7 @@ Column holes are drilled through the clamped cleat block and seat leg, which ser
 | descent_pad | D2 | on the long centreline, 10 from the centre toward the other end | 6.6 | clearance M6, counterbore D11 x 6.5 | through 12 |
 | descent_pad | D3 | counterbore for D1 and D2, from the contact face's opposite side | 11 | counterbore D11 x 6.5 | blind 6.5 |
 | loadcell_seat | L1 | leg, s 23.0 from the inboard edge, z 15.0 from the bottom, along t | 6.8 | tap M8 x 1.25 (tap drill) | through the 20 leg |
-| loadcell_seat | L2 | leg, s 23.0, z 75.0 from the bottom, along t | 6.8 | tap M8 x 1.25 (tap drill) | through the 20 leg |
+| loadcell_seat | L2 | leg, s 23.0, z 75.0 from the bottom, along t | 6.8 | tap M8 x 1.25 (tap drill) | blind 21 (the 20 leg plus 1.0; Design Note 63 (s)) |
 | loadcell_seat | L3 | shelf, s 7.0 from the inboard edge, 58 out from the column face, vertical | 6.6 | clearance M6 (cell bolt) | through 20 |
 | loadcell_seat | L4 | shelf, s 20.0 from the inboard edge, 58 out from the column face, vertical | 6.6 | clearance M6 (cell bolt) | through 20 |
 | loadcell_carrier | C1 | wall, s 7.5 from the inboard edge, z 30 from the bottom, along t | 4.5 | clearance M4 | through 12 |
@@ -85,6 +89,20 @@ Column holes are drilled through the clamped cleat block and seat leg, which ser
 | roller_carrier | Q2 | stud bore, s 10.2 from the inboard edge, t 0 | 15 | ream H7 (KRE32 collar), chamfer 0.5 x 45 max | through 11 |
 | jackscrew | J1 | each end: D8 x 11 end | 8 | turned | end |
 | jackscrew | J2 | each end: D10 journal x 30 | 10 | turned | end |
+| cleat_strip | CS1 | on the centreline of the 25 width, 10 from one end (100 from the other) | 9 | clearance M8 (cleat nut line) | through 3 |
+| cleat_strip | CS2 | on the centreline of the 25 width, 50 from one end (60 from the other) | 9 | clearance M8 (cleat nut line) | through 3 |
+| cleat_strip | CS3 | on the centreline of the 25 width, 80 from one end (30 from the other) | 9 | clearance M8 (cleat nut line) | through 3 |
+| cleat_strip | CS4 | on the centreline of the 25 width, 100 from one end (10 from the other) | 9 | clearance M8 (cleat nut line) | through 3 |
+| seat_strip | SS1 | on the centreline of the 25 width, 15 from one end (75 from the other; the pair is centred, pitch 60) | 9 | clearance M8 (seat clamp) | through 3 |
+| seat_strip | SS2 | on the centreline of the 25 width, 75 from one end (15 from the other; the pair is centred, pitch 60) | 9 | clearance M8 (seat clamp) | through 3 |
+| ring_top_strip | RS1 | 7.65 from one end along the 110 length, 4.50 from one edge across the 25 width (top bracket foot pattern: pitch 94.7 along the strip, 16 across) | 5.5 | clearance M5 (top bracket feet, from the ring top) | through 3 |
+| ring_top_strip | RS2 | 102.35 from one end along the 110 length, 4.50 from one edge across the 25 width (top bracket foot pattern: pitch 94.7 along the strip, 16 across) | 5.5 | clearance M5 (top bracket feet, from the ring top) | through 3 |
+| ring_top_strip | RS3 | 7.65 from one end along the 110 length, 20.50 from one edge across the 25 width (top bracket foot pattern: pitch 94.7 along the strip, 16 across) | 5.5 | clearance M5 (top bracket feet, from the ring top) | through 3 |
+| ring_top_strip | RS4 | 102.35 from one end along the 110 length, 20.50 from one edge across the 25 width (top bracket foot pattern: pitch 94.7 along the strip, 16 across) | 5.5 | clearance M5 (top bracket feet, from the ring top) | through 3 |
+| washer_plate | WP1 | x -13, y -13 from the plate centre (4 holes on 26 x 26, the rail block pattern) | 4.5 | clearance M4 | through 3 |
+| washer_plate | WP2 | x +13, y -13 from the plate centre (4 holes on 26 x 26, the rail block pattern) | 4.5 | clearance M4 | through 3 |
+| washer_plate | WP3 | x -13, y +13 from the plate centre (4 holes on 26 x 26, the rail block pattern) | 4.5 | clearance M4 | through 3 |
+| washer_plate | WP4 | x +13, y +13 from the plate centre (4 holes on 26 x 26, the rail block pattern) | 4.5 | clearance M4 | through 3 |
 | washer | W1 | centre, 1.30 thick | 165.718 | cut | through |
 | drill_ring | R1 | x 193.99, y 93.00 (r 215.13, 25.61 deg) | 3.3 | tap M4 (nut shoulder screw) | through |
 | drill_ring | R2 | x 161.08, y 93.00 (r 186.00, 30.00 deg) | 3.3 | tap M4 (nut shoulder screw) | through |
@@ -135,12 +153,12 @@ Column holes are drilled through the clamped cleat block and seat leg, which ser
 | drill_ring | R47 | x -177.54, y 102.50 (r 205.00, 150.00 deg) | 29 | clearance (jack screw pass) | through |
 | drill_ring | R48 | x -0.00, y -205.00 (r 205.00, 270.00 deg) | 29 | clearance (jack screw pass) | through |
 | drill_ring | R49 | x 0.00, y 0.00 (r 0.00, 0.00 deg) | 260 | bore, jigsaw | through |
-| stabilizer_ring | S1 | x 101.57, y 32.08 (r 106.51, 17.53 deg) | 5 | tap M6 (tap drill, roller carrier) | through |
-| stabilizer_ring | S2 | x 78.57, y 71.92 (r 106.51, 42.47 deg) | 5 | tap M6 (tap drill, roller carrier) | through |
-| stabilizer_ring | S3 | x -78.57, y 71.92 (r 106.51, 137.53 deg) | 5 | tap M6 (tap drill, roller carrier) | through |
-| stabilizer_ring | S4 | x -101.57, y 32.08 (r 106.51, 162.47 deg) | 5 | tap M6 (tap drill, roller carrier) | through |
-| stabilizer_ring | S5 | x -23.00, y -104.00 (r 106.51, 257.53 deg) | 5 | tap M6 (tap drill, roller carrier) | through |
-| stabilizer_ring | S6 | x 23.00, y -104.00 (r 106.51, 282.47 deg) | 5 | tap M6 (tap drill, roller carrier) | through |
+| stabilizer_ring | S1 | x 101.57, y 32.08 (r 106.51, 17.53 deg) | 5 | ream D5 H7 (drill 4.8 first), ISO 7379 shoulder screw to the roller carrier | through |
+| stabilizer_ring | S2 | x 78.57, y 71.92 (r 106.51, 42.47 deg) | 5 | ream D5 H7 (drill 4.8 first), ISO 7379 shoulder screw to the roller carrier | through |
+| stabilizer_ring | S3 | x -78.57, y 71.92 (r 106.51, 137.53 deg) | 5 | ream D5 H7 (drill 4.8 first), ISO 7379 shoulder screw to the roller carrier | through |
+| stabilizer_ring | S4 | x -101.57, y 32.08 (r 106.51, 162.47 deg) | 5 | ream D5 H7 (drill 4.8 first), ISO 7379 shoulder screw to the roller carrier | through |
+| stabilizer_ring | S5 | x -23.00, y -104.00 (r 106.51, 257.53 deg) | 5 | ream D5 H7 (drill 4.8 first), ISO 7379 shoulder screw to the roller carrier | through |
+| stabilizer_ring | S6 | x 23.00, y -104.00 (r 106.51, 282.47 deg) | 5 | ream D5 H7 (drill 4.8 first), ISO 7379 shoulder screw to the roller carrier | through |
 | stabilizer_ring | S7 | x 107.07, y 104.54 (r 149.65, 44.31 deg) | 5.5 | clearance M5 (bottom bracket) | through |
 | stabilizer_ring | S8 | x 98.41, y 99.54 (r 139.98, 45.33 deg) | 5.5 | clearance M5 (bottom bracket) | through |
 | stabilizer_ring | S9 | x 89.75, y 94.54 (r 130.36, 46.49 deg) | 5.5 | clearance M5 (bottom bracket) | through |

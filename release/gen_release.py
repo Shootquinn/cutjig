@@ -42,6 +42,13 @@ VREF_V = 0.75
 SUPPLY_V = 24
 SUPPLY_A = round(N_DRIVERS * L_("liftmotor.rated_current"), 1)  # 3 x 2.0 A
 DATUM_A = L_("jig.datum_a_above_floor")
+# Design Note 63 (v) 1 (Sean 2026-12-10): wood blocks under the stabilizer ring annulus; height DECLARED, minimum DERIVED from the capture-end pose.
+WOOD_W, WOOD_H, WOOD_AZ = 60, 470, (210, 250, 330)
+PLY_T = L_("base.plywood")[2]
+WOOD_TOP = round(PLY_T + WOOD_H)                                # stabilizer ring underside above the floor with the ring group on the blocks, mm
+WOOD_MIN = 482.4                                                # stabilizer ring underside at the capture end (MEASURED, step8.75 Designer probe), mm
+# Design Note 63 (v) 2: electrics board on the plywood beside the cell box; free area from the model (cell box x 130 to 210, y -300 to -260).
+BOARD_X, BOARD_Y = (225, 440), (-330, -250)
 
 
 def zmin(stem):
@@ -91,7 +98,7 @@ ORIENT = {
     "wingnut": "skirt bottom on the bed",
     "tower": "upright on its base flange, axis along printer Z; guide cap flat",
     "tie_segment": "flat on the bed, 12 thick along Z",
-    "link_socket": "rotated back by the position azimuth (footprint square to the bed), pipe bores along printer Z",
+    "link_socket": "rotated back by the position azimuth (footprint square to the bed), insert face (the face with the four D6.4 bores) on the bed, pipe bores opening upward along printer Z",
     "top_bracket": "flange face on the bed, the column radial direction along printer Z (turned about Z by minus the column azimuth, then +90 deg about Y)",
     "bottom_bracket": "flange face on the bed, the column radial direction along printer Z (turned about Z by minus the column azimuth, then +90 deg about Y); arm and web in the layer plane",
 }
@@ -133,6 +140,9 @@ QUEUE = [
     ("collet x6 (90, 92.5, 95, 97.5, 102.5, 105 mm) on demand", "collet6", collet_each * 6, "printed only when a core of that size is on the bench"),
 ]
 
+QUEUE_JOBS = [3, 3, 5, 6, 2, 1, 1, 1, 1, 6]      # print jobs per QUEUE row (3 saddles, 3 towers, 5 arc plates, 6 brackets, 2 socket plates, stand, holder, wingnut, 1 collet, 6 collets)
+assert len(QUEUE_JOBS) == len(QUEUE)
+
 PLAIN_JOB = {
     "foot_saddle x3": "3 foot saddles", "tower x3": "3 towers", "tie_segment x9": "9 tie arcs",
     "top_bracket x3, bottom_bracket x3": "3 top brackets and 3 bottom brackets", "link_socket x6": "6 link sockets",
@@ -158,15 +168,16 @@ def print_list_md():
           "Part is the model file name.\n\n")
     s += "## Printed parts\n\n" + table(["Part", "Qty", "Orientation", "Bbox x", "Bbox y", "Bbox z", "Mass kg each", "Hours each", "Hours total", "Real hours (record)", "Plain name"],
                                          [r + [NAME[r[0]]] for r in PRINT_ROWS])
-    s += (f"\nPrinting one collet size takes {H_ONE} h. "
+    s += (f"\nThe build with one collet size prints in {H_ONE} h (one collet is {collet_each:.1f} h). "
           f"Filament use is about {FIL_KG:.1f} kg (extruded, support and brim volume at 1.25 g/cm3).\n")
     s += f"\n## Print order\n\nRun a slicer pass on the foot saddle, tower and collet before the first print, so the supports and hours are real. Record the real hours in the right column and compare the running total with {PRINT_TOTAL}. Print one collet size first and the other six on demand.\n\n"
     cum, rows = 0.0, []
-    rows.append(["0", "Slicer pass: foot saddle, tower, collet (no print)", 0, 0, "", "set the real hours per part here"])
-    for k, (job, _, h, note) in enumerate(QUEUE, 1):
+    rows.append(["0", "Slicer pass: foot saddle, tower, collet (no print)", 0, 0, 0, "", "set the real hours per part here"])
+    for k, ((job, _, h, note), nj) in enumerate(zip(QUEUE, QUEUE_JOBS), 1):
         cum += h
-        rows.append([k, PLAIN_JOB[job], f1(h), f1(cum), "", note])
-    s += table(["Order", "Job", "Planned h", "Cumulative h", "Real h (record)", "Note"], rows)
+        rows.append([k, PLAIN_JOB[job], nj, f1(h), f1(cum), "", note])
+    s += table(["Order", "Job", "Jobs", "Planned h", "Cumulative h", "Real h (record)", "Note"], rows)
+    s += f"{chr(10)}Jobs is the number of print runs in the row ({sum(QUEUE_JOBS)} in all, each costing 20 min of set-up and removal in basement_hours.md).{chr(10)}"
     pr_, made_, pcs_ = share_counts()
     s += (f"\n## Printed share\n\nPrinted share by part count: {pr_} of {made_} shop-made pieces = {100 * pr_ / made_:.1f} % printed; "
           f"{pr_} of {pcs_} all pieces = {100 * pr_ / pcs_:.1f} % (the whole 30-6060 pieces and bought parts count in the second figure only).\n")
@@ -300,11 +311,11 @@ FASTENERS = [
     ("M6 x 30 socket head cap screw 8.8", "ISO 4762", 6, "arm post to arm plate, 2 per post from under the plate into the post bottom taps (10 engaged in the 14 deep tap)", f"{count_inst('head_post')} screw heads counted in the model"),
     ("M6 x 55 socket head cap screw", "ISO 4762", 12, "top guide cap to tower inserts, 4 per column", "set by the tower design"),
     ("M6 x 25 socket head cap screw", "ISO 4762", N["tower_skirt"], "tower skirt to roll-in T-nuts, 2 per tower", "set by the tower design"),
-    ("M6 x 22 socket head cap screw", "ISO 4762", N["saddle"] + N["stand"], f"foot saddles {N['saddle']}, stand flange {N['stand']}", "12 per saddle and 8 for the stand receiver, set by the base design"),
+    ("M6 x 22 socket head cap screw", "ISO 4762", N["saddle"] + N["stand"], f"foot saddles {N['saddle']}, stand flange {N['stand']}", f"{N['saddle'] // N['saddles']} per saddle and {N['stand']} for the stand receiver, set by the base design"),
     ("M6 x 25 socket head cap screw", "ISO 4762", N["plywood"], "plywood to bottom-slot T-nuts from below", f"{N['plywood']} holes in the plywood, set by the base design"),
     ("M6 x 16 socket head cap screw", "ISO 4762", N["t_joint"], f"corner brackets, {N['t_joint'] // N['brackets']} holes each", f"{N['t_joint'] // N['brackets']} holes per bracket, {N['brackets']} brackets"),
-    ("M6 fender washer 18 OD", "ISO 7093-1 class", N["saddle"] + N["plywood"] + N["stand"], "under saddle (36) and plywood (42) and stand (8) heads", "one per bolt"),
-    ("M6 roll-in T-nut, spring ball", "PZRT 3030 M6", N["roll_in_total"], f"{N['saddle']} saddle + {N['plywood']} plywood + {N['stand']} stand + {N['t_joint']} corner bracket + {N['tower_skirt']} tower skirt", "sum of the five counts; T-nuts go in before any part covers a slot"),
+    ("M6 fender washer 18 OD", "ISO 7093-1 class", N["saddle"] + N["plywood"] + N["stand"], f"under saddle ({N['saddle']}) and plywood ({N['plywood']}) and stand ({N['stand']}) heads", "one per bolt"),
+    ("M6 roll-in T-nut, spring ball", "PZRT 3030 M6", N["roll_in_total"], f"{N['saddle']} saddle + {N['plywood']} plywood + {N['stand']} stand + {N['t_joint']} corner bracket + {N['tower_skirt']} tower skirt", "sum of the five counts; T-nuts go in before any part covers a slot; bought on the Bought row, not an extra purchase"),
     ("M4 drop-in T-nut, 30 series", "M4 drop-in, 30 series slot", 96, "rails: 16 per rail on the column face", "6 rails x 16 holes over the column"),
     ("M4 x 16 socket head cap screw", "ISO 4762 / DIN 7984", 144, "rails 96 + 24 into tower inserts, rail block flanges 24", "rail and rail block hole counts from the design; tower insert depth ASSUMED"),
     ("M4 x 20 socket head cap screw", "ISO 4762", 12, "load-cell carrier to anchor flank, 4 per column", "ASSUMED length: wall 12 + 8 thread"),
@@ -316,18 +327,21 @@ FASTENERS = [
     ("M5 x 20 socket head cap screw", "ISO 4762", 12, "tie arc laps, 6 laps (nut under lower tongue) and 6 tower wing tongues", "the model has 18 holes of 5.5 mm and 6 of 6.4 mm"),
     ("M5 hex nut", "ISO 4032", 6, "tie arc laps", "one per lap"),
     ("M5 x 20 socket head cap screw", "ISO 4762", 12, "link socket to drill ring, 4 per socket", "12 of the 24 screw heads counted in the model; length ASSUMED: ring 12 + insert 8"),
+    ("5 x 20 shoulder screw, M4 thread", "ISO 7379", 6, "roller carrier to stabilizer ring, 2 per carrier, from below through the D5 H7 ring holes", "6 holes D5 H7 in the stabilizer ring and 6 M4 taps in the roller carriers in the model; 6 screw heads counted in the model; shoulder length 20 ASSUMED from the 20 mm ring thickness"),
     ("M5 x 30 socket head cap screw", "ISO 4762", 12, "link socket to stabilizer ring, 4 per socket", "length ASSUMED: ring 20 + insert 8"),
-    ("M5 x 25 socket head cap screw", "ISO 4762", 12, "top bracket feet to drill ring, 4 per column, on washer plates", "12 screw heads counted in the model; length ASSUMED"),
+    ("M5 x 25 socket head cap screw", "ISO 4762", 12, "top bracket feet to drill ring, 4 per column, on the ring-top strips", "12 screw heads counted in the model; length ASSUMED"),
     ("M5 x 30 socket head cap screw", "ISO 4762", 18, "bottom bracket arm to stabilizer ring from below, 6 per column", "18 screw heads counted in the model; length ASSUMED"),
     ("M5 x 50 screw with nylock nut", "ISO 4762 + ISO 10511", 12, "link pipe cross pins, 1 per pipe end", "one cross pin per pipe end; length ASSUMED (pipe 26.67 + 2 socket walls)"),
     ("M8 threaded rod x 300", "DIN 975", 6, "tower tie-down rods, 2 per tower, M8 tapped 20 deep in the column cell bores", "set by the tower design"),
     ("M8 nut + washer", "ISO 4032 / ISO 7089", 6, "rod nuts in the D16 pockets", "one per rod"),
     ("M6 bolt, length to suit the cell", "ISO 4762", 12, "load cell to seat 6 and carrier 6", "ASSUMED: the load cell is the user's; length fixed at the bench"),
-    ("M6 x 16 screw (holder to stand)", "ISO 4762", 4, "holder 4 x D5.0 tapped", "ASSUMED"),
+    ("M6 x 16 screw (holder to stand)", "ISO 4762", 4, "holder to stand receiver, 4 x M6 tapped D5.0 x 12 deep cut directly in the printed holder (no insert)", "ASSUMED length"),
     ("M4 heat-set insert", "brass, D5.6 bore", 24, "tower rail inserts, 8 per tower", "24 holes of 5.6 mm in the model"),
     ("M5 heat-set insert", "brass, D6.4 bore", 60, "tower 6, link sockets 24, top bracket 12, bottom bracket 18", "60 holes of 6.4 mm in the model"),
     ("M6 heat-set insert", "brass, D8.0 bore", 12, "tower cap, 4 per tower", "12 holes of 8.0 mm in the model"),
     ("wood screw #6 x 3/4", "ASME B18.6.1", 4, "cell box to the plywood", "cell box mounting"),
+    ("wood screw #6 x 3/4", "ASME B18.6.1", 4, "electrics board to the plywood, 4 corners, 15 mm outboard of the cell box", "board mounting; the plywood is 19.05 thick"),
+    ("wood screw #6 x 1/2", "ASME B18.6.1", 12, "isolator 2, 24 V supply 4 and the 3 drivers 6 (2 each) to the electrics board", "ASSUMED count: the mounting holes of the owned parts are counted at the bench"),
 ]
 SPARE = 0.10
 
@@ -341,6 +355,9 @@ STOCK_BLANK_RULE = "smallest standard flat bar over the two smaller dimensions, 
 # Closing action for an ASSUMED fastener length or value: first matching key wins (substring of the item text).
 OI_CLOSE = [
     ("M8 washer 24 x 2", "Measure the fender washer in hand (standard 2 mm; the model uses 2.5 mm) and confirm the seat clamp stack"),
+    ("5 x 20 shoulder", "Measure the roller carrier tap depth in hand and confirm the 20 mm shoulder (the stabilizer ring thickness) before ordering"),
+    ("wood screw #6 x 1/2", "Count the mounting holes of the owned isolator, supply and drivers at the bench and buy screws to match"),
+    ("M6 x 16 screw (holder", "Measure the engaged tap depth in the printed holder after tapping and confirm the 16 mm screw bottoms in the 12 deep tap"),
     ("shoulder screw", "Measure the lift nut flange thickness in hand and confirm the shoulder length before ordering"),
     ("M4 x 16", "Measure the tower insert depth after heat-setting and confirm the 16 mm screw leaves the thread engaged"),
     ("M6 bolt, length to suit the cell", "Cut the bolt to the load cell in hand at the bench (seat 6 and carrier 6)"),
@@ -354,7 +371,7 @@ def bom_md():
     s = "# Bill of materials\n\nThis file lists every part the build uses: the parts made in the shop, the parts bought or already owned, the stock to buy and the fasteners.\n\n"
     s += "## How to read the Basis column\n\n"
     s += "Counts of built parts come from the model. Fastener counts come from the screw heads in the model and from the bolt callouts of the design. Lengths that the design does not give are working values, each with a row in the Open items table. Spares are 0 on rails and 2 on rail blocks (HGH15CA); fasteners follow the rule under Fasteners and inserts.\n\n"
-    s += "Status on every Bought row: owned (in the shop now), ordered (paid, not yet arrived), buy (not yet ordered) or user's (supplied by the user of the jig, such as the load cells). The Basis cell says where a value comes from:\n\n"
+    s += "Status on every Bought row: owned (in the shop now), ordered (paid, not yet arrived), buy (not yet ordered) or user's (supplied by the user of the jig, such as the load cells). A row that is part owned and part ordered reads 'owned 4, ordered 2'. A row marked 'bought on the Bought row' in another table is the same purchase, not a second one. The Basis cell says where a value comes from:\n\n"
     s += "- DECLARED: set by the design (a standard, a part number or a decision).\n- DERIVED: worked out from the model.\n- ASSUMED: a working value; confirm at the bench. Each one names its row in the Open items table.\n- MEASURED: read from the model or a file when the table was written.\n- user's: supplied by the user and not bought here.\n\n"
     s += "## Built parts\n\nPart and Cache part hold the model file name (output/step8/<name>.step); the anchor cover shares the anchor block's model file.\n\n"
     s += table(["Part", "Cache part", "Class", "Qty", "Stock or SKU", "Note", "Why not printed", "Name"], [r + [NAME[r[0]]] for r in BUILT])
@@ -370,28 +387,31 @@ def bom_md():
     spools = math.ceil(FIL_KG / 0.8)
     o_bear = oi("Anchor and guide bearing bore and seat sizes (ID 10 x OD 26)", "Bought: Anchor and guide bearings", "Confirm the bearing size against the lift-stack note in the top-end release before ordering", "before the bearings are ordered")
     o_coup = oi("Shaft coupling bore sizes (motor shaft 5 mm, screw end D8)", "Bought: Shaft coupling", "Measure the motor shaft in hand and the turned screw end; order the coupling bores to match", "before the couplings are ordered")
-    o_drv = oi("Step-stick driver model and Vref setting", "Bought: step-stick drivers", f"Name the driver model at the bench and set Vref {VREF_V:g} V with a meter before the first powered check", "assembly step 23")
+    o_drv = oi("Step-stick driver model and Vref setting", "Bought: step-stick drivers", f"Name the driver model at the bench, set Vref {VREF_V:g} V with a meter and confirm from the driver datasheet that this Vref gives the motor rated current of {L_('liftmotor.rated_current'):.1f} A (the stall force {STALL_N:g} N assumes it) before the first powered check", "assembly step 23")
+    o_board = oi(f"Electrics board size: the free area is {BOARD_X[1] - BOARD_X[0]} x {BOARD_Y[1] - BOARD_Y[0]} mm (x {BOARD_X[0]} to {BOARD_X[1]}, y {BOARD_Y[0]} to {BOARD_Y[1]}); the supply, isolator and three drivers must fit on it", "Bought: Power supply, Isolator; Stock to buy: electrics board", "Check the datasheet footprint of the supply and isolator against the free area before the supply is bought", "before the supply is bought")
     o_stock = oi("Blank sizes in Stock to buy", "Stock to buy", f"Check each blank against the supplier's bar sizes (rule: {STOCK_BLANK_RULE})", "before the stock is ordered")
     o_spare = oi("Fastener spares of 10 %", "Fasteners and inserts", "Confirm the spares count when the packs are chosen", "when the fasteners are ordered")
 
     bought = [
         # item, SKU or standard, qty, spares, owned, status, buy, basis, note
-        ["Linear rail", "HIWIN HGR15, 1200 mm, uncut", 6, 0, "6 owned (4 kit + 2 ordered 2026-12-08)", "owned (2 of the 6 ordered 2026-12-08)", 0, "DECLARED", "two per column on the inboard face; no cut, no spare"],
+        ["Linear rail", "HIWIN HGR15, 1200 mm, uncut", 6, 0, "6 owned (4 kit + 2 ordered 2026-12-08)", "owned 4, ordered 2 (ordered 2026-12-08)", 0, "DECLARED", "two per column on the inboard face; no cut, no spare"],
         ["Rail block", "HIWIN HGH15CA", 6, 2, "8 owned (4 kit blocks x 2 kits)", "owned", 0, "DECLARED", "one per carriage, 6 used, 2 spare, none bought"],
         ["Lift motor", "StepperOnline 17HS19-2004S1, NEMA 17", 3, 0, "on hand (at least 6 NEMA 17)", "owned", 0, "DECLARED", "one per column"],
-        ["Step-stick driver", f"step-stick motor driver, Vref {VREF_V:g} V (Sean's own; model named at the bench)", N_DRIVERS, 0, "on hand", "owned", 0, f"user's, ASSUMED model ({o_drv})", "one per lift motor; the drivers are not bought"],
-        ["Power supply", f"{SUPPLY_V} V DC supply sized for {N_DRIVERS} x {L_('liftmotor.rated_current'):.1f} A = {SUPPLY_A:.1f} A", 1, 0, "buy", "buy", 1, "DECLARED", "feeds the three drivers through the isolator"],
-        ["Isolator", f"2-pole DC isolator rated for {SUPPLY_V} V DC and at least {SUPPLY_A:.1f} A, with a lockout hasp", 1, 0, "buy", "buy", 1, f"DECLARED", "cuts both supply poles; the padlock and the lockout tag hang on the hasp"],
+        ["Step-stick driver", f"step-stick motor driver, Vref {VREF_V:g} V (Sean's own; model named at the bench)", N_DRIVERS, 0, "on hand", "owned", 0, f"user's, ASSUMED model ({o_drv})", "one per lift motor; screwed to the electrics board; the drivers are not bought"],
+        ["Step/direction controller", "Sean's own STEP/DIR controller (not modelled; model named at the bench)", 1, 0, "on hand", "owned", 0, "user's, not modelled", "sends STEP, DIR and EN to the three drivers and reads the three home switches; used in assembly steps 24 and 25"],
+        ["Power supply", f"{SUPPLY_V} V DC supply sized for {N_DRIVERS} x {L_('liftmotor.rated_current'):.1f} A = {SUPPLY_A:.1f} A", 1, 0, "buy", "buy", 1, "DECLARED", "feeds the three drivers through the isolator; screwed to the electrics board"],
+        ["Isolator", f"2-pole DC isolator rated for {SUPPLY_V} V DC and at least {SUPPLY_A:.1f} A, with a lockout hasp", 1, 0, "buy", "buy", 1, f"DECLARED", "cuts both supply poles; screwed to the electrics board; the padlock and the lockout tag hang on the hasp"],
         ["Padlock", "padlock that fits the isolator hasp", 1, 0, "on hand", "owned", 0, "DECLARED (owned)", "locks the isolator open while the drivers are locked out"],
         ["Lockout tag", "lockout tag for the isolator hasp", 1, 0, "buy", "buy", 1, "DECLARED", "hung on the isolator hasp while the drivers are locked out"],
         ["Lift nut", "Dold Mechatronik EBFM14x3 item 25465 RH, gunmetal flange nut DIN 103", 3, 0, "buy", "buy", 3, "DECLARED", "lubricate with the KP2K-30 grease below"],
         ["Lead screw bar", "Tr14x3 RH, 1000 mm lengths", 3, 0, "buy", "buy", 3, "DECLARED", f"bar bought plain, cut to {BAR:g} mm, ends turned in the shop"],
         ["Track roller", "Schaeffler KRE32-PP-A, stud M12x1.5, collar de 15", 3, 0, "buy", "buy", 3, "DECLARED", "the M12x1.5 nut comes with the roller; tighten it to 22 N m"],
+        ["Ratchet strap or spring clamps", "ordinary shop item", 3, 0, "on hand", "owned", 0, "DECLARED (owned)", "hold each column plumb in its saddle until the tie ring is on (assembly step 12)"],
         ["Corner bracket", "80/20 8020-14089", N["brackets"], 0, "buy", "buy", N["brackets"], "DECLARED", f"{N['t_joint'] // N['brackets']} holes, 57 mm legs"],
         ["Roll-in T-nut", f"PZRT 3030 M6 spring-ball, {N['pack_size']}-pack", N["roll_in_total"], N["spares"], f"buy {N['packs']} packs", "buy", f"{N['packs']} packs of {N['pack_size']}", "DECLARED, fit by use", "see Fasteners for the split"],
         ["PVC pipe", "3/4 in Sch 40, ASTM D1785, OD 26.67 wall 2.87", 6, 0, "on hand", "owned", 0, "DECLARED", "6 cuts of 722.0 = 4332 mm"],
         ["Load cell", "beam cell, user's (cells, electronics and signal processing are the user's)", 3, 0, "3 owned (the user's)", "user's", 0, "user's", "one under each anchor; fillers if running without cells"],
-        ["Cell box", f"enclosure 80 x 50 x 40, M20 gland, {L_('loadcell.lamp_hole_d'):g} mm enable lamp", 1, 0, "buy", "buy", 1, "DECLARED", "3 cell leads and 1 supply lead enter through the gland; the lamp is wired at assembly step 23"],
+        ["Cell box", f"enclosure 80 x 50 x 40, M20 gland, {L_('loadcell.lamp_hole_d'):g} mm enable lamp", 1, 0, "buy", "buy", 1, "DECLARED", "3 cell leads and 1 supply lead enter through the gland; the lamp is wired at assembly step 23; screwed to the plywood beside the electrics board"],
         ["Anchor and guide bearings", "ID 10 x OD 26 deep groove or angular contact (26 mm seats in the anchor block and top guide)", 9, 0, "buy", "buy", 9, f"ASSUMED ({o_bear})", "2 per anchor block and 1 per top guide, from the 20, 26 and 18 mm bores"],
         ["Shaft coupling", "5 mm to 8 mm flexible, 20 long", 3, 0, "buy", "buy", 3, f"ASSUMED ({o_coup})", "joins each lift motor shaft to its lead screw"],
         ["Jackscrew locknut", "M10 x 0.75", 3, 0, "buy", "buy", 3, "DECLARED", "one per lead screw"],
@@ -413,15 +433,17 @@ def bom_md():
         [SHOP["anchor_block"][1], "200 mm", 1, "anchor_block", f"3 cuts of {SHOP['anchor_block'][2]}"],
         [anc_cover[0], "200 mm", 1, "anchor_cover", f"3 cuts of {anc_cover[1]}"],
         [SHOP["top_guide"][1], "350 mm", 1, "top_guide", f"3 cuts of {SHOP['top_guide'][2]}"],
-        ["S235 flat 25 x 3", "1000 mm", 1, "spreader strips", "3 x 110 (cleat), 3 x 90 (seat clamp), 3 x 110 (ring-top washer plates)"],
-        ["S235 flat 40 x 3", "300 mm", 1, "washer plates", "6 plates 40 x 40 x 3 under the block bolts"],
+        ["S235 flat 25 x 3", "1000 mm", 1, "spreader strips", "3 x 110 (cleat), 3 x 90 (seat clamp), 3 x 110 (ring-top strips under the top bracket screws)"],
+        ["S235 flat 40 x 3", "300 mm", 1, "washer plates", "6 plates 40 x 40 x 3 in the bracket flange pockets under the rail block bolts"],
         ["S235 flat 60 x 2", "1700 mm", 1, "floor strips", "952 and 644 under the bars"],
         ["6061-T6 plate 12 x 500 x 500", "1 sheet", 1, "drill_ring", "ring outline 493.8 x 492"],
         ["6061-T6 plate 20 x 340 x 340", "1 sheet", 1, "stabilizer_ring", "ring OD 330"],
         ["PTFE sheet 1.3", "180 x 180", 1, "washer", ""],
-        ["Tr14x3 RH bar", "3 x 1000 mm", 3, "jackscrew", ""],
-        ["M8 threaded rod", "2000 mm", 1, "tower rods", "6 cuts of 300"],
+        ["Tr14x3 RH bar", "3 x 1000 mm", 3, "jackscrew", "bought on the Bought row (Lead screw bar), not an extra purchase"],
+        ["M8 threaded rod", "2 x 1000 mm", 2, "tower rods", "6 cuts of 300, 3 per bar (DIN 975 is sold in 1000 mm lengths)"],
         ["Plywood 3/4 in (19.05)", "914.4 x 914.4", 1, "plywood base", "3 ft x 3 ft panel; trim if bought larger"],
+        [f"Wood {WOOD_W} x {WOOD_W}", f"3 x {WOOD_H} mm", 3, "wood blocks", f"shop stock (scrap lumber or on hand), not bought; cut {WOOD_H} and trim in place (assembly step 15)"],
+        ["Electrics board, 12 mm plywood or MDF", f"{BOARD_X[1] - BOARD_X[0]} x {BOARD_Y[1] - BOARD_Y[0]} mm at most", 1, "electrics board", f"shop stock (on hand), not bought; cut to the parts on it (open item {o_board})"],
     ]
     s += table(["Stock", "Size", "Qty", "Feeds", "Note"], [[a, b, c, NAME.get(d, d), e] for a, b, c, d, e in stock])
     s += f"\nBlank sizes follow the rule: {STOCK_BLANK_RULE} (a working value, {o_stock}).\n"
@@ -431,9 +453,9 @@ def bom_md():
         if "ASSUMED" in e:
             close = next((t for k, t in OI_CLOSE if k in a), OI_DEFAULT)
             e = e + f" ({oi(a + ' length or value', 'Fasteners: ' + d, close, 'at fit-up')})"
-        rows.append([a, b, c, spares(c), d, e])
+        rows.append([a, b, c, N["spares"] if "roll-in T-nut" in a else spares(c), d, e])
     s += table(["Item", "Standard", "Qty", "Spares", "Where", "Basis"], rows)
-    s += f"\nSpares are 10 % of any count above 6 (a working value, {o_spare}).\n"
+    s += f"\nSpares are 10 % of any count above 6 (a working value, {o_spare}); the roll-in T-nuts take the remainder of their packs ({N['spares']}), as on the Bought row.\n"
     s += "\n## Open items\n\n"
     s += table(["Open item", "Value", "Where", "What closes it", "When"], [[f"OI-{k}", v, w, c, t] for k, (v, w, c, t) in enumerate(OPEN, 1)])
     return s
@@ -445,9 +467,9 @@ def cut_md():
          "The 30-6060 members are whole stock pieces from bom_stock_allocation.md, so none is cut, mitred or bought. Rails are not cut and are not on this list. "
          "Kerf 3 mm, a working value to confirm with the blade in hand. Part is the model file name where the part has a model.\n\n## Cuts\n\n")
     rows = [
-        ["30-6060", "30 x 60 profile", 1540, 1540, 3, "column a, b, c", "whole, no cut; 4 on hand, 1 spare"],
-        ["30-6060", "30 x 60 profile", 952, 952, 1, "t_crossbar", "whole, no cut; the 1 piece on hand"],
-        ["30-6060", "30 x 60 profile", 644, 644, 1, "t_stem", "whole, no cut; 1 of the 2 on hand"],
+        ["30-6060", "60 x 60 profile", 1540, 1540, 3, "column a, b, c", "whole, no cut; 4 on hand, 1 spare"],
+        ["30-6060", "60 x 60 profile", 952, 952, 1, "t_crossbar", "whole, no cut; the 1 piece on hand"],
+        ["30-6060", "60 x 60 profile", 644, 644, 1, "t_stem", "whole, no cut; 1 of the 2 on hand"],
         ["S235 flat 110 x 35", "bar 200", "-", 42, 3, "cleat_block", "hacksaw, then mill to 110 x 42 x 32.5"],
         [SHOP["descent_arm"][1], "bar 500", "-", SHOP["descent_arm"][2], 3, "descent_arm", "hacksaw plate blank"],
         [SHOP["descent_post"][1], "bar 320", "-", SHOP["descent_post"][2], 3, "descent_post", "hacksaw, then face both ends to 96.86"],
@@ -458,15 +480,15 @@ def cut_md():
         [SHOP["anchor_block"][1], "bar 200", "-", SHOP["anchor_block"][2], 3, "anchor_block", ""],
         [anc_cover[0], "bar 200", "-", anc_cover[1], 3, "anchor_cover", ""],
         [SHOP["top_guide"][1], "bar 350", "-", SHOP["top_guide"][2], 3, "top_guide", ""],
-        ["S235 flat 25 x 3", "bar 1000", "-", 110, 6, "cleat strip 3, ring-top washer plate 3", "hacksaw"],
+        ["S235 flat 25 x 3", "bar 1000", "-", 110, 6, "cleat strip 3, ring-top strip 3", "hacksaw"],
         ["S235 flat 25 x 3", "bar 1000", "-", 90, 3, "seat clamp strip", ""],
-        ["S235 flat 40 x 3", "bar 300", "-", 40, 6, "washer plate under block bolts", "3 x 40 x 40"],
+        ["S235 flat 40 x 3", "bar 300", "-", 40, 6, "washer plate (bracket flange pocket, under the block bolts)", "6 plates 40 x 40 x 3 (3 top bracket, 3 bottom bracket)"],
         ["S235 flat 60 x 2", "bar 1700", "-", 952, 1, "floor strip, crossbar", ""],
         ["S235 flat 60 x 2", "bar 1700", "-", 644, 1, "floor strip, stem", ""],
         ["PVC 3/4 in Sch 40", "pipe on hand", "-", 722, 6, "link_pipe", "hacksaw, deburr the bore"],
-        ["M8 threaded rod", "rod 2000", "-", 300, 6, "tower rods", "hacksaw, file the ends"],
+        ["M8 threaded rod", "rod 1000", "-", 300, 6, "tower rods", "3 cuts per 1000 rod, hacksaw, file the ends"],
         ["Tr14x3 RH bar", "bar 1000", "-", BAR, 3, "jackscrew", "bar bought plain; hacksaw, then turn the ends in the shop"],
-        ["plywood 3/4 in", "panel", "-", 914.4, 2, "plywood base", "trim to 914.4 square only if the panel is larger"],
+        ["plywood 3/4 in", "panel", "-", 914.4, 1, "plywood base", "1 trim cut to 914.4 square, only if the panel is larger"],
     ]
     rows = [r[:6] + [NAME.get(r[5], "")] + r[6:] for r in rows]
     s += table(["Stock", "Stock size", "Source mm", "Cut mm", "Qty", "Part", "Name", "Note"], rows)
@@ -525,8 +547,9 @@ def draw_template(name, title, outer, holes, extra_pts, frame_note, labels, lim=
         circ = plt.Circle(c, d / 2.0, fill=False, lw=0.6, color="k", ls="--")
         ax.add_patch(circ)
         ax.text(c[0] + d / 2.0 + 1.5, c[1] + d / 2.0 + 1.5, lab, fontsize=5)
-    for (pos, lab) in labels:
-        ax.text(pos[0], pos[1], lab, fontsize=4.5, ha="left", va="bottom")
+    for lb in labels:
+        pos, lab = lb[0], lb[1]
+        ax.text(pos[0], pos[1], lab, fontsize=4.5, ha=(lb[2] if len(lb) > 2 else "left"), va="bottom")
     bx, by = x0 + m, y0 + 25
     ax.plot([bx, bx + 100], [by, by], "k-", lw=2)
     for k in (0, 100):
@@ -538,6 +561,9 @@ def draw_template(name, title, outer, holes, extra_pts, frame_note, labels, lim=
     fig.savefig(path, dpi=100)
     plt.close(fig)
     TPL[name] = path
+
+
+TOPFOOT = [(198.0, 47.35), (214.0, 47.35)]    # top bracket feet (s, |t|), build_parts/step8col.py TOP_FOOT_ST (checked in main)
 
 
 def drill_members():
@@ -580,7 +606,7 @@ def drill_members():
     rows.append(["descent_pad", 3, "pad centre; 40 x 15 x 12 piece, long centreline", f"Drill both holes at 20 pitch on the drill press, counterbore, file the contact face flat. The steel shim set ({SHIM_TXT}) goes under the pad at fitting.", "pitch 20 on the centreline"])
     # ---- seat
     holes += [["loadcell_seat", "L1", "leg, s 23.0 from the inboard edge, z 15.0 from the bottom, along t", "6.8", "tap M8 x 1.25 (tap drill)", "through the 20 leg"],
-              ["loadcell_seat", "L2", "leg, s 23.0, z 75.0 from the bottom, along t", "6.8", "tap M8 x 1.25 (tap drill)", "through the 20 leg"],
+              ["loadcell_seat", "L2", "leg, s 23.0, z 75.0 from the bottom, along t", "6.8", "tap M8 x 1.25 (tap drill)", "blind 21 (the 20 leg plus 1.0; Design Note 63 (s))"],
               ["loadcell_seat", "L3", "shelf, s 7.0 from the inboard edge, 58 out from the column face, vertical", "6.6", "clearance M6 (cell bolt)", "through 20"],
               ["loadcell_seat", "L4", "shelf, s 20.0 from the inboard edge, 58 out from the column face, vertical", "6.6", "clearance M6 (cell bolt)", "through 20"]]
     rows.append(["loadcell_seat", 3, f"bottom face (z {zmin('loadcell_seat'):g}), inboard edge (s 288), leg face against the column (t 30)", "Mill the L from the blank, drill the leg holes D6.8, clamp to the column and use L1 and L2 as the pilot guide for the column skins; tap M8 after the column is open to D9.", "hole table"])
@@ -616,6 +642,25 @@ def drill_members():
     holes += [["jackscrew", "J1", "each end: D8 x 11 end", "8", "turned", "end"],
               ["jackscrew", "J2", "each end: D10 journal x 30", "10", "turned", "end"]]
     rows.append(["jackscrew", 3, f"bar length {BAR:g} between the end faces", f"Cut the 1000 bar to {BAR:g}, centre drill, and turn both ends between centres, steadying the long bar. The Tr14 thread is bought as supplied; leave it alone.", "turned dimensions"])
+    # ---- spreader strips and washer plates (S235 flat, saw and drill press)
+    cs_len, ss_len = L_("descent.cleat_strip")[2], L_("loadcell.clamp_strip")[2]
+    cz_ = [round(z - L_("descent.cleat_bolt_z")[0] + cb[0][2], 2) for z in L_("descent.cleat_bolt_z")]     # from the strip end: the lowest cleat bolt is B1 above the block bottom
+    for k, z in enumerate(cz_, 1):
+        holes.append(["cleat_strip", f"CS{k}", f"on the centreline of the 25 width, {z:g} from one end ({cs_len - z:g} from the other)", "9", "clearance M8 (cleat nut line)", "through 3"])
+    rows.append(["cleat_strip", 3, f"S235 flat 25 x 3 sawn to {cs_len:g}; end face, centreline", "Saw 110 from the 25 x 3 bar, scribe the centreline and the four positions, drill D9 on the drill press, deburr. The strip goes on the far flank under the four cleat nuts.", "hole table"])
+    sp_ = L_("loadcell.clamp_bolt_z")[1] - L_("loadcell.clamp_bolt_z")[0]
+    for k, z in enumerate(((ss_len - sp_) / 2, (ss_len + sp_) / 2), 1):
+        holes.append(["seat_strip", f"SS{k}", f"on the centreline of the 25 width, {z:g} from one end ({ss_len - z:g} from the other; the pair is centred, pitch {sp_:g})", "9", "clearance M8 (seat clamp)", "through 3"])
+    rows.append(["seat_strip", 3, f"S235 flat 25 x 3 sawn to {ss_len:g}; end face, centreline", "Saw 90 from the 25 x 3 bar, drill both D9 holes on the drill press, deburr. The strip goes on the far flank under the two seat clamp heads.", "hole table"])
+    s_mid = sum(x[0] for x in TOPFOOT) / len(TOPFOOT)
+    for k, (s_, sg) in enumerate([(s_, sg) for s_, _t in TOPFOOT for sg in (-1, 1)], 1):
+        along, across = 55.0 + sg * TOPFOOT[0][1], 12.5 + s_ - s_mid
+        holes.append(["ring_top_strip", f"RS{k}", f"{along:.2f} from one end along the 110 length, {across:.2f} from one edge across the 25 width (top bracket foot pattern: pitch {2 * TOPFOOT[0][1]:g} along the strip, {TOPFOOT[1][0] - TOPFOOT[0][0]:g} across)", "5.5", "clearance M5 (top bracket feet, from the ring top)", "through 3"])
+    rows.append(["ring_top_strip", 3, "S235 flat 25 x 3 sawn to 110; one end face, centreline", "Saw 110 from the 25 x 3 bar, drill four D5.5 on the drill press on the foot pattern, deburr. The strip lies on the top of the drill ring under the four M5 heads of one top bracket.", "hole table"])
+    wp_ = L_("top_bracket.washer_plate")
+    for k, (a_, b_) in enumerate([(-13.0, -13.0), (13.0, -13.0), (-13.0, 13.0), (13.0, 13.0)], 1):
+        holes.append(["washer_plate", f"WP{k}", f"x {a_:+g}, y {b_:+g} from the plate centre (4 holes on 26 x 26, the rail block pattern)", "4.5", "clearance M4", "through 3"])
+    rows.append(["washer_plate", 6, f"S235 flat 40 x 3 sawn to {wp_[2]:g}; plate centre", "Saw 40 from the 40 x 3 bar, scribe the centre and the 26 x 26 pattern, drill four D4.5 on the drill press, deburr. The plate sits in the bracket flange pocket under the four M4 heads of one rail block.", "hole table"])
     # ---- washer
     for k, h in enumerate(PROBE["washer"]["holes"], 1):
         holes.append(["washer", f"W{k}", f"centre, {h['len']:.2f} thick", f"{h['d']:g}", "cut", "through"])
@@ -623,7 +668,7 @@ def drill_members():
     # ---- rings
     kr = {3.3: "tap M4 (nut shoulder screw)", 5.5: "clearance M5 (top bracket)", 5.8: "clearance M5 (link socket)", 6.6: "clearance M6 (support box, working value)", 29.0: "clearance (jack screw pass)", 260.0: "bore, jigsaw"}
     rh = polar_rows("drill_ring", ring_holes("drill_ring"), kr)
-    ks = {5.0: "tap M6 (tap drill, roller carrier)", 5.5: "clearance M5 (bottom bracket)", 5.8: "clearance M5 (link socket)", 200.0: "opening, jigsaw to the outline"}
+    ks = {5.0: "ream D5 H7 (drill 4.8 first), ISO 7379 shoulder screw to the roller carrier", 5.5: "clearance M5 (bottom bracket)", 5.8: "clearance M5 (link socket)", 200.0: "opening, jigsaw to the outline"}
     sh_ = polar_rows("stabilizer_ring", ring_holes("stabilizer_ring"), ks)
     holes += rh + sh_
     rows.append(["drill_ring", 1, "bore centre; column c azimuth 270 deg is the -y direction of the template; r and angle from the bore centre", "Glue the 1:1 template (tiled) to the 12 plate. Centre-punch every hole, drill on the drill press, then jigsaw the outline and the D260 bore (drill a pilot hole inside the line), file to the line, deburr.", "release/templates/drill_ring_template.png"])
@@ -640,22 +685,22 @@ def pngs():
     ring = OUT["plates"]["drill_ring"]
     kr = {}
     hs = sorted(ring_holes("drill_ring"), key=lambda h: (h["d"], (math.degrees(math.atan2(h["c"][1], h["c"][0])) + 360) % 360))
-    labels = [((h["c"][0] + h["d"] / 2.0 + 1.0, h["c"][1] + 1.0), f"R{i}") for i, h in enumerate(hs, 1)]
+    labels = [((h["c"][0] + h["d"] / 2.0 + 1.0, h["c"][1] + 1.0), f"R{i} D{h['d']:g}") for i, h in enumerate(hs, 1)]
     labels += [((0, -150), "column c, 270 deg (-y)"), ((250 * math.cos(math.radians(150)), 250 * math.sin(math.radians(150))), "a 150"), ((250 * math.cos(math.radians(30)), 250 * math.sin(math.radians(30))), "b 30")]
-    draw_template("drill_ring", "DRILL RING, plate 12, 6061-T6; holes R1..R49 per drilling_templates.md; origin = bore centre, x right, y up", ring["outer"], ring["holes"], [], "Tile on sheets, align by the crosses.", labels, fname="drill_ring_template.png")
+    draw_template("drill_ring", "DRILL RING, plate 12, 6061-T6; holes R1..R49 (label = hole, then diameter in mm) per drilling_templates.md; origin = bore centre, x right, y up", ring["outer"], ring["holes"], [], "Tile on sheets, align by the crosses.", labels, fname="drill_ring_template.png")
     st = OUT["plates"]["stabilizer_ring"]
     hs = sorted(ring_holes("stabilizer_ring"), key=lambda h: (h["d"], (math.degrees(math.atan2(h["c"][1], h["c"][0])) + 360) % 360))
-    labels = [((h["c"][0] + h["d"] / 2.0 + 1.0, h["c"][1] + 1.0), f"S{i}") for i, h in enumerate(hs, 1)]
+    labels = [((h["c"][0] + h["d"] / 2.0 + 1.0, h["c"][1] + 1.0), f"S{i} D{h['d']:g}") for i, h in enumerate(hs, 1)]
     labels += [((0, -150), "column c, 270 deg (-y)")]
-    draw_template("stabilizer_ring", "STABILIZER RING, plate 20, 6061-T6; holes S1..S37 per drilling_templates.md; origin = bore centre, x right, y up", st["outer"], st["holes"], [], "Tile on sheets, align by the crosses.", labels, fname="stabilizer_ring_template.png")
+    draw_template("stabilizer_ring", "STABILIZER RING, plate 20, 6061-T6; holes S1..S37 (label = hole, then diameter in mm) per drilling_templates.md; origin = bore centre, x right, y up", st["outer"], st["holes"], [], "Tile on sheets, align by the crosses.", labels, fname="stabilizer_ring_template.png")
     ar = OUT["plates"]["descent_arm_a"]
-    labs = [((330, 108), "edge A (s 330)"), ((288, 45), "edge B (t 45)"), ((297 + 4, 53.75 + 4), "A1 keeper"), ((182.12 + 4, 99.95 + 4), "A2 post bolt"), ((190.88 + 4, 81.98 + 4), "A3 post bolt")]
+    labs = [((330, 108), "edge A (s 330)", "right"), ((288, 45), "edge B (t 45)"), ((297 + 4, 53.75 + 4), "A1 keeper D6.6"), ((182.12 + 4, 99.95 + 4), "A2 post bolt D6.6"), ((190.88 + 4, 81.98 + 4), "A3 post bolt D6.6")]
     draw_template("descent_arm", "DESCENT ARM, plate 20 only, column a frame (s right, t up); b: turn over", ar["outer"], ar["holes"], [], "Outline is the plate; A1 to A3 are D6.6 through holes.", labs, fname="descent_arm_template.png")
 
 
 # ============================================================ 5. welds
 def weld_md():
-    s = ("# Weld list\n\nThe build has no welds. The columns are whole 30-6060 pieces, and the feet, towers and tie ring are bolted.\n\n## Welds\n\n")
+    s = ("# Weld list\n\nThe build has no welding and no outside machining: all cutting, drilling, milling, turning and printing is done in the shop, and the build has no welds. The columns are whole 30-6060 pieces, and the feet, towers and tie ring are bolted.\n\n## Welds\n\n")
     s += table(["Weld", "Parts", "Reason"], [])
     s += "\nThe arm post is a separate sawn bar bolted to the arm plate (2 x M6 from under the plate), so no weld joins them.\n"
     return s
@@ -686,10 +731,13 @@ def fq(prefix, sub=""):
     return hit[0][2]
 
 
-# the eight stages of the assembly order
-ST_LAY, ST_BASE, ST_COL, ST_RING, ST_ARM, ST_LIFT, ST_CORE, ST_CAB = (
-    "Lay out", "Base", "Columns", "Ring group", "Arms and load cells", "Lift stack", "Core stand", "Cables and dry run")
-STAGES = [ST_LAY, ST_BASE, ST_COL, ST_RING, ST_ARM, ST_LIFT, ST_CORE, ST_CAB]
+# the stages of the assembly order; the key is internal (the schedule and the hours rows use it) and never printed
+ST_LAY, ST_B1, ST_B2, ST_COLP, ST_COL, ST_RING, ST_ARM, ST_LIFT, ST_CORE, ST_CAB = (
+    "Lay out", "Base frame", "Base on the plywood", "Column prep", "Stand columns and tie ring", "Ring group", "Arms and load cells", "Lift stack",
+    "Core stand", "Cables and dry run")
+STAGES = [ST_LAY, ST_B1, ST_B2, ST_COLP, ST_COL, ST_RING, ST_ARM, ST_LIFT, ST_CORE, ST_CAB]
+A_KEYS = ["A0", "A1a", "A1b", "A2", "A3", "A4", "A5", "A6", "A7", "A8"]          # assembly stage keys in build order
+A_STAGE = dict(zip(A_KEYS, STAGES))
 
 _t_ft = L_("base.t_foot_bolts")[0]
 _tn_cross = (2 * _t_ft, N["plywood_crossbar"], L_("hardware.tnuts_per_bracket"))                       # saddles a, b; plywood; t_joint -y face
@@ -702,37 +750,41 @@ _rails = len(PARTS["rail"]["instances"])
 _rail_nuts = fq("M4 drop-in T-nut")
 _ins = fq("M4 heat-set")
 _flange = fq("M4 x 16 socket head cap screw", "rails 96") - _rail_nuts - _ins           # block flange screws
+_WB = f"{WOOD_W} x {WOOD_W} x {WOOD_H}"
+_CELLBOX_SCREWS = fq("wood screw", "cell box to the plywood")
+_BOARD_SCREWS = fq("wood screw", "electrics board to the plywood")
+_ELEC_SCREWS = fq("wood screw", "isolator 2")
+_PLATES = 2 * N["columns"]
 
-# (no, phase, operation, parts, qty, minutes each)
+# (no, stage key, operation, parts, qty, minutes each)
 STEPS = [
     (1, "A0", "Lay out the parts against bom.md, print_list.md and the shop tables; mark columns a, b, c and the plywood corner (-457.2, -527.2). The slicer pass on the foot saddle, tower and collet comes before this step (print_list.md, order 0). This step places no fastener. The counts to lay out equal the Qty column of the Fasteners table in bom.md, with spares bought on top.", "", 1, 60),
-    (2, "A1", f"T-nuts into the crossbar slots from its two ends before anything covers a slot: top lines {_tn_cross[0]} (saddles a, b), bottom lines {_tn_cross[1]} (plywood), -y face {_tn_cross[2]} (corner brackets) = {sum(_tn_cross)} roll-in nuts. Crossbar nuts go in before the stem is set against it.", "t_crossbar", 1, 25),
-    (3, "A1", f"T-nuts into the stem from its free end y -518.5: top lines {_tn_stem[0]} (saddle c) + {_tn_stem[1]} (stand receiver), bottom lines {_tn_stem[2]} (plywood), side faces {_tn_stem[3]} (corner brackets) = {sum(_tn_stem)} roll-in nuts. The crossbar end is covered by the joints, so the nuts go in before the stem is set.", "t_stem", 1, 25),
-    (4, "A1", f"Set the stem against the crossbar centre and fit the two bought corner brackets (8020-14089), {N['t_joint']} M6 x {L_('hardware.screw_length_bracket')}; square the T with a 3-4-5 on the bar faces.", "t_stem, t_joint", 1, 30),
-    (5, "A1", f"Match-drill the plywood (drilling_templates.md, {N['plywood']} holes) with the base turned bottom up on the bench; lay the 60 x 2 floor strips on the sheet.", "", 1, 60),
-    (6, "A1", f"Bolt the base to the plywood from below: {N['plywood']} M6 x 25 with fender washers, snug.", "t_crossbar", 1, 45),
-    (7, "A1", f"Bolt the three foot saddles on their rows ({_t_ft} M6 x 22 each = {N['saddle']}, fender washers): a and b on the crossbar, c on the stem end. Saddles a and b are mirror images; c is square to the stem.", "foot_saddle", 3, 20),
-    (8, "A1", f"Bolt the stand receiver to the stem top ({N['stand']} M6 x 22); screw the cell box to the plywood beside foot c ({fq('wood screw')} wood screws), cable gland on the +x wall.", "stand_receiver, loadcell_box", 1, 30),
+    (2, "A1a", f"T-nuts into the crossbar slots from its two ends before anything covers a slot: top lines {_tn_cross[0]} (saddles a, b), bottom lines {_tn_cross[1]} (plywood), -y face {_tn_cross[2]} (corner brackets) = {sum(_tn_cross)} roll-in nuts. Crossbar nuts go in before the stem is set against it.", "t_crossbar", 1, 25),
+    (3, "A1a", f"T-nuts into the stem from its free end y -518.5: top lines {_tn_stem[0]} (saddle c) + {_tn_stem[1]} (stand receiver), bottom lines {_tn_stem[2]} (plywood), side faces {_tn_stem[3]} (corner brackets) = {sum(_tn_stem)} roll-in nuts. The crossbar end is covered by the joints, so the nuts go in before the stem is set.", "t_stem", 1, 25),
+    (4, "A1a", f"Set the stem against the crossbar centre and fit the two bought corner brackets (8020-14089), {N['t_joint']} M6 x {L_('hardware.screw_length_bracket')}; square the T with a 3-4-5 on the bar faces.", "t_stem, t_joint", 1, 30),
+    (5, "A1a", f"Set the base bottom up on the bench, lay the plywood sheet on it with the stem end 8.7 from the sheet edge and transfer the {N['plywood']} marks (the drilling is the plywood match-drill row of basement_hours.md; the positions are in drilling_templates.md); lay the 60 x 2 floor strips on the sheet.", "", 1, 60),
+    (6, "A1b", f"Bolt the base to the plywood from below: {N['plywood']} M6 x 25 with fender washers, snug.", "t_crossbar", 1, 45),
+    (7, "A1b", f"Bolt the three foot saddles on their rows ({_t_ft} M6 x 22 each = {N['saddle']}, fender washers): a and b on the crossbar, c on the stem end. Saddles a and b are mirror images; c is square to the stem.", "foot_saddle", 3, 20),
+    (8, "A1b", f"Bolt the stand receiver to the stem top ({N['stand']} M6 x 22); screw the cell box to the plywood beside foot c ({_CELLBOX_SCREWS} wood screws), cable gland on the +x wall.", "stand_receiver, loadcell_box", 1, 30),
     (9, "A2", f"Column prep on the bench: M4 drop-in T-nuts into the inboard rail slots ({_rail_per} per rail, {_col_dropin} per column, {fq('M4 drop-in T-nut')} in all) and {_skirt_per} M6 roll-in T-nuts into the outboard slot for the tower skirt ({N['tower_skirt']} in all), all from the top end.", "column", 3, 35),
-    (10, "A2", f"Tower on each column top: skirt bolts ({fq('M6 x 25 socket head cap screw', 'tower skirt')} M6 x 25) into the roll-in T-nuts, two M8 rods per column into the column cell bores (taps cut in the shop; {fq('M8 threaded rod')} rods, {fq('M8 nut + washer')} nuts and washers in the 16 mm pockets under the cap); the heat-set inserts are already in the tower.", "tower", 3, 35),
+    (10, "A2", f"Tower on each column top: skirt bolts ({fq('M6 x 25 socket head cap screw', 'tower skirt')} M6 x 25) into the roll-in T-nuts, two M8 rods per column into the column cell bores (the taps were cut in the column drilling stage; {fq('M8 threaded rod')} rods, {fq('M8 nut + washer')} nuts and washers in the 16 mm pockets under the cap); the heat-set inserts are already in the tower.", "tower", 3, 35),
     (11, "A2", f"Rails: lift rail at t -15 and stabilizer rail at t +15, {_rail_per} M4 x 16 each into the drop-in T-nuts and {_ins // _rails} into the tower inserts ({_rail_nuts} + {_ins} = {_rail_nuts + _ins} M4 x 16 for the six rails); rails uncut, factory bottom end down (hole 20 from the bottom end).", "rail", 6, 25),
-    (12, "A3", "Stand the three columns in the saddles (60.6 socket on the 60 column; the socket gives no retention, so hold each column plumb until the tie ring is on).", "column", 3, 15),
-    (13, "A3", f"Tie ring: nine printed arcs lapped on the towers, {fq('M5 hex nut')} laps M5 x 20 with nut under the lower tongue, {fq('M5 hex nut')} M5 into the tower wing inserts ({fq('M5 x 20 socket head cap screw', 'tie arc')} M5 x 20 and {fq('M5 hex nut')} M5 nuts in all); bridge arcs 2, 5 and 8 outboard of the drive motors.", "tie_segment", 1, 90),
-    (14, "A4", f"Ring group on the bench (before it goes on the columns): lift nuts floated on 3 shoulder screws each under the drill ring ({fq('5 x 12 shoulder screw')} shoulder screws); roller carriers with KRE32 studs on the stabilizer ring (22 N m); top brackets and bottom brackets on their rings with the washer plates; link sockets and link pipes with {fq('M5 x 50 screw')} M5 x 50 cross pins joining the rings; socket screws {fq('M5 x 20 socket head cap screw', 'link socket')} M5 x 20 and {fq('M5 x 30 socket head cap screw', 'link socket')} M5 x 30, bracket screws {fq('M5 x 25 socket head cap screw')} M5 x 25 and {fq('M5 x 30 socket head cap screw', 'bottom bracket')} M5 x 30.", "drill_ring, stabilizer_ring, roller_carrier, top_bracket, bottom_bracket, link_socket, link_pipe", 1, 240),
-    (15, "A4", f"Feed the ring group onto the rails from the bottom end: the six rail blocks go on the rails from the bottom end of the mounted rails, all three columns together, and are bolted to the ring group ({_flange} M4 x 16 in the rail block flanges); then set the ring group down on three wood blocks on the base, one per column. The ring group rests on the three wood blocks until the lead screws engage in step 19.", "rail", 1, 60),
-    (16, "A5", f"Arm post on the bench, before the arm goes on the column: set the post bottom face on the plate top over the two post-bolt holes, and put two M6 x 30 per post from under the plate into the two taps in the post bottom ({fq('M6 x 30 socket head cap screw')} in all), snug 8 N m (a working value). The pad goes on after the post (step 20). The ring group stays on the three wood blocks.", "descent_post, descent_arm", 3, 15),
-    (17, "A5", f"Cleat block on each column (shop-drilled through the block): four M8 x 110 per column ({fq('M8 x 110 socket head cap screw')} in all) with heads on the block face, 25 x 3 x 110 strip, D16 washer and nut on the far flank, nuts snug 2 N m; then the arm slid in along t over the heads; then one M6 x 100 keeper per column from the top ({fq('M6 x 100 socket head cap screw')} in all). The ring group stays on the three wood blocks.", "cleat_block, descent_arm", 3, 40),
-    (18, "A5", f"Load-cell seat on the column flank ({fq('M8 x 80 socket head cap screw')} M8 x 80 in all, strip 25 x 3 x 90, snug 2 N m), load-cell carrier on the anchor flank ({fq('M4 x 20 socket head cap screw')} M4 x 20 in all) with the cell unbolted, cells fitted after ({fq('M6 bolt, length to suit the cell')} M6 cell bolts). The ring group stays on the three wood blocks.", "loadcell_seat, loadcell_carrier", 3, 30),
-    (19, "A6", f"Lift stack per column: anchor block and cover on the carrier ({fq('M4 x 12 socket head cap screw')} M4 x 12), motor on {fq('M3 x 36 standoff')} M3 x 36 standoffs (4 per column) with {fq('M3 x 8 socket head cap screw')} M3 x 8, coupling, lead screw up through the lift nut in the drill ring with its journals in the anchor and top-guide bearings, locknut M10x0.75, top guide on the tower cap ({fq('M6 x 55 socket head cap screw')} M6 x 55), home switch ({fq('M2.5 x 8 screw')} M2.5 x 8). Turn each lead screw by hand until its lift nut carries the ring group; then take the three wood blocks out.", "anchor_block, liftmotor, jackscrew, top_guide", 3, 75),
-    (20, "A5", f"Descent pads on the arm posts, which are already bolted to the plates ({fq('M6 x 16 socket head cap screw', 'pad')} M6 x 16 in all); shim each pad with the steel shim set ({SHIM_TXT}) until the three pad faces lie in one plane within {PAD_TOL:g} mm (coplanar), then snug.", "descent_pad", 3, 30),
-    (21, "A7", f"Core stand: the stand receiver is bolted (step 8); fit the holder ({fq('M6 x 16 screw (holder')} M6 x 16), one collet (100 mm first), the PTFE washer and the wingnut. Fit the other collet sizes as they are printed.", "holder, collet, washer, wingnut", 1, 45),
-    (22, "A8", "Load-cell cable route: from each cell the lead runs outboard to the drop line at s 340 (strain relief), down the outboard flank of the column to the saddle, then along the base T-slot side faces to the cell box beside foot c; a and b ride the crossbar slot to the stem, then along the stem. Clip the leads in the slots every 150 mm. One M20 gland takes the 3 cell leads and 1 supply lead.", "loadcell_box", 1, 60),
-    (23, "A8", f"Mount the enable lamp ({L_('loadcell.lamp_hole_d'):g} mm hole) in the cell box and the isolator beside it. Wire the {N_DRIVERS} step-stick drivers (on hand), the {SUPPLY_V} V supply, the isolator and the enable lamp: the supply feeds the drivers through the isolator, the lamp lights while the drivers are powered, and each driver feeds one lift motor. Set each driver to Vref {VREF_V:g} V.", "loadcell_box, liftmotor", 1, 60),
-    (24, "A8", "First powered check of the three lift motors: from here on, before any hand goes under the drill ring or into the mesh, the drivers are locked out (isolator open, lockout tag on its hasp) and the enable lamp reads OFF. Close the isolator only with hands clear, confirm the enable lamp is ON, jog each lift motor a short way, then lock out again.", "liftmotor", 1, 30),
-    (25, "A8", f"Dry run of the load and unload sequence below with no core: travel the ring from the parking position ({PARK_ABOVE_START:g} mm above the start position) to the capture end ({L_('upper.park_stroke'):g} mm of travel) by hand command, with the enable lamp checked dark when the drivers are off.", "", 1, 30),
+    (12, "A3", "Stand the three columns in the saddles (60.6 socket on the 60 column). The socket gives no retention: strap each column to its saddle with a ratchet strap or two spring clamps (ordinary shop items) until the tie ring is on.", "column", 3, 15),
+    (13, "A3", f"Tie ring: nine printed arcs lapped on the towers, {fq('M5 hex nut')} laps M5 x 20 with nut under the lower tongue, {fq('M5 hex nut')} M5 into the tower wing inserts ({fq('M5 x 20 socket head cap screw', 'tie arc')} M5 x 20 and {fq('M5 hex nut')} M5 nuts in all); bridge arcs 2, 5 and 8 outboard of the drive motors. Two people fit the arcs while the columns are held plumb.", "tie_segment", 1, 90),
+    (14, "A4", f"Ring group on the bench (before it goes on the columns): lift nuts floated on 3 shoulder screws each under the drill ring ({fq('5 x 12 shoulder screw')} shoulder screws 5 x 12); roller carriers with track roller studs on the stabilizer ring (22 N m), each carrier on 2 shoulder screws from below through the D5 H7 ring holes ({fq('5 x 20 shoulder screw')} shoulder screws 5 x 20); top brackets and bottom brackets on their rings, with a ring-top strip (25 x 3 x 110) under the M5 heads of each top bracket; link sockets and link pipes with {fq('M5 x 50 screw')} M5 x 50 cross pins joining the rings; socket screws {fq('M5 x 20 socket head cap screw', 'link socket')} M5 x 20 and {fq('M5 x 30 socket head cap screw', 'link socket')} M5 x 30, bracket screws {fq('M5 x 25 socket head cap screw')} M5 x 25 and {fq('M5 x 30 socket head cap screw', 'bottom bracket')} M5 x 30. The heat-set inserts of the brackets and sockets are set in the shop first.", "drill_ring, stabilizer_ring, roller_carrier, top_bracket, bottom_bracket, link_socket, link_pipe", 1, 240),
+    (15, "A4", f"Set the three wood blocks ({_WB}) on the plywood at azimuths {WOOD_AZ[0]}, {WOOD_AZ[1]} and {WOOD_AZ[2]} deg under the stabilizer ring annulus (r 100 to 165 from the jig axis), clear of the crossbar, stem and saddles, and lift the ring group onto them: the stabilizer ring underside is then {WOOD_TOP} above the floor (the capture-end height {WOOD_MIN:g} is the minimum; the ring group does not sit lower). Put a 40 x 40 x 3 washer plate in each of the {_PLATES} bracket flange pockets, slide the six rail blocks up onto the rails from the bottom end until each meets its bracket flange, and bolt them ({_flange} M4 x 16). The ring group rests on the wood blocks until the lead screws engage in step 19.", "rail", 1, 60),
+    (16, "A5", f"Arm post on the bench, before the arm goes on the column: set the post bottom face on the plate top over the two post-bolt holes, and put two M6 x 30 per post from under the plate into the two taps in the post bottom ({fq('M6 x 30 socket head cap screw')} in all), snug 8 N m (a working value). The pad goes on after the post (step 20). The ring group stays on the wood blocks.", "descent_post, descent_arm", 3, 15),
+    (17, "A5", f"Cleat block on each column (shop-drilled through the block): four M8 x 110 per column ({fq('M8 x 110 socket head cap screw')} in all) with heads on the block face, 25 x 3 x 110 strip, D16 washer and nut on the far flank, nuts snug 2 N m; then the arm slid in along t over the heads; then one M6 x 100 keeper per column from the top ({fq('M6 x 100 socket head cap screw')} in all). The ring group stays on the wood blocks.", "cleat_block, descent_arm", 3, 40),
+    (18, "A5", f"Bench: bolt each anchor block to the wall of its load-cell carrier ({fq('M4 x 20 socket head cap screw')} M4 x 20 in all, 4 per column). Column: load-cell seat on the column flank ({fq('M8 x 80 socket head cap screw')} M8 x 80 in all, strip 25 x 3 x 90, snug 2 N m), the cell on the seat shelf, then the carrier-and-anchor unit on the cell ({fq('M6 bolt, length to suit the cell')} M6 cell bolts in all). The ring group stays on the wood blocks.", "loadcell_seat, loadcell_carrier, anchor_block", 3, 30),
+    (19, "A6", f"Lift stack per column: cover on the anchor block ({fq('M4 x 12 socket head cap screw')} M4 x 12), motor on {fq('M3 x 36 standoff')} M3 x 36 standoffs (4 per column) with {fq('M3 x 8 socket head cap screw')} M3 x 8, coupling, lead screw up through the anchor bearing and the lift nut in the drill ring with its journals in the anchor and top-guide bearings, locknut M10x0.75; the lead screw goes in before the top guide. Then the top guide on the tower cap ({fq('M6 x 55 socket head cap screw')} M6 x 55) and the home switch ({fq('M2.5 x 8 screw')} M2.5 x 8). Turn each lead screw by hand until its lift nut carries the ring group; then take the three wood blocks out.", "anchor_block, liftmotor, jackscrew, top_guide", 3, 75),
+    (20, "A5", f"Descent pads on the arm posts, which are already bolted to the plates ({fq('M6 x 16 socket head cap screw', 'pad')} M6 x 16 in all); shim each pad with the steel shim set ({SHIM_TXT}) until the three pad faces lie in one plane within {PAD_TOL:g} mm (coplanar), then snug. This step needs step 16 only and may be done before or after step 19.", "descent_pad", 3, 30),
+    (21, "A7", f"Core stand: the stand receiver is bolted (step 8); tap the four D5.0 holder holes M6 by hand (12 deep, cut in the printed part, no insert) and fit the holder ({fq('M6 x 16 screw (holder')} M6 x 16), one collet (100 mm first), the PTFE washer and the wingnut. Fit the other collet sizes as they are printed.", "holder, collet, washer, wingnut", 1, 45),
+    (22, "A8", "Load-cell cable route: from each cell the lead runs outboard to the drop line at s 340 (strain relief), down the outboard flank of the column to the saddle, then along the base T-slot side faces to the cell box beside foot c; a and b ride the crossbar slot to the stem, then along the stem. Clip the leads in the slots every 150 mm (a working value). One M20 gland takes the 3 cell leads and 1 supply lead.", "loadcell_box", 1, 60),
+    (23, "A8", f"Screw the electrics board to the plywood with {_BOARD_SCREWS} wood screws, 15 mm outboard (+x) of the cell box inside x {BOARD_X[0]} to {BOARD_X[1]}, y {BOARD_Y[0]} to {BOARD_Y[1]}. Screw the isolator, the {SUPPLY_V} V supply and the {N_DRIVERS} step-stick drivers to the board ({_ELEC_SCREWS} wood screws #6 x 1/2). Mount the enable lamp ({L_('loadcell.lamp_hole_d'):g} mm hole) in the cell box. With the supply unplugged from the wall and the isolator open, wire: supply to isolator to drivers; the enable lamp on the load side of the isolator, so it lights while the drivers are powered; each driver to its lift motor; the 3 home switches and the STEP, DIR and EN lines of Sean's controller to the drivers. Run each motor cable and each home-switch lead down the outboard flank of its column with the load-cell lead, clip every 150 mm (a working value), then along the base T-slot side faces to the board. Set each driver to Vref {VREF_V:g} V before the isolator is closed.", "loadcell_box, liftmotor", 1, 120),
+    (24, "A8", "First powered check of the three lift motors: from here on, before any hand goes under the drill ring or into the mesh, the drivers are locked out (with the enable lamp ON, open the isolator, hang the lockout tag and the padlock on its hasp, and watch the lamp go OFF). Close the isolator only with hands clear, confirm the enable lamp is ON, jog each lift motor a short way from Sean's controller, then lock out again.", "liftmotor", 1, 30),
+    (25, "A8", f"Dry run of the load and unload sequence below with no core: from Sean's controller, travel the ring from the parking position ({PARK_ABOVE_START:g} mm above the start position) to the capture end ({L_('upper.park_stroke'):g} mm of travel), with the enable lamp checked dark when the drivers are off.", "", 1, 30),
 ]
-STAGE_OF_STEP = {1: ST_LAY, **{k: ST_BASE for k in range(2, 9)}, **{k: ST_COL for k in range(9, 14)}, 14: ST_RING, 15: ST_RING,
-                 16: ST_ARM, 17: ST_ARM, 18: ST_ARM, 19: ST_LIFT, 20: ST_ARM, 21: ST_CORE, 22: ST_CAB, 23: ST_CAB, 24: ST_CAB, 25: ST_CAB}
+STAGE_OF_STEP = {n: A_STAGE[k] for n, k, *_ in STEPS}
 assert sorted(STAGE_OF_STEP) == [s[0] for s in STEPS]
 COVERS = {
     1: "none",
@@ -740,16 +792,16 @@ COVERS = {
     3: f"Fills the stem slots (top {_tn_stem[0] + _tn_stem[1]}, bottom {_tn_stem[2]}, side faces {_tn_stem[3]}). Covered by steps 4, 6, 7, 8. Needs: none.",
     4: "Covers the crossbar -y face and the stem side faces. Needs: steps 2 and 3.",
     5: "Needs: steps 3 and 4.",
-    6: "Covers the bottom slot lines of the crossbar and stem. Needs: steps 2, 3, 5.",
+    6: "Covers the bottom slot lines of the crossbar and stem. Needs: steps 2, 3, 5 and the plywood match-drill.",
     7: "Covers the top slot lines of the crossbar and stem under the saddles. Needs: steps 2, 3, 4.",
     8: "Covers the stem top slot lines under the stand receiver. Needs: step 3.",
     9: f"Fills the column slots ({_col_dropin} drop-in and {_skirt_per} roll-in per column). Covered by steps 10 and 11. Needs: none.",
-    10: "Covers the outboard slot with the tower skirt. Needs: step 9.",
+    10: "Covers the outboard slot with the tower skirt. Needs: step 9 and the column drilling (the M8 taps).",
     11: "Covers the inboard slots with the rails. Needs: steps 9 and 10.",
     12: "Needs: steps 7, 10, 11.",
     13: "Needs: step 12.",
     14: "Needs: none (bench).",
-    15: "Needs: steps 11, 13, 14. The three wood blocks go in.",
+    15: "Needs: steps 11, 13, 14. The three wood blocks go in first, then the ring group, then the rail blocks.",
     16: "Needs: step 15.",
     17: "Needs: step 15.",
     18: "Needs: step 15.",
@@ -757,7 +809,7 @@ COVERS = {
     20: "Needs: step 16.",
     21: "Needs: step 8.",
     22: "Needs: steps 8, 18.",
-    23: "Needs: steps 19, 22.",
+    23: "Needs: steps 8, 19, 22.",
     24: "Needs: step 23.",
     25: "Needs: steps 19, 20, 22, 23, 24.",
 }
@@ -766,16 +818,17 @@ assert sorted(COVERS) == [s[0] for s in STEPS]
 # Fasteners by stage: row index of FASTENERS -> stage, or a list of (stage, qty) for a split row. Totals per row are asserted.
 _F = {
     "M8 x 110": ST_ARM, "M8 hex nut": ST_ARM, "M8 washer D16": ST_ARM, "M8 x 80": ST_ARM, "M8 washer 24 x 2": ST_ARM, "M6 x 100": ST_ARM,
-    "M6 x 16 socket head cap screw|pad": ST_ARM, "M6 x 30": ST_ARM, "M6 x 55": ST_LIFT, "M6 x 25 socket head cap screw|tower skirt": ST_COL,
-    "M6 x 22": ST_BASE, "M6 x 25 socket head cap screw|plywood": ST_BASE, "M6 x 16 socket head cap screw|corner bracket": ST_BASE, "M6 fender": ST_BASE,
-    "M6 roll-in": [(ST_BASE, N["roll_in_base"]), (ST_COL, N["tower_skirt"])],
-    "M4 drop-in": ST_COL,
-    "M4 x 16": [(ST_COL, _rail_nuts + _ins), (ST_RING, _flange)],
-    "M4 x 20": ST_ARM, "M4 x 12": ST_LIFT, "5 x 12 shoulder": ST_RING, "M3 x 36": ST_LIFT, "M3 x 8": ST_LIFT, "M2.5 x 8": ST_LIFT,
+    "M6 x 16 socket head cap screw|pad": ST_ARM, "M6 x 30": ST_ARM, "M6 x 55": ST_LIFT, "M6 x 25 socket head cap screw|tower skirt": ST_COLP,
+    "M6 x 22": ST_B2, "M6 x 25 socket head cap screw|plywood": ST_B2, "M6 x 16 socket head cap screw|corner bracket": ST_B1, "M6 fender": ST_B2,
+    "M6 roll-in": [(ST_B1, N["roll_in_base"]), (ST_COLP, N["tower_skirt"])],
+    "M4 drop-in": ST_COLP,
+    "M4 x 16": [(ST_COLP, _rail_nuts + _ins), (ST_RING, _flange)],
+    "M4 x 20": ST_ARM, "M4 x 12": ST_LIFT, "5 x 12 shoulder": ST_RING, "5 x 20 shoulder": ST_RING, "M3 x 36": ST_LIFT, "M3 x 8": ST_LIFT, "M2.5 x 8": ST_LIFT,
     "M5 x 20 socket head cap screw|tie arc": ST_COL, "M5 hex nut": ST_COL, "M5 x 20 socket head cap screw|link socket": ST_RING,
     "M5 x 30 socket head cap screw|link socket": ST_RING, "M5 x 25": ST_RING, "M5 x 30 socket head cap screw|bottom bracket": ST_RING, "M5 x 50": ST_RING,
-    "M8 threaded rod": ST_COL, "M8 nut + washer": ST_COL, "M6 bolt, length": ST_ARM, "M6 x 16 screw (holder": ST_CORE,
-    "M4 heat-set": ST_COL, "M5 heat-set": [(ST_COL, 2 * N["towers"]), (ST_RING, fq("M5 heat-set") - 2 * N["towers"])], "M6 heat-set": ST_COL, "wood screw": ST_BASE,
+    "M8 threaded rod": ST_COLP, "M8 nut + washer": ST_COLP, "M6 bolt, length": ST_ARM, "M6 x 16 screw (holder": ST_CORE,
+    "M4 heat-set": ST_COLP, "M5 heat-set": [(ST_COLP, 2 * N["towers"]), (ST_RING, fq("M5 heat-set") - 2 * N["towers"])], "M6 heat-set": ST_COLP,
+    "wood screw|cell box to the plywood": ST_B2, "wood screw|electrics board to the plywood": ST_CAB, "wood screw|isolator 2": ST_CAB,
 }
 
 
@@ -799,11 +852,11 @@ def fast_by_stage():
 
 
 LOADSEQ = [
-    ("L1", "LOAD", "Lock out the drivers at the isolator and tag it (isolator open, lockout tag on the hasp); confirm the enable lamp is OFF before any hand goes under the drill ring or into the mesh."),
+    ("L1", "LOAD", "Lock out the drivers: with the enable lamp ON, open the isolator, hang the lockout tag and the padlock on the hasp, and watch the lamp go from ON to OFF. The enable lamp is OFF before any hand goes under the drill ring or into the mesh."),
     ("L2", "LOAD", f"With the ring at its parking position ({PARK_ABOVE_START:g} mm above the start position) and the wingnut backed off, set the collet for the core diameter on the stand, slide the core in with zero interference and feed its top up into the drill bore."),
     ("L3", "LOAD", "Hand-tighten the wingnut. Clear hands, tools and cables from the mesh and the ring."),
-    ("L4", "LOAD", "Only after hands are clear, restore power (close the isolator), confirm the enable lamp is ON, then command the lift."),
-    ("U1", "UNLOAD", "Park the ring, command stop, lock out the drivers and confirm the enable lamp is OFF before any reach under the ring or into the mesh."),
+    ("L4", "LOAD", "Only after hands are clear, restore power (remove the padlock and tag, close the isolator), confirm the enable lamp is ON, then command the lift from Sean's controller."),
+    ("U1", "UNLOAD", "Park the ring, command stop at Sean's controller, then lock out the drivers (enable lamp ON, open the isolator, tag and padlock on the hasp, lamp goes OFF) before any reach under the ring or into the mesh."),
     ("U2", "UNLOAD", "With the lockout in place, back the wingnut off, lift the core out, remove or swap the collet. Restore power only with hands clear."),
 ]
 
@@ -811,25 +864,26 @@ LOADSEQ = [
 def assembly_md():
     s = "# Assembly order\n\nThis file gives the order in which the jig goes together, the fasteners each step places, and the load and unload sequence.\n\n"
     s += "## Order constraints\n\n"
-    s += ("1. Before any hand goes under the drill ring or into the mesh, the drivers are locked out at the isolator and the enable lamp reads OFF. This holds from the first powered check (step 24) on.\n"
+    s += ("1. Before any hand goes under the drill ring or into the mesh, the drivers are locked out at the isolator: with the enable lamp ON the isolator is opened, the tag and padlock are hung on the hasp, and the lamp goes OFF. This holds from the first powered check (step 24) on.\n"
           f"2. The T-nuts go into each slot before the part that covers it. The {N['roll_in_base']} roll-in nuts go into the crossbar and the stem before the stem is set, and before any saddle, plywood, corner bracket or stand receiver. "
           f"The {N['tower_skirt']} roll-in and {_rail_nuts} drop-in nuts go into the column slots before the tower skirts and rails. The Covers and Needs column lists, for each step, the slots it fills and the steps that cover them.\n"
-          "3. From the step that puts the rail blocks on the rails (step 15) until the lead screws engage (step 19), the ring group rests on three wood blocks, one per column, and no step lifts it off them. The wood blocks come out when the lead screws carry the ring group.\n\n")
+          f"3. From the step that sets the ring group on the wood blocks (step 15) until the lead screws engage (step 19), the ring group rests on the three wood blocks ({_WB} mm, at azimuths {WOOD_AZ[0]}, {WOOD_AZ[1]} and {WOOD_AZ[2]} deg), and no step lifts it off them. The wood blocks come out when the lead screws carry the ring group.\n\n")
     s += "## Terms\n\n"
     s += ("The ring group is the drill ring, stabilizer ring, top brackets, bottom brackets, roller carriers, link sockets and link pipes joined as one unit. "
-          "A wood block is a cut block of wood that carries the ring group while the lead screws are not engaged. A rail block is an HGH15CA carriage on a rail.\n\n"
-          "The mesh is where the bevel gear of the drill ring meets its drive pinions.\n\n"
-          f"The drivers are the {N_DRIVERS} step-stick motor drivers that run the lift motors. The supply is the {SUPPLY_V} V DC source for them, the isolator is the 2-pole switch that cuts that supply, and the lockout tag hangs on the hasp of the isolator. "
-          f"The enable lamp is the {L_('loadcell.lamp_hole_d'):g} mm lamp in the cell box that lights while the drivers are powered. To lock out is to open the isolator, hang the tag on its hasp and see the enable lamp OFF.\n\n"
+          f"A wood block is a cut block of wood, {_WB} mm, that carries the ring group while the lead screws are not engaged. A rail block is an HGH15CA carriage on a rail. A cleat block is the steel block bolted through a column that carries the arm. An anchor block is the 6061 block under a lead screw that carries its bearing. Rail blocks, cleat blocks, anchor blocks and wood blocks are four different things. A washer plate is one of the six 40 x 40 x 3 steel plates in the bracket flange pockets under the rail block bolts; a strip is a 25 x 3 steel spreader strip (cleat, seat clamp or ring-top).\n\n"
+          "The jig axis is the vertical line through the plywood point 70 mm from the sheet centre toward the crossbar; the sheet corner is (-457.2, -527.2) in the world frame (x right, y toward the crossbar). Columns a, b and c: with the stem toward you, a is the left crossbar column (azimuth 150 deg), b the right (30 deg) and c the stem column (270 deg). The tower cap is the printed top of the tower that holds the 16 mm rod pockets and carries the top guide on 12 M6 x 55. The lift nut is the bronze flange nut on the lead screw, floated under the drill ring.\n\n"
+          "The mesh is where the bevel gear of the drill ring meets its drive pinions (Quinn's drive top end, release/topend/).\n\n"
+          f"The drivers are the {N_DRIVERS} step-stick motor drivers that run the lift motors, and the controller is Sean's own STEP/DIR controller that commands them (owned, not modelled). The electrics board is the shop board screwed to the plywood beside the cell box that carries the isolator, the supply and the drivers. The supply is the {SUPPLY_V} V DC source for them, the isolator is the 2-pole switch that cuts that supply, and the lockout tag hangs on the hasp of the isolator. "
+          f"The enable lamp is the {L_('loadcell.lamp_hole_d'):g} mm lamp in the cell box that lights while the drivers are powered. To lock out is to open the isolator with the enable lamp ON, hang the tag and the padlock on its hasp and watch the lamp go OFF.\n\n"
           f"The start position is the ring height from which travel is counted. The parking position is {PARK_ABOVE_START:g} mm above it, where cores are loaded. The capture end is {L_('upper.travel_max'):g} mm below the start position.\n\n"
           "Outboard is away from the jig axis. The bottom end of a rail is its factory end at the column foot. In the column frame, s runs outward from the jig axis, t runs across the column face from its centreline and z runs up; drilling_templates.md uses the same letters.\n\n")
     s += "## Order and access\n\n"
-    s += ("The ring group goes up the rails before the arms. The drill ring reaches 262 mm from the jig axis along its lobe axis and 265.04 mm at the lobe corners, and the arms start 170.99 mm out at heights of 1115 to 1232 mm above the floor, so the ring cannot pass an installed arm. "
+    s += ("The ring group goes up the rails before the arms. The drill ring reaches 262 mm from the jig axis along its lobe axis and 265.04 mm at the lobe corners, and the arm posts start 170.99 mm out (the arm plates 173.76 mm) at heights of 1115 to 1232 mm above the floor, so the ring cannot pass an installed arm. "
           "The arms, anchors, motors and cells go on after the ring group. Other order rules: the base is bolted to the plywood before the columns stand. The rail blocks go on from the bottom end of the rails. "
           "At each cleat block the bolts go in first with the nuts on the far flank, then the arm slides in along t, then the keeper goes in from the top. The rods and nuts go in under the tower cap before the cap. Every bolt through the column skin is snug only.\n\n"
-          "Two people handle the heavy pieces by hand. The columns are not fixed to the floor, and the plywood carries the base.\n\n")
-    s += "## Steps\n\nParts are model file names; bom.md gives the plain names. Phase is the stage's short code, also used in the day plan in basement_hours.md.\n\n"
-    s += table(["No", "Stage", "Operation", "Parts", "Covers and Needs", "Phase"], [[n, STAGE_OF_STEP[n], op, pa, COVERS[n], ph] for n, ph, op, pa, q, mn in STEPS])
+          "Two people handle the heavy pieces by hand. The columns are not fixed to the floor, and the plywood carries the base. The heat-set inserts are set in the shop (basement_hours.md, Heat-set inserts) before step 10 and step 14.\n\n")
+    s += "## Steps\n\nParts are model file names; bom.md gives the plain names. Stage is the stage name used in the day plan in basement_hours.md. Steps 19 and 20 may be done in either order; step 20 needs step 16 only.\n\n"
+    s += table(["No", "Stage", "Operation", "Parts", "Covers and Needs"], [[n, STAGE_OF_STEP[n], op, pa, COVERS[n]] for n, ph, op, pa, q, mn in STEPS])
     fb = fast_by_stage()
     s += "\n## Fasteners by stage\n\nThe quantities add up to the Qty column of the Fasteners table in bom.md; spares are bought on top.\n\n"
     rows = []
@@ -916,7 +970,7 @@ def ops():
     add("drill", "drill_ring", "drill 48 holes D3.3 to D29 on the drill press", 48, 2.5, "S3")
     add("tap", "drill_ring", "tap M4 x 9 through 12", 9, 3, "S3")
     add("drill", "stabilizer_ring", "drill 36 holes D5 to D5.8", 36, 2.0, "S3")
-    add("tap", "stabilizer_ring", "tap M6 x 6 through 20", 6, 3, "S3")
+    add("drill", "stabilizer_ring", "ream 6 x D5 H7 for the ISO 7379 shoulder screws (drill D4.8 first, ream through 20)", 6, 4, "S3")
     # arms
     add("mill", "descent_arm", "mill the plate blank to the outline and the tongue (plate 20 only, no post), 3 plates", 3, 90, "S4")
     add("drill", "descent_arm", "drill keeper D6.6 and 2 x D6.6 post bolt holes", 9, 2, "S4")
@@ -927,12 +981,15 @@ def ops():
     add("deburr", "descent_post", "deburr", 3, 5, "S4")
     # cleat blocks, pads
     add("mill", "cleat_block", "face to 32.5, mill the pocket 20.2 x 17.5 x 42, square the ends", 3, 45, "S2")
-    add("drill", "cleat_block", "4 x D9 and the keeper D6.6 / D5.0", 6, 2.5, "S2")
+    add("drill", "cleat_block", "6 holes per block: 4 x D9, the keeper D6.6 and the keeper tap drill D5.0 (3 blocks, 18 holes)", 18, 2.5, "S2")
     add("tap", "cleat_block", "tap M6 keeper", 3, 3, "S2")
     add("deburr", "cleat_block", "deburr", 3, 5, "S2")
     add("drill", "descent_pad", "2 x D6.6 and D11 counterbore", 6, 3, "S2")
     add("deburr", "descent_pad", "file the contact face flat", 3, 8, "S2")
-    add("drill", "strips and washer plates", "9 strips x 4 holes D9, 6 plates x 4 holes D4.5 (+ ring plates)", 60, 1.5, "S2")
+    add("drill", "cleat_strip", "3 strips x 4 holes D9", 12, 1.5, "S2")
+    add("drill", "seat_strip", "3 strips x 2 holes D9", 6, 1.5, "S2")
+    add("drill", "ring_top_strip", "3 strips x 4 holes D5.5", 12, 1.5, "S2")
+    add("drill", "washer_plate", "6 plates x 4 holes D4.5", 24, 1.5, "S2")
     # small machined
     add("mill", "loadcell_seat", "mill the L from the blank", 3, 60, "S2")
     add("drill", "loadcell_seat", "4 holes", 12, 2.5, "S2")
@@ -942,6 +999,7 @@ def ops():
     add("mill", "anchor_block", "bore D20 and D26 in one setup", 3, 25, "S2")
     add("drill", "anchor_block", "12 small holes", 36, 2.0, "S2")
     add("tap", "anchor_block", "tap M3 x 4 and M4 x 8 per block", 36, 2.5, "S2")
+    add("drill", "anchor_cover", "cover holes N6 (4 x D4.5) and N7 (D16), 5 per cover, 3 covers", 15, 2.5, "S2")
     add("mill", "top_guide", "mill the block", 3, 60, "S2")
     add("mill", "top_guide", "bore D18 / D26 / D28 in one setup", 3, 30, "S2")
     add("drill", "top_guide", "4 x D6.6 and 2 x D2.1", 18, 2.0, "S2")
@@ -957,10 +1015,11 @@ def ops():
     # plywood
     add("drill", "plywood", "match-drill 42 holes D6.6 with pilot check and D20 x 8 counterbore from the underside", 42, 5.5, "S6")
     # inserts and print set-up
+    add("tap", "holder", "tap 4 x M6 (D5.0 x 12) in the printed holder, no insert", 4, 3, "A7")
     add("insert", "tower", "heat-set 8 x M4, 4 x M6, 2 x M5", 3, 21, "P1")
     add("insert", "link_socket", "heat-set 4 x M5", 6, 6, "P1")
     add("insert", "top_bracket, bottom_bracket", "heat-set 4 + 6 M5", 3, 15, "P1")
-    jobs = 3 + 3 + 5 + 6 + 2 + 1 + 1 + 1 + 1 + 6
+    jobs = sum(QUEUE_JOBS)
     add("print", "all printed parts", "set-up and removal per print job (jobs counted in print_list.md order: 3 saddles, 3 towers, 5 arc plates, 6 brackets, 2 socket plates, stand, holder, wingnut, 7 collets); taken from the day each job starts", jobs, 20, "PJ")
     add("print", "slicer", "slicer pass on foot saddle, tower, collet before the first print", 1, 180, "P0")
     for n, ph, op, pa, q, mn in STEPS:
@@ -970,48 +1029,50 @@ def ops():
 
 STEP_TITLE = {
     1: "Lay out the parts and mark the plywood corner", 2: "T-nuts into the crossbar slots", 3: "T-nuts into the stem slots",
-    4: "Set the stem on the crossbar with the corner brackets", 5: "Match-drill the plywood", 6: "Bolt the base to the plywood",
+    4: "Set the stem on the crossbar with the corner brackets", 5: "Set the base bottom up and transfer the plywood marks", 6: "Bolt the base to the plywood",
     7: "Bolt on the three foot saddles", 8: "Bolt on the stand receiver and the cell box", 9: "Column prep: drop-in and roll-in T-nuts",
     10: "Fit the towers", 11: "Fit the rails", 12: "Stand the columns in the saddles", 13: "Fit the tie ring",
-    14: "Build the ring group on the bench", 15: "Feed the ring group onto the rails and set it on the wood blocks",
+    14: "Build the ring group on the bench", 15: "Set the ring group on the wood blocks and bolt the rail blocks",
     16: "Bolt the arm posts to the arms", 17: "Fit the cleat blocks, arms and keepers", 18: "Fit the load-cell seats and carriers",
     19: "Fit the lift stack and take out the wood blocks", 20: "Fit and shim the descent pads", 21: "Fit the core stand",
-    22: "Run the load-cell cable route", 23: "Mount the lamp and wire the drivers", 24: "First powered check under lockout", 25: "Dry run",
+    22: "Run the load-cell cable route", 23: "Mount the electrics board, lamp and drivers and wire them", 24: "First powered check under lockout", 25: "Dry run",
 }
 assert sorted(STEP_TITLE) == [x[0] for x in STEPS]
 PH_NAME = {"P0": "Slicer pass", "S1": "Saw cuts", "S2": "Small machined parts", "S3": "Rings", "S4": "Arms", "S5": "Column drilling",
-           "S6": "Plywood match-drill", "P1": "Heat-set inserts", "PJ": "Print set-up",
-           "A0": ST_LAY, "A1": ST_BASE, "A2": ST_COL, "A3": ST_COL, "A4": ST_RING, "A5": ST_ARM, "A6": ST_LIFT, "A7": ST_CORE, "A8": ST_CAB}
+           "S6": "Plywood match-drill", "P1": "Heat-set inserts", "PJ": "Print set-up", **A_STAGE}
 
 
 def ph_label(k):
-    """Name shown in the day plan; assembly stages carry their short code after the name."""
-    return f"{PH_NAME[k]} {k}" if k.startswith("A") else PH_NAME[k]
+    """Name shown in the day plan: the stage name of the Stage column in assembly_order.md, or the shop work name."""
+    return PH_NAME[k]
 
 
 PHASES = [
-    # key, label, depends on print group (or None), order
+    # key, label, depends on print group (or None)
     ("P0", "Slicer pass and print set-up", None),
     ("S1", "Saw cuts", None),
-    ("S2", "Cleat blocks, pads, small machined parts, lathe", None),
-    ("S3", "Rings: jigsaw, drill, tap", None),
+    ("S2", "Cleat blocks, pads, strips, small machined parts, lathe", None),
+    ("S3", "Rings: jigsaw, drill, ream, tap", None),
     ("S4", "Arms (mill)", None),
     ("P1", "Heat-set inserts", "brackets"),
-    ("S6", "Plywood match-drill", "foot_saddle"),
     ("A0", "Lay out", None),
-    ("A1", "Base build", "foot_saddle"),
-    ("A2", "Column prep, towers, rails", "tower"),
+    ("A1a", "Base frame", None),
+    ("S6", "Plywood match-drill", None),
+    ("A1b", "Base on the plywood", "stand_receiver"),
     ("S5", "Column drilling through guides", None),
+    ("A2", "Column prep, towers, rails", "tower"),
     ("A3", "Stand columns, tie ring", "tie_segment"),
-    ("A4", "Ring group, feed up the rails", "link_socket"),
-    ("A5", "Arms, cleats, load-cell seats, pads", None),
+    ("A4", "Ring group, wood blocks, rail blocks", "link_socket"),
+    ("A5", "Arms, cleats, load-cell seats, anchors, pads", None),
     ("A6", "Lift stack", None),
     ("A7", "Core stand", "collet1"),
-    ("A8", "Cables, lamp and drivers, dry run", None),
+    ("A8", "Electrics, cables, lamp and drivers, dry run", None),
 ]
 
 
 def schedule(O):
+    """Day plan. Within a day the phases run in list order and a phase that finishes hands the rest of the day to the next eligible phase, so the
+    day plan runs hands at the full hours of each day while work remains."""
     hours = {}
     for r in O:
         hours[r[6]] = hours.get(r[6], 0.0) + r[4] * r[5] / 60.0
@@ -1021,44 +1082,47 @@ def schedule(O):
     for job, key, h, note in QUEUE:
         cum += h
         done[key] = math.ceil(cum / 20.0)
-    NJ = [3, 3, 5, 6, 2, 1, 1, 1, 1, 6]
+    NJ = QUEUE_JOBS
     over = {}
     cum2 = 0.0
     for (job, key, h, note), nj in zip(QUEUE, NJ):
         d0 = int(cum2 // 20.0) + 1
         over[d0] = over.get(d0, 0.0) + nj * 20.0 / 60.0
         cum2 += h
-    start = {}
     plan = []
     remaining = {k: hours.get(k, 0.0) for k, _, _ in PHASES}
     ph_done = {}
     day = 1
-    log = []
     waiting_days = 0
+    deps = {k: dep for k, _, dep in PHASES}
+
+    def eligible(k, day):
+        if remaining[k] <= 1e-6:
+            return False
+        if deps[k] and done[deps[k]] >= day:
+            return False
+        if k in A_KEYS and k != "A0":                              # assembly stages run in build order
+            if any(remaining[x] > 1e-6 for x in A_KEYS[1:A_KEYS.index(k)]):
+                return False
+        if k == "S6" and remaining["A1a"] > 1e-6:                  # match-drill after the base frame is set up (steps 2 to 5)
+            return False
+        if k == "A1b" and remaining["S6"] > 1e-6:                  # base bolted to the drilled plywood
+            return False
+        if k == "A2" and remaining["S5"] > 1e-6:                   # column drilling and the M8 taps before column prep
+            return False
+        if k in ("A5", "A4") and (remaining["S2"] > 1e-6 or remaining["S3"] > 1e-6 or remaining["S4"] > 1e-6 or (remaining["S5"] > 1e-6 and k == "A5")):
+            return False
+        if k == "S5" and remaining["S2"] > 1e-6:
+            return False
+        return True
+
     while any(v > 1e-6 for v in remaining.values()) and day < 90:
         wd = (day - 1) % 7
         cap = (4.0 if wd < 5 else 8.0) - min(over.get(day, 0.0), 2.0)
-        todo = []
-        for k, label, dep in PHASES:
-            if remaining[k] <= 1e-6:
-                continue
-            if dep and done[dep] >= day:
-                continue
-            # A-phases are sequenced: need previous A-phase dependencies
-            if k.startswith("A") and k != "A0":
-                prev = [kk for kk, _, _ in PHASES if kk.startswith("A") and kk < k and kk != "A0"]
-                if any(remaining[x] > 1e-6 for x in prev):
-                    continue
-            if k == "A1" and (remaining["S6"] > 1e-6 or remaining["A0"] > 1e-6):
-                pass
-            if k in ("A5", "A4") and (remaining["S2"] > 1e-6 or remaining["S3"] > 1e-6 or remaining["S4"] > 1e-6 or remaining["S5"] > 1e-6 and k == "A5"):
-                continue
-            if k == "S5" and (remaining["S2"] > 1e-6):
-                continue
-            todo.append(k)
         used, did = 0.0, []
-        for k in todo:
-            if used >= cap - 1e-6:
+        while used < cap - 1e-6:
+            k = next((k for k, _, _ in PHASES if eligible(k, day)), None)
+            if k is None:
                 break
             take = min(cap - used, remaining[k])
             remaining[k] -= take
@@ -1066,7 +1130,6 @@ def schedule(O):
             did.append(f"{ph_label(k)} {take:.1f} h")
         if not did:
             waiting_days += 1
-        pj = [j for j, (job, key, h, n) in enumerate(QUEUE, 1) if False]
         plan.append((day, cap, did + ([f"print set-up {min(over.get(day, 0.0), 2.0):.1f} h"] if over.get(day) else [])))
         for k in remaining:
             if remaining[k] <= 1e-6 and k not in ph_done:
@@ -1112,9 +1175,9 @@ def hours_md():
         per_part[part] = per_part.get(part, 0.0) + h
     top = sorted(per_part.items(), key=lambda x: -x[1])[:3]
     s += "\nThe three longest hand jobs, by part and across all processes: " + "; ".join(f"{NAME.get(p, p)} {h:.1f} h" for p, h in top) + ".\n"
-    s += ("\n## Day plan\n\nStart on a Monday: days 1 to 5 are weekdays at 4 h, and days 6 and 7 are weekend days at 8 h (working values). "
+    s += ("\n## Day plan\n\nStart on a Monday: days 1 to 5 are weekdays at 4 h, and days 6 and 7 are weekend days at 8 h (working values). Hours available is net of the print set-up hours of that day. "
           "Print jobs run in the order of print_list.md at 20 h per day on the printer, and each stage waits for the printed parts it needs. "
-          "Assembly stages carry the short code from the Phase column of assembly_order.md.\n\n")
+          "Assembly stages carry the stage names of the Stage column of assembly_order.md. A stage starts as soon as the one before it is done, on the same day when hours remain, so the finish day is the day the last hour is worked.\n\n")
     cum = 0.0
     jobs_by_day = {}
     for job, key, h, n in QUEUE:

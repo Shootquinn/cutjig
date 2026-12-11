@@ -1,6 +1,6 @@
 {
  "sentinel": "SWEEP_OK",
- "run_started_epoch": 1796888109.8918235,
+ "run_started_epoch": 1796962828.0174615,
  "dz_range": [
   -500.0,
   135.15999999999997
@@ -1783,6 +1783,26 @@
   {
    "kind": "added",
    "static": "anchor_block_a",
+   "moving": "head_carrier_a_0",
+   "min": 60.237,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
+   "moving": "head_carrier_a_1",
+   "min": 50.589,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_a",
    "moving": "head_linksocket_210_bot_0",
    "min": 96.719,
    "dz_at_min": 135.15999999999997,
@@ -2069,6 +2089,26 @@
     "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
     "gap_mm": 6.946
    }
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_carrier_b_0",
+   "min": 50.589,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_b",
+   "moving": "head_carrier_b_1",
+   "min": 60.237,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
   },
   {
    "kind": "added",
@@ -2383,6 +2423,26 @@
   {
    "kind": "added",
    "static": "anchor_block_c",
+   "moving": "head_carrier_c_0",
+   "min": 69.015,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
+   "moving": "head_carrier_c_1",
+   "min": 69.015,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "anchor_block_c",
    "moving": "head_linksocket_210_bot_1",
    "min": 97.486,
    "dz_at_min": 135.15999999999997,
@@ -2679,6 +2739,26 @@
     "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
     "gap_mm": 6.946
    }
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_carrier_a_0",
+   "min": 64.99,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_a",
+   "moving": "head_carrier_a_1",
+   "min": 56.165,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
   },
   {
    "kind": "added",
@@ -2989,6 +3069,26 @@
     "family": "S-1 bottom-bracket bolt heads to anchor block / cover",
     "gap_mm": 6.946
    }
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_carrier_b_0",
+   "min": 56.165,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_b",
+   "moving": "head_carrier_b_1",
+   "min": 64.99,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
   },
   {
    "kind": "added",
@@ -3313,6 +3413,26 @@
   {
    "kind": "added",
    "static": "anchor_cover_c",
+   "moving": "head_carrier_c_0",
+   "min": 73.201,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
+   "moving": "head_carrier_c_1",
+   "min": 73.201,
+   "dz_at_min": 135.15999999999997,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "anchor_cover_c",
    "moving": "head_nutscrew_c_0",
    "min": 79.9,
    "dz_at_min": -500.0,
@@ -3542,6 +3662,26 @@
    "min": 34.908,
    "dz_at_min": -60.0,
    "measured": 28,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_carrier_a_0",
+   "min": 90.122,
+   "dz_at_min": 130.0,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_a",
+   "moving": "head_carrier_a_1",
+   "min": 88.043,
+   "dz_at_min": 130.0,
+   "measured": 0,
    "samples": 65,
    "overlap_mm3": 0.0
   },
@@ -3832,6 +3972,26 @@
    "min": 34.908,
    "dz_at_min": -60.0,
    "measured": 28,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_carrier_b_0",
+   "min": 88.043,
+   "dz_at_min": 130.0,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_b",
+   "moving": "head_carrier_b_1",
+   "min": 90.122,
+   "dz_at_min": 130.0,
+   "measured": 0,
    "samples": 65,
    "overlap_mm3": 0.0
   },
@@ -4168,6 +4328,26 @@
   {
    "kind": "added",
    "static": "jackscrew_c",
+   "moving": "head_carrier_c_0",
+   "min": 90.796,
+   "dz_at_min": 130.0,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
+   "moving": "head_carrier_c_1",
+   "min": 90.796,
+   "dz_at_min": 130.0,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "jackscrew_c",
    "moving": "head_nutscrew_c_0",
    "min": 8.0,
    "dz_at_min": -500.0,
@@ -4463,6 +4643,26 @@
   {
    "kind": "added",
    "static": "liftmotor_a",
+   "moving": "head_carrier_a_0",
+   "min": 68.077,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
+   "moving": "head_carrier_a_1",
+   "min": 59.953,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_a",
    "moving": "head_stabbracket_a_0",
    "min": 56.641,
    "dz_at_min": 60.0,
@@ -4667,6 +4867,26 @@
    "min": 14.804,
    "dz_at_min": -180.0,
    "measured": 226,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "head_carrier_b_0",
+   "min": 59.953,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_b",
+   "moving": "head_carrier_b_1",
+   "min": 68.077,
+   "dz_at_min": 60.0,
+   "measured": 0,
    "samples": 65,
    "overlap_mm3": 0.0
   },
@@ -4883,6 +5103,26 @@
   {
    "kind": "added",
    "static": "liftmotor_c",
+   "moving": "head_carrier_c_0",
+   "min": 75.85,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
+   "moving": "head_carrier_c_1",
+   "min": 75.85,
+   "dz_at_min": 60.0,
+   "measured": 0,
+   "samples": 65,
+   "overlap_mm3": 0.0
+  },
+  {
+   "kind": "added",
+   "static": "liftmotor_c",
    "moving": "head_stabbracket_c_0",
    "min": 55.819,
    "dz_at_min": 60.0,
@@ -5014,7 +5254,7 @@
    "kind": "added",
    "static": "top_guide_a",
    "moving": "link_socket_210_top",
-   "min": 95.208,
+   "min": 95.189,
    "dz_at_min": 135.15999999999997,
    "measured": 0,
    "samples": 65,
@@ -5094,7 +5334,7 @@
    "kind": "added",
    "static": "top_guide_a",
    "moving": "head_ringbracket_a_1",
-   "min": 18.35,
+   "min": 18.349,
    "dz_at_min": 135.15999999999997,
    "measured": 52,
    "samples": 65,
@@ -5194,7 +5434,7 @@
    "kind": "added",
    "static": "top_guide_b",
    "moving": "head_linksocket_330_top_1",
-   "min": 98.829,
+   "min": 98.827,
    "dz_at_min": 135.15999999999997,
    "measured": 0,
    "samples": 65,
@@ -5314,7 +5554,7 @@
    "kind": "added",
    "static": "top_guide_c",
    "moving": "top_bracket_c",
-   "min": 23.8,
+   "min": 23.796,
    "dz_at_min": 135.15999999999997,
    "measured": 30,
    "samples": 65,
@@ -5334,7 +5574,7 @@
    "kind": "added",
    "static": "top_guide_c",
    "moving": "link_socket_210_top",
-   "min": 78.348,
+   "min": 78.336,
    "dz_at_min": 135.15999999999997,
    "measured": 0,
    "samples": 65,
@@ -5344,7 +5584,7 @@
    "kind": "added",
    "static": "top_guide_c",
    "moving": "link_socket_330_top",
-   "min": 71.567,
+   "min": 71.541,
    "dz_at_min": 135.15999999999997,
    "measured": 0,
    "samples": 65,
@@ -5354,7 +5594,7 @@
    "kind": "added",
    "static": "top_guide_c",
    "moving": "head_linksocket_210_top_1",
-   "min": 99.867,
+   "min": 99.853,
    "dz_at_min": 135.15999999999997,
    "measured": 0,
    "samples": 65,
@@ -5364,7 +5604,7 @@
    "kind": "added",
    "static": "top_guide_c",
    "moving": "head_linksocket_330_top_0",
-   "min": 93.462,
+   "min": 93.434,
    "dz_at_min": 135.15999999999997,
    "measured": 0,
    "samples": 65,
@@ -5374,7 +5614,7 @@
    "kind": "added",
    "static": "top_guide_c",
    "moving": "head_linksocket_330_top_2",
-   "min": 95.79,
+   "min": 95.762,
    "dz_at_min": 135.15999999999997,
    "measured": 0,
    "samples": 65,
@@ -5444,7 +5684,7 @@
    "kind": "added",
    "static": "top_guide_c",
    "moving": "head_ringbracket_c_3",
-   "min": 17.127,
+   "min": 17.111,
    "dz_at_min": 135.15999999999997,
    "measured": 52,
    "samples": 65,
@@ -6011,6 +6251,12 @@
    "head_botbracket_c_1",
    "head_botbracket_c_2",
    "head_botbracket_c_3",
+   "head_carrier_a_0",
+   "head_carrier_a_1",
+   "head_carrier_b_0",
+   "head_carrier_b_1",
+   "head_carrier_c_0",
+   "head_carrier_c_1",
    "head_linksocket_210_bot_0",
    "head_linksocket_210_bot_1",
    "head_linksocket_210_bot_2",
@@ -6116,7 +6362,7 @@
    "top_bracket_b",
    "top_bracket_c"
   ],
-  "added_pairs_total": 2160,
+  "added_pairs_total": 2268,
   "added_pairs_recorded_under_mm": 100.0,
   "named_exceptions": 36,
   "open_under_g_min": [],

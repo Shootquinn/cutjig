@@ -55,7 +55,7 @@ def main():
         sol, rec = m.step8_holder(p)
         L.export_part("holder", [("holder", sol)], {
             "module": "build_parts/holder.py", "make": "printed", "material": "printed", "print_placement": {"holder": m.step8_holder_rot()},
-            "record": rec, "features": ["tube with full-length inner cone", "flange", "collar", "key 11.56 at 37 deg", "notch for the collet key", "4 x M6 inserts"]})
+            "record": rec, "features": ["tube with full-length inner cone", "flange", "collar", "key 11.56 at 37 deg", "notch for the collet key", "4 x M6 tapped D5.0 x 12 (no insert), D6.6 clearance through the collar ring"]})
     if "nut" in want:
         m = load("nut")
         sol, rec = m.step8_wingnut(p)

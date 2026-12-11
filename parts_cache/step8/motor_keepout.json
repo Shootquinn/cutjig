@@ -2,6 +2,7 @@
  "module": "build_parts/lift_stack.py",
  "make": "keep-out prism (not a part)",
  "material": "none",
+ "not_a_part": true,
  "features": [
   "42.3 square from the motor mounting face down liftmotor.rear_keepout 95"
  ],

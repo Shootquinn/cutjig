@@ -1,7 +1,7 @@
 """Step 8.75 P-1 parity suite: each converted PartDesign FCStd matches its parts_cache/step8/<part>.json record within 0.1 %.
 Pure python on JSON; pytest never launches FreeCAD. Inputs: parts_cache/step8/*.json (the record) and results/probes/step8_fcstd.json
-(tests/probes/probe_step8_fcstd.py under freecadcmd, read-only on every FCStd). Controls read results/probes/step8_fcstd_controls.json
-(tests/probes/make_step8_fcstd_controls.py, built under freecadcmd at test time into STEP8_FCSTD_CTRL or results/probes/_ctrl_tmp).
+(tests/probes/probe_step8_fcstd.py under freecadcmd, read-only on every FCStd). Controls read step8_fcstd_controls.json (in the controls folder)
+(tests/probes/make_step8_fcstd_controls.py, built under freecadcmd at test time into STEP8_FCSTD_CTRL or a fresh folder under the temp root; the controls JSON is written there too, the tree stays clean).
 
 Rows (every message starts "part <id>" or "control <id>")
 FP-1 parts_cache/step8/<part>.FCStd exists                                          (per part design)
@@ -36,7 +36,7 @@ from build_parts import common
 ROOT = common.ROOT
 META_DIR = ROOT / "parts_cache" / "step8"
 PROBE = pathlib.Path(os.environ.get("STEP8_FCSTD_PROBE") or ROOT / "results" / "probes" / "step8_fcstd.json")
-CTRL = ROOT / "results" / "probes" / "step8_fcstd_controls.json"
+CTRL = None             # set by build_controls(): <controls folder>/step8_fcstd_controls.json
 SENTINEL = "STEP8_FCSTD_PROBE_OK"
 REL_TOL = 1e-3          # 0.1 %
 BBOX_ABS = 0.01         # mm
@@ -348,25 +348,27 @@ def test_FP12_revolution_axis_survives_reload(pid, rec):
 CP = None
 CTRL_DIR = None
 MAKE = ROOT / "tests" / "probes" / "make_step8_fcstd_controls.py"
-CTRL_TMP = ROOT / "results" / "probes" / "_ctrl_tmp"
 _BUILT = {}
 
 
 def build_controls():
-    """Build the planted controls under freecadcmd once per session: into STEP8_FCSTD_CTRL if set, else results/probes/_ctrl_tmp
-    (removed by ctrl_cleanup). Writes results/probes/step8_fcstd_controls.json and returns (probe, folder)."""
+    """Build the planted controls under freecadcmd once per session: into STEP8_FCSTD_CTRL if set, else a fresh folder under the temp root (TMP / TEMP,
+    removed by ctrl_cleanup). Writes <folder>/step8_fcstd_controls.json and returns (probe, folder); nothing is written under the repo tree."""
     import shutil
     import subprocess
+    import tempfile
+    global CTRL
     if _BUILT:
         return _BUILT["cp"], _BUILT["dir"]
     named = os.environ.get("STEP8_FCSTD_CTRL")
-    d = pathlib.Path(named) if named else CTRL_TMP
-    if d.exists():
-        shutil.rmtree(d)
-    d.mkdir(parents=True)
-    CTRL.parent.mkdir(parents=True, exist_ok=True)
-    if CTRL.exists():
-        CTRL.unlink()
+    if named:
+        d = pathlib.Path(named)
+        if d.exists():
+            shutil.rmtree(d)
+        d.mkdir(parents=True)
+    else:
+        d = pathlib.Path(tempfile.mkdtemp(prefix="step8_fcstd_ctrl_"))
+    CTRL = d / "step8_fcstd_controls.json"
     env = dict(os.environ, STEP8_FCSTD_CACHE=str(d), STEP8_FCSTD_STEP=str(d), STEP8_FCSTD_OUT=str(CTRL), PYTHONDONTWRITEBYTECODE="1")
     run = subprocess.run([str(common.freecadcmd_path()), str(MAKE)], cwd=str(ROOT), env=env, capture_output=True, text=True, timeout=900)
     cp = load_probe(CTRL)

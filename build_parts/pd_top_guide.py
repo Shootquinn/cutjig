@@ -19,12 +19,12 @@ import step8lib as L  # noqa: E402
 S0, S1, S_STEP = 180.0, 281.0, 226.0        # cap s range; the wide part (t to 30) starts at s 226
 T_SW, T_WIDE = 20.8, 30.0                   # switch-side |t| (suite W3 envelope); |t| over the head
 TAP_S, TAP_D, TAP_DEPTH, TAP_Z = (191.0, 202.0), 2.1, 8.0, 1908.0
-MARGIN = 0.02                               # env_clip margin inside Quinn's boxes
+MARGIN = 0.0                                # env_clip margin inside Quinn's boxes (0.0 since Loftsman F-1)
 OVER = 1.0                                  # sketch overshoot of the saw-cut pockets (mm)
 
 
 def clip_box(LS, p, d, x):
-    """World clip box of lift_stack.env_clip (same arithmetic): [xmin, ymin, zmin, xmax, ymax, zmax] with the 0.02 margin applied."""
+    """World clip box of lift_stack.env_clip (same arithmetic): [xmin, ymin, zmin, xmax, ymax, zmax] with the margin (0.0) applied."""
     import math
     q, dr = d["q"], L.G(p, "frame_upper.radius") - 290.0
     ids = [f"guide_{x}", f"bracket_guide_{x}", f"stop_sleeve_{x}", f"home_switch_{x}"]

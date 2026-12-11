@@ -4,10 +4,10 @@
  "material": "aluminium",
  "features": [
   "guide cap on the tower head, s 180 to 281, z_S 1902.55 to 1949.71; |t| 25 at the screw, 30 over the head",
-  "6000-2RS seat D26 x 8, mid-plane z_S 1929.55; D28 relief above; D18 through below",
+  "6000-2RS seat D26 x 8, mid-plane z_S 1934.71 (jackscrew.guide_bearing_z 1853.66 + datum 81.05); D28 relief above; D18 through below",
   "underside is the stop face z_S 1902.55 (top_guide.stop_face_z): the Dold EBFM14x3 body top lands on it at top_stop",
   "4 x D6.6 M6 clearance at s 255 / 276, t +-15 into the tower head inserts",
-  "2 x M2.5 tapped for the home switch on 8.3 standoffs; trip on the top-bracket washer plate"
+  "2 x M2.5 tapped (D2.1, no insert in aluminium) for the home switch on 8.3 standoffs; trip on the top-bracket washer plate"
  ],
  "part": "top_guide",
  "step": "output/step8/top_guide.step",
@@ -16,10 +16,10 @@
    "id": "top_guide_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 201845.393,
+   "volume_mm3": 201866.217,
    "bbox": [
-    -258.333,
-    77.52,
+    -258.353,
+    77.5,
     1902.55,
     -145.485,
     158.513,
@@ -30,13 +30,13 @@
    "id": "top_guide_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 201845.393,
+   "volume_mm3": 201866.217,
    "bbox": [
-    152.555,
+    152.535,
     71.987,
     1902.55,
     253.753,
-    166.461,
+    166.481,
     1949.71
    ]
   },
@@ -44,13 +44,13 @@
    "id": "top_guide_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 206282.196,
+   "volume_mm3": 206426.015,
    "bbox": [
     -20.8,
-    -280.98,
+    -281.0,
     1902.55,
-    29.98,
-    -180.02,
+    30.0,
+    -180.0,
     1949.71
    ]
   }

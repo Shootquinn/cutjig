@@ -384,7 +384,7 @@ def check_K10(c):
         "plywood": (len(RC.leaf(params(), "base.plywood_bolts")), r"plywood to bottom-slot"),
         "bottom bracket": (probe_count(r"^head_stabbracket_[abc]_\d+$"), r"bottom bracket arm"),
         "top bracket": (probe_count(r"^head_topbracket_[abc]_\d+$"), r"top bracket feet"),
-        "shoulder": (probe_count(r"^head_nutscrew_[abc]_\d+$"), r"shoulder screw|nut flange"),
+        "shoulder": (probe_count(r"^head_(?:nutscrew|carrier)_[abc]_\d+$"), r"shoulder screw|nut flange"),
         "standoff M3 x 36": (4 * len(ids_of("liftmotor")), r"standoff"),
     }
     for k, (q, rx) in need.items():
@@ -653,6 +653,17 @@ def _ops_total_h(c):
     return t
 
 
+def _work(r):
+    """The day plan's work cell: the column whose header starts "Sean's work" (the header may read "(phase, hours)" or "(stage, hours)")."""
+    k = next((k for k in r if k.startswith("sean's work")), None)
+    return r.get(k, "") if k else ""
+
+
+def _work_items(r):
+    """[(stage name, hours)] of a day plan row; a trailing short code (A0 to A8) is dropped so a code-bearing and a code-free plan read alike."""
+    return [(re.sub(r"\s+[A-Z]\d$", "", a.strip()), float(h)) for a, h in re.findall(r"([A-Za-z][\w \-]*?) ([\d.]+) h", _work(r))]
+
+
 def check_T11(c):
     f = []
     rows = _hours(c)
@@ -660,8 +671,7 @@ def check_T11(c):
         return [fail("T-11", "day plan table absent")]
     alloc, last = 0.0, 0
     for r in rows:
-        work = r.get("sean's work (phase, hours)", "")
-        hrs = [(a, float(h)) for a, h in re.findall(r"([A-Za-z][\w \-]*?) ([\d.]+) h", work)]
+        hrs = _work_items(r)
         day, av = int(num(r["day"])), num(r["hours available"])
         a_work = sum(h for a, h in hrs if "print set-up" not in a)
         alloc += sum(h for a, h in hrs)
@@ -695,20 +705,24 @@ def check_T12(c):
     last_p = max((int(num(r["day"])) for r in rows if re.search(r"x\d", r.get("printer", ""))), default=0)
     if last_p != days:
         f.append(fail("T-12", f"last printer day {last_p} differs from ceil({total:g} / {rate:g}) = {days}"))
-    first_phase = {}
+    first_stage = {}
     for r in rows:
-        for ph in re.findall(r"\b([A-Z]\d) [\d.]+ h", r.get("sean's work (phase, hours)", "")):
-            first_phase.setdefault(ph, int(num(r["day"])))
+        for st, _ in _work_items(r):
+            first_stage.setdefault(st, int(num(r["day"])))
     done = {}
     for r in rows:
         for part in re.findall(r"([a-z_]+) x\d+", r.get("printer", "")):
             done[part] = int(num(r["day"]))
     printed = {r["part"] for r in (tab(c.rel / "bom.md", "built parts") or []) if r.get("class") == "printed"}
+    unknown = set()
     for s in tab(c.rel / "assembly_order.md", "steps") or []:
-        ph = s.get("phase", "")
+        st = s.get("stage", "").strip()
+        if st not in first_stage and st not in unknown:
+            unknown.add(st)
+            f.append(fail("T-12", f"step {s.get('no', '?')} stage '{st}' has no entry in the day plan"))
         for part in [x.strip() for x in s.get("parts", "").split(",")]:
-            if part in printed and part in done and ph in first_phase and done[part] > first_phase[ph]:
-                f.append(fail("T-12", f"{part} finishes on printer day {done[part]}, after phase {ph} starts on day {first_phase[ph]}"))
+            if part in printed and part in done and st in first_stage and done[part] > first_stage[st]:
+                f.append(fail("T-12", f"{part} finishes on printer day {done[part]}, after stage '{st}' starts on day {first_stage[st]}"))
     m = re.search(r"days waiting on prints:\s*(\d+)", (c.rel / "basement_hours.md").read_text(encoding="utf-8"), re.I)
     if not m or int(m.group(1)) != 0:
         f.append(fail("T-12", f"days waiting on prints reads {m.group(1) if m else 'absent'}, 0 expected"))
@@ -748,7 +762,7 @@ def check_T13(c):
 PROCESSES = {"saw", "drill", "tap", "mill", "lathe", "jigsaw", "deburr", "layout", "insert", "assembly", "print"}
 SERVICE = re.compile(r"\blaser\b|\bwater ?jet\b|\bplasma\b|\bif offered\b|\bvendor\b|\bmachine shop\b|\boutside (service|shop|machin)|\bmachined ends\b|"
                      r"\bsend (it|them|out)\b|\bhave (it|them) (cut|machined)\b|\bprofile cutting\b|\bcut-to-order\b", re.I)
-NEG_SERVICE = re.compile(r"\bno (outside services?|laser|waterjet|vendor machining|profile cutting)\b", re.I)
+NEG_SERVICE = re.compile(r"\bno (outside services?|outside machining|laser|waterjet|vendor machining|profile cutting)\b", re.I)
 
 
 def check_T14(c):
@@ -819,15 +833,19 @@ def _range(c):
 LIFTOFF = re.compile(r"(lift|raise|jack)\w*\s+(the\s+)?(ring group|ring|group)\s+(off|from|clear of)\s+(the\s+)?(wood\w*\s+)?blocks|remove\s+(the\s+)?(wood\w*\s+)?blocks|take\s+(out|away)\s+(the\s+)?(wood\w*\s+)?blocks", re.I)
 
 
+BLOCK_AZ = (210, 250, 330)      # deg, azimuths of the three wood blocks under the stabilizer ring annulus (DN 63 (v) 1); they are not one per column
+
+
 def check_O08(c):
     f = []
     a, b, rng = _range(c)
     if a is None or b is None:
         return [fail("O-08", "the steps that put the blocks on the rails and engage the lead screws are not found")]
     txt = " ".join(r.get("operation", "") for r in rng).lower()
-    ok = "wood block" in txt and re.search(r"\bthree\b|\b3\b", txt) and re.search(r"one per column|per column|each column", txt) and re.search(r"\brest", txt)
+    az = all(re.search(r"(?<![\d.])%d(?![\d.])" % a_, txt) for a_ in BLOCK_AZ) and re.search(r"\bazimuths?\b", txt) and re.search(r"\bdeg\b", txt)
+    ok = "wood block" in txt and re.search(r"\bthree\b|\b3\b", txt) and az and re.search(r"\brest", txt)
     if not ok:
-        f.append(fail("O-08", f"steps {sn(a):g} to {sn(b) - 1:g} state no rest of the ring group on three wood blocks, one per column"))
+        f.append(fail("O-08", f"steps {sn(a):g} to {sn(b) - 1:g} state no rest of the ring group on three wood blocks at azimuths 210, 250 and 330 deg"))
     if LIFTOFF.search(txt):
         f.append(fail("O-08", "a step lifts the ring group off the wood blocks before the lead screws engage"))
     return f
@@ -872,6 +890,11 @@ def step_fasteners(op, q):
     return plain, probs
 
 
+# wood screws (#6 x 1/2, the electrics board) are counted by K-18 and carry no M size; the imperative "Screw the ..." is the verb. Neither is a fastener placed without a count x size.
+WOOD_SCREWS = re.compile(r"\b(?:\d+|" + "|".join(COUNT_WORDS) + r")\s+wood screws?(?:\s+#\d+\s*x\s*\d+(?:/\d+)?)?", re.I)
+SCREW_VERB = re.compile(r"(?:^|[.;:]\s*)screw\s+(?=the\b|each\b|every\b|a\b)", re.I)
+
+
 def check_O10(c):
     f = []
     qty = {}
@@ -881,7 +904,7 @@ def check_O10(c):
     got = {}
     for r in steps(c):
         op = r.get("operation", "")
-        if FASTENER_STEP.search(op) and not TOK.search(op):
+        if FASTENER_STEP.search(SCREW_VERB.sub(" ", WOOD_SCREWS.sub(" ", op))) and not TOK.search(op):
             f.append(fail("O-10", f"step {r.get('no')} places fasteners and states no count x size"))
         pl, probs = step_fasteners(op, qty.get(str(r.get("no")), 1))
         for p_ in probs:
@@ -918,6 +941,123 @@ def check_O13(c):
             f.append(fail("O-13", f"steps name the {k} and bom.md Bought has no such row"))
         elif k == "drivers" and ("on hand" not in r.get("owned", "").lower() or re.search(r"\bbuy\b", r.get("owned", ""), re.I)):
             f.append(fail("O-13", "the drivers are named by a step and bom.md does not list them owned, on hand"))
+    return f
+
+
+# ------------------------------------------------------------------ DN 63 (v) rows (Step 8.75.18t): K-18 electrics board, K-19 stand bolts, O-29 wood blocks
+BOARD_FREE = (215.0, 80.0)      # mm, the free plywood area beside the load-cell box: x 225 to 440, y -330 to -250 (DN 63 (v) 2)
+BLOCK_REST_Z = 489.0            # mm, stabilizer ring underside above the floor with the ring group on the wood blocks (DN 63 (v) 1)
+BLOCK_TOL = 0.5
+
+
+def _bom_rows(c):
+    """[(table heading, row dict)] of every table in bom.md."""
+    return [(h, r) for h, rows in tables(c.rel / "bom.md").items() for r in rows]
+
+
+def _first_cell(r):
+    return next(iter(r.values()), "")
+
+
+def check_K18(c):
+    """K-18: the electrics board (DN 63 (v) 2): a bom.md row, one piece, a stated size that fits the free plywood area, wood screws for it, and a step that screws the
+    isolator, supply and drivers to it."""
+    f = []
+    rows = [r for _, r in _bom_rows(c) if re.search(r"electrics board|shop board", _first_cell(r), re.I)]
+    if not rows:
+        return [fail("K-18", "bom.md has no electrics board row")]
+    r = rows[0]
+    txt = " ".join(r.values())
+    qty = num(r.get("qty"))
+    if qty != 1:
+        f.append(fail("K-18", f"electrics board qty {r.get('qty')!r}, 1 expected"))
+    m = re.search(r"(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)", txt)
+    if not m:
+        f.append(fail("K-18", "the electrics board row states no size (a x b mm)"))
+    else:
+        a_, b_ = sorted((float(m.group(1)), float(m.group(2))), reverse=True)
+        fa, fb = sorted(BOARD_FREE, reverse=True)
+        if a_ > fa or b_ > fb:
+            f.append(fail("K-18", f"electrics board {a_:g} x {b_:g} does not fit the free area {fa:g} x {fb:g} beside the load-cell box"))
+    if not any(re.search(r"screw", " ".join(x.values()), re.I) and re.search(r"electrics board|shop board", " ".join(x.values()), re.I) for h, x in _bom_rows(c) if h.startswith("fasteners")):
+        f.append(fail("K-18", "bom.md Fasteners has no wood-screw row for the electrics board"))
+    if not any(re.search(r"\bboard\b", x.get("operation", ""), re.I) and all(re.search(w, x.get("operation", ""), re.I) for w in ("isolator", "supply", "driver")) for x in steps(c)):
+        f.append(fail("K-18", "no step screws the isolator, supply and drivers to the electrics board"))
+    return f
+
+
+def stand_bolt_count(p=None):
+    return len(RC.leaf(p or params(), "base.stand_node_bolts"))
+
+
+def check_K19(c, p=None):
+    """K-19: the stand flange takes len(base.stand_node_bolts) bolts (4 after DN 63 (v) 4): the bom.md rows that name the stand count that number, the M6 x 22 qty is
+    3 saddles x 12 + the stand bolts, the fender washer qty is 36 + 42 + the stand bolts, and no step bolts the stand receiver with another count."""
+    f = []
+    p = p or params()
+    n = stand_bolt_count(p)
+    n_sad = len(ids_of("foot_saddle"))
+    per = RC.leaf(p, "base.t_foot_bolts")[0]
+    ply = len(RC.leaf(p, "base.plywood_bolts"))
+    for h, r in _bom_rows(c):
+        t = " ".join(r.values())
+        if not re.search(r"\bstand\b", t, re.I) or not h.startswith(("fasteners", "bought")):
+            continue
+        for g in re.findall(r"(\d+)\s+stand\b|\bstand(?: flange| receiver)?\s*\(?(\d+)\)?", t, re.I):
+            k = int(next(x for x in g if x))
+            if k != n:
+                f.append(fail("K-19", f"{_first_cell(r)[:40]!r}: the stand count reads {k}, base.stand_node_bolts has {n}"))
+    m6 = _bom_row(c, "fasteners", r"^M6 x 22\b")
+    if m6 and num(m6["qty"]) != per * n_sad + n:
+        f.append(fail("K-19", f"M6 x 22 qty {m6['qty']}, {n_sad} saddles x {per} + {n} stand bolts = {per * n_sad + n}"))
+    wa = _bom_row(c, "fasteners", r"fender washer 18")
+    if wa and num(wa["qty"]) != per * n_sad + ply + n:
+        f.append(fail("K-19", f"M6 fender washer qty {wa['qty']}, {per * n_sad} + {ply} + {n} = {per * n_sad + ply + n}"))
+    for s_ in steps(c):
+        if "stand_receiver" in s_.get("parts", "") and re.search(r"\bbolt|\bscrew", s_.get("operation", ""), re.I):
+            for k in re.findall(r"\b(\d+)\s+(?:x\s+)?M6 x 22", s_["operation"]):
+                if int(k) != n:
+                    f.append(fail("K-19", f"step {s_.get('no')} bolts the stand receiver with {k} M6 x 22, base.stand_node_bolts has {n}"))
+    return f
+
+
+def plywood_top():
+    return RC.leaf(params(), "base.plywood")[2]
+
+
+def capture_end_underside():
+    """Stabilizer ring underside at the capture-end pose: the start-pose underside (probe) less core.length_capture (482.39 at 982.39 - 500)."""
+    return probe()["stabilizer_ring"]["bbox"][2] - RC.leaf(params(), "core.length_capture")
+
+
+def check_O29(c, p_top=None, floor=None):
+    """O-29: the wood blocks (DN 63 (v) 1): a bom.md row of 3, a stated length (470), the ring group at rest on them with the stabilizer ring underside at 489 above the
+    floor (plywood + length), at or above the capture-end underside (482.4), and the hold steps name the length."""
+    f = []
+    rows = [r for _, r in _bom_rows(c) if re.search(r"wood block", " ".join(r.values()), re.I)]
+    if not rows:
+        return [fail("O-29", "bom.md has no wood block row")]
+    r = rows[0]
+    txt = " ".join(v for k, v in r.items() if k not in ("qty", "spares"))
+    if num(r.get("qty")) != 3 and not re.search(r"\b(3|three)\b", txt):
+        f.append(fail("O-29", f"wood block qty {r.get('qty')!r}, 3 expected (at 210, 250 and 330 deg)"))
+    dims = re.search(r"\d+(?:\.\d+)? x \d+(?:\.\d+)? x (\d+(?:\.\d+)?)", txt)
+    nums = [float(x) for x in re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)(?![\d.])", txt)]
+    longest = float(dims.group(1)) if dims else max((x for x in nums if x >= 100), default=None)
+    if longest is None:
+        f.append(fail("O-29", "the wood block row states no length of 100 mm or more"))
+    else:
+        top = (p_top if p_top is not None else plywood_top())
+        rest = top + longest
+        fl = floor if floor is not None else capture_end_underside()
+        if abs(rest - BLOCK_REST_Z) > BLOCK_TOL:
+            f.append(fail("O-29", f"plywood {top:g} + block {longest:g} = {rest:g}, the ring group rests at {BLOCK_REST_Z:g} (DN 63 (v) 1)"))
+        if rest < fl - 1e-6:
+            f.append(fail("O-29", f"rest height {rest:g} is under the capture-end underside {fl:.2f}"))
+        a, b, rng = _range(c)
+        txt = " ".join(x.get("operation", "") for x in rng)
+        if a is None or not re.search(r"(?<![\d.])%g(?![\d.])" % longest, txt):
+            f.append(fail("O-29", f"the hold steps do not name the {longest:g} mm block length"))
     return f
 
 

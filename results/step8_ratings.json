@@ -17,6 +17,18 @@
   "required_sigma_c_MPa": 4.36,
   "bearing_land_mm": 3.25
  },
+ "stand_bolt_tipping": {
+  "load": 1030.5,
+  "capacity": 2045.0,
+  "unit": "N",
+  "sf": 1.984,
+  "status": "NAMED_EXCEPTION",
+  "meets_sf_min": false,
+  "sf_min": 2.0,
+  "acceptance": "Sean, DN 63 (w)",
+  "basis": "4 x M6 in roll-in T-nuts at (+-15, +-25); 100 N lateral at the core top, 1030 mm above the pad top, gives 103.05 N m about the stem edge x 30; rigid pad, bolt tension proportional to the distance from the pivot (levers 45 and 15, 2 bolts each): worst bolt 1030.5 N. Capacity is the T-nut pull-out 2045.0 N, ASSUMED (DN 61 (b); no vendor figure, pull test after the design closes). SF 1.984 is under rating.sf_min 2.0; accepted by Sean as a named exception, not a pass",
+  "closes": "DN 63 (v) 4, DN 63 (w)"
+ },
  "_cases_8_5": {
   "collet_length": {
    "N5_axial": "core_axial_n5 and stand_path_n5 (seat ledge carries N5; grip friction not credited)",

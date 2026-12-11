@@ -27,7 +27,7 @@
   "collar",
   "key 11.56 at 37 deg",
   "notch for the collet key",
-  "4 x M6 inserts"
+  "4 x M6 tapped D5.0 x 12 (no insert), D6.6 clearance through the collar ring"
  ],
  "part": "holder",
  "step": "output/step8/holder.step",
@@ -36,7 +36,7 @@
    "id": "holder",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1663847.393,
+   "volume_mm3": 1663847.976,
    "bbox": [
     -90.659,
     -90.659,

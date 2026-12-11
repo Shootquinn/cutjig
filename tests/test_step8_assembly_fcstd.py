@@ -141,9 +141,16 @@ def c11(iid, rec, row, probe):
     if dp > TOL_MM or da > TOL_DEG:
         errs.append(f"instance {iid}: C-11 link placement off the ledger by {dp:.3f} mm, {da:.3f} deg (limits {TOL_MM} mm, {TOL_DEG} deg)")
     bb = l["bbox"]["start"][:3]
-    off = max(abs(a - b) for a, b in zip(bb, rec["bbox"][:3]))
+    park = [0.0, 0.0, 0.0]
+    if row.get("role") == "alternate":     # an unused collet size sits on the park row (step8_assemble.py): the link bbox minimum is the JSON minimum plus park_offset
+        park = list(row.get("park_offset") or [])
+        want = [row["link_placement_start"][i][3] - row["source_placement"][i][3] for i in range(3)]
+        if len(park) != 3 or max(abs(a - b) for a, b in zip(park, want)) > 1e-6:
+            errs.append(f"instance {iid}: C-11 ledger park_offset {park} vs link minus source placement {[round(v, 6) for v in want]}")
+            park = want
+    off = max(abs(a - (b + o)) for a, b, o in zip(bb, rec["bbox"][:3], park))
     if off > TOL_MM:
-        errs.append(f"instance {iid}: C-11 link world bbox minimum {[round(v, 3) for v in bb]} vs JSON {rec['bbox'][:3]} (off {off:.3f} mm, limit {TOL_MM})")
+        errs.append(f"instance {iid}: C-11 link world bbox minimum {[round(v, 3) for v in bb]} vs JSON {[round(a + o, 3) for a, o in zip(rec['bbox'][:3], park)]} (off {off:.3f} mm, limit {TOL_MM})")
     return errs
 
 
@@ -534,3 +541,52 @@ def test_ctrl_f14_zero_and_known_bad():
     assert "never calls" in f14(BAD_NONE)[0]
     assert "after the first document creation" in f14(BAD_ORDER)[0]
     assert "after the first document creation" in f14(BAD_HELPER)[0]
+
+
+# ------------------------------------------------------------------ controls: alternate collet sizes on the park row (8.75.18c, C-11 park_offset)
+PARK = [100.0, -50.0, 0.0]
+
+
+def parked():
+    probe, rows = fresh()
+    r = rows[FIXED]
+    r["role"], r["park_offset"] = "alternate", list(PARK)
+    r["source_placement"] = rz(0.0)
+    r["link_placement_start"] = rz(0.0)
+    for i in range(3):
+        r["link_placement_start"][i][3] = PARK[i]
+    probe["links"][FIXED]["placement"]["start"] = [row[:] for row in r["link_placement_start"]]
+    for i in range(3):
+        probe["links"][FIXED]["bbox"]["start"][i] += PARK[i]
+    return probe, rows
+
+
+@H.label("invariant", 4)
+def test_ctrl_alternate_on_park_row_passes_C11():
+    probe, rows = parked()
+    assert c11(FIXED, RECS[FIXED][1], rows[FIXED], probe) == []
+
+
+@H.label("invariant", 4)
+def test_ctrl_alternate_bbox_left_at_the_seat_fires_C11():
+    probe, rows = parked()
+    for i in range(3):
+        probe["links"][FIXED]["bbox"]["start"][i] -= PARK[i]
+    errs = c11(FIXED, RECS[FIXED][1], rows[FIXED], probe)
+    assert errs and FIXED in errs[0] and "world bbox" in errs[0], errs
+
+
+@H.label("invariant", 4)
+def test_ctrl_alternate_park_offset_not_the_placement_fires_C11():
+    probe, rows = parked()
+    rows[FIXED]["park_offset"] = [PARK[0] + 5.0, PARK[1], PARK[2]]
+    errs = c11(FIXED, RECS[FIXED][1], rows[FIXED], probe)
+    assert errs and "park_offset" in errs[0], errs
+
+
+@H.label("invariant", 4)
+def test_ctrl_plain_row_with_a_bbox_shift_still_fires_C11():
+    probe, rows = fresh()
+    for i in range(3):
+        probe["links"][FIXED]["bbox"]["start"][i] += PARK[i]
+    assert any("world bbox" in e for e in c11(FIXED, RECS[FIXED][1], rows[FIXED], probe))

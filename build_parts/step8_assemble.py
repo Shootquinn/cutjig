@@ -13,6 +13,10 @@ For an instance at the pose with dz:  Link.Placement = T(0, 0, dz) * Source.Plac
 A column Body (descent_pad_a: Placement = rotation about z by the column azimuth, sketches in the column frame) therefore gets Rz(az) with base z = dz; a jig-frame Body
 (holder: identity Placement) gets base (0, 0, dz). Fixed instances: dz = 0 at every pose.
 
+Roles (ledger `role`): the collet family has seven sizes for one seat; the size for core.diameter_nominal (collet_100p0) sits on the seat, the other six are `alternate` links
+shifted to a park row (`park_offset`, y PARK_ROW_Y) so no two collets and no alternate and the holder share space; `keepout` marks the motor_keepout prisms (JSON `not_a_part`), which are
+probe solids, not parts. Every instance stays a link (265 of 265). Volume sums and overlap sweeps skip `keepout` rows.
+
 Pose mechanism: ONE document, pose selected by the spreadsheet `Poses` (cell B1, alias pose_index, 0..4 = load, start, capture_end, park, top_stop; cells B4..B8 hold the dz per
 pose). Each MOVING link carries the expression  Placement.Base.z = Poses.dz_moving + <Source base z>;  dz_moving (B2) selects the dz of the current pose. Saved state: start.
 Reasons: one file holds all five poses (F-11), the poses read headless (open, set B1, recompute, read Placement: no GUI), the same cell moves the jig in the GUI, and the STEP is
@@ -115,10 +119,34 @@ def source_state(o):
     return {"type": o.TypeId, "volume": round(sh.Volume, 6), "extent": [round(bb.XLength, 6), round(bb.YLength, 6), round(bb.ZLength, 6)], "placement": matrix_rows(o.Placement)}
 
 
+PARK_ROW_Y = -800.0       # world y of the alternate-collet park row: 273 beyond the plywood sheet edge (-527.2), 280 beyond the stem end (-518.5), clear of the foot saddles
+PARK_ROW_PITCH = 250.0    # x pitch of the park row (the largest collet is under 200 across)
+
+
+def collet_active_id(p):
+    """Instance id of the collet in use: the size for core.diameter_nominal (collet_100p0 at 100.0). The other six sizes of the family share its seat."""
+    d = float(L.G(p, "core.diameter_nominal"))
+    whole = int(d)
+    return "collet_%03dp%d" % (whole, int(round((d - whole) * 10)))
+
+
+def park_offsets(p, records):
+    """{instance id: [dx, dy, 0]} for the collet sizes that are not in use: a row at y PARK_ROW_Y, x centred on the jig axis, ascending by size (Topologist FIX-4:
+    seven sizes stacked on one seat overlap each other and the holder; the set is shown as one in use and six on the shelf)."""
+    act = collet_active_id(p)
+    ids = sorted(r["id"] for part, rec in records if part == "collet" for r in rec["instances"])
+    if act not in ids:
+        raise RuntimeError(f"active collet {act} is not an instance of the collet design {ids}")
+    alt = [i for i in ids if i != act]
+    x0 = -PARK_ROW_PITCH * (len(alt) - 1) / 2.0
+    return {i: [x0 + k * PARK_ROW_PITCH, PARK_ROW_Y, 0.0] for k, i in enumerate(alt)}
+
+
 def build_ledger(records, docs, missing, p):
     """Ledger from the JSON records and the part FCStd Bodies. Row: instance id, part, group, JSON bbox (world position at start), Source.Placement, link placement at start,
     recorded source volume and extents (the preflight reference). Missing designs: listed with their instance ids."""
     poses, pdz = pose_table(p)
+    park = park_offsets(p, records) if "collet" not in missing and any(pt == "collet" for pt, _ in records) else {}
     rows, miss_ids, errs = [], [], []
     for part, rec in records:
         moving = bool(rec.get("moves", False))
@@ -131,9 +159,19 @@ def build_ledger(records, docs, missing, p):
                 errs.append(f"part {part}: no Body or Part::Feature with Label {r['id']!r} in {part}.FCStd")
                 continue
             st = source_state(o)
+            start = [list(rw) for rw in st["placement"]]
+            off = park.get(r["id"])
+            if off is not None:
+                for k in range(3):
+                    start[k][3] = round(start[k][3] + off[k], 9)
             rows.append({"id": r["id"], "part": part, "group": "moving" if moving else "fixed", "source_type": st["type"], "json_bbox": r["bbox"],
-                         "json_bbox_min": r["bbox"][:3], "source_placement": st["placement"], "link_placement_start": st["placement"],
+                         "json_bbox_min": r["bbox"][:3], "source_placement": st["placement"], "link_placement_start": start,
                          "source_volume": st["volume"], "source_extent": st["extent"]})
+            if off is not None:
+                rows[-1]["role"] = "alternate"
+                rows[-1]["park_offset"] = off
+            elif rec.get("not_a_part"):
+                rows[-1]["role"] = "keepout"                  # a probe prism (motor_keepout), not a part: out of the volume sums and the overlap sweep (Topologist FIX-5)
     led = {"sentinel": "STEP8_ASM_LEDGER_OK", "generated_by": "build_parts/step8_assemble.py", "parts_dir": str(PARTS_DIR).replace("\\", "/"),
            "pose_order": list(POSES), "park_dz": pdz,
            "rule": "Link.Placement = T(0,0,dz) * Source.Placement; moving links carry expression Placement.Base.z = Poses.dz_moving + source base z; fixed links dz = 0",

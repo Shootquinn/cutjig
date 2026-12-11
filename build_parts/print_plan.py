@@ -62,6 +62,8 @@ def measure():
     import Import  # noqa: E402
     out = {}
     for f in sorted((ROOT / "output" / "step8").glob("*.step")):
+        if f.stem == "jig_assembly":                              # the assembly STEP is not a part design (no parts_cache record)
+            continue
         meta = json.loads((ROOT / "parts_cache" / "step8" / (f.stem + ".json")).read_text(encoding="utf-8"))
         if meta.get("material") != "printed":
             continue

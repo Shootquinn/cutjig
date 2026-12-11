@@ -216,7 +216,8 @@ def main():
     p = common.load_params()
     (ROOT / "bom_stock_allocation.md").write_text(gen_stock_md(p), encoding="utf-8")
     (ROOT / "bom_purchased.md").write_text(gen_purchased_md(p), encoding="utf-8")
-    (ROOT / "report_assumptions.md").write_text(gen_assumptions_md(p), encoding="utf-8")
+    jig = {k: v for k, v in p.items() if not str(k).startswith("te_")}  # top-end assumptions are Quinn's TE-P1/TE-P2
+    (ROOT / "report_assumptions.md").write_text(gen_assumptions_md(jig), encoding="utf-8")
     print("BOM_TOOLS_OK", common.status_counts(p))
 
 
