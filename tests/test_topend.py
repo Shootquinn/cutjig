@@ -2398,6 +2398,25 @@ def test_ctrl_TE_A5_link_displaced_fires():
     fires(te_a5(tp, led, recs, dz), "te_rod_0: link placement off the ledger by 0.500 mm")
 
 
+@inv(6)
+def test_ctrl_TE_A5_tight_link_bbox(shape_ctrl):
+    """R-S6-2: probe_topend records the link bbox with optimalBoundingBox(True, False), the records' basis. A NURBS sphere whose loose bbox sits about 1 mm
+    out passes TE-A5 at its own placement; moved 0.05 it fires."""
+    c = shape_ctrl["s6_link_bbox"]
+    assert max(abs(a - b) for a, b in zip(c["loose"][:3], c["record"][:3])) > 0.5, c          # the stand-in reproduces the loose-box gap
+    p = syn_params()
+    dz = join_dz(p)
+    recs = {"te_rod": syn_rec("te_rod", "cut", n=1)}
+    recs["te_rod"]["instances"][0]["bbox"] = c["record"]
+    tp = syn_asm(p, n=1)
+    led = {"instances": [{"id": k, "link_placement_start": v["placement"]["start"]} for k, v in tp["links"].items()]}
+    def at(b):
+        tp["links"]["te_rod_0"]["bbox"]["start"] = [b[0], b[1], b[2] + dz, b[3], b[4], b[5] + dz]
+        return te_a5(tp, led, recs, dz)
+    assert at(c["link"]) == [], at(c["link"])
+    fires(at(c["link_moved"]), "te_rod_0: link world bbox minimum off the record plus the join by 0.050")
+
+
 def syn_mesh(p):
     ax = []
     for s in ("drill", "iris"):
@@ -2532,6 +2551,57 @@ def syn_clash(p, te_ids=("te_a",), sean=(("drill_ring", True), ("tower", False))
           "between": [], "access": [], "proxies": [], "sean_sha": "a" * 40}
     cl.update(over)
     return cl
+
+
+RESUME_PARTS = ("te_rod", "te_dowel_barrel", "te_backcap_plate")
+RESUME_DROP = ("run_started_epoch", "timing", "checkpoint", "te_cache")
+
+
+@inv(6)
+def test_ctrl_TE_K_clash_resume_matches(tmp_path):
+    """R-S6-5: on a 3-part subset, a clash run killed after 5 checkpoint rows and resumed with --skip-done writes the same clash.json as an uninterrupted
+    run (run time, timing, checkpoint block and cache path aside)."""
+    import shutil
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    for pid in RESUME_PARTS:
+        for ext in (".json", ".FCStd"):
+            shutil.copy2(TE_CACHE / f"{pid}{ext}", cache / f"{pid}{ext}")
+    probe = ROOT / "tests" / "probes" / "probe_topend_clash.py"
+
+    def run(tag, **env):
+        out = tmp_path / f"{tag}.json"
+        e = dict(os.environ, TOPEND_CACHE=str(cache), TOPEND_CLASH_OUT=str(out), TOPEND_CLASH_CKPT=str(tmp_path / f"{tag}.ckpt.jsonl"),
+                 PYTHONDONTWRITEBYTECODE="1", **env)
+        r = subprocess.run([str(common.freecadcmd_path()), str(probe)], cwd=str(ROOT), env=e, capture_output=True, text=True, timeout=3600)
+        return out, r
+
+    full, _ = run("full")
+    a = load_json(full, "TOPEND_CLASH_OK")
+    assert a is not None, "uninterrupted subset run failed"
+    killed, rk = run("cut", TOPEND_CLASH_DIE_AFTER="5")
+    k = json.loads(killed.read_text(encoding="utf-8")) if killed.exists() else {}
+    assert k.get("sentinel") != "TOPEND_CLASH_OK", "the killed run finished: no kill happened"
+    resumed, _ = run("cut", TOPEND_CLASH_SKIP_DONE="1")
+    b = load_json(resumed, "TOPEND_CLASH_OK")
+    assert b is not None, "resumed run failed"
+    assert (b.get("checkpoint") or {}).get("reused_rows", 0) >= 5, b.get("checkpoint")
+    strip = lambda d: {x: v for x, v in d.items() if x not in RESUME_DROP}  # noqa: E731
+    sa, sb = strip(a), strip(b)
+    diff = [x for x in sorted(set(sa) | set(sb)) if sa.get(x) != sb.get(x)]
+    assert not diff, f"resumed clash.json differs in {diff}"
+
+
+@inv(6)
+def test_ctrl_TE_K1_thin_part_envelope(shape_ctrl):
+    """R-S6-1: revolved_envelope retries an empty face-near section further in and samples each step's middle; an empty profile raises a named ValueError."""
+    c = shape_ctrl["s6_env_thin"]
+    a, b = c["te_thrust_washer_in_hi_c"], c["te_thrust_washer_in_hi_b"]
+    assert "volume" in a and "volume" in b, c
+    assert abs(a["volume"] - b["volume"]) <= 5.0, c       # discretize deflection 0.01 on r about 70 over 1 mm: 2 pi 70 x 0.01 x 1 = 4.4 mm3
+    assert abs(c["synthetic_1mm"]["volume"] - c["synthetic_1mm_exact"]) / c["synthetic_1mm_exact"] < 0.01, c
+    e = c["empty"].get("error") or ""
+    assert e.startswith("ValueError") and "empty_shape" in e, c
 
 
 @inv(6)

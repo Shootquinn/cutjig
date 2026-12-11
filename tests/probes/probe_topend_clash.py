@@ -17,6 +17,10 @@ at the start pose, with the top end and Sean solids in place: head_clear_radius_
 Sean machinery: probe_step8_sweep.py runs its main() at import, so its symbols are loaded from its AST without the trailing main() call (sean_sweep_ns).
 Also written: findings (each with notes), named (Sean load cell group, foot saddle, anchor block top 1148.99 named explicitly), timing per pose.
 A crash writes TOPEND_CLASH_FAIL with the traceback to the output json.
+Stage lines TOPEND_CLASH_STAGE (per pose, per top-end instance at each pose and between poses, elapsed s). Checkpoint (R-S6-5): every exact pose pair
+and every between-pose row is appended to TOPEND_CLASH_CKPT (default <out>.ckpt.jsonl) as it lands, under a header line that fingerprints the inputs;
+`--skip-done` (or TOPEND_CLASH_SKIP_DONE=1) reuses the rows of a checkpoint with the same header and computes the rest. TOPEND_CLASH_DIE_AFTER=N (controls only)
+ends the process after N new checkpoint rows, as a kill would.
 Env: TOPEND_CLASH_OUT (output json), TOPEND_CACHE (top-end records and FCStds), TOPEND_ASM_OUT (folder with topend_assembly.FCStd), TOPEND_NO_MAIN=1 (import the functions only; the controls builder sets it)."""
 import ast
 import json
@@ -39,6 +43,9 @@ POSES = ("load", "start", "capture_end", "park", "top_stop")
 LOBES_DEG = (90.0, 210.0, 330.0)
 TE_PROXIES = ("te_motor_envelope", "te_fastener_heads")
 SENTINEL = "TOPEND_CLASH_OK"
+CKPT = pathlib.Path(os.environ.get("TOPEND_CLASH_CKPT") or str(OUT) + ".ckpt.jsonl")
+SKIP_DONE = "--skip-done" in sys.argv or os.environ.get("TOPEND_CLASH_SKIP_DONE") == "1"
+DIE_AFTER = int(os.environ.get("TOPEND_CLASH_DIE_AFTER") or 0)
 ENV_STEP = 1.0           # mm, z step of the revolved envelope sections
 ARM_W, ARM_T, SECTOR_STEP = 10.0, 6.0, 1.0   # key arm width and thickness (mm), sector scan step (deg)
 
@@ -96,36 +103,49 @@ def pair_rec(a, b):
     return {"common": a.common(b).Volume if d < 1e-6 else 0.0, "least": d, "bbox_skip": False}
 
 
-def revolved_envelope(sh, step=ENV_STEP):
+def revolved_envelope(sh, step=ENV_STEP, name=None):
     """Solid of revolution about z covering the shape at every angle: per z section the outer radius (max) and the inner radius (min, 0 when the section
-    reaches the axis), taken as the worse of neighbouring sections, revolved 360 deg."""
+    reaches the axis), taken as the worse of the sections at both ends and the middle of each step, revolved 360 deg. A section that slices empty is retried
+    1e-3 and 1e-2 further inside the shape (R-S6-1: Part.slice returns no wire 1e-4 from a planar face on some placements); an empty profile raises a
+    ValueError naming the shape."""
     import FreeCAD as App
     import Part
     V = App.Vector
+    if sh.isNull() or not sh.Solids:
+        raise ValueError(f"revolved_envelope: {name or 'shape'} has no solid")
     b = sh.BoundBox
     zs = [b.ZMin + k * step for k in range(int(math.ceil((b.ZMax - b.ZMin) / step)) + 1)]
     zs[-1] = b.ZMax
-    rr = []
-    for z in zs:
-        zc = min(max(z, b.ZMin + 1e-4), b.ZMax - 1e-4)
-        pts = []
-        for w in sh.slice(V(0, 0, 1), zc):
-            for e in w.Edges:
-                pts += [(p.x, p.y) for p in e.discretize(Deflection=0.01)]
-        if not pts:
-            rr.append(None)
-            continue
-        ro = max(math.hypot(x, y) for x, y in pts)
-        inside = sh.isInside(V(0, 0, zc), 1e-6, True)
-        ri = 0.0 if inside else min(math.hypot(x, y) for x, y in pts)
-        rr.append((ri, ro))
+
+    def section(z):
+        last = None
+        for inset in (1e-4, 1e-3, 1e-2):
+            zc = min(max(z, b.ZMin + inset), b.ZMax - inset)
+            if zc == last:
+                break                                      # interior sample: a larger inset does not move it
+            last = zc
+            pts = []
+            for w in sh.slice(V(0, 0, 1), zc):
+                for e in w.Edges:
+                    pts += [(p.x, p.y) for p in e.discretize(Deflection=0.01)]
+            if pts:
+                ro = max(math.hypot(x, y) for x, y in pts)
+                inside = sh.isInside(V(0, 0, zc), 1e-6, True)
+                ri = 0.0 if inside else min(math.hypot(x, y) for x, y in pts)
+                return (ri, ro)
+        return None
+
+    rr = [section(z) for z in zs]
+    mids = [section(0.5 * (zs[k] + zs[k + 1])) for k in range(len(zs) - 1)]
     prof = []
     for k in range(len(zs) - 1):
-        cand = [r for r in (rr[k], rr[k + 1]) if r is not None]
+        cand = [r for r in (rr[k], mids[k], rr[k + 1]) if r is not None]
         if not cand:
             continue
         ri, ro = min(c[0] for c in cand), max(c[1] for c in cand)
         prof.append((zs[k], zs[k + 1], ri, ro))
+    if not prof:
+        raise ValueError(f"revolved_envelope: no section of {name or 'shape'} sliced (z {b.ZMin:.4f} to {b.ZMax:.4f})")
     solids = []
     for z0, z1, ri, ro in prof:
         c = Part.makeCylinder(ro, z1 - z0, V(0, 0, z0))
@@ -148,7 +168,7 @@ def spin_axis(rec, ins):
     return [[float(v) for v in ax[0]], [float(v) for v in ax[1]]]
 
 
-def revolved_envelope_about(sh, axis, step=ENV_STEP):
+def revolved_envelope_about(sh, axis, step=ENV_STEP, name=None):
     """revolved_envelope about an arbitrary axis [[point], [dir]]: the shape is moved rigidly so the axis lies on z through the origin, revolved, and moved back."""
     import FreeCAD as App
     V = App.Vector
@@ -157,11 +177,11 @@ def revolved_envelope_about(sh, axis, step=ENV_STEP):
         raise ValueError(f"rotates_axis direction is zero: {axis}")
     d.normalize()
     if pt.Length < 1e-9 and abs(d.z - 1.0) < 1e-12:
-        return revolved_envelope(sh, step)
+        return revolved_envelope(sh, step, name)
     to_z = App.Placement(V(0, 0, 0), App.Rotation(d, V(0, 0, 1))).multiply(App.Placement(-pt, App.Rotation()))
     c = sh.copy()
     c.transformShape(to_z.toMatrix())
-    env = revolved_envelope(c, step)
+    env = revolved_envelope(c, step, name)
     env.transformShape(to_z.inverse().toMatrix())
     return env
 
@@ -340,6 +360,46 @@ def finding_note(r, te, sean):
     return f"{r['te']} ({te['pid']}) to {r['sean']} ({sean['pid']}, {r.get('class')}) at {r.get('pose', 'between poses')}: {what}{loc}{mount}{eq}"
 
 
+# ------------------------------------------------------------------ checkpoint (R-S6-5)
+class Ckpt:
+    """Append-only JSON lines: line 1 {"header": fingerprint}, then {"key": [...], "rec": {...}} per finished row."""
+
+    def __init__(self, path, header, resume):
+        self.path, self.done, self.new = pathlib.Path(path), {}, 0
+        hdr = json.dumps({"header": header}, sort_keys=True)
+        if resume and self.path.is_file():
+            lines = self.path.read_text(encoding="utf-8").splitlines()
+            if lines and json.dumps(json.loads(lines[0]), sort_keys=True) == hdr:
+                for ln in lines[1:]:
+                    try:
+                        d = json.loads(ln)
+                    except ValueError:
+                        break                                   # a torn last line from a kill
+                    self.done[tuple(d["key"])] = d["rec"]
+                self.fh = self.path.open("a", encoding="utf-8")
+                return
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.fh = self.path.open("w", encoding="utf-8")
+        self.fh.write(hdr + "\n")
+        self.fh.flush()
+
+    def get(self, key):
+        r = self.done.get(tuple(key))
+        return None if r is None else dict(r)
+
+    def put(self, key, rec):
+        self.fh.write(json.dumps({"key": list(key), "rec": rec}) + "\n")
+        self.fh.flush()
+        self.new += 1
+        if DIE_AFTER and self.new >= DIE_AFTER:
+            self.fh.close()
+            os._exit(3)
+
+
+def stage(t0, msg):
+    print(f"TOPEND_CLASH_STAGE {msg} {time.time() - t0:.1f} s", flush=True)
+
+
 # ------------------------------------------------------------------ main
 def main():
     t0 = time.time()
@@ -371,7 +431,7 @@ def main():
                 continue
             env = bool(r.get("rotates"))
             ax = spin_axis(r, ins) if env else None
-            s0 = revolved_envelope_about(s, ax) if env else s
+            s0 = revolved_envelope_about(s, ax, name=ins["id"]) if env else s
             te[ins["id"]] = {"pid": pid, "shape": moved(s0, join), "envelope": env, "envelope_axis": ax, "proxy": pid in TE_PROXIES,
                              "mounts_on": set(ins.get("mounts_on") or r.get("mounts_on") or ())}
     timing["te_load_s"] = time.time() - t0 - timing.pop("start")
@@ -388,15 +448,24 @@ def main():
     for d in (te, sean):
         for v in d.values():
             v["bbox"] = bbox(v["shape"]) if v["shape"] is not None else None
+    header = {"join_dz": join, "pose_dz": pose_dz, "g_min": g_min, "g_moving": g_moving, "te_cache": str(TE_CACHE), "sean_assembly": str(SEAN_ASM),
+              "te": sorted(te), "sean": sorted(sean), "te_mtime": max([(TE_CACHE / f"{pid}.FCStd").stat().st_mtime for pid in trec
+                                                                        if (TE_CACHE / f"{pid}.FCStd").exists()] or [0.0]),
+              "sean_asm_mtime": SEAN_ASM.stat().st_mtime, "probe": "R-S6-5"}
+    ck = Ckpt(CKPT, header, SKIP_DONE)
+    reused = 0
+    stage(t0, f"loaded te {len(te)} sean {len(sean)} checkpoint {len(ck.done)} rows")
     # pairs at the five poses: the top end and ring-borne Sean parts share the pose dz
     pairs, per_pose = [], {}
     for pose in POSES:
+        stage(t0, f"pose {pose}")
         tp = time.time()
         dz = pose_dz[pose]
         tsh = {k: moved(v["shape"], dz) for k, v in te.items()}
         tbb = {k: [b + (dz if i in (2, 5) else 0.0) for i, b in enumerate(v["bbox"])] for k, v in te.items()}
         n_bool = 0
         for ti, t in te.items():
+            stage(t0, f"pose {pose} te {ti}")
             for si, s in sean.items():
                 cls = "ring-borne" if s["moves"] else "fixed"
                 base = {"te": ti, "sean": si, "pose": pose, "class": cls, "envelope": t["envelope"]}
@@ -410,8 +479,14 @@ def main():
                 if g > 1e-6 and g >= floor:
                     rec = {"common": 0.0, "least": g, "bbox_skip": True}
                 else:
-                    b = moved(s["shape"], dz) if s["moves"] else s["shape"]
-                    rec = exact_floor(tsh[ti], b, pair_rec(tsh[ti], b), floor)
+                    key = ("pose", ti, si, pose)
+                    rec = ck.get(key)
+                    if rec is None:
+                        b = moved(s["shape"], dz) if s["moves"] else s["shape"]
+                        rec = exact_floor(tsh[ti], b, pair_rec(tsh[ti], b), floor)
+                        ck.put(key, rec)
+                    else:
+                        reused += 1
                     n_bool += 1
                 rec.update(base)
                 pairs.append(rec)
@@ -422,14 +497,21 @@ def main():
     btw = []
     lo, hi = pose_dz["capture_end"], pose_dz["top_stop"]
     for ti, t in te.items():
+        stage(t0, f"between te {ti}")
         for si, s in sean.items():
             if s["moves"]:
                 continue
             if s["shape"] is None:
                 btw.append({"te": ti, "sean": si, "error": "Sean shape not found", "min": 0.0, "overlap_mm3": 0.0, "overlap_dz": None, "dz_at_min": None})
                 continue
-            r = between(ns, s["shape"], t["shape"], lo, hi)
-            r.update(te=ti, sean=si)
+            key = ("between", ti, si)
+            r = ck.get(key)
+            if r is None:
+                r = between(ns, s["shape"], t["shape"], lo, hi)
+                r.update(te=ti, sean=si)
+                ck.put(key, r)
+            else:
+                reused += 1
             btw.append(r)
     timing["between_s"] = round(time.time() - tb, 2)
     # box-bolt access at the start pose
@@ -448,6 +530,7 @@ def main():
             r.update(lobe_deg=lobe, hole=h, xy=list(xy), n_near=len(near))
             acc.append(r)
     timing["access_s"] = round(time.time() - ta, 2)
+    stage(t0, "access done")
     # motor envelope proxies (record contract: instance `kind` n23 / n17 and motor `axis`)
     prox = []
     for ti, t in te.items():
@@ -524,7 +607,9 @@ def main():
             "n_te": len(te), "n_sean": len(sean), "pairs": pairs, "between": btw, "access": acc, "proxies": prox, "named": named, "findings": find,
             "notes": (f"{len(find)} findings over {len(pairs)} pose pairs, {len(btw)} between-pose rows, {len(acc)} access rows" if find else
                       f"no findings: {len(pairs)} pose pairs, {len(btw)} between-pose rows, {len(acc)} access rows"),
-            "timing": timing, "inputs_newest_mtime": newest}
+            "timing": timing, "inputs_newest_mtime": newest,
+            "checkpoint": {"path": str(CKPT), "resumed": SKIP_DONE, "reused_rows": reused, "new_rows": ck.new}}
+    ck.fh.close()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, indent=1), encoding="utf-8")
     print("%s %d te x %d Sean, %d pairs, %d between, %d access rows, %d findings, %.1f s" % (SENTINEL, len(te), len(sean), len(pairs), len(btw), len(acc), len(find),

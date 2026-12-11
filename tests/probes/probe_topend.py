@@ -68,6 +68,12 @@ def bbox(sh):
     return [b.XMin, b.YMin, b.ZMin, b.XMax, b.YMax, b.ZMax]
 
 
+def link_bbox(sh):
+    """Recorded link bbox: optimalBoundingBox(True, False), the basis of the part records (R-B6-7, R-S6-2). Shape.BoundBox stays the prefilter box."""
+    b = sh.optimalBoundingBox(True, False)
+    return [b.XMin, b.YMin, b.ZMin, b.XMax, b.YMax, b.ZMax]
+
+
 def box_gap(a, b):
     d = [max(0.0, max(a[k], b[k]) - min(a[k + 3], b[k + 3])) for k in range(3)]
     return math.sqrt(sum(v * v for v in d))
@@ -769,7 +775,7 @@ def main():
                     for o in links:
                         r = data["links"][o.Label]
                         r["placement"][n] = rows(o.Placement)
-                        r["bbox"][n] = bbox(Part.getShape(o))
+                        r["bbox"][n] = link_bbox(Part.getShape(o))
                         if n == "start":
                             r["volume"] = Part.getShape(o).Volume
                 sh.set("B1", "1")

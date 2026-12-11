@@ -109,3 +109,36 @@ TE_ASM_DONE 22:30:47
 | probe_topend_clash r2 | 22:33:07 | win 27692 | `research/quinn/cr_scratch/step12.6.6_asm/logs/clash_s6_r2.log` | 23:45 to 01:00 (DERIVED: 40 min envelope stage at the first run, midpoint sampling about doubles it, plus pairs) | | |
 
 Stops as before; watchdog log `research/quinn/cr_scratch/step12.6.6_asm/logs/clash_s6_r2_watch.log`.
+
+Progress (MEASURED): 00:54 still running; envelope stage done about 23:56; log grew to 111 kB by 00:44 (pair stage, OCC 'hasher mismatch' warnings); CPU 18257 s, 0.7 GB. Revised expected finish before the 02:33 4 h stop.
+
+R-S6-4 (01:55): the 4 h stop moved to 8 h (06:33). The watchdog was restarted with the new deadline; the clash process kept running (win 27692, CPU 47861 s at 01:55:13, 0.7 GB, MEASURED). The other stops are unchanged: 30 min with no CPU growth, 40 GB. Partial results: the probe writes `results/topend/clash.json` only at the end (TOPEND_CLASH_OK) or on a crash (TOPEND_CLASH_FAIL with the traceback). It writes no partial pair results and prints no stage lines (MEASURED, probe_topend_clash.py main).
+
+### Clash r2 stopped at 8 h
+
+- 06:33:19 the watchdog killed win 27692 at the 8 h stop (R-S6-4). CPU 197057 s, 0.71 GB, no stall (MEASURED).
+- The log stopped growing at 00:44, so the run was in the pair stages.
+- No clash.json was written; `results/topend/clash.json` is still the 22:20 TOPEND_CLASH_FAIL file. No pair results exist from r2.
+- The driver had no stage lines, so where the time went is not known.
+
+### R-S6-5 stage lines, checkpoint, resume
+
+- Patch `C:/Users/Quinn Morley/AppData/Local/Temp/claude/s/548801345784/scratchpad/patch_rs65.py`, written during r2 and applied after the kill.
+- `probe_topend_clash.py`:
+  - TOPEND_CLASH_STAGE lines with elapsed seconds: after the load, per pose, per top-end instance at each pose, per top-end instance between poses, and after access.
+  - `Ckpt` writes JSON lines to TOPEND_CLASH_CKPT (default `<out>.ckpt.jsonl`). The header fingerprints join_dz, pose dz, floors, the te and Sean id lists, the te FCStd and Sean assembly mtimes, and the cache and assembly paths.
+  - Every exact pose pair and every between-pose row is appended and flushed as it lands. Box-skipped pairs are recomputed.
+  - `--skip-done` or TOPEND_CLASH_SKIP_DONE=1 reuses rows under a matching header. A torn last line is dropped.
+  - clash.json gets a `checkpoint` block: reused and new rows.
+  - TOPEND_CLASH_DIE_AFTER=N calls os._exit(3) after N new rows. It is used by the control only.
+- Control `test_ctrl_TE_K_clash_resume_matches` in `tests/test_topend.py`:
+  - Subset: te_rod, te_dowel_barrel and te_backcap_plate in a tmp cache.
+  - Runs: uninterrupted; killed after 5 rows; resumed.
+  - Pass: the killed run is not OK, the resumed run reused at least 5 rows, and its clash.json equals the uninterrupted one. Run time, timing, the checkpoint block and the cache path are left out of the comparison.
+- Control red first (MEASURED): against the unpatched probe, "the killed run finished: no kill happened" (183.8 s). Patched: 1 passed (207.8 s).
+
+### Clash r3 (R-S6-5 probe)
+
+| Run | Start | PID | Log | Expected finish | Stops |
+|---|---|---|---|---|---|
+| probe_topend_clash r3 (TOPEND_CLASH_SKIP_DONE=1, checkpoint `results/topend/clash.json.ckpt.jsonl`) | 06:40:20 | win 20368 | `research/quinn/cr_scratch/step12.6.6_asm/logs/clash_s6_r3.log` | unknown; r2 ran 8 h without finishing; stage lines give the rate | 30 min without a stage line (log mtime), 40 GB, 8 h (14:40); watchdog `clash_s6_r3_watch.log` |
