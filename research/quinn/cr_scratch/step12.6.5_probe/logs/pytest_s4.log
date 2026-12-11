@@ -1,0 +1,126 @@
+..F..FF..FF.......................                                       [100%]
+================================== FAILURES ===================================
+__________________________ test_TE_B1_fcstd_and_body __________________________
+
+    @te(4)
+    def test_TE_B1_fcstd_and_body():
+>       fail(te_b1(fprobe(), records()))
+
+tests\test_topend.py:1314: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ["TE-B1 part te_cross_pin/te_cross_pin_drill_090: FP-2 no object with Label 'te_cross_pin_drill_090'", "TE-B1 part te_...in_iris_210'", "TE-B1 part te_cross_pin/te_cross_pin_iris_330: FP-2 no object with Label 'te_cross_pin_iris_330'", ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 235 error(s); first: TE-B1 part te_cross_pin/te_cross_pin_drill_090: FP-2 no object with Label 'te_cross_pin_drill_090'
+E         TE-B1 part te_cross_pin/te_cross_pin_drill_210: FP-2 no object with Label 'te_cross_pin_drill_210'
+E         TE-B1 part te_cross_pin/te_cross_pin_drill_330: FP-2 no object with Label 'te_cross_pin_drill_330'
+E         TE-B1 part te_cross_pin/te_cross_pin_iris_090: FP-2 no object with Label 'te_cross_pin_iris_090'
+E         TE-B1 part te_cross_pin/te_cross_pin_iris_210: FP-2 no object with Label 'te_cross_pin_iris_210'
+E         TE-B1 part te_cross_pin/te_cross_pin_iris_330: FP-2 no object with Label 'te_cross_pin_iris_330'
+E         TE-B1 part te_cross_pin/te_cross_pin_drill_090: FP-3 object ABSENT
+E         TE-B1 part te_cross_pin/te_cross_pin_drill_090: FP-4 object ABSENT
+E       assert not ["TE-B1 part te_cross_pin/te_cross_pin_drill_090: FP-2 no object with Label 'te_cross_pin_drill_090'", "TE-B1 part te_...in_iris_210'", "TE-B1 part te_cross_pin/te_cross_pin_iris_330: FP-2 no object with Label 'te_cross_pin_iris_330'", ...]
+
+tests\test_topend.py:114: AssertionError
+___________________________ test_TE_B4_solid_health ___________________________
+
+    @te(4)
+    def test_TE_B4_solid_health():
+>       fail(te_b4(fprobe(), records()))
+
+tests\test_topend.py:1329: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B4 part te_cross_pin/te_cross_pin_drill_090: FP-7 object ABSENT', 'TE-B4 part te_cross_pin/te_cross_pin_drill_090..._cross_pin_drill_210: FP-11 object ABSENT', 'TE-B4 part te_cross_pin/te_cross_pin_drill_210: FP-12 object ABSENT', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 234 error(s); first: TE-B4 part te_cross_pin/te_cross_pin_drill_090: FP-7 object ABSENT
+E         TE-B4 part te_cross_pin/te_cross_pin_drill_090: FP-11 object ABSENT
+E         TE-B4 part te_cross_pin/te_cross_pin_drill_090: FP-12 object ABSENT
+E         TE-B4 part te_cross_pin/te_cross_pin_drill_210: FP-7 object ABSENT
+E         TE-B4 part te_cross_pin/te_cross_pin_drill_210: FP-11 object ABSENT
+E         TE-B4 part te_cross_pin/te_cross_pin_drill_210: FP-12 object ABSENT
+E         TE-B4 part te_cross_pin/te_cross_pin_drill_330: FP-7 object ABSENT
+E         TE-B4 part te_cross_pin/te_cross_pin_drill_330: FP-11 object ABSENT
+E       assert not ['TE-B4 part te_cross_pin/te_cross_pin_drill_090: FP-7 object ABSENT', 'TE-B4 part te_cross_pin/te_cross_pin_drill_090..._cross_pin_drill_210: FP-11 object ABSENT', 'TE-B4 part te_cross_pin/te_cross_pin_drill_210: FP-12 object ABSENT', ...]
+
+tests\test_topend.py:114: AssertionError
+________________________ test_TE_B5_feature_direction _________________________
+
+    @te(4)
+    def test_TE_B5_feature_direction():
+>       fail(te_b5(fprobe(), records()))
+
+tests\test_topend.py:1334: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B5 part te_cross_pin/te_cross_pin_drill_090: FP-10 object ABSENT', 'TE-B5 part te_cross_pin/te_cross_pin_drill_21...te_cross_pin_iris_210: FP-10 object ABSENT', 'TE-B5 part te_cross_pin/te_cross_pin_iris_330: FP-10 object ABSENT', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 78 error(s); first: TE-B5 part te_cross_pin/te_cross_pin_drill_090: FP-10 object ABSENT
+E         TE-B5 part te_cross_pin/te_cross_pin_drill_210: FP-10 object ABSENT
+E         TE-B5 part te_cross_pin/te_cross_pin_drill_330: FP-10 object ABSENT
+E         TE-B5 part te_cross_pin/te_cross_pin_iris_090: FP-10 object ABSENT
+E         TE-B5 part te_cross_pin/te_cross_pin_iris_210: FP-10 object ABSENT
+E         TE-B5 part te_cross_pin/te_cross_pin_iris_330: FP-10 object ABSENT
+E         TE-B5 part te_drill_flange/te_drill_flange: FP-10 object ABSENT
+E         TE-B5 part te_fastener_heads/te_nut_box_090_238_m: FP-10 object ABSENT
+E       assert not ['TE-B5 part te_cross_pin/te_cross_pin_drill_090: FP-10 object ABSENT', 'TE-B5 part te_cross_pin/te_cross_pin_drill_21...te_cross_pin_iris_210: FP-10 object ABSENT', 'TE-B5 part te_cross_pin/te_cross_pin_iris_330: FP-10 object ABSENT', ...]
+
+tests\test_topend.py:114: AssertionError
+__________________________ test_TE_B8_internal_sweep __________________________
+
+    @te(4)
+    def test_TE_B8_internal_sweep():
+        recs = records()
+>       fail(need_tp("TE-B8", tprobe(), recs) or te_b8(tprobe(), n_instances(recs)))
+
+tests\test_topend.py:1350: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B8 te_backcap_cup | te_sun_shaft common unresolved (guard timeout, least -1.000000)', 'TE-B8 te_ring_in | te_sun_...meout, least -1.000000)', 'TE-B8 te_ring_spacer_mid | te_sun_shaft common unresolved (guard timeout, least -1.000000)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 4 error(s); first: TE-B8 te_backcap_cup | te_sun_shaft common unresolved (guard timeout, least -1.000000)
+E         TE-B8 te_ring_in | te_sun_shaft common unresolved (guard timeout, least -1.000000)
+E         TE-B8 te_ring_out | te_sun_shaft common unresolved (guard timeout, least -1.000000)
+E         TE-B8 te_ring_spacer_mid | te_sun_shaft common unresolved (guard timeout, least -1.000000)
+E       assert not ['TE-B8 te_backcap_cup | te_sun_shaft common unresolved (guard timeout, least -1.000000)', 'TE-B8 te_ring_in | te_sun_...meout, least -1.000000)', 'TE-B8 te_ring_spacer_mid | te_sun_shaft common unresolved (guard timeout, least -1.000000)']
+
+tests\test_topend.py:114: AssertionError
+___________________________ test_TE_B12_probe_fresh ___________________________
+
+    @te(4)
+    def test_TE_B12_probe_fresh():
+>       fail(te_b12(FPROBE, fprobe(), TPROBE, tprobe()))
+
+tests\test_topend.py:1355: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B12 FP-8 stale probe: te_carrier_out_top.FCStd mtime 1796898269 newer than probe 1796897038', 'TE-B12 FP-8 stale ...robe 1796897038', 'TE-B12 FP-8 stale probe: te_fastener_heads.FCStd mtime 1796936171 newer than probe 1796897038', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 18 error(s); first: TE-B12 FP-8 stale probe: te_carrier_out_top.FCStd mtime 1796898269 newer than probe 1796897038
+E         TE-B12 FP-8 stale probe: te_cross_pin.FCStd mtime 1796936170 newer than probe 1796897038
+E         TE-B12 FP-8 stale probe: te_dowel_barrel.FCStd mtime 1796898269 newer than probe 1796897038
+E         TE-B12 FP-8 stale probe: te_dowel_iris_flange.FCStd mtime 1796898269 newer than probe 1796897038
+E         TE-B12 FP-8 stale probe: te_dowel_ring_pin.FCStd mtime 1796898269 newer than probe 1796897038
+E         TE-B12 FP-8 stale probe: te_fastener_heads.FCStd mtime 1796936171 newer than probe 1796897038
+E         TE-B12 FP-8 stale probe: te_iris_flange.FCStd mtime 1796898269 newer than probe 1796897038
+E         TE-B12 FP-8 stale probe: te_motor_envelope.FCStd mtime 1796936111 newer than probe 1796897038
+E       assert not ['TE-B12 FP-8 stale probe: te_carrier_out_top.FCStd mtime 1796898269 newer than probe 1796897038', 'TE-B12 FP-8 stale ...robe 1796897038', 'TE-B12 FP-8 stale probe: te_fastener_heads.FCStd mtime 1796936171 newer than probe 1796897038', ...]
+
+tests\test_topend.py:114: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_topend.py::test_TE_B1_fcstd_and_body - AssertionError: 235 ...
+FAILED tests/test_topend.py::test_TE_B4_solid_health - AssertionError: 234 er...
+FAILED tests/test_topend.py::test_TE_B5_feature_direction - AssertionError: 7...
+FAILED tests/test_topend.py::test_TE_B8_internal_sweep - AssertionError: 4 er...
+FAILED tests/test_topend.py::test_TE_B12_probe_fresh - AssertionError: 18 err...
+5 failed, 29 passed, 99 deselected in 19.85s

@@ -1,0 +1,80 @@
+FFF...                                                                   [100%]
+================================== FAILURES ===================================
+_________________________ test_TE_B9_volume_and_bbox __________________________
+
+    @te(5)
+    def test_TE_B9_volume_and_bbox():
+>       fail(te_b9(fprobe(), records()))
+
+tests\test_topend.py:1688: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B9 part te_cross_pin/te_cross_pin_drill_090: FP-5 object ABSENT', 'TE-B9 part te_cross_pin/te_cross_pin_drill_090...te_cross_pin_drill_330: FP-5 object ABSENT', 'TE-B9 part te_cross_pin/te_cross_pin_drill_330: FP-6 object ABSENT', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 174 error(s); first: TE-B9 part te_cross_pin/te_cross_pin_drill_090: FP-5 object ABSENT
+E         TE-B9 part te_cross_pin/te_cross_pin_drill_090: FP-6 object ABSENT
+E         TE-B9 part te_cross_pin/te_cross_pin_drill_210: FP-5 object ABSENT
+E         TE-B9 part te_cross_pin/te_cross_pin_drill_210: FP-6 object ABSENT
+E         TE-B9 part te_cross_pin/te_cross_pin_drill_330: FP-5 object ABSENT
+E         TE-B9 part te_cross_pin/te_cross_pin_drill_330: FP-6 object ABSENT
+E         TE-B9 part te_cross_pin/te_cross_pin_iris_090: FP-5 object ABSENT
+E         TE-B9 part te_cross_pin/te_cross_pin_iris_090: FP-6 object ABSENT
+E       assert not ['TE-B9 part te_cross_pin/te_cross_pin_drill_090: FP-5 object ABSENT', 'TE-B9 part te_cross_pin/te_cross_pin_drill_090...te_cross_pin_drill_330: FP-5 object ABSENT', 'TE-B9 part te_cross_pin/te_cross_pin_drill_330: FP-6 object ABSENT', ...]
+
+tests\test_topend.py:114: AssertionError
+___________________________ test_TE_B10_step_parity ___________________________
+
+    @te(5)
+    def test_TE_B10_step_parity():
+>       fail(te_b10(fprobe(), records()))
+
+tests\test_topend.py:1693: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B10 part te_backcap_cup/te_backcap_cup: FP-9 STEP instance MISSING (output/step8/te_backcap_cup.step has no solid...s_90_out: FP-9 STEP instance MISSING (output/step8/te_bushing.step has no solid labelled te_bushing_iris_90_out)', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 291 error(s); first: TE-B10 part te_backcap_cup/te_backcap_cup: FP-9 STEP instance MISSING (output/step8/te_backcap_cup.step has no solid labelled te_backcap_cup)
+E         TE-B10 part te_backcap_plate/te_backcap_plate: FP-9 STEP instance MISSING (output/step8/te_backcap_plate.step has no solid labelled te_backcap_plate)
+E         TE-B10 part te_bushing/te_bushing_drill_90_in: FP-9 STEP instance MISSING (output/step8/te_bushing.step has no solid labelled te_bushing_drill_90_in)
+E         TE-B10 part te_bushing/te_bushing_drill_90_out: FP-9 STEP instance MISSING (output/step8/te_bushing.step has no solid labelled te_bushing_drill_90_out)
+E         TE-B10 part te_bushing/te_bushing_iris_90_in: FP-9 STEP instance MISSING (output/step8/te_bushing.step has no solid labelled te_bushing_iris_90_in)
+E         TE-B10 part te_bushing/te_bushing_iris_90_out: FP-9 STEP instance MISSING (output/step8/te_bushing.step has no solid labelled te_bushing_iris_90_out)
+E         TE-B10 part te_bushing/te_bushing_drill_210_in: FP-9 STEP instance MISSING (output/step8/te_bushing.step has no solid labelled te_bushing_drill_210_in)
+E         TE-B10 part te_bushing/te_bushing_drill_210_out: FP-9 STEP instance MISSING (output/step8/te_bushing.step has no solid labelled te_bushing_drill_210_out)
+E       assert not ['TE-B10 part te_backcap_cup/te_backcap_cup: FP-9 STEP instance MISSING (output/step8/te_backcap_cup.step has no solid...s_90_out: FP-9 STEP instance MISSING (output/step8/te_bushing.step has no solid labelled te_bushing_iris_90_out)', ...]
+
+tests\test_topend.py:114: AssertionError
+____________________________ test_TE_B11_preflight ____________________________
+
+    @te(5)
+    def test_TE_B11_preflight():
+        s, sl = b11_inputs()
+>       fail(te_b11(s, sl, params()))
+
+tests\test_topend.py:1699: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B11 te_assemble.py: F-14 main() never creates a document', 'TE-B11 te_backcap_cup: params slice key te_backcap.bo...now -34.6', 'TE-B11 te_backcap_plate: params slice key te_backcap.nut_pocket stored [10.2, 5.4], now [10.4, 5.6]', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 16 error(s); first: TE-B11 te_assemble.py: F-14 main() never creates a document
+E         TE-B11 te_backcap_cup: params slice key te_backcap.bolt_hole_z_bottom stored -34.4, now -34.6
+E         TE-B11 te_backcap_cup: params slice key te_backcap.nut_pocket stored [10.2, 5.4], now [10.4, 5.6]
+E         TE-B11 te_backcap_cup: params slice key te_backcap.nut_pocket_r_in stored 104.611027, now 104.495557
+E         TE-B11 te_backcap_plate: params slice key te_backcap.bolt_hole_z_bottom stored -34.4, now -34.6
+E         TE-B11 te_backcap_plate: params slice key te_backcap.nut_pocket stored [10.2, 5.4], now [10.4, 5.6]
+E         TE-B11 te_backcap_plate: params slice key te_backcap.nut_pocket_r_in stored 104.611027, now 104.495557
+E         TE-B11 te_ring_spacer_lower: params slice key te_backcap.bolt_hole_z_bottom stored -34.4, now -34.6
+E       assert not ['TE-B11 te_assemble.py: F-14 main() never creates a document', 'TE-B11 te_backcap_cup: params slice key te_backcap.bo...now -34.6', 'TE-B11 te_backcap_plate: params slice key te_backcap.nut_pocket stored [10.2, 5.4], now [10.4, 5.6]', ...]
+
+tests\test_topend.py:114: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_topend.py::test_TE_B9_volume_and_bbox - AssertionError: 174...
+FAILED tests/test_topend.py::test_TE_B10_step_parity - AssertionError: 291 er...
+FAILED tests/test_topend.py::test_TE_B11_preflight - AssertionError: 16 error...
+3 failed, 3 passed, 127 deselected in 1.26s
