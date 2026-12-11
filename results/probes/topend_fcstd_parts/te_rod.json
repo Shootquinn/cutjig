@@ -1,0 +1,153 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796960656.3886113,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_rod",
+ "parts": {
+  "te_rod": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_rod\\te_rod.FCStd",
+   "exists": true,
+   "instances": {
+    "te_rod": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket"
+     ],
+     "tip": "cross_pin_hole",
+     "features": [
+      {
+       "name": "hex_bar",
+       "type": "Pad",
+       "sketch": "HexSection",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -49.33
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 18011.111373682634,
+       "changed_volume": 18011.111373682634,
+       "along_min": 0.0,
+       "along_max": 81.24
+      },
+      {
+       "name": "cross_pin_hole",
+       "type": "Pocket",
+       "sketch": "CrossPinHole",
+       "normal": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "origin": [
+        10.237604307034012,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        -1.0,
+        -0.0,
+        -0.0
+       ],
+       "effective_dir": [
+        -1.0,
+        -0.0,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -113.09733552923353,
+       "changed_volume": 113.09733552923251,
+       "along_min": 2.2376043070340126,
+       "along_max": 18.23760430703401
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "HexSection",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      },
+      {
+       "name": "CrossPinHole",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "4162ae7ddb84d0e29e977417b11a4eef65c64b1cc1433fb4e5e9f4df660c28d5",
+     "shape": true,
+     "volume": 17898.0140381534,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -8.000000000000002,
+      -9.237604307034012,
+      -49.33,
+      8.0,
+      9.237604307034012,
+      31.909999999999997
+     ],
+     "com": [
+      -5.081539772145379e-17,
+      -3.048923863287227e-16,
+      -8.890849435917678
+     ],
+     "bbox_min": [
+      -8.000000000000002,
+      -9.237604307034012,
+      -49.33
+     ],
+     "found": true,
+     "step": {
+      "volume": 17898.01403815414,
+      "com": [
+       -3.60789323822307e-15,
+       1.5630816339118542e-13,
+       -8.890849435917751
+      ],
+      "bbox_min": [
+       -8.0,
+       -9.23760430703576,
+       -49.33
+      ],
+      "found": true,
+      "xor": {
+       "common": 17898.01403815414,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796898267.52052,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_rod.step",
+   "step_exists": true
+  }
+ }
+}

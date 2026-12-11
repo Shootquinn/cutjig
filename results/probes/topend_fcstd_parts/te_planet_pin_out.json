@@ -1,0 +1,305 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796959983.1700168,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_planet_pin_out",
+ "parts": {
+  "te_planet_pin_out": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_planet_pin_out\\te_planet_pin_out.FCStd",
+   "exists": true,
+   "instances": {
+    "te_planet_pin_out_a": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "pin",
+     "features": [
+      {
+       "name": "pin",
+       "type": "Pad",
+       "sketch": "PinSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        51.96152422706632,
+        29.999999999999996,
+        -111.1
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 14137.166941154072,
+       "changed_volume": 14137.166941154072,
+       "along_min": 0.0,
+       "along_max": 45.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PinSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "420ceeaa3276f087123cf5fa801ec5b3e45015ee3b0e7d808ce364288d511947",
+     "shape": true,
+     "volume": 14137.166941154072,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      41.96152422706632,
+      19.999999999999996,
+      -111.1,
+      61.96152422706632,
+      40.0,
+      -66.1
+     ],
+     "com": [
+      51.96152422706632,
+      29.999999999999996,
+      -88.6
+     ],
+     "bbox_min": [
+      41.96152422706632,
+      19.999999999999996,
+      -111.1
+     ],
+     "found": true,
+     "step": {
+      "volume": 14137.16694115407,
+      "com": [
+       51.96152422706599,
+       30.000000000000004,
+       -88.59999999999998
+      ],
+      "bbox_min": [
+       41.961524227066,
+       20.0,
+       -111.1
+      ],
+      "found": true,
+      "xor": {
+       "common": 14137.16694115407,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_planet_pin_out_b": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "pin001",
+     "features": [
+      {
+       "name": "pin001",
+       "type": "Pad",
+       "sketch": "PinSketch001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -51.96152422706632,
+        29.999999999999996,
+        -111.1
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 14137.166941154072,
+       "changed_volume": 14137.166941154072,
+       "along_min": 0.0,
+       "along_max": 45.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PinSketch001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "420ceeaa3276f087123cf5fa801ec5b3e45015ee3b0e7d808ce364288d511947",
+     "shape": true,
+     "volume": 14137.166941154072,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -61.96152422706632,
+      19.999999999999996,
+      -111.1,
+      -41.96152422706632,
+      40.0,
+      -66.1
+     ],
+     "com": [
+      -51.96152422706632,
+      29.999999999999996,
+      -88.6
+     ],
+     "bbox_min": [
+      -61.96152422706632,
+      19.999999999999996,
+      -111.1
+     ],
+     "found": true,
+     "step": {
+      "volume": 14137.16694115407,
+      "com": [
+       -51.96152422706,
+       30.000000000000004,
+       -88.59999999999998
+      ],
+      "bbox_min": [
+       -61.96152422706,
+       20.0,
+       -111.1
+      ],
+      "found": true,
+      "xor": {
+       "common": 14137.16694115407,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_planet_pin_out_c": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "pin002",
+     "features": [
+      {
+       "name": "pin002",
+       "type": "Pad",
+       "sketch": "PinSketch002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -1.1e-14,
+        -60.0,
+        -111.1
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 14137.166941154072,
+       "changed_volume": 14137.166941154072,
+       "along_min": 0.0,
+       "along_max": 45.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PinSketch002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "420ceeaa3276f087123cf5fa801ec5b3e45015ee3b0e7d808ce364288d511947",
+     "shape": true,
+     "volume": 14137.166941154072,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -10.00000000000001,
+      -70.0,
+      -111.1,
+      9.99999999999999,
+      -50.0,
+      -66.1
+     ],
+     "com": [
+      -1.2801340520037964e-14,
+      -60.0,
+      -88.6
+     ],
+     "bbox_min": [
+      -10.00000000000001,
+      -70.0,
+      -111.1
+     ],
+     "found": true,
+     "step": {
+      "volume": 14137.16694115407,
+      "com": [
+       -1.0422041580219652e-14,
+       -60.00000000000001,
+       -88.59999999999998
+      ],
+      "bbox_min": [
+       -10.00000000000001,
+       -70.0,
+       -111.1
+      ],
+      "found": true,
+      "xor": {
+       "common": 14137.16694115407,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796898268.494669,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_planet_pin_out.step",
+   "step_exists": true
+  }
+ }
+}

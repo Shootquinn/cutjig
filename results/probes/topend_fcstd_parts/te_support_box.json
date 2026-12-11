@@ -1,0 +1,2585 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796960687.360578,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_support_box",
+ "parts": {
+  "te_support_box": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_support_box\\te_support_box.FCStd",
+   "exists": true,
+   "instances": {
+    "te_support_box_90": {
+     "type": "PartDesign::Body",
+     "n_features": 20,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Hole",
+      "PartDesign::Hole",
+      "PartDesign::Pocket",
+      "PartDesign::Hole",
+      "PartDesign::Hole",
+      "PartDesign::Pocket",
+      "PartDesign::Hole",
+      "PartDesign::Hole",
+      "PartDesign::Pocket",
+      "PartDesign::Pocket",
+      "PartDesign::Hole",
+      "PartDesign::Pocket"
+     ],
+     "tip": "NutPockets",
+     "features": [
+      {
+       "name": "BasePad",
+       "type": "Pad",
+       "sketch": "PadOutline",
+       "normal": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -76.00000000000001
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 77847.12000000004,
+       "changed_volume": 77847.12000000004,
+       "along_min": 0.0,
+       "along_max": 13.000000000000004
+      },
+      {
+       "name": "SideWalls",
+       "type": "Pad",
+       "sketch": "WallOutline",
+       "normal": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -63.000000000000014
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 139412.88,
+       "changed_volume": 139412.88000000006,
+       "along_min": 0.0,
+       "along_max": 147.06000000000006
+      },
+      {
+       "name": "Bulkhead",
+       "type": "Pad",
+       "sketch": "BulkheadOutline",
+       "normal": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -63.000000000000014
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 88236.00000000023,
+       "changed_volume": 88236.00000000015,
+       "along_min": 0.0,
+       "along_max": 147.06000000000006
+      },
+      {
+       "name": "MotorMountN",
+       "type": "Pad",
+       "sketch": "MountN23Outline",
+       "normal": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -63.000000000000014
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 29044.800000000047,
+       "changed_volume": 29044.79999999993,
+       "along_min": 0.0,
+       "along_max": 80.68000000000004
+      },
+      {
+       "name": "MotorMountN001",
+       "type": "Pad",
+       "sketch": "MountN17Outline",
+       "normal": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        17.680000000000003
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 23896.800000000105,
+       "changed_volume": 23896.80000000001,
+       "along_min": 7.105427357601003e-15,
+       "along_max": 66.38000000000002
+      },
+      {
+       "name": "N23NutBosses",
+       "type": "Pad",
+       "sketch": "N23BossOutlines",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        244.83000000000004,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 5345.40859999985,
+       "changed_volume": 5345.4086000000325,
+       "along_min": 0.0,
+       "along_max": 7.000000000000002
+      },
+      {
+       "name": "BushingTubes",
+       "type": "Pad",
+       "sketch": "TubeCircles",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        178.83000000000004,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 36945.12960621592,
+       "changed_volume": 36945.129606216,
+       "along_min": 10.000000000000002,
+       "along_max": 40.000000000000036
+      },
+      {
+       "name": "StubRibs",
+       "type": "Pad",
+       "sketch": "RibOutlines",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        178.83000000000004,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 19564.308056877402,
+       "changed_volume": 19564.30805687736,
+       "along_min": 10.000000000000002,
+       "along_max": 40.000000000000036
+      },
+      {
+       "name": "TubeBores",
+       "type": "Hole",
+       "sketch": "BoreCentres",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        218.83000000000007,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -16097.782556382066,
+       "changed_volume": 16097.782556381911,
+       "along_min": 0.0,
+       "along_max": 40.000000000000064
+      },
+      {
+       "name": "BoreLeadIns",
+       "type": "Hole",
+       "sketch": "LeadInCentres",
+       "normal": [
+        -1.5700924586837754e-16,
+        -1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        178.83000000000004,
+        0.0
+       ],
+       "nominal_dir": [
+        1.5700924586837754e-16,
+        1.0000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        1.5700924586837754e-16,
+        1.0000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -12.828170002554543,
+       "changed_volume": 12.828170002158757,
+       "along_min": -2.842170943040402e-14,
+       "along_max": 0.5000000000000001
+      },
+      {
+       "name": "BoreRoofs",
+       "type": "Pocket",
+       "sketch": "BoreRoofOutlines",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        219.83000000000007,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -216.95791730977362,
+       "changed_volume": 216.9579166171502,
+       "along_min": 1.0000000000000002,
+       "along_max": 41.000000000000064
+      },
+      {
+       "name": "PilotBore",
+       "type": "Hole",
+       "sketch": "PilotN23Centre",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        257.83000000000004,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -6855.643702529895,
+       "changed_volume": 6855.643702522844,
+       "along_min": 0.0,
+       "along_max": 6.000000000000002
+      },
+      {
+       "name": "BoltPattern",
+       "type": "Hole",
+       "sketch": "BoltsN23Centres",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        257.83000000000004,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1235.4313110390212,
+       "changed_volume": 1235.4313110241978,
+       "along_min": 0.0,
+       "along_max": 13.000000000000117
+      },
+      {
+       "name": "N23NutPockets",
+       "type": "Pocket",
+       "sketch": "N23NutPocketOutlines",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        251.83000000000007,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1230.0466008602525,
+       "changed_volume": 1230.0466007962007,
+       "along_min": 0.0,
+       "along_max": 4.900000000000035
+      },
+      {
+       "name": "PilotBore001",
+       "type": "Hole",
+       "sketch": "PilotN17Centre",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        257.83000000000004,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -2289.566546000482,
+       "changed_volume": 2289.566545997527,
+       "along_min": 0.0,
+       "along_max": 6.000000000000172
+      },
+      {
+       "name": "BoltPattern001",
+       "type": "Hole",
+       "sketch": "BoltsN17Centres",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        257.83000000000004,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -217.90086646104464,
+       "changed_volume": 217.90086645299462,
+       "along_min": 0.0,
+       "along_max": 6.000000000000172
+      },
+      {
+       "name": "PilotRoofs",
+       "type": "Pocket",
+       "sketch": "PilotRoofOutlines",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        258.83000000000004,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -121.03110851120437,
+       "changed_volume": 121.03110903357862,
+       "along_min": 1.0000000000000002,
+       "along_max": 7.000000000000172
+      },
+      {
+       "name": "CouplingWindows",
+       "type": "Pocket",
+       "sketch": "WindowOutlines",
+       "normal": [
+        1.0000000000000002,
+        0.0,
+        2.220446049250313e-16
+       ],
+       "origin": [
+        37.00000000000001,
+        0.0,
+        8.21565038222616e-15
+       ],
+       "nominal_dir": [
+        -1.0000000000000002,
+        -0.0,
+        -2.220446049250313e-16
+       ],
+       "effective_dir": [
+        -1.0000000000000002,
+        -0.0,
+        -2.220446049250313e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -18000.000000064087,
+       "changed_volume": 17999.99999999997,
+       "along_min": 1.0000000000000333,
+       "along_max": 73.00000000000009
+      },
+      {
+       "name": "BoltHoles",
+       "type": "Hole",
+       "sketch": "BoltCentres",
+       "normal": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -63.000000000000014
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0000000000000002
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0000000000000002
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1779.0210878984653,
+       "changed_volume": 1779.0210878748326,
+       "along_min": -0.0,
+       "along_max": 13.000000000000004
+      },
+      {
+       "name": "NutPockets",
+       "type": "Pocket",
+       "sketch": "NutPocketOutlines",
+       "normal": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -66.60000000000001
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0000000000000002
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0000000000000002
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -2657.635866260156,
+       "changed_volume": 2657.635866157116,
+       "along_min": -8.526512829121205e-14,
+       "along_max": 5.400000000000007
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PadOutline",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "WallOutline",
+       "dof": 0,
+       "geometry": 8,
+       "constraints": 24
+      },
+      {
+       "name": "BulkheadOutline",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "MountN23Outline",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "MountN17Outline",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "N23BossOutlines",
+       "dof": 0,
+       "geometry": 16,
+       "constraints": 48
+      },
+      {
+       "name": "TubeCircles",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "RibOutlines",
+       "dof": 0,
+       "geometry": 8,
+       "constraints": 24
+      },
+      {
+       "name": "BoreCentres",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "LeadInCentres",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "BoreRoofOutlines",
+       "dof": 0,
+       "geometry": 12,
+       "constraints": 36
+      },
+      {
+       "name": "PilotN23Centre",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "BoltsN23Centres",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "N23NutPocketOutlines",
+       "dof": 0,
+       "geometry": 20,
+       "constraints": 60
+      },
+      {
+       "name": "PilotN17Centre",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "BoltsN17Centres",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "PilotRoofOutlines",
+       "dof": 0,
+       "geometry": 12,
+       "constraints": 36
+      },
+      {
+       "name": "WindowOutlines",
+       "dof": 0,
+       "geometry": 8,
+       "constraints": 24
+      },
+      {
+       "name": "BoltCentres",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "NutPocketOutlines",
+       "dof": 0,
+       "geometry": 20,
+       "constraints": 60
+      }
+     ],
+     "params_sha": "46fe29c115a4fa8dbcb6d54a50442c6f0ecee7b42fad30cf8696ee398974d59b",
+     "shape": true,
+     "volume": 369578.6005297746,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -36.000000000000064,
+      178.83,
+      -76.00000000000001,
+      35.999999999999964,
+      262.00000000000006,
+      84.06000000000002
+     ],
+     "com": [
+      0.009668299558810845,
+      212.54066321478768,
+      -5.048039302328497
+     ],
+     "bbox_min": [
+      -35.999999999999964,
+      178.82999999999998,
+      -76.0
+     ],
+     "found": true,
+     "step": {
+      "volume": 369578.60052768193,
+      "com": [
+       0.009668299596756096,
+       212.5406632149825,
+       -5.048039302400137
+      ],
+      "bbox_min": [
+       -36.00000000000002,
+       178.8299999999997,
+       -76.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 369578.60052768164,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_support_box_210": {
+     "type": "PartDesign::Body",
+     "n_features": 20,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Hole",
+      "PartDesign::Hole",
+      "PartDesign::Pocket",
+      "PartDesign::Hole",
+      "PartDesign::Hole",
+      "PartDesign::Pocket",
+      "PartDesign::Hole",
+      "PartDesign::Hole",
+      "PartDesign::Pocket",
+      "PartDesign::Pocket",
+      "PartDesign::Hole",
+      "PartDesign::Pocket"
+     ],
+     "tip": "NutPockets001",
+     "features": [
+      {
+       "name": "BasePad001",
+       "type": "Pad",
+       "sketch": "PadOutline001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -76.00000000000001
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 77847.12000000004,
+       "changed_volume": 77847.12000000004,
+       "along_min": 0.0,
+       "along_max": 13.000000000000004
+      },
+      {
+       "name": "SideWalls001",
+       "type": "Pad",
+       "sketch": "WallOutline001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -63.000000000000014
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 139412.87999999995,
+       "changed_volume": 139412.87999999995,
+       "along_min": 0.0,
+       "along_max": 147.06000000000006
+      },
+      {
+       "name": "Bulkhead001",
+       "type": "Pad",
+       "sketch": "BulkheadOutline001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -63.000000000000014
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 88236.00000000035,
+       "changed_volume": 88236.00000000012,
+       "along_min": 0.0,
+       "along_max": 147.06000000000006
+      },
+      {
+       "name": "MotorMountN002",
+       "type": "Pad",
+       "sketch": "MountN23Outline001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -63.000000000000014
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 29044.799999999756,
+       "changed_volume": 29044.799999999956,
+       "along_min": 0.0,
+       "along_max": 80.68000000000004
+      },
+      {
+       "name": "MotorMountN003",
+       "type": "Pad",
+       "sketch": "MountN17Outline001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        17.680000000000003
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 23896.800000000047,
+       "changed_volume": 23896.80000000001,
+       "along_min": 7.105427357601003e-15,
+       "along_max": 66.38000000000002
+      },
+      {
+       "name": "N23NutBosses001",
+       "type": "Pad",
+       "sketch": "N23BossOutlines001",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -212.02899960854413,
+        -122.41500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 5345.408599999966,
+       "changed_volume": 5345.408600000033,
+       "along_min": 1.7763568394002505e-14,
+       "along_max": 7.000000000000016
+      },
+      {
+       "name": "BushingTubes001",
+       "type": "Pad",
+       "sketch": "TubeCircles001",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -154.87132295877117,
+        -89.41500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 36945.12960621616,
+       "changed_volume": 36945.12960621602,
+       "along_min": 10.000000000000014,
+       "along_max": 40.00000000000003
+      },
+      {
+       "name": "StubRibs001",
+       "type": "Pad",
+       "sketch": "RibOutlines001",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -154.87132295877117,
+        -89.41500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 19564.308056877344,
+       "changed_volume": 19564.30805687736,
+       "along_min": 9.999999999999995,
+       "along_max": 40.00000000000006
+      },
+      {
+       "name": "TubeBores001",
+       "type": "Hole",
+       "sketch": "BoreCentres001",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -189.51233911014873,
+        -109.41500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -16097.782556382299,
+       "changed_volume": 16097.782556381913,
+       "along_min": -7.105427357601005e-15,
+       "along_max": 40.00000000000003
+      },
+      {
+       "name": "BoreLeadIns001",
+       "type": "Hole",
+       "sketch": "LeadInCentres001",
+       "normal": [
+        0.8660254037844388,
+        0.5,
+        0.0
+       ],
+       "origin": [
+        -154.87132295877117,
+        -89.41500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844388,
+        -0.5,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844388,
+        -0.5,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -12.828170002263505,
+       "changed_volume": 12.828170002154621,
+       "along_min": -1.4210854715202004e-14,
+       "along_max": 0.5000000000000122
+      },
+      {
+       "name": "BoreRoofs001",
+       "type": "Pocket",
+       "sketch": "BoreRoofOutlines001",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -190.37836451393318,
+        -109.91500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -216.95791730994824,
+       "changed_volume": 216.95791661715202,
+       "along_min": 0.9999999999999916,
+       "along_max": 41.00000000000002
+      },
+      {
+       "name": "PilotBore002",
+       "type": "Hole",
+       "sketch": "PilotN23Centre001",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -223.2873298577418,
+        -128.91500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -6855.6437025301275,
+       "changed_volume": 6855.643702522846,
+       "along_min": -2.4613922385709617e-14,
+       "along_max": 5.999999999999976
+      },
+      {
+       "name": "BoltPattern002",
+       "type": "Hole",
+       "sketch": "BoltsN23Centres001",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -223.2873298577418,
+        -128.91500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1235.4313110388466,
+       "changed_volume": 1235.4313110241978,
+       "along_min": -3.375077994860476e-14,
+       "along_max": 13.000000000000096
+      },
+      {
+       "name": "N23NutPockets001",
+       "type": "Pocket",
+       "sketch": "N23NutPocketOutlines001",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -218.0911774350352,
+        -125.91500000000006,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1230.0466008597286,
+       "changed_volume": 1230.0466007962007,
+       "along_min": -3.197442310920451e-14,
+       "along_max": 4.900000000000016
+      },
+      {
+       "name": "PilotBore003",
+       "type": "Hole",
+       "sketch": "PilotN17Centre001",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -223.2873298577418,
+        -128.91500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -2289.566546001006,
+       "changed_volume": 2289.566545997527,
+       "along_min": -2.4613922385709617e-14,
+       "along_max": 6.000000000000142
+      },
+      {
+       "name": "BoltPattern003",
+       "type": "Hole",
+       "sketch": "BoltsN17Centres001",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -223.2873298577418,
+        -128.91500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -217.90086646052077,
+       "changed_volume": 217.90086645299462,
+       "along_min": -2.3092638912203256e-14,
+       "along_max": 6.000000000000147
+      },
+      {
+       "name": "PilotRoofs001",
+       "type": "Pocket",
+       "sketch": "PilotRoofOutlines001",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -224.15335526152626,
+        -129.41500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -121.03110851184465,
+       "changed_volume": 121.031109033575,
+       "along_min": 0.9999999999999796,
+       "along_max": 7.000000000000155
+      },
+      {
+       "name": "CouplingWindows001",
+       "type": "Pocket",
+       "sketch": "WindowOutlines001",
+       "normal": [
+        -0.5000000000000002,
+        0.8660254037844387,
+        1.1102230246251565e-16
+       ],
+       "origin": [
+        -18.500000000000007,
+        32.04293994002423,
+        8.21565038222616e-15
+       ],
+       "nominal_dir": [
+        0.5000000000000002,
+        -0.8660254037844387,
+        -1.1102230246251565e-16
+       ],
+       "effective_dir": [
+        0.5000000000000002,
+        -0.8660254037844387,
+        -1.1102230246251565e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -18000.000000063563,
+       "changed_volume": 17999.999999999996,
+       "along_min": 0.9999999999999633,
+       "along_max": 73.00000000000004
+      },
+      {
+       "name": "BoltHoles001",
+       "type": "Hole",
+       "sketch": "BoltCentres001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -63.000000000000014
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0000000000000002
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0000000000000002
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1779.0210878988146,
+       "changed_volume": 1779.0210878748326,
+       "along_min": 0.0,
+       "along_max": 13.000000000000004
+      },
+      {
+       "name": "NutPockets001",
+       "type": "Pocket",
+       "sketch": "NutPocketOutlines001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -66.60000000000001
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0000000000000002
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0000000000000002
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -2657.635866260447,
+       "changed_volume": 2657.6358661571176,
+       "along_min": -8.526512829121205e-14,
+       "along_max": 5.400000000000007
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PadOutline001",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "WallOutline001",
+       "dof": 0,
+       "geometry": 8,
+       "constraints": 24
+      },
+      {
+       "name": "BulkheadOutline001",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "MountN23Outline001",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "MountN17Outline001",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "N23BossOutlines001",
+       "dof": 0,
+       "geometry": 16,
+       "constraints": 48
+      },
+      {
+       "name": "TubeCircles001",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "RibOutlines001",
+       "dof": 0,
+       "geometry": 8,
+       "constraints": 24
+      },
+      {
+       "name": "BoreCentres001",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "LeadInCentres001",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "BoreRoofOutlines001",
+       "dof": 0,
+       "geometry": 12,
+       "constraints": 36
+      },
+      {
+       "name": "PilotN23Centre001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "BoltsN23Centres001",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "N23NutPocketOutlines001",
+       "dof": 0,
+       "geometry": 20,
+       "constraints": 60
+      },
+      {
+       "name": "PilotN17Centre001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "BoltsN17Centres001",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "PilotRoofOutlines001",
+       "dof": 0,
+       "geometry": 12,
+       "constraints": 36
+      },
+      {
+       "name": "WindowOutlines001",
+       "dof": 0,
+       "geometry": 8,
+       "constraints": 24
+      },
+      {
+       "name": "BoltCentres001",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "NutPocketOutlines001",
+       "dof": 0,
+       "geometry": 20,
+       "constraints": 60
+      }
+     ],
+     "params_sha": "46fe29c115a4fa8dbcb6d54a50442c6f0ecee7b42fad30cf8696ee398974d59b",
+     "shape": true,
+     "volume": 369578.6005297742,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -244.89865579152297,
+      -162.17691453623985,
+      -76.00000000000001,
+      -136.8713229587712,
+      -58.23808546376024,
+      84.06000000000002
+     ],
+     "com": [
+      -184.07044783097857,
+      -106.26195861436496,
+      -5.048039302328508
+     ],
+     "bbox_min": [
+      -244.89865579152297,
+      -162.17691453623985,
+      -76.00000000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 369578.6005278015,
+      "com": [
+       -184.07044783108407,
+       -106.26195861441619,
+       -5.048039302390322
+      ],
+      "bbox_min": [
+       -244.8986557915,
+       -162.176914536202,
+       -76.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 369578.60052780167,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_support_box_330": {
+     "type": "PartDesign::Body",
+     "n_features": 20,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Hole",
+      "PartDesign::Hole",
+      "PartDesign::Pocket",
+      "PartDesign::Hole",
+      "PartDesign::Hole",
+      "PartDesign::Pocket",
+      "PartDesign::Hole",
+      "PartDesign::Hole",
+      "PartDesign::Pocket",
+      "PartDesign::Pocket",
+      "PartDesign::Hole",
+      "PartDesign::Pocket"
+     ],
+     "tip": "NutPockets002",
+     "features": [
+      {
+       "name": "BasePad002",
+       "type": "Pad",
+       "sketch": "PadOutline002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -76.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 77847.11999999998,
+       "changed_volume": 77847.11999999998,
+       "along_min": 0.0,
+       "along_max": 13.0
+      },
+      {
+       "name": "SideWalls002",
+       "type": "Pad",
+       "sketch": "WallOutline002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -63.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 139412.88,
+       "changed_volume": 139412.87999999995,
+       "along_min": 0.0,
+       "along_max": 147.06
+      },
+      {
+       "name": "Bulkhead002",
+       "type": "Pad",
+       "sketch": "BulkheadOutline002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -63.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 88236.0,
+       "changed_volume": 88236.00000000013,
+       "along_min": 0.0,
+       "along_max": 147.06
+      },
+      {
+       "name": "MotorMountN004",
+       "type": "Pad",
+       "sketch": "MountN23Outline002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -63.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 29044.800000000047,
+       "changed_volume": 29044.799999999945,
+       "along_min": 0.0,
+       "along_max": 80.68
+      },
+      {
+       "name": "MotorMountN005",
+       "type": "Pad",
+       "sketch": "MountN17Outline002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        17.68
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 23896.800000000105,
+       "changed_volume": 23896.8,
+       "along_min": 7.105427357601002e-15,
+       "along_max": 66.38
+      },
+      {
+       "name": "N23NutBosses002",
+       "type": "Pad",
+       "sketch": "N23BossOutlines002",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        212.02899960854404,
+        -122.4150000000001,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 5345.4085999997915,
+       "changed_volume": 5345.40860000003,
+       "along_min": -1.2434497875801753e-14,
+       "along_max": 6.999999999999997
+      },
+      {
+       "name": "BushingTubes002",
+       "type": "Pad",
+       "sketch": "TubeCircles002",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        154.87132295877112,
+        -89.41500000000009,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 36945.129606216215,
+       "changed_volume": 36945.12960621598,
+       "along_min": 10.000000000000007,
+       "along_max": 40.00000000000001
+      },
+      {
+       "name": "StubRibs002",
+       "type": "Pad",
+       "sketch": "RibOutlines002",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        154.87132295877112,
+        -89.41500000000009,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 19564.308056877344,
+       "changed_volume": 19564.30805687734,
+       "along_min": 10.0,
+       "along_max": 40.00000000000003
+      },
+      {
+       "name": "TubeBores002",
+       "type": "Hole",
+       "sketch": "BoreCentres002",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        189.51233911014867,
+        -109.4150000000001,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -16097.782556382357,
+       "changed_volume": 16097.782556381899,
+       "along_min": 0.0,
+       "along_max": 40.00000000000004
+      },
+      {
+       "name": "BoreLeadIns002",
+       "type": "Hole",
+       "sketch": "LeadInCentres002",
+       "normal": [
+        -0.8660254037844384,
+        0.5000000000000007,
+        0.0
+       ],
+       "origin": [
+        154.87132295877112,
+        -89.41500000000009,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000007,
+        -0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000007,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -12.82817000214709,
+       "changed_volume": 12.828170002153385,
+       "along_min": -3.1719349743310625e-14,
+       "along_max": 0.5000000000000164
+      },
+      {
+       "name": "BoreRoofs002",
+       "type": "Pocket",
+       "sketch": "BoreRoofOutlines002",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        190.3783645139331,
+        -109.9150000000001,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -216.95791731000645,
+       "changed_volume": 216.95791661715043,
+       "along_min": 0.9999999999999827,
+       "along_max": 41.00000000000003
+      },
+      {
+       "name": "PilotBore004",
+       "type": "Hole",
+       "sketch": "PilotN23Centre002",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        223.28732985774172,
+        -128.9150000000001,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -6855.643702529895,
+       "changed_volume": 6855.643702522841,
+       "along_min": 0.0,
+       "along_max": 6.0
+      },
+      {
+       "name": "BoltPattern004",
+       "type": "Hole",
+       "sketch": "BoltsN23Centres002",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        223.28732985774172,
+        -128.9150000000001,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1235.4313110396033,
+       "changed_volume": 1235.4313110241972,
+       "along_min": -1.0658141036401503e-14,
+       "along_max": 13.00000000000012
+      },
+      {
+       "name": "N23NutPockets002",
+       "type": "Pocket",
+       "sketch": "N23NutPocketOutlines002",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        218.09117743503512,
+        -125.91500000000012,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1230.046600859554,
+       "changed_volume": 1230.0466007962004,
+       "along_min": -1.0658141036401503e-14,
+       "along_max": 4.90000000000005
+      },
+      {
+       "name": "PilotBore005",
+       "type": "Hole",
+       "sketch": "PilotN17Centre002",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        223.28732985774172,
+        -128.9150000000001,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -2289.5665460005985,
+       "changed_volume": 2289.566545997526,
+       "along_min": 0.0,
+       "along_max": 6.000000000000165
+      },
+      {
+       "name": "BoltPattern005",
+       "type": "Hole",
+       "sketch": "BoltsN17Centres002",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        223.28732985774172,
+        -128.9150000000001,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -217.90086646046257,
+       "changed_volume": 217.90086645299442,
+       "along_min": -1.7763568394002505e-15,
+       "along_max": 6.000000000000167
+      },
+      {
+       "name": "PilotRoofs002",
+       "type": "Pocket",
+       "sketch": "PilotRoofOutlines002",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        224.15335526152617,
+        -129.4150000000001,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -121.03110851207748,
+       "changed_volume": 121.03110903357683,
+       "along_min": 1.0000000000000053,
+       "along_max": 7.000000000000178
+      },
+      {
+       "name": "CouplingWindows002",
+       "type": "Pocket",
+       "sketch": "WindowOutlines002",
+       "normal": [
+        -0.5000000000000004,
+        -0.8660254037844383,
+        1.8041124150158794e-16
+       ],
+       "origin": [
+        -18.500000000000018,
+        -32.04293994002422,
+        8.215650382226158e-15
+       ],
+       "nominal_dir": [
+        0.5000000000000004,
+        0.8660254037844383,
+        -1.8041124150158794e-16
+       ],
+       "effective_dir": [
+        0.5000000000000004,
+        0.8660254037844383,
+        -1.8041124150158794e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -18000.000000063796,
+       "changed_volume": 17999.99999999997,
+       "along_min": 0.9999999999999865,
+       "along_max": 73.00000000000001
+      },
+      {
+       "name": "BoltHoles002",
+       "type": "Hole",
+       "sketch": "BoltCentres002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -63.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1779.0210878979997,
+       "changed_volume": 1779.0210878748317,
+       "along_min": 0.0,
+       "along_max": 13.0
+      },
+      {
+       "name": "NutPockets002",
+       "type": "Pocket",
+       "sketch": "NutPocketOutlines002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -66.6
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -2657.6358662607963,
+       "changed_volume": 2657.635866157115,
+       "along_min": -8.526512829121202e-14,
+       "along_max": 5.400000000000006
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PadOutline002",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "WallOutline002",
+       "dof": 0,
+       "geometry": 8,
+       "constraints": 24
+      },
+      {
+       "name": "BulkheadOutline002",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "MountN23Outline002",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "MountN17Outline002",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "N23BossOutlines002",
+       "dof": 0,
+       "geometry": 16,
+       "constraints": 48
+      },
+      {
+       "name": "TubeCircles002",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "RibOutlines002",
+       "dof": 0,
+       "geometry": 8,
+       "constraints": 24
+      },
+      {
+       "name": "BoreCentres002",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "LeadInCentres002",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "BoreRoofOutlines002",
+       "dof": 0,
+       "geometry": 12,
+       "constraints": 36
+      },
+      {
+       "name": "PilotN23Centre002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "BoltsN23Centres002",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "N23NutPocketOutlines002",
+       "dof": 0,
+       "geometry": 20,
+       "constraints": 60
+      },
+      {
+       "name": "PilotN17Centre002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "BoltsN17Centres002",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "PilotRoofOutlines002",
+       "dof": 0,
+       "geometry": 12,
+       "constraints": 36
+      },
+      {
+       "name": "WindowOutlines002",
+       "dof": 0,
+       "geometry": 8,
+       "constraints": 24
+      },
+      {
+       "name": "BoltCentres002",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "NutPocketOutlines002",
+       "dof": 0,
+       "geometry": 20,
+       "constraints": 60
+      }
+     ],
+     "params_sha": "46fe29c115a4fa8dbcb6d54a50442c6f0ecee7b42fad30cf8696ee398974d59b",
+     "shape": true,
+     "volume": 369578.6005297742,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      136.8713229587711,
+      -162.1769145362399,
+      -76.0,
+      244.89865579152288,
+      -58.23808546376031,
+      84.06
+     ],
+     "com": [
+      184.06077953141988,
+      -106.27870460042318,
+      -5.048039302328508
+     ],
+     "bbox_min": [
+      136.8713229587711,
+      -162.1769145362399,
+      -76.0
+     ],
+     "found": true,
+     "step": {
+      "volume": 369578.60052747646,
+      "com": [
+       184.06077953157003,
+       -106.27870460054098,
+       -5.048039302405728
+      ],
+      "bbox_min": [
+       136.87132295877,
+       -162.17691453621504,
+       -76.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 369578.6005274765,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796949117.657493,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_support_box.step",
+   "step_exists": true
+  }
+ }
+}

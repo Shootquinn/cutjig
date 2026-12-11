@@ -1,0 +1,1073 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796955756.693551,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_jaw_coupling",
+ "parts": {
+  "te_jaw_coupling": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_jaw_coupling\\te_jaw_coupling.FCStd",
+   "exists": true,
+   "instances": {
+    "te_jaw_coupling_drill_90": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Hole",
+      "PartDesign::Hole"
+     ],
+     "tip": "MotorBore",
+     "features": [
+      {
+       "name": "Hub",
+       "type": "Pad",
+       "sketch": "HubSection",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        220.83000000000007,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 14726.215563702164,
+       "changed_volume": 14726.215563702164,
+       "along_min": 0.0,
+       "along_max": 30.000000000000007
+      },
+      {
+       "name": "StubBore",
+       "type": "Hole",
+       "sketch": "StubBoreCentre",
+       "normal": [
+        -1.5700924586837754e-16,
+        -1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        220.83000000000007,
+        0.0
+       ],
+       "nominal_dir": [
+        1.5700924586837754e-16,
+        1.0000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        1.5700924586837754e-16,
+        1.0000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1696.460032938492,
+       "changed_volume": 1696.460032938491,
+       "along_min": 5.778547433601829e-14,
+       "along_max": 15.000000000000062
+      },
+      {
+       "name": "MotorBore",
+       "type": "Hole",
+       "sketch": "MotorBoreCentre",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        250.83000000000007,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -753.9822368615478,
+       "changed_volume": 753.9822368615501,
+       "along_min": -5.684341886080803e-14,
+       "along_max": 14.999999999999947
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "HubSection",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "StubBoreCentre",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "MotorBoreCentre",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "shape": true,
+     "volume": 12275.773293902132,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -12.500000000000133,
+      220.83000000000033,
+      -44.500000000000426,
+      12.499999999999888,
+      250.8300000000006,
+      -19.500000000000423
+     ],
+     "com": [
+      1.0778736252627939e-13,
+      236.40581573896387,
+      -32.00000000000016
+     ],
+     "bbox_min": [
+      -12.500000000000018,
+      220.83000000000024,
+      -44.500000000000426
+     ],
+     "found": true,
+     "step": {
+      "volume": 12275.773293902117,
+      "com": [
+       1.0804445978071246e-13,
+       236.40581573896355,
+       -31.999999999999996
+      ],
+      "bbox_min": [
+       -12.500000000000018,
+       220.82999999999998,
+       -44.5
+      ],
+      "found": true,
+      "xor": {
+       "common": 12275.773293902117,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_jaw_coupling_iris_90": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Hole",
+      "PartDesign::Hole"
+     ],
+     "tip": "MotorBore001",
+     "features": [
+      {
+       "name": "Hub001",
+       "type": "Pad",
+       "sketch": "HubSection001",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        220.83000000000007,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 14726.215563702164,
+       "changed_volume": 14726.215563702164,
+       "along_min": 0.0,
+       "along_max": 30.000000000000007
+      },
+      {
+       "name": "StubBore001",
+       "type": "Hole",
+       "sketch": "StubBoreCentre001",
+       "normal": [
+        -1.5700924586837754e-16,
+        -1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        220.83000000000007,
+        0.0
+       ],
+       "nominal_dir": [
+        1.5700924586837754e-16,
+        1.0000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        1.5700924586837754e-16,
+        1.0000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1696.4600329384884,
+       "changed_volume": 1696.4600329384903,
+       "along_min": 5.778547433601829e-14,
+       "along_max": 15.000000000000062
+      },
+      {
+       "name": "MotorBore001",
+       "type": "Hole",
+       "sketch": "MotorBoreCentre001",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        250.83000000000007,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -294.5243112740409,
+       "changed_volume": 294.52431127404304,
+       "along_min": -5.684341886080803e-14,
+       "along_max": 14.999999999999947
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "HubSection001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "StubBoreCentre001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "MotorBoreCentre001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "shape": true,
+     "volume": 12735.23121948964,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -12.500000000000082,
+      220.83000000000027,
+      47.40999999999971,
+      12.49999999999994,
+      250.83000000000052,
+      72.40999999999974
+     ],
+     "com": [
+      1.4325080187906554e-13,
+      236.65562442183187,
+      59.90999999999995
+     ],
+     "bbox_min": [
+      -12.499999999999966,
+      220.8300000000002,
+      47.409999999999684
+     ],
+     "found": true,
+     "step": {
+      "volume": 12735.23121948962,
+      "com": [
+       1.437178393948038e-13,
+       236.6556244218317,
+       59.91000000000002
+      ],
+      "bbox_min": [
+       -12.5,
+       220.82999999999998,
+       47.41
+      ],
+      "found": true,
+      "xor": {
+       "common": 12735.231219489624,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_jaw_coupling_drill_210": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Hole",
+      "PartDesign::Hole"
+     ],
+     "tip": "MotorBore002",
+     "features": [
+      {
+       "name": "Hub002",
+       "type": "Pad",
+       "sketch": "HubSection002",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -191.2443899177176,
+        -110.41500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 14726.215563702164,
+       "changed_volume": 14726.215563702164,
+       "along_min": 3.730349362740526e-14,
+       "along_max": 30.000000000000064
+      },
+      {
+       "name": "StubBore002",
+       "type": "Hole",
+       "sketch": "StubBoreCentre002",
+       "normal": [
+        0.8660254037844388,
+        0.5,
+        0.0
+       ],
+       "origin": [
+        -191.2443899177176,
+        -110.41500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844388,
+        -0.5,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844388,
+        -0.5,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1696.4600329384866,
+       "changed_volume": 1696.4600329384907,
+       "along_min": 9.903189379656396e-14,
+       "along_max": 15.000000000000101
+      },
+      {
+       "name": "MotorBore002",
+       "type": "Hole",
+       "sketch": "MotorBoreCentre002",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -217.22515203125076,
+        -125.41500000000006,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -753.9822368615532,
+       "changed_volume": 753.9822368615504,
+       "along_min": -8.260059303211165e-14,
+       "along_max": 14.999999999999911
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "HubSection002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "StubBoreCentre002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "MotorBoreCentre002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "shape": true,
+     "volume": 12275.773293902135,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -223.4751520312512,
+      -136.24031754730586,
+      -44.500000000000426,
+      -184.99438991771788,
+      -99.58968245269487,
+      -19.500000000000423
+     ],
+     "com": [
+      -204.7334420323259,
+      -118.20290786948192,
+      -32.00000000000016
+     ],
+     "bbox_min": [
+      -223.4751520312512,
+      -136.24031754730586,
+      -44.500000000000426
+     ],
+     "found": true,
+     "step": {
+      "volume": 12275.773293893097,
+      "com": [
+       -204.733442032296,
+       -118.20290786947986,
+       -31.999999999999996
+      ],
+      "bbox_min": [
+       -223.47515203120238,
+       -136.24031754730413,
+       -44.5
+      ],
+      "found": true,
+      "xor": {
+       "common": 12275.773293893097,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_jaw_coupling_iris_210": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Hole",
+      "PartDesign::Hole"
+     ],
+     "tip": "MotorBore003",
+     "features": [
+      {
+       "name": "Hub003",
+       "type": "Pad",
+       "sketch": "HubSection003",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -191.2443899177176,
+        -110.41500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 14726.215563702166,
+       "changed_volume": 14726.215563702166,
+       "along_min": 3.730349362740526e-14,
+       "along_max": 30.000000000000064
+      },
+      {
+       "name": "StubBore003",
+       "type": "Hole",
+       "sketch": "StubBoreCentre003",
+       "normal": [
+        0.8660254037844388,
+        0.5,
+        0.0
+       ],
+       "origin": [
+        -191.2443899177176,
+        -110.41500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844388,
+        -0.5,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844388,
+        -0.5,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1696.4600329384903,
+       "changed_volume": 1696.4600329384907,
+       "along_min": 9.903189379656396e-14,
+       "along_max": 15.000000000000101
+      },
+      {
+       "name": "MotorBore003",
+       "type": "Hole",
+       "sketch": "MotorBoreCentre003",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -217.22515203125076,
+        -125.41500000000006,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        0.8660254037844386,
+        0.5000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -294.5243112740427,
+       "changed_volume": 294.52431127404304,
+       "along_min": -8.948397578478762e-14,
+       "along_max": 14.999999999999913
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "HubSection003",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "StubBoreCentre003",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "MotorBoreCentre003",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "shape": true,
+     "volume": 12735.231219489644,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -223.47515203125116,
+      -136.24031754730578,
+      47.40999999999971,
+      -184.99438991771785,
+      -99.58968245269479,
+      72.40999999999974
+     ],
+     "com": [
+      -204.94978269777553,
+      -118.32781221091595,
+      59.90999999999997
+     ],
+     "bbox_min": [
+      -223.47515203125116,
+      -136.24031754730578,
+      47.40999999999971
+     ],
+     "found": true,
+     "step": {
+      "volume": 12735.23121948149,
+      "com": [
+       -204.949782697745,
+       -118.32781221091396,
+       59.91
+      ],
+      "bbox_min": [
+       -223.47515203120238,
+       -136.24031754730413,
+       47.41
+      ],
+      "found": true,
+      "xor": {
+       "common": 12735.231219481488,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_jaw_coupling_drill_330": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Hole",
+      "PartDesign::Hole"
+     ],
+     "tip": "MotorBore004",
+     "features": [
+      {
+       "name": "Hub004",
+       "type": "Pad",
+       "sketch": "HubSection004",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        191.24438991771754,
+        -110.4150000000001,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 14726.215563702157,
+       "changed_volume": 14726.215563702157,
+       "along_min": -8.881784197001252e-16,
+       "along_max": 30.000000000000004
+      },
+      {
+       "name": "StubBore004",
+       "type": "Hole",
+       "sketch": "StubBoreCentre004",
+       "normal": [
+        -0.8660254037844384,
+        0.5000000000000007,
+        0.0
+       ],
+       "origin": [
+        191.24438991771754,
+        -110.4150000000001,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000007,
+        -0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000007,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1696.4600329384903,
+       "changed_volume": 1696.4600329384905,
+       "along_min": 6.439293542825908e-14,
+       "along_max": 15.000000000000043
+      },
+      {
+       "name": "MotorBore004",
+       "type": "Hole",
+       "sketch": "MotorBoreCentre004",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        217.2251520312507,
+        -125.41500000000012,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -753.9822368615496,
+       "changed_volume": 753.9822368615494,
+       "along_min": -3.6193270602780103e-14,
+       "along_max": 14.99999999999997
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "HubSection004",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "StubBoreCentre004",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "MotorBoreCentre004",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "shape": true,
+     "volume": 12275.773293902128,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      184.99438991771797,
+      -136.2403175473058,
+      -44.500000000000426,
+      223.47515203125116,
+      -99.58968245269479,
+      -19.500000000000426
+     ],
+     "com": [
+      204.7334420323257,
+      -118.20290786948212,
+      -32.00000000000016
+     ],
+     "bbox_min": [
+      184.99438991771797,
+      -136.2403175473058,
+      -44.500000000000426
+     ],
+     "found": true,
+     "step": {
+      "volume": 12275.773293889815,
+      "com": [
+       204.7334420323068,
+       -118.20290786947768,
+       -32.0
+      ],
+      "bbox_min": [
+       184.99438991770762,
+       -136.24031754730413,
+       -44.5
+      ],
+      "found": true,
+      "xor": {
+       "common": 12275.773293889817,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_jaw_coupling_iris_330": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Hole",
+      "PartDesign::Hole"
+     ],
+     "tip": "MotorBore005",
+     "features": [
+      {
+       "name": "Hub005",
+       "type": "Pad",
+       "sketch": "HubSection005",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        191.24438991771754,
+        -110.4150000000001,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 14726.215563702157,
+       "changed_volume": 14726.215563702157,
+       "along_min": -8.881784197001252e-16,
+       "along_max": 30.000000000000004
+      },
+      {
+       "name": "StubBore005",
+       "type": "Hole",
+       "sketch": "StubBoreCentre005",
+       "normal": [
+        -0.8660254037844384,
+        0.5000000000000007,
+        0.0
+       ],
+       "origin": [
+        191.24438991771754,
+        -110.4150000000001,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000007,
+        -0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000007,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1696.460032938494,
+       "changed_volume": 1696.4600329384893,
+       "along_min": 6.439293542825908e-14,
+       "along_max": 15.000000000000043
+      },
+      {
+       "name": "MotorBore005",
+       "type": "Hole",
+       "sketch": "MotorBoreCentre005",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        217.2251520312507,
+        -125.41500000000012,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844384,
+        0.5000000000000003,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -294.5243112740409,
+       "changed_volume": 294.52431127404293,
+       "along_min": -3.68594044175552e-14,
+       "along_max": 14.99999999999997
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "HubSection005",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "StubBoreCentre005",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "MotorBoreCentre005",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "shape": true,
+     "volume": 12735.231219489631,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      184.99438991771785,
+      -136.2403175473058,
+      47.409999999999684,
+      223.47515203125107,
+      -99.58968245269479,
+      72.40999999999971
+     ],
+     "com": [
+      204.9497826977753,
+      -118.32781221091614,
+      59.90999999999995
+     ],
+     "bbox_min": [
+      184.99438991771785,
+      -136.2403175473058,
+      47.409999999999684
+     ],
+     "found": true,
+     "step": {
+      "volume": 12735.231219477413,
+      "com": [
+       204.9497826977568,
+       -118.32781221091169,
+       59.910000000000004
+      ],
+      "bbox_min": [
+       184.99438991770762,
+       -136.24031754730413,
+       47.41
+      ],
+      "found": true,
+      "xor": {
+       "common": 12735.231219477411,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796896517.5525727,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_jaw_coupling.step",
+   "step_exists": true
+  }
+ }
+}

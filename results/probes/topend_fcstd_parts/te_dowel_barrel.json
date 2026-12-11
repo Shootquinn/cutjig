@@ -1,0 +1,593 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796955441.3462462,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_dowel_barrel",
+ "parts": {
+  "te_dowel_barrel": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_dowel_barrel\\te_dowel_barrel.FCStd",
+   "exists": true,
+   "instances": {
+    "te_dowel_barrel_030": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel",
+     "features": [
+      {
+       "name": "dowel",
+       "type": "Pad",
+       "sketch": "DowelSketch",
+       "normal": [
+        0.8660254037844386,
+        0.49999999999999983,
+        0.0
+       ],
+       "origin": [
+        63.219854476264025,
+        36.49999999999999,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844386,
+        0.49999999999999983,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844386,
+        0.49999999999999983,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 565.4866776461627,
+       "changed_volume": 565.4866776461627,
+       "along_min": -1.4432899320127035e-15,
+       "along_max": 45.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "1e9dab260681b5fb89cee101841eee7967635a9f717dee7b5b6961db60b98a10",
+     "shape": true,
+     "volume": 565.4866776461628,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      62.21985447626409,
+      34.767949192431175,
+      -125.50000000000011,
+      103.19099764656386,
+      60.73205080756893,
+      -121.50000000000011
+     ],
+     "com": [
+      82.70542606141397,
+      47.75,
+      -123.50000000000003
+     ],
+     "bbox_min": [
+      62.21985447626409,
+      34.767949192431175,
+      -125.50000000000011
+     ],
+     "found": true,
+     "step": {
+      "volume": 565.4866776461217,
+      "com": [
+       82.70542606141073,
+       47.75000000000273,
+       -123.49999999999999
+      ],
+      "bbox_min": [
+       62.21985447626362,
+       34.767949192431345,
+       -125.5
+      ],
+      "found": true,
+      "xor": {
+       "common": 565.4866776461217,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_dowel_barrel_090": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel001",
+     "features": [
+      {
+       "name": "dowel001",
+       "type": "Pad",
+       "sketch": "DowelSketch001",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        73.00000000000001,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 565.4866776461631,
+       "changed_volume": 565.4866776461631,
+       "along_min": 0.0,
+       "along_max": 45.00000000000002
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "1e9dab260681b5fb89cee101841eee7967635a9f717dee7b5b6961db60b98a10",
+     "shape": true,
+     "volume": 565.4866776461631,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -2.0000000000000404,
+      73.00000000000007,
+      -125.50000000000016,
+      1.9999999999999705,
+      118.00000000000013,
+      -121.50000000000014
+     ],
+     "com": [
+      4.0484927145384494e-14,
+      95.50000000000006,
+      -123.50000000000003
+     ],
+     "bbox_min": [
+      -1.9999999999999976,
+      73.00000000000006,
+      -125.50000000000011
+     ],
+     "found": true,
+     "step": {
+      "volume": 565.4866776461628,
+      "com": [
+       4.015823313365886e-14,
+       95.49999999999999,
+       -123.49999999999999
+      ],
+      "bbox_min": [
+       -2.0,
+       73.0,
+       -125.5
+      ],
+      "found": true,
+      "xor": {
+       "common": 565.4866776461628,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_dowel_barrel_150": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel002",
+     "features": [
+      {
+       "name": "dowel002",
+       "type": "Pad",
+       "sketch": "DowelSketch002",
+       "normal": [
+        -0.8660254037844386,
+        0.49999999999999983,
+        0.0
+       ],
+       "origin": [
+        -63.219854476264025,
+        36.49999999999999,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        0.49999999999999983,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        0.49999999999999983,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 565.4866776461628,
+       "changed_volume": 565.4866776461628,
+       "along_min": 7.549516567451064e-15,
+       "along_max": 45.000000000000014
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "1e9dab260681b5fb89cee101841eee7967635a9f717dee7b5b6961db60b98a10",
+     "shape": true,
+     "volume": 565.4866776461629,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -103.19099764656386,
+      34.767949192431146,
+      -125.50000000000011,
+      -62.21985447626412,
+      60.7320508075689,
+      -121.50000000000011
+     ],
+     "com": [
+      -82.70542606141396,
+      47.75000000000004,
+      -123.50000000000004
+     ],
+     "bbox_min": [
+      -103.19099764656386,
+      34.767949192431146,
+      -125.50000000000011
+     ],
+     "found": true,
+     "step": {
+      "volume": 565.4866776455124,
+      "com": [
+       -82.70542606138352,
+       47.74999999999337,
+       -123.49999999999999
+      ],
+      "bbox_min": [
+       -103.19099764651,
+       34.767949192431,
+       -125.5
+      ],
+      "found": true,
+      "xor": {
+       "common": 565.4866776455124,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_dowel_barrel_210": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel003",
+     "features": [
+      {
+       "name": "dowel003",
+       "type": "Pad",
+       "sketch": "DowelSketch003",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -63.219854476264025,
+        -36.500000000000014,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 565.4866776461631,
+       "changed_volume": 565.4866776461631,
+       "along_min": 5.329070518200751e-15,
+       "along_max": 45.00000000000003
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch003",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "1e9dab260681b5fb89cee101841eee7967635a9f717dee7b5b6961db60b98a10",
+     "shape": true,
+     "volume": 565.4866776461632,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -103.19099764656387,
+      -60.73205080756897,
+      -125.50000000000016,
+      -62.219854476264096,
+      -34.767949192431196,
+      -121.50000000000014
+     ],
+     "com": [
+      -82.70542606141396,
+      -47.750000000000036,
+      -123.50000000000007
+     ],
+     "bbox_min": [
+      -103.19099764656387,
+      -60.73205080756897,
+      -125.50000000000016
+     ],
+     "found": true,
+     "step": {
+      "volume": 565.4866776455121,
+      "com": [
+       -82.70542606138203,
+       -47.74999999999251,
+       -123.5
+      ],
+      "bbox_min": [
+       -103.19099764650038,
+       -60.732050807568655,
+       -125.5
+      ],
+      "found": true,
+      "xor": {
+       "common": 565.486677645512,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_dowel_barrel_270": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel004",
+     "features": [
+      {
+       "name": "dowel004",
+       "type": "Pad",
+       "sketch": "DowelSketch004",
+       "normal": [
+        -1.5700924586837754e-16,
+        -1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        -1.6209256159527285e-14,
+        -73.0,
+        0.0
+       ],
+       "nominal_dir": [
+        -1.5700924586837754e-16,
+        -1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -1.5700924586837754e-16,
+        -1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 565.4866776461628,
+       "changed_volume": 565.4866776461628,
+       "along_min": -3.140184917367551e-16,
+       "along_max": 45.00000000000001
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch004",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "1e9dab260681b5fb89cee101841eee7967635a9f717dee7b5b6961db60b98a10",
+     "shape": true,
+     "volume": 565.4866776461628,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -2.0000000000000124,
+      -118.0000000000001,
+      -125.50000000000011,
+      1.9999999999999976,
+      -73.00000000000006,
+      -121.50000000000011
+     ],
+     "com": [
+      1.935033761759532e-15,
+      -95.50000000000006,
+      -123.50000000000003
+     ],
+     "bbox_min": [
+      -1.99999999999997,
+      -118.0000000000001,
+      -125.50000000000011
+     ],
+     "found": true,
+     "step": {
+      "volume": 565.4866776461627,
+      "com": [
+       1.834512527382414e-15,
+       -95.5,
+       -123.50000000000001
+      ],
+      "bbox_min": [
+       -1.99999999999997,
+       -118.0,
+       -125.5
+      ],
+      "found": true,
+      "xor": {
+       "common": 565.4866776461627,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_dowel_barrel_330": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "dowel005",
+     "features": [
+      {
+       "name": "dowel005",
+       "type": "Pad",
+       "sketch": "DowelSketch005",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        63.219854476264004,
+        -36.500000000000036,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 565.4866776461625,
+       "changed_volume": 565.4866776461625,
+       "along_min": 3.3306690738754696e-16,
+       "along_max": 45.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DowelSketch005",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "1e9dab260681b5fb89cee101841eee7967635a9f717dee7b5b6961db60b98a10",
+     "shape": true,
+     "volume": 565.4866776461629,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      62.21985447626408,
+      -60.73205080756896,
+      -125.50000000000011,
+      103.19099764656382,
+      -34.76794919243119,
+      -121.50000000000011
+     ],
+     "com": [
+      82.7054260614139,
+      -47.75000000000009,
+      -123.50000000000004
+     ],
+     "bbox_min": [
+      62.21985447626408,
+      -60.73205080756896,
+      -125.50000000000011
+     ],
+     "found": true,
+     "step": {
+      "volume": 565.4866776461216,
+      "com": [
+       82.70542606141008,
+       -47.75000000000235,
+       -123.50000000000001
+      ],
+      "bbox_min": [
+       62.21985447626362,
+       -60.732050807568655,
+       -125.5
+      ],
+      "found": true,
+      "xor": {
+       "common": 565.4866776461217,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796898268.756011,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_dowel_barrel.step",
+   "step_exists": true
+  }
+ }
+}

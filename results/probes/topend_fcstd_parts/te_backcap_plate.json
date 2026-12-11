@@ -1,0 +1,129 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796955438.7000847,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_backcap_plate",
+ "parts": {
+  "te_backcap_plate": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_backcap_plate\\te_backcap_plate.FCStd",
+   "exists": true,
+   "instances": {
+    "te_backcap_plate": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Pocket",
+      "PartDesign::PolarPattern"
+     ],
+     "tip": "barrel_dowel_hole_pattern",
+     "features": [
+      {
+       "name": "barrel_dowel_hole",
+       "type": "Pocket",
+       "sketch": "BarrelDowelHoleSketch",
+       "normal": [
+        0.8660254037844386,
+        0.49999999999999983,
+        0.0
+       ],
+       "origin": [
+        96.12881982007269,
+        55.49999999999999,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.49999999999999983,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.49999999999999983,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -481.3613774338155,
+       "changed_volume": 481.3766081179357,
+       "along_min": 1.0181833210598545,
+       "along_max": 34.72621682386539
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "plate_and_bores",
+       "axis_object": "PlateProfile",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "PlateProfile",
+       "dof": 0,
+       "geometry": 8,
+       "constraints": 24
+      },
+      {
+       "name": "BarrelDowelHoleSketch",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 11
+      }
+     ],
+     "params_sha": "621cddf4492a445eb2991e38d2c1f96540b4cf1db702df5d7f357ef2262f562e",
+     "shape": true,
+     "volume": 239007.1501950108,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -110.00000009999998,
+      -110.00000010826497,
+      -128.5000001,
+      110.00000009999998,
+      110.00000010759531,
+      -116.49999999999996
+     ],
+     "com": [
+      1.29413853581645e-06,
+      0.0001373553699767824,
+      -122.3772023106894
+     ],
+     "bbox_min": [
+      -110.00000009999998,
+      -110.00000010826497,
+      -128.5000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 239005.80000585323,
+      "com": [
+       2.4840896678510298e-05,
+       -4.3806491541646125e-05,
+       -122.37720290077814
+      ],
+      "bbox_min": [
+       -110.00000010000001,
+       -110.00000010821957,
+       -128.50000010000002
+      ],
+      "found": true,
+      "xor": {
+       "common": 239005.8000058533,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796948990.347377,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_backcap_plate.step",
+   "step_exists": true
+  }
+ }
+}

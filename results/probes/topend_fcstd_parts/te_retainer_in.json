@@ -1,0 +1,497 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796959984.8020718,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_retainer_in",
+ "parts": {
+  "te_retainer_in": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_retainer_in\\te_retainer_in.FCStd",
+   "exists": true,
+   "instances": {
+    "te_retainer_in_a": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "disc",
+     "features": [
+      {
+       "name": "disc",
+       "type": "Pad",
+       "sketch": "DiscSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        4.9e-15,
+        80.0,
+        -59.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 728.4567965511332,
+       "changed_volume": 728.4567965511332,
+       "along_min": 0.0,
+       "along_max": 2.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DiscSketch",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "0bd4ab7d2118b9d3f337f94f7988354b0c30767f74b51f45dfe63f59a50b1718",
+     "shape": true,
+     "volume": 728.4567965511332,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -10.999999999999995,
+      69.0,
+      -59.4,
+      11.000000000000005,
+      91.0,
+      -57.4
+     ],
+     "com": [
+      2.7931182789313367e-15,
+      80.0,
+      -58.40000000000002
+     ],
+     "bbox_min": [
+      -10.999999999999995,
+      69.0,
+      -59.4
+     ],
+     "found": true,
+     "step": {
+      "volume": 728.4567965511333,
+      "com": [
+       3.90163281679382e-15,
+       80.0,
+       -58.4
+      ],
+      "bbox_min": [
+       -10.999999999999995,
+       69.0,
+       -59.4
+      ],
+      "found": true,
+      "xor": {
+       "common": 728.4567965511333,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_retainer_in_b": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "disc001",
+     "features": [
+      {
+       "name": "disc001",
+       "type": "Pad",
+       "sketch": "DiscSketch001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -76.08452130361228,
+        24.7213595499958,
+        -59.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 728.4567965511332,
+       "changed_volume": 728.4567965511332,
+       "along_min": 0.0,
+       "along_max": 2.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DiscSketch001",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "0bd4ab7d2118b9d3f337f94f7988354b0c30767f74b51f45dfe63f59a50b1718",
+     "shape": true,
+     "volume": 728.4567965511332,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -87.08452130361228,
+      13.7213595499958,
+      -59.4,
+      -65.08452130361228,
+      35.721359549995796,
+      -57.4
+     ],
+     "com": [
+      -76.08452130361228,
+      24.7213595499958,
+      -58.40000000000002
+     ],
+     "bbox_min": [
+      -87.08452130361228,
+      13.7213595499958,
+      -59.4
+     ],
+     "found": true,
+     "step": {
+      "volume": 728.4567965511333,
+      "com": [
+       -76.08452130361,
+       24.721359549995995,
+       -58.4
+      ],
+      "bbox_min": [
+       -87.08452130361,
+       13.721359549995999,
+       -59.4
+      ],
+      "found": true,
+      "xor": {
+       "common": 728.4567965511333,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_retainer_in_c": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "disc002",
+     "features": [
+      {
+       "name": "disc002",
+       "type": "Pad",
+       "sketch": "DiscSketch002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -47.02282018339786,
+        -64.72135954999578,
+        -59.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 728.4567965511333,
+       "changed_volume": 728.4567965511333,
+       "along_min": 0.0,
+       "along_max": 2.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DiscSketch002",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "0bd4ab7d2118b9d3f337f94f7988354b0c30767f74b51f45dfe63f59a50b1718",
+     "shape": true,
+     "volume": 728.4567965511333,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -58.02282018339786,
+      -75.72135954999578,
+      -59.4,
+      -36.02282018339786,
+      -53.72135954999578,
+      -57.4
+     ],
+     "com": [
+      -47.02282018339786,
+      -64.72135954999578,
+      -58.400000000000006
+     ],
+     "bbox_min": [
+      -58.02282018339786,
+      -75.72135954999578,
+      -59.4
+     ],
+     "found": true,
+     "step": {
+      "volume": 728.4567965511333,
+      "com": [
+       -47.02282018339,
+       -64.72135954999,
+       -58.4
+      ],
+      "bbox_min": [
+       -58.02282018339,
+       -75.72135954999,
+       -59.4
+      ],
+      "found": true,
+      "xor": {
+       "common": 728.4567965511333,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_retainer_in_d": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "disc003",
+     "features": [
+      {
+       "name": "disc003",
+       "type": "Pad",
+       "sketch": "DiscSketch003",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        47.02282018339783,
+        -64.72135954999581,
+        -59.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 728.4567965511333,
+       "changed_volume": 728.4567965511333,
+       "along_min": 0.0,
+       "along_max": 2.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DiscSketch003",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "0bd4ab7d2118b9d3f337f94f7988354b0c30767f74b51f45dfe63f59a50b1718",
+     "shape": true,
+     "volume": 728.4567965511333,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      36.02282018339783,
+      -75.72135954999581,
+      -59.4,
+      58.02282018339783,
+      -53.72135954999581,
+      -57.4
+     ],
+     "com": [
+      47.02282018339783,
+      -64.72135954999581,
+      -58.400000000000006
+     ],
+     "bbox_min": [
+      36.02282018339783,
+      -75.72135954999581,
+      -59.4
+     ],
+     "found": true,
+     "step": {
+      "volume": 728.4567965511333,
+      "com": [
+       47.022820183398,
+       -64.72135954999,
+       -58.4
+      ],
+      "bbox_min": [
+       36.022820183398,
+       -75.72135954999,
+       -59.4
+      ],
+      "found": true,
+      "xor": {
+       "common": 728.4567965511333,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_retainer_in_e": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "disc004",
+     "features": [
+      {
+       "name": "disc004",
+       "type": "Pad",
+       "sketch": "DiscSketch004",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        76.08452130361228,
+        24.721359549995793,
+        -59.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 728.4567965511332,
+       "changed_volume": 728.4567965511332,
+       "along_min": 0.0,
+       "along_max": 2.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DiscSketch004",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "0bd4ab7d2118b9d3f337f94f7988354b0c30767f74b51f45dfe63f59a50b1718",
+     "shape": true,
+     "volume": 728.4567965511332,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      65.08452130361228,
+      13.721359549995793,
+      -59.4,
+      87.08452130361228,
+      35.721359549995796,
+      -57.4
+     ],
+     "com": [
+      76.08452130361228,
+      24.721359549995793,
+      -58.40000000000002
+     ],
+     "bbox_min": [
+      65.08452130361228,
+      13.721359549995793,
+      -59.4
+     ],
+     "found": true,
+     "step": {
+      "volume": 728.4567965511333,
+      "com": [
+       76.084521303612,
+       24.721359549995995,
+       -58.4
+      ],
+      "bbox_min": [
+       65.084521303612,
+       13.721359549995999,
+       -59.4
+      ],
+      "found": true,
+      "xor": {
+       "common": 728.4567965511333,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796898268.7111266,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_retainer_in.step",
+   "step_exists": true
+  }
+ }
+}

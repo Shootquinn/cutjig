@@ -1,0 +1,206 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796960318.3994863,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_ring_out",
+ "parts": {
+  "te_ring_out": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_ring_out\\te_ring_out.FCStd",
+   "exists": true,
+   "instances": {
+    "te_ring_out": {
+     "type": "PartDesign::Body",
+     "n_features": 5,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Boolean",
+      "PartDesign::Pocket",
+      "PartDesign::PolarPattern",
+      "PartDesign::Boolean"
+     ],
+     "tip": "ring_pin_hole_roof",
+     "features": [
+      {
+       "name": "disc",
+       "type": "Pad",
+       "sketch": "DiscSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -88.3
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 608212.337734984,
+       "changed_volume": 608212.337734984,
+       "along_min": 0.0,
+       "along_max": 16.0
+      },
+      {
+       "name": "ring_pin_hole",
+       "type": "Pocket",
+       "sketch": "RingPinHoleSketch",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        6.8e-15,
+        111.0,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -50.20758040183864,
+       "changed_volume": 50.20807244827118,
+       "along_min": 1.0181833210598372,
+       "along_max": 5.000000000000001
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "DiscSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "RingPinHoleSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "7a54bb009c705675cbdef6a5b3c309c94f3f6eed9c5c349bd79cd7681f679bfb",
+     "shape": true,
+     "volume": 105668.8980156225,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -110.0000001,
+      -110.0000001,
+      -88.3000001,
+      110.0000001,
+      110.00000010654625,
+      -72.29999989999999
+     ],
+     "com": [
+      -1.5173080160020339e-06,
+      0.0012092780079309134,
+      -80.3003640724118
+     ],
+     "bbox_min": [
+      -110.0000001,
+      -110.0000001,
+      -88.3000001
+     ],
+     "found": true,
+     "step": {
+      "found": true,
+      "method": "invariants",
+      "invariants": {
+       "volume": [
+        105668.8980156225,
+        105663.198882279
+       ],
+       "area": [
+        45197.62267520913,
+        45197.46726512501
+       ],
+       "com_x": [
+        -1.5173080160020339e-06,
+        -2.561690678929985e-09
+       ],
+       "com_y": [
+        0.0012092780079309134,
+        1.4836122148042022e-06
+       ],
+       "com_z": [
+        -80.3003640724118,
+        -80.3003020671086
+       ],
+       "xmin": [
+        -110.0,
+        -110.0
+       ],
+       "ymin": [
+        -110.0,
+        -110.0
+       ],
+       "zmin": [
+        -89.30000000000157,
+        -89.3
+       ],
+       "xmax": [
+        110.0,
+        110.0
+       ],
+       "ymax": [
+        110.00052850647401,
+        110.0000418119103
+       ],
+       "zmax": [
+        -71.299999999997,
+        -71.29999999999
+       ],
+       "n_faces": [
+        2434,
+        2434
+       ],
+       "n_edges": [
+        5466,
+        5466
+       ]
+      },
+      "com": [
+       -2.561690678929985e-09,
+       1.4836122148042022e-06,
+       -80.3003020671086
+      ],
+      "bbox_min": [
+       -110.0,
+       -110.0,
+       -89.3
+      ]
+     }
+    }
+   },
+   "mtime": 1796950715.935832,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_ring_out.step",
+   "step_exists": true,
+   "step_skipped": true,
+   "step_parity": "invariants (amendment 12.6.5 B5-3b)"
+  }
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796960656.760002,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_spider_in",
+ "parts": {
+  "te_spider_in": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_spider_in\\te_spider_in.FCStd",
+   "exists": true,
+   "instances": {
+    "te_spider_in": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Pocket",
+      "PartDesign::Boolean"
+     ],
+     "tip": "lead_in",
+     "features": [
+      {
+       "name": "pin_hole",
+       "type": "Pocket",
+       "sketch": "PinHoleSketch",
+       "normal": [
+        1.2246467991473532e-16,
+        0.0,
+        -1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -26.2
+       ],
+       "nominal_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "effective_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -8846.724912508798,
+       "changed_volume": 8846.724912508858,
+       "along_min": -3.454741934868713e-14,
+       "along_max": 8.800000000000022
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "disc_and_bore",
+       "axis_object": "DiscSketch",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "DiscSketch",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      },
+      {
+       "name": "PinHoleSketch",
+       "dof": 0,
+       "geometry": 5,
+       "constraints": 15
+      }
+     ],
+     "params_sha": "ed3ac36db8de6a0b8136abda4a7e5be71136d881c89abb80e14e820f250ced15",
+     "shape": true,
+     "volume": 331945.9812159005,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -96.0,
+      -96.00000000000001,
+      -26.2000001,
+      96.0,
+      96.0,
+      -14.199999999999957
+     ],
+     "com": [
+      -9.119373630990256e-15,
+      -1.419261814204515e-14,
+      -20.13672083522862
+     ],
+     "bbox_min": [
+      -96.0,
+      -96.00000000000001,
+      -26.2000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 331945.98121666606,
+      "com": [
+       1.1184518755745772e-11,
+       -3.292719191643879e-11,
+       -20.136720835239895
+      ],
+      "bbox_min": [
+       -96.0,
+       -96.00000000000001,
+       -26.2000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 331945.981216666,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796950069.3133688,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_spider_in.step",
+   "step_exists": true
+  }
+ }
+}

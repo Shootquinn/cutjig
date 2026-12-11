@@ -1,0 +1,143 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796955442.5164373,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_drill_flange",
+ "parts": {
+  "te_drill_flange": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_drill_flange\\te_drill_flange.FCStd",
+   "exists": true,
+   "instances": {
+    "te_drill_flange": {
+     "type": "PartDesign::Body",
+     "n_features": 5,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Groove",
+      "PartDesign::Hole",
+      "PartDesign::Boolean",
+      "PartDesign::Groove"
+     ],
+     "tip": "bed_chamfer",
+     "features": [
+      {
+       "name": "bolt_hole",
+       "type": "Hole",
+       "sketch": "HoleSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        12.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -9305.64876734442,
+       "changed_volume": 9305.648767345252,
+       "along_min": -4.973799150320701e-14,
+       "along_max": 12.00000000000007
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "blank_and_bore",
+       "axis_object": "BlankSketch",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "BlankSketch",
+       "dof": 0,
+       "geometry": 10,
+       "constraints": 30
+      },
+      {
+       "name": "RaceGrooveSketch",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      },
+      {
+       "name": "HoleSketch",
+       "dof": 0,
+       "geometry": 12,
+       "constraints": 36
+      },
+      {
+       "name": "BedChamferSketch",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      }
+     ],
+     "params_sha": "544ef46dc84d7d8d188d0d4727bef4ee3c642dbda187456f81ccdca7f25a7a31",
+     "shape": true,
+     "volume": 1131938.6815012766,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -168.2678762549272,
+      -168.26787625492722,
+      -10.504219134226618,
+      168.26787625492724,
+      168.2678762549272,
+      12.000000100000069
+     ],
+     "com": [
+      1.4988590418822212e-11,
+      -5.5671753000969136e-11,
+      4.524763087400807
+     ],
+     "bbox_min": [
+      -168.2678762549272,
+      -168.26787625492722,
+      -10.504219134226618
+     ],
+     "found": true,
+     "step": {
+      "volume": 1131938.6814961804,
+      "com": [
+       5.182128505820458e-10,
+       -5.291667039490657e-11,
+       4.52476308714893
+      ],
+      "bbox_min": [
+       -168.26787625491963,
+       -168.26787625491963,
+       -10.504219134220756
+      ],
+      "found": true,
+      "xor": {
+       "common": 1131938.6814961815,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796949626.223202,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_drill_flange.step",
+   "step_exists": true
+  }
+ }
+}

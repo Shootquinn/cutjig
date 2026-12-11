@@ -1,0 +1,251 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796955431.951647,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_backcap_cup",
+ "parts": {
+  "te_backcap_cup": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_backcap_cup\\te_backcap_cup.FCStd",
+   "exists": true,
+   "instances": {
+    "te_backcap_cup": {
+     "type": "PartDesign::Body",
+     "n_features": 8,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Hole",
+      "PartDesign::Pocket",
+      "PartDesign::PolarPattern",
+      "PartDesign::Pocket",
+      "PartDesign::PolarPattern",
+      "PartDesign::Pocket",
+      "PartDesign::PolarPattern"
+     ],
+     "tip": "barrel_dowel_hole_pattern",
+     "features": [
+      {
+       "name": "bolt_hole",
+       "type": "Hole",
+       "sketch": "BoltHoleSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -14237.471711397637,
+       "changed_volume": 14237.471711397877,
+       "along_min": -4.953592884421596e-14,
+       "along_max": 34.60000000000005
+      },
+      {
+       "name": "nut_pocket",
+       "type": "Pocket",
+       "sketch": "NutPocketSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -25.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -505.2622193736024,
+       "changed_volume": 505.2622193734024,
+       "along_min": 0.0,
+       "along_max": 5.600000000000001
+      },
+      {
+       "name": "ring_pin_dowel_hole",
+       "type": "Pocket",
+       "sketch": "RingPinHoleSketch",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        7.3e-15,
+        119.0,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -1.0000000000000002,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -228.72662607114762,
+       "changed_volume": 228.54098248835527,
+       "along_min": 1.0169503699789575,
+       "along_max": 9.018183321059825
+      },
+      {
+       "name": "barrel_dowel_hole",
+       "type": "Pocket",
+       "sketch": "BarrelDowelHoleSketch",
+       "normal": [
+        0.8660254037844386,
+        0.49999999999999983,
+        0.0
+       ],
+       "origin": [
+        103.0570230503482,
+        59.49999999999999,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.49999999999999983,
+        -0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.49999999999999983,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -114.25852679973468,
+       "changed_volume": 114.27046368259283,
+       "along_min": 1.0169503699789475,
+       "along_max": 9.018183321059794
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "cup_and_bores",
+       "axis_object": "CupProfile",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "CupProfile",
+       "dof": 0,
+       "geometry": 10,
+       "constraints": 30
+      },
+      {
+       "name": "BoltHoleSketch",
+       "dof": 0,
+       "geometry": 12,
+       "constraints": 36
+      },
+      {
+       "name": "NutPocketSketch",
+       "dof": 0,
+       "geometry": 5,
+       "constraints": 15
+      },
+      {
+       "name": "RingPinHoleSketch",
+       "dof": 0,
+       "geometry": 8,
+       "constraints": 22
+      },
+      {
+       "name": "BarrelDowelHoleSketch",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 11
+      }
+     ],
+     "params_sha": "c96a5bc049557c6fe18c3082b69cf4f224a7ead68841d2cb089ee00a15673521",
+     "shape": true,
+     "volume": 1298858.174548885,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -118.00000010000004,
+      -118.00000010770611,
+      -128.50000010000002,
+      118.00000010000004,
+      118.00000010708189,
+      2.1885e-14
+     ],
+     "com": [
+      -2.0712420275695983e-05,
+      6.8999600527978436e-06,
+      -40.749164963041736
+     ],
+     "bbox_min": [
+      -118.00000010000004,
+      -118.00000010770611,
+      -128.50000010000002
+     ],
+     "found": true,
+     "step": {
+      "volume": 1298855.5889463897,
+      "com": [
+       6.378971799807409e-07,
+       -6.757418294749181e-06,
+       -40.74906687557357
+      ],
+      "bbox_min": [
+       -118.00000010000001,
+       -118.00000010763151,
+       -128.50000010000002
+      ],
+      "found": true,
+      "xor": {
+       "common": 1298855.5889463932,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796948987.5521588,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_backcap_cup.step",
+   "step_exists": true
+  }
+ }
+}

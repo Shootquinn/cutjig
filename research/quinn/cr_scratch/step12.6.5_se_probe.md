@@ -102,3 +102,38 @@ B5-2 result: TOPEND_PROBE_OK, 35 parts, 42195 pairs, 3349.2 s wall, peak working
 B5-3a result: WRAPPER_CONTROL_OK: te_rod + te_cross_pin, 2 parts, 8 instances, 0 differences against the single two-part run (STEP xor present: te_rod ratio 0.0).
 
 | B5-3b run_fcstd_per_part.py, all parts, STEP8_FCSTD_STEP=output/topend | bg (one freecadcmd per part) | research/quinn/cr_scratch/step12.6.5_probe/logs/b5_probe_fcstd_pp.log | 2026-12-10 18:17:11 | 30 to 90 min; any part killed at 40 GB and named |
+
+### B5-3b guard issue (orchestrator ruling 2026-12-10, 19:09)
+
+Run state: wrapper PID 32896, 16 parts ok (te_backcap_cup … te_pinion_iris; slowest te_drill_flange 159.7 s, te_iris_bevel 152.0 s, pinions 54 s); te_planet_in (PID 27004) running since 18:24:25, CPU over 6267 s at 19:10 (about 2.3 cores on average), working set 2.9 GB; per-part guard 3600 s ends near 19:24.
+
+Correction to the premise: the wrapper does not exit on a failed part; it records it and goes on. It exits only after the last part, without writing the merged json, and the TemporaryDirectory then deletes every per-part result.
+
+1. Wrapper r2 (applied, scratch): each part's output goes to results/probes/topend_fcstd_parts/<pid>.json when its job ends; merged json written on every run, sentinel only when no part failed, "failed" list recorded; --skip-done reuses a durable part file newer than its FCStd; --no-step runs listed parts with an empty STEP dir (record flagged step_skipped). Compiles. The r2 rerun of wrapper_control.py waits for the FreeCAD slot.
+2. Current run: kept running (least loss). The 16 finished outputs were copied from %TEMP%\fcstd_pp_cqvr913b to results/probes/topend_fcstd_parts/ at 19:09, and a copy loop (5 s) picks up every later part until the temp dir goes. Nothing finished is lost; a later r2 run with --skip-done resumes from there.
+3. Time on te_planet_in: STEP parity. Per instance, probe_step8_fcstd.py xor_stats runs ref.common(fc), ref.cut(fc), fc.cut(ref) on the STEP solid and the FCStd solid, which coincide face for face (the STEP is exported from the FCStd): the coincident-face boolean case that hung D12 and the ring OD in the sweep. 5 helical instances × 3 booleans. Multi-core CPU (OCC parallel booleans) fits this; Import.insert and measure() are single-threaded, and probe_topend opened and measured te_planet_in in seconds.
+
+Proposed disposition for the gear parts (te_planet_in, te_planet_out, te_ring_in, te_ring_out, te_sun_shaft; te_drill_flange, te_iris_bevel, pinions already done), not applied:
+- (a) r2 --no-step for those parts: FP-1 to FP-8, FP-10 to FP-12 from the FCStd in about a minute each.
+- (b) FP-9 for them from a scratch parity script (new, research/quinn/cr_scratch/step12.6.5_probe/step_parity_invariants.py): STEP instance against FCStd instance by volume, area, CoM, bbox, face count and edge count, relative tolerance 1e-6, no boolean; written as r["step"] = {found, xor: null, invariants: {...}, method: "invariants"} into the part file.
+- (c) TE-B10 amendment: an instance whose step.method is "invariants" passes FP-9 when every invariant is within tolerance; listed by part in the test so no other part can take the path. Control: a STEP solid shifted 0.1 in x fails on CoM and bbox; a STEP solid with one tooth removed fails on volume and face count; the identical solid passes.
+Bounded time: five parts × (about 1 min no-step + under 1 min invariants).
+| B5-3c step_parity_invariants.py control (STEP_INV_CONTROL=1) | fg | research/quinn/cr_scratch/step12.6.5_probe/logs/b5_step_inv_control.log | 2026-12-10 19:11:17 | about 1 min |
+
+B5-3b stopped 19:10:19 (wrapper 32896 and te_planet_in 27004 killed; 16 parts saved in results/probes/topend_fcstd_parts/). B5-3c control: test_ctrl_TE_B10_step_invariants_shift_and_tooth_fire red first (no control file, no te_b10_fp9), then STEP_INV_CONTROL_OK on te_planet_in (identical: no difference; shift 0.1: com_x, xmin, xmax +0.1; tooth tip cut: volume -27.70 mm3, area +2.17, faces +6, edges +28), then green after te_b10_fp9 and STEP_INVARIANT_PARTS (closed: te_planet_in, te_planet_out, te_ring_in, te_ring_out, te_sun_shaft) went into tests/test_topend.py.
+
+| B5-3d run_fcstd_per_part.py r2 --skip-done --no-step te_planet_in,te_planet_out,te_ring_in,te_ring_out,te_sun_shaft | win 18744 | research/quinn/cr_scratch/step12.6.5_probe/logs/b5_probe_fcstd_pp_r2.log | 2026-12-10 19:11:54 | 19 parts to run, 5 without STEP; about 10 to 30 min; guard 3600 s per part; 40 GB per part |
+
+B5-3d result: 34 parts merged, no sentinel; failed: te_sun_shaft (killed by the 40 GB rule at 19:44:44, 45132 MB after 27.3 s, run without STEP). Gear parts without STEP: te_planet_in 528.0 s, te_planet_out 740.1 s, te_ring_in 333.2 s, te_ring_out 337.3 s. No part hit the 1 h guard.
+
+| B5-3e step_parity_invariants.py te_planet_in, te_planet_out, te_ring_in, te_ring_out | fg | research/quinn/cr_scratch/step12.6.5_probe/logs/b5_step_inv.log | 2026-12-10 19:45:22 | a few min |
+| B5-3f b5_diag.py part A (spider_in / sun_shaft faces, no boolean) | fg | research/quinn/cr_scratch/step12.6.5_probe/logs/b5_diag_a.log | 2026-12-10 19:46:41 | under 1 min |
+| B5-3g b5_diag.py part B (te_sun_shaft measure steps, 40 GB kill) | bg | research/quinn/cr_scratch/step12.6.5_probe/logs/b5_diag_b.log | 2026-12-10 19:46:55 | under 2 min or the 40 GB kill |
+
+B5-3e result: STEP_INV_OK 4 parts 72.0 s (te_planet_in 27.3 s, te_planet_out 23.7, te_ring_in 10.2, te_ring_out 10.4). Merged without FreeCAD into results/probes/topend_fcstd.json: 34 parts, no sentinel, failed [te_sun_shaft], 10 invariant instances.
+te_b10_fp9 fix (my amendment, before any s4/s5 read): the bbox-minimum row compared Sean's optimalBoundingBox(True) value with the STEP BoundBox (1 mm on planet_in, 0.0031 on planet_out, method mismatch only); the bbox is now compared inside the invariants, same method both sides. Control still green.
+FP-9 by invariants: 8 planet instances ok. te_ring_in and te_ring_out red: STEP volume 5.70 mm3 below the FCStd (105668.898 vs 105663.199), area −0.16 mm2, com_y 0.00121 vs 0.0000015, ymax 110.000529 vs 110.000042; face and edge counts equal. STEP (17:18) is newer than the FCStd (16:58 / 16:59), so the loss is in the export of the ring, near +y at the OD (ymax 0.0005 past r 110: the ring-pin roof additive at theta 90 is the candidate). Owner: ring build lane (C3 / C1 roof) with B4 export.
+
+B5-3f result (no boolean): te_sun_shaft journal top face z_F −19.20, r 9.75 to 11.90, lies on te_spider_in's counterbore roof z_F −19.20, r 10.25 to 15.00: axial gap 0.0000 over r 10.25 to 11.90. The hub top z_F −27.20 sits 1.0000 below the spider underside −26.20 (upper PTFE washer between). The sun is located axially twice (PTFE below, roof above at zero gap) and turns against the spider. Coincident faces: the guard timeout class. Not a declared-fit disposition: returned to the orchestrator before the probe_topend rerun.
+
+B5-3g result: te_sun_shaft in Sean's measure(): killed at 42662 MB; last step "feature_rec boolean hex_socket (Pocket)" at 2.3 s, i.e. base.cut(f.Shape) of the toothed body before and after the hex socket pocket (two solids sharing every tooth face). Features: shaft_and_journal (Revolution), teeth (Boolean), hex_socket, tie_screw_hole, tie_nut_pocket (Pocket), journal_fit (Groove). FP rows for te_sun_shaft cannot come from Sean's probe as written.

@@ -1,0 +1,305 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796959983.5325837,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_ptfe_washer",
+ "parts": {
+  "te_ptfe_washer": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_ptfe_washer\\te_ptfe_washer.FCStd",
+   "exists": true,
+   "instances": {
+    "te_ptfe_washer_aft": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer",
+     "features": [
+      {
+       "name": "washer",
+       "type": "Pad",
+       "sketch": "WasherSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -14.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 4994.739620126073,
+       "changed_volume": 4994.739620126073,
+       "along_min": 0.0,
+       "along_max": 2.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "d9eb1a5f7c5b1d9ed721337ff8e78f415cb454c500f377e791a994ff47d4412b",
+     "shape": true,
+     "volume": 4994.739620126073,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -30.0,
+      -30.0,
+      -14.2,
+      30.0,
+      30.0,
+      -12.2
+     ],
+     "com": [
+      -2.731357701134694e-15,
+      2.5474289449375393e-16,
+      -13.199999999999994
+     ],
+     "bbox_min": [
+      -30.0,
+      -30.0,
+      -14.2
+     ],
+     "found": true,
+     "step": {
+      "volume": 4994.739620126073,
+      "com": [
+       -1.6388146206808162e-15,
+       -6.36857236234385e-16,
+       -13.200000000000001
+      ],
+      "bbox_min": [
+       -30.0,
+       -30.0,
+       -14.2
+      ],
+      "found": true,
+      "xor": {
+       "common": 4994.739620126073,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_ptfe_washer_bottom": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer001",
+     "features": [
+      {
+       "name": "washer001",
+       "type": "Pad",
+       "sketch": "WasherSketch001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -116.5
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 7755.398456504847,
+       "changed_volume": 7755.398456504847,
+       "along_min": 0.0,
+       "along_max": 2.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch001",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "d9eb1a5f7c5b1d9ed721337ff8e78f415cb454c500f377e791a994ff47d4412b",
+     "shape": true,
+     "volume": 7755.398456504847,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -84.0,
+      -84.0,
+      -116.5,
+      84.0,
+      84.0,
+      -114.5
+     ],
+     "com": [
+      6.00435025897561e-14,
+      -2.042441223417806e-14,
+      -115.50000000000001
+     ],
+     "bbox_min": [
+      -84.0,
+      -84.0,
+      -116.5
+     ],
+     "found": true,
+     "step": {
+      "volume": 7755.398456504845,
+      "com": [
+       8.631253497277442e-14,
+       -8.35858133146182e-15,
+       -115.50000000000001
+      ],
+      "bbox_min": [
+       -84.0,
+       -84.0,
+       -116.5
+      ],
+      "found": true,
+      "xor": {
+       "common": 7755.398456504845,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_ptfe_washer_sun_upper": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "washer002",
+     "features": [
+      {
+       "name": "washer002",
+       "type": "Pad",
+       "sketch": "WasherSketch002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -27.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 745.9319056867265,
+       "changed_volume": 745.9319056867265,
+       "along_min": 0.0,
+       "along_max": 1.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "WasherSketch002",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "d9eb1a5f7c5b1d9ed721337ff8e78f415cb454c500f377e791a994ff47d4412b",
+     "shape": true,
+     "volume": 745.9319056867265,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -20.0,
+      -20.0,
+      -27.2,
+      20.0,
+      20.0,
+      -26.2
+     ],
+     "com": [
+      4.877092371779545e-15,
+      -3.9183654420042375e-16,
+      -26.7
+     ],
+     "bbox_min": [
+      -20.0,
+      -20.0,
+      -27.2
+     ],
+     "found": true,
+     "step": {
+      "volume": 745.9319056867265,
+      "com": [
+       2.0575233443444958e-15,
+       -5.75130011177233e-16,
+       -26.7
+      ],
+      "bbox_min": [
+       -20.0,
+       -20.0,
+       -27.2
+      ],
+      "found": true,
+      "xor": {
+       "common": 745.9319056867265,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796898268.548868,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_ptfe_washer.step",
+   "step_exists": true
+  }
+ }
+}

@@ -1,0 +1,697 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796959982.6935153,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_planet_pin_in",
+ "parts": {
+  "te_planet_pin_in": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_planet_pin_in\\te_planet_pin_in.FCStd",
+   "exists": true,
+   "instances": {
+    "te_planet_pin_in_a": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Hole"
+     ],
+     "tip": "m4_tap_hole",
+     "features": [
+      {
+       "name": "pin",
+       "type": "Pad",
+       "sketch": "PinSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        4.9e-15,
+        80.0,
+        -57.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 8042.477193189873,
+       "changed_volume": 8042.477193189873,
+       "along_min": 0.0,
+       "along_max": 40.0
+      },
+      {
+       "name": "m4_tap_hole",
+       "type": "Hole",
+       "sketch": "M4TapHoleSketch",
+       "normal": [
+        1.2246467991473532e-16,
+        0.0,
+        -1.0
+       ],
+       "origin": [
+        4.9e-15,
+        80.0,
+        -57.4
+       ],
+       "nominal_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "effective_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -85.52985999398425,
+       "changed_volume": 85.52985999398207,
+       "along_min": 2.0206672185931328e-16,
+       "along_max": 10.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PinSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "M4TapHoleSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "06e5a416ad934275dc7d8c97d2b59304f6cfb8940d8ee585dea3d341cb7038f9",
+     "shape": true,
+     "volume": 7956.947333195889,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -7.999999999999995,
+      72.0,
+      -57.4,
+      8.000000000000005,
+      88.0,
+      -17.4
+     ],
+     "com": [
+      4.582990648759864e-15,
+      80.0,
+      -37.23876380649683
+     ],
+     "bbox_min": [
+      -7.999999999999995,
+      72.0,
+      -57.4
+     ],
+     "found": true,
+     "step": {
+      "volume": 7956.94733319589,
+      "com": [
+       4.675329815736999e-15,
+       79.99999999999999,
+       -37.23876380649682
+      ],
+      "bbox_min": [
+       -7.999999999999995,
+       72.0,
+       -57.4
+      ],
+      "found": true,
+      "xor": {
+       "common": 7956.94733319589,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_planet_pin_in_b": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Hole"
+     ],
+     "tip": "m4_tap_hole001",
+     "features": [
+      {
+       "name": "pin001",
+       "type": "Pad",
+       "sketch": "PinSketch001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -76.08452130361228,
+        24.7213595499958,
+        -57.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 8042.4771931898695,
+       "changed_volume": 8042.4771931898695,
+       "along_min": 0.0,
+       "along_max": 40.0
+      },
+      {
+       "name": "m4_tap_hole001",
+       "type": "Hole",
+       "sketch": "M4TapHoleSketch001",
+       "normal": [
+        1.2246467991473532e-16,
+        0.0,
+        -1.0
+       ],
+       "origin": [
+        -76.08452130361228,
+        24.7213595499958,
+        -57.4
+       ],
+       "nominal_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "effective_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -85.52985999398334,
+       "changed_volume": 85.52985999398209,
+       "along_min": 2.0206672185931397e-16,
+       "along_max": 10.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PinSketch001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "M4TapHoleSketch001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "06e5a416ad934275dc7d8c97d2b59304f6cfb8940d8ee585dea3d341cb7038f9",
+     "shape": true,
+     "volume": 7956.947333195886,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -84.08452130361228,
+      16.7213595499958,
+      -57.4,
+      -68.08452130361228,
+      32.721359549995796,
+      -17.4
+     ],
+     "com": [
+      -76.08452130361228,
+      24.7213595499958,
+      -37.23876380649683
+     ],
+     "bbox_min": [
+      -84.08452130361228,
+      16.7213595499958,
+      -57.4
+     ],
+     "found": true,
+     "step": {
+      "volume": 7956.947333195886,
+      "com": [
+       -76.08452130361002,
+       24.721359549995995,
+       -37.23876380649683
+      ],
+      "bbox_min": [
+       -84.08452130361,
+       16.721359549996,
+       -57.4
+      ],
+      "found": true,
+      "xor": {
+       "common": 7956.947333195887,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_planet_pin_in_c": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Hole"
+     ],
+     "tip": "m4_tap_hole002",
+     "features": [
+      {
+       "name": "pin002",
+       "type": "Pad",
+       "sketch": "PinSketch002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -47.02282018339786,
+        -64.72135954999578,
+        -57.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 8042.477193189871,
+       "changed_volume": 8042.477193189871,
+       "along_min": 0.0,
+       "along_max": 40.0
+      },
+      {
+       "name": "m4_tap_hole002",
+       "type": "Hole",
+       "sketch": "M4TapHoleSketch002",
+       "normal": [
+        1.2246467991473532e-16,
+        0.0,
+        -1.0
+       ],
+       "origin": [
+        -47.02282018339786,
+        -64.72135954999578,
+        -57.4
+       ],
+       "nominal_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "effective_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -85.52985999398243,
+       "changed_volume": 85.52985999398207,
+       "along_min": 2.020667218593131e-16,
+       "along_max": 10.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PinSketch002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "M4TapHoleSketch002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "06e5a416ad934275dc7d8c97d2b59304f6cfb8940d8ee585dea3d341cb7038f9",
+     "shape": true,
+     "volume": 7956.947333195889,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -55.02282018339786,
+      -72.72135954999578,
+      -57.4,
+      -39.02282018339786,
+      -56.72135954999578,
+      -17.4
+     ],
+     "com": [
+      -47.02282018339786,
+      -64.72135954999578,
+      -37.23876380649683
+     ],
+     "bbox_min": [
+      -55.02282018339786,
+      -72.72135954999578,
+      -57.4
+     ],
+     "found": true,
+     "step": {
+      "volume": 7956.94733319589,
+      "com": [
+       -47.02282018338999,
+       -64.72135954999,
+       -37.23876380649682
+      ],
+      "bbox_min": [
+       -55.02282018339,
+       -72.72135954999,
+       -57.4
+      ],
+      "found": true,
+      "xor": {
+       "common": 7956.94733319589,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_planet_pin_in_d": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Hole"
+     ],
+     "tip": "m4_tap_hole003",
+     "features": [
+      {
+       "name": "pin003",
+       "type": "Pad",
+       "sketch": "PinSketch003",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        47.02282018339783,
+        -64.72135954999581,
+        -57.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 8042.477193189873,
+       "changed_volume": 8042.477193189873,
+       "along_min": 0.0,
+       "along_max": 40.0
+      },
+      {
+       "name": "m4_tap_hole003",
+       "type": "Hole",
+       "sketch": "M4TapHoleSketch003",
+       "normal": [
+        1.2246467991473532e-16,
+        0.0,
+        -1.0
+       ],
+       "origin": [
+        47.02282018339783,
+        -64.72135954999581,
+        -57.4
+       ],
+       "nominal_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "effective_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -85.52985999398425,
+       "changed_volume": 85.52985999398207,
+       "along_min": 2.020667218593131e-16,
+       "along_max": 10.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PinSketch003",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "M4TapHoleSketch003",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "06e5a416ad934275dc7d8c97d2b59304f6cfb8940d8ee585dea3d341cb7038f9",
+     "shape": true,
+     "volume": 7956.947333195889,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      39.02282018339783,
+      -72.72135954999581,
+      -57.4,
+      55.02282018339783,
+      -56.72135954999581,
+      -17.4
+     ],
+     "com": [
+      47.02282018339783,
+      -64.72135954999581,
+      -37.23876380649683
+     ],
+     "bbox_min": [
+      39.02282018339783,
+      -72.72135954999581,
+      -57.4
+     ],
+     "found": true,
+     "step": {
+      "volume": 7956.947333195888,
+      "com": [
+       47.022820183398,
+       -64.72135954999,
+       -37.23876380649682
+      ],
+      "bbox_min": [
+       39.022820183398,
+       -72.72135954999,
+       -57.4
+      ],
+      "found": true,
+      "xor": {
+       "common": 7956.947333195888,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_planet_pin_in_e": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Hole"
+     ],
+     "tip": "m4_tap_hole004",
+     "features": [
+      {
+       "name": "pin004",
+       "type": "Pad",
+       "sketch": "PinSketch004",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        76.08452130361228,
+        24.721359549995793,
+        -57.4
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 8042.4771931898695,
+       "changed_volume": 8042.4771931898695,
+       "along_min": 0.0,
+       "along_max": 40.0
+      },
+      {
+       "name": "m4_tap_hole004",
+       "type": "Hole",
+       "sketch": "M4TapHoleSketch004",
+       "normal": [
+        1.2246467991473532e-16,
+        0.0,
+        -1.0
+       ],
+       "origin": [
+        76.08452130361228,
+        24.721359549995793,
+        -57.4
+       ],
+       "nominal_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "effective_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -85.52985999398334,
+       "changed_volume": 85.52985999398209,
+       "along_min": 2.0206672185931397e-16,
+       "along_max": 10.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "PinSketch004",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "M4TapHoleSketch004",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "06e5a416ad934275dc7d8c97d2b59304f6cfb8940d8ee585dea3d341cb7038f9",
+     "shape": true,
+     "volume": 7956.947333195886,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      68.08452130361228,
+      16.721359549995793,
+      -57.4,
+      84.08452130361228,
+      32.721359549995796,
+      -17.4
+     ],
+     "com": [
+      76.08452130361228,
+      24.721359549995793,
+      -37.23876380649683
+     ],
+     "bbox_min": [
+      68.08452130361228,
+      16.721359549995793,
+      -57.4
+     ],
+     "found": true,
+     "step": {
+      "volume": 7956.947333195886,
+      "com": [
+       76.08452130361201,
+       24.721359549995995,
+       -37.23876380649683
+      ],
+      "bbox_min": [
+       68.084521303612,
+       16.721359549996,
+       -57.4
+      ],
+      "found": true,
+      "xor": {
+       "common": 7956.947333195886,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796898269.0263853,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_planet_pin_in.step",
+   "step_exists": true
+  }
+ }
+}

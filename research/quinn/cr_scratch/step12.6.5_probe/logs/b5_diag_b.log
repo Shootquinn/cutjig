@@ -1,0 +1,3 @@
+DIAG_STEP open 0.0 s
+DIAG_B features [('shaft_and_journal', 'Revolution'), ('teeth', 'Boolean'), ('hex_socket', 'Pocket'), ('tie_screw_hole', 'Pocket'), ('tie_nut_pocket', 'Pocket'), ('journal_fit', 'Groove')]
+DIAG_STEP feature_rec boolean hex_socket (Pocket) 2.3 s

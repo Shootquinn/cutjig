@@ -1,0 +1,113 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796960659.6684718,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_sun_bushing_upper",
+ "parts": {
+  "te_sun_bushing_upper": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_sun_bushing_upper\\te_sun_bushing_upper.FCStd",
+   "exists": true,
+   "instances": {
+    "te_sun_bushing_upper": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Pad"
+     ],
+     "tip": "bushing",
+     "features": [
+      {
+       "name": "bushing",
+       "type": "Pad",
+       "sketch": "BushingSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -26.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 1511.891464540087,
+       "changed_volume": 1511.891464540087,
+       "along_min": 0.0,
+       "along_max": 7.0
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "BushingSketch",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "30ea3a5710e999d71274be3dbdd4384a2011b35d68ac2ba10ecb8add0a1e343c",
+     "shape": true,
+     "volume": 1511.891464540087,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -15.0,
+      -15.0,
+      -26.2,
+      15.0,
+      15.0,
+      -19.2
+     ],
+     "com": [
+      -3.3085846286411612e-15,
+      -5.981939330603703e-16,
+      -22.699999999999996
+     ],
+     "bbox_min": [
+      -15.0,
+      -15.0,
+      -26.2
+     ],
+     "found": true,
+     "step": {
+      "volume": 1511.891464540087,
+      "com": [
+       -3.3085846286411612e-15,
+       -6.789374257603821e-16,
+       -22.699999999999996
+      ],
+      "bbox_min": [
+       -15.0,
+       -15.0,
+       -26.2
+      ],
+      "found": true,
+      "xor": {
+       "common": 1511.891464540087,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796898268.4216247,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_sun_bushing_upper.step",
+   "step_exists": true
+  }
+ }
+}

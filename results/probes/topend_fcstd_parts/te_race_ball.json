@@ -1,0 +1,4087 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796959984.0322657,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_race_ball",
+ "parts": {
+  "te_race_ball": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_race_ball\\te_race_ball.FCStd",
+   "exists": true,
+   "instances": {
+    "te_race_ball_00": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      144.65,
+      -6.35,
+      7.130256000000001,
+      157.35,
+      6.35,
+      19.830256
+     ],
+     "com": [
+      151.0,
+      -8.209853754452191e-17,
+      13.480256
+     ],
+     "bbox_min": [
+      144.65,
+      -6.35,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       151.0,
+       -5.801005425903973e-17,
+       13.480256
+      ],
+      "bbox_min": [
+       144.65,
+       -6.35,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_01": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball001",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      144.1060207699215,
+      6.455694595801889,
+      7.130256000000001,
+      156.8060207699215,
+      19.15569459580189,
+      19.830256
+     ],
+     "com": [
+      150.4560207699215,
+      12.805694595801889,
+      13.480256
+     ],
+     "bbox_min": [
+      144.1060207699215,
+      6.455694595801889,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       150.45602076992,
+       12.805694595802,
+       13.480256
+      ],
+      "bbox_min": [
+       144.10602076992,
+       6.455694595802001,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_02": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball002",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      142.47800246250398,
+      19.169123868599208,
+      7.130256000000001,
+      155.17800246250397,
+      31.86912386859921,
+      19.830256
+     ],
+     "com": [
+      148.82800246250397,
+      25.51912386859921,
+      13.480256
+     ],
+     "bbox_min": [
+      142.47800246250398,
+      19.169123868599208,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       148.8280024625,
+       25.519123868599,
+       13.480256
+      ],
+      "bbox_min": [
+       142.4780024625,
+       19.169123868599,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_03": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball003",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      139.77767498695835,
+      31.6986872691539,
+      7.130256000000001,
+      152.47767498695833,
+      44.3986872691539,
+      19.830256
+     ],
+     "com": [
+      146.12767498695834,
+      38.0486872691539,
+      13.480256
+     ],
+     "bbox_min": [
+      139.77767498695835,
+      31.6986872691539,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       146.12767498695,
+       38.048687269154,
+       13.480256
+      ],
+      "bbox_min": [
+       139.77767498695002,
+       31.698687269154,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_04": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball004",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      136.0244942646237,
+      43.95410900605069,
+      7.130256000000001,
+      148.7244942646237,
+      56.654109006050696,
+      19.830256
+     ],
+     "com": [
+      142.3744942646237,
+      50.304109006050695,
+      13.480256
+     ],
+     "bbox_min": [
+      136.0244942646237,
+      43.95410900605069,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       142.37449426462,
+       50.304109006051,
+       13.480256
+      ],
+      "bbox_min": [
+       136.02449426462002,
+       43.954109006051,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_05": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball005",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      131.2455020486085,
+      55.84708848484288,
+      7.130256000000001,
+      143.9455020486085,
+      68.54708848484287,
+      19.830256
+     ],
+     "com": [
+      137.5955020486085,
+      62.19708848484288,
+      13.480256
+     ],
+     "bbox_min": [
+      131.2455020486085,
+      55.84708848484288,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       137.5955020486,
+       62.197088484843,
+       13.480256
+      ],
+      "bbox_min": [
+       131.2455020486,
+       55.847088484843,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_06": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball006",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      125.4751310873394,
+      67.29193651585882,
+      7.130256000000001,
+      138.1751310873394,
+      79.99193651585881,
+      19.830256
+     ],
+     "com": [
+      131.8251310873394,
+      73.64193651585882,
+      13.480256
+     ],
+     "bbox_min": [
+      125.4751310873394,
+      67.29193651585882,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       131.82513108733,
+       73.641936515859,
+       13.480256
+      ],
+      "bbox_min": [
+       125.47513108733,
+       67.291936515859,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_07": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball007",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      118.75495703582017,
+      78.2061927067769,
+      7.130256000000001,
+      131.45495703582017,
+      90.90619270677689,
+      19.830256
+     ],
+     "com": [
+      125.10495703582016,
+      84.5561927067769,
+      13.480256
+     ],
+     "bbox_min": [
+      118.75495703582017,
+      78.2061927067769,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       125.10495703582,
+       84.556192706777,
+       13.480256
+      ],
+      "bbox_min": [
+       118.75495703582,
+       78.206192706777,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563703,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_08": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball008",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      111.13339890208438,
+      88.51121959164199,
+      7.130256000000001,
+      123.83339890208437,
+      101.21121959164198,
+      19.830256
+     ],
+     "com": [
+      117.48339890208437,
+      94.86121959164198,
+      13.480256
+     ],
+     "bbox_min": [
+      111.13339890208438,
+      88.51121959164199,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       117.48339890208,
+       94.861219591642,
+       13.480256
+      ],
+      "bbox_min": [
+       111.13339890208,
+       88.511219591642,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_09": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball009",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      102.6653701871332,
+      98.13276921560947,
+      7.130256000000001,
+      115.3653701871332,
+      110.83276921560946,
+      19.830256
+     ],
+     "com": [
+      109.0153701871332,
+      104.48276921560947,
+      13.480256
+     ],
+     "bbox_min": [
+      102.6653701871332,
+      98.13276921560947,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       109.01537018713,
+       104.4827692156,
+       13.480256
+      ],
+      "bbox_min": [
+       102.66537018713001,
+       98.1327692156,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_10": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball010",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      93.41188323190231,
+      107.00151809316138,
+      7.130256000000001,
+      106.1118832319023,
+      119.70151809316137,
+      19.830256
+     ],
+     "com": [
+      99.7618832319023,
+      113.35151809316137,
+      13.480256
+     ],
+     "bbox_min": [
+      93.41188323190231,
+      107.00151809316138,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       99.761883231902,
+       113.35151809316,
+       13.480256
+      ],
+      "bbox_min": [
+       93.41188323190201,
+       107.00151809316,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_11": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball011",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      83.43960962194728,
+      115.05356668540804,
+      7.130256000000001,
+      96.13960962194727,
+      127.75356668540803,
+      19.830256
+     ],
+     "com": [
+      89.78960962194728,
+      121.40356668540804,
+      13.480256
+     ],
+     "bbox_min": [
+      83.43960962194728,
+      115.05356668540804,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       89.789609621947,
+       121.4035666854,
+       13.480256
+      ],
+      "bbox_min": [
+       83.439609621947,
+       115.0535666854,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_12": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball012",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      72.82039981714199,
+      122.23089979773002,
+      7.130256000000001,
+      85.52039981714198,
+      134.93089979773,
+      19.830256
+     ],
+     "com": [
+      79.17039981714198,
+      128.58089979773,
+      13.480256
+     ],
+     "bbox_min": [
+      72.82039981714199,
+      122.23089979773002,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       79.170399817142,
+       128.58089979773,
+       13.480256
+      ],
+      "bbox_min": [
+       72.820399817142,
+       122.23089979773002,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_13": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball013",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      61.63076546746867,
+      128.48180458058485,
+      7.130256000000001,
+      74.33076546746867,
+      141.18180458058484,
+      19.830256
+     ],
+     "com": [
+      67.98076546746867,
+      134.83180458058484,
+      13.480256
+     ],
+     "bbox_min": [
+      61.63076546746867,
+      128.48180458058485,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       67.980765467469,
+       134.83180458058,
+       13.480256
+      ],
+      "bbox_min": [
+       61.630765467469,
+       128.48180458058002,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_14": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball014",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      49.9513281448266,
+      133.7612431217729,
+      7.130256000000001,
+      62.6513281448266,
+      146.4612431217729,
+      19.830256
+     ],
+     "com": [
+      56.3013281448266,
+      140.1112431217729,
+      13.480256
+     ],
+     "bbox_min": [
+      49.9513281448266,
+      133.7612431217729,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       56.301328144827,
+       140.11124312177,
+       13.480256
+      ],
+      "bbox_min": [
+       49.951328144827,
+       133.76124312177,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_15": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball015",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      37.866238462759114,
+      138.0311769456269,
+      7.130256000000001,
+      50.56623846275912,
+      150.73117694562688,
+      19.830256
+     ],
+     "com": [
+      44.216238462759115,
+      144.3811769456269,
+      13.480256
+     ],
+     "bbox_min": [
+      37.866238462759114,
+      138.0311769456269,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       44.216238462759,
+       144.38117694562,
+       13.480256
+      ],
+      "bbox_min": [
+       37.866238462759,
+       138.03117694562002,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_16": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball016",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      25.462569769354687,
+      141.2608410811006,
+      7.130256000000001,
+      38.16256976935469,
+      153.9608410811006,
+      19.830256
+     ],
+     "com": [
+      31.81256976935469,
+      147.6108410811006,
+      13.480256
+     ],
+     "bbox_min": [
+      25.462569769354687,
+      141.2608410811006,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       31.812569769355,
+       147.6108410811,
+       13.480256
+      ],
+      "bbox_min": [
+       25.462569769355,
+       141.2608410811,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_17": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball017",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      12.829690781778675,
+      143.42696572409042,
+      7.130256000000001,
+      25.529690781778676,
+      156.1269657240904,
+      19.830256
+     ],
+     "com": [
+      19.179690781778675,
+      149.77696572409042,
+      13.480256
+     ],
+     "bbox_min": [
+      12.829690781778675,
+      143.42696572409042,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       19.179690781779,
+       149.77696572409,
+       13.480256
+      ],
+      "bbox_min": [
+       12.829690781779002,
+       143.42696572409,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_18": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball018",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      0.05862168261841827,
+      144.5139438969069,
+      7.130256000000001,
+      12.758621682618418,
+      157.2139438969069,
+      19.830256
+     ],
+     "com": [
+      6.408621682618418,
+      150.8639438969069,
+      13.480256
+     ],
+     "bbox_min": [
+      0.05862168261841827,
+      144.5139438969069,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       6.408621682618,
+       150.8639438969,
+       13.480256
+      ],
+      "bbox_min": [
+       0.05862168261799994,
+       144.5139438969,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_19": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball019",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -12.758621682618399,
+      144.5139438969069,
+      7.130256000000001,
+      -0.05862168261839962,
+      157.2139438969069,
+      19.830256
+     ],
+     "com": [
+      -6.408621682618399,
+      150.8639438969069,
+      13.480256
+     ],
+     "bbox_min": [
+      -12.758621682618399,
+      144.5139438969069,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -6.408621682618,
+       150.8639438969,
+       13.480256
+      ],
+      "bbox_min": [
+       -12.758621682618,
+       144.5139438969,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_20": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball020",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -25.529690781778662,
+      143.42696572409042,
+      7.130256000000001,
+      -12.82969078177866,
+      156.1269657240904,
+      19.830256
+     ],
+     "com": [
+      -19.17969078177866,
+      149.77696572409042,
+      13.480256
+     ],
+     "bbox_min": [
+      -25.529690781778662,
+      143.42696572409042,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -19.17969078177,
+       149.77696572409,
+       13.480256
+      ],
+      "bbox_min": [
+       -25.52969078177,
+       143.42696572409,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_21": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball021",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -38.16256976935467,
+      141.26084108110064,
+      7.130256000000001,
+      -25.462569769354666,
+      153.96084108110063,
+      19.830256
+     ],
+     "com": [
+      -31.812569769354667,
+      147.61084108110063,
+      13.480256
+     ],
+     "bbox_min": [
+      -38.16256976935467,
+      141.26084108110064,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -31.81256976935,
+       147.6108410811,
+       13.480256
+      ],
+      "bbox_min": [
+       -38.16256976935,
+       141.2608410811,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_22": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball022",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -50.56623846275913,
+      138.0311769456269,
+      7.130256000000001,
+      -37.86623846275913,
+      150.73117694562688,
+      19.830256
+     ],
+     "com": [
+      -44.21623846275913,
+      144.3811769456269,
+      13.480256
+     ],
+     "bbox_min": [
+      -50.56623846275913,
+      138.0311769456269,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       -44.21623846275,
+       144.38117694562,
+       13.480256
+      ],
+      "bbox_min": [
+       -50.56623846275,
+       138.03117694562002,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_23": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball023",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -62.651328144826586,
+      133.7612431217729,
+      7.130256000000001,
+      -49.95132814482658,
+      146.4612431217729,
+      19.830256
+     ],
+     "com": [
+      -56.301328144826584,
+      140.1112431217729,
+      13.480256
+     ],
+     "bbox_min": [
+      -62.651328144826586,
+      133.7612431217729,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       -56.30132814482,
+       140.11124312177,
+       13.480256
+      ],
+      "bbox_min": [
+       -62.65132814482,
+       133.76124312177,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_24": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball024",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -74.33076546746868,
+      128.48180458058485,
+      7.130256000000001,
+      -61.630765467468684,
+      141.18180458058484,
+      19.830256
+     ],
+     "com": [
+      -67.98076546746869,
+      134.83180458058484,
+      13.480256
+     ],
+     "bbox_min": [
+      -74.33076546746868,
+      128.48180458058485,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       -67.98076546746,
+       134.83180458058,
+       13.480256
+      ],
+      "bbox_min": [
+       -74.33076546746,
+       128.48180458058002,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_25": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball025",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -85.520399817142,
+      122.23089979772999,
+      7.130256000000001,
+      -72.82039981714202,
+      134.93089979772998,
+      19.830256
+     ],
+     "com": [
+      -79.17039981714201,
+      128.58089979772998,
+      13.480256
+     ],
+     "bbox_min": [
+      -85.520399817142,
+      122.23089979772999,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       -79.17039981714,
+       128.58089979773,
+       13.480256
+      ],
+      "bbox_min": [
+       -85.52039981713999,
+       122.23089979773002,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563703,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_26": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball026",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -96.13960962194729,
+      115.05356668540803,
+      7.130256000000001,
+      -83.4396096219473,
+      127.75356668540802,
+      19.830256
+     ],
+     "com": [
+      -89.78960962194729,
+      121.40356668540802,
+      13.480256
+     ],
+     "bbox_min": [
+      -96.13960962194729,
+      115.05356668540803,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -89.78960962194,
+       121.4035666854,
+       13.480256
+      ],
+      "bbox_min": [
+       -96.13960962194,
+       115.0535666854,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_27": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball027",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -106.11188323190231,
+      107.00151809316137,
+      7.130256000000001,
+      -93.41188323190232,
+      119.70151809316135,
+      19.830256
+     ],
+     "com": [
+      -99.76188323190232,
+      113.35151809316136,
+      13.480256
+     ],
+     "bbox_min": [
+      -106.11188323190231,
+      107.00151809316137,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       -99.7618832319,
+       113.35151809316,
+       13.480256
+      ],
+      "bbox_min": [
+       -106.1118832319,
+       107.00151809316,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_28": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball028",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -115.36537018713318,
+      98.13276921560949,
+      7.130256000000001,
+      -102.66537018713319,
+      110.83276921560947,
+      19.830256
+     ],
+     "com": [
+      -109.01537018713319,
+      104.48276921560948,
+      13.480256
+     ],
+     "bbox_min": [
+      -115.36537018713318,
+      98.13276921560949,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       -109.0153701871,
+       104.4827692156,
+       13.480256
+      ],
+      "bbox_min": [
+       -115.3653701871,
+       98.1327692156,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563703,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_29": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball029",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -123.83339890208438,
+      88.51121959164198,
+      7.130256000000001,
+      -111.1333989020844,
+      101.21121959164196,
+      19.830256
+     ],
+     "com": [
+      -117.48339890208439,
+      94.86121959164197,
+      13.480256
+     ],
+     "bbox_min": [
+      -123.83339890208438,
+      88.51121959164198,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -117.483398902,
+       94.861219591642,
+       13.480256
+      ],
+      "bbox_min": [
+       -123.833398902,
+       88.511219591642,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_30": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball030",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563696,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -131.45495703582014,
+      78.20619270677692,
+      7.130256000000001,
+      -118.75495703582015,
+      90.9061927067769,
+      19.830256
+     ],
+     "com": [
+      -125.10495703582015,
+      84.55619270677691,
+      13.480256
+     ],
+     "bbox_min": [
+      -131.45495703582014,
+      78.20619270677692,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -125.1049570358,
+       84.556192706777,
+       13.480256
+      ],
+      "bbox_min": [
+       -131.4549570358,
+       78.206192706777,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_31": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball031",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -138.1751310873394,
+      67.29193651585881,
+      7.130256000000001,
+      -125.4751310873394,
+      79.9919365158588,
+      19.830256
+     ],
+     "com": [
+      -131.8251310873394,
+      73.6419365158588,
+      13.480256
+     ],
+     "bbox_min": [
+      -138.1751310873394,
+      67.29193651585881,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -131.8251310873,
+       73.641936515859,
+       13.480256
+      ],
+      "bbox_min": [
+       -138.1751310873,
+       67.291936515859,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_32": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball032",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -143.94550204860846,
+      55.847088484842914,
+      7.130256000000001,
+      -131.24550204860847,
+      68.54708848484292,
+      19.830256
+     ],
+     "com": [
+      -137.59550204860847,
+      62.197088484842915,
+      13.480256
+     ],
+     "bbox_min": [
+      -143.94550204860846,
+      55.847088484842914,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       -137.5955020486,
+       62.197088484843,
+       13.480256
+      ],
+      "bbox_min": [
+       -143.9455020486,
+       55.847088484843,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_33": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball033",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -148.7244942646237,
+      43.95410900605069,
+      7.130256000000001,
+      -136.0244942646237,
+      56.654109006050696,
+      19.830256
+     ],
+     "com": [
+      -142.3744942646237,
+      50.304109006050695,
+      13.480256
+     ],
+     "bbox_min": [
+      -148.7244942646237,
+      43.95410900605069,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       -142.3744942646,
+       50.304109006051,
+       13.480256
+      ],
+      "bbox_min": [
+       -148.7244942646,
+       43.954109006051,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_34": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball034",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -152.47767498695833,
+      31.69868726915388,
+      7.130256000000001,
+      -139.77767498695835,
+      44.39868726915388,
+      19.830256
+     ],
+     "com": [
+      -146.12767498695834,
+      38.04868726915388,
+      13.480256
+     ],
+     "bbox_min": [
+      -152.47767498695833,
+      31.69868726915388,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -146.1276749869,
+       38.048687269154,
+       13.480256
+      ],
+      "bbox_min": [
+       -152.47767498689998,
+       31.698687269154,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_35": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball035",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -155.17800246250397,
+      19.169123868599222,
+      7.130256000000001,
+      -142.47800246250398,
+      31.869123868599218,
+      19.830256
+     ],
+     "com": [
+      -148.82800246250397,
+      25.51912386859922,
+      13.480256
+     ],
+     "bbox_min": [
+      -155.17800246250397,
+      19.169123868599222,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -148.8280024625,
+       25.519123868599,
+       13.480256
+      ],
+      "bbox_min": [
+       -155.1780024625,
+       19.169123868599,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_36": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball036",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -156.8060207699215,
+      6.455694595801935,
+      7.130256000000001,
+      -144.1060207699215,
+      19.155694595801933,
+      19.830256
+     ],
+     "com": [
+      -150.4560207699215,
+      12.805694595801935,
+      13.480256
+     ],
+     "bbox_min": [
+      -156.8060207699215,
+      6.455694595801935,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -150.4560207699,
+       12.805694595802,
+       13.480256
+      ],
+      "bbox_min": [
+       -156.8060207699,
+       6.455694595802001,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_37": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball037",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -157.35,
+      -6.349999999999981,
+      7.130256000000001,
+      -144.65,
+      6.350000000000018,
+      19.830256
+     ],
+     "com": [
+      -151.0,
+      1.841790146245548e-14,
+      13.480256
+     ],
+     "bbox_min": [
+      -157.35,
+      -6.349999999999981,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       -151.0,
+       1.794198994574096e-14,
+       13.480256
+      ],
+      "bbox_min": [
+       -157.35,
+       -6.349999999999982,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_38": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball038",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -156.8060207699215,
+      -19.155694595801897,
+      7.130256000000001,
+      -144.1060207699215,
+      -6.4556945958019,
+      19.830256
+     ],
+     "com": [
+      -150.4560207699215,
+      -12.8056945958019,
+      13.480256
+     ],
+     "bbox_min": [
+      -156.8060207699215,
+      -19.155694595801897,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -150.4560207699,
+       -12.8056945958,
+       13.480256
+      ],
+      "bbox_min": [
+       -156.8060207699,
+       -19.1556945958,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_39": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball039",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -155.17800246250397,
+      -31.869123868599246,
+      7.130256000000001,
+      -142.47800246250398,
+      -19.16912386859925,
+      19.830256
+     ],
+     "com": [
+      -148.82800246250397,
+      -25.519123868599248,
+      13.480256
+     ],
+     "bbox_min": [
+      -155.17800246250397,
+      -31.869123868599246,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -148.8280024625,
+       -25.51912386859,
+       13.480256
+      ],
+      "bbox_min": [
+       -155.1780024625,
+       -31.869123868590002,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_40": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball040",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -152.47767498695833,
+      -44.39868726915384,
+      7.130256000000001,
+      -139.77767498695835,
+      -31.698687269153837,
+      19.830256
+     ],
+     "com": [
+      -146.12767498695834,
+      -38.04868726915384,
+      13.480256
+     ],
+     "bbox_min": [
+      -152.47767498695833,
+      -44.39868726915384,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       -146.1276749869,
+       -38.04868726915,
+       13.480256
+      ],
+      "bbox_min": [
+       -152.47767498689998,
+       -44.39868726915,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_41": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball041",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -148.7244942646237,
+      -56.65410900605066,
+      7.130256000000001,
+      -136.0244942646237,
+      -43.95410900605066,
+      19.830256
+     ],
+     "com": [
+      -142.3744942646237,
+      -50.30410900605066,
+      13.480256
+     ],
+     "bbox_min": [
+      -148.7244942646237,
+      -56.65410900605066,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -142.3744942646,
+       -50.30410900605,
+       13.480256
+      ],
+      "bbox_min": [
+       -148.7244942646,
+       -56.65410900605,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_42": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball042",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -143.9455020486085,
+      -68.54708848484287,
+      7.130256000000001,
+      -131.2455020486085,
+      -55.84708848484288,
+      19.830256
+     ],
+     "com": [
+      -137.5955020486085,
+      -62.19708848484288,
+      13.480256
+     ],
+     "bbox_min": [
+      -143.9455020486085,
+      -68.54708848484287,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       -137.5955020486,
+       -62.19708848484,
+       13.480256
+      ],
+      "bbox_min": [
+       -143.9455020486,
+       -68.54708848484,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_43": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball043",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -138.1751310873394,
+      -79.99193651585882,
+      7.130256000000001,
+      -125.4751310873394,
+      -67.29193651585884,
+      19.830256
+     ],
+     "com": [
+      -131.8251310873394,
+      -73.64193651585883,
+      13.480256
+     ],
+     "bbox_min": [
+      -138.1751310873394,
+      -79.99193651585882,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -131.8251310873,
+       -73.64193651585,
+       13.480256
+      ],
+      "bbox_min": [
+       -138.1751310873,
+       -79.99193651585,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_44": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball044",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -131.45495703582014,
+      -90.90619270677693,
+      7.130256000000001,
+      -118.75495703582014,
+      -78.20619270677695,
+      19.830256
+     ],
+     "com": [
+      -125.10495703582014,
+      -84.55619270677694,
+      13.480256
+     ],
+     "bbox_min": [
+      -131.45495703582014,
+      -90.90619270677693,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -125.1049570358,
+       -84.55619270677,
+       13.480256
+      ],
+      "bbox_min": [
+       -131.4549570358,
+       -90.90619270677,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_45": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball045",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -123.8333989020844,
+      -101.21121959164195,
+      7.130256000000001,
+      -111.13339890208441,
+      -88.51121959164196,
+      19.830256
+     ],
+     "com": [
+      -117.4833989020844,
+      -94.86121959164196,
+      13.480256
+     ],
+     "bbox_min": [
+      -123.8333989020844,
+      -101.21121959164195,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       -117.483398902,
+       -94.86121959164,
+       13.480256
+      ],
+      "bbox_min": [
+       -123.833398902,
+       -101.21121959163999,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_46": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball046",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -115.36537018713321,
+      -110.83276921560946,
+      7.130256000000001,
+      -102.66537018713322,
+      -98.13276921560947,
+      19.830256
+     ],
+     "com": [
+      -109.01537018713321,
+      -104.48276921560947,
+      13.480256
+     ],
+     "bbox_min": [
+      -115.36537018713321,
+      -110.83276921560946,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       -109.0153701871,
+       -104.4827692156,
+       13.480256
+      ],
+      "bbox_min": [
+       -115.3653701871,
+       -110.8327692156,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_47": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball047",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -106.1118832319023,
+      -119.70151809316137,
+      7.130256000000001,
+      -93.41188323190231,
+      -107.00151809316138,
+      19.830256
+     ],
+     "com": [
+      -99.7618832319023,
+      -113.35151809316137,
+      13.480256
+     ],
+     "bbox_min": [
+      -106.1118832319023,
+      -119.70151809316137,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -99.7618832319,
+       -113.3515180931,
+       13.480256
+      ],
+      "bbox_min": [
+       -106.1118832319,
+       -119.70151809309999,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_48": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball048",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -96.13960962194726,
+      -127.75356668540803,
+      7.130256000000001,
+      -83.43960962194727,
+      -115.05356668540804,
+      19.830256
+     ],
+     "com": [
+      -89.78960962194726,
+      -121.40356668540804,
+      13.480256
+     ],
+     "bbox_min": [
+      -96.13960962194726,
+      -127.75356668540803,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       -89.78960962194,
+       -121.4035666854,
+       13.480256
+      ],
+      "bbox_min": [
+       -96.13960962194,
+       -127.75356668539999,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_49": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball049",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -85.52039981714192,
+      -134.93089979773004,
+      7.130256000000001,
+      -72.82039981714193,
+      -122.23089979773005,
+      19.830256
+     ],
+     "com": [
+      -79.17039981714193,
+      -128.58089979773004,
+      13.480256
+     ],
+     "bbox_min": [
+      -85.52039981714192,
+      -134.93089979773004,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       -79.17039981714,
+       -128.5808997977,
+       13.480256
+      ],
+      "bbox_min": [
+       -85.52039981713999,
+       -134.9308997977,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_50": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball050",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -74.33076546746858,
+      -141.18180458058487,
+      7.130256000000001,
+      -61.630765467468585,
+      -128.48180458058488,
+      19.830256
+     ],
+     "com": [
+      -67.98076546746859,
+      -134.83180458058487,
+      13.480256
+     ],
+     "bbox_min": [
+      -74.33076546746858,
+      -141.18180458058487,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       -67.98076546746,
+       -134.8318045805,
+       13.480256
+      ],
+      "bbox_min": [
+       -74.33076546746,
+       -141.1818045805,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_51": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball051",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -62.65132814482662,
+      -146.4612431217729,
+      7.130256000000001,
+      -49.95132814482662,
+      -133.7612431217729,
+      19.830256
+     ],
+     "com": [
+      -56.30132814482662,
+      -140.1112431217729,
+      13.480256
+     ],
+     "bbox_min": [
+      -62.65132814482662,
+      -146.4612431217729,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       -56.30132814482,
+       -140.1112431217,
+       13.480256
+      ],
+      "bbox_min": [
+       -62.65132814482,
+       -146.4612431217,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_52": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball052",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -50.5662384627591,
+      -150.73117694562688,
+      7.130256000000001,
+      -37.8662384627591,
+      -138.0311769456269,
+      19.830256
+     ],
+     "com": [
+      -44.2162384627591,
+      -144.3811769456269,
+      13.480256
+     ],
+     "bbox_min": [
+      -50.5662384627591,
+      -150.73117694562688,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       -44.21623846275,
+       -144.3811769456,
+       13.480256
+      ],
+      "bbox_min": [
+       -50.56623846275,
+       -150.7311769456,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_53": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball053",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -38.16256976935477,
+      -153.9608410811006,
+      7.130256000000001,
+      -25.462569769354772,
+      -141.2608410811006,
+      19.830256
+     ],
+     "com": [
+      -31.81256976935477,
+      -147.6108410811006,
+      13.480256
+     ],
+     "bbox_min": [
+      -38.16256976935477,
+      -153.9608410811006,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -31.81256976935,
+       -147.6108410811,
+       13.480256
+      ],
+      "bbox_min": [
+       -38.16256976935,
+       -153.9608410811,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_54": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball054",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -25.529690781778626,
+      -156.1269657240904,
+      7.130256000000001,
+      -12.829690781778629,
+      -143.42696572409042,
+      19.830256
+     ],
+     "com": [
+      -19.17969078177863,
+      -149.77696572409042,
+      13.480256
+     ],
+     "bbox_min": [
+      -25.529690781778626,
+      -156.1269657240904,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -19.17969078177,
+       -149.776965724,
+       13.480256
+      ],
+      "bbox_min": [
+       -25.52969078177,
+       -156.126965724,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_55": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball055",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -12.758621682618436,
+      -157.2139438969069,
+      7.130256000000001,
+      -0.05862168261843603,
+      -144.5139438969069,
+      19.830256
+     ],
+     "com": [
+      -6.408621682618436,
+      -150.8639438969069,
+      13.480256
+     ],
+     "bbox_min": [
+      -12.758621682618436,
+      -157.2139438969069,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       -6.408621682618,
+       -150.8639438969,
+       13.480256
+      ],
+      "bbox_min": [
+       -12.758621682618,
+       -157.2139438969,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_56": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball056",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      0.058621682618381854,
+      -157.2139438969069,
+      7.130256000000001,
+      12.758621682618381,
+      -144.5139438969069,
+      19.830256
+     ],
+     "com": [
+      6.4086216826183815,
+      -150.8639438969069,
+      13.480256
+     ],
+     "bbox_min": [
+      0.058621682618381854,
+      -157.2139438969069,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       6.408621682618,
+       -150.8639438969,
+       13.480256
+      ],
+      "bbox_min": [
+       0.05862168261799994,
+       -157.2139438969,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_57": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball057",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      12.829690781778707,
+      -156.12696572409038,
+      7.130256000000001,
+      25.529690781778704,
+      -143.4269657240904,
+      19.830256
+     ],
+     "com": [
+      19.179690781778707,
+      -149.7769657240904,
+      13.480256
+     ],
+     "bbox_min": [
+      12.829690781778707,
+      -156.12696572409038,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       19.179690781779,
+       -149.776965724,
+       13.480256
+      ],
+      "bbox_min": [
+       12.829690781779002,
+       -156.126965724,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_58": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball058",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      25.462569769354722,
+      -153.9608410811006,
+      7.130256000000001,
+      38.16256976935472,
+      -141.2608410811006,
+      19.830256
+     ],
+     "com": [
+      31.81256976935472,
+      -147.6108410811006,
+      13.480256
+     ],
+     "bbox_min": [
+      25.462569769354722,
+      -153.9608410811006,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       31.812569769355,
+       -147.6108410811,
+       13.480256
+      ],
+      "bbox_min": [
+       25.462569769355,
+       -153.9608410811,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_59": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball059",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      37.86623846275905,
+      -150.7311769456269,
+      7.130256000000001,
+      50.56623846275905,
+      -138.03117694562692,
+      19.830256
+     ],
+     "com": [
+      44.21623846275905,
+      -144.38117694562692,
+      13.480256
+     ],
+     "bbox_min": [
+      37.86623846275905,
+      -150.7311769456269,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       44.216238462759,
+       -144.3811769456,
+       13.480256
+      ],
+      "bbox_min": [
+       37.866238462759,
+       -150.7311769456,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_60": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball060",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      49.95132814482657,
+      -146.46124312177292,
+      7.130256000000001,
+      62.65132814482657,
+      -133.76124312177294,
+      19.830256
+     ],
+     "com": [
+      56.30132814482657,
+      -140.11124312177293,
+      13.480256
+     ],
+     "bbox_min": [
+      49.95132814482657,
+      -146.46124312177292,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       56.301328144827,
+       -140.1112431217,
+       13.480256
+      ],
+      "bbox_min": [
+       49.951328144827,
+       -146.4612431217,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_61": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball061",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      61.63076546746867,
+      -141.18180458058484,
+      7.130256000000001,
+      74.33076546746867,
+      -128.48180458058485,
+      19.830256
+     ],
+     "com": [
+      67.98076546746867,
+      -134.83180458058484,
+      13.480256
+     ],
+     "bbox_min": [
+      61.63076546746867,
+      -141.18180458058484,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       67.980765467469,
+       -134.8318045805,
+       13.480256
+      ],
+      "bbox_min": [
+       61.630765467469,
+       -141.1818045805,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_62": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball062",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      72.820399817142,
+      -134.93089979772998,
+      7.130256000000001,
+      85.52039981714199,
+      -122.23089979772999,
+      19.830256
+     ],
+     "com": [
+      79.170399817142,
+      -128.58089979772998,
+      13.480256
+     ],
+     "bbox_min": [
+      72.820399817142,
+      -134.93089979772998,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       79.170399817142,
+       -128.5808997977,
+       13.480256
+      ],
+      "bbox_min": [
+       72.820399817142,
+       -134.9308997977,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_63": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball063",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      83.43960962194733,
+      -127.75356668540798,
+      7.130256000000001,
+      96.13960962194732,
+      -115.05356668540799,
+      19.830256
+     ],
+     "com": [
+      89.78960962194732,
+      -121.40356668540798,
+      13.480256
+     ],
+     "bbox_min": [
+      83.43960962194733,
+      -127.75356668540798,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       89.789609621947,
+       -121.4035666854,
+       13.480256
+      ],
+      "bbox_min": [
+       83.439609621947,
+       -127.75356668539999,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_64": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball064",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      93.41188323190227,
+      -119.7015180931614,
+      7.130256000000001,
+      106.11188323190225,
+      -107.00151809316141,
+      19.830256
+     ],
+     "com": [
+      99.76188323190226,
+      -113.3515180931614,
+      13.480256
+     ],
+     "bbox_min": [
+      93.41188323190227,
+      -119.7015180931614,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       99.761883231902,
+       -113.3515180931,
+       13.480256
+      ],
+      "bbox_min": [
+       93.41188323190201,
+       -119.70151809309999,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_65": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball065",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      102.66537018713318,
+      -110.83276921560949,
+      7.130256000000001,
+      115.36537018713317,
+      -98.1327692156095,
+      19.830256
+     ],
+     "com": [
+      109.01537018713317,
+      -104.4827692156095,
+      13.480256
+     ],
+     "bbox_min": [
+      102.66537018713318,
+      -110.83276921560949,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       109.01537018713,
+       -104.4827692156,
+       13.480256
+      ],
+      "bbox_min": [
+       102.66537018713001,
+       -110.8327692156,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_66": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball066",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      111.13339890208438,
+      -101.21121959164198,
+      7.130256000000001,
+      123.83339890208437,
+      -88.51121959164199,
+      19.830256
+     ],
+     "com": [
+      117.48339890208437,
+      -94.86121959164198,
+      13.480256
+     ],
+     "bbox_min": [
+      111.13339890208438,
+      -101.21121959164198,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563703,
+      "com": [
+       117.48339890208,
+       -94.86121959164,
+       13.480256
+      ],
+      "bbox_min": [
+       111.13339890208,
+       -101.21121959163999,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563703,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_67": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball067",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      118.75495703582011,
+      -90.90619270677699,
+      7.130256000000001,
+      131.45495703582012,
+      -78.206192706777,
+      19.830256
+     ],
+     "com": [
+      125.1049570358201,
+      -84.556192706777,
+      13.480256
+     ],
+     "bbox_min": [
+      118.75495703582011,
+      -90.90619270677699,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       125.10495703582,
+       -84.55619270677,
+       13.480256
+      ],
+      "bbox_min": [
+       118.75495703582,
+       -90.90619270677,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_68": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball068",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      125.47513108733946,
+      -79.99193651585875,
+      7.130256000000001,
+      138.17513108733945,
+      -67.29193651585877,
+      19.830256
+     ],
+     "com": [
+      131.82513108733946,
+      -73.64193651585876,
+      13.480256
+     ],
+     "bbox_min": [
+      125.47513108733946,
+      -79.99193651585875,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       131.82513108733,
+       -73.64193651585,
+       13.480256
+      ],
+      "bbox_min": [
+       125.47513108733,
+       -79.99193651585,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.53083075637,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_69": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball069",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      131.24550204860847,
+      -68.54708848484293,
+      7.130256000000001,
+      143.94550204860846,
+      -55.847088484842935,
+      19.830256
+     ],
+     "com": [
+      137.59550204860847,
+      -62.197088484842936,
+      13.480256
+     ],
+     "bbox_min": [
+      131.24550204860847,
+      -68.54708848484293,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.53083075637,
+      "com": [
+       137.5955020486,
+       -62.19708848484,
+       13.480256
+      ],
+      "bbox_min": [
+       131.2455020486,
+       -68.54708848484,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_70": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball070",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      136.0244942646237,
+      -56.65410900605071,
+      7.130256000000001,
+      148.7244942646237,
+      -43.95410900605071,
+      19.830256
+     ],
+     "com": [
+      142.3744942646237,
+      -50.30410900605071,
+      13.480256
+     ],
+     "bbox_min": [
+      136.0244942646237,
+      -56.65410900605071,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       142.37449426462,
+       -50.30410900605,
+       13.480256
+      ],
+      "bbox_min": [
+       136.02449426462002,
+       -56.65410900605,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_71": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball071",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      139.77767498695835,
+      -44.398687269153896,
+      7.130256000000001,
+      152.47767498695833,
+      -31.698687269153893,
+      19.830256
+     ],
+     "com": [
+      146.12767498695834,
+      -38.048687269153895,
+      13.480256
+     ],
+     "bbox_min": [
+      139.77767498695835,
+      -44.398687269153896,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       146.12767498695,
+       -38.04868726915,
+       13.480256
+      ],
+      "bbox_min": [
+       139.77767498695002,
+       -44.39868726915,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_72": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball072",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.5308307563698,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      142.47800246250398,
+      -31.869123868599303,
+      7.130256000000001,
+      155.17800246250397,
+      -19.1691238685993,
+      19.830256
+     ],
+     "com": [
+      148.82800246250397,
+      -25.5191238685993,
+      13.480256
+     ],
+     "bbox_min": [
+      142.47800246250398,
+      -31.869123868599303,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       148.8280024625,
+       -25.51912386859,
+       13.480256
+      ],
+      "bbox_min": [
+       142.4780024625,
+       -31.869123868590002,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_race_ball_73": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::AdditiveSphere"
+     ],
+     "tip": "ball073",
+     "features": [],
+     "revolutions": [],
+     "sketches": [],
+     "params_sha": "3c9d97ddfec9cc652071df88196e281557e3887037b3355357d9bc4b6655053d",
+     "shape": true,
+     "volume": 1072.53083075637,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      144.1060207699215,
+      -19.15569459580182,
+      7.130256000000001,
+      156.8060207699215,
+      -6.45569459580182,
+      19.830256
+     ],
+     "com": [
+      150.4560207699215,
+      -12.80569459580182,
+      13.480256
+     ],
+     "bbox_min": [
+      144.1060207699215,
+      -19.15569459580182,
+      7.130256000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 1072.5308307563698,
+      "com": [
+       150.45602076992,
+       -12.8056945958,
+       13.480256
+      ],
+      "bbox_min": [
+       144.10602076992,
+       -19.1556945958,
+       7.130256000000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 1072.5308307563698,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796898282.39837,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_race_ball.step",
+   "step_exists": true
+  }
+ }
+}

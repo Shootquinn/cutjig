@@ -1,0 +1,193 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796955440.4345343,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_carrier_out_top",
+ "parts": {
+  "te_carrier_out_top": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_carrier_out_top\\te_carrier_out_top.FCStd",
+   "exists": true,
+   "instances": {
+    "te_carrier_out_top": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Hole"
+     ],
+     "tip": "countersink",
+     "features": [
+      {
+       "name": "ring",
+       "type": "Pad",
+       "sketch": "RingSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -71.1
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 118815.03415876595,
+       "changed_volume": 118815.03415876595,
+       "along_min": 0.0,
+       "along_max": 5.0
+      },
+      {
+       "name": "pin_hole",
+       "type": "Pocket",
+       "sketch": "PinHoleSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -66.1
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -4712.388980384669,
+       "changed_volume": 4712.38898038469,
+       "along_min": 0.0,
+       "along_max": 5.0
+      },
+      {
+       "name": "countersink",
+       "type": "Hole",
+       "sketch": "CountersinkSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -66.1
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -558.1487026055693,
+       "changed_volume": 558.1487026055402,
+       "along_min": 0.0,
+       "along_max": 5.000000000000014
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "RingSketch",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "PinHoleSketch",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      },
+      {
+       "name": "CountersinkSketch",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      }
+     ],
+     "params_sha": "8aeef8bb0cd1fc419bdd7f4c32d188393fbaf396ff60fedfd86fedb1a40668ea",
+     "shape": true,
+     "volume": 113544.49647577571,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -92.0,
+      -92.0,
+      -71.10000000000001,
+      92.0,
+      92.0,
+      -66.1
+     ],
+     "com": [
+      -9.033810754201709e-15,
+      -3.1799814857683156e-15,
+      -68.60307444240617
+     ],
+     "bbox_min": [
+      -92.0,
+      -92.0,
+      -71.10000000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 113544.49647577551,
+      "com": [
+       -9.97924448151178e-14,
+       -1.890366827811899e-15,
+       -68.60307444240614
+      ],
+      "bbox_min": [
+       -92.0,
+       -92.0,
+       -71.1
+      ],
+      "found": true,
+      "xor": {
+       "common": 113544.49647577551,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796898268.515333,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_carrier_out_top.step",
+   "step_exists": true
+  }
+ }
+}

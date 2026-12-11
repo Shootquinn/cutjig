@@ -1,0 +1,1649 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796955439.5400662,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_bushing",
+ "parts": {
+  "te_bushing": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_bushing\\te_bushing.FCStd",
+   "exists": true,
+   "instances": {
+    "te_bushing_drill_90_in": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pad"
+     ],
+     "tip": "Sleeve",
+     "features": [
+      {
+       "name": "Flange",
+       "type": "Pad",
+       "sketch": "FlangeAnnulus",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        177.33000000000004,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 400.55306333269897,
+       "changed_volume": 400.55306333269897,
+       "along_min": 0.0,
+       "along_max": 1.5000000000000004
+      },
+      {
+       "name": "Sleeve",
+       "type": "Pad",
+       "sketch": "SleeveAnnulus",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        178.83000000000004,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 879.6459430051516,
+       "changed_volume": 879.645943005143,
+       "along_min": 0.0,
+       "along_max": 10.000000000000087
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "FlangeAnnulus",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "SleeveAnnulus",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "shape": true,
+     "volume": 1280.1990063378469,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -11.000000000000073,
+      177.32999990000016,
+      -43.000000000000256,
+      10.999999999999932,
+      188.83000010000006,
+      -21.000000000000256
+     ],
+     "com": [
+      3.0459784100335084e-14,
+      182.03092024539887,
+      -32.00000000000007
+     ],
+     "bbox_min": [
+      -10.999999999999991,
+      177.32999990000013,
+      -43.00000000000023
+     ],
+     "found": true,
+     "step": {
+      "volume": 1280.1990063378494,
+      "com": [
+       2.0513732149205208e-14,
+       182.03092024539876,
+       -32.0
+      ],
+      "bbox_min": [
+       -11.0,
+       177.32999990000002,
+       -43.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 1280.199006337849,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_bushing_drill_90_out": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pad"
+     ],
+     "tip": "Sleeve001",
+     "features": [
+      {
+       "name": "Flange001",
+       "type": "Pad",
+       "sketch": "FlangeAnnulus001",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        218.83000000000007,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 400.55306333269897,
+       "changed_volume": 400.55306333269897,
+       "along_min": 0.0,
+       "along_max": 1.5000000000000004
+      },
+      {
+       "name": "Sleeve001",
+       "type": "Pad",
+       "sketch": "SleeveAnnulus001",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        208.83000000000007,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 879.6459430051389,
+       "changed_volume": 879.6459430051476,
+       "along_min": 0.0,
+       "along_max": 10.000000000000059
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "FlangeAnnulus001",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "SleeveAnnulus001",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "shape": true,
+     "volume": 1280.1990063378414,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -11.000000000000085,
+      208.82999990000013,
+      -43.000000000000256,
+      10.999999999999918,
+      220.33000010000018,
+      -21.000000000000256
+     ],
+     "com": [
+      1.642874652641987e-14,
+      215.62907975460138,
+      -32.0000000000001
+     ],
+     "bbox_min": [
+      -10.999999999999986,
+      208.82999990000008,
+      -43.000000000000256
+     ],
+     "found": true,
+     "step": {
+      "volume": 1280.1990063378405,
+      "com": [
+       3.0282176029779326e-14,
+       215.62907975460124,
+       -32.0
+      ],
+      "bbox_min": [
+       -11.0,
+       208.82999990000002,
+       -43.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 1280.1990063378405,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_bushing_iris_90_in": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pad"
+     ],
+     "tip": "Sleeve002",
+     "features": [
+      {
+       "name": "Flange002",
+       "type": "Pad",
+       "sketch": "FlangeAnnulus002",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        177.33000000000004,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 400.5530633326988,
+       "changed_volume": 400.5530633326988,
+       "along_min": 0.0,
+       "along_max": 1.5000000000000004
+      },
+      {
+       "name": "Sleeve002",
+       "type": "Pad",
+       "sketch": "SleeveAnnulus002",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        178.83000000000004,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 879.6459430051449,
+       "changed_volume": 879.6459430051399,
+       "along_min": 0.0,
+       "along_max": 10.000000000000087
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "FlangeAnnulus002",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "SleeveAnnulus002",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "shape": true,
+     "volume": 1280.199006337841,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -11.00000000000004,
+      177.3299999000001,
+      48.909999999999854,
+      10.999999999999963,
+      188.83000010000006,
+      70.90999999999985
+     ],
+     "com": [
+      4.813178712064635e-14,
+      182.03092024539885,
+      59.90999999999995
+     ],
+     "bbox_min": [
+      -10.999999999999961,
+      177.32999990000008,
+      48.909999999999854
+     ],
+     "found": true,
+     "step": {
+      "volume": 1280.1990063378498,
+      "com": [
+       3.4189553582008666e-14,
+       182.03092024539876,
+       59.90999999999998
+      ],
+      "bbox_min": [
+       -11.0,
+       177.32999990000002,
+       48.91
+      ],
+      "found": true,
+      "xor": {
+       "common": 1280.199006337849,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_bushing_iris_90_out": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pad"
+     ],
+     "tip": "Sleeve003",
+     "features": [
+      {
+       "name": "Flange003",
+       "type": "Pad",
+       "sketch": "FlangeAnnulus003",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        218.83000000000007,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 400.55306333269885,
+       "changed_volume": 400.55306333269885,
+       "along_min": 0.0,
+       "along_max": 1.5000000000000004
+      },
+      {
+       "name": "Sleeve003",
+       "type": "Pad",
+       "sketch": "SleeveAnnulus003",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        208.83000000000007,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 879.645943005142,
+       "changed_volume": 879.6459430051467,
+       "along_min": 0.0,
+       "along_max": 10.000000000000059
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "FlangeAnnulus003",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "SleeveAnnulus003",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "shape": true,
+     "volume": 1280.1990063378448,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -11.000000000000055,
+      208.82999990000013,
+      48.909999999999854,
+      10.999999999999948,
+      220.33000010000012,
+      70.90999999999985
+     ],
+     "com": [
+      4.1116268333688544e-14,
+      215.62907975460135,
+      59.90999999999994
+     ],
+     "bbox_min": [
+      -10.999999999999956,
+      208.82999990000008,
+      48.909999999999826
+     ],
+     "found": true,
+     "step": {
+      "volume": 1280.1990063378405,
+      "com": [
+       4.715494273258892e-14,
+       215.62907975460124,
+       59.91
+      ],
+      "bbox_min": [
+       -11.0,
+       208.82999990000002,
+       48.91
+      ],
+      "found": true,
+      "xor": {
+       "common": 1280.1990063378407,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_bushing_drill_210_in": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pad"
+     ],
+     "tip": "Sleeve004",
+     "features": [
+      {
+       "name": "Flange004",
+       "type": "Pad",
+       "sketch": "FlangeAnnulus004",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -153.57228485309452,
+        -88.66500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 400.553063332699,
+       "changed_volume": 400.553063332699,
+       "along_min": 1.9095836023552692e-14,
+       "along_max": 1.5000000000000302
+      },
+      {
+       "name": "Sleeve004",
+       "type": "Pad",
+       "sketch": "SleeveAnnulus004",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -154.87132295877117,
+        -89.41500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 879.6459430051519,
+       "changed_volume": 879.6459430051453,
+       "along_min": 1.9095836023552692e-14,
+       "along_max": 10.000000000000103
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "FlangeAnnulus004",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "SleeveAnnulus004",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "shape": true,
+     "volume": 1280.199006337848,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -167.53157699661566,
+      -101.34320323027559,
+      -43.000000000000256,
+      -148.07228485309466,
+      -79.13872055837138,
+      -21.000000000000256
+     ],
+     "com": [
+      -157.6434012067745,
+      -91.0154601226995,
+      -32.00000000000008
+     ],
+     "bbox_min": [
+      -167.53157699661566,
+      -101.34320323027559,
+      -43.000000000000256
+     ],
+     "found": true,
+     "step": {
+      "volume": 1280.1990063427884,
+      "com": [
+       -157.64340120669027,
+       -91.01546012269006,
+       -32.0
+      ],
+      "bbox_min": [
+       -167.5315769966015,
+       -101.34320323027848,
+       -43.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 1280.1990063427884,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_bushing_drill_210_out": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pad"
+     ],
+     "tip": "Sleeve005",
+     "features": [
+      {
+       "name": "Flange005",
+       "type": "Pad",
+       "sketch": "FlangeAnnulus005",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -189.51233911014873,
+        -109.41500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 400.5530633326989,
+       "changed_volume": 400.5530633326989,
+       "along_min": 8.43769498715119e-15,
+       "along_max": 1.5000000000000124
+      },
+      {
+       "name": "Sleeve005",
+       "type": "Pad",
+       "sketch": "SleeveAnnulus005",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -180.85208507230433,
+        -104.41500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 879.6459430051375,
+       "changed_volume": 879.6459430051478,
+       "along_min": 3.552713678800501e-14,
+       "along_max": 10.000000000000087
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "FlangeAnnulus005",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "SleeveAnnulus005",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "shape": true,
+     "volume": 1280.1990063378425,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -196.31137721582562,
+      -119.69127944162906,
+      -43.000000000000256,
+      -176.85208507230442,
+      -97.48679676972463,
+      -21.000000000000256
+     ],
+     "com": [
+      -186.74026086214553,
+      -107.81453987730073,
+      -32.0000000000001
+     ],
+     "bbox_min": [
+      -196.31137721582562,
+      -119.69127944162906,
+      -43.000000000000256
+     ],
+     "found": true,
+     "step": {
+      "volume": 1280.1990063384849,
+      "com": [
+       -186.74026086212237,
+       -107.81453987728273,
+       -32.0
+      ],
+      "bbox_min": [
+       -196.3113772158021,
+       -119.69127944162763,
+       -43.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 1280.1990063384853,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_bushing_iris_210_in": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pad"
+     ],
+     "tip": "Sleeve006",
+     "features": [
+      {
+       "name": "Flange006",
+       "type": "Pad",
+       "sketch": "FlangeAnnulus006",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -153.57228485309452,
+        -88.66500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 400.5530633326989,
+       "changed_volume": 400.5530633326989,
+       "along_min": 1.9095836023552692e-14,
+       "along_max": 1.5000000000000302
+      },
+      {
+       "name": "Sleeve006",
+       "type": "Pad",
+       "sketch": "SleeveAnnulus006",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -154.87132295877117,
+        -89.41500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 879.6459430051455,
+       "changed_volume": 879.6459430051418,
+       "along_min": 1.9095836023552692e-14,
+       "along_max": 10.000000000000114
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "FlangeAnnulus006",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "SleeveAnnulus006",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "shape": true,
+     "volume": 1280.1990063378412,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -167.53157699661563,
+      -101.34320323027558,
+      48.909999999999854,
+      -148.07228485309463,
+      -79.13872055837132,
+      70.90999999999985
+     ],
+     "com": [
+      -157.6434012067745,
+      -91.01546012269948,
+      59.909999999999975
+     ],
+     "bbox_min": [
+      -167.53157699661563,
+      -101.34320323027558,
+      48.909999999999854
+     ],
+     "found": true,
+     "step": {
+      "volume": 1280.199006342788,
+      "com": [
+       -157.6434012066903,
+       -91.01546012269009,
+       59.910000000000004
+      ],
+      "bbox_min": [
+       -167.5315769966015,
+       -101.34320323027848,
+       48.91
+      ],
+      "found": true,
+      "xor": {
+       "common": 1280.1990063427884,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_bushing_iris_210_out": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pad"
+     ],
+     "tip": "Sleeve007",
+     "features": [
+      {
+       "name": "Flange007",
+       "type": "Pad",
+       "sketch": "FlangeAnnulus007",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -189.51233911014873,
+        -109.41500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 400.5530633326989,
+       "changed_volume": 400.5530633326989,
+       "along_min": 8.43769498715119e-15,
+       "along_max": 1.5000000000000124
+      },
+      {
+       "name": "Sleeve007",
+       "type": "Pad",
+       "sketch": "SleeveAnnulus007",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -180.85208507230433,
+        -104.41500000000005,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 879.6459430051416,
+       "changed_volume": 879.6459430051467,
+       "along_min": 3.552713678800501e-14,
+       "along_max": 10.000000000000087
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "FlangeAnnulus007",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "SleeveAnnulus007",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "shape": true,
+     "volume": 1280.1990063378457,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -196.3113772158256,
+      -119.691279441629,
+      48.909999999999854,
+      -176.85208507230442,
+      -97.48679676972462,
+      70.90999999999985
+     ],
+     "com": [
+      -186.74026086214553,
+      -107.81453987730073,
+      59.90999999999993
+     ],
+     "bbox_min": [
+      -196.3113772158256,
+      -119.691279441629,
+      48.909999999999854
+     ],
+     "found": true,
+     "step": {
+      "volume": 1280.199006338485,
+      "com": [
+       -186.74026086212234,
+       -107.81453987728274,
+       59.91000000000001
+      ],
+      "bbox_min": [
+       -196.3113772158021,
+       -119.69127944162763,
+       48.91
+      ],
+      "found": true,
+      "xor": {
+       "common": 1280.199006338485,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_bushing_drill_330_in": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pad"
+     ],
+     "tip": "Sleeve008",
+     "features": [
+      {
+       "name": "Flange008",
+       "type": "Pad",
+       "sketch": "FlangeAnnulus008",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        153.57228485309446,
+        -88.66500000000009,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 400.55306333269857,
+       "changed_volume": 400.55306333269857,
+       "along_min": -7.105427357601002e-15,
+       "along_max": 1.4999999999999973
+      },
+      {
+       "name": "Sleeve008",
+       "type": "Pad",
+       "sketch": "SleeveAnnulus008",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        154.87132295877112,
+        -89.41500000000009,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 879.6459430051513,
+       "changed_volume": 879.6459430051406,
+       "along_min": -2.6645352591003757e-15,
+       "along_max": 10.00000000000008
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "FlangeAnnulus008",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "SleeveAnnulus008",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "shape": true,
+     "volume": 1280.199006337843,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      148.07228485309474,
+      -101.34320323027565,
+      -43.00000000000023,
+      167.53157699661557,
+      -79.13872055837138,
+      -21.000000000000227
+     ],
+     "com": [
+      157.6434012067745,
+      -91.01546012269954,
+      -32.00000000000008
+     ],
+     "bbox_min": [
+      148.07228485309474,
+      -101.34320323027565,
+      -43.00000000000023
+     ],
+     "found": true,
+     "step": {
+      "volume": 1280.199006338288,
+      "com": [
+       157.64340120676718,
+       -91.0154601226962,
+       -32.00000000000001
+      ],
+      "bbox_min": [
+       148.0722848530879,
+       -101.34320323027464,
+       -43.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 1280.1990063382884,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_bushing_drill_330_out": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pad"
+     ],
+     "tip": "Sleeve009",
+     "features": [
+      {
+       "name": "Flange009",
+       "type": "Pad",
+       "sketch": "FlangeAnnulus009",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        189.51233911014867,
+        -109.4150000000001,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 400.55306333269857,
+       "changed_volume": 400.55306333269857,
+       "along_min": -2.6645352591003757e-15,
+       "along_max": 1.5
+      },
+      {
+       "name": "Sleeve009",
+       "type": "Pad",
+       "sketch": "SleeveAnnulus009",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        180.85208507230428,
+        -104.4150000000001,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 879.6459430051378,
+       "changed_volume": 879.6459430051445,
+       "along_min": 1.3322676295501878e-15,
+       "along_max": 10.000000000000037
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "FlangeAnnulus009",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "SleeveAnnulus009",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "shape": true,
+     "volume": 1280.1990063378403,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      176.85208507230442,
+      -119.69127944162905,
+      -43.000000000000256,
+      196.3113772158256,
+      -97.48679676972466,
+      -21.000000000000256
+     ],
+     "com": [
+      186.74026086214553,
+      -107.81453987730076,
+      -32.0000000000001
+     ],
+     "bbox_min": [
+      176.85208507230442,
+      -119.69127944162905,
+      -43.000000000000256
+     ],
+     "found": true,
+     "step": {
+      "volume": 1280.1990063279932,
+      "com": [
+       186.74026086213956,
+       -107.81453987729128,
+       -32.0
+      ],
+      "bbox_min": [
+       176.8520850722985,
+       -119.69127944162763,
+       -43.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 1280.1990063279936,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_bushing_iris_330_in": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pad"
+     ],
+     "tip": "Sleeve010",
+     "features": [
+      {
+       "name": "Flange010",
+       "type": "Pad",
+       "sketch": "FlangeAnnulus010",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        153.57228485309446,
+        -88.66500000000009,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 400.5530633326986,
+       "changed_volume": 400.5530633326986,
+       "along_min": -7.105427357601002e-15,
+       "along_max": 1.4999999999999973
+      },
+      {
+       "name": "Sleeve010",
+       "type": "Pad",
+       "sketch": "SleeveAnnulus010",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        154.87132295877112,
+        -89.41500000000009,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 879.6459430051432,
+       "changed_volume": 879.6459430051381,
+       "along_min": -2.6645352591003757e-15,
+       "along_max": 10.00000000000007
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "FlangeAnnulus010",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "SleeveAnnulus010",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "shape": true,
+     "volume": 1280.1990063378398,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      148.07228485309466,
+      -101.34320323027563,
+      48.909999999999854,
+      167.53157699661557,
+      -79.13872055837136,
+      70.90999999999985
+     ],
+     "com": [
+      157.64340120677434,
+      -91.01546012269954,
+      59.90999999999995
+     ],
+     "bbox_min": [
+      148.07228485309466,
+      -101.34320323027563,
+      48.909999999999854
+     ],
+     "found": true,
+     "step": {
+      "volume": 1280.1990063382889,
+      "com": [
+       157.6434012067671,
+       -91.0154601226962,
+       59.90999999999998
+      ],
+      "bbox_min": [
+       148.0722848530879,
+       -101.34320323027464,
+       48.91
+      ],
+      "found": true,
+      "xor": {
+       "common": 1280.1990063382889,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_bushing_iris_330_out": {
+     "type": "PartDesign::Body",
+     "n_features": 2,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pad"
+     ],
+     "tip": "Sleeve011",
+     "features": [
+      {
+       "name": "Flange011",
+       "type": "Pad",
+       "sketch": "FlangeAnnulus011",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        189.51233911014867,
+        -109.4150000000001,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 400.55306333269857,
+       "changed_volume": 400.55306333269857,
+       "along_min": -2.6645352591003757e-15,
+       "along_max": 1.5
+      },
+      {
+       "name": "Sleeve011",
+       "type": "Pad",
+       "sketch": "SleeveAnnulus011",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        180.85208507230428,
+        -104.4150000000001,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 879.6459430051417,
+       "changed_volume": 879.6459430051444,
+       "along_min": 1.3322676295501878e-15,
+       "along_max": 10.000000000000037
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "FlangeAnnulus011",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "SleeveAnnulus011",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      }
+     ],
+     "params_sha": "e7233728a52d2d4256768e2bcaa4ffc9b44e640c2731492329b85eb6e7dfb077",
+     "shape": true,
+     "volume": 1280.199006337844,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      176.8520850723044,
+      -119.69127944162905,
+      48.909999999999826,
+      196.3113772158255,
+      -97.48679676972466,
+      70.90999999999983
+     ],
+     "com": [
+      186.7402608621455,
+      -107.81453987730077,
+      59.90999999999994
+     ],
+     "bbox_min": [
+      176.8520850723044,
+      -119.69127944162905,
+      48.909999999999826
+     ],
+     "found": true,
+     "step": {
+      "volume": 1280.1990063279936,
+      "com": [
+       186.74026086213956,
+       -107.81453987729127,
+       59.910000000000025
+      ],
+      "bbox_min": [
+       176.8520850722985,
+       -119.69127944162763,
+       48.91
+      ],
+      "found": true,
+      "xor": {
+       "common": 1280.1990063279939,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796896516.1210504,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_bushing.step",
+   "step_exists": true
+  }
+ }
+}

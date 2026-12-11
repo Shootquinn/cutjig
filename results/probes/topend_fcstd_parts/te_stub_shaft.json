@@ -1,0 +1,1073 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796960658.4035265,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_stub_shaft",
+ "parts": {
+  "te_stub_shaft": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_stub_shaft\\te_stub_shaft.FCStd",
+   "exists": true,
+   "instances": {
+    "te_stub_shaft_drill_90": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Hole"
+     ],
+     "tip": "CrossPinHole",
+     "features": [
+      {
+       "name": "Shaft",
+       "type": "Pad",
+       "sketch": "ShaftSection",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        137.72000000000003,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 10530.492911126848,
+       "changed_volume": 10530.492911126848,
+       "along_min": 0.0,
+       "along_max": 93.11000000000006
+      },
+      {
+       "name": "Flat",
+       "type": "Pocket",
+       "sketch": "FlatOutline",
+       "normal": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -26.000000000000007
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0000000000000002
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0000000000000002
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -140.04339511048784,
+       "changed_volume": 140.04339511049076,
+       "along_min": 7.105427357601003e-15,
+       "along_max": 1.0000000000000144
+      },
+      {
+       "name": "CrossPinHole",
+       "type": "Hole",
+       "sketch": "CrossPinCentre",
+       "normal": [
+        1.0000000000000002,
+        0.0,
+        2.220446049250313e-16
+       ],
+       "origin": [
+        7.000000000000002,
+        0.0,
+        1.5543122344752196e-15
+       ],
+       "nominal_dir": [
+        -1.0000000000000002,
+        -0.0,
+        -2.220446049250313e-16
+       ],
+       "effective_dir": [
+        -1.0000000000000002,
+        -0.0,
+        -2.220446049250313e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -84.15761172014572,
+       "changed_volume": 84.15550734829606,
+       "along_min": 0.9999999999999318,
+       "along_max": 12.999999999999936
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "ShaftSection",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "FlatOutline",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "CrossPinCentre",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "46fe29c115a4fa8dbcb6d54a50442c6f0ecee7b42fad30cf8696ee398974d59b",
+     "shape": true,
+     "volume": 10306.291904296238,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -6.000000100000122,
+      137.71999990000018,
+      -38.000000100000456,
+      6.000000116124578,
+      230.8300001000005,
+      -25.999999900000006
+     ],
+     "com": [
+      -1.3132931840411904e-08,
+      184.78764705275105,
+      -32.07341846856154
+     ],
+     "bbox_min": [
+      -6.000000100000018,
+      137.71999990000015,
+      -38.00000010000043
+     ],
+     "found": true,
+     "step": {
+      "volume": 10306.292323463531,
+      "com": [
+       7.585595893878874e-08,
+       184.78764696801085,
+       -32.07341630307217
+      ],
+      "bbox_min": [
+       -6.000000100000018,
+       137.7199999,
+       -38.0000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 10306.292323463531,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_stub_shaft_iris_90": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Hole"
+     ],
+     "tip": "CrossPinHole001",
+     "features": [
+      {
+       "name": "Shaft001",
+       "type": "Pad",
+       "sketch": "ShaftSection001",
+       "normal": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "origin": [
+        0.0,
+        137.72000000000003,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        0.0,
+        1.0000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 10530.492911126848,
+       "changed_volume": 10530.492911126848,
+       "along_min": 0.0,
+       "along_max": 93.11000000000006
+      },
+      {
+       "name": "Flat001",
+       "type": "Pocket",
+       "sketch": "FlatOutline001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        65.91000000000001
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0000000000000002
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0000000000000002
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -140.04339511048966,
+       "changed_volume": 140.0433951104901,
+       "along_min": -1.4210854715202007e-14,
+       "along_max": 0.999999999999986
+      },
+      {
+       "name": "CrossPinHole001",
+       "type": "Hole",
+       "sketch": "CrossPinCentre001",
+       "normal": [
+        1.0000000000000002,
+        0.0,
+        2.220446049250313e-16
+       ],
+       "origin": [
+        7.000000000000002,
+        0.0,
+        1.5543122344752196e-15
+       ],
+       "nominal_dir": [
+        -1.0000000000000002,
+        -0.0,
+        -2.220446049250313e-16
+       ],
+       "effective_dir": [
+        -1.0000000000000002,
+        -0.0,
+        -2.220446049250313e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -84.15761172006023,
+       "changed_volume": 84.155507213504,
+       "along_min": 0.9999999999999318,
+       "along_max": 12.999999999999936
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "ShaftSection001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "FlatOutline001",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "CrossPinCentre001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "46fe29c115a4fa8dbcb6d54a50442c6f0ecee7b42fad30cf8696ee398974d59b",
+     "shape": true,
+     "volume": 10306.291904296315,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -6.000000100000071,
+      137.7199999000001,
+      53.90999989999971,
+      6.000000116124548,
+      230.8300001000004,
+      65.91000010000009
+     ],
+     "com": [
+      -1.3132900837757164e-08,
+      184.7876470527509,
+      59.83658153143856
+     ],
+     "bbox_min": [
+      -6.000000099999967,
+      137.71999990000006,
+      53.90999989999971
+     ],
+     "found": true,
+     "step": {
+      "volume": 10306.292323463585,
+      "com": [
+       7.585598503511903e-08,
+       184.7876469680108,
+       59.836583696927796
+      ],
+      "bbox_min": [
+       -6.0000001,
+       137.7199999,
+       53.909999899999995
+      ],
+      "found": true,
+      "xor": {
+       "common": 10306.292323463585,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_stub_shaft_drill_210": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Hole"
+     ],
+     "tip": "CrossPinHole002",
+     "features": [
+      {
+       "name": "Shaft002",
+       "type": "Pad",
+       "sketch": "ShaftSection002",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -119.2690186091929,
+        -68.86000000000003,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 10530.492911126854,
+       "changed_volume": 10530.492911126854,
+       "along_min": 1.3766765505351941e-14,
+       "along_max": 93.11000000000006
+      },
+      {
+       "name": "Flat002",
+       "type": "Pocket",
+       "sketch": "FlatOutline002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -26.000000000000007
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0000000000000002
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0000000000000002
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -140.04339511049147,
+       "changed_volume": 140.04339511049082,
+       "along_min": 7.105427357601003e-15,
+       "along_max": 1.0000000000000144
+      },
+      {
+       "name": "CrossPinHole002",
+       "type": "Hole",
+       "sketch": "CrossPinCentre002",
+       "normal": [
+        -0.5000000000000002,
+        0.8660254037844387,
+        1.1102230246251565e-16
+       ],
+       "origin": [
+        -3.5000000000000018,
+        6.062177826491071,
+        1.5543122344752196e-15
+       ],
+       "nominal_dir": [
+        0.5000000000000002,
+        -0.8660254037844387,
+        -1.1102230246251565e-16
+       ],
+       "effective_dir": [
+        0.5000000000000002,
+        -0.8660254037844387,
+        -1.1102230246251565e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -84.15761172014754,
+       "changed_volume": 84.15550938933526,
+       "along_min": 0.9999999999998757,
+       "along_max": 12.999999999999876
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "ShaftSection002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "FlatOutline002",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "CrossPinCentre002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "46fe29c115a4fa8dbcb6d54a50442c6f0ecee7b42fad30cf8696ee398974d59b",
+     "shape": true,
+     "volume": 10306.291904296238,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -202.90464405556236,
+      -120.61115252270696,
+      -38.000000100000456,
+      -116.26901850919307,
+      -63.66384747729358,
+      -25.999999900000006
+     ],
+     "com": [
+      -160.0307966466686,
+      -92.39382353774906,
+      -32.07341846856156
+     ],
+     "bbox_min": [
+      -202.90464405556236,
+      -120.61115252270696,
+      -38.000000100000456
+     ],
+     "found": true,
+     "step": {
+      "volume": 10306.292323471982,
+      "com": [
+       -160.03079661767913,
+       -92.39382341831367,
+       -32.07341630307208
+      ],
+      "bbox_min": [
+       -202.90464405550114,
+       -120.61115252273106,
+       -38.0000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 10306.292323471984,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_stub_shaft_iris_210": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Hole"
+     ],
+     "tip": "CrossPinHole003",
+     "features": [
+      {
+       "name": "Shaft003",
+       "type": "Pad",
+       "sketch": "ShaftSection003",
+       "normal": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "origin": [
+        -119.2690186091929,
+        -68.86000000000003,
+        0.0
+       ],
+       "nominal_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "effective_dir": [
+        -0.8660254037844386,
+        -0.5000000000000002,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 10530.492911126854,
+       "changed_volume": 10530.492911126854,
+       "along_min": 1.3766765505351941e-14,
+       "along_max": 93.11000000000006
+      },
+      {
+       "name": "Flat003",
+       "type": "Pocket",
+       "sketch": "FlatOutline003",
+       "normal": [
+        0.0,
+        0.0,
+        1.0000000000000002
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        65.91000000000001
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0000000000000002
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0000000000000002
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -140.04339511049147,
+       "changed_volume": 140.04339511049005,
+       "along_min": -1.4210854715202007e-14,
+       "along_max": 0.999999999999986
+      },
+      {
+       "name": "CrossPinHole003",
+       "type": "Hole",
+       "sketch": "CrossPinCentre003",
+       "normal": [
+        -0.5000000000000002,
+        0.8660254037844387,
+        1.1102230246251565e-16
+       ],
+       "origin": [
+        -3.5000000000000018,
+        6.062177826491071,
+        1.5543122344752196e-15
+       ],
+       "nominal_dir": [
+        0.5000000000000002,
+        -0.8660254037844387,
+        -1.1102230246251565e-16
+       ],
+       "effective_dir": [
+        0.5000000000000002,
+        -0.8660254037844387,
+        -1.1102230246251565e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -84.15761172006205,
+       "changed_volume": 84.15550923519511,
+       "along_min": 0.9999999999998797,
+       "along_max": 12.99999999999988
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "ShaftSection003",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "FlatOutline003",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "CrossPinCentre003",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "46fe29c115a4fa8dbcb6d54a50442c6f0ecee7b42fad30cf8696ee398974d59b",
+     "shape": true,
+     "volume": 10306.291904296319,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -202.9046440555623,
+      -120.61115252270687,
+      53.90999989999971,
+      -116.26901850919303,
+      -63.663847477293494,
+      65.91000010000009
+     ],
+     "com": [
+      -160.03079664666842,
+      -92.39382353774893,
+      59.836581531438554
+     ],
+     "bbox_min": [
+      -202.9046440555623,
+      -120.61115252270687,
+      53.90999989999971
+     ],
+     "found": true,
+     "step": {
+      "volume": 10306.292323471807,
+      "com": [
+       -160.03079661767936,
+       -92.39382341831381,
+       59.83658369692796
+      ],
+      "bbox_min": [
+       -202.90464405550114,
+       -120.61115252273106,
+       53.909999899999995
+      ],
+      "found": true,
+      "xor": {
+       "common": 10306.292323471807,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_stub_shaft_drill_330": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Hole"
+     ],
+     "tip": "CrossPinHole004",
+     "features": [
+      {
+       "name": "Shaft004",
+       "type": "Pad",
+       "sketch": "ShaftSection004",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        119.26901860919286,
+        -68.86000000000006,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 10530.492911126843,
+       "changed_volume": 10530.492911126843,
+       "along_min": -2.6645352591003757e-15,
+       "along_max": 93.11
+      },
+      {
+       "name": "Flat004",
+       "type": "Pocket",
+       "sketch": "FlatOutline004",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -26.0
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -140.04339511048784,
+       "changed_volume": 140.04339511049082,
+       "along_min": 7.105427357601002e-15,
+       "along_max": 1.0000000000000142
+      },
+      {
+       "name": "CrossPinHole004",
+       "type": "Hole",
+       "sketch": "CrossPinCentre004",
+       "normal": [
+        -0.5000000000000004,
+        -0.8660254037844383,
+        1.8041124150158794e-16
+       ],
+       "origin": [
+        -3.500000000000003,
+        -6.062177826491069,
+        1.5543122344752192e-15
+       ],
+       "nominal_dir": [
+        0.5000000000000004,
+        0.8660254037844383,
+        -1.8041124150158794e-16
+       ],
+       "effective_dir": [
+        0.5000000000000004,
+        0.8660254037844383,
+        -1.8041124150158794e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -84.1576117201439,
+       "changed_volume": 84.15549941114823,
+       "along_min": 0.9999999999999063,
+       "along_max": 12.999999999999906
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "ShaftSection004",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "FlatOutline004",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "CrossPinCentre004",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "46fe29c115a4fa8dbcb6d54a50442c6f0ecee7b42fad30cf8696ee398974d59b",
+     "shape": true,
+     "volume": 10306.291904296233,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      116.26901850919313,
+      -120.61115252270689,
+      -38.00000010000043,
+      202.9046440555623,
+      -63.66384747729352,
+      -25.9999999
+     ],
+     "com": [
+      160.03079665980144,
+      -92.39382351500211,
+      -32.07341846856154
+     ],
+     "bbox_min": [
+      116.26901850919313,
+      -120.61115252270689,
+      -38.00000010000043
+     ],
+     "found": true,
+     "step": {
+      "volume": 10306.29232346024,
+      "com": [
+       160.03079654190356,
+       -92.39382354969828,
+       -32.07341630307205
+      ],
+      "bbox_min": [
+       116.26901850918887,
+       -120.61115252270598,
+       -38.0000001
+      ],
+      "found": true,
+      "xor": {
+       "common": 10306.292323460237,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_stub_shaft_iris_330": {
+     "type": "PartDesign::Body",
+     "n_features": 3,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Hole"
+     ],
+     "tip": "CrossPinHole005",
+     "features": [
+      {
+       "name": "Shaft005",
+       "type": "Pad",
+       "sketch": "ShaftSection005",
+       "normal": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "origin": [
+        119.26901860919286,
+        -68.86000000000006,
+        0.0
+       ],
+       "nominal_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "effective_dir": [
+        0.8660254037844384,
+        -0.5000000000000003,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 10530.492911126845,
+       "changed_volume": 10530.492911126845,
+       "along_min": -2.6645352591003757e-15,
+       "along_max": 93.11
+      },
+      {
+       "name": "Flat005",
+       "type": "Pocket",
+       "sketch": "FlatOutline005",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        65.91
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -140.04339511049147,
+       "changed_volume": 140.04339511049,
+       "along_min": -1.4210854715202004e-14,
+       "along_max": 0.9999999999999858
+      },
+      {
+       "name": "CrossPinHole005",
+       "type": "Hole",
+       "sketch": "CrossPinCentre005",
+       "normal": [
+        -0.5000000000000004,
+        -0.8660254037844383,
+        1.8041124150158794e-16
+       ],
+       "origin": [
+        -3.500000000000003,
+        -6.062177826491069,
+        1.5543122344752192e-15
+       ],
+       "nominal_dir": [
+        0.5000000000000004,
+        0.8660254037844383,
+        -1.8041124150158794e-16
+       ],
+       "effective_dir": [
+        0.5000000000000004,
+        0.8660254037844383,
+        -1.8041124150158794e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -84.15761172006023,
+       "changed_volume": 84.15550920553218,
+       "along_min": 0.9999999999998898,
+       "along_max": 12.99999999999989
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "ShaftSection005",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "FlatOutline005",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "CrossPinCentre005",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "46fe29c115a4fa8dbcb6d54a50442c6f0ecee7b42fad30cf8696ee398974d59b",
+     "shape": true,
+     "volume": 10306.291904296311,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      116.26901850919303,
+      -120.61115252270689,
+      53.90999989999971,
+      202.90464405556222,
+      -63.66384747729352,
+      65.91000010000008
+     ],
+     "com": [
+      160.0307966598013,
+      -92.39382351500204,
+      59.83658153143854
+     ],
+     "bbox_min": [
+      116.26901850919303,
+      -120.61115252270689,
+      53.90999989999971
+     ],
+     "found": true,
+     "step": {
+      "volume": 10306.29232346041,
+      "com": [
+       160.03079654190347,
+       -92.39382354969821,
+       59.836583696927924
+      ],
+      "bbox_min": [
+       116.26901850918887,
+       -120.61115252270598,
+       53.909999899999995
+      ],
+      "found": true,
+      "xor": {
+       "common": 10306.292323460411,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796949057.4822693,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_stub_shaft.step",
+   "step_exists": true
+  }
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796960656.0320184,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_ring_spacer_mid",
+ "parts": {
+  "te_ring_spacer_mid": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_ring_spacer_mid\\te_ring_spacer_mid.FCStd",
+   "exists": true,
+   "instances": {
+    "te_ring_spacer_mid": {
+     "type": "PartDesign::Body",
+     "n_features": 1,
+     "feature_types": [
+      "PartDesign::Revolution"
+     ],
+     "tip": "spacer_ring",
+     "features": [],
+     "revolutions": [
+      {
+       "name": "spacer_ring",
+       "axis_object": "SpacerProfile",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "SpacerProfile",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      }
+     ],
+     "params_sha": "41cac0ebe13d32195df2b0ebd7fa7bb1bcc11a995396d89cab6a877bbdab4d14",
+     "shape": true,
+     "volume": 75246.9559998847,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -109.99999999999999,
+      -110.0,
+      -72.30000000000001,
+      109.99999999999999,
+      109.99999999999997,
+      -56.19999999999997
+     ],
+     "com": [
+      1.2376880396555917e-13,
+      -9.592082307330836e-14,
+      -64.23247369201118
+     ],
+     "bbox_min": [
+      -109.99999999999999,
+      -110.0,
+      -72.30000000000001
+     ],
+     "found": true,
+     "step": {
+      "volume": 75246.95599982206,
+      "com": [
+       9.79011239368388e-12,
+       2.4970356200072347e-12,
+       -64.23247369200594
+      ],
+      "bbox_min": [
+       -110.00000000000001,
+       -110.00000000000003,
+       -72.30000000000044
+      ],
+      "found": true,
+      "xor": {
+       "common": 75246.95599982195,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796948993.88539,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_ring_spacer_mid.step",
+   "step_exists": true
+  }
+ }
+}

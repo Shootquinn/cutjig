@@ -1,0 +1,249 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796960657.322691,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_spider_out",
+ "parts": {
+  "te_spider_out": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_spider_out\\te_spider_out.FCStd",
+   "exists": true,
+   "instances": {
+    "te_spider_out": {
+     "type": "PartDesign::Body",
+     "n_features": 6,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Pocket",
+      "PartDesign::Pocket",
+      "PartDesign::Boolean"
+     ],
+     "tip": "pin_hole_lead_in",
+     "features": [
+      {
+       "name": "post",
+       "type": "Pad",
+       "sketch": "PostSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -114.3
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 20283.76202472538,
+       "changed_volume": 20283.762024726213,
+       "along_min": -5.684341886080802e-14,
+       "along_max": 43.20000000000002
+      },
+      {
+       "name": "pin_hole",
+       "type": "Pocket",
+       "sketch": "PinHoleSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -102.3
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -8293.80460547685,
+       "changed_volume": 8293.80460547706,
+       "along_min": -2.842170943040401e-14,
+       "along_max": 8.799999999999997
+      },
+      {
+       "name": "screw_hole",
+       "type": "Pocket",
+       "sketch": "ScrewHoleSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -71.1
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -2886.6327747973846,
+       "changed_volume": 2886.632774796897,
+       "along_min": -2.842170943040401e-14,
+       "along_max": 40.500000000000014
+      },
+      {
+       "name": "nut_pocket",
+       "type": "Pocket",
+       "sketch": "NutPocketSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -104.85
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -1127.7666408225195,
+       "changed_volume": 1127.7666408228256,
+       "along_min": -4.263256414560601e-14,
+       "along_max": 4.900000000000034
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "disc_and_seat_bore",
+       "axis_object": "DiscSketch",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "DiscSketch",
+       "dof": 0,
+       "geometry": 8,
+       "constraints": 24
+      },
+      {
+       "name": "PostSketch",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      },
+      {
+       "name": "PinHoleSketch",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      },
+      {
+       "name": "ScrewHoleSketch",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      },
+      {
+       "name": "NutPocketSketch",
+       "dof": 0,
+       "geometry": 12,
+       "constraints": 36
+      }
+     ],
+     "params_sha": "2878c48df215009779ea2d0b65296aa7baf0102fccdd55433581cbb0494e7cdc",
+     "shape": true,
+     "volume": 271823.39511261246,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -84.0,
+      -84.00000000000006,
+      -114.30000000000004,
+      84.0,
+      88.00000000000003,
+      -71.09999999999998
+     ],
+     "com": [
+      -4.3821395600973335e-15,
+      -2.095204432327326e-14,
+      -107.04946913802338
+     ],
+     "bbox_min": [
+      -84.0,
+      -84.00000000000006,
+      -114.30000000000004
+     ],
+     "found": true,
+     "step": {
+      "volume": 271823.3951083998,
+      "com": [
+       5.0483964860957683e-11,
+       1.1898963589439411e-09,
+       -107.04946913808327
+      ],
+      "bbox_min": [
+       -84.0,
+       -84.00000000000006,
+       -114.30000000000004
+      ],
+      "found": true,
+      "xor": {
+       "common": 271823.3951083998,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796950064.2387328,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_spider_out.step",
+   "step_exists": true
+  }
+ }
+}

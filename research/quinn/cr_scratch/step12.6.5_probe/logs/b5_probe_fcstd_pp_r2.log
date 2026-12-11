@@ -1,0 +1,37 @@
+RUNNER_PART te_backcap_cup done (reused te_backcap_cup.json)
+RUNNER_PART te_backcap_plate done (reused te_backcap_plate.json)
+RUNNER_PART te_bushing done (reused te_bushing.json)
+RUNNER_PART te_carrier_out_top done (reused te_carrier_out_top.json)
+RUNNER_PART te_cross_pin done (reused te_cross_pin.json)
+RUNNER_PART te_dowel_barrel done (reused te_dowel_barrel.json)
+RUNNER_PART te_dowel_iris_flange done (reused te_dowel_iris_flange.json)
+RUNNER_PART te_dowel_ring_pin done (reused te_dowel_ring_pin.json)
+RUNNER_PART te_drill_flange done (reused te_drill_flange.json)
+RUNNER_PART te_fastener_heads done (reused te_fastener_heads.json)
+RUNNER_PART te_iris_bevel done (reused te_iris_bevel.json)
+RUNNER_PART te_iris_flange done (reused te_iris_flange.json)
+RUNNER_PART te_jaw_coupling done (reused te_jaw_coupling.json)
+RUNNER_PART te_motor_envelope done (reused te_motor_envelope.json)
+RUNNER_PART te_pinion_drill done (reused te_pinion_drill.json)
+RUNNER_PART te_pinion_iris done (reused te_pinion_iris.json)
+RUNNER_PART te_planet_in ok 528.0 s (no STEP)
+RUNNER_PART te_planet_out ok 740.1 s (no STEP)
+RUNNER_PART te_planet_pin_in ok 0.5 s
+RUNNER_PART te_planet_pin_out ok 0.4 s
+RUNNER_PART te_ptfe_washer ok 0.4 s
+RUNNER_PART te_race_ball ok 0.9 s
+RUNNER_PART te_retainer_in ok 0.4 s
+RUNNER_PART te_ring_in ok 333.2 s (no STEP)
+RUNNER_PART te_ring_out ok 337.3 s (no STEP)
+RUNNER_PART te_ring_spacer_lower ok 0.4 s
+RUNNER_PART te_ring_spacer_mid ok 0.4 s
+RUNNER_PART te_rod ok 0.4 s
+RUNNER_PART te_spider_in ok 0.6 s
+RUNNER_PART te_spider_out ok 1.1 s
+RUNNER_PART te_stub_shaft ok 1.3 s
+RUNNER_PART te_sun_bushing_upper ok 0.3 s
+RUNNER_PART te_sun_shaft FAIL 27.3 s (no STEP)
+
+RUNNER_PART te_support_box ok 25.2 s
+RUNNER_PART te_thrust_washer ok 0.6 s
+RUNNER_FAIL 1 part(s): te_sun_shaft; merged json written without sentinel (34 parts)

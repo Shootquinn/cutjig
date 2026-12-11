@@ -1,0 +1,208 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796955755.910453,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_iris_flange",
+ "parts": {
+  "te_iris_flange": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_iris_flange\\te_iris_flange.FCStd",
+   "exists": true,
+   "instances": {
+    "te_iris_flange": {
+     "type": "PartDesign::Body",
+     "n_features": 4,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Pocket",
+      "PartDesign::Pocket",
+      "PartDesign::Pocket"
+     ],
+     "tip": "dowel_hole",
+     "features": [
+      {
+       "name": "hex_pocket",
+       "type": "Pocket",
+       "sketch": "HexPocketSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        31.91
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -818.0616296339431,
+       "changed_volume": 818.0616301124919,
+       "along_min": 0.4999999999999858,
+       "along_max": 15.499999999999996
+      },
+      {
+       "name": "cross_pin_hole",
+       "type": "Pocket",
+       "sketch": "CrossPinHoleSketch",
+       "normal": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "origin": [
+        16.0,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        -1.0,
+        -0.0,
+        -0.0
+       ],
+       "effective_dir": [
+        -1.0,
+        -0.0,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -98.86118269176222,
+       "changed_volume": 98.70167999640886,
+       "along_min": 0.9999999999999929,
+       "along_max": 30.92481155659931
+      },
+      {
+       "name": "dowel_hole",
+       "type": "Pocket",
+       "sketch": "DowelHoleSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        31.91
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -603.185904428421,
+       "changed_volume": 603.1857894892403,
+       "along_min": -5.3290705182007514e-14,
+       "along_max": 8.000000000000053
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "disc_and_hub",
+       "axis_object": "DiscAndHubSketch",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "DiscAndHubSketch",
+       "dof": 0,
+       "geometry": 9,
+       "constraints": 27
+      },
+      {
+       "name": "HexPocketSketch",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      },
+      {
+       "name": "CrossPinHoleSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "DowelHoleSketch",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      }
+     ],
+     "params_sha": "8eb05ab3692daad1d43014ba381edc6fd709130334f2aa048f76332982b387d4",
+     "shape": true,
+     "volume": 400207.7250450482,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -126.0,
+      -126.0,
+      15.909999899999997,
+      126.0,
+      126.0,
+      31.91000000000003
+     ],
+     "com": [
+      7.417843723954221e-07,
+      -2.5481978317840203e-06,
+      27.834508200095748
+     ],
+     "bbox_min": [
+      -126.0,
+      -126.0,
+      15.909999899999997
+     ],
+     "found": true,
+     "step": {
+      "volume": 400207.8614377382,
+      "com": [
+       1.373797508816693e-07,
+       -4.697492586026635e-07,
+       27.834505811601197
+      ],
+      "bbox_min": [
+       -126.0,
+       -126.0,
+       15.909999899999997
+      ],
+      "found": true,
+      "xor": {
+       "common": 400207.8614377381,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796948917.0977006,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_iris_flange.step",
+   "step_exists": true
+  }
+ }
+}

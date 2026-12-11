@@ -1,0 +1,136 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796955603.947898,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_iris_bevel",
+ "parts": {
+  "te_iris_bevel": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_iris_bevel\\te_iris_bevel.FCStd",
+   "exists": true,
+   "instances": {
+    "te_iris_bevel": {
+     "type": "PartDesign::Body",
+     "n_features": 4,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Groove",
+      "PartDesign::Hole",
+      "PartDesign::Boolean"
+     ],
+     "tip": "teeth",
+     "features": [
+      {
+       "name": "dowel_hole",
+       "type": "Hole",
+       "sketch": "HoleSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        23.91
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -452.3893421170069,
+       "changed_volume": 452.38934211693044,
+       "along_min": -5.3290705182007514e-14,
+       "along_max": 6.000000000000053
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "blank_and_bore",
+       "axis_object": "BlankSketch",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "BlankSketch",
+       "dof": 0,
+       "geometry": 8,
+       "constraints": 24
+      },
+      {
+       "name": "RaceGrooveSketch",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      },
+      {
+       "name": "HoleSketch",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      }
+     ],
+     "params_sha": "6835484f2c1a4aa264df16320eb792efc82fd63dd9af2397afb80596834c18cf",
+     "shape": true,
+     "volume": 613042.9335050227,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -168.26787625492724,
+      -168.26787625492724,
+      15.909999899999944,
+      168.26787625492724,
+      168.26787625492722,
+      38.414219134226634
+     ],
+     "com": [
+      -2.326416055804942e-10,
+      -2.0750703734062525e-10,
+      24.08765156427981
+     ],
+     "bbox_min": [
+      -168.26787625492724,
+      -168.26787625492724,
+      15.909999899999944
+     ],
+     "found": true,
+     "step": {
+      "volume": 613042.9335032508,
+      "com": [
+       -3.1314778974358464e-10,
+       -3.065519725237514e-10,
+       24.087651564717834
+      ],
+      "bbox_min": [
+       -168.26787625491963,
+       -168.26787625491963,
+       15.909999899999937
+      ],
+      "found": true,
+      "xor": {
+       "common": 613042.9335032542,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796897503.7811172,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_iris_bevel.step",
+   "step_exists": true
+  }
+ }
+}

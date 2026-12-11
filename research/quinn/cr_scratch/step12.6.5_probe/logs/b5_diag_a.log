@@ -1,0 +1,18 @@
+DIAG_A spider_in faces [{'z': -26.2, 'nz': -1, 'r_min': 15.5, 'r_max': 96.0, 'area': 27063.25}, {'z': -19.2, 'nz': -1, 'r_min': 10.25, 'r_max': 15.0, 'area': 376.795}]
+DIAG_A sun_shaft faces [{'z': -27.2, 'nz': 1, 'r_min': 12.6, 'r_max': 31.5, 'area': 2618.486}, {'z': -27.2, 'nz': 1, 'r_min': 12.5, 'r_max': 12.6, 'area': 7.885}, {'z': -27.2, 'nz': 1, 'r_min': 12.4, 'r_max': 12.5, 'area': 7.823}, {'z': -19.2, 'nz': 1, 'r_min': 9.75, 'r_max': 11.9, 'area': 146.233}, {'z': -27.2, 'nz': 1, 'r_min': 9.2376, 'r_max': 9.75, 'area': 76.945}]
+DIAG_A facing: spider down face z -26.2 r 15.5..96.0 over sun up face z -27.2 r 12.6..31.5: axial gap 1.0000
+DIAG_A facing: spider down face z -19.2 r 10.25..15.0 over sun up face z -27.2 r 12.6..31.5: axial gap 8.0000
+DIAG_A facing: spider down face z -19.2 r 10.25..15.0 over sun up face z -27.2 r 12.5..12.6: axial gap 8.0000
+DIAG_A facing: spider down face z -19.2 r 10.25..15.0 over sun up face z -27.2 r 12.4..12.5: axial gap 8.0000
+DIAG_A facing: spider down face z -19.2 r 10.25..15.0 over sun up face z -19.2 r 9.75..11.9: axial gap 0.0000
+DIAG_A bboxes spider BoundBox (-96, -96, -26.2, 96, 96, -14.2) sun BoundBox (-62, -62, -104.8, 62, 62, -19.2); common None (0.1 s)
+DIAG_A_OK
+FreeCAD 1.1.4, Libs: 1.1.4R20260928 (Git shallow)
+(C) 2001-2026 FreeCAD contributors
+FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
+
+Importing project files......
+						(4 %)							(8 %)							(12 %)							(16 %)							(20 %)							(25 %)							(29 %)							(33 %)							(37 %)							(41 %)							(45 %)							(50 %)							(54 %)							(58 %)							(62 %)							(66 %)							(70 %)							(75 %)							(79 %)							(83 %)							(87 %)							(91 %)							(95 %)							(100 %)									Postprocessing......
+						(100 %)									Importing project files......
+						(2 %)							(4 %)							(6 %)							(8 %)							(10 %)							(12 %)							(14 %)							(16 %)							(18 %)							(20 %)							(22 %)							(25 %)							(27 %)							(29 %)							(31 %)							(33 %)							(35 %)							(37 %)							(39 %)							(41 %)							(43 %)							(45 %)							(47 %)							(50 %)							(52 %)							(54 %)							(56 %)							(58 %)							(60 %)							(62 %)							(64 %)							(66 %)							(68 %)							(70 %)							(72 %)							(75 %)							(77 %)							(79 %)							(81 %)							(83 %)							(85 %)							(87 %)							(89 %)							(91 %)							(93 %)							(95 %)							(97 %)							(100 %)									Postprocessing......
+						(100 %)									

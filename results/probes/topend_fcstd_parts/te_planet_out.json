@@ -1,0 +1,520 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796959242.5624428,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_planet_out",
+ "parts": {
+  "te_planet_out": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_planet_out\\te_planet_out.FCStd",
+   "exists": true,
+   "instances": {
+    "te_planet_out_030": {
+     "type": "PartDesign::Body",
+     "n_features": 4,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Boolean",
+      "PartDesign::Pocket",
+      "PartDesign::Groove"
+     ],
+     "tip": "bore_fit",
+     "features": [
+      {
+       "name": "bore",
+       "type": "Pocket",
+       "sketch": "BoreSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        51.96152422706632,
+        29.999999999999996,
+        -72.3
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -9110.618695394704,
+       "changed_volume": 9110.618695410407,
+       "along_min": -0.0,
+       "along_max": 29.00000000000003
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "hub",
+       "axis_object": "HubSketch",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "HubSketch",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "BoreSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "BoreFitSketch",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      }
+     ],
+     "params_sha": "093a286827217c3c8de9bf317556de89b7f1989a60e7238b336354562692afce",
+     "shape": true,
+     "volume": 103452.00969564603,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      10.801524127066317,
+      -11.16000010000001,
+      -101.30000000000001,
+      93.12152432706631,
+      71.1600001,
+      -72.2999999
+     ],
+     "com": [
+      51.96152392153649,
+      29.999999981360126,
+      -84.65710519528416
+     ],
+     "bbox_min": [
+      10.801524127066317,
+      -11.16000010000001,
+      -101.30000000000001
+     ],
+     "found": true,
+     "step": {
+      "found": true,
+      "method": "invariants",
+      "invariants": {
+       "volume": [
+        103452.00969564603,
+        103452.02099575294
+       ],
+       "area": [
+        21772.507737828775,
+        21772.507738753266
+       ],
+       "com_x": [
+        51.96152392153649,
+        51.96152391868785
+       ],
+       "com_y": [
+        29.999999981360126,
+        29.99999991765553
+       ],
+       "com_z": [
+        -84.65710519528416,
+        -84.65710471964884
+       ],
+       "xmin": [
+        10.798415447860336,
+        10.79841544786
+       ],
+       "ymin": [
+        -11.163108779205988,
+        -11.1631087792
+       ],
+       "zmin": [
+        -101.30000000000001,
+        -101.30000000000001
+       ],
+       "xmax": [
+        93.1246330062723,
+        93.124633006272
+       ],
+       "ymax": [
+        71.163108779206,
+        71.163108779206
+       ],
+       "zmax": [
+        -71.299999999997,
+        -71.29999999999
+       ],
+       "n_faces": [
+        2015,
+        2015
+       ],
+       "n_edges": [
+        4429,
+        4429
+       ]
+      },
+      "com": [
+       51.96152391868785,
+       29.99999991765553,
+       -84.65710471964884
+      ],
+      "bbox_min": [
+       10.79841544786,
+       -11.1631087792,
+       -101.30000000000001
+      ]
+     }
+    },
+    "te_planet_out_150": {
+     "type": "PartDesign::Body",
+     "n_features": 4,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Boolean",
+      "PartDesign::Pocket",
+      "PartDesign::Groove"
+     ],
+     "tip": "bore_fit001",
+     "features": [
+      {
+       "name": "bore001",
+       "type": "Pocket",
+       "sketch": "BoreSketch001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -51.96152422706632,
+        29.999999999999996,
+        -72.3
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -9110.618695394412,
+       "changed_volume": 9110.618695410407,
+       "along_min": -0.0,
+       "along_max": 29.00000000000003
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "hub001",
+       "axis_object": "HubSketch001",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "HubSketch001",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "BoreSketch001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "BoreFitSketch001",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      }
+     ],
+     "params_sha": "093a286827217c3c8de9bf317556de89b7f1989a60e7238b336354562692afce",
+     "shape": true,
+     "volume": 103452.00969564609,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -93.12152432706631,
+      -11.16000010000001,
+      -101.30000000000001,
+      -10.801524127066317,
+      71.1600001,
+      -72.2999999
+     ],
+     "com": [
+      -51.96152453259615,
+      29.999999981360126,
+      -84.65710519528396
+     ],
+     "bbox_min": [
+      -93.12152432706631,
+      -11.16000010000001,
+      -101.30000000000001
+     ],
+     "found": true,
+     "step": {
+      "found": true,
+      "method": "invariants",
+      "invariants": {
+       "volume": [
+        103452.00969564609,
+        103452.02099573467
+       ],
+       "area": [
+        21772.507737828775,
+        21772.50773875237
+       ],
+       "com_x": [
+        -51.96152453259615,
+        -51.96152453544109
+       ],
+       "com_y": [
+        29.999999981360126,
+        29.999999917655437
+       ],
+       "com_z": [
+        -84.65710519528396,
+        -84.6571047196496
+       ],
+       "xmin": [
+        -93.1246330062723,
+        -93.12463300627
+       ],
+       "ymin": [
+        -11.163108779205988,
+        -11.1631087792
+       ],
+       "zmin": [
+        -101.30000000000001,
+        -101.30000000000001
+       ],
+       "xmax": [
+        -10.798415447860336,
+        -10.79841544786
+       ],
+       "ymax": [
+        71.163108779206,
+        71.163108779206
+       ],
+       "zmax": [
+        -71.299999999997,
+        -71.29999999999
+       ],
+       "n_faces": [
+        2015,
+        2015
+       ],
+       "n_edges": [
+        4429,
+        4429
+       ]
+      },
+      "com": [
+       -51.96152453544109,
+       29.999999917655437,
+       -84.6571047196496
+      ],
+      "bbox_min": [
+       -93.12463300627,
+       -11.1631087792,
+       -101.30000000000001
+      ]
+     }
+    },
+    "te_planet_out_270": {
+     "type": "PartDesign::Body",
+     "n_features": 4,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Boolean",
+      "PartDesign::Pocket",
+      "PartDesign::Groove"
+     ],
+     "tip": "bore_fit002",
+     "features": [
+      {
+       "name": "bore002",
+       "type": "Pocket",
+       "sketch": "BoreSketch002",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        -1.1e-14,
+        -60.0,
+        -72.3
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -9110.618695394674,
+       "changed_volume": 9110.618695410407,
+       "along_min": -0.0,
+       "along_max": 29.00000000000003
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "hub002",
+       "axis_object": "HubSketch002",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "HubSketch002",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "BoreSketch002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "BoreFitSketch002",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      }
+     ],
+     "params_sha": "093a286827217c3c8de9bf317556de89b7f1989a60e7238b336354562692afce",
+     "shape": true,
+     "volume": 103452.00969564597,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -41.16000010000001,
+      -101.16000009999999,
+      -101.30000000000001,
+      41.16000009999999,
+      -18.839999899999988,
+      -72.2999999
+     ],
+     "com": [
+      -3.055298422526759e-07,
+      -60.000000018639874,
+      -84.65710519528423
+     ],
+     "bbox_min": [
+      -41.16000010000001,
+      -101.16000009999999,
+      -101.30000000000001
+     ],
+     "found": true,
+     "step": {
+      "found": true,
+      "method": "invariants",
+      "invariants": {
+       "volume": [
+        103452.00969564597,
+        103452.02099574143
+       ],
+       "area": [
+        21772.507737828775,
+        21772.507738751134
+       ],
+       "com_x": [
+        -3.055298422526759e-07,
+        -3.0837548740281705e-07
+       ],
+       "com_y": [
+        -60.000000018639874,
+        -60.000000082334154
+       ],
+       "com_z": [
+        -84.65710519528423,
+        -84.65710471965004
+       ],
+       "xmin": [
+        -41.163108779206,
+        -41.1631087792
+       ],
+       "ymin": [
+        -101.16310877920598,
+        -101.1631087792
+       ],
+       "zmin": [
+        -101.30000000000001,
+        -101.30000000000001
+       ],
+       "xmax": [
+        41.16310877920597,
+        41.163108779206
+       ],
+       "ymax": [
+        -18.836891220793994,
+        -18.83689122079
+       ],
+       "zmax": [
+        -71.299999999997,
+        -71.29999999999
+       ],
+       "n_faces": [
+        2015,
+        2015
+       ],
+       "n_edges": [
+        4429,
+        4429
+       ]
+      },
+      "com": [
+       -3.0837548740281705e-07,
+       -60.000000082334154,
+       -84.65710471965004
+      ],
+      "bbox_min": [
+       -41.1631087792,
+       -101.1631087792,
+       -101.30000000000001
+      ]
+     }
+    }
+   },
+   "mtime": 1796950148.7168646,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_planet_out.step",
+   "step_exists": true,
+   "step_skipped": true,
+   "step_parity": "invariants (amendment 12.6.5 B5-3b)"
+  }
+ }
+}

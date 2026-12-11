@@ -1647,11 +1647,47 @@ def te_b9(fp, recs):
     return ["TE-B9 " + x for pid, r in recs.items() for i in r.get("instances", []) for x in FP.fp5(pid, i["id"], i, fp) + FP.fp6(pid, i["id"], i, fp)]
 
 
+# Amendment 12.6.5 B5-3b (orchestrator ruling 2026-12-10): closed list. These gear parts take FP-9 from the boolean-free property
+# comparison of research/quinn/cr_scratch/step12.6.5_probe/step_parity_invariants.py (Sean's xor booleans on face-for-face coincident
+# helical solids ran past the 1 h per-part guard). Every other part keeps Sean's FP-9 xor. Additions only by a recorded ruling.
+STEP_INVARIANT_PARTS = ("te_planet_in", "te_planet_out", "te_ring_in", "te_ring_out", "te_sun_shaft")
+INV_REL = 1e-6
+INV_COUNTS = ("n_faces", "n_edges")
+INV_POS = ("com_x", "com_y", "com_z", "xmin", "ymin", "zmin", "xmax", "ymax", "zmax")
+
+
+def te_b10_fp9(pid, iid, fp):
+    """Sean's FP-9, or for a STEP_INVARIANT_PARTS part whose STEP record has method "invariants": volume and area within INV_REL relative,
+    positions within INV_REL of the bbox diagonal, face and edge counts equal, then Sean's centre-of-mass row (POS_TOL)."""
+    r = FP.inst(fp, pid, iid)
+    st = (r or {}).get("step") or {}
+    if pid not in STEP_INVARIANT_PARTS or st.get("method") != "invariants":
+        return FP.fp9(pid, iid, fp)
+    if not st.get("found"):
+        return [f"part {pid}/{iid}: FP-9 STEP instance MISSING (invariants)"]
+    iv = st["invariants"]
+    diag = math.dist([iv[k][0] for k in ("xmin", "ymin", "zmin")], [iv[k][0] for k in ("xmax", "ymax", "zmax")])
+    errs = []
+    for k, (a, b) in iv.items():
+        if k in INV_COUNTS:
+            bad, lim = a != b, 0
+        elif k in INV_POS:
+            bad, lim = abs(a - b) > INV_REL * diag, INV_REL * diag
+        else:
+            bad, lim = abs(a - b) > INV_REL * max(abs(a), abs(b)), INV_REL * max(abs(a), abs(b))
+        if bad:
+            errs.append(f"part {pid}/{iid}: FP-9 invariant {k} FCStd {a:.9g} vs STEP {b:.9g} (limit {lim:.3g})")
+    dc = max(abs(a - b) for a, b in zip(r["com"], st["com"]))
+    if dc > FP.POS_TOL:
+        errs.append(f"part {pid}/{iid}: FP-9 centre of mass off by {dc:.4g} mm (limit {FP.POS_TOL:g})")
+    return errs   # bbox minimum: compared inside the invariants (same BoundBox method both sides); Sean's bbox_min is optimalBoundingBox
+
+
 def te_b10(fp, recs):
     e = need_fp("TE-B10", fp, recs)
     if e:
         return e
-    return ["TE-B10 " + x for pid, r in recs.items() for i in r.get("instances", []) for x in FP.fp9(pid, i["id"], fp)]
+    return ["TE-B10 " + x for pid, r in recs.items() for i in r.get("instances", []) for x in te_b10_fp9(pid, i["id"], fp)]
 
 
 def f14_closed(src):
@@ -3125,3 +3161,27 @@ def test_ctrl_TE_B8_bore_fit_shaft_larger_than_bore_fails(tmp_path):
     assert not PT.declared_fits(shapes, q, C, path=path)[frozenset(("pin", "planet"))][0]["ok"]   # key at 0: the 0.15 gap fails
     it = {"pairs": 1, "over": [], "unresolved": [], "fits": [dict(big, a="b", b="s")]}
     fires(te_b8({"internal": it}, 2), "b | s declared fit gap")
+
+
+@inv(5)
+def test_ctrl_TE_B10_step_invariants_shift_and_tooth_fire():
+    """Amendment 12.6.5 B5-3b: boolean-free FP-9 for the parts on STEP_INVARIANT_PARTS. Real shapes from
+    research/quinn/cr_scratch/step12.6.5_probe/step_parity_invariants.py (STEP_INV_CONTROL=1, te_planet_in): identical copy passes,
+    0.1 shift fails, one tooth tip removed fails; a part off the closed list cannot take the invariant path."""
+    c = load_json(ROOT / "results" / "probes" / "topend_step_inv_controls.json", "STEP_INV_CONTROL_OK")
+    assert c is not None, "run step_parity_invariants.py with STEP_INV_CONTROL=1"
+    pid, iid = c["part"], c["instance"]
+    recs = {pid: {"instances": [{"id": iid}]}}
+
+    def fp(step):
+        r = {"found": True, "com": step["com"], "bbox_min": [v[0] for k, v in step["invariants"].items() if k in ("xmin", "ymin", "zmin")]}
+        r["com"] = [step["invariants"][k][0] for k in ("com_x", "com_y", "com_z")]
+        return {"sentinel": "STEP8_FCSTD_PROBE_OK", "parts": {pid: {"exists": True, "instances": {iid: dict(r, step=step)}}}}
+    assert pid in STEP_INVARIANT_PARTS
+    assert te_b10_fp9(pid, iid, fp(c["identical"])) == []
+    fires(te_b10_fp9(pid, iid, fp(c["shift_0_1"])), "FP-9 invariant com_x")
+    e = te_b10_fp9(pid, iid, fp(c["tooth_removed"]))
+    fires(e, "FP-9 invariant volume")
+    fires(e, "FP-9 invariant n_faces")
+    fires(te_b10_fp9("te_rod", iid, {"parts": {"te_rod": {"exists": True, "instances": {iid: dict(fp(c["identical"])["parts"][pid]["instances"][iid])}}}}),
+          "FP-9 no xor ratio")

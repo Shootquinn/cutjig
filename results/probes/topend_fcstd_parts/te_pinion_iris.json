@@ -1,0 +1,515 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1796955812.2328205,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_pinion_iris",
+ "parts": {
+  "te_pinion_iris": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_pinion_iris\\te_pinion_iris.FCStd",
+   "exists": true,
+   "instances": {
+    "te_pinion_iris_090": {
+     "type": "PartDesign::Body",
+     "n_features": 6,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Boolean",
+      "PartDesign::Groove",
+      "PartDesign::Groove"
+     ],
+     "tip": "D_flat_lead_in",
+     "features": [
+      {
+       "name": "torque_feature_D_bore_flat",
+       "type": "Pad",
+       "sketch": "DBoreFlatSketch",
+       "normal": [
+        2.220446049250313e-16,
+        1.0000000000000002,
+        2.220446049250313e-16
+       ],
+       "origin": [
+        3.136443416433278e-14,
+        141.2528540151756,
+        59.910000000000025
+       ],
+       "nominal_dir": [
+        2.220446049250313e-16,
+        1.0000000000000002,
+        2.220446049250313e-16
+       ],
+       "effective_dir": [
+        2.220446049250313e-16,
+        1.0000000000000002,
+        2.220446049250313e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 124.14005628967425,
+       "changed_volume": 124.14005628969463,
+       "along_min": 3.737843833661057e-16,
+       "along_max": 27.577145984824462
+      },
+      {
+       "name": "cross_pin_hole",
+       "type": "Pocket",
+       "sketch": "CrossPinSketch",
+       "normal": [
+        1.0000000000000002,
+        -7.85046229341888e-17,
+        3.3306690738754696e-16
+       ],
+       "origin": [
+        16.000000000000004,
+        7.888609052210118e-31,
+        59.910000000000004
+       ],
+       "nominal_dir": [
+        -1.0000000000000002,
+        7.85046229341888e-17,
+        -3.3306690738754696e-16
+       ],
+       "effective_dir": [
+        -1.0000000000000002,
+        7.85046229341888e-17,
+        -3.3306690738754696e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -127.6534995418333,
+       "changed_volume": 127.63975216250127,
+       "along_min": 1.0751884434008225,
+       "along_max": 30.92481155659945
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "blank_and_bore",
+       "axis_object": "BlankSketch",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "BlankSketch",
+       "dof": 0,
+       "geometry": 7,
+       "constraints": 21
+      },
+      {
+       "name": "DBoreFlatSketch",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "CrossPinSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "BoreLeadInSketch",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      },
+      {
+       "name": "FlatLeadInSketch",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      }
+     ],
+     "params_sha": "fd5ea00f4464e80ccec00ce0d9ecb546040df1ed163aa1b4c76945d01e50080d",
+     "shape": true,
+     "volume": 67166.50366572282,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -32.99635954172072,
+      137.72213354577855,
+      26.91364045827938,
+      32.99635954172058,
+      177.3300001,
+      92.90635954172068
+     ],
+     "com": [
+      0.00030543743705726997,
+      156.2730613964322,
+      59.919860955384344
+     ],
+     "bbox_min": [
+      -32.996359541720715,
+      137.72213354577852,
+      26.913640458279353
+     ],
+     "found": true,
+     "step": {
+      "volume": 67170.95095423723,
+      "com": [
+       -1.5615089919088697e-05,
+       156.27241175461137,
+       59.91985633303959
+      ],
+      "bbox_min": [
+       -32.99635954172107,
+       137.72213354577,
+       26.913640458278998
+      ],
+      "found": true,
+      "xor": {
+       "common": 67170.95095423724,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_pinion_iris_210": {
+     "type": "PartDesign::Body",
+     "n_features": 6,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Boolean",
+      "PartDesign::Groove",
+      "PartDesign::Groove"
+     ],
+     "tip": "D_flat_lead_in001",
+     "features": [
+      {
+       "name": "torque_feature_D_bore_flat001",
+       "type": "Pad",
+       "sketch": "DBoreFlatSketch001",
+       "normal": [
+        -0.8660254037844387,
+        -0.5000000000000003,
+        1.1102230246251565e-16
+       ],
+       "origin": [
+        -122.32855993419679,
+        -70.62642700758782,
+        59.91000000000001
+       ],
+       "nominal_dir": [
+        -0.8660254037844387,
+        -0.5000000000000003,
+        1.1102230246251565e-16
+       ],
+       "effective_dir": [
+        -0.8660254037844387,
+        -0.5000000000000003,
+        1.1102230246251565e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 124.1400562896888,
+       "changed_volume": 124.14005628969446,
+       "along_min": 1.1657341758564145e-14,
+       "along_max": 27.57714598482447
+      },
+      {
+       "name": "cross_pin_hole001",
+       "type": "Pocket",
+       "sketch": "CrossPinSketch001",
+       "normal": [
+        -0.5000000000000003,
+        0.8660254037844386,
+        1.1102230246251565e-16
+       ],
+       "origin": [
+        -8.000000000000007,
+        13.856406460551018,
+        59.91
+       ],
+       "nominal_dir": [
+        0.5000000000000003,
+        -0.8660254037844386,
+        -1.1102230246251565e-16
+       ],
+       "effective_dir": [
+        0.5000000000000003,
+        -0.8660254037844386,
+        -1.1102230246251565e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -127.65349954181875,
+       "changed_volume": 127.63975216442795,
+       "along_min": 1.0751884434007766,
+       "along_max": 30.924811556599423
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "blank_and_bore001",
+       "axis_object": "BlankSketch001",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "BlankSketch001",
+       "dof": 0,
+       "geometry": 7,
+       "constraints": 21
+      },
+      {
+       "name": "DBoreFlatSketch001",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "CrossPinSketch001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "BoreLeadInSketch001",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      },
+      {
+       "name": "FlatLeadInSketch001",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      }
+     ],
+     "params_sha": "fd5ea00f4464e80ccec00ce0d9ecb546040df1ed163aa1b4c76945d01e50080d",
+     "shape": true,
+     "volume": 67166.50366572283,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -161.26928528948466,
+      -112.15932232212266,
+      26.91364045827938,
+      -105.67870519244858,
+      -45.318753098840574,
+      92.90635954172068
+     ],
+     "com": [
+      -135.33659381519416,
+      -78.13626618163646,
+      59.91986095538438
+     ],
+     "bbox_min": [
+      -161.26928528948466,
+      -112.15932232212266,
+      26.91364045827938
+     ],
+     "found": true,
+     "step": {
+      "volume": 67170.95095453701,
+      "com": [
+       -135.33587068254164,
+       -78.13621940036403,
+       59.91985633304056
+      ],
+      "bbox_min": [
+       -161.26928528946678,
+       -112.15932232211928,
+       26.913640458278998
+      ],
+      "found": true,
+      "xor": {
+       "common": 67170.95095453701,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "te_pinion_iris_330": {
+     "type": "PartDesign::Body",
+     "n_features": 6,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Boolean",
+      "PartDesign::Groove",
+      "PartDesign::Groove"
+     ],
+     "tip": "D_flat_lead_in002",
+     "features": [
+      {
+       "name": "torque_feature_D_bore_flat002",
+       "type": "Pad",
+       "sketch": "DBoreFlatSketch002",
+       "normal": [
+        0.8660254037844385,
+        -0.5000000000000006,
+        1.3877787807814457e-17
+       ],
+       "origin": [
+        122.32855993419676,
+        -70.62642700758786,
+        59.91
+       ],
+       "nominal_dir": [
+        0.8660254037844385,
+        -0.5000000000000006,
+        1.3877787807814457e-17
+       ],
+       "effective_dir": [
+        0.8660254037844385,
+        -0.5000000000000006,
+        1.3877787807814457e-17
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 124.1400562896888,
+       "changed_volume": 124.14005628969423,
+       "along_min": 1.8721135752741702e-14,
+       "along_max": 27.577145984824487
+      },
+      {
+       "name": "cross_pin_hole002",
+       "type": "Pocket",
+       "sketch": "CrossPinSketch002",
+       "normal": [
+        -0.5000000000000007,
+        -0.8660254037844385,
+        0.0
+       ],
+       "origin": [
+        -8.000000000000005,
+        -13.856406460551018,
+        59.91
+       ],
+       "nominal_dir": [
+        0.5000000000000007,
+        0.8660254037844385,
+        -0.0
+       ],
+       "effective_dir": [
+        0.5000000000000007,
+        0.8660254037844385,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -127.65349954181875,
+       "changed_volume": 127.63975227940657,
+       "along_min": 1.0751884434008048,
+       "along_max": 30.924811556599437
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "blank_and_bore002",
+       "axis_object": "BlankSketch002",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "BlankSketch002",
+       "dof": 0,
+       "geometry": 7,
+       "constraints": 21
+      },
+      {
+       "name": "DBoreFlatSketch002",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "CrossPinSketch002",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "BoreLeadInSketch002",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      },
+      {
+       "name": "FlatLeadInSketch002",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      }
+     ],
+     "params_sha": "fd5ea00f4464e80ccec00ce0d9ecb546040df1ed163aa1b4c76945d01e50080d",
+     "shape": true,
+     "volume": 67166.50366572283,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      105.67870519244862,
+      -112.15932232212258,
+      26.91364045827931,
+      161.26928528948463,
+      -45.318753098840496,
+      92.9063595417206
+     ],
+     "com": [
+      135.3362883777572,
+      -78.136795214796,
+      59.91986095538438
+     ],
+     "bbox_min": [
+      105.67870519244859,
+      -112.15932232212252,
+      26.913640458279392
+     ],
+     "found": true,
+     "step": {
+      "volume": 67170.95095441531,
+      "com": [
+       135.3358862976961,
+       -78.13619235422259,
+       59.91985633303999
+      ],
+      "bbox_min": [
+       105.67870519244384,
+       -112.15932232211928,
+       26.913640458278998
+      ],
+      "found": true,
+      "xor": {
+       "common": 67170.95095441531,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1796949367.9563203,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_pinion_iris.step",
+   "step_exists": true
+  }
+ }
+}
