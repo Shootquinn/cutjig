@@ -260,6 +260,7 @@ The Manager reruns every 8.x check (step8 suite, release_check.py, ratings) and 
 | 8.6 close | 2026-12-09 | Gate passed by Sean at 93550ae: suite 468 / 468, lowest SF 2.049 (column foot), print 297.1 h of 300, swept least gap 10.0 mm; Design Notes 63 (f) to (k). |
 | 8.7 | 2026-12-09 | Shop release passed by Sean at 9f00b2c: release/ tables, release_check red then green, Software Engineer review FIX applied, descent arm as plate + bolted post (DN 63 (l)); suite 489 + 40 green. |
 | 8.75 open | 2026-12-09 | Manager open step8.75_manager_open.md; W1 six spawns; C-1 finder cause is a non-PATH D: install, not winget. |
+| 8.75 close | 2026-12-11 | Manager close step8.75_manager_close.md: NOT READY, five items open (plan source gate re-grade, outline validation sign-off, evidence refresh, F-16 and F-17 tests, post-fix re-checks); gate pending Sean. |
 | compaction | 2026-12-08 | Gameplan compacted and re-planned on Quinn's authority: rulings consolidated; one uncut 1200 rail per column; no qualification testing; welding minimised; printed share high; batches 7 and 8 answered; archive research/sean/archive/gameplan_2026-12-08.md; report step8_compaction_report.md. |
 
 ---
@@ -336,32 +337,46 @@ Rulings in force, one line each. Number in brackets is the archive Design Note. 
 
 ## Echo Site Registry
 
-Values on the 12.4 layout. Authority is params.yaml unless stated. z_S = z_A + 81.05.
+Values on the built 8.75 state (2026-12-11). Authority is params.yaml unless stated. z_S = z_A + 81.05. Rows marked RETIRED are kept one line so a reader meets the old figure and its replacement together.
 
 | Value | Authority | Status |
 |---|---|---|
-| Travel **625**, capture **500** | `guide.stroke`, `upper.park_stroke`, `core.length_capture`; ruling 5 | DECLARED (Quinn) |
-| Pose ring offsets: load **+125**, start **0**, capture_end **-500**, park **+125**, top_stop **+130** | research/quinn/sketch3d/out/solids_<pose>.json | MEASURED |
+| Travel **630.16** built (park to capture_end), **625** minimum (load to capture_end); capture **500**, room **505.00** | `guide.stroke`, `upper.park_stroke` 630.16 (DN 63 (h)); `core.length_capture` 500; `guide.capture_margin` 5 (DN 63 (o)); ruling 5 | DECLARED / DERIVED |
+| Pose ring offsets built: load **+125**, start **0**, capture_end **-500**, park **+130.16**, top_stop **+135.16** (Quinn's solids hold park +125, top_stop +130) | `step8col.POSE_DZ`; `step8lib.park_dz` = `upper.park_z` 953.00 - 947.84 = 5.16; `results/probes/step8_sweep.json` `dz_range` [-500, 135.16] | MEASURED |
 | Datum A **81.05** above the floor | `jig.datum_a_above_floor` | DERIVED |
-| Columns **R 290** at a **150**, b **30**, c **270** deg; tube 60 x 60 x 4; top z_S **2056.45** | `frame_upper.radius`, `jackscrew.angle`; ruling 3 | DECLARED |
-| Tie ring **r 200 to 326**, z_S 2056.45 to 2106.45 | `frame_upper.tie_plate_r_out`, `tie_plate_r_in`; ruling 3 | DECLARED; form open at 8.6.3 |
-| Jack screws **r 205**, Tr14x3, bar **831.56** | `jackscrew.pitch_radius`, `jackscrew.bar_length` | DECLARED / DERIVED |
-| Rails: **two uncut HGR15 1200** per column, face s **245 to 260**; **6** used (4 kit + 2 ordered 2026-12-08), 0 spare | ruling 4; `guide.kit_rail_length` | DECLARED (Quinn 2026-12-08) |
+| Columns **R 311** at a **150**, b **30**, c **270** deg; whole 30-6060 **1540**, top z_S **1621.05**; towers to z_S 1902.55 (tower total **299.0**, skirt **17.5**) | `frame_upper.radius`, `frame_upper.column_length`, `frame_upper.column_top_z` 1540 z_A, `tower.height_total`, `tower.skirt`; azimuths `step8col.COL` (no `jackscrew.angle` key); ruling 17; DN 63 (a), (n) | DECLARED / DERIVED |
+| RETIRED: columns R 290, 60 x 60 x 4 tube, top z_S 2056.45 | ruling 3 text; ruling 17 and DN 63 (a) replace them | RETIRED |
+| Tie ring **r 290 to 347**, 12 thick, **9** printed CF-PC arcs, z_S 1609.05 to 1621.05 | `frame_upper.tie_plate_r_in`, `tie_plate_r_out`, `tie_ring_thickness`, `tie_segments` | DECLARED / DERIVED |
+| RETIRED: tie ring r 200 to 326, z_S 2056.45 to 2106.45 | DN 63 (a), (i) | RETIRED |
+| Jack screws **r 205**, Tr14x3, bar **841.72**, anchor stack `anchor_z` **1037.94** | `jackscrew.pitch_radius`, `jackscrew.bar_length`, `jackscrew.anchor_z` (DN 63 (o)) | DECLARED / DERIVED |
+| Rails: **six** uncut HGR15 1200 (4 kit + 2 ordered 2026-12-08), two per column on the inboard face, s **266 to 281** at R 311; lift rail t -15, stabilizer rail t +15; lift rails z_A [589.5, 1789.5]; rail-end gap 10.00; 0 spare | ruling 4; `guide.rail_count`, `guide.rail_length`, `guide.lift_rail_t`, `guide.stab_rail_t`, `guide.lift_rail_z`, `tower.rail_overrun` 249.5 | DECLARED / DERIVED |
 | Blocks: **one HGH15CA** per carriage, **6** used, 2 spare | ruling 6; `guide.lift_block_count`, `guide.stab_block_count` | DECLARED |
-| Brackets: lift carriage about **300** below the drill ring; stabilizer carriage about **300** above the stabilizer ring; each <= **300** per axis | ruling 5; `printed.envelope_max` | DECLARED; sized at 8.6.1 |
-| Drill ring underside **840.5** above the tip, r <= **235** at the rails (built 230); lobes, links, pinions at **90 / 210 / 330** | `ring.position_above_tip`, `ring.r_max_at_rail`, `link.angle` | DECLARED |
-| Stabilizer **88.5** above the tip; link rods **r 150**, gap **742**, cut **791.5** | `stabilizer.position_above_tip`, `link.radius`, `link.length`, `link.cut_length` (8.6) | DECLARED / DERIVED |
-| Lift motor **17HS19-2004S1**, **0.59 N m**, face z_S **1087.99**, keep-out **95** | `liftmotor.*` | DECLARED |
-| Moving mass W **63.67 kg** (built rollup 62.07) | `w.moving_mass` | DERIVED |
-| N5 **1852.90 N**; stall up **402.61 N** per screw | `stop.rated_load`, `liftload.f_stall_up` | DERIVED |
-| Column foot moment **255.3 N m** | `icd.column_foot_moment` | DERIVED |
-| g_min **10**; sf_min **2.0** | `layout.g_min`, `rating.sf_min` | DECLARED / ASSUMED |
-| Star: C **559.96** (cut 560), A/B **377.68** (cut 378), 30 deg mitre, 30-6060 | `frame.members`; ruling 8 | DECLARED |
-| Plywood **914.4 x 914.4 x 19.05**, turned **15 deg**, 19 x M6 x 25 | `base.plywood`, `base.plywood_rot`, `base.plywood_bolts`; DOCX 4.1 | DECLARED |
-| Collet **L 96**, cone **10 deg** full length; thread major **172.86**; wingnut span **230**; stand r **100** | `collet.length`, `cone.alpha`, DN 60 | DECLARED / DERIVED |
-| Coaxiality allocations **[0.27, 0.25, 0.283, 0.15]**, sum **0.953** of 1.0 | `icd.coaxiality_chain` | DERIVED (allocations; no verification step) |
-| Drill **35.16 kg** steel PSRU / **26.51 kg** CF-PC; bevel 96 T, module 3.5, OD **337.15** | research/quinn/step12.1_feasibility.md | DECLARED (Quinn) |
-| Hook height >= **3316.86** z_S | `install.hook_height_min` | DERIVED |
+| Brackets: ring offset **55.7** (DERIVED), stabilizer stand offset **200** (ASSUMED), bottom bracket **230.7** high; each <= **300** per axis | `guide.ring_bracket_offset`, `guide.stab_stand_offset`, `bottom_bracket.stand_height`, `printed.envelope_max` | DERIVED / ASSUMED |
+| RETIRED: carriages "about 300" from the rings | ruling 5 is the layout figure; the built offsets above govern | RETIRED |
+| Drill ring: underside **840.5** above the tip, annular plate OD 460 x 12 with lobes to r 262 (bbox 493.8 x 492.0), r <= **235** at the rails; lobes and links at **90 / 210 / 330** | `ring.position_above_tip`, `ring.r_max_at_rail`, `link.angle`; `parts_cache/step8/drill_ring.json` | DECLARED / MEASURED |
+| Stabilizer ring OD 330 x 20 (bbox 330 x 330 x 20), **88.5** above the tip (layout figure; no params key) | `parts_cache/step8/stabilizer_ring.json`; Quinn's 12.4 layout | MEASURED / DECLARED |
+| Ring links: two 3/4 in Sch 40 PVC pipes per position at **r 150**, gap **742**, pipe cut **722.0** | `link.radius`, `link.length`, `link.pipe_cut_length`; DN 63 (d), (f) | DECLARED / DERIVED |
+| RETIRED: link rods, cut 791.5 | `link.cut_length` remains as a record; DN 63 (d) replaces the rods | RETIRED |
+| Lift motor **17HS19-2004S1**, holding **0.59 N m** (pull-out 0.42 at 150 rpm), rear keep-out **95**; motor bbox z_S 1034.99 to 1106.99 | `liftmotor.holding_torque`, `liftmotor.pullout_150rpm`, `liftmotor.rear_keepout`; `parts_cache/step8/liftmotor.json` | DECLARED / MEASURED |
+| Moving mass W **63.668 kg** (the PVC links add 1.64 kg and Quinn's top end about 11.10 kg, neither re-rolled) | `w.moving_mass` | DERIVED |
+| N5 **1832.41 N**; stall up **402.61 N** per screw | `stop.rated_load`, `liftload.f_stall_up` | DERIVED |
+| RETIRED: N5 1852.90 N | retired F_stall 409.44 at T 0.6; DN 63 (n) S-5 | RETIRED |
+| Column foot moment **282.5 N m**; descent cleat moment 263.76 N m | `icd.column_foot_moment`, `descent.cleat_moment` | DERIVED |
+| RETIRED: foot moment 255.3 N m (285.7 in DN 63 (f)) | R 311 and N5 1832.41 re-roll | RETIRED |
+| g_min **10**; sf_min **2.0**; named exceptions: bracket and jack-screw gaps (DN 63 (n) S-1, S-2), capture lift motor SF 1.183 (DN 62 (d)), stand tipping SF 1.88 (DN 63 (w)) | `layout.g_min`, `rating.sf_min`; `results/step8_ratings.json` | DECLARED / ASSUMED |
+| Base: T frame of whole 30-6060, crossbar **952** through columns a and b, stem **644** to column c; stand bolts **4** inner | `base.t_crossbar`, `base.t_stem`, `frame.members`, `base.stand_node_bolts`; DN 63 (c), (v) | DECLARED |
+| RETIRED: star C 559.96 and A/B 377.68, 30 deg mitre, node wedges, foot gussets | ruling 17 and DN 63 (c) | RETIRED |
+| Plywood **914.4 x 914.4 x 19.05**, not turned (`base.plywood_rot` 0.0), **42** x M6 x 25 | `base.plywood`, `base.plywood_rot`, `base.plywood_bolts` | DECLARED |
+| RETIRED: plywood turned 15 deg, 19 bolts | ruling 8 text and DOCX 4.1 older than params | RETIRED |
+| Collet **L 112** (seven sizes), cone **10 deg** full length, top wall floor **2.0**; thread major **178.4976**; wingnut span **230**; stand envelope **r 103** | `collet.length`, `collet.cone_length`, `cone.alpha`, `collet.top_wall_floor`, `thread.major`, `wingnut.span`, `stand.envelope_r`; DN 63 (b), (m), (p) | DECLARED / DERIVED |
+| RETIRED: collet L 96, thread major 172.86 | DN 63 (b) | RETIRED |
+| Coaxiality allocations **[0.27, 0.25, 0.283, 0.022]**, sum **0.825** of 1.0 | `icd.coaxiality_chain` | DERIVED (allocations; no verification step) |
+| Park **953.00** z_A (equals the class 2 start), start z_A [822.84, 953] | `upper.park_z`, `stop.start_z` (DN 63 (h)) | DECLARED |
+| Print plan **296.9 h** of 300 (margin 3.1); hands **114.17 h**, finish day 23, printer day 15 | `results/step8_print_time.json` `total_machine_h`; `release/basement_hours.md` Totals | DERIVED |
+| Assembly: **271** links in `output/step8/jig_assembly.FCStd`, 34 part FCStds in `parts_cache/step8/` | `results/step8_assembly_ledger.json`; `results/probes/step8_fcstd.json` | MEASURED |
+| Drill **35.16 kg** steel PSRU / **26.51 kg** CF-PC; bevel 96 T, module 3.5, OD **337.15** (Quinn's 12.6 `te_` block governs the top end) | research/quinn/step12.1_feasibility.md | DECLARED (Quinn) |
+| Hook height >= **3154.96** z_S | `install.hook_height_min` | DERIVED |
+| RETIRED: hook height 3316.86 | DN 47 add. (e) value; params carries 3154.96 | RETIRED |
 
 ---
 
