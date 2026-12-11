@@ -1,5 +1,5 @@
 {
- "doc": "Declared fits for probe_topend internal_sweep (amendment 12.6.4 P4g). Pairs listed here are checked by diameter (cyl: coaxial cylinder faces, gap = bore r - shaft r) or seat face (face: upper part's down face minus lower part's up face at z_key) against want within 0.005; no boolean runs on them. Method after results/topend/c3_fits.json (lane C3 pair()). clip: lane C3 method, both shapes clipped to their grown bbox intersection (grow max(3, want + 2)); least distance and common in the guarded worker; ok when common <= 0.01 and |least - want| <= tol; a timeout leaves the fit unresolved (not ok). mesh_c3: PSRU mesh pair taken from lane C3's clipped mesh check (results/topend/c3_fits.json meshes): ok when common <= 0.01, least > 1e-6 and the source file is not older than either part's FCStd; no probe boolean.",
+ "doc": "Declared fits for probe_topend internal_sweep (amendment 12.6.4 P4g). Pairs listed here are checked by diameter (cyl: coaxial cylinder faces, gap = bore r - shaft r) or seat face (face: upper part's down face minus lower part's up face at z_key) against want within 0.005; no boolean runs on them. Method after results/topend/c3_fits.json (lane C3 pair()). clip: lane C3 method, both shapes clipped to their grown bbox intersection (grow max(3, want + 2)); least distance and common in the guarded worker; ok when common <= 0.01 and |least - want| <= tol; a timeout leaves the fit unresolved (not ok). mesh_c3: PSRU mesh pair taken from lane C3's clipped mesh check (results/topend/c3_fits.json meshes): ok when common <= 0.01, least > 1e-6 and the source file is not older than either part's FCStd; no probe boolean. bore (12.6.5): a shaft through a bore it does not touch; bore diameter from the params expression bore_d, shaft radius bounded by its bbox corner about axis_xy (default 0, 0); ok when bore r - shaft r > tol; no boolean. want_key (12.6.5): the stated gap is the params value times want_scale, read at probe time; want shows the merge 8 value.",
  "tol": 0.005,
  "fits": [
   {
@@ -86,8 +86,10 @@
    "kind": "clip",
    "a": "te_planet_out_030",
    "b": "te_planet_pin_out_a",
-   "want": 0.0,
-   "note": "output planet bore D20 on the D20 pin (lane C3 fit, results/topend/c3_fits.json)"
+   "want": 0.15,
+   "note": "output planet bore D20.3 on the D20 pin, radial 0.15 = te_psru.planet_bore_clear / 2 (merge 8) (lane C3 fit, results/topend/c3_fits.json)",
+   "want_key": "te_psru.planet_bore_clear",
+   "want_scale": 0.5
   },
   {
    "kind": "clip",
@@ -114,8 +116,10 @@
    "kind": "clip",
    "a": "te_planet_out_150",
    "b": "te_planet_pin_out_b",
-   "want": 0.0,
-   "note": "output planet bore D20 on the D20 pin (lane C3 fit, results/topend/c3_fits.json)"
+   "want": 0.15,
+   "note": "output planet bore D20.3 on the D20 pin, radial 0.15 = te_psru.planet_bore_clear / 2 (merge 8) (lane C3 fit, results/topend/c3_fits.json)",
+   "want_key": "te_psru.planet_bore_clear",
+   "want_scale": 0.5
   },
   {
    "kind": "clip",
@@ -142,8 +146,10 @@
    "kind": "clip",
    "a": "te_planet_out_270",
    "b": "te_planet_pin_out_c",
-   "want": 0.0,
-   "note": "output planet bore D20 on the D20 pin (lane C3 fit, results/topend/c3_fits.json)"
+   "want": 0.15,
+   "note": "output planet bore D20.3 on the D20 pin, radial 0.15 = te_psru.planet_bore_clear / 2 (merge 8) (lane C3 fit, results/topend/c3_fits.json)",
+   "want_key": "te_psru.planet_bore_clear",
+   "want_scale": 0.5
   },
   {
    "kind": "clip",
@@ -170,8 +176,10 @@
    "kind": "clip",
    "a": "te_planet_in_018",
    "b": "te_planet_pin_in_e",
-   "want": 0.0,
-   "note": "input planet bore D16 on the D16 pin (lane C3 fit, results/topend/c3_fits.json)"
+   "want": 0.15,
+   "note": "input planet bore D16.3 on the D16 pin, radial 0.15 = te_psru.planet_bore_clear / 2 (merge 8) (lane C3 fit, results/topend/c3_fits.json)",
+   "want_key": "te_psru.planet_bore_clear",
+   "want_scale": 0.5
   },
   {
    "kind": "clip",
@@ -198,8 +206,10 @@
    "kind": "clip",
    "a": "te_planet_in_090",
    "b": "te_planet_pin_in_a",
-   "want": 0.0,
-   "note": "input planet bore D16 on the D16 pin (lane C3 fit, results/topend/c3_fits.json)"
+   "want": 0.15,
+   "note": "input planet bore D16.3 on the D16 pin, radial 0.15 = te_psru.planet_bore_clear / 2 (merge 8) (lane C3 fit, results/topend/c3_fits.json)",
+   "want_key": "te_psru.planet_bore_clear",
+   "want_scale": 0.5
   },
   {
    "kind": "clip",
@@ -226,8 +236,10 @@
    "kind": "clip",
    "a": "te_planet_in_162",
    "b": "te_planet_pin_in_b",
-   "want": 0.0,
-   "note": "input planet bore D16 on the D16 pin (lane C3 fit, results/topend/c3_fits.json)"
+   "want": 0.15,
+   "note": "input planet bore D16.3 on the D16 pin, radial 0.15 = te_psru.planet_bore_clear / 2 (merge 8) (lane C3 fit, results/topend/c3_fits.json)",
+   "want_key": "te_psru.planet_bore_clear",
+   "want_scale": 0.5
   },
   {
    "kind": "clip",
@@ -254,8 +266,10 @@
    "kind": "clip",
    "a": "te_planet_in_234",
    "b": "te_planet_pin_in_c",
-   "want": 0.0,
-   "note": "input planet bore D16 on the D16 pin (lane C3 fit, results/topend/c3_fits.json)"
+   "want": 0.15,
+   "note": "input planet bore D16.3 on the D16 pin, radial 0.15 = te_psru.planet_bore_clear / 2 (merge 8) (lane C3 fit, results/topend/c3_fits.json)",
+   "want_key": "te_psru.planet_bore_clear",
+   "want_scale": 0.5
   },
   {
    "kind": "clip",
@@ -282,8 +296,10 @@
    "kind": "clip",
    "a": "te_planet_in_306",
    "b": "te_planet_pin_in_d",
-   "want": 0.0,
-   "note": "input planet bore D16 on the D16 pin (lane C3 fit, results/topend/c3_fits.json)"
+   "want": 0.15,
+   "note": "input planet bore D16.3 on the D16 pin, radial 0.15 = te_psru.planet_bore_clear / 2 (merge 8) (lane C3 fit, results/topend/c3_fits.json)",
+   "want_key": "te_psru.planet_bore_clear",
+   "want_scale": 0.5
   },
   {
    "kind": "clip",
@@ -401,8 +417,10 @@
    "kind": "clip",
    "a": "te_sun_shaft",
    "b": "te_sun_bushing_upper",
-   "want": 0.0,
-   "note": "journal D25 in the bushing (lane C3 fit, results/topend/c3_fits.json)"
+   "want": 0.1,
+   "note": "journal D24.8 in the D25 bushing, radial 0.10 = te_sun.journal_clear / 2 (merge 8; lane C3 fit, results/topend/c3_fits.json)",
+   "want_key": "te_sun.journal_clear",
+   "want_scale": 0.5
   },
   {
    "kind": "clip",
@@ -648,6 +666,34 @@
    "b": "te_ring_in",
    "source": "results/topend/c3_fits.json meshes",
    "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
+  },
+  {
+   "kind": "bore",
+   "shaft": "te_sun_shaft",
+   "bore": "te_backcap_cup",
+   "bore_d": "2 * te_backcap.upper_wall_r[0]",
+   "note": "sun shaft inside the cup D206 upper bore (te_backcap.upper_wall_r[0]); aft wall z_F -12 above the journal top -19.2, floor bore below the shaft; shaft bbox corner radius about the top-end axis (upper bound of every sun shaft radius) against the bore by params; clear when gap > tol (ruling 12.6.5 Phase A)"
+  },
+  {
+   "kind": "bore",
+   "shaft": "te_sun_shaft",
+   "bore": "te_ring_in",
+   "bore_d": "te_psru.m_t * te_psru.z_ring_in - 2 * te_psru.m_n * (1 - te_psru.x)",
+   "note": "sun shaft through the input ring internal tip circle m_t z - 2 m_n (1 - x) = 196.28; shaft bbox corner radius about the top-end axis (upper bound of every sun shaft radius) against the bore by params; clear when gap > tol (ruling 12.6.5 Phase A)"
+  },
+  {
+   "kind": "bore",
+   "shaft": "te_sun_shaft",
+   "bore": "te_ring_out",
+   "bore_d": "te_psru.m_t * te_psru.z_ring_out - 2 * te_psru.m_n * (1 - te_psru.x)",
+   "note": "sun shaft through the output ring internal tip circle m_t z - 2 m_n (1 - x) = 196.28; shaft bbox corner radius about the top-end axis (upper bound of every sun shaft radius) against the bore by params; clear when gap > tol (ruling 12.6.5 Phase A)"
+  },
+  {
+   "kind": "bore",
+   "shaft": "te_sun_shaft",
+   "bore": "te_ring_spacer_mid",
+   "bore_d": "2 * te_backcap.spacer_r[0]",
+   "note": "sun waist D52 through the mid spacer D206 bore (te_backcap.spacer_r[0]); shaft bbox corner radius about the top-end axis (upper bound of every sun shaft radius) against the bore by params; clear when gap > tol (ruling 12.6.5 Phase A)"
   }
  ]
 }

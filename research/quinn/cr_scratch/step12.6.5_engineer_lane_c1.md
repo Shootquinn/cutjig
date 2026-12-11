@@ -56,3 +56,17 @@ LR2 F1, F7, F8 and 12.6.4 row C1-1 unchanged. No stress arithmetic (DN 32 (d)). 
 | freecadcmd research/quinn/cr_scratch/step12.6.4_c1/check_c1.py (counts, mates, renders c1_*.png) | | 1 | < 1 | C1_RENDER_OK |
 
 Total about 4 min, under 1 GB, after params merge 8. Each script stops on a missing key, so a merge without the C1 keys shows as STEP8_PD_FAIL with the key named. The first failure point to watch is the flat-roof sketch solve (Tangent plus Vertical); the reference-solid xor check in `PartBuild.save` catches a wrong outline. Renders refresh in the same job (the chamfers and roof forms change the picture of the cup and plate only slightly; the Wave 2 section views stay in 12.6.7).
+
+## 5. Queue run (stage B3 slot 2, 2026-12-10; merge 8 in params.yaml)
+
+Serial, one freecadcmd at a time, `STEP8_PD_REBUILD=1` on the four builds. Log `step12.6.5_c1_logs/queue.txt` and one log per job. Peak is the freecadcmd working set sampled each second (MEASURED).
+
+| Job | Exit | Wall s | Peak GB | Sentinels | Volume mm3 (12.6.4) |
+|---|---|---|---|---|---|
+| pd_te_backcap_cup | 0 | 8 | 0.13 | STEP8_PD_OK (49 keys, 6.0 s), TE_B2_RECORD_OK | 1298858.175 (1299665.177) |
+| pd_te_backcap_plate | 0 | 3 | 0.10 | STEP8_PD_OK (48 keys), TE_B2_RECORD_OK | 239007.150 (239495.352) |
+| pd_te_ring_spacer_lower | 0 | 1 | 0.03 | STEP8_PD_OK (47 keys), TE_B2_RECORD_OK | 131924.743 (132092.033) |
+| pd_te_ring_spacer_mid | 0 | 2 | 0.03 | STEP8_PD_OK (47 keys), TE_B2_RECORD_OK | 75246.956 (75414.246) |
+| check_c1.py | 0 | 11 | 0.24 | C1_RENDER_OK 4 PNG | |
+
+Each Body equals its OCCT reference (xor ≤ 1e-5, PartBuild.save), so the flat-roof sketches solved to the intended outline. Lane check (MEASURED): all four valid, 1 solid; cup 3 bores, 12 bolt-hole axes on r 110.5 spanning z_F -34.6 to -0.5 below the countersink, 12 pocket roofs and 12 floors, 12 radial D4 holes (6 ring pin, 6 barrel); plate 3 bores, 6 radial D4 holes. 67 pairs (mine and built neighbours): largest common 0.000 mm3; contacts 0.000 cup/plate, cup/spacers, plate/lower spacer, dowels in cup and plate, flange nuts on the pocket roofs, bottom PTFE on the plate top; aft PTFE 0.200 to the aft wall. z mates 0.000 against the held ring bands; plate and spacer OD r 110.000. Round parts 236 and 220, within 360. Renders `output/topend/renders/c1_*.png` refreshed after the FCStds.

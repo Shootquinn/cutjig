@@ -55,11 +55,24 @@ def roof_pts(R, zc):
     return [(0.0, zc - c), (c, zc - c), (R, zc - b), (R, zc + b), (c, zc + c), (0.0, zc + c)]
 
 
-def csk(pb, f, dia, lead):
-    """Lead-in countersink on a Hole: cut diameter dia + 2 x lead[0] at the sketch plane, included angle lead[1] (12.6.5)."""
+def csk_hole(pb, body, sk, dia, label, lead, depth=None):
+    """PartDesign::Hole with a lead-in countersink (12.6.5): cut diameter dia + 2 x lead[0] at the sketch plane, included angle lead[1].
+    Same settings as step8pd.PartBuild.hole, with the countersink set before the first recompute and check (a lead-in Hole inside an existing bore
+    removes material only through its countersink)."""
+    f = body.newObject("PartDesign::Hole", label)
+    f.Profile = sk
+    f.Threaded = False
+    f.Reversed = False
+    f.Diameter = dia
+    f.DrillPoint = "Flat"
+    if depth is None:
+        f.DepthType = "ThroughAll"
+    else:
+        f.DepthType, f.Depth = "Dimension", depth
     f.HoleCutType = "Countersink"
     f.HoleCutDiameter = dia + 2.0 * lead[0]
     f.HoleCutCountersinkAngle = lead[1]
+    f.Refine = True
     return pb._done(f)
 
 
@@ -193,12 +206,12 @@ def build_body(pb, d, iid, lobe):
     sk = pb.sketch(b, "BoreCentres", "YZ", pd.off(0, 0, d["tube_r"][1]))
     pb.circle(sk, 0.0, zs["drill"], d["bush_od"], "bore_drill")
     pb.circle(sk, 0.0, zs["iris"], d["bush_od"], "bore_iris")
-    C.lab(csk(pb, pb.hole(b, sk, d["bush_od"], "TubeBores"), d["bush_od"], d["lead_in"]), "Tube bores")
+    C.lab(csk_hole(pb, b, sk, d["bush_od"], "TubeBores", d["lead_in"]), "Tube bores")
 
     sk = pb.sketch(b, "LeadInCentres", "YZ", pd.off(0, 0, d["tube_r"][0], flip=True))      # flipped: normal -r, the hole cuts toward +r
     pb.circle(sk, 0.0, zs["drill"], d["bush_od"], "lead_drill")                                # flip reverses sketch x; t = 0 is unchanged
     pb.circle(sk, 0.0, zs["iris"], d["bush_od"], "lead_iris")
-    C.lab(csk(pb, pb.hole(b, sk, d["bush_od"], "BoreLeadIns", depth=2 * d["lead_in"][0]), d["bush_od"], d["lead_in"]), "Bore lead-ins")
+    C.lab(csk_hole(pb, b, sk, d["bush_od"], "BoreLeadIns", d["lead_in"], depth=2 * d["lead_in"][0]), "Bore lead-ins")
 
     sk = pb.sketch(b, "BoreRoofOutlines", "YZ", pd.off(0, 0, d["tube_r"][1] + 1.0))
     for s in ("drill", "iris"):
@@ -211,7 +224,7 @@ def build_body(pb, d, iid, lobe):
         pdep = d["mw_t"] + d["hole_overrun"]
         sk = pb.sketch(b, f"Pilot{mk.upper()}Centre", "YZ", pd.off(0, 0, d["mf_r"]))
         pb.circle(sk, 0.0, zs[s], m["pilot"][0], "pilot_" + mk)
-        C.lab(csk(pb, pb.hole(b, sk, m["pilot"][0], "PilotBore", depth=pdep), m["pilot"][0], d["lead_in"]), f"Pilot bore {mk}")
+        C.lab(csk_hole(pb, b, sk, m["pilot"][0], "PilotBore", d["lead_in"], depth=pdep), f"Pilot bore {mk}")
         sk = pb.sketch(b, f"Bolts{mk.upper()}Centres", "YZ", pd.off(0, 0, d["mf_r"]))
         for k, (t, z) in enumerate(bolt_pts(m["bolt_sq"], zs[s])):
             pb.circle(sk, t, z, hd, f"{mk}_bolt{k}")

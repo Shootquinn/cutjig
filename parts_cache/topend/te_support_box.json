@@ -16,25 +16,28 @@
   "Bushing tubes",
   "Stub ribs",
   "Tube bores",
+  "Bore lead-ins",
+  "Bore roofs",
   "Pilot bore n23",
   "N23 bolt pattern",
   "N23 nut pockets",
   "Pilot bore n17",
   "N17 bolt pattern",
+  "Pilot roofs",
   "Coupling windows",
   "Bolt holes",
   "Nut pockets"
  ],
- "mass_kg": 1.4097,
+ "mass_kg": 1.4082,
  "mass_basis": "volume x 1.27 g/cm3 (ASSUMED)",
- "volume_mm3": 1109898.327,
+ "volume_mm3": 1108735.803,
  "step": "output/topend/te_support_box.step",
  "instances": [
   {
    "id": "te_support_box_90",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 369966.109,
+   "volume_mm3": 369578.601,
    "bbox": [
     -36.0,
     178.83,
@@ -43,14 +46,14 @@
     262.0,
     84.06
    ],
-   "mass_kg": 0.4699,
+   "mass_kg": 0.4694,
    "lobe_deg": 90.0
   },
   {
    "id": "te_support_box_210",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 369966.109,
+   "volume_mm3": 369578.601,
    "bbox": [
     -244.899,
     -162.177,
@@ -59,14 +62,14 @@
     -58.238,
     84.06
    ],
-   "mass_kg": 0.4699,
+   "mass_kg": 0.4694,
    "lobe_deg": 210.0
   },
   {
    "id": "te_support_box_330",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 369966.109,
+   "volume_mm3": 369578.601,
    "bbox": [
     136.871,
     -162.177,
@@ -75,7 +78,7 @@
     -58.238,
     84.06
    ],
-   "mass_kg": 0.4699,
+   "mass_kg": 0.4694,
    "lobe_deg": 330.0
   }
  ],
@@ -83,6 +86,6 @@
  "mounts_on": [
   "drill_ring"
  ],
- "print_orientation": "on a side wall (te_box.print_orientation): build Z = tangential t; layers are r-z planes",
+ "print_orientation": "on the t = -36 side wall (te_box.print_orientation, te_box.print_bed_face): build Z = +t; layers are r-z planes; bore and pilot roofs toward +t",
  "note": "lobe frame x = r, y = t; Body.Placement = lobe azimuth; tubes on the stub axes z_F apex_z_drill / apex_z_iris"
 }

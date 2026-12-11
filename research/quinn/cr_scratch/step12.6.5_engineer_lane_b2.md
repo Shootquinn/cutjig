@@ -26,3 +26,11 @@ None new. The lead-in cones and edge chamfer remove material at the pocket ends 
 | check_b2.py internal sweep + render b2_te_iris_flange | B2_PARTS=te_iris_flange | 2 | < 2 |
 | te_export_step.py, 26 non-gear parts, one call each | TE_EXPORT_PART=<part> | 1 each, ~26 total | < 2 |
 | te_export_step.py, 9 gear parts (records with teeth) one at a time, te_sun_shaft last | TE_EXPORT_PART=<gear> | ASSUMED 2 to 5 each: read and STEP write, no booleans | ASSUMED < 5 |
+
+## Stage B3 queue run (slot 1, params bdb509e)
+| job | sentinel | wall | peak |
+|---|---|---|---|
+| pd_te_iris_flange.py, STEP8_PD_REBUILD=1 | STEP8_PD_OK, TE_B2_RECORD_OK; 400207.725 mm3 (was 400412.98, -205.3), 0.5083 kg, 14 params keys | 2 s | 0.03 GB (sampled 2 s) |
+| check_heads_cache.py, te_iris_flange vs 291 cache instances | B2_HEADS_CHECK: 39 bbox-near pairs, 0 over 0.01 mm3 | 20 s | 0.63 GB |
+| check_b2.py render b2_te_iris_flange.png | B2_RENDER_OK | 2 s | 0.02 GB |
+Logs: research/quinn/cr_scratch/step12.6.4_b2/logs/*_1265.log, exits.txt. te_export_step.py not run (stage B4).

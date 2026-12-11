@@ -22,6 +22,7 @@ Key contract (names the checks read; 12.6.2 may add keys; a rename is a plan ame
             journal_top_d, suns_integral, seat_* ;  te_rod: af, length ;  te_fast: box_bolt_d, box_bolt_head_h ;  te_join: ring_underside_zF, min_gap_moving
 Sean machinery by import: FP-1 to FP-12 (tests/test_step8_fcstd_parity.py), F-09, F-11, F-12, F-14, expected_poses, pos_mm, rot_deg (tests/test_step8_assembly_fcstd.py),
 read_tables (release/release_check.py); G_MIN and named_exception from tests/probes/probe_step8_sweep.py through its AST (that module runs its sweep at import)."""
+import ast
 import copy
 import hashlib
 import importlib
@@ -1653,12 +1654,40 @@ def te_b10(fp, recs):
     return ["TE-B10 " + x for pid, r in recs.items() for i in r.get("instances", []) for x in FP.fp9(pid, i["id"], fp)]
 
 
+def f14_closed(src):
+    """Sean's F-14 (tests/test_step8_assembly_fcstd.py f14) with the document-creating set closed over the module's functions: a function
+    that calls newDocument, or calls such a function at any depth, creates a document (amendment 12.6.5 A; te_assemble.py main ->
+    build_topend -> new_doc -> App.newDocument)."""
+    tree = ast.parse(src)
+    fns = {n.name: n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
+
+    def callee(c):
+        return c.func.attr if isinstance(c.func, ast.Attribute) else getattr(c.func, "id", "")
+    called = {n: {callee(c) for c in ast.walk(f) if isinstance(c, ast.Call)} for n, f in fns.items()}
+    mk, grow = {"newDocument"}, True
+    while grow:
+        add = {n for n, cs in called.items() if n not in mk and cs & mk}
+        mk |= add
+        grow = bool(add)
+    main = fns.get("main")
+    if main is None:
+        return ["F-14 no main()"]
+    calls = sorted((c for c in ast.walk(main) if isinstance(c, ast.Call)), key=lambda c: (c.lineno, c.col_offset))
+    pre = [c.lineno for c in calls if callee(c) == "preflight_check"]
+    mkl = [c.lineno for c in calls if callee(c) in mk]
+    if not pre:
+        return ["F-14 main() never calls preflight_check"]
+    if not mkl:
+        return ["F-14 main() never creates a document"]
+    return [] if pre[0] < mkl[0] else [f"F-14 preflight_check (line {pre[0]}) after the first document creation (line {mkl[0]})"]
+
+
 def te_b11(sources, slices, p):
     """sources {name: python source}; slices {instance: (ParamsSlice json text or None, ParamsSha256 or None)}."""
     if not sources:
         return miss("TE-B11", "build_parts/pd_te_*.py and build_parts/te_assemble.py", 5)
     proxy_src = {f"pd_{x}.py" for x in TE_PROXIES}   # a Part::Feature proxy has no Body to preflight (amendment 12.6.4 A-B2-3)
-    errs = [f"TE-B11 {n}: {e}" for n, s in sources.items() if n not in proxy_src for e in FA.f14(s)]
+    errs = [f"TE-B11 {n}: {e}" for n, s in sources.items() if n not in proxy_src for e in f14_closed(s)]   # amendment 12.6.5 A: transitive closure
     if "te_assemble.py" not in sources:
         errs.append("TE-B11 build_parts/te_assemble.py MISSING (12.6.6)")
     if not slices:
@@ -3010,3 +3039,89 @@ def shape_ctrl(tmp_path_factory):
     d = load_json(out, "TOPEND_CONTROLS_OK")
     assert d is not None, f"shape control build failed (rc {run.returncode}): {(run.stdout + run.stderr)[-1500:]}"
     return d
+
+
+@inv(5)
+def test_ctrl_TE_B11_f14_closed_follows_helper_chain():
+    """Amendment 12.6.5 A: document creation two helper levels down counts; order still enforced; Sean's f14 agrees at one level."""
+    lib = "def helper():\n    App.newDocument('a')\n\ndef build():\n    return helper()\n\n"
+    good = lib + "def main():\n    preflight_check(x)\n    build()\n"
+    bad = lib + "def main():\n    build()\n    preflight_check(x)\n"
+    assert f14_closed(good) == []
+    fires(f14_closed(bad), "after the first document creation")
+    assert FA.f14(good) == ["F-14 main() never creates a document"]                   # the one-level reading this closes
+    one = "def new_doc():\n    App.newDocument('a')\n\ndef main():\n    preflight_check(x)\n    new_doc()\n"
+    assert f14_closed(one) == FA.f14(one) == []
+    fires(f14_closed("def main():\n    preflight_check(x)\n"), "never creates a document")
+    src = (ROOT / "build_parts" / "te_assemble.py").read_text(encoding="utf-8")
+    assert f14_closed(src) == [], f14_closed(src)                                    # main -> build_topend -> new_doc -> newDocument
+
+
+class _V:
+    def __init__(self, x, y, z):
+        self.x, self.y, self.z = x, y, z
+
+    def __sub__(self, o):
+        return _V(self.x - o.x, self.y - o.y, self.z - o.z)
+
+    def __mul__(self, k):
+        return _V(self.x * k, self.y * k, self.z * k)
+
+    def dot(self, o):
+        return self.x * o.x + self.y * o.y + self.z * o.z
+
+    @property
+    def Length(self):
+        return math.sqrt(self.dot(self))
+
+
+class _BB:
+    def __init__(self, r, z0=0.0, z1=10.0):
+        self.XMin, self.YMin, self.ZMin, self.XMax, self.YMax, self.ZMax = -r, -r, z0, r, r, z1
+
+
+class Cylinder:   # name read by probe_topend.cyl_faces
+    def __init__(self, r):
+        self.Radius, self.Center, self.Axis = r, _V(0, 0, 0), _V(0, 0, 1)
+
+
+class _F:
+    def __init__(self, r):
+        self.Surface = Cylinder(r)
+
+
+class _S:
+    """Stand-in shape: coaxial cylinder faces of the given radii on the z axis, bbox half-width r_box."""
+    def __init__(self, radii, r_box):
+        self.Faces = [_F(r) for r in radii]
+        self.BoundBox = _BB(r_box)
+
+
+@inv(4)
+def test_ctrl_TE_B8_bore_fit_shaft_larger_than_bore_fails(tmp_path):
+    """Ruling 12.6.5 Phase A item 3: a shaft through a bore fit passes clear and fails when the shaft is larger than the bore; a stated gap
+    from want_key is read from params at probe time (C3 merge 8 clearances)."""
+    class C:
+        @staticmethod
+        def get(p, k):
+            return p[k]
+    p = {"x.bore": [103.0, 110.0], "x.m": 2.0, "x.z": 100, "x.clear": 0.3, "x.d": 20.0}
+    fit = {"kind": "bore", "shaft": "s", "bore": "b", "bore_d": "2 * x.bore[0]", "tol": 0.005}
+    clear = PT.fit_check(fit, {"s": _S([], 62.0), "b": _S([], 110.0)}, p, C)
+    assert clear["ok"] and abs(clear["bore_r"] - 103.0) <= 1e-9 and abs(clear["gap"] - (103.0 - 62.0 * math.sqrt(2))) <= 1e-9, clear
+    big = PT.fit_check(fit, {"s": _S([], 104.0), "b": _S([], 110.0)}, p, C)
+    assert not big["ok"] and big["gap"] < 0, big                                       # shaft larger than the bore: fails
+    assert abs(PT.params_expr("x.m * x.z - 2 * x.m", p, C) - 196.0) <= 1e-12
+    path = tmp_path / "fits.json"
+    cyl = {"kind": "cyl", "shaft": "pin", "bore": "planet", "shaft_key": "x.d", "bore_key": "x.d", "want": 0.0,
+           "want_key": "x.clear", "want_scale": 0.5}
+    path.write_text(json.dumps({"tol": 0.005, "fits": [cyl, dict(fit, shaft="s", bore="b")]}))
+    shapes = {"pin": _S([10.0], 10.0), "planet": _S([10.15], 20.0), "s": _S([], 104.0), "b": _S([], 110.0)}
+    got = PT.declared_fits(shapes, p, C, path=path)
+    r = got[frozenset(("pin", "planet"))][0]
+    assert r["ok"] and abs(r["want"] - 0.15) <= 1e-12, r                               # 0.15 gap read against 0.3 / 2
+    assert not got[frozenset(("s", "b"))][0]["ok"]
+    q = dict(p, **{"x.clear": 0.0})
+    assert not PT.declared_fits(shapes, q, C, path=path)[frozenset(("pin", "planet"))][0]["ok"]   # key at 0: the 0.15 gap fails
+    it = {"pairs": 1, "over": [], "unresolved": [], "fits": [dict(big, a="b", b="s")]}
+    fires(te_b8({"internal": it}, 2), "b | s declared fit gap")

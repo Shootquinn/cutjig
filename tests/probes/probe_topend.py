@@ -249,6 +249,21 @@ def z_faces(sh, z, nz, tol=0.5):
     return out
 
 
+def params_expr(expr, p, common):
+    """Value of an arithmetic expression over dotted params keys, a key optionally indexed key[i] (12.6.5 TE-B8 bore fits)."""
+    import re
+    names = {}
+
+    def sub(m):
+        v = common.get(p, m.group(1))
+        if m.group(2) is not None:
+            v = v[int(m.group(2))]
+        names[f"k{len(names)}"] = float(v)
+        return f"k{len(names) - 1}"
+    code = re.sub(r"\b([a-z_][a-z0-9_]*\.[a-z_][a-z0-9_.]*)(?:\[(\d+)\])?", sub, expr)
+    return float(eval(code, {"__builtins__": {}}, names))   # noqa: S307  names and + - * / ( ) only
+
+
 def fit_check(fit, shapes, p, common, pid_of=None):
     """P4g declared fit by geometry, no boolean. cyl: coaxial cylinder faces near the nominal radii, gap = bore r - shaft r (the pair
     closest to want). face: least (down face z of upper) - (up face z of lower) over faces near z_key whose plan boxes overlap."""
@@ -275,6 +290,18 @@ def fit_check(fit, shapes, p, common, pid_of=None):
             r["error"] = "no coaxial cylinder faces at the nominal diameters"
             return r
         r["gap"] = best
+    elif fit["kind"] == "bore":   # 12.6.5: shaft through a bore it does not touch, clearance by diameter
+        a, b = shapes.get(fit["shaft"]), shapes.get(fit["bore"])
+        if a is None or b is None:
+            r["error"] = "part not built"
+            return r
+        ax = fit.get("axis_xy", [0.0, 0.0])
+        rb = params_expr(fit["bore_d"], p, common) / 2.0
+        ba = bbox(a)
+        rs = max(math.hypot(x - ax[0], y - ax[1]) for x in (ba[0], ba[3]) for y in (ba[1], ba[4]))   # shaft bbox corner: upper bound of its radius
+        r.update(bore_r=rb, shaft_r_max=rs, gap=rb - rs)
+        r["ok"] = r["gap"] > tol
+        return r
     elif fit["kind"] == "mesh_c3":   # P4g: PSRU mesh from lane C3's clipped mesh check, with a staleness check
         src = pathlib.Path(fit.get("source_path") or ROOT / "results" / "topend" / "c3_fits.json")
         if not src.is_file():
@@ -340,7 +367,9 @@ def declared_fits(shapes, p, common, path=None, pid_of=None):
     out = {}
     for f in doc.get("fits", []):
         f = dict(f, tol=doc.get("tol", 0.005))
-        ids = frozenset((f["shaft"], f["bore"]) if f["kind"] == "cyl" else (f["upper"], f["lower"]) if f["kind"] == "face" else (f["a"], f["b"]))
+        if "want_key" in f:   # 12.6.5: stated gap from a params key (C3 running clearances, merge 8)
+            f["want"] = common.get(p, f["want_key"]) * f.get("want_scale", 1.0)
+        ids = frozenset((f["shaft"], f["bore"]) if f["kind"] in ("cyl", "bore") else (f["upper"], f["lower"]) if f["kind"] == "face" else (f["a"], f["b"]))
         out.setdefault(ids, []).append(fit_check(f, shapes, p, common, pid_of))
     return out
 

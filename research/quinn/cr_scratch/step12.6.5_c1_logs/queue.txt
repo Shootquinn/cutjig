@@ -1,0 +1,6 @@
+te_backcap_cup exit 0 wall 8 s peak_kb 134696 sentinels STEP8_PD_OK te_backcap_cup 1 bodies te_backcap_cup:1298858.175 params c96a5bc04955 (49 keys) 279.2 KB 6.0 s|TE_B2_RECORD_OK te_backcap_cup 1 instances|
+te_backcap_plate exit 0 wall 3 s peak_kb 97208 sentinels STEP8_PD_OK te_backcap_plate 1 bodies te_backcap_plate:239007.150 params 621cddf4492a (48 keys) 73.8 KB 0.6 s|TE_B2_RECORD_OK te_backcap_plate 1 instances|
+te_ring_spacer_lower exit 0 wall 1 s peak_kb 32008 sentinels STEP8_PD_OK te_ring_spacer_lower 1 bodies te_ring_spacer_lower:131924.743 params 41cac0ebe13d (47 keys) 11.1 KB 0.3 s|TE_B2_RECORD_OK te_ring_spacer_lower 1 instances|
+te_ring_spacer_mid exit 0 wall 2 s peak_kb 31768 sentinels STEP8_PD_OK te_ring_spacer_mid 1 bodies te_ring_spacer_mid:75246.956 params 41cac0ebe13d (47 keys) 11.1 KB 0.3 s|TE_B2_RECORD_OK te_ring_spacer_mid 1 instances|
+check_c1 exit 0 wall 11 s peak_kb 236308 sentinels C1_RENDER_OK 4 PNG 10.3 s|
+QUEUE_DONE

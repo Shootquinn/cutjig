@@ -11,8 +11,8 @@
   "barrel dowel hole",
   "barrel dowel hole pattern"
  ],
- "mass_kg": 0.3042,
- "volume_mm3": 239495.352,
+ "mass_kg": 0.3035,
+ "volume_mm3": 239007.15,
  "bbox": [
   -110.0,
   -110.001,
@@ -24,6 +24,7 @@
  "density_g_cm3": 1.27,
  "step": "output/topend/te_backcap_plate.step",
  "record": {
+  "pass": "production 12.6.5",
   "profile_rz": [
    [
     76.3,
@@ -35,11 +36,19 @@
    ],
    [
     110.0,
+    -117.0
+   ],
+   [
+    109.5,
+    -116.5
+   ],
+   [
+    71.0,
     -116.5
    ],
    [
     70.5,
-    -116.5
+    -117.0
    ],
    [
     70.5,
@@ -51,6 +60,7 @@
    ]
   ],
   "seam_deg": 15.0,
+  "bed_chamfer": 0.5,
   "barrel_dowel_holes": [
    4.0,
    [
@@ -65,20 +75,21 @@
    [
     76.3,
     110.0
-   ]
+   ],
+   "flat roof toward -z_F"
   ],
   "feature_counts": {
    "bore": 2,
    "barrel dowel hole": 6
   },
-  "print_orientation": "top face (z_F -116.5) on the bed, socket opening up"
+  "print_orientation": "top face (z_F -116.5) on the bed, socket opening up, build Z = -z_F"
  },
  "instances": [
   {
    "id": "te_backcap_plate",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 239495.352,
+   "volume_mm3": 239007.15,
    "bbox": [
     -110.0,
     -110.001,
@@ -88,6 +99,18 @@
     -116.5
    ]
   }
+ ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
  ],
  "print_round": true
 }

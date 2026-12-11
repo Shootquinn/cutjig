@@ -9,8 +9,8 @@
  "features": [
   "spacer ring"
  ],
- "mass_kg": 0.0958,
- "volume_mm3": 75414.246,
+ "mass_kg": 0.0956,
+ "volume_mm3": 75246.956,
  "bbox": [
   -110.0,
   -110.0,
@@ -22,14 +22,23 @@
  "density_g_cm3": 1.27,
  "step": "output/topend/te_ring_spacer_mid.step",
  "record": {
+  "pass": "production 12.6.5",
   "profile_rz": [
    [
     103.0,
+    -71.8
+   ],
+   [
+    103.5,
+    -72.3
+   ],
+   [
+    109.5,
     -72.3
    ],
    [
     110.0,
-    -72.3
+    -71.8
    ],
    [
     110.0,
@@ -41,17 +50,18 @@
    ]
   ],
   "seam_deg": 15.0,
+  "bed_chamfer": 0.5,
   "feature_counts": {
    "spacer ring": 1
   },
-  "print_orientation": "flat"
+  "print_orientation": "flat, bottom face on the bed"
  },
  "instances": [
   {
    "id": "te_ring_spacer_mid",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 75414.246,
+   "volume_mm3": 75246.956,
    "bbox": [
     -110.0,
     -110.0,
@@ -61,6 +71,18 @@
     -56.2
    ]
   }
+ ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
  ],
  "print_round": true
 }

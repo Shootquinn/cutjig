@@ -50,3 +50,15 @@
 | 3 | lane overlap check (my parts + pinions + bushings; scratch script) | read-only | 1 | < 1 |
 
 te_motor_envelope, te_bushing and te_jaw_coupling need no job.
+
+## Stage B3 queue run (slot 3, after params merge 8)
+
+| Job | exit | Sentinel | Wall | Peak RSS |
+|---|---|---|---|---|
+| te_support_box, STEP8_PD_REBUILD=1, first run | 0 | **STEP8_PD_FAIL**: BoreLeadIns Hole direction invariant, "changed solid ... (min None)". `PartBuild.hole` recomputes and checks before the countersink is set, and a Ø16 x 1 Hole inside the Ø16 bore removes nothing. FCStd not written | 7.6 s | 0.17 GB |
+| te_stub_shaft | 0 | PREFLIGHT match x 6, STEP8_PD_OK, TE_B1_RECORD_OK (make_detail written) | 3.1 s | 0.10 GB |
+| lane check, first run (old box) | 0 | 726 pairs, 0 over 0.01 | 6.6 s | 0.18 GB |
+| te_support_box, rerun after the fix (local `csk_hole`: countersink set before the first recompute) | 0 | PREFLIGHT DIVERGED x 3 (the new features; the rebuild flag authorizes), STEP8_PD_OK, TE_B1_RECORD_OK; Body = reference at save | 37.5 s | 0.25 GB |
+| lane check, rerun (my parts + 6 pinions) | 0 | 726 pairs, 0 over 0.01 mm3, worst 0.00000 | 8.6 s | 0.19 GB |
+
+- **Box after the rebuild:** 369578.601 mm3 per instance, 387.508 below the 12.6.4 build (lead-ins and roofs), 0.4694 kg; 20 features (MEASURED).

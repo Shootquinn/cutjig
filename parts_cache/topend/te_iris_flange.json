@@ -12,8 +12,8 @@
   "cross pin hole",
   "dowel hole"
  ],
- "mass_kg": 0.5085,
- "volume_mm3": 400412.98,
+ "mass_kg": 0.5083,
+ "volume_mm3": 400207.725,
  "bbox": [
   -126.0,
   -126.0,
@@ -55,6 +55,13 @@
    ],
    8.0
   ],
+  "hex_fit": "line-to-line",
+  "hex_lead_in_45deg": [
+   0.5,
+   9.737604307034013,
+   7.0
+  ],
+  "edge_chamfer_45deg": 0.5,
   "print_orientation": "disc on the bed, hub up"
  },
  "instances": [
@@ -62,7 +69,7 @@
    "id": "te_iris_flange",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 400412.98,
+   "volume_mm3": 400207.725,
    "bbox": [
     -126.0,
     -126.0,
