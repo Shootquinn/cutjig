@@ -122,7 +122,7 @@ def export(p=None):
         "print_placement": {f"bottom_bracket_{x}": PRINT_PLACEMENT[f"bottom_bracket_{x}"] for x in "abc"}, "record": bots[0][1],
         "features": ["stands on the stabilizer ring top, flipped: block centre 200 above the ring (z_S %.2f), height 230.7" % bots[0][1]["zc"],
                      "flange 10 on the HGH15CA face s 243 to 253, 4 x D4.5 on 26 x 26 at t 2 / 28; steel washer plate 40 x 40 x 3 in a pocket on the inboard face",
-                     "leg |t| 40 to 50 down to a 10 thick arm on the ring top (t 31.15 to 59.15, s 118 to 253) with a 10 thick gusset; arm side opposite the load cell (a: -t, b and c: +t)",
+                     "leg |t| 40 to 50 down to a 10 thick arm on the ring top (t 31.15 to 59.15, s 118 to 253) with a 10 thick gusset; arm side opposite the load cell (+t on every leg, DN 63 (z))",
                      "6 x D6.4 M5 heat-set insert bores in the arm, 3 s (125 / 135 / 145) x 2 t, M5 from below through the ring",
                      "print: flange face on the bed, s along printer Z"]})
 

@@ -1,6 +1,6 @@
 """Descent arms a, b, c as PartDesign Bodies (Step 8.75, batch B2a): 20 thick steel plate (bar, tie, tongue in one outline) and three D6.6 holes.
 Tree: Plate (Pad of the 10-vertex (s, t) outline on the XY plane at the plate bottom), Holes (Hole D6.6 through from the plate top: the keeper hole in the tongue
-and the two post joint bolt holes). The post is its own part (descent_post). Body.Placement = column azimuth; SIDE_ARM sign per column (a +1, b -1, c +1).
+and the two post joint bolt holes). The post is its own part (descent_post). Body.Placement = column azimuth; SIDE_ARM sign -1 on every column (DN 63 (z)).
 Run: freecadcmd build_parts/pd_descent_arm.py from the repo root."""
 import os
 import sys

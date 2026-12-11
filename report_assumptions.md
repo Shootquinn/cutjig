@@ -1,6 +1,6 @@
 ## Report assumptions list
 
-Counts: DECLARED 142, ASSUMED 399, VERIFIED 39, DERIVED 210, total 790
+Counts: DECLARED 144, ASSUMED 397, VERIFIED 39, DERIVED 210, total 790
 
 | Key | Label | Source |
 |---|---|---|
@@ -140,8 +140,8 @@ Counts: DECLARED 142, ASSUMED 399, VERIFIED 39, DERIVED 210, total 790
 | `nut.pad_arc` | ASSUMED | pad arc length at r 71.5 (research/quinn/cr_scratch/step3_topologist_crossreview.md W-5) |
 | `nut.pad_height` | ASSUMED | equals nut.washer_pocket_depth (research/quinn/cr_scratch/step3_topologist_crossreview.md W-5) |
 | `nut.pad_id` | ASSUMED | 143.0 + 2 dr (0.10 radial interference on washer.od kept); L 112 set, one atomic write: derived() now returns dr 0 and dL 0 (chain.H = collet.cone_length 112, slit_length + 7 = collet.length 112); every value below equals the former Step 7 value plus the growth derived() added (dr 14.4588 radial, dL 80 axial) [Step 8.6.1 close, Design Note 63] |
-| `nut.pad_overlap_min` | ASSUMED | class P floor on nut/washer common volume: designed 2.40 (nut.pad_id note), built 2.387; below 2.0 a pad is missing (research/quinn/cr_scratch/step7_loftsman_definition.md Revision 1; orchestrator ruling replaces the Topologist 2.30) |
-| `nut.pad_overlap_max` | ASSUMED | class P ceiling on nut/washer common volume: 2.40 designed + 0.05 (research/quinn/cr_scratch/step7_loftsman_definition.md L5 table) |
+| `nut.pad_overlap_min` | DECLARED | class P floor on nut/washer common volume: built 1.327 (3 flat-faced pads on the round rim); Sean 2026-12-11 DN 63 (y) 2 sets the floor at 1.3 |
+| `nut.pad_overlap_max` | DECLARED | class P ceiling on nut/washer common volume: built 1.327 + 0.033; Sean 2026-12-11 DN 63 (y) 2 sets the ceiling at 1.36 |
 | `nut.tab_width` | ASSUMED | anti-rotation tab, inner r 70.6; gaps 0.5 tangential per side, 1.0 radial (research/quinn/cr_scratch/step3_geometry_crossreview.md) |
 | `nut.tommy_hole_bottom_r` | ASSUMED | 3.0 over the thread major radius 89.2488; L 112 set, one atomic write: derived() now returns dr 0 and dL 0 (chain.H = collet.cone_length 112, slit_length + 7 = collet.length 112); every value below equals the former Step 7 value plus the growth derived() added (dr 14.4588 radial, dL 80 axial) [Step 8.6.1 close, Design Note 63] |
 | `nut.tab_inner_radius` | ASSUMED | 70.6 + dr; L 112 set, one atomic write: derived() now returns dr 0 and dL 0 (chain.H = collet.cone_length 112, slit_length + 7 = collet.length 112); every value below equals the former Step 7 value plus the growth derived() added (dr 14.4588 radial, dL 80 axial) [Step 8.6.1 close, Design Note 63] |

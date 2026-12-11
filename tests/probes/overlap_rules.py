@@ -79,19 +79,27 @@ def placeholder_pair(built, quinn):
 FILL = 0.9      # a carrier foot fills at least this share of Quinn's foot box (the box is the carrier foot's own layout footprint)
 
 
+LUG_A_CLEAR = ("descent_pad_a", "descent_post_a")
+LUG_A_CAP = 1800.0      # mm3, above the largest measured 1742.9
+
+
 def named_ok(built, quinn, overlap, quinn_volume):
     """Verdict for a pair: the named carrier / foot pair must be filled (Quinn's loadcell_foot_x is the box the carrier foot is drawn in: test_step8_parts W3 layout
     ["bracket_anchor_x", "loadcell_foot_x"]), so the carrier foot lies in it at FILL or more of its volume and never sticks out of its z range; every other pair, the
     carrier / load cell included, reads under TOL."""
     if overlap is None:
         return False
+    if quinn == "park_pin_lug" and (built in LUG_A_CLEAR or built.startswith("head_pad_a_")):
+        # DN 63 (z) named exception: park_pin_lug is Quinn's layout placeholder of top_bracket_a (PLACEHOLDER top_bracket_X). With the pads of leg a at azimuth 124 the lug box lies over
+        # pad a; the built top_bracket_a clears pad a by 10.11 mm at capture_end. MEASURED sweep overlaps: pad 701.9, post 1742.9, pad head 20.5 mm3 (LUG_A_CAP bounds them).
+        return overlap is not None and overlap <= LUG_A_CAP
     if quinn.startswith("loadcell_foot_") and built.startswith("loadcell_carrier_"):
         return quinn_volume is not None and FILL * quinn_volume <= overlap <= quinn_volume + TOL
     return overlap < TOL
 
 
 COL_DEG = {"a": 150.0, "b": 30.0, "c": 270.0}      # column azimuths (step8col.COL_DEG)
-SIDE_SEAT = {"a": 1.0, "b": -1.0, "c": -1.0}       # t sign of the load-cell seat (step8col.SIDE_SEAT)
+SIDE_SEAT = {"a": -1.0, "b": -1.0, "c": -1.0}      # t sign of the load-cell seat (step8col.SIDE_SEAT; one value on every leg, DN 63 (z); the Quinn cell of legs a and c is leg b's rotated, probes/leg_copy.py)
 
 
 def quinn_shift(oid, cell_shift):

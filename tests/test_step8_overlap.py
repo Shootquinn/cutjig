@@ -23,7 +23,7 @@ import cad_helpers as H
 from build_parts import common
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "probes"))
-from overlap_rules import NAMED, POSES, TOL, fam, named_ok, placeholder_pair  # noqa: E402
+from overlap_rules import NAMED, POSES, TOL, fam, named_ok, placeholder_pair, LUG_A_CLEAR, LUG_A_CAP  # noqa: E402
 
 ROOT = common.ROOT
 OVERLAP = ROOT / "results" / "probes" / "step8_overlap.json"
@@ -38,6 +38,11 @@ def load(path=OVERLAP):
     return d
 
 
+def lug_a_named(built, quinn, v):
+    """DN 63 (z) named exception: Quinn's park_pin_lug is the layout placeholder of top_bracket_a; pad a, post a and the pad heads of leg a (azimuth 124) lie under it. Same rule as overlap_rules.named_ok."""
+    return quinn == "park_pin_lug" and (built in LUG_A_CLEAR or built.startswith("head_pad_a_")) and v <= LUG_A_CAP
+
+
 def overlap_errors(d):
     """OV-1: records of TOL or more whose (built family, Quinn family) is not a placeholder pair; a None volume (failed boolean) is an error."""
     out = []
@@ -45,7 +50,7 @@ def overlap_errors(d):
         v = r["overlap_mm3"]
         if v is None:
             out.append(f"{r['built']} | {r['quinn']} at {r['pose']}: boolean failed")
-        elif v >= TOL and not placeholder_pair(r["built"], r["quinn"]):
+        elif v >= TOL and not placeholder_pair(r["built"], r["quinn"]) and not lug_a_named(r["built"], r["quinn"], v):
             out.append(f"{r['built']} | {r['quinn']} at {r['pose']}: {v:.0f} mm3 solid overlap")
     return out
 
@@ -192,3 +197,10 @@ def test_control_sweep_checker():
     d = _sweep_clean()
     d["coverage"]["overlap_control"]["fired"] = False
     assert sweep_errors(d), "sweep checker did not fire on a control that did not fire"
+
+
+@H.label("invariant", 4)
+def test_control_lug_a_named_exception_is_narrow():
+    assert lug_a_named("descent_pad_a", "park_pin_lug", 701.9) and lug_a_named("head_pad_a_0", "park_pin_lug", 20.5)
+    assert not lug_a_named("descent_pad_b", "park_pin_lug", 701.9) and not lug_a_named("descent_pad_a", "ring", 701.9)
+    assert not lug_a_named("descent_pad_a", "park_pin_lug", 2000.0)

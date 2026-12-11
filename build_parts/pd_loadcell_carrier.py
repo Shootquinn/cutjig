@@ -1,7 +1,7 @@
 """Load-cell carriers a, b, c as PartDesign Bodies (Step 8.75, batch B2b): machined steel, 82 x 59 x 48 envelope, bottom on the cell top z_S 1093.99, top flush with the anchor block top 1141.99.
 Tree: Web (Pad of the stepped (t, z) profile on the YZ plane along s 177 to 233: web |t| 23 to 33, pad |t| 21 to 23 on the block flank), Foot (Pad of the (t, z) rectangle, s 174 to 226,
 |t| 23 to 62 + cell_shift, 10 thick), BoltHoles (4 x D4.5 along t through pad and web, sketch on the XZ plane), CellHoles (2 x D6.6 through the foot from the top).
-Body.Placement = column azimuth; SIDE_CARRIER sign per column (a +1, b -1, c -1) and the cell shift per column. No OCCT tool shapes.
+Body.Placement = column azimuth; SIDE_CARRIER sign -1 on every column (DN 63 (z)) and the cell shift per column. No OCCT tool shapes.
 Run: freecadcmd build_parts/pd_loadcell_carrier.py from the repo root."""
 import os
 import sys

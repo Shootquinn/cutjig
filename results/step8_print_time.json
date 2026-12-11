@@ -4,19 +4,19 @@
  "groups": {
   "bottom_bracket": {
    "count": 3,
-   "solid_cm3": 382.8,
-   "extruded_cm3": 215.6,
+   "solid_cm3": 365.8,
+   "extruded_cm3": 208.3,
    "support_cm3": 0.0,
    "brim_cm3": 6.0,
    "walls": 3,
    "infill": 0.15,
    "zone": 20.0,
    "why": "8 insert collars in the arm, flange pull-through plate zone",
-   "fraction": 0.563,
-   "part_h": 10.8,
+   "fraction": 0.57,
+   "part_h": 10.4,
    "support_h": 0.0,
    "brim_h": 0.3,
-   "machine_h": 11.1
+   "machine_h": 10.7
   },
   "collet": {
    "count": 7,
@@ -163,8 +163,8 @@
    "machine_h": 13.0
   }
  },
- "total_machine_h": 296.9,
- "total_machine_h_one_collet_size": 242.0,
- "solid_total_cm3": 17366.2,
- "extruded_total_cm3": 5434.4
+ "total_machine_h": 296.5,
+ "total_machine_h_one_collet_size": 241.6,
+ "solid_total_cm3": 17349.2,
+ "extruded_total_cm3": 5427.1
 }

@@ -3,7 +3,7 @@ column azimuth; the screw axis is at s = jackscrew.pitch_radius, t = 0.
 Tree: Pad Block (6-vertex plan outline s 180 to 281, t -20.8 to 25 / 30, from the stop face z_S 1902.55 to the guide top); Hole BearingBore (D18 = stop_plate_bore, through);
 Pocket BearingSeat (D26 x 8 for the 6000-2RS, mid-plane jackscrew.guide_bearing_z); Pocket BearingRelief (D28 from the seat top to the cap top); Hole CapBolts (4 x D6.6 at
 s 255 / 276, t +-15, through); Hole SwitchTaps (2 x D2.1 along t, 8 deep from the switch face t = -20.8, s 191 / 202); Pocket SawCut_<wall> (the layout-envelope clip of
-lift_stack.env_clip: one Pocket per world wall that removes material, rotated rectangle about the screw axis; a: xmin ymin, b: xmin ymax, c: xmax ymin ymax).
+lift_stack.env_clip: one Pocket per world wall that removes material, rotated rectangle about the screw axis; the walls are leg b's (xmin ymax at azimuth 30) in the column frame on all three legs, DN 63 (z)).
 No Boolean tool shapes. Run: freecadcmd build_parts/pd_top_guide.py from the repo root."""
 import os
 import sys
@@ -49,7 +49,7 @@ def main():
     import tower_cfg as TC
     assert all(LS.C.SIDE_SWITCH[x] < 0 for x in "abc"), "the switch tap sketch and the outline assume the switch face at t = -20.8 on every column"
     outline = [(S0, -T_SW), (S1, -T_SW), (S1, T_WIDE), (S_STEP, T_WIDE), (S_STEP, hs), (S0, hs)]
-    walls = {x: ext.saw_walls(LS.C.COL[x], (rj, 0.0), clip_box(LS, p, d, x), outline) for x in "abc"}
+    walls = {x: ext.saw_walls(LS.C.COL["b"], (rj, 0.0), clip_box(LS, p, d, "b"), outline) for x in "abc"}      # DN 63 (z): every leg carries leg b's saw cuts
     feats = {f"top_guide_{x}": ["Block", "BearingBore", "BearingSeat", "BearingRelief", "CapBolts", "SwitchTaps"] + ["SawCut_" + w[0] for w in walls[x]] for x in "abc"}
     pb = pd.PartBuild("top_guide", feats)
     pb.preflight({f"top_guide_{x}": LS.build_top_guide(p, x) for x in "abc"})

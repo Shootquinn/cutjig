@@ -1,6 +1,6 @@
 {
  "sentinel": "OVERLAP_OK",
- "run_started_epoch": 1796962827.8541834,
+ "run_started_epoch": 1797004917.8509874,
  "poses": [
   "load",
   "start",
@@ -10,7 +10,7 @@
  ],
  "built_instances": 271,
  "quinn_solids": 200,
- "pairs_measured": 2880,
+ "pairs_measured": 2855,
  "record_min_mm3": 0.01,
  "shadowed": [
   "bottom_bracket_a",
@@ -1640,6 +1640,12 @@
    "overlap_mm3": 5587.219
   },
   {
+   "built": "descent_pad_a",
+   "quinn": "park_pin_lug",
+   "pose": "capture_end",
+   "overlap_mm3": 701.934
+  },
+  {
    "built": "descent_pad_b",
    "quinn": "descent_stop_b",
    "pose": "load",
@@ -1728,6 +1734,12 @@
    "quinn": "descent_stop_post",
    "pose": "top_stop",
    "overlap_mm3": 57086.765
+  },
+  {
+   "built": "descent_post_a",
+   "quinn": "park_pin_lug",
+   "pose": "capture_end",
+   "overlap_mm3": 1742.931
   },
   {
    "built": "descent_post_b",
@@ -2274,6 +2286,12 @@
    "quinn": "descent_stop",
    "pose": "top_stop",
    "overlap_mm3": 471.239
+  },
+  {
+   "built": "head_pad_a_0",
+   "quinn": "park_pin_lug",
+   "pose": "capture_end",
+   "overlap_mm3": 20.491
   },
   {
    "built": "head_pad_a_1",

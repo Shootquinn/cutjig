@@ -4,7 +4,7 @@ This file gives the holes, machining and turning for every shop-made part that i
 
 ## How to read the positions
 
-Hole positions are measured on the model, and the column pattern is identical for columns a, b and c in the column frame. D9 means a hole of 9 mm diameter. In the column frame, s runs outward from the jig axis, t runs across the column face from its centreline, and z runs up. A large z in a Datum cell (for example z 969.99) is the height of that face above the floor. The column's own z starts at its bottom end, which sits 81.05 above the floor. World x and y are floor-plan positions with the origin on the jig axis.
+Hole positions are measured on the model, and the three columns are one part with one drilling pattern: the seat holes and the cleat holes go through each column along t, and on every column the seat and the cleat block sit on the same face (the -t face of the column frame, DN 63 (z)), so one paper template serves a, b and c. D9 means a hole of 9 mm diameter. In the column frame, s runs outward from the jig axis, t runs across the column face from its centreline, and z runs up. A large z in a Datum cell (for example z 969.99) is the height of that face above the floor. The column's own z starts at its bottom end, which sits 81.05 above the floor. World x and y are floor-plan positions with the origin on the jig axis.
 
 The hole labels (K1, B1, A1, R1 and so on) name the holes in this file, and the ring and arm templates print the same labels. Member is the model file name.
 
@@ -16,7 +16,7 @@ Column holes are drilled through the clamped cleat block and seat leg, which ser
 |---|---|---|---|---|---|
 | column | 3 | bottom end face, z 0 (81.05 above the floor); inboard face (toward the jig axis) marked s 281; centreline of the 60 face is s 311 | Lay the column flat on the bench. Clamp the finished cleat block (D9 guide holes) and the seat leg (D6.8 pilot) to the column. Drill through the guides: D9 straight through the block and both skins; seat holes pilot D6.8 through the leg, open the skins to D9 with a step drill. All three columns take the same pattern (a, b, c are mirrored in the part, not in the column). Tap the two rod bores from the top end. | none; the blocks are the guides | column |
 | cleat_block | 3 | bottom face (z 0), inboard edge (s 288), column face (t 30) | Mill the 42 cut piece to 110 x 42 x 32.5, mill the pocket, drill B1 to B4 D9 on the drill press, drill and tap the keeper. Deburr every edge. | dimensions on the hole table; the block is the guide for the column | cleat block |
-| descent_arm | 3 | edge A = outboard tongue end (s 330), edge B = tongue inner edge (t 45); a and c as drawn, b is the same pattern turned over | Scribe from release/templates/descent_arm_template.png (1:1 paper, glued to the blank). Saw outline, mill to line (plate 20, no post), drill A1, A2, A3 D6.6 through. | release/templates/descent_arm_template.png | arm |
+| descent_arm | 3 | edge A = outboard tongue end (s 330), edge B = tongue inner edge (t 45); all three arms are the same part (DN 63 (z)); the template is the plate turned over, so t reads positive | Scribe from release/templates/descent_arm_template.png (1:1 paper, glued to the blank). Saw outline, mill to line (plate 20, no post), drill A1, A2, A3 D6.6 through. | release/templates/descent_arm_template.png | arm |
 | descent_post | 3 | post centre; 40 x 15 bar, long centreline, bottom face = the face that sits on the plate | Saw 99 from the 40 x 15 bar, face both ends square to 96.86 on the mill (bottom to top, length from the bottom face). Mark the long centreline and the 20 pitch on both end faces, drill P1 to P4 D5.0 on the drill press with the post stood on a square, tap M6 by hand. Fit to the plate: bottom P1, P2 line up with A2, A3. | pitch 20 on the centreline, both ends | arm post |
 | descent_pad | 3 | pad centre; 40 x 15 x 12 piece, long centreline | Drill both holes at 20 pitch on the drill press, counterbore, file the contact face flat. The steel shim set (0.1, 0.2 and 0.5 mm) goes under the pad at fitting. | pitch 20 on the centreline | descent pad |
 | loadcell_seat | 3 | bottom face (z 969.99), inboard edge (s 288), leg face against the column (t 30) | Mill the L from the blank, drill the leg holes D6.8, clamp to the column and use L1 and L2 as the pilot guide for the column skins; tap M8 after the column is open to D9. | hole table | load-cell seat |
@@ -165,12 +165,12 @@ Column holes are drilled through the clamped cleat block and seat leg, which ser
 | stabilizer_ring | S10 | x 101.07, y 114.94 (r 153.06, 48.67 deg) | 5.5 | clearance M5 (bottom bracket) | through |
 | stabilizer_ring | S11 | x 92.41, y 109.94 (r 143.62, 49.95 deg) | 5.5 | clearance M5 (bottom bracket) | through |
 | stabilizer_ring | S12 | x 83.75, y 104.94 (r 134.26, 51.41 deg) | 5.5 | clearance M5 (bottom bracket) | through |
-| stabilizer_ring | S13 | x -83.75, y 104.94 (r 134.26, 128.59 deg) | 5.5 | clearance M5 (bottom bracket) | through |
-| stabilizer_ring | S14 | x -92.41, y 109.94 (r 143.62, 130.05 deg) | 5.5 | clearance M5 (bottom bracket) | through |
-| stabilizer_ring | S15 | x -101.07, y 114.94 (r 153.06, 131.33 deg) | 5.5 | clearance M5 (bottom bracket) | through |
-| stabilizer_ring | S16 | x -89.75, y 94.54 (r 130.36, 133.51 deg) | 5.5 | clearance M5 (bottom bracket) | through |
-| stabilizer_ring | S17 | x -98.41, y 99.54 (r 139.98, 134.67 deg) | 5.5 | clearance M5 (bottom bracket) | through |
-| stabilizer_ring | S18 | x -107.07, y 104.54 (r 149.65, 135.69 deg) | 5.5 | clearance M5 (bottom bracket) | through |
+| stabilizer_ring | S13 | x -144.07, y 40.46 (r 149.65, 164.31 deg) | 5.5 | clearance M5 (bottom bracket) | through |
+| stabilizer_ring | S14 | x -135.41, y 35.46 (r 139.98, 165.33 deg) | 5.5 | clearance M5 (bottom bracket) | through |
+| stabilizer_ring | S15 | x -126.75, y 30.46 (r 130.36, 166.49 deg) | 5.5 | clearance M5 (bottom bracket) | through |
+| stabilizer_ring | S16 | x -150.07, y 30.06 (r 153.06, 168.67 deg) | 5.5 | clearance M5 (bottom bracket) | through |
+| stabilizer_ring | S17 | x -141.41, y 25.06 (r 143.62, 169.95 deg) | 5.5 | clearance M5 (bottom bracket) | through |
+| stabilizer_ring | S18 | x -132.75, y 20.06 (r 134.26, 171.41 deg) | 5.5 | clearance M5 (bottom bracket) | through |
 | stabilizer_ring | S19 | x 37.00, y -145.00 (r 149.65, 284.31 deg) | 5.5 | clearance M5 (bottom bracket) | through |
 | stabilizer_ring | S20 | x 37.00, y -135.00 (r 139.98, 285.33 deg) | 5.5 | clearance M5 (bottom bracket) | through |
 | stabilizer_ring | S21 | x 37.00, y -125.00 (r 130.36, 286.49 deg) | 5.5 | clearance M5 (bottom bracket) | through |

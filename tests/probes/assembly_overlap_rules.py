@@ -13,6 +13,6 @@ EXPLAINED = {
     ("collet_100p0", "holder"): (20754.178, "clamp contact of the free-size collet in the holder cone, W12 holder_contact"),
     # three press pads in the nut pocket wall overlap the PTFE washer rim: params nut.retention "three press pads in the nut pocket wall, contact class P", nut.pad_count 3, nut.pad_arc 10,
     # nut.pad_height 0.8, parts_cache/step8/wingnut.json record pad_interference_r 0.1 (radial). 3 x 0.4425 mm3 MEASURED 8.75.18c; the designed 2.40 in params nut.pad_overlap_min/max (2.0 to 2.45)
-    # is not reached: each pad is a flat-faced box on a round washer rim (sagitta 0.145 over the 10 mm arc against the 0.1 interference), so the built overlap is 1.327. No test reads nut.pad_overlap_*.
+    # is not reached: each pad is a flat-faced box on a round washer rim (sagitta 0.145 over the 10 mm arc against the 0.1 interference), so the built overlap is 1.327. DN 63 (y) 2 (Sean 2026-12-11): the pads stay as printed and nut.pad_overlap_min / max are 1.3 / 1.36; test_AO5 reads them.
     ("washer", "wingnut"): (1.327, "three press pads in the nut pocket wall on the washer rim (nut.retention, pad_interference_r 0.1)"),
 }

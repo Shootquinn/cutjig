@@ -1,6 +1,6 @@
 """Descent pads a, b, c as PartDesign Bodies (Step 8.75 pilot): parallelogram Pad from the Quinn post outline, then one Hole feature with
 2 x D6.6 through and a D11 x 6.5 counterbore from the top face. Body.Placement = column azimuth; sketches in the column frame (s, t).
-Pad b is the mirror of a and c (SIDE_ARM sign), so each instance carries its own sketch.
+All three pads carry the same sketch in the column frame (SIDE_ARM -1 on every leg, DN 63 (z)); pad azimuths 124 / 4 / 244.
 Run: freecadcmd build_parts/pd_descent_pad.py from the repo root."""
 import os
 import sys

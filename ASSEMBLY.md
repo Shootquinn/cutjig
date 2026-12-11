@@ -61,7 +61,7 @@ Classes: C contact required (min distance 0 +/- 0.01, patch area above floor, ov
 | collet | bracket | F | F | 0 | free: no contact or interaction |
 | collet | tnut | F | F | 0 | free: no contact or interaction |
 | collet | cutter | F | F | 0 | free: no contact or interaction |
-| nut | washer | P | P | 0 | washer seated in the plate underside pocket (r 68.3 to 71.7); the three press pads hold it: class P, min_dist 0 +/- 0.01, common volume nut.pad_overlap_min 2.0 to nut.pad_overlap_max 2.45 mm3 (designed 2.40, built 2.387) |
+| nut | washer | P | P | 0 | washer seated in the plate underside pocket (r 68.3 to 71.7); the three press pads hold it: class P, min_dist 0 +/- 0.01, common volume nut.pad_overlap_min 1.3 to nut.pad_overlap_max 1.36 mm3 (built 1.327: flat-faced pads on the round rim; DN 63 (y) 2) |
 | nut | core | G | G | 1.0 | required G pair |
 | nut | frame | F | F | 0 | free: no contact or interaction |
 | nut | bracket | F | F | 0 | free: no contact or interaction |

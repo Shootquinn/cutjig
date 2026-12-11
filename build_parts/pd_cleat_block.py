@@ -1,7 +1,7 @@
 """Cleat blocks a, b, c as PartDesign Bodies (Step 8.75, batch B2a): 110 tall steel block from 110 x 35 flat bar, s 288 to 330, |t| 30 to 62.5.
 Tree: Block (Pad of the (t, z) rectangle on the YZ plane, along s), TonguePocket (open pocket for the arm plate tongue, full s length),
 BoltHoles (4 x D9 through along t on one line, from the sketch on the XZ plane), KeeperClearance (D6.6 from the top face), KeeperTap (D5.0 tap drill, 18 deep from the pocket floor).
-Body.Placement = column azimuth; mirrored by SIDE_ARM (a +1, b -1, c +1), so each instance carries its own sketches. No OCCT tool shapes.
+Body.Placement = column azimuth; side by SIDE_ARM (-1 on every leg, DN 63 (z)), so the three instances carry the same sketches in the column frame. No OCCT tool shapes.
 Run: freecadcmd build_parts/pd_cleat_block.py from the repo root."""
 import os
 import sys

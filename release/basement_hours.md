@@ -151,7 +151,7 @@ Minutes are working rates, stated once in the Rates table; the counts come from 
 | saw | 7.12 |
 | tap | 3.80 |
 | grand total | 114.17 |
-| printer machine hours (separate, not in the grand total) | 296.9 |
+| printer machine hours (separate, not in the grand total) | 296.5 |
 
 The three longest hand jobs, by part and across all processes: anchor block 7.4 h; drill ring 6.9 h; arm 6.2 h.
 

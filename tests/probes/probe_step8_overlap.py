@@ -22,6 +22,7 @@ import Import  # noqa: E402
 import step8lib as L  # noqa: E402
 sys.path.insert(0, str(ROOT / "tests" / "probes"))
 from overlap_rules import NAMED, quinn_shift  # noqa: E402
+import leg_copy as LEG  # noqa: E402  (DN 63 (z): legs a and c read leg b's Quinn solids rotated)
 
 POSES = ("load", "start", "capture_end", "park", "top_stop")
 OUT = pathlib.Path(os.environ["STEP8_OVERLAP_OUT"]) if os.environ.get("STEP8_OVERLAP_OUT") else ROOT / "results" / "probes" / "step8_overlap.json"
@@ -48,7 +49,7 @@ def shifted(b, dz):
 def main():
     t0 = time.time()
     p = L.params()
-    quinn = {ps: L.quinn(ps) for ps in POSES}
+    quinn = {ps: LEG.apply_json(L.quinn(ps)) for ps in POSES}      # DN 63 (z) named exception
     dz_ring = {ps: quinn[ps]["ring"]["bbox"][2] - quinn["start"]["ring"]["bbox"][2] for ps in POSES}
     pdz = L.park_dz(p)
     built_dz = {ps: dz_ring[ps] + (pdz if ps in ("park", "top_stop") else 0.0) for ps in POSES}
@@ -68,6 +69,7 @@ def main():
     qdoc = App.newDocument("ov_quinn")
     Import.insert(str(QSTEP), qdoc.Name)
     qshape = {o.Label.split("|")[0]: o.Shape.copy() for o in qdoc.Objects if o.TypeId == "Part::Feature" and o.Shape.Solids}
+    LEG.apply_shapes(qshape, App)                                      # DN 63 (z) named exception
     cs = L.G(p, "loadcell.cell_shift")
     for oid in list(qshape):                  # Quinn draws the cell and its foot unshifted; the build has them loadcell.cell_shift outboard (DN 63 (j))
         v = quinn_shift(oid, cs)

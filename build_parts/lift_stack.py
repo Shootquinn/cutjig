@@ -134,7 +134,11 @@ def build_top_guide(p, x):
             tools.append(C.zcyl(s, t, cb[1] / 2, sz0 - 1, gz1 + 1))
     for s in (191.0, 202.0):                    # 2 x M2.5 tapped (D2.1) 8 deep into the switch face for the switch on 8.3 standoffs
         tools.append(C.tcyl(sw * (20.8 - 8.0), sw * (20.8 + 1.0), s, 1908.0 + d["pdz"], 2.1 / 2))
-    return C.solid(env_clip(C.place(C.cut(blk, tools), x), x, d["q"], g("frame_upper.radius") - 290.0))
+    sh = env_clip(C.place(C.cut(blk, tools), "b"), "b", d["q"], g("frame_upper.radius") - 290.0)   # DN 63 (z): leg b's part, clipped to leg b's layout boxes ...
+    if x != "b":                                                                                    # ... rotated onto a and c (a world-axis clip box is not rotation invariant)
+        sh = sh.copy()
+        sh.rotate(C.V(0, 0, 0), C.V(0, 0, 1), C.COL[x] - C.COL["b"])
+    return C.solid(sh)
 
 
 def env_clip(sh, x, q, dr):
@@ -317,7 +321,7 @@ def export(p=None):
                      "the post is a separate part (descent_post); the column bolts moved to the cleat block (DN 63 (i))"]})
     L.export_part("descent_post", [(f"descent_post_{x}", build_descent_post(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "sawn 40 x 15 S235 flat bar, square ends, 4 tapped holes, bolted to the arm plate", "material": "steel",
-        "features": ["40 x 15 x 96.86 at the pad azimuth (176 / 4 / 296), bottom on the plate top, top z_S 1232.39",
+        "features": ["40 x 15 x 96.86 at the pad azimuth (124 / 4 / 244, DN 63 (z)), bottom on the plate top, top z_S 1232.39",
                      "bottom 2 x M6 tapped (D5.0) 14 deep for the joint bolts from under the plate", "top 2 x M6 tapped (D5.0) 12 deep for the pad"]})
     L.export_part("cleat_block", [(f"cleat_block_{x}", build_cleat_block(p, x)) for x in "abc"], {
         "module": "build_parts/lift_stack.py", "make": "steel block 110 tall, sawn and milled, bolted through the column", "material": "steel",

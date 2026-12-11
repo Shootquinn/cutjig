@@ -1,7 +1,6 @@
 """Load-cell seats a, b, c as PartDesign Bodies (Step 8.75, batch B2a): machined steel L, s 288 to 320.
 Tree: Seat (Pad of the 6-vertex (t, z) L profile on the YZ plane, along s: leg |t| 30 to 50, shelf to |t| 105), ClampBolts (2 x D6.8 tap drill along t at s 311,
-drilled from the sketch on the XZ plane, 22 deep), CellBolts (2 x D6.6 through the shelf from the top face). Body.Placement = column azimuth; SIDE_SEAT sign per column
-(a +1, b -1, c -1) and the cell shift per column. The second clamp bolt (z 1044.99) sits in the shelf, above the leg top: a blind hole ending 1 mm inside the shelf, as the primitive tool.
+drilled from the sketch on the XZ plane, 22 deep), CellBolts (2 x D6.6 through the shelf from the top face). Body.Placement = column azimuth; SIDE_SEAT sign -1 on every column (DN 63 (z)) and the cell shift per column. The second clamp bolt (z 1044.99) sits in the shelf, above the leg top: a blind hole ending 1 mm inside the shelf, as the primitive tool.
 Run: freecadcmd build_parts/pd_loadcell_seat.py from the repo root."""
 import os
 import sys

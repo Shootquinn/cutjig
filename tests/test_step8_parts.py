@@ -40,8 +40,13 @@ import re
 import pytest
 import yaml
 
+import sys
+
 import cad_helpers as H
 from build_parts import common
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "probes"))
+import leg_copy as LEG  # noqa: E402  (DN 63 (z) named exception: Quinn solids of the handed leg parts, legs a and c = leg b rotated)
 
 ROOT = common.ROOT
 PROBE = ROOT / "results" / "probes" / "step8_parts.json"
@@ -115,7 +120,7 @@ def _quinn_park_z():
 QUINN_PARK_Z = _quinn_park_z()
 POSE_DZ_Q = {"load": 125.0, "start": 0.0, "capture_end": -500.0, "park": 125.0, "top_stop": 130.0}   # Quinn's moving group offsets (MEASURED, solids_<pose>.json ring; the probe asserts them)
 LINK_AZ = (90, 210, 330)
-SIDE_SEAT = {"a": 1.0, "b": -1.0, "c": -1.0}    # t sign of the load-cell seat leg (MEASURED, solids_start.json col_box; build_parts/step8col.py SIDE_SEAT)
+SIDE_SEAT = {"a": -1.0, "b": -1.0, "c": -1.0}   # t sign of the load-cell seat leg: every leg is a copy of leg b (DN 63 (z); Quinn drew leg a at +1, solids_start.json col_box; build_parts/step8col.py SIDE_SEAT)
 TOWER_RODS = 2                                  # two M8 rods per tower (params tower.rod text, Step 8.6.4 close; the key carries diameters, not a count)
 TIE_IDS = [f"tie_seg_{k}" for k in range(1, 10)]      # 9 printed arcs (round 3, DN 63 (a)), three per bay, bay order 1-2-3, 4-5-6, 7-8-9
 TIE_BRIDGE_IDS = ["tie_seg_2", "tie_seg_5", "tie_seg_8"]   # T-133: the middle arc of each bay is a printed bridge arc outboard of the motors and hood (DN 63 (i), B1 (ii))
@@ -186,7 +191,7 @@ def saddle_points(x, p):
 
 # Hole positions of the 8.6.4 close (DECLARED build constants, build_parts/step8col.py BOT_FOOT_ST, ARM_SIDE, LINK_BOLT_ST; Step 8.6.4 close, Loftsman F1, F3, F4)
 BOT_FOOT_ST = [(s_, t_) for s_ in (125.0, 135.0, 145.0) for t_ in (37.0, 49.0)]      # bottom bracket / stabilizer ring: 3 rows x 2 = 6 inserts per foot, column frame (s, t)
-ARM_SIDE = {"a": -1.0, "b": 1.0, "c": 1.0}                                            # t sign of the bracket arm, opposite the load-cell seat
+ARM_SIDE = {"a": 1.0, "b": 1.0, "c": 1.0}                                              # t sign of the bracket arm, opposite the load-cell seat (one value on every leg, DN 63 (z))
 LINK_BOLT_ST = [(137.5, -44.0), (137.5, 44.0), (146.5, -44.0), (146.5, 44.0)]         # PVC link socket bolts, link frame (s radial at the link azimuth, t)
 
 
@@ -507,6 +512,7 @@ def quinn(pose="start"):
     da = out.get("descent_arm")
     if da and da.get("col_box", {}).get("col") != "a":      # T-123: Quinn's solids_*.json writes descent_arm (column a) as column c, theta 270; corrected here, research/quinn/ untouched
         out["descent_arm"] = dict(da, col_box=DESCENT_ARM_A_COL_BOX)
+    out = LEG.apply_json(out, envelope=True)      # DN 63 (z): load cell, foot, seat, clamps, carrier wall, descent arm, stop and post of legs a and c are leg b's solids rotated
     p = _load_layered()      # T-137: the cleat block footprint per column (not a Quinn solid): the arm's column frame and t side, block s and z from params
     ch, _, _, s_blk, _ = K("descent.cleat_block", p)
     zc = sum(K("descent.cleat_bolt_z", p)) / len(K("descent.cleat_bolt_z", p)) + D(p)
@@ -1795,10 +1801,17 @@ def test_M7_top_bracket_heads_clear_the_jackscrew(x):
     assert lo >= gmin, f"head_topbracket_{x}|jackscrew_{x}: {lo:.2f} < g_min {gmin}"
 
 
+# DN 63 (z) named exception: Quinn's park_pin_lug is the layout placeholder of the ring-borne top bracket of leg a (overlap_rules.PLACEHOLDER top_bracket_X). With the pads on leg a
+# moved to azimuth 124 the pad M6 head proxy touches the lug box at capture_end (20.5 mm3 MEASURED); the built top_bracket_a clears pad a by 10.11 mm there, as top_bracket_b and
+# _c clear pads b and c (step8_parts.json min_dist). Only this head family, this Quinn solid, this pose.
+HEAD_PLACEHOLDER_OK = {("head_pad_", "park_pin_lug", "capture_end"): "DN 63 (z): placeholder of top_bracket_a, built bracket 10.11 mm from the pad"}
+
+
 def head_overlap_errors(iid, e, tol=0.1):
     seats = set(e.get("seats", []))
+    named = lambda o, v: any(iid.startswith(f) and o == q and max(v, key=v.get) == ps and sum(1 for x in v.values() if x > tol) == 1 for f, q, ps in HEAD_PLACEHOLDER_OK)
     return [f"{iid}|{o}: {max(v.values()):.1f} mm3 at {max(v, key=v.get)}" for o, v in e.get("overlap_mm3", {}).items()
-            if o not in seats and max(v.values()) > tol]
+            if o not in seats and max(v.values()) > tol and not named(o, v)]
 
 
 HEAD_GROUPS = ("head_cleat", "nut_cleat", "head_topguide", "head_seat", "head_pad", "head_post",
@@ -1901,6 +1914,11 @@ def test_control_head_overlap_planted_clash_fires():
     e = {"seats": ["descent_pad_a"], "overlap_mm3": {"descent_pad_a": {"start": 300.0}}}
     assert head_overlap_errors("h", e) == []
     assert head_overlap_errors("h", dict(e, overlap_mm3={"descent_pad_a": {"start": 300.0}, "drill_ring": {"capture_end": 471.2}}))
+    lug = {"seats": ["descent_pad_a"], "overlap_mm3": {"park_pin_lug": {"capture_end": 20.5}}}      # DN 63 (z) named exception passes, any other pose, solid or head family fires
+    assert head_overlap_errors("head_pad_a_0", lug) == []
+    assert head_overlap_errors("head_pad_a_0", {"seats": [], "overlap_mm3": {"park_pin_lug": {"capture_end": 20.5, "start": 5.0}}})
+    assert head_overlap_errors("head_pad_a_0", {"seats": [], "overlap_mm3": {"park_pin_lug": {"start": 20.5}}})
+    assert head_overlap_errors("head_post_a_0", lug) and head_overlap_errors("head_pad_a_0", {"seats": [], "overlap_mm3": {"ring": {"capture_end": 20.5}}})
 
 
 @H.label("discriminator", 8)
@@ -2308,9 +2326,9 @@ def test_control_near_wall_zone_takes_the_built_column_wall_and_clears_the_slot(
     assert slot_clear_errors("x", [good_s], 9.0, 311.0, 8.0, 15.0) == []
     assert slot_clear_errors("x", [dict(near, s=311.0 + 15 + 8.6)], 9.0, 311.0, 8.0, 15.0) == []   # D9 edge 0.1 clear of the opening edge
     assert slot_clear_errors("x", [dict(near, s=311.0 + 15 + 8.0)], 9.0, 311.0, 8.0, 15.0)         # 0.5 mm into the opening
-    # descent_arm column a is column a, theta 150, t on the + side (data fault corrected in quinn(), T-123)
+    # descent_arm column a is column a, theta 150; DN 63 (z): leg a is a copy of leg b, so t is on the - side like b (Quinn drew it on the + side, data fault T-123; the overlay in quinn() supersedes both)
     cb = quinn("start")["descent_arm"]["col_box"]
-    assert cb["col"] == "a" and cb["theta"] == 150 and min(cb["t"]) > 0
+    assert cb["col"] == "a" and cb["theta"] == 150 and max(cb["t"]) < 0
 
 
 # ================================================================== Step 8.6.5 (T-130 onward): Design Note 63 (i) parts and the print-plan cap

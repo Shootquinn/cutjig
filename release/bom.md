@@ -22,7 +22,7 @@ Part and Cache part hold the model file name (output/step8/<name>.step); the anc
 |---|---|---|---|---|---|---|---|
 | anchor_block | anchor_block | machined | 3 | 6061 flat 50 x 25 | blank = envelope 56 x 42 x 23 plus saw kerf (working rule: smallest standard flat bar over the two smaller dims; see Open items, blank sizes) | carries the lift screw stall force of 402.61 N through its bearing seat; a printed seat fails | anchor block |
 | anchor_cover | anchor_block | machined | 3 | 6061 flat 50 x 8 | cover 56 x 42 x 7, blank cut 59 long | holds the bearing seat of the anchor block closed under the same 402.61 N stall force | anchor cover |
-| bottom_bracket | bottom_bracket | printed | 3 | CF-PC (Prusament PC Blend Carbon Fiber) | 11.1 h planned | n.a. (printed) | bottom bracket |
+| bottom_bracket | bottom_bracket | printed | 3 | CF-PC (Prusament PC Blend Carbon Fiber) | 10.7 h planned | n.a. (printed) | bottom bracket |
 | cleat_block | cleat_block | sawn-drilled | 3 | S235 flat 110 x 35 | cut 42 long from the bar, mill to 110 x 42 x 32.5; keeper hole and pocket 20.2 x 17.5 | bolted through the column wall, carries the arm load of 1832.41 N | cleat block |
 | collet | collet | printed | 7 | CF-PC (Prusament PC Blend Carbon Fiber) | 64.1 h planned | n.a. (printed) | collet |
 | column | column | whole-8020 | 3 | 30-6060 on hand, 1540 whole | no cut | n.a. (30-6060 stock on hand) | column |

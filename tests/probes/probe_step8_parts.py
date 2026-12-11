@@ -31,6 +31,8 @@ import Import  # noqa: E402
 import Part  # noqa: E402
 import step8lib as L  # noqa: E402
 import step8col as C  # noqa: E402
+sys.path.insert(0, str(ROOT / "tests" / "probes"))
+import leg_copy as LEG  # noqa: E402  (DN 63 (z): legs a and c read leg b's Quinn solids rotated)
 
 POSES = ("load", "start", "capture_end", "park", "top_stop")
 OUT = pathlib.Path(os.environ["STEP8_OUT_DEV"]) / "step8_parts.json" if os.environ.get("STEP8_OUT_DEV") else ROOT / "results" / "probes" / "step8_parts.json"
@@ -173,7 +175,7 @@ def main():
     q = L.derived(p)
     D = g("jig.datum_a_above_floor")
     dens = {"printed": g("printed.density"), "steel": L.DENSITY_NOTE["steel"], "aluminium": L.DENSITY_NOTE["aluminium"], "ptfe": L.DENSITY_NOTE["ptfe"]}
-    quinn = {ps: L.quinn(ps) for ps in POSES}
+    quinn = {ps: LEG.apply_json(L.quinn(ps)) for ps in POSES}      # DN 63 (z) named exception
     shapes, meta, owner = {}, {}, {}
     for pid in PARTS85:
         fp = L.STEP_DIR / f"{pid}.step"
@@ -219,6 +221,7 @@ def main():
     for o in qdoc.Objects:
         if o.TypeId == "Part::Feature" and o.Shape.Solids:
             qshape[o.Label.split("|")[0]] = o.Shape.copy()
+    LEG.apply_shapes(qshape, App)                                      # DN 63 (z) named exception
     qdz = {}
     for oid, qs0 in quinn["start"].items():
         row = {}

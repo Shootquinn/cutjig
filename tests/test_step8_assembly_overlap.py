@@ -114,7 +114,6 @@ def pad_overlap_errors(v, lo, hi):
     return [] if lo <= v <= hi else [f"washer|wingnut overlap {v} mm3 outside nut.pad_overlap_min {lo} to nut.pad_overlap_max {hi}"]
 
 
-@pytest.mark.xfail(strict=True, reason="wing nut pad, Sean gate 8.75")
 @H.label("discriminator", 8)
 def test_AO5_wingnut_pad_overlap_within_params_min_and_max():
     nut = common.load_params()["nut"]
@@ -125,9 +124,10 @@ def test_AO5_wingnut_pad_overlap_within_params_min_and_max():
 @pytest.mark.invariant
 @pytest.mark.green_at_4
 def test_control_AO5_pad_overlap_predicate_zero_and_known_bad():
-    assert not pad_overlap_errors(2.40, 2.0, 2.45)
-    assert pad_overlap_errors(1.327, 2.0, 2.45)
-    assert pad_overlap_errors(2.5, 2.0, 2.45) and pad_overlap_errors(None, 2.0, 2.45)
+    assert not pad_overlap_errors(1.327, 1.3, 1.36)                                      # the built value passes (DN 63 (y) 2)
+    assert not pad_overlap_errors(1.3, 1.3, 1.36) and not pad_overlap_errors(1.36, 1.3, 1.36)
+    assert pad_overlap_errors(1.29, 1.3, 1.36) and pad_overlap_errors(1.37, 1.3, 1.36)   # a missing pad (2 of 3 = 0.885) or an extra interference fires
+    assert pad_overlap_errors(0.885, 1.3, 1.36) and pad_overlap_errors(2.40, 1.3, 1.36) and pad_overlap_errors(None, 1.3, 1.36)
 
 
 # ---------------------------------------------------------------- controls

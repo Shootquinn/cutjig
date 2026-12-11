@@ -593,7 +593,7 @@ def drill_members():
     holes.append(["descent_arm", "A1", "keeper, 33.0 from edge A (s 330), 8.75 from edge B (t 45)", "6.6", "clearance M6", "through 20"])
     holes.append(["descent_arm", "A2", "post joint bolt, 147.88 from edge A, 54.95 from edge B (on the post long centreline, 10 from the post centre)", "6.6", "clearance M6", "through 20"])
     holes.append(["descent_arm", "A3", "post joint bolt, 139.12 from edge A, 36.98 from edge B (same line, 10 the other side of the post centre)", "6.6", "clearance M6", "through 20"])
-    rows.append(["descent_arm", 3, "edge A = outboard tongue end (s 330), edge B = tongue inner edge (t 45); a and c as drawn, b is the same pattern turned over", "Scribe from release/templates/descent_arm_template.png (1:1 paper, glued to the blank). Saw outline, mill to line (plate 20, no post), drill A1, A2, A3 D6.6 through.", "release/templates/descent_arm_template.png"])
+    rows.append(["descent_arm", 3, "edge A = outboard tongue end (s 330), edge B = tongue inner edge (t 45); all three arms are the same part (DN 63 (z)); the template is the plate turned over, so t reads positive", "Scribe from release/templates/descent_arm_template.png (1:1 paper, glued to the blank). Saw outline, mill to line (plate 20, no post), drill A1, A2, A3 D6.6 through.", "release/templates/descent_arm_template.png"])
     # ---- descent post
     holes.append(["descent_post", "P1", "bottom face, on the long centreline, 10 from the centre toward one end (coaxial with A2)", "5", "tap M6 x 1 (tap drill), joint bolt from under the plate", "blind 14"])
     holes.append(["descent_post", "P2", "bottom face, on the long centreline, 10 from the centre toward the other end (coaxial with A3)", "5", "tap M6 x 1 (tap drill), joint bolt from under the plate", "blind 14"])
@@ -695,8 +695,10 @@ def pngs():
     labels += [((0, -150), "column c, 270 deg (-y)")]
     draw_template("stabilizer_ring", "STABILIZER RING, plate 20, 6061-T6; holes S1..S37 (label = hole, then diameter in mm) per drilling_templates.md; origin = bore centre, x right, y up", st["outer"], st["holes"], [], "Tile on sheets, align by the crosses.", labels, fname="stabilizer_ring_template.png")
     ar = OUT["plates"]["descent_arm_a"]
+    flip = lambda pt: [pt[0], -pt[1]]                                  # the model has every arm at -t (DN 63 (z)); the template is drawn turned over, t positive
+    ar = dict(ar, outer=[flip(p) for p in ar["outer"]], holes=[dict(h, c=flip(h["c"])) for h in ar["holes"]])
     labs = [((330, 108), "edge A (s 330)", "right"), ((288, 45), "edge B (t 45)"), ((297 + 4, 53.75 + 4), "A1 keeper D6.6"), ((182.12 + 4, 99.95 + 4), "A2 post bolt D6.6"), ((190.88 + 4, 81.98 + 4), "A3 post bolt D6.6")]
-    draw_template("descent_arm", "DESCENT ARM, plate 20 only, column a frame (s right, t up); b: turn over", ar["outer"], ar["holes"], [], "Outline is the plate; A1 to A3 are D6.6 through holes.", labs, fname="descent_arm_template.png")
+    draw_template("descent_arm", "DESCENT ARM, plate 20 only, one pattern for a, b and c: column frame turned over (s right, t up)", ar["outer"], ar["holes"], [], "Outline is the plate; A1 to A3 are D6.6 through holes.", labs, fname="descent_arm_template.png")
 
 
 # ============================================================ 5. welds
@@ -711,7 +713,7 @@ def drill_md(rows, holes):
     s = ("# Drilling templates\n\nThis file gives the holes, machining and turning for every shop-made part that is drilled, machined or turned. Members has one row per part, and Holes has one row per hole or feature. "
          "The 1:1 paper templates are in release/templates/.\n\n")
     s += "## How to read the positions\n\n"
-    s += ("Hole positions are measured on the model, and the column pattern is identical for columns a, b and c in the column frame. D9 means a hole of 9 mm diameter. "
+    s += ("Hole positions are measured on the model, and the three columns are one part with one drilling pattern: the seat holes and the cleat holes go through each column along t, and on every column the seat and the cleat block sit on the same face (the -t face of the column frame, DN 63 (z)), so one paper template serves a, b and c. D9 means a hole of 9 mm diameter. "
           "In the column frame, s runs outward from the jig axis, t runs across the column face from its centreline, and z runs up. "
           f"A large z in a Datum cell (for example z 969.99) is the height of that face above the floor. The column's own z starts at its bottom end, which sits {DATUM_A:g} above the floor. "
           "World x and y are floor-plan positions with the origin on the jig axis.\n\n"

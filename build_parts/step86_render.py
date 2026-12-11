@@ -353,7 +353,7 @@ def main():
     ax.set_xlim(-400, 400)
     ax.set_ylim(-400, 400)
     leg(ax, "lower left")
-    fin(fig, ax, "R6b stabilizer ring, plan at z_S %.2f (start); bottom-bracket arms cut 5 above the ring top (holes on the ARM_SIDE table: a -t, b and c +t)" % (zst + 6.0), "R6b_stabilizer_plan.png", "-z (from above)", "+y", "x (mm)", "y (mm)")
+    fin(fig, ax, "R6b stabilizer ring, plan at z_S %.2f (start); bottom-bracket arms cut 5 above the ring top (holes on the ARM_SIDE table: +t on every leg, DN 63 (z))" % (zst + 6.0), "R6b_stabilizer_plan.png", "-z (from above)", "+y", "x (mm)", "y (mm)")
     for x_ in "ac":
         r2f(S, moves, p, Qcell, x_, -155)
     for l_ in LOG:
