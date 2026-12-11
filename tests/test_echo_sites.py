@@ -122,5 +122,5 @@ def test_control_Y09_stale_or_changed_value_fires(old, new, key):
 @pytest.mark.invariant
 @pytest.mark.green_at_4
 def test_control_Y09_named_key_missing_from_params_fires():
-    t = _text().replace("`guide.stroke`, `upper.park_stroke` 630.16", "`guide.stroke`, `ghost.no_such_key` 630.16", 1)
-    assert any("ghost.no_such_key" in x for x in y09_problems(t, common.load_params()))
+    t = _text().replace("`guide.stroke`, `upper.park_stroke` 630.16", "`guide.stroke`, `" + "upper." + "no_such_key` 630.16", 1)
+    assert any(("upper." + "no_such_key") in x for x in y09_problems(t, common.load_params()))
