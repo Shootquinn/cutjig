@@ -8,3 +8,11 @@ te_ring_out exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 1573 s peak 39.52 GB
 te_ring_in exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 1558 s peak 39.51 GB
 te_spider_out exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 5 s peak 0.01 GB
 te_sun_shaft exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 3613 s peak 44.53 GB
+te_spider_out exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 5 s peak 0.01 GB
+te_spider_in exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 5 s peak 0.01 GB
+te_planet_out exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 65 s peak 0.64 GB
+te_planet_in exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 75 s peak 0.65 GB
+te_ring_out exit 0 STEP8_PD_OK 0 TE_C3_RECORD_OK 0 FAIL 1 371 s peak 39.15 GB
+te_ring_out exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 35 s peak 0.48 GB
+te_ring_in exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 35 s peak 0.48 GB
+te_sun_shaft exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 45 s peak 0.7 GB

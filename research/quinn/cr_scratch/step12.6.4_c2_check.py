@@ -197,6 +197,37 @@ def main():
             if v > 1e-9:
                 over.append([a, b, v])
     res["overlap"] = {"pairs": pairs, "common_over_1e-9": over, "n_other_instances": len(others)}
+    # 12.6.5 production features (lane C2, additive): each chamfer corner region must be empty; volumes against 12.6.4
+    V = App.Vector
+
+    def rev(tri, mat=None):
+        w = Part.makePolygon([V(r, 0, z) for r, z in tri] + [V(tri[0][0], 0, tri[0][1])])
+        s = Part.Face(w).revolve(V(), V(0, 0, 1), 360.0)
+        if mat is not None:
+            s = s.transformGeometry(mat)
+        return s
+    v1264 = {"te_drill_flange": 1131946.863, "te_iris_bevel": 613042.934}
+    prod = {}
+    corner = rev([(10.25, 12.0), (10.75, 12.0), (10.25, 11.5)])                       # rod bore edge at the bed face, 0.5 x 45 (G1)
+    fl = sh["te_drill_flange"][1]
+    prod["te_drill_flange"] = {"volume": fl.Volume, "volume_12_6_4": v1264["te_drill_flange"], "removed": v1264["te_drill_flange"] - fl.Volume,
+                               "corner_ring_volume": corner.Volume, "common_with_corner": fl.common(corner).Volume}
+    ib = sh["te_iris_bevel"][1]
+    prod["te_iris_bevel"] = {"volume": ib.Volume, "volume_12_6_4": v1264["te_iris_bevel"], "delta": ib.Volume - v1264["te_iris_bevel"]}
+    for pid in ("te_pinion_drill", "te_pinion_iris"):
+        for ins in recs[pid]["instances"]:
+            w1, w2, u = ins["w1"], ins["w2"], ins["axis_dir"]
+            m = App.Matrix(w1[0], w2[0], u[0], 0.0, w1[1], w2[1], u[1], 0.0, w1[2], w2[2], u[2], ins["axis_point"][2], 0, 0, 0, 1)
+            pin = sh[ins["id"]][1]
+            bore_c = rev([(6.0, 177.33), (6.5, 177.33), (6.0, 176.83)], m)              # hub-face bore edge, 0.5 x 45
+            flat_c = rev([(5.0, 168.83), (6.0, 168.83), (5.0, 167.83)], m)              # D-flat entry corner, 1.0 x 45 at the flat centre
+            prod[ins["id"]] = {"volume": pin.Volume, "bore_corner_common": pin.common(bore_c).Volume, "flat_corner_common": pin.common(flat_c).Volume,
+                               "bore_corner_ring": bore_c.Volume}
+    tol = 1e-6
+    prod["ok"] = (prod["te_drill_flange"]["common_with_corner"] < tol and prod["te_drill_flange"]["removed"] > 1.0 and abs(prod["te_iris_bevel"]["delta"]) < 1e-3
+                  and all(v["bore_corner_common"] < tol and v["flat_corner_common"] < tol for k, v in prod.items() if k.startswith("te_pinion")))
+    res["production_12_6_5"] = prod
+    print("production 12.6.5 ok %s %.1f s" % (prod["ok"], time.time() - t0), flush=True)
     res["seconds"] = time.time() - t0
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(res, indent=1, default=str), encoding="utf-8")

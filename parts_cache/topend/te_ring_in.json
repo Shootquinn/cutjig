@@ -11,11 +11,12 @@
   "disc",
   "teeth",
   "ring pin hole",
-  "ring pin hole pattern"
+  "ring pin hole pattern",
+  "ring pin hole roof"
  ],
  "mass_kg": 0.1342,
  "mass_basis": "volume x te_mass.density PETG 1.27 g/cm3 (ASSUMED)",
- "volume_mm3": 105683.688,
+ "volume_mm3": 105668.898,
  "bbox": [
   -110.0,
   -110.0,
@@ -78,17 +79,18 @@
     106.0,
     110.0
    ],
-   "floor": "flat (web 4.0 to the root r 102)"
+   "floor": "flat (web 4.0 to the root r 102)",
+   "roof": "flat, tangent to the D4 circle on the +z_F side (build top), 4.0 bridge (12.6.5, lane C1 form)"
   },
   "seam": "cutter loft seam at the root-land midpoint beside space 0 (phase + 180 / z), twisting with the helix; disc seam theta 0",
-  "print_orientation": "flat, either face on the bed"
+  "print_orientation": "flat, -z_F face on the bed (build Z = +z_F): ring-pin hole roofs bridge at the build top"
  },
  "instances": [
   {
    "id": "te_ring_in",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 105683.688,
+   "volume_mm3": 105668.898,
    "bbox": [
     -110.0,
     -110.0,
@@ -99,9 +101,9 @@
    ],
    "mass_kg": 0.1342,
    "com": [
-    0.0,
     -0.0,
-    -48.1998
+    0.0012,
+    -48.2004
    ],
    "meshes_with": [
     "te_planet_in_090",

@@ -1,12 +1,12 @@
 {
  "key": {
-  "te_planet_out": 1796905561.4050777,
-  "te_planet_in": 1796907908.4998546,
-  "te_ring_out": 1796909486.4224231,
-  "te_ring_in": 1796911045.0295517,
-  "te_spider_out": 1796911064.5788026,
-  "te_spider_in": 1796897813.4868383,
-  "te_sun_shaft": 1796914667.2570882
+  "te_planet_out": 1796950148.7168646,
+  "te_planet_in": 1796950222.6123834,
+  "te_ring_out": 1796950715.935832,
+  "te_ring_in": 1796950751.3164628,
+  "te_spider_out": 1796950064.2387328,
+  "te_spider_in": 1796950069.3133688,
+  "te_sun_shaft": 1796950792.864027
  },
  "teeth": {
   "te_planet_out_030/mid": 40,
@@ -136,7 +136,7 @@
   "psru_sun_in": {
    "instance": "te_sun_shaft",
    "n": 18,
-   "max_dist": 4.958541558251498e-07,
+   "max_dist": 4.958541541039802e-07,
    "pass": true
   },
   "psru_ring_in": {
@@ -377,10 +377,10 @@
    "a": "te_planet_out_030",
    "b": "te_planet_pin_out_a",
    "common_mm3": 0.0,
-   "least": 0.0,
-   "want_least": 0.0,
+   "least": 0.15,
+   "want_least": 0.15,
    "pass": true,
-   "note": "output planet bore D20 on the D20 pin"
+   "note": "output planet bore D20.3 on the D20 pin (12.6.5 running fit, te_psru.planet_bore_clear 0.3)"
   },
   {
    "a": "te_spider_out",
@@ -413,10 +413,10 @@
    "a": "te_planet_out_150",
    "b": "te_planet_pin_out_b",
    "common_mm3": 0.0,
-   "least": 0.0,
-   "want_least": 0.0,
+   "least": 0.15,
+   "want_least": 0.15,
    "pass": true,
-   "note": "output planet bore D20 on the D20 pin"
+   "note": "output planet bore D20.3 on the D20 pin (12.6.5 running fit, te_psru.planet_bore_clear 0.3)"
   },
   {
    "a": "te_spider_out",
@@ -449,10 +449,10 @@
    "a": "te_planet_out_270",
    "b": "te_planet_pin_out_c",
    "common_mm3": 0.0,
-   "least": 0.0,
-   "want_least": 0.0,
+   "least": 0.15,
+   "want_least": 0.15,
    "pass": true,
-   "note": "output planet bore D20 on the D20 pin"
+   "note": "output planet bore D20.3 on the D20 pin (12.6.5 running fit, te_psru.planet_bore_clear 0.3)"
   },
   {
    "a": "te_spider_out",
@@ -485,10 +485,10 @@
    "a": "te_planet_in_018",
    "b": "te_planet_pin_in_e",
    "common_mm3": 0.0,
-   "least": 0.0,
-   "want_least": 0.0,
+   "least": 0.15,
+   "want_least": 0.15,
    "pass": true,
-   "note": "input planet bore D16 on the D16 pin"
+   "note": "input planet bore D16.3 on the D16 pin (12.6.5 running fit)"
   },
   {
    "a": "te_spider_in",
@@ -521,10 +521,10 @@
    "a": "te_planet_in_090",
    "b": "te_planet_pin_in_a",
    "common_mm3": 0.0,
-   "least": 0.0,
-   "want_least": 0.0,
+   "least": 0.15,
+   "want_least": 0.15,
    "pass": true,
-   "note": "input planet bore D16 on the D16 pin"
+   "note": "input planet bore D16.3 on the D16 pin (12.6.5 running fit)"
   },
   {
    "a": "te_spider_in",
@@ -557,10 +557,10 @@
    "a": "te_planet_in_162",
    "b": "te_planet_pin_in_b",
    "common_mm3": 0.0,
-   "least": 0.0,
-   "want_least": 0.0,
+   "least": 0.15,
+   "want_least": 0.15,
    "pass": true,
-   "note": "input planet bore D16 on the D16 pin"
+   "note": "input planet bore D16.3 on the D16 pin (12.6.5 running fit)"
   },
   {
    "a": "te_spider_in",
@@ -593,10 +593,10 @@
    "a": "te_planet_in_234",
    "b": "te_planet_pin_in_c",
    "common_mm3": 0.0,
-   "least": 0.0,
-   "want_least": 0.0,
+   "least": 0.15,
+   "want_least": 0.15,
    "pass": true,
-   "note": "input planet bore D16 on the D16 pin"
+   "note": "input planet bore D16.3 on the D16 pin (12.6.5 running fit)"
   },
   {
    "a": "te_spider_in",
@@ -629,10 +629,10 @@
    "a": "te_planet_in_306",
    "b": "te_planet_pin_in_d",
    "common_mm3": 0.0,
-   "least": 0.0,
-   "want_least": 0.0,
+   "least": 0.15,
+   "want_least": 0.15,
    "pass": true,
-   "note": "input planet bore D16 on the D16 pin"
+   "note": "input planet bore D16.3 on the D16 pin (12.6.5 running fit)"
   },
   {
    "a": "te_spider_in",
@@ -782,10 +782,10 @@
    "a": "te_sun_shaft",
    "b": "te_sun_bushing_upper",
    "common_mm3": 0.0,
-   "least": 0.0,
-   "want_least": 0.0,
+   "least": 0.1,
+   "want_least": 0.1,
    "pass": true,
-   "note": "journal D25 in the bushing"
+   "note": "journal D24.8 in the D25 bushing (12.6.5 running fit, te_sun.journal_clear 0.2)"
   },
   {
    "a": "te_sun_shaft",
@@ -978,7 +978,7 @@
   }
  ],
  "sweep_mine": {
-  "pairs": 2951,
+  "pairs": 3692,
   "common_over_1e-9": [],
   "over_0.01": []
  }

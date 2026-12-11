@@ -1,0 +1,4 @@
+QUEUE te_ring_out exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 35 s peak 0.48 GB
+QUEUE te_ring_in exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 35 s peak 0.48 GB
+QUEUE te_sun_shaft exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 45 s peak 0.7 GB
+QUEUE DONE

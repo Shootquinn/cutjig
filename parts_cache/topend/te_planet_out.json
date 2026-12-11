@@ -10,11 +10,12 @@
  "features": [
   "hub",
   "teeth",
-  "bore"
+  "bore",
+  "bore fit"
  ],
- "mass_kg": 0.3953,
+ "mass_kg": 0.3942,
  "mass_basis": "volume x te_mass.density PETG 1.27 g/cm3 (ASSUMED)",
- "volume_mm3": 311230.751,
+ "volume_mm3": 310356.029,
  "bbox": [
   -93.125,
   -101.163,
@@ -75,14 +76,25 @@
    "faces": 1928
   },
   "seam": "loft seam at the tooth-0 tip-land midpoint; chamfer cone seams at each end's tooth-0 centre; hub revolve seam theta 0 (planet frame)",
-  "print_orientation": "axis vertical, hub face on the bed"
+  "print_orientation": "axis vertical, hub face on the bed",
+  "bore_fit": {
+   "d": 20.3,
+   "on_pin_d": 20.0,
+   "clear": 0.3000000000000007,
+   "lead_in": 0.5,
+   "z": [
+    -101.3,
+    -72.3
+   ],
+   "note": "running fit on the pin (12.6.5)"
+  }
  },
  "instances": [
   {
    "id": "te_planet_out_030",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 103743.584,
+   "volume_mm3": 103452.01,
    "bbox": [
     10.798,
     -11.163,
@@ -91,11 +103,11 @@
     71.163,
     -71.3
    ],
-   "mass_kg": 0.1318,
+   "mass_kg": 0.1314,
    "com": [
     51.9615,
     30.0,
-    -84.6631
+    -84.6571
    ],
    "centre_xy": [
     51.961524,
@@ -135,7 +147,7 @@
    "id": "te_planet_out_150",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 103743.584,
+   "volume_mm3": 103452.01,
    "bbox": [
     -93.125,
     -11.163,
@@ -144,11 +156,11 @@
     71.163,
     -71.3
    ],
-   "mass_kg": 0.1318,
+   "mass_kg": 0.1314,
    "com": [
     -51.9615,
     30.0,
-    -84.6631
+    -84.6571
    ],
    "centre_xy": [
     -51.961524,
@@ -188,7 +200,7 @@
    "id": "te_planet_out_270",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 103743.584,
+   "volume_mm3": 103452.01,
    "bbox": [
     -41.163,
     -101.163,
@@ -197,11 +209,11 @@
     -18.837,
     -71.3
    ],
-   "mass_kg": 0.1318,
+   "mass_kg": 0.1314,
    "com": [
     -0.0,
     -60.0,
-    -84.6631
+    -84.6571
    ],
    "centre_xy": [
     -0.0,

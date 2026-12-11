@@ -64,7 +64,7 @@
   "psru_sun_in": {
    "instance": "te_sun_shaft",
    "n": 18,
-   "max_dist": 4.958541558251498e-07,
+   "max_dist": 4.958541541039802e-07,
    "pass": true
   },
   "psru_ring_in": {

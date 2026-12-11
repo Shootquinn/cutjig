@@ -9,11 +9,12 @@
  "frame": "z_F",
  "features": [
   "disc and bore",
-  "pin hole"
+  "pin hole",
+  "lead-in"
  ],
  "mass_kg": 0.4216,
  "mass_basis": "volume x te_mass.density PETG 1.27 g/cm3 (ASSUMED)",
- "volume_mm3": 331989.964,
+ "volume_mm3": 331945.981,
  "bbox": [
   -96.0,
   -96.0,
@@ -76,14 +77,20 @@
     -17.4
    ]
   },
-  "print_orientation": "flat, top face z_F -14.20 on the bed (pin holes and counterbore open upward)"
+  "print_orientation": "flat, top face z_F -14.20 on the bed (pin holes and counterbore open upward)",
+  "lead_in": {
+   "chamfer": 0.5,
+   "z": -26.2,
+   "holes": "5 pin-hole mouths and the bushing counterbore mouth",
+   "note": "press-in lead-in (12.6.5)"
+  }
  },
  "instances": [
   {
    "id": "te_spider_in",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 331989.964,
+   "volume_mm3": 331945.981,
    "bbox": [
     -96.0,
     -96.0,
@@ -96,7 +103,7 @@
    "com": [
     -0.0,
     -0.0,
-    -20.1375
+    -20.1367
    ]
   }
  ]

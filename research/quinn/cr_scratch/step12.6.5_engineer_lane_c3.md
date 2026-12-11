@@ -72,3 +72,37 @@ No C3 gear keeps its FCStd unchanged. If G3 and G4 are refused, the rings keep t
 | 8 | step12.6.4_c3/run_check.py (clipped meshes, fits, sweep, renders) | 15 min | 6 GB |
 
 The estimates are DERIVED from measured runs: a clipped gear boolean took 4 to 10 s at 6 GB (12.6.4 check), and opening a gear FCStd plus the preflight per Body takes minutes. Each job runs through `step12.6.4_c3/run_one.ps1`, which logs exit, sentinels, wall time and peak memory. Job 8 reruns the lane check after the gear edits; B5's clipped mesh rerun by the Software Engineer can replace it. Renders: the lead-ins and the 0.1 to 0.15 fits do not change the pictures. The ring roofs are under 2 mm, so no re-render in 12.6.5.
+
+## 6. B3 run (2026-12-10; one FreeCAD job at a time; logs `step12.6.4_c3/logs/`, exits.txt, queue_b3.txt, queue_b3b.txt; all MEASURED)
+
+All 7 parts are additive on their 12.6.4 FCStds (state "exploratory" at preflight). No full tooth rebuild.
+
+| Job | Sentinels | Wall | Peak | Removed | Clipped xor |
+|---|---|---|---|---|---|
+| te_spider_out | STEP8_PD_OK, TE_C3_RECORD_OK | 5 s | < 1 GB (poll 0.01) | 23.955 mm3 | 0 |
+| te_spider_in | both | 5 s | < 1 GB | 43.982 | 0 |
+| te_planet_out | both | 65 s | 0.64 GB | 291.574 per Body (3) | 0 |
+| te_planet_in | both | 75 s | 0.65 GB | per Body (5) | 0 |
+| te_ring_out, 1st run | STEP8_PD_FAIL, nothing saved | 371 s | 39.15 GB | 14.79 | 0 |
+| te_ring_out, rerun | both | 35 s | 0.48 GB | 14.790 | 0 |
+| te_ring_in | both | 35 s | 0.48 GB | 14.790 | 0 |
+| te_sun_shaft | both | 45 s | 0.70 GB | 72.189 | 0 |
+
+The te_ring_out first run used a sketch Pocket plus PolarPattern for the ring-pin roofs: 346 s at 39 GB. My outside-volume check then stopped it at a 1e-6 limit before anything was saved. `diag_ring.py` (one plain OCCT cut, 3.7 s) gives the same numbers. Inside the boxes 20.54 mm3 is removed (3 x 6.87 expected), while the whole-solid volume changes by 14.79. The 5.75 mm3 gap is OCCT volume-integration noise on the cut helical ring (5.4e-5 relative).
+
+Fix in c3lib:
+- The roofs became one Boolean of OCCT boxes with Refine off (plain_tool). The feature list is "ring pin hole roof", so the "pattern" feature is gone.
+- OUTSIDE_TOL is 1e-4 (DECLARED).
+- RefVolume is the measured Body volume.
+
+Lane check (`check_c3.py`, wanted gaps updated to 0.15 for the planets on the pins and 0.10 for the journal in the bushing; 933 s, about 1.1 GB working set at each 10 min poll):
+- 13 solids valid
+- Teeth 20 / 40 / 60 / 100, hands as designed
+- 12 tooth members within 2.01e-5
+- 16 meshes: common 0, least 0.1298 to 0.1315
+- 67 of 67 fits pass
+- Seat least 0, common 0
+- TE-M7: A/F 16.000, engagement 22.13, floor gap 2.00
+- Sweep 3692 pairs, 0 over 1e-9
+- 7 renders refreshed
+- Sun centre of mass x +0.0491 (TE-M4 correction 7 stands)

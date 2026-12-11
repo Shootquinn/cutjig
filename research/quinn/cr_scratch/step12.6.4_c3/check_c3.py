@@ -212,14 +212,14 @@ def nearest(iid, pool):
 
 for p_ in po:
     pin = nearest(p_, pin_o)
-    pair(p_, pin, 0.0, "output planet bore D20 on the D20 pin")
+    pair(p_, pin, 0.15, "output planet bore D20.3 on the D20 pin (12.6.5 running fit, te_psru.planet_bore_clear 0.3)")
     pair("te_spider_out", pin, 0.0, "pin in the spider blind hole, floor -111.10")
     for w in ("lo", "hi"):
         ws = {k: v for k, v in others.items() if k.startswith(f"te_thrust_washer_out_{w}")}
         pair(p_, nearest(p_, ws), 0.0, f"planet face on the {w} thrust washer")
 for p_ in pi:
     pin = nearest(p_, pin_i)
-    pair(p_, pin, 0.0, "input planet bore D16 on the D16 pin")
+    pair(p_, pin, 0.15, "input planet bore D16.3 on the D16 pin (12.6.5 running fit)")
     pair("te_spider_in", pin, 0.0, "pin in the spider blind hole, top -17.40")
     for w in ("lo", "hi"):
         ws = {k: v for k, v in others.items() if k.startswith(f"te_thrust_washer_in_{w}")}
@@ -232,7 +232,7 @@ for w in [k for k in others if k.startswith("te_thrust_washer_out_lo")]:
 for w in [k for k in others if k.startswith("te_thrust_washer_in_hi")]:
     pair("te_spider_in", w, 0.0, "upper input washer under the spider -26.20")
 pair("te_spider_in", "te_sun_bushing_upper", 0.0, "bushing in the D30 counterbore")
-pair("te_sun_shaft", "te_sun_bushing_upper", 0.0, "journal D25 in the bushing")
+pair("te_sun_shaft", "te_sun_bushing_upper", 0.1, "journal D24.8 in the D25 bushing (12.6.5 running fit, te_sun.journal_clear 0.2)")
 pair("te_sun_shaft", "te_ptfe_washer_sun_upper", 0.0, "hub top -27.20 on the upper PTFE")
 pair("te_spider_in", "te_ptfe_washer_sun_upper", 0.0, "upper PTFE under the input spider -26.20")
 pair("te_spider_in", "te_ptfe_washer_aft", 0.0, "aft PTFE on the input spider top -14.20")

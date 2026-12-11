@@ -1,0 +1,4 @@
+QUEUE te_planet_out exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 65 s peak 0.64 GB
+QUEUE te_planet_in exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 75 s peak 0.65 GB
+QUEUE te_ring_out exit 0 STEP8_PD_OK 0 TE_C3_RECORD_OK 0 FAIL 1 371 s peak 39.15 GB
+QUEUE STOP at te_ring_out

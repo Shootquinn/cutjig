@@ -12,11 +12,12 @@
   "teeth",
   "hex socket",
   "tie screw hole",
-  "tie nut pocket"
+  "tie nut pocket",
+  "journal fit"
  ],
- "mass_kg": 0.3575,
+ "mass_kg": 0.3574,
  "mass_basis": "volume x te_mass.density PETG 1.27 g/cm3 (ASSUMED)",
- "volume_mm3": 281480.833,
+ "volume_mm3": 281408.644,
  "bbox": [
   -62.0,
   -62.0,
@@ -381,14 +382,25 @@
   },
   "tie_screw": "ISO 4762 M5 x 50",
   "tie_tip_z": -58.3,
-  "print_orientation": "axis vertical, nose (z_F -104.80) on the bed; the male cone widens upward at 45 deg"
+  "print_orientation": "axis vertical, nose (z_F -104.80) on the bed; the male cone widens upward at 45 deg",
+  "journal_fit": {
+   "d": 24.8,
+   "on_bushing_d": 25.0,
+   "clear": 0.1999999999999993,
+   "z": [
+    -27.2,
+    -19.2
+   ],
+   "lead_in_top": 0.5,
+   "note": "running fit in te_sun_bushing_upper (12.6.5); hex socket line-to-line on the rod (TE-M7)"
+  }
  },
  "instances": [
   {
    "id": "te_sun_shaft",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 281480.833,
+   "volume_mm3": 281408.644,
    "bbox": [
     -62.0,
     -62.0,
@@ -397,11 +409,11 @@
     62.0,
     -19.2
    ],
-   "mass_kg": 0.3575,
+   "mass_kg": 0.3574,
    "com": [
     0.0491,
     -0.0,
-    -51.9645
+    -51.972
    ],
    "meshes_with": [
     "te_planet_out_030",
