@@ -1,6 +1,6 @@
 # Print list (Step 8.7.2)
 
-Source: results/step8_print_time.json (plan 297.6 h, MEASURED model volume at the ASSUMED 20 cm3/h rate, cap 300 h), results/probes/step8_parts.json (mass, print bbox, MEASURED).
+Source: results/step8_print_time.json (plan 297.0 h, MEASURED model volume at the ASSUMED 20 cm3/h rate, cap 300 h), results/probes/step8_parts.json (mass, print bbox, MEASURED).
 Mass is the solid CF-PC mass at printed.density 1250 kg/m3 (ASSUMED); filament use is lower. Hours are the planned machine hours per group divided by the count (DERIVED); the last column is for the real hours.
 
 ## Printed parts
@@ -22,7 +22,7 @@ Plan total 297.0 h of the 300 h cap (MEASURED model, ASSUMED rate); margin 3.0 h
 
 ## Print order
 
-FIX 6 (Designer 8.6.5): before the first print run a slicer pass on foot_saddle, tower and collet (real supports, real hours); record the real hours in the right column and compare the running total with 297.6. Print one collet size first, the other six on demand.
+FIX 6 (Designer 8.6.5): before the first print run a slicer pass on foot_saddle, tower and collet (real supports, real hours); record the real hours in the right column and compare the running total with 297.0. Print one collet size first, the other six on demand.
 
 | Order | Job | Planned h | Cumulative h | Real h (record) | Note |
 |---|---|---|---|---|---|
@@ -42,4 +42,4 @@ Cumulative with all seven collets 297.0 h; with one collet size 242.1 h.
 
 ## Printed share
 
-See the line printed by `python release/release_check.py` and the BOM section below.
+Printed share by part count: 37 of 73 shop-made pieces = 50.7 % printed; 37 of 96 all pieces = 38.5 % (the whole 30-6060 pieces and bought parts count in the second figure only). Same sentence as bom.md.

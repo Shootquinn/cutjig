@@ -2,6 +2,7 @@
 generators for bom_stock_allocation.md, bom_purchased.md, report_assumptions.md.
 Counts come from this script, not from prose.
 Run: python build_parts/bom_tools.py   (rewrites the three markdown files from params.yaml)"""
+import json
 import math
 import pathlib
 import re
@@ -102,10 +103,52 @@ def check_assumptions_md(params, text):
     return errs
 
 
+
+# ---------------------------------------------------------------- counts of the built jig
+def _instances(stem):
+    return json.loads((ROOT / "parts_cache" / "step8" / f"{stem}.json").read_text(encoding="utf-8"))["instances"]
+
+
+def jig_counts(p):
+    """Counts of the build of record: parts_cache/step8 instances and params.yaml callouts. Shared by gen_stock_md, gen_purchased_md and release/gen_release.py."""
+    g = lambda k: common.get(p, k)
+    n_brackets = len(_instances("t_joint"))
+    n_saddles = len(_instances("foot_saddle"))
+    n_towers = len(_instances("tower"))
+    cb = _instances("t_crossbar")[0]["bbox"]            # [x0, y0, z0, x1, y1, z1]
+    ply = g("base.plywood_bolts")
+    ply_cross = sum(1 for _x, y in ply if cb[1] <= y <= cb[4])
+    t = {
+        "brackets": n_brackets,
+        "saddle": n_saddles * g("base.t_foot_bolts")[0],
+        "plywood": len(ply),
+        "plywood_crossbar": ply_cross,
+        "plywood_stem": len(ply) - ply_cross,
+        "stand": len(g("base.stand_node_bolts")),
+        "t_joint": n_brackets * g("hardware.tnuts_per_bracket"),
+        "tower_skirt": n_towers * g("tower.skirt_bolts")[0],
+        "saddles": n_saddles,
+        "towers": n_towers,
+        "columns": len(_instances("column")),
+    }
+    t["roll_in_total"] = t["saddle"] + t["plywood"] + t["stand"] + t["t_joint"] + t["tower_skirt"]
+    t["roll_in_base"] = t["roll_in_total"] - t["tower_skirt"]
+    cbb = _instances("column")[0]["bbox"]
+    t["column_len"] = round(cbb[5] - cbb[2], 2)
+    pack = int(re.search(r"(\d+)-pack", str(g("hardware.tnut_sku"))).group(1))
+    t["spare_fraction"] = g("hardware.spare_fraction")
+    t["packs"] = math.ceil(t["roll_in_total"] * (1 + t["spare_fraction"]) / pack)
+    t["pack_size"] = pack
+    t["spares"] = t["packs"] * pack - t["roll_in_total"]
+    return t
+
 # ---------------------------------------------------------------- generators
 def gen_stock_md(p):
     onhand = common.get(p, "stock.on_hand")
-    members = common.get(p, "frame.members")
+    n = jig_counts(p)
+    col_len = int(round(n["column_len"]))
+    members = [{"id": "C", "source_mm": col_len, "cut_mm": col_len, "qty": n["columns"],
+                "role": "columns a, b and c, whole length (ruling 17); built from parts_cache/step8 column"}] + list(common.get(p, "frame.members"))
     L = ["## On hand", "", "| Length_mm | Qty | Total_mm |", "|---|---|---|"]
     for r in onhand:
         L.append(f"| {r['length']} | {r['qty']} | {r['length'] * r['qty']} |")
@@ -125,35 +168,35 @@ def gen_stock_md(p):
         L.append(f"| {s} | {r['qty']} | {pieces} | {r['qty'] - pieces} | {cut_sum} | {s * r['qty'] - cut_sum} |")
     L += ["", f"Jig consumes {used_total} mm of {tot} mm; {tot - used_total} mm remains for other projects (computed).", ""]
     L += ["## Extra cuts", "", "| Member | Source_mm | Cut_mm | Qty | Note |", "|---|---|---|---|---|"]
-    L += ["", f"None required at Step 1. Cut-to-order lengths of 30-6060 are allowed (${common.get(p, 'stock.cut_cost'):.2f} per cut, DECLARED) and are listed only in this table when added.", ""]
+    L += ["", "None. Every 30-6060 member is a whole piece from stock on hand.", ""]
     return "\n".join(L)
 
 
 def gen_purchased_md(p):
+    """Purchased 80/20 hardware of the build of record; counts equal release/bom.md Bought and Fasteners (jig_counts)."""
     g = lambda k: common.get(p, k)
-    bpj, tpb = g("hardware.brackets_per_joint"), g("hardware.tnuts_per_bracket")
-    pj = g("hardware.purchased_bracket_joints")
-    brackets = pj * bpj                      # purchased
-    printed = g("hardware.printed_bracket_joints") * g("hardware.printed_brackets_per_joint")      # C6 option (a): one printed bracket per support-end joint
-    all_brackets = brackets + printed        # T-nuts and screws serve purchased and printed brackets
-    tn_base = all_brackets * tpb + g("hardware.baseplate_fasteners")
-    spare = g("hardware.spare_fraction")
-    tn = math.ceil(tn_base * (1 + spare))
-    scr_br = math.ceil(all_brackets * tpb * (1 + spare))
-    scr_bp = math.ceil(g("hardware.baseplate_fasteners") * (1 + spare))
+    n = jig_counts(p)
+    tpb = g("hardware.tnuts_per_bracket")
+    brackets = n["brackets"]
+    m6_16 = brackets * tpb
+    m6_22 = n["saddle"] + n["stand"]
+    m6_25 = n["plywood"]
+    m6_25_skirt = n["tower_skirt"]
+    fender = n["saddle"] + n["plywood"] + n["stand"]
     L = ["## Brackets", "",
          "| Class | Candidate SKU | Qty | Note |", "|---|---|---|---|",
-         f"| full-size 30-series corner bracket, leg at least {g('hardware.bracket_leg_min')} mm | {g('hardware.bracket_sku')} | {brackets} | {pj} outer-corner joints x {bpj}; verify SKU and leg length at purchase |", "",
-         f"Superseded: {g('hardware.bracket_sku_superseded')}. Source: Step 2 bracket choice rule (full-size only, per joint). Bracket count is ASSUMED. {printed} printed brackets (not purchased) take the {g('hardware.printed_bracket_joints')} plate-support ends: {g('hardware.printed_bracket')}.", ""]
+         f"| full-size 30-series corner bracket, leg at least {g('hardware.bracket_leg_min')} mm | {g('hardware.bracket_sku')} | {brackets} | one T joint (stem to crossbar), {brackets} brackets, {tpb} T-nuts each; verify SKU and leg length at purchase |", "",
+         f"Superseded: {g('hardware.bracket_sku_superseded')}. Source: bracket choice rule (full-size only, per joint). No printed bracket is part of this build.", ""]
     L += ["## T-nuts", "",
           "| Type | Candidate SKU | Qty | Note |", "|---|---|---|---|",
-          f"| M6 spring-ball roll-in | {g('hardware.tnut_sku')} | {tn} | {all_brackets} brackets (purchased and printed) x {tpb} + {g('hardware.baseplate_fasteners')} base plate, plus {int(spare * 100)} % spares; fit in the 30 slot is declared by use (hardware.tnut_fit_30series) |", ""]
+          f"| M6 spring-ball roll-in | {g('hardware.tnut_sku')} | {n['roll_in_total']} | {n['saddle']} saddle + {n['plywood']} plywood + {n['stand']} stand + {n['t_joint']} t_joint + {n['tower_skirt']} tower skirt; buy {n['packs']} packs of {n['pack_size']} ({n['packs'] * n['pack_size']}, {n['spares']} spare); fit in the 30 slot is declared by use (hardware.tnut_fit_30series) |", ""]
     L += ["## Fasteners", "",
           "| Item | Qty | Note |", "|---|---|---|",
-          f"| M6 x {g('hardware.screw_length_bracket')} stainless button or socket head screw | {scr_br} | bracket to T-nut |",
-          f"| M6 x {g('hardware.screw_length_baseplate')} stainless socket head screw | {scr_bp} | base plate to frame T-nuts |",
-          f"| M6 stainless flat washer | {scr_br + scr_bp} | one per screw |", "",
-          "Stainless M6 for non-80/20 joints. On-hand screw inventory is treated as nil (Design Notes 12); lengths follow the QMRD3 inventory list. Counts are computed by build_parts/bom_tools.py from params.yaml `hardware.*` and `frame.joints`.", ""]
+          f"| M6 x {g('hardware.screw_length_bracket')} socket head screw | {m6_16} | bracket to T-nut |",
+          f"| M6 x 22 socket head screw | {m6_22} | foot saddles {n['saddle']}, stand receiver {n['stand']} |",
+          f"| M6 x 25 socket head screw | {m6_25} | plywood to frame T-nuts ({m6_25_skirt} more M6 x 25 hold the tower skirts) |",
+          f"| M6 fender washer | {fender} | one per saddle, plywood and stand bolt |", "",
+          "Counts are computed by build_parts/bom_tools.py from parts_cache/step8 and params.yaml (base.*, hardware.*, tower.skirt_bolts) and equal release/bom.md.", ""]
     return "\n".join(L)
 
 
