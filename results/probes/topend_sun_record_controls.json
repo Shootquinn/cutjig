@@ -1,0 +1,143 @@
+{
+ "sentinel": "SUN_RECORD_CONTROL_OK",
+ "nominal": {
+  "clipped": {
+   "name": "Pocket",
+   "type": "Pocket",
+   "sketch": "PocketSketch",
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    5.0
+   ],
+   "nominal_dir": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "effective_dir": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "reversed": false,
+   "midplane": false,
+   "half_space_ok": true,
+   "dv_sign_ok": true,
+   "clipped": true,
+   "dv": -108.0,
+   "changed_volume": 108.0,
+   "along_min": 0.0,
+   "along_max": 3.0
+  },
+  "full": {
+   "name": "Pocket",
+   "type": "Pocket",
+   "sketch": "PocketSketch",
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    5.0
+   ],
+   "nominal_dir": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "effective_dir": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "reversed": false,
+   "midplane": false,
+   "half_space_ok": true,
+   "dv_sign_ok": true,
+   "clipped": false,
+   "dv": -108.0,
+   "changed_volume": 108.0,
+   "along_min": 0.0,
+   "along_max": 3.0
+  }
+ },
+ "reversed": {
+  "clipped": {
+   "name": "Pocket",
+   "type": "Pocket",
+   "sketch": "PocketSketch",
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    5.0
+   ],
+   "nominal_dir": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "effective_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "reversed": true,
+   "midplane": false,
+   "half_space_ok": false,
+   "dv_sign_ok": true,
+   "clipped": true,
+   "dv": -107.99999999999955,
+   "changed_volume": 108.0,
+   "along_min": -3.0,
+   "along_max": 0.0
+  },
+  "full": {
+   "name": "Pocket",
+   "type": "Pocket",
+   "sketch": "PocketSketch",
+   "normal": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    0.0,
+    0.0,
+    5.0
+   ],
+   "nominal_dir": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "effective_dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "reversed": true,
+   "midplane": false,
+   "half_space_ok": false,
+   "dv_sign_ok": true,
+   "clipped": false,
+   "dv": -107.99999999999955,
+   "changed_volume": 108.0,
+   "along_min": -3.0,
+   "along_max": 0.0
+  }
+ }
+}
