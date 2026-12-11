@@ -342,8 +342,6 @@ def bom_md():
     spools = math.ceil(FIL_KG / 0.8)
     o_bear = oi("Anchor and guide bearing bore and seat sizes (ID 10 x OD 26)", "Bought: Anchor and guide bearings", "Confirm the bearing size against the top-end release's lift-stack note before ordering", "before the bearings are ordered")
     o_coup = oi("Shaft coupling bore sizes (motor shaft 5 mm, screw end D8)", "Bought: Shaft coupling", "Measure the motor shaft in hand and the turned screw end; order the coupling bores to match", "before the couplings are ordered")
-    o_sw = oi("Home switch: owned or bought", "Bought: Home switch", "Sean states whether switches are in the shop; buy 3 if not", "before the order is placed")
-    o_lock = oi("Padlock for the isolator hasp", "Bought: 2-pole DC isolator", "Sean states whether a padlock is owned; the hasp takes the padlock and the tag hangs on the hasp", "before the order is placed")
     o_drv = oi("Step-stick driver model and Vref setting", "Bought: step-stick drivers", f"Name the driver model at the bench and set Vref {VREF_V:g} V with a meter before the first powered check", "assembly step 23")
     o_stock = oi("Blank sizes in Stock to buy", "Stock to buy", f"Check each blank against the supplier's bar sizes (rule: {STOCK_BLANK_RULE})", "before the stock is ordered")
     o_spare = oi("Fastener spares of 10 %", "Fasteners and inserts", "Confirm the spares count when the packs are chosen", "when the fasteners are ordered")
@@ -355,7 +353,8 @@ def bom_md():
         ["Lift motor", "StepperOnline 17HS19-2004S1, NEMA 17", 3, 0, "on hand (at least 6 NEMA 17)", "owned", 0, "DECLARED", "liftmotor.model"],
         ["Step-stick driver", f"step-stick motor driver, Vref {VREF_V:g} V (Sean's own; model named at the bench)", N_DRIVERS, 0, "on hand", "owned", 0, f"user's, ASSUMED model ({o_drv})", "one per lift motor; the drivers are not bought"],
         ["Power supply", f"{SUPPLY_V} V DC supply sized for {N_DRIVERS} x {L_('liftmotor.rated_current'):.1f} A = {SUPPLY_A:.1f} A", 1, 0, "buy", "buy", 1, "DECLARED", "feeds the three drivers through the isolator"],
-        ["Isolator", f"2-pole DC isolator rated for {SUPPLY_V} V DC and at least {SUPPLY_A:.1f} A, with a lockout hasp", 1, 0, "buy", "buy", 1, f"DECLARED, padlock open ({o_lock})", "cuts both supply poles; the lockout tag hangs on the hasp"],
+        ["Isolator", f"2-pole DC isolator rated for {SUPPLY_V} V DC and at least {SUPPLY_A:.1f} A, with a lockout hasp", 1, 0, "buy", "buy", 1, f"DECLARED", "cuts both supply poles; the padlock and the lockout tag hang on the hasp"],
+        ["Padlock", "padlock that fits the isolator hasp", 1, 0, "on hand", "owned", 0, "DECLARED (owned, Sean 2026-12-10)", "locks the isolator open while the drivers are locked out"],
         ["Lockout tag", "lockout tag for the isolator hasp", 1, 0, "buy", "buy", 1, "DECLARED", "hung on the isolator hasp while the drivers are locked out"],
         ["Lift nut", "Dold Mechatronik EBFM14x3 item 25465 RH, gunmetal flange nut DIN 103", 3, 0, "buy", "buy", 3, "DECLARED", "jackscrew.nut_model; grease KP2K-30"],
         ["Lead screw bar", "Tr14x3 RH, 1000 mm lengths", 3, 0, "buy", "buy", 3, "DECLARED", f"bar bought plain, ends turned in the shop; cut to {BAR:g} (jackscrew.bar_length)"],
@@ -368,7 +367,7 @@ def bom_md():
         ["Anchor and guide bearings", "ID 10 x OD 26 deep groove or angular contact (D26 seats in anchor_block and top_guide)", 9, 0, "buy", "buy", 9, f"ASSUMED ({o_bear})", "2 per anchor + 1 per guide, from the D20 / D26 / D18 bores"],
         ["Shaft coupling", "5 mm to 8 mm flexible, 20 long", 3, 0, "buy", "buy", 3, f"ASSUMED ({o_coup})", "liftmotor.coupling_length"],
         ["Jackscrew locknut", "M10 x 0.75", 3, 0, "buy", "buy", 3, "DECLARED", "Designer P-4"],
-        ["Home switch", "microswitch, 2 x M2.5", 3, 0, "buy", "buy", 3, f"ASSUMED ({o_sw})", "Quinn's switch; top_guide.switch_tab"],
+        ["Home switch", "microswitch, 2 x M2.5", 3, 0, "on hand", "owned", 0, "DECLARED (owned, Sean 2026-12-10)", "Quinn's switch; top_guide.switch_tab"],
         ["Grease", "KP2K-30 (DIN 51502, NLGI 2 EP)", 1, 0, "buy", "buy", 1, "DECLARED", "jackscrew.lube_rule"],
         ["Steel shim set", f"steel shim stock {SHIM_TXT}", 1, 0, "buy", "buy", 1, "DECLARED", f"descent.shim_set; goes under the three descent pads, set coplanar to {PAD_TOL:g} mm"],
         ["Filament", "Prusament PC Blend Carbon Fiber, 800 g spool", spools, 1, "buy", "buy", spools + 1, "DERIVED", f"{FIL_KG:.1f} kg from the print plan; {spools} spools = {spools * 0.8:.1f} kg, one more for reprints"],
