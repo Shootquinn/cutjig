@@ -159,3 +159,16 @@ B6-3 result: te_ring_in 339.4 s, te_ring_out 331.7 s (no STEP); 33 reused (te_su
 | B6-4 step_parity_invariants.py te_sun_shaft, te_ring_in, te_ring_out | fg | research/quinn/cr_scratch/step12.6.5_probe/logs/b6_step_inv.log | 2026-12-10 20:32:43 | about 1 min |
 B6-4 result: STEP_INV_OK 3 parts 36.4 s; remerged STEP8_FCSTD_PROBE_OK 35 parts; FP-9 by property comparison ok on all 11 gear-list instances under R-B6-5.
 | B6-5 probe_topend.py (95 fits, fresh assembly) | win 4424 | research/quinn/cr_scratch/step12.6.5_probe/logs/b6_probe_topend.log | 2026-12-10 20:33:30 | about 56 min; stops: 30 min no TOPEND_STAGE, 40 GB, 4 h |
+| B6-6 wrapper_control.py (r2 wrapper) | fg | research/quinn/cr_scratch/step12.6.5_probe/logs/b6_wrapper_control.log | 2026-12-10 21:30:01 | under 1 min |
+B6-5 result: TOPEND_PROBE_OK 35 parts, 42195 pairs, 3386.0 s; peak working set seen 5564 MB; stages internal_sweep 82.1, holes 1676.6, mesh_relations 1740.3, race 3187.1, assembly 3265.0 (assembly exists). over empty, unresolved empty; 95 fits all ok (te_spider_in over te_sun_shaft face gap 0.5000).
+B6-6 result: WRAPPER_CONTROL_OK, 2 parts, 8 instances, 0 differences.
+| B6-7 pytest -m s4 | pytest | research/quinn/cr_scratch/step12.6.5_probe/logs/b6_pytest_s4.log | 2026-12-10 21:30:09 | under 2 min |
+| B6-8 pytest -m s5 | pytest | research/quinn/cr_scratch/step12.6.5_probe/logs/b6_pytest_s5.log | 2026-12-10 21:30:29 | under 1 min |
+B6-7 result: -m s4 35 passed, 1 failed. B6-8 result: -m s5 8 passed, 1 failed.
+
+| Test | Reason | Owner |
+|---|---|---|
+| TE-B7 tooth_count_one_tool | te_ring_in, te_ring_out: 2 PartDesign::Boolean, rule is one. Features: disc, teeth, ring pin hole, ring pin hole pattern, ring pin hole roof; the second Boolean is the roof (B3 additive, clipped in B6), not a tooth tool. Tooth counts pass | Lane C3 (roof as a Boolean) or test amendment (below) |
+| TE-B9 volume_and_bbox | FP-6 only, 56 rows: record JSON bbox looser than the FCStd optimal bbox on BSpline gear faces: te_planet_in, te_ring_in, te_ring_out z ±1.000 (= tool_ext, the tooth-surface span past each face); te_drill_flange, te_iris_bevel 1.074 radial, 0.326 z; te_pinion_drill / iris 0.46 to 0.94; te_planet_out. FP-5 volume rows all pass | Builder record bbox (C3 lib pd_te_planet_out.py record(): Shape.BoundBox; bevel lane pd_te_drill_flange.py and the pinion builder): record the bbox with optimalBoundingBox(True, False) |
+
+Proposed amendment (not applied), TE-B7: count only Booleans labelled as tooth tools (label contains "teeth"), the roof Boolean declared by label. Control: a ring with "teeth" plus a second "teeth 2" Boolean fires; "teeth" plus "ring pin hole roof" passes.

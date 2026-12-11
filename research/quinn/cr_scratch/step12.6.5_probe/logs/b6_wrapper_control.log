@@ -1,0 +1,7 @@
+single two-part run ok=True 0.5 s
+RUNNER_PART te_rod ok 0.4 s
+RUNNER_PART te_cross_pin ok 0.4 s
+STEP8_FCSTD_PROBE_OK 2 parts, 2 FCStd found (per-part runner)
+
+2 parts, 8 instances compared; 0 differences
+WRAPPER_CONTROL_OK

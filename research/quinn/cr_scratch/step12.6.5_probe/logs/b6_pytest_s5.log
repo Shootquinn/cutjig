@@ -1,0 +1,29 @@
+F........                                                                [100%]
+================================== FAILURES ===================================
+_________________________ test_TE_B9_volume_and_bbox __________________________
+
+    @te(5)
+    def test_TE_B9_volume_and_bbox():
+>       fail(te_b9(fprobe(), records()))
+
+tests\test_topend.py:1763: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B9 part te_drill_flange/te_drill_flange: FP-6 bbox xmin -168.268 vs JSON -169.342 (off +1.074, limit 0.349)', 'TE...9)', 'TE-B9 part te_iris_bevel/te_iris_bevel: FP-6 bbox xmin -168.268 vs JSON -169.342 (off +1.074, limit 0.349)', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 56 error(s); first: TE-B9 part te_drill_flange/te_drill_flange: FP-6 bbox xmin -168.268 vs JSON -169.342 (off +1.074, limit 0.349)
+E         TE-B9 part te_drill_flange/te_drill_flange: FP-6 bbox ymin -168.268 vs JSON -169.342 (off +1.074, limit 0.349)
+E         TE-B9 part te_drill_flange/te_drill_flange: FP-6 bbox zmin -10.504 vs JSON -10.830 (off +0.326, limit 0.033)
+E         TE-B9 part te_drill_flange/te_drill_flange: FP-6 bbox xmax 168.268 vs JSON 169.342 (off -1.074, limit 0.349)
+E         TE-B9 part te_drill_flange/te_drill_flange: FP-6 bbox ymax 168.268 vs JSON 169.342 (off -1.074, limit 0.349)
+E         TE-B9 part te_iris_bevel/te_iris_bevel: FP-6 bbox xmin -168.268 vs JSON -169.342 (off +1.074, limit 0.349)
+E         TE-B9 part te_iris_bevel/te_iris_bevel: FP-6 bbox ymin -168.268 vs JSON -169.342 (off +1.074, limit 0.349)
+E         TE-B9 part te_iris_bevel/te_iris_bevel: FP-6 bbox xmax 168.268 vs JSON 169.342 (off -1.074, limit 0.349)
+E       assert not ['TE-B9 part te_drill_flange/te_drill_flange: FP-6 bbox xmin -168.268 vs JSON -169.342 (off +1.074, limit 0.349)', 'TE...9)', 'TE-B9 part te_iris_bevel/te_iris_bevel: FP-6 bbox xmin -168.268 vs JSON -169.342 (off +1.074, limit 0.349)', ...]
+
+tests\test_topend.py:115: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_topend.py::test_TE_B9_volume_and_bbox - AssertionError: 56 ...
+1 failed, 8 passed, 129 deselected in 1.22s

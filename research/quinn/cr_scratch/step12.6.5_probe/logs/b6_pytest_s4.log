@@ -1,0 +1,23 @@
+........F...........................                                     [100%]
+================================== FAILURES ===================================
+_______________________ test_TE_B7_tooth_count_one_tool _______________________
+
+    @te(4)
+    def test_TE_B7_tooth_count_one_tool():
+>       fail(te_b7(tprobe(), records(), params()))
+
+tests\test_topend.py:1355: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-B7 te_ring_in/te_ring_in: 2 PartDesign::Boolean, teeth from one required', 'TE-B7 te_ring_out/te_ring_out: 2 PartDesign::Boolean, teeth from one required']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 2 error(s); first: TE-B7 te_ring_in/te_ring_in: 2 PartDesign::Boolean, teeth from one required
+E         TE-B7 te_ring_out/te_ring_out: 2 PartDesign::Boolean, teeth from one required
+E       assert not ['TE-B7 te_ring_in/te_ring_in: 2 PartDesign::Boolean, teeth from one required', 'TE-B7 te_ring_out/te_ring_out: 2 PartDesign::Boolean, teeth from one required']
+
+tests\test_topend.py:115: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_topend.py::test_TE_B7_tooth_count_one_tool - AssertionError...
+1 failed, 35 passed, 102 deselected in 19.30s
