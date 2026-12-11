@@ -348,7 +348,7 @@ def fit_check(fit, shapes, p, common, pid_of=None):
             r["error"] = "part not built"
             return r
         z = common.get(p, fit["z_key"])
-        gs = [za - zb for za, ba in z_faces(a, z, -1) for zb, bb in z_faces(b, z, +1)
+        gs = [za - zb for za, ba in z_faces(a, z, -1) for zb, bb in z_faces(b, z - fit["want"], +1)   # R-B6-1: lower face at z_key - want
               if min(ba.XMax, bb.XMax) > max(ba.XMin, bb.XMin) and min(ba.YMax, bb.YMax) > max(ba.YMin, bb.YMin)]
         if not gs:
             r["error"] = "no facing seat faces at z_key"

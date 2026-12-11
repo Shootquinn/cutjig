@@ -1,8 +1,6 @@
 {
- "sentinel": null,
- "failed": [
-  "te_sun_shaft"
- ],
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "failed": [],
  "run_started_epoch": 1796955431.951647,
  "freecad_version": "1.1.4",
  "cache": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\parts_cache\\topend",
@@ -19284,9 +19282,9 @@
        "constraints": 3
       }
      ],
-     "params_sha": "7a54bb009c705675cbdef6a5b3c309c94f3f6eed9c5c349bd79cd7681f679bfb",
+     "params_sha": "bd28fc2704c2a9e0db579f6405b3f825251c1d0d4cc1f39fc6132ed6f2326c8d",
      "shape": true,
-     "volume": 105668.89797083205,
+     "volume": 105663.43772422761,
      "valid": true,
      "solids": 1,
      "bbox": [
@@ -19294,13 +19292,13 @@
       -110.0000001,
       -56.20000010000001,
       110.0000001,
-      110.00000010654625,
+      110.00000010826493,
       -40.199999899999995
      ],
      "com": [
-      -1.5081452410112421e-06,
-      0.0012092499173367258,
-      -48.20036406909384
+      2.0535772820517355e-08,
+      -2.3216767752258035e-05,
+      -48.20013704193032
      ],
      "bbox_min": [
       -110.0000001,
@@ -19313,24 +19311,24 @@
       "method": "invariants",
       "invariants": {
        "volume": [
-        105668.89797083205,
-        105663.19883812222
+        105663.43772422761,
+        105661.56887990049
        ],
        "area": [
-        45197.62265864552,
-        45197.46724859562
+        45207.53566252788,
+        45207.48462843938
        ],
        "com_x": [
-        -1.5081452410112421e-06,
-        6.536694578260084e-09
+        2.0535772820517355e-08,
+        4.940341598960238e-07
        ],
        "com_y": [
-        0.0012092499173367258,
-        1.4555075455744599e-06
+        -2.3216767752258035e-05,
+        0.0005685164845137193
        ],
        "com_z": [
-        -48.20036406909384,
-        -48.20030206379256
+        -48.20013704193032,
+        -48.200312402028246
        ],
        "xmin": [
         -110.0,
@@ -19349,26 +19347,26 @@
         110.0
        ],
        "ymax": [
-        110.00052850647405,
-        110.00004181191031
+        110.0006062167859,
+        110.0000416451941
        ],
        "zmax": [
         -39.19999999999909,
         -39.19999999999
        ],
        "n_faces": [
-        2434,
-        2434
+        2440,
+        2440
        ],
        "n_edges": [
-        5466,
-        5466
+        5475,
+        5475
        ]
       },
       "com": [
-       6.536694578260084e-09,
-       1.4555075455744599e-06,
-       -48.20030206379256
+       4.940341598960238e-07,
+       0.0005685164845137193,
+       -48.200312402028246
       ],
       "bbox_min": [
        -110.0,
@@ -19378,7 +19376,7 @@
      }
     }
    },
-   "mtime": 1796950751.3164628,
+   "mtime": 1796961258.952937,
    "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_ring_in.step",
    "step_exists": true,
    "step_skipped": true,
@@ -19482,9 +19480,9 @@
        "constraints": 3
       }
      ],
-     "params_sha": "7a54bb009c705675cbdef6a5b3c309c94f3f6eed9c5c349bd79cd7681f679bfb",
+     "params_sha": "bd28fc2704c2a9e0db579f6405b3f825251c1d0d4cc1f39fc6132ed6f2326c8d",
      "shape": true,
-     "volume": 105668.8980156225,
+     "volume": 105663.43776782978,
      "valid": true,
      "solids": 1,
      "bbox": [
@@ -19492,13 +19490,13 @@
       -110.0000001,
       -88.3000001,
       110.0000001,
-      110.00000010654625,
+      110.00000010826493,
       -72.29999989999999
      ],
      "com": [
-      -1.5173080160020339e-06,
-      0.0012092780079309134,
-      -80.3003640724118
+      1.1451667892159116e-08,
+      -2.3188696181188363e-05,
+      -80.30013704524674
      ],
      "bbox_min": [
       -110.0000001,
@@ -19511,24 +19509,24 @@
       "method": "invariants",
       "invariants": {
        "volume": [
-        105668.8980156225,
-        105663.198882279
+        105663.43776782978,
+        105661.56892422642
        ],
        "area": [
-        45197.62267520913,
-        45197.46726512501
+        45207.5356790589,
+        45207.484644973076
        ],
        "com_x": [
-        -1.5173080160020339e-06,
-        -2.561690678929985e-09
+        1.1451667892159116e-08,
+        4.849977421909576e-07
        ],
        "com_y": [
-        0.0012092780079309134,
-        1.4836122148042022e-06
+        -2.3188696181188363e-05,
+        0.0005685445223800935
        ],
        "com_z": [
-        -80.3003640724118,
-        -80.3003020671086
+        -80.30013704524674,
+        -80.3003124053435
        ],
        "xmin": [
         -110.0,
@@ -19547,26 +19545,26 @@
         110.0
        ],
        "ymax": [
-        110.00052850647401,
-        110.0000418119103
+        110.0006062167859,
+        110.0000416451941
        ],
        "zmax": [
         -71.299999999997,
         -71.29999999999
        ],
        "n_faces": [
-        2434,
-        2434
+        2440,
+        2440
        ],
        "n_edges": [
-        5466,
-        5466
+        5475,
+        5475
        ]
       },
       "com": [
-       -2.561690678929985e-09,
-       1.4836122148042022e-06,
-       -80.3003020671086
+       4.849977421909576e-07,
+       0.0005685445223800935,
+       -80.3003124053435
       ],
       "bbox_min": [
        -110.0,
@@ -19576,7 +19574,7 @@
      }
     }
    },
-   "mtime": 1796950715.935832,
+   "mtime": 1796961226.7023811,
    "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_ring_out.step",
    "step_exists": true,
    "step_skipped": true,
@@ -21416,6 +21414,267 @@
    "mtime": 1796898268.4216247,
    "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_sun_bushing_upper.step",
    "step_exists": true
+  },
+  "te_sun_shaft": {
+   "fcstd": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\parts_cache\\topend\\te_sun_shaft.FCStd",
+   "exists": true,
+   "instances": {
+    "te_sun_shaft": {
+     "type": "PartDesign::Body",
+     "n_features": 6,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Boolean",
+      "PartDesign::Pocket",
+      "PartDesign::Pocket",
+      "PartDesign::Pocket",
+      "PartDesign::Groove"
+     ],
+     "tip": "journal_fit",
+     "features": [
+      {
+       "name": "hex_socket",
+       "type": "Pocket",
+       "sketch": "HexSocketSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -26.2
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "clipped": true,
+       "dv": -5349.681405998301,
+       "changed_volume": 5349.6814062895355,
+       "along_min": 1.0000000000000036,
+       "along_max": 25.13
+      },
+      {
+       "name": "tie_screw_hole",
+       "type": "Pocket",
+       "sketch": "TieHoleSketch",
+       "normal": [
+        1.2246467991473532e-16,
+        0.0,
+        -1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -104.8
+       ],
+       "nominal_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "effective_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "clipped": true,
+       "dv": -1116.6398388377856,
+       "changed_volume": 1116.639838810322,
+       "along_min": 3.3677786976552215e-16,
+       "along_max": 47.0
+      },
+      {
+       "name": "tie_nut_pocket",
+       "type": "Pocket",
+       "sketch": "TieNutPocketSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -61.25
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "clipped": true,
+       "dv": -1180.8928428098443,
+       "changed_volume": 1180.8928429991288,
+       "along_min": 0.0,
+       "along_max": 5.200000000000017
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "shaft_and_journal",
+       "axis_object": "ShaftSketch",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "ShaftSketch",
+       "dof": 0,
+       "geometry": 20,
+       "constraints": 62
+      },
+      {
+       "name": "HexSocketSketch",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      },
+      {
+       "name": "TieHoleSketch",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "TieNutPocketSketch",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "JournalFitSketch",
+       "dof": 0,
+       "geometry": 7,
+       "constraints": 21
+      }
+     ],
+     "params_sha": "8b05f160bb3ba30c9020bcb64c1fde10d0870c439d5ee6ca3db6a3ea11f2b63b",
+     "shape": true,
+     "volume": 281316.4421601501,
+     "valid": true,
+     "solids": 1,
+     "bbox": [
+      -61.99995410550734,
+      -61.99995410550734,
+      -104.8,
+      61.99995410550734,
+      61.99995410550734,
+      -19.699999999999996
+     ],
+     "com": [
+      0.04913294764408753,
+      -1.980865467069762e-08,
+      -51.982632518533904
+     ],
+     "bbox_min": [
+      -61.99995410550734,
+      -61.99995410550734,
+      -104.8
+     ],
+     "found": true,
+     "step": {
+      "found": true,
+      "method": "invariants",
+      "invariants": {
+       "volume": [
+        281316.4421601501,
+        281316.4414561964
+       ],
+       "area": [
+        50222.136290482595,
+        50222.13632788562
+       ],
+       "com_x": [
+        0.04913294764408753,
+        0.04913293885620492
+       ],
+       "com_y": [
+        -1.980865467069762e-08,
+        -2.5993759412516934e-08
+       ],
+       "com_z": [
+        -51.982632518533904,
+        -51.98263245266425
+       ],
+       "xmin": [
+        -61.99995400550734,
+        -61.9999540055
+       ],
+       "ymin": [
+        -61.99995400550734,
+        -61.9999540055
+       ],
+       "zmin": [
+        -104.8,
+        -104.8
+       ],
+       "xmax": [
+        61.99995400550734,
+        61.999954005507
+       ],
+       "ymax": [
+        61.99995400550734,
+        61.999954005507
+       ],
+       "zmax": [
+        -19.699999999999996,
+        -19.699999999999996
+       ],
+       "n_faces": [
+        3457,
+        3457
+       ],
+       "n_edges": [
+        7597,
+        7597
+       ]
+      },
+      "com": [
+       0.04913293885620492,
+       -2.5993759412516934e-08,
+       -51.98263245266425
+      ],
+      "bbox_min": [
+       -61.9999540055,
+       -61.9999540055,
+       -104.8
+      ]
+     }
+    }
+   },
+   "recorder": "research/quinn/cr_scratch/step12.6.5_probe/sun_record.py (R-B6-3)",
+   "mtime": 1796961297.2856643,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_sun_shaft.step",
+   "step_exists": true,
+   "step_parity": "invariants (amendment 12.6.5 B5-3b)"
   },
   "te_support_box": {
    "fcstd": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\parts_cache\\topend\\te_support_box.FCStd",
@@ -25540,5 +25799,5 @@
    "step_exists": true
   }
  },
- "runner": "research/quinn/cr_scratch/step12.6.5_probe/run_fcstd_per_part.py r2 parts + step_parity_invariants.py (merge without FreeCAD)"
+ "runner": "research/quinn/cr_scratch/step12.6.5_probe/run_fcstd_per_part.py (amendment 12.6.5 B)"
 }

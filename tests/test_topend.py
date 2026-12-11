@@ -1661,14 +1661,15 @@ def te_b9(fp, recs):
 # comparison of research/quinn/cr_scratch/step12.6.5_probe/step_parity_invariants.py (Sean's xor booleans on face-for-face coincident
 # helical solids ran past the 1 h per-part guard). Every other part keeps Sean's FP-9 xor. Additions only by a recorded ruling.
 STEP_INVARIANT_PARTS = ("te_planet_in", "te_planet_out", "te_ring_in", "te_ring_out", "te_sun_shaft")
-INV_REL = 1e-6
+INV_REL = 5e-5          # R-B6-5: volume and area, relative (ring STEPs 1.869 mm3 = 1.77e-5 under the FCStd)
+INV_POS_MM = 0.005      # R-B6-5: bbox and centre of mass, mm
 INV_COUNTS = ("n_faces", "n_edges")
 INV_POS = ("com_x", "com_y", "com_z", "xmin", "ymin", "zmin", "xmax", "ymax", "zmax")
 
 
 def te_b10_fp9(pid, iid, fp):
     """Sean's FP-9, or for a STEP_INVARIANT_PARTS part whose STEP record has method "invariants": volume and area within INV_REL relative,
-    positions within INV_REL of the bbox diagonal, face and edge counts equal, then Sean's centre-of-mass row (POS_TOL)."""
+    bbox and centre of mass within INV_POS_MM, face and edge counts equal (R-B6-5), then the centre of mass against Sean's FCStd row."""
     r = FP.inst(fp, pid, iid)
     st = (r or {}).get("step") or {}
     if pid not in STEP_INVARIANT_PARTS or st.get("method") != "invariants":
@@ -1676,20 +1677,19 @@ def te_b10_fp9(pid, iid, fp):
     if not st.get("found"):
         return [f"part {pid}/{iid}: FP-9 STEP instance MISSING (invariants)"]
     iv = st["invariants"]
-    diag = math.dist([iv[k][0] for k in ("xmin", "ymin", "zmin")], [iv[k][0] for k in ("xmax", "ymax", "zmax")])
     errs = []
     for k, (a, b) in iv.items():
         if k in INV_COUNTS:
             bad, lim = a != b, 0
         elif k in INV_POS:
-            bad, lim = abs(a - b) > INV_REL * diag, INV_REL * diag
+            bad, lim = abs(a - b) > INV_POS_MM, INV_POS_MM
         else:
             bad, lim = abs(a - b) > INV_REL * max(abs(a), abs(b)), INV_REL * max(abs(a), abs(b))
         if bad:
             errs.append(f"part {pid}/{iid}: FP-9 invariant {k} FCStd {a:.9g} vs STEP {b:.9g} (limit {lim:.3g})")
     dc = max(abs(a - b) for a, b in zip(r["com"], st["com"]))
-    if dc > FP.POS_TOL:
-        errs.append(f"part {pid}/{iid}: FP-9 centre of mass off by {dc:.4g} mm (limit {FP.POS_TOL:g})")
+    if dc > INV_POS_MM:
+        errs.append(f"part {pid}/{iid}: FP-9 centre of mass off by {dc:.4g} mm (limit {INV_POS_MM:g})")
     return errs   # bbox minimum: compared inside the invariants (same BoundBox method both sides); Sean's bbox_min is optimalBoundingBox
 
 
@@ -3193,6 +3193,18 @@ def test_ctrl_TE_B10_step_invariants_shift_and_tooth_fire():
     e = te_b10_fp9(pid, iid, fp(c["tooth_removed"]))
     fires(e, "FP-9 invariant volume")
     fires(e, "FP-9 invariant n_faces")
+    # R-B6-5 limits: volume and area 5e-5 relative, counts exact, bbox and centre of mass 0.005 mm
+    ring = copy.deepcopy(c["identical"])
+    for k, f in (("volume", 1.0 - 1.77e-5), ("area", 1.0 - 1.0e-5)):
+        ring["invariants"][k][1] *= f
+    assert te_b10_fp9(pid, iid, fp(ring)) == [], te_b10_fp9(pid, iid, fp(ring))  # the ring STEP deficit (1.869 of 105663.4) passes
+    over = copy.deepcopy(c["identical"])
+    over["invariants"]["volume"][1] *= 1.0 - 6e-5
+    fires(te_b10_fp9(pid, iid, fp(over)), "FP-9 invariant volume")
+    for d, ok in ((0.004, True), (0.006, False)):
+        sh = copy.deepcopy(c["identical"])
+        sh["invariants"]["xmin"][1] += d
+        assert (te_b10_fp9(pid, iid, fp(sh)) == []) is ok, (d, te_b10_fp9(pid, iid, fp(sh)))
     fires(te_b10_fp9("te_rod", iid, {"parts": {"te_rod": {"exists": True, "instances": {iid: dict(fp(c["identical"])["parts"][pid]["instances"][iid])}}}}),
           "FP-9 no xor ratio")
 
@@ -3212,7 +3224,7 @@ def test_ctrl_TE_B10_sun_record_clipped_feature_check():
         assert cl["half_space_ok"] == fu["half_space_ok"] and cl["dv_sign_ok"] == fu["dv_sign_ok"], (case, cl, fu)
 
     def probe(f):
-        return {"parts": {"te_sun_shaft": {"exists": True, "instances": {"te_sun_shaft": {"type": FP.BODY, "features": [f]}}}}}
+        return {"parts": {"te_sun_shaft": {"exists": True, "instances": {"te_sun_shaft": {"found": True, "type": FP.BODY, "features": [f]}}}}}
     assert FP.fp10("te_sun_shaft", "te_sun_shaft", probe(c["nominal"]["clipped"])) == []
     e = FP.fp10("te_sun_shaft", "te_sun_shaft", probe(c["reversed"]["clipped"]))
     fires(e, "is Reversed")
@@ -3221,3 +3233,48 @@ def test_ctrl_TE_B10_sun_record_clipped_feature_check():
     fires(FP.fp10("te_sun_shaft", "te_sun_shaft", probe(unflagged)), "changed solid is not on the nominal side")
     assert scratch_record_errs({"parts": {"te_sun_shaft": {"recorder": "sun_record.py"}}}) == []
     fires(scratch_record_errs({"parts": {"te_rod": {"recorder": "sun_record.py"}}}), "te_rod record written by")
+
+
+class Plane:   # name read by probe_topend.z_faces
+    pass
+
+
+class _PF:
+    """Stand-in planar face at z with normal sign nz over the square |x|, |y| <= r."""
+    def __init__(self, z, nz, r):
+        self.Surface = Plane()
+        self.Surface.parameter = lambda p: (0.0, 0.0)
+        self.CenterOfMass = _V(0, 0, z)
+        self._n = _V(0, 0, nz)
+        self.BoundBox = _BB(r, z, z)
+
+    def normalAt(self, u, v):
+        return self._n
+
+
+class _PS:
+    def __init__(self, faces):
+        self.Faces = faces
+
+
+@inv(4)
+def test_ctrl_TE_B8_face_fit_gap_from_key():
+    """Ruling R-B6-1: te_spider_in | te_sun_shaft declared as a face fit, gap from te_sun.journal_top_gap; the lower face is looked for at
+    z_key - want, so a gap past the 0.5 face tolerance is found; the B5 state (journal top on the roof, gap 0) fails."""
+    class C:
+        @staticmethod
+        def get(p, k):
+            return p[k]
+    p = {"x.roof_z": -19.2, "x.gap": 0.6}
+    fit = {"kind": "face", "upper": "sp", "lower": "su", "z_key": "x.roof_z", "want": 0.0, "want_key": "x.gap", "tol": 0.005}
+    shapes = {"sp": _PS([_PF(-19.2, -1, 15.0)]), "su": _PS([_PF(-19.8, +1, 11.9)]), "su0": _PS([_PF(-19.2, +1, 11.9)])}
+    path = ROOT / "results" / "probes" / "_ctrl_face_fit.json"
+    try:
+        path.write_text(json.dumps({"tol": 0.005, "fits": [fit, dict(fit, lower="su0")]}))
+        got = PT.declared_fits(shapes, p, C, path=path)
+    finally:
+        path.unlink(missing_ok=True)
+    r = got[frozenset(("sp", "su"))][0]
+    assert r["ok"] and abs(r["gap"] - 0.6) <= 1e-9, r                                # 0.6 gap read from the key and found
+    z0 = got[frozenset(("sp", "su0"))][0]
+    assert not z0["ok"], z0                                                           # journal top on the roof: fails

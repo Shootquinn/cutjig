@@ -1,5 +1,5 @@
 {
- "doc": "Declared fits for probe_topend internal_sweep (amendment 12.6.4 P4g). Pairs listed here are checked by diameter (cyl: coaxial cylinder faces, gap = bore r - shaft r) or seat face (face: upper part's down face minus lower part's up face at z_key) against want within 0.005; no boolean runs on them. Method after results/topend/c3_fits.json (lane C3 pair()). clip: lane C3 method, both shapes clipped to their grown bbox intersection (grow max(3, want + 2)); least distance and common in the guarded worker; ok when common <= 0.01 and |least - want| <= tol; a timeout leaves the fit unresolved (not ok). mesh_c3: PSRU mesh pair taken from lane C3's clipped mesh check (results/topend/c3_fits.json meshes): ok when common <= 0.01, least > 1e-6 and the source file is not older than either part's FCStd; no probe boolean. bore (12.6.5): a shaft through a bore it does not touch; bore diameter from the params expression bore_d, shaft radius bounded by its bbox corner about axis_xy (default 0, 0); ok when bore r - shaft r > tol; no boolean. want_key (12.6.5): the stated gap is the params value times want_scale, read at probe time; want shows the merge 8 value.",
+ "doc": "Declared fits for probe_topend internal_sweep (amendment 12.6.4 P4g). Pairs listed here are checked by diameter (cyl: coaxial cylinder faces, gap = bore r - shaft r) or seat face (face: upper part's down face minus lower part's up face at z_key) against want within 0.005; no boolean runs on them. Method after results/topend/c3_fits.json (lane C3 pair()). clip: lane C3 method, both shapes clipped to their grown bbox intersection (grow max(3, want + 2)); least distance and common in the guarded worker; ok when common <= 0.01 and |least - want| <= tol; a timeout leaves the fit unresolved (not ok). mesh_c3: PSRU mesh pair taken from lane C3's clipped mesh check (results/topend/c3_fits.json meshes): ok when common <= 0.01, least > 1e-6 and the source file is not older than either part's FCStd; no probe boolean. bore (12.6.5): a shaft through a bore it does not touch; bore diameter from the params expression bore_d, shaft radius bounded by its bbox corner about axis_xy (default 0, 0); ok when bore r - shaft r > tol; no boolean. want_key (12.6.5): the stated gap is the params value times want_scale, read at probe time; want shows the merge 8 value. face (R-B6-1): the lower part's up face is looked for at z_key - want (want 0 unchanged).",
  "tol": 0.005,
  "fits": [
   {
@@ -694,6 +694,15 @@
    "bore": "te_ring_spacer_mid",
    "bore_d": "2 * te_backcap.spacer_r[0]",
    "note": "sun waist D52 through the mid spacer D206 bore (te_backcap.spacer_r[0]); shaft bbox corner radius about the top-end axis (upper bound of every sun shaft radius) against the bore by params; clear when gap > tol (ruling 12.6.5 Phase A)"
+  },
+  {
+   "kind": "face",
+   "upper": "te_spider_in",
+   "lower": "te_sun_shaft",
+   "z_key": "te_sun.clear_z_top",
+   "want": 0.5,
+   "want_key": "te_sun.journal_top_gap",
+   "note": "sun journal top z_F -19.70 under the te_spider_in counterbore roof z_F -19.20 (te_sun.clear_z_top), gap te_sun.journal_top_gap 0.5; axial stop on the upper PTFE washer (R-B6-1)"
   }
  ]
 }

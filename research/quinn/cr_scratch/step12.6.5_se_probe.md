@@ -144,3 +144,18 @@ B5-3g result: te_sun_shaft in Sean's measure(): killed at 42662 MB; last step "f
 - Test (tests/test_topend.py): SCRATCH_RECORD_PARTS = ("te_sun_shaft",) closed; TE-B12 fires on a scratch-recorded part off the list. Control test_ctrl_TE_B10_sun_record_clipped_feature_check: red now (no control file); green needs clipped = full on dv, changed volume, along range, flags; reversed pocket fires "changed solid is not on the nominal side" with and without the Reversed flag; te_rod with a recorder fires TE-B12.
 - R-B6-1 face fit: waits for the merge 9 key from C3; fit and control (red first) written when the key lands.
 - Queue after the orchestrator's go: sun_record control, sun_record run, per-part --skip-done for te_ring_in / te_ring_out (a rebuilt FCStd is newer than its saved part file, so --skip-done reruns it), step_parity_invariants for te_sun_shaft, te_ring_in, te_ring_out, merge, probe_topend rerun, wrapper control, -m s4, -m s5.
+
+### B6 run (orchestrator go, R-B6-5)
+
+- R-B6-5: test_ctrl_TE_B10_step_invariants_shift_and_tooth_fire extended (ring deficit 1.77e-5 passes, 6e-5 fires, bbox +0.004 passes, +0.006 fires); red under the 1e-6 limits, green after INV_REL 5e-5 and INV_POS_MM 0.005 (bbox and centre of mass absolute). Shift 0.1 and tooth removed still fire.
+- R-B6-1: test_ctrl_TE_B8_face_fit_gap_from_key red first (lower face 0.6 below the roof not found), green after fit_check face looks for the lower face at z_key − want. Fit 95: face te_spider_in over te_sun_shaft, z_key te_sun.clear_z_top (−19.20, the roof), want_key te_sun.journal_top_gap (0.5).
+
+| Job | PID | Log | Start | Expected finish |
+|---|---|---|---|---|
+| B6-1 sun_record.py control | fg | research/quinn/cr_scratch/step12.6.5_probe/logs/b6_sun_record_control.log | 2026-12-10 20:20:31 | under 1 min |
+| B6-2 sun_record.py te_sun_shaft | win 22328 | research/quinn/cr_scratch/step12.6.5_probe/logs/b6_sun_record.log | 2026-12-10 20:20:44 | a few min; 40 GB kill |
+| B6-3 run_fcstd_per_part.py --skip-done --no-step (gear list), rebuilt rings | win 31736 | research/quinn/cr_scratch/step12.6.5_probe/logs/b6_probe_fcstd_pp_r3.log | 2026-12-10 20:21:16 | about 12 min (rings 333 s each); 40 GB kill |
+B6-3 result: te_ring_in 339.4 s, te_ring_out 331.7 s (no STEP); 33 reused (te_sun_shaft from sun_record.py); STEP8_FCSTD_PROBE_OK 35 parts.
+| B6-4 step_parity_invariants.py te_sun_shaft, te_ring_in, te_ring_out | fg | research/quinn/cr_scratch/step12.6.5_probe/logs/b6_step_inv.log | 2026-12-10 20:32:43 | about 1 min |
+B6-4 result: STEP_INV_OK 3 parts 36.4 s; remerged STEP8_FCSTD_PROBE_OK 35 parts; FP-9 by property comparison ok on all 11 gear-list instances under R-B6-5.
+| B6-5 probe_topend.py (95 fits, fresh assembly) | win 4424 | research/quinn/cr_scratch/step12.6.5_probe/logs/b6_probe_topend.log | 2026-12-10 20:33:30 | about 56 min; stops: 30 min no TOPEND_STAGE, 40 GB, 4 h |

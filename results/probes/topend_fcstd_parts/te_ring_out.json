@@ -1,11 +1,11 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796960318.3994863,
+ "run_started_epoch": 1796963220.002204,
  "freecad_version": "1.1.4",
- "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_ring_out",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_1al7gu4c\\te_ring_out",
  "parts": {
   "te_ring_out": {
-   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_ring_out\\te_ring_out.FCStd",
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_1al7gu4c\\te_ring_out\\te_ring_out.FCStd",
    "exists": true,
    "instances": {
     "te_ring_out": {
@@ -102,9 +102,9 @@
        "constraints": 3
       }
      ],
-     "params_sha": "7a54bb009c705675cbdef6a5b3c309c94f3f6eed9c5c349bd79cd7681f679bfb",
+     "params_sha": "bd28fc2704c2a9e0db579f6405b3f825251c1d0d4cc1f39fc6132ed6f2326c8d",
      "shape": true,
-     "volume": 105668.8980156225,
+     "volume": 105663.43776782978,
      "valid": true,
      "solids": 1,
      "bbox": [
@@ -112,13 +112,13 @@
       -110.0000001,
       -88.3000001,
       110.0000001,
-      110.00000010654625,
+      110.00000010826493,
       -72.29999989999999
      ],
      "com": [
-      -1.5173080160020339e-06,
-      0.0012092780079309134,
-      -80.3003640724118
+      1.1451667892159116e-08,
+      -2.3188696181188363e-05,
+      -80.30013704524674
      ],
      "bbox_min": [
       -110.0000001,
@@ -131,24 +131,24 @@
       "method": "invariants",
       "invariants": {
        "volume": [
-        105668.8980156225,
-        105663.198882279
+        105663.43776782978,
+        105661.56892422642
        ],
        "area": [
-        45197.62267520913,
-        45197.46726512501
+        45207.5356790589,
+        45207.484644973076
        ],
        "com_x": [
-        -1.5173080160020339e-06,
-        -2.561690678929985e-09
+        1.1451667892159116e-08,
+        4.849977421909576e-07
        ],
        "com_y": [
-        0.0012092780079309134,
-        1.4836122148042022e-06
+        -2.3188696181188363e-05,
+        0.0005685445223800935
        ],
        "com_z": [
-        -80.3003640724118,
-        -80.3003020671086
+        -80.30013704524674,
+        -80.3003124053435
        ],
        "xmin": [
         -110.0,
@@ -167,26 +167,26 @@
         110.0
        ],
        "ymax": [
-        110.00052850647401,
-        110.0000418119103
+        110.0006062167859,
+        110.0000416451941
        ],
        "zmax": [
         -71.299999999997,
         -71.29999999999
        ],
        "n_faces": [
-        2434,
-        2434
+        2440,
+        2440
        ],
        "n_edges": [
-        5466,
-        5466
+        5475,
+        5475
        ]
       },
       "com": [
-       -2.561690678929985e-09,
-       1.4836122148042022e-06,
-       -80.3003020671086
+       4.849977421909576e-07,
+       0.0005685445223800935,
+       -80.3003124053435
       ],
       "bbox_min": [
        -110.0,
@@ -196,7 +196,7 @@
      }
     }
    },
-   "mtime": 1796950715.935832,
+   "mtime": 1796961226.7023811,
    "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_ring_out.step",
    "step_exists": true,
    "step_skipped": true,
