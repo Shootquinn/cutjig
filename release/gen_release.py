@@ -152,13 +152,13 @@ def share_counts():
 
 def print_list_md():
     n_pr = sum(r[1] for r in PRINT_ROWS)
-    s = f"# Print list\n\nThis file lists the {n_pr} printed parts with print orientation, mass, hours and print order. Load the printer queue from the Print order table, and write the real hours beside the plan as each job finishes.\n\n"
-    s += (f"The plan is {PRINT_TOTAL} h against the {RC.HOURS_CAP:g} h cap. It comes from the model volume at a working print rate of {PT['rate_cm3_per_h']:g} cm3/h, and the slicer pass replaces it with real hours. "
+    s = f"# Print list\n\nThis file lists the {n_pr} printed parts with print orientation, mass, hours and print order.\n\n"
+    s += (f"The plan is {PRINT_TOTAL} h against the {RC.HOURS_CAP:g} h cap, a margin of {round(RC.HOURS_CAP - PRINT_TOTAL, 1)} h. It comes from the model volume at a working print rate of {PT['rate_cm3_per_h']:g} cm3/h, and the slicer pass replaces it with real hours. "
           f"Mass is the solid CF-PC mass at {RC.leaf(P, 'printed.density'):g} kg/m3, so filament use is lower. Hours each are the planned machine hours of the part group divided by its count. "
-          "The Part column holds the file name of the part's model, and the last column gives its plain name.\n\n")
+          "Part is the model file name.\n\n")
     s += "## Printed parts\n\n" + table(["Part", "Qty", "Orientation", "Bbox x", "Bbox y", "Bbox z", "Mass kg each", "Hours each", "Hours total", "Real hours (record)", "Plain name"],
                                          [r + [NAME[r[0]]] for r in PRINT_ROWS])
-    s += (f"\nThe plan total is {PRINT_TOTAL} h of the {RC.HOURS_CAP:g} h cap, a margin of {round(RC.HOURS_CAP - PRINT_TOTAL, 1)} h. Printing one collet size only takes {H_ONE} h. "
+    s += (f"\nPrinting one collet size takes {H_ONE} h. "
           f"Filament use is about {FIL_KG:.1f} kg (extruded, support and brim volume at 1.25 g/cm3).\n")
     s += f"\n## Print order\n\nRun a slicer pass on the foot saddle, tower and collet before the first print, so the supports and hours are real. Record the real hours in the right column and compare the running total with {PRINT_TOTAL}. Print one collet size first and the other six on demand.\n\n"
     cum, rows = 0.0, []
@@ -167,10 +167,9 @@ def print_list_md():
         cum += h
         rows.append([k, PLAIN_JOB[job], f1(h), f1(cum), "", note])
     s += table(["Order", "Job", "Planned h", "Cumulative h", "Real h (record)", "Note"], rows)
-    s += f"\nCumulative with all seven collets {f1(cum)} h; with one collet size {f1(cum - collet_each * 6)} h.\n"
     pr_, made_, pcs_ = share_counts()
     s += (f"\n## Printed share\n\nPrinted share by part count: {pr_} of {made_} shop-made pieces = {100 * pr_ / made_:.1f} % printed; "
-          f"{pr_} of {pcs_} all pieces = {100 * pr_ / pcs_:.1f} % (the whole 30-6060 pieces and bought parts count in the second figure only). The same figures appear in bom.md.\n")
+          f"{pr_} of {pcs_} all pieces = {100 * pr_ / pcs_:.1f} % (the whole 30-6060 pieces and bought parts count in the second figure only).\n")
     return s
 
 
@@ -223,7 +222,7 @@ WHY = {
     "loadcell_seat": f"carries one third of the {RATED_N:g} N through the load cell; a printed seat fails",
     "roller_carrier": "the track roller stud bearing fails in a printed part",
     "top_guide": f"takes the stall force of {STALL_N:g} N at the nut stop face; a printed guide fails",
-    "jackscrew": "thread and bearing journals; the bar is bought plain and only its ends are turned",
+    "jackscrew": "carries the thread and the bearing journals",
     "washer": "PTFE sheet; the printer prints CF-PC only",
 }
 
@@ -328,7 +327,7 @@ FASTENERS = [
     ("M4 heat-set insert", "brass, D5.6 bore", 24, "tower rail inserts, 8 per tower", "24 holes of 5.6 mm in the model"),
     ("M5 heat-set insert", "brass, D6.4 bore", 60, "tower 6, link sockets 24, top bracket 12, bottom bracket 18", "60 holes of 6.4 mm in the model"),
     ("M6 heat-set insert", "brass, D8.0 bore", 12, "tower cap, 4 per tower", "12 holes of 8.0 mm in the model"),
-    ("wood screw #6 x 3/4", "ASME B18.6.1", 4, "load-cell box to the plywood", "cell box mounting"),
+    ("wood screw #6 x 3/4", "ASME B18.6.1", 4, "cell box to the plywood", "cell box mounting"),
 ]
 SPARE = 0.10
 
@@ -352,12 +351,12 @@ OI_DEFAULT = "Measure the stack named in Where at the bench when the part is fit
 
 def bom_md():
     n_rows = len(FASTENERS)
-    s = "# Bill of materials\n\nThis file lists every part the build uses: the parts made in the shop, the parts bought or already owned, the stock to buy and the fasteners. Order from it, and lay the parts out against it at the start of the build.\n\n"
+    s = "# Bill of materials\n\nThis file lists every part the build uses: the parts made in the shop, the parts bought or already owned, the stock to buy and the fasteners.\n\n"
     s += "## How to read the Basis column\n\n"
-    s += "Counts of built parts come from the model. Fastener counts come from the screw heads in the model and from the bolt callouts of the design. Lengths that the design does not give are working values, each with a row in the Open items table. Spares are 10 % on fasteners (a working value), 0 on rails and 2 on rail blocks (HGH15CA).\n\n"
+    s += "Counts of built parts come from the model. Fastener counts come from the screw heads in the model and from the bolt callouts of the design. Lengths that the design does not give are working values, each with a row in the Open items table. Spares are 0 on rails and 2 on rail blocks (HGH15CA); fasteners follow the rule under Fasteners and inserts.\n\n"
     s += "Status on every Bought row: owned (in the shop now), ordered (paid, not yet arrived), buy (not yet ordered) or user's (supplied by the user of the jig, such as the load cells). The Basis cell says where a value comes from:\n\n"
     s += "- DECLARED: set by the design (a standard, a part number or a decision).\n- DERIVED: worked out from the model.\n- ASSUMED: a working value; confirm at the bench. Each one names its row in the Open items table.\n- MEASURED: read from the model or a file when the table was written.\n- user's: supplied by the user and not bought here.\n\n"
-    s += "## Built parts\n\nThe last column is the plain name. Part and Cache part hold the file name of the part's model (output/step8/<name>.step); the anchor cover shares the anchor block's model file.\n\n"
+    s += "## Built parts\n\nPart and Cache part hold the model file name (output/step8/<name>.step); the anchor cover shares the anchor block's model file.\n\n"
     s += table(["Part", "Cache part", "Class", "Qty", "Stock or SKU", "Note", "Why not printed", "Name"], [r + [NAME[r[0]]] for r in BUILT])
     pr, made, pcs = share_counts()
     s += f"\nPieces {pcs}; printed {pr}; shop-made (printed + sawn, drilled, machined, plate, turned, sheet) {made}. Printed share by part count: {pr} of {made} shop-made pieces = {100 * pr / made:.1f} %; {pr} of {pcs} all pieces = {100 * pr / pcs:.1f} %.\n"
@@ -378,7 +377,7 @@ def bom_md():
     bought = [
         # item, SKU or standard, qty, spares, owned, status, buy, basis, note
         ["Linear rail", "HIWIN HGR15, 1200 mm, uncut", 6, 0, "6 owned (4 kit + 2 ordered 2026-12-08)", "owned (2 of the 6 ordered 2026-12-08)", 0, "DECLARED", "two per column on the inboard face; no cut, no spare"],
-        ["Rail block", "HIWIN HGH15CA", 6, 2, "8 owned (4 kit blocks x 2 kits)", "owned", 0, "DECLARED", "one per carriage, 6 used, 2 kit blocks spare, none bought"],
+        ["Rail block", "HIWIN HGH15CA", 6, 2, "8 owned (4 kit blocks x 2 kits)", "owned", 0, "DECLARED", "one per carriage, 6 used, 2 spare, none bought"],
         ["Lift motor", "StepperOnline 17HS19-2004S1, NEMA 17", 3, 0, "on hand (at least 6 NEMA 17)", "owned", 0, "DECLARED", "one per column"],
         ["Step-stick driver", f"step-stick motor driver, Vref {VREF_V:g} V (Sean's own; model named at the bench)", N_DRIVERS, 0, "on hand", "owned", 0, f"user's, ASSUMED model ({o_drv})", "one per lift motor; the drivers are not bought"],
         ["Power supply", f"{SUPPLY_V} V DC supply sized for {N_DRIVERS} x {L_('liftmotor.rated_current'):.1f} A = {SUPPLY_A:.1f} A", 1, 0, "buy", "buy", 1, "DECLARED", "feeds the three drivers through the isolator"],
@@ -420,7 +419,7 @@ def bom_md():
         ["6061-T6 plate 12 x 500 x 500", "1 sheet", 1, "drill_ring", "ring outline 493.8 x 492"],
         ["6061-T6 plate 20 x 340 x 340", "1 sheet", 1, "stabilizer_ring", "ring OD 330"],
         ["PTFE sheet 1.3", "180 x 180", 1, "washer", ""],
-        ["Tr14x3 RH bar", "3 x 1000 mm", 3, "jackscrew", "bar bought plain"],
+        ["Tr14x3 RH bar", "3 x 1000 mm", 3, "jackscrew", ""],
         ["M8 threaded rod", "2000 mm", 1, "tower rods", "6 cuts of 300"],
         ["Plywood 3/4 in (19.05)", "914.4 x 914.4", 1, "plywood base", "3 ft x 3 ft panel; trim if bought larger"],
     ]
@@ -435,16 +434,16 @@ def bom_md():
         rows.append([a, b, c, spares(c), d, e])
     s += table(["Item", "Standard", "Qty", "Spares", "Where", "Basis"], rows)
     s += f"\nSpares are 10 % of any count above 6 (a working value, {o_spare}).\n"
-    s += "\n## Open items\n\nEvery working value above, with what closes it and when.\n\n"
+    s += "\n## Open items\n\n"
     s += table(["Open item", "Value", "Where", "What closes it", "When"], [[f"OI-{k}", v, w, c, t] for k, (v, w, c, t) in enumerate(OPEN, 1)])
     return s
 
 
 # ============================================================ 3. cut list
 def cut_md():
-    s = ("# Cut list\n\nThis file lists every saw cut, with the stock each cut comes from. Use it at the saw.\n\n"
+    s = ("# Cut list\n\nThis file lists every saw cut, with the stock each cut comes from.\n\n"
          "The 30-6060 members are whole stock pieces from bom_stock_allocation.md, so none is cut, mitred or bought. Rails are not cut and are not on this list. "
-         "Kerf 3 mm, a working value to confirm with the blade in hand. The Part column holds the file name of the part's model where the part has one, and the Name column gives its plain name.\n\n## Cuts\n\n")
+         "Kerf 3 mm, a working value to confirm with the blade in hand. Part is the model file name where the part has a model.\n\n## Cuts\n\n")
     rows = [
         ["30-6060", "30 x 60 profile", 1540, 1540, 3, "column a, b, c", "whole, no cut; 4 on hand, 1 spare"],
         ["30-6060", "30 x 60 profile", 952, 952, 1, "t_crossbar", "whole, no cut; the 1 piece on hand"],
@@ -656,22 +655,22 @@ def pngs():
 
 # ============================================================ 5. welds
 def weld_md():
-    s = ("# Weld list\n\nThe build has no welds. This file confirms that before any joint is cut or ordered for welding: the columns are whole 30-6060 pieces, and the feet, towers and tie ring are bolted.\n\n## Welds\n\n")
+    s = ("# Weld list\n\nThe build has no welds. The columns are whole 30-6060 pieces, and the feet, towers and tie ring are bolted.\n\n## Welds\n\n")
     s += table(["Weld", "Parts", "Reason"], [])
-    s += "\nNo welds. The arm post is a separate sawn bar bolted to the arm plate (2 x M6 from under the plate), so no weld joins them.\n"
+    s += "\nThe arm post is a separate sawn bar bolted to the arm plate (2 x M6 from under the plate), so no weld joins them.\n"
     return s
 
 
 def drill_md(rows, holes):
-    s = ("# Drilling templates\n\nThis file gives the holes, machining and turning for every shop-made part that is drilled, machined or turned. Members has one row per part and Holes has one row per hole or feature. "
-         "Use them at the drill press, the mill and the lathe, with the 1:1 paper templates in release/templates/.\n\n")
+    s = ("# Drilling templates\n\nThis file gives the holes, machining and turning for every shop-made part that is drilled, machined or turned. Members has one row per part, and Holes has one row per hole or feature. "
+         "The 1:1 paper templates are in release/templates/.\n\n")
     s += "## How to read the positions\n\n"
     s += ("Hole positions are measured on the model, and the column pattern is identical for columns a, b and c in the column frame. D9 means a hole of 9 mm diameter. "
           "In the column frame, s runs outward from the jig axis, t runs across the column face from its centreline, and z runs up. "
           f"A large z in a Datum cell (for example z 969.99) is the height of that face above the floor. The column's own z starts at its bottom end, which sits {DATUM_A:g} above the floor. "
           "World x and y are floor-plan positions with the origin on the jig axis.\n\n"
           "The hole labels (K1, B1, A1, R1 and so on) name the holes in this file, and the ring and arm templates print the same labels. "
-          "Member holds the file name of the part's model, and the last column of Members gives its plain name.\n\n"
+          "Member is the model file name.\n\n"
           "Column holes are drilled through the clamped cleat block and seat leg, which serve as the guides. "
           "The paper templates are 1:1 PNGs: print at 100 %, check the 100 mm bar, and tile them on sheets for the rings.\n\n## Members\n\n")
     s += table(["Member", "Qty", "Datum", "Method", "Template", "Name"], [r + [NAME.get(r[0], r[0])] for r in rows])
@@ -800,7 +799,7 @@ def fast_by_stage():
 
 
 LOADSEQ = [
-    ("L1", "LOAD", "Lock out the drivers at the isolator and tag it (isolator open, lockout tag on the hasp); confirm the enable lamp is OFF before any hand goes under the drill ring or into the mesh. The lead screws hold the ring; no pin, block or flag is fitted."),
+    ("L1", "LOAD", "Lock out the drivers at the isolator and tag it (isolator open, lockout tag on the hasp); confirm the enable lamp is OFF before any hand goes under the drill ring or into the mesh."),
     ("L2", "LOAD", f"With the ring at its parking position ({PARK_ABOVE_START:g} mm above the start position) and the wingnut backed off, set the collet for the core diameter on the stand, slide the core in with zero interference and feed its top up into the drill bore."),
     ("L3", "LOAD", "Hand-tighten the wingnut. Clear hands, tools and cables from the mesh and the ring."),
     ("L4", "LOAD", "Only after hands are clear, restore power (close the isolator), confirm the enable lamp is ON, then command the lift."),
@@ -810,7 +809,7 @@ LOADSEQ = [
 
 
 def assembly_md():
-    s = "# Assembly order\n\nThis file gives the order in which the jig goes together, the fasteners each step places, and the load and unload sequence. Read the three order constraints first, then work down the Steps table.\n\n"
+    s = "# Assembly order\n\nThis file gives the order in which the jig goes together, the fasteners each step places, and the load and unload sequence.\n\n"
     s += "## Order constraints\n\n"
     s += ("1. Before any hand goes under the drill ring or into the mesh, the drivers are locked out at the isolator and the enable lamp reads OFF. This holds from the first powered check (step 24) on.\n"
           f"2. The T-nuts go into each slot before the part that covers it. The {N['roll_in_base']} roll-in nuts go into the crossbar and the stem before the stem is set, and before any saddle, plywood, corner bracket or stand receiver. "
@@ -818,28 +817,28 @@ def assembly_md():
           "3. From the step that puts the rail blocks on the rails (step 15) until the lead screws engage (step 19), the ring group rests on three wood blocks, one per column, and no step lifts it off them. The wood blocks come out when the lead screws carry the ring group.\n\n")
     s += "## Terms\n\n"
     s += ("The ring group is the drill ring, stabilizer ring, top brackets, bottom brackets, roller carriers, link sockets and link pipes joined as one unit. "
-          "A wood block is a cut block of wood that carries the ring group while the lead screws are not engaged. A rail block is an HGH15CA carriage on a rail. The two are never interchanged.\n\n"
-          "The mesh is the place where the bevel gear of the drill ring meshes with its drive pinions.\n\n"
+          "A wood block is a cut block of wood that carries the ring group while the lead screws are not engaged. A rail block is an HGH15CA carriage on a rail.\n\n"
+          "The mesh is where the bevel gear of the drill ring meets its drive pinions.\n\n"
           f"The drivers are the {N_DRIVERS} step-stick motor drivers that run the lift motors. The supply is the {SUPPLY_V} V DC source for them, the isolator is the 2-pole switch that cuts that supply, and the lockout tag hangs on the hasp of the isolator. "
           f"The enable lamp is the {L_('loadcell.lamp_hole_d'):g} mm lamp in the cell box that lights while the drivers are powered. To lock out is to open the isolator, hang the tag on its hasp and see the enable lamp OFF.\n\n"
           f"The start position is the ring height from which travel is counted. The parking position is {PARK_ABOVE_START:g} mm above it, where cores are loaded. The capture end is {L_('upper.travel_max'):g} mm below the start position.\n\n"
           "Outboard is away from the jig axis. The bottom end of a rail is its factory end at the column foot. In the column frame, s runs outward from the jig axis, t runs across the column face from its centreline and z runs up; drilling_templates.md uses the same letters.\n\n")
     s += "## Order and access\n\n"
     s += ("The ring group goes up the rails before the arms. The drill ring reaches 262 mm from the jig axis along its lobe axis and 265.04 mm at the lobe corners, and the arms start 170.99 mm out at heights of 1115 to 1232 mm above the floor, so the ring cannot pass an installed arm. "
-          "The arms, anchors, motors and cells go on after the ring group. The other order rules: the base is bolted to the plywood before the columns stand; the rail blocks go on from the bottom end of the rails; "
-          "at each cleat block the bolts go in first with the nuts on the far flank, then the arm slides in along t, then the keeper goes in from the top; the rods and nuts go in under the tower cap before the cap; every bolt through the column skin is snug only.\n\n"
+          "The arms, anchors, motors and cells go on after the ring group. Other order rules: the base is bolted to the plywood before the columns stand. The rail blocks go on from the bottom end of the rails. "
+          "At each cleat block the bolts go in first with the nuts on the far flank, then the arm slides in along t, then the keeper goes in from the top. The rods and nuts go in under the tower cap before the cap. Every bolt through the column skin is snug only.\n\n"
           "Two people handle the heavy pieces by hand. The columns are not fixed to the floor, and the plywood carries the base.\n\n")
-    s += "## Steps\n\nThe Parts column holds the file names of the parts' models, and bom.md gives their plain names. The Phase column repeats the stage as a short code, which the day plan in basement_hours.md also uses.\n\n"
+    s += "## Steps\n\nParts are model file names; bom.md gives the plain names. Phase is the stage's short code, also used in the day plan in basement_hours.md.\n\n"
     s += table(["No", "Stage", "Operation", "Parts", "Covers and Needs", "Phase"], [[n, STAGE_OF_STEP[n], op, pa, COVERS[n], ph] for n, ph, op, pa, q, mn in STEPS])
     fb = fast_by_stage()
-    s += "\n## Fasteners by stage\n\nTotals per stage; the quantities add up to the Qty column of the Fasteners table in bom.md (spares are bought on top).\n\n"
+    s += "\n## Fasteners by stage\n\nThe quantities add up to the Qty column of the Fasteners table in bom.md; spares are bought on top.\n\n"
     rows = []
     for st in STAGES:
         items = fb[st]
         total = sum(q for _, q in items)
         rows.append([st, total, "; ".join(f"{q} x {it}" for it, q in items) if items else "none"])
     s += table(["Stage", "Fasteners placed", "Count x size"], rows)
-    s += "\n## Load and unload\n\nThe self-locking lead screws hold the ring where it is left, and the enable lamp shows that the drivers are powered. No park pin, park block, flag or gear guard is fitted. So the drivers are locked out and the enable lamp reads OFF before any hand reaches under the ring or into the mesh.\n\n"
+    s += "\n## Load and unload\n\nThe self-locking lead screws hold the ring where it is left, and the enable lamp shows that the drivers are powered. No park pin, park block, flag or gear guard is fitted.\n\n"
     s += table(["Step", "Kind", "Action"], [list(x) for x in LOADSEQ])
     s += "\nThe drivers-locked-out rule replaces the gear guards.\n"
     return s
@@ -1085,10 +1084,10 @@ def hours_md():
     grand = sum(hours_by_proc.values())
     last = plan[-1][0]
     print_end = math.ceil(sum(h for _, _, h, _ in QUEUE) / 20.0)
-    waiting = "no day waits on a print" if wait == 0 else f"{wait} days wait on a print"
-    s = (f"# Basement hours\n\nThis file totals the hands-on hours for every operation and lays them out day by day. Use it to plan the month: hands finish on day {last}, the printer finishes on day {print_end}, and {waiting}.\n\n"
-         "Every operation has minutes. All minutes are working rates, stated once below, and the counts come from the hole tables, the cut list and the assembly order. "
-         "Printer machine hours are separate: they run unattended and are not Sean's hours. The Part column holds the file name of the part's model, and bom.md gives its plain name.\n\n## Rates\n\n")
+    one_day = math.ceil((sum(h for _, _, h, _ in QUEUE) - collet_each * 6) / 20.0)
+    s = (f"# Basement hours\n\nThis file totals the hands-on hours for every operation and lays them out day by day. Hands finish on day {last} and the printer on day {print_end} with all seven collets (day {one_day} with one collet size).\n\n"
+         "Minutes are working rates, stated once in the Rates table; the counts come from the hole tables, the cut list and the assembly order. "
+         "Printer machine hours run unattended and are not Sean's hours. Part is the model file name; bom.md gives the plain name.\n\n## Rates\n\n")
     s += table(["Operation", "Rate (working value)"], [list(r) for r in RATES])
     s += "\n## Operations\n\n"
     rows = []
@@ -1101,7 +1100,6 @@ def hours_md():
     trs.append(["grand total", f"{grand:.2f}"])
     trs.append(["printer machine hours (separate, not in the grand total)", f"{PRINT_TOTAL:.1f}"])
     s += table(["Process", "Hours"], trs)
-    s += f"\nHands-on time is {grand:.1f} h. The printer plan is {PRINT_TOTAL} h ({H_ONE} h with one collet size).\n"
     # longest hand jobs
     jobs = {}
     for r in O:
@@ -1116,7 +1114,7 @@ def hours_md():
     s += "\nThe three longest hand jobs, by part and across all processes: " + "; ".join(f"{NAME.get(p, p)} {h:.1f} h" for p, h in top) + ".\n"
     s += ("\n## Day plan\n\nStart on a Monday: days 1 to 5 are weekdays at 4 h, and days 6 and 7 are weekend days at 8 h (working values). "
           "Print jobs run in the order of print_list.md at 20 h per day on the printer, and each stage waits for the printed parts it needs. "
-          "Stage names in the work column carry the stage's short code, which also appears in the Phase column of assembly_order.md.\n\n")
+          "Assembly stages carry the short code from the Phase column of assembly_order.md.\n\n")
     cum = 0.0
     jobs_by_day = {}
     for job, key, h, n in QUEUE:
@@ -1128,7 +1126,7 @@ def hours_md():
     for day, cap, did in plan:
         drows.append([day, f"{cap:.1f}", "; ".join(did) if did else "waiting for prints", "; ".join(jobs_by_day.get(day, [])) or "-"])
     s += table(["Day", "Hours available", "Sean's work (phase, hours)", "Printer"], drows)
-    s += f"\nHands finish on day {last}; the printer (all seven collets) finishes on day {print_end}; one collet size on day {math.ceil((sum(h for _, _, h, _ in QUEUE) - collet_each * 6) / 20.0)}. Days waiting on prints: {wait}.\n"
+    s += f"\nDays waiting on prints: {wait}.\n"
     return s, O, hrs, plan, hours_by_proc, grand, top, wait, last, print_end, ph_done
 
 

@@ -1,6 +1,6 @@
 # Assembly order
 
-This file gives the order in which the jig goes together, the fasteners each step places, and the load and unload sequence. Read the three order constraints first, then work down the Steps table.
+This file gives the order in which the jig goes together, the fasteners each step places, and the load and unload sequence.
 
 ## Order constraints
 
@@ -10,9 +10,9 @@ This file gives the order in which the jig goes together, the fasteners each ste
 
 ## Terms
 
-The ring group is the drill ring, stabilizer ring, top brackets, bottom brackets, roller carriers, link sockets and link pipes joined as one unit. A wood block is a cut block of wood that carries the ring group while the lead screws are not engaged. A rail block is an HGH15CA carriage on a rail. The two are never interchanged.
+The ring group is the drill ring, stabilizer ring, top brackets, bottom brackets, roller carriers, link sockets and link pipes joined as one unit. A wood block is a cut block of wood that carries the ring group while the lead screws are not engaged. A rail block is an HGH15CA carriage on a rail.
 
-The mesh is the place where the bevel gear of the drill ring meshes with its drive pinions.
+The mesh is where the bevel gear of the drill ring meets its drive pinions.
 
 The drivers are the 3 step-stick motor drivers that run the lift motors. The supply is the 24 V DC source for them, the isolator is the 2-pole switch that cuts that supply, and the lockout tag hangs on the hasp of the isolator. The enable lamp is the 16 mm lamp in the cell box that lights while the drivers are powered. To lock out is to open the isolator, hang the tag on its hasp and see the enable lamp OFF.
 
@@ -22,13 +22,13 @@ Outboard is away from the jig axis. The bottom end of a rail is its factory end 
 
 ## Order and access
 
-The ring group goes up the rails before the arms. The drill ring reaches 262 mm from the jig axis along its lobe axis and 265.04 mm at the lobe corners, and the arms start 170.99 mm out at heights of 1115 to 1232 mm above the floor, so the ring cannot pass an installed arm. The arms, anchors, motors and cells go on after the ring group. The other order rules: the base is bolted to the plywood before the columns stand; the rail blocks go on from the bottom end of the rails; at each cleat block the bolts go in first with the nuts on the far flank, then the arm slides in along t, then the keeper goes in from the top; the rods and nuts go in under the tower cap before the cap; every bolt through the column skin is snug only.
+The ring group goes up the rails before the arms. The drill ring reaches 262 mm from the jig axis along its lobe axis and 265.04 mm at the lobe corners, and the arms start 170.99 mm out at heights of 1115 to 1232 mm above the floor, so the ring cannot pass an installed arm. The arms, anchors, motors and cells go on after the ring group. Other order rules: the base is bolted to the plywood before the columns stand. The rail blocks go on from the bottom end of the rails. At each cleat block the bolts go in first with the nuts on the far flank, then the arm slides in along t, then the keeper goes in from the top. The rods and nuts go in under the tower cap before the cap. Every bolt through the column skin is snug only.
 
 Two people handle the heavy pieces by hand. The columns are not fixed to the floor, and the plywood carries the base.
 
 ## Steps
 
-The Parts column holds the file names of the parts' models, and bom.md gives their plain names. The Phase column repeats the stage as a short code, which the day plan in basement_hours.md also uses.
+Parts are model file names; bom.md gives the plain names. Phase is the stage's short code, also used in the day plan in basement_hours.md.
 
 | No | Stage | Operation | Parts | Covers and Needs | Phase |
 |---|---|---|---|---|---|
@@ -60,7 +60,7 @@ The Parts column holds the file names of the parts' models, and bom.md gives the
 
 ## Fasteners by stage
 
-Totals per stage; the quantities add up to the Qty column of the Fasteners table in bom.md (spares are bought on top).
+The quantities add up to the Qty column of the Fasteners table in bom.md; spares are bought on top.
 
 | Stage | Fasteners placed | Count x size |
 |---|---|---|
@@ -75,11 +75,11 @@ Totals per stage; the quantities add up to the Qty column of the Fasteners table
 
 ## Load and unload
 
-The self-locking lead screws hold the ring where it is left, and the enable lamp shows that the drivers are powered. No park pin, park block, flag or gear guard is fitted. So the drivers are locked out and the enable lamp reads OFF before any hand reaches under the ring or into the mesh.
+The self-locking lead screws hold the ring where it is left, and the enable lamp shows that the drivers are powered. No park pin, park block, flag or gear guard is fitted.
 
 | Step | Kind | Action |
 |---|---|---|
-| L1 | LOAD | Lock out the drivers at the isolator and tag it (isolator open, lockout tag on the hasp); confirm the enable lamp is OFF before any hand goes under the drill ring or into the mesh. The lead screws hold the ring; no pin, block or flag is fitted. |
+| L1 | LOAD | Lock out the drivers at the isolator and tag it (isolator open, lockout tag on the hasp); confirm the enable lamp is OFF before any hand goes under the drill ring or into the mesh. |
 | L2 | LOAD | With the ring at its parking position (130.16 mm above the start position) and the wingnut backed off, set the collet for the core diameter on the stand, slide the core in with zero interference and feed its top up into the drill bore. |
 | L3 | LOAD | Hand-tighten the wingnut. Clear hands, tools and cables from the mesh and the ring. |
 | L4 | LOAD | Only after hands are clear, restore power (close the isolator), confirm the enable lamp is ON, then command the lift. |

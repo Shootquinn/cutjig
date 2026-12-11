@@ -1,8 +1,8 @@
 # Print list
 
-This file lists the 37 printed parts with print orientation, mass, hours and print order. Load the printer queue from the Print order table, and write the real hours beside the plan as each job finishes.
+This file lists the 37 printed parts with print orientation, mass, hours and print order.
 
-The plan is 297.0 h against the 300 h cap. It comes from the model volume at a working print rate of 20 cm3/h, and the slicer pass replaces it with real hours. Mass is the solid CF-PC mass at 1250 kg/m3, so filament use is lower. Hours each are the planned machine hours of the part group divided by its count. The Part column holds the file name of the part's model, and the last column gives its plain name.
+The plan is 297.0 h against the 300 h cap, a margin of 3.0 h. It comes from the model volume at a working print rate of 20 cm3/h, and the slicer pass replaces it with real hours. Mass is the solid CF-PC mass at 1250 kg/m3, so filament use is lower. Hours each are the planned machine hours of the part group divided by its count. Part is the model file name.
 
 ## Printed parts
 
@@ -19,7 +19,7 @@ The plan is 297.0 h against the 300 h cap. It comes from the model volume at a w
 | tower | 3 | upright on its base flange, axis along printer Z; guide cap flat | 160.0 | 168.6 | 299.0 | 1.451 | 13.90 | 41.7 |  | tower |
 | wingnut | 1 | skirt bottom on the bed | 225.5 | 225.5 | 60.2 | 0.482 | 13.00 | 13.0 |  | wingnut |
 
-The plan total is 297.0 h of the 300 h cap, a margin of 3.0 h. Printing one collet size only takes 242.1 h. Filament use is about 7.4 kg (extruded, support and brim volume at 1.25 g/cm3).
+Printing one collet size takes 242.1 h. Filament use is about 7.4 kg (extruded, support and brim volume at 1.25 g/cm3).
 
 ## Print order
 
@@ -39,8 +39,6 @@ Run a slicer pass on the foot saddle, tower and collet before the first print, s
 | 9 | 1 collet (first size, 100 mm) | 9.2 | 242.1 |  | one size first; fit-check the stand with it |
 | 10 | 6 collets (90, 92.5, 95, 97.5, 102.5 and 105 mm) on demand | 54.9 | 297.0 |  | printed only when a core of that size is on the bench |
 
-Cumulative with all seven collets 297.0 h; with one collet size 242.1 h.
-
 ## Printed share
 
-Printed share by part count: 37 of 73 shop-made pieces = 50.7 % printed; 37 of 96 all pieces = 38.5 % (the whole 30-6060 pieces and bought parts count in the second figure only). The same figures appear in bom.md.
+Printed share by part count: 37 of 73 shop-made pieces = 50.7 % printed; 37 of 96 all pieces = 38.5 % (the whole 30-6060 pieces and bought parts count in the second figure only).
