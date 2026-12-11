@@ -108,29 +108,31 @@ Every operation with minutes. All minutes are ASSUMED working rates (stated once
 | 4 | assembly | t_stem | Set the stem against the crossbar centre and fit the two bought t_joint corner brackets (8... | 1 | 30 | 30 | A1 |
 | 5 | assembly | all | Match-drill the plywood (drilling_templates.md, 42 holes) with the base turned bottom up o... | 1 | 60 | 60 | A1 |
 | 6 | assembly | t_crossbar | Bolt the base to the plywood from below: 42 M6 x 25 with fender washers, snug. | 1 | 45 | 45 | A1 |
-| 7 | assembly | foot_saddle | Bolt the three foot saddles on their rows (12 M6 x 22 each, fender washers): a and b on th... | 3 | 20 | 60 | A1 |
+| 7 | assembly | foot_saddle | Bolt the three foot saddles on their rows (12 M6 x 22 each = 36, fender washers): a and b ... | 3 | 20 | 60 | A1 |
 | 8 | assembly | stand_receiver | Bolt stand_receiver to the stem top (8 M6 x 22); screw the loadcell_box to the plywood bes... | 1 | 30 | 30 | A1 |
 | 9 | assembly | column | Column prep on trestles: M4 drop-in T-nuts into the inboard rail slots (16 per rail, 32 pe... | 3 | 35 | 105 | A2 |
-| 10 | assembly | tower | Tower on each column top: skirt bolts into the roll-in T-nuts, two M8 rods into the column... | 3 | 35 | 105 | A2 |
+| 10 | assembly | tower | Tower on each column top: skirt bolts (6 M6 x 25) into the roll-in T-nuts, two M8 rods per... | 3 | 35 | 105 | A2 |
 | 11 | assembly | rail | Rails: lift rail at t -15 and stabilizer rail at t +15, 16 M4 x 16 each into the drop-in T... | 6 | 25 | 150 | A2 |
 | 12 | assembly | column | Stand the three columns in the saddles (60.6 socket on the 60 column; the socket gives no ... | 3 | 15 | 45 | A3 |
 | 13 | assembly | tie_segment | Tie ring: nine printed arcs lapped on the towers, 6 laps M5 x 20 with nut under the lower ... | 1 | 90 | 90 | A3 |
 | 14 | assembly | drill_ring | Ring group on trestles (before it goes on the columns): Dold nuts floated on 3 shoulder sc... | 1 | 240 | 240 | A4 |
 | 15 | assembly | rail | Feed the ring group onto the rails from the bottom end: the six HGH15CA blocks go on the r... | 1 | 60 | 60 | A4 |
 | 16 | assembly | descent_post | Arm post on the bench, before the arm goes on the column: set the post bottom face on the ... | 3 | 15 | 45 | A5 |
-| 17 | assembly | cleat_block | Cleat block on each column (shop-drilled through the block): four M8 x 110 with heads on t... | 3 | 40 | 120 | A5 |
-| 18 | assembly | loadcell_seat | Load-cell seat on the column flank (2 M8 x 80, strip 25 x 3 x 90, snug 2 N m), load-cell c... | 3 | 30 | 90 | A5 |
-| 19 | assembly | anchor_block | Lift stack per column: anchor block and cover on the carrier, motor on 4 M3 x 36 standoffs... | 3 | 75 | 225 | A5 |
-| 20 | assembly | descent_pad | Descent pads on the arm posts, which are already bolted to the plates (2 M6 x 16 each); sh... | 3 | 30 | 90 | A5 |
-| 21 | assembly | holder | Core stand: stand_receiver is bolted (step 8); fit holder, one collet (d 100 first), PTFE ... | 1 | 45 | 45 | A6 |
-| 22 | assembly | loadcell_box | Load-cell cable route: from each cell the lead runs outboard to the drop line at s 340 (st... | 1 | 60 | 60 | A6 |
-| 23 | assembly | all | Dry run of the load and unload sequence below with no core, ring travelled park to capture... | 1 | 30 | 30 | A6 |
+| 17 | assembly | cleat_block | Cleat block on each column (shop-drilled through the block): four M8 x 110 per column (12 ... | 3 | 40 | 120 | A5 |
+| 18 | assembly | loadcell_seat | Load-cell seat on the column flank (6 M8 x 80 in all, strip 25 x 3 x 90, snug 2 N m), load... | 3 | 30 | 90 | A5 |
+| 19 | assembly | anchor_block | Lift stack per column: anchor block and cover on the carrier (12 M4 x 12), motor on 12 M3 ... | 3 | 75 | 225 | A6 |
+| 20 | assembly | descent_pad | Descent pads on the arm posts, which are already bolted to the plates (6 M6 x 16 in all); ... | 3 | 30 | 90 | A5 |
+| 21 | assembly | holder | Core stand: stand_receiver is bolted (step 8); fit holder (4 M6 x 16), one collet (d 100 f... | 1 | 45 | 45 | A7 |
+| 22 | assembly | loadcell_box | Load-cell cable route: from each cell the lead runs outboard to the drop line at s 340 (st... | 1 | 60 | 60 | A8 |
+| 23 | assembly | loadcell_box | Mount the enable lamp (16 mm hole) in the cell box and the isolator beside it. Wire the 3 ... | 1 | 60 | 60 | A8 |
+| 24 | assembly | liftmotor | First powered check of the three lift motors: from here on, before any hand goes under the... | 1 | 30 | 30 | A8 |
+| 25 | assembly | all | Dry run of the load and unload sequence below with no core, ring travelled from the parkin... | 1 | 30 | 30 | A8 |
 
 ## Totals
 
 | Process | Hours |
 |---|---|
-| assembly | 30.58 |
+| assembly | 32.08 |
 | deburr | 4.15 |
 | drill | 15.60 |
 | insert | 2.40 |
@@ -141,10 +143,10 @@ Every operation with minutes. All minutes are ASSUMED working rates (stated once
 | print | 12.67 |
 | saw | 7.12 |
 | tap | 3.90 |
-| grand total | 110.40 |
+| grand total | 111.90 |
 | printer machine hours (separate, not in the grand total) | 297.0 |
 
-Sean's hands: 110.4 h. Printer: 297.0 h planned (242.1 h with one collet size).
+Sean's hands: 111.9 h. Printer: 297.0 h planned (242.1 h with one collet size).
 
 Three longest hand jobs (by part, all processes): anchor_block 7.4 h; drill_ring 6.9 h; descent_arm 6.2 h.
 
@@ -176,10 +178,11 @@ Start on a Monday: day 1 to 5 weekdays at 4 h, days 6 and 7 at 8 h (ASSUMED). Pr
 | 20 | 8.0 | A3 2.2 h | - |
 | 21 | 8.0 | A4 5.0 h | - |
 | 22 | 4.0 | A5 4.0 h | - |
-| 23 | 4.0 | A5 4.0 h | - |
-| 24 | 4.0 | A5 1.5 h | - |
-| 25 | 4.0 | A6 2.2 h | - |
+| 23 | 4.0 | A5 1.8 h | - |
+| 24 | 4.0 | A6 3.8 h | - |
+| 25 | 4.0 | A7 0.8 h | - |
+| 26 | 4.0 | A8 3.0 h | - |
 
-Phases: P0 Slicer pass and print set-up; S1 Saw cuts; S2 Cleat blocks, pads, small machined parts, lathe; S3 Rings: jigsaw, drill, tap; S4 Arms (mill); P1 Heat-set inserts; S6 Plywood match-drill; A0 Lay out; A1 Base build; A2 Column prep, towers, rails; S5 Column drilling through guides; A3 Stand columns, tie ring; A4 Ring group, feed up the rails; A5 Cleat, arm, seat, lift stack, pads; A6 Core stand, cable, dry run.
+Phases: P0 Slicer pass and print set-up; S1 Saw cuts; S2 Cleat blocks, pads, small machined parts, lathe; S3 Rings: jigsaw, drill, tap; S4 Arms (mill); P1 Heat-set inserts; S6 Plywood match-drill; A0 Lay out; A1 Base build; A2 Column prep, towers, rails; S5 Column drilling through guides; A3 Stand columns, tie ring; A4 Ring group, feed up the rails; A5 Arms, cleats, load-cell seats, pads; A6 Lift stack; A7 Core stand; A8 Cables, lamp and drivers, dry run.
 
-Hands finish on day 25; the printer (all seven collets) finishes on day 15; one collet size on day 13. Days waiting on prints: 0.
+Hands finish on day 26; the printer (all seven collets) finishes on day 15; one collet size on day 13. Days waiting on prints: 0.

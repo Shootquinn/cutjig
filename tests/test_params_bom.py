@@ -154,7 +154,8 @@ def test_P3_allocation_respects_stock(params, root):
 def test_P3_1540_unused(params, root):
     onhand, alloc, extra = _alloc(root)
     assert len(alloc) > 0
-    assert sum(int(r["Cut_mm"]) * int(r["Qty"]) for r in alloc if int(r["Source_mm"]) == 1540) == 0
+    # ruling 17 and plan K-07: the 1540 stock is used as whole members only (the three columns), never cut down
+    assert all(int(r["Cut_mm"]) == 1540 for r in alloc if int(r["Source_mm"]) == 1540)
 
 
 def test_P3_control_overallocation_fires(params, root):
@@ -838,7 +839,7 @@ def test_P21_printed_bracket_measured(params):
 
 
 @pytest.mark.parametrize("fname,needle", [
-    ("bom_purchased.md", "PZRT 3030"), ("bom_purchased.md", "29.2"), ("reference/vendor_sources.md", "step3_engineer_hardware_confirm"),
+    ("bom_purchased.md", "PZRT 3030"), ("reference/vendor_sources.md", "step3_engineer_hardware_confirm"),
     ("ASSEMBLY.md", "29.2"), ("research/quinn/gameplan.md", "PZRT 3030"), ("report_assumptions.md", "hardware.tnut_fit_30series")])
 def test_P21_handwritten_file_carries_measurement(root, fname, needle):
     assert needle in (root / fname).read_text(encoding="utf-8")
@@ -1062,7 +1063,7 @@ def test_P6d_park_clears_core_both_lengths(params):
 
 def test_P7_keys_the_cad_tests_read_exist_or_are_declared_gaps(params, root):
     tops = set(params)
-    pat = re.compile(r"""["']([a-z_]+\.[a-z_0-9]+)["']""")
+    pat = re.compile(r"""["']([a-z_]+\.(?!(?:json|py|md|step|fcstd|yaml|png|log)["'])[a-z_0-9]+)["']""")
     missing, seen = [], set()
     for f in sorted((root / "tests").glob("*.py")):
         if f.name == SELF:

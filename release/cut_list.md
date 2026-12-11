@@ -26,7 +26,7 @@ Every saw cut. 8020 members are whole stock pieces from bom_stock_allocation.md 
 | S235 flat 60 x 2 | bar 1700 | - | 644 | 1 | floor strip, stem |  |
 | PVC 3/4 in Sch 40 | pipe on hand | - | 722 | 6 | link_pipe | hacksaw, deburr the bore |
 | M8 threaded rod | rod 2000 | - | 300 | 6 | tower rods | hacksaw, file the ends |
-| Tr14x3 RH bar | bar 1000 | - | 841.72 | 3 | jackscrew | hacksaw, then turn the ends |
+| Tr14x3 RH bar | bar 1000 | - | 841.72 | 3 | jackscrew | bar bought plain; hacksaw, then turn the ends in the shop |
 | plywood 3/4 in | panel | - | 914.4 | 2 | plywood base | trim to 914.4 square only if the panel is larger |
 
 8020 used: 1540 x 3 of 4, 952 x 1 of 1, 644 x 1 of 2 (whole members count as one piece each). Plate rings are jigsaw cuts, listed in drilling_templates.md and basement_hours.md, not saw cuts.

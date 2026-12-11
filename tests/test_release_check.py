@@ -53,6 +53,18 @@ def _rep(old, new):
     return fn
 
 
+def _grand_total_text():
+    """The grand total as generated in release/basement_hours.md, read at test time (the control raises it by 5.00 h)."""
+    import re
+    m = re.search(r"\| grand total \| ([0-9.]+) \|", (ROOT / "release" / "basement_hours.md").read_text(encoding="utf-8"))
+    return m.group(1)
+
+
+def _grand_total_rep(s):
+    g = _grand_total_text()
+    return _rep(f"| grand total | {g} |", f"| grand total | {float(g) + 5.0:.2f} |")(s)
+
+
 def _over_cap_text():
     """The tower row set to 50.0 h: the table total is the plan total with the tower group's hours replaced by 50 (read from results/step8_print_time.json, not a literal)."""
     import json
@@ -110,7 +122,7 @@ CONTROLS = [
     ("phrase_missing", "assembly_order.md", _rep("coplanar", "flush"), "C6_assembly", "required text 'coplanar' is absent"),
     ("zero_minutes", "basement_hours.md", _rep("| saw | cleat_block | cut 42 from 110 x 35 bar | 3 | 10 |", "| saw | cleat_block | cut 42 from 110 x 35 bar | 3 | 0 |"), "C7_hours", "(cleat_block) has no minutes or count"),
     ("blank_minutes", "basement_hours.md", _rep("| saw | cleat_block | cut 42 from 110 x 35 bar | 3 | 10 |", "| saw | cleat_block | cut 42 from 110 x 35 bar | 3 |  |"), "C7_hours", "(cleat_block) has no minutes or count"),
-    ("grand_total_wrong", "basement_hours.md", _rep("| grand total | 110.40 |", "| grand total | 115.40 |"), "C7_hours", "grand total 115.4 differs from the operations sum 110.40 h"),
+    ("grand_total_wrong", "basement_hours.md", _grand_total_rep, "C7_hours", "differs from the operations sum"),
 ]
 
 
