@@ -1,0 +1,7 @@
+TOPEND_STAGE gear_tree 3.6 s id=te_planet_0
+TOPEND_STAGE gear_tree_done 3.6 s id=te_planet_0 leaves=1
+TOPEND_CONTROLS_OK 16.6 s
+FreeCAD 1.1.4, Libs: 1.1.4R20260928 (Git shallow)
+(C) 2001-2026 FreeCAD contributors
+FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
+

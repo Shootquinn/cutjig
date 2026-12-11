@@ -80,3 +80,17 @@ TE-B6, TE-B7, TE-B15 pass. Lane C1's one-solid Compound crash claim is refuted o
 | B8-C3 | want_key: a fit's stated gap is a params value × want_scale, read at probe time. 8 planet-on-pin clip fits 0 → 0.15 (te_psru.planet_bore_clear 0.3 × 0.5); te_sun_shaft in te_sun_bushing_upper 0 → 0.10 (te_sun.journal_clear 0.2 × 0.5) | tests/probes/probe_topend.py (declared_fits), tests/probes/topend_fits.json | same control: a 0.15 gap passes at key 0.3, fails at key 0 | pass; geometry checked at B5 |
 
 Note: the first control run used `-k ctrl_TE_B8`, which selects test_ctrl_TE_B8_declared_fit_by_geometry; its shape_ctrl fixture launched make_topend_controls.py under freecadcmd once (about 18 s, controls only, no part FCStd). The later runs were pure pytest.
+
+## B5
+
+Newest parts_cache/topend FCStd: 2026-12-10 16:59:52. STEPs in output/topend: 35.
+
+### B5 launch records
+
+| Job | PID | Log | Start | Expected finish |
+|---|---|---|---|---|
+| B5-1a make_topend_controls.py | bg | research/quinn/cr_scratch/step12.6.5_probe/logs/b5_controls.log | 2026-12-10 17:19:31 | about 1 min |
+| B5-1b pytest -k ctrl_ | pytest | research/quinn/cr_scratch/step12.6.5_probe/logs/b5_controls_pytest.log | after 1a | about 1 min |
+| B5-2 probe_topend.py (94 fits) | win 7660 | research/quinn/cr_scratch/step12.6.5_probe/logs/b5_probe_topend.log | 2026-12-10 17:20:34 | about 1 to 1.5 h (run 10: 63 min); stops: 30 min no TOPEND_STAGE, 40 GB, 4 h |
+
+B5-1 result: TOPEND_CONTROLS_OK 16.6 s; `-k ctrl_` 72 passed, 63 deselected, 38.27 s. results/topend/c3_fits.json mtime 2026-12-10 17:15:13.
