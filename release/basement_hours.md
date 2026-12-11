@@ -1,8 +1,8 @@
 # Basement hours
 
-This file totals the hands-on hours for every operation and lays them out day by day. Use it to plan the month: hands finish on day 26, the printer finishes on day 15, and no day waits on a print.
+This file totals the hands-on hours for every operation and lays them out day by day. Hands finish on day 26 and the printer on day 15 with all seven collets (day 13 with one collet size).
 
-Every operation has minutes. All minutes are working rates, stated once below, and the counts come from the hole tables, the cut list and the assembly order. Printer machine hours are separate: they run unattended and are not Sean's hours. The Part column holds the file name of the part's model, and bom.md gives its plain name.
+Minutes are working rates, stated once in the Rates table; the counts come from the hole tables, the cut list and the assembly order. Printer machine hours run unattended and are not Sean's hours. Part is the model file name; bom.md gives the plain name.
 
 ## Rates
 
@@ -148,13 +148,11 @@ Every operation has minutes. All minutes are working rates, stated once below, a
 | grand total | 111.90 |
 | printer machine hours (separate, not in the grand total) | 297.0 |
 
-Hands-on time is 111.9 h. The printer plan is 297.0 h (242.1 h with one collet size).
-
 The three longest hand jobs, by part and across all processes: anchor block 7.4 h; drill ring 6.9 h; arm 6.2 h.
 
 ## Day plan
 
-Start on a Monday: days 1 to 5 are weekdays at 4 h, and days 6 and 7 are weekend days at 8 h (working values). Print jobs run in the order of print_list.md at 20 h per day on the printer, and each stage waits for the printed parts it needs. Stage names in the work column carry the stage's short code, which also appears in the Phase column of assembly_order.md.
+Start on a Monday: days 1 to 5 are weekdays at 4 h, and days 6 and 7 are weekend days at 8 h (working values). Print jobs run in the order of print_list.md at 20 h per day on the printer, and each stage waits for the printed parts it needs. Assembly stages carry the short code from the Phase column of assembly_order.md.
 
 | Day | Hours available | Sean's work (phase, hours) | Printer |
 |---|---|---|---|
@@ -185,4 +183,4 @@ Start on a Monday: days 1 to 5 are weekdays at 4 h, and days 6 and 7 are weekend
 | 25 | 4.0 | Core stand A7 0.8 h | - |
 | 26 | 4.0 | Cables and dry run A8 3.0 h | - |
 
-Hands finish on day 26; the printer (all seven collets) finishes on day 15; one collet size on day 13. Days waiting on prints: 0.
+Days waiting on prints: 0.

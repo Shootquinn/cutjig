@@ -1,8 +1,8 @@
 # Cut list
 
-This file lists every saw cut, with the stock each cut comes from. Use it at the saw.
+This file lists every saw cut, with the stock each cut comes from.
 
-The 30-6060 members are whole stock pieces from bom_stock_allocation.md, so none is cut, mitred or bought. Rails are not cut and are not on this list. Kerf 3 mm, a working value to confirm with the blade in hand. The Part column holds the file name of the part's model where the part has one, and the Name column gives its plain name.
+The 30-6060 members are whole stock pieces from bom_stock_allocation.md, so none is cut, mitred or bought. Rails are not cut and are not on this list. Kerf 3 mm, a working value to confirm with the blade in hand. Part is the model file name where the part has a model.
 
 ## Cuts
 

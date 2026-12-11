@@ -1,10 +1,10 @@
 # Bill of materials
 
-This file lists every part the build uses: the parts made in the shop, the parts bought or already owned, the stock to buy and the fasteners. Order from it, and lay the parts out against it at the start of the build.
+This file lists every part the build uses: the parts made in the shop, the parts bought or already owned, the stock to buy and the fasteners.
 
 ## How to read the Basis column
 
-Counts of built parts come from the model. Fastener counts come from the screw heads in the model and from the bolt callouts of the design. Lengths that the design does not give are working values, each with a row in the Open items table. Spares are 10 % on fasteners (a working value), 0 on rails and 2 on rail blocks (HGH15CA).
+Counts of built parts come from the model. Fastener counts come from the screw heads in the model and from the bolt callouts of the design. Lengths that the design does not give are working values, each with a row in the Open items table. Spares are 0 on rails and 2 on rail blocks (HGH15CA); fasteners follow the rule under Fasteners and inserts.
 
 Status on every Bought row: owned (in the shop now), ordered (paid, not yet arrived), buy (not yet ordered) or user's (supplied by the user of the jig, such as the load cells). The Basis cell says where a value comes from:
 
@@ -16,7 +16,7 @@ Status on every Bought row: owned (in the shop now), ordered (paid, not yet arri
 
 ## Built parts
 
-The last column is the plain name. Part and Cache part hold the file name of the part's model (output/step8/<name>.step); the anchor cover shares the anchor block's model file.
+Part and Cache part hold the model file name (output/step8/<name>.step); the anchor cover shares the anchor block's model file.
 
 | Part | Cache part | Class | Qty | Stock or SKU | Note | Why not printed | Name |
 |---|---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ The last column is the plain name. Part and Cache part hold the file name of the
 | drill_ring | drill_ring | plate-jigsaw | 1 | 6061-T6 plate 12 x 500 x 500 | annular plate cut with a jigsaw and the drill press | carries the drill and the stall force of 402.61 N per screw on tapped threads; the diameter is over the 300 mm bed | drill ring |
 | foot_saddle | foot_saddle | printed | 3 | CF-PC (Prusament PC Blend Carbon Fiber) | 66.3 h planned | n.a. (printed) | foot saddle |
 | holder | holder | printed | 1 | CF-PC (Prusament PC Blend Carbon Fiber) | 17.4 h planned | n.a. (printed) | holder |
-| jackscrew | jackscrew | turned-bar | 3 | Tr14x3 RH bar, 1000 mm lengths | bar bought plain, cut to 841.72, ends turned in the shop on the lathe (8 mm diameter x 11 long, 10 mm diameter x 30 long) | thread and bearing journals; the bar is bought plain and only its ends are turned | lead screw |
+| jackscrew | jackscrew | turned-bar | 3 | Tr14x3 RH bar, 1000 mm lengths | bar bought plain, cut to 841.72, ends turned in the shop on the lathe (8 mm diameter x 11 long, 10 mm diameter x 30 long) | carries the thread and the bearing journals | lead screw |
 | liftmotor | liftmotor | bought | 3 | StepperOnline 17HS19-2004S1 (NEMA 17) | on hand | n.a. (bought) | lift motor |
 | link_pipe | link_pipe | bought | 6 | 3/4 in Sch 40 PVC, ASTM D1785, cut 722.0 | on hand; hacksaw cut | n.a. (bought) | link pipe |
 | link_socket | link_socket | printed | 6 | CF-PC (Prusament PC Blend Carbon Fiber) | 18.7 h planned | n.a. (printed) | link socket |
@@ -60,7 +60,7 @@ Pieces 96; printed 37; shop-made (printed + sawn, drilled, machined, plate, turn
 | Item | SKU or standard | Qty | Spares | Owned | Status | Buy | Basis | Note |
 |---|---|---|---|---|---|---|---|---|
 | Linear rail | HIWIN HGR15, 1200 mm, uncut | 6 | 0 | 6 owned (4 kit + 2 ordered 2026-12-08) | owned (2 of the 6 ordered 2026-12-08) | 0 | DECLARED | two per column on the inboard face; no cut, no spare |
-| Rail block | HIWIN HGH15CA | 6 | 2 | 8 owned (4 kit blocks x 2 kits) | owned | 0 | DECLARED | one per carriage, 6 used, 2 kit blocks spare, none bought |
+| Rail block | HIWIN HGH15CA | 6 | 2 | 8 owned (4 kit blocks x 2 kits) | owned | 0 | DECLARED | one per carriage, 6 used, 2 spare, none bought |
 | Lift motor | StepperOnline 17HS19-2004S1, NEMA 17 | 3 | 0 | on hand (at least 6 NEMA 17) | owned | 0 | DECLARED | one per column |
 | Step-stick driver | step-stick motor driver, Vref 0.75 V (Sean's own; model named at the bench) | 3 | 0 | on hand | owned | 0 | user's, ASSUMED model (OI-3) | one per lift motor; the drivers are not bought |
 | Power supply | 24 V DC supply sized for 3 x 2.0 A = 6.0 A | 1 | 0 | buy | buy | 1 | DECLARED | feeds the three drivers through the isolator |
@@ -103,7 +103,7 @@ Pieces 96; printed 37; shop-made (printed + sawn, drilled, machined, plate, turn
 | 6061-T6 plate 12 x 500 x 500 | 1 sheet | 1 | drill ring | ring outline 493.8 x 492 |
 | 6061-T6 plate 20 x 340 x 340 | 1 sheet | 1 | stabilizer ring | ring OD 330 |
 | PTFE sheet 1.3 | 180 x 180 | 1 | PTFE washer |  |
-| Tr14x3 RH bar | 3 x 1000 mm | 3 | lead screw | bar bought plain |
+| Tr14x3 RH bar | 3 x 1000 mm | 3 | lead screw |  |
 | M8 threaded rod | 2000 mm | 1 | tower rods | 6 cuts of 300 |
 | Plywood 3/4 in (19.05) | 914.4 x 914.4 | 1 | plywood base | 3 ft x 3 ft panel; trim if bought larger |
 
@@ -150,13 +150,11 @@ Blank sizes follow the rule: smallest standard flat bar over the two smaller dim
 | M4 heat-set insert | brass, D5.6 bore | 24 | 3 | tower rail inserts, 8 per tower | 24 holes of 5.6 mm in the model |
 | M5 heat-set insert | brass, D6.4 bore | 60 | 6 | tower 6, link sockets 24, top bracket 12, bottom bracket 18 | 60 holes of 6.4 mm in the model |
 | M6 heat-set insert | brass, D8.0 bore | 12 | 2 | tower cap, 4 per tower | 12 holes of 8.0 mm in the model |
-| wood screw #6 x 3/4 | ASME B18.6.1 | 4 | 0 | load-cell box to the plywood | cell box mounting |
+| wood screw #6 x 3/4 | ASME B18.6.1 | 4 | 0 | cell box to the plywood | cell box mounting |
 
 Spares are 10 % of any count above 6 (a working value, OI-5).
 
 ## Open items
-
-Every working value above, with what closes it and when.
 
 | Open item | Value | Where | What closes it | When |
 |---|---|---|---|---|

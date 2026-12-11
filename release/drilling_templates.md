@@ -1,12 +1,12 @@
 # Drilling templates
 
-This file gives the holes, machining and turning for every shop-made part that is drilled, machined or turned. Members has one row per part and Holes has one row per hole or feature. Use them at the drill press, the mill and the lathe, with the 1:1 paper templates in release/templates/.
+This file gives the holes, machining and turning for every shop-made part that is drilled, machined or turned. Members has one row per part, and Holes has one row per hole or feature. The 1:1 paper templates are in release/templates/.
 
 ## How to read the positions
 
 Hole positions are measured on the model, and the column pattern is identical for columns a, b and c in the column frame. D9 means a hole of 9 mm diameter. In the column frame, s runs outward from the jig axis, t runs across the column face from its centreline, and z runs up. A large z in a Datum cell (for example z 969.99) is the height of that face above the floor. The column's own z starts at its bottom end, which sits 81.05 above the floor. World x and y are floor-plan positions with the origin on the jig axis.
 
-The hole labels (K1, B1, A1, R1 and so on) name the holes in this file, and the ring and arm templates print the same labels. Member holds the file name of the part's model, and the last column of Members gives its plain name.
+The hole labels (K1, B1, A1, R1 and so on) name the holes in this file, and the ring and arm templates print the same labels. Member is the model file name.
 
 Column holes are drilled through the clamped cleat block and seat leg, which serve as the guides. The paper templates are 1:1 PNGs: print at 100 %, check the 100 mm bar, and tile them on sheets for the rings.
 
