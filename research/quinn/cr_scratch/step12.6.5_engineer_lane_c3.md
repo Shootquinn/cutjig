@@ -163,3 +163,37 @@ B6 measurements (b6_measure.py, no gear-wide boolean):
 On te_ring_out, b6_step_loss.py puts −0.005 mm3 in the three hole boxes and −1.864 mm3 elsewhere. The roof fix removed 3.83 of the 5.70 mm3. The rest lies outside the ring-pin holes, in the toothed body; whether the exporter or the volume integration on the re-read STEP causes it was not resolved.
 
 A first, unclipped version of b6_step_loss.py (full tooth-zone commons) reached 32 GB at 20:13 and I killed it. The rerun used the hole boxes only.
+
+## 8. R-B6-7 tight bbox in the part records (2026-12-10; record-only, no geometry rebuild)
+
+Files changed:
+- `build_parts/pd_te_planet_out.py` write_record (C3 library; used by all 7 C3 parts): instance bbox from `sh.optimalBoundingBox(True, False)`; part bbox stays min/max over instances.
+- `build_parts/pd_te_drill_flange.py` write_record (C2 library; used by te_drill_flange, te_iris_bevel, te_pinion_drill, te_pinion_iris): same change. One line each.
+- New `research/quinn/cr_scratch/step12.6.4_c3/bbox_records.py`: opens each saved FCStd (never saved), rewrites only `instances[].bbox` and the part `bbox` in `parts_cache/topend/<part>.json`. Log `logs/bbox_records.log`, per-instance old/new `logs/bbox_records.json`, pre-pass JSON copies `logs/json_before_bbox/`.
+- 11 part records rewritten: te_planet_out, te_planet_in, te_ring_out, te_ring_in, te_spider_out, te_spider_in, te_sun_shaft, te_drill_flange, te_iris_bevel, te_pinion_drill, te_pinion_iris.
+
+Run: one freecadcmd job, 21:33:29 to 21:33:46 (17 s), BBOX_RECORDS_OK 11 parts.
+
+Part bbox [xmin, ymin, zmin, xmax, ymax, zmax], old (Shape.BoundBox) -> new (optimal, tight):
+
+| Part | Old | New |
+|---|---|---|
+| te_planet_out | -93.125, -101.163, -101.3, 93.125, 71.163, -71.3 | -93.122, -101.16, -101.3, 93.122, 71.16, -72.3 |
+| te_planet_in | -97.43, -86.066, -57.2, 97.43, 101.345, -27.2 | -97.425, -86.061, -56.2, 97.425, 101.34, -27.2 |
+| te_ring_out | -110, -110, -89.3, 110, 110.001, -71.3 | -110, -110, -88.3, 110, 110, -72.3 |
+| te_ring_in | -110, -110, -57.2, 110, 110.001, -39.2 | -110, -110, -56.2, 110, 110, -40.2 |
+| te_spider_out | unchanged | -84, -84, -114.3, 84, 88, -71.1 |
+| te_spider_in | unchanged | -96, -96, -26.2, 96, 96, -14.2 |
+| te_sun_shaft | unchanged | -62, -62, -104.8, 62, 62, -19.7 |
+| te_drill_flange | -169.342, -169.342, -10.83, 169.342, 169.342, 12.0 | -168.268, -168.268, -10.504, 168.268, 168.268, 12.0 |
+| te_iris_bevel | -169.342, -169.342, 15.91, 169.342, 169.342, 38.74 | -168.268, -168.268, 15.91, 168.268, 168.268, 38.414 |
+| te_pinion_drill | -162.391, -113.075, -65.46, 162.391, 177.33, 1.46 | -161.269, -112.159, -64.996, 161.269, 177.33, 0.996 |
+| te_pinion_iris | -162.391, -113.075, 26.45, 162.391, 177.33, 93.37 | -161.269, -112.159, 26.914, 161.269, 177.33, 92.906 |
+
+The planet and ring z gap is 1.000 (the loose box spans one face width each side). Per-instance values are in `logs/bbox_records.json`.
+
+Byte identity: SHA-256 of the 71 files `parts_cache/topend/*.FCStd` and `output/topend/*.step`, taken before (`logs/sha_before_bbox.txt`) and after (`logs/sha_after_bbox.txt`): identical. The script also checks each FCStd's hash and mtime after closing it. JSON diff against `logs/json_before_bbox/`: only bbox fields changed, key order unchanged.
+
+TE-B9 offline (`te_b9(fprobe(), records())` from tests/test_topend.py on the current `results/probes/topend_fcstd.json`): 0 rows (was 56 FP-6 rows).
+
+te_assemble divergence check: does not read the record bbox. It compares link count, link placement, source volume, source extent (from the FCStd shape, `optimalBoundingBox(False, False)` in `source_state`), Body placement and join_dz. join_dz reads Sean's drill_ring record, not a C3 record. The record bbox enters the ledger only as the informational fields `json_bbox`, `json_bbox_min` and `world_bbox_min_start`. Those fields in the stored ledger now hold the old loose values. No check reads them, and a rerun would only refresh them.

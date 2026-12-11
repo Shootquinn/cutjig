@@ -1,0 +1,90 @@
+{
+ "module": "build_parts/pd_te_carrier_out_top.py",
+ "part": "te_carrier_out_top",
+ "make": "print",
+ "material": "PETG",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "ring",
+  "pin hole",
+  "countersink"
+ ],
+ "mass_kg": 0.1442,
+ "volume_mm3": 113544.496,
+ "bbox": [
+  -92.0,
+  -92.0,
+  -71.1,
+  92.0,
+  92.0,
+  -66.1
+ ],
+ "density_g_cm3": 1.27,
+ "step": "output/topend/te_carrier_out_top.step",
+ "record": {
+  "r": [
+   30.0,
+   92.0
+  ],
+  "z": [
+   -71.1,
+   -66.1
+  ],
+  "pin_holes": [
+   20.0,
+   60.0,
+   [
+    30.0,
+    150.0,
+    270.0
+   ]
+  ],
+  "screw_holes": [
+   5.5,
+   80.0,
+   [
+    90.0,
+    210.0,
+    330.0
+   ]
+  ],
+  "countersink": [
+   10.4,
+   90.0
+  ],
+  "screw": "ISO 10642 M5 x 45",
+  "nut_z": -107.3,
+  "print_orientation": "flat"
+ },
+ "instances": [
+  {
+   "id": "te_carrier_out_top",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 113544.496,
+   "bbox": [
+    -92.0,
+    -92.0,
+    -71.1,
+    92.0,
+    92.0,
+    -66.1
+   ]
+  }
+ ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "print_round": true
+}

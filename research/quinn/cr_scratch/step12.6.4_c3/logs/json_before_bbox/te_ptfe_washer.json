@@ -1,0 +1,106 @@
+{
+ "module": "build_parts/pd_te_ptfe_washer.py",
+ "part": "te_ptfe_washer",
+ "make": "cut",
+ "material": "PTFE",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "washer"
+ ],
+ "mass_kg": 0.0297,
+ "volume_mm3": 13496.07,
+ "bbox": [
+  -84.0,
+  -84.0,
+  -116.5,
+  84.0,
+  84.0,
+  -12.2
+ ],
+ "density_g_cm3": 2.2,
+ "step": "output/topend/te_ptfe_washer.step",
+ "record": {
+  "rows": [
+   [
+    "aft",
+    20.5,
+    60.0,
+    -14.2,
+    2.0
+   ],
+   [
+    "bottom",
+    152.6,
+    168.0,
+    -116.5,
+    2.0
+   ],
+   [
+    "sun_upper",
+    25.5,
+    40.0,
+    -27.2,
+    1.0
+   ]
+  ]
+ },
+ "instances": [
+  {
+   "id": "te_ptfe_washer_aft",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 4994.74,
+   "bbox": [
+    -30.0,
+    -30.0,
+    -14.2,
+    30.0,
+    30.0,
+    -12.2
+   ]
+  },
+  {
+   "id": "te_ptfe_washer_bottom",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 7755.398,
+   "bbox": [
+    -84.0,
+    -84.0,
+    -116.5,
+    84.0,
+    84.0,
+    -114.5
+   ]
+  },
+  {
+   "id": "te_ptfe_washer_sun_upper",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 745.932,
+   "bbox": [
+    -20.0,
+    -20.0,
+    -27.2,
+    20.0,
+    20.0,
+    -26.2
+   ]
+  }
+ ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "stock": "PTFE sheet on hand (2.0; the sun upper washer needs 1.0, sheet thickness not on file)"
+}

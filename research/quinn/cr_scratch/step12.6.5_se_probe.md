@@ -172,3 +172,11 @@ B6-7 result: -m s4 35 passed, 1 failed. B6-8 result: -m s5 8 passed, 1 failed.
 | TE-B9 volume_and_bbox | FP-6 only, 56 rows: record JSON bbox looser than the FCStd optimal bbox on BSpline gear faces: te_planet_in, te_ring_in, te_ring_out z ±1.000 (= tool_ext, the tooth-surface span past each face); te_drill_flange, te_iris_bevel 1.074 radial, 0.326 z; te_pinion_drill / iris 0.46 to 0.94; te_planet_out. FP-5 volume rows all pass | Builder record bbox (C3 lib pd_te_planet_out.py record(): Shape.BoundBox; bevel lane pd_te_drill_flange.py and the pinion builder): record the bbox with optimalBoundingBox(True, False) |
 
 Proposed amendment (not applied), TE-B7: count only Booleans labelled as tooth tools (label contains "teeth"), the roof Boolean declared by label. Control: a ring with "teeth" plus a second "teeth 2" Boolean fires; "teeth" plus "ring pin hole roof" passes.
+
+### R-B6-6 / R-B6-7
+
+- R-B6-6 applied: TE-B7 counts PartDesign::Boolean features labelled as tooth tools ("teeth" in the label), pairing probe_topend feature_labels with Sean's feature_types by Body Group order (tooth_booleans; te_b7 takes the Sean probe). Control test_ctrl_TE_B7_counts_tooth_tool_booleans_only red first (te_b7 had no Sean-probe argument), then green: teeth + ring pin hole roof passes; a second "teeth" Boolean fires; no tooth Boolean fires; misaligned labels and types fire. test_TE_B7_tooth_count_one_tool green on the B6 data (pure Python, no rerun).
+- R-B6-7: no test change; waiting for C3's record-only bbox refresh before -m s4 / -m s5.
+| B6-9 pytest -m s4 (after R-B6-6, R-B6-7) | pytest | research/quinn/cr_scratch/step12.6.5_probe/logs/b6_pytest_s4_r2.log | 2026-12-10 21:34:39 | under 2 min |
+| B6-10 pytest -m s5 | pytest | research/quinn/cr_scratch/step12.6.5_probe/logs/b6_pytest_s5_r2.log | 2026-12-10 21:35:25 | under 1 min |
+B6-9 result: -m s4 37 passed, 0 failed (45.49 s). B6-10 result: -m s5 9 passed, 0 failed (1.11 s). TE-B7 green under R-B6-6; TE-B9 green on C3's refreshed record bboxes (R-B6-7).

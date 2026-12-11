@@ -1162,7 +1162,15 @@ def te_b6(tp, recs):
     return errs
 
 
-def te_b7(tp, recs, p):
+def tooth_booleans(iid, ie, fe):
+    """R-B6-6: (count, error) of tooth-tool Booleans: probe_topend feature_labels paired by Body Group order with Sean's feature_types."""
+    labels, types = ie.get("feature_labels"), (fe or {}).get("feature_types")
+    if labels is None or types is None or len(labels) != len(types):
+        return None, f"{iid}: feature labels and types differ ({None if labels is None else len(labels)} labels, {None if types is None else len(types)} types)"
+    return sum(1 for lb, t in zip(labels, types) if t == "PartDesign::Boolean" and "teeth" in lb.lower()), None
+
+
+def te_b7(tp, recs, p, fp=None):
     e = need_tp("TE-B7", tp, recs)
     if e:
         return e
@@ -1176,8 +1184,15 @@ def te_b7(tp, recs, p):
                 n = (ie.get("teeth") or {}).get(name)
                 if n != g(p, key):
                     errs.append(f"TE-B7 {pid}/{iid}: {name} teeth {n} vs {key} {g(p, key)}")
-            if ie.get("n_boolean") != 1:
-                errs.append(f"TE-B7 {pid}/{iid}: {ie.get('n_boolean')} PartDesign::Boolean, teeth from one required")
+            if fp is None:   # synthetic controls without Sean's record: every Boolean counts
+                if ie.get("n_boolean") != 1:
+                    errs.append(f"TE-B7 {pid}/{iid}: {ie.get('n_boolean')} PartDesign::Boolean, teeth from one required")
+                continue
+            n, err = tooth_booleans(iid, ie, FP.inst(fp, pid, iid))   # R-B6-6: tooth-tool Booleans only
+            if err:
+                errs.append(f"TE-B7 {pid}/{err}")
+            elif n != 1:
+                errs.append(f"TE-B7 {pid}/{iid}: {n} tooth-tool PartDesign::Boolean, teeth from one required")
     return errs
 
 
@@ -1352,7 +1367,7 @@ def test_TE_B6_functional_features():
 
 @te(4)
 def test_TE_B7_tooth_count_one_tool():
-    fail(te_b7(tprobe(), records(), params()))
+    fail(te_b7(tprobe(), records(), params(), fprobe()))   # R-B6-6
 
 
 @te(4)
@@ -3278,3 +3293,29 @@ def test_ctrl_TE_B8_face_fit_gap_from_key():
     assert r["ok"] and abs(r["gap"] - 0.6) <= 1e-9, r                                # 0.6 gap read from the key and found
     z0 = got[frozenset(("sp", "su0"))][0]
     assert not z0["ok"], z0                                                           # journal top on the roof: fails
+
+
+@inv(4)
+def test_ctrl_TE_B7_counts_tooth_tool_booleans_only():
+    """Ruling R-B6-6: TE-B7 counts the PartDesign::Boolean features labelled as tooth tools ("teeth" in the label); feature types come from
+    Sean's probe (topend_fcstd.json feature_types), labels from probe_topend (feature_labels), same Body Group order."""
+    p = syn_params()
+    recs = {"x": syn_rec("x")}
+
+    def pair(labels, types):
+        tp = syn_tp_teeth(p)
+        fp = {"parts": {}}
+        for pid, e in tp["parts"].items():
+            for iid, ie in e["instances"].items():
+                ie["feature_labels"], ie["n_boolean"] = labels, sum(1 for t in types if t == "PartDesign::Boolean")
+                fp["parts"].setdefault(pid, {"exists": True, "instances": {}})["instances"][iid] = {"found": True, "feature_types": types}
+        return tp, fp
+    B, P = "PartDesign::Boolean", "PartDesign::Pad"
+    tp, fp = pair(["disc", "teeth", "ring pin hole roof"], [P, B, B])
+    assert te_b7(tp, recs, p, fp) == [], te_b7(tp, recs, p, fp)                     # teeth + roof Boolean: passes
+    tp, fp = pair(["disc", "teeth", "teeth 2"], [P, B, B])
+    fires(te_b7(tp, recs, p, fp), "2 tooth-tool PartDesign::Boolean")                  # a second tooth Boolean: fires
+    tp, fp = pair(["disc", "rim"], [P, B])
+    fires(te_b7(tp, recs, p, fp), "0 tooth-tool PartDesign::Boolean")                  # no tooth Boolean: fires
+    tp, fp = pair(["disc", "teeth"], [P])
+    fires(te_b7(tp, recs, p, fp), "feature labels and types differ")                    # misaligned records: fires

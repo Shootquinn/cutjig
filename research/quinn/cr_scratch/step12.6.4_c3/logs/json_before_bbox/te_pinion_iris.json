@@ -1,0 +1,396 @@
+{
+ "part": "te_pinion_iris",
+ "module": "build_parts/pd_te_pinion_iris.py",
+ "make": "print",
+ "material": "CF-PC",
+ "rotates": true,
+ "print_round": false,
+ "features": [
+  "blank and bore",
+  "torque feature D bore flat",
+  "cross pin hole",
+  "teeth",
+  "bore lead-in chamfer",
+  "D flat lead-in"
+ ],
+ "teeth": [
+  {
+   "name": "heel",
+   "r": 26.0,
+   "axis": [
+    [
+     0.0,
+     0.0,
+     59.91
+    ],
+    [
+     6.123233995736766e-17,
+     1.0,
+     0.0
+    ]
+   ],
+   "band": [
+    145.0,
+    165.0
+   ],
+   "per_instance": true
+  }
+ ],
+ "record": {
+  "set": "iris",
+  "z": 16,
+  "seam_psi_deg": 0.0,
+  "profile_qa": [
+   [
+    27.184322216382316,
+    137.7221336457785
+   ],
+   [
+    32.99635944172064,
+    167.1672734263799
+   ],
+   [
+    23.019999999999754,
+    168.83000000000004
+   ],
+   [
+    15.0,
+    168.83000000000004
+   ],
+   [
+    15.0,
+    177.32999999999998
+   ],
+   [
+    6.0,
+    177.32999999999998
+   ],
+   [
+    6.0,
+    141.25285401517556
+   ]
+  ],
+  "profile_info": {
+   "heel_tip": [
+    167.1672734263799,
+    32.99635944172064
+   ],
+   "toe_tip": [
+    137.7221336457785,
+    27.184322216382316
+   ],
+   "hub": [
+    168.83000000000004,
+    177.32999999999998,
+    15.0
+   ],
+   "bore_r": 6.0,
+   "front_cone_at_bore": 141.25285401517556,
+   "back_cone_at_hub": 23.019999999999754,
+   "shaft_r": [
+    137.72,
+    230.83
+   ],
+   "toe_tip_vs_shaft_end": 0.0021336457785139373
+  },
+  "cross_pin": {
+   "d": 3.0,
+   "a": 173.08,
+   "psi_deg": 90.0,
+   "dir": "t",
+   "role": "axial location",
+   "route": "bench, through hub and stub",
+   "make": "bench-drilled through pinion hub and stub together at subassembly, before the stub goes into the box: drill press, D flat down on parallels, toes flush, printed \u00d83 hub hole as the guide (agreed with lane B1, 12.6.5)"
+  },
+  "d_bore": {
+   "q_flat": 5.0,
+   "a0": 141.25285401517556,
+   "a1": 168.83,
+   "bore_r": 6.0,
+   "psi_deg": 180.0,
+   "seam_psi_deg": 0.0,
+   "half_chord": 3.3166247903554,
+   "note": "flat normal +z_F on all six (lane B1 stub clocking): psi 0 drill, psi 180 iris; perpendicular to the cross pin (w2, t)"
+  },
+  "lead_ins": {
+   "bore_lead_in": 0.5,
+   "hub_face_a": 177.32999999999998,
+   "flat_lead": 1.0,
+   "flat_entry_a": 168.83
+  },
+  "production": "12.6.5 additive on the 12.6.4 FCStd: bore lead-in chamfer, D flat lead-in",
+  "print_orientation": "axis vertical, hub face on the bed (LR2 F11)"
+ },
+ "moves": true,
+ "frame": "z_F",
+ "mass_kg": 0.2418,
+ "volume_mm3": 201499.511,
+ "bbox": [
+  -162.391,
+  -113.075,
+  26.45,
+  162.391,
+  177.33,
+  93.37
+ ],
+ "density_g_cm3": 1.2,
+ "density_tag": "ASSUMED",
+ "step": "output/topend/te_pinion_iris.step",
+ "instances": [
+  {
+   "id": "te_pinion_iris_090",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 67166.504,
+   "bbox": [
+    -33.46,
+    136.778,
+    26.45,
+    33.46,
+    177.33,
+    93.37
+   ],
+   "set": "iris",
+   "azimuth_deg": 90.0,
+   "axis_point": [
+    0.0,
+    0.0,
+    59.91
+   ],
+   "axis_dir": [
+    6.123233995736766e-17,
+    1.0,
+    0.0
+   ],
+   "w1": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "w2": [
+    -1.0,
+    6.123233995736766e-17,
+    0.0
+   ],
+   "cross_pin_axis": {
+    "point": [
+     1.0598093399821195e-14,
+     173.08,
+     59.91
+    ],
+    "dir": [
+     -1.0,
+     6.123233995736766e-17,
+     0.0
+    ]
+   },
+   "meshes_with": [
+    "te_iris_bevel"
+   ],
+   "spin_axis": [
+    [
+     0.0,
+     0.0,
+     59.91
+    ],
+    [
+     6.123233995736766e-17,
+     1.0,
+     0.0
+    ]
+   ],
+   "teeth": [
+    {
+     "name": "heel",
+     "r": 26.0,
+     "axis": [
+      [
+       0.0,
+       0.0,
+       59.91
+      ],
+      [
+       6.123233995736766e-17,
+       1.0,
+       0.0
+      ]
+     ],
+     "band": [
+      145.0,
+      165.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "te_pinion_iris_210",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 67166.504,
+   "bbox": [
+    -162.391,
+    -113.075,
+    26.45,
+    -104.848,
+    -44.824,
+    93.37
+   ],
+   "set": "iris",
+   "azimuth_deg": 210.0,
+   "axis_point": [
+    0.0,
+    0.0,
+    59.91
+   ],
+   "axis_dir": [
+    -0.8660254037844386,
+    -0.5000000000000001,
+    0.0
+   ],
+   "w1": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "w2": [
+    0.5000000000000001,
+    -0.8660254037844386,
+    0.0
+   ],
+   "cross_pin_axis": {
+    "point": [
+     -149.89167688701065,
+     -86.54000000000002,
+     59.91
+    ],
+    "dir": [
+     0.5000000000000001,
+     -0.8660254037844386,
+     0.0
+    ]
+   },
+   "meshes_with": [
+    "te_iris_bevel"
+   ],
+   "spin_axis": [
+    [
+     0.0,
+     0.0,
+     59.91
+    ],
+    [
+     -0.8660254037844386,
+     -0.5000000000000001,
+     0.0
+    ]
+   ],
+   "teeth": [
+    {
+     "name": "heel",
+     "r": 26.0,
+     "axis": [
+      [
+       0.0,
+       0.0,
+       59.91
+      ],
+      [
+       -0.8660254037844386,
+       -0.5000000000000001,
+       0.0
+      ]
+     ],
+     "band": [
+      145.0,
+      165.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "te_pinion_iris_330",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 67166.504,
+   "bbox": [
+    104.848,
+    -113.075,
+    26.45,
+    162.391,
+    -44.824,
+    93.37
+   ],
+   "set": "iris",
+   "azimuth_deg": 330.0,
+   "axis_point": [
+    0.0,
+    0.0,
+    59.91
+   ],
+   "axis_dir": [
+    0.8660254037844384,
+    -0.5000000000000004,
+    0.0
+   ],
+   "w1": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "w2": [
+    0.5000000000000004,
+    0.8660254037844384,
+    0.0
+   ],
+   "cross_pin_axis": {
+    "point": [
+     149.89167688701062,
+     -86.54000000000008,
+     59.91
+    ],
+    "dir": [
+     0.5000000000000004,
+     0.8660254037844384,
+     0.0
+    ]
+   },
+   "meshes_with": [
+    "te_iris_bevel"
+   ],
+   "spin_axis": [
+    [
+     0.0,
+     0.0,
+     59.91
+    ],
+    [
+     0.8660254037844384,
+     -0.5000000000000004,
+     0.0
+    ]
+   ],
+   "teeth": [
+    {
+     "name": "heel",
+     "r": 26.0,
+     "axis": [
+      [
+       0.0,
+       0.0,
+       59.91
+      ],
+      [
+       0.8660254037844384,
+       -0.5000000000000004,
+       0.0
+      ]
+     ],
+     "band": [
+      145.0,
+      165.0
+     ]
+    }
+   ]
+  }
+ ]
+}

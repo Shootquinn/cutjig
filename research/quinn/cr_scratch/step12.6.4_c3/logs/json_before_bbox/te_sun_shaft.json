@@ -1,0 +1,527 @@
+{
+ "module": "build_parts/pd_te_sun_shaft.py",
+ "part": "te_sun_shaft",
+ "make": "print",
+ "material": "PETG",
+ "moves": true,
+ "rotates": true,
+ "rotation_axis": "z_F axis (driven by the rod)",
+ "frame": "z_F",
+ "features": [
+  "shaft and journal",
+  "teeth",
+  "hex socket",
+  "tie screw hole",
+  "tie nut pocket",
+  "journal fit"
+ ],
+ "mass_kg": 0.3573,
+ "mass_basis": "volume x te_mass.density PETG 1.27 g/cm3 (ASSUMED)",
+ "volume_mm3": 281316.442,
+ "bbox": [
+  -62.0,
+  -62.0,
+  -104.8,
+  62.0,
+  62.0,
+  -19.7
+ ],
+ "density_g_cm3": 1.27,
+ "print_round": true,
+ "step": "output/topend/te_sun_shaft.step",
+ "record": {
+  "profile_rz": [
+   [
+    "line",
+    [
+     0.0,
+     -104.8
+    ],
+    [
+     10.0,
+     -104.8
+    ]
+   ],
+   [
+    "line",
+    [
+     10.0,
+     -104.8
+    ],
+    [
+     13.5,
+     -101.3
+    ]
+   ],
+   [
+    "line",
+    [
+     13.5,
+     -101.3
+    ],
+    [
+     15.5,
+     -101.3
+    ]
+   ],
+   [
+    "line",
+    [
+     15.5,
+     -101.3
+    ],
+    [
+     16.0,
+     -100.8
+    ]
+   ],
+   [
+    "line",
+    [
+     16.0,
+     -100.8
+    ],
+    [
+     16.0,
+     -89.3
+    ]
+   ],
+   [
+    "arc",
+    [
+     16.0,
+     -89.3
+    ],
+    [
+     17.0,
+     -88.3
+    ],
+    [
+     17.0,
+     -89.3
+    ]
+   ],
+   [
+    "line",
+    [
+     17.0,
+     -88.3
+    ],
+    [
+     16.0,
+     -88.3
+    ]
+   ],
+   [
+    "line",
+    [
+     16.0,
+     -88.3
+    ],
+    [
+     16.0,
+     -72.0
+    ]
+   ],
+   [
+    "line",
+    [
+     16.0,
+     -72.0
+    ],
+    [
+     26.0,
+     -72.0
+    ]
+   ],
+   [
+    "line",
+    [
+     26.0,
+     -72.0
+    ],
+    [
+     26.0,
+     -40.2
+    ]
+   ],
+   [
+    "line",
+    [
+     26.0,
+     -40.2
+    ],
+    [
+     34.0,
+     -40.2
+    ]
+   ],
+   [
+    "arc",
+    [
+     34.0,
+     -40.2
+    ],
+    [
+     32.5,
+     -38.7
+    ],
+    [
+     34.0,
+     -38.7
+    ]
+   ],
+   [
+    "line",
+    [
+     32.5,
+     -38.7
+    ],
+    [
+     32.5,
+     -28.2
+    ]
+   ],
+   [
+    "line",
+    [
+     32.5,
+     -28.2
+    ],
+    [
+     31.5,
+     -27.2
+    ]
+   ],
+   [
+    "line",
+    [
+     31.5,
+     -27.2
+    ],
+    [
+     12.5,
+     -27.2
+    ]
+   ],
+   [
+    "line",
+    [
+     12.5,
+     -27.2
+    ],
+    [
+     12.5,
+     -19.2
+    ]
+   ],
+   [
+    "line",
+    [
+     12.5,
+     -19.2
+    ],
+    [
+     9.75,
+     -19.2
+    ]
+   ],
+   [
+    "line",
+    [
+     9.75,
+     -19.2
+    ],
+    [
+     9.75,
+     -27.2
+    ]
+   ],
+   [
+    "line",
+    [
+     9.75,
+     -27.2
+    ],
+    [
+     0.0,
+     -27.2
+    ]
+   ],
+   [
+    "line",
+    [
+     0.0,
+     -27.2
+    ],
+    [
+     0.0,
+     -104.8
+    ]
+   ]
+  ],
+  "seam_deg": 0.0,
+  "sun_out": {
+   "z": 20,
+   "hand": "L",
+   "lead": 319.01590316280704,
+   "phase_deg": 0.0,
+   "band_z": [
+    -88.3,
+    -72.3
+   ],
+   "segments": {
+    "n": 9,
+    "twist_deg": 2.256940775872713,
+    "limit_deg": 2.4431465204728333,
+    "r_max": 22.0,
+    "ends_z": [
+     -89.3,
+     -87.3,
+     -85.3,
+     -83.3,
+     -81.3,
+     -79.3,
+     -77.3,
+     -75.3,
+     -73.3,
+     -71.3
+    ]
+   },
+   "loft": {
+    "edges_per_section": 161,
+    "sections": 10,
+    "twist_deg": [
+     -2.256941,
+     -2.256941,
+     -2.256941,
+     -2.256941,
+     -2.256941,
+     -2.256941,
+     -2.256941,
+     -2.256941,
+     -2.256941
+    ],
+    "limit_deg": 2.4431465204728333,
+    "fillet_tangent_r": 17.743908112499817,
+    "loft_s": 1.1,
+    "faces": 1451
+   }
+  },
+  "sun_in": {
+   "z": 60,
+   "hand": "L",
+   "lead": 957.047709488421,
+   "phase_deg": 0.0,
+   "band_z": [
+    -56.2,
+    -40.2
+   ],
+   "segments": {
+    "n": 5,
+    "twist_deg": 1.354164465523628,
+    "limit_deg": 1.4553240354628183,
+    "r_max": 62.0,
+    "ends_z": [
+     -57.2,
+     -53.6,
+     -50.0,
+     -46.400000000000006,
+     -42.800000000000004,
+     -39.2
+    ]
+   },
+   "loft": {
+    "edges_per_section": 361,
+    "sections": 6,
+    "twist_deg": [
+     -1.354164,
+     -1.354164,
+     -1.354164,
+     -1.354164,
+     -1.354164
+    ],
+    "limit_deg": 1.4553240354628183,
+    "fillet_tangent_r": 57.76629364316767,
+    "loft_s": 2.0,
+    "faces": 1807
+   }
+  },
+  "hex_socket": {
+   "af": 16.0,
+   "z": [
+    -51.33,
+    -27.2
+   ],
+   "corner_theta0": 30.0
+  },
+  "tie_hole": {
+   "d": 5.5,
+   "z": [
+    -104.8,
+    -57.8
+   ]
+  },
+  "tie_nut_pocket": {
+   "w": 8.2,
+   "z": [
+    -66.45,
+    -61.25
+   ],
+   "x": [
+    -27.0,
+    4.7
+   ],
+   "theta_deg": 180.0,
+   "nut": {
+    "type": "DIN 985 M5",
+    "s": 8.0,
+    "h": 5.0,
+    "centre_z": -63.95
+   }
+  },
+  "tie_screw": "ISO 4762 M5 x 50",
+  "tie_tip_z": -58.3,
+  "print_orientation": "axis vertical, nose (z_F -104.80) on the bed; the male cone widens upward at 45 deg",
+  "journal_fit": {
+   "d": 24.8,
+   "on_bushing_d": 25.0,
+   "clear": 0.1999999999999993,
+   "z": [
+    -27.2,
+    -19.7
+   ],
+   "lead_in_top": 0.5,
+   "top_gap": 0.5,
+   "gap_to": "te_spider_in counterbore roof z_F -19.20",
+   "note": "running fit in te_sun_bushing_upper (12.6.5); top dropped below the spider roof (B6 R-B6-1); axial stop on the upper PTFE at the hub; hex socket line-to-line on the rod (TE-M7)"
+  }
+ },
+ "instances": [
+  {
+   "id": "te_sun_shaft",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 281316.442,
+   "bbox": [
+    -62.0,
+    -62.0,
+    -104.8,
+    62.0,
+    62.0,
+    -19.7
+   ],
+   "mass_kg": 0.3573,
+   "com": [
+    0.0491,
+    -0.0,
+    -51.9826
+   ],
+   "meshes_with": [
+    "te_planet_out_030",
+    "te_planet_out_150",
+    "te_planet_out_270",
+    "te_planet_in_090",
+    "te_planet_in_162",
+    "te_planet_in_234",
+    "te_planet_in_306",
+    "te_planet_in_018"
+   ],
+   "teeth": [
+    {
+     "name": "sun_out",
+     "r": 19.6425,
+     "axis": [
+      [
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "band": [
+      -86.8,
+      -73.8
+     ]
+    },
+    {
+     "name": "sun_in",
+     "r": 59.7105,
+     "axis": [
+      [
+       0.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "band": [
+      -54.7,
+      -41.7
+     ]
+    }
+   ]
+  }
+ ],
+ "teeth": [
+  {
+   "name": "sun_out",
+   "r": 19.6425,
+   "axis": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "band": [
+    -86.8,
+    -73.8
+   ]
+  },
+  {
+   "name": "sun_in",
+   "r": 59.7105,
+   "axis": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "band": [
+    -54.7,
+    -41.7
+   ]
+  }
+ ],
+ "seat_on": "te_spider_out",
+ "tooth_band_z": {
+  "sun_out": [
+   -88.3,
+   -72.3
+  ],
+  "sun_in": [
+   -56.2,
+   -40.2
+  ]
+ }
+}

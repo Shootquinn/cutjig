@@ -1,0 +1,132 @@
+{
+ "module": "build_parts/pd_te_planet_pin_in.py",
+ "part": "te_planet_pin_in",
+ "make": "bought",
+ "material": "steel",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "pin",
+  "m4 tap hole"
+ ],
+ "mass_kg": 0.3123,
+ "volume_mm3": 39784.737,
+ "bbox": [
+  -84.085,
+  -72.721,
+  -57.4,
+  84.085,
+  88.0,
+  -17.4
+ ],
+ "density_g_cm3": 7.85,
+ "step": "output/topend/te_planet_pin_in.step",
+ "record": {
+  "d": 16.0,
+  "l": 40.0,
+  "z": [
+   -57.4,
+   -17.4
+  ],
+  "r": 80.0,
+  "theta": [
+   90.0,
+   162.0,
+   234.0,
+   306.0,
+   18.0
+  ],
+  "tap": [
+   4.0,
+   10.0
+  ],
+  "tap_drill": 3.3
+ },
+ "instances": [
+  {
+   "id": "te_planet_pin_in_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 7956.947,
+   "bbox": [
+    -8.0,
+    72.0,
+    -57.4,
+    8.0,
+    88.0,
+    -17.4
+   ]
+  },
+  {
+   "id": "te_planet_pin_in_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 7956.947,
+   "bbox": [
+    -84.085,
+    16.721,
+    -57.4,
+    -68.085,
+    32.721,
+    -17.4
+   ]
+  },
+  {
+   "id": "te_planet_pin_in_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 7956.947,
+   "bbox": [
+    -55.023,
+    -72.721,
+    -57.4,
+    -39.023,
+    -56.721,
+    -17.4
+   ]
+  },
+  {
+   "id": "te_planet_pin_in_d",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 7956.947,
+   "bbox": [
+    39.023,
+    -72.721,
+    -57.4,
+    55.023,
+    -56.721,
+    -17.4
+   ]
+  },
+  {
+   "id": "te_planet_pin_in_e",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 7956.947,
+   "bbox": [
+    68.085,
+    16.721,
+    -57.4,
+    84.085,
+    32.721,
+    -17.4
+   ]
+  }
+ ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "stock": "ISO 2338 m6 16 x 40, unhardened",
+ "make_detail": "drill 3.3 x 10 and tap M4 in the lower end (basement)"
+}

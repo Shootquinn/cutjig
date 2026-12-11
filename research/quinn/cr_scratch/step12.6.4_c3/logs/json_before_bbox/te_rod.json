@@ -1,0 +1,70 @@
+{
+ "module": "build_parts/pd_te_rod.py",
+ "part": "te_rod",
+ "make": "cut",
+ "material": "aluminium",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "hex bar",
+  "cross pin hole"
+ ],
+ "mass_kg": 0.0483,
+ "volume_mm3": 17898.014,
+ "bbox": [
+  -8.0,
+  -9.238,
+  -49.33,
+  8.0,
+  9.238,
+  31.91
+ ],
+ "density_g_cm3": 2.7,
+ "step": "output/topend/te_rod.step",
+ "record": {
+  "af": 16.0,
+  "corner_d": 18.475208614068023,
+  "z": [
+   -49.33,
+   31.91
+  ],
+  "length": 81.24,
+  "cross_pin": [
+   3.0,
+   19.91
+  ],
+  "corner_theta0_deg": 30.0,
+  "cross_pin_axis": "x (through the flats)"
+ },
+ "instances": [
+  {
+   "id": "te_rod",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 17898.014,
+   "bbox": [
+    -8.0,
+    -9.238,
+    -49.33,
+    8.0,
+    9.238,
+    31.91
+   ]
+  }
+ ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "stock": "aluminium hex 16 A/F, on hand; saw 81.24, drill D3",
+ "make_detail": "saw to length, drill the cross-pin hole (basement)"
+}

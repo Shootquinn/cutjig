@@ -1,0 +1,110 @@
+{
+ "module": "build_parts/pd_te_spider_in.py",
+ "part": "te_spider_in",
+ "make": "print",
+ "material": "PETG",
+ "moves": true,
+ "rotates": true,
+ "rotation_axis": "z_F axis (input carrier, idles at 0.375 of the sun)",
+ "frame": "z_F",
+ "features": [
+  "disc and bore",
+  "pin hole",
+  "lead-in"
+ ],
+ "mass_kg": 0.4216,
+ "mass_basis": "volume x te_mass.density PETG 1.27 g/cm3 (ASSUMED)",
+ "volume_mm3": 331945.981,
+ "bbox": [
+  -96.0,
+  -96.0,
+  -26.2,
+  96.0,
+  96.0,
+  -14.2
+ ],
+ "density_g_cm3": 1.27,
+ "print_round": true,
+ "step": "output/topend/te_spider_in.step",
+ "record": {
+  "profile_rz": [
+   [
+    15.0,
+    -26.2
+   ],
+   [
+    96.0,
+    -26.2
+   ],
+   [
+    96.0,
+    -14.2
+   ],
+   [
+    10.25,
+    -14.2
+   ],
+   [
+    10.25,
+    -19.2
+   ],
+   [
+    15.0,
+    -19.2
+   ]
+  ],
+  "seam_deg": 0.0,
+  "bushing_counterbore": {
+   "d": 30.0,
+   "z": [
+    -26.2,
+    -19.2
+   ]
+  },
+  "rod_bore_d": 20.5,
+  "pin_holes": {
+   "d": 16.0,
+   "r": 80.0,
+   "theta_deg": [
+    90.0,
+    162.0,
+    234.0,
+    306.0,
+    18.0
+   ],
+   "z": [
+    -26.2,
+    -17.4
+   ]
+  },
+  "print_orientation": "flat, top face z_F -14.20 on the bed (pin holes and counterbore open upward)",
+  "lead_in": {
+   "chamfer": 0.5,
+   "z": -26.2,
+   "holes": "5 pin-hole mouths and the bushing counterbore mouth",
+   "note": "press-in lead-in (12.6.5)"
+  }
+ },
+ "instances": [
+  {
+   "id": "te_spider_in",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 331945.981,
+   "bbox": [
+    -96.0,
+    -96.0,
+    -26.2,
+    96.0,
+    96.0,
+    -14.2
+   ],
+   "mass_kg": 0.4216,
+   "com": [
+    -0.0,
+    -0.0,
+    -20.1367
+   ]
+  }
+ ]
+}

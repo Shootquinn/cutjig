@@ -1,0 +1,138 @@
+{
+ "module": "build_parts/pd_te_motor_envelope.py",
+ "part": "te_motor_envelope",
+ "make": "bought",
+ "material": "none",
+ "moves": true,
+ "rotates": false,
+ "frame": "z_F",
+ "features": [
+  "pilot boss",
+  "front shaft",
+  "body",
+  "rear keep-out",
+  "lead box (NEMA 23)"
+ ],
+ "mass_kg": 4.62,
+ "mass_basis": "catalogue motor mass (ASSUMED): 23HS30-3004S 1.15 kg, 17HS19-2004S1 0.39 kg; keep-outs carry no mass",
+ "volume_mm3": 1451218.125,
+ "step": "output/topend/te_motor_envelope.step",
+ "instances": [
+  {
+   "id": "te_motor_envelope_n23_90",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 334163.305,
+   "bbox": [
+    -28.6,
+    236.83,
+    -60.6,
+    28.6,
+    347.83,
+    31.6
+   ],
+   "mass_kg": 1.15,
+   "motor": "n23",
+   "model": "23HS30-3004S",
+   "lobe_deg": 90.0,
+   "axis_z_F": -32.0
+  },
+  {
+   "id": "te_motor_envelope_n17_90",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 149576.07,
+   "bbox": [
+    -21.15,
+    233.83,
+    38.76,
+    21.15,
+    340.83,
+    81.06
+   ],
+   "mass_kg": 0.39,
+   "motor": "n17",
+   "model": "17HS19-2004S1",
+   "lobe_deg": 90.0,
+   "axis_z_F": 59.91
+  },
+  {
+   "id": "te_motor_envelope_n23_210",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 334163.305,
+   "bbox": [
+    -315.53,
+    -198.683,
+    -60.6,
+    -203.101,
+    -104.147,
+    31.6
+   ],
+   "mass_kg": 1.15,
+   "motor": "n23",
+   "model": "23HS30-3004S",
+   "lobe_deg": 210.0,
+   "axis_z_F": -32.0
+  },
+  {
+   "id": "te_motor_envelope_n17_210",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 149576.07,
+   "bbox": [
+    -305.742,
+    -188.731,
+    38.76,
+    -201.253,
+    -110.599,
+    81.06
+   ],
+   "mass_kg": 0.39,
+   "motor": "n17",
+   "model": "17HS19-2004S1",
+   "lobe_deg": 210.0,
+   "axis_z_F": 59.91
+  },
+  {
+   "id": "te_motor_envelope_n23_330",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 334163.305,
+   "bbox": [
+    203.101,
+    -198.683,
+    -60.6,
+    315.53,
+    -104.147,
+    31.6
+   ],
+   "mass_kg": 1.15,
+   "motor": "n23",
+   "model": "23HS30-3004S",
+   "lobe_deg": 330.0,
+   "axis_z_F": -32.0
+  },
+  {
+   "id": "te_motor_envelope_n17_330",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 149576.07,
+   "bbox": [
+    201.253,
+    -188.731,
+    38.76,
+    305.742,
+    -110.599,
+    81.06
+   ],
+   "mass_kg": 0.39,
+   "motor": "n17",
+   "model": "17HS19-2004S1",
+   "lobe_deg": 330.0,
+   "axis_z_F": 59.91
+  }
+ ],
+ "note": "proxy (keep-out envelope, F27 clash input); Part::Feature per instance, no Body",
+ "purchase": "3 x NEMA 23 + 3 x NEMA 17, on hand / found (R5); acceptance at the 12.6.8 buy-list walk"
+}

@@ -458,7 +458,7 @@ def write_record(part, meta):
         insts, vol = [], 0.0
         for iid in meta["ids"]:
             sh = solid1(Part.getShape(objs[iid]).copy())
-            b = sh.BoundBox
+            b = sh.optimalBoundingBox(True, False)    # tight box (R-B6-7): Shape.BoundBox runs loose on B-spline solids
             row = {"id": iid, "valid": bool(sh.isValid()), "solids": len(sh.Solids), "volume_mm3": round(sh.Volume, 3),
                    "bbox": [round(v, 3) for v in (b.XMin, b.YMin, b.ZMin, b.XMax, b.YMax, b.ZMax)], "mass_kg": round(sh.Volume * rho * 1e-6, 4),
                    "com": [round(c, 4) for c in sh.CenterOfMass]}

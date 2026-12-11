@@ -1,0 +1,333 @@
+{
+ "sentinel": "TOPEND_CONTROLS_OK",
+ "run_started_epoch": 1796951974.839967,
+ "b8_overlap": {
+  "pairs": 1,
+  "common": {
+   "te_a|te_b": 1999.9999999999995
+  },
+  "over": [
+   [
+    "te_a",
+    "te_b",
+    1999.9999999999995
+   ]
+  ],
+  "unresolved": [],
+  "fits": []
+ },
+ "b8_line": {
+  "pairs": 1,
+  "common": {},
+  "over": [],
+  "unresolved": [],
+  "fits": []
+ },
+ "k2_ring_plant": {
+  "common": 5435.099999999999,
+  "least": 0.0,
+  "bbox_skip": false
+ },
+ "k2_fixed_plant": {
+  "common": 5435.099999999999,
+  "least": 0.0,
+  "bbox_skip": false
+ },
+ "k2_zero": {
+  "common": 0.0,
+  "least": 20.0,
+  "bbox_skip": true
+ },
+ "k2_gap_9_9": {
+  "common": 0.0,
+  "least": 9.899999999999999,
+  "bbox_skip": true
+ },
+ "k2_ring_6_9": {
+  "common": 0.0,
+  "least": 6.899999999999999,
+  "bbox_skip": true
+ },
+ "k3_on_path": {
+  "min": 0.0,
+  "dz_at_min": -260.0,
+  "measured": 178,
+  "coarse_samples": 65,
+  "coarse_h": 10.0,
+  "fine_h": 1.0,
+  "overlap_mm3": 1999.9999999999995,
+  "overlap_dz": -250.0,
+  "poses_min": 240.0
+ },
+ "k3_9_from_path": {
+  "min": 9.0,
+  "dz_at_min": -260.0,
+  "measured": 156,
+  "coarse_samples": 65,
+  "coarse_h": 10.0,
+  "fine_h": 1.0,
+  "overlap_mm3": 0.0,
+  "overlap_dz": 0.0,
+  "poses_min": 240.16869071550522
+ },
+ "k3_clear": {
+  "min": 30.0,
+  "dz_at_min": -260.0,
+  "measured": 49,
+  "coarse_samples": 65,
+  "coarse_h": 10.0,
+  "fine_h": 1.0,
+  "overlap_mm3": 0.0,
+  "overlap_dz": 0.0
+ },
+ "g_min": 10.0,
+ "k5_zero": {
+  "head_clear_radius_min": 1000000000.0,
+  "key_sector_deg_min": 360.0,
+  "key_arm_reach_mm": 150.0
+ },
+ "k5_planted_20": {
+  "head_clear_radius_min": 20.0,
+  "key_sector_deg_min": 305.0,
+  "key_arm_reach_mm": 150.0
+ },
+ "k5_sector_50": {
+  "head_clear_radius_min": 59.999999999999986,
+  "key_sector_deg_min": 41.0,
+  "key_arm_reach_mm": 150.0
+ },
+ "m3_flank_0_2": 0.2,
+ "m3_flank_5": 5.0,
+ "m4_sun_pocket": [
+  0.0,
+  0.0
+ ],
+ "m4_sun_pocket_com": [
+  0.22704829459000778,
+  -9.761563033875513e-16
+ ],
+ "m4_sun_shift": [
+  0.05,
+  0.0
+ ],
+ "p4d_push": {
+  "clipped": 8.111115741202111,
+  "full": 8.111115741201393,
+  "box": [
+   17.200000000000003,
+   -23.0,
+   -3.0,
+   63.2,
+   23.0,
+   23.0
+  ]
+ },
+ "p4d_clear": 0.0,
+ "p4d_sweep": {
+  "pairs": 1,
+  "common": {
+   "te_planet_0|te_ring_0": 8.1111157412
+  },
+  "over": [
+   [
+    "te_planet_0",
+    "te_ring_0",
+    8.1111157412
+   ]
+  ],
+  "unresolved": [],
+  "fits": []
+ },
+ "p4e_tree": {
+  "common": {
+   "g24_push_0_2": [
+    0.36766225731880925,
+    0.36766225708608646
+   ],
+   "g24_clear_0_2": [
+    0.0,
+    0.0
+   ],
+   "g24_straddle": [
+    82.05508058330138,
+    82.05559276129217
+   ],
+   "g96_push_0_2": [
+    0.36766225731851376,
+    0.3676622570856836
+   ],
+   "g96_clear_0_2": [
+    0.0,
+    0.0
+   ],
+   "g96_straddle": [
+    83.34207908572857,
+    83.34259150267985
+   ]
+  },
+  "dist": {
+   "g24_on_face": [
+    0.0,
+    0.0
+   ],
+   "g24_out_0_05": [
+    0.05000000000000071,
+    0.05000000000000071
+   ],
+   "g24_in_0_05": [
+    0.0,
+    0.0
+   ],
+   "g24_ball_3": [
+    3.000000000002574,
+    3.000000000000027
+   ],
+   "g24_ball_10": [
+    10.000000000001904,
+    10.000000000001904
+   ],
+   "g96_on_face": [
+    0.0,
+    0.0
+   ],
+   "g96_out_0_05": [
+    0.04999999999999716,
+    0.04999999999999716
+   ],
+   "g96_in_0_05": [
+    0.0,
+    0.0
+   ],
+   "g96_ball_3": [
+    3.0000000000025744,
+    3.0000000000000235
+   ],
+   "g96_ball_10": [
+    10.0000000000019,
+    10.0000000000019
+   ]
+  },
+  "g24_leaves": 32,
+  "g96_leaves": 440,
+  "p4f": {
+   "tree_push": [
+    5.76,
+    0.0
+   ],
+   "tree_gap": [
+    0.0,
+    0.13
+   ],
+   "tree_push_inproc": [
+    5.759999999999979,
+    0.0
+   ],
+   "tree_gap_inproc": [
+    0.0,
+    0.129999999999999
+   ],
+   "mesh_push": [
+    5.75999999999998,
+    0.0
+   ],
+   "mesh_gap": [
+    0.0,
+    0.129999999999999
+   ],
+   "full_push": 5.75999999999998,
+   "guard_push": 5.76,
+   "guard_timeout": null
+  },
+  "flank_far": [
+   3.5,
+   3.5
+  ],
+  "s": 10.978484153747559
+ },
+ "p4g_fits": {
+  "clip_seat": {
+   "kind": "clip",
+   "a": "upper",
+   "b": "lower",
+   "want": 0.0,
+   "tol": 0.005,
+   "gap": 0.0,
+   "ok": true,
+   "common": 0.0
+  },
+  "clip_push": {
+   "kind": "clip",
+   "a": "upper",
+   "b": "lower_push",
+   "want": 0.0,
+   "tol": 0.005,
+   "gap": 0.0,
+   "ok": false,
+   "common": 80.0
+  },
+  "line": {
+   "kind": "cyl",
+   "shaft": "shaft",
+   "bore": "bore",
+   "shaft_key": "s",
+   "bore_key": "b",
+   "want": 0.0,
+   "tol": 0.005,
+   "gap": 0.0,
+   "ok": true
+  },
+  "push": {
+   "kind": "cyl",
+   "shaft": "shaft_push",
+   "bore": "bore",
+   "shaft_key": "s",
+   "bore_key": "b",
+   "want": 0.0,
+   "tol": 0.005,
+   "gap": -0.20000000000000018,
+   "ok": false
+  },
+  "gap_13": {
+   "kind": "cyl",
+   "shaft": "shaft",
+   "bore": "bore_13",
+   "shaft_key": "s",
+   "bore_key": "b",
+   "want": 0.13,
+   "tol": 0.005,
+   "gap": 0.1299999999999999,
+   "ok": true
+  },
+  "gap_13_as_line": {
+   "kind": "cyl",
+   "shaft": "shaft",
+   "bore": "bore_13",
+   "shaft_key": "s",
+   "bore_key": "b",
+   "want": 0.0,
+   "tol": 0.005,
+   "gap": 0.1299999999999999,
+   "ok": false
+  },
+  "seat": {
+   "kind": "face",
+   "upper": "upper",
+   "lower": "lower",
+   "z_key": "z",
+   "want": 0.0,
+   "tol": 0.005,
+   "gap": 0.0,
+   "ok": true
+  },
+  "seat_push": {
+   "kind": "face",
+   "upper": "upper",
+   "lower": "lower_push",
+   "z_key": "z",
+   "want": 0.0,
+   "tol": 0.005,
+   "gap": -0.1999999999999993,
+   "ok": false
+  }
+ }
+}

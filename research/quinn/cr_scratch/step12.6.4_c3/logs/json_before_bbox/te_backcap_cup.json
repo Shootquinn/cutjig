@@ -1,0 +1,187 @@
+{
+ "module": "build_parts/pd_te_backcap_cup.py",
+ "part": "te_backcap_cup",
+ "make": "print",
+ "material": "PETG",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "cup and bores",
+  "bolt hole",
+  "nut pocket",
+  "nut pocket pattern",
+  "ring pin dowel hole",
+  "ring pin dowel hole pattern",
+  "barrel dowel hole",
+  "barrel dowel hole pattern"
+ ],
+ "mass_kg": 1.6495,
+ "volume_mm3": 1298858.175,
+ "bbox": [
+  -118.0,
+  -118.001,
+  -128.5,
+  118.0,
+  118.001,
+  0.0
+ ],
+ "density_g_cm3": 1.27,
+ "step": "output/topend/te_backcap_cup.step",
+ "record": {
+  "pass": "production 12.6.5",
+  "profile_rz": [
+   [
+    110.0,
+    -128.5
+   ],
+   [
+    118.0,
+    -128.5
+   ],
+   [
+    118.0,
+    -0.5
+   ],
+   [
+    117.5,
+    0.0
+   ],
+   [
+    10.75,
+    0.0
+   ],
+   [
+    10.25,
+    -0.5
+   ],
+   [
+    10.25,
+    -12.0
+   ],
+   [
+    103.0,
+    -12.0
+   ],
+   [
+    103.0,
+    -40.2
+   ],
+   [
+    110.0,
+    -40.2
+   ]
+  ],
+  "seam_deg": 15.0,
+  "bed_chamfer": 0.5,
+  "bolt_holes": [
+   6.6,
+   221.0,
+   [
+    0.0,
+    30.0,
+    60.0,
+    90.0,
+    120.0,
+    150.0,
+    180.0,
+    210.0,
+    240.0,
+    270.0,
+    300.0,
+    330.0
+   ],
+   [
+    -34.6,
+    0.0
+   ]
+  ],
+  "bolt_csk": [
+   7.6,
+   90.0
+  ],
+  "nut_pockets": [
+   10.4,
+   5.6,
+   [
+    104.4956,
+    118.0
+   ],
+   [
+    -30.6,
+    -25.0
+   ]
+  ],
+  "ring_pin_holes": [
+   4.0,
+   [
+    90.0,
+    210.0,
+    330.0
+   ],
+   [
+    -80.3,
+    -48.2
+   ],
+   [
+    106.0,
+    118.0
+   ],
+   "flat roof toward -z_F"
+  ],
+  "barrel_dowel_holes": [
+   4.0,
+   [
+    30.0,
+    90.0,
+    150.0,
+    210.0,
+    270.0,
+    330.0
+   ],
+   -123.5,
+   [
+    73.0,
+    118.0
+   ],
+   "flat roof toward -z_F"
+  ],
+  "feature_counts": {
+   "bore": 3,
+   "bolt hole": 12,
+   "nut pocket": 12,
+   "ring pin dowel hole": 6,
+   "barrel dowel hole": 6
+  },
+  "print_orientation": "aft face (z_F 0) on the bed, build Z = -z_F"
+ },
+ "instances": [
+  {
+   "id": "te_backcap_cup",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1298858.175,
+   "bbox": [
+    -118.0,
+    -118.001,
+    -128.5,
+    118.0,
+    118.001,
+    0.0
+   ]
+  }
+ ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "print_round": true
+}

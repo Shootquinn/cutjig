@@ -1,0 +1,95 @@
+{
+ "module": "build_parts/pd_te_planet_pin_out.py",
+ "part": "te_planet_pin_out",
+ "make": "bought",
+ "material": "steel",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "pin"
+ ],
+ "mass_kg": 0.3329,
+ "volume_mm3": 42411.501,
+ "bbox": [
+  -61.962,
+  -70.0,
+  -111.1,
+  61.962,
+  40.0,
+  -66.1
+ ],
+ "density_g_cm3": 7.85,
+ "step": "output/topend/te_planet_pin_out.step",
+ "record": {
+  "d": 20.0,
+  "l": 45.0,
+  "z": [
+   -111.1,
+   -66.1
+  ],
+  "r": 60.0,
+  "theta": [
+   30.0,
+   150.0,
+   270.0
+  ]
+ },
+ "instances": [
+  {
+   "id": "te_planet_pin_out_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 14137.167,
+   "bbox": [
+    41.962,
+    20.0,
+    -111.1,
+    61.962,
+    40.0,
+    -66.1
+   ]
+  },
+  {
+   "id": "te_planet_pin_out_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 14137.167,
+   "bbox": [
+    -61.962,
+    20.0,
+    -111.1,
+    -41.962,
+    40.0,
+    -66.1
+   ]
+  },
+  {
+   "id": "te_planet_pin_out_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 14137.167,
+   "bbox": [
+    -10.0,
+    -70.0,
+    -111.1,
+    10.0,
+    -50.0,
+    -66.1
+   ]
+  }
+ ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "stock": "ISO 8734 m6 20 x 45, hardened"
+}

@@ -1,0 +1,119 @@
+{
+ "module": "build_parts/pd_te_retainer_in.py",
+ "part": "te_retainer_in",
+ "make": "cut",
+ "material": "steel",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "disc"
+ ],
+ "mass_kg": 0.0286,
+ "volume_mm3": 3642.284,
+ "bbox": [
+  -87.085,
+  -75.721,
+  -59.4,
+  87.085,
+  91.0,
+  -57.4
+ ],
+ "density_g_cm3": 7.85,
+ "step": "output/topend/te_retainer_in.step",
+ "record": {
+  "od": 22.0,
+  "t": 2.0,
+  "hole": 4.5,
+  "z": [
+   -59.4,
+   -57.4
+  ]
+ },
+ "instances": [
+  {
+   "id": "te_retainer_in_a",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 728.457,
+   "bbox": [
+    -11.0,
+    69.0,
+    -59.4,
+    11.0,
+    91.0,
+    -57.4
+   ]
+  },
+  {
+   "id": "te_retainer_in_b",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 728.457,
+   "bbox": [
+    -87.085,
+    13.721,
+    -59.4,
+    -65.085,
+    35.721,
+    -57.4
+   ]
+  },
+  {
+   "id": "te_retainer_in_c",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 728.457,
+   "bbox": [
+    -58.023,
+    -75.721,
+    -59.4,
+    -36.023,
+    -53.721,
+    -57.4
+   ]
+  },
+  {
+   "id": "te_retainer_in_d",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 728.457,
+   "bbox": [
+    36.023,
+    -75.721,
+    -59.4,
+    58.023,
+    -53.721,
+    -57.4
+   ]
+  },
+  {
+   "id": "te_retainer_in_e",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 728.457,
+   "bbox": [
+    65.085,
+    13.721,
+    -59.4,
+    87.085,
+    35.721,
+    -57.4
+   ]
+  }
+ ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "purchase": "2 mm steel plate if none on hand",
+ "make_detail": "cut and drill from 2 mm steel plate (basement)"
+}
