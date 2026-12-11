@@ -34,3 +34,6 @@ None new. The lead-in cones and edge chamfer remove material at the pocket ends 
 | check_heads_cache.py, te_iris_flange vs 291 cache instances | B2_HEADS_CHECK: 39 bbox-near pairs, 0 over 0.01 mm3 | 20 s | 0.63 GB |
 | check_b2.py render b2_te_iris_flange.png | B2_RENDER_OK | 2 s | 0.02 GB |
 Logs: research/quinn/cr_scratch/step12.6.4_b2/logs/*_1265.log, exits.txt. te_export_step.py not run (stage B4).
+
+## Stage B4 STEP export
+te_export_step.py, one part per call, serial: 26 non-gear parts, then 9 gear parts with te_sun_shaft last. 35 of 35 TE_EXPORT_OK (labels, solid count, volume read back), 0 fail, 0 kills. Total 153 s; worst te_planet_in 23 s, 0.47 GB peak (31.97 MB STEP). output/topend/*.step: 35. Per-part lines: research/quinn/cr_scratch/step12.6.4_b2/logs/export/summary.txt.
