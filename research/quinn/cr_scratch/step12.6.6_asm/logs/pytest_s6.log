@@ -1,0 +1,125 @@
+....F.......FFFFF..................                                      [100%]
+================================== FAILURES ===================================
+___________________________ test_TE_A5_ledger_match ___________________________
+
+    @te(6)
+    def test_TE_A5_ledger_match():
+        tp, p = tprobe(), params()
+>       fail(need_asm("TE-A5", tp) or te_a5(tp, load_json(LEDGER), records(), join_dz(p)))
+
+tests\test_topend.py:2255: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-A5 te_drill_flange: link world bbox minimum off the record plus the join by 1.074', 'TE-A5 te_iris_bevel: link wo...lus the join by 0.916', 'TE-A5 te_pinion_iris_090: link world bbox minimum off the record plus the join by 0.944', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 15 error(s); first: TE-A5 te_drill_flange: link world bbox minimum off the record plus the join by 1.074
+E         TE-A5 te_iris_bevel: link world bbox minimum off the record plus the join by 1.074
+E         TE-A5 te_pinion_drill_090: link world bbox minimum off the record plus the join by 0.944
+E         TE-A5 te_pinion_drill_210: link world bbox minimum off the record plus the join by 1.122
+E         TE-A5 te_pinion_drill_330: link world bbox minimum off the record plus the join by 0.916
+E         TE-A5 te_pinion_iris_090: link world bbox minimum off the record plus the join by 0.944
+E         TE-A5 te_pinion_iris_210: link world bbox minimum off the record plus the join by 1.122
+E         TE-A5 te_pinion_iris_330: link world bbox minimum off the record plus the join by 0.916
+E       assert not ['TE-A5 te_drill_flange: link world bbox minimum off the record plus the join by 1.074', 'TE-A5 te_iris_bevel: link wo...lus the join by 0.916', 'TE-A5 te_pinion_iris_090: link world bbox minimum off the record plus the join by 0.944', ...]
+
+tests\test_topend.py:115: AssertionError
+__________________________ test_TE_K1_sweep_coverage __________________________
+
+    @te(6)
+    def test_TE_K1_sweep_coverage():
+>       fail(te_k1(clash(), records(SEAN_CACHE), records()))
+
+tests\test_topend.py:2295: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-K1 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-K1 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)
+E       assert not ['TE-K1 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+tests\test_topend.py:115: AssertionError
+__________________ test_TE_K2_no_overlap_gap_floor_at_poses ___________________
+
+    @te(6)
+    def test_TE_K2_no_overlap_gap_floor_at_poses():
+        cl = clash()
+>       fail(need_cl("TE-K2", cl) or te_k2(cl, params(), sweep_ns(), mounts_of(records())))
+
+tests\test_topend.py:2301: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-K2 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-K2 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)
+E       assert not ['TE-K2 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+tests\test_topend.py:115: AssertionError
+_____________________ test_TE_K3_gap_floor_between_poses ______________________
+
+    @te(6)
+    def test_TE_K3_gap_floor_between_poses():
+        cl = clash()
+        n_fixed = sum(len(r.get("instances", [])) for r in records(SEAN_CACHE).values() if not r.get("moves"))
+>       fail(need_cl("TE-K3", cl) or te_k3(cl, sweep_ns(), n_fixed))
+
+tests\test_topend.py:2308: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-K3 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-K3 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)
+E       assert not ['TE-K3 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+tests\test_topend.py:115: AssertionError
+___________________________ test_TE_K4_sweep_fresh ____________________________
+
+    @te(6)
+    def test_TE_K4_sweep_fresh():
+        cl = clash()
+        te_fc = sorted(TE_CACHE.glob("*.FCStd")) if TE_CACHE.is_dir() else []
+>       fail(te_k4(CLASH, cl, te_fc, [s["read"] for s in (cl or {}).get("sean_instances", [])]))
+
+tests\test_topend.py:2315: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-K4 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-K4 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)
+E       assert not ['TE-K4 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+tests\test_topend.py:115: AssertionError
+___________________ test_TE_K5_proxies_and_box_bolt_access ____________________
+
+    @te(6)
+    def test_TE_K5_proxies_and_box_bolt_access():
+>       fail(te_k5(clash(), params()))
+
+tests\test_topend.py:2320: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-K5 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-K5 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)
+E       assert not ['TE-K5 MISSING results/topend/clash.json (probe_topend_clash.py) (12.6.6)']
+
+tests\test_topend.py:115: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_topend.py::test_TE_A5_ledger_match - AssertionError: 15 err...
+FAILED tests/test_topend.py::test_TE_K1_sweep_coverage - AssertionError: 1 er...
+FAILED tests/test_topend.py::test_TE_K2_no_overlap_gap_floor_at_poses - Asser...
+FAILED tests/test_topend.py::test_TE_K3_gap_floor_between_poses - AssertionEr...
+FAILED tests/test_topend.py::test_TE_K4_sweep_fresh - AssertionError: 1 error...
+FAILED tests/test_topend.py::test_TE_K5_proxies_and_box_bolt_access - Asserti...
+6 failed, 29 passed, 104 deselected in 39.11s
