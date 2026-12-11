@@ -609,7 +609,7 @@ def ring_build(stage):
     for t in hp["theta_deg"]:
         ref = solid1(ref).cut(B.cyl_radial(hp["d"], r_floor, R + OVERRUN, zpin, t))
     for t in hp["theta_deg"]:
-        ref = solid1(ref).cut(roof_tool(hp["d"], r_floor, R + OVERRUN, zpin, t))
+        ref = solid1(ref).cut(roof_tool(hp["d"], r_floor, roof_end_r(hp, R, g(p, "te_psru.ring_roof_od_margin")), zpin, t))
     ref = solid1(ref.removeSplitter())
     feats = {part: list(RING_FEATS)}
     pb = pd.PartBuild(part, feats)
@@ -633,7 +633,7 @@ def ring_make(ctx):
         check_radial(sk, th0, R + OVERRUN)
         f = lab(pb.pocket(b, sk, R + OVERRUN - r_floor, "ring_pin_hole"), "ring pin hole")
         lab(pb.polar(b, f, len(hp["theta_deg"]), "ring_pin_hole_pattern"), "ring pin hole pattern")
-        ring_roof(pb, b, hp, zpin, r_floor, R)
+        ring_roof(pb, b, hp, zpin, r_floor, R, g(p, "te_psru.ring_roof_od_margin"))
         print(f"C3 {part}: Body volume {b.Shape.Volume:.3f} (ref {pb.refs[part].Volume:.3f})", flush=True)
         pb.save()
     rec = write_record(part, {
@@ -642,8 +642,7 @@ def ring_make(ctx):
         "teeth": [teeth_entry(m, "mid")], "tooth_band_z": m["band_z"],
         "record": {"z": m["z"], "hand": m["hand"], "lead": m["lead"], "space_phase_deg": m["phase_deg"], "tip_r": m["tip_r"], "root_r": m["root_r"],
                    "band_z": m["band_z"], "disc_r": R, "segments": m["segments"], "loft": ctx["info"],
-                   "ring_pin_holes": {"d": hp["d"], "theta_deg": hp["theta_deg"], "z": zpin, "r": [r_floor, R], "floor": "flat (web 4.0 to the root r 102)",
-                                      "roof": "flat, tangent to the D4 circle on the +z_F side (build top), 4.0 bridge (12.6.5, lane C1 form)"},
+                   **ring_record(hp, zpin, r_floor, R, g(p, "te_psru.ring_roof_od_margin")),
                    "seam": "cutter loft seam at the root-land midpoint beside space 0 (phase + 180 / z), twisting with the helix; disc seam theta 0",
                    "print_orientation": "flat, -z_F face on the bed (build Z = +z_F): ring-pin hole roofs bridge at the build top"},
         "instance_extra": {part: {"meshes_with": mesh_partners(ps, m), "teeth": [teeth_entry(m, "mid")]}}})
@@ -656,7 +655,10 @@ def ring_make(ctx):
 # the file is opened, the new features go on the Body tip, and the end check compares Body and reference inside the new tool's box only
 # (clipped, as P4b / P4d: a full-gear xor peaks at 40 GB). A part with no FCStd, or STEP8_PD_REBUILD=1, builds from params with the same features.
 CLIP_GROW = 1.0             # DECLARED 12.6.5: the clipped end check box is the feature tool's box grown 1.0
-OUTSIDE_TOL = 1e-4          # DECLARED 12.6.5: whole-solid volume change outside the clip boxes, relative (measured noise 5.4e-5 on te_ring_out)
+OUTSIDE_ABS = 1e-4          # DECLARED 12.6.5 B6 (R-B6-2): whole-solid volume change outside the clip boxes must be 0 at volume-integration resolution,
+                            # |dV| <= 1e-4 mm3 absolute (measured: planets 2e-8, sun 3.4e-8, B6 ring with the roof inside the OD 2.0e-5; 1/100 of the
+                            # 0.01 mm3 sweep gate). The B3 1e-4 relative tolerance (10.6 mm3 on a ring) is retired: the 5.75 mm3 was the roof at the OD.
+REVISION = "12.6.5 B6"      # Body property C3Revision: the lane revision a Body's production features were made at
 EDGE_RUN = 0.1              # DECLARED 12.6.5: lead-in and fit tools run 0.1 past the faces and bore walls they open
 
 
@@ -721,12 +723,13 @@ def record_meta(part, features, record_update):
     return meta
 
 
-def additive(part, ids, feats_new, add, record_update):
+def additive(part, ids, feats_new, add, record_update, replace=None):
     """LLM-PLM 5.2.1 Additive on parts_cache/topend/<part>.FCStd (its preflight already matched the exploratory list in main()).
     add(pb, body, iid) puts the new features on the Body and returns their OCCT tools (global frame), one solid per separate feature region.
     End check per Body: valid, one solid, feature list; inside each tool's box grown CLIP_GROW (boxes disjoint), xor(Body, pre-edit Body - tool)
-    <= 1e-5 of the clipped reference; outside the boxes the whole-solid volume change is within OUTSIDE_TOL of the Body volume (OCCT volume integration
-    on a cut helical ring differs by 5.4e-5 between equal geometry outside the boxes: diag_ring.py, te_ring_out, 12.6.5 B3).
+    <= 1e-5 of the clipped reference; outside the boxes the whole-solid volume change is 0 (OUTSIDE_ABS).
+    replace = label of the Body's last feature to take off first (with its sketch or Boolean tool) and make again by add(): a revision of a
+    production feature (B6); the reference is then the Body before that feature.
     The Body build record (ParamsSlice: stored slice plus the keys read now; RefVolume, RefCog, RefMin) is rewritten, the file saved in place."""
     import FreeCAD as App
     import Part
@@ -740,6 +743,8 @@ def additive(part, ids, feats_new, add, record_update):
         for iid in ids:
             b = bodies[iid]
             pb.bodies[iid] = b
+            if replace:
+                drop_last(doc, b, replace)
             pre[iid] = pd._baked(b.Shape)
             tools[iid] = add(pb, b, iid)
             print(f"C3 {part}/{iid}: additive features on the tip ({time.time() - t0:.1f} s)", flush=True)
@@ -767,7 +772,7 @@ def additive(part, ids, feats_new, add, record_update):
             mine_in, pre_in, ref_in = mine_in + mine_c.Volume, pre_in + pre_c.Volume, ref_in + ref_c.Volume
         outside = (sh.Volume - mine_in) - (pre[iid].Volume - pre_in)
         removed = pre[iid].Volume - sh.Volume
-        if xor > 1e-5 * ref_in or abs(outside) > OUTSIDE_TOL * pre[iid].Volume or removed <= 0.0:
+        if xor > 1e-5 * ref_in or abs(outside) > OUTSIDE_ABS or removed <= 0.0:
             raise RuntimeError(f"{iid}: clipped check xor {xor:.4g} mm3 (ref {ref_in:.4g}), outside {outside:.4g} mm3, removed {removed:.4g} mm3")
         stored = json.loads(b.ParamsSlice) if "ParamsSlice" in b.PropertiesList else {}
         stored.update(pd.params_slice())
@@ -775,7 +780,7 @@ def additive(part, ids, feats_new, add, record_update):
         obb = sh.optimalBoundingBox(True, False)
         for name, typ, val in (("ParamsSlice", "App::PropertyString", sl), ("ParamsSha256", "App::PropertyString", hashlib.sha256(sl.encode()).hexdigest()),
                                ("RefVolume", "App::PropertyFloat", sh.Volume), ("RefCog", "App::PropertyVector", sh.CenterOfMass),
-                               ("RefMin", "App::PropertyVector", V(obb.XMin, obb.YMin, obb.ZMin))):
+                               ("RefMin", "App::PropertyVector", V(obb.XMin, obb.YMin, obb.ZMin)), ("C3Revision", "App::PropertyString", REVISION)):
             if name not in b.PropertiesList:
                 b.addProperty(typ, name, "Build")
             setattr(b, name, val)
@@ -787,6 +792,42 @@ def additive(part, ids, feats_new, add, record_update):
     pb._reload_check()
     print(f"{pd.SENTINEL} {part} additive {len(out)} bodies " + " ".join(f"{i}:{v:.3f}" for i, v, _, _ in out) + f" {time.time() - t0:.1f} s", flush=True)
     return write_record(part, record_meta(part, feats_new, record_update))
+
+
+def drop_last(doc, b, label):
+    """Take the Body's last feature (Label `label`, the Tip) off with its Profile sketch and Boolean tool objects; Tip goes back to its BaseFeature."""
+    feats = [o for o in b.Group if o.isDerivedFrom("PartDesign::Feature")]
+    f = feats[-1]
+    if f.Label.rstrip("0123456789") != label or b.Tip != f:
+        raise RuntimeError(f"{b.Label}: last feature {f.Label} (Tip {b.Tip.Label if b.Tip else None}) is not {label}")
+    extra = []
+    prof = getattr(f, "Profile", None)
+    if prof:
+        extra.append(prof[0] if isinstance(prof, tuple) else prof)
+    if f.TypeId == "PartDesign::Boolean":
+        extra += list(f.Group)
+    base = f.BaseFeature
+    b.Tip = base
+    b.removeObject(f)
+    names = [f.Name] + [o.Name for o in extra]
+    for n in names:
+        if doc.getObject(n) is not None:
+            if doc.getObject(n) in b.Group:
+                b.removeObject(doc.getObject(n))
+            doc.removeObject(n)
+    doc.recompute()
+    print(f"C3 {b.Label}: dropped {names}, Tip {b.Tip.Label}", flush=True)
+
+
+def revision_of(part, ids):
+    """{id: C3Revision} of the Bodies in the part FCStd (opened and closed)."""
+    import FreeCAD as App
+    doc = App.openDocument(str(pd.PART_DIR / f"{part}.FCStd"))
+    try:
+        bodies = {o.Label: o for o in doc.Objects if o.TypeId == "PartDesign::Body"}
+        return {i: getattr(bodies[i], "C3Revision", "") for i in ids}
+    finally:
+        App.closeDocument(doc.Name)
 
 
 def production_state(part, ids, feats_old, feats_new, check):
@@ -883,30 +924,42 @@ def plain_tool(pb, body, shape, label):
     return lab(pb._done(f), label)
 
 
-def ring_roof_tools(hp, zpin, r_floor, R):
-    return [roof_tool(hp["d"], r_floor, R + OVERRUN, zpin, t) for t in hp["theta_deg"]]
+def roof_end_r(hp, R, margin):
+    """Outer end of the roof box: its corners (r_end, +-d/2) lie at R - margin from the axis, so no roof face reaches the OD (R-B6-2)."""
+    return math.sqrt((R - margin) ** 2 - (hp["d"] / 2.0) ** 2)
 
 
-def ring_roof(pb, b, hp, zpin, r_floor, R):
+def ring_roof_tools(hp, zpin, r_floor, R, margin):
+    return [roof_tool(hp["d"], r_floor, roof_end_r(hp, R, margin), zpin, t) for t in hp["theta_deg"]]
+
+
+def ring_roof(pb, b, hp, zpin, r_floor, R, margin):
     import Part
-    return plain_tool(pb, b, Part.makeCompound(ring_roof_tools(hp, zpin, r_floor, R)), "ring pin hole roof")
+    return plain_tool(pb, b, Part.makeCompound(ring_roof_tools(hp, zpin, r_floor, R, margin)), "ring pin hole roof")
 
 
-def ring_additive(stage):
+def ring_record(hp, zpin, r_floor, R, margin):
+    return {"ring_pin_holes": {"d": hp["d"], "theta_deg": hp["theta_deg"], "z": zpin, "r": [r_floor, R], "floor": "flat (web 4.0 to the root r 102)",
+                               "roof": "flat, tangent to the D4 circle on the +z_F side (build top), 4.0 bridge (12.6.5, lane C1 form)",
+                               "roof_r": [r_floor, round(roof_end_r(hp, R, margin), 6)], "roof_od_margin": margin,
+                               "roof_note": "roof corners end R - margin from the axis: no roof face reaches the OD (R-B6-2); the outer end of each hole is round"},
+            "print_orientation": "flat, -z_F face on the bed (build Z = +z_F): ring-pin hole roofs bridge at the build top"}
+
+
+def ring_additive(stage, replace=None):
+    """B3: add the roof to the 12.6.4 ring (replace None). B6: take the B3 roof off and make it again inside the OD (replace "ring pin hole roof")."""
     part = f"te_ring_{stage}"
     p = params()
     m = members_of(geo(p), part)[0]
     bl = m["blank"]
     R, hp = bl["disc_r"], bl["ring_pin_holes"]
     zpin, r_floor = hp["z"], hp["r"][0]
+    margin = g(p, "te_psru.ring_roof_od_margin")
 
     def add(pb, b, iid):
-        ring_roof(pb, b, hp, zpin, r_floor, R)
-        return ring_roof_tools(hp, zpin, r_floor, R)
-    return additive(part, [part], RING_FEATS, add, {
-        "ring_pin_holes": {"d": hp["d"], "theta_deg": hp["theta_deg"], "z": zpin, "r": [r_floor, R], "floor": "flat (web 4.0 to the root r 102)",
-                           "roof": "flat, tangent to the D4 circle on the +z_F side (build top), 4.0 bridge (12.6.5, lane C1 form)"},
-        "print_orientation": "flat, -z_F face on the bed (build Z = +z_F): ring-pin hole roofs bridge at the build top"})
+        ring_roof(pb, b, hp, zpin, r_floor, R, margin)
+        return ring_roof_tools(hp, zpin, r_floor, R, margin)
+    return additive(part, [part], RING_FEATS, add, ring_record(hp, zpin, r_floor, R, margin), replace=replace)
 
 
 def new_doc(ctx):

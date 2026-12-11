@@ -16,3 +16,11 @@ te_ring_out exit 0 STEP8_PD_OK 0 TE_C3_RECORD_OK 0 FAIL 1 371 s peak 39.15 GB
 te_ring_out exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 35 s peak 0.48 GB
 te_ring_in exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 35 s peak 0.48 GB
 te_sun_shaft exit 0 STEP8_PD_OK 1 TE_C3_RECORD_OK 1 FAIL 0 45 s peak 0.7 GB
+b6 te_ring_out exit 0 sentinels False 20 s peak 0.48 GB
+b6 te_ring_out exit 0 sentinels True 32 s peak 0.48 GB
+b6 te_ring_in exit 0 sentinels True 32 s peak 0.48 GB
+b6 te_sun_shaft exit 0 sentinels True 42 s peak 0.69 GB
+b6 export_te_ring_out exit 0 sentinels True 9 s peak 0.34 GB
+b6 export_te_ring_in exit 0 sentinels True 8 s peak 0.34 GB
+b6 export_te_sun_shaft exit 0 sentinels True 11 s peak 0.45 GB
+b6 check_c3 exit 0 sentinels True 940 s peak 6.99 GB

@@ -1195,10 +1195,20 @@ def te_b8(tp, n_inst):
     return errs
 
 
+# Ruling R-B6-3 (gameplan 12.6.5 stage B6): closed list of parts whose record comes from a scratch recorder in Sean's format
+# (te_sun_shaft: research/quinn/cr_scratch/step12.6.5_probe/sun_record.py, feature checks clipped to a box around each feature).
+SCRATCH_RECORD_PARTS = ("te_sun_shaft",)
+
+
+def scratch_record_errs(fp):
+    return [f"FP-8 part {pid} record written by {e['recorder']}, not Sean's probe, and not on SCRATCH_RECORD_PARTS"
+            for pid, e in (fp or {}).get("parts", {}).items() if e.get("recorder") and pid not in SCRATCH_RECORD_PARTS]
+
+
 def te_b12(fp_path, fp, tp_path, tp):
     if fp is None or tp is None:
         return miss("TE-B12", "results/probes/topend_fcstd.json and results/probes/topend.json", 4)
-    errs = FP.fp8(fp_path, fp)
+    errs = FP.fp8(fp_path, fp) + scratch_record_errs(fp)
     tm = tp_path.stat().st_mtime
     errs += [f"FP-8 stale probe: {pid}.FCStd newer than topend.json" for pid, e in tp["parts"].items() if e.get("mtime", 0) > tm]
     return ["TE-B12 " + x for x in errs]
@@ -3185,3 +3195,29 @@ def test_ctrl_TE_B10_step_invariants_shift_and_tooth_fire():
     fires(e, "FP-9 invariant n_faces")
     fires(te_b10_fp9("te_rod", iid, {"parts": {"te_rod": {"exists": True, "instances": {iid: dict(fp(c["identical"])["parts"][pid]["instances"][iid])}}}}),
           "FP-9 no xor ratio")
+
+
+@inv(5)
+def test_ctrl_TE_B10_sun_record_clipped_feature_check():
+    """Ruling R-B6-3: the clipped feature check of sun_record.py (SUN_RECORD_CONTROL=1) equals Sean's full check on a pad + pocket, and a
+    reversed pocket still fires on the clipped record (changed solid on the wrong side), beyond the Reversed flag; a scratch-recorded
+    part off SCRATCH_RECORD_PARTS fires TE-B12."""
+    c = load_json(ROOT / "results" / "probes" / "topend_sun_record_controls.json", "SUN_RECORD_CONTROL_OK")
+    assert c is not None, "run sun_record.py with SUN_RECORD_CONTROL=1"
+    for case in ("nominal", "reversed"):
+        cl, fu = c[case]["clipped"], c[case]["full"]
+        assert not cl.get("error") and not fu.get("error"), (cl, fu)
+        for k in ("dv", "changed_volume", "along_min", "along_max"):
+            assert abs(cl[k] - fu[k]) <= 1e-6, (case, k, cl[k], fu[k])
+        assert cl["half_space_ok"] == fu["half_space_ok"] and cl["dv_sign_ok"] == fu["dv_sign_ok"], (case, cl, fu)
+
+    def probe(f):
+        return {"parts": {"te_sun_shaft": {"exists": True, "instances": {"te_sun_shaft": {"type": FP.BODY, "features": [f]}}}}}
+    assert FP.fp10("te_sun_shaft", "te_sun_shaft", probe(c["nominal"]["clipped"])) == []
+    e = FP.fp10("te_sun_shaft", "te_sun_shaft", probe(c["reversed"]["clipped"]))
+    fires(e, "is Reversed")
+    fires(e, "changed solid is not on the nominal side")                         # the clipped solid itself shows the flip
+    unflagged = dict(c["reversed"]["clipped"], reversed=False)
+    fires(FP.fp10("te_sun_shaft", "te_sun_shaft", probe(unflagged)), "changed solid is not on the nominal side")
+    assert scratch_record_errs({"parts": {"te_sun_shaft": {"recorder": "sun_record.py"}}}) == []
+    fires(scratch_record_errs({"parts": {"te_rod": {"recorder": "sun_record.py"}}}), "te_rod record written by")

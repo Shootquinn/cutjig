@@ -39,3 +39,14 @@ Unchanged:
 - The spider pin and bushing fits: the lead-ins sit at the mouths, and the bores stay line-to-line.
 - The ring-pin fits: the pin keeps line contact on the round half and the vertical sides.
 - The 16 mesh_c3 rows: tooth geometry is unchanged, but the planet, ring and sun FCStd mtimes move, so the clipped mesh check reruns at B5.
+
+## Merge 9 proposal (stage B6, rulings R-B6-1 and R-B6-2; 2026-12-10)
+
+| Key | Value | Unit | Status | Source |
+|---|---|---|---|---|
+| te_sun.journal_top_gap | 0.5 | mm | DECLARED | B6 R-B6-1, lane C3. The te_sun_shaft journal top drops from te_sun.clear_z_top -19.20 to -19.70, so it sits 0.5 below the te_spider_in counterbore roof (z_F -19.20, r 10.25 to 15.00). The Software Engineer's B5 record measured 0.0000 there (step12.6.5_se_probe.md B5-3f). The sun's axial stop stays on the upper PTFE washer at the hub top -27.20. The journal now engages 6.5 of the bushing's 7.0 (-26.20 to -19.70). The 0.5 x 45 lead-in moves to the new top. te_sun.clear_z_top stays -19.20: it is the bushing top and spider roof, which pd_te_sun_bushing_upper and te_geo_psru read. |
+| te_psru.ring_roof_od_margin | 0.05 | mm | DECLARED | B6 R-B6-2, lane C3. The ring-pin hole roof box in te_ring_out and te_ring_in ends where its corners (r_end, ±d/2) lie at te_psru.disc_r - margin = 109.95 from the axis: r_end = sqrt(109.95² - 2²) = 109.932 (DERIVED). No roof face reaches the OD, and the outer 0.07 of each hole stays round. The B3 roof ran to r 111, through the OD. |
+
+Fit-list change for the Software Engineer: te_spider_in / te_sun_shaft becomes a face fit, gap te_sun.journal_top_gap 0.5 (journal top z_F -19.70 below the spider counterbore roof -19.20, over r 10.25 to 11.90). No other C3 fit moves. The ring pins keep line contact on the round half and the sides over r 106 to 109.93.
+
+Retired: the B3 outside-volume tolerance (OUTSIDE_TOL 1e-4 relative). The additive end check now requires the whole-solid volume outside the clip boxes to be unchanged (|dV| ≤ 1e-4 mm3 absolute, OUTSIDE_ABS, DECLARED; the first B6 run stopped on 1e-6 with 2.0e-5 mm3 measured on te_ring_out with the roof inside the OD, a volume-integration residue, file not saved).

@@ -16,7 +16,7 @@
  ],
  "mass_kg": 0.1342,
  "mass_basis": "volume x te_mass.density PETG 1.27 g/cm3 (ASSUMED)",
- "volume_mm3": 105668.898,
+ "volume_mm3": 105663.438,
  "bbox": [
   -110.0,
   -110.0,
@@ -80,7 +80,13 @@
     110.0
    ],
    "floor": "flat (web 4.0 to the root r 102)",
-   "roof": "flat, tangent to the D4 circle on the +z_F side (build top), 4.0 bridge (12.6.5, lane C1 form)"
+   "roof": "flat, tangent to the D4 circle on the +z_F side (build top), 4.0 bridge (12.6.5, lane C1 form)",
+   "roof_r": [
+    106.0,
+    109.931808
+   ],
+   "roof_od_margin": 0.05,
+   "roof_note": "roof corners end R - margin from the axis: no roof face reaches the OD (R-B6-2); the outer end of each hole is round"
   },
   "seam": "cutter loft seam at the root-land midpoint beside space 0 (phase + 180 / z), twisting with the helix; disc seam theta 0",
   "print_orientation": "flat, -z_F face on the bed (build Z = +z_F): ring-pin hole roofs bridge at the build top"
@@ -90,7 +96,7 @@
    "id": "te_ring_in",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 105668.898,
+   "volume_mm3": 105663.438,
    "bbox": [
     -110.0,
     -110.0,
@@ -101,9 +107,9 @@
    ],
    "mass_kg": 0.1342,
    "com": [
+    0.0,
     -0.0,
-    0.0012,
-    -48.2004
+    -48.2001
    ],
    "meshes_with": [
     "te_planet_in_090",

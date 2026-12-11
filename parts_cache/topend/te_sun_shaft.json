@@ -15,16 +15,16 @@
   "tie nut pocket",
   "journal fit"
  ],
- "mass_kg": 0.3574,
+ "mass_kg": 0.3573,
  "mass_basis": "volume x te_mass.density PETG 1.27 g/cm3 (ASSUMED)",
- "volume_mm3": 281408.644,
+ "volume_mm3": 281316.442,
  "bbox": [
   -62.0,
   -62.0,
   -104.8,
   62.0,
   62.0,
-  -19.2
+  -19.7
  ],
  "density_g_cm3": 1.27,
  "print_round": true,
@@ -389,10 +389,12 @@
    "clear": 0.1999999999999993,
    "z": [
     -27.2,
-    -19.2
+    -19.7
    ],
    "lead_in_top": 0.5,
-   "note": "running fit in te_sun_bushing_upper (12.6.5); hex socket line-to-line on the rod (TE-M7)"
+   "top_gap": 0.5,
+   "gap_to": "te_spider_in counterbore roof z_F -19.20",
+   "note": "running fit in te_sun_bushing_upper (12.6.5); top dropped below the spider roof (B6 R-B6-1); axial stop on the upper PTFE at the hub; hex socket line-to-line on the rod (TE-M7)"
   }
  },
  "instances": [
@@ -400,20 +402,20 @@
    "id": "te_sun_shaft",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 281408.644,
+   "volume_mm3": 281316.442,
    "bbox": [
     -62.0,
     -62.0,
     -104.8,
     62.0,
     62.0,
-    -19.2
+    -19.7
    ],
-   "mass_kg": 0.3574,
+   "mass_kg": 0.3573,
    "com": [
     0.0491,
     -0.0,
-    -51.972
+    -51.9826
    ],
    "meshes_with": [
     "te_planet_out_030",

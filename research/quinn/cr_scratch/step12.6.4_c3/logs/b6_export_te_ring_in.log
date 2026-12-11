@@ -1,0 +1,17 @@
+FreeCAD 1.1.4, Libs: 1.1.4R20260928 (Git shallow)
+(C) 2001-2026 FreeCAD contributors
+FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
+
+Importing project files......
+						(3 %)							(6 %)							(9 %)							(12 %)							(15 %)							(18 %)							(21 %)							(24 %)							(27 %)							(30 %)							(33 %)							(36 %)							(39 %)							(42 %)							(45 %)							(48 %)							(51 %)							(54 %)							(57 %)							(60 %)							(63 %)							(66 %)							(69 %)							(72 %)							(75 %)							(78 %)							(81 %)							(84 %)							(87 %)							(90 %)							(93 %)							(96 %)							(100 %)									Postprocessing......
+						(100 %)									Recompute......
+						(100 %)									
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+******        Transferring Shape, ShapeType = 0                      ******
+** WorkSession : Sending all data
+ Step File Name : C:/Users/Quinn Morley/OneDrive/PROJECTS/CC/cutjig/output/topend/te_ring_in.step(154204 ents)  Write  Done
+TE_EXPORT_OK te_ring_in 1 instances -> output/topend/te_ring_in.step (12254760 bytes)

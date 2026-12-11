@@ -1,0 +1,2 @@
+QUEUE b6 te_ring_out exit 0 sentinels False 20 s peak 0.48 GB
+QUEUE STOP at te_ring_out

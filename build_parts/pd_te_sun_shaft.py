@@ -10,6 +10,9 @@
   12.6.5 journal fit: journal D25 (te_sun.journal_top_d, on the bushing bore) turned to D25 - te_sun.journal_clear from the hub top face -27.20 to the
      journal top -19.20, with a te_sun.journal_lead_in x 45 lead-in at the top: running fit in the bronze bushing (te_spider_in idles at 0.375 of the sun).
      The hex socket stays line-to-line on the rod (TE-M7, DN 32 (e)). Additive on the existing FCStd (c3lib additive), Refine off on the gear Body.
+  12.6.5 B6 (R-B6-1): the journal top drops te_sun.journal_top_gap below the te_spider_in counterbore roof (te_sun.clear_z_top -19.20) to -19.70:
+     the sun's axial stop stays on the upper PTFE washer at the hub (-27.20) and the journal touches nothing turning above it. Same Groove, its profile
+     also takes the top te_sun.journal_top_gap of the journal down to the D19.5 clearance bore; made again on the B3 FCStd by replacing "journal fit".
 Builder library: build_parts/pd_te_planet_out.py ("c3lib"). Run: freecadcmd build_parts/pd_te_sun_shaft.py from the repo root.
 Sentinels STEP8_PD_OK, TE_C3_RECORD_OK."""
 import importlib.util
@@ -84,17 +87,26 @@ def dims(p):
 
 
 def journal_fit(p, jr):
-    """(r0, r1, z0, z1, lead-in): journal radius on the bushing bore, fit radius, hub top face, journal top."""
+    """(r0, r1, z0, z1, lead-in, top gap): journal radius on the bushing bore, fit radius, hub top face, journal top (te_geo, = the spider
+    counterbore roof), lead-in, drop of the journal top below z1."""
     r0 = L.g(p, "te_sun.journal_top_d") / 2.0
     if abs(jr[0][0] - r0) > 1e-9 or abs(jr[1][0] - r0) > 1e-9:
         raise RuntimeError(f"te_geo journal {jr} vs te_sun.journal_top_d")
     z0, z1 = sorted((jr[0][1], jr[1][1]))
-    return r0, r0 - L.g(p, "te_sun.journal_clear") / 2.0, z0, z1, L.g(p, "te_sun.journal_lead_in")
+    if abs(z1 - L.g(p, "te_sun.clear_z_top")) > 1e-9:
+        raise RuntimeError(f"journal top {z1} vs te_sun.clear_z_top")
+    return r0, r0 - L.g(p, "te_sun.journal_clear") / 2.0, z0, z1, L.g(p, "te_sun.journal_lead_in"), L.g(p, "te_sun.journal_top_gap")
 
 
 def journal_pts(d):
-    r0, r1, z0, z1, ch = d["journal_fit"]
-    return L.journal_fit_rz(r0, r1, z0, z1, ch)
+    """Journal fit section: r0 -> r1 from the hub top z0, the lead-in at the new top z1 - gap, and the top gap removed down to the clearance bore."""
+    r0, r1, z0, z1, ch, gap = d["journal_fit"]
+    e = L.EDGE_RUN
+    rc = d["clear_r"]
+    zn = z1 - gap
+    if r1 - ch <= rc:
+        raise RuntimeError("journal lead-in reaches the clearance bore")
+    return [(r1, z0), (r0 + e, z0), (r0 + e, z1 + e), (rc - e, z1 + e), (rc - e, zn), (r1 - ch, zn), (r1, zn - ch)]
 
 
 def nut_pts(d):
@@ -132,18 +144,20 @@ def new_doc(pb):
 
 
 def journal_record(d):
-    r0, r1, z0, z1, ch = d["journal_fit"]
-    return {"d": 2 * r1, "on_bushing_d": 2 * r0, "clear": 2 * (r0 - r1), "z": [z0, z1], "lead_in_top": ch,
-            "note": "running fit in te_sun_bushing_upper (12.6.5); hex socket line-to-line on the rod (TE-M7)"}
+    r0, r1, z0, z1, ch, gap = d["journal_fit"]
+    return {"d": 2 * r1, "on_bushing_d": 2 * r0, "clear": 2 * (r0 - r1), "z": [z0, z1 - gap], "lead_in_top": ch, "top_gap": gap,
+            "gap_to": "te_spider_in counterbore roof z_F " + f"{z1:.2f}",
+            "note": "running fit in te_sun_bushing_upper (12.6.5); top dropped below the spider roof (B6 R-B6-1); axial stop on the upper PTFE at the hub; "
+                    "hex socket line-to-line on the rod (TE-M7)"}
 
 
-def additive_journal():
+def additive_journal(replace=None):
     d = dims(L.params())
 
     def add(pb, b, iid):
         L.rz_groove(pb, b, journal_pts(d), "JournalFitSketch", "journal fit", refine=False)
         return [L.rz_tool(journal_pts(d))]
-    return L.additive(PART, [PART], FEATS, add, {"journal_fit": journal_record(d)})
+    return L.additive(PART, [PART], FEATS, add, {"journal_fit": journal_record(d)}, replace=replace)
 
 
 def main():
@@ -155,7 +169,13 @@ def main():
     state = L.production_state(PART, [PART], FEATS_OLD, FEATS, check)
     print(f"C3 {PART}: FCStd state {state}", flush=True)
     if state == "production":
-        print(f"{pd.SENTINEL} {PART} production features present, nothing to do", flush=True)
+        rev = L.revision_of(PART, [PART])
+        if all(v == L.REVISION for v in rev.values()):
+            print(f"{pd.SENTINEL} {PART} production features at {L.REVISION}, nothing to do", flush=True)
+            return
+        print(f"C3 {PART}: revision {rev} -> {L.REVISION}: journal fit made again with the top gap (R-B6-1)", flush=True)
+        additive_journal(replace="journal fit")
+        print(f"C3 {PART} revision done {time.time() - t0:.1f} s", flush=True)
         return
     if state == "exploratory":
         additive_journal()

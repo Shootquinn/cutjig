@@ -1,6 +1,7 @@
 """te_ring_in: PETG 100T helical ring (hand R), input ring, z_F -56.20 to -40.20, ring pins at z_F -48.20 (Step 12.6.4 lane C3). Solid disc D220 over the band, minus the
 full-outline cutter (one PartDesign::Boolean cut), 3 radial blind D4 ring-pin holes with flat floors at r 106 (theta 90 / 210 / 330);
-12.6.5: flat print roof on each ring-pin hole (+z_F side, lane C1 form), Additive on the existing FCStd (c3lib ring_additive).
+12.6.5: flat print roof on each ring-pin hole (+z_F side, lane C1 form), Additive on the existing FCStd (c3lib ring_additive); B6 (R-B6-2): the roof
+ends te_psru.ring_roof_od_margin inside the OD (corner radius R - margin), made again on the B3 FCStd by replacing the roof feature.
 Builder: build_parts/pd_te_planet_out.py (lane C3 library, loaded as "c3lib"; ring_build, ring_make) on te_geo_psru.py.
 Run: freecadcmd build_parts/pd_te_ring_in.py from the repo root. Sentinels STEP8_PD_OK, TE_C3_RECORD_OK."""
 import importlib.util
@@ -31,7 +32,12 @@ def main():
     state = L.production_state(part, [part], L.RING_FEATS_OLD, L.RING_FEATS, check)
     print(f"C3 {part}: FCStd state {state}", flush=True)
     if state == "production":
-        print(f"{pd.SENTINEL} {part} production features present, nothing to do", flush=True)
+        rev = L.revision_of(part, [part])
+        if all(v == L.REVISION for v in rev.values()):
+            print(f"{pd.SENTINEL} {part} production features at {L.REVISION}, nothing to do", flush=True)
+            return
+        print(f"C3 {part}: revision {rev} -> {L.REVISION}: ring-pin roof made again inside the OD (R-B6-2)", flush=True)
+        L.ring_additive("in", replace="ring pin hole roof")
         return
     if state == "exploratory":
         L.ring_additive("in")

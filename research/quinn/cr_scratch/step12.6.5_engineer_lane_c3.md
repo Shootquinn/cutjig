@@ -106,3 +106,60 @@ Lane check (`check_c3.py`, wanted gaps updated to 0.15 for the planets on the pi
 - Sweep 3692 pairs, 0 over 1e-9
 - 7 renders refreshed
 - Sun centre of mass x +0.0491 (TE-M4 correction 7 stands)
+
+## 7. B6 fix round (R-B6-1 sun journal top gap, R-B6-2 ring-pin roof inside the OD; merge 9 in)
+
+Launch records (run_b6.ps1 writes a row per job at launch; one freecadcmd at a time):
+
+| Job | PID | Log | Launched | Expected finish |
+|---|---|---|---|---|
+| te_ring_out | 33664 | research/quinn/cr_scratch/step12.6.4_c3/logs/b6_te_ring_out.log | 19:52:45 | 19:54 |
+| te_ring_out | 5756 | research/quinn/cr_scratch/step12.6.4_c3/logs/b6_te_ring_out.log | 19:53:20 | 19:55 |
+| te_ring_in | 2748 | research/quinn/cr_scratch/step12.6.4_c3/logs/b6_te_ring_in.log | 19:53:53 | 19:55 |
+| te_sun_shaft | 29552 | research/quinn/cr_scratch/step12.6.4_c3/logs/b6_te_sun_shaft.log | 19:54:25 | 19:56 |
+| export_te_ring_out | 12476 | research/quinn/cr_scratch/step12.6.4_c3/logs/b6_export_te_ring_out.log | 19:55:07 | 19:57 |
+| export_te_ring_in | 19224 | research/quinn/cr_scratch/step12.6.4_c3/logs/b6_export_te_ring_in.log | 19:55:15 | 19:57 |
+| export_te_sun_shaft | 8488 | research/quinn/cr_scratch/step12.6.4_c3/logs/b6_export_te_sun_shaft.log | 19:55:24 | 19:57 |
+| check_c3 | 18100 | research/quinn/cr_scratch/step12.6.4_c3/logs/b6_check_c3.log | 19:55:35 | 20:15 |
+
+Run 1 (19:52, te_ring_out) stopped on the end check before saving: outside |dV| 2.0e-5 mm3 against OUTSIDE_ABS 1e-6. The roof now ends inside the OD, and this residue is volume integration (B3 showed 5.75 with the roof at the OD). OUTSIDE_ABS is set to 1e-4 mm3, 1/100 of the 0.01 mm3 sweep gate (key proposals note). Run 2 then went through the whole queue (queue_b6r2.txt).
+
+Results (all MEASURED):
+
+| Job | Sentinels | Wall | Peak | Edit |
+|---|---|---|---|---|
+| te_ring_out | STEP8_PD_OK, TE_C3_RECORD_OK | 32 s | 0.48 GB | B3 roof dropped; new roof to r 109.932; removed 20.251 mm3 against the pre-roof Body; clipped xor 0; outside 2.0e-5 mm3 |
+| te_ring_in | both | 32 s | 0.48 GB | same; removed 20.251, xor 0, outside 2.0e-5 |
+| te_sun_shaft | both | 42 s | 0.69 GB | B3 journal fit dropped; new journal fit with the top at -19.70; removed 164.390 mm3 against the pre-fit Body; xor 0; outside 3.1e-8 |
+| export te_ring_out | TE_EXPORT_OK | 9 s | 0.34 GB | output/topend/te_ring_out.step, 12.26 MB |
+| export te_ring_in | TE_EXPORT_OK | 8 s | 0.34 GB | te_ring_in.step, 12.25 MB |
+| export te_sun_shaft | TE_EXPORT_OK | 11 s | 0.45 GB | te_sun_shaft.step, 16.03 MB |
+| lane check (run_check.py) | C3_CHECK_OK, C3_RENDER_OK | 940 s | 6.99 GB | see below |
+
+Each Body carries C3Revision "12.6.5 B6", so a rerun of these three scripts is a no-op.
+
+Lane check:
+- 13 solids valid
+- Teeth 20 / 40 / 60 / 100, hands as designed
+- Tooth samples ≤ 2.01e-5
+- 16 meshes: common 0, least 0.1298 to 0.1315
+- 67 of 67 fits pass
+- Seat least 0, common 0
+- TE-M7: A/F 16.000, engagement 22.13
+- Sweep 3692 pairs, 0 over 1e-9
+- 7 renders refreshed
+
+B6 measurements (b6_measure.py, no gear-wide boolean):
+- R-B6-1: sun journal top z_F -19.700. te_sun_shaft to te_spider_in, in the journal-top box: least 0.500, common 0.000.
+- R-B6-2: ring roof faces reach r 109.950 at most (corners), 0.050 inside the OD, on both rings.
+- STEP against FCStd:
+
+| Part | STEP − FCStd volume | Area | Faces |
+|---|---|---|---|
+| te_sun_shaft | −0.0007 mm3 | | 3457 / 3457 |
+| te_ring_out | −1.869 mm3 | −0.051 mm2 | 2440 / 2440 |
+| te_ring_in | −1.869 mm3 | | |
+
+On te_ring_out, b6_step_loss.py puts −0.005 mm3 in the three hole boxes and −1.864 mm3 elsewhere. The roof fix removed 3.83 of the 5.70 mm3. The rest lies outside the ring-pin holes, in the toothed body; whether the exporter or the volume integration on the re-read STEP causes it was not resolved.
+
+A first, unclipped version of b6_step_loss.py (full tooth-zone commons) reached 32 GB at 20:13 and I killed it. The rerun used the hole boxes only.

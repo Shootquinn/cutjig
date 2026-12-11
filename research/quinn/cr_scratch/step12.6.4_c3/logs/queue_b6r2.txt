@@ -1,0 +1,8 @@
+QUEUE b6 te_ring_out exit 0 sentinels True 32 s peak 0.48 GB
+QUEUE b6 te_ring_in exit 0 sentinels True 32 s peak 0.48 GB
+QUEUE b6 te_sun_shaft exit 0 sentinels True 42 s peak 0.69 GB
+QUEUE b6 export_te_ring_out exit 0 sentinels True 9 s peak 0.34 GB
+QUEUE b6 export_te_ring_in exit 0 sentinels True 8 s peak 0.34 GB
+QUEUE b6 export_te_sun_shaft exit 0 sentinels True 11 s peak 0.45 GB
+QUEUE b6 check_c3 exit 0 sentinels True 940 s peak 6.99 GB
+QUEUE DONE
