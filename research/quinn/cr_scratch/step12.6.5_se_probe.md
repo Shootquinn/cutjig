@@ -94,3 +94,11 @@ Newest parts_cache/topend FCStd: 2026-12-10 16:59:52. STEPs in output/topend: 35
 | B5-2 probe_topend.py (94 fits) | win 7660 | research/quinn/cr_scratch/step12.6.5_probe/logs/b5_probe_topend.log | 2026-12-10 17:20:34 | about 1 to 1.5 h (run 10: 63 min); stops: 30 min no TOPEND_STAGE, 40 GB, 4 h |
 
 B5-1 result: TOPEND_CONTROLS_OK 16.6 s; `-k ctrl_` 72 passed, 63 deselected, 38.27 s. results/topend/c3_fits.json mtime 2026-12-10 17:15:13.
+
+B5-2 result: TOPEND_PROBE_OK, 35 parts, 42195 pairs, 3349.2 s wall, peak working set seen 5435 MB. Stages: internal_sweep 82.3 s, holes 1854.0, tooth_surface 1854.1, mesh_relations 1916.7, race 3282.2, assembly 3349.2. run_started_epoch later than every FCStd. internal.over empty. Fits 94, all ok (bore gaps 15.32 / 10.46 / 10.46 / 15.32; 8 planet-on-pin 0.15; sun journal 0.10). internal.unresolved 1: te_spider_in|te_sun_shaft (guard, at 1844.5 s), new since run 10. psru sun_axis [0, 0] in and out.
+
+| B5-3a wrapper_control.py (te_rod + te_cross_pin) | bg | research/quinn/cr_scratch/step12.6.5_probe/logs/b5_wrapper_control.log | 2026-12-10 18:16:53 | a few min |
+
+B5-3a result: WRAPPER_CONTROL_OK: te_rod + te_cross_pin, 2 parts, 8 instances, 0 differences against the single two-part run (STEP xor present: te_rod ratio 0.0).
+
+| B5-3b run_fcstd_per_part.py, all parts, STEP8_FCSTD_STEP=output/topend | bg (one freecadcmd per part) | research/quinn/cr_scratch/step12.6.5_probe/logs/b5_probe_fcstd_pp.log | 2026-12-10 18:17:11 | 30 to 90 min; any part killed at 40 GB and named |

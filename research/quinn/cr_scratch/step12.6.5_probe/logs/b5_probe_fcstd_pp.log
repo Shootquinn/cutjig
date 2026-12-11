@@ -1,0 +1,16 @@
+RUNNER_PART te_backcap_cup ok 6.9 s
+RUNNER_PART te_backcap_plate ok 0.8 s
+RUNNER_PART te_bushing ok 0.9 s
+RUNNER_PART te_carrier_out_top ok 0.5 s
+RUNNER_PART te_cross_pin ok 0.4 s
+RUNNER_PART te_dowel_barrel ok 0.4 s
+RUNNER_PART te_dowel_iris_flange ok 0.4 s
+RUNNER_PART te_dowel_ring_pin ok 0.4 s
+RUNNER_PART te_drill_flange ok 159.7 s
+RUNNER_PART te_fastener_heads ok 1.7 s
+RUNNER_PART te_iris_bevel ok 152.0 s
+RUNNER_PART te_iris_flange ok 0.8 s
+RUNNER_PART te_jaw_coupling ok 0.6 s
+RUNNER_PART te_motor_envelope ok 0.6 s
+RUNNER_PART te_pinion_drill ok 54.3 s
+RUNNER_PART te_pinion_iris ok 53.3 s

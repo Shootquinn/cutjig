@@ -1,6 +1,6 @@
 {
  "sentinel": "TOPEND_PROBE_OK",
- "run_started_epoch": 1796941898.757866,
+ "run_started_epoch": 1796952034.2175462,
  "parts": {
   "te_backcap_cup": {
    "exists": true,
@@ -18,8 +18,8 @@
       "barrel dowel hole pattern"
      ],
      "n_boolean": 0,
-     "params_slice": "{\"te_backcap.aft_t\": 12.0, \"te_backcap.bolt_hole_d\": 6.6, \"te_backcap.bolt_hole_z_bottom\": -34.4, \"te_backcap.bolt_n\": 12, \"te_backcap.bolt_pcd\": 221.0, \"te_backcap.bolt_theta0\": 0.0, \"te_backcap.dowel_barrel_d\": 4.0, \"te_backcap.dowel_barrel_hole_depth\": 45.0, \"te_backcap.dowel_barrel_l\": 45.0, \"te_backcap.dowel_barrel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_backcap.dowel_barrel_z\": -123.5, \"te_backcap.dowel_ring_pin_d\": 4.0, \"te_backcap.dowel_ring_pin_hole_depth\": 12.0, \"te_backcap.dowel_ring_pin_l\": 12.0, \"te_backcap.length\": 128.5, \"te_backcap.lower_wall_r\": [110.0, 118.0], \"te_backcap.nut_pocket\": [10.2, 5.4], \"te_backcap.nut_pocket_r_in\": 104.611027, \"te_backcap.nut_z\": -25.0, \"te_backcap.od\": 236.0, \"te_backcap.plate_bore_d\": 141.0, \"te_backcap.plate_floor_t\": 2.0, \"te_backcap.plate_t\": 12.0, \"te_backcap.ptfe_aft_d\": [20.5, 60.0], \"te_backcap.ptfe_bottom_d\": [152.6, 168.0], \"te_backcap.ptfe_t\": 2.0, \"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2], \"te_backcap.shoulder_z\": -40.2, \"te_backcap.socket_d\": 152.6, \"te_backcap.socket_depth\": 10.0, \"te_backcap.spacer_lower_z\": [-116.5, -88.3], \"te_backcap.spacer_mid_z\": [-72.3, -56.2], \"te_backcap.spacer_r\": [103.0, 110.0], \"te_backcap.upper_wall_r\": [103.0, 118.0], \"te_backcap.wall_min\": 1.2, \"te_fast.flange_bolt_l\": 40.0, \"te_fast.m6_nut\": [10.0, 5.2], \"te_flange.bolt_cbore\": [11.0, 6.0], \"te_flange.t\": 12.0, \"te_flange.z_mount\": 0.0, \"te_psru.spider_in_z\": [-26.2, -14.2], \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_rod.af\": 16.0, \"te_rod.clear_bore_d\": 20.5}",
-     "params_sha": "5c5c00ee3b9fa2f0c6e85a46a565d8d65e4997445ae686028928001962917b9f",
+     "params_slice": "{\"te_backcap.aft_t\": 12.0, \"te_backcap.bed_chamfer\": 0.5, \"te_backcap.bolt_csk\": [7.6, 90.0], \"te_backcap.bolt_hole_d\": 6.6, \"te_backcap.bolt_hole_z_bottom\": -34.6, \"te_backcap.bolt_n\": 12, \"te_backcap.bolt_pcd\": 221.0, \"te_backcap.bolt_theta0\": 0.0, \"te_backcap.dowel_barrel_d\": 4.0, \"te_backcap.dowel_barrel_hole_depth\": 45.0, \"te_backcap.dowel_barrel_l\": 45.0, \"te_backcap.dowel_barrel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_backcap.dowel_barrel_z\": -123.5, \"te_backcap.dowel_ring_pin_d\": 4.0, \"te_backcap.dowel_ring_pin_hole_depth\": 12.0, \"te_backcap.dowel_ring_pin_l\": 12.0, \"te_backcap.length\": 128.5, \"te_backcap.lower_wall_r\": [110.0, 118.0], \"te_backcap.nut_pocket\": [10.4, 5.6], \"te_backcap.nut_pocket_r_in\": 104.495557, \"te_backcap.nut_z\": -25.0, \"te_backcap.od\": 236.0, \"te_backcap.plate_bore_d\": 141.0, \"te_backcap.plate_floor_t\": 2.0, \"te_backcap.plate_t\": 12.0, \"te_backcap.ptfe_aft_d\": [20.5, 60.0], \"te_backcap.ptfe_bottom_d\": [152.6, 168.0], \"te_backcap.ptfe_t\": 2.0, \"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2], \"te_backcap.seam_deg\": 15.0, \"te_backcap.shoulder_z\": -40.2, \"te_backcap.socket_d\": 152.6, \"te_backcap.socket_depth\": 10.0, \"te_backcap.spacer_lower_z\": [-116.5, -88.3], \"te_backcap.spacer_mid_z\": [-72.3, -56.2], \"te_backcap.spacer_r\": [103.0, 110.0], \"te_backcap.tool_overrun\": 1.0, \"te_backcap.upper_wall_r\": [103.0, 118.0], \"te_backcap.wall_min\": 1.2, \"te_fast.flange_bolt_l\": 40.0, \"te_fast.m6_nut\": [10.0, 5.2], \"te_flange.bolt_cbore\": [11.0, 6.0], \"te_flange.t\": 12.0, \"te_flange.z_mount\": 0.0, \"te_psru.spider_in_z\": [-26.2, -14.2], \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_rod.af\": 16.0, \"te_rod.clear_bore_d\": 20.5}",
+     "params_sha": "c96a5bc049557c6fe18c3082b69cf4f224a7ead68841d2cb089ee00a15673521",
      "teeth": {},
      "hole_d": [
       4.0,
@@ -27,21 +27,21 @@
       20.5
      ],
      "com": [
-      4.110232926257844e-07,
-      -1.4859408746189849e-06,
-      -40.747653677887996
+      -2.0712420275695983e-05,
+      6.8999600527978436e-06,
+      -40.749164963041736
      ],
      "bbox": [
       -118.00000000000004,
-      -118.00056511668633,
+      -118.00056511669533,
       -128.50000000000003,
       118.00000000000004,
-      118.00056511669534,
-      4.8481709430404e-14
+      118.00052973466711,
+      2.896780650045455e-14
      ]
     }
    },
-   "mtime": 1796896657.9027016
+   "mtime": 1796948987.5521588
   },
   "te_backcap_plate": {
    "exists": true,
@@ -54,28 +54,28 @@
       "barrel dowel hole pattern"
      ],
      "n_boolean": 0,
-     "params_slice": "{\"te_backcap.aft_t\": 12.0, \"te_backcap.bolt_hole_d\": 6.6, \"te_backcap.bolt_hole_z_bottom\": -34.4, \"te_backcap.bolt_n\": 12, \"te_backcap.bolt_pcd\": 221.0, \"te_backcap.bolt_theta0\": 0.0, \"te_backcap.dowel_barrel_d\": 4.0, \"te_backcap.dowel_barrel_hole_depth\": 45.0, \"te_backcap.dowel_barrel_l\": 45.0, \"te_backcap.dowel_barrel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_backcap.dowel_barrel_z\": -123.5, \"te_backcap.dowel_ring_pin_d\": 4.0, \"te_backcap.dowel_ring_pin_hole_depth\": 12.0, \"te_backcap.dowel_ring_pin_l\": 12.0, \"te_backcap.length\": 128.5, \"te_backcap.lower_wall_r\": [110.0, 118.0], \"te_backcap.nut_pocket\": [10.2, 5.4], \"te_backcap.nut_pocket_r_in\": 104.611027, \"te_backcap.nut_z\": -25.0, \"te_backcap.od\": 236.0, \"te_backcap.plate_bore_d\": 141.0, \"te_backcap.plate_floor_t\": 2.0, \"te_backcap.plate_t\": 12.0, \"te_backcap.ptfe_aft_d\": [20.5, 60.0], \"te_backcap.ptfe_bottom_d\": [152.6, 168.0], \"te_backcap.ptfe_t\": 2.0, \"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2], \"te_backcap.shoulder_z\": -40.2, \"te_backcap.socket_d\": 152.6, \"te_backcap.socket_depth\": 10.0, \"te_backcap.spacer_lower_z\": [-116.5, -88.3], \"te_backcap.spacer_mid_z\": [-72.3, -56.2], \"te_backcap.spacer_r\": [103.0, 110.0], \"te_backcap.upper_wall_r\": [103.0, 118.0], \"te_backcap.wall_min\": 1.2, \"te_fast.flange_bolt_l\": 40.0, \"te_fast.m6_nut\": [10.0, 5.2], \"te_flange.bolt_cbore\": [11.0, 6.0], \"te_flange.t\": 12.0, \"te_flange.z_mount\": 0.0, \"te_psru.spider_in_z\": [-26.2, -14.2], \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_rod.af\": 16.0, \"te_rod.clear_bore_d\": 20.5}",
-     "params_sha": "5c5c00ee3b9fa2f0c6e85a46a565d8d65e4997445ae686028928001962917b9f",
+     "params_slice": "{\"te_backcap.aft_t\": 12.0, \"te_backcap.bed_chamfer\": 0.5, \"te_backcap.bolt_hole_d\": 6.6, \"te_backcap.bolt_hole_z_bottom\": -34.6, \"te_backcap.bolt_n\": 12, \"te_backcap.bolt_pcd\": 221.0, \"te_backcap.bolt_theta0\": 0.0, \"te_backcap.dowel_barrel_d\": 4.0, \"te_backcap.dowel_barrel_hole_depth\": 45.0, \"te_backcap.dowel_barrel_l\": 45.0, \"te_backcap.dowel_barrel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_backcap.dowel_barrel_z\": -123.5, \"te_backcap.dowel_ring_pin_d\": 4.0, \"te_backcap.dowel_ring_pin_hole_depth\": 12.0, \"te_backcap.dowel_ring_pin_l\": 12.0, \"te_backcap.length\": 128.5, \"te_backcap.lower_wall_r\": [110.0, 118.0], \"te_backcap.nut_pocket\": [10.4, 5.6], \"te_backcap.nut_pocket_r_in\": 104.495557, \"te_backcap.nut_z\": -25.0, \"te_backcap.od\": 236.0, \"te_backcap.plate_bore_d\": 141.0, \"te_backcap.plate_floor_t\": 2.0, \"te_backcap.plate_t\": 12.0, \"te_backcap.ptfe_aft_d\": [20.5, 60.0], \"te_backcap.ptfe_bottom_d\": [152.6, 168.0], \"te_backcap.ptfe_t\": 2.0, \"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2], \"te_backcap.seam_deg\": 15.0, \"te_backcap.shoulder_z\": -40.2, \"te_backcap.socket_d\": 152.6, \"te_backcap.socket_depth\": 10.0, \"te_backcap.spacer_lower_z\": [-116.5, -88.3], \"te_backcap.spacer_mid_z\": [-72.3, -56.2], \"te_backcap.spacer_r\": [103.0, 110.0], \"te_backcap.tool_overrun\": 1.0, \"te_backcap.upper_wall_r\": [103.0, 118.0], \"te_backcap.wall_min\": 1.2, \"te_fast.flange_bolt_l\": 40.0, \"te_fast.m6_nut\": [10.0, 5.2], \"te_flange.bolt_cbore\": [11.0, 6.0], \"te_flange.t\": 12.0, \"te_flange.z_mount\": 0.0, \"te_psru.spider_in_z\": [-26.2, -14.2], \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_rod.af\": 16.0, \"te_rod.clear_bore_d\": 20.5}",
+     "params_sha": "621cddf4492a445eb2991e38d2c1f96540b4cf1db702df5d7f357ef2262f562e",
      "teeth": {},
      "hole_d": [
       4.0
      ],
      "com": [
-      3.6607069392537578e-06,
-      -1.1194195229727988e-05,
-      -122.37764404709246
+      1.29413853581645e-06,
+      0.0001373553699767824,
+      -122.3772023106894
      ],
      "bbox": [
-      -109.99999999999999,
-      -110.00060621678585,
+      -110.0,
+      -110.00060621678587,
       -128.5,
-      109.99999999999999,
-      110.00060621678597,
+      110.0,
+      110.0005682617784,
       -116.49999999999996
      ]
     }
    },
-   "mtime": 1796896691.9725735
+   "mtime": 1796948990.347377
   },
   "te_bushing": {
    "exists": true,
@@ -1075,11 +1075,12 @@
       "blank and bore",
       "race groove",
       "bolt hole",
-      "teeth"
+      "teeth",
+      "bed chamfer"
      ],
      "n_boolean": 1,
-     "params_slice": "{\"te_backcap.bolt_n\": 12, \"te_backcap.bolt_pcd\": 221.0, \"te_backcap.bolt_theta0\": 0.0, \"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.backlash\": 0.3, \"te_bevel.blank_drill\": 22.5, \"te_bevel.cone_distance\": 170.317351, \"te_bevel.delta_g\": 80.537678, \"te_bevel.delta_p\": 9.462322, \"te_bevel.face\": 30.0, \"te_bevel.face_apex_z_drill\": -32.0, \"te_bevel.h\": 7.708, \"te_bevel.heel_pitch_z_drill\": -4.0, \"te_bevel.m\": 3.5, \"te_bevel.od\": 336.636133, \"te_bevel.pitch_d\": 336.0, \"te_bevel.seam_theta\": 16.875, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_bevel.zv_g\": 583.945203, \"te_bevel.zv_p\": 16.2207, \"te_flange.bolt_cbore\": [11.0, 6.0], \"te_flange.bolt_hole_d\": 6.6, \"te_flange.pilot_skirt\": [236.0, 248.0, 4.0], \"te_flange.z_mount\": 0.0, \"te_flange.z_top\": 12.0, \"te_pinion.azimuths_drill\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_psi\": 90.0, \"te_pinion.z\": 16, \"te_race.apex_r\": 151.0, \"te_race.groove_angle\": 90.0, \"te_race.lower_apex_z\": 4.5, \"te_rod.clear_bore_d\": 20.5}",
-     "params_sha": "1021556fed8cc6bbb2e4ddf954693eae42207603ded687f6a845164dd1906da3",
+     "params_slice": "{\"te_backcap.bolt_n\": 12, \"te_backcap.bolt_pcd\": 221.0, \"te_backcap.bolt_theta0\": 0.0, \"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.backlash\": 0.3, \"te_bevel.bed_chamfer\": 0.5, \"te_bevel.blank_drill\": 22.5, \"te_bevel.cone_distance\": 170.317351, \"te_bevel.delta_g\": 80.537678, \"te_bevel.delta_p\": 9.462322, \"te_bevel.face\": 30.0, \"te_bevel.face_apex_z_drill\": -32.0, \"te_bevel.h\": 7.708, \"te_bevel.heel_pitch_z_drill\": -4.0, \"te_bevel.m\": 3.5, \"te_bevel.od\": 336.636133, \"te_bevel.pitch_d\": 336.0, \"te_bevel.seam_theta\": 16.875, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_bevel.zv_g\": 583.945203, \"te_bevel.zv_p\": 16.2207, \"te_flange.bolt_cbore\": [11.0, 6.0], \"te_flange.bolt_hole_d\": 6.6, \"te_flange.pilot_skirt\": [236.0, 248.0, 4.0], \"te_flange.z_mount\": 0.0, \"te_flange.z_top\": 12.0, \"te_pinion.azimuths_drill\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_psi\": 90.0, \"te_pinion.z\": 16, \"te_race.apex_r\": 151.0, \"te_race.groove_angle\": 90.0, \"te_race.lower_apex_z\": 4.5, \"te_rod.clear_bore_d\": 20.5}",
+     "params_sha": "544ef46dc84d7d8d188d0d4727bef4ee3c642dbda187456f81ccdca7f25a7a31",
      "teeth": {
       "heel": 96
      },
@@ -1089,9 +1090,9 @@
       20.5
      ],
      "com": [
-      1.4920372842060632e-11,
-      -5.533720008819079e-11,
-      4.524815915458927
+      1.4988590418822212e-11,
+      -5.5671753000969136e-11,
+      4.524763087400807
      ],
      "bbox": [
       -169.3416888104372,
@@ -1103,7 +1104,7 @@
      ]
     }
    },
-   "mtime": 1796897508.4743798
+   "mtime": 1796949626.223202
   },
   "te_fastener_heads": {
    "exists": true,
@@ -2926,17 +2927,17 @@
       "dowel hole"
      ],
      "n_boolean": 0,
-     "params_slice": "{\"te_bevel.iris_flange_disc_r\": 126.0, \"te_bevel.iris_flange_disc_z\": [23.91, 31.91], \"te_bevel.iris_flange_dowel_d\": 4.0, \"te_bevel.iris_flange_dowel_depth_flange\": 8.0, \"te_bevel.iris_flange_dowel_r\": 120.0, \"te_bevel.iris_flange_dowel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_bevel.iris_flange_hex_af\": 16.0, \"te_bevel.iris_flange_hub_r\": 15.0, \"te_bevel.iris_flange_hub_z\": [15.91, 23.91], \"te_rod.cross_pin_d\": 3.0, \"te_rod.cross_pin_z\": 19.91}",
-     "params_sha": "46206d2b300c308577817ae0945ad6fe2455af911713405bfcb76120f0110c1a",
+     "params_slice": "{\"te_bevel.iris_flange_bore_r\": 7.0, \"te_bevel.iris_flange_disc_r\": 126.0, \"te_bevel.iris_flange_disc_z\": [23.91, 31.91], \"te_bevel.iris_flange_dowel_d\": 4.0, \"te_bevel.iris_flange_dowel_depth_flange\": 8.0, \"te_bevel.iris_flange_dowel_r\": 120.0, \"te_bevel.iris_flange_dowel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_bevel.iris_flange_edge_chamfer\": 0.5, \"te_bevel.iris_flange_hex_af\": 16.0, \"te_bevel.iris_flange_hex_lead_in\": 0.5, \"te_bevel.iris_flange_hub_r\": 15.0, \"te_bevel.iris_flange_hub_z\": [15.91, 23.91], \"te_rod.cross_pin_d\": 3.0, \"te_rod.cross_pin_z\": 19.91}",
+     "params_sha": "8eb05ab3692daad1d43014ba381edc6fd709130334f2aa048f76332982b387d4",
      "teeth": {},
      "hole_d": [
       3.0,
       4.0
      ],
      "com": [
-      5.432560850874415e-07,
-      -2.546232086831909e-06,
-      27.834429878431
+      7.417843723954221e-07,
+      -2.5481978317840203e-06,
+      27.834508200095748
      ],
      "bbox": [
       -126.0,
@@ -2948,7 +2949,7 @@
      ]
     }
    },
-   "mtime": 1796898268.9654193
+   "mtime": 1796948917.0977006
   },
   "te_jaw_coupling": {
    "exists": true,
@@ -3265,11 +3266,13 @@
       "blank and bore",
       "torque feature D bore flat",
       "cross pin hole",
-      "teeth"
+      "teeth",
+      "bore lead-in chamfer",
+      "D flat lead-in"
      ],
      "n_boolean": 1,
-     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.backlash\": 0.3, \"te_bevel.face\": 30.0, \"te_bevel.h\": 7.708, \"te_bevel.m\": 3.5, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_pinion.azimuths_drill\": [90.0, 210.0, 330.0], \"te_pinion.bore_across_flat\": 11.0, \"te_pinion.bore_d\": 12.0, \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.hub_d\": 30.0, \"te_pinion.section\": [39.61, 65.99], \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83], \"te_pinion.z\": 16}",
-     "params_sha": "0c3840fcb2537bc38dfaad5896a0dde959b0e41edc4a313b49f1669548fc3349",
+     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.backlash\": 0.3, \"te_bevel.face\": 30.0, \"te_bevel.h\": 7.708, \"te_bevel.m\": 3.5, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_pinion.azimuths_drill\": [90.0, 210.0, 330.0], \"te_pinion.bore_across_flat\": 11.0, \"te_pinion.bore_d\": 12.0, \"te_pinion.bore_lead_in\": 0.5, \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.hub_d\": 30.0, \"te_pinion.section\": [39.61, 65.99], \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83], \"te_pinion.z\": 16}",
+     "params_sha": "961c06d73727ac367549f0e49700f8683156a49d7d247a1d874c840673fd05aa",
      "teeth": {
       "heel": 16
      },
@@ -3278,17 +3281,17 @@
       12.0
      ],
      "com": [
-      0.00030154111423841317,
-      156.27489068672514,
-      -31.989996848909815
+      0.00030537565580488277,
+      156.27307539746215,
+      -31.990133144029418
      ],
      "bbox": [
-      -33.460072174024724,
+      -33.46007217402473,
       136.77827849408462,
-      -65.46007217402469,
-      33.460072174024724,
+      -65.4600721740247,
+      33.46007217402473,
       177.33,
-      1.4600721740247593
+      1.4600721740247664
      ]
     },
     "te_pinion_drill_210": {
@@ -3297,11 +3300,13 @@
       "blank and bore",
       "torque feature D bore flat",
       "cross pin hole",
-      "teeth"
+      "teeth",
+      "bore lead-in chamfer",
+      "D flat lead-in"
      ],
      "n_boolean": 1,
-     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.backlash\": 0.3, \"te_bevel.face\": 30.0, \"te_bevel.h\": 7.708, \"te_bevel.m\": 3.5, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_pinion.azimuths_drill\": [90.0, 210.0, 330.0], \"te_pinion.bore_across_flat\": 11.0, \"te_pinion.bore_d\": 12.0, \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.hub_d\": 30.0, \"te_pinion.section\": [39.61, 65.99], \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83], \"te_pinion.z\": 16}",
-     "params_sha": "0c3840fcb2537bc38dfaad5896a0dde959b0e41edc4a313b49f1669548fc3349",
+     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.backlash\": 0.3, \"te_bevel.face\": 30.0, \"te_bevel.h\": 7.708, \"te_bevel.m\": 3.5, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_pinion.azimuths_drill\": [90.0, 210.0, 330.0], \"te_pinion.bore_across_flat\": 11.0, \"te_pinion.bore_d\": 12.0, \"te_pinion.bore_lead_in\": 0.5, \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.hub_d\": 30.0, \"te_pinion.section\": [39.61, 65.99], \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83], \"te_pinion.z\": 16}",
+     "params_sha": "961c06d73727ac367549f0e49700f8683156a49d7d247a1d874c840673fd05aa",
      "teeth": {
       "heel": 16
      },
@@ -3310,17 +3315,17 @@
       12.0
      ],
      "com": [
-      -135.33817607889733,
-      -78.1371842010973,
-      -31.98999684890988
+      -135.33660590955114,
+      -78.13627323565548,
+      -31.990133144029482
      ],
      "bbox": [
       -162.39124414214137,
       -113.07481019628112,
       -65.46007217402476,
-      -104.84839528175588,
+      -104.84839528175587,
       -44.824469225981595,
-      1.4600721740246883
+      1.4600721740246954
      ]
     },
     "te_pinion_drill_330": {
@@ -3329,11 +3334,13 @@
       "blank and bore",
       "torque feature D bore flat",
       "cross pin hole",
-      "teeth"
+      "teeth",
+      "bore lead-in chamfer",
+      "D flat lead-in"
      ],
      "n_boolean": 1,
-     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.backlash\": 0.3, \"te_bevel.face\": 30.0, \"te_bevel.h\": 7.708, \"te_bevel.m\": 3.5, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_pinion.azimuths_drill\": [90.0, 210.0, 330.0], \"te_pinion.bore_across_flat\": 11.0, \"te_pinion.bore_d\": 12.0, \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.hub_d\": 30.0, \"te_pinion.section\": [39.61, 65.99], \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83], \"te_pinion.z\": 16}",
-     "params_sha": "0c3840fcb2537bc38dfaad5896a0dde959b0e41edc4a313b49f1669548fc3349",
+     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.backlash\": 0.3, \"te_bevel.face\": 30.0, \"te_bevel.h\": 7.708, \"te_bevel.m\": 3.5, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_pinion.azimuths_drill\": [90.0, 210.0, 330.0], \"te_pinion.bore_across_flat\": 11.0, \"te_pinion.bore_d\": 12.0, \"te_pinion.bore_lead_in\": 0.5, \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.hub_d\": 30.0, \"te_pinion.section\": [39.61, 65.99], \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83], \"te_pinion.z\": 16}",
+     "params_sha": "961c06d73727ac367549f0e49700f8683156a49d7d247a1d874c840673fd05aa",
      "teeth": {
       "heel": 16
      },
@@ -3342,21 +3349,21 @@
       12.0
      ],
      "com": [
-      135.33787453778282,
-      -78.13770648562776,
-      -31.98999684890983
+      135.3363005338953,
+      -78.13680216180681,
+      -31.990133144029436
      ],
      "bbox": [
       104.84839528175587,
-      -113.07481019628112,
+      -113.07481019628113,
       -65.4600721740247,
       162.3912441421414,
-      -44.824469225981595,
-      1.460072174024745
+      -44.82446922598158,
+      1.4600721740247522
      ]
     }
    },
-   "mtime": 1796899319.038566
+   "mtime": 1796949318.4531212
   },
   "te_pinion_iris": {
    "exists": true,
@@ -3367,11 +3374,13 @@
       "blank and bore",
       "torque feature D bore flat",
       "cross pin hole",
-      "teeth"
+      "teeth",
+      "bore lead-in chamfer",
+      "D flat lead-in"
      ],
      "n_boolean": 1,
-     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_iris\": 59.91, \"te_bevel.backlash\": 0.3, \"te_bevel.face\": 30.0, \"te_bevel.h\": 7.708, \"te_bevel.m\": 3.5, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_pinion.azimuths_iris\": [90.0, 210.0, 330.0], \"te_pinion.bore_across_flat\": 11.0, \"te_pinion.bore_d\": 12.0, \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.hub_d\": 30.0, \"te_pinion.section\": [39.61, 65.99], \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83], \"te_pinion.z\": 16}",
-     "params_sha": "55dcf77174ebffa6ba8d859a2b709b18f39111c3888a1328adb5a0901597c6ed",
+     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_iris\": 59.91, \"te_bevel.backlash\": 0.3, \"te_bevel.face\": 30.0, \"te_bevel.h\": 7.708, \"te_bevel.m\": 3.5, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_pinion.azimuths_iris\": [90.0, 210.0, 330.0], \"te_pinion.bore_across_flat\": 11.0, \"te_pinion.bore_d\": 12.0, \"te_pinion.bore_lead_in\": 0.5, \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.hub_d\": 30.0, \"te_pinion.section\": [39.61, 65.99], \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83], \"te_pinion.z\": 16}",
+     "params_sha": "fd5ea00f4464e80ccec00ce0d9ecb546040df1ed163aa1b4c76945d01e50080d",
      "teeth": {
       "heel": 16
      },
@@ -3380,15 +3389,15 @@
       12.0
      ],
      "com": [
-      0.00030160306994946924,
-      156.2748850412973,
-      59.91999909439548
+      0.0003054374370582279,
+      156.2730613964323,
+      59.91986095538438
      ],
      "bbox": [
-      -33.460072174024724,
+      -33.46007217402473,
       136.77827849408462,
-      26.44992782597531,
-      33.460072174024724,
+      26.4499278259753,
+      33.46007217402473,
       177.33,
       93.37007217402476
      ]
@@ -3399,11 +3408,13 @@
       "blank and bore",
       "torque feature D bore flat",
       "cross pin hole",
-      "teeth"
+      "teeth",
+      "bore lead-in chamfer",
+      "D flat lead-in"
      ],
      "n_boolean": 1,
-     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_iris\": 59.91, \"te_bevel.backlash\": 0.3, \"te_bevel.face\": 30.0, \"te_bevel.h\": 7.708, \"te_bevel.m\": 3.5, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_pinion.azimuths_iris\": [90.0, 210.0, 330.0], \"te_pinion.bore_across_flat\": 11.0, \"te_pinion.bore_d\": 12.0, \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.hub_d\": 30.0, \"te_pinion.section\": [39.61, 65.99], \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83], \"te_pinion.z\": 16}",
-     "params_sha": "55dcf77174ebffa6ba8d859a2b709b18f39111c3888a1328adb5a0901597c6ed",
+     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_iris\": 59.91, \"te_bevel.backlash\": 0.3, \"te_bevel.face\": 30.0, \"te_bevel.h\": 7.708, \"te_bevel.m\": 3.5, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_pinion.azimuths_iris\": [90.0, 210.0, 330.0], \"te_pinion.bore_across_flat\": 11.0, \"te_pinion.bore_d\": 12.0, \"te_pinion.bore_lead_in\": 0.5, \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.hub_d\": 30.0, \"te_pinion.section\": [39.61, 65.99], \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83], \"te_pinion.z\": 16}",
+     "params_sha": "fd5ea00f4464e80ccec00ce0d9ecb546040df1ed163aa1b4c76945d01e50080d",
      "teeth": {
       "heel": 16
      },
@@ -3412,16 +3423,16 @@
       12.0
      ],
      "com": [
-      -135.33817122079122,
-      -78.1371813247282,
-      59.91999909439548
+      -135.33659381519416,
+      -78.1362661816364,
+      59.91986095538437
      ],
      "bbox": [
       -162.3912441421414,
-      -113.0748101962811,
-      26.44992782597531,
+      -113.07481019628112,
+      26.4499278259753,
       -104.8483952817559,
-      -44.82446922598158,
+      -44.824469225981574,
       93.37007217402476
      ]
     },
@@ -3431,11 +3442,13 @@
       "blank and bore",
       "torque feature D bore flat",
       "cross pin hole",
-      "teeth"
+      "teeth",
+      "bore lead-in chamfer",
+      "D flat lead-in"
      ],
      "n_boolean": 1,
-     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_iris\": 59.91, \"te_bevel.backlash\": 0.3, \"te_bevel.face\": 30.0, \"te_bevel.h\": 7.708, \"te_bevel.m\": 3.5, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_pinion.azimuths_iris\": [90.0, 210.0, 330.0], \"te_pinion.bore_across_flat\": 11.0, \"te_pinion.bore_d\": 12.0, \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.hub_d\": 30.0, \"te_pinion.section\": [39.61, 65.99], \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83], \"te_pinion.z\": 16}",
-     "params_sha": "55dcf77174ebffa6ba8d859a2b709b18f39111c3888a1328adb5a0901597c6ed",
+     "params_slice": "{\"te_bevel.K\": 0.0, \"te_bevel.a_g\": 1.934722, \"te_bevel.a_p\": 5.065278, \"te_bevel.alpha\": 20.0, \"te_bevel.apex_z_iris\": 59.91, \"te_bevel.backlash\": 0.3, \"te_bevel.face\": 30.0, \"te_bevel.h\": 7.708, \"te_bevel.m\": 3.5, \"te_bevel.sigma\": 90.0, \"te_bevel.tool_ext_end\": 1.0, \"te_bevel.tool_ext_tip\": 0.5, \"te_bevel.z_gear\": 96, \"te_bevel.z_pinion\": 16, \"te_pinion.azimuths_iris\": [90.0, 210.0, 330.0], \"te_pinion.bore_across_flat\": 11.0, \"te_pinion.bore_d\": 12.0, \"te_pinion.bore_lead_in\": 0.5, \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.hub_d\": 30.0, \"te_pinion.section\": [39.61, 65.99], \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83], \"te_pinion.z\": 16}",
+     "params_sha": "fd5ea00f4464e80ccec00ce0d9ecb546040df1ed163aa1b4c76945d01e50080d",
      "teeth": {
       "heel": 16
      },
@@ -3444,21 +3457,21 @@
       12.0
      ],
      "com": [
-      135.33786961772114,
-      -78.13770371656913,
-      59.91999909439541
+      135.33628837775714,
+      -78.13679521479598,
+      59.91986095538431
      ],
      "bbox": [
       104.84839528175586,
       -113.07481019628116,
-      26.449927825975237,
+      26.44992782597523,
       162.3912441421414,
-      -44.82446922598163,
-      93.37007217402468
+      -44.82446922598162,
+      93.3700721740247
      ]
     }
    },
-   "mtime": 1796899396.5788372
+   "mtime": 1796949367.9563203
   },
   "te_planet_in": {
    "exists": true,
@@ -3468,21 +3481,22 @@
      "feature_labels": [
       "hub",
       "teeth",
-      "bore"
+      "bore",
+      "bore fit"
      ],
      "n_boolean": 1,
-     "params_slice": "{\"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_bore_in\": 16.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
-     "params_sha": "f09c6b2ef0030b8e2733f19c23751fd5972c320391569411f885cd4d8b0fb748",
+     "params_slice": "{\"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.bore_lead_in\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_bore_clear\": 0.3, \"te_psru.planet_bore_in\": 16.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
+     "params_sha": "f3fbc1dfcbf79e2b91e3fd91c57d4a839b9995739b344c158cc9ed184d2411da",
      "teeth": {
       "mid": 20
      },
      "hole_d": [
-      16.0
+      16.3
      ],
      "com": [
-      76.08452123919135,
-      24.72135953946799,
-      -43.57061895060544
+      76.08452123465877,
+      24.721359539388263,
+      -43.59014832537943
      ],
      "bbox": [
       54.73944287447501,
@@ -3498,21 +3512,22 @@
      "feature_labels": [
       "hub",
       "teeth",
-      "bore"
+      "bore",
+      "bore fit"
      ],
      "n_boolean": 1,
-     "params_slice": "{\"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_bore_in\": 16.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
-     "params_sha": "f09c6b2ef0030b8e2733f19c23751fd5972c320391569411f885cd4d8b0fb748",
+     "params_slice": "{\"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.bore_lead_in\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_bore_clear\": 0.3, \"te_psru.planet_bore_in\": 16.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
+     "params_sha": "f3fbc1dfcbf79e2b91e3fd91c57d4a839b9995739b344c158cc9ed184d2411da",
      "teeth": {
       "mid": 20
      },
      "hole_d": [
-      16.0
+      16.3
      ],
      "com": [
-      -6.442092817954733e-08,
-      79.9999999894722,
-      -43.57061895060555
+      -6.895350116146183e-08,
+      79.99999998939246,
+      -43.590148325379474
      ],
      "bbox": [
       -21.345078429137263,
@@ -3528,21 +3543,22 @@
      "feature_labels": [
       "hub",
       "teeth",
-      "bore"
+      "bore",
+      "bore fit"
      ],
      "n_boolean": 1,
-     "params_slice": "{\"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_bore_in\": 16.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
-     "params_sha": "f09c6b2ef0030b8e2733f19c23751fd5972c320391569411f885cd4d8b0fb748",
+     "params_slice": "{\"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.bore_lead_in\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_bore_clear\": 0.3, \"te_psru.planet_bore_in\": 16.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
+     "params_sha": "f3fbc1dfcbf79e2b91e3fd91c57d4a839b9995739b344c158cc9ed184d2411da",
      "teeth": {
       "mid": 20
      },
      "hole_d": [
-      16.0
+      16.3
      ],
      "com": [
-      -76.08452136803321,
-      24.721359539468,
-      -43.57061895060537
+      -76.08452137256579,
+      24.72135953938827,
+      -43.5901483253792
      ],
      "bbox": [
       -97.42959973274955,
@@ -3558,21 +3574,22 @@
      "feature_labels": [
       "hub",
       "teeth",
-      "bore"
+      "bore",
+      "bore fit"
      ],
      "n_boolean": 1,
-     "params_slice": "{\"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_bore_in\": 16.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
-     "params_sha": "f09c6b2ef0030b8e2733f19c23751fd5972c320391569411f885cd4d8b0fb748",
+     "params_slice": "{\"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.bore_lead_in\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_bore_clear\": 0.3, \"te_psru.planet_bore_in\": 16.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
+     "params_sha": "f3fbc1dfcbf79e2b91e3fd91c57d4a839b9995739b344c158cc9ed184d2411da",
      "teeth": {
       "mid": 20
      },
      "hole_d": [
-      16.0
+      16.3
      ],
      "com": [
-      -47.02282024781879,
-      -64.72135956052358,
-      -43.57061895060561
+      -47.022820252351366,
+      -64.72135956060332,
+      -43.59014832537923
      ],
      "bbox": [
       -68.36789861253513,
@@ -3588,21 +3605,22 @@
      "feature_labels": [
       "hub",
       "teeth",
-      "bore"
+      "bore",
+      "bore fit"
      ],
      "n_boolean": 1,
-     "params_slice": "{\"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_bore_in\": 16.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
-     "params_sha": "f09c6b2ef0030b8e2733f19c23751fd5972c320391569411f885cd4d8b0fb748",
+     "params_slice": "{\"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.bore_lead_in\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_bore_clear\": 0.3, \"te_psru.planet_bore_in\": 16.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
+     "params_sha": "f3fbc1dfcbf79e2b91e3fd91c57d4a839b9995739b344c158cc9ed184d2411da",
      "teeth": {
       "mid": 20
      },
      "hole_d": [
-      16.0
+      16.3
      ],
      "com": [
-      47.0228201189769,
-      -64.72135956052361,
-      -43.57061895060544
+      47.02282011444433,
+      -64.72135956060335,
+      -43.59014832537923
      ],
      "bbox": [
       25.677741754260566,
@@ -3614,7 +3632,7 @@
      ]
     }
    },
-   "mtime": 1796907908.4998546
+   "mtime": 1796950222.6123834
   },
   "te_planet_out": {
    "exists": true,
@@ -3624,26 +3642,27 @@
      "feature_labels": [
       "hub",
       "teeth",
-      "bore"
+      "bore",
+      "bore fit"
      ],
      "n_boolean": 1,
-     "params_slice": "{\"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_bore_out\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
-     "params_sha": "b1f3ce1fe44178137699987843ea6dbe119d29e78ce4de19d7a3c8174b41c2db",
+     "params_slice": "{\"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.bore_lead_in\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_bore_clear\": 0.3, \"te_psru.planet_bore_out\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
+     "params_sha": "093a286827217c3c8de9bf317556de89b7f1989a60e7238b336354562692afce",
      "teeth": {
       "mid": 40
      },
      "hole_d": [
-      20.0
+      20.3
      ],
      "com": [
-      51.96152393615355,
-      29.999999981451573,
-      -84.66312783547313
+      51.96152392153649,
+      29.999999981360126,
+      -84.65710519528416
      ],
      "bbox": [
       10.798415447860336,
       -11.163108779205988,
-      -101.30000000000003,
+      -101.30000000000001,
       93.1246330062723,
       71.163108779206,
       -71.299999999997
@@ -3654,26 +3673,27 @@
      "feature_labels": [
       "hub",
       "teeth",
-      "bore"
+      "bore",
+      "bore fit"
      ],
      "n_boolean": 1,
-     "params_slice": "{\"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_bore_out\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
-     "params_sha": "b1f3ce1fe44178137699987843ea6dbe119d29e78ce4de19d7a3c8174b41c2db",
+     "params_slice": "{\"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.bore_lead_in\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_bore_clear\": 0.3, \"te_psru.planet_bore_out\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
+     "params_sha": "093a286827217c3c8de9bf317556de89b7f1989a60e7238b336354562692afce",
      "teeth": {
       "mid": 40
      },
      "hole_d": [
-      20.0
+      20.3
      ],
      "com": [
-      -51.96152451797909,
-      29.999999981451573,
-      -84.66312783547313
+      -51.96152453259615,
+      29.999999981360126,
+      -84.65710519528396
      ],
      "bbox": [
       -93.1246330062723,
       -11.163108779205988,
-      -101.30000000000003,
+      -101.30000000000001,
       -10.798415447860336,
       71.163108779206,
       -71.299999999997
@@ -3684,33 +3704,34 @@
      "feature_labels": [
       "hub",
       "teeth",
-      "bore"
+      "bore",
+      "bore fit"
      ],
      "n_boolean": 1,
-     "params_slice": "{\"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_bore_out\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
-     "params_sha": "b1f3ce1fe44178137699987843ea6dbe119d29e78ce4de19d7a3c8174b41c2db",
+     "params_slice": "{\"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.bore_lead_in\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_bore_clear\": 0.3, \"te_psru.planet_bore_out\": 20.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
+     "params_sha": "093a286827217c3c8de9bf317556de89b7f1989a60e7238b336354562692afce",
      "teeth": {
       "mid": 40
      },
      "hole_d": [
-      20.0
+      20.3
      ],
      "com": [
-      -2.909127881869327e-07,
-      -60.00000001854842,
-      -84.66312783547313
+      -3.055298422526759e-07,
+      -60.000000018639874,
+      -84.65710519528423
      ],
      "bbox": [
       -41.163108779206,
       -101.16310877920598,
-      -101.30000000000003,
+      -101.30000000000001,
       41.16310877920597,
       -18.836891220793994,
       -71.299999999997
      ]
     }
    },
-   "mtime": 1796905561.4050777
+   "mtime": 1796950148.7168646
   },
   "te_planet_pin_in": {
    "exists": true,
@@ -5940,9 +5961,10 @@
       "disc",
       "teeth",
       "ring pin hole",
-      "ring pin hole pattern"
+      "ring pin hole pattern",
+      "ring pin hole roof"
      ],
-     "n_boolean": 1,
+     "n_boolean": 2,
      "params_slice": "{\"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2], \"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
      "params_sha": "7a54bb009c705675cbdef6a5b3c309c94f3f6eed9c5c349bd79cd7681f679bfb",
      "teeth": {
@@ -5952,21 +5974,21 @@
       4.0
      ],
      "com": [
-      2.0680664681682938e-08,
-      -2.321220714841301e-05,
-      -48.19983938579226
+      -1.5081452410112421e-06,
+      0.0012092499173367258,
+      -48.20036406909384
      ],
      "bbox": [
       -110.0,
       -110.0,
       -57.2000000000018,
       110.0,
-      110.0006062167859,
+      110.00052850647405,
       -39.19999999999909
      ]
     }
    },
-   "mtime": 1796911045.0295517
+   "mtime": 1796950751.3164628
   },
   "te_ring_out": {
    "exists": true,
@@ -5977,9 +5999,10 @@
       "disc",
       "teeth",
       "ring pin hole",
-      "ring pin hole pattern"
+      "ring pin hole pattern",
+      "ring pin hole roof"
      ],
-     "n_boolean": 1,
+     "n_boolean": 2,
      "params_slice": "{\"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2], \"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
      "params_sha": "7a54bb009c705675cbdef6a5b3c309c94f3f6eed9c5c349bd79cd7681f679bfb",
      "teeth": {
@@ -5989,21 +6012,21 @@
       4.0
      ],
      "com": [
-      1.1596570258286144e-08,
-      -2.318411969942144e-05,
-      -80.29983938910544
+      -1.5173080160020339e-06,
+      0.0012092780079309134,
+      -80.3003640724118
      ],
      "bbox": [
       -110.0,
       -110.0,
       -89.30000000000157,
       110.0,
-      110.0006062167859,
+      110.00052850647401,
       -71.299999999997
      ]
     }
    },
-   "mtime": 1796909486.4224231
+   "mtime": 1796950715.935832
   },
   "te_ring_spacer_lower": {
    "exists": true,
@@ -6014,26 +6037,26 @@
       "spacer ring"
      ],
      "n_boolean": 0,
-     "params_slice": "{\"te_backcap.aft_t\": 12.0, \"te_backcap.bolt_hole_d\": 6.6, \"te_backcap.bolt_hole_z_bottom\": -34.4, \"te_backcap.bolt_n\": 12, \"te_backcap.bolt_pcd\": 221.0, \"te_backcap.bolt_theta0\": 0.0, \"te_backcap.dowel_barrel_d\": 4.0, \"te_backcap.dowel_barrel_hole_depth\": 45.0, \"te_backcap.dowel_barrel_l\": 45.0, \"te_backcap.dowel_barrel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_backcap.dowel_barrel_z\": -123.5, \"te_backcap.dowel_ring_pin_d\": 4.0, \"te_backcap.dowel_ring_pin_hole_depth\": 12.0, \"te_backcap.dowel_ring_pin_l\": 12.0, \"te_backcap.length\": 128.5, \"te_backcap.lower_wall_r\": [110.0, 118.0], \"te_backcap.nut_pocket\": [10.2, 5.4], \"te_backcap.nut_pocket_r_in\": 104.611027, \"te_backcap.nut_z\": -25.0, \"te_backcap.od\": 236.0, \"te_backcap.plate_bore_d\": 141.0, \"te_backcap.plate_floor_t\": 2.0, \"te_backcap.plate_t\": 12.0, \"te_backcap.ptfe_aft_d\": [20.5, 60.0], \"te_backcap.ptfe_bottom_d\": [152.6, 168.0], \"te_backcap.ptfe_t\": 2.0, \"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2], \"te_backcap.shoulder_z\": -40.2, \"te_backcap.socket_d\": 152.6, \"te_backcap.socket_depth\": 10.0, \"te_backcap.spacer_lower_z\": [-116.5, -88.3], \"te_backcap.spacer_mid_z\": [-72.3, -56.2], \"te_backcap.spacer_r\": [103.0, 110.0], \"te_backcap.upper_wall_r\": [103.0, 118.0], \"te_backcap.wall_min\": 1.2, \"te_fast.flange_bolt_l\": 40.0, \"te_fast.m6_nut\": [10.0, 5.2], \"te_flange.bolt_cbore\": [11.0, 6.0], \"te_flange.t\": 12.0, \"te_flange.z_mount\": 0.0, \"te_psru.spider_in_z\": [-26.2, -14.2], \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_rod.af\": 16.0, \"te_rod.clear_bore_d\": 20.5}",
-     "params_sha": "5c5c00ee3b9fa2f0c6e85a46a565d8d65e4997445ae686028928001962917b9f",
+     "params_slice": "{\"te_backcap.aft_t\": 12.0, \"te_backcap.bed_chamfer\": 0.5, \"te_backcap.bolt_hole_d\": 6.6, \"te_backcap.bolt_hole_z_bottom\": -34.6, \"te_backcap.bolt_n\": 12, \"te_backcap.bolt_pcd\": 221.0, \"te_backcap.bolt_theta0\": 0.0, \"te_backcap.dowel_barrel_d\": 4.0, \"te_backcap.dowel_barrel_hole_depth\": 45.0, \"te_backcap.dowel_barrel_l\": 45.0, \"te_backcap.dowel_barrel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_backcap.dowel_barrel_z\": -123.5, \"te_backcap.dowel_ring_pin_d\": 4.0, \"te_backcap.dowel_ring_pin_hole_depth\": 12.0, \"te_backcap.dowel_ring_pin_l\": 12.0, \"te_backcap.length\": 128.5, \"te_backcap.lower_wall_r\": [110.0, 118.0], \"te_backcap.nut_pocket\": [10.4, 5.6], \"te_backcap.nut_pocket_r_in\": 104.495557, \"te_backcap.nut_z\": -25.0, \"te_backcap.od\": 236.0, \"te_backcap.plate_bore_d\": 141.0, \"te_backcap.plate_floor_t\": 2.0, \"te_backcap.plate_t\": 12.0, \"te_backcap.ptfe_aft_d\": [20.5, 60.0], \"te_backcap.ptfe_bottom_d\": [152.6, 168.0], \"te_backcap.ptfe_t\": 2.0, \"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2], \"te_backcap.seam_deg\": 15.0, \"te_backcap.shoulder_z\": -40.2, \"te_backcap.socket_d\": 152.6, \"te_backcap.socket_depth\": 10.0, \"te_backcap.spacer_lower_z\": [-116.5, -88.3], \"te_backcap.spacer_mid_z\": [-72.3, -56.2], \"te_backcap.spacer_r\": [103.0, 110.0], \"te_backcap.upper_wall_r\": [103.0, 118.0], \"te_backcap.wall_min\": 1.2, \"te_fast.flange_bolt_l\": 40.0, \"te_fast.m6_nut\": [10.0, 5.2], \"te_flange.bolt_cbore\": [11.0, 6.0], \"te_flange.t\": 12.0, \"te_flange.z_mount\": 0.0, \"te_psru.spider_in_z\": [-26.2, -14.2], \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_rod.af\": 16.0, \"te_rod.clear_bore_d\": 20.5}",
+     "params_sha": "41cac0ebe13d32195df2b0ebd7fa7bb1bcc11a995396d89cab6a877bbdab4d14",
      "teeth": {},
      "hole_d": [],
      "com": [
-      4.935390782243661e-14,
-      -6.698030347330682e-14,
-      -102.39999999999989
+      9.177348520266429e-14,
+      -5.2946241463075556e-14,
+      -102.38233155803537
      ],
      "bbox": [
-      -109.99999999999999,
       -110.0,
+      -110.00000000000001,
       -116.5,
-      109.99999999999999,
-      109.99999999999997,
+      110.0,
+      110.0,
       -88.29999999999997
      ]
     }
    },
-   "mtime": 1796896692.9769022
+   "mtime": 1796948992.5262177
   },
   "te_ring_spacer_mid": {
    "exists": true,
@@ -6044,26 +6067,26 @@
       "spacer ring"
      ],
      "n_boolean": 0,
-     "params_slice": "{\"te_backcap.aft_t\": 12.0, \"te_backcap.bolt_hole_d\": 6.6, \"te_backcap.bolt_hole_z_bottom\": -34.4, \"te_backcap.bolt_n\": 12, \"te_backcap.bolt_pcd\": 221.0, \"te_backcap.bolt_theta0\": 0.0, \"te_backcap.dowel_barrel_d\": 4.0, \"te_backcap.dowel_barrel_hole_depth\": 45.0, \"te_backcap.dowel_barrel_l\": 45.0, \"te_backcap.dowel_barrel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_backcap.dowel_barrel_z\": -123.5, \"te_backcap.dowel_ring_pin_d\": 4.0, \"te_backcap.dowel_ring_pin_hole_depth\": 12.0, \"te_backcap.dowel_ring_pin_l\": 12.0, \"te_backcap.length\": 128.5, \"te_backcap.lower_wall_r\": [110.0, 118.0], \"te_backcap.nut_pocket\": [10.2, 5.4], \"te_backcap.nut_pocket_r_in\": 104.611027, \"te_backcap.nut_z\": -25.0, \"te_backcap.od\": 236.0, \"te_backcap.plate_bore_d\": 141.0, \"te_backcap.plate_floor_t\": 2.0, \"te_backcap.plate_t\": 12.0, \"te_backcap.ptfe_aft_d\": [20.5, 60.0], \"te_backcap.ptfe_bottom_d\": [152.6, 168.0], \"te_backcap.ptfe_t\": 2.0, \"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2], \"te_backcap.shoulder_z\": -40.2, \"te_backcap.socket_d\": 152.6, \"te_backcap.socket_depth\": 10.0, \"te_backcap.spacer_lower_z\": [-116.5, -88.3], \"te_backcap.spacer_mid_z\": [-72.3, -56.2], \"te_backcap.spacer_r\": [103.0, 110.0], \"te_backcap.upper_wall_r\": [103.0, 118.0], \"te_backcap.wall_min\": 1.2, \"te_fast.flange_bolt_l\": 40.0, \"te_fast.m6_nut\": [10.0, 5.2], \"te_flange.bolt_cbore\": [11.0, 6.0], \"te_flange.t\": 12.0, \"te_flange.z_mount\": 0.0, \"te_psru.spider_in_z\": [-26.2, -14.2], \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_rod.af\": 16.0, \"te_rod.clear_bore_d\": 20.5}",
-     "params_sha": "5c5c00ee3b9fa2f0c6e85a46a565d8d65e4997445ae686028928001962917b9f",
+     "params_slice": "{\"te_backcap.aft_t\": 12.0, \"te_backcap.bed_chamfer\": 0.5, \"te_backcap.bolt_hole_d\": 6.6, \"te_backcap.bolt_hole_z_bottom\": -34.6, \"te_backcap.bolt_n\": 12, \"te_backcap.bolt_pcd\": 221.0, \"te_backcap.bolt_theta0\": 0.0, \"te_backcap.dowel_barrel_d\": 4.0, \"te_backcap.dowel_barrel_hole_depth\": 45.0, \"te_backcap.dowel_barrel_l\": 45.0, \"te_backcap.dowel_barrel_theta\": [30.0, 90.0, 150.0, 210.0, 270.0, 330.0], \"te_backcap.dowel_barrel_z\": -123.5, \"te_backcap.dowel_ring_pin_d\": 4.0, \"te_backcap.dowel_ring_pin_hole_depth\": 12.0, \"te_backcap.dowel_ring_pin_l\": 12.0, \"te_backcap.length\": 128.5, \"te_backcap.lower_wall_r\": [110.0, 118.0], \"te_backcap.nut_pocket\": [10.4, 5.6], \"te_backcap.nut_pocket_r_in\": 104.495557, \"te_backcap.nut_z\": -25.0, \"te_backcap.od\": 236.0, \"te_backcap.plate_bore_d\": 141.0, \"te_backcap.plate_floor_t\": 2.0, \"te_backcap.plate_t\": 12.0, \"te_backcap.ptfe_aft_d\": [20.5, 60.0], \"te_backcap.ptfe_bottom_d\": [152.6, 168.0], \"te_backcap.ptfe_t\": 2.0, \"te_backcap.ring_pin_theta\": [90.0, 210.0, 330.0], \"te_backcap.ring_pin_z\": [-80.3, -48.2], \"te_backcap.seam_deg\": 15.0, \"te_backcap.shoulder_z\": -40.2, \"te_backcap.socket_d\": 152.6, \"te_backcap.socket_depth\": 10.0, \"te_backcap.spacer_lower_z\": [-116.5, -88.3], \"te_backcap.spacer_mid_z\": [-72.3, -56.2], \"te_backcap.spacer_r\": [103.0, 110.0], \"te_backcap.upper_wall_r\": [103.0, 118.0], \"te_backcap.wall_min\": 1.2, \"te_fast.flange_bolt_l\": 40.0, \"te_fast.m6_nut\": [10.0, 5.2], \"te_flange.bolt_cbore\": [11.0, 6.0], \"te_flange.t\": 12.0, \"te_flange.z_mount\": 0.0, \"te_psru.spider_in_z\": [-26.2, -14.2], \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_rod.af\": 16.0, \"te_rod.clear_bore_d\": 20.5}",
+     "params_sha": "41cac0ebe13d32195df2b0ebd7fa7bb1bcc11a995396d89cab6a877bbdab4d14",
      "teeth": {},
      "hole_d": [],
      "com": [
-      -7.409655016465204e-14,
-      -4.322298759604702e-14,
-      -64.25000000000001
+      1.2376880396555917e-13,
+      -9.592082307330836e-14,
+      -64.23247369201118
      ],
      "bbox": [
-      -109.99999999999999,
       -110.0,
+      -110.00000000000001,
       -72.3,
-      109.99999999999999,
-      109.99999999999997,
+      110.0,
+      110.0,
       -56.19999999999997
      ]
     }
    },
-   "mtime": 1796896693.9674137
+   "mtime": 1796948993.88539
   },
   "te_rod": {
    "exists": true,
@@ -6105,11 +6128,12 @@
      "type": "PartDesign::Body",
      "feature_labels": [
       "disc and bore",
-      "pin hole"
+      "pin hole",
+      "lead-in"
      ],
-     "n_boolean": 0,
-     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.pin_in_bottom_z\": -57.4, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_in_hole_depth\": 8.8, \"te_psru.pin_in_l\": 40.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.spider_in\": [192.0, 12.0], \"te_psru.spider_in_z\": [-26.2, -14.2], \"te_rod.clear_bore_d\": 20.5, \"te_sun.bushing_upper\": [25.0, 30.0, 7.0]}",
-     "params_sha": "2a865f8adbae2c3680a0883dce0d0a840db508d44bb97f28f320fce2f152e409",
+     "n_boolean": 1,
+     "params_slice": "{\"te_psru.centre_in\": 80.0, \"te_psru.pin_hole_lead_in\": 0.5, \"te_psru.pin_in_bottom_z\": -57.4, \"te_psru.pin_in_d\": 16.0, \"te_psru.pin_in_hole_depth\": 8.8, \"te_psru.pin_in_l\": 40.0, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.spider_in\": [192.0, 12.0], \"te_psru.spider_in_z\": [-26.2, -14.2], \"te_rod.clear_bore_d\": 20.5, \"te_sun.bushing_upper\": [25.0, 30.0, 7.0]}",
+     "params_sha": "ed3ac36db8de6a0b8136abda4a7e5be71136d881c89abb80e14e820f250ced15",
      "teeth": {},
      "hole_d": [
       16.0,
@@ -6117,21 +6141,21 @@
       30.0
      ],
      "com": [
-      -6.953598543602914e-15,
-      -6.713096215786218e-15,
-      -20.13750212176287
+      -9.119373630990256e-15,
+      -1.419261814204515e-14,
+      -20.13672083522862
      ],
      "bbox": [
       -96.0,
-      -96.0,
-      -26.200000000000024,
+      -96.00000000000001,
+      -26.200000000000042,
       96.0,
       96.0,
-      -14.199999999999978
+      -14.199999999999957
      ]
     }
    },
-   "mtime": 1796897813.4868383
+   "mtime": 1796950069.3133688
   },
   "te_spider_out": {
    "exists": true,
@@ -6143,11 +6167,12 @@
       "post",
       "pin hole",
       "screw hole",
-      "nut pocket"
+      "nut pocket",
+      "pin hole lead-in"
      ],
-     "n_boolean": 0,
-     "params_slice": "{\"te_fast.carrier_screw_l\": 45.0, \"te_fast.m5_nut\": [8.0, 4.7], \"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.carrier_nut_pocket\": [8.2, 4.9], \"te_psru.carrier_nut_pocket_r\": [75.381198, 89.0], \"te_psru.carrier_nut_z\": -107.3, \"te_psru.carrier_screw_hole_d\": 5.5, \"te_psru.carrier_z\": [-71.1, -66.1], \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.pin_out_d\": 20.0, \"te_psru.pin_out_hole_depth\": 8.8, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.post_d\": 16.0, \"te_psru.post_r\": 80.0, \"te_psru.post_theta\": [90.0, 210.0, 330.0], \"te_psru.post_z\": [-114.3, -71.1], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out\": [168.0, 12.0], \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
-     "params_sha": "704850fe3b92c1d7886e72078be593f8e3b076226d8c1a3cc7fdd37926180446",
+     "n_boolean": 1,
+     "params_slice": "{\"te_fast.carrier_screw_l\": 45.0, \"te_fast.m5_nut\": [8.0, 4.7], \"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.carrier_nut_pocket\": [8.2, 4.9], \"te_psru.carrier_nut_pocket_r\": [75.381198, 89.0], \"te_psru.carrier_nut_z\": -107.3, \"te_psru.carrier_screw_hole_d\": 5.5, \"te_psru.carrier_z\": [-71.1, -66.1], \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.pin_hole_lead_in\": 0.5, \"te_psru.pin_out_d\": 20.0, \"te_psru.pin_out_hole_depth\": 8.8, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.post_d\": 16.0, \"te_psru.post_r\": 80.0, \"te_psru.post_theta\": [90.0, 210.0, 330.0], \"te_psru.post_z\": [-114.3, -71.1], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out\": [168.0, 12.0], \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
+     "params_sha": "2878c48df215009779ea2d0b65296aa7baf0102fccdd55433581cbb0494e7cdc",
      "teeth": {},
      "hole_d": [
       5.5,
@@ -6156,21 +6181,21 @@
       20.0
      ],
      "com": [
-      1.755921513713609e-15,
-      5.868196649104939e-15,
-      -107.04906525045844
+      -4.3821395600973335e-15,
+      -2.095204432327326e-14,
+      -107.04946913802338
      ],
      "bbox": [
       -84.0,
-      -84.00000000000003,
-      -114.30000000000004,
+      -84.00000000000006,
+      -114.30000000000007,
       84.00000000000001,
-      88.00000000000006,
+      88.00000000000003,
       -71.09999999999998
      ]
     }
    },
-   "mtime": 1796911064.5788026
+   "mtime": 1796950064.2387328
   },
   "te_stub_shaft": {
    "exists": true,
@@ -6183,8 +6208,8 @@
       "Cross pin hole"
      ],
      "n_boolean": 0,
-     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83]}",
-     "params_sha": "b37b2bbc654af3b6d548be83025eb6d403091d1249da007396da2dce59953123",
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.boss_snap\": 2.0, \"te_box.bulkhead\": [178.83, 188.83], \"te_box.bushing_fit\": 0.0, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.coupling_split\": 15.0, \"te_box.half_w\": 36.0, \"te_box.lead_in\": [0.5, 90.0], \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.mount_split_z\": 17.68, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_hole_d\": 3.4, \"te_box.n17_mass\": 0.39, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_shaft\": [5.0, 24.0], \"te_box.n17_sq\": 42.3, \"te_box.n17_tap_relief_depth\": 4.5, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_boss\": [7.0, 7.0], \"te_box.n23_flange_t\": 5.0, \"te_box.n23_head_relief\": [10.0, 10.0], \"te_box.n23_hole_d\": 5.5, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_mass\": 1.15, \"te_box.n23_nut_pocket\": [8.2, 4.9], \"te_box.n23_nut_seat\": [251.83, 0.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_shaft\": [8.0, 21.0], \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.print_bed_face\": \"t = -36 side wall\", \"te_box.r\": [178.83, 257.83], \"te_box.rib_t\": 10.0, \"te_box.side_wall_t\": 6.0, \"te_box.tube_wall\": 6.0, \"te_box.window\": [4.0, 15.0], \"te_box.z\": [-76.0, 84.06], \"te_fast.m5_nut\": [8.0, 4.7], \"te_fast.m6_head\": [10.0, 6.0], \"te_fast.n17_screw\": [3.0, 10.0], \"te_fast.n23_screw\": [5.0, 20.0], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "46fe29c115a4fa8dbcb6d54a50442c6f0ecee7b42fad30cf8696ee398974d59b",
      "teeth": {},
      "hole_d": [
       3.0
@@ -6211,8 +6236,8 @@
       "Cross pin hole"
      ],
      "n_boolean": 0,
-     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83]}",
-     "params_sha": "b37b2bbc654af3b6d548be83025eb6d403091d1249da007396da2dce59953123",
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.boss_snap\": 2.0, \"te_box.bulkhead\": [178.83, 188.83], \"te_box.bushing_fit\": 0.0, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.coupling_split\": 15.0, \"te_box.half_w\": 36.0, \"te_box.lead_in\": [0.5, 90.0], \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.mount_split_z\": 17.68, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_hole_d\": 3.4, \"te_box.n17_mass\": 0.39, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_shaft\": [5.0, 24.0], \"te_box.n17_sq\": 42.3, \"te_box.n17_tap_relief_depth\": 4.5, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_boss\": [7.0, 7.0], \"te_box.n23_flange_t\": 5.0, \"te_box.n23_head_relief\": [10.0, 10.0], \"te_box.n23_hole_d\": 5.5, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_mass\": 1.15, \"te_box.n23_nut_pocket\": [8.2, 4.9], \"te_box.n23_nut_seat\": [251.83, 0.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_shaft\": [8.0, 21.0], \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.print_bed_face\": \"t = -36 side wall\", \"te_box.r\": [178.83, 257.83], \"te_box.rib_t\": 10.0, \"te_box.side_wall_t\": 6.0, \"te_box.tube_wall\": 6.0, \"te_box.window\": [4.0, 15.0], \"te_box.z\": [-76.0, 84.06], \"te_fast.m5_nut\": [8.0, 4.7], \"te_fast.m6_head\": [10.0, 6.0], \"te_fast.n17_screw\": [3.0, 10.0], \"te_fast.n23_screw\": [5.0, 20.0], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "46fe29c115a4fa8dbcb6d54a50442c6f0ecee7b42fad30cf8696ee398974d59b",
      "teeth": {},
      "hole_d": [
       3.0
@@ -6239,8 +6264,8 @@
       "Cross pin hole"
      ],
      "n_boolean": 0,
-     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83]}",
-     "params_sha": "b37b2bbc654af3b6d548be83025eb6d403091d1249da007396da2dce59953123",
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.boss_snap\": 2.0, \"te_box.bulkhead\": [178.83, 188.83], \"te_box.bushing_fit\": 0.0, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.coupling_split\": 15.0, \"te_box.half_w\": 36.0, \"te_box.lead_in\": [0.5, 90.0], \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.mount_split_z\": 17.68, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_hole_d\": 3.4, \"te_box.n17_mass\": 0.39, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_shaft\": [5.0, 24.0], \"te_box.n17_sq\": 42.3, \"te_box.n17_tap_relief_depth\": 4.5, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_boss\": [7.0, 7.0], \"te_box.n23_flange_t\": 5.0, \"te_box.n23_head_relief\": [10.0, 10.0], \"te_box.n23_hole_d\": 5.5, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_mass\": 1.15, \"te_box.n23_nut_pocket\": [8.2, 4.9], \"te_box.n23_nut_seat\": [251.83, 0.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_shaft\": [8.0, 21.0], \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.print_bed_face\": \"t = -36 side wall\", \"te_box.r\": [178.83, 257.83], \"te_box.rib_t\": 10.0, \"te_box.side_wall_t\": 6.0, \"te_box.tube_wall\": 6.0, \"te_box.window\": [4.0, 15.0], \"te_box.z\": [-76.0, 84.06], \"te_fast.m5_nut\": [8.0, 4.7], \"te_fast.m6_head\": [10.0, 6.0], \"te_fast.n17_screw\": [3.0, 10.0], \"te_fast.n23_screw\": [5.0, 20.0], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "46fe29c115a4fa8dbcb6d54a50442c6f0ecee7b42fad30cf8696ee398974d59b",
      "teeth": {},
      "hole_d": [
       3.0
@@ -6267,8 +6292,8 @@
       "Cross pin hole"
      ],
      "n_boolean": 0,
-     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83]}",
-     "params_sha": "b37b2bbc654af3b6d548be83025eb6d403091d1249da007396da2dce59953123",
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.boss_snap\": 2.0, \"te_box.bulkhead\": [178.83, 188.83], \"te_box.bushing_fit\": 0.0, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.coupling_split\": 15.0, \"te_box.half_w\": 36.0, \"te_box.lead_in\": [0.5, 90.0], \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.mount_split_z\": 17.68, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_hole_d\": 3.4, \"te_box.n17_mass\": 0.39, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_shaft\": [5.0, 24.0], \"te_box.n17_sq\": 42.3, \"te_box.n17_tap_relief_depth\": 4.5, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_boss\": [7.0, 7.0], \"te_box.n23_flange_t\": 5.0, \"te_box.n23_head_relief\": [10.0, 10.0], \"te_box.n23_hole_d\": 5.5, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_mass\": 1.15, \"te_box.n23_nut_pocket\": [8.2, 4.9], \"te_box.n23_nut_seat\": [251.83, 0.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_shaft\": [8.0, 21.0], \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.print_bed_face\": \"t = -36 side wall\", \"te_box.r\": [178.83, 257.83], \"te_box.rib_t\": 10.0, \"te_box.side_wall_t\": 6.0, \"te_box.tube_wall\": 6.0, \"te_box.window\": [4.0, 15.0], \"te_box.z\": [-76.0, 84.06], \"te_fast.m5_nut\": [8.0, 4.7], \"te_fast.m6_head\": [10.0, 6.0], \"te_fast.n17_screw\": [3.0, 10.0], \"te_fast.n23_screw\": [5.0, 20.0], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "46fe29c115a4fa8dbcb6d54a50442c6f0ecee7b42fad30cf8696ee398974d59b",
      "teeth": {},
      "hole_d": [
       3.0
@@ -6295,8 +6320,8 @@
       "Cross pin hole"
      ],
      "n_boolean": 0,
-     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83]}",
-     "params_sha": "b37b2bbc654af3b6d548be83025eb6d403091d1249da007396da2dce59953123",
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.boss_snap\": 2.0, \"te_box.bulkhead\": [178.83, 188.83], \"te_box.bushing_fit\": 0.0, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.coupling_split\": 15.0, \"te_box.half_w\": 36.0, \"te_box.lead_in\": [0.5, 90.0], \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.mount_split_z\": 17.68, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_hole_d\": 3.4, \"te_box.n17_mass\": 0.39, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_shaft\": [5.0, 24.0], \"te_box.n17_sq\": 42.3, \"te_box.n17_tap_relief_depth\": 4.5, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_boss\": [7.0, 7.0], \"te_box.n23_flange_t\": 5.0, \"te_box.n23_head_relief\": [10.0, 10.0], \"te_box.n23_hole_d\": 5.5, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_mass\": 1.15, \"te_box.n23_nut_pocket\": [8.2, 4.9], \"te_box.n23_nut_seat\": [251.83, 0.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_shaft\": [8.0, 21.0], \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.print_bed_face\": \"t = -36 side wall\", \"te_box.r\": [178.83, 257.83], \"te_box.rib_t\": 10.0, \"te_box.side_wall_t\": 6.0, \"te_box.tube_wall\": 6.0, \"te_box.window\": [4.0, 15.0], \"te_box.z\": [-76.0, 84.06], \"te_fast.m5_nut\": [8.0, 4.7], \"te_fast.m6_head\": [10.0, 6.0], \"te_fast.n17_screw\": [3.0, 10.0], \"te_fast.n23_screw\": [5.0, 20.0], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "46fe29c115a4fa8dbcb6d54a50442c6f0ecee7b42fad30cf8696ee398974d59b",
      "teeth": {},
      "hole_d": [
       3.0
@@ -6323,8 +6348,8 @@
       "Cross pin hole"
      ],
      "n_boolean": 0,
-     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_sq\": 42.3, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.z\": [-76.0, 84.06], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83]}",
-     "params_sha": "b37b2bbc654af3b6d548be83025eb6d403091d1249da007396da2dce59953123",
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.boss_snap\": 2.0, \"te_box.bulkhead\": [178.83, 188.83], \"te_box.bushing_fit\": 0.0, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.coupling_split\": 15.0, \"te_box.half_w\": 36.0, \"te_box.lead_in\": [0.5, 90.0], \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.mount_split_z\": 17.68, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_hole_d\": 3.4, \"te_box.n17_mass\": 0.39, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_shaft\": [5.0, 24.0], \"te_box.n17_sq\": 42.3, \"te_box.n17_tap_relief_depth\": 4.5, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_boss\": [7.0, 7.0], \"te_box.n23_flange_t\": 5.0, \"te_box.n23_head_relief\": [10.0, 10.0], \"te_box.n23_hole_d\": 5.5, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_mass\": 1.15, \"te_box.n23_nut_pocket\": [8.2, 4.9], \"te_box.n23_nut_seat\": [251.83, 0.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_shaft\": [8.0, 21.0], \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.print_bed_face\": \"t = -36 side wall\", \"te_box.r\": [178.83, 257.83], \"te_box.rib_t\": 10.0, \"te_box.side_wall_t\": 6.0, \"te_box.tube_wall\": 6.0, \"te_box.window\": [4.0, 15.0], \"te_box.z\": [-76.0, 84.06], \"te_fast.m5_nut\": [8.0, 4.7], \"te_fast.m6_head\": [10.0, 6.0], \"te_fast.n17_screw\": [3.0, 10.0], \"te_fast.n23_screw\": [5.0, 20.0], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "46fe29c115a4fa8dbcb6d54a50442c6f0ecee7b42fad30cf8696ee398974d59b",
      "teeth": {},
      "hole_d": [
       3.0
@@ -6344,7 +6369,7 @@
      ]
     }
    },
-   "mtime": 1796899048.86359
+   "mtime": 1796949057.4822693
   },
   "te_sun_bushing_upper": {
    "exists": true,
@@ -6388,11 +6413,12 @@
       "teeth",
       "hex socket",
       "tie screw hole",
-      "tie nut pocket"
+      "tie nut pocket",
+      "journal fit"
      ],
      "n_boolean": 1,
-     "params_slice": "{\"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_rod.corner_theta0\": 30.0, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_pocket\": [8.2, 5.2, 4.7], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
-     "params_sha": "108765b8c40abc494810be242b71ef1a2d3a94a436efc748d6860674c3de8028",
+     "params_slice": "{\"te_psru.alpha_n\": 20.0, \"te_psru.backlash\": 0.3, \"te_psru.beta\": 21.5, \"te_psru.blank_ext_r\": 0.5, \"te_psru.centre_in\": 80.0, \"te_psru.centre_out\": 60.0, \"te_psru.m_t\": 2.0, \"te_psru.n_in\": 5, \"te_psru.n_out\": 3, \"te_psru.planet_theta_in\": [90.0, 162.0, 234.0, 306.0, 18.0], \"te_psru.planet_theta_out\": [30.0, 150.0, 270.0], \"te_psru.ring_in_z\": [-56.2, -40.2], \"te_psru.ring_od\": 220.0, \"te_psru.ring_out_z\": [-88.3, -72.3], \"te_psru.root_fillet\": 0.465, \"te_psru.seam_theta\": 0.0, \"te_psru.spider_out_z\": [-114.3, -102.3], \"te_psru.step_to_zF\": -100.535, \"te_psru.tool_ext\": 1.0, \"te_psru.x\": 0.0, \"te_psru.z_planet_in\": 20, \"te_psru.z_planet_out\": 40, \"te_psru.z_ring_in\": 100, \"te_psru.z_ring_out\": 100, \"te_psru.z_sun_in\": 60, \"te_psru.z_sun_out\": 20, \"te_rod.corner_theta0\": 30.0, \"te_sun.clear_d\": 19.5, \"te_sun.clear_z_top\": -19.2, \"te_sun.hub_bottom_z\": -101.3, \"te_sun.journal_clear\": 0.2, \"te_sun.journal_lead_in\": 0.5, \"te_sun.journal_top_d\": 25.0, \"te_sun.seat_angle\": 90.0, \"te_sun.seat_d\": 25.0, \"te_sun.seat_depth\": 3.0, \"te_sun.seat_nose\": 2.5, \"te_sun.seat_z\": -102.3, \"te_sun.socket_af\": 16.0, \"te_sun.socket_floor\": -51.33, \"te_sun.socket_top_z\": -27.2, \"te_sun.tie_counterbore_d\": 13.0, \"te_sun.tie_hole_d\": 5.5, \"te_sun.tie_nut\": [8.0, 5.0], \"te_sun.tie_nut_pocket\": [8.2, 5.2, 4.7], \"te_sun.tie_nut_z\": -63.95, \"te_sun.tie_ptfe\": [5.5, 12.0, 1.0], \"te_sun.tie_screw\": [5.0, 50.0], \"te_sun.tie_throat\": [6.0, -107.3], \"te_sun.waist_d\": 52.0}",
+     "params_sha": "0c0c3bb134c2cd5bdbc3ab7c4705b65d99c868932df8311743994d9808d3f6bd",
      "teeth": {
       "sun_out": 20,
       "sun_in": 60
@@ -6402,9 +6428,9 @@
       19.5
      ],
      "com": [
-      0.04910425282807184,
-      -1.985440515680682e-08,
-      -51.96448078006897
+      0.04911684953462385,
+      -1.980129417337322e-08,
+      -51.97199047223708
      ],
      "bbox": [
       -61.99995400550734,
@@ -6412,11 +6438,11 @@
       -104.8,
       61.99995400550734,
       61.99995400550734,
-      -19.199999999999992
+      -19.199999999999996
      ]
     }
    },
-   "mtime": 1796914667.2570882
+   "mtime": 1796950792.864027
   },
   "te_support_box": {
    "exists": true,
@@ -6433,18 +6459,21 @@
       "Bushing tubes",
       "Stub ribs",
       "Tube bores",
+      "Bore lead-ins",
+      "Bore roofs",
       "Pilot bore n23",
       "N23 bolt pattern",
       "N23 nut pockets",
       "Pilot bore n17",
       "N17 bolt pattern",
+      "Pilot roofs",
       "Coupling windows",
       "Bolt holes",
       "Nut pockets"
      ],
      "n_boolean": 0,
-     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.boss_snap\": 2.0, \"te_box.bulkhead\": [178.83, 188.83], \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.coupling_split\": 15.0, \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.mount_split_z\": 17.68, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_hole_d\": 3.4, \"te_box.n17_mass\": 0.39, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_shaft\": [5.0, 24.0], \"te_box.n17_sq\": 42.3, \"te_box.n17_tap_relief_depth\": 4.5, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_boss\": [7.0, 7.0], \"te_box.n23_flange_t\": 5.0, \"te_box.n23_head_relief\": [10.0, 10.0], \"te_box.n23_hole_d\": 5.5, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_mass\": 1.15, \"te_box.n23_nut_pocket\": [8.2, 4.9], \"te_box.n23_nut_seat\": [251.83, 90.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_shaft\": [8.0, 21.0], \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.rib_t\": 10.0, \"te_box.side_wall_t\": 6.0, \"te_box.tube_wall\": 6.0, \"te_box.window\": [4.0, 15.0], \"te_box.z\": [-76.0, 84.06], \"te_fast.m5_nut\": [8.0, 4.7], \"te_fast.m6_head\": [10.0, 6.0], \"te_fast.n17_screw\": [3.0, 10.0], \"te_fast.n23_screw\": [5.0, 20.0], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83]}",
-     "params_sha": "aff7db8c5b531061796ea59e8380dd413f99081bf2c349367061c7b915d92661",
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.boss_snap\": 2.0, \"te_box.bulkhead\": [178.83, 188.83], \"te_box.bushing_fit\": 0.0, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.coupling_split\": 15.0, \"te_box.half_w\": 36.0, \"te_box.lead_in\": [0.5, 90.0], \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.mount_split_z\": 17.68, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_hole_d\": 3.4, \"te_box.n17_mass\": 0.39, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_shaft\": [5.0, 24.0], \"te_box.n17_sq\": 42.3, \"te_box.n17_tap_relief_depth\": 4.5, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_boss\": [7.0, 7.0], \"te_box.n23_flange_t\": 5.0, \"te_box.n23_head_relief\": [10.0, 10.0], \"te_box.n23_hole_d\": 5.5, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_mass\": 1.15, \"te_box.n23_nut_pocket\": [8.2, 4.9], \"te_box.n23_nut_seat\": [251.83, 0.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_shaft\": [8.0, 21.0], \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.print_bed_face\": \"t = -36 side wall\", \"te_box.r\": [178.83, 257.83], \"te_box.rib_t\": 10.0, \"te_box.side_wall_t\": 6.0, \"te_box.tube_wall\": 6.0, \"te_box.window\": [4.0, 15.0], \"te_box.z\": [-76.0, 84.06], \"te_fast.m5_nut\": [8.0, 4.7], \"te_fast.m6_head\": [10.0, 6.0], \"te_fast.n17_screw\": [3.0, 10.0], \"te_fast.n23_screw\": [5.0, 20.0], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "46fe29c115a4fa8dbcb6d54a50442c6f0ecee7b42fad30cf8696ee398974d59b",
      "teeth": {},
      "hole_d": [
       3.4,
@@ -6455,9 +6484,9 @@
       38.1
      ],
      "com": [
-      -3.9322040997394356e-14,
-      212.54838742055972,
-      -5.036516166071283
+      0.009668299558719387,
+      212.54066321478777,
+      -5.0480393023284815
      ],
      "bbox": [
       -36.000000000000064,
@@ -6480,18 +6509,21 @@
       "Bushing tubes",
       "Stub ribs",
       "Tube bores",
+      "Bore lead-ins",
+      "Bore roofs",
       "Pilot bore n23",
       "N23 bolt pattern",
       "N23 nut pockets",
       "Pilot bore n17",
       "N17 bolt pattern",
+      "Pilot roofs",
       "Coupling windows",
       "Bolt holes",
       "Nut pockets"
      ],
      "n_boolean": 0,
-     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.boss_snap\": 2.0, \"te_box.bulkhead\": [178.83, 188.83], \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.coupling_split\": 15.0, \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.mount_split_z\": 17.68, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_hole_d\": 3.4, \"te_box.n17_mass\": 0.39, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_shaft\": [5.0, 24.0], \"te_box.n17_sq\": 42.3, \"te_box.n17_tap_relief_depth\": 4.5, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_boss\": [7.0, 7.0], \"te_box.n23_flange_t\": 5.0, \"te_box.n23_head_relief\": [10.0, 10.0], \"te_box.n23_hole_d\": 5.5, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_mass\": 1.15, \"te_box.n23_nut_pocket\": [8.2, 4.9], \"te_box.n23_nut_seat\": [251.83, 90.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_shaft\": [8.0, 21.0], \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.rib_t\": 10.0, \"te_box.side_wall_t\": 6.0, \"te_box.tube_wall\": 6.0, \"te_box.window\": [4.0, 15.0], \"te_box.z\": [-76.0, 84.06], \"te_fast.m5_nut\": [8.0, 4.7], \"te_fast.m6_head\": [10.0, 6.0], \"te_fast.n17_screw\": [3.0, 10.0], \"te_fast.n23_screw\": [5.0, 20.0], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83]}",
-     "params_sha": "aff7db8c5b531061796ea59e8380dd413f99081bf2c349367061c7b915d92661",
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.boss_snap\": 2.0, \"te_box.bulkhead\": [178.83, 188.83], \"te_box.bushing_fit\": 0.0, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.coupling_split\": 15.0, \"te_box.half_w\": 36.0, \"te_box.lead_in\": [0.5, 90.0], \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.mount_split_z\": 17.68, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_hole_d\": 3.4, \"te_box.n17_mass\": 0.39, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_shaft\": [5.0, 24.0], \"te_box.n17_sq\": 42.3, \"te_box.n17_tap_relief_depth\": 4.5, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_boss\": [7.0, 7.0], \"te_box.n23_flange_t\": 5.0, \"te_box.n23_head_relief\": [10.0, 10.0], \"te_box.n23_hole_d\": 5.5, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_mass\": 1.15, \"te_box.n23_nut_pocket\": [8.2, 4.9], \"te_box.n23_nut_seat\": [251.83, 0.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_shaft\": [8.0, 21.0], \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.print_bed_face\": \"t = -36 side wall\", \"te_box.r\": [178.83, 257.83], \"te_box.rib_t\": 10.0, \"te_box.side_wall_t\": 6.0, \"te_box.tube_wall\": 6.0, \"te_box.window\": [4.0, 15.0], \"te_box.z\": [-76.0, 84.06], \"te_fast.m5_nut\": [8.0, 4.7], \"te_fast.m6_head\": [10.0, 6.0], \"te_fast.n17_screw\": [3.0, 10.0], \"te_fast.n23_screw\": [5.0, 20.0], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "46fe29c115a4fa8dbcb6d54a50442c6f0ecee7b42fad30cf8696ee398974d59b",
      "teeth": {},
      "hole_d": [
       3.4,
@@ -6502,9 +6534,9 @@
       38.1
      ],
      "com": [
-      -184.07230303962132,
-      -106.27419371027969,
-      -5.036516166071295
+      -184.07044783097857,
+      -106.26195861436496,
+      -5.048039302328508
      ],
      "bbox": [
       -244.89865579152297,
@@ -6527,18 +6559,21 @@
       "Bushing tubes",
       "Stub ribs",
       "Tube bores",
+      "Bore lead-ins",
+      "Bore roofs",
       "Pilot bore n23",
       "N23 bolt pattern",
       "N23 nut pockets",
       "Pilot bore n17",
       "N17 bolt pattern",
+      "Pilot roofs",
       "Coupling windows",
       "Bolt holes",
       "Nut pockets"
      ],
      "n_boolean": 0,
-     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.boss_snap\": 2.0, \"te_box.bulkhead\": [178.83, 188.83], \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.coupling_split\": 15.0, \"te_box.half_w\": 36.0, \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.mount_split_z\": 17.68, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_hole_d\": 3.4, \"te_box.n17_mass\": 0.39, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_shaft\": [5.0, 24.0], \"te_box.n17_sq\": 42.3, \"te_box.n17_tap_relief_depth\": 4.5, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_boss\": [7.0, 7.0], \"te_box.n23_flange_t\": 5.0, \"te_box.n23_head_relief\": [10.0, 10.0], \"te_box.n23_hole_d\": 5.5, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_mass\": 1.15, \"te_box.n23_nut_pocket\": [8.2, 4.9], \"te_box.n23_nut_seat\": [251.83, 90.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_shaft\": [8.0, 21.0], \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.r\": [178.83, 257.83], \"te_box.rib_t\": 10.0, \"te_box.side_wall_t\": 6.0, \"te_box.tube_wall\": 6.0, \"te_box.window\": [4.0, 15.0], \"te_box.z\": [-76.0, 84.06], \"te_fast.m5_nut\": [8.0, 4.7], \"te_fast.m6_head\": [10.0, 6.0], \"te_fast.n17_screw\": [3.0, 10.0], \"te_fast.n23_screw\": [5.0, 20.0], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83]}",
-     "params_sha": "aff7db8c5b531061796ea59e8380dd413f99081bf2c349367061c7b915d92661",
+     "params_slice": "{\"ring.support_box_holes\": [[238, -25], [238, 25], [252, -25], [252, 25]], \"te_bevel.apex_z_drill\": -32.0, \"te_bevel.apex_z_iris\": 59.91, \"te_box.bolt_hole_d\": 6.6, \"te_box.boss_snap\": 2.0, \"te_box.bulkhead\": [178.83, 188.83], \"te_box.bushing_fit\": 0.0, \"te_box.bushing_flange\": [22.0, 1.5], \"te_box.bushing_id\": 12.0, \"te_box.bushing_l\": 10.0, \"te_box.bushing_od\": 16.0, \"te_box.bushing_r\": [183.83, 213.83], \"te_box.bushing_tube\": [178.83, 218.83], \"te_box.coupling_bores_drill\": [12.0, 8.0], \"te_box.coupling_bores_iris\": [12.0, 5.0], \"te_box.coupling_d\": 25.0, \"te_box.coupling_l\": 30.0, \"te_box.coupling_r\": [220.83, 250.83], \"te_box.coupling_split\": 15.0, \"te_box.half_w\": 36.0, \"te_box.lead_in\": [0.5, 90.0], \"te_box.motor_face_r\": 257.83, \"te_box.motor_wall_t\": 6.0, \"te_box.mount_split_z\": 17.68, \"te_box.n17_body\": 48.0, \"te_box.n17_bolt_square\": 31.0, \"te_box.n17_hole_d\": 3.4, \"te_box.n17_mass\": 0.39, \"te_box.n17_pilot\": [22.0, 2.0], \"te_box.n17_rear_keepout\": 35.0, \"te_box.n17_shaft\": [5.0, 24.0], \"te_box.n17_sq\": 42.3, \"te_box.n17_tap_relief_depth\": 4.5, \"te_box.n23_body\": 76.0, \"te_box.n23_bolt_square\": 47.14, \"te_box.n23_boss\": [7.0, 7.0], \"te_box.n23_flange_t\": 5.0, \"te_box.n23_head_relief\": [10.0, 10.0], \"te_box.n23_hole_d\": 5.5, \"te_box.n23_lead_box\": [20.0, 57.2, 35.0], \"te_box.n23_mass\": 1.15, \"te_box.n23_nut_pocket\": [8.2, 4.9], \"te_box.n23_nut_seat\": [251.83, 0.0], \"te_box.n23_pilot\": [38.1, 1.6], \"te_box.n23_rear_keepout\": 14.0, \"te_box.n23_shaft\": [8.0, 21.0], \"te_box.n23_sq\": 57.2, \"te_box.nut_floor\": 4.0, \"te_box.nut_pockets\": [10.2, 5.4], \"te_box.pad_half_w\": 36.0, \"te_box.pad_r_out\": 262.0, \"te_box.pad_t\": 13.0, \"te_box.print_bed_face\": \"t = -36 side wall\", \"te_box.r\": [178.83, 257.83], \"te_box.rib_t\": 10.0, \"te_box.side_wall_t\": 6.0, \"te_box.tube_wall\": 6.0, \"te_box.window\": [4.0, 15.0], \"te_box.z\": [-76.0, 84.06], \"te_fast.m5_nut\": [8.0, 4.7], \"te_fast.m6_head\": [10.0, 6.0], \"te_fast.n17_screw\": [3.0, 10.0], \"te_fast.n23_screw\": [5.0, 20.0], \"te_join.lobes\": [90.0, 210.0, 330.0], \"te_pinion.cross_pin_d\": 3.0, \"te_pinion.cross_pin_r\": 173.08, \"te_pinion.shaft_d\": 12.0, \"te_pinion.shaft_flat_depth\": 1.0, \"te_pinion.shaft_flat_r\": [137.72, 168.83], \"te_pinion.shaft_r\": [137.72, 230.83]}",
+     "params_sha": "46fe29c115a4fa8dbcb6d54a50442c6f0ecee7b42fad30cf8696ee398974d59b",
      "teeth": {},
      "hole_d": [
       3.4,
@@ -6549,9 +6584,9 @@
       38.1
      ],
      "com": [
-      184.0723030396212,
-      -106.27419371027979,
-      -5.036516166071269
+      184.06077953141988,
+      -106.27870460042318,
+      -5.048039302328508
      ],
      "bbox": [
       136.8713229587711,
@@ -6563,7 +6598,7 @@
      ]
     }
    },
-   "mtime": 1796936108.5267391
+   "mtime": 1796949117.657493
   },
   "te_thrust_washer": {
    "exists": true,
@@ -7004,22 +7039,7 @@
   "over": [],
   "unresolved": [
    [
-    "te_backcap_cup",
-    "te_sun_shaft",
-    -1.0
-   ],
-   [
-    "te_ring_in",
-    "te_sun_shaft",
-    -1.0
-   ],
-   [
-    "te_ring_out",
-    "te_sun_shaft",
-    -1.0
-   ],
-   [
-    "te_ring_spacer_mid",
+    "te_spider_in",
     "te_sun_shaft",
     -1.0
    ]
@@ -7065,6 +7085,20 @@
     "ok": true,
     "a": "te_backcap_cup",
     "b": "te_ring_out"
+   },
+   {
+    "kind": "bore",
+    "shaft": "te_sun_shaft",
+    "bore": "te_backcap_cup",
+    "bore_d": "2 * te_backcap.upper_wall_r[0]",
+    "note": "sun shaft inside the cup D206 upper bore (te_backcap.upper_wall_r[0]); aft wall z_F -12 above the journal top -19.2, floor bore below the shaft; shaft bbox corner radius about the top-end axis (upper bound of every sun shaft radius) against the bore by params; clear when gap > tol (ruling 12.6.5 Phase A)",
+    "tol": 0.005,
+    "gap": 15.318824178903427,
+    "ok": true,
+    "bore_r": 103.0,
+    "shaft_r_max": 87.68117582109657,
+    "a": "te_backcap_cup",
+    "b": "te_sun_shaft"
    },
    {
     "kind": "clip",
@@ -7128,7 +7162,7 @@
     "want": 0.0,
     "note": "ring pin D4 in the flat-floored ring hole, r 106 (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 5.10702591328e-15,
+    "gap": 0.0,
     "ok": true,
     "common": 0.0
    },
@@ -7139,7 +7173,7 @@
     "want": 0.0,
     "note": "ring pin D4 in the flat-floored ring hole, r 106 (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 2.92964275105e-14,
+    "gap": 1.37667655054e-14,
     "ok": true,
     "common": 0.0
    },
@@ -7161,7 +7195,7 @@
     "want": 0.0,
     "note": "ring pin D4 in the flat-floored ring hole, r 106 (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 1.55431223448e-15,
+    "gap": 0.0,
     "ok": true,
     "common": 0.0
    },
@@ -7172,7 +7206,7 @@
     "want": 0.0,
     "note": "ring pin D4 in the flat-floored ring hole, r 106 (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 2.46139223857e-14,
+    "gap": 0.0,
     "ok": true,
     "common": 0.0
    },
@@ -7194,7 +7228,7 @@
     "want": 0.0,
     "note": "carrier nut in the spider-rim pocket (proxy at te_psru.carrier_nut_z as built by B2) (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 1.20497795346e-16,
+    "gap": 0.0,
     "ok": true,
     "common": 0.0
    },
@@ -7308,10 +7342,12 @@
     "kind": "clip",
     "a": "te_planet_in_018",
     "b": "te_planet_pin_in_e",
-    "want": 0.0,
-    "note": "input planet bore D16 on the D16 pin (lane C3 fit, results/topend/c3_fits.json)",
+    "want": 0.15,
+    "note": "input planet bore D16.3 on the D16 pin, radial 0.15 = te_psru.planet_bore_clear / 2 (merge 8) (lane C3 fit, results/topend/c3_fits.json)",
+    "want_key": "te_psru.planet_bore_clear",
+    "want_scale": 0.5,
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 0.15,
     "ok": true,
     "common": 0.0
    },
@@ -7325,7 +7361,7 @@
     "gap": 0.1298,
     "ok": true,
     "common": 0.0,
-    "source_mtime": 1796917621.4458585
+    "source_mtime": 1796951713.8514204
    },
    {
     "kind": "mesh_c3",
@@ -7337,7 +7373,7 @@
     "gap": 0.1315,
     "ok": true,
     "common": 0.0,
-    "source_mtime": 1796917621.4458585
+    "source_mtime": 1796951713.8514204
    },
    {
     "kind": "clip",
@@ -7346,7 +7382,7 @@
     "want": 0.0,
     "note": "planet face on the hi thrust washer (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 3.5527136788e-15,
     "ok": true,
     "common": 0.0
    },
@@ -7365,10 +7401,12 @@
     "kind": "clip",
     "a": "te_planet_in_090",
     "b": "te_planet_pin_in_a",
-    "want": 0.0,
-    "note": "input planet bore D16 on the D16 pin (lane C3 fit, results/topend/c3_fits.json)",
+    "want": 0.15,
+    "note": "input planet bore D16.3 on the D16 pin, radial 0.15 = te_psru.planet_bore_clear / 2 (merge 8) (lane C3 fit, results/topend/c3_fits.json)",
+    "want_key": "te_psru.planet_bore_clear",
+    "want_scale": 0.5,
     "tol": 0.005,
-    "gap": 5.3290705182e-15,
+    "gap": 0.15,
     "ok": true,
     "common": 0.0
    },
@@ -7382,7 +7420,7 @@
     "gap": 0.1298,
     "ok": true,
     "common": 0.0,
-    "source_mtime": 1796917621.4458585
+    "source_mtime": 1796951713.8514204
    },
    {
     "kind": "mesh_c3",
@@ -7394,7 +7432,7 @@
     "gap": 0.1315,
     "ok": true,
     "common": 0.0,
-    "source_mtime": 1796917621.4458585
+    "source_mtime": 1796951713.8514204
    },
    {
     "kind": "clip",
@@ -7403,7 +7441,7 @@
     "want": 0.0,
     "note": "planet face on the hi thrust washer (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 3.5527136788e-15,
     "ok": true,
     "common": 0.0
    },
@@ -7422,10 +7460,12 @@
     "kind": "clip",
     "a": "te_planet_in_162",
     "b": "te_planet_pin_in_b",
-    "want": 0.0,
-    "note": "input planet bore D16 on the D16 pin (lane C3 fit, results/topend/c3_fits.json)",
+    "want": 0.15,
+    "note": "input planet bore D16.3 on the D16 pin, radial 0.15 = te_psru.planet_bore_clear / 2 (merge 8) (lane C3 fit, results/topend/c3_fits.json)",
+    "want_key": "te_psru.planet_bore_clear",
+    "want_scale": 0.5,
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 0.15,
     "ok": true,
     "common": 0.0
    },
@@ -7439,7 +7479,7 @@
     "gap": 0.1298,
     "ok": true,
     "common": 0.0,
-    "source_mtime": 1796917621.4458585
+    "source_mtime": 1796951713.8514204
    },
    {
     "kind": "mesh_c3",
@@ -7451,7 +7491,7 @@
     "gap": 0.1315,
     "ok": true,
     "common": 0.0,
-    "source_mtime": 1796917621.4458585
+    "source_mtime": 1796951713.8514204
    },
    {
     "kind": "clip",
@@ -7460,7 +7500,7 @@
     "want": 0.0,
     "note": "planet face on the hi thrust washer (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 3.5527136788e-15,
     "ok": true,
     "common": 0.0
    },
@@ -7479,10 +7519,12 @@
     "kind": "clip",
     "a": "te_planet_in_234",
     "b": "te_planet_pin_in_c",
-    "want": 0.0,
-    "note": "input planet bore D16 on the D16 pin (lane C3 fit, results/topend/c3_fits.json)",
+    "want": 0.15,
+    "note": "input planet bore D16.3 on the D16 pin, radial 0.15 = te_psru.planet_bore_clear / 2 (merge 8) (lane C3 fit, results/topend/c3_fits.json)",
+    "want_key": "te_psru.planet_bore_clear",
+    "want_scale": 0.5,
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 0.15,
     "ok": true,
     "common": 0.0
    },
@@ -7496,7 +7538,7 @@
     "gap": 0.1298,
     "ok": true,
     "common": 0.0,
-    "source_mtime": 1796917621.4458585
+    "source_mtime": 1796951713.8514204
    },
    {
     "kind": "mesh_c3",
@@ -7508,7 +7550,7 @@
     "gap": 0.1315,
     "ok": true,
     "common": 0.0,
-    "source_mtime": 1796917621.4458585
+    "source_mtime": 1796951713.8514204
    },
    {
     "kind": "clip",
@@ -7517,7 +7559,7 @@
     "want": 0.0,
     "note": "planet face on the hi thrust washer (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 3.5527136788e-15,
     "ok": true,
     "common": 0.0
    },
@@ -7536,10 +7578,12 @@
     "kind": "clip",
     "a": "te_planet_in_306",
     "b": "te_planet_pin_in_d",
-    "want": 0.0,
-    "note": "input planet bore D16 on the D16 pin (lane C3 fit, results/topend/c3_fits.json)",
+    "want": 0.15,
+    "note": "input planet bore D16.3 on the D16 pin, radial 0.15 = te_psru.planet_bore_clear / 2 (merge 8) (lane C3 fit, results/topend/c3_fits.json)",
+    "want_key": "te_psru.planet_bore_clear",
+    "want_scale": 0.5,
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 0.15,
     "ok": true,
     "common": 0.0
    },
@@ -7553,7 +7597,7 @@
     "gap": 0.1298,
     "ok": true,
     "common": 0.0,
-    "source_mtime": 1796917621.4458585
+    "source_mtime": 1796951713.8514204
    },
    {
     "kind": "mesh_c3",
@@ -7565,7 +7609,7 @@
     "gap": 0.1315,
     "ok": true,
     "common": 0.0,
-    "source_mtime": 1796917621.4458585
+    "source_mtime": 1796951713.8514204
    },
    {
     "kind": "clip",
@@ -7574,7 +7618,7 @@
     "want": 0.0,
     "note": "planet face on the hi thrust washer (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 3.5527136788e-15,
     "ok": true,
     "common": 0.0
    },
@@ -7593,10 +7637,12 @@
     "kind": "clip",
     "a": "te_planet_out_030",
     "b": "te_planet_pin_out_a",
-    "want": 0.0,
-    "note": "output planet bore D20 on the D20 pin (lane C3 fit, results/topend/c3_fits.json)",
+    "want": 0.15,
+    "note": "output planet bore D20.3 on the D20 pin, radial 0.15 = te_psru.planet_bore_clear / 2 (merge 8) (lane C3 fit, results/topend/c3_fits.json)",
+    "want_key": "te_psru.planet_bore_clear",
+    "want_scale": 0.5,
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 0.15,
     "ok": true,
     "common": 0.0
    },
@@ -7610,7 +7656,7 @@
     "gap": 0.1299,
     "ok": true,
     "common": 0.0,
-    "source_mtime": 1796917621.4458585
+    "source_mtime": 1796951713.8514204
    },
    {
     "kind": "mesh_c3",
@@ -7622,7 +7668,7 @@
     "gap": 0.1312,
     "ok": true,
     "common": 0.0,
-    "source_mtime": 1796917621.4458585
+    "source_mtime": 1796951713.8514204
    },
    {
     "kind": "clip",
@@ -7650,10 +7696,12 @@
     "kind": "clip",
     "a": "te_planet_out_150",
     "b": "te_planet_pin_out_b",
-    "want": 0.0,
-    "note": "output planet bore D20 on the D20 pin (lane C3 fit, results/topend/c3_fits.json)",
+    "want": 0.15,
+    "note": "output planet bore D20.3 on the D20 pin, radial 0.15 = te_psru.planet_bore_clear / 2 (merge 8) (lane C3 fit, results/topend/c3_fits.json)",
+    "want_key": "te_psru.planet_bore_clear",
+    "want_scale": 0.5,
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 0.15,
     "ok": true,
     "common": 0.0
    },
@@ -7667,7 +7715,7 @@
     "gap": 0.1299,
     "ok": true,
     "common": 0.0,
-    "source_mtime": 1796917621.4458585
+    "source_mtime": 1796951713.8514204
    },
    {
     "kind": "mesh_c3",
@@ -7679,7 +7727,7 @@
     "gap": 0.1312,
     "ok": true,
     "common": 0.0,
-    "source_mtime": 1796917621.4458585
+    "source_mtime": 1796951713.8514204
    },
    {
     "kind": "clip",
@@ -7707,10 +7755,12 @@
     "kind": "clip",
     "a": "te_planet_out_270",
     "b": "te_planet_pin_out_c",
-    "want": 0.0,
-    "note": "output planet bore D20 on the D20 pin (lane C3 fit, results/topend/c3_fits.json)",
+    "want": 0.15,
+    "note": "output planet bore D20.3 on the D20 pin, radial 0.15 = te_psru.planet_bore_clear / 2 (merge 8) (lane C3 fit, results/topend/c3_fits.json)",
+    "want_key": "te_psru.planet_bore_clear",
+    "want_scale": 0.5,
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 0.15,
     "ok": true,
     "common": 0.0
    },
@@ -7724,7 +7774,7 @@
     "gap": 0.1299,
     "ok": true,
     "common": 0.0,
-    "source_mtime": 1796917621.4458585
+    "source_mtime": 1796951713.8514204
    },
    {
     "kind": "mesh_c3",
@@ -7736,7 +7786,7 @@
     "gap": 0.1312,
     "ok": true,
     "common": 0.0,
-    "source_mtime": 1796917621.4458585
+    "source_mtime": 1796951713.8514204
    },
    {
     "kind": "clip",
@@ -7822,7 +7872,7 @@
     "want": 0.0,
     "note": "pin in the spider blind hole, floor -111.10 (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 1.42108547152e-14,
+    "gap": 0.0,
     "ok": true,
     "common": 0.0
    },
@@ -7844,7 +7894,7 @@
     "want": 0.0,
     "note": "pin in the spider blind hole, floor -111.10 (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 1.06581410364e-14,
+    "gap": 1.7763568394e-15,
     "ok": true,
     "common": 0.0
    },
@@ -7877,7 +7927,7 @@
     "want": 0.0,
     "note": "upper PTFE under the input spider -26.20 (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 2.81688e-46,
+    "gap": 2.253504e-45,
     "ok": true,
     "common": 0.0
    },
@@ -7904,6 +7954,20 @@
     "common": 0.0
    },
    {
+    "kind": "bore",
+    "shaft": "te_sun_shaft",
+    "bore": "te_ring_in",
+    "bore_d": "te_psru.m_t * te_psru.z_ring_in - 2 * te_psru.m_n * (1 - te_psru.x)",
+    "note": "sun shaft through the input ring internal tip circle m_t z - 2 m_n (1 - x) = 196.28; shaft bbox corner radius about the top-end axis (upper bound of every sun shaft radius) against the bore by params; clear when gap > tol (ruling 12.6.5 Phase A)",
+    "tol": 0.005,
+    "gap": 10.457989178903432,
+    "ok": true,
+    "bore_r": 98.139165,
+    "shaft_r_max": 87.68117582109657,
+    "a": "te_ring_in",
+    "b": "te_sun_shaft"
+   },
+   {
     "kind": "clip",
     "a": "te_ring_out",
     "b": "te_ring_spacer_lower",
@@ -7924,6 +7988,34 @@
     "gap": 0.0,
     "ok": true,
     "common": 0.0
+   },
+   {
+    "kind": "bore",
+    "shaft": "te_sun_shaft",
+    "bore": "te_ring_out",
+    "bore_d": "te_psru.m_t * te_psru.z_ring_out - 2 * te_psru.m_n * (1 - te_psru.x)",
+    "note": "sun shaft through the output ring internal tip circle m_t z - 2 m_n (1 - x) = 196.28; shaft bbox corner radius about the top-end axis (upper bound of every sun shaft radius) against the bore by params; clear when gap > tol (ruling 12.6.5 Phase A)",
+    "tol": 0.005,
+    "gap": 10.457989178903432,
+    "ok": true,
+    "bore_r": 98.139165,
+    "shaft_r_max": 87.68117582109657,
+    "a": "te_ring_out",
+    "b": "te_sun_shaft"
+   },
+   {
+    "kind": "bore",
+    "shaft": "te_sun_shaft",
+    "bore": "te_ring_spacer_mid",
+    "bore_d": "2 * te_backcap.spacer_r[0]",
+    "note": "sun waist D52 through the mid spacer D206 bore (te_backcap.spacer_r[0]); shaft bbox corner radius about the top-end axis (upper bound of every sun shaft radius) against the bore by params; clear when gap > tol (ruling 12.6.5 Phase A)",
+    "tol": 0.005,
+    "gap": 15.318824178903427,
+    "ok": true,
+    "bore_r": 103.0,
+    "shaft_r_max": 87.68117582109657,
+    "a": "te_ring_spacer_mid",
+    "b": "te_sun_shaft"
    },
    {
     "kind": "clip",
@@ -7954,7 +8046,7 @@
     "want": 0.0,
     "note": "upper input washer under the spider -26.20 (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 5.3290705182e-15,
+    "gap": 7.1054273576e-15,
     "ok": true,
     "common": 0.0
    },
@@ -7965,7 +8057,7 @@
     "want": 0.0,
     "note": "upper input washer under the spider -26.20 (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 7.1054273576e-15,
     "ok": true,
     "common": 0.0
    },
@@ -7976,7 +8068,7 @@
     "want": 0.0,
     "note": "upper input washer under the spider -26.20 (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 7.1054273576e-15,
     "ok": true,
     "common": 0.0
    },
@@ -7987,7 +8079,7 @@
     "want": 0.0,
     "note": "upper input washer under the spider -26.20 (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 7.1054273576e-15,
     "ok": true,
     "common": 0.0
    },
@@ -7998,7 +8090,7 @@
     "want": 0.0,
     "note": "upper input washer under the spider -26.20 (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 7.1054273576e-15,
     "ok": true,
     "common": 0.0
    },
@@ -8020,7 +8112,7 @@
     "want": 0.0,
     "note": "lower output washer on the spider top -102.30 (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 1.42108547152e-14,
     "ok": true,
     "common": 0.0
    },
@@ -8031,7 +8123,7 @@
     "want": 0.0,
     "note": "lower output washer on the spider top -102.30 (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 1.42108547152e-14,
     "ok": true,
     "common": 0.0
    },
@@ -8042,7 +8134,7 @@
     "want": 0.0,
     "note": "lower output washer on the spider top -102.30 (lane C3 fit, results/topend/c3_fits.json)",
     "tol": 0.005,
-    "gap": 1.06581410364e-14,
+    "gap": 1.42108547152e-14,
     "ok": true,
     "common": 0.0
    },
@@ -8050,10 +8142,12 @@
     "kind": "clip",
     "a": "te_sun_bushing_upper",
     "b": "te_sun_shaft",
-    "want": 0.0,
-    "note": "journal D25 in the bushing (lane C3 fit, results/topend/c3_fits.json)",
+    "want": 0.1,
+    "note": "journal D24.8 in the D25 bushing, radial 0.10 = te_sun.journal_clear / 2 (merge 8; lane C3 fit, results/topend/c3_fits.json)",
+    "want_key": "te_sun.journal_clear",
+    "want_scale": 0.5,
     "tol": 0.005,
-    "gap": 0.0,
+    "gap": 0.1,
     "ok": true,
     "common": 0.0
    }
@@ -8187,15 +8281,15 @@
  "tooth_surface": {
   "bevel_drill": {
    "n": 336,
-   "max_dist": 6.172184449349359e-07
+   "max_dist": 6.172184460968259e-07
   },
   "pinion_drill_090": {
    "n": 96,
-   "max_dist": 4.867443847300243e-07
+   "max_dist": 4.867443808376613e-07
   },
   "pinion_drill_210": {
    "n": 96,
-   "max_dist": 4.7455806964030367e-07
+   "max_dist": 4.745580732169204e-07
   },
   "pinion_drill_330": {
    "n": 96,
@@ -8207,7 +8301,7 @@
   },
   "pinion_iris_090": {
    "n": 96,
-   "max_dist": 4.867444095421929e-07
+   "max_dist": 4.867444043200341e-07
   },
   "pinion_iris_210": {
    "n": 96,
@@ -8215,7 +8309,7 @@
   },
   "pinion_iris_330": {
    "n": 96,
-   "max_dist": 4.7455799385744537e-07
+   "max_dist": 4.745579854408579e-07
   },
   "psru_out_planet_030": {
    "n": 18,
@@ -8235,7 +8329,7 @@
   },
   "psru_ring_out": {
    "n": 18,
-   "max_dist": 3.899857929132483e-07
+   "max_dist": 3.899858109490838e-07
   },
   "psru_in_planet_090": {
    "n": 18,
@@ -8259,11 +8353,11 @@
   },
   "psru_sun_in": {
    "n": 18,
-   "max_dist": 4.958541558251498e-07
+   "max_dist": 4.958541541039802e-07
   },
   "psru_ring_in": {
    "n": 18,
-   "max_dist": 3.899857929132483e-07
+   "max_dist": 3.899858109490838e-07
   }
  },
  "pinion_axes": [
@@ -8363,13 +8457,13 @@
     160.90610571669362
    ],
    "axis": [
-    1.298552779245372e-13,
-    2.0539125955565396e-14,
-    1.0000000000000002
+    1.3054168061826792e-13,
+    2.220446049250313e-14,
+    0.9999999999999998
    ],
    "com_xy": [
-    1.4920372842060632e-11,
-    -5.533720008819079e-11
+    1.4988590418822212e-11,
+    -5.5671753000969136e-11
    ]
   },
   "iris": {
@@ -8398,12 +8492,12 @@
    "b": "te_pinion_drill_090",
    "common": 0.0,
    "clip_box": [
-    -36.460072174024724,
+    -36.46007217402473,
     133.77827849408462,
-    -68.46007217402469,
-    36.460072174024724,
+    -68.4600721740247,
+    36.46007217402473,
     180.33,
-    4.460072174024759
+    4.460072174024766
    ],
    "least_flank": 0.1161311201819706
   },
@@ -8415,11 +8509,11 @@
     -165.39124414214137,
     -116.07481019628112,
     -68.46007217402476,
-    -101.84839528175588,
+    -101.84839528175587,
     -41.824469225981595,
-    4.460072174024688
+    4.460072174024695
    ],
-   "least_flank": 0.11613112018205196
+   "least_flank": 0.11613112018205138
   },
   {
    "a": "te_drill_flange",
@@ -8427,11 +8521,11 @@
    "common": 0.0,
    "clip_box": [
     101.84839528175587,
-    -116.07481019628112,
+    -116.07481019628113,
     -68.4600721740247,
     165.3912441421414,
-    -41.824469225981595,
-    4.460072174024745
+    -41.82446922598158,
+    4.460072174024752
    ],
    "least_flank": 0.11613112018197494
   },
@@ -8440,10 +8534,10 @@
    "b": "te_pinion_iris_090",
    "common": 0.0,
    "clip_box": [
-    -36.460072174024724,
+    -36.46007217402473,
     133.77827849408462,
-    23.44992782597531,
-    36.460072174024724,
+    23.4499278259753,
+    36.46007217402473,
     180.33,
     96.37007217402476
    ],
@@ -8455,10 +8549,10 @@
    "common": 0.0,
    "clip_box": [
     -165.3912441421414,
-    -116.0748101962811,
-    23.44992782597531,
+    -116.07481019628112,
+    23.4499278259753,
     -101.8483952817559,
-    -41.82446922598158,
+    -41.824469225981574,
     96.37007217402476
    ],
    "least_flank": 0.11613112018194516
@@ -8470,10 +8564,10 @@
    "clip_box": [
     101.84839528175586,
     -116.07481019628116,
-    23.449927825975237,
+    23.44992782597523,
     165.3912441421414,
-    -41.82446922598163,
-    96.37007217402468
+    -41.82446922598162,
+    96.3700721740247
    ],
    "least_flank": 0.11613112018201607
   },
@@ -8531,7 +8625,7 @@
     104.34507842913727,
     -24.199999999999996
    ],
-   "least_flank": 0.12975495904460163
+   "least_flank": 0.1297549590445997
   },
   {
    "a": "te_planet_in_162",
@@ -8559,7 +8653,7 @@
     49.06643797913307,
     -24.199999999999996
    ],
-   "least_flank": 0.12975495904458395
+   "least_flank": 0.12975495904457307
   },
   {
    "a": "te_planet_in_234",
@@ -8615,7 +8709,7 @@
     -40.376281120858536,
     -24.199999999999996
    ],
-   "least_flank": 0.12975495904457873
+   "least_flank": 0.12975495904457515
   },
   {
    "a": "te_planet_out_030",
@@ -8624,12 +8718,12 @@
    "clip_box": [
     7.798415447860336,
     -14.163108779205988,
-    -104.30000000000003,
+    -104.30000000000001,
     96.1246330062723,
     74.163108779206,
     -68.299999999997
    ],
-   "least_flank": 0.13121035804162803
+   "least_flank": 0.13121035804162334
   },
   {
    "a": "te_planet_out_030",
@@ -8638,12 +8732,12 @@
    "clip_box": [
     7.798415447860336,
     -14.163108779205988,
-    -104.30000000000003,
+    -104.30000000000001,
     96.1246330062723,
     74.163108779206,
     -68.299999999997
    ],
-   "least_flank": 0.12987525443538228
+   "least_flank": 0.12987525443537812
   },
   {
    "a": "te_planet_out_150",
@@ -8652,12 +8746,12 @@
    "clip_box": [
     -96.1246330062723,
     -14.163108779205988,
-    -104.30000000000003,
+    -104.30000000000001,
     -7.798415447860336,
     74.163108779206,
     -68.299999999997
    ],
-   "least_flank": 0.1312103580416694
+   "least_flank": 0.13121035804167094
   },
   {
    "a": "te_planet_out_150",
@@ -8666,7 +8760,7 @@
    "clip_box": [
     -96.1246330062723,
     -14.163108779205988,
-    -104.30000000000003,
+    -104.30000000000001,
     -7.798415447860336,
     74.163108779206,
     -68.299999999997
@@ -8680,12 +8774,12 @@
    "clip_box": [
     -44.163108779206,
     -104.16310877920598,
-    -104.30000000000003,
+    -104.30000000000001,
     44.16310877920597,
     -15.836891220793994,
     -68.299999999997
    ],
-   "least_flank": 0.13122060481547906
+   "least_flank": 0.13122060481547712
   },
   {
    "a": "te_planet_out_270",
@@ -8694,7 +8788,7 @@
    "clip_box": [
     -44.163108779206,
     -104.16310877920598,
-    -104.30000000000003,
+    -104.30000000000001,
     44.16310877920597,
     -15.836891220793994,
     -68.299999999997
@@ -8706,29 +8800,29 @@
   "in": {
    "planet_centres": [
     [
-     76.08452123919135,
-     24.72135953946799
+     76.08452123465877,
+     24.721359539388263
     ],
     [
-     -6.442092817954733e-08,
-     79.9999999894722
+     -6.895350116146183e-08,
+     79.99999998939246
     ],
     [
-     -76.08452136803321,
-     24.721359539468
+     -76.08452137256579,
+     24.72135953938827
     ],
     [
-     -47.02282024781879,
-     -64.72135956052358
+     -47.022820252351366,
+     -64.72135956060332
     ],
     [
-     47.0228201189769,
-     -64.72135956052361
+     47.02282011444433,
+     -64.72135956060335
     ]
    ],
    "ring_axis": [
-    2.0680664681682938e-08,
-    -2.321220714841301e-05
+    -1.5081452410112421e-06,
+    0.0012092499173367258
    ],
    "sun_axis": [
     0.0,
@@ -8738,21 +8832,21 @@
   "out": {
    "planet_centres": [
     [
-     51.96152393615355,
-     29.999999981451573
+     51.96152392153649,
+     29.999999981360126
     ],
     [
-     -51.96152451797909,
-     29.999999981451573
+     -51.96152453259615,
+     29.999999981360126
     ],
     [
-     -2.909127881869327e-07,
-     -60.00000001854842
+     -3.055298422526759e-07,
+     -60.000000018639874
     ]
    ],
    "ring_axis": [
-    1.1596570258286144e-08,
-    -2.318411969942144e-05
+    -1.5173080160020339e-06,
+    0.0012092780079309134
    ],
    "sun_axis": [
     0.0,
@@ -9435,7 +9529,7 @@
  "stack": {
   "te_backcap_cup": [
    -128.50000000000003,
-   4.8481709430404e-14
+   2.896780650045455e-14
   ],
   "te_backcap_plate": [
    -128.5,
@@ -9468,8 +9562,8 @@
   "hub_hex": {
    "af": 16.0,
    "z": [
-    15.91,
-    31.910000000000004
+    16.410000000000004,
+    31.410000000000007
    ],
    "n_faces": 6
   },
