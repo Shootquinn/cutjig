@@ -17,7 +17,7 @@ at the start pose, with the top end and Sean solids in place: head_clear_radius_
 Sean machinery: probe_step8_sweep.py runs its main() at import, so its symbols are loaded from its AST without the trailing main() call (sean_sweep_ns).
 Also written: findings (each with notes), named (Sean load cell group, foot saddle, anchor block top 1148.99 named explicitly), timing per pose.
 A crash writes TOPEND_CLASH_FAIL with the traceback to the output json.
-Stage lines TOPEND_CLASH_STAGE (per top-end instance as it loads, Sean load, per pose, per top-end instance at each pose and between poses, elapsed s). Checkpoint (R-S6-5): every exact pose pair
+Envelopes (R-S6-6): one per part, spin axis and rotation-invariant shape key, cached in memory and as <ckpt>.env/*.brep (rebuilt when the part FCStd is newer). Stage lines TOPEND_CLASH_STAGE (per top-end instance as it loads, Sean load, per pose, per top-end instance at each pose and between poses, elapsed s). Checkpoint (R-S6-5): every exact pose pair
 and every between-pose row is appended to TOPEND_CLASH_CKPT (default <out>.ckpt.jsonl) as it lands, under a header line that fingerprints the inputs;
 `--skip-done` (or TOPEND_CLASH_SKIP_DONE=1) reuses the rows of a checkpoint with the same header and computes the rest. TOPEND_CLASH_DIE_AFTER=N (controls only)
 ends the process after N new checkpoint rows, as a kill would.
@@ -396,6 +396,45 @@ class Ckpt:
             os._exit(3)
 
 
+def env_key(pid, shape, ax):
+    """Envelope identity: part, spin axis, and a key that does not change when the shape turns about that axis (volume, axial extent, radial extent of
+    the vertices about the axis). Instances of one part at the same radius share it (R-S6-6)."""
+    import FreeCAD as App
+    V = App.Vector
+    pt, d = V(*ax[0]), V(*ax[1])
+    d.normalize()
+    ax_s, rad = [], []
+    for v in shape.Vertexes:
+        w = v.Point - pt
+        a = w.dot(d)
+        ax_s.append(a)
+        rad.append((w - d * a).Length)
+    parts = [pid, [round(x, 6) for x in ax[0]], [round(x, 6) for x in d], round(shape.Volume, 3), round(min(ax_s), 4), round(max(ax_s), 4),
+             round(min(rad), 4), round(max(rad), 4), len(shape.Vertexes)]
+    import hashlib
+    return hashlib.sha1(json.dumps(parts).encode()).hexdigest()[:20]
+
+
+def envelope_cached(pid, shape, ax, name, mem, env_dir, src_mtime):
+    import Part
+    k = env_key(pid, shape, ax)
+    if k in mem:
+        return mem[k], "memory"
+    f = env_dir / f"{pid}_{k}.brep"
+    if f.is_file() and f.stat().st_mtime > src_mtime:
+        e = Part.Shape()
+        e.read(str(f))
+        mem[k] = e
+        return e, "disk"
+    e = revolved_envelope_about(shape, ax, name=name)
+    env_dir.mkdir(parents=True, exist_ok=True)
+    e.exportBrep(str(f))
+    e = Part.Shape()
+    e.read(str(f))                                         # use the shape as read back, so a fresh run and a resumed run see the same envelope
+    mem[k] = e
+    return e, "built"
+
+
 def stage(t0, msg):
     print(f"TOPEND_CLASH_STAGE {msg} {time.time() - t0:.1f} s", flush=True)
 
@@ -421,6 +460,7 @@ def main():
     # top-end instances (z_F, joined by translation; rotates -> revolved envelope)
     trec = records(TE_CACHE)
     te, te_missing = {}, []
+    env_mem, env_dir, env_src = {}, pathlib.Path(str(CKPT) + ".env"), {"built": 0, "memory": 0, "disk": 0}
     for pid, r in trec.items():
         fc = TE_CACHE / f"{pid}.FCStd"
         shp = fcstd_shapes(fc) if fc.is_file() else {}
@@ -432,7 +472,11 @@ def main():
             env = bool(r.get("rotates"))
             stage(t0, f"load te {ins['id']}{' envelope' if env else ''}")
             ax = spin_axis(r, ins) if env else None
-            s0 = revolved_envelope_about(s, ax, name=ins["id"]) if env else s
+            if env:
+                s0, how = envelope_cached(pid, s, ax, ins["id"], env_mem, env_dir, fc.stat().st_mtime)
+                env_src[how] += 1
+            else:
+                s0 = s
             te[ins["id"]] = {"pid": pid, "shape": moved(s0, join), "envelope": env, "envelope_axis": ax, "proxy": pid in TE_PROXIES,
                              "mounts_on": set(ins.get("mounts_on") or r.get("mounts_on") or ())}
     timing["te_load_s"] = time.time() - t0 - timing.pop("start")
@@ -610,7 +654,7 @@ def main():
             "notes": (f"{len(find)} findings over {len(pairs)} pose pairs, {len(btw)} between-pose rows, {len(acc)} access rows" if find else
                       f"no findings: {len(pairs)} pose pairs, {len(btw)} between-pose rows, {len(acc)} access rows"),
             "timing": timing, "inputs_newest_mtime": newest,
-            "checkpoint": {"path": str(CKPT), "resumed": SKIP_DONE, "reused_rows": reused, "new_rows": ck.new}}
+            "checkpoint": {"path": str(CKPT), "resumed": SKIP_DONE, "reused_rows": reused, "new_rows": ck.new, "envelopes": env_src}}
     ck.fh.close()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, indent=1), encoding="utf-8")

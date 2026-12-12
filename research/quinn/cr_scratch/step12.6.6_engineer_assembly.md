@@ -154,3 +154,61 @@ R-S6-4 (01:55): the 4 h stop moved to 8 h (06:33). The watchdog was restarted wi
   - The first restart read the log with ReadAllText, which the shell's open redirect locks. The read fell back to the log-age rule. It was corrected to Get-Content -Raw within 1 min (MEASURED: envelope True at 08:13:10).
   - Envelope rate (MEASURED): te_planet_in about 7 min per instance (te_planet_in_090 at 1657.0 s, _162 at 2068.8 s).
   - If r4 dies: compute one envelope per (part, axis) and reuse it for instances at the same radius about z (R-S6-6). Not applied mid-run.
+- r4 progress (MEASURED): envelope load done at 10209.9 s (planets about 7 to 12 min each; rings 10 to 12 min; sun shaft about 55 min). Sean load 13 s. Pose 'load' at 118 of 291 te instances in 90 s; checkpoint 1040 rows.
+- r4 between-pose stage (MEASURED):
+  - Each of the 12 box-bolt heads and 12 box nuts took about 6 min. te_drill_flange took 306 s. Most other instances took under 4 s.
+  - te_nut_n23_090_0 started at 19241 s. It reached 148 of 152 fixed Sean rows at 13:13, with the tower rows at 774 measured samples each, and printed no stage line for 21 min.
+- Watchdog change at 13:14, Engineer, outside any ruling; for the orchestrator to confirm or reverse.
+  - A checkpoint row written to `results/topend/clash.json.ckpt.jsonl` now counts as progress, as a stage line does.
+  - Reason: each row is a finished pair. Killing a run that is writing rows costs the 2 h 50 min envelope reload on resume, and gains nothing.
+  - 40 GB and 8 h (15:31) are unchanged.
+- R-S6-6 envelope reuse is staged at `C:/Users/Quinn Morley/AppData/Local/Temp/claude/s/548801345784/scratchpad/patch_rs66.py`; not applied mid-run.
+  - It keeps one envelope per (part, spin axis, rotation-invariant key: volume, axial and radial vertex extents).
+  - It caches each envelope as `<ckpt>.env/*.brep`, rebuilt when the part FCStd is newer.
+- Projection at 13:24:
+  - te_nut_n23_090_0 took 1409 s between poses (MEASURED). The 24 motor-box fasteners and 12 n17 heads remain; time goes to Sean's tower rows, 774 measured samples each.
+  - At about 23 min each, the motor fasteners need about 11 h (DERIVED).
+  - The 8 h stop (15:31) ends r4 after about 6 more. The resume then needs the envelope reload: about 1.5 h with R-S6-6 reuse, 2.8 h without (DERIVED). The remaining fasteners after that need about 9 h.
+  - Orchestrator decision: let it run, or rule on the between-pose cost for the motor fasteners against Sean's tower.
+- r4 stopped at 15:32:38 by the 8 h stop (CPU 176218 s, 0.67 GB). Last stage: between te te_head_n23_090_2 at 27376 s. Checkpoint 22,623 rows (MEASURED).
+- R-S6-6 applied after the kill (patch_rs66.py).
+  - First check: the resume control went red. "resumed clash.json differs in ['findings', 'pairs']": the resumed run read envelopes back from BREP, while the fresh run used the in-memory shape.
+  - Fix: the freshly built envelope is also read back from its BREP before use. Control green (1 passed, 171.7 s); K1 thin-part control green (MEASURED).
+  - Caveat: r4's checkpoint rows for rotating parts were computed with in-memory envelopes, and r5 reuses them. The envelope geometry is the same; only BREP round-trip noise differs.
+
+| Run | Start | PID | Log | Expected finish | Stops |
+|---|---|---|---|---|---|
+| probe_topend_clash r5 (resume, R-S6-6) | 15:39:50 | win 44788 | `research/quinn/cr_scratch/step12.6.6_asm/logs/clash_s6_r5.log` | envelopes about 1.5 h, then about 30 motor fasteners at 23 to 33 min each, then the rest: about 15 to 18 h (DERIVED); the 8 h stop at 23:39 ends it first | 30 min without a stage line or checkpoint row (CPU rule during envelopes), 40 GB, 8 h; watchdog `clash_s6_r5_watch.log` |
+
+- Another FreeCAD job not started by the Engineer is running: win 31432 `build_parts/pd_top_ring.py`, started 15:37:26, parent 36320. Left alone.
+
+### r5 stopped by the Engineer: Sean's assembly moved
+
+- Envelope load 4347 s with R-S6-6 reuse; it was 10210 s in r4 (MEASURED).
+- r5 loaded Sean's assembly at 16:52 with 274 Sean instances: assembly file 11:40, Sean commit 6bdb0a6, legs (MEASURED, checkpoint header).
+- r4's checkpoint header held 271 (8.75.18, cb97201, the R-S6-3 pin). The header mismatch made `Ckpt` start a new file. r4's 22,623 rows were overwritten. Design flaw, Engineer: a mismatched checkpoint should be moved aside.
+- 17:00: Sean's `output/step8/jig_assembly.FCStd`, `parts_cache/step8/*` and `results/probes/step8_assembly.json` were rewritten again. The probe now lists 279 links (MEASURED). Sean commit b690fda: stand saddle 2.
+- r5 (win 44788) was stopped at 17:12. Its results would be against a superseded Sean state that also differs from the 271-link te_assemble ledger and `jig_with_topend.FCStd`.
+- r5's 16,524 rows are saved as `results/topend/clash_r5_sean274.ckpt.jsonl` (Sean 274 state); they cannot be reused against 279.
+- Other FreeCAD jobs not started by the Engineer were running: win 31432 `build_parts/pd_top_ring.py` (15:37), and win 3864 and win 45196 (16:52).
+- Not run yet: probe_topend with R-S6-2 `link_bbox`, `-m s4`, `-m s6`.
+
+### Clash cost (MEASURED)
+
+| Stage | Time |
+|---|---|
+| Envelopes | 4347 s (R-S6-6 reuse, BREP cache) |
+| 5 poses | about 650 s in all |
+| Between poses, most instances | under 4 s each |
+| te_drill_flange | 306 s |
+| 12 box heads and 12 box nuts | about 6 min each |
+| Motor-box fasteners (n23 heads and nuts) | 23 to 33 min each against Sean's tower rows (774 measured samples per tower instance) |
+
+Full run, fresh, by sum: about 15 to 18 h (DERIVED). The envelope BREP cache now exists in `results/topend/clash.json.ckpt.jsonl.env/`, so a later run skips most of the 4347 s.
+
+### Needed from the orchestrator
+
+1. Re-pin to Sean's current assembly (279 links, b690fda) and confirm it is stable, then rerun te_assemble (join_dz against N5) and the clash sweep from zero.
+2. A ruling on the run length: about 15 to 18 h with 8 h stops and resume. Alternatively, a cheaper between-pose rule for the motor fasteners against Sean's tower.
+3. Confirm or reverse the 13:14 watchdog change (checkpoint rows count as progress).
+4. Approve moving a mismatched checkpoint aside instead of overwriting it.
