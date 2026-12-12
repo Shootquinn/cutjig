@@ -2593,6 +2593,40 @@ def test_ctrl_TE_K_clash_resume_matches(tmp_path):
 
 
 @inv(6)
+def test_ctrl_TE_K3_swept_bound(shape_ctrl):
+    """R-S6-7: a pair whose swept-solid bound clears G_MIN returns no samples; a pair under the floor returns the sampled minimum, as before."""
+    c = shape_ctrl["s6_swept_bound"]
+    for tag in c:
+        assert "error" not in c[tag], c[tag]
+    clr = c["clear_30"]["floor"]
+    assert clr["measured"] == 0 and clr["coarse_samples"] == 0 and clr.get("swept_skip") is True, clr
+    assert abs(clr["min"] - 30.0) < 1e-6, clr                                   # the bound is the true least gap over the stroke
+    for tag in ("side_9", "on_path"):
+        f, o = c[tag]["floor"], c[tag]["old"]
+        assert f.get("swept_skip") is False, f
+        for k in ("min", "dz_at_min", "measured", "coarse_samples", "overlap_mm3", "overlap_dz"):
+            assert f[k] == o[k], (tag, k, f[k], o[k])
+
+
+@inv(6)
+def test_ctrl_TE_K_checkpoint_mismatch_moved_aside(tmp_path):
+    """R-S6-9: a checkpoint whose header does not match is moved aside, never overwritten; a matching one is reused."""
+    ck = tmp_path / "c.ckpt.jsonl"
+    a = PC.Ckpt(ck, {"h": "A"}, True)
+    a.put(("pose", "te_x", "s_y", "start"), {"common": 0.0, "least": 12.0})
+    a.fh.close()
+    old = ck.read_text(encoding="utf-8")
+    b = PC.Ckpt(ck, {"h": "B"}, True)
+    b.fh.close()
+    aside = [f for f in tmp_path.iterdir() if f.name != ck.name]
+    assert len(aside) == 1 and aside[0].read_text(encoding="utf-8") == old, [f.name for f in tmp_path.iterdir()]
+    assert json.loads(ck.read_text(encoding="utf-8").splitlines()[0]) == {"header": {"h": "B"}}
+    c = PC.Ckpt(ck, {"h": "B"}, True)
+    c.fh.close()
+    assert len([f for f in tmp_path.iterdir()]) == 2                              # match: reused in place, nothing new moved aside
+
+
+@inv(6)
 def test_ctrl_TE_K1_thin_part_envelope(shape_ctrl):
     """R-S6-1: revolved_envelope retries an empty face-near section further in and samples each step's middle; an empty profile raises a named ValueError."""
     c = shape_ctrl["s6_env_thin"]

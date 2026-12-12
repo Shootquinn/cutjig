@@ -212,3 +212,17 @@ Full run, fresh, by sum: about 15 to 18 h (DERIVED). The envelope BREP cache now
 2. A ruling on the run length: about 15 to 18 h with 8 h stops and resume. Alternatively, a cheaper between-pose rule for the motor fasteners against Sean's tower.
 3. Confirm or reverse the 13:14 watchdog change (checkpoint rows count as progress).
 4. Approve moving a mismatched checkpoint aside instead of overwriting it.
+
+### R-S6-7, R-S6-8, R-S6-9 (code only; no te_assemble, no clash run)
+
+- R-S6-7, `probe_topend_clash.py`:
+  - New `swept_bound`: one distToShape against the instance at both stroke ends plus every face extruded over the stroke. It returns None when the fixed part's box lies inside the swept box, and the pair is then sampled.
+  - `between(..., floor=G_MIN)` skips sampling when the bound is at or over the floor; the driver passes `floor=g_min`.
+  - Control `test_ctrl_TE_K3_swept_bound`, with builder entry `s6_swept_bound`. Red first: "between() got an unexpected keyword argument 'floor'". Then green.
+  - Green results: the clear pair reads min 30.0 with 0 samples. The pairs at 9 and on the path match the old sweep in min, dz_at_min, measured, coarse samples and overlap.
+- R-S6-8: checkpoint rows count as watchdog progress. Confirms the 13:14 change; the watchdog scripts are scratch files.
+- R-S6-9: `Ckpt` moves a checkpoint it does not reuse to `<name>.aside-<time>-<k>`; it never overwrites one. Control `test_ctrl_TE_K_checkpoint_mismatch_moved_aside`: red first (0 files moved aside), then green. Both new controls: 2 passed, 43.9 s (MEASURED).
+- The full `-m s6 -k ctrl` regression run was stopped unfinished when the cancellation arrived.
+- No FreeCAD job of the Engineer's is running; win 3864 `build_parts/pd_top_ring.py` is not the Engineer's. No watchdog is running.
+
+clash sweep cancelled by Quinn 2026-12-11

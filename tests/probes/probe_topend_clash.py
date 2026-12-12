@@ -19,7 +19,7 @@ Also written: findings (each with notes), named (Sean load cell group, foot sadd
 A crash writes TOPEND_CLASH_FAIL with the traceback to the output json.
 Envelopes (R-S6-6): one per part, spin axis and rotation-invariant shape key, cached in memory and as <ckpt>.env/*.brep (rebuilt when the part FCStd is newer). Stage lines TOPEND_CLASH_STAGE (per top-end instance as it loads, Sean load, per pose, per top-end instance at each pose and between poses, elapsed s). Checkpoint (R-S6-5): every exact pose pair
 and every between-pose row is appended to TOPEND_CLASH_CKPT (default <out>.ckpt.jsonl) as it lands, under a header line that fingerprints the inputs;
-`--skip-done` (or TOPEND_CLASH_SKIP_DONE=1) reuses the rows of a checkpoint with the same header and computes the rest. TOPEND_CLASH_DIE_AFTER=N (controls only)
+`--skip-done` (or TOPEND_CLASH_SKIP_DONE=1) reuses the rows of a checkpoint with the same header and computes the rest; a checkpoint that is not reused is moved aside (R-S6-9). Between poses (R-S6-7): one distToShape against the instance swept over the stroke; Sean's sampled sweep only where that bound is under G_MIN. TOPEND_CLASH_DIE_AFTER=N (controls only)
 ends the process after N new checkpoint rows, as a kill would.
 Env: TOPEND_CLASH_OUT (output json), TOPEND_CACHE (top-end records and FCStds), TOPEND_ASM_OUT (folder with topend_assembly.FCStd), TOPEND_NO_MAIN=1 (import the functions only; the controls builder sets it)."""
 import ast
@@ -224,11 +224,41 @@ def access_at(axis_xy, z_head, solids, arm_len, band_h, step=SECTOR_STEP, arm_w=
     return {"head_clear_radius_min": hc, "key_sector_deg_min": sector, "key_arm_reach_mm": arm_len if sector > 0 else 0.0}
 
 
-def between(ns, static, moving_start, dz_lo, dz_hi):
-    """Sean's sweep: least distance of the fixed instance against the top-end instance translated by dz over [dz_lo, dz_hi]."""
+def swept_bound(static, moving_start, dz_lo, dz_hi):
+    """R-S6-7. Least distance from the fixed shape to the moving shape swept by translation over dz [dz_lo, dz_hi], in one distToShape: the swept solid's
+    boundary is covered by the shape at both ends and every face extruded over the stroke. None when the fixed shape's box lies inside the swept box (it
+    could sit wholly inside the swept solid, clear of its boundary), so the caller samples."""
+    import FreeCAD as App
+    import Part
+    V = App.Vector
+    H = dz_hi - dz_lo
+    m0 = moving_start.copy()
+    m0.translate(V(0, 0, dz_lo))
+    m1 = m0.copy()
+    m1.translate(V(0, 0, H))
+    mb, sb = bbox(m0), bbox(static)
+    swept = [mb[0], mb[1], mb[2], mb[3], mb[4], mb[5] + H]
+    if all(sb[k] >= swept[k] for k in range(3)) and all(sb[k] <= swept[k] for k in range(3, 6)):
+        return None
+    parts = [m0, m1] + [f.extrude(V(0, 0, H)) for f in m0.Faces]
+    return static.distToShape(Part.Compound(parts))[0]
+
+
+def between(ns, static, moving_start, dz_lo, dz_hi, floor=None):
+    """Sean's sweep: least distance of the fixed instance against the top-end instance translated by dz over [dz_lo, dz_hi]. With floor (R-S6-7) the
+    swept-solid bound is read first; when it is at or over the floor the pair is not sampled and `min` is that bound (the least gap over the stroke)."""
+    lb = None
+    if floor is not None:
+        lb = swept_bound(static, moving_start, dz_lo, dz_hi)
+        if lb is not None and lb >= floor:
+            return {"min": lb, "dz_at_min": None, "measured": 0, "coarse_samples": 0, "coarse_h": ns["COARSE"], "fine_h": ns["FINE"],
+                    "overlap_mm3": 0.0, "overlap_dz": None, "swept_bound": lb, "swept_skip": True}
     mn, at, measured, n, ovl, odz = ns["sweep"](static, moving_start, dz_hi, dz_lo=dz_lo)
-    return {"min": mn, "dz_at_min": at, "measured": measured, "coarse_samples": n, "coarse_h": ns["COARSE"], "fine_h": ns["FINE"],
-            "overlap_mm3": ovl, "overlap_dz": odz}
+    r = {"min": mn, "dz_at_min": at, "measured": measured, "coarse_samples": n, "coarse_h": ns["COARSE"], "fine_h": ns["FINE"],
+         "overlap_mm3": ovl, "overlap_dz": odz}
+    if floor is not None:
+        r.update(swept_bound=lb, swept_skip=False)
+    return r
 
 
 # ------------------------------------------------------------------ inputs
@@ -369,7 +399,11 @@ class Ckpt:
         hdr = json.dumps({"header": header}, sort_keys=True)
         if resume and self.path.is_file():
             lines = self.path.read_text(encoding="utf-8").splitlines()
-            if lines and json.dumps(json.loads(lines[0]), sort_keys=True) == hdr:
+            try:
+                same = bool(lines) and json.dumps(json.loads(lines[0]), sort_keys=True) == hdr
+            except ValueError:
+                same = False
+            if same:
                 for ln in lines[1:]:
                     try:
                         d = json.loads(ln)
@@ -379,6 +413,15 @@ class Ckpt:
                 self.fh = self.path.open("a", encoding="utf-8")
                 return
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        if self.path.is_file():                                  # R-S6-9: never overwrite a checkpoint; move it aside
+            k = 0
+            while True:
+                aside = self.path.with_name(f"{self.path.name}.aside-{time.strftime('%Y%m%d-%H%M%S')}-{k}")
+                if not aside.exists():
+                    break
+                k += 1
+            self.path.rename(aside)
+            self.aside = str(aside)
         self.fh = self.path.open("w", encoding="utf-8")
         self.fh.write(hdr + "\n")
         self.fh.flush()
@@ -553,7 +596,7 @@ def main():
             key = ("between", ti, si)
             r = ck.get(key)
             if r is None:
-                r = between(ns, s["shape"], t["shape"], lo, hi)
+                r = between(ns, s["shape"], t["shape"], lo, hi, floor=g_min)
                 r.update(te=ti, sean=si)
                 ck.put(key, r)
             else:
