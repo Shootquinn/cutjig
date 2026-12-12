@@ -1,11 +1,11 @@
 # cutjig: Core Cutter Test Jig
 
-Vertical test jig (30-6060 extrusion and printed parts) that holds a 90 to 105 mm rock core upright under the SBIR drill/iris core cutter. Work order: `workorder.md`. Built with the CR Agents method below; the method files are tracked from https://github.com/shootquinn/CR-Agents. Copyright Quinn Morley, all rights reserved (`LICENSE`).
+Vertical test jig (30-6060 extrusion and printed parts) that holds a 90 to 105 mm rock core upright under the SBIR drill/iris core cutter. Scope and work order: `research/quinn/gameplan.md` (section Scope). Built with the CR Agents method below; the method files are tracked from https://github.com/shootquinn/CR-Agents. Copyright Quinn Morley, all rights reserved (`LICENSE`).
 
 ## Contributors and layout
 
 - `research/<name>/` (quinn, sean): that contributor's gameplan, accumulator and `cr_scratch/`. Leave the other contributor's folder alone.
-- Shared design: `workorder.md`, `params.yaml`, `ASSEMBLY.md`, `bom_*.md`, `report_assumptions.md`, `build_parts/`, `tests/`, `output/`, `parts_cache/`, `docs/`, `context/`, `reference/`. Either contributor may change any of it through the LLM-PLM process.
+- Shared design: `params.yaml`, `ASSEMBLY.md`, `bom_*.md`, `report_assumptions.md`, `build_parts/`, `tests/`, `output/`, `parts_cache/`, `docs/`, `context/`, `reference/`. Either contributor may change any of it through the LLM-PLM process.
 - `.contributor` (gitignored): your name, one line. Sessions read it to find your folder.
 
 ## Getting started

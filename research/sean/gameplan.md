@@ -36,7 +36,7 @@
 - research/sean/cr_scratch/step8.4_engineer_work_order.md (sections 1, 6, 7: work order rows 1 to 31, merges M-1 to M-9), research/sean/cr_scratch/step2_lift_decision.md section 6
 - research/sean/cr_scratch/step8.6_engineer_exploratory.md, step8.6_designer_exploratory_gate.md, step8.6_loftsman_cross_review.md, step8.6_topologist_cross_review.md
 - research/sean/cr_scratch/step8_compaction_report.md (this compaction: removals, weld and machined-part list, params keys 8.6 changes)
-- workorder.md, ASSEMBLY.md, bom_stock_allocation.md, supplements/llm_plm_cad.md (7.2, 7.6), method/tdd_method.md
+- research/quinn/gameplan.md Scope (work order), ASSEMBLY.md, bom_stock_allocation.md, supplements/llm_plm_cad.md (7.2, 7.6), method/tdd_method.md
 **Date:** 2026-12-08
 **Current step:** 8.75 process repair (ruling 20; opened 2026-12-09 on Sean's word); 8.8 holds for it. Compacted 2026-12-08 on Quinn's authority (DECLARED).
 **lit_review:** no
@@ -197,7 +197,7 @@ The Manager opens this step. Each item states what the record shows and what clo
 
 **P-2 One test plan for the jig.**
 - Record: since Step 2 there is no test plan written to the end product. Contracts were step-scoped and rewritten at each step: A4-1 to A4-4 (8.3), a 170-test CAD suite on stubs (8.4), "8.5 suite rows", 54 ids retired with 11 re-pin groups and 67 new ids (8.6.2), re-pins again at 8.6.4 and 8.6.5, and 468 ids by the 8.6 close. Checks are spread across eleven pytest files, blockout_check.py, step2_check.py, step82_check.py, step83_audit.py, release_check.py and its own 40-case test file. method/tdd_method.md "On Test Count": "Avoid creating 5 tests for this document and 10 for this document ... it should be dedicated to the support of that single deliverable."
-- Write research/sean/jig_test_plan.md, one plan for the released jig: geometry and interfaces, clearances at every pose, ratings, stroke and capture, print budget, stock use, the release tables and the assembly order. Each test traces to workorder.md, a Quinn ruling, a Design Note or a cited source (A.10 item 2).
+- Write research/sean/jig_test_plan.md, one plan for the released jig: geometry and interfaces, clearances at every pose, ratings, stroke and capture, print budget, stock use, the release tables and the assembly order. Each test traces to research/quinn/gameplan.md Scope (work order), a Quinn ruling, a Design Note or a cited source (A.10 item 2).
 - Map every existing check id and pytest id to a plan row, or retire it with its reason. Step scripts stay as the means of running plan rows, not as separate contracts.
 - The Software Engineer reviews the plan; it runs red first on stub parts. From then on, step closes report plan rows. Re-pinning a plan value needs a Design Note naming who ruled.
 
@@ -407,7 +407,7 @@ Only open rows. Closed rows (Q1 to Q11, DN23-a to e, N1 to N19, batches 1 to 8) 
 
 ## Repository Sync
 
-Repo: https://github.com/Shootquinn/cutjig (public, all rights reserved). Contributors: quinn, sean. Each contributor has `research/<name>/` holding their gameplan, accumulator and `cr_scratch/`. The design files are shared: workorder.md, params.yaml, ASSEMBLY.md, bom_*.md, report_assumptions.md, build_parts/, tests/, output/, parts_cache/, docs/, context/, reference/. Either contributor may change any shared file; a change to the other contributor's design runs through LLM-PLM like any other change (FCStd wins, sync params first, re-run the tests). Never edit files in the other contributor's `research/<name>/`.
+Repo: https://github.com/Shootquinn/cutjig (public, all rights reserved). Contributors: quinn, sean. Each contributor has `research/<name>/` holding their gameplan, accumulator and `cr_scratch/`. The design files are shared: research/quinn/gameplan.md Scope (work order), params.yaml, ASSEMBLY.md, bom_*.md, report_assumptions.md, build_parts/, tests/, output/, parts_cache/, docs/, context/, reference/. Either contributor may change any shared file; a change to the other contributor's design runs through LLM-PLM like any other change (FCStd wins, sync params first, re-run the tests). Never edit files in the other contributor's `research/<name>/`.
 
 Every step in this gameplan carries these sync points:
 

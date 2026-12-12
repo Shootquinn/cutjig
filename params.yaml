@@ -18,7 +18,7 @@ iris:
 
 core:
   diameter_nominal: {value: 100, unit: mm, source: "INSITU2_text.md 406-407 (Phase I EDU cores); conflict: Figure 2 caption 186-188 says full-scale core diameter is above 100 mm", status: VERIFIED}
-  diameters: {value: [90.0, 92.5, 95.0, 97.5, 100.0, 102.5, 105.0], unit: mm, source: "workorder.md range 90 to 105; gate B3 seven collets at 2.5 mm (single source for core diameters and the collet family)", status: DECLARED}
+  diameters: {value: [90.0, 92.5, 95.0, 97.5, 100.0, 102.5, 105.0], unit: mm, source: "work order (research/quinn/gameplan.md Scope) range 90 to 105; gate B3 seven collets at 2.5 mm (single source for core diameters and the collet family)", status: DECLARED}
   tol: {value: 1.0, unit: mm, source: "Design Notes 12 assumption: covers Mines manufacturing variation; Phase I data replaces it", status: ASSUMED}
   length_capture: {value: 500, unit: mm, source: "gate B6 (capture goal 0.5 m)", status: DECLARED}
   length_install: {value: 750, unit: mm, source: "gate B6 (install 0.75 m)", status: DECLARED}
@@ -59,8 +59,8 @@ loads:
   hand_force_bar: {value: 100, unit: "N", source: "hand force on a tommy bar (research/quinn/cr_scratch/step3_designer_params.md S2-7c)", status: ASSUMED}
 
 drill:
-  tube_od: {value: 152.4, unit: mm, source: "workorder.md 6.00 in tubing OD; used as keep-out, NOT a cutter OD (Fact-Checker F-3)", status: ASSUMED}
-  tube_id: {value: 146.05, unit: mm, source: "workorder.md 5.75 in tubing ID; keep-out", status: ASSUMED}
+  tube_od: {value: 152.4, unit: mm, source: "work order (research/quinn/gameplan.md Scope) 6.00 in tubing OD; used as keep-out, NOT a cutter OD (Fact-Checker F-3)", status: ASSUMED}
+  tube_id: {value: 146.05, unit: mm, source: "work order (research/quinn/gameplan.md Scope) 5.75 in tubing ID; keep-out", status: ASSUMED}
   tube_wall: {value: 3.175, unit: mm, source: "(152.4 - 146.05) / 2", status: DERIVED}
   r_face_margin: {value: 10, unit: mm, source: "Design Notes 12: R_face = 76.2 + 10 mm", status: ASSUMED}
   r_face: {value: 86.2, unit: mm, source: "tube_od / 2 + r_face_margin", status: DERIVED}

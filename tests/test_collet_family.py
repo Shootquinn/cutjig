@@ -147,7 +147,7 @@ def test_C7_topology(d):
 
 # ---------------------------------------------------------------- C8 coverage (invariant: params arithmetic)
 # SRC: Core diameter tolerance | ASSUMED | research/quinn/gameplan.md 400 | key=core.tol
-# SRC: Core range 90 to 105 mm | CONTRACT | workorder.md
+# SRC: Core range 90 to 105 mm | CONTRACT | research/quinn/gameplan.md Scope (work order)
 # SRC: Core nominal 100 mm | VERIFIED | INSITU2_text.md phrase "pre-cast to 100 mm" (conflict: "is above 100 mm")
 def _uncovered(fam, params=None):
     p = params or P()

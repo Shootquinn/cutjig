@@ -7,7 +7,7 @@ Counts: DECLARED 160, ASSUMED 415, VERIFIED 39, DERIVED 222, total 836
 | `meta.units` | DECLARED | gameplan Design Notes 4 |
 | `meta.seed_date` | DECLARED | Step 1 run |
 | `iris.throat_open_radius` | DECLARED | gate B1 (research/quinn/cr_scratch/step0_human_gate_decisions.md) rules 54.2925 a radius; number at double_dong_params.py line 92 (re-read Step 1). A parameter: the new drill is being fabricated and it may change. Change the radius only; the diameter follows. |
-| `core.diameters` | DECLARED | workorder.md range 90 to 105; gate B3 seven collets at 2.5 mm (single source for core diameters and the collet family) |
+| `core.diameters` | DECLARED | work order (research/quinn/gameplan.md Scope) range 90 to 105; gate B3 seven collets at 2.5 mm (single source for core diameters and the collet family) |
 | `core.tol` | ASSUMED | Design Notes 12 assumption: covers Mines manufacturing variation; Phase I data replaces it |
 | `core.length_capture` | DECLARED | gate B6 (capture goal 0.5 m) |
 | `core.length_install` | DECLARED | gate B6 (install 0.75 m) |
@@ -28,8 +28,8 @@ Counts: DECLARED 160, ASSUMED 415, VERIFIED 39, DERIVED 222, total 836
 | `loads.lateral` | ASSUMED | lateral load on the core at 106.4 mm or more above the holder (research/quinn/cr_scratch/step2_system_concept.md decision 3a) |
 | `loads.nut_torque_abuse` | ASSUMED | abuse torque (research/quinn/cr_scratch/step3_designer_params.md S2-7c); axial about 0.8 kN by linear scaling of 1.6 kN at 50 N m; ten-member check runs in Step 5 |
 | `loads.hand_force_bar` | ASSUMED | hand force on a tommy bar (research/quinn/cr_scratch/step3_designer_params.md S2-7c) |
-| `drill.tube_od` | ASSUMED | workorder.md 6.00 in tubing OD; used as keep-out, NOT a cutter OD (Fact-Checker F-3) |
-| `drill.tube_id` | ASSUMED | workorder.md 5.75 in tubing ID; keep-out |
+| `drill.tube_od` | ASSUMED | work order (research/quinn/gameplan.md Scope) 6.00 in tubing OD; used as keep-out, NOT a cutter OD (Fact-Checker F-3) |
+| `drill.tube_id` | ASSUMED | work order (research/quinn/gameplan.md Scope) 5.75 in tubing ID; keep-out |
 | `drill.r_face_margin` | ASSUMED | Design Notes 12: R_face = 76.2 + 10 mm |
 | `drill.kerf_standoff` | ASSUMED | double_dong_params.py 372-378: head tip to kerf SPHERE CENTRE, 7 in model, not the pinch plane; carried to the 6 in drill by assumption |
 | `collets.count` | DECLARED | gate B3 |
