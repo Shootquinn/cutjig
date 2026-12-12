@@ -1,0 +1,98 @@
+# FreeCAD GUI renders of the top tie ring (Quinn: renders come from FreeCAD). Run from the repo root:
+#   "C:/Users/Quinn Morley/AppData/Local/Programs/FreeCAD 1.1/bin/freecad.exe" tests/probes/render_top_ring_gui.FCMacro
+# Per segment: output/step8/renders/top_ring_<id>_{iso,under,top}.png (1600 x 1000, white) and top_ring_<id>.png (the three side by side).
+# Ring on the towers (output/step8/top_ring_check.step): top_ring_on_towers_{iso,under,front}.png and top_ring_on_towers.png. Sentinel TOP_RING_GUI_RENDER_OK.
+import os
+import pathlib
+import traceback
+
+import FreeCAD as App
+import FreeCADGui as Gui
+
+ROOT = pathlib.Path(os.getcwd())
+OUTD = ROOT / "output" / "step8" / "renders"
+W, H = 1600, 1000
+RING = (0.80, 0.52, 0.25)
+TOWER = (0.62, 0.64, 0.68)
+GUIDE = (0.45, 0.55, 0.72)
+
+
+def colour(o, c):
+    vo = o.ViewObject
+    try:
+        vo.ShapeColor = c
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        vo.DisplayMode = "Flat Lines" if "Flat Lines" in vo.listDisplayModes() else vo.DisplayMode
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def snap(view, name, kind):
+    if kind == "iso":
+        view.viewIsometric()
+    elif kind == "under":
+        view.viewIsometric()
+        view.setCameraOrientation(App.Rotation(App.Vector(1, 0, 0), 180).multiply(view.getCameraOrientation()))
+    elif kind == "top":
+        view.viewTop()
+    elif kind == "front":
+        view.viewFront()
+    view.fitAll()
+    Gui.updateGui()
+    p = OUTD / f"{name}_{kind}.png"
+    view.saveImage(str(p), W, H, "White")
+    return p
+
+
+def compose(paths, out):
+    from PySide import QtGui
+    imgs = [QtGui.QImage(str(p)) for p in paths]
+    canvas = QtGui.QImage(W * len(imgs), H, QtGui.QImage.Format_RGB32)
+    canvas.fill(QtGui.QColor("white"))
+    qp = QtGui.QPainter(canvas)
+    for i, im in enumerate(imgs):
+        qp.drawImage(i * W, 0, im)
+    qp.end()
+    canvas.save(str(out))
+
+
+try:
+    OUTD.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for part in ("top_ring_tower", "top_ring_bridge"):
+        doc = App.openDocument(str(ROOT / "parts_cache" / "step8" / f"{part}.FCStd"))
+        Gui.updateGui()
+        bodies = [o for o in doc.Objects if o.TypeId == "PartDesign::Body"]
+        for b in bodies:
+            for o in doc.Objects:
+                if hasattr(o, "ViewObject") and o.ViewObject is not None:
+                    o.ViewObject.Visibility = False
+            b.ViewObject.Visibility = True
+            b.Tip.ViewObject.Visibility = True
+            colour(b, RING)
+            colour(b.Tip, RING)
+            view = Gui.getDocument(doc.Name).ActiveView
+            shots = [snap(view, b.Label, k) for k in ("iso", "under", "top")]
+            compose(shots, OUTD / f"{b.Label}.png")
+            n += 1
+            print("TOP_RING_GUI_RENDER", b.Label, flush=True)
+        App.closeDocument(doc.Name)
+    import Import
+    doc = App.newDocument("top_ring_check")
+    Import.insert(str(ROOT / "output" / "step8" / "top_ring_check.step"), doc.Name)
+    Gui.updateGui()
+    for o in doc.Objects:
+        if getattr(o, "ViewObject", None) is None or not hasattr(o, "Shape"):
+            continue
+        lab = o.Label
+        colour(o, RING if lab.startswith("top_ring") else GUIDE if lab.startswith("top_guide") else TOWER)
+    view = Gui.getDocument(doc.Name).ActiveView
+    shots = [snap(view, "top_ring_on_towers", k) for k in ("iso", "under", "front")]
+    compose(shots, OUTD / "top_ring_on_towers.png")
+    print(f"TOP_RING_GUI_RENDER_OK {n} segments + assembly", flush=True)
+except Exception:  # noqa: BLE001
+    print(traceback.format_exc(), flush=True)
+    print("TOP_RING_GUI_RENDER_FAIL", flush=True)
+os._exit(0)

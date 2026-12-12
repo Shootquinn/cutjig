@@ -1,0 +1,1585 @@
+{
+ "sentinel": "TOP_RING_CHECK_OK",
+ "pose_dz": {
+  "load": 125.0,
+  "start": 0.0,
+  "capture_end": -500.0,
+  "park": 130.16,
+  "top_stop": 135.16
+ },
+ "join_dz": 1832.39,
+ "g_min": 10.0,
+ "sweep_step": 5.0,
+ "solids": {
+  "top_ring_tower_a": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 440270.1
+  },
+  "top_ring_tower_b": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 440270.1
+  },
+  "top_ring_tower_c": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 440270.1
+  },
+  "top_ring_bridge_90": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 387530.0
+  },
+  "top_ring_bridge_210": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 387530.0
+  },
+  "top_ring_bridge_330": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 387530.0
+  }
+ },
+ "bed": {
+  "top_ring_tower_a": {
+   "spin_deg": 165.0,
+   "x": 282.78,
+   "y": 282.78,
+   "z": 52.0,
+   "fits": true,
+   "face_on_bed": "plate top (part flipped)"
+  },
+  "top_ring_tower_b": {
+   "spin_deg": 15.0,
+   "x": 282.78,
+   "y": 282.78,
+   "z": 52.0,
+   "fits": true,
+   "face_on_bed": "plate top (part flipped)"
+  },
+  "top_ring_tower_c": {
+   "spin_deg": 135.0,
+   "x": 282.78,
+   "y": 282.78,
+   "z": 52.0,
+   "fits": true,
+   "face_on_bed": "plate top (part flipped)"
+  },
+  "top_ring_bridge_90": {
+   "spin_deg": 135.0,
+   "x": 283.51,
+   "y": 283.51,
+   "z": 42.0,
+   "fits": true,
+   "face_on_bed": "plate top (part flipped)"
+  },
+  "top_ring_bridge_210": {
+   "spin_deg": 15.0,
+   "x": 283.51,
+   "y": 283.51,
+   "z": 42.0,
+   "fits": true,
+   "face_on_bed": "plate top (part flipped)"
+  },
+  "top_ring_bridge_330": {
+   "spin_deg": 75.0,
+   "x": 283.51,
+   "y": 283.51,
+   "z": 42.0,
+   "fits": true,
+   "face_on_bed": "plate top (part flipped)"
+  }
+ },
+ "worst": [
+  {
+   "ring": "top_ring_bridge_90",
+   "other": "te_motor_envelope_n23_90",
+   "src": "topend",
+   "pose": "load",
+   "least": 10.0,
+   "common_mm3": 0.0,
+   "by_design": null
+  },
+  {
+   "ring": "top_ring_bridge_90",
+   "other": "te_motor_envelope_n23_90",
+   "src": "topend",
+   "pose": "park",
+   "least": 10.0,
+   "common_mm3": 0.0,
+   "by_design": null
+  },
+  {
+   "ring": "top_ring_bridge_90",
+   "other": "te_motor_envelope_n23_90",
+   "src": "topend",
+   "pose": "top_stop",
+   "least": 10.0,
+   "common_mm3": 0.0,
+   "by_design": null
+  },
+  {
+   "ring": "top_ring_bridge_210",
+   "other": "te_motor_envelope_n23_210",
+   "src": "topend",
+   "pose": "load",
+   "least": 10.0,
+   "common_mm3": 0.0,
+   "by_design": null
+  },
+  {
+   "ring": "top_ring_bridge_210",
+   "other": "te_motor_envelope_n23_210",
+   "src": "topend",
+   "pose": "park",
+   "least": 10.0,
+   "common_mm3": 0.0,
+   "by_design": null
+  },
+  {
+   "ring": "top_ring_bridge_210",
+   "other": "te_motor_envelope_n23_210",
+   "src": "topend",
+   "pose": "top_stop",
+   "least": 10.0,
+   "common_mm3": 0.0,
+   "by_design": null
+  },
+  {
+   "ring": "top_ring_bridge_330",
+   "other": "te_motor_envelope_n23_330",
+   "src": "topend",
+   "pose": "load",
+   "least": 10.0,
+   "common_mm3": 0.0,
+   "by_design": null
+  },
+  {
+   "ring": "top_ring_bridge_330",
+   "other": "te_motor_envelope_n23_330",
+   "src": "topend",
+   "pose": "park",
+   "least": 10.0,
+   "common_mm3": 0.0,
+   "by_design": null
+  },
+  {
+   "ring": "top_ring_bridge_330",
+   "other": "te_motor_envelope_n23_330",
+   "src": "topend",
+   "pose": "top_stop",
+   "least": 10.0,
+   "common_mm3": 0.0,
+   "by_design": null
+  },
+  {
+   "ring": "top_ring_bridge_90",
+   "other": "te_motor_envelope_n23_90",
+   "src": "topend",
+   "least": 10.0,
+   "dz": 55.0,
+   "pose": "sweep"
+  },
+  {
+   "ring": "top_ring_bridge_210",
+   "other": "te_motor_envelope_n23_210",
+   "src": "topend",
+   "least": 10.0,
+   "dz": 55.0,
+   "pose": "sweep"
+  },
+  {
+   "ring": "top_ring_bridge_330",
+   "other": "te_motor_envelope_n23_330",
+   "src": "topend",
+   "least": 10.0,
+   "dz": 90.0,
+   "pose": "sweep"
+  },
+  {
+   "ring": "top_ring_tower_a",
+   "other": "top_guide_a",
+   "src": "sean",
+   "pose": "load",
+   "least": 10.403,
+   "common_mm3": 0.0,
+   "by_design": null
+  },
+  {
+   "ring": "top_ring_tower_b",
+   "other": "top_guide_b",
+   "src": "sean",
+   "pose": "load",
+   "least": 10.403,
+   "common_mm3": 0.0,
+   "by_design": null
+  },
+  {
+   "ring": "top_ring_tower_c",
+   "other": "top_guide_c",
+   "src": "sean",
+   "pose": "load",
+   "least": 10.403,
+   "common_mm3": 0.0,
+   "by_design": null
+  },
+  {
+   "ring": "top_ring_tower_a",
+   "other": "rail_lift_a",
+   "src": "sean",
+   "pose": "load",
+   "least": 16.075,
+   "common_mm3": 0.0,
+   "by_design": null
+  },
+  {
+   "ring": "top_ring_tower_a",
+   "other": "rail_stab_a",
+   "src": "sean",
+   "pose": "load",
+   "least": 16.075,
+   "common_mm3": 0.0,
+   "by_design": null
+  },
+  {
+   "ring": "top_ring_tower_b",
+   "other": "rail_lift_b",
+   "src": "sean",
+   "pose": "load",
+   "least": 16.075,
+   "common_mm3": 0.0,
+   "by_design": null
+  },
+  {
+   "ring": "top_ring_tower_b",
+   "other": "rail_stab_b",
+   "src": "sean",
+   "pose": "load",
+   "least": 16.075,
+   "common_mm3": 0.0,
+   "by_design": null
+  },
+  {
+   "ring": "top_ring_tower_c",
+   "other": "rail_lift_c",
+   "src": "sean",
+   "pose": "load",
+   "least": 16.075,
+   "common_mm3": 0.0,
+   "by_design": null
+  },
+  {
+   "ring": "top_ring_tower_c",
+   "other": "rail_stab_c",
+   "src": "sean",
+   "pose": "load",
+   "least": 16.075,
+   "common_mm3": 0.0,
+   "by_design": null
+  },
+  {
+   "ring": "top_ring_bridge_90",
+   "other": "te_motor_envelope_n17_90",
+   "src": "topend",
+   "least": 17.0,
+   "dz": 5.0,
+   "pose": "sweep"
+  },
+  {
+   "ring": "top_ring_bridge_210",
+   "other": "te_motor_envelope_n17_210",
+   "src": "topend",
+   "least": 17.0,
+   "dz": 5.0,
+   "pose": "sweep"
+  },
+  {
+   "ring": "top_ring_bridge_330",
+   "other": "te_motor_envelope_n17_330",
+   "src": "topend",
+   "least": 17.0,
+   "dz": 5.0,
+   "pose": "sweep"
+  },
+  {
+   "ring": "top_ring_bridge_90",
+   "other": "te_motor_envelope_n17_90",
+   "src": "topend",
+   "pose": "start",
+   "least": 17.036,
+   "common_mm3": 0.0,
+   "by_design": null
+  }
+ ],
+ "fails": [],
+ "by_design": [
+  {
+   "ring": "top_ring_tower_a",
+   "other": "head_tower_a_2",
+   "src": "sean",
+   "pose": "load",
+   "least": 1.2,
+   "common_mm3": 0.0,
+   "by_design": "seat on its tower / stop-face lock nut in its pocket"
+  },
+  {
+   "ring": "top_ring_tower_a",
+   "other": "head_tower_a_3",
+   "src": "sean",
+   "pose": "load",
+   "least": 1.2,
+   "common_mm3": 0.0,
+   "by_design": "seat on its tower / stop-face lock nut in its pocket"
+  },
+  {
+   "ring": "top_ring_tower_a",
+   "other": "tower_a",
+   "src": "sean",
+   "pose": "load",
+   "least": 0.0,
+   "common_mm3": 0.0,
+   "by_design": "seat on its tower / stop-face lock nut in its pocket"
+  },
+  {
+   "ring": "top_ring_tower_b",
+   "other": "head_tower_b_2",
+   "src": "sean",
+   "pose": "load",
+   "least": 1.2,
+   "common_mm3": 0.0,
+   "by_design": "seat on its tower / stop-face lock nut in its pocket"
+  },
+  {
+   "ring": "top_ring_tower_b",
+   "other": "head_tower_b_3",
+   "src": "sean",
+   "pose": "load",
+   "least": 1.2,
+   "common_mm3": 0.0,
+   "by_design": "seat on its tower / stop-face lock nut in its pocket"
+  },
+  {
+   "ring": "top_ring_tower_b",
+   "other": "tower_b",
+   "src": "sean",
+   "pose": "load",
+   "least": 0.0,
+   "common_mm3": 0.0,
+   "by_design": "seat on its tower / stop-face lock nut in its pocket"
+  },
+  {
+   "ring": "top_ring_tower_c",
+   "other": "head_tower_c_2",
+   "src": "sean",
+   "pose": "load",
+   "least": 1.2,
+   "common_mm3": 0.0,
+   "by_design": "seat on its tower / stop-face lock nut in its pocket"
+  },
+  {
+   "ring": "top_ring_tower_c",
+   "other": "head_tower_c_3",
+   "src": "sean",
+   "pose": "load",
+   "least": 1.2,
+   "common_mm3": 0.0,
+   "by_design": "seat on its tower / stop-face lock nut in its pocket"
+  },
+  {
+   "ring": "top_ring_tower_c",
+   "other": "tower_c",
+   "src": "sean",
+   "pose": "load",
+   "least": 0.0,
+   "common_mm3": 0.0,
+   "by_design": "seat on its tower / stop-face lock nut in its pocket"
+  },
+  {
+   "ring": "top_ring_bridge_210",
+   "other": "top_ring_tower_a",
+   "src": "ring",
+   "pose": "all",
+   "least": 0.0,
+   "common_mm3": 0.043,
+   "by_design": "stacked lap"
+  },
+  {
+   "ring": "top_ring_bridge_210",
+   "other": "top_ring_tower_c",
+   "src": "ring",
+   "pose": "all",
+   "least": 0.0,
+   "common_mm3": 0.0,
+   "by_design": "stacked lap"
+  },
+  {
+   "ring": "top_ring_bridge_330",
+   "other": "top_ring_tower_b",
+   "src": "ring",
+   "pose": "all",
+   "least": 0.0,
+   "common_mm3": 0.0,
+   "by_design": "stacked lap"
+  },
+  {
+   "ring": "top_ring_bridge_330",
+   "other": "top_ring_tower_c",
+   "src": "ring",
+   "pose": "all",
+   "least": 0.0,
+   "common_mm3": 0.043,
+   "by_design": "stacked lap"
+  },
+  {
+   "ring": "top_ring_bridge_90",
+   "other": "top_ring_tower_a",
+   "src": "ring",
+   "pose": "all",
+   "least": 0.0,
+   "common_mm3": 0.0,
+   "by_design": "stacked lap"
+  },
+  {
+   "ring": "top_ring_bridge_90",
+   "other": "top_ring_tower_b",
+   "src": "ring",
+   "pose": "all",
+   "least": 0.0,
+   "common_mm3": 0.043,
+   "by_design": "stacked lap"
+  }
+ ],
+ "by_design_overlap": [
+  {
+   "ring": "top_ring_bridge_210",
+   "other": "top_ring_tower_a",
+   "src": "ring",
+   "pose": "all",
+   "least": 0.0,
+   "common_mm3": 0.043,
+   "by_design": "stacked lap"
+  },
+  {
+   "ring": "top_ring_bridge_330",
+   "other": "top_ring_tower_c",
+   "src": "ring",
+   "pose": "all",
+   "least": 0.0,
+   "common_mm3": 0.043,
+   "by_design": "stacked lap"
+  },
+  {
+   "ring": "top_ring_bridge_90",
+   "other": "top_ring_tower_b",
+   "src": "ring",
+   "pose": "all",
+   "least": 0.0,
+   "common_mm3": 0.043,
+   "by_design": "stacked lap"
+  }
+ ],
+ "n_pairs": 357,
+ "n_sweep": 116,
+ "te_candidates": [
+  "te_bushing_drill_210_in",
+  "te_bushing_drill_210_out",
+  "te_bushing_drill_330_in",
+  "te_bushing_drill_330_out",
+  "te_bushing_drill_90_in",
+  "te_bushing_drill_90_out",
+  "te_bushing_iris_210_in",
+  "te_bushing_iris_210_out",
+  "te_bushing_iris_330_in",
+  "te_bushing_iris_330_out",
+  "te_bushing_iris_90_in",
+  "te_bushing_iris_90_out",
+  "te_jaw_coupling_drill_210",
+  "te_jaw_coupling_drill_330",
+  "te_jaw_coupling_drill_90",
+  "te_jaw_coupling_iris_210",
+  "te_jaw_coupling_iris_330",
+  "te_jaw_coupling_iris_90",
+  "te_motor_envelope_n17_210",
+  "te_motor_envelope_n17_330",
+  "te_motor_envelope_n17_90",
+  "te_motor_envelope_n23_210",
+  "te_motor_envelope_n23_330",
+  "te_motor_envelope_n23_90",
+  "te_pinion_drill_210",
+  "te_pinion_drill_330",
+  "te_pinion_iris_210",
+  "te_pinion_iris_330",
+  "te_stub_shaft_drill_210",
+  "te_stub_shaft_drill_330",
+  "te_stub_shaft_drill_90",
+  "te_stub_shaft_iris_210",
+  "te_stub_shaft_iris_330",
+  "te_stub_shaft_iris_90",
+  "te_support_box_210",
+  "te_support_box_330",
+  "te_support_box_90"
+ ],
+ "te_rotating_skipped_by_radius": [
+  {
+   "id": "te_backcap_cup",
+   "r_bound": 166.88
+  },
+  {
+   "id": "te_backcap_plate",
+   "r_bound": 155.56
+  },
+  {
+   "id": "te_carrier_out_top",
+   "r_bound": 130.11
+  },
+  {
+   "id": "te_cross_pin",
+   "r_bound": 14.08
+  },
+  {
+   "id": "te_cross_pin_drill_090",
+   "r_bound": 203.46
+  },
+  {
+   "id": "te_cross_pin_drill_210",
+   "r_bound": 217.62
+  },
+  {
+   "id": "te_cross_pin_drill_330",
+   "r_bound": 217.62
+  },
+  {
+   "id": "te_cross_pin_iris_090",
+   "r_bound": 203.46
+  },
+  {
+   "id": "te_cross_pin_iris_210",
+   "r_bound": 217.62
+  },
+  {
+   "id": "te_cross_pin_iris_330",
+   "r_bound": 217.62
+  },
+  {
+   "id": "te_dowel_barrel_030",
+   "r_bound": 119.74
+  },
+  {
+   "id": "te_dowel_barrel_090",
+   "r_bound": 118.02
+  },
+  {
+   "id": "te_dowel_barrel_150",
+   "r_bound": 119.74
+  },
+  {
+   "id": "te_dowel_barrel_210",
+   "r_bound": 119.74
+  },
+  {
+   "id": "te_dowel_barrel_270",
+   "r_bound": 118.02
+  },
+  {
+   "id": "te_dowel_barrel_330",
+   "r_bound": 119.74
+  },
+  {
+   "id": "te_dowel_iris_flange_030",
+   "r_bound": 122.73
+  },
+  {
+   "id": "te_dowel_iris_flange_090",
+   "r_bound": 122.02
+  },
+  {
+   "id": "te_dowel_iris_flange_150",
+   "r_bound": 122.73
+  },
+  {
+   "id": "te_dowel_iris_flange_210",
+   "r_bound": 122.73
+  },
+  {
+   "id": "te_dowel_iris_flange_270",
+   "r_bound": 122.02
+  },
+  {
+   "id": "te_dowel_iris_flange_330",
+   "r_bound": 122.73
+  },
+  {
+   "id": "te_dowel_ring_pin_out_090",
+   "r_bound": 118.02
+  },
+  {
+   "id": "te_dowel_ring_pin_out_210",
+   "r_bound": 119.74
+  },
+  {
+   "id": "te_dowel_ring_pin_out_330",
+   "r_bound": 119.74
+  },
+  {
+   "id": "te_dowel_ring_pin_in_090",
+   "r_bound": 118.02
+  },
+  {
+   "id": "te_dowel_ring_pin_in_210",
+   "r_bound": 119.74
+  },
+  {
+   "id": "te_dowel_ring_pin_in_330",
+   "r_bound": 119.74
+  },
+  {
+   "id": "te_drill_flange",
+   "r_bound": 237.97
+  },
+  {
+   "id": "te_head_flange_00",
+   "r_bound": 115.61
+  },
+  {
+   "id": "te_nut_flange_00",
+   "r_bound": 116.38
+  },
+  {
+   "id": "te_head_flange_01",
+   "r_bound": 117.34
+  },
+  {
+   "id": "te_nut_flange_01",
+   "r_bound": 117.74
+  },
+  {
+   "id": "te_head_flange_02",
+   "r_bound": 117.34
+  },
+  {
+   "id": "te_nut_flange_02",
+   "r_bound": 117.74
+  },
+  {
+   "id": "te_head_flange_03",
+   "r_bound": 115.61
+  },
+  {
+   "id": "te_nut_flange_03",
+   "r_bound": 116.38
+  },
+  {
+   "id": "te_head_flange_04",
+   "r_bound": 117.34
+  },
+  {
+   "id": "te_nut_flange_04",
+   "r_bound": 117.74
+  },
+  {
+   "id": "te_head_flange_05",
+   "r_bound": 117.34
+  },
+  {
+   "id": "te_nut_flange_05",
+   "r_bound": 117.74
+  },
+  {
+   "id": "te_head_flange_06",
+   "r_bound": 115.61
+  },
+  {
+   "id": "te_nut_flange_06",
+   "r_bound": 116.38
+  },
+  {
+   "id": "te_head_flange_07",
+   "r_bound": 117.34
+  },
+  {
+   "id": "te_nut_flange_07",
+   "r_bound": 117.74
+  },
+  {
+   "id": "te_head_flange_08",
+   "r_bound": 117.34
+  },
+  {
+   "id": "te_nut_flange_08",
+   "r_bound": 117.74
+  },
+  {
+   "id": "te_head_flange_09",
+   "r_bound": 115.61
+  },
+  {
+   "id": "te_nut_flange_09",
+   "r_bound": 116.38
+  },
+  {
+   "id": "te_head_flange_10",
+   "r_bound": 117.34
+  },
+  {
+   "id": "te_nut_flange_10",
+   "r_bound": 117.74
+  },
+  {
+   "id": "te_head_flange_11",
+   "r_bound": 117.34
+  },
+  {
+   "id": "te_nut_flange_11",
+   "r_bound": 117.74
+  },
+  {
+   "id": "te_head_box_090_238_m",
+   "r_bound": 244.84
+  },
+  {
+   "id": "te_head_box_090_238_p",
+   "r_bound": 244.84
+  },
+  {
+   "id": "te_head_box_090_252_m",
+   "r_bound": 258.75
+  },
+  {
+   "id": "te_head_box_090_252_p",
+   "r_bound": 258.75
+  },
+  {
+   "id": "te_head_box_210_238_m",
+   "r_bound": 245.92
+  },
+  {
+   "id": "te_head_box_210_238_p",
+   "r_bound": 246.3
+  },
+  {
+   "id": "te_head_box_210_252_m",
+   "r_bound": 259.86
+  },
+  {
+   "id": "te_head_box_210_252_p",
+   "r_bound": 260.22
+  },
+  {
+   "id": "te_head_box_330_238_m",
+   "r_bound": 246.3
+  },
+  {
+   "id": "te_head_box_330_238_p",
+   "r_bound": 245.92
+  },
+  {
+   "id": "te_head_box_330_252_m",
+   "r_bound": 260.22
+  },
+  {
+   "id": "te_head_box_330_252_p",
+   "r_bound": 259.86
+  },
+  {
+   "id": "te_head_carrier_090",
+   "r_bound": 85.15
+  },
+  {
+   "id": "te_nut_carrier_090",
+   "r_bound": 84.71
+  },
+  {
+   "id": "te_head_carrier_210",
+   "r_bound": 86.85
+  },
+  {
+   "id": "te_nut_carrier_210",
+   "r_bound": 85.8
+  },
+  {
+   "id": "te_head_carrier_330",
+   "r_bound": 86.85
+  },
+  {
+   "id": "te_nut_carrier_330",
+   "r_bound": 85.8
+  },
+  {
+   "id": "te_head_retainer_in_a",
+   "r_bound": 83.57
+  },
+  {
+   "id": "te_head_retainer_in_b",
+   "r_bound": 84.44
+  },
+  {
+   "id": "te_head_retainer_in_c",
+   "r_bound": 84.89
+  },
+  {
+   "id": "te_head_retainer_in_d",
+   "r_bound": 84.89
+  },
+  {
+   "id": "te_head_retainer_in_e",
+   "r_bound": 84.44
+  },
+  {
+   "id": "te_nut_box_090_238_m",
+   "r_bound": 244.94
+  },
+  {
+   "id": "te_nut_box_090_238_p",
+   "r_bound": 244.94
+  },
+  {
+   "id": "te_nut_box_090_252_m",
+   "r_bound": 258.84
+  },
+  {
+   "id": "te_nut_box_090_252_p",
+   "r_bound": 258.84
+  },
+  {
+   "id": "te_nut_box_210_238_m",
+   "r_bound": 246.63
+  },
+  {
+   "id": "te_nut_box_210_238_p",
+   "r_bound": 246.92
+  },
+  {
+   "id": "te_nut_box_210_252_m",
+   "r_bound": 260.57
+  },
+  {
+   "id": "te_nut_box_210_252_p",
+   "r_bound": 260.84
+  },
+  {
+   "id": "te_nut_box_330_238_m",
+   "r_bound": 246.92
+  },
+  {
+   "id": "te_nut_box_330_238_p",
+   "r_bound": 246.63
+  },
+  {
+   "id": "te_nut_box_330_252_m",
+   "r_bound": 260.84
+  },
+  {
+   "id": "te_nut_box_330_252_p",
+   "r_bound": 260.57
+  },
+  {
+   "id": "te_nut_n23_090_0",
+   "r_bound": 253.33
+  },
+  {
+   "id": "te_head_n23_090_0",
+   "r_bound": 269.27
+  },
+  {
+   "id": "te_nut_n23_090_1",
+   "r_bound": 253.33
+  },
+  {
+   "id": "te_head_n23_090_1",
+   "r_bound": 269.27
+  },
+  {
+   "id": "te_nut_n23_090_2",
+   "r_bound": 253.33
+  },
+  {
+   "id": "te_head_n23_090_2",
+   "r_bound": 269.27
+  },
+  {
+   "id": "te_nut_n23_090_3",
+   "r_bound": 253.33
+  },
+  {
+   "id": "te_head_n23_090_3",
+   "r_bound": 269.27
+  },
+  {
+   "id": "te_head_n17_090_0",
+   "r_bound": 252.49
+  },
+  {
+   "id": "te_head_n17_090_1",
+   "r_bound": 252.49
+  },
+  {
+   "id": "te_head_n17_090_2",
+   "r_bound": 252.49
+  },
+  {
+   "id": "te_head_n17_090_3",
+   "r_bound": 252.49
+  },
+  {
+   "id": "te_nut_n23_210_0",
+   "r_bound": 256.57
+  },
+  {
+   "id": "te_head_n23_210_0",
+   "r_bound": 272.72
+  },
+  {
+   "id": "te_nut_n23_210_1",
+   "r_bound": 256.2
+  },
+  {
+   "id": "te_head_n23_210_1",
+   "r_bound": 272.36
+  },
+  {
+   "id": "te_nut_n23_210_2",
+   "r_bound": 256.2
+  },
+  {
+   "id": "te_head_n23_210_2",
+   "r_bound": 272.36
+  },
+  {
+   "id": "te_nut_n23_210_3",
+   "r_bound": 256.57
+  },
+  {
+   "id": "te_head_n23_210_3",
+   "r_bound": 272.72
+  },
+  {
+   "id": "te_head_n17_210_0",
+   "r_bound": 254.77
+  },
+  {
+   "id": "te_head_n17_210_1",
+   "r_bound": 254.6
+  },
+  {
+   "id": "te_head_n17_210_2",
+   "r_bound": 254.6
+  },
+  {
+   "id": "te_head_n17_210_3",
+   "r_bound": 254.77
+  },
+  {
+   "id": "te_nut_n23_330_0",
+   "r_bound": 256.2
+  },
+  {
+   "id": "te_head_n23_330_0",
+   "r_bound": 272.36
+  },
+  {
+   "id": "te_nut_n23_330_1",
+   "r_bound": 256.57
+  },
+  {
+   "id": "te_head_n23_330_1",
+   "r_bound": 272.72
+  },
+  {
+   "id": "te_nut_n23_330_2",
+   "r_bound": 256.57
+  },
+  {
+   "id": "te_head_n23_330_2",
+   "r_bound": 272.72
+  },
+  {
+   "id": "te_nut_n23_330_3",
+   "r_bound": 256.2
+  },
+  {
+   "id": "te_head_n23_330_3",
+   "r_bound": 272.36
+  },
+  {
+   "id": "te_head_n17_330_0",
+   "r_bound": 254.6
+  },
+  {
+   "id": "te_head_n17_330_1",
+   "r_bound": 254.77
+  },
+  {
+   "id": "te_head_n17_330_2",
+   "r_bound": 254.77
+  },
+  {
+   "id": "te_head_n17_330_3",
+   "r_bound": 254.6
+  },
+  {
+   "id": "te_ptfe_sun_tie",
+   "r_bound": 8.49
+  },
+  {
+   "id": "te_head_sun_tie",
+   "r_bound": 6.01
+  },
+  {
+   "id": "te_nut_sun_tie",
+   "r_bound": 6.11
+  },
+  {
+   "id": "te_iris_bevel",
+   "r_bound": 237.97
+  },
+  {
+   "id": "te_iris_flange",
+   "r_bound": 178.19
+  },
+  {
+   "id": "te_pinion_drill_090",
+   "r_bound": 281.76
+  },
+  {
+   "id": "te_pinion_iris_090",
+   "r_bound": 281.76
+  },
+  {
+   "id": "te_planet_in_018",
+   "r_bound": 107.76
+  },
+  {
+   "id": "te_planet_in_090",
+   "r_bound": 103.56
+  },
+  {
+   "id": "te_planet_in_162",
+   "r_bound": 107.76
+  },
+  {
+   "id": "te_planet_in_234",
+   "r_bound": 109.91
+  },
+  {
+   "id": "te_planet_in_306",
+   "r_bound": 109.91
+  },
+  {
+   "id": "te_planet_out_030",
+   "r_bound": 117.2
+  },
+  {
+   "id": "te_planet_out_150",
+   "r_bound": 117.2
+  },
+  {
+   "id": "te_planet_out_270",
+   "r_bound": 109.21
+  },
+  {
+   "id": "te_planet_pin_in_a",
+   "r_bound": 88.36
+  },
+  {
+   "id": "te_planet_pin_in_b",
+   "r_bound": 90.23
+  },
+  {
+   "id": "te_planet_pin_in_c",
+   "r_bound": 91.19
+  },
+  {
+   "id": "te_planet_pin_in_d",
+   "r_bound": 91.19
+  },
+  {
+   "id": "te_planet_pin_in_e",
+   "r_bound": 90.23
+  },
+  {
+   "id": "te_planet_pin_out_a",
+   "r_bound": 73.75
+  },
+  {
+   "id": "te_planet_pin_out_b",
+   "r_bound": 73.75
+  },
+  {
+   "id": "te_planet_pin_out_c",
+   "r_bound": 70.71
+  },
+  {
+   "id": "te_ptfe_washer_aft",
+   "r_bound": 42.43
+  },
+  {
+   "id": "te_ptfe_washer_bottom",
+   "r_bound": 118.79
+  },
+  {
+   "id": "te_ptfe_washer_sun_upper",
+   "r_bound": 28.28
+  },
+  {
+   "id": "te_race_ball_00",
+   "r_bound": 157.48
+  },
+  {
+   "id": "te_race_ball_01",
+   "r_bound": 157.97
+  },
+  {
+   "id": "te_race_ball_02",
+   "r_bound": 158.42
+  },
+  {
+   "id": "te_race_ball_03",
+   "r_bound": 158.81
+  },
+  {
+   "id": "te_race_ball_04",
+   "r_bound": 159.15
+  },
+  {
+   "id": "te_race_ball_05",
+   "r_bound": 159.43
+  },
+  {
+   "id": "te_race_ball_06",
+   "r_bound": 159.66
+  },
+  {
+   "id": "te_race_ball_07",
+   "r_bound": 159.83
+  },
+  {
+   "id": "te_race_ball_08",
+   "r_bound": 159.93
+  },
+  {
+   "id": "te_race_ball_09",
+   "r_bound": 159.98
+  },
+  {
+   "id": "te_race_ball_10",
+   "r_bound": 159.96
+  },
+  {
+   "id": "te_race_ball_11",
+   "r_bound": 159.89
+  },
+  {
+   "id": "te_race_ball_12",
+   "r_bound": 159.75
+  },
+  {
+   "id": "te_race_ball_13",
+   "r_bound": 159.55
+  },
+  {
+   "id": "te_race_ball_14",
+   "r_bound": 159.3
+  },
+  {
+   "id": "te_race_ball_15",
+   "r_bound": 158.99
+  },
+  {
+   "id": "te_race_ball_16",
+   "r_bound": 158.62
+  },
+  {
+   "id": "te_race_ball_17",
+   "r_bound": 158.2
+  },
+  {
+   "id": "te_race_ball_18",
+   "r_bound": 157.73
+  },
+  {
+   "id": "te_race_ball_19",
+   "r_bound": 157.73
+  },
+  {
+   "id": "te_race_ball_20",
+   "r_bound": 158.2
+  },
+  {
+   "id": "te_race_ball_21",
+   "r_bound": 158.62
+  },
+  {
+   "id": "te_race_ball_22",
+   "r_bound": 158.99
+  },
+  {
+   "id": "te_race_ball_23",
+   "r_bound": 159.3
+  },
+  {
+   "id": "te_race_ball_24",
+   "r_bound": 159.55
+  },
+  {
+   "id": "te_race_ball_25",
+   "r_bound": 159.75
+  },
+  {
+   "id": "te_race_ball_26",
+   "r_bound": 159.89
+  },
+  {
+   "id": "te_race_ball_27",
+   "r_bound": 159.96
+  },
+  {
+   "id": "te_race_ball_28",
+   "r_bound": 159.98
+  },
+  {
+   "id": "te_race_ball_29",
+   "r_bound": 159.93
+  },
+  {
+   "id": "te_race_ball_30",
+   "r_bound": 159.83
+  },
+  {
+   "id": "te_race_ball_31",
+   "r_bound": 159.66
+  },
+  {
+   "id": "te_race_ball_32",
+   "r_bound": 159.43
+  },
+  {
+   "id": "te_race_ball_33",
+   "r_bound": 159.15
+  },
+  {
+   "id": "te_race_ball_34",
+   "r_bound": 158.81
+  },
+  {
+   "id": "te_race_ball_35",
+   "r_bound": 158.42
+  },
+  {
+   "id": "te_race_ball_36",
+   "r_bound": 157.97
+  },
+  {
+   "id": "te_race_ball_37",
+   "r_bound": 157.48
+  },
+  {
+   "id": "te_race_ball_38",
+   "r_bound": 157.97
+  },
+  {
+   "id": "te_race_ball_39",
+   "r_bound": 158.42
+  },
+  {
+   "id": "te_race_ball_40",
+   "r_bound": 158.81
+  },
+  {
+   "id": "te_race_ball_41",
+   "r_bound": 159.15
+  },
+  {
+   "id": "te_race_ball_42",
+   "r_bound": 159.43
+  },
+  {
+   "id": "te_race_ball_43",
+   "r_bound": 159.66
+  },
+  {
+   "id": "te_race_ball_44",
+   "r_bound": 159.83
+  },
+  {
+   "id": "te_race_ball_45",
+   "r_bound": 159.93
+  },
+  {
+   "id": "te_race_ball_46",
+   "r_bound": 159.98
+  },
+  {
+   "id": "te_race_ball_47",
+   "r_bound": 159.96
+  },
+  {
+   "id": "te_race_ball_48",
+   "r_bound": 159.89
+  },
+  {
+   "id": "te_race_ball_49",
+   "r_bound": 159.75
+  },
+  {
+   "id": "te_race_ball_50",
+   "r_bound": 159.55
+  },
+  {
+   "id": "te_race_ball_51",
+   "r_bound": 159.3
+  },
+  {
+   "id": "te_race_ball_52",
+   "r_bound": 158.99
+  },
+  {
+   "id": "te_race_ball_53",
+   "r_bound": 158.62
+  },
+  {
+   "id": "te_race_ball_54",
+   "r_bound": 158.2
+  },
+  {
+   "id": "te_race_ball_55",
+   "r_bound": 157.73
+  },
+  {
+   "id": "te_race_ball_56",
+   "r_bound": 157.73
+  },
+  {
+   "id": "te_race_ball_57",
+   "r_bound": 158.2
+  },
+  {
+   "id": "te_race_ball_58",
+   "r_bound": 158.62
+  },
+  {
+   "id": "te_race_ball_59",
+   "r_bound": 158.99
+  },
+  {
+   "id": "te_race_ball_60",
+   "r_bound": 159.3
+  },
+  {
+   "id": "te_race_ball_61",
+   "r_bound": 159.55
+  },
+  {
+   "id": "te_race_ball_62",
+   "r_bound": 159.75
+  },
+  {
+   "id": "te_race_ball_63",
+   "r_bound": 159.89
+  },
+  {
+   "id": "te_race_ball_64",
+   "r_bound": 159.96
+  },
+  {
+   "id": "te_race_ball_65",
+   "r_bound": 159.98
+  },
+  {
+   "id": "te_race_ball_66",
+   "r_bound": 159.93
+  },
+  {
+   "id": "te_race_ball_67",
+   "r_bound": 159.83
+  },
+  {
+   "id": "te_race_ball_68",
+   "r_bound": 159.66
+  },
+  {
+   "id": "te_race_ball_69",
+   "r_bound": 159.43
+  },
+  {
+   "id": "te_race_ball_70",
+   "r_bound": 159.15
+  },
+  {
+   "id": "te_race_ball_71",
+   "r_bound": 158.81
+  },
+  {
+   "id": "te_race_ball_72",
+   "r_bound": 158.42
+  },
+  {
+   "id": "te_race_ball_73",
+   "r_bound": 157.97
+  },
+  {
+   "id": "te_retainer_in_a",
+   "r_bound": 91.66
+  },
+  {
+   "id": "te_retainer_in_b",
+   "r_bound": 94.13
+  },
+  {
+   "id": "te_retainer_in_c",
+   "r_bound": 95.4
+  },
+  {
+   "id": "te_retainer_in_d",
+   "r_bound": 95.4
+  },
+  {
+   "id": "te_retainer_in_e",
+   "r_bound": 94.13
+  },
+  {
+   "id": "te_ring_in",
+   "r_bound": 155.56
+  },
+  {
+   "id": "te_ring_out",
+   "r_bound": 155.56
+  },
+  {
+   "id": "te_ring_spacer_lower",
+   "r_bound": 155.56
+  },
+  {
+   "id": "te_ring_spacer_mid",
+   "r_bound": 155.56
+  },
+  {
+   "id": "te_rod",
+   "r_bound": 12.22
+  },
+  {
+   "id": "te_spider_in",
+   "r_bound": 135.76
+  },
+  {
+   "id": "te_spider_out",
+   "r_bound": 121.66
+  },
+  {
+   "id": "te_sun_bushing_upper",
+   "r_bound": 21.21
+  },
+  {
+   "id": "te_sun_shaft",
+   "r_bound": 87.68
+  },
+  {
+   "id": "te_thrust_washer_out_lo_a",
+   "r_bound": 87.63
+  },
+  {
+   "id": "te_thrust_washer_out_lo_b",
+   "r_bound": 87.63
+  },
+  {
+   "id": "te_thrust_washer_out_lo_c",
+   "r_bound": 82.46
+  },
+  {
+   "id": "te_thrust_washer_out_hi_a",
+   "r_bound": 79.29
+  },
+  {
+   "id": "te_thrust_washer_out_hi_b",
+   "r_bound": 79.29
+  },
+  {
+   "id": "te_thrust_washer_out_hi_c",
+   "r_bound": 75.31
+  },
+  {
+   "id": "te_thrust_washer_in_hi_a",
+   "r_bound": 96.18
+  },
+  {
+   "id": "te_thrust_washer_in_hi_b",
+   "r_bound": 99.37
+  },
+  {
+   "id": "te_thrust_washer_in_hi_c",
+   "r_bound": 101.01
+  },
+  {
+   "id": "te_thrust_washer_in_hi_d",
+   "r_bound": 101.01
+  },
+  {
+   "id": "te_thrust_washer_in_hi_e",
+   "r_bound": 99.37
+  },
+  {
+   "id": "te_thrust_washer_in_lo_a",
+   "r_bound": 91.66
+  },
+  {
+   "id": "te_thrust_washer_in_lo_b",
+   "r_bound": 94.13
+  },
+  {
+   "id": "te_thrust_washer_in_lo_c",
+   "r_bound": 95.4
+  },
+  {
+   "id": "te_thrust_washer_in_lo_d",
+   "r_bound": 95.4
+  },
+  {
+   "id": "te_thrust_washer_in_lo_e",
+   "r_bound": 94.13
+  }
+ ],
+ "ring_r_min": 293.0,
+ "saddle": {
+  "file": "Foot Saddle AB.stl",
+  "volume_mm3": 775136.8,
+  "print_h": 13.403611111111111,
+  "filament_cm3": 417.6,
+  "filament_g": 517.83,
+  "slicer": "Foot Saddle AB_0.6n_0.2mm_PLA_XLIS_13h24m.bgcode: 0.6 nozzle, 0.2 layer, PLA, 20 % infill, 13 h 24 m 13 s, 517.83 g",
+  "estimate": {
+   "top_ring_tower_a": {
+    "h": 7.6,
+    "g": 294,
+    "scale": 0.568
+   },
+   "top_ring_tower_b": {
+    "h": 7.6,
+    "g": 294,
+    "scale": 0.568
+   },
+   "top_ring_tower_c": {
+    "h": 7.6,
+    "g": 294,
+    "scale": 0.568
+   },
+   "top_ring_bridge_90": {
+    "h": 6.7,
+    "g": 259,
+    "scale": 0.5
+   },
+   "top_ring_bridge_210": {
+    "h": 6.7,
+    "g": 259,
+    "scale": 0.5
+   },
+   "top_ring_bridge_330": {
+    "h": 6.7,
+    "g": 259,
+    "scale": 0.5
+   }
+  }
+ },
+ "check_step": "output\\step8\\top_ring_check.step",
+ "elapsed_s": 878.5
+}

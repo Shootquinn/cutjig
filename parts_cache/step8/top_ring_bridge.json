@@ -1,0 +1,360 @@
+{
+ "module": "build_parts/pd_top_ring.py",
+ "make": "printed PLA (Quinn ruling 22, 2026-12-11)",
+ "material": "printed",
+ "print_placement": {
+  "top_ring_bridge_90": {
+   "spin_deg": 135.0,
+   "x": 283.51,
+   "y": 283.51,
+   "z": 42.0,
+   "fits": true,
+   "face_on_bed": "plate top (part flipped)"
+  },
+  "top_ring_bridge_210": {
+   "spin_deg": 15.0,
+   "x": 283.51,
+   "y": 283.51,
+   "z": 42.0,
+   "fits": true,
+   "face_on_bed": "plate top (part flipped)"
+  },
+  "top_ring_bridge_330": {
+   "spin_deg": 75.0,
+   "x": 283.51,
+   "y": 283.51,
+   "z": 42.0,
+   "fits": true,
+   "face_on_bed": "plate top (part flipped)"
+  }
+ },
+ "features": [
+  "plate 12 at z_S 1914.55 to 1926.55 (stacked on the tower-piece ends): ring band r 293 to 350 over lobe azimuth +-33.56, bulge round the motor keep-out",
+  "keep-out: te_motor_envelope n23 plan |u| 28.6, radial to 347.83, plus g_min 10; bulge band 45 wide outboard of it; plan rounds r 25 concave, r 4 convex",
+  "outer skirt 6 x 30 under the outer outline to lobe azimuth +-25.84 (stops 0.6 short of the tower-piece end face); 7 triangular gussets 5 thick",
+  "lap tabs at lobe azimuth +-30 rest on the tower-piece ends: 2 x D6.6 at r 303 / 330 per end (M6 x 30 into the tower-piece captive nuts)",
+  "fillets: r 5 on the plate / skirt / gusset junctions, r 1 edge breaks on the other sharp edges",
+  "print: PLA, plate top face on the bed, skirt up; spin and extents per instance in print_placement"
+ ],
+ "build_info": {
+  "top_ring_bridge_90": {
+   "plan_half_deg": 33.56427866333327,
+   "skirt_end_deg": 25.83572133666673,
+   "gussets": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     -20.0,
+     304.0,
+     344.0
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     -12.0,
+     327.02,
+     367.02
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     0.0,
+     363.83,
+     396.83
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     12.0,
+     327.02,
+     367.02
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     20.0,
+     304.0,
+     344.0
+    ],
+    [
+     [
+      347.83,
+      -28.6
+     ],
+     -45.0,
+     16.0,
+     49.0
+    ],
+    [
+     [
+      347.83,
+      28.6
+     ],
+     45.0,
+     16.0,
+     49.0
+    ]
+   ],
+   "lap_bolts": [
+    [
+     262.4056973466849,
+     -151.49999999999997
+    ],
+    [
+     285.78838324886476,
+     -164.99999999999997
+    ],
+    [
+     262.4056973466849,
+     151.49999999999997
+    ],
+    [
+     285.78838324886476,
+     164.99999999999997
+    ]
+   ],
+   "fillets": {
+    "join_filleted": 26,
+    "break_filleted": 0
+   }
+  },
+  "top_ring_bridge_210": {
+   "plan_half_deg": 33.56427866333327,
+   "skirt_end_deg": 25.83572133666673,
+   "gussets": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     -20.0,
+     304.0,
+     344.0
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     -12.0,
+     327.02,
+     367.02
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     0.0,
+     363.83,
+     396.83
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     12.0,
+     327.02,
+     367.02
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     20.0,
+     304.0,
+     344.0
+    ],
+    [
+     [
+      347.83,
+      -28.6
+     ],
+     -45.0,
+     16.0,
+     49.0
+    ],
+    [
+     [
+      347.83,
+      28.6
+     ],
+     45.0,
+     16.0,
+     49.0
+    ]
+   ],
+   "lap_bolts": [
+    [
+     262.4056973466849,
+     -151.49999999999997
+    ],
+    [
+     285.78838324886476,
+     -164.99999999999997
+    ],
+    [
+     262.4056973466849,
+     151.49999999999997
+    ],
+    [
+     285.78838324886476,
+     164.99999999999997
+    ]
+   ],
+   "fillets": {
+    "join_filleted": 26,
+    "break_filleted": 0
+   }
+  },
+  "top_ring_bridge_330": {
+   "plan_half_deg": 33.56427866333327,
+   "skirt_end_deg": 25.83572133666673,
+   "gussets": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     -20.0,
+     304.0,
+     344.0
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     -12.0,
+     327.02,
+     367.02
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     0.0,
+     363.83,
+     396.83
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     12.0,
+     327.02,
+     367.02
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     20.0,
+     304.0,
+     344.0
+    ],
+    [
+     [
+      347.83,
+      -28.6
+     ],
+     -45.0,
+     16.0,
+     49.0
+    ],
+    [
+     [
+      347.83,
+      28.6
+     ],
+     45.0,
+     16.0,
+     49.0
+    ]
+   ],
+   "lap_bolts": [
+    [
+     262.4056973466849,
+     -151.49999999999997
+    ],
+    [
+     285.78838324886476,
+     -164.99999999999997
+    ],
+    [
+     262.4056973466849,
+     151.49999999999997
+    ],
+    [
+     285.78838324886476,
+     164.99999999999997
+    ]
+   ],
+   "fillets": {
+    "join_filleted": 26,
+    "break_filleted": 0
+   }
+  }
+ },
+ "part": "top_ring_bridge",
+ "step": "output/step8/top_ring_bridge.step",
+ "instances": [
+  {
+   "id": "top_ring_bridge_90",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 387529.973,
+   "bbox": [
+    -191.948,
+    245.669,
+    1884.55,
+    191.948,
+    402.83,
+    1926.55
+   ]
+  },
+  {
+   "id": "top_ring_bridge_210",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 387529.973,
+   "bbox": [
+    -370.53,
+    -312.019,
+    1884.55,
+    -131.792,
+    21.517,
+    1926.55
+   ]
+  },
+  {
+   "id": "top_ring_bridge_330",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 387529.973,
+   "bbox": [
+    131.792,
+    -312.019,
+    1884.55,
+    370.53,
+    21.517,
+    1926.55
+   ]
+  }
+ ]
+}
