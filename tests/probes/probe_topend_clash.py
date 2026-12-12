@@ -18,7 +18,7 @@ Sean machinery: probe_step8_sweep.py runs its main() at import, so its symbols a
 Also written: findings (each with notes), named (Sean load cell group, foot saddle, anchor block top 1148.99 named explicitly), timing per pose.
 A crash writes TOPEND_CLASH_FAIL with the traceback to the output json.
 Envelopes (R-S6-6): one per part, spin axis and rotation-invariant shape key, cached in memory and as <ckpt>.env/*.brep (rebuilt when the part FCStd is newer). Stage lines TOPEND_CLASH_STAGE (per top-end instance as it loads, Sean load, per pose, per top-end instance at each pose and between poses, elapsed s). Checkpoint (R-S6-5): every exact pose pair
-and every between-pose row is appended to TOPEND_CLASH_CKPT (default <out>.ckpt.jsonl) as it lands, under a header line that fingerprints the inputs;
+and every between-pose row is appended to TOPEND_CLASH_CKPT (default <out>.ckpt.jsonl) as it lands, under a header line that hashes the inputs;
 `--skip-done` (or TOPEND_CLASH_SKIP_DONE=1) reuses the rows of a checkpoint with the same header and computes the rest; a checkpoint that is not reused is moved aside (R-S6-9). Between poses (R-S6-7): one distToShape against the instance swept over the stroke; Sean's sampled sweep only where that bound is under G_MIN. TOPEND_CLASH_DIE_AFTER=N (controls only)
 ends the process after N new checkpoint rows, as a kill would.
 Env: TOPEND_CLASH_OUT (output json), TOPEND_CACHE (top-end records and FCStds), TOPEND_ASM_OUT (folder with topend_assembly.FCStd), TOPEND_NO_MAIN=1 (import the functions only; the controls builder sets it)."""
@@ -393,7 +393,7 @@ def finding_note(r, te, sean):
 
 # ------------------------------------------------------------------ checkpoint (R-S6-5)
 class Ckpt:
-    """Append-only JSON lines: line 1 {"header": fingerprint}, then {"key": [...], "rec": {...}} per finished row."""
+    """Append-only JSON lines: line 1 {"header": input hash}, then {"key": [...], "rec": {...}} per finished row."""
 
     def __init__(self, path, header, resume):
         self.path, self.done, self.new = pathlib.Path(path), {}, 0

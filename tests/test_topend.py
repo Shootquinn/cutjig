@@ -91,7 +91,7 @@ TEETH = {"te_drill_flange": {"heel": "te_bevel.z_gear"}, "te_iris_bevel": {"heel
          "te_ring_in": {"mid": "te_psru.z_ring_in"}, "te_ring_out": {"mid": "te_psru.z_ring_out"},
          "te_sun_shaft": {"sun_in": "te_psru.z_sun_in", "sun_out": "te_psru.z_sun_out"}}
 N_GEAR_PAIRS = 22             # 6 bevel meshes; input stage 5 x (sun, ring); output stage 3 x (sun, ring)
-STACK = ("te_backcap_cup", "te_backcap_plate", "te_ring_spacer_lower", "te_ring_spacer_mid")
+STACK = ("te_backcap", "te_psru_housing")   # 12.6.6a: one-piece cap (was cup, plate) and the housing (was spacers and rings)
 REL_FILES = ("bom.md", "cut_list.md", "print_list.md", "drilling_templates.md", "basement_hours.md", "assembly_order.md")
 PG = SCRATCH / "step12.1a_intake" / "psru_gears.json"
 
@@ -201,7 +201,7 @@ def syn_te():
                     "centre_z": L(13.48), "web_min": L([6.05, 7.00], "DERIVED")},
         "te_box": {"bolt_hole_d": L(6.6), "nut_pockets": L([11.0, 5.5]), "bushing_tube": L([178.83, 218.83]), "pad_r_out": L(262.0),
                    "n23_body": L(76.0), "n23_rear_keepout": L(14.0), "n23_lead_box": L([20.0, 12.0, 20.0]), "n17_body": L(48.0), "n17_rear_keepout": L(14.0)},
-        "te_backcap": {"length": L(128.5), "bolt_pcd": L(221.0), "nut_z": L(-25.0), "dowel_barrel_l": L(45.0), "dowel_ring_pin_l": L(12.0)},
+        "te_backcap": {"length": L(128.5), "bolt_pcd": L(221.0), "nut_z": L(-25.0), "dowel_barrel_l": L(45.0), "dowel_ring_pin_l": L(12.0), "skirt_bot_z": L(-217.0), "floor_z": L([-132.0, -116.5])},
         "te_psru": {"ring_count": L(2), "m_t": L(2.0), "beta": L(21.5), "centre_in": L(80.0), "centre_out": L(60.0), "carrier_r": L([30.0, 92.0]),
                     "z_sun_in": L(60), "z_planet_in": L(20), "z_ring_in": L(100), "n_in": L(5), "z_sun_out": L(20), "z_planet_out": L(40), "z_ring_out": L(100), "n_out": L(3)},
         "te_sun": {"socket_af": L(16.0), "socket_floor": L(-51.33), "floor_gap": L(2.0), "engagement": L(22.13, "DERIVED"), "clear_d": L(19.5),
@@ -2049,12 +2049,15 @@ def te_m6(tp, p):
     st = tp.get("stack") or {}
     if set(st) != set(STACK):
         return [f"TE-M6 stack members probed {sorted(st)}, required {list(STACK)}"]
-    lo, hi = min(v[0] for v in st.values()), max(v[1] for v in st.values())
     errs = []
-    if abs((hi - lo) - g(p, "te_backcap.length")) > 0.01:
-        errs.append(f"TE-M6 stack z extent {hi - lo:.3f} vs te_backcap.length {g(p, 'te_backcap.length')}")
+    lo, hi = st["te_backcap"]
     if abs(hi) > 0.01:
         errs.append(f"TE-M6 aft face at z_F {hi:.3f}, 0 required")
+    if abs(lo - g(p, "te_backcap.skirt_bot_z")) > 0.01:
+        errs.append(f"TE-M6 te_backcap bottom z_F {lo:.3f} vs te_backcap.skirt_bot_z {g(p, 'te_backcap.skirt_bot_z')}")
+    seat = g(p, "te_backcap.floor_z")[1]
+    if abs(st["te_psru_housing"][0] - seat) > 0.01:
+        errs.append(f"TE-M6 te_psru_housing bottom z_F {st['te_psru_housing'][0]:.3f} vs floor top te_backcap.floor_z[1] {seat}")
     return errs
 
 
@@ -2412,7 +2415,7 @@ def syn_mesh(p):
     n, R, zc = g(p, "te_race.n_balls"), g(p, "te_race.pitch_d") / 2, g(p, "te_race.centre_z")
     race = {"centres": [[R * math.cos(2 * math.pi * k / n), R * math.sin(2 * math.pi * k / n), zc] for k in range(n)], "to_flank": [[0.0, 0.0]] * n}
     L_ = g(p, "te_backcap.length")
-    stack = {"te_backcap_cup": [-L_, 0.0], "te_backcap_plate": [-L_, -L_ + 12], "te_ring_spacer_lower": [-L_ + 12, -L_ + 20], "te_ring_spacer_mid": [-60.0, -50.0]}
+    stack = {"te_backcap": [g(p, "te_backcap.skirt_bot_z"), 0.0], "te_psru_housing": [g(p, "te_backcap.floor_z")[1], -39.2]}
     fl, gap = g(p, "te_sun.socket_floor"), g(p, "te_sun.floor_gap")
     rod = {"z": [fl + gap, fl + gap + g(p, "te_rod.length")], "af": 16.0, "sun_hex": {"af": 16.0, "z": [fl, fl + 24.13]}, "hub_hex": {"af": 16.0, "z": [15.91, 23.91]},
            "seat": {"partner": "te_spider_in", "least": 0.0, "common": 0.0}}
@@ -2485,9 +2488,15 @@ def test_ctrl_TE_M6_plate_13_fires():
     p = syn_params()
     tp = syn_mesh(p)
     assert te_m6(tp, p) == []
-    L_ = g(p, "te_backcap.length")
-    tp["stack"]["te_backcap_plate"] = [-L_ - 1.0, -L_ + 12]
-    fires(te_m6(tp, p), "stack z extent 129.500")
+    seat = g(p, "te_backcap.floor_z")[1]
+    tp["stack"]["te_psru_housing"] = [seat + 1.0, -39.2]                                # housing 1 mm off the floor
+    fires(te_m6(tp, p), f"te_psru_housing bottom z_F {seat + 1.0:.3f}")
+    tp = syn_mesh(p)
+    tp["stack"]["te_backcap"] = [g(p, "te_backcap.skirt_bot_z") + 1.0, 0.0]           # skirt 1 mm short
+    fires(te_m6(tp, p), "te_backcap bottom z_F")
+    tp = syn_mesh(p)
+    tp["stack"]["te_backcap_cup"] = tp["stack"].pop("te_backcap")                      # retired member
+    fires(te_m6(tp, p), "stack members probed")
 
 
 @inv(6)
@@ -3602,3 +3611,16 @@ def test_ctrl_TE_6A8_planted_overlap_and_close_neighbour_fire(shape6a):
     n = shape6a["neighbours"]
     assert n["touch"]["common"] <= 0.01 and n["push"]["common"] > 0.01, n                          # line-to-line passes, 0.2 push overlaps
     assert n["lobe_fixed"]["least"] > 7.0 and n["lobe_rot"]["least"] < 7.0, n                      # turning the part finds the close angle
+
+
+@inv6a
+def test_ctrl_te_assemble_reads_part_records_only(tmp_path):
+    """te_assemble.read_records skips *.build_log.json (PartBuild stage lists, a json list) as records() does (12.6.6a code hits)."""
+    spec = importlib.util.spec_from_file_location("te_assemble_ctrl", ROOT / "build_parts" / "te_assemble.py")
+    ta = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ta)
+    (tmp_path / "te_backcap.json").write_text(json.dumps({"part": "te_backcap", "instances": [{"id": "te_backcap"}]}), encoding="utf-8")
+    (tmp_path / "te_backcap.build_log.json").write_text(json.dumps([{"stage": "pad"}]), encoding="utf-8")
+    got = ta.read_records(tmp_path)
+    assert [s for s, _ in got] == ["te_backcap"], [s for s, _ in got]
+    assert all(isinstance(r, dict) for _, r in got)

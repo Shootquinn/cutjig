@@ -56,21 +56,24 @@ Dry run: 1 of 30 parts from the Detail 12.6 part list (Basis plan).
 | Id | Cache part | Item | Qty | Spares | Route | Stock | Material | Basis | Note |
 |---|---|---|---|---|---|---|---|---|---|
 | TB-31 | te_fast | M6 x 25 ISO 4762 | 12 | 2 | on hand | on hand | steel | te_fast.box_bolt_l | box to ring, 4 per lobe, from under the lobe into pad nuts; DN 32 (h) |
-| TB-32 | te_fast | M6 x 40 ISO 4762 | 12 | 2 | on hand | on hand | steel | te_fast.flange_bolt_l | drill flange to cup on PCD 221.0; DN 32 (h) |
-| TB-33 | te_fast | M6 hex nut ISO 4032 | 24 | 3 | on hand | on hand | steel | te_fast.box_nut_count | box pad pockets 12, cup radial pockets 12; DN 32 (h) |
-| TB-34 | te_fast | M5 x 45 countersunk ISO 10642 | 3 | 0 | on hand | on hand | steel | te_fast.carrier_screw_l | carrier top ring to spider posts; DN 32 (h) |
-| TB-35 | te_fast | M5 hex nut ISO 4032 | 15 | 2 | on hand | on hand | steel | te_psru.carrier_nut_pocket | spider post pockets 3, NEMA 23 mounts 12; DN 32 (h) |
-| TB-36 | te_fast | M4 x 10 ISO 4762 | 5 | 0 | on hand | on hand | steel | te_fast.retainer_in_screw_l | input planet retainers into the tapped pin ends; DN 32 (h) |
-| TB-37 | te_fast | M5 x 20 ISO 4762 | 12 | 2 | on hand | on hand | steel | te_fast.n23_screw | NEMA 23 to box mount, with nut (ASSUMED length); DN 32 (h) |
-| TB-38 | te_fast | M3 x 10 ISO 4762 | 12 | 2 | on hand | on hand | steel | te_fast.n17_screw | NEMA 17 to box mount, into the motor flange (ASSUMED length); DN 32 (h) |
-| TB-39 | te_pinion.cross_pin | dowel D3 x 28 ISO 8734 | 6 | 0 | buy | to buy | steel | te_pinion.cross_pin_l | pinion to stub shaft torque pin; buy-list walk at 12.6.8 |
+| TB-32 | te_fast | M6 x 16 button head ISO 7380 | 12 | 2 | on hand | on hand | steel | te_flange.joint | drill flange skirt to back cap wall, radial at z_F -14, theta 15 + 30n, into printed threads; DN 32 (h) |
+| TB-33 | te_fast | M6 x 16 button head ISO 7380 | 12 | 2 | on hand | on hand | steel | te_backcap.c1 | back cap skirt to outer barrel (C1), radial at z_F -207.93, through the barrel wall into printed threads; DN 32 (h) |
+| TB-34 | te_fast | M6 x 16 button head ISO 7380 | 6 | 0 | on hand | on hand | steel | te_psru.housing_screw | back cap wall to PSRU housing, radial at z_F -64.9, theta 0 + 60n, into printed threads; DN 32 (h) |
+| TB-35 | te_fast | M6 x 12 button head ISO 7380 | 6 | 0 | on hand | on hand | steel | te_psru.spigot_screw | inner barrel to output spider spigot (C2), radial at z_F -124, theta 30 + 60n, through the floor access ports; DN 32 (h) |
+| TB-36 | te_fast | M6 hex nut ISO 4032 | 12 | 2 | on hand | on hand | steel | ring.support_box_holes | box pad pockets, 4 per lobe; DN 32 (h) |
+| TB-37 | te_fast | M5 x 45 countersunk ISO 10642 | 3 | 0 | on hand | on hand | steel | te_fast.carrier_screw_l | carrier top ring to spider posts; DN 32 (h) |
+| TB-38 | te_fast | M5 hex nut ISO 4032 | 15 | 2 | on hand | on hand | steel | te_psru.carrier_nut_pocket | spider post pockets 3, NEMA 23 mounts 12; DN 32 (h) |
+| TB-39 | te_fast | M4 x 10 ISO 4762 | 5 | 0 | on hand | on hand | steel | te_fast.retainer_in_screw_l | input planet retainers into the tapped pin ends; DN 32 (h) |
+| TB-40 | te_fast | M5 x 20 ISO 4762 | 12 | 2 | on hand | on hand | steel | te_fast.n23_screw | NEMA 23 to box mount, with nut (ASSUMED length); DN 32 (h) |
+| TB-41 | te_fast | M3 x 10 ISO 4762 | 12 | 2 | on hand | on hand | steel | te_fast.n17_screw | NEMA 17 to box mount, into the motor flange (ASSUMED length); DN 32 (h) |
+| TB-42 | te_pinion.cross_pin | dowel D3 x 28 ISO 8734 | 6 | 0 | buy | to buy | steel | te_pinion.cross_pin_l | pinion to stub shaft torque pin; buy-list walk at 12.6.8 |
 
 ## Stock
 
 | Id | Cache part | Item | Qty | Spares | Route | Stock | Material | Basis | Note |
 |---|---|---|---|---|---|---|---|---|---|
-| TB-40 | stock:te_stub_shaft | ground steel rod D12 h6 | 1 | 0 | buy | to buy | steel | DECLARED | 577 mm (6 x (93.11 + kerf 3), kerf ASSUMED); buy-list walk at 12.6.8; nothing ordered before it |
-| TB-41 | stock:te_rod | aluminium hex bar 16 A/F | 1 | 0 | on hand | on hand | aluminium | DECLARED | 84 mm (1 x (81.24 + kerf 3), kerf ASSUMED); hex 16 A/F on hand (DN 32 (e)); not on Sean's lists |
-| TB-42 | stock:te_ptfe_washer | PTFE sheet 2.0 | 1 | 0 | on hand | on hand | PTFE | DECLARED | sheet 2.0, two discs: aft D60 x D20.5, bottom D168 x D141 (BC; te_rod.clear_bore_d); PTFE on hand (DN 32 (f)); Sean's PTFE 1.3 sheet is on his buy list, separate |
+| TB-43 | stock:te_stub_shaft | ground steel rod D12 h6 | 1 | 0 | buy | to buy | steel | DECLARED | 577 mm (6 x (93.11 + kerf 3), kerf ASSUMED); buy-list walk at 12.6.8; nothing ordered before it |
+| TB-44 | stock:te_rod | aluminium hex bar 16 A/F | 1 | 0 | on hand | on hand | aluminium | DECLARED | 84 mm (1 x (81.24 + kerf 3), kerf ASSUMED); hex 16 A/F on hand (DN 32 (e)); not on Sean's lists |
+| TB-45 | stock:te_ptfe_washer | PTFE sheet 2.0 | 1 | 0 | on hand | on hand | PTFE | DECLARED | sheet 2.0, discs: aft D60 x D20.5, bottom D168 x D152.6 (te_backcap.ptfe_aft_d, ptfe_bottom_d); PTFE on hand (DN 32 (f)); Sean's PTFE 1.3 sheet is on his buy list, separate |
 
-To buy: 12 lines (te_race_ball, te_bushing, te_jaw_coupling, te_planet_pin_in, te_planet_pin_out, te_sun_bushing_lower, te_sun_bushing_upper, te_thrust_washer, te_dowel_iris_flange, te_cross_pin, te_pinion.cross_pin, stock:te_stub_shaft). On hand: 12 lines.
+To buy: 12 lines (te_race_ball, te_bushing, te_jaw_coupling, te_planet_pin_in, te_planet_pin_out, te_sun_bushing_lower, te_sun_bushing_upper, te_thrust_washer, te_dowel_iris_flange, te_cross_pin, te_pinion.cross_pin, stock:te_stub_shaft). On hand: 15 lines.

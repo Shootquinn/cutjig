@@ -197,7 +197,7 @@ def main():
     import common
     p = common.load_params()
     spec = json.loads(SPEC.read_text(encoding="utf-8"))
-    recs = {jp.stem: json.loads(jp.read_text(encoding="utf-8")) for jp in sorted(CACHE.glob("*.json"))}
+    recs = {jp.stem: json.loads(jp.read_text(encoding="utf-8")) for jp in sorted(CACHE.glob("*.json")) if "." not in jp.stem}   # skip *.build_log.json
     data = {"sentinel": SENTINEL, "run_started_epoch": t0, "spec": str(SPEC), "parts": {}, "c1": {}, "c2": {}, "insertion": [], "neighbours": []}
     missing = [x for x in spec["changed_parts"] if not (CACHE / f"{x}.FCStd").is_file() or x not in recs]
     if missing:

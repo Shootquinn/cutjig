@@ -24,8 +24,14 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "release"))
 sys.path.insert(0, str(ROOT / "build_parts"))
 import common  # noqa: E402
-import gen_release as G  # noqa: E402  (Sean's generator; import runs its build-of-record reads, writes nothing)
 import release_check as RC  # noqa: E402
+
+# Quinn's top tie ring records (build_parts/pd_top_ring.py, ruling 22) sit in parts_cache/step8 as printed parts; Sean's generator has no print-time
+# group or orientation for them and stops on import (KeyError 'top_ring_bridge', since 50ae326). In this process only, his build-of-record read
+# skips them; his files are not edited.
+_sean_built = RC.built_parts
+RC.built_parts = lambda: {k: m for k, m in _sean_built().items() if m.get("module") != "build_parts/pd_top_ring.py"}
+import gen_release as G  # noqa: E402  (Sean's generator; import runs its build-of-record reads, writes nothing)
 
 PP = importlib.import_module("print_plan")      # Sean's print plan constants; under the name print_plan it only tries FreeCAD and returns
 CACHE = ROOT / "parts_cache" / "topend"
@@ -96,7 +102,8 @@ def load(path):
 
 
 def records():
-    return {jp.stem: json.loads(jp.read_text(encoding="utf-8")) for jp in sorted(CACHE.glob("*.json"))} if CACHE.is_dir() else {}
+    # part records only: *.build_log.json (PartBuild stage lists) share the folder
+    return {jp.stem: json.loads(jp.read_text(encoding="utf-8")) for jp in sorted(CACHE.glob("*.json")) if "." not in jp.stem} if CACHE.is_dir() else {}
 
 
 def part(pid, recs):
@@ -116,16 +123,31 @@ def part(pid, recs):
             "inst": inst, "rec": r}
 
 
+# 12.6.6a radial joints: ISO 7380 M6 button heads into printed M6 x 1 threads (te_c0). Lengths DECLARED in the 12.6.6a layout
+# (research/quinn/cr_scratch/step12.6.6a_engineer_layout.md B1, B2, C1, C2); no params length key yet. key: params block giving count and position.
+M6_BUTTON = {"te_flange.joint": 16, "te_backcap.c1": 16, "te_psru.housing_screw": 16, "te_psru.spigot_screw": 12}
+
+
 def fasteners():
     """(cache part, item, standard, qty, use, key) from params; cache part is the params section that sizes it (not a PARTS id)."""
     lobes = len(g("te_join.lobes"))
     n_box = len(g("ring.support_box_holes")) * lobes
     m5n, m5l = g("te_fast.n23_screw")
     m3n, m3l = g("te_fast.n17_screw")
+    fj, c1, hs, ss = (g(k) for k in M6_BUTTON)
     return [
         ("te_fast", f"M6 x {g('te_fast.box_bolt_l'):.0f}", "ISO 4762", n_box, "box to ring, 4 per lobe, from under the lobe into pad nuts", "te_fast.box_bolt_l"),
-        ("te_fast", f"M6 x {g('te_fast.flange_bolt_l'):.0f}", "ISO 4762", g("te_backcap.bolt_n"), "drill flange to cup on PCD 221.0", "te_fast.flange_bolt_l"),
-        ("te_fast", "M6 hex nut", "ISO 4032", g("te_fast.box_nut_count"), "box pad pockets 12, cup radial pockets 12", "te_fast.box_nut_count"),
+        ("te_fast", f"M6 x {M6_BUTTON['te_flange.joint']} button head", "ISO 7380", fj["n"],
+         f"drill flange skirt to back cap wall, radial at z_F {fj['z']:g}, theta {fj['theta0']:g} + {360 / fj['n']:g}n, into printed threads", "te_flange.joint"),
+        ("te_fast", f"M6 x {M6_BUTTON['te_backcap.c1']} button head", "ISO 7380", c1["n"],
+         f"back cap skirt to outer barrel (C1), radial at z_F {g('te_backcap.tube_end_z') - c1['below_end']:.2f}, through the barrel wall into printed threads",
+         "te_backcap.c1"),
+        ("te_fast", f"M6 x {M6_BUTTON['te_psru.housing_screw']} button head", "ISO 7380", hs["n"],
+         f"back cap wall to PSRU housing, radial at z_F {hs['z']:g}, theta {hs['theta0']:g} + {360 / hs['n']:g}n, into printed threads", "te_psru.housing_screw"),
+        ("te_fast", f"M6 x {M6_BUTTON['te_psru.spigot_screw']} button head", "ISO 7380", ss["n"],
+         f"inner barrel to output spider spigot (C2), radial at z_F {ss['z']:g}, theta {ss['theta0']:g} + {360 / ss['n']:g}n, through the floor access ports",
+         "te_psru.spigot_screw"),
+        ("te_fast", "M6 hex nut", "ISO 4032", n_box, "box pad pockets, 4 per lobe", "ring.support_box_holes"),
         ("te_fast", f"M5 x {g('te_fast.carrier_screw_l'):.0f} countersunk", "ISO 10642", g("te_psru.carrier_screw_n"), "carrier top ring to spider posts",
          "te_fast.carrier_screw_l"),
         ("te_fast", "M5 hex nut", "ISO 4032", g("te_psru.carrier_screw_n") + 4 * lobes, "spider post pockets 3, NEMA 23 mounts 12", "te_psru.carrier_nut_pocket"),
@@ -202,6 +224,15 @@ def env(pt_row):
     return sorted((max(b[k + 3] - b[k] for b in bb) for k in range(3)), reverse=True)
 
 
+C1_TUBE_HOLE_D = 6.4   # outer barrel C1 holes, D4.2 template pilot opened to D6.4 (12.6.6a layout C1, DECLARED)
+C2_TUBE_HOLE_D = 6.6   # inner barrel C2 holes, M6 clearance (12.6.6a layout C2, DECLARED)
+
+
+def ptfe_txt(which):
+    di, do = g(f"te_backcap.ptfe_{which}_d")
+    return f"D{do:g} x D{di:g}"
+
+
 # ------------------------------------------------------------------ tables
 class Ids:
     def __init__(self, pre):
@@ -259,7 +290,7 @@ def build(recs, tp, sean_pt, dry):
             need = r["qty"] * (L + kerf)
             size = f"{need:.0f} mm ({r['qty']} x ({L:.2f} + kerf {kerf:.0f}), kerf ASSUMED)"
         else:
-            size = "sheet 2.0, two discs: aft D60 x D20.5, bottom D168 x D141 (BC; te_rod.clear_bore_d)"
+            size = f"sheet 2.0, discs: aft {ptfe_txt('aft')}, bottom {ptfe_txt('bottom')} (te_backcap.ptfe_aft_d, ptfe_bottom_d)"
         st, note = stock_state(pid, 1, sean)
         i = tb()
         stock_rows.append([i, f"stock:{pid}", r["stock"], 1, 0, "buy" if st == "to buy" else "on hand", st, r["material"], "DECLARED", size + "; " + note])
@@ -329,7 +360,7 @@ def build(recs, tp, sean_pt, dry):
         elif pid == "te_rod":
             cut, tool, note = f"{g('te_rod.length'):.2f}", "hacksaw, file the ends square", "D3 cross hole at 12.00 from the top end (drilling_templates.md)"
         else:
-            cut, tool, note = "discs", "knife or circle cutter", "aft D60 x D20.5, bottom D168 x D141 (BC; te_rod.clear_bore_d)"
+            cut, tool, note = "discs", "knife or circle cutter", f"aft {ptfe_txt('aft')}, bottom {ptfe_txt('bottom')} (te_backcap.ptfe_aft_d, ptfe_bottom_d)"
         crow.append([tc(), pid, r["stock"], cut, r["qty"], r["material"], REASON.get(r["material"].split()[0] if r["material"] else "", "by route (Detail 12.6)"),
                      tool, ", ".join(bom_id.get(f"stock:{pid}", [])), note])
     txt = ("# Cut list, top end (Step 12.6.7)\n\nEvery saw or knife cut on top-end parts. Kerf 3 mm (ASSUMED, Sean's value). Printed parts are net shape "
@@ -364,9 +395,13 @@ def build(recs, tp, sean_pt, dry):
     d, tag = probed_d("te_planet_pin_in", [3.3, tap_d])
     hand.append([td(), "te_planet_pin_in", f"tap drill, tap M{tap_d:.0f} x {tap_l:.0f}", f"{d:g}", rows["te_planet_pin_in"]["qty"], "lower end, on the axis",
                  "drill press, pin in a V block; hand tap", f"te_psru.pin_in_tap; {tag}"])
-    hand.append([td(), "outer_barrel", "radial dowel hole", f"{g('te_backcap.dowel_barrel_d'):g}", 6,
-                 f"z_F {g('te_backcap.dowel_barrel_z')}, theta 30 + 60n, stop at r 73.0", "hand drill through the printed cup and plate holes at assembly",
-                 "te_backcap.dowel_barrel_hole_depth; barrel is an R14 part"])
+    c1, ss = g("te_backcap.c1"), g("te_psru.spigot_screw")
+    hand.append([td(), "outer_barrel", "C1 screw clearance hole, radial through the wall", f"{C1_TUBE_HOLE_D:g}", c1["n"],
+                 f"z_F {g('te_backcap.tube_end_z') - c1['below_end']:.2f} ({c1['below_end']:g} below the tube end), theta {c1['theta0']:g} + {360 / c1['n']:g}n",
+                 f"D4.2 pilot through the DRILL GUIDE template, opened to D{C1_TUBE_HOLE_D:g}", "te_backcap.c1, te_backcap.tube_end_z; barrel is an R14 part"])
+    hand.append([td(), "inner_barrel", "C2 screw clearance hole, radial through the wall", f"{C2_TUBE_HOLE_D:g}", ss["n"],
+                 f"z_F {ss['z']:g} ({g('te_psru.spigot')[3] - ss['z']:.1f} below the barrel top z_F {g('te_psru.spigot')[3]:g}), theta {ss['theta0']:g} + {360 / ss['n']:g}n",
+                 "drill press, barrel in V blocks, marked from the top end", "te_psru.spigot_screw, te_psru.spigot; barrel is an R14 part"])
     newtxt = (f"{len(new)} new ring holes: listed above and marked for Sean's ring." if new else
               "The 12.6.2 box bolt choice (F2 option (ii), te_box.pad_r_out 262) uses Sean's four existing holes per lobe. No new hole goes in Sean's drill_ring "
               "and his drill_ring is not edited.")
@@ -381,32 +416,30 @@ def build(recs, tp, sean_pt, dry):
     def bom(*pids):
         return ", ".join(i for p in pids for i in bom_id.get(p, []))
     A = [
-        # bench: back-cap stack, cup inverted, everything from the tip end (BC assembly 1 to 12, shim steps 1 and 8 removed)
-        ("Cup inverted on the bench, aft face down. Aft PTFE washer on the aft wall underside, centred on the D20.5 rod bore.", "te_backcap_cup te_ptfe_washer",
-         ("te_backcap_cup", "te_ptfe_washer"), 10),
-        ("Input spider subassembly on the bench: upper sun bushing (ID 25) into the spider; 5 input pins pressed into the spider underside (tapped ends down); "
+        # bench: back-cap stack, cup upright (aft end z_F 0 up), loaded from the open top (12.6.6a layout B2 loading order 1 to 8)
+        ("Outer barrel (R14 part, PTFE sleeve bonded in, C1 holes drilled: drilling_templates.md) into the back cap skirt bore D152.6, tube end on the "
+         "lip at z_F -138.0; 12 M6 x 16 button heads (C1) through the barrel holes into the skirt threads.", "te_backcap outer_barrel te_fast",
+         ("te_backcap", "te_fast"), 20),
+        ("Inner barrel (R14 part, C2 holes drilled) into the outer barrel's PTFE sleeve.", "inner_barrel", (), 5),
+        ("Bottom PTFE washer on the back cap floor.", "te_ptfe_washer", ("te_ptfe_washer",), 3),
+        ("Output stage on the bench: lower sun bushing (ID 14.8) into the output spider; 3 output pins D20 into the spider pockets; washers, 3 output "
+         f"planets; 3 M5 nuts into the post pockets; carrier top ring on the pin tops and posts, 3 M5 x {g('te_fast.carrier_screw_l'):.0f} countersunk, heads flush; sun thrust washer, "
+         "sun shaft (both suns, one part) lowered through the carrier ring bore onto the lower journal, planets meshed.",
+         "te_spider_out te_sun_bushing_lower te_planet_pin_out te_thrust_washer te_planet_out te_carrier_out_top te_sun_shaft te_fast",
+         ("te_spider_out", "te_sun_bushing_lower", "te_planet_pin_out", "te_thrust_washer", "te_planet_out", "te_carrier_out_top", "te_sun_shaft", "te_fast"), 30),
+        ("Output stage down the cup onto the bottom PTFE washer, spigot into the inner barrel; turn the barrel to line up the 6 holes; 6 M6 x 12 button "
+         "heads (C2) through the 6 floor access ports and the barrel holes into the spigot threads.", "te_spider_out inner_barrel te_fast",
+         ("te_spider_out", "te_fast"), 20),
+        ("PSRU housing down the cup over the output stage, output ring twisted onto the output planets until the housing sits on the floor (z_F -116.5); "
+         "6 M6 x 16 button heads through the cup wall counterbores into the housing threads.", "te_psru_housing te_fast", ("te_psru_housing", "te_fast"), 20),
+        ("Input stage on the bench: upper sun bushing (ID 25) into the input spider; 5 input pins pressed into the spider underside (tapped ends down); "
          "thrust washers, 5 input planets, washers, 5 retainers, 5 M4 x 10.", "te_spider_in te_sun_bushing_upper te_planet_pin_in te_thrust_washer te_planet_in "
          "te_retainer_in te_fast", ("te_spider_in", "te_sun_bushing_upper", "te_planet_pin_in", "te_thrust_washer", "te_planet_in", "te_retainer_in", "te_fast"), 30),
-        ("Input spider subassembly onto the aft PTFE washer.", "te_spider_in", ("te_spider_in",), 5),
-        ("Sun shaft (both suns, one part) into the upper bushing; its cone seats on the spider cone (DN 32 (g)). Turn it to mesh the input planets. No shim, no "
-         "float measurement.", "te_sun_shaft", ("te_sun_shaft",), 10),
-        ("Input ring twisted onto the helix to the shoulder z_F -40.20; 3 ring pins D4 x 12 from the cup OD, flush.", "te_ring_in te_dowel_ring_pin",
-         ("te_ring_in", "te_dowel_ring_pin"), 15),
-        ("Mid spacer into the cup bore.", "te_ring_spacer_mid", ("te_ring_spacer_mid",), 3),
-        ("Output ring twisted on; 3 ring pins D4 x 12.", "te_ring_out te_dowel_ring_pin", ("te_ring_out", "te_dowel_ring_pin"), 15),
-        ("Output spider subassembly on the bench: lower sun bushing (ID 14.8) into the spider; 3 output pins D20 into the spider pockets; washers, 3 output planets; "
-         "3 M5 nuts into the post pockets; carrier top ring on the pin tops and posts, 3 M5 x 16 countersunk, heads flush.", "te_spider_out te_sun_bushing_lower "
-         "te_planet_pin_out te_thrust_washer te_planet_out te_carrier_out_top te_fast",
-         ("te_spider_out", "te_sun_bushing_lower", "te_planet_pin_out", "te_thrust_washer", "te_planet_out", "te_carrier_out_top", "te_fast"), 25),
-        ("Sun thrust washer on the output spider; output spider subassembly onto the sun shaft lower journal, planets meshed.", "te_spider_out te_thrust_washer",
-         ("te_spider_out", "te_thrust_washer"), 10),
-        ("Bottom PTFE washer and lower spacer.", "te_ptfe_washer te_ring_spacer_lower", ("te_ptfe_washer", "te_ring_spacer_lower"), 5),
-        ("Bottom plate into the D220 bore, seated on the spacer and the PTFE washer.", "te_backcap_plate", ("te_backcap_plate",), 5),
-        ("Barrel (R14 part, PTFE sleeve bonded in) bonded into the D152.6 socket of the plate; cure per the adhesive.", "outer_barrel te_backcap_plate",
-         ("te_backcap_plate",), 15),
-        ("Drill 6 x D4 radial at z_F -123.5 through the printed cup and plate holes into the barrel wall, stop at r 73.0 (drilling_templates.md); press 6 barrel "
-         "dowels D4 x 45, flush at the cup OD.", "te_dowel_barrel outer_barrel", ("te_dowel_barrel",), 20),
-        ("Cup upright. 12 M6 nuts into the cup's radial pockets at z_F -25.", "te_backcap_cup te_fast", ("te_backcap_cup", "te_fast"), 10),
+        ("Input stage down into the housing, planets twisted into the input ring and onto the input sun; the sun cone seats on the spider cone (DN 32 (g)). "
+         "No shim, no float measurement.", "te_spider_in", ("te_spider_in",), 15),
+        ("Aft PTFE washer on the input spider, centred on the D20.5 rod bore.", "te_ptfe_washer", ("te_ptfe_washer",), 3),
+        ("Drill flange lid plug into the cup bore, skirt over the cup OD; 12 M6 x 16 button heads through the skirt spot faces into the cup wall threads.",
+         "te_drill_flange te_fast", ("te_drill_flange", "te_fast"), 20),
         # onto the ring (Detail 12.6.7 order)
         ("Bushings: 2 flanged bronze per tube pressed into each box tube, 4 per box.", "te_bushing te_support_box", ("te_bushing",), 15),
         ("Support boxes onto the three lobes: 4 M6 nuts into each pad's pockets, 4 M6 x 25 from under the lobe through Sean's existing holes; snug.",
@@ -414,12 +447,10 @@ def build(recs, tp, sean_pt, dry):
         ("Drill pinions and shafts: each stub shaft through the lower tube from the inner end, drill pinion on the toe end, D3 hole drilled through the hub "
          "into the shaft (drilling_templates.md), D3 x 28 cross pin pressed.", "te_pinion_drill te_stub_shaft te_pinion.cross_pin",
          ("te_pinion_drill", "te_stub_shaft", "te_pinion.cross_pin"), 40),
-        ("Drill flange on the cup's D236 pilot; 12 M6 x 40 through the counterbores into the pocket nuts, heads seated before the balls.", "te_drill_flange te_fast",
-         ("te_drill_flange", "te_fast"), 20),
         ("74 balls into the lower V groove of the drill flange; iris bevel set on the balls, upper V groove down.", "te_race_ball te_iris_bevel",
          ("te_race_ball", "te_iris_bevel"), 20),
-        ("Flange, race and iris bevel lowered as one group through the ring bore D260 (cup D236) until the drill bevel meshes the 3 drill pinions.",
-         "te_drill_flange te_iris_bevel te_backcap_cup", ("te_drill_flange", "te_iris_bevel", "te_backcap_cup"), 20),
+        ("Back cap stack, flange, race and iris bevel lowered as one group through the ring bore D260 (flange skirt heads r 128.8) until the drill bevel "
+         "meshes the 3 drill pinions.", "te_drill_flange te_iris_bevel te_backcap", ("te_drill_flange", "te_iris_bevel", "te_backcap"), 20),
         ("Iris pinions radially: each stub shaft through the upper tube, iris pinion on the toe end, D3 hole through the hub into the shaft, cross pin pressed; "
          "pinion meshed with the iris bevel.", "te_pinion_iris te_stub_shaft te_pinion.cross_pin", ("te_pinion_iris", "te_stub_shaft", "te_pinion.cross_pin"), 40),
         ("Rod pinned in the iris flange hub with the D3 x 28 cross pin; 6 dowels D4 x 12 into the iris bevel ledge; rod dropped through the D20.5 bores into the "
@@ -431,9 +462,10 @@ def build(recs, tp, sean_pt, dry):
     ]
     ta = Ids("TA")
     arow = [[ta(), cp, k + 1, op, bom(*b), mins] for k, (op, cp, b, mins) in enumerate(A)]
-    txt = ("# Assembly order, top end (Step 12.6.7)\n\nBack-cap stack on the bench first (BC assembly order, shim steps BC 1 and BC 8 deleted: the sun seats on its "
-           "spider cone, DN 32 (g)); then onto Sean's drill ring per Detail 12.6.7: boxes, drill pinions and shafts; flange, race and iris bevel lowered as one "
-           "(D236 through bore D260); iris pinions radially; rod and iris flange on its 6 dowels; couplings and motors. Minutes ASSUMED.\n\n## Steps\n\n")
+    txt = ("# Assembly order, top end (Step 12.6.7)\n\nBack-cap stack on the bench first, cup upright and loaded from the open top (12.6.6a layout B2 loading "
+           "order: barrels, floor washer, output stage, PSRU housing, input stage, aft washer, flange lid; the sun seats on its spider cone, DN 32 (g)); then "
+           "onto Sean's drill ring per Detail 12.6.7: boxes, drill pinions and shafts; stack, flange, race and iris bevel lowered as one (through bore D260); "
+           "iris pinions radially; rod and iris flange on its 6 dowels; couplings and motors. Minutes ASSUMED.\n\n## Steps\n\n")
     txt += G.table(["Id", "Cache part", "Step", "Operation", "Bom rows", "Min"], arow)
     txt += ("\n## Pinch-point operating rule\n\nThe three drill and three iris meshes between the support boxes are unguarded and have no interlock (12.3 placeholder, "
             "SE 5). Rule: unplug the motor supply before a hand goes into a box sector, onto a bevel or onto a pinion. With the supply connected, hands stay out of "
@@ -451,7 +483,8 @@ def build(recs, tp, sean_pt, dry):
            ("drill", "te_planet_pin_in", "tap drill 3.3, 10 deep", rows["te_planet_pin_in"]["qty"], 2),
            ("tap", "te_planet_pin_in", "hand tap M4 x 10", rows["te_planet_pin_in"]["qty"], 3),
            ("drill", "te_stub_shaft", "D3 cross hole through the pinion hub at assembly", rows["te_stub_shaft"]["qty"], 2),
-           ("drill", "outer_barrel", "D4 radial dowel hole through the printed holes at assembly", 6, 2),
+           ("drill", "outer_barrel", f"C1 hole: D4.2 pilot through the DRILL GUIDE template, opened to D{C1_TUBE_HOLE_D:g}", g("te_backcap.c1")["n"], 2 + 2),
+           ("drill", "inner_barrel", f"C2 hole D{C2_TUBE_HOLE_D:g}, radial", g("te_psru.spigot_screw")["n"], 2),
            ("print", "print_list.md", "print set-up and removal, one job per printed instance", n_jobs, 20)]
     orow = [[to(), cp, proc, op, q, m, q * m, "parts"] for proc, cp, op, q, m in ops]
     orow += [[to(), r[1], "assembly", f"step {r[2]}", 1, r[5], r[5], "assembly"] for r in arow]

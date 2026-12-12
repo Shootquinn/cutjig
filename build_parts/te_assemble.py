@@ -86,7 +86,8 @@ def pose_table(p):
 
 def read_records(parts_dir=None):
     d = pathlib.Path(parts_dir or PARTS_DIR)
-    return [(jp.stem, json.loads(jp.read_text(encoding="utf-8"))) for jp in sorted(d.glob("*.json"))] if d.is_dir() else []
+    # part records only: *.build_log.json (PartBuild stage lists) share the folder; same filter as tests/test_topend.py records()
+    return [(jp.stem, json.loads(jp.read_text(encoding="utf-8"))) for jp in sorted(d.glob("*.json")) if "." not in jp.stem] if d.is_dir() else []
 
 
 def ledger_sha(led):

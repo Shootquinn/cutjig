@@ -24,31 +24,27 @@ Every top-end operation with minutes. Rates are Sean's (release/basement_hours.m
 | TO-05 | te_planet_pin_in | drill | tap drill 3.3, 10 deep | 5 | 2 | 10 | parts |
 | TO-06 | te_planet_pin_in | tap | hand tap M4 x 10 | 5 | 3 | 15 | parts |
 | TO-07 | te_stub_shaft | drill | D3 cross hole through the pinion hub at assembly | 6 | 2 | 12 | parts |
-| TO-08 | outer_barrel | drill | D4 radial dowel hole through the printed holes at assembly | 6 | 2 | 12 | parts |
-| TO-09 | print_list.md | print | print set-up and removal, one job per printed instance | 26 | 20 | 520 | parts |
-| TO-10 | te_backcap_cup te_ptfe_washer | assembly | step 1 | 1 | 10 | 10 | assembly |
-| TO-11 | te_spider_in te_sun_bushing_upper te_planet_pin_in te_thrust_washer te_planet_in te_retainer_in te_fast | assembly | step 2 | 1 | 30 | 30 | assembly |
-| TO-12 | te_spider_in | assembly | step 3 | 1 | 5 | 5 | assembly |
-| TO-13 | te_sun_shaft | assembly | step 4 | 1 | 10 | 10 | assembly |
-| TO-14 | te_ring_in te_dowel_ring_pin | assembly | step 5 | 1 | 15 | 15 | assembly |
-| TO-15 | te_ring_spacer_mid | assembly | step 6 | 1 | 3 | 3 | assembly |
-| TO-16 | te_ring_out te_dowel_ring_pin | assembly | step 7 | 1 | 15 | 15 | assembly |
-| TO-17 | te_spider_out te_sun_bushing_lower te_planet_pin_out te_thrust_washer te_planet_out te_carrier_out_top te_fast | assembly | step 8 | 1 | 25 | 25 | assembly |
-| TO-18 | te_spider_out te_thrust_washer | assembly | step 9 | 1 | 10 | 10 | assembly |
-| TO-19 | te_ptfe_washer te_ring_spacer_lower | assembly | step 10 | 1 | 5 | 5 | assembly |
-| TO-20 | te_backcap_plate | assembly | step 11 | 1 | 5 | 5 | assembly |
-| TO-21 | outer_barrel te_backcap_plate | assembly | step 12 | 1 | 15 | 15 | assembly |
-| TO-22 | te_dowel_barrel outer_barrel | assembly | step 13 | 1 | 20 | 20 | assembly |
-| TO-23 | te_backcap_cup te_fast | assembly | step 14 | 1 | 10 | 10 | assembly |
-| TO-24 | te_bushing te_support_box | assembly | step 15 | 1 | 15 | 15 | assembly |
-| TO-25 | te_support_box te_fastener_heads te_fast | assembly | step 16 | 1 | 30 | 30 | assembly |
-| TO-26 | te_pinion_drill te_stub_shaft te_pinion.cross_pin | assembly | step 17 | 1 | 40 | 40 | assembly |
-| TO-27 | te_drill_flange te_fast | assembly | step 18 | 1 | 20 | 20 | assembly |
-| TO-28 | te_race_ball te_iris_bevel | assembly | step 19 | 1 | 20 | 20 | assembly |
-| TO-29 | te_drill_flange te_iris_bevel te_backcap_cup | assembly | step 20 | 1 | 20 | 20 | assembly |
-| TO-30 | te_pinion_iris te_stub_shaft te_pinion.cross_pin | assembly | step 21 | 1 | 40 | 40 | assembly |
-| TO-31 | te_rod te_cross_pin te_dowel_iris_flange te_iris_flange | assembly | step 22 | 1 | 20 | 20 | assembly |
-| TO-32 | te_jaw_coupling | assembly | step 23 | 1 | 15 | 15 | assembly |
-| TO-33 | te_motor_envelope te_jaw_coupling te_fast | assembly | step 24 | 1 | 40 | 40 | assembly |
+| TO-08 | outer_barrel | drill | C1 hole: D4.2 pilot through the DRILL GUIDE template, opened to D6.4 | 12 | 4 | 48 | parts |
+| TO-09 | inner_barrel | drill | C2 hole D6.6, radial | 6 | 2 | 12 | parts |
+| TO-10 | print_list.md | print | print set-up and removal, one job per printed instance | 26 | 20 | 520 | parts |
+| TO-11 | te_backcap outer_barrel te_fast | assembly | step 1 | 1 | 20 | 20 | assembly |
+| TO-12 | inner_barrel | assembly | step 2 | 1 | 5 | 5 | assembly |
+| TO-13 | te_ptfe_washer | assembly | step 3 | 1 | 3 | 3 | assembly |
+| TO-14 | te_spider_out te_sun_bushing_lower te_planet_pin_out te_thrust_washer te_planet_out te_carrier_out_top te_sun_shaft te_fast | assembly | step 4 | 1 | 30 | 30 | assembly |
+| TO-15 | te_spider_out inner_barrel te_fast | assembly | step 5 | 1 | 20 | 20 | assembly |
+| TO-16 | te_psru_housing te_fast | assembly | step 6 | 1 | 20 | 20 | assembly |
+| TO-17 | te_spider_in te_sun_bushing_upper te_planet_pin_in te_thrust_washer te_planet_in te_retainer_in te_fast | assembly | step 7 | 1 | 30 | 30 | assembly |
+| TO-18 | te_spider_in | assembly | step 8 | 1 | 15 | 15 | assembly |
+| TO-19 | te_ptfe_washer | assembly | step 9 | 1 | 3 | 3 | assembly |
+| TO-20 | te_drill_flange te_fast | assembly | step 10 | 1 | 20 | 20 | assembly |
+| TO-21 | te_bushing te_support_box | assembly | step 11 | 1 | 15 | 15 | assembly |
+| TO-22 | te_support_box te_fastener_heads te_fast | assembly | step 12 | 1 | 30 | 30 | assembly |
+| TO-23 | te_pinion_drill te_stub_shaft te_pinion.cross_pin | assembly | step 13 | 1 | 40 | 40 | assembly |
+| TO-24 | te_race_ball te_iris_bevel | assembly | step 14 | 1 | 20 | 20 | assembly |
+| TO-25 | te_drill_flange te_iris_bevel te_backcap | assembly | step 15 | 1 | 20 | 20 | assembly |
+| TO-26 | te_pinion_iris te_stub_shaft te_pinion.cross_pin | assembly | step 16 | 1 | 40 | 40 | assembly |
+| TO-27 | te_rod te_cross_pin te_dowel_iris_flange te_iris_flange | assembly | step 17 | 1 | 20 | 20 | assembly |
+| TO-28 | te_jaw_coupling | assembly | step 18 | 1 | 15 | 15 | assembly |
+| TO-29 | te_motor_envelope te_jaw_coupling te_fast | assembly | step 19 | 1 | 40 | 40 | assembly |
 
-Top-end basement total 1073 min (17.9 h).
+Top-end basement total 1089 min (18.1 h).

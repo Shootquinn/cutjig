@@ -626,7 +626,7 @@ def main():
         return
     import FreeCAD as App
     V = App.Vector
-    recs = {jp.stem: json.loads(jp.read_text(encoding="utf-8")) for jp in sorted(CACHE.glob("*.json"))}
+    recs = {jp.stem: json.loads(jp.read_text(encoding="utf-8")) for jp in sorted(CACHE.glob("*.json")) if "." not in jp.stem}   # skip *.build_log.json
     shapes = {}
     for pid, r in recs.items():
         fc = CACHE / f"{pid}.FCStd"
@@ -726,7 +726,7 @@ def main():
     data["psru"] = {}
     for st in ("in", "out"):
         pl = [list(sh.CenterOfMass)[:2] for k, (pid, sh) in shapes.items() if pid == f"te_planet_{st}"]
-        ring = [list(sh.CenterOfMass)[:2] for k, (pid, sh) in shapes.items() if pid == f"te_ring_{st}"]
+        ring = [axis_xy(sh) for k, (pid, sh) in shapes.items() if pid == "te_psru_housing"]   # both ring gears in the housing (12.6.6a B1)
         sun = [axis_xy(shapes["te_sun_shaft"][1])] if "te_sun_shaft" in shapes else []   # geometric axis (P4c)
         data["psru"][st] = {"planet_centres": pl, "ring_axis": ring[0] if ring else None, "sun_axis": sun[0] if sun else None}
     balls = [sh for k, (pid, sh) in shapes.items() if pid == "te_race_ball"]
@@ -738,7 +738,7 @@ def main():
     data["race"] = {"centres": [list(b.CenterOfMass) for b in balls],
                     "to_flank": [[tf.dist(b) if tf else None, ti.dist(b) if ti else None] for b in balls]}
     data["stack"] = {pid: [sh.BoundBox.ZMin, sh.BoundBox.ZMax] for k, (pid, sh) in shapes.items()
-                     if pid in ("te_backcap_cup", "te_backcap_plate", "te_ring_spacer_lower", "te_ring_spacer_mid")}
+                     if pid in ("te_backcap", "te_psru_housing")}   # 12.6.6a: one-piece cap, housing seated on its floor
     rod = next((sh for k, (pid, sh) in shapes.items() if pid == "te_rod"), None)
     sun = shapes.get("te_sun_shaft", (None, None))[1]
     hub = next((sh for k, (pid, sh) in shapes.items() if pid == "te_iris_flange"), None)
