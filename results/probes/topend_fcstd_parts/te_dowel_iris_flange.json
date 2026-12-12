@@ -1,11 +1,11 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796955441.7342865,
+ "run_started_epoch": 1797067698.9403644,
  "freecad_version": "1.1.4",
- "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_dowel_iris_flange",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_dowel_iris_flange",
  "parts": {
   "te_dowel_iris_flange": {
-   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_dowel_iris_flange\\te_dowel_iris_flange.FCStd",
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_dowel_iris_flange\\te_dowel_iris_flange.FCStd",
    "exists": true,
    "instances": {
     "te_dowel_iris_flange_030": {
@@ -64,6 +64,9 @@
      "volume": 150.79644737231007,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       101.92304845413264,
       57.99999999999999,
@@ -160,6 +163,9 @@
      "volume": 150.79644737230998,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -1.9999999999999927,
       118.0,
@@ -256,6 +262,9 @@
      "volume": 150.79644737231007,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -105.92304845413264,
       57.99999999999999,
@@ -352,6 +361,9 @@
      "volume": 150.79644737230998,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -105.92304845413263,
       -62.000000000000014,
@@ -448,6 +460,9 @@
      "volume": 150.79644737230998,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -2.000000000000022,
       -122.0,
@@ -544,6 +559,9 @@
      "volume": 150.79644737231007,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       101.92304845413261,
       -62.00000000000006,

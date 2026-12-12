@@ -1,11 +1,11 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796955439.5400662,
+ "run_started_epoch": 1797067696.5531075,
  "freecad_version": "1.1.4",
- "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_bushing",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_bushing",
  "parts": {
   "te_bushing": {
-   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_bushing\\te_bushing.FCStd",
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_bushing\\te_bushing.FCStd",
    "exists": true,
    "instances": {
     "te_bushing_drill_90_in": {
@@ -104,6 +104,9 @@
      "volume": 1280.1990063378469,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -11.000000000000073,
       177.32999990000016,
@@ -240,6 +243,9 @@
      "volume": 1280.1990063378414,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -11.000000000000085,
       208.82999990000013,
@@ -376,6 +382,9 @@
      "volume": 1280.199006337841,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -11.00000000000004,
       177.3299999000001,
@@ -512,6 +521,9 @@
      "volume": 1280.1990063378448,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -11.000000000000055,
       208.82999990000013,
@@ -648,6 +660,9 @@
      "volume": 1280.199006337848,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -167.53157699661566,
       -101.34320323027559,
@@ -784,6 +799,9 @@
      "volume": 1280.1990063378425,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -196.31137721582562,
       -119.69127944162906,
@@ -920,6 +938,9 @@
      "volume": 1280.1990063378412,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -167.53157699661563,
       -101.34320323027558,
@@ -1056,6 +1077,9 @@
      "volume": 1280.1990063378457,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -196.3113772158256,
       -119.691279441629,
@@ -1192,6 +1216,9 @@
      "volume": 1280.199006337843,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       148.07228485309474,
       -101.34320323027565,
@@ -1328,6 +1355,9 @@
      "volume": 1280.1990063378403,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       176.85208507230442,
       -119.69127944162905,
@@ -1464,6 +1494,9 @@
      "volume": 1280.1990063378398,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       148.07228485309466,
       -101.34320323027563,
@@ -1600,6 +1633,9 @@
      "volume": 1280.199006337844,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       176.8520850723044,
       -119.69127944162905,

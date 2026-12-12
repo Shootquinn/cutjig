@@ -1,19 +1,22 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796955757.3129501,
+ "run_started_epoch": 1797070521.6454446,
  "freecad_version": "1.1.4",
- "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_motor_envelope",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_nrv_th9v\\te_motor_envelope",
  "parts": {
   "te_motor_envelope": {
-   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_motor_envelope\\te_motor_envelope.FCStd",
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_nrv_th9v\\te_motor_envelope\\te_motor_envelope.FCStd",
    "exists": true,
    "instances": {
     "te_motor_envelope_n23_90": {
      "type": "Part::Feature",
      "shape": true,
-     "volume": 334163.30463083566,
+     "volume": 333936.66679423314,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -28.600000000000087,
       236.83000000000004,
@@ -23,9 +26,9 @@
       31.60000000000001
      ],
      "com": [
-      6.705198076021864e-14,
-      305.26099358072815,
-      -26.47622173224799
+      6.693407467154338e-14,
+      305.2863974379577,
+      -26.472472826299793
      ],
      "bbox_min": [
       -28.599999999999945,
@@ -34,11 +37,11 @@
      ],
      "found": true,
      "step": {
-      "volume": 334163.3046308355,
+      "volume": 333936.6667942328,
       "com": [
-       -3.5055589876263032e-15,
-       305.2609935807278,
-       -26.476221732247986
+       -2.788919777980975e-15,
+       305.2863974379577,
+       -26.47247282629977
       ],
       "bbox_min": [
        -28.6,
@@ -47,7 +50,7 @@
       ],
       "found": true,
       "xor": {
-       "common": 334163.3046308355,
+       "common": 333936.6667942328,
        "step_minus_fcstd": 0.0,
        "fcstd_minus_step": 0.0,
        "ratio": 0.0
@@ -60,6 +63,9 @@
      "volume": 149576.06990956707,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -21.150000000000077,
       233.83000000000004,
@@ -103,9 +109,12 @@
     "te_motor_envelope_n23_210": {
      "type": "Part::Feature",
      "shape": true,
-     "volume": 334163.30463083595,
+     "volume": 333936.66679423314,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -315.52961619834133,
       -198.68332654823502,
@@ -115,9 +124,9 @@
       31.60000000000001
      ],
      "com": [
-      -264.36377522538874,
-      -152.6304967903639,
-      -26.476221732247975
+      -264.38577561110395,
+      -152.6431987189789,
+      -26.472472826299775
      ],
      "bbox_min": [
       -315.52961619834133,
@@ -126,11 +135,11 @@
      ],
      "found": true,
      "step": {
-      "volume": 334163.30463102256,
+      "volume": 333936.66679439635,
       "com": [
-       -264.363775225345,
-       -152.6304967902915,
-       -26.47622173224609
+       -264.3857756110504,
+       -152.64319871892675,
+       -26.472472826297622
       ],
       "bbox_min": [
        -315.5296161983,
@@ -139,7 +148,7 @@
       ],
       "found": true,
       "xor": {
-       "common": 334163.3046310225,
+       "common": 333936.66679439635,
        "step_minus_fcstd": 0.0,
        "fcstd_minus_step": 0.0,
        "ratio": 0.0
@@ -152,6 +161,9 @@
      "volume": 149576.0699095671,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -305.74243837185026,
       -188.73143729004093,
@@ -195,9 +207,12 @@
     "te_motor_envelope_n23_330": {
      "type": "Part::Feature",
      "shape": true,
-     "volume": 334163.3046308358,
+     "volume": 333936.66679423297,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       203.1007963782685,
       -198.68332654823513,
@@ -207,9 +222,9 @@
       31.6
      ],
      "com": [
-      264.3637752253886,
-      -152.63049679036396,
-      -26.47622173224798
+      264.3857756111038,
+      -152.64319871897897,
+      -26.472472826299775
      ],
      "bbox_min": [
       203.1007963782685,
@@ -218,11 +233,11 @@
      ],
      "found": true,
      "step": {
-      "volume": 334163.304630976,
+      "volume": 333936.66679434106,
       "com": [
-       264.36377522540397,
-       -152.63049679030416,
-       -26.47622173224997
+       264.385775611107,
+       -152.64319871894622,
+       -26.472472826301477
       ],
       "bbox_min": [
        203.10079637825922,
@@ -231,7 +246,7 @@
       ],
       "found": true,
       "xor": {
-       "common": 334163.30463097605,
+       "common": 333936.66679434094,
        "step_minus_fcstd": 0.0,
        "fcstd_minus_step": 0.0,
        "ratio": 0.0
@@ -244,6 +259,9 @@
      "volume": 149576.069909567,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       201.25272016691522,
       -188.73143729004107,
@@ -285,7 +303,7 @@
      }
     }
    },
-   "mtime": 1796936110.9110606,
+   "mtime": 1797069788.37026,
    "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_motor_envelope.step",
    "step_exists": true
   }

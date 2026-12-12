@@ -1,11 +1,11 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796960659.6684718,
+ "run_started_epoch": 1797069514.117366,
  "freecad_version": "1.1.4",
- "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_sun_bushing_upper",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_sun_bushing_upper",
  "parts": {
   "te_sun_bushing_upper": {
-   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_sun_bushing_upper\\te_sun_bushing_upper.FCStd",
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_sun_bushing_upper\\te_sun_bushing_upper.FCStd",
    "exists": true,
    "instances": {
     "te_sun_bushing_upper": {
@@ -64,6 +64,9 @@
      "volume": 1511.891464540087,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -15.0,
       -15.0,

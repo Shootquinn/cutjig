@@ -1,0 +1,20 @@
+PREFLIGHT te_motor_envelope/te_motor_envelope_n23_90: xor 226.6 mm3 against params (params changed; regenerated)
+PREFLIGHT te_motor_envelope/te_motor_envelope_n17_90: xor 0 mm3 against params (match)
+PREFLIGHT te_motor_envelope/te_motor_envelope_n23_210: xor 226.6 mm3 against params (params changed; regenerated)
+PREFLIGHT te_motor_envelope/te_motor_envelope_n17_210: xor 0 mm3 against params (match)
+PREFLIGHT te_motor_envelope/te_motor_envelope_n23_330: xor 226.6 mm3 against params (params changed; regenerated)
+PREFLIGHT te_motor_envelope/te_motor_envelope_n17_330: xor 0 mm3 against params (match)
+STEP8_PD_OK te_motor_envelope 6 Part::Feature, no Body, params 46fe29c115a4
+TE_B1_RECORD_OK te_motor_envelope 6 instances mass 4.62 kg -> C:\Users\Quinn Morley\OneDrive\PROJECTS\CC\cutjig\parts_cache\topend\te_motor_envelope.json
+FreeCAD 1.1.4, Libs: 1.1.4R20260928 (Git shallow)
+(C) 2001-2026 FreeCAD contributors
+FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
+
+Importing project files......
+						(8 %)							(16 %)							(25 %)							(33 %)							(41 %)							(50 %)							(58 %)							(66 %)							(75 %)							(83 %)							(91 %)							(100 %)									Postprocessing......
+						(100 %)									Recompute......
+						(14 %)							(28 %)							(42 %)							(57 %)							(71 %)							(85 %)							(100 %)									Importing project files......
+						(8 %)							(16 %)							(25 %)							(33 %)							(41 %)							(50 %)							(58 %)							(66 %)							(75 %)							(83 %)							(91 %)							(100 %)									Postprocessing......
+						(100 %)									Importing project files......
+						(8 %)							(16 %)							(25 %)							(33 %)							(41 %)							(50 %)							(58 %)							(66 %)							(75 %)							(83 %)							(91 %)							(100 %)									Postprocessing......
+						(100 %)									

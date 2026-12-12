@@ -494,7 +494,7 @@ def mesh_partners(ps, m):
     st = m["stage"]
     pl = [x["instance"] for x in ps["members"].values() if x["stage"] == st and x["role"] == "planet"]
     if m["role"] == "planet":
-        return ["te_sun_shaft", f"te_ring_{st}"]
+        return ["te_sun_shaft", "te_psru_housing"]   # 12.6.6a: both ring gears are cut in te_psru_housing (te_ring_in / te_ring_out retired)
     return pl
 
 

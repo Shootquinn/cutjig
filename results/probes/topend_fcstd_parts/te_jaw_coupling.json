@@ -1,11 +1,11 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796955756.693551,
+ "run_started_epoch": 1797067868.6160908,
  "freecad_version": "1.1.4",
- "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_jaw_coupling",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_jaw_coupling",
  "parts": {
   "te_jaw_coupling": {
-   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_jaw_coupling\\te_jaw_coupling.FCStd",
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_jaw_coupling\\te_jaw_coupling.FCStd",
    "exists": true,
    "instances": {
     "te_jaw_coupling_drill_90": {
@@ -144,6 +144,9 @@
      "volume": 12275.773293902132,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -12.500000000000133,
       220.83000000000033,
@@ -320,6 +323,9 @@
      "volume": 12735.23121948964,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -12.500000000000082,
       220.83000000000027,
@@ -496,6 +502,9 @@
      "volume": 12275.773293902135,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -223.4751520312512,
       -136.24031754730586,
@@ -672,6 +681,9 @@
      "volume": 12735.231219489644,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -223.47515203125116,
       -136.24031754730578,
@@ -848,6 +860,9 @@
      "volume": 12275.773293902128,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       184.99438991771797,
       -136.2403175473058,
@@ -1024,6 +1039,9 @@
      "volume": 12735.231219489631,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       184.99438991771785,
       -136.2403175473058,

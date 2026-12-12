@@ -1,0 +1,9 @@
+FALLBACK into {'whole': [15.0622970059, 0.0], 'fallback': [15.0622970059, 4.4408920985e-16], 'gap_min': 1.0}
+FALLBACK clear_0_3 {'whole': [0.0, 0.3], 'fallback': [0.0, 0.3], 'gap_min': 1.0}
+FALLBACK clear_5 {'whole': [0.0, 5.0], 'fallback': [0.0, 5.0], 'gap_min': 7.0}
+FALLBACK far {'whole': [0.0, 20.0], 'fallback': [0.0, 2.0], 'gap_min': 1.0}
+FALLBACK_CONTROL_OK 5.7
+FreeCAD 1.1.4, Libs: 1.1.4R20260928 (Git shallow)
+(C) 2001-2026 FreeCAD contributors
+FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
+

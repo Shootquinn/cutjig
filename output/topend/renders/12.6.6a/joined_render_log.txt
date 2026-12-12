@@ -1,0 +1,10 @@
+links 542 top 263 sean 279 unresolved 0
+saved joined_iso.png
+saved joined_front.png
+top-end box z 1615.4 .. 1925.3, r 347.8
+Sean links near the top end 100
+saved joined_topend_iso.png
+section pieces 197, plane azimuth 22.5 deg
+saved joined_section.png
+saved joined_section_iso.png
+JOINED_RENDER_OK

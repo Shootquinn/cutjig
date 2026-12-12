@@ -1,0 +1,136 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1797066470.4277492,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_75zzrbhm\\te_backcap",
+ "parts": {
+  "te_backcap": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_75zzrbhm\\te_backcap\\te_backcap.FCStd",
+   "exists": true,
+   "instances": {
+    "te_backcap": {
+     "type": "PartDesign::Body",
+     "n_features": 7,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Pad",
+      "PartDesign::Fillet",
+      "PartDesign::Boolean",
+      "PartDesign::Boolean",
+      "PartDesign::Boolean",
+      "PartDesign::Boolean"
+     ],
+     "tip": "C2_access_ports",
+     "features": [
+      {
+       "name": "skirt_lobes",
+       "type": "Pad",
+       "sketch": "SkirtLobeSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -217.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 63414.14517386537,
+       "changed_volume": 63413.729688485444,
+       "along_min": -5.684341886080802e-14,
+       "along_max": 60.49999999999997
+      }
+     ],
+     "revolutions": [
+      {
+       "name": "backcap_body",
+       "axis_object": "BackcapProfile",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "BackcapProfile",
+       "dof": 0,
+       "geometry": 17,
+       "constraints": 17
+      },
+      {
+       "name": "SkirtLobeSketch",
+       "dof": 0,
+       "geometry": 49,
+       "constraints": 49
+      }
+     ],
+     "params_sha": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+     "shape": true,
+     "volume": 1777616.9777918623,
+     "valid": true,
+     "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
+     "bbox": [
+      -118.00000010000007,
+      -118.0000001000001,
+      -217.00000010000056,
+      118.00000010000008,
+      118.00000010000005,
+      1.0000004224999999e-07
+     ],
+     "com": [
+      -0.00011961264882396227,
+      0.0006698664474799762,
+      -116.63882651759084
+     ],
+     "bbox_min": [
+      -118.00000010000007,
+      -118.0000001000001,
+      -217.00000010000056
+     ],
+     "found": true,
+     "step": {
+      "volume": 1777563.679229087,
+      "com": [
+       -6.87160505609075e-05,
+       0.0005480790691848129,
+       -116.63986334984331
+      ],
+      "bbox_min": [
+       -118.00000010000001,
+       -118.00000010000007,
+       -217.00000010000002
+      ],
+      "found": true,
+      "xor": {
+       "common": 1777563.679229084,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1797062598.329633,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_backcap.step",
+   "step_exists": true
+  }
+ }
+}

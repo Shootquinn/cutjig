@@ -15,14 +15,14 @@
  ],
  "mass_kg": 4.62,
  "mass_basis": "catalogue motor mass (ASSUMED): 23HS30-3004S 1.15 kg, 17HS19-2004S1 0.39 kg; keep-outs carry no mass",
- "volume_mm3": 1451218.125,
+ "volume_mm3": 1450538.211,
  "step": "output/topend/te_motor_envelope.step",
  "instances": [
   {
    "id": "te_motor_envelope_n23_90",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 334163.305,
+   "volume_mm3": 333936.667,
    "bbox": [
     -28.6,
     236.83,
@@ -60,7 +60,7 @@
    "id": "te_motor_envelope_n23_210",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 334163.305,
+   "volume_mm3": 333936.667,
    "bbox": [
     -315.53,
     -198.683,
@@ -98,7 +98,7 @@
    "id": "te_motor_envelope_n23_330",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 334163.305,
+   "volume_mm3": 333936.667,
    "bbox": [
     203.101,
     -198.683,

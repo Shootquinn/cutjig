@@ -1,0 +1,50 @@
+{
+ "fallback": {
+  "into": {
+   "whole": [
+    15.0622970059,
+    0.0
+   ],
+   "fallback": [
+    15.0622970059,
+    4.4408920985e-16
+   ],
+   "gap_min": 1.0
+  },
+  "clear_0_3": {
+   "whole": [
+    0.0,
+    0.3
+   ],
+   "fallback": [
+    0.0,
+    0.3
+   ],
+   "gap_min": 1.0
+  },
+  "clear_5": {
+   "whole": [
+    0.0,
+    5.0
+   ],
+   "fallback": [
+    0.0,
+    5.0
+   ],
+   "gap_min": 7.0
+  },
+  "far": {
+   "whole": [
+    0.0,
+    20.0
+   ],
+   "fallback": [
+    0.0,
+    2.0
+   ],
+   "gap_min": 1.0
+  }
+ },
+ "elapsed_s": 5.7,
+ "sentinel": "FALLBACK_CONTROL_OK"
+}

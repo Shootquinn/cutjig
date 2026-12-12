@@ -40,6 +40,7 @@ T0 = [time.time()]
 LEAF = 60.0     # GearTree leaf edge, mm (P4e)
 TOOTH_SURFACE_FULL = False   # True: tooth_surface keeps the full distToShape (P4e control p4e_tree, inside points)
 SPLIT_OFF = 0.123457   # split planes off round coordinates so no drawn planar face lies on one (P4e)
+SPLIT_VOL_REL = 1e-4   # amendment 12.6.6a-I2: halves sum to the parent within this (planet_out boolean noise 9.3e-6)
 
 
 def stage(name, **kw):
@@ -108,12 +109,23 @@ class GearTree:
         if ext[k] <= self.leaf:
             self.leaves.append((box, sh))
             return
-        cut = box[k] + ext[k] / 2 + SPLIT_OFF
-        for lo, hi in ((box[k], cut), (cut, box[k + 3])):
-            nb = list(box)
-            nb[k], nb[k + 3] = lo, hi
-            half = sh.common(Part.makeBox(nb[3] - nb[0], nb[4] - nb[1], nb[5] - nb[2], App.Vector(*nb[:3])))
-            self._split(half, nb)
+        # amendment 12.6.6a-I2: a halving common can return an empty or partial shape (te_psru_housing at the y = 0 seam plane: 0 leaves);
+        # the two halves must sum to the parent volume, else retry at other offsets and axes; if none conserves, the parent is a leaf
+        v0 = sh.Volume
+        axes = [k] + [i for i in sorted(range(3), key=lambda i: -ext[i]) if i != k and ext[i] > self.leaf]
+        for kk in axes:
+            for off in (SPLIT_OFF, SPLIT_OFF + 3.1, SPLIT_OFF - 2.9):
+                cut = box[kk] + ext[kk] / 2 + off
+                halves = []
+                for lo, hi in ((box[kk], cut), (cut, box[kk + 3])):
+                    nb = list(box)
+                    nb[kk], nb[kk + 3] = lo, hi
+                    halves.append((sh.common(Part.makeBox(nb[3] - nb[0], nb[4] - nb[1], nb[5] - nb[2], App.Vector(*nb[:3]))), nb))
+                if abs(sum(h.Volume for h, _ in halves) - v0) <= SPLIT_VOL_REL * max(v0, 1.0):
+                    for h, nb in halves:
+                        self._split(h, nb)
+                    return
+        self.leaves.append((box, sh))
 
     def common(self, other):
         ob = bbox(other)
@@ -208,7 +220,35 @@ def tree_pair(tg, other, guard=True):
     if not near:
         return 0.0, 1.0
     v, d = guarded_pair(other, Part.makeCompound(near), CONTACT_TOL)   # whole test in the guarded worker
+    if v is None:   # amendment 12.6.6a-I3: the whole near-leaf compound against a large part timed out; leaf by leaf
+        stage("tree_pair_leafwise", leaves=len(near))
+        return tree_pair_leafwise(tg, other)
     return v, (None if d is None else min(d, 1.0))
+
+
+def tree_pair_leafwise(tg, other, grow=1.0):
+    """Amendment 12.6.6a-I3: (common, least capped at grow) of the gear tree and other, one guarded call per near leaf, other clipped to
+    the leaf box grown by grow. The common lies inside the leaf boxes, which partition space (exact sum); a true nearest point closer than
+    grow lies in some leaf's grown box. (None, None) when any leaf call fails or times out."""
+    import FreeCAD as App
+    import Part
+    ob = bbox(other)
+    g = [ob[0] - grow, ob[1] - grow, ob[2] - grow, ob[3] + grow, ob[4] + grow, ob[5] + grow]
+    vs, best = 0.0, grow
+    for box, sh in tg.leaves:
+        if box_overlap_vol(box, g) <= 0:
+            continue
+        cb = [box[0] - grow, box[1] - grow, box[2] - grow, box[3] + grow, box[4] + grow, box[5] + grow]
+        clip = other.common(Part.makeBox(cb[3] - cb[0], cb[4] - cb[1], cb[5] - cb[2], App.Vector(*cb[:3])))
+        if not clip.Solids:
+            continue
+        v, d = guarded_pair(clip, sh, CONTACT_TOL)
+        if v is None:
+            return None, None
+        vs += v
+        if d is not None:
+            best = min(best, d)
+    return vs, best
 
 
 def mesh_pair(a, b, margin=3.0):

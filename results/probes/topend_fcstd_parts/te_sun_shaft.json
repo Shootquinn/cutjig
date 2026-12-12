@@ -1,6 +1,6 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796962844.8826025,
+ "run_started_epoch": 1797067718.672542,
  "freecad_version": "1.1.4",
  "cache": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\parts_cache\\topend",
  "parts": {
@@ -170,6 +170,9 @@
      "volume": 281316.4421601501,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -61.99995410550734,
       -61.99995410550734,

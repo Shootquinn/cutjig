@@ -1,25 +1,33 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796960657.322691,
+ "run_started_epoch": 1797067583.3507583,
  "freecad_version": "1.1.4",
- "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_spider_out",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_75zzrbhm\\te_spider_out",
  "parts": {
   "te_spider_out": {
-   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_spider_out\\te_spider_out.FCStd",
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_75zzrbhm\\te_spider_out\\te_spider_out.FCStd",
    "exists": true,
    "instances": {
     "te_spider_out": {
      "type": "PartDesign::Body",
-     "n_features": 6,
+     "n_features": 14,
      "feature_types": [
       "PartDesign::Revolution",
       "PartDesign::Pad",
       "PartDesign::Pocket",
       "PartDesign::Pocket",
       "PartDesign::Pocket",
-      "PartDesign::Boolean"
+      "PartDesign::Boolean",
+      "PartDesign::Revolution",
+      "PartDesign::Revolution",
+      "PartDesign::Pad",
+      "PartDesign::PolarPattern",
+      "PartDesign::Boolean",
+      "PartDesign::Boolean",
+      "PartDesign::Fillet",
+      "PartDesign::Fillet"
      ],
-     "tip": "pin_hole_lead_in",
+     "tip": "post_top_break",
      "features": [
       {
        "name": "post",
@@ -152,12 +160,59 @@
        "changed_volume": 1127.7666408228256,
        "along_min": -4.263256414560601e-14,
        "along_max": 4.900000000000034
+      },
+      {
+       "name": "spigot_gusset",
+       "type": "Pad",
+       "sketch": "SpigotGussetSketch",
+       "normal": [
+        0.8660254037844385,
+        -0.5000000000000001,
+        8.326672684688674e-17
+       ],
+       "origin": [
+        -1.7320508075688772,
+        1.0000000000000004,
+        -2.220446049250314e-16
+       ],
+       "nominal_dir": [
+        0.8660254037844385,
+        -0.5000000000000001,
+        8.326672684688674e-17
+       ],
+       "effective_dir": [
+        0.8660254037844385,
+        -0.5000000000000001,
+        8.326672684688674e-17
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 381.48040312400553,
+       "changed_volume": 381.4805086126895,
+       "along_min": 7.008779522000894e-15,
+       "along_max": 4.000000000000011
       }
      ],
      "revolutions": [
       {
        "name": "disc_and_seat_bore",
        "axis_object": "DiscSketch",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      },
+      {
+       "name": "rim",
+       "axis_object": "RimSketch",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      },
+      {
+       "name": "spigot",
+       "axis_object": "SpigotSketch",
        "axis_subs": [
         "V_Axis"
        ]
@@ -193,47 +248,68 @@
        "dof": 0,
        "geometry": 12,
        "constraints": 36
+      },
+      {
+       "name": "RimSketch",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 6
+      },
+      {
+       "name": "SpigotSketch",
+       "dof": 0,
+       "geometry": 7,
+       "constraints": 7
+      },
+      {
+       "name": "SpigotGussetSketch",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 3
       }
      ],
      "params_sha": "2878c48df215009779ea2d0b65296aa7baf0102fccdd55433581cbb0494e7cdc",
      "shape": true,
-     "volume": 271823.39511261246,
+     "volume": 401581.19041893363,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
-      -84.0,
-      -84.00000000000006,
-      -114.30000000000004,
-      84.0,
-      88.00000000000003,
+      -92.0,
+      -92.00000000000003,
+      -133.0000001,
+      92.0,
+      91.99999999999997,
       -71.09999999999998
      ],
      "com": [
-      -4.3821395600973335e-15,
-      -2.095204432327326e-14,
-      -107.04946913802338
+      6.763829694159419e-07,
+      2.7538791224317825e-06,
+      -110.39930295313277
      ],
      "bbox_min": [
-      -84.0,
-      -84.00000000000006,
-      -114.30000000000004
+      -92.0,
+      -92.00000000000003,
+      -133.0000001
      ],
      "found": true,
      "step": {
-      "volume": 271823.3951083998,
+      "volume": 401581.186823536,
       "com": [
-       5.0483964860957683e-11,
-       1.1898963589439411e-09,
-       -107.04946913808327
+       3.831021065517756e-07,
+       -3.171886604708925e-06,
+       -110.39930444986953
       ],
       "bbox_min": [
-       -84.0,
-       -84.00000000000006,
-       -114.30000000000004
+       -92.0,
+       -92.00000010000002,
+       -133.0000001
       ],
       "found": true,
       "xor": {
-       "common": 271823.3951083998,
+       "common": 401581.1868235363,
        "step_minus_fcstd": 0.0,
        "fcstd_minus_step": 0.0,
        "ratio": 0.0
@@ -241,7 +317,7 @@
      }
     }
    },
-   "mtime": 1796950064.2387328,
+   "mtime": 1797062837.324206,
    "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_spider_out.step",
    "step_exists": true
   }

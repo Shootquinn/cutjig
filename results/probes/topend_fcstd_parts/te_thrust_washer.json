@@ -1,11 +1,11 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796960712.5914373,
+ "run_started_epoch": 1797069542.185056,
  "freecad_version": "1.1.4",
- "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_thrust_washer",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_thrust_washer",
  "parts": {
   "te_thrust_washer": {
-   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_thrust_washer\\te_thrust_washer.FCStd",
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_thrust_washer\\te_thrust_washer.FCStd",
    "exists": true,
    "instances": {
     "te_thrust_washer_out_lo_a": {
@@ -64,6 +64,9 @@
      "volume": 942.4777960769379,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       31.96152422706632,
       9.999999999999996,
@@ -160,6 +163,9 @@
      "volume": 942.4777960769379,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -71.96152422706632,
       9.999999999999996,
@@ -256,6 +262,9 @@
      "volume": 942.4777960769379,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -20.00000000000001,
       -80.0,
@@ -352,6 +361,9 @@
      "volume": 301.59289474462014,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       37.96152422706632,
       15.999999999999996,
@@ -448,6 +460,9 @@
      "volume": 301.59289474462014,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -65.96152422706632,
       15.999999999999996,
@@ -544,6 +559,9 @@
      "volume": 301.5928947446202,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -14.00000000000001,
       -74.0,
@@ -640,6 +658,9 @@
      "volume": 505.79641722795657,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -14.999999999999995,
       65.0,
@@ -736,6 +757,9 @@
      "volume": 505.7964172279567,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -91.08452130361228,
       9.7213595499958,
@@ -832,6 +856,9 @@
      "volume": 505.7964172279567,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -62.02282018339786,
       -79.72135954999578,
@@ -928,6 +955,9 @@
      "volume": 505.7964172279567,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       32.02282018339783,
       -79.72135954999581,
@@ -1024,6 +1054,9 @@
      "volume": 505.7964172279567,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       61.08452130361228,
       9.721359549995793,
@@ -1120,6 +1153,9 @@
      "volume": 179.07078125461817,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -10.999999999999995,
       69.0,
@@ -1216,6 +1252,9 @@
      "volume": 179.07078125461825,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -87.08452130361228,
       13.7213595499958,
@@ -1312,6 +1351,9 @@
      "volume": 179.0707812546182,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -58.02282018339786,
       -75.72135954999578,
@@ -1408,6 +1450,9 @@
      "volume": 179.07078125461823,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       36.02282018339783,
       -75.72135954999581,
@@ -1504,6 +1549,9 @@
      "volume": 179.07078125461825,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       65.08452130361228,
       13.721359549995793,

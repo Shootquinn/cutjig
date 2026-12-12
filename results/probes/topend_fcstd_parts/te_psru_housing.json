@@ -1,0 +1,143 @@
+{
+ "sentinel": "STEP8_FCSTD_PROBE_OK",
+ "run_started_epoch": 1797067571.385152,
+ "freecad_version": "1.1.4",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_75zzrbhm\\te_psru_housing",
+ "parts": {
+  "te_psru_housing": {
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_75zzrbhm\\te_psru_housing\\te_psru_housing.FCStd",
+   "exists": true,
+   "instances": {
+    "te_psru_housing": {
+     "type": "PartDesign::Body",
+     "n_features": 4,
+     "feature_types": [
+      "PartDesign::Revolution",
+      "PartDesign::Boolean",
+      "PartDesign::Boolean",
+      "PartDesign::Boolean"
+     ],
+     "tip": "anti_rotation_threads",
+     "features": [],
+     "revolutions": [
+      {
+       "name": "housing_blank",
+       "axis_object": "HousingProfile",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      }
+     ],
+     "sketches": [
+      {
+       "name": "HousingProfile",
+       "dof": 0,
+       "geometry": 17,
+       "constraints": 17
+      }
+     ],
+     "params_sha": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+     "shape": true,
+     "volume": 464999.95966389263,
+     "valid": true,
+     "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
+     "bbox": [
+      -110.00000010000002,
+      -110.00000010000005,
+      -116.50000000000004,
+      110.00000010000005,
+      110.00000009999998,
+      -40.19999989999995
+     ],
+     "com": [
+      -7.5792041915556e-07,
+      2.2793243490703024e-05,
+      -75.08099729865508
+     ],
+     "bbox_min": [
+      -110.00000010000002,
+      -110.00000010000005,
+      -116.50000000000004
+     ],
+     "found": true,
+     "step": {
+      "found": true,
+      "method": "invariants",
+      "invariants": {
+       "volume": [
+        464999.95966389263,
+        464999.8667442342
+       ],
+       "area": [
+        148126.05671572452,
+        148126.0530815952
+       ],
+       "com_x": [
+        -7.5792041915556e-07,
+        -1.9481362242246612e-06
+       ],
+       "com_y": [
+        2.2793243490703024e-05,
+        3.959067674469986e-06
+       ],
+       "com_z": [
+        -75.08099729865508,
+        -75.08099996488312
+       ],
+       "xmin": [
+        -119.06314203216334,
+        -119.06314203216334
+       ],
+       "ymin": [
+        -119.06314203216336,
+        -119.06314203216336
+       ],
+       "zmin": [
+        -116.50000000000004,
+        -116.50000000000027
+       ],
+       "xmax": [
+        119.06314203216334,
+        119.06314203216334
+       ],
+       "ymax": [
+        119.06314203216333,
+        119.06314203216333
+       ],
+       "zmax": [
+        -39.19999999999909,
+        -39.19999999999
+       ],
+       "n_faces": [
+        4847,
+        4847
+       ],
+       "n_edges": [
+        11073,
+        11073
+       ]
+      },
+      "com": [
+       -1.9481362242246612e-06,
+       3.959067674469986e-06,
+       -75.08099996488312
+      ],
+      "bbox_min": [
+       -119.06314203216334,
+       -119.06314203216336,
+       -116.50000000000027
+      ]
+     }
+    }
+   },
+   "mtime": 1797063765.6830902,
+   "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_psru_housing.step",
+   "step_exists": true,
+   "step_skipped": true,
+   "step_parity": "invariants (amendment 12.6.5 B5-3b)"
+  }
+ }
+}

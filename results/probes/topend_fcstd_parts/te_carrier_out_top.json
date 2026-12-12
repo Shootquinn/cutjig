@@ -1,11 +1,11 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796955440.4345343,
+ "run_started_epoch": 1797067697.6267078,
  "freecad_version": "1.1.4",
- "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_carrier_out_top",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_carrier_out_top",
  "parts": {
   "te_carrier_out_top": {
-   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_carrier_out_top\\te_carrier_out_top.FCStd",
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_carrier_out_top\\te_carrier_out_top.FCStd",
    "exists": true,
    "instances": {
     "te_carrier_out_top": {
@@ -144,6 +144,9 @@
      "volume": 113544.49647577571,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -92.0,
       -92.0,

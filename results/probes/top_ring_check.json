@@ -14,32 +14,32 @@
   "top_ring_tower_a": {
    "valid": true,
    "solids": 1,
-   "volume_mm3": 440270.1
+   "volume_mm3": 444092.3
   },
   "top_ring_tower_b": {
    "valid": true,
    "solids": 1,
-   "volume_mm3": 440270.1
+   "volume_mm3": 444092.3
   },
   "top_ring_tower_c": {
    "valid": true,
    "solids": 1,
-   "volume_mm3": 440270.1
+   "volume_mm3": 444092.3
   },
   "top_ring_bridge_90": {
    "valid": true,
    "solids": 1,
-   "volume_mm3": 387530.0
+   "volume_mm3": 391400.3
   },
   "top_ring_bridge_210": {
    "valid": true,
    "solids": 1,
-   "volume_mm3": 387530.0
+   "volume_mm3": 391400.3
   },
   "top_ring_bridge_330": {
    "valid": true,
    "solids": 1,
-   "volume_mm3": 387530.0
+   "volume_mm3": 391400.3
   }
  },
  "bed": {
@@ -402,7 +402,7 @@
    "src": "ring",
    "pose": "all",
    "least": 0.0,
-   "common_mm3": 0.043,
+   "common_mm3": 0.12,
    "by_design": "stacked lap"
   },
   {
@@ -411,7 +411,7 @@
    "src": "ring",
    "pose": "all",
    "least": 0.0,
-   "common_mm3": 0.0,
+   "common_mm3": 0.12,
    "by_design": "stacked lap"
   },
   {
@@ -420,7 +420,7 @@
    "src": "ring",
    "pose": "all",
    "least": 0.0,
-   "common_mm3": 0.0,
+   "common_mm3": 0.12,
    "by_design": "stacked lap"
   },
   {
@@ -429,7 +429,7 @@
    "src": "ring",
    "pose": "all",
    "least": 0.0,
-   "common_mm3": 0.043,
+   "common_mm3": 0.12,
    "by_design": "stacked lap"
   },
   {
@@ -438,7 +438,7 @@
    "src": "ring",
    "pose": "all",
    "least": 0.0,
-   "common_mm3": 0.0,
+   "common_mm3": 0.12,
    "by_design": "stacked lap"
   },
   {
@@ -447,7 +447,7 @@
    "src": "ring",
    "pose": "all",
    "least": 0.0,
-   "common_mm3": 0.043,
+   "common_mm3": 0.12,
    "by_design": "stacked lap"
   }
  ],
@@ -458,7 +458,25 @@
    "src": "ring",
    "pose": "all",
    "least": 0.0,
-   "common_mm3": 0.043,
+   "common_mm3": 0.12,
+   "by_design": "stacked lap"
+  },
+  {
+   "ring": "top_ring_bridge_210",
+   "other": "top_ring_tower_c",
+   "src": "ring",
+   "pose": "all",
+   "least": 0.0,
+   "common_mm3": 0.12,
+   "by_design": "stacked lap"
+  },
+  {
+   "ring": "top_ring_bridge_330",
+   "other": "top_ring_tower_b",
+   "src": "ring",
+   "pose": "all",
+   "least": 0.0,
+   "common_mm3": 0.12,
    "by_design": "stacked lap"
   },
   {
@@ -467,7 +485,16 @@
    "src": "ring",
    "pose": "all",
    "least": 0.0,
-   "common_mm3": 0.043,
+   "common_mm3": 0.12,
+   "by_design": "stacked lap"
+  },
+  {
+   "ring": "top_ring_bridge_90",
+   "other": "top_ring_tower_a",
+   "src": "ring",
+   "pose": "all",
+   "least": 0.0,
+   "common_mm3": 0.12,
    "by_design": "stacked lap"
   },
   {
@@ -476,7 +503,7 @@
    "src": "ring",
    "pose": "all",
    "least": 0.0,
-   "common_mm3": 0.043,
+   "common_mm3": 0.12,
    "by_design": "stacked lap"
   }
  ],
@@ -523,12 +550,8 @@
  ],
  "te_rotating_skipped_by_radius": [
   {
-   "id": "te_backcap_cup",
-   "r_bound": 166.88
-  },
-  {
-   "id": "te_backcap_plate",
-   "r_bound": 155.56
+   "id": "te_backcap",
+   "r_bound": 179.08
   },
   {
    "id": "te_carrier_out_top",
@@ -563,30 +586,6 @@
    "r_bound": 217.62
   },
   {
-   "id": "te_dowel_barrel_030",
-   "r_bound": 119.74
-  },
-  {
-   "id": "te_dowel_barrel_090",
-   "r_bound": 118.02
-  },
-  {
-   "id": "te_dowel_barrel_150",
-   "r_bound": 119.74
-  },
-  {
-   "id": "te_dowel_barrel_210",
-   "r_bound": 119.74
-  },
-  {
-   "id": "te_dowel_barrel_270",
-   "r_bound": 118.02
-  },
-  {
-   "id": "te_dowel_barrel_330",
-   "r_bound": 119.74
-  },
-  {
    "id": "te_dowel_iris_flange_030",
    "r_bound": 122.73
   },
@@ -611,128 +610,56 @@
    "r_bound": 122.73
   },
   {
-   "id": "te_dowel_ring_pin_out_090",
-   "r_bound": 118.02
-  },
-  {
-   "id": "te_dowel_ring_pin_out_210",
-   "r_bound": 119.74
-  },
-  {
-   "id": "te_dowel_ring_pin_out_330",
-   "r_bound": 119.74
-  },
-  {
-   "id": "te_dowel_ring_pin_in_090",
-   "r_bound": 118.02
-  },
-  {
-   "id": "te_dowel_ring_pin_in_210",
-   "r_bound": 119.74
-  },
-  {
-   "id": "te_dowel_ring_pin_in_330",
-   "r_bound": 119.74
-  },
-  {
    "id": "te_drill_flange",
-   "r_bound": 237.97
+   "r_bound": 239.49
   },
   {
    "id": "te_head_flange_00",
-   "r_bound": 115.61
-  },
-  {
-   "id": "te_nut_flange_00",
-   "r_bound": 116.38
+   "r_bound": 131.5
   },
   {
    "id": "te_head_flange_01",
-   "r_bound": 117.34
-  },
-  {
-   "id": "te_nut_flange_01",
-   "r_bound": 117.74
+   "r_bound": 134.05
   },
   {
    "id": "te_head_flange_02",
-   "r_bound": 117.34
-  },
-  {
-   "id": "te_nut_flange_02",
-   "r_bound": 117.74
+   "r_bound": 131.5
   },
   {
    "id": "te_head_flange_03",
-   "r_bound": 115.61
-  },
-  {
-   "id": "te_nut_flange_03",
-   "r_bound": 116.38
+   "r_bound": 131.5
   },
   {
    "id": "te_head_flange_04",
-   "r_bound": 117.34
-  },
-  {
-   "id": "te_nut_flange_04",
-   "r_bound": 117.74
+   "r_bound": 134.05
   },
   {
    "id": "te_head_flange_05",
-   "r_bound": 117.34
-  },
-  {
-   "id": "te_nut_flange_05",
-   "r_bound": 117.74
+   "r_bound": 131.5
   },
   {
    "id": "te_head_flange_06",
-   "r_bound": 115.61
-  },
-  {
-   "id": "te_nut_flange_06",
-   "r_bound": 116.38
+   "r_bound": 131.5
   },
   {
    "id": "te_head_flange_07",
-   "r_bound": 117.34
-  },
-  {
-   "id": "te_nut_flange_07",
-   "r_bound": 117.74
+   "r_bound": 134.05
   },
   {
    "id": "te_head_flange_08",
-   "r_bound": 117.34
-  },
-  {
-   "id": "te_nut_flange_08",
-   "r_bound": 117.74
+   "r_bound": 131.5
   },
   {
    "id": "te_head_flange_09",
-   "r_bound": 115.61
-  },
-  {
-   "id": "te_nut_flange_09",
-   "r_bound": 116.38
+   "r_bound": 131.5
   },
   {
    "id": "te_head_flange_10",
-   "r_bound": 117.34
-  },
-  {
-   "id": "te_nut_flange_10",
-   "r_bound": 117.74
+   "r_bound": 134.05
   },
   {
    "id": "te_head_flange_11",
-   "r_bound": 117.34
-  },
-  {
-   "id": "te_nut_flange_11",
-   "r_bound": 117.74
+   "r_bound": 131.5
   },
   {
    "id": "te_head_box_090_238_m",
@@ -1111,12 +1038,16 @@
    "r_bound": 70.71
   },
   {
+   "id": "te_psru_housing",
+   "r_bound": 168.38
+  },
+  {
    "id": "te_ptfe_washer_aft",
    "r_bound": 42.43
   },
   {
    "id": "te_ptfe_washer_bottom",
-   "r_bound": 118.79
+   "r_bound": 130.11
   },
   {
    "id": "te_ptfe_washer_sun_upper",
@@ -1439,22 +1370,6 @@
    "r_bound": 94.13
   },
   {
-   "id": "te_ring_in",
-   "r_bound": 155.56
-  },
-  {
-   "id": "te_ring_out",
-   "r_bound": 155.56
-  },
-  {
-   "id": "te_ring_spacer_lower",
-   "r_bound": 155.56
-  },
-  {
-   "id": "te_ring_spacer_mid",
-   "r_bound": 155.56
-  },
-  {
    "id": "te_rod",
    "r_bound": 12.22
   },
@@ -1464,7 +1379,7 @@
   },
   {
    "id": "te_spider_out",
-   "r_bound": 121.66
+   "r_bound": 140.83
   },
   {
    "id": "te_sun_bushing_upper",
@@ -1549,37 +1464,37 @@
   "slicer": "Foot Saddle AB_0.6n_0.2mm_PLA_XLIS_13h24m.bgcode: 0.6 nozzle, 0.2 layer, PLA, 20 % infill, 13 h 24 m 13 s, 517.83 g",
   "estimate": {
    "top_ring_tower_a": {
-    "h": 7.6,
-    "g": 294,
-    "scale": 0.568
+    "h": 7.7,
+    "g": 297,
+    "scale": 0.5729
    },
    "top_ring_tower_b": {
-    "h": 7.6,
-    "g": 294,
-    "scale": 0.568
+    "h": 7.7,
+    "g": 297,
+    "scale": 0.5729
    },
    "top_ring_tower_c": {
-    "h": 7.6,
-    "g": 294,
-    "scale": 0.568
+    "h": 7.7,
+    "g": 297,
+    "scale": 0.5729
    },
    "top_ring_bridge_90": {
-    "h": 6.7,
-    "g": 259,
-    "scale": 0.5
+    "h": 6.8,
+    "g": 261,
+    "scale": 0.5049
    },
    "top_ring_bridge_210": {
-    "h": 6.7,
-    "g": 259,
-    "scale": 0.5
+    "h": 6.8,
+    "g": 261,
+    "scale": 0.5049
    },
    "top_ring_bridge_330": {
-    "h": 6.7,
-    "g": 259,
-    "scale": 0.5
+    "h": 6.8,
+    "g": 261,
+    "scale": 0.5049
    }
   }
  },
  "check_step": "output\\step8\\top_ring_check.step",
- "elapsed_s": 878.5
+ "elapsed_s": 1135.1
 }

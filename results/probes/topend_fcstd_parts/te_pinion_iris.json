@@ -1,11 +1,11 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796955812.2328205,
+ "run_started_epoch": 1797067931.0078814,
  "freecad_version": "1.1.4",
- "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_pinion_iris",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_pinion_iris",
  "parts": {
   "te_pinion_iris": {
-   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_pinion_iris\\te_pinion_iris.FCStd",
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_pinion_iris\\te_pinion_iris.FCStd",
    "exists": true,
    "instances": {
     "te_pinion_iris_090": {
@@ -134,6 +134,9 @@
      "volume": 67166.50366572282,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -32.99635954172072,
       137.72213354577855,
@@ -300,6 +303,9 @@
      "volume": 67166.50366572283,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -161.26928528948466,
       -112.15932232212266,
@@ -466,6 +472,9 @@
      "volume": 67166.50366572283,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       105.67870519244862,
       -112.15932232212258,

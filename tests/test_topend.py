@@ -70,10 +70,12 @@ LOBES = (90.0, 210.0, 330.0)
 SECTIONS = ("te_bevel", "te_flange", "te_pinion", "te_race", "te_box", "te_backcap", "te_psru", "te_sun", "te_rod", "te_fast", "te_join")
 STATUS = ("MEASURED", "DERIVED", "DECLARED", "ASSUMED")
 TE_PROXIES = ("te_motor_envelope", "te_fastener_heads")
+# Amendment 12.6.6a-I1: the 12.6.6a merge (topend_6a_spec.json `merged`) replaces te_backcap_cup, te_backcap_plate, te_dowel_barrel with te_backcap and
+# te_ring_spacer_lower, te_ring_out, te_ring_spacer_mid, te_ring_in, te_dowel_ring_pin with te_psru_housing (29 records).
 PARTS = ("te_drill_flange", "te_iris_bevel", "te_iris_flange", "te_race_ball", "te_pinion_drill", "te_pinion_iris", "te_stub_shaft", "te_bushing", "te_jaw_coupling",
-         "te_support_box", "te_backcap_cup", "te_backcap_plate", "te_ring_spacer_lower", "te_ring_spacer_mid", "te_planet_in", "te_planet_out", "te_ring_in", "te_ring_out",
+         "te_support_box", "te_backcap", "te_psru_housing", "te_planet_in", "te_planet_out",
          "te_spider_in", "te_spider_out", "te_carrier_out_top", "te_sun_shaft", "te_planet_pin_in", "te_planet_pin_out", "te_rod",
-         "te_sun_bushing_upper", "te_thrust_washer", "te_ptfe_washer", "te_retainer_in", "te_dowel_barrel", "te_dowel_ring_pin", "te_dowel_iris_flange", "te_cross_pin",
+         "te_sun_bushing_upper", "te_thrust_washer", "te_ptfe_washer", "te_retainer_in", "te_dowel_iris_flange", "te_cross_pin",
          "te_motor_envelope", "te_fastener_heads")
 F11_KEYS = ("te_bevel.blank_drill", "te_bevel.blank_iris", "te_pinion.section", "te_race.lower_apex_z", "te_race.upper_apex_z", "te_race.ball_d", "te_race.n_balls",
             "te_backcap.dowel_barrel_l", "te_backcap.dowel_ring_pin_l", "te_psru.ring_count")
@@ -83,13 +85,14 @@ REQ_FEATURES = {
     "te_iris_flange": ("hex pocket", "cross pin hole", "dowel hole"), "te_pinion_drill": ("teeth", "bore", "torque feature"),
     "te_pinion_iris": ("teeth", "bore", "torque feature"),
     "te_support_box": ("motor mount n23", "motor mount n17", "pilot bore", "n23 bolt pattern", "n17 bolt pattern", "bushing tube", "nut pocket", "bolt hole"),
-    "te_backcap_cup": ("bore", "bolt hole", "nut pocket", "dowel hole"), "te_sun_shaft": ("teeth", "hex socket", "journal"),
+    "te_backcap": ("c1 screw hole", "housing screw hole", "flange joint thread"), "te_sun_shaft": ("teeth", "hex socket", "journal"),
     "te_spider_in": ("bore", "pin hole"), "te_spider_out": ("bore", "pin hole", "post", "nut pocket"), "te_carrier_out_top": ("pin hole", "countersink"),
-    "te_planet_in": ("teeth", "bore"), "te_planet_out": ("teeth", "bore"), "te_ring_in": ("teeth",), "te_ring_out": ("teeth",)}
+    "te_planet_in": ("teeth", "bore"), "te_planet_out": ("teeth", "bore"), "te_psru_housing": ("output ring teeth", "input ring teeth", "anti-rotation thread")}
 TEETH = {"te_drill_flange": {"heel": "te_bevel.z_gear"}, "te_iris_bevel": {"heel": "te_bevel.z_gear"}, "te_pinion_drill": {"heel": "te_pinion.z"},
          "te_pinion_iris": {"heel": "te_pinion.z"}, "te_planet_in": {"mid": "te_psru.z_planet_in"}, "te_planet_out": {"mid": "te_psru.z_planet_out"},
-         "te_ring_in": {"mid": "te_psru.z_ring_in"}, "te_ring_out": {"mid": "te_psru.z_ring_out"},
+         "te_psru_housing": {"ring_out": "te_psru.z_ring_out", "ring_in": "te_psru.z_ring_in"},
          "te_sun_shaft": {"sun_in": "te_psru.z_sun_in", "sun_out": "te_psru.z_sun_out"}}
+TOOTH_TOOLS = {"te_psru_housing": 2}   # amendment 12.6.6a-I1: tooth-tool Booleans per instance (one per ring cutter, R-6A-1); default 1
 N_GEAR_PAIRS = 22             # 6 bevel meshes; input stage 5 x (sun, ring); output stage 3 x (sun, ring)
 STACK = ("te_backcap", "te_psru_housing")   # 12.6.6a: one-piece cap (was cup, plate) and the housing (was spacers and rings)
 REL_FILES = ("bom.md", "cut_list.md", "print_list.md", "drilling_templates.md", "basement_hours.md", "assembly_order.md")
@@ -1192,8 +1195,8 @@ def te_b7(tp, recs, p, fp=None):
             n, err = tooth_booleans(iid, ie, FP.inst(fp, pid, iid))   # R-B6-6: tooth-tool Booleans only
             if err:
                 errs.append(f"TE-B7 {pid}/{err}")
-            elif n != 1:
-                errs.append(f"TE-B7 {pid}/{iid}: {n} tooth-tool PartDesign::Boolean, teeth from one required")
+            elif n != TOOTH_TOOLS.get(pid, 1):
+                errs.append(f"TE-B7 {pid}/{iid}: {n} tooth-tool PartDesign::Boolean, teeth from {TOOTH_TOOLS.get(pid, 1)} required")
     return errs
 
 
@@ -1404,7 +1407,7 @@ def syn_fp(**parts):
     for pid, insts in parts.items():
         out["parts"][pid] = {"exists": insts is not None, "fcstd": f"{pid}.FCStd", "instances": {}}
         for iid, kw in (insts or {}).items():
-            r = {"found": True, "type": FP.BODY, "n_features": 3, "tip": "Pocket", "volume": 1000.0, "valid": True, "solids": 1,
+            r = {"found": True, "type": FP.BODY, "n_features": 3, "tip": "Pocket", "volume": 1000.0, "valid": True, "solids": 1, "closed": True, "shells": 1, "solids_positive": True,
                  "bbox": [0, 0, 0, 10, 10, 10], "features": [], "sketches": [], "revolutions": [],
                  "step": {"found": True, "xor": {"ratio": 0.0, "step_minus_fcstd": 0.0, "fcstd_minus_step": 0.0}, "com": [5, 5, 5], "bbox_min": [0, 0, 0]},
                  "com": [5, 5, 5], "bbox_min": [0, 0, 0]}
@@ -1676,7 +1679,7 @@ def te_b9(fp, recs):
 # Amendment 12.6.5 B5-3b (orchestrator ruling 2026-12-10): closed list. These gear parts take FP-9 from the boolean-free property
 # comparison of research/quinn/cr_scratch/step12.6.5_probe/step_parity_invariants.py (Sean's xor booleans on face-for-face coincident
 # helical solids ran past the 1 h per-part guard). Every other part keeps Sean's FP-9 xor. Additions only by a recorded ruling.
-STEP_INVARIANT_PARTS = ("te_planet_in", "te_planet_out", "te_ring_in", "te_ring_out", "te_sun_shaft")
+STEP_INVARIANT_PARTS = ("te_planet_in", "te_planet_out", "te_psru_housing", "te_sun_shaft")   # amendment 12.6.6a-I1: the housing carries both ring tooth sets
 INV_REL = 5e-5          # R-B6-5: volume and area, relative (ring STEPs 1.869 mm3 = 1.77e-5 under the FCStd)
 INV_POS_MM = 0.005      # R-B6-5: bbox and centre of mass, mm
 INV_COUNTS = ("n_faces", "n_edges")
@@ -3201,9 +3204,12 @@ def test_ctrl_TE_B7_counts_tooth_tool_booleans_only():
         tp = syn_tp_teeth(p)
         fp = {"parts": {}}
         for pid, e in tp["parts"].items():
+            # amendment 12.6.6a-I1: multi-tool parts (TOOTH_TOOLS) keep a correct pair here; their own control is
+            # test_ctrl_TE_B2_B6_B7_B10_registry_follows_6a_merge
+            lb, ty = (["blank", "output ring teeth", "input ring teeth"], [P, B, B]) if pid in TOOTH_TOOLS else (labels, types)
             for iid, ie in e["instances"].items():
-                ie["feature_labels"], ie["n_boolean"] = labels, sum(1 for t in types if t == "PartDesign::Boolean")
-                fp["parts"].setdefault(pid, {"exists": True, "instances": {}})["instances"][iid] = {"found": True, "feature_types": types}
+                ie["feature_labels"], ie["n_boolean"] = lb, sum(1 for t in ty if t == "PartDesign::Boolean")
+                fp["parts"].setdefault(pid, {"exists": True, "instances": {}})["instances"][iid] = {"found": True, "feature_types": ty}
         return tp, fp
     B, P = "PartDesign::Boolean", "PartDesign::Pad"
     tp, fp = pair(["disc", "teeth", "ring pin hole roof"], [P, B, B])
@@ -3542,6 +3548,8 @@ def test_ctrl_TE_6A4_shapes_modelled_thread_found(shape6a):
     c0, t = sp["c0"], shape6a["threads"]
     assert len(t["threaded"]) == 1 and abs(t["threaded"][0]["rmin"] - c0["rmin"]) <= c0["tol"] and abs(t["threaded"][0]["rmax"] - c0["rmaj"]) <= c0["tol"], t
     assert len(t["core_only"]) == 1 and abs(t["core_only"][0]["rmax"] - c0["rmin"]) <= c0["tol"], t
+    # amendment 12.6.6a-I4: radial holes at theta and theta + 180 share an axis line; each is its own hole (probe grouped them: 3 of 6)
+    assert len(t["opposite"]) == 2 and all(abs(h["rmax"] - c0["rmaj"]) <= c0["tol"] for h in t["opposite"]), t["opposite"]
     assert t["plain"] == [], t
     pr = {"parts": {pid: {"threads": {pid: []}} for pid in sp["threads"]}}
     pr["parts"]["te_spider_out"]["threads"]["te_spider_out"] = t["core_only"] * 6
@@ -3624,3 +3632,99 @@ def test_ctrl_te_assemble_reads_part_records_only(tmp_path):
     got = ta.read_records(tmp_path)
     assert [s for s, _ in got] == ["te_backcap"], [s for s, _ in got]
     assert all(isinstance(r, dict) for _, r in got)
+
+
+@inv(4)
+def test_ctrl_TE_B2_B6_B7_B10_registry_follows_6a_merge():
+    """Amendment 12.6.6a-I1 (integration Engineer, 2026-12-12): the s4 registries follow the 12.6.6a merge in topend_6a_spec.json `merged`.
+    PARTS drops the merged-away parts and adds te_backcap and te_psru_housing (29 records); REQ_FEATURES and TEETH carry no retired part;
+    the housing carries both ring tooth sets and needs two tooth-tool Booleans (one per ring cutter, gear rule R-6A-1); te_psru_housing
+    is on STEP_INVARIANT_PARTS (gear part, FP-9 by invariants). Red before the registry change."""
+    sp = spec6a()
+    retired = {x for v in sp["merged"].values() for x in v}
+    assert not retired & set(PARTS), sorted(retired & set(PARTS))
+    assert set(sp["merged"]) <= set(PARTS) and len(PARTS) == 29, len(PARTS)
+    fires(te_b2(list(PARTS) + ["te_ring_in"]), "record te_ring_in not in the PARTS registry")       # a retired record left in the cache fires
+    fires(te_b2([q for q in PARTS if q != "te_psru_housing"]), "te_psru_housing absent")
+    assert not retired & set(REQ_FEATURES) and not retired & set(TEETH) and not retired & set(STEP_INVARIANT_PARTS)
+    assert {"te_backcap", "te_psru_housing"} <= set(REQ_FEATURES)
+    assert TEETH["te_psru_housing"] == {"ring_out": "te_psru.z_ring_out", "ring_in": "te_psru.z_ring_in"}
+    assert "te_psru_housing" in STEP_INVARIANT_PARTS
+    p = syn_params()
+    recs = {"x": syn_rec("x")}
+    B, P = "PartDesign::Boolean", "PartDesign::Pad"
+    for labels, types, ok in ((["blank", "output ring teeth", "input ring teeth", "anti-rotation threads"], [P, B, B, B], True),
+                              (["blank", "output ring teeth", "anti-rotation threads"], [P, B, B], False)):
+        tp = syn_tp_teeth(p)
+        tp["parts"] = {"te_psru_housing": tp["parts"]["te_psru_housing"]}
+        ie = tp["parts"]["te_psru_housing"]["instances"]["te_psru_housing_0"]
+        ie["feature_labels"] = labels
+        fp = {"parts": {"te_psru_housing": {"exists": True, "instances": {"te_psru_housing_0": {"found": True, "feature_types": types}}}}}
+        errs = [e for e in te_b7(tp, recs, p, fp) if "te_psru_housing/" in e]
+        if ok:
+            assert errs == [], errs
+        else:
+            fires(errs, "1 tooth-tool PartDesign::Boolean")
+
+
+@inv(4)
+def test_ctrl_TE_B8_geartree_conserves_volume():
+    """Amendment 12.6.6a-I2: probe_topend.GearTree leaf volumes sum to the gear volume (1e-4 relative, SPLIT_VOL_REL) on te_psru_housing (a halving
+    common returned empty at the y = 0 seam plane: 0 leaves, housing pairs unresolved) and te_planet_out_030. Control file from
+    research/quinn/cr_scratch/step12.6.6a_integration/geartree_control.py. Red before the GearTree retry."""
+    c = load_json(ROOT / "results" / "probes" / "topend_geartree_control.json", "GEARTREE_CONTROL_OK")
+    assert c, "results/probes/topend_geartree_control.json missing (geartree_control.py)"
+    for k in ("te_psru_housing", "te_planet_out_030"):
+        assert c[k]["leaves"] > 0 and c[k]["rel"] < 1e-4, (k, c[k])   # SPLIT_VOL_REL
+
+
+@inv(4)
+def test_ctrl_TE_B8_leafwise_guarded_pair_matches_whole():
+    """Amendment 12.6.6a-I3: when the guarded common of a gear's near-leaf compound against a large part times out (te_drill_flange with
+    te_backcap, te_spider_in, te_sun_shaft; te_backcap with te_sun_shaft: 180 s, probe_topend r2), probe_topend retries leaf by leaf,
+    each leaf against the other part clipped to the leaf box grown 1 mm. Control: on te_planet_out_030 (LEAF 20) a block 0.2 into the
+    tip circle and one 0.3 clear give the same (common, least) leafwise as whole. Red before tree_pair_leafwise exists."""
+    c = load_json(ROOT / "results" / "probes" / "topend_geartree_control.json", "GEARTREE_CONTROL_OK")
+    assert c and "leafwise" in c, "leafwise rows missing (geartree_control.py)"
+    for name, r in c["leafwise"].items():
+        (vw, dw), (vl, dl) = r["whole"], r["leafwise"]
+        assert vw is not None and vl is not None and abs(vw - vl) <= 1e-3 * max(1.0, vw), (name, r)
+        assert abs(dw - dl) <= 1e-6, (name, r)
+    assert c["leafwise"]["into"]["whole"][0] > 0.01 and c["leafwise"]["clear"]["whole"][0] == 0.0   # control discriminates
+
+
+@inv(6)
+def test_ctrl_TE_6A8_guarded_pair_measures_distance(monkeypatch):
+    """Amendment 12.6.6a-I5: probe_topend_6a.pair_check called probe_topend.guarded_pair with tol -1 (common only; the worker reports
+    distance -1 -> None), so every `clear` neighbour and every C2 gap read least None (topend_6a.json, 2026-12-12). The default path must
+    ask for the distance first (tol >= 0). Red before the fix."""
+    import importlib
+    os.environ.setdefault("TOPEND_NO_MAIN", "1")
+    P6 = importlib.import_module("probe_topend_6a")
+    seen = {}
+
+    def fake(a, b, tol=-1.0, timeout=None):
+        seen["tol"] = tol
+        return 0.0, (2.5 if tol >= 0 else None)
+    monkeypatch.setattr(P6.PT, "guarded_pair", fake)
+    v, d = P6.pair_check("a", "b")
+    assert seen["tol"] >= 0 and d == 2.5, (seen, v, d)
+    P6.pair_check("a", "b", dist=False)      # insertion offsets: common only (the r2 distance-first insertion stalled past 80 min)
+    assert seen["tol"] < 0, seen
+
+
+@inv(6)
+def test_ctrl_TE_6A8_fallback_pair_matches_whole():
+    """Amendment 12.6.6a-I6: a neighbour row whose whole guarded pair times out (te_psru_housing with te_backcap, te_spider_out,
+    te_spider_in; te_backcap | te_drill_flange; te_spider_out | te_sun_shaft: topend_6a.json 2026-12-12 r3) is measured by
+    probe_topend_6a.fallback_pair: a split into GearTree leaves, each leaf against b clipped to the leaf box grown by cap = gap_min + 1,
+    one guarded call per leaf; least is exact below cap and reported as cap above it. Control (fast fixture, toothed D40 disc stand-in,
+    research/quinn/cr_scratch/step12.6.6a_integration/fallback_control.py): contact, 0.3 and 5 mm clear, 20 mm clear. Red before
+    fallback_pair existed (geartree_control.py red3: AttributeError, logs/geartree_control_red3.log)."""
+    c = load_json(ROOT / "results" / "probes" / "topend_6a_fallback_control.json", "FALLBACK_CONTROL_OK")
+    assert c and "fallback" in c, "fallback rows missing (fallback_control.py)"
+    for name, r in c["fallback"].items():
+        (vw, dw), (vf, df), cap = r["whole"], r["fallback"], r["gap_min"] + 1.0
+        assert vf is not None and abs(vw - vf) <= 1e-3 * max(1.0, vw), (name, r)
+        assert abs(min(dw, cap) - df) <= 1e-6, (name, r)
+    assert c["fallback"]["into"]["fallback"][0] > 0.01 and c["fallback"]["far"]["fallback"][1] == 2.0   # discriminates; far capped

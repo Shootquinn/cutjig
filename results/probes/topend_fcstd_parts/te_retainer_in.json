@@ -1,11 +1,11 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796959984.8020718,
+ "run_started_epoch": 1797069511.1635325,
  "freecad_version": "1.1.4",
- "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_retainer_in",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_retainer_in",
  "parts": {
   "te_retainer_in": {
-   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_retainer_in\\te_retainer_in.FCStd",
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_retainer_in\\te_retainer_in.FCStd",
    "exists": true,
    "instances": {
     "te_retainer_in_a": {
@@ -64,6 +64,9 @@
      "volume": 728.4567965511332,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -10.999999999999995,
       69.0,
@@ -160,6 +163,9 @@
      "volume": 728.4567965511332,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -87.08452130361228,
       13.7213595499958,
@@ -256,6 +262,9 @@
      "volume": 728.4567965511333,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -58.02282018339786,
       -75.72135954999578,
@@ -352,6 +361,9 @@
      "volume": 728.4567965511333,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       36.02282018339783,
       -75.72135954999581,
@@ -448,6 +460,9 @@
      "volume": 728.4567965511332,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       65.08452130361228,
       13.721359549995793,

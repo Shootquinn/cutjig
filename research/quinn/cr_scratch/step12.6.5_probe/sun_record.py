@@ -131,13 +131,16 @@ def measure(o, clip=True):
     except Exception:
         sh = getattr(o, "Shape", None)
     if sh is None or sh.isNull():
-        rec.update({"shape": False, "volume": None, "valid": False, "solids": 0, "bbox": None})
+        rec.update({"shape": False, "volume": None, "valid": False, "solids": 0, "shells": 0, "closed": False, "solids_positive": False, "bbox": None})
         return rec
     try:
         bb = sh.optimalBoundingBox(False, False)
     except Exception:
         bb = sh.BoundBox
     rec.update({"shape": True, "volume": sh.Volume, "valid": bool(sh.isValid()), "solids": len(sh.Solids),
+                # FP-7 shell fields, as Sean's probe_step8_fcstd.py (11e5b2c)
+                "shells": len(sh.Shells), "closed": bool(sh.Shells) and all(x.isClosed() for x in sh.Shells),
+                "solids_positive": bool(sh.Solids) and all(x.Volume > 0 for x in sh.Solids),
                 "bbox": [bb.XMin, bb.YMin, bb.ZMin, bb.XMax, bb.YMax, bb.ZMax]})
     try:
         rec.update({k: v for k, v in solid_stats(baked(sh)).items() if k != "volume"})

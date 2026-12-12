@@ -1,11 +1,11 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796967002.3579981,
+ "run_started_epoch": 1797069511.5992975,
  "freecad_version": "1.1.4",
- "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wp_i9ay2\\te_rod",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_rod",
  "parts": {
   "te_rod": {
-   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wp_i9ay2\\te_rod\\te_rod.FCStd",
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_rod\\te_rod.FCStd",
    "exists": true,
    "instances": {
     "te_rod": {
@@ -104,6 +104,9 @@
      "volume": 17898.0140381534,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -8.000000000000002,
       -9.237604307034012,

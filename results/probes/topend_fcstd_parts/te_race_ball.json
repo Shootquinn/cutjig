@@ -1,11 +1,11 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796959984.0322657,
+ "run_started_epoch": 1797069510.2532823,
  "freecad_version": "1.1.4",
- "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_race_ball",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_race_ball",
  "parts": {
   "te_race_ball": {
-   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_race_ball\\te_race_ball.FCStd",
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_race_ball\\te_race_ball.FCStd",
    "exists": true,
    "instances": {
     "te_race_ball_00": {
@@ -23,6 +23,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       144.65,
       -6.35,
@@ -78,6 +81,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       144.1060207699215,
       6.455694595801889,
@@ -133,6 +139,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       142.47800246250398,
       19.169123868599208,
@@ -188,6 +197,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       139.77767498695835,
       31.6986872691539,
@@ -243,6 +255,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       136.0244942646237,
       43.95410900605069,
@@ -298,6 +313,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       131.2455020486085,
       55.84708848484288,
@@ -353,6 +371,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       125.4751310873394,
       67.29193651585882,
@@ -408,6 +429,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       118.75495703582017,
       78.2061927067769,
@@ -463,6 +487,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       111.13339890208438,
       88.51121959164199,
@@ -518,6 +545,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       102.6653701871332,
       98.13276921560947,
@@ -573,6 +603,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       93.41188323190231,
       107.00151809316138,
@@ -628,6 +661,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       83.43960962194728,
       115.05356668540804,
@@ -683,6 +719,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       72.82039981714199,
       122.23089979773002,
@@ -738,6 +777,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       61.63076546746867,
       128.48180458058485,
@@ -793,6 +835,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       49.9513281448266,
       133.7612431217729,
@@ -848,6 +893,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       37.866238462759114,
       138.0311769456269,
@@ -903,6 +951,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       25.462569769354687,
       141.2608410811006,
@@ -958,6 +1009,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       12.829690781778675,
       143.42696572409042,
@@ -1013,6 +1067,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       0.05862168261841827,
       144.5139438969069,
@@ -1068,6 +1125,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -12.758621682618399,
       144.5139438969069,
@@ -1123,6 +1183,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -25.529690781778662,
       143.42696572409042,
@@ -1178,6 +1241,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -38.16256976935467,
       141.26084108110064,
@@ -1233,6 +1299,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -50.56623846275913,
       138.0311769456269,
@@ -1288,6 +1357,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -62.651328144826586,
       133.7612431217729,
@@ -1343,6 +1415,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -74.33076546746868,
       128.48180458058485,
@@ -1398,6 +1473,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -85.520399817142,
       122.23089979772999,
@@ -1453,6 +1531,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -96.13960962194729,
       115.05356668540803,
@@ -1508,6 +1589,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -106.11188323190231,
       107.00151809316137,
@@ -1563,6 +1647,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -115.36537018713318,
       98.13276921560949,
@@ -1618,6 +1705,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -123.83339890208438,
       88.51121959164198,
@@ -1673,6 +1763,9 @@
      "volume": 1072.5308307563696,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -131.45495703582014,
       78.20619270677692,
@@ -1728,6 +1821,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -138.1751310873394,
       67.29193651585881,
@@ -1783,6 +1879,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -143.94550204860846,
       55.847088484842914,
@@ -1838,6 +1937,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -148.7244942646237,
       43.95410900605069,
@@ -1893,6 +1995,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -152.47767498695833,
       31.69868726915388,
@@ -1948,6 +2053,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -155.17800246250397,
       19.169123868599222,
@@ -2003,6 +2111,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -156.8060207699215,
       6.455694595801935,
@@ -2058,6 +2169,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -157.35,
       -6.349999999999981,
@@ -2113,6 +2227,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -156.8060207699215,
       -19.155694595801897,
@@ -2168,6 +2285,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -155.17800246250397,
       -31.869123868599246,
@@ -2223,6 +2343,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -152.47767498695833,
       -44.39868726915384,
@@ -2278,6 +2401,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -148.7244942646237,
       -56.65410900605066,
@@ -2333,6 +2459,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -143.9455020486085,
       -68.54708848484287,
@@ -2388,6 +2517,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -138.1751310873394,
       -79.99193651585882,
@@ -2443,6 +2575,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -131.45495703582014,
       -90.90619270677693,
@@ -2498,6 +2633,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -123.8333989020844,
       -101.21121959164195,
@@ -2553,6 +2691,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -115.36537018713321,
       -110.83276921560946,
@@ -2608,6 +2749,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -106.1118832319023,
       -119.70151809316137,
@@ -2663,6 +2807,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -96.13960962194726,
       -127.75356668540803,
@@ -2718,6 +2865,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -85.52039981714192,
       -134.93089979773004,
@@ -2773,6 +2923,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -74.33076546746858,
       -141.18180458058487,
@@ -2828,6 +2981,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -62.65132814482662,
       -146.4612431217729,
@@ -2883,6 +3039,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -50.5662384627591,
       -150.73117694562688,
@@ -2938,6 +3097,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -38.16256976935477,
       -153.9608410811006,
@@ -2993,6 +3155,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -25.529690781778626,
       -156.1269657240904,
@@ -3048,6 +3213,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -12.758621682618436,
       -157.2139438969069,
@@ -3103,6 +3271,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       0.058621682618381854,
       -157.2139438969069,
@@ -3158,6 +3329,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       12.829690781778707,
       -156.12696572409038,
@@ -3213,6 +3387,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       25.462569769354722,
       -153.9608410811006,
@@ -3268,6 +3445,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       37.86623846275905,
       -150.7311769456269,
@@ -3323,6 +3503,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       49.95132814482657,
       -146.46124312177292,
@@ -3378,6 +3561,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       61.63076546746867,
       -141.18180458058484,
@@ -3433,6 +3619,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       72.820399817142,
       -134.93089979772998,
@@ -3488,6 +3677,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       83.43960962194733,
       -127.75356668540798,
@@ -3543,6 +3735,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       93.41188323190227,
       -119.7015180931614,
@@ -3598,6 +3793,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       102.66537018713318,
       -110.83276921560949,
@@ -3653,6 +3851,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       111.13339890208438,
       -101.21121959164198,
@@ -3708,6 +3909,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       118.75495703582011,
       -90.90619270677699,
@@ -3763,6 +3967,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       125.47513108733946,
       -79.99193651585875,
@@ -3818,6 +4025,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       131.24550204860847,
       -68.54708848484293,
@@ -3873,6 +4083,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       136.0244942646237,
       -56.65410900605071,
@@ -3928,6 +4141,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       139.77767498695835,
       -44.398687269153896,
@@ -3983,6 +4199,9 @@
      "volume": 1072.5308307563698,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       142.47800246250398,
       -31.869123868599303,
@@ -4038,6 +4257,9 @@
      "volume": 1072.53083075637,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       144.1060207699215,
       -19.15569459580182,

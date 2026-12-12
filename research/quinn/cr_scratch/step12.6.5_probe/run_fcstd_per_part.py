@@ -76,7 +76,8 @@ def main():
     cache = pathlib.Path(os.environ.get("STEP8_FCSTD_CACHE") or ROOT / "parts_cache" / "topend").resolve()
     step_dir = pathlib.Path(os.environ.get("STEP8_FCSTD_STEP") or ROOT / "output" / "topend").resolve()
     guard = float(os.environ.get("RUNNER_GUARD_S", "3600"))
-    pids = [x for x in a.parts.split(",") if x] or sorted(p.stem for p in cache.glob("*.json"))
+    # part records only (*.build_log.json share the folder; same filter as te_assemble.records and tests/test_topend.py records())
+    pids = [x for x in a.parts.split(",") if x] or sorted(p.stem for p in cache.glob("*.json") if "." not in p.stem)
     exe = freecadcmd()
     merged, failed, t0, version = {}, [], None, None
     with tempfile.TemporaryDirectory(prefix="fcstd_pp_") as td:

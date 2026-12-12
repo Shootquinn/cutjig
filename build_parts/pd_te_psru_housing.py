@@ -35,6 +35,21 @@ EDGE = (1.0, 1.0, 0.5)                                  # PARAMS-PENDING te_psru
 SEAM = 0.0                          # te_psru.seam_theta (params)
 
 
+def ring_teeth():
+    """Record teeth entries for the two ring bands. TE-B7 shells for probe_topend.count_teeth (r, axis, band) by the rule of
+    pd_te_planet_out.teeth_entry (mid radius between tip and root, band 1.5 inside each face); tooth_band_z is the full band."""
+    import te_b2_common as B
+    import te_geo_psru as GP
+    ps = GP.psru(B.params())
+    out = []
+    for nm, st, band in (("ring_out", "out", RING_OUT_Z), ("ring_in", "in", RING_IN_Z)):
+        m = next(x for x in ps["members"].values() if x["role"] == "ring" and x["stage"] == st)
+        assert [round(v, 6) for v in m["band_z"]] == [round(v, 6) for v in band], (nm, m["band_z"], band)
+        out.append({"name": nm, "z": m["z"], "r": round((m["tip_r"] + m["root_r"]) / 2, 4), "axis": [[0.0, 0.0, 0.0], [0.0, 0.0, 1.0]],
+                    "band": [band[0] + 1.5, band[1] - 1.5], "tooth_band_z": list(band), "source": f"parts_cache/topend/te_{nm}.FCStd teethTool"})
+    return out
+
+
 def cutter(part):
     import FreeCAD as App
     d = App.openDocument(str(pd.PART_DIR / f"{part}.FCStd"))
@@ -108,8 +123,7 @@ def main():
     B.write_record(PART, {
         "ids": [PART], "module": "build_parts/pd_te_psru_housing.py", "make": "print", "material": C.material(PART), "rotates": True, "print_round": True,
         "features": bd.feats,
-        "teeth": [{"name": "ring_out", "z": 100, "band": list(RING_OUT_Z), "source": "parts_cache/topend/te_ring_out.FCStd teethTool"},
-                  {"name": "ring_in", "z": 100, "band": list(RING_IN_Z), "source": "parts_cache/topend/te_ring_in.FCStd teethTool"}],
+        "teeth": ring_teeth(),
         "record": {"pass": "production 12.6.6a", "replaces": ["te_ring_spacer_lower", "te_ring_out", "te_ring_spacer_mid", "te_ring_in"],
                    "profile_rz": [list(p) for p in pts], "seam_deg": SEAM, "gear_rule": gr,
                    "threads_c0": {"rmin": C.THR["rmin"], "rmaj": C.THR["rmaj"], "pitch": C.THR["pitch"], "rows": {"anti_rotation": [HS["n"], HS["z"], th[0], [THICK[0], OD_R]]},

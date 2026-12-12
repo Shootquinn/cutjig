@@ -35,6 +35,12 @@ def envelope(d, s):
         hb = m["bolt_sq"] / 2.0
         for t, zz in ((-hb, z - hb), (hb, z - hb), (hb, z + hb), (-hb, z + hb)):
             env = env.cut(C.cyl_x(rd, r0, r0 + rl, t, zz))
+            # open each relief to its body corner: the D10 relief alone stops 0.03 short of the square faces and leaves an enclosed void
+            # (5 shells on 1 solid, Sean's FP-7 shells == solids, 11e5b2c); behind the flange corners of a NEMA 23 is open space
+            st, sz = (1.0 if t > 0 else -1.0), (1.0 if zz > z else -1.0)
+            t0, t1 = sorted((t, st * (h + 1.0)))
+            z0, z1 = sorted((zz, z + sz * (h + 1.0)))
+            env = env.cut(C.box(r0, r0 + rl, t0, t1, z0, z1))
         env = env.removeSplitter()
         env = env.Solids[0] if len(env.Solids) == 1 else env
     if mk == "n17":                    # tapped corner holes for the M3 screws driven from inside the box (ASSUMED depth: screw past the wall + 0.5)

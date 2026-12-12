@@ -1,11 +1,11 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796959983.5325837,
+ "run_started_epoch": 1797067582.7678587,
  "freecad_version": "1.1.4",
- "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_ptfe_washer",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_75zzrbhm\\te_ptfe_washer",
  "parts": {
   "te_ptfe_washer": {
-   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_ptfe_washer\\te_ptfe_washer.FCStd",
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_75zzrbhm\\te_ptfe_washer\\te_ptfe_washer.FCStd",
    "exists": true,
    "instances": {
     "te_ptfe_washer_aft": {
@@ -59,11 +59,14 @@
        "constraints": 6
       }
      ],
-     "params_sha": "d9eb1a5f7c5b1d9ed721337ff8e78f415cb454c500f377e791a994ff47d4412b",
+     "params_sha": "e7b4a3340372daff969d04bed7464fb65ff6466ea6d385b0b14575f0f3399a54",
      "shape": true,
      "volume": 4994.739620126073,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -30.0,
       -30.0,
@@ -140,8 +143,8 @@
        "midplane": false,
        "half_space_ok": true,
        "dv_sign_ok": true,
-       "dv": 7755.398456504847,
-       "changed_volume": 7755.398456504847,
+       "dv": 11956.90163956274,
+       "changed_volume": 11956.90163956274,
        "along_min": 0.0,
        "along_max": 2.0
       }
@@ -155,45 +158,48 @@
        "constraints": 6
       }
      ],
-     "params_sha": "d9eb1a5f7c5b1d9ed721337ff8e78f415cb454c500f377e791a994ff47d4412b",
+     "params_sha": "e7b4a3340372daff969d04bed7464fb65ff6466ea6d385b0b14575f0f3399a54",
      "shape": true,
-     "volume": 7755.398456504847,
+     "volume": 11956.90163956274,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
-      -84.0,
-      -84.0,
+      -92.0,
+      -92.0,
       -116.5,
-      84.0,
-      84.0,
+      92.0,
+      92.0,
       -114.5
      ],
      "com": [
-      6.00435025897561e-14,
-      -2.042441223417806e-14,
-      -115.50000000000001
+      -5.96344996123972e-14,
+      -1.4935212522545693e-16,
+      -115.50000000000003
      ],
      "bbox_min": [
-      -84.0,
-      -84.0,
+      -92.0,
+      -92.0,
       -116.5
      ],
      "found": true,
      "step": {
-      "volume": 7755.398456504845,
+      "volume": 11956.90163956274,
       "com": [
-       8.631253497277442e-14,
-       -8.35858133146182e-15,
-       -115.50000000000001
+       -5.96344996123972e-14,
+       -9.468924739293831e-15,
+       -115.50000000000003
       ],
       "bbox_min": [
-       -84.0,
-       -84.0,
+       -92.0,
+       -92.0,
        -116.5
       ],
       "found": true,
       "xor": {
-       "common": 7755.398456504845,
+       "common": 11956.90163956274,
        "step_minus_fcstd": 0.0,
        "fcstd_minus_step": 0.0,
        "ratio": 0.0
@@ -251,11 +257,14 @@
        "constraints": 6
       }
      ],
-     "params_sha": "d9eb1a5f7c5b1d9ed721337ff8e78f415cb454c500f377e791a994ff47d4412b",
+     "params_sha": "e7b4a3340372daff969d04bed7464fb65ff6466ea6d385b0b14575f0f3399a54",
      "shape": true,
      "volume": 745.9319056867265,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -20.0,
       -20.0,
@@ -297,7 +306,7 @@
      }
     }
    },
-   "mtime": 1796898268.548868,
+   "mtime": 1797064705.6366673,
    "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_ptfe_washer.step",
    "step_exists": true
   }

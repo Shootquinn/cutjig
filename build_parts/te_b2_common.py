@@ -190,7 +190,7 @@ def write_record(part, meta, path=None):
         insts, vol = [], 0.0
         for iid in meta["ids"]:
             sh = Part.getShape(objs[iid]).copy()
-            b = sh.BoundBox
+            b = sh.optimalBoundingBox(True, False)   # tight box (R-B6-7)
             row = {"id": iid, "valid": bool(sh.isValid()), "solids": len(sh.Solids), "volume_mm3": round(sh.Volume, 3),
                    "bbox": [round(v, 3) for v in (b.XMin, b.YMin, b.ZMin, b.XMax, b.YMax, b.ZMax)]}
             row.update((meta.get("instance_extra") or {}).get(iid, {}))

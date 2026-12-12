@@ -1,24 +1,38 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796955442.5164373,
+ "run_started_epoch": 1797066647.5838094,
  "freecad_version": "1.1.4",
- "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_drill_flange",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_75zzrbhm\\te_drill_flange",
  "parts": {
   "te_drill_flange": {
-   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_cqvr913b\\te_drill_flange\\te_drill_flange.FCStd",
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_75zzrbhm\\te_drill_flange\\te_drill_flange.FCStd",
    "exists": true,
    "instances": {
     "te_drill_flange": {
      "type": "PartDesign::Body",
-     "n_features": 5,
+     "n_features": 19,
      "feature_types": [
       "PartDesign::Revolution",
       "PartDesign::Groove",
       "PartDesign::Hole",
       "PartDesign::Boolean",
-      "PartDesign::Groove"
+      "PartDesign::Groove",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Revolution",
+      "PartDesign::Boolean",
+      "PartDesign::Pocket",
+      "PartDesign::Fillet",
+      "PartDesign::Fillet",
+      "PartDesign::Fillet",
+      "PartDesign::Fillet",
+      "PartDesign::Fillet",
+      "PartDesign::Fillet",
+      "PartDesign::Fillet",
+      "PartDesign::Fillet",
+      "PartDesign::Boolean"
      ],
-     "tip": "bed_chamfer",
+     "tip": "skirt_scallops",
      "features": [
       {
        "name": "bolt_hole",
@@ -52,12 +66,118 @@
        "changed_volume": 9305.648767345252,
        "along_min": -4.973799150320701e-14,
        "along_max": 12.00000000000007
+      },
+      {
+       "name": "bolt_hole_fill",
+       "type": "Pad",
+       "sketch": "BoltHoleFillSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 9305.648767290404,
+       "changed_volume": 9305.648767345252,
+       "along_min": -4.4e-14,
+       "along_max": 12.000000000000025
+      },
+      {
+       "name": "lid_plug",
+       "type": "Pad",
+       "sketch": "LidPlugSketch",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -12.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 443942.3848695869,
+       "changed_volume": 443942.3848695905,
+       "along_min": 0.0,
+       "along_max": 12.0
+      },
+      {
+       "name": "lid_plug_pocket",
+       "type": "Pocket",
+       "sketch": "LidPlugPocketSketch",
+       "normal": [
+        1.2246467991473532e-16,
+        0.0,
+        -1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        -12.0
+       ],
+       "nominal_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "effective_dir": [
+        -1.2246467991473532e-16,
+        -0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -544081.6945921001,
+       "changed_volume": 544081.7325384789,
+       "along_min": -8.762941456588558e-16,
+       "along_max": 21.00000000000001
       }
      ],
      "revolutions": [
       {
        "name": "blank_and_bore",
        "axis_object": "BlankSketch",
+       "axis_subs": [
+        "V_Axis"
+       ]
+      },
+      {
+       "name": "skirt_extension",
+       "axis_object": "SkirtExtensionSketch",
        "axis_subs": [
         "V_Axis"
        ]
@@ -87,47 +207,74 @@
        "dof": 0,
        "geometry": 3,
        "constraints": 9
+      },
+      {
+       "name": "BoltHoleFillSketch",
+       "dof": 0,
+       "geometry": 12,
+       "constraints": 12
+      },
+      {
+       "name": "LidPlugSketch",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 2
+      },
+      {
+       "name": "SkirtExtensionSketch",
+       "dof": 0,
+       "geometry": 8,
+       "constraints": 8
+      },
+      {
+       "name": "LidPlugPocketSketch",
+       "dof": 0,
+       "geometry": 196,
+       "constraints": 196
       }
      ],
      "params_sha": "544ef46dc84d7d8d188d0d4727bef4ee3c642dbda187456f81ccdca7f25a7a31",
      "shape": true,
-     "volume": 1131938.6815012766,
+     "volume": 1117665.293891211,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -168.2678762549272,
       -168.26787625492722,
-      -10.504219134226618,
+      -24.000000136281866,
       168.26787625492724,
       168.2678762549272,
       12.000000100000069
      ],
      "com": [
-      1.4988590418822212e-11,
-      -5.5671753000969136e-11,
-      4.524763087400807
+      -2.3974639381119516e-05,
+      0.002906837317767671,
+      2.419043527897283
      ],
      "bbox_min": [
       -168.2678762549272,
       -168.26787625492722,
-      -10.504219134226618
+      -24.000000136281866
      ],
      "found": true,
      "step": {
-      "volume": 1131938.6814961804,
+      "volume": 1117575.6045070847,
       "com": [
-       5.182128505820458e-10,
-       -5.291667039490657e-11,
-       4.52476308714893
+       -1.2103507137327842e-06,
+       0.0022388494588470496,
+       2.420053512676707
       ],
       "bbox_min": [
        -168.26787625491963,
        -168.26787625491963,
-       -10.504219134220756
+       -24.00000013628157
       ],
       "found": true,
       "xor": {
-       "common": 1131938.6814961815,
+       "common": 1117575.6045070805,
        "step_minus_fcstd": 0.0,
        "fcstd_minus_step": 0.0,
        "ratio": 0.0
@@ -135,7 +282,7 @@
      }
     }
    },
-   "mtime": 1796949626.223202,
+   "mtime": 1797062287.1303017,
    "step_file": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\output\\topend\\te_drill_flange.step",
    "step_exists": true
   }

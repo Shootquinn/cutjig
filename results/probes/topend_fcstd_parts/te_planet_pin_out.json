@@ -1,11 +1,11 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796959983.1700168,
+ "run_started_epoch": 1797069509.7681098,
  "freecad_version": "1.1.4",
- "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_planet_pin_out",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_planet_pin_out",
  "parts": {
   "te_planet_pin_out": {
-   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_planet_pin_out\\te_planet_pin_out.FCStd",
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_planet_pin_out\\te_planet_pin_out.FCStd",
    "exists": true,
    "instances": {
     "te_planet_pin_out_a": {
@@ -64,6 +64,9 @@
      "volume": 14137.166941154072,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       41.96152422706632,
       19.999999999999996,
@@ -160,6 +163,9 @@
      "volume": 14137.166941154072,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -61.96152422706632,
       19.999999999999996,
@@ -256,6 +262,9 @@
      "volume": 14137.166941154072,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -10.00000000000001,
       -70.0,

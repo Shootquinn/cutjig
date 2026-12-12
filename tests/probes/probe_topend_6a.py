@@ -22,6 +22,7 @@ CACHE = pathlib.Path(os.environ.get("TOPEND_CACHE") or ROOT / "parts_cache" / "t
 JIG = pathlib.Path(os.environ.get("TOPEND6A_JIG") or ROOT / "output" / "topend" / "jig_with_topend.FCStd")
 SENTINEL = "TOPEND_6A_OK"
 OVL = 0.01
+GROUP_MM = 50.0   # amendment 12.6.6a-I4: thread faces of one hole lie within this of each other (holes here are under 30 long)
 T0 = [time.time()]
 
 if str(HERE) not in sys.path:
@@ -51,13 +52,15 @@ def thread_holes(sh, rmin, rmaj, tol=0.02):
         if type(s).__name__ != "Cylinder" or abs(s.Radius - rmin) > tol:
             continue
         u = s.Axis.normalize() if hasattr(s.Axis, "normalize") else s.Axis
+        cm = f.CenterOfMass
         for gr in groups:
-            if abs(abs(gr["u"].dot(u)) - 1.0) <= 1e-6 and _line_dist(s.Center, gr["c"], gr["u"]) <= 0.01:
+            # amendment 12.6.6a-I4: same axis line and near the group's first face (radial holes at theta and theta + 180 share a line)
+            if abs(abs(gr["u"].dot(u)) - 1.0) <= 1e-6 and _line_dist(s.Center, gr["c"], gr["u"]) <= 0.01 and (cm - gr["cm"]).Length <= GROUP_MM:
                 gr["faces"].append(f)
                 gr["r"].append(s.Radius)
                 break
         else:
-            groups.append({"c": s.Center, "u": u, "faces": [f], "r": [s.Radius]})
+            groups.append({"c": s.Center, "u": u, "faces": [f], "r": [s.Radius], "cm": cm})
     out = []
     lim = rmaj + 0.5
     for gr in groups:
@@ -124,9 +127,22 @@ def ring_solid(r, z):
     return Part.makeCylinder(r[1], z[1] - z[0], App.Vector(0, 0, z[0])).cut(Part.makeCylinder(r[0], z[1] - z[0], App.Vector(0, 0, z[0])))
 
 
-def pair_check(a, b, pair=None):
-    """(common, least) under the P4f guard; pair=callable(a, b) overrides (controls run in-process)."""
-    return pair(a, b) if pair else PT.guarded_pair(a, b, -1.0)
+def pair_check(a, b, pair=None, dist=True):
+    """(common, least) under the P4f guard; pair=callable(a, b) overrides (controls run in-process).
+    Amendment 12.6.6a-I5: dist=True asks for the distance first, common only at contact (tol -1 returned no distance: every `clear` row
+    read least None); dist=False (insertion offsets, common only) keeps the common-only call."""
+    if pair:
+        return pair(a, b)
+    return PT.guarded_pair(a, b, PT.CONTACT_TOL if dist else -1.0)
+
+
+def fallback_pair(a, b, gap_min):
+    """Amendment 12.6.6a-I6: (common, least) of a and b when the whole guarded pair times out. a is split into GearTree leaves
+    (probe_topend P4e, volume-conserving I2); each leaf runs against b clipped to the leaf box grown by cap = max(gap_min, 0) + 1 in one
+    guarded call (probe_topend.tree_pair_leafwise). least is exact below cap and cap above it (a row passes on least >= gap_min).
+    (None, None) when a leaf call fails."""
+    cap = max(gap_min or 0.0, 0.0) + 1.0
+    return PT.tree_pair_leafwise(PT.GearTree(a), b, grow=cap)
 
 
 def neighbour_row(n, sa, sb, gap_min, pair=None):
@@ -142,6 +158,9 @@ def neighbour_row(n, sa, sb, gap_min, pair=None):
                     aa = a.copy()
                     aa.rotate(App.Vector(0, 0, 0), App.Vector(0, 0, 1), 360.0 * k / steps)
                 v, d = pair_check(aa, b, pair)
+                if v is None and pair is None:   # amendment 12.6.6a-I6: whole pair timed out; leaf by leaf
+                    stage("neighbour_fallback", pair=f"{ia}|{ib}")
+                    v, d = fallback_pair(aa, b, gap_min)
                 if v is None:
                     row["error"] = f"guard timeout {ia}|{ib}"
                     return row
@@ -170,7 +189,7 @@ def insertion_step(step, moving, placed, skip, step_mm, clear_above, pair=None):
                 if frozenset((im, ip)) in skip or PT.box_gap(bm, PT.bbox(s)) > 1e-6 or PT.box_overlap_vol(bm, PT.bbox(s)) <= 0.0:
                     continue
                 checked += 1
-                v, _ = pair_check(mm, s, pair)
+                v, _ = pair_check(mm, s, pair, dist=False)
                 if v is None or v > OVL:
                     hits.append({"moving": im, "placed": ip, "offset_mm": i * step_mm, "common": v})
     return {"name": step["name"], "travel_mm": travel, "offsets": n, "pairs_checked": checked, "collisions": hits}

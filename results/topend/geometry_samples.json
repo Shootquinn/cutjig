@@ -6705,7 +6705,7 @@
    ]
   },
   "psru_ring_out": {
-   "instance": "te_ring_out",
+   "instance": "te_psru_housing",
    "points": [
     [
      97.813536,
@@ -7447,7 +7447,7 @@
    ]
   },
   "psru_ring_in": {
-   "instance": "te_ring_in",
+   "instance": "te_psru_housing",
    "points": [
     [
      97.813536,

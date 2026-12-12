@@ -1,0 +1,41 @@
+{
+ "te_psru_housing": {
+  "volume": 464999.95966389263,
+  "leaf_volume": 464998.9024546417,
+  "leaves": 46,
+  "rel": 2.273568478777517e-06,
+  "s": 77.6
+ },
+ "te_planet_out_030": {
+  "volume": 103452.00969564603,
+  "leaf_volume": 103451.04915616124,
+  "leaves": 4,
+  "rel": 9.284879893734e-06,
+  "s": 8.0
+ },
+ "leafwise": {
+  "into": {
+   "whole": [
+    5.13287571122,
+    0.0
+   ],
+   "leafwise": [
+    5.132875386537,
+    0.0
+   ],
+   "leaves": 120
+  },
+  "clear": {
+   "whole": [
+    0.0,
+    0.303108779206
+   ],
+   "leafwise": [
+    0.0,
+    0.303108779206
+   ],
+   "leaves": 120
+  }
+ },
+ "sentinel": "GEARTREE_CONTROL_OK"
+}

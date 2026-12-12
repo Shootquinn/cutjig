@@ -123,7 +123,7 @@
    "phase_deg": 9.0,
    "meshes_with": [
     "te_sun_shaft",
-    "te_ring_in"
+    "te_psru_housing"
    ],
    "teeth": [
     {
@@ -176,7 +176,7 @@
    "phase_deg": 9.000000000000052,
    "meshes_with": [
     "te_sun_shaft",
-    "te_ring_in"
+    "te_psru_housing"
    ],
    "teeth": [
     {
@@ -229,7 +229,7 @@
    "phase_deg": 9.000000000000052,
    "meshes_with": [
     "te_sun_shaft",
-    "te_ring_in"
+    "te_psru_housing"
    ],
    "teeth": [
     {
@@ -282,7 +282,7 @@
    "phase_deg": 9.000000000000153,
    "meshes_with": [
     "te_sun_shaft",
-    "te_ring_in"
+    "te_psru_housing"
    ],
    "teeth": [
     {
@@ -335,7 +335,7 @@
    "phase_deg": 8.999999999999847,
    "meshes_with": [
     "te_sun_shaft",
-    "te_ring_in"
+    "te_psru_housing"
    ],
    "teeth": [
     {

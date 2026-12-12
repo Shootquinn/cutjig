@@ -410,12 +410,14 @@ def merge_record(part, iid, material, features, record_update, extra=None, key="
         sh = Part.getShape(b).copy()
     finally:
         App.closeDocument(doc.Name)
-    bb = sh.BoundBox
+    bb = sh.optimalBoundingBox(True, False)   # tight box (R-B6-7): Shape.BoundBox runs loose on B-spline and revolved solids
     box = [round(v, 3) for v in (bb.XMin, bb.YMin, bb.ZMin, bb.XMax, bb.YMax, bb.ZMax)]
     rho = B.DENSITY[material]
     rec.update({"material": material, "features": features, "volume_mm3": round(sh.Volume, 3), "mass_kg": round(sh.Volume * rho * 1e-6, 4),
                 "density_g_cm3": rho, "bbox": box,
-                "instances": [{"id": iid, "valid": bool(sh.isValid()), "solids": len(sh.Solids), "volume_mm3": round(sh.Volume, 3), "bbox": box}]})
+                # instance extras of the earlier record (meshes_with, com, ...) carry over; the geometry fields are recomputed
+                "instances": [dict({k: v for k, v in ((rec.get("instances") or [{}])[0]).items() if k not in ("mass_kg", "com")},
+                                   id=iid, valid=bool(sh.isValid()), solids=len(sh.Solids), volume_mm3=round(sh.Volume, 3), bbox=box)]})
     rec.setdefault("record", {})[key] = record_update
     rec["record"].update(record_extra or {})
     for k, v in (extra or {}).items():

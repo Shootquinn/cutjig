@@ -1,11 +1,11 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1796960658.4035265,
+ "run_started_epoch": 1797069512.6535783,
  "freecad_version": "1.1.4",
- "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_stub_shaft",
+ "cache": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_stub_shaft",
  "parts": {
   "te_stub_shaft": {
-   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_wt9w6uhq\\te_stub_shaft\\te_stub_shaft.FCStd",
+   "fcstd": "C:\\Users\\QUINNM~1\\AppData\\Local\\Temp\\fcstd_pp_gku73r76\\te_stub_shaft\\te_stub_shaft.FCStd",
    "exists": true,
    "instances": {
     "te_stub_shaft_drill_90": {
@@ -144,6 +144,9 @@
      "volume": 10306.291904296238,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -6.000000100000122,
       137.71999990000018,
@@ -320,6 +323,9 @@
      "volume": 10306.291904296315,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -6.000000100000071,
       137.7199999000001,
@@ -496,6 +502,9 @@
      "volume": 10306.291904296238,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -202.90464405556236,
       -120.61115252270696,
@@ -672,6 +681,9 @@
      "volume": 10306.291904296319,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       -202.9046440555623,
       -120.61115252270687,
@@ -848,6 +860,9 @@
      "volume": 10306.291904296233,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       116.26901850919313,
       -120.61115252270689,
@@ -1024,6 +1039,9 @@
      "volume": 10306.291904296311,
      "valid": true,
      "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
      "bbox": [
       116.26901850919303,
       -120.61115252270689,

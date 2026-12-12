@@ -1,0 +1,23 @@
+RUNNER_PART te_bushing ok 1.0 s
+RUNNER_PART te_carrier_out_top ok 0.7 s
+RUNNER_PART te_cross_pin ok 0.6 s
+RUNNER_PART te_dowel_iris_flange ok 0.5 s
+RUNNER_PART te_iris_bevel ok 168.3 s
+RUNNER_PART te_iris_flange ok 0.8 s
+RUNNER_PART te_jaw_coupling ok 0.8 s
+RUNNER_PART te_motor_envelope ok 0.7 s
+RUNNER_PART te_pinion_drill ok 61.0 s
+RUNNER_PART te_pinion_iris ok 60.8 s
+RUNNER_PART te_planet_in ok 588.7 s (no STEP)
+RUNNER_PART te_planet_out ok 928.8 s (no STEP)
+RUNNER_PART te_planet_pin_in ok 0.5 s
+RUNNER_PART te_planet_pin_out ok 0.4 s
+RUNNER_PART te_race_ball ok 0.9 s
+RUNNER_PART te_retainer_in ok 0.5 s
+RUNNER_PART te_rod ok 0.4 s
+RUNNER_PART te_spider_in ok 0.6 s
+RUNNER_PART te_stub_shaft ok 1.5 s
+RUNNER_PART te_sun_bushing_upper ok 0.5 s
+RUNNER_PART te_support_box ok 27.6 s
+RUNNER_PART te_thrust_washer ok 0.7 s
+STEP8_FCSTD_PROBE_OK 22 parts, 22 FCStd found (per-part runner)

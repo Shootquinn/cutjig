@@ -189,8 +189,9 @@ def psru(p):
         nseg = max(1, math.ceil(total / lim - 1e-12))
         ends_z = [band[0] - ext + span * i / nseg for i in range(nseg + 1)]
         part, sample_name = _member_names(st, role, letter, theta if theta is not None else 0.0)
+        # 12.6.6a: ring teeth are cut in te_psru_housing, so ring samples name that instance; "part" keeps the ring builder name (cutter source)
         m = {"z": z, "tip_r": s["tip_r"], "root_r": s["root_r"], "hand": hand, "stage": st, "role": role, "part": part,
-             "instance": part, "sample_name": sample_name, "centre_xy": centre, "theta_deg": theta, "r_ref": r, "r_base": rb,
+             "instance": "te_psru_housing" if role == "ring" else part, "sample_name": sample_name, "centre_xy": centre, "theta_deg": theta, "r_ref": r, "r_base": rb,
              "alpha_t_deg": math.degrees(at), "lead": lead, "sense": sense, "z_ref": S["z_ref"], "band_z": band,
              "phase_deg": phase, "phase_kind": "space centre" if role == "ring" else "tooth centre",
              "half_angle_ref": half_space if role == "ring" else half_t,

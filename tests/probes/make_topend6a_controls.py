@@ -52,8 +52,11 @@ def ctrl_threads():
     threaded = blk.cut(tool)                                                   # one boolean (layout: sequential cuts drop the groove)
     core_only = blk.cut(thread_tool(V(78, 0, 0), V(1, 0, 0), 24.0, groove=False))
     plain = blk.cut(Part.makeCylinder(3.3, 24, V(78, 0, 0), V(1, 0, 0)))
+    # amendment 12.6.6a-I4: two radial holes on one line through the jig axis (theta 0 and 180, as the 6 housing, 12 back cap, 6 spigot rows)
+    blk2 = Part.makeBox(20, 20, 12, V(-100, -10, -6))
+    opposite = blk.fuse(blk2).cut(tool).cut(thread_tool(V(-78, 0, 0), V(-1, 0, 0), 24.0))
     return {"threaded": P6.thread_holes(threaded, RMIN, RMAJ, 0.02), "core_only": P6.thread_holes(core_only, RMIN, RMAJ, 0.02),
-            "plain": P6.thread_holes(plain, RMIN, RMAJ, 0.02)}
+            "plain": P6.thread_holes(plain, RMIN, RMAJ, 0.02), "opposite": P6.thread_holes(opposite, RMIN, RMAJ, 0.02)}
 
 
 def ctrl_spot_face():
