@@ -1,0 +1,119 @@
+{
+ "part": "te_spider_out",
+ "rule": [
+  "ring-borne Sean parts (the cap turns inside them); 'fit' neighbours (seated parts) report their gap only.",
+  "Barrel proxies (not cached parts): outer barrel r 73.025 to 76.2 and PTFE sleeve r 69.85 to 73.025 from the tube end z_F -138.0 down to -300; inner barrel"
+ ],
+ "pairs": [
+  {
+   "neighbour": "te_psru_housing",
+   "missing": true
+  },
+  {
+   "neighbour": "te_backcap",
+   "id": "te_backcap",
+   "overlap": 0.0,
+   "gap": 2.2,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_planet_out",
+   "id": "te_planet_out_030",
+   "overlap": 0.0,
+   "gap": 1.0,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_planet_out",
+   "id": "te_planet_out_150",
+   "overlap": 0.0,
+   "gap": 1.0,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_planet_out",
+   "id": "te_planet_out_270",
+   "overlap": 0.0,
+   "gap": 1.0,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_sun_shaft",
+   "id": "te_sun_shaft",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_carrier_out_top",
+   "id": "te_carrier_out_top",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_ptfe_washer",
+   "id": "te_ptfe_washer_aft",
+   "overlap": 0.0,
+   "gap": ">50"
+  },
+  {
+   "neighbour": "te_ptfe_washer",
+   "id": "te_ptfe_washer_bottom",
+   "overlap": 0.0,
+   "gap": 0.2,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_ptfe_washer",
+   "id": "te_ptfe_washer_sun_upper",
+   "overlap": 0.0,
+   "gap": ">50"
+  },
+  {
+   "neighbour": "inner_barrel",
+   "id": "inner_barrel",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "outer_barrel",
+   "id": "outer_barrel",
+   "overlap": 0.0,
+   "gap": 8.477,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "ptfe_sleeve",
+   "id": "ptfe_sleeve",
+   "overlap": 0.0,
+   "gap": 6.265,
+   "fit": false,
+   "ok": true
+  }
+ ],
+ "ok": true,
+ "self": {
+  "valid": true,
+  "solids": 1,
+  "bbox": [
+   -99.58,
+   -99.58,
+   -133.0,
+   99.58,
+   99.58,
+   -71.1
+  ],
+  "fits_360": true
+ }
+}

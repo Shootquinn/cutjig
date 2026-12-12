@@ -1,0 +1,127 @@
+{
+ "part": "te_psru_housing",
+ "rule": [
+  "ring-borne Sean parts (the cap turns inside them); 'fit' neighbours (seated parts) report their gap only.",
+  "Barrel proxies (not cached parts): outer barrel r 73.025 to 76.2 and PTFE sleeve r 69.85 to 73.025 from the tube end z_F -138.0 down to -300; inner barrel"
+ ],
+ "pairs": [
+  {
+   "neighbour": "te_backcap",
+   "id": "te_backcap",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_planet_in",
+   "id": "te_planet_in_018",
+   "overlap": 0.0,
+   "gap": 0.13,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_planet_in",
+   "id": "te_planet_in_090",
+   "overlap": 0.0,
+   "gap": 0.13,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_planet_in",
+   "id": "te_planet_in_162",
+   "overlap": 0.0,
+   "gap": 0.13,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_planet_in",
+   "id": "te_planet_in_234",
+   "overlap": 0.0,
+   "gap": 0.13,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_planet_in",
+   "id": "te_planet_in_306",
+   "overlap": 0.0,
+   "gap": 0.13,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_planet_out",
+   "id": "te_planet_out_030",
+   "overlap": 0.0,
+   "gap": 0.13,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_planet_out",
+   "id": "te_planet_out_150",
+   "overlap": 0.0,
+   "gap": 0.13,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_planet_out",
+   "id": "te_planet_out_270",
+   "overlap": 0.0,
+   "gap": 0.13,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_spider_in",
+   "id": "te_spider_in",
+   "overlap": 0.0,
+   "gap": 14.08,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_spider_out",
+   "id": "te_spider_out",
+   "overlap": 0.0,
+   "gap": 9.001,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_carrier_out_top",
+   "id": "te_carrier_out_top",
+   "overlap": 0.0,
+   "gap": 5.0,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_sun_shaft",
+   "id": "te_sun_shaft",
+   "overlap": 0.0,
+   "gap": 35.093,
+   "fit": false,
+   "ok": true
+  }
+ ],
+ "ok": true,
+ "self": {
+  "valid": true,
+  "solids": 1,
+  "bbox": [
+   -111.062,
+   -110.0,
+   -116.5,
+   111.062,
+   110.0,
+   -39.2
+  ],
+  "fits_360": true
+ }
+}

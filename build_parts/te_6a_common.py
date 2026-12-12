@@ -306,3 +306,90 @@ def finish(pb, iid, build):
 def write_log(part):
     out = pathlib.Path(pd.PART_DIR) / f"{part}.build_log.json"
     out.write_text(json.dumps(LOG, indent=1), encoding="utf-8")
+
+
+# ------------------------------------------------------------------ 12.6.6a additive pass on an existing production FCStd (clipped check)
+def has_feats(part, iid, feats):
+    """True when the Body iid of parts_cache/topend/<part>.FCStd already ends with the feature labels feats."""
+    import FreeCAD as App
+    doc = App.openDocument(str(pd.PART_DIR / f"{part}.FCStd"))
+    try:
+        b = [o for o in doc.Objects if o.TypeId == "PartDesign::Body" and o.Label == iid][0]
+        labs = [o.Label.rstrip("0123456789") for o in b.Group if o.isDerivedFrom("PartDesign::Feature")]
+        want = [x.rstrip("0123456789") for x in feats]
+        return labs[-len(want):] == want
+    finally:
+        App.closeDocument(doc.Name)
+
+
+def additive_pass(part, iid, ops, keep_region, tag="6a"):
+    """Open parts_cache/topend/<part>.FCStd, put ops(bd) features on the tip of Body iid (bd = Build with ref = the pre-edit Body).
+    Clipped check: inside keep_region (an OCCT solid covering everything that must not change: teeth, race groove, existing bores) the Body equals the
+    pre-edit Body (xor <= 1e-3 mm3); the whole Body equals the reference built op by op (xor 1e-5 relative). Saves in place (FreeCAD keeps an FCBak),
+    rewrites the Body build record, reload check. Returns (pre, post) shapes."""
+    import FreeCAD as App
+    import hashlib
+    pb = pd.PartBuild(part, {iid: []})
+    doc = App.openDocument(str(pb.path))
+    pb.doc = doc
+    b = [o for o in doc.Objects if o.TypeId == "PartDesign::Body" and o.Label == iid][0]
+    pb.bodies[iid] = b
+    pre = pd._baked(b.Shape).copy()
+    feats0 = [o.Label for o in b.Group if o.isDerivedFrom("PartDesign::Feature")]
+    bd = Build(pb, b, ref=pre, feats=feats0)
+    with B.dup_labels():
+        ops(bd)
+    doc.recompute()
+    sh = pd._baked(b.Shape)
+    if sh.isNull() or not sh.isValid() or len(sh.Solids) != 1:
+        raise RuntimeError(f"{iid}: valid {sh.isValid() if not sh.isNull() else None}, solids {len(sh.Solids)}")
+    a, p0 = sh.common(keep_region), pre.common(keep_region)
+    keep_x = a.cut(p0).Volume + p0.cut(a).Volume
+    ref_x = sh.cut(bd.ref).Volume + bd.ref.cut(sh).Volume
+    stage(f"{part}_clipped_check", keep_x <= 1e-3 and ref_x <= 1e-5 * sh.Volume, keep_xor=round(keep_x, 5), ref_xor=round(ref_x, 4),
+          keep_vol=round(p0.Volume, 1))
+    if keep_x > 1e-3 or ref_x > 1e-5 * sh.Volume:
+        raise RuntimeError(f"{iid}: clipped check keep xor {keep_x:.4g} mm3, reference xor {ref_x:.4g} mm3")
+    stored = json.loads(b.ParamsSlice) if "ParamsSlice" in b.PropertiesList else {}
+    sl = json.dumps(dict(sorted(stored.items())), sort_keys=True)
+    obb = sh.optimalBoundingBox(True, False)
+    for name, typ, val in (("ParamsSlice", "App::PropertyString", sl), ("ParamsSha256", "App::PropertyString", hashlib.sha256(sl.encode()).hexdigest()),
+                           ("RefVolume", "App::PropertyFloat", sh.Volume), ("RefCog", "App::PropertyVector", sh.CenterOfMass),
+                           ("RefMin", "App::PropertyVector", V(obb.XMin, obb.YMin, obb.ZMin)), ("TE6ARevision", "App::PropertyString", "12.6.6a")):
+        if name not in b.PropertiesList:
+            b.addProperty(typ, name, "Build")
+        setattr(b, name, val)
+    post = sh.copy()
+    doc.save()
+    App.closeDocument(doc.Name)
+    pb.doc = None
+    pb._reload_check()
+    print(f"{pd.SENTINEL} {part} additive 12.6.6a {iid}:{post.Volume:.3f} (pre {pre.Volume:.3f}) features {bd.feats[len(feats0):]}", flush=True)
+    return pre, post, bd.feats
+
+
+def merge_record(part, iid, material, features, record_update, extra=None):
+    """Rewrite parts_cache/topend/<part>.json keeping its existing fields: volume, mass, bbox, instances from the saved FCStd; features; material;
+    record updated with record_update under key 'pass_12_6_6a'."""
+    import FreeCAD as App
+    import Part
+    out = pathlib.Path(pd.PART_DIR) / f"{part}.json"
+    rec = json.loads(out.read_text(encoding="utf-8"))
+    doc = App.openDocument(str(pd.PART_DIR / f"{part}.FCStd"))
+    try:
+        b = [o for o in doc.Objects if o.TypeId == "PartDesign::Body" and o.Label == iid][0]
+        sh = Part.getShape(b).copy()
+    finally:
+        App.closeDocument(doc.Name)
+    bb = sh.BoundBox
+    box = [round(v, 3) for v in (bb.XMin, bb.YMin, bb.ZMin, bb.XMax, bb.YMax, bb.ZMax)]
+    rho = B.DENSITY[material]
+    rec.update({"material": material, "features": features, "volume_mm3": round(sh.Volume, 3), "mass_kg": round(sh.Volume * rho * 1e-6, 4),
+                "density_g_cm3": rho, "bbox": box,
+                "instances": [{"id": iid, "valid": bool(sh.isValid()), "solids": len(sh.Solids), "volume_mm3": round(sh.Volume, 3), "bbox": box}]})
+    rec.setdefault("record", {})["pass_12_6_6a"] = record_update
+    for k, v in (extra or {}).items():
+        rec[k] = v
+    out.write_text(json.dumps(rec, indent=1), encoding="utf-8")
+    print(f"TE6A_RECORD_OK {part} volume {sh.Volume:.3f} mass {rec['mass_kg']} kg -> {out}", flush=True)
+    return rec

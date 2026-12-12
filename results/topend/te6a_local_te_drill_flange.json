@@ -1,0 +1,773 @@
+{
+ "part": "te_drill_flange",
+ "rule": [
+  "ring-borne Sean parts (the cap turns inside them); 'fit' neighbours (seated parts) report their gap only.",
+  "Barrel proxies (not cached parts): outer barrel r 73.025 to 76.2 and PTFE sleeve r 69.85 to 73.025 from the tube end z_F -138.0 down to -300; inner barrel"
+ ],
+ "pairs": [
+  {
+   "neighbour": "te_backcap",
+   "id": "te_backcap",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_spider_in",
+   "id": "te_spider_in",
+   "overlap": 0.0,
+   "gap": 2.2,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_ptfe_washer",
+   "id": "te_ptfe_washer_aft",
+   "overlap": 0.0,
+   "gap": 0.2,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_ptfe_washer",
+   "id": "te_ptfe_washer_bottom",
+   "overlap": 0.0,
+   "gap": ">50"
+  },
+  {
+   "neighbour": "te_ptfe_washer",
+   "id": "te_ptfe_washer_sun_upper",
+   "overlap": 0.0,
+   "gap": 14.2,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_pinion_drill",
+   "id": "te_pinion_drill_090",
+   "overlap": 0.0,
+   "gap": 0.116,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_pinion_drill",
+   "id": "te_pinion_drill_210",
+   "overlap": 0.0,
+   "gap": 0.116,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_pinion_drill",
+   "id": "te_pinion_drill_330",
+   "overlap": 0.0,
+   "gap": 0.116,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_support_box",
+   "id": "te_support_box_90",
+   "overlap": 0.0,
+   "gap": 10.562,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_support_box",
+   "id": "te_support_box_210",
+   "overlap": 0.0,
+   "gap": 10.562,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_support_box",
+   "id": "te_support_box_330",
+   "overlap": 0.0,
+   "gap": 10.562,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_00",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_01",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_02",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_03",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_04",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_05",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_06",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_07",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_08",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_09",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_10",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_11",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_12",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_13",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_14",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_15",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_16",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_17",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_18",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_19",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_20",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_21",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_22",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_23",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_24",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_25",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_26",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_27",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_28",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_29",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_30",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_31",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_32",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_33",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_34",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_35",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_36",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_37",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_38",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_39",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_40",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_41",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_42",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_43",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_44",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_45",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_46",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_47",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_48",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_49",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_50",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_51",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_52",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_53",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_54",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_55",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_56",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_57",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_58",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_59",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_60",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_61",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_62",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_63",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_64",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_65",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_66",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_67",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_68",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_69",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_70",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_71",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_72",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_race_ball",
+   "id": "te_race_ball_73",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
+  },
+  {
+   "neighbour": "te_iris_bevel",
+   "id": "te_iris_bevel",
+   "overlap": 0.0,
+   "gap": 3.91,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_iris_flange",
+   "id": "te_iris_flange",
+   "overlap": 0.0,
+   "gap": 3.91,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_rod",
+   "id": "te_rod",
+   "overlap": 0.0,
+   "gap": 1.012,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "drill_ring",
+   "id": "drill_ring",
+   "overlap": 0.0,
+   "gap": ">50"
+  },
+  {
+   "neighbour": "link_socket_90_top",
+   "id": "link_socket_90_top",
+   "overlap": 0.0,
+   "gap": ">50"
+  },
+  {
+   "neighbour": "link_socket_210_top",
+   "id": "link_socket_210_top",
+   "overlap": 0.0,
+   "gap": ">50"
+  },
+  {
+   "neighbour": "link_socket_330_top",
+   "id": "link_socket_330_top",
+   "overlap": 0.0,
+   "gap": ">50"
+  },
+  {
+   "neighbour": "link_pipe_210_0",
+   "id": "link_pipe_210_0",
+   "overlap": 0.0,
+   "gap": ">50"
+  },
+  {
+   "neighbour": "link_pipe_210_1",
+   "id": "link_pipe_210_1",
+   "overlap": 0.0,
+   "gap": ">50"
+  },
+  {
+   "neighbour": "link_pipe_330_0",
+   "id": "link_pipe_330_0",
+   "overlap": 0.0,
+   "gap": ">50"
+  },
+  {
+   "neighbour": "link_pipe_330_1",
+   "id": "link_pipe_330_1",
+   "overlap": 0.0,
+   "gap": ">50"
+  }
+ ],
+ "ok": true,
+ "self": {
+  "valid": true,
+  "solids": 1,
+  "bbox": [
+   -169.342,
+   -169.342,
+   -24.0,
+   169.342,
+   169.342,
+   12.0
+  ],
+  "fits_360": true
+ }
+}

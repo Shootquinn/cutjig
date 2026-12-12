@@ -1,0 +1,113 @@
+"""te_psru_housing: CF-PC PSRU housing, one print (12.6.6a B1; replaces te_ring_spacer_lower, te_ring_out, te_ring_spacer_mid, te_ring_in).
+Revolve blank z_F -116.5 to -40.2, OD 220: lower band r 103 to 110 (-116.5 to -88.3), output ring band (-88.3 to -72.3), mid band r 103 to 110 with an inner
+thickening r 97 (z_F -71.0 to -58.2) for the anti-rotation threads, input ring band (-56.2 to -40.2). The ring bands are cut by the full-outline
+cutters of the existing ring builders, unchanged (gear rule): the teethTool shapes stored in parts_cache/topend/te_ring_out.FCStd and te_ring_in.FCStd
+(build_parts/pd_te_planet_out.py ring_build / ring_make). The two rings are co-registered in the one print, so the ring-pin dowels and holes go away.
+Anti-rotation to the cup: 6 radial C0 printed M6 threads at z_F -64.9, theta 0 + 60n, r 98 to the OD (ISO 7380 M6 x 16 from the cup counterbores).
+Install: output stage enters the open bottom end (the housing goes down over it), input stage enters the open top end.
+One Body, z_F, identity placement. Prints bottom face (z_F -116.5) on the bed.
+Run: freecadcmd build_parts/pd_te_psru_housing.py from the repo root (STEP8_PD_REBUILD=1 to replace). Sentinels TE6A_STAGE, TE6A_GEAR_RULE_OK, STEP8_PD_OK, TE_B2_RECORD_OK."""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.path.join(os.getcwd(), "build_parts")
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import te_6a_common as C  # noqa: E402
+
+B, pd, common = C.B, C.pd, C.common
+PART = "te_psru_housing"
+
+# ---- keys (PARAMS-PENDING)
+H_Z = (-116.5, -40.2)               # PARAMS-PENDING te_psru.housing_z
+OD_R = 110.0                        # te_psru.ring_od / 2 (params)
+BAND_R = 103.0                      # PARAMS-PENDING te_psru.housing_band_r (= te_backcap.spacer_r[0])
+RING_OUT_Z = (-88.3, -72.3)         # te_psru.ring_out_z (params)
+RING_IN_Z = (-56.2, -40.2)          # te_psru.ring_in_z (params)
+BLANK_IN_R = 90.0                   # PARAMS-PENDING te_psru.housing_blank_r (inside the ring cutters, removed by them)
+THICK = (97.0, -71.0, -58.2)        # PARAMS-PENDING te_psru.housing_thick [r, z0, z1]
+HS = dict(n=6, theta0=0.0, z=-64.9, r=(99.0, 110.0))   # PARAMS-PENDING te_psru.housing_screw (core from r 98 after the 1.0 tool run-in)
+SEAM = 0.0                          # te_psru.seam_theta (params)
+
+
+def cutter(part):
+    import FreeCAD as App
+    d = App.openDocument(str(pd.PART_DIR / f"{part}.FCStd"))
+    try:
+        return d.getObject("teethTool").Shape.copy(), d.getObject("teeth").Shape.copy()
+    finally:
+        App.closeDocument(d.Name)
+
+
+def main():
+    import FreeCAD as App
+    import Part
+    z0, z1 = H_Z
+    pts = [(OD_R, z0), (OD_R, z1), (BLANK_IN_R, z1), (BLANK_IN_R, RING_IN_Z[0]), (BAND_R, RING_IN_Z[0]), (BAND_R, THICK[2]), (THICK[0], THICK[2]),
+           (THICK[0], THICK[1]), (BAND_R, THICK[1]), (BAND_R, RING_OUT_Z[1]), (BLANK_IN_R, RING_OUT_Z[1]), (BLANK_IN_R, RING_OUT_Z[0]),
+           (BAND_R, RING_OUT_Z[0]), (BAND_R, z0)]
+    cut_out, teeth_out = cutter("te_ring_out")
+    cut_in, teeth_in = cutter("te_ring_in")
+    pb = pd.PartBuild(PART, {PART: ["housing blank"]})
+    if pb.path.is_file() and not pd.REBUILD:
+        raise RuntimeError(f"{pb.path} exists; STEP8_PD_REBUILD=1 to replace")
+    pb.doc = App.newDocument(PART)
+    b = pb.body(PART)
+    bd = C.Build(pb, b)
+    face = Part.Face(C.fillet_wire_xy(pts, [0] * len(pts)))
+    bd.revolve("housing blank", "HousingProfile", face, SEAM, "Housing half section (r, z_F): bands r 103 to 110, ring blanks, mid-band thickening r 97.")
+    bd.boolean("output ring teeth", [cut_out])
+    bd.boolean("input ring teeth", [cut_in])
+    th = [HS["theta0"] + 360.0 / HS["n"] * k for k in range(HS["n"])]
+    bd.boolean("anti-rotation threads", C.radial_threads(HS["r"][0], HS["r"][1] + 1.0, HS["z"], th), groups=[[2 * k, 2 * k + 1] for k in range(HS["n"])])
+
+    # gear rule (R-6A-1): (1) cutter identity: the Boolean tool shapes in this Body are the ring builders' teethTool shapes (volume, centre of mass,
+    # bbox to 1e-6); (2) per tooth band (inside r 103, over the ring z span) housing volume and centre of mass match the ring 'teeth' feature to 0.01 %
+    def com(x):                       # compounds (Boolean tool, common results) carry no CenterOfMass: volume-weighted over the solids
+        sol = x.Solids
+        v = sum(q.Volume for q in sol)
+        return sum((q.CenterOfMass * q.Volume for q in sol), C.V()) * (1.0 / v)
+
+    def props(x):
+        bbx = x.BoundBox
+        return [x.Volume, *com(x), bbx.XMin, bbx.YMin, bbx.ZMin, bbx.XMax, bbx.YMax, bbx.ZMax]
+    feats_by = {o.Label.rstrip("0123456789"): o for o in b.Group if o.isDerivedFrom("PartDesign::Feature")}
+    gr = {}
+    ok = True
+    for nm, lab_, cut_ref in (("out", "output ring teeth", cut_out), ("in", "input ring teeth", cut_in)):
+        tool = feats_by[lab_].Group[0].Shape
+        d = max(abs(u - v) for u, v in zip(props(tool), props(cut_ref)))
+        gr[nm] = {"cutter_max_diff": d}
+        ok &= d <= 1e-6
+        C.stage(f"gear_rule_cutter_{nm}", d <= 1e-6, max_diff=d)
+    sh = b.Shape
+    for nm, band, ref in (("out", RING_OUT_Z, teeth_out), ("in", RING_IN_Z, teeth_in)):
+        reg = Part.makeCylinder(BAND_R, band[1] - band[0], C.V(0, 0, band[0]))
+        a = sh.common(reg)
+        r = ref.common(reg)
+        dv = abs(a.Volume - r.Volume) / r.Volume
+        dc = (com(a) - com(r)).Length
+        good = dv <= 1e-4 and dc <= 1e-4 * BAND_R
+        gr[nm].update(band_vol=round(a.Volume, 3), ring_vol=round(r.Volume, 3), dv_rel=dv, dcom_mm=dc)
+        ok &= good
+        C.stage(f"gear_rule_band_{nm}", good, vol=round(a.Volume, 3), ring=round(r.Volume, 3), dv_rel=dv, dcom=dc)
+    print(f"{'TE6A_GEAR_RULE_OK' if ok else 'TE6A_GEAR_RULE_FAIL'} {gr}", flush=True)
+    if not ok:
+        raise RuntimeError(f"gear rule: housing teeth differ from the ring builders {gr}")
+
+    C.finish(pb, PART, bd)
+    C.write_log(PART)
+    B.write_record(PART, {
+        "ids": [PART], "module": "build_parts/pd_te_psru_housing.py", "make": "print", "material": "CF-PC", "rotates": True, "print_round": True,
+        "features": bd.feats,
+        "teeth": [{"name": "ring_out", "z": 100, "band": list(RING_OUT_Z), "source": "parts_cache/topend/te_ring_out.FCStd teethTool"},
+                  {"name": "ring_in", "z": 100, "band": list(RING_IN_Z), "source": "parts_cache/topend/te_ring_in.FCStd teethTool"}],
+        "record": {"pass": "production 12.6.6a", "replaces": ["te_ring_spacer_lower", "te_ring_out", "te_ring_spacer_mid", "te_ring_in"],
+                   "profile_rz": [list(p) for p in pts], "seam_deg": SEAM, "gear_rule": gr,
+                   "threads_c0": {"rmin": C.THR["rmin"], "rmaj": C.THR["rmaj"], "pitch": C.THR["pitch"], "rows": {"anti_rotation": [HS["n"], HS["z"], th[0], [98.0, OD_R]]}},
+                   "install": {"output_stage": "enters the open bottom end: housing lowered over the output carrier sub-assembly, planet reach r 101.16 vs band r 103",
+                               "input_stage": "enters the open top end: planets screw into ring_in, retainers r 91 pass the tips r 97.5"},
+                   "print_orientation": "bottom face (z_F -116.5) on the bed"}})
+
+
+pd.run(main)

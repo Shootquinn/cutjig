@@ -1,0 +1,46 @@
+[
+ {
+  "stage": "bolt_hole_fill",
+  "ok": true,
+  "t": 57.5,
+  "vol": 1141244.3,
+  "ref": 1141244.3
+ },
+ {
+  "stage": "lid_plug",
+  "ok": true,
+  "t": 127.8,
+  "vol": 1585186.7,
+  "ref": 1585186.7
+ },
+ {
+  "stage": "skirt_extension",
+  "ok": true,
+  "t": 137.5,
+  "vol": 1727608.9,
+  "ref": 1727608.9
+ },
+ {
+  "stage": "flange_joint_holes_tool_form",
+  "ok": true,
+  "t": 143.1,
+  "form": "compound",
+  "removed": 4187.23,
+  "expect": 4289.5
+ },
+ {
+  "stage": "flange_joint_holes",
+  "ok": true,
+  "t": 143.9,
+  "vol": 1723421.7,
+  "ref": 1723421.7
+ },
+ {
+  "stage": "te_drill_flange_clipped_check",
+  "ok": true,
+  "t": 456.4,
+  "keep_xor": 0.0,
+  "ref_xor": 0.0,
+  "keep_vol": 460107.3
+ }
+]

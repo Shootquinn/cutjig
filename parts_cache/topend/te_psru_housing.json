@@ -1,0 +1,181 @@
+{
+ "module": "build_parts/pd_te_psru_housing.py",
+ "part": "te_psru_housing",
+ "make": "print",
+ "material": "CF-PC",
+ "moves": true,
+ "rotates": true,
+ "frame": "z_F",
+ "features": [
+  "housing blank",
+  "output ring teeth",
+  "input ring teeth",
+  "anti-rotation threads"
+ ],
+ "mass_kg": 0.5589,
+ "volume_mm3": 465716.513,
+ "bbox": [
+  -111.062,
+  -110.0,
+  -116.5,
+  111.062,
+  110.0,
+  -39.2
+ ],
+ "density_g_cm3": 1.2,
+ "step": "output/topend/te_psru_housing.step",
+ "record": {
+  "pass": "production 12.6.6a",
+  "replaces": [
+   "te_ring_spacer_lower",
+   "te_ring_out",
+   "te_ring_spacer_mid",
+   "te_ring_in"
+  ],
+  "profile_rz": [
+   [
+    110.0,
+    -116.5
+   ],
+   [
+    110.0,
+    -40.2
+   ],
+   [
+    90.0,
+    -40.2
+   ],
+   [
+    90.0,
+    -56.2
+   ],
+   [
+    103.0,
+    -56.2
+   ],
+   [
+    103.0,
+    -58.2
+   ],
+   [
+    97.0,
+    -58.2
+   ],
+   [
+    97.0,
+    -71.0
+   ],
+   [
+    103.0,
+    -71.0
+   ],
+   [
+    103.0,
+    -72.3
+   ],
+   [
+    90.0,
+    -72.3
+   ],
+   [
+    90.0,
+    -88.3
+   ],
+   [
+    103.0,
+    -88.3
+   ],
+   [
+    103.0,
+    -116.5
+   ]
+  ],
+  "seam_deg": 0.0,
+  "gear_rule": {
+   "out": {
+    "cutter_max_diff": 0.0,
+    "band_vol": 30888.539,
+    "ring_vol": 30888.539,
+    "dv_rel": 1.9213417485858232e-11,
+    "dcom_mm": 1.710339389766937e-08
+   },
+   "in": {
+    "cutter_max_diff": 0.0,
+    "band_vol": 30888.539,
+    "ring_vol": 30888.539,
+    "dv_rel": 1.3519902189807002e-09,
+    "dcom_mm": 2.5625793765964576e-08
+   }
+  },
+  "threads_c0": {
+   "rmin": 2.46662,
+   "rmaj": 3.05968,
+   "pitch": 1.0,
+   "rows": {
+    "anti_rotation": [
+     6,
+     -64.9,
+     0.0,
+     [
+      98.0,
+      110.0
+     ]
+    ]
+   }
+  },
+  "install": {
+   "output_stage": "enters the open bottom end: housing lowered over the output carrier sub-assembly, planet reach r 101.16 vs band r 103",
+   "input_stage": "enters the open top end: planets screw into ring_in, retainers r 91 pass the tips r 97.5"
+  },
+  "print_orientation": "bottom face (z_F -116.5) on the bed"
+ },
+ "instances": [
+  {
+   "id": "te_psru_housing",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 465716.513,
+   "bbox": [
+    -111.062,
+    -110.0,
+    -116.5,
+    111.062,
+    110.0,
+    -39.2
+   ]
+  }
+ ],
+ "rotates_axis": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "print_round": true,
+ "teeth": [
+  {
+   "name": "ring_out",
+   "z": 100,
+   "band": [
+    -88.3,
+    -72.3
+   ],
+   "source": "parts_cache/topend/te_ring_out.FCStd teethTool"
+  },
+  {
+   "name": "ring_in",
+   "z": 100,
+   "band": [
+    -56.2,
+    -40.2
+   ],
+   "source": "parts_cache/topend/te_ring_in.FCStd teethTool"
+  }
+ ]
+}
