@@ -1,0 +1,7 @@
+saved te_backcap_iso.png
+saved te_backcap_under.png
+section plane at azimuth 22.5 deg, shown in the front view
+section volume 760188.8
+saved te_backcap_section.png
+saved te_backcap_section_iso.png
+TE6A_RENDER_OK te_backcap
