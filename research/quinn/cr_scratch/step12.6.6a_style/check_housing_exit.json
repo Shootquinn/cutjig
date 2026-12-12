@@ -1,0 +1,24 @@
+{
+ "slab_z": [
+  -68.46,
+  -61.34
+ ],
+ "rule_r_max": 96.5,
+ "ok": true,
+ "rows": [
+  {
+   "part": "te_carrier_out_top",
+   "id": "te_carrier_out_top",
+   "r_max_in_slab": 92.0,
+   "clear_to_bore": 5.0,
+   "ok": true
+  },
+  {
+   "part": "te_sun_shaft",
+   "id": "te_sun_shaft",
+   "r_max_in_slab": 26.0,
+   "clear_to_bore": 71.0,
+   "ok": true
+  }
+ ]
+}

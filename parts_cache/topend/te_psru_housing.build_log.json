@@ -2,14 +2,14 @@
  {
   "stage": "housing_blank",
   "ok": true,
-  "t": 10.6,
-  "vol": 657885.0,
-  "ref": 657885.0
+  "t": 5.3,
+  "vol": 657311.4,
+  "ref": 657311.4
  },
  {
   "stage": "output_ring_teeth_tool_form",
   "ok": true,
-  "t": 129.3,
+  "t": 95.8,
   "form": "compound",
   "removed": 95227.56,
   "expect": 95227.56
@@ -17,14 +17,14 @@
  {
   "stage": "output_ring_teeth",
   "ok": true,
-  "t": 136.0,
-  "vol": 562657.4,
-  "ref": 562657.4
+  "t": 101.4,
+  "vol": 562083.9,
+  "ref": 562083.9
  },
  {
   "stage": "input_ring_teeth_tool_form",
   "ok": true,
-  "t": 438.9,
+  "t": 382.1,
   "form": "compound",
   "removed": 95227.56,
   "expect": 95227.56
@@ -32,53 +32,53 @@
  {
   "stage": "input_ring_teeth",
   "ok": true,
-  "t": 451.0,
-  "vol": 467429.9,
-  "ref": 467429.9
+  "t": 393.1,
+  "vol": 466856.3,
+  "ref": 466856.3
  },
  {
   "stage": "anti-rotation_threads_tool_form",
   "ok": true,
-  "t": 804.6,
+  "t": 722.0,
   "form": "compound",
-  "removed": 1713.38,
-  "expect": 1713.25
+  "removed": 1856.35,
+  "expect": 1856.61
  },
  {
   "stage": "anti-rotation_threads",
   "ok": true,
-  "t": 818.3,
-  "vol": 465716.5,
-  "ref": 465716.5
+  "t": 734.8,
+  "vol": 465000.0,
+  "ref": 465000.0
  },
  {
   "stage": "gear_rule_cutter_out",
   "ok": true,
-  "t": 822.9,
+  "t": 739.1,
   "max_diff": 0.0
  },
  {
   "stage": "gear_rule_cutter_in",
   "ok": true,
-  "t": 827.6,
+  "t": 742.6,
   "max_diff": 0.0
  },
  {
   "stage": "gear_rule_band_out",
   "ok": true,
-  "t": 870.5,
+  "t": 759.6,
   "vol": 30888.539,
   "ring": 30888.539,
-  "dv_rel": 1.9213417485858232e-11,
-  "dcom": 1.710339389766937e-08
+  "dv_rel": 1.921059082283076e-11,
+  "dcom": 1.7103710908384185e-08
  },
  {
   "stage": "gear_rule_band_in",
   "ok": true,
-  "t": 913.3,
+  "t": 804.5,
   "vol": 30888.539,
   "ring": 30888.539,
-  "dv_rel": 1.3519902189807002e-09,
-  "dcom": 2.5625793765964576e-08
+  "dv_rel": 1.3519911612017106e-09,
+  "dcom": 2.5625842013656494e-08
  }
 ]

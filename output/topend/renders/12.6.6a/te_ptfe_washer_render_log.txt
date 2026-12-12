@@ -1,0 +1,3 @@
+saved te_ptfe_washer_iso.png
+saved te_ptfe_washer_on_backcap.png
+TE6A_RENDER_OK te_ptfe_washer

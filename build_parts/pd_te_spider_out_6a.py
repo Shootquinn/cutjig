@@ -5,6 +5,8 @@ r 75.38 to r 93, 8.2 wide, z_F -109.75 to -104.85, theta 90 / 210 / 330). Spigot
 4, theta 60n). 6 radial C0 printed M6 threads at z_F -124, theta 30 + 60n, through the spigot wall (ISO 7380 M6 x 12 from the inner barrel OD, driven
 through the backcap floor access ports D11 at the same azimuths and height; the spider needs no ports of its own).
 Clipped check: inside r 83 above z_F -113.7 (seat bore, pin holes, screw holes, posts, original pockets) the Body equals the pre-edit Body.
+Style pass (Designer Wave 2 SO-1, SO-2; second additive pass): r 3 fillet at each post root on the disc top (z_F -102.3), r 1 break on each post top OD
+edge (z_F -71.1); support instruction covers the whole disc underside, inside the spigot too.
 Run: freecadcmd build_parts/pd_te_spider_out_6a.py from the repo root. Sentinels TE6A_STAGE, STEP8_PD_OK (additive 12.6.6a), TE6A_RECORD_OK."""
 import math
 import os
@@ -27,6 +29,10 @@ SPIGOT_F = (5.0, 0.5)                   # PARAMS-PENDING te_psru.spigot_fillets 
 GUSSET = (14.0, 16.0, 4.0, 6, 60.0)     # PARAMS-PENDING te_psru.spigot_gusset [radial, down, thickness, n, theta0]
 POCKET = (75.381198, 93.0, 8.2, (-109.75, -104.85), (90.0, 210.0, 330.0))   # te_psru.carrier_nut_pocket (params): r_in = te_psru.post_r - te_fast.m5_nut s / sqrt 3 (75.3812), r_out run through the rim
 C0 = dict(n=6, theta0=30.0, z=-124.0)  # PARAMS-PENDING te_psru.spigot_screw
+POST_F = (3.0, 1.0)                     # PARAMS-PENDING te_psru.post_fillets [root r on the disc top, top OD break] (SO-2)
+FEATS_6B = ["post root fillet", "post top break"]
+PRINT_ORIENT = ("spigot foot (z_F -133) on the bed, posts up; support under the full disc underside, r 6.5 to 56 and r 66.6 to 92, with support "
+                "interface layers on the PTFE washer seat (rim underside r 83.5 to 92) and the barrel-top seat (r 66.675 to 69.85)")
 
 
 def ops(bd):
@@ -68,15 +74,60 @@ def ops(bd):
     bd.boolean("spigot screw threads", C.radial_threads(si - 1.4, so + 1.325, C0["z"], th), groups=[[2 * k, 2 * k + 1] for k in range(C0["n"])])
 
 
+def posts():
+    p = B.params()
+    r, d, th = B.g(p, "te_psru.post_r"), B.g(p, "te_psru.post_d"), B.g(p, "te_psru.post_theta")
+    z0, z1 = B.g(p, "te_psru.post_z")
+    return [B.polar(r, t) for t in th], d / 2.0, z1
+
+
+ROOT_R = []
+
+
+def ops_style(bd):
+    ctr, pr, ztop = posts()
+    zdisc = RIM[3]
+
+    def on_post_circle(e, z):
+        bb = e.BoundBox
+        if abs(bb.ZMin - z) > 1e-3 or abs(bb.ZMax - z) > 1e-3:
+            return False
+        pts = e.discretize(7)
+        return any(all(abs(math.hypot(q.x - cx, q.y - cy) - pr) < 0.02 for q in pts) for cx, cy in ctr)
+    for r in (POST_F[0], 2.5, 2.0, 1.5):                  # r 3 first; the rim's r 1 outer break starts at r 91, 3.0 past the post OD r 88
+        if bd.fillet("post root fillet", r, lambda e: on_post_circle(e, zdisc), sectors=1):
+            ROOT_R.append(r)
+            break
+    bd.fillet("post top break", POST_F[1], lambda e: on_post_circle(e, ztop), sectors=1)
+
+
 def apply():
     import Part
-    if C.has_feats(PART, PART, FEATS_6A):
-        print(f"{pd.SENTINEL} {PART} 12.6.6a features present, nothing to do", flush=True)
+    styled = C.has_label(PART, PART, FEATS_6B[0])
+    if not styled and not C.has_feats(PART, PART, FEATS_6A):
+        apply_6a()
+    if styled:
+        print(f"{pd.SENTINEL} {PART} 12.6.6a style features present, nothing to do", flush=True)
         return None
+    ctr, pr, ztop = posts()
+    keep = Part.makeCylinder(100.0, 80.0, C.V(0, 0, -140.0))
+    for cx, cy in ctr:
+        keep = keep.cut(Part.makeCylinder(pr + POST_F[0] + 1.0, 4.0, C.V(cx, cy, RIM[3] - 0.5)))
+        keep = keep.cut(Part.makeCylinder(pr + 1.0, 3.0, C.V(cx, cy, ztop - 2.0)))
+    pre, post, feats = C.additive_pass(PART, PART, ops_style, keep)
+    C.write_log(PART)
+    return C.merge_record(PART, PART, C.material(PART), feats, {
+        "so2": "Designer Wave 2 SO-2: post root fillet, post top r 1", "post_fillets": list(POST_F), "post_root_r_landed": ROOT_R[0] if ROOT_R else None,
+        "volume_pre_mm3": round(pre.Volume, 3), "volume_post_mm3": round(post.Volume, 3)}, key="pass_12_6_6a_style",
+        record_extra={"print_orientation": PRINT_ORIENT})
+
+
+def apply_6a():
+    import Part
     keep = Part.makeCylinder(83.0, 11.5, C.V(0, 0, -113.7)).fuse(Part.makeCylinder(100.0, 42.0, C.V(0, 0, -102.2)))
     pre, post, feats = C.additive_pass(PART, PART, ops, keep)
     C.write_log(PART)
-    return C.merge_record(PART, PART, "PLA", feats, {
+    return C.merge_record(PART, PART, C.material(PART), feats, {
         "b2": "option A (Quinn 2026-12-11): spigot drives the inner barrel, 6 radial C0 M6",
         "rim": list(RIM), "edge_break": EDGE_F, "spigot": list(SPIGOT), "spigot_fillets": list(SPIGOT_F), "gusset": list(GUSSET),
         "nut_pocket_recut": {"r": [POCKET[0], POCKET[1]], "w": POCKET[2], "z": list(POCKET[3]), "theta_deg": list(POCKET[4])},
@@ -84,7 +135,7 @@ def apply():
         "access": "driven through the te_backcap floor ports (6 x D11, z_F -124, theta 30 + 60n)",
         "material_change": "PETG -> PLA (12.6.6a restyle)",
         "volume_pre_mm3": round(pre.Volume, 3), "volume_post_mm3": round(post.Volume, 3),
-        "print_orientation": "spigot foot (z_F -133) on the bed, posts up; support under the disc ring r 66.6 to 92 (seat faces for the barrel top and the PTFE washer stay flat)"})
+        "print_orientation": PRINT_ORIENT})
 
 
 if __name__ in ("pd_te_spider_out_6a", "__main__"):

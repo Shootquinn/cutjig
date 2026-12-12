@@ -7,7 +7,11 @@
  "pairs": [
   {
    "neighbour": "te_psru_housing",
-   "missing": true
+   "id": "te_psru_housing",
+   "overlap": 0.0,
+   "gap": 0.0,
+   "fit": true,
+   "ok": true
   },
   {
    "neighbour": "te_drill_flange",

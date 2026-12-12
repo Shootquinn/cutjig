@@ -89,7 +89,7 @@
    "neighbour": "te_spider_out",
    "id": "te_spider_out",
    "overlap": 0.0,
-   "gap": 9.001,
+   "gap": 9.06,
    "fit": false,
    "ok": true
   },
@@ -115,11 +115,11 @@
   "valid": true,
   "solids": 1,
   "bbox": [
-   -111.062,
-   -110.0,
+   -119.063,
+   -119.063,
    -116.5,
-   111.062,
-   110.0,
+   119.063,
+   119.063,
    -39.2
   ],
   "fits_360": true

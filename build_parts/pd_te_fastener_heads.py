@@ -24,6 +24,8 @@ M3_HEAD = (5.5, 3.0)        # ISO 4762 M3 dk, k (DECLARED, ISO 4762)
 # corners on z (key correction in step12.6.4_key_proposals_b2.md).
 N23_NUT_CORNER_DEG = 0.0
 N23_FLANGE_T = 5.0
+M6_BUTTON = (10.5, 3.3)     # ISO 7380-1 M6 dk, k (DECLARED, ISO 7380-1); proxied as a dk x k cylinder
+FLANGE_JOINT = dict(n=12, theta0=15.0, z=-14.0, bear_r=125.5)   # = te_flange.joint (pd_te_drill_flange_6a.py FJ): 12.6.6a radial flange-to-cap joint
 M5_CSK_HEAD = 10.0          # ISO 10642 M5 head diameter at the flush face (DECLARED, ISO 10642 dk actual), 90 deg
 
 
@@ -38,15 +40,14 @@ def spec(p):
     out = []        # (iid, shape, seats, rotates)
     dk, k = B.g(p, "te_fast.m6_head")
     s6, m6 = B.g(p, "te_fast.m6_nut")
-    r = B.g(p, "te_backcap.bolt_pcd") / 2.0
-    z_head = B.g(p, "te_flange.z_top") - B.g(p, "te_flange.bolt_cbore")[1]
-    z_nut = B.g(p, "te_backcap.nut_z")
-    n, t0 = B.g(p, "te_backcap.bolt_n"), B.g(p, "te_backcap.bolt_theta0")
-    for i in range(n):
-        t = t0 + 360.0 * i / n
-        x, y = B.polar(r, t)
-        out.append((f"te_head_flange_{i:02d}", B.cyl_z(dk / 2.0, z_head, z_head + k, x, y), ["te_drill_flange"], True))
-        out.append((f"te_nut_flange_{i:02d}", B.hex_prism(s6, z_nut - m6, z_nut, t, x, y), ["te_backcap_cup"], True))
+    # 12.6.6a flange-to-cap joint (B2 option A): 12 ISO 7380 M6 x 16 radial, head on the te_drill_flange skirt spot face (r 125.5, D11.5), thread in the
+    # te_backcap wall C0 holes; no nuts (the axial PCD 221 bolts and their nuts in the retired te_backcap_cup are gone)
+    fj = FLANGE_JOINT
+    for i in range(fj["n"]):
+        t = fj["theta0"] + 360.0 * i / fj["n"]
+        ur = B.V(math.cos(math.radians(t)), math.sin(math.radians(t)), 0)
+        c = ur * fj["bear_r"]
+        out.append((f"te_head_flange_{i:02d}", Part_cyl_r(M6_BUTTON[0], M6_BUTTON[1], c, ur, fj["z"]), ["te_drill_flange"], True))
     zu = B.g(p, "te_join.ring_underside_zF")
     hk = B.g(p, "te_fast.box_bolt_head_h")
     for lobe in B.g(p, "te_join.lobes"):
@@ -121,7 +122,7 @@ def main():
         pd.proxy_part(PART, [(i, B.solid(s)) for i, s, _, _ in lst], "build_parts/pd_te_fastener_heads.py spec()")
     B.write_record(PART, {"ids": [i for i, _, _, _ in lst], "module": "build_parts/pd_te_fastener_heads.py", "make": "bought", "material": "none",
                           "mass_material": "steel", "rotates": True, "mounts_on": ["drill_ring"], "features": [
-                              "ISO 4762 M6 heads dk x k (flange, box-to-ring), ISO 4032 M6 and M5 nuts as hex prisms, ISO 10642 M5 heads as 90 deg cones, "
+                              "ISO 7380 M6 button heads dk x k on the 12 radial flange-joint spot faces, ISO 4762 M6 heads dk x k (box-to-ring), ISO 4032 M6 and M5 nuts as hex prisms, ISO 10642 M5 heads as 90 deg cones, "
                               f"ISO 4762 M4 heads, box pad M6 nuts, NEMA 23 M5 heads and nuts, NEMA 17 ISO 4762 M3 heads, sun tie: ISO 4762 M5 x 50 head, PTFE washer 5.5/12 x 1.0, DIN 985 M5 nut; {len(lst)} instances"],
                           "seats": {i: s for i, _, s, _ in lst}, "instance_extra": {i: {"rotates": rot} for i, _, _, rot in lst},
                           "note": "mass_kg is the steel mass of the proxied heads and nuts; the BOM counts fasteners by line"})

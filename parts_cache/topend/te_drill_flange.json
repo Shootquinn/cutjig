@@ -14,7 +14,17 @@
   "bolt hole fill",
   "lid plug",
   "skirt extension",
-  "flange joint holes"
+  "flange joint holes",
+  "lid plug pocket",
+  "pocket floor fillet 0",
+  "pocket floor fillet 1",
+  "pocket floor fillet 2",
+  "pocket floor fillet 3",
+  "pocket mouth break 0",
+  "pocket mouth break 1",
+  "pocket mouth break 2",
+  "pocket mouth break 3",
+  "skirt scallops"
  ],
  "rotates_axis": [
   [
@@ -221,12 +231,40 @@
    "keep_region_r_min": 133.0,
    "volume_pre_mm3": 1131938.682,
    "volume_post_mm3": 1723421.703
+  },
+  "pass_12_6_6a_style": {
+   "df1": "Designer Wave 2 DF-1: lid plug pocketed, skirt scalloped",
+   "pocket": [
+    32.0,
+    103.0,
+    -12.0,
+    9.0
+   ],
+   "ribs": [
+    3.0,
+    65.0,
+    68.0
+   ],
+   "fillets": [
+    5.0,
+    3.0,
+    1.0
+   ],
+   "skirt_scallop": [
+    22.0,
+    -8.0,
+    8.0,
+    5.0
+   ],
+   "scallop_half_width_t": 20.902,
+   "volume_pre_mm3": 1723421.703,
+   "volume_post_mm3": 1117665.294
   }
  },
  "moves": true,
  "frame": "z_F",
- "mass_kg": 2.0681,
- "volume_mm3": 1723421.703,
+ "mass_kg": 1.3412,
+ "volume_mm3": 1117665.294,
  "bbox": [
   -169.342,
   -169.342,
@@ -243,7 +281,7 @@
    "id": "te_drill_flange",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1723421.703,
+   "volume_mm3": 1117665.294,
    "bbox": [
     -169.342,
     -169.342,

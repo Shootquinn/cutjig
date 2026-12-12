@@ -12,14 +12,14 @@
   "input ring teeth",
   "anti-rotation threads"
  ],
- "mass_kg": 0.5589,
- "volume_mm3": 465716.513,
+ "mass_kg": 0.558,
+ "volume_mm3": 464999.96,
  "bbox": [
-  -111.062,
-  -110.0,
+  -119.063,
+  -119.063,
   -116.5,
-  111.062,
-  110.0,
+  119.063,
+  119.063,
   -39.2
  ],
  "density_g_cm3": 1.2,
@@ -34,11 +34,15 @@
   ],
   "profile_rz": [
    [
-    110.0,
+    109.0,
     -116.5
    ],
    [
     110.0,
+    -115.5
+   ],
+   [
+    110.0,
     -40.2
    ],
    [
@@ -87,6 +91,10 @@
    ],
    [
     103.0,
+    -116.0
+   ],
+   [
+    103.5,
     -116.5
    ]
   ],
@@ -96,15 +104,15 @@
     "cutter_max_diff": 0.0,
     "band_vol": 30888.539,
     "ring_vol": 30888.539,
-    "dv_rel": 1.9213417485858232e-11,
-    "dcom_mm": 1.710339389766937e-08
+    "dv_rel": 1.921059082283076e-11,
+    "dcom_mm": 1.7103710908384185e-08
    },
    "in": {
     "cutter_max_diff": 0.0,
     "band_vol": 30888.539,
     "ring_vol": 30888.539,
-    "dv_rel": 1.3519902189807002e-09,
-    "dcom_mm": 2.5625793765964576e-08
+    "dv_rel": 1.3519911612017106e-09,
+    "dcom_mm": 2.5625842013656494e-08
    }
   },
   "threads_c0": {
@@ -117,11 +125,25 @@
      -64.9,
      0.0,
      [
-      98.0,
+      97.0,
       110.0
      ]
     ]
-   }
+   },
+   "through": "r 97 bore to r 110 OD (human ruling 12.6.6a)"
+  },
+  "screw": {
+   "name": "ISO 7380 M6 x 16",
+   "bear_r": 114.2,
+   "tip_r": 98.2,
+   "bore_r": 97.0,
+   "tip_outside_bore": 1.2
+  },
+  "edges": {
+   "od_bed_chamfer": 1.0,
+   "od_top_r": 1.0,
+   "bore_bottom_chamfer": 0.5,
+   "note": "top bore edge is the input-ring tooth tips (gear geometry, not broken)"
   },
   "install": {
    "output_stage": "enters the open bottom end: housing lowered over the output carrier sub-assembly, planet reach r 101.16 vs band r 103",
@@ -134,13 +156,13 @@
    "id": "te_psru_housing",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 465716.513,
+   "volume_mm3": 464999.96,
    "bbox": [
-    -111.062,
-    -110.0,
+    -119.063,
+    -119.063,
     -116.5,
-    111.062,
-    110.0,
+    119.063,
+    119.063,
     -39.2
    ]
   }

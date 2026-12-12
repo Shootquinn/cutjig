@@ -3,10 +3,13 @@ Revolve blank z_F -116.5 to -40.2, OD 220: lower band r 103 to 110 (-116.5 to -8
 thickening r 97 (z_F -71.0 to -58.2) for the anti-rotation threads, input ring band (-56.2 to -40.2). The ring bands are cut by the full-outline
 cutters of the existing ring builders, unchanged (gear rule): the teethTool shapes stored in parts_cache/topend/te_ring_out.FCStd and te_ring_in.FCStd
 (build_parts/pd_te_planet_out.py ring_build / ring_make). The two rings are co-registered in the one print, so the ring-pin dowels and holes go away.
-Anti-rotation to the cup: 6 radial C0 printed M6 threads at z_F -64.9, theta 0 + 60n, r 98 to the OD (ISO 7380 M6 x 16 from the cup counterbores).
+Anti-rotation to the cup: 6 radial C0 printed M6 threads at z_F -64.9, theta 0 + 60n, THROUGH from the r 97 thickening bore to the OD (human ruling
+12.6.6a: no blind bottom); ISO 7380 M6 x 16 from the cup counterbores (bearing r 114.2), tip r 98.2, 0.7 outside the bore.
+Edge breaks (Designer Wave 2 HS-1): 1.0 x 45 on the OD at the bed face, r 1 on the OD at the top, 0.5 x 45 on the bottom bore edge (r 103).
 Install: output stage enters the open bottom end (the housing goes down over it), input stage enters the open top end.
 One Body, z_F, identity placement. Prints bottom face (z_F -116.5) on the bed.
 Run: freecadcmd build_parts/pd_te_psru_housing.py from the repo root (STEP8_PD_REBUILD=1 to replace). Sentinels TE6A_STAGE, TE6A_GEAR_RULE_OK, STEP8_PD_OK, TE_B2_RECORD_OK."""
+import math
 import os
 import sys
 
@@ -26,7 +29,9 @@ RING_OUT_Z = (-88.3, -72.3)         # te_psru.ring_out_z (params)
 RING_IN_Z = (-56.2, -40.2)          # te_psru.ring_in_z (params)
 BLANK_IN_R = 90.0                   # PARAMS-PENDING te_psru.housing_blank_r (inside the ring cutters, removed by them)
 THICK = (97.0, -71.0, -58.2)        # PARAMS-PENDING te_psru.housing_thick [r, z0, z1]
-HS = dict(n=6, theta0=0.0, z=-64.9, r=(99.0, 110.0))   # PARAMS-PENDING te_psru.housing_screw (core from r 98 after the 1.0 tool run-in)
+HS = dict(n=6, theta0=0.0, z=-64.9, r=(97.0, 110.0))   # PARAMS-PENDING te_psru.housing_screw r: through hole, thread from the r 97 bore (tool from r 96) to the OD (was r 99.0, blind)
+HS_SCREW = ("ISO 7380 M6 x 16", 16.0, 114.2)            # PARAMS-PENDING te_psru.housing_screw screw [name, length, bearing r]: tip r 98.2 (>= 97.5 rule)
+EDGE = (1.0, 1.0, 0.5)                                  # PARAMS-PENDING te_psru.housing_edges [OD bed-face chamfer, OD top r, bottom bore chamfer] (HS-1)
 SEAM = 0.0                          # te_psru.seam_theta (params)
 
 
@@ -43,9 +48,12 @@ def main():
     import FreeCAD as App
     import Part
     z0, z1 = H_Z
-    pts = [(OD_R, z0), (OD_R, z1), (BLANK_IN_R, z1), (BLANK_IN_R, RING_IN_Z[0]), (BAND_R, RING_IN_Z[0]), (BAND_R, THICK[2]), (THICK[0], THICK[2]),
+    ch, rt, cb = EDGE
+    pts = [(OD_R - ch, z0), (OD_R, z0 + ch), (OD_R, z1), (BLANK_IN_R, z1), (BLANK_IN_R, RING_IN_Z[0]), (BAND_R, RING_IN_Z[0]), (BAND_R, THICK[2]), (THICK[0], THICK[2]),
            (THICK[0], THICK[1]), (BAND_R, THICK[1]), (BAND_R, RING_OUT_Z[1]), (BLANK_IN_R, RING_OUT_Z[1]), (BLANK_IN_R, RING_OUT_Z[0]),
-           (BAND_R, RING_OUT_Z[0]), (BAND_R, z0)]
+           (BAND_R, RING_OUT_Z[0]), (BAND_R, z0 + cb), (BAND_R + cb, z0)]
+    rad = [0] * len(pts)
+    rad[2] = rt
     cut_out, teeth_out = cutter("te_ring_out")
     cut_in, teeth_in = cutter("te_ring_in")
     pb = pd.PartBuild(PART, {PART: ["housing blank"]})
@@ -54,8 +62,8 @@ def main():
     pb.doc = App.newDocument(PART)
     b = pb.body(PART)
     bd = C.Build(pb, b)
-    face = Part.Face(C.fillet_wire_xy(pts, [0] * len(pts)))
-    bd.revolve("housing blank", "HousingProfile", face, SEAM, "Housing half section (r, z_F): bands r 103 to 110, ring blanks, mid-band thickening r 97.")
+    face = Part.Face(C.fillet_wire_xy(pts, rad))
+    bd.revolve("housing blank", "HousingProfile", face, SEAM, "Housing half section (r, z_F): bands r 103 to 110, ring blanks, mid-band thickening r 97; 1 x 45 bed OD chamfer, r 1 top OD, 0.5 x 45 bottom bore.")
     bd.boolean("output ring teeth", [cut_out])
     bd.boolean("input ring teeth", [cut_in])
     th = [HS["theta0"] + 360.0 / HS["n"] * k for k in range(HS["n"])]
@@ -98,13 +106,18 @@ def main():
     C.finish(pb, PART, bd)
     C.write_log(PART)
     B.write_record(PART, {
-        "ids": [PART], "module": "build_parts/pd_te_psru_housing.py", "make": "print", "material": "CF-PC", "rotates": True, "print_round": True,
+        "ids": [PART], "module": "build_parts/pd_te_psru_housing.py", "make": "print", "material": C.material(PART), "rotates": True, "print_round": True,
         "features": bd.feats,
         "teeth": [{"name": "ring_out", "z": 100, "band": list(RING_OUT_Z), "source": "parts_cache/topend/te_ring_out.FCStd teethTool"},
                   {"name": "ring_in", "z": 100, "band": list(RING_IN_Z), "source": "parts_cache/topend/te_ring_in.FCStd teethTool"}],
         "record": {"pass": "production 12.6.6a", "replaces": ["te_ring_spacer_lower", "te_ring_out", "te_ring_spacer_mid", "te_ring_in"],
                    "profile_rz": [list(p) for p in pts], "seam_deg": SEAM, "gear_rule": gr,
-                   "threads_c0": {"rmin": C.THR["rmin"], "rmaj": C.THR["rmaj"], "pitch": C.THR["pitch"], "rows": {"anti_rotation": [HS["n"], HS["z"], th[0], [98.0, OD_R]]}},
+                   "threads_c0": {"rmin": C.THR["rmin"], "rmaj": C.THR["rmaj"], "pitch": C.THR["pitch"], "rows": {"anti_rotation": [HS["n"], HS["z"], th[0], [THICK[0], OD_R]]},
+                                  "through": "r 97 bore to r 110 OD (human ruling 12.6.6a)"},
+                   "screw": {"name": HS_SCREW[0], "bear_r": HS_SCREW[2], "tip_r": HS_SCREW[2] - HS_SCREW[1], "bore_r": THICK[0],
+                             "tip_outside_bore": round(HS_SCREW[2] - HS_SCREW[1] - THICK[0], 3)},
+                   "edges": {"od_bed_chamfer": EDGE[0], "od_top_r": EDGE[1], "bore_bottom_chamfer": EDGE[2],
+                             "note": "top bore edge is the input-ring tooth tips (gear geometry, not broken)"},
                    "install": {"output_stage": "enters the open bottom end: housing lowered over the output carrier sub-assembly, planet reach r 101.16 vs band r 103",
                                "input_stage": "enters the open top end: planets screw into ring_in, retainers r 91 pass the tips r 97.5"},
                    "print_orientation": "bottom face (z_F -116.5) on the bed"}})

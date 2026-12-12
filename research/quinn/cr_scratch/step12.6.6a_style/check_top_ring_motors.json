@@ -1,0 +1,132 @@
+{
+ "g_min": 10.0,
+ "ok": true,
+ "rows": [
+  {
+   "bridge": "top_ring_bridge_90",
+   "envelope": "te_motor_envelope_n23_90",
+   "min_dist": 10.0,
+   "dz": 90.0,
+   "ok": true
+  },
+  {
+   "bridge": "top_ring_bridge_210",
+   "envelope": "te_motor_envelope_n23_210",
+   "min_dist": 10.0,
+   "dz": 90.0,
+   "ok": true
+  },
+  {
+   "bridge": "top_ring_bridge_330",
+   "envelope": "te_motor_envelope_n23_330",
+   "min_dist": 10.0,
+   "dz": 90.0,
+   "ok": true
+  },
+  {
+   "bridge": "top_ring_bridge_90",
+   "envelope": "te_motor_envelope_n17_90",
+   "min_dist": 17.0,
+   "dz": 5.0,
+   "ok": true
+  },
+  {
+   "bridge": "top_ring_bridge_210",
+   "envelope": "te_motor_envelope_n17_210",
+   "min_dist": 17.0,
+   "dz": 5.0,
+   "ok": true
+  },
+  {
+   "bridge": "top_ring_bridge_330",
+   "envelope": "te_motor_envelope_n17_330",
+   "min_dist": 17.0,
+   "dz": 5.0,
+   "ok": true
+  },
+  {
+   "bridge": "top_ring_bridge_90",
+   "envelope": "te_motor_envelope_n23_210",
+   "min_dist": 358.041,
+   "dz": 90.0,
+   "ok": true
+  },
+  {
+   "bridge": "top_ring_bridge_90",
+   "envelope": "te_motor_envelope_n23_330",
+   "min_dist": 358.041,
+   "dz": 90.0,
+   "ok": true
+  },
+  {
+   "bridge": "top_ring_bridge_210",
+   "envelope": "te_motor_envelope_n23_90",
+   "min_dist": 358.041,
+   "dz": 90.0,
+   "ok": true
+  },
+  {
+   "bridge": "top_ring_bridge_210",
+   "envelope": "te_motor_envelope_n23_330",
+   "min_dist": 358.041,
+   "dz": 90.0,
+   "ok": true
+  },
+  {
+   "bridge": "top_ring_bridge_330",
+   "envelope": "te_motor_envelope_n23_90",
+   "min_dist": 358.041,
+   "dz": 90.0,
+   "ok": true
+  },
+  {
+   "bridge": "top_ring_bridge_330",
+   "envelope": "te_motor_envelope_n23_210",
+   "min_dist": 358.041,
+   "dz": 90.0,
+   "ok": true
+  },
+  {
+   "bridge": "top_ring_bridge_90",
+   "envelope": "te_motor_envelope_n17_210",
+   "min_dist": 362.935,
+   "dz": 25.0,
+   "ok": true
+  },
+  {
+   "bridge": "top_ring_bridge_90",
+   "envelope": "te_motor_envelope_n17_330",
+   "min_dist": 362.935,
+   "dz": 25.0,
+   "ok": true
+  },
+  {
+   "bridge": "top_ring_bridge_210",
+   "envelope": "te_motor_envelope_n17_90",
+   "min_dist": 362.935,
+   "dz": 25.0,
+   "ok": true
+  },
+  {
+   "bridge": "top_ring_bridge_210",
+   "envelope": "te_motor_envelope_n17_330",
+   "min_dist": 362.935,
+   "dz": 25.0,
+   "ok": true
+  },
+  {
+   "bridge": "top_ring_bridge_330",
+   "envelope": "te_motor_envelope_n17_90",
+   "min_dist": 362.935,
+   "dz": 25.0,
+   "ok": true
+  },
+  {
+   "bridge": "top_ring_bridge_330",
+   "envelope": "te_motor_envelope_n17_210",
+   "min_dist": 362.935,
+   "dz": 25.0,
+   "ok": true
+  }
+ ]
+}

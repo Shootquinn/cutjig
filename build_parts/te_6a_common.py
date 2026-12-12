@@ -25,6 +25,13 @@ pd, common = B.pd, B.common
 B.DENSITY.setdefault("PLA", 1.24)      # PARAMS-PENDING te_mass.density PLA (catalogue, ASSUMED)
 B.DENSITY.setdefault("CF-PC", 1.20)    # PARAMS-PENDING te_mass.density CF_PC 1.2 (already in params te_mass.density)
 
+def material(part):
+    """Print material from params te_mass.print_material (12.6.6a ruling A): CF-PC when listed, else the default (PLA)."""
+    pm = common.get(B.params(), "te_mass.print_material")
+    pm = pm.get("value", pm) if isinstance(pm, dict) and "value" in pm else pm
+    return "CF-PC" if part in pm.get("CF-PC", []) else pm["default"]
+
+
 THR = dict(rmin=2.46662, rmaj=3.05968, pitch=1.0, crest=0.125)   # PARAMS-PENDING te_c0.* (MEASURED, CD Bearing Outer Race.step)
 LOG = []
 T0 = time.time()
@@ -192,6 +199,16 @@ class Build:
         ref = add if self.ref is None else self.ref.fuse(add).removeSplitter()
         return self._land(f, label, B.solid(ref)), add
 
+    def pocket(self, label, sk_label, plane, offset, face_xy, length, note):
+        """PartDesign Pocket (cuts against the sketch normal); the reference loses the same prism."""
+        sk = self.sketch_face(sk_label, plane, offset, face_xy, note)
+        f = self.pb.pocket(self.b, sk, length, label.replace(" ", "_"))
+        gp = sk.getGlobalPlacement()
+        fa = face_xy.copy()
+        fa.Placement = gp.multiply(fa.Placement)
+        cut = fa.extrude(gp.Rotation.multVec(V(0, 0, -1)) * length)
+        return self._land(f, label, B.solid(self.ref.cut(cut).removeSplitter())), cut
+
     def polar(self, label, feature, add_shape, count):
         f = self.pb.polar(self.b, feature, count, label.replace(" ", "_"))
         adds = []
@@ -232,7 +249,7 @@ class Build:
             self.pb.doc.recompute()
         raise RuntimeError(f"{label}: no tool form passes the removed-volume check")
 
-    def fillet(self, label, r, pred, sectors=1):
+    def fillet(self, label, r, pred, sectors=1, phase=0.0):
         """Fillet groups by azimuth sector; edges re-picked on the current tip before each group. Returns the number of groups that landed."""
         landed = 0
         for gi in range(sectors):
@@ -242,7 +259,7 @@ class Build:
                 out = []
                 for i, e in enumerate(sh.Edges):
                     c = e.BoundBox.Center
-                    a = math.degrees(math.atan2(c.y, c.x)) % 360
+                    a = (math.degrees(math.atan2(c.y, c.x)) - phase) % 360
                     if (sectors == 1 or a0 <= a < a1) and pred(e):
                         out.append((i, e))
                 return out
@@ -250,8 +267,9 @@ class Build:
             mine = pick(tip.Shape)
             theirs = pick(self.ref)
             lb = label if sectors == 1 else f"{label} {gi}"
-            if not mine or len(mine) != len(theirs):
-                stage("fillet_" + lb.replace(" ", "_"), False, why=f"edges body {len(mine)} ref {len(theirs)}")
+            lm, lt = sum(e.Length for _, e in mine), sum(e.Length for _, e in theirs)
+            if not mine or abs(lm - lt) > 1e-6 * max(lm, lt, 1.0):     # same edge set by total length (seams split edges differently)
+                stage("fillet_" + lb.replace(" ", "_"), False, why=f"edges body {len(mine)} ({lm:.3f}) ref {len(theirs)} ({lt:.3f})")
                 continue
             t = time.time()
             try:
@@ -322,6 +340,17 @@ def has_feats(part, iid, feats):
         App.closeDocument(doc.Name)
 
 
+def has_label(part, iid, prefix):
+    """True when the Body iid of parts_cache/topend/<part>.FCStd has a PartDesign feature whose label starts with prefix."""
+    import FreeCAD as App
+    doc = App.openDocument(str(pd.PART_DIR / f"{part}.FCStd"))
+    try:
+        b = [o for o in doc.Objects if o.TypeId == "PartDesign::Body" and o.Label == iid][0]
+        return any(o.Label.startswith(prefix) for o in b.Group if o.isDerivedFrom("PartDesign::Feature"))
+    finally:
+        App.closeDocument(doc.Name)
+
+
 def additive_pass(part, iid, ops, keep_region, tag="6a"):
     """Open parts_cache/topend/<part>.FCStd, put ops(bd) features on the tip of Body iid (bd = Build with ref = the pre-edit Body).
     Clipped check: inside keep_region (an OCCT solid covering everything that must not change: teeth, race groove, existing bores) the Body equals the
@@ -368,7 +397,7 @@ def additive_pass(part, iid, ops, keep_region, tag="6a"):
     return pre, post, bd.feats
 
 
-def merge_record(part, iid, material, features, record_update, extra=None):
+def merge_record(part, iid, material, features, record_update, extra=None, key="pass_12_6_6a", record_extra=None):
     """Rewrite parts_cache/topend/<part>.json keeping its existing fields: volume, mass, bbox, instances from the saved FCStd; features; material;
     record updated with record_update under key 'pass_12_6_6a'."""
     import FreeCAD as App
@@ -387,7 +416,8 @@ def merge_record(part, iid, material, features, record_update, extra=None):
     rec.update({"material": material, "features": features, "volume_mm3": round(sh.Volume, 3), "mass_kg": round(sh.Volume * rho * 1e-6, 4),
                 "density_g_cm3": rho, "bbox": box,
                 "instances": [{"id": iid, "valid": bool(sh.isValid()), "solids": len(sh.Solids), "volume_mm3": round(sh.Volume, 3), "bbox": box}]})
-    rec.setdefault("record", {})["pass_12_6_6a"] = record_update
+    rec.setdefault("record", {})[key] = record_update
+    rec["record"].update(record_extra or {})
     for k, v in (extra or {}).items():
         rec[k] = v
     out.write_text(json.dumps(rec, indent=1), encoding="utf-8")

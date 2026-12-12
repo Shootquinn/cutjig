@@ -19,11 +19,13 @@
   "spigot gusset",
   "spigot gusset pattern",
   "nut pocket recut",
-  "spigot screw threads"
+  "spigot screw threads",
+  "post root fillet",
+  "post top break"
  ],
- "mass_kg": 0.4977,
+ "mass_kg": 0.498,
  "mass_basis": "volume x te_mass.density PETG 1.27 g/cm3 (ASSUMED)",
- "volume_mm3": 401396.272,
+ "volume_mm3": 401581.19,
  "bbox": [
   -99.58,
   -99.58,
@@ -129,7 +131,7 @@
     89.0
    ]
   },
-  "print_orientation": "flat, underside z_F -114.30 on the bed, posts up",
+  "print_orientation": "spigot foot (z_F -133) on the bed, posts up; support under the full disc underside, r 6.5 to 56 and r 66.6 to 92, with support interface layers on the PTFE washer seat (rim underside r 83.5 to 92) and the barrel-top seat (r 66.675 to 69.85)",
   "pin_hole_lead_in": {
    "chamfer": 0.5,
    "z": -102.3,
@@ -192,6 +194,16 @@
    "volume_pre_mm3": 271823.395,
    "volume_post_mm3": 401396.272,
    "print_orientation": "spigot foot (z_F -133) on the bed, posts up; support under the disc ring r 66.6 to 92 (seat faces for the barrel top and the PTFE washer stay flat)"
+  },
+  "pass_12_6_6a_style": {
+   "so2": "Designer Wave 2 SO-2: post root fillet, post top r 1",
+   "post_fillets": [
+    3.0,
+    1.0
+   ],
+   "post_root_r_landed": 2.5,
+   "volume_pre_mm3": 401396.272,
+   "volume_post_mm3": 401581.19
   }
  },
  "instances": [
@@ -199,7 +211,7 @@
    "id": "te_spider_out",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 401396.272,
+   "volume_mm3": 401581.19,
    "bbox": [
     -99.58,
     -99.58,

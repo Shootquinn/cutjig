@@ -1,7 +1,7 @@
 {
  "module": "build_parts/pd_top_ring.py",
  "make": "printed PLA (Quinn ruling 22, 2026-12-11)",
- "material": "printed",
+ "material": "PLA",
  "print_placement": {
   "top_ring_bridge_90": {
    "spin_deg": 135.0,
@@ -33,7 +33,7 @@
   "keep-out: te_motor_envelope n23 plan |u| 28.6, radial to 347.83, plus g_min 10; bulge band 45 wide outboard of it; plan rounds r 25 concave, r 4 convex",
   "outer skirt 6 x 30 under the outer outline to lobe azimuth +-25.84 (stops 0.6 short of the tower-piece end face); 7 triangular gussets 5 thick",
   "lap tabs at lobe azimuth +-30 rest on the tower-piece ends: 2 x D6.6 at r 303 / 330 per end (M6 x 30 into the tower-piece captive nuts)",
-  "fillets: r 5 on the plate / skirt / gusset junctions, r 1 edge breaks on the other sharp edges",
+  "fillets: r 5 plate / skirt junctions in one feature before the gussets (FilletJoinA), r 5 per gusset (FilletJoinB, gusset nose 10), 0.6 x 45 bed-face outline chamfer, r 1 breaks per face loop on the free edges; lap-hole mouths sharp",
   "print: PLA, plate top face on the bed, skirt up; spin and extents per instance in print_placement"
  ],
  "build_info": {
@@ -124,8 +124,38 @@
     ]
    ],
    "fillets": {
-    "join_filleted": 26,
-    "break_filleted": 0
+    "joinA_edges": 9,
+    "joinA_log": [],
+    "joinB_edges": 35,
+    "joinB_log": [
+     "gusset2: 7 edges left sharp",
+     "gusset4: 7 edges left sharp"
+    ],
+    "chamfer_edges": 22,
+    "chamfer_log": [],
+    "break_edges": 36,
+    "break_log": [
+     "loop1: 17 edges left sharp",
+     "loop8: 3 edges left sharp",
+     "loop9: 3 edges left sharp",
+     "loop11: 3 edges left sharp",
+     "loop12: 3 edges left sharp",
+     "loop14: 3 edges left sharp",
+     "loop15: 2 edges left sharp",
+     "loop16: 2 edges left sharp",
+     "loop18: 2 edges left sharp",
+     "loop22: 2 edges left sharp",
+     "loop23: 2 edges left sharp",
+     "loop25: 2 edges left sharp",
+     "loop26: 1 edges left sharp",
+     "loop27: 1 edges left sharp",
+     "loop28: 1 edges left sharp"
+    ],
+    "sharp": {
+     "concave_sharp": 51,
+     "convex_sharp": 39,
+     "convex_skipped_by_rule": 21
+    }
    }
   },
   "top_ring_bridge_210": {
@@ -215,8 +245,38 @@
     ]
    ],
    "fillets": {
-    "join_filleted": 26,
-    "break_filleted": 0
+    "joinA_edges": 9,
+    "joinA_log": [],
+    "joinB_edges": 35,
+    "joinB_log": [
+     "gusset2: 7 edges left sharp",
+     "gusset4: 7 edges left sharp"
+    ],
+    "chamfer_edges": 22,
+    "chamfer_log": [],
+    "break_edges": 36,
+    "break_log": [
+     "loop1: 17 edges left sharp",
+     "loop8: 3 edges left sharp",
+     "loop9: 3 edges left sharp",
+     "loop11: 3 edges left sharp",
+     "loop12: 3 edges left sharp",
+     "loop14: 3 edges left sharp",
+     "loop15: 2 edges left sharp",
+     "loop16: 2 edges left sharp",
+     "loop18: 2 edges left sharp",
+     "loop22: 2 edges left sharp",
+     "loop23: 2 edges left sharp",
+     "loop25: 2 edges left sharp",
+     "loop26: 1 edges left sharp",
+     "loop27: 1 edges left sharp",
+     "loop28: 1 edges left sharp"
+    ],
+    "sharp": {
+     "concave_sharp": 51,
+     "convex_sharp": 39,
+     "convex_skipped_by_rule": 21
+    }
    }
   },
   "top_ring_bridge_330": {
@@ -306,8 +366,38 @@
     ]
    ],
    "fillets": {
-    "join_filleted": 26,
-    "break_filleted": 0
+    "joinA_edges": 9,
+    "joinA_log": [],
+    "joinB_edges": 35,
+    "joinB_log": [
+     "gusset2: 7 edges left sharp",
+     "gusset4: 7 edges left sharp"
+    ],
+    "chamfer_edges": 22,
+    "chamfer_log": [],
+    "break_edges": 36,
+    "break_log": [
+     "loop1: 17 edges left sharp",
+     "loop8: 3 edges left sharp",
+     "loop9: 3 edges left sharp",
+     "loop11: 3 edges left sharp",
+     "loop12: 3 edges left sharp",
+     "loop14: 3 edges left sharp",
+     "loop15: 2 edges left sharp",
+     "loop16: 2 edges left sharp",
+     "loop18: 2 edges left sharp",
+     "loop22: 2 edges left sharp",
+     "loop23: 2 edges left sharp",
+     "loop25: 2 edges left sharp",
+     "loop26: 1 edges left sharp",
+     "loop27: 1 edges left sharp",
+     "loop28: 1 edges left sharp"
+    ],
+    "sharp": {
+     "concave_sharp": 51,
+     "convex_sharp": 39,
+     "convex_skipped_by_rule": 21
+    }
    }
   }
  },
@@ -318,7 +408,7 @@
    "id": "top_ring_bridge_90",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 387529.973,
+   "volume_mm3": 391400.308,
    "bbox": [
     -191.948,
     245.669,
@@ -332,7 +422,7 @@
    "id": "top_ring_bridge_210",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 387529.973,
+   "volume_mm3": 391400.308,
    "bbox": [
     -370.53,
     -312.019,
@@ -346,7 +436,7 @@
    "id": "top_ring_bridge_330",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 387529.973,
+   "volume_mm3": 391400.308,
    "bbox": [
     131.792,
     -312.019,

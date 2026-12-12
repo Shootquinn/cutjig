@@ -1,0 +1,76 @@
+{
+ "washers": {
+  "te_ptfe_washer_aft": 4994.74,
+  "te_ptfe_washer_bottom": 11956.902,
+  "te_ptfe_washer_sun_upper": 745.932
+ },
+ "ok": true,
+ "pairs": [
+  {
+   "washer": "te_ptfe_washer_bottom",
+   "neighbour": "te_backcap",
+   "overlap_mm3": 0.0,
+   "gap": 0.0
+  },
+  {
+   "washer": "te_ptfe_washer_bottom",
+   "neighbour": "te_spider_out",
+   "overlap_mm3": 0.0,
+   "gap": 0.2
+  },
+  {
+   "washer": "te_ptfe_washer_aft",
+   "neighbour": "te_spider_in",
+   "overlap_mm3": 0.0,
+   "gap": 0.0
+  },
+  {
+   "washer": "te_ptfe_washer_sun_upper",
+   "neighbour": "te_spider_in",
+   "overlap_mm3": 0.0,
+   "gap": 0.0
+  },
+  {
+   "washer": "te_ptfe_washer_aft",
+   "neighbour": "te_drill_flange",
+   "overlap_mm3": 0.0,
+   "gap": 0.2
+  },
+  {
+   "washer": "te_ptfe_washer_sun_upper",
+   "neighbour": "te_drill_flange",
+   "overlap_mm3": 0.0,
+   "gap": 14.2
+  },
+  {
+   "washer": "te_ptfe_washer_bottom",
+   "neighbour": "te_psru_housing",
+   "overlap_mm3": 0.0,
+   "gap": 11.0
+  },
+  {
+   "washer": "te_ptfe_washer_aft",
+   "neighbour": "te_sun_shaft",
+   "overlap_mm3": 0.0,
+   "gap": 5.5
+  },
+  {
+   "washer": "te_ptfe_washer_sun_upper",
+   "neighbour": "te_sun_shaft",
+   "overlap_mm3": 0.0,
+   "gap": 0.0
+  },
+  {
+   "washer": "te_ptfe_washer_aft",
+   "neighbour": "te_sun_bushing_upper",
+   "overlap_mm3": 0.0,
+   "gap": 5.0
+  },
+  {
+   "washer": "te_ptfe_washer_sun_upper",
+   "neighbour": "te_sun_bushing_upper",
+   "overlap_mm3": 0.0,
+   "gap": 0.0
+  }
+ ]
+}

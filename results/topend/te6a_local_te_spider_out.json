@@ -6,14 +6,18 @@
  ],
  "pairs": [
   {
-   "neighbour": "te_psru_housing",
-   "missing": true
-  },
-  {
    "neighbour": "te_backcap",
    "id": "te_backcap",
    "overlap": 0.0,
    "gap": 2.2,
+   "fit": false,
+   "ok": true
+  },
+  {
+   "neighbour": "te_psru_housing",
+   "id": "te_psru_housing",
+   "overlap": 0.0,
+   "gap": 9.06,
    "fit": false,
    "ok": true
   },

@@ -1,0 +1,150 @@
+{
+ "heads": 12,
+ "ok": true,
+ "pairs": [
+  {
+   "head": "te_head_flange_00",
+   "neighbour": "te_drill_flange",
+   "overlap_mm3": 0.0,
+   "gap": 0.0
+  },
+  {
+   "head": "te_head_flange_00",
+   "neighbour": "te_backcap",
+   "overlap_mm3": 0.0,
+   "gap": 7.5
+  },
+  {
+   "head": "te_head_flange_01",
+   "neighbour": "te_drill_flange",
+   "overlap_mm3": 0.0,
+   "gap": 0.0
+  },
+  {
+   "head": "te_head_flange_01",
+   "neighbour": "te_backcap",
+   "overlap_mm3": 0.0,
+   "gap": 7.5
+  },
+  {
+   "head": "te_head_flange_02",
+   "neighbour": "te_drill_flange",
+   "overlap_mm3": 0.0,
+   "gap": 0.0
+  },
+  {
+   "head": "te_head_flange_02",
+   "neighbour": "te_backcap",
+   "overlap_mm3": 0.0,
+   "gap": 7.5
+  },
+  {
+   "head": "te_head_flange_03",
+   "neighbour": "te_drill_flange",
+   "overlap_mm3": 0.0,
+   "gap": 0.0
+  },
+  {
+   "head": "te_head_flange_03",
+   "neighbour": "te_backcap",
+   "overlap_mm3": 0.0,
+   "gap": 7.5
+  },
+  {
+   "head": "te_head_flange_04",
+   "neighbour": "te_drill_flange",
+   "overlap_mm3": 0.0,
+   "gap": 0.0
+  },
+  {
+   "head": "te_head_flange_04",
+   "neighbour": "te_backcap",
+   "overlap_mm3": 0.0,
+   "gap": 7.5
+  },
+  {
+   "head": "te_head_flange_05",
+   "neighbour": "te_drill_flange",
+   "overlap_mm3": 0.0,
+   "gap": 0.0
+  },
+  {
+   "head": "te_head_flange_05",
+   "neighbour": "te_backcap",
+   "overlap_mm3": 0.0,
+   "gap": 7.5
+  },
+  {
+   "head": "te_head_flange_06",
+   "neighbour": "te_drill_flange",
+   "overlap_mm3": 0.0,
+   "gap": 0.0
+  },
+  {
+   "head": "te_head_flange_06",
+   "neighbour": "te_backcap",
+   "overlap_mm3": 0.0,
+   "gap": 7.5
+  },
+  {
+   "head": "te_head_flange_07",
+   "neighbour": "te_drill_flange",
+   "overlap_mm3": 0.0,
+   "gap": 0.0
+  },
+  {
+   "head": "te_head_flange_07",
+   "neighbour": "te_backcap",
+   "overlap_mm3": 0.0,
+   "gap": 7.5
+  },
+  {
+   "head": "te_head_flange_08",
+   "neighbour": "te_drill_flange",
+   "overlap_mm3": 0.0,
+   "gap": 0.0
+  },
+  {
+   "head": "te_head_flange_08",
+   "neighbour": "te_backcap",
+   "overlap_mm3": 0.0,
+   "gap": 7.5
+  },
+  {
+   "head": "te_head_flange_09",
+   "neighbour": "te_drill_flange",
+   "overlap_mm3": 0.0,
+   "gap": 0.0
+  },
+  {
+   "head": "te_head_flange_09",
+   "neighbour": "te_backcap",
+   "overlap_mm3": 0.0,
+   "gap": 7.5
+  },
+  {
+   "head": "te_head_flange_10",
+   "neighbour": "te_drill_flange",
+   "overlap_mm3": 0.0,
+   "gap": 0.0
+  },
+  {
+   "head": "te_head_flange_10",
+   "neighbour": "te_backcap",
+   "overlap_mm3": 0.0,
+   "gap": 7.5
+  },
+  {
+   "head": "te_head_flange_11",
+   "neighbour": "te_drill_flange",
+   "overlap_mm3": 0.0,
+   "gap": 0.0
+  },
+  {
+   "head": "te_head_flange_11",
+   "neighbour": "te_backcap",
+   "overlap_mm3": 0.0,
+   "gap": 7.5
+  }
+ ]
+}

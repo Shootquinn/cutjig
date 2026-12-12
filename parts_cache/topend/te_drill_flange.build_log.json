@@ -1,44 +1,94 @@
 [
  {
-  "stage": "bolt_hole_fill",
+  "stage": "lid_plug_pocket",
   "ok": true,
-  "t": 57.5,
-  "vol": 1141244.3,
-  "ref": 1141244.3
+  "t": 103.1,
+  "vol": 1179340.0,
+  "ref": 1179340.0
  },
  {
-  "stage": "lid_plug",
+  "stage": "fillet_pocket_floor_fillet_0",
   "ok": true,
-  "t": 127.8,
-  "vol": 1585186.7,
-  "ref": 1585186.7
+  "t": 109.4,
+  "r": 3.0,
+  "n": 45,
+  "s": 6.1
  },
  {
-  "stage": "skirt_extension",
+  "stage": "fillet_pocket_floor_fillet_1",
   "ok": true,
-  "t": 137.5,
-  "vol": 1727608.9,
-  "ref": 1727608.9
+  "t": 116.0,
+  "r": 3.0,
+  "n": 45,
+  "s": 6.4
  },
  {
-  "stage": "flange_joint_holes_tool_form",
+  "stage": "fillet_pocket_floor_fillet_2",
   "ok": true,
-  "t": 143.1,
+  "t": 122.9,
+  "r": 3.0,
+  "n": 45,
+  "s": 6.7
+ },
+ {
+  "stage": "fillet_pocket_floor_fillet_3",
+  "ok": true,
+  "t": 130.5,
+  "r": 3.0,
+  "n": 50,
+  "s": 7.4
+ },
+ {
+  "stage": "fillet_pocket_mouth_break_0",
+  "ok": true,
+  "t": 138.8,
+  "r": 1.0,
+  "n": 45,
+  "s": 8.2
+ },
+ {
+  "stage": "fillet_pocket_mouth_break_1",
+  "ok": true,
+  "t": 147.9,
+  "r": 1.0,
+  "n": 45,
+  "s": 8.9
+ },
+ {
+  "stage": "fillet_pocket_mouth_break_2",
+  "ok": true,
+  "t": 157.3,
+  "r": 1.0,
+  "n": 45,
+  "s": 9.2
+ },
+ {
+  "stage": "fillet_pocket_mouth_break_3",
+  "ok": true,
+  "t": 167.4,
+  "r": 1.0,
+  "n": 50,
+  "s": 9.8
+ },
+ {
+  "stage": "skirt_scallops_tool_form",
+  "ok": true,
+  "t": 179.8,
   "form": "compound",
-  "removed": 4187.23,
-  "expect": 4289.5
+  "removed": 66573.94,
+  "expect": 66581.4
  },
  {
-  "stage": "flange_joint_holes",
+  "stage": "skirt_scallops",
   "ok": true,
-  "t": 143.9,
-  "vol": 1723421.7,
-  "ref": 1723421.7
+  "t": 181.7,
+  "vol": 1117665.3,
+  "ref": 1117665.3
  },
  {
   "stage": "te_drill_flange_clipped_check",
   "ok": true,
-  "t": 456.4,
+  "t": 643.7,
   "keep_xor": 0.0,
   "ref_xor": 0.0,
   "keep_vol": 460107.3

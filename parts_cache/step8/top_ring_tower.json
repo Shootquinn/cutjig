@@ -1,7 +1,7 @@
 {
  "module": "build_parts/pd_top_ring.py",
  "make": "printed PLA (Quinn ruling 22, 2026-12-11)",
- "material": "printed",
+ "material": "PLA",
  "print_placement": {
   "top_ring_tower_a": {
    "spin_deg": 165.0,
@@ -34,7 +34,7 @@
   "outer skirt 6 x 30 under the arcs; 10 triangular gussets 5 thick (2 on the cup side walls, 2 on the cup outer wall, 4 radial on the skirt)",
   "hold-down: 2 x D9.0 at s 326, t +-15 on the existing M8 tie-down rods (tower.rod); rods lengthen to 330 (M8 4.8), nut + ISO 7093 M8 washer on the plate top; the stop-face nut stays as the tower lock nut",
   "lap ends at tower azimuth +-30: 2 x D6.6 at r 303 / 330 per end, captive M6 nut hex pockets AF 10.2 x 5.5 in the underside; bridge pieces stack on top (M6 x 30 ISO 4762 + washer)",
-  "fillets: r 5 on the plate / cup / skirt / gusset junctions, r 1 edge breaks on the other sharp edges",
+  "fillets: r 5 plate / cup / skirt junctions in one feature before the gussets (FilletJoinA), r 5 per gusset (FilletJoinB, gusset nose 10), 0.6 x 45 bed-face outline chamfer, r 1 breaks per face loop on the free edges; cup interior, hole and nut-pocket mouths sharp",
   "print: PLA, plate top face on the bed, cup and skirt up; spin and extents per instance in print_placement"
  ],
  "build_info": {
@@ -104,8 +104,50 @@
     ]
    ],
    "fillets": {
-    "join_filleted": 49,
-    "break_filleted": 30
+    "joinA_edges": 10,
+    "joinA_log": [
+     "all junctions: refused as one feature, split into local groups",
+     "group3: 8 edges left sharp",
+     "group5: 4 edges left sharp"
+    ],
+    "joinB_edges": 54,
+    "joinB_log": [
+     "gusset3: fillet 5 on 6 of 7 edges",
+     "gusset4: fillet 5 on 6 of 7 edges",
+     "gusset6: retried at r 3",
+     "gusset7: retried at r 3"
+    ],
+    "chamfer_edges": 17,
+    "chamfer_log": [],
+    "break_edges": 52,
+    "break_log": [
+     "loop4: 6 edges left sharp",
+     "loop15: 4 edges left sharp",
+     "loop16: 3 edges left sharp",
+     "loop17: 3 edges left sharp",
+     "loop18: 3 edges left sharp",
+     "loop19: 3 edges left sharp",
+     "loop20: 3 edges left sharp",
+     "loop21: 3 edges left sharp",
+     "loop22: 3 edges left sharp",
+     "loop23: 2 edges left sharp",
+     "loop24: 2 edges left sharp",
+     "loop25: 2 edges left sharp",
+     "loop26: 2 edges left sharp",
+     "loop27: 2 edges left sharp",
+     "loop28: 2 edges left sharp",
+     "loop29: 2 edges left sharp",
+     "loop31: 1 edges left sharp",
+     "loop32: 1 edges left sharp",
+     "loop33: 1 edges left sharp",
+     "loop34: 1 edges left sharp",
+     "loop35: 1 edges left sharp"
+    ],
+    "sharp": {
+     "concave_sharp": 63,
+     "convex_sharp": 50,
+     "convex_skipped_by_rule": 33
+    }
    }
   },
   "top_ring_tower_b": {
@@ -174,8 +216,50 @@
     ]
    ],
    "fillets": {
-    "join_filleted": 49,
-    "break_filleted": 30
+    "joinA_edges": 10,
+    "joinA_log": [
+     "all junctions: refused as one feature, split into local groups",
+     "group3: 8 edges left sharp",
+     "group5: 4 edges left sharp"
+    ],
+    "joinB_edges": 54,
+    "joinB_log": [
+     "gusset3: fillet 5 on 6 of 7 edges",
+     "gusset4: fillet 5 on 6 of 7 edges",
+     "gusset6: retried at r 3",
+     "gusset7: retried at r 3"
+    ],
+    "chamfer_edges": 17,
+    "chamfer_log": [],
+    "break_edges": 52,
+    "break_log": [
+     "loop4: 6 edges left sharp",
+     "loop15: 4 edges left sharp",
+     "loop16: 3 edges left sharp",
+     "loop17: 3 edges left sharp",
+     "loop18: 3 edges left sharp",
+     "loop19: 3 edges left sharp",
+     "loop20: 3 edges left sharp",
+     "loop21: 3 edges left sharp",
+     "loop22: 3 edges left sharp",
+     "loop23: 2 edges left sharp",
+     "loop24: 2 edges left sharp",
+     "loop25: 2 edges left sharp",
+     "loop26: 2 edges left sharp",
+     "loop27: 2 edges left sharp",
+     "loop28: 2 edges left sharp",
+     "loop29: 2 edges left sharp",
+     "loop31: 1 edges left sharp",
+     "loop32: 1 edges left sharp",
+     "loop33: 1 edges left sharp",
+     "loop34: 1 edges left sharp",
+     "loop35: 1 edges left sharp"
+    ],
+    "sharp": {
+     "concave_sharp": 63,
+     "convex_sharp": 50,
+     "convex_skipped_by_rule": 33
+    }
    }
   },
   "top_ring_tower_c": {
@@ -244,8 +328,50 @@
     ]
    ],
    "fillets": {
-    "join_filleted": 49,
-    "break_filleted": 30
+    "joinA_edges": 10,
+    "joinA_log": [
+     "all junctions: refused as one feature, split into local groups",
+     "group3: 8 edges left sharp",
+     "group5: 4 edges left sharp"
+    ],
+    "joinB_edges": 54,
+    "joinB_log": [
+     "gusset3: fillet 5 on 6 of 7 edges",
+     "gusset4: fillet 5 on 6 of 7 edges",
+     "gusset6: retried at r 3",
+     "gusset7: retried at r 3"
+    ],
+    "chamfer_edges": 17,
+    "chamfer_log": [],
+    "break_edges": 52,
+    "break_log": [
+     "loop4: 6 edges left sharp",
+     "loop15: 4 edges left sharp",
+     "loop16: 3 edges left sharp",
+     "loop17: 3 edges left sharp",
+     "loop18: 3 edges left sharp",
+     "loop19: 3 edges left sharp",
+     "loop20: 3 edges left sharp",
+     "loop21: 3 edges left sharp",
+     "loop22: 3 edges left sharp",
+     "loop23: 2 edges left sharp",
+     "loop24: 2 edges left sharp",
+     "loop25: 2 edges left sharp",
+     "loop26: 2 edges left sharp",
+     "loop27: 2 edges left sharp",
+     "loop28: 2 edges left sharp",
+     "loop29: 2 edges left sharp",
+     "loop31: 1 edges left sharp",
+     "loop32: 1 edges left sharp",
+     "loop33: 1 edges left sharp",
+     "loop34: 1 edges left sharp",
+     "loop35: 1 edges left sharp"
+    ],
+    "sharp": {
+     "concave_sharp": 63,
+     "convex_sharp": 50,
+     "convex_skipped_by_rule": 33
+    }
    }
   }
  },
@@ -256,7 +382,7 @@
    "id": "top_ring_tower_a",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 440270.069,
+   "volume_mm3": 444092.261,
    "bbox": [
     -350.626,
     -21.394,
@@ -270,7 +396,7 @@
    "id": "top_ring_tower_b",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 440270.069,
+   "volume_mm3": 444092.261,
    "bbox": [
     132.459,
     -21.394,
@@ -284,7 +410,7 @@
    "id": "top_ring_tower_c",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 440270.069,
+   "volume_mm3": 444092.261,
    "bbox": [
     -191.159,
     -382.0,
