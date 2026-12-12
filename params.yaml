@@ -1201,7 +1201,7 @@ te_backcap:
   spacer_lower_z: {value: [-116.5, -88.3], unit: "mm", source: "plate top to output ring bottom (BC; step12.6.3_key_proposals_backcap.md)", status: DECLARED}
   spacer_mid_z: {value: [-72.3, -56.2], unit: "mm", source: "output ring top to input ring bottom (BC; step12.6.3_key_proposals_backcap.md)", status: DECLARED}
   ptfe_aft_d: {value: [20.5, 60.0], unit: "mm", source: "aft PTFE washer ID (= te_rod.clear_bore_d), OD (BC; step12.6.3_key_proposals_backcap.md)", status: DECLARED}
-  ptfe_bottom_d: {value: [152.6, 168.0], unit: "mm", source: "bottom PTFE washer ID at the socket diameter so it sits over the socket wall only (FBD B5), OD = spider_out D168 (step12.6.3_key_proposals_backcap.md)", status: DECLARED}
+  ptfe_bottom_d: {value: [162.0, 184.0], unit: "mm", source: "floor PTFE washer ID 162, OD 184 (r 81 to 92) under the te_spider_out rim (step12.6.6a_engineer_layout.md C2; orchestrator ruling 2026-12-11; merge 10, was 152.6 / 168.0); te_ptfe_washer rebuild follows", status: DECLARED}
   bolt_hole_z_bottom: {value: -34.6, unit: "mm", source: "nut_z - nut_pocket[1] - 4.0: bolt hole run below the nut pocket for the M6 x 40 tip z_F -34.0 (step12.6.3_key_proposals_backcap.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
   nut_pocket_r_in: {value: 104.495557, unit: "mm", source: "pocket inner corner radius bolt_pcd / 2 - nut_pocket[0] / sqrt 3, corners radial (step12.6.3_key_proposals_backcap.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
   wall_min: {value: 1.2, unit: "mm", source: "printed wall floor for back-cap holes and pockets, same value as collet.min_wall (step12.6.3_key_proposals_backcap.md)", status: ASSUMED}
@@ -1358,7 +1358,7 @@ te_fast:
   m6_nut: {value: [10.0, 5.2], unit: "mm", source: "ISO 4032 M6 s, m", status: DECLARED}
   m5_nut: {value: [8.0, 4.7], unit: "mm", source: "ISO 4032 M5 s, m", status: DECLARED}
   m6_head: {value: [10.0, 6.0], unit: "mm", source: "ISO 4762 M6 head dk, k", status: DECLARED}
-  box_nut_count: {value: 24, unit: "", source: "M6 hex nuts in pockets: 12 box (pad option, no inner pair) + 12 flange", status: DECLARED}
+  box_nut_count: {value: 12, unit: "", source: "M6 hex nuts in pockets: 12 box (pad option, no inner pair); the 12 flange nuts went with the radial printed-M6 flange joint te_flange.joint (12.6.6a B2 option A; merge 10, was 24)", status: DECLARED}
   m4_head: {value: [7.0, 4.0], unit: "mm", source: "ISO 4762 M4 dk, k (step12.6.4_key_proposals_b2.md)", status: DECLARED}
   m5_csk_head_d: {value: 10.0, unit: "mm", source: "ISO 10642 M5 head at the flush face, 90 deg (step12.6.4_key_proposals_b2.md)", status: DECLARED}
   m3_head: {value: [5.5, 3.0], unit: "mm", source: "ISO 4762 M3 dk, k: NEMA 17 screws, head on the motor wall inner face (step12.6.4_key_proposals_b2.md, Designer completeness fixes 1 and 2)", status: DECLARED}

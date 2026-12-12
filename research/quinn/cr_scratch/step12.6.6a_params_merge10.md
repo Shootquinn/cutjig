@@ -114,3 +114,16 @@ Grep excluded research/, results/ and .git. Fixes were applied to data lists onl
 - `pytest tests/test_topend.py -m s2 -q`: 16 passed.
 - `-m s6a -k "6A1 or 6A2"`: 4 passed (TE-6A1, TE-6A2 and their controls).
 - tests/test_params_bom.py: 211 passed, 2 failed. Both are P22 banned-language hits on "finger" in tests/probes/probe_topend_clash.py lines 21 and 396 (Software Engineer's file, not this merge).
+
+## Follow-ups (Software Engineer code hits, step12.6.6a_se_tests.md)
+
+- te_fast.box_nut_count: 24 -> 12 (DECLARED). The 12 flange nuts went with the radial printed-M6 flange joint (te_flange.joint). No script or test reads the key; the generator's fastener table now counts nuts on its own (Software Engineer item 3).
+- te_backcap.ptfe_bottom_d is NOT changed (still [152.6, 168.0]); listed instead. The layout (step12.6.6a_engineer_layout.md line 72) gives [162.0, 184.0], r 81 to 92. Readers:
+  - build_parts/pd_te_ptfe_washer.py line 33: live builder, and te_ptfe_washer is not a 12.6.6a part, so its bottom washer geometry would change on rebuild.
+  - build_parts/te_geo_backcap.py lines 44 and 140: retired cup, plate and spacer path.
+  - release/topend/gen_topend_release.py lines 293 and 363: cut-list text.
+  Set the key when te_ptfe_washer is rebuilt in the same step, and re-export its STEP and record then.
+- Orphaned, not deleted: the generator no longer reads te_backcap.bolt_n, te_backcap.dowel_barrel_d, dowel_barrel_z, dowel_barrel_l, dowel_barrel_hole_depth, dowel_barrel_theta and te_fast.flange_bolt_l. Their remaining readers are retired builders (pd_te_backcap_cup/plate, pd_te_dowel_barrel) and te_geo_backcap.py.
+- release/topend/_dryrun/renders.md is left as it is until the style Engineer's re-render ends.
+- Tests (silent): `pytest tests/test_topend.py -m s2 -q` 16 passed; `tests/test_params_bom.py` 213 passed.
+- Ruled (orchestrator, 2026-12-11): te_backcap.ptfe_bottom_d set to [162.0, 184.0] (layout C2, DECLARED; was [152.6, 168.0]). The te_ptfe_washer FCStd, record and STEP stay stale until the style Engineer rebuilds it. `-m s2` 16 passed.
