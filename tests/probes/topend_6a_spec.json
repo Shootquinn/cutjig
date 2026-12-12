@@ -1,0 +1,298 @@
+{
+ "doc": "Step 12.6.6a declared inputs for tests/probes/probe_topend_6a.py and the -m s6a tests (Software Engineer, 2026-12-11). Numbers from the Engineer layout research/quinn/cr_scratch/step12.6.6a_engineer_layout.md (a00f888) and the gameplan 12.6.6a entry; they move to params keys when the params Engineer merges them (constants in builders until then). Frame z_F for top-end parts; Sean pairs are read in jig_with_topend.FCStd (start pose).",
+ "changed_parts": [
+  "te_psru_housing",
+  "te_backcap",
+  "te_drill_flange",
+  "te_spider_out"
+ ],
+ "merged": {
+  "te_psru_housing": [
+   "te_ring_spacer_lower",
+   "te_ring_out",
+   "te_ring_spacer_mid",
+   "te_ring_in",
+   "te_dowel_ring_pin"
+  ],
+  "te_backcap": [
+   "te_backcap_cup",
+   "te_backcap_plate",
+   "te_dowel_barrel"
+  ]
+ },
+ "cf_pc": [
+  "te_drill_flange",
+  "te_iris_bevel",
+  "te_psru_housing",
+  "te_pinion_drill",
+  "te_pinion_iris",
+  "te_planet_in",
+  "te_planet_out",
+  "te_sun_shaft",
+  "te_support_box"
+ ],
+ "default_print_material": "PLA",
+ "xl_envelope_mm": 360.0,
+ "c0": {
+  "rmin": 2.46662,
+  "rmaj": 3.05968,
+  "pitch": 1.0,
+  "tol": 0.02,
+  "source": "CD Bearing Outer Race.step MEASURED (layout C0)"
+ },
+ "threads": {
+  "te_psru_housing": 6,
+  "te_backcap": 24,
+  "te_spider_out": 6,
+  "te_drill_flange": 0
+ },
+ "c1": {
+  "part": "te_backcap",
+  "row_z": -207.93,
+  "row_tol": 1.0,
+  "n": 12,
+  "screw_l": 16.0,
+  "tube_id_r": 73.025,
+  "band": [
+   -0.3,
+   0.0
+  ],
+  "note": "outer barrel 146.05 ID; ISO 7380 M6 x 16; tip r = spot face r - screw length; tip minus tube ID r within [-0.3, 0] (gameplan Tests)"
+ },
+ "c2": {
+  "part": "te_spider_out",
+  "row_z": -124.0,
+  "row_tol": 1.0,
+  "n": 6,
+  "bear_r": 69.85,
+  "head_dk": 10.5,
+  "head_k": 3.3,
+  "min_gap_key": "te_join.min_gap_moving",
+  "rotating": [
+   "te_backcap",
+   "te_psru_housing",
+   "te_ptfe_washer_bottom"
+  ],
+  "stand_ins": [
+   {
+    "name": "outer_barrel",
+    "r": [
+     73.025,
+     76.2
+    ],
+    "z": [
+     -438.0,
+     -138.0
+    ]
+   },
+   {
+    "name": "ptfe_sleeve",
+    "r": [
+     69.85,
+     73.025
+    ],
+    "z": [
+     -438.0,
+     -138.0
+    ]
+   }
+  ],
+  "note": "heads on the inner barrel OD r 69.85 (5.5 in), ISO 7380 M6 dk 10.5 k 3.3; envelope swept 360 deg about z; parts that turn against the inner barrel; outer barrel and sleeve as cylinders from the layout (tube end z_F -138.0, sleeve flush)"
+ },
+ "insertion": {
+  "placed": [
+   "te_backcap"
+  ],
+  "step_mm": 2.0,
+  "clear_above_mm": 5.0,
+  "skip_meshes": true,
+  "note": "Layout B2 loading order, top-end parts (Sean barrels and PTFE sleeve go in first, from below, outside this list). Each step moves its parts as one rigid group along axis from clear of the placed set to the final pose; a pair the records mark meshes_with is skipped (helical engagement, C3 mesh check at the final pose).",
+  "steps": [
+   {
+    "name": "floor PTFE",
+    "parts": [
+     "te_ptfe_washer_bottom"
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "name": "output carrier sub-assembly",
+    "parts": [
+     "te_spider_out",
+     "te_planet_pin_out",
+     "te_planet_out",
+     "te_thrust_washer_out_lo",
+     "te_thrust_washer_out_hi",
+     "te_carrier_out_top",
+     "te_sun_shaft"
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "name": "PSRU housing",
+    "parts": [
+     "te_psru_housing"
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "name": "input stage",
+    "parts": [
+     "te_spider_in",
+     "te_planet_pin_in",
+     "te_planet_in",
+     "te_thrust_washer_in_lo",
+     "te_thrust_washer_in_hi",
+     "te_retainer_in",
+     "te_sun_bushing_upper",
+     "te_ptfe_washer_sun_upper"
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "name": "aft PTFE",
+    "parts": [
+     "te_ptfe_washer_aft"
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ]
+   },
+   {
+    "name": "drill flange lid",
+    "parts": [
+     "te_drill_flange"
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ]
+   }
+  ]
+ },
+ "neighbours": [
+  {
+   "a": "te_psru_housing",
+   "b": "te_backcap",
+   "kind": "contact"
+  },
+  {
+   "a": "te_psru_housing",
+   "b": "te_spider_out",
+   "kind": "clear",
+   "min_gap": 1.0
+  },
+  {
+   "a": "te_psru_housing",
+   "b": "te_carrier_out_top",
+   "kind": "clear",
+   "min_gap": 1.0
+  },
+  {
+   "a": "te_psru_housing",
+   "b": "te_spider_in",
+   "kind": "clear",
+   "min_gap": 0.5
+  },
+  {
+   "a": "te_psru_housing",
+   "b": "te_retainer_in",
+   "kind": "clear",
+   "min_gap": 0.5
+  },
+  {
+   "a": "te_backcap",
+   "b": "te_drill_flange",
+   "kind": "contact"
+  },
+  {
+   "a": "te_backcap",
+   "b": "te_ptfe_washer_bottom",
+   "kind": "contact"
+  },
+  {
+   "a": "te_backcap",
+   "b": "te_spider_out",
+   "kind": "clear",
+   "min_gap": 0.5
+  },
+  {
+   "a": "te_drill_flange",
+   "b": "te_ptfe_washer_aft",
+   "kind": "contact"
+  },
+  {
+   "a": "te_drill_flange",
+   "b": "te_support_box",
+   "kind": "clear",
+   "min_gap_key": "te_join.min_gap_moving"
+  },
+  {
+   "a": "te_spider_out",
+   "b": "te_sun_shaft",
+   "kind": "contact"
+  },
+  {
+   "a": "te_spider_out",
+   "b": "te_planet_pin_out",
+   "kind": "contact"
+  },
+  {
+   "a": "te_spider_out",
+   "b": "te_ptfe_washer_bottom",
+   "kind": "contact"
+  },
+  {
+   "a": "te_backcap",
+   "b": "drill_ring",
+   "kind": "clear",
+   "min_gap_key": "te_join.min_gap_moving",
+   "sean": true,
+   "rotate_a": 24
+  },
+  {
+   "a": "te_backcap",
+   "b": "link_socket_90_top",
+   "kind": "clear",
+   "min_gap_key": "te_join.min_gap_moving",
+   "sean": true,
+   "rotate_a": 24
+  },
+  {
+   "a": "te_backcap",
+   "b": "link_socket_210_top",
+   "kind": "clear",
+   "min_gap_key": "te_join.min_gap_moving",
+   "sean": true,
+   "rotate_a": 24
+  },
+  {
+   "a": "te_backcap",
+   "b": "link_socket_330_top",
+   "kind": "clear",
+   "min_gap_key": "te_join.min_gap_moving",
+   "sean": true,
+   "rotate_a": 24
+  }
+ ],
+ "neighbour_note": "Neighbour-only interference (no all-pairs sweep). Part ids expand to every instance of the part; an instance id names one. contact: common <= 0.01 mm3. clear: common <= 0.01 and least distance >= min_gap (or the min_gap_key value). rotate_a: the changed part is turned about z in that many equal steps over 360 deg and the least distance kept (it turns against the ring-borne Sean part). Gear meshes stay with the C3 mesh check."
+}

@@ -1,0 +1,122 @@
+FFFFFFFFF                                                                [100%]
+================================== FAILURES ===================================
+________________ test_ctrl_TE_6A1_old_ids_and_missing_new_fire ________________
+
+    @inv6a
+    def test_ctrl_TE_6A1_old_ids_and_missing_new_fire():
+        sp, recs, tables, _ = syn6a()
+>       assert te_6a1(recs, tables, sp) == []
+               ^^^^^^
+E       NameError: name 'te_6a1' is not defined
+
+tests\test_topend.py:3483: NameError
+____________________ test_ctrl_TE_6A2_wrong_material_fires ____________________
+
+    @inv6a
+    def test_ctrl_TE_6A2_wrong_material_fires():
+        sp, recs, tables, _ = syn6a()
+>       assert te_6a2(recs, tables, sp) == []
+               ^^^^^^
+E       NameError: name 'te_6a2' is not defined
+
+tests\test_topend.py:3497: NameError
+____________ test_ctrl_TE_6A3_two_solids_invalid_and_oversize_fire ____________
+
+    @inv6a
+    def test_ctrl_TE_6A3_two_solids_invalid_and_oversize_fire():
+        sp, recs, _, pr = syn6a()
+>       assert te_6a3(recs, pr, sp) == []
+               ^^^^^^
+E       NameError: name 'te_6a3' is not defined
+
+tests\test_topend.py:3512: NameError
+________________ test_ctrl_TE_6A4_thread_count_and_radii_fire _________________
+
+    @inv6a
+    def test_ctrl_TE_6A4_thread_count_and_radii_fire():
+        sp, _, _, pr = syn6a()
+>       assert te_6a4(pr, sp) == []
+               ^^^^^^
+E       NameError: name 'te_6a4' is not defined
+
+tests\test_topend.py:3526: NameError
+________________ test_ctrl_TE_6A4_shapes_modelled_thread_found ________________
+
+shape6a = {'threads': {'threaded': [{'center': [90.0, 0.0, -2.6645352591003765e-15], 'axis': [1.0, 0.0, -2.2204460492503126e-16]...'pairs_checked': 14, ...}, 'skipped': {'name': 'peg', 'travel_mm': 35.0, 'offsets': 18, 'pairs_checked': 0, ...}}, ...}
+
+    @inv6a
+    def test_ctrl_TE_6A4_shapes_modelled_thread_found(shape6a):
+        """Planted M6 x 1 (layout C0 tool, one boolean): one hole at rmin / rmaj; the core without its groove reads rmax = rmin; a plain D6.6
+        hole reads nothing."""
+        sp = json.loads(SPEC6A.read_text(encoding="utf-8"))
+        c0, t = sp["c0"], shape6a["threads"]
+        assert len(t["threaded"]) == 1 and abs(t["threaded"][0]["rmin"] - c0["rmin"]) <= c0["tol"] and abs(t["threaded"][0]["rmax"] - c0["rmaj"]) <= c0["tol"], t
+        assert len(t["core_only"]) == 1 and abs(t["core_only"][0]["rmax"] - c0["rmin"]) <= c0["tol"], t
+        assert t["plain"] == [], t
+        pr = {"parts": {pid: {"threads": {pid: []}} for pid in sp["threads"]}}
+        pr["parts"]["te_spider_out"]["threads"]["te_spider_out"] = t["core_only"] * 6
+>       fires(te_6a4(pr, sp), "te_spider_out: hole 1 major radius")
+              ^^^^^^
+E       NameError: name 'te_6a4' is not defined
+
+tests\test_topend.py:3546: NameError
+_________________ test_ctrl_TE_6A5_long_and_short_screw_fire __________________
+
+shape6a = {'threads': {'threaded': [{'center': [90.0, 0.0, -2.6645352591003765e-15], 'axis': [1.0, 0.0, -2.2204460492503126e-16]...'pairs_checked': 14, ...}, 'skipped': {'name': 'peg', 'travel_mm': 35.0, 'offsets': 18, 'pairs_checked': 0, ...}}, ...}
+
+    @inv6a
+    def test_ctrl_TE_6A5_long_and_short_screw_fire(shape6a):
+        sp, _, _, pr = syn6a()
+>       assert te_6a5(pr, sp) == []
+               ^^^^^^
+E       NameError: name 'te_6a5' is not defined
+
+tests\test_topend.py:3552: NameError
+_________________ test_ctrl_TE_6A6_head_gap_under_floor_fires _________________
+
+shape6a = {'threads': {'threaded': [{'center': [90.0, 0.0, -2.6645352591003765e-15], 'axis': [1.0, 0.0, -2.2204460492503126e-16]...'pairs_checked': 14, ...}, 'skipped': {'name': 'peg', 'travel_mm': 35.0, 'offsets': 18, 'pairs_checked': 0, ...}}, ...}
+
+    @inv6a
+    def test_ctrl_TE_6A6_head_gap_under_floor_fires(shape6a):
+        sp, _, _, pr = syn6a()
+        p = params()
+>       assert te_6a6(pr, sp, p) == []
+               ^^^^^^
+E       NameError: name 'te_6a6' is not defined
+
+tests\test_topend.py:3568: NameError
+__________________ test_ctrl_TE_6A7_collision_on_entry_fires __________________
+
+shape6a = {'threads': {'threaded': [{'center': [90.0, 0.0, -2.6645352591003765e-15], 'axis': [1.0, 0.0, -2.2204460492503126e-16]...'pairs_checked': 14, ...}, 'skipped': {'name': 'peg', 'travel_mm': 35.0, 'offsets': 18, 'pairs_checked': 0, ...}}, ...}
+
+    @inv6a
+    def test_ctrl_TE_6A7_collision_on_entry_fires(shape6a):
+        sp, _, _, pr = syn6a()
+>       assert te_6a7(pr, sp) == []
+               ^^^^^^
+E       NameError: name 'te_6a7' is not defined
+
+tests\test_topend.py:3582: NameError
+__________ test_ctrl_TE_6A8_planted_overlap_and_close_neighbour_fire __________
+
+shape6a = {'threads': {'threaded': [{'center': [90.0, 0.0, -2.6645352591003765e-15], 'axis': [1.0, 0.0, -2.2204460492503126e-16]...'pairs_checked': 14, ...}, 'skipped': {'name': 'peg', 'travel_mm': 35.0, 'offsets': 18, 'pairs_checked': 0, ...}}, ...}
+
+    @inv6a
+    def test_ctrl_TE_6A8_planted_overlap_and_close_neighbour_fire(shape6a):
+        sp, _, _, pr = syn6a()
+>       assert te_6a8(pr, sp) == []
+               ^^^^^^
+E       NameError: name 'te_6a8' is not defined
+
+tests\test_topend.py:3598: NameError
+=========================== short test summary info ===========================
+FAILED tests/test_topend.py::test_ctrl_TE_6A1_old_ids_and_missing_new_fire - ...
+FAILED tests/test_topend.py::test_ctrl_TE_6A2_wrong_material_fires - NameErro...
+FAILED tests/test_topend.py::test_ctrl_TE_6A3_two_solids_invalid_and_oversize_fire
+FAILED tests/test_topend.py::test_ctrl_TE_6A4_thread_count_and_radii_fire - N...
+FAILED tests/test_topend.py::test_ctrl_TE_6A4_shapes_modelled_thread_found - ...
+FAILED tests/test_topend.py::test_ctrl_TE_6A5_long_and_short_screw_fire - Nam...
+FAILED tests/test_topend.py::test_ctrl_TE_6A6_head_gap_under_floor_fires - Na...
+FAILED tests/test_topend.py::test_ctrl_TE_6A7_collision_on_entry_fires - Name...
+FAILED tests/test_topend.py::test_ctrl_TE_6A8_planted_overlap_and_close_neighbour_fire
+9 failed, 144 deselected in 2.74s

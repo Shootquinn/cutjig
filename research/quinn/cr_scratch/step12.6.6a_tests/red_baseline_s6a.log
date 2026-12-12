@@ -1,0 +1,164 @@
+FFFFFFFF.........                                                        [100%]
+================================== FAILURES ===================================
+_____________________ test_TE_6A1_merged_ids_replace_old ______________________
+
+    @te6a
+    def test_TE_6A1_merged_ids_replace_old():
+>       fail(te_6a1(records(), rel6a(), spec6a()))
+
+tests\test_topend.py:3399: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-6A1 te_psru_housing: no record (parts_cache/topend/te_psru_housing.json)', 'TE-6A1 te_ring_spacer_lower record st...ent (merged into te_psru_housing)', 'TE-6A1 te_dowel_ring_pin record still present (merged into te_psru_housing)', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 28 error(s); first: TE-6A1 te_psru_housing: no record (parts_cache/topend/te_psru_housing.json)
+E         TE-6A1 te_ring_spacer_lower record still present (merged into te_psru_housing)
+E         TE-6A1 te_ring_out record still present (merged into te_psru_housing)
+E         TE-6A1 te_ring_spacer_mid record still present (merged into te_psru_housing)
+E         TE-6A1 te_ring_in record still present (merged into te_psru_housing)
+E         TE-6A1 te_dowel_ring_pin record still present (merged into te_psru_housing)
+E         TE-6A1 te_backcap: no record (parts_cache/topend/te_backcap.json)
+E         TE-6A1 te_backcap_cup record still present (merged into te_backcap)
+E       assert not ['TE-6A1 te_psru_housing: no record (parts_cache/topend/te_psru_housing.json)', 'TE-6A1 te_ring_spacer_lower record st...ent (merged into te_psru_housing)', 'TE-6A1 te_dowel_ring_pin record still present (merged into te_psru_housing)', ...]
+
+tests\test_topend.py:115: AssertionError
+_________________________ test_TE_6A2_material_column _________________________
+
+    @te6a
+    def test_TE_6A2_material_column():
+>       fail(te_6a2(records(), rel6a(), spec6a()))
+
+tests\test_topend.py:3404: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-6A2 te_backcap_cup: record material PETG, PLA required', 'TE-6A2 te_backcap_plate: record material PETG, PLA requ...te_planet_in: record material PETG, CF-PC required', 'TE-6A2 te_planet_out: record material PETG, CF-PC required', ...]
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 28 error(s); first: TE-6A2 te_backcap_cup: record material PETG, PLA required
+E         TE-6A2 te_backcap_plate: record material PETG, PLA required
+E         TE-6A2 te_carrier_out_top: record material PETG, PLA required
+E         TE-6A2 te_iris_flange: record material PETG, PLA required
+E         TE-6A2 te_planet_in: record material PETG, CF-PC required
+E         TE-6A2 te_planet_out: record material PETG, CF-PC required
+E         TE-6A2 te_ring_in: record material PETG, PLA required
+E         TE-6A2 te_ring_out: record material PETG, PLA required
+E       assert not ['TE-6A2 te_backcap_cup: record material PETG, PLA required', 'TE-6A2 te_backcap_plate: record material PETG, PLA requ...te_planet_in: record material PETG, CF-PC required', 'TE-6A2 te_planet_out: record material PETG, CF-PC required', ...]
+
+tests\test_topend.py:115: AssertionError
+______________________ test_TE_6A3_one_valid_solid_in_xl ______________________
+
+    @te6a
+    def test_TE_6A3_one_valid_solid_in_xl():
+>       fail(te_6a3(records(), load_json(PROBE6A, "TOPEND_6A_OK"), spec6a()))
+
+tests\test_topend.py:3409: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-6A3 te_psru_housing: no record', 'TE-6A3 te_backcap: no record', 'TE-6A3 MISSING results/probes/topend_6a.json (probe_topend_6a.py) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 3 error(s); first: TE-6A3 te_psru_housing: no record
+E         TE-6A3 te_backcap: no record
+E         TE-6A3 MISSING results/probes/topend_6a.json (probe_topend_6a.py) (12.6.6)
+E       assert not ['TE-6A3 te_psru_housing: no record', 'TE-6A3 te_backcap: no record', 'TE-6A3 MISSING results/probes/topend_6a.json (probe_topend_6a.py) (12.6.6)']
+
+tests\test_topend.py:115: AssertionError
+________________________ test_TE_6A4_threads_modelled _________________________
+
+    @te6a
+    def test_TE_6A4_threads_modelled():
+>       fail(te_6a4(load_json(PROBE6A, "TOPEND_6A_OK"), spec6a()))
+
+tests\test_topend.py:3414: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-6A4 MISSING results/probes/topend_6a.json (probe_topend_6a.py) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-6A4 MISSING results/probes/topend_6a.json (probe_topend_6a.py) (12.6.6)
+E       assert not ['TE-6A4 MISSING results/probes/topend_6a.json (probe_topend_6a.py) (12.6.6)']
+
+tests\test_topend.py:115: AssertionError
+____________________ test_TE_6A5_c1_screw_tips_at_tube_id _____________________
+
+    @te6a
+    def test_TE_6A5_c1_screw_tips_at_tube_id():
+>       fail(te_6a5(load_json(PROBE6A, "TOPEND_6A_OK"), spec6a()))
+
+tests\test_topend.py:3419: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-6A5 MISSING results/probes/topend_6a.json (probe_topend_6a.py) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-6A5 MISSING results/probes/topend_6a.json (probe_topend_6a.py) (12.6.6)
+E       assert not ['TE-6A5 MISSING results/probes/topend_6a.json (probe_topend_6a.py) (12.6.6)']
+
+tests\test_topend.py:115: AssertionError
+__________________ test_TE_6A6_c2_heads_clear_rotating_parts __________________
+
+    @te6a
+    def test_TE_6A6_c2_heads_clear_rotating_parts():
+>       fail(te_6a6(load_json(PROBE6A, "TOPEND_6A_OK"), spec6a(), params()))
+
+tests\test_topend.py:3424: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-6A6 MISSING results/probes/topend_6a.json (probe_topend_6a.py) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-6A6 MISSING results/probes/topend_6a.json (probe_topend_6a.py) (12.6.6)
+E       assert not ['TE-6A6 MISSING results/probes/topend_6a.json (probe_topend_6a.py) (12.6.6)']
+
+tests\test_topend.py:115: AssertionError
+_________________________ test_TE_6A7_insertion_list __________________________
+
+    @te6a
+    def test_TE_6A7_insertion_list():
+>       fail(te_6a7(load_json(PROBE6A, "TOPEND_6A_OK"), spec6a()))
+
+tests\test_topend.py:3429: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-6A7 MISSING results/probes/topend_6a.json (probe_topend_6a.py) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-6A7 MISSING results/probes/topend_6a.json (probe_topend_6a.py) (12.6.6)
+E       assert not ['TE-6A7 MISSING results/probes/topend_6a.json (probe_topend_6a.py) (12.6.6)']
+
+tests\test_topend.py:115: AssertionError
+_____________________ test_TE_6A8_neighbour_interference ______________________
+
+    @te6a
+    def test_TE_6A8_neighbour_interference():
+>       fail(te_6a8(load_json(PROBE6A, "TOPEND_6A_OK"), spec6a()))
+
+tests\test_topend.py:3434: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+errs = ['TE-6A8 MISSING results/probes/topend_6a.json (probe_topend_6a.py) (12.6.6)']
+
+    def fail(errs):
+>       assert not errs, f"{len(errs)} error(s); first: {errs[0]}" + ("" if len(errs) == 1 else "\n" + "\n".join(errs[1:8]))
+E       AssertionError: 1 error(s); first: TE-6A8 MISSING results/probes/topend_6a.json (probe_topend_6a.py) (12.6.6)
+E       assert not ['TE-6A8 MISSING results/probes/topend_6a.json (probe_topend_6a.py) (12.6.6)']
+
+tests\test_topend.py:115: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_topend.py::test_TE_6A1_merged_ids_replace_old - AssertionEr...
+FAILED tests/test_topend.py::test_TE_6A2_material_column - AssertionError: 28...
+FAILED tests/test_topend.py::test_TE_6A3_one_valid_solid_in_xl - AssertionErr...
+FAILED tests/test_topend.py::test_TE_6A4_threads_modelled - AssertionError: 1...
+FAILED tests/test_topend.py::test_TE_6A5_c1_screw_tips_at_tube_id - Assertion...
+FAILED tests/test_topend.py::test_TE_6A6_c2_heads_clear_rotating_parts - Asse...
+FAILED tests/test_topend.py::test_TE_6A7_insertion_list - AssertionError: 1 e...
+FAILED tests/test_topend.py::test_TE_6A8_neighbour_interference - AssertionEr...
+8 failed, 9 passed, 130 deselected in 3.17s

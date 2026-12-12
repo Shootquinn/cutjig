@@ -2102,6 +2102,8 @@ def need_cl(tid, cl):
 Z_AXIS = [[0.0, 0.0, 0.0], [0.0, 0.0, 1.0]]
 
 
+# TE-K1 to TE-K5 retired 2026-12-11 (clash sweep cancelled permanently, human: "no more clash sweep, like ever"); their tests and ctrl_
+# controls are removed; the helpers below stay for the record and are not collected.
 def te_k1(cl, sean_recs, te_recs):
     e = need_cl("TE-K1", cl)
     if e:
@@ -2288,36 +2290,6 @@ def test_TE_M6_back_cap_stack():
 @te(6)
 def test_TE_M7_rod_and_socket():
     fail(te_m7(tprobe(), params()))
-
-
-@te(6)
-def test_TE_K1_sweep_coverage():
-    fail(te_k1(clash(), records(SEAN_CACHE), records()))
-
-
-@te(6)
-def test_TE_K2_no_overlap_gap_floor_at_poses():
-    cl = clash()
-    fail(need_cl("TE-K2", cl) or te_k2(cl, params(), sweep_ns(), mounts_of(records())))
-
-
-@te(6)
-def test_TE_K3_gap_floor_between_poses():
-    cl = clash()
-    n_fixed = sum(len(r.get("instances", [])) for r in records(SEAN_CACHE).values() if not r.get("moves"))
-    fail(need_cl("TE-K3", cl) or te_k3(cl, sweep_ns(), n_fixed))
-
-
-@te(6)
-def test_TE_K4_sweep_fresh():
-    cl = clash()
-    te_fc = sorted(TE_CACHE.glob("*.FCStd")) if TE_CACHE.is_dir() else []
-    fail(te_k4(CLASH, cl, te_fc, [s["read"] for s in (cl or {}).get("sean_instances", [])]))
-
-
-@te(6)
-def test_TE_K5_proxies_and_box_bolt_access():
-    fail(te_k5(clash(), params()))
 
 
 # ---- s6 controls
@@ -2557,182 +2529,11 @@ RESUME_PARTS = ("te_rod", "te_dowel_barrel", "te_backcap_plate")
 RESUME_DROP = ("run_started_epoch", "timing", "checkpoint", "te_cache")
 
 
-@inv(6)
-def test_ctrl_TE_K_clash_resume_matches(tmp_path):
-    """R-S6-5: on a 3-part subset, a clash run killed after 5 checkpoint rows and resumed with --skip-done writes the same clash.json as an uninterrupted
-    run (run time, timing, checkpoint block and cache path aside)."""
-    import shutil
-    cache = tmp_path / "cache"
-    cache.mkdir()
-    for pid in RESUME_PARTS:
-        for ext in (".json", ".FCStd"):
-            shutil.copy2(TE_CACHE / f"{pid}{ext}", cache / f"{pid}{ext}")
-    probe = ROOT / "tests" / "probes" / "probe_topend_clash.py"
-
-    def run(tag, **env):
-        out = tmp_path / f"{tag}.json"
-        e = dict(os.environ, TOPEND_CACHE=str(cache), TOPEND_CLASH_OUT=str(out), TOPEND_CLASH_CKPT=str(tmp_path / f"{tag}.ckpt.jsonl"),
-                 PYTHONDONTWRITEBYTECODE="1", **env)
-        r = subprocess.run([str(common.freecadcmd_path()), str(probe)], cwd=str(ROOT), env=e, capture_output=True, text=True, timeout=3600)
-        return out, r
-
-    full, _ = run("full")
-    a = load_json(full, "TOPEND_CLASH_OK")
-    assert a is not None, "uninterrupted subset run failed"
-    killed, rk = run("cut", TOPEND_CLASH_DIE_AFTER="5")
-    k = json.loads(killed.read_text(encoding="utf-8")) if killed.exists() else {}
-    assert k.get("sentinel") != "TOPEND_CLASH_OK", "the killed run finished: no kill happened"
-    resumed, _ = run("cut", TOPEND_CLASH_SKIP_DONE="1")
-    b = load_json(resumed, "TOPEND_CLASH_OK")
-    assert b is not None, "resumed run failed"
-    assert (b.get("checkpoint") or {}).get("reused_rows", 0) >= 5, b.get("checkpoint")
-    strip = lambda d: {x: v for x, v in d.items() if x not in RESUME_DROP}  # noqa: E731
-    sa, sb = strip(a), strip(b)
-    diff = [x for x in sorted(set(sa) | set(sb)) if sa.get(x) != sb.get(x)]
-    assert not diff, f"resumed clash.json differs in {diff}"
-
-
-@inv(6)
-def test_ctrl_TE_K3_swept_bound(shape_ctrl):
-    """R-S6-7: a pair whose swept-solid bound clears G_MIN returns no samples; a pair under the floor returns the sampled minimum, as before."""
-    c = shape_ctrl["s6_swept_bound"]
-    for tag in c:
-        assert "error" not in c[tag], c[tag]
-    clr = c["clear_30"]["floor"]
-    assert clr["measured"] == 0 and clr["coarse_samples"] == 0 and clr.get("swept_skip") is True, clr
-    assert abs(clr["min"] - 30.0) < 1e-6, clr                                   # the bound is the true least gap over the stroke
-    for tag in ("side_9", "on_path"):
-        f, o = c[tag]["floor"], c[tag]["old"]
-        assert f.get("swept_skip") is False, f
-        for k in ("min", "dz_at_min", "measured", "coarse_samples", "overlap_mm3", "overlap_dz"):
-            assert f[k] == o[k], (tag, k, f[k], o[k])
-
-
-@inv(6)
-def test_ctrl_TE_K_checkpoint_mismatch_moved_aside(tmp_path):
-    """R-S6-9: a checkpoint whose header does not match is moved aside, never overwritten; a matching one is reused."""
-    ck = tmp_path / "c.ckpt.jsonl"
-    a = PC.Ckpt(ck, {"h": "A"}, True)
-    a.put(("pose", "te_x", "s_y", "start"), {"common": 0.0, "least": 12.0})
-    a.fh.close()
-    old = ck.read_text(encoding="utf-8")
-    b = PC.Ckpt(ck, {"h": "B"}, True)
-    b.fh.close()
-    aside = [f for f in tmp_path.iterdir() if f.name != ck.name]
-    assert len(aside) == 1 and aside[0].read_text(encoding="utf-8") == old, [f.name for f in tmp_path.iterdir()]
-    assert json.loads(ck.read_text(encoding="utf-8").splitlines()[0]) == {"header": {"h": "B"}}
-    c = PC.Ckpt(ck, {"h": "B"}, True)
-    c.fh.close()
-    assert len([f for f in tmp_path.iterdir()]) == 2                              # match: reused in place, nothing new moved aside
-
-
-@inv(6)
-def test_ctrl_TE_K1_thin_part_envelope(shape_ctrl):
-    """R-S6-1: revolved_envelope retries an empty face-near section further in and samples each step's middle; an empty profile raises a named ValueError."""
-    c = shape_ctrl["s6_env_thin"]
-    a, b = c["te_thrust_washer_in_hi_c"], c["te_thrust_washer_in_hi_b"]
-    assert "volume" in a and "volume" in b, c
-    assert abs(a["volume"] - b["volume"]) <= 5.0, c       # discretize deflection 0.01 on r about 70 over 1 mm: 2 pi 70 x 0.01 x 1 = 4.4 mm3
-    assert abs(c["synthetic_1mm"]["volume"] - c["synthetic_1mm_exact"]) / c["synthetic_1mm_exact"] < 0.01, c
-    e = c["empty"].get("error") or ""
-    assert e.startswith("ValueError") and "empty_shape" in e, c
-
-
-@inv(6)
-def test_ctrl_TE_K1_dropped_prefiltered_and_plain_flange_fire():
-    p = syn_params()
-    sean_recs = {"drill_ring": {"instances": [{"id": "drill_ring"}]}, "tower": {"instances": [{"id": "tower"}]}}
-    te_recs = {"te_a": {"rotates": False, "instances": [{"id": "te_a"}]}, "te_drill_flange": {"rotates": True, "instances": [{"id": "te_drill_flange"}]}}
-    ids = ("te_a", "te_drill_flange")
-    assert te_k1(syn_clash(p, ids, rotates={"te_drill_flange": True}), sean_recs, te_recs) == []
-    cl = syn_clash(p, ids, sean=(("drill_ring", True),), rotates={"te_drill_flange": True})
-    fires(te_k1(cl, sean_recs, te_recs), "Sean instance tower (tower) not swept")
-    cl = syn_clash(p, ids, rotates={"te_drill_flange": True}, prefilter_mm=40.0)
-    fires(te_k1(cl, sean_recs, te_recs), "distance prefilter field present")
-    fires(te_k1(syn_clash(p, ids), sean_recs, te_recs), "te_drill_flange: envelope flag False on rotates True")
-    rad = [[0.0, 150.0, -60.0], [0.0, 1.0, 0.0]]                         # pinion spins on a radial axis (P4)
-    te_recs["te_drill_flange"]["rotates_axis"] = rad
-    cl = syn_clash(p, ids, rotates={"te_drill_flange": True})
-    fires(te_k1(cl, sean_recs, te_recs), "te_drill_flange: envelope axis")
-    cl["te_instances"][1]["envelope_axis"] = rad
-    assert te_k1(cl, sean_recs, te_recs) == []
-    # P4a: instance spin_axis overrides the record axis; a spinning sibling with no axis fires; instance axes on rotates false fire
-    ids3 = ("te_p_0", "te_p_1")
-    ax0, ax1 = [[0.0, 150.0, -60.0], [0.0, 1.0, 0.0]], [[129.9, -75.0, -60.0], [0.866025, -0.5, 0.0]]
-    recs3 = {"te_p": {"rotates": True, "rotates_axis": rad, "instances": [{"id": "te_p_0", "spin_axis": ax0}, {"id": "te_p_1", "spin_axis": ax1}]}}
-    cl = syn_clash(p, ids3, rotates={k: True for k in ids3})
-    cl["te_instances"][0]["envelope_axis"], cl["te_instances"][1]["envelope_axis"] = ax0, ax1
-    assert te_k1(cl, sean_recs, recs3) == []
-    cl["te_instances"][1]["envelope_axis"] = rad
-    fires(te_k1(cl, sean_recs, recs3), "te_p_1: envelope axis")
-    cl["te_instances"][1]["envelope_axis"] = ax1
-    recs3["te_p"]["instances"][1].pop("spin_axis")
-    fires(te_k1(cl, sean_recs, recs3), "te_p_1: spinning instance with no spin_axis")
-    recs3["te_p"]["instances"][1]["spin_axis"] = ax1
-    recs3["te_p"]["rotates"] = False
-    fires(te_k1(syn_clash(p, ids3), sean_recs, recs3), "te_p: instance spin_axis on rotates False")
-
-
 def k2_with(p, row):
     cl = syn_clash(p)
     cl["pairs"].append(row)
     cl["n_sean"] = cl["n_sean"]
     return cl
-
-
-@inv(6)
-def test_ctrl_TE_K2_plants_gaps_exception_and_zero(shape_ctrl):
-    p = syn_params()
-    ns = sweep_ns()
-    assert te_k2(syn_clash(p), p, ns) == []
-    rp = shape_ctrl["k2_ring_plant"]
-    assert abs(rp["common"] - 5435.0) < 1.0, rp                                  # the DN 63 (r) plant volume
-    fires(te_k2(k2_with(p, dict(rp, te="te_a", sean="drill_ring", pose="start", **{"class": "ring-borne"})), p, ns), "drill_ring @ start (ring-borne): common 5435")
-    fires(te_k2(k2_with(p, dict(shape_ctrl["k2_fixed_plant"], te="te_a", sean="tower", pose="start", **{"class": "fixed"})), p, ns), "common 5435")
-    fires(te_k2(k2_with(p, dict(shape_ctrl["k2_gap_9_9"], te="te_a", sean="tower", pose="start", **{"class": "fixed"})), p, ns), "least gap 9.900 < G_MIN 10.0")
-    fires(te_k2(k2_with(p, dict(shape_ctrl["k2_ring_6_9"], te="te_a", sean="drill_ring", pose="start", **{"class": "ring-borne"})), p, ns),
-          "least gap 6.900 < te_join.min_gap_moving 7.0")
-    exc = {"te": "head_botbracket_x", "sean": "anchor_block_a", "pose": "start", "class": "fixed", "common": 0.0, "least": 6.0}
-    assert te_k2(k2_with(p, exc), p, ns) == []                                   # named-exception pair under G_MIN passes
-    z = shape_ctrl["k2_zero"]
-    assert z["common"] == 0.0
-    assert te_k2(k2_with(p, dict(z, te="te_a", sean="tower", pose="start", **{"class": "fixed"})), p, ns) == []
-    # P2: a pair at the floor in float noise passes; 6.9 above fires
-    assert te_k2(k2_with(p, {"te": "te_a", "sean": "link_socket_210_top", "pose": "start", "class": "ring-borne", "common": 0.0, "least": 6.999999999999968}), p, ns) == []
-    # P1: box on its ring at contact passes; the same box 6.9 from link_socket fires; a mount pair with common 1 mm3 fires; mounts_on naming tower fires
-    m = mounts_of({"te_support_box": {"mounts_on": ["drill_ring"], "instances": [{"id": "te_a"}]}})
-    on = {"te": "te_a", "sean": "drill_ring", "pose": "start", "class": "ring-borne", "common": 0.0, "least": 0.0}
-    assert te_k2(k2_with(p, on), p, ns, m) == []
-    fires(te_k2(k2_with(p, on), p, ns), "least gap 0.000 < te_join.min_gap_moving 7.0")
-    fires(te_k2(k2_with(p, dict(on, sean="link_socket_210_top", least=6.9)), p, ns, m), "link_socket_210_top @ start (ring-borne): least gap 6.900")
-    fires(te_k2(k2_with(p, dict(on, common=1.0)), p, ns, m), "drill_ring @ start (ring-borne): common 1.000")
-    fires(te_k2(syn_clash(p), p, ns, mounts_of({"te_support_box": {"mounts_on": ["tower"], "instances": [{"id": "te_a"}]}})), "tower @ start (fixed): mounts_on names a fixed part")
-
-
-@inv(6)
-def test_ctrl_TE_K3_box_on_path_and_9_from_path_fire(shape_ctrl):
-    p = syn_params()
-    ns = sweep_ns()
-    on, nine, clear = shape_ctrl["k3_on_path"], shape_ctrl["k3_9_from_path"], shape_ctrl["k3_clear"]
-    assert on["poses_min"] >= ns["G_MIN"] and nine["poses_min"] >= ns["G_MIN"]   # clear at the five poses
-    row = lambda r: dict(r, te="te_a", sean="tower")                            # noqa: E731
-    assert te_k3(syn_clash(p, between=[row(clear)]), ns) == []
-    fires(te_k3(syn_clash(p, between=[row(on)]), ns), "te_a | tower: common")
-    fires(te_k3(syn_clash(p, between=[row(nine)]), ns), "least gap 9.000 between poses")
-    assert te_k3(syn_clash(p, between=[dict(row(clear), min=ns["G_MIN"] - 1e-9)]), ns) == []   # P2 float noise at the floor
-
-
-@inv(6)
-def test_ctrl_TE_K4_stale_fires(tmp_path):
-    p = syn_params()
-    c, f = tmp_path / "clash.json", tmp_path / "x.FCStd"
-    c.write_text("{}")
-    f.write_text("x")
-    os.utime(f, (1000, 1000))
-    os.utime(c, (2000, 2000))
-    assert te_k4(c, syn_clash(p), [f], []) == []
-    os.utime(f, (3000, 3000))
-    fires(te_k4(c, syn_clash(p), [f], []), "stale clash.json")
 
 
 def syn_access(p, rows_for=None, **row):
@@ -2752,25 +2553,6 @@ def syn_prox(p, keep=None, solids23=2):
         ln = g(p, f"te_box.{kind}_body") + (g(p, f"te_box.{kind}_rear_keepout") if keep is None else keep)
         out.append({"id": f"{kind}_0", "kind": kind, "length_along_axis": ln, "solids": solids23 if kind == "n23" else 1})
     return out
-
-
-@inv(6)
-def test_ctrl_TE_K5_keepout_leadbox_planted_sector_and_row_fire(shape_ctrl):
-    p = syn_params()
-    assert te_k5(syn_clash(p, access=syn_access(p), proxies=syn_prox(p)), p) == []
-    fires(te_k5(syn_clash(p, access=syn_access(p), proxies=syn_prox(p, keep=0.0)), p), "envelope length 76.000 vs body + rear keep-out 90.0")
-    fires(te_k5(syn_clash(p, access=syn_access(p), proxies=syn_prox(p, solids23=1)), p), "NEMA 23 side lead box absent")
-    z = shape_ctrl["k5_zero"]
-    assert te_k5(syn_clash(p, access=syn_access(p, **{k: z[k] for k in ("head_clear_radius_min", "key_sector_deg_min", "key_arm_reach_mm")}), proxies=syn_prox(p)), p) == []
-    pl = shape_ctrl["k5_planted_20"]
-    fires(te_k5(syn_clash(p, access=syn_access(p, **{k: pl[k] for k in ("head_clear_radius_min", "key_sector_deg_min", "key_arm_reach_mm")}), proxies=syn_prox(p)), p),
-          "head_clear_radius_min 20.00 < access.head_clear_radius 25")
-    s50 = shape_ctrl["k5_sector_50"]
-    fires(te_k5(syn_clash(p, access=syn_access(p, **{k: s50[k] for k in ("head_clear_radius_min", "key_sector_deg_min", "key_arm_reach_mm")}), proxies=syn_prox(p)), p),
-          "key_sector_deg_min")
-    q = copy.deepcopy(p)
-    q["te_box"]["ring_holes_inner"] = L([[190, -25], [190, 25]])
-    fires(te_k5(syn_clash(q, access=syn_access(p), proxies=syn_prox(q)), q), "fastener [190, -25]: 0 access rows")
 
 
 # ================================================================== s7: release (12.6.7)
@@ -3300,7 +3082,6 @@ def test_ctrl_TE_B10_step_invariants_shift_and_tooth_fire():
     c = load_json(ROOT / "results" / "probes" / "topend_step_inv_controls.json", "STEP_INV_CONTROL_OK")
     assert c is not None, "run step_parity_invariants.py with STEP_INV_CONTROL=1"
     pid, iid = c["part"], c["instance"]
-    recs = {pid: {"instances": [{"id": iid}]}}
 
     def fp(step):
         r = {"found": True, "com": step["com"], "bbox_min": [v[0] for k, v in step["invariants"].items() if k in ("xmin", "ymin", "zmin")]}
@@ -3423,3 +3204,400 @@ def test_ctrl_TE_B7_counts_tooth_tool_booleans_only():
     fires(te_b7(tp, recs, p, fp), "0 tooth-tool PartDesign::Boolean")                  # no tooth Boolean: fires
     tp, fp = pair(["disc", "teeth"], [P])
     fires(te_b7(tp, recs, p, fp), "feature labels and types differ")                    # misaligned records: fires
+
+
+# ================================================================== Step 12.6.6a (-m s6a): print consolidation, PLA restyle, barrel joints
+# Gameplan 12.6.6a Tests bullet; declared numbers in tests/probes/topend_6a_spec.json (layout a00f888); geometry from
+# tests/probes/probe_topend_6a.py -> results/probes/topend_6a.json. Neighbour-only interference; no all-pairs sweep (clash sweep cancelled,
+# human 2026-12-11; TE-K1 to TE-K5 retired).
+def te6a(f):
+    return pytest.mark.s6a(H.label("discriminator", 6)(f))
+
+
+def inv6a(f):
+    return pytest.mark.s6a(H.label("invariant", 4)(f))
+
+
+SPEC6A = ROOT / "tests" / "probes" / "topend_6a_spec.json"
+PROBE6A = ROOT / "results" / "probes" / "topend_6a.json"
+MAKE_CTRL6A = ROOT / "tests" / "probes" / "make_topend6a_controls.py"
+
+
+def spec6a():
+    return json.loads(SPEC6A.read_text(encoding="utf-8"))
+
+
+def rel6a():
+    """release/topend tables; the generator dry run (release/topend/_dryrun) until 12.6.7 writes the release."""
+    d = REL if (REL / "print_list.md").is_file() else REL / "_dryrun"
+    return {f: read_tables(d / f) for f in ("bom.md", "print_list.md")}
+
+
+def te_6a1(recs, tables, sp):
+    """Merged part ids replace the old ones in records, BOM and print_list."""
+    errs = []
+    for new, old in sp["merged"].items():
+        if new not in recs:
+            errs.append(f"TE-6A1 {new}: no record (parts_cache/topend/{new}.json)")
+        errs += [f"TE-6A1 {o} record still present (merged into {new})" for o in old if o in recs]
+    for f in ("bom.md", "print_list.md"):
+        t = tables.get(f)
+        if t is None:
+            errs += miss("TE-6A1", f"release/topend/{f}", 7)
+            continue
+        ids = {r.get("cache part") for r in all_rows(t)}
+        for new, old in sp["merged"].items():
+            if new not in ids:
+                errs.append(f"TE-6A1 {f} has no row for {new}")
+            errs += [f"TE-6A1 {f} lists retired {o}" for o in old if o in ids]
+    return errs
+
+
+def te_6a2(recs, tables, sp):
+    """Material per 12.6.6a A: CF-PC on the listed parts, PLA on every other printed part; the print_list Material column agrees."""
+    errs = []
+    want = {pid: ("CF-PC" if pid in sp["cf_pc"] else sp["default_print_material"]) for pid, r in recs.items() if r.get("make") == "print"}
+    errs += [f"TE-6A2 {pid}: record material {recs[pid].get('material')}, {w} required" for pid, w in want.items() if recs[pid].get("material") != w]
+    t = tables.get("print_list.md")
+    if t is None:
+        return errs + miss("TE-6A2", "release/topend/print_list.md", 7)
+    for r in all_rows(t):
+        pid = r.get("cache part")
+        if pid in want and (r.get("material") or "") != want[pid]:
+            errs.append(f"TE-6A2 print_list material {r.get('material')} for {pid}, {want[pid]} required")
+    return errs
+
+
+def te_6a3(recs, pr, sp):
+    """Each changed part: one valid solid inside the XL envelope (record and probe)."""
+    errs = []
+    lim = sp["xl_envelope_mm"]
+    for pid in sp["changed_parts"]:
+        r = recs.get(pid)
+        if r is None:
+            errs.append(f"TE-6A3 {pid}: no record")
+            continue
+        for i in r.get("instances", []):
+            b = i.get("bbox") or [0] * 6
+            ext = [b[k + 3] - b[k] for k in range(3)]
+            if i.get("solids") != 1:
+                errs.append(f"TE-6A3 {pid}/{i['id']}: {i.get('solids')} solids")
+            if not i.get("valid"):
+                errs.append(f"TE-6A3 {pid}/{i['id']}: not valid")
+            if max(ext) > lim + 1e-9:
+                errs.append(f"TE-6A3 {pid}/{i['id']}: extents {[round(x, 2) for x in ext]} over the XL {lim:g}")
+    if pr is None:
+        return errs + miss("TE-6A3", "results/probes/topend_6a.json (probe_topend_6a.py)", 6)
+    for pid in sp["changed_parts"]:
+        for iid, ie in ((pr.get("parts") or {}).get(pid) or {}).get("instances", {}).items():
+            if ie.get("solids") != 1 or not ie.get("valid"):
+                errs.append(f"TE-6A3 {pid}/{iid} probe: {ie.get('solids')} solids, valid {ie.get('valid')}")
+    return errs
+
+
+def te_6a4(pr, sp):
+    """Threaded holes modelled per C0: count per part, minor and major radius."""
+    if pr is None:
+        return miss("TE-6A4", "results/probes/topend_6a.json (probe_topend_6a.py)", 6)
+    c0, errs = sp["c0"], []
+    for pid, n in sp["threads"].items():
+        th = ((pr.get("parts") or {}).get(pid) or {}).get("threads")
+        if th is None:
+            errs.append(f"TE-6A4 {pid}: not probed")
+            continue
+        holes = [h for v in th.values() for h in v]
+        good = 0
+        for k, h in enumerate(holes, 1):
+            bad = []
+            if abs(h["rmin"] - c0["rmin"]) > c0["tol"]:
+                bad.append(f"minor radius {h['rmin']:.4f} vs {c0['rmin']}")
+            if abs(h["rmax"] - c0["rmaj"]) > c0["tol"]:
+                bad.append(f"major radius {h['rmax']:.4f} vs {c0['rmaj']}")
+            if bad:
+                errs.append(f"TE-6A4 {pid}: hole {k} " + ", ".join(bad))
+            else:
+                good += 1
+        if good != n:
+            errs.append(f"TE-6A4 {pid}: {good} threaded holes, {n} required")
+    return errs
+
+
+def te_6a5(pr, sp):
+    """C1 screw tips (spot face radius minus screw length) end at the outer barrel ID within the band."""
+    if pr is None:
+        return miss("TE-6A5", "results/probes/topend_6a.json (probe_topend_6a.py)", 6)
+    c1 = sp["c1"]
+    holes = (pr.get("c1") or {}).get("holes") or []
+    errs = [] if len(holes) == c1["n"] else [f"TE-6A5 {len(holes)} C1 holes at z_F {c1['row_z']}, {c1['n']} required"]
+    for h in holes:
+        if h.get("tip_r") is None:
+            errs.append(f"TE-6A5 C1 hole at {h['theta_deg']:.1f} deg: no spot face found")
+            continue
+        d = h["tip_r"] - c1["tube_id_r"]
+        if not c1["band"][0] - 1e-9 <= d <= c1["band"][1] + 1e-9:
+            errs.append(f"TE-6A5 C1 hole at {h['theta_deg']:.1f} deg: tip r {h['tip_r']:.3f}, tube ID r {c1['tube_id_r']} ({d:+.3f}, band {c1['band']})")
+    return errs
+
+
+def te_6a6(pr, sp, p):
+    """C2 heads swept 360 deg clear every part that turns against the inner barrel by te_join.min_gap_moving."""
+    if pr is None:
+        return miss("TE-6A6", "results/probes/topend_6a.json (probe_topend_6a.py)", 6)
+    c2 = sp["c2"]
+    gmin = g(p, c2["min_gap_key"])
+    got = pr.get("c2") or {}
+    errs = [] if got.get("n_heads") == c2["n"] else [f"TE-6A6 {got.get('n_heads')} C2 heads found, {c2['n']} required"]
+    gaps = got.get("gaps") or {}
+    for name in c2["rotating"] + [s["name"] for s in c2["stand_ins"]]:
+        r = gaps.get(name)
+        if r is None or r.get("least") is None:
+            errs.append(f"TE-6A6 C2 heads to {name} not measured")
+        elif (r.get("common") or 0.0) > 0.01 or r["least"] < gmin - 1e-9:
+            errs.append(f"TE-6A6 C2 heads to {name} {r['least']:.3f} (common {r.get('common')}), {c2['min_gap_key']} {gmin}")
+    return errs
+
+
+def te_6a7(pr, sp):
+    """B1 / B3 assembly order: every insertion step ran with parts moving and no collision on entry."""
+    if pr is None:
+        return miss("TE-6A7", "results/probes/topend_6a.json (probe_topend_6a.py)", 6)
+    rows = {r["name"]: r for r in pr.get("insertion") or []}
+    errs = []
+    for st in sp["insertion"]["steps"]:
+        r = rows.get(st["name"])
+        if r is None or r.get("error") or not r.get("moving"):
+            errs.append(f"TE-6A7 {st['name']}: not run ({(r or {}).get('error')})")
+            continue
+        errs += [f"TE-6A7 {st['name']}: {c['moving']} hits {c['placed']} at {c['offset_mm']:.1f} mm (common {c['common']})" for c in r["collisions"]]
+    return errs
+
+
+def te_6a8(pr, sp):
+    """Interference per changed part against its declared neighbours only."""
+    if pr is None:
+        return miss("TE-6A8", "results/probes/topend_6a.json (probe_topend_6a.py)", 6)
+    rows = {(r["a"], r["b"]): r for r in pr.get("neighbours") or []}
+    errs = []
+    for n in sp["neighbours"]:
+        tag = f"TE-6A8 {n['a']} | {n['b']}"
+        r = rows.get((n["a"], n["b"]))
+        if r is None:
+            errs.append(f"{tag} not measured")
+            continue
+        if r.get("error"):
+            errs.append(f"{tag} {r['error']}")
+            continue
+        if (r.get("common") or 0.0) > 0.01:
+            errs.append(f"{tag} common {r['common']:.3f} mm3 > 0.01")
+        if n["kind"] == "clear" and (r.get("least") is None or r["least"] < r.get("min_gap", 0.0) - 1e-9):
+            errs.append(f"{tag} least {r.get('least') if r.get('least') is None else format(r['least'], '.3f')} under {r.get('min_gap')}")
+    return errs
+
+
+@te6a
+def test_TE_6A1_merged_ids_replace_old():
+    fail(te_6a1(records(), rel6a(), spec6a()))
+
+
+@te6a
+def test_TE_6A2_material_column():
+    fail(te_6a2(records(), rel6a(), spec6a()))
+
+
+@te6a
+def test_TE_6A3_one_valid_solid_in_xl():
+    fail(te_6a3(records(), load_json(PROBE6A, "TOPEND_6A_OK"), spec6a()))
+
+
+@te6a
+def test_TE_6A4_threads_modelled():
+    fail(te_6a4(load_json(PROBE6A, "TOPEND_6A_OK"), spec6a()))
+
+
+@te6a
+def test_TE_6A5_c1_screw_tips_at_tube_id():
+    fail(te_6a5(load_json(PROBE6A, "TOPEND_6A_OK"), spec6a()))
+
+
+@te6a
+def test_TE_6A6_c2_heads_clear_rotating_parts():
+    fail(te_6a6(load_json(PROBE6A, "TOPEND_6A_OK"), spec6a(), params()))
+
+
+@te6a
+def test_TE_6A7_insertion_list():
+    fail(te_6a7(load_json(PROBE6A, "TOPEND_6A_OK"), spec6a()))
+
+
+@te6a
+def test_TE_6A8_neighbour_interference():
+    fail(te_6a8(load_json(PROBE6A, "TOPEND_6A_OK"), spec6a()))
+
+
+@pytest.fixture(scope="module")
+def shape6a(tmp_path_factory):
+    out = tmp_path_factory.mktemp("topend6a_ctrl") / "topend6a_controls.json"
+    env = dict(os.environ, TOPEND6A_CTRL_OUT=str(out), PYTHONDONTWRITEBYTECODE="1")
+    run = subprocess.run([str(common.freecadcmd_path()), str(MAKE_CTRL6A)], cwd=str(ROOT), env=env, capture_output=True, text=True, timeout=600)
+    d = load_json(out, "TOPEND6A_CONTROLS_OK")
+    assert d is not None, f"6a shape control build failed (rc {run.returncode}): {(run.stdout + run.stderr)[-1500:]}"
+    return d
+
+
+def syn6a():
+    """Spec and good inputs for the s6a controls: records, release tables and a probe that pass every 6a test."""
+    sp = json.loads(SPEC6A.read_text(encoding="utf-8"))
+    recs = {}
+    for pid in sp["changed_parts"] + ["te_iris_bevel", "te_rod"]:
+        mat = "CF-PC" if pid in sp["cf_pc"] else "PLA"
+        make = "buy" if pid == "te_rod" else "print"
+        recs[pid] = {"part": pid, "make": make, "material": mat if make == "print" else "steel",
+                     "instances": [{"id": pid, "valid": True, "solids": 1, "bbox": [-100, -100, -50, 100, 100, 50]}]}
+    rows = [{"cache part": pid, "material": recs[pid]["material"]} for pid in recs if recs[pid]["make"] == "print"]
+    tables = {"bom.md": {"t": [{"cache part": pid} for pid in recs]}, "print_list.md": {"t": rows}}
+    c0 = sp["c0"]
+    th = lambda n: [{"center": [0, 0, 0], "axis": [1, 0, 0], "rmin": c0["rmin"], "rmax": c0["rmaj"], "n_strips": 10} for _ in range(n)]   # noqa: E731
+    parts = {pid: {"exists": True, "instances": {pid: {"valid": True, "solids": 1, "bbox": [-100, -100, -50, 100, 100, 50]}},
+                   "threads": {pid: th(sp["threads"].get(pid, 0))}} for pid in sp["changed_parts"]}
+    c1 = sp["c1"]
+    tip = c1["tube_id_r"] - 0.15
+    pr = {"sentinel": "TOPEND_6A_OK", "parts": parts,
+          "c1": {"holes": [{"theta_deg": 30.0 * k, "spot_r": tip + c1["screw_l"], "tip_r": tip} for k in range(c1["n"])]},
+          "c2": {"n_heads": sp["c2"]["n"], "gaps": {k: {"common": 0.0, "least": 7.05} for k in sp["c2"]["rotating"] + [s["name"] for s in sp["c2"]["stand_ins"]]}},
+          "insertion": [{"name": s["name"], "moving": ["x"], "pairs_checked": 3, "collisions": []} for s in sp["insertion"]["steps"]],
+          "neighbours": [dict(n, common=0.0, least=(10.0 if n["kind"] == "clear" else 0.0), error=None, min_gap=n.get("min_gap", 7.0)) for n in sp["neighbours"]]}
+    return sp, recs, tables, pr
+
+
+@inv6a
+def test_ctrl_TE_6A1_old_ids_and_missing_new_fire():
+    sp, recs, tables, _ = syn6a()
+    assert te_6a1(recs, tables, sp) == []
+    r2 = dict(recs, te_ring_in={"part": "te_ring_in", "make": "print", "material": "CF-PC", "instances": []})
+    fires(te_6a1(r2, tables, sp), "te_ring_in record still present")
+    r3 = {k: v for k, v in recs.items() if k != "te_backcap"}
+    fires(te_6a1(r3, tables, sp), "te_backcap: no record")
+    t2 = copy.deepcopy(tables)
+    t2["print_list.md"]["t"].append({"cache part": "te_backcap_cup", "material": "PLA"})
+    fires(te_6a1(recs, t2, sp), "print_list.md lists retired te_backcap_cup")
+    fires(te_6a1(recs, {"bom.md": None, "print_list.md": None}, sp), "MISSING")
+
+
+@inv6a
+def test_ctrl_TE_6A2_wrong_material_fires():
+    sp, recs, tables, _ = syn6a()
+    assert te_6a2(recs, tables, sp) == []
+    r2 = copy.deepcopy(recs)
+    r2["te_psru_housing"]["material"] = "PLA"
+    fires(te_6a2(r2, tables, sp), "te_psru_housing: record material PLA, CF-PC required")
+    r3 = copy.deepcopy(recs)
+    r3["te_backcap"]["material"] = "PETG"
+    fires(te_6a2(r3, tables, sp), "te_backcap: record material PETG, PLA required")
+    t2 = copy.deepcopy(tables)
+    t2["print_list.md"]["t"][0]["material"] = "PETG"
+    fires(te_6a2(recs, t2, sp), "print_list material")
+
+
+@inv6a
+def test_ctrl_TE_6A3_two_solids_invalid_and_oversize_fire():
+    sp, recs, _, pr = syn6a()
+    assert te_6a3(recs, pr, sp) == []
+    for k, v, why in (("solids", 2, "2 solids"), ("valid", False, "not valid"), ("bbox", [-181, -100, -50, 180, 100, 50], "over the XL 360")):
+        r2 = copy.deepcopy(recs)
+        r2["te_backcap"]["instances"][0][k] = v
+        fires(te_6a3(r2, pr, sp), why)
+    p2 = copy.deepcopy(pr)
+    p2["parts"]["te_spider_out"]["instances"]["te_spider_out"]["solids"] = 3
+    fires(te_6a3(recs, p2, sp), "probe: 3 solids")
+    fires(te_6a3(recs, None, sp), "MISSING")
+
+
+@inv6a
+def test_ctrl_TE_6A4_thread_count_and_radii_fire():
+    sp, _, _, pr = syn6a()
+    assert te_6a4(pr, sp) == []
+    p2 = copy.deepcopy(pr)
+    p2["parts"]["te_backcap"]["threads"]["te_backcap"].pop()
+    fires(te_6a4(p2, sp), "te_backcap: 23 threaded holes, 24 required")
+    p3 = copy.deepcopy(pr)
+    p3["parts"]["te_psru_housing"]["threads"]["te_psru_housing"][0]["rmax"] = sp["c0"]["rmin"]
+    fires(te_6a4(p3, sp), "major radius")
+
+
+@inv6a
+def test_ctrl_TE_6A4_shapes_modelled_thread_found(shape6a):
+    """Planted M6 x 1 (layout C0 tool, one boolean): one hole at rmin / rmaj; the core without its groove reads rmax = rmin; a plain D6.6
+    hole reads nothing."""
+    sp = json.loads(SPEC6A.read_text(encoding="utf-8"))
+    c0, t = sp["c0"], shape6a["threads"]
+    assert len(t["threaded"]) == 1 and abs(t["threaded"][0]["rmin"] - c0["rmin"]) <= c0["tol"] and abs(t["threaded"][0]["rmax"] - c0["rmaj"]) <= c0["tol"], t
+    assert len(t["core_only"]) == 1 and abs(t["core_only"][0]["rmax"] - c0["rmin"]) <= c0["tol"], t
+    assert t["plain"] == [], t
+    pr = {"parts": {pid: {"threads": {pid: []}} for pid in sp["threads"]}}
+    pr["parts"]["te_spider_out"]["threads"]["te_spider_out"] = t["core_only"] * 6
+    fires(te_6a4(pr, sp), "te_spider_out: hole 1 major radius")
+
+
+@inv6a
+def test_ctrl_TE_6A5_long_and_short_screw_fire(shape6a):
+    sp, _, _, pr = syn6a()
+    assert te_6a5(pr, sp) == []
+    c1 = sp["c1"]
+    for d, why in ((0.2, "tip r"), (-0.4, "tip r")):
+        p2 = copy.deepcopy(pr)
+        p2["c1"]["holes"][3]["tip_r"] = c1["tube_id_r"] + d
+        fires(te_6a5(p2, sp), why)
+    p3 = copy.deepcopy(pr)
+    p3["c1"]["holes"] = p3["c1"]["holes"][:11]
+    fires(te_6a5(p3, sp), "11 C1 holes")
+    assert abs(shape6a["spot_face"]["spot_r"] - 90.0) <= 1e-6 and shape6a["spot_face"]["none"] is None, shape6a["spot_face"]   # spot face, not the outer face
+
+
+@inv6a
+def test_ctrl_TE_6A6_head_gap_under_floor_fires(shape6a):
+    sp, _, _, pr = syn6a()
+    p = params()
+    assert te_6a6(pr, sp, p) == []
+    p2 = copy.deepcopy(pr)
+    p2["c2"]["gaps"]["te_backcap"]["least"] = 6.9
+    fires(te_6a6(p2, sp, p), "C2 heads to te_backcap 6.900")
+    p3 = copy.deepcopy(pr)
+    p3["c2"]["gaps"].pop("outer_barrel")
+    fires(te_6a6(p3, sp, p), "outer_barrel not measured")
+    c = shape6a["c2"]
+    assert abs(c["info"]["r_out"] - 73.338) <= 1e-3 and abs(c["gap_ok"] - 7.05) <= 1e-6 and abs(c["gap_close"] - 5.0) <= 1e-6, c
+
+
+@inv6a
+def test_ctrl_TE_6A7_collision_on_entry_fires(shape6a):
+    sp, _, _, pr = syn6a()
+    assert te_6a7(pr, sp) == []
+    p2 = copy.deepcopy(pr)
+    p2["insertion"][2]["collisions"] = [{"moving": "te_psru_housing", "placed": "te_carrier_out_top", "offset_mm": 12.0, "common": 3.1}]
+    fires(te_6a7(p2, sp), "PSRU housing: te_psru_housing hits te_carrier_out_top at 12.0 mm")
+    p3 = copy.deepcopy(pr)
+    p3["insertion"] = p3["insertion"][:-1]
+    fires(te_6a7(p3, sp), "drill flange lid: not run")
+    i = shape6a["insertion"]
+    assert i["ok"]["collisions"] == [] and i["ok"]["pairs_checked"] > 0, i["ok"]                 # aligned peg into its bore: clear
+    assert len(i["bad"]["collisions"]) > 0, i["bad"]                                               # peg 2.5 off axis: collides
+    assert i["skipped"]["pairs_checked"] == 0                                                      # a meshing pair is skipped
+
+
+@inv6a
+def test_ctrl_TE_6A8_planted_overlap_and_close_neighbour_fire(shape6a):
+    sp, _, _, pr = syn6a()
+    assert te_6a8(pr, sp) == []
+    p2 = copy.deepcopy(pr)
+    p2["neighbours"][0]["common"] = 0.2
+    fires(te_6a8(p2, sp), "te_psru_housing | te_backcap common 0.200")
+    p3 = copy.deepcopy(pr)
+    k = next(i for i, n in enumerate(p3["neighbours"]) if n["kind"] == "clear")
+    p3["neighbours"][k]["least"] = 0.1
+    fires(te_6a8(p3, sp), "least 0.100")
+    p4 = copy.deepcopy(pr)
+    p4["neighbours"] = p4["neighbours"][1:]
+    fires(te_6a8(p4, sp), "te_psru_housing | te_backcap not measured")
+    n = shape6a["neighbours"]
+    assert n["touch"]["common"] <= 0.01 and n["push"]["common"] > 0.01, n                          # line-to-line passes, 0.2 push overlaps
+    assert n["lobe_fixed"]["least"] > 7.0 and n["lobe_rot"]["least"] < 7.0, n                      # turning the part finds the close angle

@@ -124,6 +124,55 @@ def p4e_tree():
     return res
 
 
+def s6_env_thin():
+    """R-S6-1. revolved_envelope on a 1 mm thrust washer whose face-near slices come back empty (te_thrust_washer_in_hi_c, cache), its sibling in_hi_b,
+    a synthetic 1 mm washer, and an empty shape (must raise a named ValueError)."""
+    res = {}
+    def env(sh, name):
+        try:
+            return {"volume": PC.revolved_envelope_about(sh, PC.Z_AXIS, name=name).Volume}
+        except TypeError:                                    # pre-amendment signature: no name
+            try:
+                return {"volume": PC.revolved_envelope_about(sh, PC.Z_AXIS).Volume}
+            except Exception as ex:
+                return {"error": type(ex).__name__ + ": " + str(ex)}
+        except Exception as ex:
+            return {"error": type(ex).__name__ + ": " + str(ex)}
+    fc = ROOT / "parts_cache" / "topend" / "te_thrust_washer.FCStd"
+    shp = PC.fcstd_shapes(fc) if fc.is_file() else {}
+    for iid in ("te_thrust_washer_in_hi_c", "te_thrust_washer_in_hi_b"):
+        res[iid] = env(shp[iid], iid) if iid in shp else {"error": "absent from cache"}
+    w = Part.makeCylinder(70.0, 1.0, V(0, 0, -27.2)).cut(Part.makeCylinder(50.0, 1.0, V(0, 0, -27.2)))
+    res["synthetic_1mm"] = env(w, "syn_washer")
+    res["synthetic_1mm_exact"] = math.pi * (70.0 ** 2 - 50.0 ** 2) * 1.0
+    res["empty"] = env(Part.Shape(), "empty_shape")
+    return res
+
+
+def s6_link_bbox():
+    """R-S6-2. Link bbox as probe_topend records it (link_bbox when present, else the old bbox) on a NURBS sphere, against the record bbox the builders write
+    (optimalBoundingBox(True, False)); the same sphere moved 0.05 in x."""
+    sph = Part.makeSphere(40.0).toNurbs()
+    ob = sph.optimalBoundingBox(True, False)
+    rec = [ob.XMin, ob.YMin, ob.ZMin, ob.XMax, ob.YMax, ob.ZMax]
+    f = getattr(PT, "link_bbox", PT.bbox)
+    mv = sph.copy()
+    mv.translate(V(0.05, 0, 0))
+    return {"record": rec, "loose": PT.bbox(sph), "link": f(sph), "link_moved": f(mv), "fn": f.__name__}
+
+
+def s6_swept_bound(ns):
+    """R-S6-7. between() with the G_MIN floor: the swept-solid lower bound skips sampling on a clear pair; a pair under the floor is sampled as before."""
+    mov = box(0, 0, 0, 20, 20, 10)
+    res = {}
+    for tag, st in (("clear_30", box(50.0, 0, -250.0, 20, 20, 5)), ("side_9", box(29.0, 0, -250.0, 20, 20, 5)), ("on_path", box(0, 0, -250.0, 20, 20, 5))):
+        try:
+            res[tag] = {"floor": PC.between(ns, st, mov, -500.0, 135.16, floor=ns["G_MIN"]), "old": PC.between(ns, st, mov, -500.0, 135.16)}
+        except Exception as ex:
+            res[tag] = {"error": type(ex).__name__ + ": " + str(ex)}
+    return res
+
+
 def main():
     t0 = time.time()
     out = {"sentinel": "TOPEND_CONTROLS_OK", "run_started_epoch": t0}
@@ -180,6 +229,9 @@ def main():
     out["p4d_sweep"] = PT.internal_sweep({"te_planet_0": push, "te_ring_0": ring}, {"te_planet_0"})
     out["p4e_tree"] = p4e_tree()
     out["p4g_fits"] = p4g_fits()
+    out["s6_env_thin"] = s6_env_thin()
+    out["s6_link_bbox"] = s6_link_bbox()
+    out["s6_swept_bound"] = s6_swept_bound(PC.sean_sweep_ns())
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print("TOPEND_CONTROLS_OK %.1f s" % (time.time() - t0), flush=True)
