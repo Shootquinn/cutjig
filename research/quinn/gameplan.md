@@ -952,6 +952,7 @@ Ruling: the params-duplicate literals are a defect under the open file's §5.5 t
 | 12.6.6a te_drill_flange | 2026-12-11 | Option A edit: skirt, 12 radial M6, lid plug, old PCD 221 holes filled; clipped xor 0 at r >= 133 (teeth and race untouched); 2.068 kg CF-PC (was 1.132); TE6A_LOCAL_OK; 42e1920 |
 | 12.6.6a te_spider_out | 2026-12-11 | Spigot into the inner barrel, 6 radial M6 at z -124, rim to r 92; clipped xor 0 on the old features; 0.498 kg PLA; access through the te_backcap floor ports; TE6A_LOCAL_OK; afd202f |
 | 12.6.6a te_psru_housing | 2026-12-11 | Build killed by the low-memory guard in the gear-rule check (full helical xor of the teeth against te_ring_out/te_ring_in, about 20 min); nothing saved. R-6A-1: the gear rule for the housing is met by cutter identity (the housing uses the ring builders' teethTool shapes, compared by geometry hash) plus volume and centre of mass of each tooth band against the ring parts; the full helical xor is dropped. Rerun ordered. |
+| 12.6.6a te_psru_housing rerun 2 | 2026-12-11 | Running: freecadcmd PID 35576 started 20:22, log scratchpad/l6a/hs.log (C:/Users/Quinn Morley/AppData/Local/Temp/claude/s/548801345784/scratchpad/l6a/hs.log). Blank, output and input ring teeth OK (vols 657885.0, 562657.4, 467429.9 = ref); anti-rotation threads, gear rule (R-6A-1), save next. Parent agent ended; orchestrator watches the log. |
 ---
 
 ## Design Notes
