@@ -570,7 +570,7 @@ def check_K15(c):
     f = []
     d = print_time()
     cm3 = sum(g["extruded_cm3"] + g["support_cm3"] + g["brim_cm3"] for g in d["groups"].values())
-    need_kg = cm3 * 1.25 / 1000.0
+    need_kg = cm3 * RC.leaf(RC.params(), "printed_pla.density") / 1e6      # filament mass at the PLA density (DN 63 (ab))
     r = _bom_row(c, "bought", r"filament")
     if not r:
         return [fail("K-15", "bom.md Bought has no filament row")]

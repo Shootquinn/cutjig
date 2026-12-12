@@ -1,6 +1,6 @@
 {
  "module": "build_parts/frame_t.py",
- "make": "printed CF-PC, 3 saddles: a and b are mirror images (socket on the bar at +30 / -30 deg), c differs (socket square to the stem); 2 + 1 on the print list (DN 63 (f))",
+ "make": "printed PLA, 3 saddles: a and b are mirror images (socket on the bar at +30 / -30 deg), c differs (socket square to the stem); 2 + 1 on the print list (DN 63 (f))",
  "material": "printed",
  "print_placement": {
   "foot_saddle_a": [

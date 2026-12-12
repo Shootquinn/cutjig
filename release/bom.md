@@ -22,38 +22,38 @@ Part and Cache part hold the model file name (output/step8/<name>.step); the anc
 |---|---|---|---|---|---|---|---|
 | anchor_block | anchor_block | machined | 3 | 6061 flat 50 x 25 | blank = envelope 56 x 42 x 23 plus saw kerf (working rule: smallest standard flat bar over the two smaller dims; see Open items, blank sizes) | carries the lift screw stall force of 402.61 N through its bearing seat; a printed seat fails | anchor block |
 | anchor_cover | anchor_block | machined | 3 | 6061 flat 50 x 8 | cover 56 x 42 x 7, blank cut 59 long | holds the bearing seat of the anchor block closed under the same 402.61 N stall force | anchor cover |
-| bottom_bracket | bottom_bracket | printed | 3 | CF-PC (Prusament PC Blend Carbon Fiber) | 10.7 h planned | n.a. (printed) | bottom bracket |
+| bottom_bracket | bottom_bracket | printed | 3 | Prusament PLA | 10.7 h planned | n.a. (printed) | bottom bracket |
 | cleat_block | cleat_block | sawn-drilled | 3 | S235 flat 110 x 35 | cut 42 long from the bar, mill to 110 x 42 x 32.5; keeper hole and pocket 20.2 x 17.5 | bolted through the column wall, carries the arm load of 1832.41 N | cleat block |
-| collet | collet | printed | 7 | CF-PC (Prusament PC Blend Carbon Fiber) | 64.1 h planned | n.a. (printed) | collet |
+| collet | collet | printed | 7 | Prusament PLA | 64.1 h planned | n.a. (printed) | collet |
 | column | column | whole-8020 | 3 | 30-6060 on hand, 1540 whole | no cut | n.a. (30-6060 stock on hand) | column |
 | descent_arm | descent_arm | machined | 3 | S235 flat 70 x 20 | plate 20 only: blank = outline envelope 156 x 66 x 20 plus saw kerf; mill the outline and the tongue; 3 D6.6 holes (keeper, 2 post bolts); the post is a separate part | the load at the pad, 1832.41 N, fails a printed arm | arm |
 | descent_pad | descent_pad | sawn-drilled | 3 | S235 flat 40 x 12 | 40 x 15 x 12; 2 x D6.6 with D11 x 6.5 counterbore | the ring lands on it at the rated load at every capture; it is the wear face | descent pad |
 | descent_post | descent_post | sawn-drilled | 3 | S235 flat 40 x 15 | 40 x 15 x 96.86: saw 99 from the bar, face both ends square to 96.86 on the mill; 2 x D5.0 tap 14 deep in the bottom, 2 x D5.0 tap 12 deep in the top | carries the pad load as a tip moment of 29.92 N m on tapped threads | arm post |
 | drill_ring | drill_ring | plate-jigsaw | 1 | 6061-T6 plate 12 x 500 x 500 | annular plate cut with a jigsaw and the drill press | carries the drill and the stall force of 402.61 N per screw on tapped threads; the diameter is over the 300 mm bed | drill ring |
-| foot_saddle | foot_saddle | printed | 3 | CF-PC (Prusament PC Blend Carbon Fiber) | 66.3 h planned | n.a. (printed) | foot saddle |
-| holder | holder | printed | 1 | CF-PC (Prusament PC Blend Carbon Fiber) | 17.4 h planned | n.a. (printed) | holder |
+| foot_saddle | foot_saddle | printed | 3 | Prusament PLA | 66.3 h planned | n.a. (printed) | foot saddle |
+| holder | holder | printed | 1 | Prusament PLA | 17.4 h planned | n.a. (printed) | holder |
 | jackscrew | jackscrew | turned-bar | 3 | Tr14x3 RH bar, 1000 mm lengths | bar bought plain, cut to 841.72, ends turned in the shop on the lathe (8 mm diameter x 11 long, 10 mm diameter x 30 long) | carries the thread and the bearing journals | lead screw |
 | liftmotor | liftmotor | bought | 3 | StepperOnline 17HS19-2004S1 (NEMA 17) | on hand | n.a. (bought) | lift motor |
 | link_pipe | link_pipe | bought | 6 | 3/4 in Sch 40 PVC, ASTM D1785, cut 722.0 | on hand; hacksaw cut | n.a. (bought) | link pipe |
-| link_socket | link_socket | printed | 6 | CF-PC (Prusament PC Blend Carbon Fiber) | 18.7 h planned | n.a. (printed) | link socket |
+| link_socket | link_socket | printed | 6 | Prusament PLA | 18.7 h planned | n.a. (printed) | link socket |
 | loadcell_box | loadcell_box | bought | 1 | enclosure 80 x 50 x 40 with M20 gland and 16 mm lamp | 4 wood screws to the plywood | n.a. (bought) | cell box |
 | loadcell_carrier | loadcell_carrier | machined | 3 | S235 flat 60 x 50 | blank = envelope 82 x 59 x 48 plus saw kerf (working rule: smallest standard flat bar over the two smaller dims; see Open items, blank sizes) | carries one third of the 1832.41 N through the load cell; a printed carrier fails | load-cell carrier |
 | loadcell_seat | loadcell_seat | machined | 3 | S235 flat 80 x 35 | blank = envelope 90 x 75 x 32 plus saw kerf (working rule: smallest standard flat bar over the two smaller dims; see Open items, blank sizes) | carries one third of the 1832.41 N through the load cell; a printed seat fails | load-cell seat |
 | rail | rail | bought | 6 | HIWIN HGR15, 1200 mm, uncut | two per column; no cut, no spare | n.a. (bought) | rail |
 | roller_carrier | roller_carrier | machined | 3 | S235 flat 30 x 12 | blank = envelope 56 x 28 x 11 plus saw kerf (working rule: smallest standard flat bar over the two smaller dims; see Open items, blank sizes) | the track roller stud bearing fails in a printed part | roller carrier |
-| saddle_bar | saddle_bar | printed | 2 | CF-PC (Prusament PC Blend Carbon Fiber) | 0.8 h planned | n.a. (printed) | saddle bar |
+| saddle_bar | saddle_bar | printed | 2 | Prusament PLA | 0.8 h planned | n.a. (printed) | saddle bar |
 | stabilizer_ring | stabilizer_ring | plate-jigsaw | 1 | 6061-T6 plate 20 x 340 x 340 | annular plate cut with a jigsaw and the drill press | carries the track roller studs and the link pipes; the diameter is over the 300 mm bed | stabilizer ring |
-| stand_receiver | stand_receiver | printed | 1 | CF-PC (Prusament PC Blend Carbon Fiber) | 25.4 h planned | n.a. (printed) | stand receiver |
-| stand_saddle | stand_saddle | printed | 2 | CF-PC (Prusament PC Blend Carbon Fiber) | 5.3 h planned | n.a. (printed) | stand saddle half |
+| stand_receiver | stand_receiver | printed | 1 | Prusament PLA | 25.4 h planned | n.a. (printed) | stand receiver |
+| stand_saddle | stand_saddle | printed | 2 | Prusament PLA | 5.3 h planned | n.a. (printed) | stand saddle half |
 | t_crossbar | t_crossbar | whole-8020 | 1 | 30-6060 on hand, 952 whole | no cut | n.a. (30-6060 stock on hand) | crossbar |
 | t_joint | t_joint | bought | 2 | 80/20 8020-14089 corner bracket | 16 M6 T-nuts | n.a. (bought) | corner bracket |
 | t_stem | t_stem | whole-8020 | 1 | 30-6060 on hand, 644 whole | no cut | n.a. (30-6060 stock on hand) | stem |
-| tie_segment | tie_segment | printed | 9 | CF-PC (Prusament PC Blend Carbon Fiber) | 24.0 h planned | n.a. (printed) | tie arc |
-| top_bracket | top_bracket | printed | 3 | CF-PC (Prusament PC Blend Carbon Fiber) | 10.9 h planned | n.a. (printed) | top bracket |
+| tie_segment | tie_segment | printed | 9 | Prusament PLA | 24.0 h planned | n.a. (printed) | tie arc |
+| top_bracket | top_bracket | printed | 3 | Prusament PLA | 10.9 h planned | n.a. (printed) | top bracket |
 | top_guide | top_guide | machined | 3 | 6061 flat 60 x 50 | blank = envelope 101 x 51 x 47 plus saw kerf (working rule: smallest standard flat bar over the two smaller dims; see Open items, blank sizes) | takes the stall force of 402.61 N at the nut stop face; a printed guide fails | top guide |
-| tower | tower | printed | 3 | CF-PC (Prusament PC Blend Carbon Fiber) | 41.7 h planned | n.a. (printed) | tower |
-| washer | washer | sheet | 1 | PTFE sheet 1.3 mm, 180 x 180 | cut outer diameter 172.1, bore as in drilling_templates.md; knife or circle cutter | PTFE sheet; the printer prints CF-PC only | PTFE washer |
-| wingnut | wingnut | printed | 1 | CF-PC (Prusament PC Blend Carbon Fiber) | 13.0 h planned | n.a. (printed) | wingnut |
+| tower | tower | printed | 3 | Prusament PLA | 41.7 h planned | n.a. (printed) | tower |
+| washer | washer | sheet | 1 | PTFE sheet 1.3 mm, 180 x 180 | cut outer diameter 172.1, bore as in drilling_templates.md; knife or circle cutter | PTFE sheet; the printer prints PLA only | PTFE washer |
+| wingnut | wingnut | printed | 1 | Prusament PLA | 13.0 h planned | n.a. (printed) | wingnut |
 
 Pieces 100; printed 41; shop-made (printed + sawn, drilled, machined, plate, turned, sheet) 77. Printed share by part count: 41 of 77 shop-made pieces = 53.2 %; 41 of 100 all pieces = 41.0 %.
 
@@ -86,7 +86,7 @@ Pieces 100; printed 41; shop-made (printed + sawn, drilled, machined, plate, tur
 | Home switch | microswitch, 2 x M2.5 | 3 | 0 | on hand | owned | 0 | DECLARED (owned) | mounts on the top guide with 2 M2.5 screws |
 | Grease | KP2K-30 (DIN 51502, NLGI 2 EP) | 1 | 0 | buy | buy | 1 | DECLARED | for the lift nuts and lead screws |
 | Steel shim set | steel shim stock 0.1, 0.2 and 0.5 mm | 1 | 0 | buy | buy | 1 | DECLARED | goes under the three descent pads, set coplanar to 0.05 mm |
-| Filament | Prusament PC Blend Carbon Fiber, 800 g spool | 10 | 1 | buy | buy | 11 | DERIVED | 7.5 kg from the print plan; 10 spools = 8.0 kg, one more for reprints |
+| Filament | Prusament PLA, 1000 g spool | 8 | 1 | buy | buy | 9 | DERIVED | 7.4 kg from the print plan; 8 spools = 8.0 kg, one more for reprints |
 
 ## Stock to buy
 

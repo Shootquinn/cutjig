@@ -1,4 +1,4 @@
-"""Tie segments tie_seg_1 to tie_seg_9 as PartDesign Bodies (Step 8.75.11, batch B5b). Nine printed CF-PC arcs, r 290 to 347, 12 thick, three per bay (bays at 90, 210, 330 deg).
+"""Tie segments tie_seg_1 to tie_seg_9 as PartDesign Bodies (Step 8.75.11, batch B5b). Nine printed PLA arcs, r 290 to 347, 12 thick, three per bay (bays at 90, 210, 330 deg).
 Body.Placement = bay azimuth (rotation about the jig axis); sketches are in the bay frame (s radial at the bay centre, t tangential counter-clockwise), the sketch
 AttachmentOffset carries the height. Every feature is a sketch feature, no Boolean tool shape.
 Ring arcs (tie_seg 1, 3, 4, 6, 7, 9): LowerLayer (Pad 6, annular sector), UpperLayer (Pad 6, annular sector), BoltHoles (Hole 2 x D5.5, through all).

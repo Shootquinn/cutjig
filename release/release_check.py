@@ -20,7 +20,7 @@ PRINT_MAX = 300.0          # mm per axis (printed.envelope_max)
 HOURS_CAP = 300.0          # machine hours (ruling 62 (g), Design Note 63 (g))
 NATIVE_BORES = (7.06, 2.144)   # the 30-6060 extrusion's own cell and corner bores: not drilled
 HOURS_TOL = 0.1            # h: print_list hours total vs hours each x qty (rounding of 2 decimals x qty)
-MASS_TOL = 0.02            # print_list mass vs probe STEP volume x printed.density (table rounds to 3 decimals)
+MASS_TOL = 0.02            # print_list mass vs probe STEP volume x printed_pla.density (table rounds to 3 decimals)
 
 
 # ------------------------------------------------------------------ parsing
@@ -247,7 +247,7 @@ def check_print_list(rel, parts, p, probe):
         return f
     got = {}
     total_h = 0.0
-    RHO = leaf(p, "printed.density")
+    RHO = leaf(p, "printed_pla.density")
     for r in rows:
         nm = r.get("part", "")
         got[nm] = r
@@ -288,7 +288,7 @@ def check_print_list(rel, parts, p, probe):
             if ms and vols and RHO:
                 vm = sum(vols) / len(vols) * 1e-9 * RHO
                 if abs(ms - vm) > MASS_TOL * vm:
-                    f.append(f"FAIL {fam} print_list.md: {stem} mass {ms:g} kg differs from the STEP volume mass {vm:.3f} kg (probe volume x printed.density {RHO:g}) by more than {MASS_TOL * 100:g} %")
+                    f.append(f"FAIL {fam} print_list.md: {stem} mass {ms:g} kg differs from the STEP volume mass {vm:.3f} kg (probe volume x printed_pla.density {RHO:g}) by more than {MASS_TOL * 100:g} %")
             if probe and all(b is not None for b in box) and any(abs(a - b) > 0.1 for a, b in zip(mx, box)):
                 f.append(f"FAIL {fam} print_list.md: {stem} bbox {box} differs from the probe print_bbox maximum {[round(v, 1) for v in mx]}")
     if total_h > HOURS_CAP:

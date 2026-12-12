@@ -1,4 +1,4 @@
-"""stand_saddle_plus and stand_saddle_minus as PartDesign Bodies (Step 8.75, DN 63 (aa), saddle 2). Printed CF-PC halves on the stem side faces, jig frame, Body.Placement identity.
+"""stand_saddle_plus and stand_saddle_minus as PartDesign Bodies (Step 8.75, DN 63 (aa), saddle 2). Printed PLA halves on the stem side faces, jig frame, Body.Placement identity.
 Feature tree per Body: Pad Cheek (7 thick on the stem side face with the top rail, YZ sketch); Pocket Windows (two lightening windows); Hole BoltHoles (3 x D6.6 along x);
 Pad RibA and RibB (XZ sketches, y bands +-6.9 to 12.9); Pad WallA and WallB (tower side walls, plan sketch); Pad GuideFloor; Pad Roof; Boolean ArcCut (OCCT cylinder r saddle.arc_r from z 79.5, the one tool
 shape: the tower inner faces follow the plinth); Pocket ScrewSlot; Pad DetentBump; Pad KeyPeg (+x half only). The -x half is the mirror (every x negated), no peg.

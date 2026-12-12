@@ -108,7 +108,7 @@ def derived(p):
     }
 
 
-PRINTED = 1250.0      # placeholder; the probe reads printed.density from params
+PRINTED = 1240.0      # placeholder; the probe reads printed_pla.density from params (Prusament PLA, DN 63 (ab))
 DENSITY_NOTE = {"steel": 7850.0, "aluminium": 2700.0, "ptfe": 2200.0}   # ASSUMED (catalogue class), kg/m3
 
 

@@ -1,6 +1,6 @@
 {
  "module": "build_parts/tower.py",
- "make": "printed CF-PC, one per column (DN 63 (a), (e))",
+ "make": "printed PLA, one per column (DN 63 (a), (e))",
  "material": "printed",
  "print_placement": {
   "tower_a": [],

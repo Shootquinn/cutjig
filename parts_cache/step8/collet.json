@@ -1,6 +1,6 @@
 {
  "module": "build_parts/collet_family.py",
- "make": "printed",
+ "make": "printed PLA",
  "material": "printed",
  "print_placement": {
   "collet_090p0": [],

@@ -1,6 +1,6 @@
 {
  "module": "build_parts/link.py",
- "make": "printed CF-PC double socket, one per position per end (DN 63 (d))",
+ "make": "printed PLA double socket, one per position per end (DN 63 (d))",
  "material": "printed",
  "moves": true,
  "print_placement": {

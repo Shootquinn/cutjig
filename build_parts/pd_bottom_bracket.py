@@ -1,4 +1,4 @@
-"""Bottom brackets a, b, c as PartDesign Bodies (Step 8.75.11, batch B4). Printed CF-PC bracket in the column frame (s radial, t tangential, z_S), stands on the
+"""Bottom brackets a, b, c as PartDesign Bodies (Step 8.75.11, batch B4). Printed PLA bracket in the column frame (s radial, t tangential, z_S), stands on the
 stabilizer ring top; arm side sg = step8col.ARM_SIDE (+t on every leg, DN 63 (z)), so the three instances carry the same sketches in the column frame. Body.Placement
 = column azimuth; heights and offsets in the sketch AttachmentOffset. Feature tree, every feature a sketch feature, no Boolean tool shape:
 Flange (Pad on the HGH15CA face, YZ sketch), Leg (Pad, |t| 40 to 50), Arm (Pad on the ring top, 28 wide), Gusset (Pad of the (s, z) triangle, 10 thick in t),

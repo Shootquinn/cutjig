@@ -1,4 +1,4 @@
-"""Step 8.75 DN 63 (aa): the stand saddle. Two printed CF-PC halves on the stem side faces (stand_saddle_plus with the key peg, stand_saddle_minus its mirror print)
+"""Step 8.75 DN 63 (aa): the stand saddle. Two printed PLA halves on the stem side faces (stand_saddle_plus with the key peg, stand_saddle_minus its mirror print)
 and two hand-slid hold-down bars (saddle_bar_plus, saddle_bar_minus). Reference solids for the PartDesign builders (pd_stand_saddle.py, pd_saddle_bar.py) and the
 STEP and record writer. Geometry: research/sean/cr_scratch/step8.75_designer_saddle2.md (solids and numbers of build2.py in the scratch folder saddle2); every value is a
 params key of the `saddle` section, the stand plinth keys and `stand.key_hole`. Jig frame z_S (floor 0), start pose, nothing in this part moves with the ring group.
@@ -114,16 +114,16 @@ def export(p=None):
     bp, bn = bar_plus(p), bar_minus(p)
     rec = record(p)
     L.export_part("stand_saddle", [("stand_saddle_plus", hp), ("stand_saddle_minus", hn)], {
-        "module": "build_parts/stand_saddle.py", "make": "printed CF-PC, one half per stem side face, minus half = mirror print", "material": "printed",
+        "module": "build_parts/stand_saddle.py", "make": "printed PLA, one half per stem side face, minus half = mirror print", "material": "printed",
         "print_placement": {i: PRINT_PLACEMENT_Y for i in STAND_SADDLE_IDS}, "record": rec,
         "features": ["cheek 7 thick on the stem side face with a top rail that stops 0.5 short of the corner bracket leg end", "two lightening windows", "3 x D6.6 bolt holes along x into the lower side slot",
                      "two gusset ribs carry the tower", "tower with side walls, guide floor and roof; inner faces follow the plinth arc r 98.3", "13.8 wide bar guide z 95.1 to 103.0",
                      "roof slot for the M4 retaining screw", "detent bump on the guide floor", "key peg D5 on the +x half only"]})
     L.export_part("saddle_bar", [("saddle_bar_plus", bp), ("saddle_bar_minus", bn)], {
-        "module": "build_parts/stand_saddle.py", "make": "printed CF-PC, lying on the y face, hand-slid", "material": "printed",
+        "module": "build_parts/stand_saddle.py", "make": "printed PLA, lying on the y face, hand-slid", "material": "printed",
         "print_placement": {i: PRINT_PLACEMENT_Y for i in SADDLE_BAR_IDS}, "record": rec,
         "features": ["7.6 x 13.4 bar, tip chamfered 1.5, enters the stand drain pocket above the flange", "knob 28 x 23 outside the tower", "two detent dimples 9 mm apart",
-                     "M4 tap bore for the retaining screw (self-cut in the CF-PC, fitted once)"]})
+                     "M4 tap bore for the retaining screw (self-cut in the PLA, fitted once)"]})
 
 
 if __name__ in ("__main__", "stand_saddle"):

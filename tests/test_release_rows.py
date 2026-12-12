@@ -405,7 +405,7 @@ C("K12-standard-blank", L.check_K14, Z0, {"bom.md": [set_cell("fasteners", lambd
 C("K13-no-pointer", L.check_K13, fix_open(), {"bom.md": [edit_first_pointer(None)]}, "ASSUMED row has no open-item pointer", 1)
 C("K13-pointer-dangling", L.check_K13, fix_open(), {"bom.md": [edit_first_pointer("dangle")]}, "which is not in the Open items table", 1)
 C("K13-closes-blank", L.check_K13, fix_open(), {"bom.md": [set_cell("open items", lambda r: True, "clos", "")]}, "names nothing that closes it", 1)
-C("K15-9-spools", L.check_K15, Z0, {"bom.md": [set_cell("bought", _first("filament"), "qty", "9")]}, "9 spools hold", 1)
+C("K15-7-spools", L.check_K15, Z0, {"bom.md": [set_cell("bought", _first("filament"), "qty", "7")]}, "7 spools hold", 1)   # 7 x 1.0 kg < 7.37 kg (DN 63 (ab), was 9 x 0.8 kg)
 C("K15-no-spare", L.check_K15, Z0, {"bom.md": [set_cell("bought", _first("filament"), "spares", "0")]}, "no spare spool", 1)
 ZE = fix_electrics()
 C("K17-driver-buy-3", L.check_K17, ZE, {"bom.md": [set_cell("bought", _first("driver"), "owned", "buy 3")]}, "drivers row reads owned", 1)

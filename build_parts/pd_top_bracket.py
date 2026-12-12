@@ -1,4 +1,4 @@
-"""Top brackets a, b, c as PartDesign Bodies (Step 8.75.11, batch B4). Printed CF-PC bracket in the column frame (s radial, t tangential, z_S), Body.Placement = column azimuth; heights and offsets in the sketch AttachmentOffset. Feature tree (every feature a sketch feature, no Boolean tool shape): Flange (Pad on the HGH15CA face, YZ sketch), BarHalves (Pad, two bars 10 thick),
+"""Top brackets a, b, c as PartDesign Bodies (Step 8.75.11, batch B4). Printed PLA bracket in the column frame (s radial, t tangential, z_S), Body.Placement = column azimuth; heights and offsets in the sketch AttachmentOffset. Feature tree (every feature a sketch feature, no Boolean tool shape): Flange (Pad on the HGH15CA face, YZ sketch), BarHalves (Pad, two bars 10 thick),
 Blades (Pad, two radial blades 4 thick), Pads (Pad, two 8 thick bolting pads under the ring), WasherSlot (Pocket 40 x 40 x 3 on the flange inner face),
 BlockHoles (Hole 4 x D4.5 on 26 x 26 through the flange), InsertBores (Hole 4 x D6.4 heat-set insert bores in the pads). Sketch handles: corner coordinates p<i>_<axis>,
 hole centres and diameters. Run: freecadcmd build_parts/pd_top_bracket.py from the repo root."""

@@ -1,4 +1,4 @@
-"""Step 8.6.3 tower (Design Note 63 (a), (e)): printed CF-PC socket and tower on each column top, 299.0 tall from the skirt bottom to the stop face (skirt 17.5 +
+"""Step 8.6.3 tower (Design Note 63 (a), (e)): printed PLA socket and tower on each column top, 299.0 tall from the skirt bottom to the stop face (skirt 17.5 +
 body 281.50, tower.height_total, under printed.envelope_max 300). U skirt on the column (side and outer walls, open inboard), body 60 x 60 with the inboard face flush with the column face so the
 rails run on, head extending inboard to s 240 for the guide cap, ring-level wings for the tie arcs, two M8 tie-down rod bores (cell bores s 326, t +-15), 8 rail inserts, 4 cap inserts.
 Column frame (step8col), z_S. Run through step8_build.py (STEP8_PARTS=tower)."""
@@ -80,7 +80,7 @@ def export(p=None):
     d = dims(p)
     ins = [(f"tower_{x}", build_tower(p, x)) for x in "abc"]
     L.export_part("tower", ins, {
-        "module": "build_parts/tower.py", "make": "printed CF-PC, one per column (DN 63 (a), (e))", "material": "printed",
+        "module": "build_parts/tower.py", "make": "printed PLA, one per column (DN 63 (a), (e))", "material": "printed",
         "print_placement": {i: [] for i, _ in ins},
         "features": ["upright, skirt bottom z_S %.2f to the stop face %.2f = %.2f tall" % (d["zb"], d["zt"], d["zt"] - d["zb"]),
                      "U skirt %.1f deep, walls %.1f, open inboard; 2 x M6 through the outer wall into T-nuts in the outboard slots" % (d["sk"], d["sw"]),

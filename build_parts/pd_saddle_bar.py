@@ -1,4 +1,4 @@
-"""saddle_bar_plus and saddle_bar_minus as PartDesign Bodies (Step 8.75, DN 63 (aa)). Printed CF-PC hand-slid hold-down bars, jig frame, Body.Placement identity.
+"""saddle_bar_plus and saddle_bar_minus as PartDesign Bodies (Step 8.75, DN 63 (aa)). Printed PLA hand-slid hold-down bars, jig frame, Body.Placement identity.
 Feature tree per Body: Pad Bar (XY rectangle, x tip to back, 7.6 thick); Pocket TipChamfers (XZ triangles, through the width); Pad Knob (outside the tower); Pocket Dimples (2 x D3.4 on the underside);
 Pocket TapBore (D3.3, M4 self-tap, blind from the bar top). The -x bar is the mirror (every x negated). No OCCT tool shapes.
 Run: freecadcmd build_parts/pd_saddle_bar.py from the repo root."""

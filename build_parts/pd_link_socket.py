@@ -1,4 +1,4 @@
-"""Printed CF-PC double sockets (Step 8.75 B3a): six instances, top and bot at each link azimuth. Body.Placement = link azimuth; sketches in the link frame.
+"""Printed PLA double sockets (Step 8.75 B3a): six instances, top and bot at each link azimuth. Body.Placement = link azimuth; sketches in the link frame.
 Feature tree: Pad Block (110 x 50 rectangle, socket_height); Pocket Bores (2 x D bore, socket_depth, from the open face); Hole InsertHoles (4 x D6.4
 heat-set bores, 8 deep, from the ring-face side). bot: open face up (z top), ring face down; top: open face down, ring face up. All sketches sit on
 planes with normal +z, so cuts run down from the sketch (bot inserts: sketch at z0+8; top bores: sketch at z0+depth). No Boolean tool shapes.

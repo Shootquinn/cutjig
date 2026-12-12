@@ -1,6 +1,6 @@
 {
  "module": "build_parts/stand_saddle.py",
- "make": "printed CF-PC, lying on the y face, hand-slid",
+ "make": "printed PLA, lying on the y face, hand-slid",
  "material": "printed",
  "print_placement": {
   "saddle_bar_plus": [

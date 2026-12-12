@@ -1,6 +1,6 @@
 {
  "module": "build_parts/receiver.py",
- "make": "printed CF-PC",
+ "make": "printed PLA",
  "material": "printed",
  "print_placement": {
   "stand_receiver": []

@@ -1,4 +1,4 @@
-"""Step 8.6 printed CF-PC ring brackets: top_bracket (ring to the lift HGH15CA) and bottom_bracket (stabilizer to one HGH15CA, Design Note 55 (4)).
+"""Step 8.6 printed PLA ring brackets: top_bracket (ring to the lift HGH15CA) and bottom_bracket (stabilizer to one HGH15CA, Design Note 55 (4)).
 Work order rows 18, 19 (1.2, 6.2: M5 heat-set inserts in the feet, steel washer plates under the M4 heads; Design Note 60 D1: torsion-box top
 lowered). Column frame (step8col), start pose, z_S. PRINT_PLACEMENT[<instance>] puts the column radial s on printer Z (flange face on the bed,
 top_bracket.print_orientation / bottom_bracket.print_orientation). Run through step8_build.py (STEP8_PARTS=ring_brackets)."""
@@ -108,7 +108,7 @@ def export(p=None):
     p = p or L.params()
     tops = [(f"top_bracket_{x}", build_top(p, x)) for x in "abc"]
     L.export_part("top_bracket", tops, {
-        "module": "build_parts/ring_brackets.py", "make": "printed CF-PC", "material": "printed", "moves": True,
+        "module": "build_parts/ring_brackets.py", "make": "printed PLA", "material": "printed", "moves": True,
         "print_placement": {i: PRINT_PLACEMENT[i] for i, _ in tops},
         "features": ["flange 10 on the HGH15CA face s %.0f to %.0f, z_S 1668.69 to 1725.39 (block centre 1694.69 +- 26.7)" % (FACE_S - L.G(p, "printed.flange_thickness"), FACE_S),
                      "4 x D4.5 on 26 x 26; steel washer plate 40 x 40 x 3 in a pocket under the M4 heads (top_bracket.washer_plate)",
@@ -118,7 +118,7 @@ def export(p=None):
                      "print: flange face on the bed, s along printer Z"]})
     bots = [build_bottom(p, x) for x in "abc"]
     L.export_part("bottom_bracket", [(f"bottom_bracket_{x}", b[0]) for x, b in zip("abc", bots)], {
-        "module": "build_parts/ring_brackets.py", "make": "printed CF-PC", "material": "printed", "moves": True,
+        "module": "build_parts/ring_brackets.py", "make": "printed PLA", "material": "printed", "moves": True,
         "print_placement": {f"bottom_bracket_{x}": PRINT_PLACEMENT[f"bottom_bracket_{x}"] for x in "abc"}, "record": bots[0][1],
         "features": ["stands on the stabilizer ring top, flipped: block centre 200 above the ring (z_S %.2f), height 230.7" % bots[0][1]["zc"],
                      "flange 10 on the HGH15CA face s 243 to 253, 4 x D4.5 on 26 x 26 at t 2 / 28; steel washer plate 40 x 40 x 3 in a pocket on the inboard face",

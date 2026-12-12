@@ -1,4 +1,4 @@
-"""Towers a, b, c as PartDesign Bodies (Step 8.75.11, batch B5b). Printed CF-PC tower on each column top in the column frame (s radial, t tangential, z_S),
+"""Towers a, b, c as PartDesign Bodies (Step 8.75.11, batch B5b). Printed PLA tower on each column top in the column frame (s radial, t tangential, z_S),
 Body.Placement = column azimuth; heights and offsets in the sketch AttachmentOffset. Every feature is a sketch feature, no Boolean tool shape.
 Feature tree: Head (Pad, (s, z) section 60 wide along t, XZ sketch), Buttress (Pad, outer-wall extension above the skirt), Skirt (Pad, U outline open inboard),
 Wings (Pad, two ring-level wings), WingRelief (Pocket, tongue relief 30 long over the top half), RodBores (Hole 2 x D9 with a D16 x 10 counterbore in the stop face),

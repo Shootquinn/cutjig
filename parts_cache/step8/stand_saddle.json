@@ -1,6 +1,6 @@
 {
  "module": "build_parts/stand_saddle.py",
- "make": "printed CF-PC, one half per stem side face, minus half = mirror print",
+ "make": "printed PLA, one half per stem side face, minus half = mirror print",
  "material": "printed",
  "print_placement": {
   "stand_saddle_plus": [

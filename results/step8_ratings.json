@@ -1,10 +1,10 @@
 {
  "stand_path_n5": {
   "load": 1832.41,
-  "capacity": 7000.7,
+  "capacity": 5950.6,
   "unit": "N",
-  "sf": 3.82,
-  "basis": "N5 down the stand path in compression; governing: collet ledge shear, d 90.0 (root cylinder 700.1 mm2 at 0.5 x printed.yield_z); elements (N): {'collet ledge shear, d 90.0 (root cylinder 700.1 mm2 at 0.5 x printed.yield_z)': 7001.0, 'collet base bearing on the stand floor, d 105.0 (11749 mm2 at printed.yield_z)': 234973.0, 'plinth wall at the drain pockets (21066 mm2 at printed.yield_z)': 421315.0, 'pad on the C top wall (5280 mm2 at 110 MPa, ASSUMED 6063-T5)': 580800.0}; the 4 x M6 pad joint carries no N5 (bearing joint), see case pad_joint_lateral",
+  "sf": 3.247,
+  "basis": "N5 down the stand path in compression; governing: collet ledge shear, d 90.0 (root cylinder 700.1 mm2 at 0.5 x printed_pla.yield_z); elements (N): {'collet ledge shear, d 90.0 (root cylinder 700.1 mm2 at 0.5 x printed_pla.yield_z)': 5951.0, 'collet base bearing on the stand floor, d 105.0 (11749 mm2 at printed_pla.yield_z)': 199727.0, 'plinth wall at the drain pockets (21066 mm2 at printed_pla.yield_z)': 358117.0, 'pad on the C top wall (5280 mm2 at 110 MPa, ASSUMED 6063-T5)': 580800.0}; the 4 x M6 pad joint carries no N5 (bearing joint), see case pad_joint_lateral",
   "closes": "R2-13, G-1, T-030, T-038"
  },
  "core_axial_n5": {
@@ -19,26 +19,26 @@
  },
  "saddle_hold_x": {
   "load": 656.2345932621199,
-  "capacity": 1350.0,
+  "capacity": 1530.0,
   "unit": "N",
-  "sf": 2.057,
-  "basis": "x axis: pivot on the stem edge x 30, bars at +-94, far bar 656.2 N (near bar 338.7 N); moment 103.05 N m (stabilizer.lateral_tip_load 100 N at the core top, lever 1030.5 mm from the stand base z_S 81.05), rating.sf_min 2.0; printed.yield_xy 45, yield_z 20 MPa without the creep factor (transient lateral load, as the scratch sf2.py); the T-nut pull-out is ASSUMED (DN 61 (b), no vendor figure, pull test after the design closes); governing: bar bending (13.4 x 7.6 section, arm contact_x to the guide, yield_xy); elements (N): {'flange top bearing (bar contact 13 x 8, yield_z)': 2144.0, 'bar bending (13.4 x 7.6 section, arm contact_x to the guide, yield_xy)': 1350.0, 'bar shear (yield_xy / sqrt 3)': 2645.9, 'guide roof bearing (yield_xy)': 2894.4, 'tower walls tension (2 x 6 x 21, yield_xy)': 11340.0, 'rib root bending (2 ribs 6 x 34, lever 100 - 37, yield_xy)': 1651.4, 'cheek bolt T-nut pull-out (3 bolts, ASSUMED 2045 N)': 3764.3, 'cheek bolt tension and shear interaction (T-nut pull-out and slot lip shank bearing 1490 N)': 2043.4}",
+  "sf": 2.331,
+  "basis": "x axis: pivot on the stem edge x 30, bars at +-94, far bar 656.2 N (near bar 338.7 N); moment 103.05 N m (stabilizer.lateral_tip_load 100 N at the core top, lever 1030.5 mm from the stand base z_S 81.05), rating.sf_min 2.0; printed_pla.yield_xy 51, yield_z 17 MPa without the creep factor (transient lateral load, as the scratch sf2.py); the T-nut pull-out is ASSUMED (DN 61 (b), no vendor figure, pull test after the design closes); governing: bar bending (13.4 x 7.6 section, arm contact_x to the guide, yield_xy); elements (N): {'flange top bearing (bar contact 13 x 8, yield_z)': 1822.4, 'bar bending (13.4 x 7.6 section, arm contact_x to the guide, yield_xy)': 1530.0, 'bar shear (yield_xy / sqrt 3)': 2998.7, 'guide roof bearing (yield_xy)': 3280.3, 'tower walls tension (2 x 6 x 21, yield_xy)': 12852.0, 'rib root bending (2 ribs 6 x 34, lever 100 - 37, yield_xy)': 1871.6, 'cheek bolt T-nut pull-out (3 bolts, ASSUMED 2045 N)': 3764.3, 'cheek bolt tension and shear interaction (T-nut pull-out and slot lip shank bearing 1490 N)': 2043.4}",
   "closes": "DN 63 (aa), plan R-18"
  },
  "saddle_hold_y": {
   "load": 525.765306122449,
-  "capacity": 1350.0,
+  "capacity": 1530.0,
   "unit": "N",
-  "sf": 2.568,
-  "basis": "y axis: pivot on the plinth rim y 98, the two bars at y 0 share the moment, 525.8 N each; moment 103.05 N m (stabilizer.lateral_tip_load 100 N at the core top, lever 1030.5 mm from the stand base z_S 81.05), rating.sf_min 2.0; printed.yield_xy 45, yield_z 20 MPa without the creep factor (transient lateral load, as the scratch sf2.py); the T-nut pull-out is ASSUMED (DN 61 (b), no vendor figure, pull test after the design closes); governing: bar bending (13.4 x 7.6 section, arm contact_x to the guide, yield_xy); elements (N): {'flange top bearing (bar contact 13 x 8, yield_z)': 2144.0, 'bar bending (13.4 x 7.6 section, arm contact_x to the guide, yield_xy)': 1350.0, 'bar shear (yield_xy / sqrt 3)': 2645.9, 'guide roof bearing (yield_xy)': 2894.4, 'tower walls tension (2 x 6 x 21, yield_xy)': 11340.0, 'rib root bending (2 ribs 6 x 34, lever 100 - 37, yield_xy)': 1651.4, 'cheek bolt T-nut pull-out (3 bolts, ASSUMED 2045 N)': 3764.3, 'cheek bolt tension and shear interaction (T-nut pull-out and slot lip shank bearing 1490 N)': 2043.4}",
+  "sf": 2.91,
+  "basis": "y axis: pivot on the plinth rim y 98, the two bars at y 0 share the moment, 525.8 N each; moment 103.05 N m (stabilizer.lateral_tip_load 100 N at the core top, lever 1030.5 mm from the stand base z_S 81.05), rating.sf_min 2.0; printed_pla.yield_xy 51, yield_z 17 MPa without the creep factor (transient lateral load, as the scratch sf2.py); the T-nut pull-out is ASSUMED (DN 61 (b), no vendor figure, pull test after the design closes); governing: bar bending (13.4 x 7.6 section, arm contact_x to the guide, yield_xy); elements (N): {'flange top bearing (bar contact 13 x 8, yield_z)': 1822.4, 'bar bending (13.4 x 7.6 section, arm contact_x to the guide, yield_xy)': 1530.0, 'bar shear (yield_xy / sqrt 3)': 2998.7, 'guide roof bearing (yield_xy)': 3280.3, 'tower walls tension (2 x 6 x 21, yield_xy)': 12852.0, 'rib root bending (2 ribs 6 x 34, lever 100 - 37, yield_xy)': 1871.6, 'cheek bolt T-nut pull-out (3 bolts, ASSUMED 2045 N)': 3764.3, 'cheek bolt tension and shear interaction (T-nut pull-out and slot lip shank bearing 1490 N)': 2043.4}",
   "closes": "DN 63 (aa), plan R-18"
  },
  "saddle_torque": {
   "load": 53.191489361702125,
-  "capacity": 2736.0,
+  "capacity": 3100.8,
   "unit": "N",
-  "sf": 51.437,
-  "basis": "collet torque loads.torque_design (10 N m) about z as a couple on the two bars at +-94: 53.2 N per bar on the pocket wall; the key peg is a backup, not counted; governing: bar side bearing on the pocket wall (7.6 x 8, yield_xy); elements (N): {'bar side bearing on the pocket wall (7.6 x 8, yield_xy)': 2736.0}",
+  "sf": 58.295,
+  "basis": "collet torque loads.torque_design (10 N m) about z as a couple on the two bars at +-94: 53.2 N per bar on the pocket wall; the key peg is a backup, not counted; governing: bar side bearing on the pocket wall (7.6 x 8, yield_xy); elements (N): {'bar side bearing on the pocket wall (7.6 x 8, yield_xy)': 3100.8}",
   "closes": "DN 63 (aa), plan R-18"
  },
  "_cases_8_5": {
@@ -51,7 +51,7 @@
     "d": 90.0,
     "collet_key_force_N": 120.2,
     "collet_key_bearing_MPa": 6.91,
-    "collet_key_sf_on_yield_xy": 6.51
+    "collet_key_sf_on_yield_xy": 7.38
    },
    "lateral_100N": {
     "core_top_z": 1111.55,
@@ -61,7 +61,7 @@
     "couple_N_Lbuilt": 1192.6,
     "contact_MPa_L96": 0.483,
     "contact_MPa_Lbuilt": 0.355,
-    "contact_sf_Lbuilt_on_yield_xy": 126.78,
+    "contact_sf_Lbuilt_on_yield_xy": 143.68,
     "note": "1000 mm core, tip load at the core top; couple over 2/3 of the grip length; contact on a band L/3 x d; built L 112, L 96 for reference"
    }
   },
@@ -101,34 +101,34 @@
  },
  "column_foot": {
   "load": 282.5,
-  "capacity": 585.4,
+  "capacity": 660.2,
   "unit": "N m",
-  "sf": 2.072,
-  "basis": "one-pad N5 1832.41 N at pad s 167.06 t 90.96: foot moment 282.5 N m; ribbed saddle (4 perimeters x 0.45 = 1.80 skin per face, infill not credited); N5 axial credit: N5 x 30 mm = 55.0 N m (bolt SF on moment alone: 11.14, with N5: 11.34); governing: plate wing + bar rib at the wing root (skins only, rib 10 x 46.7, bolt-row couple 0.284 N m per N m); elements (N m): {'socket root section, skins only, in the layer plane (84.6 outside, wall 12, 4 ribs 12 x 20; Z 23910 mm3, yield_xy x creep 36.0 MPa)': 860.8, 'wall panel strip, skins only, across the layers (span 24.3, yield_z x creep 16.0 MPa, contact 5.13 MPa at skin yield)': 621.4, 'plate wing + bar rib at the wing root (skins only, rib 10 x 46.7, bolt-row couple 0.284 N m per N m)': 585.4, 'M6 8.8 bolt tension 0.9 proof (far bolt 758 N at 227.5 N m net of N5; credit +55.0 N m)': 3202.6, 'M6 fender washer 18 OD bearing on the printed plate (yield_z x creep)': 1112.2}; T-nut pull-out (PZRT 3030): no vendor figure, worst bolt 758 N, needs 1517 N",
+  "sf": 2.337,
+  "basis": "one-pad N5 1832.41 N at pad s 167.06 t 90.96: foot moment 282.5 N m; ribbed saddle (4 perimeters x 0.45 = 1.80 skin per face, infill not credited); N5 axial credit: N5 x 30 mm = 55.0 N m (bolt SF on moment alone: 11.14, with N5: 11.34); governing: wall panel strip, skins only, across the layers (span 24.3, yield_z x creep 17.0 MPa, contact 5.45 MPa at skin yield); elements (N m): {'socket root section, skins only, in the layer plane (84.6 outside, wall 12, 4 ribs 12 x 20; Z 23910 mm3, yield_xy x creep 51.0 MPa)': 1219.4, 'wall panel strip, skins only, across the layers (span 24.3, yield_z x creep 17.0 MPa, contact 5.45 MPa at skin yield)': 660.2, 'plate wing + bar rib at the wing root (skins only, rib 10 x 46.7, bolt-row couple 0.284 N m per N m)': 829.3, 'M6 8.8 bolt tension 0.9 proof (far bolt 758 N at 227.5 N m net of N5; credit +55.0 N m)': 3202.6, 'M6 fender washer 18 OD bearing on the printed plate (yield_z x creep)': 1178.3}; T-nut pull-out (PZRT 3030): no vendor figure, worst bolt 758 N, needs 1517 N",
   "closes": "R2-16g, T-001"
  },
  "foot_saddle_a": {
   "load": 282.5,
-  "capacity": 585.4,
+  "capacity": 660.2,
   "unit": "N m",
-  "sf": 2.072,
+  "sf": 2.337,
   "basis": "same case as column_foot; see column_foot",
   "closes": "DN 63 (f)"
  },
  "top_guide_stall_up": {
   "load": 402.61,
-  "capacity": 1711.9,
+  "capacity": 1818.9,
   "unit": "N",
-  "sf": 4.252,
-  "basis": "liftload.f_stall_up up on the stop face at r 205.0; lever 76.0 to the pivot s 281; 4 x M6 into D8 inserts at s 255 / 276; governing: heat-set insert pull-out (D8 x 12, shear 0.5 x yield_z x creep; worst 567 N); elements (N): {'heat-set insert pull-out (D8 x 12, shear 0.5 x yield_z x creep; worst 567 N)': 1711.9, 'M6 8.8 bolt tension (0.9 proof)': 7444.4, 'cap root bending at s 281 (60 x 47.16, yield_xy x creep, lever 76.0)': 10535.0}",
+  "sf": 4.518,
+  "basis": "liftload.f_stall_up up on the stop face at r 205.0; lever 76.0 to the pivot s 281; 4 x M6 into D8 inserts at s 255 / 276; governing: heat-set insert pull-out (D8 x 12, shear 0.5 x yield_z x creep; worst 567 N); elements (N): {'heat-set insert pull-out (D8 x 12, shear 0.5 x yield_z x creep; worst 567 N)': 1818.9, 'M6 8.8 bolt tension (0.9 proof)': 7444.4, 'cap root bending at s 281 (60 x 47.16, yield_xy x creep, lever 76.0)': 14924.7}",
   "closes": "G-7, R2-1"
  },
  "tower_stall_up": {
   "load": 402.61,
-  "capacity": 2199.1,
+  "capacity": 2336.6,
   "unit": "N",
-  "sf": 5.462,
-  "basis": "402.61 N stall-up reaction down the tower on one of two M8 rods (cell bores s 326, t +-15; stall moment 42.7 N m at the stop boss); governing: M8 washer bearing on the pocket floor (D16, printed yield_z x creep), one rod; elements (N): {'M8 rod 4.8 tension (0.9 x 310 MPa proof, ASSUMED class 4.8, As 36.6), one rod': 10211.4, 'M8 washer bearing on the pocket floor (D16, printed yield_z x creep), one rod': 2199.1, 'M8 thread tapped 20 deep in the column cell bore (0.5 pi d Le x 0.6 x 110 MPa ASSUMED 6063-T5), one rod': 16587.6}",
+  "sf": 5.804,
+  "basis": "402.61 N stall-up reaction down the tower on one of two M8 rods (cell bores s 326, t +-15; stall moment 42.7 N m at the stop boss); governing: M8 washer bearing on the pocket floor (D16, printed yield_z x creep), one rod; elements (N): {'M8 rod 4.8 tension (0.9 x 310 MPa proof, ASSUMED class 4.8, As 36.6), one rod': 10211.4, 'M8 washer bearing on the pocket floor (D16, printed yield_z x creep), one rod': 2336.6, 'M8 thread tapped 20 deep in the column cell bore (0.5 pi d Le x 0.6 x 110 MPa ASSUMED 6063-T5), one rod': 16587.6}",
   "closes": "DN 63 tower"
  },
  "loadcell_seat_clamp": {
@@ -144,7 +144,7 @@
   "capacity": 512.8,
   "unit": "N",
   "sf": 5.128,
-  "basis": "stabilizer.lateral_tip_load at the ring mid-plane, lever 195 to the block centre (19.50 N m); governing: HGH15CA static moment (MP/MY 100 N m, ASSUMED catalogue); elements (N): {'HGH15CA static moment (MP/MY 100 N m, ASSUMED catalogue)': 512.8, 'M4 8.8 bolt tension (2 bolts, 26 spacing)': 1498.5, 'printed flange pull-through under the 40 x 40 x 3 plate (yield_z x creep)': 3277.6, 'arm M5 insert pull-out (D6.4 x 8 deep, 3 inserts per side at lever 49)': 970.0}",
+  "basis": "stabilizer.lateral_tip_load at the ring mid-plane, lever 195 to the block centre (19.50 N m); governing: HGH15CA static moment (MP/MY 100 N m, ASSUMED catalogue); elements (N): {'HGH15CA static moment (MP/MY 100 N m, ASSUMED catalogue)': 512.8, 'M4 8.8 bolt tension (2 bolts, 26 spacing)': 1498.5, 'printed flange pull-through under the 40 x 40 x 3 plate (yield_z x creep)': 3482.5, 'arm M5 insert pull-out (D6.4 x 8 deep, 3 inserts per side at lever 49)': 1030.7}",
   "closes": "G-3, N18"
  },
  "link_pvc_buckling": {
@@ -152,15 +152,15 @@
   "capacity": 1303.9,
   "unit": "N",
   "sf": 3.239,
-  "basis": "link.fault_load per position on two 3/4 in Sch 40 pipes; one pipe alone: Euler 652 N, sf 1.62; governing: two pipes Euler buckling, pinned-pinned L 722 (E 2234 MPa derated, I 15415 mm4), each carries half; elements (N): {'two pipes Euler buckling, pinned-pinned L 722 (E 2234 MPa derated, I 15415 mm4), each carries half': 1303.9, 'pipe crush on A 215 mm2 at 43.5 MPa derated, two pipes': 18656.4, 'socket M5 cross bolts printed bearing (4 x 5.5 x 6 x yield_xy x creep)': 4752.0}",
+  "basis": "link.fault_load per position on two 3/4 in Sch 40 pipes; one pipe alone: Euler 652 N, sf 1.62; governing: two pipes Euler buckling, pinned-pinned L 722 (E 2234 MPa derated, I 15415 mm4), each carries half; elements (N): {'two pipes Euler buckling, pinned-pinned L 722 (E 2234 MPa derated, I 15415 mm4), each carries half': 1303.9, 'pipe crush on A 215 mm2 at 43.5 MPa derated, two pipes': 18656.4, 'socket M5 cross bolts printed bearing (4 x 5.5 x 6 x yield_xy x creep)': 6732.0}",
   "closes": "DN 63 (d)"
  },
  "tie_segment_lap": {
   "load": 285.0540845979981,
-  "capacity": 1188.0,
+  "capacity": 1683.0,
   "unit": "N",
-  "sf": 4.168,
-  "basis": "tie force bound 570 N (foot moment 282.5 N m over the 496 from the cleat to the column top, foot taken pinned), shared by two arcs; governing: M5 lap bearing in the 6 thick tongue (D5.5 x 6, yield_xy x creep); elements (N): {'M5 lap bearing in the 6 thick tongue (D5.5 x 6, yield_xy x creep)': 1188.0, 'tongue net tension (30 - 5.5) x 6': 5292.0, 'M5 8.8 shear 0.6 x 640 x 14.2': 5452.8, 'tongue shear-out toward the solid strip end (2 planes, e 7.3, 6 thick, 0.6 x yield_xy x creep)': 1894.7}",
+  "sf": 5.904,
+  "basis": "tie force bound 570 N (foot moment 282.5 N m over the 496 from the cleat to the column top, foot taken pinned), shared by two arcs; governing: M5 lap bearing in the 6 thick tongue (D5.5 x 6, yield_xy x creep); elements (N): {'M5 lap bearing in the 6 thick tongue (D5.5 x 6, yield_xy x creep)': 1683.0, 'tongue net tension (30 - 5.5) x 6': 7497.0, 'M5 8.8 shear 0.6 x 640 x 14.2': 5452.8, 'tongue shear-out toward the solid strip end (2 planes, e 7.3, 6 thick, 0.6 x yield_xy x creep)': 2684.2}",
   "closes": "DN 63 tie"
  },
  "t_frame_tipping": {
@@ -173,10 +173,10 @@
  },
  "collet_stack_L112": {
   "load": 1192.6,
-  "capacity": 7763.8,
+  "capacity": 8801.4,
   "unit": "N",
-  "sf": 6.51,
-  "basis": "collet L 112 built; core top z 1111.5, collet top 221.1; moment 89.05 N m; couple 1193 N over 2/3 of L; governing: 10 N m torque: collet key bearing (6.91 MPa); elements (sf on yield_xy): {'lateral 100 N: grip contact band L/3 x d on printed yield_xy (0.355 MPa)': 126.78, '10 N m torque: collet key bearing (6.91 MPa)': 6.51}; N5 on the ledge: core_axial_n5 and stand_path_n5",
+  "sf": 7.38,
+  "basis": "collet L 112 built; core top z 1111.5, collet top 221.1; moment 89.05 N m; couple 1193 N over 2/3 of L; governing: 10 N m torque: collet key bearing (6.91 MPa); elements (sf on yield_xy): {'lateral 100 N: grip contact band L/3 x d on printed yield_xy (0.355 MPa)': 143.68, '10 N m torque: collet key bearing (6.91 MPa)': 7.38}; N5 on the ledge: core_axial_n5 and stand_path_n5",
   "closes": "DN 63 (b)"
  },
  "capture_lift_motor": {

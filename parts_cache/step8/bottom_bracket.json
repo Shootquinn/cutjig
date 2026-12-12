@@ -1,6 +1,6 @@
 {
  "module": "build_parts/ring_brackets.py",
- "make": "printed CF-PC",
+ "make": "printed PLA",
  "material": "printed",
  "moves": true,
  "print_placement": {

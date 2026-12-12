@@ -141,7 +141,7 @@ def export(p=None):
         "features": ["whole stock 644 along y from the crossbar -y face to y %.1f" % g("base.t_stem")[1], "column c and the stand receiver stand on it"]})
     sad = [(f"foot_saddle_{x}", build_saddle(p, x)) for x in "abc"]
     L.export_part("foot_saddle", sad, {
-        "module": "build_parts/frame_t.py", "make": "printed CF-PC, 3 saddles: a and b are mirror images (socket on the bar at +30 / -30 deg), c differs (socket square to the stem); 2 + 1 on the print list (DN 63 (f))", "material": "printed",
+        "module": "build_parts/frame_t.py", "make": "printed PLA, 3 saddles: a and b are mirror images (socket on the bar at +30 / -30 deg), c differs (socket square to the stem); 2 + 1 on the print list (DN 63 (f))", "material": "printed",
         "print_placement": {i: ([[[1, 0, 0], 90.0]] if i[-1] in "ab" else [[[0, 1, 0], 90.0]]) for i, _ in sad},
         "features": ["plate 14 thick: 130 square under the socket and 60 wide wings to 290 along the bar, 60.6 square window for the column foot (0.3 per side)",
                      "socket 84.6 outside, walls 12, to z_S %.2f (120 above the bar top), faces on the column azimuth; four face ribs 12 thick, 20 deep at the plate to the top 20 below the rim; two bar ribs 10 thick, 50 high at the socket tapering to 0 at |u| 135" % (g("jig.datum_a_above_floor") + g("base.t_foot_saddle")[3]),

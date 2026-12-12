@@ -1,7 +1,7 @@
 """Step 8.5 strength ratings (W9 stand_path_n5, node_wedge_n5, core_axial_n5) and the collet length load cases, written to
 results/step8_ratings.json. Pure python (venv):  python build_parts/step8_ratings.py
 Load N5 = stop.rated_load (1832.41 N: 3 x liftload.f_stall_up + w.moving_mass x 9.81; Step 8.75 item 3). Capacity = the load at which the governing element reaches its allowable;
-W9 needs capacity >= rating.sf_min x load. Material allowables are params values (printed.yield_xy, printed.yield_z) or ASSUMED values named in
+W9 needs capacity >= rating.sf_min x load. Material allowables are params values (printed_pla.yield_xy, printed_pla.yield_z) or ASSUMED values named in
 each basis. Geometry is the 8.5 build (step8lib.derived; output/step8)."""
 import json
 import math
@@ -48,7 +48,7 @@ def ratings_86(p, g, out):
     """Step 8.6.3 W9 ratings on the accepted design (Design Note 63). Column frame: s radial, t tangential. Every capacity is arithmetic on the built geometry."""
     N5 = g("stop.rated_load")
     R = g("frame_upper.radius")
-    yxy, yz, cr = g("printed.yield_xy"), g("printed.yield_z"), g("printed.creep_factor")
+    yxy, yz, cr = g("printed_pla.yield_xy"), g("printed_pla.yield_z"), g("printed_pla.creep_factor")
     pxy, pz = yxy * cr, yz * cr                                   # printed allowables after creep
     M10_AS, M10_AD, M6_AS = 58.0, 78.5, 20.1
     pad_s = R - 143.94                                            # lever of record descent.cleat_moment = 266.7 N m / N5
@@ -402,9 +402,9 @@ def ratings_saddle(p, g, out, m_pad):
     """DN 63 (aa), research/sean/cr_scratch/step8.75_designer_saddle2.md (method of the scratch sf2.py). The 100 N lateral at the core top (stabilizer.lateral_tip_load, moment m_pad N m
     about the stand base) is held by the two hand-slid bars bearing on the flange top and by the 3 + 3 cheek bolts. Rigid-body split: x axis (across the stem, pivot on the stem edge, bars at
     +-contact_x) the far bar takes M l / sum l^2 (levers 30 + contact_x and contact_x - 30); y axis (along the stem, pivot on the plinth rim, both bars at y 0) each bar M / (2 r).
-    Allowables are the printed.yield_xy and printed.yield_z values as written (the 100 N lateral is a transient load, as in the scratch sf2.py; the printed.creep_factor 0.8 is a modulus factor
+    Allowables are the printed_pla.yield_xy and printed_pla.yield_z values as written (the 100 N lateral is a transient load, as in the scratch sf2.py; the printed_pla.creep_factor 1.0 (no creep knock-down, DN 63 (aa)) is a modulus factor
     at <= 10 % of yield and is not applied here). Capacity of an element = the bar force at which it reaches its allowable."""
-    yxy, yz = g("printed.yield_xy"), g("printed.yield_z")
+    yxy, yz = g("printed_pla.yield_xy"), g("printed_pla.yield_z")
     mm = m_pad * 1000.0
     xc, lc = g("saddle.contact_x"), g("saddle.contact_len")
     tip, back, hy, z0, z1, _ch = g("saddle.bar")
@@ -435,7 +435,7 @@ def ratings_saddle(p, g, out, m_pad):
     ax, ay = stem_half + xc, xc - stem_half
     t_far, t_near = mm * ax / (ax * ax + ay * ay), mm * ay / (ax * ax + ay * ay)
     t_y = mm / (2.0 * g("saddle.plinth_r"))
-    common = ("moment %.2f N m (stabilizer.lateral_tip_load 100 N at the core top, lever %.1f mm from the stand base z_S 81.05), rating.sf_min %.1f; printed.yield_xy %.0f, yield_z %.0f MPa without the creep factor "
+    common = ("moment %.2f N m (stabilizer.lateral_tip_load 100 N at the core top, lever %.1f mm from the stand base z_S 81.05), rating.sf_min %.1f; printed_pla.yield_xy %.0f, yield_z %.0f MPa without the creep factor "
               "(transient lateral load, as the scratch sf2.py); the T-nut pull-out is ASSUMED (DN 61 (b), no vendor figure, pull test after the design closes)" % (m_pad, m_pad * 1000.0 / 100.0, g("rating.sf_min"), yxy, yz))
     _put(out, "saddle_hold_x", t_far, "N", el, "x axis: pivot on the stem edge x %.0f, bars at +-%.0f, far bar %.1f N (near bar %.1f N); %s" % (stem_half, xc, t_far, t_near, common), "DN 63 (aa), plan R-18")
     _put(out, "saddle_hold_y", t_y, "N", el, "y axis: pivot on the plinth rim y %.0f, the two bars at y 0 share the moment, %.1f N each; %s" % (g("saddle.plinth_r"), t_y, common), "DN 63 (aa), plan R-18")
@@ -450,7 +450,7 @@ def main():
     q = L.derived(p)
     N5 = g("stop.rated_load")
     sf = g("rating.sf_min")
-    yxy, yz = g("printed.yield_xy"), g("printed.yield_z")
+    yxy, yz = g("printed_pla.yield_xy"), g("printed_pla.yield_z")
     ds = g("core.diameters")
     w_s, nseg = g("collet.slit_width_seed"), g("collet.segment_count")
     seat_h, seat_w = g("collet.core_seat_height"), g("collet.core_seat_width")
@@ -475,9 +475,9 @@ def main():
         pass
     a_pad = g("profile.width") * g("base.stand_node_size")[1] - 2 * slot_open * g("base.stand_node_size")[1]
     c_pad = a_pad * AL_YIELD
-    elems = {"collet ledge shear, d %.1f (root cylinder %.1f mm2 at 0.5 x printed.yield_z)" % (d0, a_ledge): c_ledge,
-             "collet base bearing on the stand floor, d %.1f (%.0f mm2 at printed.yield_z)" % (d1, a_base): c_base,
-             "plinth wall at the drain pockets (%.0f mm2 at printed.yield_z)" % a_wall: c_wall,
+    elems = {"collet ledge shear, d %.1f (root cylinder %.1f mm2 at 0.5 x printed_pla.yield_z)" % (d0, a_ledge): c_ledge,
+             "collet base bearing on the stand floor, d %.1f (%.0f mm2 at printed_pla.yield_z)" % (d1, a_base): c_base,
+             "plinth wall at the drain pockets (%.0f mm2 at printed_pla.yield_z)" % a_wall: c_wall,
              "pad on the C top wall (%.0f mm2 at %.0f MPa, ASSUMED 6063-T5)" % (a_pad, AL_YIELD): c_pad}
     gov = min(elems, key=elems.get)
     out["stand_path_n5"] = {"load": N5, "capacity": round(elems[gov], 1), "unit": "N", "sf": round(elems[gov] / N5, 3),

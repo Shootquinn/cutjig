@@ -2,7 +2,7 @@
 
 This file lists the 41 printed parts with print orientation, mass, hours and print order.
 
-The plan is 298.3 h against the 300 h cap, a margin of 1.7 h. It comes from the model volume at a working print rate of 20 cm3/h, and the slicer pass replaces it with real hours. Mass is the solid CF-PC mass at 1250 kg/m3, so filament use is lower. Hours each are the planned machine hours of the part group divided by its count. Part is the model file name.
+The plan is 298.3 h against the 300 h cap, a margin of 1.7 h. It comes from the model volume at a working print rate of 20 cm3/h, and the slicer pass replaces it with real hours. Mass is the solid PLA mass at 1240 kg/m3, so filament use is lower. Hours each are the planned machine hours of the part group divided by its count. Part is the model file name.
 
 ## Printed parts
 
@@ -21,7 +21,7 @@ The plan is 298.3 h against the 300 h cap, a margin of 1.7 h. It comes from the 
 | tower | 3 | upright on its base flange, axis along printer Z; guide cap flat | 160.0 | 168.6 | 299.0 | 1.452 | 13.90 | 41.7 |  | tower |
 | wingnut | 1 | skirt bottom on the bed | 225.5 | 225.5 | 60.2 | 0.482 | 13.00 | 13.0 |  | wingnut |
 
-The build with one collet size prints in 243.4 h (one collet is 9.2 h). Filament use is about 7.5 kg (extruded, support and brim volume at 1.25 g/cm3).
+The build with one collet size prints in 243.4 h (one collet is 9.2 h). Filament use is about 7.4 kg (extruded, support and brim volume at 1.25 g/cm3).
 
 ## Print order
 

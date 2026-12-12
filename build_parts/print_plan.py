@@ -1,4 +1,4 @@
-"""Step 8.6.4 print plan and machine hours for the printed CF-PC parts (one printer, 300 mm bed).
+"""Step 8.6.4 print plan and machine hours for the printed PLA parts (one printer, 300 mm bed).
 Two entry points:
   freecadcmd build_parts/print_plan.py     measures volume and surface area of every printed instance in output/step8 and writes results/step8_print_geom.json
   python build_parts/print_plan.py         reads that file, applies PLAN, writes results/step8_print_time.json and prints the table

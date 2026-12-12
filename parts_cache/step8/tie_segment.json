@@ -1,6 +1,6 @@
 {
  "module": "build_parts/tie_ring.py",
- "make": "printed CF-PC, 9 in all: 6 ring arcs and 3 bridge arcs (tie_seg_2, 5, 8) outboard of the motors and hood (DN 63 (a), (i), DN 62 (b))",
+ "make": "printed PLA, 9 in all: 6 ring arcs and 3 bridge arcs (tie_seg_2, 5, 8) outboard of the motors and hood (DN 63 (a), (i), DN 62 (b))",
  "material": "printed",
  "print_placement": {
   "tie_seg_1": [],

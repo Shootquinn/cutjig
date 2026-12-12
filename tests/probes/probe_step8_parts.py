@@ -174,7 +174,7 @@ def main():
     g = lambda k: L.G(p, k)
     q = L.derived(p)
     D = g("jig.datum_a_above_floor")
-    dens = {"printed": g("printed.density"), "steel": L.DENSITY_NOTE["steel"], "aluminium": L.DENSITY_NOTE["aluminium"], "ptfe": L.DENSITY_NOTE["ptfe"]}
+    dens = {"printed": g("printed_pla.density"), "steel": L.DENSITY_NOTE["steel"], "aluminium": L.DENSITY_NOTE["aluminium"], "ptfe": L.DENSITY_NOTE["ptfe"]}
     quinn = {ps: LEG.apply_json(L.quinn(ps)) for ps in POSES}      # DN 63 (z) named exception
     shapes, meta, owner = {}, {}, {}
     for pid in PARTS85:

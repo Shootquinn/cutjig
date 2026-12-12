@@ -285,7 +285,7 @@ def test_control_R17_zero_and_known_bad():
 
 def saddle_elements(p):
     """Independent recompute of the saddle element capacities (N of bar force) and the loads: method of the scratch sf2.py, written here from the params leaves."""
-    yxy, yz = K("printed.yield_xy", p), K("printed.yield_z", p)
+    yxy, yz = K("printed_pla.yield_xy", p), K("printed_pla.yield_z", p)
     d0 = K("jig.datum_a_above_floor", p)
     core_top = d0 + K("icd.floor_above_datum_a", p) + K("collet.core_seat_height", p) + max(K("core.length_capture", p), K("core.length_optional", p))
     m = K("stabilizer.lateral_tip_load", p) * (core_top - d0)
@@ -360,7 +360,7 @@ def test_control_R18_zero_and_known_bad():
 def tie_zone_errors(rec, p, zone):
     sfm = K("rating.sf_min", p)
     lap_len, lap_t, _hole = K("frame_upper.tie_lap", p)
-    pxy = K("printed.yield_xy", p) * K("printed.creep_factor", p)
+    pxy = K("printed_pla.yield_xy", p) * K("printed_pla.creep_factor", p)
     strip = min(lap_len, zone / 2.0 * 1000.0 / lap_t / 57.0)
     shear = 2.0 * (strip / 2.0) * lap_t * 0.6 * pxy
     r = rec.get("tie_segment_lap")

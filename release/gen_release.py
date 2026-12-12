@@ -126,7 +126,7 @@ for stem, m in PARTS.items():
 PRINT_TOTAL = round(sum(PRINT_H.values()), 1)
 collet_each = PT["groups"]["collet"]["machine_h"] / 7
 H_ONE = PT["total_machine_h_one_collet_size"]
-FIL_KG = sum(g["extruded_cm3"] + g["support_cm3"] + g["brim_cm3"] for g in PT["groups"].values()) * RC.leaf(P, "printed.density") / 1e6
+FIL_KG = sum(g["extruded_cm3"] + g["support_cm3"] + g["brim_cm3"] for g in PT["groups"].values()) * RC.leaf(P, "printed_pla.density") / 1e6
 
 # print queue: slicer pass first; one collet size; other collets on demand
 QUEUE = [
@@ -167,7 +167,7 @@ def print_list_md():
     n_pr = sum(r[1] for r in PRINT_ROWS)
     s = f"# Print list\n\nThis file lists the {n_pr} printed parts with print orientation, mass, hours and print order.\n\n"
     s += (f"The plan is {PRINT_TOTAL} h against the {RC.HOURS_CAP:g} h cap, a margin of {round(RC.HOURS_CAP - PRINT_TOTAL, 1)} h. It comes from the model volume at a working print rate of {PT['rate_cm3_per_h']:g} cm3/h, and the slicer pass replaces it with real hours. "
-          f"Mass is the solid CF-PC mass at {RC.leaf(P, 'printed.density'):g} kg/m3, so filament use is lower. Hours each are the planned machine hours of the part group divided by its count. "
+          f"Mass is the solid PLA mass at {RC.leaf(P, 'printed_pla.density'):g} kg/m3, so filament use is lower. Hours each are the planned machine hours of the part group divided by its count. "
           "Part is the model file name.\n\n")
     s += "## Printed parts\n\n" + table(["Part", "Qty", "Orientation", "Bbox x", "Bbox y", "Bbox z", "Mass kg each", "Hours each", "Hours total", "Real hours (record)", "Plain name"],
                                          [r + [NAME[r[0]]] for r in PRINT_ROWS])
@@ -237,7 +237,7 @@ WHY = {
     "roller_carrier": "the track roller stud bearing fails in a printed part",
     "top_guide": f"takes the stall force of {STALL_N:g} N at the nut stop face; a printed guide fails",
     "jackscrew": "carries the thread and the bearing journals",
-    "washer": "PTFE sheet; the printer prints CF-PC only",
+    "washer": "PTFE sheet; the printer prints PLA only",
 }
 
 
@@ -259,7 +259,7 @@ def built_rows():
             continue
         n = cnt(stem)
         if m["material"] == "printed":
-            rows.append([stem, stem, "printed", n, "CF-PC (Prusament PC Blend Carbon Fiber)", f"{PRINT_H.get(stem, 0):.1f} h planned"])
+            rows.append([stem, stem, "printed", n, RC.leaf(P, "printed_pla.material_grade"), f"{PRINT_H.get(stem, 0):.1f} h planned"])
         elif stem in ("column", "t_crossbar", "t_stem"):
             ln = round(PARTS_LEN[stem])
             rows.append([stem, stem, "whole-8020", n, f"30-6060 on hand, {ln} whole", "no cut"])
@@ -390,7 +390,7 @@ def bom_md():
         OPEN.append((value, where, closes, closed_at))
         return f"OI-{len(OPEN)}"
 
-    spools = math.ceil(FIL_KG / 0.8)
+    spools = math.ceil(FIL_KG / 1.0)                                         # Prusament PLA 1 kg spool (https://www.prusa3d.com/product/prusament-pla-prusa-orange-1kg/)
     o_bear = oi("Anchor and guide bearing bore and seat sizes (ID 10 x OD 26)", "Bought: Anchor and guide bearings", "Confirm the bearing size against the lift-stack note in the top-end release before ordering", "before the bearings are ordered")
     o_coup = oi("Shaft coupling bore sizes (motor shaft 5 mm, screw end D8)", "Bought: Shaft coupling", "Measure the motor shaft in hand and the turned screw end; order the coupling bores to match", "before the couplings are ordered")
     o_drv = oi("Step-stick driver model and Vref setting", "Bought: step-stick drivers", f"Name the driver model at the bench, set Vref {VREF_V:g} V with a meter and confirm from the driver datasheet that this Vref gives the motor rated current of {L_('liftmotor.rated_current'):.1f} A (the stall force {STALL_N:g} N assumes it) before the first powered check", "assembly step 23")
@@ -425,7 +425,7 @@ def bom_md():
         ["Home switch", "microswitch, 2 x M2.5", 3, 0, "on hand", "owned", 0, "DECLARED (owned)", "mounts on the top guide with 2 M2.5 screws"],
         ["Grease", "KP2K-30 (DIN 51502, NLGI 2 EP)", 1, 0, "buy", "buy", 1, "DECLARED", "for the lift nuts and lead screws"],
         ["Steel shim set", f"steel shim stock {SHIM_TXT}", 1, 0, "buy", "buy", 1, "DECLARED", f"goes under the three descent pads, set coplanar to {PAD_TOL:g} mm"],
-        ["Filament", "Prusament PC Blend Carbon Fiber, 800 g spool", spools, 1, "buy", "buy", spools + 1, "DERIVED", f"{FIL_KG:.1f} kg from the print plan; {spools} spools = {spools * 0.8:.1f} kg, one more for reprints"],
+        ["Filament", "Prusament PLA, 1000 g spool", spools, 1, "buy", "buy", spools + 1, "DERIVED", f"{FIL_KG:.1f} kg from the print plan; {spools} spools = {spools * 1.0:.1f} kg, one more for reprints"],
     ]
     s += "\n## Bought\n\n" + table(["Item", "SKU or standard", "Qty", "Spares", "Owned", "Status", "Buy", "Basis", "Note"], bought)
     s += "\n## Stock to buy\n\n"

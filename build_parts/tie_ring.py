@@ -1,4 +1,4 @@
-"""Step 8.6.3 tie ring (Design Notes 62 (b), 63 (a)): nine printed CF-PC arcs, r 290 to 347, 12 thick, flush with the column tops (z_S 1609.05 to 1621.05),
+"""Step 8.6.3 tie ring (Design Notes 62 (b), 63 (a)): nine printed PLA arcs, r 290 to 347, 12 thick, flush with the column tops (z_S 1609.05 to 1621.05),
 3 per bay between the tower wings. Arc ends are half-lapped (6 + 6, 30 long, one M5 per lap); the outer arcs of each bay lap onto the tower wing tongue.
 Step 8.6.5 (Design Note 63 (i), B1 (ii)): the middle arc of each bay (tie_seg_2, 5, 8) is a printed bridge arc: the two lap tongues, a leg up each tongue's outer
 edge to a straight span 10 outboard of Quinn's motor and hood at their highest extent (frame_upper.tie_bridge: clearance, span width). Same lap joints and holes.
@@ -121,7 +121,7 @@ def export(p=None):
     d = dims(p)
     arcs = build_all(p)
     L.export_part("tie_segment", arcs, {
-        "module": "build_parts/tie_ring.py", "make": "printed CF-PC, 9 in all: 6 ring arcs and 3 bridge arcs (tie_seg_2, 5, 8) outboard of the motors and hood (DN 63 (a), (i), DN 62 (b))", "material": "printed", "print_placement": {i: [] for i, _ in arcs},
+        "module": "build_parts/tie_ring.py", "make": "printed PLA, 9 in all: 6 ring arcs and 3 bridge arcs (tie_seg_2, 5, 8) outboard of the motors and hood (DN 63 (a), (i), DN 62 (b))", "material": "printed", "print_placement": {i: [] for i, _ in arcs},
         "features": ["annulus r %.0f to %.0f, 12 thick, z_S %.2f to %.2f, 3 arcs per bay between the tower wings (|t| 80)" % (d["ri"], d["ro"], d["z0"], d["z0"] + d["t"]),
                      "half-lap joints 30 long (6 + 6), 1 x D5.5 per lap (M5 x 20 and nut under the lower tongue)",
                      "bridge arcs tie_seg_2, 5, 8: lap tongues, 30 wide legs |x| 75 to 105 out to a straight span 30 wide, 10.0 outboard of the hood at its highest extent (frame_upper.tie_bridge)",

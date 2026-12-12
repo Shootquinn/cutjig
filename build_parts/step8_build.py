@@ -37,7 +37,7 @@ def main():
         m = load("receiver")
         sol, holes, rec = m.step8_stand_receiver(p)
         L.export_part("stand_receiver", [("stand_receiver", sol)], {
-            "module": "build_parts/receiver.py", "make": "printed CF-PC", "material": "printed", "print_placement": {"stand_receiver": []},
+            "module": "build_parts/receiver.py", "make": "printed PLA", "material": "printed", "print_placement": {"stand_receiver": []},
             "holes_design": {"stand_receiver": holes}, "record": rec,
             "features": ["plinth flange 6 / bolt cavity 8 / floor 6", "one blind D6.6 x 6 key hole in the flange underside at stand.key_hole (DN 63 (aa))", "4 drain pockets 14 x 8",
                          "receiver.floor_hole_dia 80 floor hole (driver reach)", "register bore, key slot 37 deg, collet torque-key slot -53 deg",
@@ -46,7 +46,7 @@ def main():
         m = load("collet_family")
         fam = m.step8_family(p)
         L.export_part("collet", [(i, s) for i, s, _ in fam], {
-            "module": "build_parts/collet_family.py", "make": "printed", "material": "printed", "print_placement": {i: [] for i, _, _ in fam},
+            "module": "build_parts/collet_family.py", "make": "printed PLA", "material": "printed", "print_placement": {i: [] for i, _, _ in fam},
             "records": {i: r for i, _, r in fam},
             "features": ["full-length 10 deg cone (collet.cone_length = collet.length)", "bore d + 2 with core seat ledge 2.5 x 3",
                          "12 alternating slits ending at D8 relief holes", "rim notches by family index", "torque key at -53 deg (R2-18a)"]})
@@ -54,13 +54,13 @@ def main():
         m = load("holder")
         sol, rec = m.step8_holder(p)
         L.export_part("holder", [("holder", sol)], {
-            "module": "build_parts/holder.py", "make": "printed", "material": "printed", "print_placement": {"holder": m.step8_holder_rot()},
+            "module": "build_parts/holder.py", "make": "printed PLA", "material": "printed", "print_placement": {"holder": m.step8_holder_rot()},
             "record": rec, "features": ["tube with full-length inner cone", "flange", "collar", "key 11.56 at 37 deg", "notch for the collet key", "4 x M6 tapped D5.0 x 12 (no insert), D6.6 clearance through the collar ring"]})
     if "nut" in want:
         m = load("nut")
         sol, rec = m.step8_wingnut(p)
         L.export_part("wingnut", [("wingnut", sol)], {
-            "module": "build_parts/nut.py", "make": "printed", "material": "printed", "print_placement": {"wingnut": []}, "record": rec,
+            "module": "build_parts/nut.py", "make": "printed PLA", "material": "printed", "print_placement": {"wingnut": []}, "record": rec,
             "features": ["internal thread: helical groove cut as a male stud (stud-subtract, BSpline faces)", "washer pocket, 3 press pads, tab", "dust skirt", "2 wings span 230",
                          "4 tommy bosses"]})
     if "washer" in want:

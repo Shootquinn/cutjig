@@ -1,5 +1,5 @@
 """Step 8.6.3 PVC links (Design Note 63 (d)): three double links at 90 / 210 / 330, r 150, two 3/4 in Sch 40 PVC pipes per link (40 apart in t) between the drill ring
-underside and the stabilizer ring top, each end in one printed CF-PC double socket (45 tall, 35 deep bore, 10 floor) bolted to the ring face with 4 x M5 into heat-set
+underside and the stabilizer ring top, each end in one printed PLA double socket (45 tall, 35 deep bore, 10 floor) bolted to the ring face with 4 x M5 into heat-set
 inserts. Link frame: s radial at the link azimuth, t tangential. Run through step8_build.py (STEP8_PARTS=link)."""
 import math
 import os
@@ -70,7 +70,7 @@ def export(p=None):
         "features": ["OD 26.67, wall 2.87, cut length %.1f, two per link position 40 apart in t, r 150, 35 into each socket" % d["L"]]})
     socks = [(f"link_socket_{int(a)}_{e}", build_socket(p, a, e)) for a in d["az"] for e in ("top", "bot")]
     L.export_part("link_socket", socks, {
-        "module": "build_parts/link.py", "make": "printed CF-PC double socket, one per position per end (DN 63 (d))", "material": "printed", "moves": True,
+        "module": "build_parts/link.py", "make": "printed PLA double socket, one per position per end (DN 63 (d))", "material": "printed", "moves": True,
         "print_placement": {f"link_socket_{int(a)}_{e}": [[[0, 0, 1], -float(a)]] for a in d["az"] for e in ("top", "bot")},   # rotated back by the position azimuth so the footprint is square to the bed (as top_bracket); bores stay along Z
         "features": ["45 tall, 110 x 50, two D%.2f bores 35 deep (10 floor), 4 x D%.1f M5 heat-set insert holes to the ring face" % (d["bore"], d["bolts"][2]),
                      "M5 cross pin through socket and pipe at fit-up"]})

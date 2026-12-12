@@ -1,4 +1,4 @@
-"""stand_receiver as a PartDesign Body (Step 8.75 B5a). Printed CF-PC cup on the stand node pad, jig frame, Body.Placement identity, heights in the sketch offsets.
+"""stand_receiver as a PartDesign Body (Step 8.75 B5a). Printed PLA cup on the stand node pad, jig frame, Body.Placement identity, heights in the sketch offsets.
 Feature tree: Revolution Cup (plinth flange, floor, floor hole D80, register bore with chamfer, thread major cylinder); Pocket BoltCavity (D88 x 8);
 Hole KeyHole (blind D6.6 x 6 in the flange underside at stand.key_hole, DN 63 (aa)); Pocket DrainPockets (4 x 14 x 8); Pocket KeySlot (37 deg); Pocket ColletKeySlot (-53 deg);
 Boolean Thread (OCCT tool: the 6-turn helical groove, cadlib.thread_ridge_stud; a sketch cannot express a helicoid and SubtractiveHelix is not used,
