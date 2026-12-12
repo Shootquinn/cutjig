@@ -101,7 +101,7 @@ CONTROLS = [
     ("bom_row_dropped", "bom.md", _drop("| tower |"), "C1_bom", "built part tower has no BOM row"),
     ("bom_qty_wrong", "bom.md", _cell("| tower |", 3, "2"), "C1_bom", "built part tower counted 2, the build has 3 instances"),
     ("rails_spares", "bom.md", _rep("| 6 | 0 | 6 owned", "| 6 | 1 | 6 owned"), "C1_bom", "HGR15 rails must be qty 6, spares 0"),
-    ("bom_share_wrong", "bom.md", _rep("37 of 73 shop-made pieces = 50.7 %", "12 of 73 shop-made pieces = 16.4 %"), "C1_bom", "printed share"),
+    ("bom_share_wrong", "bom.md", _rep("41 of 77 shop-made pieces = 53.2 %", "12 of 77 shop-made pieces = 15.6 %"), "C1_bom", "printed share"),
     ("rail_row_in_cut_list", "cut_list.md", _rep("| 3 | column a, b, c |", "| 3 | column a, b, c rail HGR15 |"), "C2_cut_list", "is a rail row; rails are uncut"),
     ("cut_8020_shortened", "cut_list.md", _rep("| 1540 | 1540 | 3 |", "| 1540 | 1500 | 3 |"), "C2_cut_list", "ruling 17 allows whole members only"),
     ("cut_8020_over_stock", "cut_list.md", _rep("| 1540 | 1540 | 3 |", "| 1540 | 1540 | 5 |"), "C2_cut_list", "8020 length 1540 used 5, on hand 4"),

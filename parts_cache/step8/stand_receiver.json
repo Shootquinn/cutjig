@@ -10,54 +10,17 @@
    {
     "d": 6.6,
     "c": [
-     -15,
-     -25,
-     88.05
+     70.0,
+     10.0,
+     84.05
     ],
     "axis": [
      0,
      0,
      1
-    ]
-   },
-   {
-    "d": 6.6,
-    "c": [
-     15,
-     -25,
-     88.05
     ],
-    "axis": [
-     0,
-     0,
-     1
-    ]
-   },
-   {
-    "d": 6.6,
-    "c": [
-     -15,
-     25,
-     88.05
-    ],
-    "axis": [
-     0,
-     0,
-     1
-    ]
-   },
-   {
-    "d": 6.6,
-    "c": [
-     15,
-     25,
-     88.05
-    ],
-    "axis": [
-     0,
-     0,
-     1
-    ]
+    "blind": true,
+    "depth": 6.0
    }
   ]
  },
@@ -82,7 +45,7 @@
  },
  "features": [
   "plinth flange 6 / bolt cavity 8 / floor 6",
-  "4 x 6.6 through the flange at base.stand_node_bolts",
+  "one blind D6.6 x 6 key hole in the flange underside at stand.key_hole (DN 63 (aa))",
   "4 drain pockets 14 x 8",
   "receiver.floor_hole_dia 80 floor hole (driver reach)",
   "register bore, key slot 37 deg, collet torque-key slot -53 deg",
@@ -95,7 +58,7 @@
    "id": "stand_receiver",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1206987.848,
+   "volume_mm3": 1208698.44,
    "bbox": [
     -98.0,
     -98.0,

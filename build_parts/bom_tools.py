@@ -124,7 +124,8 @@ def jig_counts(p):
         "plywood": len(ply),
         "plywood_crossbar": ply_cross,
         "plywood_stem": len(ply) - ply_cross,
-        "stand": len(g("base.stand_node_bolts")),
+        "stand": int(g("saddle.bolts_per_half")) * len(_instances("stand_saddle")),      # DN 63 (aa): the stand floor bolts are gone; the saddle halves take 3 M6 x 16 each into roll-in T-nuts
+        "bar_screw": len(_instances("saddle_bar")),                                       # one M4 x 12 retaining screw per bar
         "t_joint": n_brackets * g("hardware.tnuts_per_bracket"),
         "tower_skirt": n_towers * g("tower.skirt_bolts")[0],
         "saddles": n_saddles,
@@ -179,23 +180,27 @@ def gen_purchased_md(p):
     tpb = g("hardware.tnuts_per_bracket")
     brackets = n["brackets"]
     m6_16 = brackets * tpb
-    m6_22 = n["saddle"] + n["stand"]
+    m6_22 = n["saddle"]
+    m6_16s = n["stand"]
     m6_25 = n["plywood"]
     m6_25_skirt = n["tower_skirt"]
-    fender = n["saddle"] + n["plywood"] + n["stand"]
+    fender = n["saddle"] + n["plywood"]
     L = ["## Brackets", "",
          "| Class | Candidate SKU | Qty | Note |", "|---|---|---|---|",
          f"| full-size 30-series corner bracket, leg at least {g('hardware.bracket_leg_min')} mm | {g('hardware.bracket_sku')} | {brackets} | one T joint (stem to crossbar), {brackets} brackets, {tpb} T-nuts each; verify SKU and leg length at purchase |", "",
          f"Superseded: {g('hardware.bracket_sku_superseded')}. Source: bracket choice rule (full-size only, per joint). No printed bracket is part of this build.", ""]
     L += ["## T-nuts", "",
           "| Type | Candidate SKU | Qty | Note |", "|---|---|---|---|",
-          f"| M6 spring-ball roll-in | {g('hardware.tnut_sku')} | {n['roll_in_total']} | {n['saddle']} saddle + {n['plywood']} plywood + {n['stand']} stand + {n['t_joint']} t_joint + {n['tower_skirt']} tower skirt; buy {n['packs']} packs of {n['pack_size']} ({n['packs'] * n['pack_size']}, {n['spares']} spare); fit in the 30 slot is declared by use (hardware.tnut_fit_30series) |", ""]
+          f"| M6 spring-ball roll-in | {g('hardware.tnut_sku')} | {n['roll_in_total']} | {n['saddle']} saddle + {n['plywood']} plywood + {n['stand']} stand saddle halves (lower side slot) + {n['t_joint']} t_joint + {n['tower_skirt']} tower skirt; buy {n['packs']} packs of {n['pack_size']} ({n['packs'] * n['pack_size']}, {n['spares']} spare); fit in the 30 slot is declared by use (hardware.tnut_fit_30series) |", ""]
     L += ["## Fasteners", "",
           "| Item | Qty | Note |", "|---|---|---|",
           f"| M6 x {g('hardware.screw_length_bracket')} socket head screw | {m6_16} | bracket to T-nut |",
-          f"| M6 x 22 socket head screw | {m6_22} | foot saddles {n['saddle']}, stand receiver {n['stand']} |",
+          f"| M6 x 22 socket head screw | {m6_22} | foot saddles {n['saddle']} |",
+          f"| M6 x {g('saddle.bolt')[0]:g} socket head screw (ISO 4762) | {m6_16s} | stand saddle halves, {g('saddle.bolts_per_half')} per half into roll-in T-nuts in the lower side slot of the stem |",
+          f"| M6 washer ISO 7089 | {m6_16s} | one under each stand saddle bolt head |",
+          f"| M4 x {g('saddle.screw')[0]:g} socket head screw (ISO 4762) | {n['bar_screw']} | saddle bar retaining screws, one per bar, run in the roof slot |",
           f"| M6 x 25 socket head screw | {m6_25} | plywood to frame T-nuts ({m6_25_skirt} more M6 x 25 hold the tower skirts) |",
-          f"| M6 fender washer | {fender} | one per saddle, plywood and stand bolt |", "",
+          f"| M6 fender washer | {fender} | one per saddle and plywood bolt |", "",
           "Counts are computed by build_parts/bom_tools.py from parts_cache/step8 and params.yaml (base.*, hardware.*, tower.skirt_bolts) and equal release/bom.md.", ""]
     return "\n".join(L)
 

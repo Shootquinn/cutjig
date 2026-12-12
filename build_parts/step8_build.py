@@ -28,7 +28,7 @@ def main():
     print("START step8_build pid=%d" % os.getpid(), flush=True)
     p = L.params()
     want = set((os.environ.get("STEP8_PARTS") or "frame_t,stand,receiver,collet,holder,nut,washer,"
-                                                  "frame_upper,tower,tie_ring,link,ring,ring_brackets,stabilizer,lift_stack,step8_heads").split(","))
+                                                  "frame_upper,tower,tie_ring,link,ring,ring_brackets,stabilizer,lift_stack,step8_heads,stand_saddle").split(","))
     if "frame_t" in want:
         load("frame_t").export(p)
     if "stand" in want:
@@ -39,7 +39,7 @@ def main():
         L.export_part("stand_receiver", [("stand_receiver", sol)], {
             "module": "build_parts/receiver.py", "make": "printed CF-PC", "material": "printed", "print_placement": {"stand_receiver": []},
             "holes_design": {"stand_receiver": holes}, "record": rec,
-            "features": ["plinth flange 6 / bolt cavity 8 / floor 6", "4 x 6.6 through the flange at base.stand_node_bolts", "4 drain pockets 14 x 8",
+            "features": ["plinth flange 6 / bolt cavity 8 / floor 6", "one blind D6.6 x 6 key hole in the flange underside at stand.key_hole (DN 63 (aa))", "4 drain pockets 14 x 8",
                          "receiver.floor_hole_dia 80 floor hole (driver reach)", "register bore, key slot 37 deg, collet torque-key slot -53 deg",
                          "external thread: 6-turn helical groove (cadlib.thread_ridge_stud, BSpline faces)"]})
     if "collet" in want:
@@ -68,7 +68,7 @@ def main():
         sol, rec = m.step8_washer(p)
         L.export_part("washer", [("washer", sol)], {
             "module": "build_parts/washer.py", "make": "cut PTFE sheet", "material": "ptfe", "record": rec, "features": ["ring", "tab notch"]})
-    for m86 in ("frame_upper", "tower", "tie_ring", "link", "ring", "ring_brackets", "stabilizer", "lift_stack", "step8_heads"):   # Step 8.6 package; heads O7
+    for m86 in ("frame_upper", "tower", "tie_ring", "link", "ring", "ring_brackets", "stabilizer", "lift_stack", "step8_heads", "stand_saddle"):   # Step 8.6 package; heads O7
         if m86 in want:
             load(m86).export(p)
     print("STEP8_BUILD_OK %.1f s" % (time.time() - t0), flush=True)

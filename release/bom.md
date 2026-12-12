@@ -41,19 +41,21 @@ Part and Cache part hold the model file name (output/step8/<name>.step); the anc
 | loadcell_seat | loadcell_seat | machined | 3 | S235 flat 80 x 35 | blank = envelope 90 x 75 x 32 plus saw kerf (working rule: smallest standard flat bar over the two smaller dims; see Open items, blank sizes) | carries one third of the 1832.41 N through the load cell; a printed seat fails | load-cell seat |
 | rail | rail | bought | 6 | HIWIN HGR15, 1200 mm, uncut | two per column; no cut, no spare | n.a. (bought) | rail |
 | roller_carrier | roller_carrier | machined | 3 | S235 flat 30 x 12 | blank = envelope 56 x 28 x 11 plus saw kerf (working rule: smallest standard flat bar over the two smaller dims; see Open items, blank sizes) | the track roller stud bearing fails in a printed part | roller carrier |
+| saddle_bar | saddle_bar | printed | 2 | CF-PC (Prusament PC Blend Carbon Fiber) | 0.8 h planned | n.a. (printed) | saddle bar |
 | stabilizer_ring | stabilizer_ring | plate-jigsaw | 1 | 6061-T6 plate 20 x 340 x 340 | annular plate cut with a jigsaw and the drill press | carries the track roller studs and the link pipes; the diameter is over the 300 mm bed | stabilizer ring |
 | stand_receiver | stand_receiver | printed | 1 | CF-PC (Prusament PC Blend Carbon Fiber) | 25.4 h planned | n.a. (printed) | stand receiver |
+| stand_saddle | stand_saddle | printed | 2 | CF-PC (Prusament PC Blend Carbon Fiber) | 5.3 h planned | n.a. (printed) | stand saddle half |
 | t_crossbar | t_crossbar | whole-8020 | 1 | 30-6060 on hand, 952 whole | no cut | n.a. (30-6060 stock on hand) | crossbar |
 | t_joint | t_joint | bought | 2 | 80/20 8020-14089 corner bracket | 16 M6 T-nuts | n.a. (bought) | corner bracket |
 | t_stem | t_stem | whole-8020 | 1 | 30-6060 on hand, 644 whole | no cut | n.a. (30-6060 stock on hand) | stem |
-| tie_segment | tie_segment | printed | 9 | CF-PC (Prusament PC Blend Carbon Fiber) | 28.3 h planned | n.a. (printed) | tie arc |
+| tie_segment | tie_segment | printed | 9 | CF-PC (Prusament PC Blend Carbon Fiber) | 24.0 h planned | n.a. (printed) | tie arc |
 | top_bracket | top_bracket | printed | 3 | CF-PC (Prusament PC Blend Carbon Fiber) | 10.9 h planned | n.a. (printed) | top bracket |
 | top_guide | top_guide | machined | 3 | 6061 flat 60 x 50 | blank = envelope 101 x 51 x 47 plus saw kerf (working rule: smallest standard flat bar over the two smaller dims; see Open items, blank sizes) | takes the stall force of 402.61 N at the nut stop face; a printed guide fails | top guide |
 | tower | tower | printed | 3 | CF-PC (Prusament PC Blend Carbon Fiber) | 41.7 h planned | n.a. (printed) | tower |
 | washer | washer | sheet | 1 | PTFE sheet 1.3 mm, 180 x 180 | cut outer diameter 172.1, bore as in drilling_templates.md; knife or circle cutter | PTFE sheet; the printer prints CF-PC only | PTFE washer |
 | wingnut | wingnut | printed | 1 | CF-PC (Prusament PC Blend Carbon Fiber) | 13.0 h planned | n.a. (printed) | wingnut |
 
-Pieces 96; printed 37; shop-made (printed + sawn, drilled, machined, plate, turned, sheet) 73. Printed share by part count: 37 of 73 shop-made pieces = 50.7 %; 37 of 96 all pieces = 38.5 %.
+Pieces 100; printed 41; shop-made (printed + sawn, drilled, machined, plate, turned, sheet) 77. Printed share by part count: 41 of 77 shop-made pieces = 53.2 %; 41 of 100 all pieces = 41.0 %.
 
 ## Bought
 
@@ -74,7 +76,7 @@ Pieces 96; printed 37; shop-made (printed + sawn, drilled, machined, plate, turn
 | Track roller | Schaeffler KRE32-PP-A, stud M12x1.5, collar de 15 | 3 | 0 | buy | buy | 3 | DECLARED | the M12x1.5 nut comes with the roller; tighten it to 22 N m |
 | Ratchet strap or spring clamps | ordinary shop item | 3 | 0 | on hand | owned | 0 | DECLARED (owned) | hold each column plumb in its saddle until the tie ring is on (assembly step 12) |
 | Corner bracket | 80/20 8020-14089 | 2 | 0 | buy | buy | 2 | DECLARED | 8 holes, 57 mm legs |
-| Roll-in T-nut | PZRT 3030 M6 spring-ball, 12-pack | 104 | 16 | buy 10 packs | buy | 10 packs of 12 | DECLARED, fit by use | see Fasteners for the split |
+| Roll-in T-nut | PZRT 3030 M6 spring-ball, 12-pack | 106 | 14 | buy 10 packs | buy | 10 packs of 12 | DECLARED, fit by use | see Fasteners for the split |
 | PVC pipe | 3/4 in Sch 40, ASTM D1785, OD 26.67 wall 2.87 | 6 | 0 | on hand | owned | 0 | DECLARED | 6 cuts of 722.0 = 4332 mm |
 | Load cell | beam cell, user's (cells, electronics and signal processing are the user's) | 3 | 0 | 3 owned (the user's) | user's | 0 | user's | one under each anchor; fillers if running without cells |
 | Cell box | enclosure 80 x 50 x 40, M20 gland, 16 mm enable lamp | 1 | 0 | buy | buy | 1 | DECLARED | 3 cell leads and 1 supply lead enter through the gland; the lamp is wired at assembly step 23; screwed to the plywood beside the electrics board |
@@ -84,7 +86,7 @@ Pieces 96; printed 37; shop-made (printed + sawn, drilled, machined, plate, turn
 | Home switch | microswitch, 2 x M2.5 | 3 | 0 | on hand | owned | 0 | DECLARED (owned) | mounts on the top guide with 2 M2.5 screws |
 | Grease | KP2K-30 (DIN 51502, NLGI 2 EP) | 1 | 0 | buy | buy | 1 | DECLARED | for the lift nuts and lead screws |
 | Steel shim set | steel shim stock 0.1, 0.2 and 0.5 mm | 1 | 0 | buy | buy | 1 | DECLARED | goes under the three descent pads, set coplanar to 0.05 mm |
-| Filament | Prusament PC Blend Carbon Fiber, 800 g spool | 10 | 1 | buy | buy | 11 | DERIVED | 7.4 kg from the print plan; 10 spools = 8.0 kg, one more for reprints |
+| Filament | Prusament PC Blend Carbon Fiber, 800 g spool | 10 | 1 | buy | buy | 11 | DERIVED | 7.5 kg from the print plan; 10 spools = 8.0 kg, one more for reprints |
 
 ## Stock to buy
 
@@ -128,11 +130,14 @@ Blank sizes follow the rule: smallest standard flat bar over the two smaller dim
 | M6 x 30 socket head cap screw 8.8 | ISO 4762 | 6 | 0 | arm post to arm plate, 2 per post from under the plate into the post bottom taps (10 engaged in the 14 deep tap) | 6 screw heads counted in the model |
 | M6 x 55 socket head cap screw | ISO 4762 | 12 | 2 | top guide cap to tower inserts, 4 per column | set by the tower design |
 | M6 x 25 socket head cap screw | ISO 4762 | 6 | 0 | tower skirt to roll-in T-nuts, 2 per tower | set by the tower design |
-| M6 x 22 socket head cap screw | ISO 4762 | 40 | 4 | foot saddles 36, stand flange 4 | 12 per saddle and 4 for the stand receiver, set by the base design |
+| M6 x 22 socket head cap screw | ISO 4762 | 36 | 4 | foot saddles 36 | 12 per saddle, set by the base design |
+| M6 x 16 socket head cap screw | ISO 4762 | 6 | 0 | stand saddle halves, 3 per half into roll-in T-nuts in the lower side slot of the stem | 6 screw heads counted in the model |
+| M6 washer 12 OD x 1.6 | ISO 7089 | 6 | 0 | under each stand saddle bolt head | one per bolt; washer and head are one proxy in the model |
+| M4 x 12 socket head cap screw | ISO 4762 | 2 | 0 | saddle bar retaining screws, 1 per bar through the roof slot | 2 screw heads counted in the model; the screw taps itself once into the bar bore D3.3 and stays in |
 | M6 x 25 socket head cap screw | ISO 4762 | 42 | 5 | plywood to bottom-slot T-nuts from below | 42 holes in the plywood, set by the base design |
 | M6 x 16 socket head cap screw | ISO 4762 | 16 | 2 | corner brackets, 8 holes each | 8 holes per bracket, 2 brackets |
-| M6 fender washer 18 OD | ISO 7093-1 class | 82 | 9 | under saddle (36) and plywood (42) and stand (4) heads | one per bolt |
-| M6 roll-in T-nut, spring ball | PZRT 3030 M6 | 104 | 16 | 36 saddle + 42 plywood + 4 stand + 16 corner bracket + 6 tower skirt | sum of the five counts; T-nuts go in before any part covers a slot; bought on the Bought row, not an extra purchase |
+| M6 fender washer 18 OD | ISO 7093-1 class | 78 | 8 | under saddle (36) and plywood (42) heads | one per bolt |
+| M6 roll-in T-nut, spring ball | PZRT 3030 M6 | 106 | 14 | 36 saddle + 42 plywood + 6 stand saddle halves + 16 corner bracket + 6 tower skirt | sum of the five counts; T-nuts go in before any part covers a slot; bought on the Bought row, not an extra purchase |
 | M4 drop-in T-nut, 30 series | M4 drop-in, 30 series slot | 96 | 10 | rails: 16 per rail on the column face | 6 rails x 16 holes over the column |
 | M4 x 16 socket head cap screw | ISO 4762 / DIN 7984 | 144 | 15 | rails 96 + 24 into tower inserts, rail block flanges 24 | rail and rail block hole counts from the design; tower insert depth ASSUMED (OI-8) |
 | M4 x 20 socket head cap screw | ISO 4762 | 12 | 2 | load-cell carrier to anchor flank, 4 per column | ASSUMED length: wall 12 + 8 thread (OI-9) |
@@ -160,7 +165,7 @@ Blank sizes follow the rule: smallest standard flat bar over the two smaller dim
 | wood screw #6 x 3/4 | ASME B18.6.1 | 4 | 0 | electrics board to the plywood, 4 corners, 17 mm outboard of the cell box | board mounting; the plywood is 19.05 thick |
 | wood screw #6 x 1/2 | ASME B18.6.1 | 12 | 2 | isolator 2, 24 V supply 4 and the 3 drivers 6 (2 each) to the electrics board | ASSUMED count: the mounting holes of the owned parts are counted at the bench (OI-21) |
 
-Spares are 10 % of any count above 6 (a working value, OI-6); the roll-in T-nuts take the remainder of their packs (16), as on the Bought row.
+Spares are 10 % of any count above 6 (a working value, OI-6); the roll-in T-nuts take the remainder of their packs (14), as on the Bought row.
 
 ## Open items
 

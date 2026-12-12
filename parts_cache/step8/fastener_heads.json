@@ -304,21 +304,29 @@
    "descent_arm_c",
    "descent_post_c"
   ],
-  "head_stand_0": [
-   "stand_receiver",
-   "receiver"
+  "head_saddle_p_0": [
+   "stand_saddle_plus"
   ],
-  "head_stand_1": [
-   "stand_receiver",
-   "receiver"
+  "head_saddle_p_1": [
+   "stand_saddle_plus"
   ],
-  "head_stand_2": [
-   "stand_receiver",
-   "receiver"
+  "head_saddle_p_2": [
+   "stand_saddle_plus"
   ],
-  "head_stand_3": [
-   "stand_receiver",
-   "receiver"
+  "head_saddlebar_p": [
+   "stand_saddle_plus"
+  ],
+  "head_saddle_n_0": [
+   "stand_saddle_minus"
+  ],
+  "head_saddle_n_1": [
+   "stand_saddle_minus"
+  ],
+  "head_saddle_n_2": [
+   "stand_saddle_minus"
+  ],
+  "head_saddlebar_n": [
+   "stand_saddle_minus"
   ]
  },
  "unseated_gap": {
@@ -357,30 +365,10 @@
    "seat_kind": "washer",
    "reason": "M8 washer under the rod nut, pocket floor 10 below the stop face, nut base 8 below (bought, not modelled)",
    "min_dist_mm": 0.81
-  },
-  "head_stand_0": {
-   "gap_mm": 1.6,
-   "seat_kind": "washer",
-   "reason": "ISO 7093-1 M6 washer, 1.6 thick, under the head (BOM fender washer)"
-  },
-  "head_stand_1": {
-   "gap_mm": 1.6,
-   "seat_kind": "washer",
-   "reason": "ISO 7093-1 M6 washer, 1.6 thick, under the head (BOM fender washer)"
-  },
-  "head_stand_2": {
-   "gap_mm": 1.6,
-   "seat_kind": "washer",
-   "reason": "ISO 7093-1 M6 washer, 1.6 thick, under the head (BOM fender washer)"
-  },
-  "head_stand_3": {
-   "gap_mm": 1.6,
-   "seat_kind": "washer",
-   "reason": "ISO 7093-1 M6 washer, 1.6 thick, under the head (BOM fender washer)"
   }
  },
  "features": [
-  "ISO 4762 heads dk x k, DIN 7984 M4 low heads, ISO 4032 M8 nuts as e-diameter cylinders, ISO 7379 d 5 heads, M12x1.5 thin nut, DIN 6319 stacks; 76 instances"
+  "ISO 4762 heads dk x k, DIN 7984 M4 low heads, ISO 4032 M8 nuts as e-diameter cylinders, ISO 7379 d 5 heads, M12x1.5 thin nut, DIN 6319 stacks; 80 instances"
  ],
  "part": "fastener_heads",
  "step": "output/step8/fastener_heads.step",
@@ -1394,59 +1382,115 @@
    ]
   },
   {
-   "id": "head_stand_0",
+   "id": "head_saddle_p_0",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 471.239,
+   "volume_mm3": 652.195,
    "bbox": [
-    -20.0,
-    -30.0,
-    96.65,
-    -10.0,
-    -20.0,
-    102.65
+    37.0,
+    -26.0,
+    30.05,
+    44.6,
+    -14.0,
+    42.05
    ]
   },
   {
-   "id": "head_stand_1",
+   "id": "head_saddle_p_1",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 471.239,
+   "volume_mm3": 652.195,
    "bbox": [
-    10.0,
-    -30.0,
-    96.65,
-    20.0,
-    -20.0,
-    102.65
+    37.0,
+    -6.0,
+    30.05,
+    44.6,
+    6.0,
+    42.05
    ]
   },
   {
-   "id": "head_stand_2",
+   "id": "head_saddle_p_2",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 471.239,
+   "volume_mm3": 652.195,
    "bbox": [
-    -20.0,
-    20.0,
-    96.65,
-    -10.0,
-    30.0,
-    102.65
+    37.0,
+    14.0,
+    30.05,
+    44.6,
+    26.0,
+    42.05
    ]
   },
   {
-   "id": "head_stand_3",
+   "id": "head_saddlebar_p",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 471.239,
+   "volume_mm3": 153.938,
    "bbox": [
-    10.0,
-    20.0,
-    96.65,
-    20.0,
-    30.0,
-    102.65
+    98.0,
+    -3.5,
+    108.5,
+    105.0,
+    3.5,
+    112.5
+   ]
+  },
+  {
+   "id": "head_saddle_n_0",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 652.195,
+   "bbox": [
+    -44.6,
+    -26.0,
+    30.05,
+    -37.0,
+    -14.0,
+    42.05
+   ]
+  },
+  {
+   "id": "head_saddle_n_1",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 652.195,
+   "bbox": [
+    -44.6,
+    -6.0,
+    30.05,
+    -37.0,
+    6.0,
+    42.05
+   ]
+  },
+  {
+   "id": "head_saddle_n_2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 652.195,
+   "bbox": [
+    -44.6,
+    14.0,
+    30.05,
+    -37.0,
+    26.0,
+    42.05
+   ]
+  },
+  {
+   "id": "head_saddlebar_n",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 153.938,
+   "bbox": [
+    -105.0,
+    -3.5,
+    108.5,
+    -98.0,
+    3.5,
+    112.5
    ]
   }
  ]

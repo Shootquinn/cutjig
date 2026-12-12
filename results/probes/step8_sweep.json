@@ -1,6 +1,6 @@
 {
  "sentinel": "SWEEP_OK",
- "run_started_epoch": 1797006889.7340727,
+ "run_started_epoch": 1797028024.0658438,
  "dz_range": [
   -500.0,
   135.15999999999997
@@ -6239,7 +6239,7 @@
    "overlap_mm3": 5057.881,
    "fired": true
   },
-  "overlap_pairs_measured": 363,
+  "overlap_pairs_measured": 365,
   "open_overlap": [],
   "static_added": [
    "anchor_block_a",

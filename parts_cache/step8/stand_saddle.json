@@ -1,0 +1,89 @@
+{
+ "module": "build_parts/stand_saddle.py",
+ "make": "printed CF-PC, one half per stem side face, minus half = mirror print",
+ "material": "printed",
+ "print_placement": {
+  "stand_saddle_plus": [
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    90.0
+   ]
+  ],
+  "stand_saddle_minus": [
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    90.0
+   ]
+  ]
+ },
+ "record": {
+  "arc_r": 98.3,
+  "plinth_r": 98.0,
+  "bar_tip_engaged": 90.0,
+  "bar_travel": 9.0,
+  "key_peg": [
+   70.0,
+   10.0,
+   5.0,
+   78.5,
+   84.6
+  ],
+  "key_hole": [
+   70.0,
+   10.0,
+   6.6,
+   6.0
+  ]
+ },
+ "features": [
+  "cheek 7 thick on the stem side face with a top rail that stops 0.5 short of the corner bracket leg end",
+  "two lightening windows",
+  "3 x D6.6 bolt holes along x into the lower side slot",
+  "two gusset ribs carry the tower",
+  "tower with side walls, guide floor and roof; inner faces follow the plinth arc r 98.3",
+  "13.8 wide bar guide z 95.1 to 103.0",
+  "roof slot for the M4 retaining screw",
+  "detent bump on the guide floor",
+  "key peg D5 on the +x half only"
+ ],
+ "part": "stand_saddle",
+ "step": "output/step8/stand_saddle.step",
+ "instances": [
+  {
+   "id": "stand_saddle_plus",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 53405.185,
+   "bbox": [
+    30.005,
+    -30.0,
+    28.0,
+    115.5,
+    67.65,
+    108.5
+   ]
+  },
+  {
+   "id": "stand_saddle_minus",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 53295.229,
+   "bbox": [
+    -115.5,
+    -30.0,
+    28.0,
+    -30.005,
+    67.65,
+    108.5
+   ]
+  }
+ ]
+}

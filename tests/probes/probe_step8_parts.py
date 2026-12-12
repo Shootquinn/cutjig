@@ -36,7 +36,7 @@ import leg_copy as LEG  # noqa: E402  (DN 63 (z): legs a and c read leg b's Quin
 
 POSES = ("load", "start", "capture_end", "park", "top_stop")
 OUT = pathlib.Path(os.environ["STEP8_OUT_DEV"]) / "step8_parts.json" if os.environ.get("STEP8_OUT_DEV") else ROOT / "results" / "probes" / "step8_parts.json"
-PARTS85 = ("t_crossbar", "t_stem", "foot_saddle", "t_joint", "stand_receiver",
+PARTS85 = ("t_crossbar", "t_stem", "foot_saddle", "t_joint", "stand_receiver", "stand_saddle", "saddle_bar",
            "collet", "holder", "wingnut", "washer", "loadcell_box",
            "column", "tower", "tie_segment", "rail", "drill_ring", "link_pipe", "link_socket", "top_bracket", "bottom_bracket", "stabilizer_ring",
            "roller_carrier", "anchor_block", "loadcell_carrier", "loadcell_seat", "top_guide", "descent_arm", "descent_post", "cleat_block", "descent_pad", "jackscrew",
@@ -339,7 +339,7 @@ def main():
         sh = shapes["stand_receiver"]
         reg = [f for f in sh.Faces if type(f.Surface).__name__ == "Cylinder" and abs(f.Surface.Radius - q["r_reg"]) < 0.01]
         ax = reg[0].Surface.Center if reg else None
-        bx, by = g("base.stand_node_bolts")[3]
+        bx, by = 15.0, 25.0                                                  # a flange point inside the cavity radius, clear of the key hole (DN 63 (aa): the 4 floor bolt holes are gone; the line sat 4.5 beside one)
         z0 = sh.BoundBox.ZMin
         fl = ivals(sh, V(bx + 4.5, by, z0 - 2.0), V(bx + 4.5, by, z0 + 40.0))
         r_pk = (q["cavity_r"] + q["plinth_r"]) / 2.0

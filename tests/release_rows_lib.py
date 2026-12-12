@@ -411,7 +411,7 @@ def tnut_expected(p=None):
     p = p or params()
     leaf = RC.leaf
     n_saddle, n_tower, n_tj = len(ids_of("foot_saddle")), len(ids_of("tower")), len(ids_of("t_joint"))
-    return (leaf(p, "base.t_foot_bolts")[0] * n_saddle + len(leaf(p, "base.plywood_bolts")) + len(leaf(p, "base.stand_node_bolts"))
+    return (leaf(p, "base.t_foot_bolts")[0] * n_saddle + len(leaf(p, "base.plywood_bolts")) + stand_bolt_count(p)
             + leaf(p, "hardware.tnuts_per_bracket") * n_tj + leaf(p, "tower.skirt_bolts")[0] * n_tower)
 
 
@@ -987,12 +987,15 @@ def check_K18(c):
 
 
 def stand_bolt_count(p=None):
-    return len(RC.leaf(p or params(), "base.stand_node_bolts"))
+    """DN 63 (aa): the stand floor bolts are gone; the stand saddle halves take `saddle.bolts_per_half` M6 x 16 each, two halves."""
+    p = p or params()
+    return int(RC.leaf(p, "saddle.bolts_per_half")) * 2
 
 
 def check_K19(c, p=None):
-    """K-19: the stand flange takes len(base.stand_node_bolts) bolts (4 after DN 63 (v) 4): the bom.md rows that name the stand count that number, the M6 x 22 qty is
-    3 saddles x 12 + the stand bolts, the fender washer qty is 36 + 42 + the stand bolts, and no step bolts the stand receiver with another count."""
+    """K-19: after DN 63 (aa) the stand takes len = 2 x saddle.bolts_per_half (6) M6 x 16 bolts into roll-in T-nuts of the stem lower side slot: the bom.md rows that name the stand saddle count
+    that number (M6 x 16 and the ISO 7089 washer), the M6 x 22 qty is 3 saddles x 12 (36), the M6 fender washer qty is 36 + 42 (78), the retired stand flange bolts appear in no row, and no step
+    bolts the stand receiver with M6 x 22."""
     f = []
     p = p or params()
     n = stand_bolt_count(p)
@@ -1001,23 +1004,25 @@ def check_K19(c, p=None):
     ply = len(RC.leaf(p, "base.plywood_bolts"))
     for h, r in _bom_rows(c):
         t = " ".join(r.values())
-        if not re.search(r"\bstand\b", t, re.I) or not h.startswith(("fasteners", "bought")):
-            continue
-        for g in re.findall(r"(\d+)\s+stand\b|\bstand(?: flange| receiver)?\s*\(?(\d+)\)?", t, re.I):
-            k = int(next(x for x in g if x))
-            if k != n:
-                f.append(fail("K-19", f"{_first_cell(r)[:40]!r}: the stand count reads {k}, base.stand_node_bolts has {n}"))
+        if h.startswith(("fasteners", "bought")) and re.search(r"stand (?:flange|receiver)\s*\(?\d", t, re.I):
+            f.append(fail("K-19", f"{_first_cell(r)[:40]!r}: names stand flange bolts, retired at DN 63 (aa)"))
+    rows = [r for h, r in _bom_rows(c) if h.startswith("fasteners")]
+    sad16 = [r for r in rows if re.match(r"^M6 x 16\b", _first_cell(r)) and "stand saddle" in r.get("where", "")]
+    if len(sad16) != 1 or num(sad16[0]["qty"]) != n:
+        f.append(fail("K-19", f"M6 x 16 for the stand saddle halves: {[r['qty'] for r in sad16]}, {n} expected"))
+    wsh = _bom_row(c, "fasteners", r"^M6 washer 12 OD")
+    if not wsh or num(wsh["qty"]) != n:
+        f.append(fail("K-19", f"ISO 7089 M6 washer row qty {wsh['qty'] if wsh else None}, {n} expected"))
     m6 = _bom_row(c, "fasteners", r"^M6 x 22\b")
-    if m6 and num(m6["qty"]) != per * n_sad + n:
-        f.append(fail("K-19", f"M6 x 22 qty {m6['qty']}, {n_sad} saddles x {per} + {n} stand bolts = {per * n_sad + n}"))
+    if m6 and num(m6["qty"]) != per * n_sad:
+        f.append(fail("K-19", f"M6 x 22 qty {m6['qty']}, {n_sad} saddles x {per} = {per * n_sad}"))
     wa = _bom_row(c, "fasteners", r"fender washer 18")
-    if wa and num(wa["qty"]) != per * n_sad + ply + n:
-        f.append(fail("K-19", f"M6 fender washer qty {wa['qty']}, {per * n_sad} + {ply} + {n} = {per * n_sad + ply + n}"))
+    if wa and num(wa["qty"]) != per * n_sad + ply:
+        f.append(fail("K-19", f"M6 fender washer qty {wa['qty']}, {per * n_sad} + {ply} = {per * n_sad + ply}"))
     for s_ in steps(c):
         if "stand_receiver" in s_.get("parts", "") and re.search(r"\bbolt|\bscrew", s_.get("operation", ""), re.I):
-            for k in re.findall(r"\b(\d+)\s+(?:x\s+)?M6 x 22", s_["operation"]):
-                if int(k) != n:
-                    f.append(fail("K-19", f"step {s_.get('no')} bolts the stand receiver with {k} M6 x 22, base.stand_node_bolts has {n}"))
+            if re.search(r"M6 x 22", s_["operation"]):
+                f.append(fail("K-19", f"step {s_.get('no')} bolts the stand receiver with M6 x 22 (no floor bolts after DN 63 (aa))"))
     return f
 
 

@@ -485,10 +485,8 @@ def fix_K18():
 
 
 def fix_K19():
-    return {"bom.md": [sub(r"stand \(8\)", "stand (4)", must=False), sub(r"8 stand\b", "4 stand", must=False), sub(r"stand flange 8", "stand flange 4", must=False),
-                       set_cell("fasteners", lambda r: r["item"].startswith("M6 x 22"), "qty", "40"),
-                       set_cell("fasteners", lambda r: "fender washer 18" in r["item"], "qty", "82")],
-            "assembly_order.md": [set_cell("steps", lambda r: "stand_receiver" in r.get("parts", "") and "M6 x 22" in r["operation"], "operation", lambda s: re.sub(r"\b\d+ M6 x 22", "4 M6 x 22", s))]}
+    """The live release already carries the DN 63 (aa) counts (6 stand saddle bolts, M6 x 22 qty 36, fender washers 78): the zero is the release as it stands."""
+    return {}
 
 
 def fix_O29():
@@ -502,10 +500,12 @@ C("K18-too-big", L.check_K18, ZK18, {"bom.md": [set_cell("bought", _first("elect
 C("K18-no-size", L.check_K18, ZK18, {"bom.md": [set_cell("bought", _first("electrics board"), "sku", "plywood board")]}, "states no size", 1)
 C("K18-no-screw-row", L.check_K18, ZK18, {"bom.md": [drop_rows(r"wood screw[^|]*\|.*electrics board")]}, "no wood-screw row", 1)
 C("K18-step-lacks-isolator", L.check_K18, ZK18, {"assembly_order.md": [sub(r"isolator", "switch")]}, "no step screws the isolator, supply and drivers", 1)
-C("K19-washer-text-8", L.check_K19, ZK19, {"bom.md": [set_cell("fasteners", lambda r: "fender washer 18" in r["item"], "where", "under saddle (36) and plywood (42) and stand (8) heads")]}, "the stand count reads 8", 1)
-C("K19-m6x22-qty-44", L.check_K19, ZK19, {"bom.md": [set_cell("fasteners", lambda r: r["item"].startswith("M6 x 22"), "qty", "44")]}, "M6 x 22 qty 44", 1)
-C("K19-washer-qty-86", L.check_K19, ZK19, {"bom.md": [set_cell("fasteners", lambda r: "fender washer 18" in r["item"], "qty", "86")]}, "M6 fender washer qty 86", 1)
-C("K19-step-8-bolts", L.check_K19, ZK19, {"assembly_order.md": [set_cell("steps", lambda r: "stand_receiver" in r.get("parts", "") and "M6 x 22" in r["operation"], "operation", lambda s: re.sub(r"\b\d+ M6 x 22", "8 M6 x 22", s))]}, "bolts the stand receiver with 8 M6 x 22", 1)
+C("K19-washer-text-stand-flange", L.check_K19, ZK19, {"bom.md": [set_cell("fasteners", lambda r: "fender washer 18" in r["item"], "where", "under saddle (36) and plywood (42) and stand flange 4 heads")]}, "names stand flange bolts", 1)
+C("K19-m6x22-qty-40", L.check_K19, ZK19, {"bom.md": [set_cell("fasteners", lambda r: r["item"].startswith("M6 x 22"), "qty", "40")]}, "M6 x 22 qty 40", 1)
+C("K19-washer-qty-82", L.check_K19, ZK19, {"bom.md": [set_cell("fasteners", lambda r: "fender washer 18" in r["item"], "qty", "82")]}, "M6 fender washer qty 82", 1)
+C("K19-saddle-bolt-qty-4", L.check_K19, ZK19, {"bom.md": [set_cell("fasteners", lambda r: r["item"].startswith("M6 x 16") and "stand saddle" in r["where"], "qty", "4")]}, "M6 x 16 for the stand saddle halves", 1)
+C("K19-iso7089-washer-dropped", L.check_K19, ZK19, {"bom.md": [del_row("fasteners", _first("m6 washer 12 od"))]}, "ISO 7089 M6 washer row qty None", 1)
+C("K19-step-8-bolts", L.check_K19, ZK19, {"assembly_order.md": [set_cell("steps", lambda r: "stand_receiver" in r.get("parts", ""), "operation", lambda s: s + " Then bolt the receiver down with 4 M6 x 22 through the flange.")]}, "bolts the stand receiver with M6 x 22", 1)
 C("O29-block-missing", L.check_O29, ZO29, {"bom.md": [drop_rows("wood block")]}, "has no wood block row", 1)
 C("O29-qty-2", L.check_O29, ZO29, {"bom.md": [set_cell("bought", _first("wood block"), "qty", "2"), set_cell("bought", _first("wood block"), "sku", "cut from lumber 60 x 60 x 470 mm")]}, "wood block qty '2'", 1)
 C("O29-length-450", L.check_O29, ZO29, {"bom.md": [set_cell("bought", _first("wood block"), "sku", "cut from 60 x 60 lumber, 60 x 60 x 450 mm")]}, "the ring group rests at 489", 1)

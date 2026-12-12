@@ -1,6 +1,6 @@
 """stand_receiver as a PartDesign Body (Step 8.75 B5a). Printed CF-PC cup on the stand node pad, jig frame, Body.Placement identity, heights in the sketch offsets.
 Feature tree: Revolution Cup (plinth flange, floor, floor hole D80, register bore with chamfer, thread major cylinder); Pocket BoltCavity (D88 x 8);
-Hole BoltHoles (D6.6 at base.stand_node_bolts); Pocket DrainPockets (4 x 14 x 8); Pocket KeySlot (37 deg); Pocket ColletKeySlot (-53 deg);
+Hole KeyHole (blind D6.6 x 6 in the flange underside at stand.key_hole, DN 63 (aa)); Pocket DrainPockets (4 x 14 x 8); Pocket KeySlot (37 deg); Pocket ColletKeySlot (-53 deg);
 Boolean Thread (OCCT tool: the 6-turn helical groove, cadlib.thread_ridge_stud; a sketch cannot express a helicoid and SubtractiveHelix is not used,
 the primitive is the stud-subtract of receiver.step8_stand_receiver). All values from step8lib derived() and params.
 Run: freecadcmd build_parts/pd_stand_receiver.py from the repo root."""
@@ -15,7 +15,7 @@ import step8pd as pd  # noqa: E402
 import step8pd_ext_b5a as ext  # noqa: E402
 import step8lib as L  # noqa: E402
 
-FEATS = {"stand_receiver": ["Cup", "BoltCavity", "BoltHoles", "DrainPockets", "KeySlot", "ColletKeySlot", "Thread"]}
+FEATS = {"stand_receiver": ["Cup", "BoltCavity", "KeyHole", "DrainPockets", "KeySlot", "ColletKeySlot", "Thread"]}
 
 
 def main():
@@ -47,12 +47,11 @@ def main():
     sk = pb.sketch(b, "BoltCavityProfile", "XY", pd.off(0, 0, zc1))
     pb.circle(sk, 0, 0, 2.0 * q["cavity_r"], "cav")
     pb.pocket(b, sk, cav, "BoltCavity")
-    # flange bolt holes: flat bottom at the bed face, 1 mm past the flange top (the primitive tool length flange + 2 from z0 - 1)
-    bc = g("stand.bolt_clear")
-    sk = pb.sketch(b, "BoltHoleCentres", "XY", pd.off(0, 0, zc0 + 1.0))
-    for k, (x, y) in enumerate(g("base.stand_node_bolts")):
-        pb.circle(sk, x, y, bc, f"b{k}")
-    pb.hole(b, sk, bc, "BoltHoles", depth=fl + 1.0)
+    # DN 63 (aa): one blind key hole in the flange underside (stand.key_hole: x, y, d, depth) for the key peg of the +x saddle half; the 4 floor-bolt holes are gone
+    kx, ky, kd, kdep = g("stand.key_hole")
+    sk = pb.sketch(b, "KeyHoleCentre", "XY", pd.off(0, 0, z0 + kdep))
+    pb.circle(sk, kx, ky, kd, "key")
+    pb.hole(b, sk, kd, "KeyHole", depth=kdep)
     # drain pockets: n boxes w wide, hgt high, from the floor hole radius out past the plinth, at 0/90/180/270
     n, w, hgt = g("stand.drain_pocket")
     sk = pb.sketch(b, "DrainPocketProfiles", "XY", pd.off(0, 0, zc0 + hgt))

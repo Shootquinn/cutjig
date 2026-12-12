@@ -1,6 +1,6 @@
 {
  "sentinel": "OVERLAP_OK",
- "run_started_epoch": 1797004917.8509874,
+ "run_started_epoch": 1797027544.1486816,
  "poses": [
   "load",
   "start",
@@ -8,9 +8,9 @@
   "park",
   "top_stop"
  ],
- "built_instances": 271,
+ "built_instances": 279,
  "quinn_solids": 200,
- "pairs_measured": 2855,
+ "pairs_measured": 2975,
  "record_min_mm3": 0.01,
  "shadowed": [
   "bottom_bracket_a",
@@ -2684,6 +2684,186 @@
    "overlap_mm3": 471.239
   },
   {
+   "built": "head_saddle_p_0",
+   "quinn": "node_bracket_obtuse_b",
+   "pose": "load",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_p_0",
+   "quinn": "node_bracket_obtuse_b",
+   "pose": "start",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_p_0",
+   "quinn": "node_bracket_obtuse_b",
+   "pose": "capture_end",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_p_0",
+   "quinn": "node_bracket_obtuse_b",
+   "pose": "park",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_p_0",
+   "quinn": "node_bracket_obtuse_b",
+   "pose": "top_stop",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_p_1",
+   "quinn": "base_member_b",
+   "pose": "load",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_p_1",
+   "quinn": "base_member_b",
+   "pose": "start",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_p_1",
+   "quinn": "base_member_b",
+   "pose": "capture_end",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_p_1",
+   "quinn": "base_member_b",
+   "pose": "park",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_p_1",
+   "quinn": "base_member_b",
+   "pose": "top_stop",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_p_2",
+   "quinn": "base_member_b",
+   "pose": "load",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_p_2",
+   "quinn": "base_member_b",
+   "pose": "start",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_p_2",
+   "quinn": "base_member_b",
+   "pose": "capture_end",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_p_2",
+   "quinn": "base_member_b",
+   "pose": "park",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_p_2",
+   "quinn": "base_member_b",
+   "pose": "top_stop",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_n_0",
+   "quinn": "node_bracket_obtuse_a",
+   "pose": "load",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_n_0",
+   "quinn": "node_bracket_obtuse_a",
+   "pose": "start",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_n_0",
+   "quinn": "node_bracket_obtuse_a",
+   "pose": "capture_end",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_n_0",
+   "quinn": "node_bracket_obtuse_a",
+   "pose": "park",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_n_0",
+   "quinn": "node_bracket_obtuse_a",
+   "pose": "top_stop",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_n_1",
+   "quinn": "base_member_a",
+   "pose": "load",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_n_1",
+   "quinn": "base_member_a",
+   "pose": "start",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_n_1",
+   "quinn": "base_member_a",
+   "pose": "capture_end",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_n_1",
+   "quinn": "base_member_a",
+   "pose": "park",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_n_1",
+   "quinn": "base_member_a",
+   "pose": "top_stop",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_n_2",
+   "quinn": "base_member_a",
+   "pose": "load",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_n_2",
+   "quinn": "base_member_a",
+   "pose": "start",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_n_2",
+   "quinn": "base_member_a",
+   "pose": "capture_end",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_n_2",
+   "quinn": "base_member_a",
+   "pose": "park",
+   "overlap_mm3": 652.195
+  },
+  {
+   "built": "head_saddle_n_2",
+   "quinn": "base_member_a",
+   "pose": "top_stop",
+   "overlap_mm3": 652.195
+  },
+  {
    "built": "head_topbracket_a_2",
    "quinn": "carriage_a",
    "pose": "load",
@@ -6173,91 +6353,391 @@
    "built": "stand_receiver",
    "quinn": "receiver",
    "pose": "load",
-   "overlap_mm3": 397619.768
+   "overlap_mm3": 397414.496
   },
   {
    "built": "stand_receiver",
    "quinn": "receiver",
    "pose": "start",
-   "overlap_mm3": 397619.768
+   "overlap_mm3": 397414.496
   },
   {
    "built": "stand_receiver",
    "quinn": "receiver",
    "pose": "capture_end",
-   "overlap_mm3": 397619.768
+   "overlap_mm3": 397414.496
   },
   {
    "built": "stand_receiver",
    "quinn": "receiver",
    "pose": "park",
-   "overlap_mm3": 397619.768
+   "overlap_mm3": 397414.496
   },
   {
    "built": "stand_receiver",
    "quinn": "receiver",
    "pose": "top_stop",
-   "overlap_mm3": 397619.768
+   "overlap_mm3": 397414.496
   },
   {
    "built": "stand_receiver",
    "quinn": "receiver_shoulder",
    "pose": "load",
-   "overlap_mm3": 240203.226
+   "overlap_mm3": 241092.737
   },
   {
    "built": "stand_receiver",
    "quinn": "receiver_shoulder",
    "pose": "start",
-   "overlap_mm3": 240203.226
+   "overlap_mm3": 241092.737
   },
   {
    "built": "stand_receiver",
    "quinn": "receiver_shoulder",
    "pose": "capture_end",
-   "overlap_mm3": 240203.226
+   "overlap_mm3": 241092.737
   },
   {
    "built": "stand_receiver",
    "quinn": "receiver_shoulder",
    "pose": "park",
-   "overlap_mm3": 240203.226
+   "overlap_mm3": 241092.737
   },
   {
    "built": "stand_receiver",
    "quinn": "receiver_shoulder",
    "pose": "top_stop",
-   "overlap_mm3": 240203.226
+   "overlap_mm3": 241092.737
   },
   {
    "built": "stand_receiver",
    "quinn": "stand_node",
    "pose": "load",
-   "overlap_mm3": 114105.218
+   "overlap_mm3": 115200.0
   },
   {
    "built": "stand_receiver",
    "quinn": "stand_node",
    "pose": "start",
-   "overlap_mm3": 114105.218
+   "overlap_mm3": 115200.0
   },
   {
    "built": "stand_receiver",
    "quinn": "stand_node",
    "pose": "capture_end",
-   "overlap_mm3": 114105.218
+   "overlap_mm3": 115200.0
   },
   {
    "built": "stand_receiver",
    "quinn": "stand_node",
    "pose": "park",
-   "overlap_mm3": 114105.218
+   "overlap_mm3": 115200.0
   },
   {
    "built": "stand_receiver",
    "quinn": "stand_node",
    "pose": "top_stop",
-   "overlap_mm3": 114105.218
+   "overlap_mm3": 115200.0
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "base_member_b",
+   "pose": "load",
+   "overlap_mm3": 24374.619
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "base_member_b",
+   "pose": "start",
+   "overlap_mm3": 24374.619
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "base_member_b",
+   "pose": "capture_end",
+   "overlap_mm3": 24374.619
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "base_member_b",
+   "pose": "park",
+   "overlap_mm3": 24374.619
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "base_member_b",
+   "pose": "top_stop",
+   "overlap_mm3": 24374.619
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "node_bracket_acute_b",
+   "pose": "load",
+   "overlap_mm3": 1147.111
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "node_bracket_acute_b",
+   "pose": "start",
+   "overlap_mm3": 1147.111
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "node_bracket_acute_b",
+   "pose": "capture_end",
+   "overlap_mm3": 1147.111
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "node_bracket_acute_b",
+   "pose": "park",
+   "overlap_mm3": 1147.111
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "node_bracket_acute_b",
+   "pose": "top_stop",
+   "overlap_mm3": 1147.111
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "node_bracket_obtuse_b",
+   "pose": "load",
+   "overlap_mm3": 15171.339
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "node_bracket_obtuse_b",
+   "pose": "start",
+   "overlap_mm3": 15171.339
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "node_bracket_obtuse_b",
+   "pose": "capture_end",
+   "overlap_mm3": 15171.339
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "node_bracket_obtuse_b",
+   "pose": "park",
+   "overlap_mm3": 15171.339
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "node_bracket_obtuse_b",
+   "pose": "top_stop",
+   "overlap_mm3": 15171.339
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "receiver",
+   "pose": "load",
+   "overlap_mm3": 8764.092
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "receiver",
+   "pose": "start",
+   "overlap_mm3": 8764.092
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "receiver",
+   "pose": "capture_end",
+   "overlap_mm3": 8764.092
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "receiver",
+   "pose": "park",
+   "overlap_mm3": 8764.092
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "receiver",
+   "pose": "top_stop",
+   "overlap_mm3": 8764.092
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "receiver_shoulder",
+   "pose": "load",
+   "overlap_mm3": 233.75
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "receiver_shoulder",
+   "pose": "start",
+   "overlap_mm3": 233.75
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "receiver_shoulder",
+   "pose": "capture_end",
+   "overlap_mm3": 233.75
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "receiver_shoulder",
+   "pose": "park",
+   "overlap_mm3": 233.75
+  },
+  {
+   "built": "stand_saddle_plus",
+   "quinn": "receiver_shoulder",
+   "pose": "top_stop",
+   "overlap_mm3": 233.75
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "base_member_a",
+   "pose": "load",
+   "overlap_mm3": 24334.367
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "base_member_a",
+   "pose": "start",
+   "overlap_mm3": 24334.367
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "base_member_a",
+   "pose": "capture_end",
+   "overlap_mm3": 24334.367
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "base_member_a",
+   "pose": "park",
+   "overlap_mm3": 24334.367
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "base_member_a",
+   "pose": "top_stop",
+   "overlap_mm3": 24334.367
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "node_bracket_acute_a",
+   "pose": "load",
+   "overlap_mm3": 1147.111
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "node_bracket_acute_a",
+   "pose": "start",
+   "overlap_mm3": 1147.111
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "node_bracket_acute_a",
+   "pose": "capture_end",
+   "overlap_mm3": 1147.111
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "node_bracket_acute_a",
+   "pose": "park",
+   "overlap_mm3": 1147.111
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "node_bracket_acute_a",
+   "pose": "top_stop",
+   "overlap_mm3": 1147.111
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "node_bracket_obtuse_a",
+   "pose": "load",
+   "overlap_mm3": 15171.339
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "node_bracket_obtuse_a",
+   "pose": "start",
+   "overlap_mm3": 15171.339
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "node_bracket_obtuse_a",
+   "pose": "capture_end",
+   "overlap_mm3": 15171.339
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "node_bracket_obtuse_a",
+   "pose": "park",
+   "overlap_mm3": 15171.339
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "node_bracket_obtuse_a",
+   "pose": "top_stop",
+   "overlap_mm3": 15171.339
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "receiver",
+   "pose": "load",
+   "overlap_mm3": 8654.137
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "receiver",
+   "pose": "start",
+   "overlap_mm3": 8654.137
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "receiver",
+   "pose": "capture_end",
+   "overlap_mm3": 8654.137
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "receiver",
+   "pose": "park",
+   "overlap_mm3": 8654.137
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "receiver",
+   "pose": "top_stop",
+   "overlap_mm3": 8654.137
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "receiver_shoulder",
+   "pose": "load",
+   "overlap_mm3": 164.046
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "receiver_shoulder",
+   "pose": "start",
+   "overlap_mm3": 164.046
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "receiver_shoulder",
+   "pose": "capture_end",
+   "overlap_mm3": 164.046
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "receiver_shoulder",
+   "pose": "park",
+   "overlap_mm3": 164.046
+  },
+  {
+   "built": "stand_saddle_minus",
+   "quinn": "receiver_shoulder",
+   "pose": "top_stop",
+   "overlap_mm3": 164.046
   },
   {
    "built": "t_crossbar",

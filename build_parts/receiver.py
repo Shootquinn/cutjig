@@ -244,7 +244,7 @@ STEP8_PRINT_PLACEMENT = {"stand_receiver": []}      # flange face on the bed, ax
 def step8_stand_receiver(p):
     """Printed CF-PC stand_receiver on the stand node pad (work order row 7, 6.2 row 7, 7.1 R-1; Design Note 60 (b) D5 B).
     Plinth: flange stand.flange_thickness, bolt cavity stand.drain_pocket[2] (r floor hole + 4), floor slab stand.plinth_slab with the
-    receiver.floor_hole_dia hole; 4 x stand.bolt_clear at base.stand_node_bolts; stand.drain_pocket pockets at 0/90/180/270 deg.
+    receiver.floor_hole_dia hole; one blind D stand.key_hole[2] key hole in the flange underside (DN 63 (aa)); stand.drain_pocket pockets at 0/90/180/270 deg.
     Cup: register bore r_reg, key slot at receiver.key_offset_deg, collet torque-key slot at key_offset - 90 (R2-18a), helical 45/45 external
     thread over thread.run_turns from the Step 7 stud generator (8.5 fix pass). Returns (solid, holes, record)."""
     import step8lib as L
@@ -266,10 +266,9 @@ def step8_stand_receiver(p):
     for k in range(int(n)):
         tools.append(L.radial_box(90.0 * k, r_hole, q["plinth_r"] + 1.0, w / 2.0, zc0, zc0 + hgt))
     holes = []
-    bc = g("stand.bolt_clear")
-    for x, y in g("base.stand_node_bolts"):
-        tools.append(L.cyl(L.V(x, y, z0 - 1.0), L.V(0, 0, 1), bc / 2.0, q["flange"] + 2.0))
-        holes.append({"d": bc, "c": [x, y, z0 + q["flange"] / 2.0], "axis": [0, 0, 1]})
+    kx, ky, kd, kdep = g("stand.key_hole")                    # DN 63 (aa): one blind key hole in the flange underside takes the key peg of the +x saddle half; the 4 floor-bolt holes are gone
+    tools.append(L.cyl(L.V(kx, ky, z0 - 1.0), L.V(0, 0, 1), kd / 2.0, kdep + 1.0))
+    holes.append({"d": kd, "c": [kx, ky, z0 + kdep / 2.0], "axis": [0, 0, 1], "blind": True, "depth": kdep})
     tools.append(L.radial_box(q["key_az"], q["r_reg"] - 1.0, q["r_reg"] + g("receiver.key_slot_depth"), g("receiver.key_slot_width") / 2.0, zf, rim + 1.0))
     tools.append(L.radial_box(q["collet_key_az"], q["r_reg"] - 1.0, q["r_reg"] + g("receiver.key_slot_depth"), q["collet_slot_w"] / 2.0, zf, rim + 1.0))
     sol = L.one_solid(L.cut(body, tools))

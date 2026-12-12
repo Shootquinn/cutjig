@@ -1,6 +1,6 @@
 {
  "sentinel": "STEP8_FCSTD_PROBE_OK",
- "run_started_epoch": 1797004010.8743286,
+ "run_started_epoch": 1797026912.2612026,
  "freecad_version": "1.1.4",
  "cache": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8",
  "parts": {
@@ -1443,7 +1443,7 @@
      }
     }
    },
-   "mtime": 1797003923.5389016,
+   "mtime": 1797011398.526128,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\anchor_block.step",
    "step_exists": true
   },
@@ -2469,7 +2469,7 @@
      }
     }
    },
-   "mtime": 1797003927.4691825,
+   "mtime": 1797011398.541753,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\bottom_bracket.step",
    "step_exists": true
   },
@@ -3255,7 +3255,7 @@
      }
     }
    },
-   "mtime": 1797003919.1613173,
+   "mtime": 1797011398.5573778,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\cleat_block.step",
    "step_exists": true
   },
@@ -5490,7 +5490,7 @@
      }
     }
    },
-   "mtime": 1797003891.5942585,
+   "mtime": 1797011398.68818,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\collet.step",
    "step_exists": true
   },
@@ -6036,7 +6036,7 @@
      }
     }
    },
-   "mtime": 1797003693.7767546,
+   "mtime": 1797011398.7038126,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\column.step",
    "step_exists": true
   },
@@ -6462,7 +6462,7 @@
      }
     }
    },
-   "mtime": 1797003917.6907222,
+   "mtime": 1797011398.719437,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\descent_arm.step",
    "step_exists": true
   },
@@ -6888,7 +6888,7 @@
      }
     }
    },
-   "mtime": 1797003916.502036,
+   "mtime": 1797011398.7506847,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\descent_pad.step",
    "step_exists": true
   },
@@ -7434,7 +7434,7 @@
      }
     }
    },
-   "mtime": 1797003920.7686534,
+   "mtime": 1797011398.7663653,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\descent_post.step",
    "step_exists": true
   },
@@ -7742,7 +7742,7 @@
      }
     }
    },
-   "mtime": 1797003548.7153213,
+   "mtime": 1797011398.7925563,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\drill_ring.step",
    "step_exists": true
   },
@@ -11278,196 +11278,392 @@
       }
      }
     },
-    "head_stand_0": {
+    "head_saddle_p_0": {
      "type": "Part::Feature",
      "shape": true,
-     "volume": 471.23889803846896,
+     "volume": 652.1946348852412,
      "valid": true,
      "solids": 1,
      "shells": 1,
      "closed": true,
      "solids_positive": true,
      "bbox": [
-      -20.0,
-      -30.0,
-      96.65,
-      -10.0,
-      -20.0,
-      102.65
+      37.0,
+      -26.0,
+      30.049999999999997,
+      44.6,
+      -14.0,
+      42.05
      ],
      "com": [
-      -15.0,
-      -25.0,
-      99.65000000000002
+      40.545664739884394,
+      -19.999999999999996,
+      36.05
      ],
      "bbox_min": [
-      -20.0,
-      -30.0,
-      96.65
+      37.0,
+      -26.0,
+      30.049999999999997
      ],
      "found": true,
      "step": {
-      "volume": 471.23889803846896,
+      "volume": 652.1946348852412,
       "com": [
-       -15.000000000000002,
-       -24.999999999999996,
-       99.65000000000002
+       40.545664739884394,
+       -20.000000000000004,
+       36.050000000000004
       ],
       "bbox_min": [
-       -20.0,
-       -30.0,
-       96.65
+       37.0,
+       -26.0,
+       30.049999999999997
       ],
       "found": true,
       "xor": {
-       "common": 471.23889803846896,
+       "common": 652.1946348852412,
        "step_minus_fcstd": 0.0,
        "fcstd_minus_step": 0.0,
        "ratio": 0.0
       }
      }
     },
-    "head_stand_1": {
+    "head_saddle_p_1": {
      "type": "Part::Feature",
      "shape": true,
-     "volume": 471.23889803846896,
+     "volume": 652.1946348852412,
      "valid": true,
      "solids": 1,
      "shells": 1,
      "closed": true,
      "solids_positive": true,
      "bbox": [
-      10.0,
-      -30.0,
-      96.65,
-      20.0,
-      -20.0,
-      102.65
+      37.0,
+      -6.0,
+      30.049999999999997,
+      44.6,
+      6.0,
+      42.05
      ],
      "com": [
-      15.0,
-      -25.0,
-      99.65000000000002
+      40.545664739884394,
+      2.2439477234399587e-16,
+      36.05
      ],
      "bbox_min": [
-      10.0,
-      -30.0,
-      96.65
+      37.0,
+      -6.0,
+      30.049999999999997
      ],
      "found": true,
      "step": {
-      "volume": 471.23889803846896,
+      "volume": 652.1946348852412,
       "com": [
-       14.999999999999998,
-       -24.999999999999996,
-       99.65000000000002
+       40.545664739884394,
+       3.658304312983359e-17,
+       36.050000000000004
       ],
       "bbox_min": [
-       10.0,
-       -30.0,
-       96.65
+       37.0,
+       -6.0,
+       30.049999999999997
       ],
       "found": true,
       "xor": {
-       "common": 471.23889803846896,
+       "common": 652.1946348852412,
        "step_minus_fcstd": 0.0,
        "fcstd_minus_step": 0.0,
        "ratio": 0.0
       }
      }
     },
-    "head_stand_2": {
+    "head_saddle_p_2": {
      "type": "Part::Feature",
      "shape": true,
-     "volume": 471.23889803846896,
+     "volume": 652.1946348852412,
      "valid": true,
      "solids": 1,
      "shells": 1,
      "closed": true,
      "solids_positive": true,
      "bbox": [
-      -20.0,
-      20.0,
-      96.65,
-      -10.0,
-      30.0,
-      102.65
+      37.0,
+      14.0,
+      30.049999999999997,
+      44.6,
+      26.0,
+      42.05
      ],
      "com": [
-      -15.0,
-      25.0,
-      99.65000000000002
+      40.545664739884394,
+      19.999999999999996,
+      36.05
      ],
      "bbox_min": [
-      -20.0,
-      20.0,
-      96.65
+      37.0,
+      14.0,
+      30.049999999999997
      ],
      "found": true,
      "step": {
-      "volume": 471.23889803846896,
+      "volume": 652.1946348852413,
       "com": [
-       -15.000000000000002,
-       24.999999999999996,
-       99.65000000000002
-      ],
-      "bbox_min": [
-       -20.0,
+       40.54566473988439,
        20.0,
-       96.65
+       36.05
+      ],
+      "bbox_min": [
+       37.0,
+       14.0,
+       30.049999999999997
       ],
       "found": true,
       "xor": {
-       "common": 471.23889803846896,
+       "common": 652.1946348852413,
        "step_minus_fcstd": 0.0,
        "fcstd_minus_step": 0.0,
        "ratio": 0.0
       }
      }
     },
-    "head_stand_3": {
+    "head_saddlebar_p": {
      "type": "Part::Feature",
      "shape": true,
-     "volume": 471.23889803846896,
+     "volume": 153.9380400258999,
      "valid": true,
      "solids": 1,
      "shells": 1,
      "closed": true,
      "solids_positive": true,
      "bbox": [
-      10.0,
-      20.0,
-      96.65,
-      20.0,
-      30.0,
-      102.65
+      98.0,
+      -3.5,
+      108.5,
+      105.0,
+      3.5,
+      112.5
      ],
      "com": [
-      15.0,
-      25.0,
-      99.65000000000002
+      101.5,
+      -1.7101459360259402e-16,
+      110.49999999999999
      ],
      "bbox_min": [
-      10.0,
-      20.0,
-      96.65
+      98.0,
+      -3.5,
+      108.5
      ],
      "found": true,
      "step": {
-      "volume": 471.23889803846896,
+      "volume": 153.9380400258999,
       "com": [
-       14.999999999999998,
-       24.999999999999996,
-       99.65000000000002
+       101.5,
+       -5.857191005541131e-17,
+       110.49999999999999
       ],
       "bbox_min": [
-       10.0,
-       20.0,
-       96.65
+       98.0,
+       -3.5,
+       108.5
       ],
       "found": true,
       "xor": {
-       "common": 471.23889803846896,
+       "common": 153.9380400258999,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "head_saddle_n_0": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 652.1946348852412,
+     "valid": true,
+     "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
+     "bbox": [
+      -44.6,
+      -26.0,
+      30.049999999999997,
+      -37.0,
+      -14.0,
+      42.05
+     ],
+     "com": [
+      -40.545664739884394,
+      -19.999999999999996,
+      36.05
+     ],
+     "bbox_min": [
+      -44.6,
+      -26.0,
+      30.049999999999997
+     ],
+     "found": true,
+     "step": {
+      "volume": 652.1946348852414,
+      "com": [
+       -40.54566473988439,
+       -19.999999999999996,
+       36.04999999999999
+      ],
+      "bbox_min": [
+       -44.6,
+       -26.0,
+       30.049999999999997
+      ],
+      "found": true,
+      "xor": {
+       "common": 652.1946348852413,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "head_saddle_n_1": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 652.1946348852412,
+     "valid": true,
+     "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
+     "bbox": [
+      -44.6,
+      -6.0,
+      30.049999999999997,
+      -37.0,
+      6.0,
+      42.05
+     ],
+     "com": [
+      -40.545664739884394,
+      2.2439477234399587e-16,
+      36.05
+     ],
+     "bbox_min": [
+      -44.6,
+      -6.0,
+      30.049999999999997
+     ],
+     "found": true,
+     "step": {
+      "volume": 652.1946348852412,
+      "com": [
+       -40.5456647398844,
+       -1.1069798817159574e-16,
+       36.05
+      ],
+      "bbox_min": [
+       -44.6,
+       -6.0,
+       30.049999999999997
+      ],
+      "found": true,
+      "xor": {
+       "common": 652.1946348852413,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "head_saddle_n_2": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 652.1946348852412,
+     "valid": true,
+     "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
+     "bbox": [
+      -44.6,
+      14.0,
+      30.049999999999997,
+      -37.0,
+      26.0,
+      42.05
+     ],
+     "com": [
+      -40.545664739884394,
+      19.999999999999996,
+      36.05
+     ],
+     "bbox_min": [
+      -44.6,
+      14.0,
+      30.049999999999997
+     ],
+     "found": true,
+     "step": {
+      "volume": 652.1946348852412,
+      "com": [
+       -40.5456647398844,
+       20.000000000000004,
+       36.050000000000004
+      ],
+      "bbox_min": [
+       -44.6,
+       14.0,
+       30.049999999999997
+      ],
+      "found": true,
+      "xor": {
+       "common": 652.1946348852413,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "head_saddlebar_n": {
+     "type": "Part::Feature",
+     "shape": true,
+     "volume": 153.9380400258999,
+     "valid": true,
+     "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
+     "bbox": [
+      -105.0,
+      -3.5,
+      108.5,
+      -98.0,
+      3.5,
+      112.5
+     ],
+     "com": [
+      -101.5,
+      -1.7101459360259402e-16,
+      110.49999999999999
+     ],
+     "bbox_min": [
+      -105.0,
+      -3.5,
+      108.5
+     ],
+     "found": true,
+     "step": {
+      "volume": 153.9380400258999,
+      "com": [
+       -101.5,
+       1.1100249143004067e-17,
+       110.49999999999999
+      ],
+      "bbox_min": [
+       -105.0,
+       -3.5,
+       108.5
+      ],
+      "found": true,
+      "xor": {
+       "common": 153.9380400258999,
        "step_minus_fcstd": 0.0,
        "fcstd_minus_step": 0.0,
        "ratio": 0.0
@@ -11475,7 +11671,7 @@
      }
     }
    },
-   "mtime": 1797003537.6223886,
+   "mtime": 1797025796.6303387,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\fastener_heads.step",
    "step_exists": true
   },
@@ -16188,7 +16384,7 @@
      }
     }
    },
-   "mtime": 1797003543.6058815,
+   "mtime": 1797011398.8551135,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\fastener_heads_mov.step",
    "step_exists": true
   },
@@ -17097,7 +17293,7 @@
      }
     }
    },
-   "mtime": 1797003558.8257344,
+   "mtime": 1797011398.870746,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\foot_saddle.step",
    "step_exists": true
   },
@@ -17380,7 +17576,7 @@
      }
     }
    },
-   "mtime": 1797003549.7189252,
+   "mtime": 1797011398.886367,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\holder.step",
    "step_exists": true
   },
@@ -17608,7 +17804,7 @@
      }
     }
    },
-   "mtime": 1797003552.2965565,
+   "mtime": 1797011398.8938763,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\jackscrew.step",
    "step_exists": true
   },
@@ -18274,7 +18470,7 @@
      }
     }
    },
-   "mtime": 1797003559.6082006,
+   "mtime": 1797011398.9125175,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\liftmotor.step",
    "step_exists": true
   },
@@ -18877,7 +19073,7 @@
      }
     }
    },
-   "mtime": 1797003558.5161881,
+   "mtime": 1797011398.9125175,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\link_pipe.step",
    "step_exists": true
   },
@@ -19960,7 +20156,7 @@
      }
     }
    },
-   "mtime": 1797003565.6784587,
+   "mtime": 1797011398.9281492,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\link_socket.step",
    "step_exists": true
   },
@@ -20228,7 +20424,7 @@
      }
     }
    },
-   "mtime": 1797003567.784387,
+   "mtime": 1797011398.9593973,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\loadcell_box.step",
    "step_exists": true
   },
@@ -20894,7 +21090,7 @@
      }
     }
    },
-   "mtime": 1797003927.437931,
+   "mtime": 1797011398.9593973,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\loadcell_carrier.step",
    "step_exists": true
   },
@@ -21440,7 +21636,7 @@
      }
     }
    },
-   "mtime": 1797003927.5472546,
+   "mtime": 1797011398.9907026,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\loadcell_seat.step",
    "step_exists": true
   },
@@ -21746,7 +21942,7 @@
      }
     }
    },
-   "mtime": 1797003573.7504015,
+   "mtime": 1797011399.0219462,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\motor_keepout.step",
    "step_exists": true
   },
@@ -22595,7 +22791,7 @@
      }
     }
    },
-   "mtime": 1797003597.3703356,
+   "mtime": 1797011399.0531952,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\rail.step",
    "step_exists": true
   },
@@ -23261,8 +23457,535 @@
      }
     }
    },
-   "mtime": 1797003578.8910873,
+   "mtime": 1797011399.0531952,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\roller_carrier.step",
+   "step_exists": true
+  },
+  "saddle_bar": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\saddle_bar.FCStd",
+   "exists": true,
+   "instances": {
+    "saddle_bar_plus": {
+     "type": "PartDesign::Body",
+     "n_features": 5,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Pocket"
+     ],
+     "tip": "TapBore",
+     "features": [
+      {
+       "name": "Bar",
+       "type": "Pad",
+       "sketch": "BarPlan",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        95.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 2800.599999999998,
+       "changed_volume": 2800.599999999998,
+       "along_min": 0.0,
+       "along_max": 7.599999999999994
+      },
+      {
+       "name": "TipChamfers",
+       "type": "Pocket",
+       "sketch": "TipChamferProfiles",
+       "normal": [
+        0.0,
+        -1.0,
+        2.220446049250313e-16
+       ],
+       "origin": [
+        0.0,
+        -7.7,
+        1.7097434579227411e-15
+       ],
+       "nominal_dir": [
+        -0.0,
+        1.0,
+        -2.220446049250313e-16
+       ],
+       "effective_dir": [
+        -0.0,
+        1.0,
+        -2.220446049250313e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -30.150000000000546,
+       "changed_volume": 30.150000000000063,
+       "along_min": 0.9999999999999771,
+       "along_max": 14.399999999999979
+      },
+      {
+       "name": "Knob",
+       "type": "Pad",
+       "sketch": "KnobPlan",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        90.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 3864.0000000000014,
+       "changed_volume": 3864.000000000001,
+       "along_min": 0.0,
+       "along_max": 23.0
+      },
+      {
+       "name": "Dimples",
+       "type": "Pocket",
+       "sketch": "DimpleCentres",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        95.9
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -12.710883876425214,
+       "changed_volume": 12.71088387642433,
+       "along_min": -0.0,
+       "along_max": 0.7000000000000028
+      },
+      {
+       "name": "TapBore",
+       "type": "Pocket",
+       "sketch": "TapBorePlan",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        102.8
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -47.896721596630414,
+       "changed_volume": 47.89672159663002,
+       "along_min": -0.0,
+       "along_max": 5.599999999999994
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "BarPlan",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "TipChamferProfiles",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      },
+      {
+       "name": "KnobPlan",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "DimpleCentres",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "TapBorePlan",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "84f62e362f772f081145361c1663030fad8559b641b620ba44a862551a014669",
+     "shape": true,
+     "volume": 6573.842394526943,
+     "valid": true,
+     "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
+     "bbox": [
+      90.0,
+      -14.0,
+      90.0,
+      123.5,
+      14.0,
+      113.0
+     ],
+     "com": [
+      113.67302962706725,
+      2.60199715609371e-16,
+      100.46884504499471
+     ],
+     "bbox_min": [
+      90.0,
+      -14.0,
+      90.0
+     ],
+     "found": true,
+     "step": {
+      "volume": 6573.842394526944,
+      "com": [
+       113.67302962706724,
+       -2.2635342836278003e-16,
+       100.4688450449947
+      ],
+      "bbox_min": [
+       90.0,
+       -14.0,
+       90.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 6573.842394526944,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "saddle_bar_minus": {
+     "type": "PartDesign::Body",
+     "n_features": 5,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Pocket"
+     ],
+     "tip": "TapBore001",
+     "features": [
+      {
+       "name": "Bar001",
+       "type": "Pad",
+       "sketch": "BarPlan001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        95.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 2800.599999999998,
+       "changed_volume": 2800.599999999998,
+       "along_min": 0.0,
+       "along_max": 7.599999999999994
+      },
+      {
+       "name": "TipChamfers001",
+       "type": "Pocket",
+       "sketch": "TipChamferProfiles001",
+       "normal": [
+        0.0,
+        -1.0,
+        2.220446049250313e-16
+       ],
+       "origin": [
+        0.0,
+        -7.7,
+        1.7097434579227411e-15
+       ],
+       "nominal_dir": [
+        -0.0,
+        1.0,
+        -2.220446049250313e-16
+       ],
+       "effective_dir": [
+        -0.0,
+        1.0,
+        -2.220446049250313e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -30.150000000000546,
+       "changed_volume": 30.150000000000063,
+       "along_min": 0.9999999999999771,
+       "along_max": 14.399999999999979
+      },
+      {
+       "name": "Knob001",
+       "type": "Pad",
+       "sketch": "KnobPlan001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        90.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 3864.0000000000014,
+       "changed_volume": 3864.000000000001,
+       "along_min": 0.0,
+       "along_max": 23.0
+      },
+      {
+       "name": "Dimples001",
+       "type": "Pocket",
+       "sketch": "DimpleCentres001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        95.9
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -12.710883876425214,
+       "changed_volume": 12.71088387642433,
+       "along_min": 0.0,
+       "along_max": 0.7000000000000028
+      },
+      {
+       "name": "TapBore001",
+       "type": "Pocket",
+       "sketch": "TapBorePlan001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        102.8
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -47.896721596630414,
+       "changed_volume": 47.896721596630016,
+       "along_min": 0.0,
+       "along_max": 5.599999999999994
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "BarPlan001",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "TipChamferProfiles001",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      },
+      {
+       "name": "KnobPlan001",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "DimpleCentres001",
+       "dof": 0,
+       "geometry": 2,
+       "constraints": 6
+      },
+      {
+       "name": "TapBorePlan001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "84f62e362f772f081145361c1663030fad8559b641b620ba44a862551a014669",
+     "shape": true,
+     "volume": 6573.842394526943,
+     "valid": true,
+     "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
+     "bbox": [
+      -123.5,
+      -14.0,
+      90.0,
+      -90.0,
+      14.0,
+      113.0
+     ],
+     "com": [
+      -113.67302962706725,
+      5.1606531897744455e-16,
+      100.4688450449947
+     ],
+     "bbox_min": [
+      -123.5,
+      -14.0,
+      90.0
+     ],
+     "found": true,
+     "step": {
+      "volume": 6573.842394526944,
+      "com": [
+       -113.67302962706724,
+       -2.2606605133732046e-16,
+       100.46884504499468
+      ],
+      "bbox_min": [
+       -123.5,
+       -14.0,
+       90.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 6573.842394526943,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1797025266.8921595,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\saddle_bar.step",
    "step_exists": true
   },
   "stabilizer_ring": {
@@ -23529,7 +24252,7 @@
      }
     }
    },
-   "mtime": 1797003932.582417,
+   "mtime": 1797011399.0688286,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\stabilizer_ring.step",
    "step_exists": true
   },
@@ -23585,9 +24308,9 @@
        "along_max": 8.0
       },
       {
-       "name": "BoltHoles",
+       "name": "KeyHole",
        "type": "Hole",
-       "sketch": "BoltHoleCentres",
+       "sketch": "KeyHoleCentre",
        "normal": [
         0.0,
         0.0,
@@ -23596,7 +24319,7 @@
        "origin": [
         0.0,
         0.0,
-        96.05
+        87.05
        ],
        "nominal_dir": [
         -0.0,
@@ -23612,10 +24335,10 @@
        "midplane": false,
        "half_space_ok": true,
        "dv_sign_ok": true,
-       "dv": -1915.868863864569,
-       "changed_volume": 1915.8688638652004,
-       "along_min": 0.9999999999999716,
-       "along_max": 15.0
+       "dv": -205.27166398614645,
+       "changed_volume": 205.27166398555696,
+       "along_min": -0.0,
+       "along_max": 6.0
       },
       {
        "name": "DrainPockets",
@@ -23645,8 +24368,8 @@
        "midplane": false,
        "half_space_ok": true,
        "dv_sign_ok": true,
-       "dv": -24238.10813106736,
-       "changed_volume": 24238.1081310661,
+       "dv": -24238.10813106713,
+       "changed_volume": 24238.108131066117,
        "along_min": -5.684341886080802e-14,
        "along_max": 8.000000000000057
       },
@@ -23711,7 +24434,7 @@
        "midplane": false,
        "half_space_ok": true,
        "dv_sign_ok": true,
-       "dv": -4717.541544513311,
+       "dv": -4717.541544513078,
        "changed_volume": 4717.541544509613,
        "along_min": 0.9999999999996589,
        "along_max": 169.5
@@ -23740,10 +24463,10 @@
        "constraints": 3
       },
       {
-       "name": "BoltHoleCentres",
+       "name": "KeyHoleCentre",
        "dof": 0,
-       "geometry": 4,
-       "constraints": 12
+       "geometry": 1,
+       "constraints": 3
       },
       {
        "name": "DrainPocketProfiles",
@@ -23764,9 +24487,9 @@
        "constraints": 12
       }
      ],
-     "params_sha": "5aaf3565beaba65b71fe731ba033bb2cb00a433e78d6ecb0a3922c5bc5bfc87d",
+     "params_sha": "5276a7189e15498fa3fecf117eaba8691947ed3f6c7024671f54eb280d1146f4",
      "shape": true,
-     "volume": 1206987.7672766536,
+     "volume": 1208698.3596102374,
      "valid": true,
      "solids": 1,
      "shells": 1,
@@ -23781,9 +24504,9 @@
       277.55000010000043
      ],
      "com": [
-      -0.5441348356225392,
-      -0.040298254683595,
-      134.23658275001608
+      -0.5552527454558249,
+      -0.04193955993900118,
+      134.1718965829194
      ],
      "bbox_min": [
       -98.00000000000007,
@@ -23792,11 +24515,11 @@
      ],
      "found": true,
      "step": {
-      "volume": 1206987.7425103763,
+      "volume": 1208698.3373430115,
       "com": [
-       -0.5441349968633635,
-       -0.04029893772563649,
-       134.23658067479298
+       -0.5552528991861853,
+       -0.04194012078167906,
+       134.17189467965852
       ],
       "bbox_min": [
        -98.0,
@@ -23805,7 +24528,7 @@
       ],
       "found": true,
       "xor": {
-       "common": 1206987.74246748,
+       "common": 1208698.3373069253,
        "step_minus_fcstd": 0.0,
        "fcstd_minus_step": 0.0,
        "ratio": 0.0
@@ -23813,8 +24536,1057 @@
      }
     }
    },
-   "mtime": 1797003640.8047564,
+   "mtime": 1797025313.0949976,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\stand_receiver.step",
+   "step_exists": true
+  },
+  "stand_saddle": {
+   "fcstd": "D:\\Unleashed Robotics\\cutjig\\parts_cache\\step8\\stand_saddle.FCStd",
+   "exists": true,
+   "instances": {
+    "stand_saddle_plus": {
+     "type": "PartDesign::Body",
+     "n_features": 13,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Hole",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Boolean",
+      "PartDesign::Pocket",
+      "PartDesign::Pad",
+      "PartDesign::Pad"
+     ],
+     "tip": "KeyPeg",
+     "features": [
+      {
+       "name": "Cheek",
+       "type": "Pad",
+       "sketch": "CheekProfile",
+       "normal": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "origin": [
+        30.005,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "effective_dir": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 24565.041000000012,
+       "changed_volume": 24565.041000000012,
+       "along_min": 0.0,
+       "along_max": 6.995000000000001
+      },
+      {
+       "name": "Windows",
+       "type": "Pocket",
+       "sketch": "WindowProfiles",
+       "normal": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "origin": [
+        38.0,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        -1.0,
+        -0.0,
+        -0.0
+       ],
+       "effective_dir": [
+        -1.0,
+        -0.0,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -2972.875,
+       "changed_volume": 2972.875,
+       "along_min": 1.0000000000000142,
+       "along_max": 7.995000000000026
+      },
+      {
+       "name": "BoltHoles",
+       "type": "Hole",
+       "sketch": "BoltCentres",
+       "normal": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "origin": [
+        38.0,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        -1.0,
+        -0.0,
+        -0.0
+       ],
+       "effective_dir": [
+        -1.0,
+        -0.0,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -717.9376447894938,
+       "changed_volume": 717.9376447894864,
+       "along_min": 1.0000000000000142,
+       "along_max": 7.99500000000004
+      },
+      {
+       "name": "RibA",
+       "type": "Pad",
+       "sketch": "RibAProfile",
+       "normal": [
+        0.0,
+        -1.0,
+        2.220446049250313e-16
+       ],
+       "origin": [
+        0.0,
+        12.9,
+        -2.864375403532904e-15
+       ],
+       "nominal_dir": [
+        0.0,
+        -1.0,
+        2.220446049250313e-16
+       ],
+       "effective_dir": [
+        0.0,
+        -1.0,
+        2.220446049250313e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 11994.600000000024,
+       "changed_volume": 11994.600000000006,
+       "along_min": 4.6629367034256575e-15,
+       "along_max": 6.000000000000018
+      },
+      {
+       "name": "RibB",
+       "type": "Pad",
+       "sketch": "RibBProfile",
+       "normal": [
+        0.0,
+        -1.0,
+        2.220446049250313e-16
+       ],
+       "origin": [
+        0.0,
+        -6.9,
+        1.5321077739827161e-15
+       ],
+       "nominal_dir": [
+        0.0,
+        -1.0,
+        2.220446049250313e-16
+       ],
+       "effective_dir": [
+        0.0,
+        -1.0,
+        2.220446049250313e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 11994.600000000006,
+       "changed_volume": 11994.600000000008,
+       "along_min": 9.54791801177635e-15,
+       "along_max": 6.000000000000018
+      },
+      {
+       "name": "WallA",
+       "type": "Pad",
+       "sketch": "WallAPlan",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        79.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 3805.500000000022,
+       "changed_volume": 3805.5000000000027,
+       "along_min": 0.0,
+       "along_max": 29.5
+      },
+      {
+       "name": "WallB",
+       "type": "Pad",
+       "sketch": "WallBPlan",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        79.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 3805.5000000000073,
+       "changed_volume": 3805.500000000001,
+       "along_min": 0.0,
+       "along_max": 29.5
+      },
+      {
+       "name": "GuideFloor",
+       "type": "Pad",
+       "sketch": "GuideFloorPlan",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        90.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 1453.8300000000163,
+       "changed_volume": 1453.8299999999965,
+       "along_min": 1.4210854715202004e-14,
+       "along_max": 4.900000000000006
+      },
+      {
+       "name": "Roof",
+       "type": "Pad",
+       "sketch": "RoofPlan",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        103.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 1631.8500000000786,
+       "changed_volume": 1631.8500000000208,
+       "along_min": 2.842170943040401e-14,
+       "along_max": 5.5
+      },
+      {
+       "name": "ScrewSlot",
+       "type": "Pocket",
+       "sketch": "ScrewSlotPlan",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        109.5
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -346.5000000000218,
+       "changed_volume": 346.5000000000051,
+       "along_min": 0.9999999999998863,
+       "along_max": 6.499999999999957
+      },
+      {
+       "name": "DetentBump",
+       "type": "Pad",
+       "sketch": "DetentBumpPlan",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        95.1
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 4.241150082307286,
+       "changed_volume": 4.24115008234624,
+       "along_min": 0.0,
+       "along_max": 0.5999999999999943
+      },
+      {
+       "name": "KeyPeg",
+       "type": "Pad",
+       "sketch": "KeyPegPlan",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        78.5
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 109.95574287569616,
+       "changed_volume": 109.95574287564031,
+       "along_min": 0.5000000000001421,
+       "along_max": 6.099999999999994
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "CheekProfile",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      },
+      {
+       "name": "WindowProfiles",
+       "dof": 0,
+       "geometry": 8,
+       "constraints": 24
+      },
+      {
+       "name": "BoltCentres",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      },
+      {
+       "name": "RibAProfile",
+       "dof": 0,
+       "geometry": 5,
+       "constraints": 15
+      },
+      {
+       "name": "RibBProfile",
+       "dof": 0,
+       "geometry": 5,
+       "constraints": 15
+      },
+      {
+       "name": "WallAPlan",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "WallBPlan",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "GuideFloorPlan",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "RoofPlan",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "ScrewSlotPlan",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "DetentBumpPlan",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      },
+      {
+       "name": "KeyPegPlan",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "9791d869079f18680d9d51cd76e2f7d263e1f4f8c3090d524265fe9be2615da7",
+     "shape": true,
+     "volume": 53405.18482561217,
+     "valid": true,
+     "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
+     "bbox": [
+      30.004999999999704,
+      -30.00000000000033,
+      27.99999999999998,
+      115.50000000000023,
+      67.65000000000015,
+      108.50000000000014
+     ],
+     "com": [
+      62.522502775410445,
+      2.909889877943611,
+      66.81405510563775
+     ],
+     "bbox_min": [
+      30.004999999999704,
+      -30.00000000000033,
+      27.99999999999998
+     ],
+     "found": true,
+     "step": {
+      "volume": 53405.18482561345,
+      "com": [
+       62.52250277541077,
+       2.9098898779436544,
+       66.81405510563683
+      ],
+      "bbox_min": [
+       30.005,
+       -30.0,
+       28.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 53405.18482561355,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    },
+    "stand_saddle_minus": {
+     "type": "PartDesign::Body",
+     "n_features": 12,
+     "feature_types": [
+      "PartDesign::Pad",
+      "PartDesign::Pocket",
+      "PartDesign::Hole",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Pad",
+      "PartDesign::Boolean",
+      "PartDesign::Pocket",
+      "PartDesign::Pad"
+     ],
+     "tip": "DetentBump001",
+     "features": [
+      {
+       "name": "Cheek001",
+       "type": "Pad",
+       "sketch": "CheekProfile001",
+       "normal": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "origin": [
+        -37.0,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "effective_dir": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 24565.04100000001,
+       "changed_volume": 24565.04100000001,
+       "along_min": 0.0,
+       "along_max": 6.995000000000001
+      },
+      {
+       "name": "Windows001",
+       "type": "Pocket",
+       "sketch": "WindowProfiles001",
+       "normal": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "origin": [
+        -29.005,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        -1.0,
+        -0.0,
+        -0.0
+       ],
+       "effective_dir": [
+        -1.0,
+        -0.0,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -2972.875000000011,
+       "changed_volume": 2972.875000000007,
+       "along_min": 1.0000000000000355,
+       "along_max": 7.995000000000058
+      },
+      {
+       "name": "BoltHoles001",
+       "type": "Hole",
+       "sketch": "BoltCentres001",
+       "normal": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "origin": [
+        -29.005,
+        0.0,
+        0.0
+       ],
+       "nominal_dir": [
+        -1.0,
+        -0.0,
+        -0.0
+       ],
+       "effective_dir": [
+        -1.0,
+        -0.0,
+        -0.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -717.9376447894865,
+       "changed_volume": 717.9376447894863,
+       "along_min": 1.000000000000039,
+       "along_max": 7.995000000000065
+      },
+      {
+       "name": "RibA001",
+       "type": "Pad",
+       "sketch": "RibAProfile001",
+       "normal": [
+        0.0,
+        -1.0,
+        2.220446049250313e-16
+       ],
+       "origin": [
+        0.0,
+        12.9,
+        -2.864375403532904e-15
+       ],
+       "nominal_dir": [
+        0.0,
+        -1.0,
+        2.220446049250313e-16
+       ],
+       "effective_dir": [
+        0.0,
+        -1.0,
+        2.220446049250313e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 11994.600000000031,
+       "changed_volume": 11994.600000000013,
+       "along_min": -1.2656542480726781e-14,
+       "along_max": 6.000000000000018
+      },
+      {
+       "name": "RibB001",
+       "type": "Pad",
+       "sketch": "RibBProfile001",
+       "normal": [
+        0.0,
+        -1.0,
+        2.220446049250313e-16
+       ],
+       "origin": [
+        0.0,
+        -6.9,
+        1.5321077739827161e-15
+       ],
+       "nominal_dir": [
+        0.0,
+        -1.0,
+        2.220446049250313e-16
+       ],
+       "effective_dir": [
+        0.0,
+        -1.0,
+        2.220446049250313e-16
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 11994.599999999991,
+       "changed_volume": 11994.600000000002,
+       "along_min": -6.439293542825905e-15,
+       "along_max": 6.000000000000018
+      },
+      {
+       "name": "WallA001",
+       "type": "Pad",
+       "sketch": "WallAPlan001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        79.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 3805.5000000000146,
+       "changed_volume": 3805.5000000000023,
+       "along_min": 0.0,
+       "along_max": 29.5
+      },
+      {
+       "name": "WallB001",
+       "type": "Pad",
+       "sketch": "WallBPlan001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        79.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 3805.5000000000146,
+       "changed_volume": 3805.500000000001,
+       "along_min": 0.0,
+       "along_max": 29.5
+      },
+      {
+       "name": "GuideFloor001",
+       "type": "Pad",
+       "sketch": "GuideFloorPlan001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        90.2
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 1453.8300000002127,
+       "changed_volume": 1453.8299999999965,
+       "along_min": 1.4210854715202004e-14,
+       "along_max": 4.900000000000006
+      },
+      {
+       "name": "Roof001",
+       "type": "Pad",
+       "sketch": "RoofPlan001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        103.0
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 1631.850000000013,
+       "changed_volume": 1631.849999999994,
+       "along_min": 2.842170943040401e-14,
+       "along_max": 5.5
+      },
+      {
+       "name": "ScrewSlot001",
+       "type": "Pocket",
+       "sketch": "ScrewSlotPlan001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        109.5
+       ],
+       "nominal_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "effective_dir": [
+        -0.0,
+        -0.0,
+        -1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": -346.5000000000291,
+       "changed_volume": 346.49999999999795,
+       "along_min": 1.0000000000000284,
+       "along_max": 6.499999999999986
+      },
+      {
+       "name": "DetentBump001",
+       "type": "Pad",
+       "sketch": "DetentBumpPlan001",
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "origin": [
+        0.0,
+        0.0,
+        95.1
+       ],
+       "nominal_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "effective_dir": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "reversed": false,
+       "midplane": false,
+       "half_space_ok": true,
+       "dv_sign_ok": true,
+       "dv": 4.241150082350941,
+       "changed_volume": 4.24115008234624,
+       "along_min": 0.0,
+       "along_max": 0.5999999999999943
+      }
+     ],
+     "revolutions": [],
+     "sketches": [
+      {
+       "name": "CheekProfile001",
+       "dof": 0,
+       "geometry": 6,
+       "constraints": 18
+      },
+      {
+       "name": "WindowProfiles001",
+       "dof": 0,
+       "geometry": 8,
+       "constraints": 24
+      },
+      {
+       "name": "BoltCentres001",
+       "dof": 0,
+       "geometry": 3,
+       "constraints": 9
+      },
+      {
+       "name": "RibAProfile001",
+       "dof": 0,
+       "geometry": 5,
+       "constraints": 15
+      },
+      {
+       "name": "RibBProfile001",
+       "dof": 0,
+       "geometry": 5,
+       "constraints": 15
+      },
+      {
+       "name": "WallAPlan001",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "WallBPlan001",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "GuideFloorPlan001",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "RoofPlan001",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "ScrewSlotPlan001",
+       "dof": 0,
+       "geometry": 4,
+       "constraints": 12
+      },
+      {
+       "name": "DetentBumpPlan001",
+       "dof": 0,
+       "geometry": 1,
+       "constraints": 3
+      }
+     ],
+     "params_sha": "9791d869079f18680d9d51cd76e2f7d263e1f4f8c3090d524265fe9be2615da7",
+     "shape": true,
+     "volume": 53295.22908273672,
+     "valid": true,
+     "solids": 1,
+     "shells": 1,
+     "closed": true,
+     "solids_positive": true,
+     "bbox": [
+      -115.5000000000004,
+      -30.00000000000028,
+      28.000000000000053,
+      -30.004999999999995,
+      67.65000000000023,
+      108.50000000000009
+     ],
+     "com": [
+      -62.50707562036657,
+      2.895261958353953,
+      66.78313694031783
+     ],
+     "bbox_min": [
+      -115.5000000000004,
+      -30.00000000000028,
+      28.000000000000053
+     ],
+     "found": true,
+     "step": {
+      "volume": 53295.229082738704,
+      "com": [
+       -62.50707562036652,
+       2.8952619583535504,
+       66.78313694031695
+      ],
+      "bbox_min": [
+       -115.5,
+       -30.0,
+       28.0
+      ],
+      "found": true,
+      "xor": {
+       "common": 53295.2290827387,
+       "step_minus_fcstd": 0.0,
+       "fcstd_minus_step": 0.0,
+       "ratio": 0.0
+      }
+     }
+    }
+   },
+   "mtime": 1797025809.6529224,
+   "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\stand_saddle.step",
    "step_exists": true
   },
   "t_crossbar": {
@@ -23921,7 +25693,7 @@
      }
     }
    },
-   "mtime": 1797003632.0230765,
+   "mtime": 1797011399.2527928,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\t_crossbar.step",
    "step_exists": true
   },
@@ -24288,7 +26060,7 @@
      }
     }
    },
-   "mtime": 1797003590.2860303,
+   "mtime": 1797011399.26842,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\t_joint.step",
    "step_exists": true
   },
@@ -24396,7 +26168,7 @@
      }
     }
    },
-   "mtime": 1797003641.71261,
+   "mtime": 1797011399.2840374,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\t_stem.step",
    "step_exists": true
   },
@@ -26376,7 +28148,7 @@
      }
     }
    },
-   "mtime": 1797003629.3175743,
+   "mtime": 1797011399.2996657,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\tie_segment.step",
    "step_exists": true
   },
@@ -27402,7 +29174,7 @@
      }
     }
    },
-   "mtime": 1797003653.4052274,
+   "mtime": 1797011399.318824,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\top_bracket.step",
    "step_exists": true
   },
@@ -28428,7 +30200,7 @@
      }
     }
    },
-   "mtime": 1797003934.0573237,
+   "mtime": 1797011399.318824,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\top_guide.step",
    "step_exists": true
   },
@@ -29937,7 +31709,7 @@
      }
     }
    },
-   "mtime": 1797003674.0170321,
+   "mtime": 1797011399.3501117,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\tower.step",
    "step_exists": true
   },
@@ -30060,7 +31832,7 @@
      }
     }
    },
-   "mtime": 1797003649.442474,
+   "mtime": 1797011399.3813567,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\washer.step",
    "step_exists": true
   },
@@ -30428,7 +32200,7 @@
      }
     }
    },
-   "mtime": 1797003702.9428377,
+   "mtime": 1797011399.3969831,
    "step_file": "D:\\Unleashed Robotics\\cutjig\\output\\step8\\wingnut.step",
    "step_exists": true
   }

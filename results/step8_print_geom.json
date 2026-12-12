@@ -99,10 +99,30 @@
   "V_cm3": 206.48070931264195,
   "A_cm2": 319.74410946159355
  },
+ "saddle_bar_plus": {
+  "part": "saddle_bar",
+  "V_cm3": 6.573842394526944,
+  "A_cm2": 30.999619984768245
+ },
+ "saddle_bar_minus": {
+  "part": "saddle_bar",
+  "V_cm3": 6.573842394526944,
+  "A_cm2": 30.999619984768245
+ },
  "stand_receiver": {
   "part": "stand_receiver",
-  "V_cm3": 1206.9877425103762,
-  "A_cm2": 2814.844214384876
+  "V_cm3": 1208.6983373430114,
+  "A_cm2": 2807.2139141478374
+ },
+ "stand_saddle_plus": {
+  "part": "stand_saddle",
+  "V_cm3": 53.44230982561344,
+  "A_cm2": 228.97584205352916
+ },
+ "stand_saddle_minus": {
+  "part": "stand_saddle",
+  "V_cm3": 53.33235408273872,
+  "A_cm2": 228.0961961105292
  },
  "tie_seg_1": {
   "part": "tie_segment",

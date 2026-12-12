@@ -1,0 +1,84 @@
+{
+ "module": "build_parts/stand_saddle.py",
+ "make": "printed CF-PC, lying on the y face, hand-slid",
+ "material": "printed",
+ "print_placement": {
+  "saddle_bar_plus": [
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    90.0
+   ]
+  ],
+  "saddle_bar_minus": [
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    90.0
+   ]
+  ]
+ },
+ "record": {
+  "arc_r": 98.3,
+  "plinth_r": 98.0,
+  "bar_tip_engaged": 90.0,
+  "bar_travel": 9.0,
+  "key_peg": [
+   70.0,
+   10.0,
+   5.0,
+   78.5,
+   84.6
+  ],
+  "key_hole": [
+   70.0,
+   10.0,
+   6.6,
+   6.0
+  ]
+ },
+ "features": [
+  "7.6 x 13.4 bar, tip chamfered 1.5, enters the stand drain pocket above the flange",
+  "knob 28 x 23 outside the tower",
+  "two detent dimples 9 mm apart",
+  "M4 tap bore for the retaining screw (self-cut in the CF-PC, fitted once)"
+ ],
+ "part": "saddle_bar",
+ "step": "output/step8/saddle_bar.step",
+ "instances": [
+  {
+   "id": "saddle_bar_plus",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 6573.842,
+   "bbox": [
+    90.0,
+    -14.0,
+    90.0,
+    123.5,
+    14.0,
+    113.0
+   ]
+  },
+  {
+   "id": "saddle_bar_minus",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 6573.842,
+   "bbox": [
+    -123.5,
+    -14.0,
+    90.0,
+    -90.0,
+    14.0,
+    113.0
+   ]
+  }
+ ]
+}

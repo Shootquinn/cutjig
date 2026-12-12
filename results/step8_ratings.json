@@ -17,17 +17,29 @@
   "required_sigma_c_MPa": 4.36,
   "bearing_land_mm": 3.25
  },
- "stand_bolt_tipping": {
-  "load": 1030.5,
-  "capacity": 2045.0,
+ "saddle_hold_x": {
+  "load": 656.2345932621199,
+  "capacity": 1350.0,
   "unit": "N",
-  "sf": 1.984,
-  "status": "NAMED_EXCEPTION",
-  "meets_sf_min": false,
-  "sf_min": 2.0,
-  "acceptance": "Sean, DN 63 (w)",
-  "basis": "4 x M6 in roll-in T-nuts at (+-15, +-25); 100 N lateral at the core top, 1030 mm above the pad top, gives 103.05 N m about the stem edge x 30; rigid pad, bolt tension proportional to the distance from the pivot (levers 45 and 15, 2 bolts each): worst bolt 1030.5 N. Capacity is the T-nut pull-out 2045.0 N, ASSUMED (DN 61 (b); no vendor figure, pull test after the design closes). SF 1.984 is under rating.sf_min 2.0; accepted by Sean as a named exception, not a pass",
-  "closes": "DN 63 (v) 4, DN 63 (w)"
+  "sf": 2.057,
+  "basis": "x axis: pivot on the stem edge x 30, bars at +-94, far bar 656.2 N (near bar 338.7 N); moment 103.05 N m (stabilizer.lateral_tip_load 100 N at the core top, lever 1030.5 mm from the stand base z_S 81.05), rating.sf_min 2.0; printed.yield_xy 45, yield_z 20 MPa without the creep factor (transient lateral load, as the scratch sf2.py); the T-nut pull-out is ASSUMED (DN 61 (b), no vendor figure, pull test after the design closes); governing: bar bending (13.4 x 7.6 section, arm contact_x to the guide, yield_xy); elements (N): {'flange top bearing (bar contact 13 x 8, yield_z)': 2144.0, 'bar bending (13.4 x 7.6 section, arm contact_x to the guide, yield_xy)': 1350.0, 'bar shear (yield_xy / sqrt 3)': 2645.9, 'guide roof bearing (yield_xy)': 2894.4, 'tower walls tension (2 x 6 x 21, yield_xy)': 11340.0, 'rib root bending (2 ribs 6 x 34, lever 100 - 37, yield_xy)': 1651.4, 'cheek bolt T-nut pull-out (3 bolts, ASSUMED 2045 N)': 3764.3, 'cheek bolt tension and shear interaction (T-nut pull-out and slot lip shank bearing 1490 N)': 2043.4}",
+  "closes": "DN 63 (aa), plan R-18"
+ },
+ "saddle_hold_y": {
+  "load": 525.765306122449,
+  "capacity": 1350.0,
+  "unit": "N",
+  "sf": 2.568,
+  "basis": "y axis: pivot on the plinth rim y 98, the two bars at y 0 share the moment, 525.8 N each; moment 103.05 N m (stabilizer.lateral_tip_load 100 N at the core top, lever 1030.5 mm from the stand base z_S 81.05), rating.sf_min 2.0; printed.yield_xy 45, yield_z 20 MPa without the creep factor (transient lateral load, as the scratch sf2.py); the T-nut pull-out is ASSUMED (DN 61 (b), no vendor figure, pull test after the design closes); governing: bar bending (13.4 x 7.6 section, arm contact_x to the guide, yield_xy); elements (N): {'flange top bearing (bar contact 13 x 8, yield_z)': 2144.0, 'bar bending (13.4 x 7.6 section, arm contact_x to the guide, yield_xy)': 1350.0, 'bar shear (yield_xy / sqrt 3)': 2645.9, 'guide roof bearing (yield_xy)': 2894.4, 'tower walls tension (2 x 6 x 21, yield_xy)': 11340.0, 'rib root bending (2 ribs 6 x 34, lever 100 - 37, yield_xy)': 1651.4, 'cheek bolt T-nut pull-out (3 bolts, ASSUMED 2045 N)': 3764.3, 'cheek bolt tension and shear interaction (T-nut pull-out and slot lip shank bearing 1490 N)': 2043.4}",
+  "closes": "DN 63 (aa), plan R-18"
+ },
+ "saddle_torque": {
+  "load": 53.191489361702125,
+  "capacity": 2736.0,
+  "unit": "N",
+  "sf": 51.437,
+  "basis": "collet torque loads.torque_design (10 N m) about z as a couple on the two bars at +-94: 53.2 N per bar on the pocket wall; the key peg is a backup, not counted; governing: bar side bearing on the pocket wall (7.6 x 8, yield_xy); elements (N): {'bar side bearing on the pocket wall (7.6 x 8, yield_xy)': 2736.0}",
+  "closes": "DN 63 (aa), plan R-18"
  },
  "_cases_8_5": {
   "collet_length": {
@@ -148,7 +160,7 @@
   "capacity": 1188.0,
   "unit": "N",
   "sf": 4.168,
-  "basis": "tie force bound 570 N (foot moment 282.5 N m over the 496 from the cleat to the column top, foot taken pinned), shared by two arcs; governing: M5 lap bearing in the 6 thick tongue (D5.5 x 6, yield_xy x creep); elements (N): {'M5 lap bearing in the 6 thick tongue (D5.5 x 6, yield_xy x creep)': 1188.0, 'tongue net tension (30 - 5.5) x 6': 5292.0, 'M5 8.8 shear 0.6 x 640 x 14.2': 5452.8}",
+  "basis": "tie force bound 570 N (foot moment 282.5 N m over the 496 from the cleat to the column top, foot taken pinned), shared by two arcs; governing: M5 lap bearing in the 6 thick tongue (D5.5 x 6, yield_xy x creep); elements (N): {'M5 lap bearing in the 6 thick tongue (D5.5 x 6, yield_xy x creep)': 1188.0, 'tongue net tension (30 - 5.5) x 6': 5292.0, 'M5 8.8 shear 0.6 x 640 x 14.2': 5452.8, 'tongue shear-out toward the solid strip end (2 planes, e 7.3, 6 thick, 0.6 x yield_xy x creep)': 1894.7}",
   "closes": "DN 63 tie"
  },
  "t_frame_tipping": {

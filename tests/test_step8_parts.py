@@ -248,8 +248,8 @@ PARTS = [
                 ("axis_r", lambda p: 0.0, lambda p: K("base.stand_node_tol", p), "eq"),
                 ("flange_thickness", lambda p: N("stand.flange_thickness", p), 0.2, "eq"),
                 ("pocket_floor", lambda p: N("stand.floor_thickness", p), 0.2, "eq")],
-         holes=[dict(name="4 x M6 clearance through the flange on the stem slot lines, heads in the plinth cavity (DN 63 (c))",
-                     d=lambda p: N("stand.bolt_clear", p), count=lambda p: len(nonempty("base.stand_node_bolts", p)), points="base.stand_node_bolts")]),
+         holes=[dict(name="1 x D6.6 blind key hole in the flange underside, 6 deep, takes the key peg of the +x saddle half (DN 63 (aa), stand.key_hole)",
+                     d=lambda p: N("stand.key_hole", p)[2], count=lambda p: 1, points=lambda x, p: [tuple(N("stand.key_hole", p)[:2])])]),
     dict(id="collet", step="8.5", module="collet_family", make="printed", inst=[f"collet_{t}" for t in TAGS], layout=None,
          env=None, clear=[[] for _ in TAGS], printed="collet.print_orientation",
          place=[("length", lambda p: N("collet.length", p)[0], 0.0, "ge"), ("length", lambda p: N("collet.length", p)[1], 0.0, "le"),
@@ -457,7 +457,7 @@ W_ITEMS = {"drill_ring": ("ring.mass", None), "stabilizer_ring": (None, 2.85), "
            "link_pipe": (None, 0.737), "link_socket": (None, 0.0)}   # 8.6.2: the three M8 rods (record 0.737) give way to six pipes and six sockets (DN 63 (d))
 NEW_KEYS = {  # key: step that writes it back (work order sections 1.4 and 6)
     "printed.envelope_max": "8.5", "printed.density": "8.5", "layout.g_min": "8.5", "w.moving_mass": "8.5", "rating.sf_min": "8.5",
-    "stand.form": "8.5", "stand.envelope_r": "8.5", "stand.height_max": "8.5", "stand.print_orientation": "8.5", "base.stand_node_bolts": "8.5", "collet.length": "8.5", "collet.segment_count": "8.5",
+    "stand.form": "8.5", "stand.envelope_r": "8.5", "stand.height_max": "8.5", "stand.print_orientation": "8.5", "stand.key_hole": "8.75", "saddle.arc_r": "8.75", "collet.length": "8.5", "collet.segment_count": "8.5",
     "collet.print_orientation": "8.5", "holder.print_orientation": "8.5", "nut.print_orientation": "8.5", "fit.holder_receiver_gap": "8.5",
     "ring.r_max_at_rail": "8.6", "link.ring_hole_drill": "8.6", "link.stab_hole": "8.6", "ring.nut_screw_tap_drill": "8.6",
     "ring.bracket_bolt_hole": "8.6", "guide.block_bolt_hole": "8.6", "guide.block_bolt_pattern": "8.6", "guide.rail_bolt_pitch": "8.6",
@@ -465,7 +465,7 @@ NEW_KEYS = {  # key: step that writes it back (work order sections 1.4 and 6)
     "liftmotor.rear_keepout": "8.6",
     # fix pass (section 6)
     "collet.cone_length": "8.5", "stand.flange_thickness": "8.5", "stand.floor_thickness": "8.5", "stand.drain_pocket": "8.5",
-    "stand.bolt_clear": "8.5", "loadcell.lamp_hole_d": "8.5",
+    "loadcell.lamp_hole_d": "8.5",
     "loadcell.cable_entry": "8.5",  # 8.5 production pass (Designer gate FIX 2)
     "descent.cleat_bolts": "8.6", "descent.cleat_moment": "8.6", "descent.pad_bolts": "8.6", "descent.shim_set": "8.6",
     "ring.material_grade": "8.6", "ring.screw_pass_hole": "8.6", "ring.support_box_holes": "8.6", "ring.support_box_hole_d": "8.6",
@@ -1065,10 +1065,12 @@ RATINGS_OUTSIDE = {
     "t_frame_tipping": ("N m", lambda p, r: K("loads.lateral", p) * T_FRAME_CORE_TOP_M, 0.005, "DN 63 (c)"),
     "collet_stack_L112": ("N", lambda p, r: stack_couple(r["_cases_8_5"], p)[0], 0.1, "DN 63 (b)"),
     "capture_lift_motor": ("N m", lambda p, r: capture_demand(p), 0.00005, "DN 62 (d), plan R-09"),
-    "stand_bolt_tipping": ("N", lambda p, r: stand_tipping(p)[0], 0.1, "DN 63 (v) 4, (w), plan R-17"),
+    "saddle_hold_x": ("N", lambda p, r: saddle_forces(p)[0], 0.1, "DN 63 (aa), plan R-18"),
+    "saddle_hold_y": ("N", lambda p, r: saddle_forces(p)[1], 0.1, "DN 63 (aa), plan R-18"),
+    "saddle_torque": ("N", lambda p, r: saddle_forces(p)[2], 0.1, "DN 63 (aa), plan R-18"),
 }
-NAMED_EXCEPTIONS = ("capture_lift_motor", "stand_bolt_tipping")        # SF under rating.sf_min accepted by name
-ELEMENT_RATINGS = ("tower_stall_up", "loadcell_seat_clamp", "tie_segment_lap")        # basis ends "elements (N): {...}": capacity is the least element
+NAMED_EXCEPTIONS = ("capture_lift_motor",)        # SF under rating.sf_min accepted by name (DN 63 (w) stand_bolt_tipping retired with the floor bolts, DN 63 (aa))
+ELEMENT_RATINGS = ("tower_stall_up", "loadcell_seat_clamp", "tie_segment_lap", "saddle_hold_x", "saddle_hold_y", "saddle_torque")        # basis ends "elements (N): {...}": capacity is the least element
 
 
 def basis_elements(basis):
@@ -1096,8 +1098,6 @@ def outside_rating_errors(rid, rec, p, sf_tol=0.001):
     sfm = N("rating.sf_min", p)
     if rid == "capture_lift_motor":
         e += named_exception_errors(r, p, sfm)
-    elif rid == "stand_bolt_tipping":
-        e += stand_exception_errors(r, p, sfm)
     elif r["capacity"] < sfm * r["load"]:
         e.append(f"rating {rid}: capacity {r['capacity']} below {sfm} x {r['load']}")
     if rid in ELEMENT_RATINGS:
@@ -1134,23 +1134,6 @@ def named_exception_errors(r, p, sfm):
         e.append(f"capture_lift_motor: capacity {r['capacity']} against liftmotor.pullout_150rpm {K('liftmotor.pullout_150rpm', p)}")
     if r["capacity"] >= sfm * r["load"] or r.get("meets_sf_min") is not False:
         e.append(f"capture_lift_motor: meets_sf_min {r.get('meets_sf_min')} with sf {r['sf']} against sf_min {sfm} (the exception is the SF under sf_min)")
-    return e
-
-
-def stand_exception_errors(r, p, sfm):
-    """stand_bolt_tipping: SF under rating.sf_min is accepted by name (Sean, DN 63 (w)) from STAND_SF_ACCEPTED up; the capacity is the T-nut pull-out of the base.stand_node_bolts source text."""
-    e = []
-    if r.get("status") != "NAMED_EXCEPTION":
-        e.append(f"stand_bolt_tipping: status {r.get('status')!r}, NAMED_EXCEPTION expected")
-    if not re.search(r"Sean.*DN 63 \(w\)", str(r.get("acceptance", ""))):
-        e.append("stand_bolt_tipping: acceptance does not name Sean and DN 63 (w)")
-    per, pull, sf = stand_tipping(p)
-    if r["capacity"] != pull:
-        e.append(f"stand_bolt_tipping: capacity {r['capacity']} against the pull-out {pull} of the base.stand_node_bolts source text")
-    if r["capacity"] < sfm * r["load"] and r.get("meets_sf_min") is not False:
-        e.append(f"stand_bolt_tipping: meets_sf_min {r.get('meets_sf_min')} with sf {r['sf']} against sf_min {sfm}")
-    if r["sf"] < STAND_SF_ACCEPTED - 1e-9:
-        e.append(f"stand_bolt_tipping: sf {r['sf']} is under the SF {STAND_SF_ACCEPTED} accepted in DN 63 (w); the named exception does not cover it")
     return e
 
 
@@ -1200,31 +1183,6 @@ def test_control_W9b_capacity_199_percent_fires(rid):
 
 @pytest.mark.invariant
 @pytest.mark.green_at_4
-@pytest.mark.parametrize("field,val,reason", [("status", "PASS", "NAMED_EXCEPTION expected"), ("acceptance", "", "acceptance does not name Sean"), ("acceptance", "Sean", "acceptance does not name Sean"),
-                                              ("capacity", 2100.0, "the pull-out"), ("meets_sf_min", None, "meets_sf_min")])
-def test_control_W9b_stand_exception_record_fields_fire(field, val, reason):
-    errs = outside_rating_errors("stand_bolt_tipping", _mut("stand_bolt_tipping", **{field: val}), _load_layered())
-    assert any(reason in e for e in errs), errs
-
-
-@pytest.mark.invariant
-@pytest.mark.green_at_4
-def test_control_W9b_stand_sf_under_the_accepted_1_88_fires_with_the_exception_present():
-    rec = _ratings_record()
-    load = rec["stand_bolt_tipping"]["load"]
-    p = copy.deepcopy(_load_layered())
-    src = common.leaf(p, "base.stand_node_bolts")
-    src["source"] = src["source"].replace("pull-out 2045 N", "pull-out %d N" % round(1.87 * load))        # SF 1.87
-    cap = float(round(1.87 * load))
-    errs = outside_rating_errors("stand_bolt_tipping", _mut("stand_bolt_tipping", capacity=cap, sf=round(cap / load, 3)), p)
-    assert any("does not cover" in e for e in errs), errs
-    cap = float(round(1.89 * load))
-    src["source"] = src["source"].replace("pull-out %d N" % round(1.87 * load), "pull-out %d N" % cap)
-    assert not outside_rating_errors("stand_bolt_tipping", _mut("stand_bolt_tipping", capacity=cap, sf=round(cap / load, 3)), p)
-
-
-@pytest.mark.invariant
-@pytest.mark.green_at_4
 @pytest.mark.parametrize("rid", list(RATINGS_OUTSIDE))
 def test_control_W9b_load_one_percent_off_the_recompute_fires(rid):
     rec = _ratings_record()
@@ -1270,120 +1228,58 @@ def test_control_W9b_foot_saddle_a_must_equal_column_foot_and_a_missing_rating_f
     assert outside_rating_errors("t_frame_tipping", rec2, _load_layered()) == ["rating t_frame_tipping: MISSING entry"]
 
 
-# ------------------------------------------------------------------ DN 63 (v) 4: the stand flange takes the 4 inner bolts (plan rows G-33, R-17)
-STAND_INNER = {(-15.0, -25.0), (15.0, -25.0), (-15.0, 25.0), (15.0, 25.0)}
-
-
-def stand_hole_errors(holes, bolts):
-    """G-33: the probe's D6.6 holes of stand_receiver are the base.stand_node_bolts positions (count and xy within POS_TOL); none sits on a retired outer position."""
-    d66 = [h for h in holes if abs(h["d"] - 6.6) < 0.05]
+# ------------------------------------------------------------------ DN 63 (aa): the stand flange has one blind key hole and no floor bolt holes (plan row G-33)
+def stand_hole_errors(holes, key):
+    """G-33: the probe's holes of stand_receiver are exactly one D6.6 hole at stand.key_hole (x, y within POS_TOL, diameter, blind length equal to the stated depth); no other D6.6 hole is left,
+    in particular none of the 4 retired floor bolt positions (+-15, +-25) or the older outer positions (|y| 65)."""
+    kx, ky, kd, kdep = key
+    d66 = [h for h in holes if abs(h["d"] - kd) < 0.05]
     e = []
-    if len(d66) != len(bolts):
-        e.append(f"stand_receiver: {len(d66)} holes of D6.6, base.stand_node_bolts has {len(bolts)}")
-    for x, y in bolts:
-        if not any(math.hypot(h["c"][0] - x, h["c"][1] - y) <= POS_TOL for h in d66):
-            e.append(f"stand_receiver: no D6.6 hole at ({x:g}, {y:g})")
+    if len(d66) != 1:
+        e.append(f"stand_receiver: {len(d66)} holes of D{kd:g}, one key hole expected (DN 63 (aa))")
     for h in d66:
-        if abs(h["c"][1]) > 60.0:
-            e.append(f"stand_receiver: D6.6 hole at ({h['c'][0]:g}, {h['c'][1]:g}), the outer positions at |y| 65 are retired (DN 63 (v) 4)")
+        if math.hypot(h["c"][0] - kx, h["c"][1] - ky) > POS_TOL:
+            e.append(f"stand_receiver: D{kd:g} hole at ({h['c'][0]:g}, {h['c'][1]:g}), the key hole is at ({kx:g}, {ky:g})")
+        if abs(h.get("len", -1.0) - kdep) > 0.1:
+            e.append(f"stand_receiver: key hole length {h.get('len')} against the depth {kdep:g}")
+        if abs(abs(h["axis"][2]) - 1.0) > 1e-3:
+            e.append("stand_receiver: key hole axis is not vertical")
     return e
 
 
-STAND_PIVOT_X = 30.0       # mm, the stem edge the pad tips on: half the 60 mm 30-6060 stem section (DECLARED; step8_ratings.py pad_joint_lateral "pad tips on C's top-wall edge x +-30")
-STAND_SF_ACCEPTED = 1.88   # SF floor of the named exception: Sean accepts 1.88 and above under rating.sf_min 2.0 (DECLARED, DN 63 (w))
-
-
-def stand_tipping(p):
-    """(worst per-bolt tension N, T-nut pull-out N, SF): the pad_joint_lateral model of step8_ratings.py rebuilt from params. Moment = stabilizer.lateral_tip_load x the lever from the
-    pad top (jig.datum_a_above_floor + base.stand_node_size z) to the core top (datum + icd.floor_above_datum_a + collet.core_seat_height + the 1000 mm core on the collet) = 100 N x 1.0305 m
-    = 103.05 N m. The pad is rigid and tips about the stem edge at x 30: bolt tension is proportional to the distance from the pivot, T_i = M l_i / sum(l_j^2) over the bolts of
-    base.stand_node_bolts (levers 45 and 15, 2 bolts each: worst 103050 / 100 = 1030.5 N). The pull-out figure (ASSUMED, no leaf) is read from the base.stand_node_bolts source text."""
-    src = str(common.leaf(p, "base.stand_node_bolts").get("source", ""))
-    m = re.search(r"pull-out (\d+(?:\.\d+)?) N", src)
-    pull = float(m.group(1)) if m else None
-    pad_top = D(p) + K("base.stand_node_size", p)[2]
-    core_top = D(p) + K("icd.floor_above_datum_a", p) + K("collet.core_seat_height", p) + max(K("core.length_capture", p), K("core.length_optional", p))
-    moment = K("stabilizer.lateral_tip_load", p) * (core_top - pad_top)           # N mm
-    levers = [STAND_PIVOT_X - x for x, _ in K("base.stand_node_bolts", p)]
-    per = moment * max(levers) / sum(l * l for l in levers)
-    return per, pull, (pull / per if pull else None)
-
-
-def stand_tipping_errors(p, rec):
-    """R-17: SF reaches rating.sf_min, or the record is the named exception accepted by Sean (DN 63 (w)) and the SF is at STAND_SF_ACCEPTED or above (an SF under it fires with the exception present)."""
-    per, pull, sf = stand_tipping(p)
-    sfm = N("rating.sf_min", p)
-    if pull is None:
-        return ["stand bolts: base.stand_node_bolts source text states no T-nut pull-out figure"]
-    if sf >= sfm:
-        return []
-    r = rec.get("stand_bolt_tipping") or {}
-    if not (r.get("status") == "NAMED_EXCEPTION" and re.search(r"Sean", str(r.get("acceptance", "")))):
-        return [f"stand bolts: cross-stem tipping {per:.1f} N per bolt on a pull-out of {pull:.0f} N is SF {sf:.3f}, under rating.sf_min {sfm}; no NAMED_EXCEPTION accepted by Sean in the ratings record"]
-    if sf < STAND_SF_ACCEPTED - 1e-9:
-        return [f"stand bolts: SF {sf:.3f} (per bolt {per:.1f} N, pull-out {pull:.0f} N) is under the SF {STAND_SF_ACCEPTED} Sean accepted in DN 63 (w); the named exception does not cover it"]
-    if abs(r.get("load", -1) - per) > 0.1 or abs(r.get("sf", -1) - sf) > 0.001 or r.get("capacity") != pull:
-        return [f"stand bolts: record stand_bolt_tipping (load {r.get('load')}, capacity {r.get('capacity')}, sf {r.get('sf')}) against the recompute ({per:.1f}, {pull}, {sf:.3f})"]
-    return []
-
-
 @H.label("discriminator", 8)
-def test_G33_stand_receiver_flange_holes_are_the_four_inner_positions():
+def test_G33_stand_receiver_has_one_blind_key_hole_and_no_floor_bolt_holes():
     d = json.loads(PROBE.read_text(encoding="utf-8"))
     holes = d["instances"]["stand_receiver"].get("holes", [])
-    fail_first(stand_hole_errors(holes, [tuple(b) for b in K("base.stand_node_bolts")]))
-
-
-@H.label("discriminator", 8)
-def test_R17_stand_bolt_tipping_reaches_sf_min_or_is_a_named_exception():
-    fail_first(stand_tipping_errors(_load_layered(), _ratings_record()))
+    fail_first(stand_hole_errors(holes, K("stand.key_hole")))
 
 
 @pytest.mark.invariant
 @pytest.mark.green_at_4
 def test_control_G33_stand_holes():
-    inner = [{"d": 6.6, "c": [x, y, 88.0]} for x, y in sorted(STAND_INNER)]
-    assert not stand_hole_errors(inner, sorted(STAND_INNER))
-    outer = inner + [{"d": 6.6, "c": [15.0, -65.0, 88.5]}, {"d": 6.6, "c": [-15.0, 65.0, 88.5]}]
-    assert any("retired" in e for e in stand_hole_errors(outer, sorted(STAND_INNER)))
-    assert any("holes of D6.6" in e for e in stand_hole_errors(outer, sorted(STAND_INNER)))
-    assert any("no D6.6 hole at" in e for e in stand_hole_errors(inner[:3], sorted(STAND_INNER)))
+    key = [70.0, 10.0, 6.6, 6.0]
+    ok = [{"d": 6.6, "c": [70.0, 10.0, 84.05], "axis": [0.0, 0.0, 1.0], "len": 6.0}]
+    assert not stand_hole_errors(ok, key)
+    bolt = {"d": 6.6, "c": [15.0, 25.0, 88.0], "axis": [0.0, 0.0, 1.0], "len": 14.0}
+    assert any("one key hole expected" in e for e in stand_hole_errors(ok + [bolt], key))            # a floor bolt hole left
+    assert any("one key hole expected" in e for e in stand_hole_errors([], key))                      # key hole missing
+    assert any("the key hole is at" in e for e in stand_hole_errors([dict(ok[0], c=[60.0, 10.0, 84.0])], key))
+    assert any("key hole length" in e for e in stand_hole_errors([dict(ok[0], len=14.0)], key))      # a through hole
 
 
-@pytest.mark.invariant
-@pytest.mark.green_at_4
-def test_control_R17_stand_tipping_exception_and_pull_out():
-    p = copy.deepcopy(_load_layered())
-    per, pull, sf = stand_tipping(p)
-    assert abs(per - 1030.5) < 0.05 and pull == 2045.0 and abs(sf - 1.984) < 0.001          # 103.05 N m, levers 45 and 15
-    exc = {"stand_bolt_tipping": {"status": "NAMED_EXCEPTION", "acceptance": "Sean, DN 63 (w)", "load": round(per, 1), "capacity": pull, "sf": round(sf, 3)}}
-    assert not stand_tipping_errors(p, _ratings_record())                                   # the live record: the exception holds
-    src = common.leaf(p, "base.stand_node_bolts")
+STAND_PIVOT_X = 30.0       # mm, the stem edge the stand tips on: half the 60 mm 30-6060 stem section (DECLARED)
 
-    def pull_at(n, rec_sf=None):
-        src["source"] = re.sub(r"pull-out \d+(?:\.\d+)?(?: N|\b)", f"pull-out {n} N", src["source"], count=1) if "pull-out" in src["source"] else src["source"]
-        _, pl, s = stand_tipping(p)
-        return {"stand_bolt_tipping": dict(exc["stand_bolt_tipping"], capacity=pl, sf=round(s, 3))}
 
-    orig = src["source"]
-    pull_at(2400)                                                                            # SF 2.33: passes with no record
-    assert not stand_tipping_errors(p, {})
-    rec = pull_at(2045)                                                                      # SF 1.984: fires without the exception, passes with it
-    assert stand_tipping_errors(p, {}) and not stand_tipping_errors(p, rec)
-    rec = pull_at(1940)                                                                      # SF 1.883, inside the accepted band: passes with the exception
-    assert not stand_tipping_errors(p, rec)
-    rec = pull_at(1930)                                                                      # SF 1.873: under the 1.88 Sean accepted: fires with the exception present
-    assert any("does not cover" in e for e in stand_tipping_errors(p, rec))
-    rec = pull_at(1850)                                                                      # SF 1.795 (the old 103.05 N m on lever 45 alone read 1.79)
-    assert any("does not cover" in e for e in stand_tipping_errors(p, rec))
-    rec = pull_at(2045)
-    bad = {"stand_bolt_tipping": dict(rec["stand_bolt_tipping"], acceptance="")}
-    assert stand_tipping_errors(p, bad)                                                      # exception without Sean
-    bad = {"stand_bolt_tipping": dict(rec["stand_bolt_tipping"], load=1087.0)}
-    assert any("against the recompute" in e for e in stand_tipping_errors(p, bad))           # the stale 97.8 N m figure
-    src["source"] = orig.replace("pull-out 2045 N", "no figure")
-    assert any("states no T-nut pull-out" in e for e in stand_tipping_errors(p, {}))
-
+def saddle_forces(p):
+    """(far bar x axis N, each bar y axis N, bar torque couple N): the rigid split of plan row R-18 rebuilt from params. Moment = stabilizer.lateral_tip_load x the lever from the stand base
+    (jig.datum_a_above_floor) to the core top (datum + icd.floor_above_datum_a + collet.core_seat_height + the 1000 mm core) = 100 N x 1.0305 m = 103.05 N m. x axis: pivot on the stem edge x 30,
+    the bars at +-saddle.contact_x (levers 30 + xc and xc - 30), T_i = M l_i / sum(l_j^2): the far bar takes the larger. y axis: pivot on the plinth rim, both bars at y 0, M / (2 r).
+    Torque: loads.torque_design (10 N m, the bar couple) over the two bars at +-xc."""
+    core_top = D(p) + K("icd.floor_above_datum_a", p) + K("collet.core_seat_height", p) + max(K("core.length_capture", p), K("core.length_optional", p))
+    m = K("stabilizer.lateral_tip_load", p) * (core_top - D(p))           # N mm
+    xc = K("saddle.contact_x", p)
+    la, lb = STAND_PIVOT_X + xc, xc - STAND_PIVOT_X
+    return m * la / (la * la + lb * lb), m / (2.0 * K("saddle.plinth_r", p)), K("loads.torque_design", p) * 1000.0 / (2.0 * xc)
 
 
 @H.label("invariant", 4)
@@ -1804,18 +1700,23 @@ def test_M7_top_bracket_heads_clear_the_jackscrew(x):
 # DN 63 (z) named exception: Quinn's park_pin_lug is the layout placeholder of the ring-borne top bracket of leg a (overlap_rules.PLACEHOLDER top_bracket_X). With the pads on leg a
 # moved to azimuth 124 the pad M6 head proxy touches the lug box at capture_end (20.5 mm3 MEASURED); the built top_bracket_a clears pad a by 10.11 mm there, as top_bracket_b and
 # _c clear pads b and c (step8_parts.json min_dist). Only this head family, this Quinn solid, this pose.
+SADDLE_BUILT = ("stand_saddle_plus", "stand_saddle_minus", "saddle_bar_plus", "saddle_bar_minus")      # Step 8.75 (DN 63 (aa)): built seats of head_saddle / head_saddlebar, not W-table parts
 HEAD_PLACEHOLDER_OK = {("head_pad_", "park_pin_lug", "capture_end"): "DN 63 (z): placeholder of top_bracket_a, built bracket 10.11 mm from the pad"}
+for _h, _qs in (("head_saddle_p_", ("node_bracket_obtuse_b", "base_member_b")), ("head_saddle_n_", ("node_bracket_obtuse_a", "base_member_a"))):
+    for _q in _qs:       # Quinn's T-frame layout solids under the saddle bolt heads (PLACEHOLDER t_stem / t_crossbar, overlap_rules.py); static, so the same volume at every pose
+        HEAD_PLACEHOLDER_OK[(_h, _q, "*")] = "DN 63 (aa): Quinn layout solid the built t_stem replaces, 652.2 mm3 under the washer proxy"
 
 
 def head_overlap_errors(iid, e, tol=0.1):
     seats = set(e.get("seats", []))
-    named = lambda o, v: any(iid.startswith(f) and o == q and max(v, key=v.get) == ps and sum(1 for x in v.values() if x > tol) == 1 for f, q, ps in HEAD_PLACEHOLDER_OK)
+    named = lambda o, v: any(iid.startswith(f) and o == q and ((ps == "*" and max(v.values()) - min(v.values()) < 1e-3) or (max(v, key=v.get) == ps and sum(1 for x in v.values() if x > tol) == 1))
+                             for f, q, ps in HEAD_PLACEHOLDER_OK)
     return [f"{iid}|{o}: {max(v.values()):.1f} mm3 at {max(v, key=v.get)}" for o, v in e.get("overlap_mm3", {}).items()
             if o not in seats and max(v.values()) > tol and not named(o, v)]
 
 
 HEAD_GROUPS = ("head_cleat", "nut_cleat", "head_topguide", "head_seat", "head_pad", "head_post",
-               "head_topbracket", "head_botbracket", "head_ringbracket", "head_stabbracket", "head_nutscrew", "head_carrier", "nut_rollerstud", "head_stand",
+               "head_topbracket", "head_botbracket", "head_ringbracket", "head_stabbracket", "head_nutscrew", "head_carrier", "nut_rollerstud", "head_saddle", "head_saddlebar",
                "head_tower", "head_linksocket")   # 8.6.2: gusset, gusset-flange and link-rod nut groups retired (DN 63 (c), (d)); tower and link socket groups new
 
 
@@ -1874,7 +1775,7 @@ def test_M8b_every_head_seats_or_names_its_gap(part):
     rec = json.loads((ROOT / "parts_cache" / "step8" / f"{part}.json").read_text(encoding="utf-8"))
     inst = _probe_inst()
     errs = []
-    built = set(ALL_INST) | {i for p in ("fastener_heads", "fastener_heads_mov")
+    built = set(ALL_INST) | set(SADDLE_BUILT) | {i for p in ("fastener_heads", "fastener_heads_mov")
                              for i in json.loads((ROOT / "parts_cache" / "step8" / f"{p}.json").read_text(encoding="utf-8"))["seats"]}
     for i in rec["seats"]:
         if i not in inst:

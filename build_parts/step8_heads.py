@@ -126,9 +126,19 @@ def heads(p):
             w = C.to_world_xy(th, s_, t_)
             add(mov, f"head_linksocket_{int(th)}_top_{j}", _at(C.zcyl(0, 0, dk5 / 2, ring_z0 + ring_t, ring_z0 + ring_t + k5), w), ["drill_ring", f"link_socket_{int(th)}_top"])
             add(mov, f"head_linksocket_{int(th)}_bot_{j}", _at(C.zcyl(0, 0, dk5 / 2, stab_z0 - k5, stab_z0), w), ["stabilizer_ring", f"link_socket_{int(th)}_bot"])
-    # stand flange: 4 x M6 heads on ISO 7093-1 washers (8.5), head bottom z_S 96.65 (stand.bolt_length source)
-    for j, (xx, yy) in enumerate(g("base.stand_node_bolts")):
-        add(st, f"head_stand_{j}", _at(C.zcyl(0, 0, ISO4762[6][0] / 2, 96.65, 96.65 + ISO4762[6][1]), (xx, yy)), ["stand_receiver", "receiver"])
+    # stand saddle (DN 63 (aa)): per half 3 x M6 x 16 ISO 4762 heads on an ISO 7089 washer (12 x 1.6) on the cheek outer face, axis along x; one M4 x 12 head on each roof
+    cx1 = g("saddle.cheek")[1]
+    _bl, w_od, w_t, hk_d, hk_k = g("saddle.bolt")
+    _sl, s_dk, s_k, _sd = g("saddle.screw")
+    zt = g("saddle.tower")[3]
+    for sgn, tag in ((1.0, "p"), (-1.0, "n")):
+        seat = ["stand_saddle_plus" if sgn > 0 else "stand_saddle_minus"]
+        for j, yy in enumerate(g("saddle.bolt_y")):
+            c = L.V(cx1, yy, g("saddle.bolt_z"))
+            stack = C.fuse([L.cyl(c, L.V(1, 0, 0), w_od / 2.0, w_t), L.cyl(L.V(cx1 + w_t, yy, g("saddle.bolt_z")), L.V(1, 0, 0), hk_d / 2.0, hk_k)])
+            add(st, f"head_saddle_{tag}_{j}", _mirror_x(stack) if sgn < 0 else stack, seat)
+        hd = C.zcyl(g("saddle.bar_tap")[0], 0.0, s_dk / 2.0, zt, zt + s_k)
+        add(st, f"head_saddlebar_{tag}", _mirror_x(hd) if sgn < 0 else hd, seat)
     return st, mov
 
 
@@ -140,7 +150,6 @@ UNSEATED = [
     (r"head_topbracket_[abc]_[0-3]$", 3.0, "washer", "3 mm washer plate in the bracket flange pocket (top_bracket.washer_plate [3, 40, 40]; BOM: S235 flat 40 x 3, 6 plates 40 x 40 x 3 = 3 top bracket + 3 bottom bracket)"),
     (r"head_botbracket_[abc]_\d+$", 3.0, "washer", "3 mm washer plate in the bottom bracket flange pocket (bottom_bracket.washer_plate [3, 40, 40], pocket cut s 243 to 246 in ring_brackets.py; BOM: the same 6 plates, 3 of them bottom bracket)"),
     (r"head_nutscrew_[abc]_\d+$", 3.0, "envelope", "heads sit on the declared flange underside, ring bottom - jackscrew.nut_flange_thickness 12 = z_S 1732.39; Quinn's nut_a / nut_housing_a are drawn 1735.39 to 1765.39 (30 tall) against the declared nut_length 35, so the 3.0 is Quinn's envelope; no washer is meant"),
-    (r"head_stand_\d+$", 1.6, "washer", "ISO 7093-1 M6 washer, 1.6 thick, under the head (BOM fender washer)"),
     (r"head_tower_[abc]_[23]$", 2.0, "washer", "M8 washer under the rod nut, pocket floor 10 below the stop face, nut base 8 below (bought, not modelled)"),
 ]
 
@@ -160,6 +169,10 @@ def unseated_gaps(ids):
                     if re.match(mp, i):
                         out[i]["min_dist_mm"] = md
     return out
+
+
+def _mirror_x(sh):
+    return sh.mirror(L.V(0, 0, 0), L.V(1, 0, 0))
 
 
 def _at(sh, c):

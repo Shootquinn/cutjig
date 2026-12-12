@@ -1,5 +1,5 @@
 """Step 8.5 stand node pad and load-cell box (work order 1.2 rows 6 and 12; 6.2 row 12; 7.1 Designer R-1; merge M-6).
-stand_node_pad: steel plate base.stand_node_size on member C's top face under the drill axis, drilled 4 x foot.m6_hole at base.stand_node_bolts
+stand_node_pad: steel plate base.stand_node_size on member C's top face under the drill axis, retired (height 0, DN 63 (aa)); the bolt holes of the retired pad are gone with base.stand_node_bolts
 (one set: the M6 ISO 4762 screws pass the stand flange and the pad into roll-in T-nuts in C's top slots at x +-15).
 loadcell_box: bought enclosure envelope loadcell.box (80 x 40 plan, 50 tall; 8.5 fix pass, was 80 x 30), one M20 cable gland (loadcell.cable_entry) in the +x wall, at loadcell.box_xy on the plywood top (base.plywood[2]), screwed
 down with 4 wood screws from inside; the enable lamp sits in a loadcell.lamp_hole_d hole in the lid (M-6). Box walls 2.5 (ASSUMED envelope)."""
@@ -18,12 +18,7 @@ def build_pad(p):
     sx, sy, sz = g("base.stand_node_size")
     D = g("jig.datum_a_above_floor")
     plate = L.box(-sx / 2, sx / 2, -sy / 2, sy / 2, D, D + sz)
-    d = g("foot.m6_hole")
-    tools, holes = [], []
-    for x, y in g("base.stand_node_bolts"):
-        tools.append(L.cyl(L.V(x, y, D - 1.0), L.V(0, 0, 1), d / 2.0, sz + 2.0))
-        holes.append({"d": d, "c": [x, y, D + sz / 2.0], "axis": [0, 0, 1]})
-    return L.one_solid(L.cut(plate, tools)), holes
+    return L.one_solid(plate), []      # DN 63 (aa): no bolt holes; the stand floor bolts are gone
 
 
 def build_box(p):

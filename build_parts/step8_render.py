@@ -8,6 +8,9 @@ import os
 import pathlib
 import sys
 
+# Step 8.5 render of the stand floor bolts, kept as drawn then. DN 63 (aa) removed the bolts and base.stand_node_bolts; the 8.5 positions and the M6 x 22 length are literals here, not params.
+STAND_BOLTS_8_5 = [(-15.0, -25.0), (15.0, -25.0), (-15.0, 25.0), (15.0, 25.0)]
+
 ROOT = pathlib.Path(os.getcwd())
 sys.path.insert(0, str(ROOT / "build_parts"))
 import FreeCAD as App  # noqa: E402
@@ -110,7 +113,7 @@ def main():
 
     # ---- R1 stand bolting reach: plane through the axis and bolt (15, 25); collet, holder, nut out
     VIEW[0] = "R1"
-    bx, by = g("base.stand_node_bolts")[3]
+    bx, by = STAND_BOLTS_8_5[3]
     phi = math.degrees(math.atan2(by, bx))
     h, n = axial_plane(phi)
     fig, ax = plt.subplots(figsize=(10, 8))
@@ -122,7 +125,7 @@ def main():
     rim = zf + q["rim"]
     wt, hh = 1.6, 6.0                                         # ISO 7093-1 M6 large washer (OD 18, 1.6) under the ISO 4762 head (D 10, k 6)
     head_top = zc0 + wt + hh
-    bl = g("stand.bolt_length")                               # M6 x 22 (8.5 fix pass, Designer gate FIX 1)
+    bl = 22.0                               # M6 x 22 (8.5 fix pass, Designer gate FIX 1)
     for sgn in (1, -1):
         hb = sgn * r_bolt
         ax.add_patch(Rectangle((hb - 9.0, zc0), 18.0, wt, facecolor="#888888", edgecolor="k", lw=0.4))
@@ -235,7 +238,7 @@ def main():
     fig, ax = plt.subplots(figsize=(7.5, 7.5))
     zp = zc0 + 4.0
     section(ax, S["stand_receiver"], V(0, 0, zp), V(1, 0, 0), V(0, 1, 0), Z, "stand_receiver")
-    for x_, y_ in g("base.stand_node_bolts"):
+    for x_, y_ in STAND_BOLTS_8_5:
         ax.add_patch(plt.Circle((x_, y_), 5.0, fill=False, edgecolor="k", lw=0.8))
         ax.add_patch(plt.Circle((x_, y_), 9.0, fill=False, edgecolor="#888888", lw=0.6, ls="--"))
     ax.add_patch(plt.Circle((0, 0), g("receiver.floor_hole_dia") / 2.0, fill=False, edgecolor="g", lw=0.8, ls=":"))

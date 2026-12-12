@@ -107,7 +107,7 @@ Minutes are working rates, stated once in the Rates table; the counts come from 
 |  | insert | tower | heat-set 8 x M4, 4 x M6, 2 x M5 | 3 | 21 | 63 | Heat-set inserts |
 |  | insert | link_socket | heat-set 4 x M5 | 6 | 6 | 36 | Heat-set inserts |
 |  | insert | top_bracket, bottom_bracket | heat-set 4 + 6 M5 | 3 | 15 | 45 | Heat-set inserts |
-|  | print | all printed parts | set-up and removal per print job (jobs counted in print_list.md order: 3 saddles, 3 towers, 5 arc plates, 6 brackets, 2 socket plates, stand, holder, wingnut, 7 collets); taken from the day each job starts | 29 | 20 | 580 | Print set-up |
+|  | print | all printed parts | set-up and removal per print job (jobs counted in print_list.md order: 3 saddles, 3 towers, 5 arc plates, 6 brackets, 2 socket plates, stand, 2 saddle halves and 1 bar plate, holder, wingnut, 7 collets); taken from the day each job starts | 32 | 20 | 640 | Print set-up |
 |  | print | slicer | slicer pass on foot saddle, tower, collet before the first print | 1 | 180 | 180 | Slicer pass |
 | 1 | assembly | all | Lay out the parts and mark the plywood corner | 1 | 60 | 60 | Lay out |
 | 2 | assembly | t_crossbar | T-nuts into the crossbar slots | 1 | 25 | 25 | Base frame |
@@ -116,7 +116,7 @@ Minutes are working rates, stated once in the Rates table; the counts come from 
 | 5 | assembly | all | Set the base bottom up and transfer the plywood marks | 1 | 60 | 60 | Base frame |
 | 6 | assembly | t_crossbar | Bolt the base to the plywood | 1 | 45 | 45 | Base on the plywood |
 | 7 | assembly | foot_saddle | Bolt on the three foot saddles | 3 | 20 | 60 | Base on the plywood |
-| 8 | assembly | stand_receiver | Bolt on the stand receiver and the cell box | 1 | 30 | 30 | Base on the plywood |
+| 8 | assembly | stand_receiver | Set the stand receiver, bolt on the saddle halves and fit the bars, fit the cell box | 1 | 45 | 45 | Base on the plywood |
 | 9 | assembly | column | Column prep: drop-in and roll-in T-nuts | 3 | 35 | 105 | Column prep |
 | 10 | assembly | tower | Fit the towers | 3 | 35 | 105 | Column prep |
 | 11 | assembly | rail | Fit the rails | 6 | 25 | 150 | Column prep |
@@ -139,7 +139,7 @@ Minutes are working rates, stated once in the Rates table; the counts come from 
 
 | Process | Hours |
 |---|---|
-| assembly | 33.08 |
+| assembly | 33.33 |
 | deburr | 4.15 |
 | drill | 16.97 |
 | insert | 2.40 |
@@ -147,11 +147,11 @@ Minutes are working rates, stated once in the Rates table; the counts come from 
 | lathe | 2.00 |
 | layout | 5.17 |
 | mill | 21.75 |
-| print | 12.67 |
+| print | 13.67 |
 | saw | 7.12 |
 | tap | 3.80 |
-| grand total | 114.17 |
-| printer machine hours (separate, not in the grand total) | 296.5 |
+| grand total | 115.42 |
+| printer machine hours (separate, not in the grand total) | 298.3 |
 
 The three longest hand jobs, by part and across all processes: anchor block 7.4 h; drill ring 6.9 h; arm 6.2 h.
 
@@ -169,20 +169,20 @@ Start on a Monday: days 1 to 5 are weekdays at 4 h, and days 6 and 7 are weekend
 | 6 | 6.3 | Small machined parts 6.3 h; print set-up 1.7 h | tower x3; tie_segment x9 |
 | 7 | 6.0 | Small machined parts 6.0 h; print set-up 2.0 h | tie_segment x9; top_bracket x3, bottom_bracket x3 |
 | 8 | 3.3 | Small machined parts 3.3 h; print set-up 0.7 h | top_bracket x3, bottom_bracket x3; link_socket x6 |
-| 9 | 3.7 | Small machined parts 3.7 h; print set-up 0.3 h | link_socket x6; stand_receiver x1 |
-| 10 | 4.0 | Small machined parts 4.0 h | stand_receiver x1 |
-| 11 | 3.3 | Small machined parts 0.4 h; Rings 2.9 h; print set-up 0.7 h | stand_receiver x1; holder x1; wingnut x1 |
-| 12 | 3.7 | Rings 3.7 h; print set-up 0.3 h | wingnut x1; collet x1 |
+| 9 | 3.6 | Small machined parts 3.6 h; print set-up 0.3 h | link_socket x6; stand_receiver x1 |
+| 10 | 3.0 | Small machined parts 3.0 h; print set-up 1.0 h | stand_receiver x1; stand_saddle x2, saddle_bar x2 |
+| 11 | 3.6 | Small machined parts 1.6 h; Rings 2.0 h; print set-up 0.3 h | stand_saddle x2, saddle_bar x2; holder x1 |
+| 12 | 3.3 | Rings 3.3 h; print set-up 0.7 h | holder x1; wingnut x1; collet x1 |
 | 13 | 6.0 | Rings 6.0 h; print set-up 2.0 h | collet x1; collet x6 |
-| 14 | 8.0 | Rings 0.4 h; Arms 7.5 h; Heat-set inserts 0.1 h | collet x6 |
-| 15 | 4.0 | Heat-set inserts 2.3 h; Lay out 1.0 h; Base frame 0.7 h | collet x6 |
-| 16 | 4.0 | Base frame 1.7 h; Plywood match-drill 2.3 h | - |
-| 17 | 4.0 | Plywood match-drill 1.5 h; Base on the plywood 2.2 h; Column drilling 0.2 h | - |
-| 18 | 4.0 | Column drilling 2.5 h; Column prep 1.5 h | - |
+| 14 | 8.0 | Rings 1.6 h; Arms 6.4 h | collet x6 |
+| 15 | 4.0 | Arms 1.2 h; Heat-set inserts 2.4 h; Lay out 0.4 h | collet x6 |
+| 16 | 4.0 | Lay out 0.6 h; Base frame 2.3 h; Plywood match-drill 1.1 h | - |
+| 17 | 4.0 | Plywood match-drill 2.8 h; Base on the plywood 1.2 h | - |
+| 18 | 4.0 | Base on the plywood 1.3 h; Column drilling 2.7 h | - |
 | 19 | 4.0 | Column prep 4.0 h | - |
-| 20 | 8.0 | Column prep 0.5 h; Stand columns and tie ring 2.2 h; Ring group 5.0 h; Arms and load cells 0.3 h | - |
-| 21 | 8.0 | Arms and load cells 5.5 h; Lift stack 2.5 h | - |
-| 22 | 4.0 | Lift stack 1.2 h; Core stand 0.9 h; Cables and dry run 1.8 h | - |
-| 23 | 4.0 | Cables and dry run 2.2 h | - |
+| 20 | 8.0 | Column prep 2.0 h; Stand columns and tie ring 2.2 h; Ring group 3.8 h | - |
+| 21 | 8.0 | Ring group 1.2 h; Arms and load cells 5.8 h; Lift stack 1.0 h | - |
+| 22 | 4.0 | Lift stack 2.7 h; Core stand 1.0 h; Cables and dry run 0.3 h | - |
+| 23 | 4.0 | Cables and dry run 3.7 h | - |
 
 Days waiting on prints: 0.

@@ -21,13 +21,15 @@ PLAN = {
     "collet":         dict(walls=2, infill=0.08, zone=0.0, why="12 slit fingers: contact pressure 0.1 MPa (collet_length case); key bearing zone solid in the shell"),
     "foot_saddle":    dict(walls=4, infill=0.10, zone=70.0, why="12 M6 washer faces (D22 x 14) and the rib roots; ratings use skin only (4 x 0.45 per face)"),
     "tower":          dict(walls=3, infill=0.05, zone=55.0, why="collars D14 x 12 round 8 rail inserts, 4 cap inserts, the 2 rod nut pockets, 2 T-nut bolts"),
-    "tie_seg":        dict(walls=3, infill=0.05, zone=25.0, why="two half-laps 30 x 57 x 6 at 100 percent (M5 bearing in the 6 mm tongue)"),
+    "tie_seg":        dict(walls=3, infill=0.05, zone=10.0, why="DN 63 (aa): two half-laps, a solid strip 57 wide x 14.6 along the arc x 6 thick (5 cm3 per lap) centred on the M5 bolt; was 25.0 (both laps solid, 30 x 57 x 6); tie_segment_lap SF 4.17 on the M5 bearing (D5.5 x 6, not on the zone), shear-out of the strip SF 6.6"),
     "holder":         dict(walls=3, infill=0.05, zone=0.0, why="cone and thread surfaces in the shell"),
     "stand_receiver": dict(walls=3, infill=0.10, zone=0.0, why="N5 path stand_path_n5 SF 3.78 is arithmetic on the shell area (not on infill)"),
     "wingnut":        dict(walls=3, infill=0.10, zone=0.0, why="thread and wings in the shell"),
     "link_socket":    dict(walls=3, infill=0.05, zone=12.0, why="insert collars (4 x D14 x 12) and the bore walls"),
     "bottom_bracket": dict(walls=3, infill=0.15, zone=20.0, why="8 insert collars in the arm, flange pull-through plate zone"),
     "top_bracket":    dict(walls=3, infill=0.15, zone=25.0, why="4 insert collars, flange bolt zone"),
+    "stand_saddle":   dict(walls=3, infill=0.10, zone=10.0, why="DN 63 (aa): bolt bosses (3 x D6.6 through the cheek) and the tower bearing under the bar; saddle_hold_x / _y SF 2.06 / 2.57 are arithmetic on the bar bending (13.4 x 7.6 bar, bar zone), not on infill"),
+    "saddle_bar":     dict(walls=3, infill=0.20, zone=3.0, why="DN 63 (aa): tab bearing on the flange top and the M4 tap bore; bar bending in the 13.4 x 7.6 section is the governing element of saddle_hold_x"),
 }
 
 
@@ -38,7 +40,7 @@ PLAN = {
 SUPPORT_FILL = 0.10
 BRIM_CM3 = 2.0
 SUPPORT_AREAS = {"foot_saddle_a": (71.06, 184.87, 5.0), "foot_saddle_b": (71.06, 184.87, 5.0), "foot_saddle_c": (232.65, 21.73, 5.0),
-                 "stand_receiver": (52.58, 115.97, 4.0), "tower": (35.36, 40.10, 2.0), "wingnut": (157.22, 147.23, 3.0)}
+                 "stand_receiver": (52.58, 115.97, 4.0), "stand_saddle": (51.74, 0.0, 2.71), "saddle_bar": (2.07, 0.0, 0.73), "tower": (35.36, 40.10, 2.0), "wingnut": (157.22, 147.23, 3.0)}
 
 
 def support_cm3(iid):

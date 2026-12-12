@@ -296,6 +296,11 @@ def ratings_86(p, g, out):
     el = {"M5 lap bearing in the 6 thick tongue (D5.5 x 6, yield_xy x creep)": 5.5 * 6.0 * pxy,
           "tongue net tension (30 - 5.5) x 6": (30.0 - 5.5) * 6.0 * pxy,
           "M5 8.8 shear 0.6 x 640 x 14.2": 0.6 * BOLT88_FY * 14.2}
+    # DN 63 (aa): the solid zone of a tie segment (print_plan PLAN tie_seg, cm3 per segment, half per lap) is a strip of the full lap width (57, tie_lap 30 long) centred on the M5 bolt, thickness
+    # tie_lap[1]; the sparse material beyond the strip is not counted. Shear-out of the tongue toward the strip end: two planes, edge distance e = half the strip length along the arc, 0.6 x allowable.
+    lap_len, lap_t = g("frame_upper.tie_lap")[0], g("frame_upper.tie_lap")[1]
+    strip = min(lap_len, PLAN["tie_seg"]["zone"] / 2.0 * 1000.0 / lap_t / 57.0)
+    el["tongue shear-out toward the solid strip end (2 planes, e %.1f, 6 thick, 0.6 x yield_xy x creep)" % (strip / 2.0)] = 2.0 * (strip / 2.0) * lap_t * 0.6 * pxy
     _put(out, "tie_segment_lap", per, "N", el, "tie force bound %.0f N (foot moment %.1f N m over the %.0f from the cleat to the column top, foot taken pinned), shared by two arcs" % (Ft, M, Hh - a_c), "DN 63 tie")
     # ---- T frame tipping on the loose plywood (carry-over of the 8.6.1 figure: base 108 kg, tip edge 387.2)
     tip = g("base.footprint_tip_edge")
@@ -391,6 +396,52 @@ def _has(g, k):
         return True
     except KeyError:
         return False
+
+
+def ratings_saddle(p, g, out, m_pad):
+    """DN 63 (aa), research/sean/cr_scratch/step8.75_designer_saddle2.md (method of the scratch sf2.py). The 100 N lateral at the core top (stabilizer.lateral_tip_load, moment m_pad N m
+    about the stand base) is held by the two hand-slid bars bearing on the flange top and by the 3 + 3 cheek bolts. Rigid-body split: x axis (across the stem, pivot on the stem edge, bars at
+    +-contact_x) the far bar takes M l / sum l^2 (levers 30 + contact_x and contact_x - 30); y axis (along the stem, pivot on the plinth rim, both bars at y 0) each bar M / (2 r).
+    Allowables are the printed.yield_xy and printed.yield_z values as written (the 100 N lateral is a transient load, as in the scratch sf2.py; the printed.creep_factor 0.8 is a modulus factor
+    at <= 10 % of yield and is not applied here). Capacity of an element = the bar force at which it reaches its allowable."""
+    yxy, yz = g("printed.yield_xy"), g("printed.yield_z")
+    mm = m_pad * 1000.0
+    xc, lc = g("saddle.contact_x"), g("saddle.contact_len")
+    tip, back, hy, z0, z1, _ch = g("saddle.bar")
+    bw, bt = 2.0 * hy, z1 - z0
+    xg0, xg1 = g("saddle.arc_r"), g("saddle.tower")[1]
+    wy0, wy1 = g("saddle.wall_y")
+    wall_t = wy1 - wy0
+    x_load = 100.0                                                   # x of the bar reaction on the tower (scratch sf2.py)
+    cheek_x1 = g("saddle.cheek")[1]
+    stem_half = g("profile.width") / 2.0
+    n_b = int(g("saddle.bolts_per_half"))
+    tn = g("saddle.tnut_pullout")
+    vsh = 6.0 * g("tnut.neck")[2] * g("saddle.tnut_lip_bearing")      # M6 shank bearing on the slot lip, N
+    z_top = g("saddle.cheek")[5]
+    lever_b = z_top - g("saddle.bolt_z")                              # bolt line to the cheek top (the prying lever of the bolts)
+    z_bar = bw * bt ** 2 / 6.0
+    z_rib = 2.0 * wall_t * 34.0 ** 2 / 6.0                           # two ribs 6 thick, 34 deep at the root (scratch sf2.py)
+    k_t = (x_load - stem_half) / lever_b / n_b                       # bolt tension per N of bar force
+    k_v = 1.0 / n_b
+    el = {"flange top bearing (bar contact %.0f x %.0f, yield_z)" % (bw, lc): yz * bw * lc,
+          "bar bending (13.4 x 7.6 section, arm contact_x to the guide, yield_xy)": yxy * z_bar / (xg0 - xc),
+          "bar shear (yield_xy / sqrt 3)": yxy / math.sqrt(3.0) * bw * bt,
+          "guide roof bearing (yield_xy)": yxy * bw * wall_t / ((xg1 - xc) / (xg1 - xg0)),
+          "tower walls tension (2 x 6 x 21, yield_xy)": yxy * 2.0 * wall_t * 21.0,
+          "rib root bending (2 ribs 6 x 34, lever 100 - 37, yield_xy)": yxy * z_rib / (x_load - cheek_x1),
+          "cheek bolt T-nut pull-out (%d bolts, ASSUMED %.0f N)" % (n_b, tn): tn / k_t,
+          "cheek bolt tension and shear interaction (T-nut pull-out and slot lip shank bearing %.0f N)" % vsh: 1.0 / (k_t / tn + k_v / vsh)}
+    ax, ay = stem_half + xc, xc - stem_half
+    t_far, t_near = mm * ax / (ax * ax + ay * ay), mm * ay / (ax * ax + ay * ay)
+    t_y = mm / (2.0 * g("saddle.plinth_r"))
+    common = ("moment %.2f N m (stabilizer.lateral_tip_load 100 N at the core top, lever %.1f mm from the stand base z_S 81.05), rating.sf_min %.1f; printed.yield_xy %.0f, yield_z %.0f MPa without the creep factor "
+              "(transient lateral load, as the scratch sf2.py); the T-nut pull-out is ASSUMED (DN 61 (b), no vendor figure, pull test after the design closes)" % (m_pad, m_pad * 1000.0 / 100.0, g("rating.sf_min"), yxy, yz))
+    _put(out, "saddle_hold_x", t_far, "N", el, "x axis: pivot on the stem edge x %.0f, bars at +-%.0f, far bar %.1f N (near bar %.1f N); %s" % (stem_half, xc, t_far, t_near, common), "DN 63 (aa), plan R-18")
+    _put(out, "saddle_hold_y", t_y, "N", el, "y axis: pivot on the plinth rim y %.0f, the two bars at y 0 share the moment, %.1f N each; %s" % (g("saddle.plinth_r"), t_y, common), "DN 63 (aa), plan R-18")
+    f_t = g("loads.torque_design") * 1000.0 / (2.0 * xc)
+    _put(out, "saddle_torque", f_t, "N", {"bar side bearing on the pocket wall (%.1f x %.0f, yield_xy)" % (bt, lc): yxy * bt * lc},
+         "collet torque loads.torque_design (10 N m) about z as a couple on the two bars at +-%.0f: %.1f N per bar on the pocket wall; the key peg is a backup, not counted" % (xc, f_t), "DN 63 (aa), plan R-18")
 
 
 def main():
@@ -491,17 +542,8 @@ def main():
                                   "status": "ASSUMED to meet >= %.0f N: PZRT 3030 M6 roll-in T-nut, Sean 2026-12-08 at the 8.5 gate (Design Note 61); pull test after the design closes" % (sf * t_bolt),
                                   "basis": "100 N at the 1000 mm core top, lever to the pad top; pad tips on C's top-wall edge x +-30, bolts at x +-15 "
                                            "(levers 45, 15); prying not counted"}
-    # stand flange bolts, 4 inner positions (DN 63 (v) 4): the pad_joint_lateral case against the ASSUMED T-nut pull-out of the base.stand_node_bolts source text
-    m_pull = re.search(r"pull-out (\d+(?:\.\d+)?) N", str(L.common.leaf(p, "base.stand_node_bolts").get("source", "")))
-    pull = float(m_pull.group(1)) if m_pull else None
-    out["stand_bolt_tipping"] = {
-        "load": round(t_bolt, 1), "capacity": pull, "unit": "N", "sf": None if pull is None else round(pull / t_bolt, 3),
-        "status": "NAMED_EXCEPTION", "meets_sf_min": pull is not None and pull >= sf * t_bolt, "sf_min": sf, "acceptance": "Sean, DN 63 (w)",
-        "basis": "4 x M6 in roll-in T-nuts at (+-15, +-25); 100 N lateral at the core top, %.0f mm above the pad top, gives %.2f N m about the stem edge x 30; rigid pad, bolt tension proportional to the "
-                 "distance from the pivot (levers 45 and 15, 2 bolts each): worst bolt %.1f N. Capacity is the T-nut pull-out %s N, ASSUMED (DN 61 (b); no vendor figure, pull test after "
-                 "the design closes). SF %s is under rating.sf_min %.1f; accepted by Sean as a named exception, not a pass" % (
-                     core_top - q["pad_top"], M_pad, t_bolt, pull, None if pull is None else round(pull / t_bolt, 3), sf),
-        "closes": "DN 63 (v) 4, DN 63 (w)"}
+    # DN 63 (aa): the stand floor bolts and their named exception stand_bolt_tipping (DN 63 (w)) are gone; the saddle halves and bars carry the same moment (ratings_saddle)
+    ratings_saddle(p, g, out, M_pad)
     out["_cases_8_5"] = cases
     ratings_86(p, g, out)
     ratings_capture_lift(p, g, out)
