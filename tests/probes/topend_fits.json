@@ -57,32 +57,6 @@
    "note": "steel D12 stub in the printed CF-PC pinion round bore, line-to-line, pinned D3 (ruling 2026-12-10)"
   },
   {
-   "kind": "cyl",
-   "shaft": "te_ring_in",
-   "bore": "te_backcap_cup",
-   "shaft_key": "te_psru.ring_od",
-   "bore_key": "te_psru.ring_od",
-   "want": 0.0,
-   "note": "in ring OD line-to-line in the cup D220 bore (te_psru.ring_od; ruling 2026-12-10)"
-  },
-  {
-   "kind": "cyl",
-   "shaft": "te_ring_out",
-   "bore": "te_backcap_cup",
-   "shaft_key": "te_psru.ring_od",
-   "bore_key": "te_psru.ring_od",
-   "want": 0.0,
-   "note": "out ring OD line-to-line in the cup D220 bore (te_psru.ring_od; ruling 2026-12-10)"
-  },
-  {
-   "kind": "face",
-   "upper": "te_backcap_cup",
-   "lower": "te_ring_in",
-   "z_key": "te_backcap.shoulder_z",
-   "want": 0.0,
-   "note": "input ring top under the cup shoulder (te_backcap.shoulder_z; ruling 2026-12-10)"
-  },
-  {
    "kind": "clip",
    "a": "te_planet_out_030",
    "b": "te_planet_pin_out_a",
@@ -452,69 +426,6 @@
   },
   {
    "kind": "clip",
-   "a": "te_ring_out",
-   "b": "te_ring_spacer_lower",
-   "want": 0.0,
-   "note": "output ring on the lower spacer -88.30 (lane C3 fit, results/topend/c3_fits.json)"
-  },
-  {
-   "kind": "clip",
-   "a": "te_ring_out",
-   "b": "te_ring_spacer_mid",
-   "want": 0.0,
-   "note": "mid spacer on the output ring -72.30 (lane C3 fit, results/topend/c3_fits.json)"
-  },
-  {
-   "kind": "clip",
-   "a": "te_ring_in",
-   "b": "te_ring_spacer_mid",
-   "want": 0.0,
-   "note": "input ring on the mid spacer -56.20 (lane C3 fit, results/topend/c3_fits.json)"
-  },
-  {
-   "kind": "clip",
-   "a": "te_ring_out",
-   "b": "te_dowel_ring_pin_out_090",
-   "want": 0.0,
-   "note": "ring pin D4 in the flat-floored ring hole, r 106 (lane C3 fit, results/topend/c3_fits.json)"
-  },
-  {
-   "kind": "clip",
-   "a": "te_ring_out",
-   "b": "te_dowel_ring_pin_out_210",
-   "want": 0.0,
-   "note": "ring pin D4 in the flat-floored ring hole, r 106 (lane C3 fit, results/topend/c3_fits.json)"
-  },
-  {
-   "kind": "clip",
-   "a": "te_ring_out",
-   "b": "te_dowel_ring_pin_out_330",
-   "want": 0.0,
-   "note": "ring pin D4 in the flat-floored ring hole, r 106 (lane C3 fit, results/topend/c3_fits.json)"
-  },
-  {
-   "kind": "clip",
-   "a": "te_ring_in",
-   "b": "te_dowel_ring_pin_in_090",
-   "want": 0.0,
-   "note": "ring pin D4 in the flat-floored ring hole, r 106 (lane C3 fit, results/topend/c3_fits.json)"
-  },
-  {
-   "kind": "clip",
-   "a": "te_ring_in",
-   "b": "te_dowel_ring_pin_in_210",
-   "want": 0.0,
-   "note": "ring pin D4 in the flat-floored ring hole, r 106 (lane C3 fit, results/topend/c3_fits.json)"
-  },
-  {
-   "kind": "clip",
-   "a": "te_ring_in",
-   "b": "te_dowel_ring_pin_in_330",
-   "want": 0.0,
-   "note": "ring pin D4 in the flat-floored ring hole, r 106 (lane C3 fit, results/topend/c3_fits.json)"
-  },
-  {
-   "kind": "clip",
    "a": "te_sun_shaft",
    "b": "te_rod",
    "want": 0.0,
@@ -564,22 +475,8 @@
   },
   {
    "kind": "mesh_c3",
-   "a": "te_planet_out_030",
-   "b": "te_ring_out",
-   "source": "results/topend/c3_fits.json meshes",
-   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
-  },
-  {
-   "kind": "mesh_c3",
    "a": "te_planet_out_150",
    "b": "te_sun_shaft",
-   "source": "results/topend/c3_fits.json meshes",
-   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
-  },
-  {
-   "kind": "mesh_c3",
-   "a": "te_planet_out_150",
-   "b": "te_ring_out",
    "source": "results/topend/c3_fits.json meshes",
    "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
   },
@@ -592,22 +489,8 @@
   },
   {
    "kind": "mesh_c3",
-   "a": "te_planet_out_270",
-   "b": "te_ring_out",
-   "source": "results/topend/c3_fits.json meshes",
-   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
-  },
-  {
-   "kind": "mesh_c3",
    "a": "te_planet_in_018",
    "b": "te_sun_shaft",
-   "source": "results/topend/c3_fits.json meshes",
-   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
-  },
-  {
-   "kind": "mesh_c3",
-   "a": "te_planet_in_018",
-   "b": "te_ring_in",
    "source": "results/topend/c3_fits.json meshes",
    "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
   },
@@ -620,22 +503,8 @@
   },
   {
    "kind": "mesh_c3",
-   "a": "te_planet_in_090",
-   "b": "te_ring_in",
-   "source": "results/topend/c3_fits.json meshes",
-   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
-  },
-  {
-   "kind": "mesh_c3",
    "a": "te_planet_in_162",
    "b": "te_sun_shaft",
-   "source": "results/topend/c3_fits.json meshes",
-   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
-  },
-  {
-   "kind": "mesh_c3",
-   "a": "te_planet_in_162",
-   "b": "te_ring_in",
    "source": "results/topend/c3_fits.json meshes",
    "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
   },
@@ -648,52 +517,10 @@
   },
   {
    "kind": "mesh_c3",
-   "a": "te_planet_in_234",
-   "b": "te_ring_in",
-   "source": "results/topend/c3_fits.json meshes",
-   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
-  },
-  {
-   "kind": "mesh_c3",
    "a": "te_planet_in_306",
    "b": "te_sun_shaft",
    "source": "results/topend/c3_fits.json meshes",
    "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
-  },
-  {
-   "kind": "mesh_c3",
-   "a": "te_planet_in_306",
-   "b": "te_ring_in",
-   "source": "results/topend/c3_fits.json meshes",
-   "note": "PSRU mesh checked by lane C3's clipped mesh check (also c3_tooth_check.json, logs/c3_stage_results.json); orchestrator ruling 2026-12-10"
-  },
-  {
-   "kind": "bore",
-   "shaft": "te_sun_shaft",
-   "bore": "te_backcap_cup",
-   "bore_d": "2 * te_backcap.upper_wall_r[0]",
-   "note": "sun shaft inside the cup D206 upper bore (te_backcap.upper_wall_r[0]); aft wall z_F -12 above the journal top -19.2, floor bore below the shaft; shaft bbox corner radius about the top-end axis (upper bound of every sun shaft radius) against the bore by params; clear when gap > tol (ruling 12.6.5 Phase A)"
-  },
-  {
-   "kind": "bore",
-   "shaft": "te_sun_shaft",
-   "bore": "te_ring_in",
-   "bore_d": "te_psru.m_t * te_psru.z_ring_in - 2 * te_psru.m_n * (1 - te_psru.x)",
-   "note": "sun shaft through the input ring internal tip circle m_t z - 2 m_n (1 - x) = 196.28; shaft bbox corner radius about the top-end axis (upper bound of every sun shaft radius) against the bore by params; clear when gap > tol (ruling 12.6.5 Phase A)"
-  },
-  {
-   "kind": "bore",
-   "shaft": "te_sun_shaft",
-   "bore": "te_ring_out",
-   "bore_d": "te_psru.m_t * te_psru.z_ring_out - 2 * te_psru.m_n * (1 - te_psru.x)",
-   "note": "sun shaft through the output ring internal tip circle m_t z - 2 m_n (1 - x) = 196.28; shaft bbox corner radius about the top-end axis (upper bound of every sun shaft radius) against the bore by params; clear when gap > tol (ruling 12.6.5 Phase A)"
-  },
-  {
-   "kind": "bore",
-   "shaft": "te_sun_shaft",
-   "bore": "te_ring_spacer_mid",
-   "bore_d": "2 * te_backcap.spacer_r[0]",
-   "note": "sun waist D52 through the mid spacer D206 bore (te_backcap.spacer_r[0]); shaft bbox corner radius about the top-end axis (upper bound of every sun shaft radius) against the bore by params; clear when gap > tol (ruling 12.6.5 Phase A)"
   },
   {
    "kind": "face",

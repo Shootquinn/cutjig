@@ -44,26 +44,23 @@ def g(k):
 PLAN = {
     "te_drill_flange": (1, "print", "CF-PC", "drill flange, 96T bevel teeth down, lower V race groove", ""),
     "te_iris_bevel": (1, "print", "CF-PC", "iris bevel, 96T teeth up, upper V race groove, dowel ledge", ""),
-    "te_iris_flange": (1, "print", "PETG", "iris flange disc and hub, hex pocket 16 A/F", ""),
+    "te_iris_flange": (1, "print", "PLA", "iris flange disc and hub, hex pocket 16 A/F", ""),
     "te_race_ball": (74, "bought", "steel", "steel ball 12.7 (1/2 in), grade G25", "ball 12.7 G25"),
     "te_pinion_drill": (3, "print", "CF-PC", "drill pinion 16T m 3.5", ""),
     "te_pinion_iris": (3, "print", "CF-PC", "iris pinion 16T m 3.5", ""),
     "te_stub_shaft": (6, "cut", "steel", "stub shaft D12 x 93.11, D3 cross hole", "ground steel rod D12 h6"),
     "te_bushing": (12, "bought", "bronze", "flanged bronze bushing 12 x 16 x 10, flange 22 x 1.5", "flanged sintered bronze 12 x 16 x 10"),
     "te_jaw_coupling": (6, "bought", "Al / elastomer", "jaw coupling D25 x 30: 3 x bores 12-8 (NEMA 23), 3 x bores 12-5 (NEMA 17)", "jaw coupling D25 x 30"),
-    "te_support_box": (3, "print", "PETG", "support box with bushing tubes and NEMA 23 / NEMA 17 mounts", ""),
-    "te_backcap_cup": (1, "print", "PETG", "back cap cup D236, 12 radial M6 nut pockets", ""),
-    "te_backcap_plate": (1, "print", "PETG", "back cap bottom plate, barrel socket D152.6", ""),
-    "te_ring_spacer_lower": (1, "print", "PETG", "lower ring spacer", ""),
-    "te_ring_spacer_mid": (1, "print", "PETG", "mid ring spacer", ""),
-    "te_planet_in": (5, "print", "PETG", "input planet 20T helical", ""),
-    "te_planet_out": (3, "print", "PETG", "output planet 40T helical", ""),
-    "te_ring_in": (1, "print", "PETG", "input ring 100T helical", ""),
-    "te_ring_out": (1, "print", "PETG", "output ring 100T helical", ""),
-    "te_spider_in": (1, "print", "PETG", "input spider D192 x 12, cone seat for the sun", ""),
-    "te_spider_out": (1, "print", "PETG", "output spider D168 x 12 with 3 posts D16", ""),
-    "te_carrier_out_top": (1, "print", "PETG", "output carrier top ring r 30 to 92", ""),
-    "te_sun_shaft": (1, "print", "PETG", "sun shaft with input sun 60T and output sun 20T, hex socket 16 A/F", ""),
+    "te_support_box": (3, "print", "CF-PC", "support box with bushing tubes and NEMA 23 / NEMA 17 mounts", ""),
+    "te_backcap": (1, "print", "PLA", "one-piece back cap: cup, floor and barrel skirt, printed M6 threads (12.6.6a B2; was te_backcap_cup + te_backcap_plate)", ""),
+    "te_psru_housing": (1, "print", "CF-PC", "PSRU housing, input and output 100T ring gears in one print (12.6.6a B1; was te_ring_spacer_lower, te_ring_out, "
+                        "te_ring_spacer_mid, te_ring_in)", ""),
+    "te_planet_in": (5, "print", "CF-PC", "input planet 20T helical", ""),
+    "te_planet_out": (3, "print", "CF-PC", "output planet 40T helical", ""),
+    "te_spider_in": (1, "print", "PLA", "input spider D192 x 12, cone seat for the sun", ""),
+    "te_spider_out": (1, "print", "PLA", "output spider D168 x 12 with 3 posts D16, rim r 92, spigot into the inner barrel (12.6.6a C2)", ""),
+    "te_carrier_out_top": (1, "print", "PLA", "output carrier top ring r 30 to 92", ""),
+    "te_sun_shaft": (1, "print", "CF-PC", "sun shaft with input sun 60T and output sun 20T, hex socket 16 A/F", ""),
     "te_planet_pin_in": (5, "bought", "steel", "input planet pin ISO 2338 m6 D16 x 40, tapped M4 x 10", "ISO 2338 D16 m6 x 40"),
     "te_planet_pin_out": (3, "bought", "steel", "output planet pin ISO 8734 D20 m6 x 45", "ISO 8734 D20 m6 x 45"),
     "te_rod": (1, "cut", "aluminium", "iris rod hex 16 A/F x 81.24, D3 cross hole", "aluminium hex bar 16 A/F"),
@@ -72,8 +69,6 @@ PLAN = {
     "te_thrust_washer": (17, "bought", "bronze", "bronze thrust washers 1.0: sun 1, output planets 3 + 3, input planets 5 + 5", "sintered bronze thrust washer 1.0"),
     "te_ptfe_washer": (2, "cut", "PTFE", "PTFE thrust washer 2.0: aft and bottom", "PTFE sheet 2.0"),
     "te_retainer_in": (5, "bought", "steel", "input planet retainer D22 x 2", "steel washer D22 x 2, ID 4.3"),
-    "te_dowel_barrel": (6, "bought", "steel", "dowel D4 x 45, barrel joint", "ISO 8734 D4 x 45"),
-    "te_dowel_ring_pin": (6, "bought", "steel", "dowel D4 x 12, PSRU ring pins", "ISO 8734 D4 x 12"),
     "te_dowel_iris_flange": (6, "bought", "steel", "dowel D4 x 12, iris flange to iris bevel", "ISO 8734 D4 x 12"),
     "te_cross_pin": (1, "bought", "steel", "rod cross pin D3 x 28", "ISO 8734 D3 x 28"),
     "te_motor_envelope": (6, "bought", "none", "motors: 3 NEMA 23 (drill), 3 NEMA 17 (iris); proxy carries bodies, keep-outs, lead box", ""),
@@ -82,11 +77,12 @@ PLAN = {
 PARTS = tuple(PLAN)
 
 # CF-PC and non-PETG reasons (TE-L5); orientation text where the record gives none
-REASON = {"CF-PC": "bevel gear, CF-PC (DN 32 (b))", "steel": "ground D12 journal in bronze bushings (Detail 12.6 make route)",
+REASON = {"CF-PC": "gear or support box, CF-PC (12.6.6a A; te_mass.print_material)", "steel": "ground D12 journal in bronze bushings (Detail 12.6 make route)",
           "aluminium": "16 A/F hex bar from stock (DN 32 (e))", "PTFE": "thrust washer cut from PTFE sheet on hand (DN 32 (f))"}
 ORIENT = {"te_drill_flange": "race face on the bed (HR, LR2 1), round, whole", "te_iris_bevel": "race face on the bed (HR, LR2 1), round, whole",
           "te_support_box": "on a side wall: build Z tangential, mesh and thrust loads in the layer plane (te_box.print_orientation)",
-          "te_backcap_cup": "aft face on the bed, build Z = -z_F (12.6.3 back-cap note)"}
+          "te_backcap": "aft face (z_F 0) on the bed, build Z = -z_F (te_backcap record.print_orientation)",
+          "te_psru_housing": "bottom face (z_F -116.5) on the bed (build_parts/pd_te_psru_housing.py)"}
 ORIENT_DEFAULT = "largest flat face on the bed, axis along printer Z"
 
 # stock the human has declared (DN 32 (e), (f), (h); DN 45 via Sean's bom); token -> (state, source)
@@ -104,15 +100,19 @@ def records():
 
 
 def part(pid, recs):
-    """One merged part row: record values where the record exists, plan values otherwise."""
+    """One merged part row: record values where the record exists, plan values otherwise. Printed parts take the material ruling
+    te_mass.print_material (12.6.6a A): CF-PC on its list, the default (PLA) on every other print."""
     q, make, mat, item, stock = PLAN[pid]
+    if make == "print":
+        pm = g("te_mass.print_material")
+        mat = "CF-PC" if pid in pm["CF-PC"] else pm["default"]
     r = recs.get(pid)
     if r is None:
         return {"pid": pid, "qty": q, "make": make, "material": mat, "item": item, "stock": stock, "basis": "plan", "inst": [], "rec": {}}
     inst = r.get("instances", [])
     built = r.get("make") in ("print", "cut")
     qty = len(inst) if built else r.get("qty", len(inst))
-    return {"pid": pid, "qty": qty, "make": r.get("make", make), "material": r.get("material") or mat, "item": item, "stock": stock, "basis": "record",
+    return {"pid": pid, "qty": qty, "make": r.get("make", make), "material": mat if r.get("make", make) == "print" else (r.get("material") or mat), "item": item, "stock": stock, "basis": "record",
             "inst": inst, "rec": r}
 
 
@@ -298,7 +298,7 @@ def build(recs, tp, sean_pt, dry):
         hh = round(h, 2) if h is not None else 0.0
         total += hh * r["qty"]
         pt_parts[pid] = {"qty": r["qty"], "hours_each": hh, "hours": round(hh * r["qty"], 2), "material": r["material"], "basis": basis}
-        prow.append([tp_id(), pid, r["qty"], f"{hh:.2f}", f"{hh * r['qty']:.2f}", r["material"], "" if r["material"] == "PETG" else REASON.get(r["material"], "by route (Detail 12.6)"),
+        prow.append([tp_id(), pid, r["qty"], f"{hh:.2f}", f"{hh * r['qty']:.2f}", r["material"], "" if r["material"] == g("te_mass.print_material")["default"] else REASON.get(r["material"], "by route (Detail 12.6)"),
                      r["rec"].get("print_orientation") or ORIENT.get(pid, ORIENT_DEFAULT), "round" if rnd else ("" if rnd is None else "no"),
                      " x ".join(f"{x:.1f}" for x in e) if e else "", fits, f"{mass:.3f}" if isinstance(mass, (int, float)) else "", basis, ""])
     total = round(total, 2)
@@ -307,9 +307,9 @@ def build(recs, tp, sean_pt, dry):
     ratio = sean_pt["extruded_total_cm3"] / sean_pt["solid_total_cm3"]
     txt = ("# Print list, top end (Step 12.6.7)\n\nSource: parts_cache/topend records (volume, bbox, mass, MEASURED). Hours each = (V x f + brim "
            f"{PP.BRIM_CM3:.0f} cm3) / {PP.RATE:.0f} cm3/h per instance, Sean's print_plan rule and rate (ASSUMED): f from the shell (walls x {PP.LINE_W} mm "
-           f"over the area; PETG 3 walls 15 % infill, CF-PC 4 walls 25 %, ASSUMED) when the area is recorded, else Sean's plan ratio {ratio:.3f} "
+           f"over the area; PLA 3 walls 15 % infill, CF-PC 4 walls 25 %, ASSUMED) when the area is recorded, else Sean's plan ratio {ratio:.3f} "
            "(results/step8_print_time.json extruded / solid, DERIVED). The slicer sets the real hours; the Real hours column is for them. "
-           "Bevels and pinions CF-PC (DN 32 (b)); every other print PETG. Fit: round parts to 360, others to 300 (DN 32).\n\n## Printed parts\n\n")
+           "Material per the 12.6.6a ruling A (te_mass.print_material): CF-PC on every gear, the 3 support boxes and te_psru_housing; every other print PLA. Fit: round parts to 360, others to 300 (DN 32).\n\n## Printed parts\n\n")
     txt += G.table(["Id", "Cache part", "Qty", "Hours", "Hours total", "Material", "Reason", "Orientation", "Round", "Envelope", "Fits", "Mass kg each",
                     "Hours basis", "Real hours"], prow)
     txt += f"\nSean's jig {sean_h:.1f} h (results/step8_print_time.json) plus the top end {total:.1f} h: {sean_h + total:.1f} h on the one printer.\n"

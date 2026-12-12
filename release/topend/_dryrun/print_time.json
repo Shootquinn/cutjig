@@ -2,136 +2,108 @@
  "rate_cm3_per_h": 20.0,
  "line_w_mm": 0.45,
  "brim_cm3": 2.0,
- "fallback_ratio": 0.3131,
+ "fallback_ratio": 0.3106,
  "parts": {
   "te_drill_flange": {
    "qty": 1,
-   "hours_each": 0.0,
-   "hours": 0.0,
+   "hours_each": 26.87,
+   "hours": 26.87,
    "material": "CF-PC",
-   "basis": "no record"
+   "basis": "ratio"
   },
   "te_iris_bevel": {
    "qty": 1,
-   "hours_each": 0.0,
-   "hours": 0.0,
+   "hours_each": 9.62,
+   "hours": 9.62,
    "material": "CF-PC",
-   "basis": "no record"
+   "basis": "ratio"
   },
   "te_iris_flange": {
    "qty": 1,
-   "hours_each": 0.0,
-   "hours": 0.0,
-   "material": "PETG",
-   "basis": "no record"
+   "hours_each": 6.32,
+   "hours": 6.32,
+   "material": "PLA",
+   "basis": "ratio"
   },
   "te_pinion_drill": {
    "qty": 3,
-   "hours_each": 0.0,
-   "hours": 0.0,
+   "hours_each": 1.14,
+   "hours": 3.42,
    "material": "CF-PC",
-   "basis": "no record"
+   "basis": "ratio"
   },
   "te_pinion_iris": {
    "qty": 3,
-   "hours_each": 0.0,
-   "hours": 0.0,
+   "hours_each": 1.14,
+   "hours": 3.42,
    "material": "CF-PC",
-   "basis": "no record"
+   "basis": "ratio"
   },
   "te_support_box": {
    "qty": 3,
-   "hours_each": 0.0,
-   "hours": 0.0,
-   "material": "PETG",
-   "basis": "no record"
+   "hours_each": 5.84,
+   "hours": 17.52,
+   "material": "CF-PC",
+   "basis": "ratio"
   },
-  "te_backcap_cup": {
+  "te_backcap": {
    "qty": 1,
-   "hours_each": 0.0,
-   "hours": 0.0,
-   "material": "PETG",
-   "basis": "no record"
+   "hours_each": 23.71,
+   "hours": 23.71,
+   "material": "PLA",
+   "basis": "ratio"
   },
-  "te_backcap_plate": {
+  "te_psru_housing": {
    "qty": 1,
-   "hours_each": 0.0,
-   "hours": 0.0,
-   "material": "PETG",
-   "basis": "no record"
-  },
-  "te_ring_spacer_lower": {
-   "qty": 1,
-   "hours_each": 0.0,
-   "hours": 0.0,
-   "material": "PETG",
-   "basis": "no record"
-  },
-  "te_ring_spacer_mid": {
-   "qty": 1,
-   "hours_each": 0.0,
-   "hours": 0.0,
-   "material": "PETG",
-   "basis": "no record"
+   "hours_each": 7.33,
+   "hours": 7.33,
+   "material": "CF-PC",
+   "basis": "ratio"
   },
   "te_planet_in": {
    "qty": 5,
-   "hours_each": 0.0,
-   "hours": 0.0,
-   "material": "PETG",
-   "basis": "no record"
+   "hours_each": 0.45,
+   "hours": 2.25,
+   "material": "CF-PC",
+   "basis": "ratio"
   },
   "te_planet_out": {
    "qty": 3,
-   "hours_each": 0.0,
-   "hours": 0.0,
-   "material": "PETG",
-   "basis": "no record"
-  },
-  "te_ring_in": {
-   "qty": 1,
-   "hours_each": 0.0,
-   "hours": 0.0,
-   "material": "PETG",
-   "basis": "no record"
-  },
-  "te_ring_out": {
-   "qty": 1,
-   "hours_each": 0.0,
-   "hours": 0.0,
-   "material": "PETG",
-   "basis": "no record"
+   "hours_each": 1.71,
+   "hours": 5.13,
+   "material": "CF-PC",
+   "basis": "ratio"
   },
   "te_spider_in": {
    "qty": 1,
-   "hours_each": 0.0,
-   "hours": 0.0,
-   "material": "PETG",
-   "basis": "no record"
+   "hours_each": 5.26,
+   "hours": 5.26,
+   "material": "PLA",
+   "basis": "ratio"
   },
   "te_spider_out": {
    "qty": 1,
-   "hours_each": 0.0,
-   "hours": 0.0,
-   "material": "PETG",
-   "basis": "no record"
+   "hours_each": 6.33,
+   "hours": 6.33,
+   "material": "PLA",
+   "basis": "ratio"
   },
   "te_carrier_out_top": {
    "qty": 1,
-   "hours_each": 0.0,
-   "hours": 0.0,
-   "material": "PETG",
-   "basis": "no record"
+   "hours_each": 1.86,
+   "hours": 1.86,
+   "material": "PLA",
+   "basis": "ratio"
   },
   "te_sun_shaft": {
    "qty": 1,
-   "hours_each": 0.0,
-   "hours": 0.0,
-   "material": "PETG",
-   "basis": "no record"
+   "hours_each": 4.47,
+   "hours": 4.47,
+   "material": "CF-PC",
+   "basis": "ratio"
   }
  },
- "total_h": 0.0,
- "sean_total_h": 297.0,
- "combined_h": 297.0
+ "total_h": 123.51,
+ "sean_total_h": 298.3,
+ "combined_h": 421.81
 }

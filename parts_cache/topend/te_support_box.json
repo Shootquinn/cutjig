@@ -2,7 +2,7 @@
  "module": "build_parts/pd_te_support_box.py",
  "part": "te_support_box",
  "make": "print",
- "material": "PETG",
+ "material": "CF-PC",
  "moves": true,
  "rotates": false,
  "frame": "z_F",
@@ -28,8 +28,8 @@
   "Bolt holes",
   "Nut pockets"
  ],
- "mass_kg": 1.4082,
- "mass_basis": "volume x 1.27 g/cm3 (ASSUMED)",
+ "mass_kg": 1.3305,
+ "mass_basis": "volume x te_mass.density CF_PC 1.2 g/cm3 (ASSUMED); material per the 12.6.6a ruling A, record-only edit (merge 10, was PETG)",
  "volume_mm3": 1108735.803,
  "step": "output/topend/te_support_box.step",
  "instances": [
@@ -46,7 +46,7 @@
     262.0,
     84.06
    ],
-   "mass_kg": 0.4694,
+   "mass_kg": 0.4435,
    "lobe_deg": 90.0
   },
   {
@@ -62,7 +62,7 @@
     -58.238,
     84.06
    ],
-   "mass_kg": 0.4694,
+   "mass_kg": 0.4435,
    "lobe_deg": 210.0
   },
   {
@@ -78,7 +78,7 @@
     -58.238,
     84.06
    ],
-   "mass_kg": 0.4694,
+   "mass_kg": 0.4435,
    "lobe_deg": 330.0
   }
  ],

@@ -19,13 +19,13 @@ Every top-end operation with minutes. Rates are Sean's (release/basement_hours.m
 |---|---|---|---|---|---|---|---|
 | TO-01 | te_stub_shaft | saw | cut 93.11 from ground D12 rod, file ends | 6 | 7 | 42 | parts |
 | TO-02 | te_rod | saw | cut 81.24 from 16 A/F hex, file ends | 1 | 7 | 7 | parts |
-| TO-03 | te_ptfe_washer | knife | cut 2 discs from PTFE 2.0 sheet (5 min each, ASSUMED) | 2 | 5 | 10 | parts |
+| TO-03 | te_ptfe_washer | knife | cut 2 discs from PTFE 2.0 sheet (5 min each, ASSUMED) | 3 | 5 | 15 | parts |
 | TO-04 | te_rod | drill | D3 cross hole | 1 | 2 | 2 | parts |
 | TO-05 | te_planet_pin_in | drill | tap drill 3.3, 10 deep | 5 | 2 | 10 | parts |
 | TO-06 | te_planet_pin_in | tap | hand tap M4 x 10 | 5 | 3 | 15 | parts |
 | TO-07 | te_stub_shaft | drill | D3 cross hole through the pinion hub at assembly | 6 | 2 | 12 | parts |
 | TO-08 | outer_barrel | drill | D4 radial dowel hole through the printed holes at assembly | 6 | 2 | 12 | parts |
-| TO-09 | print_list.md | print | print set-up and removal, one job per printed instance | 30 | 20 | 600 | parts |
+| TO-09 | print_list.md | print | print set-up and removal, one job per printed instance | 26 | 20 | 520 | parts |
 | TO-10 | te_backcap_cup te_ptfe_washer | assembly | step 1 | 1 | 10 | 10 | assembly |
 | TO-11 | te_spider_in te_sun_bushing_upper te_planet_pin_in te_thrust_washer te_planet_in te_retainer_in te_fast | assembly | step 2 | 1 | 30 | 30 | assembly |
 | TO-12 | te_spider_in | assembly | step 3 | 1 | 5 | 5 | assembly |
@@ -51,4 +51,4 @@ Every top-end operation with minutes. Rates are Sean's (release/basement_hours.m
 | TO-32 | te_jaw_coupling | assembly | step 23 | 1 | 15 | 15 | assembly |
 | TO-33 | te_motor_envelope te_jaw_coupling te_fast | assembly | step 24 | 1 | 40 | 40 | assembly |
 
-Top-end basement total 1148 min (19.1 h).
+Top-end basement total 1073 min (17.9 h).

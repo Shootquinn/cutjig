@@ -2,7 +2,7 @@
  "module": "build_parts/pd_te_planet_out.py",
  "part": "te_planet_out",
  "make": "print",
- "material": "PETG",
+ "material": "CF-PC",
  "moves": true,
  "rotates": true,
  "rotation_axis": "own axis (planet centre, +Z) carried about z_F by the carrier; swept about z_F (amendment 12.6.4 P4a)",
@@ -13,8 +13,8 @@
   "bore",
   "bore fit"
  ],
- "mass_kg": 0.3942,
- "mass_basis": "volume x te_mass.density PETG 1.27 g/cm3 (ASSUMED)",
+ "mass_kg": 0.3724,
+ "mass_basis": "volume x te_mass.density CF_PC 1.2 g/cm3 (ASSUMED); material per the 12.6.6a ruling A, record-only edit (merge 10, was PETG)",
  "volume_mm3": 310356.029,
  "bbox": [
   -93.122,
@@ -24,7 +24,7 @@
   71.16,
   -72.3
  ],
- "density_g_cm3": 1.27,
+ "density_g_cm3": 1.2,
  "print_round": true,
  "step": "output/topend/te_planet_out.step",
  "record": {
@@ -103,7 +103,7 @@
     71.16,
     -72.3
    ],
-   "mass_kg": 0.1314,
+   "mass_kg": 0.1241,
    "com": [
     51.9615,
     30.0,
@@ -156,7 +156,7 @@
     71.16,
     -72.3
    ],
-   "mass_kg": 0.1314,
+   "mass_kg": 0.1241,
    "com": [
     -51.9615,
     30.0,
@@ -209,7 +209,7 @@
     -18.84,
     -72.3
    ],
-   "mass_kg": 0.1314,
+   "mass_kg": 0.1241,
    "com": [
     -0.0,
     -60.0,

@@ -15,7 +15,7 @@ Ring holes are in the lobe frame: R from the jig axis, T tangential from the lob
 
 | Id | Cache part | Feature | D | Qty | Position | Method | Source |
 |---|---|---|---|---|---|---|---|
-| TD-05 | te_rod | cross hole | 3 | 1 | 12.00 from the top end, across two flats | drill press, V block | te_rod.cross_pin_z; DECLARED (probe absent) |
-| TD-06 | te_stub_shaft | cross hole | 3 | 6 | 35.36 from the inner (toe) end; through the printed pinion hub hole as the guide | hand drill through the pinion hub, shaft in the hub | te_pinion.cross_pin_r; DECLARED (probe absent) |
-| TD-07 | te_planet_pin_in | tap drill, tap M4 x 10 | 3.3 | 5 | lower end, on the axis | drill press, pin in a V block; hand tap | te_psru.pin_in_tap; DECLARED (probe absent) |
+| TD-05 | te_rod | cross hole | 3 | 1 | 12.00 from the top end, across two flats | drill press, V block | te_rod.cross_pin_z; MEASURED |
+| TD-06 | te_stub_shaft | cross hole | 3 | 6 | 35.36 from the inner (toe) end; through the printed pinion hub hole as the guide | hand drill through the pinion hub, shaft in the hub | te_pinion.cross_pin_r; MEASURED |
+| TD-07 | te_planet_pin_in | tap drill, tap M4 x 10 | 3.3 | 5 | lower end, on the axis | drill press, pin in a V block; hand tap | te_psru.pin_in_tap; MEASURED |
 | TD-08 | outer_barrel | radial dowel hole | 4 | 6 | z_F -123.5, theta 30 + 60n, stop at r 73.0 | hand drill through the printed cup and plate holes at assembly | te_backcap.dowel_barrel_hole_depth; barrel is an R14 part |

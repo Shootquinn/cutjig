@@ -1060,6 +1060,10 @@ te_flange:
   pilot_skirt: {value: [236.0, 248.0, 4.0], unit: "mm", source: "pilot recess D236 H7 over the cap OD, skirt OD 248, depth 4 (z_F -4 to 0) (BC envelope; LR6 section 3)", status: DECLARED}
   bolt_hole_d: {value: 6.6, unit: "mm", source: "12 x M6 clearance, ISO 273 medium (LR2 F1)", status: DECLARED}
   bolt_cbore: {value: [11.0, 6.0], unit: "mm", source: "counterbore diameter and depth: ISO 4762 M6 head dk 10 + 1.0, depth = head k 6.0, heads flush at z_F 12.00 (LR2 F1)", status: DECLARED}
+  joint: {value: {n: 12, theta0: 15.0, z: -14.0, clr_d: 6.6, spot_d: 11.5, bear_r: 125.5}, unit: "mm, deg", source: "flange-to-backcap radial M6 joint: count, first azimuth, axis z_F, clearance d, spot face d, head bearing r; build_parts/pd_te_drill_flange_6a.py FJ and build_parts/pd_te_backcap.py FJ (n, theta0, z agree) (12.6.6a merge 10)", status: DECLARED}
+  plug: {value: [10.25, 109.0, -12.0, 0.0], unit: "mm", source: "lid plug [r_in = te_rod.clear_bore_d / 2, r_out, z0, z1] z_F; build_parts/pd_te_drill_flange_6a.py PLUG (12.6.6a merge 10)", status: DECLARED}
+  skirt: {value: [118.0, 126.5, -24.0], unit: "mm", source: "skirt [r_in = cup OD / 2, r_out, foot z_F]; build_parts/pd_te_drill_flange_6a.py SKIRT (12.6.6a merge 10)", status: DECLARED}
+  skirt_fillets: {value: [1.0, 5.0], unit: "mm", source: "skirt [edge break, junction fillet]; build_parts/pd_te_drill_flange_6a.py SKIRT_F (12.6.6a merge 10)", status: DECLARED}
 
 te_pinion:
   z: {value: 16, unit: "", source: "pinion teeth (LR6 REC_i6.Zp)", status: DECLARED}
@@ -1201,10 +1205,24 @@ te_backcap:
   bolt_hole_z_bottom: {value: -34.6, unit: "mm", source: "nut_z - nut_pocket[1] - 4.0: bolt hole run below the nut pocket for the M6 x 40 tip z_F -34.0 (step12.6.3_key_proposals_backcap.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
   nut_pocket_r_in: {value: 104.495557, unit: "mm", source: "pocket inner corner radius bolt_pcd / 2 - nut_pocket[0] / sqrt 3, corners radial (step12.6.3_key_proposals_backcap.md) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
   wall_min: {value: 1.2, unit: "mm", source: "printed wall floor for back-cap holes and pockets, same value as collet.min_wall (step12.6.3_key_proposals_backcap.md)", status: ASSUMED}
-  seam_deg: {value: 15.0, unit: "deg", source: "revolve seam at theta 15, 12.5 deg or more from every hole edge (Topologist 12.6.3 back-cap SIGN; step12.6.4_key_proposals_c1.md)", status: DECLARED}
+  seam_deg: {value: 7.5, unit: "deg", source: "one-piece back cap revolve seam, clear of the 0 / 15 / 30 n hole rows; build_parts/pd_te_backcap.py SEAM; was 15.0 for te_backcap_cup (retired) (12.6.6a merge 10)", status: DECLARED}
   tool_overrun: {value: 1.0, unit: "mm", source: "radial hole and nut-pocket cut tools start 1.0 outside the OD; removes no material outside the part (step12.6.4_key_proposals_c1.md)", status: DECLARED}
   bed_chamfer: {value: 0.5, unit: "mm", source: "45 deg chamfer on the bed-face edges of the cup (z_F 0: r 118, r 10.25), plate (z_F -116.5: r 110, r 70.5) and both spacers (r 103, r 110); elephant-foot relief and lead-in into the flange pilot D236 and the cup bore D220 (step12.6.5_key_proposals_c1.md)", status: DECLARED}
   bolt_csk: {value: [7.6, 90.0], unit: "mm, deg", source: "entry countersink on the 12 D6.6 bolt holes at the cup bed face z_F 0, depth 0.5 = bed_chamfer (step12.6.5_key_proposals_c1.md)", status: DECLARED}
+  wall_r: {value: [110.0, 118.0], unit: "mm", source: "one-piece back cap wall [r_in, r_out], full height; build_parts/pd_te_backcap.py CUP_R (12.6.6a merge 10)", status: DECLARED}
+  floor_z: {value: [-132.0, -116.5], unit: "mm", source: "floor band z_F; build_parts/pd_te_backcap.py FLOOR_Z (12.6.6a merge 10)", status: DECLARED}
+  floor_ir: {value: 81.0, unit: "mm", source: "floor inner radius (C2 head clearance 7.05); build_parts/pd_te_backcap.py FLOOR_IR (12.6.6a merge 10)", status: DECLARED}
+  skirt_r: {value: 86.0, unit: "mm", source: "barrel skirt outer radius; build_parts/pd_te_backcap.py SKIRT_R (12.6.6a merge 10)", status: DECLARED}
+  skirt_bot_z: {value: -217.0, unit: "mm", source: "barrel skirt bottom z_F; build_parts/pd_te_backcap.py SKIRT_BOT_Z (12.6.6a merge 10)", status: DECLARED}
+  skirt_bore_d: {value: 152.6, unit: "mm", source: "skirt bore over the outer barrel, tube OD 152.4 + 0.1 a side; build_parts/pd_te_backcap.py SKIRT_BORE_R 76.3 (12.6.6a merge 10)", status: DECLARED}
+  tube_end_z: {value: -138.0, unit: "mm", source: "outer barrel top end z_F; build_parts/pd_te_backcap.py TUBE_END_Z (12.6.6a merge 10)", status: DECLARED}
+  lip: {value: [73.2, 1.7], unit: "mm", source: "lip [inner r, height]; build_parts/pd_te_backcap.py LIP (12.6.6a merge 10)", status: DECLARED}
+  lobe: {value: [7.5, 5.0], unit: "mm", source: "fastener lobe [r, sketch fillet]; build_parts/pd_te_backcap.py LOBE (12.6.6a merge 10)", status: DECLARED}
+  style: {value: [5.0, 1.0], unit: "mm", source: "[junction fillet, edge break]; build_parts/pd_te_backcap.py JUNCTION_F, EDGE_F (12.6.6a merge 10)", status: DECLARED}
+  lobe_junction_fillet: {value: 3.0, unit: "mm", source: "3D lobe junction fillet; build_parts/pd_te_backcap.py LOBE_3D_F (12.6.6a merge 10)", status: DECLARED}
+  gusset: {value: [24.0, 35.0, 4.0], unit: "mm", source: "skirt gusset [radial, down, thickness]; build_parts/pd_te_backcap.py GUSSET (12.6.6a merge 10)", status: DECLARED}
+  c1: {value: {n: 12, theta0: 0.0, below_end: 69.93, bear_r: 88.875, cb_d: 11.5}, unit: "mm, deg", source: "C1 radial M6 to the outer barrel: count, first azimuth, axis below the tube end (Quinn DRILL GUIDE.step), head bearing r, counterbore d; build_parts/pd_te_backcap.py C1 (12.6.6a merge 10)", status: DECLARED}
+  c2_port: {value: {n: 6, theta0: 30.0, z: -124.0, d: 11.0}, unit: "mm, deg", source: "floor access ports for the C2 spigot screws: count, first azimuth, z_F, d; build_parts/pd_te_backcap.py PORT (12.6.6a merge 10)", status: DECLARED}
 
 te_psru:
   ring_count: {value: 2, unit: "", source: "two 100T ring gears, input and output stage (PG; 12.5 F11 size)", status: DECLARED}
@@ -1272,6 +1290,16 @@ te_psru:
   bore_lead_in: {value: 0.5, unit: "mm", source: "0.5 x 45 lead-in at both planet-bore mouths (step12.6.5_key_proposals_c3.md)", status: DECLARED}
   pin_hole_lead_in: {value: 0.5, unit: "mm", source: "0.5 x 45 press-in lead-in at the mouths of the te_spider_out pin holes (z_F -102.30), te_spider_in pin holes and bushing counterbore (z_F -26.20); holes stay line to line (step12.6.5_key_proposals_c3.md)", status: DECLARED}
   ring_roof_od_margin: {value: 0.05, unit: "mm", source: "R-B6-2: ring-pin hole roof box in te_ring_out and te_ring_in ends with its corners at the ring OD (te_geo_psru blank disc_r 110) - margin = 109.95; r_end = sqrt(109.95^2 - 2^2) = 109.932; no roof face reaches the OD (step12.6.5_key_proposals_c3.md, Merge 9 proposal)", status: DECLARED}
+  housing_screw: {value: {n: 6, theta0: 0.0, z: -64.9, r: [99.0, 110.0], bear_r: 114.2, clr_d: 6.6, cb_d: 11.5}, unit: "mm, deg", source: "housing anti-rotation radial M6 (C0): count, first azimuth, axis z_F, thread core r span (from r 98 after the 1.0 tool run-in), backcap head bearing r, backcap clearance d, backcap counterbore d; build_parts/pd_te_psru_housing.py HS and build_parts/pd_te_backcap.py HS (n, theta0, z agree) (12.6.6a merge 10)", status: DECLARED}
+  housing_z: {value: [-116.5, -40.2], unit: "mm", source: "te_psru_housing band z_F; build_parts/pd_te_psru_housing.py H_Z (12.6.6a merge 10)", status: DECLARED}
+  housing_band_r: {value: 103.0, unit: "mm", source: "housing band inner radius (= te_backcap.spacer_r[0]); build_parts/pd_te_psru_housing.py BAND_R (12.6.6a merge 10)", status: DECLARED}
+  housing_blank_r: {value: 90.0, unit: "mm", source: "ring blank inner radius, inside the ring cutters and removed by them; build_parts/pd_te_psru_housing.py BLANK_IN_R (12.6.6a merge 10)", status: DECLARED}
+  housing_thick: {value: [97.0, -71.0, -58.2], unit: "mm", source: "mid-band thickening [r, z0, z1] for the anti-rotation threads; build_parts/pd_te_psru_housing.py THICK (12.6.6a merge 10)", status: DECLARED}
+  spider_out_rim: {value: [83.5, 92.0, -114.3, -102.3], unit: "mm", source: "te_spider_out rim [r_in (0.5 into the disc), r_out, z0, z1]; build_parts/pd_te_spider_out_6a.py RIM (12.6.6a merge 10)", status: DECLARED}
+  spigot: {value: [56.0, 66.575, -133.0, -114.3], unit: "mm", source: "te_spider_out spigot into the inner barrel [r_in, r_out, z_foot, z_top]; build_parts/pd_te_spider_out_6a.py SPIGOT (12.6.6a merge 10)", status: DECLARED}
+  spigot_fillets: {value: [5.0, 0.5], unit: "mm", source: "spigot [junction r, foot lead-in]; build_parts/pd_te_spider_out_6a.py SPIGOT_F (12.6.6a merge 10)", status: DECLARED}
+  spigot_gusset: {value: [14.0, 16.0, 4.0, 6, 60.0], unit: "mm, -, deg", source: "spigot gussets [radial, down, thickness, n, theta0]; build_parts/pd_te_spider_out_6a.py GUSSET (12.6.6a merge 10)", status: DECLARED}
+  spigot_screw: {value: {n: 6, theta0: 30.0, z: -124.0}, unit: "mm, deg", source: "spigot radial M6 (C2, C0 threads): count, first azimuth, axis z_F; build_parts/pd_te_spider_out_6a.py C0 (12.6.6a merge 10)", status: DECLARED}
 
 te_sun:
   socket_af: {value: 16.0, unit: "mm", source: "sun-shaft hex socket across flats = te_rod.af (DN 32 (e)) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
@@ -1343,6 +1371,17 @@ te_join:
   min_gap_moving: {value: 7.0, unit: "mm", source: "least gap to ring-borne Sean solids: first case back cap OD r 118 to link_socket top inner face r 125 over z_F -128.5 to -88 (SE 3): link_socket_r_in - te_backcap.od / 2 (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
 
 te_mass:
-  density: {value: {PETG: 1.27, CF_PC: 1.2, steel: 7.85, aluminium: 2.7, bronze_sintered: 7.0, PTFE: 2.2}, unit: "g/cm3", source: "catalogue densities for mass_kg; bushings are sintered bronze (BC), so 7.0 (B2) over 8.8 (B1); CF_PC 1.2 not proposed by either lane, Prusament PC Blend CF class (step12.6.4_key_proposals_b1.md; step12.6.4_key_proposals_b2.md)", status: ASSUMED}
+  density: {value: {PETG: 1.27, CF_PC: 1.2, steel: 7.85, aluminium: 2.7, bronze_sintered: 7.0, PTFE: 2.2, PLA: 1.24}, unit: "g/cm3", source: "catalogue densities for mass_kg; bushings are sintered bronze (BC), so 7.0 (B2) over 8.8 (B1); CF_PC 1.2 not proposed by either lane, Prusament PC Blend CF class (step12.6.4_key_proposals_b1.md; step12.6.4_key_proposals_b2.md); PLA 1.24 build_parts/te_6a_common.py (12.6.6a merge 10)", status: ASSUMED}
   petg: {value: 1.27, unit: "g/cm3", source: "PETG density, = te_mass.density PETG (step12.6.4_key_proposals_c1.md)", status: ASSUMED}
   cf_pc: {value: 1.2, unit: "g/cm3", source: "CF-PC density, = te_mass.density CF_PC (step12.6.4_key_proposals_c2.md)", status: ASSUMED}
+  pla: {value: 1.24, unit: "g/cm3", source: "PLA density, = te_mass.density PLA (catalogue); build_parts/te_6a_common.py B.DENSITY PLA (12.6.6a merge 10)", status: ASSUMED}
+  print_material: {value: {default: PLA, CF-PC: [te_drill_flange, te_iris_bevel, te_psru_housing, te_pinion_drill, te_pinion_iris, te_planet_in, te_planet_out, te_sun_shaft, te_support_box]}, unit: "", source: "12.6.6a material ruling A (human 2026-12-11): CF-PC on every gear and the 3 support boxes and te_psru_housing, PLA on every other printed part; read by release/topend/gen_topend_release.py and the record material field; same list as tests/probes/topend_6a_spec.json cf_pc (12.6.6a merge 10)", status: DECLARED}
+
+te_style:
+  edge_break: {value: 1.0, unit: "mm", source: "r 1 edge break on PLA restyle parts (gameplan 12.6.6a D); build_parts/pd_te_spider_out_6a.py EDGE_F (12.6.6a merge 10)", status: DECLARED}
+
+te_c0:
+  rmin: {value: 2.46662, unit: "mm", source: "printed M6 x 1 thread minor radius, CD Bearing Outer Race.step (root) thread faces; build_parts/te_6a_common.py THR (12.6.6a merge 10)", status: MEASURED}
+  rmaj: {value: 3.05968, unit: "mm", source: "printed M6 x 1 thread major radius, CD Bearing Outer Race.step (root) thread faces; build_parts/te_6a_common.py THR (12.6.6a merge 10)", status: MEASURED}
+  pitch: {value: 1.0, unit: "mm", source: "M6 x 1 thread pitch, CD Bearing Outer Race.step (root); build_parts/te_6a_common.py THR (12.6.6a merge 10)", status: MEASURED}
+  crest: {value: 0.125, unit: "mm", source: "thread crest flat, CD Bearing Outer Race.step (root); build_parts/te_6a_common.py THR (12.6.6a merge 10)", status: MEASURED}
