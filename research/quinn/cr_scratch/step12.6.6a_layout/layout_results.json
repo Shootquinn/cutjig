@@ -1,0 +1,463 @@
+{
+ "stages": {
+  "context": {
+   "ok": true,
+   "t": 45.7,
+   "ring_out_valid": true,
+   "ring_in_valid": true
+  },
+  "B1_housing": {
+   "ok": true,
+   "t": 311.8,
+   "vol": 467839,
+   "bbox": [
+    -111.0,
+    -116.5,
+    111.0,
+    -39.2
+   ]
+  },
+  "B2_cup_revolve": {
+   "ok": true,
+   "t": 311.8,
+   "vol": 1441406
+  },
+  "B2_skirt_lobes": {
+   "ok": true,
+   "t": 312.5,
+   "vol": 1536600
+  },
+  "B2_gussets": {
+   "ok": true,
+   "t": 312.9,
+   "vol": 1555413
+  },
+  "B2_cup_holes": {
+   "ok": true,
+   "t": 375.9,
+   "vol": 1520550,
+   "n_tools": 78
+  },
+  "B2_flange_lid": {
+   "ok": true,
+   "t": 387.1,
+   "vol": 1729615
+  },
+  "C2_spider_merge": {
+   "ok": true,
+   "t": 387.8,
+   "vol": 403168
+  },
+  "C2_spider_threads": {
+   "ok": true,
+   "t": 406.1,
+   "vol": 401399
+  },
+  "barrels_screws": {
+   "ok": true,
+   "t": 406.5
+  },
+  "checks": {
+   "ok": true,
+   "t": 415.8,
+   "c2_min": 7.05
+  },
+  "sections": {
+   "ok": true,
+   "t": 510.9
+  },
+  "save_export": {
+   "ok": true,
+   "t": 633.4,
+   "step_mb": 120.34
+  }
+ },
+ "fillets": [
+  {
+   "tag": "cup_lobe_junction_0",
+   "r": 3.0,
+   "n": 6,
+   "ok": true,
+   "s": 0.6,
+   "why": ""
+  },
+  {
+   "tag": "cup_lobe_junction_1",
+   "r": 3.0,
+   "n": 7,
+   "ok": true,
+   "s": 1.2,
+   "why": ""
+  },
+  {
+   "tag": "cup_lobe_junction_2",
+   "r": 3.0,
+   "n": 6,
+   "ok": true,
+   "s": 1.3,
+   "why": ""
+  },
+  {
+   "tag": "cup_lobe_junction_3",
+   "r": 3.0,
+   "n": 6,
+   "ok": true,
+   "s": 1.8,
+   "why": ""
+  },
+  {
+   "tag": "cup_lobe_junction_4",
+   "r": 3.0,
+   "n": 7,
+   "ok": true,
+   "s": 2.2,
+   "why": ""
+  },
+  {
+   "tag": "cup_lobe_junction_5",
+   "r": 3.0,
+   "n": 7,
+   "ok": true,
+   "s": 2.2,
+   "why": ""
+  },
+  {
+   "tag": "cup_skirt_bottom_break_0",
+   "r": 1.0,
+   "n": 12,
+   "ok": true,
+   "s": 2.5,
+   "why": ""
+  },
+  {
+   "tag": "cup_skirt_bottom_break_1",
+   "r": 1.0,
+   "n": 12,
+   "ok": false,
+   "s": 0.0,
+   "why": "class Standard_Failure There are no suitable edges for chamfer or fillet"
+  },
+  {
+   "tag": "cup_skirt_bottom_break_2",
+   "r": 1.0,
+   "n": 12,
+   "ok": false,
+   "s": 0.0,
+   "why": "class Standard_Failure There are no suitable edges for chamfer or fillet"
+  },
+  {
+   "tag": "cup_skirt_bottom_break_3",
+   "r": 1.0,
+   "n": 12,
+   "ok": false,
+   "s": 0.0,
+   "why": "class Standard_Failure There are no suitable edges for chamfer or fillet"
+  },
+  {
+   "tag": "cup_gusset_edge_break_0",
+   "r": 1.0,
+   "n": 8,
+   "ok": true,
+   "s": 2.6,
+   "why": ""
+  },
+  {
+   "tag": "cup_gusset_edge_break_1",
+   "r": 1.0,
+   "n": 8,
+   "ok": true,
+   "s": 2.5,
+   "why": ""
+  },
+  {
+   "tag": "cup_gusset_edge_break_2",
+   "r": 1.0,
+   "n": 8,
+   "ok": true,
+   "s": 2.6,
+   "why": ""
+  },
+  {
+   "tag": "cup_gusset_edge_break_3",
+   "r": 1.0,
+   "n": 8,
+   "ok": true,
+   "s": 2.7,
+   "why": ""
+  },
+  {
+   "tag": "cup_gusset_edge_break_4",
+   "r": 1.0,
+   "n": 8,
+   "ok": true,
+   "s": 2.5,
+   "why": ""
+  },
+  {
+   "tag": "cup_gusset_edge_break_5",
+   "r": 1.0,
+   "n": 8,
+   "ok": true,
+   "s": 2.6,
+   "why": ""
+  },
+  {
+   "tag": "spider_rim_break",
+   "r": 1.0,
+   "n": 8,
+   "ok": true,
+   "s": 0.3,
+   "why": ""
+  }
+ ],
+ "thread_cuts": {
+  "housing": {
+   "how": "plain",
+   "valid": true,
+   "solids": 1,
+   "removed": 1853.2
+  },
+  "cup": {
+   "how": "plain",
+   "valid": true,
+   "solids": 1,
+   "removed": 35036.1
+  },
+  "spider": {
+   "how": "main solid kept, 18 islands of 1510.5 mm3 dropped",
+   "valid": true,
+   "solids": 1,
+   "removed": 1510.3
+  }
+ },
+ "checks": {
+  "c0_spider_thread_radii": [
+   2.4666,
+   2.75,
+   3.0
+  ],
+  "c0_counts": {
+   "housing": 6,
+   "cup_c1": 12,
+   "cup_flange_joint": 12,
+   "spider_c2": 6
+  },
+  "c1_tip_r": 73.025,
+  "c1_tip_minus_tube_id_r": 0.0,
+  "c2_head_env": {
+   "r": [
+    69.55,
+    73.338
+   ],
+   "z": [
+    -129.25,
+    -118.75
+   ]
+  },
+  "c2_head_clearance": {
+   "cup": 7.05,
+   "housing": 29.747,
+   "outer_barrel": 8.75,
+   "ptfe_sleeve": 8.75,
+   "ptfe_bottom": 7.985
+  },
+  "c2_head_clearance_min": 7.05,
+  "sean_bbox_match": {
+   "drill_ring": 0.0,
+   "link_socket_90_top": 0.0,
+   "link_socket_210_top": 0.0,
+   "link_socket_330_top": 0.0,
+   "link_pipe_210_0": 0.0,
+   "link_pipe_210_1": 0.0,
+   "link_pipe_330_0": 0.0,
+   "link_pipe_330_1": 0.0
+  },
+  "neighbours": {
+   "cup_env__drill_ring": 12.0,
+   "cup_env__link_socket_90_top": 7.0,
+   "cup_env__link_socket_210_top": 7.0,
+   "cup_env__link_socket_330_top": 7.0,
+   "cup_env__link_pipe_210_0": 19.992,
+   "cup_env__link_pipe_210_1": 19.992,
+   "cup_env__link_pipe_330_0": 19.992,
+   "cup_env__link_pipe_330_1": 19.992,
+   "flange_skirt_env__te_pinion_drill_0": 8.922,
+   "flange_skirt_env__te_pinion_drill_1": 8.922,
+   "flange_skirt_env__te_pinion_drill_2": 8.922,
+   "flange_skirt_env__te_support_box_0": 50.03,
+   "cup_env__te_support_box_0": 60.83,
+   "flange_skirt_env__te_support_box_1": 50.03,
+   "cup_env__te_support_box_1": 60.83,
+   "flange_skirt_env__te_support_box_2": 50.03,
+   "cup_env__te_support_box_2": 60.83
+  },
+  "b1_radii": {
+   "ring_tip_r": 97.5,
+   "housing_lower_band_r": 103.0,
+   "housing_thick_r": 97.0,
+   "planet_out_reach": 101.163,
+   "planet_in_reach": 101.345,
+   "carrier_top_r": 92.0,
+   "spider_out_rim_r": 92.0,
+   "spider_in_r": 96.0,
+   "retainer_reach": 91.0,
+   "cup_bore_r": 110.0
+  }
+ },
+ "N": {
+  "thr_rmin": 2.46662,
+  "thr_rmaj": 3.05968,
+  "thr_pitch": 1.0,
+  "bh_dk": 10.5,
+  "bh_k": 3.3,
+  "cb_d": 11.5,
+  "clr_d": 6.6,
+  "ob_od": 152.4,
+  "ob_id": 146.05,
+  "ib_od": 139.7,
+  "ib_id": 133.35,
+  "h_z": [
+   -116.5,
+   -40.2
+  ],
+  "h_od_r": 110.0,
+  "h_band_r": 103.0,
+  "h_thick_r": 97.0,
+  "h_thick_z": [
+   -71.6,
+   -58.2
+  ],
+  "h_screw_z": -64.9,
+  "h_screw_theta0": 0.0,
+  "h_screw_n": 6,
+  "h_screw_tip_r": 98.2,
+  "h_screw_bear_r": 114.2,
+  "cup_or": 118.0,
+  "cup_ir": 110.0,
+  "floor_z": [
+   -132.0,
+   -116.5
+  ],
+  "floor_ir": 81.0,
+  "skirt_r": 86.0,
+  "lobe_r": 7.5,
+  "lobe_f": 5.0,
+  "junction_f": 5.0,
+  "edge_f": 1.0,
+  "tube_end_z": -138.0,
+  "lip": [
+   73.2,
+   1.7
+  ],
+  "c1_axis_below_end": 69.93,
+  "c1_n": 12,
+  "c1_theta0": 0.0,
+  "c1_bear_r": 89.025,
+  "c1_edge": 9.07,
+  "gusset": [
+   24.0,
+   35.0,
+   4.0
+  ],
+  "fj_z": -14.0,
+  "fj_n": 12,
+  "fj_theta0": 15.0,
+  "fj_skirt": [
+   118.0,
+   126.5,
+   -24.0
+  ],
+  "fj_bear_r": 125.5,
+  "plug_r": 109.0,
+  "plug_z": [
+   -12.0,
+   0.0
+  ],
+  "sp_rim_r": 92.0,
+  "sp_under_z": -114.3,
+  "spig_r": [
+   56.0,
+   66.575
+  ],
+  "spig_bot_z": -133.0,
+  "c2_z": -124.0,
+  "c2_n": 6,
+  "c2_theta0": 30.0,
+  "c2_tip_r": 57.85,
+  "port_d": 11.0,
+  "ptfe_bot": [
+   81.0,
+   92.0,
+   -116.5,
+   -114.5
+  ],
+  "ptfe_aft": [
+   10.25,
+   30.0,
+   -14.2,
+   -12.2
+  ],
+  "min_gap_moving": 7.0,
+  "J": 1832.39,
+  "c1_z": -207.93,
+  "skirt_bot_z": -217.0
+ },
+ "parts": {
+  "B1_psru_housing": {
+   "valid": true,
+   "solids": 1,
+   "vol": 467838.6,
+   "bbox": [
+    -111.0,
+    -110.0,
+    -116.5,
+    111.0,
+    110.0,
+    -39.2
+   ],
+   "fits_xl": true
+  },
+  "B2_backcap_cup": {
+   "valid": true,
+   "solids": 1,
+   "vol": 1520549.9,
+   "bbox": [
+    -127.722,
+    -127.722,
+    -217.0,
+    127.722,
+    127.722,
+    0.0
+   ],
+   "fits_xl": true
+  },
+  "B2_drill_flange_lid": {
+   "valid": true,
+   "solids": 1,
+   "vol": 1729614.5,
+   "bbox": [
+    -169.342,
+    -169.342,
+    -24.0,
+    169.342,
+    169.342,
+    12.0
+   ],
+   "fits_xl": true
+  },
+  "C2_spider_out_spigot": {
+   "valid": true,
+   "solids": 1,
+   "vol": 401399.4,
+   "bbox": [
+    -99.58,
+    -99.58,
+    -133.0,
+    99.58,
+    99.58,
+    -71.1
+   ],
+   "fits_xl": true
+  }
+ }
+}
