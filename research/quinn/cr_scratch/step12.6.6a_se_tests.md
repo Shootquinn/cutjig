@@ -57,3 +57,10 @@ FreeCAD: `make_topend6a_controls.py` only, silent (0.8 s per build).
 ## Outside s6a, seen in the same session
 
 `-m "s4 or s5"`: 3 red, none from this change. TE-B4 and its control (Sean's FP-7 now reads a `shells` field that topend_fcstd.json from 12.6.5 does not carry) and TE-B11 (`build_parts/pd_te_backcap.py`, the Engineer's new builder in progress, has no preflight_check). Owners: TE-B4, the Software Engineer with Sean's FP-7 change (probe rerun after the build); TE-B11, the Engineer.
+
+## 12.6.6a step 1: TE-6A2 fix
+
+- Cause: `records()` (tests/test_topend.py) globbed every `parts_cache/topend/*.json`, so `te_backcap.build_log.json` and `te_drill_flange.build_log.json` (PartBuild stage lists) entered as part records; `te_6a2` called `.get` on a list. `tests/probes/probe_topend_clash.py records()` had the same defect.
+- Fix: both readers skip stems containing a dot (part records only).
+- Counts: `-m s6a -k 6A2` 1 passed (control), 1 failed (real data). s6a controls 9/9 pass. Full `-m s6a`: 9 passed, 8 failed (6A1 to 6A8, data and probe pending).
+- Real-data finding, TE-6A2 (27 errors): every printed record and print_list row reads PETG. CF-PC required: te_planet_in, te_planet_out, te_sun_shaft, te_support_box. PLA required: te_carrier_out_top, te_iris_flange, te_ring_spacer_lower, te_ring_spacer_mid, te_spider_out, plus retiring te_backcap_cup/plate, te_ring_in/out, te_spider_in (clear when the params Engineer removes them). Owner: the Engineer (params material fields, bom/print_list regen).

@@ -269,7 +269,8 @@ def params():
 
 
 def records(d):
-    return {jp.stem: json.loads(jp.read_text(encoding="utf-8")) for jp in sorted(pathlib.Path(d).glob("*.json"))}
+    # part records only: *.build_log.json (PartBuild stage lists) share the folder
+    return {jp.stem: json.loads(jp.read_text(encoding="utf-8")) for jp in sorted(pathlib.Path(d).glob("*.json")) if "." not in jp.stem}
 
 
 def fcstd_shapes(path):

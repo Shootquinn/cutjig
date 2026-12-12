@@ -158,7 +158,8 @@ def mod(name):
 
 def records(d=TE_CACHE):
     d = pathlib.Path(d)
-    return {jp.stem: json.loads(jp.read_text(encoding="utf-8")) for jp in sorted(d.glob("*.json"))} if d.is_dir() else {}
+    # part records only: *.build_log.json (stage lists written by the PartBuild builders) share the folder
+    return {jp.stem: json.loads(jp.read_text(encoding="utf-8")) for jp in sorted(d.glob("*.json")) if "." not in jp.stem} if d.is_dir() else {}
 
 
 def hole_set(p):
