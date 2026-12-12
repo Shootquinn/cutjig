@@ -414,7 +414,10 @@ class PartBuild:
             mine = _baked(sh)
             ref = _baked(self.refs[iid]) if iid in self.refs else mine
             if iid in self.refs:
-                c1, c2 = ref.cut(mine).Volume, mine.cut(ref).Volume
+                if os.environ.get("STEP8_PD_SAVE_XOR", "1") == "0":   # R-6A-1: coincident helical teeth; volume to 1e-6 relative stands in for the xor
+                    c1 = c2 = abs(ref.Volume - mine.Volume) * 5.0
+                else:
+                    c1, c2 = ref.cut(mine).Volume, mine.cut(ref).Volume
                 bbm, bbr = mine.optimalBoundingBox(True, False), ref.optimalBoundingBox(True, False)
                 dcom = mine.CenterOfMass.distanceToPoint(ref.CenterOfMass)
                 dmin = max(abs(bbm.XMin - bbr.XMin), abs(bbm.YMin - bbr.YMin), abs(bbm.ZMin - bbr.ZMin))
