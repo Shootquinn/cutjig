@@ -2,7 +2,7 @@
  "module": "build_parts/pd_te_spider_out.py",
  "part": "te_spider_out",
  "make": "print",
- "material": "PETG",
+ "material": "PLA",
  "moves": true,
  "rotates": true,
  "rotation_axis": "z_F axis (output carrier, 1/6 of the sun)",
@@ -13,20 +13,26 @@
   "pin hole",
   "screw hole",
   "nut pocket",
-  "pin hole lead-in"
+  "pin hole lead-in",
+  "rim",
+  "spigot",
+  "spigot gusset",
+  "spigot gusset pattern",
+  "nut pocket recut",
+  "spigot screw threads"
  ],
- "mass_kg": 0.3452,
+ "mass_kg": 0.4977,
  "mass_basis": "volume x te_mass.density PETG 1.27 g/cm3 (ASSUMED)",
- "volume_mm3": 271823.395,
+ "volume_mm3": 401396.272,
  "bbox": [
-  -84.0,
-  -84.0,
-  -114.3,
-  84.0,
-  88.0,
+  -99.58,
+  -99.58,
+  -133.0,
+  99.58,
+  99.58,
   -71.1
  ],
- "density_g_cm3": 1.27,
+ "density_g_cm3": 1.24,
  "print_round": false,
  "step": "output/topend/te_spider_out.step",
  "record": {
@@ -129,6 +135,63 @@
    "z": -102.3,
    "holes": "3 pin-hole mouths",
    "note": "press-in lead-in (12.6.5)"
+  },
+  "pass_12_6_6a": {
+   "b2": "option A (Quinn 2026-12-11): spigot drives the inner barrel, 6 radial C0 M6",
+   "rim": [
+    83.5,
+    92.0,
+    -114.3,
+    -102.3
+   ],
+   "edge_break": 1.0,
+   "spigot": [
+    56.0,
+    66.575,
+    -133.0,
+    -114.3
+   ],
+   "spigot_fillets": [
+    5.0,
+    0.5
+   ],
+   "gusset": [
+    14.0,
+    16.0,
+    4.0,
+    6,
+    60.0
+   ],
+   "nut_pocket_recut": {
+    "r": [
+     75.381198,
+     93.0
+    ],
+    "w": 8.2,
+    "z": [
+     -109.75,
+     -104.85
+    ],
+    "theta_deg": [
+     90.0,
+     210.0,
+     330.0
+    ]
+   },
+   "threads_c0": {
+    "rmin": 2.46662,
+    "rmaj": 3.05968,
+    "pitch": 1.0,
+    "n": 6,
+    "theta0": 30.0,
+    "z": -124.0,
+    "screw": "ISO 7380 M6 x 12, tip r 57.85"
+   },
+   "access": "driven through the te_backcap floor ports (6 x D11, z_F -124, theta 30 + 60n)",
+   "material_change": "PETG -> PLA (12.6.6a restyle)",
+   "volume_pre_mm3": 271823.395,
+   "volume_post_mm3": 401396.272,
+   "print_orientation": "spigot foot (z_F -133) on the bed, posts up; support under the disc ring r 66.6 to 92 (seat faces for the barrel top and the PTFE washer stay flat)"
   }
  },
  "instances": [
@@ -136,20 +199,14 @@
    "id": "te_spider_out",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 271823.395,
+   "volume_mm3": 401396.272,
    "bbox": [
-    -84.0,
-    -84.0,
-    -114.3,
-    84.0,
-    88.0,
+    -99.58,
+    -99.58,
+    -133.0,
+    99.58,
+    99.58,
     -71.1
-   ],
-   "mass_kg": 0.3452,
-   "com": [
-    -0.0,
-    -0.0,
-    -107.0495
    ]
   }
  ]

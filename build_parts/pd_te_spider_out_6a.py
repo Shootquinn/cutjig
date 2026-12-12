@@ -1,0 +1,91 @@
+"""te_spider_out 12.6.6a additive pass (B2 option A), PLA: the output carrier drives the inner barrel directly.
+Rim r 83.5 to 92 (z_F -114.3 to -102.3, r 1 edge breaks) closes the gap to the floor PTFE washer; the M5 nut pockets are re-cut through it (box from
+r 75.38 to r 93, 8.2 wide, z_F -109.75 to -104.85, theta 90 / 210 / 330). Spigot r 56 to 66.575, z_F -133 to -114.3, into the inner barrel bore
+(r 66.675, 0.1 radial clearance), 0.5 x 45 lead-in at the foot, r 5 concave junction into the disc underside, 6 internal gussets (14 radial x 16 down x
+4, theta 60n). 6 radial C0 printed M6 threads at z_F -124, theta 30 + 60n, through the spigot wall (ISO 7380 M6 x 12 from the inner barrel OD, driven
+through the backcap floor access ports D11 at the same azimuths and height; the spider needs no ports of its own).
+Clipped check: inside r 83 above z_F -113.7 (seat bore, pin holes, screw holes, posts, original pockets) the Body equals the pre-edit Body.
+Run: freecadcmd build_parts/pd_te_spider_out_6a.py from the repo root. Sentinels TE6A_STAGE, STEP8_PD_OK (additive 12.6.6a), TE6A_RECORD_OK."""
+import math
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.path.join(os.getcwd(), "build_parts")
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import te_6a_common as C  # noqa: E402
+
+B, pd = C.B, C.pd
+PART = "te_spider_out"
+FEATS_6A = ["rim", "spigot", "spigot gusset", "spigot gusset pattern", "nut pocket recut", "spigot screw threads"]
+
+# ---- keys (PARAMS-PENDING)
+RIM = (83.5, 92.0, -114.3, -102.3)      # PARAMS-PENDING te_psru.spider_out_rim [r_in (0.5 into the disc), r_out, z0, z1]
+EDGE_F = 1.0                            # PARAMS-PENDING te_style.edge_break
+SPIGOT = (56.0, 66.575, -133.0, -114.3) # PARAMS-PENDING te_psru.spigot [r_in, r_out, z_foot, z_top]
+SPIGOT_F = (5.0, 0.5)                   # PARAMS-PENDING te_psru.spigot_fillets [junction r, foot lead-in]
+GUSSET = (14.0, 16.0, 4.0, 6, 60.0)     # PARAMS-PENDING te_psru.spigot_gusset [radial, down, thickness, n, theta0]
+POCKET = (75.381198, 93.0, 8.2, (-109.75, -104.85), (90.0, 210.0, 330.0))   # te_psru.carrier_nut_pocket (params): r_in = te_psru.post_r - te_fast.m5_nut s / sqrt 3 (75.3812), r_out run through the rim
+C0 = dict(n=6, theta0=30.0, z=-124.0)  # PARAMS-PENDING te_psru.spigot_screw
+
+
+def ops(bd):
+    import Part
+    V = C.V
+    r0, r1, z0, z1 = RIM
+    e = EDGE_F
+    face = Part.Face(C.fillet_wire_xy([(r0, z0), (r1, z0), (r1, z1), (r0, z1)], [0, e, e, 0]))
+    bd.revolve("rim", "RimSketch", face, 0.0, "Rim r 83.5 to 92 over the disc thickness, r 1 breaks on the outer corners.")
+    si, so, sf, st = SPIGOT
+    jr, ch = SPIGOT_F
+    top = st + 0.5                       # 0.5 into the disc
+    c45 = math.cos(math.radians(45))
+    edges = [Part.LineSegment(V(si - jr, top), V(si - jr, st)).toShape(),
+             Part.Arc(V(si - jr, st), V(si - jr + jr * c45, st - jr + jr * c45), V(si, st - jr)).toShape(),
+             Part.LineSegment(V(si, st - jr), V(si, sf)).toShape(),
+             Part.LineSegment(V(si, sf), V(so - ch, sf)).toShape(),
+             Part.LineSegment(V(so - ch, sf), V(so, sf + ch)).toShape(),
+             Part.LineSegment(V(so, sf + ch), V(so, top)).toShape(),
+             Part.LineSegment(V(so, top), V(si - jr, top)).toShape()]
+    # concave junction arc: centre (si - jr, st - jr), from (si - jr, st) to (si, st - jr)
+    face = Part.Face(Part.Wire(Part.__sortEdges__(edges)))
+    bd.revolve("spigot", "SpigotSketch", face, 0.0,
+               "Spigot r 56 to 66.575, z_F -133 to -114.3, 0.5 x 45 lead-in at the foot OD, r 5 concave junction into the disc underside.")
+    gr, gd, gt, gn, g0 = GUSSET
+    tri = Part.Face(Part.makePolygon([V(si + 1.0, top), V(si + 1.0, st - gd), V(si - gr, top), V(si + 1.0, top)]))
+    g, gadd = bd.pad("spigot gusset", "SpigotGussetSketch", "XZ", C.radial_plane_off(g0, -gt / 2), tri, gt,
+                     "Triangular gusset inside the spigot: 14 radial along the disc underside, 16 down the spigot wall, 4 thick, centred on theta 60.")
+    bd.polar("spigot gusset pattern", g, gadd, gn)
+    pr0, pr1, pw, (pz0, pz1), pth = POCKET
+    boxes = []
+    for t in pth:
+        bx = Part.makeBox(pr1 - pr0, pw, pz1 - pz0, V(pr0, -pw / 2, pz0))
+        bx.rotate(V(), V(0, 0, 1), t)
+        boxes.append(bx)
+    bd.boolean("nut pocket recut", boxes)
+    th = [C0["theta0"] + 360.0 / C0["n"] * k for k in range(C0["n"])]
+    # thread run r 54.6 to 67.9 (tool 53.6 to 68.9); the run 55.0 to 67.575 makes an OCCT cut that removes nothing (MEASURED)
+    bd.boolean("spigot screw threads", C.radial_threads(si - 1.4, so + 1.325, C0["z"], th), groups=[[2 * k, 2 * k + 1] for k in range(C0["n"])])
+
+
+def apply():
+    import Part
+    if C.has_feats(PART, PART, FEATS_6A):
+        print(f"{pd.SENTINEL} {PART} 12.6.6a features present, nothing to do", flush=True)
+        return None
+    keep = Part.makeCylinder(83.0, 11.5, C.V(0, 0, -113.7)).fuse(Part.makeCylinder(100.0, 42.0, C.V(0, 0, -102.2)))
+    pre, post, feats = C.additive_pass(PART, PART, ops, keep)
+    C.write_log(PART)
+    return C.merge_record(PART, PART, "PLA", feats, {
+        "b2": "option A (Quinn 2026-12-11): spigot drives the inner barrel, 6 radial C0 M6",
+        "rim": list(RIM), "edge_break": EDGE_F, "spigot": list(SPIGOT), "spigot_fillets": list(SPIGOT_F), "gusset": list(GUSSET),
+        "nut_pocket_recut": {"r": [POCKET[0], POCKET[1]], "w": POCKET[2], "z": list(POCKET[3]), "theta_deg": list(POCKET[4])},
+        "threads_c0": {"rmin": C.THR["rmin"], "rmaj": C.THR["rmaj"], "pitch": C.THR["pitch"], **C0, "screw": "ISO 7380 M6 x 12, tip r 57.85"},
+        "access": "driven through the te_backcap floor ports (6 x D11, z_F -124, theta 30 + 60n)",
+        "material_change": "PETG -> PLA (12.6.6a restyle)",
+        "volume_pre_mm3": round(pre.Volume, 3), "volume_post_mm3": round(post.Volume, 3),
+        "print_orientation": "spigot foot (z_F -133) on the bed, posts up; support under the disc ring r 66.6 to 92 (seat faces for the barrel top and the PTFE washer stay flat)"})
+
+
+if __name__ in ("pd_te_spider_out_6a", "__main__"):
+    pd.run(apply)
