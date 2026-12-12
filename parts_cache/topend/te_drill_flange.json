@@ -10,7 +10,11 @@
   "race groove",
   "bolt hole",
   "teeth",
-  "bed chamfer"
+  "bed chamfer",
+  "bolt hole fill",
+  "lid plug",
+  "skirt extension",
+  "flange joint holes"
  ],
  "rotates_axis": [
   [
@@ -177,18 +181,58 @@
    "edge": "rod bore only (G1; rim chamfer G2 rejected)"
   },
   "production": "12.6.5 additive on the 12.6.4 FCStd: bed chamfer",
-  "print_orientation": "race face on the bed, round part, full bed (HR)"
+  "print_orientation": "race face on the bed, round part, full bed (HR)",
+  "pass_12_6_6a": {
+   "b2": "option A (Quinn 2026-12-11): aft wall in the flange as a lid plug, radial flange-to-cup joint",
+   "bolt_hole_fill": {
+    "n": 12,
+    "theta0": 0.0,
+    "pcd": 221.0,
+    "fill_d": 11.2,
+    "z": [
+     0.0,
+     12.0
+    ]
+   },
+   "lid_plug": [
+    10.25,
+    109.0,
+    -12.0,
+    0.0
+   ],
+   "skirt": [
+    118.0,
+    126.5,
+    -24.0
+   ],
+   "skirt_fillets": [
+    1.0,
+    5.0
+   ],
+   "joint": {
+    "n": 12,
+    "theta0": 15.0,
+    "z": -14.0,
+    "clr_d": 6.6,
+    "spot_d": 11.5,
+    "bear_r": 125.5
+   },
+   "screw": "ISO 7380 M6 x 16, tip r 109.5 (0.5 off the plug)",
+   "keep_region_r_min": 133.0,
+   "volume_pre_mm3": 1131938.682,
+   "volume_post_mm3": 1723421.703
+  }
  },
  "moves": true,
  "frame": "z_F",
- "mass_kg": 1.3583,
- "volume_mm3": 1131938.682,
+ "mass_kg": 2.0681,
+ "volume_mm3": 1723421.703,
  "bbox": [
-  -168.268,
-  -168.268,
-  -10.504,
-  168.268,
-  168.268,
+  -169.342,
+  -169.342,
+  -24.0,
+  169.342,
+  169.342,
   12.0
  ],
  "density_g_cm3": 1.2,
@@ -199,19 +243,14 @@
    "id": "te_drill_flange",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 1131938.682,
+   "volume_mm3": 1723421.703,
    "bbox": [
-    -168.268,
-    -168.268,
-    -10.504,
-    168.268,
-    168.268,
+    -169.342,
+    -169.342,
+    -24.0,
+    169.342,
+    169.342,
     12.0
-   ],
-   "meshes_with": [
-    "te_pinion_drill_090",
-    "te_pinion_drill_210",
-    "te_pinion_drill_330"
    ]
   }
  ]
