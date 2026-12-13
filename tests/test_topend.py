@@ -1685,7 +1685,11 @@ def te_b9(fp, recs):
 # Amendment 12.6.5 B5-3b (orchestrator ruling 2026-12-10): closed list. These gear parts take FP-9 from the boolean-free property
 # comparison of research/quinn/cr_scratch/step12.6.5_probe/step_parity_invariants.py (Sean's xor booleans on face-for-face coincident
 # helical solids ran past the 1 h per-part guard). Every other part keeps Sean's FP-9 xor. Additions only by a recorded ruling.
-STEP_INVARIANT_PARTS = ("te_planet_in", "te_planet_out", "te_psru_housing", "te_sun_shaft")   # amendment 12.6.6a-I1: the housing carries both ring tooth sets
+# Ruling R1 (orchestrator, 2026-12-13): te_backcap and te_drill_flange join for the INV_POS_MM centre-of-mass limit only. Style-pass parts
+# with large fillet sets; STEP round-off puts their centre of mass 0.001037 and 0.00101 mm off (MEASURED, P1 12-12). Their STEP records stay
+# on Sean's xor path (xor ratio and bbox minimum at his limits).
+STEP_INVARIANT_PARTS = ("te_planet_in", "te_planet_out", "te_psru_housing", "te_sun_shaft",   # amendment 12.6.6a-I1: the housing carries both ring tooth sets
+                        "te_backcap", "te_drill_flange")                                     # ruling R1
 INV_REL = 5e-5          # R-B6-5: volume and area, relative (ring STEPs 1.869 mm3 = 1.77e-5 under the FCStd)
 INV_POS_MM = 0.005      # R-B6-5: bbox and centre of mass, mm
 INV_COUNTS = ("n_faces", "n_edges")
@@ -1697,8 +1701,15 @@ def te_b10_fp9(pid, iid, fp):
     bbox and centre of mass within INV_POS_MM, face and edge counts equal (R-B6-5), then the centre of mass against Sean's FCStd row."""
     r = FP.inst(fp, pid, iid)
     st = (r or {}).get("step") or {}
-    if pid not in STEP_INVARIANT_PARTS or st.get("method") != "invariants":
+    if pid not in STEP_INVARIANT_PARTS:
         return FP.fp9(pid, iid, fp)
+    if st.get("method") != "invariants":   # ruling R1: Sean's xor FP-9, centre of mass at INV_POS_MM
+        errs = [e for e in FP.fp9(pid, iid, fp) if "FP-9 centre of mass off by" not in e]
+        if r and st.get("found") and r.get("com") is not None and st.get("com") is not None:
+            dc = max(abs(a - b) for a, b in zip(r["com"], st["com"]))
+            if dc > INV_POS_MM:
+                errs.append(f"part {pid}/{iid}: FP-9 centre of mass off by {dc:.4g} mm (limit {INV_POS_MM:g})")
+        return errs
     if not st.get("found"):
         return [f"part {pid}/{iid}: FP-9 STEP instance MISSING (invariants)"]
     iv = st["invariants"]
@@ -3145,6 +3156,36 @@ def test_ctrl_TE_B10_step_invariants_shift_and_tooth_fire():
         assert (te_b10_fp9(pid, iid, fp(sh)) == []) is ok, (d, te_b10_fp9(pid, iid, fp(sh)))
     fires(te_b10_fp9("te_rod", iid, {"parts": {"te_rod": {"exists": True, "instances": {iid: dict(fp(c["identical"])["parts"][pid]["instances"][iid])}}}}),
           "FP-9 no xor ratio")
+
+
+@inv(5)
+def test_ctrl_TE_B10_r1_style_pass_com_limit():
+    """Ruling R1 (orchestrator, 2026-12-13): te_backcap and te_drill_flange join STEP_INVARIANT_PARTS for the 0.005 mm centre-of-mass
+    limit; their STEP records stay on Sean's xor path. Measured P1 values (results/probes/topend_fcstd.json, 12-12): centre of mass
+    0.001037 and 0.00101 mm pass; a STEP centre of mass 0.006 mm off fires, 0.004 passes; xor ratio and bbox minimum keep Sean's limits.
+    Red before the amendment (measured values fire at POS_TOL 0.001)."""
+    meas = {"te_backcap": ([-0.00011961264882396227, 0.0006698664474799762, -116.63882651759084],
+                           [-6.87160505609075e-05, 0.0005480790691848129, -116.63986334984331],
+                           [-118.00000010000007, -118.0000001000001, -217.00000010000056]),
+            "te_drill_flange": ([-2.3974639381119516e-05, 0.002906837317767671, 2.419043527897283],
+                                [-1.2103507137327842e-06, 0.0022388494588470496, 2.420053512676707],
+                                [-168.2678762549272, -168.26787625492722, -24.000000136281866])}
+
+    def fp(pid, com, scom, bmin, ratio=0.0, sbmin=None):
+        st = {"found": True, "volume": 1.0, "com": scom, "bbox_min": sbmin or bmin,
+              "xor": {"common": 1.0, "step_minus_fcstd": 0.0, "fcstd_minus_step": 0.0, "ratio": ratio}}
+        return {"parts": {pid: {"exists": True, "instances": {pid: {"found": True, "com": com, "bbox_min": bmin, "step": st}}}}}
+    for pid, (com, scom, bmin) in meas.items():
+        assert pid in STEP_INVARIANT_PARTS, pid
+        assert te_b10_fp9(pid, pid, fp(pid, com, scom, bmin)) == [], te_b10_fp9(pid, pid, fp(pid, com, scom, bmin))
+        for d, ok in ((0.004, True), (0.006, False)):
+            e = te_b10_fp9(pid, pid, fp(pid, com, [scom[0], scom[1], com[2] + d], bmin))
+            assert (e == []) is ok, (pid, d, e)
+            if not ok:
+                fires(e, "FP-9 centre of mass off by")
+        fires(te_b10_fp9(pid, pid, fp(pid, com, scom, bmin, ratio=1e-3)), "FP-9 xor ratio")
+        fires(te_b10_fp9(pid, pid, fp(pid, com, scom, bmin, sbmin=[bmin[0] + 0.002, bmin[1], bmin[2]])), "FP-9 bbox minimum")
+    fires(te_b10_fp9("te_rod", "te_rod", fp("te_rod", *meas["te_backcap"])), "FP-9 centre of mass off by")   # off the list: Sean's 0.001
 
 
 @inv(5)
