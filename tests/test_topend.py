@@ -2675,15 +2675,17 @@ def te_l4(t, pt):
     return errs
 
 
-def te_l5(t):
+def te_l5(t, p=None):
+    """No-reason material = params te_mass.print_material.default (12.6.7 S4, D2); any other material needs a Reason."""
     if t.get("print_list.md") is None or t.get("cut_list.md") is None:
         return miss("TE-L5", "release/topend/print_list.md, cut_list.md", 7)
+    dflt = str(g(params() if p is None else p, "te_mass.print_material")["default"]).strip().upper()
     errs = []
     for f in ("print_list.md", "cut_list.md"):
         for r in all_rows(t[f]):
             if (r.get("id") or "").upper() == "TOTAL":
                 continue
-            if (r.get("material") or "").strip().upper() != "PETG" and not (r.get("reason") or "").strip():
+            if (r.get("material") or "").strip().upper() != dflt and not (r.get("reason") or "").strip():
                 errs.append(f"TE-L5 {f} row {r.get('id')} ({r.get('cache part')}): material {r.get('material')!r} with no reason")
     for f, tb in t.items():
         for r in all_rows(tb):
@@ -2798,7 +2800,7 @@ def syn_release(tmp, p, **over):
         "bom.md": (["Id", "Cache part", "Qty", "Route"], [[f"TB-{k + 1:02d}", pid, 1, "buy" if pid == "te_race_ball" else "make"] for k, pid in enumerate(PARTS)]),
         "cut_list.md": (["Id", "Cache part", "Qty", "Material", "Reason"], [["TC-01", "te_rod", 1, "aluminium", "hex bar from stock"]]),
         "print_list.md": (["Id", "Cache part", "Qty", "Hours", "Material", "Reason"],
-                          [["TP-01", "te_drill_flange", 1, 10.0, "CF-PC", "bevel, DN 32 (b)"], ["TP-02", "te_support_box", 3, 4.0, "PETG", ""],
+                          [["TP-01", "te_drill_flange", 1, 10.0, "CF-PC", "bevel, DN 32 (b)"], ["TP-02", "te_support_box", 3, 4.0, "CF-PC", "te_mass.print_material CF-PC list"],
                            ["TOTAL", "", "", 22.0, "", ""]]),
         "drilling_templates.md": (["Id", "Cache part", "R", "T", "D", "For"], [[f"TD-{k + 1:02d}", "drill_ring", h[0], h[1], g(p, "ring.support_box_hole_d"), "existing"]
                                                                             for k, h in enumerate(hs)]),
@@ -2861,7 +2863,7 @@ def test_ctrl_TE_L4_edited_total_fires(tmp_path):
     p = syn_params()
     t = syn_release(tmp_path / "ok", p)
     assert te_l4(t, {"total_h": 22.0}) == []
-    pl = (["Id", "Cache part", "Qty", "Hours", "Material", "Reason"], [["TP-01", "te_drill_flange", 1, 10.0, "CF-PC", "b"], ["TP-02", "te_support_box", 3, 4.0, "PETG", ""],
+    pl = (["Id", "Cache part", "Qty", "Hours", "Material", "Reason"], [["TP-01", "te_drill_flange", 1, 10.0, "CF-PC", "b"], ["TP-02", "te_support_box", 3, 4.0, "CF-PC", "te_mass.print_material CF-PC list"],
                                                                      ["TOTAL", "", "", 20.0, "", ""]])
     t = syn_release(tmp_path / "a", p, **{"print_list.md": pl})
     fires(te_l4(t, {"total_h": 22.0}), "TOTAL 20.0 h vs sum of hours x qty 22.00 h")
@@ -2875,6 +2877,23 @@ def test_ctrl_TE_L5_empty_reason_fires(tmp_path):
     pl = (["Id", "Cache part", "Qty", "Hours", "Material", "Reason"], [["TP-01", "te_drill_flange", 1, 10.0, "CF-PC", ""], ["TOTAL", "", "", 10.0, "", ""]])
     t = syn_release(tmp_path / "a", p, **{"print_list.md": pl})
     fires(te_l5(t), "material 'CF-PC' with no reason")
+
+
+@inv(7)
+def test_ctrl_TE_L5_default_material_from_params(tmp_path):
+    """12.6.7 S4 (D2): the no-reason material is params te_mass.print_material.default."""
+    p = syn_params()
+    cols = ["Id", "Cache part", "Qty", "Hours", "Material", "Reason"]
+    pla = (cols, [["TP-01", "te_backcap", 1, 10.0, "PLA", ""], ["TOTAL", "", "", 10.0, "", ""]])
+    t = syn_release(tmp_path / "ok", p, **{"print_list.md": pla})
+    assert te_l5(t) == [], te_l5(t)
+    petg = (cols, [["TP-01", "te_backcap", 1, 10.0, "PETG", ""], ["TOTAL", "", "", 10.0, "", ""]])
+    t = syn_release(tmp_path / "a", p, **{"print_list.md": petg})
+    fires(te_l5(t), "material 'PETG' with no reason")
+    q = copy.deepcopy(p)
+    q["te_mass"]["print_material"]["value"]["default"] = "PETG"
+    t = syn_release(tmp_path / "b", q, **{"print_list.md": pla})
+    fires(te_l5(t, q), "material 'PLA' with no reason")
 
 
 @inv(7)
