@@ -1,0 +1,9 @@
+     2.5 s  backcap_half: volume 888791.3 (whole 1777617.0)
+     3.1 s  backcap_half: 651 edges, 15 seam edges painted
+     3.4 s  spider_out_half: volume 197156.8 (whole 401581.2)
+     3.6 s  spider_out_half: 242 edges, 6 seam edges painted
+     3.6 s  ptfe_bottom_half: volume 5978.5 (whole 11956.9)
+     3.6 s  ptfe_bottom_half: 12 edges, 0 seam edges painted
+     4.0 s  saved te_ptfe_washer_on_backcap.png
+     4.1 s  SEAMLESS_RENDER_OK te_ptfe_washer_on_backcap
+     4.1 s  SEAMLESS_RENDER_DONE

@@ -1,0 +1,33 @@
+     3.4 s  te_drill_flange: 3018 edges, 34 seam edges painted
+     3.9 s  saved te_drill_flange_iso.png
+     4.3 s  saved te_drill_flange_under.png
+     5.4 s  te_drill_flange: section plane at azimuth 22.5 deg, section volume 558800.6
+     6.0 s  section_view: 1587 edges, 12 seam edges painted
+     6.4 s  saved te_drill_flange_section.png
+     6.8 s  saved te_drill_flange_section_iso.png
+     6.8 s  SEAMLESS_RENDER_OK te_drill_flange
+     7.5 s  te_spider_out: 420 edges, 27 seam edges painted
+     8.0 s  saved te_spider_out_iso.png
+     8.4 s  saved te_spider_out_under.png
+     8.6 s  te_spider_out: section plane at azimuth 22.5 deg, section volume 197156.8
+     8.8 s  section_view: 242 edges, 6 seam edges painted
+     9.2 s  saved te_spider_out_section.png
+     9.6 s  saved te_spider_out_section_iso.png
+     9.6 s  SEAMLESS_RENDER_OK te_spider_out
+    16.4 s  te_psru_housing: 11073 edges, 10 seam edges painted
+    16.8 s  saved te_psru_housing_iso.png
+    17.2 s  saved te_psru_housing_under.png
+    21.1 s  te_psru_housing: section plane at azimuth 22.5 deg, section volume 232499.9
+    23.1 s  section_view: 5619 edges, 0 seam edges painted
+    23.6 s  saved te_psru_housing_section.png
+    24.0 s  saved te_psru_housing_section_iso.png
+    24.0 s  SEAMLESS_RENDER_OK te_psru_housing
+    26.3 s  backcap_half: volume 888791.3 (whole 1777617.0)
+    26.9 s  backcap_half: 651 edges, 15 seam edges painted
+    27.2 s  spider_out_half: volume 197156.8 (whole 401581.2)
+    27.4 s  spider_out_half: 242 edges, 6 seam edges painted
+    27.4 s  ptfe_bottom_half: volume 5978.5 (whole 11956.9)
+    27.4 s  ptfe_bottom_half: 12 edges, 0 seam edges painted
+    27.9 s  saved te_ptfe_washer_on_backcap.png
+    27.9 s  SEAMLESS_RENDER_OK te_ptfe_washer_on_backcap
+    27.9 s  SEAMLESS_RENDER_DONE

@@ -7,8 +7,9 @@
 
 Inputs (read only): parts_cache/topend/<part>.json (make, material, qty, instances with volume_mm3 and bbox, mass_kg, print_round, print_orientation when given);
 results/probes/topend.json (hole_d per instance, for the hand-drilled rows); params.yaml (te_ block, ring.support_box_holes, ring.support_box_hole_d);
-results/step8_print_time.json (Sean's 297.0 h, his extruded/solid ratio); release/bom.md (Sean's bought and on-hand rows); bom_stock_allocation.md (8020 on hand
-and allocated); output/topend/renders/*.png. Helpers imported from Sean's release/release_check.py (read_tables, num), release/gen_release.py (table, RATES, spares)
+results/step8_print_time.json (Sean's machine hours and extruded/solid ratio, read at run time); release/bom.md (Sean's bought and on-hand rows); bom_stock_allocation.md (8020 on hand
+and allocated); output/topend/renders/*.png and output/topend/renders/12.6.6a/*.png; parts_cache/step8 top_ring_* records (Quinn's top
+tie ring, build_parts/pd_top_ring.py, ruling 22; second print_list table, counted in TOTAL, orchestrator ruling D1 12.6.7). Helpers imported from Sean's release/release_check.py (read_tables, num), release/gen_release.py (table, RATES, spares)
 and build_parts/print_plan.py (LINE_W, RATE). Sean's files are not edited.
 Every table carries Id (TB bom, TC cut, TP print, TD drilling, TO operations, TA assembly) and Cache part (tests/test_topend.py TE-L1 to TE-L7).
 Tags: MEASURED (record, probe), DERIVED (arithmetic on those), DECLARED (params, ruling), ASSUMED (working value)."""
@@ -35,6 +36,8 @@ import gen_release as G  # noqa: E402  (Sean's generator; import runs its build-
 
 PP = importlib.import_module("print_plan")      # Sean's print plan constants; under the name print_plan it only tries FreeCAD and returns
 CACHE = ROOT / "parts_cache" / "topend"
+STEP8 = ROOT / "parts_cache" / "step8"
+TOP_RING_MODULE = "build_parts/pd_top_ring.py"
 TPROBE = ROOT / "results" / "probes" / "topend.json"
 SEAN_PT = ROOT / "results" / "step8_print_time.json"
 RENDERS = ROOT / "output" / "topend" / "renders"
@@ -70,11 +73,10 @@ PLAN = {
     "te_planet_pin_in": (5, "bought", "steel", "input planet pin ISO 2338 m6 D16 x 40, tapped M4 x 10", "ISO 2338 D16 m6 x 40"),
     "te_planet_pin_out": (3, "bought", "steel", "output planet pin ISO 8734 D20 m6 x 45", "ISO 8734 D20 m6 x 45"),
     "te_rod": (1, "cut", "aluminium", "iris rod hex 16 A/F x 81.24, D3 cross hole", "aluminium hex bar 16 A/F"),
-    "te_sun_bushing_lower": (1, "bought", "bronze", "sun shaft lower bushing ID 14.8, OD 20", "sintered bronze ID 14.8 x OD 20 x 11"),
-    "te_sun_bushing_upper": (1, "bought", "bronze", "sun shaft upper flanged bushing ID 25", "flanged sintered bronze ID 25"),
-    "te_thrust_washer": (17, "bought", "bronze", "bronze thrust washers 1.0: sun 1, output planets 3 + 3, input planets 5 + 5", "sintered bronze thrust washer 1.0"),
-    "te_ptfe_washer": (2, "cut", "PTFE", "PTFE thrust washer 2.0: aft and bottom", "PTFE sheet 2.0"),
-    "te_retainer_in": (5, "bought", "steel", "input planet retainer D22 x 2", "steel washer D22 x 2, ID 4.3"),
+    "te_sun_bushing_upper": (1, "bought", "bronze", "sun shaft upper bushing ID 25 x OD 30 x 7 in the input spider counterbore (te_sun.bushing_upper)", "plain sintered bronze 25 x 30 x 7"),
+    "te_thrust_washer": (16, "bought", "bronze", "bronze thrust washers 1.0: output planets D40/20 x 3 and D28/20 x 3, input planets D30/16 x 5 and D22/16 x 5 (sun washer deleted, cone seat)", "sintered bronze thrust washer 1.0"),
+    "te_ptfe_washer": (3, "cut", "PTFE", "PTFE thrust washers: aft and bottom 2.0, sun upper 1.0", "PTFE sheet 2.0 and 1.0"),
+    "te_retainer_in": (5, "cut", "steel", "input planet retainer D22 x 2, centre hole D4.5", "steel plate 2.0"),
     "te_dowel_iris_flange": (6, "bought", "steel", "dowel D4 x 12, iris flange to iris bevel", "ISO 8734 D4 x 12"),
     "te_cross_pin": (1, "bought", "steel", "rod cross pin D3 x 28", "ISO 8734 D3 x 28"),
     "te_motor_envelope": (6, "bought", "none", "motors: 3 NEMA 23 (drill), 3 NEMA 17 (iris); proxy carries bodies, keep-outs, lead box", ""),
@@ -85,9 +87,10 @@ PARTS = tuple(PLAN)
 # CF-PC and non-PETG reasons (TE-L5); orientation text where the record gives none
 REASON = {"CF-PC": "gear or support box, CF-PC (12.6.6a A; te_mass.print_material)", "steel": "ground D12 journal in bronze bushings (Detail 12.6 make route)",
           "aluminium": "16 A/F hex bar from stock (DN 32 (e))", "PTFE": "thrust washer cut from PTFE sheet on hand (DN 32 (f))"}
+CUT_REASON = {"te_retainer_in": "flat steel disc under the M4 retainer screw, cut and drilled from 2 mm plate (te_retainer_in record make_detail)"}
 ORIENT = {"te_drill_flange": "race face on the bed (HR, LR2 1), round, whole", "te_iris_bevel": "race face on the bed (HR, LR2 1), round, whole",
           "te_support_box": "on a side wall: build Z tangential, mesh and thrust loads in the layer plane (te_box.print_orientation)",
-          "te_backcap": "aft face (z_F 0) on the bed, build Z = -z_F (te_backcap record.print_orientation)",
+          "te_backcap": "skirt foot (z_F -217) on the bed, build Z = z_F + 217 (12.6.6a BC-1; te_backcap record.print_orientation)",
           "te_psru_housing": "bottom face (z_F -116.5) on the bed (build_parts/pd_te_psru_housing.py)"}
 ORIENT_DEFAULT = "largest flat face on the bed, axis along printer Z"
 
@@ -125,7 +128,10 @@ def part(pid, recs):
 
 # 12.6.6a radial joints: ISO 7380 M6 button heads into printed M6 x 1 threads (te_c0). Lengths DECLARED in the 12.6.6a layout
 # (research/quinn/cr_scratch/step12.6.6a_engineer_layout.md B1, B2, C1, C2); no params length key yet. key: params block giving count and position.
-M6_BUTTON = {"te_flange.joint": 16, "te_backcap.c1": 16, "te_psru.housing_screw": 16, "te_psru.spigot_screw": 12}
+M6_BUTTON = {"te_flange.joint": 16, "te_backcap.c1": 16, "te_psru.housing_screw": int(g("te_psru.housing_screw").get("length", 16)), "te_psru.spigot_screw": 12}
+ISO7380_M6_K = 3.3      # ISO 7380-1 M6 button head height k (DECLARED, standard)
+RING_BORE_D = 260.0     # drill ring bore (params ring.mass source text "bore 260"; Sean's drill_ring, DECLARED)
+DROP_R = g("te_flange.joint")["bear_r"] + ISO7380_M6_K   # flange skirt button-head top radius (DERIVED)
 
 
 def fasteners():
@@ -155,6 +161,10 @@ def fasteners():
          "te_fast.retainer_in_screw_l"),
         ("te_fast", f"M{m5n:.0f} x {m5l:.0f}", "ISO 4762", 4 * lobes, "NEMA 23 to box mount, with nut (ASSUMED length)", "te_fast.n23_screw"),
         ("te_fast", f"M{m3n:.0f} x {m3l:.0f}", "ISO 4762", 4 * lobes, "NEMA 17 to box mount, into the motor flange (ASSUMED length)", "te_fast.n17_screw"),
+        ("te_fast", f"M{g('te_sun.tie_screw')[0]:.0f} x {g('te_sun.tie_screw')[1]:.0f}", "ISO 4762", 1,
+         "sun +Z tie: up through the output spider counterbore and throat into the sun shaft", "te_sun.tie_screw"),
+        ("te_fast", f"M{g('te_sun.tie_screw')[0]:.0f} nylon-insert nut", "DIN 985", 1, "sun shaft waist side pocket, locks the tie screw to the sun",
+         "te_sun.tie_nut"),
         ("te_pinion.cross_pin", f"dowel D{g('te_pinion.cross_pin_d'):.0f} x {g('te_pinion.cross_pin_l'):.0f}", "ISO 8734", 2 * lobes,
          "pinion to stub shaft torque pin", "te_pinion.cross_pin_l"),
     ]
@@ -217,6 +227,12 @@ def print_hours(pt_row, sean_pt, tp):
     return sum(hs) / len(hs), "+".join(sorted(basis))
 
 
+def orientation(pid, rec):
+    """Print orientation text: record.print_orientation (where the builders write it), then a top-level print_orientation, then ORIENT."""
+    inner = rec.get("record") if isinstance(rec.get("record"), dict) else {}
+    return inner.get("print_orientation") or rec.get("print_orientation") or ORIENT.get(pid, ORIENT_DEFAULT)
+
+
 def env(pt_row):
     bb = [i.get("bbox") for i in pt_row["inst"] if i.get("bbox")]
     if not bb:
@@ -231,6 +247,46 @@ C2_TUBE_HOLE_D = 6.6   # inner barrel C2 holes, M6 clearance (12.6.6a layout C2,
 def ptfe_txt(which):
     di, do = g(f"te_backcap.ptfe_{which}_d")
     return f"D{do:g} x D{di:g}"
+
+
+def ptfe_discs(rec):
+    """PTFE discs from the te_ptfe_washer record rows [name, id, od, z, t], plus the sun tie washer (te_sun.tie_ptfe, part of the tie screw stack)."""
+    rows = ((rec or {}).get("record") or {}).get("rows") or [["aft", *g("te_backcap.ptfe_aft_d"), 0, 2.0], ["bottom", *g("te_backcap.ptfe_bottom_d"), 0, 2.0]]
+    out = [f"{n.replace('_', ' ')} D{od:g} x D{di:g} x {t:g}" for n, di, od, _z, t in rows]
+    ti, to_, tt = g("te_sun.tie_ptfe")
+    out.append(f"tie screw D{to_:g} x D{ti:g} x {tt:g} (te_sun.tie_ptfe)")
+    return out
+
+
+def top_ring_records():
+    """Quinn's top tie ring records in parts_cache/step8 (module build_parts/pd_top_ring.py), read as they stand at run time."""
+    out = {}
+    for jp in sorted(STEP8.glob("*.json")):
+        if "." in jp.stem:
+            continue
+        try:
+            r = json.loads(jp.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(r, dict) and r.get("module") == TOP_RING_MODULE:
+            out[jp.stem] = r
+    return out
+
+
+def top_ring_row(pid, rec):
+    """Print row for one top ring part: instances, PLA (params default unless the record names another), envelope and bed face from print_placement."""
+    inst = rec.get("instances", [])
+    mat = rec.get("material") or g("te_mass.print_material")["default"]
+    pp = rec.get("print_placement") or {}
+    env_ = sorted((max(v[k] for v in pp.values()) for k in ("x", "y", "z")), reverse=True) if pp else None
+    faces = sorted({v.get("face_on_bed", "") for v in pp.values()} - {""})
+    spins = ", ".join(f"{k} {v['spin_deg']:g}" for k, v in pp.items() if "spin_deg" in v)
+    orient = "bed face: " + "; ".join(faces) + (f"; spin on the bed deg: {spins} (record print_placement)" if spins else "") if pp else ORIENT_DEFAULT
+    dens = g("te_mass.density").get(mat.replace("-", "_"))
+    vols = [i.get("volume_mm3") for i in inst if i.get("volume_mm3")]
+    mass = (sum(vols) / len(vols)) * dens / 1e6 if vols and dens else None
+    return {"pid": pid, "qty": len(inst), "material": mat, "inst": inst, "rec": rec, "env": env_, "orient": orient, "mass": mass,
+            "fits_rec": all(v.get("fits") for v in pp.values()) if pp else None}
 
 
 # ------------------------------------------------------------------ tables
@@ -281,7 +337,7 @@ def build(recs, tp, sean_pt, dry):
         bom_id.setdefault(cp, []).append(i)
     # stock for the cut parts (cache part stock:<pid> keeps these rows out of the per-part qty sums)
     kerf = 3.0
-    for pid, cut_key in (("te_stub_shaft", "te_pinion.shaft_l"), ("te_rod", "te_rod.length"), ("te_ptfe_washer", None)):
+    for pid, cut_key in (("te_stub_shaft", "te_pinion.shaft_l"), ("te_rod", "te_rod.length"), ("te_ptfe_washer", None), ("te_retainer_in", None)):
         r = rows[pid]
         if r["make"] != "cut":
             continue
@@ -289,8 +345,11 @@ def build(recs, tp, sean_pt, dry):
             L = g(cut_key)
             need = r["qty"] * (L + kerf)
             size = f"{need:.0f} mm ({r['qty']} x ({L:.2f} + kerf {kerf:.0f}), kerf ASSUMED)"
+        elif pid == "te_ptfe_washer":
+            size = "sheet 2.0 and 1.0 (1.0 sheet thickness not on file, te_sun.thrust_washer_upper), discs: " + "; ".join(ptfe_discs(r["rec"]))
         else:
-            size = f"sheet 2.0, discs: aft {ptfe_txt('aft')}, bottom {ptfe_txt('bottom')} (te_backcap.ptfe_aft_d, ptfe_bottom_d)"
+            od, t, hole = g("te_psru.retainer_in")
+            size = f"plate {t:g}, {r['qty']} discs D{od:g}, centre hole D{hole:g} (te_psru.retainer_in; {r['rec'].get('purchase', 'buy if none on hand')})"
         st, note = stock_state(pid, 1, sean)
         i = tb()
         stock_rows.append([i, f"stock:{pid}", r["stock"], 1, 0, "buy" if st == "to buy" else "on hand", st, r["material"], "DECLARED", size + "; " + note])
@@ -330,10 +389,24 @@ def build(recs, tp, sean_pt, dry):
         total += hh * r["qty"]
         pt_parts[pid] = {"qty": r["qty"], "hours_each": hh, "hours": round(hh * r["qty"], 2), "material": r["material"], "basis": basis}
         prow.append([tp_id(), pid, r["qty"], f"{hh:.2f}", f"{hh * r['qty']:.2f}", r["material"], "" if r["material"] == g("te_mass.print_material")["default"] else REASON.get(r["material"], "by route (Detail 12.6)"),
-                     r["rec"].get("print_orientation") or ORIENT.get(pid, ORIENT_DEFAULT), "round" if rnd else ("" if rnd is None else "no"),
+                     orientation(pid, r["rec"]), "round" if rnd else ("" if rnd is None else "no"),
                      " x ".join(f"{x:.1f}" for x in e) if e else "", fits, f"{mass:.3f}" if isinstance(mass, (int, float)) else "", basis, ""])
-    total = round(total, 2)
-    prow.append(["TOTAL", "", "", f"{total:.2f}", f"{total:.2f}", "", "", "", "", "", "", "", "", ""])
+    te_total = round(total, 2)
+    # top tie ring (Quinn's, ruling 22): second table, counted in TOTAL (orchestrator ruling D1, 12.6.7); rows from parts_cache/step8 as they stand
+    trow, tr_total, tr_parts = [], 0.0, {}
+    for pid, rec in top_ring_records().items():
+        r = top_ring_row(pid, rec)
+        h, basis = print_hours(r, sean_pt, None)
+        hh = round(h, 2) if h is not None else 0.0
+        tr_total += hh * r["qty"]
+        e = r["env"]
+        fits = "" if e is None else ("yes" if e[0] <= 300.0 and r["fits_rec"] is not False else f"NO: {e[0]:.1f} > 300")
+        tr_parts[pid] = {"qty": r["qty"], "hours_each": hh, "hours": round(hh * r["qty"], 2), "material": r["material"], "basis": basis, "group": "top_ring"}
+        trow.append([tp_id(), pid, r["qty"], f"{hh:.2f}", f"{hh * r['qty']:.2f}", r["material"],
+                     "" if r["material"] == g("te_mass.print_material")["default"] else REASON.get(r["material"], "by route (ruling 22)"), r["orient"], "no",
+                     " x ".join(f"{x:.1f}" for x in e) if e else "", fits, f"{r['mass']:.3f}" if r["mass"] is not None else "", basis, ""])
+    tr_total = round(tr_total, 2)
+    total = round(te_total + tr_total, 2)
     sean_h = sean_pt["total_machine_h"]
     ratio = sean_pt["extruded_total_cm3"] / sean_pt["solid_total_cm3"]
     txt = ("# Print list, top end (Step 12.6.7)\n\nSource: parts_cache/topend records (volume, bbox, mass, MEASURED). Hours each = (V x f + brim "
@@ -341,12 +414,23 @@ def build(recs, tp, sean_pt, dry):
            f"over the area; PLA 3 walls 15 % infill, CF-PC 4 walls 25 %, ASSUMED) when the area is recorded, else Sean's plan ratio {ratio:.3f} "
            "(results/step8_print_time.json extruded / solid, DERIVED). The slicer sets the real hours; the Real hours column is for them. "
            "Material per the 12.6.6a ruling A (te_mass.print_material): CF-PC on every gear, the 3 support boxes and te_psru_housing; every other print PLA. Fit: round parts to 360, others to 300 (DN 32).\n\n## Printed parts\n\n")
-    txt += G.table(["Id", "Cache part", "Qty", "Hours", "Hours total", "Material", "Reason", "Orientation", "Round", "Envelope", "Fits", "Mass kg each",
-                    "Hours basis", "Real hours"], prow)
-    txt += f"\nSean's jig {sean_h:.1f} h (results/step8_print_time.json) plus the top end {total:.1f} h: {sean_h + total:.1f} h on the one printer.\n"
+    cols = ["Id", "Cache part", "Qty", "Hours", "Hours total", "Material", "Reason", "Orientation", "Round", "Envelope", "Fits", "Mass kg each", "Hours basis",
+            "Real hours"]
+    txt += G.table(cols, prow)
+    txt += (f"\nTop end subtotal {te_total:.2f} h.\n\n## Top tie ring\n\nQuinn's top tie ring (ruling 22; build_parts/pd_top_ring.py), records in "
+            "parts_cache/step8 read as they stand at generation: 3 tower pieces and 3 bridge pieces, printed on Quinn's side, integrated into Sean's jig "
+            "assembly by Sean. Same hours rule; envelope and bed face from the record print_placement (plate top on the bed, part flipped); mass = volume x "
+            f"te_mass.density (DERIVED). Counted in TOTAL (12.6.7 ruling D1).\n\n")
+    txt += G.table(cols, trow) if trow else "No top ring record in parts_cache/step8 at generation.\n"
+    txt += f"\nTop tie ring subtotal {tr_total:.2f} h.\n\n## Total\n\n"
+    txt += G.table(["Id", "Cache part", "Qty", "Hours", "Hours total", "Note"],
+                   [["TOTAL", "", "", f"{total:.2f}", f"{total:.2f}", f"top end {te_total:.2f} h + top tie ring {tr_total:.2f} h"]])
+    txt += (f"\nSean's jig {sean_h:.1f} h (results/step8_print_time.json) plus the top end and top tie ring {total:.1f} h: {sean_h + total:.1f} h on the one "
+            f"printer. Sean's release cap is {RC.HOURS_CAP:g} h for his jig alone (release/release_check.py HOURS_CAP); his {sean_h:.1f} h is "
+            f"{'under' if sean_h <= RC.HOURS_CAP else 'over'} it; the top-end and top tie ring hours are outside its scope.\n")
     T["print_list.md"] = txt
-    pt = {"rate_cm3_per_h": PP.RATE, "line_w_mm": PP.LINE_W, "brim_cm3": PP.BRIM_CM3, "fallback_ratio": round(ratio, 4), "parts": pt_parts, "total_h": total,
-          "sean_total_h": sean_h, "combined_h": round(sean_h + total, 2)}
+    pt = {"rate_cm3_per_h": PP.RATE, "line_w_mm": PP.LINE_W, "brim_cm3": PP.BRIM_CM3, "fallback_ratio": round(ratio, 4), "parts": {**pt_parts, **tr_parts},
+          "topend_h": te_total, "top_ring_h": tr_total, "total_h": total, "sean_total_h": sean_h, "combined_h": round(sean_h + total, 2)}
 
     # ---- cut list
     tc = Ids("TC")
@@ -359,9 +443,12 @@ def build(recs, tp, sean_pt, dry):
             cut, tool, note = f"{g('te_pinion.shaft_l'):.2f}", "hacksaw, file the ends square", "D3 cross hole drilled through the pinion hub at assembly (drilling_templates.md)"
         elif pid == "te_rod":
             cut, tool, note = f"{g('te_rod.length'):.2f}", "hacksaw, file the ends square", "D3 cross hole at 12.00 from the top end (drilling_templates.md)"
+        elif pid == "te_ptfe_washer":
+            cut, tool, note = "discs", "knife or circle cutter", "; ".join(ptfe_discs(r["rec"]))
         else:
-            cut, tool, note = "discs", "knife or circle cutter", f"aft {ptfe_txt('aft')}, bottom {ptfe_txt('bottom')} (te_backcap.ptfe_aft_d, ptfe_bottom_d)"
-        crow.append([tc(), pid, r["stock"], cut, r["qty"], r["material"], REASON.get(r["material"].split()[0] if r["material"] else "", "by route (Detail 12.6)"),
+            od, t, hole = g("te_psru.retainer_in")
+            cut, tool, note = f"disc D{od:g}", "hacksaw and file round, or hole saw; drill press", f"centre hole D{hole:g} drilled after cutting (te_psru.retainer_in)"
+        crow.append([tc(), pid, r["stock"], cut, r["qty"], r["material"], CUT_REASON.get(pid) or REASON.get(r["material"].split()[0] if r["material"] else "", "by route (Detail 12.6)"),
                      tool, ", ".join(bom_id.get(f"stock:{pid}", [])), note])
     txt = ("# Cut list, top end (Step 12.6.7)\n\nEvery saw or knife cut on top-end parts. Kerf 3 mm (ASSUMED, Sean's value). Printed parts are net shape "
            "(Detail 12.6); no top-end part is machined.\n\n## Cuts\n\n")
@@ -422,21 +509,24 @@ def build(recs, tp, sean_pt, dry):
          ("te_backcap", "te_fast"), 20),
         ("Inner barrel (R14 part, C2 holes drilled) into the outer barrel's PTFE sleeve.", "inner_barrel", (), 5),
         ("Bottom PTFE washer on the back cap floor.", "te_ptfe_washer", ("te_ptfe_washer",), 3),
-        ("Output stage on the bench: lower sun bushing (ID 14.8) into the output spider; 3 output pins D20 into the spider pockets; washers, 3 output "
-         f"planets; 3 M5 nuts into the post pockets; carrier top ring on the pin tops and posts, 3 M5 x {g('te_fast.carrier_screw_l'):.0f} countersunk, heads flush; sun thrust washer, "
-         "sun shaft (both suns, one part) lowered through the carrier ring bore onto the lower journal, planets meshed.",
-         "te_spider_out te_sun_bushing_lower te_planet_pin_out te_thrust_washer te_planet_out te_carrier_out_top te_sun_shaft te_fast",
-         ("te_spider_out", "te_sun_bushing_lower", "te_planet_pin_out", "te_thrust_washer", "te_planet_out", "te_carrier_out_top", "te_sun_shaft", "te_fast"), 30),
+        ("Output stage on the bench: 3 output pins D20 into the output spider pockets; washers, 3 output planets, washers; 3 M5 nuts into the post pockets; "
+         f"carrier top ring on the pin tops and posts, 3 M5 x {g('te_fast.carrier_screw_l'):.0f} countersunk, heads flush. DIN 985 M5 nut into the sun waist side pocket; "
+         "sun shaft (both suns, one part) lowered through the carrier ring bore, its male 90 deg cone on the spider's female seat (no lower bushing: the cone is "
+         f"the lower bearing, te_sun.envelope), planets meshed; tie washer and M{g('te_sun.tie_screw')[0]:.0f} x {g('te_sun.tie_screw')[1]:.0f} up through the "
+         "spider counterbore and throat into the nut, snug (the nylon insert holds it).",
+         "te_spider_out te_planet_pin_out te_thrust_washer te_planet_out te_carrier_out_top te_sun_shaft te_fast",
+         ("te_spider_out", "te_planet_pin_out", "te_thrust_washer", "te_planet_out", "te_carrier_out_top", "te_sun_shaft", "te_fast"), 30),
         ("Output stage down the cup onto the bottom PTFE washer, spigot into the inner barrel; turn the barrel to line up the 6 holes; 6 M6 x 12 button "
          "heads (C2) through the 6 floor access ports and the barrel holes into the spigot threads.", "te_spider_out inner_barrel te_fast",
          ("te_spider_out", "te_fast"), 20),
         ("PSRU housing down the cup over the output stage, output ring twisted onto the output planets until the housing sits on the floor (z_F -116.5); "
          "6 M6 x 16 button heads through the cup wall counterbores into the housing threads.", "te_psru_housing te_fast", ("te_psru_housing", "te_fast"), 20),
-        ("Input stage on the bench: upper sun bushing (ID 25) into the input spider; 5 input pins pressed into the spider underside (tapped ends down); "
+        ("Input stage on the bench: upper sun bushing (25 x 30 x 7) into the input spider counterbore; 5 input pins pressed into the spider underside (tapped ends down); "
          "thrust washers, 5 input planets, washers, 5 retainers, 5 M4 x 10.", "te_spider_in te_sun_bushing_upper te_planet_pin_in te_thrust_washer te_planet_in "
          "te_retainer_in te_fast", ("te_spider_in", "te_sun_bushing_upper", "te_planet_pin_in", "te_thrust_washer", "te_planet_in", "te_retainer_in", "te_fast"), 30),
-        ("Input stage down into the housing, planets twisted into the input ring and onto the input sun; the sun cone seats on the spider cone (DN 32 (g)). "
-         "No shim, no float measurement.", "te_spider_in", ("te_spider_in",), 15),
+        ("Sun upper PTFE washer (D40 x D25.5 x 1.0) on the input sun hub top; input stage down into the housing, planets twisted into the input ring and onto the "
+         "input sun, upper bushing over the sun top journal D25. No shim, no float measurement (the sun sits on its cone seat, DN 32 (g)).",
+         "te_spider_in te_ptfe_washer", ("te_spider_in", "te_ptfe_washer"), 15),
         ("Aft PTFE washer on the input spider, centred on the D20.5 rod bore.", "te_ptfe_washer", ("te_ptfe_washer",), 3),
         ("Drill flange lid plug into the cup bore, skirt over the cup OD; 12 M6 x 16 button heads through the skirt spot faces into the cup wall threads.",
          "te_drill_flange te_fast", ("te_drill_flange", "te_fast"), 20),
@@ -449,8 +539,10 @@ def build(recs, tp, sean_pt, dry):
          ("te_pinion_drill", "te_stub_shaft", "te_pinion.cross_pin"), 40),
         ("74 balls into the lower V groove of the drill flange; iris bevel set on the balls, upper V groove down.", "te_race_ball te_iris_bevel",
          ("te_race_ball", "te_iris_bevel"), 20),
-        ("Back cap stack, flange, race and iris bevel lowered as one group through the ring bore D260 (flange skirt heads r 128.8) until the drill bevel "
-         "meshes the 3 drill pinions.", "te_drill_flange te_iris_bevel te_backcap", ("te_drill_flange", "te_iris_bevel", "te_backcap"), 20),
+        (f"Back cap stack, flange, race and iris bevel lowered as one group through the ring bore D{RING_BORE_D:g} until the drill bevel meshes the 3 drill "
+         f"pinions. Drop clearance: the largest radius below the bevel is the flange skirt button heads, r {DROP_R:.1f} (te_flange.joint bear_r "
+         f"{g('te_flange.joint')['bear_r']:g} + ISO 7380 M6 k {ISO7380_M6_K:g}), in the bore r {RING_BORE_D / 2:g}: {RING_BORE_D / 2 - DROP_R:.1f} mm radial. "
+         "Keep the group on axis; lower it level.", "te_drill_flange te_iris_bevel te_backcap", ("te_drill_flange", "te_iris_bevel", "te_backcap"), 20),
         ("Iris pinions radially: each stub shaft through the upper tube, iris pinion on the toe end, D3 hole through the hub into the shaft, cross pin pressed; "
          "pinion meshed with the iris bevel.", "te_pinion_iris te_stub_shaft te_pinion.cross_pin", ("te_pinion_iris", "te_stub_shaft", "te_pinion.cross_pin"), 40),
         ("Rod pinned in the iris flange hub with the D3 x 28 cross pin; 6 dowels D4 x 12 into the iris bevel ledge; rod dropped through the D20.5 bores into the "
@@ -463,29 +555,33 @@ def build(recs, tp, sean_pt, dry):
     ta = Ids("TA")
     arow = [[ta(), cp, k + 1, op, bom(*b), mins] for k, (op, cp, b, mins) in enumerate(A)]
     txt = ("# Assembly order, top end (Step 12.6.7)\n\nBack-cap stack on the bench first, cup upright and loaded from the open top (12.6.6a layout B2 loading "
-           "order: barrels, floor washer, output stage, PSRU housing, input stage, aft washer, flange lid; the sun seats on its spider cone, DN 32 (g)); then "
+           "order: barrels, floor washer, output stage, PSRU housing, input stage, aft washer, flange lid; the sun seats on the output spider cone, DN 32 (g)); then "
            "onto Sean's drill ring per Detail 12.6.7: boxes, drill pinions and shafts; stack, flange, race and iris bevel lowered as one (through bore D260); "
            "iris pinions radially; rod and iris flange on its 6 dowels; couplings and motors. Minutes ASSUMED.\n\n## Steps\n\n")
     txt += G.table(["Id", "Cache part", "Step", "Operation", "Bom rows", "Min"], arow)
     txt += ("\n## Pinch-point operating rule\n\nThe three drill and three iris meshes between the support boxes are unguarded and have no interlock (12.3 placeholder, "
             "SE 5). Rule: unplug the motor supply before a hand goes into a box sector, onto a bevel or onto a pinion. With the supply connected, hands stay out of "
-            "the mesh band at every lobe (r 137 to 178, z_F -11 to 39). Turn the bevels by hand only with the supply unplugged.\n")
+            "the mesh band at every lobe (r 137 to 178, z_F -11 to 39). Turn the bevels by hand only with the supply unplugged.\n"
+            "\n## Overnight park rule\n\nPark the drill on a wood block overnight and whenever the jig is left standing, so the printed parts do not carry the "
+            "drill weight for hours (PLA creep; 12.6.6a material ruling A, Quinn 2026-12-11).\n")
     T["assembly_order.md"] = txt
 
     # ---- basement hours
     to = Ids("TO")
     rate = dict(G.RATES)
-    n_jobs = sum(r[2] for r in prow if r[0] != "TOTAL")
+    n_jobs = sum(r[2] for r in prow + trow)
     ops = [("saw", "te_stub_shaft", "cut 93.11 from ground D12 rod, file ends", rows["te_stub_shaft"]["qty"], 4 + 3),
            ("saw", "te_rod", "cut 81.24 from 16 A/F hex, file ends", 1, 4 + 3),
-           ("knife", "te_ptfe_washer", "cut 2 discs from PTFE 2.0 sheet (5 min each, ASSUMED)", rows["te_ptfe_washer"]["qty"], 5),
+           ("knife", "te_ptfe_washer", "cut discs from PTFE sheet, 3 washers plus the tie washer (5 min each, ASSUMED)", rows["te_ptfe_washer"]["qty"] + 1, 5),
+           ("saw", "te_retainer_in", "cut D22 disc from 2 mm steel plate, file round (ASSUMED 10 min)", rows["te_retainer_in"]["qty"], 10),
+           ("drill", "te_retainer_in", "D4.5 centre hole", rows["te_retainer_in"]["qty"], 2),
            ("drill", "te_rod", "D3 cross hole", 1, 2),
            ("drill", "te_planet_pin_in", "tap drill 3.3, 10 deep", rows["te_planet_pin_in"]["qty"], 2),
            ("tap", "te_planet_pin_in", "hand tap M4 x 10", rows["te_planet_pin_in"]["qty"], 3),
            ("drill", "te_stub_shaft", "D3 cross hole through the pinion hub at assembly", rows["te_stub_shaft"]["qty"], 2),
            ("drill", "outer_barrel", f"C1 hole: D4.2 pilot through the DRILL GUIDE template, opened to D{C1_TUBE_HOLE_D:g}", g("te_backcap.c1")["n"], 2 + 2),
            ("drill", "inner_barrel", f"C2 hole D{C2_TUBE_HOLE_D:g}, radial", g("te_psru.spigot_screw")["n"], 2),
-           ("print", "print_list.md", "print set-up and removal, one job per printed instance", n_jobs, 20)]
+           ("print", "print_list.md", "print set-up and removal, one job per printed instance (top end and top tie ring)", n_jobs, 20)]
     orow = [[to(), cp, proc, op, q, m, q * m, "parts"] for proc, cp, op, q, m in ops]
     orow += [[to(), r[1], "assembly", f"step {r[2]}", 1, r[5], r[5], "assembly"] for r in arow]
     tot = sum(r[6] for r in orow)
@@ -498,10 +594,12 @@ def build(recs, tp, sean_pt, dry):
     T["basement_hours.md"] = txt
 
     # ---- renders index
-    pngs = sorted(RENDERS.glob("*.png")) if RENDERS.is_dir() else []
+    pngs = (sorted(RENDERS.glob("*.png")) + sorted((RENDERS / "12.6.6a").glob("*.png"))) if RENDERS.is_dir() else []
     tr = Ids("TR")
-    rrow = [[tr(), next((p for p in PARTS if p in f.stem), "assembly"), f"output/topend/renders/{f.name}"] for f in pngs]
-    txt = "# Renders, top end (Step 12.6.7)\n\nImages in output/topend/renders/ (12.6.4 and the Designer Wave 2).\n"
+    rrow = [[tr(), next((p for p in sorted(PARTS, key=len, reverse=True) if p in f.stem), "assembly"), f.relative_to(ROOT).as_posix()] for f in pngs]
+    txt = ("# Renders, top end (Step 12.6.7)\n\nImages in output/topend/renders/ (12.6.4 builds) and output/topend/renders/12.6.6a/ (12.6.6a rebuilds and "
+           "the joined model). Renders of retired and superseded parts are in output/topend/renders/superseded/ and are not listed. Top tie ring renders: "
+           "output/step8/renders/top_ring_*.png.\n")
     txt += ("\n## Renders\n\n" + G.table(["Id", "Cache part", "File"], rrow)) if rrow else "\nNo images in output/topend/renders/ at generation.\n"
     T["renders.md"] = txt
     return T, pt, rows
@@ -525,7 +623,7 @@ def main():
     ptp.parent.mkdir(parents=True, exist_ok=True)
     ptp.write_text(json.dumps(pt, indent=1), encoding="utf-8")
     heads = {n: {h: len(r) for h, r in (RC.read_tables(out / n) or {}).items()} for n in T}
-    print("GEN_TOPEND_OK", out.relative_to(ROOT).as_posix(), f"records {len(recs)} of {len(PARTS)}", f"top end {pt['total_h']:.2f} h",
+    print("GEN_TOPEND_OK", out.relative_to(ROOT).as_posix(), f"records {len(recs)} of {len(PARTS)}", f"top end {pt['topend_h']:.2f} h, top ring {pt['top_ring_h']:.2f} h, total {pt['total_h']:.2f} h",
           json.dumps(heads))
 
 

@@ -1,0 +1,127 @@
+{
+ "rate_cm3_per_h": 20.0,
+ "line_w_mm": 0.45,
+ "brim_cm3": 2.0,
+ "fallback_ratio": 0.3106,
+ "parts": {
+  "te_drill_flange": {
+   "qty": 1,
+   "hours_each": 17.46,
+   "hours": 17.46,
+   "material": "CF-PC",
+   "basis": "ratio"
+  },
+  "te_iris_bevel": {
+   "qty": 1,
+   "hours_each": 9.62,
+   "hours": 9.62,
+   "material": "CF-PC",
+   "basis": "ratio"
+  },
+  "te_iris_flange": {
+   "qty": 1,
+   "hours_each": 6.32,
+   "hours": 6.32,
+   "material": "PLA",
+   "basis": "ratio"
+  },
+  "te_pinion_drill": {
+   "qty": 3,
+   "hours_each": 1.14,
+   "hours": 3.42,
+   "material": "CF-PC",
+   "basis": "ratio"
+  },
+  "te_pinion_iris": {
+   "qty": 3,
+   "hours_each": 1.14,
+   "hours": 3.42,
+   "material": "CF-PC",
+   "basis": "ratio"
+  },
+  "te_support_box": {
+   "qty": 3,
+   "hours_each": 5.84,
+   "hours": 17.52,
+   "material": "CF-PC",
+   "basis": "ratio"
+  },
+  "te_backcap": {
+   "qty": 1,
+   "hours_each": 27.71,
+   "hours": 27.71,
+   "material": "PLA",
+   "basis": "ratio"
+  },
+  "te_psru_housing": {
+   "qty": 1,
+   "hours_each": 7.32,
+   "hours": 7.32,
+   "material": "CF-PC",
+   "basis": "ratio"
+  },
+  "te_planet_in": {
+   "qty": 5,
+   "hours_each": 0.45,
+   "hours": 2.25,
+   "material": "CF-PC",
+   "basis": "ratio"
+  },
+  "te_planet_out": {
+   "qty": 3,
+   "hours_each": 1.71,
+   "hours": 5.13,
+   "material": "CF-PC",
+   "basis": "ratio"
+  },
+  "te_spider_in": {
+   "qty": 1,
+   "hours_each": 5.26,
+   "hours": 5.26,
+   "material": "PLA",
+   "basis": "ratio"
+  },
+  "te_spider_out": {
+   "qty": 1,
+   "hours_each": 6.34,
+   "hours": 6.34,
+   "material": "PLA",
+   "basis": "ratio"
+  },
+  "te_carrier_out_top": {
+   "qty": 1,
+   "hours_each": 1.86,
+   "hours": 1.86,
+   "material": "PLA",
+   "basis": "ratio"
+  },
+  "te_sun_shaft": {
+   "qty": 1,
+   "hours_each": 4.47,
+   "hours": 4.47,
+   "material": "CF-PC",
+   "basis": "ratio"
+  },
+  "top_ring_bridge": {
+   "qty": 3,
+   "hours_each": 6.18,
+   "hours": 18.54,
+   "material": "PLA",
+   "basis": "ratio",
+   "group": "top_ring"
+  },
+  "top_ring_tower": {
+   "qty": 3,
+   "hours_each": 7.0,
+   "hours": 21.0,
+   "material": "PLA",
+   "basis": "ratio",
+   "group": "top_ring"
+  }
+ },
+ "topend_h": 118.1,
+ "top_ring_h": 39.54,
+ "total_h": 157.64,
+ "sean_total_h": 298.3,
+ "combined_h": 455.94
+}
