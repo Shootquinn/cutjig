@@ -1,6 +1,6 @@
 # Renders, top end (Step 12.6.7)
 
-Images in output/topend/renders/ (12.6.4 builds) and output/topend/renders/12.6.6a/ (12.6.6a rebuilds and the joined model). Renders of retired and superseded parts are in output/topend/renders/superseded/ and are not listed. Top tie ring renders: output/step8/renders/top_ring_*.png.
+Images in output/topend/renders/ (12.6.4 builds) and output/topend/renders/12.6.6a/ (12.6.6a rebuilds and the joined model), then the top tie ring renders in output/step8/renders/top_ring_*.png (pieces and the ring on the towers). Renders of retired and superseded parts are in output/topend/renders/superseded/ and are not listed.
 
 ## Renders
 
@@ -58,3 +58,31 @@ Images in output/topend/renders/ (12.6.4 builds) and output/topend/renders/12.6.
 | TR-50 | te_spider_out | output/topend/renders/12.6.6a/te_spider_out_section.png |
 | TR-51 | te_spider_out | output/topend/renders/12.6.6a/te_spider_out_section_iso.png |
 | TR-52 | te_spider_out | output/topend/renders/12.6.6a/te_spider_out_under.png |
+| TR-53 | top_ring_bridge | output/step8/renders/top_ring_bridge_210.png |
+| TR-54 | top_ring_bridge | output/step8/renders/top_ring_bridge_210_iso.png |
+| TR-55 | top_ring_bridge | output/step8/renders/top_ring_bridge_210_top.png |
+| TR-56 | top_ring_bridge | output/step8/renders/top_ring_bridge_210_under.png |
+| TR-57 | top_ring_bridge | output/step8/renders/top_ring_bridge_330.png |
+| TR-58 | top_ring_bridge | output/step8/renders/top_ring_bridge_330_iso.png |
+| TR-59 | top_ring_bridge | output/step8/renders/top_ring_bridge_330_top.png |
+| TR-60 | top_ring_bridge | output/step8/renders/top_ring_bridge_330_under.png |
+| TR-61 | top_ring_bridge | output/step8/renders/top_ring_bridge_90.png |
+| TR-62 | top_ring_bridge | output/step8/renders/top_ring_bridge_90_iso.png |
+| TR-63 | top_ring_bridge | output/step8/renders/top_ring_bridge_90_top.png |
+| TR-64 | top_ring_bridge | output/step8/renders/top_ring_bridge_90_under.png |
+| TR-65 | assembly | output/step8/renders/top_ring_on_towers.png |
+| TR-66 | assembly | output/step8/renders/top_ring_on_towers_front.png |
+| TR-67 | assembly | output/step8/renders/top_ring_on_towers_iso.png |
+| TR-68 | assembly | output/step8/renders/top_ring_on_towers_under.png |
+| TR-69 | top_ring_tower | output/step8/renders/top_ring_tower_a.png |
+| TR-70 | top_ring_tower | output/step8/renders/top_ring_tower_a_iso.png |
+| TR-71 | top_ring_tower | output/step8/renders/top_ring_tower_a_top.png |
+| TR-72 | top_ring_tower | output/step8/renders/top_ring_tower_a_under.png |
+| TR-73 | top_ring_tower | output/step8/renders/top_ring_tower_b.png |
+| TR-74 | top_ring_tower | output/step8/renders/top_ring_tower_b_iso.png |
+| TR-75 | top_ring_tower | output/step8/renders/top_ring_tower_b_top.png |
+| TR-76 | top_ring_tower | output/step8/renders/top_ring_tower_b_under.png |
+| TR-77 | top_ring_tower | output/step8/renders/top_ring_tower_c.png |
+| TR-78 | top_ring_tower | output/step8/renders/top_ring_tower_c_iso.png |
+| TR-79 | top_ring_tower | output/step8/renders/top_ring_tower_c_top.png |
+| TR-80 | top_ring_tower | output/step8/renders/top_ring_tower_c_under.png |

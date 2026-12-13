@@ -93,6 +93,19 @@ ORIENT = {"te_drill_flange": "race face on the bed (HR, LR2 1), round, whole", "
           "te_backcap": "skirt foot (z_F -217) on the bed, build Z = z_F + 217 (12.6.6a BC-1; te_backcap record.print_orientation)",
           "te_psru_housing": "bottom face (z_F -116.5) on the bed (build_parts/pd_te_psru_housing.py)"}
 ORIENT_DEFAULT = "largest flat face on the bed, axis along printer Z"
+# Support per print row (Designer W2-2, 12.6.7); a record orientation text with a "support ..." clause overrides; default "none"
+SUPPORT = {"te_psru_housing": "none; 100 % part fan on the ledge layers: mid-band underside z_F -71.0 (r 97 to 103) and the tooth-band starts z_F -88.3 and "
+                              "-56.2 (12.6.6a HS-2)",
+           "te_support_box": "none: horizontal bores D16 and pilots D38.1 / D22 carry 45 deg print roofs with a flat bridge at the bore top, roofs toward +t "
+                             "(te_box.roof_form, te_box.print_bed_face)",
+           "te_backcap": "none: 45 deg web under the floor; the 3.1 lip ledge prints without support",
+           "te_drill_flange": "none: pocket cells open upward, race face on the bed", "te_iris_bevel": "none: race face on the bed",
+           "top_ring_tower": "none (12.6.6a TR-3)", "top_ring_bridge": "none (12.6.6a TR-3)"}
+
+
+def support(pid, orient_txt):
+    m = re.search(r"\bsupport\b.*", orient_txt or "", re.I)
+    return m.group(0) if m and not orient_txt.lower().startswith("on a side wall") else SUPPORT.get(pid, "none")
 
 # stock the human has declared (DN 32 (e), (f), (h); DN 45 via Sean's bom); token -> (state, source)
 DECLARED_STOCK = {"aluminium hex bar 16 A/F": ("on hand", "DN 32 (e)"), "PTFE sheet 2.0": ("on hand", "DN 32 (f)"),
@@ -241,6 +254,10 @@ def env(pt_row):
 
 
 C1_TUBE_HOLE_D = 6.4   # outer barrel C1 holes, D4.2 template pilot opened to D6.4 (12.6.6a layout C1, DECLARED)
+# Quinn's printed drill guide, repo root DRILL GUIDE.step (MEASURED, step12.6.6a_engineer_layout.md C1: stop face z 988.5, hole axis 918.57, bore D153.0,
+# 12 x D4.2 at 30 deg)
+DRILL_GUIDE = ("Quinn's drill guide (print of the repo-root file `DRILL GUIDE.step`): bore D153.0 slid over the outer barrel, stop face on the tube end, "
+               "12 x D4.2 guide holes at 30 deg on the row 69.93 below the tube end")
 C2_TUBE_HOLE_D = 6.6   # inner barrel C2 holes, M6 clearance (12.6.6a layout C2, DECLARED)
 
 
@@ -335,6 +352,7 @@ def build(recs, tp, sean_pt, dry):
         fast_rows.append([i, cp, f"{item} {std}", q, G.spares(q), "buy" if st == "to buy" else "on hand", st, "steel", key,
                           use + ("; buy-list walk at 12.6.8" if st == "to buy" else "; DN 32 (h)")])
         bom_id.setdefault(cp, []).append(i)
+        bom_id.setdefault(f"fast:{key}", []).append(i)      # per-step hardware (W2-1): a step names the fastener rows it uses by params key
     # stock for the cut parts (cache part stock:<pid> keeps these rows out of the per-part qty sums)
     kerf = 3.0
     for pid, cut_key in (("te_stub_shaft", "te_pinion.shaft_l"), ("te_rod", "te_rod.length"), ("te_ptfe_washer", None), ("te_retainer_in", None)):
@@ -389,7 +407,7 @@ def build(recs, tp, sean_pt, dry):
         total += hh * r["qty"]
         pt_parts[pid] = {"qty": r["qty"], "hours_each": hh, "hours": round(hh * r["qty"], 2), "material": r["material"], "basis": basis}
         prow.append([tp_id(), pid, r["qty"], f"{hh:.2f}", f"{hh * r['qty']:.2f}", r["material"], "" if r["material"] == g("te_mass.print_material")["default"] else REASON.get(r["material"], "by route (Detail 12.6)"),
-                     orientation(pid, r["rec"]), "round" if rnd else ("" if rnd is None else "no"),
+                     orientation(pid, r["rec"]), support(pid, orientation(pid, r["rec"])), "round" if rnd else ("" if rnd is None else "no"),
                      " x ".join(f"{x:.1f}" for x in e) if e else "", fits, f"{mass:.3f}" if isinstance(mass, (int, float)) else "", basis, ""])
     te_total = round(total, 2)
     # top tie ring (Quinn's, ruling 22): second table, counted in TOTAL (orchestrator ruling D1, 12.6.7); rows from parts_cache/step8 as they stand
@@ -403,19 +421,20 @@ def build(recs, tp, sean_pt, dry):
         fits = "" if e is None else ("yes" if e[0] <= 300.0 and r["fits_rec"] is not False else f"NO: {e[0]:.1f} > 300")
         tr_parts[pid] = {"qty": r["qty"], "hours_each": hh, "hours": round(hh * r["qty"], 2), "material": r["material"], "basis": basis, "group": "top_ring"}
         trow.append([tp_id(), pid, r["qty"], f"{hh:.2f}", f"{hh * r['qty']:.2f}", r["material"],
-                     "" if r["material"] == g("te_mass.print_material")["default"] else REASON.get(r["material"], "by route (ruling 22)"), r["orient"], "no",
+                     "" if r["material"] == g("te_mass.print_material")["default"] else REASON.get(r["material"], "by route (ruling 22)"), r["orient"], support(pid, ""), "no",
                      " x ".join(f"{x:.1f}" for x in e) if e else "", fits, f"{r['mass']:.3f}" if r["mass"] is not None else "", basis, ""])
     tr_total = round(tr_total, 2)
     total = round(te_total + tr_total, 2)
     sean_h = sean_pt["total_machine_h"]
     ratio = sean_pt["extruded_total_cm3"] / sean_pt["solid_total_cm3"]
-    txt = ("# Print list, top end (Step 12.6.7)\n\nSource: parts_cache/topend records (volume, bbox, mass, MEASURED). Hours each = (V x f + brim "
+    txt = ("# Print list, top end (Step 12.6.7)\n\nSource: parts_cache/topend records (volume and bbox MEASURED; mass = solid-model volume x density, DERIVED: "
+           "a print at 15 or 25 % infill weighs less, so weigh against the slicer's estimate). Hours each = (V x f + brim "
            f"{PP.BRIM_CM3:.0f} cm3) / {PP.RATE:.0f} cm3/h per instance, Sean's print_plan rule and rate (ASSUMED): f from the shell (walls x {PP.LINE_W} mm "
            f"over the area; PLA 3 walls 15 % infill, CF-PC 4 walls 25 %, ASSUMED) when the area is recorded, else Sean's plan ratio {ratio:.3f} "
            "(results/step8_print_time.json extruded / solid, DERIVED). The slicer sets the real hours; the Real hours column is for them. "
            "Material per the 12.6.6a ruling A (te_mass.print_material): CF-PC on every gear, the 3 support boxes and te_psru_housing; every other print PLA. Fit: round parts to 360, others to 300 (DN 32).\n\n## Printed parts\n\n")
-    cols = ["Id", "Cache part", "Qty", "Hours", "Hours total", "Material", "Reason", "Orientation", "Round", "Envelope", "Fits", "Mass kg each", "Hours basis",
-            "Real hours"]
+    cols = ["Id", "Cache part", "Qty", "Hours", "Hours total", "Material", "Reason", "Orientation", "Support", "Round", "Envelope", "Fits",
+            "Solid-model mass kg each (DERIVED; printed mass follows slicer infill)", "Hours basis", "Real hours"]
     txt += G.table(cols, prow)
     txt += (f"\nTop end subtotal {te_total:.2f} h.\n\n## Top tie ring\n\nQuinn's top tie ring (ruling 22; build_parts/pd_top_ring.py), records in "
             "parts_cache/step8 read as they stand at generation: 3 tower pieces and 3 bridge pieces, printed on Quinn's side, integrated into Sean's jig "
@@ -485,7 +504,7 @@ def build(recs, tp, sean_pt, dry):
     c1, ss = g("te_backcap.c1"), g("te_psru.spigot_screw")
     hand.append([td(), "outer_barrel", "C1 screw clearance hole, radial through the wall", f"{C1_TUBE_HOLE_D:g}", c1["n"],
                  f"z_F {g('te_backcap.tube_end_z') - c1['below_end']:.2f} ({c1['below_end']:g} below the tube end), theta {c1['theta0']:g} + {360 / c1['n']:g}n",
-                 f"D4.2 pilot through the DRILL GUIDE template, opened to D{C1_TUBE_HOLE_D:g}", "te_backcap.c1, te_backcap.tube_end_z; barrel is an R14 part"])
+                 f"D4.2 pilot through {DRILL_GUIDE}, opened to D{C1_TUBE_HOLE_D:g}", "te_backcap.c1, te_backcap.tube_end_z; barrel is an R14 part"])
     hand.append([td(), "inner_barrel", "C2 screw clearance hole, radial through the wall", f"{C2_TUBE_HOLE_D:g}", ss["n"],
                  f"z_F {ss['z']:g} ({g('te_psru.spigot')[3] - ss['z']:.1f} below the barrel top z_F {g('te_psru.spigot')[3]:g}), theta {ss['theta0']:g} + {360 / ss['n']:g}n",
                  "drill press, barrel in V blocks, marked from the top end", "te_psru.spigot_screw, te_psru.spigot; barrel is an R14 part"])
@@ -506,7 +525,7 @@ def build(recs, tp, sean_pt, dry):
         # bench: back-cap stack, cup upright (aft end z_F 0 up), loaded from the open top (12.6.6a layout B2 loading order 1 to 8)
         ("Outer barrel (R14 part, PTFE sleeve bonded in, C1 holes drilled: drilling_templates.md) into the back cap skirt bore D152.6, tube end on the "
          "lip at z_F -138.0; 12 M6 x 16 button heads (C1) through the barrel holes into the skirt threads.", "te_backcap outer_barrel te_fast",
-         ("te_backcap", "te_fast"), 20),
+         ("te_backcap", "fast:te_backcap.c1"), 20),
         ("Inner barrel (R14 part, C2 holes drilled) into the outer barrel's PTFE sleeve.", "inner_barrel", (), 5),
         ("Bottom PTFE washer on the back cap floor.", "te_ptfe_washer", ("te_ptfe_washer",), 3),
         ("Output stage on the bench: 3 output pins D20 into the output spider pockets; washers, 3 output planets, washers; 3 M5 nuts into the post pockets; "
@@ -515,25 +534,28 @@ def build(recs, tp, sean_pt, dry):
          f"the lower bearing, te_sun.envelope), planets meshed; tie washer and M{g('te_sun.tie_screw')[0]:.0f} x {g('te_sun.tie_screw')[1]:.0f} up through the "
          "spider counterbore and throat into the nut, snug (the nylon insert holds it).",
          "te_spider_out te_planet_pin_out te_thrust_washer te_planet_out te_carrier_out_top te_sun_shaft te_fast",
-         ("te_spider_out", "te_planet_pin_out", "te_thrust_washer", "te_planet_out", "te_carrier_out_top", "te_sun_shaft", "te_fast"), 30),
+         ("te_spider_out", "te_planet_pin_out", "te_thrust_washer", "te_planet_out", "te_carrier_out_top", "te_sun_shaft", "fast:te_fast.carrier_screw_l",
+          "fast:te_psru.carrier_nut_pocket", "fast:te_sun.tie_screw", "fast:te_sun.tie_nut", "stock:te_ptfe_washer"), 30),
         ("Output stage down the cup onto the bottom PTFE washer, spigot into the inner barrel; turn the barrel to line up the 6 holes; 6 M6 x 12 button "
          "heads (C2) through the 6 floor access ports and the barrel holes into the spigot threads.", "te_spider_out inner_barrel te_fast",
-         ("te_spider_out", "te_fast"), 20),
-        ("PSRU housing down the cup over the output stage, output ring twisted onto the output planets until the housing sits on the floor (z_F -116.5); "
-         "6 M6 x 16 button heads through the cup wall counterbores into the housing threads.", "te_psru_housing te_fast", ("te_psru_housing", "te_fast"), 20),
+         ("te_spider_out", "fast:te_psru.spigot_screw"), 20),
+        ("PSRU housing down the cup over the output stage, output ring twisted onto the output planets (turning the housing rotates the planets through the "
+         "mesh) until its 6 threads face the 6 cup-wall counterbores, then seated on the floor (z_F -116.5); "
+         "6 M6 x 16 button heads through the cup wall counterbores into the housing threads.", "te_psru_housing te_fast", ("te_psru_housing", "fast:te_psru.housing_screw"), 20),
         ("Input stage on the bench: upper sun bushing (25 x 30 x 7) into the input spider counterbore; 5 input pins pressed into the spider underside (tapped ends down); "
          "thrust washers, 5 input planets, washers, 5 retainers, 5 M4 x 10.", "te_spider_in te_sun_bushing_upper te_planet_pin_in te_thrust_washer te_planet_in "
-         "te_retainer_in te_fast", ("te_spider_in", "te_sun_bushing_upper", "te_planet_pin_in", "te_thrust_washer", "te_planet_in", "te_retainer_in", "te_fast"), 30),
+         "te_retainer_in te_fast", ("te_spider_in", "te_sun_bushing_upper", "te_planet_pin_in", "te_thrust_washer", "te_planet_in", "te_retainer_in", "fast:te_fast.retainer_in_screw_l"), 30),
         ("Sun upper PTFE washer (D40 x D25.5 x 1.0) on the input sun hub top; input stage down into the housing, planets twisted into the input ring and onto the "
          "input sun, upper bushing over the sun top journal D25. No shim, no float measurement (the sun sits on its cone seat, DN 32 (g)).",
          "te_spider_in te_ptfe_washer", ("te_spider_in", "te_ptfe_washer"), 15),
         ("Aft PTFE washer on the input spider, centred on the D20.5 rod bore.", "te_ptfe_washer", ("te_ptfe_washer",), 3),
-        ("Drill flange lid plug into the cup bore, skirt over the cup OD; 12 M6 x 16 button heads through the skirt spot faces into the cup wall threads.",
-         "te_drill_flange te_fast", ("te_drill_flange", "te_fast"), 20),
+        ("Drill flange lid plug into the cup bore, skirt over the cup OD; turn the flange until the 12 skirt spot faces line up with the 12 cup-wall threads; "
+         "12 M6 x 16 button heads through the skirt spot faces into the cup wall threads.",
+         "te_drill_flange te_fast", ("te_drill_flange", "fast:te_flange.joint"), 20),
         # onto the ring (Detail 12.6.7 order)
         ("Bushings: 2 flanged bronze per tube pressed into each box tube, 4 per box.", "te_bushing te_support_box", ("te_bushing",), 15),
         ("Support boxes onto the three lobes: 4 M6 nuts into each pad's pockets, 4 M6 x 25 from under the lobe through Sean's existing holes; snug.",
-         "te_support_box te_fastener_heads te_fast", ("te_support_box", "te_fastener_heads", "te_fast"), 30),
+         "te_support_box te_fastener_heads te_fast", ("te_support_box", "te_fastener_heads", "fast:te_fast.box_bolt_l", "fast:ring.support_box_holes"), 30),
         ("Drill pinions and shafts: each stub shaft through the lower tube from the inner end, drill pinion on the toe end, D3 hole drilled through the hub "
          "into the shaft (drilling_templates.md), D3 x 28 cross pin pressed.", "te_pinion_drill te_stub_shaft te_pinion.cross_pin",
          ("te_pinion_drill", "te_stub_shaft", "te_pinion.cross_pin"), 40),
@@ -550,7 +572,7 @@ def build(recs, tp, sean_pt, dry):
          ("te_rod", "te_cross_pin", "te_dowel_iris_flange", "te_iris_flange"), 20),
         ("Jaw couplings on the stub shaft outer ends: bores 12-8 on the drill shafts, 12-5 on the iris shafts.", "te_jaw_coupling", ("te_jaw_coupling",), 15),
         ("Motors: NEMA 23 on the lower mounts (pilot in the D38.1 bore, 4 M5 x 20 with nuts), NEMA 17 on the upper mounts (4 M3 x 10), leads to +z_F; coupling "
-         "spiders seated.", "te_motor_envelope te_jaw_coupling te_fast", ("te_motor_envelope", "te_fast"), 40),
+         "spiders seated.", "te_motor_envelope te_jaw_coupling te_fast", ("te_motor_envelope", "fast:te_psru.carrier_nut_pocket", "fast:te_fast.n23_screw", "fast:te_fast.n17_screw"), 40),
     ]
     ta = Ids("TA")
     arow = [[ta(), cp, k + 1, op, bom(*b), mins] for k, (op, cp, b, mins) in enumerate(A)]
@@ -579,7 +601,7 @@ def build(recs, tp, sean_pt, dry):
            ("drill", "te_planet_pin_in", "tap drill 3.3, 10 deep", rows["te_planet_pin_in"]["qty"], 2),
            ("tap", "te_planet_pin_in", "hand tap M4 x 10", rows["te_planet_pin_in"]["qty"], 3),
            ("drill", "te_stub_shaft", "D3 cross hole through the pinion hub at assembly", rows["te_stub_shaft"]["qty"], 2),
-           ("drill", "outer_barrel", f"C1 hole: D4.2 pilot through the DRILL GUIDE template, opened to D{C1_TUBE_HOLE_D:g}", g("te_backcap.c1")["n"], 2 + 2),
+           ("drill", "outer_barrel", f"C1 hole: D4.2 pilot through {DRILL_GUIDE}, opened to D{C1_TUBE_HOLE_D:g}", g("te_backcap.c1")["n"], 2 + 2),
            ("drill", "inner_barrel", f"C2 hole D{C2_TUBE_HOLE_D:g}, radial", g("te_psru.spigot_screw")["n"], 2),
            ("print", "print_list.md", "print set-up and removal, one job per printed instance (top end and top tie ring)", n_jobs, 20)]
     orow = [[to(), cp, proc, op, q, m, q * m, "parts"] for proc, cp, op, q, m in ops]
@@ -597,9 +619,11 @@ def build(recs, tp, sean_pt, dry):
     pngs = (sorted(RENDERS.glob("*.png")) + sorted((RENDERS / "12.6.6a").glob("*.png"))) if RENDERS.is_dir() else []
     tr = Ids("TR")
     rrow = [[tr(), next((p for p in sorted(PARTS, key=len, reverse=True) if p in f.stem), "assembly"), f.relative_to(ROOT).as_posix()] for f in pngs]
+    trp = sorted((ROOT / "output" / "step8" / "renders").glob("top_ring_*.png"))
+    rrow += [[tr(), next((p for p in ("top_ring_tower", "top_ring_bridge") if f.stem.startswith(p)), "assembly"), f.relative_to(ROOT).as_posix()] for f in trp]
     txt = ("# Renders, top end (Step 12.6.7)\n\nImages in output/topend/renders/ (12.6.4 builds) and output/topend/renders/12.6.6a/ (12.6.6a rebuilds and "
-           "the joined model). Renders of retired and superseded parts are in output/topend/renders/superseded/ and are not listed. Top tie ring renders: "
-           "output/step8/renders/top_ring_*.png.\n")
+           "the joined model), then the top tie ring renders in output/step8/renders/top_ring_*.png (pieces and the ring on the towers). Renders of retired "
+           "and superseded parts are in output/topend/renders/superseded/ and are not listed.\n")
     txt += ("\n## Renders\n\n" + G.table(["Id", "Cache part", "File"], rrow)) if rrow else "\nNo images in output/topend/renders/ at generation.\n"
     T["renders.md"] = txt
     return T, pt, rows

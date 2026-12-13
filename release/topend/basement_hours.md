@@ -26,7 +26,7 @@ Every top-end operation with minutes. Rates are Sean's (release/basement_hours.m
 | TO-07 | te_planet_pin_in | drill | tap drill 3.3, 10 deep | 5 | 2 | 10 | parts |
 | TO-08 | te_planet_pin_in | tap | hand tap M4 x 10 | 5 | 3 | 15 | parts |
 | TO-09 | te_stub_shaft | drill | D3 cross hole through the pinion hub at assembly | 6 | 2 | 12 | parts |
-| TO-10 | outer_barrel | drill | C1 hole: D4.2 pilot through the DRILL GUIDE template, opened to D6.4 | 12 | 4 | 48 | parts |
+| TO-10 | outer_barrel | drill | C1 hole: D4.2 pilot through Quinn's drill guide (print of the repo-root file `DRILL GUIDE.step`): bore D153.0 slid over the outer barrel, stop face on the tube end, 12 x D4.2 guide holes at 30 deg on the row 69.93 below the tube end, opened to D6.4 | 12 | 4 | 48 | parts |
 | TO-11 | inner_barrel | drill | C2 hole D6.6, radial | 6 | 2 | 12 | parts |
 | TO-12 | print_list.md | print | print set-up and removal, one job per printed instance (top end and top tie ring) | 32 | 20 | 640 | parts |
 | TO-13 | te_backcap outer_barrel te_fast | assembly | step 1 | 1 | 20 | 20 | assembly |
