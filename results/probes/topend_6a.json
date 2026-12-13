@@ -1,6 +1,6 @@
 {
  "sentinel": "TOPEND_6A_OK",
- "run_started_epoch": 1797092689.7323425,
+ "run_started_epoch": 1797105197.8901982,
  "spec": "C:\\Users\\Quinn Morley\\OneDrive\\PROJECTS\\CC\\cutjig\\tests\\probes\\topend_6a_spec.json",
  "parts": {
   "te_backcap": {
@@ -4357,8 +4357,8 @@
    "b": "te_backcap",
    "kind": "contact",
    "common": 0.0,
-   "least": null,
-   "error": "guard timeout te_psru_housing|te_backcap",
+   "least": 0.0,
+   "error": null,
    "min_gap": 0.0
   },
   {
@@ -4367,8 +4367,8 @@
    "kind": "clear",
    "min_gap": 1.0,
    "common": 0.0,
-   "least": null,
-   "error": "guard timeout te_psru_housing|te_spider_out"
+   "least": 2.0,
+   "error": null
   },
   {
    "a": "te_psru_housing",
@@ -4376,8 +4376,8 @@
    "kind": "clear",
    "min_gap": 1.0,
    "common": 0.0,
-   "least": null,
-   "error": "guard timeout te_psru_housing|te_carrier_out_top"
+   "least": 2.0,
+   "error": null
   },
   {
    "a": "te_psru_housing",
@@ -4385,8 +4385,8 @@
    "kind": "clear",
    "min_gap": 0.5,
    "common": 0.0,
-   "least": null,
-   "error": "guard timeout te_psru_housing|te_spider_in"
+   "least": 1.5,
+   "error": null
   },
   {
    "a": "te_psru_housing",
@@ -4402,8 +4402,8 @@
    "b": "te_drill_flange",
    "kind": "contact",
    "common": 0.0,
-   "least": null,
-   "error": "guard timeout te_backcap|te_drill_flange",
+   "least": 0.0,
+   "error": null,
    "min_gap": 0.0
   },
   {
@@ -4448,8 +4448,8 @@
    "b": "te_sun_shaft",
    "kind": "contact",
    "common": 0.0,
-   "least": null,
-   "error": "guard timeout te_spider_out|te_sun_shaft",
+   "least": 0.0,
+   "error": null,
    "min_gap": 0.0
   },
   {
