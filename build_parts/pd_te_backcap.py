@@ -57,8 +57,16 @@ def main():
     fz0 = FLOOR_Z[0]
     feats0 = ["backcap body"]
     pb = pd.PartBuild(PART, {PART: feats0})
-    if pb.path.is_file() and not pd.REBUILD:
-        raise RuntimeError(f"{pb.path} exists; STEP8_PD_REBUILD=1 to replace")
+    if pb.path.is_file():      # LLM-PLM 5.2.1 / F-14: preflight the saved FCStd before any document is made
+        try:
+            rep = common.preflight_check(pb.path, **C.saved_expect(PART))
+        except common.PreflightDivergence:
+            if not pd.REBUILD:
+                raise
+        else:
+            if not pd.REBUILD:
+                print(f"PREFLIGHT {PART}: {C.preflight_line(rep)}; nothing to build (STEP8_PD_REBUILD=1 to replace)", flush=True)
+                return
     pb.doc = App.newDocument(PART)
     b = pb.body(PART)
     bd = C.Build(pb, b)

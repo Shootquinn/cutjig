@@ -7,7 +7,8 @@ through the backcap floor access ports D11 at the same azimuths and height; the 
 Clipped check: inside r 83 above z_F -113.7 (seat bore, pin holes, screw holes, posts, original pockets) the Body equals the pre-edit Body.
 Style pass (Designer Wave 2 SO-1, SO-2; second additive pass): r 3 fillet at each post root on the disc top (z_F -102.3), r 1 break on each post top OD
 edge (z_F -71.1); support instruction covers the whole disc underside, inside the spigot too.
-Run: freecadcmd build_parts/pd_te_spider_out_6a.py from the repo root. Sentinels TE6A_STAGE, STEP8_PD_OK (additive 12.6.6a), TE6A_RECORD_OK."""
+Run: freecadcmd build_parts/pd_te_spider_out_6a.py from the repo root. main() preflights the saved production FCStd (LLM-PLM 5.2.1, F-14) before it
+opens and edits it; with no saved FCStd it runs the parent builder's full build (pd_te_spider_out.py) in a new document first. Sentinels TE6A_STAGE, STEP8_PD_OK (additive 12.6.6a), TE6A_RECORD_OK."""
 import math
 import os
 import sys
@@ -17,7 +18,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import te_6a_common as C  # noqa: E402
 
-B, pd = C.B, C.pd
+B, pd, common = C.B, C.pd, C.common
 PART = "te_spider_out"
 FEATS_6A = ["rim", "spigot", "spigot gusset", "spigot gusset pattern", "nut pocket recut", "spigot screw threads"]
 
@@ -138,5 +139,25 @@ def apply_6a():
         "print_orientation": PRINT_ORIENT})
 
 
+def new_doc(pb):
+    import FreeCAD as App
+    pb.doc = App.newDocument(pb.part)
+    return pb.doc
+
+
+def main():
+    """Preflight the saved production FCStd (features, volume, optimal bbox from its record; stored params slice and reference), then the passes.
+    No saved FCStd: the parent builder's full build (full_part, new document, build_full), then the passes."""
+    path = pd.PART_DIR / f"{PART}.FCStd"
+    if path.is_file():
+        print(f"PREFLIGHT {PART}: {C.preflight_line(common.preflight_check(path, **C.saved_expect(PART)))}", flush=True)
+    else:
+        P = C.load_parent("pd_te_spider_out")
+        pb, d = P.full_part()
+        new_doc(pb)
+        P.build_full(pb, d)
+    return apply()
+
+
 if __name__ in ("pd_te_spider_out_6a", "__main__"):
-    pd.run(apply)
+    pd.run(main)

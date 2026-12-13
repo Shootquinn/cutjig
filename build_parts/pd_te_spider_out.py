@@ -131,13 +131,22 @@ def main():
             return lead_tools(d)
         L.additive(PART, [PART], FEATS, add, {"pin_hole_lead_in": lead_record(d)})
         return
-    p = L.params()
-    d = dims(p)
-    refs = {PART: reference(d)}
-    feats = {PART: FEATS}
-    pb = pd.PartBuild(PART, feats)
-    pb.refs = refs
+    pb, d = full_part()
     new_doc(pb)
+    build_full(pb, d)
+
+
+def full_part():
+    """PartBuild with the reference for a full build from params (no document yet: F-14)."""
+    d = dims(L.params())
+    pb = pd.PartBuild(PART, {PART: FEATS})
+    pb.refs = {PART: reference(d)}
+    return pb, d
+
+
+def build_full(pb, d):
+    """Full build into pb.doc (made by the caller after its preflight), save, record."""
+    refs = pb.refs
     post_d, post_r, post_th, z0, z1 = d["post"]
     pin_d, pin_r, pin_th, depth = d["pin"]
     sc_d, top, bot, tip = d["screw"]

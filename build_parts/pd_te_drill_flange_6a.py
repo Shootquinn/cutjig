@@ -5,8 +5,8 @@ Features added on the tip: bolt hole fill, lid plug, skirt extension, flange joi
 Style pass (Designer Wave 2 DF-1, a second additive pass on the same Body): lid plug pocket (24 cells r 32 to 103 from the plug underside z_F -12 up to
 z_F +9, 3.0 race-face skin; 12 radial ribs 3.0 on theta 15 + 30n, ring rib r 65 to 68; r 5 cell corners in the sketch), pocket floor fillet r 3, pocket
 mouth break r 1, skirt scallops (skirt cut up to z_F -8 between 22-wide pads on the 12 joint screws; U profile, r 8 inner corners, r 5 pad corners).
-Called from build_parts/pd_te_drill_flange.py main() (after a full build, or on the saved production FCStd); runs alone too:
-    freecadcmd build_parts/pd_te_drill_flange_6a.py
+Run: freecadcmd build_parts/pd_te_drill_flange_6a.py from the repo root. main() preflights the saved production FCStd (LLM-PLM 5.2.1, F-14) before
+it opens and edits it; with no saved FCStd it runs the parent builder's full build (pd_te_drill_flange.py) in a new document first.
 Sentinels TE6A_STAGE, STEP8_PD_OK (additive 12.6.6a), TE6A_RECORD_OK."""
 import math
 import os
@@ -17,7 +17,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import te_6a_common as C  # noqa: E402
 
-B, pd = C.B, C.pd
+B, pd, common = C.B, C.pd, C.common
 PART = "te_drill_flange"
 FEATS_6A = ["bolt hole fill", "lid plug", "skirt extension", "flange joint holes"]
 
@@ -162,5 +162,25 @@ def apply_6a(keep):
         "volume_pre_mm3": round(pre.Volume, 3), "volume_post_mm3": round(post.Volume, 3)})
 
 
+def new_doc(ctx):
+    import FreeCAD as App
+    ctx["pb"].doc = App.newDocument(ctx["pb"].part)
+    return ctx["pb"].doc
+
+
+def main():
+    """Preflight the saved production FCStd (features, volume, optimal bbox from its record; stored params slice and reference), then the passes.
+    No saved FCStd: the parent builder's full build (prepare_gear, new document, make_gear), then the passes."""
+    path = pd.PART_DIR / f"{PART}.FCStd"
+    if path.is_file():
+        print(f"PREFLIGHT {PART}: {C.preflight_line(common.preflight_check(path, **C.saved_expect(PART)))}", flush=True)
+    else:
+        P = C.load_parent("pd_te_drill_flange")
+        ctx = P.prepare_gear("drill")
+        new_doc(ctx)
+        P.make_gear(ctx)
+    return apply()
+
+
 if __name__ in ("pd_te_drill_flange_6a", "__main__"):
-    pd.run(apply)
+    pd.run(main)

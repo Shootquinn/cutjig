@@ -326,6 +326,32 @@ def write_log(part):
     out.write_text(json.dumps(LOG, indent=1), encoding="utf-8")
 
 
+# ------------------------------------------------------------------ 12.6.8 TE-B11: preflight of a saved production FCStd (LLM-PLM 5.2.1)
+def saved_expect(part):
+    """preflight_check expectations from parts_cache/topend/<part>.json, written from the saved FCStd at build: exact feature labels, volume
+    (relative 1e-5), optimalBoundingBox extents (record rounded to 1e-3 at both ends, so tol_bbox 2e-3). No reference shape: no xor (R-6A-1 on
+    gear parts); the Body's stored RefVolume / RefCog / RefMin and ParamsSlice carry the edited / params-changed check."""
+    rec = json.loads((pathlib.Path(pd.PART_DIR) / f"{part}.json").read_text(encoding="utf-8"))
+    bb = rec["bbox"]
+    return dict(expected_features=list(rec["features"]), expected_volume=float(rec["volume_mm3"]),
+                expected_bbox=(bb[3] - bb[0], bb[4] - bb[1], bb[5] - bb[2]), tol_bbox=2e-3, params_lookup=pd.params_now)
+
+
+def preflight_line(rep):
+    """One line from a preflight_check report (status match: it raised otherwise)."""
+    return (f"{rep['status']} body {rep['body']} features {len(rep['features'])} volume {rep['volume']:.3f} bbox {[round(v, 4) for v in rep['bbox']]} "
+            f"params_sha {str(rep['params_sha'])[:12]} params_changed {rep.get('params_changed')} fcstd_edited {rep.get('fcstd_edited')}")
+
+
+def load_parent(name):
+    """Import build_parts/<name>.py under another module name, so its __main__ guard does not run its main()."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(f"{name}_lib", os.path.join(HERE, f"{name}.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 # ------------------------------------------------------------------ 12.6.6a additive pass on an existing production FCStd (clipped check)
 def has_feats(part, iid, feats):
     """True when the Body iid of parts_cache/topend/<part>.FCStd already ends with the feature labels feats."""

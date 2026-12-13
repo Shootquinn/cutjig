@@ -69,11 +69,19 @@ def main():
            (BAND_R, RING_OUT_Z[0]), (BAND_R, z0 + cb), (BAND_R + cb, z0)]
     rad = [0] * len(pts)
     rad[2] = rt
+    pb = pd.PartBuild(PART, {PART: ["housing blank"]})
+    if pb.path.is_file():      # LLM-PLM 5.2.1 / F-14: preflight the saved FCStd before any document is made
+        try:
+            rep = common.preflight_check(pb.path, **C.saved_expect(PART))
+        except common.PreflightDivergence:
+            if not pd.REBUILD:
+                raise
+        else:
+            if not pd.REBUILD:
+                print(f"PREFLIGHT {PART}: {C.preflight_line(rep)}; nothing to build (STEP8_PD_REBUILD=1 to replace)", flush=True)
+                return
     cut_out, teeth_out = cutter("te_ring_out")
     cut_in, teeth_in = cutter("te_ring_in")
-    pb = pd.PartBuild(PART, {PART: ["housing blank"]})
-    if pb.path.is_file() and not pd.REBUILD:
-        raise RuntimeError(f"{pb.path} exists; STEP8_PD_REBUILD=1 to replace")
     pb.doc = App.newDocument(PART)
     b = pb.body(PART)
     bd = C.Build(pb, b)
