@@ -286,6 +286,11 @@ def leaf_diff(old, new):
 
 
 ALLOWED_P4 = {"ring.support_box_holes", "ring.support_box_hole_d"}
+# per-commit allowances: sha prefix -> (keys, reason); the keys are allowed in that commit only
+ALLOWED_P4_COMMIT = {
+    "7911a98": ({"core.diameters", "drill.tube_od", "drill.tube_id"},
+                "source text only, work order folded into Scope (human 2026-12-11)"),
+}
 
 
 def te_p4(commits):
@@ -294,7 +299,8 @@ def te_p4(commits):
     for sha, subj, old, new in commits:
         if not subj.startswith("quinn:"):
             continue
-        bad = sorted(leaf_diff(old, new) - ALLOWED_P4)
+        extra = next((k for p, (k, _) in ALLOWED_P4_COMMIT.items() if sha.startswith(p)), set())
+        bad = sorted(leaf_diff(old, new) - ALLOWED_P4 - extra)
         errs += [f"TE-P4 {sha[:7]} ({subj[:50]}) changes {k} outside te_" for k in bad]
     return errs
 

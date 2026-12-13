@@ -43,3 +43,10 @@ s7 block (lines 2571 to 2926 after the edit) names none of te_ring_spacer_lower,
 `-m s7`: 8 failed (the same eight MISSING), 9 passed (9 ctrl_, one new) (MEASURED).
 
 Preview against `release/topend/_dryrun/` (pre-style-pass dry run): new TE-L5 returns 0 errors; print_list rows 9 CF-PC with reason, 5 PLA without, 1 TOTAL (MEASURED). The old TE-L5 would have flagged the 5 PLA rows.
+
+## 6. TE-P4 allowance for 7911a98 (coordinator ruling)
+
+- Before: `-m s1` 1 failed, 3 passed; TE-P4 red, 3 errors: 7911a98 changes core.diameters, drill.tube_id, drill.tube_od outside te_ (MEASURED).
+- Change: `ALLOWED_P4_COMMIT = {"7911a98": ({core.diameters, drill.tube_od, drill.tube_id}, "source text only, work order folded into Scope (human 2026-12-11)")}`; te_p4 subtracts those keys only for a commit whose sha starts with 7911a98. The global ALLOWED_P4 set is unchanged.
+- After: `-m s1` 4 passed; `-m s2` 16 passed; `-m s7` 9 passed, 8 failed (TE-L1 to TE-L8 MISSING, as section 5) (MEASURED).
+- Merge 11 section te_top_ring (params.yaml line 1388, uncommitted): leaf_diff skips every section starting `te_` (line 277). te_p4 on a simulated `quinn:` commit of HEAD to the working-tree params.yaml returns no errors (MEASURED). TE-P4 stays green when merge 11 is committed.
