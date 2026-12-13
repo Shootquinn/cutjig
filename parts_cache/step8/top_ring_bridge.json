@@ -31,9 +31,9 @@
  "features": [
   "plate 12 at z_S 1914.55 to 1926.55 (stacked on the tower-piece ends): ring band r 293 to 350 over lobe azimuth +-33.56, bulge round the motor keep-out",
   "keep-out: te_motor_envelope n23 plan |u| 28.6, radial to 347.83, plus g_min 10; bulge band 45 wide outboard of it; plan rounds r 25 concave, r 4 convex",
-  "outer skirt 6 x 30 under the outer outline to lobe azimuth +-25.84 (stops 0.6 short of the tower-piece end face); 7 triangular gussets 5 thick",
+  "outer skirt 6 x 30 under the outer outline to lobe azimuth +-25.84 (stops 0.6 short of the tower-piece end face); 7 triangular gussets 5 thick (2 and 4 square to the skirt's concave rounds, from the round centre, TR-6)",
   "lap tabs at lobe azimuth +-30 rest on the tower-piece ends: 2 x D6.6 at r 303 / 330 per end (M6 x 30 into the tower-piece captive nuts)",
-  "fillets: r 5 plate / skirt junctions in one feature before the gussets (FilletJoinA), r 5 per gusset (FilletJoinB, gusset nose 10), 0.6 x 45 bed-face outline chamfer, r 1 breaks per face loop on the free edges; lap-hole mouths sharp",
+  "fillets: r 5 plate / skirt junctions in one feature before the gussets (FilletJoinA), r 1 on the free plate underside outline (PlateBreak), r 5 per gusset (FilletJoinB, gusset nose 10), 0.6 x 45 bed-face outline chamfer, r 1 breaks per face loop on the free edges (0.8 x 45 chamfer where r 1 is refused); lap-hole mouths sharp",
   "print: PLA, plate top face on the bed, skirt up; spin and extents per instance in print_placement"
  ],
  "build_info": {
@@ -51,13 +51,15 @@
      344.0
     ],
     [
+     "round",
      [
-      0.0,
-      0.0
+      359.174,
+      -107.792
      ],
-     -12.0,
-     327.02,
-     367.02
+     130.724,
+     71.0,
+     31.0,
+     "wall normal dev 0.000 deg"
     ],
     [
      [
@@ -65,17 +67,19 @@
       0.0
      ],
      0.0,
-     363.83,
+     365.83,
      396.83
     ],
     [
+     "round",
      [
-      0.0,
-      0.0
+      359.174,
+      107.792
      ],
-     12.0,
-     327.02,
-     367.02
+     -130.724,
+     71.0,
+     31.0,
+     "wall normal dev 0.000 deg"
     ],
     [
      [
@@ -92,7 +96,7 @@
       -28.6
      ],
      -45.0,
-     16.0,
+     18.0,
      49.0
     ],
     [
@@ -101,7 +105,7 @@
       28.6
      ],
      45.0,
-     16.0,
+     18.0,
      49.0
     ]
    ],
@@ -126,35 +130,22 @@
    "fillets": {
     "joinA_edges": 9,
     "joinA_log": [],
-    "joinB_edges": 35,
-    "joinB_log": [
-     "gusset2: 7 edges left sharp",
-     "gusset4: 7 edges left sharp"
-    ],
+    "platebreak_edges": 17,
+    "platebreak_log": [],
+    "gbreak_edges": 21,
+    "gbreak_log": [],
+    "joinB_edges": 49,
+    "joinB_log": [],
     "chamfer_edges": 22,
     "chamfer_log": [],
-    "break_edges": 36,
+    "break_edges": 45,
     "break_log": [
-     "loop1: 17 edges left sharp",
-     "loop8: 3 edges left sharp",
-     "loop9: 3 edges left sharp",
-     "loop11: 3 edges left sharp",
-     "loop12: 3 edges left sharp",
-     "loop14: 3 edges left sharp",
-     "loop15: 2 edges left sharp",
-     "loop16: 2 edges left sharp",
-     "loop18: 2 edges left sharp",
-     "loop22: 2 edges left sharp",
-     "loop23: 2 edges left sharp",
-     "loop25: 2 edges left sharp",
-     "loop26: 1 edges left sharp",
-     "loop27: 1 edges left sharp",
-     "loop28: 1 edges left sharp"
+     "loop1: r 1 refused, chamfer 0.8 x 45 on 16 edges"
     ],
     "sharp": {
-     "concave_sharp": 51,
-     "convex_sharp": 39,
-     "convex_skipped_by_rule": 21
+     "concave_sharp": 35,
+     "convex_sharp": 0,
+     "convex_skipped_by_rule": 42
     }
    }
   },
@@ -172,13 +163,15 @@
      344.0
     ],
     [
+     "round",
      [
-      0.0,
-      0.0
+      359.174,
+      -107.792
      ],
-     -12.0,
-     327.02,
-     367.02
+     130.724,
+     71.0,
+     31.0,
+     "wall normal dev 0.000 deg"
     ],
     [
      [
@@ -186,17 +179,19 @@
       0.0
      ],
      0.0,
-     363.83,
+     365.83,
      396.83
     ],
     [
+     "round",
      [
-      0.0,
-      0.0
+      359.174,
+      107.792
      ],
-     12.0,
-     327.02,
-     367.02
+     -130.724,
+     71.0,
+     31.0,
+     "wall normal dev 0.000 deg"
     ],
     [
      [
@@ -213,7 +208,7 @@
       -28.6
      ],
      -45.0,
-     16.0,
+     18.0,
      49.0
     ],
     [
@@ -222,7 +217,7 @@
       28.6
      ],
      45.0,
-     16.0,
+     18.0,
      49.0
     ]
    ],
@@ -247,35 +242,22 @@
    "fillets": {
     "joinA_edges": 9,
     "joinA_log": [],
-    "joinB_edges": 35,
-    "joinB_log": [
-     "gusset2: 7 edges left sharp",
-     "gusset4: 7 edges left sharp"
-    ],
+    "platebreak_edges": 17,
+    "platebreak_log": [],
+    "gbreak_edges": 21,
+    "gbreak_log": [],
+    "joinB_edges": 49,
+    "joinB_log": [],
     "chamfer_edges": 22,
     "chamfer_log": [],
-    "break_edges": 36,
+    "break_edges": 45,
     "break_log": [
-     "loop1: 17 edges left sharp",
-     "loop8: 3 edges left sharp",
-     "loop9: 3 edges left sharp",
-     "loop11: 3 edges left sharp",
-     "loop12: 3 edges left sharp",
-     "loop14: 3 edges left sharp",
-     "loop15: 2 edges left sharp",
-     "loop16: 2 edges left sharp",
-     "loop18: 2 edges left sharp",
-     "loop22: 2 edges left sharp",
-     "loop23: 2 edges left sharp",
-     "loop25: 2 edges left sharp",
-     "loop26: 1 edges left sharp",
-     "loop27: 1 edges left sharp",
-     "loop28: 1 edges left sharp"
+     "loop1: r 1 refused, chamfer 0.8 x 45 on 16 edges"
     ],
     "sharp": {
-     "concave_sharp": 51,
-     "convex_sharp": 39,
-     "convex_skipped_by_rule": 21
+     "concave_sharp": 35,
+     "convex_sharp": 0,
+     "convex_skipped_by_rule": 42
     }
    }
   },
@@ -293,13 +275,15 @@
      344.0
     ],
     [
+     "round",
      [
-      0.0,
-      0.0
+      359.174,
+      -107.792
      ],
-     -12.0,
-     327.02,
-     367.02
+     130.724,
+     71.0,
+     31.0,
+     "wall normal dev 0.000 deg"
     ],
     [
      [
@@ -307,17 +291,19 @@
       0.0
      ],
      0.0,
-     363.83,
+     365.83,
      396.83
     ],
     [
+     "round",
      [
-      0.0,
-      0.0
+      359.174,
+      107.792
      ],
-     12.0,
-     327.02,
-     367.02
+     -130.724,
+     71.0,
+     31.0,
+     "wall normal dev 0.000 deg"
     ],
     [
      [
@@ -334,7 +320,7 @@
       -28.6
      ],
      -45.0,
-     16.0,
+     18.0,
      49.0
     ],
     [
@@ -343,7 +329,7 @@
       28.6
      ],
      45.0,
-     16.0,
+     18.0,
      49.0
     ]
    ],
@@ -368,35 +354,22 @@
    "fillets": {
     "joinA_edges": 9,
     "joinA_log": [],
-    "joinB_edges": 35,
-    "joinB_log": [
-     "gusset2: 7 edges left sharp",
-     "gusset4: 7 edges left sharp"
-    ],
+    "platebreak_edges": 17,
+    "platebreak_log": [],
+    "gbreak_edges": 21,
+    "gbreak_log": [],
+    "joinB_edges": 49,
+    "joinB_log": [],
     "chamfer_edges": 22,
     "chamfer_log": [],
-    "break_edges": 36,
+    "break_edges": 45,
     "break_log": [
-     "loop1: 17 edges left sharp",
-     "loop8: 3 edges left sharp",
-     "loop9: 3 edges left sharp",
-     "loop11: 3 edges left sharp",
-     "loop12: 3 edges left sharp",
-     "loop14: 3 edges left sharp",
-     "loop15: 2 edges left sharp",
-     "loop16: 2 edges left sharp",
-     "loop18: 2 edges left sharp",
-     "loop22: 2 edges left sharp",
-     "loop23: 2 edges left sharp",
-     "loop25: 2 edges left sharp",
-     "loop26: 1 edges left sharp",
-     "loop27: 1 edges left sharp",
-     "loop28: 1 edges left sharp"
+     "loop1: r 1 refused, chamfer 0.8 x 45 on 16 edges"
     ],
     "sharp": {
-     "concave_sharp": 51,
-     "convex_sharp": 39,
-     "convex_skipped_by_rule": 21
+     "concave_sharp": 35,
+     "convex_sharp": 0,
+     "convex_skipped_by_rule": 42
     }
    }
   }
@@ -408,7 +381,7 @@
    "id": "top_ring_bridge_90",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 391400.308,
+   "volume_mm3": 392037.815,
    "bbox": [
     -191.948,
     245.669,
@@ -422,7 +395,7 @@
    "id": "top_ring_bridge_210",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 391400.308,
+   "volume_mm3": 392037.815,
    "bbox": [
     -370.53,
     -312.019,
@@ -436,7 +409,7 @@
    "id": "top_ring_bridge_330",
    "valid": true,
    "solids": 1,
-   "volume_mm3": 391400.308,
+   "volume_mm3": 392037.815,
    "bbox": [
     131.792,
     -312.019,

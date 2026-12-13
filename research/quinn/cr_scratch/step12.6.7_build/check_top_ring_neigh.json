@@ -1,0 +1,198 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "ring": "top_ring_tower_a",
+   "other": "tower_a",
+   "rule": "contact",
+   "least": 0.0,
+   "common_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_a",
+   "other": "head_tower_a_2",
+   "rule": "nut",
+   "least": 1.2,
+   "common_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_a",
+   "other": "head_tower_a_3",
+   "rule": "nut",
+   "least": 1.2,
+   "common_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_a",
+   "other": "top_guide_a",
+   "rule": "gap",
+   "least": 10.403,
+   "common_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_a",
+   "other": "rail_lift_a",
+   "rule": "gap",
+   "least": 16.483,
+   "common_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_a",
+   "other": "rail_stab_a",
+   "rule": "gap",
+   "least": 16.483,
+   "common_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_a",
+   "other": "top_ring_bridge_90",
+   "rule": "lap",
+   "least": 0.0,
+   "common_mm3": 0.1202,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_a",
+   "other": "top_ring_bridge_210",
+   "rule": "lap",
+   "least": 0.0,
+   "common_mm3": 0.1202,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_b",
+   "other": "tower_b",
+   "rule": "contact",
+   "least": 0.0,
+   "common_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_b",
+   "other": "head_tower_b_2",
+   "rule": "nut",
+   "least": 1.2,
+   "common_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_b",
+   "other": "head_tower_b_3",
+   "rule": "nut",
+   "least": 1.2,
+   "common_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_b",
+   "other": "top_guide_b",
+   "rule": "gap",
+   "least": 10.403,
+   "common_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_b",
+   "other": "rail_lift_b",
+   "rule": "gap",
+   "least": 16.483,
+   "common_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_b",
+   "other": "rail_stab_b",
+   "rule": "gap",
+   "least": 16.483,
+   "common_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_b",
+   "other": "top_ring_bridge_90",
+   "rule": "lap",
+   "least": 0.0,
+   "common_mm3": 0.1202,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_b",
+   "other": "top_ring_bridge_330",
+   "rule": "lap",
+   "least": 0.0,
+   "common_mm3": 0.1202,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_c",
+   "other": "tower_c",
+   "rule": "contact",
+   "least": 0.0,
+   "common_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_c",
+   "other": "head_tower_c_2",
+   "rule": "nut",
+   "least": 1.2,
+   "common_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_c",
+   "other": "head_tower_c_3",
+   "rule": "nut",
+   "least": 1.2,
+   "common_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_c",
+   "other": "top_guide_c",
+   "rule": "gap",
+   "least": 10.403,
+   "common_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_c",
+   "other": "rail_lift_c",
+   "rule": "gap",
+   "least": 16.483,
+   "common_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_c",
+   "other": "rail_stab_c",
+   "rule": "gap",
+   "least": 16.483,
+   "common_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_c",
+   "other": "top_ring_bridge_210",
+   "rule": "lap",
+   "least": 0.0,
+   "common_mm3": 0.1202,
+   "ok": true
+  },
+  {
+   "ring": "top_ring_tower_c",
+   "other": "top_ring_bridge_330",
+   "rule": "lap",
+   "least": 0.0,
+   "common_mm3": 0.1202,
+   "ok": true
+  }
+ ],
+ "elapsed_s": 58.2
+}

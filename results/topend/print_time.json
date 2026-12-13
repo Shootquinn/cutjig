@@ -104,24 +104,24 @@
   },
   "top_ring_bridge": {
    "qty": 3,
-   "hours_each": 6.18,
-   "hours": 18.54,
+   "hours_each": 6.19,
+   "hours": 18.57,
    "material": "PLA",
    "basis": "ratio",
    "group": "top_ring"
   },
   "top_ring_tower": {
    "qty": 3,
-   "hours_each": 7.0,
-   "hours": 21.0,
+   "hours_each": 7.05,
+   "hours": 21.15,
    "material": "PLA",
    "basis": "ratio",
    "group": "top_ring"
   }
  },
  "topend_h": 118.1,
- "top_ring_h": 39.54,
- "total_h": 157.64,
+ "top_ring_h": 39.72,
+ "total_h": 157.82,
  "sean_total_h": 298.3,
- "combined_h": 455.94
+ "combined_h": 456.12
 }

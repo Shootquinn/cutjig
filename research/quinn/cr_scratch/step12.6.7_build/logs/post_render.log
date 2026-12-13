@@ -1,0 +1,20 @@
+<ElementMap> tests/probes/render_top_ring_gui.FCMacro(65): No hasherRef
+<ElementMap> tests/probes/render_top_ring_gui.FCMacro(65): No hasherRef
+<ElementMap> tests/probes/render_top_ring_gui.FCMacro(65): No hasherRef
+<ElementMap> tests/probes/render_top_ring_gui.FCMacro(65): No hasherRef
+<ElementMap> tests/probes/render_top_ring_gui.FCMacro(65): No hasherRef
+<ElementMap> tests/probes/render_top_ring_gui.FCMacro(65): No hasherRef
+<ElementMap> tests/probes/render_top_ring_gui.FCMacro(65): No hasherRef
+<ElementMap> tests/probes/render_top_ring_gui.FCMacro(65): No hasherRef
+<ElementMap> tests/probes/render_top_ring_gui.FCMacro(65): No hasherRef
+FreeCAD 1.1.4, Libs: 1.1.4R20260928 (Git shallow)
+(C) 2001-2026 FreeCAD contributors
+FreeCAD is free and open-source software licensed under the terms of LGPL2+ license.
+
+TOP_RING_GUI_RENDER top_ring_tower_a
+TOP_RING_GUI_RENDER top_ring_tower_b
+TOP_RING_GUI_RENDER top_ring_tower_c
+TOP_RING_GUI_RENDER top_ring_bridge_90
+TOP_RING_GUI_RENDER top_ring_bridge_210
+TOP_RING_GUI_RENDER top_ring_bridge_330
+TOP_RING_GUI_RENDER_OK 6 segments + assembly

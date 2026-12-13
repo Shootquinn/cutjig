@@ -1,0 +1,6 @@
+TOP_RING_SHARP_OK {'tower': (103, 122), 'bridge': (35, 94)}
+TOP_RING_MOTORS_OK 18 pairs 10.0
+TOP_RING_NEIGH_FAIL 24 pairs 60.0 s
+TOP_RING_CHECK_STEP_OK 6 ring segments 6 towers and guides
+TOP_RING_GUI_RENDER_OK 6 segments + assembly
+POST_DONE

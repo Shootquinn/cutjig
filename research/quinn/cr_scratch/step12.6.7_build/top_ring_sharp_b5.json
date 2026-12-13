@@ -1,0 +1,5174 @@
+{
+"tower": {
+"zt": 1902.55,
+"volume": 447224.2,
+"rows": [
+{
+"kind": "convex",
+"mid": [
+346.8,
+-35.1,
+-40.0
+],
+"len": 0.66,
+"faces": [
+"BSplineSurface",
+"Plane"
+],
+"narrow": true,
+"angle": 15.6
+},
+{
+"kind": "convex",
+"mid": [
+295.8,
+-33.4,
+-40.0
+],
+"len": 4.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+295.8,
+33.4,
+-40.0
+],
+"len": 4.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+347.2,
+-36.4,
+-39.31
+],
+"len": 1.26,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 43.8
+},
+{
+"kind": "convex",
+"mid": [
+295.8,
+-36.4,
+-39.23
+],
+"len": 0.47,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": true,
+"angle": 46.5
+},
+{
+"kind": "convex",
+"mid": [
+346.5,
+-35.7,
+-39.95
+],
+"len": 0.64,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 23.4
+},
+{
+"kind": "convex",
+"mid": [
+295.8,
+-36.0,
+-39.82
+],
+"len": 0.93,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 40.1
+},
+{
+"kind": "convex",
+"mid": [
+295.8,
+-35.5,
+-39.99
+],
+"len": 0.2,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+347.4,
+-34.8,
+-39.95
+],
+"len": 0.64,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 23.4
+},
+{
+"kind": "convex",
+"mid": [
+295.0,
+-33.4,
+-39.2
+],
+"len": 4.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+348.1,
+-35.5,
+-39.31
+],
+"len": 1.26,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 43.8
+},
+{
+"kind": "convex",
+"mid": [
+295.8,
+-31.3,
+-39.99
+],
+"len": 0.2,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "concave",
+"mid": [
+341.7,
+-30.7,
+-39.71
+],
+"len": 1.91,
+"faces": [
+"Cylinder",
+"Cylinder"
+],
+"narrow": true,
+"angle": 60.0
+},
+{
+"kind": "convex",
+"mid": [
+295.8,
+-30.8,
+-39.82
+],
+"len": 0.93,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 40.1
+},
+{
+"kind": "convex",
+"mid": [
+295.8,
+-30.4,
+-39.23
+],
+"len": 0.47,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": true,
+"angle": 46.5
+},
+{
+"kind": "convex",
+"mid": [
+295.7,
+36.3,
+-39.38
+],
+"len": 0.85,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": true,
+"angle": 49.2
+},
+{
+"kind": "convex",
+"mid": [
+295.7,
+35.8,
+-39.92
+],
+"len": 0.85,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": true,
+"angle": 49.2
+},
+{
+"kind": "concave",
+"mid": [
+341.7,
+30.7,
+-39.71
+],
+"len": 1.91,
+"faces": [
+"Cylinder",
+"Cylinder"
+],
+"narrow": true,
+"angle": 60.0
+},
+{
+"kind": "convex",
+"mid": [
+295.3,
+35.9,
+-39.45
+],
+"len": 0.88,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 60.0
+},
+{
+"kind": "convex",
+"mid": [
+295.0,
+33.5,
+-39.2
+],
+"len": 4.2,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+295.8,
+31.3,
+-39.99
+],
+"len": 0.2,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+295.8,
+30.8,
+-39.82
+],
+"len": 0.93,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 40.1
+},
+{
+"kind": "convex",
+"mid": [
+295.8,
+30.4,
+-39.23
+],
+"len": 0.47,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": true,
+"angle": 46.5
+},
+{
+"kind": "convex",
+"mid": [
+347.3,
+-36.4,
+-34.5
+],
+"len": 9.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+295.8,
+-36.4,
+-22.0
+],
+"len": 34.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "concave",
+"mid": [
+343.5,
+-36.4,
+-30.0
+],
+"len": 7.52,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+338.0,
+-36.4,
+-29.65
+],
+"len": 3.49,
+"faces": [
+"BSplineSurface",
+"Plane"
+],
+"narrow": true,
+"angle": 43.5
+},
+{
+"kind": "concave",
+"mid": [
+313.6,
+-36.4,
+-36.37
+],
+"len": 2.23,
+"faces": [
+"BSplineSurface",
+"Plane"
+],
+"narrow": true,
+"angle": 27.5
+},
+{
+"kind": "concave",
+"mid": [
+316.1,
+-36.4,
+-36.51
+],
+"len": 2.84,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 53.3
+},
+{
+"kind": "concave",
+"mid": [
+320.0,
+-36.4,
+-36.51
+],
+"len": 5.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 53.3
+},
+{
+"kind": "concave",
+"mid": [
+326.4,
+-36.4,
+-36.37
+],
+"len": 2.23,
+"faces": [
+"BSplineSurface",
+"Plane"
+],
+"narrow": true,
+"angle": 27.5
+},
+{
+"kind": "concave",
+"mid": [
+323.9,
+-36.4,
+-36.51
+],
+"len": 2.84,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 53.3
+},
+{
+"kind": "convex",
+"mid": [
+295.4,
+-36.0,
+-39.41
+],
+"len": 1.06,
+"faces": [
+"BSplineSurface",
+"Plane"
+],
+"narrow": true,
+"angle": 47.9
+},
+{
+"kind": "convex",
+"mid": [
+295.0,
+-35.6,
+-19.58
+],
+"len": 39.16,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+297.3,
+-37.9,
+-1.46
+],
+"len": 9.55,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": true,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+295.4,
+-36.0,
+0.0
+],
+"len": 1.13,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+298.3,
+-38.9,
+0.0
+],
+"len": 7.07,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+295.0,
+-35.5,
+-39.18
+],
+"len": 0.16,
+"faces": [
+"BSplineSurface",
+"Plane"
+],
+"narrow": true,
+"angle": 45.1
+},
+{
+"kind": "convex",
+"mid": [
+295.0,
+-35.4,
+-39.2
+],
+"len": 0.04,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+295.0,
+-31.4,
+-39.2
+],
+"len": 0.04,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+295.0,
+-31.2,
+-19.58
+],
+"len": 39.16,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+295.0,
+-31.3,
+-39.18
+],
+"len": 0.16,
+"faces": [
+"BSplineSurface",
+"Plane"
+],
+"narrow": true,
+"angle": 45.1
+},
+{
+"kind": "concave",
+"mid": [
+295.0,
+-33.4,
+0.0
+],
+"len": 4.4,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+348.1,
+-35.6,
+-34.5
+],
+"len": 9.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "concave",
+"mid": [
+348.1,
+-34.1,
+-30.0
+],
+"len": 3.08,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+348.1,
+34.0,
+-30.0
+],
+"len": 2.88,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+348.1,
+-30.4,
+-29.67
+],
+"len": 4.26,
+"faces": [
+"BSplineSurface",
+"Plane"
+],
+"narrow": true,
+"angle": 44.0
+},
+{
+"kind": "concave",
+"mid": [
+348.1,
+30.4,
+-29.67
+],
+"len": 4.26,
+"faces": [
+"BSplineSurface",
+"Plane"
+],
+"narrow": true,
+"angle": 44.0
+},
+{
+"kind": "convex",
+"mid": [
+295.4,
+-30.8,
+-39.41
+],
+"len": 1.06,
+"faces": [
+"BSplineSurface",
+"Plane"
+],
+"narrow": true,
+"angle": 47.9
+},
+{
+"kind": "concave",
+"mid": [
+341.4,
+-30.4,
+-19.5
+],
+"len": 39.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+318.6,
+-30.4,
+0.0
+],
+"len": 45.6,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+295.8,
+-30.4,
+-19.5
+],
+"len": 39.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "concave",
+"mid": [
+295.4,
+-30.8,
+0.0
+],
+"len": 1.13,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+295.0,
+35.6,
+-19.6
+],
+"len": 39.2,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+295.8,
+36.4,
+-22.0
+],
+"len": 34.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "concave",
+"mid": [
+295.4,
+36.0,
+0.0
+],
+"len": 1.13,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+297.3,
+37.9,
+-1.46
+],
+"len": 9.55,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": true,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+298.3,
+38.9,
+0.0
+],
+"len": 7.07,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+343.4,
+36.4,
+-30.0
+],
+"len": 7.32,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+313.6,
+36.4,
+-36.37
+],
+"len": 2.23,
+"faces": [
+"BSplineSurface",
+"Plane"
+],
+"narrow": true,
+"angle": 27.5
+},
+{
+"kind": "concave",
+"mid": [
+338.1,
+36.4,
+-29.67
+],
+"len": 3.49,
+"faces": [
+"BSplineSurface",
+"Plane"
+],
+"narrow": true,
+"angle": 44.8
+},
+{
+"kind": "concave",
+"mid": [
+316.1,
+36.4,
+-36.51
+],
+"len": 2.84,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 53.3
+},
+{
+"kind": "concave",
+"mid": [
+320.0,
+36.4,
+-36.51
+],
+"len": 5.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 53.3
+},
+{
+"kind": "concave",
+"mid": [
+323.9,
+36.4,
+-36.51
+],
+"len": 2.84,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 53.3
+},
+{
+"kind": "concave",
+"mid": [
+326.4,
+36.4,
+-36.37
+],
+"len": 2.23,
+"faces": [
+"BSplineSurface",
+"Plane"
+],
+"narrow": true,
+"angle": 27.5
+},
+{
+"kind": "concave",
+"mid": [
+341.4,
+30.4,
+-19.5
+],
+"len": 39.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+341.4,
+0.0,
+0.0
+],
+"len": 60.8,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+295.0,
+31.2,
+-19.58
+],
+"len": 39.16,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+295.0,
+31.3,
+-39.18
+],
+"len": 0.16,
+"faces": [
+"BSplineSurface",
+"Plane"
+],
+"narrow": true,
+"angle": 45.1
+},
+{
+"kind": "concave",
+"mid": [
+295.0,
+33.4,
+0.0
+],
+"len": 4.4,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+295.0,
+31.4,
+-39.2
+],
+"len": 0.04,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+295.4,
+30.8,
+-39.41
+],
+"len": 1.06,
+"faces": [
+"BSplineSurface",
+"Plane"
+],
+"narrow": true,
+"angle": 47.9
+},
+{
+"kind": "concave",
+"mid": [
+318.6,
+30.4,
+0.0
+],
+"len": 45.6,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+295.8,
+30.4,
+-19.5
+],
+"len": 39.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "concave",
+"mid": [
+295.4,
+30.8,
+0.0
+],
+"len": 1.13,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+347.7,
+-36.0,
+-30.0
+],
+"len": 1.13,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+347.8,
+36.1,
+-30.0
+],
+"len": 1.57,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": true,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+258.0,
+-154.0,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+262.4,
+-156.6,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+266.8,
+-154.0,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+266.8,
+-148.9,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+262.4,
+-146.4,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+258.0,
+-148.9,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+281.4,
+-167.5,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+285.8,
+-170.1,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+290.2,
+-167.5,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+290.2,
+-162.4,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+285.8,
+-159.9,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+281.4,
+-162.4,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+321.5,
+-15.0,
+0.0
+],
+"len": 28.27,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+258.0,
+148.9,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+262.4,
+146.4,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+266.8,
+148.9,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+266.8,
+154.0,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+262.4,
+156.6,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+258.0,
+154.0,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+281.4,
+162.4,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+285.8,
+159.9,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+290.2,
+162.4,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+290.2,
+167.5,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+285.8,
+170.1,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+281.4,
+167.5,
+0.0
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+321.5,
+15.0,
+0.0
+],
+"len": 28.27,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+314.1,
+-140.2,
+-27.35
+],
+"len": 2.73,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 34.3
+},
+{
+"kind": "concave",
+"mid": [
+315.2,
+-137.9,
+-27.55
+],
+"len": 2.49,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "concave",
+"mid": [
+316.7,
+-134.4,
+-27.56
+],
+"len": 5.0,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "concave",
+"mid": [
+318.1,
+-131.0,
+-27.55
+],
+"len": 2.49,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "concave",
+"mid": [
+319.1,
+-128.6,
+-27.35
+],
+"len": 2.73,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 34.3
+},
+{
+"kind": "concave",
+"mid": [
+333.9,
+-82.9,
+-27.35
+],
+"len": 2.73,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 34.3
+},
+{
+"kind": "concave",
+"mid": [
+333.2,
+-85.4,
+-27.55
+],
+"len": 2.49,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "concave",
+"mid": [
+330.6,
+-95.1,
+-27.35
+],
+"len": 2.73,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 34.3
+},
+{
+"kind": "concave",
+"mid": [
+332.3,
+-89.0,
+-27.56
+],
+"len": 5.0,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "concave",
+"mid": [
+331.3,
+-92.6,
+-27.55
+],
+"len": 2.49,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "concave",
+"mid": [
+259.5,
+-156.6,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+256.5,
+-151.5,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+258.0,
+-154.0,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+265.4,
+-156.6,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+262.4,
+-156.6,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+268.3,
+-151.5,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+266.8,
+-154.0,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+265.4,
+-146.4,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+266.8,
+-148.9,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+259.5,
+-146.4,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+262.4,
+-146.4,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+258.0,
+-148.9,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+282.8,
+-170.1,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+279.9,
+-165.0,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+281.4,
+-167.5,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+288.7,
+-170.1,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+285.8,
+-170.1,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+291.7,
+-165.0,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+290.2,
+-167.5,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+288.7,
+-159.9,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+290.2,
+-162.4,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+282.8,
+-159.9,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+285.8,
+-159.9,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+281.4,
+-162.4,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+321.5,
+-15.0,
+12.0
+],
+"len": 28.27,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+259.5,
+146.4,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+256.5,
+151.5,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+258.0,
+148.9,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+265.4,
+146.4,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+262.4,
+146.4,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+268.3,
+151.5,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+266.8,
+148.9,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+265.4,
+156.6,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+266.8,
+154.0,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+259.5,
+156.6,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+262.4,
+156.6,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+258.0,
+154.0,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+282.8,
+159.9,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+279.9,
+165.0,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+281.4,
+162.4,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+288.7,
+159.9,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+285.8,
+159.9,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+291.7,
+165.0,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+290.2,
+162.4,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+288.7,
+170.1,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+290.2,
+167.5,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+282.8,
+170.1,
+2.75
+],
+"len": 5.5,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.0
+},
+{
+"kind": "concave",
+"mid": [
+285.8,
+170.1,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+281.4,
+167.5,
+5.5
+],
+"len": 5.89,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+321.5,
+15.0,
+12.0
+],
+"len": 28.27,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "concave",
+"mid": [
+333.2,
+85.4,
+-27.55
+],
+"len": 2.49,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "concave",
+"mid": [
+333.9,
+82.9,
+-27.35
+],
+"len": 2.73,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 34.3
+},
+{
+"kind": "concave",
+"mid": [
+332.3,
+89.0,
+-27.56
+],
+"len": 5.0,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "concave",
+"mid": [
+331.3,
+92.6,
+-27.55
+],
+"len": 2.49,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "concave",
+"mid": [
+330.6,
+95.1,
+-27.35
+],
+"len": 2.73,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 34.5
+},
+{
+"kind": "concave",
+"mid": [
+319.1,
+128.6,
+-27.35
+],
+"len": 2.73,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 34.3
+},
+{
+"kind": "concave",
+"mid": [
+318.1,
+131.0,
+-27.55
+],
+"len": 2.49,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "concave",
+"mid": [
+314.1,
+140.2,
+-27.35
+],
+"len": 2.73,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 34.3
+},
+{
+"kind": "concave",
+"mid": [
+316.7,
+134.4,
+-27.56
+],
+"len": 5.0,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "concave",
+"mid": [
+315.2,
+137.9,
+-27.55
+],
+"len": 2.49,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "convex",
+"mid": [
+291.2,
+-191.0,
+11.4
+],
+"len": 9.53,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+327.2,
+-124.3,
+11.4
+],
+"len": 143.66,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+350.7,
+-46.0,
+11.4
+],
+"len": 21.19,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+368.2,
+-42.4,
+11.4
+],
+"len": 15.54,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+380.2,
+-40.6,
+11.4
+],
+"len": 9.42,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+382.0,
+0.0,
+11.4
+],
+"len": 72.8,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+380.2,
+40.6,
+11.4
+],
+"len": 9.42,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+368.2,
+42.4,
+11.4
+],
+"len": 15.54,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+350.7,
+46.0,
+11.4
+],
+"len": 21.19,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+291.2,
+191.0,
+11.4
+],
+"len": 9.53,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+327.2,
+124.3,
+11.4
+],
+"len": 143.66,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+267.8,
+177.7,
+11.4
+],
+"len": 45.01,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+246.5,
+161.5,
+11.4
+],
+"len": 9.3,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+281.4,
+81.8,
+11.4
+],
+"len": 165.76,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+281.4,
+-81.8,
+11.4
+],
+"len": 165.76,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+246.5,
+-161.5,
+11.4
+],
+"len": 9.3,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+267.8,
+-177.7,
+11.4
+],
+"len": 45.01,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+259.1,
+-151.5,
+5.5
+],
+"len": 20.73,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+282.5,
+-165.0,
+5.5
+],
+"len": 20.73,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+268.2,
+177.2,
+12.0
+],
+"len": 45.01,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+291.0,
+190.4,
+12.0
+],
+"len": 8.58,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+247.1,
+161.4,
+12.0
+],
+"len": 8.37,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+326.6,
+124.1,
+12.0
+],
+"len": 143.41,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+281.9,
+81.9,
+12.0
+],
+"len": 166.1,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+350.3,
+45.5,
+12.0
+],
+"len": 22.04,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+281.9,
+-81.9,
+12.0
+],
+"len": 166.1,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+368.2,
+41.8,
+12.0
+],
+"len": 15.54,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+247.1,
+-161.4,
+12.0
+],
+"len": 8.37,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+379.8,
+40.2,
+12.0
+],
+"len": 8.48,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+268.2,
+-177.2,
+12.0
+],
+"len": 45.01,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+381.4,
+0.0,
+12.0
+],
+"len": 72.8,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+291.0,
+-190.4,
+12.0
+],
+"len": 8.58,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+379.8,
+-40.2,
+12.0
+],
+"len": 8.48,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+326.6,
+-124.1,
+12.0
+],
+"len": 143.41,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+368.2,
+-41.8,
+12.0
+],
+"len": 15.54,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+350.3,
+-45.5,
+12.0
+],
+"len": 22.04,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+259.1,
+-151.5,
+12.0
+],
+"len": 20.73,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+282.5,
+-165.0,
+12.0
+],
+"len": 20.73,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+259.1,
+151.5,
+12.0
+],
+"len": 20.73,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+282.5,
+165.0,
+12.0
+],
+"len": 20.73,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+259.1,
+151.5,
+5.5
+],
+"len": 20.73,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+282.5,
+165.0,
+5.5
+],
+"len": 20.73,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+}
+]
+},
+"bridge": {
+"zt": 1902.55,
+"volume": 392037.8,
+"rows": [
+{
+"kind": "convex",
+"mid": [
+310.3,
+-149.7,
+-17.75
+],
+"len": 0.88,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 59.9
+},
+{
+"kind": "convex",
+"mid": [
+310.2,
+-150.1,
+-17.28
+],
+"len": 0.85,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": true,
+"angle": 49.2
+},
+{
+"kind": "convex",
+"mid": [
+312.6,
+-150.5,
+-18.0
+],
+"len": 4.2,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+312.3,
+-151.2,
+-17.2
+],
+"len": 4.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+310.0,
+-149.4,
+-17.29
+],
+"len": 0.85,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 50.0
+},
+{
+"kind": "convex",
+"mid": [
+321.5,
+-124.7,
+-18.0
+],
+"len": 54.15,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+320.7,
+-124.3,
+-17.2
+],
+"len": 53.82,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+314.6,
+-151.4,
+-18.0
+],
+"len": 0.31,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+339.5,
+-84.9,
+-18.0
+],
+"len": 34.34,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+325.6,
+-126.2,
+-18.0
+],
+"len": 54.65,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+385.5,
+-61.2,
+-18.0
+],
+"len": 71.14,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+342.3,
+-88.2,
+-18.0
+],
+"len": 29.33,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+397.6,
+-0.0,
+-18.0
+],
+"len": 57.2,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+388.8,
+-64.1,
+-18.0
+],
+"len": 77.43,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+385.5,
+61.2,
+-18.0
+],
+"len": 71.14,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+402.0,
+-0.0,
+-18.0
+],
+"len": 57.2,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+339.5,
+84.9,
+-18.0
+],
+"len": 34.34,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+388.8,
+64.1,
+-18.0
+],
+"len": 77.43,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+321.5,
+124.7,
+-18.0
+],
+"len": 54.15,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+342.3,
+88.2,
+-18.0
+],
+"len": 29.33,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+312.6,
+150.5,
+-18.0
+],
+"len": 4.2,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+325.6,
+126.2,
+-18.0
+],
+"len": 54.65,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+314.6,
+151.4,
+-18.0
+],
+"len": 0.31,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+314.9,
+-152.1,
+-17.2
+],
+"len": 1.57,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "concave",
+"mid": [
+321.0,
+-123.6,
+-15.35
+],
+"len": 2.73,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 34.3
+},
+{
+"kind": "concave",
+"mid": [
+325.4,
+-111.7,
+-15.35
+],
+"len": 2.73,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 34.3
+},
+{
+"kind": "concave",
+"mid": [
+322.0,
+-121.2,
+-15.55
+],
+"len": 2.49,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "concave",
+"mid": [
+324.5,
+-114.1,
+-15.55
+],
+"len": 2.49,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "concave",
+"mid": [
+323.3,
+-117.7,
+-15.56
+],
+"len": 5.0,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "convex",
+"mid": [
+338.9,
+-84.3,
+-17.2
+],
+"len": 35.25,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+326.3,
+-126.5,
+-17.2
+],
+"len": 54.77,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+384.9,
+-60.7,
+-17.2
+],
+"len": 70.0,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+342.9,
+-88.8,
+-17.2
+],
+"len": 28.42,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+396.8,
+-0.0,
+-17.2
+],
+"len": 57.2,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+389.4,
+-64.6,
+-17.2
+],
+"len": 78.57,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+384.9,
+60.7,
+-17.2
+],
+"len": 70.0,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+402.8,
+-0.0,
+-17.2
+],
+"len": 57.2,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+338.9,
+84.3,
+-17.2
+],
+"len": 35.25,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+389.4,
+64.6,
+-17.2
+],
+"len": 78.57,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+320.7,
+124.3,
+-17.2
+],
+"len": 53.82,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+310.0,
+149.4,
+-17.29
+],
+"len": 0.85,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 50.0
+},
+{
+"kind": "convex",
+"mid": [
+310.3,
+149.7,
+-17.75
+],
+"len": 0.88,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 59.9
+},
+{
+"kind": "convex",
+"mid": [
+342.9,
+88.8,
+-17.2
+],
+"len": 28.42,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+312.3,
+151.2,
+-17.2
+],
+"len": 4.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+310.2,
+150.1,
+-17.28
+],
+"len": 0.85,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": true,
+"angle": 49.2
+},
+{
+"kind": "convex",
+"mid": [
+326.3,
+126.5,
+-17.2
+],
+"len": 54.77,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+314.9,
+152.1,
+-17.2
+],
+"len": 1.57,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "concave",
+"mid": [
+335.3,
+-88.1,
+-15.57
+],
+"len": 2.56,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 34.2
+},
+{
+"kind": "concave",
+"mid": [
+336.6,
+-86.5,
+-15.64
+],
+"len": 1.51,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.4
+},
+{
+"kind": "concave",
+"mid": [
+338.9,
+-84.3,
+-15.56
+],
+"len": 5.01,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "concave",
+"mid": [
+341.5,
+-82.3,
+-15.64
+],
+"len": 1.51,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.4
+},
+{
+"kind": "concave",
+"mid": [
+343.2,
+-81.2,
+-15.57
+],
+"len": 2.56,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 34.3
+},
+{
+"kind": "convex",
+"mid": [
+317.7,
+-146.8,
+23.4
+],
+"len": 98.94,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "concave",
+"mid": [
+387.2,
+-57.8,
+-14.98
+],
+"len": 2.64,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 31.8
+},
+{
+"kind": "concave",
+"mid": [
+385.3,
+-60.2,
+-15.34
+],
+"len": 3.41,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 60.8
+},
+{
+"kind": "concave",
+"mid": [
+382.5,
+-63.2,
+-15.44
+],
+"len": 5.0,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 60.6
+},
+{
+"kind": "concave",
+"mid": [
+379.4,
+-66.1,
+-15.34
+],
+"len": 3.41,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 60.8
+},
+{
+"kind": "concave",
+"mid": [
+377.1,
+-67.9,
+-14.98
+],
+"len": 2.64,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 31.8
+},
+{
+"kind": "convex",
+"mid": [
+342.9,
+-88.8,
+23.4
+],
+"len": 28.42,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "concave",
+"mid": [
+396.8,
+6.3,
+-15.27
+],
+"len": 2.51,
+"faces": [
+"BSplineSurface",
+"Plane"
+],
+"narrow": true,
+"angle": 31.4
+},
+{
+"kind": "concave",
+"mid": [
+396.8,
+3.8,
+-15.44
+],
+"len": 2.58,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.6
+},
+{
+"kind": "concave",
+"mid": [
+396.8,
+0.0,
+-15.44
+],
+"len": 5.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.6
+},
+{
+"kind": "concave",
+"mid": [
+396.8,
+-3.8,
+-15.44
+],
+"len": 2.58,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": false,
+"angle": 60.6
+},
+{
+"kind": "concave",
+"mid": [
+396.8,
+-6.3,
+-15.28
+],
+"len": 2.51,
+"faces": [
+"BSplineSurface",
+"Plane"
+],
+"narrow": true,
+"angle": 31.6
+},
+{
+"kind": "convex",
+"mid": [
+389.4,
+-64.6,
+23.4
+],
+"len": 78.57,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "concave",
+"mid": [
+377.1,
+67.9,
+-14.98
+],
+"len": 2.64,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 31.8
+},
+{
+"kind": "concave",
+"mid": [
+379.4,
+66.1,
+-15.34
+],
+"len": 3.41,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 60.8
+},
+{
+"kind": "concave",
+"mid": [
+382.5,
+63.2,
+-15.44
+],
+"len": 5.0,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 60.6
+},
+{
+"kind": "concave",
+"mid": [
+385.3,
+60.2,
+-15.34
+],
+"len": 3.41,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 60.8
+},
+{
+"kind": "concave",
+"mid": [
+387.2,
+57.8,
+-14.98
+],
+"len": 2.64,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 31.8
+},
+{
+"kind": "convex",
+"mid": [
+402.8,
+-0.0,
+23.4
+],
+"len": 57.2,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "concave",
+"mid": [
+343.2,
+81.2,
+-15.57
+],
+"len": 2.56,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 34.3
+},
+{
+"kind": "concave",
+"mid": [
+341.5,
+82.3,
+-15.64
+],
+"len": 1.51,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.4
+},
+{
+"kind": "concave",
+"mid": [
+338.9,
+84.3,
+-15.56
+],
+"len": 5.01,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "concave",
+"mid": [
+336.6,
+86.5,
+-15.64
+],
+"len": 1.51,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.4
+},
+{
+"kind": "concave",
+"mid": [
+335.3,
+88.1,
+-15.57
+],
+"len": 2.56,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 34.2
+},
+{
+"kind": "convex",
+"mid": [
+389.4,
+64.6,
+23.4
+],
+"len": 78.57,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "concave",
+"mid": [
+321.0,
+123.6,
+-15.35
+],
+"len": 2.73,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 34.3
+},
+{
+"kind": "concave",
+"mid": [
+325.4,
+111.7,
+-15.35
+],
+"len": 2.73,
+"faces": [
+"BSplineSurface",
+"Cylinder"
+],
+"narrow": true,
+"angle": 34.3
+},
+{
+"kind": "concave",
+"mid": [
+322.0,
+121.2,
+-15.55
+],
+"len": 2.49,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "concave",
+"mid": [
+324.5,
+114.1,
+-15.55
+],
+"len": 2.49,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "concave",
+"mid": [
+323.3,
+117.7,
+-15.56
+],
+"len": 5.0,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 66.3
+},
+{
+"kind": "convex",
+"mid": [
+342.9,
+88.8,
+23.4
+],
+"len": 28.42,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+317.7,
+146.8,
+23.4
+],
+"len": 98.94,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+259.1,
+-151.5,
+12.0
+],
+"len": 20.73,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+282.5,
+-165.0,
+12.0
+],
+"len": 20.73,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+259.1,
+151.5,
+12.0
+],
+"len": 20.73,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+282.5,
+165.0,
+12.0
+],
+"len": 20.73,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+317.2,
+-146.6,
+24.0
+],
+"len": 98.77,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+291.3,
+-191.9,
+23.4
+],
+"len": 6.33,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+342.5,
+-88.4,
+24.0
+],
+"len": 29.11,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+388.9,
+-64.2,
+24.0
+],
+"len": 77.71,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+402.2,
+-0.0,
+24.0
+],
+"len": 57.2,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+388.9,
+64.2,
+24.0
+],
+"len": 77.71,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+342.5,
+88.4,
+24.0
+],
+"len": 29.11,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+317.2,
+146.6,
+24.0
+],
+"len": 98.77,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+291.3,
+191.9,
+23.4
+],
+"len": 6.33,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+259.1,
+-151.5,
+24.0
+],
+"len": 20.73,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+282.5,
+-165.0,
+24.0
+],
+"len": 20.73,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+259.1,
+151.5,
+24.0
+],
+"len": 20.73,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+282.5,
+165.0,
+24.0
+],
+"len": 20.73,
+"faces": [
+"Cylinder",
+"Plane"
+],
+"narrow": false,
+"angle": 90.0
+},
+{
+"kind": "convex",
+"mid": [
+291.2,
+-191.3,
+24.0
+],
+"len": 5.38,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+291.2,
+191.3,
+24.0
+],
+"len": 5.38,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+268.2,
+177.2,
+24.0
+],
+"len": 49.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+246.3,
+161.6,
+24.0
+],
+"len": 5.29,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+275.0,
+102.9,
+24.0
+],
+"len": 125.78,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+291.7,
+40.0,
+24.0
+],
+"len": 4.85,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+320.9,
+39.2,
+24.0
+],
+"len": 53.9,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+355.3,
+36.1,
+24.0
+],
+"len": 16.65,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+268.2,
+-177.2,
+24.0
+],
+"len": 49.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+358.4,
+0.0,
+24.0
+],
+"len": 57.2,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+246.3,
+-161.6,
+24.0
+],
+"len": 5.29,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+355.3,
+-36.1,
+24.0
+],
+"len": 16.65,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+275.0,
+-102.9,
+24.0
+],
+"len": 125.78,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+320.9,
+-39.2,
+24.0
+],
+"len": 53.9,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+291.7,
+-40.0,
+24.0
+],
+"len": 4.85,
+"faces": [
+"Cone",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+267.9,
+-177.7,
+23.4
+],
+"len": 49.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+267.9,
+177.7,
+23.4
+],
+"len": 49.0,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+245.8,
+161.7,
+23.4
+],
+"len": 6.23,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+274.4,
+102.7,
+23.4
+],
+"len": 125.52,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+291.3,
+39.6,
+23.4
+],
+"len": 5.71,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+320.9,
+38.6,
+23.4
+],
+"len": 53.9,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+354.9,
+35.7,
+23.4
+],
+"len": 15.71,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+357.8,
+0.0,
+23.4
+],
+"len": 57.2,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+354.9,
+-35.7,
+23.4
+],
+"len": 15.71,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+320.9,
+-38.6,
+23.4
+],
+"len": 53.9,
+"faces": [
+"Plane",
+"Plane"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+291.3,
+-39.6,
+23.4
+],
+"len": 5.71,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+245.8,
+-161.7,
+23.4
+],
+"len": 6.23,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+},
+{
+"kind": "convex",
+"mid": [
+274.4,
+-102.7,
+23.4
+],
+"len": 125.52,
+"faces": [
+"Cone",
+"Cylinder"
+],
+"narrow": true,
+"angle": 45.0
+}
+]
+}
+}

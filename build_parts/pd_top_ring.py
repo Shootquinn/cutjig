@@ -1,13 +1,16 @@
 """Top tie ring on the tower tops (Quinn ruling 22, 2026-12-11), printed PLA, as PartDesign Bodies. Six segments, two designs:
   top_ring_tower_a/b/c  (tower pieces, one per tower at azimuth 150 / 30 / 270): plate 12 on the stop face, U cup down round the tower head, outer skirt,
-                         8 triangular gussets, hold-down on the two existing M8 tie-down rods (s 326, t +-15), lap ends at tower azimuth +-30.
+                         bump box, 6 triangular gussets, hold-down on the two existing M8 tie-down rods (s 326, t +-15), lap ends at tower azimuth +-30.
   top_ring_bridge_90/210/330 (bridge pieces, one per top-end lobe): plate 12 stacked on the tower-piece ends (full-thickness stacked lap, 2 x M6 per joint),
                          bulged outboard round the lobe motor keep-out (te_motor_envelope n23 plan + 10), outer skirt, gussets.
 Frames: Body.Placement = azimuth of the piece centre (tower or lobe); Body x = radial (s), y = tangential (t), z = z_S.
-Feature tree per Body: Plate (Pad, frozen plan profile via from_face), [Cup (Pad, U outline)], Skirt (Pad, band profile), Gusset<i> (Pad, vertical
-sketches), Holes (Hole), [NutPockets (Pocket, hex)]. Fillets (Designer Wave 2 TR-1 / TR-2): FilletJoinA (one r 5 PartDesign::Fillet on every
-plate / cup / skirt junction, before the gussets), Gusset<i> (nose 10), FilletJoinB<i> (r 5 per gusset, r 3 retry logged), BedChamfer (0.6 x 45 on the
-plate top outline, the bed face), FilletBreak<i> (r 1 per face loop on the free convex edges; edges under 3.0 and faces under 2.5 wide skipped).
+Feature tree per Body: Plate (Pad, frozen plan profile via from_face), [Cup (Pad, U outline)], Skirt (Pad, band profile), [BumpBox (Pocket), BoxFloor],
+FilletJoinA, PlateBreak, Gusset<i> (Pad, vertical sketches), FilletJoinB<i>, Holes (Hole), [NutPockets (Pocket, hex)], BedChamfer, FilletBreak<i>.
+Fillets (Designer Wave 2 TR-1 / TR-2, 12.6.7 TR-4 to TR-7): BoxFloor (r 5 on the bump box floor loop, tower), FilletJoinA (one r 5 PartDesign::Fillet on
+every plate / cup / skirt junction in the plate underside plane, before the gussets), PlateBreak (r 1 on the free plate underside outline; OCCT carries it
+along the whole tangent chain, so it runs after FilletJoinA), Gusset<i> (nose 10), FilletJoinB<i> (r 5 per gusset, r 3 retry logged), BedChamfer (0.6 x 45
+on the plate top outline, the bed face), FilletBreak<i> (r 1 per face loop on the free convex edges, 0.8 x 45 chamfer fallback; edges under 3.0 and faces
+under 2.5 wide skipped). Tower: 6 gussets (TR-4 removed the cup outer pair). Bridge gussets 2 and 4 start at the skirt's concave round centre (TR-6).
 Edge lists are chosen at build time on a scratch Body and replayed on every instance.
 Outputs: parts_cache/step8/top_ring_tower.FCStd, top_ring_bridge.FCStd (+ .json); output/step8/top_ring_tower.step, top_ring_bridge.step.
 Run: freecadcmd build_parts/pd_top_ring.py from the repo root. Sentinel STEP8_PD_OK per part, then TOP_RING_BUILD_OK."""
@@ -32,7 +35,7 @@ SKIRT_W, SKIRT_D = 6.0, 30.0     # DECLARED: outer skirt wall and depth below th
 GUSSET_T = 5.0          # DECLARED: gusset thickness
 CUP_GAP, CUP_D = 0.4, 40.0       # DECLARED: cup clearance to the 60 x 60 tower head per side, cup depth below the stop face
 CUP_S0 = 295.0          # DECLARED: inboard end of the cup side walls (plate inner edge r 293 at t 36.4 is s 290.7)
-BUMP = (320.0, 382.0, 44.0)      # DECLARED: tower-piece plate bump outboard of the cup: s from, s to, half width t
+BUMP = (320.0, 382.0, 42.4)      # DECLARED (12.6.7 TR-4, half width was 44): tower-piece plate bump outboard of the cup: s from, s to, half width t = cup outer 36.4 + SKIRT_W   # PARAMS-PENDING te_top_ring.bump
 JOINT_DEG = 30.0        # DECLARED: joints at tower azimuth +-30 (lobe azimuth -+30)
 LAP_LEN = 40.0          # DECLARED: stacked-lap length along the mid arc
 LAP_BOLT_R = (303.0, 330.0)      # DECLARED: two M6 x 30 per joint at these radii on the joint line
@@ -42,14 +45,22 @@ MOTOR_HALF_W, MOTOR_V_MAX = 28.6, 347.83   # MEASURED: te_motor_envelope n23 pla
 G_MIN = 10.0            # DECLARED: Sean's g_min
 BULGE_W = 45.0          # DECLARED: bridge band width round the keep-out
 FIL_JOIN, FIL_BREAK = 5.0, 1.0   # DECLARED (Quinn's saddle): junction fillets, edge breaks
-GUSSET_NOSE = 10.0      # DECLARED (Designer Wave 2 TR-1, was 6): gusset tip nose height, room for the r 5 blend to end on   # PARAMS-PENDING top_ring.gusset_nose
-BED_CHAMFER = 0.6       # DECLARED (TR-2): 0.6 x 45 on the plate top (bed face) outline   # PARAMS-PENDING top_ring.bed_chamfer
-BREAK_MIN_LEN, BREAK_MIN_FACE = 3.0, 2.5   # DECLARED (TR-2): r 1 skips edges under 3.0 long and edges of faces under 2.5 wide   # PARAMS-PENDING top_ring.break_skip
+GUSSET_NOSE = 10.0      # DECLARED (Designer Wave 2 TR-1, was 6): gusset tip nose height, room for the r 5 blend to end on   # PARAMS-PENDING te_top_ring.gusset_nose
+BED_CHAMFER = 0.6       # DECLARED (TR-2): 0.6 x 45 on the plate top (bed face) outline   # PARAMS-PENDING te_top_ring.bed_chamfer
+BREAK_MIN_LEN, BREAK_MIN_FACE = 3.0, 2.5   # DECLARED (TR-2): r 1 skips edges under 3.0 long and edges of faces under 2.5 wide   # PARAMS-PENDING te_top_ring.break_skip
+BOX = (376.0, 8.0, 5.0)           # DECLARED (12.6.7 TR-4): bump box pocket under the tower plate: end-wall inner face s, plan corner r, floor fillet r   # PARAMS-PENDING te_top_ring.box
+CUP_SKIRT_ROUND = 5.0             # DECLARED (12.6.7 TR-5): plan round where the skirt r 344 face meets the cup side outer face   # PARAMS-PENDING te_top_ring.cup_skirt_round
+SKIRT_CUP_S0 = 300.0              # DECLARED (12.6.7 TR-5): inboard end of the cup rectangle in the skirt plan (inside the cup arms, which start at CUP_S0)   # PARAMS-PENDING te_top_ring.skirt_cup_s0
+PLATE_BREAK = 1.0                 # DECLARED (12.6.7 TR-7): r 1 on the free plate underside outline   # PARAMS-PENDING te_top_ring.plate_break
+BREAK_CHAMFER = 0.8               # DECLARED (12.6.7 TR-7): 0.8 x 45 chamfer where an r 1 break is refused   # PARAMS-PENDING te_top_ring.break_chamfer_fallback
+BRIDGE_GUSSET_REACH = 40.0        # DECLARED (12.6.7 TR-6): bridge gussets 2 and 4 start at the centre of the Oi concave round, aim through its midpoint, wall leg at the round radius, tip this far inward (less 6 to the plate edge)   # PARAMS-PENDING te_top_ring.bridge_gusset_round_aim
+CUP_END_CHAMFER = (0.4, 0.8)      # DECLARED (12.6.7 TR-7): cup arm-end outer corner plan chamfer, along s x along t (inner corners BREAK_CHAMFER x 45)   # PARAMS-PENDING te_top_ring.cup_end_chamfer
+BRIDGE_TIP_EDGE = 8.0             # DECLARED (12.6.7, was 6): bridge gusset tip to the plate inner edge where the edge limits the tip (gussets 3, 6, 7): room for the r 5 nose blend inside the r 1 PlateBreak   # PARAMS-PENDING te_top_ring.bridge_tip_edge
 BED = 360.0             # DECLARED: Prusa XL bed and height
 
 LOBES = (90.0, 210.0, 330.0)
-TOWER_FEATS = ["Plate", "Cup", "Skirt", "FilletJoinA"] + [f"Gusset{i}" for i in range(1, 11)] + ["FilletJoinB", "RodHoles", "LapHoles", "NutPockets", "BedChamfer", "FilletBreak"]   # declared order; save() takes the built list
-BRIDGE_FEATS = ["Plate", "Skirt", "FilletJoinA"] + [f"Gusset{i}" for i in range(1, 8)] + ["FilletJoinB", "LapHoles", "BedChamfer", "FilletBreak"]
+TOWER_FEATS = ["Plate", "Cup", "Skirt", "BumpBox", "BoxFloor", "FilletJoinA", "PlateBreak"] + [f"Gusset{i}" for i in range(1, 7)] + ["GussetBreak", "FilletJoinB", "RodHoles", "LapHoles", "NutPockets", "BedChamfer", "FilletBreak"]   # declared order; save() takes the built list
+BRIDGE_FEATS = ["Plate", "Skirt", "FilletJoinA", "PlateBreak"] + [f"Gusset{i}" for i in range(1, 8)] + ["GussetBreak", "FilletJoinB", "LapHoles", "BedChamfer", "FilletBreak"]
 
 
 # ---------------------------------------------------------------- 2D helpers (Part, z = 0, Body frame)
@@ -92,6 +103,15 @@ def closing(f, r):
 
 def opening(f, r):
     return off2(off2(f, -r), r)
+
+
+def union2(a, b):
+    """Plan union of two faces as one face (Face.fuse leaves the overlap as a second face here: the union is taken on 1 mm prisms, refined)."""
+    sol = a.extrude(V(0, 0, 1)).fuse(b.extrude(V(0, 0, 1))).removeSplitter()
+    fs = [f for f in sol.Faces if abs(f.BoundBox.ZMax) < 1e-7 and abs(f.BoundBox.ZMin) < 1e-7]
+    if len(fs) != 1:
+        raise RuntimeError(f"union2 gave {len(fs)} faces")
+    return fs[0]
 
 
 def ray_segments(face, c, ang, rmax=700.0):
@@ -261,7 +281,7 @@ def make_op(pb, b, base, label, kind, r, names, check):
     return f
 
 
-def chain(pb, b, base, key, label, planner, max_stages=120):
+def chain(pb, b, base, key, label, planner, max_stages=200):
     """A chain of PartDesign Fillet / Chamfer features <label>1, 2, ... The planner gets (current shape, failed edge keys, stage) and returns None (done)
     or (tag, consumed edge indices, [(kind, size, edge indices), ...] alternatives tried in order). The first alternative OCCT builds and PartDesign
     keeps becomes one feature; if none does, the consumed edges are logged and left sharp. The edge-name lists are cached per design and replayed on
@@ -303,6 +323,8 @@ def chain(pb, b, base, key, label, planner, max_stages=120):
             log.append(f"{tag}: {done[0]} {done[1]:g} on {len(done[3])} of {len(consumed)} edges")
         elif done[0] == "fillet" and done[1] not in (FIL_JOIN, FIL_BREAK):
             log.append(f"{tag}: retried at r {done[1]:g}")
+        elif done[0] == "chamfer" and label == "FilletBreak":
+            log.append(f"{tag}: r {FIL_BREAK:g} refused, chamfer {done[1]:g} x 45 on {len(done[3])} edges")
         stage(f"{label}{len(seq)} {tag}: {done[0]} {done[1]:g}, {len(done[3])} edges")
     EDGE_CACHE[key] = seq
     EDGE_CACHE[key + "#log"] = log
@@ -310,11 +332,39 @@ def chain(pb, b, base, key, label, planner, max_stages=120):
     return base, n, log
 
 
-def concave_planner(excl):
-    """FilletJoin A: every concave junction edge (plate / cup / skirt, before any gusset) in ONE fillet; if OCCT refuses it, local groups of 8
-    (r 5, then halves; refused groups logged and left sharp)."""
+def box_floor_planner(rect, z_under):
+    """BoxFloor (TR-4): r 5 on the closed loop where the bump box walls meet the plate underside, one feature. rect = (s0, s1, half t)."""
+    s0, s1, th = rect
+
     def plan(sh, failed, st):
-        cand = [i for i, e in enumerate(sh.Edges) if ekey(e) not in failed and is_concave(sh, e) == "concave" and not excl(e)]
+        if st > 0:
+            return None
+        idx = [i for i, e in enumerate(sh.Edges) if abs(e.BoundBox.ZMin - z_under) < 1e-4 and abs(e.BoundBox.ZMax - z_under) < 1e-4
+               and e.BoundBox.XMin >= s0 - 0.05 and e.BoundBox.XMax <= s1 + 0.05 and max(abs(e.BoundBox.YMin), abs(e.BoundBox.YMax)) <= th + 0.05
+               and is_concave(sh, e) == "concave"]
+        return ("box loop", idx, [("fillet", BOX[2], idx)])
+    return plan
+
+
+def plate_break_planner(z_under):
+    """PlateBreak (TR-7): r 1 on the free plate underside outline (convex edges in the underside plane), one feature. OCCT carries an r 1 along the
+    whole tangent chain, so it runs after FilletJoinA: where the outline meets a skirt end the chain turns onto the r 5 blend end and the skirt edge."""
+    def plan(sh, failed, st):
+        if st > 0:
+            return None
+        idx = [i for i, e in enumerate(sh.Edges) if abs(e.BoundBox.ZMin - z_under) < 1e-4 and abs(e.BoundBox.ZMax - z_under) < 1e-4
+               and is_concave(sh, e) == "convex"]
+        h = len(idx) // 2
+        return ("underside outline", idx, [("fillet", PLATE_BREAK, idx), ("fillet", PLATE_BREAK, idx[:1]), ("fillet", PLATE_BREAK, idx[:h]), ("fillet", PLATE_BREAK, idx[h:])])
+    return plan
+
+
+def concave_planner(excl, z_under=None):
+    """FilletJoin A: every concave junction edge (plate / cup / skirt, before any gusset) in ONE fillet; if OCCT refuses it, local groups of 8
+    (r 5, then halves; refused groups logged and left sharp). z_under: only edges in the plate underside plane (12.6.7: skirt-foot steps excluded)."""
+    def plan(sh, failed, st):
+        cand = [i for i, e in enumerate(sh.Edges) if ekey(e) not in failed and is_concave(sh, e) == "concave" and not excl(e)
+                and (z_under is None or (abs(e.BoundBox.ZMin - z_under) < 1e-4 and abs(e.BoundBox.ZMax - z_under) < 1e-4))]
         if not cand:
             return None
         if st == 0:
@@ -344,6 +394,41 @@ def gusset_edges(sh, gd):
         elif abs(dn) < GUSSET_T / 2.0 and abs(dd - d0) < 0.05 and abs(m.z - zu) < 0.05 and is_concave(sh, e) == "concave":
             nose.append(i)
     return sides, nose
+
+
+def gusset_free_edges(sh, gd):
+    """Free convex edges of the gusset nose face below the plate: the two nose verticals and the nose bottom (the hypotenuse side edges stay for
+    FilletBreak: an r 1 there before FilletJoinB pushes the r 5 side-to-wall blends to r 3 or refusal, MEASURED 12.6.7 build 3)."""
+    c, ang, d0, d1, zu, h = gd
+    ux, uy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    lo, hi = min(d0, d1) - 1.5, max(d0, d1) + 1.5
+    out = []
+    for i, e in enumerate(sh.Edges):
+        m = emid(e)
+        dd = (m.x - c[0]) * ux + (m.y - c[1]) * uy
+        dn = -(m.x - c[0]) * uy + (m.y - c[1]) * ux
+        if abs(dd - d0) < 0.05 and abs(dn) <= GUSSET_T / 2.0 + 0.05 and zu - h - 0.5 <= m.z <= zu - 0.05 and e.Length > 0.5 and is_concave(sh, e) == "convex":
+            out.append(i)
+    return out
+
+
+def gusset_break_planner(gl):
+    """GussetBreak (12.6.7): r 1 on every gusset's nose face edges (verticals and bottom) right after the gusset pads, before FilletJoinB: the r 1
+    tip verticals end on the plate underside, and FilletJoinB's r 5 then runs round the rounded tip in one tangent chain (after FilletJoinB the r 1 on
+    the nose edges is refused against the r 5 nose blend, MEASURED 12.6.7 build 2).
+    All gussets in one feature; if refused, one per gusset (r 1, then 0.8 x 45)."""
+    def plan(sh, failed, st):
+        if st == 0:
+            idx = sorted({i for gd in gl for i in gusset_free_edges(sh, gd)})
+            return ("all gussets", [], [("fillet", FIL_BREAK, idx)])
+        k = st - 1
+        while k < len(gl):
+            idx = [i for i in gusset_free_edges(sh, gl[k]) if ekey(sh.Edges[i]) not in failed]
+            if idx:
+                return (f"gusset{k + 1}", idx, [("fillet", FIL_BREAK, idx), ("chamfer", BREAK_CHAMFER, idx)])
+            k += 1
+        return None
+    return plan
 
 
 def gusset_planner(gl):
@@ -390,12 +475,18 @@ def break_planner(excl, z_top):
         best = None
         for f in sh.Faces:
             for w in f.Wires:
-                g = [cand[j] for j, e in enumerate(ce) if any(e.isSame(x) for x in w.Edges)]
+                g = [cand[j] for x in w.Edges for j, e in enumerate(ce) if e.isSame(x)]          # wire order: neighbours stay together
                 if g and (best is None or len(g) > len(best)):
                     best = g
-        h = len(best) // 2
-        alts = [("fillet", FIL_BREAK, best)] + ([("fillet", FIL_BREAK, best[:h]), ("fillet", FIL_BREAK, best[h:])] if h else [])
-        return (f"loop{st + 1}", best, alts)
+        n = len(best)
+        big = [best] + ([best[:n // 2], best[n // 2:]] if n > 1 else [])
+        q = [g for g in ([best[k * n // 4:(k + 1) * n // 4] for k in range(4)] if n > 3 else []) if g]
+        # r 1 on the loop and its halves, then the 0.8 x 45 chamfer on the same (TR-7 fallback), then quarters (r 1, chamfer)
+        alts = [("fillet", FIL_BREAK, g) for g in big] + [("chamfer", BREAK_CHAMFER, g) for g in big] + \
+               [("fillet", FIL_BREAK, g) for g in q] + [("chamfer", BREAK_CHAMFER, g) for g in q]
+        # every alternative refused: only the first quarter (or half) is left sharp; the rest of the loop is planned again
+        consumed = q[0] if q else (big[1] if n > 1 else best)
+        return (f"loop{st + 1}", consumed, alts)
     return plan
 
 
@@ -431,13 +522,24 @@ def build_tower_body(pb, x, zt, az):
     so = math.sqrt(R_OUT ** 2 - two ** 2)                      # cup outer face: its corner on r 350 so the skirt ends inside it
     si = 341.0 + CUP_GAP
     sk = pb.sketch(b, "CupOutline", "XY", pd.off(0, 0, zt - CUP_D))
-    pb.poly(sk, [(CUP_S0, -two), (so, -two), (so, two), (CUP_S0, two), (CUP_S0, tw), (si, tw), (si, -tw), (CUP_S0, -tw)], "c", ("s", "t"))
+    # TR-7: plan chamfers on the four arm-end corners at s 295 (an r 1 there carries FilletJoinA round the arm end, correction 2). Inner corners 0.8 x 45;
+    # outer corners 0.4 along s x 0.8 along t, so the FilletJoinA end cap meets the plate underside in 5 / cos 26.6 = 5.59 (a 45 deg chamfer gives 7.07)
+    cc, (co_s, co_t) = BREAK_CHAMFER, CUP_END_CHAMFER
+    pb.poly(sk, [(CUP_S0 + co_s, -two), (so, -two), (so, two), (CUP_S0 + co_s, two), (CUP_S0, two - co_t), (CUP_S0, tw + cc), (CUP_S0 + cc, tw), (si, tw), (si, -tw),
+                 (CUP_S0 + cc, -tw), (CUP_S0, -tw - cc), (CUP_S0, -two + co_t)], "c", ("s", "t"))
     pb.pad(b, sk, CUP_D, "Cup")
-    sraw = P.cut(disc(R_OUT - SKIRT_W)).cut(poly([(0.0, -two), (600.0, -two), (600.0, two), (0.0, two)])).removeSplitter()
+    # TR-5: the skirt takes the cup outer rectangle into its plan and the r 344 face runs into the cup side outer face through an r 5 plan round;
+    # TR-4: no strip cut, the bump is a full skirt block, hollowed below by BumpBox
+    sraw = closing(union2(P.cut(disc(R_OUT - SKIRT_W)), poly([(SKIRT_CUP_S0, -two), (so, -two), (so, two), (SKIRT_CUP_S0, two)])), CUP_SKIRT_ROUND)
+    sraw = sraw.cut(poly([(SKIRT_CUP_S0 - 1.0, -tw), (si, -tw), (si, tw), (SKIRT_CUP_S0 - 1.0, tw)])).removeSplitter()
     sk = pb.sketch(b, "SkirtProfile", "XY", pd.off(0, 0, zt - SKIRT_D))
     for f in sraw.Faces:
-        pb.from_face(sk, f, "Skirt band: plan profile less r 344, outside the cup width.")
+        pb.from_face(sk, f, "Skirt: plan profile less r 344, with the cup outer rectangle from s %.0f and an r %.0f round at the cup side (TR-5); cup interior open." % (SKIRT_CUP_S0, CUP_SKIRT_ROUND))
     pb.pad(b, sk, SKIRT_D, "Skirt")
+    box = opening(poly([(so, -two), (BOX[0], -two), (BOX[0], two), (so, two)]), BOX[1])
+    sk = pb.sketch(b, "BumpBoxProfile", "XY", pd.off(0, 0, zt))
+    pb.from_face(sk, box, "Bump box (TR-4): s %.1f (cup back outer face) to %.1f, t +-%.1f, plan corners r %.0f; pocket down to the skirt foot." % (so, BOX[0], two, BOX[1]))
+    pb.pocket(b, sk, SKIRT_D, "BumpBox")
     lap = [(r * math.cos(math.radians(sg * JOINT_DEG)), r * math.sin(math.radians(sg * JOINT_DEG))) for sg in (-1, 1) for r in LAP_BOLT_R]
     holes = lap + [(326.0, -15.0), (326.0, 15.0)]
 
@@ -448,12 +550,16 @@ def build_tower_body(pb, x, zt, az):
             return True
         if not convex and bb.XMax <= si + 0.05 and abs(cy) <= tw + 0.05 and bb.XMin >= CUP_S0 - 0.05 and bb.ZMax <= zt + 0.05:
             return True                                                       # cup interior: sharp, the tower head seats there
+        if not convex and bb.XMax < CUP_S0 + BREAK_CHAMFER + 3.0 and tw - 0.05 <= abs(cy) <= two + FIL_JOIN + 0.05 and bb.ZMin >= zt - 0.05:
+            return True                                                       # cup side-wall end (and its FilletJoinA end cap) to plate underside (s 295): residual class, sharp
         return False
     fr = {}
     tip = b.Tip
     if fillets_on():
         pb.doc.recompute()
-        tip, fr["joinA_edges"], fr["joinA_log"] = chain(pb, b, b.Tip, "tower/joinA", "FilletJoinA", concave_planner(excl))
+        tip, fr["boxfloor_edges"], fr["boxfloor_log"] = chain(pb, b, b.Tip, "tower/boxfloor", "BoxFloor", box_floor_planner((so, BOX[0], two), zt))
+        tip, fr["joinA_edges"], fr["joinA_log"] = chain(pb, b, b.Tip, "tower/joinA", "FilletJoinA", concave_planner(excl, zt))
+        tip, fr["platebreak_edges"], fr["platebreak_log"] = chain(pb, b, b.Tip, "tower/platebreak", "PlateBreak", plate_break_planner(zt))
     gs, gl = [], []
     k = 1
     for sg in (-1, 1):                                          # cup side walls: tangential gussets at s 320
@@ -461,11 +567,7 @@ def build_tower_body(pb, x, zt, az):
         gl.append(((320.0, 0.0), 90.0 * sg, 72.0, two - 1.0, zt, CUP_D - 2.0))
         gs.append(("cup side", 320.0, sg))
         k += 1
-    for t in (-20.0, 20.0):                                     # cup outer wall: radial gussets onto the bump
-        gusset(pb, b, f"Gusset{k}", (0.0, t), 0.0, BUMP[1] - 5.0, so - 1.0, zt, CUP_D - 2.0)
-        gl.append(((0.0, t), 0.0, BUMP[1] - 5.0, so - 1.0, zt, CUP_D - 2.0))
-        gs.append(("cup outer", t))
-        k += 1
+    # TR-4: the cup outer gussets (t +-20) are gone; the bump box walls carry the bump plate
     for phi in (-23.0, -15.0, 15.0, 23.0):                      # skirt: radial gussets
         seg = ray_segments(P, (0.0, 0.0), phi)[-1]
         r_si = seg[1] - SKIRT_W
@@ -476,6 +578,7 @@ def build_tower_body(pb, x, zt, az):
         k += 1
     if fillets_on():
         pb.doc.recompute()
+        tip, fr["gbreak_edges"], fr["gbreak_log"] = chain(pb, b, b.Tip, "tower/gbreak", "GussetBreak", gusset_break_planner(gl))
         tip, fr["joinB_edges"], fr["joinB_log"] = chain(pb, b, b.Tip, "tower/joinB", "FilletJoinB", gusset_planner(gl))
     sk = pb.sketch(b, "RodCentres", "XY", pd.off(0, 0, zt + PLATE_T))
     ext5.circles(pb, sk, [(326.0, -15.0), (326.0, 15.0)], ROD_HOLE, "r")
@@ -498,6 +601,42 @@ def build_tower_body(pb, x, zt, az):
             EDGE_CACHE["tower/sharp"] = sharp_count(sh, excl, ztop)
         fr["sharp"] = EDGE_CACHE["tower/sharp"]
     return b, {"plan_half_deg": hl, "cup_outer_s": so, "gussets": gs, "lap_bolts": lap, "fillets": fr}
+
+
+def round_gusset(Oi, P, ray_ang, pb, b, z_under):
+    """TR-6: the Oi concave round (radius closing 25 + skirt 6) on the side of the old ray at ray_ang. Gusset origin = round centre, direction through
+    the round's angular midpoint, wall leg d1 = round radius, tip d0 = d1 + min(reach, plate edge - 6 - d1). The wall normal at the landing point is read
+    from the built Body (skirt inner face) and its deviation from the gusset direction logged (acceptance 1 deg)."""
+    import Part
+    want = 25.0 + SKIRT_W
+    arcs = [e for e in Oi.Edges if type(e.Curve).__name__ == "Circle" and abs(e.Curve.Radius - want) < 1e-3
+            and (e.Curve.Center.y > 0) == (ray_ang > 0)]
+    if len(arcs) != 1:
+        raise RuntimeError(f"TR-6: {len(arcs)} Oi rounds of r {want} on the {ray_ang:+.0f} side")
+    e = arcs[0]
+    ctr = e.Curve.Center
+    m = emid(e)
+    ang = math.degrees(math.atan2(m.y - ctr.y, m.x - ctr.x))
+    c = (ctr.x, ctr.y)
+    d1 = e.Curve.Radius
+    seg = [sg for sg in ray_segments(P, c, ang) if sg[0] <= d1 + 1e-6 <= sg[1] + 1e-6]
+    d_edge = seg[0][1]
+    d0 = d1 + min(BRIDGE_GUSSET_REACH, d_edge - 6.0 - d1)
+    sh = b.Tip.Shape.copy()
+    sh.Placement = pd._App().Placement()
+    q = V(m.x, m.y, z_under - SKIRT_D / 2.0)
+    best = None
+    for f in sh.Faces:
+        d = f.distToShape(Part.Vertex(q))[0]
+        if best is None or d < best[0]:
+            best = (d, f)
+    u, v = best[1].Surface.parameter(q)
+    n = best[1].normalAt(u, v)
+    g = V(math.cos(math.radians(ang)), math.sin(math.radians(ang)), 0.0)
+    dev = math.degrees(math.acos(min(1.0, abs(n.x * g.x + n.y * g.y) / max(1e-12, math.hypot(n.x, n.y)))))
+    stage(f"TR6_AIM ray {ray_ang:+.0f}: centre ({ctr.x:.3f}, {ctr.y:.3f}) r {d1:.3f} ang {ang:.3f} landing ({m.x:.2f}, {m.y:.2f}) plate edge {d_edge:.2f} "
+          f"tip {d0:.2f} (reach {d0 - d1:.2f}) wall normal dev {dev:.3f} deg (face dist {best[0]:.3f})")
+    return c, ang, d1, d0, dev
 
 
 def build_bridge_body(pb, lobe, zt):
@@ -523,21 +662,30 @@ def build_bridge_body(pb, lobe, zt):
     fr = {}
     if fillets_on():
         pb.doc.recompute()
-        _, fr["joinA_edges"], fr["joinA_log"] = chain(pb, b, b.Tip, "bridge/joinA", "FilletJoinA", concave_planner(excl))
+        _, fr["joinA_edges"], fr["joinA_log"] = chain(pb, b, b.Tip, "bridge/joinA", "FilletJoinA", concave_planner(excl, zb))
+        _, fr["platebreak_edges"], fr["platebreak_log"] = chain(pb, b, b.Tip, "bridge/platebreak", "PlateBreak", plate_break_planner(zb))
     Oi = off2(O, -SKIRT_W)
     gs, gl = [], []
     k = 1
     rays = [((0.0, 0.0), phi) for phi in (-20.0, -12.0, 0.0, 12.0, 20.0)] + [((MOTOR_V_MAX, -MOTOR_HALF_W), -45.0), ((MOTOR_V_MAX, MOTOR_HALF_W), 45.0)]
     for c, ang in rays:
+        if abs(abs(ang) - 12.0) < 1e-9 and c == (0.0, 0.0):     # TR-6: gussets 2 and 4 square to the Oi concave round they land on
+            c, ang, d1, d0, dev = round_gusset(Oi, P, ang, pb, b, zb)
+            gusset(pb, b, f"Gusset{k}", c, ang, d0, d1, zb, SKIRT_D - 2.0)
+            gl.append((c, ang, d0, d1, zb, SKIRT_D - 2.0))
+            gs.append(("round", [round(c[0], 3), round(c[1], 3)], round(ang, 3), round(d0, 2), round(d1, 2), "wall normal dev %.3f deg" % dev))
+            k += 1
+            continue
         seg = ray_segments(P, c, ang)[-1]
         r_si = ray_segments(Oi, c, ang)[-1][1]
-        r_tip = max(seg[0] + 6.0, r_si - 40.0)
+        r_tip = max(seg[0] + BRIDGE_TIP_EDGE, r_si - 40.0)
         gusset(pb, b, f"Gusset{k}", c, ang, r_tip, r_si, zb, SKIRT_D - 2.0)
         gl.append((c, ang, r_tip, r_si, zb, SKIRT_D - 2.0))
         gs.append((c, ang, round(r_tip, 2), round(r_si, 2)))
         k += 1
     if fillets_on():
         pb.doc.recompute()
+        _, fr["gbreak_edges"], fr["gbreak_log"] = chain(pb, b, b.Tip, "bridge/gbreak", "GussetBreak", gusset_break_planner(gl))
         _, fr["joinB_edges"], fr["joinB_log"] = chain(pb, b, b.Tip, "bridge/joinB", "FilletJoinB", gusset_planner(gl))
     sk = pb.sketch(b, "LapCentres", "XY", pd.off(0, 0, zb + PLATE_T))
     ext5.circles(pb, sk, lap, M6_HOLE, "l")
@@ -633,17 +781,17 @@ def main():
         if builder == "tower":
             feats_txt = ["plate 12 on the tower stop face z_S %.2f to %.2f: ring band r %.0f to %.0f over tower azimuth +-%.2f, bump to s %.0f over the cup" % (zt, zt + PLATE_T, R_IN, R_OUT, info[shapes[0][0]]["plan_half_deg"], BUMP[1]),
                          "U cup down round the 60 x 60 tower head, %.1f clearance per side, walls 6.0, %.0f deep (z_S %.2f to %.2f), open inboard; inside corners left sharp for the tower edges" % (CUP_GAP, CUP_D, zt - CUP_D, zt),
-                         "outer skirt 6 x 30 under the arcs; 10 triangular gussets 5 thick (2 on the cup side walls, 2 on the cup outer wall, 4 radial on the skirt)",
+                         "outer skirt 6 x 30 under the arcs, run into the cup side outer faces through r %.0f plan rounds (TR-5); bump box under the bump: walls 6.0 x 30 on three sides, s %.1f to %.0f, t +-%.1f, plan corners r %.0f, floor fillet r %.0f (TR-4); 6 triangular gussets 5 thick (2 on the cup side walls, 4 radial on the skirt)" % (CUP_SKIRT_ROUND, info[shapes[0][0]]["cup_outer_s"], BOX[0], 30.0 + CUP_GAP + 6.0, BOX[1], BOX[2]),
                          "hold-down: 2 x D9.0 at s 326, t +-15 on the existing M8 tie-down rods (tower.rod); rods lengthen to 330 (M8 4.8), nut + ISO 7093 M8 washer on the plate top; the stop-face nut stays as the tower lock nut",
                          "lap ends at tower azimuth +-30: 2 x D6.6 at r 303 / 330 per end, captive M6 nut hex pockets AF 10.2 x 5.5 in the underside; bridge pieces stack on top (M6 x 30 ISO 4762 + washer)",
-                         "fillets: r 5 plate / cup / skirt junctions in one feature before the gussets (FilletJoinA), r 5 per gusset (FilletJoinB, gusset nose 10), 0.6 x 45 bed-face outline chamfer, r 1 breaks per face loop on the free edges; cup interior, hole and nut-pocket mouths sharp",
+                         "fillets: r 5 box floor loop (BoxFloor), r 5 plate / cup / skirt junctions in one feature before the gussets (FilletJoinA), r 1 on the free plate underside outline (PlateBreak), r 5 per gusset (FilletJoinB, gusset nose 10), 0.6 x 45 bed-face outline chamfer, r 1 breaks per face loop on the free edges (0.8 x 45 chamfer where r 1 is refused); cup interior, cup side-wall ends, hole and nut-pocket mouths sharp",
                          "print: PLA, plate top face on the bed, cup and skirt up; spin and extents per instance in print_placement"]
         else:
             feats_txt = ["plate 12 at z_S %.2f to %.2f (stacked on the tower-piece ends): ring band r %.0f to %.0f over lobe azimuth +-%.2f, bulge round the motor keep-out" % (zt + PLATE_T, zt + 2 * PLATE_T, R_IN, R_OUT, info[shapes[0][0]]["plan_half_deg"]),
                          "keep-out: te_motor_envelope n23 plan |u| %.1f, radial to %.2f, plus g_min %.0f; bulge band %.0f wide outboard of it; plan rounds r 25 concave, r 4 convex" % (MOTOR_HALF_W, MOTOR_V_MAX, G_MIN, BULGE_W),
-                         "outer skirt 6 x 30 under the outer outline to lobe azimuth +-%.2f (stops 0.6 short of the tower-piece end face); 7 triangular gussets 5 thick" % info[shapes[0][0]]["skirt_end_deg"],
+                         "outer skirt 6 x 30 under the outer outline to lobe azimuth +-%.2f (stops 0.6 short of the tower-piece end face); 7 triangular gussets 5 thick (2 and 4 square to the skirt's concave rounds, from the round centre, TR-6)" % info[shapes[0][0]]["skirt_end_deg"],
                          "lap tabs at lobe azimuth +-30 rest on the tower-piece ends: 2 x D6.6 at r 303 / 330 per end (M6 x 30 into the tower-piece captive nuts)",
-                         "fillets: r 5 plate / skirt junctions in one feature before the gussets (FilletJoinA), r 5 per gusset (FilletJoinB, gusset nose 10), 0.6 x 45 bed-face outline chamfer, r 1 breaks per face loop on the free edges; lap-hole mouths sharp",
+                         "fillets: r 5 plate / skirt junctions in one feature before the gussets (FilletJoinA), r 1 on the free plate underside outline (PlateBreak), r 5 per gusset (FilletJoinB, gusset nose 10), 0.6 x 45 bed-face outline chamfer, r 1 breaks per face loop on the free edges (0.8 x 45 chamfer where r 1 is refused); lap-hole mouths sharp",
                          "print: PLA, plate top face on the bed, skirt up; spin and extents per instance in print_placement"]
         L.export_part(part, shapes, {"module": "build_parts/pd_top_ring.py", "make": "printed PLA (Quinn ruling 22, 2026-12-11)", "material": "PLA",
                                      "print_placement": {i: dict(bed[i], face_on_bed="plate top (part flipped)") for i in bed},

@@ -29,15 +29,15 @@ Quinn's top tie ring (ruling 22; build_parts/pd_top_ring.py), records in parts_c
 
 | Id | Cache part | Qty | Hours | Hours total | Material | Reason | Orientation | Round | Envelope | Fits | Mass kg each | Hours basis | Real hours |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| TP-15 | top_ring_bridge | 3 | 6.18 | 18.54 | PLA |  | bed face: plate top (part flipped); spin on the bed deg: top_ring_bridge_90 135, top_ring_bridge_210 15, top_ring_bridge_330 75 (record print_placement) | no | 283.5 x 283.5 x 42.0 | yes | 0.485 | ratio |  |
-| TP-16 | top_ring_tower | 3 | 7.00 | 21.00 | PLA |  | bed face: plate top (part flipped); spin on the bed deg: top_ring_tower_a 165, top_ring_tower_b 15, top_ring_tower_c 135 (record print_placement) | no | 282.8 x 282.8 x 52.0 | yes | 0.551 | ratio |  |
+| TP-15 | top_ring_bridge | 3 | 6.19 | 18.57 | PLA |  | bed face: plate top (part flipped); spin on the bed deg: top_ring_bridge_90 135, top_ring_bridge_210 15, top_ring_bridge_330 75 (record print_placement) | no | 283.5 x 283.5 x 42.0 | yes | 0.486 | ratio |  |
+| TP-16 | top_ring_tower | 3 | 7.05 | 21.15 | PLA |  | bed face: plate top (part flipped); spin on the bed deg: top_ring_tower_a 165, top_ring_tower_b 15, top_ring_tower_c 45 (record print_placement) | no | 282.8 x 282.8 x 52.0 | yes | 0.555 | ratio |  |
 
-Top tie ring subtotal 39.54 h.
+Top tie ring subtotal 39.72 h.
 
 ## Total
 
 | Id | Cache part | Qty | Hours | Hours total | Note |
 |---|---|---|---|---|---|
-| TOTAL |  |  | 157.64 | 157.64 | top end 118.10 h + top tie ring 39.54 h |
+| TOTAL |  |  | 157.82 | 157.82 | top end 118.10 h + top tie ring 39.72 h |
 
-Sean's jig 298.3 h (results/step8_print_time.json) plus the top end and top tie ring 157.6 h: 455.9 h on the one printer. Sean's release cap is 300 h for his jig alone (release/release_check.py HOURS_CAP); his 298.3 h is under it; the top-end and top tie ring hours are outside its scope.
+Sean's jig 298.3 h (results/step8_print_time.json) plus the top end and top tie ring 157.8 h: 456.1 h on the one printer. Sean's release cap is 300 h for his jig alone (release/release_check.py HOURS_CAP); his 298.3 h is under it; the top-end and top tie ring hours are outside its scope.
