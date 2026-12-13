@@ -1064,6 +1064,10 @@ te_flange:
   plug: {value: [10.25, 109.0, -12.0, 0.0], unit: "mm", source: "lid plug [r_in = te_rod.clear_bore_d / 2, r_out, z0, z1] z_F; build_parts/pd_te_drill_flange_6a.py PLUG (12.6.6a merge 10)", status: DECLARED}
   skirt: {value: [118.0, 126.5, -24.0], unit: "mm", source: "skirt [r_in = cup OD / 2, r_out, foot z_F]; build_parts/pd_te_drill_flange_6a.py SKIRT (12.6.6a merge 10)", status: DECLARED}
   skirt_fillets: {value: [1.0, 5.0], unit: "mm", source: "skirt [edge break, junction fillet]; build_parts/pd_te_drill_flange_6a.py SKIRT_F (12.6.6a merge 10)", status: DECLARED}
+  plug_pocket: {value: [32.0, 103.0, -12.0, 9.0], unit: "mm", source: "lid plug underside pocket [hub r, rim r, mouth z_F, floor z_F]; build_parts/pd_te_drill_flange_6a.py POCKET; Designer Wave 2 DF-1 (12.6.7 merge 11; 12.6.6a style pass)", status: DECLARED}
+  plug_ribs: {value: [3.0, 65.0, 68.0], unit: "mm", source: "pocket ribs [radial rib t (12 on te_flange.joint theta), ring rib r0, r1]; build_parts/pd_te_drill_flange_6a.py RIBS; Designer Wave 2 DF-1 (12.6.7 merge 11; 12.6.6a style pass)", status: DECLARED}
+  plug_pocket_fillets: {value: [5.0, 3.0, 1.0], unit: "mm", source: "pocket fillets [cell corner, floor, mouth]; build_parts/pd_te_drill_flange_6a.py POCKET_F; Designer Wave 2 DF-1 (12.6.7 merge 11; 12.6.6a style pass)", status: DECLARED}
+  skirt_scallop: {value: [22.0, -8.0, 8.0, 5.0], unit: "mm", source: "skirt scallops between the joint pads [pad width, cut top z_F, U corner r, pad corner r]; build_parts/pd_te_drill_flange_6a.py SCALLOP; Designer Wave 2 DF-1 (12.6.7 merge 11; 12.6.6a style pass)", status: DECLARED}
 
 te_pinion:
   z: {value: 16, unit: "", source: "pinion teeth (LR6 REC_i6.Zp)", status: DECLARED}
@@ -1219,10 +1223,9 @@ te_backcap:
   lip: {value: [73.2, 1.7], unit: "mm", source: "lip [inner r, height]; build_parts/pd_te_backcap.py LIP (12.6.6a merge 10)", status: DECLARED}
   lobe: {value: [7.5, 5.0], unit: "mm", source: "fastener lobe [r, sketch fillet]; build_parts/pd_te_backcap.py LOBE (12.6.6a merge 10)", status: DECLARED}
   style: {value: [5.0, 1.0], unit: "mm", source: "[junction fillet, edge break]; build_parts/pd_te_backcap.py JUNCTION_F, EDGE_F (12.6.6a merge 10)", status: DECLARED}
-  lobe_junction_fillet: {value: 3.0, unit: "mm", source: "3D lobe junction fillet; build_parts/pd_te_backcap.py LOBE_3D_F (12.6.6a merge 10)", status: DECLARED}
-  gusset: {value: [24.0, 35.0, 4.0], unit: "mm", source: "skirt gusset [radial, down, thickness]; build_parts/pd_te_backcap.py GUSSET (12.6.6a merge 10)", status: DECLARED}
   c1: {value: {n: 12, theta0: 0.0, below_end: 69.93, bear_r: 88.875, cb_d: 11.5}, unit: "mm, deg", source: "C1 radial M6 to the outer barrel: count, first azimuth, axis below the tube end (Quinn DRILL GUIDE.step), head bearing r, counterbore d; build_parts/pd_te_backcap.py C1 (12.6.6a merge 10)", status: DECLARED}
   c2_port: {value: {n: 6, theta0: 30.0, z: -124.0, d: 11.0}, unit: "mm, deg", source: "floor access ports for the C2 spigot screws: count, first azimuth, z_F, d; build_parts/pd_te_backcap.py PORT (12.6.6a merge 10)", status: DECLARED}
+  web: {value: [32.0, 5.0, 5.0], unit: "mm", source: "revolved 45 deg web under the floor [drop below the floor = skirt OD to wall OD 118 - 86, convex r at the wall OD, concave r at the skirt OD]; build_parts/pd_te_backcap.py WEB; Designer Wave 2 BC-1; retires te_backcap.gusset and te_backcap.lobe_junction_fillet (12.6.7 merge 11; 12.6.6a style pass)", status: DECLARED}
 
 te_psru:
   ring_count: {value: 2, unit: "", source: "two 100T ring gears, input and output stage (PG; 12.5 F11 size)", status: DECLARED}
@@ -1290,7 +1293,7 @@ te_psru:
   bore_lead_in: {value: 0.5, unit: "mm", source: "0.5 x 45 lead-in at both planet-bore mouths (step12.6.5_key_proposals_c3.md)", status: DECLARED}
   pin_hole_lead_in: {value: 0.5, unit: "mm", source: "0.5 x 45 press-in lead-in at the mouths of the te_spider_out pin holes (z_F -102.30), te_spider_in pin holes and bushing counterbore (z_F -26.20); holes stay line to line (step12.6.5_key_proposals_c3.md)", status: DECLARED}
   ring_roof_od_margin: {value: 0.05, unit: "mm", source: "R-B6-2: ring-pin hole roof box in te_ring_out and te_ring_in ends with its corners at the ring OD (te_geo_psru blank disc_r 110) - margin = 109.95; r_end = sqrt(109.95^2 - 2^2) = 109.932; no roof face reaches the OD (step12.6.5_key_proposals_c3.md, Merge 9 proposal)", status: DECLARED}
-  housing_screw: {value: {n: 6, theta0: 0.0, z: -64.9, r: [99.0, 110.0], bear_r: 114.2, clr_d: 6.6, cb_d: 11.5}, unit: "mm, deg", source: "housing anti-rotation radial M6 (C0): count, first azimuth, axis z_F, thread core r span (from r 98 after the 1.0 tool run-in), backcap head bearing r, backcap clearance d, backcap counterbore d; build_parts/pd_te_psru_housing.py HS and build_parts/pd_te_backcap.py HS (n, theta0, z agree) (12.6.6a merge 10)", status: DECLARED}
+  housing_screw: {value: {n: 6, theta0: 0.0, z: -64.9, r: [97.0, 110.0], bear_r: 114.2, clr_d: 6.6, cb_d: 11.5, screw: "ISO 7380 M6 x 16", length: 16.0, tip_r: 98.2}, unit: "mm, deg", source: "housing anti-rotation radial M6 (C0): count, first azimuth, axis z_F, thread r span through: thread from the r 97 bore (tool from r 96) to the OD r 110, through hole (human ruling, printed radial M6 holes are through; was r [99.0, 110.0] blind), backcap head bearing r, backcap clearance d, backcap counterbore d, screw ISO 7380 M6 x 16, length 16, tip r = bear_r - length = 98.2 (>= 97.5 rule); build_parts/pd_te_psru_housing.py HS and HS_SCREW, build_parts/pd_te_backcap.py HS (n, theta0, z, bear_r, clr_d, cb_d agree) (12.6.7 merge 11 correction; 12.6.6a merge 10)", status: DECLARED}
   housing_z: {value: [-116.5, -40.2], unit: "mm", source: "te_psru_housing band z_F; build_parts/pd_te_psru_housing.py H_Z (12.6.6a merge 10)", status: DECLARED}
   housing_band_r: {value: 103.0, unit: "mm", source: "housing band inner radius (= te_backcap.spacer_r[0]); build_parts/pd_te_psru_housing.py BAND_R (12.6.6a merge 10)", status: DECLARED}
   housing_blank_r: {value: 90.0, unit: "mm", source: "ring blank inner radius, inside the ring cutters and removed by them; build_parts/pd_te_psru_housing.py BLANK_IN_R (12.6.6a merge 10)", status: DECLARED}
@@ -1300,6 +1303,8 @@ te_psru:
   spigot_fillets: {value: [5.0, 0.5], unit: "mm", source: "spigot [junction r, foot lead-in]; build_parts/pd_te_spider_out_6a.py SPIGOT_F (12.6.6a merge 10)", status: DECLARED}
   spigot_gusset: {value: [14.0, 16.0, 4.0, 6, 60.0], unit: "mm, -, deg", source: "spigot gussets [radial, down, thickness, n, theta0]; build_parts/pd_te_spider_out_6a.py GUSSET (12.6.6a merge 10)", status: DECLARED}
   spigot_screw: {value: {n: 6, theta0: 30.0, z: -124.0}, unit: "mm, deg", source: "spigot radial M6 (C2, C0 threads): count, first azimuth, axis z_F; build_parts/pd_te_spider_out_6a.py C0 (12.6.6a merge 10)", status: DECLARED}
+  housing_edges: {value: [1.0, 1.0, 0.5], unit: "mm", source: "te_psru_housing edges [OD bed-face chamfer, OD top r, bottom bore chamfer]; build_parts/pd_te_psru_housing.py EDGE; Designer Wave 2 HS-1 (12.6.7 merge 11; 12.6.6a style pass)", status: DECLARED}
+  post_fillets: {value: [2.5, 1.0], unit: "mm", source: "te_spider_out posts [root r on the disc top as built, top OD break]; requested root r 3.0 (Designer Wave 2 SO-2, builder POST_F[0]); r 3 refused by OCCT (post OD r 88, rim r 1 outer break from r 91), builder tries 3, 2.5, 2, 1.5 and r 2.5 landed (step12.6.6a_style_engineer.md section 2); build_parts/pd_te_spider_out_6a.py POST_F (12.6.7 merge 11; 12.6.6a style pass)", status: DECLARED}
 
 te_sun:
   socket_af: {value: 16.0, unit: "mm", source: "sun-shaft hex socket across flats = te_rod.af (DN 32 (e)) (formula build_parts/te_keys.py DERIVED)", status: DERIVED}
@@ -1379,6 +1384,11 @@ te_mass:
 
 te_style:
   edge_break: {value: 1.0, unit: "mm", source: "r 1 edge break on PLA restyle parts (gameplan 12.6.6a D); build_parts/pd_te_spider_out_6a.py EDGE_F (12.6.6a merge 10)", status: DECLARED}
+
+te_top_ring:
+  gusset_nose: {value: 10.0, unit: "mm", source: "gusset tip nose height, room for the r 5 blend to end on (was 6); build_parts/pd_top_ring.py GUSSET_NOSE; Designer Wave 2 TR-1; builder marker names top_ring.gusset_nose, section te_ prefixed for the jig_scope split (TE-P3, TE-P4, P7) (12.6.7 merge 11; 12.6.6a style pass)", status: DECLARED}
+  bed_chamfer: {value: 0.6, unit: "mm", source: "0.6 x 45 chamfer on the plate top (bed face) outline; build_parts/pd_top_ring.py BED_CHAMFER; Designer Wave 2 TR-2; builder marker names top_ring.bed_chamfer, section te_ prefixed for the jig_scope split (12.6.7 merge 11; 12.6.6a style pass)", status: DECLARED}
+  break_skip: {value: [3.0, 2.5], unit: "mm", source: "r 1 edge break skip rule [skip edges under this length, skip edges of faces under this width]; build_parts/pd_top_ring.py BREAK_MIN_LEN, BREAK_MIN_FACE; Designer Wave 2 TR-2; builder marker names top_ring.break_skip, section te_ prefixed for the jig_scope split (12.6.7 merge 11; 12.6.6a style pass)", status: DECLARED}
 
 te_c0:
   rmin: {value: 2.46662, unit: "mm", source: "printed M6 x 1 thread minor radius, CD Bearing Outer Race.step (root) thread faces; build_parts/te_6a_common.py THR (12.6.6a merge 10)", status: MEASURED}
