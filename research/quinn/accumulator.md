@@ -1,5 +1,5 @@
 # Accumulator: Core Cutter Test Jig
-## Last updated: 2026-12-12 (Step 12.6.7 close)
+## Last updated: 2026-12-13 (Step 12.6 close)
 
 ### The Manager
 - Step 0 open: scoped as drafting variant; set launch order (Engineer, Software Engineer, then four parallel reviewers, Designer, Engineer revise); named Motor Designer, Space Resources Engineer, Recruiter as not needed, with revisit triggers (spindle drive in jig scope; TRL claim in report; ergonomic/tolerancing gap).
@@ -26,6 +26,9 @@
   Correction received: M1 had Sean rebuild drill_ring before anyone checked the existing lobe holes; SE 1 showed they fit; orchestrator withdrew the rebuild. Lesson: in an open, check whether an existing interface serves before moving its ownership.
 - Step 12.6.7 Release: open (10 stale-entry corrections S1 to S10 governing over the entry text, 7 sub-steps, D1 top tie ring in print_list, D2 TE-L5 default from params). Close: READY; s1/s2/s4/s6/s6a/s7 123 passed, s7 17, test_params_bom 213; S1 to S10 confirmed in the tables; 7.6 gates pass. Carried: G1, G2 (Sean: top ring final, gen_release one-line fix, big STEP route).
   Lesson: the open named the top ring section `top_ring:`; the jig/te_ split in the tests forced `te_top_ring`. Check section names against the test scope split before naming a params section.
+- Step 12.6 close (12.6.8 lean): CLOSED; test_topend 155 passed after the sign, probes stand from last green runs (R2/R3), no reruns. Carried: buy list open with Quinn, top tie ring to 12.7, release sub-step 3 held.
+  Lesson: checks cost days in 12.6.5 to 12.6.8 (probe runs of 2 to 5 h, reruns, wrappers) while visible design stalled. Check budget is now minutes per part.
+  Lesson: when inputs are unchanged since a green run, the result stands; rule it in the open and skip the rerun.
 
 ### The Loftsman
 - Position: analytic definition before any solid; Tr 60 x 8 is impossible (60 mm major is smaller than a 90 to 105 mm core); thread major is an output of the radial chain (about 165 mm at 20 degree cone); 45/45 trapezoid; releasing cone; alternating slits; 7 collets at 2.5 mm; holding torque about 6.9 to 8.1 N m at 12 N m nut torque.
@@ -66,6 +69,7 @@
 - Step 12.6.6a: wrote `-m s6a` (TE-6A1 to 6A8, 9 controls green, red baseline) and retired TE-K1 to K5; fixed the TE-6A2 reader bug (fadb14c); swept code hits on retired parts (te_assemble and probe record readers skip build logs, STACK/TE-M6 on te_backcap and te_psru_housing, release fastener table to ISO 7380 button heads, banned word in probe_topend_clash). Diagnosed Sean's gen_release KeyError on our top_ring records and wrote his one-line fix; our generator filters them in-process. Accepted in full; s6a 18 passed at close.
   Weakness: probe_topend_6a as first written had four defects found only by the integration run (radial holes on one line merged, I4; distance never measured on clear rows, I5; insertion pairs not skipping meshes; no timeout fallback, I6). Lesson: give each probe check a fixture with the geometry class it will meet (opposite radial holes, gear bodies, guard timeouts) before the first full run.
 - Step 12.6.7: s7 baseline (8 red, all MISSING); TE-L5 amended to read te_mass.print_material.default with control test_ctrl_TE_L5_default_material_from_params red first (three cases, including a params default flip); support-box fixtures to CF-PC with reason; ALLOWED_P4_COMMIT for 7911a98 scoped to three source-text keys. Accepted. Corrected the brief: REL_FILES holds six files, renders.md is untested.
+- Step 12.6.8: one full run 154 passed, TE-X2 the only red; check results signed, rerun 155 passed. TE-B10 (495a5c1) and TE-B11 (20d5ebc) fixed with controls red first.
 
 ### The Systems Engineer
 - Position: no load case, force loop ambiguous, release undefined, binding tolerance is core versus iris aperture, hard-stop load path runs through a printed nut, hand-off to upper assembly lacks an interface, test plan covers parts not the system, report overstates its thesis, about 60 tests suffice.
