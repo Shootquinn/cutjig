@@ -50,3 +50,27 @@ MEASURED, after the rename to te_top_ring:
 - Extra, `-m s1`: TE-P1 to TE-P3 green on the new te_ keys. TE-P4 red, existing before this merge: commit 7911a98 ("quinn: work order folded into gameplan Scope") changed core.diameters, drill.tube_od and one more non-te_ leaf. TE-P4 reads committed history only; this merge adds nothing to it. Owner: Software Engineer (ALLOWED_P4 entry or a ruling on 7911a98), through the orchestrator.
 
 Files written: params.yaml; `research/quinn/cr_scratch/step12.6.7_params/pending_check.py`, `pending_check.txt`. Pre-merge copy of params.yaml in the session scratchpad only.
+
+## Merge 12
+
+Source: research/quinn/cr_scratch/step12.6.7_build_engineer.md section "PARAMS-PENDING keys for merge 12"; builder build_parts/pd_top_ring.py at d377630. Record and builder agree on all nine values (MEASURED, read of both files; no difference to report).
+
+Keys added to te_top_ring, all DECLARED:
+
+| Key | Value | Constant |
+|---|---|---|
+| te_top_ring.bump | [320.0, 382.0, 42.4] mm (half width was 44.0) | BUMP (TR-4) |
+| te_top_ring.box | [376.0, 8.0, 5.0] mm | BOX (TR-4) |
+| te_top_ring.cup_skirt_round | 5.0 mm | CUP_SKIRT_ROUND (TR-5) |
+| te_top_ring.skirt_cup_s0 | 300.0 mm | SKIRT_CUP_S0 (TR-5) |
+| te_top_ring.plate_break | 1.0 mm | PLATE_BREAK (TR-7) |
+| te_top_ring.break_chamfer_fallback | 0.8 mm | BREAK_CHAMFER (TR-7) |
+| te_top_ring.bridge_gusset_round_aim | 40.0 mm (tip reach) | BRIDGE_GUSSET_REACH (TR-6) |
+| te_top_ring.cup_end_chamfer | [0.4, 0.8] mm | CUP_END_CHAMFER (TR-7) |
+| te_top_ring.bridge_tip_edge | 8.0 mm (was 6.0) | BRIDGE_TIP_EDGE |
+
+The three 12.6.6a markers now read te_top_ring.<leaf> in the builder (merge 11 correction 2 closed); the check script alias stays harmless.
+
+PARAMS-PENDING check, five builders (MEASURED, `step12.6.7_params/pending_check_m12.txt`): 50 constants, 49 match, 0 absent; pd_top_ring.py 12 of 12 match. The one mismatch is unchanged from merge 11: POST_F 3.0 requested against te_psru.post_fillets 2.5 landed (merge 11 correction 3).
+
+Tests (MEASURED): `-m s1` 4 passed (TE-P4 green after c2b0bec); `-m s2` 16 passed; tests/test_params_bom.py 213 passed.

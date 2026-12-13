@@ -1,0 +1,51 @@
+OK       pd_te_backcap.py:27 CUP_R -> te_backcap.wall_r builder=[110.0, 118.0] params=[110.0, 118.0]
+OK       pd_te_backcap.py:28 FLOOR_Z -> te_backcap.floor_z builder=[-132.0, -116.5] params=[-132.0, -116.5]
+OK       pd_te_backcap.py:29 FLOOR_IR -> te_backcap.floor_ir builder=81.0 params=81.0
+OK       pd_te_backcap.py:30 SKIRT_R -> te_backcap.skirt_r builder=86.0 params=86.0
+OK       pd_te_backcap.py:31 SKIRT_BOT_Z -> te_backcap.skirt_bot_z builder=-217.0 params=-217.0
+OK       pd_te_backcap.py:32 SKIRT_BORE_R -> te_backcap.skirt_bore_d builder=152.6 params=152.6
+OK       pd_te_backcap.py:33 TUBE_END_Z -> te_backcap.tube_end_z builder=-138.0 params=-138.0
+OK       pd_te_backcap.py:34 LIP -> te_backcap.lip builder=[73.2, 1.7] params=[73.2, 1.7]
+OK       pd_te_backcap.py:35 LOBE -> te_backcap.lobe builder=[7.5, 5.0] params=[7.5, 5.0]
+OK       pd_te_backcap.py:36 JUNCTION_F/EDGE_F -> te_backcap.style builder=[5.0, 1.0] params=[5.0, 1.0]
+OK       pd_te_backcap.py:37 WEB -> te_backcap.web builder=[32.0, 5.0, 5.0] params=[32.0, 5.0, 5.0]
+OK       pd_te_backcap.py:38 SEAM -> te_backcap.seam_deg builder=7.5 params=7.5
+OK       pd_te_backcap.py:39 C1 -> te_backcap.c1 builder={"n": 12.0, "theta0": 0.0, "below_end": 69.93, "bear_r": 88.875, "cb_d": 11.5} params={"n": 12.0, "theta0": 0.0, "below_end": 69.93, "bear_r": 88.875, "cb_d": 11.5}
+OK       pd_te_backcap.py:40 HS -> te_psru.housing_screw builder={"n": 6.0, "theta0": 0.0, "z": -64.9, "bear_r": 114.2, "clr_d": 6.6, "cb_d": 11.5} params={"n": 6.0, "theta0": 0.0, "z": -64.9, "r": [97.0, 110.0], "bear_r": 114.2, "clr_d": 6.6, "cb_d": 11.5, "screw": "ISO 7380 M6 x 16", "length": 16.0, "tip_r": 98.2}
+OK       pd_te_backcap.py:41 FJ -> te_flange.joint builder={"n": 12.0, "theta0": 15.0, "z": -14.0} params={"n": 12.0, "theta0": 15.0, "z": -14.0, "clr_d": 6.6, "spot_d": 11.5, "bear_r": 125.5}
+OK       pd_te_backcap.py:42 PORT -> te_backcap.c2_port builder={"n": 6.0, "theta0": 30.0, "z": -124.0, "d": 11.0} params={"n": 6.0, "theta0": 30.0, "z": -124.0, "d": 11.0}
+OK       pd_te_drill_flange_6a.py:26 PLUG -> te_flange.plug builder=[10.25, 109.0, -12.0, 0.0] params=[10.25, 109.0, -12.0, 0.0]
+OK       pd_te_drill_flange_6a.py:27 SKIRT -> te_flange.skirt builder=[118.0, 126.5, -24.0] params=[118.0, 126.5, -24.0]
+OK       pd_te_drill_flange_6a.py:28 SKIRT_F -> te_flange.skirt_fillets builder=[1.0, 5.0] params=[1.0, 5.0]
+OK       pd_te_drill_flange_6a.py:29 FJ -> te_flange.joint builder={"n": 12.0, "theta0": 15.0, "z": -14.0, "clr_d": 6.6, "spot_d": 11.5, "bear_r": 125.5} params={"n": 12.0, "theta0": 15.0, "z": -14.0, "clr_d": 6.6, "spot_d": 11.5, "bear_r": 125.5}
+OK       pd_te_drill_flange_6a.py:30 POCKET -> te_flange.plug_pocket builder=[32.0, 103.0, -12.0, 9.0] params=[32.0, 103.0, -12.0, 9.0]
+OK       pd_te_drill_flange_6a.py:31 RIBS -> te_flange.plug_ribs builder=[3.0, 65.0, 68.0] params=[3.0, 65.0, 68.0]
+OK       pd_te_drill_flange_6a.py:32 POCKET_F -> te_flange.plug_pocket_fillets builder=[5.0, 3.0, 1.0] params=[5.0, 3.0, 1.0]
+OK       pd_te_drill_flange_6a.py:33 SCALLOP -> te_flange.skirt_scallop builder=[22.0, -8.0, 8.0, 5.0] params=[22.0, -8.0, 8.0, 5.0]
+OK       pd_te_psru_housing.py:25 H_Z -> te_psru.housing_z builder=[-116.5, -40.2] params=[-116.5, -40.2]
+OK       pd_te_psru_housing.py:27 BAND_R -> te_psru.housing_band_r builder=103.0 params=103.0
+OK       pd_te_psru_housing.py:30 BLANK_IN_R -> te_psru.housing_blank_r builder=90.0 params=90.0
+OK       pd_te_psru_housing.py:31 THICK -> te_psru.housing_thick builder=[97.0, -71.0, -58.2] params=[97.0, -71.0, -58.2]
+OK       pd_te_psru_housing.py:32 HS -> te_psru.housing_screw builder={"n": 6.0, "theta0": 0.0, "z": -64.9, "r": [97.0, 110.0]} params={"n": 6.0, "theta0": 0.0, "z": -64.9, "r": [97.0, 110.0], "bear_r": 114.2, "clr_d": 6.6, "cb_d": 11.5, "screw": "ISO 7380 M6 x 16", "length": 16.0, "tip_r": 98.2}
+OK       pd_te_psru_housing.py:33 HS_SCREW -> te_psru.housing_screw builder=["ISO 7380 M6 x 16", 16.0, 114.2] params={"n": 6.0, "theta0": 0.0, "z": -64.9, "r": [97.0, 110.0], "bear_r": 114.2, "clr_d": 6.6, "cb_d": 11.5, "screw": "ISO 7380 M6 x 16", "length": 16.0, "tip_r": 98.2}
+OK       pd_te_psru_housing.py:34 EDGE -> te_psru.housing_edges builder=[1.0, 1.0, 0.5] params=[1.0, 1.0, 0.5]
+OK       pd_te_spider_out_6a.py:25 RIM -> te_psru.spider_out_rim builder=[83.5, 92.0, -114.3, -102.3] params=[83.5, 92.0, -114.3, -102.3]
+OK       pd_te_spider_out_6a.py:26 EDGE_F -> te_style.edge_break builder=1.0 params=1.0
+OK       pd_te_spider_out_6a.py:27 SPIGOT -> te_psru.spigot builder=[56.0, 66.575, -133.0, -114.3] params=[56.0, 66.575, -133.0, -114.3]
+OK       pd_te_spider_out_6a.py:28 SPIGOT_F -> te_psru.spigot_fillets builder=[5.0, 0.5] params=[5.0, 0.5]
+OK       pd_te_spider_out_6a.py:29 GUSSET -> te_psru.spigot_gusset builder=[14.0, 16.0, 4.0, 6.0, 60.0] params=[14.0, 16.0, 4.0, 6.0, 60.0]
+OK       pd_te_spider_out_6a.py:31 C0 -> te_psru.spigot_screw builder={"n": 6.0, "theta0": 30.0, "z": -124.0} params={"n": 6.0, "theta0": 30.0, "z": -124.0}
+MISMATCH pd_te_spider_out_6a.py:32 POST_F -> te_psru.post_fillets builder=[3.0, 1.0] params=[2.5, 1.0]
+OK       pd_top_ring.py:38 BUMP -> te_top_ring.bump builder=[320.0, 382.0, 42.4] params=[320.0, 382.0, 42.4]
+OK       pd_top_ring.py:48 GUSSET_NOSE -> te_top_ring.gusset_nose builder=10.0 params=10.0
+OK       pd_top_ring.py:49 BED_CHAMFER -> te_top_ring.bed_chamfer builder=0.6 params=0.6
+OK       pd_top_ring.py:50 BREAK_MIN_LEN/BREAK_MIN_FACE -> te_top_ring.break_skip builder=[3.0, 2.5] params=[3.0, 2.5]
+OK       pd_top_ring.py:51 BOX -> te_top_ring.box builder=[376.0, 8.0, 5.0] params=[376.0, 8.0, 5.0]
+OK       pd_top_ring.py:52 CUP_SKIRT_ROUND -> te_top_ring.cup_skirt_round builder=5.0 params=5.0
+OK       pd_top_ring.py:53 SKIRT_CUP_S0 -> te_top_ring.skirt_cup_s0 builder=300.0 params=300.0
+OK       pd_top_ring.py:54 PLATE_BREAK -> te_top_ring.plate_break builder=1.0 params=1.0
+OK       pd_top_ring.py:55 BREAK_CHAMFER -> te_top_ring.break_chamfer_fallback builder=0.8 params=0.8
+OK       pd_top_ring.py:56 BRIDGE_GUSSET_REACH -> te_top_ring.bridge_gusset_round_aim builder=40.0 params=40.0
+OK       pd_top_ring.py:57 CUP_END_CHAMFER -> te_top_ring.cup_end_chamfer builder=[0.4, 0.8] params=[0.4, 0.8]
+OK       pd_top_ring.py:58 BRIDGE_TIP_EDGE -> te_top_ring.bridge_tip_edge builder=8.0 params=8.0
+PENDING_CHECK 50 constants, 49 OK, 1 not OK
